@@ -13143,7 +13143,7 @@ force_active:
   - recobox_motion_name_table
   - record_camera_angle_samples__18TObjEneEpsilonBodyFP10NJS_OBJECT
   - record_camera_path_point__13TObjEneMorfosFP10NJS_OBJECT
-  - record_local_battle_placement__FPv
+  - record_results__17TPlayerBattleCtrlFv
   - record_local_damage_if_enabled__FP10TObjActionP8TObjBasel
   - RcvBaner__9TProtocolFR6packet
   - RcvBanerHead__9TProtocolFR6packet

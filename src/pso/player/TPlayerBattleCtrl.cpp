@@ -417,7 +417,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         if (check_score_reports((timeout)--) != 0 || timeout <= 0) {
             reset_score_counters();
             calc_player_rankings();
-            record_local_battle_placement(this);
+            record_results();
             if (duel_result_table[0].client_id == local_client_id) {
                 play_duel_result_stream("win.adx", 150);
             } else {
@@ -954,7 +954,7 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
     return 1;
 }
 
-void record_local_battle_placement(void *battle_ctrl) {
+void TPlayerBattleCtrl::record_results() {
     s32 slot;
     s32 i;
     s32 n;

@@ -133,6 +133,7 @@ public:
     s32 check_all_players_ready();
     s32 check_team_balance(s32 check_rule);
     s32 calc_player_rankings();
+    void record_results();
     void update_duel_result();
     virtual void run_task();
     s32 state_1c;
@@ -182,7 +183,6 @@ void clear_battle_player_ready_flags(void);
 void handle_6x7E(game_subcommand *subcommand);
 void handle_6x7D_set_battle_mode_data(game_subcommand *subcommand);
 void handle_6x7F_battle_scores(game_subcommand *subcommand);
-void record_local_battle_placement(void *battle_ctrl);
 void send_6x7D_battle_rematch(void *battle_ctrl);
 // Battle-mode setup run outside any battle controller.
 void init_char_slots(void);
