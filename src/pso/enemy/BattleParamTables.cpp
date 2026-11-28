@@ -88,7 +88,7 @@ void load_battle_param_entry(void) {
       }
 
     }
-    move_data(((bank->attacks)), ((void *) ((((saddr) file) + offsetof(BattleParameterFile, attacks)) + (idx * (saddr)sizeof(dst->attacks)))), sizeof(dst->attacks));
+    move_data(((bank->attacks)), ((void *) ((((saddr) &file->attacks[0]) + (idx * (saddr)sizeof(dst->attacks))))), sizeof(dst->attacks));
     {
       AttackParams *p = bank->attacks;
       s32 i;
@@ -99,7 +99,7 @@ void load_battle_param_entry(void) {
       }
 
     }
-    move_data(((bank->resistances)), ((void *) ((((saddr) file) + offsetof(BattleParameterFile, resistances)) + (idx * (saddr)sizeof(dst->resistances)))), sizeof(dst->resistances));
+    move_data(((bank->resistances)), ((void *) ((((saddr) &file->resistances[0]) + (idx * (saddr)sizeof(dst->resistances))))), sizeof(dst->resistances));
     {
       s32 i;
       ActorParamBlock *p = bank->resistances;
@@ -110,7 +110,7 @@ void load_battle_param_entry(void) {
       }
 
     }
-    move_data(((bank->movement)), ((void *) ((((saddr) file) + offsetof(BattleParameterFile, movement)) + ((saddr)sizeof(dst->movement) * idx))), sizeof(dst->movement));
+    move_data(((bank->movement)), ((void *) ((((saddr) &file->movement[0]) + ((saddr)sizeof(dst->movement) * idx)))), sizeof(dst->movement));
     {
       s32 i;
       BattleMovementParams *p = bank->movement;
