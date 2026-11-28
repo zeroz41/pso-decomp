@@ -45,7 +45,7 @@ extern u8 name_entry_text_buffer[0x50];
 extern u8 name_entry_name_buffer[0x50];
 extern u8 learned_name_text_buffer[0x50];
 extern u8 quest_request_text_buffer[0x50];
-extern s32 lbl_805D7880;
+extern s32 romaji_expansion_disabled;
 extern s32 lbl_805D7884;
 extern s32 quest_download_free_list_ready_flag;
 extern s16 lbl_805D78E0;
@@ -124,7 +124,7 @@ extern u8 *quest_download_text_write_ptr;
 extern u16 quest_text_u8_buffer[];
 extern s32 quest_page_node_index;
 extern QuestDownloadTextNode *quest_page_node_head;
-extern s32 lbl_805D78E8;
+extern s32 quest_page_preview_enabled;
 extern saddr quest_text_cursor_pos;
 extern "C" {
 u32 __OSBusClock AT_ADDRESS(0x800000F8);
