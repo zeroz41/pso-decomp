@@ -160,18 +160,18 @@ void MovieFrameInfo::copy(MovieFrameInfo *src) {
     frame_id = src->frame_id;
     width = src->width;
     height = src->height;
-    pad_10[0] = src->pad_10[0];
-    pad_10[1] = src->pad_10[1];
-    pad_10[2] = src->pad_10[2];
-    pad_10[3] = src->pad_10[3];
-    pad_10[4] = src->pad_10[4];
-    pad_10[5] = src->pad_10[5];
-    pad_10[6] = src->pad_10[6];
-    pad_10[7] = src->pad_10[7];
-    pad_10[8] = src->pad_10[8];
-    pad_10[9] = src->pad_10[9];
-    pad_10[10] = src->pad_10[10];
-    pad_10[11] = src->pad_10[11];
+    body[0] = src->body[0];
+    body[1] = src->body[1];
+    body[2] = src->body[2];
+    body[3] = src->body[3];
+    body[4] = src->body[4];
+    body[5] = src->body[5];
+    body[6] = src->body[6];
+    body[7] = src->body[7];
+    body[8] = src->body[8];
+    body[9] = src->body[9];
+    body[10] = src->body[10];
+    body[11] = src->body[11];
 }
 
 void MovieState::free_buffer() {
