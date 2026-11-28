@@ -199,10 +199,10 @@ s32 adxb_decode_header_au(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     if (err < 0) {
         return 0;
     }
-    buf = adxb->pad_4C;
+    buf = adxb->start_pos;
     adxb->cutoff = 0;
-    adxb->pad_4A = 0;
-    adxb->pad_48 = 0;
+    adxb->start_line = 0;
+    adxb->start_off = 0;
     adxb->loop_count = 0;
     adxb->loop_type = 0;
     adxb->loop_end_byte = 0;
@@ -216,9 +216,9 @@ s32 adxb_decode_header_au(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->buf = adxb->output_buffer;
     adxb->bufLen = adxb->wrap_len;
     adxb->rOff = adxb->wrap_offset;
-    adxb->pad_7C = adxb->pad_48;
-    adxb->pad_7E = adxb->pad_4A;
-    adxb->pad_80 = buf;
+    adxb->cur_off = adxb->start_off;
+    adxb->cur_line = adxb->start_line;
+    adxb->cur_pos = buf;
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 4;
