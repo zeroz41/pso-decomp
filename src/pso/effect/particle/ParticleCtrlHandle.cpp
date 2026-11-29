@@ -1,20 +1,18 @@
 #include "types.h"
+#include "pso/effect/particle/ParticleCtrlHandle.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/system/task/TObject.h"
 
 
-uaddr TParticleCtrl::validate_ctrl() {
-    if (((u32) *(u32 *)&this->m_flags != 0U) && !(*reinterpret_cast<TObject **>(&this->m_flags))->check_value_equals(TParticleCtrl::class_name)) {
-        *(u32 *)&this->m_flags = 0U;
+TParticleCtrl *ParticleCtrlHandle::validate_ctrl() {
+    if (ctrl != NULL && !ctrl->check_value_equals(TParticleCtrl::class_name)) {
+        ctrl = NULL;
     }
-    return *(u32 *)&this->m_flags;
+    return ctrl;
 }
 
 
-void TParticleCtrl::destroy_particle() {
-    void *x;
-    x = (void *)((TParticleCtrl *)this)->validate_ctrl();
-    if (x != NULL) {
-        ((TObject *)(*(void * *)&this->m_flags))->queue_destruction();
+void ParticleCtrlHandle::destroy_particle() {
+    if (validate_ctrl() != NULL) {
+        ctrl->queue_destruction();
     }
 }

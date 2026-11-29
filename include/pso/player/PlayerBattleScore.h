@@ -2,6 +2,7 @@
 #define PSO_PLAYER_PLAYERBATTLESCORE_H
 
 #include "types.h"
+#include "pso/effect/particle/ParticleCtrlHandle.h"
 #include <stddef.h>
 
 // One damage accumulation slot of a battle score: the weighted running total,
@@ -36,10 +37,8 @@ struct PlayerSubObjectSlots {
 
 // TObjPlayer + 0x754, the battle-rule score. The duel result window shows the
 // kill, death, damage-given and damage-taken slots; meseta adds to the score
-// by its own weight.
-struct PlayerBattleScore {
-    s32 timer;
-    s32 pad_4;
+// by its own weight. The timer counts the lives left under respawn mode 2.
+struct PlayerBattleScore : ParticleCtrlHandle {
     DamageStatSlot kills;
     DamageStatSlot deaths;
     DamageStatSlot damage_taken;

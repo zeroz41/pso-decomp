@@ -682,7 +682,7 @@ struct TObjPlayer : public TObjChara {
     void set_action_flag();
     void set_action_palette_state_mode(u8 mode);
     void clear_flag_128();
-    static void reset_particle_ctrl(s32 *ctrl);
+    static void reset_particle_ctrl(ParticleCtrlHandle *handle);
     s32 get_getup_protection_ticks();
     s32 get_hurt_protection_ticks();
     const Vec *get_offline_city_arrival_position();
