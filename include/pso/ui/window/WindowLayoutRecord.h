@@ -8,7 +8,8 @@ struct NJS_TEXLIST;
 
 // Records of a window layout table (cols, rows, then cols * rows records), read by
 // init_window_layout_entries: the first word is the record type, which selects the entry
-// class and the record size.
+// class and the record size. Each record follows the one before it with no gap, at 4-byte steps.
+#pragma pack(push, 4)
 
 // Packed layout descriptor for a gauge entry.
 struct StatusGaugeLayout {
@@ -99,6 +100,7 @@ struct PointLayoutRecord {
     s32 type;
     f32 pos[2];
 };
+#pragma pack(pop)
 
 // Window descriptor passed to the TWindowBase constructor and read by
 // TWindowBase::init_window: layout goes to init_window_layout_entries, flags bits 1/2/0x20
