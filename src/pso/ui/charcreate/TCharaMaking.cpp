@@ -183,7 +183,7 @@ u8 player_class_texture_buffer_15[ADXF_CALC_PTINFO_SIZE(14)];
 u8 player_class_texture_buffer_16[ADXF_CALC_PTINFO_SIZE(14)];
 u8 player_class_texture_buffer_17[ADXF_CALC_PTINFO_SIZE(14)];
 u8 player_class_texture_buffer_18[ADXF_CALC_PTINFO_SIZE(14)];
-u8 chara_making_load_buffer[ADXF_CALC_PTINFO_SIZE(0x17A)];
+u8 chara_making_load_buffer[ADXF_CALC_PTINFO_SIZE(378)];
 
 u8 *player_class_texture_buffer_table[19] = {
     player_class_texture_buffer_00, player_class_texture_buffer_01, player_class_texture_buffer_02, player_class_texture_buffer_03, player_class_texture_buffer_04,
