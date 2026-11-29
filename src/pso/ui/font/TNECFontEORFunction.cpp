@@ -404,12 +404,12 @@ u8 bind_menu_font_glyph(u16 glyph, TexturedQuad *pos, s32 color) {
     return entry->width;
 }
 
-void set_gauge_param(s32 gauge_param) {
+void set_gauge_param(void *gauge) {
     set_texture_list(menu_font_texture_list);
 }
 
 void end_render_forward() { end_screen_draw(); }
-void reset_gauge(void* p) { begin_screen_draw((saddr)((void*)1)); set_gauge_param((saddr)p); set_draw_texture_and_color((saddr)((void*)0), (saddr)((void*)-1)); }
+void reset_gauge(void *p) { begin_screen_draw(1); set_gauge_param(p); set_draw_texture_and_color(0, -1); }
 void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f32 scale) {
   s32 mb = 0;
   TexturedQuad quad;
