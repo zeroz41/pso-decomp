@@ -13,6 +13,7 @@
 // CameraPlayback::index.
 struct CameraMotionDirectory {
     NJS_MOTION **motions;
+    u16 count; // the number of motions; nothing reads it
 };
 
 // A camera bank file of a floor (CommonCam.rel, Bo01OpCam.rel...). The flags apply to
