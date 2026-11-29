@@ -664,7 +664,7 @@ PppFrame *build_ipcp_config_request(PppFsm *self) {
     PppFrame *blk;
     s16 i;
     s16 flags;
-    u8 *p;
+    const u8 *p;
     IpcpConfig *base;
     base = self->opts;
     blk = 0;
