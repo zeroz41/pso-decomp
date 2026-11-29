@@ -35,7 +35,12 @@ s16 dix_init(void) {
 }
 
 s32 dix_clear_links(void) {
+    /* CodeWarrior: the comma keeps tbl a variable of its own instead of folding the address into each access. */
+#ifdef __MWERKS__
     EthernetState *tbl = (0, (void *)&ethernet_state);
+#else
+    EthernetState *tbl = &ethernet_state;
+#endif
     s16 n;
     s16 i;
     EthLink *ent;
