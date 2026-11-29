@@ -11,7 +11,7 @@ typedef struct GinjaVertexArray {
   u16 count;
   u8 pad_04[4];
   void *data;
-  u32 pad_0C;
+  u32 size; /* stride * count bytes */
 } GinjaVertexArray;
 typedef struct GinjaDrawRecord {
   GinjaParameter *parameters;
