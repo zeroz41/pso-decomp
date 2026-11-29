@@ -71,12 +71,12 @@ s32 TObjPlayer::get_hurt_protection_ticks() {
     return player_hurt_protection_ticks_table[game_difficulty_selection];
 }
 
-s32 TObjPlayer::get_lobby_entry_yaw() {
-    return lobby_entry_yaw_by_episode[TLobby::get_episode()];
+s32 TObjPlayer::get_offline_city_arrival_yaw() {
+    return offline_city_arrival_yaws[TLobby::get_episode()];
 }
 
-const Vec *TObjPlayer::get_lobby_entry_ptr() {
-    return &lobby_entry_table[TLobby::get_episode()];
+const Vec *TObjPlayer::get_offline_city_arrival_position() {
+    return &offline_city_arrival_positions[TLobby::get_episode()];
 }
 
 s32 TObjPlayer::get_guild_return_yaw() {

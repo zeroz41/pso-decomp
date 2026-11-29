@@ -482,11 +482,11 @@ extern const Vec guild_return_positions_ep2[4] = {
 extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT] = {
     0xe400, 0xc000,
 };
-extern const Vec lobby_entry_table[EPISODE_COUNT] = {
+extern const Vec offline_city_arrival_positions[EPISODE_COUNT] = {
     { 0.0f, 0.0f, -2015.0f },
     { -9998.0f, 30.0f, -198.0f },
 };
-extern const s32 lobby_entry_yaw_by_episode[EPISODE_COUNT] = {
+extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
     0x8000, 0x8000,
 };
 extern const s32 player_hurt_protection_ticks_table[4] = {

@@ -713,7 +713,7 @@ void TLockOnCursor::bind_action_channels() {
         type = get_action_palette_tag_mode(&palette_override);
         enabled = get_action_palette_tag_slot(&palette_override);
         if (is_current_area_item_enabled() == 0) {
-            if (TObjPlayer::is_key_machine_ready() == 0) {
+            if (TObjPlayer::is_in_city() == 0) {
                 return;
             }
             if (type != 4) {

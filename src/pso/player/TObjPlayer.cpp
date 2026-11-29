@@ -747,10 +747,10 @@ void TObjPlayer::place_on_area_entry() {
 
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME && TObjPlayer::is_multi_view() == 0 &&
         this->is_locally_controlled() != 0 && this->has_active_camera_event() == 0 &&
-        this->check_flag(0x100000) == 0 && TObjPlayer::is_key_machine_ready() != 0) {
+        this->check_flag(0x100000) == 0 && TObjPlayer::is_in_city() != 0) {
         this->set_state_flags(0x100000);
-        this->set_position_from(this->get_lobby_entry_ptr());
-        this->rotation.y = get_lobby_entry_yaw();
+        this->set_position_from(this->get_offline_city_arrival_position());
+        this->rotation.y = get_offline_city_arrival_yaw();
         send_impose_hold(this, 0x1E);
         TObjPlayer::set_camera_mode(3);
         new TForceOperate(tl_02, get_entity_id());
@@ -1116,7 +1116,7 @@ void TObjPlayer::reset_motion_fields() {
     reset_action_input();
     this->restore_state_on_area_entry();
     reset_pending_action();
-    if ((this->is_locally_controlled() != 0) && (TObjPlayer::is_key_machine_ready() != 0) && (this->check_flag(0x800) == 0) && ((this->test_actor_flags(0x800) != 0) || (this->get_actor_hp() <= 0))) {
+    if ((this->is_locally_controlled() != 0) && (TObjPlayer::is_in_city() != 0) && (this->check_flag(0x800) == 0) && ((this->test_actor_flags(0x800) != 0) || (this->get_actor_hp() <= 0))) {
         this->clear_actor_flags((u32)(0x800));
         if (TObjPlayer::check_camera_mode() != 0) {
             send_use_medical_center();
@@ -5912,7 +5912,7 @@ s32 TObjPlayer::is_in_lobby() {
     return (u8)(get_area() == AREA_LOBBY);
 }
 
-s32 TObjPlayer::is_key_machine_ready(void) {
+s32 TObjPlayer::is_in_city(void) {
     s32 area;
     s32 result;
 

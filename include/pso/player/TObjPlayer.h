@@ -684,7 +684,7 @@ struct TObjPlayer : public TObjChara {
     static void reset_particle_ctrl(s32 *ctrl);
     s32 get_getup_protection_ticks();
     s32 get_hurt_protection_ticks();
-    const Vec *get_lobby_entry_ptr();
+    const Vec *get_offline_city_arrival_position();
     s32 get_guild_return_yaw();
     s32 get_hospital_yaw();
     u8 *get_hospital_position();
@@ -1018,7 +1018,7 @@ struct TObjPlayer : public TObjChara {
     s32 is_flag30_8_set();
     s32 is_flag30_10_set();
     void delete_multiple_inventory_items(s32 *item_ids, s32 count);
-    static s32 is_key_machine_ready();
+    static s32 is_in_city();
     void recover_full();
     void apply_speed_scale(f32 speed);
     s32 test_ordered_anim_markers(f32 first_frame, f32 second_frame);
@@ -1129,7 +1129,7 @@ struct TObjPlayer : public TObjChara {
     // The chair-seated bit set_chair_seated sets.
     int is_mounted();
     void clear_lobby_pose_hold();
-    s32 get_lobby_entry_yaw();
+    s32 get_offline_city_arrival_yaw();
     const PlayerCastMotionRecord *get_cast_motion_record();
     static void restore_model_render_state();
     static void save_model_render_state();
