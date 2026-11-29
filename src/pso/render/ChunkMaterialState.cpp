@@ -146,10 +146,12 @@ void clamp_pad_axes(PADStatus *pad) {
 }
 
 void init_matrix_stack(void *buffer, s32 depth) {
-    matrix_stack_base = (GC_Mtx *)LC_BASE;
-    current_matrix = (GC_Mtx *)LC_BASE;
-    matrix_stack_limit = (GC_Mtx *)LC_BASE + (depth - 1);
-    PSMTXIdentity(identity_matrix == 0 ? *(GC_Mtx *)LC_BASE : identity_matrix);
+    GC_Mtx *stack = (GC_Mtx *)LC_BASE;
+
+    matrix_stack_base = stack;
+    current_matrix = stack;
+    matrix_stack_limit = stack + (depth - 1);
+    PSMTXIdentity(identity_matrix == 0 ? *stack : identity_matrix);
     move_data(matrix_stack_base, identity_matrix, 0x30);
 }
 
