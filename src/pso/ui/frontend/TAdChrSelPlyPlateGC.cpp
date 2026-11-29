@@ -241,7 +241,7 @@ void add_selected_slot() {
     TAdMultiPlyChrSelectGC::selected_slot_order[3] = multi_ply_chr_select_active_player;
 }
 
-saddr TAdMultiPlyChrSelectGC::get_last_selected_player(void) {
+s32 TAdMultiPlyChrSelectGC::get_last_selected_player(void) {
     s32 i;
     s32 slot;
     if (multi_ply_chr_select_active_player < 0 || (u32)multi_ply_chr_select_active_player >= 4) {
@@ -381,7 +381,7 @@ s32 is_multiplayer_character_slot_selected(s32 slot) {
 s32 is_selection_confirmed() {
     if (is_multi_chr_select_slot_chosen()) {
         if (TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
-            return ((s32)TAdMultiPlyChrSelectGC::get_last_selected_player());
+            return TAdMultiPlyChrSelectGC::get_last_selected_player();
         }
         return 0;
     }

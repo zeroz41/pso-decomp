@@ -330,7 +330,7 @@ void TAdMultiPlyChrSelectGC::run_task() {
                 if (TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
                     if (this->show_flag_notice == 0) {
                         if (TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_last_selected_player())) {
-                            this->guide->set_line(0, reinterpret_cast<const char *>(this->format_player_number_text((s32)(TAdMultiPlyChrSelectGC::get_last_selected_player()))));
+                            this->guide->set_line(0, reinterpret_cast<const char *>(this->format_player_number_text(TAdMultiPlyChrSelectGC::get_last_selected_player())));
                             this->guide->set_line(1, "");
                         } else {
                             this->guide->set_line(0, "");
