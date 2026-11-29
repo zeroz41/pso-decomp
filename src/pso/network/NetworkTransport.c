@@ -497,19 +497,19 @@ s32 get_transport_input_count(s16 *out) {
     return 0;
 }
 
-s32 recv_network_frame(u16 max_len, void *lobby, u16 *out_len) {
+s32 recv_network_frame(u16 max_len, u8 *buf, u16 *out_len) {
     if (network_pppoe_transport_enabled != 0) {
         if (net_slot_id < 0) {
             return 6;
         }
         {
-            s16 slot = pppoe_recv_packet(lobby, max_len, out_len);
+            s16 slot = pppoe_recv_packet(buf, max_len, out_len);
             if (slot != net_slot_id) {
                 return 6;
             }
         }
     } else {
-        s32 result = ModemRecv(lobby);
+        s32 result = ModemRecv(buf);
         if (result < 0) {
             *out_len = 0;
         } else {
@@ -639,12 +639,12 @@ s32 AT_SetWorkArea(u8 *data, s32 size) {
     if (size < header_size) {
         return -1;
     }
-    net_udp_socket_storage = data;
+    net_udp_socket_storage = (struct UdpControlBlock *)data;
     cur = data + params.udp_socket_count * 0x44;
     if (cur > end) {
         return -1;
     }
-    net_tcp_socket_storage = cur;
+    net_tcp_socket_storage = (struct TcpTcb *)cur;
     cur += params.tcp_socket_count * 0x544;
     if (cur > end) {
         return -1;

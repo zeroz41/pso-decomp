@@ -42,8 +42,8 @@ s16 loopback_slot_used[2];
 s16 dns_resolver_timeouts[3];
 u32 net_param_modem_ring_size;
 u32 net_param_buffer_pool_size;
-void *net_tcp_socket_storage;
-void *net_udp_socket_storage;
+TcpTcb *net_tcp_socket_storage;
+UdpControlBlock *net_udp_socket_storage;
 
 static DnsQuery dns_queries[8];
 static DnsPtr dns_ptrs[16];
