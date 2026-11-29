@@ -80,7 +80,7 @@ s16 pap_recv_auth_request(PppFsm *fsm, PppHeader *header, PppFrame *payload);
 void start_ipcp_after_auth(PppProtoBlocks *blocks);
 void init_lcp_protocol(PppProtoBlocks *conn);
 PppFrame *ppp_buffer_from_bytes(void *src, u16 n);
-void MD5Update(MD5Context *context, u8 *input, u32 inputLen);
+void MD5Update(MD5Context *context, const u8 *input, u32 inputLen);
 void MD5Final(u8 *dst, MD5Context *ctx);
 #ifdef __cplusplus
 }

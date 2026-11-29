@@ -49,7 +49,7 @@ void MD5Final(u8 *dst, MD5Context *ctx) {
     NetMemset(ctx, 0, sizeof(MD5Context));
 }
 
-void MD5Update(MD5Context *context, u8 *input, u32 inputLen)
+void MD5Update(MD5Context *context, const u8 *input, u32 inputLen)
 {
     u32 i, index, partLen;
 
@@ -106,13 +106,13 @@ void init_md5_state(MD5Context *ctx) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-static inline void Decode(u32 *output, u8 *input, u32 len) {
+static inline void Decode(u32 *output, const u8 *input, u32 len) {
     u32 i, j;
     for (i = 0, j = 0; j < len; i++, j += 4) {
         output[i] = ((u32)input[j]) | (((u32)input[j + 1]) << 8) | (((u32)input[j + 2]) << 16) | (((u32)input[j + 3]) << 24);
     }
 }
-void MD5Transform(u32 *state, u8 *block) {
+void MD5Transform(u32 *state, const u8 *block) {
     u32 a = state[0], b = state[1], c = state[2], d = state[3], x[16];
     Decode(x, block, 64);
     FF(a, b, c, d, x[0], S11, 0xd76aa478);
