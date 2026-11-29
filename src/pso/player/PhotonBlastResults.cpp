@@ -783,7 +783,7 @@ PhotonBlastLoadCallback photon_blast_load_callback_table[10] = {
 
 void release_photon_blast_resources(void) {
     s32 i;
-    call_funcs_reverse(photon_blast_load_callback_table, 0x50);
+    call_funcs_reverse(photon_blast_load_callback_table, sizeof(photon_blast_load_callback_table));
     if (photon_blast_shared_resource != NULL) {
         delete photon_blast_shared_resource;
         photon_blast_shared_resource = NULL;
@@ -807,7 +807,7 @@ void TObjPlayer::clear_photon_blast_slots() {
 void load_photon_blast_resources(void) {
     s32 i;
     photon_blast_shared_resource = new BmlResource(1, &photon_blast_resource_descriptor, 0, 0, NULL);
-    run_load_callback_table(photon_blast_load_callback_table, 0x50);
+    run_load_callback_table(photon_blast_load_callback_table, sizeof(photon_blast_load_callback_table));
     for (i = 0; i < 4; i++) {
         photon_blast_donation_flags[i] = 0;
     }
