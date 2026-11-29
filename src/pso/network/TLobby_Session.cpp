@@ -216,20 +216,20 @@ void TLobby::clear_session_buffers() {
         free_obj_lobby_main();
     }
     if ((get_current_floor_area() != AREA_PIONEER2_EP1) && (get_current_floor_area() != AREA_LOBBY) && (get_current_floor_area() != AREA_PIONEER2_EP2)) {
-        call_funcs_reverse(field_resource_callbacks, 0x20);
+        call_funcs_reverse(field_resource_callbacks, sizeof(field_resource_callbacks));
     }
-    call_funcs_reverse(session_resource_callbacks, 0xE8);
+    call_funcs_reverse(session_resource_callbacks, sizeof(session_resource_callbacks));
 }
 
 s32 TLobby::run_lobby_load_tables() {
     s32 second_result;
     s32 first_result;
-    first_result = run_load_callback_table(session_resource_callbacks, 0xE8);
+    first_result = run_load_callback_table(session_resource_callbacks, sizeof(session_resource_callbacks));
     if (first_result == 0) {
         return first_result;
     }
     if ((get_current_floor_area() != AREA_PIONEER2_EP1) && (get_current_floor_area() != AREA_LOBBY) && (get_current_floor_area() != AREA_PIONEER2_EP2)) {
-        second_result = run_load_callback_table(field_resource_callbacks, 0x20);
+        second_result = run_load_callback_table(field_resource_callbacks, sizeof(field_resource_callbacks));
         if (second_result == 0) {
             return second_result;
         }
