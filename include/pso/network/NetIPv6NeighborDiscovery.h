@@ -112,7 +112,7 @@ s16 NetIPv6UpdateDefaultRouter(NetIcmpv6RouterAdvertisement *ra, u8 *src, s16 if
 s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *src, s16 iface);
 s16 NetIPv6SendMulticastNeighborProbe(Ipv6NdNeighbor *e);
 s16 NetIPv6SendUnicastNeighborProbe(Ipv6NdNeighbor *e);
-Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(void *addr, void *lladdr, s16 lladdr_len, s16 iface);
+Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(u8 *addr, u8 *lladdr, s16 lladdr_len, s16 iface);
 Ipv6NdNeighbor *NetIPv6FindOrSelectNeighborCacheEntry(u8 *addr, u8 *key, s16 klen);
 Ipv6NdRouter *NetIPv6SelectDefaultRouter(void *addr);
 Ipv6NdPending *NetIPv6SelectPendingPacketSlot(void);
