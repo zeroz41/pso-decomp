@@ -23,8 +23,8 @@ struct TBoss4Type2Params
 {
     f32 move_seconds;
     u8 pad_04[0x14];
-    saddr rafoie_level;
-    saddr rabarta_level;
+    s32 rafoie_level;
+    s32 rabarta_level;
     s32 power;
 };
 
@@ -59,7 +59,7 @@ public:
     s32 get_phase();
     void get_demo2_params(u16 *a, u16 *b, u16 *out);
     void draw_hanger();
-    saddr pick_random_angle();
+    s32 pick_random_angle();
     void update_orbit_position();
     void change_action(s32 next_action);
     void send_action(s32 next_action);
@@ -141,7 +141,7 @@ public:
     s32 move_frames;
     s32 move_turn_frames;
     s32 stop_action;                 // the MD_STOP action a beam, tenchu or recover ends in
-    saddr resta_level;               // level argument of TTecResta::create
+    s32 resta_level;                 // level argument of TTecResta::create
     TParticleCtrl *parts[8];         // particle emitters, released by the dt
     ModelNodePositionCapture *node_capture;
     Vec node_positions[3];           // node_capture's captured node positions

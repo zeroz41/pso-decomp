@@ -116,7 +116,7 @@ void TBoss6GravBall::push_players() {
     s32 n;
     s32 i;
     TObjPlayer *pl;
-    saddr id;
+    s32 id;
     s32 flag;
     f32 d;
     n = TLobby::get_game_mode();
@@ -162,7 +162,7 @@ void TBoss6GravBall::pull_players() {
     s32 n;
     s32 i;
     TObjPlayer *pl;
-    saddr id;
+    s32 id;
     s32 flag;
     f32 d;
     n = TLobby::get_game_mode();

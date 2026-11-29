@@ -136,7 +136,7 @@ TBoss6Demo10_TYPE1_APPEAR::~TBoss6Demo10_TYPE1_APPEAR() {
 TBoss6Demo10_TYPE1_APPEAR::TBoss6Demo10_TYPE1_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     s32 k;
     BmlResource *archive;
-    saddr i;
+    s32 i;
     m_name = boss6_type1_appear_name_tag.value;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();

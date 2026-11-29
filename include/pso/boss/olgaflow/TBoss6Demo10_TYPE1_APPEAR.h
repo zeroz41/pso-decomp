@@ -21,7 +21,7 @@ public:
     virtual void run_task();
     OlgaFlowScenePart parts[2];
     f32 frame;
-    saddr timer;
+    s32 timer;
     TBoss6PlotFalz *plot;
     Boss6ScrollStrips scroll_strips;
     Vec effect_position;

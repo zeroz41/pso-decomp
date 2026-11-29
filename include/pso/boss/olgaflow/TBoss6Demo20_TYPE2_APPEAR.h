@@ -29,7 +29,7 @@ public:
     OlgaFlowScenePart model12;
     f32 frame;
     f32 secondary_frame;
-    saddr timer;
+    s32 timer;
     TBoss6PlotFalz *plot;
     static const char class_name[];
 };

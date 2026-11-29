@@ -369,7 +369,7 @@ void TBoss4Type2::draw_hanger() {
     hit = 0;
 }
 
-saddr TBoss4Type2::pick_random_angle() {
+s32 TBoss4Type2::pick_random_angle() {
     return (s32)(49152.0f * random_ratio()) + 0x2000 + angle;
 }
 

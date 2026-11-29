@@ -261,7 +261,7 @@ void TBoss4DarkFalz::update_leader_die_type2() {  }
 void TBoss4DarkFalz::enter_demo2_phase() {
     u16 arr[4];
     Vec v;
-    saddr flag;
+    s32 flag;
     s32 i;
     freeze_all_players();
     stop_audio_streams();

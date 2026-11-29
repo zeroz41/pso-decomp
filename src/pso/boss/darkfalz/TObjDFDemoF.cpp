@@ -39,11 +39,11 @@ TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
-    saddr texture_index;
+    s32 texture_index;
     s32 *motion_indices;
     BmlResource *archive;
     TObjDFDemoF *self;
-    saddr i;
+    s32 i;
 
     self = this;
     self->m_name = TObjDFDemoF::name;
