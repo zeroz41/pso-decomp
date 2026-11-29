@@ -49,7 +49,7 @@
 
 #pragma dont_inline off
 
-void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, saddr item_id);
+void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id);
 
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
@@ -495,11 +495,11 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
     titled_window_menu->add_text_entry(get_localized_text_entry(0x10, 0xF), 0x26, id);
 }
 
-void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, saddr item_id) {
+void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {
   s16 requirement;
   TItem *item;
   TObjPlayer *player;
-  item = find_item_by_id((saddr)((void *) item_id));
+  item = find_item_by_id(item_id);
   if (item != 0)
   {
     if (item->get_usable_action_flags(2, 0) != 0U)
@@ -585,10 +585,10 @@ void TWindowSubItem::set_cursor_row_for_mode(s32 mode) {
     }
 }
 
-void TWindowSubItem::exec_item_command(saddr item_id, s32 command) {
+void TWindowSubItem::exec_item_command(s32 item_id, s32 command) {
     TObjPlayer *player;
     TItem *item;
-    saddr t;
+    s32 t;
 
     player = get_player_by_client_id(this->client_id);
     if ((player != NULL) && (item = find_item_by_id(item_id), ((item == NULL) == 0))) {
@@ -646,7 +646,7 @@ void TWindowSubItem::use_selected_item() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->client_id);
     if (player != NULL) {
-        player->swap_inventory_items((int) (this->item_list->get_cursor_value()), this->item_list->get_selected_entry());
+        player->swap_inventory_items(this->item_list->get_cursor_value(), this->item_list->get_selected_entry());
     }
 }
 

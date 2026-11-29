@@ -31,7 +31,7 @@ struct TWindowSubItem : public TObject {
     void set_displayed_item(s32 id);
     void use_selected_item();
     void close_windows(s32 mode);
-    void exec_item_command(saddr item_id, s32 command);
+    void exec_item_command(s32 item_id, s32 command);
     void set_cursor_row_for_mode(s32 mode);
     void draw_slot(TWindowMenu *titled_window_menu, s32 item_id);
     void add_meseta_purpose_actions(TWindowMenu *titled_window_menu);

@@ -110,7 +110,7 @@ struct TWindowHelpItem : public TWindowBase
     virtual void render();
     virtual void run_task();
     void show_item_description();
-    void show_item_by_id(saddr id);
+    void show_item_by_id(s32 id);
     void update_tech_disk_details();
     void update_tech_disk_stats();
     void idle_update();
@@ -164,7 +164,7 @@ struct TWindowHelpItem : public TWindowBase
     void invoke_callback_pmf();
     void dispatch_item_help();
     void set_displayed_item_colored(TItemData *item);
-    void set_displayed_item_by_id(saddr id);
+    void set_displayed_item_by_id(s32 id);
     void set_scale(f32 x, f32 y);
     void set_displayed_item_data(TItemData *item, s32 id);
     void set_items_and_refresh(TItemData *item, s32 id);

@@ -87,7 +87,7 @@ public:
     void refresh_battle_stat_list();
     void refresh_item_shortcut_list();
     void refresh_weapon_shortcut_list();
-    saddr get_cursor_value();
+    s32 get_cursor_value();
     s16 get_cursor_index();
     void set_cursor_index(s16 index);
     void calc_content_extent();

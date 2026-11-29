@@ -130,7 +130,7 @@ WindowDescriptor list_window_descriptor = {
 }
 
 
-saddr TWindowMenuIconLine::get_cursor_value() {
+s32 TWindowMenuIconLine::get_cursor_value() {
     return ((ItemListRow *)get_array_entry(cursor))->get_item();
 }
 

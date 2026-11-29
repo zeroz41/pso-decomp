@@ -158,13 +158,13 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
 void TWindowSubEquip::apply_slot_selection() {
     s32 cursor_value;
     cursor_value = this->equip_list->get_cursor_value();
-    TWindowShortListCtrl::assign_shortcut(cursor_value, (int) (this->equip_kind_list->get_cursor_value()), this->client_id);
+    TWindowShortListCtrl::assign_shortcut(cursor_value, this->equip_kind_list->get_cursor_value(), this->client_id);
 }
 
-void TWindowShortListCtrl::assign_shortcut(s32 slot, saddr item, s32 client_id) {
+void TWindowShortListCtrl::assign_shortcut(s32 slot, s32 item, s32 client_id) {
     TItem *slot_value;
     TObjPlayer *player;
-    saddr item_id;
+    s32 item_id;
     TItem *target_item;
 
     player = get_player_by_client_id(client_id);
