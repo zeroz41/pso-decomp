@@ -218,7 +218,7 @@ s32 ppp_link_get_interface_id(s16 ch, u8 *dst) {
         return -0x112;
     }
     fsm = &ppp_proto_blocks.ipv6cp;
-    e = fsm->opts;
+    e = fsm->ipv6cp_config;
     if (fsm->state != 5) {
         return -0x112;
     }

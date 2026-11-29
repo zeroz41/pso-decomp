@@ -32,7 +32,7 @@ s16 PP_chap_monitor(PppFsm *c, s32 timeout) {
     NetThreadState *g;
 
     blocks = c->blocks;
-    auth = (PppChap *)c->opts;
+    auth = c->chap;
     if (lobby_session_flags & 2) {
         auth->active = 1;
         fsm_restart_timer(c);
@@ -193,7 +193,7 @@ void chap_input(PppFsm *self, PppFrame *source) {
 }
 
 s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm) {
-    PppChap *options = fsm->opts;
+    PppChap *options = fsm->chap;
 
     if (NetStringLength((const char *)((void *)source)) >= 0x80) {
         source[0x7F] = 0;
@@ -210,7 +210,7 @@ s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm) {
 
 void chap_request_timeout(PppFsm *c) {
     PppFrame *buf;
-    PppChap *chap = (PppChap *)c->opts;
+    PppChap *chap = c->chap;
     PppProtoBlocks *sub;
 
     if (chap->active != 0) {
@@ -285,7 +285,7 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
     name = NULL;
     value = NULL;
     secret = NULL;
-    chap = fsm->opts;
+    chap = fsm->chap;
 
     if (header->id != fsm->id) {
         return -1;
@@ -366,7 +366,7 @@ static inline void chap_session_down(PppProtoBlocks *blocks) {
     update_connection_state(&blocks->lcp);
 }
 static inline PppChap *chap_options(PppFsm *connection) {
-    return (PppChap *)connection->opts;
+    return connection->chap;
 }
 
 void chap_recv_challenge(PppFsm *connection, PppHeader *header, PppFrame *source) {

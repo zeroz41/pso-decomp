@@ -550,7 +550,7 @@ void ppp_input_packet(PppFrame *frame) {
             G->rx_err_drops++;
             return;
         }
-        ipcp = G->ipcp.opts;
+        ipcp = G->ipcp.ipcp_config;
         if (!(ipcp->local.got.flags & 4)) {
             G->rx_err_drops++;
             return;
@@ -566,7 +566,7 @@ void ppp_input_packet(PppFrame *frame) {
             G->rx_err_drops++;
             return;
         }
-        ipcp = G->ipcp.opts;
+        ipcp = G->ipcp.ipcp_config;
         if (!(ipcp->local.got.flags & 4)) {
             G->rx_err_drops++;
             return;
@@ -763,7 +763,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
         return ppp_output_frame(t);
     }
     {
-        IpcpConfig *e = G->ipcp.opts;
+        IpcpConfig *e = G->ipcp.ipcp_config;
         if (lobby_session_flags & 2) {
             s16 r;
             if (!(e->local.got.flags & 4)) goto skip;
@@ -884,7 +884,7 @@ s16 ppp_output_frame(PppFrame *p) {
     s32 acfc;
 
     ppp = &ppp_proto_blocks;
-    opts = ppp->lcp.opts;
+    opts = ppp->lcp.lcp_opts;
     ppp->tx_bytes += (u16)ppp_frame_length(p) + 2;
     if (p == NULL || p->len < 4) {
         ppp->tx_drops += 1;

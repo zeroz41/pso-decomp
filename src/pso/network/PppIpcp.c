@@ -234,7 +234,7 @@ s16 ipcp_open(PppFsm *fsm) {
 }
 
 void ipcp_release_resources(PppFsm *self) {
-    vj_release_state(((IpcpConfig *)self->opts)->net_list);
+    vj_release_state(self->ipcp_config->net_list);
 }
 
 void ipcp_start_negotiation(PppFsm *fsm) {
@@ -248,7 +248,7 @@ void ipcp_opening(PppFsm *fsm) {
     s16 b;
     a = 0;
     b = 0;
-    p = fsm->opts;
+    p = fsm->ipcp_config;
     vj_release_state(p->net_list);
     p->net_list = 0;
     if (p->local.got.flags & 4) {
@@ -265,7 +265,7 @@ void ipcp_opening(PppFsm *fsm) {
 }
 
 void ipcp_link_closed(PppFsm *self) {
-    IpcpConfig *config = (IpcpConfig *)self->opts;
+    IpcpConfig *config = self->ipcp_config;
     vj_release_state(config->net_list);
     config->net_list = 0;
 }
@@ -275,7 +275,7 @@ void ipcp_finish_termination(PppFsm *fsm) {
 }
 
 void ipcp_reset_options(PppFsm *o) {
-    IpcpConfig *q = o->opts;
+    IpcpConfig *q = o->ipcp_config;
     q->local.got = q->local.want;
     q->local.got.his_addr = q->peer.want.our_addr;
     q->local.flags = q->local.flags | q->local.want.flags;
@@ -293,7 +293,7 @@ static inline u32 ppp_option_bit(u16 bit) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 s16 recv_ipcp_config_reject(PppFsm *self, PppHeader *item, PppFrame *arg) {
-    IpcpConfig *bits = (IpcpConfig *)self->opts;
+    IpcpConfig *bits = self->ipcp_config;
     s32 count = item->len;
     s16 k;
     s32 r;
@@ -403,7 +403,7 @@ s16 verify_ipcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
     if (msg->id != fsm->id) {
         return -1;
     }
-    cur = build_requested_options((IpcpConfig *)fsm->opts);
+    cur = build_requested_options(fsm->ipcp_config);
     if (msg->len != (u16)ppp_frame_length(cur)) {
         err = 1;
     } else {
@@ -434,7 +434,7 @@ s16 recv_ipcp_config_request(PppFsm *self, PppHeader *src, PppFrame *bits) {
     u8 hdr[2];
     s16 k;
     s16 res;
-    base = (IpcpConfig *)self->opts;
+    base = self->ipcp_config;
     n = src->len;
     k = 2;
     buf = 0;
@@ -666,7 +666,7 @@ PppFrame *build_ipcp_config_request(PppFsm *self) {
     s16 flags;
     const u8 *p;
     IpcpConfig *base;
-    base = self->opts;
+    base = self->ipcp_config;
     blk = 0;
 
     blk = init_net_buffer_entry(0);

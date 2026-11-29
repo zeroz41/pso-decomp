@@ -110,7 +110,7 @@ s16 apply_lcp_config_to_sides(PppFsm *state, LcpConfig *config) {
     s->blocks->phase = 1;
     if (s->blocks->phase >= 1) {
         id = msg->mru;
-        p = t = s->opts;
+        p = t = &s->lcp_opts->local;
         sid = (s16)id;
         if (sid >= 0x80 && sid <= 0x1000) {
             t->want.mask |= 2;
@@ -181,7 +181,7 @@ void lcp_noop_callback(PppFsm *fsm) {
 }
 
 void setup_auth_after_lcp_negotiation(PppFsm *c) {
-    LcpOpts *info = c->opts;
+    LcpOpts *info = c->lcp_opts;
     PppProtoBlocks *st;
     u32 now;
 
@@ -248,7 +248,7 @@ void mark_lcp_starting(PppFsm *fsm) {
 void reset_lcp_options(PppFsm *self) {
     LcpOpts *s;
     s32 t;
-    s = self->opts;
+    s = self->lcp_opts;
     if (s->local.want.mask & 0x20) {
         get_time_ms(&t);
         s->local.want.magic += t;
@@ -261,7 +261,7 @@ void reset_lcp_options(PppFsm *self) {
 
 s16 recv_lcp_config_reject(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     s16 last = 0;
-    LcpOpts *o = fsm->opts;
+    LcpOpts *o = fsm->lcp_opts;
     s32 left = msg->len;
     u8 opt[12];
     s16 n;
@@ -296,7 +296,7 @@ s16 recv_lcp_config_reject(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
 #pragma push
 #pragma opt_common_subs on
 s16 recv_lcp_config_nak(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
-    LcpOpts *opts = fsm->opts;
+    LcpOpts *opts = fsm->lcp_opts;
     LcpSide *local = &opts->local;
     s32 remaining = msg->len;
     s16 last = 0;
@@ -343,7 +343,7 @@ static inline void add_lcp_options(PppFrame **pbuf, LcpVals *vals, s16 mask) {
         i++;
     }
 }
-static inline s32 read_option_byte(void *p) {
+static inline s32 read_option_byte(PppFrame **p) {
     if (ppp_buffer_read(p, lobby_read_byte_buffer, 1) != 1) {
         return -1;
     }
@@ -353,7 +353,7 @@ static inline s32 read_option_byte(void *p) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 static inline PppFrame *build_requested_options(PppFsm *fsm) {
-    LcpOpts *o = (LcpOpts *)fsm->opts;
+    LcpOpts *o = fsm->lcp_opts;
     PppFrame *t = 0;
     t = init_net_buffer_entry(0);
     if (t == 0) {
@@ -405,7 +405,7 @@ s16 recv_lcp_config_request(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     s16 missing;
 
     status = 2;
-    opts = (LcpOpts *)fsm->opts;
+    opts = fsm->lcp_opts;
     remaining = msg->len;
     reply = NULL;
     opts->remote.got.mask = 0;
@@ -583,7 +583,7 @@ s16 parse_lcp_option(PppFrame **src, LcpOpts *opts, LcpSide *side, u8 *hdr, s16 
 PppFrame *build_lcp_config_request(PppFsm *c) {
     PppFrame *obj;
     LcpOpts *s;
-    s = c->opts;
+    s = c->lcp_opts;
     obj = 0;
     obj = init_net_buffer_entry(0);
     if (obj == 0) {
