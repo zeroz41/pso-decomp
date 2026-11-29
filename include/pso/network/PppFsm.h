@@ -84,6 +84,7 @@ struct PppFsm {
         struct IpcpConfig *ipcp_config;      /* IPCP */
         struct Ipv6cpConfig *ipv6cp_config;  /* IPV6CP */
         struct PppChap *chap;                /* CHAP */
+        PapOptions *pap;                     /* PAP */
     };
 };
 

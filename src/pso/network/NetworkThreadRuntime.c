@@ -366,7 +366,7 @@ void NetIPv6CPCancelTimer(PppFsm *entry) {
 }
 
 void ipv6cp_reset_options(PppFsm *o) {
-    Ipv6cpConfig *q = (Ipv6cpConfig *)o->opts;
+    Ipv6cpConfig *q = o->ipv6cp_config;
     q->local.requested = q->local.current;
     q->local.requested.words[2] = q->peer.current.words[0];
     q->local.requested.words[3] = q->peer.current.words[1];
@@ -379,7 +379,7 @@ void ipv6cp_reset_options(PppFsm *o) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 s16 recv_ipv6cp_config_reject(PppFsm *self, PppHeader *src, PppFrame *h) {
-    Ipv6cpConfig *m = (Ipv6cpConfig *)self->opts;
+    Ipv6cpConfig *m = self->ipv6cp_config;
     s32 cnt = src->len;
     s16 k;
     s32 r;
@@ -527,7 +527,7 @@ s16 recv_ipv6cp_config_request(PppFsm *self, PppHeader *src, PppFrame *h)
   s16 state;
   s16 res;
   Ipv6cpConfig *opts;
-  opts = (Ipv6cpConfig *)self->opts;
+  opts = self->ipv6cp_config;
   m = opts;
   cnt = src->len;
   state = 2;
@@ -663,7 +663,7 @@ PppFrame *build_ipv6cp_config_request(PppFsm *self) {
     Ipv6cpConfig *p;
     PppFrame *obj;
 
-    p = (Ipv6cpConfig *)self->opts;
+    p = self->ipv6cp_config;
     obj = 0;
     obj = init_net_buffer_entry(0);
     if (obj == NULL) {
