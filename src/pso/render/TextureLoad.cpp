@@ -587,8 +587,8 @@ relocate:
                 continue;
             }
             pos += v * 4;
-            if (*(u32 *)(buf + pos) != 0) {
-                *(u32 *)(buf + pos) += (uaddr) buf;
+            if (*(uaddr *)(buf + pos) != 0) {
+                *(uaddr *)(buf + pos) += (uaddr) buf;
             }
         }
     }
