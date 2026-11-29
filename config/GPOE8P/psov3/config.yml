@@ -5347,7 +5347,7 @@ force_active:
   - copy_network_info_cipher_block__FPUlPUl
   - copy_network_info_config_string__FPcPcUlUl
   - __as__18IndirectDrawRecordFR18IndirectDrawRecord
-  - copy_pair__11TBoss4Type3FPv
+  - copy_pair__14ModelFadeEntryFP14ModelFadeEntry
   - copy_env_sound_row__18TObjEnvSoundGlobalFP11EnvSoundRowP11EnvSoundRow
   - __as__Q220BattleMovementParams6ValuesFRCQ220BattleMovementParams6Values
   - copy_params__12TBoss1DragonFP29G_DragonBossActions_6x10_6x11

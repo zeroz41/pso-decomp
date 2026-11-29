@@ -140,7 +140,6 @@ struct TBoss4Type3 : public TObjEnemy {
     void destroy_parts();
     void create_particle_emitters();
     void set_action_from_table(s32 action);
-    void copy_pair(void* q);
     void set_anim_state(s32 index);
     void draw();
     static TBoss4Type3 *create(TBoss4FormSetData *set_data);
@@ -179,7 +178,12 @@ LAYOUT_ASSERT(Type3Offset_444, (offsetof(TBoss4Type3,node_positions) == 0x444));
 LAYOUT_ASSERT(Type3Offset_51c, (offsetof(TBoss4Type3,trail_samples) == 0x51c));
 LAYOUT_ASSERT(Type3Size, (sizeof(TBoss4Type3)==0x530));
 
-struct ModelFadeEntry { void *p; f32 f; };
-struct ModelFadeEntryBits { void *p; u32 w; };
+// A model set drawn faded: its model id table and its weight.
+struct ModelFadeEntry {
+    void *p;
+    f32 f;
+
+    void copy_pair(ModelFadeEntry *from);
+};
 
 #endif

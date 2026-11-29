@@ -523,22 +523,24 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
 }
 #pragma pop
 
-void TBoss4Type3::copy_pair(void* q) { *(u32 *)&this->m_name = *(u32*)((char*)q + 0x0); (*(f32 *)&this->m_flags) = *(f32*)((char*)q + 0x4); }
+
+void ModelFadeEntry::copy_pair(ModelFadeEntry *from) {
+    p = from->p;
+    f = from->f;
+}
 
 void TBoss4Type3::draw_faded_models() {
     ModelFadeEntry b;
     ModelFadeEntry a;
-    ModelFadeEntryBits tmp;
     ModelFadeEntry *pb = &b;
     a.p = boss4_type3_model_ids;
     a.f = fade;
     b.p = boss4_type3_index_table;
     b.f = 1.0f - a.f;
     if (a.f < 0.5f) {
-        tmp.p = boss4_type3_model_ids;
-        tmp.w = *(u32 *)&a.f;
-        ((TBoss4Type3 *)(&a))->copy_pair(pb);
-        ((TBoss4Type3 *)pb)->copy_pair(&tmp);
+        ModelFadeEntry tmp = a;
+        a.copy_pair(pb);
+        pb->copy_pair(&tmp);
     }
     this->draw_model_set((const s32 *)a.p, a.f);
     this->draw_model_set((const s32 *)b.p, b.f);
