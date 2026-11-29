@@ -10,7 +10,7 @@
 
 s32 dix_clear_links(void);
 s16 init_net_sockets(void);
-s16 forward_socket_op_by_handle(s16 id, u8 *a, u8 *b);
+s16 forward_socket_op_by_handle(s16 id, u8 *a, NetPacket *b);
 s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
 s32 dix_free_buffer(s16 id, u8 *pkt);
 s32 dix_update_multicast(s16 idx, s16 mode, u8 *data);
@@ -283,7 +283,7 @@ s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     return 0;
 }
 
-s16 forward_socket_op_by_handle(s16 id, u8 *a, u8 *b) {
+s16 forward_socket_op_by_handle(s16 id, u8 *a, NetPacket *b) {
     EthSocket *e;
     s32 sock;
 

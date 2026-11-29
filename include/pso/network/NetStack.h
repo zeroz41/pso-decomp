@@ -71,7 +71,7 @@ s32 ppp_link_event(s16 command);
 s16 ppp_output_protocol(s32 a, s32 b, u16 code, PppFrame *frame);
 void ppp_input_packet(PppFrame *frame);
 s16 reset_network_timer_list(void);
-s16 arp_resolve_and_send(s16 idx, void *name, void *pkt);
+s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt);
 s32 handler_table_term(void);
 s16 NetIPv4IsBroadcast(u32 address, s16 iface);
 void lobby_timer_start(PppFsmTimer *timer);
@@ -123,7 +123,7 @@ extern NetPacketPool lobby_udp_socket_table;
 u16 packet_ones_complement_sum(struct NetPacket *, s16); /* PppFraming.c */
 s32 dispatch_slot_a(s16, u8 *);                       /* NetArp.c */
 s32 dispatch_slot_b(s16, u8 *);                       /* NetArp.c */
-s16 forward_net_op(s16, u8 *, u8 *);                 /* NetArp.c */
+s16 forward_net_op(s16, u8 *, NetPacket *);                 /* NetArp.c */
 s16 *get_active_entry_by_index(s16);                 /* NetIpv4Route.c */
 Ipv4Route *AT_IP4_RouteSearch(u32 dst, u32 src);     /* NetIpv4Route.c */
 s16 NetIPv4IsInterfaceUp(s16);                       /* NetIpv4Route.c */
