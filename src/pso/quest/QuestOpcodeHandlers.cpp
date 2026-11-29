@@ -1354,7 +1354,7 @@ void qst_op_send_statistic() {
     TLobby::protocol_instance->send_statistic(qst_statistic_id, qst_statistic_arg1, qst_statistic_arg2, (u32 *)qst_args);
 }
 
-void qst_op_arg_pushs(int a0) { int old = qst_arg_count; qst_arg_count = old + 1; qst_args[old].i = a0; }
+void qst_op_arg_pushs(char *str) { int old = qst_arg_count; qst_arg_count = old + 1; qst_args[old].str = str; }
 
 void qst_op_arg_pusho(u16 a0) {
     qst_args[qst_arg_count++].p = &qst_function_table[a0];
