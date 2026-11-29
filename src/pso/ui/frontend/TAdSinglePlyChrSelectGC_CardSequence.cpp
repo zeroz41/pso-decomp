@@ -2649,7 +2649,7 @@ void init_timestamped_data(void) {
 }
 
 void TAdSinglePlyChrSelectGC::reset_save_header() {
-  volatile unsigned long long now;
+  DateStamp now;
   u64 serial_number;
   memset(system_save_payload, 0, 0x11C);
   system_save_payload->music_stream_gain = -0x32;
@@ -2660,8 +2660,8 @@ void TAdSinglePlyChrSelectGC::reset_save_header() {
   system_save_payload->surround_sound = 0;
   TAdPlayerLoadGC::reset_load_state(0, &serial_number);
   memmove(&system_save_payload->serial_number, &serial_number, sizeof(serial_number));
-  getDateStamp((DateStamp *)(&now));
-  DateToSeconds((DateStamp *)(&now), (int *)&system_save_payload->serial_seed);
+  getDateStamp(&now);
+  DateToSeconds(&now, (int *)&system_save_payload->serial_seed);
 }
 
 void init_fresh_character_card(void) {
