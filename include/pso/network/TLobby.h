@@ -98,7 +98,6 @@ struct TLobby : public TObject {
 
     static s32 is_idle();
     static void clear_counter();
-    static void clear_quest_state();
     static void reset_quest_counter();
     static void set_cleanup_flag();
     static void reset_door_state();

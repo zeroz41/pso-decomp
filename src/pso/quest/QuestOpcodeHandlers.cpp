@@ -52,6 +52,7 @@
 #include "pso/player/GuildCardSaveData.h"
 #include "pso/item/drop/TItemDropSub.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/OfflineGameScene.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/chat/SymbolChatPayload.h"
@@ -2665,7 +2666,7 @@ void qst_op_set_area_title() {
     set_area_title(title);
 }
 
-void qst_op_unset_ult_map(void) { TLobby::clear_quest_state(); }
+void qst_op_unset_ult_map(void) { clear_ult_map(); }
 
 void qst_op_set_ult_map() { set_ult_map(); }
 
@@ -5344,7 +5345,7 @@ void BattleMovementParams::bswap() {
 
 void PlayerTechniqueState::disable_techniques() { flags.set(2); }
 
-void set_ult_map(void) { lobby_online_ready_flag = 1; }
+void set_ult_map(void) { ult_map_flag = 1; }
 
 void TLobby::set_lobby_id(int a0) { current_lobby_id = a0; }
 

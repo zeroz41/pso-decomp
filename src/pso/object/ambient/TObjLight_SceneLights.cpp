@@ -298,7 +298,7 @@ void init_area_lights(void) {
     s32 area;
     if (light_entry_data != NULL) {
         area = get_current_floor_area();
-        if (is_online_ready() != 0) {
+        if (is_ult_map() != 0) {
             area += 48.0f;
         }
         __memcpy(&entry, &light_entry_data[area], sizeof(entry));

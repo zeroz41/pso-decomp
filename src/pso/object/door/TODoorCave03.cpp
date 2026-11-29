@@ -140,7 +140,7 @@ void TODoorCave03::destroy() {
 
 void TODoorCave03::load_resources() {
     BmlResource *resource;
-    if (enable_v2_features == 1 && is_online_ready() != 0) {
+    if (enable_v2_features == 1 && is_ult_map() != 0) {
         resource = new BmlResource(1, &door_cave03_a_resource_descriptor, 0, 0, NULL);
         bml_resource = resource;
         return;

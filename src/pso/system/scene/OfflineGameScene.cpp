@@ -172,7 +172,7 @@ void reset_quest_state() {
     TObjDoor::reset_instance();
     TLobby::set_cleanup_flag();
     TLobby::reset_quest_counter();
-    TLobby::clear_quest_state();
+    clear_ult_map();
 }
 
 
@@ -651,7 +651,7 @@ void set_view_count(int count) { camera_split_screen_selector = count; }
 
 void reset_view_count(void) { camera_split_screen_selector = 1; }
 
-void TLobby::clear_quest_state() { lobby_online_ready_flag = 0; }
+void clear_ult_map() { ult_map_flag = 0; }
 
 void TScene::set_scene(int scene) { scene_resource_index = scene; }
 

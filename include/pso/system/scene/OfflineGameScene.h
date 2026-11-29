@@ -19,6 +19,8 @@ void recreate_split_screen_players(void);
 // The number of views the screen is split into (1 = full screen).
 void set_view_count(int count);
 void reset_view_count(void);
+// Clears the flag set_ult_map sets (see is_ult_map).
+void clear_ult_map(void);
 // Splits the screen into count views, one camera per player.
 void set_split_screen_views(int count);
 

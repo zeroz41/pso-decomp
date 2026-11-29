@@ -6261,7 +6261,7 @@ force_active:
   - floor_resource_callbacks_selectors_19_20
   - floor_resource_callbacks_selectors_23_24_25_26_27
   - floor_resource_callbacks_selectors_28_29
-  - floor_scene_table
+  - ult_floor_scene_table
   - flush_pending__Fv
   - flush_pending_effect__13TBoss5GryphonFv
   - fly_nest_vertex_table
@@ -7976,7 +7976,7 @@ force_active:
   - floor_map_set_boss06
   - floor_map_set_boss07
   - floor_map_set_boss08
-  - offline_floor_scene_table
+  - normal_floor_scene_table
   - floor_map_set_acity00
   - floor_map_set_aforest01
   - floor_map_set_aforest02

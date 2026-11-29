@@ -1200,8 +1200,8 @@ u32 TLobby__data_80513D10[9];
 #pragma force_active on
 u8 lbl_80513D34[0x24];
 #pragma pop
-extern const char decoration_file_suffix_online[7] = "ad.dat";
-extern const char decoration_file_suffix_offline[6] = "d.dat";
+extern const char decoration_file_suffix_ult[7] = "ad.dat";
+extern const char decoration_file_suffix_normal[6] = "d.dat";
 
 void TSetManager::create() {
     new TSetManager(tl_02);
@@ -1232,10 +1232,10 @@ s32 load_map_decoration_rows(s32 map, s32 grp, s32 room) {
     if (r == NULL || map_set_areas[map].variants[grp].count - 1 < room) {
         return 0;
     }
-    if (is_online_ready() != 0) {
-        replace_file_extension(path, (char *)r->decoration_set_name, decoration_file_suffix_online);
+    if (is_ult_map() != 0) {
+        replace_file_extension(path, (char *)r->decoration_set_name, decoration_file_suffix_ult);
     } else {
-        replace_file_extension(path, (char *)r->decoration_set_name, decoration_file_suffix_offline);
+        replace_file_extension(path, (char *)r->decoration_set_name, decoration_file_suffix_normal);
     }
     size = get_resource_file_size(path);
     if (size < 0) {

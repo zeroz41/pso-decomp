@@ -22,6 +22,7 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/scene/OfflineGameScene.h"
 #include "pso/map/AreaEventSet.h"
 #include "pso/network/TLobbyAutoReply.h"
 #include "pso/quest/challenge/ChallengeMode.h"
@@ -359,7 +360,7 @@ void TLobby::free_objects() {
     TObjDoor::reset_instance();
     TLobby::set_cleanup_flag();
     TLobby::reset_quest_counter();
-    TLobby::clear_quest_state();
+    clear_ult_map();
 }
 
 void start_quest_mission(void) {

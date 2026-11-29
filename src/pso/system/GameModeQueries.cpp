@@ -12,11 +12,11 @@
 
 
 
-s32 is_online_ready() {
+s32 is_ult_map() {
     if (((s32) game_difficulty_selection == 3) && (get_episode() == EPISODE_1)) {
         return 1;
     }
-    if (get_online_ready_flag() != 0) {
+    if (get_ult_map_flag() != 0) {
         return 1;
     }
     return 0;

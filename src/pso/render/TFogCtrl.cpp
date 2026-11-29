@@ -32,7 +32,7 @@
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
-static const char fog_entry_online_file_name[] = "fogentry_a.dat";
+static const char fog_entry_ult_file_name[] = "fogentry_a.dat";
 const char *TFogCtrl_name = "TFogCtrl";
 const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
 }
@@ -115,9 +115,9 @@ void create_area_fog_ctrl(void) {
 
 void TFogCtrl::update_fog_entries() {
     s32 i;
-    if (is_online_ready() != 0) {
+    if (is_ult_map() != 0) {
         if (!(fog_update_flags & 2)) {
-            read_disc_file(fog_entry_online_file_name, fog_entry_array);
+            read_disc_file(fog_entry_ult_file_name, fog_entry_array);
             fog_update_flags |= 2;
         }
     } else if (fog_update_flags & 2) {
