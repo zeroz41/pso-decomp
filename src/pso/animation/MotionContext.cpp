@@ -113,10 +113,10 @@ void apply_motion_node_transform(NJS_OBJECT *node) {
 // Starts the first row of the current motion; each row holds `channels` key
 // pointers and then `channels` key counts.
 void set_motion_row_stride(s32 channels) {
-    s32 size = channels * 4;
+    s32 size = channels * sizeof(void *);
     u8 *row;
     current_motion_context->key_list_size = size;
-    current_motion_context->row_size = size + size;
+    current_motion_context->row_size = size + channels * sizeof(u32);
     row = current_motion_context->row;
     current_motion_context->keys = (void **)row;
     current_motion_context->key_counts = (u32 *)(row + current_motion_context->key_list_size);
