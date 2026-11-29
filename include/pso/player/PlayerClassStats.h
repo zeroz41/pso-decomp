@@ -7,6 +7,7 @@
 #include "pso/player/TPlyInventory.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/map/Episode.h"
+#include "pso/map/FloorArea.h"
 
 struct PlayerProfessionStatFactors { f32 hp; f32 tp; };
 
@@ -36,9 +37,9 @@ extern const f32 attack_marker_table_double_saber[4][3];
 extern const f32 twin_sword_male_marker_table[3][3];
 extern const f32 twin_sword_female_marker_table[3][3];
 extern const u8 attack_recovery_count_table[20][3];
-extern const s32 footstep_floor_table_default[36][5];
-extern const s32 footstep_floor_table_cast[36][5];
-extern const s32 footstep_floor_table_racast[36][5];
+extern const s32 footstep_floor_table_default[AREA_COUNT][5];
+extern const s32 footstep_floor_table_cast[AREA_COUNT][5];
+extern const s32 footstep_floor_table_racast[AREA_COUNT][5];
 extern const TObjMotionAction player_clamped_motion_actions_0[12];
 extern const TObjMotionAction player_clamped_motion_actions_1[12];
 extern const TObjMotionAction player_clamped_motion_actions_2[12];

@@ -163,8 +163,8 @@ f32 get_challenge_exp_multiplier(void) {
     return challenge_mode_state.exp_multiplier;
 }
 
-void unload_floor_resources(s32 selector) {
-    FloorResourceCallbacks *p = floor_resource_callback_tables[selector];
+void unload_floor_resources(s32 area) {
+    FloorResourceCallbacks *p = floor_resource_callback_tables[area];
     s32 n;
     s32 i;
     if (p != 0) {
@@ -177,8 +177,8 @@ void unload_floor_resources(s32 selector) {
         }
     }
 }
-s32 load_floor_resources(s32 selector) {
-    FloorResourceCallbacks *p = floor_resource_callback_tables[selector];
+s32 load_floor_resources(s32 area) {
+    FloorResourceCallbacks *p = floor_resource_callback_tables[area];
     void (*fn)();
     if (p == 0) {
         return 1;
@@ -598,7 +598,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_30[4] = {
     { 0, 0 },
 };
 
-FloorResourceCallbacks* floor_resource_callback_tables[36] = {
+FloorResourceCallbacks* floor_resource_callback_tables[AREA_COUNT] = {
     floor_resource_callbacks_selector_00,
     floor_resource_callbacks_selector_01,
     floor_resource_callbacks_selector_02,

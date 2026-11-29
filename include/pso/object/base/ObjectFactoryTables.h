@@ -1,6 +1,7 @@
 #ifndef PSO_OBJECT_BASE_OBJECTFACTORYTABLES_H
 #define PSO_OBJECT_BASE_OBJECTFACTORYTABLES_H
 #include "types.h"
+#include "pso/map/FloorArea.h"
 
 struct ObjectSetData;
 
@@ -13,6 +14,6 @@ struct ObjectFactoryEntry {
 };
 
 extern "C" {
-extern ObjectFactoryEntry* floor_object_factory_tables[36];
+extern ObjectFactoryEntry* floor_object_factory_tables[AREA_COUNT];
 }
 #endif

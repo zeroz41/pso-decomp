@@ -4,6 +4,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/object/TObjLuker.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/map/FloorArea.h"
 
 
 // Section ID names, indexed by a character's section id (TObjCMName, TAdPlyStatusGC).
@@ -13,7 +14,7 @@ const char *luker_stat_entry_ptr_table[] = {
 };
 
 // Text ids (text group 9) of the floor destination names, by floor area.
-const s32 floor_destination_text_id_table[36] = {
+const s32 floor_destination_text_id_table[AREA_COUNT] = {
     0x23, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A,
     0x0B, 0x0C, 0x0D, 0x24, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
     0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21,

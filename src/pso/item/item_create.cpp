@@ -573,7 +573,7 @@ s32 is_valid_drop_floor(s32 floor) {
     return 0;
 }
 s32 is_valid_area_id(s32 index) {
-    if ((index >= 0) && (index < 0x24)) {
+    if ((index >= 0) && (index < AREA_COUNT)) {
         return 1;
     }
     return 0;

@@ -18,7 +18,7 @@ static CameraBankFile camera_files_bo07[3] = { { "CommonCam.rel", 0x48 }, { "Bo0
 static CameraBankFile camera_files_bo08[3] = { { "CommonCam.rel", 0x48 }, { "Bo08OpCam.rel", 0xC }, { "Bo08EnCam.rel", 0x48 } };
 
 // Camera path banks per floor area (get_current_floor_area()), read by load_camera_banks.
-CameraBankList camera_path_bank_table[36] = {
+CameraBankList camera_path_bank_table[AREA_COUNT] = {
     { NULL, 0 }, { camera_files_common, 1 }, { camera_files_common, 1 }, { camera_files_common, 1 },
     { camera_files_common, 1 }, { camera_files_common, 1 }, { camera_files_common, 1 }, { camera_files_common, 1 },
     { camera_files_common, 1 }, { camera_files_common, 1 }, { camera_files_common, 1 }, { camera_files_bo01, 3 },

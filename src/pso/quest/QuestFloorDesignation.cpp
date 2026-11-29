@@ -113,7 +113,7 @@ void TLobby::rebuild_all(u8 *quest) {
 }
 
 void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s32 entities) {
-    if (floor > FLOOR_COUNT - 1 || area > 35) {
+    if (floor > FLOOR_COUNT - 1 || area > AREA_COUNT - 1) {
         return;
     }
     switch (mode) {

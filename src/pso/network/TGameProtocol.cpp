@@ -80,7 +80,7 @@ s32 dispatching_own_subcommand;
 struct game_command_header;
 u32 lbl_804C5238[10] = { 0 };
 
-u8 subcommand_area_masks[36] = {
+u8 subcommand_area_masks[AREA_COUNT] = {
     2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
     4, 4, 4, 1, 4, 4, 2, 4, 4, 4, 4, 4,
     4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,

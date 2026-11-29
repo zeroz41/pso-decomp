@@ -113,16 +113,16 @@ const TObjMotionAction *TObjPlayer::get_table_entry_by_clamped_index() {
 }
 
 s32 TObjPlayer::get_footstep_floor_index() {
-    s32 floor;
+    s32 area;
     const s32 (*table)[5];
-    floor = get_current_floor_area();
+    area = get_current_floor_area();
     table = player_footstep_floor_table[classify_action_state()];
-    if (floor == 0xE && TBoss4DarkFalz::get_instance_count() == 0) {
-        floor = 1;
+    if (area == 0xE && TBoss4DarkFalz::get_instance_count() == 0) {
+        area = 1;
     }
     {
         s32 surf = get_floor_surface_type();
-        return table[floor][surf];
+        return table[area][surf];
     }
 }
 

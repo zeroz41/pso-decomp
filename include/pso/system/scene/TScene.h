@@ -4,6 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
+#include "pso/map/FloorArea.h"
 
 struct SceneMaterialSection;
 struct NJS_OBJECT;
@@ -47,7 +48,7 @@ struct TextureWaveEntry {
 struct SceneNameIndex { char *name; s32 idx; };
 
 // Per area, whether players use the auxiliary surface flags there.
-struct SurfaceAreaTable { s32 enabled[36]; };
+struct SurfaceAreaTable { s32 enabled[AREA_COUNT]; };
 
 // The areas of the group-selection list, ended by -1 (a struct so it copies by value).
 struct GroupSelectionAreaList { s32 areas[8]; };

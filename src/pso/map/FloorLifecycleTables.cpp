@@ -1023,7 +1023,7 @@ FloorLifecycleEntry floor_lifecycle_callbacks_floor_33[6] = {
     { 0, 0 },
 };
 
-FloorLifecycleEntry* floor_lifecycle_callback_tables[36] = {
+FloorLifecycleEntry* floor_lifecycle_callback_tables[AREA_COUNT] = {
     floor_lifecycle_callbacks_floor_00,
     floor_lifecycle_callbacks_floor_01,
     floor_lifecycle_callbacks_floor_02,

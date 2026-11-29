@@ -4,6 +4,7 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/map/Episode.h"
+#include "pso/map/FloorArea.h"
 
 struct FloorMapSelection {
     s32 area;
@@ -44,9 +45,9 @@ struct TLobbyIds { s32 w[FLOOR_COUNT]; };
 // The boss warp destination of each floor, per episode.
 struct BossWarpDestinationTable { s32 by_episode[EPISODE_COUNT][FLOOR_COUNT]; };
 
-// The challenge-mode boss warp destinations, indexed by area id (episode 1 areas, then episode 2):
-// each entry is a floor of that area's episode.
-struct ChallengeBossWarpDestinationTable { s32 by_area[36]; };
+// The challenge-mode boss warp destinations, indexed by area id: each entry is a floor of that
+// area's episode.
+struct ChallengeBossWarpDestinationTable { s32 by_area[AREA_COUNT]; };
 
 void reset_story_select_state();
 void backup_story_select();

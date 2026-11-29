@@ -60,7 +60,7 @@ const char *env_sound_class_name = "TObjEnvSound";
 const char *env_sound_ex_class_name = "TObjEnvSoundEx";
 const char *env_sound_global_class_name = "TObjEnvSoundGlobal";
 
-const EnvSoundRow *environment_sound_tables_by_area[36] = {
+const EnvSoundRow *environment_sound_tables_by_area[AREA_COUNT] = {
     env_sound_table_pioneer2, env_sound_table_forest, env_sound_table_forest, env_sound_table_cave,
     env_sound_table_cave, env_sound_table_cave, env_sound_table_mine, env_sound_table_mine,
     env_sound_table_ruins, env_sound_table_ruins, env_sound_table_ruins, NULL,

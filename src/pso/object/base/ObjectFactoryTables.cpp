@@ -2094,7 +2094,7 @@ ObjectFactoryEntry object_factories_floor_33[20] = {
     { -1, 0, 250000.0f, 0 },
 };
 
-ObjectFactoryEntry* floor_object_factory_tables[36] = {
+ObjectFactoryEntry* floor_object_factory_tables[AREA_COUNT] = {
     object_factories_floor_00,
     object_factories_floor_01,
     object_factories_floor_02,

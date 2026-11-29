@@ -42,6 +42,9 @@ enum floor_area {
     AREA_TOWER                = 0x23,
 };
 
+// The number of area ids: the size of the per-area tables.
+enum area_count { AREA_COUNT = 36 };
+
 s32 is_warp_excluded_area(s32 area);
 s32 is_boss_area();
 void set_current_floor_area(s32 floor);

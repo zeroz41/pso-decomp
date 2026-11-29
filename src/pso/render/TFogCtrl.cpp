@@ -27,6 +27,7 @@
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXPixel.h>
 #include "pso/system/GameModeQueries.h"
+#include "pso/map/FloorArea.h"
 #undef PSO_SDK_COMPACT_MATH
 
 extern "C" {
@@ -44,7 +45,7 @@ extern const f32 fog_range_adjust_max_width = 640.0f;
 #define FOG_MAX (*(const f32 *)&fog_range_adjust_max_width)
 }
 
-s32 area_fog_row_table[36] = {
+s32 area_fog_row_table[AREA_COUNT] = {
     33, 1, 2, 3, 4, 5, 14, 15, 30, 31, 32, 23, 16, 34, 35, 34, 19, 47,
     96, 97, 98, 64, 65, 24, 25, 26, 27, 28, 40, 41, 66, 99, 100, 16, 73, 75,
 };

@@ -463,7 +463,7 @@ EnemyFactoryEntry enemy_factories_floor_30[3] = {
 };
 
 }
-EnemyFactoryEntry* enemy_factory_area_table[36] = {
+EnemyFactoryEntry* enemy_factory_area_table[AREA_COUNT] = {
     enemy_factories_floor_00,
     enemy_factories_floor_01,
     enemy_factories_floor_02,

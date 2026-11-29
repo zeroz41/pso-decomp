@@ -216,7 +216,7 @@ extern const char floor_map_name_aboss01[] = "map_aboss01";
 extern const char floor_map_name_aboss02[] = "map_aboss02";
 extern const char floor_map_name_aboss03[] = "map_aboss03";
 
-extern const s32 adventure_map_variation_count_table[36][2] = {
+extern const s32 adventure_map_variation_count_table[AREA_COUNT][2] = {
     { 1, 1 },
     { 1, 3 },
     { 1, 3 },
@@ -254,7 +254,7 @@ extern const s32 adventure_map_variation_count_table[36][2] = {
     { 1, 1 },
     { 1, 1 },
 };
-extern const s32 online_floor_map_variation_dimension_table[36][2] = {
+extern const s32 online_floor_map_variation_dimension_table[AREA_COUNT][2] = {
     { 1, 1 },
     { 1, 5 },
     { 1, 5 },
