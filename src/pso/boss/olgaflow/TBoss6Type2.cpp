@@ -470,7 +470,7 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
         VecCopy(&target, &position);
         target.x += 150.0f * sin_table_lookup(angle);
         target.z += 150.0f * cos_table_lookup(angle);
-        if (xyz_distance(&position, (Vec *)&boss6_arena_center) > 390.0f) {
+        if (xyz_distance(&position, &boss6_arena_center) > 390.0f) {
             angle2 = (s32) (65535.0f * (3.0517578e-05f * (f32) rand()));
             VecCopy(&target, &boss6_arena_center);
             target.x += 150.0f * sin_table_lookup(angle2);
