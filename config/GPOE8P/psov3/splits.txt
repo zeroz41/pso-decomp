@@ -2187,7 +2187,7 @@ pso/item/TItemTimerEvent.cpp:
 	.sdata2     start:0x805DAC78 end:0x805DAC84
 
 pso/weapon/WeaponAttackActionData.cpp:
-	.rodata     start:0x8043E828 end:0x8043E858
+	.rodata     start:0x8043E828 end:0x8043E854
 
 pso/weapon/WeaponSpecialSelection.cpp:
 	.text       start:0x8011E248 end:0x8011E2AC

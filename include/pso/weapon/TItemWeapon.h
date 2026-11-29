@@ -214,6 +214,11 @@ void reset_model_node_counter(void);
 // The model node the weapon draw callback is at (counted by increment_model_node_counter).
 int get_model_node_counter(void);
 
-struct SRankModelIds { s32 a; s32 b; s32 c; u16 d; u8 e; };
+// An S-rank weapon's model id for each of its motion types.
+struct SRankModelIds { u8 models[15]; };
+extern const SRankModelIds srank_weapon_model_ids;
+// The direction and colour of the light a weapon casts.
+extern Vec weapon_light_direction;
+extern NJS_ARGB weapon_light_color;
 
 #endif

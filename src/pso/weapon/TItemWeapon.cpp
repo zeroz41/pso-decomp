@@ -96,8 +96,8 @@ s32 TItemWeapon::is_mode_two_and_ready() {
 }
 
 void TItemWeapon::spawn_light_task() {
-    Vec direction = weapon_light_direction[0];
-    NJS_ARGB color = weapon_light_color[0];
+    Vec direction = weapon_light_direction;
+    NJS_ARGB color = weapon_light_color;
     new TActorLight(0.2f, &color, &direction, 1, owner, tl_07);
 }
 
@@ -1063,17 +1063,11 @@ void TItemWeapon::draw_weapon_at_joint(s8 joint) {
 void TItemWeapon::release_model() { memset(trails, 0, 16); clear_weapon_flags((uaddr)((void*)12)); TItemEquipBase::release_model(); }
 
 
-extern SRankModelIds srank_weapon_model_ids[];
 void TItemWeapon::request_equipped_model() {
     u8 v = this->get_item_group();
     if (v >= 0xAA) {
-        SRankModelIds t;
-        t.a = srank_weapon_model_ids[0].a;
-        t.b = srank_weapon_model_ids[0].b;
-        t.c = srank_weapon_model_ids[0].c;
-        t.d = srank_weapon_model_ids[0].d;
-        t.e = srank_weapon_model_ids[0].e;
-        v = ((u8 *)&t)[get_motion_type()];
+        SRankModelIds ids = srank_weapon_model_ids;
+        v = ids.models[get_motion_type()];
     }
     this->request_model_load(v);
     this->create_weapon_trail_effects();
