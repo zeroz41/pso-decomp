@@ -294,9 +294,9 @@ Vec TBoss2DeRolLe::mine_ground_targets[5];
 
 u32 *boss2_derolle_primary_color_targets[3];
 
-uaddr derolle_segment_joint_node_offsets[10];
+TBoss2JointMaterial *derolle_segment_joint_node_offsets[10];
 
-u32 *boss2_derolle_segment_color_targets[10];
+TBoss2JointMaterial *boss2_derolle_segment_color_targets[10];
 
 AttackParams *TBoss2DeRolLe::attack_params_table[3];
 NJS_ARGB derolle_capture_color;  // the body colour while it draws (derolle_begin_node_capture)
@@ -493,8 +493,8 @@ void TBoss2DeRolLe::load_resources() {
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
     for (i = 0; i < 10; i++) {
-        derolle_segment_joint_node_offsets[i] = (uaddr)(n->chunk_model->polygon_list + 4);
-        boss2_derolle_segment_color_targets[i] = (u32 *)(n->child->chunk_model->polygon_list + 4);
+        derolle_segment_joint_node_offsets[i] = (TBoss2JointMaterial *)(n->chunk_model->polygon_list + 4);
+        boss2_derolle_segment_color_targets[i] = (TBoss2JointMaterial *)(n->child->chunk_model->polygon_list + 4);
         n = n->sibling;
     }
     boss2_derolle_primary_color_targets[0] = (u32 *)(n->chunk_model->polygon_list + 4);
@@ -616,7 +616,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     for (j = 0; j < 10; j++) {
         VecCopy(&joint_positions[j], &v);
         pad_5B8[j] = -1;
-        joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j], (saddr)boss2_derolle_segment_color_targets[j]);
+        joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j], boss2_derolle_segment_color_targets[j]);
     }
     for (i = 0; i < 5; i++) {
         mines[i] = new TBoss2FloorMine(&part_group, id++, set++);
@@ -1666,7 +1666,7 @@ void TBoss2DeRolLe::update_pulsing_colors() {
         c = 0xFF000000;
         c |= v << 16;
         c |= v << 8;
-        *boss2_derolle_segment_color_targets[i] = SWAP_COLOR_HALVES(c);
+        boss2_derolle_segment_color_targets[i]->diffuse = SWAP_COLOR_HALVES(c);
     }
 }
 
