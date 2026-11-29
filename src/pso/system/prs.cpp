@@ -46,7 +46,7 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     dst_begin = out;
     dst_history = out;
     this->user_data = user_data;
-    window = (u8 *)0x80001800;
+    window = prs_output_window;
     for (;;) {
         if (error != 0) break;
         while (prs_read_control_bit()) {

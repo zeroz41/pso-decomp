@@ -20,6 +20,9 @@ public:
     u8 *src;
 };
 
+// The decoder's output window, 0x17FF bytes of the low memory the OS leaves free at 0x80001800.
+u8 prs_output_window[0x17FF] AT_ADDRESS(0x80001800);
+
 // PRS decoder with a 0x17FF-byte window (names inferred from behaviour).
 class PrsDecoder : public PrsReader {
 public:
