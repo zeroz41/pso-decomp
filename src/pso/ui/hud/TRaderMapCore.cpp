@@ -61,6 +61,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/RadarMapData.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/window/TWindowKeyBoardHard.h"
 #include "pso/math/MatrixReflect.h"
@@ -107,11 +108,6 @@ NJS_POINT2 get_follow_marker_position(TRaderMapCore *core);
 }
 void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos);
 #define RADAR_REGION_MAP ((struct RadarRegionMap *) TRaderMapCore::floor_map_resource)
-
-
-#define RADAR_MODEL_REGION_MAP ((RadarModelRegionMap *) TRaderMapCore::floor_map_resource)
-
-
 
 RadarBackdropColor radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
 RadarViewportRect radar_map_view_rect_table[3] = {
@@ -242,8 +238,8 @@ void TRaderMapCore::load_map_resources() {
 
 void TRaderMapCore::unload_floor_map() {
     NJS_TEXLIST *texlist;
-    RadarPieceMap *map_data;
-    map_data = (RadarPieceMap *)TRaderMapCore::floor_map_resource;
+    RadarRegionMap *map_data;
+    map_data = RADAR_REGION_MAP;
     if (map_data != NULL) {
         save_floor_discovery(get_current_floor(), map_data);
     }
@@ -945,20 +941,21 @@ void TRaderMapCore::set_target_flag() {
 
 void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos) {
     Vec v;
-    RadarModelRegion *r;
+    RadarRegion *r;
     s32 i;
-    if (RADAR_MODEL_REGION_MAP != NULL) {
-        r = RADAR_MODEL_REGION_MAP->regions;
-        for (i = 0; i < RADAR_MODEL_REGION_MAP->count; i++, r++) {
+    if (RADAR_REGION_MAP != NULL) {
+        r = RADAR_REGION_MAP->regions;
+        for (i = 0; i < RADAR_REGION_MAP->count; i++, r++) {
             if (!(r->flags & 2) && (r->flags & 1)) {
                 if (r->flags & 4) {
-                    v.x = r->x + r->model->m->b.x;
-                    v.y = r->y + r->model->m->b.y;
-                    v.z = r->z + r->model->m->b.z;
+                    const SceneModel *model = static_cast<SceneModel *>(r->model->model);
+                    v.x = r->x + model->center[0];
+                    v.y = r->y + model->center[1];
+                    v.z = r->z + model->center[2];
                 } else {
-                    v.x = r->x + r->model->m->a.x;
-                    v.y = r->y + r->model->m->a.y;
-                    v.z = r->z + r->model->m->a.z;
+                    v.x = r->x + r->model->chunk_model->center[0];
+                    v.y = r->y + r->model->chunk_model->center[1];
+                    v.z = r->z + r->model->chunk_model->center[2];
                 }
                 if (xz_distance_squared(&v, pos) < r->radius * r->radius) {
                     r->flags &= ~1;
@@ -1194,12 +1191,12 @@ void set_radar_marker_color(TRaderMapCore *unused, u32 color) {
 
 void TRaderMapCore::set_piece_flags(s32 piece_flags) {
     if (TRaderMapCore::floor_map_resource != 0) {
-        RadarPieceMap* m = (RadarPieceMap*)TRaderMapCore::floor_map_resource;
-        if (m->pieces != 0) {
-            RadarPiece* piece = m->pieces;
+        RadarRegionMap *m = RADAR_REGION_MAP;
+        if (m->regions != 0) {
+            RadarRegion *region = m->regions;
             s32 i;
-            for (i = 0; i < ((RadarPieceMap*)TRaderMapCore::floor_map_resource)->count; i++, piece++) {
-                piece->flags |= piece_flags;
+            for (i = 0; i < RADAR_REGION_MAP->count; i++, region++) {
+                region->flags |= piece_flags;
             }
         }
     }
@@ -1252,14 +1249,14 @@ s32 init_radar_floor_flags(s32 floor, RadarPieceInitMap *map) {
     return 1;
 }
 
-s32 TRaderMapCore::save_floor_discovery(int floor, RadarPieceMap *map) {
+s32 TRaderMapCore::save_floor_discovery(int floor, RadarRegionMap *map) {
     s16* saved = ((s16* *)&TRaderMapCore::floor_discovery_table)[floor];
     s16* p;
-    RadarPiece* piece;
+    RadarRegion *region;
     s32 i;
     if (saved != NULL) {
-        for (i = 0, piece = map->pieces, p = saved; i < map->count; i++, piece++, p++) {
-            *p = piece->flags;
+        for (i = 0, region = map->regions, p = saved; i < map->count; i++, region++, p++) {
+            *p = region->flags;
         }
     } else {
         return 0;

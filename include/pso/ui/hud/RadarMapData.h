@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/vector.h"
+#include "pso/system/NinjaTypes.h"
 
 struct GinjaModel;
 
@@ -18,35 +19,12 @@ typedef struct RadarPieceInitMap { RadarPieceInit *pieces; void *textures; s32 c
 
 struct RadarRegion {
     s16 id; s16 flags; f32 x, y, z;
-    u32 angles[3]; f32 fade, radius; void *model;
+    u32 angles[3]; f32 fade, radius; NJS_OBJECT *model;
 };
 
 struct RadarRegionMap { struct RadarRegion *regions; void *textures; s32 count; };
 
-struct RadarPiece {
-    s16 a;
-    s16 flags;
-    u8 rest[0x24];
-};
-
-struct RadarPieceMap {
-    RadarPiece* pieces;
-    s32 b;
-    s32 count;
-};
-
 struct RadarDot { f32 x, z, w; s16 c; s16 type; s32 color; };
-
-struct RadarModelBounds { u8 pad[8]; Vec a; Vec b; };
-
-struct RadarModelRef { void *p0; RadarModelBounds *m; };
-
-struct RadarModelRegion {
-    s16 id; s16 flags; f32 x, y, z;
-    u32 angles[3]; f32 fade, radius; RadarModelRef *model;
-};
-
-struct RadarModelRegionMap { RadarModelRegion *regions; void *textures; s32 count; };
 
 struct RadarBackdropColor { f32 r, g, b, a; };
 
