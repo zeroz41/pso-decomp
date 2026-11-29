@@ -73,15 +73,15 @@ void HelpItemStatCompareRow::set_value(s32 value) {
     this->value = value;
 }
 
-void HelpItemStatCompareRow::set_help_text(uaddr str) {
+void HelpItemStatCompareRow::set_help_text(const char *str) {
     s32 len;
 
     delete[] label;
     label = NULL;
-    if (str != 0U) {
-        len = (s32)measure_string_len((const char *)str);
+    if (str != NULL) {
+        len = (s32)measure_string_len(str);
         label = new char[len + 1];
-        strncpy(label, (const char *)str, (u32)len + 1);
+        strncpy(label, str, (u32)len + 1);
     }
 }
 

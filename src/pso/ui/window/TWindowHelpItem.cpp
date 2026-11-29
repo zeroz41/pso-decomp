@@ -532,12 +532,12 @@ void TWindowHelpItem::init_help_texts() {
     ata_row = (HelpItemStatCompareRow *)(this->get_array_entry(3));
     evp_row = (HelpItemStatCompareRow *)(this->get_array_entry(4));
     lck_row = (HelpItemStatCompareRow *)(this->get_array_entry(5));
-    atp_row->set_help_text((saddr) (TWindowSubStatusDisp::get_message_10(0x83)));
-    dfp_row->set_help_text((saddr) (TWindowSubStatusDisp::get_message_10(0x84)));
-    mst_row->set_help_text((saddr) (TWindowSubStatusDisp::get_message_10(0x85)));
-    ata_row->set_help_text((saddr) (TWindowSubStatusDisp::get_message_10(0x86)));
-    evp_row->set_help_text((saddr) (TWindowSubStatusDisp::get_message_10(0x87)));
-    lck_row->set_help_text((saddr) (TWindowSubStatusDisp::get_message_10(0x88)));
+    atp_row->set_help_text(TWindowSubStatusDisp::get_message_10(0x83));
+    dfp_row->set_help_text(TWindowSubStatusDisp::get_message_10(0x84));
+    mst_row->set_help_text(TWindowSubStatusDisp::get_message_10(0x85));
+    ata_row->set_help_text(TWindowSubStatusDisp::get_message_10(0x86));
+    evp_row->set_help_text(TWindowSubStatusDisp::get_message_10(0x87));
+    lck_row->set_help_text(TWindowSubStatusDisp::get_message_10(0x88));
 }
 
 void TWindowHelpItem::update_requirements() {
@@ -675,11 +675,11 @@ void TWindowHelpItem::show_weapon_attributes() {
         c = (HelpItemStatCompareRow *)(get_array_entry(2));
         d = (HelpItemStatCompareRow *)(get_array_entry(3));
         e = (HelpItemStatCompareRow *)(get_array_entry(4));
-        a->set_help_text((saddr)native_attribute_label);
-        b->set_help_text((saddr)abeast_attribute_label);
-        c->set_help_text((saddr)machine_attribute_label);
-        d->set_help_text((saddr)dark_attribute_label);
-        e->set_help_text((saddr)"Hit");
+        a->set_help_text(native_attribute_label);
+        b->set_help_text(abeast_attribute_label);
+        c->set_help_text(machine_attribute_label);
+        d->set_help_text(dark_attribute_label);
+        e->set_help_text("Hit");
         a->set_flag0_bit20();
         b->set_flag0_bit20();
         c->set_flag0_bit20();
@@ -806,11 +806,11 @@ void TWindowHelpItem::update_resistance_rows() {
         c = (HelpItemStatCompareRow *)(get_array_entry(2));
         d = (HelpItemStatCompareRow *)(get_array_entry(3));
         e = (HelpItemStatCompareRow *)(get_array_entry(4));
-        a->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0x89));
-        b->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0x8A));
-        c->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0x8B));
-        d->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0x8C));
-        e->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0x8D));
+        a->set_help_text(TWindowSubStatusDisp::get_message_10(0x89));
+        b->set_help_text(TWindowSubStatusDisp::get_message_10(0x8A));
+        c->set_help_text(TWindowSubStatusDisp::get_message_10(0x8B));
+        d->set_help_text(TWindowSubStatusDisp::get_message_10(0x8C));
+        e->set_help_text(TWindowSubStatusDisp::get_message_10(0x8D));
         a->set_value(pl->get_efr());
         b->set_value(pl->get_eic());
         c->set_value(pl->get_eth());
@@ -887,9 +887,9 @@ void TWindowHelpItem::show_mag_growth() {
     sy = (HelpItemStatCompareRow *)get_array_entry(1);
     iq = (HelpItemStatCompareRow *)get_array_entry(2);
     up = (WindowTextEntry *)get_array_entry(0xF);
-    lv->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0xA2));
-    sy->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0xA3));
-    iq->set_help_text((uaddr)TWindowSubStatusDisp::get_message_10(0xA4));
+    lv->set_help_text(TWindowSubStatusDisp::get_message_10(0xA2));
+    sy->set_help_text(TWindowSubStatusDisp::get_message_10(0xA3));
+    iq->set_help_text(TWindowSubStatusDisp::get_message_10(0xA4));
     sy->set_flag0_bit20();
     lv->set_value(mag.get_level());
     sy->set_value(mag.get_synchro());
