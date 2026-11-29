@@ -1,5 +1,6 @@
 // VERSUS02's (and RUINS01/02's) scene hooks in area_initializer_dispatch_table (FloorTransition.cpp): cleanup, then init.
 #include "pso/map/area/AreaScene.h"
+#include "pso/map/Episode.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
@@ -41,7 +42,7 @@ s32 init_temple_area(void) {
     debug_area_hook(0);
     if (is_split_screen() != 0) {
         play_area_music("r_b.adx");
-    } else if (TLobby::get_episode() == EPISODE_2) {
+    } else if (get_episode() == EPISODE_2) {
         init_music_sequencer(7);
     }
     return 1;

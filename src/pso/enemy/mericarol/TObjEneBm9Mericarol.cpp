@@ -14,6 +14,7 @@
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/render/ChunkModelDraw.h"
@@ -1176,7 +1177,7 @@ void TObjEneBm9Mericarol::render() {
     if (this->mode == 0xC) {
         return;
     }
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         if (get_current_floor_area() == AREA_TOWER) {
             detail = classify_actor_view_detail(600.0f, 600.0f, 20.0f);
         } else {

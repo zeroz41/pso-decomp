@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
+#include "pso/map/Episode.h"
 #include "pso/quest/TQuestListOffline.h"
 #include "pso/quest/StoryQuestProgress.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -89,7 +90,7 @@ TQuestListOffline::TQuestListOffline(TObject *parent, TShopWindowBase *sequence,
     on_cancel = NULL;
     on_accept = NULL;
     on_download = NULL;
-    if (TLobby::get_episode() == EPISODE_1) {
+    if (get_episode() == EPISODE_1) {
         quests = offline_quest_catalog_ep1;
     } else {
         quests = offline_quest_entries;

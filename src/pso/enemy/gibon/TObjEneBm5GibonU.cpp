@@ -27,6 +27,7 @@ struct NJS_OBJECT;
 #include "pso/system/SoundEffect.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
@@ -350,7 +351,7 @@ void TObjEneBm5GibonU::render() {
             camera_fades[cam].update();
             fade = camera_fades[cam].updateFromCamera(&body_center);
         }
-        if (TObjEneDD::is_online() != 0) {
+        if (is_online() != 0) {
             vis = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 20.0f);
         } else if (update_object_view_visibility(400.0f, 20.0f) != 0) {
             vis = 1;

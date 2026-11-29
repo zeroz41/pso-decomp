@@ -15,6 +15,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/enemy/fly/TObjEneBm3Fly.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/fly/TObjEneBm3FlyNest.h"
 #include "pso/math/MatrixReflect.h"
@@ -984,7 +985,7 @@ void TObjEneBm3FlyNest::render() {
     }
     drawn = 0;
     if (mode != 9) {
-        if (TObjEneDD::is_online() != 0) {
+        if (is_online() != 0) {
             res = classify_actor_view_detail(25.0f + view_detail_near_depth, 50.0f + view_detail_far_depth, 120.0f);
         } else if (update_object_view_visibility(500.0f, 120.0f) != 0) {
             res = 1;

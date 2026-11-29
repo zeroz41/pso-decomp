@@ -20,6 +20,7 @@
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoaReal.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
@@ -1688,7 +1689,7 @@ void TObjEneMe3SinowZoa::render() {
     is_alternate_variant();
     if (this->behavior_flags & 2) {
         mode = 0;
-    } else if (TObjEneDD::is_online() != 0) {
+    } else if (is_online() != 0) {
         mode = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         mode = 1;

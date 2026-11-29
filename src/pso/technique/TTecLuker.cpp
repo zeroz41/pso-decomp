@@ -1,4 +1,5 @@
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/map/Episode.h"
 #include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/SoundEffect.h"
@@ -30,7 +31,6 @@
 #include "pso/item/TItemList.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/map/FloorMapSelection.h"
@@ -292,7 +292,7 @@ void TTecLuker::run_task() {
                 return;
             }
             traveller_player->telepipe.flags.set_bits(owner_id);
-            if (TLobby::get_episode() == EPISODE_2) {
+            if (get_episode() == EPISODE_2) {
                 send_6x21_inter_level_warp(traveller_player, 0);
             } else {
                 send_6x21_inter_level_warp(traveller_player, 0);
@@ -307,14 +307,14 @@ void TTecLuker::run_task() {
             if (p != NULL) {
                 if (is_split_screen() != 0) {
                     p->telepipe.flags.set_bits(owner_id);
-                    if (TLobby::get_episode() == EPISODE_2) {
+                    if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
                     } else {
                         send_6x21_inter_level_warp(p, 0);
                     }
                 } else if (p->obj_isState3_324() != 0) {
                     p->telepipe.flags.set_bits(owner_id);
-                    if (TLobby::get_episode() == EPISODE_2) {
+                    if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
                     } else {
                         send_6x21_inter_level_warp(p, 0);

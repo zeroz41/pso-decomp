@@ -25,6 +25,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/stelth/TObjEneMe3StelthReal.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
@@ -1579,7 +1580,7 @@ void TObjEneMe3Stelth::render() {
     is_alternate_variant();
     if (behavior_flags & 2) {
         mode = 0;
-    } else if (TObjEneDD::is_online() != 0) {
+    } else if (is_online() != 0) {
         mode = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         mode = 1;

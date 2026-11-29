@@ -8,6 +8,11 @@ s32 is_game_quest_active();
 s32 is_challenge_quest_active(void);
 s32 get_game_play_mode(void);
 s32 is_online_ready();
+// TObjPlayer::is_online and TObjCityDoor_Lobby::is_offline_game are separate members with the same names.
+// Nonzero while online (lobby or game).
+s32 is_online();
+// Nonzero during an offline game.
+s32 is_offline_game();
 s32 is_camera_ctrl_active();
 
 #endif

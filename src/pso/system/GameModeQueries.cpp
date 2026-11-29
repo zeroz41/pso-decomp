@@ -1,8 +1,8 @@
 #include "types.h"
 #include "pso/quest/challenge/TChallenge4P.h"
+#include "pso/map/Episode.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/TObjPlayer.h"
@@ -13,7 +13,7 @@
 
 
 s32 is_online_ready() {
-    if (((s32) game_difficulty_selection == 3) && (TLobby::get_episode() == EPISODE_1)) {
+    if (((s32) game_difficulty_selection == 3) && (get_episode() == EPISODE_1)) {
         return 1;
     }
     if (get_online_ready_flag() != 0) {

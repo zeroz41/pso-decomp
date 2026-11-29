@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/map/FloorTransition.h"
+#include "pso/map/Episode.h"
 #include "pso/object/TObjChallenge4PRetry.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
@@ -126,7 +127,7 @@ s32 select_area_entrance(FloorTransition *transition) {
     if (transition->state_flags & 1) {
         return 2;
     }
-    if ((TLobby::get_episode() == EPISODE_1) && (get_floor_area(transition->previous_floor) == AREA_VOL_OPT)) {
+    if ((get_episode() == EPISODE_1) && (get_floor_area(transition->previous_floor) == AREA_VOL_OPT)) {
         switch (get_floor_area(transition->current_floor)) {
         case AREA_RUINS1:
         case AREA_RUINS2:

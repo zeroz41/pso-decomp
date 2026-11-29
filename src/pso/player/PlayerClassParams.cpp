@@ -1,4 +1,5 @@
 #include "pso/player/PlayerAttackParams.h"
+#include "pso/map/Episode.h"
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerLevelTable.h"
 #include "pso/item/InventoryEntryCopy.h"
@@ -72,27 +73,27 @@ s32 TObjPlayer::get_hurt_protection_ticks() {
 }
 
 s32 TObjPlayer::get_offline_city_arrival_yaw() {
-    return offline_city_arrival_yaws[TLobby::get_episode()];
+    return offline_city_arrival_yaws[get_episode()];
 }
 
 const Vec *TObjPlayer::get_offline_city_arrival_position() {
-    return &offline_city_arrival_positions[TLobby::get_episode()];
+    return &offline_city_arrival_positions[get_episode()];
 }
 
 s32 TObjPlayer::get_guild_return_yaw() {
-    return guild_return_yaw_by_episode[TLobby::get_episode()];
+    return guild_return_yaw_by_episode[get_episode()];
 }
 
 const Vec *TObjPlayer::get_guild_return_position() {
-    return guild_return_position_table_by_episode[TLobby::get_episode()] + this->get_entity_id();
+    return guild_return_position_table_by_episode[get_episode()] + this->get_entity_id();
 }
 
 s32 TObjPlayer::get_hospital_yaw() {
-    return hospital_yaw_by_episode[TLobby::get_episode()];
+    return hospital_yaw_by_episode[get_episode()];
 }
 
 u8 *TObjPlayer::get_hospital_position() {
-    return (u8 *)hospital_position_table_by_episode[TLobby::get_episode()] + (this->get_entity_id() * 0xC);
+    return (u8 *)hospital_position_table_by_episode[get_episode()] + (this->get_entity_id() * 0xC);
 }
 
 const TPlyInventoryItem *get_class_starting_inventory(s8 cls) {

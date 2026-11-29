@@ -2,6 +2,7 @@
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/CollisionActorLookup.h"
+#include "pso/map/Episode.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/npc/TObjNpcEnemy.h"
@@ -11,6 +12,7 @@
 #include "pso/camera/TCameraCtrl.h"
 
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 
@@ -634,7 +636,7 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
             targets.records[0].flag = 0;
             if (TObjEneDD::check_v2_mode() != 0) {
                 TTecGrants::create(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
-            } else if (TLobby::get_episode() == EPISODE_2) {
+            } else if (get_episode() == EPISODE_2) {
                 TTecGiZonde::create(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
             } else {
                 TTecRaFoie::create_ex(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
@@ -1318,7 +1320,7 @@ void TObjEneRe4Sorcerer::render() {
     fading = camera_fade->updateFromCamera(&body_center);
     if (!(behavior_flags & 2)) {
         detail = 0;
-    } else if (TObjEneDD::is_online() != 0) {
+    } else if (is_online() != 0) {
         detail = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         detail = 1;

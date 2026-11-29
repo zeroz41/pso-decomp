@@ -28,6 +28,7 @@
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/goldragon/DragonAttackRange.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/boss/galgryphon/TBoss5GryphonSnarl.h"
 #include "pso/boss/galgryphon/TBoss5GryphonDemo.h"
@@ -602,7 +603,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     this->particles[1] = NULL;
     this->particles[2] = NULL;
     this->mode = 0;
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         if (this->update_lobby_state() != 0) {
             this->run_mode = 0;
         } else {
@@ -653,7 +654,7 @@ void TBoss5Gryphon::run_task() {
         queue_destruction();
         return;
     }
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         run_mode = this->run_mode;
         if (update_lobby_state() != 0) {
             this->run_mode = 0;

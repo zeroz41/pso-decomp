@@ -1,4 +1,5 @@
 #include "pso/system/memory.h"
+#include "pso/map/Episode.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/map/MapSetArchive.h"
@@ -222,18 +223,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case MAIN_PHASE_ONLINE:
-        if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
+        if ((get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
             return 3;
         }
         return 2;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_split_screen() == 1) {
-            if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
+            if ((get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
                 return 3;
             }
             return 2;
         }
-        if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
+        if ((get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
             return 1;
         }
         return 0;

@@ -13770,7 +13770,7 @@ force_active:
   - process_download_entry__12TQuestListVMFv
   - process_key_input__19TWindowKeyBoardHardFUc
   - process_keyboard_input__17TObjItemNameEntryFv
-  - process_lobby_action_14__18TObjCityDoor_LobbyFv
+  - draw_door__18TObjCityDoor_LobbyFv
   - process_trade_target__10TObjPlayerFP9TItemData
   - profanity_word_table
   - project_step_to_ground__14TObjEneIllGillFl

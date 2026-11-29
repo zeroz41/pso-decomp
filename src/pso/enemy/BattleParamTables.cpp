@@ -1,8 +1,9 @@
 #include "pso/system/CharacterSaveRecordLookup.h"
+#include "pso/map/Episode.h"
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include "pso/network/TProtocol.h"
-#include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/BattleParameters.h"
@@ -51,7 +52,7 @@ void load_battle_param_entry(void) {
   BattleParameterBank *dst;
   BattleParameterBank *bank;
   name = "BattleParamEntry.dat";
-  if (TObjEneDD::is_online() != 0)
+  if (is_online() != 0)
   {
     name = "BattleParamEntry_on.dat";
   }
@@ -62,7 +63,7 @@ void load_battle_param_entry(void) {
   if (battle_param_episode == EPISODE_2)
   {
     name = "BattleParamEntry_lab.dat";
-    if (TObjEneDD::is_online() != 0)
+    if (is_online() != 0)
     {
       name = "BattleParamEntry_lab_on.dat";
     }
@@ -298,7 +299,7 @@ void update_battle_params() {
     old_difficulty = battle_parameter_difficulty;
     old_episode = battle_param_episode;
     set_battle_param_difficulty(game_difficulty_selection);
-    set_battle_param_episode(TLobby::get_episode());
+    set_battle_param_episode(get_episode());
     if ((battle_parameter_difficulty != old_difficulty) || (battle_param_episode != old_episode)) {
         load_battle_param_entry();
     }
@@ -328,7 +329,7 @@ void alloc_battle_param_tables(void) {
     battle_param_resistances = bank->resistances;
     battle_param_movement = bank->movement;
     set_battle_param_difficulty(game_difficulty_selection);
-    set_battle_param_episode(TLobby::get_episode());
+    set_battle_param_episode(get_episode());
     load_battle_param_entry();
     override_enemy_bp_index = 0;
 }
@@ -380,7 +381,7 @@ void player_stats::bswap() {
     bswap_32(reinterpret_cast<u32 *>(&meseta));
 }
 
-s32 TLobby::get_episode() {
+s32 get_episode() {
     return selected_episode;
 }
 

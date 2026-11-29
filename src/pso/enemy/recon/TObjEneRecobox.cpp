@@ -30,6 +30,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 
@@ -746,7 +747,7 @@ void TObjEneRecobox::render() {
         camera_mode = TCameraCtrl::get_camera_mode();
     }
     if (!(status_flags & 1)) {
-        if (TObjEneDD::is_online() != 0) {
+        if (is_online() != 0) {
             view_detail = this->classify_actor_view_detail(25.0f + view_detail_near_depth, 50.0f + view_detail_far_depth, 120.0f);
         } else if (this->update_object_view_visibility(500.0f, 120.0f) != 0) {
             view_detail = 1;

@@ -11,9 +11,9 @@ struct TObjCityDoor_Lobby : public TObjBase {
     virtual ~TObjCityDoor_Lobby();
     virtual void dispatch_lobby_action();
     void build_door_collision_triangles();
-    void process_lobby_action_14();
-    // Only in offline games (TObjEneDD::is_offline_game) are the door drawn and its
-    // collision built.
+    void draw_door();
+    // In offline games (::is_offline_game) render draws the door and dispatch_lobby_action builds its
+    // collision; otherwise dispatch_lobby_action draws it.
     s32 is_offline_game();
     virtual void render();
     virtual void run_task();

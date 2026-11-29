@@ -1,4 +1,5 @@
 #include "pso/npc/TObjNpcKenkyu.h"
+#include "pso/map/Episode.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/object/TObjControl.h"
 #include "types.h"
@@ -9,7 +10,6 @@
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/network/TLobby.h"
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/ui/window/TWindowShop.h"
@@ -233,14 +233,14 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
     mode = get_game_play_mode();
     switch (mode) {
     case 1:
-        if (TLobby::get_episode() == EPISODE_1) {
+        if (get_episode() == EPISODE_1) {
             entries = quest_list_challenge_stage_table;
         } else {
             entries = quest_list_challenge2_stage_table;
         }
         text_group = 0xF;
         count = calc_min_challenge_progress() + 1;
-        episode = TLobby::get_episode();
+        episode = get_episode();
         limit = 5;
         if (episode == EPISODE_1) {
             limit = 9;

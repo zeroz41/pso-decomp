@@ -13,6 +13,7 @@
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
@@ -1774,7 +1775,7 @@ void TObjEneMe1Canadin::render() {
     }
     if (status_flags & 0x400000) {
         detail = 0;
-    } else if (TObjEneDD::is_online() != 0) {
+    } else if (is_online() != 0) {
         detail = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         detail = 1;

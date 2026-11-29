@@ -6,6 +6,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/render/TextureState.h"
 #include <stddef.h>
 #include "pso/player/PlayerAttackParams.h"
@@ -1089,7 +1090,7 @@ void TObjEneBm3Fly::render() {
     if (this->status_flags & BM3_FLY_HIDDEN) {
         return;
     }
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         kind = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, (15.0f));
     } else if (this->update_object_view_visibility((4e+02f), (15.0f)) != 0) {
         kind = 1;

@@ -17,6 +17,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/camera/TCameraCtrl.h"
 
 #include "pso/object/base/TObjMotion.h"
@@ -958,11 +959,11 @@ void TObjEneDD::render_minimap_dot() {
     }
 }
 
-s32 TObjEneDD::is_online() {
+s32 is_online() {
     return get_main_phase() == MAIN_PHASE_ONLINE;
 }
 
-s32 TObjEneDD::is_offline_game() {
+s32 is_offline_game() {
     return (u8) (get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
 }
 

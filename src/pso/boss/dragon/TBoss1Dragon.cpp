@@ -41,6 +41,7 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjChara.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/math/MatrixReflect.h"
@@ -777,7 +778,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->controller_input = &controller_input_state.controllers[2];
     this->lobby_state_locked = 0;
     this->mode = 0;
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;
         } else {
@@ -841,7 +842,7 @@ void TBoss1Dragon::run_task() {
     if ((s32) this->player_controlled != 0) {
         this->hold_captured_player();
         this->controlTimer = (s32) (this->controlTimer + 1);
-    } else if ((TObjEneDD::is_online() != 0) && ((s32) this->lobby_state_locked == 0)) {
+    } else if ((is_online() != 0) && ((s32) this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;
@@ -1922,7 +1923,7 @@ void TBoss1Dragon::init_control_mode() {
     }
     this->controlTimer = 0x96;
     this->controller_input = &controller_input_state.controllers[0];
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         if (boss1_dragon_control_client_id == 0xFFFF) {
             id = this->find_player_on_floor();
         } else {

@@ -4,6 +4,7 @@
 #include "pso/enemy/sorcerer/TObjEneRe4Sorcerer.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/TextureState.h"
 #include "pso/player/TObjPlayer.h"
@@ -517,7 +518,7 @@ void TObjEneRe4Bit::render() {
         render_demo();
         return;
     }
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online() != 0) {
         range = view_detail_far_depth;
     } else {
         range = 400.0f;

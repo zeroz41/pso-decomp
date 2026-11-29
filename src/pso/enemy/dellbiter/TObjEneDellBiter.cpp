@@ -18,6 +18,7 @@
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter.h"
 #include "pso/player/TObjPlayer.h"
@@ -1453,7 +1454,7 @@ void TObjEneDellBiter::render() {
     }
     if (flags & 1) {
         vis = 0;
-    } else if (TObjEneDD::is_online() != 0) {
+    } else if (is_online() != 0) {
         if (get_current_floor_area() == AREA_TOWER) {
             vis = classify_actor_view_detail(600.0f, 600.0f, 15.0f);
         } else {
