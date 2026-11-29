@@ -3,6 +3,7 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/system/NinjaTypes.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/system/task/TObject.h"
 
 // Base of the screen fade tasks: alpha moves towards its end value and the
@@ -16,9 +17,9 @@ public:
     virtual ~TScreenFade();
     f32 alpha;
     union {
-        s32 packed_color; // color[] as one word
+        s32 packed_color; // color as one word
         NJS_COLOR fade_color;
-        u8 color[4];
+        RgbaBytes color;
     };
 };
 

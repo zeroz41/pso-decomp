@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include "types.h"
+#include "pso/system/ByteOrder.h"
 #include <dolphin/mtx/GeoTypes.h>
 
 // Ninja texture list: `nbTexture` names, each naming one texture
@@ -187,13 +188,21 @@ extern "C" {
 void copy_model_node(NJS_OBJECT *dst, const NJS_OBJECT *src);
 #endif
 
-// Ninja byte colour; on this big-endian target the bytes of the ARGB word are a, r, g, b.
+// The bytes of a Ninja ARGB colour word, alpha in its top byte. In memory they are a, r, g, b on a big-endian CPU
+// and b, g, r, a (Ninja's BGRA) on a little-endian one.
 typedef struct NJS_BGRA NJS_BGRA;
 struct NJS_BGRA {
+#if PSO_LITTLE_ENDIAN
+    u8 b;
+    u8 g;
+    u8 r;
+    u8 a;
+#else
     u8 a;
     u8 r;
     u8 g;
     u8 b;
+#endif
 };
 
 // Ninja colour: one packed ARGB word or its bytes.

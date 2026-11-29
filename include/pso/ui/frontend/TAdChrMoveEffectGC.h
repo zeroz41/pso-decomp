@@ -4,20 +4,21 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/render/RgbaColor.h"
 
 // What setup_move_effect_params hands to every entry: where it starts and ends, its colour at
 // each end (RGBA) and its size.
 struct ChrMoveEffectParams {
     NJS_POINT2 start;
     NJS_POINT2 end;
-    u8 start_color[4];
-    u8 end_color[4];
+    RgbaBytes start_color;
+    RgbaBytes end_color;
     NJS_POINT2 size;
 };
 
 struct ChrMoveEffectEntry : public ChrMoveEffectParams {
     NJS_POINT2 current;
-    u8 current_color[4];
+    RgbaBytes current_color;
     u8 alpha;
     u8 pad_2D[3];
     u32 flags;          // bit 0: moving

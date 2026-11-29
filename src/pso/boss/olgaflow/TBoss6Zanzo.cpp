@@ -61,7 +61,7 @@ void TBoss6Zanzo::draw_trail() {
     f32 next_alpha;
     s32 drawn;
     s32 i;
-    u32 colors[4];
+    RgbaColor colors[4];
     NJS_POINT3COL quad;
     Vec positions[4];
 
@@ -81,7 +81,7 @@ void TBoss6Zanzo::draw_trail() {
             if (frame == end - 1 || frame[1].active == 0) {
                 next_alpha = 0.0f;
             }
-            quad.col = colors;
+            quad.col = &colors[0].color;
             quad.tex = NULL;
             quad.num = 4;
             quad.p = positions;
@@ -90,25 +90,25 @@ void TBoss6Zanzo::draw_trail() {
                 {
                     Boss6TrailPoint *p = &prev->points[i];
                     copy4(&colors[0], &p->color);
-                    ((u8 *)colors)[3] = prev_alpha * ((const u8 *)&p->color)[3];
+                    colors[0].rgba.a = prev_alpha * p->color.rgba.a;
                     VecCopy(&positions[0], &p->position);
                 }
                 {
                     Boss6TrailPoint *p = prev->points + i + 1;
                     copy4(&colors[1], &p->color);
-                    ((u8 *)colors)[7] = prev_alpha * ((const u8 *)&p->color)[3];
+                    colors[1].rgba.a = prev_alpha * p->color.rgba.a;
                     VecCopy(&positions[1], &p->position);
                 }
                 {
                     Boss6TrailPoint *p = frame->points + i + 1;
                     copy4(&colors[2], &p->color);
-                    ((u8 *)colors)[11] = next_alpha * ((const u8 *)&p->color)[3];
+                    colors[2].rgba.a = next_alpha * p->color.rgba.a;
                     VecCopy(&positions[2], &p->position);
                 }
                 {
                     Boss6TrailPoint *p = &frame->points[i];
                     copy4(&colors[3], &p->color);
-                    ((u8 *)colors)[15] = next_alpha * ((const u8 *)&p->color)[3];
+                    colors[3].rgba.a = next_alpha * p->color.rgba.a;
                     VecCopy(&positions[3], &p->position);
                 }
                 draw_tri_fan_3d(&quad, 4, 7);

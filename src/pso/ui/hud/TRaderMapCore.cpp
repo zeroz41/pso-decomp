@@ -8,6 +8,7 @@
 #include "pso/render/GinjaMaterial.h"
 #include "pso/render/GinjaModel.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/render/GinjaView.h"
 #include "pso/render/ChunkMaterialState.h"
 #include "types.h"
@@ -625,15 +626,15 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
     NJS_POINT2 pos[4];
     NJS_POINT2COL desc;
     NJS_COLOR colors[4];
-    u32 color;
+    RgbaColor color;
     NJS_POINT2 *origin;
     NJS_POINT2 *size;
     desc.p = pos;
     desc.col = colors;
     desc.tex = NULL;
     desc.num = 4;
-    color = 0;
-    ((u8 *)&color)[3] = (u8)radar_backdrop_alpha[mode];
+    color.color = 0;
+    color.rgba.a = radar_backdrop_alpha[mode];
     origin = &radar_backdrop_origin[mode];
     size = &radar_backdrop_size[mode];
     pos[0].x = origin->x;
@@ -644,10 +645,10 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
     pos[2].y = origin->y + size->y;
     pos[3].x = origin->x;
     pos[3].y = origin->y + size->y;
-    colors[0].color = color;
-    colors[1].color = color;
-    colors[2].color = color;
-    colors[3].color = color;
+    colors[0].color = color.color;
+    colors[1].color = color.color;
+    colors[2].color = color.color;
+    colors[3].color = color.color;
     set_default_alpha_blend();
     begin_effect_render();
     draw_polygon_2d(&desc, 4, 0x16, -10.0f);
@@ -656,7 +657,7 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
 
 void TRaderMapCore::draw_compass(s32 mode) {
     NJS_SPRITE sprite;
-    u32 color;
+    RgbaColor color;
     f32 *compass_xy;
     f32 *marker_xy;
     if (apply_compass_param(&countdown) != 0) {
@@ -668,15 +669,15 @@ void TRaderMapCore::draw_compass(s32 mode) {
         sprite.ang = 0;
         sprite.tlist = radar_frame_texlist;
         sprite.tanim = radar_sprite_texanims;
-        color = 0xFFFFFFFF;
+        color.color = 0xFFFFFFFF;
         begin_effect_render();
         compass_xy = &radar_compass_positions[mode][0];
         marker_xy = compass_xy + 2;
         sprite.p.x = marker_xy[0] + radar_sprite_texanims[1].cx;
         sprite.p.y = marker_xy[1] + radar_sprite_texanims[1].cy;
         set_default_alpha_blend();
-        ((u8 *)&color)[3] = (u8)pulse_alpha;
-        draw_compass_sprite(&sprite, 1, ((color & 0xFF00) << 16) | (color >> 16) | ((color & 0xFF) << 16), 0x21, 0.8f);
+        color.rgba.a = pulse_alpha;
+        draw_compass_sprite(&sprite, 1, ((color.color & 0xFF00) << 16) | (color.color >> 16) | ((color.color & 0xFF) << 16), 0x21, 0.8f);
         sprite.p.x = compass_xy[0] + radar_sprite_texanims[0].cx;
         sprite.p.y = compass_xy[1] + radar_sprite_texanims[0].cy;
         sprite.ang = map_angle;

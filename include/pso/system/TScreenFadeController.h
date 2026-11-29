@@ -2,6 +2,7 @@
 #define PSO_SYSTEM_TSCREENFADECONTROLLER_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/render/RgbaColor.h"
 
 class TScreenFadeController : public TObject {
 public:
@@ -14,8 +15,8 @@ public:
     void tick_fade_counter();
     f32 alpha; // 0 to 255, like TScreenFade::alpha
     union {
-        u32 packed_color; // color[] as one word
-        u8 color[4];
+        u32 packed_color; // color as one word
+        RgbaBytes color;
     };
     s32 mode;           // 0 idle, 1 fade in, 2 fade out, 3 tick
     void (*callback)(); // called once the fade ends

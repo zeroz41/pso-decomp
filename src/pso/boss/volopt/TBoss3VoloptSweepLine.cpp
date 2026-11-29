@@ -6,6 +6,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/render/ScreenSpriteDraw.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/system/vector.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/system/MatrixStack.h"
@@ -15,7 +16,7 @@
 #include <stdlib.h>
 #include "pso/render/DebugFont.h"
 
-__declspec(section ".data") static NJS_COLOR volopt_sweep_line_colors[2] = {
+__declspec(section ".data") static RgbaColor volopt_sweep_line_colors[2] = {
     {0x80FF4040},
     {0x80FF4040},
 };
@@ -31,8 +32,8 @@ void TBoss3VoloptSweepLine::render() {
     s32 alpha;
     if (lifetime < 10) {
         alpha = (lifetime << 7) / 10;
-        volopt_sweep_line_colors[0].argb.b = alpha;
-        volopt_sweep_line_colors[0].argb.b = alpha;
+        volopt_sweep_line_colors[0].rgba.a = alpha;
+        volopt_sweep_line_colors[0].rgba.a = alpha;
     }
     VecCopy(&volopt_sweep_line_points[0], from);
     end = &volopt_sweep_line_points[1];
