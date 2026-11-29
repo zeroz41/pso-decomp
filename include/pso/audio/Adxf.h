@@ -49,6 +49,6 @@ struct AdxfPartitionInfo {
 };
 
 // Bytes of the partition record of an archive of n files: the record with its n sector counts, rounded up to a word.
-#define ADXF_CALC_PTINFO_SIZE(n) ((((n) + 1) * 2 + offsetof(AdxfPartitionInfo, sector_counts)) & ~3)
+#define ADXF_CALC_PTINFO_SIZE(n) ((offsetof(AdxfPartitionInfo, sector_counts) + ((n) + 1) * 2) & ~3)
 
 #endif
