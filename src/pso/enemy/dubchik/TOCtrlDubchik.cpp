@@ -87,7 +87,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     hp = 0x12C;
     hpmax = 0x12C;
     view_range = 400.0f;
-    model_radius = ((GinjaModelBounds *)model->model)->radius;
+    model_radius = model->chunk_model->r;
     hover_height = 60.0f;
     bob_phase = 0;
     part_spread = 0.0f;
