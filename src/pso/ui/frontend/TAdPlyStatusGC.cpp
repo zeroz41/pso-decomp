@@ -166,7 +166,7 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         if (flags & 2) {
             sprintf(text[0], ":%s", get_localized_text_entry(0x26, 0));
         } else {
-            sprintf(text[0], ":%s", get_class_name_text(*reinterpret_cast<const s8 *>(&card.char_class)));
+            sprintf(text[0], ":%s", get_class_name_text(card.char_class));
         }
         if (flags & 1) {
             sprintf(text[1], ":%s", get_localized_text_entry(0x26, 0));
