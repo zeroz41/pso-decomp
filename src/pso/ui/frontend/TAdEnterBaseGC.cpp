@@ -289,7 +289,8 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
 }
 
 void render_entry_window(void *window, void *context) {
-    ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)context);
+    WindowDrawContext *draw_context = (WindowDrawContext *)context;
+    ((TWindowBase *)window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f, get_localized_text_entry(0x17, 4), -1);
     switch (TAdEnterBaseGC::entry_mode) {
     case 0:
@@ -300,7 +301,7 @@ void render_entry_window(void *window, void *context) {
         draw_entry_field_box();
         return;
     case 3:
-        draw_masked_password_field((WindowDrawContext *)context);
+        draw_masked_password_field(draw_context);
         return;
     }
 }
