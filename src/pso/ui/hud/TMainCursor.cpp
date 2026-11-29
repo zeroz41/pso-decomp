@@ -1255,13 +1255,13 @@ s32 TMainCursor::is_unpickable_item_target() {
 
 
 void render_marker(TMainCursor *main_cursor) {
-    s32 offset;
+    Vec offset;
     f32 y;
 
     begin_effect_render();
     y = main_cursor->height;
     push_matrix();
-    offset_point_toward_camera(&main_cursor->position, (Vec *)&offset, main_cursor->size);
+    offset_point_toward_camera(&main_cursor->position, &offset, main_cursor->size);
     translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();
