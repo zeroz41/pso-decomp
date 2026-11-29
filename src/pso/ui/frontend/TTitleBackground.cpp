@@ -143,6 +143,7 @@ void TTitleBackground::run_task() {
 TTitleBackground::~TTitleBackground() {
 }
 
+// frame is not set: it starts with the word the object heap's block held.
 TTitleBackground::TTitleBackground(TTitleScene *scene) : TObject((TObject *)scene) {
     this->scene = scene;
 }
