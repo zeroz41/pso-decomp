@@ -172,10 +172,10 @@ TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, u8 *descrip
     m_name = TWindowStatus::class_name;
 }
 
-TWindowSimpleStatus *create_status_window(saddr client) {
+TWindowSimpleStatus *create_status_window(s32 client) {
     const NJS_POINT2 *position = get_window_layout_position(0x1C);
     if (is_split_screen()) {
-        return TWindowSimpleStatus::create(position, (s32)client);
+        return TWindowSimpleStatus::create(position, client);
     }
-    return new TWindowStatus(position, (s32)client, (u8 *)&status_window_settings);
+    return new TWindowStatus(position, client, (u8 *)&status_window_settings);
 }

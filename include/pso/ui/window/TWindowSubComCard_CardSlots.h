@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/player/GuildCardEntry.h"
 
-void send_guild_card_to_client(saddr client_id);
+void send_guild_card_to_client(s32 client_id);
 s32 has_free_card_slot(GuildCardEntry *cards, s32 count);
 s32 is_guild_card_invalid(GuildCardEntry *card);
 s32 update_matching_card_slot(GuildCardSlotBase *card, GuildCardSlotBase *cards, s32 count);

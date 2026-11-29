@@ -20,8 +20,8 @@ struct TWindowSubShortCut : public TObject {
     TWindowSubShortCutList *open_com_card_list();
     u8 state;
     u8 pad_1D[0x3];
-    uaddr client_id;
-    uaddr shortcut_slot;
+    s32 client_id;
+    u32 shortcut_slot;
     TWindowMainMenu *parent_menu;
     TWindowSubShortCutList *com_card_list;
     TWindowMenu *menu;

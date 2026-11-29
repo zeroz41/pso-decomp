@@ -20,7 +20,7 @@ struct TWindowSubTrade : public TObject {
     void finish();
     u8 state;
     u8 _pad1D[0x3];
-    uaddr client_id;
+    s32 client_id;
     u32 selected_player;
     TWindowMainMenu *parent_menu;
     TWindowMenu *m_player_list;

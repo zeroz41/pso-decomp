@@ -17,7 +17,7 @@ struct TWindowStatus : public TWindowSimpleStatus {
 
 LAYOUT_ASSERT(TWindowStatus_size, sizeof(TWindowStatus) == 0x78);
 
-TWindowSimpleStatus *create_status_window(saddr client);
+TWindowSimpleStatus *create_status_window(s32 client);
 
 struct StatusWindowLayout {
     u32 cols;

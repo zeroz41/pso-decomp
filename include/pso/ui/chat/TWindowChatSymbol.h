@@ -40,6 +40,6 @@ struct SymbolChatSpriteLayout {
 
 void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index);
 // Lays a balloon's entries out as the symbol chat's sprite grid.
-void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, saddr player);
+void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player);
 
 #endif

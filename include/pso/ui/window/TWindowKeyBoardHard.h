@@ -31,10 +31,10 @@ struct TWindowKeyBoardHard : public TWindowBase {
     static s32 test_card_flag_2(s32 client_id);
     static s32 test_card_flag_8(s32 client_id);
     virtual void run_task();
-    static void set_bits_shift7(saddr client_id, s32 value);
-    static void update_card_window_page_flags(saddr client_id, s32 value);
-    static void clear_card_window_flag(saddr client_id, s32 value);
-    static void set_card_window_flag(saddr client_id, s32 value);
+    static void set_bits_shift7(s32 client_id, s32 value);
+    static void update_card_window_page_flags(s32 client_id, s32 value);
+    static void clear_card_window_flag(s32 client_id, s32 value);
+    static void set_card_window_flag(s32 client_id, s32 value);
     int is_key_active();
     // Stops the input-mode status text and sets input flag 0x100 until the next key.
     void reset_status_text();

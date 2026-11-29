@@ -251,7 +251,7 @@ void set_symbol_chat_parts(WindowLayoutEntries *entries, void *data) {
     } while (j < 0xC);
 }
 
-void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, saddr player) {
+void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
     init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
 }
 
