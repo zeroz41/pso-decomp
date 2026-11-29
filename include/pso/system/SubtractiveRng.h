@@ -17,7 +17,8 @@ struct SubtractiveRng {
     void apply_rng_cipher(void *data, s32 len);
     // Moves each 256-byte block's bytes to the positions of make_shuffle's permutation.
     void permute_save_blocks(const u8 *source, u8 *destination, u32 size);
-    // XORs the next samples into `len` bytes of big-endian words.
+    // XORs the next samples into `len` bytes of little-endian words: each word is byte-swapped,
+    // XORed and swapped back.
     void crypt_data_be(u32 *data, s32 len);
     // Seeds the table from `seed` and stirs it four times.
     void set_seed(s32 seed);
