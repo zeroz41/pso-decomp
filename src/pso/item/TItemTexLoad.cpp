@@ -136,7 +136,8 @@ void TItemTexLoad::free_textures() {
 }
 
 void load_item_kt_afs(void) {
-    item_texture_afs_work_buffer = ::operator new[](0x40C);
+    // The partition record of ItemKT.afs, an archive of 0x17B files.
+    item_texture_afs_work_buffer = ::operator new[](ADXF_CALC_PTINFO_SIZE(0x17B));
     item_texture_filename_buffer = new char[0x1C];
     strncpy(item_texture_filename_buffer, item_kt_archive_filename, 0x1C);
     open_afs_file_wait_render(0xB8, item_kt_archive_filename, item_texture_afs_work_buffer, 0);
