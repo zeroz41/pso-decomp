@@ -28,7 +28,7 @@ public:
     void set_compare_value(s32 value);
     void set_compare_color(s32 count);
     void set_value(s32 value);
-    void set_help_text(uaddr str);
+    void set_help_text(const char *str);
     int is_flag20_set();
     void set_flag0_bit20();
     s32 get_value();

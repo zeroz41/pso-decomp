@@ -70,7 +70,7 @@ struct TWindowSubStatusDisp : public TWindowBase {
     s32 get_display_mode();
 };
 
-void set_gauge_param(s32 gauge_param);
+void set_gauge_param(void *gauge);
 
 void reset_gauge(void* p);
 

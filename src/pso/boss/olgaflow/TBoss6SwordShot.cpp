@@ -260,7 +260,7 @@ void TBoss6SwordWave::spawn_wave_ring_particles() {
             Vec v = position;
             v.x += outer_radius * sin_table_lookup(angle);
             v.z += outer_radius * cos_table_lookup(angle);
-            if (!(xyz_distance(&v, (Vec *)&sword_wave_arena_center) > 400.0f)) {
+            if (!(xyz_distance(&v, &sword_wave_arena_center) > 400.0f)) {
                 spawn_particle_effect_with_flags(&v, 0x212, 0x40);
                 if (owner->get_rotation_timer() == 0) {
                     spawn_particle_effect(&v, 0x213);

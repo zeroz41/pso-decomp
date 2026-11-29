@@ -45,6 +45,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/ui/frontend/TTitleScene.h"
 
 // Window position and size setup passes to create_message_window_for_size
 static const f32 char_save_message_window_pos[2] = { 80.0f, 146.0f };
@@ -63,10 +64,7 @@ s32 lbl_805D6D84;
 s32 lbl_805D6D88;
 s32 single_ply_quest_download_server;
 s32 char_save_message_flags;
-extern "C" {
-extern void *character_select_scene_resource_callbacks[];
-
-}
+extern LobbyLoadCallback character_select_scene_resource_callbacks[6];
 void TAdSinglePlyChrSelectGC::reset_quest_id() {
     single_ply_quest_download_server = 0xFFFF;
 }
@@ -427,10 +425,13 @@ void TCharSaveSequence::init_warps() {
 typedef void (TCharSaveSequence::*Handler)();
 
 
-void *character_select_scene_resource_callbacks[12] = {
-    (void *)&TCameraCtrl::reset_view_state, (void *)&TCameraCtrl::reset, (void *)&TCameraCtrl::init_default_view, (void *)&TCameraCtrl::reset_default_view,
-    (void *)&register_texture_f256_ad_pic_2, (void *)&free_global, (void *)&register_texture_f256_backtext, (void *)&free_texture_f256_backtext,
-    (void *)&TWindowCtrlMain::reset_windows, (void *)&TWindowCtrlMain::free_all_windows, (void *)&update_keyboard_menu, (void *)&free_keyboard_soft_resources,
+LobbyLoadCallback character_select_scene_resource_callbacks[6] = {
+    {TCameraCtrl::reset_view_state, TCameraCtrl::reset},
+    {TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view},
+    {register_texture_f256_ad_pic_2, free_global},
+    {register_texture_f256_backtext, free_texture_f256_backtext},
+    {TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows},
+    {update_keyboard_menu, free_keyboard_soft_resources},
 };
 
 void TCharSaveSequence::close_message_window() {

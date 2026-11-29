@@ -1791,7 +1791,7 @@ void TBoss6Type1::request_jittered_camera(const Vec *eye, const Vec *target, u16
     if (target == NULL) {
         target = &boss6_type1_camera_target;
     }
-    dist = 0.1f * xyz_distance((Vec *)eye, (Vec *)target);
+    dist = 0.1f * xyz_distance(eye, target);
     if (dist < 4.0f) {
         dist = 4.0f;
     }
