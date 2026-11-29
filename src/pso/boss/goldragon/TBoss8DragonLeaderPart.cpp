@@ -218,12 +218,12 @@ s32 TBoss8Dragon::is_near_other_part() {
     return 0;
 }
 
-s32 TBoss8DragonLeaderPart::spawn_attack_object(Vec *pos, s32 angle, s32 hp, s32 index) {
+TBoss8DragonPart *TBoss8DragonLeaderPart::spawn_attack_object(Vec *pos, s32 angle, s32 hp, s32 index) {
     EnemyPlacement entry;
     if (this->setup_attack_slot(pos, angle, index, &entry) != 0) {
-        return (saddr)new TBoss8DragonPart(tl_04, &entry, hp);
+        return new TBoss8DragonPart(tl_04, &entry, hp);
     }
-    return 0;
+    return NULL;
 }
 
 s32 TBoss8DragonLeaderPart::setup_attack_slot(Vec *pos, s32 angle, s32 index, EnemyPlacement *dst) {

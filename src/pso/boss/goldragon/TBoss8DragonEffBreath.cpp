@@ -19,7 +19,7 @@ void TBoss8DragonEffBreath::render() {  }
 
 void TBoss8DragonEffBreath::run_task() {
     f32 y;
-    uaddr ent;
+    TBoss8Dragon *ent;
 
     vec3_add_to(&position, &velocity);
     y = position.y;
@@ -27,8 +27,8 @@ void TBoss8DragonEffBreath::run_task() {
         queue_destruction();
         return;
     }
-    if ((y < 30.0f) && ((ent = (uaddr)get_enemy_entity(owner_entity_id)) != 0U)) {
-        ((TBoss8Dragon *)ent)->setup_breath_instance(&position, attack_kind, attack_history);
+    if ((y < 30.0f) && ((ent = (TBoss8Dragon *)get_enemy_entity(owner_entity_id)) != NULL)) {
+        ent->setup_breath_instance(&position, attack_kind, attack_history);
     }
 }
 }
