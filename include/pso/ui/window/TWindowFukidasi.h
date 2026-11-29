@@ -2,6 +2,7 @@
 #define PSO_UI_WINDOW_TWINDOWFUKIDASI_H
 #include "types.h"
 #include "pso/ui/window/TWindowAddition.h"
+#include "pso/ui/window/WindowLayoutRecord.h"
 
 class WindowTextEntry;
 struct Vec;
@@ -99,7 +100,12 @@ LAYOUT_ASSERT(TWindowFukidasi_head_position_offset, offsetof(TWindowFukidasi, he
 LAYOUT_ASSERT(TWindowFukidasi_size, sizeof(TWindowFukidasi) == 0x98);
 
 
-struct WindowFukidasiLayoutEntries { s32 value; u32 remaining[8]; };
+// The balloon's layout: one text record, its text given later.
+struct WindowFukidasiLayoutEntries {
+    u32 cols;
+    u32 rows;
+    TextLayoutRecord record;
+};
 
 
 #endif

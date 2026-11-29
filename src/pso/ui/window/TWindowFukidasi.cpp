@@ -57,8 +57,11 @@ extern const u32 balloon_color_table[16] = {
 };
 
 extern const Vec fukidasi_forward_vec = {0.0f, 0.0f, -1.0f};
-WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {1, {1, 3, 0, 0, 0x3F000000, 0xFFFFFFFF, 0, 0}};
-u32 window_fukidasi_addition_params[5] = {0, 0, 0x476A6000, 0, 0x7023};
+WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
+    1, 1,
+    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+};
+WindowDescriptor window_fukidasi_addition_params = {{0.0f, 0.0f}, 60000.0f, NULL, 0x7023};
 const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
 
 void TWindowFukidasi::clear_flag2c_bit100() { this->window_flags &= 0xfffffeff; }
@@ -69,7 +72,7 @@ void TWindowFukidasi::clear_flag2c_bit200() { this->window_flags &= 0xfffffdff; 
 
 void TWindowFukidasi::set_flag2c_bit100() { this->window_flags |= 0x100; }
 TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 scale)
-    : TWindowAddition((u8 *)window_fukidasi_addition_params, (s16)client, (u8 *)get_zero_vec2()) {
+    : TWindowAddition((u8 *)&window_fukidasi_addition_params, (s16)client, (u8 *)get_zero_vec2()) {
     init_balloon(speaker, text, client, scale);
 }
 
@@ -475,7 +478,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
   {
     content_kind = 0U;
     entry_list.destroy_all_items();
-    init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries.value, client_index);
+    init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
   }
   entry = (WindowTextEntry *)get_array_entry(0);
   if (flags & 1)
