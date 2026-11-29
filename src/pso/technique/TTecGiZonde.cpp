@@ -26,7 +26,7 @@ const char *TTecGiZonde_name_ref = "TTecGiZonde";
 void TTecGiZonde::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(7, level, 0xFFFF);
     params.copy(scaled);
-    if (level >= 15 && is_technique_ready() == 0) {
+    if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[7].base + tech_high_level_linear_power_table[7].per_level * level);
         return;
     }
@@ -57,7 +57,7 @@ s32 TTecGiZonde::find_chain_targets() {
     TObjChara *b;
     void *p;
     e = (TObjChara *) find_entity_by_id(targetList.records[0].id);
-    if (TObject::is_parents_unqueued(e) == 0) {
+    if (!TObject::is_parents_unqueued(e)) {
         return 0;
     }
     d.x = e->bodies[targetList.records[0].flag].center.x - position.x;
@@ -108,10 +108,10 @@ s32 TTecGiZonde::find_chain_targets() {
     for (i = 0; i < targetList.count - 1; i++) {
         a = (TObjChara *) find_entity_by_id(targetList.records[i].id);
         b = (TObjChara *) find_entity_by_id(targetList.records[i + 1].id);
-        if (TObject::is_parents_unqueued(a) != 0 && TObject::is_parents_unqueued(b) != 0) {
+        if (TObject::is_parents_unqueued(a) && TObject::is_parents_unqueued(b)) {
         if ((a->actorFlags & 0x20000000) && (b->actorFlags & 0x20000000) &&
-            TObjCollidable::is_valid_and_active(a) != 0 && TObjCollidable::is_valid_and_active(b) != 0 &&
-            a->is_actor_dead() != 0 && b->is_actor_dead() != 0) {
+            TObjCollidable::is_valid_and_active(a) && TObjCollidable::is_valid_and_active(b) &&
+            a->is_actor_dead() && b->is_actor_dead()) {
             return 0;
         }
         d2.x = b->bodies[targetList.records[i].flag].center.x - a->bodies[targetList.records[i + 1].flag].center.x;
@@ -166,7 +166,7 @@ void TTecGiZonde::deliver_chain_hits() {
     TObjCollidable *actor;
     for (i = 0; i < targetList.count; i++) {
         actor = find_entity_by_id(targetList.records[i].id);
-        if (TObject::is_parents_unqueued(actor) != 0 && TObjCollidable::is_valid_and_active(actor) != 0) {
+        if (TObject::is_parents_unqueued(actor) && TObjCollidable::is_valid_and_active(actor)) {
             apply_to_target((TObjChara *)actor);
         }
     }

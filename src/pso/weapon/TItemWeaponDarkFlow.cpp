@@ -14,7 +14,7 @@ void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *
 }
 
 void TItemWeaponDarkFlow::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         if (owner->get_actor_hp() * 8 < owner->get_hpmax()) {
             fire_shot_at_target(&owner->position, NULL, -0x238E);
             fire_shot_at_target(&owner->position, NULL, -0x11C7);

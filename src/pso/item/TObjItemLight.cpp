@@ -23,13 +23,13 @@ void TObjItemLight::run_task() {
         m_particle->set_position(&position);
         m_particle->set_direction(&rotation);
     }
-    if (is_item_light_interaction_blocked() != 0) {
+    if (is_item_light_interaction_blocked()) {
         return;
     }
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0 && p->get_floor() == get_current_floor()
-            && p->is_locally_controlled() != 0
+            && p->is_locally_controlled()
             && xz_distance_squared(&p->position, &position) < m_radius * m_radius) {
             set_event_source_flag(8);
             queue_destruction();

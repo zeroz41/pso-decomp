@@ -59,7 +59,7 @@ void PlayerAttackController::advance_and_clamp_state() {
 
 s16 PlayerAttackController::get_validated_attack_stage() {
     s16 stage = pending_stage;
-    if (is_valid_attack_stage(stage) == 0) {
+    if (!is_valid_attack_stage(stage)) {
         stage = 0;
     }
     return stage;
@@ -75,7 +75,7 @@ s32 is_valid_attack_stage(s16 stage) {
 s16 PlayerAttackController::get_validated_queued_kind() {
     s16 kind;
     kind = queued_kind;
-    if (is_valid_attack_kind(kind) == 0) {
+    if (!is_valid_attack_kind(kind)) {
         kind = 0;
     }
     return kind;
@@ -84,7 +84,7 @@ s16 PlayerAttackController::get_validated_queued_kind() {
 s16 PlayerAttackController::get_validated_attack_kind() {
     s16 kind;
     kind = attack_kind;
-    if (is_valid_attack_kind(kind) == 0) {
+    if (!is_valid_attack_kind(kind)) {
         kind = 0;
     }
     return kind;
@@ -99,10 +99,10 @@ s32 is_valid_attack_kind(s16 kind) {
 
 void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32 channel, s16 maximum_stage) {
     s16 kind;
-    if (get_flags()->test_flags_any(2) == 0 || is_flag32_clear() == 0) {
+    if (!get_flags()->test_flags_any(2) || !is_flag32_clear()) {
         get_flags()->set(4);
     }
-    if (get_flags()->test_flags_any(2) != 0 && get_flags()->test_flags_any(4) == 0) {
+    if (get_flags()->test_flags_any(2) && !get_flags()->test_flags_any(4)) {
         get_flags()->set(1);
         advance_and_clamp_state();
         if (get_validated_attack_stage() > maximum_stage) {
@@ -116,7 +116,7 @@ void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32
 }
 
 s32 PlayerAttackController::tick_burst_recovery() {
-    if (flags.test_flags_any(8) != 0) {
+    if (flags.test_flags_any(8)) {
         return tick_recovery_timer();
     }
     return 0;

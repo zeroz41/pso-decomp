@@ -22,7 +22,7 @@
 #include "pso/system/MatrixStack.h"
 
 void TItemShootWindmill::render() {
-    if ((TItemShootModel::is_owner_alive() != 0) && ((uaddr) this->model != 0U) && ((uaddr) this->texture_list != 0U)) {
+    if (TItemShootModel::is_owner_alive() && ((uaddr) this->model != 0U) && ((uaddr) this->texture_list != 0U)) {
         push_matrix();
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);
@@ -51,7 +51,7 @@ TItemShoot *create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *di
 }
 
 void TItemWeaponWindmill::activate_effect(s32) {
-    if (owner != NULL && is_current_area_item_enabled() != 0) {
+    if (owner != NULL && is_current_area_item_enabled()) {
         if (get_current_floor() == owner->get_floor() && get_mode() == 2) {
             set_sound_pitch_request(play_sound_effect(0x4001AA05, &owner->position, 0, 0), 0x300, 0);
             launch_shot(&gun_point, 0, 0, 1);
@@ -60,7 +60,7 @@ void TItemWeaponWindmill::activate_effect(s32) {
 }
 
 void TItemWeaponWindmill::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         get_gun_point(&gun_point);
         if (spin_speed > 0x1999) {
             send_activate_effect(0);

@@ -10,7 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponSRedsBlade::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         if (((TItemWeapon *)this)->get_tp() == 0) {
             TTecDeband::create(owner, &owner->position, 2);
         } else {

@@ -48,7 +48,7 @@ void PhotonBlastRegistry::create_party_effects(u16 id) {
         request = get_element(i);
         client_id = request->get_client_id();
         player = get_player_by_client_id(client_id);
-        if (player != NULL && id != client_id && player->photon_blast_gauge.is_blast_requested() != 0) {
+        if (player != NULL && id != client_id && player->photon_blast_gauge.is_blast_requested()) {
             TWindowCtrl::create_party_effect(id, client_id);
             request->add_donor(id);
             player->gain_photon_blast_chain_charge(10.0f);
@@ -65,7 +65,7 @@ u16 PhotonBlastRegistry::find_first_valid_target_id() {
     for (i = 0; i < n; i++) {
         request = get_element(i);
         player = get_player_by_client_id(request->get_client_id());
-        if (player != NULL && player->photon_blast_gauge.is_blast_requested() != 0) {
+        if (player != NULL && player->photon_blast_gauge.is_blast_requested()) {
             return request->get_client_id();
         }
     }
@@ -102,7 +102,7 @@ void append_photon_blast_request(PhotonBlastRegistry *registry, u16 client_id, s
 PhotonBlastRequest *find_free_photon_blast_request(PhotonBlastRegistry *registry) {
     for (s32 index = 0; index < 4; index++) {
         PhotonBlastRequest *request = registry->get_element(index);
-        if (request->is_free() != 0) {
+        if (request->is_free()) {
             return request;
         }
     }

@@ -258,7 +258,7 @@ void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner
     if (flag != 0) {
         return;
     }
-    if (is_photon_blast_presentation_admitted(owner->get_entity_id(), b) != 0) {
+    if (is_photon_blast_presentation_admitted(owner->get_entity_id(), b)) {
         new TPhotonBlastSequence(owner->get_entity_id(), b, counts.count, 1, 0);
     } else {
         idx = 0;
@@ -482,7 +482,7 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
     }
     switch (this->state) {
     case 0:
-        if (this->summon_index != 0 && this->summon->all_parents_unqueued_for_destruction() != 0) {
+        if (this->summon_index != 0 && this->summon->all_parents_unqueued_for_destruction()) {
             break;
         }
         if (this->summon_index == this->summon_count) {
@@ -734,7 +734,7 @@ void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
         entry = get_photon_blast_entry(kind);
-        if (player->is_locally_controlled() != 0) {
+        if (player->is_locally_controlled()) {
             send_impose_hold(player, entry->effect_id);
         }
         spawn_particle_effect(&player->position, 0x13D);

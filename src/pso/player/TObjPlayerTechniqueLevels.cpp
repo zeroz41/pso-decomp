@@ -7,7 +7,7 @@
 u8 PlayerTechniqueState::clamp_to_max(u8 level, u8 max) {
     u8 clamped;
 
-    if (TObjPlayer::is_invalid_slot(level) != 0) {
+    if (TObjPlayer::is_invalid_slot(level)) {
         return level;
     }
     clamped = level;
@@ -26,7 +26,7 @@ s32 TObjPlayer::is_invalid_slot(u8 level) {
 }
 
 bool TObjPlayer::is_slot_within_limit(s8 cls, s16 tech, u8 level) {
-    if (TObjPlayer::is_invalid_slot(level) != 0) {
+    if (TObjPlayer::is_invalid_slot(level)) {
         return 1;
     }
     return level <= get_class_technique_cap(cls, tech);
@@ -47,7 +47,7 @@ s32 is_valid_technique_slot(u8 slot) {
 }
 
 s32 PlayerTechniqueState::check_technique_level(s16 technique, u8 level) {
-    if (TObjPlayer::is_invalid_slot(level) != 0) {
+    if (TObjPlayer::is_invalid_slot(level)) {
         return 1;
     }
     if (level > get_technique_level(technique)) {

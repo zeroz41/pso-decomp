@@ -8,7 +8,7 @@
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponGuldMilla::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         shot_callback = create_shoot_model_rot_z;
         impact_callback = NULL;
     } else {

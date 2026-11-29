@@ -242,7 +242,7 @@ void TPlayerBattleCtrl4P::begin_ready_wait() {
 
 void TPlayerBattleCtrl4P::update_ready_wait() {
     ready_timer = (ready_timer - 1);
-    if ((check_all_players_flag() != 0) || ((s32) ready_timer >= 0)) {
+    if (check_all_players_flag() || ((s32) ready_timer >= 0)) {
         if (this->intro_window != NULL) {
         this->intro_window->close();
         this->intro_window = 0U;
@@ -281,7 +281,7 @@ void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
         set_split_screen_battle_phase(3);
         return;
     }
-    if (is_battle_decided() != 0) {
+    if (is_battle_decided()) {
         if (--result_confirm_timer <= 0) {
             set_split_screen_battle_phase(3);
         }
@@ -341,7 +341,7 @@ void TPlayerBattleCtrl4P::open_result_windows() {
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            if (player->check_player_flag1() == 0) {
+            if (!player->check_player_flag1()) {
                 hold_player(i, 1);
             }
             player->release_attached_resource();
@@ -354,7 +354,7 @@ void TPlayerBattleCtrl4P::wait_for_result_window_close() { if (close_windows_on_
 
 void TPlayerBattleCtrl4P::update_rematch_menu() {
     static const BattleIntroWindowSize size = {216.0f, 84.0f};
-    if (TWindowCtrl::has_player_active_menu(local_client_id) == 0) {
+    if (!TWindowCtrl::has_player_active_menu(local_client_id)) {
         if (intro_window == NULL) {
             intro_window = TWindowMessage::create(get_window_layout_position(0x53), (const f32 *)(&size), 1);
             if (intro_window != NULL) {
@@ -370,7 +370,7 @@ void TPlayerBattleCtrl4P::update_rematch_menu() {
             menu_window->set_ready_flag();
         }
         if (menu_window != NULL) {
-            if (menu_window->is_decided() != 0) {
+            if (menu_window->is_decided()) {
                 switch (menu_window->get_selected_value()) {
                 case 1:
                     shuffle_order();
@@ -402,7 +402,7 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->check_player_flag1() != 0) {
+        if (player != NULL && player->check_player_flag1()) {
             release_player(i, 1);
         }
     }
@@ -411,7 +411,7 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
 
 void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (player->is_controls_locked() == 0) && (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) != 0)) {
+    if ((player != NULL) && !player->is_controls_locked() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 6)) {
         set_phase_state(5);
     }
 }
@@ -646,7 +646,7 @@ void TPlayerBattleCtrl4P::destroy_dead_spots(TObject *parent) {
     while (parent->m_down != NULL && child != NULL) {
         cur = child;
         child = cur->m_next;
-        if (cur->check_value_equals(dead_spot_class_name) != 0) {
+        if (cur->check_value_equals(dead_spot_class_name)) {
             cur->queue_destruction();
         } else {
             destroy_dead_spots(cur);
@@ -860,7 +860,7 @@ s32 TPlayerBattleCtrl4P::check_all_players_flag() {
 
     for (client_id = 0; client_id < 4; client_id++) {
         player = get_player_by_client_id(client_id);
-        if (player != NULL && player->test_actor_flags(0x02000000) != 0) {
+        if (player != NULL && player->test_actor_flags(0x02000000)) {
             return 0;
         }
     }
@@ -998,7 +998,7 @@ void TPlayerBattleCtrl4P::record_results() {
             record = get_character_save_record(entry->client_id);
             if (record != NULL) {
                 s16 place = entry->place;
-                if (are_split_screen_battle_players_tied() == 0) {
+                if (!are_split_screen_battle_players_tied()) {
                     switch (place) {
                     case 0:
                         {
@@ -1162,7 +1162,7 @@ s32 TPlayerBattleCtrl4P::close_windows_on_button() {
     for (i = 0; i < 4; i++) {
         if ((p = get_player_by_client_id(i)) != NULL) {
             if (player_windows[i] != NULL) {
-                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 2) != 0) {
+                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 2)) {
                     player_windows[i]->close();
                     player_windows[i] = 0;
                 } else {

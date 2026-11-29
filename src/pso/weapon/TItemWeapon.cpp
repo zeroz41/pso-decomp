@@ -197,7 +197,7 @@ s32 TItemWeapon::is_identified() {
 }
 
 void TItemWeapon::refresh_special() {
-    if (is_identified() == 0) {
+    if (!is_identified()) {
         special_selector = special_selector & 0x7F;
     }
     apply_model_params();
@@ -206,9 +206,9 @@ void TItemWeapon::refresh_special() {
 void TItemWeapon::update_trail_slot(s32 slot) {
     Vec a;
     Vec b;
-    if (is_default_camera() != 0 && has_no_defer_render() == 0 &&
-        owner->test_action_mask(0xE0) != 0 &&
-        owner->is_flag_b0_4() == 0 &&
+    if (is_default_camera() && !has_no_defer_render() &&
+        owner->test_action_mask(0xE0) &&
+        !owner->is_flag_b0_4() &&
         !((s32)main_task.get_task_flags() & 0x78)) {
         if (trails[slot] != NULL) {
             get_joint_position(trail_start_joints[slot], &a);
@@ -227,7 +227,7 @@ void TItemWeapon::create_weapon_trail_effects() {
             if (trail_start_joints[i] != -1) {
                 trails[i] = new TItemEffectWeapon(effect_objects, flags);
             }
-            if (trails[i] != NULL && test_actor_flags(0x2000) != 0) {
+            if (trails[i] != NULL && test_actor_flags(0x2000)) {
                 trails[i]->set_flags(1);
             }
         }
@@ -244,7 +244,7 @@ void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, saddr item, f32 ra
     if (item < 0 || item >= 200) {
         return;
     }
-    if (is_active_in_game() == 0) {
+    if (!is_active_in_game()) {
         return;
     }
     remap_extra_attack_type();
@@ -254,7 +254,7 @@ void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, saddr item, f32 ra
     prm.max_radius = radius;
     prm.model = this->second_model;
     prm.texture_list = (NJS_TEXLIST *)this->texlist;
-    if (owner->is_locally_controlled() != 0) {
+    if (owner->is_locally_controlled()) {
         TItemEffPG::create(tl_05, &prm);
     } else {
         TItemEffPG::create(tl_05, &prm, item);
@@ -271,7 +271,7 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
     TObjCollidable *ph;
     CsnHit *hit;
     s32 off;
-    if (is_active_in_game() != 0) {
+    if (is_active_in_game()) {
         range = get_weapon_range_record(this, owner->is_status_subsystem_ready());
         reset_weapon_effect_descriptor(&atk);
         fill_status_info(&atk);
@@ -300,7 +300,7 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
                 }
             }
         }
-        if (atk.attack_kind == 2 && this->is_identified() == 0) {
+        if (atk.attack_kind == 2 && !this->is_identified()) {
             atk.accuracy *= 0.1f;
         }
         TItemAttackCol::create(tl_05, &atk);
@@ -325,7 +325,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
     f32 dist;
     s32 found;
 
-    if (is_active_in_game() == 0) {
+    if (!is_active_in_game()) {
         return;
     }
     ext = owner->get_extended_state();
@@ -407,7 +407,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
     CsnHit *wall_hit;
     TObjChara *aim_target;
     launched = 0;
-    if (is_active_in_game() != 0) {
+    if (is_active_in_game()) {
         targets = owner->get_extended_state();
         if (targets != 0) {
             has_aim_target = 0;
@@ -488,7 +488,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
     CapturedTarget *entry;
     s32 body;
     s32 attack_kind;
-    if (is_active_in_game() != 0) {
+    if (is_active_in_game()) {
         remap_extra_attack_type();
         state = owner->get_extended_state();
         if (state != NULL) {
@@ -509,7 +509,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
 
 void TItemWeaponPartisan::apply_scale_if_active(f32 damage_scale) {
 
-    if (this->is_active_in_game() != 0) {
+    if (this->is_active_in_game()) {
         this->remap_extra_attack_type();
         owner->deliver_attack_hits(damage_scale);
         this->restore_action_type();
@@ -519,7 +519,7 @@ void TItemWeaponPartisan::apply_scale_if_active(f32 damage_scale) {
 
 void TItemWeapon::update_active_game_effect() {
 
-    if (is_active_in_game() != 0) {
+    if (is_active_in_game()) {
         remap_extra_attack_type();
         owner->deliver_attack_hits(1.0f);
         restore_action_type();
@@ -528,13 +528,13 @@ void TItemWeapon::update_active_game_effect() {
 
 s32 TItemWeapon::get_attack_stage() {
     if (owner != NULL) {
-        if (owner->test_action_mask(0x20) != 0) {
+        if (owner->test_action_mask(0x20)) {
             return 0;
         }
-        if (owner->test_action_mask(0x40) != 0) {
+        if (owner->test_action_mask(0x40)) {
             return 1;
         }
-        if (owner->test_action_mask(0x80) != 0) {
+        if (owner->test_action_mask(0x80)) {
             return 2;
         }
     }
@@ -586,7 +586,7 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             accuracy = player->attack_state.get_attack_accuracy_scale();
-            if ((attack_kind == 2) && (is_identified() == 0)) {
+            if ((attack_kind == 2) && !is_identified()) {
                 accuracy *= 0.1f;
             }
             if (target->calc_distance_accuracy_penalty(owner, &target->bodies[body], NULL, accuracy) != 0) {
@@ -720,8 +720,8 @@ void TItemWeapon::update_equipped() {
     u32 frames;
     s32 count;
     s32 idle_count;
-    if(this->test_weapon_flags(0x100)==0) {
-        if(this->test_weapon_flags(0x4000)!=0) this->request_particle_indirect_effect();
+    if(!this->test_weapon_flags(0x100)) {
+        if(this->test_weapon_flags(0x4000)) this->request_particle_indirect_effect();
         ((TItemEquipBase *)this)->bind_loaded_resources();
         stage=this->get_attack_stage();
         if(stage!=this->stage) {
@@ -915,12 +915,12 @@ void TItemWeapon::apply_owner_bonuses() {
     }
 }
 void TItemWeapon::on_equip() {
-    if (effect_flags.test_flags_any(1) != 0) {
-        if (!(get_item_flags() & 0x20) && is_current_area_item_enabled() != 0) {
+    if (effect_flags.test_flags_any(1)) {
+        if (!(get_item_flags() & 0x20) && is_current_area_item_enabled()) {
             owner->set_action_provider_variant(get_motion_type());
         }
         clear_weapon_flags(0x100);
-        if (is_hidden() != 0 || owner->is_in_fixed_pose() != 0) {
+        if (is_hidden() || owner->is_in_fixed_pose()) {
             set_weapon_flags(8);
         } else {
             TItemAttacker::spawn_item_timer(this, set_flag_8_unless_on_ground, 0x14);
@@ -983,14 +983,14 @@ void TItemWeapon::draw_weapon_model() {
     }
     {
         reset_model_node_counter();
-        if (this->has_no_defer_render() != 0) {
+        if (this->has_no_defer_render()) {
             visible = 1;
         } else {
             visible = this->update_object_view_visibility(400.0f, 20.0f);
         }
         set_texlist((this->texlist));
         push_matrix_from(this->owner->get_joint_matrix((s8)get_attach_joint()));
-        if ((visible != 0) && (this->is_hidden() == 0)) {
+        if ((visible != 0) && !this->is_hidden()) {
             weapon_render_callback_object = this;
             weapon_node_material_index = color_node;
             parameters = this->parameters;
@@ -1005,7 +1005,7 @@ void TItemWeapon::draw_weapon_model() {
             TEquippedWeaponDrawTask::save_model_render_state();
             model_render_flags &= 0xFFFFFFEF;
             TEquippedWeaponDrawTask::set_fade_alpha((f32)this->get_owner_alpha());
-            if (this->has_no_defer_render() != 0) {
+            if (this->has_no_defer_render()) {
                 model_render_flags |= 0x8011;
                 set_color_blend_mode(1, 4, 5, 0);
                 set_shadow_material_state();

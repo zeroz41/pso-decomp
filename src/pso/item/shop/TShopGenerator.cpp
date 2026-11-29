@@ -114,14 +114,14 @@ void TShopGenerator::run_task() {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
             if (p == 0) continue;
-            if (is_player_in_service_range(p, 20.0f) == 0) continue;
+            if (!is_player_in_service_range(p, 20.0f)) continue;
             if (is_slot_active(p->get_entity_id()) == 1) continue;
             if (TMedicalCenterMes::get_slot_flag(p->get_entity_id()) == 1) continue;
             if (p->is_action_input_disabled() == 1) continue;
             if (p->is_controls_locked() == 1) continue;
             get_slot_flag = service->get_slot_flag;
             if (get_slot_flag((u16)get_client_split_screen_slot(p->get_entity_id())) == 1) continue;
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4) == 0) continue;
+            if (!test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4)) continue;
             service->create(p);
         }
     } else {
@@ -133,11 +133,11 @@ void TShopGenerator::run_task() {
         if (TMedicalCenterMes::get_slot_flag(q->get_entity_id()) == 1) return;
         if (q->is_action_input_disabled() == 1) return;
         if (q->is_controls_locked() == 1) return;
-        if (is_no_service_active(q) == 0) return;
+        if (!is_no_service_active(q)) return;
         get_slot_flag2 = service->get_slot_flag;
         if (get_slot_flag2((u16)get_client_split_screen_slot(q->get_entity_id())) == 1) return;
-        if (is_player_in_service_range(q, 20.0f) == 0) return;
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[q->get_controller_port()], 4) == 0) return;
+        if (!is_player_in_service_range(q, 20.0f)) return;
+        if (!test_pressed_buttons_packed(&controller_input_state.controllers[q->get_controller_port()], 4)) return;
         service->create(q);
     }
 }

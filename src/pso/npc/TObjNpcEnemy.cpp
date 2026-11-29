@@ -280,7 +280,7 @@ void TObjNpcEnemy::render() {
 
     if ((this->entry != NULL) && (this->update_object_view_visibility(this->view_distance, this->view_radius) != 0) && ((s32) this->visible == 1)) {
         select_actor_lighting(this);
-        if (is_not_jungle_grass() != 0) {
+        if (is_not_jungle_grass()) {
             model_render_flags |= 1;
         }
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(this->texlist));
@@ -291,7 +291,7 @@ void TObjNpcEnemy::render() {
         rotate_matrix_y(0, this->rotation.y);
         update_state();
         pop_matrix();
-        if (is_not_jungle_grass() != 0) {
+        if (is_not_jungle_grass()) {
             model_render_flags &= ~1;
         }
         restore_scene_lighting();

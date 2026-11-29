@@ -2629,14 +2629,14 @@ int is_valid_body_type(u32 body_type) {
 }
 
 s32 PlayerMotionKey::get_motion_type() {
-    if (is_valid_motion_type(motion_type) != 0) {
+    if (is_valid_motion_type(motion_type)) {
         return motion_type;
     }
     return 0;
 }
 
 s32 PlayerMotionKey::get_body_type() {
-    if (is_valid_body_type(body_type) != 0) {
+    if (is_valid_body_type(body_type)) {
         return body_type;
     }
     return 0;
@@ -2662,20 +2662,20 @@ int GamePlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s3
 }
 
 const s32 *GamePlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
-    if (is_valid_body_type(body_type) == 0) {
+    if (!is_valid_body_type(body_type)) {
         return NULL;
     }
-    if (is_valid_motion_type(motion_type) != 0) {
+    if (is_valid_motion_type(motion_type)) {
         return player_motion_clip_roots_b[body_type][motion_type];
     }
     return NULL;
 }
 
 const TObjMotionAction *GamePlayerActionProvider::get_motion_actions(s32 body_type, s32 motion_type) {
-    if (is_valid_body_type(body_type) == 0) {
+    if (!is_valid_body_type(body_type)) {
         return NULL;
     }
-    if (is_valid_motion_type(motion_type) != 0) {
+    if (is_valid_motion_type(motion_type)) {
         return player_motion_category_table[body_type][motion_type];
     }
     return NULL;
@@ -2683,7 +2683,7 @@ const TObjMotionAction *GamePlayerActionProvider::get_motion_actions(s32 body_ty
 
 int GamePlayerActionProvider::load_motion_set(s32 set, s32 body_type, s32 motion_type) {
     s32 loaded;
-    if (matches_motion_key(body_type, motion_type) != 0) {
+    if (matches_motion_key(body_type, motion_type)) {
         return 1;
     }
     set_body_type(body_type);

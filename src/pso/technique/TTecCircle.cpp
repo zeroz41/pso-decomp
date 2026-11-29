@@ -48,7 +48,7 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEf
     this->collisionBody.half_width = 1.0f;
     this->collisionBody.shape = 0;
     if (this->source->get_entity_id() < 4U) {
-        if (((TObjPlayer *)this->source)->pk_state.is_enabled() != 0) {
+        if (((TObjPlayer *)this->source)->pk_state.is_enabled()) {
             this->collisionBody.flags = 0x40007;
         } else {
             this->collisionBody.flags = 0x40107;
@@ -95,7 +95,7 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
     this->collisionBody.half_width = 1.0f;
     this->collisionBody.shape = 0;
     if (this->source->get_entity_id() < 4U) {
-        if (((TObjPlayer *)this->source)->pk_state.is_enabled() != 0) {
+        if (((TObjPlayer *)this->source)->pk_state.is_enabled()) {
             this->collisionBody.flags = 0x40007;
         } else {
             this->collisionBody.flags = 0x40107;

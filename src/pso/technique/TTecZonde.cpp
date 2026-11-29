@@ -21,7 +21,7 @@ const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 void TTecZonde::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(6, level, 0xFFFF);
     params.copy(scaled);
-    if (level >= 15 && is_technique_ready() == 0) {
+    if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[6].base + tech_high_level_linear_power_table[6].per_level * level);
         return;
     }
@@ -39,7 +39,7 @@ void TTecZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 3;
     hit.power = this->params.power;
-    if (static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80) == 0) {
+    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80)) {
         target->receive_direct_attack(source, hit, 0, 6, -1);
     }
 }
@@ -83,7 +83,7 @@ void TTecZonde::run_task() {
         return;
     }
     t = static_cast<TObjChara *>(find_entity_by_id(targets.records[0].id));
-    if (TObject::is_parents_unqueued(t) != 0) {
+    if (TObject::is_parents_unqueued(t)) {
         for (i = 0; i < 14; i++) {
             s = &segs[i];
             s->start.y = 100.0f + t->position.y;
@@ -172,7 +172,7 @@ void TTecZonde::run_task() {
             }
         }
     }
-    if (t != NULL && TObject::is_parents_unqueued(t) != 0 && TObjCollidable::is_valid_and_active(t) != 0) {
+    if (t != NULL && TObject::is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
         apply_to_target(t);
     }
     queue_destruction();

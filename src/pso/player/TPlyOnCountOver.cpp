@@ -156,16 +156,16 @@ TForceOperate::~TForceOperate() {}
 
 
 s32 ContactSurfaceState::get_contact_surface_type() {
-    if (has_grass_ground_flag() != 0) {
+    if (has_grass_ground_flag()) {
         return 1;
     }
-    if (has_water_ground_flag() != 0) {
+    if (has_water_ground_flag()) {
         return 2;
     }
-    if (has_sand_ground_flag() != 0) {
+    if (has_sand_ground_flag()) {
         return 3;
     }
-    return has_foot_stamp_flag() != 0 ? 4 : 0;
+    return has_foot_stamp_flag() ? 4 : 0;
 }
 
 
@@ -198,7 +198,7 @@ void TPlayerLobbyMarker::run_task() { rotation += 0x800; }
 void TPlayerLobbyMarker::render() {
     TObjPlayer *player;
     player = get_player_by_client_id(player_id);
-    if ((player != NULL) && (player->all_parents_unqueued_for_destruction() != 0) && (get_material_index() != 0) && (player->is_body_collision_inactive() == 0)) {
+    if ((player != NULL) && player->all_parents_unqueued_for_destruction() && (get_material_index() != 0) && !player->is_body_collision_inactive()) {
         push_matrix();
         begin_effect_render();
         saved_model_render_flags = model_render_flags;
@@ -302,13 +302,13 @@ f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player) {
 
 
 f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player, f32 speed) {
-    if (player->is_flag30_8_set() != 0) {
+    if (player->is_flag30_8_set()) {
         speed *= 0.5f;
-    } else if (flags.test_flags_any(8) != 0) {
+    } else if (flags.test_flags_any(8)) {
         speed *= 0.75f;
     }
     set_unscaled_speed(speed);
-    if (player->scale_state.is_scaled() != 0) {
+    if (player->scale_state.is_scaled()) {
         speed *= player->scale_state.get_scalar();
     }
     return speed;
@@ -342,7 +342,7 @@ TPlayerParticleOwner::~TPlayerParticleOwner() {
 }
 
 TParticleCtrl* TPlayerParticleOwner::get_particle() {
-    if (particle != 0 && reinterpret_cast<TObject *>(particle)->check_value_equals(TParticleCtrl::class_name) == 0) {
+    if (particle != 0 && !reinterpret_cast<TObject *>(particle)->check_value_equals(TParticleCtrl::class_name)) {
         particle = 0;
     }
     return particle;
@@ -353,7 +353,7 @@ TObjPlayer*TPlayerSoul::get_player() {
 }
 
 void TObjPlayer::revive_or_spawn_marker() {
-    if ((check_quest_control_flag() != 0) || (obj_isState3_324() != 0) || (is_script_controlled() != 0)) {
+    if (check_quest_control_flag() || obj_isState3_324() || is_script_controlled()) {
         clear_quest_control_flag();
         return;
     }
@@ -381,8 +381,8 @@ void TPlayerSoul::run_task() {
     TParticleCtrl *particle;
     Vec pos;
     player = get_player();
-    if (player != NULL && player->test_action_mask(0x8000) != 0 && is_current_area_item_enabled() != 0 &&
-        player->is_on_current_floor() != 0) {
+    if (player != NULL && player->test_action_mask(0x8000) && is_current_area_item_enabled() &&
+        player->is_on_current_floor()) {
         particle = get_particle();
         if (particle != 0) {
             player->get_anim_node_position(1, &pos);
@@ -573,9 +573,9 @@ s32 TObjPlayer::decrement_clamp(s32 *value, s32 amount) {
 }
 
 void BattleMusicState::update_music(TObjPlayer *player) {
-    if (is_quest_held() == 0) {
-        if (is_room_free_of_active_enemies(get_current_floor(), player->get_room()) != 0) {
-            if (is_battle_music_requested() != 0) {
+    if (!is_quest_held()) {
+        if (is_room_free_of_active_enemies(get_current_floor(), player->get_room())) {
+            if (is_battle_music_requested()) {
                 clear_battle_music_request();
                 set_stop_timer(90);
                 return;
@@ -583,7 +583,7 @@ void BattleMusicState::update_music(TObjPlayer *player) {
             if (tick_battle_music_timer() == 0) {
                 stop_music();
             }
-        } else if (is_battle_music_requested() == 0) {
+        } else if (!is_battle_music_requested()) {
             start_music();
         }
     }
@@ -626,7 +626,7 @@ void PlayerAppearFade::begin() {
     TObjPlayer *player;
 
     player = get_player_by_client_id(client_id);
-    if ((player != NULL) && (is_fading() == 0)) {
+    if ((player != NULL) && !is_fading()) {
         state = WAITING;
         player->deactivate_body_collision();
         delay = 4;
@@ -645,7 +645,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if ((player->is_inactive() != 0) && (player->check_flag_40000() == 0) && (player->check_flag_04000000() != 0) && (player->is_on_current_floor() != 0)) {
+            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_04000000() && player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {
                         player->render_material_state.fade_color.a = 1.0f;
@@ -654,7 +654,7 @@ void PlayerAppearFade::update() {
                     }
                     state = FADING_IN;
                     player->activate_body_collision();
-                    if (player->test_actor_flags(0x800) == 0) {
+                    if (!player->test_actor_flags(0x800)) {
                         TObjPlayer::spawn_appearance_effect((int) client_id);
                     }
                     player->render_material_state.fade_color.a = 0.0f;
@@ -707,7 +707,7 @@ void TForceOperate::run_task() {
 
     if (player_ref.resolve() != 0) {
         player = player_ref.get_player();
-        if ((player->is_target_valid() != 0) && (player->has_action_palette_entry() != 0)) {
+        if (player->is_target_valid() && player->has_action_palette_entry()) {
             entity = find_entity_by_id(player->lock_on_cursor->selection.target.get_entity_id());
             if (entity != NULL) {
                 entity->interact(player->get_entity_id());

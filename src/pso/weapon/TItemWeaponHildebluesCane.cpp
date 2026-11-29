@@ -11,7 +11,7 @@ void TItemWeaponHildebluesCane::emit_marker_effects() {
     Vec muzzle;
     TObjPlayer *owner;
 
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         if (get_joint_position(0, &muzzle) != 0) {
             owner = this->owner;
             TTecGiBarta::create_ex(owner, &muzzle, owner->rotation.y, (((TItemWeapon *)this)->get_tp()));

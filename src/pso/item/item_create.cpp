@@ -466,7 +466,7 @@ void handle_select_confirm() {
 
 void normalize_drop_area(s32 *p) {
     s32 v;
-    if (is_quest_active() != 0 && p != NULL) {
+    if (is_quest_active() && p != NULL) {
         switch (*p) {
         case 0x10:
         case 0x11:
@@ -763,7 +763,7 @@ void cleanup_game_objects() {
 
 
 s32 TItemData::is_item_usable(TObjPlayer *player, TItemData *item) {
-    if (item->is_wrapped() != 0) {
+    if (item->is_wrapped()) {
         return (u8)(1U);
     }
     if ((u8) item->data1.data_u8[0] == 3) {
@@ -903,7 +903,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     return 0;
   }
   player = self;
-  if ((((TObjChara *)player)->obj_isState3_324() != 0) || ((player_alias = (TObjPlayer *)player)->is_script_controlled() != 0))
+  if (((TObjChara *)player)->obj_isState3_324() || (player_alias = (TObjPlayer *)player)->is_script_controlled())
   {
     if (out != 0)
     {
@@ -911,7 +911,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     }
     return 1;
   }
-  if (is_quest_active() != 0)
+  if (is_quest_active())
   {
     k = 0;
     switch (item->data1.data_u8[0])
@@ -957,7 +957,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
       WeaponParams *weapon;
       if ((saddr) (weapon = (WeaponParams *) lookup_item_pmt_record((u8 *) item)) != 0)
     {
-      if (check_class_equip_permission((TObjPlayer *) player, (s16) weapon->class_flags) == 0)
+      if (!check_class_equip_permission((TObjPlayer *) player, (s16) weapon->class_flags))
       {
         flags |= 1;
       }
@@ -1005,7 +1005,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
       }
     }
     else
-      if (check_class_equip_permission((TObjPlayer *) player, 0xd7) != 0)
+      if (check_class_equip_permission((TObjPlayer *) player, 0xd7))
     {
       UnitPmtEntry *unit;
       if ((unit = (UnitPmtEntry *) lookup_item_pmt_record((u8 *) item)) != 0)
@@ -1041,7 +1041,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
       MagPmtRecord *mag;
       if ((mag = (MagPmtRecord *) lookup_item_pmt_record((u8 *) item)) != 0)
     {
-      if (check_class_equip_permission(player_alias, (s16) mag->class_flags) == 0)
+      if (!check_class_equip_permission(player_alias, (s16) mag->class_flags))
       {
         flags |= 1;
       }
@@ -1068,7 +1068,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         break;
 
       case 8:
-        if (check_class_equip_permission((TObjPlayer *) player, 0xd7) != 0)
+        if (check_class_equip_permission((TObjPlayer *) player, 0xd7))
       {
         flags |= 1;
       }
@@ -1132,7 +1132,7 @@ TItem *construct_item(TItemData *data) {
     if (src != 0) {
         TItemData item = *src;
         item.decode_from_network();
-        if (item.isValidGroundDrop() != 0) {
+        if (item.isValidGroundDrop()) {
             if (src->data1.data_u8[0] < 5) {
                 fn = item_create_fn_table[src->data1.data_u8[0]];
                 if (fn != 0) {
@@ -1170,7 +1170,7 @@ void send_6x60_standard_drop_item_request(TObjEnemy *enemy) {
         p1 = get_player_by_client_id(designated_client_id);
         p2 = get_player_by_client_id(local_client_id);
         if (p1 != 0 && p2 != 0) {
-            if (is_valid_drop_floor(get_current_floor()) != 0 &&
+            if (is_valid_drop_floor(get_current_floor()) &&
                 (p1->get_floor() != p2->get_floor() ||
                  designated_client_id == local_client_id)) {
                 if (enemy->set_index != -1) {

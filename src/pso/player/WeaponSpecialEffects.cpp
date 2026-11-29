@@ -461,7 +461,7 @@ void dispatch_weapon_special_effect(TObjPlayer *player, TObjBase *target, Vec *p
     if ((s32)player->get_entity_id() >= 0xC) {
         return;
     }
-    if (is_current_area_item_enabled() == 0) {
+    if (!is_current_area_item_enabled()) {
         return;
     }
     weapon = (TItemWeapon *)player->get_equipped_weapon();

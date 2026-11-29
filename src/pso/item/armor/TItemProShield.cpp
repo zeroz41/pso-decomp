@@ -92,7 +92,7 @@ TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(paren
 void TItemProShield::perform_action() {
     ItemSoundRequest cue;
     if (owner != NULL) {
-        if (is_hidden() == 0) {
+        if (!is_hidden()) {
             create_shield_effect(tl_05, get_owner_client(), effect_entry);
             cue.clear();
             cue.group = get_item_group();
@@ -115,7 +115,7 @@ void TItemProShield::perform_action() {
 }
 
 void TItemProShield::on_equip() {
-    if (is_hidden() == 0) {
+    if (!is_hidden()) {
         play_sound_effect(0x4000B20A, &owner->position, 0, 0);
     }
     if (effect_objects != NULL) {
@@ -175,7 +175,7 @@ void TItemProShield::on_update_equipped() {}
 void TItemProShield::request_equipped_model() { request_item_model(); }
 
 void TItemProShield::draw_at_joint(s32 joint) {
-    if ((item_model != NULL) && (owner != NULL) && (test_actor_flags(0x08000000) == 0) && (is_hidden() == 0)) {
+    if ((item_model != NULL) && (owner != NULL) && !test_actor_flags(0x08000000) && !is_hidden()) {
         push_matrix_from(owner->get_joint_matrix(joint));
         TEquippedWeaponDrawTask::save_model_render_state();
         model_render_flags &= ~0x10;

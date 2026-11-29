@@ -38,7 +38,7 @@ s32 *item_id_counter_table;
 u32 build_item_id(u16 drop_id_base) {
     u32 id;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             id = drop_id_base | 0x06030000;
         } else {
             id = drop_id_base | 0x06010000;
@@ -92,7 +92,7 @@ void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request) {
                 drop_meseta_from_slot(extended.effective_area, &item);
             }
             item.id = id;
-            if (item.isValidGroundDrop() != 0) {
+            if (item.isValidGroundDrop()) {
                 item.encode_for_network();
                 G_DropItem_PC_V3_BB_6x5F delivery;
                 FloorItem &floor_item = delivery.__base_G_DropItem_DC_6x5F.item;
@@ -142,7 +142,7 @@ void drop_item_from_source(s16 source, int client, s16 room, int slot, f32 x, f3
             item.init();
             drop_item(slot, &item);
             item.id = id;
-            if (item.isValidGroundDrop() != 0) {
+            if (item.isValidGroundDrop()) {
                 item.encode_for_network();
                 G_DropItem_PC_V3_BB_6x5F delivery;
                 FloorItem &floor_item = delivery.__base_G_DropItem_DC_6x5F.item;
@@ -171,7 +171,7 @@ void process_enemy_drop_request(s32 area, s16 source, int client, s16 room, int 
             item.init();
             drop_item_from_slot(area, slot, &item);
             item.id = id;
-            if (item.isValidGroundDrop() != 0) {
+            if (item.isValidGroundDrop()) {
                 item.encode_for_network();
                 G_DropItem_PC_V3_BB_6x5F delivery;
                 FloorItem &floor_item = delivery.__base_G_DropItem_DC_6x5F.item;

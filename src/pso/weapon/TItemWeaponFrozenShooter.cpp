@@ -15,7 +15,7 @@
 #pragma fp_contract on
 void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     TObjChara *target;
-    if (hit != NULL && obj_is_hit_receivable(hit->target) != 0) {
+    if (hit != NULL && obj_is_hit_receivable(hit->target)) {
         target = (TObjChara *)hit->target;
         target->apply_movement_ailment(&target->bodies[hit->body]);
         target->sync_enemy_state(0);
@@ -39,7 +39,7 @@ void TItemWeaponFrozenShooter::emit_marker_effects() {
     get_gun_point(&point);
     skip_freeze = 0;
     p = &point;
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         fire_shot_at_target(&point, second_model, 0);
     } else if (get_item_index() == 1) {
         skip_freeze = 1;

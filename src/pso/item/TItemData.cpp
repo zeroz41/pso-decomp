@@ -430,7 +430,7 @@ void TItemData::set_packed_value(u16 kill_count) {
 }
 
 u16 TItemData::get_packed_value() {
-    if (is_usable() != 0) {
+    if (is_usable()) {
         return (u16) (((this->data1.data_u8[10] << 8) & 0x7F00) | this->data1.data_u8[11]);
     }
     return 0U;
@@ -439,7 +439,7 @@ u16 TItemData::get_packed_value() {
 s32 TItemData::is_usable() {
     u8 kind;
 
-    if (is_custom_name_srank() == 0) {
+    if (!is_custom_name_srank()) {
         kind = data1.data_u8[0];
         if ((kind != 2) && (kind != 4) && (data1.data_u8[10] & 0x80)) {
             return 1;
@@ -765,11 +765,11 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
   {
     return 0;
   }
-  if (TItemData::is_item_usable(player, this) != 0)
+  if (TItemData::is_item_usable(player, this))
   {
     result |= 2;
   }
-  if (is_wrapped() != 0)
+  if (is_wrapped())
   {
     return result & mask;
   }
@@ -801,15 +801,15 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
       {
         result |= 0x10001;
       }
-      if ((!(flags & 0x10)) && (is_current_area_item_enabled() == 0))
+      if (!(flags & 0x10) && !is_current_area_item_enabled())
       {
         result |= 1;
       }
-      if ((!(flags & 0x20)) && (is_boss_area() != 0))
+      if (!(flags & 0x20) && is_boss_area())
       {
         result |= 1;
       }
-      if ((!(flags & 0x40)) && ((is_challenge_mode() != 0) || (is_challenge_mode_active() != 0)))
+      if (!(flags & 0x40) && (is_challenge_mode() || is_challenge_mode_active()))
       {
         result |= 1;
       }
@@ -834,7 +834,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
       }
         break;
       case 7:
-        if (player->is_flag_clear() == 0)
+        if (!player->is_flag_clear())
       {
         result |= 1;
       }
@@ -853,7 +853,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             result |= 0x10001;
           }
           cur = player->technique_state.get_cast_technique_level((s32) data1.data_u8[4]);
-          if ((TObjPlayer::is_invalid_slot(cur) == 0) && (data1.data_u8[2] <= cur))
+          if (!TObjPlayer::is_invalid_slot(cur) && (data1.data_u8[2] <= cur))
           {
             result |= 0x10001;
           }
@@ -894,19 +894,19 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
           switch (data1.data_u8[2])
           {
             case 0:
-              if ((player->get_class_stat_entry()->stats.atp <= stats->stats.atp) || (player->can_use_more_materials_for_class() != 0))
+              if ((player->get_class_stat_entry()->stats.atp <= stats->stats.atp) || player->can_use_more_materials_for_class())
             {
               hit = 1;
             }
               break;
             case 1:
-              if ((player->get_class_stat_entry()->stats.mst <= stats->stats.mst) || (player->can_use_more_materials_for_class() != 0))
+              if ((player->get_class_stat_entry()->stats.mst <= stats->stats.mst) || player->can_use_more_materials_for_class())
             {
               hit = 1;
             }
               break;
             case 2:
-              if ((player->get_class_stat_entry()->stats.evp <= stats->stats.evp) || (player->can_use_more_materials_for_class() != 0))
+              if ((player->get_class_stat_entry()->stats.evp <= stats->stats.evp) || player->can_use_more_materials_for_class())
             {
               hit = 1;
             }
@@ -924,13 +924,13 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             }
               break;
             case 5:
-              if ((player->get_class_stat_entry()->stats.dfp <= stats->stats.dfp) || (player->can_use_more_materials_for_class() != 0))
+              if ((player->get_class_stat_entry()->stats.dfp <= stats->stats.dfp) || player->can_use_more_materials_for_class())
             {
               hit = 1;
             }
               break;
             case 6:
-              if ((player->get_class_stat_entry()->stats.lck <= stats->stats.lck) || (player->can_use_more_materials_for_class() != 0))
+              if ((player->get_class_stat_entry()->stats.lck <= stats->stats.lck) || player->can_use_more_materials_for_class())
             {
               hit = 1;
             }
@@ -944,7 +944,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
         break;
       }
       case 12:
-        if (TItemMag::check_evolution_cond(player, (s32)(data1.data_u8[2])) == 0)
+        if (!TItemMag::check_evolution_cond(player, (s32)(data1.data_u8[2])))
       {
         result |= 1;
       }
@@ -967,7 +967,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
       }
     }
   }
-  if (((is_quest_active() != 0) && (data1.data_u8[0] == 3)) && (TItemMenuCtrl::query_flag(6) == 1))
+  if ((is_quest_active() && (data1.data_u8[0] == 3)) && (TItemMenuCtrl::query_flag(6) == 1))
   {
     result |= 0x10001;
   }
@@ -1149,7 +1149,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
         }
         break;
     case 45:
-        if (is_opposite_sex_player_near(player->get_entity_id()) != 0) {
+        if (is_opposite_sex_player_near(player->get_entity_id())) {
             v = 1.5f;
         }
         break;
@@ -1289,7 +1289,7 @@ s32 TItemData::calc_price() {
       price = 8;
     }
     else
-      if (is_rare_item() != 0)
+      if (is_rare_item())
     {
       price = 0x50;
     }
@@ -1322,7 +1322,7 @@ s32 TItemData::calc_price() {
       break;
 
     case 1:
-      if (is_rare_item() != 0)
+      if (is_rare_item())
     {
       price = 0x50;
     }
@@ -1408,7 +1408,7 @@ const char *TItemData::calc_buy_price() {
 
     if ((u8) this->data1.data_u8[0] == 0) {
         special = this->data1.data_u8[4];
-        if ((special != 0) && (special < 0x29U) && (is_rare_item() == 0)) {
+        if ((special != 0) && (special < 0x29U) && !is_rare_item()) {
             if (check_item_flags() == 1) {
                 return get_item_description_text(this->data1.data_u8[4] + 0x1CB);
             }
@@ -1428,7 +1428,7 @@ const char *format_item_description(TItemData *item) {
     out = get_item_chunk_buffer(0);
     if (p != NULL && out != NULL) {
         format = NULL;
-        if (item->is_wrapped() != 0) {
+        if (item->is_wrapped()) {
             format = get_item_description_text(0x77);
         } else {
             name = p->id;
@@ -1436,7 +1436,7 @@ const char *format_item_description(TItemData *item) {
                 return empty_string;
             }
             if (item->data1.data_u8[0] == 0) {
-                if (item->is_rare_item() != 0 && item->check_item_flags() == 0) {
+                if (item->is_rare_item() && !item->check_item_flags()) {
                     format = get_item_description_text(0x17E);
                 } else {
                     format = get_item_description_text(name);
@@ -1485,13 +1485,13 @@ void TItemData::format_item_name(char *buf) {
     } else {
         name = get_text_collection(0x1F4);
     }
-    if (is_wrapped() != 0) {
+    if (is_wrapped()) {
         sprintf(buf, "%s", get_text_collection(0x77));
         return;
     }
     t = data1.data_u8[0];
     if (t == 0) {
-        if (is_custom_name_srank() != 0) {
+        if (is_custom_name_srank()) {
             memset(tmp, 0, 10);
             decode_packed_name_chars(tmp);
             if (tmp[0] - 0x41 == 1) {
@@ -1508,7 +1508,7 @@ void TItemData::format_item_name(char *buf) {
             return;
         }
         slot = get_item_by_slot_flag(data1.data_u8[4]);
-        if (is_rare_item() != 0) {
+        if (is_rare_item()) {
             if (check_item_flags() == 1) {
                 if (data1.data_u8[3] != 0) {
                     sprintf(buf, "%s +%d", name, data1.data_u8[3]);
@@ -1680,7 +1680,7 @@ void TItemData::clear_unidentified_flag() {
 
 s32 TItemData::check_item_flags() {
     if (((u8) this->data1.data_u8[0] == 0) && (this->data1.data_u8[4] & 0x80)) {
-        return is_wrapped() != 0 ? 1 : 0;
+        return is_wrapped() ? 1 : 0;
     }
     return 1;
 }

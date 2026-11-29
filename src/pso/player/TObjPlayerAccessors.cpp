@@ -407,7 +407,7 @@ void ContactSurfaceState::save_prev_flags() {
 void ContactSurfaceState::stop_timer() { timer = -1; }
 
 s32 ContactSurfaceState::update_timer() {
-    if (is_timer_running() != 0) {
+    if (is_timer_running()) {
         if (--timer < 0) {
             stop_timer();
         }
@@ -465,7 +465,7 @@ s32 ContactSurfaceState::has_water_or_sand(s32 v) {
 void ContactSurfaceState::set_timer(s32 v) { timer = v; }
 
 s32 ContactSurfaceState::check_surface_exit() {
-    if (has_water_or_sand(get_changed_flags()) != 0 && has_water_or_sand(prev_flags) != 0) {
+    if (has_water_or_sand(get_changed_flags()) && has_water_or_sand(prev_flags)) {
         set_timer(0x96);
         return 1;
     }

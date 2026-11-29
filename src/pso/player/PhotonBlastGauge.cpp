@@ -29,7 +29,7 @@ s16 PhotonBlastGauge::get_valid_index() {
     s16 index;
 
     index = blast;
-    if (is_valid_index(index) == 0) {
+    if (!is_valid_index(index)) {
         index = 0;
     }
     return index;
@@ -51,11 +51,11 @@ void handle_6x3B_clear_temporary_photon_blast_state_flags(saddr src) {
     pkt.init();
     pkt = *(const G_ClearTemporaryPhotonBlastStateFlags_6x3B *)src;
     bswap_g_client_id_header(&pkt.header);
-    if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt.header) != 0) {
+    if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);
         if (player != NULL) {
             player->photon_blast_gauge.clear_photon_blast_state();
-            if (player->is_locally_controlled() != 0) {
+            if (player->is_locally_controlled()) {
                 TObjPlayer::update_photon_blast_state();
             }
         }
@@ -77,7 +77,7 @@ void handle_6x3A_clear_photon_blast_ready_flag(saddr src) {
     pkt.init();
     pkt = *(const G_ClearPhotonBlastReadyFlag_6x3A *)src;
     bswap_g_client_id_header(&pkt.header);
-    if (validate_6x3A_clear_photon_blast_ready_flag(&pkt.header) != 0) {
+    if (validate_6x3A_clear_photon_blast_ready_flag(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);
         if (player != NULL) {
             player->photon_blast_gauge.set_bit1_at_40();
@@ -88,7 +88,7 @@ void handle_6x3A_clear_photon_blast_ready_flag(saddr src) {
 void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     G_ClearPhotonBlastReadyFlag_6x3A pkt;
     TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
-    if (chara == NULL || chara->obj_isState2_324() == 0) {
+    if (chara == NULL || !chara->obj_isState2_324()) {
         pkt.init();
         pkt.header.client_id = client_id;
         pkt.send();
@@ -103,9 +103,9 @@ void handle_6x39_set_photon_blast_ready_flag(saddr src) {
     pkt.init();
     pkt = *(const G_SetPhotonBlastReadyFlag_6x39 *)src;
     bswap_g_client_id_header(&pkt.header);
-    if (validate_6x39_set_photon_blast_ready_flag(&pkt.header) != 0) {
+    if (validate_6x39_set_photon_blast_ready_flag(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);
-        if ((player != NULL) && (is_current_area_item_enabled() != 0)) {
+        if ((player != NULL) && is_current_area_item_enabled()) {
             player_floor = player->get_floor();
             v = get_current_floor();
             if (v == player_floor) {
@@ -142,9 +142,9 @@ void handle_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *src) {
     cmd.init_subcommand_6x38();
     cmd.copy_packet_header_6x38(src);
     cmd.bswap_fields();
-    if (validate_6x38_donate_to_photon_blast(&cmd) != 0) {
+    if (validate_6x38_donate_to_photon_blast(&cmd)) {
         player = get_player_by_client_id(cmd.header.client_id);
-        if ((player != NULL) && (is_current_area_item_enabled() != 0)) {
+        if ((player != NULL) && is_current_area_item_enabled()) {
             if (get_current_floor() == player->get_floor()) {
                 TObjPlayer::create_photon_blast_party_effects(cmd.header.client_id);
             }
@@ -160,7 +160,7 @@ void PhotonBlastGauge::draw_party_label(TObjChara *target, u16 effect) {
     donation.set_target_index(8);
     donation.add_count(1);
     TWindowCtrl::create_party_effect(target->get_entity_id(), effect);
-    if ((target == NULL) || (target->obj_isState2_324() == 0)) {
+    if ((target == NULL) || !target->obj_isState2_324()) {
         pkt.init_subcommand_6x38();
         pkt.header.client_id = target->get_entity_id();
         pkt.target_client_id = effect;
@@ -225,7 +225,7 @@ void PhotonBlastGauge::send_photon_blast_ready() {
     }
 }
 
-void PhotonBlastGauge::update_if_ready() { if (is_photon_blast_charge_full() != 0) { update_ready(); } }
+void PhotonBlastGauge::update_if_ready() { if (is_photon_blast_charge_full()) { update_ready(); } }
 void PhotonBlastGauge::reset_photon_blast_gauge() {
     s32 i;
     reset_blast();
@@ -352,7 +352,7 @@ f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 k = (f32)amount;
 
     v = slot->normal_weight;
-    if (static_cast<TObjCollidable *>(target)->test_actor_flags(0x10000000) != 0) {
+    if (static_cast<TObjCollidable *>(target)->test_actor_flags(0x10000000)) {
         v = slot->bonus_weight;
     }
     return k * v;

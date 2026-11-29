@@ -92,7 +92,7 @@ TObjEndingPlayer *TObjEndingPlayer::create(TPlyCharData *data) {
 }
 
 void TObjEndingPlayer::render() {
-    if ((test_actor_flags(0x02000000) == 0) && ((s32)model_load_flags == 0)) {
+    if (!test_actor_flags(0x02000000) && ((s32)model_load_flags == 0)) {
         select_actor_lighting(this);
         push_matrix();
         translate_matrix_vec3(0, (u8 *)&position);

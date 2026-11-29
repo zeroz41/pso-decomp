@@ -15,7 +15,7 @@ void TItemWeaponTechnicalCrozier::emit_marker_effects() {
         TItemEffCane::spawn_pair(tl_05, this, 3, 2);
     }
     get_joint_position(0, &pos);
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         TTecBarta::create_ex(owner, &owner->position, owner->rotation.y, 3);
         return;
     }

@@ -8,7 +8,7 @@
 void TItemWeaponPlantainFan::emit_marker_effects() {
     Vec pos;
 
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         get_gun_point(&pos);
         launch_shot(&pos, 0, 0, 1);
         return;

@@ -67,7 +67,7 @@ void TPlyPhotonChair::render() {
         position.y = node_pos.y - 4.6f;
         position.z = node_pos.z;
         copy_xyz(&rotation, &player->rotation);
-        if (player->is_inactive() != 0) {
+        if (player->is_inactive()) {
             save_model_draw_state(&marker);
             set_texture_list(texlist);
             push_matrix();
@@ -93,7 +93,7 @@ void TPlyPhotonChair::run_task() {
         queue_destruction();
         return;
     }
-    if (owner_dismounted == 0 && player->is_mounted() == 0) {
+    if (owner_dismounted == 0 && !player->is_mounted()) {
         owner_dismounted = 1;
         lobby_seat.play_to_end();
         lobby_seat.set_speed(2.0f);

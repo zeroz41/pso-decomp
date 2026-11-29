@@ -22,7 +22,7 @@
 
 void TItemWeaponTwinBlaze::emit_marker_effects() {
     Vec pos;
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         if ((owner->attack_state.get_hit_count() == 0) && (get_joint_position(0, &pos) != 0)) {
             TTecGiFoie::create(owner, &pos, get_tp());
             roll_technique();
@@ -43,9 +43,9 @@ void TItemWeaponTwinBlaze::on_equipped() {
 void TItemWeaponTwinBlaze::update_weapon() {
     s32 area;
     area = get_current_floor_area();
-    if ((area != floor_area) && (this->is_model_shown() != 0)) {
+    if ((area != floor_area) && this->is_model_shown()) {
         floor_area = area;
-        if (is_item_area_enabled(area) != 0) {
+        if (is_item_area_enabled(area)) {
             spawn_item_follow_effect(tl_05, this, 1, 0x1AE);
             spawn_item_follow_effect(tl_05, this, 2, 0x1AE);
         }

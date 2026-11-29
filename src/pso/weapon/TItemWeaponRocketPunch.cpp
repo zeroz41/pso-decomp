@@ -47,7 +47,7 @@ void rocket_punch_wall_impact(u32 layer, u32 weapon, u32 target, uaddr pos) {
 }
 
 void TItemShootRocketPunch::render() {
-    if ((TItemShootModel::is_owner_alive() != 0) && ((uaddr) this->model != 0U) && ((uaddr) this->texture_list != 0U)) {
+    if (TItemShootModel::is_owner_alive() && ((uaddr) this->model != 0U) && ((uaddr) this->texture_list != 0U)) {
         push_matrix();
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);
@@ -110,7 +110,7 @@ void TItemWeaponRocketPunch::transform_model_node() {
     NJS_OBJECT *model;
     switch (get_model_node_counter()) {
     case 1:
-        if (punch_flags.test_flags_any(2) == 0) {
+        if (!punch_flags.test_flags_any(2)) {
             if (punch_flags.test_flags_any(1)) {
                 model = second_model;
             } else {
@@ -168,7 +168,7 @@ void rocket_punch_return_timer(uaddr weapon) {
 }
 
 NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {
-    if (punch_flags.test_flags_any(4) != 0) {
+    if (punch_flags.test_flags_any(4)) {
         return second_model;
     }
     return model_data[1];

@@ -102,7 +102,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     }
 }
 void TItemWeaponDoubleCannon::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         if (owner->attack_state.get_hit_count() == 0) {
             drain_owner_hp_fraction(0.05f);
             fire_special_shots();

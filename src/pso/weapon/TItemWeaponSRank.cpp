@@ -102,7 +102,7 @@ void TItemWeaponSRank::emit_marker_effects() {
         switch (kind) {
         case 1:
         case 2:
-            if (is_mode_two_and_ready() != 0) {
+            if (is_mode_two_and_ready()) {
                 send_srank_stat_extra_to_locks();
                 return;
             }

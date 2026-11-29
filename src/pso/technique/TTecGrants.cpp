@@ -103,12 +103,12 @@ void TTecGrants::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if ((TObject::is_parents_unqueued(entity) != 0) && (TObjCollidable::is_valid_and_active(entity) != 0) && (frames == 0)) {
+    if (TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
         new TTecGrantsEffect(entity, level, tl_07);
     }
     frames = frames + 1;
     if (frames > 0x1E) {
-        if ((entity != NULL) && (TObject::is_parents_unqueued(entity) != 0) && (TObjCollidable::is_valid_and_active(entity) != 0)) {
+        if ((entity != NULL) && TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
             apply_to_target((TObjChara *)entity);
         }
         queue_destruction();
@@ -311,7 +311,7 @@ void TTecGrantsFlash::render() {
 void TTecGrants::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(9, level, 0xFFFF);
     params.copy(scaled);
-    if (level >= 15 && is_technique_ready() == 0) {
+    if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[9].base + tech_high_level_linear_power_table[9].per_level * level);
         return;
     }

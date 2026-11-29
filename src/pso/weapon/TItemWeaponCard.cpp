@@ -79,7 +79,7 @@ TItemWeaponCard::TItemWeaponCard(TObject *parent, u8 *item) : TItemWeapon(parent
 }
 
 void TItemWeaponCard::draw_held_model() {
-    if (test_weapon_flags(0x01000000) == 0) {
+    if (!test_weapon_flags(0x01000000)) {
         draw_weapon_model();
     }
 }
@@ -303,7 +303,7 @@ void TItemWeaponDancingHitogata::draw_held_model() {
     Vec *origin;
     s32 n;
     draw_weapon_model();
-    if (is_hidden() == 0) {
+    if (!is_hidden()) {
         n = orbit_count;
         origin = orbit_points;
         while (n != 0) {
@@ -400,7 +400,7 @@ TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, u8 *item) : TItemWeaponC
 
 void TItemWeaponGalWind::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     TItemWeaponCard::init_weapon_effect_descriptor(desc);
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         ((TItemWeapon *)this)->drain_owner_hp_fraction(0.07f);
         desc->hits = 10;
         desc->model = second_model;

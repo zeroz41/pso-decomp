@@ -131,51 +131,51 @@ void TItemTimerEvent::advance_timer() {
 }
 
 void TItemTimerEventHpDrain::advance_timer() {
-    if (this->player->test_action_mask(0x1C) != 0) {
+    if (this->player->test_action_mask(0x1C)) {
         this->elapsed = (this->elapsed + 1);
     }
 }
 
 void TItemTimerEventHpDrain::apply_effect() {
-        if ((is_item_area_enabled(this->player->get_area()) == 1) && (this->player->obj_isState3_324() == 0) && (this->player->test_actor_flags(0x800) == 0)) {
+        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() && !this->player->test_actor_flags(0x800)) {
         subtract_actor_hp(this->player, 1);
     }
 }
 
 void TItemTimerEventTpDrain::advance_timer() {
-    if (this->player->test_action_mask(0x1C) != 0) {
+    if (this->player->test_action_mask(0x1C)) {
         this->elapsed = (this->elapsed + 1);
     }
 }
 
 void TItemTimerEventTpDrain::apply_effect() {
-        if ((is_item_area_enabled(this->player->get_area()) == 1) && (this->player->obj_isState3_324() == 0) && (this->player->test_actor_flags(0x800) == 0)) {
+        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() && !this->player->test_actor_flags(0x800)) {
         this->player->subtract_actor_tp(1);
     }
 }
 
 void TItemTimerEventHpRegen::apply_effect() {
-    if (this->player->test_actor_flags(0x800) == 0) {
+    if (!this->player->test_actor_flags(0x800)) {
         add_actor_hp(this->player, 1);
     }
 }
 
 void TItemTimerEventTpRegen::apply_effect() {
-    if (this->player->test_actor_flags(0x800) == 0) {
+    if (!this->player->test_actor_flags(0x800)) {
         add_actor_tp(this->player, 1);
     }
 }
 
 void TItemTimerEventPbCharge::apply_effect() {
-    if (this->player->test_actor_flags(0x800) == 0) {
+    if (!this->player->test_actor_flags(0x800)) {
         this->player->gain_photon_blast_charge(1.0f);
     }
 }
 
 void TItemTimerEventFreezeCurse::apply_effect() {
 
-    if (this->player->obj_isState2_324() == 0) {
-        if (this->player->is_actor_dead() == 0) {
+    if (!this->player->obj_isState2_324()) {
+        if (!this->player->is_actor_dead()) {
                         if ((is_item_area_enabled(this->player->get_area()) == 1) && ((3.0517578e-05f * (f32) rand()) < this->chance)) {
                 this->player->apply_movement_ailment(0);
                 this->player->sync_enemy_state(0);
@@ -187,8 +187,8 @@ void TItemTimerEventFreezeCurse::apply_effect() {
 void TItemTimerEventArmorParticle::apply_effect() {
     TParticleCtrl *particle;
 
-    if ((this->player->is_body_collision_inactive() == 0) && (this->player->is_flag_20000_set() == 0)) {
-                if ((is_item_area_enabled(this->player->get_area()) == 1) && (this->player->test_actor_flags(0x800) == 0)) {
+    if (!this->player->is_body_collision_inactive() && !this->player->is_flag_20000_set()) {
+                if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(0x800)) {
             particle = spawn_particle_effect_with_flags(&this->player->body_center, this->particle_id, 0x10);
             if (particle != 0) {
                 particle->set_owner_id(this->player->get_entity_id());

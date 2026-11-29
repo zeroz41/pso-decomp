@@ -15,7 +15,7 @@
 #pragma auto_inline off
 #pragma dont_inline off
 void TItemWeaponTsumikiri::activate_effect(s32 item) {
-    if (owner != NULL && is_current_area_item_enabled() != 0) {
+    if (owner != NULL && is_current_area_item_enabled()) {
         s32 owner_floor = owner->get_floor();
         s32 floor = get_current_floor();
         if (floor == owner_floor && get_mode() == 2) {
@@ -28,7 +28,7 @@ void TItemWeaponTsumikiri::activate_effect(s32 item) {
 
 void TItemWeaponTsumikiri::emit_marker_effects() {
     s32 charge;
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         charge = owner->get_photon_blast_charge();
         if (charge >= 0x14) {
             send_activate_effect(charge);

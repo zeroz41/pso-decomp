@@ -26,7 +26,7 @@ void TItemToolUseEffect::inflict_slow() {
 }
 
 void TItemToolUseEffect::inflict_shock() {
-    if (owner->is_locally_controlled() != 0) {
+    if (owner->is_locally_controlled()) {
         owner->apply_shock_status();
     }
 }

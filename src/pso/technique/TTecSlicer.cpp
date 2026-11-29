@@ -45,7 +45,7 @@ const char *TTecSlicer::class_name = "TTecSlicer";
 const char *TSlicerHistory::class_name = "TSlicerHistory";
 
 void TSlicerHistory::render() {
-    if (all_parents_unqueued_for_destruction() == 0 || find_equipped_item(weapon_handle) == NULL) {
+    if (!all_parents_unqueued_for_destruction() || find_equipped_item(weapon_handle) == NULL) {
         return;
     }
     {
@@ -220,7 +220,7 @@ TTecSlicer *TTecSlicer::create(SlicerLaunchState *launch) {
 }
 
 void TTecSlicer::render() {
-    if (all_parents_unqueued_for_destruction() == 0 ||
+    if (!all_parents_unqueued_for_destruction() ||
         update_object_view_visibility(400.0f, 20.0f) == 0 ||
         find_equipped_item(weaponHandle) == NULL) {
         return;
@@ -264,14 +264,14 @@ void TTecSlicer::run_task() {
         color = NULL;
     }
     new TSlicerHistory(this, texlist, color, weaponHandle);
-    if (flags.test_flags_any(1) == 0) {
+    if (!flags.test_flags_any(1)) {
         update();
     }
     advance_position();
     if (star != NULL) {
         star->copy_position(&position);
     }
-    if (flags.test_flags_any(2) != 0) {
+    if (flags.test_flags_any(2)) {
         queue_destruction();
         return;
     }

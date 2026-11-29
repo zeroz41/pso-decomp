@@ -28,7 +28,7 @@ void TItemWeaponSealedJSword::update_weapon() {
         set_kill_count(get_kill_count() + 1);
         kill_count_seen = owner->get_kill_count();
     }
-    if (get_kill_count() >= 0x59D8U && test_item_flags(0x200) == 0) {
+    if (get_kill_count() >= 0x59D8U && !test_item_flags(0x200)) {
         add_item_flags(0x200);
     }
 }
