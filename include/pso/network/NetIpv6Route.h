@@ -222,7 +222,7 @@ s32 loopback_update_multicast(s16 idx);
 s32 loopback_update_address(s16 idx);
 s32 loopback_get_address(s16 idx);
 s32 loopback_get_address_length(s16 idx);
-s16 NetIPv6SelectSourceAddress(void *out, void *dst, s16 idx);
+s16 NetIPv6SelectSourceAddress(u8 *out, u8 *dst, s16 idx);
 s16 NetIPv6NeighborOutput(NetPacket *a, u8 *b, NetIPv6SendParameters *c, s16 d);
 s16 NetIPv6GetPathMtu(u8 *addr, s16 idx);
 s32 NetIPv6HandleRoutingEvent(s16 id, int n, void *pp);

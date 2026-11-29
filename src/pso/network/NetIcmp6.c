@@ -177,7 +177,7 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
         default:
             return -1;
         }
-        t = NetIPv6SelectSourceAddress(&buf, ip->src.bytes, flag);
+        t = NetIPv6SelectSourceAddress(buf.bytes, ip->src.bytes, flag);
         if (t < 0) {
             return t;
         }

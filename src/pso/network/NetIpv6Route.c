@@ -467,8 +467,8 @@ s16 get_iface_mtu(s16 iface) {
     return ifc->mtu;
 }
 
-s16 NetIPv6CommonPrefixLength(void *, void *);
-s16 NetIPv6SelectSourceAddress(void *out, void *dst, s16 idx) {
+s16 NetIPv6CommonPrefixLength(u8 *a, u8 *b);
+s16 NetIPv6SelectSourceAddress(u8 *out, u8 *dst, s16 idx) {
     Ipv6State *g = &ipv6_address_routing_state;
     u8 *sel = NULL;
     s16 best = 0;
@@ -1484,9 +1484,7 @@ extern s16 NetIPv6IsOwnLinkLocalAddress(u8 *addr, s16 idx) {
     return 0;
 }
 
-s16 NetIPv6CommonPrefixLength(void* p, void* q) {
-    u8* a = p;
-    u8* b = q;
+s16 NetIPv6CommonPrefixLength(u8 *a, u8 *b) {
     s16 j;
     s16 i;
     s16 n = 0;
