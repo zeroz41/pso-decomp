@@ -1312,7 +1312,7 @@ void *apply_pointer_relocations(TRelDataFile *file, RelFileTrailer *relocs) {
 
     for (i = 0; i < n; i++) {
         p += *offsets++;
-        *p += (uaddr)file->data;
+        *(uaddr *)p += (uaddr)file->data;
     }
     file->root = (void *)(relocs->root_offset + (uaddr)file->data);
     return file->root;
@@ -1332,7 +1332,7 @@ void *apply_rel_relocations(TRelDataFile *file) {
     u32 i;
     for (i = 0; i < n; i++) {
         cur += *offsets++ * 4;
-        *(u32 *)cur += (uaddr)file->data;
+        *(uaddr *)cur += (uaddr)file->data;
     }
     file->root = (void *)(trailer->root_offset + (uaddr)file->data);
     return file->root;
