@@ -9,12 +9,6 @@
 #include "pso/player/PlayerStats.h"
 #include "pso/player/TPlyDispConfig.h"
 
-#define bswap16(var) bswap_16(as(u16 *, var))
-#define bswap32(var) bswap_32(as(u32 *, var))
-
-#define bswap16_ref(var) bswap16(&var)
-#define bswap32_ref(var) bswap32(&var)
-
 struct disp_data_part2 {
     void bswap();
     void clear();
