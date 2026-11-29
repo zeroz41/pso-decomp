@@ -800,15 +800,15 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     return r;
 }
 
-s32 tcp_bind(s32 nh, void *addr, u16 port) {
-    u8 tmp[0x14];
+s32 tcp_bind(s32 nh, NetworkAddress *addr, u16 port) {
+    NetworkAddress tmp;
     s32 r;
     NetworkDispatchState *g;
     if (nh & SOCKET_TAG_MASK) { return -4; }
     nh = nh & ~SOCKET_TAG_MASK;
     if (addr == NULL) {
-        NetMemset(tmp, 0, 0x14);
-        addr = tmp;
+        NetMemset(&tmp, 0, 0x14);
+        addr = &tmp;
     }
     g = &network_dispatch_state;
     lock_mutex(g->lock_handle);

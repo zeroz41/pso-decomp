@@ -4,7 +4,7 @@
 #include "pso/render/GinjaMaterialState.h"
 
 // The technique textures bound from the "technic_pt" archive: f032_lightning01 and f064_ring01-08.
-// Their file names, in .rodata (TechniqueRingwaveNames.cpp).
+// Their file names sit in .rodata, ahead of the list.
 extern char technique_ringwave_texname_lightning01[];
 extern char technique_ringwave_texname_ring01[];
 extern char technique_ringwave_texname_ring02[];

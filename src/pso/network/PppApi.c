@@ -221,8 +221,8 @@ s16 ppp_get_link_status(NetLinkStatus *status)
   base = (u8 *)&ppp_proto_blocks;
   /* The byte offset keeps the block address load after the mutex call. */
   q = (PppFsm *)(base + offsetof(PppProtoBlocks, ipv6cp));
-  a = q->opts;
-  b = ((PppProtoBlocks *)base)->ipcp.opts;
+  a = q->ipv6cp_config;
+  b = ((PppProtoBlocks *)base)->ipcp.ipcp_config;
   if (((PppProtoBlocks *)base)->ipcp.state == 5)
   {
     status->link_up = 1;

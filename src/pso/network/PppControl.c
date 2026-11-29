@@ -80,7 +80,7 @@ s16 negotiate_ipcp_and_ipv6cp(void) {
 
 s32 ipv6cp_set_interface_identifiers(s32 ignored, u8 *first_identifier, u8 *second_identifier) {
     PppFsm *fsm_state = &ppp_proto_blocks.ipv6cp;
-    Ipv6cpConfig *state = fsm_state->opts;
+    Ipv6cpConfig *state = fsm_state->ipv6cp_config;
 
     PP_doppp_active(fsm_state);
     if (clear_flag_bit4(ignored, &state->local) != 0) {
@@ -102,7 +102,7 @@ s32 ipcp_configure_all_options(s16 vj_disabled, s32 addr_local, s32 addr_peer, s
     IpcpConfig *ipcp_cfg;
     PppFsm *fsm_state;
     fsm_state = &ppp_proto_blocks.ipcp;
-    ipcp_cfg = fsm_state->opts;
+    ipcp_cfg = fsm_state->ipcp_config;
     PP_doppp_active(fsm_state);
     if (ipcp_set_vj_compression(vj_disabled, &ipcp_cfg->local) != 0) {
         return -0x11;
@@ -190,7 +190,7 @@ s16 lcp_connect(LcpConfig *cfg) {
         return -0x11;
     }
     if (cfg->auth_mode == 4) {
-        auth_side = conn->opts;
+        auth_side = &conn->lcp_opts->local;
         local_side = auth_side;
         auth_side += 1;
         if (lobby_session_flags & 2) {

@@ -71,7 +71,7 @@ s32 ppp_link_event(s16 command);
 s16 ppp_output_protocol(s32 a, s32 b, u16 code, PppFrame *frame);
 void ppp_input_packet(PppFrame *frame);
 s16 reset_network_timer_list(void);
-s16 arp_resolve_and_send(s16 idx, void *name, void *pkt);
+s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt);
 s32 handler_table_term(void);
 s16 NetIPv4IsBroadcast(u32 address, s16 iface);
 void lobby_timer_start(PppFsmTimer *timer);
@@ -101,12 +101,12 @@ u16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, const struct
 void lobby_timer_add(PppFsmTimer *timer, s32 period);
 void link_input(u8 *msg, s16 len, s16 idx, s16 second, u16 type);
 s32 arp_free_interface(s16 id);
-s16 link_packet_length(void *pkt);
-s32 link_packet_copy(void *self, void *arr_);
+s16 link_packet_length(NetPacket *pkt);
+s32 link_packet_copy(u8 *dst, NetPacket *pkt);
 u8 *netbuf_ref_data(NetBufferRef *self);
 s16 ppp_output_datagram(PppFrame *self, s16 type);
 s16 dispatch_handler_by_index(s16 idx, s32 handle, void *addr, void *pkt);
-s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, void *ip6_opts, u8 proto);
+s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, NetIPv6SendOptions *ip6_opts, u8 proto);
 s16 AT_IP_SetSrcFromDst(NetworkAddress *src, NetworkAddress *dst);
 s16 is_multicast_address(NetworkAddress *addr, s16 iface);
 s16 is_addr_unspecified(NetworkAddress *addr);
@@ -117,13 +117,13 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
 s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface);
 s16 AT_IP4_PktSend(NetPacket *self, u32 key, s16 id);
 s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c);
-s16 ipv6_output(NetPacket *pkt, void *dst, void *src, NetIPv6SendOptions *opts, u8 proto);
+s16 ipv6_output(NetPacket *pkt, u8 *dst, u8 *src, NetIPv6SendOptions *opts, u8 proto);
 extern NetPacketPool lobby_udp_socket_table;
 /* Shared by the modules cut out of this unit; each is defined in the file named in its comment. */
-u16 packet_ones_complement_sum(struct NetPacket *, s16); /* PppFraming.c */
+u16 packet_ones_complement_sum(const struct NetPacket *, s16); /* PppFraming.c */
 s32 dispatch_slot_a(s16, u8 *);                       /* NetArp.c */
 s32 dispatch_slot_b(s16, u8 *);                       /* NetArp.c */
-s16 forward_net_op(s16, u8 *, u8 *);                 /* NetArp.c */
+s16 forward_net_op(s16, u8 *, NetPacket *);                 /* NetArp.c */
 s16 *get_active_entry_by_index(s16);                 /* NetIpv4Route.c */
 Ipv4Route *AT_IP4_RouteSearch(u32 dst, u32 src);     /* NetIpv4Route.c */
 s16 NetIPv4IsInterfaceUp(s16);                       /* NetIpv4Route.c */
@@ -153,7 +153,7 @@ s16 icmp_send_error(Icmp4Header *icmp, IPv4Header *ip, s16 len, s16 iface);
 u16 ones_complement_sum(void *data, s16 n);
 /* ICMPv6 (src/pso/network/NetIcmp6.c). */
 s16 NetIPv6HandleIcmpMessage(struct NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16 iface);
-s16 icmp6_send_error(void *a, u8 *src, s16 c, s16 flag);
+s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag);
 /* IPv6 input (src/pso/network/NetIpv6.c). */
 s16 ipv6_process_options(u8 *p, s16 n, u8 *self, s16 c, s16 d);
 s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx);

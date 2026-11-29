@@ -550,7 +550,7 @@ void ppp_input_packet(PppFrame *frame) {
             G->rx_err_drops++;
             return;
         }
-        ipcp = G->ipcp.opts;
+        ipcp = G->ipcp.ipcp_config;
         if (!(ipcp->local.got.flags & 4)) {
             G->rx_err_drops++;
             return;
@@ -566,7 +566,7 @@ void ppp_input_packet(PppFrame *frame) {
             G->rx_err_drops++;
             return;
         }
-        ipcp = G->ipcp.opts;
+        ipcp = G->ipcp.ipcp_config;
         if (!(ipcp->local.got.flags & 4)) {
             G->rx_err_drops++;
             return;
@@ -763,7 +763,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
         return ppp_output_frame(t);
     }
     {
-        IpcpConfig *e = G->ipcp.opts;
+        IpcpConfig *e = G->ipcp.ipcp_config;
         if (lobby_session_flags & 2) {
             s16 r;
             if (!(e->local.got.flags & 4)) goto skip;
@@ -884,7 +884,7 @@ s16 ppp_output_frame(PppFrame *p) {
     s32 acfc;
 
     ppp = &ppp_proto_blocks;
-    opts = ppp->lcp.opts;
+    opts = ppp->lcp.lcp_opts;
     ppp->tx_bytes += (u16)ppp_frame_length(p) + 2;
     if (p == NULL || p->len < 4) {
         ppp->tx_drops += 1;
@@ -1012,9 +1012,9 @@ s32 netbuf_release(NetBufferRef *ref) {
 
 #pragma push
 #pragma opt_lifetimes off
-u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
+u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
 {
-    NetPacketFragment *e;
+    const NetPacketFragment *e;
     u32 sum;
     u8 *ptr;
     s32 count;
@@ -1033,7 +1033,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
         e = pkt->fragments + count - 1;
         while (count != 0) {
             u8 kind = e->buffer.kind;
-            uaddr *w = &e->buffer.value;
+            const uaddr *w = &e->buffer.value;
             s16 len;
             e--;
             count--;
@@ -1062,7 +1062,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
                 break;
             }
             case 3:
-                ptr = e[1].buffer.data;
+                ptr = (u8 *)e[1].buffer.data;
                 break;
             }
             len = e[1].length;
@@ -1089,7 +1089,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
     } else {
         e = pkt->fragments;
         for (i = 1; i < count; e++, i++) {
-            uaddr *w = &e[1].buffer.value;
+            const uaddr *w = &e[1].buffer.value;
             s16 len;
             switch (e[1].buffer.kind) {
             case 1:
@@ -1116,7 +1116,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
                 break;
             }
             case 3:
-                ptr = e[1].buffer.data;
+                ptr = (u8 *)e[1].buffer.data;
                 break;
             }
             len = e[1].length;
@@ -1176,7 +1176,7 @@ u8 *netbuf_ref_data(NetBufferRef *self)
     switch (self->kind) {
     case 1:
     case 4:
-        return self->data;
+        return (u8 *)self->data;
     case 2:
         w = self->value;
         k = (s16)(w >> 24);
@@ -1189,7 +1189,7 @@ u8 *netbuf_ref_data(NetBufferRef *self)
         sub = rec + j * (s32)sizeof(NetBufferSegment);
         return (u8 *)(*(u16 *)(sub + offsetof(NetBufferPoolEntry, segs[0].offset)) + (w & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf)));
     case 3:
-        return self->data;
+        return (u8 *)self->data;
     default:
         return 0;
     }

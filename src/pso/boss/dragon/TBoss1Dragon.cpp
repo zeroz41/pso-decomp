@@ -3957,7 +3957,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             if (this->frame >= (25.0f) && this->frame < (40.0f)) {
                 direction_to_rotation_xz((u8 *)&this->breath_direction, &rot.x, &rot.z);
                 if (this->breath_particles[0] == 0) {
-                    this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation((&this->breath_origin), &rot, (saddr)((void *)((TBoss1Dragon *)((u8 *)this))->effectResource->particle_ids[5]), (int)(0x40));
+                    this->breath_particles[0] = spawn_particle_effect_with_rotation(&this->breath_origin, &rot, this->effectResource->particle_ids[5], 0x40);
                 }
                 if (this->breath_particles[0] != 0) {
                     this->breath_particles[0]->set_position(&this->breath_effect_position);

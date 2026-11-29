@@ -184,7 +184,7 @@ s32 dns_term(void);
 s16 dns_set_server(NetworkAddress *server);
 // Hands the query's answer to the caller: up to *len addresses into buf, the canonical name into buf2.
 // mode 0 waits, -1 polls (-1 while the query runs), anything else is a callback.
-s16 dns_get_addr(s16 idx, void *buf, s16 *len, void *buf2, s16 *len2, uaddr mode);
+s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *len2, uaddr mode);
 
 s16 dns_parse_reply(DnsQuery *self);
 s16 dns_remove_addr(DnsHost *host, DnsAddr *addr);

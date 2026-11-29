@@ -565,7 +565,7 @@ s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *p
     case 9:
     case 10:
     case 11:
-        write_network_u32_be(payload->data, ((LcpOpts *)fsm->opts)->local.got.magic);
+        write_network_u32_be(payload->data, fsm->lcp_opts->local.got.magic);
         break;
     }
     payload_length = ppp_frame_length(payload);

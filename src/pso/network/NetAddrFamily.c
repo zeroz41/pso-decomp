@@ -27,7 +27,7 @@
 #pragma dont_inline off
 #pragma inline_depth(4)
 
-s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, void *ip6_opts,
+s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, NetIPv6SendOptions *ip6_opts,
                             u8 proto) {
     switch (src->family) {
     case 4:

@@ -7,6 +7,10 @@ typedef struct PppFsm PppFsm;
 typedef struct PppProtoBlocks PppProtoBlocks;
 struct PppHeader;
 struct PppFrame;
+struct LcpOpts;
+struct IpcpConfig;
+struct Ipv6cpConfig;
+struct PppChap;
 
 /* The protocol callbacks take the active FSM. Checks also take the received header and frame and return 0 to accept it. */
 typedef struct PppFsmProtocol PppFsmProtocol;
@@ -74,7 +78,14 @@ struct PppFsm {
     PppProtoBlocks *blocks;     /* 0x0C: the PPP session the FSM belongs to */
     PppFsmTimer timer;          /* 0x10 */
     PppFsmProtocol *proto;      /* 0x2C */
-    void *opts;                 /* 0x30: the protocol's own state */
+    union {                     /* 0x30: the protocol's own state */
+        void *opts;
+        struct LcpOpts *lcp_opts;            /* LCP */
+        struct IpcpConfig *ipcp_config;      /* IPCP */
+        struct Ipv6cpConfig *ipv6cp_config;  /* IPV6CP */
+        struct PppChap *chap;                /* CHAP */
+        PapOptions *pap;                     /* PAP */
+    };
 };
 
 LAYOUT_ASSERT(PppFsmProtocol_size_check, sizeof(PppFsmProtocol) == 0x3C);

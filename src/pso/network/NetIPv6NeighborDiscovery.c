@@ -779,7 +779,7 @@ s16 NetIPv6HandleNeighborSolicitation(NetPacket *pkt, u8 *src, u8 *dst, s16 ifac
     return NetIPv6AnswerNeighborSolicitation(&ns, src, dst, iface);
 }
 
-extern s16 NetIPv6ParseNeighborSolicitationOptions(NetPacketFragment *self, s32 n, void *out, s16 iface)
+extern s16 NetIPv6ParseNeighborSolicitationOptions(NetPacketFragment *self, s32 n, u8 *out, s16 iface)
 {
   u8 *p;
   s16 step;
@@ -815,7 +815,7 @@ extern s16 NetIPv6ParseNeighborSolicitationOptions(NetPacketFragment *self, s32 
   return 0;
 }
 
-s16 NetIPv6AnswerNeighborSolicitation(IPv6NeighborSolicitation *ns, void *a, void *b, s16 iface) {
+s16 NetIPv6AnswerNeighborSolicitation(IPv6NeighborSolicitation *ns, u8 *a, u8 *b, s16 iface) {
     u8 opt[0x28];
     NetIPv6SendParameters params;
     Ipv6NdAddrEvent event;
@@ -905,7 +905,7 @@ extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n
   Ipv6NdMtuOption mtu_opt;
   Ipv6NdMtuEvent mtu_event;
   long long link_address_len;
-  u8 *payload = (void *) 0;
+  u8 *payload = NULL;
   s16 len;
   while (n >= 8)
   {
@@ -964,7 +964,7 @@ extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n
 
   }
 
-  if (payload == ((void *) 0))
+  if (payload == NULL)
   {
     Ipv6NdNeighbor *e2 = find_neighbor(&ipv6_neighbor_discovery_state, dst);
     if (e2 != 0)
@@ -1084,14 +1084,14 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
   NetPacketFragment *self;
   u8 *q;
   s16 arg_;
-  void *out;
+  u8 *out;
   s32 n;
   u8 *p;
   self = opts;
   n = len;
   out = src;
   arg_ = iface;
-  q = (void *) 0;
+  q = NULL;
   while (n >= 8)
   {
     p = netbuf_ref_data(&self->buffer);
@@ -1120,7 +1120,7 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
     netbuf_ref_advance(&self->buffer, step);
   }
 
-  if (q != ((void *) 0))
+  if (q != NULL)
   {
     i = ipv6_neighbor_discovery_state.nneighbors;
     p = (u8 *) ipv6_neighbor_discovery_state.neighbors;
@@ -1133,9 +1133,9 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
       }
     }
 
-    p = (void *) 0;
+    p = NULL;
     found:
-    if (p != ((void *) 0))
+    if (p != NULL)
     {
       ((Ipv6NdNeighbor *) p)->flags &= ~0x80;
     }
@@ -1456,7 +1456,7 @@ static inline saddr send_pending_packet(Ipv6NdNeighbor *e) {
     return 1;
 }
 
-Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(void *addr, void *lladdr, s16 lladdr_len, s16 iface) {
+Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(u8 *addr, u8 *lladdr, s16 lladdr_len, s16 iface) {
     s32 n;
     Ipv6NdNeighbor *e;
 

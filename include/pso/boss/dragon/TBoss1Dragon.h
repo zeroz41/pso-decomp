@@ -24,7 +24,7 @@ struct ControllerInputContext;
 
 struct NJS_OBJECT;
 
-struct DragonEffectResource { saddr particle_ids[8]; };
+struct DragonEffectResource { s32 particle_ids[8]; };
 
 struct TBoss1Dragon : public TObjEneDD_ST {
     TBoss1Dragon(TObject *parent, EnemyPlacement *set_data);

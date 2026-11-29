@@ -10,8 +10,8 @@
 
 s32 dix_clear_links(void);
 s16 init_net_sockets(void);
-s16 forward_socket_op_by_handle(s16 id, u8 *a, u8 *b);
-s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, void *pkt);
+s16 forward_socket_op_by_handle(s16 id, u8 *a, NetPacket *b);
+s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
 s32 dix_free_buffer(s16 id, u8 *pkt);
 s32 dix_update_multicast(s16 idx, s16 mode, u8 *data);
 s32 dix_update_address(s16 id, s16 op, u8 *addr);
@@ -19,7 +19,7 @@ s32 dix_get_address(s16 id, u8 *dst);
 s32 dix_get_address_length(s16 idx);
 s32 dix_get_mtu(s16 idx);
 s32 dix_detach_protocol(s16 idx);
-s16 dix_attach_protocol(s16 a, u16 b, s16 c, void *k);
+s16 dix_attach_protocol(s16 a, u16 b, s16 c, u8 *k);
 s32 dix_get_interface_id(s16 idx, u8 *dst);
 
 /* Inline the helpers below; this applies to the rest of the file. */
@@ -207,7 +207,7 @@ static inline EthLink *find_link(EthernetState *g, s16 id) {
     return NULL;
 }
 
-s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, void *pkt) {
+s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     EthernetState *g;
     EthernetFrameHeader hdr;
     EthLink *c;
@@ -283,7 +283,7 @@ s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, void *pkt) {
     return 0;
 }
 
-s16 forward_socket_op_by_handle(s16 id, u8 *a, u8 *b) {
+s16 forward_socket_op_by_handle(s16 id, u8 *a, NetPacket *b) {
     EthSocket *e;
     s32 sock;
 
@@ -527,7 +527,7 @@ s32 dix_detach_protocol(s16 idx) {
 
 #pragma push
 #pragma opt_propagation off
-s16 dix_attach_protocol(s16 a, u16 b, s16 c, void *k) {
+s16 dix_attach_protocol(s16 a, u16 b, s16 c, u8 *k) {
     EthernetState *g = &ethernet_state;
     EthLink *p1;
     EthSocket *p3;

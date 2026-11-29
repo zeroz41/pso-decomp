@@ -630,7 +630,7 @@ send:
             tp->snd_max = tp->snd_nxt + len;
         }
         {
-            s16 rc = dispatch_by_addr_family(m, &tp->remote, &tp->local, tp->ip4_opts, tp->ip6_opts, 6);
+            s16 rc = dispatch_by_addr_family(m, &tp->remote, &tp->local, tp->ip4_opts, &tp->ip6_opts, 6);
             release_entry(m);
             if (rc < 0) {
                 return rc;
@@ -664,9 +664,9 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     void *p8;
     void *ph;
     NetPacket *pkt;
-    u8 buf[0x10];
+    UdpSendOptions opts;
 
-    NetMemset(buf, 0, 0x10);
+    NetMemset(&opts, 0, 0x10);
     if (!AT_IP_IsReachable(dst, src_addr)) {
         return -1;
     }
@@ -707,7 +707,7 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     set_value_and_enable(&pkt->fragments[0].buffer, &hdr);
     src.sum = ((s16)calc_transport_checksum(src_addr, dst, (s8)(6), pkt, (s16)(1)));
     NetMemcpy(ph, &src.sum, 2);
-    if (dispatch_by_addr_family(pkt, dst, src_addr, buf + 4, buf + 4, 6) < 0) {
+    if (dispatch_by_addr_family(pkt, dst, src_addr, opts.ipv4, &opts.ipv6, 6) < 0) {
         release_entry(pkt);
         return -1;
     }
@@ -793,7 +793,7 @@ extern TcpTcb *tcp_newconn(TcpTcb *self, TcpHdr *th, NetworkAddress *a, NetworkA
     }
     NetMemcpy(&dst->local, b, sizeof(dst->local));
     NetMemcpy(dst->ip4_opts, self->ip4_opts, 3);
-    NetMemcpy(dst->ip6_opts, self->ip6_opts, 12);
+    NetMemcpy(&dst->ip6_opts, &self->ip6_opts, 12);
 
     n = AT_IP_GetMssFromDstSrc(&dst->remote, &dst->local);
     w = dst->maxseg;
@@ -2199,7 +2199,7 @@ void *b;
     e = tcp_protocol_state.tcbs;
     e += idx;
     NetMemcpy(e->ip4_opts, a, sizeof(e->ip4_opts));
-    NetMemcpy(e->ip6_opts, b, sizeof(e->ip6_opts));
+    NetMemcpy(&e->ip6_opts, b, sizeof(e->ip6_opts));
 }
 
 u16 tcp_next_ephemeral_port(void);
@@ -2428,7 +2428,7 @@ void tcp_init_tcb(s16 idx) {
     t->listener = -1;
     clear_position((t));
     NetMemset(t->ip4_opts, 0, sizeof(t->ip4_opts));
-    NetMemset(t->ip6_opts, 0, sizeof(t->ip6_opts));
+    NetMemset(&t->ip6_opts, 0, sizeof(t->ip6_opts));
     t->sack_flags = tcp_protocol_state.sack_flags;
     p = t->sack;
     for (i = 0; i < 5; i++, p++) {
