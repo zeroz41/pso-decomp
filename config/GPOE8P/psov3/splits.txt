@@ -4785,14 +4785,10 @@ pso/quest/QuestStoryFlags.cpp:
 	.rodata     start:0x80449D48 end:0x80449D60
 	.bss        start:0x805127F8 end:0x805129F8
 
-pso/quest/AreaDialogueScripts.cpp:
-	.rodata     start:0x80449D60 end:0x8044A5D0
-	.data       start:0x804C8230 end:0x804C8410
-
 pso/quest/TQuestThread.cpp:
 	.text       start:0x801F49BC end:0x801F6554
-	.rodata     start:0x8044A5D0 end:0x8044A648
-	.data       start:0x804C8410 end:0x804C8690
+	.rodata     start:0x80449D60 end:0x8044A648
+	.data       start:0x804C8230 end:0x804C8690
 	.bss        start:0x805129F8 end:0x80512B28
 	.sdata      start:0x805D35D0 end:0x805D35E8
 	.sbss       start:0x805D5EE8 end:0x805D5F00

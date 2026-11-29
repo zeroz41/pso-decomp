@@ -1394,7 +1394,6 @@ pso/network/protocol/subcommand_validation_movement.cpp
 pso/network/protocol/subcommand_validation_photon_blast.cpp
 pso/network/protocol/subcommand_validation_player.cpp
 pso/network/protocol/subcommand_validation_technique.cpp
-pso/quest/AreaDialogueScripts.cpp
 pso/quest/QuestOpcodeHandlers.cpp
 pso/quest/StoryQuestProgress.cpp
 pso/quest/TQuestListVM.cpp
