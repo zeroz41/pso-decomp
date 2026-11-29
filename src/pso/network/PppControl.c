@@ -230,6 +230,8 @@ s16 ppp_begin_connect(s32 ignored, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     return transport_rc;
 }
 
+/* CodeWarrior: the K&R definition takes its callers' promoted int arguments and narrows them on entry. */
+#ifdef __MWERKS__
 s16 configure_and_open_network_transport(a, b, c, d, e, modem_name, no_modem)
     s16 a;
     s16 b;
@@ -238,6 +240,9 @@ s16 configure_and_open_network_transport(a, b, c, d, e, modem_name, no_modem)
     s16 e;
     char *modem_name;
     s16 no_modem;
+#else
+s16 configure_and_open_network_transport(int a, int b, int c, int d, int e, char *modem_name, int no_modem)
+#endif
 {
     NetTransportOpenCfg cfg_block;
     s32 t;
