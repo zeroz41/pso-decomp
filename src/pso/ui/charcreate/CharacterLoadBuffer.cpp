@@ -34,14 +34,14 @@ uaddr advance_character_load_buffer(s32 slot, s32 size) {
         return 0U;
     }
     check_load_buffer_slot_stub(slot);
-    if ((size < 0) || (size > 0xA000)) {
+    if ((size < 0) || (size > CHARACTER_LOAD_SLOT_SIZE)) {
         return 0U;
     }
     size = (size + 0x1F) & ~0x1F;
     if (slot < 4) {
         p = reinterpret_cast<uaddr>(chr_select_load_buffer_base_table[slot]);
         p += size;
-        if (p >= reinterpret_cast<uaddr>(chr_select_load_buffer_base) + (slot + 1) * 0xA000) {
+        if (p >= reinterpret_cast<uaddr>(chr_select_load_buffer_base) + (slot + 1) * CHARACTER_LOAD_SLOT_SIZE) {
             return 0U;
         }
         chr_select_load_buffer_base_table[slot] = reinterpret_cast<u8 *>(p);
@@ -51,7 +51,7 @@ uaddr advance_character_load_buffer(s32 slot, s32 size) {
         s32 j = slot - 4;
         p = reinterpret_cast<uaddr>(chr_select_load_buffer_table[j]);
         p += size;
-        if (p >= reinterpret_cast<uaddr>(chr_select_load_buffer) + (j + 1) * 0xA000) {
+        if (p >= reinterpret_cast<uaddr>(chr_select_load_buffer) + (j + 1) * CHARACTER_LOAD_SLOT_SIZE) {
             return 0U;
         }
         chr_select_load_buffer_table[j] = reinterpret_cast<u8 *>(p);
@@ -70,12 +70,12 @@ uaddr reset_character_load_buffer(s32 slot) {
     }
     check_load_buffer_slot_stub(slot);
     if (slot < 4) {
-        address = reinterpret_cast<uaddr>(chr_select_load_buffer_base) + (u32)slot * 0xA000U;
+        address = reinterpret_cast<uaddr>(chr_select_load_buffer_base) + (u32)slot * CHARACTER_LOAD_SLOT_SIZE;
         chr_select_load_buffer_base_table[slot] = reinterpret_cast<u8 *>(address);
         return address;
     }
     extended_slot = slot - 4;
-    address = reinterpret_cast<uaddr>(chr_select_load_buffer) + (u32)extended_slot * 0xA000U;
+    address = reinterpret_cast<uaddr>(chr_select_load_buffer) + (u32)extended_slot * CHARACTER_LOAD_SLOT_SIZE;
     chr_select_load_buffer_table[extended_slot] = reinterpret_cast<u8 *>(address);
     return address;
 }
@@ -97,7 +97,7 @@ void free_single_player_chr_select() {
 
 void alloc_download_server() {
     if ((chr_select_load_buffer_base != NULL) && (chr_select_load_buffer == NULL)) {
-        chr_select_load_buffer = static_cast<u8 *>(alloc(0x50000));
+        chr_select_load_buffer = static_cast<u8 *>(alloc(8 * CHARACTER_LOAD_SLOT_SIZE));
         if (chr_select_load_buffer == NULL) {
             return;
         }
@@ -114,7 +114,7 @@ void free_chr_select_singleton() {
 
 void alloc_quest_download_buffer(void) {
     if (chr_select_load_buffer_base == 0) {
-        if ((chr_select_load_buffer_base = static_cast<u8 *>(alloc(0x28000))) == NULL) return;
+        if ((chr_select_load_buffer_base = static_cast<u8 *>(alloc(4 * CHARACTER_LOAD_SLOT_SIZE))) == NULL) return;
     }
 }
 

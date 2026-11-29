@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+// Bytes of one slot of the character load buffers: the base buffer holds 4 slots, the second buffer 8.
+enum character_load_slot_size { CHARACTER_LOAD_SLOT_SIZE = 0xA000 };
+
 extern u8 *chr_select_load_buffer_base;
 extern u8 *chr_select_load_buffer;
 uaddr reset_character_load_buffer(s32 slot);
