@@ -123,8 +123,8 @@ TObjEnemy::~TObjEnemy() {
     }
 }
 
-void clear_flag_on_phase_e() {
-    if (get_main_phase() == 0xE) {
+void clear_area_seed_if_offline() {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         area_random_seed = 0;
     }
 }

@@ -116,7 +116,7 @@ extern const u8 attack_recovery_count_table[20][3] = {
     { 9, 7, 1 }, { 8, 6, 1 }, { 9, 7, 1 }, { 4, 4, 1 }, { 10, 9, 1 },
     { 12, 8, 1 }, { 9, 7, 1 }, { 18, 15, 10 }, { 8, 6, 1 }, { 0, 0, 0 },
 };
-extern const s32 footstep_floor_table_default[36][5] = {
+extern const s32 footstep_floor_table_default[AREA_COUNT][5] = {
     { 0x40003804, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003804 },
     { 0x40004b00, 0x3c07, 0x40003a01, 0x40004e1f, 0x40004b00 },
     { 0x40004b00, 0x3c07, 0x40003a01, 0x40004e1f, 0x40004b00 },
@@ -154,7 +154,7 @@ extern const s32 footstep_floor_table_default[36][5] = {
     { 0x40004b00, 0x3c07, 0x40004419, 0x40004e1f, 0x5b17 },
     { 0x40003804, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003804 },
 };
-extern const s32 footstep_floor_table_cast[36][5] = {
+extern const s32 footstep_floor_table_cast[AREA_COUNT][5] = {
     { 0x40003c09, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003c09 },
     { 0x40004c15, 0x3c07, 0x40003a01, 0x40004e1f, 0x40004c15 },
     { 0x40004c15, 0x3c07, 0x40003a01, 0x40004e1f, 0x40004c15 },
@@ -192,7 +192,7 @@ extern const s32 footstep_floor_table_cast[36][5] = {
     { 0x40004c15, 0x3c07, 0x40004419, 0x40004e1f, 0x5018 },
     { 0x40003c09, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003c09 },
 };
-extern const s32 footstep_floor_table_racast[36][5] = {
+extern const s32 footstep_floor_table_racast[AREA_COUNT][5] = {
     { 0x40003b08, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003b08 },
     { 0x40003b08, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003b08 },
     { 0x40003b08, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003b08 },
@@ -464,7 +464,7 @@ extern const Vec hospital_positions_ep2[4] = {
     { 20.0f, 0.0f, -211.0f },
     { 23.0f, 0.0f, -197.0f },
 };
-extern const s32 hospital_yaw_by_episode[2] = {
+extern const s32 hospital_yaw_by_episode[EPISODE_COUNT] = {
     0x8000, 0xb000,
 };
 extern const Vec guild_return_positions_ep1[4] = {
@@ -479,14 +479,14 @@ extern const Vec guild_return_positions_ep2[4] = {
     { 0.0f, 0.0f, 185.0f },
     { 10.0f, 0.0f, 218.0f },
 };
-extern const s32 guild_return_yaw_by_episode[2] = {
+extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT] = {
     0xe400, 0xc000,
 };
-extern const Vec lobby_entry_table[2] = {
+extern const Vec offline_city_arrival_positions[EPISODE_COUNT] = {
     { 0.0f, 0.0f, -2015.0f },
     { -9998.0f, 30.0f, -198.0f },
 };
-extern const s32 lobby_entry_yaw_by_episode[2] = {
+extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
     0x8000, 0x8000,
 };
 extern const s32 player_hurt_protection_ticks_table[4] = {
@@ -495,7 +495,7 @@ extern const s32 player_hurt_protection_ticks_table[4] = {
 extern const s32 player_hurt_protection_ticks_table_flagged[4] = {
     120, 150, 180, 210,
 };
-extern const s32 player_hurt_protection_ticks_table_phase15[4] = {
+extern const s32 player_hurt_protection_ticks_table_online[4] = {
     60, 60, 30, 1,
 };
 extern const s32 hurt_protection_ticks_table[4] = {

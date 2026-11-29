@@ -19,7 +19,7 @@ void TShopWindowBase::update_state() {  }
 
 
 f32 TShopWindowBase::get_scale() {
-    if ((is_not_split_screen() == 1) && (TCameraCtrl::get_view_count() > 2)) {
+    if ((is_split_screen_active() == 1) && (TCameraCtrl::get_view_count() > 2)) {
         return 0.75f;
     }
     return 1.0f;

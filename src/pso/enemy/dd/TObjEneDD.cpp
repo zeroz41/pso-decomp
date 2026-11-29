@@ -958,12 +958,12 @@ void TObjEneDD::render_minimap_dot() {
     }
 }
 
-s32 TObjEneDD::is_main_phase_15() {
-    return get_main_phase() == 0xF;
+s32 TObjEneDD::is_online() {
+    return get_main_phase() == MAIN_PHASE_ONLINE;
 }
 
-s32 TObjEneDD::is_phase_e() {
-    return (u8) (get_main_phase() == 0xE);
+s32 TObjEneDD::is_offline_game() {
+    return (u8) (get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
 }
 
 int TObjEneDD::update_lobby_state() { return is_local_client_floor_leader(); }

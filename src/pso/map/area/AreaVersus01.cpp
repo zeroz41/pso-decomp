@@ -31,7 +31,7 @@ s32 init_spaceship_area(void) {
     }
     init_area_lights();
     TLobby::create_tasks();
-    if ((get_main_phase() != 0xE) || (is_quest_active() == 0)) {
+    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || (is_quest_active() == 0)) {
         switch (get_current_floor_area()) {
         case AREA_VR_SPACESHIP_BETA:
             set_story_flag_or_send_quest_flag(0x4E);
@@ -40,7 +40,7 @@ s32 init_spaceship_area(void) {
     }
     if (is_split_screen() != 0) {
         play_area_music("s_b.adx");
-    } else if (TLobby::get_instance() == 1) {
+    } else if (TLobby::get_episode() == EPISODE_2) {
         init_music_sequencer(8);
     }
     return 1;

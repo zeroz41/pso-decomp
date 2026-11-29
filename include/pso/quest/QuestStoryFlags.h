@@ -21,7 +21,7 @@ void set_story_flag_in_bank_or_send_quest_flag(s32 bank, s32 flag);
 void set_story_flag(s32 flag);
 // Online, sends the flag to the other players (6x75) instead of setting it.
 void set_story_flag_or_send_quest_flag(s32 flag);
-// Without split screen, loads the story flags of the client the first view follows.
+// In split screen, loads the story flags of the client the first view follows.
 void load_view_player_story_flags(void);
 // The boss-thanks flags (151-154), -1 ends the list.
 extern const s32 lobby_story_flag_clear_list[6];

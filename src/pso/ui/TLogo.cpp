@@ -76,7 +76,7 @@ void TLogo::init_logo_scene() {
     Vec b = {0.0f, 0.0f, -100.0f};
     TCameraCtrl::select_active_controller(9);
     set_active_camera_pose(&a, &b);
-    set_fallback_main_phase(1);
+    set_fallback_main_phase(MAIN_PHASE_LOGO);
     apply_phase_keyboard_mode();
     run_load_callback_table(logo_load_callback_table, sizeof(logo_load_callback_table));
     if (is_area_transfer_pending() != 0) {
@@ -191,7 +191,7 @@ void TLogo::run_task() {
         }
         break;
     case 7:
-        request_main_phase(0xA);
+        request_main_phase(MAIN_PHASE_TRIAL_AGREEMENT);
         break;
     }
 }

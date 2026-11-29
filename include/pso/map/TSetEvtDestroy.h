@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/map/FloorWaveEvents.h"
 #include "types.h"
-#include "pso/map/FloorWaveEvents.h"
+#include "pso/map/Episode.h"
 
 struct SetDestroyEventRecord {
     s32 id;          // matched by activate_first_floor_event and set_floor_event_flags (name inferred)
@@ -27,7 +27,7 @@ struct FloorEventSet {
 };
 
 // Each floor's loaded event set, NULL when the floor has none.
-extern FloorEventSet *floor_event_sets[18];
+extern FloorEventSet *floor_event_sets[FLOOR_COUNT];
 
 FloorEventSet *get_area_event_data(s32 floor);
 

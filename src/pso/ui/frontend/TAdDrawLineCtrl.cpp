@@ -191,7 +191,7 @@ void TAdDrawLineCtrl::render() {
             return;
         }
         set_depth_buffer_settings_2();
-    } else if (get_main_phase() == 2 && TMainTask::get_render_pass() == 1) {
+    } else if (get_main_phase() == MAIN_PHASE_TITLE && TMainTask::get_render_pass() == 1) {
         return;
     }
     set_default_alpha_blend();

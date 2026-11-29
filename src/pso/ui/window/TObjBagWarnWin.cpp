@@ -228,10 +228,10 @@ s32 TObjBagWarnWin4P::check_can_open() {
     return i;
 }
 
-// The map is hidden only in single-screen solo play while the lobby state
-// reports it closed.
+// The map is hidden only in the split-screen challenge (game play mode 1) while no
+// challenge quest runs.
 s32 is_map_visible() {
-    if (is_not_split_screen() != 1) {
+    if (is_split_screen_active() != 1) {
         return 1;
     }
     if (get_game_play_mode() != 1) {

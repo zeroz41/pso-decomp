@@ -1803,7 +1803,7 @@ void TObjEneGibbles::shake_camera_in_room() {
     s16 t;
     s16 u;
     TObjPlayer *r;
-    if ((get_main_phase() == 0xF || is_split_screen() == 0) && (r = get_player_by_client_id(local_client_id)) != 0) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 0) && (r = get_player_by_client_id(local_client_id)) != 0) {
         t = (s32)((TObjBase *)r)->get_room();
         u = (s32)get_room();
         if (u == t) {

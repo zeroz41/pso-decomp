@@ -12,8 +12,8 @@ public:
     virtual ~TEndingMovie();
     virtual void render();
     virtual void run_task();
-    // The movie's end callback: destroys the movie and requests main phase 2, or queues 2 and requests 0x12
-    // when ending_movie_active_flag is clear.
+    // The movie's end callback: destroys the movie and requests MAIN_PHASE_TITLE, or queues
+    // MAIN_PHASE_TITLE and requests MAIN_PHASE_CHAR_SELECT when ending_movie_active_flag is clear.
     static void finish_movie(TMovie *movie);
 };
 LAYOUT_ASSERT(TEndingMovie_size, sizeof(TEndingMovie) == 0x1C);

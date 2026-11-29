@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/map/Episode.h"
 
 struct RadarPieceMap;
 
@@ -46,7 +47,7 @@ struct TRaderMapCore : public TObjBase {
     static s32 render_mode;
     static void * instance;
     static u8 * floor_map_resource;
-    static s16 * floor_discovery_table[18];
+    static s16 * floor_discovery_table[FLOOR_COUNT];
     static s32 view_mode;
     TRaderMapCore(TObject *parent);
     virtual ~TRaderMapCore();

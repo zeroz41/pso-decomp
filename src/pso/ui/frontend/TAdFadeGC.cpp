@@ -157,7 +157,7 @@ s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
     if (player == 0) {
         return 0;
     }
-    if (get_main_phase() != 0xF) {
+    if (get_main_phase() != MAIN_PHASE_ONLINE) {
         return 0;
     }
     player_floor = player->get_floor();

@@ -192,7 +192,7 @@ void TORockJungleM01::pre_draw() {
     } else {
         fade.restore();
     }
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         fade_active = 0;
     } else {
         fade_active = fade.isFading();
@@ -319,7 +319,7 @@ void TORockJungleL01::pre_draw() {
     } else {
         fade.restore();
     }
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         fade_active = 0;
     } else {
         fade_active = fade.isFading();

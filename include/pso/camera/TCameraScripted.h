@@ -7,6 +7,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/animation/MotionContext.h"
 #include <dolphin/mtx.h>
+#include "pso/map/FloorArea.h"
 
 // The root of a loaded camera bank file: its motions, indexed by
 // CameraPlayback::index.
@@ -36,7 +37,7 @@ struct CameraBank {
 };
 
 // The bank files of each floor area (get_current_floor_area()).
-extern CameraBankList camera_path_bank_table[36];
+extern CameraBankList camera_path_bank_table[AREA_COUNT];
 // The floor's bank files, loaded by load_camera_banks.
 extern CameraBank camera_banks[8];
 

@@ -141,19 +141,19 @@ s32 TAdMultiChgGameModeGC::is_input_phase_active() {
     s32 r = 0;
     switch (get_main_phase()) {
     case 0:
-    case 1:
-    case 3:
+    case MAIN_PHASE_LOGO:
+    case MAIN_PHASE_OPENING_MOVIE:
     case 8:
-    case 11:
+    case MAIN_PHASE_ENTER_PASSWORD:
     case 12:
         break;
-    case 2:
-    case 4:
-    case 6:
-    case 7:
-    case 9:
-    case 10:
-    case 13:
+    case MAIN_PHASE_TITLE:
+    case MAIN_PHASE_DIALING_SELECT:
+    case MAIN_PHASE_STORY_SELECT:
+    case MAIN_PHASE_MULTI_SAVE:
+    case MAIN_PHASE_TIME_SET:
+    case MAIN_PHASE_TRIAL_AGREEMENT:
+    case MAIN_PHASE_LEVEL_SELECT:
         switch (multi_chg_game_mode_state) {
         case 7:
         case 14:
@@ -165,7 +165,7 @@ s32 TAdMultiChgGameModeGC::is_input_phase_active() {
             break;
         }
         break;
-    case 5:
+    case MAIN_PHASE_MAIN_MENU:
         r = 1;
         break;
     }

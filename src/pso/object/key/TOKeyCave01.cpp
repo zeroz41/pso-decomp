@@ -260,7 +260,7 @@ TOKeyCave01::TOKeyCave01(TObject *parent, ObjectSetData *set_data) : TOKey(paren
     view_range = 400.0f;
     model_radius = 20.0f;
     activate_range = 10.0f;
-    if (get_main_phase() == 0xF || is_not_split_screen() == 1) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen_active() == 1) {
         if (mode != KEY_MODE_NONE && set_params[1] < 0) {
             mode = KEY_MODE_TOGGLE;
         } else {

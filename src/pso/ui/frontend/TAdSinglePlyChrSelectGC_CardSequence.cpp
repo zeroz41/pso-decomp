@@ -748,7 +748,7 @@ s32 save_active_character_to_card(void) {
     s32 ret;
     uaddr obj;
     u8 *buf;
-    if (get_main_phase() == 0xE || TLobby::connection_lost == 1 || is_technique_ready() == 0) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || is_technique_ready() == 0) {
         return 0xFFFF0000;
     }
     stop_pad_rumble();
@@ -863,7 +863,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card() {
     s32 ret;
     uaddr obj;
     u8 *buf;
-    if (get_main_phase() == 0xE || TLobby::connection_lost == 1 || is_technique_ready() != 0 ||
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || is_technique_ready() != 0 ||
         is_challenge_task_running() == 1 || TAdSinglePlyChrSelectGC::get_game_mode() == 0) {
         return 0xFFFF0000;
     }
@@ -1905,7 +1905,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card(int card_file) {
     s32 i;
     TPlyInventoryItem *p;
     u32 size;
-    if (get_main_phase() == 0xE || (get_current_floor_area() == AREA_LOBBY && card_file != 1) ||
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || (get_current_floor_area() == AREA_LOBBY && card_file != 1) ||
         TLobby::connection_lost == 1 || is_technique_ready() != 0 || is_challenge_task_running() == 1) {
         return 0xFFFF0000;
     }
@@ -2011,7 +2011,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card(int card_file) {
             TAdSinglePlyChrSelectGC::update_play_time();
             TAdSinglePlyChrSelectGC::increment_counter();
             switch (get_main_phase()) {
-            case 0xF:
+            case MAIN_PHASE_ONLINE:
                 TAdSinglePlyChrSelectGC::set_global_flags(1);
                 memcpy(card_character_save_buffer->get_selected_slot(), selected_character_data, 0x41C);
                 memcpy(card_character_save_buffer->get_selected_record(), active_character_save_record, 0x2370);

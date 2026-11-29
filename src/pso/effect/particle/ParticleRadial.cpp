@@ -326,11 +326,11 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
 }
 #pragma pop
 
-// Queues object's destruction and returns to main phase 18 with the audio streams stopped.
+// Queues object's destruction and requests MAIN_PHASE_CHAR_SELECT (MAIN_PHASE_TITLE queued after it) with the audio streams stopped.
 void destroy_keyboard_objects(TObject *fade) {
     fade->queue_destruction();
-    set_queued_main_phase(2);
-    request_main_phase(18);
+    set_queued_main_phase(MAIN_PHASE_TITLE);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
     stop_audio_streams();
     stop_cue_stream();
 }

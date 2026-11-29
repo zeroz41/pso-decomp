@@ -173,7 +173,7 @@ s32 remap_area_sound_id(s32 sound_id) {
     s32 result;
     s32 area;
     area = get_current_floor_area();
-    if (TLobby::get_instance() != 0) {
+    if (TLobby::get_episode() != EPISODE_1) {
         if (area != AREA_VR_TEMPLE_ALPHA && area != AREA_VR_TEMPLE_BETA && area != AREA_VR_SPACESHIP_ALPHA && area != AREA_VR_SPACESHIP_BETA && area != AREA_SEASIDE_NIGHT && area != AREA_TOWER) {
             return sound_id;
         }
@@ -181,7 +181,7 @@ s32 remap_area_sound_id(s32 sound_id) {
         return sound_id;
     }
     masked = sound_id & 0x8FFFFF00;
-    if (TLobby::get_instance() != 0) {
+    if (TLobby::get_episode() != EPISODE_1) {
         if (area == AREA_VR_TEMPLE_ALPHA || area == AREA_VR_TEMPLE_BETA) {
             result = 0x3AB42;
         } else if (area == AREA_VR_SPACESHIP_ALPHA || area == AREA_VR_SPACESHIP_BETA) {
@@ -203,7 +203,7 @@ s32 remap_area_sound_id(s32 sound_id, s32 control) {
     s32 base;
     s32 start;
     area = get_current_floor_area();
-    if (TLobby::get_instance() != 0) {
+    if (TLobby::get_episode() != EPISODE_1) {
         if (area != AREA_VR_TEMPLE_ALPHA && area != AREA_VR_TEMPLE_BETA && area != AREA_VR_SPACESHIP_ALPHA && area != AREA_VR_SPACESHIP_BETA && area != AREA_SEASIDE_NIGHT && area != AREA_TOWER) {
             return sound_id;
         }
@@ -218,7 +218,7 @@ s32 remap_area_sound_id(s32 sound_id, s32 control) {
     if (((u32) (sound_id & 0xBFFF00FF) >> 16 << 16) != 0x30000) {
         return sound_id;
     }
-    if (TLobby::get_instance() != 0) {
+    if (TLobby::get_episode() != EPISODE_1) {
         base = area_sound_remap_table_b[control].base;
     } else {
         base = area_sound_remap_table_a[control].base;
@@ -226,7 +226,7 @@ s32 remap_area_sound_id(s32 sound_id, s32 control) {
     if (base < 0) {
         return sound_id;
     }
-    if (TLobby::get_instance() != 0) {
+    if (TLobby::get_episode() != EPISODE_1) {
         start = area_sound_remap_table_b[control].start;
     } else {
         start = area_sound_remap_table_a[control].start;

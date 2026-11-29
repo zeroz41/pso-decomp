@@ -4634,9 +4634,9 @@ force_active:
   - boss7_tentacle_needle_target_state
   - boss8_collision_segment_desc
   - boss_area_id_table
-  - boss_warp_area_id_table
+  - episode2_floor_area_ids
   - boss_warp_destination_table
-  - boss_warp_destination_table_b
+  - challenge_boss_warp_destination_table
   - boss_warp_model_names
   - boss_warp_motion_names
   - break_and_release__10TBoss6RockFv
@@ -6230,7 +6230,7 @@ force_active:
   - floor_lifecycle_callbacks_floors_21_22
   - floor_load_particle_positions
   - floor_map_registry
-  - floor_map_registry_id_table
+  - episode1_floor_area_ids
   - floor_resource_callback_tables
   - floor_resource_callbacks_selector_00
   - floor_resource_callbacks_selector_01
@@ -17694,7 +17694,7 @@ force_active:
   - adx_stream_ring_buffer_storage
   - calc_segment_xz_distance_sq__FPC3VecPC3VecPC3VecPC3Vecfff
   - check_line_hits_walls__FP3VecP3VecUlPP8CsnGroup
-  - is_phase_e__18TObjCityDoor_LobbyFv
+  - is_offline_game__18TObjCityDoor_LobbyFv
   - copy_wall_polygon__11WallPolygonFPC7CsnFace
   - evaluate_ground_triangles__FP3VecUlPP8CsnGroup
   - intersect_wall_triangle_one_sided__FP3VecP3VecUlP7CsnFaceP3Vecl

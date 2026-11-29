@@ -22,7 +22,7 @@ void submit_chat_text(char *text) {
     player = (TObjBase *)get_player_by_client_id(local_client_id);
     if (player != NULL && *text != 0) {
         capture_chat_sensor(text);
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             const TPlyGuildCardTag &made = TPlyGuildCardTag(0, 0);
             SubmitChatTextTag tmp = *(SubmitChatTextTag *)&made;
             TLobby::protocol_instance->send_chat(*(TPlyGuildCardTag *)&tmp, text);

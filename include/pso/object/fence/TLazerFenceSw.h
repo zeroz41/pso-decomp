@@ -16,7 +16,7 @@ struct TLazerFenceSw : public TOKey {
     u16 color_slot;             // the beams' texture slot, picked by set param 2 ("SELECT COLOR")
     u16 pad_EA;
     f32 switch_frame;           // motion frame of the switch's own model
-    CameraDistanceFade distance_fade;  // fades the fence out in split screen
+    CameraDistanceFade distance_fade;  // fades the fence out (not in split screen)
     f32 uv_scroll;              // beam texture scroll, 0.2 a frame
     u32 last_scroll_tick;       // actor_frame_tick of the last scroll
     void draw_laser_beam();

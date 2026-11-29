@@ -34,7 +34,7 @@ AttackParams *battle_param_attacks;
 ActorParamBlock *battle_param_resistances;
 BattleMovementParams *battle_param_movement;
 s32 battle_parameter_difficulty;
-s32 battle_param_lab_variant;
+s32 battle_param_episode;
 s32 override_enemy_bp_index;
 
 
@@ -51,22 +51,22 @@ void load_battle_param_entry(void) {
   BattleParameterBank *dst;
   BattleParameterBank *bank;
   name = "BattleParamEntry.dat";
-  if (TObjEneDD::is_main_phase_15() != 0)
+  if (TObjEneDD::is_online() != 0)
   {
     name = "BattleParamEntry_on.dat";
   }
-  if (is_not_split_screen() == 1)
+  if (is_split_screen_active() == 1)
   {
     name = "BattleParamEntry_on.dat";
   }
-  if (battle_param_lab_variant == 1)
+  if (battle_param_episode == EPISODE_2)
   {
     name = "BattleParamEntry_lab.dat";
-    if (TObjEneDD::is_main_phase_15() != 0)
+    if (TObjEneDD::is_online() != 0)
     {
       name = "BattleParamEntry_lab_on.dat";
     }
-    if (is_not_split_screen() == 1)
+    if (is_split_screen_active() == 1)
     {
       name = "BattleParamEntry_lab_on.dat";
     }
@@ -271,7 +271,7 @@ player_stats *register_boss(s32 index) { return get_battle_param_stats(battle_pa
 
 player_stats *get_battle_param_stats(s32 difficulty, s32 index) { return &battle_param_stats[index]; }
 void set_battle_param_episode(s32 episode) {
-    battle_param_lab_variant = episode;
+    battle_param_episode = episode;
 }
 
 
@@ -293,13 +293,13 @@ void set_battle_param_difficulty(s32 difficulty) {
 
 void update_battle_params() {
     s32 old_difficulty;
-    s32 old_variant;
+    s32 old_episode;
 
     old_difficulty = battle_parameter_difficulty;
-    old_variant = battle_param_lab_variant;
+    old_episode = battle_param_episode;
     set_battle_param_difficulty(game_difficulty_selection);
-    set_battle_param_episode(TLobby::get_instance());
-    if ((battle_parameter_difficulty != old_difficulty) || (battle_param_lab_variant != old_variant)) {
+    set_battle_param_episode(TLobby::get_episode());
+    if ((battle_parameter_difficulty != old_difficulty) || (battle_param_episode != old_episode)) {
         load_battle_param_entry();
     }
 }
@@ -328,7 +328,7 @@ void alloc_battle_param_tables(void) {
     battle_param_resistances = bank->resistances;
     battle_param_movement = bank->movement;
     set_battle_param_difficulty(game_difficulty_selection);
-    set_battle_param_episode(TLobby::get_instance());
+    set_battle_param_episode(TLobby::get_episode());
     load_battle_param_entry();
     override_enemy_bp_index = 0;
 }
@@ -380,7 +380,7 @@ void player_stats::bswap() {
     bswap_32(reinterpret_cast<u32 *>(&meseta));
 }
 
-s32 TLobby::get_instance() {
+s32 TLobby::get_episode() {
     return selected_episode;
 }
 
@@ -440,7 +440,7 @@ f32 calc_result_offset() {
     f32 offset;
 
     offset = 0.0f;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::close_result_windows();
         offset -= (f32)(u32)get_name_text_width(get_shared_text_buffer());
     }
@@ -454,7 +454,7 @@ f32 calc_phase_offset() {
     f32 offset;
 
     offset = -163.0f;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         offset -= 57.0f;
     }
     return offset;
@@ -506,7 +506,7 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
         }
         scale = -1.0f / size;
         color = calc_alpha_shifted(clamped);
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             TLobby::close_result_windows();
             draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, (f32)(-1.0f + y), scale);
         }
@@ -539,7 +539,7 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         beat %= 1000;
         scale = -1.0f / size;
         color = calc_alpha_shifted(alpha);
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             getDateStamp(&date);
             DateToSeconds(&date, (int *)&elapsed);
             elapsed -= TLobby::date_seconds;

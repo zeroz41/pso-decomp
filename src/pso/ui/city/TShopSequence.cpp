@@ -23,7 +23,7 @@ static const s32 service_counter_camera_table[7] = {6, 5, 3, 0, 2, 1, 4};
 static const s32 service_counter_camera_alt_table[7] = {16, 15, 13, 10, 12, 11, 14};
 
 TCameraConversation *set_service_counter_camera(void *sequence, s32 counter) {
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == EPISODE_1) {
         return create_conversation_camera(service_counter_camera_table[counter]);
     }
     return create_conversation_camera(service_counter_camera_alt_table[counter]);
@@ -88,7 +88,7 @@ void TShopSequence::close_window() {
 
     if (player != NULL) {
         TWindowCtrl::unsuppress_slot((u16)player->get_entity_id());
-        if (is_not_split_screen() != 1) {
+        if (is_split_screen_active() != 1) {
             client = 0;
             do {
                 TObjPlayer *other = (TObjPlayer *)get_player_by_client_id(client);
@@ -106,7 +106,7 @@ void TShopSequence::restore_player_state() {
 
     if (player != NULL) {
         player->init_effect_5f0();
-        if (is_not_split_screen() != 1) {
+        if (is_split_screen_active() != 1) {
             client = 0;
             do {
                 TObjPlayer *other = (TObjPlayer *)get_player_by_client_id(client);

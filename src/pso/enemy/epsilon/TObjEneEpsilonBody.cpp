@@ -888,7 +888,7 @@ void TObjEneEpsilonBody::render() {
         }
         if (this->flags & 1) {
             detail = 0;
-        } else if (TObjEneDD::is_main_phase_15() != 0) {
+        } else if (TObjEneDD::is_online() != 0) {
             detail = classify_actor_view_detail(650.0f, 650.0f, 30.0f);
         } else if (update_object_view_visibility(600.0f, 30.0f) != 0) {
             detail = 1;

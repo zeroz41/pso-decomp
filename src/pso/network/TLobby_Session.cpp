@@ -144,7 +144,7 @@ FloorResourceCallbacks session_resource_callbacks[29] = {
     {TSceneSora::load_sky_resources, TSceneSora::release_sky_scene},
     {TRaderMapCore::load_map_resources, TRaderMapCore::unload_floor_map},
     {setup_floor_decorations, clear_floor_flags_and_depart},
-    {clear_flag_on_phase_e, object_control_on_floor_free_stub},
+    {clear_area_seed_if_offline, object_control_on_floor_free_stub},
     {clear_legacy_enemy_kill_flags, release_legacy_enemy_kill_flags},
     {load_particle_entry_resources, TParticleCtrl::free_all},
     {TFogCtrl::update_fog_entries, TFogCtrl::release_fog_entries},
@@ -203,7 +203,7 @@ void TLobby::create_tasks() {
     if ((get_current_floor_area() == AREA_LOBBY) && (TLobby::is_scene_ready() != 0)) {
         TGoGoBallGame::create();
     }
-    if ((get_main_phase() == 0xF) && ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2))) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) && ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2))) {
         new THunterGuildSeqOnlineTask(tl_01);
     }
     new TTecCtrl(tl_01);

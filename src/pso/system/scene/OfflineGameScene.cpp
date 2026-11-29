@@ -115,7 +115,7 @@ void offline_scene_init_stub_b(void) {  }
 void offline_scene_init_stub_c(void) {  }
 
 void recreate_split_screen_players(void) {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
         case 1:
         case 2: {
@@ -262,7 +262,7 @@ void reload_offline_area() {
             q->set_parent(&holder);
         }
     }
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
         case 0:
             break;
@@ -276,7 +276,7 @@ void reload_offline_area() {
     reset_quest_state();
     main_task.delete_layer_children();
     promote_area_floor(&floor_transition_state);
-    backup_story_select();
+    restore_story_select();
     TKeyBoardControl::update();
     free_area_event_sets();
     clear_floor_population();
@@ -332,8 +332,8 @@ void rebuild_area_keep_players() {
     }
     main_task.delete_layer_children();
     promote_area_floor(&floor_transition_state);
-    sync_story_select();
-    select_episode(0);
+    save_story_select();
+    select_episode(EPISODE_1);
     TKeyBoardControl::update();
     reset_quest_state();
     free_area_event_sets();
@@ -341,7 +341,7 @@ void rebuild_area_keep_players() {
     TQuestThread::clear_all_floor_handlers();
     create_map_csn_ctrl();
     create_quad_sprites();
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
         case 0:
             break;
@@ -363,7 +363,7 @@ void rebuild_area_keep_players() {
     reset_enemy_and_object_ids();
     setup_quest_list();
     TQuestListVM::load_vm();
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         load_area_scene_and_init(&floor_transition_state);
     } else {
         initialize_floor_transition(&floor_transition_state, 0, 0);
@@ -638,8 +638,8 @@ void init_offline_game_scene(void) {
             reset_keyboard_input();
         }
     }
-    set_fallback_main_phase(2);
-    set_queued_main_phase(0xE);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    set_queued_main_phase(MAIN_PHASE_OFFLINE_GAME);
     render_tick();
 }
 

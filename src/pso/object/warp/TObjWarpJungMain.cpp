@@ -149,7 +149,7 @@ TObjWarpJungMain::TObjWarpJungMain(TObject *parent, ObjectSetData *set_data) : T
         return;
     }
     warp_range = 15.0f;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         party_check = new WarpPartyCheck(&position, 20.0f);
     } else {
         party_check = NULL;
@@ -206,7 +206,7 @@ TObjWarpJung::TObjWarpJung(TObject *parent, ObjectSetData *set_data) : TObjAreaW
         return;
     }
     warp_range = 15.0f;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         party_check = new WarpPartyCheck(&position, 20.0f);
     } else {
         party_check = NULL;

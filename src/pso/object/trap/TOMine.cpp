@@ -83,19 +83,19 @@ int mine_trap_instance_id = 1;
 f32 mine_trap_attack_power = 700.0f; // the attack power a TOMineTrap is built with
 // Per floor area: the sound effects TOMine::play_trigger_sound and play_effect_sound play (-1 = none),
 // and the area scale the TOMineTrap constructor reads.
-const s32 mine_trap_keymachine_table[36] = {
+const s32 mine_trap_keymachine_table[AREA_COUNT] = {
     -1,         0x4bc12,    0x4bc12,    0x43c11,    0x43c11,    0x43c11,    0x4004bc0b, 0x4004bc0b, 0x4004bc12,
     0x4004bc12, 0x4004bc12, -1,         -1,         -1,         -1,         -1,         0x4004bc07, 0x4004bc07,
     -1,         0x4bc07,    0x4bc07,    0x4004bc07, 0x4004bc07, 0x4bc19,    0x4bc19,    0x4bc19,    0x4bc19,
     0x4bc19,    0x4004bc19, 0x4004bc19, -1,         -1,         -1,         -1,         0x4004bc19, 0x4004bc19,
 };
-const s32 mine_trap_effect_table[36] = {
+const s32 mine_trap_effect_table[AREA_COUNT] = {
     -1,         0x4b913,    0x4b913,    0x43912,    0x43912,    0x43912,    0x4004b90c, 0x4004b90c, 0x4004b913,
     0x4004b913, 0x4004b913, -1,         -1,         -1,         -1,         -1,         0x4004b908, 0x4004b908,
     -1,         0x4b908,    0x4b908,    0x4004b908, 0x4004b908, 0x4b91a,    0x4b91a,    0x4b91a,    0x4b91a,
     0x4b91a,    0x4004b91a, 0x4004b91a, -1,         -1,         -1,         -1,         0x4004b91a, 0x4004b91a,
 };
-const f32 mine_trap_area_scale_table[36] = {
+const f32 mine_trap_area_scale_table[AREA_COUNT] = {
     0.0f,  1.0f,  1.0f,  1.15f, 1.15f, 1.15f, 1.3f,  1.3f,  1.45f, 1.45f, 1.45f, 0.0f,
     0.0f,  0.0f,  0.0f,  0.0f,  0.0f,  0.0f,  0.0f,  1.0f,  1.0f,  1.15f, 1.15f, 1.3f,
     1.3f,  1.3f,  1.3f,  1.3f,  1.45f, 1.45f, 0.0f,  0.0f,  0.0f,  0.0f,  1.45f, 1.45f,
@@ -480,7 +480,7 @@ void TOMine::update_state() {
         this->behavior = 1;
         return;
     }
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         this->behavior = 0;
         this->set_params[2] = 0x1E;
         return;

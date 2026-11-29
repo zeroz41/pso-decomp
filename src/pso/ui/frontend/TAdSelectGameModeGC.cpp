@@ -45,7 +45,7 @@ void TAdSelectGameModeGC::render() {  }
 void TAdSelectGameModeGC::call_enable_camera(void* p) { TAdSelectGameModeGC::enable_camera(); }
 void TAdSelectGameModeGC::setup_views(void) {
     s32 mode_data;
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         mode_data = TAdSelectGameModeGC::get_mode_data();
         switch (mode_data) {
         case 0:

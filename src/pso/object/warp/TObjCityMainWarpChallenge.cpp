@@ -349,7 +349,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
                 }
             }
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == 0xF &&
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
             send_6x6A_set_boss_warp_flags(2);
             state_step = 5;
@@ -367,7 +367,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
             state_step = 1;
             break;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == 0xF &&
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
             send_6x6A_set_boss_warp_flags(2);
             state_step = 5;

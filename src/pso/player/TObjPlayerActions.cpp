@@ -1543,7 +1543,7 @@ void TObjPlayer::enter_death_state() {
         }
     }
     if ((this->is_locally_controlled() != 0) && (TObjPlayer::is_camera_mode_active() == 0) && (is_technique_ready() == 0)) {
-        if (TObjPlayer::is_single_screen() != 0) {
+        if (TObjPlayer::is_multi_view() != 0) {
             character_save_record = get_character_save_record((u16)(this->get_entity_id()));
             character_save_record->death_count += 1;
             return;
@@ -1624,7 +1624,7 @@ void TObjPlayer::check_reopen_return_city_window() {
   {
     this->return_city_window = 0U;
   }
-  if (((((pad_binding.is_button_pressed(4) != 0) && (TObjPlayer::is_camera_mode_active() == 0)) && (is_technique_ready() == 0)) && ((TObjPlayer::check_camera_mode() == 0) || ((TObjPlayer::check_camera_mode() != 0) && (get_main_phase() == 0xF)))) && (is_controls_locked() == 0))
+  if (((((pad_binding.is_button_pressed(4) != 0) && (TObjPlayer::is_camera_mode_active() == 0)) && (is_technique_ready() == 0)) && ((TObjPlayer::check_camera_mode() == 0) || ((TObjPlayer::check_camera_mode() != 0) && (get_main_phase() == MAIN_PHASE_ONLINE)))) && (is_controls_locked() == 0))
   {
     this->create_return_city_window();
   }
@@ -2326,8 +2326,8 @@ void freeze_players_for_photon_blast(s16 room, u16 *frozen_ids) {
     do {
         obj = *tbl;
         if (obj != NULL && obj->is_on_current_floor() != 0 && obj->test_action_mask(0x8000) == 0 &&
-            (TObjPlayer::is_single_screen() != 0 ||
-             (TObjPlayer::is_single_screen() == 0 && room == obj->get_room()))) {
+            (TObjPlayer::is_multi_view() != 0 ||
+             (TObjPlayer::is_multi_view() == 0 && room == obj->get_room()))) {
             obj->set_flag_200();
             if (frozen_ids != NULL) {
                 *frozen_ids = obj->get_entity_id();
@@ -2383,7 +2383,7 @@ void TObjPlayer::exit_photon_blast_action() {
         lock_on_cursor->target_part.actor_id = 0xFFFF;
     }
     this->photon_blast_gauge.reset_photon_blast_gauge();
-    if (TObjPlayer::is_final_phase() != 0) {
+    if (TObjPlayer::is_online() != 0) {
         this->get_entity_id();
         ((s32 (*)(void))remove_photon_blast_participant)();
     } else {

@@ -111,7 +111,7 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
     }
 }
 
-void TAdMultiSelGameModeGC::exit_keyboard_mode() { TObjEneDolmOlm::reset_count(); request_main_phase(14); }
+void TAdMultiSelGameModeGC::exit_keyboard_mode() { TObjEneDolmOlm::reset_count(); request_main_phase(MAIN_PHASE_OFFLINE_GAME); }
 void TAdMultiSelGameModeGC::update_transition_state() {
     switch (mode) {
     case 0:
@@ -153,9 +153,9 @@ void TAdMultiSelGameModeGC::run_state_2() {
                 break;
             }
             rule_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[5], multi_sel_rule + 9);
-            if (multi_sel_rule == 1 && multi_sel_episode == 1) {
-                multi_sel_episode = 0;
-                select_episode(0);
+            if (multi_sel_rule == 1 && multi_sel_episode == EPISODE_2) {
+                multi_sel_episode = EPISODE_1;
+                select_episode(EPISODE_1);
                 episode_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
             }
             if (multi_sel_rule == 2 && game_difficulty_selection != 0) {
@@ -173,12 +173,12 @@ void TAdMultiSelGameModeGC::run_state_2() {
         } else if (menu->is_decided() != 0) {
             switch (menu->get_selected_value()) {
             case 0:
-                multi_sel_episode = 0;
-                select_episode(0);
+                multi_sel_episode = EPISODE_1;
+                select_episode(EPISODE_1);
                 break;
             case 1:
-                multi_sel_episode = 1;
-                select_episode(1);
+                multi_sel_episode = EPISODE_2;
+                select_episode(EPISODE_2);
                 break;
             }
             episode_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
@@ -269,16 +269,16 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     rule_text = 0;
     episode_text = 0;
     menu = 0;
-    multi_sel_episode = TLobby::get_instance();
+    multi_sel_episode = TLobby::get_episode();
     if (multi_sel_rule == 1) {
-        multi_sel_episode = 0;
+        multi_sel_episode = EPISODE_1;
     }
     switch (multi_sel_episode) {
-    case 0:
-        select_episode(0);
+    case EPISODE_1:
+        select_episode(EPISODE_1);
         break;
-    case 1:
-        select_episode(1);
+    case EPISODE_2:
+        select_episode(EPISODE_2);
         break;
     }
     new TAdBackGC(this);

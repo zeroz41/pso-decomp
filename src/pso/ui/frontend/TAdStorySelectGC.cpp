@@ -37,11 +37,11 @@ void TAdStorySelectGC::run_task() {
     switch (cursor->confirmation_result()) {
     case 1:
         switch (TAdStorySelectGC::get_story_select()) {
-        case 0:
-            select_episode(0);
+        case EPISODE_1:
+            select_episode(EPISODE_1);
             break;
-        case 1:
-            select_episode(1);
+        case EPISODE_2:
+            select_episode(EPISODE_2);
             break;
         }
         queue_destruction();
@@ -69,7 +69,7 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
         return;
     }
     if (TAdSelectGameModeGC::get_mode_data() == 1) {
-        select_episode(0);
+        select_episode(EPISODE_1);
         queue_destruction();
         if (is_multi_chr_select_slot_chosen() != 0) {
             TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene();

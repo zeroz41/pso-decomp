@@ -603,7 +603,7 @@ s32 TObjTombstone::is_other_tombstone_closer() {
 s32 TObjTombstone::check_owner() {
     s32 active;
 
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         active = is_challenge_mode_active();
     } else {
         active = is_challenge_mode();

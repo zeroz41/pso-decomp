@@ -100,16 +100,16 @@ void TAdSinglePlyChrSelectGC::finish_character_selection_transition() {
                 TAdMultiChgGameModeGC::open_lic_agreement_scene();
                 return;
             }
-            set_queued_main_phase(0xE);
+            set_queued_main_phase(MAIN_PHASE_OFFLINE_GAME);
             TAdMultiChgGameModeGC::open_story_select_scene();
             return;
         case 1:
-            request_main_phase(5);
+            request_main_phase(MAIN_PHASE_MAIN_MENU);
             return;
         case 2: break;
         case 3:
             set_opening_movie_purpose(1);
-            request_main_phase(3);
+            request_main_phase(MAIN_PHASE_OPENING_MOVIE);
             break;
         }
     }

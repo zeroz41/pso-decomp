@@ -879,7 +879,7 @@ void TBoss3VoloptP02::update_back_attack() {
         if (--timer <= 0) {
             s32 ph = get_main_phase();
             n = 4;
-            if (ph == 0xF) {
+            if (ph == MAIN_PHASE_ONLINE) {
                 n = 2;
             }
             if (volley_count < n) {

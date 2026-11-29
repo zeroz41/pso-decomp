@@ -80,7 +80,7 @@ s32 dispatching_own_subcommand;
 struct game_command_header;
 u32 lbl_804C5238[10] = { 0 };
 
-u8 subcommand_area_masks[36] = {
+u8 subcommand_area_masks[AREA_COUNT] = {
     2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
     4, 4, 4, 1, 4, 4, 2, 4, 4, 4, 4, 4,
     4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
@@ -393,7 +393,7 @@ void send_subcommand_to_leader(void *cmd) {
     game_command *packet = (game_command *)cmd;
 
     size = packet->header.size * 4;
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         dispatching_own_subcommand = 1;
         dispatch_6x_subcommand((G_ParameterHeader *)packet);
         dispatching_own_subcommand = 0;

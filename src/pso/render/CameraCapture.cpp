@@ -369,7 +369,7 @@ s32 is_shadow_pass_active() {
     if (is_shadow_pass_requested() == 0) {
         return 0;
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         client_id = 0;
         do {
             TObjPlayer *player = get_player_by_client_id(client_id);

@@ -214,6 +214,7 @@ TQuestListChallenge::~TQuestListChallenge() {
 TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
     : TShopWindowBase(parent) {
     s32 mode;
+    s32 episode;
     s32 limit;
     m_name = quest_list_challenge_name;
     if (quest_list_challenge_active_instance != NULL) {
@@ -232,16 +233,16 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
     mode = get_game_play_mode();
     switch (mode) {
     case 1:
-        if (TLobby::get_instance() == 0) {
+        if (TLobby::get_episode() == EPISODE_1) {
             entries = quest_list_challenge_stage_table;
         } else {
             entries = quest_list_challenge2_stage_table;
         }
         text_group = 0xF;
         count = calc_min_challenge_progress() + 1;
-        mode = TLobby::get_instance();
+        episode = TLobby::get_episode();
         limit = 5;
-        if (mode == 0) {
+        if (episode == EPISODE_1) {
             limit = 9;
         }
         if (count > limit) {

@@ -35,8 +35,8 @@ void start_ending_sequence(void) {
     set_screen_size(1.0f, 0.85f);
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
-    set_queued_main_phase(2);
-    set_fallback_main_phase(2);
+    set_queued_main_phase(MAIN_PHASE_TITLE);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
     TAdEndText::load_ending_font();
     update_keyboard_menu();
     set_ending_callback();
@@ -85,11 +85,11 @@ void TEndingMovie::run_task() {}
 void TEndingMovie::finish_movie(TMovie *movie) {
     movie->queue_destruction();
     if (ending_movie_active_flag != 0) {
-        request_main_phase(2);
+        request_main_phase(MAIN_PHASE_TITLE);
         return;
     }
-    set_queued_main_phase(2);
-    request_main_phase(0x12);
+    set_queued_main_phase(MAIN_PHASE_TITLE);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
 }
 
 void TEndingMovie::render() {}

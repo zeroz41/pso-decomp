@@ -8,7 +8,7 @@
 void TSwitch::render() {  }
 void TSwitch::run_task() {  }
 
-u8 TSwitch::floor_switch_table[18][32];
+u8 TSwitch::floor_switch_table[FLOOR_COUNT][32];
 
 void restore_switch_table(const void *src, s32 size) {
     memcpy(TSwitch::floor_switch_table, src, size);
@@ -23,7 +23,7 @@ s32 get_floor_switch_flag(u32 id, s16 floor) {
     u8 *row;
     s32 idx;
     s32 bit;
-    if (floor < 0 || floor > 17) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return -1;
     }
     if ((u16)id > 0xFF) {
@@ -55,7 +55,7 @@ void clear_floor_switch_flag(u32 id, s16 floor) {
     u8 *row;
     s32 idx;
     s32 bit;
-    if (floor < 0 || floor > 17) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return;
     }
     if ((u16)id > 0xFF) {
@@ -80,7 +80,7 @@ void set_floor_switch_flag(u32 id, s16 floor) {
     u8 *row;
     s32 idx;
     s32 bit;
-    if (floor < 0 || floor > 17) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return;
     }
     if ((u16)id > 0xFF) {

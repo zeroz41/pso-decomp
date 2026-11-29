@@ -41,7 +41,7 @@ s32 lbl_805D6098;
 // Indexed by a floor event record's create_type: 0 creates nothing, 1 a TSetEvtDestroy.
 typedef void (*FloorEventCreateFunc)(SetDestroyEventRecord *event);
 
-FloorEventSet *floor_event_sets[18];
+FloorEventSet *floor_event_sets[FLOOR_COUNT];
 
 void set_destroy_event_id(int destroy_event) { set_event_destroy_id = destroy_event; }
 void spawn_destroy_event(SetDestroyEventRecord *event) {
@@ -102,13 +102,13 @@ void clear_floor_event_flags(void) {
             }
         }
         i++;
-    } while (i < 0x12);
+    } while (i < FLOOR_COUNT);
 }
 
 s32 count_floor_event_sync_bytes() {
     s32 sum = 0;
     s32 i;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         if (floor_event_sets[i] != NULL) sum += floor_event_sets[i]->count;
     }
     return sum * 2;
@@ -138,7 +138,7 @@ void import_floor_event_flags(s16 *records, u16 size) {
             }
         }
         i++;
-    } while (i < 0x12);
+    } while (i < FLOOR_COUNT);
 }
 
 s32 export_floor_event_flags(s16 *dest) {
@@ -166,7 +166,7 @@ s32 export_floor_event_flags(s16 *dest) {
             }
         }
         i++;
-    } while (i < 0x12);
+    } while (i < FLOOR_COUNT);
     return ret;
 }
 
@@ -229,7 +229,7 @@ s32 activate_first_floor_event(s32 floor, s32 id) {
 
 u8 *alloc_floor_event_set(s32 floor, s32 size) {
     u8 *set;
-    if (floor > 0x11) {
+    if (floor > FLOOR_COUNT - 1) {
         return NULL;
     }
     if (floor_event_sets[floor] != NULL) {
@@ -248,7 +248,7 @@ u8 *alloc_floor_event_set(s32 floor, s32 size) {
 s32 add_floor_event_set(s32 floor, const void *data, s32 size) {
     u8 *set;
 
-    if (floor > 0x11) {
+    if (floor > FLOOR_COUNT - 1) {
         return 0;
     }
     if (floor_event_sets[floor] != NULL) {
@@ -301,7 +301,7 @@ s32 load_area_event_set(s32 floor, s32 area, s32 terrain, s32 entities) {
 s32 load_all_floor_event_sets() {
     FloorMapSelection selection;
     s32 floor;
-    for (floor = 0; floor < 0x12; floor++) {
+    for (floor = 0; floor < FLOOR_COUNT; floor++) {
         if (get_floor_map_selection(floor, &selection) == 1 && selection.area >= 0) {
             if (is_area_transfer_pending() != 0) {
                 return 0;
@@ -316,7 +316,7 @@ void free_area_event_sets() { free_floor_event_sets(); }
 
 void load_area_event_sets() {
     s32 i;
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         floor_event_sets[i] = NULL;
     }
     set_event_destroy_id = -1;

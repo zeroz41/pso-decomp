@@ -1176,7 +1176,7 @@ void TObjEneBm9Mericarol::render() {
     if (this->mode == 0xC) {
         return;
     }
-    if (TObjEneDD::is_main_phase_15() != 0) {
+    if (TObjEneDD::is_online() != 0) {
         if (get_current_floor_area() == AREA_TOWER) {
             detail = classify_actor_view_detail(600.0f, 600.0f, 20.0f);
         } else {

@@ -2,6 +2,7 @@
 #define PSO_UI_KEYBOARD_SYSTEMBOOTINIT_H
 
 #include "types.h"
+#include "pso/system/MainPhase.h"
 
 void run_end_of_render_tasks(void);
 // The console's video standard: 0 NTSC (30 frames a second), 1 PAL (25); this build always says NTSC.

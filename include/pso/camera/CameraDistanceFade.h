@@ -5,7 +5,7 @@
 #include <dolphin/mtx.h>
 #include "pso/render/MaterialColorFade.h"
 
-// Fades an object out in split screen while the camera is farther than
+// Outside split screen, fades an object out while the camera is farther than
 // fade_distance from it (color.a runs from 0, opaque, down to -1, gone),
 // and draws it with its own constant material colour. The laser fences and
 // the containers keep one as a member.
@@ -18,7 +18,7 @@ public:
     // Picks the fade direction from the camera distance; FALSE once the
     // object has faded out completely.
     s32 update_visibility(const Vec *pos);
-    // TRUE while partly faded (split screen only).
+    // TRUE while partly faded (never in split screen).
     s32 is_translucent();
     s32 is_visible();
     void step_fade();

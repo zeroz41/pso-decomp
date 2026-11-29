@@ -57,7 +57,7 @@ void TODoorVoShip::run_task() {
         if (get_story_flag(0x2E) != 0) {
             light_flags &= ~SEAL_LIGHT_3;
         }
-        if (get_story_flag(0x2F) != 0 || get_main_phase() == 0xF) {
+        if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
             light_flags &= ~SEAL_LIGHTS;
             clear_player_status_flag(0, 1);
         }
@@ -161,7 +161,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapOb
     if (get_story_flag(0x2E) != 0) {
         light_flags &= ~SEAL_LIGHT_3;
     }
-    if (get_story_flag(0x2F) != 0 || get_main_phase() == 0xF) {
+    if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
         light_flags &= ~SEAL_LIGHTS;
         clear_player_status_flag(0, 1);
     }

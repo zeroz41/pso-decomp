@@ -16,7 +16,7 @@ LAYOUT_ASSERT(TBattleMusicGainTask_size, sizeof(TBattleMusicGainTask) == 0x24);
 
 extern "C" TBattleMusicGainTask *battle_music_gain_task;
 
-// The rankings of the running battle: the split-screen table offline, the network duel table online.
+// The rankings of the running battle: the split-screen table in split screen, else the network duel table.
 BattleRanking *get_battle_rankings(void);
 
 void show_duel_result_window(saddr gain, saddr duration);

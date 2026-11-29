@@ -81,7 +81,6 @@
 #include "pso/system/date.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
-#include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
@@ -503,7 +502,7 @@ void qst_op_olga_flow_is_dead(s32 reg) {
 
 void qst_op_initial_floor(void) {
     InitialFloorTable t = lobby_index_identity_table_b;
-    if (qst_args[0].i <= 0x11U) {
+    if (qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
         initialize_floor_transition(&floor_transition_state, t.w[qst_args[0].i], 0);
     }
 }
@@ -668,11 +667,11 @@ void qst_op_item_create_multi_cm(u8 i) {
 
 void qst_op_delayed_switch_episode(s32 reg) {
     switch (qst_registers[(u8)reg].i) {
-    case 0:
-        request_story_select_state(0);
+    case EPISODE_1:
+        request_story_episode(EPISODE_1);
         return;
-    case 1:
-        request_story_select_state(1);
+    case EPISODE_2:
+        request_story_episode(EPISODE_2);
         return;
     }
 }
@@ -1600,14 +1599,14 @@ void qst_op_file_dl_req(void) {
 
 void qst_op_set_episode(s32 episode) {
     switch (episode) {
-    case 0:
-        select_episode(0);
+    case EPISODE_1:
+        select_episode(EPISODE_1);
         return;
-    case 1:
-        select_episode(1);
+    case EPISODE_2:
+        select_episode(EPISODE_2);
         return;
     default:
-        select_episode(0);
+        select_episode(EPISODE_1);
         return;
     }
 }
@@ -3044,7 +3043,7 @@ void qst_op_cmode_stage() {
 void qst_op_ba_start(void) {
     s32 src;
     src = qst_args[0].i;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         TPlayerBattleCtrl4P::init_instance_with_text(&battle_rules, src);
         return;
     }
@@ -3139,7 +3138,7 @@ void qst_op_clear_ba_rules() {
 
 void qst_op_ba_initial_floor(void) {
     BaInitialFloorTable t = ba_initial_floor_table;
-    if ((u32)qst_args[0].i <= 0x11U) {
+    if ((u32)qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
         initialize_floor_transition(&floor_transition_state, t.w[(u32)qst_args[0].i], 0);
     }
 }

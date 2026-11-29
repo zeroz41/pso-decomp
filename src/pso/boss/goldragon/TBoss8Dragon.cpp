@@ -560,7 +560,7 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->controller_input = &controller_input_state.controllers[2];
     this->lobby_state_locked = 0;
     this->mode = 0;
-    if (TObjEneDD::is_main_phase_15() != 0) {
+    if (TObjEneDD::is_online() != 0) {
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;
         } else {
@@ -617,7 +617,7 @@ void TBoss8Dragon::run_task() {
     if (this->player_controlled != 0) {
         this->freeze_player_at_self();
         this->controlTimer = this->controlTimer + 1;
-    } else if ((TObjEneDD::is_main_phase_15() != 0) && (this->lobby_state_locked == 0)) {
+    } else if ((TObjEneDD::is_online() != 0) && (this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;
@@ -1515,7 +1515,7 @@ void TBoss8Dragon::select_freeze_target() {
     }
     this->controlTimer = 0x96;
     this->controller_input = &controller_input_state.controllers[0];
-    if (TObjEneDD::is_main_phase_15() != 0) {
+    if (TObjEneDD::is_online() != 0) {
         if (boss8_dragon_control_client_id == 0xFFFFU) {
             client_id = this->find_player_on_floor();
         } else {

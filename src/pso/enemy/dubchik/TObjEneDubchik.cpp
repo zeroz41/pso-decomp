@@ -1160,7 +1160,7 @@ void TObjEneDubchik::set_flag_start_effect() {
 void TObjEneDubchik::update_dying() {
     set_flag_start_effect();
     if (--timer <= 0) {
-        if (TLobby::get_instance() != 0) {
+        if (TLobby::get_episode() != EPISODE_1) {
             play_sound_effect(0x4003AD10, &position, 0, 0);
         } else {
             play_sound_effect(remap_sound_for_area(0x4003AD16), &position, 0, 0);

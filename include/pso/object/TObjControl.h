@@ -23,6 +23,6 @@ TObjChara *get_enemy_entity(u16 entity_id);
 
 void object_control_on_floor_free_stub(void);
 
-void clear_flag_on_phase_e();
+void clear_area_seed_if_offline();
 
 #endif

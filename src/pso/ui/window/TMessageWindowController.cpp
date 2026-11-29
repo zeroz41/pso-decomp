@@ -44,7 +44,7 @@ void TMessageWindowController::append_block_space() {
 void TMessageWindowController::append_quest_title() {
     const char *text = NULL;
     s32 mode;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         mode = get_game_play_mode();
         switch (mode) {
         case 1:

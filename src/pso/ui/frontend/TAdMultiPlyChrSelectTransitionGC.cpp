@@ -48,7 +48,7 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
     this->position0Y = 0.1f * (this->target0Y - this->position0Y) + this->position0Y;
     this->position1X = 0.1f * (this->target1X - this->position1X) + this->position1X;
     this->position1Y = 0.1f * (this->target1Y - this->position1Y) + this->position1Y;
-    if (get_main_phase() == 15) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (this->timer) {
         case 150:
             this->position1X = 650.0f;

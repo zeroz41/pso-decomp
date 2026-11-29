@@ -798,7 +798,7 @@ s32 take_snapshot(void) {
     f32 limit;
     f32 t;
 
-    if (get_main_phase() == 0xF &&
+    if (get_main_phase() == MAIN_PHASE_ONLINE &&
         (is_boss_area() != 0 || is_quest_active() != 0 || get_quest_vm_download_server() != 0)) {
         return 0;
     }
@@ -923,7 +923,7 @@ s32 take_snapshot(void) {
             if (write_card_file(1, snapshot_card_filename, frame->save_image, 0xF) == 0) {
                 t = 0.0f;
                 graph = (TDLGraph *)TDLGraph::create();
-                if (get_main_phase() == 0xF) {
+                if (get_main_phase() == MAIN_PHASE_ONLINE) {
                     TLobby::reset_state_flags();
                 }
                 limit = 60.0f;
@@ -957,7 +957,7 @@ s32 take_snapshot(void) {
                 if (graph != NULL) {
                     delete graph;
                 }
-                if (get_main_phase() == 0xF) {
+                if (get_main_phase() == MAIN_PHASE_ONLINE) {
                     TLobby::process_deferred_player_setup();
                 }
                 end_effect_render();
@@ -1232,7 +1232,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
         win->set_depth(36900.0f);
         win->complete_reveal();
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::reset_state_flags();
     }
     frames = 0;
@@ -1253,7 +1253,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
         }
         render_tick();
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::process_deferred_player_setup();
     }
     if (win != NULL) {
@@ -1286,7 +1286,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
         graph->set_graph_param(2);
     }
     frames = 0;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::reset_state_flags();
     }
     pad = &controller_physical_port_bank.controllers[3];
@@ -1326,7 +1326,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     if (graph != NULL) {
         delete graph;
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::process_deferred_player_setup();
     }
     if (win != NULL) {

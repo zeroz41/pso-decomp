@@ -6,6 +6,8 @@
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/TPlyInventory.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include "pso/map/Episode.h"
+#include "pso/map/FloorArea.h"
 
 struct PlayerProfessionStatFactors { f32 hp; f32 tp; };
 
@@ -35,9 +37,9 @@ extern const f32 attack_marker_table_double_saber[4][3];
 extern const f32 twin_sword_male_marker_table[3][3];
 extern const f32 twin_sword_female_marker_table[3][3];
 extern const u8 attack_recovery_count_table[20][3];
-extern const s32 footstep_floor_table_default[36][5];
-extern const s32 footstep_floor_table_cast[36][5];
-extern const s32 footstep_floor_table_racast[36][5];
+extern const s32 footstep_floor_table_default[AREA_COUNT][5];
+extern const s32 footstep_floor_table_cast[AREA_COUNT][5];
+extern const s32 footstep_floor_table_racast[AREA_COUNT][5];
 extern const TObjMotionAction player_clamped_motion_actions_0[12];
 extern const TObjMotionAction player_clamped_motion_actions_1[12];
 extern const TObjMotionAction player_clamped_motion_actions_2[12];
@@ -62,15 +64,15 @@ extern const TPlyInventoryItem fomar_starting_inventory[5];
 extern const TPlyInventoryItem ramarl_starting_inventory[5];
 extern const Vec hospital_positions_ep1[4];
 extern const Vec hospital_positions_ep2[4];
-extern const s32 hospital_yaw_by_episode[2];
+extern const s32 hospital_yaw_by_episode[EPISODE_COUNT];
 extern const Vec guild_return_positions_ep1[4];
 extern const Vec guild_return_positions_ep2[4];
-extern const s32 guild_return_yaw_by_episode[2];
-extern const Vec lobby_entry_table[2];
-extern const s32 lobby_entry_yaw_by_episode[2];
+extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT];
+extern const Vec offline_city_arrival_positions[EPISODE_COUNT];
+extern const s32 offline_city_arrival_yaws[EPISODE_COUNT];
 extern const s32 player_hurt_protection_ticks_table[4];
 extern const s32 player_hurt_protection_ticks_table_flagged[4];
-extern const s32 player_hurt_protection_ticks_table_phase15[4];
+extern const s32 player_hurt_protection_ticks_table_online[4];
 extern const s32 hurt_protection_ticks_table[4];
 extern const s32 getup_protection_ticks_table_a[4];
 extern const s32 getup_protection_ticks_table_b[4];

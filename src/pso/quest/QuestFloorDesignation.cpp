@@ -62,7 +62,7 @@ void convert_quest_object_rows(FloorObjectSetRow *rows, u32 byte_size) {
 void TLobby::init_floor_encounter_sections() {
     s32 i;
     s32 ok;
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         ok = 0;
         switch (quest_floor_designations[i]) {
         case 0:
@@ -85,7 +85,7 @@ void TLobby::init_floor_encounter_sections() {
 }
 void TLobby::handle_msg_type1_for_idle_slots() {
     s32 i;
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
         case 0:
             TLobby::handle_msg_type1(i);
@@ -113,7 +113,7 @@ void TLobby::rebuild_all(u8 *quest) {
 }
 
 void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s32 entities) {
-    if (floor > 17 || area > 35) {
+    if (floor > FLOOR_COUNT - 1 || area > AREA_COUNT - 1) {
         return;
     }
     switch (mode) {
@@ -135,7 +135,7 @@ void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s
 }
 
 void set_quest_floor_designation(s16 mode, s32 floor, s32 terrain, s32 unused) {
-    if (floor > 17) {
+    if (floor > FLOOR_COUNT - 1) {
         return;
     }
     switch (mode) {
@@ -162,7 +162,7 @@ void populate_quest_floor_sets(void) {
     s32 i;
     FloorMapSelection sel;
     init_handle(0x8000);
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
         case 0:
             TLobby::handle_msg_type1(i);

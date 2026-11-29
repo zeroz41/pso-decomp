@@ -170,10 +170,10 @@ void release_boss_warp_resources(void) {
 }
 
 void *TObjWarpBoss::create(ObjectSetData *set_data) {
-    if ((is_not_split_screen() == 0) && (get_main_phase() == 0xE)) {
+    if ((is_split_screen_active() == 0) && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
         return TObjWarpBossMulti::create(set_data);
     }
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return TObjWarpBossMulti::create(set_data);
     }
     return new TObjWarpBoss(tl_05, set_data);
@@ -470,7 +470,7 @@ void TObjWarpBoss::update_warp_confirmation() {
         if (is_warp_cancelled() != 0) {
             state_step = 3;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == 0xF && is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
             send_cmd_6A(2);
             state_step = 5;
         }
@@ -487,7 +487,7 @@ void TObjWarpBoss::update_warp_confirmation() {
             state_step = 1;
             break;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == 0xF && is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
             send_cmd_6A(2);
             state_step = 5;
         }
@@ -724,7 +724,7 @@ s32 TObjWarpBoss::are_all_players_in_range() {
 }
 
 s32 TObjWarpBossMulti::get_boss_warp_flag() {
-    return ((get_main_phase() - 0xF) == 0) ? TLobby::connection_lost : 0;
+    return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
 }
 
 s32 TObjWarpBossMulti::is_lobby_active() {
@@ -790,7 +790,7 @@ TObjWarpBossMulti::TObjWarpBossMulti(TObject *parent, ObjectSetData *set_data) :
     register_entity_by_id(this);
     update();
     init_warp_params();
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         party_check = new WarpPartyCheck(&position, 19.0f);
     } else {
         party_check = NULL;

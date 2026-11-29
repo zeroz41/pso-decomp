@@ -42,6 +42,7 @@
 #include "pso/item/item_create.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/FileExtension.h"
+#include "pso/map/Episode.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;
@@ -106,7 +107,7 @@ void evict_lowest_key_floor_item(s32 n) {
 }
 
 s32 is_stat_over_limit(s32 floor) {
-    if ((floor >= 0) && (floor < 0x12) && ((s32) floor_item_counts_by_floor[floor] < 0x32)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32) floor_item_counts_by_floor[floor] < 0x32)) {
         return 0;
     }
     return 1;
@@ -207,7 +208,7 @@ s32 push_free_entity_id(u16 id) {
 }
 
 s32 is_entry_valid(s32 floor) {
-    if (((s32) floor_item_counts_by_floor[floor] < 0xC0) && (floor < 0x12)) {
+    if (((s32) floor_item_counts_by_floor[floor] < 0xC0) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
@@ -215,7 +216,7 @@ s32 is_entry_valid(s32 floor) {
 
 void respawn_missing_floor_items(s32 floor) {
     s32 i;
-    if (floor < 0x12) {
+    if (floor < FLOOR_COUNT) {
         if (floor_item_row_table[floor] != 0) {
             for (i = 0; i != floor_item_counts_by_floor[floor]; i++) {
                 FloorItem *e = &floor_item_row_table[floor][i];
@@ -233,7 +234,7 @@ s32 remove_item_condition(s32 floor, s32 item_id) {
     s32 lo;
     s32 mid;
     s32 hi;
-    if (floor >= 0x12) {
+    if (floor >= FLOOR_COUNT) {
         return 0;
     }
     list = floor_item_row_table[floor];
@@ -270,7 +271,7 @@ FloorItem *find_item_condition(s32 floor, s32 item_id) {
     s32 mid;
     s32 hi;
     FloorItem *p;
-    if (floor >= 0x12) {
+    if (floor >= FLOOR_COUNT) {
         return NULL;
     }
     list = floor_item_row_table[floor];
@@ -312,7 +313,7 @@ s32 insert_item_condition(FloorItem *item) {
         if (is_stat_over_limit(item->floor) != 0) {
             evict_lowest_key_floor_item(item->floor);
         }
-        if (item->floor < 0x12 && is_entry_valid(item->floor) != 0) {
+        if (item->floor < FLOOR_COUNT && is_entry_valid(item->floor) != 0) {
             idx = item->floor;
             list = floor_item_row_table[idx];
             if (list != NULL) {
@@ -362,12 +363,12 @@ void reset_floor_items() {
             floor_item_entry_pool[i].clear();
         }
     }
-    for (j = 0; j < 0x12; j++) {
+    for (j = 0; j < FLOOR_COUNT; j++) {
         if (floor_item_next_sort_keys != NULL) {
             floor_item_next_sort_keys[j] = 0;
         }
     }
-    for (k = 0; k < 0x12; k++) {
+    for (k = 0; k < FLOOR_COUNT; k++) {
         if (floor_item_row_table != NULL && floor_item_entry_pool != NULL && floor_item_counts_by_floor != NULL) {
             floor_item_row_table[k] = &floor_item_entry_pool[k * 0xC0];
             floor_item_counts_by_floor[k] = 0;
@@ -392,11 +393,11 @@ void free_boss_rocks() {
 }
 void alloc_objects() {
     floor_item_entry_pool = new FloorItem[0xD80];
-    floor_item_row_table = new FloorItem *[18];
-    floor_item_counts_by_floor = new s32[18];
+    floor_item_row_table = new FloorItem *[FLOOR_COUNT];
+    floor_item_counts_by_floor = new s32[FLOOR_COUNT];
     floor_item_free_id_stack = new u16[32];
     floor_item_free_id_count = 0;
-    floor_item_next_sort_keys = new u16[18];
+    floor_item_next_sort_keys = new u16[FLOOR_COUNT];
     floor_items_synced_flag.reset();
     reset_floor_items();
 }

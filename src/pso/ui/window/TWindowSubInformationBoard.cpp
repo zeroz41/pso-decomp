@@ -172,7 +172,7 @@ void TWindowSubInformationBoard::render() {  }
 TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
   TWindowMenu *list;
   list = create_titled_window_menu_default(get_window_layout_position(0xA4), 2, TWindowSubStatusDisp::get_message_10(0x1D));
-  if (get_main_phase() == 0xF)
+  if (get_main_phase() == MAIN_PHASE_ONLINE)
   {
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x117)), 6, 3);
   }

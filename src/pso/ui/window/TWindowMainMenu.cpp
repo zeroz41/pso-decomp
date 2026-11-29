@@ -352,7 +352,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         }
         break;
     case 26:
-        if (get_main_phase() != 0xF) {
+        if (get_main_phase() != MAIN_PHASE_ONLINE) {
             *id += 1;
             *enabled = 0;
         } else if (is_trade_range_bit_set(local_client_id) == 0) {
@@ -378,12 +378,12 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         }
         break;
     case 19:
-        if (get_main_phase() != 0xF && TLobby::get_short_mail_ctrl() <= 0) {
+        if (get_main_phase() != MAIN_PHASE_ONLINE && TLobby::get_short_mail_ctrl() <= 0) {
             *enabled = 0;
         }
         break;
     case 7:
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             *id = 8;
         }
         break;

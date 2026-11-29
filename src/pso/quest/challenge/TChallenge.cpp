@@ -132,14 +132,14 @@ s32 resolve_challenge_record_set(s32 slot) {
     switch (slot) {
     case RECORD_SET_CURRENT:
         if (is_split_screen()) {
-            s32 inst = TLobby::get_instance();
+            s32 cur_episode = TLobby::get_episode();
             s32 r = RECORD_SET_EP1_SPLIT;
-            if (inst == 1) {
+            if (cur_episode == EPISODE_2) {
                 r = RECORD_SET_EP2_SPLIT;
             }
             return r;
         }
-        return (TLobby::get_instance() == 1) ? RECORD_SET_EP2 : RECORD_SET_EP1;
+        return (TLobby::get_episode() == EPISODE_2) ? RECORD_SET_EP2 : RECORD_SET_EP1;
     }
     return slot;
 }
@@ -626,7 +626,7 @@ static const char challenge_start_area_title[] = "Area00";
 void start_challenge_mode() {
     challenge_task_created = 0;
     if (challenge_task == NULL) {
-        if (get_main_phase() != 0xF) {
+        if (get_main_phase() != MAIN_PHASE_ONLINE) {
             lobby_challenge_mode = 0;
             return;
         }
@@ -694,7 +694,7 @@ void *challenge_mode_label_table[22] = {
 void TChallenge::initialize_windows() {
     s32 flag = 0;
     switch (get_main_phase()) {
-    case 0xf:
+    case MAIN_PHASE_ONLINE:
         if (get_current_floor_area() != AREA_LOBBY) {
             flag = 1;
         }
@@ -734,13 +734,13 @@ void TChallenge::render() {  }
 
 s32 TChallenge::destroy_on_phase_change() {
     switch (get_main_phase()) {
-    case 15:
+    case MAIN_PHASE_ONLINE:
         if (get_current_floor_area() == AREA_LOBBY) {
             queue_destruction();
             return 1;
         }
         break;
-    case 14:
+    case MAIN_PHASE_OFFLINE_GAME:
         queue_destruction();
         return 1;
     default:

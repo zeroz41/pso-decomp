@@ -185,7 +185,7 @@ TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent)
     len = 0;
     if (TAdSinglePlyChrSelectGC::get_instance()->password[0] != 0) {
         set_password(TAdSinglePlyChrSelectGC::get_instance()->password);
-        request_main_phase(0xF);
+        request_main_phase(MAIN_PHASE_ONLINE);
         queue_destruction();
         return;
     }

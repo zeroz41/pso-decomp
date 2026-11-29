@@ -62,7 +62,7 @@ u32 TCheckRoomSequence::slot_active_flags[4];
 s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot);
 
 s32 TCheckRoomSequence::check_room_ready() {
-    if (is_not_split_screen() == 0) {
+    if (is_split_screen_active() == 0) {
         return 1;
     }
     return (u32)__cntlzw(get_game_play_mode()) >> 5;

@@ -104,7 +104,7 @@ void TObjTuitate::render() {
         fade.restore();
     }
     set_cull_back();
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         fading = 0;
     } else {
         fading = fade.isFading();
@@ -178,7 +178,7 @@ void TObjBigTuitate::render() {
         fade.restore();
     }
     set_cull_back();
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         fading = 0;
     } else {
         fading = fade.isFading();

@@ -40,7 +40,7 @@ const char *shop_item_tec_sequence_class_name = "TShopItemTecSequence";
 
 void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) {
     TItem *found;
-    if (is_not_split_screen() == 1 && (found = find_item_by_id(item->id)) != NULL && window->at_tekker != 0) {
+    if (is_split_screen_active() == 1 && (found = find_item_by_id(item->id)) != NULL && window->at_tekker != 0) {
         found->add_item_flags(0x80);
     }
 }

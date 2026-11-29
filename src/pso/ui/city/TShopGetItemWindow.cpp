@@ -110,7 +110,7 @@ void calc_item_count(TObjPlayer *player, s32 *count) {
     TObjPlayer *local_player;
 
     level = 1;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         level = player->get_actor_level_index() + 1;
     } else {
         local_player = get_player_by_client_id(local_client_id);

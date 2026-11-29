@@ -314,7 +314,7 @@ s32 TODoorAncient09::init_door_switch_binding() {
         lock_mode = 0;
     } else if (switch_id < 0) {
         lock_mode = 1;
-    } else if (set_params[2] < 0 && (get_main_phase() == 0xF || is_split_screen() == 1)) {
+    } else if (set_params[2] < 0 && (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 1)) {
         lock_mode = 3;
     } else {
         lock_mode = 2;

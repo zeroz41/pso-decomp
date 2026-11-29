@@ -109,7 +109,7 @@ void TOMonumentAncient02::run_task() {
         }
         return;
     case 1:
-        if ((is_not_split_screen() != 1) && (in_view == 1)) {
+        if ((is_split_screen_active() != 1) && (in_view == 1)) {
             submit_cursor_candidate(this, -1);
         }
         if (effect != NULL) {

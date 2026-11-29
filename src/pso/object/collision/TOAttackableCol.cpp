@@ -118,7 +118,7 @@ void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *co
                 entry.flags = command->flags;
                 set_quest_object_entry(command->object_index, &entry);
             }
-            if (command->should_set == 1 && command->switch_flag_num < 0x100 && command->floor < 18) {
+            if (command->should_set == 1 && command->switch_flag_num < 0x100 && command->floor < FLOOR_COUNT) {
                 set_floor_switch_flag(command->switch_flag_num, command->floor);
             }
         }

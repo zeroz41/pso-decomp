@@ -417,7 +417,7 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
     TWindowMenu *list;
 
     list = create_titled_window_menu_default(get_window_layout_position(0x9A), 3, TWindowSubStatusDisp::get_message_10(0x1D));
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x57)), 6, 3);
     } else {
         add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(0x57)), 6, 3);
@@ -427,7 +427,7 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
     } else {
         add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(0xCE)), 6, 7);
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x103)), 6, 0x13);
     } else {
         add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(0x103)), 6, 0x13);
@@ -444,7 +444,7 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
     TWindowMenu *list;
     s32 msg;
     list = create_titled_window_menu_default(get_window_layout_position(0x9D), 3, TWindowSubStatusDisp::get_message_10(0x1E));
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x7F)), 6, 0xB);
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x59)), 6, 0xF);
     } else {

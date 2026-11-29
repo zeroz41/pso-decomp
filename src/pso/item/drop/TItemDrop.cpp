@@ -69,7 +69,7 @@ s32 TItemDrop::get_drop_table_mode_flags() {
     } else {
         f &= ~1;
     }
-    if (TLobby::get_instance() == 1) {
+    if (TLobby::get_episode() == EPISODE_2) {
         f |= 2;
     } else {
         f &= ~2;
@@ -97,7 +97,7 @@ s32 TItemDrop::calc_drop_offset(s32 section) {
     offset = section + (game_difficulty_selection * 0xA);
     if (get_game_play_mode() == 1) {
         offset += 0x50;
-    } else if (TLobby::get_instance() == 1) {
+    } else if (TLobby::get_episode() == EPISODE_2) {
         offset += 0x28;
     }
     return offset;

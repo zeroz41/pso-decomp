@@ -262,7 +262,7 @@ s32 TMovie::check_skip_input() {
         if (check_reset_button() != 0) goto end_movie;
         if (this->player->is_playback_finished() == 0) goto block_return0;
 end_movie:
-        set_queued_main_phase(9);
+        set_queued_main_phase(MAIN_PHASE_TIME_SET);
         return 1;
     case 1:
         reset_pressed = 0;

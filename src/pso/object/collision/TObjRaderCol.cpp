@@ -51,7 +51,7 @@ void TObjRaderCol::run_task() {
         this->state = 1;
         return;
     case 1:
-        if (is_not_split_screen() == 1) {
+        if (is_split_screen_active() == 1) {
             check_any_player_in_range();
             return;
         }

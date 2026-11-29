@@ -13,7 +13,7 @@
 
 
 s32 is_online_ready() {
-    if (((s32) game_difficulty_selection == 3) && (TLobby::get_instance() == 0)) {
+    if (((s32) game_difficulty_selection == 3) && (TLobby::get_episode() == EPISODE_1)) {
         return 1;
     }
     if (get_online_ready_flag() != 0) {
@@ -23,7 +23,7 @@ s32 is_online_ready() {
 }
 
 s32 is_camera_ctrl_active() {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return TCameraCtrl::get_view_count();
     }
     return 1;

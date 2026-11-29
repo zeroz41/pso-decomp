@@ -111,11 +111,11 @@ s32 TBoss6PlotFalz::count_free_child_ids() {
 }
 
 void TBoss6PlotFalz::reset_child_ids() { next_child_index = 1; }
-s32 TBoss6PlotFalz::is_ending_or_split_screen() {
+s32 TBoss6PlotFalz::is_online_or_split_screen() {
     s32 result;
 
     result = 0;
-    if ((get_main_phase() == 0xF) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
         result = 1;
     }
     return (u8) result;
@@ -737,7 +737,7 @@ extern "C" {
 
 void TBoss6PlotFalz::update_active_flag() {
     plot_falz_phase = 0;
-    if ((get_main_phase() == 0xF) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
         plot_falz_phase = 1;
     }
 }
@@ -958,7 +958,7 @@ TBoss6PlotFalz::~TBoss6PlotFalz() {
         send_entity_set_flags();
         break;
     }
-    if (this->is_ending_or_split_screen() == 0) {
+    if (this->is_online_or_split_screen() == 0) {
         stop_audio_streams();
         if (state_index == 7) {
             play_area_music("HALL.adx");

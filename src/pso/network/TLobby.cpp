@@ -91,7 +91,6 @@
 #include "pso/player/TObjPlayerCreate.h"
 #include "pso/player/PlayerSyncRecord.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/ui/chat/ShortMail.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
@@ -1084,8 +1083,8 @@ void TLobby::update_block_jump_list() {
 void queue_join_entry_exit_on_input(TObject *task) {
     if ((controller_input_state.sources[0]->pressed & 8) || TLobby::join_lobby_idle_timer++ > 0xe10) {
         TAdSinglePlyChrSelectGC::init();
-        set_queued_main_phase(2);
-        request_main_phase(0x12);
+        set_queued_main_phase(MAIN_PHASE_TITLE);
+        request_main_phase(MAIN_PHASE_CHAR_SELECT);
         task->queue_destruction();
     }
 }
@@ -2130,9 +2129,9 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     set_area_random_seed(join_data.rare_seed);
     leader_selection.set_section_id(join_data.section_id);
     if ((s32)join_data.episode == 2) {
-        request_story_select_state(1);
+        request_story_episode(EPISODE_2);
     } else {
-        request_story_select_state(0);
+        request_story_episode(EPISODE_1);
     }
     set_item_drop_server_seed(join_data.rare_seed);
     for (i = 0; i < 0xC; i++) {

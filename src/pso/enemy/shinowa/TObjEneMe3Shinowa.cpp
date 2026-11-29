@@ -1504,7 +1504,7 @@ void TObjEneMe3Shinowa::render() {
     is_gold_enabled();
     if (behavior_flags & 2) {
         detail = 0;
-    } else if (TObjEneDD::is_main_phase_15() != 0) {
+    } else if (TObjEneDD::is_online() != 0) {
         detail = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         detail = 1;
@@ -1546,7 +1546,7 @@ void TObjEneMe3Shinowa::render() {
         model_render_flags = saved_model_render_flags;
         update_primary_light();
         VecCopy(&body_center, &TObjEneMe3ShinowaMirage::body_node_position);
-    } else if ((get_main_phase() == 0xF) || (is_split_screen() == 0)) {
+    } else if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() == 0)) {
         VecCopy(&body_center, &position);
     }
     end_effect_render();

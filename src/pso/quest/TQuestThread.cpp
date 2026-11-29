@@ -54,6 +54,7 @@
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/system/TScreenFadeController.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/map/Episode.h"
 
 
 #pragma readonly_strings on
@@ -86,7 +87,7 @@ TQuestThreadBoard *quest_thread_board;
 int item_name_selection_index;
 ItemNameEntry *item_name_selection_table;
 QuestBoardHandler quest_board_handlers[6];
-s32 quest_thread_floor_handler_ids[18];
+s32 quest_thread_floor_handler_ids[FLOOR_COUNT];
 char entered_item_name[0x10];
 
 char *get_offline_quest_filename() { return offline_quest_filename_buffer_a; }
@@ -205,12 +206,12 @@ void load_area_dialogue_script() {
     s32 bank;
 
     switch (get_current_floor_area()) {
-    case AREA_PIONEER2_EP1: if (get_main_phase() == 14) { bank = 0; } else { bank = 1; } break;
+    case AREA_PIONEER2_EP1: if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) { bank = 0; } else { bank = 1; } break;
     case AREA_FOREST1: case AREA_FOREST2: bank = 2; break;
     case AREA_CAVE1: case AREA_CAVE2: case AREA_CAVE3: bank = 3; break;
     case AREA_MINE1: case AREA_MINE2: case AREA_VOL_OPT: bank = 4; break;
     case AREA_RUINS1: case AREA_RUINS2: case AREA_RUINS3: bank = 5; break;
-    case AREA_PIONEER2_EP2: if (get_main_phase() == 14) { bank = 6; } else { bank = 7; } break;
+    case AREA_PIONEER2_EP2: if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) { bank = 6; } else { bank = 7; } break;
     case AREA_VR_TEMPLE_ALPHA: case AREA_VR_TEMPLE_BETA: case AREA_BARBA_RAY: bank = 8; break;
     case AREA_VR_SPACESHIP_ALPHA: case AREA_VR_SPACESHIP_BETA: case AREA_GOL_DRAGON: bank = 9; break;
     case AREA_CENTRAL_CONTROL_AREA: case AREA_JUNGLE_NORTH: case AREA_JUNGLE_EAST: case AREA_MOUNTAIN: case AREA_SEASIDE: case AREA_GAL_GRYPHON: bank = 10; break;
@@ -294,7 +295,7 @@ void TQuestThread::clear_buffer(TQuestManager *root) {
 
 void TQuestThread::clear_all_floor_handlers() {
     s32 i;
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         quest_thread_floor_handler_ids[i] = -1;
     }
 }
@@ -302,14 +303,14 @@ void TQuestThread::clear_all_floor_handlers() {
 void clear_quest_floor_handlers(void) { TQuestThread::clear_all_floor_handlers(); }
 
 void TQuestThread::set_floor_handler(s32 floor, s32 label) {
-    if (floor < 0 || floor > 0x11) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return;
     }
     quest_thread_floor_handler_ids[floor] = label;
 }
 
 void TQuestThread::clear_floor_handler(s32 floor) {
-    if (floor < 0 || floor > 0x11) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return;
     }
     quest_thread_floor_handler_ids[floor] = -1;
@@ -721,7 +722,7 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     s32 i;
 
     m_name = obj_item_name_select_class_name;
-    item_name_selection_table = TLobby::get_instance() == 0 ? item_name_table_a : item_name_table_b;
+    item_name_selection_table = TLobby::get_episode() == EPISODE_1 ? item_name_table_a : item_name_table_b;
     selection_menu = create_window_menu_default(get_window_layout_position(0x58), 0x19);
     for (i = 0; item_name_selection_table[i].text_id != -1; i++) {
         selection_menu->add_text_entry(get_text_collection(item_name_selection_table[i].text_id), 6, i);

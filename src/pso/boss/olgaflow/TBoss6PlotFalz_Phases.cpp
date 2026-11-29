@@ -190,7 +190,7 @@ void TBoss6PlotFalz::update_plot_timer() {
         state_timer = 0x2CA;
     }
     if (++state_timer > 0x2CA) {
-        if (is_ending_or_split_screen() != 0) {
+        if (is_online_or_split_screen() != 0) {
             set_state(8);
             return;
         }

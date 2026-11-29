@@ -198,7 +198,7 @@ TOKeyAncient03::TOKeyAncient03(TObject *parent, ObjectSetData *set_data) : TOKey
     view_range = 400.0f;
     model_radius = ((GinjaModelBounds *)model->model)->radius;
     activate_range = 10.0f;
-    if (get_main_phase() == 0xF || is_split_screen() == 1) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 1) {
         if (mode != KEY_MODE_NONE && set_params[1] < 0) {
             mode = KEY_MODE_TOGGLE;
         } else {

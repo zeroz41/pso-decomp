@@ -191,12 +191,12 @@ s32 is_sound_enabled(void) {
 
 extern "C" {
 
-extern const s32 floor_sound_bank_table[36] = {
+extern const s32 floor_sound_bank_table[AREA_COUNT] = {
     1, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 3,
     5, 7, 9, -1, 10, 11, 1, 14, 14, 15, 15, 12,
     12, 12, 12, 12, 16, 16, 13, 17, 18, 21, 19, 20,
 };
-extern const f32 floor_sound_bank_volume_table[36] = {
+extern const f32 floor_sound_bank_volume_table[AREA_COUNT] = {
     0.0f, 0.0f, 0.0f, 0.5f, 0.4f, 0.3f, 0.2f, 0.2f, 0.35f, 0.35f, 0.35f, 0.1f,
     0.4f, 0.0f, 0.2f, 0.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0.0f, 0.05f, 0.05f, 0.1f,
     0.1f, 0.1f, 0.1f, 0.1f, 0.5f, 0.5f, 0.1f, 0.5f, 0.0f, 0.1f, 0.1f, 0.2f,
@@ -205,14 +205,14 @@ extern const f32 floor_sound_bank_volume_table[36] = {
 
 void refresh_render_state() { sound_control_state.pop_sound_groups(0); set_sound_reverb_level(0.0f); render_tick(); }
 
-void load_floor_sound_bank(s32 floor) {
+void load_floor_sound_bank(s32 area) {
     s32 bank;
 
-    if (floor >= 0) {
-        bank = floor_sound_bank_table[floor];
+    if (area >= 0) {
+        bank = floor_sound_bank_table[area];
         if (bank >= 0) {
-            if (floor < 0x24) {
-                set_sound_reverb_level(floor_sound_bank_volume_table[floor]);
+            if (area < AREA_COUNT) {
+                set_sound_reverb_level(floor_sound_bank_volume_table[area]);
             }
             sound_control_state.validate_and_set_selection(bank);
             do {

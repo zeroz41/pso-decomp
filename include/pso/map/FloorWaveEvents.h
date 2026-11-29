@@ -38,7 +38,7 @@ s32 read_be_u32(void);
 u16 read_stream_u16(void);
 unsigned char read_stream_u8(void);
 void request_wave_event_stop(void);
-s32 run_floor_initialize_callbacks(s32 floor);
+s32 run_floor_initialize_callbacks(s32 area);
 s32 run_wave_event_actions(void);
 void send_6x05_wave_clear_switch(s32 switch_id);
 void send_6x05_wave_set_switch(s16 switch_id);
@@ -81,7 +81,7 @@ void dispatch_stream_command(u8 opcode);
 void invoke_command(u8 opcode);
 void update_current_floor();
 void relink_objects(s16 a, s16 b);
-void run_floor_cleanup_callbacks(int floor);
+void run_floor_cleanup_callbacks(int area);
 s32 get_drop_item_mode();
 
 #endif

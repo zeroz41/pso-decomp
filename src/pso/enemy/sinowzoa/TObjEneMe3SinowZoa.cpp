@@ -1688,7 +1688,7 @@ void TObjEneMe3SinowZoa::render() {
     is_alternate_variant();
     if (this->behavior_flags & 2) {
         mode = 0;
-    } else if (TObjEneDD::is_main_phase_15() != 0) {
+    } else if (TObjEneDD::is_online() != 0) {
         mode = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         mode = 1;

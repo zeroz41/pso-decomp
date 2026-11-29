@@ -87,7 +87,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     }
     scale_step = -scale.y / scale.z;
     damage_delay = 30.0f + (f32)set_params[2];
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         damage_delay *= 0.33f;
     }
     if (damage_delay < 0.0f) {
@@ -390,7 +390,7 @@ void TOTrapAncient01::play_sounds() {
 
 void TOTrapAncient01::release_trapped_player() {
     TObjPlayer *player;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         if (target != NULL) {
             player = get_player_by_client_id(target->get_entity_id());
             if (player != NULL) {

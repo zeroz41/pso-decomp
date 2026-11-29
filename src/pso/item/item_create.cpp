@@ -206,6 +206,7 @@
 #include "pso/weapon/TItemWeaponTwinkleStar.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/StatusImmunityLocks.h"
+#include "pso/map/Episode.h"
 
 // ---- TLobby_80104374.cpp
 
@@ -473,7 +474,7 @@ void normalize_drop_area(s32 *p) {
             return;
         }
     }
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == EPISODE_1) {
         if (p != NULL) {
             v = *p;
             if (v > 10) {
@@ -566,13 +567,13 @@ s32 calc_price_of(TItemData *data) {
     return 0;
 }
 s32 is_valid_drop_floor(s32 floor) {
-    if ((floor >= 0) && (floor < 0x12)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
 }
 s32 is_valid_area_id(s32 index) {
-    if ((index >= 0) && (index < 0x24)) {
+    if ((index >= 0) && (index < AREA_COUNT)) {
         return 1;
     }
     return 0;
@@ -745,14 +746,14 @@ void cleanup_game_objects() {
     respawn_missing_floor_items(floor);
     if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2)) {
         floor_item_respawn_requested.set(1);
-        if ((main_phase != 0xE) && (main_phase == 0xF)) {
+        if ((main_phase != MAIN_PHASE_OFFLINE_GAME) && (main_phase == MAIN_PHASE_ONLINE)) {
             TItemDrop::refresh_drop_table_if_changed();
         }
     }
     if (get_game_play_mode() == 1) {
         TItemDrop::refresh_drop_table_if_changed();
     }
-    if (main_phase == 0xF) {
+    if (main_phase == MAIN_PHASE_ONLINE) {
         new TItemDisconnectCtrl;
     }
     item_ground_placement_enabled = 1;

@@ -120,13 +120,13 @@ void FloorTransition::set_next_floor(s32 floor, s32) {
 #pragma fp_contract on
 s32 select_area_entrance(FloorTransition *transition) {
     s32 floor_delta;
-    if ((s32) transition->previous_floor > 0x11) {
+    if ((s32) transition->previous_floor > FLOOR_COUNT - 1) {
         return 4;
     }
     if (transition->state_flags & 1) {
         return 2;
     }
-    if ((TLobby::get_instance() == 0) && (get_floor_area(transition->previous_floor) == 0xD)) {
+    if ((TLobby::get_episode() == EPISODE_1) && (get_floor_area(transition->previous_floor) == 0xD)) {
         switch (get_floor_area(transition->current_floor)) {
         case 8:
         case 9:
@@ -229,7 +229,7 @@ void promote_area_floor(FloorTransition *transition) {
     trans->previous_floor = (s32) trans->current_floor;
     trans->current_floor = (s32) trans->next_floor;
     trans->current_map = (s32) trans->next_map;
-    reset_story_select_state();
+    apply_pending_story_episode();
 }
 
 FloorTransition floor_transition_state;

@@ -110,7 +110,7 @@ void TShopGenerator::run_task() {
     if (get_card_load_sequence_state() != 0) {
         return;
     }
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
             if (p == 0) continue;

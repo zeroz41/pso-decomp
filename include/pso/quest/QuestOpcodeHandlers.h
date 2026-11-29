@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/quest/QuestVm.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/map/Episode.h"
 
 struct TItemData;
 struct TObjPlayer;
@@ -57,9 +58,9 @@ struct QuestCommandTable {
 
 struct StartOrUpdateGbaJoybootTable { s32 w[5]; };
 
-struct InitialFloorTable { u32 w[18]; };
+struct InitialFloorTable { u32 w[FLOOR_COUNT]; };
 
-struct BaInitialFloorTable { u32 w[18]; };
+struct BaInitialFloorTable { u32 w[FLOOR_COUNT]; };
 
 union IntFloat { s32 i; f32 f; };
 

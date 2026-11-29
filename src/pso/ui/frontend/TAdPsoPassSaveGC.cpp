@@ -20,12 +20,12 @@ const char *TAdPsoPassSaveGC::get_message_text() {
 
 void TAdPsoPassSaveGC::on_cancel() {
     pso_pass_save_accepted = 0;
-    request_main_phase(0xF);
+    request_main_phase(MAIN_PHASE_ONLINE);
 }
 
 void TAdPsoPassSaveGC::on_accept() {
     pso_pass_save_accepted = 1;
-    request_main_phase(0xF);
+    request_main_phase(MAIN_PHASE_ONLINE);
 }
 
 void TAdPsoPassSaveGC::run_task() {

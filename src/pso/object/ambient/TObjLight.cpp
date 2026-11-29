@@ -82,7 +82,7 @@ void TObjLight::run_task() {
     }
     if (0.0f != vector_length(&direction)) {
         normalize_vector(&direction);
-        if ((u8)(TLobby::get_instance() == 0) == 1) {
+        if ((u8)(TLobby::get_episode() == EPISODE_1) == 1) {
             direction.z = -1.0f * direction.z;
         } else if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_LOBBY ||
                    get_current_floor_area() == AREA_PIONEER2_EP2) {

@@ -140,7 +140,7 @@ void TObjEneRecon::render() {
         return;
     }
     if (!(recon_flags & 1)) {
-        if (TObjEneDD::is_main_phase_15() != 0) {
+        if (TObjEneDD::is_online() != 0) {
             view_detail = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
         } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
             view_detail = 1;

@@ -63,7 +63,7 @@ const char *quest_list_offline_class_name = "TQuestListOffline";
 void *story_quest_list_resource;
 
 void TQuestListOffline::reset_global_if_not_split_screen() {
-    if (is_not_split_screen() != 1) {
+    if (is_split_screen_active() != 1) {
         story_quest_list_resource = NULL;
     }
 }
@@ -89,7 +89,7 @@ TQuestListOffline::TQuestListOffline(TObject *parent, TShopWindowBase *sequence,
     on_cancel = NULL;
     on_accept = NULL;
     on_download = NULL;
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == EPISODE_1) {
         quests = offline_quest_catalog_ep1;
     } else {
         quests = offline_quest_entries;
