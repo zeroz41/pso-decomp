@@ -221,7 +221,7 @@ void TObjDoor::render() {
 }
 
 s32 TObjDoor::is_visible(f32 far_dist, f32 near_dist) {
-    f32 screen_x;
+    f32 screen[2];
     f32 dist = xyz_distance_squared(&this->position, &camera_ctrl_instance->pos);
     if (dist > far_dist * far_dist) {
         return 0;
@@ -229,8 +229,8 @@ s32 TObjDoor::is_visible(f32 far_dist, f32 near_dist) {
     if (dist < near_dist * near_dist) {
         return 1;
     }
-    project_world_to_screen(NULL, &this->position, &screen_x);
-    if (-near_dist <= screen_x && screen_x <= 640.0f + near_dist) {
+    project_world_to_screen(NULL, &this->position, screen);
+    if (-near_dist <= screen[0] && screen[0] <= 640.0f + near_dist) {
         return 1;
     }
     return 0;
