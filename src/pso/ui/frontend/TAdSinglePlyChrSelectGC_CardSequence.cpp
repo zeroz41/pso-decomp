@@ -209,12 +209,12 @@ SystemSaveData *system_save_payload;
 SystemSaveData *secondary_card_system_save_payload;
 s32 TAdSinglePlyChrSelectGC::selection_index;
 s32 card_load_sequence_state;
-saddr character_save_card_slot;
-saddr card_load_channel;
-saddr character_save_file_block_count;
-saddr guild_card_save_file_block_count;
-saddr system_save_card_channel;
-saddr system_save_file_block_count;
+s32 character_save_card_slot;
+s32 card_load_channel;
+s32 character_save_file_block_count;
+s32 guild_card_save_file_block_count;
+s32 system_save_card_channel;
+s32 system_save_file_block_count;
 u8 *character_save_file_buffer;
 u8 *guild_card_save_file_buffer;
 u8 *system_save_file_buffer;
@@ -519,7 +519,7 @@ s32 TAdSinglePlyChrSelectGC::verify_system_file() {
     if (buffer == NULL) {
         return 0;
     }
-    if (TAdPlayerLoadGC::find_card_file((s32)system_save_card_channel, pso_system_card_filename) == 0) {
+    if (TAdPlayerLoadGC::find_card_file(system_save_card_channel, pso_system_card_filename) == 0) {
         memcard_access_active = 1;
         read_card_file(system_save_card_channel, pso_system_card_filename, system_save_file_buffer);
         stop_pad_rumble();
@@ -744,7 +744,7 @@ s32 save_active_character_to_card(void) {
     CharacterFile *file;
     s32 cw;
     s32 ret;
-    uaddr obj;
+    u32 obj;
     u8 *buf;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || !is_technique_ready()) {
         return 0xFFFF0000;
@@ -859,7 +859,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card() {
     CharacterFile *file;
     s32 cw;
     s32 ret;
-    uaddr obj;
+    u32 obj;
     u8 *buf;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || is_technique_ready() ||
         is_challenge_task_running() == 1 || TAdSinglePlyChrSelectGC::get_game_mode() == 0) {
@@ -1071,7 +1071,7 @@ s32 TAdSinglePlyChrSelectGC::setup(int quest_download_server) { card_load_channe
 int start_system_file_write(s32 chan) {
     system_save_card_channel = chan;
     memcard_access_active = 1;
-    return write_card_file_protected(chan, pso_system_card_filename, system_save_file_buffer, (s32)system_save_file_block_count);
+    return write_card_file_protected(chan, pso_system_card_filename, system_save_file_buffer, system_save_file_block_count);
 }
 
 s32 pso_system_load_gc(void) {
@@ -1100,7 +1100,7 @@ s32 start_character_file_write(void) {
     if (chr_select_state < 2) {
         TAdSinglePlyChrSelectGC::set_quest_download_server((int)((int) ((s32) chr_select_state)));
         memcard_access_active = 1;
-        result = ((s32)write_card_file_protected((s32)character_save_card_slot, pso_character_card_filename.filename, character_save_file_buffer, (s32)character_save_file_block_count));
+        result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename, character_save_file_buffer, character_save_file_block_count));
     }
     return result;
 }
@@ -1113,7 +1113,7 @@ s32 begin_character_card_save(void) {
     if (chr_select_state < 2) {
         TAdSinglePlyChrSelectGC::set_quest_download_server((int) ((s32) chr_select_state));
         memcard_access_active = 1;
-        result = ((s32)write_card_file_protected((s32)character_save_card_slot, pso_character_card_filename.filename, character_save_file_buffer, (s32)character_save_file_block_count));
+        result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename, character_save_file_buffer, character_save_file_block_count));
     }
     card_load_sequence_state = 0x13;
     return result;
@@ -1587,7 +1587,7 @@ s32 TAdSinglePlyChrSelectGC::load_selected_char() {
 
     character_save_card_slot = (s32) (s8)TAdSinglePlyChrSelectGC::get_chr_select_state();
     result = 0xFFFF0000;
-    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0x10) && ((s32) character_save_card_slot >= 0) && ((s32) character_save_card_slot <= 7)) {
+    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0x10) && (character_save_card_slot >= 0) && (character_save_card_slot <= 7)) {
         result = poll_memcard_result(character_save_card_slot);
         if (result == 0) {
             result = TAdSinglePlyChrSelectGC::load_chr_select_slot();
@@ -1606,7 +1606,7 @@ s32 TAdSinglePlyChrSelectGC::load_selected_character() {
 
     character_save_card_slot = (s32) (s8)TAdSinglePlyChrSelectGC::get_chr_select_state();
     result = 0xFFFF0000;
-    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0) && ((s32) character_save_card_slot >= 0) && ((s32) character_save_card_slot <= 7)) {
+    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0) && (character_save_card_slot >= 0) && (character_save_card_slot <= 7)) {
         result = poll_memcard_result(character_save_card_slot);
         if (result == 0) {
             result = TAdSinglePlyChrSelectGC::load_chr_select_slot();
@@ -1622,7 +1622,7 @@ s32 TAdSinglePlyChrSelectGC::load_selected_character() {
 
 s32 TAdSinglePlyChrSelectGC::start_load() {
     character_save_card_slot = (s32) (s8)TAdSinglePlyChrSelectGC::get_chr_select_state();
-    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0) && ((s32) character_save_card_slot >= 0) && ((s32) character_save_card_slot <= 7)) {
+    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0) && (character_save_card_slot >= 0) && (character_save_card_slot <= 7)) {
         TAdSinglePlyChrSelectGC::clear_load_buffers();
         init_buffer();
         TAdSinglePlyChrSelectGC::prepare_save_data();
@@ -2426,7 +2426,7 @@ s32 TAdSinglePlyChrSelectGC::save_online_character(void) {
     CharacterFile *file;
     s32 cw;
     s32 inst;
-    saddr obj;
+    s32 obj;
     u8 *buf;
     if (TLobby::connection_lost == 1) {
         if (active_character_save_record != NULL) {
