@@ -646,10 +646,10 @@ void init_offline_game_scene(void) {
 
 void TLobby::clear_counter() { quest_active_flag = 0; }
 
-int camera_split_screen_selector = 1;
-void set_view_count(int count) { camera_split_screen_selector = count; }
+int split_screen_view_count = 1;
+void set_view_count(int count) { split_screen_view_count = count; }
 
-void reset_view_count(void) { camera_split_screen_selector = 1; }
+void reset_view_count(void) { split_screen_view_count = 1; }
 
 void clear_ult_map() { ult_map_flag = 0; }
 

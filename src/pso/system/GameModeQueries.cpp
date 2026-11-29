@@ -22,7 +22,7 @@ s32 is_ult_map() {
     return 0;
 }
 
-s32 is_camera_ctrl_active() {
+s32 get_active_view_count() {
     if (is_split_screen_active() == 1) {
         return TCameraCtrl::get_view_count();
     }

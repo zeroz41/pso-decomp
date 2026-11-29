@@ -112,7 +112,7 @@ void TCameraCtrl::set_target_coords(int x, int y) { TCameraCtrl::viewport_x = x;
 void TCameraCtrl::set_target(int width, int height) { TCameraCtrl::viewport_width = width; TCameraCtrl::viewport_height = height; }
 int TCameraCtrl::get_camera_id() { return TCameraCtrl::camera_id; }
 
-int TCameraCtrl::get_view_count() { return camera_split_screen_selector; }
+int TCameraCtrl::get_view_count() { return split_screen_view_count; }
 
 const CharacterSelectionRequest *get_character_select_request_buffer(void) {
     return &chr_select_request_buffer;

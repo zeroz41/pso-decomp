@@ -161,7 +161,7 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
     }
     if (this->help_window == NULL) {
         this->help_window = new TWindowHelpItem(get_window_layout_position(0x27), this->player->get_entity_id());
-        if (this->help_window != NULL && is_camera_ctrl_active() > 2) {
+        if (this->help_window != NULL && get_active_view_count() > 2) {
             this->help_window->set_scale(0.75f, 0.75f);
         }
         this->help_window->set_displayed_item_colored(this->stock);

@@ -428,6 +428,7 @@ struct TObjPlayer : public TObjChara {
     static s32 is_online();
     static s32 is_camera_ready();
     static s32 is_camera_mode_active();
+    // Wraps the free ::is_split_screen_active (returns it as a u8 bool).
     static s32 is_multi_view();
     static s32 is_player_valid_target(u16 client_index);
     void update_movement_effects();

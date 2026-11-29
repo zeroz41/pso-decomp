@@ -28,7 +28,7 @@ void set_split_screen_views(int count);
 extern FloorResourceCallbacks offline_game_scene_callbacks[48];
 
 // Views on screen: 1, or 2 to 4 in a split-screen game (TCameraCtrl::get_view_count).
-extern int camera_split_screen_selector;
+extern int split_screen_view_count;
 
 void offline_scene_init_stub_a(void);
 void offline_scene_init_stub_b(void);

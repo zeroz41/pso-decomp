@@ -226,7 +226,7 @@ f32 SubtractiveRng::next_ratio() {
 }
 
 BOOL is_split_screen(void) {
-    if (camera_split_screen_selector == 1) {
+    if (split_screen_view_count == 1) {
         return FALSE;
     }
     return TRUE;
