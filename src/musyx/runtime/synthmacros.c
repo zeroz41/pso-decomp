@@ -36,7 +36,7 @@ s32 mcmdWait(SynthVoice *svoice, SynthMacroStep *op) {
         svoice->cFlags &= ~4ULL;
     }
     if ((op->para[0] >> 24) & 1) {
-        if ((svoice->cFlags & 0x20ULL) == 0 && hwIsActive((u8)svoice->id) == 0) {
+        if ((svoice->cFlags & 0x20ULL) == 0 && !hwIsActive((u8)svoice->id)) {
             return 0;
         }
         svoice->cFlags |= 0x40000ULL;
@@ -108,7 +108,7 @@ body:
         svoice->loop = 0;
         return;
     }
-    if (((w >> 24) & 1) && (svoice->cFlags & 0x20ULL) == 0 && hwIsActive((u8)svoice->id) == 0) {
+    if (((w >> 24) & 1) && (svoice->cFlags & 0x20ULL) == 0 && !hwIsActive((u8)svoice->id)) {
         svoice->loop = 0;
         return;
     }
@@ -1717,7 +1717,7 @@ void macHandle(u32 deltaTime) {
 
     for (sv = macActiveList; sv != NULL; sv = sv->nextMacActive) {
         nextSv = sv->nextMacActive;
-        if (HasHWEventTrap(sv) != 0) {
+        if (HasHWEventTrap(sv)) {
             CheckHWEventTrap(sv);
         }
         macHandleActive(sv);
@@ -1942,7 +1942,7 @@ u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, 
                 v->macState = 2;
             }
             v->cFlags = (v->cFlags & 0x10) | 2;
-            if (hwIsActive(id) != 0) {
+            if (hwIsActive(id)) {
                 v->cFlags |= 1;
             }
             v->wait = 0;
@@ -1998,7 +1998,7 @@ u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, 
                 }
                 return vid;
             }
-            if (hwIsActive(id) != 0) {
+            if (hwIsActive(id)) {
                 hwBreak(id);
             }
             voiceFree(v);

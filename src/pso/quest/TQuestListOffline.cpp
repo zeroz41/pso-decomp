@@ -153,7 +153,7 @@ void TQuestListOffline::update_state() {
 }
 
 void TQuestListOffline::init_quest_list_window() {
-    if (sequence->is_message_ready() == 0) {
+    if (!sequence->is_message_ready()) {
         return;
     }
     refresh_story_quest_availability(story_quest_list_resource);
@@ -205,7 +205,7 @@ void TQuestListOffline::init_quest_list_window() {
 
 void TQuestListOffline::update_list_navigation() {
     s32 sel;
-    if (sequence->is_message_ready() == 0) {
+    if (!sequence->is_message_ready()) {
         return;
     }
     if (list_window != NULL && description_window != NULL) {
@@ -220,11 +220,11 @@ void TQuestListOffline::update_list_navigation() {
             }
         }
     }
-    if (list_window != NULL && list_window->is_cancelled() != 0) {
+    if (list_window != NULL && list_window->is_cancelled()) {
         set_state(5);
         return;
     }
-    if (list_window != NULL && list_window->is_decided() != 0) {
+    if (list_window != NULL && list_window->is_decided()) {
         sel = list_window->get_cursor_value();
         if (quests[sel].flags & 1) {
             set_state(4);
@@ -252,8 +252,8 @@ void TQuestListOffline::update_list_navigation() {
 }
 
 void TQuestListOffline::handle_confirm_dialog() {
-    if (sequence->is_message_ready() != 0) {
-        if (confirm_menu != NULL && confirm_menu->is_decided() != 0) {
+    if (sequence->is_message_ready()) {
+        if (confirm_menu != NULL && confirm_menu->is_decided()) {
             s32 choice = confirm_menu->get_selected_value();
             if (choice == 0) {
                 s32 cursor = list_window->get_cursor_value();
@@ -270,7 +270,7 @@ void TQuestListOffline::handle_confirm_dialog() {
                 return;
             }
         }
-        if (confirm_menu != NULL && confirm_menu->is_cancelled() != 0) {
+        if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
             close_sub_windows();
             if (sequence != NULL) {
                 sequence->display_guild_message(0x19, 1);

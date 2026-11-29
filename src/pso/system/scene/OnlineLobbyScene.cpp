@@ -486,7 +486,7 @@ void change_floor_reload_area(void) {
     if (quest_area_manager != NULL) {
         new TQuestThread(quest_area_manager, 0);
     }
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         reset_keyboard_state();
         TLobby::clear_callback_and_reset_keyboard();
     }
@@ -561,7 +561,7 @@ void run_lobby_frame() {
         change_floor_reload_area();
         clear_keyboard_key_state();
     }
-    if (is_keyboard_active() != 0) {
+    if (is_keyboard_active()) {
         reload_floor_scene();
         deactivate_keyboard();
     }
@@ -608,7 +608,7 @@ void run_main_frame() {
         change_floor_reload_area();
         clear_keyboard_key_state();
     }
-    if (is_keyboard_active() != 0) {
+    if (is_keyboard_active()) {
         reload_floor_scene();
         deactivate_keyboard();
     }
@@ -626,7 +626,7 @@ void run_main_frame() {
 }
 
 void update_camera_state() {
-    if (is_quest_active() != 0) {
+    if (is_quest_active()) {
         run_lobby_frame();
         return;
     }
@@ -651,7 +651,7 @@ void run_online_lobby_scene(void) {
     reset_keyboard_state();
     apply_phase_keyboard_mode();
     run_load_callback_table(online_lobby_scene_callback_table, sizeof(online_lobby_scene_callback_table));
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         reset_keyboard_state();
         invoke_callback();
         TLobby::clear_callback_and_reset_keyboard();

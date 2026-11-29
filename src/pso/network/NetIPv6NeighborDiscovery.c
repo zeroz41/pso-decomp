@@ -230,7 +230,7 @@ s16 NetIPv6SendUnspecifiedSourceNeighborSolicitation(u8 *addr, s16 idx) {
     NetIPv6SendParameters params;
     s16 ret;
     NetPacket *free_entry;
-    if (NetIPv6IsAnycastAddress(addr, idx) != 0) {
+    if (NetIPv6IsAnycastAddress(addr, idx)) {
         return -0x10E;
     }
     free_entry = alloc_free_entry();
@@ -428,17 +428,17 @@ s16 NetIPv6HandleRedirect(NetPacket *pkt, u8 *right, u8 *dst, s16 iface) {
     if (len < 0x28) {
         return -1;
     }
-    if (NetIPv6IsLinkLocal(right) == 0) {
+    if (!NetIPv6IsLinkLocal(right)) {
         return -1;
     }
     set_value_and_enable(&ref, &msg);
     netbuf_copy_by_ref(&ref, &frag->buffer, 0x28);
     dest = msg.destination.bytes;
-    if (NetIPv6IsMulticast(dest) != 0) {
+    if (NetIPv6IsMulticast(dest)) {
         return -1;
     }
     target = msg.target.bytes;
-    if (NetIPv6IsLinkLocal(target) == 0 && NetMemcmp(target, dest, 0x10) != 0) {
+    if (!NetIPv6IsLinkLocal(target) && NetMemcmp(target, dest, 0x10) != 0) {
         return -1;
     }
     e = NetIPv6LookupRoute(dest, right);
@@ -523,7 +523,7 @@ s16 NetIPv6HandleNeighborAdvertisement(NetPacket *pkt, u8 *src, u8 *address, s16
     }
     set_value_and_enable(&ref, &msg);
     netbuf_copy_by_ref(&ref, &hdr->buffer, 0x18);
-    if ((s16)NetIPv6IsMulticast(msg.target.bytes)) {
+    if (NetIPv6IsMulticast(msg.target.bytes)) {
         return -1;
     }
     len -= 0x18;
@@ -534,7 +534,7 @@ s16 NetIPv6HandleNeighborAdvertisement(NetPacket *pkt, u8 *src, u8 *address, s16
             return r;
         }
     }
-    if ((s16)NetIPv6IsMulticast(address)) {
+    if (NetIPv6IsMulticast(address)) {
         if ((msg.flags & 0x40) || lladlen == 0) {
             return -1;
         }
@@ -608,12 +608,12 @@ s16 NetIPv6ApplyNeighborAdvertisement(NetIcmpv6NeighborAdvertisement *msg, u8 *n
     Ipv6NdState *g = &ipv6_neighbor_discovery_state;
     Ipv6NdNeighbor *e;
 
-    if (NetIPv6IsTentativeAddress(msg->target.bytes, id) != 0) {
+    if (NetIPv6IsTentativeAddress(msg->target.bytes, id)) {
         a.addr = msg->target.bytes;
         NetIPv6HandleRoutingEvent(id, 1, &a);
         return 0;
     }
-    if (NetIPv6IsValidAddress(msg->target.bytes, id) != 0) {
+    if (NetIPv6IsValidAddress(msg->target.bytes, id)) {
         return 0;
     }
     e = find_neighbor(g, msg->target.bytes);
@@ -760,12 +760,12 @@ s16 NetIPv6HandleNeighborSolicitation(NetPacket *pkt, u8 *src, u8 *dst, s16 ifac
     if (len < 0x18) {
         return -1;
     }
-    if ((s16)NetIPv6IsUnspecified(src) && NetIPv6IsSolicitedNodeAddress(dst, iface) == 0) {
+    if (NetIPv6IsUnspecified(src) && !NetIPv6IsSolicitedNodeAddress(dst, iface)) {
         return -1;
     }
     set_value_and_enable(&ref, &ns);
     netbuf_copy_by_ref(&ref, &hdr->buffer, 0x18);
-    if ((s16)NetIPv6IsMulticast(ns.target.bytes)) {
+    if (NetIPv6IsMulticast(ns.target.bytes)) {
         return -1;
     }
     len -= 0x18;
@@ -1152,15 +1152,15 @@ s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetI
     NetBufferRef cur;
     Ipv6NdNeighbor *e;
     u8 *p6;
-    if (NetIPv6IsMulticast(address) != 0) {
+    if (NetIPv6IsMulticast(address)) {
         return -0x10E;
     }
-    if (NetIPv6IsUnspecified(params->source.bytes) != 0) {
+    if (NetIPv6IsUnspecified(params->source.bytes)) {
         s16 r = NetIPv6GetLinkLocalAddress(params, iface);
         if (r < 0) {
             return r;
         }
-    } else if (NetIPv6IsPreferredAddress(params, iface) == 0) {
+    } else if (!NetIPv6IsPreferredAddress(params, iface)) {
         return -0x10E;
     }
     params->traffic_class_bits = 0;
@@ -1176,7 +1176,7 @@ s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetI
     na.flags = flags;
     NetMemset(na.reserved, 0, 3);
     NetMemcpy(na.target.bytes, address, 0x10);
-    if (NetIPv6IsMulticast(params->destination.bytes) != 0 || NetIPv6InterfaceNeedsResolution(iface) == 0) {
+    if (NetIPv6IsMulticast(params->destination.bytes) || !NetIPv6InterfaceNeedsResolution(iface)) {
         na.flags |= 0xFFBF;
         na.checksum = 0;
         na.checksum = calc_ipv6_pseudo_header_checksum(&params->source, &params->destination, params->next_header, pkt, 1);
@@ -1298,7 +1298,7 @@ s16 NetIPv6SendMulticastNeighborProbe(Ipv6NdNeighbor *e) {
     pkt->fragment_count = 0;
     pkt->total_bytes = 0;
     queued = e->pending;
-    if (queued != NULL && NetIPv6IsOwnAddress(&queued->params, e->iface) != 0) {
+    if (queued != NULL && NetIPv6IsOwnAddress(&queued->params, e->iface)) {
         NetMemcpy(&params.source, &e->pending->params, 0x10);
     } else {
         NetIPv6GetLinkLocalAddress(&params, e->iface);
@@ -1344,7 +1344,7 @@ s16 NetIPv6SendUnicastNeighborProbe(Ipv6NdNeighbor *e) {
     pkt->fragment_count = 0;
     pkt->total_bytes = 0;
     queued = e->pending;
-    if (queued != NULL && NetIPv6IsOwnAddress(&queued->params, e->iface) != 0) {
+    if (queued != NULL && NetIPv6IsOwnAddress(&queued->params, e->iface)) {
         NetMemcpy(&params.source, &e->pending->params, 0x10);
     } else {
         NetIPv6GetLinkLocalAddress(&params, e->iface);
@@ -1362,13 +1362,13 @@ s16 NetIPv6EmitNeighborSolicitation(NetPacket *pkt, u8 *target, NetIPv6SendParam
     s16 length;
     s16 r;
 
-    if (NetIPv6IsMulticast(target) != 0) {
+    if (NetIPv6IsMulticast(target)) {
         return -0x10E;
     }
-    if (NetIPv6IsMulticast(params->destination.bytes) != 0) {
+    if (NetIPv6IsMulticast(params->destination.bytes)) {
         lladdr = NULL;
     }
-    if (NetIPv6IsUnspecified(params->source.bytes) == 0) {
+    if (!NetIPv6IsUnspecified(params->source.bytes)) {
         r = NetIPv6IsOwnLinkLocalAddress((u8 *)params, iface);
         if (r < 0) {
             return r;
@@ -1408,10 +1408,10 @@ s16 NetIPv6EmitRouterSolicitation(NetPacket *net_packet, NetIPv6SendParameters *
     NetSourceLinkLayerOption option;
     s16 addr_len;
     s16 length;
-    if ((NetIPv6IsMulticast(addr->destination.bytes)) == 0) {
+    if (!NetIPv6IsMulticast(addr->destination.bytes)) {
         return -0x10E;
     }
-    if ((NetIPv6IsUnspecified(addr->source.bytes)) == 0) {
+    if (!NetIPv6IsUnspecified(addr->source.bytes)) {
         addr_len = NetIPv6GetInterfaceLinkLayerAddress(&option.address, 0x20, id);
         if (addr_len > 0) {
             length = addr_len + 2;

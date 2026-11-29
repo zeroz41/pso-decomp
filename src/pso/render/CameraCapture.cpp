@@ -366,14 +366,14 @@ s32 is_shadow_pass_active() {
     s32 active;
     s32 client_id;
     active = 1;
-    if (is_shadow_pass_requested() == 0) {
+    if (!is_shadow_pass_requested()) {
         return 0;
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         client_id = 0;
         do {
             TObjPlayer *player = get_player_by_client_id(client_id);
-            if ((player != NULL) && (player->is_inactive() == 0)) {
+            if ((player != NULL) && !player->is_inactive()) {
                 active = 0;
             }
             client_id += 1;
@@ -413,7 +413,7 @@ void begin_shadow_map_pass() {
         return;
     }
     TObjPlayer::request_shadow_pass();
-    if (is_shadow_pass_active() == 0) {
+    if (!is_shadow_pass_active()) {
         return;
     }
     TCameraCtrl::restore_full_screen_view();
@@ -459,7 +459,7 @@ s32 is_in_shadow_range(const Vec *pos, f32 radius) {
 
 void end_shadow_map_pass() {
     GXRenderModeObj *mode;
-    if (!is_split_screen() && (is_shadow_pass_active() != 0) && (camera_ctrl_instance != NULL)) {
+    if (!is_split_screen() && is_shadow_pass_active() && (camera_ctrl_instance != NULL)) {
         pop_matrix();
         pop_matrix();
         GXColor clear = {0, 0, 0, 0};
@@ -485,7 +485,7 @@ void end_shadow_map_pass() {
 
 #pragma pop
 void bind_shadow_map_texture() {
-    if (!is_split_screen() && (is_shadow_pass_active() != 0)) {
+    if (!is_split_screen() && is_shadow_pass_active()) {
         set_texture_list(&shadow_map_texture_list);
         load_list_texture(0, 0, 0, 1);
     }
@@ -515,7 +515,7 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     GC_Mtx mtx;
     f32 top;
     f32 left;
-    if (!is_split_screen() && (is_shadow_pass_active() != 0)) {
+    if (!is_split_screen() && is_shadow_pass_active()) {
         push_identity_matrix_ps();
         translate_current_matrix_ps(0.0f, 0.0f, -15000.0f);
         rotate_current_matrix_x_ps(0x3800);
@@ -539,7 +539,7 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
 }
 #pragma pop
 void TScene::apply_single_screen_state() {
-    if (!is_split_screen() && (is_shadow_pass_active() != 0)) {
+    if (!is_split_screen() && is_shadow_pass_active()) {
         model_render_flags &= ~0x80000;
         set_ginja_post_tev_stage_count(0);
         set_ginja_post_texgen_count(0);
@@ -556,7 +556,7 @@ void load_projection_tex_matrix(s32 rotation_y) {
         push_matrix();
         rotate_matrix_y(NULL, rotation_y);
         fov_y = (f32)(0.0054931640625 * calc_camera_vertical_fov());
-        if (TCameraCtrl::is_view_offset() != 0) {
+        if (TCameraCtrl::is_view_offset()) {
             C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
         } else {
             C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
@@ -577,7 +577,7 @@ void load_projected_texture_matrix(f32 aspect) {
         calc_projection_screen_offset(&offset_x, &offset_y);
         push_matrix();
         fov_y = (f32)(0.0054931640625 * calc_camera_vertical_fov());
-        if (TCameraCtrl::is_view_offset() != 0) {
+        if (TCameraCtrl::is_view_offset()) {
             C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
         } else {
             C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, 0.5f, 0.5f);
@@ -638,7 +638,7 @@ TCameraCapturePass::~TCameraCapturePass() {
 void TCameraCapturePass::run_task() {}
 
 void TCameraCapturePass::render_shadows() {
-    if (is_screen_bw_requested() != 0) {
+    if (is_screen_bw_requested()) {
         set_tev_swap_mode(0);
     }
 }
@@ -658,7 +658,7 @@ void TCameraCapturePass::render() {
             set_viewport_captured();
             capture_viewport_texture();
         }
-        if (is_screen_bw_requested() != 0) {
+        if (is_screen_bw_requested()) {
             clear_screen_bw_request();
             init_tev_swap();
         }
@@ -790,11 +790,11 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
         pos[1] = 144.0f;
         size[0] = 256.0f;
         size[1] = 192.0f;
-        if (test_previous_buttons_packed(pad, 0x100) != 0) {
+        if (test_previous_buttons_packed(pad, 0x100)) {
             set_tev_swap_mode(0);
         }
         draw_textured_screen_quad(0xFFFFFFFF, pos, size, 1);
-        if (test_previous_buttons_packed(pad, 0x100) != 0) {
+        if (test_previous_buttons_packed(pad, 0x100)) {
             init_tev_swap();
         }
         draw_capture_caption_bar();
@@ -815,11 +815,11 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
         pos[1] = 144.0f;
         size[0] = 256.0f;
         size[1] = 192.0f;
-        if (test_previous_buttons_packed(pad, 0x100) != 0) {
+        if (test_previous_buttons_packed(pad, 0x100)) {
             set_tev_swap_mode(0);
         }
         draw_textured_screen_quad(0xFFFFFFFF, pos, size, 0);
-        if (test_previous_buttons_packed(pad, 0x100) != 0) {
+        if (test_previous_buttons_packed(pad, 0x100)) {
             init_tev_swap();
         }
         draw_capture_caption_bar();

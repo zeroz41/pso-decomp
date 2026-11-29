@@ -6,7 +6,7 @@
 
 s32 validate_technique_parameters(G_CastTechniqueParams_6x47 *params) {
     s8 target_count;
-    if (PlayerTechniqueState::is_valid_technique_id(params->technique_number) == 0) {
+    if (!PlayerTechniqueState::is_valid_technique_id(params->technique_number)) {
         return 0;
     }
     if (params->unused < 0) {
@@ -24,8 +24,8 @@ s32 validate_cast_target_entry(PhotonBlastTarget *target) {
 }
 
 s32 validate_6x46_attack_finished(G_AttackFinished_6x46 *packet) {
-    if (validate_subcommand_client(&packet->header) == 0) {
+    if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
-    return validate_attack_target_list(&packet->targets) != 0 ? 1 : 0;
+    return validate_attack_target_list(&packet->targets) ? 1 : 0;
 }

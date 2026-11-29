@@ -146,14 +146,14 @@ s32 resolve_challenge_record_set(s32 slot) {
 }
 
 s32 challenge_client_died(s32 client) {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         return challenge_mode_state.client_died[client];
     }
     return 0;
 }
 
 s32 is_challenge_retry_menu_disabled() {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         return challenge_mode_state.retry_menu_disabled;
     }
     return 0;
@@ -166,7 +166,7 @@ s32 is_challenge_retry_menu_disabled() {
 s32 challenge_min_clear_time() {
     s32 time;
 
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return 300;
     }
     time = decode_challenge_time(challenge_mode_state.min_clear_time);
@@ -177,7 +177,7 @@ s32 challenge_min_clear_time() {
 }
 
 void confirm_challenge_retry() {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         switch (challenge_mode_state.retry_confirmed) {
         case 0:
             challenge_mode_state.retry_confirmed = 1;
@@ -290,7 +290,7 @@ s32 record_challenge_stage_time(s32 clear_time) {
         improved = 1;
     } else {
         best = decode_challenge_time(times[stage]);
-        if (is_challenge_time_out_of_range(best) != 0) {
+        if (is_challenge_time_out_of_range(best)) {
             times[stage] = 0;
             return 0;
         }
@@ -417,7 +417,7 @@ s32 decode_challenge_time(s32 code) {
 }
 
 s32 encode_challenge_time(s32 time) {
-    if ((time == 0) || (is_challenge_time_out_of_range(time) != 0)) {
+    if ((time == 0) || is_challenge_time_out_of_range(time)) {
         return 0;
     }
     return encode_challenge_value(time);
@@ -471,7 +471,7 @@ s32 random_challenge_key() {
 }
 
 void mark_solo_play_notice_shown() {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         challenge_mode_state.solo_play_notice_shown = 1;
     }
 }
@@ -714,7 +714,7 @@ void TChallenge::initialize_windows() {
 void TChallenge::wait_for_quest() {
     if (destroy_on_phase_change() == 0) {
         update_quest_challenge_state();
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             ((s32)TAdSinglePlyChrSelectGC::init());
             clear_challenge_record_window();
             free_chat_last_line();
@@ -880,7 +880,7 @@ void TChallenge::update_battle_cleanup_flag() {
         records_save_pending = 0;
         return;
     }
-    if (player->check_player_state_flag_2() != 0) {
+    if (player->check_player_state_flag_2()) {
         if (records_save_pending != 0 && challenge_mode_state.retry_menu_disabled == 0) {
             update_card_save_info();
             send_challenge_dead_flag(local_client_id);

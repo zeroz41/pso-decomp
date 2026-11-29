@@ -1506,7 +1506,7 @@ void TScene::cull_sections_within_map_radius() {
                     rotate_vector_by_matrix(0, &dir, &up);
                     normalize_vector(&up);
                     pop_matrices(1);
-                    if (is_within_view_edge(&p, &d, &up, sec->radius) != 0) {
+                    if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                         sec->flags |= 0x10000;
                         sec++;
                         visible_section_count++;
@@ -1516,7 +1516,7 @@ void TScene::cull_sections_within_map_radius() {
                         rotate_vector_by_matrix(0, &dir, &up);
                         normalize_vector(&up);
                         pop_matrices(1);
-                        if (is_within_view_edge(&p, &d, &up, sec->radius) != 0) {
+                        if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                             sec->flags |= 0x10000;
                             sec++;
                             visible_section_count++;
@@ -1581,7 +1581,7 @@ s32 TScene::check_object_in_view_cone(SceneMaterialSection *section, Vec *pos, V
         rotate_vector_by_matrix(0, dir, &c);
         normalize_vector(&c);
         pop_matrix();
-        if (is_within_view_edge(&a, &b, &c, section->radius) != 0) {
+        if (is_within_view_edge(&a, &b, &c, section->radius)) {
             section->flags |= 0x10000;
             return 1;
         }
@@ -1590,7 +1590,7 @@ s32 TScene::check_object_in_view_cone(SceneMaterialSection *section, Vec *pos, V
         rotate_vector_by_matrix(0, dir, &c);
         normalize_vector(&c);
         pop_matrix();
-        if (is_within_view_edge(&a, &b, &c, section->radius) != 0) {
+        if (is_within_view_edge(&a, &b, &c, section->radius)) {
             section->flags |= 0x10000;
             return 1;
         }
@@ -1665,7 +1665,7 @@ void TScene::cull_sections() {
                     rotate_vector_by_matrix(0, &dir, &up);
                     normalize_vector(&up);
                     pop_matrices(1);
-                    if (is_within_view_edge(&p, &d, &up, sec->radius) != 0) {
+                    if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                         sec->flags |= 0x10000;
                         sec++;
                         visible_section_count++;
@@ -1675,7 +1675,7 @@ void TScene::cull_sections() {
                         rotate_vector_by_matrix(0, &dir, &up);
                         normalize_vector(&up);
                         pop_matrices(1);
-                        if (is_within_view_edge(&p, &d, &up, sec->radius) != 0) {
+                        if (is_within_view_edge(&p, &d, &up, sec->radius)) {
                             sec->flags |= 0x10000;
                             sec++;
                             visible_section_count++;
@@ -1707,7 +1707,7 @@ void TScene::cull_sections() {
                 v.x = center[0] + (sec->position.x + n->pos[0]);
                 v.y = center[1] + (sec->position.y + n->pos[1]);
                 v.z = center[2] + (sec->position.z + n->pos[2]);
-                if (is_in_view_depth(&v, s_near + s_pad, 100.0f) != 0) {
+                if (is_in_view_depth(&v, s_near + s_pad, 100.0f)) {
                     st->flags |= 0x10000;
                 } else {
                     st->flags &= ~0x10000;
@@ -1720,7 +1720,7 @@ void TScene::cull_sections() {
                     v.x = sec->position.x + n->pos[0];
                     v.y = sec->position.y + n->pos[1];
                     v.z = sec->position.z + n->pos[2];
-                    if (is_in_view_depth(&v, s_near + s_pad, 100.0f) != 0) {
+                    if (is_in_view_depth(&v, s_near + s_pad, 100.0f)) {
                         an->flags |= 0x10000;
                     } else {
                         an->flags &= ~0x10000;
@@ -1842,7 +1842,7 @@ void TScene::update_room_object_visibility(SceneMaterialSection *room) {
     room->flags |= 0x10000;
     for (object = room->objects; i < room->count; i++, object++) {
         if (object->node != NULL) {
-            if (is_node_visible(resolve_indirect_node_record(this, object), 10000.0f, 100.0f) != 0) {
+            if (is_node_visible(resolve_indirect_node_record(this, object), 10000.0f, 100.0f)) {
                 object->flags |= 0x10000;
             } else {
                 object->flags &= ~0x10000;
@@ -1851,7 +1851,7 @@ void TScene::update_room_object_visibility(SceneMaterialSection *room) {
     }
     for (anim = room->animated, i = 0; i < room->animatedCount; i++, anim++) {
         if (anim->node != NULL) {
-            if (is_node_visible(resolve_indirect_object_record(this, anim), 10000.0f, 100.0f) != 0) {
+            if (is_node_visible(resolve_indirect_object_record(this, anim), 10000.0f, 100.0f)) {
                 anim->flags |= 0x10000;
             } else {
                 anim->flags &= ~0x10000;

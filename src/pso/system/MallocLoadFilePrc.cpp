@@ -819,14 +819,14 @@ void TLobby::clear_callback_and_reset_keyboard() { TLobby::set_keyboard_mode(0);
 void apply_phase_keyboard_mode() {
     switch (get_main_phase()) {
     case MAIN_PHASE_ONLINE:
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             TLobby::set_keyboard_mode(init_chr_select);
         } else {
             TLobby::set_keyboard_mode(reset_to_chr_select);
         }
         break;
     case MAIN_PHASE_OFFLINE_GAME:
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             TLobby::set_keyboard_mode(shutdown_keyboard_control);
         } else {
             TLobby::set_keyboard_mode(reset_keyboard_input);
@@ -1212,7 +1212,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
     if (size <= 0) {
         return NULL;
     }
-    if ((size <= 0x40000) && (tmp_buf_is_free() != 0)) {
+    if ((size <= 0x40000) && tmp_buf_is_free()) {
         buf = (QuestDownloadFile *)tmp_buf_use_req(load_file_prc_buffer_tag);
         read_disc_file(name, buf);
         ret = buf->alloc_download_quest(size, &archive_size);
@@ -1393,7 +1393,7 @@ void run_frame() {
     tl_07->run_tasks();
     tl_particle->run_tasks();
     fade_task = get_load_fade_task();
-    if (fade_task != NULL && fade_task->all_parents_unqueued_for_destruction() != 0) {
+    if (fade_task != NULL && fade_task->all_parents_unqueued_for_destruction()) {
         tl_fade->run_tasks();
     }
     set_depth_buffer_settings_1();
@@ -1401,7 +1401,7 @@ void run_frame() {
     tl_07->render_nodes();
     tl_particle->render_nodes();
     fade_task = get_load_fade_task();
-    if (fade_task != NULL && fade_task->all_parents_unqueued_for_destruction() != 0) {
+    if (fade_task != NULL && fade_task->all_parents_unqueued_for_destruction()) {
         tl_fade->render_nodes();
     }
     tl_su->debug_render();

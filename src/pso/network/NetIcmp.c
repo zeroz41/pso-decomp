@@ -155,7 +155,7 @@ s16 icmp_send_error(Icmp4Header *icmp, IPv4Header *ip, s16 len, s16 iface)
   NetPacket *pkt;
   s32 lim;
   s16 r;
-  if ((NetIPv4IsUnspecified(ip->src) || NetIPv4IsLoopback(ip->src)) || (NetIPv4IsBroadcast(ip->src, iface) != 0))
+  if ((NetIPv4IsUnspecified(ip->src) || NetIPv4IsLoopback(ip->src)) || NetIPv4IsBroadcast(ip->src, iface))
   {
     return -1;
   }

@@ -25,7 +25,7 @@ s8 sound_mode_value = 1;
 s32 last_sound_effect_slot = -1;
 
 void play_effect_if_v2(s32 pitch) {
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         set_sound_pitch_request(last_sound_effect_slot, pitch, 0);
     }
 }
@@ -248,7 +248,7 @@ s32 play_persistent_sound(s32 id, const void *actor, const Vec *position, s32 vo
         }
         return idx;
     }
-    if (check_sound_admission(position, flags) != 0) {
+    if (check_sound_admission(position, flags)) {
         idx = normalize_sound_request(id, actor, position, volume, flags);
         last_sound_effect_slot = idx;
         if (idx >= 0) {

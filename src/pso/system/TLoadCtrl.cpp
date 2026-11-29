@@ -44,7 +44,7 @@ const Vec now_loading_pos = {0.0f, 0.0f, -100.0f};
 
 void TLoadCtrl::run_task() {
     if (instance != NULL) {
-        if (load_ctrl_fade_task != NULL && load_ctrl_fade_task->all_parents_unqueued_for_destruction() == 0) {
+        if (load_ctrl_fade_task != NULL && !load_ctrl_fade_task->all_parents_unqueued_for_destruction()) {
             load_ctrl_fade_task = NULL;
         }
         if (++m_frame_count == 2) {

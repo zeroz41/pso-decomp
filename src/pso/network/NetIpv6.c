@@ -154,9 +154,9 @@ s32 ipv6_input(u8 *ip, int len, s16 id) {
         return -1;
     }
     total_len = min_s32(header->payload_length + sizeof(Ipv6Header), (s16) len);
-    if (NetIPv6IsLoopbackInterface(iface) == 0) {
+    if (!NetIPv6IsLoopbackInterface(iface)) {
         if (ipv6_iface_for_address(header->dst.bytes) < 0) {
-            if (NetIPv6IsMulticast(header->dst.bytes) == 0) {
+            if (!NetIPv6IsMulticast(header->dst.bytes)) {
                 if (ipv6_forward(ip, ip, total_len, iface) == 0) {
                     return 0;
                 }
@@ -293,8 +293,8 @@ payload:
     sock = state->sockets;
     for (i = 0; i < state->nsockets; i++, sock++) {
         if (((sock->used == 1) && (sock->proto == next_header)) && (sock->owner != 0)) {
-            if ((NetIPv6IsUnspecified(sock->local) != 0) || (NetIPv6CompareAddresses(sock->local, src) == 0)) {
-                if ((NetIPv6IsUnspecified(sock->remote) != 0) || (NetIPv6CompareAddresses(sock->remote, dst_cmp) == 0)) {
+            if (NetIPv6IsUnspecified(sock->local) || (NetIPv6CompareAddresses(sock->local, src) == 0)) {
+                if (NetIPv6IsUnspecified(sock->remote) || (NetIPv6CompareAddresses(sock->remote, dst_cmp) == 0)) {
                     raw_socket_deliver(pkt, src, dst, sock->owner, i);
                     delivered = 1;
                 }
@@ -460,7 +460,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   e->fragment_count = e->fragment_count + 1;
   NetMemcpy(&params.source, self + 8, sizeof(params.source));
   NetMemcpy(&params.destination, self + 0x18, sizeof(params.destination));
-  if ((NetIPv6IsMulticast(dst) == 0) && (NetIPv6InterfaceNeedsResolution(hit->iface) != 0))
+  if (!NetIPv6IsMulticast(dst) && NetIPv6InterfaceNeedsResolution(hit->iface))
   {
     sent = NetIPv6NeighborOutput(e, dst, &params, hit->iface);
   }

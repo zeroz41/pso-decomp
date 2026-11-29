@@ -200,7 +200,7 @@ void TLobby::create_tasks() {
     if (get_current_floor_area() == AREA_LOBBY) {
         TLobbyEventTheme::create();
     }
-    if ((get_current_floor_area() == AREA_LOBBY) && (TLobby::is_scene_ready() != 0)) {
+    if ((get_current_floor_area() == AREA_LOBBY) && TLobby::is_scene_ready()) {
         TGoGoBallGame::create();
     }
     if ((get_main_phase() == MAIN_PHASE_ONLINE) && ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2))) {
@@ -261,7 +261,7 @@ s32 TLobby::check_disconnect_conditions() {
         return 1;
     }
     close_gsl_archive();
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         TLobby::reset_and_invoke();
         return 1;
     }
@@ -307,7 +307,7 @@ void TLobby::collect_active_card_ids() {
     n = 0;
     i = 0;
     do {
-        if (card->is_active() == 0) {
+        if (!card->is_active()) {
             break;
         }
         *p++ = card->get_card_id();

@@ -165,12 +165,12 @@ s16 icmp6_send_error(void *a, u8 *src, s16 c, s16 flag) {
     s16 d;
     s32 len;
 
-    if (NetIPv6IsUnspecified(ip->src.bytes) != 0 ||
-        NetIPv6IsMulticast(ip->src.bytes) != 0 ||
-        NetIPv6IsAnycastAddress(ip->src.bytes, flag) != 0) {
+    if (NetIPv6IsUnspecified(ip->src.bytes) ||
+        NetIPv6IsMulticast(ip->src.bytes) ||
+        NetIPv6IsAnycastAddress(ip->src.bytes, flag)) {
         return -1;
     }
-    if (NetIPv6IsMulticast(ip->dst.bytes) != 0) {
+    if (NetIPv6IsMulticast(ip->dst.bytes)) {
         switch (msg->type) {
         case 2:
         case 4:

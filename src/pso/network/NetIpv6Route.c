@@ -620,7 +620,7 @@ s16 bring_down_ipv6_interface(s16 idx) {
     count = 0;
     while (grp != NULL && count < g->max_addrs) {
         Ipv6AddrNode *next;
-        if (link_is_loopback(idx) == 0 && first_iface_addr(pn, pifs, d)) {
+        if (!link_is_loopback(idx) && first_iface_addr(pn, pifs, d)) {
             NetIPv6CopyPrefix(b, 0x80, grp->addr);
             remove_host_route(g, b, d);
         }
@@ -635,7 +635,7 @@ s16 bring_down_ipv6_interface(s16 idx) {
         grp->next = NULL;
         grp = next;
     }
-    if (link_is_loopback(idx) == 0 && first_iface_addr(pn, pifs, d)) {
+    if (!link_is_loopback(idx) && first_iface_addr(pn, pifs, d)) {
         NetIPv6CopyPrefix(a, 0x80, ifc->addr);
         remove_host_route(g, a, d);
     }
@@ -772,7 +772,7 @@ s16 NetIPv6AutoconfigurePrefix(Ipv6NdPrefixEvent *pi, s16 idx)
     slot->autoconf = fl;
     slot->flags = 0;
     slot->scope = NetIPv6GetAddressScopeClass(new_addr);
-    if (link_does_dad(idx) != 0) {
+    if (link_does_dad(idx)) {
         slot->state = fl;
         fl = 0;
         slot->dad_count = g->dad_count_init;
@@ -826,7 +826,7 @@ s16 NetIPv6AutoconfigurePrefix(Ipv6NdPrefixEvent *pi, s16 idx)
     }
     remove_prefix_route(g, pi->prefix_len, new_addr, new_addr);
 drop_route:
-    if (link_is_loopback(idx) == 0) {
+    if (!link_is_loopback(idx)) {
         remove_prefix_route(g, 128, new_addr, iface0_addr);
     }
 
@@ -1012,12 +1012,12 @@ Ipv6Route *NetIPv6LookupRoute(void *dst, void *src) {
             break;
         case 1:
             if (ipv6_is_multicast((u8 *)dst)) {
-                if (NetIPv6IsOwnAddress((u8 *)src, rt->iface) != 0) {
+                if (NetIPv6IsOwnAddress((u8 *)src, rt->iface)) {
                     host = rt;
                 }
             } else if (NetCompareBitPrefix(rt->prefix, (u8 *)dst, rt->prefix_len) == 0) {
                 if (ipv6_is_link_local((u8 *)dst)) {
-                    if (NetIPv6IsOwnAddress((u8 *)src, rt->iface) != 0) {
+                    if (NetIPv6IsOwnAddress((u8 *)src, rt->iface)) {
                         host = rt;
                     }
                 } else if (host == NULL) {

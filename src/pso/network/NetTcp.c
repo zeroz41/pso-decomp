@@ -1238,7 +1238,7 @@ retry:
                     u32 onxt = found->snd_nxt;
                     u32 win = TCP_MIN(found->snd_wnd, found->snd_cwnd) / 2 / found->maxseg;
 
-                    if (tcp_sack_empty(found) == 0) {
+                    if (!tcp_sack_empty(found)) {
                         found->recover = found->snd_nxt;
                         found->dupacks--;
                         goto newreno;
@@ -2227,7 +2227,7 @@ s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port) {
         NetDispatchSocketEvent((s16)(e - tcp_protocol_state.tcbs), e->event_ctx, 3, 0xC);
         return -6;
     }
-    if (is_addr_unspecified(&e->local) != 0 && AT_IP_SetSrcFromDst(&e->local, addr) < 0) {
+    if (is_addr_unspecified(&e->local) && AT_IP_SetSrcFromDst(&e->local, addr) < 0) {
         NetDispatchSocketEvent((s16)(e - tcp_protocol_state.tcbs), e->event_ctx, 3, 0xC);
         return -6;
     }
@@ -2324,7 +2324,7 @@ s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
         p = g->tcbs;
         for (i = 0; i < g->count; i++) {
             if (p->state != 0 && p != e && p->hdr.sport == id) {
-                if (is_addr_unspecified(a) != 0 || is_addr_unspecified(&p->local) != 0 ||
+                if (is_addr_unspecified(a) || is_addr_unspecified(&p->local) ||
                     compare_sockaddr(&p->local, a) == 0) {
                     if (p->t_state == 10 && (p->flags & 0x80) != 0) {
                         tcp_close(p);

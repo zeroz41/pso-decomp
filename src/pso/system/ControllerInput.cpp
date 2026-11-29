@@ -76,14 +76,14 @@ s32 is_keyboard_shift_held(void) {
 }
 
 s32 keyboard_check_and_read(s32 key) {
-    if (hardware_keyboard_state.check_input_ready() != 0) {
+    if (hardware_keyboard_state.check_input_ready()) {
         return keyboard_is_key_down(key);
     }
     return 0;
 }
 
 s32 keyboard_read_input(u8 key) {
-    if (hardware_keyboard_state.check_input_ready() != 0) {
+    if (hardware_keyboard_state.check_input_ready()) {
         return is_keyboard_key_pressed(key);
     }
     return 0;

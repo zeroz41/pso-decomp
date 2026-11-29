@@ -103,7 +103,7 @@ s32 push_player_reflection_matrix(u16 client_id, s32 clip) {
     s32 visible;
     TObjPlayer *player;
 
-    if (is_central_control_area() == 0) {
+    if (!is_central_control_area()) {
         return 0;
     }
     if (scene_sora_reflect_active == 0) {
@@ -195,7 +195,7 @@ void play_reflection_particles(s16 effect_id) {
 
 void destroy_reflection_target() {
     scene_sora_instance = NULL;
-    if (is_central_control_area() != 0) {
+    if (is_central_control_area()) {
         if (scene_sora_recon_object != NULL) {
             scene_sora_recon_object->release_texture();
         }
@@ -210,7 +210,7 @@ void destroy_reflection_target() {
 void create_reflection_target() {
     GinjaRenderTarget *target;
 
-    if (is_central_control_area() != 0) {
+    if (is_central_control_area()) {
         scene_sora_instance = NULL;
         target = static_cast<GinjaRenderTarget *>(::operator new(sizeof(GinjaRenderTarget)));
         scene_sora_recon_object = target;
@@ -310,7 +310,7 @@ void setup_projection_texture(Vec *, Angle3 *, u32 flags) {
         if (flags & 0x80) {
             push_matrix();
             fov_y = (f32) (reflection_angle_to_degrees * calc_camera_vertical_fov());
-            if (TCameraCtrl::is_view_offset() != 0) {
+            if (TCameraCtrl::is_view_offset()) {
                 C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32) (0.5f - x), (f32) (0.5f - y));
             } else {
                 C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
@@ -360,12 +360,12 @@ void TFloorReflection::render_shadows() {
         off.y += 10.0f;
         hit = find_reflective_floor(&off, &reflect_plane);
     }
-    if (is_boss_area() != 0) {
+    if (is_boss_area()) {
         hit = 1;
     }
     if (hit != 0 || scene_sora_recon_active_flag != 0) {
         scene_sora_recon_active_flag = 0;
-        if (is_boss_area() != 0) {
+        if (is_boss_area()) {
             if (p != NULL) {
                 ((TMainTask *)((u8 *)&main_task))->render_object_layers(2);
                 if (get_current_floor_area() == AREA_BARBA_RAY) {

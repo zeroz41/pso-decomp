@@ -315,7 +315,7 @@ int TSocket::resolve_domain(const char *domain) {
     start = buf;
     memset(start, 0, 0x20);
     strncpy(start, domain, 0x1F);
-    if (is_alpha(buf[0]) != 0) {
+    if (is_alpha(buf[0])) {
         handle = dns_open_addr(start, (s8)NetStringLength(start), 4);
         if (handle >= 0) {
             addr.family = 4;

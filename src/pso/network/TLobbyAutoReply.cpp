@@ -31,7 +31,7 @@ void set_short_mail_text(char *text) {
     strncpy(mail_text, get_shared_text_buffer(), 0xAB);
     mail_text[0xAB] = 0;
     auto_reply_flags |= 4;
-    if (is_active() != 0) {
+    if (is_active()) {
         set_flag_bit0(1);
         return;
     }

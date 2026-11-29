@@ -489,7 +489,7 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b) {
         pb[i].u = b[i].x;
         pb[i].v = b[i].y;
     }
-    if (quad_corner_inside(pa, pb) != 0) {
+    if (quad_corner_inside(pa, pb)) {
         mask |= 4;
     }
     for (i = 0; i < 4; i++) {
@@ -498,7 +498,7 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b) {
         pb[i].u = b[i].x;
         pb[i].v = b[i].z;
     }
-    if (quad_corner_inside(pa, pb) != 0) {
+    if (quad_corner_inside(pa, pb)) {
         mask |= 2;
     }
     for (i = 0; i < 4; i++) {
@@ -507,7 +507,7 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b) {
         pb[i].u = b[i].y;
         pb[i].v = b[i].z;
     }
-    if (quad_corner_inside(pa, pb) != 0) {
+    if (quad_corner_inside(pa, pb)) {
         mask |= 1;
     }
     return mask;
@@ -529,7 +529,7 @@ s32 test_box_overlap(Vec *cornersA, Vec *cornersB) {
     mask = 0;
     calc_box_bounds(cornersA, &minA, &maxA);
     calc_box_bounds(cornersB, &minB, &maxB);
-    if (test_aabb_overlap(&minA, &maxA, &minB, &maxB) != 0) {
+    if (test_aabb_overlap(&minA, &maxA, &minB, &maxB)) {
     BoxFaces faces = box_face_corner_index_table;
     for (i = 0; i < 6; i++) {
         indexA = faces.v[i];

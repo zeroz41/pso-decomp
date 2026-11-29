@@ -686,7 +686,7 @@ end:
 void EventHandler(u32 voice) {
     SynthVoice *sv = &synthVoice[voice];
 
-    if (hwIsActive(voice) != 0 || sv->addr != NULL) {
+    if (hwIsActive(voice) || sv->addr != NULL) {
         macSetPedalState(sv, (u32)(0x1F80 - inpGetPedal(sv)) >> 31);
         if ((sv->cFlags & 0x20) != 0) {
             sv->cFlags &= ~0x20ULL;

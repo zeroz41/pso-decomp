@@ -5,11 +5,11 @@
 #include "pso/player/CapturedTargetList.h"
 s32 validate_attack_target_list(CapturedTargetList *list) {
     s32 i;
-    if (validate_attack_target_count(&list->count) == 0) {
+    if (!validate_attack_target_count(&list->count)) {
         return 0;
     }
     for (i = 0; i < list->count; i++) {
-        if (validate_attack_target_entry(&list->entries[i]) == 0) {
+        if (!validate_attack_target_entry(&list->entries[i])) {
             return 0;
         }
     }

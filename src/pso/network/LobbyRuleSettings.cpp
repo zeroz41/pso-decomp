@@ -57,7 +57,7 @@ u8 LobbyRuleSettings::get_max_tech_level() {
     s32 t;
     t = max_tech_level;
     v = t;
-    if (TObjPlayer::is_invalid_slot(t) == 0 && v > 0x1DU) {
+    if (!TObjPlayer::is_invalid_slot(t) && v > 0x1DU) {
         v = 0;
     }
     return v;
@@ -67,7 +67,7 @@ void LobbyRuleSettings::set_max_tech_level(u8 level) {
     u8 max_level;
 
     max_level = level;
-    if ((TObjPlayer::is_invalid_slot(max_level) == 0) && (max_level > 0x1DU)) {
+    if (!TObjPlayer::is_invalid_slot(max_level) && (max_level > 0x1DU)) {
         max_level = 0;
     }
     max_tech_level = max_level;

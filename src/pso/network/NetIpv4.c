@@ -132,9 +132,9 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
     i = ipv4_iface_for_address(dst.ipv4);
     if (i < 0)
     {
-      if (NetIPv4IsBroadcast(dst.ipv4, iface) == 0)
+      if (!NetIPv4IsBroadcast(dst.ipv4, iface))
       {
-        if (NetIPv4IsInterfaceUp(iface) != 0)
+        if (NetIPv4IsInterfaceUp(iface))
         {
           if (AT_IP4_Forward(dst.ipv4, src.ipv4, ip, len, iface) < 0)
           {
@@ -511,7 +511,7 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
       return r;
     }
   }
-  if (NetIPv4IsBroadcast(src, rt->iface) != 0)
+  if (NetIPv4IsBroadcast(src, rt->iface))
   {
     r = AT_IP4_SrcAddrSel(&src, rt->gateway, rt->iface);
     if (r < 0)

@@ -818,8 +818,8 @@ QuestDownloadEntryNode *expand_item_entries(s32 start, s32 end, const QuestDownl
         tail = o;
     }
     free_quest_segment_chain(first);
-    if (off > 0 && is_valid_item_for_slot(t->a, t->b) != 0) {
-        if (pos >= end || is_non_initial_kana(quest_download_scratch_storage[pos]) == 0) {
+    if (off > 0 && is_valid_item_for_slot(t->a, t->b)) {
+        if (pos >= end || !is_non_initial_kana(quest_download_scratch_storage[pos])) {
             o = alloc_quest_entry_node();
             if (o != NULL) {
                 if (head == NULL) {

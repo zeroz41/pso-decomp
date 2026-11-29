@@ -19,7 +19,7 @@ void *alloc_from_heap(size_t size) { return game_heap->heap_alloc(size); }
 
 void pump_frames() {
     for (;;) {
-        if (is_async_file_read_busy() == 0) {
+        if (!is_async_file_read_busy()) {
             break;
         }
         process_async_file_reads();

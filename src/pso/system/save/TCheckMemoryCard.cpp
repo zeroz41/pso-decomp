@@ -274,7 +274,7 @@ void TCheckMemoryCard::enter_message_state() {
 }
 
 void TCheckMemoryCard::handle_menu_selection() {
-    if (menu_window == NULL || menu_window->is_decided() == 0) {
+    if (menu_window == NULL || !menu_window->is_decided()) {
         return;
     }
     switch (menu_window->get_selected_value()) {

@@ -140,7 +140,7 @@ void apply_char_to_players() {
     if (is_split_screen()) {
         slot = 0;
         do {
-            if (is_multiplayer_character_slot_selected(slot) != 0) {
+            if (is_multiplayer_character_slot_selected(slot)) {
                 record = TAdSinglePlyChrSelectGC::get_char_index(slot);
                 if (record != NULL) {
                     create_player_object(slot, player_control_role_base + slot, record);
@@ -292,7 +292,7 @@ void reload_offline_area() {
     initialize_floor_transition(&floor_transition_state, 0, 0);
     load_area_scene_and_init(&floor_transition_state);
     TLoadCtrl::cleanup_scene();
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         reset_keyboard_state();
         TLobby::clear_callback_and_reset_keyboard();
     }
@@ -570,7 +570,7 @@ void run_split_screen_frame(void) {
 }
 
 void dispatch_offline_main_frame(void) {
-    if (is_quest_active() != 0) {
+    if (is_quest_active()) {
         run_offline_game_frame();
         return;
     }
@@ -597,7 +597,7 @@ void init_offline_game_scene(void) {
     reset_keyboard_state();
     apply_phase_keyboard_mode();
     run_load_callback_table(offline_game_scene_callbacks, sizeof(offline_game_scene_callbacks));
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         reset_keyboard_state();
         invoke_callback();
         TLobby::clear_callback_and_reset_keyboard();
@@ -632,7 +632,7 @@ void init_offline_game_scene(void) {
         new TQuestThread(quest_area_manager, 0);
     }
     if (TAdSinglePlyChrSelectGC::save_character_to_card() == 0) {
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             shutdown_keyboard_control();
         } else {
             reset_keyboard_input();
