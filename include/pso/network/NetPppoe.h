@@ -15,7 +15,8 @@ extern "C" {
 #endif
 s32 pppoe_term_rtos(void);
 s16 pppoe_init_rtos(s32 unused);
-s16 build_ethernet_frame_header(void *frame, void *dst_mac, void *src_mac, u16 type, u8 code, u16 session, u16 len);
+struct EthernetFrameHeader;
+s16 build_ethernet_frame_header(struct EthernetFrameHeader *frame, void *dst_mac, void *src_mac, u16 type, u8 code, u16 session, u16 len);
 /* Opens a discovery slot for names; returns the slot index or -1. */
 s16 pppoe_open(PppoeNames *names);
 typedef struct PppoeSlot PppoeSlot;

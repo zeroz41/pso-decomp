@@ -56,7 +56,7 @@ PppoeTable lobby_pppoe_slot_table;
 
 
 
-s16 build_ethernet_frame_header(void *frame, void *dst_mac, void *src_mac, u16 type, u8 code, u16 session, u16 len) {
+s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void *src_mac, u16 type, u8 code, u16 session, u16 len) {
   u8 *p;
   u8 c;
   u16 t;
@@ -236,7 +236,7 @@ s16 pppoe_send_discovery(PppoeSlot *e) {
         n = -1;
         goto out;
     }
-    n = build_ethernet_frame_header((e->frame), src, e->local_mac, type, flag, e->id, n);
+    n = build_ethernet_frame_header((EthernetFrameHeader *)e->frame, src, e->local_mac, type, flag, e->id, n);
     e->frame_len = n;
 out:
     return n;
@@ -394,7 +394,7 @@ void pppoe_process_slot(PppoeSlot *self) {
                     p[3] = 1;
                     a = 4;
                     NetMemcpy(p + 4, &a, 2);
-                    self->frame_len = build_ethernet_frame_header(self->frame, self->ac_mac, self->local_mac, 0x8864, 0, self->id, 6);
+                    self->frame_len = build_ethernet_frame_header((EthernetFrameHeader *)self->frame, self->ac_mac, self->local_mac, 0x8864, 0, self->id, 6);
                     post_send_message(self->frame, self->frame_len);
                     w = p;
                     r = write_empty_tlv_header(&w, self);
@@ -402,7 +402,7 @@ void pppoe_process_slot(PppoeSlot *self) {
                         r = -1;
                     }
                     if (r >= 0) {
-                        self->frame_len = build_ethernet_frame_header(self->frame, self->ac_mac, self->local_mac, 0x8863, 0xa7, self->id, r);
+                        self->frame_len = build_ethernet_frame_header((EthernetFrameHeader *)self->frame, self->ac_mac, self->local_mac, 0x8863, 0xa7, self->id, r);
                         post_send_message(self->frame, self->frame_len);
                     }
                 }
