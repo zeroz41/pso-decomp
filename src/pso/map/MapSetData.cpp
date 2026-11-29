@@ -1015,7 +1015,7 @@ FloorObjectSetRow *get_active_floor_object_rows(s32) { return get_loaded_object_
 
 s32 TLobby::init_floor_enemy_count(s32 floor, u8 *source, s32 size) {
     if (init_quest_floor_enemies(floor, (EnemySetRecord *)source, size) == 1) {
-        floor_enemy_set_counts[floor] = size / 72U;
+        floor_enemy_set_counts[floor] = size / sizeof(EnemySetRecord);
         return 1;
     }
     floor_enemy_set_counts[floor] = -1;
@@ -1024,7 +1024,7 @@ s32 TLobby::init_floor_enemy_count(s32 floor, u8 *source, s32 size) {
 
 s32 TLobby::load_object_set_entries(s32 floor, u8 *rows, s32 byte_size) {
     if (TLobby::load_floor_enemy_group_entries(floor, (FloorObjectSetRow *)rows, byte_size) == 1) {
-        floor_object_set_counts[floor] = byte_size / 68U;
+        floor_object_set_counts[floor] = byte_size / sizeof(FloorObjectSetRow);
         return 1;
     }
     floor_object_set_counts[floor] = -1;

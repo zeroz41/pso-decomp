@@ -140,7 +140,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
 s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
     uaddr sz = size;
-    s32 n = (0, sz / 72);
+    s32 n = (0, sz / sizeof(EnemySetRecord));
     LobbyFloorRows *t = &floor_enemy_group_table[idx];
     EnemySetRecord *s;
     FloorSavedSetRow *d;
@@ -192,7 +192,7 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
 s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
     uaddr sz = size;
-    s32 n = sz / 68;
+    s32 n = sz / sizeof(FloorObjectSetRow);
     LobbyFloorRows *t = &floor_enemy_group_table[idx];
     FloorObjectSetRow *s;
     FloorSavedSetRow *d;
@@ -1445,7 +1445,7 @@ void arrive_floor_population() {
     current_floor_enemy_set_count = 0;
     index = get_current_floor();
     floor = &floor_enemy_group_table[index];
-    bytes = floor->object_count * 0x44;
+    bytes = floor->object_count * sizeof(FloorObjectSetRow);
     if (bytes > 0) {
         bytes = (bytes + 0x1F) & ~0x1F;
         current_floor_object_set_rows = (FloorObjectSetRow *)alloc(bytes);
@@ -1462,7 +1462,7 @@ void arrive_floor_population() {
         floor->object_placement &= ~2U;
         current_floor_object_set_count = floor->object_count;
     }
-    bytes = floor->enemy_count * 0x48;
+    bytes = floor->enemy_count * sizeof(EnemySetRecord);
     if (bytes > 0) {
         bytes = (bytes + 0x1F) & ~0x1F;
         current_floor_enemy_set_rows = (EnemySetRecord *)alloc(bytes);

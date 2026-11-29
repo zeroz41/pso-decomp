@@ -52,7 +52,7 @@ void TLobby::bswap_enemy_set_rows(u32 size) {
 
 void convert_quest_object_rows(FloorObjectSetRow *rows, u32 byte_size) {
     FloorObjectSetRow *p = rows;
-    u32 count = byte_size / 68;
+    u32 count = byte_size / sizeof(FloorObjectSetRow);
     u32 i;
     for (i = 0; i < count; ++i, p++) {
         swap_object_row_endian(p);
@@ -241,7 +241,7 @@ s32 TLobby::handle_msg_type2(s32 floor) {
             if ((type == 2) && (record_floor == floor)) {
                 lobby = (u8 *)(record + 1);
                 ((TLobby *)lobby)->bswap_enemy_set_rows(size);
-                reserve_enemy_set_actor_ids(lobby, (u32) size / 72U, get_floor_area(record_floor));
+                reserve_enemy_set_actor_ids(lobby, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
                 TLobby::init_floor_enemy_count(record_floor, lobby, size);
                 return 1;
             }
@@ -276,7 +276,7 @@ s32 TLobby::handle_msg_type1(s32 floor) {
             if ((type == 1) && (record_floor == floor)) {
                 rows = (FloorObjectSetRow *)(record + 1);
                 convert_quest_object_rows(rows, byte_size);
-                assign_object_ids(rows, (s32)((u32) byte_size / 68U), get_floor_area(record_floor));
+                assign_object_ids(rows, (s32)(byte_size / sizeof(FloorObjectSetRow)), get_floor_area(record_floor));
                 TLobby::load_object_set_entries(record_floor, (u8 *)rows, byte_size);
                 return 1;
             }
