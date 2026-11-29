@@ -36,6 +36,9 @@ union QuestValue {
     char *str;
 };
 
+// The register file sits right after the quest script in the script's allocation.
+enum quest_register_count { QUEST_REGISTER_COUNT = 0x100 };
+
 struct QuestVmContext {
     u8 *code;
     s32 *function_table;

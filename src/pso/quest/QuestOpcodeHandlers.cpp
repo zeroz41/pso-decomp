@@ -6011,7 +6011,7 @@ void init_quest_script_context(QuestBinHeader *h, QuestVmContext *c) {
     c->pad_28 = 0;
     c->arg_count = 0;
     memset(c->args, 0, sizeof(c->args));
-    memset(c->registers, 0, 0x400);
+    memset(c->registers, 0, QUEST_REGISTER_COUNT * sizeof(QuestValue));
     memset(c->call_stack, 0, sizeof(c->call_stack));
     n = (h->size - h->function_table_offset) / 4;
     for (i = 0; i < n; i++) {
