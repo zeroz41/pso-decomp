@@ -100,7 +100,7 @@ void TObjEneReconBomb::run_task() {
         queue_destruction();
         return;
     }
-    if (++age > lifetime || owner->is_dead() != 0) {
+    if (++age > lifetime || owner->is_dead()) {
         state = 3;
     }
     switch (state) {
@@ -144,7 +144,7 @@ void TObjEneReconBomb::run_task() {
         spawn_particle_effect_with_flags(&position, 0x46, 0x40);
         for (i = 0; i < entity_table_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(pl) != 0 && pl != 0 && pl->get_entity_id() < 0x1000 && pl->is_actor_dead() == 0) {
+            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < 0x1000 && !pl->is_actor_dead()) {
                 if (horizontal_distance_squared(&pl->body_center, &body_center) <= blast_radius * blast_radius) {
                     DirectAttackPayload attack;
                     attack.kind = 0;

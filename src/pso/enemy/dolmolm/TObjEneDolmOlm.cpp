@@ -365,7 +365,7 @@ void TObjEneDolmOlm::render() {
         dolm_olm_effect_render_state = 0;
         set_chunk_model_node_callback(TObjEneDolmOlm::toggle_effect_render);
         if (appearing == 1) {
-            if (fade.has_visible_opacity() != 0) {
+            if (fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -496,7 +496,7 @@ void TObjEneDolmOlm::update_retreat() {
     default:
     case 1:
         if (target != NULL) {
-            if (test_elt_flag(0, 0x300000) != 0) {
+            if (test_elt_flag(0, 0x300000)) {
                 if ((f32)home_chase_frames++ < 60.0f) {
                     VecCopy(&v, &home_position);
                 } else {
@@ -508,7 +508,7 @@ void TObjEneDolmOlm::update_retreat() {
             }
             advance_animation();
             play_sound_effect(remap_sound_for_area(0x4003B205), &position, 0, 0);
-            if (horizontal_distance_squared(&move_destination, &position) < 0.00001f || is_actor_cadence_frame(0x1E) != 0) {
+            if (horizontal_distance_squared(&move_destination, &position) < 0.00001f || is_actor_cadence_frame(0x1E)) {
                 if (select_enemy_destination(this, v, 1) != 0) {
                     copy_position_if_valid(this, body_center);
                 }
@@ -578,7 +578,7 @@ void TObjEneDolmOlm::update_special_attack() {
             requested_action = 2;
         } else {
             TObjPlayer *p = (TObjPlayer *)target;
-            if (p->check_player_flag1() != 0) {
+            if (p->check_player_flag1()) {
                 if (fabs_float(p->position.y - position.y) < 20.0f) {
                     mode = 5;
                     phase = 1;
@@ -631,17 +631,17 @@ void TObjEneDolmOlm::update_special_attack() {
             t = dolm_olm_behavior_params_by_variant[variant];
             if (a < t->special_angle && d < t->special_range * t->special_range) {
                 u16 id = target->get_entity_id();
-                if (((TObjCollidable *)target)->test_actor_flags(0x4000000) == 0) {
+                if (!((TObjCollidable *)target)->test_actor_flags(0x4000000)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
-                    if (pl != 0 && pl->is_locally_controlled() != 0 &&
-                        pl->all_parents_unqueued_for_destruction() != 0 &&
-                        pl->test_actor_flags(0x800) == 0 && pl->check_player_flag1() == 0) {
+                    if (pl != 0 && pl->is_locally_controlled() &&
+                        pl->all_parents_unqueued_for_destruction() &&
+                        !pl->test_actor_flags(0x800) && !pl->check_player_flag1()) {
                         TObjPlayer::play_effect(pl, (s32)(30.0f * (f32)dolm_olm_behavior_params_by_variant[variant]->special_power), 2);
                     }
                 }
             }
         }
-        if (is_passing_frame((f32)(frame_count - 1.0f - play_speed)) != 0) {
+        if (is_passing_frame((f32)(frame_count - 1.0f - play_speed))) {
             requested_action = phase = 2;
         }
         break;
@@ -693,7 +693,7 @@ void TObjEneDolmOlm::run_idle_action() {
     }
 }
 void TObjEneDolmOlm::run_move_action() {
-    if (test_actor_flags(0x1000U) != 0) {
+    if (test_actor_flags(0x1000U)) {
         mode = 4;
     }
     switch (mode) {

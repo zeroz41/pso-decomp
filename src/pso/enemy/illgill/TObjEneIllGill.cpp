@@ -276,8 +276,8 @@ void TObjEneIllGill::render() {
         scale_matrix(0, this->scale.x, this->scale.y, this->scale.z);
         illGillModelNodeIndex = 0;
         set_chunk_model_node_callback(TObjEneIllGill::capture_effect_positions);
-        if (this->fadingIn != 0 && check_demo_mode() == 0) {
-            if (fade.has_visible_opacity() != 0) {
+        if (this->fadingIn != 0 && !check_demo_mode()) {
+            if (fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -313,13 +313,13 @@ void TObjEneIllGill::refresh_target() {
     f32 d;
     u16 t;
     TObjPlayer *ent;
-    if (is_actor_cadence_frame(0x1E) != 0) {
+    if (is_actor_cadence_frame(0x1E)) {
         if (fadingIn != 0) {
             targetId = 0xFFFF;
             target = 0;
             return;
         }
-        if (test_actor_flags(0x10) != 0) {
+        if (test_actor_flags(0x10)) {
             i = 0;
             best = 0xFFFF;
             Vec v = ill_gill_target_zero_vec;
@@ -327,7 +327,7 @@ void TObjEneIllGill::refresh_target() {
             for (; i < registered_player_count + registered_enemy_count; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (pl == NULL) break;
-                if (obj_is_hit_receivable(pl) == 0) continue;
+                if (!obj_is_hit_receivable(pl)) continue;
                 id = pl->get_entity_id();
                 if (id >= 0x4000) continue;
                 if (id == entity_id) continue;
@@ -615,10 +615,10 @@ void TObjEneIllGill::update_chase_target() {
         if (t * t < d) {
             this->target = NULL;
         }
-        if (this->is_passing_frame(0.0f) != 0) {
+        if (this->is_passing_frame(0.0f)) {
             play_sound_effect(0x4003A34D, &position, 0, 0);
         }
-        if (this->is_passing_frame(15.0f) != 0) {
+        if (this->is_passing_frame(15.0f)) {
             play_sound_effect(0x4003A34D, &position, 0, 0);
         }
     }
@@ -635,7 +635,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
     TObjChara *pl;
 
     if (this->target != NULL && this->attack_params != NULL && !(this->target->actorFlags & 0x02000800)) {
-        if (test_actor_flags(0x2000) != 0) {
+        if (test_actor_flags(0x2000)) {
             this->attackType = 3;
             bind_enemy_combat_stats(NULL, ill_gill_combat_parameter_variants[this->attackType], NULL);
             return 1;
@@ -652,7 +652,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
         if (id < 0x1000) {
             s32 i;
             pl = this->target;
-            if (((TObjPlayer *)pl)->check_player_flag1() == 1 || (enable_v2_features == 1 && pl->test_actor_flags(0x20) != 0)) {
+            if (((TObjPlayer *)pl)->check_player_flag1() == 1 || (enable_v2_features == 1 && pl->test_actor_flags(0x20))) {
                 this->attack_params = ill_gill_combat_parameter_variants[0];
                 if (dist <= (rad + this->attack_params->get_attack_range()) * (rad + this->attack_params->get_attack_range()) &&
                     ang <= this->attack_params->get_attack_angle()) {
@@ -819,10 +819,10 @@ void TObjEneIllGill::update_weapon_attack() {
         break;
     case 2:
         apply_actor_gravity(this, (s32 *)(0), 0.0f);
-        if (this->is_passing_frame(5.0f) != 0) {
+        if (this->is_passing_frame(5.0f)) {
             play_sound_effect(0x4003A353, &position, 0, 0);
         }
-        if (this->is_passing_frame((f32)((f32) this->hitFrame)) != 0) {
+        if (this->is_passing_frame((f32)((f32) this->hitFrame))) {
             this->hitFrame = 0;
             hit_target = this->target;
             if ((hit_target != NULL) && (hit_target->select_melee_contact_body(this, 1.0f) != 0)) {
@@ -856,15 +856,15 @@ void TObjEneIllGill::update_weapon_attack() {
             }
         }
         primary = this->primaryEffect;
-        if ((primary != 0U) && (((TObject *)primary)->all_parents_unqueued_for_destruction() != 0)) {
+        if ((primary != 0U) && ((TObject *)primary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->primaryEffect)->set_position(&weaponEffectPosition);
         }
         secondary = this->secondaryEffect;
-        if ((secondary != 0U) && (((TObject *)secondary)->all_parents_unqueued_for_destruction() != 0)) {
+        if ((secondary != 0U) && ((TObject *)secondary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->secondaryEffect)->set_position(&weaponEffectPosition);
         }
         tertiary = this->tertiaryEffect;
-        if ((tertiary != 0U) && (((TObject *)tertiary)->all_parents_unqueued_for_destruction() != 0)) {
+        if ((tertiary != 0U) && ((TObject *)tertiary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->tertiaryEffect)->set_position(&weaponEffectPosition);
         }
         if ((u32) this->action_flags != 4U) {
@@ -943,7 +943,7 @@ void TObjEneIllGill::update_damage_recovery() {
     this->velocity.x = 0.0f;
     apply_actor_gravity(this, (s32 *)(0), 0.0f);
     update_collisions();
-    if (this->is_passing_frame(30.0f) != 0) {
+    if (this->is_passing_frame(30.0f)) {
         play_sound_effect(0x4003A350, &position, 0, 0);
     }
     if (this->action_flags != 8) {
@@ -984,7 +984,7 @@ void TObjEneIllGill::update_death_fall() {
       this->phase = 0;
     case 0:
       apply_actor_gravity(this, (s32 *)(0), 0.0f);
-      if (this->is_passing_frame((f32)(10.0f)) != 0)
+      if (this->is_passing_frame((f32)(10.0f)))
     {
       play_sound_effect(0x4003A351, &position, 0, 0);
       this->phase = 2;
@@ -996,7 +996,7 @@ void TObjEneIllGill::update_death_fall() {
       move_with_wall_slide(this);
       velocity.x *= 0.5f;
       this->velocity.z *= 0.5f;
-      if (this->is_passing_frame((f32)(30.0f)) != 0)
+      if (this->is_passing_frame((f32)(30.0f)))
     {
       this->phase = 3;
       spawn_particle_effect(&position, 0xF0);
@@ -1004,7 +1004,7 @@ void TObjEneIllGill::update_death_fall() {
     }
       break;
     case 3:
-      if (this->is_passing_frame((f32)(52.0f)) != 0)
+      if (this->is_passing_frame((f32)(52.0f)))
     {
       play_sound_effect(0x4003A358, &position, 0, 0);
       spawn_dead_spot_kind0_scale15(&position, 0xA);
@@ -1093,7 +1093,7 @@ void TObjEneIllGill::update_shadow_attack() {
         }
         break;
     case 1:
-        if (this->is_passing_frame(10.0f) != 0) {
+        if (this->is_passing_frame(10.0f)) {
             this->phase = 2;
             this->requested_action = 4;
             this->actionTimer = 0;
@@ -1124,7 +1124,7 @@ void TObjEneIllGill::update_shadow_attack() {
                 subtract_vector(&w, &shadowEffectPosition);
                 atan2_float(w.z, newton_sqrtf(w.x * w.x + w.y * w.y));
                 atan2_float(w.x, w.y);
-                if (this->action_flags != 4 && ((TObjCollidable *)target)->test_actor_flags(0x04000000) == 0) {
+                if (this->action_flags != 4 && !((TObjCollidable *)target)->test_actor_flags(0x04000000)) {
                     new TObjIllGillKage(tl_05, this->target);
                 }
             } else {
@@ -1339,10 +1339,10 @@ void TObjEneIllGill::update_charge_attack() {
             }
         }
         play_persistent_sound(0x4003A34F, this, &this->position, 0, 0);
-        if (this->primaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction() != 0) {
+        if (this->primaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->primaryEffect)->set_position(&this->chargeEffectPosition1);
         }
-        if (this->secondaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction() != 0) {
+        if (this->secondaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->secondaryEffect)->set_position(&this->chargeEffectPosition2);
         }
         break;
@@ -1405,7 +1405,7 @@ void TObjIllGillKage::attack_target() {
 
     this->state = 1;
     player = get_player_by_client_id(this->target_id);
-    if ((player != NULL) && (player->is_locally_controlled() != 0) && (player->all_parents_unqueued_for_destruction() != 0) && (player->test_actor_flags(0x800) == 0)) {
+    if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() && !player->test_actor_flags(0x800)) {
         TObjPlayer::play_effect(player, this->timer, 3);
     }
 }

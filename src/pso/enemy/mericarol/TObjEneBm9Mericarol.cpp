@@ -301,7 +301,7 @@ TObjEneBm9Mericarol::~TObjEneBm9Mericarol() {
 void TObjEneBm9Mericarol::run_task() {
     s16 state;
     s32 current;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
@@ -422,12 +422,12 @@ TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     s32 i;
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (pl->is_valid_target() != 0 && pl->obj_isState2_324() == 0) {
+        if (pl->is_valid_target() && !pl->obj_isState2_324()) {
             best = pl;
             break;
         }
     }
-    if (best->is_valid_target() != 0 && horizontal_distance_squared(&position, &best->position) < 10000.0f) {
+    if (best->is_valid_target() && horizontal_distance_squared(&position, &best->position) < 10000.0f) {
         return best;
     }
     return NULL;
@@ -576,7 +576,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
         target = 0xFFFF;
         if (tick_period_counter(this, &retarget_counter, 0x14) != 0) {
             if (destination_distance > 30.0f) {
-                if (is_confused() != 0) {
+                if (is_confused()) {
                     target = enemy_nearest_visible_enemy(destination_distance - 30.0f);
                 }
                 if (target == 0xFFFF) {
@@ -622,7 +622,7 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
         break;
     case 0:
         advance_animation();
-        if (is_passing_frame(10.0f) != 0) {
+        if (is_passing_frame(10.0f)) {
             get_node_position(&shot_origin, 0x43);
             new TObjEneBm9Mericarol_Bomb(this, &shot_origin, &current_target->position,
                 mericarol_phase_param_table[get_phase()]->bomb_power, mericarol_phase_param_table[get_phase()]->bomb_speed,
@@ -679,14 +679,14 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
         case 2:
             break;
         case 0:
-            if (is_passing_frame(frame_count - 1.0f - play_speed) != 0) {
+            if (is_passing_frame(frame_count - 1.0f - play_speed)) {
                 state_step = 1;
                 flags &= ~0x20;
                 requested_action = 3;
                 state_timer = 0;
                 play_speed = 0.0f;
             } else {
-                if (is_passing_frame(8.0f) != 0) {
+                if (is_passing_frame(8.0f)) {
                     VecCopy(&attack_body->position, &position);
                     clear_battle_param_slots();
                     attack_body->check_object_collisions();
@@ -696,13 +696,13 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
                             if (p == NULL) {
                                 break;
                             }
-                            if (obj_is_hit_receivable(p) != 0 && p->select_melee_contact_body(this, 1.0f) != 0) {
+                            if (obj_is_hit_receivable(p) && p->select_melee_contact_body(this, 1.0f) != 0) {
                                 p->apply_knockback_from_attacker(this, 1.0f);
                                 p->receive_physical_attack(this, 1.0f);
                             }
                         }
                     }
-                } else if (is_passing_frame(7.0f) != 0) {
+                } else if (is_passing_frame(7.0f)) {
                     play_sound_effect(remap_sound_for_area(0x3A40D), &position, 0, 0);
                 }
                 points0 = mericarol_trail0_points->lookup(frame);
@@ -805,7 +805,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 hit_wall = 1;
             }
             move_clamped_on_ground(destination_direction.x, destination_direction.z, rush_speed);
-            if (has_move_failures(1) != 0) {
+            if (has_move_failures(1)) {
                 hit_wall = 1;
             }
             update_enemy_collision_flags();
@@ -859,7 +859,7 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
             if (p == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(p) != 0 && attack_target_history_add(attack_history, p) != 0) {
+            if (obj_is_hit_receivable(p) && attack_target_history_add(attack_history, p) != 0) {
                 DirectAttackPayload t;
                 t.kind = 0;
                 t.power = mericarol_phase_param_table[get_phase()]->attack_power;
@@ -903,7 +903,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
                 state_timer = 1;
                 play_sound_effect(remap_sound_for_area(0x3A808), &position, 0, 0);
             }
-        } else if (count == 0x19 && state_timer != 0 && current_target->is_alive() != 0) {
+        } else if (count == 0x19 && state_timer != 0 && current_target->is_alive()) {
             ((TObjPlayer *)current_target)->set_tp(0);
         }
         state_step++;
@@ -1030,7 +1030,7 @@ void TObjEneBm9Mericarol::state_laugh(s32 reason) {
         play_sound_effect(remap_sound_for_area(0x3AD0F), &position, 0, 0);
         return;
     case 3:
-        if (is_passing_frame(frame_count - 1.0f) != 0) {
+        if (is_passing_frame(frame_count - 1.0f)) {
             transition_enemy_state(3);
         }
         update_ground_contact();
@@ -1093,7 +1093,7 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
             }
             break;
         case 1:
-            if (is_passing_frame(10.0f) != 0) {
+            if (is_passing_frame(10.0f)) {
                 VecCopy(&pos, &position);
                 pos.y += 20.0f;
                 TTecKafun::create(this, &pos, 5, 0x20B, 0x20C,
@@ -1163,7 +1163,7 @@ void TObjEneBm9Mericarol::render() {
     GinjaTextureState *s1;
     GinjaTextureState *s2;
     s16 *plist;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         draw_color_variant();
         return;
     }
@@ -1231,7 +1231,7 @@ void TObjEneBm9Mericarol::render() {
         set_chunk_model_node_callback(TObjEneBm9Mericarol::update_particle_effect);
     }
     if (flags & 8) {
-        if (appear_fade.has_visible_opacity() != 0) {
+        if (appear_fade.has_visible_opacity()) {
             appear_fade.set_flags_and_apply_damage_color();
             if (defer_render() == 0) {
                 draw();
@@ -1342,8 +1342,8 @@ void TObjEneBm9Mericarol::play_step_effect() {
         } else {
             play_persistent_sound(remap_sound_for_area(0x3B211), this, &position, 0, 0);
         }
-        if (is_passing_frame(5.0f) != 0 || is_passing_frame(15.0f) != 0 ||
-            is_passing_frame(25.0f) != 0) {
+        if (is_passing_frame(5.0f) || is_passing_frame(15.0f) ||
+            is_passing_frame(25.0f)) {
             if (surface_mask != 0) {
                 TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 0x49);
                 if (spray != NULL) {

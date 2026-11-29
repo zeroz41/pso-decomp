@@ -159,7 +159,7 @@ void TObjEneRe7Berura::load_static_resources() {
     u8 *buf;
     s32 i;
     void *p;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         r = load_enemy_bml_resource_named(&ene_berura_bml_descriptor, "bm_ene_re7_berura_a.bml");
     } else {
         r = load_enemy_bml_resource(&ene_berura_bml_descriptor);
@@ -309,7 +309,7 @@ void TObjEneRe7Berura::init_enemy() {
     current_arm = 1;
     punch = spawn_punch();
     arm_fade.reset_color();
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         arm_fade.set_rate_from_divisor(0xA);
     }
     for (i = 0; i < 2; i++) {
@@ -355,7 +355,7 @@ TObjEneRe7Berura::~TObjEneRe7Berura() {
 }
 
 void TObjEneRe7Berura::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
@@ -422,7 +422,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_alive() != 0) {
+        if (p->is_alive()) {
             VecCopy(&v, &p->position);
             subtract_vector(&v, &body_center);
             v.y = 0.0f;
@@ -606,13 +606,13 @@ void TObjEneRe7Berura::reload_base_stats() {
 }
 
 void TObjEneRe7Berura::play_band_sound() {
-    if ((is_passing_frame(4.0f) != 0) || (is_passing_frame(20.0f) != 0)) {
+    if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
         play_sound_effect(remap_sound_for_area(0x4003BC1F), &position, 0, 0);
     }
 }
 
 s32 TObjEneRe7Berura::check_death_trigger() {
-    if (is_confused() != 0) {
+    if (is_confused()) {
         transition_enemy_state((s16)9);
         return 1;
     }
@@ -879,7 +879,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                 transition_enemy_state(6);
             } else if (counter == 3) {
                 transition_enemy_state(5);
-            } else if (is_over_limit() != 0) {
+            } else if (is_over_limit()) {
                 transition_enemy_state(7);
             }
         }
@@ -911,7 +911,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
             update_ground_contact();
             break;
         case 2:
-            if (TObjEneDD::check_v2_mode() != 0) {
+            if (TObjEneDD::check_v2_mode()) {
                 if (acquire_target_in_view() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
@@ -929,7 +929,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                 if (accum >= 20.0f) {
                     accum = 0.0f;
                     step = step + 1;
-                    if ((step >= 2) && (destination_distance > 80.0f) && (is_arm_ready() != 0) && (acquire_target_in_view() != 0)) {
+                    if ((step >= 2) && (destination_distance > 80.0f) && is_arm_ready() && (acquire_target_in_view() != 0)) {
                         step = 0;
                         enemy_copy_target_destination();
                         update_velocity();
@@ -965,7 +965,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         for (s32 i = 0; i < 2; i++) {
             hand_emitters[i] = 0;
         }
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             re7_berura_animation_definitions[4].speed = 2.0f;
             re7_berura_animation_definitions[3].speed = 2.0f;
         } else {
@@ -1010,7 +1010,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
                     }
                 }
             }
-            if (is_passing_frame(accum) != 0) {
+            if (is_passing_frame(accum)) {
                 arm_flags[current_arm] |= 3;
                 arm_fade.reset_obstruction_fade();
                 VecCopy(&v, &re7_berura_detached_part_states[current_arm].launch_offset);
@@ -1079,7 +1079,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
                 transition_enemy_state(8);
             } else if (destination_distance >= 30.0f) {
                 transition_enemy_state(4);
-            } else if (is_over_limit() != 0) {
+            } else if (is_over_limit()) {
                 transition_enemy_state(7);
             }
         }
@@ -1103,13 +1103,13 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             }
             break;
         case 1:
-            if (is_passing_frame(12.0f) != 0) {
+            if (is_passing_frame(12.0f)) {
                 play_sound_effect(remap_sound_for_area(0x4003AD22), &position, 0, 0);
             }
-            if ((is_passing_frame(16.0f) != 0) && (enemy_check_target_valid() != 0)) {
+            if (is_passing_frame(16.0f) && (enemy_check_target_valid() != 0)) {
                 if (current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     if (current_target->receive_physical_attack(this, 1.0f) > 0.0f) {
-                        if (TObjEneDD::check_v2_mode() != 0) {
+                        if (TObjEneDD::check_v2_mode()) {
                             if (random_ratio() <= 0.1f) {
                                 TObjEneDD::inflict_paralysis(this, current_target);
                             }
@@ -1225,7 +1225,7 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
         break;
     case 0:
         advance_animation();
-        if (is_motion_blending() == 0) {
+        if (!is_motion_blending()) {
             play_speed = 1.6f;
         }
         rotation.y = rotation.y + 0x280;
@@ -1369,7 +1369,7 @@ void TObjEneRe7Berura::render() {
     s32 draw_body;
     s32 arm;
     s32 hand;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }
@@ -1452,7 +1452,7 @@ void TObjEneRe7Berura::render() {
             re7_berura_demo_state = 0;
             berura_node_saved_render_flags = 0;
             if (status_flags & 2) {
-                if (body_fade.has_visible_opacity() != 0) {
+                if (body_fade.has_visible_opacity()) {
                     body_fade.set_flags_and_apply_damage_color();
                     draw_body = 1;
                     if (defer_render() != 0) {

@@ -204,7 +204,7 @@ TObjEneGyaranzo::~TObjEneGyaranzo() {
 void TObjEneGyaranzo::load_resources() {
     s32 i;
 
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         gyaranzo_bml_resource = load_enemy_bml_resource_named(&bm_ene_gyaranzo_resource_descriptor, "bm_ene_gyaranzo_a.bml");
     } else {
         gyaranzo_bml_resource = new BmlResource(5, &bm_ene_gyaranzo_resource_descriptor, 0, 0, NULL);
@@ -312,7 +312,7 @@ void TObjEneGyaranzo::update_target_selection() {
     switch (mode) {
     case 0:
     case 8:
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             select_targets();
             if (target_count > 0) {
                 switch (break_stage) {
@@ -344,14 +344,14 @@ void TObjEneGyaranzo::update_target_selection() {
                     }
                     break;
                 }
-            } else if (is_actor_cadence_frame(0x1E) != 0 &&
+            } else if (is_actor_cadence_frame(0x1E) &&
                        xz_distance_squared(&position, &home_position) > 100.0f) {
                 update_if_active(8);
             }
         }
         break;
     case 1:
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             found = find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range);
             if (targetId == 0xFFFF) {
                 targetId = found;
@@ -397,7 +397,7 @@ void TObjEneGyaranzo::render() {
             if (check_demo_mode() == 1) {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
-                if (appear_fade.has_visible_opacity() != 0) {
+                if (appear_fade.has_visible_opacity()) {
                     appear_fade.set_flags_and_apply_damage_color();
                     if (detail == 1) {
                         draw();
@@ -612,7 +612,7 @@ void TObjEneGyaranzo::update_aim_and_fire() {
         state = 1;
     case 1:
         aimed = 0;
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             find_target_in_range(300.0f);
         }
         if (target != NULL) {
@@ -821,7 +821,7 @@ void TObjEneGyaranzo::select_targets() {
     }
     for (i = 0; i < count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(p) == 0) continue;
+        if (!TObjCollidable::is_valid_and_active(p)) continue;
         if (p == this) continue;
         if (p->actorFlags & 0x2000800) continue;
         VecCopy(&d, &p->body_center);

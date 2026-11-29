@@ -224,7 +224,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
 
 void TObjEneEpsilonGuard::render() {
     s32 detail;
-    if ((check_demo_mode() == 0) && !(actorFlags & 0x02000000)) {
+    if (!check_demo_mode() && !(actorFlags & 0x02000000)) {
         detail = 0;
         if (!(flags & 0x10)) {
             if (is_online()) {
@@ -382,7 +382,7 @@ orbit:
             }
             break;
         case 2:
-            if ((find_entity_by_id(body_id) != 0U) && (TObjEneEpsilonBody::is_orbit_paused() == 0)) {
+            if ((find_entity_by_id(body_id) != 0U) && !TObjEneEpsilonBody::is_orbit_paused()) {
                 flags |= 4;
                 state_step = 1;
             }
@@ -517,9 +517,9 @@ void TObjEneEpsilonGuard::update_effect_attack() {
                 if (p == NULL) {
                     break;
                 }
-                if (obj_is_hit_receivable(p) != 0) {
+                if (obj_is_hit_receivable(p)) {
                     body = (TObjEneEpsilonBody *)find_entity_by_id(body_id);
-                    if (body != 0 && p->is_actor_dead() == 0) {
+                    if (body != 0 && !p->is_actor_dead()) {
                         DirectAttackPayload attack;
                         f32 damage;
                         attack.kind = body->get_table_value_by_index();

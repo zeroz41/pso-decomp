@@ -400,23 +400,23 @@ void TObjEneDarkGunner::run_task() {
         return;
     }
     update_flag30_timer();
-    if (is_actor_dead() != 0) {
+    if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512() != 0) {
+    } else if (test_flag30_512()) {
         run_hit_reaction();
-    } else if (test_actor_flags(0x100) != 0) {
+    } else if (test_actor_flags(0x100)) {
         run_miss_reaction();
     }
     update_attack_stat_status();
     update_defense_stat_status();
-    if ((behavior_flags & 0x400000) && test_actor_flags(0x22) == 0) {
+    if ((behavior_flags & 0x400000) && !test_actor_flags(0x22)) {
         s32 phase = material_phase;
         material_phase = phase + 0x800;
         bodies->defense = get_int_parameter(2);
     } else {
         bodies->defense = 0.0f;
     }
-    if ((behavior_flags & 0x800000) && test_actor_flags(0x22) == 0) {
+    if ((behavior_flags & 0x800000) && !test_actor_flags(0x22)) {
         if (glow_emitter == NULL) {
             glow_emitter = create_particle_emitter(&body_center, 0xDB);
         } else {
@@ -426,9 +426,9 @@ void TObjEneDarkGunner::run_task() {
         ((TObject *)glow_emitter)->queue_destruction();
         glow_emitter = NULL;
     }
-    if ((behavior_flags & 0x200000) && test_actor_flags(0x22) == 0) {
+    if ((behavior_flags & 0x200000) && !test_actor_flags(0x22)) {
         if (trail_emitter == NULL) {
-            if (is_death_gunner() != 0) {
+            if (is_death_gunner()) {
                 trail_emitter = create_particle_emitter(&shadow_pos, 0xD9);
             } else {
                 trail_emitter = create_particle_emitter(&shadow_pos, 0xD4);
@@ -464,7 +464,7 @@ void TObjEneDarkGunner::run_task() {
     }
     update_hover();
     bodies->offset.y = 4.0f + render_y_offset;
-    if ((actor_frame_tick & 3) == 0 && (behavior_flags & 0x400000) && test_actor_flags(0x22) == 0 &&
+    if ((actor_frame_tick & 3) == 0 && (behavior_flags & 0x400000) && !test_actor_flags(0x22) &&
         classify_actor_view_detail(150.0f, 400.0f, 15.0f) != 0) {
         Vec p = position;
         p.y += render_y_offset;
@@ -675,7 +675,7 @@ void TObjEneDarkGunner::update_attack() {
             }
         }
         state = 3;
-        if (is_death_gunner() != 0) {
+        if (is_death_gunner()) {
             spawn_particle_effect(&shadow_pos, 0xD8);
         } else {
             spawn_particle_effect(&shadow_pos, 0xD2);
@@ -739,7 +739,7 @@ void TObjEneDarkGunner::run_hit_reaction() {
     TObjEneDarkGunCenter *center;
     cur_mode = this->mode;
     if (cur_mode != 4) {
-        if ((cur_mode == 2) && (is_death_gunner() != 0) &&
+        if ((cur_mode == 2) && is_death_gunner() &&
             (center = (TObjEneDarkGunCenter *)get_enemy_entity(center_id)) != NULL) {
             center->hide_gunners();
             return;
@@ -835,7 +835,7 @@ void TObjEneDarkGunner::render() {
     BOOL cancel;
     s32 i;
 
-    if (test_actor_flags(0x02000000) == 0) {
+    if (!test_actor_flags(0x02000000)) {
         view = classify_actor_view_detail(150.0f, 400.0f, 15.0f);
         if (view != 0) {
             select_actor_lighting(this);
@@ -862,7 +862,7 @@ void TObjEneDarkGunner::render() {
                 set_texture_list(texlist);
             }
             if (behavior_flags & 4) {
-                if (render_control.has_visible_opacity() != 0) {
+                if (render_control.has_visible_opacity()) {
                     render_control.set_flags_and_apply_damage_color();
                     visible = 1;
                     if (defer_render() != 0) {
@@ -893,7 +893,7 @@ void TObjEneDarkGunner::render() {
             render_shadow();
             restore_scene_lighting();
             end_effect_render();
-            cancel = view == 1 && (behavior_flags & 0x200000) && test_actor_flags(0x22) == 0;
+            cancel = view == 1 && (behavior_flags & 0x200000) && !test_actor_flags(0x22);
             for (i = 0; i < 4; i++) {
                 if (children[i] != NULL) {
                     if (cancel) {
@@ -903,7 +903,7 @@ void TObjEneDarkGunner::render() {
                     }
                 }
             }
-            if (test_actor_flags(0x800) == 0 && drawn != 0 && test_actor_flags(0x800000) != 0) {
+            if (!test_actor_flags(0x800) && drawn != 0 && test_actor_flags(0x800000)) {
                 Vec offset = dark_gunner_shadow_scale;
                 draw_ground_shadow(&offset, 0);
             }
@@ -914,8 +914,8 @@ void TObjEneDarkGunner::render() {
 void TObjEneDarkGunner::run_demo_task() {  }
 
 void TObjEneDarkGunner::render_shadow() {
-    if (test_actor_flags(0x800) == 0) {
-        if (is_death_gunner() == 0) {
+    if (!test_actor_flags(0x800)) {
+        if (!is_death_gunner()) {
             set_texture_list(dark_gunner_cly_line_texlist);
         } else {
             set_texture_list(dark_gunner_rcly_line_texlist);

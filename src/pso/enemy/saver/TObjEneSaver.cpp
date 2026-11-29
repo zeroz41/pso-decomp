@@ -370,10 +370,10 @@ void TObjEneSaver::state_defence() {
         play_sound_effect(remap_sound_for_area(0x4003AD05), &position, 0, 0);
         break;
     case 1:
-        if (is_passing_frame(5.0f) != 0) {
+        if (is_passing_frame(5.0f)) {
             particle_type = 0x107;
         }
-        if (is_passing_frame(28.0f) != 0) {
+        if (is_passing_frame(28.0f)) {
             actorFlags &= 0xFBFFFEFF;
             state_flags &= ~0x20;
             if (test_flag_256() != 0) {
@@ -428,7 +428,7 @@ int TObjEneSaver::test_flag_256() {
             if (angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) >= 0x2AAA) {
                 continue;
             }
-            if (p->test_action_mask(0xE0) == 0) {
+            if (!p->test_action_mask(0xE0)) {
                 continue;
             }
             VecCopy(&v, &body_center);
@@ -472,7 +472,7 @@ void TObjEneSaver::state_jump_attack() {
         if (!(actorFlags & 0x800000)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
-        if (is_passing_frame(11.0f) != 0) {
+        if (is_passing_frame(11.0f)) {
             TObjChara *t = target;
             if (t == NULL) {
                 goto fail;
@@ -512,7 +512,7 @@ void TObjEneSaver::state_jump_attack() {
                 }
             }
         }
-        if (is_passing_frame(23.0f) != 0) {
+        if (is_passing_frame(23.0f)) {
             check_object_collisions();
             check_enemy_body_collisions(this);
             phase = 2;
@@ -570,7 +570,7 @@ void TObjEneSaver::state_nail() {
         if (!(actorFlags & 0x800000)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
-        if (is_passing_frame(7.0f) != 0) {
+        if (is_passing_frame(7.0f)) {
             if (target != NULL && target->select_melee_contact_body(this, 1.0f) != 0) {
                 f32 damage = target->receive_physical_attack(this, 1.0f);
                 target->apply_knockback_from_attacker(this, damage);
@@ -836,7 +836,7 @@ void TObjEneSaver::render() {
             }
         case 1:
         case 2:
-            if (body_fade.has_visible_opacity() != 0) {
+            if (body_fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -929,10 +929,10 @@ void TObjEneSaver::refresh_target() {
         target = NULL;
         return;
     }
-    if (is_actor_cadence_frame(0x1E) == 0) {
+    if (!is_actor_cadence_frame(0x1E)) {
         return;
     }
-    if (test_actor_flags(0x10) != 0) {
+    if (test_actor_flags(0x10)) {
         u16 best_id;
         s32 i;
         TObjPlayer *p;
@@ -1083,7 +1083,7 @@ s32 TObjEneSaver::update_movement_status() {
 void TObjEneSaver::run_idle_action() {
     switch (mode) {
     case 0:
-        if (body_fade.has_visible_opacity() != 0) {
+        if (body_fade.has_visible_opacity()) {
             mode = 0xB;
             phase = 0;
             requested_action = 0;
@@ -1389,7 +1389,7 @@ void TObjEneSaver::damage_targets_in_reach() {
     s32 limit;
     s32 i;
     TObjChara *p;
-    if (test_actor_flags(0x10) != 0) {
+    if (test_actor_flags(0x10)) {
         limit = 0x4000;
         n = registered_player_count + registered_enemy_count;
     } else {
@@ -1398,7 +1398,7 @@ void TObjEneSaver::damage_targets_in_reach() {
     }
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(p) != 0 && p != this &&
+        if (TObjCollidable::is_valid_and_active(p) && p != this &&
             p->get_entity_id() < limit && !(p->actorFlags & 0x02000800) &&
             p->select_melee_contact_body(this, 1.0f) != 0) {
             f32 damage = p->receive_physical_attack(this, 1.0f);
@@ -1453,54 +1453,54 @@ void TObjEneSaver::state_attack() {
         break;
     case 1:
         requested_action = 2;
-        if (is_passing_frame(12.0f) != 0) {
+        if (is_passing_frame(12.0f)) {
             phase = 2;
             play_sound_effect(remap_sound_for_area(0x4003A801), &position, 0, 0);
         }
         break;
     case 2:
         requested_action = 2;
-        if (is_passing_frame(16.0f) != 0) {
+        if (is_passing_frame(16.0f)) {
             damage_targets_in_reach();
         }
         if (15.0f <= frame && frame <= 20.0f) {
             apply_lookup_entry_effect();
         }
-        if (is_passing_frame(21.0f) != 0) {
+        if (is_passing_frame(21.0f)) {
             phase = 3;
         }
         break;
     case 3:
         requested_action = 2;
         move_with_wall_slide(this);
-        if (is_passing_frame(32.0f) != 0) {
+        if (is_passing_frame(32.0f)) {
             phase = 4;
             play_sound_effect(remap_sound_for_area(0x4003A801), &position, 0, 0);
         }
         break;
     case 4:
         requested_action = 2;
-        if (is_passing_frame(37.0f) != 0) {
+        if (is_passing_frame(37.0f)) {
             damage_targets_in_reach();
         }
         if (32.0f <= frame && frame <= 40.0f) {
             apply_lookup_entry_effect();
         }
-        if (is_passing_frame(42.0f) != 0) {
+        if (is_passing_frame(42.0f)) {
             phase = 5;
         }
         break;
     case 5:
         requested_action = 2;
         move_with_wall_slide(this);
-        if (is_passing_frame(52.0f) != 0) {
+        if (is_passing_frame(52.0f)) {
             phase = 6;
             play_sound_effect(remap_sound_for_area(0x4003A801), &position, 0, 0);
         }
         break;
     case 6:
         requested_action = 2;
-        if (is_passing_frame(54.0f) != 0) {
+        if (is_passing_frame(54.0f)) {
             damage_targets_in_reach();
         }
         if (52.0f <= frame && frame <= 60.0f) {

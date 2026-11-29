@@ -180,7 +180,7 @@ void *create_TObjEneEpsilonBody(EnemyPlacement *set_data) {
 }
 
 void TObjEneEpsilonBody::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
@@ -384,7 +384,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             }
             if (target_player != 0xFFFF) {
                 TObjPlayer *player = TObjPlayer::get_player_data(target_player);
-                if (TObjCollidable::is_valid_and_active(player) != 0) {
+                if (TObjCollidable::is_valid_and_active(player)) {
                     if (check_path_obstructed(this, &player->body_center) == 1) {
                         action_timer = 0;
                         target_player = 0xFFFF;
@@ -410,7 +410,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                 target_slot++;
                 target_player = select_slot_target(target_slot);
                 if (target_player != 0xFFFF) {
-                    if (TObjCollidable::is_valid_and_active(TObjPlayer::get_player_data(target_player)) != 0) {
+                    if (TObjCollidable::is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
                         VecCopy(d, &position);
                         d->y += 10.0f;
                         if (project_actor_to_ground(this, d, 0) != 0) {
@@ -529,7 +529,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
             if (action_timer == 0xF) {
                 play_sound_effect(0x4003A345, &position, 0, 0);
             }
-            if (all_guards_active() != 0 || action_timer <= 0) {
+            if (all_guards_active() || action_timer <= 0) {
                 action_step = 3;
             }
             break;
@@ -563,7 +563,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
         tick_stun_timer();
         switch (action_step) {
         case 0:
-            if (((flags & 4) || (flags & 0x80)) && (all_guards_ready() != 0)) {
+            if (((flags & 4) || (flags & 0x80)) && all_guards_ready()) {
                 action_step = 2;
                 guard_phase_timer = guard_phase_frames;
             } else {
@@ -629,7 +629,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
             break;
         case 1:
             action_timer--;
-            if (all_guards_ready() != 0 || action_timer <= 0) {
+            if (all_guards_ready() || action_timer <= 0) {
                 action_step = 2;
                 action_timer = 8;
             }
@@ -852,7 +852,7 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
         action_timer = 0;
         break;
     case 3:
-        if (action_step == 1 && all_children_gone() != 0) {
+        if (action_step == 1 && all_children_gone()) {
             queue_destruction();
         }
         break;
@@ -879,7 +879,7 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
 void TObjEneEpsilonBody::render() {
     s32 detail;
     s32 i;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->render_demo();
         return;
     }
@@ -977,8 +977,8 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             return;
         }
-    } else if (fade.has_visible_opacity() != 0) {
-        if (fade.has_partial_opacity() != 0) {
+    } else if (fade.has_visible_opacity()) {
+        if (fade.has_partial_opacity()) {
             fade.set_flags_and_apply_damage_color();
             if (!((s32)main_task.get_task_flags() & 0x200)) {
                 model_render_flags = saved_model_render_flags;
@@ -1032,7 +1032,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     update_primary_light();
     if (r->updateFromCamera(&body_center) != 0) {
         r->clear_flag_and_notify();
-    } else if ((fade.has_visible_opacity() != 0) && (fade.has_partial_opacity() != 0)) {
+    } else if (fade.has_visible_opacity() && fade.has_partial_opacity()) {
         fade.clear_flag_and_notify();
     }
     model_render_flags = saved_model_render_flags;
@@ -1124,7 +1124,7 @@ void TObjEneEpsilonBody::update_attack_pattern() {
             }
             flags &= ~0x400;
         }
-    } else if (all_guard_state_flags_set() != 0) {
+    } else if (all_guard_state_flags_set()) {
         flags |= 0x400;
         attack_pattern_timer = epsilon_body_shared_params->attack_pattern_frames;
     }
@@ -1157,7 +1157,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
     }
     for (id = 0; id < count; id++) {
         player = TObjPlayer::get_player_data(id);
-        if (TObjCollidable::is_valid_and_active(player) == 0) continue;
+        if (!TObjCollidable::is_valid_and_active(player)) continue;
         if (player->actorFlags & 0x2000800) continue;
         VecCopy(&d, &player->body_center);
         subtract_vector(&d, &body_center);
@@ -1192,7 +1192,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
 s32 TObjEneEpsilonBody::all_guards_ready() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (((TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]))->is_guard_ready() == 0) {
+        if (!((TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]))->is_guard_ready()) {
             return 0;
         }
     }
@@ -1213,7 +1213,7 @@ s32 TObjEneEpsilonBody::all_guard_state_flags_set() {
     s32 i;
     TObjEneEpsilonGuard *guard;
     for (i = 0; i < 4; i++) {
-        if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0 && guard->is_state_flag_set() == 0) {
+        if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0 && !guard->is_state_flag_set()) {
             return 0;
         }
     }
@@ -1223,7 +1223,7 @@ s32 TObjEneEpsilonBody::all_guard_state_flags_set() {
 s32 TObjEneEpsilonBody::all_guards_active() {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (((TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]))->is_guard_active() == 0) {
+        if (!((TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]))->is_guard_active()) {
             return 0;
         }
     }
@@ -1244,7 +1244,7 @@ s32 TObjEneEpsilonBody::notify_guards_if_ready() {
     s32 i;
     TObjEneEpsilonGuard *guard;
     for (i = 0; i < 4; i++) {
-        if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0 && guard->is_guard_ready() == 0) {
+        if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0 && !guard->is_guard_ready()) {
             return 0;
         }
     }
@@ -1272,7 +1272,7 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
     TObjEneEpsilonGuard *guard;
     for (i = 0; i < 4; i++) {
         guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]);
-        if (guard != 0 && guard->is_following_body() == 0) {
+        if (guard != 0 && !guard->is_following_body()) {
             return 0;
         }
     }
@@ -1349,7 +1349,7 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
             show_miss_popup(&position);
             return 0.0f;
         }
-        if (test_actor_flags(0x04000000) != 0) {
+        if (test_actor_flags(0x04000000)) {
             strong = 1;
         }
         if (hit != NULL && (hit->flags & 0x02000000)) {

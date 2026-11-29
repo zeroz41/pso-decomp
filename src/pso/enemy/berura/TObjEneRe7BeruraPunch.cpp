@@ -27,8 +27,8 @@ void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjChara *target, const f32 *hi
     TObjChara *entity;
 
     TAttackCollider::apply_hit_if_active(target, hit);
-    if (TObjEneDD::check_v2_mode() != 0) {
-        if (is_player_entity_id(target->get_entity_id()) != 0) {
+    if (TObjEneDD::check_v2_mode()) {
+        if (is_player_entity_id(target->get_entity_id())) {
             entity = (TObjChara *)find_entity_by_id(this->owner_id);
             if ((entity != NULL) && (entity->random_ratio() < 0.1f)) {
                 TObjEneDD::inflict_confusion(entity, target);
@@ -140,7 +140,7 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
         owner->reload_stats_from_tables();
     }
     AreaAttackContact attack = { 3.0f, 3 };
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         attack.contact_flags &= ~2;
     }
     this->call_vt16_with_default(&attack, this->attack_history);
@@ -215,7 +215,7 @@ void TObjEneRe7BeruraPunch::run_task() {
     f32 s;
     f32 c;
     TObject *e;
-    if ((e = (TObject *)find_entity_by_id(this->owner_id)) == NULL || e->all_parents_unqueued_for_destruction() == 0) {
+    if ((e = (TObject *)find_entity_by_id(this->owner_id)) == NULL || !e->all_parents_unqueued_for_destruction()) {
         queue_destruction();
         return;
     }

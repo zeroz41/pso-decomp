@@ -48,7 +48,7 @@ void TObjEneRe2Flower::render_demo() {
     }
     Vec v = re2_flower_demo_shadow_scale[0];
     draw_ground_shadow(&v, 0);
-    if (is_tower_variant() == 0 && is_rare_variant() != 0) {
+    if (!is_tower_variant() && is_rare_variant()) {
         save8 = texlist->textures[0].texaddr;
         save14 = texlist->textures[1].texaddr;
         texlist->textures[0].texaddr = texlist->textures[2].texaddr;
@@ -65,7 +65,7 @@ void TObjEneRe2Flower::render_demo() {
     restore_alpha_ref();
     end_effect_render();
     pop_matrix();
-    if (is_tower_variant() == 0 && is_rare_variant() != 0) {
+    if (!is_tower_variant() && is_rare_variant()) {
         texlist->textures[0].texaddr = save8;
         texlist->textures[1].texaddr = save14;
     }
@@ -75,7 +75,7 @@ void TObjEneRe2Flower::render() {
     s32 visible;
     s32 save8;
     s32 save14;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }
@@ -83,7 +83,7 @@ void TObjEneRe2Flower::render() {
         return;
     }
     if (is_online()) {
-        if (is_tower_variant() != 0) {
+        if (is_tower_variant()) {
             visible = classify_actor_view_detail(600.0f, 600.0f, 25.0f);
         } else {
             visible = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 25.0f);
@@ -99,7 +99,7 @@ void TObjEneRe2Flower::render() {
             draw_ground_shadow(&v, 0);
         }
         update_secondary_light();
-        if (is_tower_variant() == 0 && is_rare_variant() != 0) {
+        if (!is_tower_variant() && is_rare_variant()) {
             save8 = texlist->textures[0].texaddr;
             save14 = texlist->textures[1].texaddr;
             texlist->textures[0].texaddr = texlist->textures[2].texaddr;
@@ -133,7 +133,7 @@ void TObjEneRe2Flower::render() {
             re2_flower_node_index = 0;
             toggle_particle_effect();
             if (flags & 8) {
-                if (appear_fade.has_visible_opacity() != 0) {
+                if (appear_fade.has_visible_opacity()) {
                     appear_fade.set_flags_and_apply_damage_color();
                     if (defer_render() == 0) {
                         draw();
@@ -152,7 +152,7 @@ void TObjEneRe2Flower::render() {
         model_render_flags = saved_model_render_flags;
         pop_matrix();
         update_primary_light();
-        if (is_tower_variant() == 0 && is_rare_variant() != 0) {
+        if (!is_tower_variant() && is_rare_variant()) {
             texlist->textures[0].texaddr = save8;
             texlist->textures[1].texaddr = save14;
         }
@@ -217,7 +217,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
             {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
                 prm.contact.recoil = prm.attack.power = *re2_flower_movement_params;
-                if (is_tower_variant() != 0) {
+                if (is_tower_variant()) {
                     setup_attack_at_owner(this, &prm);
                 } else {
                     setup_attack_at_owner(this, &enemy_dd_attack_param_block);
@@ -234,7 +234,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
                 clear_attack_receipts();
             }
         }
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             state_step += 0x14;
         } else {
             state_step += 1;
@@ -289,7 +289,7 @@ void TObjEneRe2Flower::state_laugh(s32 reason) {
         play_effect_if_v2(-0x200);
         return;
     case 3:
-        if (is_passing_frame(frame_count - re2_flower_one) != 0) {
+        if (is_passing_frame(frame_count - re2_flower_one)) {
             transition_enemy_state(3);
         }
         update_ground_contact();

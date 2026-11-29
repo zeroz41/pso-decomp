@@ -450,8 +450,8 @@ void TObjEneMoja::refresh_target() {
     f32 d;
     TObjPlayer *q;
     u16 tid;
-    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(0x1E) != 0)) {
-        if (test_actor_flags(0x10) != 0) {
+    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(0x1E))) {
+        if (test_actor_flags(0x10)) {
             i = 0;
             best_id = 0xFFFF;
             Vec v = { 0.0f, 0.0f, 0.0f };
@@ -618,7 +618,7 @@ void TObjEneMoja::update_appearance_jump() {
         VecCopy(&tmp, &home_position);
         subtract_vector(&tmp, &off);
         VecCopy(&position, &tmp);
-        if (is_passing_frame(8.0f) == 0) {
+        if (!is_passing_frame(8.0f)) {
             return;
         }
         VecCopy(&move_destination, &home_position);
@@ -637,7 +637,7 @@ void TObjEneMoja::update_appearance_jump() {
         position.x += velocity.x;
         position.y += velocity.y;
         position.z += velocity.z;
-        if (is_passing_frame(20.0f) == 0) {
+        if (!is_passing_frame(20.0f)) {
             return;
         }
         phase = 2;
@@ -649,7 +649,7 @@ void TObjEneMoja::update_appearance_jump() {
             if ((u16)p->get_entity_id() >= 0x1000) {
                 break;
             }
-            if (obj_is_hit_receivable(p) != 0) {
+            if (obj_is_hit_receivable(p)) {
                 dist = horizontal_distance_squared(&p->body_center, &body_center);
                 if (dist <= 2500.0f) {
                     DirectAttackPayload hit;
@@ -701,7 +701,7 @@ void TObjEneMoja::update_appearance_drop() {
             return;
         }
         requested_action = 5;
-        if (is_passing_frame(8.0f) == 0) {
+        if (!is_passing_frame(8.0f)) {
             return;
         }
         VecCopy(&move_destination, &home_position);
@@ -717,7 +717,7 @@ void TObjEneMoja::update_appearance_drop() {
         position.x += velocity.x;
         position.y += velocity.y;
         position.z += velocity.z;
-        if (is_passing_frame(20.0f) == 0) {
+        if (!is_passing_frame(20.0f)) {
             return;
         }
         phase = 2;
@@ -729,7 +729,7 @@ void TObjEneMoja::update_appearance_drop() {
             if ((u16)p->get_entity_id() >= 0x1000) {
                 break;
             }
-            if (obj_is_hit_receivable(p) != 0) {
+            if (obj_is_hit_receivable(p)) {
                 dist = horizontal_distance_squared(&p->body_center, &body_center);
                 if (dist <= 2500.0f) {
                     DirectAttackPayload hit;
@@ -787,7 +787,7 @@ void TObjEneMoja::update_approach_state() {
     switch (phase) {
     case 0:
         apply_actor_gravity(this, 0, 0.0f);
-        if (is_passing_frame(0.0f) != 0) {
+        if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x3AD0A), &position, 0, 0);
             play_effect_if_v2(-0x200);
         }
@@ -820,7 +820,7 @@ void TObjEneMoja::update_approach_state() {
                 attackSequence = 0;
             }
         }
-        if (is_passing_frame(4.0f) != 0 || is_passing_frame(19.0f) != 0) {
+        if (is_passing_frame(4.0f) || is_passing_frame(19.0f)) {
             play_sound_effect(remap_sound_for_area(0x3A801), &position, 0, 0);
             play_effect_if_v2(-0x400);
         }
@@ -940,11 +940,11 @@ void TObjEneMoja::update_punch_attack() {
         phase = 1;
     case 1:
         advance_animation();
-        if (is_passing_frame(9.0f) != 0) {
+        if (is_passing_frame(9.0f)) {
             play_sound_effect(remap_sound_for_area(0x3AD04), &position, 0, 0);
             play_effect_if_v2(-0x300);
         }
-        if (is_passing_frame(12.0f) != 0) {
+        if (is_passing_frame(12.0f)) {
             t = test_actor_flags(0x10);
             n = registered_player_count;
             if (t != 0) {
@@ -955,7 +955,7 @@ void TObjEneMoja::update_punch_attack() {
                 if (p == NULL || p == this) {
                     break;
                 }
-                if ((obj_is_hit_receivable(p) != 0) && !(p->actorFlags & 0x02000800) && (p->select_melee_contact_body(this, 1.0f) != 0)) {
+                if (obj_is_hit_receivable(p) && !(p->actorFlags & 0x02000800) && (p->select_melee_contact_body(this, 1.0f) != 0)) {
                     f32 damage = p->receive_physical_attack(this, 1.0f);
                     p->apply_knockback_from_attacker(this, damage);
                     if (0.5f < random_ratio()) {
@@ -996,7 +996,7 @@ void TObjEneMoja::update_punch_attack() {
         break;
     case 2:
         advance_animation();
-        if ((is_passing_frame(0.0f) != 0) && (roar == 1)) {
+        if (is_passing_frame(0.0f) && (roar == 1)) {
             play_sound_effect(remap_sound_for_area(0x3AD0A), &position, 0, 0);
             play_effect_if_v2(-0x200);
         }
@@ -1076,7 +1076,7 @@ void TObjEneMoja::update_technique_state() {
         }
         break;
     case 1:
-        if (is_passing_frame(22.0f) != 0) {
+        if (is_passing_frame(22.0f)) {
             pos.x = 0.0f;
             pos.y = 3.0f;
             pos.z = 17.0f;
@@ -1196,7 +1196,7 @@ void TObjEneMoja::update_attack_jump() {
     case 0:
     default:
         apply_actor_gravity(this, 0, 0.0f);
-        if (is_passing_frame(8.0f) != 0) {
+        if (is_passing_frame(8.0f)) {
             if (target != NULL) {
                 Vec dest = target->body_center;
                 if (select_enemy_destination(this, &dest, 1) != 0) {
@@ -1220,14 +1220,14 @@ void TObjEneMoja::update_attack_jump() {
     case 1:
         calc_velocity_toward_destination(this, move_origin, move_destination, jumpSpeed);
         move_with_wall_slide(this);
-        if (is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(20.0f)) {
             phase = 2;
             for (i = 0; i < entity_table_count; i++) {
                 p = TObjPlayer::get_player_data(i);
                 if (p == NULL || (u16)p->get_entity_id() >= 0x1000) {
                     break;
                 }
-                if (obj_is_hit_receivable(p) != 0) {
+                if (obj_is_hit_receivable(p)) {
                     d = horizontal_distance_squared(&p->body_center, &body_center);
                     if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                         DirectAttackPayload hit;
@@ -1317,7 +1317,7 @@ void TObjEneMoja::run_hit_reaction() {
 
 void TObjEneMoja::update_ground_effect() {
     advance_animation();
-    if (is_passing_frame(0.0f) != 0) {
+    if (is_passing_frame(0.0f)) {
         play_sound_effect(remap_sound_for_area(0x3A807), &position, 0, 0);
         play_effect_if_v2(-0x300);
     }
@@ -1349,10 +1349,10 @@ void TObjEneMoja::update_death_state() {
     Vec v;
 
     advance_animation();
-    if (is_passing_frame(0.0f) != 0) {
+    if (is_passing_frame(0.0f)) {
         play_sound_effect(remap_sound_for_area(0x3A809), &position, 0, 0);
     }
-    if (is_passing_frame(27.0f) != 0) {
+    if (is_passing_frame(27.0f)) {
         v.x = 0.0f;
         v.y = 10.0f;
         v.z = 0.5f * this->stat_block->proportions;

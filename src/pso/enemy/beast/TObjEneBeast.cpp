@@ -200,7 +200,7 @@ void TObjEneBeast::render() {
         return;
     }
     fade = 0;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         camera_fades[cam].update();
         fade = camera_fades[cam].updateFromCamera(&body_center);
     }
@@ -340,7 +340,7 @@ void TObjEneBeast::load_resources() {
     BmlResource *p;
     s32 i;
 
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         ene_beast_bml_resource = load_enemy_bml_resource_named(&beast_resource_descriptor, (const char *)beast_a_bml_filename);
         beast_collision_body_table[0].radius = 1e+01f;
         beast_collision_body_table[1].radius = 1e+01f;

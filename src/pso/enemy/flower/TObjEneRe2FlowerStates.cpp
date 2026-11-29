@@ -65,7 +65,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
                 effect_pos.x = x;
                 effect_pos.z = re2_flower_ten * cos_table_lookup(rotation.y);
                 vec3_add_to(&effect_pos, &position);
-                if (is_tower_variant() != 0) {
+                if (is_tower_variant()) {
                     spawn_dead_spot_kind0_scale7_5(&effect_pos, 0x32);
                     create_particle_emitter_pair(&effect_pos);
                     appear_fade.init_death_params();
@@ -77,7 +77,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
             update_ground_contact();
             return;
         case 1:
-            if (is_tower_variant() != 0) {
+            if (is_tower_variant()) {
                 if (appear_fade.decay_value_toward_floor() != 0) {
                     state_step = 2;
                     return;
@@ -165,9 +165,9 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
                 play_sound_effect(remap_sound_for_variant(0x4003A50F), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
-        } else if (state_step == 0x19 && state_timer != 0 && current_target->is_alive() != 0) {
-            if (is_tower_variant() != 0) {
-                if (is_player_entity_id(current_target->get_entity_id()) != 0) {
+        } else if (state_step == 0x19 && state_timer != 0 && current_target->is_alive()) {
+            if (is_tower_variant()) {
+                if (is_player_entity_id(current_target->get_entity_id())) {
                     send_6x2F_change_player_hp(entity_id, current_target->get_entity_id(), 1);
                 }
             } else {

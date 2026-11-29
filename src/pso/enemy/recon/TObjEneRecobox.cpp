@@ -283,7 +283,7 @@ TObjEneRecobox::~TObjEneRecobox() {
 }
 
 void TObjEneRecobox::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->update_demo_mode();
         return;
     }
@@ -497,7 +497,7 @@ void TObjEneRecobox::state_closed(s32 reason) {
         set_next_mode(2);
         return;
     case 3:
-        if (acquire_target(500.0f) != 0 && can_spawn_recons() != 0) {
+        if (acquire_target(500.0f) != 0 && can_spawn_recons()) {
             transition_enemy_state(3);
         }
         break;
@@ -540,7 +540,7 @@ void TObjEneRecobox::handle_action_state(s32 reason) {
         set_next_mode(2);
         return;
     case 3:
-        if (is_out_of_range() != 0) {
+        if (is_out_of_range()) {
             transition_enemy_state(5);
         }
     case 5:
@@ -629,7 +629,7 @@ s32 TObjEneRecobox::is_below_child_limit(u16 id) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         return n < 4;
     }
     return n < 2;
@@ -738,7 +738,7 @@ void TObjEneRecobox::render() {
     s32 camera_mode;
     s32 view_detail;
     s32 fading_in;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         draw_with_debug_info();
         return;
     }
@@ -763,7 +763,7 @@ void TObjEneRecobox::render() {
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
             if ((s16)mode == 1) {
-                if (this->fade.has_visible_opacity() != 0) {
+                if (this->fade.has_visible_opacity()) {
                     if (defer_render() != 0) {
                         model_render_flags = saved_model_render_flags;
                         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

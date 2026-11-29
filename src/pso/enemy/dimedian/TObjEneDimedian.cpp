@@ -216,7 +216,7 @@ void TObjEneDimedian::render() {
         return;
     }
     fading = 0;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         camera_fades[camera].update();
         fading = camera_fades[camera].updateFromCamera(&body_center);
     }
@@ -240,7 +240,7 @@ void TObjEneDimedian::render() {
         }
         toggle_particle_effect();
         if (appearing == 1) {
-            if (body_fade.has_visible_opacity() != 0) {
+            if (body_fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -409,7 +409,7 @@ void TObjEneDimedian::free_boss_objects() {
 void TObjEneDimedian::load_resources() {
     BmlModelEntry *models;
     s32 i;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         dimedian_resource_ptr = load_enemy_bml_resource_named(&dimedian_resource_descriptor, dimedian_a_bml_filename);
     } else {
         dimedian_resource_ptr = new BmlResource(1, &dimedian_resource_descriptor, 0, 0, NULL);
@@ -501,7 +501,7 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     add_flags_2e4(8);
     actorFlags |= 0x40000;
     corpse_sink_limit = -4.0f;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         switch (subtype) {
         case 0:
         default:

@@ -191,7 +191,7 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_zero_vector.x = 0.0f;
     re4_sorcerer_zero_vector.y = 0.0f;
     re4_sorcerer_zero_vector.z = 0.0f;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor, "bm_ene_re4_sorcerer_a.bml");
     } else {
         sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
@@ -308,12 +308,12 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
 void TObjEneRe4Sorcerer::run_task() {
     s32 i;
     TObjCollidable *p;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
     if (update_status_effects() != 4) {
-        if (is_enemy_entity_id(target_id) != 0 && find_entity_by_id(target_id) == NULL) {
+        if (is_enemy_entity_id(target_id) && find_entity_by_id(target_id) == NULL) {
             ((TObjEneDD_ST *)(this))->enemy_clear_target();
         }
         update_action_state();
@@ -403,7 +403,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     int i;
     void *o1;
     void *o2;
-    if (this->is_confused() != 0) {
+    if (this->is_confused()) {
         best = range_sq;
         id = 0xFFFF;
         o1 = find_entity_by_id(this->bit_ids[0]);
@@ -412,7 +412,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         n = first + TObjEneDD::get_enemy_count();
         for (i = first; i < n; i++) {
             p = (TObjChara *)TObjPlayer::get_player_data(i);
-            if (p != this && p != o1 && p != o2 && ((TObjBase *)p)->is_alive() != 0) {
+            if (p != this && p != o1 && p != o2 && ((TObjBase *)p)->is_alive()) {
                 d = horizontal_distance_squared(&this->body_center, &p->position);
                 if (d < best && csnLookAt(&this->body_center, &p->body_center) == 0) {
                     id = p->get_entity_id();
@@ -431,9 +431,9 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     m = TLobby::get_game_mode();
     for (j = 0; j < m; j++) {
         q = (TObjChara *)TObjPlayer::get_player_data(j);
-        if (((TObjBase *)q)->is_alive() != 0) {
+        if (((TObjBase *)q)->is_alive()) {
             e = horizontal_distance_squared(&this->body_center, &q->body_center);
-            if (is_target_ranger(q) != 0) {
+            if (is_target_ranger(q)) {
                 if (e < ranger_range_sq && is_target_unobstructed_from(q) != 0) {
                     ranger_range_sq = e;
                     tA = q->get_entity_id();
@@ -555,7 +555,7 @@ void TObjEneRe4Sorcerer::enable_hits() {
 }
 
 s32 TObjEneRe4Sorcerer::check_shield(TObjChara *target) {
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         return target->hp < target->get_hpmax();
     }
     return target->hp < (target->get_hpmax() / 4);
@@ -563,7 +563,7 @@ s32 TObjEneRe4Sorcerer::check_shield(TObjChara *target) {
 
 s32 TObjEneRe4Sorcerer::update_farthest_target(TObjChara *player, f32 *farthest) {
     f32 distance;
-    if (player->is_alive() != 0 && check_shield(player) != 0) {
+    if (player->is_alive() && check_shield(player)) {
         distance = horizontal_distance_squared(&position, &player->position);
         if ((distance <= 40000.0f) && (distance > *farthest)) {
             *farthest = distance;
@@ -634,14 +634,14 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
             targets.count = 1;
             targets.records[0].id = current_target->get_entity_id();
             targets.records[0].flag = 0;
-            if (TObjEneDD::check_v2_mode() != 0) {
+            if (TObjEneDD::check_v2_mode()) {
                 TTecGrants::create(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
             } else if (get_episode() == EPISODE_2) {
                 TTecGiZonde::create(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
             } else {
                 TTecRaFoie::create_ex(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
             }
-        } else if (TObjEneDD::check_v2_mode() != 0) {
+        } else if (TObjEneDD::check_v2_mode()) {
             TTecMegid::create(this, src, &current_target->position, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[7]));
         } else {
             VecCopy(&v, &current_target->position);
@@ -657,7 +657,7 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
 s32 TObjEneRe4Sorcerer::cast_resta() {
     Vec *spell_data;
 
-    if (current_target->is_alive() != 0) {
+    if (current_target->is_alive()) {
         TObjEneRe4Bit *bit = (TObjEneRe4Bit *)find_entity_by_id(bit_ids[0]);
         if (bit != NULL) {
             spell_data = bit->get_spell_data();
@@ -942,7 +942,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         step = this->state_step;
         switch (step) {
         case 0:
-            if ((bit != NULL) && (bit->can_cast() != 0)) {
+            if ((bit != NULL) && bit->can_cast()) {
                 this->state_timer = 0;
                 if (this->try_attack(10000.0f, 10000.0f) == 0) {
                     this->state_step = 4;
@@ -966,7 +966,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
             this->create_effect();
             break;
         case 1:
-            if ((bit != NULL) && (bit->can_cast() == 0)) {
+            if ((bit != NULL) && !bit->can_cast()) {
                 this->state_step = 5;
             } else if (this->state_timer >= 0x5A) {
                 this->requested_action = 3;
@@ -1035,7 +1035,7 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
         behavior_flags &= ~2;
         ((TObjEneDD_ST *)(this))->enemy_clear_target();
         init_float_params();
-        if (is_confused() != 0) {
+        if (is_confused()) {
             state_timer = 3;
         } else {
             state_timer = 0;
@@ -1067,7 +1067,7 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
             }
             break;
         case 0:
-            if (check_shield(this) != 0) {
+            if (check_shield(this)) {
                 current_target = this;
                 state_timer = 2;
             } else {
@@ -1133,9 +1133,9 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
         step = this->state_step;
         switch (step) {
         case 0:
-            if ((bit != NULL) && (bit->can_cast() != 0)) {
+            if ((bit != NULL) && bit->can_cast()) {
                 this->state_timer = 0;
-                if (this->current_target->is_alive() != 0) {
+                if (this->current_target->is_alive()) {
                     if (this->current_target != this) {
                         this->enemy_copy_target_destination();
                         this->update_velocity();
@@ -1162,7 +1162,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
             }
             break;
         case 1:
-            if ((bit != NULL) && (bit->can_cast() == 0)) {
+            if ((bit != NULL) && !bit->can_cast()) {
                 this->state_step = 5;
             } else if ((f32)this->state_timer >= 90.0f) {
                 this->requested_action = 4;

@@ -314,7 +314,7 @@ void TObjEnePanarms::destroy_handles() {
 
 void TObjEnePanarms::run_task() {
     PanarmsStateFn update;
-    if (this->state != 0 && check_demo_mode() != 0) {
+    if (this->state != 0 && check_demo_mode()) {
         set_state(0);
     }
     check_half_dying();
@@ -660,7 +660,7 @@ s32 TObjEnePanarms::check_half_dying() {
     case 11:
         return 0;
     default:
-        if (this->halves[0]->is_dying() != 0 || this->halves[1]->is_dying() != 0) {
+        if (this->halves[0]->is_dying() || this->halves[1]->is_dying()) {
             set_state(10);
             return 1;
         }
@@ -687,7 +687,7 @@ void TObjEnePanarms::run_miss_reaction() { this->actorFlags &= 0xfffffeff; }
 
 void TObjEnePanarms::enter_idle() { this->shadow_visible = 1; this->visible = 1; }
 
-void TObjEnePanarms::try_activate() { if (check_demo_mode() == 0) { set_state(1); } }
+void TObjEnePanarms::try_activate() { if (!check_demo_mode()) { set_state(1); } }
 
 void TObjEnePanarms::enter_wait_hidden() {
     VecCopy(&this->position, &this->home_position);
@@ -803,7 +803,7 @@ void TObjEnePanarms::update_move() {
         try_warp_to_position(&pos);
     }
     if (get_state_flag() == 0) {
-        if (is_far_from_players() != 0) {
+        if (is_far_from_players()) {
             set_state(1);
             return;
         }
@@ -853,17 +853,17 @@ void TObjEnePanarms::enter_dead() {
     play_sound_effect(this->remap_sound_for_area(0x4003B836), &this->draw_positions[1], 0, 0);
     play_sound_effect(this->remap_sound_for_area(0x4003BB35), &this->draw_positions[3], 0, 0);
     if (this->visible != 0) {
-        if (this->halves[0]->is_dying() == 0) {
+        if (!this->halves[0]->is_dying()) {
             this->halves[0]->reset_split();
         }
-        if (this->halves[1]->is_dying() == 0) {
+        if (!this->halves[1]->is_dying()) {
             this->halves[1]->reset_split();
         }
     } else {
-        if (this->halves[0]->is_dying() == 0) {
+        if (!this->halves[0]->is_dying()) {
             this->halves[0]->die_with_body();
         }
-        if (this->halves[1]->is_dying() == 0) {
+        if (!this->halves[1]->is_dying()) {
             this->halves[1]->die_with_body();
         }
     }
@@ -1050,10 +1050,10 @@ void TObjEnePanarms::enter_separated() {
     this->state_timer = 0x384;
     this->has_split = 1;
     play_sound_effect(this->remap_sound_for_area(0x4003BC2E), &this->position, 0, 0);
-    if (this->halves[0]->is_dying() == 0) {
+    if (!this->halves[0]->is_dying()) {
         this->halves[0]->start_split();
     }
-    if (this->halves[1]->is_dying() == 0) {
+    if (!this->halves[1]->is_dying()) {
         this->halves[1]->start_split();
     }
 }
@@ -1061,18 +1061,18 @@ void TObjEnePanarms::enter_separated() {
 void TObjEnePanarms::update_separated() {
     s32 timer;
     this->hp = (s16) (this->halves[0]->hp + this->halves[1]->hp);
-    if ((this->halves[0]->is_dead() != 0) && (this->halves[1]->is_dead() != 0)) {
+    if (this->halves[0]->is_dead() && this->halves[1]->is_dead()) {
         this->send_entity_set_flags();
         queue_destruction();
         return;
     }
-    if (this->halves[0]->is_dying() == 0) {
+    if (!this->halves[0]->is_dying()) {
         switch (this->halves[1]->is_dying()) {
         case 0:
         this->state_timer = (this->state_timer - 1);
         timer = this->state_timer;
         if (timer == 0) {
-            if ((this->halves[0]->is_attacking() != 0) || (this->halves[1]->is_attacking() != 0)) {
+            if (this->halves[0]->is_attacking() || this->halves[1]->is_attacking()) {
                 this->state_timer += 15.0f;
                 return;
             }
@@ -1082,7 +1082,7 @@ void TObjEnePanarms::update_separated() {
             return;
         }
         if (timer < 0) {
-            if ((this->halves[0]->is_slide_in_done() != 0) && (this->halves[1]->is_slide_in_done() != 0)) {
+            if (this->halves[0]->is_slide_in_done() && this->halves[1]->is_slide_in_done()) {
                 if ((this->halves[0]->get_state_flag() != 0) || (this->halves[1]->get_state_flag() != 0)) {
                     this->state_timer = -1;
                     return;
@@ -1115,7 +1115,7 @@ void TObjEnePanarms::enter_merge() {
 
 void TObjEnePanarms::update_merge() {
 
-    if ((this->halves[0]->is_dying() != 0) || (this->halves[1]->is_dying() != 0)) {
+    if (this->halves[0]->is_dying() || this->halves[1]->is_dying()) {
         set_state(0xA);
         return;
     }

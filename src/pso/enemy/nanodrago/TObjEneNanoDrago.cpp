@@ -380,7 +380,7 @@ void TObjEneNanoDrago::render() {
         if (check_demo_mode() == 1) {
             draw_chunk_object(model);
         } else if (behavior_flags & 4) {
-            if (appearFade.has_visible_opacity() != 0) {
+            if (appearFade.has_visible_opacity()) {
                 appearFade.set_flags_and_apply_damage_color();
                 if (viewDetail == 1) {
                     draw();
@@ -428,7 +428,7 @@ void TObjEneNanoDrago::update_idle_state() {
     case 1:
         advance_animation();
         wander_around(&home_position, parameters[1]);
-        if (is_passing_frame(4.0f) != 0 || is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
         state_timer = state_timer - 1;
@@ -483,7 +483,7 @@ void TObjEneNanoDrago::update_circling_state() {
     case 1:
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
-        if (is_passing_frame(4.0f) != 0 || is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
             play_sound_effect(0x4003AD23, (Vec *)&position, 0, 0);
         }
         if (target != NULL) {
@@ -521,7 +521,7 @@ void TObjEneNanoDrago::update_circling_state() {
         enemy_wander_home(speed, 100.0f, 50.0f, movementParameters->turn_speed);
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
-        if (is_passing_frame(4.0f) != 0 || is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
             play_sound_effect(0x4003AD23, (Vec *)&position, 0, 0);
         }
         wanderDistance += speed;
@@ -666,7 +666,7 @@ void TObjEneNanoDrago::update_multi_beam_state() {
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
-        if (is_passing_frame(4.0f) != 0 || is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
         if (find_nearest_visible_player(this, NULL, 50.0f) != 0xFFFF) {
@@ -728,7 +728,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 flightHeight += 2.2f;
             }
             update_collisions();
-            if (is_action_passing_frame(6, 22.0f) != 0) {
+            if (is_action_passing_frame(6, 22.0f)) {
                 spawn_particle_effect(&position, 0xF0);
                 play_sound_effect(0x4003AD20, &position, 0, 0);
             }
@@ -741,7 +741,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 velocity.z = 0.0f;
                 velocity.x = 0.0f;
             }
-            if (is_passing_frame(10.0f) != 0) {
+            if (is_passing_frame(10.0f)) {
                 spawn_particle_effect(&position, 0xF0);
                 play_sound_effect(0x4003AD20, &position, 0, 0);
             }
@@ -774,7 +774,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 spawn_particle_effect(&position, 0xF0);
             }
         }
-        if (is_action_passing_frame(8, 42.0f) != 0) {
+        if (is_action_passing_frame(8, 42.0f)) {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
         check_object_collisions();
@@ -1002,7 +1002,7 @@ void TObjEneNanoDrago::request_growth() {
 void TObjEneNanoDrago::update_proximity_state() {
     switch (mode) {
     case 0:
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != 0xFFFF) {
                 select_nearest_target(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {
@@ -1101,7 +1101,7 @@ s32 TObjEneNanoDrago::collect_beam_targets() {
     beamTargetCount = 0;
     for (i = 0; i < registered_player_count + registered_enemy_count; i++) {
         candidate = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(candidate) != 0) {
+        if (TObjCollidable::is_valid_and_active(candidate)) {
             add_target_in_front_arc(candidate);
         }
     }

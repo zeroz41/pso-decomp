@@ -227,13 +227,13 @@ void TObjEneBalClawClaw::update_attack_distance_state() {
     s32 prev;
     TObjChara *chased;
 
-    if (is_actor_cadence_frame(0x1E) != 0) {
+    if (is_actor_cadence_frame(0x1E)) {
         find_target_in_range(250.0f);
     }
     switch (mode) {
     case 8:
     case 0:
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             if (target != NULL) {
                 update_if_active(1);
                 range_band = 2;
@@ -418,7 +418,7 @@ void TObjEneBalClawClaw::update_attack() {
         }
         update_enemy_wander_move(this, target->body_center, 1, 0.7f);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
-        if (is_passing_frame(8.0f) != 0) {
+        if (is_passing_frame(8.0f)) {
             play_sound_effect(0x4003B032, &position, 0, 0);
             if (target->select_melee_contact_body(this, 1.0f) != 0) {
                 target->apply_knockback_from_attacker(this, 3.0f);
@@ -517,7 +517,7 @@ void TObjEneBalClawClaw::render() {
                 rotate_matrix_x(0, rotation.x);
                 rotate_matrix_y(0, rotation.y);
                 if (behavior_flags & 4) {
-                    if (fade.has_visible_opacity() != 0) {
+                    if (fade.has_visible_opacity()) {
                         fade.set_flags_and_apply_damage_color();
                         visible = 1;
                         if (defer_render() != 0) {

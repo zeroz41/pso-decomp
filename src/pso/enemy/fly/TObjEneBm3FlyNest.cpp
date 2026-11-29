@@ -233,7 +233,7 @@ void TObjEneBm3FlyNest::load_resources() {
     TObjEneBm3FlyNest_attachment_point_ptr = NULL;
     bm3_fly_nest_sample_cursor = NULL;
     bm3_fly_nest_attachment_index = 0;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         bm3_fly_nest_bml = load_enemy_bml_resource_named(&bm3_fly_nest_resource_desc, "bm_ene_bm3_fly_a.bml");
     } else {
         bm3_fly_nest_bml = load_enemy_bml_resource(&bm3_fly_nest_resource_desc);
@@ -336,7 +336,7 @@ TObjEneBm3FlyNest::~TObjEneBm3FlyNest() {
 #pragma push
 #pragma fp_contract on
 void TObjEneBm3FlyNest::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         init();
         return;
     }
@@ -406,7 +406,7 @@ void TObjEneBm3FlyNest::run_death_reaction() {
 void TObjEneBm3FlyNest::run_hit_reaction() {
     s16 m;
 
-    if ((mode == 3) && (TObjEneDD::check_v2_mode() != 0)) {
+    if ((mode == 3) && TObjEneDD::check_v2_mode()) {
         clear_attack_receipts();
         return;
     }
@@ -616,7 +616,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
             }
             break;
         case 1:
-            if (is_passing_frame(15.0f) != 0) {
+            if (is_passing_frame(15.0f)) {
                 step = 2;
             }
             break;
@@ -649,7 +649,7 @@ void TObjEneBm3FlyNest::state_wait(s32 reason) {
         replenish_interval = 0x96;
         return;
     case 3:
-        if (has_pending_spawns() != 0) {
+        if (has_pending_spawns()) {
             transition_enemy_state(3);
         }
         break;
@@ -680,7 +680,7 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
         break;
     case 0:
         advance_animation();
-        if (is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(15.0f)) {
             spawn_child();
             pending_spawns = pending_spawns - 1;
         }
@@ -711,12 +711,12 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         break;
     case 0:
         advance_animation();
-        if ((is_passing_frame(10.0f) != 0) || (is_passing_frame(28.0f) != 0)) {
+        if (is_passing_frame(10.0f) || is_passing_frame(28.0f)) {
             play_sound_effect(remap_sound_for_area(0x4003B72A), &position, 0, 0);
         }
-        if (is_passing_frame(9.0f) != 0) {
+        if (is_passing_frame(9.0f)) {
             spawn_particle_effect(&position, 0xF0);
-        } else if (is_passing_frame(27.0f) != 0) {
+        } else if (is_passing_frame(27.0f)) {
             angle = rotation.y - 0x4000;
             VecCopy(&pos, &position);
             pos.x += 16.0f * sin_table_lookup(angle);
@@ -752,7 +752,7 @@ void TObjEneBm3FlyNest::update_state(s32 reason) {
     case 5:
         break;
     case 3:
-        if (has_pending_spawns() != 0) {
+        if (has_pending_spawns()) {
             transition_enemy_state(6);
             return;
         }
@@ -782,7 +782,7 @@ void TObjEneBm3FlyNest::state_spawn(s32 reason) {
     case 1:
         break;
     case 0:
-        if (is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(15.0f)) {
             spawn_child();
             pending_spawns = pending_spawns - 1;
         }
@@ -975,7 +975,7 @@ void TObjEneBm3FlyNest::render() {
     s32 res;
     s32 visible;
     f32 t;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_with_state_debug();
         return;
     }

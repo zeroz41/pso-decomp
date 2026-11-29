@@ -362,7 +362,7 @@ TObjEneMe3Stelth::~TObjEneMe3Stelth() {
 }
 void TObjEneMe3Stelth::run_task() {
     s32 flags;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         setup_move();
         return;
     }
@@ -404,7 +404,7 @@ void TObjEneMe3Stelth::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
 }
 void TObjEneMe3Stelth::setup_move_bounds() {
-    if (starts_stealthed() != 0) {
+    if (starts_stealthed()) {
         stealthed = 1;
     } else {
         stealthed = 0;
@@ -477,17 +477,17 @@ s32 TObjEneMe3Stelth::is_in_sword_range(f32) {
 #pragma pop
 void TObjEneMe3Stelth::attack_and_unequip() {
     s32 near = is_passing_frame(23.0f);
-    if (is_passing_frame(15.0f) == 0 && near == 0) {
+    if (!is_passing_frame(15.0f) && near == 0) {
         return;
     }
     if (enemy_check_target_valid() != 0 && current_target->select_melee_contact_body(this, 1.0f) != 0) {
         f32 d = current_target->receive_physical_attack(this, 1.0f);
         current_target->apply_knockback_from_attacker(this, 3.0f);
         if (d > 0.0f) {
-            if (is_alternate_variant() != 0) {
+            if (is_alternate_variant()) {
                 TObjPlayer *t = (TObjPlayer *)current_target;
                 TItem *held;
-                if (t->is_locally_controlled() != 0 && (held = t->get_equipped_weapon()) != 0) {
+                if (t->is_locally_controlled() && (held = t->get_equipped_weapon()) != 0) {
                     t->send_6x26_unequip_item(held->get_item_id());
                     t->get_hand_joint_position(&hand_position);
                     spawn_particle_effect(&hand_position, 0x1D0);
@@ -557,7 +557,7 @@ s32 TObjEneMe3Stelth::is_alternate_variant() {
     return texture_variant >= 1;
 }
 void TObjEneMe3Stelth::init_variant() {
-    if (is_alternate_variant() != 0) {
+    if (is_alternate_variant()) {
         texlist = &me3_stelth_alternate_texture_list;
         initialize_enemy_state(0x3F);
         variant_index = 1;
@@ -648,7 +648,7 @@ void TObjEneMe3Stelth::state_reset(s32 reason) {
         set_intangible();
         behavior_flags |= 2;
         behavior_flags &= ~1;
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             behavior_flags &= ~0x10000;
         }
         state_step = 0;
@@ -1015,7 +1015,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
                 ang = this->rotation.y;
             }
             this->rotation.y = approach_angle_limited(this->rotation.y, ang, 0x1000);
-            if (this->is_passing_frame(10.0f) != 0) {
+            if (this->is_passing_frame(10.0f)) {
                 this->state_step = 2;
             }
             this->update_ground_contact();
@@ -1065,7 +1065,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
             break;
         case 4:
             this->advance_animation();
-            if (this->is_passing_frame(25.0f) != 0) {
+            if (this->is_passing_frame(25.0f)) {
                 if (this->enemy_check_target_valid() != 0) {
                     if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
                         this->current_target->receive_physical_attack(this, 1.0f);
@@ -1195,7 +1195,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
                 return;
             }
             if (this->random_ratio() <= this->technique_chance) {
-                if (this->is_alternate_variant() != 0) {
+                if (this->is_alternate_variant()) {
                     if (this->random_ratio() > me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
                         this->transition_enemy_state(0x10);
                         return;
@@ -1275,7 +1275,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case 0:
             if (get_flag_b4() != 0) {
                 create_resta_effect();
-                if (TObjEneDD::check_v2_mode() != 0) {
+                if (TObjEneDD::check_v2_mode()) {
                     state_step = 2;
                 } else {
                     state_step = 1;
@@ -1425,7 +1425,7 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (is_passing_frame(18.0f) != 0 || is_passing_frame(28.0f) != 0) {
+            if (is_passing_frame(18.0f) || is_passing_frame(28.0f)) {
                 play_sound_effect(0x3A836, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
             }
             if (get_flag_b4() != 0) {
@@ -1436,9 +1436,9 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
                 ofs.z = 20.0f;
                 rotate_y_and_translate(&ofs, &position, rotation.y);
                 spawn_effect_f8(&ofs, 0x14);
-            } else if (is_passing_frame(2.0f) != 0) {
+            } else if (is_passing_frame(2.0f)) {
                 behavior_flags |= 8;
-            } else if (is_passing_frame(6.0f) != 0) {
+            } else if (is_passing_frame(6.0f)) {
                 behavior_flags &= ~8;
                 stealthed = 0;
             }
@@ -1494,7 +1494,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
             this->behavior_flags |= 0x40000;
             this->set_indexed_flags(0, 0x8000000);
             if (this->random_ratio() <= this->technique_chance) {
-                if (this->is_alternate_variant() != 0) {
+                if (this->is_alternate_variant()) {
                     if (this->random_ratio() > me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
                         this->transition_enemy_state(0x10);
                     } else {
@@ -1573,7 +1573,7 @@ void TObjEneMe3Stelth::add_instance(NJS_OBJECT *node) {
 void TObjEneMe3Stelth::render() {
     s32 mode;
     s32 draw;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         draw_with_debug_info();
         return;
     }
@@ -1723,12 +1723,12 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
     NJS_MOTION *motion;
     f32 frame;
     if (get_target_info() != 0) {
-        if (starts_stealthed() != 0) {
+        if (starts_stealthed()) {
             debug_printf_at(pack_debug_text_position(0, 2), stelth_debug_stelth_enable);
         } else {
             debug_printf_at(pack_debug_text_position(0, 2), stelth_debug_stelth_disable);
         }
-        if (is_angle_in_range() != 0) {
+        if (is_angle_in_range()) {
             debug_printf_at(pack_debug_text_position(0xF, 2), stelth_debug_appear_ground);
         } else {
             debug_printf_at(pack_debug_text_position(0xF, 2), stelth_debug_appear_roof);
@@ -1737,7 +1737,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
         queue_debug_text(pack_debug_text_position(0, 3), (char *)stelth_debug_stelth_on);
         queue_debug_text(pack_debug_text_position(0, 6), (char *)stelth_debug_stelth_off);
         queue_debug_text(pack_debug_text_position(0, 5), (char *)stelth_debug_warp);
-        if (is_alternate_variant() != 0) {
+        if (is_alternate_variant()) {
             debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_spigell);
         } else {
             debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_berill);
@@ -1832,7 +1832,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         } else if (is_split_screen()) {
             switch (this->state_step) {
             case 0:
-                if (this->is_passing_frame(4.0f) != 0) {
+                if (this->is_passing_frame(4.0f)) {
                     this->behavior_flags |= 8;
                     this->fade.reset_obstruction_fade();
                     this->state_step = 1;
@@ -1846,10 +1846,10 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
                 }
                 break;
             }
-        } else if (this->is_passing_frame(25.0f) != 0) {
+        } else if (this->is_passing_frame(25.0f)) {
             this->behavior_flags |= 8;
             this->stealthed = 1;
-        } else if (this->is_passing_frame(29.0f) != 0) {
+        } else if (this->is_passing_frame(29.0f)) {
             this->behavior_flags &= ~8;
         }
         this->update_ground_contact();
@@ -1886,7 +1886,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         } else if (is_split_screen()) {
             switch (this->state_step) {
             case 0:
-                if (this->is_passing_frame(4.0f) != 0) {
+                if (this->is_passing_frame(4.0f)) {
                     this->behavior_flags |= 8;
                     NJS_ARGB q = me3_stelth_offset_vec;
                     this->fade.copy_color(&q);
@@ -1901,9 +1901,9 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
                 }
                 break;
             }
-        } else if (this->is_passing_frame(4.0f) != 0) {
+        } else if (this->is_passing_frame(4.0f)) {
             this->behavior_flags |= 8;
-        } else if (this->is_passing_frame(6.0f) != 0) {
+        } else if (this->is_passing_frame(6.0f)) {
             this->behavior_flags &= ~8;
             this->stealthed = 0;
         }
@@ -1970,7 +1970,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                 this->state_timer = 0;
                 this->state_step = 2;
             }
-            if (this->is_passing_frame(10.0f) != 0) {
+            if (this->is_passing_frame(10.0f)) {
                 this->advance_animation();
                 push_matrix_from(identity_matrix);
                 post_translate_matrix((f32 *)&this->position);
@@ -2077,7 +2077,7 @@ void TObjEneMe3StelthReal::select_next_attack_state() {
 void TObjEneMe3StelthReal::on_target_lost() {  }
 
 void TObjEneMe3Stelth::spawn_footstep_effects() {
-    if (this->is_passing_frame(12.0f) != 0 || this->is_passing_frame(28.0f) != 0) {
+    if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {
         this->try_spawn_ground_effect(&this->position);
     }
 }
@@ -2085,7 +2085,7 @@ void TObjEneMe3Stelth::spawn_footstep_effects() {
 // Plays the ground effect on motion frame 23, like spawn_footstep_effects. Dead-stripped from the
 // game: only its 23.0f literal remains.
 void TObjEneMe3Stelth::spawn_ground_effect_on_frame_23() {
-    if (is_passing_frame(23.0f) != 0) {
+    if (is_passing_frame(23.0f)) {
         try_spawn_ground_effect(&position);
     }
 }

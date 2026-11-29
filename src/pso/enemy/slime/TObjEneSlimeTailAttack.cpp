@@ -270,7 +270,7 @@ TObjEneSlime::TObjEneSlime(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     copy_set_entry(&spawn_template, set_data);
     child_limit = set_data->child_count;
     if (child_limit < 1) {
-        if (check_demo_mode() != 0) {
+        if (check_demo_mode()) {
             child_limit = 3;
         }
     } else if (child_limit > 4) {
@@ -289,7 +289,7 @@ void TObjEneSlime::run_death_reaction() { this->release_split_slimes(); }
 void TObjEneSlime::run_task() {
     EnemyStateRecord enemy_state;
 
-    if ((check_demo_mode() == 0) && (this->has_no_active_slot() != 0)) {
+    if (!check_demo_mode() && this->has_no_active_slot()) {
         enemy_state.flags = 0x800;
         send_6x0A_enemy_state(&enemy_state);
         exchange_object_state(&enemy_state, (s16)0);
@@ -304,7 +304,7 @@ void TObjEneSlime::render() {
     s32 model_index;
     s32 deferred;
     deferred = this->defer_render();
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         type_offset = (this->state36C * 4) & 4;
         debug_printf_at(0x130020, "TYPE [0/1] : %s", (int) (*(s32 *)((s8 *)((u8 *)slime_debug_label_table + type_offset) + 0)));
         toggle_particle_effect();
@@ -546,8 +546,8 @@ TObjEneSlimeOne::~TObjEneSlimeOne() {
 }
 
 void TObjEneSlimeOne::run_task() {
-    if (check_demo_mode() == 0) {
-        if ((s32)this->state != 13 && (this->parent_slime == 0 || parent_slime->all_parents_unqueued_for_destruction() == 0)) {
+    if (!check_demo_mode()) {
+        if ((s32)this->state != 13 && (this->parent_slime == 0 || !parent_slime->all_parents_unqueued_for_destruction())) {
             set_state(13);
         }
         set_target_flag_bit0();
@@ -573,7 +573,7 @@ void TObjEneSlimeOne::run_task() {
 }
 void TObjEneSlimeOne::render() {
     s32 deferred;
-    if ((check_demo_mode() == 0) && !(this->alpha <= 0.0f) && (this->update_object_view_visibility(500.0f, 20.0f) != 0)) {
+    if (!check_demo_mode() && !(this->alpha <= 0.0f) && (this->update_object_view_visibility(500.0f, 20.0f) != 0)) {
         deferred = this->defer_render();
         if (this->alpha < 1.0f) {
             push_material_fade(this->alpha);
@@ -659,7 +659,7 @@ void TObjEneSlimeOne::run_death_reaction() { if ((s32) this->state != 13) { set_
 void TObjEneSlimeOne::run_hit_reaction() {
     if ((s32) this->state != 0xC) {
         TObjPlayer *player;
-        if (((s32) this->attacker_id < (s32) registered_player_count) && ((player = get_player_by_client_id(attacker_id)) != NULL) && (player->get_attack_stage() == 2) && (parent_slime != NULL) && (parent_slime->all_parents_unqueued_for_destruction() != 0)) {
+        if (((s32) this->attacker_id < (s32) registered_player_count) && ((player = get_player_by_client_id(attacker_id)) != NULL) && (player->get_attack_stage() == 2) && (parent_slime != NULL) && parent_slime->all_parents_unqueued_for_destruction()) {
             parent_slime->try_spawn_child(&this->position);
         }
         this->actorFlags = (s32) (this->actorFlags & 0xFFFFFDFF);
@@ -833,7 +833,7 @@ void TObjEneSlimeOne::update_slime_timer() {
         spawn_particle_effect(&body_center, 0xCD);
     }
     if (animation->is_finished() == 1) {
-        if (this->is_timer_active() != 0) {
+        if (this->is_timer_active()) {
             this->set_state(7);
             return;
         }
@@ -998,7 +998,7 @@ void TObjEneSlimeOne::update_water_bomb_timer() {
         TObjEneSlimeWaterBomb::create(this, this);
     }
     if (--this->state_timer <= 0) {
-        if (this->is_timer_active() != 0) {
+        if (this->is_timer_active()) {
             this->set_state(7);
             return;
         }
@@ -1072,7 +1072,7 @@ void TObjEneSlimeOne::update_tick() {
         spawn_particle_effect(&body_center, 0xE0);
     }
     if (this->motion_flags & 0x10) {
-        if (this->is_timer_active() != 0) {
+        if (this->is_timer_active()) {
             this->set_state(7);
             return;
         }
@@ -1097,7 +1097,7 @@ void TObjEneSlimeOne::update_damage() {
 }
 
 void TObjEneSlimeOne::enter_death() {
-    if (parent_slime != NULL && parent_slime->all_parents_unqueued_for_destruction() != 0) {
+    if (parent_slime != NULL && parent_slime->all_parents_unqueued_for_destruction()) {
         parent_slime->release_child_slot(entity_id);
     }
     this->draw_scale.z = 1.0f;
@@ -1314,7 +1314,7 @@ void TObjEneSlimeWaterBomb::run_task() {
     if (particle != NULL) {
         particle->set_position(&position);
     }
-    if (owner->is_in_water_bomb_states() != 0 || check_hits() != 0) {
+    if (owner->is_in_water_bomb_states() || check_hits() != 0) {
         die = 1;
     }
     {
@@ -1441,7 +1441,7 @@ void TObjEneSlimeTailAttack::run_task() {
             queue_destruction();
             return;
         }
-        if (owner->is_in_water_bomb_states() != 0) {
+        if (owner->is_in_water_bomb_states()) {
             active = 0;
         }
     } else {

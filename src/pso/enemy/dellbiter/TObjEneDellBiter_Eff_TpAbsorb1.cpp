@@ -34,7 +34,7 @@ TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(
     direction.x = sin_table_lookup(source->rotation.y);
     direction.y = 0.0f;
     direction.z = cos_table_lookup(source->rotation.y);
-    if (is_vec_xz_cross_negative(&direction, &displacement) != 0) {
+    if (is_vec_xz_cross_negative(&direction, &displacement)) {
         rotate_xz_pair_by_angle(&direction.x, &direction.z, -0x1800);
     } else {
         rotate_xz_pair_by_angle(&direction.x, &direction.z, 0x1800);
@@ -44,15 +44,15 @@ TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(
 TObjEneDellBiter_Eff_Rush::~TObjEneDellBiter_Eff_Rush() {}
 
 void TObjEneDellBiter_Eff_Rush::run_task() {
-    if (is_player_entity_id(target->get_entity_id()) != 0) {
+    if (is_player_entity_id(target->get_entity_id())) {
         queue_destruction();
         return;
     }
-    if (target->is_alive() == 0) {
+    if (!target->is_alive()) {
         queue_destruction();
         return;
     }
-    if (target->obj_isState2_324() != 0) {
+    if (target->obj_isState2_324()) {
         queue_destruction();
         return;
     }

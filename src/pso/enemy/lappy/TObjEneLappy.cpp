@@ -246,7 +246,7 @@ s32 TObjEneLappy::advance_flee_step() {
     VecCopy(&prev_position, &position);
     VecCopy(&next, &body_center);
     vec3_add_to(&next, &velocity);
-    if (is_actor_cadence_frame(0x1E) != 0) {
+    if (is_actor_cadence_frame(0x1E)) {
         if (csnVector(&body_center, &next, -1) != NULL) {
             return 0;
         }
@@ -285,7 +285,7 @@ s32 TObjEneLappy::advance_flee_step() {
 }
 
 void TObjEneLappy::play_walk_sound() {
-    if ((requested_action == 3) && ((is_passing_frame(10.0f) != 0) || (is_passing_frame(30.0f) != 0))) {
+    if ((requested_action == 3) && (is_passing_frame(10.0f) || is_passing_frame(30.0f))) {
         play_sound_effect(remap_area_sound_id(0x3D20C, 5), &position, 0, 0);
     }
 }
@@ -293,7 +293,7 @@ void TObjEneLappy::run_task_stub() {}
 
 void TObjEneLappy::render() {
     s32 detail;
-    if (test_actor_flags(0x02000000) == 0) {
+    if (!test_actor_flags(0x02000000)) {
         if (this->lappy_flags & LAPPY_NODE_VISIBLE) {
             rappy_visibility_node->evalflags &= ~NJD_EVAL_HIDE;
         } else {
@@ -332,7 +332,7 @@ void TObjEneLappy::render() {
             pop_matrix();
             restore_scene_lighting();
             end_effect_render();
-            if (!(this->actorFlags & 0x800) && (test_actor_flags(0x800000) != 0)) {
+            if (!(this->actorFlags & 0x800) && test_actor_flags(0x800000)) {
                 this->TObjEnemy::draw_ground_shadow(0, 0);
             }
         }
@@ -460,7 +460,7 @@ void TObjEneLappy::update_attacking() {
     case 0:
         enemy_turn_toward_dest(movementParameters->turn_speed);
         apply_actor_gravity(this, NULL, 0.0f);
-        if (is_passing_frame(11.0f) != 0) {
+        if (is_passing_frame(11.0f)) {
             enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
             velocity.y = 0.0f;
             phase = 1;
@@ -473,7 +473,7 @@ void TObjEneLappy::update_attacking() {
         position.z += velocity.z;
         velocity.z *= 0.95f;
         apply_actor_gravity(this, NULL, 0.0f);
-        if (is_passing_frame(14.0f) != 0) {
+        if (is_passing_frame(14.0f)) {
             hit = target;
             if (hit != NULL && hit->select_melee_contact_body(this, 1.0f) != 0) {
                 target->receive_physical_attack(this, 1.0f);
@@ -509,7 +509,7 @@ void TObjEneLappy::update_attacking() {
 
 void TObjEneLappy::run_attack_action() {
     u16 id;
-    if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) && (test_actor_flags(0xA02) == 0) && ((s16) this->mode != 2)) {
+    if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) && !test_actor_flags(0xA02) && ((s16) this->mode != 2)) {
         this->mode = 2;
         this->requested_action = 5;
         this->phase = 0;
@@ -551,7 +551,7 @@ void TObjEneLappy::update_moving() {
             chased = target;
             if (chased != NULL) {
                 dist = update_enemy_wander_move(this, (chased)->body_center, 1, movementParameters->move_speed);
-                if ((test_actor_flags(2) == 0) && (dist < 10000.0f)) {
+                if (!test_actor_flags(2) && (dist < 10000.0f)) {
                     move_phase = 1;
                     pad_398 = 0;
                     random_ratio();
@@ -594,7 +594,7 @@ void TObjEneLappy::update_moving() {
                 move_phase = 4;
                 play_sound_effect(remap_area_sound_id(0x3AF12, 5), &position, 0, 0);
             }
-            if (is_passing_frame(30.0f) != 0) {
+            if (is_passing_frame(30.0f)) {
                 play_sound_effect(remap_area_sound_id(0x3AA11, 5), &position, 0, 0);
             }
             break;
@@ -662,7 +662,7 @@ void TObjEneLappy::run_move_action() {
 void TObjEneLappy::update_idle_state() {
     f32 range;
 
-    if (is_actor_cadence_frame(0x1E) != 0) {
+    if (is_actor_cadence_frame(0x1E)) {
         if ((s8)home_idle_mode != 0) {
             range = 10.0f;
         } else {
@@ -765,7 +765,7 @@ void TObjEneLappy::refresh_target() {
     TObjPlayer *p;
     f32 best;
     f32 d;
-    if (is_actor_cadence_frame(0x1E) != 0) {
+    if (is_actor_cadence_frame(0x1E)) {
         if (actorFlags & 0x1000) {
             if ((frame_timer -= 1.0f) < 0.0f) {
                 targetId = 0xFFFFU;
@@ -773,7 +773,7 @@ void TObjEneLappy::refresh_target() {
             } else {
                 targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             }
-        } else if (test_actor_flags(0x10) != 0) {
+        } else if (test_actor_flags(0x10)) {
             i = 0;
             best_id = 0xFFFF;
             Vec v = lappy_target_zero_vec;
@@ -852,7 +852,7 @@ void TObjEneLappy::run_task() {
     }
     update_prev_position();
     VecCopy(&center, &body_center);
-    if ((test_actor_flags(0x06000000) == 0) && !(lappy_flags & 4)) {
+    if (!test_actor_flags(0x06000000) && !(lappy_flags & 4)) {
         submit_cursor_candidate(this, -1);
     }
     minimap_render_dot(&position, -0x5DB4, 1, 0);
@@ -868,9 +868,9 @@ void TObjEneLappy::run_task() {
             bodies->flags |= 1;
         }
     }
-    if ((test_actor_flags(0x800) != 0) && !(lappy_flags & 2)) {
+    if (test_actor_flags(0x800) && !(lappy_flags & 2)) {
         down_timer++;
-        if ((is_actor_cadence_frame(0x1E) != 0) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == 0xFFFFU) || (down_timer >= 0x384))) {
+        if (is_actor_cadence_frame(0x1E) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == 0xFFFFU) || (down_timer >= 0x384))) {
             start_fleeing();
             requested_action = 9;
         }
@@ -1120,7 +1120,7 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     set_animation(requested_action);
     set_requested_action(requested_action);
     home_idle_mode = idle_mode;
-    if (TObjEneDD::check_v2_mode() != 0 && random_ratio() < 0.033333335f) {
+    if (TObjEneDD::check_v2_mode() && random_ratio() < 0.033333335f) {
         lappy_flags |= 0x400;
     }
     clear_lobby_object_state();

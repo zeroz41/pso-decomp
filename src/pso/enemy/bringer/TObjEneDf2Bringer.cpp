@@ -194,7 +194,7 @@ void TObjEneDf2Bringer::load_resources() {
   bringer_camera_ctrl_target_vec.x = 0.0f;
   bringer_camera_ctrl_target_vec.y = 0.0f;
   bringer_camera_ctrl_target_vec.z = 0.0f;
-  if (TObjEneDD::check_v2_mode() != 0)
+  if (TObjEneDD::check_v2_mode())
   {
     TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource_named(&bm_ene_df2_bringer_resource_descriptor, "bm_ene_df2_bringer_a.bml");
   }
@@ -362,7 +362,7 @@ TObjEneDf2Bringer::~TObjEneDf2Bringer() {
 
 void TObjEneDf2Bringer::run_task() {
     s32 hits;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
@@ -418,7 +418,7 @@ void TObjEneDf2Bringer::apply_parameters() {  }
 void TObjEneDf2Bringer::update_attack_child() {
     Vec *points;
     f32 start;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         start = 7.8f;
     } else {
         start = 10.8f;
@@ -431,7 +431,7 @@ void TObjEneDf2Bringer::update_attack_child() {
         VecCopy(&collider->bodies[1].offset, &points[3]);
         collider->refresh_collision_body_centers();
         AreaAttackContact contact = { 3.0f, 1 };
-        if (is_confused() != 0) {
+        if (is_confused()) {
             contact.contact_flags |= 2;
         }
         collider->call_vt16_with_default(&contact, attack_history);
@@ -454,14 +454,14 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
             if (player == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(player) != 0 && attack_target_history_add(attack_history, player) != 0) {
+            if (obj_is_hit_receivable(player) && attack_target_history_add(attack_history, player) != 0) {
                 DirectAttackPayload h;
                 h.kind = 0;
                 h.power = df2_bringer_params->rush_power;
                 player->receive_direct_attack(this, h, 0, -1, -1);
-                if (is_player_entity_id(player->get_entity_id()) != 0) {
-                    if (TObjEneDD::check_v2_mode() != 0) {
-                        if (player->is_locally_controlled() != 0) {
+                if (is_player_entity_id(player->get_entity_id())) {
+                    if (TObjEneDD::check_v2_mode()) {
+                        if (player->is_locally_controlled()) {
                             TItem *item = player->get_equipped_weapon();
                             if (item != NULL) {
                                 player->send_6x26_unequip_item(item->get_item_id());
@@ -494,13 +494,13 @@ void TObjEneDf2Bringer::spawn_offset_particle() {
 }
 
 void TObjEneDf2Bringer::spawn_particle_if_in_band() {
-    if (is_passing_frame(0.0f) != 0 || is_passing_frame(8.0f) != 0) {
+    if (is_passing_frame(0.0f) || is_passing_frame(8.0f)) {
         spawn_particle_effect(&position, 0xF0);
     }
 }
 
 void TObjEneDf2Bringer::update_if_in_band() {
-    if (is_passing_frame(21.0f) != 0) {
+    if (is_passing_frame(21.0f)) {
         spawn_offset_particle();
     }
 }
@@ -532,7 +532,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive() != 0) {
+        if (player->is_alive()) {
             dist = horizontal_distance_squared(&body_center, &player->position);
             if (dist < 90000.0f && dist > best &&
                 csnLookAt(&body_center, &player->body_center) == NULL) {
@@ -560,7 +560,7 @@ s32 TObjEneDf2Bringer::attack_visible_players() {
     total = 0;
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive() != 0) {
+        if (player->is_alive()) {
             horizontal_distance_squared(&body_center, &player->position);
             if (csnLookAt(&body_center, &player->body_center) == NULL) {
                 dmg = floor_to_float(0.25f * (f32)player->get_actor_tp());
@@ -578,7 +578,7 @@ void TObjEneDf2Bringer::play_move_sound() {
 }
 
 s32 TObjEneDf2Bringer::acquire_target(f32 range) {
-    if (this->is_confused() != 0) {
+    if (this->is_confused()) {
         return select_and_apply_target(range);
     }
     return select_nearest_target(range);
@@ -869,7 +869,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         advance_animation();
         switch (step) {
         case 0:
-            if (is_passing_frame(11.0f) != 0 || is_passing_frame(21.0f) != 0) {
+            if (is_passing_frame(11.0f) || is_passing_frame(21.0f)) {
                 spawn_offset_particle();
             }
             if (get_flag_b4() != 0) {
@@ -893,7 +893,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 hit = 1;
             }
             move_clamped_on_ground(destination_direction.x, destination_direction.z, df2_bringer_params->rush_speed);
-            if (has_move_failures(1) != 0) {
+            if (has_move_failures(1)) {
                 hit = 1;
             }
             update_enemy_collision_flags();
@@ -987,7 +987,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
         twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, 0x2000);
         switch (counter) {
         case 0:
-            if (is_passing_frame(11.0f) != 0) {
+            if (is_passing_frame(11.0f)) {
                 spawn_offset_particle();
             }
             points = df2_bringer_trail_buffer->lookup(frame);
@@ -1002,7 +1002,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
                 attack_trail->add_segment(&edge[0], &edge[1]);
             }
             update_attack_child();
-            if (is_passing_frame(10.8f) != 0) {
+            if (is_passing_frame(10.8f)) {
                 play_sound_effect(remap_sound_for_area(0x4003A30C), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
@@ -1104,12 +1104,12 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                     step = 4;
                 }
             } else {
-                if (is_passing_frame(8.0f) != 0) {
+                if (is_passing_frame(8.0f)) {
                     Vec v = position;
                     v.y += 8.0f;
                     new TObjEneDf2BringerRing(this, &v, 100.0f);
                 }
-                if (is_passing_frame(12.0f) != 0) {
+                if (is_passing_frame(12.0f)) {
                     drained_tp = attack_visible_players();
                     play_sound_effect(remap_sound_for_area(0x4003B20B), &position, 0, 0);
                 }
@@ -1140,7 +1140,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
             break;
         case 2:
             if (get_flag_b4() != 0) {
-                if (TObjEneDD::check_v2_mode() != 0) {
+                if (TObjEneDD::check_v2_mode()) {
                     counter++;
                     if (counter < 3) {
                         if (target_farthest_visible_player() != 0) {
@@ -1166,7 +1166,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                     status_flags &= ~8;
                 }
             }
-            if (is_passing_frame(14.0f) != 0) {
+            if (is_passing_frame(14.0f)) {
                 f32 spd = (f32)df2_bringer_params->shot_speed;
                 if (drained_tp > 150) {
                     spd *= 2.0f;
@@ -1298,7 +1298,7 @@ void TObjEneDf2Bringer::render() {
     GinjaTextureState *saved_texture;
     s32 view;
     s32 i;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }
