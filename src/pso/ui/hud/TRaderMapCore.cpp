@@ -1329,7 +1329,7 @@ void TRaderMapCore::hide_radar() {
 void TRaderMapCore::reset_counter() { this->target_player = 0; }
 
 s32 TRaderMapCore::should_show_map(void) {
-    if ((is_split_screen_active() == 1) && (is_game_quest_active() == 0)) {
+    if ((is_split_screen_active() == 1) && !is_game_quest_active()) {
         return 0;
     }
     return is_technique_ready();

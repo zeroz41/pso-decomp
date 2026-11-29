@@ -73,7 +73,7 @@ void TTecSifta::apply_to_player(TObjPlayer *player) {
     if (player->is_script_controlled() == 0) {
         hit.kind = 9;
         hit.power = params.power;
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 9);
         }
         player->receive_direct_attack(source, hit, 0, 0xD, -1);

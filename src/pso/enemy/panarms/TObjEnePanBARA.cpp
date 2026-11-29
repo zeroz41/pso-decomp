@@ -392,7 +392,7 @@ void TObjEnePanBARA::render() {
         return;
     }
     camera_mode = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         camera_mode = TCameraCtrl::get_camera_mode();
     }
     toggle_particle_effect();

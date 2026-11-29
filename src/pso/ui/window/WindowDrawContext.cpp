@@ -169,7 +169,7 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
     this->open_tick = 0;
     this->color = -1;
     this->depth = depth;
-    if (!(flags & 0x1000) && is_split_screen() != 0) {
+    if (!(flags & 0x1000) && is_split_screen()) {
         cam = TCameraCtrl::get_camera_no();
         if (cam != 100) {
             adjust_pos_for_split_screen((NJS_POINT2 *)pivot, cam);
@@ -193,7 +193,7 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
 
 void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
     const NJS_POINT2 *p;
-    if (is_split_screen() == 0 || view == 0x64) {
+    if (!is_split_screen() || view == 0x64) {
         return;
     }
     p = get_viewport_offset(view);

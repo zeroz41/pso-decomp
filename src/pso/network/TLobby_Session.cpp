@@ -176,7 +176,7 @@ FloorResourceCallbacks field_resource_callbacks[4] = {
 
 void TLobby::create_tasks() {
     create_area_fog_ctrl();
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         new TCameraCapturePass(tl_particlemodel, 1);
         new TCameraCapturePass(tl_particlemodel, 0);
         new TDeferredRenderQueue(tl_particlemodel);

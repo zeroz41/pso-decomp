@@ -203,7 +203,7 @@ TObjEneDolmOlm::~TObjEneDolmOlm() {
 void TObjEneDolmOlm::load_shared_resources() {
     BmlResource *p;
     s32 i;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         p = new BmlResource(1, &dolmolm_low_resource_descriptor, 0, 0, NULL);
         dolm_olm_resource_bundle = p;
     } else {
@@ -333,7 +333,7 @@ void TObjEneDolmOlm::render() {
     if (actorFlags & 0x02000000) {
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         TCameraCtrl::get_camera_mode();
     }
     vis = classify_actor_view_detail(200.0f, 400.0f, 30.0f);

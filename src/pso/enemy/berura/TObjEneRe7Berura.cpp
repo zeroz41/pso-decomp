@@ -1374,12 +1374,12 @@ void TObjEneRe7Berura::render() {
         return;
     }
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     if (status_flags & 1) {
         visible = 0;
-    } else if (is_online() != 0) {
+    } else if (is_online()) {
         visible = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         visible = 1;

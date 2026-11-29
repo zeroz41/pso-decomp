@@ -102,7 +102,7 @@ void TCameraFollow::set_pos_target(Vec *target_offset, Vec *eye_offset, s32 yaw)
 }
 
 s32 TCameraFollow::is_manual_camera_held() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0;
     }
     return ((u32)get_pad_slot(0x12)->held >> 17) & 1;
@@ -122,7 +122,7 @@ void TCameraFollow::update_manual_camera() {
     s16 y;
     s16 t;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return;
     }
     pad = get_pad_slot(0x12);
@@ -175,7 +175,7 @@ void TCameraFollow::rotate_heading_by_stick() {
     f32 mag;
     s16 sx;
     s16 amt;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return;
     }
     pad = &controller_input_state.controllers[0];
@@ -200,7 +200,7 @@ void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 clie
     s32 angle;
     angle = 0x8000;
     player = NULL;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (client_id != 0xFFFF) {
             player = get_player_by_client_id(client_id);
         }
@@ -219,7 +219,7 @@ void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle,
     s32 i;
     s32 yaw;
     if (TCameraCtrl::view_state.controller <= 2 || TCameraCtrl::view_state.controller == 3) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             if (client_id == 0xFFFF) {
                 for (i = 0; i < 4; i++) {
                     camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller + i];
@@ -450,7 +450,7 @@ void TCameraFollow::select_follow_camera_offsets() {
             this->eye_offset.x = follow_camera_default_eye_offsets[0].x;
             this->eye_offset.y = follow_camera_default_eye_offsets[0].y;
             this->eye_offset.z = follow_camera_default_eye_offsets[0].z;
-            if (is_split_screen() != 0 && TCameraCtrl::get_camera_id() == 2) {
+            if (is_split_screen() && TCameraCtrl::get_camera_id() == 2) {
                 this->eye_offset.z *= 1.4f;
                 this->eye_offset.y *= 0.9f;
             }
@@ -467,7 +467,7 @@ void TCameraFollow::update_follow_settings() {
     } else {
         this->eye_rate = 0.67f;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         src = &camera_ctrl_instance->split_pos[TCameraCtrl::get_camera_mode()];
     } else {
         src = &camera_ctrl_instance->pos;
@@ -478,7 +478,7 @@ void TCameraFollow::update_follow_settings() {
         this->follow_flags &= ~4;
     }
     if (this->predict_obstruction() != 0) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             src = &camera_ctrl_instance->split_pos[TCameraCtrl::get_camera_mode()];
         } else {
             src = &camera_ctrl_instance->pos;
@@ -619,7 +619,7 @@ void TCameraFollow::compute_follow_target() {
     x = o.x + this->actor->position.x + 18.0f * d.x;
     y = o.y + this->actor->position.y;
     z = o.z + this->actor->position.z + 18.0f * d.z;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         TCameraCtrl::get_camera_mode();
     }
     this->target.x = x;
@@ -648,7 +648,7 @@ void TCameraFollow::run_task() {
         flags = 0;
         return;
     }
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         TObjPlayer *local;
         local = get_player_by_client_id(local_client_id);
         if (local != NULL) {
@@ -677,7 +677,7 @@ void TCameraFollow::run_task() {
         idle_frames = 0;
         fov = approach_angle_limited(fov, 0x22D8, 0xB6);
     } else if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) {
-        if (is_split_screen() == 0 && test_previous_buttons_packed(&controller_input_state.controllers[3], 0x20000) == 0) {
+        if (!is_split_screen() && test_previous_buttons_packed(&controller_input_state.controllers[3], 0x20000) == 0) {
             fov = approach_angle_limited(fov, 0x36C1, 0xB6);
         }
     } else {

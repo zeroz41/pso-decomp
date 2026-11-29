@@ -17,7 +17,7 @@ const char *rain_ctrl_class_name = rain_ctrl_class_name_string;
 
 
 void TObjRainCtrl::create() {
-    if (is_split_screen_active() == 0) {
+    if (!is_split_screen_active()) {
         new TObjRainCtrl(tl_particle);
     }
 }

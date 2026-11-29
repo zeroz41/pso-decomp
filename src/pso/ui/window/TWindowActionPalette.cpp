@@ -177,7 +177,7 @@ void TWindowActionPalette::run_task() {
     target = TObjPlayer::get_current_target_id();
     if (target == 0xFFFF || target == client_index || player->get_photon_blast_charge() <= 0) {
         if (player->action_palettes.is_primary_first_bank() != 0) {
-            if (is_split_screen() != 0) {
+            if (is_split_screen()) {
                 set_bank_panel_art(3);
             } else {
                 set_bank_panel_art(0);
@@ -216,7 +216,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, ctx->color);
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         corner.x0 = 640.0f - 71.0f * scale;
         corner.y0 = 480.0f - 76.0f * scale;
         corner.x1 = 71.0f + corner.x0;
@@ -341,7 +341,7 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     default:
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         hw = 0.5f * palette->frame_size[0];
         s = palette->scale.x;
         pt.x = s * ((0.5f * e->w + e->x) - hw) + (hw * s + palette->frame_position[0]);

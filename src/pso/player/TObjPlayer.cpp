@@ -571,7 +571,7 @@ void TObjPlayer::update_state() {
         sync_current_area();
         sync_current_floor();
     }
-    if (TObjPlayer::is_online() != 0 && is_local_or_split_screen() != 0) {
+    if (TObjPlayer::is_online() && is_local_or_split_screen() != 0) {
         apply_state_transform();
     }
 }
@@ -746,9 +746,9 @@ void TObjPlayer::place_on_area_entry() {
     ArrivalOverride *e;
     TObjPlayerSet *other;
 
-    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME && TObjPlayer::is_multi_view() == 0 &&
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME && !TObjPlayer::is_multi_view() &&
         this->is_locally_controlled() != 0 && this->has_active_camera_event() == 0 &&
-        this->check_flag(0x100000) == 0 && TObjPlayer::is_in_city() != 0) {
+        this->check_flag(0x100000) == 0 && TObjPlayer::is_in_city()) {
         this->set_state_flags(0x100000);
         this->set_position_from(this->get_offline_city_arrival_position());
         this->rotation.y = get_offline_city_arrival_yaw();
@@ -781,7 +781,7 @@ void TObjPlayer::place_on_area_entry() {
     calc_marker_position(&this->marker_position, this);
     this->set_position_history_entry(0, this->position.x, this->position.z);
     clear_movement_history(&this->movement_history);
-    if (TObjPlayer::is_multi_view() != 0) {
+    if (TObjPlayer::is_multi_view()) {
         reset_cameras_to_actor(this, 0);
     } else if (this->is_local_or_split_screen() != 0) {
         TObjPlayer *player;
@@ -975,7 +975,7 @@ void TObjPlayer::init_collision_body() {
 void TObjPlayer::clear_links() { this->clear_collision_bodies(); }
 
 void TObjPlayer::create_lockon_cursor() {
-    if (is_multi_view() != 0) {
+    if (is_multi_view()) {
         if (this->lock_on_cursor == NULL) {
             this->lock_on_cursor = new TLockOnCursor(this, this->get_entity_id());
         }
@@ -1117,12 +1117,12 @@ void TObjPlayer::reset_motion_fields() {
     reset_action_input();
     this->restore_state_on_area_entry();
     reset_pending_action();
-    if ((this->is_locally_controlled() != 0) && (TObjPlayer::is_in_city() != 0) && (this->check_flag(0x800) == 0) && ((this->test_actor_flags(0x800) != 0) || (this->get_actor_hp() <= 0))) {
+    if ((this->is_locally_controlled() != 0) && TObjPlayer::is_in_city() && (this->check_flag(0x800) == 0) && ((this->test_actor_flags(0x800) != 0) || (this->get_actor_hp() <= 0))) {
         this->clear_actor_flags((u32)(0x800));
         if (TObjPlayer::check_camera_mode() != 0) {
             send_use_medical_center();
         } else {
-            if (is_multi_view() == 0) {
+            if (!is_multi_view()) {
                 this->set_meseta(0);
             }
             send_6x24_teleport_player(this->get_entity_id(), (const Vec *)this->get_hospital_position(), this->get_hospital_yaw());
@@ -5817,7 +5817,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
                     accumulate_damage_stats(&player->battle_score.damage_given, victim, damage);
                 }
             }
-            if (TObjPlayer::is_online() != 0) {
+            if (TObjPlayer::is_online()) {
                 pkt.init();
                 pkt.header.client_id = source->get_entity_id();
                 pkt.target_entity_id = victim->get_entity_id();
@@ -6125,7 +6125,7 @@ s32 TObjPlayer::get_battle_place() {
     int i;
 
     id = get_entity_id();
-    if (is_multi_view() != 0) {
+    if (is_multi_view()) {
         e = get_split_screen_battle_rankings();
     } else {
         e = get_battle_rankings();
@@ -6139,7 +6139,7 @@ s32 TObjPlayer::get_battle_place() {
 }
 
 s32 TObjPlayer::update_movement_by_screen() {
-    if (is_multi_view() != 0) {
+    if (is_multi_view()) {
         return get_battle_ctrl_default();
     }
     return get_ranked_battle_ctrl_value();

@@ -120,7 +120,7 @@ s32 TBoss8Dragon::has_enough_enemies() {
     s32 i;
     s32 count;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 1;
     }
     if (boss8_dragon_leader_part == NULL) {

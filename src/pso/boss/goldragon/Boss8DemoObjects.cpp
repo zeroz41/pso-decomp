@@ -19,7 +19,7 @@ void create_boss8_piller_ctrl(const Vec *position, u16 id, f32 ignored) {
     new TObjBoss8PillerCtrl(tl_05, ignored, position, id);
 }
 void create_boss8_demo_objects(void) {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         new TObjLiveCameraCtrl(tl_05);
     }
     TObjLiveMonitor::create(tl_05);

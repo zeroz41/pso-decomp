@@ -52,7 +52,7 @@ void load_battle_param_entry(void) {
   BattleParameterBank *dst;
   BattleParameterBank *bank;
   name = "BattleParamEntry.dat";
-  if (is_online() != 0)
+  if (is_online())
   {
     name = "BattleParamEntry_on.dat";
   }
@@ -63,7 +63,7 @@ void load_battle_param_entry(void) {
   if (battle_param_episode == EPISODE_2)
   {
     name = "BattleParamEntry_lab.dat";
-    if (is_online() != 0)
+    if (is_online())
     {
       name = "BattleParamEntry_lab_on.dat";
     }

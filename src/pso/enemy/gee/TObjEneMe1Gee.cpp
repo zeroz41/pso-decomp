@@ -137,7 +137,7 @@ void TObjEneMe1Gee::load_resources() {
     gee_camera_ctrl_vec.x = 0.0f;
     v->y = 0.0f;
     v->z = 0.0f;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         me1_gee_resource_bundle = load_enemy_bml_resource(&bm_ene_me1_gee_low_resource_descriptor);
     } else {
         me1_gee_resource_bundle = load_enemy_bml_resource(&bm_ene_me1_gee_resource_descriptor);
@@ -1750,7 +1750,7 @@ void TObjEneMe1Gee::render() {
     }
     if (this->status_flags & 0x400000) {
         detail = 0;
-    } else if (is_online() != 0) {
+    } else if (is_online()) {
         detail = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         detail = 1;

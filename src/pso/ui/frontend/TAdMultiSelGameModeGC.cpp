@@ -30,7 +30,7 @@
 
 saddr multi_sel_rule;
 void apply_multi_sel_rule(void) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         switch (multi_sel_rule) {
         case 1:
             TLobby::set_player_count(1);

@@ -426,7 +426,7 @@ TObjFish::TObjFish(TObject *parent, ObjectSetData *data) : TObjBase(parent) {
 }
 
 void *TObjFish::create(ObjectSetData *set_data) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TObjFish(tl_05, set_data);

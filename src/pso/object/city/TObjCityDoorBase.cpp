@@ -382,7 +382,7 @@ TObjCityDoor_Lobby::TObjCityDoor_Lobby(TObject *parent, ObjectSetData *set) : TO
     collision_model.vertex_count = 10;
     collision_model.vertices = collision_vertices;
     collision_registered = 0;
-    if (is_offline_game() != 0) {
+    if (is_offline_game()) {
         build_door_collision_triangles();
         if (TObjMapCsn::get_collision_controller() != NULL) {
             TObjMapCsn::get_collision_controller()->add_group(&collision_group);
@@ -398,7 +398,7 @@ TObjCityDoor_Lobby::~TObjCityDoor_Lobby() {
 }
 
 void *TObjCityDoor_Lobby::create(ObjectSetData *set) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TObjCityDoor_Lobby(tl_05, set);
@@ -475,7 +475,7 @@ void TObjCityDoor_Lobby::build_door_collision_triangles() {
 #pragma pop
 
 void TObjCityDoor_Lobby::dispatch_lobby_action() {
-    if (is_offline_game() != 0) {
+    if (is_offline_game()) {
         build_door_collision_triangles();
         return;
     }
@@ -497,7 +497,7 @@ void TObjCityDoor_Lobby::draw_door() {
 }
 
 void TObjCityDoor_Lobby::render() {
-    if (is_offline_game() != 0) {
+    if (is_offline_game()) {
         draw_door();
     }
 }

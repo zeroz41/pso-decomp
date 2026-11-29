@@ -347,7 +347,7 @@ void TObjEnePanarms::render() {
         return;
     }
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     if (this->visible == 0) {

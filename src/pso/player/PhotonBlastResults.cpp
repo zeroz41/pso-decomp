@@ -148,7 +148,7 @@ s32 is_photon_blast_presentation_admitted(u32 owner_id, PhotonBlastRequest *requ
     TObjPlayer *local;
     TObjPlayer *owner;
     s32 room;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 1;
     }
     if (local_client_id == requests->get_client_id()) {
@@ -179,7 +179,7 @@ void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, 
     for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL && !(player->actorFlags & 0x40000000)) {
-            if (is_split_screen() != 0) {
+            if (is_split_screen()) {
                 hold1.power = (f32)duration;
                 hold1.kind = 0x14;
                 player->receive_direct_attack(owner, hold1, NULL, -1, -1);

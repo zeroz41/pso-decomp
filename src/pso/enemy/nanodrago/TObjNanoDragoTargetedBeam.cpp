@@ -89,7 +89,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
             }
             spawn_particle_effect(&target->body_center, 0xFB);
             spawn_particle_effect(&target->body_center, 0xFC);
-            if (is_split_screen() == 0 && local_client_id == target_id) {
+            if (!is_split_screen() && local_client_id == target_id) {
                 nano_drago->trigger_hit_camera_shake(target);
             }
             queue_destruction();

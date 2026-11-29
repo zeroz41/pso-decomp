@@ -371,7 +371,7 @@ void TObjEneGyaranzo::render() {
     s32 draw_shadow;
     if (!(actorFlags & 0x02000000)) {
         saddr camera = 0;
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             camera = TCameraCtrl::get_camera_mode();
         }
         draw_shadow = 1;

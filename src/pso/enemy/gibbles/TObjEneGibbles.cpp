@@ -207,7 +207,7 @@ TObjEneGibbles::~TObjEneGibbles() {
 
 void TObjEneGibbles::load_resources() {
     BmlResource *p;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         p = new BmlResource(1, &bm_ene_gibbles_low_resource_descriptor, 0, 0, NULL);
         gibbles_resource_bundle = p;
     } else {
@@ -328,7 +328,7 @@ void TObjEneGibbles::render() {
     s32 vis;
     s32 cam;
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     if (get_current_floor_area() == AREA_TOWER) {
@@ -1803,7 +1803,7 @@ void TObjEneGibbles::shake_camera_in_room() {
     s16 t;
     s16 u;
     TObjPlayer *r;
-    if ((get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 0) && (r = get_player_by_client_id(local_client_id)) != 0) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE || !is_split_screen()) && (r = get_player_by_client_id(local_client_id)) != 0) {
         t = (s32)((TObjBase *)r)->get_room();
         u = (s32)get_room();
         if (u == t) {

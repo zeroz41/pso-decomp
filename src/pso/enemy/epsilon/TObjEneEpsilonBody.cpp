@@ -884,12 +884,12 @@ void TObjEneEpsilonBody::render() {
         return;
     }
     if (!(this->actorFlags & 0x02000000)) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             TCameraCtrl::get_camera_mode();
         }
         if (this->flags & 1) {
             detail = 0;
-        } else if (is_online() != 0) {
+        } else if (is_online()) {
             detail = classify_actor_view_detail(650.0f, 650.0f, 30.0f);
         } else if (update_object_view_visibility(600.0f, 30.0f) != 0) {
             detail = 1;
@@ -960,7 +960,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     s32 i;
     RenderFadeState *r;
     i = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         i = TCameraCtrl::get_camera_mode();
     }
     saved_model_render_flags = model_render_flags;

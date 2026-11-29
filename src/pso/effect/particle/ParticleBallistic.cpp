@@ -292,7 +292,7 @@ void TParticleBallistic::render() {
     draw_flags = flags;
     if (draw_flags & 0x200) {
         Vec at;
-        if (is_split_screen() != 0 && (flags & 0x400)) {
+        if (is_split_screen() && (flags & 0x400)) {
             return;
         }
         if (texlist == NULL) {

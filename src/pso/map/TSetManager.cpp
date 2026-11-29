@@ -1232,7 +1232,7 @@ s32 load_map_decoration_rows(s32 map, s32 grp, s32 room) {
     if (r == NULL || map_set_areas[map].variants[grp].count - 1 < room) {
         return 0;
     }
-    if (is_ult_map() != 0) {
+    if (is_ult_map()) {
         replace_file_extension(path, (char *)r->decoration_set_name, decoration_file_suffix_ult);
     } else {
         replace_file_extension(path, (char *)r->decoration_set_name, decoration_file_suffix_normal);

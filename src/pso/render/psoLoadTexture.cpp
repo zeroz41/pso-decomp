@@ -205,7 +205,7 @@ s32 TLanguage::read_u16_le() {
 }
 
 void TTextureWave::update_texture_wave_image() {
-    if ((is_split_screen() == 0) || (TCameraCtrl::get_camera_no() == 0)) {
+    if (!is_split_screen() || (TCameraCtrl::get_camera_no() == 0)) {
         set_texture_list(texture_list);
         advance_wrapped_cursor();
         distort_image();

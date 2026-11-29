@@ -332,7 +332,7 @@ void TObjLiveMonitor::render() {
     TObjLiveCameraCtrl *camera = TObjLiveCameraCtrl::get_instance(0);
     if (camera != NULL && camera->is_enabled() != 0) {
         camera->load_view_texture();
-    } else if (is_split_screen() == 0) {
+    } else if (!is_split_screen()) {
         load_capture_texture();
     } else {
         render_live_monitor_screen();
@@ -348,7 +348,7 @@ void TObjLiveMonitor::choose_next_screen() {
     f32 r;
     if (this->screen_timer >= 0) {
         if (--this->screen_timer <= 0) {
-            if (is_split_screen() != 0) {
+            if (is_split_screen()) {
                 this->screen = (u32)(3.0f * (3.0517578e-05f * (f32)rand()) + 1.0f);
             } else {
                 this->screen = (u32)(5.0f * (3.0517578e-05f * (f32)rand()));
@@ -369,7 +369,7 @@ int TObjLiveMonitor::render_live_monitor_screen() {
         camera = TObjLiveCameraCtrl::get_instance(screen);
         if (camera != NULL && camera->is_enabled() != 0) {
             camera->load_view_texture();
-        } else if (is_split_screen() == 0) {
+        } else if (!is_split_screen()) {
             load_capture_texture();
         } else {
             set_texlist(texlist);
@@ -391,7 +391,7 @@ int TObjLiveMonitor::render_live_monitor_screen() {
         slot += 6;
         break;
     case 4:
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             load_capture_texture();
         }
         slot = 0;

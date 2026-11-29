@@ -251,7 +251,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     e->reveal_all();
     target_size[0] = (f32)calc_text_width(e->get_text());
     target_size[1] = 64.0f;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         target_size[1] += 29.0f;
     }
     if (enemy->obj_testFlag_2E4(0x40) != 0) {

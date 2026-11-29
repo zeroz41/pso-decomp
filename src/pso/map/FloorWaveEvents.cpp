@@ -114,7 +114,7 @@ saddr get_floor_scene_table(s32 area) {
     if (area > AREA_COUNT - 1) {
         return 0;
     }
-    if (is_ult_map() != 0) {
+    if (is_ult_map()) {
         return (saddr)ult_floor_scene_table[area].names;
     }
     return (saddr)normal_floor_scene_table[area].names;

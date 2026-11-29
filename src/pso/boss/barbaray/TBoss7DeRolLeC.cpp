@@ -754,7 +754,7 @@ void TBoss7DeRolLeC::run_task() {
         this->state_flags |= 0x40;
         new TBoss7BodyBreakUp(this, node_matrices);
     }
-    if ((is_online() != 0) && (this->debug_pad_active == 0)) {
+    if (is_online() && (this->debug_pad_active == 0)) {
         if (this->update_lobby_state() != 0) {
             this->run_mode = 0;
         } else {

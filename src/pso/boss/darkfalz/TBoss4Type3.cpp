@@ -887,7 +887,7 @@ void TBoss4Type3::update_target_effect_timer() {
     if (state == 0x10) {
         active = 0;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (captured_player == 0xFFFF) {
             active = 0;
         }

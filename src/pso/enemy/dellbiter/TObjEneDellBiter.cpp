@@ -149,7 +149,7 @@ void TObjEneDellBiter::load_resources() {
     dellbiter_demo_camera_vec.x = 0.0f;
     dellbiter_demo_camera_vec.y = 0.0f;
     dellbiter_demo_camera_vec.z = 0.0f;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         dell_biter_shared_model_resource = load_enemy_bml_resource(&dell_biter_low_bml_resource);
     } else {
         dell_biter_shared_model_resource = load_enemy_bml_resource(&dell_biter_bml_resource);
@@ -1449,12 +1449,12 @@ void TObjEneDellBiter::render() {
         return;
     }
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     if (flags & 1) {
         vis = 0;
-    } else if (is_online() != 0) {
+    } else if (is_online()) {
         if (get_current_floor_area() == AREA_TOWER) {
             vis = classify_actor_view_detail(600.0f, 600.0f, 15.0f);
         } else {
@@ -1518,7 +1518,7 @@ void TObjEneDellBiter::render() {
         end_effect_render();
         model_render_flags = saved_model_render_flags;
         update_primary_light();
-    } else if (is_split_screen() == 0) {
+    } else if (!is_split_screen()) {
         for (i = 0; i < 3; i++) {
             VecCopy(&part_positions[i], (const Vec *)(&body_center));
         }

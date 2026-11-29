@@ -167,14 +167,14 @@ TWindowMenu *TWindowSubOption::create_option_menu_window() {
     TWindowMenu *titled_window_menu;
 
     titled_window_menu = create_titled_window_menu(get_window_layout_position(0x15), 6, TWindowSubStatusDisp::get_message_10(0x2A), client_id);
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x66)), 6, 0);
     }
     titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x67)), 6, 1);
     titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x68)), 6, 2);
     titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x69)), 6, 3);
     titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x6A)), 6, 4);
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x6E)), 6, 5);
     }
     titled_window_menu->set_flag70_bit10();

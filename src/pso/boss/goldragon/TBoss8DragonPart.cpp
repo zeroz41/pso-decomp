@@ -27,7 +27,7 @@ void TBoss8DragonPart::run_task() {
     if (this->player_controlled != 0) {
         this->freeze_player_at_self();
         this->controlTimer = this->controlTimer + 1;
-    } else if ((is_online() != 0) && (this->lobby_state_locked == 0)) {
+    } else if (is_online() && (this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;

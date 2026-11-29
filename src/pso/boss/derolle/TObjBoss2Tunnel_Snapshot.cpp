@@ -808,7 +808,7 @@ s32 take_snapshot(void) {
     if (TCameraCtrl::is_view_override_active() != 0) {
         return 0;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0;
     }
     if (get_card_load_sequence_state() != 0) {

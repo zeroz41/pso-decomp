@@ -192,7 +192,7 @@ void TObjEneBeast::render() {
     s32 doDraw;
 
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     drawMode = classify_actor_view_detail(2e+02f, 4e+02f, 3e+01f);

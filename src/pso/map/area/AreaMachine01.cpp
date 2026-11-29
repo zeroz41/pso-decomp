@@ -32,7 +32,7 @@ s32 init_machine1_area(void) {
     init_area_lights();
     TLobby::create_tasks();
     debug_area_hook(0);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("machin_b.adx");
     } else {
         init_music_sequencer(2);

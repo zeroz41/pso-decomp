@@ -127,7 +127,7 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
     }
     hit.kind = 6;
     hit.power = params.power;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 6);
     }
     player->receive_direct_attack(source, hit, 0, 0xF, -1);

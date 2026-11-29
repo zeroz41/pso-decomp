@@ -1849,7 +1849,7 @@ void TObjEneBm5Wolf::render() {
         return;
     }
     if (!(this->status_flags & 2) && ((s16) this->mode != 0x11)) {
-        if (is_online() != 0) {
+        if (is_online()) {
             detail = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 20.0f);
         } else if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
             detail = 1;

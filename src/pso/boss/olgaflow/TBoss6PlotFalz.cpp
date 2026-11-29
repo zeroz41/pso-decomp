@@ -115,7 +115,7 @@ s32 TBoss6PlotFalz::is_online_or_split_screen() {
     s32 result;
 
     result = 0;
-    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen()) {
         result = 1;
     }
     return (u8) result;
@@ -410,7 +410,7 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
 
 void TBoss6PlotFalz::award_exp_and_destroy() {
     TBoss6PlotFalz::spawn_player_hit_effects();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         distribute_experience();
     } else {
         TObjPlayer *pl = get_player_by_client_id(local_client_id);
@@ -737,7 +737,7 @@ extern "C" {
 
 void TBoss6PlotFalz::update_active_flag() {
     plot_falz_phase = 0;
-    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen()) {
         plot_falz_phase = 1;
     }
 }
@@ -958,7 +958,7 @@ TBoss6PlotFalz::~TBoss6PlotFalz() {
         send_entity_set_flags();
         break;
     }
-    if (this->is_online_or_split_screen() == 0) {
+    if (!this->is_online_or_split_screen()) {
         stop_audio_streams();
         if (state_index == 7) {
             play_area_music("HALL.adx");

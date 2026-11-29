@@ -220,7 +220,7 @@ s32 TBoss4Thanks::is_door_open_and_ready() {
 s32 is_boss4_door_open(void) { return TBoss4Thanks::is_door_open(); }
 
 s32 TBoss4Thanks::check_ready() {
-    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && (is_split_screen() == 0)) || (any_player_has_listed_item() == 0)) {
+    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || (any_player_has_listed_item() == 0)) {
         return 0;
     }
     TBoss4Thanks::dispatch_main_phase();

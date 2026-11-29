@@ -97,7 +97,7 @@ s32 TCameraController::predict_obstruction() {
     } else {
         dist *= 13.0f;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         s32 mode = TCameraCtrl::get_camera_mode();
         TCameraCtrl *view = camera_ctrl_instance;
         eye = &view->split_pos[mode];

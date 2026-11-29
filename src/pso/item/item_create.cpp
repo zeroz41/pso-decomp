@@ -585,7 +585,7 @@ s32 is_local_player_off_current_floor() {
     TObjPlayer *player;
     s32 floor;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0;
     }
     player = get_player_by_client_id(local_client_id);

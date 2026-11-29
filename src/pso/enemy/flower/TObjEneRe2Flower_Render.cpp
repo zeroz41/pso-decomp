@@ -82,7 +82,7 @@ void TObjEneRe2Flower::render() {
     if (mode == 11) {
         return;
     }
-    if (is_online() != 0) {
+    if (is_online()) {
         if (is_tower_variant() != 0) {
             visible = classify_actor_view_detail(600.0f, 600.0f, 25.0f);
         } else {

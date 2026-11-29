@@ -778,7 +778,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->controller_input = &controller_input_state.controllers[2];
     this->lobby_state_locked = 0;
     this->mode = 0;
-    if (is_online() != 0) {
+    if (is_online()) {
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;
         } else {
@@ -842,7 +842,7 @@ void TBoss1Dragon::run_task() {
     if ((s32) this->player_controlled != 0) {
         this->hold_captured_player();
         this->controlTimer = (s32) (this->controlTimer + 1);
-    } else if ((is_online() != 0) && ((s32) this->lobby_state_locked == 0)) {
+    } else if (is_online() && ((s32) this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;
@@ -1923,7 +1923,7 @@ void TBoss1Dragon::init_control_mode() {
     }
     this->controlTimer = 0x96;
     this->controller_input = &controller_input_state.controllers[0];
-    if (is_online() != 0) {
+    if (is_online()) {
         if (boss1_dragon_control_client_id == 0xFFFF) {
             id = this->find_player_on_floor();
         } else {
@@ -5044,7 +5044,7 @@ void TBoss1Dragon::render() {
         this->render_low_detail();
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         view = TCameraCtrl::get_camera_mode();
     }
     boss1_dragon_capture_node = 0;
@@ -5055,7 +5055,7 @@ void TBoss1Dragon::render() {
     this->update_object_view_visibility((1000.0f), (1000.0f));
     ch = &this->viewFade[view];
     if (ch->has_visible_opacity() != 0) {
-        if (is_split_screen() != 0 && this->heightOffset - this->defaultHeightOffset >= (-5.0f) &&
+        if (is_split_screen() && this->heightOffset - this->defaultHeightOffset >= (-5.0f) &&
             this->mode != 0x16) {
             push_matrix();
             post_translate_matrix(&this->position.x);
@@ -5187,7 +5187,7 @@ void TBoss1Dragon::render_shadows() {
 
     view = 0;
     if (check_demo_mode() == 0) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             view = TCameraCtrl::get_camera_mode();
         }
         if ((this->viewFade[view].has_visible_opacity() != 0) && ((this->heightOffset - this->defaultHeightOffset) >= (-5.0f)) && ((s16) this->mode != 0x16)) {

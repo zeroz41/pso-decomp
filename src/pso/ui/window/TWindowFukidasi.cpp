@@ -765,7 +765,7 @@ s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
     push_matrix();
     project_world_to_screen(0, pos, out);
     pop_matrix();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         out[0] -= (f32)TCameraCtrl::get_viewport_x();
         out[0] /= TCameraCtrl::get_view_scale();
         out[1] -= (f32)TCameraCtrl::get_viewport_y();

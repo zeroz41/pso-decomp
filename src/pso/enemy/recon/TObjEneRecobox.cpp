@@ -164,7 +164,7 @@ void TObjEneRecobox::load_resources() {
     recobox_zero_vector.z = 0.0f;
     {
         BmlResource *res;
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             res = load_enemy_bml_resource(&recobox_low_bml_descriptor);
         } else {
             res = load_enemy_bml_resource(&recobox_bml_descriptor);
@@ -743,11 +743,11 @@ void TObjEneRecobox::render() {
         return;
     }
     camera_mode = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         camera_mode = TCameraCtrl::get_camera_mode();
     }
     if (!(status_flags & 1)) {
-        if (is_online() != 0) {
+        if (is_online()) {
             view_detail = this->classify_actor_view_detail(25.0f + view_detail_near_depth, 50.0f + view_detail_far_depth, 120.0f);
         } else if (this->update_object_view_visibility(500.0f, 120.0f) != 0) {
             view_detail = 1;

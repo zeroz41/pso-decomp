@@ -74,7 +74,7 @@ void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollid
         if (target->actorFlags & 0x800) {
             nano_drago->request_growth();
         }
-        if (is_split_screen() == 0 && local_client_id == target->get_entity_id()) {
+        if (!is_split_screen() && local_client_id == target->get_entity_id()) {
             nano_drago->trigger_hit_camera_shake(target);
         }
     }

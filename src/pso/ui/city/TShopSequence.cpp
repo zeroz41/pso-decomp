@@ -80,7 +80,7 @@ void TShopSequence::display_shop_message(s32 id, s32 flags) {
 }
 
 void TShopSequence::close_if_single_screen() {
-    if ((TAdSinglePlyChrSelectGC::get_game_mode() != 0) && (is_split_screen() == 0)) {
+    if ((TAdSinglePlyChrSelectGC::get_game_mode() != 0) && !is_split_screen()) {
         TAdSinglePlyChrSelectGC::load_character_from_card(0);
     }
 }

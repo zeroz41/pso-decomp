@@ -171,7 +171,7 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
 }
 
 void *TObjLight::create(ObjectSetData *set_data) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TObjLight(tl_05, set_data);

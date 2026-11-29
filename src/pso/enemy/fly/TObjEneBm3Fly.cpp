@@ -1090,7 +1090,7 @@ void TObjEneBm3Fly::render() {
     if (this->status_flags & BM3_FLY_HIDDEN) {
         return;
     }
-    if (is_online() != 0) {
+    if (is_online()) {
         kind = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, (15.0f));
     } else if (this->update_object_view_visibility((4e+02f), (15.0f)) != 0) {
         kind = 1;

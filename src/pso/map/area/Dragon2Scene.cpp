@@ -23,7 +23,7 @@ s32 init_particle_model() {
     }
     init_area_lights();
     TLobby::create_tasks();
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         new TFloorReflection(tl_particlemodel);
     }
     TBoss6EmptyWarp::create();

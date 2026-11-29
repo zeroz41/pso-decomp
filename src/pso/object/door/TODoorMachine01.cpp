@@ -231,7 +231,7 @@ void TODoorMachine01::destroy() {
 void TODoorMachine01::load_resources() {
     BmlResource *resource;
     texture_lists = new NJS_TEXLIST *[2];
-    if (enable_v2_features == 1 && is_ult_map() != 0) {
+    if (enable_v2_features == 1 && is_ult_map()) {
         resource = new BmlResource(1, &door_machine01_a_resource_descriptor, 0, 0, NULL);
         bml_resource = resource;
         texture_lists[0] = LoadPvmFileTls("fs_obj_ki_doa_r_a.gvm");

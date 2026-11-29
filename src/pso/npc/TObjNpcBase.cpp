@@ -207,7 +207,7 @@ void TObjNpcBase::update_conversation() {
         break;
     case 1:
         phase = 2;
-        if (is_split_screen_active() == 0) {
+        if (!is_split_screen_active()) {
             switch (object_number) {
             case 0x3E9:
                 conversation_camera = create_conversation_camera(7);
@@ -474,7 +474,7 @@ void TObjNpcBase::run_task() {
     advance_animation();
     update_prev_position();
     copy_position();
-    if (message_label > 0 && is_split_screen_active() == 0) {
+    if (message_label > 0 && !is_split_screen_active()) {
         submit_cursor_candidate(this, -1);
     }
     clear_actor_flags(0x1B3FU);

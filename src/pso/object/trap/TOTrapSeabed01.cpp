@@ -198,7 +198,7 @@ void TOTrapSeabed01::update_effects() {}
 
 void TOTrapSeabed01::render() {
     if (TMainTask::get_render_pass() != 1 &&
-        (projected == 0 || is_split_screen() != 0 || TDeferredRenderQueue::enqueue_in_instance(this) == 0) &&
+        (projected == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0) &&
         visible == 1) {
         switch (mode) {
         case 0:

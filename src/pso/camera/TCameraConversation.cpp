@@ -137,7 +137,7 @@ void TCameraPan::create(Vec *goal, s32 frames, s32 hold_frames) {
 TCameraConversation::TCameraConversation(s32 view, s32 destination, TObject *parent) : TObject(parent) {
     this->destination = destination;
     activate_camera_mode(9);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         Vec *split_position = camera_ctrl_instance->get_split_pos(view);
         VecCopy(&position, split_position);
         VecCopy(&target, camera_ctrl_instance->get_split_tgt(view));
@@ -163,7 +163,7 @@ void TCameraConversation::run_task() {
 }
 
 TCameraConversation *create_conversation_camera(s32 destination) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     s32 view = local_client_id;

@@ -170,7 +170,7 @@ void release_boss_warp_resources(void) {
 }
 
 void *TObjWarpBoss::create(ObjectSetData *set_data) {
-    if ((is_split_screen_active() == 0) && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
+    if (!is_split_screen_active() && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
         return TObjWarpBossMulti::create(set_data);
     }
     if (is_split_screen_active() == 1) {

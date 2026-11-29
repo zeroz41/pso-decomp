@@ -184,7 +184,7 @@ void TObjEneMe3Stelth::load_shared_resources() {
     me3_stelth_zero_vector[0] = 0.0f;
     me3_stelth_zero_vector[1] = 0.0f;
     me3_stelth_zero_vector[2] = 0.0f;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         me3_stelth_bml_resource = load_enemy_bml_resource(&me3_stelth_bml_resource_desc);
     } else {
         me3_stelth_bml_resource = load_enemy_bml_resource(&stelth_bml_resource_desc);
@@ -238,7 +238,7 @@ void TObjEneMe3Stelth::load_shared_resources() {
         me3_stelth_material_color_pointers[2] = 0;
     }
     motion = me3_stelth_bml_resource->motions[me3_stelth_animation_descriptors[5].motion].motion;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         me3_stelth_breakup_model = new TBreakUpMdlData(me3_stelth_bml_resource->models->model, motion, (f32)(motion->nbFrame - 1));
     } else {
         me3_stelth_breakup_model = new TBreakUpMdlData((long)(saddr)me3_stelth_bml_resource->models->model, (long)motion, (f32)(motion->nbFrame - 1));
@@ -1580,14 +1580,14 @@ void TObjEneMe3Stelth::render() {
     is_alternate_variant();
     if (behavior_flags & 2) {
         mode = 0;
-    } else if (is_online() != 0) {
+    } else if (is_online()) {
         mode = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         mode = 1;
     } else {
         mode = 0;
     }
-    if (stealthed != 0 && is_split_screen() == 0 && TDeferredRenderQueue::enqueue_in_instance(this) != 0) {
+    if (stealthed != 0 && !is_split_screen() && TDeferredRenderQueue::enqueue_in_instance(this) != 0) {
         return;
     }
     if (mode != 0) {
@@ -1599,7 +1599,7 @@ void TObjEneMe3Stelth::render() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         copy_argb(&saved_model_draw_color, &model_material_color);
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             s32 i;
             for (i = 0; i < 3; i++) {
                 if (me3_stelth_material_color_pointers[i] != 0) {
@@ -1829,7 +1829,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         this->advance_animation();
         if (this->get_flag_b4() != 0) {
             this->state_step = 3;
-        } else if (is_split_screen() != 0) {
+        } else if (is_split_screen()) {
             switch (this->state_step) {
             case 0:
                 if (this->is_passing_frame(4.0f) != 0) {
@@ -1883,7 +1883,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         this->advance_animation();
         if (this->get_flag_b4() != 0) {
             this->state_step = 3;
-        } else if (is_split_screen() != 0) {
+        } else if (is_split_screen()) {
             switch (this->state_step) {
             case 0:
                 if (this->is_passing_frame(4.0f) != 0) {

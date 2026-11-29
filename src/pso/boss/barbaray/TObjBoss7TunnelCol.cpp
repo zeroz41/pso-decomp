@@ -95,7 +95,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     render_nodes = new TObject(this);
     effect_nodes = new TObject(this);
     phase = 0;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         half_length = 8000.0f;
     } else {
         half_length = 2666.6667f;

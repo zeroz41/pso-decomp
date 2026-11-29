@@ -271,7 +271,7 @@ void TParticleCtrl::run_task() {
         emit_count += emit_rate * (emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)));
     }
     if (camera_ctrl_instance != NULL && !(emit_flags & 0x40)) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             if (TLoadCtrl::is_loading() == 0) {
                 f32 lim = 10000.0f;
                 s32 near = 0;

@@ -1617,7 +1617,7 @@ void TScene::cull_sections() {
     if (scene_material_root == NULL) {
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         s_near = 480.0f;
         s_far = 500.0f;
     } else {

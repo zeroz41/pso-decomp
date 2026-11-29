@@ -543,7 +543,7 @@ void launch_technique(s32 tech, s32 level, TObjPlayer *pl) {
         TTecSifta::create_instance(pl, &hand, &list, td->get_cast_technique_level(13));
         break;
     case 14:
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             TTecLuker::create(pl, &hand, &ofs, 0);
         } else if (local_client_id == pl->get_entity_id()) {
             TTecLuker::create(pl, &hand, &ofs, 0);

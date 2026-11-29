@@ -555,7 +555,7 @@ s32 TObjTombstone::project_to_screen(NJS_POINT2 *screen, const Vec *point) const
     push_matrix();
     project_world_to_screen(NULL, point, &screen->x);
     pop_matrix();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         screen->x -= (f32)TCameraCtrl::get_viewport_x();
         screen->x /= TCameraCtrl::get_view_scale();
         screen->y -= (f32)TCameraCtrl::get_viewport_y();

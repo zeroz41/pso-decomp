@@ -234,7 +234,7 @@ TObjFogCollisionPoison::TObjFogCollisionPoison(TObject *parent, ObjectSetData *s
     TObject *ticker_parent = this;
     m_name = fog_collision_poison_name;
     init_params();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         for (i = 0; i != 4; i++) {
             new TObjFogCollisionPoison_Ticker(ticker_parent, i);
         }
@@ -363,7 +363,7 @@ void fog_reset_stub(void) {  }
 void TObjFogCollisionPoison::create() {
     s32 i;
 
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         new TObjFogCollision_Manager(tl_05, local_client_id);
     } else {
         for (i = 0; i != 4; i++) {

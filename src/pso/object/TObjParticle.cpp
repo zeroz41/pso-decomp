@@ -112,7 +112,7 @@ TObjParticle::TObjParticle(TObject *parent, ObjectSetData *set_data) : TObjBase(
 }
 
 void *TObjParticle::create(ObjectSetData *set_data) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TObjParticle(tl_05, set_data);

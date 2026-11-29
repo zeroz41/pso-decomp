@@ -27,7 +27,7 @@ s32 init_ancient2_area(void) {
     }
     init_area_lights();
     TLobby::create_tasks();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("ship_b.adx");
     } else {
         init_music_sequencer(3);

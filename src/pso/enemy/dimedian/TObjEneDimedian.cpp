@@ -208,7 +208,7 @@ void TObjEneDimedian::render() {
         scroll_chunk_plist_uvs((s16 *)dimedian_resource_handles[variant], 0xE, 0, 0);
     }
     camera = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         camera = TCameraCtrl::get_camera_mode();
     }
     vis = classify_actor_view_detail(2e+02f, 4e+02f, 3e+01f);

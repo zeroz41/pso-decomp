@@ -30,7 +30,7 @@ s32 init_forest2_area(void) {
     TLobby::create_tasks();
     TObjRainCtrl::create();
     debug_area_hook(0);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("forest_b.adx");
     } else {
         init_music_sequencer(0);

@@ -409,7 +409,7 @@ void begin_shadow_map_pass() {
     Vec dir;
     f32 top;
     f32 left;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return;
     }
     TObjPlayer::request_shadow_pass();
@@ -459,7 +459,7 @@ s32 is_in_shadow_range(const Vec *pos, f32 radius) {
 
 void end_shadow_map_pass() {
     GXRenderModeObj *mode;
-    if ((is_split_screen() == 0) && (is_shadow_pass_active() != 0) && (camera_ctrl_instance != NULL)) {
+    if (!is_split_screen() && (is_shadow_pass_active() != 0) && (camera_ctrl_instance != NULL)) {
         pop_matrix();
         pop_matrix();
         GXColor clear = {0, 0, 0, 0};
@@ -485,7 +485,7 @@ void end_shadow_map_pass() {
 
 #pragma pop
 void bind_shadow_map_texture() {
-    if ((is_split_screen() == 0) && (is_shadow_pass_active() != 0)) {
+    if (!is_split_screen() && (is_shadow_pass_active() != 0)) {
         set_texture_list(&shadow_map_texture_list);
         load_list_texture(0, 0, 0, 1);
     }
@@ -515,7 +515,7 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     GC_Mtx mtx;
     f32 top;
     f32 left;
-    if ((is_split_screen() == 0) && (is_shadow_pass_active() != 0)) {
+    if (!is_split_screen() && (is_shadow_pass_active() != 0)) {
         push_identity_matrix_ps();
         translate_current_matrix_ps(0.0f, 0.0f, -15000.0f);
         rotate_current_matrix_x_ps(0x3800);
@@ -539,7 +539,7 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
 }
 #pragma pop
 void TScene::apply_single_screen_state() {
-    if ((is_split_screen() == 0) && (is_shadow_pass_active() != 0)) {
+    if (!is_split_screen() && (is_shadow_pass_active() != 0)) {
         model_render_flags &= ~0x80000;
         set_ginja_post_tev_stage_count(0);
         set_ginja_post_texgen_count(0);
@@ -551,7 +551,7 @@ void load_projection_tex_matrix(s32 rotation_y) {
     f32 offset_x;
     f32 offset_y;
     f32 fov_y;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         calc_projection_screen_offset(&offset_x, &offset_y);
         push_matrix();
         rotate_matrix_y(NULL, rotation_y);
@@ -573,7 +573,7 @@ void load_projected_texture_matrix(f32 aspect) {
     f32 offset_x;
     f32 offset_y;
     f32 fov_y;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         calc_projection_screen_offset(&offset_x, &offset_y);
         push_matrix();
         fov_y = (f32)(0.0054931640625 * calc_camera_vertical_fov());
@@ -590,7 +590,7 @@ void load_projected_texture_matrix(f32 aspect) {
 }
 
 void setup_particle_tev(s32 modulate) {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
         if (modulate != 0) {
             GXSetTevOp(GX_TEVSTAGE1, GX_MODULATE);
@@ -607,7 +607,7 @@ void setup_particle_tev(s32 modulate) {
 }
 
 void setup_capture_blend_tev() {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
         GXSetTevOp(GX_TEVSTAGE1, GX_BLEND);
         set_tex_coord_gen(GX_TEXCOORD1, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0);
@@ -620,7 +620,7 @@ void setup_capture_blend_tev() {
 }
 
 void reset_particle_tev() {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         set_ginja_post_tev_stage_count(0);
         set_ginja_post_texgen_count(0);
         model_render_flags &= ~0x80000;
@@ -700,7 +700,7 @@ TLiveCameraView::~TLiveCameraView() {}
 #pragma push
 #pragma opt_common_subs off
 void TLiveCameraView::render_shadows() {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         TCameraCtrl::restore_full_screen_view();
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
@@ -743,7 +743,7 @@ void TLiveCameraView::run_task() {}
 void TLiveCameraView::render() {}
 
 void TLiveCameraView::bind_texture() {
-    if ((is_split_screen() == 0) && (camera_render_target_singleton != NULL)) {
+    if (!is_split_screen() && (camera_render_target_singleton != NULL)) {
         set_texture_list(&camera_render_target_singleton->texture_list);
         load_list_texture(0, 0, 0, 0);
     }

@@ -60,12 +60,12 @@ s32 init_jungle_area(void) {
             break;
         }
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("j_b.adx");
     } else {
         init_music_sequencer(5);
     }
-    if ((is_split_screen_active() == 0) && (((s32)get_current_floor_area()) == AREA_CENTRAL_CONTROL_AREA)) {
+    if (!is_split_screen_active() && (((s32)get_current_floor_area()) == AREA_CENTRAL_CONTROL_AREA)) {
         TObjMistCtrl::create(tl_05, NULL);
     }
     return 1;
@@ -82,12 +82,12 @@ s32 initialize_boss_scene(void) {
         return 0;
     }
     init_area_lights();
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         new TFloorReflection(tl_particlemodel);
     }
     TLobby::create_tasks();
     debug_area_hook(0);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("w_b.adx");
     } else {
         init_music_sequencer(6);

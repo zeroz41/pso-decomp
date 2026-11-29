@@ -137,7 +137,7 @@ void apply_char_to_players() {
     s32 slot;
     TPlyCharData *record;
     TPlyCharData *local_record;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         slot = 0;
         do {
             if (is_multiplayer_character_slot_selected(slot) != 0) {
@@ -181,7 +181,7 @@ void TAdSelectGameModeGC::enable_camera() { set_view_count(1); TCameraCtrl::set_
 void set_split_screen_views(int count) { set_view_count(count); TCameraCtrl::set_camera_id(count); }
 
 s32 TCameraCtrl::get_camera_no() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return get_camera_mode();
     }
     return local_client_id;
@@ -427,7 +427,7 @@ void run_offline_area_transfer(void) {
 }
 
 void teardown_scene() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         TCameraCtrl::set_fullscreen_viewport();
     }
     reset_view_count();
@@ -451,7 +451,7 @@ void run_offline_game_frame(void) {
     update_keyboard_input_frame();
     debug_printf("Condition E%d", enemy_condition_count * 0xC);
     debug_printf("Condition O%d", object_condition_count * 4);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         run_split_screen_frame();
     } else {
         run_single_view_frame();
@@ -483,7 +483,7 @@ void run_offline_transfer_frame(void) {
     update_keyboard_input_frame();
     debug_printf("Condition E%d", enemy_condition_count * 0xC);
     debug_printf("Condition O%d", object_condition_count * 4);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         run_split_screen_frame();
     } else {
         run_single_view_frame();

@@ -1312,7 +1312,7 @@ void TObjEneRe4Sorcerer::render() {
         return;
     }
     camera = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         camera = TCameraCtrl::get_camera_mode();
     }
     camera_fade = &fades[camera];
@@ -1320,7 +1320,7 @@ void TObjEneRe4Sorcerer::render() {
     fading = camera_fade->updateFromCamera(&body_center);
     if (!(behavior_flags & 2)) {
         detail = 0;
-    } else if (is_online() != 0) {
+    } else if (is_online()) {
         detail = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         detail = 1;

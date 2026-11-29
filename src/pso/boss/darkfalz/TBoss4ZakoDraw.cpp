@@ -150,7 +150,7 @@ __declspec(section ".sdata2") const f32 zako_fade_color = -1.0f;
 void TBoss4ZakoDraw::draw_queued() {
     if (boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index].count != 0) {
         const TileRect *rect = &TCameraCtrl::view_params.scissor;
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             set_viewport_scissor(2, rect);
         }
         NJS_OBJECT *model = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8);

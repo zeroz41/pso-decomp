@@ -507,7 +507,7 @@ void TObjEnemy::distribute_experience() {
     s32 count;
     s32 i;
     u16 id;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         award_enemy_experience(local_attacker_id);
     } else {
         count = get_attack_credit_slot_count(this);

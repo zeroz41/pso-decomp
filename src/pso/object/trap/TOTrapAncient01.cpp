@@ -149,7 +149,7 @@ void TOTrapAncient01::render() {
     s32 i;
     Vec v;
     i = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         i = TCameraCtrl::get_camera_mode();
     }
     fade = &fades[i];

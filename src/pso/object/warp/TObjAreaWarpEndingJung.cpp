@@ -528,7 +528,7 @@ void TObjAreaWarp::handle_area_selection() {
             menu_window->clear_update_suspension();
             menu_window->allow_rendering();
         }
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             found = 0;
             if (party_check != NULL) {
                 party_check->update_visibility();
