@@ -104,7 +104,7 @@ TBoss8DragonColli::TBoss8DragonColli(TObject *parent) : TObject(parent) {
 }
 
 TBoss8DragonColli::~TBoss8DragonColli() {
-    for (saddr index = 0; index < 3; ++index) {
+    for (s32 index = 0; index < 3; ++index) {
         if (objects[index] != NULL) {
             objects[index]->queue_destruction();
             objects[index] = NULL;
