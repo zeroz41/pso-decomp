@@ -2,6 +2,7 @@
 #define PSO_SYSTEM_ADXF_H
 
 #include "types.h"
+#include <stddef.h>
 
 // Opaque CRI file handle; its pool storage belongs to the ADXF implementation.
 struct AdxfHandle;
@@ -46,5 +47,8 @@ struct AdxfPartitionInfo {
     u16 first_sector; // the first file's sector in the archive
     u16 sector_counts[1];
 };
+
+// Bytes of the partition record of an archive of n files: the record with its n sector counts, rounded up to a word.
+#define ADXF_CALC_PTINFO_SIZE(n) ((((n) + 1) * 2 + offsetof(AdxfPartitionInfo, sector_counts)) & ~3)
 
 #endif

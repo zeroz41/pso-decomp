@@ -17,6 +17,7 @@
 #include "pso/ui/charcreate/CharacterCreationModels.h"
 #include "pso/render/ChunkMaterialState.h"
 #include "pso/ui/charcreate/TCharaMaking.h"
+#include "pso/audio/Adxf.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
 #include "pso/ui/charcreate/TChCrLoadReq.h"
@@ -163,26 +164,26 @@ const s32 player_class_texture_archive_length[19] = {
 };
 
 
-u8 player_class_texture_buffer_00[0x228];
-u8 player_class_texture_buffer_01[0x384];
-u8 player_class_texture_buffer_02[0x354];
-u8 player_class_texture_buffer_03[0x2B8];
-u8 player_class_texture_buffer_04[0x384];
-u8 player_class_texture_buffer_05[0x41C];
-u8 player_class_texture_buffer_06[0x3B8];
-u8 player_class_texture_buffer_07[0x3DC];
-u8 player_class_texture_buffer_08[0x520];
-u8 player_class_texture_buffer_09[0x41C];
-u8 player_class_texture_buffer_10[0x398];
-u8 player_class_texture_buffer_11[0x3B0];
-u8 player_class_texture_buffer_12[0x138];
-u8 player_class_texture_buffer_13[0x138];
-u8 player_class_texture_buffer_14[0x134];
-u8 player_class_texture_buffer_15[0x134];
-u8 player_class_texture_buffer_16[0x134];
-u8 player_class_texture_buffer_17[0x134];
-u8 player_class_texture_buffer_18[0x134];
-u8 chara_making_load_buffer[0x40C];
+u8 player_class_texture_buffer_00[ADXF_CALC_PTINFO_SIZE(137)];
+u8 player_class_texture_buffer_01[ADXF_CALC_PTINFO_SIZE(310)];
+u8 player_class_texture_buffer_02[ADXF_CALC_PTINFO_SIZE(286)];
+u8 player_class_texture_buffer_03[ADXF_CALC_PTINFO_SIZE(208)];
+u8 player_class_texture_buffer_04[ADXF_CALC_PTINFO_SIZE(311)];
+u8 player_class_texture_buffer_05[ADXF_CALC_PTINFO_SIZE(386)];
+u8 player_class_texture_buffer_06[ADXF_CALC_PTINFO_SIZE(337)];
+u8 player_class_texture_buffer_07[ADXF_CALC_PTINFO_SIZE(355)];
+u8 player_class_texture_buffer_08[ADXF_CALC_PTINFO_SIZE(516)];
+u8 player_class_texture_buffer_09[ADXF_CALC_PTINFO_SIZE(386)];
+u8 player_class_texture_buffer_10[ADXF_CALC_PTINFO_SIZE(321)];
+u8 player_class_texture_buffer_11[ADXF_CALC_PTINFO_SIZE(333)];
+u8 player_class_texture_buffer_12[ADXF_CALC_PTINFO_SIZE(16)];
+u8 player_class_texture_buffer_13[ADXF_CALC_PTINFO_SIZE(17)];
+u8 player_class_texture_buffer_14[ADXF_CALC_PTINFO_SIZE(14)];
+u8 player_class_texture_buffer_15[ADXF_CALC_PTINFO_SIZE(14)];
+u8 player_class_texture_buffer_16[ADXF_CALC_PTINFO_SIZE(14)];
+u8 player_class_texture_buffer_17[ADXF_CALC_PTINFO_SIZE(14)];
+u8 player_class_texture_buffer_18[ADXF_CALC_PTINFO_SIZE(14)];
+u8 chara_making_load_buffer[ADXF_CALC_PTINFO_SIZE(0x17A)];
 
 u8 *player_class_texture_buffer_table[19] = {
     player_class_texture_buffer_00, player_class_texture_buffer_01, player_class_texture_buffer_02, player_class_texture_buffer_03, player_class_texture_buffer_04,

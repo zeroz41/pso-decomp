@@ -616,7 +616,7 @@ s32 ADXF_GetPtStat(s32 id) {
         e->entry_count = n;
         i = 3;
         e->file_count = (u16)n;
-        e->info_size = ((e->file_count + 1) * 2 + 0x116) & ~3;
+        e->info_size = ADXF_CALC_PTINFO_SIZE(e->file_count);
         e->first_sector = read_le32(afs_toc_buffer + 8) / 2048;
     } else {
         i = 1;
