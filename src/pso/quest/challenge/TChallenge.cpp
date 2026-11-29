@@ -626,7 +626,7 @@ static const char challenge_start_area_title[] = "Area00";
 void start_challenge_mode() {
     challenge_task_created = 0;
     if (challenge_task == NULL) {
-        if (get_main_phase() != 0xF) {
+        if (get_main_phase() != MAIN_PHASE_ONLINE) {
             lobby_challenge_mode = 0;
             return;
         }
@@ -694,7 +694,7 @@ void *challenge_mode_label_table[22] = {
 void TChallenge::initialize_windows() {
     s32 flag = 0;
     switch (get_main_phase()) {
-    case 0xf:
+    case MAIN_PHASE_ONLINE:
         if (get_current_floor_area() != AREA_LOBBY) {
             flag = 1;
         }
@@ -734,13 +734,13 @@ void TChallenge::render() {  }
 
 s32 TChallenge::destroy_on_phase_change() {
     switch (get_main_phase()) {
-    case 15:
+    case MAIN_PHASE_ONLINE:
         if (get_current_floor_area() == AREA_LOBBY) {
             queue_destruction();
             return 1;
         }
         break;
-    case 14:
+    case MAIN_PHASE_OFFLINE_GAME:
         queue_destruction();
         return 1;
     default:

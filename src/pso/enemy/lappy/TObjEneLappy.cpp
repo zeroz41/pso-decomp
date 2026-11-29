@@ -924,7 +924,7 @@ void TObjEneLappy::load_resources() {
     s32 i;
 
     rare = game_difficulty_selection == 3;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (TLobby::event_theme_id) {
         case 1:
             lappy_variant_id = 1;

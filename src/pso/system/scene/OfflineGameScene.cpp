@@ -638,8 +638,8 @@ void init_offline_game_scene(void) {
             reset_keyboard_input();
         }
     }
-    set_fallback_main_phase(2);
-    set_queued_main_phase(0xE);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    set_queued_main_phase(MAIN_PHASE_OFFLINE_GAME);
     render_tick();
 }
 

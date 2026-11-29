@@ -14,7 +14,7 @@ s32 verify_game_file_integrity(void);
 // Also the TMovie end callback of the opening movie: takes the callback's argument.
 void set_movie_finished_flag(TMovie *);
 
-// Main phase 3 (the opening movie): init, per-frame update and exit slots of main_phase_table.
+// MAIN_PHASE_OPENING_MOVIE: init, per-frame update and exit slots of main_phase_table.
 void init_movie_phase(void);
 void update_movie_phase(void);
 void exit_movie_phase(void);

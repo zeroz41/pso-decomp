@@ -29,12 +29,12 @@ int window_sub_game_end_active_flag;
 void init_char_select(TObject *) {
     if (is_split_screen() != 0) {
         TAdSinglePlyChrSelectGC::setup_player_battle_ctrls();
-        request_main_phase(7);
+        request_main_phase(MAIN_PHASE_MULTI_SAVE);
         return;
     }
     TAdSinglePlyChrSelectGC::init();
-    set_queued_main_phase(9);
-    request_main_phase(0x12);
+    set_queued_main_phase(MAIN_PHASE_TIME_SET);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
 }
 void TWindowSubGameEnd::render() {  }
 
@@ -81,7 +81,7 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     m_name = class_name;
     parent_menu = parent;
     this->client = client;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         text = TWindowSubStatusDisp::get_message_10(0x3B);
         width = 469.0f;
     } else if (is_split_screen() != 0) {

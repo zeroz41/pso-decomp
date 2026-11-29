@@ -63,7 +63,7 @@ void TSaveChCr::update_save_status() {
             return;
         }
         queue_destruction();
-        request_main_phase(9);
+        request_main_phase(MAIN_PHASE_TIME_SET);
     }
 }
 void TSaveChCr::close_and_advance_step2() { close_and_advance(2); }

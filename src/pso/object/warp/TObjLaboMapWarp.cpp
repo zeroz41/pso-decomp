@@ -166,7 +166,7 @@ s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
 }
 
 s32 TObjCityMainWarp::get_phase_flag() {
-    return ((get_main_phase() - 0xF) == 0) ? TLobby::connection_lost : 0;
+    return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
 }
 char *get_area_title() {
     return area_title;

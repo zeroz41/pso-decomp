@@ -384,7 +384,7 @@ void init_single_player_char_select_scene(void) {
     set_active_camera_pose(&a, &b);
     new TWindowCtrlMain();
     new TCharSaveSequence();
-    set_fallback_main_phase(2);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
     char_save_message_flags = 0;
     play_area_music("title.adx");
     set_and_notify(-900);

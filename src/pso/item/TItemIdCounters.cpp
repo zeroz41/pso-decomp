@@ -37,7 +37,7 @@ s32 *item_id_counter_table;
 
 u32 build_item_id(u16 drop_id_base) {
     u32 id;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (is_quest_active() != 0) {
             id = drop_id_base | 0x06030000;
         } else {

@@ -499,5 +499,5 @@ TAdSystemFileCheckGC::TAdSystemFileCheckGC(TObject *object) : TObject(object) {
         set_state(1);
     }
     stop_audio_streams();
-    set_fallback_main_phase(9);
+    set_fallback_main_phase(MAIN_PHASE_TIME_SET);
 }

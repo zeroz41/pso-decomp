@@ -59,7 +59,7 @@ void TLevelSelect::run_task() {
     game_difficulty_selection = m_cursor->selection_index();
     switch (m_cursor->confirmation_result()) {
     case 1:
-        request_main_phase(0xE);
+        request_main_phase(MAIN_PHASE_OFFLINE_GAME);
         break;
     case 0:
     default:
@@ -75,11 +75,11 @@ TLevelSelect::~TLevelSelect() {}
 TLevelSelect::TLevelSelect() : TObject(tl_01) {
     u32 i;
     m_name = level_select_class_name;
-    set_fallback_main_phase(2);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
     game_difficulty_selection = 0;
     m_unlocked_count = count_unlocked_difficulties();
     if (m_unlocked_count == 0) {
-        request_main_phase(0xE);
+        request_main_phase(MAIN_PHASE_OFFLINE_GAME);
         queue_destruction();
         return;
     }

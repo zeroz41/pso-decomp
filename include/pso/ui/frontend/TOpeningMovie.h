@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-// Main phase 3's task (init_movie_phase creates it): plays the opening movie of opening_movie_path_table,
+// MAIN_PHASE_OPENING_MOVIE's task (init_movie_phase creates it): plays the opening movie of opening_movie_path_table,
 // whose end callback set_movie_finished_flag lets update_movie_phase move the main loop on.
 class TOpeningMovie : public TObject {
 public:

@@ -159,7 +159,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
 // The running TBoss6PlotFalz (set by its constructor, cleared by its destructor).
 // Client ids in descending hp order (sort_active_players, get_sorted_player).
 extern u16 boss6_plot_falz_player_order_table[];
-// 1 on the main floor phase 0xF or in split screen (update_active_flag, get_phase).
+// 1 when online (MAIN_PHASE_ONLINE) or in split screen (update_active_flag, get_phase).
 extern s32 plot_falz_phase;
 
 void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio);

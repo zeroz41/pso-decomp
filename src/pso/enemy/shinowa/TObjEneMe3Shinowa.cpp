@@ -1546,7 +1546,7 @@ void TObjEneMe3Shinowa::render() {
         model_render_flags = saved_model_render_flags;
         update_primary_light();
         VecCopy(&body_center, &TObjEneMe3ShinowaMirage::body_node_position);
-    } else if ((get_main_phase() == 0xF) || (is_split_screen() == 0)) {
+    } else if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() == 0)) {
         VecCopy(&body_center, &position);
     }
     end_effect_render();

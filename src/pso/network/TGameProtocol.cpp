@@ -393,7 +393,7 @@ void send_subcommand_to_leader(void *cmd) {
     game_command *packet = (game_command *)cmd;
 
     size = packet->header.size * 4;
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         dispatching_own_subcommand = 1;
         dispatch_6x_subcommand((G_ParameterHeader *)packet);
         dispatching_own_subcommand = 0;

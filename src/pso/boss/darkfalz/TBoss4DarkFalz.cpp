@@ -343,7 +343,7 @@ int TBoss4DarkFalz::is_ending_or_split_screen() {
     u8 result;
 
     result = 0;
-    if ((get_main_phase() == 0xF) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
         result = 1;
     }
     return result;

@@ -745,7 +745,7 @@ void TObjPlayer::place_on_area_entry() {
     ArrivalOverride *e;
     TObjPlayerSet *other;
 
-    if (get_main_phase() == 0xE && TObjPlayer::is_single_screen() == 0 &&
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME && TObjPlayer::is_single_screen() == 0 &&
         this->is_locally_controlled() != 0 && this->has_active_camera_event() == 0 &&
         this->check_flag(0x100000) == 0 && TObjPlayer::is_key_machine_ready() != 0) {
         this->set_state_flags(0x100000);
@@ -1664,7 +1664,7 @@ void TObjPlayer::handle_state2_transitions() {
     control_state = this->control_state;
     switch (control_state) {
     case 1:
-        if ((get_main_phase() != 0xE) && (TLobby::connection_lost != 0)) {
+        if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) && (TLobby::connection_lost != 0)) {
             goto call3;
         }
         this->select_contextual_pickup_action();
@@ -4531,7 +4531,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         p->send_6x4E_player_revivable();
         return;
     }
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         if (TObjPlayer::check_camera_mode() != 0) {
             if (p->get_return_destination() == 1) {
                 p->prepare_guild_return(0);
@@ -5163,7 +5163,7 @@ void TObjPlayer::foreach_player(void (*callback)(TObjPlayer *)) {
 s32 TObjPlayer::reset_volopt_state() { return is_item_area_enabled(this->get_area()); }
 
 void TObjPlayer::draw_part_model(NJS_OBJECT *model) {
-    if (((get_main_phase() == 0xE) || (get_main_phase() == 0xF)) && (TFontSmallLobby::is_lobby_floor_15() != 0)) {
+    if (((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || (get_main_phase() == MAIN_PHASE_ONLINE)) && (TFontSmallLobby::is_lobby_floor_15() != 0)) {
         draw_chunk_object(model);
         return;
     }
@@ -6368,7 +6368,7 @@ s32 TObjPlayer::is_camera_ready() {
 }
 
 s32 TObjPlayer::is_final_phase() {
-    return (u8)((u8) (get_main_phase() == 0xF));
+    return (u8)((u8) (get_main_phase() == MAIN_PHASE_ONLINE));
 }
 
 void TObjPlayer::add_hp_material(u8 amount) {

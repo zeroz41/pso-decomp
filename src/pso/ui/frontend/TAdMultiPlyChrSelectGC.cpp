@@ -1472,7 +1472,7 @@ void TAdMultiPlyChrSelectGC::run_state_28() {
         break;
     case 0:
         set_opening_movie_purpose(1);
-        request_main_phase(3);
+        request_main_phase(MAIN_PHASE_OPENING_MOVIE);
         break;
     case 1:
         collect_player_slots();

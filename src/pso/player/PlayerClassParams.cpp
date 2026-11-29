@@ -46,7 +46,7 @@ extern const Vec *guild_return_position_table_by_episode[];
 
 
 s32 TObjPlayer::get_getup_protection_ticks() {
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (obj_isState3_324() != 0) {
             return player_getup_protection_ticks_table_flagged[game_difficulty_selection];
         }
@@ -59,7 +59,7 @@ s32 TObjPlayer::get_getup_protection_ticks() {
 }
 
 s32 TObjPlayer::get_hurt_protection_ticks() {
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (obj_isState3_324() != 0) {
             return hurt_protection_ticks_table[game_difficulty_selection];
         }

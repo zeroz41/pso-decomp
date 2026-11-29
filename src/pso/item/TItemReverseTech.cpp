@@ -103,8 +103,8 @@ void TItemReverseTech::init_scene() {
     Vec at = {0.0f, 0.0f, -100.0f};
     TCameraCtrl::select_active_controller(9);
     set_active_camera_pose(&eye, &at);
-    set_fallback_main_phase(2);
-    set_queued_main_phase(2);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    set_queued_main_phase(MAIN_PHASE_TITLE);
     create_quad_sprites();
     TItemReverseTech::create();
     render_tick();

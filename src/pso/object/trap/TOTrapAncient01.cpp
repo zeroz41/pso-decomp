@@ -87,7 +87,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     }
     scale_step = -scale.y / scale.z;
     damage_delay = 30.0f + (f32)set_params[2];
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         damage_delay *= 0.33f;
     }
     if (damage_delay < 0.0f) {

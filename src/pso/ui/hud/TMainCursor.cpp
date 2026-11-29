@@ -1396,7 +1396,7 @@ void TLOC_Start::run_task() {
     cur->selection.target.set_entity_id(0xFFFF);
     cur->init_slots();
     cur->bind_action_channels();
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         for (i = 0; i < 12; i++) {
             TObjPlayer *p = player_slot_table[i];
             if (p != NULL && p->is_body_collision_inactive() == 0) {

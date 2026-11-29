@@ -10,6 +10,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/MainPhase.h"
 
 FloorMapSelection floor_map_registry[18];
 
@@ -402,7 +403,7 @@ void randomize_adventure_maps(void) {
   main_phase = get_main_phase();
   if (is_not_split_screen() == 1)
   {
-    main_phase = 0xF;
+    main_phase = MAIN_PHASE_ONLINE;
   }
   i = 0;
   do
@@ -411,11 +412,11 @@ void randomize_adventure_maps(void) {
     {
       switch (main_phase)
       {
-        case 14:
+        case MAIN_PHASE_OFFLINE_GAME:
           map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * (0.000030517578f * (f32)rand()));
           map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * (0.000030517578f * (f32)rand()));
           break;
-        case 15:
+        case MAIN_PHASE_ONLINE:
           map->terrain = (s32)((f32)online_floor_map_variation_dimension_table[map->area][0] * (0.000030517578f * (f32)rand()));
           map->entities = (s32)((f32)online_floor_map_variation_dimension_table[map->area][1] * (0.000030517578f * (f32)rand()));
           break;

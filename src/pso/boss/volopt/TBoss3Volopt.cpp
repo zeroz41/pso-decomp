@@ -523,7 +523,7 @@ void TBoss3Volopt::move_to_arena(s32 phase2) {
     }
     boss3_volopt_spawn_pos.z = z;
     allowed = 0;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (is_local_client_floor_leader() != 0) {
             allowed = 1;
         }
@@ -1010,7 +1010,7 @@ void TBoss3Volopt::update_phase1() {
     case 0:
         state = 1;
     case 1:
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             if (is_local_client_floor_leader() != 0) {
                 select_phase1_attack();
             }
@@ -1132,7 +1132,7 @@ void TBoss3Volopt::update_phase2() {
     case 0:
         state = 1;
     case 1:
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             if (is_local_client_floor_leader() != 0) {
                 select_phase2_attack();
             }
@@ -1438,7 +1438,7 @@ void TBoss3Volopt::stop_rumble() {
 
 void TBoss3Volopt::update_phase() {
     set_story_flag_or_send_quest_flag(0x2A);
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TBoss3VoloptCtrl::dispatch_state(0);
         return;
     }

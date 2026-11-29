@@ -207,7 +207,7 @@ void load_city_season_resources() {
     NJS_OBJECT *object;
 
     clear_city_season_flags();
-    if (get_main_phase() == 0xf) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         enable_city_season_for_event_theme();
     } else {
         disable_city_seasons();

@@ -2008,7 +2008,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         } else {
             immune = 1;
         }
-    } else if (this->attacker_id < 0x1000 && get_main_phase() == 15) {
+    } else if (this->attacker_id < 0x1000 && get_main_phase() == MAIN_PHASE_ONLINE) {
         if (((TObjChara *)att)->obj_isState2_324() != 0) {
             if (this->is_locally_controlled() != 0 || obj_isState3_324() != 0) {
                 if ((u32)(info.kind - 6) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled() != 0) {
@@ -3113,7 +3113,7 @@ void TObjEnemy::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
 }
 
 f32 TObjChara::random_ratio() {
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         return (3.0517578e-05f) * (f32) rand();
     }
     return rng.next_ratio();

@@ -137,7 +137,7 @@ void TCheckMemoryCard::create_card_message(s32 kind, s32 sel, s32 sub_entry, s32
     if (use_main_ctrl != 0) {
         entry = 0x6E;
     }
-    if (get_previous_main_phase() == 0xF) {
+    if (get_previous_main_phase() == MAIN_PHASE_ONLINE) {
         entry = check_memory_card_text[kind].keyboard_entry;
     }
     text = get_localized_text_entry(group, entry);
@@ -288,7 +288,7 @@ void TCheckMemoryCard::enter_prompt_state() {
     const char *text;
     const char *first_entry;
 
-    if (get_previous_main_phase() == 0xF) {
+    if (get_previous_main_phase() == MAIN_PHASE_ONLINE) {
         text = get_message_text(0xA);
         first_entry = get_message_text(0xE);
         recreate_message_and_menu(text, -2, first_entry, 0);

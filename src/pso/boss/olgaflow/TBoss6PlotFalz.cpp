@@ -115,7 +115,7 @@ s32 TBoss6PlotFalz::is_ending_or_split_screen() {
     s32 result;
 
     result = 0;
-    if ((get_main_phase() == 0xF) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
         result = 1;
     }
     return (u8) result;
@@ -737,7 +737,7 @@ extern "C" {
 
 void TBoss6PlotFalz::update_active_flag() {
     plot_falz_phase = 0;
-    if ((get_main_phase() == 0xF) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
         plot_falz_phase = 1;
     }
 }

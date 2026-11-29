@@ -131,17 +131,17 @@ void update_movie_phase(void) {
 void init_movie_phase(void) {
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
-    set_fallback_main_phase(2);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
     switch (opening_movie_purpose) {
     case 0:
-        set_queued_main_phase(1);
-        set_fallback_main_phase(9);
+        set_queued_main_phase(MAIN_PHASE_LOGO);
+        set_fallback_main_phase(MAIN_PHASE_TIME_SET);
         break;
     case 1:
         update_keyboard_menu();
         init_fresh_character_card();
         free_keyboard_soft_resources();
-        set_queued_main_phase(5);
+        set_queued_main_phase(MAIN_PHASE_MAIN_MENU);
         break;
     }
     movie_finished_flag = 0;

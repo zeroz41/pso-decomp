@@ -185,8 +185,8 @@ s32 online_lobby_scene_handle;
 s32 online_lobby_frame_counter;
 void TLobby::set_flag_and_update() { new_game_setup_flags = (new_game_setup_flags | 0x1); set_floor_transition_ready(&floor_transition_state); }
 
-void init_chr_select() { clear_controller_reset_request(); TLobby::send_logout(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(9); request_main_phase(18); }
-void reset_to_chr_select() { reset_controller_input_state(); TLobby::send_logout(); TLobby::free_objects(); clear_keyboard_input_flag(); TLobby::clear_counter(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(9); request_main_phase(18); }
+void init_chr_select() { clear_controller_reset_request(); TLobby::send_logout(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
+void reset_to_chr_select() { reset_controller_input_state(); TLobby::send_logout(); TLobby::free_objects(); clear_keyboard_input_flag(); TLobby::clear_counter(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
 void online_lobby_frame_stub(void) {  }
 
 void start_udp_test_game() {
@@ -641,8 +641,8 @@ void run_online_lobby_scene(void) {
     quest_flag_sync_stub();
     reset_controller_input_state();
     clear_keyboard_key_state();
-    set_fallback_main_phase(2);
-    set_queued_main_phase(0xF);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    set_queued_main_phase(MAIN_PHASE_ONLINE);
     clear_resource_load_tasks();
     create_map_csn_ctrl();
     create_quad_sprites();
@@ -685,8 +685,8 @@ void run_online_lobby_scene(void) {
     TAdDialingGC::close();
     if (online_lobby_scene_handle != 0) {
         TAdSinglePlyChrSelectGC::init();
-        set_queued_main_phase(2);
-        request_main_phase(0x12);
+        set_queued_main_phase(MAIN_PHASE_TITLE);
+        request_main_phase(MAIN_PHASE_CHAR_SELECT);
         TLoadCtrl::cleanup_scene();
     } else {
         lobby = new TLobby(tl_su);

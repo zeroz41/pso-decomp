@@ -105,8 +105,8 @@ void TEnding::start_ending_scene() {
     set_active_camera_pose(&a, &b);
     clear_resource_load_tasks();
     run_load_callback_table(ending_scene_callbacks, sizeof(ending_scene_callbacks));
-    set_fallback_main_phase(2);
-    set_queued_main_phase(2);
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    set_queued_main_phase(MAIN_PHASE_TITLE);
     play_area_music("ending.adx");
     create_quad_sprites();
     new TEnding;

@@ -41,7 +41,7 @@ TAdExNetConfirmGC::TAdExNetConfirmGC(TObject *parent) : TAdWarningBaseGC(parent)
         if (load_network_info() != 0) {
             init_account_entries();
         } else {
-            request_main_phase(0x13);
+            request_main_phase(MAIN_PHASE_MODEM_CHECK);
         }
         queue_destruction();
         TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();

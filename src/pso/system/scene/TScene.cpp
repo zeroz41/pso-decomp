@@ -1162,12 +1162,12 @@ s32 TScene::get_cull_mode() {
         return 3;
     }
     s32 phase = get_main_phase();
-    if (phase == 14) {
+    if (phase == MAIN_PHASE_OFFLINE_GAME) {
         if (is_split_screen() == 1 && get_current_floor_area() == AREA_FOREST1) {
             return 1;
         }
         return 0;
-    } else if (phase == 15) {
+    } else if (phase == MAIN_PHASE_ONLINE) {
         switch (get_current_floor_area()) {
         case AREA_FOREST1:
         case AREA_FOREST2:

@@ -203,7 +203,7 @@ void TLobby::create_tasks() {
     if ((get_current_floor_area() == AREA_LOBBY) && (TLobby::is_scene_ready() != 0)) {
         TGoGoBallGame::create();
     }
-    if ((get_main_phase() == 0xF) && ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2))) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) && ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2))) {
         new THunterGuildSeqOnlineTask(tl_01);
     }
     new TTecCtrl(tl_01);

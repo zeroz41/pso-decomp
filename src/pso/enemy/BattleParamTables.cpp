@@ -440,7 +440,7 @@ f32 calc_result_offset() {
     f32 offset;
 
     offset = 0.0f;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::close_result_windows();
         offset -= (f32)(u32)get_name_text_width(get_shared_text_buffer());
     }
@@ -454,7 +454,7 @@ f32 calc_phase_offset() {
     f32 offset;
 
     offset = -163.0f;
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         offset -= 57.0f;
     }
     return offset;
@@ -506,7 +506,7 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
         }
         scale = -1.0f / size;
         color = calc_alpha_shifted(clamped);
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             TLobby::close_result_windows();
             draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, (f32)(-1.0f + y), scale);
         }
@@ -539,7 +539,7 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         beat %= 1000;
         scale = -1.0f / size;
         color = calc_alpha_shifted(alpha);
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             getDateStamp(&date);
             DateToSeconds(&date, (int *)&elapsed);
             elapsed -= TLobby::date_seconds;

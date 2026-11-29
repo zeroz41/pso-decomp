@@ -476,7 +476,7 @@ s32 reset_invalid_proportions(f32 *proportions) {
 
 
 s32 TCharaMaking::is_end() {
-    if ((get_main_phase() == 0xF) || (is_quest_active() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_quest_active() != 0)) {
         return 1;
     }
     return 0;

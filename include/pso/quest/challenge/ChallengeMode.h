@@ -50,7 +50,7 @@ extern s32 challenge_task_created;
 
 // Whether a challenge-mode game is running (challenge_task exists).
 s32 is_challenge_mode();
-// Creates challenge_task when the main phase is the challenge game.
+// Creates challenge_task when online (MAIN_PHASE_ONLINE) in challenge mode.
 void start_challenge_mode();
 void reset_challenge_mode_state();
 s32 count_challenge_players();

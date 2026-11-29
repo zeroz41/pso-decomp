@@ -235,7 +235,7 @@ void TObjLuker::transfer_to_town() {
   s32 flag;
   self = get_player_by_client_id(owner_id);
   local = get_player_by_client_id(local_client_id);
-  if ((((get_main_phase() == 0xF) && (TLobby::connection_lost != 0)) || (self == 0)) || (local == 0))
+  if ((((get_main_phase() == MAIN_PHASE_ONLINE) && (TLobby::connection_lost != 0)) || (self == 0)) || (local == 0))
   {
     return;
   }

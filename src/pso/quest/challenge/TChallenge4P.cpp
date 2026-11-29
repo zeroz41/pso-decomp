@@ -816,10 +816,10 @@ void TChallenge4P::restore_challenge_from_save() {
 
 s32 TChallenge4P::destroy_on_phase_change() {
     switch (get_main_phase()) {
-    case 15:
+    case MAIN_PHASE_ONLINE:
         queue_destruction();
         return 1;
-    case 14:
+    case MAIN_PHASE_OFFLINE_GAME:
         return is_split_screen() != 1 ? 1 : 0;
     default:
         queue_destruction();

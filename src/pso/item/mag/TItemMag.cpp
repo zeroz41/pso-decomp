@@ -947,7 +947,7 @@ s8 TItemMag::collect_owner_events() {
     }
     if (hp == 0) {
         if (owner_watch.test_flags(MAG_EVENT_DEATH) == 0) {
-            if (get_main_phase() == 0xE) {
+            if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
                 events |= MAG_EVENT_DEATH;
             }
             owner_watch.set_flags(MAG_EVENT_DEATH);

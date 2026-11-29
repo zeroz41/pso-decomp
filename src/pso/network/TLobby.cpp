@@ -1084,8 +1084,8 @@ void TLobby::update_block_jump_list() {
 void queue_join_entry_exit_on_input(TObject *task) {
     if ((controller_input_state.sources[0]->pressed & 8) || TLobby::join_lobby_idle_timer++ > 0xe10) {
         TAdSinglePlyChrSelectGC::init();
-        set_queued_main_phase(2);
-        request_main_phase(0x12);
+        set_queued_main_phase(MAIN_PHASE_TITLE);
+        request_main_phase(MAIN_PHASE_CHAR_SELECT);
         task->queue_destruction();
     }
 }

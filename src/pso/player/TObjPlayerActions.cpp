@@ -1624,7 +1624,7 @@ void TObjPlayer::check_reopen_return_city_window() {
   {
     this->return_city_window = 0U;
   }
-  if (((((pad_binding.is_button_pressed(4) != 0) && (TObjPlayer::is_camera_mode_active() == 0)) && (is_technique_ready() == 0)) && ((TObjPlayer::check_camera_mode() == 0) || ((TObjPlayer::check_camera_mode() != 0) && (get_main_phase() == 0xF)))) && (is_controls_locked() == 0))
+  if (((((pad_binding.is_button_pressed(4) != 0) && (TObjPlayer::is_camera_mode_active() == 0)) && (is_technique_ready() == 0)) && ((TObjPlayer::check_camera_mode() == 0) || ((TObjPlayer::check_camera_mode() != 0) && (get_main_phase() == MAIN_PHASE_ONLINE)))) && (is_controls_locked() == 0))
   {
     this->create_return_city_window();
   }

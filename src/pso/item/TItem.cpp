@@ -1179,7 +1179,7 @@ s32 TItem::is_model_shown() {
 s32 TItem::has_no_defer_render() { return m_flags & NO_DEFER_RENDER; }
 
 s32 is_default_camera() {
-    return get_main_phase() != 14 || TCameraCtrl::get_camera_no() == 0;
+    return get_main_phase() != MAIN_PHASE_OFFLINE_GAME || TCameraCtrl::get_camera_no() == 0;
 }
 
 // Sets one of the owner's technique levels, taking the stats of the
@@ -1545,7 +1545,7 @@ void TItem::apply_item_flags(TItemData *data) {
 }
 
 void TItem::assign_item_id() {
-    if (get_main_phase() == 15) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if ((s32)item_id == -1) {
             item_desync_detected = 1;
             QuestObjectEntry entry = quest_object_entries[set_index];

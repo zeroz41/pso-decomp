@@ -745,14 +745,14 @@ void cleanup_game_objects() {
     respawn_missing_floor_items(floor);
     if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2)) {
         floor_item_respawn_requested.set(1);
-        if ((main_phase != 0xE) && (main_phase == 0xF)) {
+        if ((main_phase != MAIN_PHASE_OFFLINE_GAME) && (main_phase == MAIN_PHASE_ONLINE)) {
             TItemDrop::refresh_drop_table_if_changed();
         }
     }
     if (get_game_play_mode() == 1) {
         TItemDrop::refresh_drop_table_if_changed();
     }
-    if (main_phase == 0xF) {
+    if (main_phase == MAIN_PHASE_ONLINE) {
         new TItemDisconnectCtrl;
     }
     item_ground_placement_enabled = 1;

@@ -205,12 +205,12 @@ void load_area_dialogue_script() {
     s32 bank;
 
     switch (get_current_floor_area()) {
-    case AREA_PIONEER2_EP1: if (get_main_phase() == 14) { bank = 0; } else { bank = 1; } break;
+    case AREA_PIONEER2_EP1: if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) { bank = 0; } else { bank = 1; } break;
     case AREA_FOREST1: case AREA_FOREST2: bank = 2; break;
     case AREA_CAVE1: case AREA_CAVE2: case AREA_CAVE3: bank = 3; break;
     case AREA_MINE1: case AREA_MINE2: case AREA_VOL_OPT: bank = 4; break;
     case AREA_RUINS1: case AREA_RUINS2: case AREA_RUINS3: bank = 5; break;
-    case AREA_PIONEER2_EP2: if (get_main_phase() == 14) { bank = 6; } else { bank = 7; } break;
+    case AREA_PIONEER2_EP2: if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) { bank = 6; } else { bank = 7; } break;
     case AREA_VR_TEMPLE_ALPHA: case AREA_VR_TEMPLE_BETA: case AREA_BARBA_RAY: bank = 8; break;
     case AREA_VR_SPACESHIP_ALPHA: case AREA_VR_SPACESHIP_BETA: case AREA_GOL_DRAGON: bank = 9; break;
     case AREA_CENTRAL_CONTROL_AREA: case AREA_JUNGLE_NORTH: case AREA_JUNGLE_EAST: case AREA_MOUNTAIN: case AREA_SEASIDE: case AREA_GAL_GRYPHON: bank = 10; break;

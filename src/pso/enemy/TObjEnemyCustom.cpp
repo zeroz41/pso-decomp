@@ -569,7 +569,7 @@ s32 is_local_client_floor_leader(void) {
     TObjPlayer *player;
     s32 id;
     s32 i;
-    if (get_main_phase() == 15) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         player = get_player_by_client_id(designated_client_id);
         if (player != NULL) {
             if (player->get_floor() == get_current_floor()) {

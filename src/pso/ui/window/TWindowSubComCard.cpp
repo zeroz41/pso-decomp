@@ -1077,7 +1077,7 @@ TWindowMenu *TWindowSubComCard::create_menu() {
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x52)), 6, 3);
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x53)), 6, 0xB);
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x54)), 6, 0x1D);
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry(get_message_text(0x49), 6, 0x27);
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x6D)), 6, 0x33);
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0xF8)), 6, 0x39);
@@ -1157,7 +1157,7 @@ TWindowMenu *TWindowSubComCard::open_menu() {
     TWindowMenu *list;
 
     list = create_titled_window_menu_default(get_window_layout_position(0x87), 5, TWindowSubStatusDisp::get_message_10(0x1D));
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(0x59)), 6, 0xF);
     } else {
         add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(0x59)), 6, 0xF);

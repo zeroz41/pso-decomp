@@ -125,7 +125,7 @@ TAdDialingSelectGC::TAdDialingSelectGC() : TObject(tl_00) {
     o = new TAdBackGC(this);
     o2 = new TAdBackTxtGC(this);
     new TAdTitleGC(this, 3);
-    set_fallback_main_phase(9);
+    set_fallback_main_phase(MAIN_PHASE_TIME_SET);
     this->selection = 4;
     this->state = 0;
     this->timer = 0;

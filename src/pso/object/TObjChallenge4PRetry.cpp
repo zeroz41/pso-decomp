@@ -53,7 +53,7 @@ s32 init_jungle_area(void) {
     }
     init_area_lights();
     TLobby::create_tasks();
-    if ((get_main_phase() != 0xE) || (is_quest_active() == 0)) {
+    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || (is_quest_active() == 0)) {
         switch (((s32)get_current_floor_area())) {
         case 0x17:
             set_story_flag_or_send_quest_flag(0x51);
@@ -92,7 +92,7 @@ s32 initialize_boss_scene(void) {
     } else {
         init_music_sequencer(6);
     }
-    if ((get_main_phase() != 0xE) || (is_quest_active() == 0)) {
+    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || (is_quest_active() == 0)) {
         area = get_current_floor_area();
         switch (area) {
         case AREA_SEABED_UPPER:

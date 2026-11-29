@@ -255,13 +255,13 @@ void TTitleScene::set_flag_and_clear_download() {
 
 
 void title_choice_stub(TTitleScene *scene) {}
-void TTitleScene::open_keyboard() { lobby_game_mode_state = 3; request_main_phase(19); }
+void TTitleScene::open_keyboard() { lobby_game_mode_state = 3; request_main_phase(MAIN_PHASE_MODEM_CHECK); }
 void TTitleScene::request_change_game_mode() { lobby_game_mode_state = 2; TAdMultiChgGameModeGC::open_dialing_select_scene(); }
 void TTitleScene::enter_game_mode_change() { lobby_game_mode_state = 1; TAdMultiChgGameModeGC::open_select_game_mode_scene(); }
 void TTitleScene::enter_chg_game_mode() { lobby_game_mode_state = 0; TAdMultiChgGameModeGC::open_ex_net_confirm_scene(); }
 void TTitleScene::dispatch_title_choice() {
     if (transition_controller->is_title_choice_confirmed() != 0) {
-        set_fallback_main_phase(2);
+        set_fallback_main_phase(MAIN_PHASE_TITLE);
         if (start_offline_seq() != 0) {
             title_choice_stub(this);
             TitleStateHandler handler = state_handler_pmf_table[get_transition_cursor(this)];
@@ -294,9 +294,9 @@ void TTitleScene::run_task() {
         start_music_crossfade(0x1E);
     }
     if (attract_timeout < attract_tick && start_offline_seq() != 0) {
-        set_fallback_main_phase(2);
+        set_fallback_main_phase(MAIN_PHASE_TITLE);
         set_opening_movie_purpose(0);
-        request_main_phase(3);
+        request_main_phase(MAIN_PHASE_OPENING_MOVIE);
     }
     attract_tick++;
 }
@@ -325,7 +325,7 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     attract_tick = 0;
     auxiliary_window = NULL;
     transition_flags = 0;
-    set_fallback_main_phase(1);
+    set_fallback_main_phase(MAIN_PHASE_LOGO);
     TAdMultiPlyChrSelectGC::reset_slot_selections();
     TObjEneDolmOlm::reset_count();
     clear_multi_chr_select_slot_chosen();

@@ -197,7 +197,7 @@ int get_selected_quest_id() { return TQuestListOnline::get_selected_quest_id(); 
 #include "pso/ui/keyboard/SystemBootInit.h"
 
 s32 get_guild_quest_list_stage(void) {
-    if (get_main_phase() != 0xF) {
+    if (get_main_phase() != MAIN_PHASE_ONLINE) {
         return 3;
     }
     if (designated_client_id == local_client_id) {
@@ -224,10 +224,10 @@ s32 get_guild_quest_list_stage(void) {
 
 
 void *handle_main_phase(TObjPlayer *player) {
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         return THunterGuildSeqOffline::create(player);
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if ((s32) local_client_id == (s32) designated_client_id) {
             return TLobby::create_tl05_object(player);
         }
@@ -243,7 +243,7 @@ void *handle_main_phase(TObjPlayer *player) {
 int is_in_hunter_guild(int client_id) {
     s32 kind;
     u16 player;
-    if (get_main_phase() == 14) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         if (is_not_split_screen() == 1) {
             if (get_game_play_mode() == 0) {
                 return 1;
@@ -277,7 +277,7 @@ int is_in_hunter_guild(int client_id) {
         }
         return get_offline_instance(client_id);
     }
-    if (get_main_phase() == 15) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (TLobby::connection_lost != 0) {
             return 1;
         }
@@ -295,11 +295,11 @@ int is_in_hunter_guild(int client_id) {
 
 
 void update_hunter_guild_phase(void) {
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         clear_guild_warning_on_guild_exit();
         THunterGuildSeqOffline::clear_instance_table();
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         clear_slots();
         clear_slot_flags();
         release_resources();
@@ -307,11 +307,11 @@ void update_hunter_guild_phase(void) {
 }
 
 void update_guild_or_quest_phase() {
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         clear_offline_instance_table();
         clear_guild_warning_on_quest_exit();
     }
-    if (get_main_phase() == 0xF) {
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
         init_quest_list_online_buffers();
         zero_four_slots();
         clear_online_client_instance_table();

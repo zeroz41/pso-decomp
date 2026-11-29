@@ -480,7 +480,7 @@ void TOMine::update_state() {
         this->behavior = 1;
         return;
     }
-    if (get_main_phase() == 0xE) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         this->behavior = 0;
         this->set_params[2] = 0x1E;
         return;

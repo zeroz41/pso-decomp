@@ -96,7 +96,7 @@ DiskErrorMsg disk_error_msg_table[5] = {
     { "This is not the PSO Episode 1 & 2 Plus Game Disc.\nPlease insert the PSO Episode 1 & 2 Plus Game Disc.", 80.0f, 230.0f },
     { "The Game Disc could not be read.\nPlease read the Nintendo GameCube Instruction\nBooklet for more information.", 80.0f, 230.0f },
 };
-// Shown instead of the cover-open message while online (main phase 0xF).
+// Shown instead of the cover-open message while online (MAIN_PHASE_ONLINE).
 DiskErrorMsg disk_error_msg_last = { "Ths Disc Cover is open,\nconnection has been lost.", 130.0f, 240.0f };
 // The font archive (PRS-compressed GVM), decompressed by load_font_texture.
 u8 lobby_font_texture_prs_data[0x2B40] ATTRIBUTE_ALIGN(32) = {
@@ -818,22 +818,22 @@ void TLobby::clear_callback_and_reset_keyboard() { TLobby::set_keyboard_mode(0);
 
 void apply_phase_keyboard_mode() {
     switch (get_main_phase()) {
-    case 15:
+    case MAIN_PHASE_ONLINE:
         if (is_quest_active() != 0) {
             TLobby::set_keyboard_mode(init_chr_select);
         } else {
             TLobby::set_keyboard_mode(reset_to_chr_select);
         }
         break;
-    case 14:
+    case MAIN_PHASE_OFFLINE_GAME:
         if (is_quest_active() != 0) {
             TLobby::set_keyboard_mode(shutdown_keyboard_control);
         } else {
             TLobby::set_keyboard_mode(reset_keyboard_input);
         }
         break;
-    case 1:
-    case 2:
+    case MAIN_PHASE_LOGO:
+    case MAIN_PHASE_TITLE:
         TLobby::set_keyboard_mode(reset_to_fallback_main_phase);
         break;
     default:
@@ -966,7 +966,7 @@ void wait_ready_loop() {
         if (run_disk_error_check() == 1) {
             return;
         }
-        if (get_main_phase() == 0xF) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE) {
             update_state_with_location();
         }
         TAdPlayerLoadGC::set_state(1);
@@ -1045,7 +1045,7 @@ s32 run_disk_error_check() {
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(2);
-        } else if (get_main_phase() == 0xF) {
+        } else if (get_main_phase() == MAIN_PHASE_ONLINE) {
             draw_menu_text(disk_error_msg_last.x, disk_error_msg_last.y, disk_error_msg_last.str, 0x8FFFFFFF);
         } else {
             show_disk_error_msg(disk_error_msg_table, 2);

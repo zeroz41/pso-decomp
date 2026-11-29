@@ -894,7 +894,7 @@ void TObjAreaWarpEnding::debug_print_area_num() {
 void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
     if (this->menu_window == NULL) {
         this->menu_window = create_window_menu(get_window_layout_position(0x33), 1, client_id);
-        if (get_main_phase() == 0xE) {
+        if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
             this->menu_window->add_text_entry(get_localized_text_entry(9, 0x26), 3, 0, -1);
         } else {
             this->menu_window->add_text_entry(get_localized_text_entry(9, 0x23), 2, 0, -1);

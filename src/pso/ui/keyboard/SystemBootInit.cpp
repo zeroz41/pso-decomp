@@ -225,10 +225,10 @@ void request_main_phase(s32 phase) {
 }
 
 void reset_main_phase_state(void) {
-    main_phase_state.cur = 1;
-    main_phase_state.queued_main_phase = 1;
-    main_phase_state.fallback = 1;
-    main_phase_state.prev = 1;
+    main_phase_state.cur = MAIN_PHASE_LOGO;
+    main_phase_state.queued_main_phase = MAIN_PHASE_LOGO;
+    main_phase_state.fallback = MAIN_PHASE_LOGO;
+    main_phase_state.prev = MAIN_PHASE_LOGO;
 }
 
 void init_gx_lighting_defaults(void) {
