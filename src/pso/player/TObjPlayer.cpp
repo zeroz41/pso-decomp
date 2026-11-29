@@ -1948,7 +1948,7 @@ void TObjPlayer::send_unequip_held_item() {
 }
 
 void TObjPlayer::use_current_item() {
-    s32 position;
+    Vec position;
     TItem *item;
 
     item = this->get_equipped_shield();
@@ -1956,8 +1956,8 @@ void TObjPlayer::use_current_item() {
         item->perform_action();
         return;
     }
-    this->get_anim_node_position(0x24, (Vec *)&position);
-    TEffGuard::create((Vec *)&position);
+    this->get_anim_node_position(0x24, &position);
+    TEffGuard::create(&position);
 }
 
 void TObjPlayer::get_anim_node_position(s32 joint, Vec *out_pos) {
