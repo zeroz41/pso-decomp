@@ -135,7 +135,7 @@ void TFontSmallTask::render() {
         q.right = scale * (q.right - x) + x;
         q.bottom = scale * (q.bottom - y) + y;
         draw_textured_quad_at_depth((f32 *)&q, depth);
-        adv = (f32)(u8)get_small_font_glyph_width(c);
+        adv = get_small_font_glyph_width(c);
         x = adv * scale + x;
         reveal = reveal - 5.5f * (adv / text_width);
     }

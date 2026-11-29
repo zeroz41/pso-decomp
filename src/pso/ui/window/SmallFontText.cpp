@@ -112,7 +112,7 @@ u32 calc_small_font_text_width(const char *s) {
         } else if (c == ' ') {
             { f32 t = (f32)w; t += (5.0f); w = t; }
         } else {
-            w += ((u8 (*)(u8))get_small_font_glyph_width)(c);
+            w += get_small_font_glyph_width(c);
         }
     }
     if (max < (f32)w) {
@@ -122,8 +122,8 @@ u32 calc_small_font_text_width(const char *s) {
 }
 extern "C" {
 
-s32 get_small_font_glyph_width(u8 c) {
-    return (s32)small_font_metrics_table_ptr[c - 0x20].width;
+u8 get_small_font_glyph_width(u8 c) {
+    return small_font_metrics_table_ptr[c - 0x20].width;
 }
 
 // The small font indexes its glyphs by character code.

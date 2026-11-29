@@ -11,7 +11,7 @@ u32 calc_small_font_text_width(const char *s);
 void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale);
 u32 get_name_text_width(void *p);
 extern "C" {
-s32 get_small_font_glyph_width(u8 c);
+u8 get_small_font_glyph_width(u8 c);
 }
 
 void draw_number_digits(u32 color, s16 value, u16 digits, f32 x, f32 y, f32 scale);
