@@ -5,13 +5,13 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/map/Episode.h"
 
-// The original floor checks in this file let floor == FLOOR_COUNT through (one past the last floor).
 s32 validate_6x21_inter_level_warp(G_InterLevelWarp_6x21 *packet) {
     s32 floor;
     if (validate_subcommand_client(&packet->header) == 0) {
         return 0;
     }
     floor = packet->floor;
+    // Lets floor == FLOOR_COUNT (one past the last floor) through.
     if ((floor < 0) || (floor > FLOOR_COUNT)) {
         return 0;
     }
@@ -24,6 +24,7 @@ s32 validate_6x20_set_position(G_SetPosition_6x20 *packet) {
         return 0;
     }
     floor = packet->floor;
+    // Lets floor == FLOOR_COUNT (one past the last floor) through.
     if ((floor < 0) || (floor > FLOOR_COUNT)) {
         return 0;
     }
@@ -36,6 +37,7 @@ s32 validate_6x1F_set_player_floor(G_SetPlayerFloor_6x1F *packet) {
         return 0;
     }
     floor = packet->floor;
+    // Lets floor == FLOOR_COUNT (one past the last floor) through.
     if ((floor < 0) || (floor > FLOOR_COUNT)) {
         return 0;
     }

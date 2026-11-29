@@ -126,11 +126,11 @@ s32 select_area_entrance(FloorTransition *transition) {
     if (transition->state_flags & 1) {
         return 2;
     }
-    if ((TLobby::get_episode() == EPISODE_1) && (get_floor_area(transition->previous_floor) == 0xD)) {
+    if ((TLobby::get_episode() == EPISODE_1) && (get_floor_area(transition->previous_floor) == AREA_VOL_OPT)) {
         switch (get_floor_area(transition->current_floor)) {
-        case 8:
-        case 9:
-        case 10:
+        case AREA_RUINS1:
+        case AREA_RUINS2:
+        case AREA_RUINS3:
             return 1;
         default:
             return 0;

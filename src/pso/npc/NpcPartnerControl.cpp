@@ -548,7 +548,8 @@ void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
     npc_player_ai_templates[index].copy(this);
 }
 
-// Where prepare_hospital_return sends the NPC partners; indexed by TLobby::get_episode().
+// Where prepare_hospital_return sends the NPC partners; indexed by TLobby::get_episode(). The same spot in
+// both episodes, unlike the player's own hospital return spot.
 static const Vec npc_hospital_return_positions[EPISODE_COUNT] = {{214.0f, 0.0f, -236.0f}, {214.0f, 0.0f, -236.0f}};
 static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {0x8000, 0x8000};
 // Where prepare_guild_return sends the NPC partners; indexed by TLobby::get_episode().

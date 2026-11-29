@@ -48,27 +48,27 @@ extern const Vec *guild_return_position_table_by_episode[];
 s32 TObjPlayer::get_getup_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (obj_isState3_324() != 0) {
-            return player_getup_protection_ticks_table_flagged[game_difficulty_selection];
+            return getup_protection_ticks_online_flagged[game_difficulty_selection];
         }
-        return player_getup_protection_ticks_table[game_difficulty_selection];
+        return getup_protection_ticks_online[game_difficulty_selection];
     }
     if (obj_isState3_324() != 0) {
-        return getup_protection_ticks_table_b[game_difficulty_selection];
+        return getup_protection_ticks_offline_flagged[game_difficulty_selection];
     }
-    return getup_protection_ticks_table_a[game_difficulty_selection];
+    return getup_protection_ticks_offline[game_difficulty_selection];
 }
 
 s32 TObjPlayer::get_hurt_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (obj_isState3_324() != 0) {
-            return hurt_protection_ticks_table[game_difficulty_selection];
+            return hurt_protection_ticks_online_flagged[game_difficulty_selection];
         }
-        return player_hurt_protection_ticks_table_online[game_difficulty_selection];
+        return hurt_protection_ticks_online[game_difficulty_selection];
     }
     if (obj_isState3_324() != 0) {
-        return player_hurt_protection_ticks_table_flagged[game_difficulty_selection];
+        return hurt_protection_ticks_offline_flagged[game_difficulty_selection];
     }
-    return player_hurt_protection_ticks_table[game_difficulty_selection];
+    return hurt_protection_ticks_offline[game_difficulty_selection];
 }
 
 s32 TObjPlayer::get_offline_city_arrival_yaw() {
@@ -117,8 +117,8 @@ s32 TObjPlayer::get_footstep_floor_index() {
     const s32 (*table)[5];
     area = get_current_floor_area();
     table = player_footstep_floor_table[classify_action_state()];
-    if (area == 0xE && TBoss4DarkFalz::get_instance_count() == 0) {
-        area = 1;
+    if (area == AREA_DARK_FALZ && TBoss4DarkFalz::get_instance_count() == 0) {
+        area = AREA_FOREST1;
     }
     {
         s32 surf = get_floor_surface_type();

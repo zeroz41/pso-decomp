@@ -60,7 +60,7 @@ void TAdStorySelectGC::run_task() {
 TAdStorySelectGC::~TAdStorySelectGC() {}
 TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
     m_name = TAdStorySelectGC::class_name;
-    story_select_cursor = 0;
+    story_select_cursor = EPISODE_1;
     cursor = 0;
     guide = 0;
     if (TAdSinglePlyChrSelectGC::get_data() == 0) {
