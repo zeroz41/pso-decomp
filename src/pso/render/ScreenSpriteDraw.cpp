@@ -555,18 +555,18 @@ void draw_2d_stub(void) {  }
 // GX FIFO write helpers and a word copy used by the draw helpers above; the 6x subcommand
 // handlers after them open TGameProtocol.cpp.
 void gx_write_u32(s32 value) {
-    *(s32 *)0xCC008000 = value;
+    GXWGFifo.s32 = value;
 }
 
 void gx_write_f32x3(f32 x, f32 y, f32 z) {
-    *(f32 *)0xCC008000 = x;
-    *(f32 *)0xCC008000 = y;
-    *(f32 *)0xCC008000 = z;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
 }
 
 void gx_write_f32x2(f32 x, f32 y) {
-    *(f32 *)0xCC008000 = x;
-    *(f32 *)0xCC008000 = y;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
 }
 
 u32 *copy_u32(u32 *p, const u32 *q) {

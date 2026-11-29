@@ -15,6 +15,7 @@
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXGeometry.h>
 #include <dolphin/gx/GXLighting.h>
+#include <dolphin/gx/GXVert.h>
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -142,18 +143,18 @@ int TObjPlayer::is_inactive() { return this->model_load_flags == 0; }
 // The SDK's GXPosition3f32, GXColor1u32 and GXTexCoord2f32 out of line: each
 // writes its vertex attribute straight into the GX write-gather FIFO.
 static void write_position(f32 x, f32 y, f32 z) {
-    *(volatile f32 *)0xCC008000 = x;
-    *(volatile f32 *)0xCC008000 = y;
-    *(volatile f32 *)0xCC008000 = z;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
 }
 
 static void write_color(s32 color) {
-    *(volatile s32 *)0xCC008000 = color;
+    GXWGFifo.s32 = color;
 }
 
 static void write_tex_coord(f32 s, f32 t) {
-    *(volatile f32 *)0xCC008000 = s;
-    *(volatile f32 *)0xCC008000 = t;
+    GXWGFifo.f32 = s;
+    GXWGFifo.f32 = t;
 }
 
 f32 atan_float(f32 x) {
