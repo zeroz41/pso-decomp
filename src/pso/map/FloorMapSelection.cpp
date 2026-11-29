@@ -373,7 +373,7 @@ s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
 #pragma pop
 
 void copy_table_entries(u32 *src, u32 size) {
-    s32 n = size >> 3;
+    s32 n = size / (2 * sizeof(u32));
     s32 i;
     if (n <= FLOOR_COUNT) {
         switch (selected_episode) {
@@ -413,16 +413,16 @@ void randomize_adventure_maps(void) {
       switch (main_phase)
       {
         case MAIN_PHASE_OFFLINE_GAME:
-          map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * (0.000030517578f * (f32)rand()));
-          map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * (0.000030517578f * (f32)rand()));
+          map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
+          map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
           break;
         case MAIN_PHASE_ONLINE:
-          map->terrain = (s32)((f32)online_floor_map_variation_dimension_table[map->area][0] * (0.000030517578f * (f32)rand()));
-          map->entities = (s32)((f32)online_floor_map_variation_dimension_table[map->area][1] * (0.000030517578f * (f32)rand()));
+          map->terrain = (s32)((f32)online_floor_map_variation_dimension_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
+          map->entities = (s32)((f32)online_floor_map_variation_dimension_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
           break;
         default:
-          map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * (0.000030517578f * (f32)rand()));
-          map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * (0.000030517578f * (f32)rand()));
+          map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
+          map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
           break;
       }
     }
