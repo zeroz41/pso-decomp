@@ -155,7 +155,7 @@ s32 TWindowSubSymbolChat::update_layout() { return reinterpret_cast<SymbolChatPr
 void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) { selected_symbol_chat_preset = ((saddr)get_symbol_chat_preset(index)); }
 
 void SymbolChatPreset::update_selected_symbol() {
-    if (is_initialized() != 0) {
+    if (is_initialized()) {
         TWindowSubSymbolChat::play_symbol_sound((payload.appearance >> 5) & 0xF);
     }
 }
@@ -167,7 +167,7 @@ void TWindowSubSymbolChat::play_symbol_sound(s32 sound_index) {
 }
 
 u8 *SymbolChatPreset::get_symbol_chat_data() {
-    if (is_symbol_chat_preset_in_use(this) == 0) {
+    if (!is_symbol_chat_preset_in_use(this)) {
         return (u8 *)(TWindowSubStatusDisp::get_message_10(0xCC));
     }
     if (name[0] == 0) {

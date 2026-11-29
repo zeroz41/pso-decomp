@@ -34,7 +34,7 @@ void TJudgmentSequence::on_judgment_cancelled(TShopWindowBase *window) {
 }
 
 void TJudgmentSequence::handle_close_input() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         TShopSequence::close_window();
         queue_destruction();
     }
@@ -49,7 +49,7 @@ void TJudgmentSequence::open_judgment_window() {
 }
 
 void TJudgmentSequence::handle_confirm() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         set_state(3);
     }
 }

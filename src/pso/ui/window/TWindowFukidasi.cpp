@@ -74,7 +74,7 @@ TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 
 }
 
 TWindowFukidasi::~TWindowFukidasi() {
-    if (this->is_flag_set() != 0) {
+    if (this->is_flag_set()) {
         this->clear_visible_flag();
         TWindowCtrl::release_slot((s8 *)&this->slot);
     }
@@ -147,7 +147,7 @@ void TWindowFukidasi::run_task() {
       break;
   }
   this->update_reveal_timer();
-  if (this->is_active() != 0)
+  if (this->is_active())
   {
     update_window_entry_list(&entry_list);
   }
@@ -193,7 +193,7 @@ void TWindowFukidasi::render() {
     off[1] = 0.0f;
     draw_body(v, static_cast<u32>(balloon_color), off, 0.01495f + draw_depth);
     draw_tail(v, static_cast<u32>(balloon_color), off, 0.04485f + draw_depth);
-    if (is_active() != 0) {
+    if (is_active()) {
         draw_visible_window_entries(
             this,
             &entry_list,
@@ -294,7 +294,7 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
     f32 s;
     f32 y0;
     s32 angle;
-    if (this->is_balloon_visible() != 0) {
+    if (this->is_balloon_visible()) {
         this->project_anchor(&pos, scr);
         cx = balloon_center[0];
         cy = balloon_center[1];
@@ -437,7 +437,7 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
 void TWindowFukidasi::init_flags(s32 flags) {
     this->display_age = 0.0f;
     this->set_depth(60000.0f);
-    if (this->is_closed() != 0) {
+    if (this->is_closed()) {
         this->window_flags = (s32) (this->window_flags | 1);
     }
     this->balloon_flags = (u8) (this->balloon_flags & ~0x50);
@@ -586,7 +586,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
-    if (((u32)color < 0xCU) && ((chara = get_player_by_client_id((u32)color)) != 0) && (chara->obj_isState3_324() == 0)) {
+    if (((u32)color < 0xCU) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
         this->balloon_color = (s32) balloon_color_table[(u16)color];
     }
 }
@@ -633,7 +633,7 @@ void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
 void TWindowFukidasi::update_reveal_timer() {
     u32 flags;
 
-    if (is_active() != 0 && open_tick < 0x1000000) {
+    if (is_active() && open_tick < 0x1000000) {
         open_tick += TWindowSubStatusDisp::get_card_window_flags(client_index) + 1;
     }
     flags = window_flags;
@@ -697,7 +697,7 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     if (project_anchor(&pos, scr) == 0) {
         return 1;
     }
-    if (this->is_flag_set() != 0) {
+    if (this->is_flag_set()) {
         m = -50.0f;
     } else {
         m = 0.0f;
@@ -810,7 +810,7 @@ void TWindowFukidasi::refresh_rect_placement() {
             TWindowCtrl::release_slot(&slot);
         }
         res = NULL;
-        if (is_overlapped() == 0) {
+        if (!is_overlapped()) {
             if (shift_rect_with_head(target_position, a) != 0) {
                 res = a;
             }
@@ -1093,7 +1093,7 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
 void TWindowFukidasi::rearm_balloon(saddr flags) {
     u32 n;
 
-    if (is_closed() != 0) {
+    if (is_closed()) {
         state = 5;
     }
     init_flags(flags);

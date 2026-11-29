@@ -121,7 +121,7 @@ void TWindowSubQuestBoardSelect::update_slot_display_flags() {
 void TWindowSubQuestBoardSelect::select_next() {
     u8 slot;
 
-    if ((this->is_shortcut_active() == 0) && (get_slot_flag(this->slot) == 0)) {
+    if (!this->is_shortcut_active() && (get_slot_flag(this->slot) == 0)) {
         do {
             this->slot = (this->slot + 1);
             slot = this->slot;
@@ -183,14 +183,14 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
 }
 
 void TWindowSubQuestBoardSelect::handle_cancel() {
-    if (is_open() == 0) {
+    if (!is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         state_flags |= 2;
     }
 }
 
 void TWindowSubQuestBoardSelect::handle_decide() {
-    if (this->is_shortcut_active() == 0) {
+    if (!this->is_shortcut_active()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         state_flags |= 1;
     }
@@ -200,17 +200,17 @@ void TWindowSubQuestBoardSelect::handle_decide() {
 void TWindowSubQuestBoardSelect::handle_page_input() {
     ControllerInputContext *p;
     s8 d;
-    if (this->is_shortcut_active() == 0 &&
-        (test_buttons_press_or_repeat((p = &controller_input_state.controllers[0]), 0xC0, 6, 1) != 0 ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xC0, 6, 1) != 0)) {
+    if (!this->is_shortcut_active() &&
+        (test_buttons_press_or_repeat((p = &controller_input_state.controllers[0]), 0xC0, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xC0, 6, 1))) {
         play_sound_effect(0x54100, 0, 0, 0);
         d = 0;
-        if (test_buttons_press_or_repeat(p, 0x80, 6, 1) != 0 ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat(p, 0x80, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             d = 1;
         }
-        if (test_buttons_press_or_repeat(p, 0x40, 6, 1) != 0 ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat(p, 0x40, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             d--;
         }
         if (d != 0) {
@@ -240,13 +240,13 @@ void TWindowSubQuestBoardSelect::render() {
         ctx);
 }
 void TWindowSubQuestBoardSelect::run_task() {
-    if (this->is_open() == 0) {
+    if (!this->is_open()) {
         this->select_next();
         handle_page_input();
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->handle_decide();
         }
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->handle_cancel();
         }
     }

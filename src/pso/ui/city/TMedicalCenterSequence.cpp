@@ -133,8 +133,8 @@ void TMedicalCenterSequence::open_greeting_window() {
 }
 
 void TMedicalCenterSequence::handle_confirm() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
-        if (player->get_recovery_need_flags() != 0U || (player->is_alive_and_ready() != 0 && player->are_traps_full() == 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
+        if (player->get_recovery_need_flags() != 0U || (player->is_alive_and_ready() && !player->are_traps_full())) {
             set_state(7);
             return;
         }
@@ -145,7 +145,7 @@ void TMedicalCenterSequence::handle_confirm() {
 void TMedicalCenterSequence::handle_window_result() {
     s32 selected;
 
-    if (yes_no_menu != NULL && yes_no_menu->is_decided() != 0) {
+    if (yes_no_menu != NULL && yes_no_menu->is_decided()) {
         selected = yes_no_menu->get_selected_value();
         if (selected == 0) {
             yes_no_menu->close();
@@ -160,7 +160,7 @@ void TMedicalCenterSequence::handle_window_result() {
             return;
         }
     }
-    if (yes_no_menu != NULL && yes_no_menu->is_cancelled() != 0) {
+    if (yes_no_menu != NULL && yes_no_menu->is_cancelled()) {
         yes_no_menu->close();
         yes_no_menu = NULL;
         set_state(5);
@@ -176,7 +176,7 @@ void TMedicalCenterSequence::exec_heal() {
     play_sound_effect(0x42D08, 0, 0, 0);
     player->send_use_medical_center();
     player->send_medical_center_revive_all_players();
-    if (player->is_alive_and_ready() != 0) {
+    if (player->is_alive_and_ready()) {
         player->refill_traps();
     }
     player->send_field_state();
@@ -205,14 +205,14 @@ void TMedicalCenterSequence::show_fee_prompt() {
 }
 
 void TMedicalCenterSequence::handle_window_input() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0x22, 1);
         set_state(0xa);
     }
 }
 
 void TMedicalCenterSequence::close_window() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         TShopSequence::close_window();
         queue_destruction();
     }
@@ -269,7 +269,7 @@ void TMedicalCenterMes::run_task() {
     }
     case 1:
         if (is_ready() != 0 && player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4) != 0) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4)) {
                 state = 2;
             }
         }

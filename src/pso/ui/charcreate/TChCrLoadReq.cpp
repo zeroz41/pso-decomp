@@ -39,10 +39,10 @@ s32 is_node_tree_valid(NJS_OBJECT *object) {
         (object->model > model_range_start && object->model < model_range_end)) {
         return 0;
     }
-    if (object->child != NULL && is_node_tree_valid(object->child) == 0) {
+    if (object->child != NULL && !is_node_tree_valid(object->child)) {
         return 0;
     }
-    if (object->sibling != NULL && is_node_tree_valid(object->sibling) == 0) {
+    if (object->sibling != NULL && !is_node_tree_valid(object->sibling)) {
         return 0;
     }
     return 1;
@@ -125,7 +125,7 @@ void TChCrLoadReq::run_task() {
 
 void TChCrLoadReq::update_load_progress() {
     if (timer > 0x1512) {
-        if (is_load_slot_free() == 0) {
+        if (!is_load_slot_free()) {
             timer = 0x1512;
             goto claim;
         }
@@ -140,7 +140,7 @@ claim:
 }
 
 void TChCrLoadReq::try_advance_state() {
-    if (are_preview_load_flags_clear() != 0) {
+    if (are_preview_load_flags_clear()) {
         start_preview_loads();
         state = 2;
     }
@@ -308,7 +308,7 @@ void TChCrLoadReq::load_preview_models() {
             for (i = 0; i < 6; i++) safe_free(bufs[i]);
             return;
         }
-        if (is_node_tree_valid(bufs[i]) == 0) {
+        if (!is_node_tree_valid(bufs[i])) {
             for (i = 0; i < 6; i++) safe_free(bufs[i]);
             return;
         }

@@ -511,7 +511,7 @@ void TCMCharacter::apply_character_appearance() {
     CharacterAppearanceFields *raw;
     s32 hair;
     s32 head;
-    if (is_bml_loaded((BmlResource *)chara_select_preview_resource) == 0 || this->shape_rel_ready == 0) {
+    if (!is_bml_loaded((BmlResource *)chara_select_preview_resource) || this->shape_rel_ready == 0) {
         return;
     }
     update_pair();
@@ -629,7 +629,7 @@ s32 scan_creation_resources(void *context) {
         if (p->body_textures.complete == 0) {
             continue;
         }
-        if (p->is_entry_equal(creation_player_character) != 0) {
+        if (p->is_entry_equal(creation_player_character)) {
             break;
         }
     }
@@ -945,7 +945,7 @@ s32 has_matching_entry(CharacterAppearanceFields *character) {
     CreationTextureCacheEntry *end;
     end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
-        if (p->in_use != 0 && p->is_entry_equal(character) != 0) return 1;
+        if (p->in_use != 0 && p->is_entry_equal(character)) return 1;
     }
     return 0;
 }
@@ -1022,7 +1022,7 @@ s32 select_unused_appearance_part(CharacterAppearanceFields *appearance, s32 par
     } while (v != cur);
     if (v != cur) {
         (&c.costume)[part] = v;
-        if (has_matching_entry(&c) == 0) {
+        if (!has_matching_entry(&c)) {
             goto ok;
         }
     }
@@ -1034,7 +1034,7 @@ s32 select_unused_appearance_part(CharacterAppearanceFields *appearance, s32 par
     } while (v != cur);
     if (v != cur) {
         (&c.costume)[part] = v;
-        if (has_matching_entry(&c) == 0) {
+        if (!has_matching_entry(&c)) {
             goto ok;
         }
     }
@@ -1051,12 +1051,12 @@ void prefetch_creation_textures(s32 part) {
     if (count_remaining_slots() > 0) {
         CharacterAppearanceFields buf = *creation_player_character;
         if ((part < 0) || (part >= 5)) {
-            if (has_matching_entry(&buf) != 0) {
+            if (has_matching_entry(&buf)) {
                 return;
             }
             goto load;
         }
-        if ((has_matching_entry(&buf) == 0) || (select_unused_appearance_part(&buf, part) != 0)) {
+        if (!has_matching_entry(&buf) || (select_unused_appearance_part(&buf, part) != 0)) {
 load:
             entry = find_free_slot();
             if (entry == 0) {

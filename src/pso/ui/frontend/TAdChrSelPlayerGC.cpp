@@ -223,7 +223,7 @@ void TAdChrSelPlayerGC::run_task() {
             }
             state = pending_state - 1;
             pending_state = 0;
-        } else if (preview_data->is_unloaded() != 0) {
+        } else if (preview_data->is_unloaded()) {
             state = 3;
             animation_ticks = 0;
         }

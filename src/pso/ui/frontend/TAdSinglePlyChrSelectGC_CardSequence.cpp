@@ -338,7 +338,7 @@ void TPlyInventory::unequip_units() {
     n = get_item_count();
     for (i = 0; i < n; i++) {
         e = get_item(i);
-        if (e->m_data.is_unit() != 0) {
+        if (e->m_data.is_unit()) {
             e->clear_equipped();
         }
     }
@@ -355,7 +355,7 @@ s32 CharacterSaveRecord::find_bank_item(TItemData *item) {
     entry = bank_items;
     i = 0;
     do {
-        if ((entry->is_empty() == 0) && (item_identity_matches((u8 *)item, (u8 *)entry->item.data1.data_u8) != 0)) {
+        if (!entry->is_empty() && item_identity_matches((u8 *)item, (u8 *)entry->item.data1.data_u8)) {
             return 1;
         }
         i++;
@@ -371,7 +371,7 @@ s32 CharacterSaveRecord::register_in_free_room_slot(TItemData *item) {
     i = 0;
     entry = bank_items;
     do {
-        if (entry->is_empty() != 0) {
+        if (entry->is_empty()) {
             TCheckRoomSequence::copy_item_to_bank_entry(entry, item);
             bank_item_count++;
             return 1;
@@ -748,7 +748,7 @@ s32 save_active_character_to_card(void) {
     s32 ret;
     uaddr obj;
     u8 *buf;
-    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || is_technique_ready() == 0) {
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || !is_technique_ready()) {
         return 0xFFFF0000;
     }
     stop_pad_rumble();
@@ -863,7 +863,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card() {
     s32 ret;
     uaddr obj;
     u8 *buf;
-    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || is_technique_ready() != 0 ||
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || TLobby::connection_lost == 1 || is_technique_ready() ||
         is_challenge_task_running() == 1 || TAdSinglePlyChrSelectGC::get_game_mode() == 0) {
         return 0xFFFF0000;
     }
@@ -1039,7 +1039,7 @@ s32 check_slot_a_card_save(void) {
         u8 a = system_save_payload->serial_number[i];
         if (a != b) return 1;
     }
-    if (card_character_save_buffer->has_valid_slot() != 0) return 5;
+    if (card_character_save_buffer->has_valid_slot()) return 5;
     return 7;
 }
 
@@ -1055,7 +1055,7 @@ s32 check_slot_b_card_save(void) {
         u8 a = secondary_card_system_save_payload->serial_number[i];
         if (a != b) return 1;
     }
-    if (secondary_card_character_save_buffer->has_valid_slot() != 0) return 5;
+    if (secondary_card_character_save_buffer->has_valid_slot()) return 5;
     return 7;
 }
 
@@ -1177,7 +1177,7 @@ s32 TAdSinglePlyChrSelectGC::swap_characters(s32 src_slot, s32 i) {
     if (secondary_card_character_save_buffer == NULL) {
         goto return_zero;
     }
-    if (TAdSinglePlyChrSelectGC::check_page_cross(secondary_card_character_save_buffer, src_slot, card_character_save_buffer, i) == 0) {
+    if (!TAdSinglePlyChrSelectGC::check_page_cross(secondary_card_character_save_buffer, src_slot, card_character_save_buffer, i)) {
         goto return_zero;
     }
     TAdSinglePlyChrSelectGC::increment_counters();
@@ -1198,7 +1198,7 @@ s32 TAdSinglePlyChrSelectGC::try_move_char(int src_slot, int dst_slot) {
     if (src_slot <= 3) {
         return 0;
     }
-    if ((card_character_save_buffer != 0U) && (secondary_card_character_save_buffer != 0U) && (TAdSinglePlyChrSelectGC::check_page_cross(card_character_save_buffer, src_slot, secondary_card_character_save_buffer, dst_slot) != 0)) {
+    if ((card_character_save_buffer != 0U) && (secondary_card_character_save_buffer != 0U) && TAdSinglePlyChrSelectGC::check_page_cross(card_character_save_buffer, src_slot, secondary_card_character_save_buffer, dst_slot)) {
         TAdSinglePlyChrSelectGC::increment_counters();
         TAdSinglePlyChrSelectGC::copy_character_to_slot(card_character_save_buffer, src_slot, secondary_card_character_save_buffer, dst_slot);
         return 1;
@@ -1320,7 +1320,7 @@ CardSlotSummary *get_secondary_slot_summary(u32 i) {
     if (i >= 7U) {
         return NULL;
     }
-    if (secondary_card_character_save_buffer->is_entry_valid(i) == 0) {
+    if (!secondary_card_character_save_buffer->is_entry_valid(i)) {
         return NULL;
     }
     // A file-shaped view that starts at slot i: its slots[0] is slot i of the file.
@@ -1339,7 +1339,7 @@ CardSlotSummary *get_secondary_slot_summary(u32 i) {
 
 
 TPlyCharData *TAdSinglePlyChrSelectGC::get_entry(int i) {
-    if (secondary_card_character_save_buffer->is_entry_valid(i) != 0) {
+    if (secondary_card_character_save_buffer->is_entry_valid(i)) {
         return &secondary_card_character_save_buffer->slots[i].chardata;
     }
     return 0;
@@ -1351,7 +1351,7 @@ CardSlotSummary *get_card_slot_summary(u32 i) {
     if (i >= 7U) {
         return NULL;
     }
-    if (card_character_save_buffer->is_entry_valid(i) == 0) {
+    if (!card_character_save_buffer->is_entry_valid(i)) {
         return NULL;
     }
     // A file-shaped view that starts at slot i: its slots[0] is slot i of the file.
@@ -1421,7 +1421,7 @@ s32 is_secondary_slot_active(u32 i) {
     if (i >= 7U) {
         return 0;
     }
-    if ((secondary_card_character_save_buffer != NULL) && (secondary_card_character_save_buffer->is_entry_valid(i) != 0)) {
+    if ((secondary_card_character_save_buffer != NULL) && secondary_card_character_save_buffer->is_entry_valid(i)) {
         return 1;
     }
     return 0;
@@ -1434,7 +1434,7 @@ s32 TAdSinglePlyChrSelectGC::is_slot_active(unsigned int slot) {
         return 0;
     }
     result = card_character_save_buffer;
-    if ((result != NULL) && (result->is_entry_valid(i) != 0)) {
+    if ((result != NULL) && result->is_entry_valid(i)) {
         return 1;
     }
     return 0;
@@ -1649,13 +1649,13 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
         while (1) {
             begin_gx_frame();
             check->run_task();
-            if (check->is_card_ready() != 0) {
+            if (check->is_card_ready()) {
                 break;
             }
             controller_stuff();
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
-            if (static_cast<s8>(poll_reset_request()) != 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) != 0) {
+            if (static_cast<s8>(poll_reset_request()) != 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 8)) {
                 if (check != NULL) {
             delete check;
         }
@@ -1740,7 +1740,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
             controller_stuff();
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
-            if (static_cast<s8>(poll_reset_request()) != 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x60E) != 0) {
+            if (static_cast<s8>(poll_reset_request()) != 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x60E)) {
                 break;
             }
             render_tick();
@@ -1847,7 +1847,7 @@ s32 TAdSinglePlyChrSelectGC::load_player_and_wait() {
 s32 TAdSinglePlyChrSelectGC::init(void) {
     stop_pad_rumble();
     if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0)) {
-        if ((get_player_by_client_id(local_client_id) != NULL) && (is_technique_ready() == 0) && (is_challenge_task_running() != 1)) {
+        if ((get_player_by_client_id(local_client_id) != NULL) && !is_technique_ready() && (is_challenge_task_running() != 1)) {
             init_battle_selection();
             char_select_check_stub();
         }
@@ -1906,7 +1906,7 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card(int card_file) {
     TPlyInventoryItem *p;
     u32 size;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME || (get_current_floor_area() == AREA_LOBBY && card_file != 1) ||
-        TLobby::connection_lost == 1 || is_technique_ready() != 0 || is_challenge_task_running() == 1) {
+        TLobby::connection_lost == 1 || is_technique_ready() || is_challenge_task_running() == 1) {
         return 0xFFFF0000;
     }
     stop_pad_rumble();

@@ -67,7 +67,7 @@ void TWindowReturnCity::run_task() {
                 state = 2;
                 return;
             }
-            if (yes_no_window->is_cancelled() != 0) {
+            if (yes_no_window->is_cancelled()) {
                 TWindowCtrl::clear_return_city_open();
                 TWindowCtrl::show_client_lock_on_window(client);
                 TWindowCtrl::clear_flag_2();
@@ -75,7 +75,7 @@ void TWindowReturnCity::run_task() {
                 state = 2;
                 return;
             }
-            if (yes_no_window->is_child_visible() != 0) {
+            if (yes_no_window->is_child_visible()) {
                 selected_value = yes_no_window->get_selected_value();
                 if (selected_value == 0) {
                     TWindowReturnCity::client_scan_index = client;

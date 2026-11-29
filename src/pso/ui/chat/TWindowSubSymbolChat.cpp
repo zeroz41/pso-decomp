@@ -200,7 +200,7 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
         keyboard = NULL;
     }
     if (option_window != 0U) {
-        if ((has_window_task_root() != 0) && (selected_value == 0x27)) {
+        if (has_window_task_root() && (selected_value == 0x27)) {
             selected_preset->set_flag_bit9(option_window->update_selected_item());
         }
         option_window->close();
@@ -279,12 +279,12 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = 2U;
     case 2:
         symbol_window->set_from_key((int) (this->symbol_list->get_selected_value()));
-        if (this->symbol_list->is_cancelled() != 0) {
+        if (this->symbol_list->is_cancelled()) {
             parent_menu->on_submenu_closed();
             this->selected_value = 0x2AU;
             return;
         }
-        if (this->symbol_list->is_decided() != 0) {
+        if (this->symbol_list->is_decided()) {
             this->selected_list_index = this->symbol_list->get_selected_value();
             TWindowSubSymbolChat::update_symbol_chat_result(this->selected_list_index);
             this->selected_preset = reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance());
@@ -347,11 +347,11 @@ void TWindowSubSymbolChat::run_task() {
         this->main_menu->clear_transition_flag();
         this->selected_value = 5U;
     case 5:
-        if (this->main_menu->is_cancelled() != 0) {
+        if (this->main_menu->is_cancelled()) {
             this->selected_value = 1U;
             return;
         }
-        if (this->main_menu->is_decided() != 0) {
+        if (this->main_menu->is_decided()) {
             this->selected_value = this->main_menu->get_selected_value();
             return;
         }
@@ -373,11 +373,11 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = 7U;
     case 7:
         this->update_sub_window();
-        if (this->symbol_list->is_cancelled() != 0) {
+        if (this->symbol_list->is_cancelled()) {
             this->selected_value = 4U;
             return;
         }
-        if (this->symbol_list->is_decided() != 0) {
+        if (this->symbol_list->is_decided()) {
             this->selected_value = this->symbol_list->get_selected_value();
             return;
         }
@@ -392,11 +392,11 @@ void TWindowSubSymbolChat::run_task() {
         help_window->set_flag60_bit2();
         this->selected_value = 9U;
     case 9:
-        if (this->face_type_window->is_cancelled() != 0) {
+        if (this->face_type_window->is_cancelled()) {
             this->selected_value = 6U;
             return;
         }
-        if (this->face_type_window->is_open() != 0) {
+        if (this->face_type_window->is_open()) {
             this->selected_preset->set_symbol_flags((int) (this->face_type_window->get_face_index()), (int)symbol_chat_color);
             this->symbol_window->update_visibility();
             this->selected_value = 4U;
@@ -423,11 +423,11 @@ void TWindowSubSymbolChat::run_task() {
         this->symbol_list->clear_flag_and_release();
         this->selected_value = 0xBU;
     case 11:
-        if (this->symbol_list->is_cancelled() != 0) {
+        if (this->symbol_list->is_cancelled()) {
             this->selected_value = 4U;
             return;
         }
-        if (this->symbol_list->is_decided() != 0) {
+        if (this->symbol_list->is_decided()) {
             this->symbol_index = 0;
             this->selected_value = this->symbol_list->get_selected_value();
             return;
@@ -455,11 +455,11 @@ void TWindowSubSymbolChat::run_task() {
         help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = 0xDU;
     case 13:
-        if (this->parts->is_cancelled() != 0) {
+        if (this->parts->is_cancelled()) {
             this->selected_value = 0xAU;
             return;
         }
-        if (this->parts->is_confirmed() != 0) {
+        if (this->parts->is_confirmed()) {
             this->selected_value = 0xEU;
             return;
         }
@@ -476,11 +476,11 @@ void TWindowSubSymbolChat::run_task() {
         }
         this->selected_value = 0xFU;
     case 15:
-        if (this->parts_set->is_cancelled() != 0) {
+        if (this->parts_set->is_cancelled()) {
             this->selected_value = 0xCU;
             return;
         }
-        if (this->parts_set->is_active() != 0) {
+        if (this->parts_set->is_active()) {
             this->add_part_at_cursor();
             this->symbol_window->update_visibility();
             if (TWindowSubSymbolChat::count_instance_empty_slots() > 0) {
@@ -510,11 +510,11 @@ void TWindowSubSymbolChat::run_task() {
         help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = 0x11U;
     case 17:
-        if (this->parts->is_cancelled() != 0) {
+        if (this->parts->is_cancelled()) {
             this->selected_value = 0xAU;
             return;
         }
-        if (this->parts->is_confirmed() != 0) {
+        if (this->parts->is_confirmed()) {
             this->selected_value = 0x12U;
             return;
         }
@@ -531,11 +531,11 @@ void TWindowSubSymbolChat::run_task() {
         }
         this->selected_value = 0x13U;
     case 19:
-        if (this->parts_set->is_cancelled() != 0) {
+        if (this->parts_set->is_cancelled()) {
             this->selected_value = 0x10U;
             return;
         }
-        if (this->parts_set->is_active() != 0) {
+        if (this->parts_set->is_active()) {
             this->set_face_part_from_cursor();
             this->symbol_window->update_visibility();
             this->selected_value = 0x10U;
@@ -558,11 +558,11 @@ void TWindowSubSymbolChat::run_task() {
         this->symbol_list->clear_flag_and_release();
         this->selected_value = 0x15U;
     case 21:
-        if (this->symbol_list->is_cancelled() != 0) {
+        if (this->symbol_list->is_cancelled()) {
             this->selected_value = 4U;
             return;
         }
-        if (this->symbol_list->is_decided() != 0) {
+        if (this->symbol_list->is_decided()) {
             this->symbol_index = 0;
             this->selected_value = this->symbol_list->get_selected_value();
             return;
@@ -589,11 +589,11 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = 0x17U;
     case 23:
     case 27:
-        if (this->parts->is_cancelled() != 0) {
+        if (this->parts->is_cancelled()) {
             this->selected_value = 0x14U;
             return;
         }
-        if (this->parts->is_confirmed() != 0) {
+        if (this->parts->is_confirmed()) {
             this->update_state();
             return;
         }
@@ -615,11 +615,11 @@ void TWindowSubSymbolChat::run_task() {
         help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = 0x19U;
     case 25:
-        if (this->parts_set->is_cancelled() != 0) {
+        if (this->parts_set->is_cancelled()) {
             this->selected_value = 0x16U;
             return;
         }
-        if (this->parts_set->is_active() != 0) {
+        if (this->parts_set->is_active()) {
             this->draw_selected_entry();
             this->symbol_window->update_visibility();
             this->selected_value = 0x16U;
@@ -652,11 +652,11 @@ void TWindowSubSymbolChat::run_task() {
         this->selected_value = 0x1FU;
     case 31:
         second_symbol_window->set_from_key((int) (this->symbol_list->get_selected_value()));
-        if (this->symbol_list->is_cancelled() != 0) {
+        if (this->symbol_list->is_cancelled()) {
             this->selected_value = 4U;
             return;
         }
-        if (this->symbol_list->is_decided() != 0) {
+        if (this->symbol_list->is_decided()) {
             ((TWindowSubSymbolChat *)((saddr) get_symbol_chat_preset(this->symbol_list->get_selected_value())))->commit((s32 *)this->selected_preset);
             this->selected_value = 4U;
             return;
@@ -684,11 +684,11 @@ void TWindowSubSymbolChat::run_task() {
         this->symbol_list->clear_flag_and_release();
         this->selected_value = 0x23U;
     case 35:
-        if (this->symbol_list->is_cancelled() != 0) {
+        if (this->symbol_list->is_cancelled()) {
             this->selected_value = 4U;
             return;
         }
-        if (this->symbol_list->is_decided() != 0) {
+        if (this->symbol_list->is_decided()) {
             TWindowSubSymbolChat::play_symbol_sound((s32)this->symbol_list->get_selected_value());
             this->selected_value = 0x24U;
             return;
@@ -698,11 +698,11 @@ void TWindowSubSymbolChat::run_task() {
         this->confirm_window = this->open_confirm_prompt();
         this->selected_value = 0x25U;
     case 37:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->selected_value = 0x22U;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 this->selected_preset->set_symbol_index((int) (this->symbol_list->get_selected_value()));
                 this->selected_value = 4U;
@@ -719,7 +719,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         this->selected_value = 0x27U;
     case 39:
-        if (this->option_window->is_cancelled() != 0) {
+        if (this->option_window->is_cancelled()) {
             this->selected_preset->set_flag_bit9((int) (this->option_window->update_selected_item()));
             this->selected_value = 4U;
             return;
@@ -737,11 +737,11 @@ void TWindowSubSymbolChat::run_task() {
         this->keyboard = this->create_keyboard_control();
         this->selected_value = 0x29U;
     case 41:
-        if (this->keyboard->is_cancelled() != 0) {
+        if (this->keyboard->is_cancelled()) {
             this->selected_value = 4U;
             return;
         }
-        if (this->keyboard->is_confirmed() != 0) {
+        if (this->keyboard->is_confirmed()) {
             entry_name = this->keyboard->realloc_buffer();
             this->selected_preset->set_entry_name(entry_name);
             delete[] entry_name;
@@ -770,7 +770,7 @@ TWindowMenu *TWindowSubSymbolChat::create_symbol_list_card() {
     for (i = 0; i < 0xC; i++) {
         sym = get_symbol_chat_preset(i);
         data = (const char *)sym->get_symbol_chat_data();
-        if (is_symbol_chat_preset_in_use(sym) != 0) {
+        if (is_symbol_chat_preset_in_use(sym)) {
             card->add_text_entry(data, 0x66, i);
         } else {
             card->add_text_entry(data, 0x46, i);
@@ -808,7 +808,7 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
 
     list = create_titled_window_menu_default(get_window_layout_position(0x79), 3, TWindowSubStatusDisp::get_message_10(0xA8));
     list->add_text_entry(TWindowSubStatusDisp::get_message_10(0xB3), 6, 8);
-    if (selected_preset->is_initialized() != 0) {
+    if (selected_preset->is_initialized()) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(0xB4), 6, 0x1E);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(0xB4), 6, 0x1E);
@@ -871,7 +871,7 @@ TWindowMenu *TWindowSubSymbolChat::create_menu(TWindowSubSymbolChat *window_sub_
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(0xB0), 6, 0x16);
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(0xB1), 6, 0x1A);
     }
-    if (reinterpret_cast<SymbolChatPreset *>(window_sub_symbol_chat->selected_preset)->is_initialized() != 0) {
+    if (reinterpret_cast<SymbolChatPreset *>(window_sub_symbol_chat->selected_preset)->is_initialized()) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(0xB2), 6, 0x1C);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(0xB2), 6, 0x1C);
@@ -915,7 +915,7 @@ TWindowCheckBox *TWindowSubSymbolChat::create_confirm_window() {
     check_box_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0xAC));
     check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(0xBF), 1);
     check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(0xC0), 0);
-    if (is_preset_flag_bit9_set(selected_preset) != 0) {
+    if (is_preset_flag_bit9_set(selected_preset)) {
         check_box_window->set_selected_index(0);
     } else {
         check_box_window->set_selected_index(1);
@@ -981,7 +981,7 @@ void TWindowSubSymbolChat::draw_selected_entry() {
         n = this->symbol_index - rem;
         pos = x + y * 2;
         for (i = 0; i < 4; i++) {
-            if (is_facial_part_set(inst, i) != 0 && n-- <= 0) {
+            if (is_facial_part_set(inst, i) && n-- <= 0) {
                 v = data->facial_parts[i];
                 clear_facial_part(this->selected_preset, i);
                 this->selected_preset->set_entry_bits(v, symbol_chat_color, pos, symbol_chat_flip_u, symbol_chat_flip_v);
@@ -1013,7 +1013,7 @@ void TWindowSubSymbolChat::update_state() {
 
 void TWindowSubSymbolChat::update_sub_window() {
     TWindowChatSymbol *window_base;
-    if (is_card_confirmed() == 0) {
+    if (!is_card_confirmed()) {
         window_base = this->second_symbol_window;
         if (window_base != NULL) {
             window_base->close();

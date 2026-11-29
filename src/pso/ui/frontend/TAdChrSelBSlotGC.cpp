@@ -274,8 +274,8 @@ void TAdChrSelBSlotGC::wait_format_failed_dismiss() {
         format_confirm = NULL;
     }
     context = &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_state()->get_state_result()];
-    if (test_pressed_buttons_packed(context, 4) != 0 || test_pressed_buttons_packed(context, 2) != 0 ||
-        test_pressed_buttons_packed(context, 0x400) != 0 || test_pressed_buttons_packed(context, 0x200) != 0) {
+    if (test_pressed_buttons_packed(context, 4) || test_pressed_buttons_packed(context, 2) ||
+        test_pressed_buttons_packed(context, 0x400) || test_pressed_buttons_packed(context, 0x200)) {
         state = 1;
         return;
     }
@@ -292,10 +292,10 @@ void TAdChrSelBSlotGC::check_cancel_and_close() {
     TWindowBase *window;
     s32 port;
     port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 4) != 0 ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 2) != 0 ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400) != 0 ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x200) != 0) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 4) ||
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 2) ||
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400) ||
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x200)) {
         state = 1;
         return;
     }
@@ -339,7 +339,7 @@ void TAdChrSelBSlotGC::update_card_select() {
         format_prompt->close();
         format_prompt = NULL;
     }
-    if (format_confirm->is_child_visible() != 0) {
+    if (format_confirm->is_child_visible()) {
         switch (format_confirm->get_selected_value()) {
         case 1:
             state = 7;
@@ -354,7 +354,7 @@ void TAdChrSelBSlotGC::update_card_select() {
             return;
         }
     } else {
-        if (format_confirm->is_cancelled() != 0) {
+        if (format_confirm->is_cancelled()) {
             state = 7;
             return;
         }
@@ -393,7 +393,7 @@ void TAdChrSelBSlotGC::show_not_formatted_message() {
 void TAdChrSelBSlotGC::update_card_confirm() {
     s32 state_result;
 
-    if (format_prompt->is_child_visible() != 0) {
+    if (format_prompt->is_child_visible()) {
         switch (format_prompt->get_selected_value()) {
         case 1:
             state = 7;
@@ -412,7 +412,7 @@ void TAdChrSelBSlotGC::update_card_confirm() {
             break;
         }
     } else {
-        if (format_prompt->is_cancelled() != 0) {
+        if (format_prompt->is_cancelled()) {
             state = 7;
             return;
         }
@@ -841,5 +841,5 @@ int TAdChrSelBSlotGC::get_global_state() {  return global_state; }
 
 TAdChrSelASlotGC *TAdChrSelBSlotGC::get_global_slot_data() { return chr_sel_a_slot_instance; }
 s32 get_battle_ctrl_default() {
-    return are_split_screen_battle_players_tied() != 0 ? 0 : battle_ctrl_default_value;
+    return are_split_screen_battle_players_tied() ? 0 : battle_ctrl_default_value;
 }

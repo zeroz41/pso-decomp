@@ -181,7 +181,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
 
     if (this->feature_flags & 4) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 0x10000) != 0) {
+        if (test_pressed_buttons_packed(context, 0x10000)) {
             first_flag = flip_u;
             if ((s32) *first_flag != 0) {
                 *first_flag = 0;
@@ -189,7 +189,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
                 *first_flag = 1;
             }
         }
-        if (test_pressed_buttons_packed(context, 0x20000) != 0) {
+        if (test_pressed_buttons_packed(context, 0x20000)) {
             second_flag = flip_v;
             if ((s32) *second_flag != 0) {
                 *second_flag = 0;
@@ -201,7 +201,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
 }
 
 void TWindowSubSymbolChatHelp::handle_page_input() {
-    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200) != 0) {
+    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200)) {
         ++*color_selection;
         s8 *selection = color_selection;
         if (*selection >= 8) {

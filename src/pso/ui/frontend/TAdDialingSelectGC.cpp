@@ -35,7 +35,7 @@ void TAdDialingSelectGC::run_task() {
         this->state = 1;
     case 1:
         if (this->option_window != NULL) {
-            if (this->option_window->is_finished() != 0) {
+            if (this->option_window->is_finished()) {
                 this->state = 2;
             } else {
                 this->selection = this->option_window->get_dial_selection();

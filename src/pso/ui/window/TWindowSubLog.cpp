@@ -26,25 +26,25 @@ void TWindowSubLog::render() {  }
 
 void TWindowSubLog::run_task() {
     ControllerInputContext *context;
-    if ((chat->is_mode_bit4() != 0) && (chat_accept_submission(&submission) != 0)) {
+    if (chat->is_mode_bit4() && (chat_accept_submission(&submission) != 0)) {
         consume_active_flag(chat);
     }
-    if (chat->is_visible() != 0) {
+    if (chat->is_visible()) {
         consume_input_active_flag(chat);
     }
-    if (chat->is_chat_in_use() != 0) {
+    if (chat->is_chat_in_use()) {
         log_window->set_target_height(200.0f);
         return;
     }
     log_window->set_target_height(408.0f);
     context = &controller_input_state.controllers[0];
-    if ((test_previous_buttons_packed(context, 0x10) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0x10) != 0)) {
+    if (test_previous_buttons_packed(context, 0x10) || test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
         log_window->add_pending_scroll(-6.0f);
     }
-    if ((test_previous_buttons_packed(context, 0x20) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0x20) != 0)) {
+    if (test_previous_buttons_packed(context, 0x20) || test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
         log_window->advance_scroll(6.0f);
     }
-    if ((log_window->target_size[1] == log_window->frame_size[1]) && ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0))) {
+    if ((log_window->target_size[1] == log_window->frame_size[1]) && (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
         parent_menu->clear_log_active();

@@ -79,7 +79,7 @@ void TMessageWindowController::parse_tag_command() {
     };
     char buf[0x40];
     u32 n = 0;
-    while (n < 0x40 && at_end() == 0) {
+    while (n < 0x40 && !at_end()) {
         u8 ch = read_byte();
         switch ((s8)ch) {
         case '>': {
@@ -121,7 +121,7 @@ void TMessageWindowController::begin_parse(const char *source, char *destination
 char *TMessageWindowController::parse_message_text(const char *source, char *destination) {
     u8 byte;
     begin_parse(source, destination);
-    while (at_end() == 0) {
+    while (!at_end()) {
         byte = read_byte();
         switch ((s8)byte) {
         case '<':

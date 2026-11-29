@@ -140,7 +140,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
 }
 
 void TChallenge::show_challenge_record_window(s32 mode) {
-    if (has_window_task_root() == 0) {
+    if (!has_window_task_root()) {
         clear_challenge_record_window();
         return;
     }

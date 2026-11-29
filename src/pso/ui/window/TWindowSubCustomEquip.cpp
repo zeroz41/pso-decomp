@@ -384,7 +384,7 @@ void TWindowSubCustomEquip::update_rotate_anim() {
 }
 
 void TWindowSubCustomEquip::handle_cancel() {
-    if (is_selected() == 0) {
+    if (!is_selected()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u8) (this->state_flags | 2);
     }
@@ -417,22 +417,22 @@ void TWindowSubCustomEquip::handle_cursor_input() {
         array_entry->color = 0xFF666666;
     }
     window_choice_setting = &controller_input_state.controllers[controller_index];
-    if ((test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) != 0) || (test_pressed_buttons_packed(window_choice_setting, (int) (get_control_button_mask((int)this->client_index))) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1) != 0)) {
+    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) || test_pressed_buttons_packed(window_choice_setting, (int) (get_control_button_mask((int)this->client_index))) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_pressed_buttons_packed(window_choice_setting, (int) (get_control_button_mask((int)this->client_index))) != 0) {
+        if (test_pressed_buttons_packed(window_choice_setting, (int) (get_control_button_mask((int)this->client_index)))) {
             this->bank = (u8) (1 - this->bank);
             this->bank_swap_timer = 3U;
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->slot = (this->slot - 1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->slot = (this->slot + 1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             this->slot = (this->slot - 1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             this->slot = (this->slot + 1);
         }
         slot_now = this->slot;
@@ -458,13 +458,13 @@ void TWindowSubCustomEquip::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
     controller_index = is_player_input_active(((s32) this->client_index));
-    if (this->is_selected() == 0) {
+    if (!this->is_selected()) {
         this->handle_cursor_input();
         context = &controller_input_state.controllers[controller_index];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             handle_decide();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }

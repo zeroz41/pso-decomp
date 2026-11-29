@@ -31,12 +31,12 @@
 
 void TWindowSubAreaMapDisp::update_visibility() {
     if (this->manual_scroll != 0) {
-        if (this->is_closed() != 0) {
+        if (this->is_closed()) {
             this->manual_scroll = 0;
             TWindowCtrl::clear_active_flag();
             TRaderMapCore::clear();
         }
-    } else if (!(this->window_flags & 2) && (this->is_closed() == 0)) {
+    } else if (!(this->window_flags & 2) && !this->is_closed()) {
         this->manual_scroll = 1;
         TRaderMapCore::open_free_map_view();
         TRaderMapCore::show_radar();

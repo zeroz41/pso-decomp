@@ -82,11 +82,11 @@ void TAdFadeGC::draw_fade() {
     }
 }
 
-void TAdFadeGC::render() { if (all_parents_unqueued_for_destruction() != 0) { draw_fade(); } }
+void TAdFadeGC::render() { if (all_parents_unqueued_for_destruction()) { draw_fade(); } }
 
 void TAdFadeGC::run_task() {
     f32 new_opacity;
-    if (((s32)all_parents_unqueued_for_destruction()) != 0) {
+    if (all_parents_unqueued_for_destruction()) {
         elapsed_frames = (elapsed_frames + 1);
         switch (fade_mode) {
         case 0:

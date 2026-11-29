@@ -77,7 +77,7 @@ void TAdPlyStatusGC::draw_status_window(void *window, void *context) {
     s32 i;
 
     ((TWindowBase *)window)->draw_window_frame(draw_context);
-    if (ply_status_preview != NULL && ply_status_preview->is_unloaded() != 0 && is_shown != 0 &&
+    if (ply_status_preview != NULL && ply_status_preview->is_unloaded() && is_shown != 0 &&
         ply_status_preview->get_status_sub()->textures->texaddr != 0) {
         quad = ply_status_portrait_quad;
         quad.values[0] = ply_status_portrait_quad.values[0] + ply_status_window_offset_table[window_offset_index].x;
@@ -141,7 +141,7 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         }
         plate = TAdMultiPlyChrSelectGC::get_card_instance();
         if (plate != NULL) {
-            if (is_secondary_slot_active(plate->get_active_card_slot()) != 0) {
+            if (is_secondary_slot_active(plate->get_active_card_slot())) {
                 c = TAdSinglePlyChrSelectGC::get_entry(plate->get_active_card_slot());
             }
         }
@@ -214,7 +214,7 @@ void TAdPlyStatusGC::update_hidden() {
             guide_button->setup_button(&buttons[1]);
         }
         port = get_status();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400) != 0) {
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400)) {
             state = 1;
         }
     }
@@ -234,7 +234,7 @@ void TAdPlyStatusGC::update_shown() {
             guide_button->setup_button(&buttons[0]);
         }
         port = get_status();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400) != 0) {
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400)) {
             state = 2;
         }
     }

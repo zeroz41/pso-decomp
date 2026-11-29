@@ -141,7 +141,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
     s32 identified;
     TObjPlayer *player;
 
-    if (item->is_wrapped() != 0) {
+    if (item->is_wrapped()) {
         this->style = -1;
         return;
     }
@@ -160,7 +160,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
         } else if (item_flags != 0) {
             this->status_icon = 0xC;
         } else {
-            if ((identified == 0) && (item->is_rare_item() != 0)) {
+            if ((identified == 0) && item->is_rare_item()) {
                 this->status_icon = 0x19;
             } else if (requirement & 1) {
                 this->status_icon = 0x13;
@@ -176,7 +176,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
         }
         if (equip_requirements != 0) {
             this->category_style = -1;
-            if (item->is_custom_name_srank() != 0) {
+            if (item->is_custom_name_srank()) {
                 this->style = 0xFFFE3C28;
                 return;
             }
@@ -188,7 +188,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
                 this->style = -0x1600;
                 return;
             }
-            if (item->has_bonus_stats() != 0) {
+            if (item->has_bonus_stats()) {
                 this->style = 0xFF61E853;
                 return;
             }
@@ -215,7 +215,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
     s32 item_flags;
     TObjPlayer *player;
 
-    if (item->is_wrapped() != 0) {
+    if (item->is_wrapped()) {
         this->style = -1;
         return;
     }
@@ -224,7 +224,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
         equip_requirements = check_equip_requirements(player, item, &requirement);
         item_flags = item->check_item_flags();
         if ((u8) this->status_icon == 0x33) {
-            if ((item_flags == 0) && (item->is_rare_item() != 0)) {
+            if ((item_flags == 0) && item->is_rare_item()) {
                 this->status_icon = 0x19U;
             } else if (requirement & 1) {
                 this->status_icon = 0x13U;
@@ -238,7 +238,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
         }
         if (equip_requirements != 0) {
             this->category_style = -1;
-            if (item->is_custom_name_srank() != 0) {
+            if (item->is_custom_name_srank()) {
                 this->style = 0xFFFE3C28;
                 return;
             }
@@ -250,7 +250,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
                 this->style = -0x1600;
                 return;
             }
-            if (item->has_bonus_stats() != 0) {
+            if (item->has_bonus_stats()) {
                 this->style = 0xFF61E853;
                 return;
             }
@@ -395,7 +395,7 @@ void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
         this->style = 0xFF909090;
         this->category_style = 0xFFAAAAAA;
         this->flags |= 0xC5;
-    } else if ((is_current_area_item_enabled() == 0) || (is_boss_area() != 0)) {
+    } else if (!is_current_area_item_enabled() || is_boss_area()) {
         this->style = 0xFF909090;
         this->category_style = 0xFFAAAAAA;
         this->flags |= 0x45;
@@ -460,7 +460,7 @@ void ItemListRow::set_inventory_item(TItem *item, s32 count, s32 sid) {
     item_data = item->get_icon_index();
     select_item_icon(item_data, item->get_item_type(), item->get_item_group(), item->is_wrapped());
     this->label = replace_owned_string(item->get_name(), this->label, 8, 1);
-    if (item->is_stackable() != 0) {
+    if (item->is_stackable()) {
         update_stat_line_if_positive(count);
     }
     update_item_icon_colors(item);
@@ -491,7 +491,7 @@ void ItemListRow::init_item_row(TItem *item, s32 index) {
     item_data = item->get_icon_index();
     select_item_icon(item_data, item->get_item_type(), item->get_item_group(), item->is_wrapped());
     this->label = replace_owned_string(item->get_name(), this->label, 8, 1);
-    if (item->is_stackable() != 0) {
+    if (item->is_stackable()) {
         s32 v = item->get_amount();
         update_stat_line_if_positive(v);
     }
@@ -572,7 +572,7 @@ char *ItemListRow::replace_owned_string(const char *src, char *buf, s32 mask, s3
 
 void ItemListRow::calc_row_width() {
     this->width = 0.0f;
-    if (this->is_flag_4_set() != 0) {
+    if (this->is_flag_4_set()) {
         if (this->status_icon != 0x33) {
             this->width += 36.0f;
         } else if (this->category_icon != 0x33) {
@@ -634,7 +634,7 @@ void ItemListRow::render(WindowDrawContext *context) {
   f32 y;
   f32 depth;
   s32 style;
-  if (is_flag_4_set() != 0)
+  if (is_flag_4_set())
   {
     y = win->inner_y + this->y;
     if (((!((this->height + y) < win->clip_y0)) && (!((win->inner_y + this->y) > win->clip_y1))) && (win->open_tick >= 0))

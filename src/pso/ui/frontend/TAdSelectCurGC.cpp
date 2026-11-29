@@ -138,13 +138,13 @@ void TAdSelectCurGC::run_task() {
             ok = 1;
         }
         if (ok != 0) {
-            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], 0x10, 6, 1) != 0 ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0) {
+            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 play_sound_effect(0x54100, 0, 0, 0);
                 selected_index--;
             }
-            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], 0x20, 6, 1) != 0 ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0) {
+            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 play_sound_effect(0x54100, 0, 0, 0);
                 selected_index++;
             }
@@ -156,8 +156,8 @@ void TAdSelectCurGC::run_task() {
             selected_index = entry_count - 1;
         }
         if (confirmation_disabled == 0 &&
-            (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 4) != 0 ||
-             test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+            (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 4) ||
+             test_controller_flag_4c_color(&controller_input_state.keyboard, 4))) {
             play_sound_effect(0x52D01, 0, 0, 0);
             confirmation = 1;
         }

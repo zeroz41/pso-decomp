@@ -180,7 +180,7 @@ void TWindowHelpItem::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if ((this->help_flags & 1) && (this->is_open_and_unblocked() != 0) && !(this->window_flags & 4)) {
+    if ((this->help_flags & 1) && this->is_open_and_unblocked() && !(this->window_flags & 4)) {
         if (!(this->help_flags & 4)) {
             if (this->page_indicator->handle_flip_input() != 0) {
                 this->dispatch_item_help();
@@ -331,7 +331,7 @@ void TWindowHelpItem::dispatch_item_help() {
             lock_page_flip();
             init_text(get_localized_text_entry(0x10, ((s32)primary_id & 0xF) + 0x18));
         }
-    } else if (active_item->is_wrapped() != 0) {
+    } else if (active_item->is_wrapped()) {
         help_flags &= ~2;
         lock_page_flip();
         update_displayed_item();
@@ -627,7 +627,7 @@ void TWindowHelpItem::update_stat_comparison() {
     if (primary_item == 0) {
         return;
     }
-    if (is_item_already_equipped() != 0) {
+    if (is_item_already_equipped()) {
         pl->preview_unequip_stats(&st, primary_id);
     } else {
         pl->preview_equip_stats(&st, (u8 *)primary_item);
@@ -687,7 +687,7 @@ void TWindowHelpItem::show_weapon_attributes() {
         e->set_flag0_bit20();
         set_percentage_rows(player->get_attribute_entry(0), &HelpItemStatCompareRow::set_value);
         if (primary_item != 0) {
-            if (is_item_already_equipped() != 0) {
+            if (is_item_already_equipped()) {
                 set_percentage_rows(NULL, &HelpItemStatCompareRow::set_compare_value);
             } else {
                 set_percentage_rows((WeaponAttribute *)&primary_item->data1.data_u8[6], &HelpItemStatCompareRow::set_compare_value);
@@ -817,7 +817,7 @@ void TWindowHelpItem::update_resistance_rows() {
         d->set_value(pl->get_edk());
         e->set_value(pl->get_elt());
         if (primary_item != 0) {
-            if (is_item_already_equipped() != 0) {
+            if (is_item_already_equipped()) {
                 pl->preview_unequip_stats(&st, primary_id);
             } else {
                 pl->preview_equip_stats(&st, (u8 *)primary_item);

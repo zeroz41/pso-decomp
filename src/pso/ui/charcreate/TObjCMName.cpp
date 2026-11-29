@@ -216,7 +216,7 @@ void TObjCMMainMenu::run_task() {
         }
         break;
     default:
-        if (is_char_select_active() != 0 && get_char_creation_figure_draw_flag() != 0) {
+        if (is_char_select_active() && get_char_creation_figure_draw_flag() != 0) {
             if (this->preview < 1.0f) {
                 f32 step = 0.083333336f;
                 if (this->preview > 0.5833333f) {
@@ -234,7 +234,7 @@ void TObjCMMainMenu::run_task() {
     }
     TObjCMMainMenu::set_speed(30.0f * (1.0f - this->preview));
     get_creation_pad_stick(0, &magnitude);
-    if (magnitude > 0.0f || creation_buttons_held(0xF0) != 0) {
+    if (magnitude > 0.0f || creation_buttons_held(0xF0)) {
         if (this->idle_ticks > 0) {
             request_creation_motion(0);
         }
@@ -257,27 +257,27 @@ void TObjCMMainMenu::run_task() {
 void TObjCMMainMenu::handle_creation_input() {
     s32 next;
     s32 prev;
-    if (is_not_dressing_room_mode() != 0) {
+    if (is_not_dressing_room_mode()) {
         TChCrEffTag::set_eff_tag(1);
     } else {
         TChCrEffTag::set_eff_tag(2);
     }
-    if (is_char_select_active() != 0) {
-        if (character->section == -1 && creation_buttons_pressed(2) != 0) {
+    if (is_char_select_active()) {
+        if (character->section == -1 && creation_buttons_pressed(2)) {
             play_sound_effect(0x53704, 0, 0, 0);
             load_creation_visual_record(character);
             delay = 7;
             state = 6;
             return;
         }
-        if (creation_direction_repeated(0x20) != 0) {
+        if (creation_direction_repeated(0x20)) {
             next = selected_entry + 1;
             selected_entry = next;
             if (next >= entry_count) {
                 this->selected_entry = 0;
             }
             play_sound_effect(0x54100, 0, 0, 0);
-        } else if (creation_direction_repeated(0x10) != 0) {
+        } else if (creation_direction_repeated(0x10)) {
             prev = selected_entry - 1;
             selected_entry = prev;
             if (prev < 0) {
@@ -285,7 +285,7 @@ void TObjCMMainMenu::handle_creation_input() {
             }
             play_sound_effect(0x54100, 0, 0, 0);
         }
-        if (creation_buttons_pressed(4) != 0) {
+        if (creation_buttons_pressed(4)) {
             CreationMenuEntry *entry = &menu_entries[entries[selected_entry]];
             (this->*entry->select)();
         }
@@ -315,7 +315,7 @@ void TObjCMMainMenu::update_confirmation() {
         if (fv > 1.0f) {
             this->progress = 1.0f;
         }
-        if (creation_buttons_pressed(4) != 0) {
+        if (creation_buttons_pressed(4)) {
             play_sound_effect(0x52D01, 0, 0, 0);
             this->delay = 7;
             state = 5;
@@ -364,7 +364,7 @@ void TObjCMMainMenu::update_menu_reveal(s32 ticks) {
         break;
     default:
         reveal += 0.008333334f;
-        if (is_char_select_active() != 0) {
+        if (is_char_select_active()) {
             reveal += 0.25f * (1.0f - reveal);
         }
         if (reveal > 1.0f) {
@@ -408,7 +408,7 @@ void TObjCMMainMenu::update_slide_offset() {
 void TObjCMMainMenu::update_random_proportion_action() {
     f32 right_trigger_ratio;
     f32 ratio;
-    if (is_char_select_active() != 0) {
+    if (is_char_select_active()) {
         switch (state) {
         case 0:
         case 1:
@@ -569,7 +569,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     }
     switch (state) {
     case 0:
-        if (is_char_select_active() != 0) {
+        if (is_char_select_active()) {
             if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
                 s32 icon_ids[] = {1};
                 TObjCMIcon::show_only_creation_icons(1, icon_ids);
@@ -691,7 +691,7 @@ void TObjCMMainMenu::draw_root_menu() {
             }
             x = ratio * ((f32) e - 115.0f) + 115.0f;
             a.x = 115.0f;
-            if (is_char_select_active() != 0 && i == selected_entry) {
+            if (is_char_select_active() && i == selected_entry) {
                 k = 2;
                 a.x += 9.0f * sin_table_lookup(reveal_ticks << 10);
             }
@@ -713,7 +713,7 @@ void TObjCMMainMenu::draw_root_menu() {
         c.y = 80.0f;
         for (n = 0; n < entry_count; n++) {
             o = 0;
-            if (is_char_select_active() != 0 && n == selected_entry) {
+            if (is_char_select_active() && n == selected_entry) {
                 o = -1;
             }
             draw_ui_sprite(o + 1, &c, -1.8125f, alpha);
@@ -732,7 +732,7 @@ void TObjCMMainMenu::draw_root_menu() {
                 flag = 1;
             }
             r = flag;
-            if (is_char_select_active() != 0 && q == selected_entry) {
+            if (is_char_select_active() && q == selected_entry) {
                 s = sin_table_lookup(reveal_ticks << 10);
                 s = 0.25f * s + 1.0f;
                 if (s > 1.0f) {
@@ -916,23 +916,23 @@ void TObjCMAssignMenu::run_task() {
   delta = 0;
   if (self->enabled != 0)
   {
-    if (creation_direction_repeated(0x80) != 0)
+    if (creation_direction_repeated(0x80))
     {
       delta = 1;
     }
     else
-      if (creation_direction_repeated(0x40) != 0)
+      if (creation_direction_repeated(0x40))
     {
       delta = -1;
     }
     if (self->pages > 1)
     {
-      if (creation_direction_repeated(0x20) != 0)
+      if (creation_direction_repeated(0x20))
       {
         delta = self->columns;
       }
       else
-        if (creation_direction_repeated(0x10) != 0)
+        if (creation_direction_repeated(0x10))
       {
         delta = -self->columns;
       }
@@ -1008,7 +1008,7 @@ void TObjCMAssignMenu::run_task() {
       self->scroll = (f32) self->page;
     }
   }
-  if ((self->enabled != 0) && (creation_buttons_pressed(6) != 0))
+  if ((self->enabled != 0) && creation_buttons_pressed(6))
   {
     play_sound_effect(0x53704, 0, 0, 0);
     TObjCMMainMenu::clear_task_state();
@@ -1304,14 +1304,14 @@ void TObjCMHairMenu::run_task() {
         if ((fade += 0.16666667f) > 1.0f) {
             fade = 1.0f;
         }
-        if (creation_direction_repeated(0x20) != 0) {
+        if (creation_direction_repeated(0x20)) {
             next = selection + 1;
             selection = next;
             if (next >= 4) {
                 selection = 0;
             }
             play_sound_effect(0x54100, 0, 0, 0);
-        } else if (creation_direction_repeated(0x10) != 0) {
+        } else if (creation_direction_repeated(0x10)) {
             prev = selection - 1;
             selection = prev;
             if (prev < 0) {
@@ -1322,12 +1322,12 @@ void TObjCMHairMenu::run_task() {
         sel = selection;
         if (sel == 0) {
             app = appearance;
-            if (creation_direction_repeated(0x80) != 0) {
+            if (creation_direction_repeated(0x80)) {
                 if (++app->hair >= count) {
                     app->hair = 0;
                 }
                 play_sound_effect(0x54100, 0, 0, 0);
-            } else if (creation_direction_repeated(0x40) != 0) {
+            } else if (creation_direction_repeated(0x40)) {
                 if (--app->hair < 0) {
                     app->hair = count - 1;
                 }
@@ -1336,13 +1336,13 @@ void TObjCMHairMenu::run_task() {
         } else {
             app = appearance;
             off = (sel + 4) * 2 + 0x38;
-            if (creation_buttons_pressed(0x80) != 0) {
+            if (creation_buttons_pressed(0x80)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) + 1;
-            } else if (creation_buttons_pressed(0x40) != 0) {
+            } else if (creation_buttons_pressed(0x40)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) - 1;
-            } else if (creation_buttons_held(0x80) != 0) {
+            } else if (creation_buttons_held(0x80)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) + 5;
-            } else if (creation_buttons_held(0x40) != 0) {
+            } else if (creation_buttons_held(0x40)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) - 5;
             }
             value = *(s16 *)((s8 *)app + off);
@@ -1352,7 +1352,7 @@ void TObjCMHairMenu::run_task() {
                 *(s16 *)((s8 *)app + off) = 0;
             }
         }
-        if (creation_buttons_pressed(6) != 0) {
+        if (creation_buttons_pressed(6)) {
             play_sound_effect(0x53704, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();
             active = 0;
@@ -1634,14 +1634,14 @@ void TObjCMAutoMkData::run_task() {
       state = 1;
       break;
     case 1:
-      if (creation_buttons_pressed(2) != 0)
+      if (creation_buttons_pressed(2))
     {
       play_sound_effect(0x53704, 0, 0, 0);
       TObjCMMainMenu::clear_task_state();
       state = 2;
       break;
     }
-      if (creation_buttons_pressed(4) == 0)
+      if (!creation_buttons_pressed(4))
     {
       break;
     }
@@ -1773,14 +1773,14 @@ void TObjCMProportion::run_task() {
         d_width = 0.016666668f * (magnitude * sin_table_lookup(angle));
         d_height = 0.016666668f * (magnitude * -cos_table_lookup(angle));
         if (0.0f == (fabs_float(d_width) + fabs_float(d_height))) {
-            if (creation_buttons_held(0x80) != 0) {
+            if (creation_buttons_held(0x80)) {
                 d_width = 0.013333335f;
-            } else if (creation_buttons_held(0x40) != 0) {
+            } else if (creation_buttons_held(0x40)) {
                 d_width = -0.013333335f;
             }
-            if (creation_buttons_held(0x20) != 0) {
+            if (creation_buttons_held(0x20)) {
                 d_height = 0.013333335f;
-            } else if (creation_buttons_held(0x10) != 0) {
+            } else if (creation_buttons_held(0x10)) {
                 d_height = -0.013333335f;
             }
         }
@@ -1799,7 +1799,7 @@ void TObjCMProportion::run_task() {
         } else if (height < 0.0f) {
             fields->height = 0.0f;
         }
-        if (creation_buttons_pressed(6) != 0) {
+        if (creation_buttons_pressed(6)) {
             play_sound_effect(0x53704, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();
             this->active = 0;
@@ -1905,7 +1905,7 @@ void TObjCMName::run_task() {
         if ((fade += 0.16666667f) > 1.0f) {
             fade = 1.0f;
         }
-        if ((keyboard)->is_confirmed() != 0) {
+        if ((keyboard)->is_confirmed()) {
             buf = (char *)(keyboard)->realloc_buffer();
             sound = 0x53704;
             strncpy(name, buf, 12);
@@ -1913,7 +1913,7 @@ void TObjCMName::run_task() {
             if (TObjCMMainMenu::validate_character_name((s8 *)name) == 0) {
                 sound = 0x5280D;
             }
-            if (is_name_rejected(name) != 0) {
+            if (is_name_rejected(name)) {
                 sound = 0x52608;
                 strncpy(name, (char *)appearance->name, 12);
                 name[12] = 0;

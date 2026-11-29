@@ -163,7 +163,7 @@ int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *t
     case 1:
         n = max.n[mode];
         for (i = 0; i < n; i++, text++) {
-            if (is_digit(*text) == 0) {
+            if (!is_digit(*text)) {
                 return 0;
             }
         }
@@ -171,7 +171,7 @@ int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *t
     case 2:
         n = max.n[mode];
         for (i = 0; i < n; i++, text++) {
-            if (is_alnum(*text) == 0) {
+            if (!is_alnum(*text)) {
                 return 0;
             }
         }
@@ -199,7 +199,7 @@ void store_serial_access_key(saddr serial, saddr access_key, saddr password) {
     if (instance != 0) {
         strncpy(instance->serial_number, (const char *)serial, 0xF);
         strncpy(instance->access_key, (const char *)access_key, 0xF);
-        if (is_pso_pass_save_accepted() != 0) {
+        if (is_pso_pass_save_accepted()) {
             strncpy(instance->password, (const char *)password, 0xF);
         }
     }
@@ -233,7 +233,7 @@ u8 *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, s32 field) {
     if (field == 3) {
         return (u8 *)"";
     }
-    if (field == 2 && is_pso_pass_save_accepted() == 0) {
+    if (field == 2 && !is_pso_pass_save_accepted()) {
         return (u8 *)"";
     }
     if (TAdSinglePlyChrSelectGC::get_instance()->serial_number[0] != 0) {

@@ -75,7 +75,7 @@ f32 calc_title_overflow_width(f32 text_width) {
 void HeadingEntry::update_color() {
     switch (state) {
     case 0:
-        if (is_enabled() != 0) {
+        if (is_enabled()) {
             color = 0xFFFFFFFF;
         } else {
             color = 0xFF909090;

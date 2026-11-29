@@ -80,10 +80,10 @@ void TCustomizeMenuCtrl::run_task() {
     case 2:
         this->custom_equip->get_cursor_pos(&ev);
         update_customize_help_text(&ev);
-        if (is_custom_equip_cancelled(this->custom_equip) != 0) {
+        if (is_custom_equip_cancelled(this->custom_equip)) {
             main_menu->on_submenu_closed();
             state = 5;
-        } else if (this->custom_equip->is_selected() != 0) {
+        } else if (this->custom_equip->is_selected()) {
             state = 3;
         }
         break;
@@ -93,10 +93,10 @@ void TCustomizeMenuCtrl::run_task() {
         state = 4;
     case 4:
         update_customize_help_text(custom_select->get_selected_action());
-        if (custom_select->is_cancelled() != 0) {
+        if (custom_select->is_cancelled()) {
             state = 1;
         }
-        if (custom_select->is_active() != 0) {
+        if (custom_select->is_active()) {
             PaletteAction *e = const_cast<PaletteAction *>(custom_select->get_selected_action());
             this->custom_equip->toggle_action_binding(e);
             state = 1;

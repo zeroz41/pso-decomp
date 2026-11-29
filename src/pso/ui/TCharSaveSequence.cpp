@@ -103,7 +103,7 @@ void TCharSaveSequence::report_missing_file() {
 void TCharSaveSequence::queue_destruction() { TObject::queue_destruction(); }
 
 void TCharSaveSequence::handle_retry_menu() {
-    if (menu->is_decided() != 0) {
+    if (menu->is_decided()) {
         switch (menu->get_selected_value()) {
         case 0:
             state = 0;
@@ -396,7 +396,7 @@ void init_single_player_char_select_scene(void) {
 void TCharSaveSequence::close_window() {
     TWindowMenu *object = menu;
     if (object != NULL) {
-        if (object->all_parents_unqueued_for_destruction() != 0) {
+        if (object->all_parents_unqueued_for_destruction()) {
             menu->close();
             menu = NULL;
         }
@@ -437,7 +437,7 @@ LobbyLoadCallback character_select_scene_resource_callbacks[6] = {
 void TCharSaveSequence::close_message_window() {
     TWindowMessage *object = message_window;
     if (object != NULL) {
-        if (object->all_parents_unqueued_for_destruction() != 0) {
+        if (object->all_parents_unqueued_for_destruction()) {
             message_window->close();
             message_window = NULL;
         }

@@ -145,13 +145,13 @@ void TWindowSubTradeMain::run_task() {
     saddr n;
     const char *error_text;
     player = is_player_input_active(this->client_id);
-    if (this->chat->is_mode_bit4() != 0 && chat_accept_submission(&this->submission) != 0) {
+    if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
         consume_active_flag(this->chat);
     }
-    if (this->chat->is_visible() != 0) {
+    if (this->chat->is_visible()) {
         consume_input_active_flag(this->chat);
     }
-    if (this->chat->is_chat_in_use() != 0) {
+    if (this->chat->is_chat_in_use()) {
         this->set_labels(0xA);
         this->set_child_windows_enabled(0);
         this->flags |= 1;
@@ -177,9 +177,9 @@ void TWindowSubTradeMain::run_task() {
         this->menu->clear_cancelled();
         this->state = 2;
     case 2:
-        if (this->menu->is_cancelled() != 0) {
+        if (this->menu->is_cancelled()) {
             this->state = 0x17;
-        } else if (this->menu->is_decided() != 0) {
+        } else if (this->menu->is_decided()) {
             this->state = this->menu->get_selected_value();
         }
         break;
@@ -203,9 +203,9 @@ void TWindowSubTradeMain::run_task() {
         this->state = 4;
     case 4:
         this->set_displayed_item((s32)(this->list->get_cursor_value()));
-        if (this->list->is_cancelled() != 0) {
+        if (this->list->is_cancelled()) {
             this->state = 5;
-        } else if (this->list->is_decided() != 0) {
+        } else if (this->list->is_decided()) {
             this->state = 6;
         }
         break;
@@ -243,10 +243,10 @@ void TWindowSubTradeMain::run_task() {
         }
         this->state = 7;
     case 7:
-        if (this->input_number->is_cancelled() != 0) {
+        if (this->input_number->is_cancelled()) {
             this->state = 8;
         }
-        if (this->input_number->is_confirmed() != 0) {
+        if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
             TWindowSubTradeMain::draw_request(this->list->get_cursor_value(), n);
             this->state = 9;
@@ -280,9 +280,9 @@ void TWindowSubTradeMain::run_task() {
         this->state = 0xB;
     case 11:
         this->set_displayed_item((s32)(this->request->get_cursor_value()));
-        if (this->request->is_cancelled() != 0) {
+        if (this->request->is_cancelled()) {
             this->state = 0xC;
-        } else if (this->request->is_decided() != 0) {
+        } else if (this->request->is_decided()) {
             this->state = 0xD;
         }
         break;
@@ -315,10 +315,10 @@ void TWindowSubTradeMain::run_task() {
         }
         this->state = 0xE;
     case 14:
-        if (this->input_number->is_cancelled() != 0) {
+        if (this->input_number->is_cancelled()) {
             this->state = 0xF;
         }
-        if (this->input_number->is_confirmed() != 0) {
+        if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
             TWindowSubTradeMain::draw_offer(this->request->get_cursor_value(), n);
             this->state = 0x10;
@@ -351,9 +351,9 @@ void TWindowSubTradeMain::run_task() {
         this->state = 0x12;
     case 18:
         this->set_displayed_item((s32)(this->offer->get_cursor_value()));
-        if (this->offer->is_cancelled() != 0) {
+        if (this->offer->is_cancelled()) {
             this->state = 0x13;
-        } else if (this->offer->is_decided() != 0) {
+        } else if (this->offer->is_decided()) {
             this->state = 0x13;
         }
         break;
@@ -367,7 +367,7 @@ void TWindowSubTradeMain::run_task() {
             this->offer->clear_flag4();
             this->offer->deactivate();
         }
-        if (is_local_trade_offer_confirmation_requested() != 0) {
+        if (is_local_trade_offer_confirmation_requested()) {
             this->state = 0x14;
         } else {
             this->state = 1;
@@ -386,14 +386,14 @@ void TWindowSubTradeMain::run_task() {
         set_local_trade_offer_confirmation();
         this->state = 0x15;
     case 21:
-        if (are_both_trade_offers_confirmed() != 0) {
+        if (are_both_trade_offers_confirmed()) {
             this->confirm->enable_row(2, 0xFFEE946E);
         } else {
             this->confirm->disable_row(2);
         }
-        if (this->confirm->is_cancelled() != 0) {
+        if (this->confirm->is_cancelled()) {
             this->state = 0x16;
-        } else if (this->confirm->is_decided() != 0) {
+        } else if (this->confirm->is_decided()) {
             this->state = this->confirm->get_selected_value();
             if (this->confirm != NULL) {
                 this->confirm->request_close();
@@ -423,9 +423,9 @@ void TWindowSubTradeMain::run_task() {
         }
         this->state = 0x18;
     case 24:
-        if (this->dialog->is_cancelled() != 0) {
+        if (this->dialog->is_cancelled()) {
             this->state = 0x19;
-        } else if (this->dialog->is_child_visible() != 0) {
+        } else if (this->dialog->is_child_visible()) {
             if (this->dialog->get_selected_value() == 0) {
                 this->parent_menu->on_submenu_closed();
                 this->state = 0x22;
@@ -439,7 +439,7 @@ void TWindowSubTradeMain::run_task() {
             this->dialog->close();
             this->dialog = NULL;
         }
-        if (is_local_trade_offer_confirmation_requested() != 0) {
+        if (is_local_trade_offer_confirmation_requested()) {
             this->state = 0x14;
         } else {
             this->state = 1;
@@ -461,12 +461,12 @@ void TWindowSubTradeMain::run_task() {
             this->state = 0x1B;
         }
     case 27:
-        if (are_both_trade_offers_confirmed() == 0) {
+        if (!are_both_trade_offers_confirmed()) {
             this->state = 0x1D;
         }
-        if (this->dialog->is_cancelled() != 0) {
+        if (this->dialog->is_cancelled()) {
             this->state = 0x1D;
-        } else if (this->dialog->is_child_visible() != 0) {
+        } else if (this->dialog->is_child_visible()) {
             if (this->dialog->get_selected_value() == 0) {
                 this->dialog->close();
                 this->dialog = update_from_lobby();
@@ -478,10 +478,10 @@ void TWindowSubTradeMain::run_task() {
         }
         break;
     case 28:
-        if (are_both_trade_offers_confirmed() == 0 ||
+        if (!are_both_trade_offers_confirmed() ||
             (!(this->flags & 1) &&
-             (test_pressed_buttons_packed(&controller_input_state.controllers[player], 2) != 0 ||
-              test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0))) {
+             (test_pressed_buttons_packed(&controller_input_state.controllers[player], 2) ||
+              test_controller_flag_4c_color(&controller_input_state.keyboard, 2)))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             clear_local_trade_final_confirmation();
             this->state = 0x1D;
@@ -506,8 +506,8 @@ void TWindowSubTradeMain::run_task() {
         if (this->timer > 0) {
             this->timer--;
         } else if (!(this->flags & 1) &&
-                   (test_pressed_buttons_packed(&controller_input_state.controllers[player], 2) != 0 ||
-                    test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+                   (test_pressed_buttons_packed(&controller_input_state.controllers[player], 2) ||
+                    test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             TLobby::clear_flag400();
             this->timer = 900;

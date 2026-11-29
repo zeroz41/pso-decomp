@@ -63,7 +63,7 @@ s32 get_challenge_total_time(void) {
     s32 i;
     s32 r;
     max = challenge_set_max_time(RECORD_SET_CURRENT);
-    if (is_challenge_mode() == 0 || get_character_save_record(0xFFFF) == NULL) {
+    if (!is_challenge_mode() || get_character_save_record(0xFFFF) == NULL) {
         return max;
     }
     sum = 0;

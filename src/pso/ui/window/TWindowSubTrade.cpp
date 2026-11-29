@@ -86,10 +86,10 @@ void TWindowSubTrade::run_task() {
         m_player_list->clear_flag_and_release();
         this->state = 2U;
     case 2:
-        if (this->m_player_list->is_cancelled() != 0) {
+        if (this->m_player_list->is_cancelled()) {
             parent_menu->on_submenu_closed();
             this->state = 7U;
-        } else if (m_player_list->is_decided() != 0) {
+        } else if (m_player_list->is_decided()) {
             this->state = 3U;
         }
         break;
@@ -102,9 +102,9 @@ void TWindowSubTrade::run_task() {
         }
         this->state = 4U;
     case 4:
-        if (this->m_confirm_prompt->is_cancelled() != 0) {
+        if (this->m_confirm_prompt->is_cancelled()) {
             this->state = 1U;
-        } else if (m_confirm_prompt->is_child_visible() != 0) {
+        } else if (m_confirm_prompt->is_child_visible()) {
             if (this->m_confirm_prompt->get_selected_value() == 0) {
                 this->state = 5U;
             } else {
@@ -123,7 +123,7 @@ void TWindowSubTrade::run_task() {
         send_6xA6_modify_trade_proposal((this->selected_player));
         this->state = 6U;
     case 6:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade();
             this->state = 1U;
@@ -151,10 +151,10 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
         if (player == NULL) {
             continue;
         }
-        if (player->is_script_controlled() != 0) {
+        if (player->is_script_controlled()) {
             continue;
         }
-        if (player->obj_isState3_324() != 0) {
+        if (player->obj_isState3_324()) {
             continue;
         }
         if (is_trade_range_bit_set(i)) {

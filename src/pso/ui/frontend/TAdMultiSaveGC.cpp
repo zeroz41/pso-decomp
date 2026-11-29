@@ -107,7 +107,7 @@ void TAdMultiSaveGC::run_task() {
         m_state = 3U;
         return;
     case 3:
-        if (retry_menu->is_decided() != 0) {
+        if (retry_menu->is_decided()) {
             selected_menu_value = retry_menu->get_selected_value();
             switch (selected_menu_value) {
             case 1:

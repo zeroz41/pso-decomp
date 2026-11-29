@@ -69,7 +69,7 @@ void TWindowTimer::update_chat_parts() {
 
     if (this->flags & 1) {
         window_layout_position = get_window_layout_position(0xA9);
-    } else if ((TWindowSubShortMail::is_active() != 0) || (is_com_card_active() != 0) || (is_guild_card_receive_active() != 0)) {
+    } else if (TWindowSubShortMail::is_active() || is_com_card_active() || is_guild_card_receive_active()) {
         window_layout_position = get_window_layout_position(0xA8);
     } else {
         window_layout_position = get_window_layout_position(0x22);

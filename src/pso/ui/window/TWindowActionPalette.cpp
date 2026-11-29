@@ -147,7 +147,7 @@ void TWindowActionPalette::run_task() {
         open_tick = 0x01000000;
     }
     slot = is_player_input_active(client_index);
-    if (test_previous_buttons_packed(&controller_input_state.controllers[slot], get_control_button_mask(client_index)) != 0) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[slot], get_control_button_mask(client_index))) {
         state = 3;
     }
     help = static_cast<WindowSpritePart *>(get_array_entry(0));
@@ -166,7 +166,7 @@ void TWindowActionPalette::run_task() {
     } else {
         update_slot_sprites(0, 7, v);
     }
-    if (is_palettex_activated((u16)client_index) != 0 && player->action_palettes.is_primary_first_bank() != 0) {
+    if (is_palettex_activated((u16)client_index) && player->action_palettes.is_primary_first_bank()) {
         update_slot_icon(1, 7, 7);
     } else {
         v = palette->get_current_tag_slot(2);
@@ -176,7 +176,7 @@ void TWindowActionPalette::run_task() {
     update_slot_sprites(2, palette->get_current_tag_mode(3), v);
     target = TObjPlayer::get_current_target_id();
     if (target == 0xFFFF || target == client_index || player->get_photon_blast_charge() <= 0) {
-        if (player->action_palettes.is_primary_first_bank() != 0) {
+        if (player->action_palettes.is_primary_first_bank()) {
             if (is_split_screen()) {
                 set_bank_panel_art(3);
             } else {
@@ -257,7 +257,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     ctx->transform_quad(&frame);
     draw_textured_quad_at_depth(&frame.x0, depth);
     end_screen_draw();
-    if (scanline_crosses_window(ctx, &ctx->inner_x, &ctx->inner_w) != 0) {
+    if (scanline_crosses_window(ctx, &ctx->inner_x, &ctx->inner_w)) {
         begin_window_sweep_draw(2);
         draw_window_sweep_strip(&frame, ctx);
         end_window_sweep_draw(2);
@@ -273,7 +273,7 @@ void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
     player = get_player_by_client_id(client_index);
     if (player != NULL) {
         help = static_cast<WindowSpritePart *>(get_array_entry(action_palette_slot_icon_entries[idx]));
-        if (player->is_action_channel_available((s32)action_palette_slot_channels[idx]) != 0) {
+        if (player->is_action_channel_available((s32)action_palette_slot_channels[idx])) {
             help->color = -1;
         } else {
             help->color = 0xFF404040;
@@ -291,7 +291,7 @@ void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
 void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
     if (get_player_by_client_id(client_index) != NULL) {
         WindowSpritePart *icon = static_cast<WindowSpritePart *>(get_array_entry(4));
-        if (is_palettex_enabled((u16)client_index) != 0) {
+        if (is_palettex_enabled((u16)client_index)) {
             icon->color = -1;
         } else {
             icon->color = 0xFF404040;
@@ -321,7 +321,7 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     f32 hw;
     f32 s2;
     f32 hw2;
-    if (palette->is_open_and_unblocked() == 0) {
+    if (!palette->is_open_and_unblocked()) {
         return;
     }
     switch (slot) {
@@ -473,7 +473,7 @@ s32 get_palette_item_amount(u16 slot, s32 client_id) {
 }
 
 void set_help_icon_uv(WindowSpritePart *help, s32 client_id) {
-    if (TWindowKeyBoardHard::test_card_flag_2(client_id) != 0) {
+    if (TWindowKeyBoardHard::test_card_flag_2(client_id)) {
         help->set_sprite_uv_from_pixels(92.0f, 56.0f);
         return;
     }

@@ -260,7 +260,7 @@ void TTitleScene::request_change_game_mode() { lobby_game_mode_state = 2; TAdMul
 void TTitleScene::enter_game_mode_change() { lobby_game_mode_state = 1; TAdMultiChgGameModeGC::open_select_game_mode_scene(); }
 void TTitleScene::enter_chg_game_mode() { lobby_game_mode_state = 0; TAdMultiChgGameModeGC::open_ex_net_confirm_scene(); }
 void TTitleScene::dispatch_title_choice() {
-    if (transition_controller->is_title_choice_confirmed() != 0) {
+    if (transition_controller->is_title_choice_confirmed()) {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
         if (start_offline_seq() != 0) {
             title_choice_stub(this);
@@ -284,7 +284,7 @@ void TTitleScene::run_task() {
         return;
     }
     if (attract_tick < attract_timeout) {
-        if ((hardware_keyboard_state.has_any_key_pressed() != 0) || (any_pad_input_active() != 0)) {
+        if (hardware_keyboard_state.has_any_key_pressed() || any_pad_input_active()) {
             attract_tick = 0;
         }
         dispatch_title_choice();

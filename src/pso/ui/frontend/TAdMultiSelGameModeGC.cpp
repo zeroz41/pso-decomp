@@ -99,7 +99,7 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
     n = counts[menu];
     r = create_window_menu_default(&pos.p[menu], n);
     for (i = 0; i < n; i++) {
-        if (is_mode_entry_enabled(menu, i) != 0) {
+        if (is_mode_entry_enabled(menu, i)) {
             r->add_text_entry(get_localized_text_entry(0x18, i + b.v[menu]), 6, i + a.v[menu]);
         } else {
             add_gray_text_entry(r, (const char *)(get_localized_text_entry(0x18, i + b.v[menu])), 6, i + a.v[menu]);
@@ -127,10 +127,10 @@ void TAdMultiSelGameModeGC::update_transition_state() {
 void TAdMultiSelGameModeGC::run_state_2() {
     switch (cursor->selection_index()) {
     case 0:
-        if (menu->is_cancelled() != 0) {
+        if (menu->is_cancelled()) {
             cursor->set_selection_state(1);
             state = 1;
-        } else if (menu->is_decided() != 0) {
+        } else if (menu->is_decided()) {
             game_difficulty_selection = menu->get_selected_value();
             difficulty_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[4], game_difficulty_selection);
             cursor->set_selection_state(1);
@@ -138,10 +138,10 @@ void TAdMultiSelGameModeGC::run_state_2() {
         }
         break;
     case 1:
-        if (menu->is_cancelled() != 0) {
+        if (menu->is_cancelled()) {
             cursor->set_selection_state(1);
             state = 1;
-        } else if (menu->is_decided() != 0) {
+        } else if (menu->is_decided()) {
             switch (menu->get_selected_value()) {
             case 0:
                 multi_sel_rule = 0;
@@ -168,10 +168,10 @@ void TAdMultiSelGameModeGC::run_state_2() {
         }
         break;
     case 2:
-        if (menu->is_cancelled() != 0) {
+        if (menu->is_cancelled()) {
             cursor->set_selection_state(1);
             state = 1;
-        } else if (menu->is_decided() != 0) {
+        } else if (menu->is_decided()) {
             switch (menu->get_selected_value()) {
             case 0:
                 multi_sel_episode = EPISODE_1;
@@ -201,8 +201,8 @@ void TAdMultiSelGameModeGC::run_state_1() {
         menu->queue_destruction();
         menu = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0 ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         state = 3;
     } else if (cursor->confirmation_result() == 1) {
         switch (cursor->selection_index()) {
@@ -239,7 +239,7 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
     }
     m = max_difficulty_level_stub();
     for (i = 0; i < 4; i++) {
-        if (is_multiplayer_character_slot_selected(i) != 0) {
+        if (is_multiplayer_character_slot_selected(i)) {
             s32 t = TAdSinglePlyChrSelectGC::get_char_table_entry(i)->m_stats.level + 1;
             if ((u32)t < (u32)m) {
                 m = t;

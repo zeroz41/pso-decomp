@@ -22,14 +22,14 @@ void TKeyBoardControl::run_task() {
     s32 port;
     port = is_player_input_active(client_index);
     if (flags & 1) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 0x200) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 0x200)) {
             flags = (u16)(flags & 0xFFFE);
             m_hard->reset_status_text();
             if (m_soft != NULL) {
                 m_soft->request_show();
             }
         }
-    } else if (m_hard->is_key_held() == 0) {
+    } else if (!m_hard->is_key_held()) {
         flags = (u16)(flags | 1);
         if (m_soft != NULL) {
             m_soft->request_close();

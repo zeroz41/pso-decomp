@@ -316,7 +316,7 @@ void TAdTimeSetGC::open_char_select() {
 }
 
 void TAdTimeSetGC::handle_confirm_menu() {
-    if (menu_window == NULL || menu_window->is_decided() == 0) {
+    if (menu_window == NULL || !menu_window->is_decided()) {
         return;
     }
     switch (menu_window->get_selected_value()) {
@@ -358,7 +358,7 @@ void TAdTimeSetGC::update_load_countdown() {
         message_frames = 0;
     }
     if (!(load_status & 2)) {
-        if (message_frames < 0xF && is_decide_pressed() != 0) {
+        if (message_frames < 0xF && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -392,7 +392,7 @@ void TAdTimeSetGC::update_timer() {
         message_frames = 0;
     }
     if (!(load_status & 2)) {
-        if (message_frames < 0xF && is_decide_pressed() != 0) {
+        if (message_frames < 0xF && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -425,7 +425,7 @@ void TAdTimeSetGC::update_char_timer() {
         message_frames = 0;
     }
     if (!(load_status & 2)) {
-        if (message_frames < 0xF && is_decide_pressed() != 0) {
+        if (message_frames < 0xF && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -456,7 +456,7 @@ void TAdTimeSetGC::run_state_12() {
         message_frames = 0;
     }
     if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
-        if (message_frames < 0xF && is_decide_pressed() != 0) {
+        if (message_frames < 0xF && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -482,7 +482,7 @@ void TAdTimeSetGC::update_close_timer() {
         message_frames = 0;
     }
     if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
-        if (message_frames < 0xF && is_decide_pressed() != 0) {
+        if (message_frames < 0xF && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -531,7 +531,7 @@ void TAdTimeSetGC::enter_state_16() {
 }
 
 void TAdTimeSetGC::run_state_16() {
-    if (menu_window == NULL || menu_window->is_decided() == 0) {
+    if (menu_window == NULL || !menu_window->is_decided()) {
         return;
     }
     switch (menu_window->get_selected_value()) {
@@ -552,7 +552,7 @@ void TAdTimeSetGC::enter_state_17() {
 }
 
 void TAdTimeSetGC::run_states_17_18() {
-    if (menu_window == NULL || menu_window->is_decided() == 0) {
+    if (menu_window == NULL || !menu_window->is_decided()) {
         return;
     }
     menu_window->get_selected_value();
@@ -581,7 +581,7 @@ void TAdTimeSetGC::init_menu_window() {
 }
 
 void TAdTimeSetGC::run_states_19_21() {
-    if (menu_window == NULL || menu_window->is_decided() == 0) {
+    if (menu_window == NULL || !menu_window->is_decided()) {
         return;
     }
     switch (menu_window->get_selected_value()) {
@@ -658,7 +658,7 @@ void TAdTimeSetGC::show_confirm_dialog() {
 }
 
 void TAdTimeSetGC::run_state_23() {
-    if (menu_window == NULL || menu_window->is_decided() == 0) {
+    if (menu_window == NULL || !menu_window->is_decided()) {
         return;
     }
     switch (menu_window->get_selected_value()) {
@@ -891,8 +891,8 @@ void TAdTimeSetGC::restart_main_phase() {
 }
 
 s32 TAdTimeSetGC::is_decide_pressed() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 4) != 0 ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 4) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
         return 1;
     }
     return 0;

@@ -18,7 +18,7 @@ void KeyboardTextBuffer::append_text(u8 *text) {
     }
     while ((s8)*text != 0) {
         c = *text++;
-        if (would_overflow_with((s32)c) != 0) {
+        if (would_overflow_with((s32)c)) {
             break;
         }
         insert_char_slot();
@@ -83,7 +83,7 @@ void KeyboardTextBuffer::insert_char(u16 ch) {
         make_last_char_small_kana();
         return;
     }
-    if (would_overflow_with(ch) == 0) {
+    if (!would_overflow_with(ch)) {
         insert_char_slot();
         buffer[cursor] = ch;
         cursor++;

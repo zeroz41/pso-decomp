@@ -133,7 +133,7 @@ void TShopEquipmentSequence::update_buy_sell_choice() {
         choice_menu->set_ready_flag();
         choice_menu->set_position_xy(get_scale(), get_scale());
     }
-    if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+    if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
             set_state(3);
@@ -148,7 +148,7 @@ void TShopEquipmentSequence::update_buy_sell_choice() {
             return;
         }
     }
-    if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+    if (choice_menu != NULL && choice_menu->is_cancelled()) {
         this->display_shop_message(0x2C, 1);
         set_state(9);
         choice_menu->close();
@@ -172,7 +172,7 @@ void TShopEquipmentSequence::open_sell_window() {
 }
 
 void TShopEquipmentSequence::close_if_done() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         close_if_single_screen();
         TShopSequence::close_window();
         queue_destruction();
@@ -182,7 +182,7 @@ void TShopEquipmentSequence::close_if_done() {
 void equipment_shop_state_stub(void) {  }
 
 void TShopEquipmentSequence::handle_confirm() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(shop_equipment_pending_message, 1);
         set_state(shop_equipment_pending_state);
     }

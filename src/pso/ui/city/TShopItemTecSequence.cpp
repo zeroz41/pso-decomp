@@ -141,7 +141,7 @@ void TShopItemTecSequence::update_buy_sell_choice() {
         choice_menu->set_ready_flag();
         choice_menu->set_position_xy(get_scale(), get_scale());
     }
-    if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+    if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
             display_shop_message(0xB, 1);
@@ -157,7 +157,7 @@ void TShopItemTecSequence::update_buy_sell_choice() {
             return;
         }
     }
-    if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+    if (choice_menu != NULL && choice_menu->is_cancelled()) {
         display_shop_message(0x2C, 1);
         set_state(7);
         choice_menu->close();
@@ -181,7 +181,7 @@ void TShopItemTecSequence::open_sell_window() {
 }
 
 void TShopItemTecSequence::close_if_done() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         close_if_single_screen();
         TShopSequence::close_window();
         queue_destruction();
@@ -189,7 +189,7 @@ void TShopItemTecSequence::close_if_done() {
 }
 
 void TShopItemTecSequence::handle_select() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(shop_tec_pending_message, 1);
         set_state(shop_tec_pending_state);
     }

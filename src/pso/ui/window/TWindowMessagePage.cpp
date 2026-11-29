@@ -23,7 +23,7 @@ s32 TWindowMessagePage::is_ready() {
     if (this->page_text != NULL) {
         return 0;
     }
-    return is_message_window_ready() != 0 ? 1 : 0;
+    return is_message_window_ready() ? 1 : 0;
 }
 
 void TWindowMessagePage::update_message() {
@@ -56,8 +56,8 @@ void TWindowMessagePage::render() { { (void)(this->TWindowMessage::render()); re
 
 void TWindowMessagePage::run_task() {
     TWindowMessage::run_task();
-    if ((test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active((this->client_index))], 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
-        if (this->is_message_window_ready() != 0) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active((this->client_index))], 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (this->is_message_window_ready()) {
             update_message();
             return;
         }

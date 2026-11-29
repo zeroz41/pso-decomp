@@ -181,9 +181,9 @@ void TShopDeleteItemWindow::update_item_select() {
             last_cursor = cursor;
         }
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         set_state(7);
-    } else if (is_decide_pressed() != 0) {
+    } else if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, base) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
                 number_input = new TWindowInputNumber(get_window_layout_position(0x2B), 1, count, 1, get_player_entity_id());
@@ -206,7 +206,7 @@ void TShopDeleteItemWindow::update_item_select() {
 #pragma pop
 
 void TShopDeleteItemWindow::handle_number_input() {
-    if (number_input != NULL && number_input->is_confirmed() != 0) {
+    if (number_input != NULL && number_input->is_confirmed()) {
         if (confirm_menu == NULL) {
             u32 id = player->get_entity_id();
             confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), id, NULL, NULL);
@@ -221,7 +221,7 @@ void TShopDeleteItemWindow::handle_number_input() {
         display_shop_message(0x4D, 1);
         return;
     }
-    if (number_input != NULL && number_input->is_cancelled() != 0) {
+    if (number_input != NULL && number_input->is_cancelled()) {
         number_input->close();
         number_input = NULL;
         set_state(4);
@@ -236,7 +236,7 @@ void TShopDeleteItemWindow::handle_confirm_dialog() {
     TWindowMenu *menu;
     TWindowMenu *menu2;
     menu = confirm_menu;
-    if (menu != NULL && menu->is_decided() != 0) {
+    if (menu != NULL && menu->is_decided()) {
         slot = get_split_screen_slot();
         sel = confirm_menu->get_selected_value();
         if (sel == 0) {
@@ -259,7 +259,7 @@ void TShopDeleteItemWindow::handle_confirm_dialog() {
         }
     }
     menu2 = confirm_menu;
-    if (menu2 != NULL && menu2->is_cancelled() != 0) {
+    if (menu2 != NULL && menu2->is_cancelled()) {
         confirm_menu->close();
         confirm_menu = NULL;
         set_state(4);

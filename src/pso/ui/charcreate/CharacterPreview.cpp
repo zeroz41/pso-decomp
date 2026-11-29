@@ -7,7 +7,7 @@
 
 
 CharacterPreview::~CharacterPreview() {
-    if (request != NULL && is_unloaded() == 0) {
+    if (request != NULL && !is_unloaded()) {
         delete request;
         request = NULL;
     }

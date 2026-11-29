@@ -51,7 +51,7 @@ s32 TShopWindowBase::is_decide_pressed() {
     if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & 4) {
         return 1;
     }
-    if (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0) {
+    if (test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
         return 1;
     }
     return 0;

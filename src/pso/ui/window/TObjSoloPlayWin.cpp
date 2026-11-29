@@ -31,8 +31,8 @@ s32 TObjSoloPlayWin::area_allows_win_timer() {
 }
 s32 TObjSoloPlayWin::can_start_win_timer() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if (has_window_task_root() == 1 && area_allows_win_timer() != 0 &&
-        player != NULL && player->test_actor_flags(0x02000000) == 0) {
+    if (has_window_task_root() == 1 && area_allows_win_timer() &&
+        player != NULL && !player->test_actor_flags(0x02000000)) {
         return 1;
     }
     return 0;
@@ -57,7 +57,7 @@ void TObjSoloPlayWin::update_close_timer() {
     }
 }
 void TObjSoloPlayWin::start_win_timer() {
-    if (m_result_window == 0 && can_start_win_timer() != 0 && has_at_most_one_player() != 0) {
+    if (m_result_window == 0 && can_start_win_timer() && has_at_most_one_player()) {
         open_result_window();
         m_countdown = 300;
         m_state = 1;

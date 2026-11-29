@@ -19,7 +19,7 @@ ShortMailEntry short_mail_entries[8];
 s32 short_mail_next_id;
 int lobby_short_mail_entry_count;
 
-void receive_short_mail(TChatMessage &message) { if (message.is_text_too_long() == 0) { store_short_mail(message); } }
+void receive_short_mail(TChatMessage &message) { if (!message.is_text_too_long()) { store_short_mail(message); } }
 
 void TLobby::send_simple_mail(s32 target_card_id, void *message) {
     TChatMessage mail;
@@ -44,7 +44,7 @@ void clear_unread_flags(void) {
   entry = short_mail_entries;
   do
   {
-    if (entry->is_active() != 0)
+    if (entry->is_active())
     {
       entry->clear_unread();
     }
@@ -82,7 +82,7 @@ s32 find_free_short_mail_slot() {
   entry = short_mail_entries;
   do
   {
-    if (entry->is_active() == 0)
+    if (!entry->is_active())
     {
       return slot;
     }

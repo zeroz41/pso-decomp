@@ -58,10 +58,10 @@ void TAdWarningBaseGC::update_state() {
         state = 2;
         break;
     case 2:
-        if (test_pressed_buttons_packed(a = &controller_physical_port_bank.controllers[0], 4) != 0 ||
-            test_controller_flag_4c_color(b = &controller_input_state.keyboard, 4) != 0 ||
-            test_pressed_buttons_packed(a, 2) != 0 ||
-            test_controller_flag_4c_color(b, 2) != 0) {
+        if (test_pressed_buttons_packed(a = &controller_physical_port_bank.controllers[0], 4) ||
+            test_controller_flag_4c_color(b = &controller_input_state.keyboard, 4) ||
+            test_pressed_buttons_packed(a, 2) ||
+            test_controller_flag_4c_color(b, 2)) {
             state = 3;
             next_state = 4;
         }

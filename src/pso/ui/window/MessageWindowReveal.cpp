@@ -8,7 +8,7 @@
 s32 TWindowMessagePage::is_message_window_ready() {
     WindowTextEntry *e;
     u32 i;
-    if (is_window_reveal_complete() == 0) {
+    if (!is_window_reveal_complete()) {
         return 0;
     }
     if (scroll_offset[1] != target_scroll_y) {

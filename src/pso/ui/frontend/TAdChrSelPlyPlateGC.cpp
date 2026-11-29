@@ -136,7 +136,7 @@ void TAdChrSelPlyPlateGC::run_task() {
     u32 i;
     u32 j;
     u32 k;
-    if (TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor()) == 0 && ready_count < TAdMultiPlyChrSelectGC::count_ready()) {
+    if (!TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor()) && ready_count < TAdMultiPlyChrSelectGC::count_ready()) {
         multi_ply_chr_select_active_player = find_active_slot();
         switch (TAdMultiPlyChrSelectGC::select_mode) {
         case 1:
@@ -150,7 +150,7 @@ void TAdChrSelPlyPlateGC::run_task() {
         }
         }
     }
-    if (TAdMultiPlyChrSelectGC::is_controller_connected(0) == 0 || TAdMultiPlyChrSelectGC::count_ready() < 2) {
+    if (!TAdMultiPlyChrSelectGC::is_controller_connected(0) || TAdMultiPlyChrSelectGC::count_ready() < 2) {
         accepting_input = 0;
     } else {
         accepting_input = 1;
@@ -159,7 +159,7 @@ void TAdChrSelPlyPlateGC::run_task() {
         switch (TAdMultiPlyChrSelectGC::select_mode) {
         case 0:
             handle_dpad_input();
-            if (TAdMultiPlyChrSelectGC::get_clamped_cursor() == 3 && is_multiplayer_character_slot_selected(3) != 0) {
+            if (TAdMultiPlyChrSelectGC::get_clamped_cursor() == 3 && is_multiplayer_character_slot_selected(3)) {
                 s32 n = TAdMultiPlyChrSelectGC::count_ready();
                 if (TAdMultiPlyChrSelectGC::count_selected_slots() < n) {
                     multi_ply_chr_select_active_player = find_active_slot();
@@ -174,7 +174,7 @@ void TAdChrSelPlyPlateGC::run_task() {
     confirm_pressed = 0;
     if (accepting_input != 0) {
         for (i = 0; i < 4; i++) {
-            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[i], 8) != 0 && TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
+            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[i], 8) && TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
                 confirm_pressed = 1;
             }
         }
@@ -203,7 +203,7 @@ void TAdChrSelPlyPlateGC::run_task() {
 s32 TAdChrSelPlyPlateGC::find_active_slot() {
     s32 slot;
     for (slot = 0; slot < 4; slot++) {
-        if ((TAdMultiPlyChrSelectGC::is_controller_connected(slot) != 0) && (is_multiplayer_character_slot_selected(slot) == 0)) {
+        if (TAdMultiPlyChrSelectGC::is_controller_connected(slot) && !is_multiplayer_character_slot_selected(slot)) {
             return slot;
         }
     }
@@ -360,7 +360,7 @@ s32 TAdMultiPlyChrSelectGC::count_ready() {
     count = 0;
     i = 0;
     do {
-        if (TAdMultiPlyChrSelectGC::is_controller_connected(i) != 0) {
+        if (TAdMultiPlyChrSelectGC::is_controller_connected(i)) {
             count += 1;
         }
         i += 1;
@@ -379,7 +379,7 @@ s32 is_multiplayer_character_slot_selected(s32 slot) {
 }
 
 s32 is_selection_confirmed() {
-    if (is_multi_chr_select_slot_chosen() != 0) {
+    if (is_multi_chr_select_slot_chosen()) {
         if (TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
             return ((s32)TAdMultiPlyChrSelectGC::get_last_selected_player());
         }
@@ -413,20 +413,20 @@ void TAdChrSelPlyPlateGC::handle_dpad_input() {
     n = TAdMultiPlyChrSelectGC::count_ready();
     m = TAdMultiPlyChrSelectGC::count_selected_slots();
     if (m != n && slot_count[cursor_col] != 0 && selection == 0) {
-        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x10, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x10, 6, 1)) {
             move_cursor(cursor_col, sel[multi_ply_chr_select_active_player][cursor_col], 0, -1, slot_count[cursor_col]);
         }
-        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x20, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x20, 6, 1)) {
             move_cursor(cursor_col, sel[multi_ply_chr_select_active_player][cursor_col], 0, 1, slot_count[cursor_col]);
         }
-        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x80, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x80, 6, 1)) {
             move_cursor(cursor_col, sel[multi_ply_chr_select_active_player][cursor_col], 1, 0, 2);
         }
-        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x40, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat_color(ACTIVE_PLAYER_CONTROLLER, 0x40, 6, 1)) {
             move_cursor(cursor_col, sel[multi_ply_chr_select_active_player][cursor_col], -1, 0, 2);
         }
     }
-    if (test_pressed_buttons_packed(ACTIVE_PLAYER_CONTROLLER, 4) != 0 && selection == 0) {
+    if (test_pressed_buttons_packed(ACTIVE_PLAYER_CONTROLLER, 4) && selection == 0) {
         selection = 1;
     }
 }
@@ -435,11 +435,11 @@ void TAdChrSelPlyPlateGC::update_option_cursor() {
     frame_counter++;
     update_cell_uvs();
     if (slot_count[cursor_col] != 0 && selection == 0) {
-        if (test_buttons_press_or_repeat_color(SELECTED_SLOT_CONTROLLER, 0x10, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat_color(SELECTED_SLOT_CONTROLLER, 0x10, 6, 1)) {
             play_sound_effect(0x54100, 0, 0, 0);
             sel[multi_ply_chr_select_active_player][cursor_col]--;
         }
-        if (test_buttons_press_or_repeat_color(SELECTED_SLOT_CONTROLLER, 0x20, 6, 1) != 0) {
+        if (test_buttons_press_or_repeat_color(SELECTED_SLOT_CONTROLLER, 0x20, 6, 1)) {
             play_sound_effect(0x54100, 0, 0, 0);
             sel[multi_ply_chr_select_active_player][cursor_col]++;
         }
@@ -450,7 +450,7 @@ void TAdChrSelPlyPlateGC::update_option_cursor() {
             sel[multi_ply_chr_select_active_player][cursor_col] = slot_count[cursor_col] - 1;
         }
     }
-    if (test_pressed_buttons_packed(SELECTED_SLOT_CONTROLLER, 4) != 0 && selection == 0) {
+    if (test_pressed_buttons_packed(SELECTED_SLOT_CONTROLLER, 4) && selection == 0) {
         selection = 1;
     }
 }

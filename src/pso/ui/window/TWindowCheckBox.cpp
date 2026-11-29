@@ -35,7 +35,7 @@ void TWindowCheckBox::set_item_color(u32 color, s32 item) {
     ItemListRow *e;
     for (i = 0; i < entry_capacity; i++) {
         e = static_cast<ItemListRow *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() != 0 && item == e->get_item()) {
+        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
             e->category_style = color;
             e->style = color;
         }
@@ -47,7 +47,7 @@ void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
     ItemListRow *e;
     for (i = 0; i < entry_capacity; i++) {
         e = static_cast<ItemListRow *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() != 0 && item == e->get_item()) {
+        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
             if (finalize != 0) {
                 e->finalize_state();
             } else {
@@ -127,29 +127,29 @@ void TWindowCheckBox::run_task() {
     ControllerInputContext *input2;
     ControllerInputContext *context;
     controller_index = is_player_input_active(((s32) this->client_index));
-    if ((this->is_input_disabled() == 0) && (this->is_decided() == 0) && (this->is_open_and_unblocked() != 0)) {
+    if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
-            if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor();
             }
-            if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_cursor_next();
             }
         } else {
             input2 = &controller_input_state.controllers[controller_index];
-            if ((test_buttons_press_or_repeat_color(input2, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat_color(input2, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor();
             }
-            if ((test_buttons_press_or_repeat_color(input2, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat_color(input2, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[controller_index];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->sync_level_field();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->set_flag4();
         }
     }

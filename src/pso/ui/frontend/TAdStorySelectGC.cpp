@@ -49,8 +49,8 @@ void TAdStorySelectGC::run_task() {
         break;
     case 0:
     default:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
         }
@@ -71,7 +71,7 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
     if (TAdSelectGameModeGC::get_mode_data() == 1) {
         select_episode(EPISODE_1);
         queue_destruction();
-        if (is_multi_chr_select_slot_chosen() != 0) {
+        if (is_multi_chr_select_slot_chosen()) {
             TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene();
         } else {
             TAdMultiChgGameModeGC::open_level_select_scene();

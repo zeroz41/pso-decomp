@@ -241,7 +241,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
       floor = get_current_floor();
       s32 r;
       v = player->get_room();
-      if (is_boss_area() != 0)
+      if (is_boss_area())
       {
         r = TWindowDD::check_all_ready(floor);
       }
@@ -410,7 +410,7 @@ void TWindowDD::run_task() {
     case 1:
         mode_window->handle_input();
         done = 0;
-        if (this->test_input_flag_4() != 0) {
+        if (this->test_input_flag_4()) {
             if (mode_window != 0) {
                 switch (mode_window->get_selected_row()) {
                 case 0:
@@ -429,7 +429,7 @@ void TWindowDD::run_task() {
                     break;
                 }
             }
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             done = 1;
             result_flags |= 2;
@@ -449,7 +449,7 @@ void TWindowDD::run_task() {
     case 0:
         switch (pending_transition) {
         case 0:
-            if (dialog_locked != 1 && TWindowDD_check_input_mask(&menu_index, 0x80) != 0) {
+            if (dialog_locked != 1 && TWindowDD_check_input_mask(&menu_index, 0x80)) {
                 TWindowDD::spawn_window();
                 dialog_state = 1;
                 mode_window->set_clamped_selection(word_windows[depth]->get_selected_row());
@@ -750,13 +750,13 @@ s32 TWindowDD::update_numeric_parameter_input() {
         return 1;
     }
     refresh_word_select_message(&message);
-    if (number_window != NULL || number_window->all_parents_unqueued_for_destruction() != 0) {
+    if (number_window != NULL || number_window->all_parents_unqueued_for_destruction()) {
         message.set_numeric_parameter(number_window->get_value());
-        if (number_window->is_cancelled() != 0) {
+        if (number_window->is_cancelled()) {
             result = 2;
             message.reset_numeric_parameter();
             number_window->close();
-        } else if (number_window->is_confirmed() != 0) {
+        } else if (number_window->is_confirmed()) {
             result = 1;
             number_window->close();
         }
@@ -774,7 +774,7 @@ s32 TWindowDD::update_numeric_parameter_input() {
 void TWindowDD::handle_confirm_input() {
     s16 id;
     refresh_word_select_child_list();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         id = word_windows[depth]->get_selected_id();
         message.type = get_word_message_type(this, id);
@@ -784,7 +784,7 @@ void TWindowDD::handle_confirm_input() {
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         set_state();
     }
@@ -792,7 +792,7 @@ void TWindowDD::handle_confirm_input() {
 
 void TWindowDD::update() {
     this->update_selection_state();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         if (state == 1) {
             next_state = 0x14;
@@ -803,7 +803,7 @@ void TWindowDD::update() {
         finish_word_select();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -817,10 +817,10 @@ void TWindowDD::handle_state_3() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4() != 0) {
+        if (test_input_flag_4()) {
             TWindowDD::play_sound();
             done = !update_close_flag();
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             selection_confirmed = 0;
             apply_entry_layout();
@@ -859,13 +859,13 @@ void TWindowDD::handle_state_3() {
 void TWindowDD::update_transition() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         next_state = 6;
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -873,14 +873,14 @@ void TWindowDD::update_transition() {
 
 void TWindowDD::update_layout() {
     this->update_selection_state();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         next_state = 0x14;
         list_ids[1] = -0x3C;
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -888,13 +888,13 @@ void TWindowDD::update_layout() {
 
 void TWindowDD::update_dispatch() {
     refresh_word_select_child_list();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         store_selected_word_plain();
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_sound();
         apply_entry_layout();
     }
@@ -918,10 +918,10 @@ void TWindowDD::enter_state_9() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4() != 0) {
+        if (test_input_flag_4()) {
             TWindowDD::play_sound();
             confirmed = update_close_flag() == 0;
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             apply_entry_layout();
         }
@@ -942,10 +942,10 @@ void TWindowDD::handle_state_9() {
     switch (dialog_locked) {
     case 0:
         update_selection_state();
-        if (test_input_flag_4() != 0) {
+        if (test_input_flag_4()) {
             TWindowDD::play_sound();
             done = update_close_flag() == 0;
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             apply_entry_layout();
         }
@@ -955,7 +955,7 @@ void TWindowDD::handle_state_9() {
         break;
     }
     if (done != 0) {
-        if (is_verb_word(word_windows[depth]->get_selected_id()) != 0) {
+        if (is_verb_word(word_windows[depth]->get_selected_id())) {
             next_state = 0xA;
         } else {
             next_state = 0xB;
@@ -968,13 +968,13 @@ void TWindowDD::handle_state_9() {
 
 void TWindowDD::handle_state_12() {
     refresh_word_select_child_list();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         store_selected_word();
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -998,7 +998,7 @@ void TWindowDD::store_selected_word() {
 void TWindowDD::handle_state_13() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         if (static_cast<s16>(word_windows[depth]->get_selected_id()) == 0x2C8) {
             next_state = 0x11;
@@ -1012,7 +1012,7 @@ void TWindowDD::handle_state_13() {
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -1021,13 +1021,13 @@ void TWindowDD::handle_state_13() {
 void TWindowDD::update_state() {
     refresh_word_select_child_list();
     update_selection_state();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         next_state = 0xF;
         begin_word_select_state();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -1041,10 +1041,10 @@ void TWindowDD::enter_state_16() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4() != 0) {
+        if (test_input_flag_4()) {
             TWindowDD::play_sound();
             done = update_close_flag() == 0;
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             apply_entry_layout();
         }
@@ -1067,10 +1067,10 @@ void TWindowDD::enter_state_18() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4() != 0) {
+        if (test_input_flag_4()) {
             TWindowDD::play_sound();
             confirmed = update_close_flag() == 0;
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             apply_entry_layout();
         }
@@ -1093,10 +1093,10 @@ void TWindowDD::enter_state_19() {
     case 0:
         refresh_word_select_child_list();
         update_selection_state();
-        if (test_input_flag_4() != 0) {
+        if (test_input_flag_4()) {
             TWindowDD::play_sound();
             confirmed = update_close_flag() == 0;
-        } else if (is_word_select_cancel_input() != 0) {
+        } else if (is_word_select_cancel_input()) {
             TWindowDD::play_se();
             apply_entry_layout();
         }
@@ -1113,12 +1113,12 @@ void TWindowDD::enter_state_19() {
 
 void TWindowDD::handle_input() {
     update_selection_state();
-    if (test_input_flag_4() != 0) {
+    if (test_input_flag_4()) {
         TWindowDD::play_sound();
         finish_word_select();
         return;
     }
-    if (is_word_select_cancel_input() != 0) {
+    if (is_word_select_cancel_input()) {
         TWindowDD::play_se();
         apply_entry_layout();
     }
@@ -1145,7 +1145,7 @@ void TWindowDD::handle_final_word_state() {
     finish_word_select();
     return;
   }
-  if (is_word_select_cancel_input() != 0)
+  if (is_word_select_cancel_input())
   {
     TWindowDD::play_se();
     apply_entry_layout();

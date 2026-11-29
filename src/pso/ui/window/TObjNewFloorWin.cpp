@@ -27,7 +27,7 @@ void TObjNewFloorWin::run_task() {
     switch (state) {
     case 0:
         if (window == NULL) {
-            if (has_window_task_root() == 0) {
+            if (!has_window_task_root()) {
                 if (--open_timer <= 0) {
                     queue_destruction();
                     return;

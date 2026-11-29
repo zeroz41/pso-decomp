@@ -108,12 +108,12 @@ void TSnapshotFileSetup::run_task() {
             set_option_and_confirm(0, 1);
             this->state = 2;
         case 2:
-            if (this->message_window->is_cancelled() != 0) {
+            if (this->message_window->is_cancelled()) {
                 this->result = 2;
                 this->state = 0x10;
                 return;
             }
-            if (this->message_window->is_child_visible() != 0) {
+            if (this->message_window->is_child_visible()) {
                 if (this->message_window->get_selected_value() == 0) {
                     this->state = 3;
                     return;
@@ -127,7 +127,7 @@ void TSnapshotFileSetup::run_task() {
             this->flags = (s32) (this->flags & 0xFFFFFFFD);
             this->state = 4;
         case 4:
-            if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 6) != 0)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) || test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 this->result = 2;
@@ -150,13 +150,13 @@ void TSnapshotFileSetup::run_task() {
             this->flags = (s32) (this->flags | 2);
             this->state = 8;
         case 8:
-            if (this->message_window->is_cancelled() != 0) {
+            if (this->message_window->is_cancelled()) {
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 0x10;
                 return;
             }
-            if (this->message_window->is_child_visible() != 0) {
+            if (this->message_window->is_child_visible()) {
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     this->result = 3;
@@ -172,13 +172,13 @@ void TSnapshotFileSetup::run_task() {
             this->flags = (s32) (this->flags | 2);
             this->state = 0xA;
         case 10:
-            if (this->message_window->is_cancelled() != 0) {
+            if (this->message_window->is_cancelled()) {
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 0x10;
                 return;
             }
-            if (this->message_window->is_child_visible() != 0) {
+            if (this->message_window->is_child_visible()) {
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     TObjBoss2Tunnel::poll_pso_screen_load();
@@ -195,13 +195,13 @@ void TSnapshotFileSetup::run_task() {
             this->flags = (s32) (this->flags | 2);
             this->state = 0xC;
         case 12:
-            if (this->message_window->is_cancelled() != 0) {
+            if (this->message_window->is_cancelled()) {
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 0x10;
                 return;
             }
-            if (this->message_window->is_child_visible() != 0) {
+            if (this->message_window->is_child_visible()) {
                 this->flags = (s32) (this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     this->state = 0xD;
@@ -235,7 +235,7 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 15:
-            if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 6) != 0)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) || test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }

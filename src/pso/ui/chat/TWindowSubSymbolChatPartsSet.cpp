@@ -71,7 +71,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
     selection_mode = 3;
     skip = part_id - free_slots;
     for (; i < 4; i++) {
-        if (is_facial_part_set(instance, i) != 0) {
+        if (is_facial_part_set(instance, i)) {
             if (skip-- <= 0) {
                 sign = (u32) i >> 0x1FU;
                 facial = data_ptr->facial_parts[i];
@@ -159,7 +159,7 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cancel() {
-    if (is_active() == 0) {
+    if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->result_flags = (u8) (this->result_flags | 2);
     }
@@ -212,7 +212,7 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
     switch (selection_mode) {
     case 0:
     case 2:
-        if ((u32)second_part_index < 12 && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400) != 0) {
+        if ((u32)second_part_index < 12 && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400)) {
             if (*result_out != 0) {
                 *result_out = 0;
             } else {
@@ -231,17 +231,17 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
     s16 x;
     ControllerInputContext *camera_ctrl;
     camera_ctrl = &controller_input_state.controllers[0];
-    if ((test_previous_buttons_packed(camera_ctrl, 0xF0) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0xF0) != 0)) {
-        if ((test_previous_buttons_packed(camera_ctrl, 0x80) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0x80) != 0)) {
+    if (test_previous_buttons_packed(camera_ctrl, 0xF0) || test_previous_buttons_color(&controller_input_state.keyboard, 0xF0)) {
+        if (test_previous_buttons_packed(camera_ctrl, 0x80) || test_previous_buttons_color(&controller_input_state.keyboard, 0x80)) {
             this->cursor_x = (s16)(this->cursor_x + 1);
         }
-        if ((test_previous_buttons_packed(camera_ctrl, 0x40) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0x40) != 0)) {
+        if (test_previous_buttons_packed(camera_ctrl, 0x40) || test_previous_buttons_color(&controller_input_state.keyboard, 0x40)) {
             this->cursor_x = (s16)(this->cursor_x - 1);
         }
-        if ((test_previous_buttons_packed(camera_ctrl, 0x10) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0x10) != 0)) {
+        if (test_previous_buttons_packed(camera_ctrl, 0x10) || test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
             this->cursor_y = (s16)(this->cursor_y - 1);
         }
-        if ((test_previous_buttons_packed(camera_ctrl, 0x20) != 0) || (test_previous_buttons_color(&controller_input_state.keyboard, 0x20) != 0)) {
+        if (test_previous_buttons_packed(camera_ctrl, 0x20) || test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
             this->cursor_y = (s16)(this->cursor_y + 1);
         }
         switch (selection_mode) {
@@ -315,12 +315,12 @@ void TWindowSubSymbolChatPartsSet::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if (this->is_active() == 0) {
+    if (!this->is_active()) {
         handle_cursor_input();
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             handle_decide();
         }
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }

@@ -43,11 +43,11 @@ void TObjDeadListWin::update_countdown() {
     s32 countdown;
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
-    if ((player == NULL) || (player->test_actor_flags(0x02000000) != 0)) {
+    if ((player == NULL) || player->test_actor_flags(0x02000000)) {
         queue_destruction();
         return;
     }
-    if ((player->check_player_flag1() == 0) && (m_countdown > 0x5A)) m_countdown = 0x5A;
+    if (!player->check_player_flag1() && (m_countdown > 0x5A)) m_countdown = 0x5A;
     countdown = m_countdown - 1;
     m_countdown = countdown;
     if (countdown < 0) {
@@ -72,8 +72,8 @@ void TObjDeadListWin::refresh_names() {
     }
     me = get_player_by_client_id(local_client_id);
     if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2)
-        && has_window_task_root() != 0 && me != NULL
-        && me->test_actor_flags(0x02000000) == 0) {
+        && has_window_task_root() && me != NULL
+        && !me->test_actor_flags(0x02000000)) {
         build_dead_list_window();
         m_phase = 1;
     }

@@ -212,12 +212,12 @@ void TShopItemListWindow::handle_tool_list_select() {
         }
         last_cursor = i;
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         state = 3;
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
-    if (is_decide_pressed() != 0) {
+    if (is_decide_pressed()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
         case 0:
@@ -238,7 +238,7 @@ void TShopItemListWindow::handle_tool_list_select() {
 }
 
 void TShopItemListWindow::update() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xB, 1);
         this->item_list->clear_decided();
         set_state(1);
@@ -246,7 +246,7 @@ void TShopItemListWindow::update() {
 }
 
 void TShopItemListWindow::handle_confirm() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xB, 1);
         this->item_list->clear_decided();
         set_state(1);
@@ -295,7 +295,7 @@ void TShopItemListWindow::handle_amount_confirm() {
 
     switch (purchase_step) {
     case 0:
-        if (quantity_input != NULL && quantity_input->is_confirmed() != 0) {
+        if (quantity_input != NULL && quantity_input->is_confirmed()) {
             if (confirm_menu == NULL) {
                 confirm_menu = create_window_menu(get_window_layout_position(0x2B), 2, player->get_entity_id());
                 confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
@@ -311,7 +311,7 @@ void TShopItemListWindow::handle_amount_confirm() {
             quantity_input = NULL;
             purchase_step = 1;
         }
-        if (quantity_input != NULL && quantity_input->is_cancelled() != 0) {
+        if (quantity_input != NULL && quantity_input->is_cancelled()) {
             quantity_input->close();
             quantity_input = NULL;
             if (item_list != NULL) {
@@ -321,7 +321,7 @@ void TShopItemListWindow::handle_amount_confirm() {
         }
         break;
     case 1:
-        if (confirm_menu != NULL && confirm_menu->is_decided() != 0) {
+        if (confirm_menu != NULL && confirm_menu->is_decided()) {
             r = confirm_menu->get_selected_value();
             if (r == 0) {
                 if (item_list != NULL) {
@@ -336,7 +336,7 @@ void TShopItemListWindow::handle_amount_confirm() {
                         n = player->inventory_objects->count_items_by_id(&shop_items[sel]);
                         status_window->set_quantity(n);
                     }
-                    if (is_single_purchase_shop_item((u8 *)&shop_items[sel]) != 0) {
+                    if (is_single_purchase_shop_item((u8 *)&shop_items[sel])) {
                         mark_shop_tool_sold_out(sel, get_split_screen_slot());
                     }
                     item_list->save_cursor_selection();
@@ -354,7 +354,7 @@ void TShopItemListWindow::handle_amount_confirm() {
                 set_state(1);
             }
         }
-        if (confirm_menu != NULL && confirm_menu->is_cancelled() != 0) {
+        if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
             confirm_menu->close();
             confirm_menu = NULL;
             if (item_list != NULL) {

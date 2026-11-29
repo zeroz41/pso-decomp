@@ -120,7 +120,7 @@ void TWindowCtrlPlayer::update_open_sequence() {
         }
         break;
     case 38:
-        if (is_current_area_item_enabled() != 0) {
+        if (is_current_area_item_enabled()) {
             if (action_palette != NULL) {
                 action_palette->clear_update_suspension();
             }
@@ -137,8 +137,8 @@ void TWindowCtrlPlayer::update_open_sequence() {
 void TWindowCtrlPlayer::run_all_updates() { update_trade_window_visibility(); update_child_window_visibility(); update_target_info_window(); update_main_menu_request(); show_active_window(); update_short_list_request(); update_countdown(); }
 
 void TWindowCtrlPlayer::update_trade_window_visibility() {
-    if ((simple_status != NULL) && (simple_status->is_update_suspended() == 0)) {
-        if ((get_player_by_client_id(client_id) == NULL) || (is_suppressed() != 0) || (is_status_window_hidden() != 0) || (is_split_screen() && (is_main_menu_open() != 0))) {
+    if ((simple_status != NULL) && !simple_status->is_update_suspended()) {
+        if ((get_player_by_client_id(client_id) == NULL) || is_suppressed() || is_status_window_hidden() || (is_split_screen() && is_main_menu_open())) {
             simple_status->request_close();
             return;
         }
@@ -148,9 +148,9 @@ void TWindowCtrlPlayer::update_trade_window_visibility() {
 
 void TWindowCtrlPlayer::update_child_window_visibility() {
     TObjPlayer *player;
-    if ((action_palette != NULL) && (action_palette->is_update_suspended() == 0)) {
+    if ((action_palette != NULL) && !action_palette->is_update_suspended()) {
         player = get_player_by_client_id(client_id);
-        if ((is_main_menu_open() != 0) || (is_suppressed() != 0) || (is_keyboard_held() != 0) || (player == NULL)) {
+        if (is_main_menu_open() || is_suppressed() || is_keyboard_held() || (player == NULL)) {
             action_palette->request_close();
             return;
         }
@@ -161,10 +161,10 @@ void TWindowCtrlPlayer::update_child_window_visibility() {
 #pragma push
 #pragma fp_contract on
 void TWindowCtrlPlayer::update_target_info_window() {
-    if ((lock_on_window != NULL) && ((lock_on_window->all_parents_unqueued_for_destruction() == 0) || (lock_on_window->is_open_and_unblocked() == 0))) {
+    if ((lock_on_window != NULL) && (!lock_on_window->all_parents_unqueued_for_destruction() || !lock_on_window->is_open_and_unblocked())) {
         lock_on_window = NULL;
     }
-    if ((is_lock_on_window_hidden() != 0) || (is_main_menu_open() != 0) || (is_suppressed() != 0) || (has_short_list() != 0) || (TWindowCtrl::is_chat_window_in_use() != 0)) {
+    if (is_lock_on_window_hidden() || is_main_menu_open() || is_suppressed() || has_short_list() || TWindowCtrl::is_chat_window_in_use()) {
         if (lock_on_window != NULL) {
             lock_on_window->close();
             lock_on_window = NULL;
@@ -193,22 +193,22 @@ void TWindowCtrlPlayer::update_main_menu_request() {
     if (player == NULL) {
         return;
     }
-    if (player->is_inactive() == 0) {
+    if (!player->is_inactive()) {
         return;
     }
-    if (is_suppressed() != 0 || is_main_menu_disabled() != 0) {
+    if (is_suppressed() || is_main_menu_disabled()) {
         main_menu->close_main_menu();
         return;
     }
     {
         s32 idx = is_player_input_active(client_id);
         key = get_function_key_menu(this);
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x108) == 0 && key == 0x1F) {
+        if (!test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x108) && key == 0x1F) {
             return;
         }
     }
-    if (is_main_menu_open() != 0) {
-        if (is_main_menu_locked() == 0) {
+    if (is_main_menu_open()) {
+        if (!is_main_menu_locked()) {
             main_menu->close_main_menu();
         }
         return;
@@ -234,12 +234,12 @@ void TWindowCtrlPlayer::update_main_menu_request() {
 
 void TWindowCtrlPlayer::show_active_window() {
     if (message_information != NULL) {
-        if (is_suppressed() != 0) {
+        if (is_suppressed()) {
             message_information->request_close();
             return;
         }
         message_information->request_show();
-        if (is_main_menu_open() != 0) {
+        if (is_main_menu_open()) {
             message_information->set_position((f32 *)get_window_layout_position(0x21));
             return;
         }
@@ -251,10 +251,10 @@ void TWindowCtrlPlayer::update_short_list_request() {
     s32 idx;
     u16 id;
     ControllerInputContext *btn;
-    if (short_list != NULL && short_list->all_parents_unqueued_for_destruction() == 0) {
+    if (short_list != NULL && !short_list->all_parents_unqueued_for_destruction()) {
         short_list = NULL;
     }
-    if (action_palette != NULL && action_palette->is_update_suspended() == 0) {
+    if (action_palette != NULL && !action_palette->is_update_suspended()) {
         if (get_player_by_client_id(client_id) == NULL) {
             if (short_list != NULL) {
                 short_list->queue_destruction();
@@ -263,16 +263,16 @@ void TWindowCtrlPlayer::update_short_list_request() {
         } else {
             idx = is_player_input_active(client_id);
             id = TObjPlayer::get_current_target_id();
-            if (is_main_menu_open() != 0 || is_suppressed() != 0 ||
-                (id != 0xFFFF && id != client_id) || is_main_menu_disabled() != 0 ||
+            if (is_main_menu_open() || is_suppressed() ||
+                (id != 0xFFFF && id != client_id) || is_main_menu_disabled() ||
                 TWindowCtrl::get_display_flag() != 0) {
                 if (short_list != NULL) {
                     short_list->queue_destruction();
                     short_list = NULL;
                 }
-            } else if (short_list == NULL && is_keyboard_held() == 0) {
-                if (test_previous_buttons_packed(btn = &controller_input_state.controllers[idx], get_control_button_mask(client_id)) != 0 &&
-                    test_pressed_buttons_packed(btn, 0x200) != 0) {
+            } else if (short_list == NULL && !is_keyboard_held()) {
+                if (test_previous_buttons_packed(btn = &controller_input_state.controllers[idx], get_control_button_mask(client_id)) &&
+                    test_pressed_buttons_packed(btn, 0x200)) {
                     short_list = new TWindowShortListCtrl(this, client_id);
                 }
             }
@@ -290,34 +290,34 @@ s16 get_function_key_menu(void *menu) {
     if (is_split_screen()) {
         return 0x1F;
     }
-    if (is_keyboard_control_held() != 0) {
+    if (is_keyboard_control_held()) {
         return 0x1F;
     }
-    if (is_keyboard_shift_held() == 0) {
+    if (!is_keyboard_shift_held()) {
         return 0x1F;
     }
-    if (keyboard_is_key_down(0x44) != 0) {
+    if (keyboard_is_key_down(0x44)) {
         return 0x13;
     }
-    if (keyboard_is_key_down(0x45) != 0) {
+    if (keyboard_is_key_down(0x45)) {
         return 0x15;
     }
-    if (keyboard_is_key_down(0x46) != 0) {
+    if (keyboard_is_key_down(0x46)) {
         return 0xE;
     }
-    if (keyboard_is_key_down(0x47) != 0) {
+    if (keyboard_is_key_down(0x47)) {
         return 0x1A;
     }
-    if (keyboard_is_key_down(0x48) != 0) {
+    if (keyboard_is_key_down(0x48)) {
         return 0x17;
     }
-    if (keyboard_is_key_down(0x49) != 0) {
+    if (keyboard_is_key_down(0x49)) {
         return 0xC;
     }
-    if (keyboard_is_key_down(0x4A) != 0) {
+    if (keyboard_is_key_down(0x4A)) {
         return 0xB;
     }
-    if (keyboard_is_key_down(0x4B) != 0) {
+    if (keyboard_is_key_down(0x4B)) {
         return 0;
     }
     return 0x1F;
@@ -748,7 +748,7 @@ TWindowCtrlScreen::~TWindowCtrlScreen() {
 
 void TWindowCtrlScreen::render() {
     u16 viewport_index;
-    if (is_window_display_enabled() != 0) {
+    if (is_window_display_enabled()) {
         viewport_index = (s32)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         set_default_alpha_blend();
         begin_effect_render();
@@ -785,7 +785,7 @@ TWindowCtrlClipOut::~TWindowCtrlClipOut() {
 }
 
 void TWindowCtrlClipOut::render() {
-    if (is_window_display_enabled() != 0) {
+    if (is_window_display_enabled()) {
         set_default_alpha_blend();
         begin_effect_render();
         TCameraCtrl::restore_full_screen_view();

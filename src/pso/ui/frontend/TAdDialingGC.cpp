@@ -46,7 +46,7 @@ const char *TAdDialingGC::name = "TAdDialingGC";
 TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
     m_name = TAdDialingGC::name;
     TAdDialingGC::instance = this;
-    if (is_pppoe_selected() != 0) {
+    if (is_pppoe_selected()) {
         this->dial_mode = 1;
     } else if (has_broadband_adapter() == 1) {
         this->dial_mode = 2;
@@ -369,7 +369,7 @@ void TAdDialingGC::update_selection() {
 }
 
 s32 TAdDialingGC::is_dial_cancel_pressed() {
-    if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x706) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 0x606) != 0)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x706) || test_controller_flag_4c_color(&controller_input_state.keyboard, 0x606)) {
         return 1;
     }
     return 0;
@@ -415,7 +415,7 @@ void TAdDialingGC::update_idle_dial_state() {
             return;
         default:
             show_guide_button();
-            if (this->is_dial_cancel_pressed() != 0) {
+            if (this->is_dial_cancel_pressed()) {
                 this->dial_step = 3;
                 return;
             }
@@ -444,7 +444,7 @@ void TAdDialingGC::update_state() {
             this->dial_step = 3;
             return;
         }
-        if (this->is_dial_cancel_pressed() != 0) {
+        if (this->is_dial_cancel_pressed()) {
             this->dial_step = 3;
         }
         break;
@@ -470,7 +470,7 @@ void TAdDialingGC::update_dial_state() {
             this->dial_step = 3;
             return;
         }
-        if (this->is_dial_cancel_pressed() != 0) {
+        if (this->is_dial_cancel_pressed()) {
             this->dial_step = 3;
         }
         break;

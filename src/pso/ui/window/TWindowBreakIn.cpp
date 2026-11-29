@@ -53,7 +53,7 @@ void TWindowBreakIn::update_entry_visibility() {
     entry2 = (TWindowLayoutEntry *)this->get_array_entry(2);
     entry1 = (TWindowLayoutEntry *)this->get_array_entry(1);
     entry0 = (TWindowLayoutEntry *)this->get_array_entry(0);
-    if (is_guild_card_receive_active() != 0) {
+    if (is_guild_card_receive_active()) {
         if (entry7 != NULL) {
             entry7->show();
         }
@@ -68,7 +68,7 @@ void TWindowBreakIn::update_entry_visibility() {
             entry6->hide();
         }
     }
-    if (is_com_card_active() != 0) {
+    if (is_com_card_active()) {
         if (entry5 != NULL) {
             entry5->show();
         }
@@ -83,7 +83,7 @@ void TWindowBreakIn::update_entry_visibility() {
             entry4->hide();
         }
     }
-    if (TWindowSubShortMail::is_active() != 0) {
+    if (TWindowSubShortMail::is_active()) {
         if (entry3 != NULL) {
             entry3->show();
         }
@@ -98,7 +98,7 @@ void TWindowBreakIn::update_entry_visibility() {
             entry2->hide();
         }
     }
-    if (is_trade_active() != 0) {
+    if (is_trade_active()) {
         if (entry1 != NULL) {
             entry1->show();
         }

@@ -58,7 +58,7 @@ void LabelValueRow::set_text(const char *label_text, s32 id) {
 
 void LabelValueRow::render(WindowDrawContext *context) {
     NJS_POINT2 pos;
-    if (is_flag_4_set() != 0 && context->open_tick >= 0) {
+    if (is_flag_4_set() && context->open_tick >= 0) {
         pos.x = context->inner_x + x;
         pos.y = context->inner_y + y;
         set_text_draw_params(context, 1, 1, -1.0f / (0.0897f + context->depth), 1e+05f);

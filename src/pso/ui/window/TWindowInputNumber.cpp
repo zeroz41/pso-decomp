@@ -36,7 +36,7 @@ WindowDescriptor window_input_number_layout = {
 
 
 void TWindowInputNumber::mark_confirmed() {
-    if (!(this->inputFlags & 8) && (TWindowInputNumber::is_confirmed() == 0)) {
+    if (!(this->inputFlags & 8) && !TWindowInputNumber::is_confirmed()) {
         this->inputFlags = (u16) (this->inputFlags | 4);
     }
 }
@@ -257,41 +257,41 @@ void TWindowInputNumber::run_task() {
     if (!(window_flags & 2)) {
         open_tick = 0x01000000;
     }
-    if ((is_confirmed() == 0) && !(inputFlags & 0x40) && (is_open_and_unblocked() != 0)) {
+    if (!is_confirmed() && !(inputFlags & 0x40) && is_open_and_unblocked()) {
         if (inputFlags & 0x10) {
             input = &controller_input_state.controllers[port];
-            if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (is_locked(0x10) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || is_locked(0x10)) {
                 update_value();
             }
-            if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (is_locked(0x20) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || is_locked(0x20)) {
                 update();
             }
-            if ((test_buttons_press_or_repeat(input, 0x40, 6, 1) != 0) || (is_locked(0x40) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x40, 6, 1) || is_locked(0x40)) {
                 move_cursor_next();
             }
-            if ((test_buttons_press_or_repeat(input, 0x80, 6, 1) != 0) || (is_locked(0x80) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x80, 6, 1) || is_locked(0x80)) {
                 handle_decrement();
             }
         } else {
             pad = &controller_input_state.controllers[port];
-            if ((test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) != 0) || (is_locked(0x10) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || is_locked(0x10)) {
                 update_value();
             }
-            if ((test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) != 0) || (is_locked(0x20) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || is_locked(0x20)) {
                 update();
             }
-            if ((test_buttons_press_or_repeat_color(pad, 0x40, 6, 1) != 0) || (is_locked(0x40) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x40, 6, 1) || is_locked(0x40)) {
                 move_cursor_next();
             }
-            if ((test_buttons_press_or_repeat_color(pad, 0x80, 6, 1) != 0) || (is_locked(0x80) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x80, 6, 1) || is_locked(0x80)) {
                 handle_decrement();
             }
         }
         context = &controller_input_state.controllers[port];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_input_flag(4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_input_flag(4)) {
             confirm_input();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_input_flag(2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_input_flag(2)) {
             mark_confirmed();
         }
     }

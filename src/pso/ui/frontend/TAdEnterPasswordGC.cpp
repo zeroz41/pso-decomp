@@ -67,7 +67,7 @@ void TAdEnterPasswordGC::update_password_input(void *arg) {
   char *buf = password_entry_keyboard_control->realloc_buffer();
   s32 prev;
   int cur;
-  if (((len == 0) && (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) != 0)) || ((len == 0) && (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)))
+  if (((len == 0) && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) || ((len == 0) && test_controller_flag_4c_color(&controller_input_state.keyboard, 2)))
   {
     delete[] buf;
     memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
@@ -78,9 +78,9 @@ void TAdEnterPasswordGC::update_password_input(void *arg) {
   prev_input_valid = input_valid;
   if (password_entry_keyboard_control != 0)
   {
-    if (password_entry_keyboard_control->is_confirmed() != 0)
+    if (password_entry_keyboard_control->is_confirmed())
     {
-      if ((test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0))
+      if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
       {
         password_entry_keyboard_control->clear_keyboard_flag60_bit1();
         input_valid = 0;
@@ -132,7 +132,7 @@ void TAdEnterPasswordGC::update_password_input(void *arg) {
       select_cursor->append_entry(enter_password_item_rect_table[0]);
     }
   }
-  if ((select_cursor->confirmation_result() == 1) && (password_entry_keyboard_control->is_confirmed() != 0))
+  if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed())
   {
     strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, buf, 9);
     TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 2);

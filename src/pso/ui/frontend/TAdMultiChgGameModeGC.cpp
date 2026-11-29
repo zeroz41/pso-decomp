@@ -35,7 +35,7 @@ s32 TAdMultiChgGameModeGC::check_players_ready(void * _w0) {
     u32 slot;
 
     for (slot = 0U; slot < 4U; slot++) {
-        if ((is_multiplayer_character_slot_selected(slot) != 0) && (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
+        if (is_multiplayer_character_slot_selected(slot) && (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
             return 1;
         }
     }
@@ -47,8 +47,8 @@ void TAdMultiChgGameModeGC::run_task() {
     if (prev_selection != selection) {
         guide_text->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x21, selection)));
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0 ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         open_time_set_scene();
     } else if (select_cursor->confirmation_result() == 1) {
         switch (select_cursor->selection_index()) {
@@ -61,7 +61,7 @@ void TAdMultiChgGameModeGC::run_task() {
             set_mode_18();
             break;
         case 2:
-            if (check_players_ready(this) != 0) {
+            if (check_players_ready(this)) {
                 set_mode_state_0e();
             } else {
                 open_time_set_scene();

@@ -219,12 +219,12 @@ void TShopEquipmentSellWindow::handle_selection() {
         }
         this->last_cursor = i;
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         set_state(8);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
-    if (is_decide_pressed() != 0) {
+    if (is_decide_pressed()) {
         this->sell_count = 1;
         i = this->item_list->get_cursor_value();
         if (this->entries[i].data.data1.data_u8[0] == 3) {
@@ -260,7 +260,7 @@ void TShopEquipmentSellWindow::close() {
 
 void TShopEquipmentSellWindow::handle_input_window_result() {
 
-    if (this->number_input != NULL && this->number_input->is_confirmed() != 0) {
+    if (this->number_input != NULL && this->number_input->is_confirmed()) {
         if (confirm_menu == NULL) {
             this->confirm_menu = create_window_menu(get_window_layout_position(0x2B), 2, this->player->get_entity_id());
             this->confirm_menu->add_text_entry(get_shop_text(6), 6, 0);
@@ -276,7 +276,7 @@ void TShopEquipmentSellWindow::handle_input_window_result() {
         set_state(2);
         return;
     }
-    if (this->number_input != NULL && this->number_input->is_cancelled() != 0) {
+    if (this->number_input != NULL && this->number_input->is_cancelled()) {
         this->number_input->close();
         this->number_input = NULL;
         set_state(5);
@@ -285,7 +285,7 @@ void TShopEquipmentSellWindow::handle_input_window_result() {
 
 void TShopEquipmentSellWindow::handle_sell_confirm() {
     s32 r;
-    if (this->confirm_menu != NULL && this->confirm_menu->is_decided() != 0) {
+    if (this->confirm_menu != NULL && this->confirm_menu->is_decided()) {
         r = this->confirm_menu->get_selected_value();
         if (r == 0) {
             s32 i = this->item_list->get_cursor_value();
@@ -309,7 +309,7 @@ void TShopEquipmentSellWindow::handle_sell_confirm() {
             return;
         }
     }
-    if (this->confirm_menu != NULL && this->confirm_menu->is_cancelled() != 0) {
+    if (this->confirm_menu != NULL && this->confirm_menu->is_cancelled()) {
         this->confirm_menu->close();
         this->confirm_menu = NULL;
         set_state(5);
@@ -317,7 +317,7 @@ void TShopEquipmentSellWindow::handle_sell_confirm() {
 }
 
 void TShopEquipmentSellWindow::update() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xc, 1);
         set_state(5);
     }

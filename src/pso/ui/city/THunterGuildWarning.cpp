@@ -26,7 +26,7 @@ const char *hunter_guild_warning_name = "THunterGuildWarning";
 THunterGuildWarning *THunterGuildWarning::instance;
 
 void THunterGuildWarning::queue_destruction() {
-    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) && (THunterGuildWarning::instance->all_parents_unqueued_for_destruction() != 0)) {
+    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) && THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
         THunterGuildWarning::instance->TObject::queue_destruction();
     }
 }
@@ -163,7 +163,7 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     for (i = 0; i < 4; i++) {
         if (client_id != i) {
             TObjPlayer *other = get_player_by_client_id(i);
-            if (other != NULL && other->is_controls_locked() != 0) {
+            if (other != NULL && other->is_controls_locked()) {
                 result = 3;
             }
         }
@@ -178,7 +178,7 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     }
     for (k = 0; k < 4; k++) {
         TObjPlayer *other = get_player_by_client_id(k);
-        if (other != NULL && other->is_inactive() == 0) {
+        if (other != NULL && !other->is_inactive()) {
             result = 2;
             break;
         }
@@ -252,15 +252,15 @@ int is_in_hunter_guild(int client_id) {
             if (player != client_id) {
                 return 1;
             }
-            if (THunterGuildWarning::is_active() != 0) {
+            if (THunterGuildWarning::is_active()) {
                 return 1;
             }
             kind = THunterGuildWarning::get_party_not_ready_reason(player);
             if (kind != 0) {
                 TObjPlayer *view_player = get_player_by_client_id(player);
                 if (view_player != NULL) {
-                    if (test_pressed_buttons_packed(&controller_input_state.controllers[view_player->get_controller_port()], 4) != 0 &&
-                        THunterGuildWarning::is_active() == 0) {
+                    if (test_pressed_buttons_packed(&controller_input_state.controllers[view_player->get_controller_port()], 4) &&
+                        !THunterGuildWarning::is_active()) {
                         switch (kind) {
                         case 1:
                         case 2:

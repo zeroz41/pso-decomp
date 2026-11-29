@@ -81,12 +81,12 @@ void TWindowSubShortCut::run_task() {
         com_card_list->clear_decided();
         this->state = 2U;
     case 2:
-        if (com_card_list->is_cancelled() != 0) {
+        if (com_card_list->is_cancelled()) {
             parent_menu->on_submenu_closed();
             this->state = 0xBU;
             return;
         }
-        if (com_card_list->is_decided() != 0) {
+        if (com_card_list->is_decided()) {
             this->state = 3U;
         }
         break;
@@ -102,11 +102,11 @@ void TWindowSubShortCut::run_task() {
         this->menu->clear_transition_flag();
         this->state = 4U;
     case 4:
-        if (this->menu->is_cancelled() != 0) {
+        if (this->menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->menu->is_decided() != 0) {
+        if (this->menu->is_decided()) {
             this->state = this->menu->get_selected_value();
             return;
         }
@@ -129,11 +129,11 @@ void TWindowSubShortCut::run_task() {
         }
         this->state = 6U;
     case 6:
-        if (this->chat_window->is_visible() != 0) {
+        if (this->chat_window->is_visible()) {
             this->state = 1U;
             return;
         }
-        if (this->chat_window->is_mode_bit4() != 0) {
+        if (this->chat_window->is_mode_bit4()) {
             this->state = 7U;
             return;
         }
@@ -151,11 +151,11 @@ void TWindowSubShortCut::run_task() {
         }
         this->state = 8U;
     case 8:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 store_chat_shortcut(this->shortcut_slot, &this->chat_submission);
                 this->state = 1U;
@@ -172,11 +172,11 @@ void TWindowSubShortCut::run_task() {
         }
         this->state = 0xAU;
     case 10:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 3U;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 clear_chat_shortcut(com_card_list->get_cursor_value());
                 this->state = 1U;

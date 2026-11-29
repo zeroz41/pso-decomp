@@ -114,7 +114,7 @@ void TCheckRoomSequence::noop_state_17() {  }
 
 
 void TCheckRoomSequence::handle_error_ack() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(TCheckRoomSequence::error_return_text_id, 1);
         set_state(TCheckRoomSequence::error_return_state);
     }
@@ -139,7 +139,7 @@ void TCheckRoomSequence::open_get_item_window() {
 void TCheckRoomSequence::accept_meseta_withdrawal() {
     s32 amount;
     s32 slot;
-    if (number_input != NULL && number_input->is_confirmed() != 0) {
+    if (number_input != NULL && number_input->is_confirmed()) {
         amount = number_input->get_value();
         slot = get_split_screen_slot();
         bank_debit_meseta(amount, slot);
@@ -153,7 +153,7 @@ void TCheckRoomSequence::accept_meseta_withdrawal() {
         number_input->close();
         number_input = NULL;
     }
-    if (number_input != NULL && number_input->is_cancelled() != 0) {
+    if (number_input != NULL && number_input->is_cancelled()) {
         display_shop_message(0x46, 1);
         set_state(0xA);
         number_input->close();
@@ -195,7 +195,7 @@ void TCheckRoomSequence::begin_meseta_withdrawal() {
 void TCheckRoomSequence::accept_meseta_deposit() {
     s32 amount;
     s32 slot;
-    if (number_input != NULL && number_input->is_confirmed() != 0) {
+    if (number_input != NULL && number_input->is_confirmed()) {
         amount = number_input->get_value();
         slot = get_split_screen_slot();
         bank_credit_meseta(amount, slot);
@@ -209,7 +209,7 @@ void TCheckRoomSequence::accept_meseta_deposit() {
         number_input->close();
         number_input = NULL;
     }
-    if (number_input != NULL && number_input->is_cancelled() != 0) {
+    if (number_input != NULL && number_input->is_cancelled()) {
         display_shop_message(0x46, 1);
         set_state(3);
         number_input->close();
@@ -286,7 +286,7 @@ void TCheckRoomSequence::handle_withdraw_choice() {
         menu_step = 1;
         return;
     case 1:
-        if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+        if (choice_menu != NULL && choice_menu->is_decided()) {
             selected_menu_value = choice_menu->get_selected_value();
             if (selected_menu_value == 0) {
                 set_state(7);
@@ -300,7 +300,7 @@ void TCheckRoomSequence::handle_withdraw_choice() {
             }
             menu_step = 0;
         }
-        if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+        if (choice_menu != NULL && choice_menu->is_cancelled()) {
             display_shop_message(0x46, 1);
             set_state(2);
             choice_menu->close();
@@ -328,7 +328,7 @@ void TCheckRoomSequence::handle_deposit_choice() {
         menu_step = 1;
         return;
     case 1:
-        if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+        if (choice_menu != NULL && choice_menu->is_decided()) {
             selected_menu_value = choice_menu->get_selected_value();
             if (selected_menu_value == 0) {
                 set_state(6);
@@ -342,7 +342,7 @@ void TCheckRoomSequence::handle_deposit_choice() {
             }
             menu_step = 0;
         }
-        if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+        if (choice_menu != NULL && choice_menu->is_cancelled()) {
             display_shop_message(0x46, 1);
             set_state(2);
             choice_menu->close();
@@ -356,7 +356,7 @@ void TCheckRoomSequence::handle_deposit_choice() {
 void TCheckRoomSequence::handle_root_choice() {
     s32 selected_menu_value;
     s32 selected_value;
-    if (check_room_ready() != 0) {
+    if (check_room_ready()) {
         switch (menu_step) {
         case 0:
             if (choice_menu == NULL) {
@@ -371,7 +371,7 @@ void TCheckRoomSequence::handle_root_choice() {
             menu_step = 1;
             return;
         case 1:
-            if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+            if (choice_menu != NULL && choice_menu->is_decided()) {
                 selected_menu_value = choice_menu->get_selected_value();
                 if (selected_menu_value == 0) {
                     set_state(3);
@@ -385,7 +385,7 @@ void TCheckRoomSequence::handle_root_choice() {
                 }
                 menu_step = 0;
             }
-            if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+            if (choice_menu != NULL && choice_menu->is_cancelled()) {
                 display_shop_message(0x48, 1);
                 set_state(0xD);
                 choice_menu->close();
@@ -409,7 +409,7 @@ void TCheckRoomSequence::handle_root_choice() {
             menu_step = 1;
             return;
         case 1:
-            if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+            if (choice_menu != NULL && choice_menu->is_decided()) {
                 selected_value = choice_menu->get_selected_value();
                 if (selected_value == 0) {
                     set_state(0xA);
@@ -423,7 +423,7 @@ void TCheckRoomSequence::handle_root_choice() {
                 }
                 menu_step = 0;
             }
-            if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+            if (choice_menu != NULL && choice_menu->is_cancelled()) {
                 display_shop_message(0x48, 1);
                 set_state(0xD);
                 choice_menu->close();
@@ -439,7 +439,7 @@ void TCheckRoomSequence::noop_state_15() {  }
 void TCheckRoomSequence::noop_state_14() {  }
 
 void TCheckRoomSequence::close_window() {
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0)) && (poll_memcard_result(((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) == 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed()) && (poll_memcard_result(((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) == 0)) {
         copy_bank_to_card_window(get_split_screen_slot());
         close_if_single_screen();
         TShopSequence::close_window();
@@ -595,9 +595,9 @@ void TCheckRoomSequence::compact_items(int slot) {
     BankItemRecord *base;
     base = bank_item_records_by_slot[slot];
     for (a = base; a < base + 199; a++) {
-        if (a->is_empty() != 0) {
+        if (a->is_empty()) {
             for (b = a + 1; b < base + 200; b++) {
-                if (b->is_empty() == 0) {
+                if (!b->is_empty()) {
                     *a = *b;
                     TCheckRoomSequence::init_item_entry(b);
                     break;
@@ -625,7 +625,7 @@ s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
         return 0;
     }
     for (i = 0; i < 200; i++) {
-        if (recs[i].is_empty() == 0 &&
+        if (!recs[i].is_empty() &&
             item->data1.data_u8[0] == recs[i].item.data1.data_u8[0] && item->data1.data_u8[1] == recs[i].item.data1.data_u8[1] &&
             item->data1.data_u8[2] == recs[i].item.data1.data_u8[2] && item->data1.data_u8[4] == recs[i].item.data1.data_u8[4]) {
             return recs[i].item.get_max_stack_size() - recs[i].amount;
@@ -650,7 +650,7 @@ s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
         return 0;
     }
     for (i = 0; i < 200; i++) {
-        if (recs[i].is_empty() == 0 &&
+        if (!recs[i].is_empty() &&
             item->data1.data_u8[0] == recs[i].item.data1.data_u8[0] && item->data1.data_u8[1] == recs[i].item.data1.data_u8[1] && item->data1.data_u8[2] == recs[i].item.data1.data_u8[2]) {
             recs[i].amount += amount;
             if (recs[i].amount > recs[i].item.get_max_stack_size()) {
@@ -660,7 +660,7 @@ s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
         }
     }
     for (i = 0; i < 200; i++) {
-        if (recs[i].is_empty() != 0) {
+        if (recs[i].is_empty()) {
             TCheckRoomSequence::copy_item_to_bank_entry(&recs[i], item);
             recs[i].amount = amount;
             bank_item_count_by_slot[slot]++;
@@ -696,7 +696,7 @@ s32 delete_bank_item(u8 *item, s32 slot) {
     BankItemRecord *rec = bank_item_records_by_slot[slot];
     s32 i;
     for (i = 0; i < 200; i++, rec++) {
-        if (rec->is_empty() == 0 &&
+        if (!rec->is_empty() &&
             rec->item.data1.data_u8[0] == item[0] && rec->item.data1.data_u8[1] == item[1] && rec->item.data1.data_u8[2] == item[2] &&
             rec->item.data1.data_u8[3] == item[3] && rec->item.data1.data_u8[4] == item[4] && rec->item.data1.data_u8[5] == item[5]) {
             TCheckRoomSequence::init_item_entry(rec);
@@ -719,7 +719,7 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
             TCheckRoomSequence::init_item_entry(&recs[idx]);
             bank_item_count_by_slot[slot]--;
             copy_bank_to_card_window(slot);
-        } else if (recs[idx].is_empty() == 0) {
+        } else if (!recs[idx].is_empty()) {
             n = recs[idx].amount;
             n -= amount;
             if (n >= 0) {
@@ -745,7 +745,7 @@ s32 copy_bank_item_with_stack_limit(s32 idx, TItemData *data, s32 *out, s32 slot
   {
     return 0;
   }
-  if (records[idx].is_empty() != 0)
+  if (records[idx].is_empty())
   {
     return 0;
   }
@@ -767,7 +767,7 @@ s32 TCheckRoomSequence::copy_item_record(int idx, TItemData *data, int slot) {
     if (idx > 199) {
         return 0;
     }
-    if (recs[idx].is_empty() != 0) {
+    if (recs[idx].is_empty()) {
         return 0;
     }
     TCheckRoomSequence::copy_data(&recs[idx], data);
@@ -783,11 +783,11 @@ s32 store_item_in_bank(TItemData *item, s32 amount, s32 slot) {
     if (add_to_bank_stack(item, amount, slot) != 0) {
         return 1;
     }
-    if (bank_has_free_row(slot) == 0) {
+    if (!bank_has_free_row(slot)) {
         return 0;
     }
     for (i = 0; i < 200; i++) {
-        if (recs[i].is_empty() != 0) {
+        if (recs[i].is_empty()) {
             TCheckRoomSequence::copy_item_to_bank_entry(&recs[i], item);
             bank_item_count_by_slot[slot]++;
             copy_bank_to_card_window(slot);
@@ -802,7 +802,7 @@ s32 store_item_in_bank(TItemData *item, s32 amount, s32 slot) {
 #pragma optimization_level 1
 void copy_bank_to_card_window(s32 slot) {
     CharacterSaveRecord *w;
-    if (TAdSinglePlyChrSelectGC::is_ready() != 0) {
+    if (TAdSinglePlyChrSelectGC::is_ready()) {
         w = get_character_save_record(slot);
         if (w != 0) {
             w->bank_meseta = bank_meseta_by_slot[slot];

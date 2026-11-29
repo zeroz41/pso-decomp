@@ -80,7 +80,7 @@ void clear_entry_active_flag(GuildCardEntry *entry);
 s32 has_inactive_card(GuildCardSlot *cards, s32 count) {
     s32 i;
     for (i = 0; i < count; i++, cards++) {
-        if (cards->is_active() == 0) {
+        if (!cards->is_active()) {
             return 1;
         }
     }
@@ -108,13 +108,13 @@ s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 coun
     s32 i;
     id = card->get_card_id();
     for (i = 0; i < count; i++, cards++) {
-        if (cards->is_active() == 0) {
+        if (!cards->is_active()) {
             return 0;
         }
         if (id == cards->get_card_id()) {
-            if (card->is_own_card() != 0) {
+            if (card->is_own_card()) {
                 cards->GuildCardSlotBase::operator=(*card);
-            } else if (cards->is_own_card() == 0) {
+            } else if (!cards->is_own_card()) {
                 if (card->get_char_class() < 12) {
                     cards->GuildCardSlotBase::operator=(*card);
                 } else {
@@ -129,7 +129,7 @@ s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 coun
 
 s32 GuildCardEntry::update_in_card_file() {
     GuildCardSlot *temp;
-    if (is_guild_card_invalid(this) != 0) {
+    if (is_guild_card_invalid(this)) {
         return 0;
     }
     temp = TWindowSubComCard::get_card_entry(0);
@@ -141,7 +141,7 @@ void copy_card_to_matching_slot(GuildCardSlotBase *card, GuildCardSlot *slots, s
     s32 i;
     u32 id = card->get_card_id();
     for (i = 0; i < count; i++, slots++) {
-        if (slots->is_active() == 0) {
+        if (!slots->is_active()) {
             break;
         }
         if (id == slots->get_card_id()) {
@@ -155,7 +155,7 @@ void copy_card_to_matching_slot(GuildCardSlotBase *card, GuildCardSlot *slots, s
 
 void TWindowSubComCard::start_player_data_load(GuildCardEntry *card) {
     GuildCardSlot *slots;
-    if (is_guild_card_invalid(card) == 0) {
+    if (!is_guild_card_invalid(card)) {
         slots = TWindowSubComCard::get_card_entry(0);
         copy_card_to_matching_slot(static_cast<GuildCardSlotBase *>(card), slots, 0xD2);
         TAdSinglePlyChrSelectGC::load_player_data();
@@ -165,7 +165,7 @@ void handle_6x06_send_guild_card(G_SendGuildCard_6x06 *cmd) {
     GuildCardSlotBase *card;
     cmd->bswap();
     card = static_cast<GuildCardSlotBase *>(&cmd->card);
-    if ((is_guild_card_invalid(card) == 0) && (card->update_in_card_file() == 0)) {
+    if (!is_guild_card_invalid(card) && (card->update_in_card_file() == 0)) {
         set_guild_card_receive_active();
         if (update_matching_card_slot(card, (GuildCardSlotBase *)TWindowGetComCard::received_guild_card_tags, 4) == 0) {
             replace_matching_card(card, (GuildCardSlotBase *)TWindowGetComCard::received_guild_card_tags, 4);
@@ -192,7 +192,7 @@ extern "C" {
 s32 TWindowSubComCard::count_leading_active(GuildCardEntry *cards, s32 count) {
     s32 i;
     for (i = 0; i < count; i++, cards++) {
-        if (cards->is_active() == 0) {
+        if (!cards->is_active()) {
             break;
         }
     }
@@ -203,7 +203,7 @@ s32 TWindowSubComCard::count_active_cards() {
     GuildCardSlot *p = TWindowSubComCard::get_card_entry(0);
     s32 i;
     for (i = 0; i < 0xD2; i++, p++) {
-        if (p->is_active() == 0) {
+        if (!p->is_active()) {
             break;
         }
     }
@@ -214,7 +214,7 @@ s32 TWindowSubComCard::count_active_cards() {
 s32 has_free_card_slot(GuildCardEntry *cards, s32 count) {
     s32 i;
     for (i = 0; i < count; i++, cards++) {
-        if (cards->is_active() == 0) {
+        if (!cards->is_active()) {
             return 1;
         }
     }
@@ -241,13 +241,13 @@ s32 update_matching_card_slot(GuildCardSlotBase *card, GuildCardSlotBase *cards,
     s32 i;
     id = card->get_card_id();
     for (i = 0; i < count; i++, cards++) {
-        if (cards->is_active() == 0) {
+        if (!cards->is_active()) {
             return 0;
         }
         if (id == cards->get_card_id()) {
-            if (card->is_own_card() != 0) {
+            if (card->is_own_card()) {
                 *cards = *card;
-            } else if (cards->is_own_card() == 0) {
+            } else if (!cards->is_own_card()) {
                 if (card->char_class < 12) {
                     *cards = *card;
                 } else {
@@ -264,7 +264,7 @@ void replace_matching_card(GuildCardSlotBase *card, GuildCardSlotBase *entries, 
     s32 i;
     u32 id = card->get_card_id();
     for (i = 0; i < count; i++, entries++) {
-        if (entries->is_active() == 0) {
+        if (!entries->is_active()) {
             break;
         }
         if (id == entries->get_card_id()) {
@@ -386,7 +386,7 @@ GuildCardEntry TWindowGetComCard::received_guild_card_tags[4];
 
 void remove_first_received_card(void) {
     remove_guild_card_entry(0, TWindowGetComCard::received_guild_card_tags, 4);
-    if (TWindowGetComCard::received_guild_card_tags[0].is_active() == 0) {
+    if (!TWindowGetComCard::received_guild_card_tags[0].is_active()) {
         destroy_com_card_window();
     }
 }

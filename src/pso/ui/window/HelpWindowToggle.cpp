@@ -8,8 +8,8 @@
 #include "pso/ui/window/TWindowCtrl.h"
 
 void toggle_help_window_on_button(TWindowBase *window, s32 client_index) {
-    if (is_split_screen() && (window != NULL) && (test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active(client_index)], 0x400) != 0)) {
-        if (window->is_closed() != 0) {
+    if (is_split_screen() && (window != NULL) && test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active(client_index)], 0x400)) {
+        if (window->is_closed()) {
             window->request_show();
             return;
         }

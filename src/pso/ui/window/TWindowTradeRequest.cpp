@@ -26,13 +26,13 @@ void TWindowTradeRequest::run_task() {
     switch (state) {
     case 0:
     case 1:
-        if (dialog->is_cancelled() != 0) {
+        if (dialog->is_cancelled()) {
             TWindowTradeRequest::reset_trade();
             TWindowTradeRequest::close_request_window();
             state = 3;
             break;
         }
-        if (dialog->is_child_visible() != 0) {
+        if (dialog->is_child_visible()) {
             slot = dialog->get_selected_value();
             if (slot == 0) {
                 send_trade_proposal_modify();

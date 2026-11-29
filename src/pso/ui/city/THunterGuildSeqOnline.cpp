@@ -129,7 +129,7 @@ void THunterGuildSeqOnline_Server::init_window() {
     window_size.x = 332.0f;
     window_size.y = 80.0f;
     create_message_window(get_window_layout_position(0x2C), &window_size);
-    if (is_quest_active() == 0) {
+    if (!is_quest_active()) {
         new TMemberCheck(this);
     }
     display_guild_message(1, 1);
@@ -138,8 +138,8 @@ void THunterGuildSeqOnline_Server::init_window() {
 }
 
 void THunterGuildSeqOnline_Server::handle_party_check() {
-    if (is_message_ready() != 0) {
-        if (is_decide_pressed() != 0) {
+    if (is_message_ready()) {
+        if (is_decide_pressed()) {
             message_pending = 0;
         }
         if (message_pending == 0) {
@@ -147,7 +147,7 @@ void THunterGuildSeqOnline_Server::handle_party_check() {
             case 3:
                 break;
             case 0:
-                if (is_quest_active() != 0) {
+                if (is_quest_active()) {
                     check_step = 2;
                     return;
                 }
@@ -169,14 +169,14 @@ void THunterGuildSeqOnline_Server::handle_party_check() {
                 if (check_party_gathered() == 1) {
                     check_step = 2;
                 }
-                if (is_cancel_pressed() != 0) {
+                if (is_cancel_pressed()) {
                     display_guild_message(0x10, 1);
                     set_state(0xD);
                     return;
                 }
                 break;
             case 2:
-                if (is_quest_active() != 0) {
+                if (is_quest_active()) {
                     if (TQuestThread::get_register(quest_mission_manager, 0xFF) != 0) {
                         display_guild_message(0xB, 1);
                         if (quest_result_callbacks[1] != -1) {
@@ -208,12 +208,12 @@ void THunterGuildSeqOnline_Server::handle_party_check() {
 
 void THunterGuildSeqOnline_Server::update_confirm_input() {
     if (quest_thread != NULL) {
-        if (quest_thread->all_parents_unqueued_for_destruction() != 0) {
+        if (quest_thread->all_parents_unqueued_for_destruction()) {
             return;
         }
         quest_thread = NULL;
     }
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0xC, 1);
         exit_action = 1;
         set_state(0xC);
@@ -227,7 +227,7 @@ void THunterGuildSeqOnline_Server::update() {
         }
         quest_thread = NULL;
     }
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0xC, 1);
         exit_action = 1;
         set_state(0xC);
@@ -235,7 +235,7 @@ void THunterGuildSeqOnline_Server::update() {
 }
 
 void THunterGuildSeqOnline_Server::create_judgment_item_window() {
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         choice_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
         choice_menu->set_selected_index(1);
         choice_menu->set_position_xy(get_scale(), get_scale());
@@ -245,7 +245,7 @@ void THunterGuildSeqOnline_Server::create_judgment_item_window() {
 }
 
 void THunterGuildSeqOnline_Server::handle_judgment_choice() {
-    if ((choice_menu != NULL) && (choice_menu->is_decided() != 0)) {
+    if ((choice_menu != NULL) && choice_menu->is_decided()) {
         switch (choice_menu->get_selected_value()) {
         case 0:
             choice_menu->close();
@@ -266,7 +266,7 @@ void THunterGuildSeqOnline_Server::handle_judgment_choice() {
             break;
         }
     }
-    if ((choice_menu != NULL) && (choice_menu->is_cancelled() != 0)) {
+    if ((choice_menu != NULL) && choice_menu->is_cancelled()) {
         choice_menu->close();
         choice_menu = NULL;
         display_guild_message(0xA, 1);
@@ -277,14 +277,14 @@ void THunterGuildSeqOnline_Server::handle_judgment_choice() {
 
 void THunterGuildSeqOnline_Server::close_window() {
     if (quest_thread != NULL) {
-        if (quest_thread->all_parents_unqueued_for_destruction() != 0) return;
+        if (quest_thread->all_parents_unqueued_for_destruction()) return;
         quest_thread = NULL;
     }
-    if (is_message_ready() == 0) return;
+    if (!is_message_ready()) return;
     switch (exit_action) {
     case 0:
-        if (is_decide_pressed() == 0 && is_cancel_pressed() == 0) return;
-        if (is_quest_active() == 0) {
+        if (!is_decide_pressed() && !is_cancel_pressed()) return;
+        if (!is_quest_active()) {
             TLobby::protocol_instance->send_quest_menu_closed();
         }
         TShopSequence::close_window();
@@ -319,7 +319,7 @@ void THunterGuildSeqOnline_Server::open_quest_list() {
 }
 
 void THunterGuildSeqOnline_Server::confirm_and_close_if_valid() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0xc, 1);
         set_state(0xc);
     }
@@ -434,14 +434,14 @@ void THunterGuildSeqOnline_Client::open_greeting() {
 }
 
 void THunterGuildSeqOnline_Client::resolve_active_quest_result() {
-    if (is_message_ready() == 0) {
+    if (!is_message_ready()) {
         return;
     }
     switch (check_step) {
     case 1:
         return;
     case 0:
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             if (TQuestThread::get_register(quest_mission_manager, 0xFF) != 0) {
                 display_guild_message(0xB, 1);
                 if (quest_result_callbacks[1] != -1) {
@@ -458,7 +458,7 @@ void THunterGuildSeqOnline_Client::resolve_active_quest_result() {
                 display_guild_message(2, 1);
                 set_state(6);
             }
-        } else if (is_decide_pressed() != 0 || is_cancel_pressed() != 0) {
+        } else if (is_decide_pressed() || is_cancel_pressed()) {
             display_guild_message(0x15, 1);
             set_state(0xB);
         }
@@ -467,7 +467,7 @@ void THunterGuildSeqOnline_Client::resolve_active_quest_result() {
 }
 
 void THunterGuildSeqOnline_Client::handle_close() {
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0xC, 1);
         exit_action = 0;
         set_state(0xC);
@@ -476,12 +476,12 @@ void THunterGuildSeqOnline_Client::handle_close() {
 
 void THunterGuildSeqOnline_Client::update_close_shop() {
     if (quest_thread != NULL) {
-        if (quest_thread->all_parents_unqueued_for_destruction() != 0) {
+        if (quest_thread->all_parents_unqueued_for_destruction()) {
             return;
         }
         quest_thread = NULL;
     }
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0xC, 1);
         exit_action = 1;
         set_state(0xC);
@@ -495,7 +495,7 @@ void THunterGuildSeqOnline_Client::update_shop_close() {
         }
         quest_thread = NULL;
     }
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0xC, 1);
         exit_action = 1;
         set_state(0xC);

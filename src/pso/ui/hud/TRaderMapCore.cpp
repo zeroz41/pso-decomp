@@ -396,7 +396,7 @@ void TRaderMapCore::update_target() {
         target_player = player;
     }
     if (target_player != NULL) {
-        if (is_card_flag_set(target_player->get_entity_id()) != 0) {
+        if (is_card_flag_set(target_player->get_entity_id())) {
             this->view_flags |= radar_view_target_flag;
             return;
         }
@@ -411,34 +411,34 @@ void TRaderMapCore::update_pan_zoom_input() {
     s32 k;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != NULL && p->is_controls_locked() != 0) {
+        if (p != NULL && p->is_controls_locked()) {
             return;
         }
     }
     if (target_player != NULL) {
         for (j = 0; j < 4; j++) {
             p = get_player_by_client_id(j);
-            if (p != NULL && test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200) != 0) {
+            if (p != NULL && test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200)) {
                 target_player = NULL;
                 return;
             }
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x10) != 0) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x10)) {
             pan_z_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x20) != 0) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x20)) {
             pan_z_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x40) != 0) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x40)) {
             pan_x_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x80) != 0) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x80)) {
             pan_x_speed -= 6.0f;
         }
-        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x20000, 0x27, 1) != 0) {
+        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x20000, 0x27, 1)) {
             zoom_speed -= 6.0f;
         }
-        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x10000, 0x27, 1) != 0) {
+        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x10000, 0x27, 1)) {
             zoom_speed += 6.0f;
         }
         TRaderMapCore::pan_horizontal(pan_x_speed);
@@ -451,8 +451,8 @@ void TRaderMapCore::update_pan_zoom_input() {
     }
     for (k = 0; k < 4; k++) {
         p = get_player_by_client_id(k);
-        if (p != NULL && test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200) != 0 &&
-            test_flags_04_packed(&controller_input_state.controllers[p->get_controller_port()], 0x10000) != 0) {
+        if (p != NULL && test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200) &&
+            test_flags_04_packed(&controller_input_state.controllers[p->get_controller_port()], 0x10000)) {
             target_player = p;
             NJS_CAMERA *camera = &radar_map_view_state[1].camera;
             camera->px = target_player->position.x;
@@ -481,16 +481,16 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
         return 0;
     }
     if (target_player != NULL) {
-        if (target_player->is_body_collision_inactive() != 0) {
+        if (target_player->is_body_collision_inactive()) {
             return 0;
         }
-        if (target_player->is_controls_locked() != 0 && TRaderMapCore::view_mode != 1) {
+        if (target_player->is_controls_locked() && TRaderMapCore::view_mode != 1) {
             return 0;
         }
     } else {
         return 0;
     }
-    if (TCameraCtrl::is_view_override_active() != 0 && TWindowCtrl::get_flag_bit0() == 0) {
+    if (TCameraCtrl::is_view_override_active() && TWindowCtrl::get_flag_bit0() == 0) {
         return 0;
     }
     if (TCameraCtrl::view_state.controller == 5 || TCameraCtrl::view_state.controller == 9) {
@@ -502,11 +502,11 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
     }
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != NULL && p->is_controls_locked() != 0 && mode == 2) {
+        if (p != NULL && p->is_controls_locked() && mode == 2) {
             return 0;
         }
     }
-    return all_parents_unqueued_for_destruction() != 0 ? 1 : 0;
+    return all_parents_unqueued_for_destruction() ? 1 : 0;
 }
 
 void TRaderMapCore::render() {
@@ -844,13 +844,13 @@ void TRaderMapCore::gather_player_markers() {
     me = &player_marker_records[0];
     if (p != NULL) {
         team = p->pk_state.get_team();
-        if (p->is_body_collision_inactive() == 0) {
+        if (!p->is_body_collision_inactive()) {
             VecCopy(&me->position, &p->position);
             me->position.y = 10.0f;
             me->rot_y = p->rotation.y;
             me->id = local_client_id;
             follow_marker = 0;
-            if (should_show_map() != 0) {
+            if (should_show_map()) {
                 if (team == 1) {
                     copy_argb(&me->color, (NJS_ARGB *)&radar_player_slot_color_table[0]);
                 } else if (team == 2) {
@@ -872,10 +872,10 @@ void TRaderMapCore::gather_player_markers() {
         if (i == local_client_id) {
             continue;
         }
-        if (should_show_map() == 0) {
+        if (!should_show_map()) {
             p = get_player_by_client_id(i);
             if (p != NULL && floor == p->get_floor() &&
-                p->is_body_collision_inactive() == 0) {
+                !p->is_body_collision_inactive()) {
                 VecCopy(&e->position, &p->position);
                 e->position.y = 10.0f;
                 e->rot_y = p->rotation.y;
@@ -888,7 +888,7 @@ void TRaderMapCore::gather_player_markers() {
             p = get_player_by_client_id(i);
             if (p != NULL && floor == p->get_floor() &&
                 team == p->pk_state.get_team() &&
-                p->is_body_collision_inactive() == 0) {
+                !p->is_body_collision_inactive()) {
                 VecCopy(&e->position, &p->position);
                 e->position.y = 10.0f;
                 e->rot_y = p->rotation.y;

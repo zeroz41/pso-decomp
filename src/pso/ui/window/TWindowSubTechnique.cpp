@@ -85,7 +85,7 @@ s32 TWindowSubTechnique::is_technique_available(s32 sub, s32 client) {
     if (player == NULL) {
         return 0;
     }
-    if (is_current_area_item_enabled() == 0) {
+    if (!is_current_area_item_enabled()) {
         return 0;
     }
     if (TWindowSubTechnique::lookup_technique(sub, client) != 0) {
@@ -250,10 +250,10 @@ void TWindowSubTechnique::run_task() {
                 technique_menu->set_selected_index(0);
             }
         }
-        if (category_menu->is_cancelled() != 0) {
+        if (category_menu->is_cancelled()) {
             parent_menu->on_submenu_closed();
             state = 6;
-        } else if (category_menu->is_decided() != 0) {
+        } else if (category_menu->is_decided()) {
             state = 3;
         }
         break;
@@ -273,18 +273,18 @@ void TWindowSubTechnique::run_task() {
             rebuildTechniqueList((saddr)technique_menu, (s32)(category_menu->get_selected_value()));
         }
         update_selected_help((s16)technique_menu->get_selected_value());
-        if (technique_menu->is_cancelled() != 0) {
+        if (technique_menu->is_cancelled()) {
             state = 1;
         }
-        if (technique_menu->is_decided() != 0) {
+        if (technique_menu->is_decided()) {
             state = 5;
         }
         break;
     case 5:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (TWindowSubTechnique::is_technique_available((s16)technique_menu->get_selected_value(), playerIndex) == 0 ||
-            test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             rebuildTechniqueList((saddr)technique_menu, (s32)(category_menu->get_selected_value()));
             state = 1;

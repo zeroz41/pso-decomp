@@ -72,7 +72,7 @@ void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
     }
     i -= remaining;
     for (j = 0; j < 4; j += 1) {
-        if (is_facial_part_set(preset, j) != 0) {
+        if (is_facial_part_set(preset, j)) {
             if (i-- <= 0) {
                 clear_facial_part(preset, j);
                 return;
@@ -104,7 +104,7 @@ void TWindowSubSymbolChatParts::select_index_and_scroll(s32 symbol_index) {
 #pragma pop
 
 void TWindowSubSymbolChatParts::handle_cancel() {
-    if (this->is_confirmed() == 0) {
+    if (!this->is_confirmed()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->result_flags = (u8) (this->result_flags | 2);
     }
@@ -155,12 +155,12 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
     s8 rows;
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if ((test_buttons_press_or_repeat(input, 0xF0, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1) != 0)) {
+    if (test_buttons_press_or_repeat(input, 0xF0, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if ((test_buttons_press_or_repeat(input, 0x80, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             cursor_col = (u8) (cursor_col + 1);
         }
-        if ((test_buttons_press_or_repeat(input, 0x40, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             cursor_col = (u8) (cursor_col - 1);
         }
         col = cursor_col;
@@ -171,10 +171,10 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         if ((s8) col_now >= 4) {
             cursor_col = (col_now - 4);
         }
-        if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             cursor_row = (u8) (cursor_row - 1);
         }
-        if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             cursor_row = (u8) (cursor_row + 1);
         }
         row = cursor_row;
@@ -407,16 +407,16 @@ void TWindowSubSymbolChatParts::run_task() {
     if (!(window_flags & 2)) {
         open_tick = 0x01000000;
     }
-    if (is_confirmed() == 0) {
+    if (!is_confirmed()) {
         update_cursor_input();
         pad = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(pad, 4) != 0 || (s32)test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 4) != 0) {
+        if (test_pressed_buttons_packed(pad, 4) || test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 4)) {
             handle_add();
         }
-        if (test_pressed_buttons_packed(pad, 0x400) != 0) {
+        if (test_pressed_buttons_packed(pad, 0x400)) {
             add_part();
         }
-        if (test_pressed_buttons_packed(pad, 2) != 0 || (s32)test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(pad, 2) || test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 2)) {
             handle_cancel();
         }
     }

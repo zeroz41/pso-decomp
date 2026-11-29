@@ -213,7 +213,7 @@ s32 TLogo::check_progressive_ready() {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }
-    if ((OSGetProgressiveMode() != 1U) && (test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], 2) == 0)) {
+    if ((OSGetProgressiveMode() != 1U) && !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }
