@@ -30,7 +30,7 @@ void debug_printf(const char *format, ...) {}
 
 void init_quest_vm_stub(void) {}
 
-void operator delete(void *p) {
+void operator delete(void *p) throw() {
     xfree(p);
 }
 
