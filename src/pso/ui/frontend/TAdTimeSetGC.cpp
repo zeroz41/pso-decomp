@@ -887,7 +887,7 @@ void TAdTimeSetGC::apply_settings() {
 }
 
 void TAdTimeSetGC::restart_main_phase() {
-    request_main_phase(0);
+    request_main_phase(MAIN_PHASE_RESET);
 }
 
 s32 TAdTimeSetGC::is_decide_pressed() {

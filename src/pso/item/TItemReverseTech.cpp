@@ -142,7 +142,7 @@ void TItemReverseTech::run_frame() {
         switch_to_fallback_main_phase();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
 }

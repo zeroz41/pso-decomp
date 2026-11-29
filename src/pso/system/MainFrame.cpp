@@ -16,7 +16,7 @@
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-void exit_main_menu_scene(void) {
+void exit_char_create_scene(void) {
     s32 *task;
     stop_audio_streams();
     task = (s32 *)&main_task;
@@ -52,7 +52,7 @@ void run_main_frame(void) {
     }
     if (is_ready() != 0) {
         task = NULL;
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
 }

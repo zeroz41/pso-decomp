@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void exit_main_menu_scene(void);
+void exit_char_create_scene(void);
 extern "C" {
 void run_main_frame(void);
 }

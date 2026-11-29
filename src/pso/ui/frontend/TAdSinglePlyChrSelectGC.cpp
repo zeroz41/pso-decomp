@@ -104,7 +104,7 @@ void TAdSinglePlyChrSelectGC::finish_character_selection_transition() {
             TAdMultiChgGameModeGC::open_story_select_scene();
             return;
         case 1:
-            request_main_phase(MAIN_PHASE_MAIN_MENU);
+            request_main_phase(MAIN_PHASE_CHAR_CREATE);
             return;
         case 2: break;
         case 3:

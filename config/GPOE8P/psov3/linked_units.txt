@@ -672,7 +672,7 @@ pso/ui/keyboard/SystemBootInit.cpp
 pso/ui/keyboard/TKeyBoardControl.cpp
 pso/ui/keyboard/KeyboardKeyState.cpp
 pso/player/PlayerDataLoad.cpp
-pso/ui/keyboard/MainMenuScene.cpp
+pso/ui/charcreate/CharCreateScene.cpp
 pso/audio/AdxUiBridge.cpp
 pso/ui/keyboard/KBDXfer.c
 pso/effect/TKomorebi.cpp

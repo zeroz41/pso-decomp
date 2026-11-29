@@ -77,7 +77,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/ui/keyboard/MainMenuScene.h"
+#include "pso/ui/charcreate/CharCreateScene.h"
 
 GXLightObj gx_default_light_obj[4];
 MainPhaseState main_phase_state;
@@ -346,14 +346,14 @@ MainPhaseEntry main_phase_table[] = {
     { TAdMultiChgGameModeGC::init_title_phase, run_game_mode_select_frame, release_scene_resources },
     { init_movie_phase, update_movie_phase, exit_movie_phase },
     { TAdMultiChgGameModeGC::init_dialing_select_phase, run_game_mode_select_frame, release_scene_resources },
-    { update_main_menu_scene, run_main_frame, exit_main_menu_scene },
+    { init_char_create_scene, run_main_frame, exit_char_create_scene },
     { TAdMultiChgGameModeGC::init_story_select_phase, run_game_mode_select_frame, release_scene_resources },
     { TAdMultiChgGameModeGC::init_multi_save_phase, run_game_mode_select_frame, release_scene_resources },
     { start_ending_sequence, update_ending_sequence, exit_ending_sequence },
     { TAdMultiChgGameModeGC::init_time_set_phase, run_game_mode_select_frame, release_scene_resources },
     { TAdMultiChgGameModeGC::init_trial_agreement_phase, run_game_mode_select_frame, release_scene_resources },
     { TAdMultiChgGameModeGC::init_enter_password_phase, run_game_mode_select_frame, release_scene_resources },
-    { TEnding::set_flag_and_advance, run_game_frame, release_ending_scene },
+    { TEnding::start_secret_ending_scene, run_game_frame, release_ending_scene },
     { TAdMultiChgGameModeGC::init_level_select_phase, run_game_mode_select_frame, release_scene_resources },
     { init_offline_game_scene, dispatch_offline_main_frame, teardown_scene },
     { run_online_lobby_scene, update_camera_state, cleanup_online_lobby_scene },
@@ -370,7 +370,7 @@ void main(void) {
     MainPhaseCallback update;
 
     init_game_systems();
-    while (main_phase_state.cur != 0) {
+    while (main_phase_state.cur != MAIN_PHASE_RESET) {
         main_phase_state.result = 0;
         fn = main_phase_table[main_phase_state.cur].init;
         if (fn != NULL) {

@@ -83,13 +83,13 @@ void run_game_frame(void) {
         switch_to_fallback_main_phase();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
 }
 
-void TEnding::set_flag_and_advance() {
-    ending_scene_active = 1;
+void TEnding::start_secret_ending_scene() {
+    secret_ending_active = 1;
     TEnding::start_ending_scene();
 }
 
@@ -122,7 +122,7 @@ void TEnding::render() {}
 int get_ending_c_start_seconds(void) { return 140; }
 
 u32 ending_frame_counter;
-s32 ending_scene_active;
+s32 secret_ending_active;
 
 const char *TEnding::class_name = TEnding::class_name_string;
 
@@ -159,7 +159,7 @@ void TEnding::run_task() {
 }
 
 TEnding::~TEnding() {
-    ending_scene_active = 0;
+    secret_ending_active = 0;
     stop_audio_streams();
 }
 

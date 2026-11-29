@@ -340,7 +340,7 @@ void TEndingAB::destroy_instance() {
 void TEndingAB::bind_ending_wall_textures() {
     EndingWallTextureSet *base = ending_wall_texture_sets;
     NJS_TEXLIST *t;
-    if (get_ending_scene_active() != 0) {
+    if (is_secret_ending_active() != 0) {
         t = &base[3].list;
         ending_ab_wall_texture_list = t;
         bind_gvm_texture_list(ending_wall_archive_secret, t);

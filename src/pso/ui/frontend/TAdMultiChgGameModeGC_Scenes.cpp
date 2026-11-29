@@ -140,12 +140,12 @@ FloorResourceCallbacks lobby_scene_release_callback_table[7] = {
 s32 TAdMultiChgGameModeGC::is_input_phase_active() {
     s32 r = 0;
     switch (get_main_phase()) {
-    case 0:
+    case MAIN_PHASE_RESET:
     case MAIN_PHASE_LOGO:
     case MAIN_PHASE_OPENING_MOVIE:
-    case 8:
+    case MAIN_PHASE_EPISODE2_ENDING:
     case MAIN_PHASE_ENTER_PASSWORD:
-    case 12:
+    case MAIN_PHASE_EPISODE1_SECRET_ENDING:
         break;
     case MAIN_PHASE_TITLE:
     case MAIN_PHASE_DIALING_SELECT:
@@ -165,7 +165,7 @@ s32 TAdMultiChgGameModeGC::is_input_phase_active() {
             break;
         }
         break;
-    case MAIN_PHASE_MAIN_MENU:
+    case MAIN_PHASE_CHAR_CREATE:
         r = 1;
         break;
     }
@@ -521,7 +521,7 @@ void run_game_mode_select_frame(void) {
             switch_to_fallback_main_phase();
         }
         if (is_ready() != 0) {
-            request_main_phase(0);
+            request_main_phase(MAIN_PHASE_RESET);
         }
     }
     render_tick();

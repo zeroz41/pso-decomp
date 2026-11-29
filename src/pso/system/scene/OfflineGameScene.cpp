@@ -464,7 +464,7 @@ void run_offline_game_frame(void) {
         shutdown_keyboard_control();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     if (get_key_state() != 0) {
         run_offline_area_transfer();
@@ -498,7 +498,7 @@ void run_offline_transfer_frame(void) {
         reset_keyboard_input();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     if (get_input() != 0) {
         rebuild_area_keep_players();

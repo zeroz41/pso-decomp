@@ -7,8 +7,8 @@ class TAdRicoRingCtrl;
 
 // Frames since the ending started.
 extern u32 ending_frame_counter;
-// Set while the ending scene runs.
-extern s32 ending_scene_active;
+// Set by start_secret_ending_scene for the episode 1 secret ending; cleared when TEnding is destroyed.
+extern s32 secret_ending_active;
 
 class TEnding : public TObject {
 public:
@@ -26,7 +26,7 @@ public:
     u8 unresolved_2c[0x6E0];
     TAdRicoRingCtrl *ring_controller;
 public:
-    static void set_flag_and_advance();
+    static void start_secret_ending_scene();
     static void start_ending_scene();
 };
 

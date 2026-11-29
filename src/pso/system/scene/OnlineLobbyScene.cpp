@@ -554,7 +554,7 @@ void run_lobby_frame() {
     }
     if (is_ready() != 0) {
         TLobby::send_logout();
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     if (get_key_state() != 0) {
         change_floor_reload_area();
@@ -619,7 +619,7 @@ void run_main_frame() {
     }
     if (is_ready() != 0) {
         TLobby::send_logout();
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
 }

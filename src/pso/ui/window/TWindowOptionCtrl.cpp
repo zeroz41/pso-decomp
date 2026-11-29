@@ -270,7 +270,7 @@ void TWindowOptionCtrl::run_task() {
                 state = 1;
             }
         } else if (r == 3) {
-            request_main_phase(0);
+            request_main_phase(MAIN_PHASE_RESET);
         }
         break;
     }
