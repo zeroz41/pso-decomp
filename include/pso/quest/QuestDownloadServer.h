@@ -52,7 +52,7 @@ extern s16 lbl_805D78E0;
 extern s32 japanese_punctuation_enabled;
 void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength);
 extern "C" {
-s32 set_input_text(u32 input_address);
+s32 set_input_text(const u8 *input);
 }
 s32 load_name_cache_image(void);
 void rotate_cache_page(void);

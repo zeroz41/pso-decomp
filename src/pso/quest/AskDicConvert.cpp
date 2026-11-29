@@ -1746,15 +1746,13 @@ inline s32 count_encoded_download_input(QuestDownloadInputEntry *&entry) {
     }
     return encoded;
 }
-extern "C" s32 set_input_text(u32 input_address) {
+extern "C" s32 set_input_text(const u8 *input) {
     QuestDownloadInputEntry *entry;
     u8 *codes;
     s32 count;
-    u8 *input;
     DownloadDecoderState state;
     s32 encoded;
     u16 ch;
-    input = reinterpret_cast<u8 *>(input_address);
     codes = input_code_cursor;
     count = quest_text_end;
     encoded = count_encoded_download_input(entry);

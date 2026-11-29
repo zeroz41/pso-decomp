@@ -106,14 +106,14 @@ s32 quest_download_request_unassigned(saddr *) {
 }
 
 s32 quest_download_request_convert_as(saddr *args) {
-    saddr segment;
-    saddr rest;
+    char *segment;
+    char *rest;
     s32 k;
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = args[0];
-    rest = args[1];
+    segment = (char *)args[0];
+    rest = (char *)args[1];
     switch (args[-1]) {
     case 37:
         k = 2;
@@ -133,20 +133,20 @@ s32 quest_download_request_convert_as(saddr *args) {
         return -1;
     }
     seek_quest_text_page(0, 1);
-    strcpy((char *)segment, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
-    strcpy((char *)rest, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
+    strcpy(segment, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(rest, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     return 0;
 }
 
 s32 quest_download_request_next_segment(saddr *args) {
-    saddr segment;
-    saddr rest;
+    char *segment;
+    char *rest;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = args[0];
-    rest = args[1];
+    segment = (char *)args[0];
+    rest = (char *)args[1];
     if ((s32) (quest_text_cursor_pos + quest_text_entry_len) >= (s32) quest_text_end) {
         return 0;
     }
@@ -154,21 +154,21 @@ s32 quest_download_request_next_segment(saddr *args) {
     quest_text_cursor_pos += quest_text_entry_len;
     quest_text_entry_len = get_slot_entry_length(quest_text_cursor_pos);
     seek_quest_text_page(0, 1);
-    strcpy((char *)segment, (const char *)(get_entry_text(quest_text_cursor_pos, quest_text_entry_len)));
-    strcpy((char *)rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
+    strcpy(segment, (const char *)(get_entry_text(quest_text_cursor_pos, quest_text_entry_len)));
+    strcpy(rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
 s32 quest_download_request_prev_segment(saddr *args) {
-    saddr segment;
-    saddr rest;
+    char *segment;
+    char *rest;
     s32 i;
     s32 n;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = args[0];
-    rest = args[1];
+    segment = (char *)args[0];
+    rest = (char *)args[1];
     if (quest_text_cursor_pos == 0) {
         return 0;
     }
@@ -182,19 +182,19 @@ s32 quest_download_request_prev_segment(saddr *args) {
     quest_text_cursor_pos = i;
     quest_text_entry_len = n;
     seek_quest_text_page(0, 1);
-    strcpy((char *)segment, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
-    strcpy((char *)rest, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
+    strcpy(segment, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(rest, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
 s32 quest_download_request_shrink_segment(saddr *args) {
-    saddr segment;
-    saddr rest;
+    char *segment;
+    char *rest;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = args[0];
-    rest = args[1];
+    segment = (char *)args[0];
+    rest = (char *)args[1];
     if ((s32) quest_text_entry_len <= 1) {
         return 0;
     }
@@ -203,19 +203,19 @@ s32 quest_download_request_shrink_segment(saddr *args) {
     quest_text_entry_len -= 1;
     convert_input_range(quest_text_cursor_pos, quest_text_end, 1, quest_text_entry_len);
     seek_quest_text_page(0, 1);
-    strcpy((char *)segment, (const char *)(get_entry_text(quest_text_cursor_pos, quest_text_entry_len)));
-    strcpy((char *)rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
+    strcpy(segment, (const char *)(get_entry_text(quest_text_cursor_pos, quest_text_entry_len)));
+    strcpy(rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
 s32 quest_download_request_extend_segment(saddr *args) {
-    saddr segment;
-    saddr rest;
+    char *segment;
+    char *rest;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = args[0];
-    rest = args[1];
+    segment = (char *)args[0];
+    rest = (char *)args[1];
     if ((s32) (quest_text_cursor_pos + quest_text_entry_len) >= (s32) quest_text_end) {
         return 0;
     }
@@ -224,8 +224,8 @@ s32 quest_download_request_extend_segment(saddr *args) {
     quest_text_entry_len += 1;
     convert_input_range(quest_text_cursor_pos, quest_text_end, 1, quest_text_entry_len);
     seek_quest_text_page(0, 1);
-    strcpy((char *)segment, (const char *)(get_entry_text(quest_text_cursor_pos, quest_text_entry_len)));
-    strcpy((char *)rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
+    strcpy(segment, (const char *)(get_entry_text(quest_text_cursor_pos, quest_text_entry_len)));
+    strcpy(rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
 
@@ -236,8 +236,8 @@ s32 quest_download_request_open(saddr *args) {
         name_entry_text_buffer[i] = 0;
     }
     {
-        saddr src = *args;
-        strcpy(quest_convert_string.value, reinterpret_cast<const char *>(src));
+        const char *src = (const char *)*args;
+        strcpy(quest_convert_string.value, src);
     }
     quest_download_state = 0;
     lbl_805D7830 = 0;
@@ -378,10 +378,10 @@ s32 poll_download_status(saddr *) {
 }
 s32 quest_download_request_select_candidate(saddr *args) {
     s32 n;
-    saddr b;
-    s8 *c;
+    char *b;
+    char *c;
     s16 *d;
-    s8 *a;
+    char *a;
     s32 ret;
 
     if (quest_download_state != 3) {
@@ -391,12 +391,12 @@ s32 quest_download_request_select_candidate(saddr *args) {
     if (n <= 0 || n > quest_page_node_count) {
         return 0;
     }
-    b = args[1];
-    a = (s8 *)args[2];
-    c = (s8 *)args[3];
+    b = (char *)args[1];
+    a = (char *)args[2];
+    c = (char *)args[3];
     d = (s16 *)args[4];
     quest_page_node_index = n - 1;
-    strcpy((char *)b, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(b, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
     free_slot_node_chain(quest_text_cursor_pos, 1);
     ret = sum_entry_sizes(quest_text_cursor_pos, quest_text_entry_len);
     quest_text_cursor_pos += quest_text_entry_len;
@@ -408,33 +408,33 @@ s32 quest_download_request_select_candidate(saddr *args) {
     }
     quest_text_entry_len = get_slot_entry_length(quest_text_cursor_pos);
     seek_quest_text_page(0, 1);
-    strcpy((char *)a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
-    strcpy((char *)c, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
+    strcpy(a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(c, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     *d = (s16)count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
     return ret;
 }
 s32 quest_download_request_convert_all(saddr *args) {
-    saddr out;
+    char *out;
     if (quest_download_state != 3) {
         return -1;
     }
-    out = args[0];
+    out = (char *)args[0];
     process_entry_text_range(0, quest_text_end);
-    strcpy((char *)out, (const char *)convert_all_entry_text());
+    strcpy(out, (const char *)convert_all_entry_text());
     init_buffer_pointers();
     quest_download_state = 1;
     return 0;
 }
 s32 quest_download_request_turn_page(saddr *args) {
     s32 err;
-    saddr a;
-    saddr b;
+    char *a;
+    char *b;
     err = 0;
     if (quest_download_state != 3) {
         return 0;
     }
-    a = args[0];
-    b = args[1];
+    a = (char *)args[0];
+    b = (char *)args[1];
     switch (args[-1]) {
     case 22:
         if (quest_text_prev_page(0, 0) == 0) {
@@ -447,23 +447,23 @@ s32 quest_download_request_turn_page(saddr *args) {
         }
         break;
     }
-    strcpy((char *)a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
-    strcpy((char *)b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
+    strcpy(a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     if (err != 0) {
         return 0;
     }
     return quest_page_node_count;
 }
 s32 handle_list_scroll(saddr *args) {
-    saddr b;
-    saddr a;
+    char *b;
+    char *a;
     s32 n;
     u8 unused[8];
     if (quest_download_state != 3) {
         return 0;
     }
-    a = args[0];
-    b = args[1];
+    a = (char *)args[0];
+    b = (char *)args[1];
     switch (args[-1]) {
     case 20:
         if (quest_page_node_index > 0) {
@@ -487,25 +487,25 @@ s32 handle_list_scroll(saddr *args) {
         }
         break;
     }
-    strcpy((char *)a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
-    strcpy((char *)b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
+    strcpy(a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     return quest_page_node_index + 1;
 }
 s32 quest_download_request_convert(saddr *args) {
-    u32 id;
-    s8 *a;
-    s8 *b;
+    const u8 *input;
+    char *a;
+    char *b;
     if (quest_download_state == 0) {
         return -1;
     }
-    id = args[0];
-    a = (s8 *)args[1];
-    b = (s8 *)args[2];
-    if (id != 0) {
+    input = (const u8 *)args[0];
+    a = (char *)args[1];
+    b = (char *)args[2];
+    if (input != NULL) {
         if (quest_download_state >= 2) {
             init_buffer_pointers();
         }
-        if (set_input_text(id) < 0) {
+        if (set_input_text(input) < 0) {
             return -1;
         }
     }
@@ -518,8 +518,8 @@ s32 quest_download_request_convert(saddr *args) {
     quest_text_cursor_pos = 0;
     quest_text_entry_len = get_slot_entry_length(0);
     seek_quest_text_page(0, 1);
-    strcpy((char *)a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
-    strcpy((char *)b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
+    strcpy(a, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
+    strcpy(b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     quest_download_state = 3;
     return count_quest_text_entries(quest_download_slot_chain_table[0].chain);
 }
