@@ -1604,7 +1604,7 @@ void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
 
 #pragma pop
 void TBoss1Dragon::start_rumble() {
-    start_pad_rumble_at(&this->position, 0xE0, (saddr)this);
+    start_pad_rumble_at(&this->position, 0xE0, (uaddr)this);
 }
 
 void TBoss1Dragon::apply_foot_step_attack(int side) {
