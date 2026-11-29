@@ -108,7 +108,7 @@ s32 create_file_load_entry(const char *name, NJS_TEXLIST *texture, AsyncFileRead
     entry->completion = NULL;
     entry->callback = callback;
     if (callback != NULL) {
-        move_words(entry->params, params, 8);
+        move_words(entry->params, params, sizeof(entry->params) / sizeof(u32));
     }
     if (request != NULL) {
         *request = entry;
@@ -148,7 +148,7 @@ s32 create_named_entry(const char *name, void *buffer, AsyncFileReadCallback cal
     entry->completion = NULL;
     entry->callback = callback;
     if (callback != NULL) {
-        move_words(entry->params, params, 8);
+        move_words(entry->params, params, sizeof(entry->params) / sizeof(u32));
     }
     if (request != NULL) {
         *request = entry;
