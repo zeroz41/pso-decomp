@@ -143,7 +143,7 @@ void TObjEnvSound::run_task() {
 void TObjEnvSound::render() {  }
 
 void *TObjEnvSound::create(ObjectSetData *set_data) {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return NULL;
     }
     return new TObjEnvSound(tl_05, set_data);
@@ -154,7 +154,7 @@ s32 TObjEnvSound::is_within_camera_distance_sq(f32 distance_sq) {
 }
 
 s32 TObjEnvSound::is_sound_enabled(s32 cue) {
-    if (is_not_split_screen() == 1 && get_current_floor_area() == AREA_FOREST2) {
+    if (is_split_screen_active() == 1 && get_current_floor_area() == AREA_FOREST2) {
         switch (cue) {
         case 0x43704:
         case 0x4BC05:
@@ -242,7 +242,7 @@ s32 TObjEnvSoundEx::init_sound_params() {
 }
 
 void *TObjEnvSoundEx::create(ObjectSetData *set_data) {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return NULL;
     }
     return new TObjEnvSoundEx(tl_05, set_data);

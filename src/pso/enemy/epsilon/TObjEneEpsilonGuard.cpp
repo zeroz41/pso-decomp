@@ -226,7 +226,7 @@ void TObjEneEpsilonGuard::render() {
     if ((check_demo_mode() == 0) && !(actorFlags & 0x02000000)) {
         detail = 0;
         if (!(flags & 0x10)) {
-            if (TObjEneDD::is_main_phase_15() != 0) {
+            if (TObjEneDD::is_online() != 0) {
                 detail = classify_actor_view_detail(6e+02f, 6e+02f, 15.0f);
             } else if (update_object_view_visibility(6e+02f, 15.0f) != 0) {
                 detail = 1;

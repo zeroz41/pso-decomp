@@ -210,7 +210,7 @@ void update_main_warp_visible_mask(s32 select_type) {
     city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     if (TLobby::get_episode() == EPISODE_1) {
         city_main_warp_visible_destination_mask |= 1;
-        if ((TObjEneDD::is_main_phase_15() != 0) || (is_split_screen() != 0)) {
+        if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
             a = 0x17;
             b = 0x20;
             c = 0x2A;
@@ -255,7 +255,7 @@ void TObjCityMainWarp::update_unlock_flags() {
     s32 flag;
 
     city_main_warp_visible_destination_mask |= 1;
-    if ((TObjEneDD::is_main_phase_15() != 0) || (is_split_screen() != 0)) {
+    if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
         flag = 0x4C;
         flag2 = 0x4F;
         flag3 = 0x52;
@@ -279,7 +279,7 @@ void TObjCityMainWarp::init_visible_mask() {
     s32 flag;
     s32 i;
     city_main_warp_visible_destination_mask |= 1;
-    if ((TObjEneDD::is_main_phase_15() != 0) || (is_split_screen() != 0)) {
+    if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
         flag = 0x4C;
     } else {
         flag = 0x4D;
@@ -299,7 +299,7 @@ void TObjCityMainWarp::update_warp_flags_from_story() {
     s32 flag2;
     s32 flag;
     s32 i;
-    if ((TObjEneDD::is_main_phase_15() != 0) || (is_split_screen() != 0)) {
+    if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
         flag = 0x4F;
         flag2 = 0x52;
     } else {
@@ -551,7 +551,7 @@ void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
 
 void TObjCityAreaWarp::run_task() {
     f32 lim;
-    if (TObjEneDD::is_main_phase_15() != 0) {
+    if (TObjEneDD::is_online() != 0) {
         lim = (f32)(city_common_model_archive->motions[7].motion->nbFrame - 1);
         frame += 4.0f;
         if (frame >= lim) {
@@ -574,7 +574,7 @@ void TObjCityAreaWarp::do_warp() {
     }
 }
 
-void TObjCityAreaWarp::render() { if (TObjEneDD::is_main_phase_15() != 0) { do_warp(); } }
+void TObjCityAreaWarp::render() { if (TObjEneDD::is_online() != 0) { do_warp(); } }
 
 void TObjCityAreaWarp::debug_print_area_num() { this->do_warp(); }
 

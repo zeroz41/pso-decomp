@@ -23,7 +23,7 @@ s32 is_online_ready() {
 }
 
 s32 is_camera_ctrl_active() {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return TCameraCtrl::get_view_count();
     }
     return 1;

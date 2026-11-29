@@ -1453,7 +1453,7 @@ void TObjEneDellBiter::render() {
     }
     if (flags & 1) {
         vis = 0;
-    } else if (TObjEneDD::is_main_phase_15() != 0) {
+    } else if (TObjEneDD::is_online() != 0) {
         if (get_current_floor_area() == AREA_TOWER) {
             vis = classify_actor_view_detail(600.0f, 600.0f, 15.0f);
         } else {

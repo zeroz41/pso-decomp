@@ -88,7 +88,7 @@ void TShopSequence::close_window() {
 
     if (player != NULL) {
         TWindowCtrl::unsuppress_slot((u16)player->get_entity_id());
-        if (is_not_split_screen() != 1) {
+        if (is_split_screen_active() != 1) {
             client = 0;
             do {
                 TObjPlayer *other = (TObjPlayer *)get_player_by_client_id(client);
@@ -106,7 +106,7 @@ void TShopSequence::restore_player_state() {
 
     if (player != NULL) {
         player->init_effect_5f0();
-        if (is_not_split_screen() != 1) {
+        if (is_split_screen_active() != 1) {
             client = 0;
             do {
                 TObjPlayer *other = (TObjPlayer *)get_player_by_client_id(client);

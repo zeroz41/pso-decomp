@@ -26,13 +26,13 @@ const char *hunter_guild_warning_name = "THunterGuildWarning";
 THunterGuildWarning *THunterGuildWarning::instance;
 
 void THunterGuildWarning::queue_destruction() {
-    if ((is_not_split_screen() == 1) && (THunterGuildWarning::instance != NULL) && (THunterGuildWarning::instance->all_parents_unqueued_for_destruction() != 0)) {
+    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) && (THunterGuildWarning::instance->all_parents_unqueued_for_destruction() != 0)) {
         THunterGuildWarning::instance->TObject::queue_destruction();
     }
 }
 
 void THunterGuildWarning::create_instance(s32 mode) {
-    if ((is_not_split_screen() == 1) && (THunterGuildWarning::instance == NULL)) {
+    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance == NULL)) {
         new THunterGuildWarning(tl_05, mode);
     }
 }
@@ -244,7 +244,7 @@ int is_in_hunter_guild(int client_id) {
     s32 kind;
     u16 player;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        if (is_not_split_screen() == 1) {
+        if (is_split_screen_active() == 1) {
             if (get_game_play_mode() == 0) {
                 return 1;
             }

@@ -10,7 +10,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 s32 CameraDistanceFade::update_visibility(const Vec *pos) {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return 1;
     }
     if (xz_distance_squared(&camera_ctrl_instance->pos, pos) < fade_distance * fade_distance) {
@@ -22,7 +22,7 @@ s32 CameraDistanceFade::update_visibility(const Vec *pos) {
 }
 
 s32 CameraDistanceFade::is_translucent() {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return 0;
     }
     return color.a < 0.0f;

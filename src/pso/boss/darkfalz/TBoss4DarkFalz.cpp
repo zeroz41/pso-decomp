@@ -339,7 +339,7 @@ s32 TBoss4DarkFalz::count_active_players() {
     return count;
 }
 
-int TBoss4DarkFalz::is_ending_or_split_screen() {
+int TBoss4DarkFalz::is_online_or_split_screen() {
     u8 result;
 
     result = 0;
@@ -720,7 +720,7 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
     }
     end_player_camera_pans();
     restore_player_cameras();
-    if (TBoss4DarkFalz::is_ending_or_split_screen() == 0) {
+    if (TBoss4DarkFalz::is_online_or_split_screen() == 0) {
         stop_audio_streams();
     }
     object = fade;

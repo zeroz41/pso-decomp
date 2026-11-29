@@ -958,11 +958,11 @@ void TObjEneDD::render_minimap_dot() {
     }
 }
 
-s32 TObjEneDD::is_main_phase_15() {
+s32 TObjEneDD::is_online() {
     return get_main_phase() == MAIN_PHASE_ONLINE;
 }
 
-s32 TObjEneDD::is_phase_e() {
+s32 TObjEneDD::is_offline_game() {
     return (u8) (get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
 }
 

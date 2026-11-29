@@ -120,7 +120,7 @@ struct TBoss6PlotFalz : public TObjEnemy {
     void tick_timeout();
     void advance_intro_timer();
     void advance_if_ready();
-    s32 is_ending_or_split_screen();
+    s32 is_online_or_split_screen();
     int is_ready();
     void finish_and_dispatch_next_phase();
     void check_action_7();

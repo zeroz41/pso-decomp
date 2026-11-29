@@ -74,7 +74,7 @@ struct TBoss4DarkFalz : public TObjEnemy {
     static void release_uro_link();
     static void init_uro_link();
     static s32 count_active_players();
-    static int is_ending_or_split_screen();
+    static int is_online_or_split_screen();
     void send_code_25_4(s32 arg);
     void send_action_packet(s32 arg);
     void change_state(s32 state);

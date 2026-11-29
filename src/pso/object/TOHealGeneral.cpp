@@ -44,9 +44,9 @@ CollisionBody heal_general_collision_body_part = {
 const char *TOHealGeneral::class_name = "TOHealGeneral";
 BmlResource *TOHealGeneral::model_resource;
 
-// In a game without a split screen every player counts as local.
+// In split screen every player counts as local; otherwise only local_client_id does.
 s32 TOHealGeneral::is_local_player(u16 client) {
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return 1;
     }
     return (u32)__cntlzw((u32)(local_client_id - client)) >> 5;

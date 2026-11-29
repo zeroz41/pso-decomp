@@ -329,7 +329,7 @@ void TObjCityDoor_Warp::render() {
 s32 TObjCityDoor_Warp::is_rader_map_active() {
     saddr stage;
 
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         if (get_game_play_mode() == 1) {
             return 0;
         }
@@ -383,7 +383,7 @@ TObjCityDoor_Lobby::TObjCityDoor_Lobby(TObject *parent, ObjectSetData *set) : TO
     collision_model.vertex_count = 10;
     collision_model.vertices = collision_vertices;
     collision_registered = 0;
-    if (is_phase_e() != 0) {
+    if (is_offline_game() != 0) {
         build_door_collision_triangles();
         if (TObjMapCsn::get_collision_controller() != NULL) {
             TObjMapCsn::get_collision_controller()->add_group(&collision_group);
@@ -405,8 +405,8 @@ void *TObjCityDoor_Lobby::create(ObjectSetData *set) {
     return new TObjCityDoor_Lobby(tl_05, set);
 }
 
-s32 TObjCityDoor_Lobby::is_phase_e() {
-    return TObjEneDD::is_phase_e();
+s32 TObjCityDoor_Lobby::is_offline_game() {
+    return TObjEneDD::is_offline_game();
 }
 
 #pragma push
@@ -476,7 +476,7 @@ void TObjCityDoor_Lobby::build_door_collision_triangles() {
 #pragma pop
 
 void TObjCityDoor_Lobby::dispatch_lobby_action() {
-    if (is_phase_e() != 0) {
+    if (is_offline_game() != 0) {
         build_door_collision_triangles();
         return;
     }
@@ -498,7 +498,7 @@ void TObjCityDoor_Lobby::process_lobby_action_14() {
 }
 
 void TObjCityDoor_Lobby::render() {
-    if (is_phase_e() != 0) {
+    if (is_offline_game() != 0) {
         process_lobby_action_14();
     }
 }

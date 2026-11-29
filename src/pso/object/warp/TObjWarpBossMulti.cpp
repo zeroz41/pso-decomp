@@ -170,10 +170,10 @@ void release_boss_warp_resources(void) {
 }
 
 void *TObjWarpBoss::create(ObjectSetData *set_data) {
-    if ((is_not_split_screen() == 0) && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
+    if ((is_split_screen_active() == 0) && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
         return TObjWarpBossMulti::create(set_data);
     }
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         return TObjWarpBossMulti::create(set_data);
     }
     return new TObjWarpBoss(tl_05, set_data);
@@ -790,7 +790,7 @@ TObjWarpBossMulti::TObjWarpBossMulti(TObject *parent, ObjectSetData *set_data) :
     register_entity_by_id(this);
     update();
     init_warp_params();
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         party_check = new WarpPartyCheck(&position, 19.0f);
     } else {
         party_check = NULL;

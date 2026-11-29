@@ -65,7 +65,7 @@ s32 init_jungle_area(void) {
     } else {
         init_music_sequencer(5);
     }
-    if ((is_not_split_screen() == 0) && (((s32)get_current_floor_area()) == AREA_CENTRAL_CONTROL_AREA)) {
+    if ((is_split_screen_active() == 0) && (((s32)get_current_floor_area()) == AREA_CENTRAL_CONTROL_AREA)) {
         TObjMistCtrl::create(tl_05, NULL);
     }
     return 1;

@@ -89,7 +89,7 @@ s32 TODoorCave01::init_door_switch_binding() {
     } else if (switch_id < 0) {
         lock_mode = 1;
     } else if (set_params[2] < 0) {
-        if (get_main_phase() == MAIN_PHASE_ONLINE || is_not_split_screen() == 1) {
+        if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen_active() == 1) {
             lock_mode = 3;
         } else {
             lock_mode = 2;

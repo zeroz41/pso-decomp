@@ -1318,7 +1318,7 @@ void TObjEneRe4Sorcerer::render() {
     fading = camera_fade->updateFromCamera(&body_center);
     if (!(behavior_flags & 2)) {
         detail = 0;
-    } else if (TObjEneDD::is_main_phase_15() != 0) {
+    } else if (TObjEneDD::is_online() != 0) {
         detail = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         detail = 1;

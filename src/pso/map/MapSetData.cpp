@@ -486,7 +486,7 @@ static inline FloorObjectSetRow *object_set_rows() {
 void init_item_drop_rng(void) {
     static const f32 seed_scale = 4294967296.0f;
     static const f32 rand_reciprocal = 3.0517578e-05f;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         item_drop_server_seed = (u32)(seed_scale * (rand_reciprocal * (f32)rand()));
     }
     item_drop_rng = new SubtractiveRng(item_drop_server_seed);

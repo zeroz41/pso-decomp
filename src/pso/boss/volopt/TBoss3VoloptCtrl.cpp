@@ -45,7 +45,7 @@ void TBoss3VoloptCtrl::run_task() {
                 TObjPlayer::freeze_all_players();
                 play_area_music("vol_opt2.adx");
                 if (get_main_phase() != MAIN_PHASE_ONLINE) {
-                    if (is_not_split_screen() == 1) {
+                    if (is_split_screen_active() == 1) {
                         unhide_room_set_objects(get_current_floor(), 0, 1);
                     } else if (get_story_flag(0x2F) != 0) {
                         dispatch_state(4);

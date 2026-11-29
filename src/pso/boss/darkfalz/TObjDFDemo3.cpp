@@ -87,7 +87,7 @@ TObjDFDemo3::~TObjDFDemo3() {
             emitters[i] = NULL;
         }
     }
-    if (TBoss4DarkFalz::is_ending_or_split_screen() == 0) {
+    if (TBoss4DarkFalz::is_online_or_split_screen() == 0) {
         restore_player_cameras();
     }
 }

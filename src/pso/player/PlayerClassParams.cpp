@@ -63,7 +63,7 @@ s32 TObjPlayer::get_hurt_protection_ticks() {
         if (obj_isState3_324() != 0) {
             return hurt_protection_ticks_table[game_difficulty_selection];
         }
-        return player_hurt_protection_ticks_table_phase15[game_difficulty_selection];
+        return player_hurt_protection_ticks_table_online[game_difficulty_selection];
     }
     if (obj_isState3_324() != 0) {
         return player_hurt_protection_ticks_table_flagged[game_difficulty_selection];

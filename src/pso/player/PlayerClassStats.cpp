@@ -495,7 +495,7 @@ extern const s32 player_hurt_protection_ticks_table[4] = {
 extern const s32 player_hurt_protection_ticks_table_flagged[4] = {
     120, 150, 180, 210,
 };
-extern const s32 player_hurt_protection_ticks_table_phase15[4] = {
+extern const s32 player_hurt_protection_ticks_table_online[4] = {
     60, 60, 30, 1,
 };
 extern const s32 hurt_protection_ticks_table[4] = {

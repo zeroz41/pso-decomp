@@ -425,10 +425,10 @@ struct TObjPlayer : public TObjChara {
     static void set_camera_mode(s32 camera_mode);
     s16 get_evp();
     int is_technique_charging();
-    static s32 is_final_phase();
+    static s32 is_online();
     static s32 is_camera_ready();
     static s32 is_camera_mode_active();
-    static s32 is_single_screen();
+    static s32 is_multi_view();
     static s32 is_player_valid_target(u16 client_index);
     void update_movement_effects();
     static int get_max_level();

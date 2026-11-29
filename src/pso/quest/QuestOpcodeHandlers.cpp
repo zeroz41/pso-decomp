@@ -3043,7 +3043,7 @@ void qst_op_cmode_stage() {
 void qst_op_ba_start(void) {
     s32 src;
     src = qst_args[0].i;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         TPlayerBattleCtrl4P::init_instance_with_text(&battle_rules, src);
         return;
     }

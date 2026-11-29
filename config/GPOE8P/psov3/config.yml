@@ -17694,7 +17694,7 @@ force_active:
   - adx_stream_ring_buffer_storage
   - calc_segment_xz_distance_sq__FPC3VecPC3VecPC3VecPC3Vecfff
   - check_line_hits_walls__FP3VecP3VecUlPP8CsnGroup
-  - is_phase_e__18TObjCityDoor_LobbyFv
+  - is_offline_game__18TObjCityDoor_LobbyFv
   - copy_wall_polygon__11WallPolygonFPC7CsnFace
   - evaluate_ground_triangles__FP3VecUlPP8CsnGroup
   - intersect_wall_triangle_one_sided__FP3VecP3VecUlP7CsnFaceP3Vecl

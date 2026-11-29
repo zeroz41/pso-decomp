@@ -109,7 +109,7 @@ void TBoss4DarkFalz::set_state() { freeze_all_players(); TObjOnlineEnding::creat
 void TBoss4DarkFalz::update_fade_countdown() {
     f32 v;
     s32 t;
-    if (TBoss4DarkFalz::is_ending_or_split_screen() != 0) {
+    if (TBoss4DarkFalz::is_online_or_split_screen() != 0) {
         t = state_timer;
         if (t < 0xA) {
             v = (f32)(0xA - t) / 6.0f;
@@ -122,7 +122,7 @@ void TBoss4DarkFalz::update_fade_countdown() {
     t = state_timer - 1;
     state_timer = t;
     if (t < 0) {
-        if (TBoss4DarkFalz::is_ending_or_split_screen() != 0) {
+        if (TBoss4DarkFalz::is_online_or_split_screen() != 0) {
             change_state(0xF);
             return;
         }
@@ -210,7 +210,7 @@ void TBoss4DarkFalz::init_state() {
 void TBoss4DarkFalz::update_get_ring() {
     f32 v;
     s32 t;
-    if (TBoss4DarkFalz::is_ending_or_split_screen() != 0) {
+    if (TBoss4DarkFalz::is_online_or_split_screen() != 0) {
         t = state_timer;
         if (t < 0xA) {
             v = (f32)(0xA - t) / 6.0f;
@@ -223,7 +223,7 @@ void TBoss4DarkFalz::update_get_ring() {
     t = state_timer - 1;
     state_timer = t;
     if (t < 0) {
-        if (TBoss4DarkFalz::is_ending_or_split_screen() != 0) {
+        if (TBoss4DarkFalz::is_online_or_split_screen() != 0) {
             change_state(0xF);
             return;
         }

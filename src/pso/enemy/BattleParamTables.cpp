@@ -51,22 +51,22 @@ void load_battle_param_entry(void) {
   BattleParameterBank *dst;
   BattleParameterBank *bank;
   name = "BattleParamEntry.dat";
-  if (TObjEneDD::is_main_phase_15() != 0)
+  if (TObjEneDD::is_online() != 0)
   {
     name = "BattleParamEntry_on.dat";
   }
-  if (is_not_split_screen() == 1)
+  if (is_split_screen_active() == 1)
   {
     name = "BattleParamEntry_on.dat";
   }
   if (battle_param_episode == EPISODE_2)
   {
     name = "BattleParamEntry_lab.dat";
-    if (TObjEneDD::is_main_phase_15() != 0)
+    if (TObjEneDD::is_online() != 0)
     {
       name = "BattleParamEntry_lab_on.dat";
     }
-    if (is_not_split_screen() == 1)
+    if (is_split_screen_active() == 1)
     {
       name = "BattleParamEntry_lab_on.dat";
     }

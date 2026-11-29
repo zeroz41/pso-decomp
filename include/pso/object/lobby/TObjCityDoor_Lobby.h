@@ -12,9 +12,9 @@ struct TObjCityDoor_Lobby : public TObjBase {
     virtual void dispatch_lobby_action();
     void build_door_collision_triangles();
     void process_lobby_action_14();
-    // TObjEneDD::is_phase_e: the door is drawn and its collision built only
-    // then (name follows the callee).
-    s32 is_phase_e();
+    // Only in offline games (TObjEneDD::is_offline_game) are the door drawn and its
+    // collision built.
+    s32 is_offline_game();
     virtual void render();
     virtual void run_task();
 

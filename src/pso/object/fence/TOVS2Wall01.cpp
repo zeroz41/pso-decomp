@@ -405,7 +405,7 @@ void TOVS2Wall01::render() {
     fade.update();
     this->in_view = this->update_object_view_visibility(view_range, model_radius);
     if ((s32) this->in_view == 1) {
-        if (is_not_split_screen() == 1) {
+        if (is_split_screen_active() == 1) {
             fading = 0;
         } else {
             fading = fade.updateFromCamera(&position);

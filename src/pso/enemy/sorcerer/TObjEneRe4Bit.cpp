@@ -517,7 +517,7 @@ void TObjEneRe4Bit::render() {
         render_demo();
         return;
     }
-    if (TObjEneDD::is_main_phase_15() != 0) {
+    if (TObjEneDD::is_online() != 0) {
         range = view_detail_far_depth;
     } else {
         range = 400.0f;

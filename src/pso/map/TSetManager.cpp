@@ -1092,7 +1092,7 @@ void resolve_set_row_factory_indices(void *unused, FloorObjectSetRow *rows, int 
 s32 is_within_camera_distance(void *unused, Vec *pos, f32 max_dist_sq) {
     s32 n;
     s32 i;
-    if (is_not_split_screen() == 1) {
+    if (is_split_screen_active() == 1) {
         if (camera_ctrl_instance != NULL) {
             n = TCameraCtrl::get_view_count();
             for (i = 0; i < n; i++) {
