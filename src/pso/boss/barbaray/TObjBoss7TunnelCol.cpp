@@ -122,7 +122,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
         lbl_805D696C = 1;
         boss7_tunnel_initialized = 1;
     }
-    if (is_room_enemy_set_cleared(get_current_floor(), 1) == 0) {
+    if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
         spawn_segment_row_b();
         tunnel_col = (TObject *)new TObjBoss7TunnelCol(this);
     } else {
@@ -165,8 +165,8 @@ void TObjBoss7Tunnel::update_phase_motion() {
     f32 distance;
     switch (sway_state) {
     case 0:
-        if (check_both() != 0) {
-            if (is_phase_active() != 0) {
+        if (check_both()) {
+            if (is_phase_active()) {
                 sway_sign = -1.0f;
             } else {
                 sway_sign = 1.0f;
@@ -177,7 +177,7 @@ void TObjBoss7Tunnel::update_phase_motion() {
         }
         break;
     case 1:
-        if (check_both() == 0) {
+        if (!check_both()) {
             sway_state = 3;
             distance = fabs_float(segment_x);
             curve.init(0.1f, -0.1f, segment_x, -curve.current_speed(), 2.0f);
@@ -189,7 +189,7 @@ void TObjBoss7Tunnel::update_phase_motion() {
         segment_x = distance * sway_sign;
         return;
     case 2:
-        if (check_both() == 0) {
+        if (!check_both()) {
             sway_state = 3;
             curve.init(0.1f, -0.1f, 150.0f, 0.0f, 2.0f);
             return;
@@ -428,7 +428,7 @@ void TObjBoss7TunnelSegment::run_task() {
 }
 
 void TObjBoss7TunnelSegment::draw_opaque_model() {
-    if (is_in_camera_range() != 0) {
+    if (is_in_camera_range()) {
         set_draw_list_mask(1);
         set_texture_list(boss7_common_texture_list);
         push_matrix();
@@ -440,7 +440,7 @@ void TObjBoss7TunnelSegment::draw_opaque_model() {
 }
 
 void TObjBoss7TunnelSegment::draw_translucent_models() {
-    if (is_in_camera_range() != 0) {
+    if (is_in_camera_range()) {
         set_draw_list_mask(2);
         set_texture_list(boss7_common_texture_list);
         push_matrix();
@@ -456,7 +456,7 @@ void TObjBoss7TunnelSegment::draw_translucent_models() {
 
 void TObjBoss7TunnelSegment::draw_tunnel_segment() {
     s32 model_index;
-    if (is_in_camera_range() != 0) {
+    if (is_in_camera_range()) {
         model_index = model_indices[model_count - 1];
         set_draw_list_mask(2);
         set_texture_list(boss7_common_texture_list);

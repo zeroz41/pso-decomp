@@ -194,12 +194,12 @@ void TBoss3VoloptP01::run_task() {
         run_demo_task();
         return;
     }
-    if (is_actor_dead() != 0) {
+    if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512() != 0 && !(actorFlags & 0x04000000)) {
+    } else if (test_flag30_512() && !(actorFlags & 0x04000000)) {
         run_hit_reaction();
     }
-    if (test_actor_flags(0x4000) != 0) {
+    if (test_actor_flags(0x4000)) {
         if (this->add_status_effect_timer(4, -1) <= 0) {
             status_effects[4].clear();
             clear_actor_flags(0x4000);
@@ -286,7 +286,7 @@ void TBoss3VoloptP01::update_state() {
             TBoss3VoloptCore::link_photon(attacker_id, 0);
             TBoss3VoloptCore::set_grabbed_state(0x12C);
         }
-        if (TBoss3Volopt::is_v2_mode() != 0) {
+        if (TBoss3Volopt::is_v2_mode()) {
             flags = behavior_flags;
             if (flags & 0x10000) {
                 behavior_flags = flags & ~1;
@@ -560,7 +560,7 @@ void TBoss3VoloptP01::update_attack() {
         break;
     case 7:
         if (is_primary != 0) {
-            if (TBoss3Volopt::is_v2_mode() != 0) {
+            if (TBoss3Volopt::is_v2_mode()) {
                 cast_tech_on_players();
             } else {
                 fire_zonde_at_players();
@@ -662,7 +662,7 @@ s32 TBoss3VoloptP01::update_sink() {
 #pragma pop
 
 void TBoss3VoloptP01::enter_state_machine() {
-    if (test_actor_flags(0x04000800) == 0) {
+    if (!test_actor_flags(0x04000800)) {
         this->update_if_active(9);
     }
 }
@@ -707,7 +707,7 @@ void TBoss3VoloptP01::push_nearby_players() {
 }
 
 void TBoss3VoloptP01::set_primary(s32 primary) {
-    if (test_actor_flags(0x800) == 0) {
+    if (!test_actor_flags(0x800)) {
         behavior_flags &= ~1;
         this->update_if_active(2);
         is_primary = primary;
@@ -759,7 +759,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
             subtract_vector(&to_hiraisin, &pos);
             len = normalize_vector(&to_hiraisin);
             new TTecZondeEff(tl_07, &pos, &to_hiraisin, len);
-            if (hiraisin->is_grounded() != 0) {
+            if (hiraisin->is_grounded()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;

@@ -63,7 +63,7 @@ void load_boss2_common_resource(void) {
     BmlResource *resource = new BmlResource(5, &bm_obj_boss2_common_resource_descriptor, 0, 0, NULL);
     boss2_common_resource = resource;
     boss2_common_texture_list = resource->models[6].texlist;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         psoLoadTexturePvmFile("obj_boss2_common_a.gvm", boss2_common_texture_list);
     } else {
         psoLoadTexturePvmFile("obj_boss2_common.gvm", boss2_common_texture_list);

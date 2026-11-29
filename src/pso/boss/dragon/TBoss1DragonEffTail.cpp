@@ -75,7 +75,7 @@ void TBoss1DragonEffTail::area_attack_apply_recoil(TObjChara *target, f32) {
 
 void TBoss1DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
     target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         apply_dragon_hit_ailment(target);
     }
 }

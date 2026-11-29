@@ -105,7 +105,7 @@ void TBoss6GravBall::clear_player_grav_flags() {
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_state_1f(p) != 0) {
+        if (TBoss6PlotFalz::is_state_1f(p)) {
             p->actorFlags &= 0xFFFDFFFF;
         }
     }
@@ -123,7 +123,7 @@ void TBoss6GravBall::push_players() {
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         id = pl->get_entity_id() + 5;
-        if (TBoss6PlotFalz::is_active(pl) == 0) {
+        if (!TBoss6PlotFalz::is_active(pl)) {
             destroy_part(id);
             continue;
         }
@@ -169,7 +169,7 @@ void TBoss6GravBall::pull_players() {
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         id = pl->get_entity_id() + 5;
-        if (TBoss6PlotFalz::is_active(pl) == 0) {
+        if (!TBoss6PlotFalz::is_active(pl)) {
             destroy_part(id);
             continue;
         }
@@ -352,7 +352,7 @@ void TBoss6GravBall::update_state() {
 }
 
 void TBoss6GravBall::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         return;
     }
     if (TObjEneDD::query_teammate_state() != 0) {

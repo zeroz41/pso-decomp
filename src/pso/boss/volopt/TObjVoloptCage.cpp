@@ -125,7 +125,7 @@ void TObjVoloptCage::update_capture() {
     case 0:
         player = get_player_by_client_id(targetId);
         if (player != NULL) {
-            if (player->is_locally_controlled() != 0) {
+            if (player->is_locally_controlled()) {
                 send_6x2C_impose_hold(player, &position, -1, 0, 10.0f);
                 obj_set_flag_20000(player);
             }
@@ -210,9 +210,9 @@ void TObjVoloptCage::run_task() {
         return;
     }
     if (mode != 7) {
-        if (is_actor_dead() != 0) {
+        if (is_actor_dead()) {
             run_death_reaction();
-        } else if (test_flag30_512() != 0) {
+        } else if (test_flag30_512()) {
             run_hit_reaction();
         }
     }
@@ -232,8 +232,8 @@ void TObjVoloptCage::run_task() {
 
 TObjVoloptCage::~TObjVoloptCage() {
     TObjPlayer *player = get_player_by_client_id(targetId);
-    if (player != NULL && player->is_locally_controlled() != 0) {
-        if (player->check_player_flag1() != 0) {
+    if (player != NULL && player->is_locally_controlled()) {
+        if (player->check_player_flag1()) {
             send_release_hold(player);
         }
         obj_clear_flag30_20000(player);

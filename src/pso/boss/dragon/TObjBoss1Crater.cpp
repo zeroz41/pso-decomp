@@ -67,7 +67,7 @@ void TObjBoss1Crater::run_task() {
     if (owner == 0) {
         return;
     }
-    if (((TObject *)owner)->all_parents_unqueued_for_destruction() == 0) {
+    if (!((TObject *)owner)->all_parents_unqueued_for_destruction()) {
         owner = 0;
         return;
     }
@@ -156,7 +156,7 @@ s32 TObjBoss1Crater::is_count_below_limit() {
 
 TObjBoss1Crater *TObjBoss1Crater::create(TObject *parent, Vec *pos) {
     TObjBase *dragon;
-    if (is_count_below_limit() == 0) {
+    if (!is_count_below_limit()) {
         return NULL;
     }
     dragon = TBoss1Dragon::get_instance();

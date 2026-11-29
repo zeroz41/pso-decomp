@@ -293,7 +293,7 @@ u16 TBoss4Type3::pick_random_target_player() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && is_player_in_boss_area(p->get_entity_id()) != 0) {
+        if (p != NULL && is_player_in_boss_area(p->get_entity_id())) {
             buf[n++] = p->get_entity_id();
             if (n >= 4) {
                 break;
@@ -400,7 +400,7 @@ void TBoss4DarkFalz::change_state(s32 state) {
 }
 
 void TBoss4DarkFalz::update_visible_flag() {
-    if (is_local_client_floor_leader() != 0) {
+    if (is_local_client_floor_leader()) {
         this->not_floor_leader = 0;
         return;
     }
@@ -504,7 +504,7 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
     TObjPlayer *p;
     s32 i;
     f32 k;
-    if (is_boss4_door_open() != 0) {
+    if (is_boss4_door_open()) {
         play_sound_effect(0x40033231, 0, 0, 0);
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
@@ -587,7 +587,7 @@ void TBoss4DarkFalz::place_players_on_ring() {
             p->save_previous_position();
             p->get_rotation()->y = ang + 0x8000;
             p->refresh_equipment_slot();
-            if (p->is_locally_controlled() != 0) {
+            if (p->is_locally_controlled()) {
                 reset_cameras_to_actor(p, 0);
             }
             ang += rate;
@@ -614,7 +614,7 @@ void TBoss4DarkFalz::place_players_for_demo() {
             p->save_previous_position();
             p->get_rotation()->y = 0x8000;
             p->refresh_equipment_slot();
-            if (p->is_locally_controlled() != 0) {
+            if (p->is_locally_controlled()) {
                 reset_cameras_to_actor(p, 0);
             }
             ang += rate;
@@ -687,7 +687,7 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
 void TBoss4DarkFalz::render() {  }
 
 void TBoss4DarkFalz::run_task() {
-    if ((state_index != 0) && (check_demo_mode() != 0)) {
+    if ((state_index != 0) && check_demo_mode()) {
         change_state(0);
     }
     if (TObjEneDD::query_teammate_state() == 0) {

@@ -15,7 +15,7 @@ void TBoss8DragonPart::run_task() {
     s32 state;
     s32 old_state;
     s32 teammate_state;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->run_demo_task();
         return;
     }
@@ -29,7 +29,7 @@ void TBoss8DragonPart::run_task() {
         this->controlTimer = this->controlTimer + 1;
     } else if (is_online() && (this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
-        if (this->is_local_floor_leader() != 0) {
+        if (this->is_local_floor_leader()) {
             this->lobby_state = 0;
             if (this->lobby_state != old_state) {
                 this->lobby_state_changed = 1;

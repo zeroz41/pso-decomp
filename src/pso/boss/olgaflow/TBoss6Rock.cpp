@@ -138,7 +138,7 @@ TBoss6Rock::~TBoss6Rock() {
 }
 
 void TBoss6Rock::run_task() {
-    if (is_active() == 0) {
+    if (!is_active()) {
         queue_destruction();
         return;
     }
@@ -165,7 +165,7 @@ void TBoss6Rock::run_task() {
 }
 
 void TBoss6Rock::render() {
-    if (is_active() != 0) {
+    if (is_active()) {
         draw_model();
     }
 }
@@ -175,7 +175,7 @@ void TBoss6Rock::draw_model() {
         return;
     }
     if (marker != NULL) {
-        if (boss6_sphere_blocks_player_view(&position, boss6_rock_kind_params[kind_index].radius - 3.0f) != 0) {
+        if (boss6_sphere_blocks_player_view(&position, boss6_rock_kind_params[kind_index].radius - 3.0f)) {
             return;
         }
     }
@@ -259,7 +259,7 @@ void TBoss6Rock::push_out_players(s32 landed) {
     }
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) == 0) {
+        if (!TBoss6PlotFalz::is_active(player)) {
             continue;
         }
         VecCopy(&d, &player->position);
@@ -415,7 +415,7 @@ s32 TBoss6Rock::is_rock_state_2(int i) {
 }
 
 s32 TBoss6Rock::get_point(s32 i, Vec *out, f32 *radius) {
-    if (is_rock_valid(i) == 0) {
+    if (!is_rock_valid(i)) {
         return 0;
     }
     VecCopy(out, &TBoss6Rock::rock_point_table[i]);
@@ -456,7 +456,7 @@ void TBoss6Rock::break_rocks_in_radius(Vec *point, f32 r) {
     const RockKindParams *kind;
     for (i = 0; i < 32; i++) {
         kind = get_rock_entry(i);
-        if (kind != NULL && is_rock_state_2(i) != 0 && !(point->y > r + kind->height)) {
+        if (kind != NULL && is_rock_state_2(i) && !(point->y > r + kind->height)) {
             f32 lim = r + kind->radius;
             VecCopy(&v, &TBoss6Rock::rock_point_table[i]);
             subtract_vector(&v, point);
@@ -476,7 +476,7 @@ s32 TBoss6Rock::get_push_target(s32 i, Vec *out, f32 *radius) {
     Vec a;
     Vec b;
     Vec c;
-    if (TBoss6Rock::is_rock_valid(i) == 0) {
+    if (!TBoss6Rock::is_rock_valid(i)) {
         return 0;
     }
     if (boss6_rock_owner == NULL) {
@@ -529,14 +529,14 @@ TBoss6RockMarker::~TBoss6RockMarker() {
 }
 
 void TBoss6RockMarker::run_task() {
-    if (TBoss6Rock::is_active() == 0) {
+    if (!TBoss6Rock::is_active()) {
         enabled = 0;
         queue_destruction();
     }
 }
 
 void TBoss6RockMarker::render() {
-    if (enabled != 0 && boss6_sphere_blocks_player_view(&position, radius - 3.0f) != 0) {
+    if (enabled != 0 && boss6_sphere_blocks_player_view(&position, radius - 3.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation_y);

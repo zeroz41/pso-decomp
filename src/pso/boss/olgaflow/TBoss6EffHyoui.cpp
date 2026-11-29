@@ -15,7 +15,7 @@ s8 boss6_eff_hyoui_scale_set;
 void TBoss6EffHyoui::run_task() {
     if (emitter != NULL) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if (player != NULL && TBoss6PlotFalz::is_active(player) != 0) {
+        if (player != NULL && TBoss6PlotFalz::is_active(player)) {
             emitter->set_position(&player->position);
         }
     }
@@ -40,7 +40,7 @@ TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 dura
     this->duration = duration;
     emitter = NULL;
     TObjPlayer *player = get_player_by_client_id(this->client);
-    if (player != NULL && TBoss6PlotFalz::is_active(player) != 0) {
+    if (player != NULL && TBoss6PlotFalz::is_active(player)) {
         if (boss6_eff_hyoui_scale_set == 0) {
             boss6_eff_hyoui_scale_set = 1;
             boss6_eff_hyoui_scale = 0.2f;

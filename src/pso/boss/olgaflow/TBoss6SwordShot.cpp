@@ -175,7 +175,7 @@ void TBoss6SwordWave::break_rocks_in_wave() {
             continue;
         }
         bit = arcs.angle_to_bit((s32)(10430.38043493439 * atan2_float(offset.x, offset.z)));
-        if (arcs.test_bit(bit) == 0) {
+        if (!arcs.test_bit(bit)) {
             continue;
         }
         arcs.clear_bit(bit);
@@ -217,7 +217,7 @@ void TBoss6SwordWave::check_player_hits() {
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0) {
+        if (TBoss6PlotFalz::is_active(player)) {
             VecCopy(&offset, &player->position);
             subtract_vector(&offset, &position);
             offset.y = 0.0f;
@@ -226,7 +226,7 @@ void TBoss6SwordWave::check_player_hits() {
                 continue;
             }
             bit = arcs.angle_to_bit((s32)(10430.38043493439 * atan2_float(offset.x, offset.z)));
-            if (arcs.test_bit(bit) == 0) {
+            if (!arcs.test_bit(bit)) {
                 continue;
             }
             damage = power;
@@ -256,7 +256,7 @@ void TBoss6SwordWave::spawn_wave_ring_particles() {
     step = (s32)(65536.0f * step_turns);
     for (angle = 0; angle < 0x10000; angle += step) {
         s32 bit = arcs.angle_to_bit(angle);
-        if (arcs.test_bit(bit) != 0) {
+        if (arcs.test_bit(bit)) {
             Vec v = position;
             v.x += outer_radius * sin_table_lookup(angle);
             v.z += outer_radius * cos_table_lookup(angle);
@@ -325,7 +325,7 @@ void TBoss6SwordShot::damage_players_in_radius() {
     s32 count = TLobby::get_game_mode();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0) {
+        if (TBoss6PlotFalz::is_active(player)) {
             VecCopy(&offset, &player->position);
             subtract_vector(&offset, &position);
             offset.y = 0.0f;

@@ -190,7 +190,7 @@ void TObjBs4CutAtk::run_task() {
     }
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         player = TObjPlayer::get_player_data(i);
-        if (is_player_in_boss_area(player->get_entity_id()) == 0) {
+        if (!is_player_in_boss_area(player->get_entity_id())) {
             continue;
         }
         ang = (s32)(10430.38043493439 * atan2_float(-(player->position.x - 10000.0f), player->position.z));
@@ -329,10 +329,10 @@ void TBoss4Type3::run_task() {
     f32 lim;
     Vec *e;
 
-    if (captured_player != 0xFFFF && is_player_in_boss_area(captured_player) == 0) {
+    if (captured_player != 0xFFFF && !is_player_in_boss_area(captured_player)) {
         captured_player = 0xFFFF;
     }
-    if (capture_target != 0xFFFF && is_player_in_boss_area(capture_target) == 0) {
+    if (capture_target != 0xFFFF && !is_player_in_boss_area(capture_target)) {
         capture_target = 0xFFFF;
     }
     if (owner->is_floor_leader()) {
@@ -745,7 +745,7 @@ s32 TBoss4Type3::choose_attack_heading_sector() {
     f32 dx;
     u16 id;
     id = pick_random_target_player();
-    if (id == 0xFFFFU || is_player_in_boss_area(id) == 0) {
+    if (id == 0xFFFFU || !is_player_in_boss_area(id)) {
         return get_random_scaled();
     }
     VecCopy(&v, &get_player_by_client_id(id)->position);
@@ -1198,7 +1198,7 @@ void TBoss4Type3::update_light_magic() {
     if (state_timer == 0x45) {
         level = dispatch_shared_handler_a(0x38)->values.integers[0];
         for (i = 0; i < 4; i++) {
-            if (is_player_in_boss_area(i) != 0) {
+            if (is_player_in_boss_area(i)) {
                 TargetCursorList targets;
                 clear_target_cursor_list(&targets);
                 targets.count = 1;
@@ -1242,7 +1242,7 @@ void TBoss4Type3::update_dark_magic() {
         level = dispatch_shared_handler_a(0x38)->values.integers[1];
         for (i = 0; i < TLobby::get_game_mode(); i++) {
             player = get_player_by_client_id(i);
-            if (is_player_in_boss_area(i) != 0) {
+            if (is_player_in_boss_area(i)) {
                 Vec v = position;
                 target = &player->body_center;
                 subtract_vector(&v, target);
@@ -1274,7 +1274,7 @@ void TBoss4Type3::enter_capture() {
 }
 
 void TBoss4Type3::advance_capture() {
-    if (is_player_in_boss_area(capture_target) == 0) {
+    if (!is_player_in_boss_area(capture_target)) {
         capture_target = 0xFFFF;
         captured_player = 0xFFFF;
         send_random_action(0, 2);
@@ -1381,7 +1381,7 @@ void TBoss4Type3::enter_bura() {
 void TBoss4Type3::advance_bura() {
     s32 count;
     u16 id = captured_player;
-    if (id != 0xFFFF && is_player_in_boss_area(id) == 0) {
+    if (id != 0xFFFF && !is_player_in_boss_area(id)) {
         capture_target = 0xFFFF;
         captured_player = 0xFFFF;
     }
@@ -1416,7 +1416,7 @@ void TBoss4Type3::enter_libera() {
 }
 
 void TBoss4Type3::advance_libera() {
-    if (is_player_in_boss_area(captured_player) == 0) {
+    if (!is_player_in_boss_area(captured_player)) {
         capture_target = 0xFFFF;
         captured_player = 0xFFFF;
         send_random_action(0, 2);

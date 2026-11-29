@@ -375,7 +375,7 @@ TBoss3Volopt::TBoss3Volopt(EnemyPlacement *set_data) : TObjEnemyCustom(tl_04) {
 
 TBoss3Volopt::~TBoss3Volopt() {
     s32 i;
-    if (is_death_active() != 0) {
+    if (is_death_active()) {
         send_entity_set_flags();
     }
     vol_opt_active_hit_zone = 0xFFFF;
@@ -436,11 +436,11 @@ void *TBoss3Volopt::create(EnemyPlacement *set_data) {
 }
 
 void TBoss3Volopt::run_task() {
-    if (test_actor_flags(0x800) != 0) {
+    if (test_actor_flags(0x800)) {
         queue_destruction();
         return;
     }
-    if (test_actor_flags(0x4000) != 0) {
+    if (test_actor_flags(0x4000)) {
         if (this->add_status_effect_timer(4, -1) <= 0) {
             status_effects[4].clear();
             clear_actor_flags(0x4000);
@@ -524,7 +524,7 @@ void TBoss3Volopt::move_to_arena(s32 phase2) {
     boss3_volopt_spawn_pos.z = z;
     allowed = 0;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (is_local_client_floor_leader() != 0) {
+        if (is_local_client_floor_leader()) {
             allowed = 1;
         }
     } else {
@@ -557,10 +557,10 @@ void TBoss3Volopt::select_phase1_attack() {
     s32 count;
     s32 count_v1;
 
-    if (are_p01s_idle() != 0 && find_nearest_visible_player(this, 0, 400.0f) != 0xFFFF) {
+    if (are_p01s_idle() && find_nearest_visible_player(this, 0, 400.0f) != 0xFFFF) {
     if (attack_delay > 0) {
         attack_delay--;
-    } else if (is_v2_mode() != 0) {
+    } else if (is_v2_mode()) {
         switch (attack_step) {
         case 0:
             found = 0;
@@ -570,7 +570,7 @@ void TBoss3Volopt::select_phase1_attack() {
                 }
             }
             if (found != 0) {
-                if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0() != 0) {
+                if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
                     moves = (s32)(2.0f * random_ratio()) + 2;
                     move_core.init();
                     move_core.header.entity_id = entity_id;
@@ -634,7 +634,7 @@ void TBoss3Volopt::select_phase1_attack() {
                 }
             }
             if (found != 0) {
-                if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0() != 0) {
+                if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
                     moves = (s32)(2.0f * random_ratio()) + 2;
                     move_core_v1.init();
                     move_core_v1.header.entity_id = entity_id;
@@ -695,7 +695,7 @@ void TBoss3Volopt::select_phase1_attack() {
 #pragma fp_contract on
 void TBoss3Volopt::select_phase2_attack() {
     TBoss3VoloptP02 *p02;
-    if (is_p02_idle() == 0) {
+    if (!is_p02_idle()) {
         return;
     }
     if (find_nearest_visible_player(this, 0, 400.0f) == 0xFFFF) {
@@ -709,18 +709,18 @@ void TBoss3Volopt::select_phase2_attack() {
     if (p02 == NULL) {
         return;
     }
-    if (is_v2_mode() != 0) {
+    if (is_v2_mode()) {
         s32 kinds[5];
         f32 thresholds[5];
         f32 total = 0.0f;
         u16 target;
         s32 n = 0;
-        if (p02->can_action_wait() != 0) {
+        if (p02->can_action_wait()) {
             total += 0.27f;
             thresholds[0] = 0.27f;
             kinds[n++] = 0;
         }
-        if (p02->can_action() != 0) {
+        if (p02->can_action()) {
             thresholds[n] = 0.15f + total;
             total += 0.15f;
             kinds[n++] = 1;
@@ -728,12 +728,12 @@ void TBoss3Volopt::select_phase2_attack() {
             total += 0.2f;
             kinds[n++] = 4;
         }
-        if (p02->can_trigger() != 0) {
+        if (p02->can_trigger()) {
             thresholds[n] = 0.18f + total;
             total += 0.18f;
             kinds[n++] = 2;
         }
-        if (p02->can_set_motion() != 0) {
+        if (p02->can_set_motion()) {
             thresholds[n] = 0.2f + total;
             total += 0.2f;
             kinds[n++] = 3;
@@ -762,7 +762,7 @@ void TBoss3Volopt::select_phase2_attack() {
         targetId = target;
         switch (attack_step) {
         case 0:
-            if (p02->can_action_wait() != 0) {
+            if (p02->can_action_wait()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -774,12 +774,12 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 1:
-            if (p02->can_action() != 0 && targetId != 0xFFFF) {
+            if (p02->can_action() && targetId != 0xFFFF) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
                 packet.action = 4;
-                if (is_v2_mode() != 0) {
+                if (is_v2_mode()) {
                     TBoss3VoloptP02::send_random_params();
                 }
                 packet.target_id = target;
@@ -789,7 +789,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 2:
-            if (p02->can_trigger() != 0) {
+            if (p02->can_trigger()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -800,7 +800,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 3:
-            if (p02->can_set_motion() != 0 && target != 0xFFFF) {
+            if (p02->can_set_motion() && target != 0xFFFF) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -812,7 +812,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step = 0;
             return;
         case 4:
-            if (p02->can_action() != 0) {
+            if (p02->can_action()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -826,7 +826,7 @@ void TBoss3Volopt::select_phase2_attack() {
     } else {
         switch (attack_step) {
         case 0:
-            if (p02->can_action_wait() != 0) {
+            if (p02->can_action_wait()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -838,14 +838,14 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 1:
-            if (p02->can_action() != 0) {
+            if (p02->can_action()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
                 if (target != 0xFFFF) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
                     packet.header.entity_id = entity_id;
                     packet.action = 4;
-                    if (is_v2_mode() != 0) {
+                    if (is_v2_mode()) {
                         TBoss3VoloptP02::send_random_params();
                     }
                     packet.target_id = target;
@@ -856,7 +856,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 2:
-            if (p02->can_trigger() != 0) {
+            if (p02->can_trigger()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -867,7 +867,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 3:
-            if (p02->can_set_motion() != 0) {
+            if (p02->can_set_motion()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
                 if (target != 0xFFFF) {
                     TBoss3VoloptActionPacket packet;
@@ -882,7 +882,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step = 0;
             return;
         case 4:
-            if (p02->can_action() != 0) {
+            if (p02->can_action()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -1011,13 +1011,13 @@ void TBoss3Volopt::update_phase1() {
         state = 1;
     case 1:
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
-            if (is_local_client_floor_leader() != 0) {
+            if (is_local_client_floor_leader()) {
                 select_phase1_attack();
             }
         } else {
             select_phase1_attack();
         }
-        if (are_p01s_broken() != 0) {
+        if (are_p01s_broken()) {
             state = 2;
         }
         break;
@@ -1133,13 +1133,13 @@ void TBoss3Volopt::update_phase2() {
         state = 1;
     case 1:
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
-            if (is_local_client_floor_leader() != 0) {
+            if (is_local_client_floor_leader()) {
                 select_phase2_attack();
             }
         } else {
             select_phase2_attack();
         }
-        if (is_dead() != 0) {
+        if (is_dead()) {
             update_phase();
             set_actor_flags(0x800);
             sync_enemy_state(0);
@@ -1177,7 +1177,7 @@ void TBoss3Volopt::spawn_parts() {
         volopt_core_id = get_part_id(0x22);
         TBoss3VoloptCore::create(this, volopt_core_id, get_part_group(0x22));
         volopt_hiraisin_id = get_part_id(0x21);
-        if (is_v2_mode() == 0) {
+        if (!is_v2_mode()) {
             new TBoss3VoloptHiraisin(this, volopt_hiraisin_id, get_part_group(0x21));
         }
         next_action = 1;
@@ -1197,7 +1197,7 @@ BOOL TBoss3Volopt::are_p01s_idle() {
     TBoss3VoloptP01 *p01;
     for (i = 0; i < 6; i++) {
         p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
-        if (p01 != NULL && p01->is_broken() == 0 && p01->is_mode_0() == 0) {
+        if (p01 != NULL && !p01->is_broken() && !p01->is_mode_0()) {
             return 0;
         }
     }
@@ -1206,7 +1206,7 @@ BOOL TBoss3Volopt::are_p01s_idle() {
 
 BOOL TBoss3Volopt::is_p02_idle() {
     TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
-    if (p02 != NULL && p02->is_mode_0() != 0) {
+    if (p02 != NULL && p02->is_mode_0()) {
         return 1;
     }
     return 0;
@@ -1220,7 +1220,7 @@ BOOL TBoss3Volopt::are_p01s_broken() {
     }
     for (i = 0; i < 6; i++) {
         TBoss3VoloptP01 *p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
-        if (p01 != NULL && p01->is_broken() == 0) {
+        if (p01 != NULL && !p01->is_broken()) {
             return 0;
         }
     }
@@ -1243,7 +1243,7 @@ s32 TBoss3Volopt::shuffle_p01_order() {
     count = 0;
     for (i = 0; i < 6; i++) {
         TBoss3VoloptP01 *p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
-        if (p01 != NULL && p01->is_broken() == 0) {
+        if (p01 != NULL && !p01->is_broken()) {
             volopt_p01_order[count] = i;
             count++;
         }
@@ -1300,8 +1300,8 @@ void TBoss3Volopt::push_actors_out(s32 phase2) {
         actor = TObjPlayer::get_player_data(i);
         if (actor == NULL) continue;
         if (actor->bodies == NULL) continue;
-        if (actor->check_value_equals(TOCapsuleAncient01::class_name) != 0) continue;
-        if (actor->check_value_equals(door_vo_ship_class_name) != 0) continue;
+        if (actor->check_value_equals(TOCapsuleAncient01::class_name)) continue;
+        if (actor->check_value_equals(door_vo_ship_class_name)) continue;
         if (!(actor->bodies->flags & 0x20000)) continue;
         if (fabs_float(actor->position.z - center_z) > 1000.0f) {
             Vec pos = *&actor->position;
@@ -1461,7 +1461,7 @@ void handle_6x84_vol_opt_boss_actions(TBoss3VoloptAttackPacket *packet) {
 }
 
 void handle_6x85_vol_opt_phase2_boss_actions(VoloptPhase2Message *message) {
-    if (TBoss3Volopt::is_v2_mode() != 0) {
+    if (TBoss3Volopt::is_v2_mode()) {
         message->swap();
         switch (message->mode) {
         case 0:

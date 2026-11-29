@@ -51,7 +51,7 @@ void TBoss6RockChase::damage_players_in_range() {
     }
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0) {
+        if (TBoss6PlotFalz::is_active(player)) {
             VecCopy(&d, &player->position);
             subtract_vector(&d, &position);
             d.y = 0.0f;

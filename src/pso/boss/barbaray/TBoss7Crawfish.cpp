@@ -94,7 +94,7 @@ void TBoss7Crawfish::register_attack_hits() {
                     break;
                 }
             }
-            if (j == hit_count && obj_is_hit_receivable(entry->target) != 0) {
+            if (j == hit_count && obj_is_hit_receivable(entry->target)) {
                 hits[hit_count].target = entry->target;
                 hits[hit_count].body = entry->body;
                 hit_count++;
@@ -146,11 +146,11 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
 
     if (hit != NULL) {
         target = (TObjChara *)hit->target;
-        if (is_small_variant() != 0) {
+        if (is_small_variant()) {
             if (target->select_melee_contact_body(this, 1.0f) != 0) {
                 target->receive_physical_attack(this, 1.0f);
             }
-        } else if (target->obj_isState2_324() == 0) {
+        } else if (!target->obj_isState2_324()) {
             if (game_difficulty_selection == 3) {
                 if ((3.0517578125e-05f * (f32) rand()) <= 0.5f) {
                     attack.kind = 0x10;
@@ -194,7 +194,7 @@ void TBoss7Crawfish::clear_object_state_exchange() {
 }
 
 void TBoss7Crawfish::check_band_and_destroy() {
-    if (is_passing_frame(14.0f) != 0) {
+    if (is_passing_frame(14.0f)) {
         spawn_ground_effects();
     }
     if (0.0f == get_health()) {
@@ -205,7 +205,7 @@ void TBoss7Crawfish::check_band_and_destroy() {
 void TBoss7Crawfish::advance_to_band_check() { change_state(5); }
 
 void TBoss7Crawfish::update() {
-    if (is_passing_frame(8.0f) != 0) {
+    if (is_passing_frame(8.0f)) {
         spawn_ground_effects();
         spawn_effect(0x39E0D);
     }
@@ -250,12 +250,12 @@ void TBoss7Crawfish::update_attack_state() {
     if (--attack_timer < 0) {
         change_state(1);
     }
-    if ((get_requested_action() == 2) && (is_passing_frame(9.0f) != 0)) {
+    if ((get_requested_action() == 2) && is_passing_frame(9.0f)) {
         CollisionBody *body = bodies;
         if (body->flags & 0x02000000) {
             body->flags &= ~0x02000000;
         }
-        if (is_small_variant() != 0) {
+        if (is_small_variant()) {
             spawn_effect(0x3A80A);
         } else {
             spawn_effect(0x3A80B);
@@ -275,7 +275,7 @@ s32 TBoss7Crawfish::try_move_by_delta(const Vec *delta) {
     next.y = position.y + delta->y;
     next.z = position.z + delta->z;
     if (update_actor_ground_y_at(&next) != 0) {
-        if (is_within_x_limit() != 0) {
+        if (is_within_x_limit()) {
             moved = 1;
             position.x = next.x;
             position.z = next.z;
@@ -322,7 +322,7 @@ void TBoss7Crawfish::change_state(s32 state) {
 }
 
 void TBoss7Crawfish::run_task() {
-    if ((mode != 5) && (test_actor_flags(0x800) != 0)) {
+    if ((mode != 5) && test_actor_flags(0x800)) {
         change_state(4);
     }
     switch (mode) {
@@ -372,7 +372,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     set_requested_action(requested_action);
     add_flags_2e4(2);
     apply_set_data(set);
-    if (is_small_variant() != 0) {
+    if (is_small_variant()) {
         set_param(0x4A);
         bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
@@ -391,7 +391,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     still.y = 0.0f;
     still.x = 0.0f;
     try_move_by_delta(&still);
-    if (is_small_variant() != 0) {
+    if (is_small_variant()) {
         scale.z = 0.8f;
         scale.y = 0.8f;
         scale.x = 0.8f;

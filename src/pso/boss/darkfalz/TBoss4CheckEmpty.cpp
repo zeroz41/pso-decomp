@@ -14,13 +14,13 @@
 const char *TBoss4CheckEmpty::name = "TBoss4CheckEmpty";
 void TBoss4CheckEmpty::render() {  }
 void TBoss4CheckEmpty::run_task() {
-    if (TBoss4DarkFalz::has_instance() != 0) {
+    if (TBoss4DarkFalz::has_instance()) {
         queue_destruction();
         return;
     }
     this->m_wait_frames = (s32) (this->m_wait_frames + 1);
     if ((s32) this->m_wait_frames > 0x5A) {
-        if (TBoss4Thanks::is_door_open_and_ready() != 0) {
+        if (TBoss4Thanks::is_door_open_and_ready()) {
             TBoss4Thanks::create();
             play_area_music((char *)("T1.adx"));
         } else {

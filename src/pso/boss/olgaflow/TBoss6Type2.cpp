@@ -351,7 +351,7 @@ void TBoss6Type2::parse_action_packet(OlgaFlowType2ActionMsg *packet) {
 
 void TBoss6Type2::send_action_packet(s32 action) {
     OlgaFlowType2ActionMsg message;
-    if (plot_falz->is_idle() != 0) {
+    if (plot_falz->is_idle()) {
         message.initialize();
         build_state_packet(&message);
         message.flow.action = action;
@@ -363,7 +363,7 @@ void TBoss6Type2::send_action_packet_if_idle(s32 action, Boss6GridBytes *grid) {
     OlgaFlowType2ActionMsg message;
     const s8 *bytes;
     s32 i;
-    if (plot_falz->is_idle() != 0) {
+    if (plot_falz->is_idle()) {
         message.initialize();
         build_state_packet(&message);
         bytes = &grid->grid_x;
@@ -435,7 +435,7 @@ void TBoss6Type2::update_attack_target() {
         previous_target = target_client;
         target = pick_target_client();
         if (target == 0xFFFF) {
-            if (TBoss6PlotFalz::is_active(get_player_by_client_id(previous_target)) != 0) {
+            if (TBoss6PlotFalz::is_active(get_player_by_client_id(previous_target))) {
                 target = previous_target;
             }
         }
@@ -699,7 +699,7 @@ void TBoss6Type2::run_task() {
     if (handler) {
         (this->*handler)();
     }
-    if (((TBoss6PlotFalz *)plot_falz)->is_idle() != 0) {
+    if (((TBoss6PlotFalz *)plot_falz)->is_idle()) {
         handler = boss6_type2_battle_actions[action_state].idle;
         if (handler) {
             (this->*handler)();
@@ -1045,7 +1045,7 @@ s32 TBoss6Type2::is_active() {
 void TBoss6Type2::update_countdown() {
     TObjPlayer *player;
 
-    if (is_active() != 0) {
+    if (is_active()) {
         update_attack_switch();
     }
     if (switch_timer < 0) {
@@ -1056,7 +1056,7 @@ void TBoss6Type2::update_countdown() {
         }
         if (berserk != 0 && switch_timer == -0x12C) {
             player = get_player_by_client_id(possessed_client);
-            if ((TBoss6PlotFalz::is_active(player) != 0) && (player->mode == 1)) {
+            if (TBoss6PlotFalz::is_active(player) && (player->mode == 1)) {
                 start_countdown_sound_state();
             }
         }
@@ -1069,7 +1069,7 @@ void TBoss6Type2::update_countdown() {
 }
 
 void TBoss6Type2::play_sound_if_no_target() {
-    if (is_target_valid() == 0) {
+    if (!is_target_valid()) {
         play_sound_effect(TBoss6Type2::no_target_sound_ids[TBoss6Type2::find_index_in_table(this->target_attribute_mask)], &position, 0, 1);
     }
 }
@@ -1077,7 +1077,7 @@ void TBoss6Type2::play_sound_if_no_target() {
 void TBoss6Type2::play_phase_sound() {
     s32 sound;
 
-    if (is_target_valid() == 0) {
+    if (!is_target_valid()) {
         switch (variant) {
         case 1:
             sound = 0x6852C;
@@ -1365,7 +1365,7 @@ void TBoss6Type2::apply_rock_hits_to_players() {
                 for (mask = 1, j = 0; j < 4; j++, mask <<= 1) {
                     if (mask & r) {
                         p = get_player_by_client_id(j);
-                        if (TBoss6PlotFalz::is_active((TObjPlayer *)p) != 0) {
+                        if (TBoss6PlotFalz::is_active((TObjPlayer *)p)) {
                             v = this->rock_damage;
                             if (this->berserk != 0) {
                                 v = (s32)((f32)v * this->berserk_damage_scale);
@@ -1396,7 +1396,7 @@ s32 TBoss6Type2::push_players_away(const Vec *target, f32 range) {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_state_1f(pl) == 0) {
+        if (!TBoss6PlotFalz::is_state_1f(pl)) {
             continue;
         }
         VecCopy(&dir, &pl->position);
@@ -1483,7 +1483,7 @@ u16 TBoss6Type2::pick_target_client() {
     if ((s32)berserk == 0) {
         for (i = 0; i < count; i++) {
             id = TBoss6PlotFalz::get_sorted_player(i);
-            if (TBoss6Type2::is_player_in_rock_area(id) == 0) {
+            if (!TBoss6Type2::is_player_in_rock_area(id)) {
                 break;
             }
         }
@@ -1493,7 +1493,7 @@ u16 TBoss6Type2::pick_target_client() {
     } else {
         for (i = count - 1; i >= 0; i--) {
             id = TBoss6PlotFalz::get_sorted_player(i);
-            if (TBoss6Type2::is_player_in_rock_area(id) == 0) {
+            if (!TBoss6Type2::is_player_in_rock_area(id)) {
                 break;
             }
         }
@@ -1682,7 +1682,7 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
     avail = 0;
     for (i = 0; i < 32; i++) {
         avail_tbl[i] = 0;
-        if (TBoss6Rock::is_rock_state_2(i) == 0) {
+        if (!TBoss6Rock::is_rock_state_2(i)) {
             avail_tbl[i] = 1;
             avail++;
         }
@@ -1726,7 +1726,7 @@ void TBoss6Type2::spawn_rocks_around_players() {
     cnt = TLobby::get_game_mode();
     for (i = 0; i < cnt; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(pl) != 0) {
+        if (TBoss6PlotFalz::is_active(pl)) {
             f32 r = 40.0f * (3.0517578e-05f * (f32)rand()) + 10.0f;
             s32 ang = (s32)(65535.0f * (3.0517578e-05f * (f32)rand()));
             VecCopy(&p, &pl->position);
@@ -1751,10 +1751,10 @@ void TBoss6Type2::spawn_rocks_around_players() {
 
 void TBoss6Type2::create_dpbs() {
     create_dpb(this, &position, 150.0f);
-    if (mags[0] != NULL && mags[0]->is_phase_active() != 0) {
+    if (mags[0] != NULL && mags[0]->is_phase_active()) {
         create_dpb(this, &mags[0]->position, 100.0f);
     }
-    if (mags[1] != NULL && mags[1]->is_phase_active() != 0) {
+    if (mags[1] != NULL && mags[1]->is_phase_active()) {
         create_dpb(this, &mags[1]->position, 100.0f);
     }
 }
@@ -1868,7 +1868,7 @@ s32 TBoss6Type2::is_ready_to_attack() {
     if ((s32) this->berserk != 0) {
         return 0;
     }
-    if (is_normal_difficulty() != 0) {
+    if (is_normal_difficulty()) {
         return 0;
     }
     temp = calc_field4f0_delta();
@@ -1975,12 +1975,12 @@ void TBoss6Type2::update_possess_target() {
         pl = get_player_by_client_id(id);
         if (pl == NULL) {
             done = 1;
-        } else if (TBoss6PlotFalz::is_active(pl) == 0) {
+        } else if (!TBoss6PlotFalz::is_active(pl)) {
             VecCopy(&v, &pl->position);
             v.y += 10.0f;
             spawn_flow_soul(this, &v, 0x1E);
             TBoss6EffHyoui::create(possessed_client, 1, 0x1E);
-            if (this->is_target_valid() == 0) {
+            if (!this->is_target_valid()) {
                 play_sound_effect(0x40069E13, &position, 0, 1);
             }
             spawn_particle_effect(&pl->position, 0x36);
@@ -2083,7 +2083,7 @@ void TBoss6Type2::damage_possessed_player() {
     TObjPlayer *p;
     if (possessed_client != 0xFFFF) {
         p = get_player_by_client_id(possessed_client);
-        if (TBoss6PlotFalz::is_active(p) != 0) {
+        if (TBoss6PlotFalz::is_active(p)) {
             s32 r = TBoss6PlotFalz::rand_vary_count(possessed_damage, 0.1f);
             TBoss6PlotFalz::damage_player_hp(possessed_client, r);
             p->actorFlags |= 0x200;
@@ -2093,7 +2093,7 @@ void TBoss6Type2::damage_possessed_player() {
                 v.y += 10.0f;
                 spawn_particle_effect_with_flags(&v, 0x223, 0x40);
             }
-            if (this->is_target_valid() == 0) {
+            if (!this->is_target_valid()) {
                 play_sound_effect(0x4000AD13, 0, 0, 0);
             }
         }

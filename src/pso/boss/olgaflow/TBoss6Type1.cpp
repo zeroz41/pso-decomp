@@ -336,7 +336,7 @@ void TBoss6Type1::load_params(const OlgaFlowActionMsg *message) {
 
 void send_flow_action_if_idle(TBoss6Type1 *boss6_type1, s32 action) {
     OlgaFlowActionMsg message;
-    if (boss6_type1->plot_falz->is_idle() != 0) {
+    if (boss6_type1->plot_falz->is_idle()) {
         message.initialize();
         boss6_type1->set_sync_data(&message);
         message.flow.action = static_cast<s8>(action);
@@ -348,7 +348,7 @@ void TBoss6Type1::send_6xA4_action(s32 t, const Boss6Type1AttackTarget *src) {
     OlgaFlowActionMsg message;
     const s8 *bytes;
     s32 i;
-    if (plot_falz->is_idle() != 0) {
+    if (plot_falz->is_idle()) {
         message.initialize();
         set_sync_data(&message);
         message.flow.action = t;
@@ -386,9 +386,9 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
         v = -v;
     }
     atk->angle = base + v;
-    if ((s32)atk->radius == 0x12 && is_near_center() == 0) return;
+    if ((s32)atk->radius == 0x12 && !is_near_center()) return;
     atk->radius = 0x1C;
-    if (is_high() != 0) {
+    if (is_high()) {
         r = 0.000030517578f * (f32)rand();
         w = 0x12;
         if (r < 0.1f) {
@@ -399,7 +399,7 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
         atk->height = w;
         return;
     }
-    tab = is_low() != 0 ? boss6_type1_low_attack_heights : boss6_type1_mid_attack_heights;
+    tab = is_low() ? boss6_type1_low_attack_heights : boss6_type1_mid_attack_heights;
     u = tab[0];
     if (0.000030517578f * (f32)rand() < 0.5f) {
         u = tab[1];
@@ -439,7 +439,7 @@ void TBoss6Type1::choose_attack() {
     s32 id;
     switch (target_mode) {
     case 0:
-        if (is_near_center() != 0) {
+        if (is_near_center()) {
             send_flow_action_if_idle(this, rand_range_inclusive(5, 6));
             break;
         }
@@ -456,7 +456,7 @@ void TBoss6Type1::choose_attack() {
         break;
     case 1:
         randomize_attack(&s);
-        if (is_low() != 0) {
+        if (is_low()) {
             id = 0x15;
             n = count_matches(0x15, 8);
             if (n == 0 || 0.000030517578f * (f32)rand() < 0.4f / (f32)n) {
@@ -467,7 +467,7 @@ void TBoss6Type1::choose_attack() {
             send_6xA4_action(id, &s);
             break;
         }
-        if (is_high() != 0) {
+        if (is_high()) {
             send_6xA4_action(4, &s);
             break;
         }
@@ -568,7 +568,7 @@ void TBoss6Type1::run_task() {
     if (action != 0) {
         (this->*action)();
     }
-    if (this->plot_falz->is_idle() != 0) {
+    if (this->plot_falz->is_idle()) {
         action = boss6_type1_action_table[this->action_state].idle;
         if (action != 0) {
             (this->*action)();
@@ -986,7 +986,7 @@ void TBoss6Type1::update_beam_attack() {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(p) != 0) {
+        if (TBoss6PlotFalz::is_active(p)) {
             Vec *a = &node_points[8];
             VecCopy(&v, &p->position);
             v.y = 0.0f;
@@ -1122,7 +1122,7 @@ void TBoss6Type1::check_sweep_hits() {
         for (i = 0; i < n; i++) {
             inside = 1;
             TObjPlayer *p = TObjPlayer::get_player_data(i);
-            if (TBoss6PlotFalz::is_active(p) != 0) {
+            if (TBoss6PlotFalz::is_active(p)) {
                 corner[0] = corner[3] = &position;
                 corner[1] = &prev_effect_point;
                 corner[2] = tip;
@@ -1210,7 +1210,7 @@ void TBoss6Type1::check_laser_hits() {
     B.z = laser_scale * (b->z - mid.z) + mid.z;
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(pl) == 0) {
+        if (!TBoss6PlotFalz::is_active(pl)) {
             continue;
         }
         inside = 1;
@@ -1301,7 +1301,7 @@ void TBoss6Type1::damage_players_in_range() {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(p) != 0) {
+        if (TBoss6PlotFalz::is_active(p)) {
             Vec v = p->position;
             v.y = 0.0f;
             if (!(vector_length(&v) > 10.0f)) {
@@ -1357,7 +1357,7 @@ void TBoss6Type1::spawn_grav_ball() {
     f32 r;
     flag = 1;
     pl = get_player_by_client_id(random_factor & 3);
-    if (TBoss6PlotFalz::is_active(pl) != 0) {
+    if (TBoss6PlotFalz::is_active(pl)) {
         VecCopy(&v, &pl->position);
         flag = 0;
         v.y = position.y;

@@ -156,8 +156,8 @@ TBoss6Mag::~TBoss6Mag() {
 void TBoss6Mag::run_task() {
     s32 marker_color;
 
-    if (check_demo_mode() == 0) {
-        if (TBoss6PlotFalz::is_boss_active() == 0) {
+    if (!check_demo_mode()) {
+        if (!TBoss6PlotFalz::is_boss_active()) {
             owner = NULL;
             queue_destruction();
             return;
@@ -708,7 +708,7 @@ void TBoss6Mag::init_with_global_table() {
 }
 
 void TBoss6Mag::update_rotation_ramp() {
-    if ((is_action_ready() == 0) || (is_target_in_front_range() == 0)) {
+    if (!is_action_ready() || !is_target_in_front_range()) {
         ramp.charge = 0.0f;
         ramp.aim += -0.06666667f;
         if (ramp.aim < 0.0f) {
@@ -720,7 +720,7 @@ void TBoss6Mag::update_rotation_ramp() {
             ramp.charge = 1.0f;
         }
         if (1.0f == ramp.charge) {
-            if (is_local_client_floor_leader() != 0) {
+            if (is_local_client_floor_leader()) {
                 if (owner != NULL) {
                     if (owner->get_rotation_timer() == 0) {
                         spawn_falling_rocks();
@@ -964,7 +964,7 @@ void TBoss6Mag::update_state_effects() {
     case 24:
     case 25:
     case 26:
-        if (is_phase_active() != 0) {
+        if (is_phase_active()) {
             ensure_particle_emitter(1);
         } else {
             destroy_part_object(1);
@@ -983,7 +983,7 @@ void TBoss6Mag::update_state_effects() {
         destroy_part_object(2);
         break;
     }
-    if (!(frame_counter & 0x1F) && owner->is_active() != 0) {
+    if (!(frame_counter & 0x1F) && owner->is_active()) {
         spawn_particle_effect_with_flags(&position, 0x224, 0x2040);
     }
 }

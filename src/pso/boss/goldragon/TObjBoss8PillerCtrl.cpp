@@ -53,7 +53,7 @@ void TObjBoss8PillerCtrl::run_task() {
             if (step->y & 1) {
                 v.z += -21.65f;
             }
-            if (is_outside_arena(&v) == 0) {
+            if (!is_outside_arena(&v)) {
                 new TObjBoss8Piller(tl_05, &v, 100.0f, piller_arg);
             }
             step++;

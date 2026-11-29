@@ -430,7 +430,7 @@ TObjBoss1MokoHill_SoloM::TObjBoss1MokoHill_SoloM(TObject *parent, Vec *position,
     travel_distance = 0.0f;
     base_height = -30.0f;
     height = -30.0f;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         v2_mode = 1;
     } else {
         v2_mode = 0;
@@ -588,7 +588,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     pad_3C = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = 0;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         v2_mode = 1;
     } else {
         v2_mode = 0;

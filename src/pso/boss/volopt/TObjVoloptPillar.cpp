@@ -116,7 +116,7 @@ void TObjVoloptPillar::run_task() {
                     if (target == NULL) {
                         break;
                     }
-                    if (obj_is_hit_receivable(target) != 0) {
+                    if (obj_is_hit_receivable(target)) {
                         DirectAttackPayload attack = volopt_pillar_attack;
                         attack.power = TBoss3VoloptP02::get_int_param(1);
                         target->receive_direct_attack((TObjBase *)owner, attack, NULL, -1, -1);

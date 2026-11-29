@@ -9,7 +9,7 @@
 
 
 s32 attack_target_history_add(AreaAttackHistory *history, TObjChara *target) {
-    if (pointer_buffer_has_space(history) != 0 && attack_target_history_contains(history, target) == 0) {
+    if (pointer_buffer_has_space(history) && !attack_target_history_contains(history, target)) {
         push_attack_target_entry(history, target);
         return 1;
     }

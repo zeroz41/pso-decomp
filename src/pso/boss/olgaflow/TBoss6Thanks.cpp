@@ -118,7 +118,7 @@ int TBoss6Thanks::is_player_near() {
     r = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && TBoss6PlotFalz::is_active(p) != 0 &&
+        if (p != NULL && TBoss6PlotFalz::is_active(p) &&
             xyz_distance(&p->position, &boss6_thanks_position) <= r) {
             return 1;
         }
@@ -172,7 +172,7 @@ void TBoss6Thanks::advance_thanks_state() {
     }
 }
 
-void TBoss6Thanks::mark_done() { if (is_player_near() != 0) { this->next_motion = 1; this->state = 1; } }
+void TBoss6Thanks::mark_done() { if (is_player_near()) { this->next_motion = 1; this->state = 1; } }
 
 void TBoss6Thanks::run_task() {
   f32 lim;
@@ -238,7 +238,7 @@ void *TBoss6Thanks::create() {
 }
 
 s32 TBoss6Thanks::is_ship_door_ready() {
-    if ((check_ship_door() != 0) && (was_thanks_shown() == 0)) {
+    if (check_ship_door() && !was_thanks_shown()) {
         return 1;
     }
     return 0;
@@ -247,7 +247,7 @@ s32 TBoss6Thanks::is_ship_door_ready() {
 s32 is_boss6_ship_door_open(void) { return TBoss6Thanks::check_ship_door(); }
 
 s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
-    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || (any_player_has_listed_equipment() == 0)) {
+    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }
     TBoss6Thanks::dispatch_darkfalz_phase();
@@ -259,7 +259,7 @@ s32 any_player_has_listed_equipment(void) {
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
-        if (pl != NULL && TBoss6PlotFalz::is_active(pl) != 0) {
+        if (pl != NULL && TBoss6PlotFalz::is_active(pl)) {
             s32 j;
             for (j = 0; j < 10; j++) {
                 const u8 *e = listed_equipment_table[j];

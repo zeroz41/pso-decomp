@@ -228,7 +228,7 @@ f32 normalize_vector_safe(Vec *vector) {
     length = 0.0f;
     if (0.0f != vec_squared_length(vector)) {
         length = normalize_vector(vector);
-        if (is_float_nonfinite(length) != 0) {
+        if (is_float_nonfinite(length)) {
             vector->x = length = 0.0f;
             vector->y = length;
             vector->z = length;
@@ -255,7 +255,7 @@ f32 normalize_vector_xz(Vec *vector) {
     length_sq = (x * x) + (z * z);
     if (0.0f != length_sq) {
         inv_length = 1.0f / newton_sqrtf(length_sq);
-        if (is_float_nonfinite(inv_length) != 0) {
+        if (is_float_nonfinite(inv_length)) {
             vector->x = 0.0f;
             vector->z = 0.0f;
             return 0.0f;
@@ -799,13 +799,13 @@ s32 take_snapshot(void) {
     f32 t;
 
     if (get_main_phase() == MAIN_PHASE_ONLINE &&
-        (is_boss_area() != 0 || is_quest_active() != 0 || get_quest_vm_download_server() != 0)) {
+        (is_boss_area() || is_quest_active() || get_quest_vm_download_server() != 0)) {
         return 0;
     }
     if (TQuestListVM::get_quest_bin() != NULL) {
         return 0;
     }
-    if (TCameraCtrl::is_view_override_active() != 0) {
+    if (TCameraCtrl::is_view_override_active()) {
         return 0;
     }
     if (is_split_screen()) {
@@ -815,7 +815,7 @@ s32 take_snapshot(void) {
         return 0;
     }
     pad = get_pad_slot(0x12);
-    if (test_previous_buttons_packed(&controller_physical_port_bank.controllers[3], 0x20000) != 0) {
+    if (test_previous_buttons_packed(&controller_physical_port_bank.controllers[3], 0x20000)) {
         if (boss2_tunnel_state_flag == 0) {
             move_snapshot_frame();
             draw_snapshot_capture_overlay();
@@ -856,7 +856,7 @@ s32 take_snapshot(void) {
     copy_screen_to_texture(mode, &snapshot_frame_center);
     set_display_copy_filter(filter);
     render_tick();
-    if (tmp_buf_is_free() != 0) {
+    if (tmp_buf_is_free()) {
         frame = (SnapshotFrameBuffer *)tmp_buf_use_req(buffer_owner);
         p = (u8 *)frame;
         sum = (u32 *)p;
@@ -1312,11 +1312,11 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
         win->render();
         end_effect_render();
         if (frames >= 6.0) {
-            if (test_pressed_buttons_packed(pad, 2) != 0 || frames >= 0x78) {
+            if (test_pressed_buttons_packed(pad, 2) || frames >= 0x78) {
                 result = 0;
                 break;
             }
-            if (test_pressed_buttons_packed(pad, 4) != 0) {
+            if (test_pressed_buttons_packed(pad, 4)) {
                 result = 1;
                 break;
             }

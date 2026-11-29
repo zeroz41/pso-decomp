@@ -224,9 +224,9 @@ void TBoss3VoloptMonitor::run_task() {
         run_demo_task();
         return;
     }
-    if (is_actor_dead() != 0) {
+    if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512() != 0) {
+    } else if (test_flag30_512()) {
         run_hit_reaction();
     }
     if (mode != next_action) {
@@ -239,7 +239,7 @@ void TBoss3VoloptMonitor::run_task() {
     }
     dispatch_state();
     update_prev_position();
-    if (test_actor_flags(0x800) == 0) {
+    if (!test_actor_flags(0x800)) {
         copy_position();
         submit_cursor_candidate(this, -1);
         minimap_render_dot(&position, -0x5DB4, 1, 0);

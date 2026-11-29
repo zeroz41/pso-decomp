@@ -322,10 +322,10 @@ void TBoss3VoloptP02::run_task() {
     node_44_color[4] = (s8)fabs_float(wave * pulse_color[2]);
     pulse_angle += pulse_speed;
     if (check_demo_mode() != 1) {
-        if (is_actor_dead() != 0) {
+        if (is_actor_dead()) {
             run_death_reaction();
-        } else if (test_flag30_512() != 0) {
-            if (TBoss3Volopt::is_v2_mode() != 0) {
+        } else if (test_flag30_512()) {
+            if (TBoss3Volopt::is_v2_mode()) {
                 distribute_part_damage();
                 actorFlags &= ~0x200;
                 position.y = 0.0f;
@@ -333,7 +333,7 @@ void TBoss3VoloptP02::run_task() {
                 run_hit_reaction();
             }
         }
-        if (test_actor_flags(0x4000) != 0) {
+        if (test_actor_flags(0x4000)) {
             if (this->add_status_effect_timer(4, -1) <= 0) {
                 status_effects[4].clear();
                 clear_actor_flags(0x4000);
@@ -405,7 +405,7 @@ void TBoss3VoloptP02::render() {
 }
 
 void TBoss3VoloptP02::set_action(u16 target_id) {
-    if ((test_actor_flags(0x800) == 0) && !(behavior_flags & 0x20000) && (mode != 2)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 2)) {
         check_and_notify();
         targetId = target_id;
         behavior_flags &= ~1;
@@ -414,7 +414,7 @@ void TBoss3VoloptP02::set_action(u16 target_id) {
 }
 
 void TBoss3VoloptP02::check_and_trigger() {
-    if ((test_actor_flags(0x800) == 0) && !(behavior_flags & 0x40000)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x40000)) {
         check_and_notify();
         behavior_flags &= ~1;
         this->update_if_active(0xB);
@@ -422,7 +422,7 @@ void TBoss3VoloptP02::check_and_trigger() {
 }
 
 void TBoss3VoloptP02::set_motion(u16 target_id) {
-    if ((test_actor_flags(0x800) == 0) && !(behavior_flags & 0x10000) && (mode != 9)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x10000) && (mode != 9)) {
         targetId = target_id;
         behavior_flags &= ~1;
         this->update_if_active(9);
@@ -430,7 +430,7 @@ void TBoss3VoloptP02::set_motion(u16 target_id) {
 }
 
 void TBoss3VoloptP02::set_action_wait(u16 target_id) {
-    if ((test_actor_flags(0x800) == 0) && !(behavior_flags & 0x80000) && (mode != 0xA)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x80000) && (mode != 0xA)) {
         check_and_notify();
         if (target_id != 0xFFFF) {
             targetId = target_id;
@@ -549,7 +549,7 @@ void TBoss3VoloptP02::update_attack() {
         }
         collect_targets_in_arc();
         rebuild_parts();
-        if (is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(15.0f)) {
             play_sound_effect(0x4003A818, &position, 0, 0);
         }
         break;
@@ -602,7 +602,7 @@ void TBoss3VoloptP02::update_attack() {
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
         if (--timer <= 0) {
             destroy_children();
-            if (TBoss3Volopt::is_v2_mode() != 0) {
+            if (TBoss3Volopt::is_v2_mode()) {
                 timer = wave_delays[wave_index];
             } else {
                 timer = 0x14;
@@ -612,7 +612,7 @@ void TBoss3VoloptP02::update_attack() {
         break;
     case 7:
         if (--timer <= 0) {
-            if (TBoss3Volopt::is_v2_mode() != 0) {
+            if (TBoss3Volopt::is_v2_mode()) {
                 timer = 0;
             } else {
                 timer = 5;
@@ -846,7 +846,7 @@ void TBoss3VoloptP02::update_back_attack() {
         break;
     case 2:
         advance_animation();
-        if (is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(15.0f)) {
             play_sound_effect(0x4003A811, &position, 0, 0);
         }
         if (this->frame >= 22.0f) {
@@ -892,7 +892,7 @@ void TBoss3VoloptP02::update_back_attack() {
         break;
     case 6:
         advance_animation();
-        if (is_passing_frame(35.0f) != 0) {
+        if (is_passing_frame(35.0f)) {
             play_sound_effect(0x4003A312, &position, 0, 0);
         }
         if (this->action_flags != 4) {
@@ -921,7 +921,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
         f32 f;
         f32 t;
         advance_animation();
-        if (is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(20.0f)) {
             play_sound_effect(0x4003A80B, &position, 0, 0);
         }
         t = 0.083333336f * (this->frame - 18.0f);
@@ -1081,7 +1081,7 @@ void TBoss3VoloptP02::update_death_sequence() {
             trigger_dell_biter_events(&body_center);
             refresh_lobby_state();
             volopt_death_active = 1;
-            if (TBoss3Volopt::is_death_active() != 0) {
+            if (TBoss3Volopt::is_death_active()) {
                 send_entity_set_flags();
             }
             TBoss3Volopt::update_phase();
@@ -1503,7 +1503,7 @@ void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message 
 }
 
 void TBoss3VoloptP02::apply_hit_reaction(f32 delay) {
-    if ((test_actor_flags(0x800) == 0) && !(behavior_flags & 0x20000) && (mode != 0xC)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 0xC)) {
         check_and_notify();
         ring_radius = 55.0f + delay;
         behavior_flags &= ~1;
@@ -1544,7 +1544,7 @@ void TBoss3VoloptP02::update_ring_attack() {
             timer = 0x1E;
             state = 2;
         }
-        if (is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(15.0f)) {
             play_sound_effect(0x4003A818, &position, 0, 0);
         }
         break;
