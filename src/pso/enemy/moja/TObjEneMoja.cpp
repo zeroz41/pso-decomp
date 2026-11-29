@@ -372,7 +372,7 @@ void TObjEneMoja::render() {
     s32 draw;
     s32 id;
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     vis = this->classify_actor_view_detail(250.0f, 500.0f, 30.0f);
@@ -1236,7 +1236,7 @@ void TObjEneMoja::update_attack_jump() {
                         f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                         p->apply_knockback_from_attacker(this, damage);
                     }
-                    if (d <= 10000.0f && is_split_screen() == 0 && local_client_id == (u16)p->get_entity_id()) {
+                    if (d <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(0);
                     }
                 }

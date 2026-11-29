@@ -219,7 +219,7 @@ void *TOTrapAncient02::create(ObjectSetData *set_data) {
 void TOTrapAncient02::render() {
     if (TMainTask::get_render_pass() != 1) {
         visible = update_object_view_visibility(400.0f, 20.0f);
-        if (visible == 1 && (particle_tev == 0 || is_split_screen() != 0 || TDeferredRenderQueue::enqueue_in_instance(this) == 0)) {
+        if (visible == 1 && (particle_tev == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0)) {
             set_draw_list_mask(3);
             if (particle_tev != 0) {
                 render_particle_chain();

@@ -112,7 +112,7 @@ void TCameraCtrl::set_target_coords(int x, int y) { TCameraCtrl::viewport_x = x;
 void TCameraCtrl::set_target(int width, int height) { TCameraCtrl::viewport_width = width; TCameraCtrl::viewport_height = height; }
 int TCameraCtrl::get_camera_id() { return TCameraCtrl::camera_id; }
 
-int TCameraCtrl::get_view_count() { return camera_split_screen_selector; }
+int TCameraCtrl::get_view_count() { return split_screen_view_count; }
 
 const CharacterSelectionRequest *get_character_select_request_buffer(void) {
     return &chr_select_request_buffer;
@@ -284,7 +284,7 @@ void TCameraCtrl::run_task() {
         ninja_camera.vz = dir.z;
         vector_length(&dir);
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (TCameraCtrl::view_state.controller == 5) {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[TCameraCtrl::get_camera_no()]);
             for (i = 1; i < 4; i++) {
@@ -331,7 +331,7 @@ void TCameraCtrl::calc_axes_from_angles(saddr unused_angle, saddr pitch, saddr y
 #pragma pop
 
 void TCameraCtrl::render() {
-    if ((is_split_screen() == 0) && (TMainTask::get_render_pass() != 1)) {
+    if (!is_split_screen() && (TMainTask::get_render_pass() != 1)) {
         if (view_updated == 0) {
             setup_default_view(NULL);
         }
@@ -374,7 +374,7 @@ void TCameraCtrl::update_active_controller() {
     s32 camera_no;
     if (TCameraCtrl::view_state.controller != 0) {
         camera_no = 0;
-    } else if (is_split_screen() != 0) {
+    } else if (is_split_screen()) {
         camera_no = TCameraCtrl::get_camera_no();
     } else {
         camera_no = 0;
@@ -391,7 +391,7 @@ void TCameraCtrl::update_active_controller() {
         }
         apply_camera_controller_pose(controller);
         snap = 0;
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             if (((TCameraCtrl::view_state.flags & 0x20) || (TCameraCtrl::view_state.flags & 0x800)) && !(TCameraCtrl::view_state.flags & (0x1000 << camera_no))) {
                 snap = 1;
                 TCameraCtrl::view_state.flags &= -0x1001 << camera_no;
@@ -420,7 +420,7 @@ void TCameraCtrl::update_active_controller() {
         }
         set_perspective_projection_from_fov(fov, 1.1333334f, 1.0f, 21000.0f);
         controller->post_update_view();
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             view_yaw[0] = yaw;
         }
     }
@@ -498,7 +498,7 @@ void reset_cameras_to_actor(TObjPlayer *actor, s32 view_unused) {
     }
     entity_id = (u16)((TObjBase *)actor)->get_entity_id();
     id = entity_id;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         view = 0;
     } else {
         const CharacterSelectionRequest *request = get_character_select_request_buffer();
@@ -514,12 +514,12 @@ void reset_cameras_to_actor(TObjPlayer *actor, s32 view_unused) {
     }
     controller = camera_controller_registry[TCameraCtrl::view_state.controller + view];
     if (controller != NULL) {
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             camera_ctrl_instance->focus_actor = actor;
         }
         controller->set_target(actor);
         controller->reset_to_actor(actor);
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             TCameraCtrl::view_state.flags |= 0x800;
             if (is_boss_area() == 0) {
                 TCameraCtrl::view_state.flags |= 0x1000;
@@ -589,7 +589,7 @@ void TCameraCtrl::cycle_spectate_target() {
     s8 tries;
     u16 slot;
     s32 i;
-    if (is_split_screen() != 0 || is_quest_active() != 0) {
+    if (is_split_screen() || is_quest_active() != 0) {
         return;
     }
     pad = &controller_input_state.controllers[1];
@@ -750,7 +750,7 @@ s32 restore_player_cameras(void) {
         }
         TCameraCtrl::view_state.flags |= 0x20;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         for (client = 0; client < 4; client++) {
             player = get_player_by_client_id(client);
             if (player != NULL) {
@@ -814,7 +814,7 @@ void TCameraCtrl::update_pose_smoothing() {
         TCameraCtrl::clear_pose_snap_flags();
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         view = TCameraCtrl::get_camera_no();
         approach_camera_vector(&split_pos[view], &eye, eye_rate);
         VecCopy(&pos, &split_pos[view]);
@@ -838,7 +838,7 @@ void TCameraCtrl::update_position() {
     look.x = pos.x;
     look.y = pos.y;
     look.z = pos.z;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         view = TCameraCtrl::get_camera_no();
         split_look[view].x = pos.x;
         split_look[view].y = pos.y;
@@ -855,7 +855,7 @@ void TCameraCtrl::update_target_smoothing() {
     look.x = pos.x;
     look.y = pos.y;
     look.z = pos.z;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         view = TCameraCtrl::get_camera_no();
         split_look[view].x = pos.x;
         split_look[view].y = pos.y;
@@ -873,7 +873,7 @@ void TCameraCtrl::clamp_to_target_obstruction(TCameraController *controller) {
     CsnHit *hit;
     s32 *hit_flag;
     n = TCameraCtrl::get_camera_no();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         hit_flag = &split_obstructed[n];
     } else {
         hit_flag = &obstructed;
@@ -881,7 +881,7 @@ void TCameraCtrl::clamp_to_target_obstruction(TCameraController *controller) {
     if (*hit_flag == 0) {
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         hit = csnVector(&split_tgt[n], &split_pos[n], 0x901);
     } else {
         hit = csnVector(&tgt, &pos, 0x901);
@@ -889,7 +889,7 @@ void TCameraCtrl::clamp_to_target_obstruction(TCameraController *controller) {
     if (hit == NULL) {
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         split_pos[n].x = hit->contact->point.x;
         split_pos[n].y = hit->contact->point.y;
         split_pos[n].z = hit->contact->point.z;
@@ -899,7 +899,7 @@ void TCameraCtrl::clamp_to_target_obstruction(TCameraController *controller) {
         pos.y = hit->contact->point.y;
         pos.z = hit->contact->point.z;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         split_look[n].x = split_pos[n].x + hit->contact->normal.x;
         split_look[n].y = split_pos[n].y + hit->contact->normal.y;
         split_look[n].z = split_pos[n].z + hit->contact->normal.z;
@@ -915,7 +915,7 @@ void TCameraCtrl::resolve_anchor_obstruction(TCameraController *controller) {
     s32 n;
     s32 *hit_flag;
     CsnHit *hit;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         n = TCameraCtrl::get_camera_no();
         hit_flag = &split_obstructed[n];
         hit = csnVector(&split_look[n], &eye, 0x901);
@@ -924,7 +924,7 @@ void TCameraCtrl::resolve_anchor_obstruction(TCameraController *controller) {
         hit_flag = &obstructed;
     }
     if (hit != NULL) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             n = TCameraCtrl::get_camera_no();
             d.x = eye.x - split_look[n].x;
             d.y = eye.y - split_look[n].y;
@@ -937,7 +937,7 @@ void TCameraCtrl::resolve_anchor_obstruction(TCameraController *controller) {
         if (0.0f != vector_length(&d)) {
             normalize_vector(&d);
         }
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             n = TCameraCtrl::get_camera_no();
             split_look[n].x = hit->contact->point.x - d.x;
             split_look[n].y = hit->contact->point.y - d.y;
@@ -949,7 +949,7 @@ void TCameraCtrl::resolve_anchor_obstruction(TCameraController *controller) {
         }
         *hit_flag = 1;
     } else {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             n = TCameraCtrl::get_camera_no();
             VecCopy(&split_look[n], &split_pos[n]);
         } else {
@@ -1084,7 +1084,7 @@ void TCameraCtrl::create() {
     new TCameraCtrl(tl_camera);
 }
 const f32 (*TCameraCtrl::get_view_matrix())[4] {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (main_task.get_task_flags() & 1) {
             return TCameraCtrl::view_matrices[TCameraCtrl::get_view_count() - 1].m;
         }
@@ -1094,7 +1094,7 @@ const f32 (*TCameraCtrl::get_view_matrix())[4] {
 }
 
 void TCameraCtrl::apply_split_screen_view_matrix() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (main_task.get_task_flags() & 1) {
             premultiply_matrix(NULL, TCameraCtrl::view_matrices[TCameraCtrl::get_view_count() - 1].m);
             return;
@@ -1106,7 +1106,7 @@ void TCameraCtrl::apply_split_screen_view_matrix() {
 }
 void TCameraCtrl::transform_to_view(const Vec *src, Vec *dst) {
     push_matrix();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         premultiply_matrix(NULL, TCameraCtrl::view_matrices[TCameraCtrl::get_camera_no()].m);
     } else {
         premultiply_matrix(NULL, TCameraCtrl::view_matrix.m);
@@ -1120,7 +1120,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
     s32 index;
     TObjPlayer *actor;
     TCameraController *controller;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         id = 0xFFFF;
         if (view < 0) {
             index = view;
@@ -1146,7 +1146,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
 }
 
 void TCameraCtrl::restore_full_screen_view() {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         TCameraCtrl::saved_view_params.copy_view_state(&TCameraCtrl::view_params);
         set_screen_center(320.0f, 240.0f);
         GXSetScissorBoxOffset(0, 0);
@@ -1162,7 +1162,7 @@ void CameraViewParams::copy_view_state(const CameraViewParams *src) {
 void TCameraCtrl::restore_saved_view() {
     f32 offset_x;
     f32 offset_y;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         TCameraCtrl::view_params.copy_view_state(&TCameraCtrl::saved_view_params);
         offset_x = -(TCameraCtrl::view_params.screen.projection.center_x - 320.0f);
         offset_y = -(TCameraCtrl::view_params.screen.projection.center_y - 240.0f);
@@ -1197,7 +1197,7 @@ void CameraViewParams::set_fullscreen_defaults() {
 }
 
 f32 TCameraCtrl::get_view_scale() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (TCameraCtrl::get_camera_id() == 2) {
             return 1.0f;
         }
@@ -1207,7 +1207,7 @@ f32 TCameraCtrl::get_view_scale() {
 }
 
 f32 TCameraCtrl::get_fov() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (TCameraCtrl::get_camera_id() == 2) {
             return 1.0f;
         }
@@ -1264,7 +1264,7 @@ void TCameraCtrl::set_fullscreen_viewport() {
 }
 
 f32 TCameraCtrl::get_split_offset(s32 view) {
-    if ((is_split_screen() != 0) && (TCameraCtrl::get_camera_id() == 2)) {
+    if (is_split_screen() && (TCameraCtrl::get_camera_id() == 2)) {
         if (view == 0) {
             return 106.0f;
         }
@@ -1289,7 +1289,7 @@ u16 TCameraCtrl::get_nth_view_player_id(s32 n) {
     const CharacterSelectionRequest *request;
     s32 i;
     s32 v;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         return local_client_id;
     }
     request = get_character_select_request_buffer();
@@ -1310,7 +1310,7 @@ s32 TCameraCtrl::get_split_screen_view_index(u16 id) {
     s32 n = 0;
     const CharacterSelectionRequest *request;
     s32 i;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         return 0;
     }
     request = get_character_select_request_buffer();

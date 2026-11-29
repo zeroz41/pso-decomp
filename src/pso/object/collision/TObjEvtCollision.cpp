@@ -23,7 +23,7 @@ s32 TObjEvtCollision::is_any_player_in_range(f32 range_sq) {
     TObjPlayer *player;
     TObjPlayer *local_player;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         for (i = 0; i < 4; i += 1) {
             player = static_cast<TObjPlayer *>(get_player_by_client_id(i));
             if ((player != NULL) && (xyz_distance_squared(&player->position, &position) < range_sq)) {

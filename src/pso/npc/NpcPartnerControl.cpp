@@ -2,9 +2,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/map/Episode.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/npc/TNpcPlayer.h"
-#include "pso/network/TLobby.h"
 #include "pso/technique/TTecReverser.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
@@ -548,27 +548,28 @@ void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
     npc_player_ai_templates[index].copy(this);
 }
 
-// Where prepare_hospital_return sends the NPC partners; indexed by TLobby::get_episode().
+// Where prepare_hospital_return sends the NPC partners; indexed by get_episode(). The same spot in
+// both episodes, unlike the player's own hospital return spot.
 static const Vec npc_hospital_return_positions[EPISODE_COUNT] = {{214.0f, 0.0f, -236.0f}, {214.0f, 0.0f, -236.0f}};
 static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {0x8000, 0x8000};
-// Where prepare_guild_return sends the NPC partners; indexed by TLobby::get_episode().
+// Where prepare_guild_return sends the NPC partners; indexed by get_episode().
 static const Vec npc_guild_return_positions[EPISODE_COUNT] = {{200.0f, 0.0f, 320.0f}, {30.0f, 0.0f, 212.0f}};
 static const s32 npc_guild_return_yaws[EPISODE_COUNT] = {0xE400, 0xC000};
 
 const Vec *get_npc_hospital_return_position() {
-    return &npc_hospital_return_positions[TLobby::get_episode()];
+    return &npc_hospital_return_positions[get_episode()];
 }
 
 s32 get_npc_hospital_return_yaw() {
-    return npc_hospital_return_yaws[TLobby::get_episode()];
+    return npc_hospital_return_yaws[get_episode()];
 }
 
 const Vec *get_npc_guild_return_position() {
-    return &npc_guild_return_positions[TLobby::get_episode()];
+    return &npc_guild_return_positions[get_episode()];
 }
 
 s32 get_npc_guild_return_yaw() {
-    return npc_guild_return_yaws[TLobby::get_episode()];
+    return npc_guild_return_yaws[get_episode()];
 }
 
 TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {

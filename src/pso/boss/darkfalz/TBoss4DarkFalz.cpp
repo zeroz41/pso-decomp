@@ -343,7 +343,7 @@ int TBoss4DarkFalz::is_online_or_split_screen() {
     u8 result;
 
     result = 0;
-    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen()) {
         result = 1;
     }
     return result;
@@ -525,7 +525,7 @@ void TBoss4DarkFalz::handle_defeat() {
     TObjPlayer *p;
 
     spawn_defeat_effects();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         distribute_experience();
     } else {
         p = get_player_by_client_id((u16)local_client_id);
@@ -720,7 +720,7 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
     }
     end_player_camera_pans();
     restore_player_cameras();
-    if (TBoss4DarkFalz::is_online_or_split_screen() == 0) {
+    if (!TBoss4DarkFalz::is_online_or_split_screen()) {
         stop_audio_streams();
     }
     object = fade;

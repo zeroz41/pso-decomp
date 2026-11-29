@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "pso/map/FloorMapSelection.h"
-#include "pso/network/TLobby.h"
+#include "pso/map/Episode.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -304,11 +304,11 @@ extern const ChallengeBossWarpDestinationTable challenge_boss_warp_destination_t
 
 int selected_episode;
 s32 pending_story_episode = EPISODE_NONE;
-// The episode restore_story_select restores; EPISODE_NONE until save_story_select saves one.
-int story_select_current = EPISODE_NONE;
-void restore_story_select() { selected_episode = story_select_current; }
+// EPISODE_NONE until save_story_select saves one.
+int saved_story_episode = EPISODE_NONE;
+void restore_story_select() { selected_episode = saved_story_episode; }
 
-void save_story_select() { story_select_current = selected_episode; }
+void save_story_select() { saved_story_episode = selected_episode; }
 
 s32 get_boss_warp_destination(void) {
     BossWarpDestinationTable a = boss_warp_destination_table;
@@ -316,11 +316,12 @@ s32 get_boss_warp_destination(void) {
     if (get_game_play_mode() == 1) {
         return b.by_area[get_current_floor_area()];
     }
-    s32 episode = TLobby::get_episode();
+    s32 episode = get_episode();
     s32 floor = get_current_floor();
     return a.by_episode[episode][floor];
 }
 
+// The floor accessors from here on check only the upper bound: a negative floor indexes before floor_map_registry.
 saddr get_floor_area(s32 floor) {
     FloorMapSelection buf;
 

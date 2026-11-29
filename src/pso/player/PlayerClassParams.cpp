@@ -1,4 +1,5 @@
 #include "pso/player/PlayerAttackParams.h"
+#include "pso/map/Episode.h"
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerLevelTable.h"
 #include "pso/item/InventoryEntryCopy.h"
@@ -48,51 +49,51 @@ extern const Vec *guild_return_position_table_by_episode[];
 s32 TObjPlayer::get_getup_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (obj_isState3_324() != 0) {
-            return player_getup_protection_ticks_table_flagged[game_difficulty_selection];
+            return getup_protection_ticks_online_flagged[game_difficulty_selection];
         }
-        return player_getup_protection_ticks_table[game_difficulty_selection];
+        return getup_protection_ticks_online[game_difficulty_selection];
     }
     if (obj_isState3_324() != 0) {
-        return getup_protection_ticks_table_b[game_difficulty_selection];
+        return getup_protection_ticks_offline_flagged[game_difficulty_selection];
     }
-    return getup_protection_ticks_table_a[game_difficulty_selection];
+    return getup_protection_ticks_offline[game_difficulty_selection];
 }
 
 s32 TObjPlayer::get_hurt_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         if (obj_isState3_324() != 0) {
-            return hurt_protection_ticks_table[game_difficulty_selection];
+            return hurt_protection_ticks_online_flagged[game_difficulty_selection];
         }
-        return player_hurt_protection_ticks_table_online[game_difficulty_selection];
+        return hurt_protection_ticks_online[game_difficulty_selection];
     }
     if (obj_isState3_324() != 0) {
-        return player_hurt_protection_ticks_table_flagged[game_difficulty_selection];
+        return hurt_protection_ticks_offline_flagged[game_difficulty_selection];
     }
-    return player_hurt_protection_ticks_table[game_difficulty_selection];
+    return hurt_protection_ticks_offline[game_difficulty_selection];
 }
 
 s32 TObjPlayer::get_offline_city_arrival_yaw() {
-    return offline_city_arrival_yaws[TLobby::get_episode()];
+    return offline_city_arrival_yaws[get_episode()];
 }
 
 const Vec *TObjPlayer::get_offline_city_arrival_position() {
-    return &offline_city_arrival_positions[TLobby::get_episode()];
+    return &offline_city_arrival_positions[get_episode()];
 }
 
 s32 TObjPlayer::get_guild_return_yaw() {
-    return guild_return_yaw_by_episode[TLobby::get_episode()];
+    return guild_return_yaw_by_episode[get_episode()];
 }
 
 const Vec *TObjPlayer::get_guild_return_position() {
-    return guild_return_position_table_by_episode[TLobby::get_episode()] + this->get_entity_id();
+    return guild_return_position_table_by_episode[get_episode()] + this->get_entity_id();
 }
 
 s32 TObjPlayer::get_hospital_yaw() {
-    return hospital_yaw_by_episode[TLobby::get_episode()];
+    return hospital_yaw_by_episode[get_episode()];
 }
 
 u8 *TObjPlayer::get_hospital_position() {
-    return (u8 *)hospital_position_table_by_episode[TLobby::get_episode()] + (this->get_entity_id() * 0xC);
+    return (u8 *)hospital_position_table_by_episode[get_episode()] + (this->get_entity_id() * 0xC);
 }
 
 const TPlyInventoryItem *get_class_starting_inventory(s8 cls) {
@@ -117,8 +118,8 @@ s32 TObjPlayer::get_footstep_floor_index() {
     const s32 (*table)[5];
     area = get_current_floor_area();
     table = player_footstep_floor_table[classify_action_state()];
-    if (area == 0xE && TBoss4DarkFalz::get_instance_count() == 0) {
-        area = 1;
+    if (area == AREA_DARK_FALZ && TBoss4DarkFalz::get_instance_count() == 0) {
+        area = AREA_FOREST1;
     }
     {
         s32 surf = get_floor_surface_type();

@@ -38,7 +38,7 @@ void TTecDeband::apply_to_player(TObjPlayer *player) {
     hit.power = params.power;
     if (player->is_script_controlled() == 0) {
         player->receive_direct_attack(source, hit, 0, 0xA, -1);
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 0xA);
         }
     }

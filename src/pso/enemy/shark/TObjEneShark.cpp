@@ -207,7 +207,7 @@ void TObjEneShark::render() {
     return;
   }
   mode = 0;
-  if (is_split_screen() != 0)
+  if (is_split_screen())
   {
     mode = TCameraCtrl::get_camera_mode();
   }

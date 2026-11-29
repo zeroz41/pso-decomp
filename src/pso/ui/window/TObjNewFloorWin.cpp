@@ -93,7 +93,7 @@ TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(objec
 u8 *TLobby::create_new_floor_windows() {
     TObjNewFloorWin *last;
     s32 i;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         return (u8 *)new TObjNewFloorWin(this, -1);
     }
     last = NULL;

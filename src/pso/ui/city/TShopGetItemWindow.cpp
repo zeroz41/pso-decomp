@@ -245,7 +245,7 @@ void TShopGetItemWindow::rebuild_item_list() {
     if (help_window == NULL) {
         if (TCheckRoomSequence::copy_item_record(sel, &displayed_item_colored, x) != 0) {
             help_window = new TWindowHelpItem(get_window_layout_position(0x27), player->get_entity_id());
-            if (help_window != NULL && is_camera_ctrl_active() > 2) {
+            if (help_window != NULL && get_active_view_count() > 2) {
                 help_window->set_scale(0.75f, 0.75f);
             }
             help_window->set_displayed_item_colored(&displayed_item_colored);
@@ -283,7 +283,7 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, x) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
                 number_input = new TWindowInputNumber(get_window_layout_position(0x2B), 1, count, 1, get_player_entity_id());
-                if (number_input != NULL && is_camera_ctrl_active() > 2) {
+                if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }
                 set_state(2);

@@ -196,7 +196,7 @@ extern const s32 floor_sound_bank_table[AREA_COUNT] = {
     5, 7, 9, -1, 10, 11, 1, 14, 14, 15, 15, 12,
     12, 12, 12, 12, 16, 16, 13, 17, 18, 21, 19, 20,
 };
-extern const f32 floor_sound_bank_volume_table[AREA_COUNT] = {
+extern const f32 floor_reverb_level_table[AREA_COUNT] = {
     0.0f, 0.0f, 0.0f, 0.5f, 0.4f, 0.3f, 0.2f, 0.2f, 0.35f, 0.35f, 0.35f, 0.1f,
     0.4f, 0.0f, 0.2f, 0.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0.0f, 0.05f, 0.05f, 0.1f,
     0.1f, 0.1f, 0.1f, 0.1f, 0.5f, 0.5f, 0.1f, 0.5f, 0.0f, 0.1f, 0.1f, 0.2f,
@@ -209,10 +209,11 @@ void load_floor_sound_bank(s32 area) {
     s32 bank;
 
     if (area >= 0) {
+        // Only the reverb level lookup checks area < AREA_COUNT; the bank lookup does not.
         bank = floor_sound_bank_table[area];
         if (bank >= 0) {
             if (area < AREA_COUNT) {
-                set_sound_reverb_level(floor_sound_bank_volume_table[area]);
+                set_sound_reverb_level(floor_reverb_level_table[area]);
             }
             sound_control_state.validate_and_set_selection(bank);
             do {

@@ -14,8 +14,6 @@
 #include "pso/player/PlayerActionProvider.h"
 #include "pso/map/Episode.h"
 
-// The original floor checks in this file let floor == FLOOR_COUNT through (one past the last floor).
-
 s32 validate_attack_target_entry(CapturedTarget *target) {
     return ((u32)target->collider_index >> 0x1FU) ^ 1;
 }
@@ -79,6 +77,7 @@ s32 validate_6x3F_set_position(G_SetPosition_6x3F *packet) {
     if ((is_near_enemy < 0) || (is_near_enemy >= 2)) {
         return 0;
     }
+    // No lower bound, and floor == FLOOR_COUNT (one past the last floor) passes too.
     if (packet->floor > FLOOR_COUNT) {
         return 0;
     }
@@ -94,6 +93,7 @@ s32 validate_6x3E_stop_at_position(G_StopAtPosition_6x3E *packet) {
     if ((is_near_enemy < 0) || (is_near_enemy >= 2)) {
         return 0;
     }
+    // No lower bound, and floor == FLOOR_COUNT (one past the last floor) passes too.
     if (packet->floor > FLOOR_COUNT) {
         return 0;
     }
@@ -249,6 +249,7 @@ s32 validate_6x2A_drop_item(G_DropItem_6x2A *packet) {
         return 0;
     }
     floor = packet->floor;
+    // Lets floor == FLOOR_COUNT (one past the last floor) through.
     if ((floor < 0) || (floor > FLOOR_COUNT)) {
         return 0;
     }

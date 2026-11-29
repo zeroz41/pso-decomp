@@ -15,8 +15,8 @@ public:
     virtual void run_task();
     virtual void render();
 public:
-    // The story list's cursor (story_select_cursor); dispatch_select_phase
-    // switches on it after the ending.
+    // The story list's cursor row (story_select_cursor): EPISODE_1 or EPISODE_2;
+    // when the player takes the ending warp, dispatch_select_phase switches on it to pick the ending phase.
     static int get_story_select();
 
     TAdSelectCurGC *cursor;  // 0x1C: the story list's cursor

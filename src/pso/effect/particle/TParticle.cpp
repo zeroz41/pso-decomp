@@ -173,7 +173,7 @@ void TParticle::draw_particle_refraction_quad() {
     s32 cell;
     const f32 *uv;
     cell = sprite.uv_index;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return;
     }
     begin_effect_render();

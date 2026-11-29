@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// A second split screen query in the original: is_split_screen() == 1.
+// Same result as is_split_screen(), which returns 0 or 1.
 s32 is_split_screen_active(void);
 
 #endif

@@ -1113,7 +1113,7 @@ s32 TBoss6Type2::is_target_valid() {
     if (possessed_client == 0xFFFF) {
         return 1;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0;
     }
     return (local_client_id - (s32)possessed_client) != 0 ? 1 : 0;

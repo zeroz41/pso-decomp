@@ -29,7 +29,7 @@ s32 init_forest1_area(void) {
     }
     init_area_lights();
     TLobby::create_tasks();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("forest_b.adx");
     } else {
         init_music_sequencer(0);

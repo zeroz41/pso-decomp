@@ -190,7 +190,7 @@ void TParticleRadial::render() {
     sprite.scale_y = sprite.scale_y * scale_y;
     draw_flags = flags;
     if (draw_flags & 0x200) {
-        if (((is_split_screen() == 0) || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
+        if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
             Angle3 angles = radial_particle_zero_angles;
             Vec at;
             direction_to_rotation_xz((u8 *)&step, &angles.x, &angles.z);

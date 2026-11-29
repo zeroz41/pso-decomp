@@ -35,6 +35,7 @@ struct NJS_OBJECT;
 
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 
@@ -688,7 +689,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     state_emitter = NULL;
     debug_pad_active = 0;
     debug_pad = &controller_input_state.controllers[1];
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online()) {
         if (update_lobby_state() != 0) {
             run_mode = 0;
         } else {
@@ -786,7 +787,7 @@ void TBoss2DeRolLe::run_task() {
     state_flags |= 0x40;
     new TBoss2BodyBreakUp(this, node_matrices[0]);
   }
-  if ((TObjEneDD::is_online() != 0) && (debug_pad_active == 0))
+  if (is_online() && (debug_pad_active == 0))
   {
     if (update_lobby_state() != 0)
     {

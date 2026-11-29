@@ -592,7 +592,7 @@ force_active:
   - reset_main_phase_state__Fv
   - process_raw_key__16KeyboardKeyStateFP16KeyboardKeyStateUcPUl
   - reset_port_if_connected__16KeyboardKeyStateFUc
-  - clear_main_menu_scene_flag__Fv
+  - clear_movie_reset_requested__Fv
   - noop_keyboard_callback
   - on_keyboard_type_event
   - TKeyBoardControl_key_bit_table
@@ -6261,7 +6261,7 @@ force_active:
   - floor_resource_callbacks_selectors_19_20
   - floor_resource_callbacks_selectors_23_24_25_26_27
   - floor_resource_callbacks_selectors_28_29
-  - floor_scene_table
+  - ult_floor_scene_table
   - flush_pending__Fv
   - flush_pending_effect__13TBoss5GryphonFv
   - fly_nest_vertex_table
@@ -7976,7 +7976,7 @@ force_active:
   - floor_map_set_boss06
   - floor_map_set_boss07
   - floor_map_set_boss08
-  - offline_floor_scene_table
+  - normal_floor_scene_table
   - floor_map_set_acity00
   - floor_map_set_aforest01
   - floor_map_set_aforest02
@@ -13770,7 +13770,7 @@ force_active:
   - process_download_entry__12TQuestListVMFv
   - process_key_input__19TWindowKeyBoardHardFUc
   - process_keyboard_input__17TObjItemNameEntryFv
-  - process_lobby_action_14__18TObjCityDoor_LobbyFv
+  - draw_door__18TObjCityDoor_LobbyFv
   - process_trade_target__10TObjPlayerFP9TItemData
   - profanity_word_table
   - project_step_to_ground__14TObjEneIllGillFl
@@ -16927,7 +16927,7 @@ force_active:
   - update_lunge__14TObjEneBm5WolfFl
   - update_mag_help__13TWindowSubMagFv
   - update_mail_count__19TWindowSubShortMailFv
-  - update_main_menu__12TCharaMakingFl
+  - update_main_menu__12TCharaMakingFv
   - update_main_menu_request__17TWindowCtrlPlayerFv
   - update_make_team_menu__6TLobbyFv
   - update_max_hp_phase__12TBoss1DragonFv

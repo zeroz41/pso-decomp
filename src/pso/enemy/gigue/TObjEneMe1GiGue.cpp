@@ -216,7 +216,7 @@ TObjEneMe1GiGue::~TObjEneMe1GiGue() {
 
 void TObjEneMe1GiGue::load_resources() {
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         gigue_resource = new BmlResource(1, &gigue_low_bml_descriptor, 0, 0, NULL);
     } else {
         gigue_resource = new BmlResource(1, &gigue_bml_descriptor, 0, 0, NULL);

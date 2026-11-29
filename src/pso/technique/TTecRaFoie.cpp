@@ -102,7 +102,7 @@ void TTecRaFoie::spawn_effects(Vec *) {
     TParticleCtrl *emitter;
     TObjChara *chara;
     if (bursts_in_place == 1) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             spawn_particle_effect(&target, 0x39);
         } else {
             emitter = spawn_particle_effect(&target, 0x1A);

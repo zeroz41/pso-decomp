@@ -2128,6 +2128,7 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     event_theme_id = join_data.event;
     set_area_random_seed(join_data.rare_seed);
     leader_selection.set_section_id(join_data.section_id);
+    // The join packet numbers episodes from 1 (2 = episode 2).
     if ((s32)join_data.episode == 2) {
         request_story_episode(EPISODE_2);
     } else {

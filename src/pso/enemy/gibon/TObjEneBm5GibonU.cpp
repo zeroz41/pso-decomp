@@ -27,6 +27,7 @@ struct NJS_OBJECT;
 #include "pso/system/SoundEffect.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
@@ -341,7 +342,7 @@ void TObjEneBm5GibonU::render() {
         return;
     }
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     if (!(status_flags & 2) && this->mode != 0x12) {
@@ -350,7 +351,7 @@ void TObjEneBm5GibonU::render() {
             camera_fades[cam].update();
             fade = camera_fades[cam].updateFromCamera(&body_center);
         }
-        if (TObjEneDD::is_online() != 0) {
+        if (is_online()) {
             vis = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 20.0f);
         } else if (update_object_view_visibility(400.0f, 20.0f) != 0) {
             vis = 1;
@@ -1948,7 +1949,7 @@ void TObjEneBm5GibonU::load_resources() {
     s32 i;
     BmlResource *m;
     f32 *v;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         m = load_enemy_bml_resource(&bm_ene_bm5_gibon_u_low_resource_descriptor);
     } else {
         m = load_enemy_bml_resource(&bm_ene_bm5_gibon_u_resource_descriptor);

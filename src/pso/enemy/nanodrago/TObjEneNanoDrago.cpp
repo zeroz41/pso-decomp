@@ -353,7 +353,7 @@ void TObjEneNanoDrago::render() {
     s32 viewDetail;
     s32 rendered;
     cameraIndex = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cameraIndex = TCameraCtrl::get_camera_mode();
     }
     if (!(actorFlags & 0x02000000) && (viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f), viewDetail != 0) && ((check_demo_mode() == 1) || !(behavior_flags & 0x40000))) {

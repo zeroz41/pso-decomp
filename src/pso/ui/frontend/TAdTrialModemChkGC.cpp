@@ -29,7 +29,7 @@ void TAdTrialModemChkGC::render() {
 }
 
 const char *TAdTrialModemChkGC::get_message_text() { return get_localized_text_entry(35, 0); }
-void TAdTrialModemChkGC::on_close() { request_main_phase(0); }
+void TAdTrialModemChkGC::on_close() { request_main_phase(MAIN_PHASE_RESET); }
 
 void TAdTrialModemChkGC::run_task() {
     update_state();

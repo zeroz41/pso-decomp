@@ -93,7 +93,7 @@ void TFontSmallTask::render() {
     push_matrix();
     project_world_to_screen(0, &position, screen);
     pop_matrix();
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         screen[0] -= (f32)TCameraCtrl::get_viewport_x();
         screen[0] /= TCameraCtrl::get_view_scale();
         screen[1] -= (f32)TCameraCtrl::get_viewport_y();

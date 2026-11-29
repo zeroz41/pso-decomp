@@ -263,7 +263,7 @@ void TObjEneIllGill::run_task() {
 
 void TObjEneIllGill::render() {
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         TCameraCtrl::get_camera_mode();
     }
     this->viewDetail = classify_actor_view_detail(250.0f, 500.0f, 40.0f);
@@ -1303,7 +1303,7 @@ void TObjEneIllGill::update_charge_attack() {
                     p->set_actor_flags(0x400);
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     *hit = p;
-                    if (is_split_screen() == 0 && local_client_id == p->get_entity_id()) {
+                    if (!is_split_screen() && local_client_id == p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(1);
                     }
                 }

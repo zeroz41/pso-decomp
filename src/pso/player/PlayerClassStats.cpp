@@ -489,27 +489,27 @@ extern const Vec offline_city_arrival_positions[EPISODE_COUNT] = {
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
     0x8000, 0x8000,
 };
-extern const s32 player_hurt_protection_ticks_table[4] = {
+extern const s32 hurt_protection_ticks_offline[4] = {
     60, 60, 60, 60,
 };
-extern const s32 player_hurt_protection_ticks_table_flagged[4] = {
+extern const s32 hurt_protection_ticks_offline_flagged[4] = {
     120, 150, 180, 210,
 };
-extern const s32 player_hurt_protection_ticks_table_online[4] = {
+extern const s32 hurt_protection_ticks_online[4] = {
     60, 60, 30, 1,
 };
-extern const s32 hurt_protection_ticks_table[4] = {
+extern const s32 hurt_protection_ticks_online_flagged[4] = {
     120, 150, 180, 210,
 };
-extern const s32 getup_protection_ticks_table_a[4] = {
+extern const s32 getup_protection_ticks_offline[4] = {
     60, 60, 60, 60,
 };
-extern const s32 getup_protection_ticks_table_b[4] = {
+extern const s32 getup_protection_ticks_offline_flagged[4] = {
     120, 150, 180, 210,
 };
-extern const s32 player_getup_protection_ticks_table[4] = {
+extern const s32 getup_protection_ticks_online[4] = {
     60, 60, 60, 30,
 };
-extern const s32 player_getup_protection_ticks_table_flagged[4] = {
+extern const s32 getup_protection_ticks_online_flagged[4] = {
     120, 150, 180, 210,
 };

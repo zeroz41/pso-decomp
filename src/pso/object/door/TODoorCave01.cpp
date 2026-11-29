@@ -261,7 +261,7 @@ void TODoorCave01::destroy() {
 void TODoorCave01::load_resources() {
     BmlResource *resource;
     texture_lists = new NJS_TEXLIST *[2];
-    if (enable_v2_features != 0 && is_online_ready() != 0) {
+    if (enable_v2_features != 0 && is_ult_map()) {
         resource = new BmlResource(1, &door_cave01_a_resource_descriptor, 0, 0, NULL);
         bml_resource = resource;
         texture_lists[0] = LoadPvmFileTls("fs_obj_do_doa01r_a.gvm");

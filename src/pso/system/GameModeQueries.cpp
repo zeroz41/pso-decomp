@@ -1,8 +1,8 @@
 #include "types.h"
 #include "pso/quest/challenge/TChallenge4P.h"
+#include "pso/map/Episode.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/TObjPlayer.h"
@@ -12,17 +12,17 @@
 
 
 
-s32 is_online_ready() {
-    if (((s32) game_difficulty_selection == 3) && (TLobby::get_episode() == EPISODE_1)) {
+s32 is_ult_map() {
+    if (((s32) game_difficulty_selection == 3) && (get_episode() == EPISODE_1)) {
         return 1;
     }
-    if (get_online_ready_flag() != 0) {
+    if (get_ult_map_flag()) {
         return 1;
     }
     return 0;
 }
 
-s32 is_camera_ctrl_active() {
+s32 get_active_view_count() {
     if (is_split_screen_active() == 1) {
         return TCameraCtrl::get_view_count();
     }

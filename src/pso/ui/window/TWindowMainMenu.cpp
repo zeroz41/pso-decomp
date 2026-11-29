@@ -208,7 +208,7 @@ void TWindowMainMenu::update_submenu() {
         menu_window->park_selection();
         menu_window->update_scaled_position();
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         update_trade_submenu();
     }
 }
@@ -493,7 +493,7 @@ f32 get_main_menu_layer_depth(u8 *parent, u32 layer) {
 void equip_window_stub(void *, s32) {}
 
 void call_if_split_screen(TWindowBase *window, s32 client_id) {
-    if ((is_split_screen() != 0) && (window != NULL)) {
+    if (is_split_screen() && (window != NULL)) {
         hide_window(window);
     }
 }

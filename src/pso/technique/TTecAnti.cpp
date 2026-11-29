@@ -133,7 +133,7 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
         return;
     }
     player->receive_direct_attack(source, hit, 0, 0x10, level);
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 7);
     }
     if (source->get_entity_id() == player->get_entity_id()) {

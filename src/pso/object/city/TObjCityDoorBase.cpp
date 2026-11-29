@@ -10,7 +10,6 @@
 #include "pso/render/GinjaMaterial.h"
 #include "pso/render/GinjaTexture.h"
 #include "types.h"
-#include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/city/CityDoors.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
@@ -383,7 +382,7 @@ TObjCityDoor_Lobby::TObjCityDoor_Lobby(TObject *parent, ObjectSetData *set) : TO
     collision_model.vertex_count = 10;
     collision_model.vertices = collision_vertices;
     collision_registered = 0;
-    if (is_offline_game() != 0) {
+    if (is_offline_game()) {
         build_door_collision_triangles();
         if (TObjMapCsn::get_collision_controller() != NULL) {
             TObjMapCsn::get_collision_controller()->add_group(&collision_group);
@@ -399,14 +398,14 @@ TObjCityDoor_Lobby::~TObjCityDoor_Lobby() {
 }
 
 void *TObjCityDoor_Lobby::create(ObjectSetData *set) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TObjCityDoor_Lobby(tl_05, set);
 }
 
 s32 TObjCityDoor_Lobby::is_offline_game() {
-    return TObjEneDD::is_offline_game();
+    return ::is_offline_game();
 }
 
 #pragma push
@@ -476,17 +475,17 @@ void TObjCityDoor_Lobby::build_door_collision_triangles() {
 #pragma pop
 
 void TObjCityDoor_Lobby::dispatch_lobby_action() {
-    if (is_offline_game() != 0) {
+    if (is_offline_game()) {
         build_door_collision_triangles();
         return;
     }
-    process_lobby_action_14();
+    draw_door();
 }
 
 void TObjCityDoor_Lobby::run_task() {
 }
 
-void TObjCityDoor_Lobby::process_lobby_action_14() {
+void TObjCityDoor_Lobby::draw_door() {
     if (update_object_view_visibility(400.0f, 70.0f) != 0) {
         set_texture_list(city_common_texture_list);
         push_matrix();
@@ -498,8 +497,8 @@ void TObjCityDoor_Lobby::process_lobby_action_14() {
 }
 
 void TObjCityDoor_Lobby::render() {
-    if (is_offline_game() != 0) {
-        process_lobby_action_14();
+    if (is_offline_game()) {
+        draw_door();
     }
 }
 

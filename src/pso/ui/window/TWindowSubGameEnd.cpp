@@ -27,7 +27,7 @@ const char *TWindowSubGameEnd::class_name = "TWindowSubGameEnd";
 int window_sub_game_end_active_flag;
 
 void init_char_select(TObject *) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         TAdSinglePlyChrSelectGC::setup_player_battle_ctrls();
         request_main_phase(MAIN_PHASE_MULTI_SAVE);
         return;
@@ -84,7 +84,7 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         text = TWindowSubStatusDisp::get_message_10(0x3B);
         width = 469.0f;
-    } else if (is_split_screen() != 0) {
+    } else if (is_split_screen()) {
         text = TWindowSubStatusDisp::get_message_10(0x3C);
         width = 312.0f;
     } else {

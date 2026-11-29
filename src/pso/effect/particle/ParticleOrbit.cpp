@@ -218,7 +218,7 @@ void TParticleOrbit::render() {
         sprite.scale_y = sprite.scale_y * scale_y;
         draw_flags = flags;
         if (draw_flags & 0x200) {
-            if (((is_split_screen() == 0) || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
+            if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
                 at.x = sprite.pos.x + sprite.offset.x;
                 at.y = sprite.pos.y + sprite.offset.y;
                 at.z = sprite.pos.z + sprite.offset.z;

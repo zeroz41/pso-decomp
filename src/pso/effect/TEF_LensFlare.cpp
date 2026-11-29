@@ -50,7 +50,7 @@ int TEF_LensFlare::is_player_out_of_range(f32 range_sq) {
     return (u32) __cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
 }
 void *TEF_LensFlare::create(ObjectSetData *set_data) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TEF_LensFlare(tl_05, set_data);

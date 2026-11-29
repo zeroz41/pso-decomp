@@ -192,7 +192,7 @@ void TObjEneMerillLia::load_resources() {
     s32 i;
     BmlResource *res;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         res = new BmlResource(1, &bm_ene_re8_merill_lia_low_resource_descriptor, 0, 0, NULL);
         merill_lia_bml_resource = res;
     } else {

@@ -27,7 +27,7 @@ s32 init_scene_delo2(void) {
     create_boss7_tunnel();
     debug_area_hook(0);
     play_area_music("delo2.adx");
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         new TFloorReflection(tl_particlemodel);
     }
     return 1;

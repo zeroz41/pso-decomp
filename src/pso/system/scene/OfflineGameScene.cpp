@@ -137,7 +137,7 @@ void apply_char_to_players() {
     s32 slot;
     TPlyCharData *record;
     TPlyCharData *local_record;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         slot = 0;
         do {
             if (is_multiplayer_character_slot_selected(slot) != 0) {
@@ -172,7 +172,7 @@ void reset_quest_state() {
     TObjDoor::reset_instance();
     TLobby::set_cleanup_flag();
     TLobby::reset_quest_counter();
-    TLobby::clear_quest_state();
+    clear_ult_map();
 }
 
 
@@ -181,7 +181,7 @@ void TAdSelectGameModeGC::enable_camera() { set_view_count(1); TCameraCtrl::set_
 void set_split_screen_views(int count) { set_view_count(count); TCameraCtrl::set_camera_id(count); }
 
 s32 TCameraCtrl::get_camera_no() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return get_camera_mode();
     }
     return local_client_id;
@@ -427,7 +427,7 @@ void run_offline_area_transfer(void) {
 }
 
 void teardown_scene() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         TCameraCtrl::set_fullscreen_viewport();
     }
     reset_view_count();
@@ -451,7 +451,7 @@ void run_offline_game_frame(void) {
     update_keyboard_input_frame();
     debug_printf("Condition E%d", enemy_condition_count * 0xC);
     debug_printf("Condition O%d", object_condition_count * 4);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         run_split_screen_frame();
     } else {
         run_single_view_frame();
@@ -464,7 +464,7 @@ void run_offline_game_frame(void) {
         shutdown_keyboard_control();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     if (get_key_state() != 0) {
         run_offline_area_transfer();
@@ -483,7 +483,7 @@ void run_offline_transfer_frame(void) {
     update_keyboard_input_frame();
     debug_printf("Condition E%d", enemy_condition_count * 0xC);
     debug_printf("Condition O%d", object_condition_count * 4);
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         run_split_screen_frame();
     } else {
         run_single_view_frame();
@@ -498,7 +498,7 @@ void run_offline_transfer_frame(void) {
         reset_keyboard_input();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     if (get_input() != 0) {
         rebuild_area_keep_players();
@@ -646,12 +646,12 @@ void init_offline_game_scene(void) {
 
 void TLobby::clear_counter() { quest_active_flag = 0; }
 
-int camera_split_screen_selector = 1;
-void set_view_count(int count) { camera_split_screen_selector = count; }
+int split_screen_view_count = 1;
+void set_view_count(int count) { split_screen_view_count = count; }
 
-void reset_view_count(void) { camera_split_screen_selector = 1; }
+void reset_view_count(void) { split_screen_view_count = 1; }
 
-void TLobby::clear_quest_state() { lobby_online_ready_flag = 0; }
+void clear_ult_map() { ult_map_flag = 0; }
 
 void TScene::set_scene(int scene) { scene_resource_index = scene; }
 

@@ -1,4 +1,5 @@
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/map/Episode.h"
 #include "pso/player/PlayerState.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/SoundEffect.h"
@@ -30,7 +31,6 @@
 #include "pso/item/TItemList.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/map/FloorMapSelection.h"
@@ -162,7 +162,7 @@ TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
         sourceId = this->source->get_entity_id();
     }
     traveller = local_client_id;
-    if (is_split_screen() == 0 && sourceId != local_client_id) {
+    if (!is_split_screen() && sourceId != local_client_id) {
         VecCopy(&pipe_pos, &((TObjPlayer *)this->source)->telepipe.state.pos);
     } else {
         traveller = sourceId;
@@ -279,7 +279,7 @@ void TTecLuker::run_task() {
     case 3:
         owner_id = owner->get_entity_id();
         traveller_player = get_player_by_client_id(traveller);
-        if ((is_split_screen() == 0) && (traveller_player != NULL)) {
+        if (!is_split_screen() && (traveller_player != NULL)) {
             if (traveller_player->actorFlags & 0x800) {
                 phase = 1;
                 TWindowCtrl::unsuppress_all_slots();
@@ -292,7 +292,7 @@ void TTecLuker::run_task() {
                 return;
             }
             traveller_player->telepipe.flags.set_bits(owner_id);
-            if (TLobby::get_episode() == EPISODE_2) {
+            if (get_episode() == EPISODE_2) {
                 send_6x21_inter_level_warp(traveller_player, 0);
             } else {
                 send_6x21_inter_level_warp(traveller_player, 0);
@@ -305,16 +305,16 @@ void TTecLuker::run_task() {
         do {
             p = get_player_by_client_id(i);
             if (p != NULL) {
-                if (is_split_screen() != 0) {
+                if (is_split_screen()) {
                     p->telepipe.flags.set_bits(owner_id);
-                    if (TLobby::get_episode() == EPISODE_2) {
+                    if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
                     } else {
                         send_6x21_inter_level_warp(p, 0);
                     }
                 } else if (p->obj_isState3_324() != 0) {
                     p->telepipe.flags.set_bits(owner_id);
-                    if (TLobby::get_episode() == EPISODE_2) {
+                    if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
                     } else {
                         send_6x21_inter_level_warp(p, 0);
@@ -324,7 +324,7 @@ void TTecLuker::run_task() {
             i += 1;
         } while (i < 4);
         }
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             TWindowCtrl::unsuppress_all_slots();
         }
         floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
@@ -410,7 +410,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
   }
   VecCopy(&v2, &pos);
   v2.y += 15.0f;
-  if (is_split_screen() == 0)
+  if (!is_split_screen())
   {
     marker = new TTelepipeMarker(&v2, 0x1F, 4, tl_particlemodel, 0, 0, 1.9f, 1.9f);
   }
@@ -449,7 +449,7 @@ void TTelepipeEffect::run_task() {
   {
     return;
   }
-  if (is_split_screen() != 0)
+  if (is_split_screen())
   {
     for (j = 0; j < 4; j++)
     {
@@ -540,7 +540,7 @@ void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
         return;
     }
     rec->write_telepipe_record(command->state.owner_client_id, command->state.floor, &command->state.pos, command->state.room_id);
-    if (is_split_screen() == 0 && command->state.owner_client_id == local_client_id) {
+    if (!is_split_screen() && command->state.owner_client_id == local_client_id) {
         return;
     }
     other = get_player_by_client_id(command->state.owner_client_id);
@@ -705,7 +705,7 @@ TTelepipeSelectField::~TTelepipeSelectField() {
 }
 
 void TTelepipeSelectField::run_task() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (always_selectable != 0) {
             submit_cursor_candidate(this, -1);
             return;

@@ -6,6 +6,7 @@
 struct NJS_OBJECT;
 #include "pso/enemy/flower/TObjEneRe2Flower.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/TextureState.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -81,7 +82,7 @@ void TObjEneRe2Flower::render() {
     if (mode == 11) {
         return;
     }
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online()) {
         if (is_tower_variant() != 0) {
             visible = classify_actor_view_detail(600.0f, 600.0f, 25.0f);
         } else {

@@ -58,7 +58,7 @@ TObjBoss5Ctrl::TObjBoss5Ctrl(TObject *parent) : TObject(parent) {
     pillar_demo = NULL;
     sound_countdown = (s16)(60.0f * ((1.0f / 32768.0f) * (f32)rand()) + 90.0f);
     if (is_room_enemy_set_cleared(get_current_floor(), 1) == 0) {
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             if (floor_grass == NULL) {
                 floor_grass = (TObject *)TObjBoss5FloorGrass::create();
             }

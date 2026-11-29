@@ -386,7 +386,7 @@ s32 TAdSinglePlyChrSelectGC::is_ready() {
     if (get_game_play_mode() == 0) {
         return 1;
     }
-    if (is_challenge_quest_active() != 0) {
+    if (is_challenge_quest_active()) {
         return 0;
     }
     return (u32) __cntlzw(is_game_quest_active()) >> 5;
@@ -713,7 +713,7 @@ CharacterSaveRecord *CharacterFile::get_selected_record() {
 void TAdSinglePlyChrSelectGC::render_frame() {
     if (camera_ctrl_instance != NULL) {
         main_task.begin_frame();
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             TCameraCtrl::set_mode(0);
             forward_clear_split_screen_fog();
             if (camera_ctrl_instance != NULL) {
@@ -1869,7 +1869,7 @@ s32 TAdSinglePlyChrSelectGC::setup_player_battle_ctrls(void) {
   i = 0;
   do
   {
-    if (((get_player_by_client_id((s32)((int) i)) != NULL) && (((volatile long)is_technique_ready()) == 0)) && (is_challenge_quest_active() == 0))
+    if (((get_player_by_client_id((s32)((int) i)) != NULL) && (((volatile long)is_technique_ready()) == 0)) && !is_challenge_quest_active())
     {
       char_data = TAdSinglePlyChrSelectGC::get_char_index(i);
       if (char_data != NULL)
@@ -3268,7 +3268,7 @@ s32 TAdEnterSerialAccessGC::get_serial_seed() {
 }
 
 CharacterSaveRecord *get_character_save_record(u32 client) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (client == 0xFFFF) {
             return get_split_screen_character_save_record(0U);
         }
@@ -3278,7 +3278,7 @@ CharacterSaveRecord *get_character_save_record(u32 client) {
 }
 
 TPlyCharData *TAdSinglePlyChrSelectGC::get_char_index(unsigned int index) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (index == 0xFFFF) {
             return get_char_table_entry(0);
         }

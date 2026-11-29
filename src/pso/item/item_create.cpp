@@ -474,7 +474,7 @@ void normalize_drop_area(s32 *p) {
             return;
         }
     }
-    if (TLobby::get_episode() == EPISODE_1) {
+    if (get_episode() == EPISODE_1) {
         if (p != NULL) {
             v = *p;
             if (v > 10) {
@@ -585,7 +585,7 @@ s32 is_local_player_off_current_floor() {
     TObjPlayer *player;
     s32 floor;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0;
     }
     player = get_player_by_client_id(local_client_id);

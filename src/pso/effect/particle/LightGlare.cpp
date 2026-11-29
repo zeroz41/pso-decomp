@@ -168,14 +168,14 @@ void TLightGlare::render() {
 }
 
 void *TLightGlare::create(ObjectSetData *set_data) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TLightGlare(set_data, tl_particle);
 }
 
 void *TLightGlareSwitch::create(ObjectSetData *set_data) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return NULL;
     }
     return new TLightGlareSwitch(set_data, tl_particle);

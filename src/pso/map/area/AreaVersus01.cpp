@@ -1,5 +1,6 @@
 // VERSUS01's (and SPACE01/02's) scene hooks in area_initializer_dispatch_table (FloorTransition.cpp): cleanup, then init.
 #include "pso/map/area/AreaScene.h"
+#include "pso/map/Episode.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/network/TLobby.h"
@@ -38,9 +39,9 @@ s32 init_spaceship_area(void) {
             break;
         }
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         play_area_music("s_b.adx");
-    } else if (TLobby::get_episode() == EPISODE_2) {
+    } else if (get_episode() == EPISODE_2) {
         init_music_sequencer(8);
     }
     return 1;

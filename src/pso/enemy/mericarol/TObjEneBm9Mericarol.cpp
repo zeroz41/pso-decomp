@@ -14,6 +14,7 @@
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/render/ChunkModelDraw.h"
@@ -152,7 +153,7 @@ u32 lbl_805D6878;
 void TObjEneBm9Mericarol::load_resources() {
     s32 i;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         mericarol_bml = load_enemy_bml_resource(&mericarol_low_bml_descriptor);
     } else {
         mericarol_bml = load_enemy_bml_resource(&mericarol_bml_descriptor);
@@ -1167,7 +1168,7 @@ void TObjEneBm9Mericarol::render() {
         return;
     }
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     fade = &camera_fades[cam];
@@ -1176,7 +1177,7 @@ void TObjEneBm9Mericarol::render() {
     if (this->mode == 0xC) {
         return;
     }
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online()) {
         if (get_current_floor_area() == AREA_TOWER) {
             detail = classify_actor_view_detail(600.0f, 600.0f, 20.0f);
         } else {

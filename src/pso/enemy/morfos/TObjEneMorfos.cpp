@@ -11,6 +11,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/vector.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/enemy/morfos/TObjEneMorfos.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/recon/TObjEneRecon.h"
@@ -133,7 +134,7 @@ void TObjEneMorfos::load_static_data() {
     BmlResource *mgr;
     s32 i;
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         mgr = load_enemy_bml_resource(&bm_ene_morfos_low_resource_descriptor);
     } else {
         mgr = load_enemy_bml_resource(&morfos_resource_descriptor);
@@ -1199,12 +1200,12 @@ void TObjEneMorfos::render() {
         return;
     }
     cam = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
     if (morfos_flags & 1) {
         vis = 0;
-    } else if (TObjEneDD::is_online() != 0) {
+    } else if (is_online()) {
         vis = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         vis = 1;

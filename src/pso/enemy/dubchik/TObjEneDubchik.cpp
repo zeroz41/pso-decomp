@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyPlacement.h"
+#include "pso/map/Episode.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/BmlAccessors.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
@@ -16,7 +17,6 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/network/TLobby.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/dubchik/TObjEneDubchik.h"
 #include "pso/enemy/TObjEnemyCustom.h"
@@ -1160,7 +1160,7 @@ void TObjEneDubchik::set_flag_start_effect() {
 void TObjEneDubchik::update_dying() {
     set_flag_start_effect();
     if (--timer <= 0) {
-        if (TLobby::get_episode() != EPISODE_1) {
+        if (get_episode() != EPISODE_1) {
             play_sound_effect(0x4003AD10, &position, 0, 0);
         } else {
             play_sound_effect(remap_sound_for_area(0x4003AD16), &position, 0, 0);

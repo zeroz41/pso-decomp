@@ -157,7 +157,7 @@ void TWindowCtrlPlayer::lock_main_menu() {
 
 
 s32 TWindowCtrl::get_display_flag() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0;
     }
     if (instance == NULL) {
@@ -265,11 +265,11 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
         balloons[i] = NULL;
     }
     break_in = new TWindowBreakIn();
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         chat_window = new TWindowChat(tl_00, &submission);
         chat_window->set_flag1e_bit40();
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         for (i = 0; i < 4; i++) {
             players[i] = new TWindowCtrlPlayer(this, i);
             players[i]->suspend_update();
@@ -277,7 +277,7 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
     } else {
         players[local_client_id] = new TWindowCtrlPlayer(this, local_client_id);
         for (i = 0; i < 3; i++) {
-            if (get_current_floor_area() != AREA_LOBBY && is_split_screen() == 0) {
+            if (get_current_floor_area() != AREA_LOBBY && !is_split_screen()) {
                 simple_status[i] = (TWindowSimpleStatus *)create_party_status_window(i);
                 simple_status[i]->suspend_update();
             }
@@ -348,7 +348,7 @@ void TWindowCtrl::render() {  }
 
 
 void TWindowCtrl::update_open_sequence() {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (tick == split_open_times[open_step]) {
             if (players[open_step] != NULL) {
                 players[open_step]->clear_update_suspension();
@@ -494,7 +494,7 @@ void TWindowCtrl::handle_controller() {
 
 void TWindowCtrl::update_trade_window() {
     if (this->area_window != NULL) {
-        if ((TWindowCtrl::is_slot_visible(local_client_id) != 0) || (is_client_main_menu_disabled(local_client_id) != 0) || ((is_split_screen() != 0) && (TRaderMapCore::is_active() == 0))) {
+        if ((TWindowCtrl::is_slot_visible(local_client_id) != 0) || (is_client_main_menu_disabled(local_client_id) != 0) || (is_split_screen() && (TRaderMapCore::is_active() == 0))) {
             this->area_window->request_close();
             return;
         }

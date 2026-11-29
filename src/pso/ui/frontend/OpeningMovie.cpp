@@ -123,7 +123,7 @@ void update_movie_phase(void) {
         switch_to_fallback_main_phase();
     }
     if (is_ready() != 0) {
-        request_main_phase(0);
+        request_main_phase(MAIN_PHASE_RESET);
     }
     render_tick();
 }
@@ -141,7 +141,7 @@ void init_movie_phase(void) {
         update_keyboard_menu();
         init_fresh_character_card();
         free_keyboard_soft_resources();
-        set_queued_main_phase(MAIN_PHASE_MAIN_MENU);
+        set_queued_main_phase(MAIN_PHASE_CHAR_CREATE);
         break;
     }
     movie_finished_flag = 0;

@@ -4,6 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/client_id.h"
@@ -26,7 +27,7 @@ void TBoss8DragonPart::run_task() {
     if (this->player_controlled != 0) {
         this->freeze_player_at_self();
         this->controlTimer = this->controlTimer + 1;
-    } else if ((TObjEneDD::is_online() != 0) && (this->lobby_state_locked == 0)) {
+    } else if (is_online() && (this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
         if (this->update_lobby_state() != 0) {
             this->lobby_state = 0;

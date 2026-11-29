@@ -682,7 +682,7 @@ void setup_split_screen(void) {
         split_screen_flag = 0;
         return;
     }
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         split_screen_flag = 0;
         return;
     }

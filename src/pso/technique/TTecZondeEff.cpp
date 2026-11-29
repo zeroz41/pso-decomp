@@ -250,7 +250,7 @@ void TTecZondeEff::init_bolt_points() {
         base_points[i].x = dx * t + x0;
         base_points[i].y = dy * t + y0;
         base_points[i].z = dz * t + z0;
-        if (is_split_screen() == 0) {
+        if (!is_split_screen()) {
             spawn_particle_effect(&base_points[i], 0x1F0);
         }
     }

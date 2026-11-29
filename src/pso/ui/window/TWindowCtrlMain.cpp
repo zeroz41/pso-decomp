@@ -85,7 +85,7 @@ TWindowCtrlPlayer::TWindowCtrlPlayer(TObject *parent, s32 client_id) : TObject(p
     action_palette = NULL;
     lock_on_window = NULL;
     short_list = NULL;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         main_menu = new TWindowMainMenu4P(this, this->client_id);
     } else {
         main_menu = new TWindowMainMenu1P(this, this->client_id);
@@ -138,7 +138,7 @@ void TWindowCtrlPlayer::run_all_updates() { update_trade_window_visibility(); up
 
 void TWindowCtrlPlayer::update_trade_window_visibility() {
     if ((simple_status != NULL) && (simple_status->is_update_suspended() == 0)) {
-        if ((get_player_by_client_id(client_id) == NULL) || (is_suppressed() != 0) || (is_status_window_hidden() != 0) || ((is_split_screen() != 0) && (is_main_menu_open() != 0))) {
+        if ((get_player_by_client_id(client_id) == NULL) || (is_suppressed() != 0) || (is_status_window_hidden() != 0) || (is_split_screen() && (is_main_menu_open() != 0))) {
             simple_status->request_close();
             return;
         }
@@ -287,7 +287,7 @@ void TWindowCtrlPlayer::update_countdown() {
 }
 
 s16 get_function_key_menu(void *menu) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return 0x1F;
     }
     if (is_keyboard_control_held() != 0) {
@@ -659,7 +659,7 @@ TObject *get_main_window_root(void) {
 }
 
 TObject *get_viewport_window_root(s32 viewport_index) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         return TWindowCtrlMain::viewport_states[viewport_index].window_root;
     }
     return TWindowCtrlMain::viewport_states[0].window_root;

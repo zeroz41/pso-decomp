@@ -101,7 +101,7 @@ void TObjLuker::open_destination_windows() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (windows[i] == 0 && target > 0) {
-            if (is_split_screen() != 0) {
+            if (is_split_screen()) {
                 windows[i] = (TObject *)create_window_menu(get_window_layout_position(0x33), 1, i);
             } else {
                 windows[i] = (TObject *)create_window_menu_default(get_window_layout_position(0x33), 1);
@@ -128,7 +128,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
     Vec *pos;
     ret = 1;
     flag = 0;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         return 1;
     }
     i = 0;
@@ -181,7 +181,7 @@ s32 TObjLuker::is_player_in_range(f32 range) {
     TObjPlayer *p;
     s32 found;
     found = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         for (s32 i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
             if (p != NULL) {
@@ -217,7 +217,7 @@ s32 TObjLuker::is_player_in_range(f32 range) {
             return 1;
         }
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (found != 1) {
             close_windows();
         }
@@ -247,7 +247,7 @@ void TObjLuker::transfer_to_town() {
     if (p != 0)
     {
       flag = 0x830 * 0;
-      if (is_split_screen() != 0)
+      if (is_split_screen())
       {
         flag = 1;
       }
@@ -273,7 +273,7 @@ void TObjLuker::transfer_to_town() {
     }
     send_6x21_inter_level_warp(local, floor_transition_state.get_next_floor());
   }
-  if (is_split_screen() != 0)
+  if (is_split_screen())
   {
     self = get_player_by_client_id(partner_id);
     if (self != 0)
@@ -325,7 +325,7 @@ void TObjLuker::run_task() {
                 player_index = 0;
                 if (is_player_in_range(10.0f) != 0) {
                     flag = 0;
-                    if (is_split_screen() != 0) {
+                    if (is_split_screen()) {
                         if (are_players_gathered_near(&this->position, &player_index, 10.0f) != 0) {
                             flag = 1;
                             this->partner_id = this->owner_id;

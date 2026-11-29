@@ -1,4 +1,5 @@
 #include "pso/ui/frontend/TAdTitleTexGC.h"
+#include "pso/map/Episode.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
 #include "pso/ui/frontend/TAdRayGC.h"
 #include "pso/ui/frontend/TAdGuideTxtGC.h"
@@ -29,7 +30,7 @@
 
 saddr multi_sel_rule;
 void apply_multi_sel_rule(void) {
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         switch (multi_sel_rule) {
         case 1:
             TLobby::set_player_count(1);
@@ -269,7 +270,7 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     rule_text = 0;
     episode_text = 0;
     menu = 0;
-    multi_sel_episode = TLobby::get_episode();
+    multi_sel_episode = get_episode();
     if (multi_sel_rule == 1) {
         multi_sel_episode = EPISODE_1;
     }

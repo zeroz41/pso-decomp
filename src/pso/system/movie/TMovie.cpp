@@ -21,7 +21,7 @@
 #include "pso/ui/frontend/OpeningMovie.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/ui/keyboard/MainMenuScene.h"
+#include "pso/ui/charcreate/CharCreateScene.h"
 
 extern "C" {
 s32 DVDCheckDisk();
@@ -280,7 +280,7 @@ end_movie:
         if (this->player->is_playback_finished() == 0) goto block_return0;
 block_call_func:
         if ((static_cast<s8>(poll_reset_request()) != 0) || (reset_pressed != 0)) {
-            activate_main_menu_scene();
+            set_movie_reset_requested();
         }
         return 1;
     }
@@ -346,6 +346,6 @@ TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TM
 
 int get_opening_movie_selector(void) { return opening_movie_selector; }
 
-void activate_main_menu_scene(void) { main_menu_scene_active_flag = 1; }
+void set_movie_reset_requested(void) { movie_reset_requested = 1; }
 
 void set_ending_movie_active(void) { ending_movie_active_flag = 1; }

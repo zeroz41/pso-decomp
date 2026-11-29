@@ -81,7 +81,7 @@ void TEndingPicStage::set_camera() {
 }
 
 void TEndingPicStage::set_picture(s32 picture) {
-    if (game_difficulty_selection != 3 && get_ending_scene_active() == 0) {
+    if (game_difficulty_selection != 3 && !is_secret_ending_active()) {
         player_class_type class_type;
 
         player_light_index = (s8)picture;

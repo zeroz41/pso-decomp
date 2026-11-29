@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/map/Episode.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 #include "pso/system/BmlResource.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -9,7 +10,6 @@
 #include "types.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/quest/challenge/ChallengeMode.h"
-#include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/task/TMainTask.h"
 
 #include "pso/object/warp/TObjMapWarp.h"
@@ -121,7 +121,7 @@ const s32 episode1_city_warp_floor_destinations[16] = {
 };
 
 // The episode 2 counterpart of episode1_city_warp_floor_destinations; TObjCityMainWarp::is_choice_confirmed reads it
-// when TLobby::get_episode() != EPISODE_1, indexed by episode2_menu_destinations, which open_confirm_window fills.
+// when get_episode() != EPISODE_1, indexed by episode2_menu_destinations, which open_confirm_window fills.
 const s32 episode2_city_warp_floor_destinations[17] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
 };
@@ -208,9 +208,9 @@ void update_main_warp_visible_mask(s32 select_type) {
     s32 a;
     s32 i;
     city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
-    if (TLobby::get_episode() == EPISODE_1) {
+    if (get_episode() == EPISODE_1) {
         city_main_warp_visible_destination_mask |= 1;
-        if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
+        if (is_online() || is_split_screen()) {
             a = 0x17;
             b = 0x20;
             c = 0x2A;
@@ -255,7 +255,7 @@ void TObjCityMainWarp::update_unlock_flags() {
     s32 flag;
 
     city_main_warp_visible_destination_mask |= 1;
-    if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
+    if (is_online() || is_split_screen()) {
         flag = 0x4C;
         flag2 = 0x4F;
         flag3 = 0x52;
@@ -279,7 +279,7 @@ void TObjCityMainWarp::init_visible_mask() {
     s32 flag;
     s32 i;
     city_main_warp_visible_destination_mask |= 1;
-    if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
+    if (is_online() || is_split_screen()) {
         flag = 0x4C;
     } else {
         flag = 0x4D;
@@ -299,7 +299,7 @@ void TObjCityMainWarp::update_warp_flags_from_story() {
     s32 flag2;
     s32 flag;
     s32 i;
-    if ((TObjEneDD::is_online() != 0) || (is_split_screen() != 0)) {
+    if (is_online() || is_split_screen()) {
         flag = 0x4F;
         flag2 = 0x52;
     } else {
@@ -332,7 +332,7 @@ void TObjCityMainWarp::clear_active_bit(s32 floor) {
 void clear_enabled_main_warps(void) { city_main_warp_enabled_destinations = 0; }
 
 void unlock_main_warp_destination(s32 id) {
-    if (TLobby::get_episode() == EPISODE_1) {
+    if (get_episode() == EPISODE_1) {
         TObjCityMainWarp::set_active_bit(id);
         if (id == 8) {
             set_story_flag_or_send_quest_flag(0x30);
@@ -399,7 +399,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     } else {
         city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     }
-    if (TLobby::get_episode() == EPISODE_1) {
+    if (get_episode() == EPISODE_1) {
         for (i = 0; i < 17; i++) {
             episode1_menu_destinations[i] = 0;
         }
@@ -423,7 +423,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     if (n > 0) {
         menu_window = create_window_menu(get_window_layout_position(0x32), n, client_id);
         if (menu_window != NULL) {
-            if (TLobby::get_episode() == EPISODE_1) {
+            if (get_episode() == EPISODE_1) {
                 for (j = 0, k = 0; j < 17; j++) {
                     if (city_main_warp_visible_destination_mask & (1 << j)) {
                         if (get_game_play_mode() == 1) {
@@ -463,7 +463,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
 void TObjCityMainWarp::close_menu() { if (menu_window != NULL) { TObjWarpBase::close_menu(); TWindowCtrl::clear_flag(); } }
 
 s32 TObjCityMainWarp::is_choice_confirmed() {
-    if (TLobby::get_episode() == EPISODE_1) {
+    if (get_episode() == EPISODE_1) {
         if (menu_window != NULL && menu_window->is_decided() != 0) {
             dest_floor = episode1_city_warp_floor_destinations[episode1_menu_destinations[menu_window->get_selected_value()]];
             return 1;
@@ -551,7 +551,7 @@ void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
 
 void TObjCityAreaWarp::run_task() {
     f32 lim;
-    if (TObjEneDD::is_online() != 0) {
+    if (is_online()) {
         lim = (f32)(city_common_model_archive->motions[7].motion->nbFrame - 1);
         frame += 4.0f;
         if (frame >= lim) {
@@ -574,7 +574,7 @@ void TObjCityAreaWarp::do_warp() {
     }
 }
 
-void TObjCityAreaWarp::render() { if (TObjEneDD::is_online() != 0) { do_warp(); } }
+void TObjCityAreaWarp::render() { if (is_online()) { do_warp(); } }
 
 void TObjCityAreaWarp::debug_print_area_num() { this->do_warp(); }
 
@@ -628,7 +628,7 @@ void TObjCityMapWarp::run_task() {
     if (animation_frame >= lim) {
         animation_frame -= lim;
     }
-    if (TLobby::get_episode() == EPISODE_1 && (get_game_play_mode() == 1 || get_game_play_mode() == 2)) {
+    if (get_episode() == EPISODE_1 && (get_game_play_mode() == 1 || get_game_play_mode() == 2)) {
         return;
     }
     process_player_warps();
@@ -725,7 +725,7 @@ void TObjLaboMapWarp::run_task() {
     if (animation_frame >= lim) {
         animation_frame -= lim;
     }
-    if (TLobby::get_episode() == EPISODE_1 && (get_game_play_mode() == 1 || get_game_play_mode() == 2)) {
+    if (get_episode() == EPISODE_1 && (get_game_play_mode() == 1 || get_game_play_mode() == 2)) {
         return;
     }
     process_player_warps();

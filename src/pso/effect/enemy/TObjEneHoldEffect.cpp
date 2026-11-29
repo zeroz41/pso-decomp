@@ -25,7 +25,7 @@ void TObjEneHoldEffect::run_task() {
     if (player != NULL && player->all_parents_unqueued_for_destruction() != 0 &&
         player->test_actor_flags(0x800) == 0 && particle != NULL &&
         particle->all_parents_unqueued_for_destruction() != 0) {
-        if (effect == 0x20F && is_split_screen() == 0) {
+        if (effect == 0x20F && !is_split_screen()) {
             Vec to_camera;
             Vec pos;
             VecCopy(&to_camera, &position);

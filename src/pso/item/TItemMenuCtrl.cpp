@@ -51,7 +51,7 @@ void TItemMenuCtrl::set_menu_flags(u32 mask) { menu_flags.set(mask); }
 }
 
 TEffStarLight2D *spawn_star_light_2d(const Vec *position, const StarLightParameters *parameters, TObject *parent) {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         return new TEffStarLight2D(const_cast<Vec *>(position), const_cast<StarLightParameters *>(parameters), parent);
     }
     return NULL;

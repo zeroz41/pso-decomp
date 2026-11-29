@@ -55,8 +55,6 @@ struct TObjEneDD : public TObjEnemy {
     void get_target_state_b();
     static int query_teammate_state();
     int update_lobby_state();
-    static s32 is_offline_game();
-    static s32 is_online();
     static void clear_global_flag_400();
     void draw_ground_shadow(const Vec *scale, s32 forceDraw);
     static void draw_oriented_shadow(const Vec *position, const Vec *normal, saddr angle, const Vec *scale);

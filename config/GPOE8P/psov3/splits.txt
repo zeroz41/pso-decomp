@@ -6424,7 +6424,7 @@ pso/ui/charcreate/FigureRotationReset.cpp:
 pso/system/MainFrame.cpp:
 	.text       start:0x80290BEC end:0x80290CB0
 
-pso/ui/keyboard/MainMenuScene.cpp:
+pso/ui/charcreate/CharCreateScene.cpp:
 	.text       start:0x80290CB0 end:0x80290D1C
 	.sbss       start:0x805D6560 end:0x805D6568
 

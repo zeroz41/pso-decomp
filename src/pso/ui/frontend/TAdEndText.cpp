@@ -37,8 +37,8 @@ const f32 TAdEndText::glyph_widths[3][36] = {
 };
 const char *TAdEndText::class_name = "TAdEndText";
 
-s32 get_ending_scene_active(void) {
-    return ending_scene_active;
+s32 is_secret_ending_active(void) {
+    return secret_ending_active;
 }
 
 s32 get_end_text_font_loaded_flag(void) {

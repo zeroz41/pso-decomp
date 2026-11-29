@@ -497,7 +497,7 @@ void TOMine::apply_object_set_data(ObjectSetData *set_data) {
 void TOMine::spawn_disp_objects() {
     TOMineDisp *disp;
     u16 i;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         disp = new TOMineDisp(this, local_client_id);
         if (disp != NULL) {
             VecCopy(&disp->home_position, &home_position);
@@ -984,7 +984,7 @@ void TOMineTrap::spawn_disp_objects() {
     TOMineTrapDisp *disp;
     u16 i;
 
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         disp = new TOMineTrapDisp(this, local_client_id, get_trap_type());
         if (disp != NULL) {
             VecCopy(&disp->home_position, &home_position);

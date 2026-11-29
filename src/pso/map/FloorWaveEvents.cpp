@@ -1,4 +1,5 @@
 #include "pso/system/memory.h"
+#include "pso/map/Episode.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/map/MapSetArchive.h"
@@ -67,8 +68,8 @@ __declspec(section ".data") const char *floor_map_set_boss05[2] = { floor_map_na
 __declspec(section ".data") const char *floor_map_set_boss06[2] = { floor_map_name_boss06, floor_map_name_boss06 };
 __declspec(section ".data") const char *floor_map_set_boss07[2] = { floor_map_name_boss07, floor_map_name_boss07 };
 __declspec(section ".data") const char *floor_map_set_boss08[2] = { floor_map_name_boss08, floor_map_name_boss08 };
-// {name list, entry count} per area id.
-FloorSceneEntry offline_floor_scene_table[AREA_COUNT] = { { floor_map_set_city00, 1 }, { floor_map_set_forest01, 1 }, { floor_map_set_forest02, 1 }, { floor_map_set_cave01, 6 }, { floor_map_set_cave02, 5 }, { floor_map_set_cave03, 6 }, { floor_map_set_machine01, 6 }, { floor_map_set_machine02, 6 }, { floor_map_set_ancient01, 5 }, { floor_map_set_ancient02, 5 }, { floor_map_set_ancient03, 5 }, { floor_map_set_boss01, 1 }, { floor_map_set_boss02, 1 }, { floor_map_set_boss03, 1 }, { floor_map_set_darkfalz00, 1 }, { floor_map_set_lobby_01, 15 }, { floor_map_set_vs01, 3 }, { floor_map_set_vs02, 3 }, { floor_map_set_labo00, 1 }, { floor_map_set_ruins01, 3 }, { floor_map_set_ruins02, 3 }, { floor_map_set_space01, 3 }, { floor_map_set_space02, 3 }, { floor_map_set_jungle01, 1 }, { floor_map_set_jungle02, 1 }, { floor_map_set_jungle03, 1 }, { floor_map_set_jungle04, 3 }, { floor_map_set_jungle05, 1 }, { floor_map_set_seabed01, 3 }, { floor_map_set_seabed02, 3 }, { floor_map_set_boss05, 1 }, { floor_map_set_boss06, 1 }, { floor_map_set_boss07, 1 }, { floor_map_set_boss08, 1 }, { floor_map_set_jungle06, 1 }, { floor_map_set_jungle07, 5 } };
+// {name list, entry count} per area id: the normal maps.
+FloorSceneEntry normal_floor_scene_table[AREA_COUNT] = { { floor_map_set_city00, 1 }, { floor_map_set_forest01, 1 }, { floor_map_set_forest02, 1 }, { floor_map_set_cave01, 6 }, { floor_map_set_cave02, 5 }, { floor_map_set_cave03, 6 }, { floor_map_set_machine01, 6 }, { floor_map_set_machine02, 6 }, { floor_map_set_ancient01, 5 }, { floor_map_set_ancient02, 5 }, { floor_map_set_ancient03, 5 }, { floor_map_set_boss01, 1 }, { floor_map_set_boss02, 1 }, { floor_map_set_boss03, 1 }, { floor_map_set_darkfalz00, 1 }, { floor_map_set_lobby_01, 15 }, { floor_map_set_vs01, 3 }, { floor_map_set_vs02, 3 }, { floor_map_set_labo00, 1 }, { floor_map_set_ruins01, 3 }, { floor_map_set_ruins02, 3 }, { floor_map_set_space01, 3 }, { floor_map_set_space02, 3 }, { floor_map_set_jungle01, 1 }, { floor_map_set_jungle02, 1 }, { floor_map_set_jungle03, 1 }, { floor_map_set_jungle04, 3 }, { floor_map_set_jungle05, 1 }, { floor_map_set_seabed01, 3 }, { floor_map_set_seabed02, 3 }, { floor_map_set_boss05, 1 }, { floor_map_set_boss06, 1 }, { floor_map_set_boss07, 1 }, { floor_map_set_boss08, 1 }, { floor_map_set_jungle06, 1 }, { floor_map_set_jungle07, 5 } };
 __declspec(section ".data") const char *floor_map_set_acity00[2] = { floor_map_name_acity00, floor_map_name_acity00_00 };
 __declspec(section ".data") const char *floor_map_set_aforest01[2] = { floor_map_name_aforest01, floor_map_name_aforest01 };
 __declspec(section ".data") const char *floor_map_set_aforest02[2] = { floor_map_name_aforest02, floor_map_name_aforest02 };
@@ -84,7 +85,8 @@ __declspec(section ".data") const char *floor_map_set_aboss01[2] = { floor_map_n
 __declspec(section ".data") const char *floor_map_set_aboss02[2] = { floor_map_name_aboss02, floor_map_name_aboss02 };
 __declspec(section ".data") const char *floor_map_set_aboss03[2] = { floor_map_name_aboss03, floor_map_name_aboss03 };
 }
-FloorSceneEntry floor_scene_table[AREA_COUNT] = { { floor_map_set_acity00, 1 }, { floor_map_set_aforest01, 1 }, { floor_map_set_aforest02, 1 }, { floor_map_set_acave01, 6 }, { floor_map_set_acave02, 5 }, { floor_map_set_acave03, 6 }, { floor_map_set_amachine01, 6 }, { floor_map_set_amachine02, 6 }, { floor_map_set_aancient01, 5 }, { floor_map_set_aancient02, 5 }, { floor_map_set_aancient03, 5 }, { floor_map_set_aboss01, 1 }, { floor_map_set_aboss02, 1 }, { floor_map_set_aboss03, 1 }, { floor_map_set_darkfalz00, 1 }, { floor_map_set_lobby_01, 15 }, { floor_map_set_vs01, 3 }, { floor_map_set_vs02, 3 }, { floor_map_set_labo00, 1 }, { floor_map_set_ruins01, 3 }, { floor_map_set_ruins02, 3 }, { floor_map_set_space01, 3 }, { floor_map_set_space02, 3 }, { floor_map_set_jungle01, 1 }, { floor_map_set_jungle02, 1 }, { floor_map_set_jungle03, 1 }, { floor_map_set_jungle04, 3 }, { floor_map_set_jungle05, 1 }, { floor_map_set_seabed01, 3 }, { floor_map_set_seabed02, 3 }, { floor_map_set_boss05, 1 }, { floor_map_set_boss06, 1 }, { floor_map_set_boss07, 1 }, { floor_map_set_boss08, 1 }, { floor_map_set_jungle06, 1 }, { floor_map_set_jungle07, 5 } };
+// The same per area id with the Ultimate maps (is_ult_map).
+FloorSceneEntry ult_floor_scene_table[AREA_COUNT] = { { floor_map_set_acity00, 1 }, { floor_map_set_aforest01, 1 }, { floor_map_set_aforest02, 1 }, { floor_map_set_acave01, 6 }, { floor_map_set_acave02, 5 }, { floor_map_set_acave03, 6 }, { floor_map_set_amachine01, 6 }, { floor_map_set_amachine02, 6 }, { floor_map_set_aancient01, 5 }, { floor_map_set_aancient02, 5 }, { floor_map_set_aancient03, 5 }, { floor_map_set_aboss01, 1 }, { floor_map_set_aboss02, 1 }, { floor_map_set_aboss03, 1 }, { floor_map_set_darkfalz00, 1 }, { floor_map_set_lobby_01, 15 }, { floor_map_set_vs01, 3 }, { floor_map_set_vs02, 3 }, { floor_map_set_labo00, 1 }, { floor_map_set_ruins01, 3 }, { floor_map_set_ruins02, 3 }, { floor_map_set_space01, 3 }, { floor_map_set_space02, 3 }, { floor_map_set_jungle01, 1 }, { floor_map_set_jungle02, 1 }, { floor_map_set_jungle03, 1 }, { floor_map_set_jungle04, 3 }, { floor_map_set_jungle05, 1 }, { floor_map_set_seabed01, 3 }, { floor_map_set_seabed02, 3 }, { floor_map_set_boss05, 1 }, { floor_map_set_boss06, 1 }, { floor_map_set_boss07, 1 }, { floor_map_set_boss08, 1 }, { floor_map_set_jungle06, 1 }, { floor_map_set_jungle07, 5 } };
 const char *forest_rel_filename_table[6] = { "SetDataTableOff.rel", "SetDataTableOffUlti.rel", "SetDataTableOn.rel", "SetDataTableOnUlti.rel", "SetDataTable_TGS2001.rel", 0 };
 
 
@@ -112,10 +114,10 @@ saddr get_floor_scene_table(s32 area) {
     if (area > AREA_COUNT - 1) {
         return 0;
     }
-    if (is_online_ready() != 0) {
-        return (saddr)floor_scene_table[area].names;
+    if (is_ult_map()) {
+        return (saddr)ult_floor_scene_table[area].names;
     }
-    return (saddr)offline_floor_scene_table[area].names;
+    return (saddr)normal_floor_scene_table[area].names;
 }
 
 
@@ -222,18 +224,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case MAIN_PHASE_ONLINE:
-        if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
+        if ((get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
             return 3;
         }
         return 2;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_split_screen() == 1) {
-            if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
+            if ((get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
                 return 3;
             }
             return 2;
         }
-        if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
+        if ((get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
             return 1;
         }
         return 0;

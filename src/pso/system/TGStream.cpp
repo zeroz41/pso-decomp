@@ -110,7 +110,7 @@ void load_area_gsl(void) {
             open_gsl_archive((char *)area_gsl_filename_table[current_floor_area_type]);
         }
     } else {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             open_gsl_archive((char *)ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
         } else {
             open_gsl_archive((char *)ep2_area_gsl_filename_table[current_floor_area_type - 23]);

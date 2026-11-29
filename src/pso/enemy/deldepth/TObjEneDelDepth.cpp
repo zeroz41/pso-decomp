@@ -157,7 +157,7 @@ void *TObjEneDelDepth::create(EnemyPlacement *setData) {
 
 void TObjEneDelDepth::load_assets() {
 
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         BmlResource *p = new BmlResource(1, &deldepth_low_bml_descriptor, 0, 0, NULL);
         shared_resource = p;
     } else {

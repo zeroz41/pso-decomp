@@ -298,7 +298,7 @@ void TLockOnCursor::render() {
     LockOnTargetRecord *p;
     CollisionBody *body;
     TObjCollidable *o;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         if (TCameraCtrl::get_camera_no() != TCameraCtrl::get_split_screen_view_index(get_target_id())) {
             return;
         }
@@ -713,7 +713,7 @@ void TLockOnCursor::bind_action_channels() {
         type = get_action_palette_tag_mode(&palette_override);
         enabled = get_action_palette_tag_slot(&palette_override);
         if (is_current_area_item_enabled() == 0) {
-            if (TObjPlayer::is_in_city() == 0) {
+            if (!TObjPlayer::is_in_city()) {
                 return;
             }
             if (type != 4) {
@@ -1130,7 +1130,7 @@ void TMainCursor::render() {
     default:
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         cam = TCameraCtrl::get_split_screen_view_index(get_client_id());
         no = TCameraCtrl::get_camera_no();
         if (no != cam) {

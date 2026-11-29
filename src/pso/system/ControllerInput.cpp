@@ -266,7 +266,7 @@ s32 keyboard_read_key_checked(u8 key) {
 }
 void update_keyboard_input_frame() {
     hardware_keyboard_state.process_key_reports();
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         ControllerInputContext *keyboard = &controller_input_state.keyboard;
         keyboard->poll_key_state();
         update_button_hold_counters(keyboard);
@@ -384,7 +384,7 @@ void controller_stuff(void) {
                     map_main_stick_to_buttons(pad, pad->stick_x, pad->stick_y, previous);
                     map_c_stick_to_buttons(pad, pad->cstick_x, pad->cstick_y, previous);
                     if (camera_ctrl_instance != NULL) {
-                        if (is_split_screen() != 0) {
+                        if (is_split_screen()) {
                             stick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
                             cstick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
                         } else {
@@ -453,7 +453,7 @@ void bind_controller_devices(void) {
         }
     }
     devices = controller_device_id_table;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         for (i = 0; i < 4; i++) {
             slot = get_pad_slot(*devices++);
             if (*slot->conn & 1) {

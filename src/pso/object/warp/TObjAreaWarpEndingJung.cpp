@@ -528,7 +528,7 @@ void TObjAreaWarp::handle_area_selection() {
             menu_window->clear_update_suspension();
             menu_window->allow_rendering();
         }
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             found = 0;
             if (party_check != NULL) {
                 party_check->update_visibility();
@@ -918,13 +918,13 @@ void dispatch_select_phase(TObject *) {
     case EPISODE_1:
         if (should_record_episode1_quest_completion() != 0) {
             set_story_flag_or_send_quest_flag(0x3FE);
-            request_main_phase(0xC);
+            request_main_phase(MAIN_PHASE_EPISODE1_SECRET_ENDING);
         } else {
-            request_main_phase(0x10);
+            request_main_phase(MAIN_PHASE_EPISODE1_ENDING);
         }
         break;
     case EPISODE_2:
-        request_main_phase(8);
+        request_main_phase(MAIN_PHASE_EPISODE2_ENDING);
         break;
     }
     TAdSinglePlyChrSelectGC::init();

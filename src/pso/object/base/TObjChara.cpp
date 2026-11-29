@@ -226,7 +226,7 @@ f32 SubtractiveRng::next_ratio() {
 }
 
 BOOL is_split_screen(void) {
-    if (camera_split_screen_selector == 1) {
+    if (split_screen_view_count == 1) {
         return FALSE;
     }
     return TRUE;
@@ -3131,7 +3131,7 @@ void TObjChara::record_attack_source(u16 id) {
     if (id != 0xFFFF) {
         attacker_id = id;
         if (attacker_id < 0x1000 && is_entity_locally_controlled(attacker_id) != 0) {
-            if (is_split_screen() == 0) {
+            if (!is_split_screen()) {
                 local_attacker_id = attacker_id;
             } else {
                 add_id_to_slots(id);
@@ -3146,7 +3146,7 @@ void TObjChara::assign_slots_from_list(TObjChara *source) {
     s32 i;
 
     if (source != NULL) {
-        if (is_split_screen() != 0) {
+        if (is_split_screen()) {
             i = 0;
             do {
                 add_id_to_slots(source->get_attack_credit_slot(i));

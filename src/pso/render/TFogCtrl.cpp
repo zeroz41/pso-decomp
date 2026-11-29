@@ -32,7 +32,7 @@
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
-static const char fog_entry_online_file_name[] = "fogentry_a.dat";
+static const char fog_entry_ult_file_name[] = "fogentry_a.dat";
 const char *TFogCtrl_name = "TFogCtrl";
 const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
 }
@@ -99,7 +99,7 @@ void TFogCtrl::reset() {
 
 void create_area_fog_ctrl(void) {
     s32 i;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         i = 0;
         do {
             new TFogCtrl(tl_02, i);
@@ -115,9 +115,9 @@ void create_area_fog_ctrl(void) {
 
 void TFogCtrl::update_fog_entries() {
     s32 i;
-    if (is_online_ready() != 0) {
+    if (is_ult_map()) {
         if (!(fog_update_flags & 2)) {
-            read_disc_file(fog_entry_online_file_name, fog_entry_array);
+            read_disc_file(fog_entry_ult_file_name, fog_entry_array);
             fog_update_flags |= 2;
         }
     } else if (fog_update_flags & 2) {
@@ -435,7 +435,7 @@ void TFogCtrl::apply_fog_entry() {
     set_scene_fog_type(2);
     set_scene_fog_color((color << 8) | (color >> 24));
     set_scene_fog_distances(start, end);
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         if (width >= FOG_MAX) {
             width = FOG_MAX;
         } else if (width <= FOG_ZERO) {
@@ -463,7 +463,7 @@ void TFogCtrl::apply_fog_entry() {
 void TFogCtrl::clear_active_flag() {
     s32 dirty_flags;
 
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         dirty_flags = dirty;
         if (dirty_flags & 1) {
             dirty = dirty_flags & ~1;
@@ -482,7 +482,7 @@ void TFogCtrl::clear_active_flag() {
 #pragma dont_inline off
 void TFogCtrl::update_all() {
     s32 i;
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         for (i = 0; i != 4; i++) {
             if (fog_instance_table[i] != NULL) {
                 fog_instance_table[i]->clear_active_flag();
@@ -536,7 +536,7 @@ s32 TFogCtrl::get_current_entry() { return slots[0]->entry; }
 #pragma auto_inline off
 #pragma dont_inline off
 s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         owner_client_id = 0;
     }
     if ((owner_client_id >= 0) && (owner_client_id < 4)) {
@@ -553,7 +553,7 @@ s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
 #pragma auto_inline off
 #pragma dont_inline off
 s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
-    if (is_split_screen() == 0) {
+    if (!is_split_screen()) {
         view = 0;
     }
     if (view >= 0 && view < 4 && fog_instance_table[view] != NULL) {

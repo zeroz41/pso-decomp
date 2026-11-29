@@ -20,6 +20,7 @@ struct NJS_OBJECT;
 #include "pso/math/AngleLookup.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/render/RenderFadeState.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -158,7 +159,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     s32 i;
     RenderFadeState *fade;
     i = 0;
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         i = TCameraCtrl::get_camera_mode();
     }
     saved_model_render_flags = model_render_flags;
@@ -226,7 +227,7 @@ void TObjEneEpsilonGuard::render() {
     if ((check_demo_mode() == 0) && !(actorFlags & 0x02000000)) {
         detail = 0;
         if (!(flags & 0x10)) {
-            if (TObjEneDD::is_online() != 0) {
+            if (is_online()) {
                 detail = classify_actor_view_detail(6e+02f, 6e+02f, 15.0f);
             } else if (update_object_view_visibility(6e+02f, 15.0f) != 0) {
                 detail = 1;

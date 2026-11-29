@@ -92,7 +92,7 @@ SceneMaterialRoot *scene_material_root;
 TextureWaveEntry **texture_wave_resource;
 s8 floor_scene_ready_flag;
 s32 current_lobby_id;
-s32 lobby_online_ready_flag;
+s32 ult_map_flag;
 s32 reflection_pass_active;
 f32 visibility_radius_margin;
 s32 scene_format_index;
@@ -1617,7 +1617,7 @@ void TScene::cull_sections() {
     if (scene_material_root == NULL) {
         return;
     }
-    if (is_split_screen() != 0) {
+    if (is_split_screen()) {
         s_near = 480.0f;
         s_far = 500.0f;
     } else {
