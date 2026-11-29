@@ -39,6 +39,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
+#include "pso/quest/challenge/ChallengeTaskQuery.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/TLanguage.h"
 #include "pso/ui/Language.h"
@@ -653,9 +654,6 @@ s32 CharacterFile::has_valid_slot() {
 void load_tables(int a0) { TAdSinglePlyChrSelectGC::selection_index = a0; memcpy(selected_character_data, card_character_save_buffer->get_selected_slot(), 0x41C); memcpy(active_character_save_record, card_character_save_buffer->get_selected_record(), 0x2370); game_state_load(); }
 
 
-extern "C" {
-s32 is_challenge_task_running();
-}
 
 void TAdSinglePlyChrSelectGC::free_char_data_slots(CharacterBufferTable *table) {
     s32 i;
