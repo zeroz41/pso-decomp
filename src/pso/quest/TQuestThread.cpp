@@ -1027,7 +1027,7 @@ s32 TObjItemNameSelect::get_selected_value() {
 
 TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     NJS_POINT2 pos;
-    s32 name;
+    const char *name;
 
     m_name = obj_item_ok_window_class_name;
     confirm_menu = init_shop_judgment_window(get_window_layout_position(0x57));
@@ -1037,8 +1037,8 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     }
     name_menu = create_window_menu_default(get_window_layout_position(0x56), 1);
     if (name_menu != NULL) {
-        name = (saddr)TObjItemNameSelect::get_selected_name();
-        if (name != 0) {
+        name = TObjItemNameSelect::get_selected_name();
+        if (name != NULL) {
             sprintf(m_text, obj_item_ok_window_text_format, get_entered_item_name(), name);
         } else {
             sprintf(m_text, "%s", get_entered_item_name());

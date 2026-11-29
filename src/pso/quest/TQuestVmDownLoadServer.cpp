@@ -654,7 +654,7 @@ void TQuestVmDownLoadServer::handle_confirm_input() {
 #pragma push
 #pragma opt_propagation off
 void TQuestVmDownLoadServer::check_memcard_slot() {
-    saddr slot;
+    s32 slot;
     s32 cap;
     TMCFormatSequence *seq;
     {

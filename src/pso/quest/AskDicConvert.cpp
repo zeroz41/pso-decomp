@@ -2444,14 +2444,14 @@ QuestDownloadTextRecord *format_number_text(const u8 *input, s32 num, QuestDownl
 #pragma dont_inline off
 #pragma inline_depth(4)
 #pragma opt_common_subs off
-inline u32 format_number_result(const u8 *input, s32 length, QuestDownloadTextRecord *output, s32 mode) {
-    return reinterpret_cast<uaddr>(format_number_text(input, length, output, mode));
+inline QuestDownloadTextRecord *format_number_result(const u8 *input, s32 length, QuestDownloadTextRecord *output, s32 mode) {
+    return format_number_text(input, length, output, mode);
 }
 s32 format_number_current_mode(const u8 *input, s32 length, QuestDownloadTextRecord *output) {
     if (quest_download_file_handle == -1) {
         return -3;
     }
-    if (format_number_result(input, length, output, number_format_mode) == 0) {
+    if (format_number_result(input, length, output, number_format_mode) == NULL) {
         format_number_result(input, length, output, 0);
     }
     return 1;
@@ -3144,7 +3144,7 @@ s32 lookup_dictionary_prefix(u8 *name, s16 len, QuestNameLookupResult *out) {
     s16 blen;
     s16 cnt;
     s16 pre;
-    saddr idx;
+    s32 idx;
     s32 first;
     u8 *page;
     u8 *p;
