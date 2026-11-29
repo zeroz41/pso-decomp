@@ -134,7 +134,7 @@ struct TcpTcb {
     s16 keepidle; /* keepalive time set by option 8; 0 uses tcp_protocol_state.keepidle */
     u8 ip4_opts[3]; /* dispatch_by_addr_family's IPv4 options (ttl, tos, df) */
     u8 pad2D9[3];
-    u8 ip6_opts[0xC]; /* dispatch_by_addr_family's IPv6 send options */
+    NetIPv6SendOptions ip6_opts; /* dispatch_by_addr_family's IPv6 send options */
     u8 sack_flags; /* 1 SACK enabled (option 0x2002), 2 the peer sent SACK-permitted */
     u8 pad2E9[3];
     s32 rexmit_bytes; /* bytes resent from the scoreboard: tcp_sack_mark_rexmit adds each resent range, ACKs take them off */

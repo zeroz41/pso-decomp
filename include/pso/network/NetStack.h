@@ -106,7 +106,7 @@ s32 link_packet_copy(u8 *dst, NetPacket *pkt);
 u8 *netbuf_ref_data(NetBufferRef *self);
 s16 ppp_output_datagram(PppFrame *self, s16 type);
 s16 dispatch_handler_by_index(s16 idx, s32 handle, void *addr, void *pkt);
-s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, void *ip6_opts, u8 proto);
+s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, NetIPv6SendOptions *ip6_opts, u8 proto);
 s16 AT_IP_SetSrcFromDst(NetworkAddress *src, NetworkAddress *dst);
 s16 is_multicast_address(NetworkAddress *addr, s16 iface);
 s16 is_addr_unspecified(NetworkAddress *addr);
