@@ -92,7 +92,7 @@ TEffIndirectRecipe *get_indirect_recipe(s32 index);
 void load_indirect_info();
 void load_indirect_dat();
 u32 get_indirect_tile_coord(u8 x, u8 y, s32 width);
-saddr get_indirect_source_id(u8 index);
+s32 get_indirect_source_id(u8 index);
 u8 *get_indirect_source_pixels(u8 index);
 u32 calc_i8_tiled_texel_offset(u8 x, u8 y, u32 width);
 void deform_indirect_texture_scroll(u8 *pixels, u32 scroll_x, u32 scroll_y, s32 amplitude, u32 phase);
