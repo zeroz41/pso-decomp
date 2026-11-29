@@ -101,9 +101,9 @@ struct LaunchDolContext {
     SharedMemory shared_memory;
 };
 
-// The disc messages of the context LaunchDol relocates to 0x80003100, which survive the reset into the next DOL.
-SharedMemoryDiscMessages relocated_disc_messages
-    AT_ADDRESS(0x80003100 + offsetof(LaunchDolContext, shared_memory) + offsetof(SharedMemory, disc_messages));
+// The disc messages of the context LaunchDol relocates to 0x80003100 (its shared_memory.disc_messages), which
+// survive the reset into the next DOL.
+SharedMemoryDiscMessages relocated_disc_messages AT_ADDRESS(0x8000AA30);
 
 extern LaunchDolContext *launch_dol_context;
 extern SharedMemoryDiscMessages *shared_memory_disc_messages;
