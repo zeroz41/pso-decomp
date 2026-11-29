@@ -85,7 +85,7 @@ struct TLobby : public TObject {
     static s32 get_option_state();
     static void install_game_join_handlers();
     // The episode select_episode picked (selected_episode): EPISODE_1 or EPISODE_2, or
-    // EPISODE_NONE when backup_story_select runs before any sync_story_select.
+    // EPISODE_NONE when restore_story_select runs before any save.
     static s32 get_episode();
     static void close_result_windows();
     static s32 get_game_mode();

@@ -17,9 +17,11 @@ LAYOUT_ASSERT(FloorMapSelectionTerrainOffset, offsetof(FloorMapSelection, terrai
 
 void init_episode2_floor_map_registry(void);
 
-// The story-select state reset_story_select clears to -1.
-extern s32 story_select_pending_state;
-// The episode select_episode last picked.
+// The episode request_story_episode queued for apply_pending_story_episode; EPISODE_NONE when
+// none is pending.
+extern s32 pending_story_episode;
+// The current episode: set by select_episode, or put back by restore_story_select (EPISODE_NONE
+// if nothing was saved).
 extern int selected_episode;
 // The model file suffixes TSceneSora::load_sky_resources puts on a floor's sky name.
 extern const char sky_model_ext_s_njm[];
@@ -49,8 +51,9 @@ struct BossWarpDestinationTable { s32 by_episode[EPISODE_COUNT][FLOOR_COUNT]; };
 // area's episode.
 struct ChallengeBossWarpDestinationTable { s32 by_area[AREA_COUNT]; };
 
-void reset_story_select_state();
-void backup_story_select();
-void sync_story_select();
+void apply_pending_story_episode();
+s32 request_story_episode(s32 episode);
+void restore_story_select();
+void save_story_select();
 
 #endif

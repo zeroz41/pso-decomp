@@ -229,7 +229,7 @@ void promote_area_floor(FloorTransition *transition) {
     trans->previous_floor = (s32) trans->current_floor;
     trans->current_floor = (s32) trans->next_floor;
     trans->current_map = (s32) trans->next_map;
-    reset_story_select_state();
+    apply_pending_story_episode();
 }
 
 FloorTransition floor_transition_state;

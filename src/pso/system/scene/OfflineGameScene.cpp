@@ -276,7 +276,7 @@ void reload_offline_area() {
     reset_quest_state();
     main_task.delete_layer_children();
     promote_area_floor(&floor_transition_state);
-    backup_story_select();
+    restore_story_select();
     TKeyBoardControl::update();
     free_area_event_sets();
     clear_floor_population();
@@ -332,7 +332,7 @@ void rebuild_area_keep_players() {
     }
     main_task.delete_layer_children();
     promote_area_floor(&floor_transition_state);
-    sync_story_select();
+    save_story_select();
     select_episode(EPISODE_1);
     TKeyBoardControl::update();
     reset_quest_state();

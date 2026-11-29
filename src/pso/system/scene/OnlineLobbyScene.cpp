@@ -385,7 +385,7 @@ void start_quest_mission(void) {
     }
     main_task.delete_layer_children();
     promote_area_floor(&floor_transition_state);
-    sync_story_select();
+    save_story_select();
     select_episode(EPISODE_1);
     TKeyBoardControl::update();
     TLobby::free_objects();

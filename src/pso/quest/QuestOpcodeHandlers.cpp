@@ -81,7 +81,6 @@
 #include "pso/system/date.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
-#include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
@@ -669,10 +668,10 @@ void qst_op_item_create_multi_cm(u8 i) {
 void qst_op_delayed_switch_episode(s32 reg) {
     switch (qst_registers[(u8)reg].i) {
     case EPISODE_1:
-        request_story_select_state(EPISODE_1);
+        request_story_episode(EPISODE_1);
         return;
     case EPISODE_2:
-        request_story_select_state(EPISODE_2);
+        request_story_episode(EPISODE_2);
         return;
     }
 }

@@ -3,7 +3,6 @@
 #include <string.h>
 #include "pso/map/FloorMapSelection.h"
 #include "pso/network/TLobby.h"
-#include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -304,12 +303,12 @@ extern const ChallengeBossWarpDestinationTable challenge_boss_warp_destination_t
 } };
 
 int selected_episode;
-s32 story_select_pending_state = -1;
-// The episode backup_story_select restores; EPISODE_NONE until sync_story_select saves one.
+s32 pending_story_episode = EPISODE_NONE;
+// The episode restore_story_select restores; EPISODE_NONE until save_story_select saves one.
 int story_select_current = EPISODE_NONE;
-void backup_story_select() { selected_episode = story_select_current; }
+void restore_story_select() { selected_episode = story_select_current; }
 
-void sync_story_select() { story_select_current = selected_episode; }
+void save_story_select() { story_select_current = selected_episode; }
 
 s32 get_boss_warp_destination(void) {
     BossWarpDestinationTable a = boss_warp_destination_table;
@@ -459,16 +458,16 @@ void init_episode1_floor_map_registry(void) {
     }
 }
 
-void reset_story_select_state() {
-    if (story_select_pending_state != -1) {
-        select_episode(story_select_pending_state);
-        story_select_pending_state = -1;
+void apply_pending_story_episode() {
+    if (pending_story_episode != EPISODE_NONE) {
+        select_episode(pending_story_episode);
+        pending_story_episode = EPISODE_NONE;
     }
 }
 
-s32 request_story_select_state(s32 episode) {
-    if (story_select_pending_state == -1) {
-        story_select_pending_state = episode;
+s32 request_story_episode(s32 episode) {
+    if (pending_story_episode == EPISODE_NONE) {
+        pending_story_episode = episode;
         return 1;
     }
     return 0;

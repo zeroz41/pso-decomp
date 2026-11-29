@@ -88,7 +88,7 @@ FloorSceneEntry floor_scene_table[AREA_COUNT] = { { floor_map_set_acity00, 1 }, 
 const char *forest_rel_filename_table[6] = { "SetDataTableOff.rel", "SetDataTableOffUlti.rel", "SetDataTableOn.rel", "SetDataTableOnUlti.rel", "SetDataTable_TGS2001.rel", 0 };
 
 
-void reset_story_select() { select_episode(EPISODE_1); story_select_pending_state = -1; }
+void reset_story_select() { select_episode(EPISODE_1); pending_story_episode = EPISODE_NONE; }
 
 s32 TLobby::is_scene_ready() {
     s32 status;
