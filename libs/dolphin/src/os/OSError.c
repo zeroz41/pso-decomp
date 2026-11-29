@@ -16,7 +16,7 @@ __declspec(weak) void OSReport(char* msg, ...) {
     va_end(marker);
 }
 
-__declspec(weak) void OSPanic(char* file, int line, char* msg, ...) {
+__declspec(weak) void OSPanic(const char* file, int line, const char* msg, ...) {
     va_list marker;
     u32 i;
     u32* p;

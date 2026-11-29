@@ -36,7 +36,6 @@ extern void __OSPSInit();
 extern void __OSFPRInit();
 extern void __OSCacheInit();
 
-void OSPanic(const char* file, int line, const char* message, ...);
 void OSVReport(const char* fmt, va_list list);
 void OSReport(const char* fmt, ...);
 
