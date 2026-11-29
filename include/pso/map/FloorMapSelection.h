@@ -15,7 +15,7 @@ struct FloorMapSelection {
 LAYOUT_ASSERT(FloorMapSelectionSize, sizeof(FloorMapSelection) == 0xC);
 LAYOUT_ASSERT(FloorMapSelectionTerrainOffset, offsetof(FloorMapSelection, terrain) == 4);
 
-void reset_floor_map_registry(void);
+void init_episode2_floor_map_registry(void);
 
 // The story-select state reset_story_select clears to -1.
 extern s32 story_select_pending_state;
@@ -34,13 +34,13 @@ s32 lookup_floor_map_selection(s32 floor, FloorMapSelection *selection);
 s32 get_floor_map_terrain(s32 floor);
 void randomize_adventure_maps(void);
 s32 get_boss_warp_destination(void);
-void init_floor_map_registry(void);
+void init_episode1_floor_map_registry(void);
 // The area id of the map on a floor, or -1 when it has none.
 saddr get_floor_area(s32 floor);
 s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities);
 void set_floor_map_variant(s32 floor, s32 terrain);
 
-struct TLobbyIds { s32 w[FLOOR_COUNT]; };
+struct FloorAreaIds { s32 by_floor[FLOOR_COUNT]; };
 
 // The boss warp destination of each floor, per episode.
 struct BossWarpDestinationTable { s32 by_episode[EPISODE_COUNT][FLOOR_COUNT]; };

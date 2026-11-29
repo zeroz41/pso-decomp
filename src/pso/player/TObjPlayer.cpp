@@ -4556,7 +4556,7 @@ void TObjPlayer::prepare_hospital_return() {
     set_arrival_override_pos(this->get_entity_id(), get_hospital_yaw(), (const Vec *)this->get_hospital_position());
     this->set_state_flags(0x800);
     this->set_return_destination(0);
-    apply_to_players((s32)(floor_transition_state.get_next_floor()), get_npc_lobby_entry_position(), get_npc_lobby_entry_yaw());
+    apply_to_players((s32)(floor_transition_state.get_next_floor()), get_npc_hospital_return_position(), get_npc_hospital_return_yaw());
 }
 
 void handle_6x34(void) {  }
@@ -4577,7 +4577,7 @@ void TObjPlayer::prepare_guild_return(s32) {
     set_state_flags(0x800);
     set_return_destination(1);
     send_6x21_inter_level_warp(this, floor_transition_state.get_next_floor());
-    apply_to_players((s32)(floor_transition_state.get_next_floor()), get_party_position(), get_party_yaw());
+    apply_to_players((s32)(floor_transition_state.get_next_floor()), get_npc_guild_return_position(), get_npc_guild_return_yaw());
 }
 #pragma pop
 

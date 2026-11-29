@@ -43,11 +43,12 @@ void quest_remove_npc_player(u16 client);
 // Quest slot status opcodes: 0-5 set an ailment flag, 6-9 cast shifta, deband, jellen
 // and zalure on the player, 10 restores HP and 11 restores TP.
 void apply_player_slot_status(s32 client, u32 status);
-// Where and facing which way the NPC partners arrive in the lobby and in the party area.
-const Vec *get_npc_lobby_entry_position();
-s32 get_npc_lobby_entry_yaw();
-const Vec *get_party_position();
-s32 get_party_yaw();
+// Where and facing which way the NPC partners arrive, per episode, when the player is sent back to the
+// hospital (TObjPlayer::prepare_hospital_return) or to the hunter's guild (prepare_guild_return).
+const Vec *get_npc_hospital_return_position();
+s32 get_npc_hospital_return_yaw();
+const Vec *get_npc_guild_return_position();
+s32 get_npc_guild_return_yaw();
 
 // The floor load and release callbacks of the partner dialogue state.
 void init_partner_dialogue();

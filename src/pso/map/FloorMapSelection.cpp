@@ -292,8 +292,8 @@ extern const s32 online_floor_map_variation_dimension_table[AREA_COUNT][2] = {
     { 1, 1 },
     { 1, 1 },
 };
-extern const TLobbyIds floor_map_registry_id_table = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 } };
-extern const TLobbyIds boss_warp_area_id_table = { { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 } };
+extern const FloorAreaIds episode1_floor_area_ids = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 } };
+extern const FloorAreaIds episode2_floor_area_ids = { { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 } };
 extern const BossWarpDestinationTable boss_warp_destination_table = { {
     { 0, 11, 11, 12, 12, 12, 13, 13, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 14, 14, 15, 15, 12, 12, 12, 12, 12, 13, 13, 0, 0, 0, 0, 0, 0 },
@@ -434,28 +434,28 @@ void randomize_adventure_maps(void) {
 
 #pragma push
 #pragma opt_common_subs off
-void reset_floor_map_registry(void) {
-    struct TLobbyIds ids = boss_warp_area_id_table;
+void init_episode2_floor_map_registry(void) {
+    struct FloorAreaIds ids = episode2_floor_area_ids;
     s32 i;
     memset(floor_map_registry, 0, sizeof(floor_map_registry));
     for (i = 0; i < FLOOR_COUNT; i++) {
         floor_map_registry[i].area = -1;
     }
     for (i = 0; i < FLOOR_COUNT; i++) {
-        floor_map_registry[i].area = ids.w[i];
+        floor_map_registry[i].area = ids.by_floor[i];
     }
 }
 #pragma pop
 
-void init_floor_map_registry(void) {
-    struct TLobbyIds ids = floor_map_registry_id_table;
+void init_episode1_floor_map_registry(void) {
+    struct FloorAreaIds ids = episode1_floor_area_ids;
     s32 i;
     memset(floor_map_registry, 0, sizeof(floor_map_registry));
     for (i = 0; i < FLOOR_COUNT; i++) {
         floor_map_registry[i].area = -1;
     }
     for (i = 0; i < FLOOR_COUNT; i++) {
-        floor_map_registry[i].area = ids.w[i];
+        floor_map_registry[i].area = ids.by_floor[i];
     }
 }
 
@@ -478,10 +478,10 @@ void select_episode(s32 episode) {
     selected_episode = episode;
     switch (episode) {
     case EPISODE_1:
-        init_floor_map_registry();
+        init_episode1_floor_map_registry();
         return;
     case EPISODE_2:
-        reset_floor_map_registry();
+        init_episode2_floor_map_registry();
         return;
     }
 }

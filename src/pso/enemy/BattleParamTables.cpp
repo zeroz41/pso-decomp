@@ -34,7 +34,7 @@ AttackParams *battle_param_attacks;
 ActorParamBlock *battle_param_resistances;
 BattleMovementParams *battle_param_movement;
 s32 battle_parameter_difficulty;
-s32 battle_param_lab_variant;
+s32 battle_param_episode;
 s32 override_enemy_bp_index;
 
 
@@ -59,7 +59,7 @@ void load_battle_param_entry(void) {
   {
     name = "BattleParamEntry_on.dat";
   }
-  if (battle_param_lab_variant == 1)
+  if (battle_param_episode == EPISODE_2)
   {
     name = "BattleParamEntry_lab.dat";
     if (TObjEneDD::is_main_phase_15() != 0)
@@ -271,7 +271,7 @@ player_stats *register_boss(s32 index) { return get_battle_param_stats(battle_pa
 
 player_stats *get_battle_param_stats(s32 difficulty, s32 index) { return &battle_param_stats[index]; }
 void set_battle_param_episode(s32 episode) {
-    battle_param_lab_variant = episode;
+    battle_param_episode = episode;
 }
 
 
@@ -293,13 +293,13 @@ void set_battle_param_difficulty(s32 difficulty) {
 
 void update_battle_params() {
     s32 old_difficulty;
-    s32 old_variant;
+    s32 old_episode;
 
     old_difficulty = battle_parameter_difficulty;
-    old_variant = battle_param_lab_variant;
+    old_episode = battle_param_episode;
     set_battle_param_difficulty(game_difficulty_selection);
     set_battle_param_episode(TLobby::get_episode());
-    if ((battle_parameter_difficulty != old_difficulty) || (battle_param_lab_variant != old_variant)) {
+    if ((battle_parameter_difficulty != old_difficulty) || (battle_param_episode != old_episode)) {
         load_battle_param_entry();
     }
 }

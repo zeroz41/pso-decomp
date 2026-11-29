@@ -28,10 +28,10 @@ struct TObjCityMainWarp : public TObjAreaWarp {
     static s32 get_floor_warp_bit(s32 floor);
     f32 frame;
     // Destination index of each menu entry, built by open_confirm_window from the visible
-    // destination mask and read back by is_choice_confirmed (inferred). Offline / lobby menus keep
-    // their own list.
-    s32 menu_destinations[17];
-    s32 lobby_menu_destinations[17];
+    // destination mask and read back by is_choice_confirmed (inferred). Episode 1 and episode 2 menus
+    // keep their own list.
+    s32 episode1_menu_destinations[17];
+    s32 episode2_menu_destinations[17];
     // set_params[1] clamped to 0-2; debug_print_area_num prints it as "SELECT TYPE NORMAL",
     // "SELECT TYPE VR" or "SELECT TYPE CTRL CENTER".
     s32 select_type;

@@ -4634,7 +4634,7 @@ force_active:
   - boss7_tentacle_needle_target_state
   - boss8_collision_segment_desc
   - boss_area_id_table
-  - boss_warp_area_id_table
+  - episode2_floor_area_ids
   - boss_warp_destination_table
   - challenge_boss_warp_destination_table
   - boss_warp_model_names
@@ -6230,7 +6230,7 @@ force_active:
   - floor_lifecycle_callbacks_floors_21_22
   - floor_load_particle_positions
   - floor_map_registry
-  - floor_map_registry_id_table
+  - episode1_floor_area_ids
   - floor_resource_callback_tables
   - floor_resource_callbacks_selector_00
   - floor_resource_callbacks_selector_01

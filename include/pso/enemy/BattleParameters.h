@@ -44,7 +44,7 @@ extern AttackParams *battle_param_attacks;
 extern ActorParamBlock *battle_param_resistances;
 extern BattleMovementParams *battle_param_movement;
 extern s32 battle_parameter_difficulty;
-extern s32 battle_param_lab_variant;
+extern s32 battle_param_episode;
 }
 
 #endif

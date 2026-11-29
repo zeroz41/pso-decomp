@@ -105,21 +105,24 @@ BmlResourceDescriptor bm_obj_warp_labo_resource_descriptor = {
     "bm_obj_warp_labo.bml", bm_obj_warp_labo_model_names, bm_obj_warp_labo_motion_names, 2, 1,
 };
 
-const s32 city_warp_group9_text_table[16] = {
+// Group-9 text ids of the city warp menu entries, per episode. The episode 1 tables (these text ids and
+// episode1_city_warp_floor_destinations) have 16 entries, but open_confirm_window walks 17 mask bits in
+// both episodes: a set bit 16 would read the first entry of the table that follows.
+const s32 episode1_city_warp_text_ids[16] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
 };
 
-const s32 city_warp_group9_text_table_b[17] = {
+const s32 episode2_city_warp_text_ids[17] = {
     0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21,
 };
 
-const s32 city_warp_floor_destination_table[16] = {
+const s32 episode1_city_warp_floor_destinations[16] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17,
 };
 
-// The episode 2 counterpart of city_warp_floor_destination_table; TObjCityMainWarp::is_choice_confirmed reads it
-// when TLobby::get_episode() != EPISODE_1, indexed by the f10C list the episode 2 branch of __vt13 fills.
-const s32 city_warp_floor_destination_table_b[17] = {
+// The episode 2 counterpart of episode1_city_warp_floor_destinations; TObjCityMainWarp::is_choice_confirmed reads it
+// when TLobby::get_episode() != EPISODE_1, indexed by episode2_menu_destinations, which open_confirm_window fills.
+const s32 episode2_city_warp_floor_destinations[17] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
 };
 
@@ -353,10 +356,10 @@ TObjCityMainWarp::TObjCityMainWarp(TObject *parent, ObjectSetData *set_data) : T
     warp_range = 25.0f;
     frame = 0.0f;
     for (i = 0; i < 17; i++) {
-        menu_destinations[i] = 0;
+        episode1_menu_destinations[i] = 0;
     }
     for (j = 0; j < 17; j++) {
-        lobby_menu_destinations[j] = 0;
+        episode2_menu_destinations[j] = 0;
     }
     if (is_split_screen() == 1) {
         party_check = new WarpPartyCheck(&position, 25.0f);
@@ -398,22 +401,22 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     }
     if (TLobby::get_episode() == EPISODE_1) {
         for (i = 0; i < 17; i++) {
-            menu_destinations[i] = 0;
+            episode1_menu_destinations[i] = 0;
         }
         n = 0;
         for (i = 0; i < 17; i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
-                menu_destinations[n++] = i;
+                episode1_menu_destinations[n++] = i;
             }
         }
     } else {
         for (i = 0; i < 17; i++) {
-            lobby_menu_destinations[i] = 0;
+            episode2_menu_destinations[i] = 0;
         }
         n = 0;
         for (i = 0; i < 17; i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
-                lobby_menu_destinations[n++] = i;
+                episode2_menu_destinations[n++] = i;
             }
         }
     }
@@ -426,7 +429,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k);
                         } else {
-                            menu_window->add_text_entry(get_localized_text_entry(9, city_warp_group9_text_table[j]), 0xE, k);
+                            menu_window->add_text_entry(get_localized_text_entry(9, episode1_city_warp_text_ids[j]), 0xE, k);
                         }
                         k++;
                     }
@@ -437,7 +440,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k2);
                         } else {
-                            menu_window->add_text_entry(get_localized_text_entry(9, city_warp_group9_text_table_b[j2]), 0xE, k2);
+                            menu_window->add_text_entry(get_localized_text_entry(9, episode2_city_warp_text_ids[j2]), 0xE, k2);
                         }
                         k2++;
                     }
@@ -462,13 +465,13 @@ void TObjCityMainWarp::close_menu() { if (menu_window != NULL) { TObjWarpBase::c
 s32 TObjCityMainWarp::is_choice_confirmed() {
     if (TLobby::get_episode() == EPISODE_1) {
         if (menu_window != NULL && menu_window->is_decided() != 0) {
-            dest_floor = city_warp_floor_destination_table[menu_destinations[menu_window->get_selected_value()]];
+            dest_floor = episode1_city_warp_floor_destinations[episode1_menu_destinations[menu_window->get_selected_value()]];
             return 1;
         }
         return 0;
     }
     if (menu_window != NULL && menu_window->is_decided() != 0) {
-        dest_floor = city_warp_floor_destination_table_b[lobby_menu_destinations[menu_window->get_selected_value()]];
+        dest_floor = episode2_city_warp_floor_destinations[episode2_menu_destinations[menu_window->get_selected_value()]];
         return 1;
     }
     return 0;
