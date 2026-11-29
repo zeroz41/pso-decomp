@@ -38,10 +38,10 @@ s16 lbl_805D78E0;
 // Nonzero: romaji input turns , - . / [ ] into Japanese punctuation (key_symbol_jis) instead of full-width ASCII.
 s32 japanese_punctuation_enabled;
 s32 quest_page_preview_enabled;
-saddr quest_text_entry_len;
-saddr quest_text_cursor_pos;
+s32 quest_text_entry_len;
+s32 quest_text_cursor_pos;
 s32 quest_download_server_state;
-saddr ask_dictionary_open_mode;
+s32 ask_dictionary_open_mode;
 s32 number_format_mode;
 s32 ask_learning_enabled;
 s32 quest_download_file_handle;  // what the quest-file open returns; -1 = closed (named from use)
