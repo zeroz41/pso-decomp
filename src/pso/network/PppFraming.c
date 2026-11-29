@@ -1062,7 +1062,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
                 break;
             }
             case 3:
-                ptr = e[1].buffer.data;
+                ptr = (u8 *)e[1].buffer.data;
                 break;
             }
             len = e[1].length;
@@ -1116,7 +1116,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
                 break;
             }
             case 3:
-                ptr = e[1].buffer.data;
+                ptr = (u8 *)e[1].buffer.data;
                 break;
             }
             len = e[1].length;
@@ -1176,7 +1176,7 @@ u8 *netbuf_ref_data(NetBufferRef *self)
     switch (self->kind) {
     case 1:
     case 4:
-        return self->data;
+        return (u8 *)self->data;
     case 2:
         w = self->value;
         k = (s16)(w >> 24);
@@ -1189,7 +1189,7 @@ u8 *netbuf_ref_data(NetBufferRef *self)
         sub = rec + j * (s32)sizeof(NetBufferSegment);
         return (u8 *)(*(u16 *)(sub + offsetof(NetBufferPoolEntry, segs[0].offset)) + (w & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf)));
     case 3:
-        return self->data;
+        return (u8 *)self->data;
     default:
         return 0;
     }
