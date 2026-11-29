@@ -45,7 +45,7 @@ extern u8 name_entry_text_buffer[0x50];
 extern u8 name_entry_name_buffer[0x50];
 extern u8 learned_name_text_buffer[0x50];
 extern u8 quest_request_text_buffer[0x50];
-extern s32 romaji_expansion_disabled;
+extern s32 ask_tokens_only;
 extern s32 lbl_805D7884;
 extern s32 quest_download_free_list_ready_flag;
 extern s16 lbl_805D78E0;

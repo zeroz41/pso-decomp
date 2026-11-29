@@ -1246,7 +1246,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
         remaining--;
         slot++;
     }
-    if (ask_convert_mode == 3 && romaji_expansion_disabled != 0) {
+    if (ask_convert_mode == 3 && ask_tokens_only != 0) {
         return;
     }
     pos = start;
