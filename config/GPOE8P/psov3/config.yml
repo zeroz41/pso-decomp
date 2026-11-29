@@ -4636,7 +4636,7 @@ force_active:
   - boss_area_id_table
   - boss_warp_area_id_table
   - boss_warp_destination_table
-  - boss_warp_destination_table_b
+  - challenge_boss_warp_destination_table
   - boss_warp_model_names
   - boss_warp_motion_names
   - break_and_release__10TBoss6RockFv

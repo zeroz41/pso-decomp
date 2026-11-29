@@ -41,7 +41,12 @@ void set_floor_map_variant(s32 floor, s32 terrain);
 
 struct TLobbyIds { s32 w[FLOOR_COUNT]; };
 
-struct GetBossWarpDestinationTable { s32 w[2][FLOOR_COUNT]; };
+// The boss warp destination of each floor, per episode.
+struct BossWarpDestinationTable { s32 by_episode[EPISODE_COUNT][FLOOR_COUNT]; };
+
+// The challenge-mode boss warp destinations, indexed by area id (episode 1 areas, then episode 2):
+// each entry is a floor of that area's episode.
+struct ChallengeBossWarpDestinationTable { s32 by_area[36]; };
 
 void reset_story_select_state();
 void backup_story_select();
