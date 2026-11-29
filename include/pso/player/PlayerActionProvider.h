@@ -24,6 +24,9 @@ public:
     s32 motion_type;
 };
 
+// Bytes of one motion cell of a provider's motion buffer (get_cell_address): one decrypted motion file.
+enum player_motion_cell_size { PLAYER_MOTION_CELL_SIZE = 0x4000 };
+
 // Base of the player action providers (GamePlayerActionProvider,
 // LobbyPlayerActionProvider) that TObjPlayer::init_action_provider creates;
 // allocated from obj_heap.

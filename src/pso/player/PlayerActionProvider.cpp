@@ -64,7 +64,7 @@ s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_add
     }
     read_player_motion(aram_addr, file, aligned);
     dst = get_cell_address(set, index);
-    result = file->decrypt(size, dst, 0x4000);
+    result = file->decrypt(size, dst, PLAYER_MOTION_CELL_SIZE);
     delete[] file;
     return result;
 }
