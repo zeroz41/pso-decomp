@@ -117,10 +117,10 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
 s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface);
 s16 AT_IP4_PktSend(NetPacket *self, u32 key, s16 id);
 s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c);
-s16 ipv6_output(NetPacket *pkt, void *dst, void *src, NetIPv6SendOptions *opts, u8 proto);
+s16 ipv6_output(NetPacket *pkt, u8 *dst, u8 *src, NetIPv6SendOptions *opts, u8 proto);
 extern NetPacketPool lobby_udp_socket_table;
 /* Shared by the modules cut out of this unit; each is defined in the file named in its comment. */
-u16 packet_ones_complement_sum(struct NetPacket *, s16); /* PppFraming.c */
+u16 packet_ones_complement_sum(const struct NetPacket *, s16); /* PppFraming.c */
 s32 dispatch_slot_a(s16, u8 *);                       /* NetArp.c */
 s32 dispatch_slot_b(s16, u8 *);                       /* NetArp.c */
 s16 forward_net_op(s16, u8 *, NetPacket *);                 /* NetArp.c */
@@ -153,7 +153,7 @@ s16 icmp_send_error(Icmp4Header *icmp, IPv4Header *ip, s16 len, s16 iface);
 u16 ones_complement_sum(void *data, s16 n);
 /* ICMPv6 (src/pso/network/NetIcmp6.c). */
 s16 NetIPv6HandleIcmpMessage(struct NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16 iface);
-s16 icmp6_send_error(void *a, u8 *src, s16 c, s16 flag);
+s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag);
 /* IPv6 input (src/pso/network/NetIpv6.c). */
 s16 ipv6_process_options(u8 *p, s16 n, u8 *self, s16 c, s16 d);
 s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx);

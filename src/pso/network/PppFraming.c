@@ -1012,9 +1012,9 @@ s32 netbuf_release(NetBufferRef *ref) {
 
 #pragma push
 #pragma opt_lifetimes off
-u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
+u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
 {
-    NetPacketFragment *e;
+    const NetPacketFragment *e;
     u32 sum;
     u8 *ptr;
     s32 count;
@@ -1033,7 +1033,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
         e = pkt->fragments + count - 1;
         while (count != 0) {
             u8 kind = e->buffer.kind;
-            uaddr *w = &e->buffer.value;
+            const uaddr *w = &e->buffer.value;
             s16 len;
             e--;
             count--;
@@ -1089,7 +1089,7 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
     } else {
         e = pkt->fragments;
         for (i = 1; i < count; e++, i++) {
-            uaddr *w = &e[1].buffer.value;
+            const uaddr *w = &e[1].buffer.value;
             s16 len;
             switch (e[1].buffer.kind) {
             case 1:

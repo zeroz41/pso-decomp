@@ -154,8 +154,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
     return 0;
 }
 
-s16 icmp6_send_error(void *a, u8 *src, s16 c, s16 flag) {
-    NetIcmpv6Header *msg = a;
+s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
     Ipv6Header *ip = (Ipv6Header *)src;
     IPv6Address buf;
     IPv6Address *p;
@@ -197,7 +196,7 @@ s16 icmp6_send_error(void *a, u8 *src, s16 c, s16 flag) {
     pkt->fragment_count += 1;
     pkt->total_bytes += 8;
     pkt->fragments[pkt->fragment_count].length = 8;
-    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, a);
+    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, msg);
     pkt->fragment_count += 1;
     if (pkt->total_bytes + 0x28 > 0x500) {
         d = len = pkt->total_bytes - 0x4d8;
@@ -209,7 +208,7 @@ s16 icmp6_send_error(void *a, u8 *src, s16 c, s16 flag) {
     }
     msg->checksum = 0;
     msg->checksum = calc_ipv6_pseudo_header_checksum(&buf, p, 0x3a, pkt, 1);
-    r = ipv6_output(pkt, p, &buf, 0, 0x3A);
+    r = ipv6_output(pkt, p->bytes, buf.bytes, 0, 0x3A);
     release_entry(pkt);
     return r;
 }
