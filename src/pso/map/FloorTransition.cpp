@@ -30,7 +30,7 @@
 // sprite's angle, 2 tints it with the model material colour, 0x20 blends.
 void draw_screen_sprite(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 depth) {
     TLobbyScreenQuad quad;
-    union TLobbySpriteColor color;
+    NJS_COLOR color;
     if (sprite == NULL) {
         return;
     }
@@ -67,7 +67,7 @@ void draw_screen_sprite(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 dept
     if (1.0f < quad.v1) {
         quad.v1 = 1.0f;
     }
-    color.packed = 0xFFFFFFFF;
+    color.color = 0xFFFFFFFF;
     if (flags & 1) {
         Vec offset;
         f32 cx = (quad.x1 + quad.x0) / 2.0f;
@@ -85,10 +85,10 @@ void draw_screen_sprite(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 dept
         quad.y1 = cy - offset.y;
     }
     if (flags & 2) {
-        color.channels.b = 255.0f * model_material_color.b;
-        color.channels.g = 255.0f * model_material_color.g;
-        color.channels.r = 255.0f * model_material_color.r;
-        color.channels.a = 255.0f * model_material_color.a;
+        color.argb.b = 255.0f * model_material_color.b;
+        color.argb.g = 255.0f * model_material_color.g;
+        color.argb.r = 255.0f * model_material_color.r;
+        color.argb.a = 255.0f * model_material_color.a;
     }
     if (flags & 4) {
         quad.u1 = quad.u0;
@@ -100,7 +100,7 @@ void draw_screen_sprite(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 dept
     }
     depth = -1.0f / depth;
     begin_screen_draw(0x20 == (flags & 0x20));
-    set_draw_texture_and_color(frame->texid, color.packed);
+    set_draw_texture_and_color(frame->texid, color.color);
     draw_textured_quad_at_depth(&quad.x0, depth);
     end_screen_draw();
 }
