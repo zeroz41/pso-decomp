@@ -300,7 +300,7 @@ void render_entry_window(void *window, void *context) {
         draw_entry_field_box();
         return;
     case 3:
-        draw_masked_password_field((saddr)context);
+        draw_masked_password_field((WindowDrawContext *)context);
         return;
     }
 }
@@ -319,7 +319,7 @@ void draw_entry_field_box(void) {
     draw_selection_plate(&plate, const_cast<NJS_POINT2 *>(&entry_field_box_pos), w, 0);
 }
 
-void draw_masked_password_field(saddr context) {
+void draw_masked_password_field(WindowDrawContext *context) {
     char buf[0x80];
     char *str;
     s32 len;
@@ -346,7 +346,7 @@ void draw_masked_password_field(saddr context) {
         NJS_POINT2 p2;
         p2.x = password_field_text_pos[0] + (f32) (len * password_entry_keyboard_control->get_cursor_position());
         p2.y = password_field_text_pos[1];
-        draw_text_cursor((WindowDrawContext *)context, &p2);
+        draw_text_cursor(context, &p2);
     }
 }
 

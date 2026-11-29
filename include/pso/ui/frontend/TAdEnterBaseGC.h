@@ -8,6 +8,7 @@ class TAdSelectCurGC;
 class TKeyBoardControl;
 class TWindowBase;
 struct TWindowCallBack;
+struct WindowDrawContext;
 
 struct TAdEnterBaseGC : public TObject {
     static const char *class_name;
@@ -46,7 +47,7 @@ void clear_state(void);
 
 s32 is_pso_pass_save_accepted(void);
 
-void draw_masked_password_field(saddr context);
+void draw_masked_password_field(WindowDrawContext *context);
 void draw_entry_field_box(void);
 void render_entry_window(void *window, void *context);
 
