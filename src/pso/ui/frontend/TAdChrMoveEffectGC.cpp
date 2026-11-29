@@ -33,33 +33,31 @@ void TAdChrMoveEffectGC::draw_entries() {
     NJS_POINT2 pos[4];
     NJS_POINT2COL desc;
     NJS_COLOR col[4];
-    ChrMoveEffectSlot *e;
     s32 i;
     u8 *src;
     if (this->active != 0) {
         for (i = 0; i < 16; i++) {
-            e = (ChrMoveEffectSlot *)((u8 *)this + i * 0x38);
-            if (e->entry.flags & 1) {
+            if (this->entries[i].flags & 1) {
                 desc.p = pos;
                 desc.col = col;
                 desc.tex = NULL;
                 desc.num = 4;
-                copy_vec2(pos, &e->entry.current);
-                src = e->entry.current_color;
+                copy_vec2(pos, &this->entries[i].current);
+                src = this->entries[i].current_color;
                 copy4(&desc.col[0].color, src);
-                reinterpret_cast<u8 *>(&desc.col[0].color)[3] = e->entry.alpha;
-                desc.p[1].x = e->entry.current.x;
-                desc.p[1].y = e->entry.current.y + e->entry.size.y;
+                reinterpret_cast<u8 *>(&desc.col[0].color)[3] = this->entries[i].alpha;
+                desc.p[1].x = this->entries[i].current.x;
+                desc.p[1].y = this->entries[i].current.y + this->entries[i].size.y;
                 copy4(&desc.col[1].color, src);
-                reinterpret_cast<u8 *>(&desc.col[1].color)[3] = e->entry.alpha;
-                desc.p[2].x = e->entry.current.x + e->entry.size.x;
-                desc.p[2].y = e->entry.current.y + e->entry.size.y;
+                reinterpret_cast<u8 *>(&desc.col[1].color)[3] = this->entries[i].alpha;
+                desc.p[2].x = this->entries[i].current.x + this->entries[i].size.x;
+                desc.p[2].y = this->entries[i].current.y + this->entries[i].size.y;
                 copy4(&desc.col[2].color, src);
-                reinterpret_cast<u8 *>(&desc.col[2].color)[3] = e->entry.alpha;
-                desc.p[3].x = e->entry.current.x + e->entry.size.x;
-                desc.p[3].y = e->entry.current.y;
+                reinterpret_cast<u8 *>(&desc.col[2].color)[3] = this->entries[i].alpha;
+                desc.p[3].x = this->entries[i].current.x + this->entries[i].size.x;
+                desc.p[3].y = this->entries[i].current.y;
                 copy4(&desc.col[3].color, src);
-                reinterpret_cast<u8 *>(&desc.col[3].color)[3] = e->entry.alpha;
+                reinterpret_cast<u8 *>(&desc.col[3].color)[3] = this->entries[i].alpha;
                 draw_polygon_2d(&desc, 4, 7, 1e-05f * (f32)i + (-1.01f));
             }
         }
@@ -76,16 +74,14 @@ TAdChrMoveEffectGC *chr_move_effect_instance;
 void TAdChrMoveEffectGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_entries(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
 
 void TAdChrMoveEffectGC::reset_effect_entries() {
-    ChrMoveEffectSlot *e;
     s32 i;
     this->step = 0;
     for (i = 0; i < 16; i++) {
-        e = (ChrMoveEffectSlot *)((u8 *)this + i * 0x38);
-        copy_vec2(&e->entry.current, &e->entry.start);
-        copy4(e->entry.current_color, e->entry.start_color);
-        e->entry.alpha = e->entry.start_color[3];
-        e->entry.flags = 0;
-        e->entry.frame = 0;
+        copy_vec2(&this->entries[i].current, &this->entries[i].start);
+        copy4(this->entries[i].current_color, this->entries[i].start_color);
+        this->entries[i].alpha = this->entries[i].start_color[3];
+        this->entries[i].flags = 0;
+        this->entries[i].frame = 0;
     }
 }
 
