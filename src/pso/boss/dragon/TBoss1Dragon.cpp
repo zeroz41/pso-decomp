@@ -1369,7 +1369,7 @@ void TBoss1Dragon::reset_tail_hp() {
     this->reset_hp(NULL, boss1_dragon_part_hp_stats[1], NULL);
 }
 
-void TBoss1Dragon::reload_stats_for_phase(int) {
+void TBoss1Dragon::reload_stats_for_phase(Boss1DragonParams *) {
     this->reload_stats_keep_hp_tp(boss1_dragon_base_params[boss1_dragon_base_stat_indices[2]], boss1_dragon_part_hp_stats[boss1_dragon_attack_stat_indices[2]], boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[2]]);
 }
 
@@ -1647,7 +1647,7 @@ void TBoss1Dragon::apply_landing_attack() {
     DragonAttackParams stack;
     copy_dragon_attack_params(&stack, &boss1_dragon_attack_sphere_params);
     stack.radius = boss1_dragon_behavior_params[0]->landing_attack_radius;
-    this->reload_stats_for_phase((saddr)boss1_dragon_behavior_params[0]);
+    this->reload_stats_for_phase(boss1_dragon_behavior_params[0]);
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
         this->emit_effect_at_position(&stack);

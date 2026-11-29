@@ -23,6 +23,7 @@ struct TObjPlayer;
 struct ControllerInputContext;
 
 struct NJS_OBJECT;
+struct Boss1DragonParams;
 
 struct DragonEffectResource { s32 particle_ids[8]; };
 
@@ -180,7 +181,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void set_params(G_DragonBossActions_6x10_6x11 *packet);
     void copy_params(G_DragonBossActions_6x10_6x11 *packet);
     void reload_impact_stats();
-    void reload_stats_for_phase(int);
+    void reload_stats_for_phase(Boss1DragonParams *);
     void reset_tail_hp();
     void reload_difficulty_stats();
     f32 get_crater_attack_power();  // 0.666 of the first parameter block's power at +4 (TObjBoss1Crater's hits)

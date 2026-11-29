@@ -13987,7 +13987,7 @@ force_active:
   - reload_impact_stats__12TBoss1DragonFv
   - reload_lobby_floor_scene__Fv
   - reload_offline_area__Fv
-  - reload_stats_for_phase__12TBoss1DragonFi
+  - reload_stats_for_phase__12TBoss1DragonFP17Boss1DragonParams
   - reload_stats_for_phase__13TBoss5GryphonFPv
   - reload_stats_for_type__13TBoss5GryphonFv
   - remap_sequence_after_recovery__12TBoss1DragonFv
