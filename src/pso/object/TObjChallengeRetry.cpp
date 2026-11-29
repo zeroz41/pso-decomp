@@ -158,7 +158,7 @@ void bswap_packet_field(s32 *value) {
     bswap_32((u32 *)value);
 }
 s32 is_ready_to_draw() {
-    if ((is_challenge_retry_menu_disabled() != 0) || (count_challenge_players() <= 1)) {
+    if (is_challenge_retry_menu_disabled() || (count_challenge_players() <= 1)) {
         return 0;
     }
     return 1;
@@ -209,7 +209,7 @@ void TObjChallengeRetry::open_loss_menu() {
 void TObjChallengeRetry::send_45_and_close_windows() {
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (player->check_player_flag1() != 0)) {
+    if ((player != NULL) && player->check_player_flag1()) {
         send_release_hold(player);
     }
     TWindowCtrl::unsuppress_slot(local_client_id);
@@ -228,7 +228,7 @@ void TObjChallengeRetry::play_default_effect() {
 void TObjChallengeRetry::play_player_default_effect() {
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (player->check_player_flag1() == 0)) {
+    if ((player != NULL) && !player->check_player_flag1()) {
         send_impose_hold(player, -1);
     }
 }
@@ -286,7 +286,7 @@ void TObjChallengeRetry::update_challenge_retry() {
         open_loss_menu();
     }
     close_requested = 0;
-    if (this->menu->is_decided() != 0) {
+    if (this->menu->is_decided()) {
         selected_menu_value = this->menu->get_selected_value();
         if (selected_menu_value == 2) {
             close_requested = 1;
@@ -299,7 +299,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             return;
         }
     }
-    if ((close_requested != 0) || (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0)) {
+    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], 2)) {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();
@@ -310,7 +310,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     TObjPlayer *player;
     play_default_effect();
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (player->is_controls_locked() == 0) && (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0)) {
+    if ((player != NULL) && !player->is_controls_locked() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
         send_45_and_close_windows();
         show_ctrl_and_play_effect();
         this->state = 2;
@@ -326,12 +326,12 @@ void TObjChallengeRetry::update_state_0() {
     switch (get_current_floor_area()) {
     case AREA_PIONEER2_EP1:
     case AREA_PIONEER2_EP2:
-        if (has_window_task_root() != 0) {
+        if (has_window_task_root()) {
             play_player_default_effect();
             no_player_flagged = 1;
             for (client = 0; client < 4; client++) {
                 player = get_player_by_client_id(client);
-                if (player != NULL && player->test_actor_flags(0x02000000) != 0) {
+                if (player != NULL && player->test_actor_flags(0x02000000)) {
                     no_player_flagged = 0;
                     break;
                 }
@@ -372,7 +372,7 @@ void TObjChallengeRetry::run_task() {
         this->update_destroy_countdown();
         break;
     }
-    if (is_ready_to_draw() == 0) {
+    if (!is_ready_to_draw()) {
         send_45_and_close_windows();
         this->close_window_2c();
         this->close_message();

@@ -56,7 +56,7 @@ void TObjDoaEx01::update_closing() {
 
 void TObjDoaEx01::update_open() {
     if (door_flags & 1) {
-        if (is_any_player_within_radius_xz((f32)1e+04f) == 0) {
+        if (!is_any_player_within_radius_xz((f32)1e+04f)) {
             this->object_state = 3;
             switch (get_current_floor_area()) {
             case AREA_VR_TEMPLE_ALPHA:

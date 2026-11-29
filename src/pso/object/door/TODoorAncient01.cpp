@@ -93,7 +93,7 @@ void *TODoorAncient01::create(ObjectSetData *set_data) {
 }
 
 void TODoorAncient01::render() {
-    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f) != 0) {
+    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
@@ -127,7 +127,7 @@ void TODoorAncient01::render() {
 }
 
 void TODoorAncient01::update_closed() {
-    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) != 0) {
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f)) {
         object_state = DOOR_OPENING;
         set_indexed_flags(0, 8);
         play_sound_effect(0x4004B708, &position, 0, 0);
@@ -135,7 +135,7 @@ void TODoorAncient01::update_closed() {
 }
 
 void TODoorAncient01::update_open() {
-    if (!(door_flags & DOOR_FLAG_UNLOCKED) || is_any_player_within_radius_xz(10000.0f) == 0) {
+    if (!(door_flags & DOOR_FLAG_UNLOCKED) || !is_any_player_within_radius_xz(10000.0f)) {
         object_state = DOOR_CLOSING;
         clear_player_status_flag(0, 8);
         play_sound_effect(0x4004B708, &position, 0, 0);

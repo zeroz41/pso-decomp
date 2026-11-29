@@ -63,7 +63,7 @@ void TObjRaderCol::run_task() {
 void TObjRaderCol::check_local_player_in_range() {
     TObjPlayer *p = get_player_by_client_id(local_client_id);
     if (p != 0) {
-        if (p->is_body_collision_inactive() != 0) {
+        if (p->is_body_collision_inactive()) {
             return;
         }
     } else {
@@ -91,7 +91,7 @@ void TObjRaderCol::check_any_player_in_range() {
     found = 0;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != 0 && p->is_body_collision_inactive() != 0) {
+        if (p != 0 && p->is_body_collision_inactive()) {
             found = 1;
         }
     }
@@ -195,7 +195,7 @@ void TObjRaderIcon::run_task() {
     case 0:
         all = 1;
         for (i = 0; i < switch_count; i++) {
-            if (is_current_floor_switch_set((u16)(first_switch + i)) == 0) {
+            if (!is_current_floor_switch_set((u16)(first_switch + i))) {
                 all = 0;
             }
         }

@@ -177,7 +177,7 @@ TContainerAncient01::~TContainerAncient01() {
 void TContainerAncient01::load_resources() {
     BmlResource *p;
     container_ancient01_bml_resource = NULL;
-    if (TContainerAncient01::is_global_state_in_table() != 0) {
+    if (TContainerAncient01::is_global_state_in_table()) {
         p = new BmlResource(5, &container_ancient01_resource_descriptor_2, 0, 0, NULL);
         container_ancient01_effect_id_table[0] = 0x230;
         container_ancient01_bml_resource = p;
@@ -209,7 +209,7 @@ void *TContainerAncient01::create(ObjectSetData *set_data) {
 void TContainerAncient01::run_task() {
     f32 frame_timer;
     f32 y;
-    if (check_demo_mode() == 0) {
+    if (!check_demo_mode()) {
         if ((s32) this->opened == 0) {
             switch (this->mode) {
             case 0:
@@ -306,7 +306,7 @@ void TContainerAncient01::open_container() {
         clear_player_status_flag(0, 1);
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
         spawn_effect(&this->position, container_ancient01_effect_id_table[1]);
-        if (TContainerAncient01::is_global_state_in_table() == 0) {
+        if (!TContainerAncient01::is_global_state_in_table()) {
             request_box_item_drop(&position, 1);
         }
         set_flag8();
@@ -432,7 +432,7 @@ void TContainerAncient01::attack_nearby_players(f32 range) {
     for (i = 0; i < 4; i++) {
         pl = get_player_by_client_id(i);
         if (pl != NULL) {
-            if (pl->get_floor() == get_current_floor() && pl->test_actor_flags(1) == 0 &&
+            if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(1) &&
                 horizontal_distance_squared(&position, &pl->position) < range) {
                 DirectAttackPayload atk;
                 atk.kind = 0xF;
@@ -489,7 +489,7 @@ void *TContainerAncient01R::create(ObjectSetData *parent) {
 void TContainerAncient01R::run_task() {
     f32 frame_timer;
     f32 y;
-    if (check_demo_mode() == 0) {
+    if (!check_demo_mode()) {
         if ((s32) this->opened == 0) {
             switch (this->mode) {
             case 0:
@@ -585,7 +585,7 @@ void TContainerAncient01R::open_container() {
         clear_player_status_flag(0, 1);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[0]);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[1]);
-        if (TContainerAncient01::is_global_state_in_table() == 0) {
+        if (!TContainerAncient01::is_global_state_in_table()) {
             request_box_item_drop(&position, 1);
         }
         set_flag8();
@@ -720,7 +720,7 @@ void TContainerAncient01R::attack_nearby_players(f32 range) {
     for (i = 0; i < 4; i++) {
         pl = get_player_by_client_id(i);
         if (pl != NULL) {
-            if (pl->get_floor() == get_current_floor() && pl->test_actor_flags(1) == 0 &&
+            if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(1) &&
                 horizontal_distance_squared(&position, &pl->position) < range) {
                 DirectAttackPayload atk;
                 atk.kind = 0xF;

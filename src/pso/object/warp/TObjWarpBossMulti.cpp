@@ -139,7 +139,7 @@ void load_boss_warp_resources() {
         boss_warp_effect_textures = get_bml_texlist(boss_warp_resource_bundle, 2);
         return;
     }
-    if (TContainerAncient01::is_global_state_in_table() != 0 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
+    if (TContainerAncient01::is_global_state_in_table() || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
         resource = new BmlResource(5, &bm_obj_warpboss_jungle_resource_descriptor, 0, 0, NULL);
         boss_warp_resource_bundle = resource;
         boss_warp_base_model = get_bml_model(resource, 0);
@@ -360,7 +360,7 @@ void TObjWarpBoss::update_warp_dialogs() {
             player_list_window->advance_matching_entries(player_in_range[j] != 0, j);
       color = 0xF0F0F0FF;
       TObjPlayer *player;
-      if (state == 1 && (player = get_player_by_client_id(j)) != NULL && player->check_player_flag1() != 0)
+      if (state == 1 && (player = get_player_by_client_id(j)) != NULL && player->check_player_flag1())
       {
         color = 0xFFFF00FF;
       }
@@ -409,11 +409,11 @@ void TObjWarpBoss::update_warp_occupants() {
     pl2 = get_player_by_client_id(local_client_id);
     if (pl2 != NULL && pl2->get_floor() == get_current_floor()) {
         if (xz_distance_squared(&pl2->position, &position) <= (25.0f + warp_range) * (25.0f + warp_range)) {
-            if (pl2->is_flag_clear() != 0) {
+            if (pl2->is_flag_clear()) {
                 local_player_in_range = 1;
                 pl2->set_flag_4096();
             }
-        } else if (pl2->is_flag_clear() == 0 && local_player_in_range != 0) {
+        } else if (!pl2->is_flag_clear() && local_player_in_range != 0) {
             local_player_in_range = 0;
             pl2->clear_flag_4096();
         }
@@ -453,9 +453,9 @@ void TObjWarpBoss::update_warp_confirmation() {
     case 2:
         update_warp_dialogs();
         if (yes_no_window != NULL) {
-            if (yes_no_window->is_cancelled() != 0) {
+            if (yes_no_window->is_cancelled()) {
                 state_step = 3;
-            } else if (yes_no_window->is_child_visible() != 0) {
+            } else if (yes_no_window->is_child_visible()) {
                 r = yes_no_window->get_selected_value();
                 if (r == 0) {
                     warp_player(local_client_id);
@@ -470,7 +470,7 @@ void TObjWarpBoss::update_warp_confirmation() {
         if (is_warp_cancelled() != 0) {
             state_step = 3;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() && are_all_players_in_range()) {
             send_cmd_6A(2);
             state_step = 5;
         }
@@ -487,7 +487,7 @@ void TObjWarpBoss::update_warp_confirmation() {
             state_step = 1;
             break;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() && are_all_players_in_range()) {
             send_cmd_6A(2);
             state_step = 5;
         }
@@ -747,10 +747,10 @@ void TObjWarpBoss::update_warp_boss_visibility() {
 
     player = get_player_by_client_id(local_client_id);
     can_use = 1;
-    if ((player != NULL) && (player->is_actor_dead() != 0)) {
+    if ((player != NULL) && player->is_actor_dead()) {
         can_use = 0;
     }
-    if ((player != NULL) && (player->is_controls_locked() != 0)) {
+    if ((player != NULL) && player->is_controls_locked()) {
         can_use = 0;
     }
     if (can_use == 0) {
@@ -812,14 +812,14 @@ void TObjWarpBossMulti::run_task() {
 
     for (i = 0; i < 4; i++) {
         pl = player_slot_table[i];
-        if (pl != NULL && pl->is_locally_controlled() != 0) {
+        if (pl != NULL && pl->is_locally_controlled()) {
             if (pl->get_floor() == get_current_floor()) {
                 if (xz_distance_squared(&pl->position, &position) <= (r = 25.0f + warp_range) * r) {
-                    if (pl->is_flag_clear() != 0) {
+                    if (pl->is_flag_clear()) {
                         player_in_range[i] = 1;
                         pl->set_flag_4096();
                     }
-                } else if (pl->is_flag_clear() == 0) {
+                } else if (!pl->is_flag_clear()) {
                     if (player_in_range[i] != 0) {
                         player_in_range[i] = 0;
                         pl->clear_flag_4096();

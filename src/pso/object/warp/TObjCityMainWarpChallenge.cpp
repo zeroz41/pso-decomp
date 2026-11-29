@@ -245,7 +245,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
             this->player_list_window->advance_matching_entries(this->player_in_range[j] != 0, j);
             color = 0xF0F0F0FF;
             if (this->state == 1 && (player = get_player_by_client_id(j)) != NULL &&
-                (player)->check_player_flag1() != 0) {
+                (player)->check_player_flag1()) {
                 color = 0xFFFF00FF;
             }
             this->player_list_window->set_item_color(color, j);
@@ -293,10 +293,10 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
     pl2 = get_player_by_client_id(local_client_id);
     if (pl2 != NULL && pl2->get_floor() == get_current_floor()) {
         if (xz_distance_squared(&pl2->position, &position) <= (25.0f + warp_range) * (25.0f + warp_range)) {
-            if (pl2->is_flag_clear() != 0) {
+            if (pl2->is_flag_clear()) {
                 pl2->set_flag_4096();
             }
-        } else if (pl2->is_flag_clear() == 0) {
+        } else if (!pl2->is_flag_clear()) {
             pl2->clear_flag_4096();
         }
     }
@@ -335,9 +335,9 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
     case 2:
         update_warp_dialogs();
         if (yes_no_window != 0) {
-            if (yes_no_window->is_cancelled() != 0) {
+            if (yes_no_window->is_cancelled()) {
                 state_step = 3;
-            } else if (yes_no_window->is_child_visible() != 0) {
+            } else if (yes_no_window->is_child_visible()) {
                 r = yes_no_window->get_selected_value();
                 if (r == 0) {
                     trigger_warp_effect(local_client_id);
@@ -350,7 +350,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
             }
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
-            is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
+            is_local_client_floor_leader() && are_all_players_in_range()) {
             send_6x6A_set_boss_warp_flags(2);
             state_step = 5;
         }
@@ -368,7 +368,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
             break;
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
-            is_local_client_floor_leader() != 0 && are_all_players_in_range() != 0) {
+            is_local_client_floor_leader() && are_all_players_in_range()) {
             send_6x6A_set_boss_warp_flags(2);
             state_step = 5;
         }
@@ -401,7 +401,7 @@ void TObjCityMainWarpChallenge::update_warp_sequence() {
         }
         if (TWindowSubTradeMain::get_warp_state() != 0) {
             warp_countdown--;
-            if (is_local_client_floor_leader() != 0) {
+            if (is_local_client_floor_leader()) {
                 if (this->warp_countdown <= 0) {
                     r = 1;
                 } else {

@@ -65,7 +65,7 @@ void TItemEffPG::run_task() {
     s32 active;
 
     active = 1;
-    if (has_game_join_id() == 0) {
+    if (!has_game_join_id()) {
         active = 0;
     }
     if (consume_charge() == 0) {
@@ -181,7 +181,7 @@ void TItemEffPGModel::run_task() {
 }
 
 void TItemEffPGModel::render() {
-    if (all_parents_unqueued_for_destruction() == 0 || find_equipped_item(item_id) == 0) {
+    if (!all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == 0) {
         return;
     }
     if ((model != NULL) && (TMainTask::get_render_pass() == 1)) {

@@ -22,9 +22,9 @@
 #pragma fp_contract on
 void TObjEneHoldEffect::run_task() {
     TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() != 0 &&
-        player->test_actor_flags(0x800) == 0 && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction() != 0) {
+    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
+        !player->test_actor_flags(0x800) && particle != NULL &&
+        particle->all_parents_unqueued_for_destruction()) {
         if (effect == 0x20F && !is_split_screen()) {
             Vec to_camera;
             Vec pos;
@@ -49,9 +49,9 @@ void TObjEneHoldEffect::run_task() {
 #pragma fp_contract on
 void TObjEneHoldEffect::render() {
     TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() != 0 &&
-        player->test_actor_flags(0x800) == 0 && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction() != 0) {
+    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
+        !player->test_actor_flags(0x800) && particle != NULL &&
+        particle->all_parents_unqueued_for_destruction()) {
         Vec to_camera;
         Vec pos;
         VecCopy(&to_camera, &position);

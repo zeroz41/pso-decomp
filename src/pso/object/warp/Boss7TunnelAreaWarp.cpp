@@ -11,7 +11,7 @@ void TObjAreaWarpBoss7Tunnel::render() {
 }
 
 void TObjAreaWarpBoss7Tunnel::run_task() {
-    if (TObjBoss7Tunnel::has_stopped() != 0) {
+    if (TObjBoss7Tunnel::has_stopped()) {
         visible = 1;
     }
     TObjAreaWarpForest::run_task();

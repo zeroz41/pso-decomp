@@ -111,7 +111,7 @@ void TObjCGrass::free_resources() {
 }
 
 void TObjCGrass::load_resources() {
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         TObjCGrass_bml_resource = (BmlResource *)load_enemy_bml_resource_named(
             &bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
     } else {

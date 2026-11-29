@@ -127,7 +127,7 @@ void TObjLazerFence4::draw_model() {
 }
 
 void TObjLazerFence4::reset_if_door_closed() {
-    if (is_current_floor_switch_set(this->id) == 0) {
+    if (!is_current_floor_switch_set(this->id)) {
         set_indexed_flags(0, 1);
         this->state = 0;
     }

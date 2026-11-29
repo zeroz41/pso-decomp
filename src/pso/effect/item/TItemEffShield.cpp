@@ -115,7 +115,7 @@ void TItemEffShieldAura::run_task() {
         current_floor = get_current_floor();
         if (current_floor != floor) {
             floor = current_floor;
-            if (is_current_area_item_enabled() != 0 && current_floor == player->get_floor()) {
+            if (is_current_area_item_enabled() && current_floor == player->get_floor()) {
                 particle = create_particle_emitter(&position, 0x101);
             } else {
                 particle = NULL;

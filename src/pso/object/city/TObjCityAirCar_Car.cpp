@@ -184,7 +184,7 @@ void TObjCityAirCar_Ctrl::run_task() {
         count = r->count;
         timer = r->timer;
         for (j = 0; j < count; j++) {
-            if (r->cars[j] == NULL || r->cars[j]->all_parents_unqueued_for_destruction() == 0) {
+            if (r->cars[j] == NULL || !r->cars[j]->all_parents_unqueued_for_destruction()) {
                 count--;
                 for (k = j; k < count; k++) {
                     r->cars[k] = r->cars[k + 1];

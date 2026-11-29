@@ -17,7 +17,7 @@ extern "C" {
 
 void TAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *recoil) {
     target->receive_physical_attack((TObjChara *)owner, 1.0f);
-    if (target->obj_isState2_324() == 0) {
+    if (!target->obj_isState2_324()) {
         this->area_attack_apply_recoil(target, *recoil);
     }
 }
@@ -29,7 +29,7 @@ void TAttackCollider::area_attack_receive_direct(TObjChara *target, const f32 *r
         rec = &target->bodies[i];
         if (rec->flags & 0x04000000) {
             target->receive_direct_attack(owner, *attack, rec, -1, -1);
-            if (target->obj_isState2_324() == 0) {
+            if (!target->obj_isState2_324()) {
                 area_attack_apply_recoil(target, *recoil);
             }
             return;
@@ -79,7 +79,7 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
             if (t == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(t) != 0 && t != owner && is_target_eligible(t->actorFlags) != 0) {
+            if (obj_is_hit_receivable(t) && t != owner && is_target_eligible(t->actorFlags)) {
                 ok = 1;
                 if (history != NULL && attack_target_history_add(history, t) == 0) {
                     ok = 0;
@@ -135,7 +135,7 @@ s32 TAttackCollider::area_attack_deliver_direct(const AreaAttackContact *contact
             if (t == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(t) != 0 && t != owner && is_target_eligible(t->actorFlags) != 0) {
+            if (obj_is_hit_receivable(t) && t != owner && is_target_eligible(t->actorFlags)) {
                 ok = 1;
                 if (history != NULL && attack_target_history_add(history, t) == 0) {
                     ok = 0;

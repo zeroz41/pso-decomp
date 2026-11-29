@@ -32,7 +32,7 @@ s32 TOTrap::is_any_player_matching_stat() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            if (((s16)p->get_room() == (s16)get_room()) && (can_see_traps(p) != 0)) {
+            if (((s16)p->get_room() == (s16)get_room()) && can_see_traps(p)) {
                 return 1;
             }
         }
@@ -53,7 +53,7 @@ void TOTrap::update_holding() {
             u32 v = p->get_entity_id();
             if (v < 0x1000U) {
                 pl = get_player_by_client_id(v);
-                if (pl->is_locally_controlled() != 0 && pl->check_player_flag1() != 0) {
+                if (pl->is_locally_controlled() && pl->check_player_flag1()) {
                     send_release_hold(pl);
                 }
             }
@@ -72,7 +72,7 @@ void TOTrap::update_springing() {
         if (this->target != 0) {
             if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) < this->dist * this->dist) {
                 this->mode = 3;
-                if (pl->is_locally_controlled() != 0) {
+                if (pl->is_locally_controlled()) {
                     ((void (*)(f32, TObjPlayer *, Vec *, s32, s32))send_6x2C_impose_hold)(
                         this->dist, pl, &position, this->set_params[0], 0);
                 }
@@ -137,7 +137,7 @@ f32 TOTrap::receive_physical_attack(TObjChara *source, f32) {
             id = ((TObjBase *)source)->get_entity_id();
             if (id < 0x1000U) {
                 pl = get_player_by_client_id(id);
-                if (pl != NULL && pl->is_locally_controlled() != 0 && pl->check_player_flag1() != 0) {
+                if (pl != NULL && pl->is_locally_controlled() && pl->check_player_flag1()) {
                     send_release_hold(pl);
                 }
             }
@@ -151,11 +151,11 @@ void TOTrap::run_task() {
         this->run_demo();
         return;
     }
-    if (is_any_teammate_in_state() == 0) {
+    if (!is_any_teammate_in_state()) {
         this->update_effects();
         switch (this->mode) {
         case 0:
-            if (this->is_any_player_matching_stat() != 0) {
+            if (this->is_any_player_matching_stat()) {
                 this->mode = 1;
             }
             this->find_target_player();
@@ -186,7 +186,7 @@ void TOTrap::run_task() {
 
 #pragma explicit_unused_unused_members on
 void TOTrap::render() {
-    if (is_any_teammate_in_state() == 0) {
+    if (!is_any_teammate_in_state()) {
         this->visible = this->update_object_view_visibility(4e+02f, 2e+01f);
         if (this->visible == 1) {
             push_matrix();

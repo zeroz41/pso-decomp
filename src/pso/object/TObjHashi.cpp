@@ -130,7 +130,7 @@ void TObjHashiBase::run_task() {
     s32 index;
     switch (object_state) {
     case 0:
-        if (is_current_floor_switch_set((u16)switchId) != 0) {
+        if (is_current_floor_switch_set((u16)switchId)) {
             object_state = 1;
             return;
         }
@@ -252,7 +252,7 @@ void *TObjHashi::create(ObjectSetData *set_data) {
 
 TObjHashiVersus1::TObjHashiVersus1(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
-    if (is_current_floor_switch_set((u16)switchId) == 0) {
+    if (!is_current_floor_switch_set((u16)switchId)) {
         position.y = position.y - scale.x;
     }
     riseSpeed = scale.y;
@@ -286,7 +286,7 @@ void *TObjHashiVersus1::create(ObjectSetData *set_data) {
 
 TObjHashiVersus2::TObjHashiVersus2(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;
-    if (is_current_floor_switch_set((u16)switchId) == 0) {
+    if (!is_current_floor_switch_set((u16)switchId)) {
         position.y = position.y - scale.x;
     }
     riseSpeed = scale.y;

@@ -84,7 +84,7 @@ void TObjOnlineEndingHexMove::run_task() {
     }
     if (timer == 0) {
         pad = &controller_input_state.controllers[0];
-        if (test_previous_buttons_packed(pad, 0x30000) != 0) {
+        if (test_previous_buttons_packed(pad, 0x30000)) {
             TAdGameStartGC::init_6x92(&pkt);
             pkt.client_id = local_client_id % 4;
             switch (pkt.client_id) {
@@ -111,7 +111,7 @@ void TObjOnlineEndingHexMove::run_task() {
                     min = 3.0f;
                     break;
                 }
-                if (test_previous_buttons_packed(pad, 0x10000) != 0) {
+                if (test_previous_buttons_packed(pad, 0x10000)) {
                     v += step;
                     if (v > max) {
                         v = max;
@@ -126,7 +126,7 @@ void TObjOnlineEndingHexMove::run_task() {
                 break;
             case 2:
                 ang = TObjOnlineEndingHexLine::hex_line_params.angle;
-                if (test_previous_buttons_packed(pad, 0x10000) != 0) {
+                if (test_previous_buttons_packed(pad, 0x10000)) {
                     ang += 0x1999;
                 } else {
                     ang -= 0x1999;

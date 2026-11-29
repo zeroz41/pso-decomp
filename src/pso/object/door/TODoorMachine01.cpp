@@ -168,7 +168,7 @@ void TODoorMachine01::draw_switch_light(NJS_OBJECT *node, s32 lit) {
 void TODoorMachine01::render() {
     NJS_OBJECT *node;
     s32 lit;
-    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f) != 0) {
+    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);

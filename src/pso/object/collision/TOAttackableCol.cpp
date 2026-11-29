@@ -89,7 +89,7 @@ void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *co
         if (command->header.entity_id != 0xFFFF && command->header.entity_id >= 0x4000) {
             col = (TOAttackableCol *)find_entity_by_id(command->header.entity_id);
             if (col != NULL) {
-                if (col->check_value_equals(attackable_col_name) != 0) {
+                if (col->check_value_equals(attackable_col_name)) {
                     QuestObjectEntry saved;
                     switch (command->is_destroyed) {
                     case 0:
@@ -185,14 +185,14 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
   TObject *thread_a;
   TObject *thread_b;
   is_local_player = 0;
-  if (player != NULL && player->get_entity_id() < 4U && player->is_locally_controlled() != 0)
+  if (player != NULL && player->get_entity_id() < 4U && player->is_locally_controlled())
   {
     is_local_player = 1;
   }
   if (is_local_player != 0)
   {
     id = this->required_switch;
-    if (((id >= 0) && (id < 0x100)) && (is_current_floor_switch_set(((u16) id)) == 0))
+    if (((id >= 0) && (id < 0x100)) && !is_current_floor_switch_set(((u16) id)))
     {
       return 0.0f;
     }
@@ -204,7 +204,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
       if ((this->label) > 0)
       {
         kind = script_kind;
-        if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != 0U)) && (quest_mission_manager->all_parents_unqueued_for_destruction() != 0))
+        if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != 0U)) && quest_mission_manager->all_parents_unqueued_for_destruction())
         {
           thread_a = new TQuestThread(quest_mission_manager, this->label);
           if (thread_a != 0U)
@@ -213,7 +213,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
           }
         }
         else
-          if (((quest_area_manager) != 0U) && (quest_area_manager->all_parents_unqueued_for_destruction() != 0))
+          if (((quest_area_manager) != 0U) && quest_area_manager->all_parents_unqueued_for_destruction())
         {
           thread_b = new TQuestThread(quest_area_manager, this->label);
           if (thread_b != 0U)

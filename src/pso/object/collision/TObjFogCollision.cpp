@@ -330,7 +330,7 @@ void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
     TObjPlayer *p;
     s16 v;
     p = get_player_by_client_id(client & 0xFFFF);
-    if (p->is_valid_target() != 0) {
+    if (p->is_valid_target()) {
         v = p->get_actor_hp() - this->poison_damage;
         if (v < 0) {
             v = 0;
@@ -407,7 +407,7 @@ void record_fog_collision_hit(s32 index, s32 level, s32 link) {
 
 void TObjFogCollision_Manager::run_task() {
     s32 level;
-    if (is_any_teammate_in_state() == 0) {
+    if (!is_any_teammate_in_state()) {
         switch (cleared) {
         case 0:
             if (hit_count > 0) {
@@ -463,7 +463,7 @@ void TObjFogCollisionPoison_Ticker::run_task() {
     TObjFogCollisionPoison *poison;
 
     poison = (TObjFogCollisionPoison *)m_up;
-    if (poison->check_switch() != 0) {
+    if (poison->check_switch()) {
         if (poison->check_collision(client) != 0) {
             poison->record_poison_hit(client);
             damage_timer++;

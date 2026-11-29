@@ -439,7 +439,7 @@ void TObjCity_Season_FireWorkCtrl::run_task() {
     f32 dx;
     f32 dz;
     f32 rise;
-    if (is_city_season_active() != 0) {
+    if (is_city_season_active()) {
         spawn_delay--;
         if (spawn_delay < 0) {
             VecCopy(&to_camera, &position);

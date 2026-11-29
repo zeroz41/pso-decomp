@@ -381,7 +381,7 @@ void TEffIndirectCtrl::copy_and_flush_texture(u8 *source) {
 }
 
 void TEffIndirectCtrl::run_task() {
-    if (check_demo_mode() != 0 || paused == 0) {
+    if (check_demo_mode() || paused == 0) {
         horizontal_phase += recipe->horizontal_step;
         vertical_phase += recipe->vertical_step;
         horizontal_amplitude = recipe->horizontal_amplitude;
@@ -511,7 +511,7 @@ s8 find_indirect_effect_ctrl(s32 kind) {
         if (indirect_effect_ctrl_table[i] != 0) {
             u8 id = indirect_effect_ctrl_table[i]->get_indirect_kind();
             if (id == (u8)kind) {
-                if (check_demo_mode() == 0) {
+                if (!check_demo_mode()) {
                     indirect_effect_ctrl_table[i]->resume_indirect_effect();
                 }
                 return i;

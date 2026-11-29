@@ -30,7 +30,7 @@ NJS_TEXLIST **TODoorAncient06::texture_lists;
 NJS_OBJECT *TODoorAncient06::model_nodes;
 
 void TODoorAncient06::render() {
-    if (update_object_view_visibility(400.0f, 20.0f) != 0 && is_in_view_depth(30.0f) != 0) {
+    if (update_object_view_visibility(400.0f, 20.0f) != 0 && is_in_view_depth(30.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);

@@ -155,7 +155,7 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
             emitter1->enable();
         }
     }
-    if (is_lobby_event_active() != 0) {
+    if (is_lobby_event_active()) {
         fade_state = 0;
     } else {
         fade_state = 3;

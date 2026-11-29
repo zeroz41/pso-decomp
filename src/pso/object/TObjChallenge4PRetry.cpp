@@ -53,7 +53,7 @@ s32 init_jungle_area(void) {
     }
     init_area_lights();
     TLobby::create_tasks();
-    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || (is_quest_active() == 0)) {
+    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (((s32)get_current_floor_area())) {
         case 0x17:
             set_story_flag_or_send_quest_flag(0x51);
@@ -92,7 +92,7 @@ s32 initialize_boss_scene(void) {
     } else {
         init_music_sequencer(6);
     }
-    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || (is_quest_active() == 0)) {
+    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         area = get_current_floor_area();
         switch (area) {
         case AREA_SEABED_UPPER:
@@ -169,7 +169,7 @@ void TObjChallenge4PRetry::send_giveup_to_all_players() {
 
     for (client = 0; client < 4; client++) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if ((player != NULL) && (player->check_player_flag1() != 0)) {
+        if ((player != NULL) && player->check_player_flag1()) {
             send_release_hold(player);
         }
         TWindowCtrl::unsuppress_slot(client);
@@ -189,7 +189,7 @@ void TObjChallenge4PRetry::play_effect_all_players() {
     do {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            if (player->check_player_flag1() == 0) {
+            if (!player->check_player_flag1()) {
                 send_impose_hold(player, -1);
             }
         }
@@ -261,7 +261,7 @@ void TObjChallenge4PRetry::handle_retry_menu_select() {
     if (this->menu == NULL) {
         open_giveup_window();
     }
-    if (this->menu->is_decided() != 0) {
+    if (this->menu->is_decided()) {
         selected_menu_value = this->menu->get_selected_value();
         if (selected_menu_value != 2) {
             set_retry_selection(retry_selection_value_table[selected_menu_value]);
@@ -280,7 +280,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
     TObjPlayer *player;
     play_all_players_effect();
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (player->is_controls_locked() == 0) && (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0)) {
+    if ((player != NULL) && !player->is_controls_locked() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
         send_giveup_to_all_players();
         close_giveup_window();
         this->state = 2;
@@ -292,7 +292,7 @@ void TObjChallenge4PRetry::update_giveup() {
     switch (get_current_floor_area()) {
     case AREA_PIONEER2_EP1:
     case AREA_PIONEER2_EP2:
-        if (has_window_task_root() != 0) {
+        if (has_window_task_root()) {
             break;
         }
         return;
@@ -303,7 +303,7 @@ void TObjChallenge4PRetry::update_giveup() {
     flag = 1;
     for (i = 0; i < 4; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
-        if (player != NULL && player->test_actor_flags(0x02000000) != 0) {
+        if (player != NULL && player->test_actor_flags(0x02000000)) {
             flag = 0;
             break;
         }
@@ -341,7 +341,7 @@ void TObjChallenge4PRetry::run_task() {
         this->countdown_and_destroy();
         break;
     }
-    if (is_multi_ready() == 0) {
+    if (!is_multi_ready()) {
         send_giveup_to_all_players();
         this->close_window();
         this->close_message_window();

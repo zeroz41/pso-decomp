@@ -67,7 +67,7 @@ void TOHealGeneral::update_closing() {
     if (ring_drop <= 0.0f) {
         ring_drop = 0.0f;
         object_state = 0;
-        if (is_local_player(heal_target) != 0) {
+        if (is_local_player(heal_target)) {
             player = get_player_by_client_id(heal_target);
             if (player != NULL) {
                 hp = ((TObjChara *)player)->get_actor_hp();
@@ -96,7 +96,7 @@ void TOHealGeneral::apply_heal_to_target() {
     u32 id = heal_target;
     if (id != 0xFFFF && id < 0x1000) {
         player = get_player_by_client_id(id);
-        if (player != NULL && player->test_actor_flags(0x800) == 0 &&
+        if (player != NULL && !player->test_actor_flags(0x800) &&
             horizontal_distance_squared(&player->position, &position) < 225.0f) {
             add_actor_hp(player, 9);
             add_actor_tp(player, 9);
@@ -130,14 +130,14 @@ void TOHealGeneral::find_heal_target() {
         if (player->get_actor_hp() < player->get_hpmax() ||
             player->get_actor_tp() < player->get_tpmax() ||
             (u32)player->get_recovery_need_flags() != 0 ||
-            (player->is_alive_and_ready() != 0 && player->are_traps_full() == 0)) {
+            (player->is_alive_and_ready() && !player->are_traps_full())) {
             TParticleCtrl *effect;
             object_state = 1;
-            if (is_local_player(heal_target) != 0) {
+            if (is_local_player(heal_target)) {
                 send_6x2C_impose_hold(player, &position, 0x3C, 0, r);
                 player->clear_harmful_statuses();
             }
-            if (player->is_alive_and_ready() != 0) {
+            if (player->is_alive_and_ready()) {
                 player->refill_traps();
             }
             effect = spawn_particle_effect_with_flags(&player->body_center, 0x1F6, 0x10);
@@ -265,11 +265,11 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     effect_pos[0].y += 26.100002f;
     effect_pos[1].y += 22.3f;
     effects[0] = create_particle_emitter(&effect_pos[0], 0x63);
-    if (effects[0] != NULL && effects[0]->all_parents_unqueued_for_destruction() == 0) {
+    if (effects[0] != NULL && !effects[0]->all_parents_unqueued_for_destruction()) {
         effects[0] = NULL;
     }
     effects[1] = spawn_continuous_particle_effect_with_flags(&effect_pos[1], 0x63, 0x10);
-    if (effects[1] != NULL && effects[1]->all_parents_unqueued_for_destruction() != 0) {
+    if (effects[1] != NULL && effects[1]->all_parents_unqueued_for_destruction()) {
         effects[1]->set_owner_id(entity_id);
     } else {
         effects[1] = NULL;

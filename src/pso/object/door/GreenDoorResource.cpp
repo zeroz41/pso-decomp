@@ -77,7 +77,7 @@ void break_floor_grass_in_range(TObject *floor_grass, const Vec *pos, const Drag
     NJS_OBJECT *root = boss5_common_bml_resource->models[7].model;
     f32 range_squared = calc_sq_offset(params, 15.0f);
     for (NJS_OBJECT *node = root->child; node != NULL; node = node->sibling) {
-        if (!(node->evalflags & NJD_EVAL_BREAK) && is_within_xz_distance(pos, node, range_squared) != 0) {
+        if (!(node->evalflags & NJD_EVAL_BREAK) && is_within_xz_distance(pos, node, range_squared)) {
             node->evalflags |= NJD_EVAL_BREAK;
         }
     }

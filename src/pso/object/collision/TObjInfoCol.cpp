@@ -41,11 +41,11 @@ void TObjInfoCol::run_task() {
     f32 radius = interaction_radius;
     TObjPlayer *player;
     if (is_target_in_range(radius * radius) == 1 &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0 &&
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) &&
         ((player = get_player_by_client_id(local_client_id)) == NULL ||
-         player->is_controls_locked() == 0) &&
-        (player == NULL || player->is_inactive() != 0) &&
-        TLobby::is_idle() != 0) {
+         !player->is_controls_locked()) &&
+        (player == NULL || player->is_inactive()) &&
+        TLobby::is_idle()) {
         TLobby::open_lobby_warp_menu();
     }
 }

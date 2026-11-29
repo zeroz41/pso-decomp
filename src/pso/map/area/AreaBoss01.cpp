@@ -34,7 +34,7 @@ s32 init_dragon_area_scene(void) {
         return 0;
     }
     run_load_callback_table(dragon_area_scene_callbacks, sizeof(dragon_area_scene_callbacks));
-    if (TObjEneDD::check_v2_mode() == 0) {
+    if (!TObjEneDD::check_v2_mode()) {
         l.direction.x = -1.45f;
         l.direction.y = 2.8f;
         l.direction.z = -0.4f;

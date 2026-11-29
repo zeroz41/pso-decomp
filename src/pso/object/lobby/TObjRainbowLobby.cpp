@@ -90,7 +90,7 @@ TObjRainbowLobby::~TObjRainbowLobby() {}
 TObjRainbowLobby::TObjRainbowLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
     m_name = obj_rainbow_lobby_class_name;
     apply_object_set_data(set_data);
-    if (is_lobby_event_active() != 0) {
+    if (is_lobby_event_active()) {
         state = 0;
     } else {
         state = 3;

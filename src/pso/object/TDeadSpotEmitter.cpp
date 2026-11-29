@@ -37,7 +37,7 @@ void TDeadSpotEmitter::place_emitter() {
 }
 
 void TDeadSpotEmitter::run_task() {
-    if (emitter == NULL || emitter->all_parents_unqueued_for_destruction() == 0) {
+    if (emitter == NULL || !emitter->all_parents_unqueued_for_destruction()) {
         queue_destruction();
         return;
     }

@@ -323,7 +323,7 @@ void TObjOnlineEnding::render() {
 
 void TObjOnlineEnding::create_result_window() {
     result_window = NULL;
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         if (current_challenge_stage() == challenge_set_stage_count(RECORD_SET_CURRENT) - 1) {
             result_window = new TWindowChallengeResult(
                 reinterpret_cast<const char *>(get_lobby_name()),

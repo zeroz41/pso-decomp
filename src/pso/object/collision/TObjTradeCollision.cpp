@@ -19,7 +19,7 @@ void TObjTradeCollision::run_task() {
     s32 i;
     i = 0;
     do {
-        if (is_player_outside_trade_radius(i) != 0) {
+        if (is_player_outside_trade_radius(i)) {
             set_trade_range_bit(i);
         } else {
             clear_trade_range_bit(i);

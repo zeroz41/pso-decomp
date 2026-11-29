@@ -144,7 +144,7 @@ s32 TObjCityDoorBase::is_any_city_player_in_range(const Vec *center, f32 range_s
 }
 
 void TObjCityDoorBase::begin_state_1() {
-    if (check_player_in_range(params->open_range_sq) != 0) {
+    if (check_player_in_range(params->open_range_sq)) {
         phase = 1;
         city_door_play_open_sound();
         bodies->flags &= ~1;
@@ -152,7 +152,7 @@ void TObjCityDoorBase::begin_state_1() {
 }
 
 void TObjCityDoorBase::city_door_tick_opening() {
-    if (check_player_in_range(params->close_range_sq) == 0) {
+    if (!check_player_in_range(params->close_range_sq)) {
         phase = 3;
         city_door_play_close_sound();
         return;
@@ -167,7 +167,7 @@ void TObjCityDoorBase::city_door_tick_opening() {
 #pragma push
 #pragma opt_common_subs off
 void TObjCityDoorBase::city_door_tick_closing() {
-    if (check_player_in_range(params->open_range_sq) != 0) {
+    if (check_player_in_range(params->open_range_sq)) {
         phase = 1;
         city_door_play_open_sound();
     } else {
@@ -182,7 +182,7 @@ void TObjCityDoorBase::city_door_tick_closing() {
 #pragma pop
 
 void TObjCityDoorBase::check_ground_or_fall() {
-    if (check_player_in_range(params->close_range_sq) == 0) {
+    if (!check_player_in_range(params->close_range_sq)) {
         phase = 3;
         city_door_play_close_sound();
     }
@@ -294,7 +294,7 @@ void TObjCityDoor_Warp::city_door_tick_opening() {
 }
 
 void TObjCityDoor_Warp::city_door_play_open_sound() {
-    if (is_rader_map_active() != 0) {
+    if (is_rader_map_active()) {
         set_sound_pitch_request(play_sound_effect(0x42A04, &position, 0, 0), -0x800, 0);
     }
 }
@@ -304,11 +304,11 @@ void TObjCityDoor_Warp::city_door_play_close_sound() {
 }
 
 void TObjCityDoor_Warp::run_task() {
-    if (is_rader_map_active() == 0) {
+    if (!is_rader_map_active()) {
         phase = 0;
     }
     dispatch_state();
-    if (is_rader_map_active() == 0) {
+    if (!is_rader_map_active()) {
         bodies->flags |= 1;
     }
 }

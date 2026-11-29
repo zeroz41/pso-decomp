@@ -24,7 +24,7 @@ void TOSwitchAttackSub::run_task() {
         queue_destruction();
         return;
     }
-    if (is_current_floor_switch_set(requiredSwitchId) == 0) {
+    if (!is_current_floor_switch_set(requiredSwitchId)) {
         queue_destruction();
         return;
     }

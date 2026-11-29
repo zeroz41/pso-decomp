@@ -20,7 +20,7 @@ void queue_destroy_event_descendants(TObject* root) {
     while (root->m_down != 0 && p != 0) {
         cur = p;
         p = p->m_next;
-        if (cur->check_value_equals(TSetEvtDestroy_name) != 0) {
+        if (cur->check_value_equals(TSetEvtDestroy_name)) {
             cur->queue_destruction();
         } else {
             queue_destroy_event_descendants(cur);
@@ -44,7 +44,7 @@ void TSetEvtDestroy::run_task() {
         }
         break;
     case 1:
-        if (m_enemy_tasks->has_undefeated_entry() == 0) {
+        if (!m_enemy_tasks->has_undefeated_entry()) {
             m_event_record->flags |= 0x10;
             m_phase = 2;
         }

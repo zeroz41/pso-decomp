@@ -74,7 +74,7 @@ TObjDoorKey *find_door_key_by_id(u16 id) {
     while (tl_05->m_down != NULL && next != NULL) {
         cur = next;
         next = cur->m_next;
-        if (cur->check_value_equals(door_key_class_name) != 0 && cur->m_id == id) {
+        if (cur->check_value_equals(door_key_class_name) && cur->m_id == id) {
             return static_cast<TObjDoorKey *>(cur);
         }
     }

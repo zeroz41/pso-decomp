@@ -60,7 +60,7 @@ void TItemEffNeedleBase::run_task() {
 }
 
 void TItemEffNeedleBase::render() {
-    if (all_parents_unqueued_for_destruction() == 0 || find_equipped_item(item_id) == NULL) {
+    if (!all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == NULL) {
         return;
     }
     if (model != NULL) {

@@ -28,7 +28,7 @@ void TObjBase::set_room(s16 room) {
 
     if (entity_id < 0x1000U) {
         area = get_current_floor_area();
-        if ((area <= 2U) || ((s32) area == AREA_PIONEER2_EP2) || (TContainerAncient01::is_global_state_in_table() != 0) || ((s32) area == AREA_DE_ROL_LE) || ((s32) area == AREA_BARBA_RAY)) {
+        if ((area <= 2U) || ((s32) area == AREA_PIONEER2_EP2) || TContainerAncient01::is_global_state_in_table() || ((s32) area == AREA_DE_ROL_LE) || ((s32) area == AREA_BARBA_RAY)) {
             alt_room = room;
         }
         this->room = room;
@@ -45,7 +45,7 @@ s16 TObjBase::get_room() {
     }
     if ((u16) this->entity_id < 0x1000U) {
         area = get_current_floor_area();
-        if (((area - 1) <= 1U) || (TContainerAncient01::is_global_state_in_table() != 0) || (area == AREA_DE_ROL_LE) || (area == AREA_BARBA_RAY)) {
+        if (((area - 1) <= 1U) || TContainerAncient01::is_global_state_in_table() || (area == AREA_DE_ROL_LE) || (area == AREA_BARBA_RAY)) {
             return alt_room;
         }
         return room;
@@ -126,7 +126,7 @@ s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radi
     ViewProbe probe;
     f32 z;
     if (this->m_flags & 0x400) {
-        if (is_in_shadow_range(&position, radius) != 0) {
+        if (is_in_shadow_range(&position, radius)) {
             visibility = 1;
             return 1;
         }
@@ -182,7 +182,7 @@ s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radi
 s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     ViewProbe probe;
     if (this->m_flags & 0x400) {
-        if (is_in_shadow_range(&position, radius) != 0) {
+        if (is_in_shadow_range(&position, radius)) {
             visibility = 1;
             return 1;
         }

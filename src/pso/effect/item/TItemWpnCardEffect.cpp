@@ -235,7 +235,7 @@ void TItemWpnCardModelEffect::update_fade() {
 void TItemWpnCardModelEffect::render() {
     TItem *equipped_item;
     NJS_OBJECT *model;
-    if (!(color.a <= -1.0f) && all_parents_unqueued_for_destruction() != 0) {
+    if (!(color.a <= -1.0f) && all_parents_unqueued_for_destruction()) {
         equipped_item = find_equipped_item(item_id);
         if (equipped_item != NULL) {
             model = ((TItemEquipBase *)equipped_item)->second_model;

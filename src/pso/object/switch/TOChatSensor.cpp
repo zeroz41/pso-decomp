@@ -133,7 +133,7 @@ void TOChatSensor::run_task() {
             check_player_proximity();
             return;
         case 1:
-            if ((this->script_thread != NULL) && (this->script_thread->all_parents_unqueued_for_destruction() == 0)) {
+            if ((this->script_thread != NULL) && !this->script_thread->all_parents_unqueued_for_destruction()) {
                 this->script_thread = NULL;
                 this->state = 0;
                 return;
@@ -141,7 +141,7 @@ void TOChatSensor::run_task() {
             break;
         }
     } else {
-        if (is_current_floor_switch_set(this->switch_id) == 0) {
+        if (!is_current_floor_switch_set(this->switch_id)) {
             check_player_proximity();
             return;
         }

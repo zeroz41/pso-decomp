@@ -359,7 +359,7 @@ void TObjSeabedSuiso_CH::update_switch_lock() {
 
     if ((s32)switch_count > 0) {
         for (i = 0; i < (s32)switch_count; i++) {
-            if (is_current_floor_switch_set((u16)(first_switch + i)) == 0) {
+            if (!is_current_floor_switch_set((u16)(first_switch + i))) {
                 all_set = 0;
             }
         }

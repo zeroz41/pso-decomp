@@ -187,7 +187,7 @@ void TODoorFourLightRuins::update_door_switch_state() {
     case 2:
         off = 0;
         for (i = 0; i < this->set_params[1]; i++) {
-            if (is_current_floor_switch_set((u16)(this->switch_id + i)) == 0) {
+            if (!is_current_floor_switch_set((u16)(this->switch_id + i))) {
                 off = 1;
             }
         }
@@ -204,7 +204,7 @@ void TODoorFourLightRuins::update_door_switch_state() {
         }
         off2 = 0;
         for (j = 0; j < this->set_params[1]; j++) {
-            if (is_current_floor_switch_set((u16)(this->switch_id + j)) == 0) {
+            if (!is_current_floor_switch_set((u16)(this->switch_id + j))) {
                 off2 = 1;
             }
         }
@@ -394,7 +394,7 @@ void TODoorFourLightSpace::update_door_switch_state() {
     case 2:
         fail = 0;
         for (i = 0; i < this->set_params[1]; i++) {
-            if (is_current_floor_switch_set((u16)(this->switch_id + i)) == 0) {
+            if (!is_current_floor_switch_set((u16)(this->switch_id + i))) {
                 fail = 1;
             }
         }
@@ -411,7 +411,7 @@ void TODoorFourLightSpace::update_door_switch_state() {
             s32 j;
             bad = 0;
             for (j = 0; j < this->set_params[1]; j++) {
-                if (is_current_floor_switch_set((u16)(this->switch_id + j)) == 0) {
+                if (!is_current_floor_switch_set((u16)(this->switch_id + j))) {
                     bad = 1;
                 }
             }
