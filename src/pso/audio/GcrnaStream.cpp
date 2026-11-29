@@ -1,12 +1,11 @@
 #include <string.h>
 #include <dolphin/os/OSCache.h>
+#include <dolphin/os/OSTime.h>
 #include "pso/audio/GcrnaStream.h"
 #include "musyx/musyx.h"
 #include "pso/audio/GcrnaError.h"
 #include <dolphin/os/OSAlloc.h>
 #include "pso/audio/GcrnaControlBridge.h"
-
-#define OS_CORE_CLOCK (*(u32 *)0x800000FC)
 
 #pragma readonly_strings on
 

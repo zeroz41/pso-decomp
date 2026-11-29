@@ -3860,10 +3860,10 @@ void qst_op_at_coords_call(u8 regs) {
 #pragma push
 #pragma fp_contract on
 void qst_op_gettime(u8 reg) {
-    s32 date;
-    s32 seconds;
-    getDateStamp((DateStamp *)(&date));
-    DateToSeconds((DateStamp *)(&date), (int *)(&seconds));
+    DateStamp date;
+    int seconds;
+    getDateStamp(&date);
+    DateToSeconds(&date, &seconds);
     qst_registers[reg].i = seconds;
 }
 #pragma pop

@@ -137,12 +137,12 @@ s16 AT_InitializeRTOS(void)
 
 void get_time_seconds(s32 *out) {
     s64 t = OSGetTime();
-    *out = (s32)(t / (s64)(*(u32 *)0x800000F8 >> 2));
+    *out = (s32)OSTicksToSeconds(t);
 }
 
 void get_time_ms(s32 *out) {
     s64 t = OSGetTime();
-    *out = (s32)(t / (s64)((*(u32 *)0x800000F8 >> 2) / 1000));
+    *out = (s32)OSTicksToMilliseconds(t);
 }
 
 void NetStoreTick(s32 *tick) {

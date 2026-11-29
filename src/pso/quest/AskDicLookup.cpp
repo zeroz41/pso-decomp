@@ -1246,7 +1246,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
         remaining--;
         slot++;
     }
-    if (ask_convert_mode == 3 && lbl_805D7880 != 0) {
+    if (ask_convert_mode == 3 && ask_tokens_only != 0) {
         return;
     }
     pos = start;

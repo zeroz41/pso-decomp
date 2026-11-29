@@ -21,7 +21,7 @@ uaddr relocate_data_block_pointers(uaddr data, u32 size) {
     n = h->reloc_count;
     for (i = 0; i < n; i++) {
         p += *idx++ * 4;
-        *(u32 *)p += (uaddr)c.data;
+        *(uaddr *)p += (uaddr)c.data;
     }
     r = h->root_offset + (uaddr)c.data;
     c.root = (void *)r;

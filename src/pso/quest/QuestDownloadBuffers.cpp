@@ -8,6 +8,6 @@ QuestDownloadDisplayPrefix quest_download_display_prefix;
 QuestDownloadTextBuffer quest_download_text_buffer;
 
 // The same TU's .sbss run (a 4-byte pad follows before the next TU's run).
-s32 lbl_805D7880;
+s32 ask_tokens_only;
 s32 lbl_805D7884;
 s32 ask_convert_mode;

@@ -343,7 +343,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
             copy_4word_struct(&texture->global_index, record);
             texture->attr |= 0x00800000;
         }
-        off += 0xC;
+        off += sizeof(NJS_TEXNAME);
         index++;
     }
 }
@@ -587,8 +587,8 @@ relocate:
                 continue;
             }
             pos += v * 4;
-            if (*(u32 *)(buf + pos) != 0) {
-                *(u32 *)(buf + pos) += (uaddr) buf;
+            if (*(uaddr *)(buf + pos) != 0) {
+                *(uaddr *)(buf + pos) += (uaddr) buf;
             }
         }
     }

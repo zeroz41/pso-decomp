@@ -1,6 +1,7 @@
 #include "types.h"
 #include <string.h>
 #include <dolphin/pad.h>
+#include <dolphin/os/OSCache.h>
 #include "pso/render/GinjaDrawUtil.h"
 #include "pso/render/SceneFog.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
@@ -145,10 +146,12 @@ void clamp_pad_axes(PADStatus *pad) {
 }
 
 void init_matrix_stack(void *buffer, s32 depth) {
-    matrix_stack_base = (GC_Mtx *)0xE0000000;
-    current_matrix = (GC_Mtx *)0xE0000000;
-    matrix_stack_limit = (GC_Mtx *)0xE0000000 + (depth - 1);
-    PSMTXIdentity(identity_matrix == 0 ? (MtxP)0xE0000000 : identity_matrix);
+    GC_Mtx *stack = (GC_Mtx *)LC_BASE;
+
+    matrix_stack_base = stack;
+    current_matrix = stack;
+    matrix_stack_limit = stack + (depth - 1);
+    PSMTXIdentity(identity_matrix == 0 ? *stack : identity_matrix);
     move_data(matrix_stack_base, identity_matrix, 0x30);
 }
 

@@ -309,7 +309,7 @@ void TPlayerBattleCtrl::update_timed_wait() {
             send_battle_mode_params(5, 0, 0);
             return;
         }
-        secs = (OSGetTime() - start_time) / (*(u32 *)0x800000F8 / 4);
+        secs = OSTicksToSeconds(OSGetTime() - start_time);
         rem = time_limit - secs;
         time_left = rem > 0 ? rem : 0;
         TWindowCtrl::set_timer_window_time(time_left);

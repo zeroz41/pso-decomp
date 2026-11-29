@@ -6,7 +6,7 @@
 // The game's global array new and delete: new[] takes its block (array header included) from xmalloc,
 // delete[] hands a non-null block back to xfree.
 void *operator new[](size_t size);
-void operator delete[](void *allocation);
+void operator delete[](void *allocation) throw();
 
 void move_words(void *destination, const void *source, s32 count);
 

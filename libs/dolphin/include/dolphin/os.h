@@ -36,7 +36,6 @@ extern void __OSPSInit();
 extern void __OSFPRInit();
 extern void __OSCacheInit();
 
-void OSPanic(const char* file, int line, const char* message, ...);
 void OSVReport(const char* fmt, va_list list);
 void OSReport(const char* fmt, ...);
 
@@ -129,26 +128,9 @@ OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(OS_BASE_CACHED | 0x00DC);
 OSThread *__gCurrentThread AT_ADDRESS(OS_BASE_CACHED | 0x00E4);
 OSThread *__OSCurrentThread AT_ADDRESS(OS_BASE_CACHED | 0x00E4);
 u32 __OSSimulatedMemSize AT_ADDRESS(OS_BASE_CACHED | 0x00F0);
-u32 __OSBusClock AT_ADDRESS(OS_BASE_CACHED | 0x00F8);
-u32 __OSCoreClock AT_ADDRESS(OS_BASE_CACHED | 0x00FC);
 s32 __gUnknown800030C0[2] AT_ADDRESS(OS_BASE_CACHED | 0x30C0);
 u8 __gUnknown800030E3 AT_ADDRESS(OS_BASE_CACHED | 0x30E3);
 vu16 __OSDeviceCode AT_ADDRESS(OS_BASE_CACHED | 0x30E6);
-
-
-
-
-#define OS_BUS_CLOCK   __OSBusClock
-#define OS_CORE_CLOCK  __OSCoreClock
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK/4)
-
-#define OSTicksToSeconds(ticks)      ((ticks)   / (OS_TIMER_CLOCK))
-#define OSTicksToMilliseconds(ticks) ((ticks)   / (OS_TIMER_CLOCK/1000))
-#define OSTicksToMicroseconds(ticks) ((ticks)*8 / (OS_TIMER_CLOCK/125000))
-#define OSSecondsToTicks(sec) ((sec) * (OS_TIMER_CLOCK))
-#define OSMillisecondsToTicks(msec) ((msec) * (OS_TIMER_CLOCK / 1000))
-#define OSNanosecondsToTicks(nsec) (((nsec) * (OS_TIMER_CLOCK / 125000)) / 8000)
-#define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
 
 void *OSPhysicalToCached(u32 paddr);
 void *OSPhysicalToUncached(u32 paddr);

@@ -698,11 +698,12 @@ s32 curvecmp(void *key, void *entry) {
 
 saddr dataGetCurve(s16 cid) {
     static SynthDataTab key;
-    static s32 *result;
+    static SynthDataTab *result;
 
     key.id = cid;
-    if ((result = (s32 *)sndBSearch(&key, dataCurveTab, dataCurveNum, sizeof(SynthDataTab), curvecmp)) != NULL) {
-        return *result;
+    if ((result = (SynthDataTab *)sndBSearch(&key, dataCurveTab, dataCurveNum, sizeof(SynthDataTab), curvecmp)) !=
+        NULL) {
+        return (saddr)result->data;
     }
     return 0;
 }

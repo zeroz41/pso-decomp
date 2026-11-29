@@ -3,6 +3,7 @@
 #include "pso/system/SharedMemory.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSCache.h>
+#include <dolphin/os/OSError.h>
 #include <dolphin/os/OSReset.h>
 #undef PSO_SDK_COMPACT_MATH
 

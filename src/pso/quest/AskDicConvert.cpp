@@ -37,7 +37,7 @@ s32 quest_download_match_length_limit;
 s16 lbl_805D78E0;
 // Nonzero: romaji input turns , - . / [ ] into Japanese punctuation (key_symbol_jis) instead of full-width ASCII.
 s32 japanese_punctuation_enabled;
-s32 lbl_805D78E8;
+s32 quest_page_preview_enabled;
 saddr quest_text_entry_len;
 saddr quest_text_cursor_pos;
 s32 quest_download_server_state;
@@ -2110,7 +2110,7 @@ void process_entry_text_range(s32 pos, s32 end) {
     s32 n;
     while (pos < end && (n = get_slot_entry_length(pos)) != 0) {
         slot = &quest_download_slot_chain_table[pos];
-        if (pos == quest_text_cursor_pos && (lbl_805D78E8 == 1 || quest_download_state >= 3)) {
+        if (pos == quest_text_cursor_pos && (quest_page_preview_enabled == 1 || quest_download_state >= 3)) {
             node = advance_quest_text_entries(quest_page_node_head, quest_page_node_index);
         } else {
             node = advance_quest_text_entries(slot->chain, 0);
@@ -2246,7 +2246,7 @@ u16 *get_entry_text(s32 start, s32 len) {
     end = start + len;
     while (start < end && (n = get_slot_entry_length(start)) != 0) {
         if (start == quest_text_cursor_pos) {
-            if (lbl_805D78E8 == 1 || quest_download_state >= 3) {
+            if (quest_page_preview_enabled == 1 || quest_download_state >= 3) {
                 node = advance_quest_text_entries(quest_page_node_head, quest_page_node_index);
             } else {
                 node = advance_quest_text_entries(quest_download_slot_chain_table[start].chain, 0);
@@ -2274,7 +2274,7 @@ void free_slot_node_chain(s32 slot, s32 mode) {
     QuestDownloadTextNode *end;
     QuestDownloadTextNode *next;
     if ((p = quest_download_slot_chain_table[slot].chain) != NULL) {
-        if (mode == 1 && (lbl_805D78E8 == 1 || quest_download_state >= 3)) {
+        if (mode == 1 && (quest_page_preview_enabled == 1 || quest_download_state >= 3)) {
             end = advance_quest_text_entries(quest_page_node_head, quest_page_node_index);
             while (p != NULL) {
                 if (p == end) {
@@ -2302,7 +2302,7 @@ s32 build_all_entry_text(void) {
     total = 0;
     while ((n = get_slot_entry_length(i)) != 0) {
         if (i == quest_text_cursor_pos) {
-            if (lbl_805D78E8 == 1 || quest_download_state >= 3) {
+            if (quest_page_preview_enabled == 1 || quest_download_state >= 3) {
                 node = advance_quest_text_entries(quest_page_node_head, quest_page_node_index);
             } else {
                 node = advance_quest_text_entries(quest_download_slot_chain_table[i].chain, 0);

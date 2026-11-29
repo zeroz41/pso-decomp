@@ -42,9 +42,10 @@ struct QuestConvertString {
 LAYOUT_ASSERT(QuestConvertStringSize, sizeof(QuestConvertString) == 0x80);
 extern QuestConvertString quest_convert_string ATTRIBUTE_ALIGN(4);
 
-// A conversion request: the handler id followed by its arguments.
+// A conversion request: the handler id followed by its arguments, each one word wide. A handler reads the
+// arguments as words from just past the id, and the id as the word before them (args[-1]).
 struct ImeRequest {
-    s32 id;
+    saddr id;
 };
 
 struct ImeTextRequest : ImeRequest {

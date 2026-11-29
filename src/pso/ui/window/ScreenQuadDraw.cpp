@@ -11,10 +11,6 @@
 #pragma scheduling off
 
 
-// The Gekko write-gather pipe.
-#define GX_FIFO (*(volatile GxFifoValue *)0xCC008000)
-
-
 s32 constant_material_color;
 
 void begin_screen_draw(s32 mode) {
@@ -30,9 +26,9 @@ void end_screen_draw() {
     end_primitive_draw();
 }
 
-#define FIFO_POSITION3F32(x, y, z) (GX_FIFO.f32v = (x), GX_FIFO.f32v = (y), GX_FIFO.f32v = (z))
-#define FIFO_COLOR1U32(c) (GX_FIFO.u32v = (c))
-#define FIFO_TEXCOORD2F32(s, t) { f32 t_ = (t); f32 s_ = (s); GX_FIFO.f32v = s_; GX_FIFO.f32v = t_; }
+#define FIFO_POSITION3F32(x, y, z) (GXWGFifo.f32 = (x), GXWGFifo.f32 = (y), GXWGFifo.f32 = (z))
+#define FIFO_COLOR1U32(c) (GXWGFifo.u32 = (c))
+#define FIFO_TEXCOORD2F32(s, t) { f32 t_ = (t); f32 s_ = (s); GXWGFifo.f32 = s_; GXWGFifo.f32 = t_; }
 #pragma push
 #pragma scheduling off
 #pragma peephole off
@@ -74,42 +70,42 @@ void draw_rotated_quad(f32 *q) {
     y0 = q[1] * z;
     u0 = q[8];
     v0 = q[9];
-    GX_FIFO.f32v = x0;
-    GX_FIFO.f32v = y0;
-    GX_FIFO.f32v = z;
-    GX_FIFO.u32v = color;
-    GX_FIFO.f32v = u0;
-    GX_FIFO.f32v = v0;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = z;
+    GXWGFifo.u32 = color;
+    GXWGFifo.f32 = u0;
+    GXWGFifo.f32 = v0;
     x1 = x0 + q[3] * z;
     y1 = y0 + q[4] * z;
     u1 = u0 + q[10];
     v1 = v0 + q[11];
-    GX_FIFO.f32v = x1;
-    GX_FIFO.f32v = y1;
-    GX_FIFO.f32v = z;
-    GX_FIFO.u32v = color;
-    GX_FIFO.f32v = u1;
-    GX_FIFO.f32v = v1;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = z;
+    GXWGFifo.u32 = color;
+    GXWGFifo.f32 = u1;
+    GXWGFifo.f32 = v1;
     x1 = x1 + q[5] * z;
     y1 = y1 + q[6] * z;
     u1 = u1 + q[12];
     v1 = v1 + q[13];
-    GX_FIFO.f32v = x1;
-    GX_FIFO.f32v = y1;
-    GX_FIFO.f32v = z;
-    GX_FIFO.u32v = color;
-    GX_FIFO.f32v = u1;
-    GX_FIFO.f32v = v1;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = z;
+    GXWGFifo.u32 = color;
+    GXWGFifo.f32 = u1;
+    GXWGFifo.f32 = v1;
     y3 = y0 + q[6] * z;
     x3 = x0 + q[5] * z;
-    GX_FIFO.f32v = x3;
-    GX_FIFO.f32v = y3;
-    GX_FIFO.f32v = z;
-    GX_FIFO.u32v = color;
+    GXWGFifo.f32 = x3;
+    GXWGFifo.f32 = y3;
+    GXWGFifo.f32 = z;
+    GXWGFifo.u32 = color;
     v3 = v0 + q[13];
     u3 = u0 + q[12];
-    GX_FIFO.f32v = u3;
-    GX_FIFO.f32v = v3;
+    GXWGFifo.f32 = u3;
+    GXWGFifo.f32 = v3;
 }
 #pragma pop
 

@@ -55,7 +55,7 @@ void net_sleep_ms(s32 ms) {
     alarm = &slot->alarm;
     slot->active = 1;
     OSCreateAlarm(alarm);
-    ticks = ms * ((*(u32 *)0x800000F8 >> 2) / 1000);
+    ticks = OSMillisecondsToTicks(ms);
     OSSetAlarm(alarm, ticks, (OSAlarmHandler)signal_alarm_queue);
     OSRestoreInterrupts(level);
     OSReceiveMessage(&slot->queue, NULL, 1);

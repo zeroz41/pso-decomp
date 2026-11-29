@@ -247,7 +247,7 @@ s32 TItemLoad::has_resource_id(s32 id) {
 }
 
 AfsPartition::AfsPartition(const char *path, s32 id, s32 nfiles) {
-    partition_info = ::operator new[]((((nfiles + 1) * 2) + 0x116) & ~3);
+    partition_info = ::operator new[](ADXF_CALC_PTINFO_SIZE(nfiles));
     partition_id = id;
     handle = NULL;
     size_sectors = 0;

@@ -468,13 +468,12 @@ s32 get_internet_beat() {
     return (get_clock_frames() / 2592) % 1000;
 }
 
-typedef struct GetInternetBeatDateStamp GetInternetBeatDateStamp;
 s32 get_clock_frames() {
   u8 *hour;
   SystemSaveData *g;
   s32 base;
-  GetInternetBeatDateStamp d;
-  hour = &d.h;
+  DateStamp d;
+  hour = &d.hour;
   g = TAdSinglePlyChrSelectGC::get_global_state();
   if (g == 0)
   {
@@ -484,14 +483,14 @@ s32 get_clock_frames() {
   {
     base = g->clock_offset_frames;
   }
-  getDateStamp((DateStamp *)&d);
+  getDateStamp(&d);
   s32 secs = (*hour) * 60;
-  s32 mins = d.m;
+  s32 mins = d.minute;
   if (g && g)
   {
   }
   secs = (mins + secs) * 60;
-  secs = d.s + secs;
+  secs = d.second + secs;
   s32 t = (s32) (30.0f * ((f32) (secs)));
   t += base;
   return t;

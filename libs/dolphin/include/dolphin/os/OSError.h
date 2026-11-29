@@ -30,6 +30,7 @@ typedef void (*OSErrorHandlerEx)(OSError error, OSContext* context, ...);
 #define OS_ERROR_MAX                (OS_ERROR_PROTECTION + 1)
 
 OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler);
+void OSPanic(const char* file, int line, const char* message, ...);
 
 extern OSErrorHandler __OSErrorTable[OS_ERROR_MAX];
 extern u32 __OSFpscrEnableBits;

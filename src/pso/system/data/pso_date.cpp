@@ -70,13 +70,13 @@ void fill_date_from_seconds(u32 secs, DateStamp *out) {
         out->day--;
     }
     out->weekday = calc_day_of_week(out->year, out->month, out->day);
-    out->_pad = calc_day_in_cycle((s32 *)out);
+    out->_pad = calc_day_in_cycle(out);
 }
 
-u8 calc_day_in_cycle(s32 *date) {
+u8 calc_day_in_cycle(DateStamp *date) {
     u32 seconds;
     u32 cycle_seconds;
-    DateToSeconds((DateStamp *)date, (int *)&seconds);
+    DateToSeconds(date, (int *)&seconds);
     if (seconds >= 0x5CB417D1U) {
         cycle_seconds = seconds - 0x5CB417D1U;
         cycle_seconds = cycle_seconds % 0x26EE7FU;
