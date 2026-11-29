@@ -111,7 +111,7 @@ void TEF_LensFlare::render() {
             if (d > 0.99f) {
                 f32 s = 50.0f * (d - 0.98f);
                 s *= s;
-                FlareGlareColor glow;
+                NJS_COLOR glow;
                 glow.argb.r = 0xFF;
                 glow.argb.g = 0xFF;
                 glow.argb.b = 0xFF;
@@ -119,7 +119,7 @@ void TEF_LensFlare::render() {
                 at.x = screen[0];
                 at.y = screen[1];
                 at.z = 0.0f;
-                __memcpy(&sprite->color, &glow, sizeof(glow));
+                sprite->color = glow.color;
                 VecCopy(sprite_pos, &at);
                 sprite->scale_x = 20.0f * s;
                 sprite->scale_y = sprite->scale_x;
@@ -156,13 +156,13 @@ void TEF_LensFlare::render() {
             } else {
                 t = 0.0f;
             }
-            FlareColor white;
+            NJS_COLOR white;
             white.argb.a = 0xFF;
             white.argb.r = 0xFF;
             white.argb.g = 0xFF;
             white.argb.b = 0xFF;
             t *= t * t * t;
-            __memcpy(&sprite->color, &white, sizeof(white));
+            sprite->color = white.color;
             const f32 screen_x = screen[0];
             dx = 320.0f - screen_x;
             at.x = screen_x;
@@ -208,12 +208,12 @@ void TEF_LensFlare::render() {
                 if (size < 0.0f) {
                     size = 0.0f;
                 }
-                FlareColor tint;
+                NJS_COLOR tint;
                 tint.argb.r = 0xFF;
                 tint.argb.g = 0xFF;
                 tint.argb.b = 0xFF;
                 tint.argb.a = (s32)(255.0f * (t * e->brightness));
-                __memcpy(&sprite->color, &tint, sizeof(tint));
+                sprite->color = tint.color;
                 at.x = dx * e->position + screen[0];
                 at.y = dy * e->position + screen[1];
                 at.z = 0.0f;
