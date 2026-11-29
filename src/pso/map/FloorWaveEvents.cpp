@@ -222,18 +222,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case 15:
-        if ((TLobby::get_instance() == 0) && ((s32) game_difficulty_selection == 3)) {
+        if ((TLobby::get_episode() == 0) && ((s32) game_difficulty_selection == 3)) {
             return 3;
         }
         return 2;
     case 14:
         if (is_split_screen() == 1) {
-            if ((TLobby::get_instance() == 0) && ((s32) game_difficulty_selection == 3)) {
+            if ((TLobby::get_episode() == 0) && ((s32) game_difficulty_selection == 3)) {
                 return 3;
             }
             return 2;
         }
-        if ((TLobby::get_instance() == 0) && ((s32) game_difficulty_selection == 3)) {
+        if ((TLobby::get_episode() == 0) && ((s32) game_difficulty_selection == 3)) {
             return 1;
         }
         return 0;

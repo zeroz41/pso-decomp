@@ -473,7 +473,7 @@ void normalize_drop_area(s32 *p) {
             return;
         }
     }
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == 0) {
         if (p != NULL) {
             v = *p;
             if (v > 10) {

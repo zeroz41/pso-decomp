@@ -859,7 +859,7 @@ void TObjEneLappy::run_task() {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
         if (actorFlags & 0x800000) {
             lappy_flags = (s16)(lappy_flags & 0xFFFFFFBF);
-            if (TLobby::get_instance() == 1) {
+            if (TLobby::get_episode() == 1) {
                 play_sound_effect(0x3AB44, &position, 0, 0);
             } else {
                 play_sound_effect(0x4003AB33, &position, 0, 0);
@@ -903,7 +903,7 @@ __declspec(section ".data") f32 *lappy_variant_speed_ptr_table[2];
 }
 
 void TObjEneLappy::free_resources() {
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == 0) {
         if (rappy_alternate_texture_list != 0) {
             release_texture_list(rappy_alternate_texture_list);
             safe_free(rappy_alternate_texture_list);
@@ -967,7 +967,7 @@ void TObjEneLappy::load_resources() {
             rappy_bml_resource = new BmlResource(1, &lappy_bml_descriptor, 0, 0, NULL);
         }
     }
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == 0) {
         if (rare) {
             rappy_alternate_texture_list = LoadPvmFileTls(re3_b_lappy_base_niji_gvm);
         } else {
@@ -988,7 +988,7 @@ void TObjEneLappy::load_resources() {
         NpcAnimationBinding d = lappy_resource_binding_desc;
         d.motions = res->motions;
         TObjNpcEnemy::register_animated_chunk(5, rappy_bml_resource->models[0].model, rappy_bml_resource->models[0].texlist, &d, 10.0f, 0.0f);
-        if (TLobby::get_instance() == 0) {
+        if (TLobby::get_episode() == 0) {
             TObjNpcEnemy::register_animated_chunk(6, rappy_bml_resource->models[0].model, rappy_alternate_texture_list, &d, 10.0f, 0.0f);
         } else {
             TObjNpcEnemy::register_animated_chunk(6, rappy_bml_resource->models[1].model, rappy_bml_resource->models[1].texlist, &d, 10.0f, 0.0f);
@@ -1018,7 +1018,7 @@ void TObjEneLappy::set_speed_params(s32 variant) {
     NJS_OBJECT *body;
     NJS_TEXLIST *textures;
 
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == 0) {
         model = rappy_bml_resource->models[0].model;
     } else {
         if (variant == 0) {
@@ -1055,13 +1055,13 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     variant = set->variant != 0 ? 1 : 0;
     if (random_ratio() < 0.002f) {
         variant = 1;
-        if (TLobby::get_instance() == 1) {
+        if (TLobby::get_episode() == 1) {
             rappy_visibility_node = find_model_node(rappy_bml_resource->models[1].model, 0x12);
         }
     }
     if (variant == 0) {
         set_param(5);
-    } else if (TLobby::get_instance() == 1) {
+    } else if (TLobby::get_episode() == 1) {
         switch (lappy_variant_id) {
         case 1:
             set_param(0x4F);

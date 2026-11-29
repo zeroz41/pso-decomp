@@ -27,13 +27,13 @@ s32 should_record_episode1_quest_completion(void) {
 s32 are_all_story_quests_complete(void) {
     s32 n;
     s32 i;
-    s32 r = TLobby::get_instance();
+    s32 r = TLobby::get_episode();
     n = 3;
     if (r == 0) {
         n = 0x1A;
     }
     for (i = 0; i < n; i++) {
-        if (TLobby::get_instance() == 0) {
+        if (TLobby::get_episode() == 0) {
             if (get_story_flag(episode1_story_quest_flag_pairs[i].cleared_flag) == 0) {
                 return 0;
             }

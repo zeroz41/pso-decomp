@@ -232,14 +232,14 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
     mode = get_game_play_mode();
     switch (mode) {
     case 1:
-        if (TLobby::get_instance() == 0) {
+        if (TLobby::get_episode() == 0) {
             entries = quest_list_challenge_stage_table;
         } else {
             entries = quest_list_challenge2_stage_table;
         }
         text_group = 0xF;
         count = calc_min_challenge_progress() + 1;
-        mode = TLobby::get_instance();
+        mode = TLobby::get_episode();
         limit = 5;
         if (mode == 0) {
             limit = 9;

@@ -721,7 +721,7 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     s32 i;
 
     m_name = obj_item_name_select_class_name;
-    item_name_selection_table = TLobby::get_instance() == 0 ? item_name_table_a : item_name_table_b;
+    item_name_selection_table = TLobby::get_episode() == 0 ? item_name_table_a : item_name_table_b;
     selection_menu = create_window_menu_default(get_window_layout_position(0x58), 0x19);
     for (i = 0; item_name_selection_table[i].text_id != -1; i++) {
         selection_menu->add_text_entry(get_text_collection(item_name_selection_table[i].text_id), 6, i);

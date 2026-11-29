@@ -548,26 +548,26 @@ void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
     npc_player_ai_templates[index].copy(this);
 }
 
-// Indexed by TLobby::get_instance().
+// Indexed by TLobby::get_episode().
 static const Vec npc_lobby_entry_positions[2] = {{214.0f, 0.0f, -236.0f}, {214.0f, 0.0f, -236.0f}};
 static const s32 npc_lobby_entry_yaws[2] = {0x8000, 0x8000};
 static const Vec party_position_table[2] = {{200.0f, 0.0f, 320.0f}, {30.0f, 0.0f, 212.0f}};
 static const s32 party_yaw_table[2] = {0xE400, 0xC000};
 
 const Vec *get_npc_lobby_entry_position() {
-    return &npc_lobby_entry_positions[TLobby::get_instance()];
+    return &npc_lobby_entry_positions[TLobby::get_episode()];
 }
 
 s32 get_npc_lobby_entry_yaw() {
-    return npc_lobby_entry_yaws[TLobby::get_instance()];
+    return npc_lobby_entry_yaws[TLobby::get_episode()];
 }
 
 const Vec *get_party_position() {
-    return &party_position_table[TLobby::get_instance()];
+    return &party_position_table[TLobby::get_episode()];
 }
 
 s32 get_party_yaw() {
-    return party_yaw_table[TLobby::get_instance()];
+    return party_yaw_table[TLobby::get_episode()];
 }
 
 TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {

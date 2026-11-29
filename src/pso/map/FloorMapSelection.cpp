@@ -315,7 +315,7 @@ s32 get_boss_warp_destination(void) {
     if (get_game_play_mode() == 1) {
         return b.w[0][get_current_floor_area()];
     }
-    s32 i = TLobby::get_instance();
+    s32 i = TLobby::get_episode();
     s32 p = get_current_floor();
     return a.w[i][p];
 }

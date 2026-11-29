@@ -298,7 +298,7 @@ void update_battle_params() {
     old_difficulty = battle_parameter_difficulty;
     old_variant = battle_param_lab_variant;
     set_battle_param_difficulty(game_difficulty_selection);
-    set_battle_param_episode(TLobby::get_instance());
+    set_battle_param_episode(TLobby::get_episode());
     if ((battle_parameter_difficulty != old_difficulty) || (battle_param_lab_variant != old_variant)) {
         load_battle_param_entry();
     }
@@ -328,7 +328,7 @@ void alloc_battle_param_tables(void) {
     battle_param_resistances = bank->resistances;
     battle_param_movement = bank->movement;
     set_battle_param_difficulty(game_difficulty_selection);
-    set_battle_param_episode(TLobby::get_instance());
+    set_battle_param_episode(TLobby::get_episode());
     load_battle_param_entry();
     override_enemy_bp_index = 0;
 }
@@ -380,7 +380,7 @@ void player_stats::bswap() {
     bswap_32(reinterpret_cast<u32 *>(&meseta));
 }
 
-s32 TLobby::get_instance() {
+s32 TLobby::get_episode() {
     return selected_episode;
 }
 

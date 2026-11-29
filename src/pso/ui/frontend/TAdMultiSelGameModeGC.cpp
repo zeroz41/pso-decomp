@@ -269,7 +269,7 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     rule_text = 0;
     episode_text = 0;
     menu = 0;
-    multi_sel_episode = TLobby::get_instance();
+    multi_sel_episode = TLobby::get_episode();
     if (multi_sel_rule == 1) {
         multi_sel_episode = 0;
     }

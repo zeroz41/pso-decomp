@@ -89,7 +89,7 @@ TQuestListOffline::TQuestListOffline(TObject *parent, TShopWindowBase *sequence,
     on_cancel = NULL;
     on_accept = NULL;
     on_download = NULL;
-    if (TLobby::get_instance() == 0) {
+    if (TLobby::get_episode() == 0) {
         quests = offline_quest_catalog_ep1;
     } else {
         quests = offline_quest_entries;

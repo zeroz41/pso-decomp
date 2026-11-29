@@ -83,7 +83,7 @@ struct TLobby : public TObject {
     static void copy_player_records(TPlyChallenge *records, s32 count);
     static s32 get_option_state();
     static void install_game_join_handlers();
-    static s32 get_instance();
+    static s32 get_episode();
     static void close_result_windows();
     static s32 get_game_mode();
     void collect_active_card_ids();
