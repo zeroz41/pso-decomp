@@ -29,15 +29,6 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 
 
-// These records are consecutive in the overlay data, beginning at loading_texture_names.
-struct LobbyOverlayVertices {
-    NJS_TEXNAME texture_names[3];
-    NJS_TEXLIST texture_list;
-    ProjectedVertex title[4];
-    ProjectedStripVertex info_icon[4];
-    ProjectedStripVertex hud_icon[4];
-};
-
 s32 lobby_request_flags;
 NJS_TEXLIST *info_icon_texture;
 s32 lobby_pulse_color_phase;
@@ -54,11 +45,13 @@ ProjectedVertex title_pulse_color_table[4] = {
     { 528.0f, 353.0f, 0.5f, 0xB4000000 },
     { 592.0f, 353.0f, 0.5f, 0xB4000000 },
 };
-ProjectedStripVertex lobby_pulse_color_table[8] = {
+ProjectedStripVertex lobby_pulse_color_table[4] = {
     { 528.0f, 289.0f, 0.5f, 0.0f, 0.0f, 0xFFFFFFFF },
     { 592.0f, 289.0f, 0.5f, 1.0f, 0.0f, 0xFFFFFFFF },
     { 528.0f, 353.0f, 0.5f, 0.0f, 1.0f, 0xFFFFFFFF },
     { 592.0f, 353.0f, 0.5f, 1.0f, 1.0f, 0xFFFFFFFF },
+};
+ProjectedStripVertex hud_icon_strip[4] = {
     { 496.0f, 355.0f, 0.5f, 0.390625f, 0.0f, 0xFFFFFFFF },
     { 624.0f, 355.0f, 0.5f, 0.890625f, 0.0f, 0xFFFFFFFF },
     { 496.0f, 411.0f, 0.5f, 0.390625f, 0.21875f, 0xFFFFFFFF },
@@ -162,16 +155,12 @@ void render_info_icon_overlay(void) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void draw_loading_overlay(void) {
-    LobbyOverlayVertices *overlay = reinterpret_cast<LobbyOverlayVertices *>(loading_texture_names);
     TCameraCtrl::restore_full_screen_view();
     set_default_alpha_blend();
     begin_effect_render();
     setup_projected_color_draw(1);
-    draw_projected_quads(overlay->title, 4);
+    draw_projected_quads(title_pulse_color_table, 4);
     end_projected_color_draw();
     if (info_icon_texture != NULL) {
         set_texture_list(info_icon_texture);
@@ -182,20 +171,19 @@ void draw_loading_overlay(void) {
         }
         set_additive_blend();
         begin_screen_textured_draw(1);
-        draw_projected_textured_strip(overlay->info_icon, 4);
+        draw_projected_textured_strip(lobby_pulse_color_table, 4);
         end_screen_textured_draw();
         set_default_alpha_blend();
         set_texture_list(hud_texlist);
         set_texture_num(5);
         begin_screen_textured_draw(1);
-        draw_projected_textured_strip(overlay->hud_icon, 4);
+        draw_projected_textured_strip(hud_icon_strip, 4);
         end_screen_textured_draw();
     }
     set_default_alpha_blend();
     TCameraCtrl::restore_saved_view();
     end_effect_render();
 }
-#pragma pop
 
 #pragma push
 #pragma fp_contract on
