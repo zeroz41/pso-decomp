@@ -521,9 +521,6 @@ static inline void clear_words(u32 *p, s32 count) {
 }
 void load_menu_font(void) {
     u32 m;
-    u32 *p;
-    s16 *t;
-    s32 n;
     MenuGlyphEntry *g;
     u32 i;
     u32 j;
@@ -539,8 +536,8 @@ void load_menu_font(void) {
     }
     load_texture_list(menu_font_texture_list);
     for (m = 0; m < 2; m++) {
-        *(menu_font_glyph_pixel_buffers + m) = menu_font_texture_list[0].textures[m].texture->surface->header.pixels;
-        clear_words(*(menu_font_glyph_pixel_buffers + m), 0x2000);
+        menu_font_glyph_pixel_buffers[m] = menu_font_texture_list[0].textures[m].texture->surface->header.pixels;
+        clear_words(menu_font_glyph_pixel_buffers[m], 0x2000);
     }
     menu_font_palette = new s16[128];
     clear_words((u32 *)menu_font_palette, 0x40);
