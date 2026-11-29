@@ -560,7 +560,7 @@ void TScene::load_scene_rel_file(saddr ent) {
     if (scene_material_root != NULL) {
         SceneNameIndex *e;
         for (e = scene_format_dispatch_tables; e->name != NULL; e++) {
-            if (strncmp((const char *)scene_material_root, e->name, 4) == 0) {
+            if (strncmp(scene_material_root->format, e->name, 4) == 0) {
                 scene_format_index = e->idx;
                 return;
             }
@@ -798,7 +798,7 @@ void load_scene_map_file(saddr name) {
     }
     if (scene_material_root != NULL) {
         for (e = scene_format_dispatch_tables; e->name != NULL; e++) {
-            if (strncmp((const char *)scene_material_root, e->name, 4) == 0) {
+            if (strncmp(scene_material_root->format, e->name, 4) == 0) {
                 scene_format_index = e->idx;
                 break;
             }
