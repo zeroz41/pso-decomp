@@ -514,14 +514,14 @@ s32 TObjEneMe3Stelth::check_target_in_range() {
     return in_range;
 }
 void TObjEneMe3Stelth::select_next_attack_state() {  }
-s32 TObjEneMe3Stelth::check_active_flag() {
+s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
     if (behavior_flags & 4) {
         fade.set_flags_and_apply_damage_color();
         return 1;
     }
     return 0;
 }
-s32 TObjEneMe3Stelth::check_flag() {
+s32 TObjEneMe3Stelth::clear_fade_if_flag_4() {
     if (behavior_flags & 4) {
         fade.clear_flag_and_notify();
         return 1;
@@ -1619,7 +1619,7 @@ void TObjEneMe3Stelth::render() {
                 if (defer_render() != 0) {
                     draw = 0;
                 }
-            } else if (check_active_flag() != 0) {
+            } else if (apply_fade_if_flag_4() != 0) {
                 if (defer_render() != 0) {
                     draw = 0;
                 }
@@ -1648,7 +1648,7 @@ void TObjEneMe3Stelth::render() {
                     fade.clear_flag_and_notify();
                 }
             } else {
-                check_flag();
+                clear_fade_if_flag_4();
             }
         } else {
             s32 i;
@@ -1675,7 +1675,7 @@ void TObjEneMe3Stelth::render() {
                     *me3_stelth_material_color_pointers[i] = material_color;
                 }
             }
-            check_active_flag();
+            apply_fade_if_flag_4();
             push_matrix();
             post_translate_matrix(&position.x);
             translate_matrix(0, 0.0f, body_offset_y, 0.0f);
@@ -1697,7 +1697,7 @@ void TObjEneMe3Stelth::render() {
             }
             set_model_node_callback(0);
             pop_matrix();
-            check_flag();
+            clear_fade_if_flag_4();
             if (stealthed != 0) {
                 reset_particle_tev();
             }

@@ -690,7 +690,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     debug_pad_active = 0;
     debug_pad = &controller_input_state.controllers[1];
     if (is_online()) {
-        if (update_lobby_state() != 0) {
+        if (is_local_floor_leader() != 0) {
             run_mode = 0;
         } else {
             run_mode = 1;
@@ -789,7 +789,7 @@ void TBoss2DeRolLe::run_task() {
   }
   if (is_online() && (debug_pad_active == 0))
   {
-    if (update_lobby_state() != 0)
+    if (is_local_floor_leader() != 0)
     {
       run_mode = 0;
     }

@@ -54,7 +54,7 @@ struct TObjEneDD : public TObjEnemy {
     void release_cutscene_players();
     void get_target_state_b();
     static int query_teammate_state();
-    int update_lobby_state();
+    int is_local_floor_leader();
     static void clear_global_flag_400();
     void draw_ground_shadow(const Vec *scale, s32 forceDraw);
     static void draw_oriented_shadow(const Vec *position, const Vec *normal, saddr angle, const Vec *scale);

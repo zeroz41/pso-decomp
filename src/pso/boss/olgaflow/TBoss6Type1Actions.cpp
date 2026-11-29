@@ -82,7 +82,7 @@ void TBoss6Type1::update_attack_countdown() {
         attack_mode = 1;
     }
     if (--action_timer < 0) {
-        latch_phase_counter();
+        latch_hp();
         target_mode = 0;
         set_action_state(1);
     }
@@ -200,7 +200,7 @@ void TBoss6Type1::tick_attack_sequence() {
         attack_mode = 1;
     }
     if (--action_timer < 0) {
-        latch_phase_counter();
+        latch_hp();
         target_mode = 0;
         set_action_state(1);
     }
@@ -279,7 +279,7 @@ void TBoss6Type1::update_hit_timer() {
 
 void TBoss6Type1::update_attack_state() {
     if ((s32)action_timer == 0) {
-        if (is_field4b0_delta_reached() != 0) {
+        if (is_delta_threshold_reached() != 0) {
             send_flow_action_if_idle(this, 0x20);
             return;
         }
@@ -296,7 +296,7 @@ void TBoss6Type1::advance_plot_to_state2() {
     play_sound_effect(0x40039C13, &position, 0, 0);
     release_effect_slot(0);
     release_effect_slot(1);
-    latch_phase_counter();
+    latch_hp();
 }
 
 void TBoss6Type1::update_down_centop() {
@@ -390,7 +390,7 @@ void TBoss6Type1::tick_trap_countdown() {
 }
 
 void TBoss6Type1::idle_chal_float() {
-    if ((((f32)action_timer / (f32)action_duration) < 0.5f) && (check_field4b0_threshold() != 0)) {
+    if ((((f32)action_timer / (f32)action_duration) < 0.5f) && (check_damage_step_threshold() != 0)) {
         do_attack();
         return;
     }
@@ -427,7 +427,7 @@ void TBoss6Type1::start_action_if_idle() {
 void TBoss6Type1::set_phase_90() {
     action_duration = 90;
     action_timer = 90;
-    latch_phase_counter();
+    latch_hp();
     spawn_effect_slot(0);
     release_effect_slot(1);
 }
@@ -441,7 +441,7 @@ void TBoss6Type1::update_timer() {
     }
     set_flag_on_threshold();
     if (--action_timer < 0) {
-        latch_phase_counter();
+        latch_hp();
         target_mode = 1;
         set_action_state(1);
     }
@@ -663,7 +663,7 @@ void TBoss6Type1::start_attack() {
     release_effect_slot(0);
     spawn_effect_slot(1);
     if (count_matches(0x19, 4) > 0) {
-        latch_phase_counter();
+        latch_hp();
         play_sound_effect(0x68A24, &position, 0, 1);
     }
 }
@@ -677,7 +677,7 @@ void TBoss6Type1::tick_countdown() {
 void TBoss6Type1::choose_next_action() {
     if ((s32)action_timer == 0) {
         if ((s32)target_mode == 0) {
-            if (is_ready() != 0) {
+            if (is_scream_threshold_reached() != 0) {
                 send_flow_action_if_idle(this, 0x17);
                 return;
             }
@@ -692,7 +692,7 @@ void TBoss6Type1::choose_next_action() {
             do_attack();
             return;
         }
-        if (is_time_up() != 0) {
+        if (is_chal_ud_threshold_reached() != 0) {
             send_chal_ud();
             return;
         }

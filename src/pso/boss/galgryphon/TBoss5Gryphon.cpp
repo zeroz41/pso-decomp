@@ -604,7 +604,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     this->particles[2] = NULL;
     this->mode = 0;
     if (is_online()) {
-        if (this->update_lobby_state() != 0) {
+        if (this->is_local_floor_leader() != 0) {
             this->run_mode = 0;
         } else {
             this->run_mode = 1;
@@ -656,7 +656,7 @@ void TBoss5Gryphon::run_task() {
     }
     if (is_online()) {
         run_mode = this->run_mode;
-        if (update_lobby_state() != 0) {
+        if (is_local_floor_leader() != 0) {
             this->run_mode = 0;
             if (this->run_mode != run_mode) {
                 this->run_mode_changed = 1;

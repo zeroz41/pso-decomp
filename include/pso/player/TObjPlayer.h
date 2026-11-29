@@ -1015,7 +1015,7 @@ struct TObjPlayer : public TObjChara {
     static void recover_player_full(TObjPlayer *player);
     void send_object_id_packet();
     void update_action_state();
-    s32 reset_volopt_state();
+    s32 is_item_area_enabled_here();
     s32 is_flag30_8_set();
     s32 is_flag30_10_set();
     void delete_multiple_inventory_items(s32 *item_ids, s32 count);

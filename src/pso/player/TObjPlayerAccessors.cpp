@@ -382,13 +382,13 @@ void ContactSurfaceState::reset_flags() { word.reset(); }
 
 void ContactSurfaceState::clear_surface() { reset_flags(); }
 
-void ContactSurfaceState::check_flag_2() { word.set(2); }
+void ContactSurfaceState::set_grass() { word.set(2); }
 
-void ContactSurfaceState::set_flag_4() { word.set(4); }
+void ContactSurfaceState::set_water() { word.set(4); }
 
 void ContactSurfaceState::set_sand() { word.set(8); }
 
-void ContactSurfaceState::test_flag_16() { word.set(16); }
+void ContactSurfaceState::set_foot_stamp() { word.set(16); }
 
 f32 PlayerMoveSpeed::get_speed() { return speed; }
 
@@ -485,9 +485,9 @@ s32 ContactSurfaceState::is_timer_running() {
     return (u8)(timer != -1);
 }
 
-void BattleMusicState::set_flag_2() { flags.set(2); }
+void BattleMusicState::set_quest_held() { flags.set(2); }
 
-void BattleMusicState::clear_flag0_bit1() { flags.clear(2); }
+void BattleMusicState::clear_quest_held() { flags.clear(2); }
 
 void PlayerActionPaletteState::set_mode(u8 mode) {
     set_action_palette_tag_mode(&tag, mode);

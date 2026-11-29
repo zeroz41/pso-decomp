@@ -38,7 +38,7 @@ char tmp_buf_name[0x20];
 u8 bml_load_state;
 u8 *lobby_download_buffer;
 s32 lbl_805D4AD0;
-s32 tmp_buf_in_use_flag;
+s32 tmp_buf_free_flag;
 u8 *bml_load_buffer;
 AdxfHandle *lobby_bml_file_handle;
 BmlArchiveHeader *bml_archive_header;
@@ -70,15 +70,15 @@ void BmlResource::add_resource_handle(void *item) {
 }
 
 void tmp_buf_release_if_owner(const char *name) {
-    if (((s32) tmp_buf_in_use_flag == 0) && (strcmp(tmp_buf_name, name) == 0)) {
-        tmp_buf_in_use_flag = 1;
+    if (((s32) tmp_buf_free_flag == 0) && (strcmp(tmp_buf_name, name) == 0)) {
+        tmp_buf_free_flag = 1;
         tmp_buf_name[0] = 0;
     }
 }
 
 s32 tmp_buf_release(const char *name) {
     if (name != 0) {
-        if (tmp_buf_in_use_flag == 1) {
+        if (tmp_buf_free_flag == 1) {
             file_debug_printf("TmpBufRelease(%s) Bad Release", name);
             return 0;
         }
@@ -87,17 +87,17 @@ s32 tmp_buf_release(const char *name) {
             return 0;
         }
     }
-    tmp_buf_in_use_flag = 1;
+    tmp_buf_free_flag = 1;
     tmp_buf_name[0] = 0;
     return 1;
 }
 
 s32 tmp_buf_is_free() {
-    return tmp_buf_in_use_flag;
+    return tmp_buf_free_flag;
 }
 u8 *tmp_buf_use_req(const char *name) {
-    if (tmp_buf_in_use_flag != 0) {
-        tmp_buf_in_use_flag = 0;
+    if (tmp_buf_free_flag != 0) {
+        tmp_buf_free_flag = 0;
         strncpy(tmp_buf_name, name, 0x20);
         return lobby_download_buffer;
     }
@@ -372,7 +372,7 @@ void init_download_buffers() {
     bml_load_buffer = static_cast<u8 *>(xmalloc(0x4000));
     lobby_download_buffer = (u8 *)alloc(0x40000);
     reset_gstream_globals();
-    tmp_buf_in_use_flag = 1;
+    tmp_buf_free_flag = 1;
     tmp_buf_name[0] = 0;
 }
 

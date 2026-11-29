@@ -2689,11 +2689,11 @@ CsnHit *TObjPlayer::update_actor_ground_y_at(Vec *pos) {
     contact_surface.clear_surface();
     mask = hit->hit_mask;
     if (mask & 0x10) {
-        contact_surface.check_flag_2();
+        contact_surface.set_grass();
         follow_particles.set_grass_contact_point(&hit->contact[1].point);
     }
     if ((mask & 4) && (player_auxiliary_surfaces_enabled() != 0)) {
-        contact_surface.set_flag_4();
+        contact_surface.set_water();
         follow_particles.set_surface_contact_point(&hit->contact[2].point);
     }
     if ((mask & 2) && (player_auxiliary_surfaces_enabled() != 0)) {
@@ -2701,7 +2701,7 @@ CsnHit *TObjPlayer::update_actor_ground_y_at(Vec *pos) {
         follow_particles.set_surface_contact_point(&hit->contact[3].point);
     }
     if (mask & 8) {
-        this->contact_surface.test_flag_16();
+        this->contact_surface.set_foot_stamp();
     }
     if (!(mask & 1)) {
         return NULL;
@@ -3030,7 +3030,7 @@ s32 TObjPlayer::apply_exp_level_growth() {
 void TObjPlayer::send_6x30_change_player_level() {
     G_ChangePlayerLevel_6x30 m;
     player_stats *stats;
-    if ((this->reset_volopt_state() != 0) && ((this == NULL) || (this->obj_isState2_324() == 0))) {
+    if ((this->is_item_area_enabled_here() != 0) && ((this == NULL) || (this->obj_isState2_324() == 0))) {
         m.init();
         m.header.client_id = this->get_entity_id();
         stats = this->stat_block;
@@ -3073,7 +3073,7 @@ void handle_6x30_change_player_level(G_ChangePlayerLevel_6x30 *command) {
     if (pl == NULL) {
         return;
     }
-    if (pl->reset_volopt_state() == 0) {
+    if (pl->is_item_area_enabled_here() == 0) {
         return;
     }
     pl->stat_block->stats.atp = pkt.atp;
@@ -3960,7 +3960,7 @@ void TObjPlayer::update_subsystems() {
         if ((this->check_player_flag1() != 0) && (this->movement_hold.get_frames() >= 0) && (this->movement_hold.count_down() == 0)) {
             send_release_hold(this);
         }
-        this->battle_music.update_target_lock(this);
+        this->battle_music.update_music(this);
         if (scale_state.is_scaled() != 0) {
             scale_state.update_camera();
         }
@@ -4126,7 +4126,7 @@ void TObjPlayer::revive() {
 }
 
 void TObjPlayer::update_rotation() {
-    if ((TObjPlayer::check_camera_mode() == 0) && (this->reset_volopt_state() != 0) && (is_technique_ready() == 0) && (obj_isState3_324() == 0)) {
+    if ((TObjPlayer::check_camera_mode() == 0) && (this->is_item_area_enabled_here() != 0) && (is_technique_ready() == 0) && (obj_isState3_324() == 0)) {
         set_hp_clamped((s16) ((s16) this->hpmax / 2));
         return;
     }
@@ -4199,13 +4199,13 @@ s32 TObjPlayer::classify_action_state() {
     }
 }
 
-void TObjPlayer::hold_battle_music() { battle_music.set_flag_2(); }
+void TObjPlayer::hold_battle_music() { battle_music.set_quest_held(); }
 
-void TObjPlayer::release_battle_music() { battle_music.clear_flag0_bit1(); }
+void TObjPlayer::release_battle_music() { battle_music.clear_quest_held(); }
 
-void TObjPlayer::start_battle_music() { battle_music.clear_target_lock(); }
+void TObjPlayer::start_battle_music() { battle_music.start_music(); }
 
-void TObjPlayer::stop_battle_music() { battle_music.reset_ring(); }
+void TObjPlayer::stop_battle_music() { battle_music.stop_music(); }
 
 s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
     s16 kind;
@@ -4820,77 +4820,77 @@ void TObjPlayer::cancel_status_effects() {
 }
 
 s32 TObjPlayer::is_flag30_8_set() {
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         return this->test_actor_flags(8);
     }
     return 0;
 }
 
 s32 TObjPlayer::is_flag30_10_set() {
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         return this->test_actor_flags(0x10);
     }
     return 0;
 }
 
 s32 TObjPlayer::check_flag30_bit20() {
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         return test_actor_flags(0x20);
     }
     return 0;
 }
 
 s32 TObjPlayer::update_poison_status() {
-    if ((this->reset_volopt_state() == 0) || (is_body_collision_inactive() != 0)) {
+    if ((this->is_item_area_enabled_here() == 0) || (is_body_collision_inactive() != 0)) {
         return 0;
     }
     return TObjChara::update_poison_status();
 }
 
 s32 TObjPlayer::update_action_hold_status() {
-    if ((this->reset_volopt_state() == 0) || (is_body_collision_inactive() != 0)) {
+    if ((this->is_item_area_enabled_here() == 0) || (is_body_collision_inactive() != 0)) {
         return 0;
     }
     return TObjChara::update_action_hold_status();
 }
 
 s32 TObjPlayer::update_slow_status() {
-    if ((this->reset_volopt_state() == 0) || (is_body_collision_inactive() != 0)) {
+    if ((this->is_item_area_enabled_here() == 0) || (is_body_collision_inactive() != 0)) {
         return 0;
     }
     return TObjChara::update_slow_status();
 }
 
 s32 TObjPlayer::update_flag30_timer() {
-    if ((this->reset_volopt_state() == 0) || (is_body_collision_inactive() != 0)) {
+    if ((this->is_item_area_enabled_here() == 0) || (is_body_collision_inactive() != 0)) {
         return 0;
     }
     return TObjChara::update_flag30_timer();
 }
 
 s32 TObjPlayer::update_movement_status() {
-    if ((this->reset_volopt_state() == 0) || (is_body_collision_inactive() != 0)) {
+    if ((this->is_item_area_enabled_here() == 0) || (is_body_collision_inactive() != 0)) {
         return 0;
     }
     return TObjChara::update_movement_status();
 }
 
 s32 TObjPlayer::update_shock_clock() {
-    if ((this->reset_volopt_state() == 0) || (is_body_collision_inactive() != 0)) {
+    if ((this->is_item_area_enabled_here() == 0) || (is_body_collision_inactive() != 0)) {
         return 0;
     }
     return TObjChara::update_shock_clock();
 }
 
 s32 TObjPlayer::update_attack_stat_status() {
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         return TObjChara::update_attack_stat_status();
     }
     return 0;
 }
 
 s32 TObjPlayer::update_defense_stat_status() {
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         return TObjChara::update_defense_stat_status();
     }
     return 0;
@@ -5161,7 +5161,7 @@ void TObjPlayer::foreach_player(void (*callback)(TObjPlayer *)) {
     } while (i < 0xC);
 }
 
-s32 TObjPlayer::reset_volopt_state() { return is_item_area_enabled(this->get_area()); }
+s32 TObjPlayer::is_item_area_enabled_here() { return is_item_area_enabled(this->get_area()); }
 
 void TObjPlayer::draw_part_model(NJS_OBJECT *model) {
     if (((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || (get_main_phase() == MAIN_PHASE_ONLINE)) && (TFontSmallLobby::is_lobby_floor_15() != 0)) {
@@ -6338,7 +6338,7 @@ s32 TObjPlayer::is_player_valid_target(u16 client_index) {
         return 0;
     }
     player = get_player_by_client_id(client_index);
-    if ((is_palettex_enabled(client_index) == 0) || (player->is_controls_locked() != 0) || (player->reset_volopt_state() == 0)) {
+    if ((is_palettex_enabled(client_index) == 0) || (player->is_controls_locked() != 0) || (player->is_item_area_enabled_here() == 0)) {
         return 0;
     }
     return 1;

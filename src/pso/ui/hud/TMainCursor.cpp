@@ -1063,10 +1063,10 @@ void TMainCursor::refresh_target_marker() {
     height = start_height;
     this->m_3c = 0.5f;
     this->update_position();
-    if (check_can_pickup() != 0) {
-        this->check_flag_4();
+    if (is_unpickable_item_target() != 0) {
+        this->set_unpickable_target();
     }
-    if (this->update() != 0) {
+    if (this->is_unpickable_target() != 0) {
         marker.set_color(&target_cursor_color_table[4]);
         return;
     }
@@ -1086,7 +1086,7 @@ void TMainCursor::update_position() {
 void TMainCursor::run_task() {
     if ((s32) this->phase != 2) {
         validate_target();
-        if (check_flag_1() != 0) {
+        if (is_target_invalid() != 0) {
             this->phase = 2;
         }
     }
@@ -1096,8 +1096,8 @@ void TMainCursor::run_task() {
         if (!(height > min_height)) {
             height = (f32) rest_height;
             this->phase = 1;
-            if (init_render_flags() == 0) {
-                if (update() != 0) {
+            if (is_flag_8_set() == 0) {
+                if (is_unpickable_target() != 0) {
                     play_sound_effect(0x3816, &position, 0, 1);
                     return;
                 }
@@ -1121,7 +1121,7 @@ void TMainCursor::run_task() {
 void TMainCursor::render() {
     s32 cam;
     s32 no;
-    if (init_render_flags() != 0) {
+    if (is_flag_8_set() != 0) {
         return;
     }
     switch (is_hidden()) {
@@ -1161,22 +1161,22 @@ void TMainCursor::validate_target() {
     state_flags.clear(0xB);
     t = get_owner_player();
     if (t == NULL) {
-        this->update_target_sub();
+        this->mark_target_invalid();
         return;
     }
     if (t->lock_on_cursor == NULL) {
-        this->update_target_sub();
+        this->mark_target_invalid();
         return;
     }
     if (target.is_same_target(t->lock_on_cursor->selection.get_target()) == 0) {
-        this->update_target_sub();
+        this->mark_target_invalid();
         return;
     }
     if (get_target_palette_mode(&target.palette_tag) != 1) {
         if (TMainCursor::check_visible(&t->action_palettes.m_smth, t, get_target_palette_mode(&target.palette_tag),
                                             get_target_palette_slot(&target.palette_tag)) == -1) {
             t->lock_on_cursor->selection.target.set_entity_id(0xFFFF);
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
     }
@@ -1186,37 +1186,37 @@ void TMainCursor::validate_target() {
     }
     switch (get_target_palette_mode(&target.palette_tag)) {
     case 0:
-        this->update_target_sub();
+        this->mark_target_invalid();
         return;
     case 1:
         return;
     case 2:
         if (t->can_perform_physical_action() == 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         return;
     case 3:
         if (TObjPlayer::is_invalid_slot(t->technique_state.get_cast_technique_level(get_target_palette_slot(&target.palette_tag))) != 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         if (t->is_controls_locked() == 0 && t->test_actor_flags(0x20006) != 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         if (t->test_action_mask(0x548000) != 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         if (is_current_area_item_enabled() == 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         if (t->tp - (calc_technique_parameters(get_target_palette_slot(&target.palette_tag),
                                                       t->technique_state.get_cast_technique_level(get_target_palette_slot(&target.palette_tag)),
                                                       t->get_entity_id()))->tp_cost < 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         return;
@@ -1224,15 +1224,15 @@ void TMainCursor::validate_target() {
         return;
     case 5:
         if ((s8)t->photon_blast_gauge.get_blast_level(get_target_palette_slot(&target.palette_tag)) != (s8)get_empty_action_entry()) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         if (t->test_action_mask(0x548000) != 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
             return;
         }
         if (is_current_area_item_enabled() == 0) {
-            this->update_target_sub();
+            this->mark_target_invalid();
         }
         return;
     case 6:
@@ -1242,7 +1242,7 @@ void TMainCursor::validate_target() {
 }
 #pragma pop
 
-s32 TMainCursor::check_can_pickup() {
+s32 TMainCursor::is_unpickable_item_target() {
     saddr entity;
     TObjPlayer *player;
 
@@ -1565,7 +1565,7 @@ int CursorTarget::matches_id(u16 id) {
 
 CursorTarget *LockOnSelection::get_target() { return &target; }
 
-void TMainCursor::update_target_sub() { state_flags.set(1); }
+void TMainCursor::mark_target_invalid() { state_flags.set(1); }
 
 u16 TMainCursor::get_client_id() { return owner.get_client_id(); }
 
@@ -1573,11 +1573,11 @@ u16 CursorOwner::get_client_id() { return client_id; }
 
 int TMainCursor::is_hidden() { return state_flags.test_flags_any(2); }
 
-int TMainCursor::init_render_flags() { return state_flags.test_flags_any(8); }
+int TMainCursor::is_flag_8_set() { return state_flags.test_flags_any(8); }
 
-int TMainCursor::update() { return state_flags.test_flags_any(4); }
+int TMainCursor::is_unpickable_target() { return state_flags.test_flags_any(4); }
 
-int TMainCursor::check_flag_1() { return state_flags.test_flags_any(1); }
+int TMainCursor::is_target_invalid() { return state_flags.test_flags_any(1); }
 
 u8 TMainCursor::is_position_moved() { return (u8)(target.get_target_id()); }
 
@@ -1585,7 +1585,7 @@ u8 TMainCursor::is_position_moved() { return (u8)(target.get_target_id()); }
 s16 CursorTarget::get_target_id() { return target_id; }
 
 
-void TMainCursor::check_flag_4() { state_flags.set(4); }
+void TMainCursor::set_unpickable_target() { state_flags.set(4); }
 
 u8 TMainCursor::get_palette_slot() { return get_target_palette_slot(&target.palette_tag); }
 

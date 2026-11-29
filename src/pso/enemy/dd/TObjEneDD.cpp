@@ -967,7 +967,7 @@ s32 is_offline_game() {
     return (u8) (get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
 }
 
-int TObjEneDD::update_lobby_state() { return is_local_client_floor_leader(); }
+int TObjEneDD::is_local_floor_leader() { return is_local_client_floor_leader(); }
 
 int TObjEneDD::query_teammate_state() { return is_any_teammate_in_state(); }
 

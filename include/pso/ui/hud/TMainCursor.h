@@ -74,15 +74,15 @@ struct TMainCursor : public TObject {
     static s32 check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 type, s32 enabled);
     static NJS_OBJECT *get_cursor_model();
     TObjPlayer *get_owner_player();
-    void update_target_sub();
+    void mark_target_invalid();
     u16 get_client_id();
     int is_hidden();
     void hide();
-    int init_render_flags();
-    int update();
-    int check_flag_1();
+    int is_flag_8_set();
+    int is_unpickable_target();
+    int is_target_invalid();
     u8 is_position_moved();
-    void check_flag_4();
+    void set_unpickable_target();
     u8 get_palette_slot();
     u8 get_palette_mode();
     void set_client_id(u16 id);
@@ -92,7 +92,7 @@ struct TMainCursor : public TObject {
     void validate_target();
     void set_target_id(u8 target_id);
     void set_entity_id(u16 id);
-    s32 check_can_pickup();
+    s32 is_unpickable_item_target();
     static s32 try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner, LockOnNearestTarget *best);
 };
 

@@ -283,7 +283,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     load_params_from_table();
     low_hp_flag = 0;
     damage_step_scale = 1.0f;
-    latch_phase_counter();
+    latch_hp();
     chal_ud_count = 0;
     center_trip_count = 0;
     centop_count = 0;
@@ -806,11 +806,11 @@ void TBoss6Type1::load_params_from_table() {
     }
 }
 
-void TBoss6Type1::latch_phase_counter() {
+void TBoss6Type1::latch_hp() {
     this->latched_hp = (s32) this->hp;
 }
 
-s32 TBoss6Type1::calc_field4b0_delta() {
+s32 TBoss6Type1::get_hp_drop_since_latch() {
     return this->latched_hp - this->hp;
 }
 
@@ -1596,31 +1596,31 @@ void TBoss6Type1::set_flag_on_threshold() {
     }
 }
 
-int TBoss6Type1::is_time_up() {
+int TBoss6Type1::is_chal_ud_threshold_reached() {
     if ((s32) this->target_mode == 0) {
         return 0;
     }
-    return calc_field4b0_delta() >= (s32) this->chal_ud_threshold ? 1 : 0;
+    return get_hp_drop_since_latch() >= (s32) this->chal_ud_threshold ? 1 : 0;
 }
 
-s32 TBoss6Type1::check_field4b0_threshold() {
+s32 TBoss6Type1::check_damage_step_threshold() {
     s32 threshold = (s32)(damage_step_scale * (f32)damage_step);
-    if (calc_field4b0_delta() >= threshold) {
+    if (get_hp_drop_since_latch() >= threshold) {
         this->damage_step_scale *= 1.5f;
         return 1;
     }
     return 0;
 }
 
-s32 TBoss6Type1::is_ready() {
-    if (((s32) this->target_mode == 0) && (calc_field4b0_delta() >= (s32) this->scream_threshold)) {
+s32 TBoss6Type1::is_scream_threshold_reached() {
+    if (((s32) this->target_mode == 0) && (get_hp_drop_since_latch() >= (s32) this->scream_threshold)) {
         return 1;
     }
     return 0;
 }
 
-int TBoss6Type1::is_field4b0_delta_reached() {
-    return calc_field4b0_delta() >= delta_threshold ? 1 : 0;
+int TBoss6Type1::is_delta_threshold_reached() {
+    return get_hp_drop_since_latch() >= delta_threshold ? 1 : 0;
 }
 s32 TBoss6Type1::has_enough_free_child_ids() {
     return this->plot_falz->count_free_child_ids() > 0x20;

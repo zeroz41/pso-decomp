@@ -138,13 +138,13 @@ void TPlayerSoul::set_particle(TParticleCtrl*value) { particle = value; }
 int BattleMusicState::is_quest_held() { return flags.test_flags_any(2); }
 
 
-int BattleMusicState::set_lock_flag() { return flags.test_flags_any(1); }
+int BattleMusicState::is_battle_music_requested() { return flags.test_flags_any(1); }
 
 
-void BattleMusicState::clear_target_lock_flag() { flags.clear(1); }
+void BattleMusicState::clear_battle_music_request() { flags.clear(1); }
 
 
-void BattleMusicState::set_lock_timer(s32 v) { timer = v; }
+void BattleMusicState::set_stop_timer(s32 v) { timer = v; }
 
 
 BOOL PlayerAppearFade::is_fading() {
@@ -162,10 +162,10 @@ s32 ContactSurfaceState::get_contact_surface_type() {
     if (has_water_ground_flag() != 0) {
         return 2;
     }
-    if (test_flag_8() != 0) {
+    if (has_sand_ground_flag() != 0) {
         return 3;
     }
-    return set_action_flag16() != 0 ? 4 : 0;
+    return has_foot_stamp_flag() != 0 ? 4 : 0;
 }
 
 
@@ -572,19 +572,19 @@ s32 TObjPlayer::decrement_clamp(s32 *value, s32 amount) {
     return 1;
 }
 
-void BattleMusicState::update_target_lock(TObjPlayer *player) {
+void BattleMusicState::update_music(TObjPlayer *player) {
     if (is_quest_held() == 0) {
         if (is_room_free_of_active_enemies(get_current_floor(), player->get_room()) != 0) {
-            if (set_lock_flag() != 0) {
-                clear_target_lock_flag();
-                set_lock_timer(0x5A);
+            if (is_battle_music_requested() != 0) {
+                clear_battle_music_request();
+                set_stop_timer(90);
                 return;
             }
             if (tick_battle_music_timer() == 0) {
-                reset_ring();
+                stop_music();
             }
-        } else if (set_lock_flag() == 0) {
-            clear_target_lock();
+        } else if (is_battle_music_requested() == 0) {
+            start_music();
         }
     }
 }
@@ -596,9 +596,9 @@ s32 BattleMusicState::tick_battle_music_timer() {
     return --timer < 0 ? 0 : 1;
 }
 
-void BattleMusicState::clear_target_lock() { flags.set(1); set_target_id(1); }
+void BattleMusicState::start_music() { flags.set(1); set_target_id(1); }
 
-void BattleMusicState::reset_ring() { flags.clear(1); set_lock_timer(-1); set_target_id(0); }
+void BattleMusicState::stop_music() { flags.clear(1); set_stop_timer(-1); set_target_id(0); }
 
 void RenderMaterialState::reset_fade_color() {
     fade_color.a = 1.0f;
@@ -719,10 +719,10 @@ void TForceOperate::run_task() {
 
 #pragma defer_codegen off
 
-int ContactSurfaceState::set_action_flag16() { return word.test_flags_any(16); }
+int ContactSurfaceState::has_foot_stamp_flag() { return word.test_flags_any(16); }
 
 
-int ContactSurfaceState::test_flag_8() { return word.test_flags_any(8); }
+int ContactSurfaceState::has_sand_ground_flag() { return word.test_flags_any(8); }
 
 
 int ContactSurfaceState::has_grass_ground_flag() { return word.test_flags_any(2); }

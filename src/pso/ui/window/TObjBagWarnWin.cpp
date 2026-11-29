@@ -209,7 +209,7 @@ s32 TObjBagWarnWin4P::check_can_open() {
     }
     for (i = 0; i < 4; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
-        if (player != NULL && TWindowCtrl::is_slot_visible(player->get_entity_id()) != 0) {
+        if (player != NULL && TWindowCtrl::is_slot_suppressed(player->get_entity_id()) != 0) {
             return 0;
         }
     }

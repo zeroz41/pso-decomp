@@ -1731,7 +1731,7 @@ void handle_6x4C_hit_by_enemy(G_HitByEnemy_6x4C *command) {
         p = get_player_by_client_id(m.header.client_id);
         if (p != NULL && p->test_action_mask(0x8000) == 0) {
             p->set_hp_clamped(m.current_hp);
-            if (p->is_in_tl03_state() != 0 && p->reset_volopt_state() != 0) {
+            if (p->is_in_tl03_state() != 0 && p->is_item_area_enabled_here() != 0) {
                 p->rotation.y = m.angle;
                 p->velocity.x = m.velocity.xz[0];
                 p->velocity.z = m.velocity.xz[1];
@@ -1865,7 +1865,7 @@ void handle_6x4B_hit_by_enemy(G_HitByEnemy_6x4B *command) {
         p = get_player_by_client_id(m.header.client_id);
         if (p != NULL && p->test_action_mask(0x8000) == 0) {
             p->set_hp_clamped(m.current_hp);
-            if (p->is_in_tl03_state() != 0 && p->reset_volopt_state() != 0) {
+            if (p->is_in_tl03_state() != 0 && p->is_item_area_enabled_here() != 0) {
                 p->rotation.y = m.angle;
                 p->velocity.x = m.velocity.xz[0];
                 p->velocity.z = m.velocity.xz[1];
@@ -2136,7 +2136,7 @@ void handle_6x4A_shield_attack(G_ShieldAttack_6x4A *command) {
     bswap_g_client_id_header(&m.header);
     if (validate_6x4A_shield_attack(&m.header) != 0) {
         p = get_player_by_client_id(m.header.client_id);
-        if (p != NULL && p->is_in_tl03_state() != 0 && p->reset_volopt_state() != 0 &&
+        if (p != NULL && p->is_in_tl03_state() != 0 && p->is_item_area_enabled_here() != 0 &&
             p->test_action_mask(0x8000) == 0) {
             p->run_action_state_phase(0xA, 0);
         }
@@ -2269,7 +2269,7 @@ void TObjPlayer::apply_photon_blast(u16 client_id, s16 kind) {
 // index (the 0x4AC slot's valid index the caller passes in r4) is not read.
 void TObjPlayer::update_active_instance(int index) {
     if (shared_photon_blast_state != NULL) {
-        if (this->reset_volopt_state() == 0) {
+        if (this->is_item_area_enabled_here() == 0) {
             shared_photon_blast_state->process_all_elements();
             return;
         }
@@ -2348,7 +2348,7 @@ void handle_6x37_photon_blast(G_PhotonBlast_6x37 *command) {
     pkt.bswap();
     if (validate_6x37_photon_blast(&pkt) != 0) {
         player = get_player_by_client_id(pkt.header.client_id);
-        if ((player != NULL) && (player->check_flag_4() == 0) && (player->m_up == tl_03) && (player->reset_volopt_state() != 0)) {
+        if ((player != NULL) && (player->check_flag_4() == 0) && (player->m_up == tl_03) && (player->is_item_area_enabled_here() != 0)) {
             player->photon_blast_gauge.check_photon_blast_flag();
             player->photon_blast_gauge.trigger_photon_blast();
         }
@@ -2367,7 +2367,7 @@ void TObjPlayer::send_6x37_photon_blast() {
 }
 
 s32 TObjPlayer::check_conditions(s16 blast) {
-    if ((this->test_actor_flags(0x20006) != 0) || (this->test_action_mask(0x11E) == 0) || (this->photon_blast_gauge.has_ready_flag() == 0) || (this->photon_blast_gauge.check_flag_clear() == 0) || ((this->is_locally_controlled() != 0) && ((is_controls_locked() != 0) || (this->get_camera_field() == 0))) || (this->reset_volopt_state() == 0)) {
+    if ((this->test_actor_flags(0x20006) != 0) || (this->test_action_mask(0x11E) == 0) || (this->photon_blast_gauge.has_ready_flag() == 0) || (this->photon_blast_gauge.check_flag_clear() == 0) || ((this->is_locally_controlled() != 0) && ((is_controls_locked() != 0) || (this->get_camera_field() == 0))) || (this->is_item_area_enabled_here() == 0)) {
         return 0;
     }
     return 1;
@@ -2525,7 +2525,7 @@ void TObjPlayer::prepare_photon_blast_action() {
     s16 n;
     PhotonBlastTarget *src;
     PhotonBlastTarget *dst;
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         this->protection.set_frames(0x708);
         capture_technique_targets(this->photon_blast_gauge.get_valid_index(), this);
         if (this->lock_on_cursor != NULL) {
@@ -2720,7 +2720,7 @@ void handle_6x48_cast_technique_complete(G_CastTechniqueComplete_6x48 *command) 
     if (p == NULL) {
         return;
     }
-    if (p->reset_volopt_state() == 0) {
+    if (p->is_item_area_enabled_here() == 0) {
         return;
     }
     tech = pkt.technique_number;
@@ -2745,7 +2745,7 @@ void TObjPlayer::pay_tp_and_send_6x48_cast() {
     s16 tech;
     u8 hi;
     u8 lo;
-    if (this->reset_volopt_state() != 0) {
+    if (this->is_item_area_enabled_here() != 0) {
         if (this == 0 || this->obj_isState2_324() == 0) {
             G_CastTechniqueComplete_6x48 pkt;
             this->phase = 4;
@@ -2786,7 +2786,7 @@ s32 TObjPlayer::can_start_technique(s32 tech) {
         (tech == 0xE && is_flag_clear() == 0) ||
         (tech == 0x11 && TObjPlayer::is_camera_mode_active() != 0) ||
         TObjPlayer::validate_and_clear_slot(&this->technique_state, tech) != 0 ||
-        this->reset_volopt_state() == 0) {
+        this->is_item_area_enabled_here() == 0) {
         return 0;
     }
     return this->tp - calc_technique_parameters(tech, this->technique_state.get_cast_technique_level(tech), this->get_entity_id())->tp_cost >= 0 ? 1 : 0;
@@ -2911,7 +2911,7 @@ void handle_6x47_cast_technique(G_CastTechnique_6x47 *command) {
     if (p == NULL) {
         return;
     }
-    if (p->reset_volopt_state() == 0) {
+    if (p->is_item_area_enabled_here() == 0) {
         return;
     }
     if (p->test_action_mask(0x8200) != 0) {
@@ -3076,7 +3076,7 @@ void handle_6x45_attack(G_Attack_6x45 *command) {
     player = get_player_by_client_id(pkt.header.client_id);
     if (player == 0) return;
     if (player->is_in_tl03_state() == 0) return;
-    if (player->reset_volopt_state() == 0) return;
+    if (player->is_item_area_enabled_here() == 0) return;
     if (player->test_action_mask(0x8200) != 0) return;
     player->attack_state.set_attack_kind(pkt.action_type);
         player->attack_state.set_queued_kind(pkt.action_type);
@@ -3199,7 +3199,7 @@ void handle_6x44_attack(G_Attack_6x44 *command) {
     player = get_player_by_client_id(pkt.header.client_id);
     if (player == 0) return;
     if (player->is_in_tl03_state() == 0) return;
-    if (player->reset_volopt_state() == 0) return;
+    if (player->is_item_area_enabled_here() == 0) return;
     if (player->test_action_mask(0x8200) != 0) return;
     player->attack_state.set_attack_kind(pkt.action_type);
         player->attack_state.set_queued_kind(pkt.action_type);
@@ -3466,7 +3466,7 @@ void handle_6x46_attack_finished(G_AttackFinished_6x46 *command) {
     packet = *command;
     packet.bswap_received();
     if (validate_6x46_attack_finished(&packet) != 0 && (pl = get_player_by_client_id(packet.header.client_id)) != NULL) {
-        if (pl->is_in_tl03_state() != 0 && pl->reset_volopt_state() != 0) {
+        if (pl->is_in_tl03_state() != 0 && pl->is_item_area_enabled_here() != 0) {
             pl->attack_state.set_lockon_targets(&packet.targets);
             it = pl->get_equipped_weapon();
             if (it != NULL) {
@@ -3482,7 +3482,7 @@ void handle_6x46_attack_finished(G_AttackFinished_6x46 *command) {
 extern "C" {
 
 void TObjPlayer::send_attack_target_packet() {
-    if (((this->obj_isState2_324() == 0) || (this->reset_volopt_state() != 0)) && ((this->obj_isState3_324() != 0) || (this->attack_state.capture_lockon_targets(this) != 0)) && (this->is_body_collision_inactive() == 0) && ((this == NULL) || (this->obj_isState2_324() == 0))) {
+    if (((this->obj_isState2_324() == 0) || (this->is_item_area_enabled_here() != 0)) && ((this->obj_isState3_324() != 0) || (this->attack_state.capture_lockon_targets(this) != 0)) && (this->is_body_collision_inactive() == 0) && ((this == NULL) || (this->obj_isState2_324() == 0))) {
         G_AttackFinished_6x46 packet;
         packet.header.client_id = this->get_entity_id();
         copy_attack_targets((u32 *)&packet.targets, (u32 *)(this->attack_state.get_lockon_targets()));
@@ -3520,7 +3520,7 @@ s32 TObjPlayer::check_mode_action(s32 action) {
 }
 
 s32 TObjPlayer::can_perform_physical_action() {
-    if ((this->test_actor_flags(0x20006) != 0) || (this->test_actor_flags(0x02000000) != 0) || (this->check_flag(2) != 0) || (this->test_action_mask(0x548000) != 0) || ((this->is_locally_controlled() != 0) && ((is_controls_locked() != 0) || (this->get_camera_field() == 0))) || (this->reset_volopt_state() == 0)) {
+    if ((this->test_actor_flags(0x20006) != 0) || (this->test_actor_flags(0x02000000) != 0) || (this->check_flag(2) != 0) || (this->test_action_mask(0x548000) != 0) || ((this->is_locally_controlled() != 0) && ((is_controls_locked() != 0) || (this->get_camera_field() == 0))) || (this->is_item_area_enabled_here() == 0)) {
         return 0;
     }
     return 1;
@@ -3652,7 +3652,7 @@ void handle_6x43_attack(G_Attack_6x43 *command) {
     player = get_player_by_client_id(pkt.header.client_id);
     if (player == 0) return;
     if (player->is_in_tl03_state() == 0) return;
-    if (player->reset_volopt_state() == 0) return;
+    if (player->is_item_area_enabled_here() == 0) return;
     if (player->test_action_mask(0x8200) != 0) return;
     player->attack_state.set_attack_kind(pkt.action_type);
     player->target_heading = pkt.angle_y;
@@ -3663,7 +3663,7 @@ void TObjPlayer::request_normal_attack_stage1() {
     G_Attack_6x43 cmd;
     s32 heading;
     s32 angle;
-    if ((this->reset_volopt_state() != 0) && (this->attack_state.capture_lockon_targets(this) != 0)) {
+    if ((this->is_item_area_enabled_here() != 0) && (this->attack_state.capture_lockon_targets(this) != 0)) {
         if (this->attack_state.get_first_target_position(&target_pos) != 0) {
             angle = calc_angle_to(get_position_ptr(), &target_pos);
         } else {

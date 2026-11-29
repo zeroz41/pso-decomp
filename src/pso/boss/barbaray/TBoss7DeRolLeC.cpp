@@ -667,7 +667,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     debug_pad_active = 0;
     debug_pad = &controller_input_state.controllers[1];
     if (is_online()) {
-        if (update_lobby_state()) {
+        if (is_local_floor_leader()) {
             run_mode = 0;
         } else {
             run_mode = 1;
@@ -755,7 +755,7 @@ void TBoss7DeRolLeC::run_task() {
         new TBoss7BodyBreakUp(this, node_matrices);
     }
     if (is_online() && (this->debug_pad_active == 0)) {
-        if (this->update_lobby_state() != 0) {
+        if (this->is_local_floor_leader() != 0) {
             this->run_mode = 0;
         } else {
             this->run_mode = 1;

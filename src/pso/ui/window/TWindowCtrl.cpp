@@ -388,7 +388,7 @@ void TWindowCtrl::update_party_status_rows() {
         if (w != NULL && w->is_update_suspended() == 0) {
             pl = get_player_by_client_id(w->get_width());
             if (pl == NULL || TWindowCtrl::has_player_active_menu(local_client_id) != 0 ||
-                TWindowCtrl::is_slot_visible(local_client_id) != 0 || is_flag_bit2_set() != 0 ||
+                TWindowCtrl::is_slot_suppressed(local_client_id) != 0 || is_flag_bit2_set() != 0 ||
                 pl->is_script_controlled() != 0 ||
                 (pl->obj_isState3_324() != 0 &&
                  (pl->is_pk_enabled() != 0 || pl->get_npc_controller() == 0xFFFF))) {
@@ -421,7 +421,7 @@ void TWindowCtrl::update_window_visibility() {
             return;
         }
         current_target_id = TObjPlayer::get_current_target_id();
-        if ((TWindowCtrl::get_display_flag() != 0) || (TWindowCtrl::has_player_active_menu(local_client_id) != 0) || (TWindowCtrl::is_slot_visible(local_client_id) != 0) || (has_client_short_list(local_client_id) != 0) || ((current_target_id != 0xffffU) && (current_target_id != local_client_id))) {
+        if ((TWindowCtrl::get_display_flag() != 0) || (TWindowCtrl::has_player_active_menu(local_client_id) != 0) || (TWindowCtrl::is_slot_suppressed(local_client_id) != 0) || (has_client_short_list(local_client_id) != 0) || ((current_target_id != 0xffffU) && (current_target_id != local_client_id))) {
             chat_window->update();
             return;
         }
@@ -445,7 +445,7 @@ void TWindowCtrl::update_com_card_window() {
     if ((card_before != NULL) && (card_before->all_parents_unqueued_for_destruction() == 0)) {
         this->com_card_window = NULL;
     }
-    if ((is_guild_card_receive_active() == 0) || (TWindowCtrl::has_player_active_menu(local_client_id) != 0) || (TWindowCtrl::is_slot_visible(local_client_id) != 0) || (TWindowCtrl::get_flag_bit5() != 0) || (trade_request != NULL) || ((chat = chat_window, ((chat == NULL) == 0)) && (chat->is_chat_in_use() != 0))) {
+    if ((is_guild_card_receive_active() == 0) || (TWindowCtrl::has_player_active_menu(local_client_id) != 0) || (TWindowCtrl::is_slot_suppressed(local_client_id) != 0) || (TWindowCtrl::get_flag_bit5() != 0) || (trade_request != NULL) || ((chat = chat_window, ((chat == NULL) == 0)) && (chat->is_chat_in_use() != 0))) {
         card = this->com_card_window;
         if (card != NULL) {
             card->queue_destruction();
@@ -459,7 +459,7 @@ void TWindowCtrl::update_com_card_window() {
 
 
 void TWindowCtrl::update_trade_request_window() {
-    if ((is_trade_active() == 0) || (TWindowCtrl::has_player_active_menu(local_client_id) != 0) || (TWindowCtrl::is_slot_visible(local_client_id) != 0) || (this->com_card_window != 0U) || ((chat_window != NULL) && (chat_window->is_chat_in_use() != 0))) {
+    if ((is_trade_active() == 0) || (TWindowCtrl::has_player_active_menu(local_client_id) != 0) || (TWindowCtrl::is_slot_suppressed(local_client_id) != 0) || (this->com_card_window != 0U) || ((chat_window != NULL) && (chat_window->is_chat_in_use() != 0))) {
         if (trade_request != NULL) {
             trade_request->queue_destruction();
             trade_request = NULL;
@@ -485,7 +485,7 @@ void prune_destroyed_balloons(TWindowCtrl *ctrl) {
 
 
 void TWindowCtrl::handle_controller() {
-    if ((get_current_floor_area() == AREA_LOBBY) && (TWindowCtrl::is_slot_visible(local_client_id) == 0) && (is_client_main_menu_disabled(local_client_id) == 0) && (TWindowCtrl::has_player_active_menu(local_client_id) == 0) && (test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id)) != 0)) {
+    if ((get_current_floor_area() == AREA_LOBBY) && (TWindowCtrl::is_slot_suppressed(local_client_id) == 0) && (is_client_main_menu_disabled(local_client_id) == 0) && (TWindowCtrl::has_player_active_menu(local_client_id) == 0) && (test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id)) != 0)) {
         advance_card_status(local_client_id);
     }
 }
@@ -494,7 +494,7 @@ void TWindowCtrl::handle_controller() {
 
 void TWindowCtrl::update_trade_window() {
     if (this->area_window != NULL) {
-        if ((TWindowCtrl::is_slot_visible(local_client_id) != 0) || (is_client_main_menu_disabled(local_client_id) != 0) || (is_split_screen() && (TRaderMapCore::is_active() == 0))) {
+        if ((TWindowCtrl::is_slot_suppressed(local_client_id) != 0) || (is_client_main_menu_disabled(local_client_id) != 0) || (is_split_screen() && (TRaderMapCore::is_active() == 0))) {
             this->area_window->request_close();
             return;
         }
@@ -506,7 +506,7 @@ void TWindowCtrl::update_trade_window() {
 
 void update_timer_window(TWindowCtrl *ctrl) {
     if (ctrl->timer_window != NULL) {
-        if (TWindowCtrl::is_slot_visible(local_client_id) != 0) {
+        if (TWindowCtrl::is_slot_suppressed(local_client_id) != 0) {
             ctrl->timer_window->request_close();
             return;
         }
@@ -795,9 +795,9 @@ s32 TWindowCtrl::query_window(s32 client_id, PlayerWindowQuery pmf) {
     return (w->*pmf)();
 }
 
-s32 TWindowCtrl::is_slot_visible(s32 local_client_id) {
+s32 TWindowCtrl::is_slot_suppressed(s32 client) {
     PlayerWindowQuery callback = &TWindowCtrlPlayer::is_suppressed;
-    return TWindowCtrl::query_window(local_client_id, callback);
+    return TWindowCtrl::query_window(client, callback);
 }
 
 s32 TWindowCtrl::is_flag_bit2_set() { return (flags >> 2) & 0x1; }

@@ -779,7 +779,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->lobby_state_locked = 0;
     this->mode = 0;
     if (is_online()) {
-        if (this->update_lobby_state() != 0) {
+        if (this->is_local_floor_leader() != 0) {
             this->lobby_state = 0;
         } else {
             this->lobby_state = 1;
@@ -844,7 +844,7 @@ void TBoss1Dragon::run_task() {
         this->controlTimer = (s32) (this->controlTimer + 1);
     } else if (is_online() && ((s32) this->lobby_state_locked == 0)) {
         old_state = this->lobby_state;
-        if (this->update_lobby_state() != 0) {
+        if (this->is_local_floor_leader() != 0) {
             this->lobby_state = 0;
             if ((s32) this->lobby_state != old_state) {
                 this->lobby_state_changed = 1;
