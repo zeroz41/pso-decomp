@@ -28,4 +28,7 @@ typedef struct FileIntegrityEntry {
     u32 crc;
 } FileIntegrityEntry;
 
+// The expected size and CRC of each disc file verify_game_file_integrity checks.
+extern FileIntegrityEntry file_integrity_table[11];
+
 #endif
