@@ -1,5 +1,6 @@
 #include <string.h>
 #include <dolphin/os/OSCache.h>
+#include <dolphin/os/OSTime.h>
 #include "musyx/runtime/musyx_internal.h"
 
 extern "C" {
@@ -273,8 +274,6 @@ void SortVoices(DSPvoice **v, s32 left, s32 right) {
     SortVoices(v, left, last - 1);
     SortVoices(v, last + 1, right);
 }
-
-u32 __OSBusClock AT_ADDRESS(0x800000F8);
 
 const u16 dspMixerCycles[32] = {
     1470, 2940, 2940, 4410, 2230, 4460, 4460, 6690, 2470, 4940, 4940, 7410, 3735, 7470, 7470, 11205,

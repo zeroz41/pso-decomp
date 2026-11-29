@@ -892,7 +892,7 @@ s32 SoundControlState::update_sound_frame() {
     t = OSGetTick();
     elapsed = t - tick;
     tick = t;
-    ms = elapsed / ((*(u32 *)0x800000F8 >> 2) / 1000);
+    ms = OSTicksToMilliseconds(elapsed);
     update_sound_bank_load();
     advance_rng();
     for (i = 0; i < 40; i++) {

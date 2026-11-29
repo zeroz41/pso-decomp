@@ -127,7 +127,6 @@ extern QuestDownloadTextNode *quest_page_node_head;
 extern s32 quest_page_preview_enabled;
 extern saddr quest_text_cursor_pos;
 extern "C" {
-u32 __OSBusClock AT_ADDRESS(0x800000F8);
 void OSReport(const char *, ...);
 }
 extern u32 quest_download_aram_timeout;

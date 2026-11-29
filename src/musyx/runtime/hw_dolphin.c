@@ -126,7 +126,7 @@ void salCtrlDsp(saddr dest) {
 }
 
 u32 salGetStartDelay(void) {
-    return (u32)((OSGetTick() - salLastTick) * 8) / (*(u32 *)0x800000F8 / 4 / 125000);
+    return OSTicksToMicroseconds(OSGetTick() - salLastTick);
 }
 
 void hwInitIrq(void) {

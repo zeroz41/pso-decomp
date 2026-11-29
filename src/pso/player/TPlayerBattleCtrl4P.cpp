@@ -273,7 +273,7 @@ void TPlayerBattleCtrl4P::start_battle() { start_duel(); set_phase_state(1); }
 void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
     s32 secs;
     s32 r;
-    secs = (OSGetTime() - battle_start_ticks) / (*(u32 *)0x800000F8 / 4);
+    secs = OSTicksToSeconds(OSGetTime() - battle_start_ticks);
     r = battle_duration - secs;
     remaining_seconds = r > 0 ? r : 0;
     TWindowCtrl::set_timer_window_time(remaining_seconds);
