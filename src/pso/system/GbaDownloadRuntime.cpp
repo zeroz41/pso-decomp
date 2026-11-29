@@ -144,7 +144,7 @@ GbaJoybootState gba_joyboot_states[1];
 void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
     u32 secs;
     u32 stamp[3];
-    DayMinuteTicks ds;
+    DateStamp ds;
     u8 *obj;
     SystemSaveData *st;
     memset(stamp, 0, sizeof(stamp));
@@ -152,8 +152,8 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
     st = TAdSinglePlyChrSelectGC::get_global_state();
     if (st != 0) {
         if (stamp_enabled != 0) {
-            getDateStamp((DateStamp *)&ds);
-            DateToSeconds((DateStamp *)&ds, (int *)&secs);
+            getDateStamp(&ds);
+            DateToSeconds(&ds, (int *)&secs);
             secs = 100.0f * (3.0517578e-05f * rand()) + secs;
             memmove(&stamp[0], &st->serial_seed, 4);
             memmove(&stamp[1], &secs, 4);

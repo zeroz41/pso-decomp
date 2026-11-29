@@ -45,16 +45,6 @@ struct CopyDataBlk { s32 w[6]; };
 
 struct CopyDataObject { CopyDataBlk a; CopyDataBlk b; };
 
-struct GetInternetBeatDateStamp
-{
-  u8 pad0[4];
-  u8 h;
-  u8 m;
-  u8 s;
-  u8 pad7;
-  u8 pad8[4];
-};
-
 BattleMovementParams *dispatch_shared_handler_a(s32 index);
 ActorParamBlock *register_object(s32 index);
 AttackParams *dispatch_shared_handler_b(s32 index);
