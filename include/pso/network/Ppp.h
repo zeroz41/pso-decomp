@@ -13,6 +13,7 @@
  * PppMd5.c, NetByteOrder.c, PppPap.c, PppControl.c and PppVj.c (CHAP is PppChap.c). */
 struct PppFsm;
 struct PppHeader;
+struct NetPacket;
 typedef struct PppPapAuthenticationState PppPapAuthenticationState;
 struct PppPapAuthenticationState {
     PppFsmProtocol proto;
@@ -62,8 +63,8 @@ s16 vj_remember_uncompressed(PppVjCompressionState *state, PppFrame **spp);
 PppFrame *init_net_buffer_entry(u16 idx);
 s16 verify_ipcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected);
 s16 ppp_link_attach_protocol(s16 h, s16 v);
-s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, u8 *packet);
-s32 ppp_link_forward_packet(s16 ch, s32 addr, u8 *packet);
+s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, struct NetPacket *packet);
+s32 ppp_link_forward_packet(s16 ch, s32 addr, struct NetPacket *packet);
 s32 ppp_link_update_multicast(s16 ch);
 s32 ppp_link_update_address(s16 ch);
 s32 ppp_link_get_address(s16 ch);

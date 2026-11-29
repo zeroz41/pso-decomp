@@ -66,7 +66,7 @@ s16 ppp_link_init(void) {
 
 #pragma push
 #pragma optimization_level 3
-s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, u8 *packet) {
+s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, NetPacket *packet) {
     s16 len;
     PppFrame *pkt;
     if ((ch != 0) && (ch != 1)) {
@@ -91,7 +91,7 @@ s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, u8 *packet) {
 
 #pragma push
 #pragma optimization_level 3
-s32 ppp_link_forward_packet(s16 ch, s32 addr, u8 *packet) {
+s32 ppp_link_forward_packet(s16 ch, s32 addr, NetPacket *packet) {
     s16 len;
     PppFrame *pkt;
     if ((ch != 0) && (ch != 1)) {

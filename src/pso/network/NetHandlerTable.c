@@ -62,11 +62,11 @@ static inline s16 packet_length(NetPacket *pkt) {
     }
     return pkt->total_bytes;
 }
-s16 link_packet_length(void *pkt) {
+s16 link_packet_length(NetPacket *pkt) {
     return packet_length(pkt);
 }
 
-static inline s32 copy_packet_out(void *self, NetPacket *pkt) {
+static inline s32 copy_packet_out(u8 *dst, NetPacket *pkt) {
     u8 tmp[0x10];
     NetPacketFragment *p;
     u8 *acc;
@@ -74,7 +74,7 @@ static inline s32 copy_packet_out(void *self, NetPacket *pkt) {
     s32 sum;
     sum = 0;
     n = (s16)pkt->fragment_count;
-    acc = self;
+    acc = dst;
     p = pkt->fragments + n - 1;
     while (n > 0) {
         set_value_and_enable((NetBufferRef *)tmp, acc);
@@ -88,8 +88,8 @@ static inline s32 copy_packet_out(void *self, NetPacket *pkt) {
     return (s16)pkt->total_bytes;
 }
 
-s32 link_packet_copy(void *self, void *arr_) {
-    return copy_packet_out(self, arr_);
+s32 link_packet_copy(u8 *dst, NetPacket *pkt) {
+    return copy_packet_out(dst, pkt);
 }
 s32 clear_table_entry_locked(s16 idx) {
     s32 ret;

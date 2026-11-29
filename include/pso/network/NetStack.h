@@ -101,8 +101,8 @@ u16 calc_ipv6_pseudo_header_checksum(const struct IPv6Address *src, const struct
 void lobby_timer_add(PppFsmTimer *timer, s32 period);
 void link_input(u8 *msg, s16 len, s16 idx, s16 second, u16 type);
 s32 arp_free_interface(s16 id);
-s16 link_packet_length(void *pkt);
-s32 link_packet_copy(void *self, void *arr_);
+s16 link_packet_length(NetPacket *pkt);
+s32 link_packet_copy(u8 *dst, NetPacket *pkt);
 u8 *netbuf_ref_data(NetBufferRef *self);
 s16 ppp_output_datagram(PppFrame *self, s16 type);
 s16 dispatch_handler_by_index(s16 idx, s32 handle, void *addr, void *pkt);

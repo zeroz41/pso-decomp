@@ -4,8 +4,8 @@
 #include "pso/network/NetStack.h"
 #include "pso/network/NetIpv6Route.h"
 
-s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, void *pkt);
-s32 forward_loopback_packet(s32 id, s32 unused, u8 *arr);
+s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
+s32 forward_loopback_packet(s16 id, s32 unused, NetPacket *arr);
 s32 release_loopback_slot(s16 id, u8 *addr);
 
 /* Inline the helpers below; this applies to the rest of the file. */
@@ -66,7 +66,7 @@ s16 register_loopback_handlers(void)
     return r;
 }
 
-s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, void *pkt) {
+s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     LoopbackState *g = &network_loopback_state;
     u8 *slot;
     s16 len;
@@ -94,11 +94,7 @@ s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, void *pkt) {
     return -0x110;
 }
 
-s32 forward_loopback_packet(id, unused, arr)
-    s16 id;
-    s32 unused;
-    u8 *arr;
-{
+s32 forward_loopback_packet(s16 id, s32 unused, NetPacket *arr) {
     LoopbackState *p = &network_loopback_state;
     u8 *base;
     s16 len;
