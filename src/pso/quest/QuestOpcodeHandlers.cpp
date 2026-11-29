@@ -964,7 +964,7 @@ TWindowMessage *qst_message_window_qb;
 TWindowMenu *qst_list_window;
 u8 qst_result_register;
 s32 qst_call_stack_depth;
-saddr qst_pc;
+s32 qst_pc;
 s32 lbl_805D5E94;
 quest_suspend_reason qst_suspend_reason;
 s32 lbl_805D5E9C;
@@ -1208,7 +1208,7 @@ void append_challenge_title(void) {
 
 void append_entered_item_name_pair(void) {
     char buf[64];
-    s32 t = (saddr)TObjItemNameSelect::get_selected_name();
+    const char *t = TObjItemNameSelect::get_selected_name();
     sprintf(buf, "%s %s", get_entered_item_name(), t);
     buf[63] = 0;
     append_string(buf);
@@ -2554,7 +2554,7 @@ void qst_op_ba_death_tech_level_up(void) {
     }
 }
 
-void qst_op_set_shrink_size(s32 player_variable, saddr size_variable) {
+void qst_op_set_shrink_size(s32 player_variable, s32 size_variable) {
     TObjPlayer* player = get_player_by_client_id(qst_registers[(u8)player_variable].i);
     if (player && !player->obj_isState2_324()) {
         s32 whole = qst_registers[(u8)size_variable++].i;
@@ -2910,7 +2910,7 @@ void qst_op_send_mail(void) {
 
 TChatMessage::TChatMessage() {}
 
-void qst_op_get_player_state(s32 slot_reg, saddr dst) {
+void qst_op_get_player_state(s32 slot_reg, s32 dst) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)slot_reg].i);
     if (player != NULL) {
@@ -3371,12 +3371,12 @@ void qst_op_get_mag_levels(s32 i) {
 void qst_op_give_s_rank_weapon() {
     TItemData item;
     u8 r = qst_args[1].i;
-    saddr a = qst_args[2].i;
+    const char *name = qst_args[2].str;
     u16 id = qst_args[0].i;
     if (id == local_client_id) {
         TObjPlayer *player = get_player_by_client_id(id);
         if (player != NULL) {
-            init_srank_weapon_item(&item, (const char *)a, (u8)qst_registers[r].i);
+            init_srank_weapon_item(&item, name, (u8)qst_registers[r].i);
             if (item.isValidGroundDrop() == 1 && player->can_inventory_accept_item(&item) > 0) {
                 player->request_inventory_item(&item);
             }
@@ -3599,7 +3599,7 @@ void qst_op_set_cmode_base_time(s32 reg) {
     set_challenge_base_time((int) (qst_registers[(u8)reg].i));
 }
 
-void qst_op_prepare_npc_visual(saddr label) {
+void qst_op_prepare_npc_visual(s32 label) {
     u8 *record;
     record = qst_label_address(label);
     if (record != NULL) {
@@ -4167,11 +4167,11 @@ void qst_op_clear_quest_board_handler(void) {
 void qst_op_set_quest_board_handler(void) {
     s32 i = qst_args[0].i;
     s32 v = qst_args[1].i;
-    saddr n = qst_args[2].i;
+    const char *title = qst_args[2].str;
     if (i <= 5) {
         QuestBoardHandler *e = &quest_board_handlers[i];
         e->label = v;
-        strncpy(e->title, (const char *)n, 0x20);
+        strncpy(e->title, title, 0x20);
     }
 }
 
@@ -4910,9 +4910,9 @@ void qst_op_particle2() {
     v.x = p[0].f;
     v.y = p[1].f;
     v.z = p[2].f;
-    uaddr r = (uaddr)create_timed_particle_emitter(&v, qst_args[1].i, 0, (s32)qst_args[2].f);
-    if (r != 0) {
-        ((TParticleCtrl *)r)->set_flags(0x40);
+    TParticleCtrl *r = create_timed_particle_emitter(&v, qst_args[1].i, 0, (s32)qst_args[2].f);
+    if (r != NULL) {
+        r->set_flags(0x40);
     }
 }
 
@@ -5395,19 +5395,19 @@ void qst_op_stack_push(s32 reg) {
     qst_call_stack_push((int) (qst_registers[(u8)reg].i));
 }
 
-void qst_op_switch_call(s32 reg, u8 count, saddr labels) {
+void qst_op_switch_call(s32 reg, u8 count, u16 *labels) {
     s32 case_index;
     case_index = qst_registers[(u8)reg].i;
     if ((case_index < (s32) count) && (case_index >= 0)) {
-        qst_op_call((u16)((int) (*(u16 *)((s8 *)(labels + (case_index * 2)) + 0))));
+        qst_op_call(labels[case_index]);
     }
 }
 
-void qst_op_switch_jmp(s32 reg, u8 count, saddr labels) {
+void qst_op_switch_jmp(s32 reg, u8 count, u16 *labels) {
     s32 case_index;
     case_index = qst_registers[(u8)reg].i;
     if ((case_index < (s32) count) && (case_index >= 0)) {
-        qst_op_jmp((int) (*(u16 *)((s8 *)(labels + (case_index * 2)) + 0)));
+        qst_op_jmp(labels[case_index]);
     }
 }
 
@@ -5557,7 +5557,7 @@ void qst_op_jmp_on(s32 label, u8 count, u8 *regs) {
 #pragma push
 #pragma fp_contract on
 void qst_op_call(u16 label) {
-    qst_call_stack_push((saddr)((void *) (qst_pc)));
+    qst_call_stack_push(qst_pc);
     qst_pc = qst_function_table[label];
 }
 #pragma pop
@@ -5731,14 +5731,14 @@ void qst_getargs_cstring(s32 op) {
 }
 
 void qst_getargs_s32_u8_s16ptr(s32 op) {
-    s16 buf[16];
+    u16 buf[16];
     SwitchJumpHandler fn = (SwitchJumpHandler)qst_opcode_table[op].handler;
     s32 first = ((s32 (*)(void))read_u8)();
     u8 count = ((s32 (*)(void))read_u8)();
     s32 i;
 
     for (i = 0; i < count; i++) {
-        buf[i] = ((s16 (*)(void))read_be_u16)();
+        buf[i] = read_be_u16();
     }
     fn(first, count, buf);
 }

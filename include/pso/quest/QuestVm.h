@@ -53,7 +53,7 @@ struct QuestVmContext {
     s32 pad_28;
     s32 message_speaker;
     s32 arg_count;
-    saddr args[8];
+    QuestValue args[8];
     s32 call_stack[64];
     u8 pad_154;
     u8 pad_155;
@@ -78,7 +78,7 @@ extern "C" {
 extern u8 *qst_code;
 extern s32 *qst_function_table;
 // Byte offset of the next instruction in qst_code.
-extern saddr qst_pc;
+extern s32 qst_pc;
 extern s32 qst_call_stack[64];
 extern s32 qst_call_stack_depth;
 // r0-r255 / f0-f255 quest VM register table
