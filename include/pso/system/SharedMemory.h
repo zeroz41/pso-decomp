@@ -35,7 +35,8 @@ struct SharedMemoryConnectParam {
 
 // Disc error messages.
 struct SharedMemoryDiscMessages {
-    s8 pad_000;
+    // Which memory card slots the network settings are looked up in: 0 both, 1 slot A, 2 slot B.
+    u8 card_slot_select;
     u8 pad_001[0x8B];
     char message[5][0x100];
 };
@@ -99,6 +100,10 @@ struct LaunchDolContext {
     u8 pad_10C[4];
     SharedMemory shared_memory;
 };
+
+// The disc messages of the context LaunchDol relocates to 0x80003100, which survive the reset into the next DOL.
+SharedMemoryDiscMessages relocated_disc_messages
+    AT_ADDRESS(0x80003100 + offsetof(LaunchDolContext, shared_memory) + offsetof(SharedMemory, disc_messages));
 
 extern LaunchDolContext *launch_dol_context;
 extern SharedMemoryDiscMessages *shared_memory_disc_messages;

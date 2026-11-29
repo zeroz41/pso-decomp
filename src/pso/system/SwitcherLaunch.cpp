@@ -45,13 +45,12 @@ s32 lbl_805D4EC4;
 #pragma dont_inline on
 void init_disc_error_messages(void) {
     s32 z = 0;
-    u8 *p = (u8 *)0x80010000;
     lbl_805D4EB8 = z;
     lbl_805D4EBC = -1;
     lbl_805D4EC0 = z;
     lbl_805D4EC4 = z;
-    disc_error_code = p[-0x55d0];
-    p[-0x55d0] = z;
+    disc_error_code = relocated_disc_messages.card_slot_select;
+    relocated_disc_messages.card_slot_select = z;
     init_shared_memory();
     set_disc_messages_byte0(0);
     set_disc_error_message(4, disc_error_message_text);

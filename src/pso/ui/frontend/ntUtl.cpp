@@ -214,7 +214,7 @@ s32 set_disc_messages_byte0(s8 value) {
     if ((s32) shared_memory_ready == 0) {
         return -1;
     }
-    shared_memory_disc_messages->pad_000 = value;
+    shared_memory_disc_messages->card_slot_select = value;
     shared_memory_block->flags |= SHARED_MEMORY_DISC_MESSAGES_SET;
     return 0;
 }
