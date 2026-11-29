@@ -461,6 +461,18 @@ static inline s16 send_frame(PppoeSlot *e, u16 len) {
     return post_send_message(e->frame, len);
 }
 
+/* Detaches the PPPoE protocols unless the slot is already free (state -1). */
+static inline void detach_unless_free(PppoeSlot *e) {
+    if (e->state != -1) {
+        /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
+#ifdef __MWERKS__
+        detach_pppoe_protocols(0);
+#else
+        detach_pppoe_protocols();
+#endif
+    }
+}
+
 // PPPoE discovery receive: PADO (7) / PADS (0x65) / PADT (0xA7) by the code byte of the header.
 s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
     s16 ret = -1;
@@ -549,14 +561,7 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
             }
             break;
         }
-        if (p->state != -1) {
-            /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
-#ifdef __MWERKS__
-            detach_pppoe_protocols(0);
-#else
-            detach_pppoe_protocols();
-#endif
-        }
+        detach_unless_free(p);
         p->state = -1;
         ret = 0;
         break;
@@ -874,34 +879,15 @@ s32 pppoe_close(s16 slot) {
     e = &lobby_pppoe_slot_table.slots[slot];
     switch (e->state) {
     case 0:
-        if (e->state != -1) {
-            /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
-#ifdef __MWERKS__
-            detach_pppoe_protocols(0);
-#else
-            detach_pppoe_protocols();
-#endif
-        }
+        detach_unless_free(e);
         e->state = -1;
         break;
     case 1:
-        if (e->state != -1) {
-#ifdef __MWERKS__
-            detach_pppoe_protocols(0);
-#else
-            detach_pppoe_protocols();
-#endif
-        }
+        detach_unless_free(e);
         e->state = -1;
         break;
     case 2:
-        if (e->state != -1) {
-#ifdef __MWERKS__
-            detach_pppoe_protocols(0);
-#else
-            detach_pppoe_protocols();
-#endif
-        }
+        detach_unless_free(e);
         e->state = -1;
         break;
     case 3:
@@ -915,13 +901,7 @@ s32 pppoe_close(s16 slot) {
         }
         break;
     case 5:
-        if (e->state != -1) {
-#ifdef __MWERKS__
-            detach_pppoe_protocols(0);
-#else
-            detach_pppoe_protocols();
-#endif
-        }
+        detach_unless_free(e);
         if (e->id != 0) {
             e->state = 6;
         } else {
