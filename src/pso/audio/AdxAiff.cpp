@@ -487,8 +487,8 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
         return 0;
     }
     adxb->cutoff = 0;
-    adxb->pad_4A = 0;
-    adxb->pad_48 = 0;
+    adxb->start_line = 0;
+    adxb->start_off = 0;
     adxb->loop_count = 0;
     adxb->loop_type = 0;
     adxb->loop_end_byte = 0;
@@ -502,13 +502,13 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->buf = adxb->output_buffer;
     adxb->bufLen = adxb->wrap_len;
     adxb->rOff = adxb->wrap_offset;
-    adxb->pad_7C = adxb->pad_48;
-    adxb->pad_7E = adxb->pad_4A;
-    adxb->pad_80 = adxb->pad_4C;
+    adxb->cur_off = adxb->start_off;
+    adxb->cur_line = adxb->start_line;
+    adxb->cur_pos = adxb->start_pos;
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 1;
-    memset(adxb->pad_4C, 0, 4);
+    memset(adxb->start_pos, 0, 4);
     return n;
 }
 
@@ -736,8 +736,8 @@ s32 adxb_decode_header_aiff(AdxbDecoder *adxb, u8 *hdr, s32 size) {
         return 0;
     }
     adxb->cutoff = 0;
-    adxb->pad_4A = 0;
-    adxb->pad_48 = 0;
+    adxb->start_line = 0;
+    adxb->start_off = 0;
     adxb->loop_count = 0;
     adxb->loop_type = 0;
     adxb->loop_end_byte = 0;
@@ -751,9 +751,9 @@ s32 adxb_decode_header_aiff(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->buf = adxb->output_buffer;
     adxb->bufLen = adxb->wrap_len;
     adxb->rOff = adxb->wrap_offset;
-    adxb->pad_7C = adxb->pad_48;
-    adxb->pad_7E = adxb->pad_4A;
-    adxb->pad_80 = adxb->pad_4C;
+    adxb->cur_off = adxb->start_off;
+    adxb->cur_line = adxb->start_line;
+    adxb->cur_pos = adxb->start_pos;
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 3;
@@ -762,7 +762,7 @@ s32 adxb_decode_header_aiff(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     } else {
         adxb->encoding = 0;
     }
-    memset(adxb->pad_4C, 0, 4);
+    memset(adxb->start_pos, 0, 4);
     return len;
 }
 
