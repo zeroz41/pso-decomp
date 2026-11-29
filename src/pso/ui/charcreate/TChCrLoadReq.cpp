@@ -277,7 +277,7 @@ void TChCrLoadReq::start_preview_loads() {
     s32 i;
     s32 id;
     TChCrLoadAfs *load;
-    get_sorted_character_proportion_samples(reinterpret_cast<const f32 *>(&inputs.appearance->width), sample_indices);
+    get_sorted_character_proportion_samples(&inputs.appearance->width, sample_indices);
     disp = character_display_index(inputs.appearance);
     for (i = 0; i < 3; i++) {
         id = sample_indices[i];

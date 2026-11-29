@@ -3,9 +3,11 @@
 
 #include "types.h"
 
-extern "C" {
-s32 creation_motion_group(void);
-}
+struct CharacterAppearanceFields;
+
+// The motion group of the character being made. Its callers pass the character; the group is read from
+// creation_player_character.
+s32 creation_motion_group(CharacterAppearanceFields *character);
 
 
 #endif

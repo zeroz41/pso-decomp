@@ -23,6 +23,6 @@ LAYOUT_ASSERT(CharacterPreviewModels_head_samples_offset, offsetof(CharacterPrev
 LAYOUT_ASSERT(CharacterPreviewModels_body_samples_offset, offsetof(CharacterPreviewModels, body_samples) == 0x24);
 
 void bind_character_preview_models(const CharacterPreviewModels *models);
-void get_sorted_character_proportion_samples(const f32 *point, s32 *samples);
+void get_sorted_character_proportion_samples(f32 *point, s32 *samples);
 
 #endif

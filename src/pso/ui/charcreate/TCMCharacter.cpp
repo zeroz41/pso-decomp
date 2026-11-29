@@ -31,6 +31,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/ui/charcreate/TChCrLoadAfsTextureReq.h"
+#include "pso/ui/charcreate/CreationMotion.h"
 
 
 
@@ -57,11 +58,6 @@ CreationModelPart creation_head_model_parts[5];
 __declspec(section ".data") u32 creation_models_ready;
 #pragma common reset
 s32 creation_resource_ready_state;
-extern "C" {
-s32 creation_motion_group(CharacterAppearanceFields *);
-void reset_invalid_proportions();
-
-}
 
 #pragma push
 #pragma readonly_strings on
@@ -688,12 +684,12 @@ void map_shape_region_samples(s32 region, s32 *samples) {
     }
 }
 
-void get_sorted_character_proportion_samples(const f32 *point, s32 *samples) {
+void get_sorted_character_proportion_samples(f32 *point, s32 *samples) {
     s32 j;
     s32 y;
     s32 x;
     s32 i;
-    reset_invalid_proportions();
+    reset_invalid_proportions(point);
     map_shape_region_samples(find_shape_triangle_region(point), samples);
     for (i = 0; i < 2; i++) {
         for (j = 2; j > i; j--) {
@@ -841,7 +837,7 @@ void blend_creation_proportion_shapes(f32 *point) {
     u32 flags;
     s32 n;
     s32 m;
-    reset_invalid_proportions();
+    reset_invalid_proportions(point);
     calc_shape_region_coefficients(point);
     map_shape_region_samples(creation_shape_blend.region, samples);
     creation_shape_blend.destination = creation_head_shape_destination.nodes;
