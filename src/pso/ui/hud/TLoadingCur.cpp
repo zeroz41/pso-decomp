@@ -152,7 +152,7 @@ void TLoadingCur::run_task() {
     velocity.x *= 0.9f;
     velocity.y *= 0.9f;
     velocity.z *= 0.9f;
-    VecCopy(&anchor, &calc_loading_cursor_pos(this));
+    VecCopy(&anchor, &static_cast<const Vec &>(calc_loading_cursor_pos(this)));
     update_camera_facing_offset();
     if (0.0f != x || 0.0f != y) {
         if (is_split_screen() != 0) {
