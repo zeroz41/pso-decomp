@@ -5,6 +5,7 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/system/AramPool.h"
+#include "pso/map/Episode.h"
 #include <stddef.h>
 
 struct TObjEnemy;
@@ -87,11 +88,11 @@ extern s16 floor_set_flags;
 // Every floor's set rows, kept in the ARAM pool, and the flags saved in the row heap while a floor is left.
 extern AramPool *floor_set_archive_pool;
 extern THeap *floor_saved_row_heap;
-extern LobbyPoolEntry floor_set_archives[18];
-extern LobbyFloorRows floor_enemy_group_table[18];
+extern LobbyPoolEntry floor_set_archives[FLOOR_COUNT];
+extern LobbyFloorRows floor_enemy_group_table[FLOOR_COUNT];
 // Object and enemy set row counts of each floor, -1 when its set file failed to load.
-extern s32 floor_object_set_counts[18];
-extern s32 floor_enemy_set_counts[18];
+extern s32 floor_object_set_counts[FLOOR_COUNT];
+extern s32 floor_enemy_set_counts[FLOOR_COUNT];
 extern FloorObjectSetRow *object_set_row_buffer;
 extern EnemySetRecord *enemy_set_row_buffer;
 

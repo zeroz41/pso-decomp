@@ -12,7 +12,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/MainPhase.h"
 
-FloorMapSelection floor_map_registry[18];
+FloorMapSelection floor_map_registry[FLOOR_COUNT];
 
 
 
@@ -332,7 +332,7 @@ saddr get_floor_area(s32 floor) {
 }
 
 void set_floor_map_variant(s32 floor, s32 terrain) {
-    if (floor <= 0x11) {
+    if (floor <= FLOOR_COUNT - 1) {
         floor_map_registry[floor].terrain = terrain;
     }
 }
@@ -341,14 +341,14 @@ void set_floor_map_variant(s32 floor, s32 terrain) {
 #pragma opt_common_subs off
 
 s32 get_floor_map_terrain(s32 floor) {
-    if (floor > 0x11) {
+    if (floor > FLOOR_COUNT - 1) {
         return 0;
     }
     return floor_map_registry[floor].terrain;
 }
 
 s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities) {
-    if (floor > 0x11) {
+    if (floor > FLOOR_COUNT - 1) {
         return 0;
     }
     floor_map_registry[floor].area = area;
@@ -362,7 +362,7 @@ s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities) {
 #pragma opt_common_subs off
 
 s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
-    if (floor > 0x11) {
+    if (floor > FLOOR_COUNT - 1) {
         return 0;
     }
     selection->area = floor_map_registry[floor].area;
@@ -375,7 +375,7 @@ s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
 void copy_table_entries(u32 *src, u32 size) {
     s32 n = size >> 3;
     s32 i;
-    if (n <= 0x12) {
+    if (n <= FLOOR_COUNT) {
         switch (selected_episode) {
         case EPISODE_2:
             for (i = 0; i < n; i++, src += 2) {
@@ -429,7 +429,7 @@ void randomize_adventure_maps(void) {
     i += 1;
     ++map;
   }
-  while (i < 0x12);
+  while (i < FLOOR_COUNT);
 }
 
 #pragma push
@@ -438,10 +438,10 @@ void reset_floor_map_registry(void) {
     struct TLobbyIds ids = boss_warp_area_id_table;
     s32 i;
     memset(floor_map_registry, 0, sizeof(floor_map_registry));
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         floor_map_registry[i].area = -1;
     }
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         floor_map_registry[i].area = ids.w[i];
     }
 }
@@ -451,10 +451,10 @@ void init_floor_map_registry(void) {
     struct TLobbyIds ids = floor_map_registry_id_table;
     s32 i;
     memset(floor_map_registry, 0, sizeof(floor_map_registry));
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         floor_map_registry[i].area = -1;
     }
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         floor_map_registry[i].area = ids.w[i];
     }
 }

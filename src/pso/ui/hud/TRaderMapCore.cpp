@@ -67,6 +67,7 @@
 #include "pso/system/FileExtension.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/map/Episode.h"
 
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
@@ -160,7 +161,7 @@ f32 radar_overhead_projection_scale = 75.0f;
 
 RadarMarker radar_marker_buffer[128];
 RadarMapViewState radar_map_view_state[3];
-s16 *TRaderMapCore::floor_discovery_table[18];
+s16 *TRaderMapCore::floor_discovery_table[FLOOR_COUNT];
 
 
 // The unit was built -inline off,deferred, which emits functions in reverse source order: they are
@@ -1207,7 +1208,7 @@ void TRaderMapCore::set_piece_flags(s32 piece_flags) {
 void TRaderMapCore::create_heap(void) {
     s32 i;
     TRaderMapCore::map_heap = new THeap(0x1000, 0x20);
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         ((s16* *)&TRaderMapCore::floor_discovery_table)[i] = NULL;
     }
 }

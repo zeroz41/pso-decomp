@@ -9,4 +9,7 @@ enum episode_id {
     EPISODE_COUNT = 2,
 };
 
+// Floors per episode: the entries of floor_map_registry.
+enum floor_count { FLOOR_COUNT = 18 };
+
 #endif

@@ -206,6 +206,7 @@
 #include "pso/weapon/TItemWeaponTwinkleStar.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/StatusImmunityLocks.h"
+#include "pso/map/Episode.h"
 
 // ---- TLobby_80104374.cpp
 
@@ -566,7 +567,7 @@ s32 calc_price_of(TItemData *data) {
     return 0;
 }
 s32 is_valid_drop_floor(s32 floor) {
-    if ((floor >= 0) && (floor < 0x12)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;

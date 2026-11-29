@@ -97,7 +97,7 @@ TSetEvtDestroy::TSetEvtDestroy(TObject* parent, SetDestroyEventRecord* event) : 
 }
 
 FloorEventSet *get_area_event_data(s32 floor) {
-    if (floor < 0x12) {
+    if (floor < FLOOR_COUNT) {
         return floor_event_sets[floor];
     }
     return NULL;

@@ -75,7 +75,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
     s32 objects = 0;
     s16 *p = buf->flags;
     out->object_offset = sizeof(FloorSetFlagsHeader);
-    for (s32 i = 0; i < 18; i++) {
+    for (s32 i = 0; i < FLOOR_COUNT; i++) {
         if (floor_enemy_group_table[i].object_count > 0) {
             FloorSavedSetRow *e = floor_enemy_group_table[i].object_rows;
             s32 n = floor_enemy_group_table[i].object_count;
@@ -104,7 +104,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
     enemies = 0;
     out->object_count = objects;
     out->enemy_offset = out->object_count * 2 + 0x10;
-    for (s32 i = 0; i < 18; i++) {
+    for (s32 i = 0; i < FLOOR_COUNT; i++) {
         if (floor_enemy_group_table[i].enemy_count > 0) {
             FloorSavedSetRow *e = floor_enemy_group_table[i].enemy_rows;
             s32 n = floor_enemy_group_table[i].enemy_count;
@@ -422,7 +422,7 @@ s32 count_quest_enemies_flag8() {
             }
         }
     }
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         if (i != get_current_floor()) {
             LobbyFloorRows *t = &floor_enemy_group_table[i];
             FloorSavedSetRow *b = t->enemy_rows;
@@ -540,7 +540,7 @@ s32 TLobby::clear_record_flags_a() {
             current_floor_enemy_set_rows[i].flags = 0;
         }
     }
-    for (k = 0; k < 0x12; k++) {
+    for (k = 0; k < FLOOR_COUNT; k++) {
         if (floor_enemy_group_table[k].enemy_rows != NULL) {
             for (j = 0; j < floor_enemy_group_table[k].enemy_count; j++) {
                 floor_enemy_group_table[k].enemy_rows[j].flags = 0;
@@ -558,7 +558,7 @@ s32 TLobby::clear_record_flags_b() {
             current_floor_object_set_rows[i].flags = 0;
         }
     }
-    for (k = 0; k < 0x12; k++) {
+    for (k = 0; k < FLOOR_COUNT; k++) {
         if (floor_enemy_group_table[k].object_rows != NULL) {
             for (j = 0; j < floor_enemy_group_table[k].object_count; j++) {
                 floor_enemy_group_table[k].object_rows[j].flags = 0;
@@ -1191,10 +1191,10 @@ TSetManager::TSetManager(TObject *parent) : TObject(parent) {
     step = 0;
 }
 
-LobbyPoolEntry floor_set_archives[18];
-LobbyFloorRows floor_enemy_group_table[18];
-s32 floor_object_set_counts[18];
-s32 floor_enemy_set_counts[18];
+LobbyPoolEntry floor_set_archives[FLOOR_COUNT];
+LobbyFloorRows floor_enemy_group_table[FLOOR_COUNT];
+s32 floor_object_set_counts[FLOOR_COUNT];
+s32 floor_enemy_set_counts[FLOOR_COUNT];
 u32 TLobby__data_80513D10[9];
 #pragma push
 #pragma force_active on
@@ -1491,7 +1491,7 @@ void init_item_drop_tables(void) {
     floor_set_archive_pool = 0;
     floor_saved_row_heap = 0;
     floor_set_archive_pool = new AramPool(item_drop_memory_pool_ar_addr, item_drop_memory_pool_size, 0x40);
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         floor_set_archives[i].objects = NULL;
         floor_set_archives[i].enemies = NULL;
     }

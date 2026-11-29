@@ -868,7 +868,7 @@ s32 load_all_floor_enemy_sets() {
             load_area_enemy_set(floor, stack.area, stack.terrain, stack.entities);
         }
         floor += 1;
-    } while (floor < 0x12);
+    } while (floor < FLOOR_COUNT);
     advance_enemy_id_counter(((u16) map_set_enemy_id_counter));
     enemy_condition_count = next_enemy_set_actor_id;
     sum_floor_enemy_counts();
@@ -886,7 +886,7 @@ s32 load_all_floor_object_sets() {
             load_area_object_set(floor, stack.area, stack.terrain, stack.entities);
         }
         floor += 1;
-    } while (floor < 0x12);
+    } while (floor < FLOOR_COUNT);
     advance_object_id_counter(((u16) map_object_id_counter));
     object_condition_count = map_set_object_id_counter;
     get_total_object_set_count();
@@ -999,13 +999,13 @@ s32 set_room_group_flags(s32 floor, s16 room, s16 group, s32 bits) {
 s32 sum_floor_enemy_counts() {
     s32 sum = 0;
     s32 i;
-    for (i = 0; i < 18; i++) sum += floor_enemy_set_counts[i];
+    for (i = 0; i < FLOOR_COUNT; i++) sum += floor_enemy_set_counts[i];
     return sum;
 }
 s32 get_total_object_set_count(void) {
     s32 sum = 0;
     s32 i;
-    for (i = 0; i < 18; i++) sum += floor_object_set_counts[i];
+    for (i = 0; i < FLOOR_COUNT; i++) sum += floor_object_set_counts[i];
     return sum;
 }
 
@@ -1044,7 +1044,7 @@ void unpack_floor_set_flags(FloorSetFlagsHeader *block) {
 
     swap_floor_set_flags_header(block);
     src = (s16 *)((u8 *)block + block->object_offset);
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         if (floor_enemy_group_table[i].object_count > 0) {
             count = floor_enemy_group_table[i].object_count;
             row = floor_enemy_group_table[i].object_rows;
@@ -1058,7 +1058,7 @@ void unpack_floor_set_flags(FloorSetFlagsHeader *block) {
         }
     }
     src = (s16 *)((u8 *)block + block->enemy_offset);
-    for (j = 0; j < 18; j++) {
+    for (j = 0; j < FLOOR_COUNT; j++) {
         if (floor_enemy_group_table[j].enemy_count > 0) {
             row = floor_enemy_group_table[j].enemy_rows;
             count = floor_enemy_group_table[j].enemy_count;

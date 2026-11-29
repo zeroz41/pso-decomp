@@ -54,6 +54,7 @@
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/system/TScreenFadeController.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/map/Episode.h"
 
 
 #pragma readonly_strings on
@@ -86,7 +87,7 @@ TQuestThreadBoard *quest_thread_board;
 int item_name_selection_index;
 ItemNameEntry *item_name_selection_table;
 QuestBoardHandler quest_board_handlers[6];
-s32 quest_thread_floor_handler_ids[18];
+s32 quest_thread_floor_handler_ids[FLOOR_COUNT];
 char entered_item_name[0x10];
 
 char *get_offline_quest_filename() { return offline_quest_filename_buffer_a; }
@@ -294,7 +295,7 @@ void TQuestThread::clear_buffer(TQuestManager *root) {
 
 void TQuestThread::clear_all_floor_handlers() {
     s32 i;
-    for (i = 0; i < 0x12; i++) {
+    for (i = 0; i < FLOOR_COUNT; i++) {
         quest_thread_floor_handler_ids[i] = -1;
     }
 }
@@ -302,14 +303,14 @@ void TQuestThread::clear_all_floor_handlers() {
 void clear_quest_floor_handlers(void) { TQuestThread::clear_all_floor_handlers(); }
 
 void TQuestThread::set_floor_handler(s32 floor, s32 label) {
-    if (floor < 0 || floor > 0x11) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return;
     }
     quest_thread_floor_handler_ids[floor] = label;
 }
 
 void TQuestThread::clear_floor_handler(s32 floor) {
-    if (floor < 0 || floor > 0x11) {
+    if (floor < 0 || floor > FLOOR_COUNT - 1) {
         return;
     }
     quest_thread_floor_handler_ids[floor] = -1;

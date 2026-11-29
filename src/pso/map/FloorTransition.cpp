@@ -120,7 +120,7 @@ void FloorTransition::set_next_floor(s32 floor, s32) {
 #pragma fp_contract on
 s32 select_area_entrance(FloorTransition *transition) {
     s32 floor_delta;
-    if ((s32) transition->previous_floor > 0x11) {
+    if ((s32) transition->previous_floor > FLOOR_COUNT - 1) {
         return 4;
     }
     if (transition->state_flags & 1) {

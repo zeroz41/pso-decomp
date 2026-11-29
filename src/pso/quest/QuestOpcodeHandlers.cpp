@@ -503,7 +503,7 @@ void qst_op_olga_flow_is_dead(s32 reg) {
 
 void qst_op_initial_floor(void) {
     InitialFloorTable t = lobby_index_identity_table_b;
-    if (qst_args[0].i <= 0x11U) {
+    if (qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
         initialize_floor_transition(&floor_transition_state, t.w[qst_args[0].i], 0);
     }
 }
@@ -3139,7 +3139,7 @@ void qst_op_clear_ba_rules() {
 
 void qst_op_ba_initial_floor(void) {
     BaInitialFloorTable t = ba_initial_floor_table;
-    if ((u32)qst_args[0].i <= 0x11U) {
+    if ((u32)qst_args[0].i <= (u32)(FLOOR_COUNT - 1)) {
         initialize_floor_transition(&floor_transition_state, t.w[(u32)qst_args[0].i], 0);
     }
 }

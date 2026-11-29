@@ -2,11 +2,12 @@
 #define PSO_OBJECT_SWITCH_TSWITCH_H
 
 #include "pso/system/task/TObject.h"
+#include "pso/map/Episode.h"
 #include "types.h"
 
 class TSwitch : public TObject {
 public:
-    static u8 floor_switch_table[18][32];
+    static u8 floor_switch_table[FLOOR_COUNT][32];
     TSwitch(TObject *parent);
     virtual ~TSwitch();
     virtual void run_task();
