@@ -413,7 +413,7 @@ void TObjEneMerillLia::beast_update_approach() {
     default:
         spawn_ground_effect();
         if (target != NULL) {
-            if (test_elt_flag(0, 0x300000) != 0) {
+            if (test_elt_flag(0, 0x300000)) {
                 if (home_chase_frames++ < 60.0f) {
                     VecCopy(&dest, &home_position);
                 } else {
@@ -459,7 +459,7 @@ void TObjEneMerillLia::beast_update_appear() {
         break;
     case 1:
         spawn_ground_effect();
-        if (is_passing_frame(10.0f) != 0) {
+        if (is_passing_frame(10.0f)) {
             play_dig_sound();
         }
         if (action_flags != 0x20) {
@@ -528,7 +528,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
             }
             break;
         }
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
         if (targetId < 0x1000) {
@@ -546,7 +546,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         break;
     case 2:
         clear_actor_flags(0x1000);
-        if (is_actor_cadence_frame(0x1E) != 0) {
+        if (is_actor_cadence_frame(0x1E)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
         if (targetId < 0x1000) {
@@ -678,7 +678,7 @@ void TObjEneMerillLia::beast_idle_update() {
         start_burrow();
     }
     }
-    if (test_actor_flags(0x800000) == 0) {
+    if (!test_actor_flags(0x800000)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     refresh_collision_body_centers();
@@ -713,7 +713,7 @@ void TObjEneMerillLia::beast_update_hurt() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    if (is_passing_frame(0.0f) != 0) {
+    if (is_passing_frame(0.0f)) {
         play_hurt_sound();
     }
     if (action_flags != 8) {
@@ -740,7 +740,7 @@ void TObjEneMerillLia::update_kafun_attack() {
         clear_player_status_flag(0, 0x0A000000);
         break;
     case 1:
-        if (is_passing_frame(13.0f) != 0) {
+        if (is_passing_frame(13.0f)) {
             advance_animation();
             push_matrix_from(identity_matrix);
             post_translate_matrix(&position.x);
@@ -945,7 +945,7 @@ void TObjEneMerillLia::run_attack_action() {
 }
 
 void TObjEneMerillLia::run_move_action() {
-    if (test_actor_flags(0x1000) != 0) {
+    if (test_actor_flags(0x1000)) {
         mode = 4;
     }
     switch (mode) {
@@ -1073,7 +1073,7 @@ void TObjEneMerillLia::spawn_ground_effect() {
             }
             spawn_particle_effect(&hit->contact[2].point, 0xA4);
         }
-        if ((is_passing_frame(7.0f) != 0) || (is_passing_frame(22.0f) != 0)) {
+        if (is_passing_frame(7.0f) || is_passing_frame(22.0f)) {
             play_ground_landing_sound(&position);
         }
     }

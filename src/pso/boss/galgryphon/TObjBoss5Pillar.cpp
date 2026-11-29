@@ -21,7 +21,7 @@
 const char *TObjBoss5Pillar::class_name = "TObjBoss5Pillar";
 
 void TObjBoss5Pillar::render() {
-    if (is_any_teammate_in_state() == 0) {
+    if (!is_any_teammate_in_state()) {
         push_matrix();
         set_texture_list(boss5_common_texture_list);
         post_translate_matrix(&this->position.x);

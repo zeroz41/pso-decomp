@@ -157,7 +157,7 @@ void TParticleRadial::render() {
     Vec start;
     f32 len;
     u16 draw_flags;
-    if ((s32)all_parents_unqueued_for_destruction() == 0) {
+    if (!all_parents_unqueued_for_destruction()) {
         return;
     }
     if (param->flags & 4) {
@@ -223,7 +223,7 @@ void TParticleRadial::render() {
                 s32 render_flags = model_render_flags;
                 saved_model_render_flags = render_flags;
                 model_render_flags = render_flags | 0x8021;
-                if (is_particle_sprite_additive(render_flags) != 0) {
+                if (is_particle_sprite_additive(render_flags)) {
                     apply_particle_model_fade_color(1);
                 } else {
                     apply_particle_model_fade_color(0);

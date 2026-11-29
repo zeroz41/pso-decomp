@@ -117,7 +117,7 @@ s32 TObjBgmCol::check() {
     f32 radius;
 
     radius = this->radius;
-    if (is_within_distance(radius * radius) != 0) {
+    if (is_within_distance(radius * radius)) {
         if ((s32) this->outside != 0) {
             this->outside = 0;
             return 1;
@@ -197,7 +197,7 @@ void TObjBgmColCtrl::run_task() {
     this->start_delay = (frames_left - 1);
     if ((frames_left <= 0) && ((get_current_floor_area() == AREA_LOBBY) || (get_player_by_client_id(local_client_id) != NULL)) && (get_quest_bgm_issued_flag() == 0)) {
         if (is_split_screen_active() == 1) {
-            if (TObjBgmColCtrl::is_active() == 0) {
+            if (!TObjBgmColCtrl::is_active()) {
                 TObjBgmColCtrl::play_lobby_theme_music();
             }
         } else {
@@ -207,7 +207,7 @@ void TObjBgmColCtrl::run_task() {
                 root->run_tasks();
             }
             if (bgm_zone_claimed == 0) {
-                if (TObjBgmColCtrl::is_active() == 0) {
+                if (!TObjBgmColCtrl::is_active()) {
                     TObjBgmColCtrl::play_lobby_theme_music();
                 }
                 if ((get_current_floor_area() == AREA_LOBBY) && ((s32) TLobby::event_theme_id != (s32) bgm_col_ctrl_current_theme_id)) {

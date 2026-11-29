@@ -169,7 +169,7 @@ void TODoorAncient08::update_open() {
 void TODoorAncient08::update_demo() {}
 
 void TODoorAncient08::render() {
-    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f) != 0) {
+    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
         switch (object_state) {
         case 1:
         case 3:
@@ -213,22 +213,22 @@ void TODoorAncient08::draw_switch_lights() {
     pairs[2][1] = root->child->sibling->sibling->sibling;
     pairs[3][0] = root->child->sibling->sibling;
     pairs[3][1] = root->child->sibling->sibling->sibling->sibling;
-    if (is_current_floor_switch_set((u16)switch_id) != 0 || (door_flags & 1)) {
+    if (is_current_floor_switch_set((u16)switch_id) || (door_flags & 1)) {
         lit = 1;
     }
     on[0] = lit;
     set = 0;
-    if (is_current_floor_switch_set(extra_switch_ids[0]) != 0 || (door_flags & 1)) {
+    if (is_current_floor_switch_set(extra_switch_ids[0]) || (door_flags & 1)) {
         set = 1;
     }
     on[1] = set;
     set = 0;
-    if (is_current_floor_switch_set(extra_switch_ids[1]) != 0 || (door_flags & 1)) {
+    if (is_current_floor_switch_set(extra_switch_ids[1]) || (door_flags & 1)) {
         set = 1;
     }
     on[2] = set;
     set = 0;
-    if (is_current_floor_switch_set(extra_switch_ids[2]) != 0 || (door_flags & 1)) {
+    if (is_current_floor_switch_set(extra_switch_ids[2]) || (door_flags & 1)) {
         set = 1;
     }
     on[3] = set;

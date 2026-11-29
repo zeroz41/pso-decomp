@@ -82,10 +82,10 @@ void TWindowSubInformationBoard::run_task() {
         this->state = 2U;
     case 2:
         set_message_index(this->menu_window->get_cursor_pos());
-        if (this->menu_window->is_cancelled() != 0) {
+        if (this->menu_window->is_cancelled()) {
             parent_menu->on_submenu_closed();
             this->state = 0xCU;
-        } else if (this->menu_window->is_decided() != 0) {
+        } else if (this->menu_window->is_decided()) {
             if (this->message_window != NULL) {
                 this->message_window->close();
                 this->message_window = 0U;
@@ -97,7 +97,7 @@ void TWindowSubInformationBoard::run_task() {
         request_info_board(&this->board);
         this->state = 4U;
     case 4:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 5U;
         }
@@ -120,7 +120,7 @@ void TWindowSubInformationBoard::run_task() {
         this->state = 7U;
     case 7:
         this->set_page(this->page_menu->get_selected_value());
-        if (this->page_menu->is_cancelled() != 0) {
+        if (this->page_menu->is_cancelled()) {
             this->state = 8U;
             break;
         }
@@ -142,11 +142,11 @@ void TWindowSubInformationBoard::run_task() {
         }
         this->state = 0xAU;
     case 10:
-        if (this->keyboard->is_cancelled() != 0) {
+        if (this->keyboard->is_cancelled()) {
             this->state = 0xBU;
             break;
         }
-        if (this->keyboard->is_confirmed() != 0) {
+        if (this->keyboard->is_confirmed()) {
             info_text = this->keyboard->realloc_buffer();
             set_info_board_text(info_text);
             flush_pending_send();

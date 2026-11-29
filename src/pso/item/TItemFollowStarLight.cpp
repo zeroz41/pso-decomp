@@ -20,7 +20,7 @@ void TItemFollowStarLight::run_task() {
     if (star_light != NULL) {
         item = find_item_by_id(item_id);
         if ((item != NULL) && (item->get_mode() == 2) && (((TItemWeapon *)item)->get_joint_position(joint, &position) != 0)) {
-            if (item->is_hidden() == 0) {
+            if (!item->is_hidden()) {
                 star_light->copy_position(&position);
                 return;
             }

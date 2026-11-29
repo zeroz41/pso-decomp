@@ -181,10 +181,10 @@ s32 TOHangceilingCaveBase::is_in_view() {
 }
 
 void TOHangceilingCaveBase::run_task() {
-    if (check_demo_mode() == 0) {
+    if (!check_demo_mode()) {
         update_state();
         play_mode_sound();
-        if (is_in_view() != 0 && mode != 3 && is_passing_frame(8.0f) != 0) {
+        if (is_in_view() != 0 && mode != 3 && is_passing_frame(8.0f)) {
             spawn_particle_effect(&position, 0x64);
         }
     }
@@ -286,7 +286,7 @@ void TOHangceilingCaveBase::hit_touching_players() {
 
     do {
         player = get_player_by_client_id(i);
-        if (player != NULL && has_hit_player(player) == 0) {
+        if (player != NULL && !has_hit_player(player)) {
             if (player->get_floor() == get_current_floor() && check_actor_body_contact(player, 100.0f) != 0) {
                 DirectAttackPayload attack;
                 attack.kind = 0;

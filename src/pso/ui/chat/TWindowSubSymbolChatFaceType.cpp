@@ -24,7 +24,7 @@ extern const char symbol_chat_face_type_class_name_string[29] = "TWindowSubSymbo
 
 
 void TWindowSubSymbolChatFaceType::close_when_chat_closed() {
-    if (is_open() == 0) {
+    if (!is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->result_flags = (u8) (this->result_flags | 2);
     }
@@ -42,18 +42,18 @@ void TWindowSubSymbolChatFaceType::confirm_selection() {
 void TWindowSubSymbolChatFaceType::handle_input() {
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if ((test_buttons_press_or_repeat(input, 0xF0, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1) != 0)) {
+    if (test_buttons_press_or_repeat(input, 0xF0, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0U, 0, 0);
-        if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->cursor_row = (this->cursor_row - 1);
         }
-        if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->cursor_row = (this->cursor_row + 1);
         }
-        if ((test_buttons_press_or_repeat(input, 0x80, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             this->cursor_col = (this->cursor_col + 1);
         }
-        if ((test_buttons_press_or_repeat(input, 0x40, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(input, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             this->cursor_col = (this->cursor_col - 1);
         }
         if ((s8) this->cursor_col < 0) {
@@ -171,13 +171,13 @@ void TWindowSubSymbolChatFaceType::run_task() {
     if (!(window_sub_symbol_chat_face_type->window_flags & 2)) {
         window_sub_symbol_chat_face_type->open_tick = 0x01000000;
     }
-    if (window_sub_symbol_chat_face_type->is_open() == 0) {
+    if (!window_sub_symbol_chat_face_type->is_open()) {
         window_sub_symbol_chat_face_type->handle_input();
         context = &controller_input_state.controllers[0];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             window_sub_symbol_chat_face_type->confirm_selection();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             window_sub_symbol_chat_face_type->close_when_chat_closed();
         }
     }

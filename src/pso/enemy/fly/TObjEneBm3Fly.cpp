@@ -185,12 +185,12 @@ void TObjEneBm3Fly::run_task() {
     f32 side;
     TObject *nest;
     TParticleCtrl *effect;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->run_demo_task();
         return;
     }
     nest = (TObject *)find_entity_by_id(this->owner_id);
-    if (nest == NULL || nest->all_parents_unqueued_for_destruction() == 0) {
+    if (nest == NULL || !nest->all_parents_unqueued_for_destruction()) {
         this->queue_destruction();
         return;
     }
@@ -213,7 +213,7 @@ void TObjEneBm3Fly::run_task() {
                 side = -3.0f;
                 this->alternate_phase = 0;
             }
-            if (TObjEneDD::check_v2_mode() != 0) {
+            if (TObjEneDD::check_v2_mode()) {
                 side *= 3.0f;
             }
             dx = side * cos_table_lookup(this->rotation.y);
@@ -275,7 +275,7 @@ void TObjEneBm3Fly::run_death_reaction() {
     s16 state;
     state = this->mode;
     if ((state != 8) && (state != 9) && (state != 7)) {
-        if (this->was_hit_by_ranged() != 0) {
+        if (this->was_hit_by_ranged()) {
             this->transition_enemy_state(7);
             return;
         }
@@ -397,14 +397,14 @@ void TObjEneBm3Fly::choose_attack() {
         this->transition_enemy_state(4);
         this->attacking = 0;
     }
-    if (nest->has_free_attack_slot(this->target_id) != 0) {
+    if (nest->has_free_attack_slot(this->target_id)) {
         this->transition_enemy_state(3);
         return;
     }
     count = collect_enemy_target_candidates(players, (1e+04f));
     for (i = 0; i < count; i++) {
         id = players[i].id;
-        if (id != this->target_id && nest->has_free_attack_slot(id) != 0) {
+        if (id != this->target_id && nest->has_free_attack_slot(id)) {
             enemy_set_target_id(id);
             this->transition_enemy_state(3);
             return;
@@ -438,7 +438,7 @@ void TObjEneBm3Fly::play_orbit_flight_sound() {
 }
 
 s32 TObjEneBm3Fly::acquire_target(f32 range) {
-    if (this->is_confused() != 0) {
+    if (this->is_confused()) {
         return this->select_and_apply_target(range);
     }
     return select_nearest_target(range);
@@ -536,7 +536,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         d.x = this->position.x - this->nest_position.x;
         d.y = (0.0f);
         d.z = this->position.z - this->nest_position.z;
-        if (is_vec_xz_cross_negative(&d, &this->moveDir) != 0) {
+        if (is_vec_xz_cross_negative(&d, &this->moveDir)) {
             this->orbit_speed *= -1;
         }
         this->enemy_clear_target();
@@ -605,7 +605,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         vel->x = this->moveDir.x * this->moveSpeed;
         vel->y = (0.0f);
         vel->z = this->moveDir.z * this->moveSpeed;
-        if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction) != 0) {
+        if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction)) {
             this->weave_angle = 0x8000;
         } else {
             this->weave_angle = 0;
@@ -640,7 +640,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
                 this->moveDir.z = cos_table_lookup(this->rotation.y);
             }
             if (vec3_dot(&this->moveDir, &this->destination_direction) < (0.99f)) {
-                if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction) != 0) {
+                if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction)) {
                     x = -this->moveDir.z;
                     z = this->moveDir.x;
                 } else {
@@ -745,7 +745,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             update_state_flag();
             this->flightY = this->approach_value(this->flightY, this->destination.y);
             this->clamp_flight_height();
-            if (can_attack_target() != 0) {
+            if (can_attack_target()) {
                 this->requested_action = 0;
                 this->step = 1;
             }
@@ -760,13 +760,13 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             this->update_collide_flag();
             break;
         case 2:
-            if (is_passing_frame(9.0f) != 0) {
+            if (is_passing_frame(9.0f)) {
                 this->strike_count++;
                 target = this->current_target;
                 if ((target != NULL) && (target->select_melee_contact_body(this, (1.0f)) != 0)) {
                     this->current_target->receive_physical_attack(this, (1.0f));
                     this->current_target->apply_knockback_from_attacker(this, (3.0f));
-                    if ((TObjEneDD::check_v2_mode() != 0) && (this->random_ratio() < (0.05f))) {
+                    if (TObjEneDD::check_v2_mode() && (this->random_ratio() < (0.05f))) {
                         TObjEneDD::inflict_poison(this, this->current_target);
                     }
                 }
@@ -937,7 +937,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
         break;
     case 3:
         if (this->motion_flags & 0x10) {
-            if (this->is_confused() != 0) {
+            if (this->is_confused()) {
                 this->acquire_target(2e+02f);
             }
             if (this->next_mode == 3) {
@@ -1083,7 +1083,7 @@ void TObjEneBm3Fly::run_demo_task() {  }
 
 void TObjEneBm3Fly::render() {
     s32 kind;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->render_demo();
         return;
     }

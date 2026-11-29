@@ -28,7 +28,7 @@ void TItemToolMaterial::apply_use_effect() {
         ((TObjPlayer *)(this->owner))->add_power_material(2);
         break;
     case 1:
-        if (check_class_equip_permission(this->owner, 0xD7) == 0) {
+        if (!check_class_equip_permission(this->owner, 0xD7)) {
             ((TObjPlayer *)(this->owner))->add_mind_material(2);
         }
         break;
@@ -41,7 +41,7 @@ void TItemToolMaterial::apply_use_effect() {
         }
         break;
     case 4:
-        if ((calc_base_tp_bonus(owner->get_entity_id()) < 0xFA) && (check_class_equip_permission(this->owner, 0xD7) == 0)) {
+        if ((calc_base_tp_bonus(owner->get_entity_id()) < 0xFA) && !check_class_equip_permission(this->owner, 0xD7)) {
             ((TObjPlayer *)(this->owner))->add_tp_material((u8)(2));
         }
         break;

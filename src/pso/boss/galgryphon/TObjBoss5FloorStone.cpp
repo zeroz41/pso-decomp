@@ -26,7 +26,7 @@ void TObjBoss5FloorStone::trigger_switches_in_range(const Vec *pos, const Dragon
     root = models[5].model;
     range_squared = calc_sq_offset(params, 50.0f);
     for (node = root->child; node != NULL; node = node->sibling) {
-        if (!(node->evalflags & NJD_EVAL_HIDE) && is_within_xz_distance(pos, node, range_squared) != 0) {
+        if (!(node->evalflags & NJD_EVAL_HIDE) && is_within_xz_distance(pos, node, range_squared)) {
             effect_pos.x = node->pos[0];
             effect_pos.y = node->pos[1];
             effect_pos.z = node->pos[2];
@@ -40,7 +40,7 @@ void TObjBoss5FloorStone::trigger_switches_in_range(const Vec *pos, const Dragon
 const char *TObjBoss5FloorStone::name = "TObjBoss5FloorStone";
 
 void TObjBoss5FloorStone::render() {
-    if (is_any_teammate_in_state() == 0) {
+    if (!is_any_teammate_in_state()) {
     draw_shadowed_object(boss5_common_texture_list, boss5_common_bml_resource->models[5].model);
     }
 }

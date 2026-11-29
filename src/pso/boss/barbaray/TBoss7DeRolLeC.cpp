@@ -667,7 +667,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     debug_pad_active = 0;
     debug_pad = &controller_input_state.controllers[1];
     if (is_online()) {
-        if (update_lobby_state()) {
+        if (is_local_floor_leader()) {
             run_mode = 0;
         } else {
             run_mode = 1;
@@ -755,7 +755,7 @@ void TBoss7DeRolLeC::run_task() {
         new TBoss7BodyBreakUp(this, node_matrices);
     }
     if (is_online() && (this->debug_pad_active == 0)) {
-        if (this->update_lobby_state() != 0) {
+        if (this->is_local_floor_leader()) {
             this->run_mode = 0;
         } else {
             this->run_mode = 1;
@@ -786,7 +786,7 @@ void TBoss7DeRolLeC::run_task() {
         }
         if (this->run_mode != 1) {
             if (this->run_mode == 2) {
-                if (is_ready() != 0) {
+                if (is_ready()) {
                     this->start_death_sequence();
                 } else {
                     dispatch_action(this->mode, 2);
@@ -794,13 +794,13 @@ void TBoss7DeRolLeC::run_task() {
             } else {
                 this->update_or_dispatch();
             }
-            if (this->test_flag30_512() != 0) {
+            if (this->test_flag30_512()) {
                 this->run_hit_reaction();
             }
             dispatch_action(this->mode, 8);
             dispatch_action(this->mode, 0);
         } else {
-            if (this->test_flag30_512() != 0) {
+            if (this->test_flag30_512()) {
                 this->run_hit_reaction();
             }
             dispatch_action(this->mode, 0);
@@ -834,7 +834,7 @@ void TBoss7DeRolLeC::run_task() {
 void boss7_run_task_stub(void) {  }
 
 void TBoss7DeRolLeC::update_or_dispatch() {
-    if (is_ready() != 0) {
+    if (is_ready()) {
         start_death_sequence();
         return;
     }
@@ -1208,7 +1208,7 @@ void TBoss7DeRolLeC::pick_random_target() {
     enemy_clear_target();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(idx);
-        if (p->is_alive() != 0) {
+        if (p->is_alive()) {
             set_target_player(p);
             return;
         }
@@ -1478,7 +1478,7 @@ void TBoss7DeRolLeC::update_projectile_spawns() {
     mid->x *= 0.5f;
     mid->y *= 0.5f;
     mid->z *= 0.5f;
-    if ((state_flags & 0x100) && ((is_passing_frame(3.0f) != 0) || (is_passing_frame(20.0f) != 0))) {
+    if ((state_flags & 0x100) && (is_passing_frame(3.0f) || is_passing_frame(20.0f))) {
         loop_sound_frames = 0;
     }
     if (loop_sound_frames <= 0x10) {
@@ -1747,21 +1747,21 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
             }
         } else {
             advance_animation();
-            if (is_passing_frame(60.0f) != 0) {
+            if (is_passing_frame(60.0f)) {
                 play_sound_effect(0x39E00, NULL, 0, 0);
             }
-            if (is_passing_frame(83.0f) != 0) {
+            if (is_passing_frame(83.0f)) {
                 destroy_child();
                 aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 0x20F, 0x40);
             }
-            if (is_passing_frame(105.0f) != 0) {
+            if (is_passing_frame(105.0f)) {
                 destroy_child();
             }
-            if (is_passing_frame(85.0f) != 0) {
+            if (is_passing_frame(85.0f)) {
                 Vec v = boss7_derolle_c_intro_effect_far_point;
                 spawn_particle_effect_with_flags(&v, 0x20F, 0x40);
             }
-            if (is_passing_frame(98.0f) != 0) {
+            if (is_passing_frame(98.0f)) {
                 Vec w = boss7_derolle_c_intro_effect_near_point;
                 spawn_particle_effect_with_flags(&w, 0x20F, 0x40);
                 play_sound_effect(0x39906, NULL, 0, 0);
@@ -2202,9 +2202,9 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                 break;
             }
             if (requested_action != 1) {
-                if (is_passing_frame(10.0f) != 0 || is_passing_frame(41.0f) != 0) {
+                if (is_passing_frame(10.0f) || is_passing_frame(41.0f)) {
                     play_sound_at(0x39905, &sound_origins[0]);
-                } else if (is_passing_frame(25.0f) != 0) {
+                } else if (is_passing_frame(25.0f)) {
                     play_sound_at(0x39906, &sound_origins[0]);
                 }
             }
@@ -2376,9 +2376,9 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
                 break;
             }
             if (requested_action != 1) {
-                if (is_passing_frame(4.0f) != 0 || is_passing_frame(22.0f) != 0) {
+                if (is_passing_frame(4.0f) || is_passing_frame(22.0f)) {
                     play_sound_at(0x39905, &sound_origins[0]);
-                } else if (is_passing_frame(14.0f) != 0) {
+                } else if (is_passing_frame(14.0f)) {
                     play_sound_at(0x39906, &sound_origins[0]);
                 }
             }
@@ -2592,7 +2592,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
                 v.z += 40.0f;
                 spawn_particle_201(&v);
             }
-            if (is_passing_frame(15.0f) != 0) {
+            if (is_passing_frame(15.0f)) {
                 play_sound_at(0x39905, &sound_origins[0]);
             }
             p_ = state_emitter;
@@ -2630,7 +2630,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
             f32 t = frame - 6.0f;
             position.x = state_floats[2] * t + state_floats[1];
             { f32 h_ = 0.5f * state_floats[4]; position.z = t * (h_ * t + -7.0f) + state_floats[6]; }
-            if (is_passing_frame(8.5f) != 0) {
+            if (is_passing_frame(8.5f)) {
                 play_sound_at(0x39906, &sound_origins[0]);
             }
             break;
@@ -2746,7 +2746,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
             ok = 1;
             state_ints[0]++;
             for (i = 0; i < 4; i++) {
-                if (tentacles[i]->is_attack_finished() == 0) {
+                if (!tentacles[i]->is_attack_finished()) {
                     ok = 0;
                     break;
                 }
@@ -2950,7 +2950,7 @@ void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
             v.z += 80.0f;
             spawn_particle_201(&v);
         }
-        if (is_passing_frame(10.0f) != 0) {
+        if (is_passing_frame(10.0f)) {
             play_sound_at(0x39905, &sound_origins[0]);
         }
         break;
@@ -3070,7 +3070,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
                 TObjEneDD::setup_instance(this, beam_end, &params, attack_history);
             }
             if (laser_ptcl != NULL) {
-                if (laser_ptcl->is_state_2() != 0) {
+                if (laser_ptcl->is_state_2()) {
                     state_step = 3;
                     return;
                 }
@@ -3138,7 +3138,7 @@ void TBoss7DeRolLeC::handle_surface_state(u32 event, s32) {
         break;
     case 0:
         advance_animation();
-        if (is_passing_frame(8.0f) != 0) {
+        if (is_passing_frame(8.0f)) {
             play_sound_at(0x39906, &sound_origins[0]);
         }
         break;
@@ -3230,16 +3230,16 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
             TWindowCtrl::unsuppress_all_slots();
             restore_player_cameras();
         }
-        if (is_passing_frame(85.0f) != 0) {
+        if (is_passing_frame(85.0f)) {
             Vec v = boss7_derolle_c_death_effect_point;
             create_timed_particle_emitter_with_flags(&v, 0x20C, 0, 0xA0, 0x40);
             play_sound_effect(0x39614, NULL, 0, 0);
         }
-        if (is_passing_frame(20.0f) != 0) {
+        if (is_passing_frame(20.0f)) {
             destroy_child();
             aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 0x20F, 0x40);
         }
-        if (is_passing_frame(123.0f) != 0) {
+        if (is_passing_frame(123.0f)) {
             destroy_child();
         }
         update_attached_orientation();
@@ -3451,7 +3451,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
             ok = 1;
             state_ints[0]++;
             for (i = 0; i < 4; i++) {
-                if (tentacles[i]->is_attack_finished() == 0) {
+                if (!tentacles[i]->is_attack_finished()) {
                     ok = 0;
                     break;
                 }

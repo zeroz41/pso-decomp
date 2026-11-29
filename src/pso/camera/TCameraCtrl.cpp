@@ -258,13 +258,13 @@ void TCameraCtrl::run_task() {
     update_active_controller();
     reset_view_flags();
     if (camera_ctrl_instance != NULL) {
-        if (is_float_nonfinite(camera_ctrl_instance->pos.x) == 0 && is_float_nonfinite(camera_ctrl_instance->pos.y) == 0) {
+        if (!is_float_nonfinite(camera_ctrl_instance->pos.x) && !is_float_nonfinite(camera_ctrl_instance->pos.y)) {
             is_float_nonfinite(camera_ctrl_instance->pos.z);
         }
-        if (is_float_nonfinite(camera_ctrl_instance->pos.x) == 0 && is_float_nonfinite(camera_ctrl_instance->pos.y) == 0) {
+        if (!is_float_nonfinite(camera_ctrl_instance->pos.x) && !is_float_nonfinite(camera_ctrl_instance->pos.y)) {
             is_float_nonfinite(camera_ctrl_instance->pos.z);
         }
-        if (is_float_nonfinite(camera_ctrl_instance->tgt.x) == 0 && is_float_nonfinite(camera_ctrl_instance->tgt.y) == 0) {
+        if (!is_float_nonfinite(camera_ctrl_instance->tgt.x) && !is_float_nonfinite(camera_ctrl_instance->tgt.y)) {
             is_float_nonfinite(camera_ctrl_instance->tgt.z);
         }
     }
@@ -521,7 +521,7 @@ void reset_cameras_to_actor(TObjPlayer *actor, s32 view_unused) {
         controller->reset_to_actor(actor);
         if (is_split_screen()) {
             TCameraCtrl::view_state.flags |= 0x800;
-            if (is_boss_area() == 0) {
+            if (!is_boss_area()) {
                 TCameraCtrl::view_state.flags |= 0x1000;
                 TCameraCtrl::view_state.flags |= 0x2000;
                 TCameraCtrl::view_state.flags |= 0x4000;
@@ -589,13 +589,13 @@ void TCameraCtrl::cycle_spectate_target() {
     s8 tries;
     u16 slot;
     s32 i;
-    if (is_split_screen() || is_quest_active() != 0) {
+    if (is_split_screen() || is_quest_active()) {
         return;
     }
     pad = &controller_input_state.controllers[1];
-    if (test_previous_buttons_packed(pad, 0x20000) == 0 ||
-        test_pressed_buttons_packed(pad, 0x10) == 0 ||
-        test_previous_buttons_packed(pad, 0x10000) == 0 ||
+    if (!test_previous_buttons_packed(pad, 0x20000) ||
+        !test_pressed_buttons_packed(pad, 0x10) ||
+        !test_previous_buttons_packed(pad, 0x10000) ||
         (local = get_player_by_client_id(local_client_id)) == 0 ||
         (tries = 0, TCameraCtrl::view_state.controller != 0) ||
         get_current_floor_area() == AREA_DRAGON ||
@@ -620,7 +620,7 @@ void TCameraCtrl::cycle_spectate_target() {
         }
         candidate = get_player_by_client_id(slot);
         if (candidate != 0) {
-            if (candidate->get_floor() == local->get_floor() && candidate->test_actor_flags(0x02000000) == 0) {
+            if (candidate->get_floor() == local->get_floor() && !candidate->test_actor_flags(0x02000000)) {
                 TCameraCtrl::view_state.spectate_client = slot;
                 reset_cameras_to_actor(candidate, 0);
                 for (i = 0; i < 4; i++) {

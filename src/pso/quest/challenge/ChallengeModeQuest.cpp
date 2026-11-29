@@ -46,13 +46,13 @@ u32 to_upper_char(s32 c) {
 }
 
 void disable_challenge_retry_menu() {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         challenge_mode_state.retry_menu_disabled = 1;
     }
 }
 
 void set_challenge_min_clear_time(s32 time) {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         if (time < 60 || time > 3600) {
             return;
         }
@@ -61,7 +61,7 @@ void set_challenge_min_clear_time(s32 time) {
 }
 
 s32 is_challenge_boss_warp_disabled() {
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return 0;
     }
     if ((challenge_mode_state.boss_warp_disabled != 1) && (challenge_mode_state.boss_warp_disabled != 0)) {
@@ -71,7 +71,7 @@ s32 is_challenge_boss_warp_disabled() {
 }
 
 void set_challenge_boss_warp_disabled(s32 disabled) {
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         challenge_mode_state.boss_warp_disabled = 0;
         return;
     }
@@ -104,13 +104,13 @@ void reset_challenge_map() {
 }
 
 void show_challenge_dead_player_list() {
-    if ((is_challenge_mode() != 0) && (is_ready_to_draw() != 0) && (challenge_task != NULL)) {
+    if (is_challenge_mode() && is_ready_to_draw() && (challenge_task != NULL)) {
         TObjDeadListWin::create(challenge_task);
     }
 }
 
 void create_challenge_retry_menu() {
-    if ((is_challenge_mode() != 0) && (is_ready_to_draw() != 0) && (challenge_task != NULL)) {
+    if (is_challenge_mode() && is_ready_to_draw() && (challenge_task != NULL)) {
         TObjChallengeRetry::create(challenge_task);
     }
 }
@@ -155,7 +155,7 @@ s32 get_challenge_time_record() {
                 return -1;
             }
             time = decode_challenge_time(code);
-            if (is_challenge_time_invalid(time) != 0) {
+            if (is_challenge_time_invalid(time)) {
                 return -2;
             }
             times[i] = time;
@@ -192,7 +192,7 @@ s32 challenge_any_player_dead() {
     }
     for (i = 0; i < 4; i++) {
         player = (TObjPlayer *)get_player_by_client_id(i);
-        if ((player != NULL) && (player->check_player_state_flag_2() != 0)) {
+        if ((player != NULL) && player->check_player_state_flag_2()) {
             challenge_mode_state.failed = 1;
             return 1;
         }
@@ -209,7 +209,7 @@ s32 challenge_all_players_dead() {
     }
     for (i = 0; i < 4; i++) {
         player = (TObjPlayer *)get_player_by_client_id(i);
-        if ((player != NULL) && (player->check_player_state_flag_2() == 0)) {
+        if ((player != NULL) && !player->check_player_state_flag_2()) {
             return 0;
         }
     }
@@ -218,7 +218,7 @@ s32 challenge_all_players_dead() {
 }
 
 void set_challenge_base_time(s32 time) {
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         fabs_float((f32)(time - challenge_mode_state.base_time));
         challenge_mode_state.base_time = time;
         set_challenge_time_window_timer(time);
@@ -249,13 +249,13 @@ s32 award_challenge_item(TItemData *item) {
 s32 check_challenge_rank_time(s32 clear_time) {
     s32 rank;
 
-    if ((is_challenge_mode() == 0) || (challenge_mode_state.stage == -1) ||
+    if (!is_challenge_mode() || (challenge_mode_state.stage == -1) ||
         (get_character_save_record(0xFFFF) == NULL)) {
         challenge_mode_state.result_rank = -4;
         return -4;
     }
     fabs_float((f32)(clear_time - challenge_mode_state.base_time));
-    if (is_challenge_time_invalid(clear_time) != 0) {
+    if (is_challenge_time_invalid(clear_time)) {
         clear_time = 35999;
     }
     rank = show_challenge_result(clear_time);
@@ -321,7 +321,7 @@ char *decode_active_challenge_title() {
 s32 add_challenge_rank_override(const char *match, const char *title, s32 color) {
     ChallengeRankOverride *entry;
 
-    if ((is_challenge_mode() == 0) || (challenge_mode_state.rank_override_count < 0) ||
+    if (!is_challenge_mode() || (challenge_mode_state.rank_override_count < 0) ||
         (challenge_mode_state.rank_override_count >= 16)) {
         return 0;
     }
@@ -359,7 +359,7 @@ s32 count_free_inventory_slots() {
 }
 
 s32 set_exp_multiplier(f32 multiplier) {
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return 0;
     }
     if ((multiplier < 0.01f) || (multiplier > 10000.0f)) {
@@ -370,7 +370,7 @@ s32 set_exp_multiplier(f32 multiplier) {
 }
 
 s32 set_challenge_difficulty(s32 difficulty) {
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return 0;
     }
     game_difficulty_selection = difficulty;

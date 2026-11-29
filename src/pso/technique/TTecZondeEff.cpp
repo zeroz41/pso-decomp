@@ -266,7 +266,7 @@ void TTecZondeEff::render() {
     if (active == 0 || get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_LOBBY) {
         return;
     }
-    if (all_parents_unqueued_for_destruction() == 0) {
+    if (!all_parents_unqueued_for_destruction()) {
         return;
     }
     id = model_render_flags;

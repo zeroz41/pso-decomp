@@ -131,16 +131,16 @@ void TLoadingCur::run_task() {
         x -= 1.0f;
     }
     p = &controller_input_state.keyboard;
-    if (test_previous_buttons_color(p, 0x10) != 0) {
+    if (test_previous_buttons_color(p, 0x10)) {
         y += 1.0f;
     }
-    if (test_previous_buttons_color(p, 0x20) != 0) {
+    if (test_previous_buttons_color(p, 0x20)) {
         y -= 1.0f;
     }
-    if (test_previous_buttons_color(p, 0x80) != 0) {
+    if (test_previous_buttons_color(p, 0x80)) {
         x += 1.0f;
     }
-    if (test_previous_buttons_color(p, 0x40) != 0) {
+    if (test_previous_buttons_color(p, 0x40)) {
         x -= 1.0f;
     }
     velocity.x += 0.51f * x;

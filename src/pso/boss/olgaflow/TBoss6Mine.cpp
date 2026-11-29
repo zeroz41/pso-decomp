@@ -135,7 +135,7 @@ void TBoss6Mine::explode_damage_players() {
     s32 count = TLobby::get_game_mode();
     for (s32 i = 0; i < count; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0) {
+        if (TBoss6PlotFalz::is_active(player)) {
             Vec v = position;
             subtract_vector(&v, &player->position);
             v.y = 0.0f;
@@ -283,10 +283,10 @@ void TBoss6Mine::state_0() {
 
 void TBoss6Mine::run_task() {
     u32 color;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         return;
     }
-    if (TBoss6PlotFalz::is_type1_active() == 0) {
+    if (!TBoss6PlotFalz::is_type1_active()) {
         this->owner = NULL;
         queue_destruction();
         return;
@@ -321,7 +321,7 @@ void TBoss6Mine::run_task() {
     if (this->emitter != 0) {
         this->emitter->set_position(&this->position);
     }
-    if (is_far_from_origin() != 0) {
+    if (is_far_from_origin()) {
         queue_destruction();
     }
 }

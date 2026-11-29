@@ -34,14 +34,14 @@ void draw_empty_warp_overlay(void) {
 void TBoss6EmptyWarp::render() { draw_empty_warp_overlay(); }
 
 void TBoss6EmptyWarp::run_task() {
-    if (TBoss6PlotFalz::is_flag_set() != 0) {
+    if (TBoss6PlotFalz::is_flag_set()) {
         queue_destruction();
         return;
     }
     warp_delay = warp_delay + 1;
     if (warp_delay > 3) {
         TBoss6EmptyWarp::init_warp();
-        if (TBoss6Thanks::is_ship_door_ready() != 0) {
+        if (TBoss6Thanks::is_ship_door_ready()) {
             TBoss6Thanks::create();
             play_area_music((char *)("T2.adx"));
         } else {

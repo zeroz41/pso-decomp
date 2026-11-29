@@ -4959,7 +4959,7 @@ force_active:
   - check_can_attack__12TBoss1DragonFv
   - check_can_attack__13TObjEneMe1GeeFv
   - check_can_open__16TObjBagWarnWin4PFPv
-  - check_can_pickup__11TMainCursorFv
+  - is_unpickable_item_target__11TMainCursorFv
   - check_cancel_input__22TQuestVmDownLoadServerFv
   - check_capacity__12TAdTimeSetGCFv
   - check_card_file__19TAdTrialAgreementGCFv

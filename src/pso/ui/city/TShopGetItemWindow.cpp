@@ -275,11 +275,11 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
             last_cursor = sel;
         }
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         set_state(7);
         return;
     }
-    if (is_decide_pressed() != 0) {
+    if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, x) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
                 number_input = new TWindowInputNumber(get_window_layout_position(0x2B), 1, count, 1, get_player_entity_id());
@@ -301,7 +301,7 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
 void TShopGetItemWindow::update_input_number() {
     TWindowInputNumber *w;
     w = number_input;
-    if (w != NULL && w->is_confirmed() != 0) {
+    if (w != NULL && w->is_confirmed()) {
         if (confirm_menu == NULL) {
             confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
             confirm_menu->set_ready_flag();
@@ -314,7 +314,7 @@ void TShopGetItemWindow::update_input_number() {
         return;
     }
     w = number_input;
-    if (w != NULL && w->is_cancelled() != 0) {
+    if (w != NULL && w->is_cancelled()) {
         number_input->close();
         number_input = NULL;
         set_state(4);
@@ -329,7 +329,7 @@ void TShopGetItemWindow::handle_withdraw_confirm() {
     TWindowMenu *menu;
     TWindowMenu *menu2;
     menu = confirm_menu;
-    if (menu != NULL && menu->is_decided() != 0) {
+    if (menu != NULL && menu->is_decided()) {
         slot = get_split_screen_slot();
         sel = confirm_menu->get_selected_value();
         if (sel == 0) {
@@ -362,7 +362,7 @@ void TShopGetItemWindow::handle_withdraw_confirm() {
         }
     }
     menu2 = confirm_menu;
-    if (menu2 != NULL && menu2->is_cancelled() != 0) {
+    if (menu2 != NULL && menu2->is_cancelled()) {
         confirm_menu->close();
         confirm_menu = NULL;
         set_state(4);

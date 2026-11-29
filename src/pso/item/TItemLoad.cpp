@@ -330,13 +330,13 @@ AfsFileLoader::AfsFileLoader(const char *path, s32 id, s32 nfiles) : AfsPartitio
 }
 
 AfsFileLoader::~AfsFileLoader() {
-    if (flags.test_flags_any(4) != 0) {
+    if (flags.test_flags_any(4)) {
         item_load_work_buffer_busy = 0;
     }
 }
 
 void AfsFileLoader::advance_load_state() {
-    if (flags.test_flags_any(4) == 0) {
+    if (!flags.test_flags_any(4)) {
         if (item_load_work_buffer_busy == 1) {
             return;
         }
@@ -352,7 +352,7 @@ void AfsFileLoader::advance_load_state() {
 
 void AfsFileLoader::update_load_state() {
     close();
-    if (flags.test_flags_any(1) != 0) {
+    if (flags.test_flags_any(1)) {
         state = 1;
         return;
     }
@@ -374,7 +374,7 @@ void AfsFileLoader::update_ring() {
 void AfsFileLoader::reset_state() {
     close();
     flags.set(2);
-    if (flags.test_flags_any(4) != 0) {
+    if (flags.test_flags_any(4)) {
         item_load_work_buffer_busy = 0;
         flags.clear(4);
     }
@@ -407,7 +407,7 @@ void AfsFileLoader::update_state() {
 }
 
 void AfsFileLoader::reset_ring_state() {
-    if (flags.test_flags_any(4) != 0) {
+    if (flags.test_flags_any(4)) {
         item_load_work_buffer_busy = 0;
         flags.clear(4);
     }

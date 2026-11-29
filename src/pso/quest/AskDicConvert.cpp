@@ -1056,7 +1056,7 @@ inline s32 is_sjis_second_byte(u8 c) {
 }
 
 inline s32 is_sjis_char(s32 lo, s32 hi) {
-  if (is_sjis_first_byte(hi) == 0)
+  if (!is_sjis_first_byte(hi))
   {
     return 0;
   }
@@ -3009,7 +3009,7 @@ s32 find_symbol_entry(const char *name, s16 len, QuestSymbolLookupResult *out) {
     u8 *base;
     u8 *p;
     s32 c;
-    if (len <= 2 && is_char_allowed(reinterpret_cast<const u8 *>(name), len) != 0) {
+    if (len <= 2 && is_char_allowed(reinterpret_cast<const u8 *>(name), len)) {
         out->record_offset = -1;
         return 0;
     }
@@ -3156,7 +3156,7 @@ s32 lookup_dictionary_prefix(u8 *name, s16 len, QuestNameLookupResult *out) {
     out->prefix_length = 0;
     out->match_length = 0;
     idx = find_name_index(reinterpret_cast<const char *>(name));
-    if (has_name_mismatch(idx, name) == 0) {
+    if (!has_name_mismatch(idx, name)) {
         return 2;
     }
     pre = 0;

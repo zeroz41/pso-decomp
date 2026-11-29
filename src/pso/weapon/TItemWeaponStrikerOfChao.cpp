@@ -15,7 +15,7 @@
 void TItemWeaponStrikerOfChao::draw_held_model() {
     Vec pos;
 
-    if ((item_model != NULL) && (is_hidden() == 0)) {
+    if ((item_model != NULL) && !is_hidden()) {
         NJS_OBJECT *model = item_model;
         NJS_OBJECT *child = model->child;
         child->evalflags |= NJD_EVAL_HIDE;

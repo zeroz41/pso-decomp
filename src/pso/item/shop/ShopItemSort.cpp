@@ -16,17 +16,17 @@ void sort_shop_items(TItemData *items, s32 count, s32 mode) {
         for (j = i + 1; j < count; j++) {
             switch (mode) {
             case 0:
-                if (item_class_greater(&items[i], &items[j]) != 0) {
+                if (item_class_greater(&items[i], &items[j])) {
                     swap_shop_items(&items[i], &items[j]);
                 }
                 break;
             case 1:
-                if (item_type_greater(&items[i], &items[j]) != 0) {
+                if (item_type_greater(&items[i], &items[j])) {
                     swap_shop_items(&items[i], &items[j]);
                 }
                 break;
             case 2:
-                if (item_code_greater(&items[i], &items[j]) != 0) {
+                if (item_code_greater(&items[i], &items[j])) {
                     swap_shop_items(&items[i], &items[j]);
                 }
                 break;

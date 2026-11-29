@@ -54,7 +54,7 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
 
-#define BACK_PRESSED(idx) (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) != 0 || test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)
+#define BACK_PRESSED(idx) (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).
@@ -106,7 +106,7 @@ void TWindowSubItemList::gray_out_battle_item_entries() {
 
     for (i = 0; i < entry_capacity; i++) {
         e = (ItemListRow *)get_array_entry(i);
-        if (e->is_flag_4_set() != 0 && (e->get_item() & -0x10) == -0x10) {
+        if (e->is_flag_4_set() && (e->get_item() & -0x10) == -0x10) {
             e->category_style = 0xFFAAAAAA;
             e->style = 0xFF909090;
             e->suffix_style = 0xFF909090;
@@ -122,7 +122,7 @@ void TWindowSubItemList::gray_out_unusable_entries() {
 
     for (i = 0; i < entry_capacity; i++) {
         e = (ItemListRow *)get_array_entry(i);
-        if (e->is_flag_4_set() != 0 && e->get_item() == -0xFF) {
+        if (e->is_flag_4_set() && e->get_item() == -0xFF) {
             e->category_style = 0xFFAAAAAA;
             e->suffix_style = 0xFF909090;
             e->flags |= 0x80;
@@ -210,12 +210,12 @@ void TWindowSubItem::run_task() {
             this->state = 2;
         case 2:
             set_displayed_item(item_list->get_cursor_value());
-            if (item_list->is_cancelled() != 0) {
+            if (item_list->is_cancelled()) {
                 parent_menu->on_submenu_closed();
                 this->state = 0x17;
                 return;
             }
-            if (item_list->is_decided() != 0) {
+            if (item_list->is_decided()) {
                 this->state = 3;
                 return;
             }
@@ -243,10 +243,10 @@ void TWindowSubItem::run_task() {
             if (this->purpose_menu->get_selected_value() == 0) {
                 TWindowShortListCtrl::assign_item_to_palette(item_list->get_cursor_value(), this->client_id);
             }
-            if (this->purpose_menu->is_cancelled() != 0) {
+            if (this->purpose_menu->is_cancelled()) {
                 this->state = 1;
             }
-            if (this->purpose_menu->is_decided() != 0) {
+            if (this->purpose_menu->is_decided()) {
                 set_cursor_row_for_mode((s32)(this->purpose_menu->get_selected_value()));
                 return;
             }
@@ -256,7 +256,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
-            if (TWindowSubItem::is_usable(p) != 0) {
+            if (TWindowSubItem::is_usable(p)) {
                 exec_item_command(item_list->get_cursor_value(), this->purpose_menu->get_selected_value());
                 return;
             }
@@ -266,10 +266,10 @@ void TWindowSubItem::run_task() {
             this->confirm_menu = create_menu_window();
             this->state = 7;
         case 7:
-            if (this->confirm_menu->is_cancelled() != 0) {
+            if (this->confirm_menu->is_cancelled()) {
                 this->state = 3;
             }
-            if (this->confirm_menu->is_decided() != 0) {
+            if (this->confirm_menu->is_decided()) {
                 close_windows(this->confirm_menu->get_selected_value());
                 return;
             }
@@ -285,12 +285,12 @@ void TWindowSubItem::run_task() {
             this->state = 9;
         }
         case 9:
-            if (item_list->is_cancelled() != 0) {
+            if (item_list->is_cancelled()) {
                 parent_menu->on_submenu_closed();
                 this->state = 0x17;
                 return;
             }
-            if (item_list->is_decided() != 0) {
+            if (item_list->is_decided()) {
                 item_list->clear_decided();
                 this->state = 0xA;
                 return;
@@ -303,11 +303,11 @@ void TWindowSubItem::run_task() {
             item_list->clear_decided();
             this->state = 0xB;
         case 11:
-            if (item_list->is_cancelled() != 0) {
+            if (item_list->is_cancelled()) {
                 this->state = 8;
                 return;
             }
-            if (item_list->is_decided() != 0) {
+            if (item_list->is_decided()) {
                 use_selected_item();
                 item_list->clear_decided();
                 this->state = 8;
@@ -329,10 +329,10 @@ void TWindowSubItem::run_task() {
             this->state = 0xD;
         }
         case 13:
-            if (this->count_input->is_cancelled() != 0) {
+            if (this->count_input->is_cancelled()) {
                 this->state = 3;
             }
-            if (this->count_input->is_confirmed() != 0) {
+            if (this->count_input->is_confirmed()) {
                 this->amount = this->count_input->get_value();
                 this->state = 0xE;
                 return;
@@ -343,7 +343,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
-            if (TWindowSubItem::is_usable(p) != 0) {
+            if (TWindowSubItem::is_usable(p)) {
                 p->request_item_drop(item_list->get_cursor_value(), this->amount);
                 this->state = 0x16;
                 return;
@@ -357,7 +357,7 @@ void TWindowSubItem::run_task() {
                 this->state = 1;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && TWindowSubItem::is_usable(p) != 0 && TWindowCtrl::is_client_countdown_done(this->client_id) != 0) {
+            if (p != 0 && TWindowSubItem::is_usable(p) && TWindowCtrl::is_client_countdown_done(this->client_id)) {
                 p->send_trap_packet(item_list->get_cursor_value() & 0xF);
                 this->state = 1;
                 return;
@@ -371,7 +371,7 @@ void TWindowSubItem::run_task() {
                 this->state = 1;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && TWindowSubItem::is_usable(p) != 0 && TBattleProximitySound::create() != 0) {
+            if (p != 0 && TWindowSubItem::is_usable(p) && TBattleProximitySound::create() != 0) {
                 p->sonar_stock.consume(1);
                 this->state = 1;
                 return;
@@ -402,10 +402,10 @@ void TWindowSubItem::run_task() {
             this->state = 0x14;
         }
         case 20:
-            if (this->count_input->is_cancelled() != 0) {
+            if (this->count_input->is_cancelled()) {
                 this->state = 3;
             }
-            if (this->count_input->is_confirmed() != 0) {
+            if (this->count_input->is_confirmed()) {
                 this->amount = this->count_input->get_value();
                 this->state = 0x15;
                 return;
@@ -416,7 +416,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
-            if (TWindowSubItem::is_usable(p) != 0) {
+            if (TWindowSubItem::is_usable(p)) {
                 p->request_meseta_drop(this->amount);
                 this->state = 0x16;
                 return;
@@ -488,7 +488,7 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
     s32 id;
 
     id = ((u32)__cntlzw(4 - (item_id & 0xF)) >> 5) + 4;
-    if ((is_current_area_item_enabled() == 0) || (is_boss_area() != 0)) {
+    if (!is_current_area_item_enabled() || is_boss_area()) {
         add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(0x10, 0xF)), 6, id);
         return;
     }
@@ -532,7 +532,7 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
         player = get_player_by_client_id(window_sub_item->client_id);
         if (player != NULL)
         {
-          if (((item->check_equip_requirements(player, &requirement) != 0) && (has_armor_with_unit_slot(window_sub_item, item) != 0)) && (get_current_floor_area() != AREA_LOBBY))
+          if (((item->check_equip_requirements(player, &requirement) != 0) && has_armor_with_unit_slot(window_sub_item, item)) && (get_current_floor_area() != AREA_LOBBY))
           {
             list->add_text_entry(TWindowSubStatusDisp::get_message_10(0x62), 6, 1);
           }

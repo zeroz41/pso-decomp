@@ -185,8 +185,8 @@ void TAdEnterSerialAccessGC::update_access_key_input() { update_text_input(1); }
 
 void TAdEnterSerialAccessGC::update_text_input(s32 field) {
     char *text = keyboard_control->realloc_buffer();
-    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) != 0) ||
-        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) ||
+        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
         switch (input_state) {
         case 3:
             break;
@@ -246,7 +246,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 cursor->lock_navigation();
             }
         }
-        if (keyboard_control->is_confirmed() != 0 && forward_input(this, field, text) == 0) {
+        if (keyboard_control->is_confirmed() && forward_input(this, field, text) == 0) {
             keyboard_control->clear_keyboard_flag60_bit1();
             play_sound_effect(0x53F06, 0, 0, 0);
         }

@@ -35,7 +35,7 @@ void TBoss6Rock::spawn_crush_rocks(Vec *point, s32 kind) {
     s32 i;
     s32 j;
 
-    if (TBoss6CrushRock::is_falz_alive() == 0) {
+    if (!TBoss6CrushRock::is_falz_alive()) {
         return;
     }
     TBoss6CrushPtcl::create(point);
@@ -87,7 +87,7 @@ TBoss6CrushRock::~TBoss6CrushRock() {}
 #pragma push
 #pragma opt_common_subs off
 void TBoss6CrushRock::run_task() {
-    if (is_falz_alive() == 0) {
+    if (!is_falz_alive()) {
         queue_destruction();
         return;
     }
@@ -109,7 +109,7 @@ void TBoss6CrushRock::run_task() {
 #pragma pop
 
 void TBoss6CrushRock::render() {
-    if (is_falz_alive() != 0) {
+    if (is_falz_alive()) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, angles.y);

@@ -196,7 +196,7 @@ void TQuestListVM::init() {
 }
 
 void TQuestListVM::load_quest_vm() {
-    if (tmp_buf_is_free() != 0) {
+    if (tmp_buf_is_free()) {
         tmp_buffer = tmp_buf_use_req(tmp_buf_owner_name);
         decrypted_quest_buffer = tmp_buffer;
         decompression_capacity = 0x40000;
@@ -322,7 +322,7 @@ void TQuestListVM::process_download_entry() {
             } else if (decrypt_quest_data(file.data + 8, file.size - 8, decrypted_quest_buffer,
                                           decompression_capacity) != 0) {
                 header = (QuestBinHeader *)decrypted_quest_buffer;
-                if (is_downloadable_new_entry(header) != 0) {
+                if (is_downloadable_new_entry(header)) {
                     memcpy(entries[entry_count].title, header->name, 0x20);
                     memcpy(entries[entry_count].description, header->short_description, 0x80);
                     entries[entry_count].episode = header->episode;
@@ -371,7 +371,7 @@ s32 TQuestListVM::is_downloadable_new_entry(QuestBinHeader *header) {
 
 void TQuestListVM::build_download_list() {
     s32 i;
-    if (is_message_ready() != 0) {
+    if (is_message_ready()) {
         if (list_window != NULL) {
             list_window->reset_list();
         } else {
@@ -417,11 +417,11 @@ void TQuestListVM::build_download_list() {
 void TQuestListVM::update_lobby_selection() {
     s32 index;
 
-    if (list_window != NULL && list_window->is_cancelled() != 0) {
+    if (list_window != NULL && list_window->is_cancelled()) {
         set_state(0x10);
         return;
     }
-    if (list_window != NULL && list_window->is_decided() != 0) {
+    if (list_window != NULL && list_window->is_decided()) {
         resume_state = 0xA;
         set_state(8);
         return;
@@ -440,7 +440,7 @@ void TQuestListVM::update_lobby_selection() {
 }
 
 void TQuestListVM::quest_vm_load() {
-    if (tmp_buf_is_free() != 0) {
+    if (tmp_buf_is_free()) {
         tmp_buffer = tmp_buf_use_req(tmp_buf_owner_name);
         set_state(resume_state);
     }
@@ -530,7 +530,7 @@ void TQuestListVM::open_confirm_window() {
 
 void TQuestListVM::handle_confirm_window() {
     if (confirm_window != NULL) {
-        if (confirm_window->is_decided() != 0) {
+        if (confirm_window->is_decided()) {
             switch (confirm_window->get_selected_value()) {
             case 0:
                 confirm_window->close();
@@ -555,7 +555,7 @@ void TQuestListVM::handle_confirm_window() {
                 return;
             }
         }
-        if (confirm_window->is_cancelled() != 0) {
+        if (confirm_window->is_cancelled()) {
             confirm_window->close();
             confirm_window = NULL;
             if (detail_window != NULL) {
@@ -636,7 +636,7 @@ void TQuestListVM::load_downloaded_quest() {
 }
 
 void TQuestListVM::update_close() {
-    if (list_window != NULL && list_window->is_cancelled() != 0) {
+    if (list_window != NULL && list_window->is_cancelled()) {
         if (detail_window != NULL) {
             detail_window->close();
             detail_window = NULL;
@@ -650,7 +650,7 @@ void TQuestListVM::update_close() {
         set_state(5);
         return;
     }
-    if (list_window != NULL && list_window->is_decided() != 0) {
+    if (list_window != NULL && list_window->is_decided()) {
         set_state(0x11);
     }
 }
@@ -662,7 +662,7 @@ void TQuestListVM::close() {
     if (callback != NULL) {
         callback();
     }
-    if (tmp_buf_is_free() == 0) {
+    if (!tmp_buf_is_free()) {
         tmp_buf_release(tmp_buf_owner_name);
     }
     TQuestListVM::reset();
@@ -674,7 +674,7 @@ void TQuestListVM::close_and_destroy() {
     if (callback != NULL) {
         callback();
     }
-    if (tmp_buf_is_free() == 0) {
+    if (!tmp_buf_is_free()) {
         tmp_buf_release(tmp_buf_owner_name);
     }
     queue_destruction();
@@ -689,14 +689,14 @@ void TQuestListVM::invoke_callback_and_queue_destruction() {
 }
 
 void TQuestListVM::wait_for_message() {
-    if (is_message_ready() != 0) {
+    if (is_message_ready()) {
         display_guild_message(0x19, 1);
         set_state(deferred_state);
     }
 }
 
 void TQuestListVM::load_vm() {
-    if (tmp_buf_is_free() == 0) {
+    if (!tmp_buf_is_free()) {
         tmp_buf_release(tmp_buf_owner_name);
     }
     evt2_random_enemies_mode = 0;
@@ -763,7 +763,7 @@ void TQuestListVM::display_guild_message(s32 index, s32 flags) {
 
 int TQuestListVM::is_message_ready() {
     if (owner != NULL) {
-        if (owner->is_message_ready() == 0) {
+        if (!owner->is_message_ready()) {
             return 0;
         }
         return is_decide_pressed() ? 1 : 0;

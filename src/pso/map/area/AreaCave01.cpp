@@ -37,7 +37,7 @@ s32 init_cave1_area(void) {
     } else {
         init_music_sequencer(1);
     }
-    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || (is_quest_active() == 0)) {
+    if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         set_story_flag_or_send_quest_flag(0x1E);
     }
     return 1;

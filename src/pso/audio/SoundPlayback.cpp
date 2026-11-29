@@ -131,7 +131,7 @@ s32 normalize_sound_request(u32 id, const void *actor, const Vec *position, s32 
     m = id & 0xBFFF00FF;
     if (is_sound_enabled() == 1) {
         h = alloc_looping_sound_slot(m, actor, position, r, flags);
-        if (is_special_sound_id(m) != 0) {
+        if (is_special_sound_id(m)) {
             set_sound_slot_special_scale(h, 1.0f);
         }
         return h;
@@ -175,7 +175,7 @@ s32 play_packed_sound_once(u32 id, const Vec *position, s32 offset, s32 options)
     m = id & 0xBFFF00FF;
     if (is_sound_enabled() == 1) {
         h = alloc_one_shot_sound_slot(m, position, r, flags);
-        if (is_special_sound_id(m) != 0) {
+        if (is_special_sound_id(m)) {
             set_sound_slot_special_scale(h, 1.0f);
         }
         return h;
@@ -220,7 +220,7 @@ void load_floor_sound_bank(s32 area) {
                 run_disk_error_check();
                 exec_adx_server();
                 run_frame();
-            } while (sound_control_state.is_ready() == 0);
+            } while (!sound_control_state.is_ready());
             enable_sound_requests(0);
         }
     }
@@ -245,7 +245,7 @@ void wait_for_sound_init() {
         run_disk_error_check();
         exec_adx_server();
         render_tick();
-    } while (is_sound_enabled() == 0);
+    } while (!is_sound_enabled());
 }
 
 SoundControlState sound_control_state;

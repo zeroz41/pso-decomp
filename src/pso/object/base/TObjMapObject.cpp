@@ -67,7 +67,7 @@ void TObjMapObject::run_task() {
 void TObjMapObject::render() {
     f32 range = view_range;
     s32 detail = classify_actor_view_detail(0.5f * range, range, model_radius);
-    if (detail != 0 && is_in_view_depth(30.0f) != 0) {
+    if (detail != 0 && is_in_view_depth(30.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);

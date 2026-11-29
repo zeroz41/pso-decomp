@@ -414,8 +414,8 @@ s32 is_near_zero(f32 value) {
 
 s32 vec_has_nonfinite(Vec *v) {
     bool result = false;
-    if (is_float_nonfinite(v->x) != 0 || is_float_nonfinite(v->y) != 0 ||
-        is_float_nonfinite(v->z) != 0) {
+    if (is_float_nonfinite(v->x) || is_float_nonfinite(v->y) ||
+        is_float_nonfinite(v->z)) {
         result = true;
     }
     return result;

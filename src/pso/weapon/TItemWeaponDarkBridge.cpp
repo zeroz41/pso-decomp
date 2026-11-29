@@ -18,7 +18,7 @@ void TItemWeaponDarkBridge::update_weapon() {
     s16 tp;
     s32 half;
 
-    if (is_current_area_item_enabled() != 0) {
+    if (is_current_area_item_enabled()) {
         tp = owner->get_actor_tp();
         lost = owner_tp - tp;
         if (lost != 0) {

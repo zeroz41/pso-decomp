@@ -122,7 +122,7 @@ void TBoss6MagMine::explode() {
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0 && player->is_locally_controlled() != 0) {
+        if (TBoss6PlotFalz::is_active(player) && player->is_locally_controlled()) {
             Vec v = position;
             subtract_vector(&v, &player->position);
             v.y = 0.0f;
@@ -142,7 +142,7 @@ s32 TBoss6MagMine::is_player_in_range() {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0) {
+        if (TBoss6PlotFalz::is_active(player)) {
             VecCopy(&d, &player->position);
             subtract_vector(&d, &destination);
             d.y = 0.0f;
@@ -213,10 +213,10 @@ void TBoss6MagMine::state_0() {
 
 void TBoss6MagMine::run_task() {
     s32 color;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         return;
     }
-    if (TBoss6PlotFalz::is_boss_active() == 0) {
+    if (!TBoss6PlotFalz::is_boss_active()) {
         state = 4;
     }
     if (TObjEneDD::query_teammate_state() != 0) {

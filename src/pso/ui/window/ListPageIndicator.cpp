@@ -114,14 +114,14 @@ s32 PageIndicator::handle_flip_input() {
     decay_arrow_offset();
     cur = page;
     pad = &controller_input_state.controllers[is_player_input_active(input_port)];
-    if (test_pressed_buttons_packed(pad, 0x30000) == 0) {
+    if (!test_pressed_buttons_packed(pad, 0x30000)) {
         return 0;
     }
     play_sound_effect(0x54100, 0, 0, 0);
-    if (test_pressed_buttons_packed(pad, 0x10000) != 0) {
+    if (test_pressed_buttons_packed(pad, 0x10000)) {
         cur++;
     }
-    if (test_pressed_buttons_packed(pad, 0x20000) != 0) {
+    if (test_pressed_buttons_packed(pad, 0x20000)) {
         cur--;
     }
     if (cur < 0) {
@@ -134,7 +134,7 @@ s32 PageIndicator::handle_flip_input() {
         return 0;
     }
     page = cur;
-    if (test_pressed_buttons_packed(pad, 0x10000) != 0) {
+    if (test_pressed_buttons_packed(pad, 0x10000)) {
         arrow_offset = 1e+01f;
     } else {
         arrow_offset = (-1e+01f);

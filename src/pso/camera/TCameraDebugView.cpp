@@ -23,22 +23,22 @@ void TCameraDebugView::run_task() {
     s16 stick_x = controller_input_state.controllers[2].stick_x;
     s16 stick_y = controller_input_state.controllers[2].stick_y;
     f32 radius;
-    if (test_previous_buttons_packed(pad, 0x100) != 0) {
+    if (test_previous_buttons_packed(pad, 0x100)) {
         debug_printf_at(0xC0014, "PERS = %d", (s32)(0.0054931640625 * fov + 1.0));
-        if (test_pressed_buttons_packed(pad, 0x20000) != 0) {
+        if (test_pressed_buttons_packed(pad, 0x20000)) {
             fov += 0xB6;
         }
-        if (test_pressed_buttons_packed(pad, 0x10000) != 0) {
+        if (test_pressed_buttons_packed(pad, 0x10000)) {
             fov -= 0xB6;
         }
     }
     VecCopy(&focus, &(const Vec &)get_demo_camera_position());
     set_target_pos(&focus);
-    if (test_previous_buttons_packed(pad, 0x200) != 0) {
-        if (test_previous_buttons_packed(pad, 0x10) != 0) {
+    if (test_previous_buttons_packed(pad, 0x200)) {
+        if (test_previous_buttons_packed(pad, 0x10)) {
             distance -= 2.0f;
         }
-        if (test_previous_buttons_packed(pad, 0x20) != 0) {
+        if (test_previous_buttons_packed(pad, 0x20)) {
             distance += 2.0f;
         }
         if (distance < 20.0f) {
@@ -48,7 +48,7 @@ void TCameraDebugView::run_task() {
             distance = 400.0f;
         }
     }
-    if (test_previous_buttons_packed(pad, 0x400) != 0) {
+    if (test_previous_buttons_packed(pad, 0x400)) {
         yaw += stick_x * 3;
         pitch += stick_y * 3;
     }

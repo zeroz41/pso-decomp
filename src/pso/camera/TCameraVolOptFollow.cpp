@@ -105,7 +105,7 @@ TCameraController *TCameraVolOptFollow::create() {
 
 void TCameraVolOptFollow::run_task() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], 0x10000) != 0) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[0], 0x10000)) {
         TCameraFollow::run_task();
     } else {
         update_target_follow();

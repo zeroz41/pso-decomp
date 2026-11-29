@@ -162,10 +162,10 @@ void TWindowSubMag::run_task() {
         update_displayed_item();
         mag = help->get_mag_state();
         slotwin->set_mag_slot_state(help->get_mag_state());
-        if (list->is_cancelled() != 0) {
+        if (list->is_cancelled()) {
             parent->on_submenu_closed();
             state = 0x11;
-        } else if (list->is_decided() != 0) {
+        } else if (list->is_decided()) {
             state = 3;
         }
         break;
@@ -195,9 +195,9 @@ void TWindowSubMag::run_task() {
         card->clear_flag_and_release();
         state = 4;
     case 4:
-        if (card->is_cancelled() != 0) {
+        if (card->is_cancelled()) {
             state = 1;
-        } else if (card->is_decided() != 0) {
+        } else if (card->is_decided()) {
             set_mag_mode(card->get_selected_value());
         }
         break;
@@ -215,18 +215,18 @@ void TWindowSubMag::run_task() {
         list2->clear_decided();
         state = 6;
     case 6:
-        if (list2->is_cancelled() != 0) {
+        if (list2->is_cancelled()) {
             state = 3;
-        } else if (list2->is_decided() != 0) {
+        } else if (list2->is_decided()) {
             state = 7;
         }
         break;
     case 7:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = 5;
-        } else if (TWindowSubItem::is_usable(player) != 0) {
+        } else if (TWindowSubItem::is_usable(player)) {
             slots = count_slots();
             TWindowSubMag::feed_mag(player, list->get_cursor_value(), list2->get_cursor_value());
             state = 8;
@@ -246,7 +246,7 @@ void TWindowSubMag::run_task() {
         }
         break;
     case 9:
-        if (help->are_status_entries_ready() != 0) {
+        if (help->are_status_entries_ready()) {
             state = 10;
         }
         break;
@@ -260,7 +260,7 @@ void TWindowSubMag::run_task() {
             break;
         }
     case 11:
-        if ((f32)timer++ > (3e+01f) && help->are_status_entries_ready() != 0) {
+        if ((f32)timer++ > (3e+01f) && help->are_status_entries_ready()) {
             state = 10;
         }
         break;
@@ -298,7 +298,7 @@ void TWindowSubMag::run_task() {
         state = 15;
     case 15:
         update_mag_help();
-        if (photon->is_cancelled() != 0) {
+        if (photon->is_cancelled()) {
             state = 3;
         } else if (photon->get_active_flag() != 0) {
             state = 3;

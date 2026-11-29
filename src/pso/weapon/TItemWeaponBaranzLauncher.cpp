@@ -35,7 +35,7 @@ void TItemWeaponBaranzLauncher::transform_model_node() { if (get_model_node_coun
 void TItemWeaponBaranzLauncher::emit_marker_effects() {
     Vec pos;
     spin_speed += 0x2AAA;
-    if (is_model_shown() != 0) {
+    if (is_model_shown()) {
         get_joint_position(2, &pos);
         launch_shot(&pos, 0, 0x4FA, 1);
         get_joint_position(3, &pos);

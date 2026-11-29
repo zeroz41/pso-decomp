@@ -47,7 +47,7 @@ void ModelNodePositionCapture::destroy(ModelNodePositionCapture *capture) {
 }
 
 ModelNodePositionCapture *ModelNodePositionCapture::create(const ModelNodePositionEntry *entries, Vec *positions) {
-    if (is_valid(entries) != 0) {
+    if (is_valid(entries)) {
         return new ModelNodePositionCapture(entries, positions);
     }
     return 0;

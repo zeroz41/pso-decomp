@@ -369,7 +369,7 @@ TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
     kill_count = 0;
     apply_item_flags(data);
     box_color = data->get_type_nibble();
-    if (data->is_rare_item() != 0) {
+    if (data->is_rare_item()) {
         set_drop_model(4);
     } else {
         set_drop_model(item_type_drop_models[clamp_s32(get_item_type(), 0, 4)]);
@@ -421,7 +421,7 @@ void TItem::run_task() {
 #pragma pop
 
 void TItem::render() {
-    if (all_parents_unqueued_for_destruction() != 0) {
+    if (all_parents_unqueued_for_destruction()) {
         static void (TItem::*by_mode[4])() = {
             &TItem::render_ground,
             &TItem::render_owned,
@@ -436,9 +436,9 @@ void TItem::render() {
 }
 
 void TItem::render_shadows() {
-    if (all_parents_unqueued_for_destruction() != 0) {
+    if (all_parents_unqueued_for_destruction()) {
         set_shadow_flag();
-        if (get_mode() == ITEM_MODE_EQUIPPED && is_current_area_item_enabled() != 0) {
+        if (get_mode() == ITEM_MODE_EQUIPPED && is_current_area_item_enabled()) {
             set_draw_list_mask(1);
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
@@ -486,7 +486,7 @@ void TItem::update_owned() {}
 
 void TItem::update_timer() {
     rotation.y += 0x200;
-    if (has_interactor() != 0) {
+    if (has_interactor()) {
         s16 timer = pickup_wait_frames;
         if (timer == 900) {
             interactor = 0xFFFF;
@@ -501,7 +501,7 @@ void TItem::update_timer() {
 void TItem::interact(u16 client) {
     u16 id = client;
     if (id != 0xFFFF) {
-        if ((get_player_by_client_id(id))->can_pickup_item_by_id(this) != 0 && has_interactor() == 0) {
+        if ((get_player_by_client_id(id))->can_pickup_item_by_id(this) != 0 && !has_interactor()) {
             TObjCollidable::interact(client);
             G_PickUpItemRequest_6x5A cmd;
             cmd.header.client_id = client;
@@ -611,7 +611,7 @@ void handle_6x5D_drop_stacked_item(G_DropStackedItem_PC_V3_BB_6x5D *cmd) {
 }
 
 void buy_item_for_client(TItemData *data, u16 client) {
-    if (get_player_by_client_id(client)->is_locally_controlled() != 0) {
+    if (get_player_by_client_id(client)->is_locally_controlled()) {
         if ((s32)data->id == -1) {
             data->id = advance_item_id_counter(client);
         }
@@ -629,7 +629,7 @@ void send_buy_shop_item(TItemData *data, u16 client) {
 
 void handle_6x5E_buy_shop_item(G_BuyShopItem_6x5E *cmd) {
     cmd->bswap();
-    if (cmd->header.is_remote() != 0) {
+    if (cmd->header.is_remote()) {
         cmd->item_data.decode_from_network();
         give_item_to_client(cmd->header.client_id, &cmd->item_data);
     }
@@ -959,10 +959,10 @@ u32 TItem::get_usable_action_flags(u32 mask, TObjPlayer *player) {
         player = owner;
     }
     u32 flags = data.calc_action_flags(mask, player);
-    if (test_item_flags(0x200) != 0) {
+    if (test_item_flags(0x200)) {
         flags |= 2;
     }
-    if (flags == 0 && is_at_tekker() != 0) {
+    if (flags == 0 && is_at_tekker()) {
         flags |= 0x10;
         flags &= ~2;
     }
@@ -1004,7 +1004,7 @@ void handle_6x61_activate_item_effect(G_ActivateMagEffect_6x61 *cmd) {
 }
 
 void TItem::send_activate_effect(s32 effect) {
-    if (owner != NULL && get_current_floor_area() != AREA_LOBBY && owner->obj_isState2_324() == 0) {
+    if (owner != NULL && get_current_floor_area() != AREA_LOBBY && !owner->obj_isState2_324()) {
         G_ActivateMagEffect_6x61 cmd;
         cmd.mag_item_id = get_item_id();
         cmd.effect_number = effect;
@@ -1054,7 +1054,7 @@ s32 TItem::has_bonus_stats() {
 }
 
 void TItem::begin_constant_material_color(const NJS_ARGB *color) {
-    if (color != NULL && item_render_state.test_flags_any(ITEM_RENDER_MATERIAL) == 0) {
+    if (color != NULL && !item_render_state.test_flags_any(ITEM_RENDER_MATERIAL)) {
         model_render_flags &= ~0x20;
         model_render_flags |= 0x10;
         set_constant_material(color);
@@ -1063,7 +1063,7 @@ void TItem::begin_constant_material_color(const NJS_ARGB *color) {
 }
 
 void TItem::begin_offset_material_color(const NJS_ARGB *color) {
-    if (color != NULL && item_render_state.test_flags_any(ITEM_RENDER_MATERIAL) == 0) {
+    if (color != NULL && !item_render_state.test_flags_any(ITEM_RENDER_MATERIAL)) {
         model_render_flags &= ~0x10;
         model_render_flags |= 0x20;
         set_constant_material(color);
@@ -1072,7 +1072,7 @@ void TItem::begin_offset_material_color(const NJS_ARGB *color) {
 }
 
 void TItem::end_material_color() {
-    if (item_render_state.test_flags_any(ITEM_RENDER_MATERIAL) != 0) {
+    if (item_render_state.test_flags_any(ITEM_RENDER_MATERIAL)) {
         copy_argb(&model_material_color, &saved_model_draw_color);
         model_render_flags = saved_model_render_flags;
         item_render_state.clear(ITEM_RENDER_MATERIAL);
@@ -1080,14 +1080,14 @@ void TItem::end_material_color() {
 }
 
 void TItem::begin_effect_render() {
-    if (item_render_state.test_flags_any(ITEM_RENDER_EFFECT) == 0) {
+    if (!item_render_state.test_flags_any(ITEM_RENDER_EFFECT)) {
         ::begin_effect_render();
         item_render_state.set(ITEM_RENDER_EFFECT);
     }
 }
 
 void TItem::end_effect_render() {
-    if (item_render_state.test_flags_any(ITEM_RENDER_EFFECT) != 0) {
+    if (item_render_state.test_flags_any(ITEM_RENDER_EFFECT)) {
         ::end_effect_render();
         item_render_state.clear(ITEM_RENDER_EFFECT);
     }
@@ -1095,7 +1095,7 @@ void TItem::end_effect_render() {
 
 void TItem::begin_particle_tev() {
     TItem::begin_effect_render();
-    if (item_render_state.test_flags_any(ITEM_RENDER_PARTICLE_TEV) == 0) {
+    if (!item_render_state.test_flags_any(ITEM_RENDER_PARTICLE_TEV)) {
         setup_particle_tev(0);
         set_texlist(texlist);
         item_render_state.set(ITEM_RENDER_PARTICLE_TEV);
@@ -1103,7 +1103,7 @@ void TItem::begin_particle_tev() {
 }
 
 void TItem::end_particle_tev() {
-    if (item_render_state.test_flags_any(ITEM_RENDER_PARTICLE_TEV) != 0) {
+    if (item_render_state.test_flags_any(ITEM_RENDER_PARTICLE_TEV)) {
         reset_particle_tev();
         set_texlist(texlist);
         item_render_state.clear(ITEM_RENDER_PARTICLE_TEV);
@@ -1113,7 +1113,7 @@ void TItem::end_particle_tev() {
 void TItem::request_particle_indirect_effect() { request_indirect_effect(31); }
 
 void TItem::end_shield_tev() {
-    if (item_render_state.test_flags_any(ITEM_RENDER_SHIELD_TEV) != 0) {
+    if (item_render_state.test_flags_any(ITEM_RENDER_SHIELD_TEV)) {
         reset_particle_tev();
         reset_indirect_tev(1);
         set_texlist(texlist);
@@ -1128,8 +1128,8 @@ void TItem::load_projection_tex(s32 rotation_y) {
 // Hides the item while its owner is hidden or out of the local view.
 void TItem::update_owner_visibility() {
     if (owner != NULL) {
-        if (owner->is_body_collision_inactive() == 0 && is_current_area_item_enabled() == 1
-            && owner->is_flag_20000_set() == 0) {
+        if (!owner->is_body_collision_inactive() && is_current_area_item_enabled() == 1
+            && !owner->is_flag_20000_set()) {
             show();
             return;
         }
@@ -1170,7 +1170,7 @@ s32 TItem::get_name_style() {
 }
 
 s32 TItem::is_model_shown() {
-    if (is_hidden() == 0 && item_model != 0) {
+    if (!is_hidden() && item_model != 0) {
         return 1;
     }
     return 0;
@@ -1302,7 +1302,7 @@ s32 consume_item_by_id(s32 id) {
     s32 count = item->get_amount();
     s32 item_id = item->get_item_id();
     owner->dispatch_action(id, 1);
-    if (owner->is_locally_controlled() != 0) {
+    if (owner->is_locally_controlled()) {
         owner->send_unequip_held_item();
     }
     if (find_item_by_id(item_id) != NULL && count < 2) {
@@ -1404,7 +1404,7 @@ void TItem::update_equipped() {}
 void TItem::snap_to_owner() {}
 
 void TItem::apply_switch_attack(s32 effect) {
-    if (owner != NULL && owner->is_body_collision_inactive() == 0) {
+    if (owner != NULL && !owner->is_body_collision_inactive()) {
         TParticleCtrl *particle = (TParticleCtrl *)spawn_particle_effect_with_flags(&owner->body_center, effect, 0x10);
         if (particle != NULL) {
             particle->set_owner_id(get_owner_client());
@@ -1413,7 +1413,7 @@ void TItem::apply_switch_attack(s32 effect) {
 }
 
 void TItem::notify_owner(s32 sound) {
-    if (owner != NULL && owner->is_body_collision_inactive() == 0) {
+    if (owner != NULL && !owner->is_body_collision_inactive()) {
         play_sound_effect(sound, &owner->position, 0, 0);
     }
 }
@@ -1535,11 +1535,11 @@ void TItem::render_owned() {}
 void TItem::render_following_owner() {}
 
 void TItem::apply_item_flags(TItemData *data) {
-    if (data->is_usable() != 0) {
+    if (data->is_usable()) {
         item_flags |= ITEM_FLAG_KILL_COUNTER;
         kill_count = data->get_packed_value();
     }
-    if (data->is_wrapped() != 0) {
+    if (data->is_wrapped()) {
         item_flags |= ITEM_FLAG_WRAPPED;
     }
 }

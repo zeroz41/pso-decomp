@@ -56,14 +56,14 @@ u32 drain_player_hp(u16 client, u32 damage) {
     s32 hp;
     drained = damage;
     if (client == 0xFFFF || (p = get_player_by_client_id(client)) == NULL ||
-        is_player_in_boss_area(client) == 0) {
+        !is_player_in_boss_area(client)) {
         return 0;
     }
     hp = p->get_actor_hp();
     if (hp < drained) {
         drained = hp;
     }
-    if (p->obj_isState2_324() != 0) {
+    if (p->obj_isState2_324()) {
         return drained;
     }
     hp -= drained;

@@ -89,14 +89,14 @@ s16 udp_input(NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, s16 ifac
         if (e->active == 0) {
             goto next;
         }
-        if (is_addr_unspecified(&e->remoteAddress) != 0) {
+        if (is_addr_unspecified(&e->remoteAddress)) {
             if (e->remoteAddress.family != 0 && e->remoteAddress.family != src->family) {
                 goto next;
             }
         } else if (compare_sockaddr(&e->remoteAddress, src) != 0) {
             goto next;
         }
-        if (is_addr_unspecified(&e->localAddress) != 0) {
+        if (is_addr_unspecified(&e->localAddress)) {
             if (e->localAddress.family != 0 && e->localAddress.family != dst->family) {
                 goto next;
             }
@@ -137,7 +137,7 @@ s16 AT_UDP_Send(s16 id, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst
     if (e->active == 0) {
         return -4;
     }
-    if (is_addr_unspecified(&e->remoteAddress) == 0) {
+    if (!is_addr_unspecified(&e->remoteAddress)) {
         dst = &e->remoteAddress;
     }
     if (e->localAddress.family != 0) {

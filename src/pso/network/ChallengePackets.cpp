@@ -20,7 +20,7 @@
 
 void handle_6x9D_set_challenge_dead_flag(G_SetChallengeDeadFlag_6x9D *command) {
     s32 idx;
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return;
     }
     command->bswap();
@@ -34,7 +34,7 @@ void handle_6x9D_set_challenge_dead_flag(G_SetChallengeDeadFlag_6x9D *command) {
 }
 void send_challenge_dead_flag(s32 index) {
     ChallengeDeadFlagStack stack;
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return;
     }
     if (index < 0 || index >= 4) {
@@ -47,7 +47,7 @@ void send_challenge_dead_flag(s32 index) {
 
 void send_challenge_retry_cmd(s32 choice) {
     G_SelectChallengeModeFailureOption_6x97 packet;
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         build_6x97_packet((u8 *)&packet);
         packet.is_retry = choice;
         packet.client_id = local_client_id;
@@ -58,7 +58,7 @@ void send_challenge_retry_cmd(s32 choice) {
 void handle_6x97_select_challenge_mode_failure_option(G_SelectChallengeModeFailureOption_6x97 *packet) {
     s32 choice;
 
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         bswap_client_id_packet(packet);
         choice = packet->is_retry;
         if ((choice < 0) || (choice > 1)) {
@@ -72,7 +72,7 @@ void handle_6x95_set_challenge_time(G_SetChallengeTime_6x95 *command) {
     s32 idx;
     s32 t;
     s32 r;
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return;
     }
     command->bswap();
@@ -82,7 +82,7 @@ void handle_6x95_set_challenge_time(G_SetChallengeTime_6x95 *command) {
     if (idx < 0 || idx >= 4) {
         return;
     }
-    if (is_challenge_time_invalid(r) != 0) {
+    if (is_challenge_time_invalid(r)) {
         t = encode_challenge_time(0x8C9F);
     }
     challenge_mode_state.client_time_records[idx] = t;
@@ -97,7 +97,7 @@ void send_challenge_time(s32 clear_time) {
 }
 
 void handle_6x8A_show_challenge_time_records_window(G_ShowChallengeTimeRecordsWindow_6x8A *command) {
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return;
     }
     command->bswap();
@@ -117,7 +117,7 @@ void send_challenge_with_value(TChallenge *challenge, s32 window_mode) {
 void handle_6x7C_set_challenge_records(G_SetChallengeRecords_V3_6x7C *command) {
     s32 id;
     ChallengeClientRecords *rec;
-    if (is_challenge_mode() == 0) {
+    if (!is_challenge_mode()) {
         return;
     }
     command->bswap();
@@ -148,7 +148,7 @@ void TChallenge::send_6x7c_reset() {
 
 void send_own_challenge_records(void) {
     ChallengeClientRecords *own;
-    if (is_challenge_mode() != 0) {
+    if (is_challenge_mode()) {
         own = &challenge_mode_state.client_records[local_client_id];
         if (get_character_save_record(0xFFFF) != NULL) {
             own->records = get_character_save_record(0xFFFF)->challenge;

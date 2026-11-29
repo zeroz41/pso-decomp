@@ -49,10 +49,10 @@ void TWindowGetComCard::run_task() {
     switch (state) {
     case 0:
     case 1:
-        if (((TWindowMessagePage *)(message))->is_message_window_ready() != 0) {
+        if (((TWindowMessagePage *)(message))->is_message_window_ready()) {
             state = 2;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
             message->complete_reveal();
             state = 2;
         }
@@ -69,11 +69,11 @@ void TWindowGetComCard::run_task() {
         confirmation->clear_flag_and_release();
         state = 3;
     case 3:
-        if (confirmation->is_cancelled() != 0) {
+        if (confirmation->is_cancelled()) {
             remove_first_received_card();
             queue_destruction();
             state = 6;
-        } else if (confirmation->is_decided() != 0) {
+        } else if (confirmation->is_decided()) {
             s32 r = confirmation->get_selected_value();
             if (r == 0) {
                 state = 4;
@@ -91,14 +91,14 @@ void TWindowGetComCard::run_task() {
             remove_first_received_card();
             queue_destruction();
             state = 6;
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) != 0 ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
+                   test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = 2;
         }
         break;
     case 5:
-        if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+        if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
             remove_first_received_card();
             queue_destruction();
             state = 6;
@@ -121,7 +121,7 @@ TWindowGetComCard::~TWindowGetComCard() {
     }
     TWindowCtrl::show_client_lock_on_window(local_client_id);
     TWindowCtrl::enable_client_main_menu(local_client_id);
-    if ((TWindowCtrl::is_chat_window_in_use() == 0) && ((player = get_player_by_client_id(local_client_id)) != NULL)) {
+    if (!TWindowCtrl::is_chat_window_in_use() && ((player = get_player_by_client_id(local_client_id)) != NULL)) {
         player->init_parts();
     }
 }

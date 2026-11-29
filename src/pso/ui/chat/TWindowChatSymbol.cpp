@@ -256,7 +256,7 @@ void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, saddr player)
 }
 
 void TWindowChatSymbol::update_visibility() {
-    if (((s32) this->always_visible == 0) && (selected_preset == NULL || is_symbol_chat_preset_in_use(selected_preset) == 0)) {
+    if (((s32) this->always_visible == 0) && (selected_preset == NULL || !is_symbol_chat_preset_in_use(selected_preset))) {
         this->disallow_rendering();
         return;
     }

@@ -42,7 +42,7 @@ s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
             if (target == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(target) != 0 && target != owner) {
+            if (obj_is_hit_receivable(target) && target != owner) {
                 DirectAttackPayload hit = {0, 0.0f};
                 hit.power = TObjEneDarkGunner::get_int_parameter(3);
                 target->receive_direct_attack(owner, hit, NULL, -1, -1);
@@ -81,7 +81,7 @@ TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *star
     init_collision_body_parts(this, dark_gunner_shot_collision_body, 1);
     bodies->radius = 0.75f * dark_gunner_shot_speed;
     owner_id = owner->get_entity_id();
-    trail_particle_id = owner->is_death_gunner() != 0 ? 0xDA : 0xD5;
+    trail_particle_id = owner->is_death_gunner() ? 0xDA : 0xD5;
     room = owner->room;
     VecCopy(&position, start);
     VecCopy(&velocity, target);

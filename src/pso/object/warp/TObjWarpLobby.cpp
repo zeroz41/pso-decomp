@@ -113,11 +113,11 @@ void TObjWarpLobby::run_task() {
         beam_frame = 0.0f;
     }
     beam_phase += 336.0f;
-    if ((find_warp_player_in_range(this, (u16)local_client_id, warp_range) != NULL) && (is_warp_enabled() != 0)) {
-        if ((menu_window == NULL) && (TLobby::is_idle() != 0)) {
+    if ((find_warp_player_in_range(this, (u16)local_client_id, warp_range) != NULL) && is_warp_enabled()) {
+        if ((menu_window == NULL) && TLobby::is_idle()) {
             open_lobby_menu();
         }
-        if ((menu_window != NULL) && (menu_window->is_decided() != 0)) {
+        if ((menu_window != NULL) && menu_window->is_decided()) {
             selected_menu_value = menu_window->get_selected_value();
             if (menu_window != NULL) {
                 menu_window->queue_destruction();

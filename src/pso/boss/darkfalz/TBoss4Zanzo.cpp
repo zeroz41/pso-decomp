@@ -227,7 +227,7 @@ void TBoss4Type2::run_death_reaction() {
 void TBoss4Type2::run_task() {
     void (TBoss4Type2::*fn)();
 
-    if (owner->is_floor_leader() != 0) {
+    if (owner->is_floor_leader()) {
         fn = boss4_type2_action_table[action].update_idle;
         if (fn != 0) {
             (this->*fn)();
@@ -493,7 +493,7 @@ void TBoss4Type2::find_target_pos(Vec *out) {
         if (p == NULL) {
             continue;
         }
-        if (is_player_in_boss_area(p->get_entity_id()) == 0) {
+        if (!is_player_in_boss_area(p->get_entity_id())) {
             continue;
         }
         {
@@ -619,7 +619,7 @@ void TBoss4Type2::spawn_bishi_around_players() {
     b.entry.room = 1;
     for (i = 0; i < registered_player_count; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (pl != 0 && is_player_in_boss_area(pl->get_entity_id()) != 0) {
+        if (pl != 0 && is_player_in_boss_area(pl->get_entity_id())) {
             for (j = 0; j < 3; j++) {
                 if (owner->alloc_child_ids(&b.entry.enemy_index, &b.entry.id) != 0) {
                     VecCopy(&b.entry.position, &pl->position);

@@ -88,7 +88,7 @@ void TBoss6Demo15_TYPE2_WAIT::check_any_player_near() {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(p) != 0) {
+        if (TBoss6PlotFalz::is_active(p)) {
             VecCopy(&v, &position);
             subtract_vector(&v, &p->position);
             v.y = 0.0f;

@@ -113,7 +113,7 @@ void TWindowBase::snap_to(f32 *pos) {
 #pragma push
 #pragma fp_contract on
 s32 TWindowBase::is_open_and_unblocked() {
-    if (this->is_closed() != 0) {
+    if (this->is_closed()) {
         return 0;
     }
     return (s32) ((u32) __cntlzw(this->window_flags & 4) >> 5);
@@ -235,18 +235,18 @@ s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, 
 }
 
 TWindowFukidasi *TWindowFukidasi::find_overlapping_balloon(const f32 *position, const f32 *size, TWindowFukidasi *first) {
-    if (is_bit8_set() == 0) {
+    if (!is_bit8_set()) {
         return NULL;
     }
-    if (is_overlapped() != 0) {
+    if (is_overlapped()) {
         return NULL;
     }
-    if (this->is_open_and_unblocked() == 0) {
+    if (!this->is_open_and_unblocked()) {
         return NULL;
     }
     for (TWindowFukidasi *p = first; p != NULL; p = static_cast<TWindowFukidasi *>(p->m_next)) {
-        if (p->is_bit8_set() != 0 && p->is_overlapped() == 0 &&
-            p->is_open_and_unblocked() != 0 && p != this &&
+        if (p->is_bit8_set() && !p->is_overlapped() &&
+            p->is_open_and_unblocked() && p != this &&
             (get_visible_flag() == 0 || p->get_visible_flag() == 0) &&
             is_balloon_overlapping(p, position, size)) {
             return p;
@@ -788,7 +788,7 @@ void TWindowBase::update_open_close() {
     }
     state_flags = window_flags;
     if (!(state_flags & 2)) {
-        if ((state_flags & 0x10) && (is_closed() != 0)) {
+        if ((state_flags & 0x10) && is_closed()) {
             this->queue_destruction();
         }
     } else if (state_flags & 1) {

@@ -401,7 +401,7 @@ void TObjDFTenchuFuru::run_task() {
     if (effect != NULL) {
         effect->set_position(&pos);
     }
-    if (--timer < 0 || (TBoss4DarkFalz::is_active() == 0 && TBoss4DarkFalz::is_state_ready() == 0)) {
+    if (--timer < 0 || (!TBoss4DarkFalz::is_active() && !TBoss4DarkFalz::is_state_ready())) {
         queue_destruction();
     }
 }
@@ -432,7 +432,7 @@ void TObjDFRecover::run_task() {
     TObjPlayer *target;
     TParticleCtrl *emitter;
     u16 id;
-    if (TBoss4DarkFalz::is_state_ready() == 0) {
+    if (!TBoss4DarkFalz::is_state_ready()) {
         queue_destruction();
         return;
     }
@@ -623,14 +623,14 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     DirectAttackPayload hit;
     s32 i;
     TObjPlayer *p;
-    if (TBoss4DarkFalz::is_state_ready() == 0) {
+    if (!TBoss4DarkFalz::is_state_ready()) {
         return;
     }
     hit.kind = 0x11;
     hit.power = 0.0f;
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && is_player_in_boss_area(p->get_entity_id()) != 0 &&
+        if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
             !(p->appearance.classFlags & CLASS_FLAG_ANDROID) &&
             !(xyz_distance(&pos, &p->position) > 20.0f)) {
             DirectAttackPayload h = hit;
@@ -730,7 +730,7 @@ void TObjDFHorming::run_task() {
     {
         s32 id = find_nearest_visible_player(this, NULL, 7.5f);
         if (id != 0xFFFF && (p = get_player_by_client_id(id)) != NULL) {
-            if (is_boss_active() != 0) {
+            if (is_boss_active()) {
                 s.kind = 0;
                 s.power = damage;
                 {
@@ -836,7 +836,7 @@ TObjDFYutai::~TObjDFYutai() {}
 #pragma opt_common_subs off
 void TObjDFYutai::run_task() {
     f32 progress;
-    if (is_player_in_boss_area(player_id) == 0) {
+    if (!is_player_in_boss_area(player_id)) {
         queue_destruction();
         return;
     }
@@ -862,7 +862,7 @@ void TObjDFYutai::render() {
     f32 s;
     f32 w;
     p = get_player_by_client_id(player_id);
-    if (p == NULL || is_player_in_boss_area(player_id) == 0) {
+    if (p == NULL || !is_player_in_boss_area(player_id)) {
         return;
     }
     s = yutai_scale_range.lerp(t);

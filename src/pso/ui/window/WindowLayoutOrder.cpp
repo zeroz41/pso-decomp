@@ -24,7 +24,7 @@ void TWindowBase::bring_to_front() {
     TWindowBase *n;
     f32 lim;
     f32 t;
-    if (has_window_task_root() != 0) {
+    if (has_window_task_root()) {
         this->get_scale();
         window_depth_order_cursor -= -0.3f;
         lim = this->draw_depth;
@@ -44,7 +44,7 @@ void TWindowBase::resort_window_order() {
     f32 scale;
 
     this->draw_depth = -1.3f;
-    if (has_window_task_root() != 0 && m_prev != this) {
+    if (has_window_task_root() && m_prev != this) {
     g = m_up;
     if (g->m_down == this) {
         g->m_down = m_next;

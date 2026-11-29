@@ -30,7 +30,7 @@ s32 is_xz_nonfinite(f32 *xz) {
     u8 result;
 
     result = 0;
-    if ((is_float_nonfinite(xz[0]) != 0) || (is_float_nonfinite(xz[1]) != 0)) {
+    if (is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1])) {
         result = 1;
     }
     return result;
@@ -40,7 +40,7 @@ s32 has_nonfinite_position(f32 *xz) {
     int result;
 
     result = 0;
-    if ((is_float_nonfinite(xz[0]) != 0) || (is_float_nonfinite(xz[1]) != 0)) {
+    if (is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1])) {
         result = 1;
     }
     return (u8) result;

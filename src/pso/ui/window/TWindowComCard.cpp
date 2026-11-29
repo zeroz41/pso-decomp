@@ -109,7 +109,7 @@ TWindowComCard *TWindowSubComCard::create_com_card_window(const NJS_POINT2 *posi
     if (own_card == NULL) {
         return 0;
     }
-    if (is_guild_card_invalid(own_card) != 0) {
+    if (is_guild_card_invalid(own_card)) {
         own_card->clear_and_fill_from_char(local_client_id);
     }
     return new TWindowComCard(position, own_card);
@@ -178,7 +178,7 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
         n = 0xA;
     }
     TWindowDuelResult::set_default_status(t10, get_section_id_name(n));
-    if (card->is_own_card() != 0) {
+    if (card->is_own_card()) {
         id = card->get_card_id();
         if (id == 0) {
             t4->flags |= 2;

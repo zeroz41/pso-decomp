@@ -92,7 +92,7 @@ void TItemTexLoad::run_task() {
         switch (ADXF_GetStat(m_archive_handle)) {
         case 3:
             ADXF_Close(m_archive_handle);
-            if (tmp_buf_is_free() != 0) load_texture_archive();
+            if (tmp_buf_is_free()) load_texture_archive();
             else m_state = 3;
             break;
         case 1:
@@ -104,7 +104,7 @@ void TItemTexLoad::run_task() {
         }
         }
     } else if (m_state == 3) {
-        if (tmp_buf_is_free() != 0) load_texture_archive();
+        if (tmp_buf_is_free()) load_texture_archive();
     }
 }
 

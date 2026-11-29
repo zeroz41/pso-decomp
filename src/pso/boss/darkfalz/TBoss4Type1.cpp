@@ -289,7 +289,7 @@ void apply_tenchu_hits(TObject *source) {
         if (player == NULL) {
             continue;
         }
-        if (is_player_in_boss_area(player->get_entity_id()) == 0) {
+        if (!is_player_in_boss_area(player->get_entity_id())) {
             continue;
         }
         target = TBoss4Type2::tenchu_furu_array;
@@ -414,7 +414,7 @@ void TBoss4Type1::run_death_reaction() {
 #pragma opt_common_subs off
 void TBoss4Type1::run_task() {
     void (TBoss4Type1::*act)();
-    if (owner->is_floor_leader() != 0) {
+    if (owner->is_floor_leader()) {
         act = boss4_type1_states[state].update_idle;
         if (act) {
             (this->*act)();
@@ -765,7 +765,7 @@ void TBoss4Type1::pick_target_position(Vec *out) {
         if (p == NULL) {
             continue;
         }
-        if (is_player_in_boss_area(p->get_entity_id()) == 0) {
+        if (!is_player_in_boss_area(p->get_entity_id())) {
             continue;
         }
         {

@@ -36,7 +36,7 @@ void TTecDeband::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
     hit.kind = 0xA;
     hit.power = params.power;
-    if (player->is_script_controlled() == 0) {
+    if (!player->is_script_controlled()) {
         player->receive_direct_attack(source, hit, 0, 0xA, -1);
         if (!is_split_screen()) {
             TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 0xA);
@@ -77,7 +77,7 @@ void TTecDeband::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if ((TObject::is_parents_unqueued(member) != 0) && (TObjCollidable::is_valid_and_active(member) != 0)) {
+                    if (TObject::is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }

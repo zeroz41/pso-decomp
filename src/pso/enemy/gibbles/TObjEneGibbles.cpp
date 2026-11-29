@@ -363,7 +363,7 @@ void TObjEneGibbles::render() {
         case 1:
         case 2:
         case 10:
-            if (this->fade.has_visible_opacity() != 0) {
+            if (this->fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -443,10 +443,10 @@ void TObjEneGibbles::refresh_target() {
         target = NULL;
         return;
     }
-    if (is_actor_cadence_frame(0x1E) == 0) {
+    if (!is_actor_cadence_frame(0x1E)) {
         return;
     }
-    if (test_actor_flags(0x10) != 0) {
+    if (test_actor_flags(0x10)) {
         u16 best_id;
         s32 i;
         TObjPlayer *p;
@@ -460,7 +460,7 @@ void TObjEneGibbles::refresh_target() {
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(p) != 0 && p != (TObjChara *)this) {
+            if (TObjCollidable::is_valid_and_active(p) && p != (TObjChara *)this) {
                 id = p->get_entity_id();
                 if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x02000800)) {
                     VecCopy(&v, &p->body_center);
@@ -597,7 +597,7 @@ s32 TObjEneGibbles::update_movement_status() {
 void TObjEneGibbles::run_idle_action() {
     switch (this->mode) {
     case 0:
-        if (fade.has_visible_opacity() != 0) {
+        if (fade.has_visible_opacity()) {
             this->mode = 0xA;
             this->phase = 0;
             this->requested_action = 0;
@@ -671,7 +671,7 @@ void TObjEneGibbles::state_appear() {
         apply_actor_gravity(this, NULL, 0.0f);
         break;
     case 1:
-        if (is_passing_frame(8.0f) != 0) {
+        if (is_passing_frame(8.0f)) {
             this->phase = 2;
             spawn_ground_contact_effect();
             play_sound_effect(this->resolve_sound_id(0x3A82F), &position, 0, 0);
@@ -790,7 +790,7 @@ void TObjEneGibbles::update_death_sequence() {
         } else {
             this->frame = 22.0f;
         }
-        if (is_passing_frame((this->frame_count - 1.0f) - this->play_speed) != 0) {
+        if (is_passing_frame((this->frame_count - 1.0f) - this->play_speed)) {
             this->jump_height = 0.0f;
             this->jump_speed = 0.0f;
             switch (landing_damage_players()) {
@@ -807,7 +807,7 @@ void TObjEneGibbles::update_death_sequence() {
         }
         break;
     case 3:
-        if (is_passing_frame((this->frame_count - 1.0f) - this->play_speed) != 0) {
+        if (is_passing_frame((this->frame_count - 1.0f) - this->play_speed)) {
             this->status_flags &= 0xFFFF0000;
             this->status_flags |= 4;
         }
@@ -979,7 +979,7 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(p) != 0 && p->get_entity_id() < 0x1000) {
+            if (TObjCollidable::is_valid_and_active(p) && p->get_entity_id() < 0x1000) {
                 d = horizontal_distance_squared(&p->body_center, &v);
                 if (d <= gibbles_combat_stat_entries[0]->get_damage_radius() * gibbles_combat_stat_entries[0]->get_damage_radius()) {
                     a.kind = 0;
@@ -999,7 +999,7 @@ s32 TObjEneGibbles::landing_damage_players() {
 
     for (i = 0; i < entity_table_count; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(pl) != 0 && pl->get_entity_id() < 0x1000U) {
+        if (TObjCollidable::is_valid_and_active(pl) && pl->get_entity_id() < 0x1000U) {
             f32 dist = horizontal_distance_squared(&pl->body_center, &position);
             if (dist <= gibbles_combat_stat_entries[1]->get_damage_radius() * gibbles_combat_stat_entries[1]->get_damage_radius()) {
                 DirectAttackPayload attack;
@@ -1154,14 +1154,14 @@ void TObjEneGibbles::state_attack() {
         break;
     case 1:
         requested_action = 2;
-        if (is_passing_frame(5.0f) != 0) {
+        if (is_passing_frame(5.0f)) {
             phase = 2;
             play_sound_effect(resolve_sound_id(0x3AD34), &position, 0, 0);
         }
         break;
     case 2:
         requested_action = 2;
-        if (is_passing_frame(8.0f) != 0) {
+        if (is_passing_frame(8.0f)) {
             slam_damage_players(0x1F);
         } else {
             attack_from_joint_31(0, 0.0f);
@@ -1169,21 +1169,21 @@ void TObjEneGibbles::state_attack() {
         if (13.0f <= frame && frame <= 19.0f) {
             attack_stub();
         }
-        if (is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(15.0f)) {
             phase = 3;
         }
         break;
     case 3:
         requested_action = 2;
         move_with_wall_slide(this);
-        if (is_passing_frame(19.0f) != 0) {
+        if (is_passing_frame(19.0f)) {
             phase = 4;
             play_sound_effect(resolve_sound_id(0x3AD34), &position, 0, 0);
         }
         break;
     case 4:
         requested_action = 2;
-        if (is_passing_frame(23.0f) != 0) {
+        if (is_passing_frame(23.0f)) {
             slam_damage_players(0x35);
         } else {
             attack_from_joint_53(0, 0.0f);
@@ -1191,21 +1191,21 @@ void TObjEneGibbles::state_attack() {
         if (24.0f <= frame && frame <= 34.0f) {
             attack_stub();
         }
-        if (is_passing_frame(31.0f) != 0) {
+        if (is_passing_frame(31.0f)) {
             phase = 5;
         }
         break;
     case 5:
         requested_action = 2;
         move_with_wall_slide(this);
-        if (is_passing_frame(38.0f) != 0) {
+        if (is_passing_frame(38.0f)) {
             phase = 6;
             play_sound_effect(resolve_sound_id(0x3AD34), &position, 0, 0);
         }
         break;
     case 6:
         requested_action = 2;
-        if (is_passing_frame(40.0f) != 0) {
+        if (is_passing_frame(40.0f)) {
             slam_damage_players(0x1F);
         } else {
             attack_from_joint_31(0, 0.0f);
@@ -1213,7 +1213,7 @@ void TObjEneGibbles::state_attack() {
         if (43.0f <= frame && frame <= 54.0f) {
             attack_stub();
         }
-        if (is_passing_frame((frame_count - 1.0f) - play_speed) != 0) {
+        if (is_passing_frame((frame_count - 1.0f) - play_speed)) {
             requested_action = 0;
             phase = 7;
             resetTimer = (s16)gibbles_ai_parameters->attack_recovery;
@@ -1273,10 +1273,10 @@ void TObjEneGibbles::state_punch() {
         if (!(actorFlags & 0x800000)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
-        if (is_passing_frame(10.0f) != 0) {
+        if (is_passing_frame(10.0f)) {
             play_sound_effect(resolve_sound_id(0x3A82D), &body_center, 0, 0);
         }
-        if (is_passing_frame(24.0f) != 0) {
+        if (is_passing_frame(24.0f)) {
             phase = 2;
         }
         if (phase == 1) {
@@ -1382,7 +1382,7 @@ void TObjEneGibbles::state_jump_attack() {
                 jump_speed -= 0.5f;
             }
         }
-        if (is_passing_frame(frame_count - 1.0f - play_speed) != 0) {
+        if (is_passing_frame(frame_count - 1.0f - play_speed)) {
             phase = 3;
             jump_height = 0.0f;
             switch (landing_damage_players()) {
@@ -1405,7 +1405,7 @@ void TObjEneGibbles::state_jump_attack() {
         if (!(actorFlags & 0x800000)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
-        if (is_passing_frame(frame_count - 1.0f - play_speed) != 0) {
+        if (is_passing_frame(frame_count - 1.0f - play_speed)) {
             actorFlags &= ~0x200000;
             enemy_set_heading_velocity(0.0f, this, rotation.y);
             status_flags &= ~0x100;
@@ -1436,7 +1436,7 @@ int TObjEneGibbles::test_flag_256() {
             if (pl != NULL && !(pl->actorFlags & 0x800)
                 && TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f
                 && angle_difference_abs(this->rotation.y, (s32) (10430.38043493439 * atan2_float(v.x, v.z))) < 0x2AAA
-                && pl->test_action_mask(0xE0) != 0) {
+                && pl->test_action_mask(0xE0)) {
                 VecCopy(&v, &body_center);
                 subtract_vector(&v, &pl->body_center);
                 if (angle_difference_abs(pl->rotation.y, (s32) (10430.38043493439 * atan2_float(v.x, v.z))) < 0x2AAA) {
@@ -1483,10 +1483,10 @@ void TObjEneGibbles::state_guard() {
         play_sound_effect(this->resolve_sound_id(0x3A330), &position, 0, 0);
         break;
     case 1:
-        if (this->is_passing_frame(5.0f) != 0) {
+        if (this->is_passing_frame(5.0f)) {
             this->armor_state = 0x107;
         }
-        if (this->is_passing_frame(12.0f) != 0) {
+        if (this->is_passing_frame(12.0f)) {
             this->actorFlags &= 0xFBFFFEFF;
             this->status_flags &= ~0x20;
             if (this->test_flag_256() != 0) {
@@ -1724,7 +1724,7 @@ void TObjEneGibbles::update_shadow_height() {
 void TObjEneGibbles::run_task_stub() {}
 
 void TObjEneGibbles::play_ground_contact_sound() {
-    if (is_passing_frame(7.0f) != 0 || is_passing_frame(20.0f) != 0) {
+    if (is_passing_frame(7.0f) || is_passing_frame(20.0f)) {
         if (spawn_ground_impact_effects(&position, 3.0f) != 0) {
             ::play_ground_contact_sound(&position);
             return;
@@ -1734,7 +1734,7 @@ void TObjEneGibbles::play_ground_contact_sound() {
 }
 
 void TObjEneGibbles::play_distance_sound() {
-    if (is_passing_frame(8.0f) != 0) {
+    if (is_passing_frame(8.0f)) {
         if (spawn_ground_impact_effects(&position, 3.0f) != 0) {
             ::play_ground_contact_sound(&position);
             return;
@@ -1742,7 +1742,7 @@ void TObjEneGibbles::play_distance_sound() {
         play_sound_effect(resolve_sound_id(0x3A83D), &position, 0, 0);
         return;
     }
-    if (is_passing_frame(23.0f) != 0) {
+    if (is_passing_frame(23.0f)) {
         if (spawn_ground_impact_effects(&position, 3.0f) != 0) {
             ::play_ground_contact_sound(&position);
             return;
@@ -1750,7 +1750,7 @@ void TObjEneGibbles::play_distance_sound() {
         play_sound_effect(resolve_sound_id(0x3A83E), &position, 0, 0);
         return;
     }
-    if (is_passing_frame(40.0f) != 0) {
+    if (is_passing_frame(40.0f)) {
         if (spawn_ground_impact_effects(&position, 3.0f) != 0) {
             ::play_ground_contact_sound(&position);
             return;

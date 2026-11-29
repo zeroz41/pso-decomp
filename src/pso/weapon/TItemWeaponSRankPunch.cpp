@@ -45,7 +45,7 @@ void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start,
 }
 
 void TItemShootSRankPunch::render() {
-    if ((is_owner_alive() != 0) && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
+    if (is_owner_alive() && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
         push_matrix();
         set_texlist(texture_list);
         post_translate_matrix(&m_pos.x);
@@ -110,7 +110,7 @@ void TItemWeaponSRankPunch::transform_model_node() {
     NJS_OBJECT *p;
     switch (get_model_node_counter()) {
     case 1:
-        if (flags.test_flags_any(2) == 0) {
+        if (!flags.test_flags_any(2)) {
             if (flags.test_flags_any(1)) {
                 p = second_model;
             } else {
@@ -172,7 +172,7 @@ void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
 
 
 NJS_OBJECT *get_punch_shot_model(TItemWeaponSRankPunch *punch) {
-    if (punch->flags.test_flags_any(4) != 0) {
+    if (punch->flags.test_flags_any(4)) {
         return punch->second_model;
     }
     return punch->model_data[1];

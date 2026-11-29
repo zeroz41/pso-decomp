@@ -41,7 +41,7 @@ static const NJS_POINT2 save_ch_cr_message_window_size = {548.0f, 220.0f};
 
 void TSaveChCr::destroy_if_keyboard_idle() { if (this->timer == 0) { queue_destruction(); request_queued_main_phase(); } }
 void TSaveChCr::enter_close_state() { close_window(); }
-void TSaveChCr::save_if_dirty() { if (is_confirm_pressed() != 0) { set_state(4); } }
+void TSaveChCr::save_if_dirty() { if (is_confirm_pressed()) { set_state(4); } }
 void TSaveChCr::close_and_advance_to_3() { close_and_advance(3); }
 void TSaveChCr::update_save_status() {
     s32 result;

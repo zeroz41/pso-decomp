@@ -79,7 +79,7 @@ void TWindowMakeTeam::run_task() {
         if (m_menu->get_flag() != 0) {
             this->flags |= 2;
             this->state = 11;
-        } else if (m_menu->is_open() != 0) {
+        } else if (m_menu->is_open()) {
             set_state(m_menu->update_selected_entry());
         }
         break;
@@ -94,11 +94,11 @@ void TWindowMakeTeam::run_task() {
         this->state = 4;
     }
     case 4:
-        if (keyboard->is_cancelled() != 0) {
+        if (keyboard->is_cancelled()) {
             m_menu->set_entry_string_by_id(name, 0);
             this->state = 1;
         }
-        if (keyboard->is_confirmed() != 0) {
+        if (keyboard->is_confirmed()) {
             s32 n;
             delete[] name;
             name = keyboard->realloc_buffer();
@@ -119,11 +119,11 @@ void TWindowMakeTeam::run_task() {
         this->state = 6;
     }
     case 6:
-        if (keyboard->is_cancelled() != 0) {
+        if (keyboard->is_cancelled()) {
             m_menu->set_entry_string_by_id(comment, 1);
             this->state = 1;
         }
-        if (keyboard->is_confirmed() != 0) {
+        if (keyboard->is_confirmed()) {
             s32 n;
             delete[] comment;
             comment = keyboard->realloc_buffer();
@@ -138,9 +138,9 @@ void TWindowMakeTeam::run_task() {
         sub_menu = create_entry_menu_window();
         this->state = 8;
     case 8:
-        if (sub_menu->is_cancelled() != 0) {
+        if (sub_menu->is_cancelled()) {
             this->state = 1;
-        } else if (sub_menu->is_decided() != 0) {
+        } else if (sub_menu->is_decided()) {
             this->mode = sub_menu->get_selected_value();
             m_menu->set_entry_string_by_id(TWindowMakeTeam::get_mode_label(this->mode), 2);
             send_state();
@@ -151,9 +151,9 @@ void TWindowMakeTeam::run_task() {
         sub_menu = create_status_menu_window();
         this->state = 10;
     case 10:
-        if (sub_menu->is_cancelled() != 0) {
+        if (sub_menu->is_cancelled()) {
             this->state = 1;
-        } else if (sub_menu->is_decided() != 0) {
+        } else if (sub_menu->is_decided()) {
             this->selected_value = sub_menu->get_selected_value();
             m_menu->set_entry_string_by_id(TWindowMakeTeam::get_value_label(this->selected_value), 3);
             this->state = 1;

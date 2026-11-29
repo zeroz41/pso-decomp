@@ -96,8 +96,8 @@ void TObjBagWarnWin::open_message_window() {
 void TObjBagWarnWin::run_task() {
     s32 remaining;
     if (message_window == NULL) {
-        if (has_window_task_root() != 0) {
-            if (should_show_warning() != 0) {
+        if (has_window_task_root()) {
+            if (should_show_warning()) {
                 remaining = open_delay - 1;
                 open_delay = remaining;
                 if (remaining < 0) {
@@ -110,7 +110,7 @@ void TObjBagWarnWin::run_task() {
                 open_message_window();
             }
         }
-    } else if (should_show_warning() == 0) {
+    } else if (!should_show_warning()) {
         message_window->close();
         message_window = NULL;
         open_delay = 0x1E;
@@ -149,7 +149,7 @@ s32 TObjBagWarnWin::should_show_warning() {
 }
 
 TObjBagWarnWin4P *create_bag_warn_window_4p(TObject *parent) {
-    if (is_map_visible() == 0) {
+    if (!is_map_visible()) {
         return new TObjBagWarnWin4P(parent);
     }
     return NULL;
@@ -176,8 +176,8 @@ void TObjBagWarnWin4P::create_window() {
 void TObjBagWarnWin4P::run_task() {
     s32 remaining;
     if (message_window == NULL) {
-        if (has_window_task_root() != 0) {
-            if (check_can_open() != 0) {
+        if (has_window_task_root()) {
+            if (check_can_open()) {
                 remaining = open_delay - 1;
                 open_delay = remaining;
                 if (remaining < 0) {
@@ -190,7 +190,7 @@ void TObjBagWarnWin4P::run_task() {
                 create_window();
             }
         }
-    } else if (check_can_open() == 0) {
+    } else if (!check_can_open()) {
         message_window->close();
         message_window = NULL;
         open_delay = 0x1E;
@@ -203,24 +203,24 @@ s32 TObjBagWarnWin4P::check_can_open() {
 
     for (i = 0; i < 4; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
-        if (player != NULL && TWindowCtrl::has_player_active_menu(player->get_entity_id()) != 0) {
+        if (player != NULL && TWindowCtrl::has_player_active_menu(player->get_entity_id())) {
             return 0;
         }
     }
     for (i = 0; i < 4; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
-        if (player != NULL && TWindowCtrl::is_slot_visible(player->get_entity_id()) != 0) {
+        if (player != NULL && TWindowCtrl::is_slot_suppressed(player->get_entity_id())) {
             return 0;
         }
     }
-    if (THunterGuildWarning::is_active() != 0) {
+    if (THunterGuildWarning::is_active()) {
         return 0;
     }
     CharacterSaveRecord *record;
     i = 0;
     j = 0;
     do {
-        if ((get_player_by_client_id(j) != NULL) && ((record = get_character_save_record(j)) != NULL) && (record->is_bank_full() != 0)) {
+        if ((get_player_by_client_id(j) != NULL) && ((record = get_character_save_record(j)) != NULL) && record->is_bank_full()) {
             i = 1;
         }
         j += 1;

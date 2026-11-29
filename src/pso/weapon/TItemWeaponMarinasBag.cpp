@@ -9,7 +9,7 @@
 void TItemWeaponMarinasBag::emit_marker_effects() {
     Vec pos;
 
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         get_joint_position(2, &pos);
         spawn_particle_effect(&pos, 0x1BE);
     }

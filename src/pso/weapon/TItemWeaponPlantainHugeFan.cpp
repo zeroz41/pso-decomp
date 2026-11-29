@@ -10,7 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 
 void TItemShootPlantainHugeFan::render() {
-    if ((is_owner_alive() != 0) && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
+    if (is_owner_alive() && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
         push_matrix();
         begin_effect_render();
         set_texlist(texture_list);
@@ -40,7 +40,7 @@ TItemShoot *create_item_shoot_model(TItemWeapon *weapon, const Vec *origin, cons
 }
 
 void TItemWeaponPlantainHugeFan::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         ((TItemWeapon *)this)->launch_rare_weapon_special(NULL, 1, 1.0f);
         return;
     }

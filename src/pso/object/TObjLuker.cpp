@@ -160,7 +160,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
         for (j = 0; j < TCameraCtrl::get_view_count(); j++) {
             p = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(j));
             if (p != NULL &&
-                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4) != 0) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4)) {
                 found = 1;
                 if (confirming_view != NULL) {
                     *confirming_view = j;
@@ -187,7 +187,7 @@ s32 TObjLuker::is_player_in_range(f32 range) {
             if (p != NULL) {
                 if (horizontal_distance_squared(&position, &p->position) < (range * range)) {
                     found = 1;
-                    if ((p != NULL) && (p->is_controls_locked() == 0)) {
+                    if ((p != NULL) && !p->is_controls_locked()) {
                         show_part(p->get_entity_id());
                     }
                 } else {
@@ -208,7 +208,7 @@ s32 TObjLuker::is_player_in_range(f32 range) {
         }
         if (found != 0) {
             if (p != NULL) {
-                if (p->is_controls_locked() == 0) {
+                if (!p->is_controls_locked()) {
                     show_part(p->get_entity_id());
                 } else {
                     hide_part(p->get_entity_id());
@@ -252,7 +252,7 @@ void TObjLuker::transfer_to_town() {
         flag = 1;
       }
       else
-        if (p->obj_isState3_324() != 0)
+        if (p->obj_isState3_324())
       {
         flag = 1;
       }
@@ -313,7 +313,7 @@ void TObjLuker::run_task() {
         return;
     }
     if (this->owner_id != 0xFFFF && p != NULL) {
-        if (p->telepipe.is_placed() != 0) {
+        if (p->telepipe.is_placed()) {
             this->warp_active = 1;
             if (this->effect_pending != 0 && this->effect == NULL) {
                 this->effect = new TTelepipeEffect(&this->position, this->owner_id, tl_07);
@@ -332,8 +332,8 @@ void TObjLuker::run_task() {
                         }
                     } else {
                         p = get_player_by_client_id(local_client_id);
-                        if (p != NULL && p->is_controls_locked() == 0 &&
-                            test_pressed_buttons_packed(&controller_input_state.controllers[player_index], 4) != 0) {
+                        if (p != NULL && !p->is_controls_locked() &&
+                            test_pressed_buttons_packed(&controller_input_state.controllers[player_index], 4)) {
                             flag = 1;
                         }
                     }

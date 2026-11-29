@@ -372,10 +372,10 @@ void TQuestThread::run_task() {
         break;
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
-        if (player != NULL && player->is_controls_locked() == 0 &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+        if (player != NULL && !player->is_controls_locked() &&
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
             u16 id = TWindowCtrl::get_window_id();
-            if (is_actor_speech_balloon_done(id) == 0) {
+            if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
             } else {
                 state = QST_RUNNING;
@@ -386,17 +386,17 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL) {
             ControllerInputContext *pad = &controller_input_state.controllers[0];
-            if (test_pressed_buttons_packed(pad, 4) != 0) {
+            if (test_pressed_buttons_packed(pad, 4)) {
                 state = QST_RUNNING;
             }
-            if (test_pressed_buttons_packed(pad, 8) != 0) {
+            if (test_pressed_buttons_packed(pad, 8)) {
                 close_windows();
                 ((TObject *)this)->queue_destruction();
             }
         }
         break;
     case QST_WAIT_LIST:
-        if (ctx.list_window->is_decided() != 0) {
+        if (ctx.list_window->is_decided()) {
             ctx.registers[ctx.result_register].i = ctx.list_window->get_selected_value();
             ctx.list_window->close();
             ctx.list_window = NULL;
@@ -429,7 +429,7 @@ void TQuestThread::run_task() {
         break;
     }
     case QST_WAIT_ITEM_OK:
-        if (ctx.item_ok_window->is_done() != 0) {
+        if (ctx.item_ok_window->is_done()) {
             ctx.registers[ctx.result_register].i = ctx.item_ok_window->get_result();
             ctx.item_ok_window->queue_destruction();
             ctx.item_ok_window = NULL;
@@ -442,9 +442,9 @@ void TQuestThread::run_task() {
             ctx.registers[ctx.result_register].i = item;
             ctx.pack_select_help_window->set_displayed_item_by_id(item);
         }
-        if (ctx.pack_select_window->is_decided() != 0 ||
-            ctx.pack_select_window->is_cancelled() != 0) {
-            if (ctx.pack_select_window->is_cancelled() != 0) {
+        if (ctx.pack_select_window->is_decided() ||
+            ctx.pack_select_window->is_cancelled()) {
+            if (ctx.pack_select_window->is_cancelled()) {
                 ctx.registers[ctx.result_register].i = -1;
             }
             ctx.pack_select_window->close();
@@ -467,7 +467,7 @@ void TQuestThread::destroy_all_in(TObject *parent) {
     while (parent->m_down != NULL && child != NULL) {
         TObject *cur = child;
         child = child->m_next;
-        if (cur->check_value_equals(quest_thread_class_name) != 0) {
+        if (cur->check_value_equals(quest_thread_class_name)) {
             cur->queue_destruction();
         } else {
             destroy_all_in(cur);
@@ -550,10 +550,10 @@ void TQuestThreadBoard::run_task() {
         break;
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
-        if (player != NULL && player->is_controls_locked() == 0 &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+        if (player != NULL && !player->is_controls_locked() &&
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
             u16 id = TWindowCtrl::get_window_id();
-            if (is_actor_speech_balloon_done(id) == 0) {
+            if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
             } else {
                 state = QST_RUNNING;
@@ -563,11 +563,11 @@ void TQuestThreadBoard::run_task() {
     }
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
             state = QST_RUNNING;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) != 0 ||
-            TWindowCtrl::has_player_active_menu(local_client_id) == 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) ||
+            !TWindowCtrl::has_player_active_menu(local_client_id)) {
             TWindowCtrl::clear_flag();
             TWindowCtrl::clear_flag_2();
             close_windows();
@@ -577,7 +577,7 @@ void TQuestThreadBoard::run_task() {
     case QST_SUSPEND_6:
         break;
     case QST_WAIT_LIST:
-        if (ctx.list_window->is_decided() != 0) {
+        if (ctx.list_window->is_decided()) {
             ctx.registers[ctx.result_register].i = ctx.list_window->get_selected_value();
             ctx.list_window->close();
             ctx.list_window = NULL;
@@ -586,8 +586,8 @@ void TQuestThreadBoard::run_task() {
             TWindowCtrl::clear_flag();
             TWindowCtrl::clear_flag_2();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) != 0 ||
-            TWindowCtrl::has_player_active_menu(local_client_id) == 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) ||
+            !TWindowCtrl::has_player_active_menu(local_client_id)) {
             if (ctx.message_window != NULL) {
                 ((TWindowBase *)ctx.message_window)->close();
                 ctx.message_window = NULL;
@@ -625,7 +625,7 @@ void TQuestThreadBoard::run_task() {
         break;
     }
     case QST_WAIT_ITEM_OK:
-        if (ctx.item_ok_window->is_done() != 0) {
+        if (ctx.item_ok_window->is_done()) {
             ctx.registers[ctx.result_register].i = ctx.item_ok_window->get_result();
             ctx.item_ok_window->queue_destruction();
             ctx.item_ok_window = NULL;
@@ -638,7 +638,7 @@ void TQuestThreadBoard::run_task() {
             ctx.registers[ctx.result_register].i = item;
             ctx.pack_select_help_window->set_displayed_item_by_id(item);
         }
-        if (ctx.pack_select_window->is_decided() != 0) {
+        if (ctx.pack_select_window->is_decided()) {
             ctx.pack_select_window->close();
             ctx.pack_select_window = NULL;
             ctx.pack_select_help_window->close();
@@ -692,7 +692,7 @@ TObjItemNameEntry *TObjItemNameEntry::create(TObject *parent) {
 s32 TObjItemNameEntry::process_keyboard_input() {
     char *text;
 
-    if (keyboard != NULL && keyboard->is_confirmed() != 0) {
+    if (keyboard != NULL && keyboard->is_confirmed()) {
         text = keyboard->realloc_buffer();
         if (strcmp(text, "") == 0) {
             delete[] text;
@@ -744,7 +744,7 @@ TObjItemNameSelect::~TObjItemNameSelect() {
 
 s32 TObjItemNameSelect::get_result() {
     if (selection_menu != NULL) {
-        if (selection_menu->is_decided() != 0) {
+        if (selection_menu->is_decided()) {
             return selection_menu->get_selected_value();
         }
     }

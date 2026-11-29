@@ -100,7 +100,7 @@ void TChallenge4PResult::update_input() {
         show_message(get_localized_text_entry(0x2B, 6));
     }
     window = message_window;
-    if ((window != NULL) && (window->is_message_window_ready() != 0)) {
+    if ((window != NULL) && window->is_message_window_ready()) {
         wait_frames = this->wait_frames;
         if (wait_frames > 0) {
             this->wait_frames = (wait_frames - 1);
@@ -108,7 +108,7 @@ void TChallenge4PResult::update_input() {
         }
         player = get_player_by_client_id(this->slot_index);
         if (player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4) != 0) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4)) {
                 this->state_1c = 1;
             }
         } else {
@@ -149,7 +149,7 @@ void TChallenge4PResult::update_wait_input() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->slot_index);
     if (player != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4)) {
             this->state_1c = 3;
         }
     } else {
@@ -250,14 +250,14 @@ s32 update_challenge_result_player_locks() {
     if (active) {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if (player && (player)->check_player_flag1() == 0) {
+            if (player && !(player)->check_player_flag1()) {
                 send_impose_hold(player, (int)(-1));
                 obj_set_flag_20000(player);
                 player->disable_palette_slot(0);
                 player->disable_palette_slot(1);
                 player->disable_palette_slot(2);
                 player->disable_palette_slot(3);
-                if ((player)->is_hold_flag_set() == 0) set_player_hold_flag(player);
+                if (!(player)->is_hold_flag_set()) set_player_hold_flag(player);
                 TWindowCtrl::disable_client_main_menu(player->get_entity_id());
                 request_active_window_close();
                 TWindowCtrl::set_close_flag();
@@ -266,7 +266,7 @@ s32 update_challenge_result_player_locks() {
     } else {
         for (s32 i = 0; i < 4; ++i) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if (player && (player)->check_player_flag1() != 0) {
+            if (player && (player)->check_player_flag1()) {
                 send_release_hold(player);
                 obj_clear_flag30_20000(player);
                 player->enable_all_palette_slots();
@@ -366,7 +366,7 @@ void TChallenge4PItemSelect::submit_selected_item() {
     Challenge4PItemCode *code;
     TWindowMenu *menu;
     menu = menu_window;
-    if ((menu != NULL) && (menu->is_decided() != 0)) {
+    if ((menu != NULL) && menu->is_decided()) {
         code = &challenge4p_item_select_item_table[menu_window->get_selected_value()];
         item.init();
         item.data1.data_u8[0] = code->type;

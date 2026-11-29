@@ -240,7 +240,7 @@ void TOTrapAncient01::update_springing() {
                 dist = horizontal_distance_squared(&((TObjBase *)target)->position, &position);
                 this->dist -= player->get_body_radius(0);
                 if (dist < this->dist * this->dist) {
-                    if (target->is_locally_controlled() != 0) {
+                    if (target->is_locally_controlled()) {
                         send_6x2C_impose_hold(player, &position, -1, 0, this->dist);
                         obj_set_flag_20000(player);
                     }
@@ -270,10 +270,10 @@ void TOTrapAncient01::update_holding() {
             if (p == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(p) == 0) {
+            if (!obj_is_hit_receivable(p)) {
                 break;
             }
-            if (p->check_value_equals(TObjPlayer_name) == 0) {
+            if (!p->check_value_equals(TObjPlayer_name)) {
                 break;
             }
             p->receive_direct_attack(this, payload, NULL, -1, -1);
@@ -394,7 +394,7 @@ void TOTrapAncient01::release_trapped_player() {
         if (target != NULL) {
             player = get_player_by_client_id(target->get_entity_id());
             if (player != NULL) {
-                if (player->check_player_flag1() != 0) {
+                if (player->check_player_flag1()) {
                     send_release_hold(player);
                 }
                 obj_clear_flag30_20000(player);
@@ -403,7 +403,7 @@ void TOTrapAncient01::release_trapped_player() {
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
         player = get_player_by_client_id(local_client_id);
         if (player != NULL) {
-            if (player->check_player_flag1() != 0) {
+            if (player->check_player_flag1()) {
                 send_release_hold(player);
             }
             obj_clear_flag30_20000(player);

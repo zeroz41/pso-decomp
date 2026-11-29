@@ -217,7 +217,7 @@ void TObjEneShark::render() {
     return;
   }
   fade = 0;
-  if (TObjEneDD::check_v2_mode() != 0)
+  if (TObjEneDD::check_v2_mode())
   {
     RenderFadeState *f = &camera_fades[mode];
     f->update();
@@ -267,7 +267,7 @@ void TObjEneShark::render() {
     set_chunk_model_node_callback(update_particle_by_phase);
     if (appearing == 1)
     {
-      if (this->fade.has_visible_opacity() != 0)
+      if (this->fade.has_visible_opacity())
       {
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
@@ -451,7 +451,7 @@ void TObjEneShark::free_resources() {
 
 void TObjEneShark::load_resources() {
     s32 i;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         shark_bml_resource = load_enemy_bml_resource_named(&bm_ene_bm1_shark_resource_descriptor, bm_ene_bm1_shark_a_bml_filename);
     } else {
         shark_bml_resource = new BmlResource(1, &bm_ene_bm1_shark_resource_descriptor, 0, 0, NULL);
@@ -568,7 +568,7 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     child_count = 0;
     add_flags_2e4(2);
     actorFlags |= 0x40000;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         switch ((s32)subtype) {
         case 0:
         default:

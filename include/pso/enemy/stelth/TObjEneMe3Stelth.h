@@ -34,8 +34,8 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     virtual s32 check_target_in_range();
     virtual void select_next_attack_state();
     virtual void update_player_state_default();
-    virtual s32 check_active_flag();
-    virtual s32 check_flag();
+    virtual s32 apply_fade_if_flag_4();
+    virtual s32 clear_fade_if_flag_4();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
     // State 0 (the ctor enters it, state_vanish ends in it): back at home_position, intangible,

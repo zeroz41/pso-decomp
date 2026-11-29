@@ -9,7 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponLavisCannon::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         ((TItemWeapon *)this)->drain_owner_hp_fraction(0.05f);
         ((TItemWeapon *)this)->launch_rare_weapon_special(0, 1, 1.0f);
         return;

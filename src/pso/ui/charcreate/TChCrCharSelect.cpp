@@ -69,20 +69,20 @@ void TChCrCharSelect::tick_and_apply_selection() {
 }
 
 void TChCrCharSelect::handle_menu_input() {
-    if (creation_direction_repeated(0x20) != 0) {
+    if (creation_direction_repeated(0x20)) {
         TChCrCharSelect::selected_slot_index += 1;
         play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10) != 0) {
+    } else if (creation_direction_repeated(0x10)) {
         TChCrCharSelect::selected_slot_index -= 1;
         play_sound_effect(0x54100, 0, 0, 0);
     }
     wrap_slot_index_to_range();
-    if ((creation_buttons_pressed(2) != 0) || (creation_direction_repeated(0x40) != 0)) {
+    if (creation_buttons_pressed(2) || creation_direction_repeated(0x40)) {
         play_sound_effect(0x53704, 0, 0, 0);
         TChCrCharSelect::input_mode = 0;
         return;
     }
-    if (creation_buttons_pressed(4) != 0) {
+    if (creation_buttons_pressed(4)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         apply_delay = 0xA;
         TChCrCharSelect::input_mode = 2;
@@ -93,14 +93,14 @@ void TChCrCharSelect::handle_cursor_input() {
     s32 next;
     s32 previous;
 
-    if (creation_direction_repeated(0x20) != 0) {
+    if (creation_direction_repeated(0x20)) {
         next = TChCrCharSelect::selected_char_index + 1;
         TChCrCharSelect::selected_char_index = next;
         if (next >= 3) {
             TChCrCharSelect::selected_char_index = 0;
         }
         play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10) != 0) {
+    } else if (creation_direction_repeated(0x10)) {
         previous = TChCrCharSelect::selected_char_index - 1;
         TChCrCharSelect::selected_char_index = previous;
         if (previous < 0) {
@@ -108,7 +108,7 @@ void TChCrCharSelect::handle_cursor_input() {
         }
         play_sound_effect(0x54100, 0, 0, 0);
     }
-    if ((creation_buttons_pressed(4) != 0) || (creation_direction_repeated(0x80) != 0)) {
+    if (creation_buttons_pressed(4) || creation_direction_repeated(0x80)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         clamp_slot_index_to_range();
         TChCrCharSelect::input_mode = 1;

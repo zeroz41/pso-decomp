@@ -86,7 +86,7 @@ void MagNodeOscillationState::update() {
     s32 next;
     s16 limit;
 
-    if (is_disabled() == 0) {
+    if (!is_disabled()) {
         if (flags & 0x10) {
             next = value + maximum;
             value = next;
@@ -306,7 +306,7 @@ void MagStats::add_photon_blast(u8 blast) {
     if (blast >= 6) {
         return;
     }
-    if (has_photon_blast(blast) != 0) {
+    if (has_photon_blast(blast)) {
         return;
     }
     if (!(photon_blast_flags & photon_blast_slots[0])) {
@@ -504,7 +504,7 @@ void TItemMag::release_model() {
 
 void TItemMag::on_equip() {
     state = 0;
-    if (owner->obj_isState2_324() == 0) {
+    if (!owner->obj_isState2_324()) {
         state = MAG_LOCAL;
         register_photon_blasts();
     }
@@ -515,12 +515,12 @@ void TItemMag::on_equip() {
     }
     owner_watch.hp = ((TObjChara *)owner)->get_actor_hp();
     owner_watch.tp = owner->get_actor_tp();
-    if (effect_flags.test_flags_any(1) != 0) {
+    if (effect_flags.test_flags_any(1)) {
         state &= ~MAG_INACTIVE;
     } else {
         state |= MAG_INACTIVE;
     }
-    if (is_hidden() == 0 && owner->is_in_fixed_pose() == 0) {
+    if (!is_hidden() && !owner->is_in_fixed_pose()) {
         play_sound_effect(0x4000B20A, &owner->position, 0, 0);
     }
 }
@@ -529,7 +529,7 @@ void TItemMag::on_unequip() {
     s32 slot;
     s32 blast;
 
-    if (owner->obj_isState2_324() == 0) {
+    if (!owner->obj_isState2_324()) {
         assign_default_photon_blast_palette_slots(&owner->action_palettes);
         slot = 0;
         do {
@@ -539,7 +539,7 @@ void TItemMag::on_unequip() {
             }
             slot += 1;
         } while (slot != 3);
-        if (owner->is_flag_20000_set() == 0) {
+        if (!owner->is_flag_20000_set()) {
             owner->photon_blast_gauge.clear_charge();
             owner->photon_blast_gauge.send_6x3A_clear_photon_blast_ready_flag();
         }
@@ -557,14 +557,14 @@ void TItemMag::render_equipped() {
     s32 i;
     f32 scale;
 
-    if (owner != NULL && test_actor_flags(0x08000000) == 0 && is_hidden() == 0) {
+    if (owner != NULL && !test_actor_flags(0x08000000) && !is_hidden()) {
         scaled = owner->scale_state.is_scaled();
         scale = owner->scale_state.get_scalar();
         push_matrix();
         TEquippedWeaponDrawTask::save_model_render_state();
         TEquippedWeaponDrawTask::set_fade_alpha(get_owner_alpha());
         for (i = 0; i != 2; i++) {
-            if (children[i] != NULL && children[i]->is_growth_inactive() != 0) {
+            if (children[i] != NULL && children[i]->is_growth_inactive()) {
                 child = children[i];
                 if (scaled != 0) {
                     child->scale_owner_height(scale);
@@ -587,12 +587,12 @@ void TItemMag::render_equipped_shadow() {
     s32 i;
     f32 scale;
 
-    if (owner != NULL && test_actor_flags(0x08000000) == 0 && is_hidden() == 0) {
+    if (owner != NULL && !test_actor_flags(0x08000000) && !is_hidden()) {
         scaled = owner->scale_state.is_scaled();
         scale = owner->scale_state.get_scalar();
         push_matrix();
         for (i = 0; i != 2; i++) {
-            if (children[i] != NULL && children[i]->is_growth_inactive() != 0) {
+            if (children[i] != NULL && children[i]->is_growth_inactive()) {
                 child = children[i];
                 if (scaled != 0) {
                     child->scale_owner_height(scale);
@@ -625,8 +625,8 @@ void TItemMag::update_equipped() {
         return;
     }
     events = collect_owner_events();
-    if (is_local() != 0) {
-        if (is_current_area_item_enabled() != 0) {
+    if (is_local()) {
+        if (is_current_area_item_enabled()) {
             react_to_events(events);
             on_events_handled();
         } else {
@@ -669,7 +669,7 @@ void TItemMag::update_idle_action() {
     if (0.0f < cooldown) {
         action_cooldown = cooldown - 1.0f;
     }
-    if (test_actor_flags(0x08000000) == 0) {
+    if (!test_actor_flags(0x08000000)) {
         set_subs_visible(1);
         return;
     }
@@ -765,7 +765,7 @@ void TItemMag::start_invincibility() {
 void TItemMag::end_invincibility() {
     s32 left;
 
-    if (owner != NULL && owner_watch.test_flags(0x100) != 0) {
+    if (owner != NULL && owner_watch.test_flags(0x100)) {
         left = invincibility_frames - action_frames;
         if (left > 0) {
             TObjPlayer::decrement_clamp(&owner->protection.frames, left);
@@ -788,15 +788,15 @@ void TItemMag::refresh_invincibility() {
 }
 
 void TItemMag::request_action(s32 action) {
-    if ((is_challenge_mode() != 0 || is_challenge_mode_active() != 0) &&
+    if ((is_challenge_mode() || is_challenge_mode_active()) &&
         (action == MAG_ACTION_REVERSER || action == MAG_ACTION_RESTA)) {
         return;
     }
-    if (is_quest_active() != 0 && action == MAG_ACTION_REVERSER) {
+    if (is_quest_active() && action == MAG_ACTION_REVERSER) {
         return;
     }
     if (action != MAG_ACTION_IDLE) {
-        if (is_local() != 0 && !(0.0f < action_cooldown) && can_perform_action(action) != 0) {
+        if (is_local() && !(0.0f < action_cooldown) && can_perform_action(action)) {
             send_activate_effect(action);
         }
     } else {
@@ -829,7 +829,7 @@ s32 TItemMag::apply_feed(MagStats *change) {
         set_item_index(stats.get_level());
         if (get_mode() == 2) {
             refresh_owner_stats();
-            if (owner->obj_isState2_324() == 0) {
+            if (!owner->obj_isState2_324()) {
                 weapon = owner->get_equipped_weapon();
                 if (weapon != NULL && weapon->check_equip_requirements(owner, NULL) == 0) {
                     owner->send_6x26_unequip_item(weapon->get_item_id());
@@ -914,7 +914,7 @@ s32 TItemMag::feed(TItemData *food) {
             }
         }
     }
-    if (is_hidden() == 0) {
+    if (!is_hidden()) {
         for (i = 0; i != 2; i++) {
             if (children[i] != NULL && children[i]->get_world_position(&pos) != 0) {
                 spawn_particle_effect(&pos, 0x9B);
@@ -946,31 +946,31 @@ s8 TItemMag::collect_owner_events() {
         owner_watch.hp = hp;
     }
     if (hp == 0) {
-        if (owner_watch.test_flags(MAG_EVENT_DEATH) == 0) {
+        if (!owner_watch.test_flags(MAG_EVENT_DEATH)) {
             if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
                 events |= MAG_EVENT_DEATH;
             }
             owner_watch.set_flags(MAG_EVENT_DEATH);
             stats.add_synchro(-5);
         }
-    } else if (owner_watch.test_flags(MAG_EVENT_DEATH) != 0) {
+    } else if (owner_watch.test_flags(MAG_EVENT_DEATH)) {
         owner_watch.clear_flags(MAG_EVENT_DEATH);
     }
     if (hp * 10 < max_hp && max_hp <= loss * 5) {
-        if (owner_watch.test_flags(MAG_EVENT_LOW_HP) == 0) {
+        if (!owner_watch.test_flags(MAG_EVENT_LOW_HP)) {
             events |= MAG_EVENT_LOW_HP;
             owner_watch.set_flags(MAG_EVENT_LOW_HP);
         }
-    } else if (owner_watch.test_flags(MAG_EVENT_LOW_HP) != 0) {
+    } else if (owner_watch.test_flags(MAG_EVENT_LOW_HP)) {
         owner_watch.clear_flags(MAG_EVENT_LOW_HP);
     }
     if (stats.synchro < 30) {
-        if (owner_watch.test_flags(MAG_EVENT_LOW_SYNCHRO) == 0) {
+        if (!owner_watch.test_flags(MAG_EVENT_LOW_SYNCHRO)) {
             events |= MAG_EVENT_LOW_SYNCHRO;
             owner_watch.set_flags(MAG_EVENT_LOW_SYNCHRO);
         }
     } else if (stats.synchro > 100) {
-        if (owner_watch.test_flags(MAG_EVENT_HIGH_SYNCHRO) == 0) {
+        if (!owner_watch.test_flags(MAG_EVENT_HIGH_SYNCHRO)) {
             events |= MAG_EVENT_HIGH_SYNCHRO;
             owner_watch.set_flags(MAG_EVENT_HIGH_SYNCHRO);
         }
@@ -988,13 +988,13 @@ s8 TItemMag::collect_owner_events() {
             events |= MAG_EVENT_BOSS_AREA;
         }
     }
-    if (100.0f == (f32)owner->get_photon_blast_charge() && owner_watch.test_flags(MAG_EVENT_PB_FULL) == 0) {
+    if (100.0f == (f32)owner->get_photon_blast_charge() && !owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
         owner_watch.set_flags(MAG_EVENT_PB_FULL);
         events |= MAG_EVENT_PB_FULL;
-    } else if ((f32)owner->get_photon_blast_charge() < 100.0f && owner_watch.test_flags(MAG_EVENT_PB_FULL) != 0) {
+    } else if ((f32)owner->get_photon_blast_charge() < 100.0f && owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
         owner_watch.clear_flags(MAG_EVENT_PB_FULL);
     }
-    if (owner_watch.test_flags(MAG_EVENT_FED) != 0) {
+    if (owner_watch.test_flags(MAG_EVENT_FED)) {
         owner_watch.clear_flags(MAG_EVENT_FED);
         events |= MAG_EVENT_FED;
     }
@@ -1077,7 +1077,7 @@ void TItemMag::on_form_changed() {
         request_equipped_model();
         register_photon_blasts();
     }
-    if (is_hidden() == 0) {
+    if (!is_hidden()) {
         play_sound_effect(0x4000B20A, &owner->position, 0, 0);
     }
     load_param_record();
@@ -1088,15 +1088,15 @@ void TItemMag::evolve_first_form() {
 
     player = owner;
     if (player != NULL) {
-        if (check_class_equip_permission(player, 0xF9) != 0) {
+        if (check_class_equip_permission(player, 0xF9)) {
             evolve_into(1);
             return;
         }
-        if (check_class_equip_permission(owner, 0xFA) != 0) {
+        if (check_class_equip_permission(owner, 0xFA)) {
             evolve_into(0xD);
             return;
         }
-        if (check_class_equip_permission(owner, 0xFC) != 0) {
+        if (check_class_equip_permission(owner, 0xFC)) {
             evolve_into(0x19);
         }
     }
@@ -1169,7 +1169,7 @@ void TItemMag::evolve_third_form() {
         dex = get_dex_level();
         mind = get_mind_level();
         def = get_def_level();
-        if (check_class_equip_permission(owner, 0xF9) != 0) {
+        if (check_class_equip_permission(owner, 0xF9)) {
             if (dominant & 0x108) {
                 if (!(section_id & 1)) {
                     if (mind <= dex) {
@@ -1217,7 +1217,7 @@ void TItemMag::evolve_third_form() {
                 }
                 evolve_into(0x16);
             }
-        } else if (check_class_equip_permission(owner, 0xFA) != 0) {
+        } else if (check_class_equip_permission(owner, 0xFA)) {
             if (dominant & 0x110) {
                 if (!(section_id & 1)) {
                     if (pow <= mind) {
@@ -1265,7 +1265,7 @@ void TItemMag::evolve_third_form() {
                 }
                 evolve_into(0x18);
             }
-        } else if (check_class_equip_permission(owner, 0xFC) != 0) {
+        } else if (check_class_equip_permission(owner, 0xFC)) {
             if (dominant & 0x120) {
                 if (def <= 44) {
                     if (!(section_id & 1)) {
@@ -1347,14 +1347,14 @@ s32 TItemMag::evolve_rare_form() {
         def = get_def_level();
         index = (u32)__cntlzw(check_class_equip_permission(owner, 0x7F)) >> 5;
         index += section * 2;
-        if (check_class_equip_permission(owner, 0xF9) == 0) {
-            if (check_class_equip_permission(owner, 0xFA) != 0) {
+        if (!check_class_equip_permission(owner, 0xF9)) {
+            if (check_class_equip_permission(owner, 0xFA)) {
                 index += 6;
-            } else if (check_class_equip_permission(owner, 0xFC) != 0) {
+            } else if (check_class_equip_permission(owner, 0xFC)) {
                 index += 12;
             }
         }
-        if (check_class_equip_permission(owner, 0xF9) != 0) {
+        if (check_class_equip_permission(owner, 0xF9)) {
             switch (section) {
             case 0:
                 if (pow + mind == def + dex) {
@@ -1372,7 +1372,7 @@ s32 TItemMag::evolve_rare_form() {
                 }
                 break;
             }
-        } else if (check_class_equip_permission(owner, 0xFA) != 0) {
+        } else if (check_class_equip_permission(owner, 0xFA)) {
             switch (section) {
             case 0:
                 if (pow + mind == def + dex) {
@@ -1390,7 +1390,7 @@ s32 TItemMag::evolve_rare_form() {
                 }
                 break;
             }
-        } else if (check_class_equip_permission(owner, 0xFC) != 0) {
+        } else if (check_class_equip_permission(owner, 0xFC)) {
             switch (section) {
             case 0:
                 if (pow + mind == def + dex) {
@@ -1585,7 +1585,7 @@ void TItemMag::on_model_loaded() {
                     children[i]->oscillations[1].disable();
                 }
             }
-            if ((state & MAG_FORM_CHANGED) && is_hidden() == 0) {
+            if ((state & MAG_FORM_CHANGED) && !is_hidden()) {
                 new TItemMagGrowEff(tl_05, children[i]);
             }
         }
@@ -1714,7 +1714,7 @@ s32 TItemMag::is_owner_frozen() {
     s32 frozen;
 
     frozen = 0;
-    if (owner != NULL && owner->is_frozen() != 0) {
+    if (owner != NULL && owner->is_frozen()) {
         frozen = 1;
     }
     return frozen;
@@ -1862,7 +1862,7 @@ void TItemMag::carry_over_stats(TItemData *data, TItem *mag) {
 void TItemMag::resolve_color() {
     u8 color;
 
-    if (check_class_equip_permission(owner, 0xD7) != 0) {
+    if (check_class_equip_permission(owner, 0xD7)) {
         color = owner->appearance.skin;
     } else {
         color = owner->appearance.costume;

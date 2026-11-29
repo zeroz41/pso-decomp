@@ -105,7 +105,7 @@ struct TWindowCtrl : public TObject {
     static void unlock_client_main_menu(s32 client);
     static void begin_client_keyboard_hold(s32 client);
     static void end_client_keyboard_hold(s32 client);
-    static s32 is_slot_visible(s32 client);
+    static s32 is_slot_suppressed(s32 client);
     static const NJS_POINT2 *get_message_by_type(s8 type, s32 client_id);
     static void release_slot(s8 *slot);
     static void close_windows_by_flags(u16 flags);

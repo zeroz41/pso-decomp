@@ -29,13 +29,13 @@ static const NJS_POINT2 choice_setting_popup_extent = {425.0f, 188.0f};
 
 extern "C" {
 void TWindowMenuInfomation::request_close() {
-    if (!(this->state_flags & 8) && (TWindowMenuInfomation::is_open() == 0)) {
+    if (!(this->state_flags & 8) && !TWindowMenuInfomation::is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u16) (this->state_flags | 4);
     }
 }
 void TWindowMenuInfomation::draw() {
-    if (static_cast<LabelValueRow *>(get_array_entry(this->index))->is_flag80_set() == 0) {
+    if (!static_cast<LabelValueRow *>(get_array_entry(this->index))->is_flag80_set()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         this->state_flags = (u16) (this->state_flags | 2);
         if (this->heading != 0) {
@@ -59,7 +59,7 @@ void TWindowMenuInfomation::move_next_choice() {
         if (candidate == (s16) this->index) {
             return;
         }
-        if (is_entry_selectable(candidate) != 0) {
+        if (is_entry_selectable(candidate)) {
             this->index = candidate;
             return;
         }
@@ -81,7 +81,7 @@ void TWindowMenuInfomation::move_cursor_prev() {
         if (candidate == (s16) this->index) {
             return;
         }
-        if (is_entry_selectable(candidate) != 0) {
+        if (is_entry_selectable(candidate)) {
             this->index = candidate;
             return;
         }
@@ -208,29 +208,29 @@ void TWindowMenuInfomation::run_task() {
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    if ((this->is_selected() == 0) && (this->is_open() == 0)) {
+    if (!this->is_selected() && !this->is_open()) {
         if (state_flags & 0x10) {
             input = &controller_input_state.controllers[0];
-            if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor_prev();
             }
-            if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_next_choice();
             }
         } else {
             pad = &controller_input_state.controllers[0];
-            if ((test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor_prev();
             }
-            if ((test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_next_choice();
             }
         }
         context = &controller_input_state.controllers[0];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->draw();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->request_close();
         }
     }

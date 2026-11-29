@@ -180,7 +180,7 @@ void TAdSystemFileCheckGC::update_confirm_selection() {
     if (handle_mode_selection() == 0) {
         menu = menu_window;
         if (menu != NULL) {
-            if (menu->is_decided() != 0) {
+            if (menu->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
@@ -221,7 +221,7 @@ void TAdSystemFileCheckGC::update_card_confirm_selection() {
 
     if (handle_mode_selection() == 0) {
         if (menu_window != 0) {
-            if (menu_window->is_decided() != 0) {
+            if (menu_window->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
@@ -309,7 +309,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
     if (handle_mode_selection() == 0) {
         window_menu = (u8 *)(menu_window);
         if (window_menu != NULL) {
-            if (((int)((TWindowMenu *)window_menu)->is_decided()) != 0) {
+            if (((TWindowMenu *)window_menu)->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
@@ -409,7 +409,7 @@ void TAdSystemFileCheckGC::check_player_load_result() {
     }
     switch (check_slot_a_card_save()) {
     case 5:
-        if (TAdSinglePlyChrSelectGC::all_players_loaded() != 0) {
+        if (TAdSinglePlyChrSelectGC::all_players_loaded()) {
             set_state(3);
         } else {
             set_state(8);

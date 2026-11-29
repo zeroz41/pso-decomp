@@ -152,7 +152,7 @@ void TODoorBase::update_opening() {
 }
 
 void TODoorBase::update_open() {
-    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(10000.0f) != 0) {
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(10000.0f)) {
         return;
     }
     object_state = DOOR_CLOSING;

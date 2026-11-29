@@ -74,7 +74,7 @@ void TChCrTagPlGraphic::update_layout() {
         this->pos.y += 0.25f * (e->pos.y - this->pos.y);
         break;
     default:
-        if (this->is_selected() != 0) {
+        if (this->is_selected()) {
             this->m_depth += 0.25f * (-2.75f - this->m_depth);
             this->m_scale += 0.25f * (1.0f - this->m_scale);
             this->pos.x += 0.25f * (e->selected_pos.x - this->pos.x);

@@ -84,7 +84,7 @@ void TQuestListChallenge::destroy() {
 void TQuestListChallenge::handle_confirm_select() {
     s32 selected_menu_value;
 
-    if (sequence->is_message_ready() != 0) {
+    if (sequence->is_message_ready()) {
         if (confirmation != NULL && confirmation->is_decided() == 1) {
             selected_menu_value = confirmation->get_selected_value();
             if (selected_menu_value == 0) {
@@ -130,7 +130,7 @@ void TQuestListChallenge::update_selection() {
     s32 id;
     const char *text;
     const char *text2;
-    if (sequence->is_message_ready() == 0) {
+    if (!sequence->is_message_ready()) {
         return;
     }
     if (list_window != NULL && description_window != NULL) {
@@ -181,7 +181,7 @@ void TQuestListChallenge::create_quest_list_window() {
     s32 i;
     const char *e;
 
-    if (sequence->is_message_ready() != 0 && list_window == NULL) {
+    if (sequence->is_message_ready() && list_window == NULL) {
         id = player->get_entity_id();
         list_window = create_item_list_window(get_guild_text(0), 0x40, id);
         for (i = 0; i < count; i++) {

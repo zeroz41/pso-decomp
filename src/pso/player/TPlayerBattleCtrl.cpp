@@ -266,7 +266,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
         state_20 = 6;
     case 6:
         timeout--;
-        if (check_all_battle_flags() != 0 || timeout <= 0) {
+        if (check_all_battle_flags() || timeout <= 0) {
             window_4c->close();
             window_4c = NULL;
             send_player_ready();
@@ -276,7 +276,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
         break;
     case 7:
         timeout--;
-        if (check_all_players_ready() != 0 || timeout <= 0) {
+        if (check_all_players_ready() || timeout <= 0) {
             new TDuelEffectCtrl(this, 0);
             timer = 0x96;
             state_20 = 8;
@@ -305,7 +305,7 @@ void TPlayerBattleCtrl::update_timed_wait() {
         start_duel_battle();
         state_20 = 1;
     case 1:
-        if (check_team_balance(1) != 0) {
+        if (check_team_balance(1)) {
             send_battle_mode_params(5, 0, 0);
             return;
         }
@@ -318,7 +318,7 @@ void TPlayerBattleCtrl::update_timed_wait() {
             send_battle_mode_params(3, 0, 0);
             return;
         }
-        if (check_battle_end() != 0) {
+        if (check_battle_end()) {
             if (--end_wait <= 0) {
                 state_24 = 3;
                 send_battle_mode_params(3, 0, 0);
@@ -401,7 +401,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         window_54 = new TWindowDuelResult(local_client_id);
         q = get_local_player();
         if (q != NULL) {
-            if (q->check_player_flag1() == 0) {
+            if (!q->check_player_flag1()) {
                 TLobby::close_and_play_effect((u16)local_client_id, 1);
             }
             q->release_attached_resource();
@@ -421,11 +421,11 @@ void TPlayerBattleCtrl::update_duel_result() {
         }
         break;
     case 6:
-        if (check_team_balance(0) != 0) {
+        if (check_team_balance(0)) {
             send_battle_mode_params(5, 1, 0);
         } else {
             q = get_local_player();
-            if (local_client_id == designated_client_id && TWindowCtrl::has_player_active_menu(local_client_id) == 0) {
+            if (local_client_id == designated_client_id && !TWindowCtrl::has_player_active_menu(local_client_id)) {
                 if (window_4c == NULL) {
                     static const BattleIntroWindowSize size = {216.0f, 84.0f};
                     window_4c = TWindowMessage::create(get_window_layout_position(0x53), (const f32 *)(&size), 1);
@@ -443,7 +443,7 @@ void TPlayerBattleCtrl::update_duel_result() {
                     window_50->set_ready_flag();
                 }
                 if (window_50 != NULL) {
-                    if (window_50->is_decided() != 0) {
+                    if (window_50->is_decided()) {
                         switch (window_50->get_selected_value()) {
                         case 1:
                             send_6x7D_set_battle_mode_data(this);
@@ -457,14 +457,14 @@ void TPlayerBattleCtrl::update_duel_result() {
                             state_20 = 9;
                             break;
                         }
-                    } else if (window_50->is_cancelled() != 0) {
+                    } else if (window_50->is_cancelled()) {
                         state_20 = 7;
                     }
                 }
-                if (q != NULL && q->check_player_flag1() == 0) {
+                if (q != NULL && !q->check_player_flag1()) {
                     TLobby::close_and_play_effect((u16)local_client_id, 1);
                 }
-            } else if (q != NULL && q->check_player_flag1() != 0) {
+            } else if (q != NULL && q->check_player_flag1()) {
                 TLobby::handle_battle_result((u16)local_client_id, 1);
             }
         }
@@ -479,16 +479,16 @@ void TPlayerBattleCtrl::update_duel_result() {
             window_50 = NULL;
         }
         p = get_local_player();
-        if (p != NULL && p->check_player_flag1() != 0) {
+        if (p != NULL && p->check_player_flag1()) {
             TLobby::handle_battle_result((u16)local_client_id, 1);
         }
         state_20 = 8;
     case 8:
-        if (check_team_balance(0) != 0) {
+        if (check_team_balance(0)) {
             send_battle_mode_params(5, 1, 0);
         } else {
             p = get_player_by_client_id(local_client_id);
-            if (p != NULL && p->is_controls_locked() == 0 && (controller_input_state.controllers[0].pressed_buttons & 6)) {
+            if (p != NULL && !p->is_controls_locked() && (controller_input_state.controllers[0].pressed_buttons & 6)) {
                 state_20 = 6;
             }
         }
@@ -518,7 +518,7 @@ void TPlayerBattleCtrl::update_duel_result() {
     }
     if (state_20 == 6 || state_20 == 8) {
         p = get_local_player();
-        if (p != NULL && p->is_controls_locked() == 0 && TWindowCtrl::has_player_active_menu(local_client_id) == 0 && (controller_input_state.controllers[0].pressed_buttons & 0x400)) {
+        if (p != NULL && !p->is_controls_locked() && !TWindowCtrl::has_player_active_menu(local_client_id) && (controller_input_state.controllers[0].pressed_buttons & 0x400)) {
             if (window_4c != NULL) {
                 window_4c->close();
                 window_4c = NULL;
@@ -929,7 +929,7 @@ void record_local_battle_placement(void *battle_ctrl) {
             break;
         }
     }
-    if (is_duel_ranking_empty() == 0) {
+    if (!is_duel_ranking_empty()) {
         switch (slot) {
         case 0:
             {
@@ -1133,7 +1133,7 @@ void TLobby::destroy_matching_children() {
     TObject *down;
     down = this->m_down;
     while (down != NULL) {
-        if (down->check_value_equals(dead_spot_class_name) != 0) {
+        if (down->check_value_equals(dead_spot_class_name)) {
             down->queue_destruction();
         }
         ((TLobby *)down)->destroy_matching_children();
@@ -1316,7 +1316,7 @@ s32 is_duel_ranking_empty(void) {
 }
 
 s32 get_ranked_battle_ctrl_value(void) {
-    if (is_duel_ranking_empty() != 0) {
+    if (is_duel_ranking_empty()) {
         return 0;
     }
     return battle_ctrl_default_value;
@@ -1338,7 +1338,7 @@ s32 TPlayerBattleCtrl::check_all_battle_flags() {
 
     for (client = 0; client < 4; client++) {
         player = get_player_by_client_id(client);
-        if ((player != NULL) && (player->test_actor_flags(0x02000000) != 0)) {
+        if ((player != NULL) && player->test_actor_flags(0x02000000)) {
             return 0;
         }
     }

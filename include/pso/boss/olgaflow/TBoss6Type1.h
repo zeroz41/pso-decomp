@@ -104,17 +104,17 @@ struct TBoss6Type1 : public TObjEnemy {
     s32 sweep_damage;  // base damage of the swept-arm hit test
     s32 laser_damage;  // base damage of check_laser_hits (FLLSR_MV)
     s32 center_damage;  // base damage of damage_players_in_range
-    s32 scream_threshold;   // is_ready: damage since the latch that sends SCREAM (target_mode 0)
-    s32 chal_ud_threshold;  // is_time_up: damage since the latch that sends CHAL_UD (send_chal_ud)
-    s32 damage_step;        // check_field4b0_threshold's step (times damage_step_scale)
-    s32 delta_threshold;  // is_field4b0_delta_reached compares calc_field4b0_delta() with it
+    s32 scream_threshold;   // is_scream_threshold_reached: damage since the latch that sends SCREAM (target_mode 0)
+    s32 chal_ud_threshold;  // is_chal_ud_threshold_reached: damage since the latch that sends CHAL_UD (send_chal_ud)
+    s32 damage_step;        // check_damage_step_threshold's step (times damage_step_scale)
+    s32 delta_threshold;  // is_delta_threshold_reached compares get_hp_drop_since_latch() with it
     s32 laser_charge_time;  // FLLSR_MV: frames before the laser fires (act_fllsr_mv adds it to the duration)
     s32 laser_fire_time;
     s32 float_time;  // RND_FLOAT duration (init_attack_timers)
     s32 low_hp_float_time;  // RND_FLOAT duration once low_hp_flag is set
     s32 low_hp_flag;  // set_flag_on_threshold sets it once hp_ratio drops below a third
-    s32 latched_hp;  // latch_phase_counter stores hp; calc_field4b0_delta returns the damage since
-    f32 damage_step_scale;  // check_field4b0_threshold: damage since the latch vs this * damage_step, then * 1.5
+    s32 latched_hp;  // latch_hp stores hp; get_hp_drop_since_latch returns the damage since
+    f32 damage_step_scale;  // check_damage_step_threshold: damage since the latch vs this * damage_step, then * 1.5
     // set_action_state counts these actions (boss6_type1_action_table's names).
     s32 chal_ud_count;       // CHAL_UD
     s32 center_trip_count;   // GOTO_CENTOP and GOTO_CENBTM
@@ -158,10 +158,10 @@ struct TBoss6Type1 : public TObjEnemy {
     s32 is_timer_expired();
     void reset_fields_4e0();
     s32 has_enough_free_child_ids();
-    int is_field4b0_delta_reached();
-    s32 is_ready();
-    s32 check_field4b0_threshold();
-    int is_time_up();
+    int is_delta_threshold_reached();
+    s32 is_scream_threshold_reached();
+    s32 check_damage_step_threshold();
+    int is_chal_ud_threshold_reached();
     void set_flag_on_threshold();
     void set_part_default_value(Vec *point);
     void init_parts();
@@ -176,8 +176,8 @@ struct TBoss6Type1 : public TObjEnemy {
     void update_position();
     void update_sway();
     void update_turn_to_center();
-    s32 calc_field4b0_delta();
-    void latch_phase_counter();
+    s32 get_hp_drop_since_latch();
+    void latch_hp();
     void load_params_from_table();
     void draw_part_motions();
     void set_motion_set(s32 set);

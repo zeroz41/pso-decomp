@@ -589,7 +589,7 @@ s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attac
         this->stat_block = base_stats;
         this->hpmax = (s16)(xscale * (f32)(this->stat_block->stats.hp + this->stat_block->level) + (f32)this->hp_bonus);
         this->hp = this->hpmax;
-        if (this->obj_testFlag_2E4(4) != 0) {
+        if (this->obj_testFlag_2E4(4)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -598,7 +598,7 @@ s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attac
         }
     } else if (this->stat_block != NULL) {
         this->hpmax = (s16)(xscale * (f32)(this->stat_block->stats.hp + this->stat_block->level) + (f32)this->hp_bonus);
-        if (this->obj_testFlag_2E4(4) != 0) {
+        if (this->obj_testFlag_2E4(4)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -901,7 +901,7 @@ void move_with_wall_slide(TObjChara *actor) {
 
 #pragma pop
 f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed) {
-    if (enemy->is_actor_cadence_frame(0x1E) != 0) {
+    if (enemy->is_actor_cadence_frame(0x1E)) {
         if (select_enemy_destination(enemy, dest, flags) != 0) {
             copy_position_if_valid(enemy, enemy->body_center);
         }
@@ -915,7 +915,7 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
     f32 dist_sq;
     s32 ang;
     dist_sq = horizontal_distance_squared(&this->body_center, &this->move_destination);
-    if ((dist_sq < (speed * speed)) || (this->is_actor_cadence_frame(0x96) != 0)) {
+    if ((dist_sq < (speed * speed)) || this->is_actor_cadence_frame(0x96)) {
         v.x = v.y = (0.0f);
         v.z = (1.0f);
         ang = (s32) ((182.04445f) * ((3.6e+02f) * this->random_ratio()));
@@ -958,7 +958,7 @@ f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, f32 speed, f
     d0 = horizontal_distance_squared(&enemy->body_center, &enemy->move_origin);
     d1 = horizontal_distance_squared(&enemy->move_origin, &enemy->move_destination);
     d2 = horizontal_distance_squared(&enemy->body_center, &enemy->move_destination);
-    if (step * step <= d0 || d1 < (1e-05f) || d2 < (1e-05f) || enemy->is_actor_cadence_frame(0x96) != 0) {
+    if (step * step <= d0 || d1 < (1e-05f) || d2 < (1e-05f) || enemy->is_actor_cadence_frame(0x96)) {
         VecCopy(&d, &point);
         subtract_vector(&d, &enemy->body_center);
         a = (s32)(angle_units_per_radian * atan2_float(d.x, d.z));
@@ -989,7 +989,7 @@ f32 step_toward_destination(TObjChara *chara, Vec dest, f32 speed) {
 }
 
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 speed) {
-    if (horizontal_distance_squared(&enemy->move_destination, &enemy->position) < (1e-05f) || enemy->is_actor_cadence_frame(0x1E) != 0) {
+    if (horizontal_distance_squared(&enemy->move_destination, &enemy->position) < (1e-05f) || enemy->is_actor_cadence_frame(0x1E)) {
         if (select_enemy_destination(enemy, dest, flags) != 0) {
             copy_position_if_valid(enemy, enemy->body_center);
         }
@@ -1011,7 +1011,7 @@ s32 TObjChara::is_target_in_attack_range() {
     f32 dist;
     f32 prod;
     if (target != NULL && attack_params != NULL &&
-        target->all_parents_unqueued_for_destruction() != 0 &&
+        target->all_parents_unqueued_for_destruction() &&
         find_entity_by_id(target->get_entity_id()) != NULL) {
         t = target;
         if (!(t->actorFlags & 0x800)) {
@@ -1054,12 +1054,12 @@ s32 TObjChara::is_target_in_attack_range() {
 }
 
 s32 TObjChara::update_evp_status() {
-    if (this->test_actor_flags(0x40) != 0) {
+    if (this->test_actor_flags(0x40)) {
         this->clear_harmful_statuses();
         return 1;
     }
-    if (this->obj_isState2_324() != 0) {
-        if (this->test_actor_flags(3) == 0) {
+    if (this->obj_isState2_324()) {
+        if (!this->test_actor_flags(3)) {
             switch (this->get_status_effect_type(0)) {
             case 0x10:
                 adjust_evp((s32)(this->get_base_evp() * -this->get_status_effect_amount(0)));
@@ -1067,7 +1067,7 @@ s32 TObjChara::update_evp_status() {
             }
             this->status_effects[0].clear();
         }
-        if (this->test_actor_flags(0x3C) == 0) {
+        if (!this->test_actor_flags(0x3C)) {
             switch (this->get_status_effect_type(1)) {
             case 2:
             case 3:
@@ -1082,7 +1082,7 @@ s32 TObjChara::update_evp_status() {
 s32 TObjChara::update_poison_status() {
     s32 dmg;
 
-    if (this->test_actor_flags(1) != 0) {
+    if (this->test_actor_flags(1)) {
         if ((this->add_status_effect_timer(0, 1) % 45) == 0) {
             this->spawn_poison_effect(1);
             this->set_status_effect_timer(0, 0);
@@ -1092,7 +1092,7 @@ s32 TObjChara::update_poison_status() {
             }
             ((s32 (*)(TObjChara *, s32, const s16 *))subtract_actor_hp)(this, dmg + poison_damage_bonus_by_difficulty[game_difficulty_selection], poison_damage_bonus_by_difficulty);
             if (this->clamp_hp() <= 0) {
-                if (this->test_actor_flags(0x800) == 0) {
+                if (!this->test_actor_flags(0x800)) {
                     set_hp_clamped(1);
                 }
                 return 0;
@@ -1107,14 +1107,14 @@ s32 TObjChara::update_action_hold_status() {
     f32 evp_scale;
     s32 timer_left;
 
-    if ((this->test_actor_flags(0x4000) != 0) && ((u16) this->entity_id >= 0x1000U)) {
+    if (this->test_actor_flags(0x4000) && ((u16) this->entity_id >= 0x1000U)) {
         if (this->add_status_effect_timer(4, -1) <= 0) {
             this->status_effects[4].clear();
             this->clear_actor_flags(0x4000);
         }
         return 1;
     }
-    if (this->test_actor_flags(2) != 0) {
+    if (this->test_actor_flags(2)) {
         timer_left = this->add_status_effect_timer(0, -1);
         if ((u16) this->entity_id < 0x1000U) {
             if (timer_left <= 0) {
@@ -1147,7 +1147,7 @@ s32 TObjChara::update_action_hold_status() {
 s32 TObjChara::update_slow_status() {
     s32 remaining;
 
-    if ((this->test_actor_flags(8) != 0) && ((u16) this->entity_id < 0x1000U)) {
+    if (this->test_actor_flags(8) && ((u16) this->entity_id < 0x1000U)) {
         remaining = this->add_status_effect_timer(1, -1);
         if (remaining > 0) {
             if ((remaining % 45) == 0) {
@@ -1165,7 +1165,7 @@ s32 TObjChara::update_slow_status() {
 s32 TObjChara::update_flag30_timer() {
     s32 remaining;
 
-    if (this->test_actor_flags(0x10) != 0) {
+    if (this->test_actor_flags(0x10)) {
         remaining = this->add_status_effect_timer(1, -1);
         if (remaining > 0) {
             this->clear_actor_flags(0x3C);
@@ -1187,7 +1187,7 @@ s32 TObjChara::update_movement_status() {
     f32 fv;
     s32 remaining;
 
-    if (this->test_actor_flags(0x20) != 0) {
+    if (this->test_actor_flags(0x20)) {
         remaining = this->add_status_effect_timer(1, -1);
         if (remaining > 0) {
             this->clear_actor_flags(0x3C);
@@ -1211,7 +1211,7 @@ s32 TObjChara::update_shock_clock() {
     f32 evp_scale;
     f32 fv;
     s32 remaining;
-    if (this->test_actor_flags(4) != 0) {
+    if (this->test_actor_flags(4)) {
         remaining = this->add_status_effect_timer(1, -1);
         if (remaining > 0) {
             this->clear_actor_flags(0x3C);
@@ -1239,19 +1239,19 @@ s32 TObjChara::update_attack_stat_status() {
     if (this->get_status_effect_timer(2) > 0) {
         remaining = this->add_status_effect_timer(2, -1);
         if (remaining > 0) {
-            if (((remaining % 45) == 0) && (this->test_actor_flags(0x02000000) == 0)) {
+            if (((remaining % 45) == 0) && !this->test_actor_flags(0x02000000)) {
                 switch (this->get_status_effect_type(2)) {
                 case 10:
                     break;
                 case 9:
                     this->apply_switch_attack();
-                    if ((this->test_actor_flags(0x10000000) == 0) || (this->is_locally_controlled() != 0)) {
+                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
                         play_sound_effect(0x4002462A, &position, 0, 0);
                     }
                     break;
                 case 11:
                     this->enemy_spawn_jellen_effect();
-                    if ((this->test_actor_flags(0x10000000) == 0) || (this->is_locally_controlled() != 0)) {
+                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
                         play_sound_effect(0x4002442B, &position, 0, 0);
                     }
                     break;
@@ -1263,7 +1263,7 @@ s32 TObjChara::update_attack_stat_status() {
         this->adjust_atp((s32) ((f32) this->get_base_atp() * -this->get_status_effect_amount(2)));
         this->adjust_atp_range((s32) ((f32) this->get_base_atp_range() * -this->get_status_effect_amount(2)));
         this->status_effects[2].clear();
-    } else if (this->obj_isState2_324() != 0) {
+    } else if (this->obj_isState2_324()) {
         this->adjust_atp((s32) ((f32) this->get_base_atp() * -this->get_status_effect_amount(2)));
         this->adjust_atp_range((s32) ((f32) this->get_base_atp_range() * -this->get_status_effect_amount(2)));
         this->status_effects[2].clear();
@@ -1277,19 +1277,19 @@ s32 TObjChara::update_defense_stat_status() {
     if (this->get_status_effect_timer(3) > 0) {
         remaining = this->add_status_effect_timer(3, -1);
         if (remaining > 0) {
-            if (((remaining % 45) == 0) && (this->test_actor_flags(0x02000000) == 0)) {
+            if (((remaining % 45) == 0) && !this->test_actor_flags(0x02000000)) {
                 switch (this->get_status_effect_type(3)) {
                 case 11:
                     break;
                 case 10:
                     this->trigger_switch_attack();
-                    if ((this->test_actor_flags(0x10000000) == 0) || (this->is_locally_controlled() != 0)) {
+                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
                         play_sound_effect(0x40022C2C, &position, 0, 0);
                     }
                     break;
                 case 12:
                     this->enemy_spawn_zalure_effect();
-                    if ((this->test_actor_flags(0x10000000) == 0) || (this->is_locally_controlled() != 0)) {
+                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
                         play_sound_effect(0x4002362D, &position, 0, 0);
                     }
                     break;
@@ -1300,7 +1300,7 @@ s32 TObjChara::update_defense_stat_status() {
         }
         this->adjust_dfp((s32) ((f32) this->get_base_dfp() * -this->get_status_effect_amount(3)));
         this->status_effects[3].clear();
-    } else if (this->obj_isState2_324() != 0) {
+    } else if (this->obj_isState2_324()) {
         this->adjust_dfp((s32) ((f32) this->get_base_dfp() * -this->get_status_effect_amount(3)));
         this->status_effects[3].clear();
     }
@@ -1373,7 +1373,7 @@ s32 TObjChara::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 acc
     if (attacker == NULL) {
         return 0;
     }
-    if (this->test_actor_flags(0x04000800) == 0) {
+    if (!this->test_actor_flags(0x04000800)) {
         v = (0.01f) * ((accuracy * (f32) ((TObjPlayer *)attacker)->get_ata()) - ((0.2f) * (f32) evp));
         if ((0.0f) < v && this->random_ratio() <= v) {
             bodies[collider].flags |= 0x04000000;
@@ -1391,7 +1391,7 @@ void TObjChara::show_miss_for_collider(s32 collider) {
 }
 
 void TObjChara::show_miss_popup(Vec *pos) {
-    if (this->test_actor_flags(0x02000000) == 0 && this->is_locally_controlled() == 0 && pos != NULL) {
+    if (!this->test_actor_flags(0x02000000) && !this->is_locally_controlled() && pos != NULL) {
         if (TObjPlayer::get_player_count() == 0 || this->entity_id >= 0x1000) {
             TOCtrlDubchik::create_font(pos, 0xFFFF0000, 0x14, miss_label_text);
         }
@@ -1399,7 +1399,7 @@ void TObjChara::show_miss_popup(Vec *pos) {
 }
 
 void TObjChara::try_apply_damage(const Vec *pos, s32 damage) {
-    if ((this->test_actor_flags(0x02000000) == 0) && (this->is_locally_controlled() == 0) && (pos != NULL) && ((s16) damage >= 0) && ((TObjPlayer::get_player_count() == 0) || ((u16) this->entity_id >= 0x1000U))) {
+    if (!this->test_actor_flags(0x02000000) && !this->is_locally_controlled() && (pos != NULL) && ((s16) damage >= 0) && ((TObjPlayer::get_player_count() == 0) || ((u16) this->entity_id >= 0x1000U))) {
         // CodeWarrior: the original moves pos into place before extending damage; a plain (s16) cast reverses that.
 #ifdef __MWERKS__
         TObjEneEpsilonGuard::create_damage_font(pos, -1, 0x14, (s16)(s64)damage);
@@ -1410,22 +1410,22 @@ void TObjChara::try_apply_damage(const Vec *pos, s32 damage) {
 }
 
 void draw_hp_label(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
-    if ((chara->test_actor_flags(0x02000000) == 0) && (chara->is_locally_controlled() == 0) && (pos != NULL)) {
+    if (!chara->test_actor_flags(0x02000000) && !chara->is_locally_controlled() && (pos != NULL)) {
         create_font_small_task_default_color(pos, 0xFF00FF00, 0x14, delay, "HP", value);
     }
 }
 
 void show_tp_font(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
-    if ((chara->test_actor_flags(0x02000000) == 0) && (chara->is_locally_controlled() == 0) && (pos != NULL)) {
+    if (!chara->test_actor_flags(0x02000000) && !chara->is_locally_controlled() && (pos != NULL)) {
         create_font_small_task_default_color(pos, 0xFF00B2FF, 0x14, delay, "TP", value);
     }
 }
 
 void show_meseta_label(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
     s32 size;
-    if (chara->test_actor_flags(0x02000000) == 0 && pos != NULL) {
+    if (!chara->test_actor_flags(0x02000000) && pos != NULL) {
         size = 0x14;
-        if (chara->is_locally_controlled() != 0) {
+        if (chara->is_locally_controlled()) {
             size <<= 1;
         }
         create_font_small_task(pos, -0x100, size, delay, meseta_label_text, value, chara->get_entity_id());
@@ -1433,7 +1433,7 @@ void show_meseta_label(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
 }
 
 void display_exp_gain(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
-    if ((chara->test_actor_flags(0x02000000) == 0) && (chara->is_locally_controlled() == 0) && (pos != NULL)) {
+    if (!chara->test_actor_flags(0x02000000) && !chara->is_locally_controlled() && (pos != NULL)) {
         create_font_small_task(pos, 0xFFFF00FF, 0x14, delay, "EXP", value, chara->get_entity_id());
     }
 }
@@ -1490,7 +1490,7 @@ void TObjPlayer::set_attribute_entry(s32 i, WeaponAttribute *attribute) {
 }
 
 void TObjChara::trigger_switch_attack(const Vec *pos) {
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         switch (this->target_attribute_mask) {
         case 1:
             spawn_particle_effect_with_flags(pos, 0xF1, 0x40);
@@ -1509,7 +1509,7 @@ void TObjChara::trigger_switch_attack(const Vec *pos) {
 }
 
 void TObjPlayer::spawn_recovery_effect() {
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         create_timed_particle_emitter_with_flags(&body_center, 0x10A, 0, 0xA, 0x40);
     }
 }
@@ -1517,7 +1517,7 @@ void TObjPlayer::spawn_recovery_effect() {
 void TObjChara::apply_poison_status() {
     f32 evp_scale;
 
-    if ((this->obj_testFlag_2E4(4) == 0) && ((u16) this->entity_id < 0x1000U) && (this->test_immunity_flags(1) == 0)) {
+    if (!this->obj_testFlag_2E4(4) && ((u16) this->entity_id < 0x1000U) && !this->test_immunity_flags(1)) {
         this->spawn_poison_effect(0);
         if (this->get_status_effect_type(0) == 0x10) {
             f32 base_evp;
@@ -1534,7 +1534,7 @@ void TObjChara::apply_poison_status() {
 }
 
 void TObjChara::apply_paralysis() {
-    if ((this->obj_testFlag_2E4(4U) == 0) && (this->test_actor_flags(0x01000000U) == 0) && (this->test_immunity_flags(2) == 0)) {
+    if (!this->obj_testFlag_2E4(4U) && !this->test_actor_flags(0x01000000U) && !this->test_immunity_flags(2)) {
         this->spawn_paralysis_feedback_effect(0);
         if (this->get_status_effect_type(0) == 0x10) {
             adjust_evp((s32) ((f32) this->get_base_evp() * -this->get_status_effect_amount(0)));
@@ -1554,7 +1554,7 @@ void TObjChara::apply_paralysis() {
 }
 
 void TObjChara::apply_slow_status() {
-    if (((u16) this->entity_id <= 0x1000U) && (this->test_immunity_flags(8) == 0)) {
+    if (((u16) this->entity_id <= 0x1000U) && !this->test_immunity_flags(8)) {
         this->spawn_slow_effect(0);
         switch (this->get_status_effect_type(1)) {
         case 2:
@@ -1572,7 +1572,7 @@ void TObjChara::apply_slow_status() {
 
 void TObjChara::apply_confusion_status() {
 
-    if ((this->obj_testFlag_2E4(0x10) == 0) && (this->test_immunity_flags(0x10) == 0)) {
+    if (!this->obj_testFlag_2E4(0x10) && !this->test_immunity_flags(0x10)) {
         this->spawn_confusion_feedback_effect(0);
         switch (this->get_status_effect_type(1)) {
         case 2:
@@ -1590,7 +1590,7 @@ void TObjChara::apply_confusion_status() {
 
 void TObjChara::apply_movement_ailment(CollisionBody *body) {
 
-    if ((this->test_actor_flags(0x8000U) == 0) && (this->test_actor_flags(0x01000000U) == 0) && (this->test_immunity_flags(0x20) == 0) && ((this->test_actor_flags(0x20U) == 0) || (this->get_status_effect_timer(1) <= 0))) {
+    if (!this->test_actor_flags(0x8000U) && !this->test_actor_flags(0x01000000U) && !this->test_immunity_flags(0x20) && (!this->test_actor_flags(0x20U) || (this->get_status_effect_timer(1) <= 0))) {
         spawn_freeze_shell_effect(body, 1);
         switch (this->get_status_effect_type(1)) {
         case 2:
@@ -1614,15 +1614,15 @@ void TObjChara::apply_shock_status() {
 
     ok = 0;
     if (this->get_entity_id() >= 0x1000 && this->get_entity_id() < 0x4000 &&
-        this->obj_testFlag_2E4(4) != 0 && this->test_actor_flags(0x01000000) == 0 &&
-        this->test_immunity_flags(4) == 0) {
+        this->obj_testFlag_2E4(4) && !this->test_actor_flags(0x01000000) &&
+        !this->test_immunity_flags(4)) {
         ok = 1;
     }
-    if (this->get_entity_id() < 0x1000 && this->test_immunity_flags(4) == 0) {
+    if (this->get_entity_id() < 0x1000 && !this->test_immunity_flags(4)) {
         ok = 1;
     }
     if (ok != 0) {
-        if (this->test_actor_flags(0x02000000) == 0) {
+        if (!this->test_actor_flags(0x02000000)) {
             this->play_shock_feedback(1);
         }
         switch (this->get_status_effect_type(1)) {
@@ -1712,7 +1712,7 @@ void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
         this->adjust_atp((s32) (new_amount * (f32) this->get_base_atp()));
         this->adjust_atp_range((s32) (new_amount * (f32) this->get_base_atp_range()));
         this->set_status_effect_timer(2, (s32) ((3e+01f) * ((1e+01f) * receipt->power + (4e+01f))));
-        if (this->test_actor_flags(0x02000000) == 0) {
+        if (!this->test_actor_flags(0x02000000)) {
             new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 0x2D, this, tl_07);
         }
     }
@@ -1741,7 +1741,7 @@ void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
         this->set_status_effect_amount(3, new_amount);
         this->adjust_dfp((s32) (new_amount * (f32) this->get_base_dfp()));
         this->set_status_effect_timer(3, (s32) ((3e+01f) * ((1e+01f) * receipt->power + (4e+01f))));
-        if (this->test_actor_flags(0x02000000) == 0) {
+        if (!this->test_actor_flags(0x02000000)) {
             new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 0x2D, this, tl_07);
         }
     }
@@ -1837,18 +1837,18 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
     f32 lck;
     f32 boss;
 
-    if (attacker == NULL || attacker->get_entity_id() == 0xFFFF || this->test_actor_flags(0x800) != 0) {
+    if (attacker == NULL || attacker->get_entity_id() == 0xFFFF || this->test_actor_flags(0x800)) {
         return 0.0f;
     }
-    if (this->test_actor_flags(0x04000000) != 0 && this->test_actor_flags(0x02000000) == 0) {
+    if (this->test_actor_flags(0x04000000) && !this->test_actor_flags(0x02000000)) {
         this->try_apply_damage(&body_center, 0);
         return 0.0f;
     }
     attach_mine_trap(attacker);
-    if (this->obj_isState2_324() != 0) {
+    if (this->obj_isState2_324()) {
         immune = 1;
-    } else if (attacker->obj_isState2_324() != 0) {
-        if (this->is_locally_controlled() != 0 && ((TObjPlayer *)attacker)->pk_state.is_enabled() != 0) {
+    } else if (attacker->obj_isState2_324()) {
+        if (this->is_locally_controlled() && ((TObjPlayer *)attacker)->pk_state.is_enabled()) {
             immune = 0;
         } else {
             immune = 1;
@@ -1900,7 +1900,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
                 this->try_apply_damage(&hit, (s32)d);
             } else {
                 d *= scale;
-                if (this->test_actor_flags(0x02000000) == 0) {
+                if (!this->test_actor_flags(0x02000000)) {
                     boss = this->random_ratio();
                     if (attacker->get_entity_id() < 0x1000) {
                         crit = boss; crit *= (5e+02f);
@@ -1940,7 +1940,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
     if (immune == 0) {
         this->sync_enemy_state(0);
     }
-    if (this->is_locally_controlled() != 0) {
+    if (this->is_locally_controlled()) {
         gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * total)));
     }
     record_local_damage_if_enabled(this, attacker, (s32)total);
@@ -1953,7 +1953,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
 void TObjChara::apply_knockback_from_attacker(TObjBase *attacker, f32) {
     Vec diff;
     f32 scale;
-    if (this->obj_isState2_324() != 1 && this->test_actor_flags(0x04000000) == 0) {
+    if (this->obj_isState2_324() != 1 && !this->test_actor_flags(0x04000000)) {
     VecCopy(&diff, &attacker->position);
     subtract_vector(&diff, &position);
     if ((diff.x * diff.x) + (diff.z * diff.z) < (1e-05f)) {
@@ -1991,27 +1991,27 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     } else {
         VecCopy(&pos, &body_center);
     }
-    if (att == NULL || att->get_entity_id() == 0xFFFF || (info.kind != 8 && test_actor_flags(0x800) != 0)) {
+    if (att == NULL || att->get_entity_id() == 0xFFFF || (info.kind != 8 && test_actor_flags(0x800))) {
         return (0.0f);
     }
     if (info.kind != 6 && info.kind != 7 && info.kind != 8 && info.kind != 9 && info.kind != 10 && info.kind != 20 &&
-        (test_actor_flags(0x04000000) != 0 || (coll != NULL && (coll->flags & 0x02000080)))) {
-        if (obj_isState2_324() == 0) {
+        (test_actor_flags(0x04000000) || (coll != NULL && (coll->flags & 0x02000080)))) {
+        if (!obj_isState2_324()) {
             try_apply_damage(&pos, 0);
         }
         return (0.0f);
     }
     attach_mine_trap(att);
-    if (obj_isState2_324() != 0) {
+    if (obj_isState2_324()) {
         if ((u32)(info.kind - 6) <= 3 || info.kind == 10) {
             immune = 0;
         } else {
             immune = 1;
         }
     } else if (this->attacker_id < 0x1000 && get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (((TObjChara *)att)->obj_isState2_324() != 0) {
-            if (this->is_locally_controlled() != 0 || obj_isState3_324() != 0) {
-                if ((u32)(info.kind - 6) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled() != 0) {
+        if (((TObjChara *)att)->obj_isState2_324()) {
+            if (this->is_locally_controlled() || obj_isState3_324()) {
+                if ((u32)(info.kind - 6) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled()) {
                     immune = 0;
                 } else {
                     immune = 1;
@@ -2044,7 +2044,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     }
     switch (info.kind) {
     case 0:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg *= (0.2f);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2055,7 +2055,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             set_actor_flags(0x200);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 trigger_switch_attack(&pos);
                 try_apply_damage(&pos, (s32)dmg);
@@ -2063,7 +2063,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case 1:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg *= (0.002f) * (f32)(100 - this->element_resist[0]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2074,7 +2074,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             set_actor_flags(0x200);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 trigger_switch_attack(&pos);
                 try_apply_damage(&pos, (s32)dmg);
@@ -2082,7 +2082,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case 2:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg *= (0.002f) * (f32)(100 - this->element_resist[2]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2092,7 +2092,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
             set_actor_flags(0x200);
             this->hit_flags |= 4;
-            if (this->is_locally_controlled() != 0 || ((TObjPlayer *)att)->is_local_player() != 0) {
+            if (this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) {
                 f = info.power - (2.5e+02f);
                 if (f < 0.0f) {
                     f = 0.0f;
@@ -2101,7 +2101,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
                     this->apply_movement_ailment(coll);
                 }
             }
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 trigger_switch_attack(&pos);
                 try_apply_damage(&pos, (s32)dmg);
@@ -2109,7 +2109,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case 3:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg *= (0.002f) * (f32)(100 - this->element_resist[1]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2120,18 +2120,18 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             set_actor_flags(0x200);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if ((this->is_locally_controlled() != 0 || ((TObjPlayer *)att)->is_local_player() != 0) &&
+            if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
                 calc_shock_chance(this, att, this, info.power) != 0) {
                 this->apply_shock_status();
             }
             activate_switch_attacks(&pos);
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 try_apply_damage(&pos, (s32)dmg);
             }
         }
         break;
     case 4:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg *= (0.002f) * (f32)(100 - this->element_resist[4]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2142,7 +2142,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             set_actor_flags(0x200);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 trigger_switch_attack(&pos);
                 try_apply_damage(&pos, (s32)dmg);
@@ -2150,9 +2150,9 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case 5:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
-            if (is_boss_area() == 0 || (game_difficulty_selection == 3 && this->attacker_id >= 0x1000)) {
-                if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
+            if (!is_boss_area() || (game_difficulty_selection == 3 && this->attacker_id >= 0x1000)) {
+                if (!test_actor_flags(0x02000000)) {
                     TEffHit::create(&pos);
                 }
                 this->hit_flags |= 4;
@@ -2177,7 +2177,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case 7:
         dmg = (0.0f);
-        if (obj_isState3_324() != 0) {
+        if (obj_isState3_324()) {
             this->clear_harmful_statuses();
         } else {
             this->apply_anti_technique(anti_level);
@@ -2185,7 +2185,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case 9:
         dmg = (0.0f);
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             this->apply_switch_attack();
         }
         { StatStatusReceipt copy = info; apply_attack_stat_status(&copy); }
@@ -2195,7 +2195,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case 10:
         dmg = (0.0f);
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             this->trigger_switch_attack();
         }
         { StatStatusReceipt copy = info; apply_defense_stat_status(&copy); }
@@ -2205,7 +2205,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case 11:
         dmg = (0.0f);
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             this->enemy_spawn_jellen_effect();
         }
         { StatStatusReceipt copy = info; apply_attack_stat_status(&copy); }
@@ -2215,7 +2215,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case 12:
         dmg = (0.0f);
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             this->enemy_spawn_zalure_effect();
         }
         { StatStatusReceipt copy = info; apply_defense_stat_status(&copy); }
@@ -2248,7 +2248,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case 19:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg *= (0.002f) * (f32)(100 - this->element_resist[2]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2259,7 +2259,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->actorFlags |= 0x200;
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 trigger_switch_attack(&pos);
                 try_apply_damage(&pos, (s32)dmg);
@@ -2275,7 +2275,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         this->reset_pose();
         break;
     case 21:
-        if (test_actor_flags(0x10000000) == 0 || obj_isState2_324() == 0) {
+        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
             dmg = info.power;
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2286,7 +2286,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             set_actor_flags(0x200);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 trigger_switch_attack(&pos);
                 try_apply_damage(&pos, (s32)dmg);
@@ -2300,7 +2300,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     if (immune == 0) {
         this->sync_enemy_state(0);
     }
-    if (this->is_locally_controlled() != 0) {
+    if (this->is_locally_controlled()) {
         gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)((2e+01f) * dmg)));
     }
     record_local_damage_if_enabled(this, att, (s32)dmg);
@@ -2337,7 +2337,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     kind = att->get_special_kind();
     power = att->get_special_power();
     blocked = 0;
-    if (test_actor_flags(0x04000000) != 0) {
+    if (test_actor_flags(0x04000000)) {
         blocked = 1;
     }
     if (coll != NULL && (coll->flags & 0x02000000)) {
@@ -2371,10 +2371,10 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         return (0.0f);
     }
     attach_mine_trap(att);
-    if (obj_isState2_324() != 0) {
+    if (obj_isState2_324()) {
         immune = 1;
-    } else if (att->obj_isState2_324() != 0) {
-        if (this->is_locally_controlled() != 0 && ((TObjPlayer *)att)->pk_state.is_enabled() != 0) {
+    } else if (att->obj_isState2_324()) {
+        if (this->is_locally_controlled() && ((TObjPlayer *)att)->pk_state.is_enabled()) {
             immune = 0;
         } else {
             immune = 1;
@@ -2382,7 +2382,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     } else {
         immune = 0;
     }
-    if (game_difficulty_selection == 3 && attacker_id < 0x1000 && att->obj_testFlag_2E4(4) != 0 &&
+    if (game_difficulty_selection == 3 && attacker_id < 0x1000 && att->obj_testFlag_2E4(4) &&
         kind != 11 && kind != 9 && kind != 10) {
         power += 30;
     }
@@ -2425,16 +2425,16 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             dmg = (1.0f);
         }
         if (TObjPlayer::get_player_count() != 0) {
-            if (this->is_locally_controlled() != 0 && att->obj_isState2_324() != 0) {
+            if (this->is_locally_controlled() && att->obj_isState2_324()) {
                 att->send_update_entity_stat(attacker_id, 3, (s32)dmg);
                 this->send_update_entity_stat(attacker_id, 0, (s32)dmg);
                 receive_physical_attack(att, (0.6f));
-            } else if (obj_isState2_324() == 0 || att->get_entity_id() >= 0x1000) {
-                if (att->is_locally_controlled() != 0) {
+            } else if (!obj_isState2_324() || att->get_entity_id() >= 0x1000) {
+                if (att->is_locally_controlled()) {
                     att->send_update_entity_stat(attacker_id, 3, (s32)dmg);
                     draw_hp_label(this, &pos, 10, dmg);
                     subtract_actor_hp(this, dmg);
-                } else if (att->obj_isState2_324() == 0) {
+                } else if (!att->obj_isState2_324()) {
                     add_actor_hp(att, dmg);
                     dispatch_weapon_special_effect(att, this, &pos, 1);
                     subtract_actor_hp(this, dmg);
@@ -2442,11 +2442,11 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 receive_physical_attack(att, (0.6f));
             }
         } else {
-            if (att->is_locally_controlled() != 0) {
+            if (att->is_locally_controlled()) {
                 att->send_update_entity_stat(attacker_id, 3, (s32)dmg);
                 draw_hp_label(this, &pos, 10, dmg);
                 subtract_actor_hp(this, dmg);
-            } else if (att->obj_isState2_324() == 0) {
+            } else if (!att->obj_isState2_324()) {
                 add_actor_hp(att, dmg);
                 dispatch_weapon_special_effect(att, this, &pos, 1);
                 subtract_actor_hp(this, dmg);
@@ -2459,12 +2459,12 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         } else {
             set_actor_flags(0x200);
         }
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             TEffHit::create(&pos);
         }
         break;
     case 2:
-        if (att->obj_testFlag_2E4(4) != 0) {
+        if (att->obj_testFlag_2E4(4)) {
             dmg = (0.0f);
             if (coll != NULL) {
                 coll->flags &= ~0x04000000;
@@ -2480,16 +2480,16 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 dmg = (1.0f);
             }
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() != 0 && att->obj_isState2_324() != 0) {
+                if (this->is_locally_controlled() && att->obj_isState2_324()) {
                     att->send_update_entity_stat(attacker_id, 4, (s32)dmg);
                     this->send_update_entity_stat(attacker_id, 1, (s32)dmg);
                     receive_physical_attack(att, (0.6f));
-                } else if (obj_isState2_324() == 0 || att->get_entity_id() >= 0x1000) {
-                    if (att->is_locally_controlled() != 0) {
+                } else if (!obj_isState2_324() || att->get_entity_id() >= 0x1000) {
+                    if (att->is_locally_controlled()) {
                         att->send_update_entity_stat(attacker_id, 4, (s32)dmg);
                         show_tp_font(this, &pos, 10, dmg);
                         subtract_actor_tp((s32)dmg);
-                    } else if (att->obj_isState2_324() == 0) {
+                    } else if (!att->obj_isState2_324()) {
                         add_actor_tp(att, dmg);
                         dispatch_weapon_special_effect(att, this, &pos, 1);
                         subtract_actor_tp((s32)dmg);
@@ -2497,11 +2497,11 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                     receive_physical_attack(att, (0.6f));
                 }
             } else {
-                if (att->is_locally_controlled() != 0) {
+                if (att->is_locally_controlled()) {
                     att->send_update_entity_stat(attacker_id, 4, (s32)dmg);
                     show_tp_font(this, &pos, 10, dmg);
                     subtract_actor_tp((s32)dmg);
-                } else if (att->obj_isState2_324() == 0) {
+                } else if (!att->obj_isState2_324()) {
                     add_actor_tp(att, dmg);
                     dispatch_weapon_special_effect(att, this, &pos, 1);
                     subtract_actor_tp((s32)dmg);
@@ -2510,12 +2510,12 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             }
         }
         set_actor_flags(0x200);
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             TEffHit::create(&pos);
         }
         break;
     case 3:
-        if (is_boss_area() != 0) {
+        if (is_boss_area()) {
             if (coll != NULL) {
                 coll->flags &= ~0x04000000;
             }
@@ -2536,14 +2536,14 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 dmg = (1.0f);
             }
             if (immune == 0) {
-                if (this->is_locally_controlled() != 0) {
+                if (this->is_locally_controlled()) {
                     consume_timer_field((s32)dmg);
                 }
                 att->add_actor_exp((s32)dmg);
             }
             set_actor_flags(0x200);
             dispatch_weapon_special_effect(att, this, &pos, 1);
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 display_exp_gain(this, &pos, 10, dmg);
             }
@@ -2552,15 +2552,15 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         break;
     case 4: {
         f32 cost = (2e+02f);
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
         }
         if (cost <= (f32)att->get_actor_meseta()) {
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() != 0 && att->obj_isState2_324() != 0) {
+                if (this->is_locally_controlled() && att->obj_isState2_324()) {
                     att->send_update_entity_stat(attacker_id, 2, (s32)cost);
                     receive_physical_attack(att, (3.0f));
-                } else if (obj_isState2_324() == 0 || att->get_entity_id() >= 0x1000) {
+                } else if (!obj_isState2_324() || att->get_entity_id() >= 0x1000) {
                     att->try_spend_actor_meseta((s32)cost);
                     show_meseta_label(att, &att->body_center, 0, -cost);
                     receive_physical_attack(att, (3.0f));
@@ -2583,16 +2583,16 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         break;
     }
     case 5:
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
         }
         amt = (0.2f) * (f32)att->get_actor_tp();
         if ((1e+01f) <= (f32)att->get_actor_tp()) {
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() != 0 && att->obj_isState2_324() != 0) {
+                if (this->is_locally_controlled() && att->obj_isState2_324()) {
                     att->send_update_entity_stat(attacker_id, 1, (s32)amt);
                     receive_physical_attack(att, (3.0f));
-                } else if (obj_isState2_324() == 0 || att->get_entity_id() >= 0x1000) {
+                } else if (!obj_isState2_324() || att->get_entity_id() >= 0x1000) {
                     att->subtract_actor_tp((s32)amt);
                     receive_physical_attack(att, (3.0f));
                 }
@@ -2610,22 +2610,22 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         dmg = (0.0f);
         break;
     case 6:
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
         }
         amt = (0.25f) * (f32)att->get_actor_hp();
         if ((1.0f) < (f32)att->get_actor_hp()) {
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() != 0 && att->obj_isState2_324() != 0) {
+                if (this->is_locally_controlled() && att->obj_isState2_324()) {
                     att->send_update_entity_stat(attacker_id, 0, (s32)amt);
                     receive_physical_attack(att, (3.0f));
-                } else if (obj_isState2_324() == 0 || att->get_entity_id() >= 0x1000) {
+                } else if (!obj_isState2_324() || att->get_entity_id() >= 0x1000) {
                     subtract_actor_hp(att, amt);
                     receive_physical_attack(att, (3.0f));
                 }
             } else {
                 att->damage_hp((s32)amt);
-                if (att->is_locally_controlled() != 0) {
+                if (att->is_locally_controlled()) {
                     u16 id = att->get_entity_id();
                     send_6x2F_change_player_hp(id, id, att->get_actor_hp());
                 }
@@ -2646,7 +2646,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             chance = (0.0f);
         }
         if (calc_freeze_chance(this, att, this, chance) != 0) {
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 dispatch_weapon_special_effect(att, this, &pos, 1);
             }
@@ -2664,7 +2664,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         break;
     case 8:
         if (random_ratio() < mul * ((0.01f) * (f32)(power - stat_block->esp))) {
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
                 dispatch_weapon_special_effect(att, this, &pos, 1);
             }
@@ -2698,7 +2698,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         set_actor_flags(0x200);
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             TEffHit::create(&pos);
             this->trigger_switch_attack(&pos);
             try_apply_damage(&pos, (s32)dmg);
@@ -2721,11 +2721,11 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         set_actor_flags(0x200);
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
-        if ((this->is_locally_controlled() != 0 || ((TObjPlayer *)att)->is_local_player() != 0) &&
+        if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
             calc_shock_chance(this, att, this, dmg) != 0) {
             apply_shock_status();
         }
-        if (test_actor_flags(0x02000000) == 0) {
+        if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
             activate_switch_attacks(&pos);
             try_apply_damage(&pos, (s32)dmg);
@@ -2736,8 +2736,8 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         if (entity_id < 0x1000) {
             mul -= (0.5f);
         }
-        if (random_ratio() < mul && is_boss_area() == 0) {
-            if (test_actor_flags(0x02000000) == 0) {
+        if (random_ratio() < mul && !is_boss_area()) {
+            if (!test_actor_flags(0x02000000)) {
                 dispatch_weapon_special_effect(att, this, &pos, 1);
             }
             if (immune == 0) {
@@ -2759,7 +2759,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             rec.kind = 18;
             rec.power = (0.0f);
             receive_direct_attack(att, rec, coll, -1, -1);
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 dispatch_weapon_special_effect(att, this, &pos, 1);
             }
         }
@@ -2767,7 +2767,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         dmg = (0.0f);
         break;
     case 13:
-        if (is_boss_area() != 0) {
+        if (is_boss_area()) {
             dmg = (0.0f);
             show_miss_popup(&pos);
             if (coll != NULL) {
@@ -2793,7 +2793,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 }
             }
             set_actor_flags(0x200);
-            if (test_actor_flags(0x02000000) == 0) {
+            if (!test_actor_flags(0x02000000)) {
                 dispatch_weapon_special_effect(att, this, &pos, 1);
             }
         } else {
@@ -2811,7 +2811,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     if (immune == 0) {
         sync_enemy_state(0);
     }
-    if (this->is_locally_controlled() != 0) {
+    if (this->is_locally_controlled()) {
         gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)((2e+01f) * dmg)));
     }
     record_local_damage_if_enabled(this, att, (s32)dmg);
@@ -2894,7 +2894,7 @@ u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
         if (p == NULL) {
             break;
         }
-        if (obj_is_hit_receivable(p) != 0) {
+        if (obj_is_hit_receivable(p)) {
             u16 id = p->get_entity_id();
             if (id >= 0x1000 && id < 0x4000 && !(p->actorFlags & 0x02000800)) {
                 dist = calc_xz_distance_sq(searcher, p, &pos);
@@ -2912,7 +2912,7 @@ u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
 }
 
 s32 TObjChara::damage_hp(s32 amount) {
-    if (obj_isState2_324() != 0) {
+    if (obj_isState2_324()) {
         return 0;
     }
     return ((s32 (*)(TObjChara *, s32))subtract_actor_hp)(this, amount);
@@ -2988,7 +2988,7 @@ int TObjPlayer::get_hp_material_points() {
 }
 
 s32 TObjChara::check_can_act(s32 dmg) {
-    if (obj_isState2_324() != 0) {
+    if (obj_isState2_324()) {
         return 0;
     }
     return subtract_actor_tp(dmg);
@@ -3130,7 +3130,7 @@ void TObjChara::attach_mine_trap(TObjBase *attacker) {
 void TObjChara::record_attack_source(u16 id) {
     if (id != 0xFFFF) {
         attacker_id = id;
-        if (attacker_id < 0x1000 && is_entity_locally_controlled(attacker_id) != 0) {
+        if (attacker_id < 0x1000 && is_entity_locally_controlled(attacker_id)) {
             if (!is_split_screen()) {
                 local_attacker_id = attacker_id;
             } else {
@@ -3171,7 +3171,7 @@ void TObjChara::send_status_effect_add(StatStatusReceipt) {  }
 #pragma push
 #pragma opt_pointer_analysis on
 void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, saddr damage) {
-  if ((((lobby_rule_settings.get_rules_active() == 1) && (victim->is_locally_controlled() != 0)) && (damage > 0)) && (attacker != NULL))
+  if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) && (attacker != NULL))
   {
     record_damage_stats(victim, attacker, damage);
   }
@@ -3210,7 +3210,7 @@ void handle_6x9A_update_entity_stat(G_UpdateEntityStat_6x9A *command) {
     case 0: {
         v = amount;
         subtract_actor_hp(player, v);
-        if (is_entity_locally_controlled(command->entity_index) != 0) {
+        if (is_entity_locally_controlled(command->entity_index)) {
             draw_hp_label(player, &player->body_center, 0xA, v);
         } else {
             draw_hp_label(player, &player->body_center, 0xA, -amount);
@@ -3220,7 +3220,7 @@ void handle_6x9A_update_entity_stat(G_UpdateEntityStat_6x9A *command) {
     case 1: {
         v = amount;
         player->subtract_actor_tp(v);
-        if (is_entity_locally_controlled(command->entity_index) != 0) {
+        if (is_entity_locally_controlled(command->entity_index)) {
             show_tp_font(player, &player->body_center, 0xA, v);
         } else {
             show_tp_font(player, &player->body_center, 0xA, -amount);
@@ -3471,7 +3471,7 @@ s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f
 
 void TObjChara::spawn_poison_effect(s32 play_sound) {
     TParticleCtrl *effect;
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         effect = spawn_particle_effect_with_flags(&this->body_center, 0x25, 0x50);
         if (effect != 0) {
             effect->set_owner_id(get_entity_id());
@@ -3484,7 +3484,7 @@ void TObjChara::spawn_poison_effect(s32 play_sound) {
 
 void TObjChara::spawn_paralysis_feedback_effect(s32 play_sound) {
     TParticleCtrl *effect;
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         effect = spawn_particle_effect_with_flags(&this->body_center, 0x26, 0x50);
         if (effect != 0) {
             effect->set_owner_id(get_entity_id());
@@ -3497,7 +3497,7 @@ void TObjChara::spawn_paralysis_feedback_effect(s32 play_sound) {
 
 void TObjChara::spawn_slow_effect(s32 play_sound) {
     TParticleCtrl *effect;
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         effect = spawn_particle_effect_with_flags(&this->body_center, 0x27, 0x50);
         if (effect != 0) {
             effect->set_owner_id(get_entity_id());
@@ -3510,7 +3510,7 @@ void TObjChara::spawn_slow_effect(s32 play_sound) {
 
 void TObjChara::spawn_confusion_feedback_effect(s32 play_sound) {
     TParticleCtrl *effect;
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         effect = spawn_particle_effect_with_flags(&this->body_center, 0x24, 0x50);
         if (effect != 0) {
             effect->set_owner_id(get_entity_id());
@@ -3523,7 +3523,7 @@ void TObjChara::spawn_confusion_feedback_effect(s32 play_sound) {
 extern "C" {
 void TObjChara::play_shock_feedback(s32 play_sound) {
     TParticleCtrl *effect;
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         effect = spawn_particle_effect_with_flags(&this->body_center, 0x21, 0x50);
         if (effect != 0) {
             effect->set_owner_id(get_entity_id());
@@ -3535,7 +3535,7 @@ void TObjChara::play_shock_feedback(s32 play_sound) {
 }
 
 void TObjChara::spawn_freeze_shell_effect(CollisionBody *body, s32 play_sound) {
-    if (this->test_actor_flags(0x02000000) == 0) {
+    if (!this->test_actor_flags(0x02000000)) {
         if (body != NULL) {
             TObjFreezeShell::create(this, body, 0x96);
         } else if (this->bodies != NULL) {
@@ -3548,7 +3548,7 @@ void TObjChara::spawn_freeze_shell_effect(CollisionBody *body, s32 play_sound) {
 }
 
 void TObjChara::activate_switch_attacks(const Vec *pos) {
-    if (test_actor_flags(0x02000000) == 0) {
+    if (!test_actor_flags(0x02000000)) {
         spawn_particle_effect_with_flags(pos, 0xB9, 0x40);
         spawn_particle_effect_with_flags(pos, 0xBA, 0x40);
         trigger_switch_attack(pos);

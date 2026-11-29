@@ -230,7 +230,7 @@ s32 kana_takes_handakuten(u16 ch) {
     u8 decoded[2];
     u16 code;
     code = ch;
-    if (is_sjis_double_byte(ch) != 0) {
+    if (is_sjis_double_byte(ch)) {
         code = sjis_to_jis(code);
     }
     if (jis_to_halfwidth_kana(decoded, code) != 1) {
@@ -243,7 +243,7 @@ s32 kana_takes_dakuten(u16 ch) {
     u8 decoded[2];
     u16 code;
     code = ch;
-    if (is_sjis_double_byte(ch) != 0) {
+    if (is_sjis_double_byte(ch)) {
         code = sjis_to_jis(code);
     }
     if (jis_to_halfwidth_kana(decoded, code) != 1) {

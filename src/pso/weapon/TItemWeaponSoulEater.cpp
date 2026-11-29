@@ -35,17 +35,17 @@ void TItemWeaponSoulEater::update_attack() {
         frame = owner->get_frame();
         flag = owner->is_flag_b0_4();
         ok = 1;
-        if (owner->test_action_mask(0x20) != 0) {
+        if (owner->test_action_mask(0x20)) {
             flo = 15.6f;
             lo = 0;
             fhi = 20.4f;
             hi = 0x4000;
-        } else if (owner->test_action_mask(0x40) != 0) {
+        } else if (owner->test_action_mask(0x40)) {
             flo = 12.0f;
             lo = 0x4000;
             fhi = 24.0f;
             hi = -0x4000;
-        } else if (owner->test_action_mask(0x80) != 0) {
+        } else if (owner->test_action_mask(0x80)) {
             flo = 14.4f;
             lo = -0x4000;
             fhi = 20.0f;
@@ -85,7 +85,7 @@ void TItemWeaponSoulEater::emit_marker_effects() {
 
     if (get_item_index() == 1) {
         TItemEffCane::create(tl_05, this, 2, 0x101);
-        if (is_mode_two_and_ready() != 0) {
+        if (is_mode_two_and_ready()) {
             if (get_joint_position(2, &pos) != 0) {
                 TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);
                 ((TItemWeapon *)this)->drain_owner_hp_fraction(0.07f);

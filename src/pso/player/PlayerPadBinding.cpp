@@ -26,7 +26,7 @@ s32 PlayerPadBinding::is_button_held(s32 mask) {
     if (controller == NULL) {
         return 0;
     }
-    if ((buttons_enabled() == 0) || (is_button_enabled(mask) == 0)) {
+    if ((buttons_enabled() == 0) || !is_button_enabled(mask)) {
         return 0;
     }
     return controller->is_held(mask);
@@ -35,7 +35,7 @@ s32 PlayerPadBinding::is_button_pressed(s32 mask) {
     if (controller == NULL) {
         return 0;
     }
-    if ((buttons_enabled() == 0) || (is_button_enabled(mask) == 0)) {
+    if ((buttons_enabled() == 0) || !is_button_enabled(mask)) {
         return 0;
     }
     return controller->is_pressed(mask);

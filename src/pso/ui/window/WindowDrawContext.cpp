@@ -102,7 +102,7 @@ s32 WindowDrawContext::clip_textured_quad(TexturedQuad *quad) {
     f32 sx;
     f32 sy;
     f32 d;
-    if (is_point_in_bounds(quad) == 0) {
+    if (!is_point_in_bounds(quad)) {
         return 0;
     }
     sx = (quad->u1 - quad->u0) / (quad->x1 - quad->x0);

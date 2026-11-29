@@ -314,15 +314,15 @@ void TObjBoss2Tunnel::run_task() {
     roll_phase = (s32)((f32)roll_phase + step);
     roll_angle = (s32)(546.0f * sin_table_lookup(roll_phase));
     bob_height = 3.0f * sin_table_lookup(bob_angle) + 2.0f;
-    if (is_swaying() != 0) {
+    if (is_swaying()) {
         inner_roll_angle = (roll_angle * 2) / 3;
     } else {
         inner_roll_angle = roll_angle / 2;
     }
     switch (sway_state) {
     case 0:
-        if (is_swaying() != 0) {
-            if (is_flag_set() != 0) {
+        if (is_swaying()) {
+            if (is_flag_set()) {
                 sway_dir = -1.0f;
             } else {
                 sway_dir = 1.0f;
@@ -333,7 +333,7 @@ void TObjBoss2Tunnel::run_task() {
         }
         break;
     case 1:
-        if (is_swaying() == 0) {
+        if (!is_swaying()) {
             sway_state = 3;
             tmp = fabs_float(sway_offset);
             sway_curve.init(0.1f, -0.1f, sway_offset, -sway_curve.current_speed(), 2.0f);
@@ -345,7 +345,7 @@ void TObjBoss2Tunnel::run_task() {
         }
         break;
     case 2:
-        if (is_swaying() == 0) {
+        if (!is_swaying()) {
             sway_state = 3;
             sway_curve.init(0.1f, -0.1f, 150.0f, 0.0f, 2.0f);
         }
@@ -526,7 +526,7 @@ void TObjBoss2Tunnel::run_task() {
         }
         break;
     }
-    if (TObjBoss2Tunnel::is_active() == 0) {
+    if (!TObjBoss2Tunnel::is_active()) {
         f32 d = segment_pos;
         Boss2TunnelColor *a = &boss2_tunnel_color_table[segment_queue[2]];
         Boss2TunnelColor *b = &boss2_tunnel_color_table[segment_queue[3]];
@@ -551,7 +551,7 @@ void TObjBoss2Tunnel::render() {
     GinjaTextureState *saved;
     s32 i;
     Vec v = {0.0f, 0.0f, 0.0f};
-    if (is_any_teammate_in_state() == 0 && TMainTask::get_render_pass() == 0) {
+    if (!is_any_teammate_in_state() && TMainTask::get_render_pass() == 0) {
     push_matrix();
     {
         NJS_TEXNAME *entries = boss2_common_texture_list->textures;

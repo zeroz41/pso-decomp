@@ -36,7 +36,7 @@ s32 TWindowKeyBoardHard::has_non_modifier_key() {
     u32 i;
     u32 n;
     u8 c;
-    if (is_keyboard_control_held() != 0) {
+    if (is_keyboard_control_held()) {
         return 0;
     }
     n = hardware_keyboard_state.get_pending_count();
@@ -46,16 +46,16 @@ s32 TWindowKeyBoardHard::has_non_modifier_key() {
             return 1;
         }
     }
-    if (hardware_keyboard_state.is_key_pressed(0x55) != 0) {
+    if (hardware_keyboard_state.is_key_pressed(0x55)) {
         return 1;
     }
-    if (hardware_keyboard_state.is_key_pressed(0x54) != 0) {
+    if (hardware_keyboard_state.is_key_pressed(0x54)) {
         return 1;
     }
-    if (hardware_keyboard_state.is_key_pressed(0x56) != 0) {
+    if (hardware_keyboard_state.is_key_pressed(0x56)) {
         return 1;
     }
-    return hardware_keyboard_state.is_key_pressed(0x57) != 0 ? 1 : 0;
+    return hardware_keyboard_state.is_key_pressed(0x57) ? 1 : 0;
 }
 
 u16 TWindowKeyBoardHard::lookup_key_char(u8 key) {
@@ -73,7 +73,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
     f = input_flags;
     if (f & 1) {
         shift = f & 0x20;
-    } else if (is_printable_key(key) != 0) {
+    } else if (is_printable_key(key)) {
         shift = input_flags & 0x20;
     } else {
         shift = input_flags & 0x80;
@@ -140,7 +140,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
         return 1;
     }
     if (m_control->composition_flags & 4) {
-        if (is_printable_key(key) != 0) {
+        if (is_printable_key(key)) {
             if (input_flags & 4) {
                 *out_char = keyboard_jp_symbol_map[key];
             } else if (shift != 0) {
@@ -361,7 +361,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
         }
         break;
     case 26:
-        if (busy == 0 && is_input_mode_3() == 0) {
+        if (busy == 0 && !is_input_mode_3()) {
             w = m_control;
             t = w->composition_flags;
             if (t & 1) {
@@ -375,7 +375,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
         }
         break;
     case 27:
-        if (is_input_mode_3() == 0) {
+        if (!is_input_mode_3()) {
             t = input_flags;
             if ((t & 0x84) != 0x84) {
                 u32 u;
@@ -426,7 +426,7 @@ void TWindowKeyBoardHard::process_key_input(u8 key) {
         }
         ch = (u16) apply_accent((u8) ch);
     }
-    if ((is_caps_lock_on() != 0) && ((s32) ch >= 0x61) && ((s32) ch <= 0x7A)) {
+    if (is_caps_lock_on() && ((s32) ch >= 0x61) && ((s32) ch <= 0x7A)) {
         ch -= 0x20;
     }
     m_control->set_input_mode(mode);
@@ -446,23 +446,23 @@ void TWindowKeyBoardHard::process_all_key_states() {
 
 void TWindowKeyBoardHard::update_modifier_flags() {
     if (hardware_keyboard_state.get_key_state() != 0) {
-        if ((hardware_keyboard_state.is_key_pressed(0x56) != 0) || (hardware_keyboard_state.is_key_pressed(0x5B) != 0)) {
+        if (hardware_keyboard_state.is_key_pressed(0x56) || hardware_keyboard_state.is_key_pressed(0x5B)) {
             input_flags |= 2;
         } else {
             input_flags &= 0xFFFFFFFD;
         }
     }
-    if (hardware_keyboard_state.is_control_held() != 0) {
+    if (hardware_keyboard_state.is_control_held()) {
         input_flags |= 2;
     } else {
         input_flags &= 0xFFFFFFFD;
     }
-    if (hardware_keyboard_state.is_alt_held() != 0) {
+    if (hardware_keyboard_state.is_alt_held()) {
         input_flags |= 4;
     } else {
         input_flags &= 0xFFFFFFFB;
     }
-    if (hardware_keyboard_state.is_menu_key_held() != 0) {
+    if (hardware_keyboard_state.is_menu_key_held()) {
         input_flags |= 8;
     } else {
         input_flags &= 0xFFFFFFF7;
@@ -472,7 +472,7 @@ void TWindowKeyBoardHard::update_modifier_flags() {
     } else {
         input_flags &= 0xFFFFFFFE;
     }
-    if ((hardware_keyboard_state.is_key_pressed(0x54) != 0) || (hardware_keyboard_state.is_key_pressed(0x55) != 0)) {
+    if (hardware_keyboard_state.is_key_pressed(0x54) || hardware_keyboard_state.is_key_pressed(0x55)) {
         input_flags |= 0x80;
     } else {
         input_flags &= 0xFFFFFF7F;
@@ -584,7 +584,7 @@ void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
 #pragma pool_data reset
 
 void TWindowKeyBoardHard::render() {
-    if ((mode_label_timer > 0) && (is_key_active() == 0)) {
+    if ((mode_label_timer > 0) && !is_key_active()) {
         WindowDrawContext *context = draw_default_entry();
         draw_status_text(context);
     }
@@ -603,8 +603,8 @@ void TWindowKeyBoardHard::run_task() {
     s32 delay;
 
     if (m_control != NULL) {
-        if ((is_key_active() == 0) && (m_control->is_confirmed() == 0)) {
-            if (has_non_modifier_key() != 0) {
+        if (!is_key_active() && !m_control->is_confirmed()) {
+            if (has_non_modifier_key()) {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 0x3C;
                 }

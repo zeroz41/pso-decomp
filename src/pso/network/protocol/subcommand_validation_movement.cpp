@@ -7,7 +7,7 @@
 
 s32 validate_6x21_inter_level_warp(G_InterLevelWarp_6x21 *packet) {
     s32 floor;
-    if (validate_subcommand_client(&packet->header) == 0) {
+    if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
     floor = packet->floor;
@@ -20,7 +20,7 @@ s32 validate_6x21_inter_level_warp(G_InterLevelWarp_6x21 *packet) {
 
 s32 validate_6x20_set_position(G_SetPosition_6x20 *packet) {
     s32 floor;
-    if (validate_subcommand_client(&packet->header) == 0) {
+    if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
     floor = packet->floor;
@@ -33,7 +33,7 @@ s32 validate_6x20_set_position(G_SetPosition_6x20 *packet) {
 
 s32 validate_6x1F_set_player_floor(G_SetPlayerFloor_6x1F *packet) {
     s32 floor;
-    if (packet->header.is_local(packet->header.client_id) != 0) {
+    if (packet->header.is_local(packet->header.client_id)) {
         return 0;
     }
     floor = packet->floor;
@@ -62,7 +62,7 @@ s32 validate_6x7A_enable_stealth_suit_effect(G_ClientIDHeader *packet) {
 
 s32 validate_6x90_set_player_battle_team(G_SetPlayerBattleTeam_6x90 *packet) {
     s32 team;
-    if (validate_subcommand_client(&packet->header) == 0) {
+    if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
     team = packet->team_number;
@@ -88,7 +88,7 @@ s32 validate_6x1B_enable_pk_mode_for_player(G_ClientIDHeader *packet) {
 }
 
 s32 validate_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *packet) {
-    if (validate_subcommand_client(&packet->header) == 0) {
+    if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
     return packet->num_levels <= 0x1D ? 1 : 0;

@@ -52,7 +52,7 @@ void THunterGuildSeqOffline::set_state_4(TShopWindowBase *) {
 }
 
 void THunterGuildSeqOffline::handle_click() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(0x19, 1);
         set_state(4);
     }
@@ -114,7 +114,7 @@ void THunterGuildSeqOffline::handle_cancel_choice() {
     s32 selected_menu_value;
     TWindowMenu *menu = choice_menu;
     if (menu != NULL) {
-        if (menu->is_decided() != 0) {
+        if (menu->is_decided()) {
             selected_menu_value = choice_menu->get_selected_value();
             if (selected_menu_value == 0) {
                 choice_menu->close();
@@ -136,7 +136,7 @@ void THunterGuildSeqOffline::handle_cancel_choice() {
                 return;
             }
         }
-        if (choice_menu->is_cancelled() != 0) {
+        if (choice_menu->is_cancelled()) {
             choice_menu->close();
             this->choice_menu = NULL;
             this->display_guild_message(0xA, 1);
@@ -153,10 +153,10 @@ void THunterGuildSeqOffline::close_window() {
         }
         quest_thread = 0;
     }
-    if (is_message_ready() == 0) {
+    if (!is_message_ready()) {
         return;
     }
-    if (is_decide_pressed() == 0 && is_cancel_pressed() == 0) {
+    if (!is_decide_pressed() && !is_cancel_pressed()) {
         return;
     }
     switch (exit_action) {
@@ -188,7 +188,7 @@ void THunterGuildSeqOffline::close_window() {
 void THunterGuildSeqOffline::open_quest_list() {
     TQuestListChallenge *challenge;
     TQuestListOffline *offline;
-    if (is_message_ready() == 0) return;
+    if (!is_message_ready()) return;
     switch (get_game_play_mode()) {
     case 2:
         challenge = new TQuestListChallenge(tl_05, this, player);
@@ -228,7 +228,7 @@ void THunterGuildSeqOffline::handle_window_input() {
         }
         quest_thread = NULL;
     }
-    if ((this->is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         this->display_guild_message(0xC, 1);
         exit_action = 1;
         set_state(5);
@@ -248,7 +248,7 @@ const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 // Written last-to-first: the unit is built with deferred code generation (see configure.py).
 
 void THunterGuildSeqOnline_Client::open_judgment_item_window() {
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         choice_menu = create_yes_no_window(get_window_layout_position(0x2B), (u16)player->get_entity_id(), NULL, NULL);
         choice_menu->set_selected_index(1);
         choice_menu->set_position_xy(get_scale(), get_scale());
@@ -258,7 +258,7 @@ void THunterGuildSeqOnline_Client::open_judgment_item_window() {
 }
 
 void THunterGuildSeqOnline_Client::handle_confirm_window() {
-    if ((choice_menu != NULL) && (choice_menu->is_decided() != 0)) {
+    if ((choice_menu != NULL) && choice_menu->is_decided()) {
         switch (choice_menu->get_selected_value()) {
         case 0:
             choice_menu->close();
@@ -279,7 +279,7 @@ void THunterGuildSeqOnline_Client::handle_confirm_window() {
             break;
         }
     }
-    if ((choice_menu != NULL) && (choice_menu->is_cancelled() != 0)) {
+    if ((choice_menu != NULL) && choice_menu->is_cancelled()) {
         choice_menu->close();
         choice_menu = NULL;
         display_guild_message(0xA, 1);
@@ -290,12 +290,12 @@ void THunterGuildSeqOnline_Client::handle_confirm_window() {
 
 void THunterGuildSeqOnline_Client::close_window() {
     if (quest_thread != NULL) {
-        if (quest_thread->all_parents_unqueued_for_destruction() != 0) {
+        if (quest_thread->all_parents_unqueued_for_destruction()) {
             return;
         }
         quest_thread = NULL;
     }
-    if ((is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         switch (exit_action) {
         case 1: {
             new TScreenFadeOut(tl_00, reset_random_enemies_mode);
@@ -405,7 +405,7 @@ void THunterGuildSeqOffline::open_greeting() {
 }
 
 void THunterGuildSeqOffline::resolve_active_quest_result() {
-    if ((this->is_message_ready() != 0) && ((this->is_decide_pressed() != 0) || (this->is_cancel_pressed() != 0))) {
+    if (this->is_message_ready() && (this->is_decide_pressed() || this->is_cancel_pressed())) {
         if (is_quest_active() == 1) {
             if (TQuestThread::get_register(quest_mission_manager, 0xFF) == 1) {
                 this->display_guild_message(0xB, 1);
@@ -434,8 +434,8 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
 
 void THunterGuildSeqOffline::open_judgment_window() {
 
-    if ((this->is_message_ready() != 0)
-        && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (this->is_message_ready()
+        && (is_decide_pressed() || is_cancel_pressed())) {
         this->choice_menu = (TWindowMenu *)create_yes_no_window(get_window_layout_position(0x2B), (u16)this->player->get_entity_id(), NULL, NULL);
         this->choice_menu->set_selected_index(1);
         this->choice_menu->set_position_xy(get_scale(), get_scale());
@@ -452,7 +452,7 @@ void THunterGuildSeqOffline::handle_select() {
         }
         this->quest_thread = 0U;
     }
-    if ((this->is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         this->display_guild_message(0xC, 1);
         this->exit_action = 1;
         set_state(5);

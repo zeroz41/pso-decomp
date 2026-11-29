@@ -131,7 +131,7 @@ void create_character_creation_effects(void) {
     character_creation_effects.wall = create_TChCrEffWall(tl_03);
     character_creation_effects.heading = create_TChCrEffTag(tl_03);
     character_creation_effects.controller_plate = NULL;
-    if (should_show_controller_plate() != 0) {
+    if (should_show_controller_plate()) {
         character_creation_effects.controller_plate = TChCrEffCtrlPl::create(tl_03);
     }
 }

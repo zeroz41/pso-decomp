@@ -42,7 +42,7 @@ struct TItemEquipBase;
 void TItemWeaponEvilCurst::emit_marker_effects() {
     Vec joint_position;
     TObjPlayer *owner;
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         if (get_joint_position(5, &joint_position) != 0) {
             owner = this->owner;
             TTecMegid::create_ex(owner, &joint_position, owner->rotation.y, ((TItemWeapon *)this)->get_tp());
@@ -71,7 +71,7 @@ void TItemWeaponEvilCurst::update_weapon() {
     floor = get_current_floor();
     if (floor_area != floor && item_model != NULL) {
         floor_area = floor;
-        if (is_item_area_enabled(floor) != 0) {
+        if (is_item_area_enabled(floor)) {
             spawn_item_follow_star_light(tl_05, get_item_id(), 5);
         }
     }
@@ -104,7 +104,7 @@ void TItemWeaponEvilCurst::draw_held_model() {
     Vec joint_position;
     NJS_OBJECT *model_link;
     NJS_OBJECT *effect_model;
-    if (item_model != NULL && is_hidden() == 0) {
+    if (item_model != NULL && !is_hidden()) {
         model_link = item_model->child->sibling;
         effect_model = model_link->sibling;
         effect_model->evalflags |= 0x18;

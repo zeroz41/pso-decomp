@@ -243,9 +243,9 @@ void TBoss3VoloptHiraisin::dispatch_state() {
 void TBoss3VoloptHiraisin::run_task() {
     if (check_demo_mode() != 1) {
         if (mode != 5) {
-            if (is_actor_dead() != 0) {
+            if (is_actor_dead()) {
                 run_death_reaction();
-            } else if (test_flag30_512() != 0) {
+            } else if (test_flag30_512()) {
                 run_hit_reaction();
             }
         }

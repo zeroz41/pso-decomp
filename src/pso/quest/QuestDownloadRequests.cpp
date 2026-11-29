@@ -312,7 +312,7 @@ s32 quest_download_request_edit_word(saddr *args) {
   while ((*src) != 0)
   {
     ch = (src[0] << 8) | src[1];
-    if (is_sjis_double_byte(ch) == 0)
+    if (!is_sjis_double_byte(ch))
     {
       return 3;
     }

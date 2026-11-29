@@ -4,7 +4,7 @@
 
 
 uaddr TParticleCtrl::validate_ctrl() {
-    if (((u32) *(u32 *)&this->m_flags != 0U) && ((*reinterpret_cast<TObject **>(&this->m_flags))->check_value_equals(TParticleCtrl::class_name) == 0)) {
+    if (((u32) *(u32 *)&this->m_flags != 0U) && !(*reinterpret_cast<TObject **>(&this->m_flags))->check_value_equals(TParticleCtrl::class_name)) {
         *(u32 *)&this->m_flags = 0U;
     }
     return *(u32 *)&this->m_flags;

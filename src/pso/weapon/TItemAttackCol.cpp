@@ -75,7 +75,7 @@ TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params)
     hits_objects = 1;
     player = get_player_by_client_id(params->client_id);
     if (player != NULL) {
-        if (player->pk_state.is_enabled() != 0) {
+        if (player->pk_state.is_enabled()) {
             hits_players = 1;
         } else {
             hits_players = 0;
@@ -132,11 +132,11 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
         return 0;
     }
     ok = 1;
-    if (is_technique_ready() == 0 && hit->target->test_actor_flags(0x60000000) == 0x20000000
+    if (!is_technique_ready() && hit->target->test_actor_flags(0x60000000) == 0x20000000
         && this->room != hit->target->get_room()) {
         ok = 0;
     }
-    if (hit->target->test_actor_flags(0x04000000) != 0
+    if (hit->target->test_actor_flags(0x04000000)
         || ((flags = hit->target->bodies[hit->body].flags) & 0x02000000)
         || (flags & 0x1000) || (flags & 0x80)) {
         ok = 0;
@@ -149,7 +149,7 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
             }
             previous++;
         }
-        if (obj_is_hit_receivable(hit->target) != 0) {
+        if (obj_is_hit_receivable(hit->target)) {
             copy_actor_body_hit(previous, hit);
             hit_count += 1;
             return 1;
@@ -352,7 +352,7 @@ TItemAttackCol::~TItemAttackCol() {
 }
 
 void TItemAttackCol::run_task() {
-    if (has_game_join_id() == 0) {
+    if (!has_game_join_id()) {
         queue_destruction();
         disallow_rendering();
         return;
@@ -377,13 +377,13 @@ void TItemAttackCol::run_task() {
         continuous_particle->set_position(&position);
     }
     check_hits();
-    if ((range_sq <= vec_distance_squared(&position, &start_position)) || (hit_wall_flags.test_flags_any(1) != 0)) {
+    if ((range_sq <= vec_distance_squared(&position, &start_position)) || hit_wall_flags.test_flags_any(1)) {
         queue_destruction();
     }
 }
 
 void TItemAttackCol::render() {
-    if ((s32)this->all_parents_unqueued_for_destruction() == 0 || find_equipped_item(item_id) == 0U) {
+    if (!this->all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == 0U) {
         return;
     }
     {

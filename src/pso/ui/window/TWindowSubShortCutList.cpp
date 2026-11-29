@@ -80,7 +80,7 @@ void TWindowSubShortCutList::render() {
 
 void TWindowSubShortCutList::run_task() {
     TWindowMenuIconLine::run_task();
-    if ((is_decided() == 0) && (this->storage->handle_flip_input() != 0)) {
+    if (!is_decided() && (this->storage->handle_flip_input() != 0)) {
         refresh_entries();
     }
 }

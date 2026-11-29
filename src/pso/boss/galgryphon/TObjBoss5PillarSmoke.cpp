@@ -130,7 +130,7 @@ void trigger_pillars_in_range(TObjBoss5PillarCtrl *pillar_controller, const Vec 
     off = calc_sq_offset(params, 50.0f);
     n = n->child;
     for (i = 0; i < pillar_controller->count; i++) {
-        if (pillar_controller->pillars[i] != NULL && is_within_xz_distance(pos, n, off) != 0) {
+        if (pillar_controller->pillars[i] != NULL && is_within_xz_distance(pos, n, off)) {
             pillar_controller->pillars[i]->play_sound_once();
         }
         n = n->sibling;

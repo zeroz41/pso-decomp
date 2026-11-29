@@ -147,7 +147,7 @@ s32 TradeItemList::add_trade_item(u32 id, s32 count) {
     if (item == NULL) {
         return 0;
     }
-    if (item->is_stackable() != 0) {
+    if (item->is_stackable()) {
         item->copy_to_item_data(&data);
         e = entries;
         for (i = 0; i < 30; i++, e++) {
@@ -155,7 +155,7 @@ s32 TradeItemList::add_trade_item(u32 id, s32 count) {
                 found = find_item_by_id(e->id);
                 if (found != NULL) {
                     found->copy_to_item_data(&other);
-                    if (item_identity_matches((u8 *)&other, (u8 *)&data) != 0) {
+                    if (item_identity_matches((u8 *)&other, (u8 *)&data)) {
                         e->count += count;
                         if (e->count > found->get_max_stack_size()) {
                             return 2;

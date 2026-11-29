@@ -87,7 +87,7 @@ TObjQuestColBase::~TObjQuestColBase() {
 }
 
 void TObjQuestColBase::run_task() {
-    if (quest_thread != NULL && quest_thread->all_parents_unqueued_for_destruction() == 0) {
+    if (quest_thread != NULL && !quest_thread->all_parents_unqueued_for_destruction()) {
         quest_thread = NULL;
     }
     if (quest_thread == NULL && is_triggered() != 0) {
@@ -112,7 +112,7 @@ s32 TObjQuestColBase::is_within_range(f32 range_sq) {
 }
 
 s32 TObjQuestColBase::update_trigger_state(f32 range) {
-    if (is_within_range(range * range) != 0) {
+    if (is_within_range(range * range)) {
         if ((s32)outside != 0) {
             outside = 0;
             return 1;
@@ -174,11 +174,11 @@ int TObjQuestColA::is_triggered() {
 
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        if (player->is_controls_locked() != 0) {
+        if (player->is_controls_locked()) {
             player->enable_action_input();
             return 0;
         }
-        if (player->is_quest_interaction_blocked() != 0) {
+        if (player->is_quest_interaction_blocked()) {
             player->enable_action_input();
             return 0;
         }
@@ -191,7 +191,7 @@ int TObjQuestColA::is_triggered() {
         }
         if (trigger == 0) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
                 return 1;
             }
         }
@@ -248,11 +248,11 @@ int TObjQuestColALock::is_triggered() {
 
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        if (player->is_controls_locked() != 0) {
+        if (player->is_controls_locked()) {
             player->enable_action_input();
             return 0;
         }
-        if (player->is_quest_interaction_blocked() != 0) {
+        if (player->is_quest_interaction_blocked()) {
             player->enable_action_input();
             return 0;
         }
@@ -266,7 +266,7 @@ int TObjQuestColALock::is_triggered() {
         }
         if (trigger == 0) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
                 return 1;
             }
         }
@@ -476,12 +476,12 @@ void TQuestColCtrl::delete_by_param(s32 id) {
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = next;
         next = cur->m_next;
-        if ((cur->check_value_equals(quest_col_class_name) != 0
-             || cur->check_value_equals(quest_col_a_class_name) != 0
-             || cur->check_value_equals(obj_quest_col_alock_class_name) != 0
-             || cur->check_value_equals(obj_quest_col_apc_class_name) != 0
-             || cur->check_value_equals(quest_col_apc_in_name) != 0
-             || cur->check_value_equals(quest_col_apc_inw_name) != 0)
+        if ((cur->check_value_equals(quest_col_class_name)
+             || cur->check_value_equals(quest_col_a_class_name)
+             || cur->check_value_equals(obj_quest_col_alock_class_name)
+             || cur->check_value_equals(obj_quest_col_apc_class_name)
+             || cur->check_value_equals(quest_col_apc_in_name)
+             || cur->check_value_equals(quest_col_apc_inw_name))
             && cur->m_id == id) {
             cur->queue_destruction();
             return;
@@ -496,12 +496,12 @@ TObjQuestColBase *TQuestColCtrl::find_by_id(u16 id) {
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = static_cast<TObjQuestColBase *>(next);
         next = cur->m_next;
-        if ((cur->check_value_equals(quest_col_class_name) != 0
-             || cur->check_value_equals(quest_col_a_class_name) != 0
-             || cur->check_value_equals(obj_quest_col_alock_class_name) != 0
-             || cur->check_value_equals(obj_quest_col_apc_class_name) != 0
-             || cur->check_value_equals(quest_col_apc_in_name) != 0
-             || cur->check_value_equals(quest_col_apc_inw_name) != 0)
+        if ((cur->check_value_equals(quest_col_class_name)
+             || cur->check_value_equals(quest_col_a_class_name)
+             || cur->check_value_equals(obj_quest_col_alock_class_name)
+             || cur->check_value_equals(obj_quest_col_apc_class_name)
+             || cur->check_value_equals(quest_col_apc_in_name)
+             || cur->check_value_equals(quest_col_apc_inw_name))
             && id == cur->get_entity_id()) {
             return cur;
         }
@@ -552,11 +552,11 @@ int TObjQuestColALock2::is_triggered() {
 
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        if (player->is_controls_locked() != 0) {
+        if (player->is_controls_locked()) {
             player->enable_action_input();
             return 0;
         }
-        if (player->is_quest_interaction_blocked() != 0) {
+        if (player->is_quest_interaction_blocked()) {
             player->enable_action_input();
             return 0;
         }
@@ -570,7 +570,7 @@ int TObjQuestColALock2::is_triggered() {
         }
         if (trigger == 0) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
                 return 1;
             }
         }

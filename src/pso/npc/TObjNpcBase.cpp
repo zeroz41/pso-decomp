@@ -126,7 +126,7 @@ void TObjNpcBase::interact(u16 client) {
 }
 
 void TObjNpcBase::debug_draw_talk() {
-    if ((has_interactor() != 0) && (get_player_by_client_id(interactor) != NULL)) {
+    if (has_interactor() && (get_player_by_client_id(interactor) != NULL)) {
         debug_printf_at(0x1A0020, "TALK");
     }
 }
@@ -238,14 +238,14 @@ void TObjNpcBase::update_conversation() {
                 break;
             }
         }
-        if (object_number >= 100 && object_number < 1000 && quest_mission_manager != 0 && (quest_mission_manager)->all_parents_unqueued_for_destruction() != 0) {
+        if (object_number >= 100 && object_number < 1000 && quest_mission_manager != 0 && (quest_mission_manager)->all_parents_unqueued_for_destruction()) {
             quest_thread = new TQuestThread(quest_mission_manager, message_label);
-        } else if (object_number >= 1000 && quest_area_manager != 0 && (quest_area_manager)->all_parents_unqueued_for_destruction() != 0) {
+        } else if (object_number >= 1000 && quest_area_manager != 0 && (quest_area_manager)->all_parents_unqueued_for_destruction()) {
             quest_thread = new TQuestThread(quest_area_manager, message_label);
         }
         break;
     case 2:
-        if ((quest_thread != 0 && quest_thread->all_parents_unqueued_for_destruction() == 0) || quest_thread == 0) {
+        if ((quest_thread != 0 && !quest_thread->all_parents_unqueued_for_destruction()) || quest_thread == 0) {
             phase = 3;
             move_timer = 0;
             switch (object_number) {
@@ -267,7 +267,7 @@ void TObjNpcBase::update_conversation() {
             }
             if (target != 0 && local_client_id == target->get_entity_id()) {
                 player = get_player_by_client_id(local_client_id);
-                if (player != NULL && player->check_player_flag1() != 0) {
+                if (player != NULL && player->check_player_flag1()) {
                     send_release_hold(player);
                 }
             }
@@ -315,7 +315,7 @@ void TObjNpcBase::update_wandering() {
         enemy_turn_toward_dest(movementParameters->turn_speed);
         enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
         move_with_wall_slide(this);
-        if (is_passing_frame(1.0f) != 0 || is_passing_frame(15.0f) != 0) {
+        if (is_passing_frame(1.0f) || is_passing_frame(15.0f)) {
             play_voice();
         }
         {
@@ -392,7 +392,7 @@ void TObjNpcBase::run_idle_action() {
 
 void TObjNpcBase::refresh_target() {
     if (mode != 3) {
-        if (is_actor_cadence_frame(30) != 0) {
+        if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             {
                 u32 id = targetId;

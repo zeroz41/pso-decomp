@@ -67,16 +67,16 @@ void TBoss6Type2::act_wait() { state_duration = 90; state_timer = 90; }
 
 void TBoss6Type2::select_attack_state() {
     if ((s32) state_timer == 0) {
-        if (should_back_jump() != 0) {
+        if (should_back_jump()) {
             send_action_packet(0xD);
             return;
         }
-        if ((get_phase() == 0xD) && (is_ready_to_attack() != 0)) {
+        if ((get_phase() == 0xD) && is_ready_to_attack()) {
             possess_target = is_falz_ready();
             send_action_packet(0x18);
             return;
         }
-        if (should_use_dpb() != 0) {
+        if (should_use_dpb()) {
             send_action_packet(0xE);
             return;
         }
@@ -447,7 +447,7 @@ void TBoss6Type2::update_chg_to_bsk() {
         berserk = 1;
         state_progress = 1.0f;
         if (check_target() != 0) {
-            if (is_target_valid() == 0) {
+            if (!is_target_valid()) {
                 play_sound_effect(0x40069E13, &position, 0, 1);
             }
             player = get_player_by_client_id(possessed_client);
@@ -480,7 +480,7 @@ void TBoss6Type2::update_attack_timer() {
     play_persistent_sound(0x4006A30B, this, &position, 0, 1);
     if (--state_timer < 0) {
         if (check_target() != 0) {
-            if (is_target_valid() == 0) {
+            if (!is_target_valid()) {
                 play_sound_effect(0x40069E13, &position, 0, 1);
             }
             player = get_player_by_client_id(possessed_client);
@@ -511,7 +511,7 @@ void TBoss6Type2::start_flow_soul_effect() {
             spawn_particle_effect(&player->position, 0x36);
         }
         TBoss6EffHyoui::create(possessed_client, 1, state_duration);
-        if (is_target_valid() == 0) {
+        if (!is_target_valid()) {
             play_sound_effect(0x40069E13, &position, 0, 1);
         }
     }
@@ -552,7 +552,7 @@ void TBoss6Type2::select_next_state() {
 
     if ((s32) state_timer == 0) {
         if (get_phase() == 0xD) {
-            if (is_phase_complete() != 0) {
+            if (is_phase_complete()) {
                 send_action_packet(0x1A);
                 return;
             }
@@ -565,11 +565,11 @@ void TBoss6Type2::select_next_state() {
                 }
             }
         }
-        if (should_back_jump() != 0) {
+        if (should_back_jump()) {
             send_action_packet(0xD);
             return;
         }
-        if (should_use_dpb() != 0) {
+        if (should_use_dpb()) {
             send_action_packet(0xE);
             return;
         }

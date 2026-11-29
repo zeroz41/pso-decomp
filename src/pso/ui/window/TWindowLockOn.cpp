@@ -125,7 +125,7 @@ TWindowLockOn *TWindowLockOn::create_for_target(s32 player, u16 id) {
     if (id == 0xFFFF) {
         return NULL;
     }
-    if (is_lockable_target(find_entity_by_id(id)) == 0) {
+    if (!is_lockable_target(find_entity_by_id(id))) {
         return NULL;
     }
     p = new TWindowLockOn(player, id);
@@ -140,7 +140,7 @@ void TWindowLockOn::bind_target(u16 id) {
         return;
     }
     actor = find_entity_by_id(id);
-    if (is_lockable_target(actor) == 0) {
+    if (!is_lockable_target(actor)) {
         return;
     }
     if (target_id == id) {
@@ -160,15 +160,15 @@ void TWindowLockOn::bind_target(u16 id) {
 
 void TWindowLockOn::update_for_target(TObjCollidable *actor) {
     reinterpret_cast<WindowLayoutEntries *>(&entry_list)->destroy_all_items();
-    if (actor->test_actor_flags(0x10000000) != 0) {
+    if (actor->test_actor_flags(0x10000000)) {
         update_for_other_player(actor);
         return;
     }
-    if (actor->test_actor_flags(0x80000000) != 0) {
+    if (actor->test_actor_flags(0x80000000)) {
         update_for_item((TItem *)actor);
         return;
     }
-    if (actor->test_actor_flags(0x20000000) != 0) {
+    if (actor->test_actor_flags(0x20000000)) {
         update_for_enemy((TObjChara *)actor);
     }
 }
@@ -254,15 +254,15 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     if (!is_split_screen()) {
         target_size[1] += 29.0f;
     }
-    if (enemy->obj_testFlag_2E4(0x40) != 0) {
+    if (enemy->obj_testFlag_2E4(0x40)) {
         kind = 4;
-    } else if (enemy->obj_testFlag_2E4(1) != 0) {
+    } else if (enemy->obj_testFlag_2E4(1)) {
         kind = 0;
-    } else if (enemy->obj_testFlag_2E4(2) != 0) {
+    } else if (enemy->obj_testFlag_2E4(2)) {
         kind = 1;
-    } else if (enemy->obj_testFlag_2E4(4) != 0) {
+    } else if (enemy->obj_testFlag_2E4(4)) {
         kind = 2;
-    } else if (enemy->obj_testFlag_2E4(8) != 0) {
+    } else if (enemy->obj_testFlag_2E4(8)) {
         kind = 3;
     } else {
         kind = 4;
@@ -333,14 +333,14 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
     if (actor == NULL) {
         return 0;
     }
-    if (actor->test_actor_flags(0x10000000) != 0) {
-        if (((TObjChara *)actor)->obj_isState3_324() != 0 || ((TObjPlayer *)actor)->is_script_controlled() != 0) {
+    if (actor->test_actor_flags(0x10000000)) {
+        if (((TObjChara *)actor)->obj_isState3_324() || ((TObjPlayer *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;
     }
-    if (actor->test_actor_flags(0x20000000) != 0) {
-        if (actor->test_actor_flags(0x40000000) != 0) {
+    if (actor->test_actor_flags(0x20000000)) {
+        if (actor->test_actor_flags(0x40000000)) {
             return 0;
         }
         if (((TObjEnemy *)actor)->get_rt_index() != 0) {
@@ -348,7 +348,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
         }
         return 0;
     }
-    if (actor->test_actor_flags(0x80000000) != 0) {
+    if (actor->test_actor_flags(0x80000000)) {
         return 1;
     }
     return 0;
@@ -360,20 +360,20 @@ void TWindowLockOn::validate_target() {
     id = target_id;
     if (id != 0xFFFF) {
         target = find_entity_by_id(id);
-        if (target == NULL || target->all_parents_unqueued_for_destruction() == 0) {
+        if (target == NULL || !target->all_parents_unqueued_for_destruction()) {
             target_id = 0xFFFF;
             if ((f32)frames_left > 15.0f) {
                 frames_left = 0xF;
             }
-        } else if (target->test_actor_flags(0x10000000) == 0) {
-            if (target->test_actor_flags(0x20000000) != 0) {
-                if (((TObjChara *)target)->is_actor_dead() != 0) {
+        } else if (!target->test_actor_flags(0x10000000)) {
+            if (target->test_actor_flags(0x20000000)) {
+                if (((TObjChara *)target)->is_actor_dead()) {
                     target_id = 0xFFFF;
                     if ((f32)frames_left > 15.0f) {
                         frames_left = 0xF;
                     }
                 }
-            } else if (target->test_actor_flags(0x80000000) != 0 && ((TItem *)target)->get_mode() != 0) {
+            } else if (target->test_actor_flags(0x80000000) && ((TItem *)target)->get_mode() != 0) {
                 target_id = 0xFFFF;
                 if ((f32)frames_left > 15.0f) {
                     frames_left = 0xF;

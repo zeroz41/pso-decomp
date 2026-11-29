@@ -24,7 +24,7 @@ void create_boss8_demo_objects(void) {
     }
     TObjLiveMonitor::create(tl_05);
     TObjLiveMonitorSmall::spawn_all(tl_05);
-    if (is_room_enemy_set_cleared(get_current_floor(), 1) == 0) {
+    if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
         new TObjBoss8DemoRoom(tl_05);
     }
 }

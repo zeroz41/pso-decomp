@@ -119,17 +119,17 @@ void TObjCMProportion::poll_pad_buttons() {
             creation_input_state.held_buttons |= 0x20;
         } else {
             for (i = 0; i < 4; i++) {
-                if (test_previous_buttons_color(&controller_input_state.keyboard, cm_proportion_pad_button_masks[i]) != 0) {
+                if (test_previous_buttons_color(&controller_input_state.keyboard, cm_proportion_pad_button_masks[i])) {
                     creation_input_state.held_buttons |= cm_proportion_pad_button_masks[i];
                     break;
                 }
             }
         }
     }
-    if (!(creation_input_state.held_buttons & 4) && test_previous_buttons_color(&controller_input_state.keyboard, 4) != 0) {
+    if (!(creation_input_state.held_buttons & 4) && test_previous_buttons_color(&controller_input_state.keyboard, 4)) {
         creation_input_state.held_buttons |= 4;
     }
-    if (!(creation_input_state.held_buttons & 2) && test_previous_buttons_color(&controller_input_state.keyboard, 2) != 0) {
+    if (!(creation_input_state.held_buttons & 2) && test_previous_buttons_color(&controller_input_state.keyboard, 2)) {
         creation_input_state.held_buttons |= 2;
     }
     creation_input_state.pressed_buttons = creation_input_state.held_buttons & ~old;

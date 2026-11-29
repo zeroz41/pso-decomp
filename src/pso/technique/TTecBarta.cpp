@@ -124,11 +124,11 @@ void TTecBarta::create_particle_emitters() {
 void TTecBarta::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(3, level, 0xFFFF);
     params.copy(scaled);
-    if (level >= 15 && is_technique_ready() == 0) {
+    if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[3].base + tech_high_level_linear_power_table[3].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
-        if (is_technique_ready() != 0) {
+        if (is_technique_ready()) {
             params.power = params.power * technique_scale_table[3].power;
         }
     }
@@ -254,7 +254,7 @@ void TTecCircle::apply_technique_to_area_targets() {
         return;
     }
     if (source->get_entity_id() < 4) {
-        if (((TObjPlayer *)source)->pk_state.is_enabled() != 0) {
+        if (((TObjPlayer *)source)->pk_state.is_enabled()) {
             list = collect_body_contacts_for_target(source);
         } else {
             list = find_area_contact(source);
@@ -263,7 +263,7 @@ void TTecCircle::apply_technique_to_area_targets() {
         list = collect_body_contacts_for_target(source);
     }
     for (i = 0; i < list->count; i++) {
-        if (TObjCollidable::is_valid_and_active(list->actors[i]) != 0) {
+        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
             target = (TObjChara *)list->actors[i];
             contact = list->bodies[i];
             apply_to_target(target);

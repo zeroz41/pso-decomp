@@ -36,7 +36,7 @@ int olga_flow_subordinate_actions_enabled;
 void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
     G_OlgaFlowSubordinateBossActions_6xAD b;
     s32 i;
-    if (is_local_client_floor_leader() != 0) {
+    if (is_local_client_floor_leader()) {
         build_6xAD_olga_flow_subordinate_boss_actions(&b);
         for (i = 0; i < 0x40; i++) {
             b.actions[i] = actions[i];
@@ -174,7 +174,7 @@ void TItemEffOrgaFlowShot::render() {
 
 void TItemEffOrgaFlowShot::run_task() {
     s32 i;
-    if (has_game_join_id() != 0) {
+    if (has_game_join_id()) {
         check_hits();
     } else {
         queue_destruction();

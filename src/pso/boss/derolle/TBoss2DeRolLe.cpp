@@ -450,7 +450,7 @@ void TBoss2DeRolLe::load_resources() {
     NJS_OBJECT *n;
     NJS_OBJECT *m;
     NJS_OBJECT *p;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         res = (BmlResource *)load_enemy_bml_resource_named(&boss2_derolle_bml_descriptor, "bm_boss2_de_rol_le_a.bml");
     } else {
         res = (BmlResource *)load_enemy_bml_resource(&boss2_derolle_bml_descriptor);
@@ -690,7 +690,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     debug_pad_active = 0;
     debug_pad = &controller_input_state.controllers[1];
     if (is_online()) {
-        if (update_lobby_state() != 0) {
+        if (is_local_floor_leader()) {
             run_mode = 0;
         } else {
             run_mode = 1;
@@ -789,7 +789,7 @@ void TBoss2DeRolLe::run_task() {
   }
   if (is_online() && (debug_pad_active == 0))
   {
-    if (update_lobby_state() != 0)
+    if (is_local_floor_leader())
     {
       run_mode = 0;
     }
@@ -831,7 +831,7 @@ void TBoss2DeRolLe::run_task() {
     {
       if (run_mode == 2)
       {
-        if (is_ready() != 0)
+        if (is_ready())
         {
           start_death_sequence();
         }
@@ -844,7 +844,7 @@ void TBoss2DeRolLe::run_task() {
       {
         update_or_dispatch();
       }
-      if (test_flag30_512() != 0)
+      if (test_flag30_512())
       {
         run_hit_reaction();
       }
@@ -853,7 +853,7 @@ void TBoss2DeRolLe::run_task() {
     }
     else
     {
-      if (test_flag30_512() != 0)
+      if (test_flag30_512())
       {
         run_hit_reaction();
       }
@@ -877,7 +877,7 @@ void TBoss2DeRolLe::run_task() {
 }
 
 void TBoss2DeRolLe::update_or_dispatch() {
-    if (is_ready() != 0) {
+    if (is_ready()) {
         start_death_sequence();
         return;
     }
@@ -1283,7 +1283,7 @@ void TBoss2DeRolLe::pick_random_target() {
     enemy_clear_target();
     for (i = 0; i < n; i++) {
         player = TObjPlayer::get_player_data(j);
-        if (player->is_alive() != 0) {
+        if (player->is_alive()) {
             set_target_player(player);
             return;
         }
@@ -1313,7 +1313,7 @@ extern "C" {
 
 void TBoss2DeRolLe::enable_body_collision() {
     TObjEneDD::enable_body_collision();
-    if ((state_flags & 8) || TObjEneDD::check_v2_mode() != 0) {
+    if ((state_flags & 8) || TObjEneDD::check_v2_mode()) {
         clear_play_flags();
     }
 }
@@ -1403,7 +1403,7 @@ void TBoss2DeRolLe::advance_action_sequence() {
     do {
         retry = 0;
         action_index++;
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             mode = derolle_action_sequence_table[action_index];
         } else {
             mode = derolle_action_mode_sequence_table[action_index];
@@ -1593,7 +1593,7 @@ void TBoss2DeRolLe::update_projectile_spawns() {
     mid->x *= 0.5f;
     mid->y *= 0.5f;
     mid->z *= 0.5f;
-    if ((state_flags & 0x100) && ((is_passing_frame(3.0f) != 0) || (is_passing_frame(20.0f) != 0))) {
+    if ((state_flags & 0x100) && (is_passing_frame(3.0f) || is_passing_frame(20.0f))) {
         loop_sound_frames = 0;
     }
     if (loop_sound_frames <= 0x10) {
@@ -1822,7 +1822,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
         p->x = 0.0f;
         p->y = 0.0f;
         p->z = 0.0f;
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             cam.index = 1;
             cam.bank = 1;
             cam.flags = 0;
@@ -1908,9 +1908,9 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
                 v3.z += 70.0f;
                 spawn_ceil_junk(&v3);
             }
-            if (is_passing_frame(35.0f) != 0 || is_passing_frame(112.0f) != 0) {
+            if (is_passing_frame(35.0f) || is_passing_frame(112.0f)) {
                 play_sound_effect(0x4003AD11, 0, 0, 0);
-            } else if (is_passing_frame(65.0f) != 0) {
+            } else if (is_passing_frame(65.0f)) {
                 play_sound_effect(0x4003AD12, 0, 0, 0);
             }
             if (frame >= 34.0f) {
@@ -2030,7 +2030,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             } else if (b & 4) {
                 set_state_and_send(0x1A);
             } else if (b & 0x200) {
-                if (TObjBoss2Tunnel::is_active() != 0) {
+                if (TObjBoss2Tunnel::is_active()) {
                     TObjBoss2Tunnel::set_global_flag_800();
                 } else {
                     TObjBoss2Tunnel::set_global_flag_400();
@@ -2289,9 +2289,9 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
                 break;
             }
             if (requested_action != 1) {
-                if (is_passing_frame(10.0f) != 0 || is_passing_frame(41.0f) != 0) {
+                if (is_passing_frame(10.0f) || is_passing_frame(41.0f)) {
                     play_sound(0x4003AD11, &sound_origins[0]);
-                } else if (is_passing_frame(25.0f) != 0) {
+                } else if (is_passing_frame(25.0f)) {
                     play_sound(0x4003AD12, &sound_origins[0]);
                 }
             }
@@ -2463,9 +2463,9 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
                 break;
             }
             if (requested_action != 1) {
-                if (is_passing_frame(4.0f) != 0 || is_passing_frame(22.0f) != 0) {
+                if (is_passing_frame(4.0f) || is_passing_frame(22.0f)) {
                     play_sound(0x4003AD11, &sound_origins[0]);
-                } else if (is_passing_frame(14.0f) != 0) {
+                } else if (is_passing_frame(14.0f)) {
                     play_sound(0x4003AD12, &sound_origins[0]);
                 }
             }
@@ -2673,7 +2673,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 v.z += 40.0f;
                 spawn_ceil_junk(&v);
             }
-            if (is_passing_frame(15.0f) != 0) {
+            if (is_passing_frame(15.0f)) {
                 play_sound(0x4003AD11, &sound_origins[0]);
             }
             if (state_emitter == 0) {
@@ -2709,7 +2709,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
             position.x = state_floats[2] * t + state_floats[1];
             f32 h = 0.5f * state_floats[4];
             position.z = t * (h * t + -7.0f) + state_floats[6];
-            if (is_passing_frame(8.5f) != 0) {
+            if (is_passing_frame(8.5f)) {
                 play_sound(0x4003AD12, &sound_origins[0]);
             }
             break;
@@ -2775,7 +2775,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
         state_step = 0;
         state_ints[0] = 0;
         state_ints[1] = 0;
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             state_ints[2] = derolle_params[0]->volley_interval;
             state_ints[3] = derolle_params[0]->volley_hold_time;
         } else {
@@ -2834,7 +2834,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
             ok = 1;
             state_ints[0]++;
             for (i = 0; i < 4; i++) {
-                if (tentacles[i]->is_turning_to_rest() == 0) {
+                if (!tentacles[i]->is_turning_to_rest()) {
                     ok = 0;
                     break;
                 }
@@ -3142,7 +3142,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         break;
     case 0:
         advance_animation();
-        if (is_passing_frame(18.0f) != 0) {
+        if (is_passing_frame(18.0f)) {
             pos = &node_positions[18];
             if (state == 0x18) {
                 for (i = 0; i < 5; i++) {
@@ -3205,7 +3205,7 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
             v.z += 80.0f;
             spawn_ceil_junk(&v);
         }
-        if (is_passing_frame(10.0f) != 0) {
+        if (is_passing_frame(10.0f)) {
             play_sound(0x4003AD12, &sound_origins[0]);
         }
         break;
@@ -3276,7 +3276,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             }
             break;
         case 1:
-            if (laser_shot_count != 0 && TObjEneDD::check_v2_mode() != 0) {
+            if (laser_shot_count != 0 && TObjEneDD::check_v2_mode()) {
                 frame = 13.0f;
             }
             if (frame <= 12.0f) {
@@ -3402,7 +3402,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             break;
         }
         case 3:
-            if (TObjEneDD::check_v2_mode() != 0) {
+            if (TObjEneDD::check_v2_mode()) {
                 state_step = 4;
             }
             if (get_flag_b4() != 0) {
@@ -3555,11 +3555,11 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         advance_animation();
         switch (state_step) {
         case 0:
-            if (is_passing_frame(27.0f) != 0) {
+            if (is_passing_frame(27.0f)) {
                 play_cue_stream_file("deldeath.adx");
-            } else if (is_passing_frame(20.0f) != 0) {
+            } else if (is_passing_frame(20.0f)) {
                 play_sound_effect(0x4003AD11, 0, 0, 0);
-            } else if (is_passing_frame(99.0f) != 0) {
+            } else if (is_passing_frame(99.0f)) {
                 play_sound_effect(0x4003AD12, 0, 0, 0);
                 start_pad_rumble_all(0xC0, 0xF);
             }
@@ -3650,7 +3650,7 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
         state_flags = state_flags | 4;
         state_flags = state_flags & 0xFFFFFEFF;
         TObjBoss2Tunnel::set_global_flag_200();
-        if (TObjBoss2Tunnel::is_active() != 0) {
+        if (TObjBoss2Tunnel::is_active()) {
             TObjBoss2Tunnel::set_global_flag_800();
         }
         break;
@@ -3767,7 +3767,7 @@ void TBoss2DeRolLe::render() {
     NJS_ARGB saved;
     col = &scene_light_state.color;
     copy_argb(&saved, col);
-    if (TObjBoss2Tunnel::is_active() != 0) {
+    if (TObjBoss2Tunnel::is_active()) {
         scene_light_state.color.r = 0.3f;
         scene_light_state.color.g = 0.4f;
         scene_light_state.color.b = 0.5f;
@@ -3845,7 +3845,7 @@ void TBoss2DeRolLe::render_body() {
         idx = 0x10;
     }
     motion = motion_list[action_table[idx].motion].motion;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[2], 4) != 0) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[2], 4)) {
         max = motion->nbFrame - 1;
         this->frame = this->frame + parameters[2];
         while (this->frame < 0.0f) {

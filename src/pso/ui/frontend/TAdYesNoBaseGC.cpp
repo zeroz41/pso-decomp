@@ -53,7 +53,7 @@ void TAdYesNoBaseGC::run_dialog() {
         this->state = 1;
         break;
     case 1:
-        if (this->menu_window->is_decided() != 0) {
+        if (this->menu_window->is_decided()) {
             selected_menu_value = this->menu_window->get_selected_value();
             switch (selected_menu_value) {
             case 0:
@@ -67,7 +67,7 @@ void TAdYesNoBaseGC::run_dialog() {
                 this->exit_state = 4;
                 break;
             }
-        } else if ((test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->state = 2;
             this->exit_state = 4;
         }

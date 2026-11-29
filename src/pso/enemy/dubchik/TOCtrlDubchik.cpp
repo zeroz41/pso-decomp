@@ -180,7 +180,7 @@ void TOCtrlDubchik::run_task() {
         run_demo_task();
         return;
     }
-    if (test_actor_flags(0x800) != 0) {
+    if (test_actor_flags(0x800)) {
         mode = 6;
     } else if (update_movement_status() != 0) {
         refresh_collision_body_centers();
@@ -223,8 +223,8 @@ void TOCtrlDubchik::update_waiting() {
     apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p != this && p->test_actor_flags(0x800) != 0 &&
-            p->check_value_equals(dubchik_class_name) != 0 &&
+        if (p != NULL && p != this && p->test_actor_flags(0x800) &&
+            p->check_value_equals(dubchik_class_name) &&
             p->variant == 0 && room == p->room) {
             mode = 1;
         }
@@ -305,7 +305,7 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     }
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p != this && p->check_value_equals(dubchik_class_name) != 0 &&
+        if (p != NULL && p != this && p->check_value_equals(dubchik_class_name) &&
             p->variant == 0 && room == p->room) {
             ((TObjEneDubchik *)p)->start_dying();
         }

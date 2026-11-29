@@ -103,7 +103,7 @@ void TBoss6Kakusan::run_task() {
     Vec step;
     f32 speed;
     TObjPlayer *player;
-    if (check_demo_mode() != 0) return;
+    if (check_demo_mode()) return;
     if (TObjEneDD::query_teammate_state() != 0) return;
     VecCopy(&prev_position, &position);
     if ((s8)boss6_kakusan_homing_start_initialized == 0) {
@@ -118,7 +118,7 @@ void TBoss6Kakusan::run_task() {
         speed = vector_length(&velocity);
         if (!(speed <= 1e-05f)) {
             player = get_player_by_client_id(target_client);
-            if (TBoss6PlotFalz::is_active(player) != 0) {
+            if (TBoss6PlotFalz::is_active(player)) {
                 VecCopy(&v, &player->position);
                 v.y += 10.0f;
                 subtract_vector(&v, &position);
@@ -150,7 +150,7 @@ void TBoss6Kakusan::run_task() {
         rot.y = 0;
         particle->set_direction(&rot);
     }
-    if (is_out_of_range() != 0 || run_task_check_stub() != 0) {
+    if (is_out_of_range() || run_task_check_stub() != 0) {
         queue_destruction();
         return;
     }

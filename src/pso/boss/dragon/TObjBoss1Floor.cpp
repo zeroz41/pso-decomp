@@ -43,7 +43,7 @@ void TObjBoss1Floor::render() {
     u32 saved_flags;
     NJS_OBJECT *floor;
 
-    if ((is_any_teammate_in_state() == 0) && ((TObjEneDD::check_v2_mode() != 0) || (TMainTask::get_render_pass() != 1))) {
+    if (!is_any_teammate_in_state() && (TObjEneDD::check_v2_mode() || (TMainTask::get_render_pass() != 1))) {
         saved_flags = model_render_flags;
         saved_model_render_flags = saved_flags;
         model_render_flags = saved_flags | 0x400;
@@ -66,7 +66,7 @@ void TObjBoss1Floor::render() {
 void TObjBoss1Floor::run_task() {
     s32 i;
     TObjPlayer *player;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         for (i = 0; i < 4; i++) {
             player = get_player_by_client_id(i);
             if (player != NULL) {

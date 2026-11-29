@@ -281,16 +281,16 @@ s32 adxb_decode_header(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     if (*(u16 *)hdr == 0x8000) {
         return ADXB_DecodeHeaderAdx(adxb, hdr, size);
     }
-    if (adxb_is_spsd_header(hdr) != 0) {
+    if (adxb_is_spsd_header(hdr)) {
         return adxb_decode_header_spsd(adxb, hdr, size);
     }
-    if (adxb_is_wav_header(hdr) != 0) {
+    if (adxb_is_wav_header(hdr)) {
         return adxb_decode_header_wav(adxb, hdr, size);
     }
-    if (adxb_is_aiff_header(hdr) != 0) {
+    if (adxb_is_aiff_header(hdr)) {
         return adxb_decode_header_aiff(adxb, hdr, size);
     }
-    if (adxb_is_au_header(hdr) != 0) {
+    if (adxb_is_au_header(hdr)) {
         return adxb_decode_header_au(adxb, hdr, size);
     }
     return 0;

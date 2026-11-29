@@ -187,7 +187,7 @@ s32 TObjCityMainWarp::get_floor_warp_bit(s32 floor) {
         -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
         -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
     };
-    if (is_warp_excluded_area(get_floor_area(floor)) == 0) {
+    if (!is_warp_excluded_area(get_floor_area(floor))) {
         bit = bits[floor];
     }
     return bit;
@@ -394,7 +394,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     if (menu_window != NULL) {
         return;
     }
-    if (is_quest_active() == 0) {
+    if (!is_quest_active()) {
         update_main_warp_visible_mask(select_type);
     } else {
         city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
@@ -464,13 +464,13 @@ void TObjCityMainWarp::close_menu() { if (menu_window != NULL) { TObjWarpBase::c
 
 s32 TObjCityMainWarp::is_choice_confirmed() {
     if (get_episode() == EPISODE_1) {
-        if (menu_window != NULL && menu_window->is_decided() != 0) {
+        if (menu_window != NULL && menu_window->is_decided()) {
             dest_floor = episode1_city_warp_floor_destinations[episode1_menu_destinations[menu_window->get_selected_value()]];
             return 1;
         }
         return 0;
     }
-    if (menu_window != NULL && menu_window->is_decided() != 0) {
+    if (menu_window != NULL && menu_window->is_decided()) {
         dest_floor = episode2_city_warp_floor_destinations[episode2_menu_destinations[menu_window->get_selected_value()]];
         return 1;
     }
@@ -480,7 +480,7 @@ s32 TObjCityMainWarp::is_choice_confirmed() {
 s32 TObjCityMainWarp::is_choice_confirmed_by(s32) { return is_choice_confirmed(); }
 
 s32 TObjCityMainWarp::is_warp_enabled() {
-    if ((get_game_play_mode() == 1) && (is_quest_active() == 0)) {
+    if ((get_game_play_mode() == 1) && !is_quest_active()) {
         return 0;
     }
     return TObjAreaWarp::is_warp_enabled();
@@ -640,7 +640,7 @@ void TObjCityMapWarp::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        if (is_field88_zero() != 0) {
+        if (is_field88_zero()) {
             draw_ginja_object(city_common_model_archive->models[13].model);
             begin_effect_render();
             draw_ginja_model_with_motion(city_common_model_archive->models[3].model, city_common_model_archive->motions[7].motion, this->animation_frame);
@@ -737,7 +737,7 @@ void TObjLaboMapWarp::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        if (is_field88_zero() != 0) {
+        if (is_field88_zero()) {
             draw_ginja_object(get_bml_model(labo_map_warp_resource_bundle, 1));
             begin_effect_render();
             draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0), get_bml_motion(labo_map_warp_resource_bundle, 0), animation_frame);

@@ -36,7 +36,7 @@ TWindowStatusCategoryMenu::~TWindowStatusCategoryMenu() {
 // Cancel hands control back to the main menu; the page window follows the selected category.
 void TWindowStatusCategoryMenu::run_task() {
     is_player_input_active(client_id);
-    if (category_menu->is_cancelled() != 0) {
+    if (category_menu->is_cancelled()) {
         main_menu->on_submenu_closed();
     }
     status_disp->set_requested_page(category_menu->get_selected_value());

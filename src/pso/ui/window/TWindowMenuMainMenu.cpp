@@ -41,7 +41,7 @@ void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
     u32 rgb;
     f32 a;
 
-    if (is_item_active() != 0 && fade > 0) {
+    if (is_item_active() && fade > 0) {
         scale = -1.0f / (0.299f + context->depth);
         uv = &main_menu_label_uv_table[icon];
         TWindowSubStatusDisp::begin_render();
@@ -104,7 +104,7 @@ void TMainMenuEntry::init_row_entry(NJS_POINT2 *row, s8 icon, s8 fade) {
 }
 
 void TMainMenuEntry::update_item_tween() {
-    if (is_item_active() != 0) {
+    if (is_item_active()) {
         if (tween <= 0) {
             position.current[0] = position.target[0];
             position.current[1] = position.target[1];
@@ -207,7 +207,7 @@ TMainMenuEntry *TWindowMenuMainMenu::find_active_item_by_id(int id) {
     }
     entry = entries;
     for (i = 0; i < 8; i++, entry++) {
-        if ((entry->is_item_active() != 0) && ((s8)entry->icon == icon)) {
+        if (entry->is_item_active() && ((s8)entry->icon == icon)) {
             return entry;
         }
     }
@@ -220,7 +220,7 @@ TMainMenuEntry *TWindowMenuMainMenu::find_free_slot() {
 
     entry = entries;
     for (counter = 0; counter < 8; counter++, entry++) {
-        if (entry->is_item_active() == 0) {
+        if (!entry->is_item_active()) {
             return entry;
         }
     }
@@ -241,7 +241,7 @@ s32 TWindowMenuMainMenu::count_active_items() {
 
     entry = entries;
     for (counter = 0; counter < 8; counter++, entry++) {
-        if (entry->is_item_active() == 0) {
+        if (!entry->is_item_active()) {
             return counter;
         }
     }
@@ -292,7 +292,7 @@ TMainMenuEntry *TWindowMenuMainMenu::append_child_rows(int id) {
 }
 
 void TWindowMenuMainMenu::set_target_y(f32 target_y) {
-    if (is_not_split_screen() != 0) {
+    if (is_not_split_screen()) {
         target_y += 51.0f;
     } else {
         target_y += 42.0f;
@@ -335,7 +335,7 @@ void TWindowMenuMainMenu::draw_frame(WindowDrawContext *frame) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(11, frame->color);
-    if (is_not_split_screen() != 0) {
+    if (is_not_split_screen()) {
         q.x0 = frame->x;
         q.y0 = frame->y + y;
         q.x1 = 18.0f + q.x0;
@@ -410,7 +410,7 @@ WindowDrawContext *TWindowMenuMainMenu::setup_content_frame() {
     f32 v;
     WindowDrawContext *r;
     r = WindowDrawContext::open_singleton(frame_position, frame_size, (f32 *)get_one_vec2(), draw_depth, window_flags);
-    if (is_not_split_screen() != 0) {
+    if (is_not_split_screen()) {
         v = 51.0f;
     } else {
         v = 39.0f;
@@ -421,7 +421,7 @@ WindowDrawContext *TWindowMenuMainMenu::setup_content_frame() {
 }
 
 void TWindowMenuMainMenu::update_slide_position() {
-    if (is_closed() != 0) {
+    if (is_closed()) {
         set_target_y(0.0f);
         this->tween_ticks = (u32) (4.5f - (f32) this->closing_tick);
         return;
@@ -463,18 +463,18 @@ void TWindowMenuMainMenu::play_cursor_sound(int delta) {
 
 void TWindowMenuMainMenu::handle_navigation_input() {
     ControllerInputContext *window_choice_setting;
-    if ((TWindowBase::is_window_reveal_complete() != 0) && (this->get_menu_flag() == 0) && (this->is_flag_set() == 0) && !(this->state_flags & 4)) {
+    if (TWindowBase::is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() && !(this->state_flags & 4)) {
         window_choice_setting = &controller_input_state.controllers[is_player_input_active((this->client_index))];
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             play_cursor_sound(-1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             play_cursor_sound(1);
         }
-        if ((test_pressed_buttons_packed(window_choice_setting, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(window_choice_setting, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->handle_confirm();
         }
-        if ((this->get_menu_flag() == 0) && ((test_pressed_buttons_packed(window_choice_setting, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0))) {
+        if ((this->get_menu_flag() == 0) && (test_pressed_buttons_packed(window_choice_setting, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
             this->handle_cancel();
         }
     }

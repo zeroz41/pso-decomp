@@ -380,7 +380,7 @@ void TObjEneMe1GiGue::render() {
     if (check_demo_mode() == 1) {
         draw_chunk_object(model);
     } else if (behavior_flags & 4) {
-        if (appearFade.has_visible_opacity() != 0) {
+        if (appearFade.has_visible_opacity()) {
             appearFade.set_flags_and_apply_damage_color();
             if (vis == 1) {
                 set_motion_packed_rotation();
@@ -835,7 +835,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
             this->flightHeight += 2.2f;
         }
         update_collisions();
-        if (is_action_passing_frame(1, 22.0f) != 0 && this->check_vector_bit(&this->position) != 0) {
+        if (is_action_passing_frame(1, 22.0f) && this->check_vector_bit(&this->position) != 0) {
             spawn_particle_effect(&this->position, 0xF0);
         }
         if (this->flightHeight >= 50.0f) {
@@ -860,7 +860,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
                 this->velocity.x = this->velocity.z = 0.0f;
             }
         }
-        if (this->is_passing_frame(10.0f) != 0 && this->check_vector_bit(&this->position) != 0) {
+        if (this->is_passing_frame(10.0f) && this->check_vector_bit(&this->position) != 0) {
             spawn_particle_effect(&this->position, 0xF0);
         }
         this->refresh_collision_body_centers();
@@ -1020,7 +1020,7 @@ void TObjEneMe1GiGue::spawn_targeted_shot(s32 index) {
 void TObjEneMe1GiGue::update_proximity_state() {
     switch (mode) {
     case 0:
-        if (is_actor_cadence_frame(30) != 0) {
+        if (is_actor_cadence_frame(30)) {
             if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != 0xFFFF) {
                 find_target_in_range(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {

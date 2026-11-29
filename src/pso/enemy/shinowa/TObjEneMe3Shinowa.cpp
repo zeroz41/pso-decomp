@@ -153,7 +153,7 @@ void load_shinowa_mirage_resources() {
     TObjEneMe3ShinowaMirage::node_origin.x = 0.0f;
     TObjEneMe3ShinowaMirage::node_origin.y = 0.0f;
     TObjEneMe3ShinowaMirage::node_origin.z = 0.0f;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         TObjEneMe3ShinowaMirage::bml_resource = load_enemy_bml_resource_named(&shinowa_mirage_resource_descriptor, "bm_ene_me3_shinowa_a.bml");
     } else {
         TObjEneMe3ShinowaMirage::bml_resource = load_enemy_bml_resource(&shinowa_mirage_resource_descriptor);
@@ -343,7 +343,7 @@ TObjEneMe3Shinowa::~TObjEneMe3Shinowa() {
 }
 
 void TObjEneMe3Shinowa::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         update_mirage();
         return;
     }
@@ -360,7 +360,7 @@ void TObjEneMe3Shinowa::refresh_target() {  }
 void TObjEneMe3Shinowa::run_death_reaction() { if (mode != 13) { transition_enemy_state(13); } }
 
 void TObjEneMe3Shinowa::run_hit_reaction() {
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         clear_attack_receipts();
         return;
     }
@@ -438,7 +438,7 @@ s32 TObjEneMe3Shinowa::check_in_range(f32) {
 void TObjEneMe3Shinowa::apply_sword_hits() {
     s32 late_hit;
     late_hit = is_passing_frame(19.0f);
-    if ((is_passing_frame(9.0f) != 0) || (late_hit != 0)) {
+    if (is_passing_frame(9.0f) || (late_hit != 0)) {
         if (enemy_check_target_valid() != 0) {
             if (current_target->select_melee_contact_body(this, 1.0f) != 0) {
                 current_target->receive_physical_attack(this, 1.0f);
@@ -557,7 +557,7 @@ s32 TObjEneMe3Shinowa::is_gold_enabled() {
 }
 
 void TObjEneMe3Shinowa::select_gold_or_normal_variant() {
-    if (is_gold_enabled() != 0) {
+    if (is_gold_enabled()) {
         texlist = &TObjEneMe3ShinowaMirage::alternate_texture_list;
         initialize_enemy_state(0x1b);
         kind_index = 1;
@@ -638,7 +638,7 @@ void TObjEneMe3Shinowa::action(s32 mode) {
         set_intangible();
         behavior_flags |= 2;
         behavior_flags &= 0xFFFFFFFE;
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             behavior_flags &= 0xFFFCFFFF;
         }
         state_step = 0;
@@ -852,7 +852,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
         if ((uaddr) current_target == 0U) {
             on_target_lost();
             transition_enemy_state(0xB);
-        } else if (check_in_range(state_value) != 0) {
+        } else if (check_in_range(state_value)) {
             transition_enemy_state(6);
         } else if (can_hit_same_target() != 0) {
             transition_enemy_state(5);
@@ -926,7 +926,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
                 angle = this->rotation.y;
             }
             this->rotation.y = approach_angle_limited(this->rotation.y, angle, 0x1000);
-            if (this->is_passing_frame(10.0f) != 0) {
+            if (this->is_passing_frame(10.0f)) {
                 this->state_step = 2;
             }
             this->update_ground_contact();
@@ -973,7 +973,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
             break;
         case 4:
             this->advance_animation();
-            if (this->is_passing_frame(25.0f) != 0) {
+            if (this->is_passing_frame(25.0f)) {
                 if (this->enemy_check_target_valid() != 0) {
                     if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
                         this->current_target->receive_physical_attack(this, 1.0f);
@@ -1097,11 +1097,11 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
         return;
     case 3:
         if (this->state_step == 3) {
-            if (this->is_gold_enabled() != 0) {
+            if (this->is_gold_enabled()) {
                 this->transition_enemy_state(0xA);
-            } else if ((this->behavior_flags & 0x20000) || (this->is_mirage_enabled() == 0)) {
+            } else if ((this->behavior_flags & 0x20000) || !this->is_mirage_enabled()) {
                 this->behavior_flags &= ~0x30000;
-                if ((TObjEneDD::check_v2_mode() != 0) && (this->is_mirage_enabled() == 0)) {
+                if (TObjEneDD::check_v2_mode() && !this->is_mirage_enabled()) {
                     this->transition_enemy_state(0x10);
                 } else {
                     this->transition_enemy_state(4);
@@ -1300,7 +1300,7 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
         case 0:
             if (get_flag_b4() != 0) {
                 cast_resta();
-                if (TObjEneDD::check_v2_mode() != 0) {
+                if (TObjEneDD::check_v2_mode()) {
                     state_step = 2;
                 } else {
                     state_step = 1;
@@ -1445,7 +1445,7 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (is_passing_frame(13.0f) != 0 || is_passing_frame(25.0f) != 0) {
+            if (is_passing_frame(13.0f) || is_passing_frame(25.0f)) {
                 play_sound_effect(remap_sound_for_area(0x4003AD12), &position, 0, 0);
             }
             if (get_flag_b4() != 0) {
@@ -1498,7 +1498,7 @@ void TObjEneMe3Shinowa::render() {
     s32 detail;
     s32 draw;
     s32 i;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }
@@ -1564,12 +1564,12 @@ void TObjEneMe3Shinowa::render_demo() {
     GinjaTextureState *saved_texaddr[3];
     s32 i;
     if (get_target_info() != 0) {
-        if (is_mirage_enabled() != 0) {
+        if (is_mirage_enabled()) {
             debug_printf_at(pack_debug_text_position(0, 0), "MIRAGE:ENABLE");
         } else {
             debug_printf_at(pack_debug_text_position(0, 0), "MIRAGE:DISABLE");
         }
-        if (is_gold_enabled() != 0) {
+        if (is_gold_enabled()) {
             debug_printf_at(pack_debug_text_position(0, 1), "TEX:GOLD");
         } else {
             debug_printf_at(pack_debug_text_position(0, 1), "TEX:NORMAL");
@@ -1724,7 +1724,7 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
         if (get_flag_b4() != 0) {
             validate_counter = validate_period;
             i = 0;
-            if (is_confused() != 0 || is_player_entity_id(target_id) != 0) {
+            if (is_confused() || is_player_entity_id(target_id)) {
                 if (is_target_unobstructed_from(current_target) != 0) {
                     i = 1;
                 }
@@ -1892,7 +1892,7 @@ TObjEneMe3ShinowaMirage::~TObjEneMe3ShinowaMirage() {}
 void TObjEneMe3ShinowaMirage::run_task() {
     TObjCollidable *owner;
 
-    if ((owner = find_entity_by_id(owner_id)) == NULL || owner->all_parents_unqueued_for_destruction() == 0) {
+    if ((owner = find_entity_by_id(owner_id)) == NULL || !owner->all_parents_unqueued_for_destruction()) {
         queue_destruction();
         return;
     }

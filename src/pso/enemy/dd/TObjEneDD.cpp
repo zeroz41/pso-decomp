@@ -153,7 +153,7 @@ void TObjEneDD::init_position_vectors() {
 }
 
 s32 TObjEneDD::update_status_effects() {
-    if (this->is_actor_dead() != 0) {
+    if (this->is_actor_dead()) {
         this->run_death_reaction();
         return 1;
     }
@@ -163,7 +163,7 @@ s32 TObjEneDD::update_status_effects() {
     if (this->update_immobilizing_statuses() != 0) {
         return 4;
     }
-    if (this->test_flag30_512() != 0) {
+    if (this->test_flag30_512()) {
         this->run_hit_reaction();
         return 2;
     }
@@ -178,7 +178,7 @@ s32 TObjEneDD::update_immobilizing_statuses() {
 }
 
 void TObjEneDD::update_action_state() {
-    if (has_action_state_changed() == 0) {
+    if (!has_action_state_changed()) {
         dispatch_action(mode, 3);
     }
     dispatch_action(mode, 0);
@@ -302,7 +302,7 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(i);
-        if (p->is_alive() != 0) {
+        if (p->is_alive()) {
             d = horizontal_distance_squared(&this->body_center, &p->position);
             if (d < best && csnLookAt(&this->body_center, &p->body_center) == 0) {
                 result = p->get_entity_id();
@@ -338,7 +338,7 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
     if (range > 0.0f) {
         for (s32 i = 0; i < cnt; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p->is_alive() != 0) {
+            if (p->is_alive()) {
                 d = horizontal_distance_squared(&this->position, &p->position);
                 if (d < range) {
                     out[n].id = p->get_entity_id();
@@ -350,7 +350,7 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
     } else {
         for (s32 i = 0; i < cnt; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p->is_alive() != 0) {
+            if (p->is_alive()) {
                 d = horizontal_distance_squared(&this->position, &p->position);
                 out[n].id = p->get_entity_id();
                 out[n].dist = d;
@@ -396,7 +396,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     count = TObjEneDD::get_enemy_count();
     for (i = 0; i < count; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(base + i);
-        if (p != this && !(p->actorFlags & 0x01000000) && p->is_alive() != 0) {
+        if (p != this && !(p->actorFlags & 0x01000000) && p->is_alive()) {
             d = horizontal_distance_squared(&this->body_center, &p->position);
             if (d < range && csnLookAt(&this->body_center, &p->body_center) == 0) {
                 best = p->get_entity_id();
@@ -730,14 +730,14 @@ s32 TObjBase::is_valid_target() {
     int valid;
 
     valid = 0;
-    if ((this != NULL) && (all_parents_unqueued_for_destruction() != 0) && !(this->actorFlags & 0x06040800)) {
+    if ((this != NULL) && all_parents_unqueued_for_destruction() && !(this->actorFlags & 0x06040800)) {
         valid = 1;
     }
     return (u8)valid;
 }
 
 s32 TObjChara::is_target_unobstructed(const Vec *from) {
-    if ((is_alive() != 0) && (csnLookAt(from, &body_center) == NULL)) {
+    if (is_alive() && (csnLookAt(from, &body_center) == NULL)) {
         return 1;
     }
     return 0;
@@ -749,7 +749,7 @@ s32 TObjBase::is_alive() {
     int alive;
 
     alive = 0;
-    if ((this != NULL) && (all_parents_unqueued_for_destruction() != 0) && !(this->actorFlags & 0x02040800)) {
+    if ((this != NULL) && all_parents_unqueued_for_destruction() && !(this->actorFlags & 0x02040800)) {
         alive = 1;
     }
     return (u8)alive;
@@ -967,7 +967,7 @@ s32 is_offline_game() {
     return (u8) (get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
 }
 
-int TObjEneDD::update_lobby_state() { return is_local_client_floor_leader(); }
+int TObjEneDD::is_local_floor_leader() { return is_local_client_floor_leader(); }
 
 int TObjEneDD::query_teammate_state() { return is_any_teammate_in_state(); }
 
@@ -999,7 +999,7 @@ s32 TObjEneDD::clamp_frame_index(s32 frame) {
 
     idx = frame;
     limit = 0xE;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         limit = 0x1D;
     }
     if (idx < 0) {
@@ -1095,7 +1095,7 @@ s32 TObjEneDD_ST::select_and_apply_target(f32 range) {
     u16 enemy;
     u16 target;
 
-    if (this->is_confused() != 0) {
+    if (this->is_confused()) {
         enemy = enemy_nearest_visible_enemy(range);
         target = enemy;
         if (enemy == 0xFFFF) {
@@ -1157,7 +1157,7 @@ s32 TObjEneDD_ST::enemy_validate_retained_target() {
 }
 
 s32 TObjEneDD_ST::validate_target() {
-    if ((this->is_confused() == 0) && (is_player_entity_id(this->target_id) == 0)) {
+    if (!this->is_confused() && !is_player_entity_id(this->target_id)) {
         this->enemy_clear_target();
         return 0;
     }
@@ -1220,7 +1220,7 @@ CsnHit *TObjEneDD_ST::enemy_turn_and_move_xz_clamped(s32 max_step, f32 distance)
 }
 
 s32 TObjEneDD_ST::update_status_effects() {
-    if ((is_player_entity_id(target_id) != 0) && (get_player_by_client_id(target_id) == 0U)) {
+    if (is_player_entity_id(target_id) && (get_player_by_client_id(target_id) == 0U)) {
         this->enemy_clear_target();
     }
     return TObjEneDD::update_status_effects();

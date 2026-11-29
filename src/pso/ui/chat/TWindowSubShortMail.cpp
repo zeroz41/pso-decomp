@@ -134,10 +134,10 @@ void TWindowSubShortMail::run_task() {
         main_menu->clear_flag_and_release();
         state = 2;
     case 2:
-        if (main_menu->is_cancelled() != 0) {
+        if (main_menu->is_cancelled()) {
             parent->on_submenu_closed();
             state = 0x1C;
-        } else if (main_menu->is_decided() != 0) {
+        } else if (main_menu->is_decided()) {
             state = main_menu->get_selected_value();
         }
         break;
@@ -154,9 +154,9 @@ void TWindowSubShortMail::run_task() {
         state = 4;
     case 4:
         TWindowSubComCard::update_display_value(card_list, card_window, &card_index);
-        if (card_list->is_cancelled() != 0) {
+        if (card_list->is_cancelled()) {
             state = 1;
-        } else if (card_list->is_decided() != 0) {
+        } else if (card_list->is_decided()) {
             GuildCardEntry *p;
             reply_mail_id = -1;
             p = TWindowSubComCard::get_card_entry(card_list->get_selected_value());
@@ -178,14 +178,14 @@ void TWindowSubShortMail::run_task() {
         mail_list->clear_decided();
         state = 8;
     case 8:
-        if (TWindowSubShortMail::is_active() != 0) {
+        if (TWindowSubShortMail::is_active()) {
             refresh_mail_list(mail_list);
         }
         update_mail_count();
-        if (mail_list->is_cancelled() != 0) {
+        if (mail_list->is_cancelled()) {
             parent->on_submenu_closed();
             state = 0x1C;
-        } else if (mail_list->is_decided() != 0) {
+        } else if (mail_list->is_decided()) {
             state = 9;
         }
         break;
@@ -199,11 +199,11 @@ void TWindowSubShortMail::run_task() {
         action_menu->clear_transition_flag();
         state = 0xA;
     case 10:
-        if (TWindowSubShortMail::is_active() != 0 && refresh_mail_list(mail_list) == 0) {
+        if (TWindowSubShortMail::is_active() && refresh_mail_list(mail_list) == 0) {
             state = 7;
-        } else if (action_menu->is_cancelled() != 0) {
+        } else if (action_menu->is_cancelled()) {
             state = 7;
-        } else if (action_menu->is_decided() != 0) {
+        } else if (action_menu->is_decided()) {
             ShortMailEntry *mail;
             reply_mail_id = mail_list->get_cursor_value();
             mail = find_short_mail_by_id(reply_mail_id);
@@ -229,9 +229,9 @@ void TWindowSubShortMail::run_task() {
         keyboard->show();
         state = 0xC;
     case 12:
-        if (keyboard->is_cancelled() != 0) {
+        if (keyboard->is_cancelled()) {
             state = 1;
-        } else if (keyboard->is_confirmed() != 0) {
+        } else if (keyboard->is_confirmed()) {
             state = 0xD;
         }
         break;
@@ -241,9 +241,9 @@ void TWindowSubShortMail::run_task() {
         confirm_window = open_confirm_prompt(this, client_id);
         state = 0xE;
     case 14:
-        if (confirm_window->is_cancelled() != 0) {
+        if (confirm_window->is_cancelled()) {
             state = 0xB;
-        } else if (confirm_window->is_child_visible() != 0) {
+        } else if (confirm_window->is_child_visible()) {
             if (confirm_window->get_selected_value() == 0) {
                 close();
                 state = 1;
@@ -263,11 +263,11 @@ void TWindowSubShortMail::run_task() {
         confirm_window = open_confirm_dialog();
         state = 0x12;
     case 18:
-        if (TWindowSubShortMail::is_active() != 0 && refresh_mail_list(mail_list) == 0) {
+        if (TWindowSubShortMail::is_active() && refresh_mail_list(mail_list) == 0) {
             state = 7;
-        } else if (confirm_window->is_cancelled() != 0) {
+        } else if (confirm_window->is_cancelled()) {
             state = 9;
-        } else if (confirm_window->is_child_visible() != 0) {
+        } else if (confirm_window->is_child_visible()) {
             if (confirm_window->get_selected_value() == 0) {
                 remove_short_mail_by_id(mail_list->get_cursor_value());
                 state = 7;
@@ -277,7 +277,7 @@ void TWindowSubShortMail::run_task() {
         }
         break;
     case 19:
-        if (::is_active() != 0) {
+        if (::is_active()) {
             state = 0x14;
         } else {
             state = 0x18;
@@ -294,9 +294,9 @@ void TWindowSubShortMail::run_task() {
         action_menu->clear_flag_and_release();
         state = 0x15;
     case 21:
-        if (action_menu->is_cancelled() != 0) {
+        if (action_menu->is_cancelled()) {
             state = 1;
-        } else if (action_menu->is_decided() != 0) {
+        } else if (action_menu->is_decided()) {
             state = action_menu->get_selected_value();
         }
         break;
@@ -306,9 +306,9 @@ void TWindowSubShortMail::run_task() {
         }
         state = 0x17;
     case 23:
-        if (auto_reply_menu->is_cancelled() != 0) {
+        if (auto_reply_menu->is_cancelled()) {
             state = 0x14;
-        } else if (auto_reply_menu->is_decided() != 0) {
+        } else if (auto_reply_menu->is_decided()) {
             if (set_flag_bit0(auto_reply_menu->get_selected_value()) != 0) {
                 if (auto_reply_window != NULL) { auto_reply_window->close(); auto_reply_window = NULL; }
             }
@@ -329,9 +329,9 @@ void TWindowSubShortMail::run_task() {
         keyboard->show();
         state = 0x19;
     case 25:
-        if (keyboard->is_cancelled() != 0) {
+        if (keyboard->is_cancelled()) {
             state = 1;
-        } else if (keyboard->is_confirmed() != 0) {
+        } else if (keyboard->is_confirmed()) {
             state = 0x1A;
         }
         break;
@@ -343,9 +343,9 @@ void TWindowSubShortMail::run_task() {
         }
         state = 0x1B;
     case 27:
-        if (confirm_window->is_cancelled() != 0) {
+        if (confirm_window->is_cancelled()) {
             state = 0x18;
-        } else if (confirm_window->is_child_visible() != 0) {
+        } else if (confirm_window->is_child_visible()) {
             if (confirm_window->get_selected_value() == 0) {
                 void *b = keyboard->realloc_buffer();
                 set_short_mail_text((char *)b);

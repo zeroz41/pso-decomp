@@ -33,7 +33,7 @@ void TWindowMessageScroll::run_task() {
     update_window();
     this->update_fade();
     this->update_window_entry_list(&this->entry_list);
-    if ((this->is_open_and_unblocked() != 0) && (this->next_line_y <= this->scroll_offset[1])) {
+    if (this->is_open_and_unblocked() && (this->next_line_y <= this->scroll_offset[1])) {
         *completion_register = 1;
     }
 }

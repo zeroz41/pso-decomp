@@ -491,11 +491,11 @@ TObject *create_hair_move_sim(TObjPlayer *player) {
         TObjTailsTailsMove::create(player);
         return 0;
     }
-    if (TObjWaitEntryHairMoveSim::is_move_done(player) != 0) {
+    if (TObjWaitEntryHairMoveSim::is_move_done(player)) {
         T_OWEHMS_Exp::create(player);
         return 0;
     }
-    if (TObjWaitEntryHairMoveSim::is_level_in_table(player) != 0) {
+    if (TObjWaitEntryHairMoveSim::is_level_in_table(player)) {
         return new TObjWaitEntryHairMoveSim(player);
     }
     return 0;
@@ -553,7 +553,7 @@ void TObjWaitEntryHairMoveSim::run_task() {
 }
 
 T_OWEHMS_Exp* T_OWEHMS_Exp::create(TObjPlayer* p) {
-    if (TObjWaitEntryHairMoveSim::is_move_done(p) == 0) {
+    if (!TObjWaitEntryHairMoveSim::is_move_done(p)) {
         return NULL;
     }
     return new T_OWEHMS_Exp(p);

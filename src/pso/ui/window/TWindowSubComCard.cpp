@@ -221,12 +221,12 @@ void TWindowSubComCard::run_task() {
         this->state = 2U;
     case 0x2:
         this->set_help_message((int) (this->menu_window->get_cursor_pos()));
-        if (this->menu_window->is_cancelled() != 0) {
+        if (this->menu_window->is_cancelled()) {
             this->parent_menu->on_submenu_closed();
             this->state = 0x4FU;
             return;
         }
-        if (this->menu_window->is_decided() != 0) {
+        if (this->menu_window->is_decided()) {
             if (this->message_window != 0U) {
                 this->message_window->close();
                 this->message_window = 0U;
@@ -250,11 +250,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu->clear_transition_flag();
         this->state = 4U;
     case 0x4:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = this->com_card_menu->get_selected_value();
             return;
         }
@@ -266,11 +266,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu->open();
         this->state = 6U;
     case 0x6:
-        if (this->sub_menu->is_cancelled() != 0) {
+        if (this->sub_menu->is_cancelled()) {
             this->state = 3U;
             return;
         }
-        if (this->sub_menu->is_decided() != 0) {
+        if (this->sub_menu->is_decided()) {
             send_guild_card_to_client(this->sub_menu->get_selected_value());
             this->state = 7U;
             return;
@@ -286,7 +286,7 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 8U;
     case 0x8:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 6) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) || test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
             this->state = 3U;
             return;
         }
@@ -307,11 +307,11 @@ void TWindowSubComCard::run_task() {
         this->keyboard = create_keyboard();
         this->state = 0xAU;
     case 0xA:
-        if (this->keyboard->is_cancelled() != 0) {
+        if (this->keyboard->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->keyboard->is_confirmed() != 0) {
+        if (this->keyboard->is_confirmed()) {
             text = this->keyboard->realloc_buffer();
             mask_profanity_words(text, get_shared_text_buffer());
             own_card = TWindowSubComCard::get_own_guild_card();
@@ -345,18 +345,18 @@ void TWindowSubComCard::run_task() {
     case 0xC:
         TWindowSubComCard::update_display_value(this->card_list, this->com_card_window, (s32 *)&this->selected_card);
         this->set_card_index((int) (this->card_list->get_selected_value()));
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400) != 0) {
-            if (this->message_window->is_open_and_unblocked() != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400)) {
+            if (this->message_window->is_open_and_unblocked()) {
                 this->message_window->request_close();
             } else {
                 this->message_window->request_show();
             }
         }
-        if (this->card_list->is_cancelled() != 0) {
+        if (this->card_list->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->card_list->is_decided() != 0) {
+        if (this->card_list->is_decided()) {
             this->state = 0xDU;
             return;
         }
@@ -385,11 +385,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu->clear_flag_and_release();
         this->state = 0xEU;
     case 0xE:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 0xBU;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = this->com_card_menu->get_selected_value();
             return;
         }
@@ -412,7 +412,7 @@ void TWindowSubComCard::run_task() {
         this->set_card_index((int) (this->card_list->get_selected_value()));
         this->state = 0x12U;
     case 0x12:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 6) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) || test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
             this->state = 0xBU;
             return;
         }
@@ -434,11 +434,11 @@ void TWindowSubComCard::run_task() {
         this->keyboard = create_keyboard(this->selected_card);
         this->state = 0x14U;
     case 0x14:
-        if (this->keyboard->is_cancelled() != 0) {
+        if (this->keyboard->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->keyboard->is_confirmed() != 0) {
+        if (this->keyboard->is_confirmed()) {
             text = this->keyboard->realloc_buffer();
             mask_profanity_words(text, get_shared_text_buffer());
             ((TWindowSubComCard *)(this->selected_card))->set_card_text((saddr) (get_shared_text_buffer()));
@@ -452,11 +452,11 @@ void TWindowSubComCard::run_task() {
         this->confirm_window = this->confirm_and_free();
         this->state = 0x16U;
     case 0x16:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 0xDU;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 TWindowSubComCard::remove_card_at(this->card_list->get_selected_value());
                 this->state = 1U;
@@ -471,11 +471,11 @@ void TWindowSubComCard::run_task() {
         this->state = 0x1AU;
     case 0x1A:
         TWindowSubComCard::update_display_value(this->card_list, this->com_card_window, (s32 *)&this->selected_card);
-        if (this->card_list->is_cancelled() != 0) {
+        if (this->card_list->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->card_list->is_decided() != 0) {
+        if (this->card_list->is_decided()) {
             this->state = 0x1BU;
             return;
         }
@@ -497,12 +497,12 @@ void TWindowSubComCard::run_task() {
         this->state = 0x1CU;
     case 0x1C:
         TWindowSubComCard::update_display_value(this->card_list, this->com_card_window, (s32 *)&this->selected_card);
-        if (this->card_list->is_cancelled() != 0) {
+        if (this->card_list->is_cancelled()) {
             this->card_list->reset_selection();
             this->state = 1U;
             return;
         }
-        if (this->card_list->is_decided() != 0) {
+        if (this->card_list->is_decided()) {
             TWindowSubComCard::swap_cards((int) (this->card_list->get_selected_index()), (int) (this->card_list->get_selected_value()));
             this->card_list->reset_selection();
             this->card_list->refresh_page();
@@ -524,14 +524,14 @@ void TWindowSubComCard::run_task() {
         rebuild_com_card_list(this->sub_menu);
         this->state = 0x1EU;
     case 0x1E:
-        if (is_com_card_active() != 0) {
+        if (is_com_card_active()) {
             rebuild_com_card_list(this->sub_menu);
         }
-        if (this->sub_menu->is_cancelled() != 0) {
+        if (this->sub_menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->sub_menu->is_decided() != 0) {
+        if (this->sub_menu->is_decided()) {
             find_and_load_com_card(this->sub_menu->get_selected_value());
             this->state = 0x1FU;
             return;
@@ -551,11 +551,11 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 0x20U;
     case 0x20:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 0x1DU;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = this->com_card_menu->get_selected_value();
             return;
         }
@@ -589,11 +589,11 @@ void TWindowSubComCard::run_task() {
         this->keyboard->show();
         this->state = 0x22U;
     case 0x22:
-        if (this->keyboard->is_cancelled() != 0) {
+        if (this->keyboard->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->keyboard->is_confirmed() != 0) {
+        if (this->keyboard->is_confirmed()) {
             this->state = 0x23U;
             return;
         }
@@ -604,11 +604,11 @@ void TWindowSubComCard::run_task() {
         this->confirm_window = TWindowSubShortMail::open_confirm_prompt(this, client_id);
         this->state = 0x24U;
     case 0x24:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 0x21U;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 this->send_short_mail();
                 this->state = 1U;
@@ -645,7 +645,7 @@ void TWindowSubComCard::run_task() {
         }
     case 0x28:
     case 0x34:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 1U;
         }
@@ -680,7 +680,7 @@ void TWindowSubComCard::run_task() {
             this->state = 1U;
             return;
         }
-        if (this->entry_list_window->is_open() != 0) {
+        if (this->entry_list_window->is_open()) {
             if (this->entry_list_window->update_selected_entry() == 0) {
                 this->state = 0x2DU;
                 return;
@@ -694,11 +694,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu = this->create_option_list_window(choice_selections.entries, (s32)((int) (this->entry_list_window->update_selected_entry())));
         this->state = 0x2CU;
     case 0x2C:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 0x29U;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->set_choice_search_option(choice_selections.entries, (int) (this->entry_list_window->update_selected_entry()), (int) (this->com_card_menu->get_selected_value()));
             this->state = 0x29U;
             return;
@@ -709,7 +709,7 @@ void TWindowSubComCard::run_task() {
         send_choice_search(choice_selections.entries);
         this->state = 0x2EU;
     case 0x2E:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 0x29U;
         }
@@ -738,11 +738,11 @@ void TWindowSubComCard::run_task() {
         this->state = 0x30U;
     case 0x30:
         this->set_selected_card((int) (this->sub_menu->get_selected_value()));
-        if (this->sub_menu->is_cancelled() != 0) {
+        if (this->sub_menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->sub_menu->is_decided() != 0) {
+        if (this->sub_menu->is_decided()) {
             this->state = 0x31U;
             return;
         }
@@ -760,11 +760,11 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 0x32U;
     case 0x32:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 0x2FU;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = this->com_card_menu->get_selected_value();
             return;
         }
@@ -785,7 +785,7 @@ void TWindowSubComCard::run_task() {
             this->state = 1U;
             return;
         }
-        if (this->entry_list_window->is_open() != 0) {
+        if (this->entry_list_window->is_open()) {
             this->state = 0x37U;
             return;
         }
@@ -796,11 +796,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu = this->create_option_list_window(option_record->choice_search.entries, (s32)((int) (this->entry_list_window->update_selected_entry())));
         this->state = 0x38U;
     case 0x38:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 0x35U;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             chosen_record = get_character_save_record(0xFFFF);
             this->set_choice_search_option(chosen_record->choice_search.entries, (int) (this->entry_list_window->update_selected_entry()), (int) (this->com_card_menu->get_selected_value()));
             this->state = 0x35U;
@@ -826,11 +826,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu->clear_flag_and_release();
         this->state = 0x3AU;
     case 0x3A:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = this->com_card_menu->get_selected_value();
             return;
         }
@@ -859,11 +859,11 @@ void TWindowSubComCard::run_task() {
         this->state = 0x3CU;
     case 0x3C:
         TWindowSubComCard::update_selection(this->card_list, this->com_card_window, (s32 *)&this->selected_card);
-        if (this->card_list->is_cancelled() != 0) {
+        if (this->card_list->is_cancelled()) {
             this->state = 0x39U;
             return;
         }
-        if (this->card_list->is_decided() != 0) {
+        if (this->card_list->is_decided()) {
             this->state = 0x3DU;
             return;
         }
@@ -878,11 +878,11 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 0x3EU;
     case 0x3E:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 0x3BU;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 TWindowSubComCard::remove_entry(this->card_list->get_selected_value());
                 this->dirty_flags |= 2;
@@ -897,11 +897,11 @@ void TWindowSubComCard::run_task() {
         this->sub_menu = TWindowSubComCard::create_card_action_window();
         this->state = 0x40U;
     case 0x40:
-        if (this->sub_menu->is_cancelled() != 0) {
+        if (this->sub_menu->is_cancelled()) {
             this->state = 0x39U;
             return;
         }
-        if (this->sub_menu->is_decided() != 0) {
+        if (this->sub_menu->is_decided()) {
             this->state = this->sub_menu->get_selected_value();
             return;
         }
@@ -930,11 +930,11 @@ void TWindowSubComCard::run_task() {
         this->state = 0x42U;
     case 0x42:
         TWindowSubComCard::update_display_value(this->card_list, this->com_card_window, (s32 *)&this->selected_card);
-        if (this->card_list->is_cancelled() != 0) {
+        if (this->card_list->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->card_list->is_decided() != 0) {
+        if (this->card_list->is_decided()) {
             this->state = 0x43U;
             return;
         }
@@ -949,11 +949,11 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 0x44U;
     case 0x44:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 0x41U;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 TWindowSubComCard::update_press(this->card_list->get_selected_value());
                 this->dirty_flags |= 2;
@@ -984,11 +984,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu->clear_flag_and_release();
         this->state = 0x47U;
     case 0x47:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = 0x48U;
             return;
         }
@@ -999,11 +999,11 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 0x49U;
     case 0x49:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 0x46U;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 TWindowSubComCard::init_and_press_b(this->com_card_menu->get_selected_value());
                 this->dirty_flags |= 2;
@@ -1034,11 +1034,11 @@ void TWindowSubComCard::run_task() {
         this->com_card_menu->clear_flag_and_release();
         this->state = 0x4CU;
     case 0x4C:
-        if (this->com_card_menu->is_cancelled() != 0) {
+        if (this->com_card_menu->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->com_card_menu->is_decided() != 0) {
+        if (this->com_card_menu->is_decided()) {
             this->state = 0x4DU;
             return;
         }
@@ -1049,11 +1049,11 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 0x4EU;
     case 0x4E:
-        if (this->confirm_window->is_cancelled() != 0) {
+        if (this->confirm_window->is_cancelled()) {
             this->state = 0x4BU;
             return;
         }
-        if (this->confirm_window->is_child_visible() != 0) {
+        if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 TWindowSubComCard::init_and_press_a(this->com_card_menu->get_selected_value());
                 this->dirty_flags |= 2;
@@ -1130,7 +1130,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
     i = 0;
     do {
         if (i != local_client_id && (player = get_player_by_client_id(i)) != NULL &&
-            player->is_script_controlled() == 0 && player->obj_isState3_324() == 0 &&
+            !player->is_script_controlled() && !player->obj_isState3_324() &&
             (name = player->appearance.name) != NULL) {
             w->add_text_entry(name, 7, i);
         }
@@ -1423,7 +1423,7 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
     i = 0;
     do {
         if (i != local_client_id && (p = get_player_by_client_id(i)) != NULL &&
-            p->is_script_controlled() == 0 && p->obj_isState3_324() == 0) {
+            !p->is_script_controlled() && !p->obj_isState3_324()) {
             w->add_text_entry(p->get_name(), 7, i);
         }
         i++;

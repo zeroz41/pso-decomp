@@ -34,7 +34,7 @@ s32 TObjEneDarkGunCenter::all_gunners_landed() {
     for (i = 0; i < gunner_count; i++) {
         TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
         if (gunner != NULL) {
-            if (gunner->is_on_ground() == 0) {
+            if (!gunner->is_on_ground()) {
                 return 0;
             }
         }
@@ -122,7 +122,7 @@ void TObjEneDarkGunCenter::gather_gunners() {
     gunner_count = 0;
     for (k = registered_player_count; k < registered_player_count + registered_enemy_count; k++) {
         gunner = (TObjEneDarkGunner *)TObjPlayer::get_player_data(k);
-        if (gunner != NULL && gunner->check_value_equals(dark_gunner_class_name) != 0 &&
+        if (gunner != NULL && gunner->check_value_equals(dark_gunner_class_name) &&
             parameters[0] == gunner->parameters[0] && room == gunner->room) {
             gunner->center_id = entity_id;
             gunner_ids[gunner_count++] = gunner->get_entity_id();
@@ -193,7 +193,7 @@ void TObjEneDarkGunCenter::run_task() {
     gather_gunners();
     switch (state) {
     case 0:
-        if (is_actor_cadence_frame(0x1e) != 0) {
+        if (is_actor_cadence_frame(0x1e)) {
             id = find_nearest_visible_player(this, NULL, 1000.0f);
             if (id != 0xFFFF) {
                 target = get_player_by_client_id(id);
@@ -223,7 +223,7 @@ void TObjEneDarkGunCenter::run_task() {
         break;
     case 2:
         state_timer--;
-        if (all_gunners_landed() != 0 || state_timer <= 0) {
+        if (all_gunners_landed() || state_timer <= 0) {
             state = 3;
         }
         break;

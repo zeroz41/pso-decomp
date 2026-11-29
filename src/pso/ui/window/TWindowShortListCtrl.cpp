@@ -86,7 +86,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
         return;
     }
     page = get_card_window_flags(this->client_id);
-    if (page == 2 && is_technique_usable() == 0) {
+    if (page == 2 && !is_technique_usable()) {
         page++;
         if (page >= 4) {
             page -= 4;
@@ -111,7 +111,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
 
 TWindowShortListCtrl::~TWindowShortListCtrl() {
     TObjPlayer *player = get_player_by_client_id(client_id);
-    if (player != NULL && TWindowCtrl::has_player_active_menu(client_id) == 0 && is_com_card_window_open() == 0) {
+    if (player != NULL && !TWindowCtrl::has_player_active_menu(client_id) && !is_com_card_window_open()) {
         player->init_parts();
     }
     TWindowCtrl::end_client_keyboard_hold(client_id);
@@ -136,7 +136,7 @@ void TWindowShortListCtrl::run_task() {
     s32 sel;
     idx = is_player_input_active(client_id);
     player = get_player_by_client_id(client_id);
-    if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x200) != 0) || player == NULL) {
+    if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x200)) || player == NULL) {
         queue_destruction();
         return;
     }
@@ -151,7 +151,7 @@ void TWindowShortListCtrl::run_task() {
         }
         state = 1;
     case 1:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400)) {
             if (help_window == NULL) {
                 help_window = new TWindowHelpItem(get_window_layout_position(2), client_id);
                 help_item_id = -1;
@@ -163,22 +163,22 @@ void TWindowShortListCtrl::run_task() {
             }
         }
         set_displayed_item(list_window->get_cursor_value());
-        if (list_window->is_cancelled() != 0) {
+        if (list_window->is_cancelled()) {
             queue_destruction();
             return;
         }
-        if (list_window->is_decided() != 0) {
+        if (list_window->is_decided()) {
             state = 2;
         }
         break;
     case 2:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
         }
-        if (TWindowSubItem::is_usable(player) == 0) {
+        if (!TWindowSubItem::is_usable(player)) {
             break;
         }
         assign_shortcut(6, list_window->get_cursor_value(), client_id);
@@ -194,23 +194,23 @@ void TWindowShortListCtrl::run_task() {
         state = 4;
     case 4:
         assign_item_to_palette(list_window->get_cursor_value(), client_id);
-        if (list_window->is_cancelled() != 0) {
+        if (list_window->is_cancelled()) {
             queue_destruction();
             return;
         }
-        if (list_window->is_decided() != 0) {
+        if (list_window->is_decided()) {
             state = 5;
         }
         break;
     case 5:
         assign_item_to_palette(list_window->get_cursor_value(), client_id);
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
         }
-        if (TWindowSubItem::is_usable(player) == 0) {
+        if (!TWindowSubItem::is_usable(player)) {
             break;
         }
         sel = list_window->get_cursor_value();
@@ -230,22 +230,22 @@ void TWindowShortListCtrl::run_task() {
         state = 7;
     case 7:
         assign_item_to_palette(list_window->get_cursor_value(), client_id);
-        if (list_window->is_cancelled() != 0) {
+        if (list_window->is_cancelled()) {
             queue_destruction();
             return;
         }
-        if (list_window->is_decided() != 0) {
+        if (list_window->is_decided()) {
             state = 8;
         }
         break;
     case 8:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
         }
-        if (TWindowSubItem::is_usable(player) == 0) {
+        if (!TWindowSubItem::is_usable(player)) {
             return;
         }
         sel = list_window->get_cursor_value();
@@ -257,7 +257,7 @@ void TWindowShortListCtrl::run_task() {
             queue_destruction();
             return;
         }
-        if (TWindowCtrl::is_client_countdown_done(client_id) == 0) {
+        if (!TWindowCtrl::is_client_countdown_done(client_id)) {
             return;
         }
         player->send_trap_packet(sel & 0xF);
@@ -275,7 +275,7 @@ void TWindowShortListCtrl::run_task() {
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, client_id) != 0) {
             refresh_technique_rows((saddr)tech_window, &short_list_window_pos);
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400)) {
             if (tech_window->get_selected_index() == -1) {
                 tech_window->update_cursor_pos();
             } else {
@@ -284,18 +284,18 @@ void TWindowShortListCtrl::run_task() {
                 refresh_technique_rows((saddr)tech_window, &short_list_window_pos);
             }
         }
-        if (tech_window->is_cancelled() != 0) {
+        if (tech_window->is_cancelled()) {
             queue_destruction();
             return;
         }
-        if (tech_window->is_decided() != 0) {
+        if (tech_window->is_decided()) {
             state = 11;
         }
         break;
     case 11:
         player->update_cursor((s16)tech_window->get_selected_value());
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -347,7 +347,7 @@ void TWindowShortListCtrl::refresh_technique_rows(saddr tech_window, const NJS_P
 
 void TWindowShortListCtrl::cycle_list_page() {
     s32 port = is_player_input_active(client_id);
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], get_control_button_mask(client_id)) != 0) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], get_control_button_mask(client_id))) {
         s8 old_page = page;
         TObjPlayer *player = get_player_by_client_id(client_id);
         if (player != NULL) {
@@ -357,7 +357,7 @@ void TWindowShortListCtrl::cycle_list_page() {
                 if (page >= 4) {
                     page -= 4;
                 }
-                if (page == 2 && is_technique_usable() == 0) {
+                if (page == 2 && !is_technique_usable()) {
                     page++;
                     if (page >= 4) {
                         page -= 4;
@@ -438,7 +438,7 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (appearance == NULL) {
         return 0;
     }
-    if (is_technique_ready() != 0) {
+    if (is_technique_ready()) {
         return 1;
     }
     return (appearance->classFlags >> 4) & 1;

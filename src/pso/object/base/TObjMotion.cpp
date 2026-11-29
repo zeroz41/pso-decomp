@@ -109,7 +109,7 @@ void TObjMotion::advance_animation() {
     case MOTION_MODE_LOOP:
         if (frame >= frame_count) {
             frame -= frame_count;
-            if (test_motion_flags(MOTION_OVERRIDE_SPEED) != 0) {
+            if (test_motion_flags(MOTION_OVERRIDE_SPEED)) {
                 play_speed = override_speed;
             }
         }
@@ -136,7 +136,7 @@ void TObjMotion::advance_animation() {
     case MOTION_MODE_BLEND:
         if (frame >= 1.0f) {
             frame = 0.0f;
-            if (test_motion_flags(MOTION_OVERRIDE_SPEED) != 0) {
+            if (test_motion_flags(MOTION_OVERRIDE_SPEED)) {
                 clear_motion_flags(MOTION_OVERRIDE_SPEED);
                 play_speed = override_speed;
             } else {
@@ -191,7 +191,7 @@ void TObjMotion::change_action(s16 action) {
         (action_flags & ACTION_NO_BLEND_IN) || (action_table[current_action].flags & ACTION_NO_BLEND_OUT)) {
         motion_flags &= ~MOTION_BLENDING;
         set_action_motion(action);
-        if (test_motion_flags(MOTION_OVERRIDE_SPEED) != 0) {
+        if (test_motion_flags(MOTION_OVERRIDE_SPEED)) {
             clear_motion_flags(MOTION_OVERRIDE_SPEED);
             play_speed = override_speed;
         } else {
@@ -230,7 +230,7 @@ void TObjMotion::change_action(s16 action) {
         next_play_mode = entry->mode;
         frame = 0.0f;
         frame_count = current_motion->nbFrame;
-        if (test_motion_flags(MOTION_OVERRIDE_BLEND_SPEED) != 0) {
+        if (test_motion_flags(MOTION_OVERRIDE_BLEND_SPEED)) {
             clear_motion_flags(MOTION_OVERRIDE_BLEND_SPEED);
             play_speed = override_blend_speed;
         } else {

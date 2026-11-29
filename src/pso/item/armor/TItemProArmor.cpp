@@ -71,7 +71,7 @@ TItemProArmor::TItemProArmor(TObject *parent, u8 *item) : TItemEquipBase(parent,
 }
 
 void TItemProArmor::request_equipped_model() {
-    if (is_hidden() == 0) {
+    if (!is_hidden()) {
         TObjPlayer::spawn_appearance_effect(owner->get_entity_id());
     }
 }

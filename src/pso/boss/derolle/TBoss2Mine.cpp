@@ -136,12 +136,12 @@ TBoss2Mine::~TBoss2Mine() {
 }
 
 void TBoss2Mine::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
     update_status_effects();
-    if (has_action_state_changed() == 0) {
+    if (!has_action_state_changed()) {
         dispatch_action(mode, 3);
     }
     dispatch_action(mode, 0);
@@ -350,7 +350,7 @@ void TBoss2Mine::state_destroyed(s32 reason) {
 }
 
 void TBoss2Mine::render() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }
@@ -552,7 +552,7 @@ void TBoss2TargetMine::update_body_colliders() {
 }
 
 void TBoss2TargetMine::move_mine() {
-    if (owner->is_alive() != 0) {
+    if (owner->is_alive()) {
         VecCopy(&target_pos, &owner->position);
         vec3_add_to(&target_pos, &owner_offset);
         target_pos.y += 17.0f;

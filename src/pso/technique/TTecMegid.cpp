@@ -140,11 +140,11 @@ void TTecMegid::spawn_particle_emitters() {
 void TTecMegid::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(18, level, 0xFFFF);
     params.copy(scaled);
-    if (level >= 15 && is_technique_ready() == 0) {
+    if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[18].base + tech_high_level_linear_power_table[18].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
-        if (is_technique_ready() != 0) {
+        if (is_technique_ready()) {
             params.power = params.power * technique_scale_table[18].power;
         }
     }
@@ -169,7 +169,7 @@ void TTecMegid::apply_to_target(TObjChara *target) {
         DirectAttackPayload hit;
         hit.kind = 5;
         hit.power = params.power;
-        if (target->get_entity_id() < 4 && target->obj_isState3_324() != 0) {
+        if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
             return;
         }
         target->receive_direct_attack(source, hit, contact, 0x12, -1);

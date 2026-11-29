@@ -80,7 +80,7 @@ void mark_unequippable_items(TWindowSubEquipKind *window) {
     if (item != NULL) {
         for (i = 0; i < window->entry_capacity; i++) {
             e = static_cast<ItemListRow *>(window->get_array_entry(i));
-            if (e != NULL && e->is_flag_4_set() != 0 && e->is_flag80_set() == 0) {
+            if (e != NULL && e->is_flag_4_set() && !e->is_flag80_set()) {
                 if ((t = (uaddr)find_item_by_id(e->get_item())) != 0 && ((TItem *)t)->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
                     e->flags |= 0x80;
                 }
@@ -93,7 +93,7 @@ void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
     ItemListRow *row;
     for (i = 0; i < window->entry_capacity; i++) {
         row = static_cast<ItemListRow *>(window->get_array_entry(i));
-        if (row->is_flag_4_set() != 0 && item == row->get_item()) {
+        if (row->is_flag_4_set() && item == row->get_item()) {
             row->category_style = 0xFFAAAAAA;
             row->style = 0xFF909090;
             row->suffix_style = 0xFF909090;
@@ -266,7 +266,7 @@ void TWindowMenuIconLine::build_weapon_shortcut_list() {
         for (i = 0; i < count; i++) {
             item = find_item_by_id(ids[i]);
             if (item != NULL && item->get_item_type() == 0 && item->check_equip_requirements(player, &reason) != 0 &&
-                item->test_item_flags(8) == 0 && item->get_usable_action_flags(8, 0) != 0) {
+                !item->test_item_flags(8) && item->get_usable_action_flags(8, 0) != 0) {
                 add_list_entry(item, ids[i]);
             }
         }

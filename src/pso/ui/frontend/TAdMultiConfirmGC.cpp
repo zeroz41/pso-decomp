@@ -47,7 +47,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
         ids[i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        if (is_multiplayer_character_slot_selected(i) != 0) {
+        if (is_multiplayer_character_slot_selected(i)) {
             ids[count] = i;
             count++;
         }
@@ -90,7 +90,7 @@ void TAdMultiConfirmGC::run_task() {
     case 2:
         i = 1;
         for (j = 0; j < this->count; j++) {
-            if (players[j] != NULL && is_player_model_shown(players[j]) == 0) {
+            if (players[j] != NULL && !is_player_model_shown(players[j])) {
                 i = 0;
                 break;
             }
@@ -108,7 +108,7 @@ void TAdMultiConfirmGC::run_task() {
     case 3:
         if (ok->multi_confirm_cancel_requested() != 0) {
             TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene();
-        } else if (ok->are_all_entries_finished() != 0) {
+        } else if (ok->are_all_entries_finished()) {
             TAdMultiChgGameModeGC::open_multi_sel_game_mode_scene();
         }
         break;

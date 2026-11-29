@@ -10,7 +10,7 @@
 void TItemWeaponTwinPsychogun::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 i;
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         attack_state = &owner->attack_state;
         for (i = 0; i != 2; i++) {
             attack_state->increment_burst_count();

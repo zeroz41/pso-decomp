@@ -8,7 +8,7 @@ const char *TItemTimer::class_name = TItemTimer::class_name_string;
 
 void TItemTimer::run_task() {
     frames_left--;
-    if (on_expire.target->all_parents_unqueued_for_destruction() == 0) {
+    if (!on_expire.target->all_parents_unqueued_for_destruction()) {
         queue_destruction();
     } else if (frames_left == 0) {
         on_expire.invoke();

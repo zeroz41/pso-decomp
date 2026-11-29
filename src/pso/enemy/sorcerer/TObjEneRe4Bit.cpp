@@ -138,7 +138,7 @@ TObjEneRe4Bit::~TObjEneRe4Bit() {
 }
 
 void TObjEneRe4Bit::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
@@ -514,7 +514,7 @@ void TObjEneRe4Bit::render() {
     s32 saved;
     s32 draw;
     NJS_TEXNAME *textures;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }

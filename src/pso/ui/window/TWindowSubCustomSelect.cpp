@@ -38,7 +38,7 @@ WindowDescriptor TWindowSubCustomSelect::window_settings = {
 const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
 
 void TWindowSubCustomSelect::handle_cancel() {
-    if (is_active() == 0) {
+    if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u8) (this->state_flags | 2);
     }
@@ -74,18 +74,18 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 rows;
     ControllerInputContext *window_choice_setting;
     window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32) this->client_index))];
-    if ((test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1) != 0)) {
+    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->row = (this->row - 1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->row = (this->row + 1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             this->column = (this->column + 1);
         }
-        if ((test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1) != 0)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             this->column = (this->column - 1);
         }
         column_now = this->column;
@@ -186,13 +186,13 @@ void TWindowSubCustomSelect::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if (this->is_active() == 0) {
+    if (!this->is_active()) {
         handle_grid_navigation();
         context = &controller_input_state.controllers[controller_index];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             handle_decide();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }

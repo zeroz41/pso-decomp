@@ -100,7 +100,7 @@ TObjLiveCameraCtrl::TObjLiveCameraCtrl(TObject *parent) : TObject(parent) {
     target.y = 0.0f;
     target.z = 1.0f;
     rng.set_seed(0);
-    if (is_room_enemy_set_cleared(get_current_floor(), 1) == 0) {
+    if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
         shot = SHOT_OPENING;
         shot_frames = -1;
         eye.x = 0.0f;
@@ -190,7 +190,7 @@ void TObjLiveCameraCtrl::update_live_camera() {
         break;
     case SHOT_OPENING:
         boss = get_boss8_dragon_part(0);
-        if (boss != NULL && boss->has_appeared() != 0) {
+        if (boss != NULL && boss->has_appeared()) {
             shot_frames = 0;
         }
         break;
@@ -330,7 +330,7 @@ void TObjLiveMonitor::run_task() { choose_next_screen(); }
 
 void TObjLiveMonitor::render() {
     TObjLiveCameraCtrl *camera = TObjLiveCameraCtrl::get_instance(0);
-    if (camera != NULL && camera->is_enabled() != 0) {
+    if (camera != NULL && camera->is_enabled()) {
         camera->load_view_texture();
     } else if (!is_split_screen()) {
         load_capture_texture();
@@ -367,7 +367,7 @@ int TObjLiveMonitor::render_live_monitor_screen() {
     switch (screen) {
     case 0:
         camera = TObjLiveCameraCtrl::get_instance(screen);
-        if (camera != NULL && camera->is_enabled() != 0) {
+        if (camera != NULL && camera->is_enabled()) {
             camera->load_view_texture();
         } else if (!is_split_screen()) {
             load_capture_texture();

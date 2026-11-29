@@ -47,7 +47,7 @@ void TOQuestTalkBase::interact(u16 client) {
 s32 TOQuestTalkBase::update_active_state() {
     switch (activation) {
     case 1:
-        if (is_any_player_within_radius_xz(4900.0f) != 0) {
+        if (is_any_player_within_radius_xz(4900.0f)) {
             active = 1;
         } else {
             active = 0;
@@ -104,7 +104,7 @@ void TOQuestTalkBase::run_task() {
     }
     switch (object_state) {
     case 0:
-        if (update_active_state() != 0 && is_any_player_within_radius_xz(4900.0f) != 0 && quest_label > 0) {
+        if (update_active_state() != 0 && is_any_player_within_radius_xz(4900.0f) && quest_label > 0) {
             object_state = 1;
         }
         break;
@@ -116,13 +116,13 @@ void TOQuestTalkBase::run_task() {
             object_state = 3;
             begin_conversation_camera();
             if (script_id >= 100 && script_id < 1000 && quest_mission_manager != NULL &&
-                quest_mission_manager->all_parents_unqueued_for_destruction() != 0) {
+                quest_mission_manager->all_parents_unqueued_for_destruction()) {
                 quest_thread = new TQuestThread(quest_mission_manager, quest_label);
                 if (quest_thread != NULL) {
                     quest_thread->set_parent(tl_00);
                 }
             } else if (quest_area_manager != NULL &&
-                       quest_area_manager->all_parents_unqueued_for_destruction() != 0) {
+                       quest_area_manager->all_parents_unqueued_for_destruction()) {
                 quest_thread = new TQuestThread(quest_area_manager, quest_label);
                 if (quest_thread != NULL) {
                     quest_thread->set_parent(tl_00);
@@ -134,13 +134,13 @@ void TOQuestTalkBase::run_task() {
         }
         break;
     case 3:
-        if ((quest_thread != NULL && quest_thread->all_parents_unqueued_for_destruction() == 0) || quest_thread == NULL) {
+        if ((quest_thread != NULL && !quest_thread->all_parents_unqueued_for_destruction()) || quest_thread == NULL) {
             object_state = 0;
             quest_thread = NULL;
             end_conversation_camera();
             if (interactor == local_client_id) {
                 player = get_player_by_client_id(local_client_id);
-                if (player != NULL && player->check_player_flag1() != 0) {
+                if (player != NULL && player->check_player_flag1()) {
                     send_release_hold(player);
                 }
             }

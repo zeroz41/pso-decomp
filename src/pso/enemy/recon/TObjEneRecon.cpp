@@ -136,7 +136,7 @@ extern "C" {
 void TObjEneRecon::render() {
     s32 draw_now;
     s32 view_detail;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }
@@ -154,7 +154,7 @@ void TObjEneRecon::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                if (((s16) mode == 5) && (fade.has_visible_opacity() != 0)) {
+                if (((s16) mode == 5) && fade.has_visible_opacity()) {
                     fade.set_flags_and_apply_damage_color();
                     if (defer_render() != 0) {
                         draw_now = 0;
@@ -190,7 +190,7 @@ void TObjEneRecon::render() {
                     pop_matrix();
                     update_primary_light();
                 }
-                if (((s16) mode == 5) && (fade.has_visible_opacity() != 0)) {
+                if (((s16) mode == 5) && fade.has_visible_opacity()) {
                     fade.clear_flag_and_notify();
                 }
                 model_render_flags = saved_model_render_flags;
@@ -382,7 +382,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         break;
     case 3:
         if (motion_flags & 0x10) {
-            if (is_confused() != 0) {
+            if (is_confused()) {
                 acquire_target(200.0f);
             }
             n = next_mode;
@@ -605,7 +605,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
             }
             break;
         case 1:
-            if (is_passing_frame(10.0f) != 0) {
+            if (is_passing_frame(10.0f)) {
                 play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80A), &position, 0, 0);
                 TObjEneReconBomb::create(this, this, &root_node_position);
             } else if (get_flag_b4() != 0) {
@@ -671,7 +671,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             update_collide_flag();
             hover_height = approach_value(hover_height, destination.y);
             clamp_min_height();
-            if (is_in_strike_range() != 0) {
+            if (is_in_strike_range()) {
                 requested_action = 1;
                 state_step = 1;
             }
@@ -687,19 +687,19 @@ void TObjEneRecon::state_attack(s32 reason) {
             update_flag2_from_ground_contact();
             break;
         case 2:
-            if (is_passing_frame(3.0f) != 0 || is_passing_frame((f32)(4.0f)) != 0) {
+            if (is_passing_frame(3.0f) || is_passing_frame((f32)(4.0f))) {
                 spawn_particle_effect(&body_center, 0x218);
             }
-            if (is_passing_frame(7.0f) != 0) {
+            if (is_passing_frame(7.0f)) {
                 hit_window = 1;
                 play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A809), &position, 0, 0);
-            } else if (is_passing_frame(31.0f) != 0) {
+            } else if (is_passing_frame(31.0f)) {
                 hit_window = 0;
             }
             if (hit_window == 1) {
                 for (i = 0; i < entity_table_count; i++) {
                     p = TObjPlayer::get_player_data(i);
-                    if (TObjCollidable::is_valid_and_active(p) != 0 && p != NULL && p->get_entity_id() < 0x1000 && p->is_actor_dead() == 0) {
+                    if (TObjCollidable::is_valid_and_active(p) && p != NULL && p->get_entity_id() < 0x1000 && !p->is_actor_dead()) {
                         d = horizontal_distance_squared(&p->body_center, &root_node_position);
                         if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                             DirectAttackPayload attack;
@@ -847,7 +847,7 @@ void TObjEneRecon::state_launch(s32 reason) {
 }
 
 s32 TObjEneRecon::acquire_target(f32 range) {
-    if (this->is_confused() != 0) {
+    if (this->is_confused()) {
         return select_and_apply_target(range);
     }
     return select_nearest_target(range);
@@ -883,7 +883,7 @@ void TObjEneRecon::retarget() {
         queue_destruction();
         return;
     }
-    if (p->is_below_child_limit(target_id) != 0) {
+    if (p->is_below_child_limit(target_id)) {
         orbit_since_bomb = 0;
         transition_enemy_state(3);
         return;
@@ -891,7 +891,7 @@ void TObjEneRecon::retarget() {
     n = collect_enemy_target_candidates(hits, 10000.0f);
     for (i = 0; i < n; i++) {
         id = hits[i].id;
-        if (id != target_id && p->is_below_child_limit(id) != 0) {
+        if (id != target_id && p->is_below_child_limit(id)) {
             orbit_since_bomb = 0;
             enemy_set_target_id(id);
             transition_enemy_state(3);
@@ -913,7 +913,7 @@ void TObjEneRecon::select_next_target() {
         queue_destruction();
         return;
     }
-    if (p->is_below_child_limit(target_id) != 0) {
+    if (p->is_below_child_limit(target_id)) {
         orbit_since_strike = 0;
         transition_enemy_state(2);
         return;
@@ -921,7 +921,7 @@ void TObjEneRecon::select_next_target() {
     n = collect_enemy_target_candidates(hits, 10000.0f);
     for (i = 0; i < n; i++) {
         id = hits[i].id;
-        if (id != target_id && p->is_below_child_limit(id) != 0) {
+        if (id != target_id && p->is_below_child_limit(id)) {
             orbit_since_strike = 0;
             enemy_set_target_id(id);
             transition_enemy_state(2);
@@ -1223,12 +1223,12 @@ void TObjEneRecon::run_task() {
     s16 m;
     TObjEneRecobox *owner;
     TParticleCtrl *e;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         run_demo_task();
         return;
     }
     owner = (TObjEneRecobox *)find_entity_by_id(owner_id);
-    if (owner == NULL || owner->all_parents_unqueued_for_destruction() == 0) {
+    if (owner == NULL || !owner->all_parents_unqueued_for_destruction()) {
         queue_destruction();
         return;
     }
@@ -1259,7 +1259,7 @@ void TObjEneRecon::run_task() {
                     side = -3.0f;
                     emitter_side = 0;
                 }
-                if (TObjEneDD::check_v2_mode() != 0) {
+                if (TObjEneDD::check_v2_mode()) {
                     side *= 3.0f;
                 }
                 dx = side * cos_table_lookup(rotation.y);

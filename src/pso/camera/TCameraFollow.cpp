@@ -662,7 +662,7 @@ void TCameraFollow::run_task() {
                 }
                 return;
             }
-            if (actor_id != local_client_id && this->actor != NULL && this->actor->is_flag_4000_set() != 0) {
+            if (actor_id != local_client_id && this->actor != NULL && this->actor->is_flag_4000_set()) {
                 reset_cameras_to_actor(get_player_by_client_id(local_client_id), 0);
                 for (i = 0; i < 4; i++) {
                     local = get_player_by_client_id(i);
@@ -677,7 +677,7 @@ void TCameraFollow::run_task() {
         idle_frames = 0;
         fov = approach_angle_limited(fov, 0x22D8, 0xB6);
     } else if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) {
-        if (!is_split_screen() && test_previous_buttons_packed(&controller_input_state.controllers[3], 0x20000) == 0) {
+        if (!is_split_screen() && !test_previous_buttons_packed(&controller_input_state.controllers[3], 0x20000)) {
             fov = approach_angle_limited(fov, 0x36C1, 0xB6);
         }
     } else {
@@ -703,14 +703,14 @@ void TCameraFollow::run_task() {
     case 1:
         i = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         player = get_player_by_client_id(i);
-        if ((player != NULL && player->is_controls_locked() == 0) || TWindowCtrl::get_flag_bit3() == 1) {
+        if ((player != NULL && !player->is_controls_locked()) || TWindowCtrl::get_flag_bit3() == 1) {
             i = get_camera_reset_button(i);
-            if ((test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], i) != 0 && close_up == 0) || recenter_requested != 0) {
+            if ((test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], i) && close_up == 0) || recenter_requested != 0) {
                 recenter_requested = 0;
                 yaw = this->actor->rotation.y + 0x8000;
             }
         }
-        if (is_manual_camera_held() != 0) {
+        if (is_manual_camera_held()) {
             idle_frames = 0;
             update_manual_camera();
         } else {

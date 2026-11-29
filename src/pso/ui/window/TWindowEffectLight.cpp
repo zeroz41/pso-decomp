@@ -50,7 +50,7 @@ void TWindowEffectLight::run_task() {
 }
 
 void TWindowEffectLight::render() {
-  if ((is_window_display_enabled() != 0) && (!is_split_screen() || ((s32)this->player_id == (s32)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()))))
+  if (is_window_display_enabled() && (!is_split_screen() || ((s32)this->player_id == (s32)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()))))
   {
     begin_effect_render();
     TCameraCtrl::restore_full_screen_view();

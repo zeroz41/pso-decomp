@@ -116,7 +116,7 @@ void TObjResultWin::build_result_text() {
 void TObjResultWin::run_task() {
     s32 countdown;
     if (m_window == NULL) {
-        if (has_window_task_root() != 0) {
+        if (has_window_task_root()) {
             create_window();
         }
     } else {
@@ -130,7 +130,7 @@ void TObjResultWin::run_task() {
                 m_window->close();
                 queue_destruction();
             }
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) != 0) {
+        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
             m_close_requested = 1;
         }
     }

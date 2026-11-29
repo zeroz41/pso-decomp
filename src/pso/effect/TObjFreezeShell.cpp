@@ -72,8 +72,8 @@ void TObjFreezeShell::freeze_shell_hold() {
         return;
     }
     this->rotation.y += 0x10;
-    if (owner->test_actor_flags(0x800) == 0) {
-        if (owner->test_actor_flags(0x20) != 0) {
+    if (!owner->test_actor_flags(0x800)) {
+        if (owner->test_actor_flags(0x20)) {
             return;
         }
     }
@@ -128,7 +128,7 @@ void TObjFreezeShell::run_task() {
         disallow_rendering();
         return;
     }
-    if (active_entity->all_parents_unqueued_for_destruction() == 0) {
+    if (!active_entity->all_parents_unqueued_for_destruction()) {
         disallow_rendering();
         queue_destruction();
         return;
@@ -153,7 +153,7 @@ void TObjFreezeShell::render() {
     TObjCollidable *owner;
     visible = 1;
     owner = find_active_entity_by_id(this->owner_id);
-    if (owner != NULL && owner->all_parents_unqueued_for_destruction() != 0) {
+    if (owner != NULL && owner->all_parents_unqueued_for_destruction()) {
         visible = owner->update_object_view_visibility(400.0f, 20.0f);
     }
     if (visible != 0) {
@@ -185,7 +185,7 @@ void TObjFreezeShell::render() {
 void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration) {
     u16 entity_id;
 
-    if ((is_current_area_item_enabled() != 0) && (chara != NULL)) {
+    if (is_current_area_item_enabled() && (chara != NULL)) {
         entity_id = chara->get_entity_id();
         if ((entity_id != 0xFFFF) && (entity_id < 0x4000U)) {
             new TObjFreezeShell(chara, body, duration);

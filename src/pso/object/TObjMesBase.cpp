@@ -55,7 +55,7 @@ void TObjMesBase::interact(u16) {
 }
 void TObjMesBase::clear_ref_if_destroyed() {
     TQuestThread *p = this->messageChild;
-    if ((p != 0) && (p->all_parents_unqueued_for_destruction() == 0)) {
+    if ((p != 0) && !p->all_parents_unqueued_for_destruction()) {
         this->messageChild = NULL;
         this->messagePhase = 0;
     }

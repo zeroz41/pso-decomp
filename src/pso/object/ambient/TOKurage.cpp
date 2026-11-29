@@ -286,7 +286,7 @@ void TOKurage::render() {
             }
             break;
         default:
-            if (is_any_player_within_radius_xz(scale.z * scale.z) == 0 &&
+            if (!is_any_player_within_radius_xz(scale.z * scale.z) &&
                 color.a < 0.0f) {
                 color.a = 1.0f;
             }

@@ -210,7 +210,7 @@ void TParticleOrbit::render() {
     f32 size;
     s32 render_flags;
     u16 draw_flags;
-    if ((s32)all_parents_unqueued_for_destruction() != 0) {
+    if (all_parents_unqueued_for_destruction()) {
         pulse = param->orbit.pulse * cos_table_lookup(pulse_angle);
         sprite.scale_x = size_x * (1.0f + pulse);
         sprite.scale_y = size_y * (1.0f - pulse);
@@ -245,7 +245,7 @@ void TParticleOrbit::render() {
                     render_flags = model_render_flags;
                     saved_model_render_flags = render_flags;
                     model_render_flags = render_flags | 0x8021;
-                    if (is_particle_sprite_additive(render_flags) != 0) {
+                    if (is_particle_sprite_additive(render_flags)) {
                         apply_particle_model_fade_color(1);
                     } else {
                         apply_particle_model_fade_color(0);

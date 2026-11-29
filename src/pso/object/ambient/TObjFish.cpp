@@ -42,7 +42,7 @@ s32 TObjFish::update_state() {
     if (fish_area_event_stage == 0) {
         switch (school_state) {
         case 0:
-            if (is_lobby_event_active() == 0) {
+            if (!is_lobby_event_active()) {
                 school_state = 2;
                 this->state_timer = 0x28;
             }
@@ -55,7 +55,7 @@ s32 TObjFish::update_state() {
             goto Lend;
         case 3:
         default:
-            if (is_lobby_event_active() != 0) {
+            if (is_lobby_event_active()) {
                 school_state = 0;
             }
         }
@@ -340,7 +340,7 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     TObjFishEntry *p;
     s32 i;
 
-    if (fish_area_event_stage == 0 && is_lobby_event_active() != 0) {
+    if (fish_area_event_stage == 0 && is_lobby_event_active()) {
         school_state = 0;
     } else {
         school_state = 3;

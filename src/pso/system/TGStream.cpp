@@ -104,7 +104,7 @@ s32 TGStream::get_resource_file_size(const char *filename) {
 void load_area_gsl(void) {
     s32 current_floor_area_type = get_current_floor_area();
     if (current_floor_area_type < 23) {
-        if (TObjEneDD::check_v2_mode() != 0) {
+        if (TObjEneDD::check_v2_mode()) {
             open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
         } else {
             open_gsl_archive((char *)area_gsl_filename_table[current_floor_area_type]);
@@ -370,7 +370,7 @@ TGStream::TGStream(const char *file, s32 direct_read_mode) {
     }
     this->direct_read_mode = direct_read_mode;
     if (this->direct_read_mode == 0) {
-        while (tmp_buf_is_free() == 0) {
+        while (!tmp_buf_is_free()) {
             pump_frames();
         }
         gstream_tmp_buffer = tmp_buf_use_req(gstream_class_name);

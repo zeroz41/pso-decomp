@@ -210,7 +210,7 @@ void TPhotonBlastSummon::update_photon_blast_attachments() {
     u32 i;
     PhotonBlastAttachment *e;
     for (i = 0; i < attachment_count; i++) {
-        if (attachments[i].obj->all_parents_unqueued_for_destruction() == 0) {
+        if (!attachments[i].obj->all_parents_unqueued_for_destruction()) {
             attachments[i].obj = NULL;
         }
         e = &attachments[i];

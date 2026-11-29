@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 
 void TObjTagChallenge::run_task() {
-    if (has_window_task_root() != 0) {
+    if (has_window_task_root()) {
         TWindowCtrl::close_active_window();
         close_current_window();
         TWindowCtrl::open_status_111();

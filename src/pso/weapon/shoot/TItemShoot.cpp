@@ -151,7 +151,7 @@ s32 TItemShootModel::is_owner_alive() {
     if (find_equipped_item(m_owner_item_id) == 0U) {
         return 0;
     }
-    return all_parents_unqueued_for_destruction() != 0 ? 1 : 0;
+    return all_parents_unqueued_for_destruction() ? 1 : 0;
 }
 
 TItemShoot *TItemShootModel::create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
@@ -242,7 +242,7 @@ void TItemShootParticle::hook() {
     for (i = 0; i != 2; i++) {
         if (m_emitters[i] != NULL) {
             m_emitters[i]->set_position(&m_pos);
-            if (m_emitters[i]->all_parents_unqueued_for_destruction() == 0) {
+            if (!m_emitters[i]->all_parents_unqueued_for_destruction()) {
                 m_emitters[i] = NULL;
             }
         }

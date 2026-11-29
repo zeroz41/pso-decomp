@@ -237,7 +237,7 @@ s32 TObjWarpBase::is_warp_enabled() {
     u32 id = this->user_client_id;
 
     player = NULL;
-    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || (player->is_controls_locked() != 0))) {
+    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
         return 0;
     }
     if (quest_warp_enabled == 0) {
@@ -246,13 +246,13 @@ s32 TObjWarpBase::is_warp_enabled() {
     if (TLobby::connection_lost != 0) {
         return 0;
     }
-    if ((player != NULL) && (player->is_actor_dead() != 0)) {
+    if ((player != NULL) && player->is_actor_dead()) {
         return 0;
     }
     if (player != NULL) {
         return player->is_action_input_disabled() == 0;
     }
-    if ((player != NULL) && (player->is_body_collision_inactive() != 0)) {
+    if ((player != NULL) && player->is_body_collision_inactive()) {
         return 0;
     }
     return 1;
@@ -319,7 +319,7 @@ s32 TObjMapWarp::can_warp(u16 client_id) {
 
     id = client_id;
     player = NULL;
-    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || (player->is_controls_locked() != 0))) {
+    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
         return 0;
     }
     if (quest_warp_enabled == 0) {
@@ -328,7 +328,7 @@ s32 TObjMapWarp::can_warp(u16 client_id) {
     if (TLobby::connection_lost != 0) {
         return 0;
     }
-    if ((player != NULL) && (player->is_actor_dead() != 0)) {
+    if ((player != NULL) && player->is_actor_dead()) {
         return 0;
     }
     if (player != NULL) {
@@ -344,7 +344,7 @@ void TObjMapWarp::process_player_warps() {
     s32 j;
     if (is_split_screen_active() == 1) {
         for (i = 0; i < 4; i++) {
-            if (can_warp(i) == 0) {
+            if (!can_warp(i)) {
                 if (playerPopups[i] != NULL) {
                     ((TWindowBase *)(playerPopups[i]))->close();
                     playerPopups[i] = NULL;
@@ -357,7 +357,7 @@ void TObjMapWarp::process_player_warps() {
                 t = find_warp_player_in_range(this, i, this->warp_range);
                 if (t != NULL) {
                     this->open_confirm_window(t->get_entity_id());
-                    if (t->is_target_valid() != 0 && this->is_choice_confirmed_by(t->get_controller_port()) != 0) {
+                    if (t->is_target_valid() && this->is_choice_confirmed_by(t->get_controller_port()) != 0) {
                         for (j = 0; j < 4; j++) {
                             if (test_player_body_overlap_at(this, t, &destinations[j]) == 0) {
                                 send_6x55_intra_map_warp(t->get_entity_id(), &destinations[j], this->set_params[0]);
@@ -371,7 +371,7 @@ void TObjMapWarp::process_player_warps() {
         }
         return;
     }
-    if (is_warp_enabled() == 0) {
+    if (!is_warp_enabled()) {
         if (this->menu_window != NULL) {
             this->menu_window->close();
             this->menu_window = NULL;
@@ -386,7 +386,7 @@ void TObjMapWarp::process_player_warps() {
         t2 = find_warp_player_in_range(this, local_client_id, this->warp_range);
         if (t2 != NULL) {
             this->open_confirm_window(local_client_id);
-            if (t2->is_target_valid() != 0 && this->is_choice_confirmed_by(t2->get_controller_port()) != 0) {
+            if (t2->is_target_valid() && this->is_choice_confirmed_by(t2->get_controller_port()) != 0) {
                 for (j2 = 0; j2 < 4; j2++) {
                     if (test_player_body_overlap_at(this, t2, &destinations[j2]) == 0) {
                         send_6x55_intra_map_warp(t2->get_entity_id(), &destinations[j2], this->set_params[0]);
@@ -506,7 +506,7 @@ s32 TObjAreaWarp::is_warp_enabled() {
     if (is_split_screen_active() == 1) {
         for (s32 i = 0; i < 4; i++) {
             TObjPlayer *player = get_player_by_client_id(i);
-            if ((player != NULL) && (player->is_controls_locked() != 0)) {
+            if ((player != NULL) && player->is_controls_locked()) {
                 return 0;
             }
         }
@@ -518,7 +518,7 @@ void TObjAreaWarp::handle_area_selection() {
     s32 found;
     s32 i;
     TObjPlayer *t;
-    if (is_warp_enabled() == 0) {
+    if (!is_warp_enabled()) {
         if (menu_window != NULL) {
             menu_window->close();
             menu_window = NULL;
@@ -797,7 +797,7 @@ void TObjAreaWarpQuest::confirm_area_transfer(TObjPlayer *player) {
     if (player_set_id > 1) {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
-            if (p != 0 && p->obj_isState3_324() != 0 && p->get_npc_controller() != 0xFFFF) {
+            if (p != 0 && p->obj_isState3_324() && p->get_npc_controller() != 0xFFFF) {
                 p->set_entrance_id(player_set_id);
             }
         }
@@ -916,7 +916,7 @@ void dispatch_select_phase(TObject *) {
 
     switch (TAdStorySelectGC::get_story_select()) {
     case EPISODE_1:
-        if (should_record_episode1_quest_completion() != 0) {
+        if (should_record_episode1_quest_completion()) {
             set_story_flag_or_send_quest_flag(0x3FE);
             request_main_phase(MAIN_PHASE_EPISODE1_SECRET_ENDING);
         } else {

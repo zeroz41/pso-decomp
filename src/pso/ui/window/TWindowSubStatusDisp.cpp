@@ -496,7 +496,7 @@ void TWindowSubStatusDisp::vt3() {
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(0xC));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_fourth_place_count((u16) this->client_index);
     card_flag = TAdSinglePlyChrSelectGC::get_online_disconnect_count((u16) this->client_index);
-    if (is_battle_mode_running() != 0) {
+    if (is_battle_mode_running()) {
         card_flag -= 1;
     }
     static_cast<TWindowLayoutNumber *>(get_array_entry(0xF))->value = card_flag;

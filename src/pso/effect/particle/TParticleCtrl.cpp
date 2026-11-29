@@ -245,7 +245,7 @@ void TParticleCtrl::run_task() {
     s32 kind;
     TParticle *p;
     f32 step;
-    if (all_parents_unqueued_for_destruction() == 0) {
+    if (!all_parents_unqueued_for_destruction()) {
         return;
     }
     if (delay-- <= 0) {
@@ -272,7 +272,7 @@ void TParticleCtrl::run_task() {
     }
     if (camera_ctrl_instance != NULL && !(emit_flags & 0x40)) {
         if (is_split_screen()) {
-            if (TLoadCtrl::is_loading() == 0) {
+            if (!TLoadCtrl::is_loading()) {
                 f32 lim = 10000.0f;
                 s32 near = 0;
                 s32 i;
@@ -286,7 +286,7 @@ void TParticleCtrl::run_task() {
                     emit_count = 0.0f;
                 }
             }
-        } else if (TLoadCtrl::is_loading() == 0) {
+        } else if (!TLoadCtrl::is_loading()) {
             if (!(horizontal_distance_squared(&position, &camera_ctrl_instance->pos) < 40000.0f)) {
                 emit_count = 0.0f;
             }

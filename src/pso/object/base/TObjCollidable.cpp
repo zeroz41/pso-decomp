@@ -219,10 +219,10 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
     if (target == NULL) {
         return NULL;
     }
-    if (target->all_parents_unqueued_for_destruction() == 0 || target->test_actor_flags(0x04040800) != 0) {
+    if (!target->all_parents_unqueued_for_destruction() || target->test_actor_flags(0x04040800)) {
         return NULL;
     }
-    if (static_cast<TObjEneBeastBase *>(target)->test_elt_flag(collider, 1) == 0) {
+    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(collider, 1)) {
         return NULL;
     }
     if (obj_is_hit_receivable(target) == 0) {
@@ -422,7 +422,7 @@ void TObjCollidable::refresh_collision_body_centers() {
     Vec center;
     s32 n;
     s32 i;
-    if (this != NULL && bodies != NULL && all_parents_unqueued_for_destruction() != 0) {
+    if (this != NULL && bodies != NULL && all_parents_unqueued_for_destruction()) {
         n = body_count;
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, rotation.y);
@@ -732,7 +732,7 @@ s32 test_player_overlap_with_players(TObjCollidable *, TObjCollidable *source, V
         a.facing = source->rotation.y;
         for (i = registered_player_count; i < entity_table_count; i++) {
             other = TObjPlayer::get_player_data(i);
-            if (other != NULL && other != source && other->test_actor_flags(0x80000800) == 0 && other->bodies != NULL &&
+            if (other != NULL && other != source && !other->test_actor_flags(0x80000800) && other->bodies != NULL &&
                 horizontal_distance_squared(&source->position, &other->position) < 10000.0f) {
                 b.colliders = other->bodies;
                 b.count = other->body_count;
@@ -951,7 +951,7 @@ void TObjCollidable::update_enemy_collision_flags() {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL) {
                 contact = find_actor_body_contact(player, 10000.0f);
-                if (contact != NULL && check_body_flag_pair(bodies->flags, contact->flags) == 0 &&
+                if (contact != NULL && !check_body_flag_pair(bodies->flags, contact->flags) &&
                     respond_to_body_contact(this, player, contact) != 0) {
                     bodies->flags = bodies->flags | 0x01200000;
                 }
@@ -973,7 +973,7 @@ void check_enemy_body_collisions(TObjCollidable *actor) {
                     contact = actor->find_actor_body_contact(other, 10000.0f);
                     if (contact != NULL) {
                         actor->bodies->flags |= 0x100000;
-                        if (check_body_flag_pair(actor->bodies->flags, contact->flags) == 0 &&
+                        if (!check_body_flag_pair(actor->bodies->flags, contact->flags) &&
                             respond_to_body_contact(actor, other, contact) != 0) {
                             actor->bodies->flags |= 0x800000;
                         }
@@ -997,7 +997,7 @@ void TObjCollidable::check_object_collisions() {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL) {
                     bodies->flags = bodies->flags | 0x80000;
-                    if (check_body_flag_pair(bodies->flags, contact->flags) == 0 &&
+                    if (!check_body_flag_pair(bodies->flags, contact->flags) &&
                         respond_to_body_contact(this, player, contact) != 0) {
                         bodies->flags = bodies->flags | 0x400000;
                     }

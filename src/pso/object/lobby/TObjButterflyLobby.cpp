@@ -262,7 +262,7 @@ TObjButterflyLobby::TObjButterflyLobby(TObject *parent, ObjectSetData *set_data)
     VecCopy(&position, &set_data->position);
     copy_xyz(&rotation, set_data->rotation);
     VecCopy(&scale, &set_data->scale);
-    if (is_lobby_event_active() != 0) {
+    if (is_lobby_event_active()) {
         appear_state = 0;
     } else {
         appear_state = 3;

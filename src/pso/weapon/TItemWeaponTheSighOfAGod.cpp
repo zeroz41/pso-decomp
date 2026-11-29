@@ -21,7 +21,7 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
     s32 i;
     CapturedTarget *entry;
 
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         get_joint_position(0, &cast_point);
         state = ((TObjPlayer *)owner)->get_extended_state();
         if (state != 0) {

@@ -38,7 +38,7 @@ void TItemShootDrillLauncher::render() {
     NJS_OBJECT *render_node;
     NJS_OBJECT *object;
 
-    if (TItemShootModel::is_owner_alive() != 0) {
+    if (TItemShootModel::is_owner_alive()) {
         object = (NJS_OBJECT *) (this->model);
         if ((object != NULL) && ((uaddr) this->texture_list != 0U)) {
             render_node = object->child->sibling;
@@ -93,7 +93,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
         } while (burst_added != 2);
     }
     get_gun_point(&gun_point);
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         launch_rare_weapon_special(&gun_point, 1, (f32) (1.0f));
         return;
     }

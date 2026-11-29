@@ -48,7 +48,7 @@ void chat_dispatch_accepted_result(ChatShortcut *submission) {
     }
 }
 s32 chat_accept_submission(ChatShortcut *submission) {
-    if (TWindowCtrl::is_submit_cooldown_clear() == 0) {
+    if (!TWindowCtrl::is_submit_cooldown_clear()) {
         return 0;
     }
     TWindowCtrl::start_submit_cooldown();

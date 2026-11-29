@@ -79,7 +79,7 @@ void TLogo::init_logo_scene() {
     set_fallback_main_phase(MAIN_PHASE_LOGO);
     apply_phase_keyboard_mode();
     run_load_callback_table(logo_load_callback_table, sizeof(logo_load_callback_table));
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         invoke_callback();
         TLobby::clear_callback_and_reset_keyboard();
         reset_keyboard_state();
@@ -136,7 +136,7 @@ void TLogo::run_task() {
     switch (state) {
     case 0:
         if (TLogo::check_progressive_ready() != 0) {
-            if (((s32)is_logo_clear_flag_set()) != 0) {
+            if (is_logo_clear_flag_set()) {
                 vi_config = new TAdVIConfigGC(this);
                 state = 1U;
                 return;
@@ -149,7 +149,7 @@ void TLogo::run_task() {
         state = 4U;
         return;
     case 1:
-        if ((vi_config != NULL) && (vi_config->is_answered() != 0)) {
+        if ((vi_config != NULL) && vi_config->is_answered()) {
             sega_logo = new TAdSEGAlogo(this);
             state = 4U;
             return;
@@ -165,7 +165,7 @@ void TLogo::run_task() {
         state = 4U;
         return;
     case 4:
-        if (is_sega_logo_done(sega_logo) != 0) {
+        if (is_sega_logo_done(sega_logo)) {
             sega_logo->queue_destruction();
             sega_logo = NULL;
             sonic_logo = new TAdSoniclogo(this);
@@ -174,7 +174,7 @@ void TLogo::run_task() {
         }
         break;
     case 5:
-        if (is_logo_exit_requested(sonic_logo) != 0) {
+        if (is_logo_exit_requested(sonic_logo)) {
             sonic_logo->queue_destruction();
             sonic_logo = NULL;
             adx_logo = new TAdADXlogo(this);
@@ -183,7 +183,7 @@ void TLogo::run_task() {
         }
         break;
     case 6:
-        if (is_adx_logo_done(adx_logo) != 0) {
+        if (is_adx_logo_done(adx_logo)) {
             adx_logo->queue_destruction();
             adx_logo = NULL;
             state = 7U;

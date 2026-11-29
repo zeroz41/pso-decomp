@@ -87,7 +87,7 @@ void TBoss6DPB::apply_shower_damage_to_players() {
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) != 0) {
+        if (TBoss6PlotFalz::is_active(player)) {
             VecCopy(&v, &player->position);
             subtract_vector(&v, &position);
             v.y = 0.0f;

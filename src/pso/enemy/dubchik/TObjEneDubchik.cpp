@@ -282,13 +282,13 @@ void TObjEneDubchik::load_resources() {
     s32 i;
     NJS_OBJECT *mdl;
     NJS_OBJECT *n;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         dubchik_resource = load_enemy_bml_resource_named(&bm_ene_dubchik_resource_descriptor, (const char *)dubchik_bml_filename());
     } else {
         dubchik_resource = new BmlResource(5, &bm_ene_dubchik_resource_descriptor, 0, 0, NULL);
     }
     dubchik_texlist = dubchik_resource->models[1].texlist;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         dubchik_variant_texlist = LoadPvmFileTls(dubchik_v2_gvm_filename());
     } else {
         dubchik_variant_texlist = LoadPvmFileTls(dubchik_gvm_filename());
@@ -397,7 +397,7 @@ void TObjEneDubchik::run_task() {
     undo_large_move();
     update_prev_position();
     VecCopy(&center, &body_center);
-    if (test_actor_flags(0x04000000) == 0) {
+    if (!test_actor_flags(0x04000000)) {
         submit_cursor_candidate(this, -1);
     }
     minimap_render_dot(&position, -0x5DB4, 1, 0);
@@ -443,7 +443,7 @@ void TObjEneDubchik::render() {
             if (check_demo_mode() == 1) {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
-                if (fade.has_visible_opacity() != 0) {
+                if (fade.has_visible_opacity()) {
                     fade.set_flags_and_apply_damage_color();
                     visible = 1;
                     if (defer_render() != 0) {
@@ -485,12 +485,12 @@ void TObjEneDubchik::update_proximity_state() {
     switch (this->mode) {
     case 8:
     case 0:
-        if ((this->is_actor_cadence_frame(0x1E) != 0) && (find_target_in_range(this->search_range) != 0)) {
+        if (this->is_actor_cadence_frame(0x1E) && (find_target_in_range(this->search_range) != 0)) {
             this->update_if_active(1);
         }
         break;
     case 1:
-        if (this->is_actor_cadence_frame(0x1E) != 0) {
+        if (this->is_actor_cadence_frame(0x1E)) {
             find_target_in_range((f32) (50.0f + this->search_range));
         }
         current_target = target;
@@ -520,7 +520,7 @@ void TObjEneDubchik::update_proximity_state() {
                 this->update_if_active(2);
                 return;
             }
-        } else if (this->is_actor_cadence_frame(0x1E) != 0) {
+        } else if (this->is_actor_cadence_frame(0x1E)) {
             this->find_target_in_range((f32) (50.0f + this->search_range));
         }
         break;
@@ -537,7 +537,7 @@ void TObjEneDubchik::update_chase() {
         behavior_flags |= 0x01800000;
         clear_flags_30();
         if ((s32)previous_action != 0) {
-            if (TObjEneDD::check_v2_mode() == 0) {
+            if (!TObjEneDD::check_v2_mode()) {
                 if (collapsed != 0) {
                     action = 7;
                 } else {
@@ -559,7 +559,7 @@ void TObjEneDubchik::update_chase() {
     case 1:
         advance_animation();
         if (requested_action == 0) {
-            if (TObjEneDD::check_v2_mode() == 0) {
+            if (!TObjEneDD::check_v2_mode()) {
                 if (collapsed != 0) {
                     action = 7;
                 } else {
@@ -600,7 +600,7 @@ void TObjEneDubchik::update_chase() {
 void TObjEneDubchik::update_knockback() {
     switch ((s32)state) {
     case 0:
-        if (TObjEneDD::check_v2_mode() != 0 && random_ratio() > 0.2f) {
+        if (TObjEneDD::check_v2_mode() && random_ratio() > 0.2f) {
             state = -1;
         } else {
             requested_action = 3;
@@ -766,7 +766,7 @@ void TObjEneDubchik::update_fall_apart() {
     }
     case 4:
         advance_animation();
-        if (test_actor_flags(0x800) == 0 && frame >= 25.0f) {
+        if (!test_actor_flags(0x800) && frame >= 25.0f) {
             clear_flag_04000000();
         }
         if (action_flags != 8) {
@@ -816,11 +816,11 @@ void TObjEneDubchik::update_scratch() {
         }
         advance_animation();
         act = -1;
-        if (is_passing_frame(dubchik_scratch_hit_frames[collapsed]) != 0) {
+        if (is_passing_frame(dubchik_scratch_hit_frames[collapsed])) {
             if (parts[2] == NULL) {
                 act = 4;
             }
-        } else if (is_passing_frame(dubchik_scratch_hit_frames[collapsed + 2]) != 0 && parts[1] == NULL) {
+        } else if (is_passing_frame(dubchik_scratch_hit_frames[collapsed + 2]) && parts[1] == NULL) {
             act = 3;
         }
         if (act >= 0) {
@@ -1049,7 +1049,7 @@ void TObjEneDubchik::update_return_home() {
     case -1:
         break;
     case 0:
-        if (TObjEneDD::check_v2_mode() == 0) {
+        if (!TObjEneDD::check_v2_mode()) {
             if (collapsed != 0) {
                 action = 7;
             } else {

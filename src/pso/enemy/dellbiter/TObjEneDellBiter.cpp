@@ -290,7 +290,7 @@ TObjEneDellBiter::~TObjEneDellBiter() {
 }
 
 void TObjEneDellBiter::run_task() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->run_demo_task();
         return;
     }
@@ -411,7 +411,7 @@ void TObjEneDellBiter::update_contact_attacks() {
         VecCopy(&attack_bodies[1]->position, &part_positions[1]);
         attack_bodies[1]->refresh_collision_body_centers();
         AreaAttackContact attack = { dell_biter_shared_handler_param->get_atp_min(), 1 };
-        if (is_confused() != 0) {
+        if (is_confused()) {
             attack.contact_flags |= 2;
         }
         attack_bodies[0]->call_vt16_with_default(&attack, attack_history);
@@ -435,7 +435,7 @@ s32 TObjEneDellBiter::check_rush_collisions() {
             if (target == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(target) != 0 && attack_target_history_add(attack_history, target) != 0) {
+            if (obj_is_hit_receivable(target) && attack_target_history_add(attack_history, target) != 0) {
                 if (flags & 0x10) {
                     if (game_difficulty_selection == 3) {
                         attack.kind = 5;
@@ -449,7 +449,7 @@ s32 TObjEneDellBiter::check_rush_collisions() {
                     attack.power = dell_biter_movement_params->attack_power;
                 }
                 target->receive_direct_attack(this, attack, NULL, -1, -1);
-                if (target->test_actor_flags(0x04000000) == 0) {
+                if (!target->test_actor_flags(0x04000000)) {
                     target->set_actor_flags(0x600);
                 }
                 new TObjEneDellBiter_Eff_Rush(this, this, target, 12.0f);
@@ -522,7 +522,7 @@ s32 TObjEneDellBiter::spawn_ground_splash(const Vec *origin) {
 }
 
 void TObjEneDellBiter::play_step_effect() {
-    if (is_passing_frame(0.0f) != 0 || is_passing_frame(8.0f) != 0) {
+    if (is_passing_frame(0.0f) || is_passing_frame(8.0f)) {
         if (spawn_ground_splash(&position) != 0) {
             play_ground_step_sound(this, &position);
             return;
@@ -533,7 +533,7 @@ void TObjEneDellBiter::play_step_effect() {
 }
 
 void TObjEneDellBiter::update_front_particle() {
-    if (is_passing_frame(21.0f) != 0) {
+    if (is_passing_frame(21.0f)) {
         spawn_front_particle();
     }
 }
@@ -561,7 +561,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive() != 0) {
+        if (player->is_alive()) {
             distance = horizontal_distance_squared(&body_center, &player->position);
             if (distance < 90000.0f && distance > best &&
                 csnLookAt(&body_center, &player->body_center) == 0) {
@@ -585,7 +585,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player->is_alive() != 0) {
+        if (player->is_alive()) {
             f32 distance = horizontal_distance_squared(&body_center, &player->position);
             if (csnLookAt(&body_center, &player->body_center) == 0 &&
                 distance <= confuse_distance * confuse_distance && random_ratio() <= confuse_chance) {
@@ -601,7 +601,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
 void TObjEneDellBiter::walk_state_stub() {}
 
 s32 TObjEneDellBiter::acquire_target(f32 distance) {
-    if (is_confused() != 0) {
+    if (is_confused()) {
         return select_and_apply_target(distance);
     }
     return select_nearest_target(distance);
@@ -951,7 +951,7 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
         }
         this->check_collisions();
         walk_state_stub();
-        if ((is_passing_frame(7.0f) != 0) || (is_passing_frame(21.0f) != 0)) {
+        if (is_passing_frame(7.0f) || is_passing_frame(21.0f)) {
             this->update_attack_effect();
         }
         break;
@@ -988,7 +988,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
         advance_animation();
         switch (state_timer) {
         case 0:
-            if (is_passing_frame(16.0f) != 0 || is_passing_frame(26.0f) != 0) {
+            if (is_passing_frame(16.0f) || is_passing_frame(26.0f)) {
                 play_sound_effect(this->remap_sound_for_area(0x40039E12), &position, 0, 0);
                 this->spawn_front_particle();
             }
@@ -1017,7 +1017,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             }
             this->move_clamped_on_ground(destination_direction.x, destination_direction.z, dell_biter_movement_params->rush_speed);
             rush_traveled += dell_biter_movement_params->rush_speed;
-            if (this->has_move_failures(1) != 0) {
+            if (this->has_move_failures(1)) {
                 hit = 1;
             }
             update_enemy_collision_flags();
@@ -1103,11 +1103,11 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
         part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited(angle, (s32)part_rotation_x, angle, 0x200, 0x2000);
         switch (step) {
         case 0:
-            if (is_passing_frame(11.0f) != 0) {
+            if (is_passing_frame(11.0f)) {
                 this->spawn_front_particle();
             }
             update_contact_attacks();
-            if (is_passing_frame(10.8f) != 0) {
+            if (is_passing_frame(10.8f)) {
                 play_sound_effect(remap_sound_for_area(0x40039E16), &position, 0, 0);
             }
             if (this->get_flag_b4() != 0) {
@@ -1154,7 +1154,7 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
             state_timer = 1;
         } else {
             if (effect != NULL) {
-                if (is_passing_frame(45.0f) != 0) {
+                if (is_passing_frame(45.0f)) {
                     effect->queue_destruction();
                     effect = NULL;
                 } else {
@@ -1165,10 +1165,10 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
                         effect->set_position(&effect_position);
                     }
                 }
-            } else if (is_passing_frame(1.0f) != 0) {
+            } else if (is_passing_frame(1.0f)) {
                 effect = (TParticleCtrl *)create_particle_emitter((&position), 0x211);
             }
-            if (is_passing_frame(11.0f) != 0) {
+            if (is_passing_frame(11.0f)) {
                 this->confuse_nearby_players();
                 play_sound_effect(this->remap_sound_for_area(0x40039E15), &position, 0, 0);
             }
@@ -1205,7 +1205,7 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
         return;
     case 0:
         advance_animation();
-        if (is_passing_frame(23.0f) != 0) {
+        if (is_passing_frame(23.0f)) {
             VecCopy(&effect_position, &position);
             effect_position.y += 10.0f;
             if ((s32) game_difficulty_selection == 3) {
@@ -1216,7 +1216,7 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
                 spawn_particle_effect(&effect_position, 0x21C);
             }
         }
-        if (is_passing_frame(11.0f) != 0) {
+        if (is_passing_frame(11.0f)) {
             play_sound_effect(this->remap_sound_for_area(0x40039E15), &position, 0, 0);
         }
         if (this->get_flag_b4() != 0) {
@@ -1273,7 +1273,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
             break;
         case 2:
             if (this->get_flag_b4() != 0) {
-                if (TObjEneDD::check_v2_mode() != 0) {
+                if (TObjEneDD::check_v2_mode()) {
                     step = (step + 1);
                     if ((s32) step < 3) {
                         if (select_farthest_visible_player() != 0) {
@@ -1292,7 +1292,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
                     state_timer = 4;
                 }
             }
-            if (is_passing_frame(14.0f) != 0) {
+            if (is_passing_frame(14.0f)) {
                 drained = drained_tp;
                 power = (f32) dell_biter_movement_params->tp_attack_power;
                 if (drained > 0x96) {
@@ -1303,7 +1303,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
                 new TObjEneDellBiter_Eff_TpAbsorb1(this, this, &part_positions[0], target_angle, attack_history, power);
                 play_sound_effect(this->remap_sound_for_area(0x40039F17), &position, 0, 0);
             }
-            if (is_passing_frame(1.0f) != 0) {
+            if (is_passing_frame(1.0f)) {
                 spawn_particle_effect(&part_positions[0], 0x21F);
             }
             break;
@@ -1444,7 +1444,7 @@ void TObjEneDellBiter::render() {
     s32 draw;
     s32 i;
 
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         render_demo();
         return;
     }

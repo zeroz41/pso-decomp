@@ -950,7 +950,7 @@ void NpcPlayerView::set_target(u32 id, s32 collider) {
 NpcPlayerView *NpcPlayerView::target_list() { return this; }
 
 s32 PartnerCounters::clamp(s32 index, s32 limit) {
-    if (is_reached(index, limit) != 0) {
+    if (is_reached(index, limit)) {
         count[index] = limit;
         return 1;
     }
@@ -981,7 +981,7 @@ void PartnerCounters::set(s32 index, s16 value) { count[index] = value; }
 s32 PartnerCounters::is_reached(s32 index, s32 value) { return value <= count[index] ? 1 : 0; }
 
 s32 PartnerCounters::reset_if_reached(s32 index, s32 limit) {
-    if (is_reached(index, limit) != 0) {
+    if (is_reached(index, limit)) {
         count[index] = 0;
         return 1;
     }
@@ -1240,13 +1240,13 @@ void TNpcPlayer::run_task() {
         queue_destruction();
         return;
     }
-    if ((self_view->player->is_inactive() != 0) && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != 0xFFFF))) {
+    if (self_view->player->is_inactive() && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != 0xFFFF))) {
         init_state();
         if (!(leader_view->player->actorFlags & 0x800)) {
             if (self_view->player->actorFlags & 0x800) {
                 if (partner_counters.clamp(3, 0x400) != 0) {
                     request_chatter(5);
-                } else if (partner_counters.is_reached(3, 0) != 0) {
+                } else if (partner_counters.is_reached(3, 0)) {
                     request_chatter(4);
                 }
                 partner_counters.increment(3);
@@ -1304,7 +1304,7 @@ void TNpcPlayer::decide_action() {
         if (ai_flags & NPC_AI_DOUBLE_AGGRESSION) {
             aggression = 2.0f;
         }
-        if ((self_view->player->can_perform_physical_action() != 0) && (attack_delay == 0)) {
+        if (self_view->player->can_perform_physical_action() && (attack_delay == 0)) {
             roll = fabs_float(10.0f * (3.0517578125e-05f * (f32) rand()));
             threshold = 0.1f * (f32) ai_params.attack_probability;
             threshold *= aggression;
@@ -1654,7 +1654,7 @@ void TNpcPlayer::deliver_partner_action() {
     if ((ai_flags & NPC_AI_CHATTER_PENDING) && !(partner_chatter_flags & 2)) {
         deliver_partner_chatter();
     }
-    if (self_view->player->test_action_mask(2) == 0) {
+    if (!self_view->player->test_action_mask(2)) {
         return;
     }
     switch (ai_state) {
@@ -1752,7 +1752,7 @@ void TNpcPlayer::update_combat_action() {
     if (self_view->get_prev_target_id() == 0xFFFF) {
         return;
     }
-    if (self_view->player->can_perform_physical_action() == 0) {
+    if (!self_view->player->can_perform_physical_action()) {
         return;
     }
     if (!(ai_params.technique_flags & TECHNIQUE_FLAGS_NONE) && !(self_view->get_condition() & NPC_CONDITION_TP_LOW)) {
@@ -2352,7 +2352,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     range = range * range;
     for (; i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
-        if (actor->is_active() == 0 || !(actor->actorFlags & 0x20000000)) {
+        if (!actor->is_active() || !(actor->actorFlags & 0x20000000)) {
             continue;
         }
         for (c = 0; c < actor->body_count; c++) {
@@ -2393,7 +2393,7 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
         targets[j].distance_sq = 0.0f;
     }
     actor = find_entity_by_id(id);
-    if (((TObjBase *)actor)->is_alive() != 0) {
+    if (((TObjBase *)actor)->is_alive()) {
         range = range * range;
         for (i = 0; i < actor->body_count; i++) {
             if (actor->bodies == 0) {
@@ -2846,7 +2846,7 @@ void TNpcPlayer::deliver_partner_chatter() {
         chatter_id = 0x19;
         return;
     }
-    if (is_any_teammate_in_state() != 0) {
+    if (is_any_teammate_in_state()) {
         return;
     }
     id = self_view->player->get_entity_id();

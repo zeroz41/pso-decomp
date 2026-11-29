@@ -26,17 +26,17 @@ void TItemWeaponSRankScythe::update_attack() {
         speed = owner->get_frame();
         flag = owner->is_flag_b0_4();
         ok = 1;
-        if (owner->test_action_mask(0x20) != 0) {
+        if (owner->test_action_mask(0x20)) {
             flo = 15.6f;
             lo = 0;
             fhi = 20.4f;
             hi = 0x4000;
-        } else if (owner->test_action_mask(0x40) != 0) {
+        } else if (owner->test_action_mask(0x40)) {
             flo = 12.0f;
             lo = 0x4000;
             fhi = 24.0f;
             hi = -0x4000;
-        } else if (owner->test_action_mask(0x80) != 0) {
+        } else if (owner->test_action_mask(0x80)) {
             flo = 14.4f;
             lo = -0x4000;
             fhi = 20.0f;

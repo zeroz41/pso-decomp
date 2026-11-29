@@ -16,7 +16,7 @@ void TChCrTag::run_task() {
     f32 value;
     f32 highlight;
     f32 fade;
-    if (is_selected() != 0) {
+    if (is_selected()) {
         value = m_highlight;
         if (value < 1.0f) {
             m_highlight = value + m_highlight_in_step;

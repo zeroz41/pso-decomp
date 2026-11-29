@@ -33,7 +33,7 @@ s32 calc_triangle_normal(const Vec *tri, Vec *out) {
     n.y = a.z * b.x - a.x * b.z;
     n.z = a.x * b.y - a.y * b.x;
     len_sq = n.x * n.x + n.y * n.y + n.z * n.z;
-    if (is_near_zero(len_sq) != 0) {
+    if (is_near_zero(len_sq)) {
         return 0;
     }
     len = sqrt_double(len_sq);

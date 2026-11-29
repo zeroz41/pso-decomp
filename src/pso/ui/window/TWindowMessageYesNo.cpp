@@ -126,7 +126,7 @@ const char *TWindowMessageYesNo::class_name = "TWindowMessageYesNo";
 
 void TWindowMessageYesNo::render() {  }
 
-void TWindowMessageYesNo::run_task() { if (is_child_visible() != 0) { this->message_menu->confirm_selection(); } }
+void TWindowMessageYesNo::run_task() { if (is_child_visible()) { this->message_menu->confirm_selection(); } }
 
 TWindowMessageYesNo *TWindowMessageYesNo::create(TObject *parent, s32 client_id, const char *yes_label, const char *no_label) {
     TWindowMessageYesNo *o;

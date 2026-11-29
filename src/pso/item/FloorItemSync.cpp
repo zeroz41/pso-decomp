@@ -65,7 +65,7 @@ void reset_map(void) {
     TLobbyPlayer *p;
     for (i = 0; i != TLobby::get_lobby_flag(); i++) {
         p = (TLobbyPlayer *)TObjPlayer::get_player_data(i);
-        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, 0x20000) != 0 && p->owner == tl_05) {
+        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, 0x20000) && p->owner == tl_05) {
             ((TObject *)p)->queue_destruction();
         }
     }
@@ -142,7 +142,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
             p->item.decode_from_network();
         }
     }
-    if (floor_item_respawn_requested.test_flags_any(1) != 0) {
+    if (floor_item_respawn_requested.test_flags_any(1)) {
         respawn_missing_floor_items(0);
     }
     set_floor_items_synced_flag();
@@ -310,10 +310,10 @@ s32 insert_item_condition(FloorItem *item) {
     s32 hi;
     FloorItem *p;
     if (item != NULL) {
-        if (is_stat_over_limit(item->floor) != 0) {
+        if (is_stat_over_limit(item->floor)) {
             evict_lowest_key_floor_item(item->floor);
         }
-        if (item->floor < FLOOR_COUNT && is_entry_valid(item->floor) != 0) {
+        if (item->floor < FLOOR_COUNT && is_entry_valid(item->floor)) {
             idx = item->floor;
             list = floor_item_row_table[idx];
             if (list != NULL) {

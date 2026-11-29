@@ -19,7 +19,7 @@ s32 TObjWarnChime::should_update() {
 
     if (!is_split_screen()) {
         player = get_player_by_client_id(local_client_id);
-        if (player == NULL || player->check_player_state_flag_2() != 0) {
+        if (player == NULL || player->check_player_state_flag_2()) {
             return 0;
         }
         if (!is_quest_active()) {
@@ -86,7 +86,7 @@ void TObjWarnChime::update_player_hp_ratios() {
     m_chime_interval = (s32)(12.0f * min) + 3;
 }
 void TObjWarnChime::update_when_camera_active() {
-    if (should_update() == 0) {
+    if (!should_update()) {
         m_state = 0;
         return;
     }
@@ -96,7 +96,7 @@ void TObjWarnChime::update_when_camera_active() {
 void TObjWarnChime::reset_state() {
     m_countdown = -1;
     m_chime_interval = 0;
-    if (should_update() != 0) {
+    if (should_update()) {
         m_state = 1;
     }
 }

@@ -131,7 +131,7 @@ void TBoss3VoloptCore::init_params() {
     add_flags_2e4(4);
     hit_cooldown = 0;
     set_actor_flags(0x8000);
-    if (TBoss3Volopt::is_v2_mode() != 0) {
+    if (TBoss3Volopt::is_v2_mode()) {
         core_turn_angle_limit = 0xA00;
     } else {
         core_turn_angle_limit = 0x200;
@@ -168,16 +168,16 @@ void TBoss3VoloptCore::run_task() {
     if (hit_cooldown > 0) {
         hit_cooldown--;
     }
-    if (is_actor_dead() != 0) {
+    if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512() != 0) {
+    } else if (test_flag30_512()) {
         if (hit_cooldown > 0) {
             clear_actor_flags(0x200);
         } else {
             run_hit_reaction();
         }
     }
-    if (test_actor_flags(0x4000) != 0) {
+    if (test_actor_flags(0x4000)) {
         if (this->add_status_effect_timer(4, -1) <= 0) {
             status_effects[4].clear();
             clear_actor_flags(0x4000);
@@ -327,7 +327,7 @@ void TBoss3VoloptCore::update_charge_state() {
 void TBoss3VoloptCore::update_grabbed_state() {
     switch (state) {
     case 0:
-        if (test_actor_flags(0x02000000) != 0) {
+        if (test_actor_flags(0x02000000)) {
             behavior_flags |= 0x40000;
         }
         clear_actor_flags(0x02200200);
@@ -401,7 +401,7 @@ s32 TBoss3VoloptCore::check_target_collision() {
             if (object == NULL) {
                 break;
             }
-            if (obj_is_hit_receivable(object) != 0) {
+            if (obj_is_hit_receivable(object)) {
                 if (object->select_melee_contact_body(this, 1.0f) != 0) {
                     object->apply_knockback_from_attacker(this, 3.0f);
                     object->receive_physical_attack(this, 1.0f);
@@ -503,7 +503,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
 }
 
 void TBoss3VoloptCore::set_boss_target_pos(s32 slot, s32 moves, s32 delay_frames) {
-    if (test_actor_flags(0x800) == 0) {
+    if (!test_actor_flags(0x800)) {
         behavior_flags |= 0x20000;
         target_slot = slot;
         moves_left = moves;
@@ -566,7 +566,7 @@ void TBoss3VoloptCore::update_orbit_end_state() {
     case 1:
         rotation.y = approach_angle_limited(rotation.y, facing_angle - 0x8000, core_turn_angle_limit);
         if (angle_difference_abs(rotation.y, facing_angle - 0x8000) <= core_turn_angle_limit) {
-            timer = (TBoss3Volopt::is_v2_mode() != 0) ? 5 : 0x1E;
+            timer = TBoss3Volopt::is_v2_mode() ? 5 : 0x1E;
             state = 2;
         }
         break;

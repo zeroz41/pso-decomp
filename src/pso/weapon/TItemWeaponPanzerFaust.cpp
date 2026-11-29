@@ -120,7 +120,7 @@ TExplosionCollider::~TExplosionCollider() {}
 void TExplosionCollider::run_task() {
     f32 radius;
 
-    if (has_game_join_id() != 0) {
+    if (has_game_join_id()) {
         radius = body.radius;
         if (radius < max_radius) {
             body.radius += 10.0f;

@@ -94,7 +94,7 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
     p = buf;
     q = out;
     while (*p != 0) {
-        if (is_alnum(*p) != 0) {
+        if (is_alnum(*p)) {
             *q = *p;
             q++;
         }
@@ -476,7 +476,7 @@ s32 reset_invalid_proportions(f32 *proportions) {
 
 
 s32 TCharaMaking::is_end() {
-    if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_quest_active() != 0)) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_quest_active()) {
         return 1;
     }
     return 0;
@@ -493,7 +493,7 @@ s32 character_display_index(CharacterAppearanceFields *appearance) {
         ((s8)model >= 7)) {
         return appearance->classId;
     }
-    if (TCharaMaking::is_end() != 0) {
+    if (TCharaMaking::is_end()) {
         return 0x12 - (s8)appearance->extraModel;
     }
     return appearance->classId;
@@ -586,7 +586,7 @@ void TCharaMaking::update_light_direction() {
 s32 TCharaMaking::update_main_menu() {
     saddr dressing_room;
 
-    if (creation_main_menu_obj->is_state_3() != 0) {
+    if (creation_main_menu_obj->is_state_3()) {
         destroy_character_creation_effects();
         dressing_room = 0;
         if ((s32) creation_dressing_room_mode_flag == 1) {
@@ -597,7 +597,7 @@ s32 TCharaMaking::update_main_menu() {
         queue_destruction();
         return 1;
     }
-    if (creation_main_menu_obj->is_state_4() != 0) {
+    if (creation_main_menu_obj->is_state_4()) {
         queue_destruction();
         TChCrCharSelect::create(tl_03);
         return 1;

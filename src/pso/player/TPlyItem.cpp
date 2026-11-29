@@ -66,7 +66,7 @@ u8 item_reduce_group;
 void TItemList::set_owner(TItem *item) { item_owner = item; }
 
 TItem *TItemList::get_owner_if_alive() {
-    if (item_owner->all_parents_unqueued_for_destruction() != 0) {
+    if (item_owner->all_parents_unqueued_for_destruction()) {
         return item_owner;
     }
     return NULL;
@@ -77,7 +77,7 @@ TItemList *TItemList::find_item_by_id() {
     TItemList *found;
     TItem *owner;
     for (node = (TItemList *)m_down; node != NULL; node = (TItemList *)node->m_next) {
-        if (TItemList::is_item_valid(node) != 0) {
+        if (TItemList::is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
                 if (inventory_search_item_id == owner->get_item_id()) {
@@ -100,11 +100,11 @@ TItemList *find_matching_inventory_item_node(TObject *root) {
     TItemList *found;
     TItem *owner;
     for (node = (TItemList *)root->m_down; node != NULL; node = (TItemList *)node->m_next) {
-        if (TItemList::is_item_valid(node) != 0) {
+        if (TItemList::is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
                 owner->copy_to_item_data((TItemData *)data);
-                if (item_identity_matches((u8 *)(data), (u8 *)inventory_search_item_data) != 0) {
+                if (item_identity_matches((u8 *)(data), (u8 *)inventory_search_item_data)) {
                     return node;
                 }
             }
@@ -123,7 +123,7 @@ TItemList *TItemList::find_inventory_item_matching_data() {
     TItemList *found;
     TItem *owner;
     for (node = (TItemList *)m_down; node != NULL; node = (TItemList *)node->m_next) {
-        if (TItemList::is_item_valid(node) != 0) {
+        if (TItemList::is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
                 owner->copy_to_item_data((TItemData *)data);
@@ -148,9 +148,9 @@ void TItemList::count_items_recursive() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if ((TItemList::is_item_valid(down) != 0) && ((temp = down->get_owner_if_alive()) != NULL)) {
+        if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL)) {
             temp->copy_to_item_data((TItemData *)&item_data[0]);
-            if (item_identity_matches((u8 *)&item_data[0], (u8 *)inventory_search_item_data) != 0) {
+            if (item_identity_matches((u8 *)&item_data[0], (u8 *)inventory_search_item_data)) {
                 inventory_walk_visit_count += 1;
             }
         }
@@ -163,9 +163,9 @@ void TItemList::unequip_invalid_items_recursive() {
     TItemList *n;
     TItem *o;
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
-        if (TItemList::is_item_valid(n) != 0) {
+        if (TItemList::is_item_valid(n)) {
             o = n->get_owner_if_alive();
-            if ((o != NULL) && (o->is_equipped() != 0) && (o->is_unit() == 0) &&
+            if ((o != NULL) && o->is_equipped() && !o->is_unit() &&
                 (TObjPlayer::get_slot_value(item_reduce_target_player->equipped_items.items, o->get_attach_slot()) != NULL)) {
                 item_reduce_target_player->unequip_item(o);
             }
@@ -180,7 +180,7 @@ void TItemList::collect_alive_owners() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if (TItemList::is_item_valid(down) != 0) {
+        if (TItemList::is_item_valid(down)) {
             owner_if_alive = down->get_owner_if_alive();
             if (owner_if_alive != NULL) {
                 *player_owner_collect_cursor = owner_if_alive;
@@ -197,9 +197,9 @@ void TItemList::collect_item_owners_recursive() {
     TItemList *n;
     TItem *o;
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
-        if (TItemList::is_item_valid(n) != 0) {
+        if (TItemList::is_item_valid(n)) {
             o = n->get_owner_if_alive();
-            if ((o != NULL) && (o->is_at_tekker() == 0)) {
+            if ((o != NULL) && !o->is_at_tekker()) {
                 *player_owner_collect_cursor = o;
                 player_owner_collect_cursor += 1;
                 inventory_walk_visit_count += 1;
@@ -213,9 +213,9 @@ void TItemList::collect_equipped_weapons() {
     TItemList *n;
     TItem *o;
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
-        if (TItemList::is_item_valid(n) != 0) {
+        if (TItemList::is_item_valid(n)) {
             o = n->get_owner_if_alive();
-            if ((o != NULL) && (o->is_equipped() != 0) && (o->get_item_type() == 0)) {
+            if ((o != NULL) && o->is_equipped() && (o->get_item_type() == 0)) {
                 o->copy_to_item_data(&player_item_collect_cursor->item);
                 player_item_collect_cursor->source_id = o->get_item_id();
                 ++player_item_collect_cursor;
@@ -232,7 +232,7 @@ void TItemList::count_owned_items() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if ((TItemList::is_item_valid(down) != 0) && ((temp = down->get_owner_if_alive()) != NULL) && (temp->export_inventory_entry(owned_item_export_cursor) != 0)) {
+        if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL) && (temp->export_inventory_entry(owned_item_export_cursor) != 0)) {
             ++owned_item_export_cursor;
             inventory_walk_visit_count += 1;
         }
@@ -245,7 +245,7 @@ void TItemList::collect_owner_fields_recursive() {
     TItemList *it;
     TItem *owner;
     for (it = (TItemList *)m_down; it != NULL; it = (TItemList *)it->m_next) {
-        if (TItemList::is_item_valid(it) != 0 && (owner = it->get_owner_if_alive()) != NULL) {
+        if (TItemList::is_item_valid(it) && (owner = it->get_owner_if_alive()) != NULL) {
             *item_id_write_cursor++ = owner->get_item_id();
             inventory_walk_visit_count++;
         }
@@ -258,7 +258,7 @@ void TItemList::reduce_child_item_amounts() {
     TItemList *it;
     TObjPlayer *player;
     for (it = (TItemList *)m_down; it != NULL; it = (TItemList *)it->m_next) {
-        if (TItemList::is_item_valid(it) != 0) {
+        if (TItemList::is_item_valid(it)) {
             owner = it->get_owner_if_alive();
             if (owner != NULL && item_reduce_type == owner->get_item_type()) {
                 if (item_reduce_type == 3) {
@@ -278,7 +278,7 @@ void TItemList::reduce_owner_matched_items() {
     TItemList *it;
     TObjPlayer *player;
     for (it = (TItemList *)m_down; it != NULL; it = (TItemList *)it->m_next) {
-        if (TItemList::is_item_valid(it) != 0) {
+        if (TItemList::is_item_valid(it)) {
             owner = it->get_owner_if_alive();
             if (owner != NULL && item_reduce_type == owner->get_item_type() &&
                 item_reduce_group == owner->get_item_group()) {
@@ -313,9 +313,9 @@ void TItemList::destroy_subobjects_recursive() {
     TItem *o;
     p = (TItemList *)m_down;
     while (p != NULL) {
-        if (TItemList::is_item_valid(p) != 0) {
+        if (TItemList::is_item_valid(p)) {
             o = p->get_owner_if_alive();
-            if (o != NULL && o->all_parents_unqueued_for_destruction() != 0) {
+            if (o != NULL && o->all_parents_unqueued_for_destruction()) {
                 o->destroy();
             }
         }
@@ -352,7 +352,7 @@ s32 TPlyItem::count_items_by_id(TItemData *data) {
         node = set_mode_and_refresh_object(data);
         if (node != NULL) {
             item = node->get_owner_if_alive();
-            if ((item != NULL) && (item->all_parents_unqueued_for_destruction() != 0)) {
+            if ((item != NULL) && item->all_parents_unqueued_for_destruction()) {
                 return item->get_amount();
             }
         }
@@ -428,7 +428,7 @@ void TPlyItem::reduce_item_amount(TObjPlayer *player, TItemList *slot, s32 amoun
             item->remove_amount(amount);
             return;
         }
-        if (item->is_equipped() != 0) {
+        if (item->is_equipped()) {
             player->unequip_item(item);
         }
         count = item_count;
@@ -444,7 +444,7 @@ void TPlyItem::remove_equipped_item(TObjPlayer *player, TItemList *slot) {
 
     item = slot->get_owner_if_alive();
     if (item != NULL) {
-        if (item->is_equipped() != 0) {
+        if (item->is_equipped()) {
             player->unequip_item(item);
         }
         count = item_count;
@@ -487,7 +487,7 @@ s32 TPlyItem::update_inventory_item(TObjPlayer *player, s32 key, f32 *position, 
         item->remove_amount(amount);
         return 1;
     }
-    if (item->is_equipped() != 0) {
+    if (item->is_equipped()) {
         player->unequip_item(item);
     }
     item->room = player->get_room();
@@ -591,7 +591,7 @@ void InventorySortEntry::set_key(TItem *item) {
         key |= (item->get_item_group() << 8) & 0xFF00;
     }
     key |= item->get_item_index();
-    if (item->is_equipped() == 0) {
+    if (!item->is_equipped()) {
         key |= 0x10000;
     }
 }
@@ -613,7 +613,7 @@ s32 TPlyItem::sort_items() {
     if (item_list == NULL) {
         return 0;
     }
-    if (TItemList::is_item_valid(item_list) == 0) {
+    if (!TItemList::is_item_valid(item_list)) {
         return 0;
     }
     if (item_count > 30 || item_count < 1) {
@@ -630,7 +630,7 @@ s32 TPlyItem::sort_items() {
     counted = 0;
     node = (TItemList *)item_list->m_down;
     while (node != NULL) {
-        if (TItemList::is_item_valid(node) != 0 && node->get_owner_if_alive() != NULL) {
+        if (TItemList::is_item_valid(node) && node->get_owner_if_alive() != NULL) {
             counted++;
         }
         node = (TItemList *)node->m_next;
@@ -643,7 +643,7 @@ s32 TPlyItem::sort_items() {
     rec = recs->items;
     node_filled = (TItemList *)item_list->m_down;
     while (node_filled != NULL) {
-        if (TItemList::is_item_valid(node_filled) != 0 && (owner = node_filled->get_owner_if_alive()) != NULL) {
+        if (TItemList::is_item_valid(node_filled) && (owner = node_filled->get_owner_if_alive()) != NULL) {
             rec->val = owner;
             rec->set_key(owner);
             rec++;
@@ -656,7 +656,7 @@ s32 TPlyItem::sort_items() {
     rec_checked = recs->items;
     node_checked = (TItemList *)item_list->m_down;
     while (node_checked != NULL) {
-        if (TItemList::is_item_valid(node_checked) != 0 && node_checked->get_owner_if_alive() != NULL && rec_checked->val != NULL) {
+        if (TItemList::is_item_valid(node_checked) && node_checked->get_owner_if_alive() != NULL && rec_checked->val != NULL) {
             rec_checked++;
             checked++;
         }
@@ -669,7 +669,7 @@ s32 TPlyItem::sort_items() {
     rec_assigned = recs->items;
     node_assigned = (TItemList *)item_list->m_down;
     while (node_assigned != NULL) {
-        if (TItemList::is_item_valid(node_assigned) != 0 && node_assigned->get_owner_if_alive() != NULL) {
+        if (TItemList::is_item_valid(node_assigned) && node_assigned->get_owner_if_alive() != NULL) {
             if (rec_assigned->val != NULL) {
                 node_assigned->set_owner(rec_assigned->val);
                 rec_assigned++;
@@ -720,7 +720,7 @@ void remove_list_entry_by_id(s32 id) {
         n = selected->m_num_items;
         for (i = 0; i < n; p++, i++) {
             if (static_cast<s32>(p->m_data.id) == id) {
-                if (p->m_data.is_frame() != 0) {
+                if (p->m_data.is_frame()) {
                     selected->unequip_units();
                 }
                 rem = n - i;
@@ -737,7 +737,7 @@ void remove_list_entry_by_id(s32 id) {
 }
 
 s32 check_player_action_allowed() {
-    if ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || (is_technique_ready() != 0) || ((is_quest_active() == 1) && (get_game_play_mode() == 1))) {
+    if ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || is_technique_ready() || ((is_quest_active() == 1) && (get_game_play_mode() == 1))) {
         return 0;
     }
     return TAdSinglePlyChrSelectGC::get_game_mode();
@@ -900,7 +900,7 @@ TItemDropSearch::TItemDropSearch(TObject *parent, ItemDropQueue *queue, TObjBase
     reset_placement_search_ring();
     if (check_player_action_allowed() != 0) {
         entry = get_record();
-        if (selected_character_has_item(entry->source_id) != 0) {
+        if (selected_character_has_item(entry->source_id)) {
             remove_list_entry_by_id(entry->source_id);
             if (TAdSinglePlyChrSelectGC::load_character_from_card() != 0) {
                 queue_destruction();
@@ -974,7 +974,7 @@ void ItemDropQueue::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop 
     slot = get_slot(0);
     entry = get_record(0);
     for (i = 0; i < count; i++) {
-        if (slot->is_free() != 0) {
+        if (slot->is_free()) {
             slot->reserve();
             *entry = *drops;
             TItemDropSearch::create(this, owner, position, i);
@@ -989,7 +989,7 @@ void ItemDropQueue::add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop 
 void ItemDropQueue::add_drop(Vec *position, TObjPlayer *owner, TItemData *item, s32 id) {
     PlacementSlot *slot = get_slot(0);
     PendingItemDrop *record = get_record(0);
-    if (slot->is_free() != 0) {
+    if (slot->is_free()) {
         slot->reserve();
         record->set_source_id(id);
         record->copy_item_data(item);
@@ -1080,7 +1080,7 @@ s32 TItemList::is_item_valid(TItemList *list) {
     u8 valid;
 
     valid = 0;
-    if ((list->check_value_equals(class_name) != 0) && (list->all_parents_unqueued_for_destruction() != 0)) {
+    if (list->check_value_equals(class_name) && list->all_parents_unqueued_for_destruction()) {
         valid = 1;
     }
     return valid;

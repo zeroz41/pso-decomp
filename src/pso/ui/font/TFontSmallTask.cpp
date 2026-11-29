@@ -79,7 +79,7 @@ void TFontSmallTask::render() {
     diff.x = position.x - camera_ctrl_instance->pos.x;
     diff.y = position.y - camera_ctrl_instance->pos.y;
     diff.z = position.z - camera_ctrl_instance->pos.z;
-    if (is_boss_area() == 0) {
+    if (!is_boss_area()) {
         f32 xx = diff.x * diff.x;
         f32 yy = diff.y * diff.y;
         f32 zz = diff.z * diff.z;
@@ -263,7 +263,7 @@ void call_funcs_reverse(void *table, unsigned int size) {
 s32 run_load_callback_table(void *table, u32 size) {
     s32 n = size / sizeof(LoadFrameEntry);
     while (n > 0) {
-        if (is_area_transfer_pending() != 0) {
+        if (is_area_transfer_pending()) {
             return 0;
         }
         LoadFrameEntry *entry = static_cast<LoadFrameEntry *>(table);

@@ -159,7 +159,7 @@ TObjTombstone::~TObjTombstone() {
 }
 
 void TObjTombstone::run_task() {
-    if (check_owner() != 0) {
+    if (check_owner()) {
         queue_destruction();
         return;
     }
@@ -173,7 +173,7 @@ void TObjTombstone::run_task() {
 }
 
 void TObjTombstone::update_rise() {
-    if (is_other_tombstone_closer() == 0 && this->local_distance < 50.0f) {
+    if (!is_other_tombstone_closer() && this->local_distance < 50.0f) {
         if ((this->label_fade += 0.13333334f) > 1.0f) {
             this->label_fade = 1.0f;
         }
@@ -196,7 +196,7 @@ s32 TObjTombstone::is_player_nearby() {
         this->items_dropped = 1;
         return 0;
     }
-    if (check_all_players_active() == 0) {
+    if (!check_all_players_active()) {
         return 0;
     }
     best = 10.0f;
@@ -404,7 +404,7 @@ f32 TObjTombstone::get_distance_to_local_player_xz() {
 }
 
 void TObjTombstone::render() {
-    if (check_height_ready() != 0) {
+    if (check_height_ready()) {
         update_render_flags();
         switch (resolve_challenge_record_set(-1)) {
         case 2:
@@ -429,12 +429,12 @@ s32 TObjTombstone::check_all_players_active() {
     s32 i;
     TObjPlayer *player;
 
-    if (has_window_task_root() == 0) {
+    if (!has_window_task_root()) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->test_actor_flags(0x02000000) != 0) {
+        if (player != NULL && player->test_actor_flags(0x02000000)) {
             return 0;
         }
     }

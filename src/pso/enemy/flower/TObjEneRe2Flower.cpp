@@ -96,7 +96,7 @@ void load_re2_flower_resources(void) {
 
     if (get_current_floor_area() == AREA_TOWER) {
         re2_flower_bml_resource = load_enemy_bml_resource_named(&re2_flower_resource_descriptor, "bm_ene_dkflower.bml");
-    } else if (TObjEneDD::check_v2_mode() != 0) {
+    } else if (TObjEneDD::check_v2_mode()) {
         re2_flower_bml_resource = load_enemy_bml_resource_named(&re2_flower_resource_descriptor, "bm_ene_re2_flower_a.bml");
     } else {
         re2_flower_bml_resource = load_enemy_bml_resource(&re2_flower_resource_descriptor);
@@ -212,7 +212,7 @@ TObjEneRe2Flower::~TObjEneRe2Flower() {
 
 void TObjEneRe2Flower::run_task() {
     s16 mode;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->run_demo_task();
         return;
     }
@@ -311,7 +311,7 @@ void TObjEneRe2Flower::update_body_colliders() {
 }
 
 void TObjEneRe2Flower::set_child_flags() {
-    if (is_tower_variant() != 0) {
+    if (is_tower_variant()) {
         bodies[0].flags |= 1;
         return;
     }
@@ -319,7 +319,7 @@ void TObjEneRe2Flower::set_child_flags() {
 }
 
 void TObjEneRe2Flower::clear_child_flags() {
-    if (is_tower_variant() != 0) {
+    if (is_tower_variant()) {
         bodies[0].flags &= ~1;
         return;
     }
@@ -350,12 +350,12 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_valid_target() != 0 && p->obj_isState2_324() == 0) {
+        if (p->is_valid_target() && !p->obj_isState2_324()) {
             result = p;
             break;
         }
     }
-    if (result->is_valid_target() != 0 && horizontal_distance_squared(&position, &result->position) < re2_flower_player_range_sq) {
+    if (result->is_valid_target() && horizontal_distance_squared(&position, &result->position) < re2_flower_player_range_sq) {
         return result;
     }
     return NULL;
@@ -374,7 +374,7 @@ s32 TObjEneRe2Flower::is_rare_variant() {
 int TObjEneRe2Flower::is_tower_variant() { return (flags >> 11) & 0x1; }
 
 s32 TObjEneRe2Flower::remap_sound_for_variant(s32 sound_id) {
-    if (is_tower_variant() != 0) {
+    if (is_tower_variant()) {
         switch (sound_id) {
         case 0x4003A10E:
             return 0x4003A339;
@@ -424,7 +424,7 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
         set_next_mode(2);
         enemy_clear_target();
         appear_fade.start_fade_in();
-        if (is_tower_variant() != 0) {
+        if (is_tower_variant()) {
             play_area_se_with_particle(&position);
             return;
         }
@@ -492,7 +492,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         set_next_mode(3);
         state_timer = 0;
         target_angle = 0;
-        if (is_tower_variant() != 0) {
+        if (is_tower_variant()) {
             play_sound_effect(0x4003A840, &position, 0, 0);
         }
         break;
@@ -516,7 +516,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         idx = 0xFFFF;
         if (tick_period_counter(this, &retarget_counter, 0x14) != 0) {
             if (destination_distance > re2_flower_retarget_margin) {
-                if (is_confused() != 0) {
+                if (is_confused()) {
                     idx = enemy_nearest_visible_enemy(destination_distance - re2_flower_retarget_margin);
                 }
                 if (idx == 0xFFFF) {
@@ -575,10 +575,10 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
                 charge_effect->enable();
             }
         }
-        if (is_passing_frame(re2_flower_twelve) != 0) {
+        if (is_passing_frame(re2_flower_twelve)) {
             VecCopy(&pos, &node_points[0]);
             pos.y = re2_flower_twelve + position.y;
-            if (is_tower_variant() != 0 || TObjEneDD::check_v2_mode() != 0) {
+            if (is_tower_variant() || TObjEneDD::check_v2_mode()) {
                 TTecMegid::create_ex(this, &pos, rotation.y, TObjEneDD::clamp_frame_index(re2_flower_movement_params->values.integers[0]));
             } else {
                 new TObjEneRe2Flower_Bomb(this, &pos, rotation.y);
@@ -621,13 +621,13 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         enemy_validate_retained_target();
         switch (state_timer) {
         case 0:
-            if (is_passing_frame((frame_count - re2_flower_one) - play_speed) != 0) {
+            if (is_passing_frame((frame_count - re2_flower_one) - play_speed)) {
                 swing_count++;
                 if ((f32)swing_count >= re2_flower_three) {
                     state_timer = 1;
                     play_speed = re2_flower_zero;
                 }
-            } else if (is_passing_frame(re2_flower_ten) != 0) {
+            } else if (is_passing_frame(re2_flower_ten)) {
                 if (enemy_check_target_valid() != 0) {
                     if (current_target->select_melee_contact_body(this, re2_flower_one) != 0) {
                         current_target->receive_physical_attack(this, re2_flower_one);

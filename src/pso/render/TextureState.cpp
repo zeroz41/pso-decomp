@@ -91,7 +91,7 @@ s32 reference_loaded_texture(u32 id, u32 tlut_name, s32 format, s32 *slot_out) {
     s32 shared;
     s32 slot;
     index = find_texture_by_surface_id(id);
-    if (is_palette_texture_format(format) != 0) {
+    if (is_palette_texture_format(format)) {
         if (index < 0) {
             *slot_out = -1;
             return 0;
@@ -142,7 +142,7 @@ s32 create_texture_state(u32 id, u32 tlut_name, GvrTextureDesc *desc) {
     if (id != 0xFFFFFFFFU) {
         texture->surface->id = id;
     }
-    if (is_palette_texture_format(desc->format) != 0) {
+    if (is_palette_texture_format(desc->format)) {
         texture->tlut_name = tlut_name;
     } else {
         texture->tlut_name = -1;

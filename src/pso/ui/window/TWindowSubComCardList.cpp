@@ -64,7 +64,7 @@ void TWindowSubComCardList::refresh_page() {
         } else {
             return;
         }
-        if (card->is_active() == 0) {
+        if (!card->is_active()) {
             break;
         }
         this->add_text_entry(card->get_name(), 7, index);
@@ -118,7 +118,7 @@ void TWindowSubComCardList::render() {
 
 void TWindowSubComCardList::run_task() {
     TWindowMenu::run_task();
-    if ((is_decided() == 0) && (this->storage->handle_flip_input() != 0)) {
+    if (!is_decided() && (this->storage->handle_flip_input() != 0)) {
         set_selected_index(0);
         refresh_page();
     }

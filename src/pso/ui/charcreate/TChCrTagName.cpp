@@ -38,7 +38,7 @@ void TChCrTagName::draw_tag_sprites() {
         return;
     }
     s = calc_highlight_scale();
-    if (is_selected() != 0) {
+    if (is_selected()) {
         depth = (-1.8125f);
     } else {
         depth = (0.3125f) * s + (-2.125f);
@@ -50,7 +50,7 @@ void TChCrTagName::draw_tag_sprites() {
     pos.y += (9.0f);
     alpha = t2;
     id = this->m_index + 0x4B;
-    if (is_selected() != 0) {
+    if (is_selected()) {
         alpha = (0.25f) * sin_table_lookup(this->m_frame << 9) + t2;
         if (alpha < 0.0f) {
             alpha = 0.0f;
@@ -74,7 +74,7 @@ void TChCrTagName::draw_tag_frame() {
         t = (this->m_fade - this->m_slide_start) / (this->m_slide_end - this->m_slide_start);
     }
     s = calc_highlight_scale();
-    if (is_selected() != 0) {
+    if (is_selected()) {
         depth = (-2.125f);
     } else {
         depth = (0.3125f) * s + (-2.4375f);
@@ -127,7 +127,7 @@ void TChCrTagName::draw_tag_sprite() {
         t = (this->m_fade - this->m_slide_start) / (this->m_slide_end - this->m_slide_start);
     }
     s = calc_highlight_scale();
-    if (is_selected() != 0) {
+    if (is_selected()) {
         depth = (-2.4375f);
     } else {
         depth = (0.3125f) * s + (-2.75f);

@@ -29,7 +29,7 @@ void TChCrTagOccupation::draw_occupation() {
         s = m_highlight;
         break;
     }
-    if (is_selected() != 0) {
+    if (is_selected()) {
         depth = -3.375f;
     } else {
         depth = 0.3125f * s + -3.6875f;

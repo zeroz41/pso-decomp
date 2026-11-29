@@ -94,7 +94,7 @@ int TBoss4Thanks::is_player_nearby() {
     lim = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && is_player_in_boss_area(p->get_entity_id()) != 0 &&
+        if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
             xyz_distance(&p->position, &boss4_thanks_position) <= lim) {
             return 1;
         }
@@ -211,7 +211,7 @@ void *TBoss4Thanks::create() {
 }
 
 s32 TBoss4Thanks::is_door_open_and_ready() {
-    if ((is_door_open() != 0) && (was_thanks_shown() == 0)) {
+    if (is_door_open() && !was_thanks_shown()) {
         return 1;
     }
     return 0;
@@ -220,7 +220,7 @@ s32 TBoss4Thanks::is_door_open_and_ready() {
 s32 is_boss4_door_open(void) { return TBoss4Thanks::is_door_open(); }
 
 s32 TBoss4Thanks::check_ready() {
-    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || (any_player_has_listed_item() == 0)) {
+    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
         return 0;
     }
     TBoss4Thanks::dispatch_main_phase();
@@ -233,7 +233,7 @@ s32 any_player_has_listed_item(void) {
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
-        if (pl != NULL && is_player_in_boss_area(pl->get_entity_id()) != 0) {
+        if (pl != NULL && is_player_in_boss_area(pl->get_entity_id())) {
             s32 j;
             for (j = 0; j < 3; j++) {
                 const u8 *e = boss4_thanks_listed_item_table[j];

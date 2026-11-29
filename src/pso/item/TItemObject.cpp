@@ -107,7 +107,7 @@ void TItemObject::apply_use_effect() {
 }
 
 void TItemObject::use() {
-    if (is_wrapped() != 0) {
+    if (is_wrapped()) {
         unwrap();
         return;
     }
@@ -153,7 +153,7 @@ void send_star_atomizer_targets(TObjPlayer *player) {
     G_UseStarAtomizer_6x66 cmd;
     LockOnActionSlot *slot;
     s32 i;
-    if (player != NULL && player->is_local_or_split_screen() != 0 && player->lock_on_cursor != NULL) {
+    if (player != NULL && player->is_local_or_split_screen() && player->lock_on_cursor != NULL) {
         slot = player->lock_on_cursor->find_by_pos(4, 0xA);
         if (slot != NULL) {
             cmd.init_header();
@@ -171,7 +171,7 @@ void TObjPlayer::send_nearby_player_ids(f32 range) {
     s32 j;
     u16 i;
     TObjPlayer *player;
-    if (this != NULL && this->is_local_or_split_screen() != 0) {
+    if (this != NULL && this->is_local_or_split_screen()) {
         cmd.init_header();
         j = 0;
         for (i = 0; i != 4; i++) {
@@ -200,10 +200,10 @@ void handle_6x66_use_star_atomizer(G_UseStarAtomizer_6x66 *packet) {
         i = 0;
         do {
             target = get_player_by_client_id(packet->target_client_ids[i]);
-            if (target != NULL && target->is_actor_dead() == 0) {
+            if (target != NULL && !target->is_actor_dead()) {
                 if (user->get_floor() == target->get_floor()) {
                     target->set_hp_clamped(target->get_hpmax());
-                    if (is_current_area_item_enabled() != 0) {
+                    if (is_current_area_item_enabled()) {
                         if (i == 0) {
                             spawn_particle_effect(&target->body_center, 0x19);
                         }

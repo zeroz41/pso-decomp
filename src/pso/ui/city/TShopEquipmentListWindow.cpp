@@ -212,12 +212,12 @@ void TShopEquipmentListWindow::handle_selection() {
         }
         this->last_cursor = i;
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         set_state(3);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
-    if (is_decide_pressed() != 0) {
+    if (is_decide_pressed()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
         case 0:
@@ -244,7 +244,7 @@ void TShopEquipmentListWindow::handle_selection() {
 }
 
 void TShopEquipmentListWindow::handle_select() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xB, 1);
         this->item_list->clear_decided();
         this->TShopWindowBase::set_state(1);
@@ -252,7 +252,7 @@ void TShopEquipmentListWindow::handle_select() {
 }
 
 void TShopEquipmentListWindow::handle_confirm() {
-    if (is_message_ready() != 0 && (is_decide_pressed() != 0 || is_cancel_pressed() != 0)) {
+    if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xB, 1);
         this->item_list->clear_decided();
         this->TShopWindowBase::set_state(1);
@@ -281,7 +281,7 @@ void TShopEquipmentListWindow::open_menu_window() {
 
 void TShopEquipmentListWindow::handle_buy_confirm() {
     s32 r;
-    if (confirm_menu != NULL && confirm_menu->is_decided() != 0) {
+    if (confirm_menu != NULL && confirm_menu->is_decided()) {
         r = confirm_menu->get_selected_value();
         if (r == 0) {
             if (item_list != NULL) {
@@ -298,7 +298,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
                 }
                 send_6x25_equip_item(reinterpret_cast<TObjPlayer *>(player), it.id, 0);
                 update_list(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();
@@ -315,7 +315,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
                 it.set_stack_count(1);
                 try_buy_item(player, &it);
                 update_list(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();
@@ -325,7 +325,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
             set_state(0);
         }
     }
-    if (confirm_menu != NULL && confirm_menu->is_cancelled() != 0) {
+    if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
         if (item_list != NULL) {
             s32 i = item_list->get_cursor_value();
             TItemData it = stock[i];
@@ -333,7 +333,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
             it.set_stack_count(1);
             try_buy_item(player, &it);
             update_list(&stock[i]);
-            if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+            if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                 mark_shop_weapon_sold_out(i, get_split_screen_slot());
             }
             item_list->save_cursor_selection();
@@ -348,7 +348,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
     s32 r;
     s32 i;
     f32 sc;
-    if (confirm_menu != NULL && confirm_menu->is_decided() != 0) {
+    if (confirm_menu != NULL && confirm_menu->is_decided()) {
         r = confirm_menu->get_selected_value();
         if (r == 0 && item_list != NULL) {
             if (can_equip != 0) {
@@ -365,7 +365,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
                 c.set_stack_count(1);
                 try_buy_item(player, &c);
                 update_list(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                     mark_shop_weapon_sold_out(i, get_split_screen_slot());
                 }
                 confirm_menu->close();
@@ -379,7 +379,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
             set_state(0);
         }
     }
-    if (confirm_menu != NULL && confirm_menu->is_cancelled() != 0) {
+    if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
         confirm_menu->close();
         confirm_menu = NULL;
         set_state(0);

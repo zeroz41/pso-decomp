@@ -37,7 +37,7 @@ void TChCrLoadGmNjReq::update_model_load() {
         if (request != NULL) {
             load_timer = 0x12C;
         }
-    } else if (is_bml_loaded(loaded_bml) != 0) {
+    } else if (is_bml_loaded(loaded_bml)) {
         bml_model = get_bml_model(loaded_bml, 0);
         *model_out = bml_model;
         if (bml_model != NULL) {
@@ -54,7 +54,7 @@ void TChCrLoadGmNjReq::update_model_load() {
 void TChCrLoadGmNjReq::start_character_load_task() {
     BmlResource *request;
 
-    if ((tmp_buf_is_free() != 0) && (this->try_acquire_slot() != 0)) {
+    if (tmp_buf_is_free() && (this->try_acquire_slot() != 0)) {
         request = static_cast<BmlResource *>(::operator new(sizeof(BmlResource)));
         if (request != NULL) {
             request = init_bin_model_request(request, 6, model_ids, &model_ids[1], NULL, NULL, get_character_load_buffer(load_slot));

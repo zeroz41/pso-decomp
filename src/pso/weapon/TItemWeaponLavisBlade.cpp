@@ -8,7 +8,7 @@
 
 
 void TItemWeaponLavisBlade::emit_marker_effects() {
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         drain_owner_hp_fraction(0.05f);
         launch_rare_weapon_special(0, 1, 1.1666666f);
         return;

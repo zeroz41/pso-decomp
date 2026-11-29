@@ -110,7 +110,7 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
     if (it == NULL) {
         return;
     }
-    if (TItemDrop::can_drop() == 0 && it->is_rare_item() != 0) {
+    if (!TItemDrop::can_drop() && it->is_rare_item()) {
         it->init();
         return;
     }
@@ -576,7 +576,7 @@ void TItemDrop::roll_armor_bonuses(TItemData *item) {
 
 void TItemDrop::roll_weapon_special(TItemData *item, s32 area) {
     u8 *stars;
-    if (item->data1.data_u8[0] == 0 && item->is_rare_item() == 0) {
+    if (item->data1.data_u8[0] == 0 && !item->is_rare_item()) {
         stars = common_probability_table->special_stars;
         if (stars[area] != 0 && roll_channel_below(100, 9) < common_probability_table->special_chance[area]) {
             item->data1.data_u8[4] = roll_weapon_special_for_stars((u8)(s32)((f32)stars[area] * roll_table_ratio(10)));
@@ -588,7 +588,7 @@ void TItemDrop::set_flag(TItemData *item) {
     u8 special;
 
     if ((TItemDrop::is_enabled() == 1) && (item->data1.data_u8[0] == 0)) {
-        if (item->is_rare_item() != 0) {
+        if (item->is_rare_item()) {
             item->data1.data_u8[4] = (u8) (item->data1.data_u8[4] | item_unidentified_flag);
             return;
         }

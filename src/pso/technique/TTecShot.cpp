@@ -165,14 +165,14 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     this->collisionBody.offset.x = 0.0f;
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
-    if (this->source->get_entity_id() < 4U && ((TObjPlayer *)this->source)->pk_state.is_enabled() != 0) {
+    if (this->source->get_entity_id() < 4U && ((TObjPlayer *)this->source)->pk_state.is_enabled()) {
         this->collisionBody.offset.z = (-1e+01f);
     }
     this->collisionBody.radius = 5.0f;
     this->collisionBody.half_width = 1.0f;
     this->collisionBody.shape = 1;
     if (this->source->get_entity_id() < 4U) {
-        if (((TObjPlayer *)this->source)->pk_state.is_enabled() != 0) {
+        if (((TObjPlayer *)this->source)->pk_state.is_enabled()) {
             this->collisionBody.flags = 0x40007;
         } else {
             this->collisionBody.flags = 0x40107;
@@ -226,14 +226,14 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     this->collisionBody.offset.x = 0.0f;
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
-    if (this->source->get_entity_id() < 4U && ((TObjPlayer *)this->source)->pk_state.is_enabled() != 0) {
+    if (this->source->get_entity_id() < 4U && ((TObjPlayer *)this->source)->pk_state.is_enabled()) {
         this->collisionBody.offset.z = (-1e+01f);
     }
     this->collisionBody.radius = 5.0f;
     this->collisionBody.half_width = 1.0f;
     this->collisionBody.shape = 1;
     if (this->source->get_entity_id() < 4U) {
-        if (((TObjPlayer *)this->source)->pk_state.is_enabled() != 0) {
+        if (((TObjPlayer *)this->source)->pk_state.is_enabled()) {
             this->collisionBody.flags = 0x40007;
         } else {
             this->collisionBody.flags = 0x40107;

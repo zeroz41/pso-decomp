@@ -36,7 +36,7 @@ s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
     Vec sphereMax;
     calc_box_bounds(corners, &boxMin, &boxMax);
     calc_sphere_bounds(sphere, &sphereMin, &sphereMax);
-    if (test_aabb_overlap(&boxMin, &boxMax, &sphereMin, &sphereMax) != 0) {
+    if (test_aabb_overlap(&boxMin, &boxMax, &sphereMin, &sphereMax)) {
         BoxFaces faces = *box_faces();
         Vec normals[6];
         BoxFaces adjacentFaces = *box_adjacent();

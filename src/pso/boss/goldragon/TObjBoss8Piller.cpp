@@ -36,7 +36,7 @@ extern "C" {
 void TObjBoss8Piller::render() {
     NJS_OBJECT *model;
 
-    if (is_any_teammate_in_state() == 0) {
+    if (!is_any_teammate_in_state()) {
         if (is_split_screen()) {
             model = TObjBoss8Piller::shared_resource->models[2].model;
         } else {

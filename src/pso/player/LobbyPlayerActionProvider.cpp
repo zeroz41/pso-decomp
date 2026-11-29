@@ -249,10 +249,10 @@ int LobbyPlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s
 }
 
 const s32 *LobbyPlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
-    if (is_valid_body_type(body_type) == 0) {
+    if (!is_valid_body_type(body_type)) {
         return NULL;
     }
-    if (is_valid_motion_type(motion_type) != 0) {
+    if (is_valid_motion_type(motion_type)) {
         return town_player_motion_clip_index_tables[body_type][motion_type];
     }
     return NULL;
@@ -260,7 +260,7 @@ const s32 *LobbyPlayerActionProvider::get_motion_files(s32 body_type, s32 motion
 
 const TObjMotionAction *LobbyPlayerActionProvider::get_motion_actions(s32 body_type, s32) {
     s32 gender = get_gender(body_type);
-    if (is_valid_body_type(gender) != 0) {
+    if (is_valid_body_type(gender)) {
         return *lobby_action_tables[gender];
     }
     return NULL;

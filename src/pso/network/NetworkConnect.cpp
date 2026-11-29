@@ -156,7 +156,7 @@ s32 connect_pppoe(s32 *out_value) {
     state = -1;
     do {
         cancel = 0;
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0 ||
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
             keyboard_read_key_checked(0x4C) != 0) {
             cancel = 1;
             result = 0x10;
@@ -345,13 +345,13 @@ void flush_pending_flags() {
 
     connect_pending_flags &= 0xFFFFFFFE;
     teardown_dns();
-    if (is_dhcp_selected() != 0) {
+    if (is_dhcp_selected()) {
         if (connect_pending_flags & 0x10) {
             DHCP_release((s16) lobby_net_session_id, lobby_local_ip_addr, 3);
             connect_pending_flags &= 0xFFFFFFEF;
             dhcp_stop();
         }
-    } else if (is_pppoe_selected() != 0) {
+    } else if (is_pppoe_selected()) {
         if (lobby_net_session_id != -1) {
             if_down(((s16) lobby_net_session_id), 0);
             stop.wait = 0;
@@ -408,10 +408,10 @@ s32 run_connect_sequence() {
         if (ok != 0) {
             return 0xE;
         }
-        if (is_dhcp_selected() != 0) {
+        if (is_dhcp_selected()) {
             lobby_net_session_id = id;
             r = apply_dhcp_network_config(&netmask);
-        } else if (is_pppoe_selected() != 0) {
+        } else if (is_pppoe_selected()) {
             r = connect_pppoe(&netmask);
         } else {
             lobby_net_session_id = id;
@@ -715,7 +715,7 @@ s32 connect_modem(s32 idx, s16 id) {
     cfg.transport_settings[2] = 0;
     cfg.transport_settings[3] = 3;
     cfg.transport_settings[4] = 1;
-    if (is_tone_dialing() != 0) {
+    if (is_tone_dialing()) {
         cfg.modem.type = 0;
     } else {
         cfg.modem.type = 1;
@@ -750,7 +750,7 @@ s32 connect_modem(s32 idx, s16 id) {
     countdown = 0;
     do {
         if (countdown == 0) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) != 0 ||
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
                 keyboard_read_key_checked(0x4C) != 0) {
                 cancel = 1;
                 result = 0x10;
@@ -820,7 +820,7 @@ s32 connect_with_any_phone_number(s32 id) {
         strncpy(name, get_modem_phone_number(phone_number_index), sizeof(name));
         if (name[0] != 0) {
             result = connect_modem(phone_number_index, id);
-            if (should_try_next_phone_number(result) == 0) {
+            if (!should_try_next_phone_number(result)) {
                 return result;
             }
         }

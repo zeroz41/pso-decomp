@@ -216,11 +216,11 @@ void TItemReverseTech::run_task() {
 
     activate_camera_mode(9);
     set_active_camera_pose(&eye, &at);
-    if (part_one != NULL && part_one->all_parents_unqueued_for_destruction() == 0) {
+    if (part_one != NULL && !part_one->all_parents_unqueued_for_destruction()) {
         part_one = NULL;
         part_two = new TItemReverseTechPart2(this, texture_list);
     }
-    if (part_two != NULL && part_two->all_parents_unqueued_for_destruction() == 0) {
+    if (part_two != NULL && !part_two->all_parents_unqueued_for_destruction()) {
         part_two = NULL;
         queue_destruction();
     }

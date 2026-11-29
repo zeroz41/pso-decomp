@@ -37,19 +37,19 @@ void TObjCollidable::disable_all_bodies() { clear_bodies_collision_flag(bodies, 
 void TObjCollidable::enable_all_bodies() { set_bodies_collision_flag(bodies, body_count); }
 
 s32 TObjCollidable::test_body_flag(s32 index, u16 client) {
-    if (is_body_flag_valid(index, client) != 0) {
+    if (is_body_flag_valid(index, client)) {
         return body_flags[index].test_flags_any(1 << client);
     }
     return 0;
 }
 void TObjCollidable::clear_body_flag(s32 index, u16 client) {
-    if (is_body_flag_valid(index, client) != 0) {
+    if (is_body_flag_valid(index, client)) {
         body_flags[index].clear(1 << client);
     }
 }
 
 void TObjCollidable::set_body_flag(s32 index, u16 client) {
-    if (is_body_flag_valid(index, client) != 0) {
+    if (is_body_flag_valid(index, client)) {
         body_flags[index].set(1 << client);
     }
 }

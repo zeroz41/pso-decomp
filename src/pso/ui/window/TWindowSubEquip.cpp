@@ -78,12 +78,12 @@ void TWindowSubEquip::run_task() {
         this->state = 2U;
     case 2:
         update();
-        if (this->equip_list->is_cancelled() != 0) {
+        if (this->equip_list->is_cancelled()) {
             this->parent->on_submenu_closed();
             this->state = 6U;
             return;
         }
-        if (this->equip_list->is_decided() != 0) {
+        if (this->equip_list->is_decided()) {
             this->state = 3U;
         }
         break;
@@ -96,23 +96,23 @@ void TWindowSubEquip::run_task() {
         this->state = 4U;
     case 4:
         update_displayed_item();
-        if (this->equip_kind_list->is_cancelled() != 0) {
+        if (this->equip_kind_list->is_cancelled()) {
             this->state = 1U;
             return;
         }
-        if (this->equip_kind_list->is_decided() != 0) {
+        if (this->equip_kind_list->is_decided()) {
             this->state = 5U;
             return;
         }
         break;
     case 5:
-        if ((test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 3U;
             return;
         }
         TObjPlayer *selected_player;
-        if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) && (TWindowSubItem::is_usable(selected_player) != 0)) {
+        if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) && TWindowSubItem::is_usable(selected_player)) {
             apply_slot_selection();
             this->state = 1U;
         }

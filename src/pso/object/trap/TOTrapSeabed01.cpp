@@ -358,8 +358,8 @@ int TOTrapSeabed01::deliver_attack_hits(f32) {
     TObjChara *chara;
     for (i = 0; i < 16; i++) {
         chara = TObjPlayer::get_battle_param(i);
-        if (TObjCollidable::is_valid_and_active(chara) != 0 &&
-            chara->check_value_equals(TObjPlayer_name) != 0) {
+        if (TObjCollidable::is_valid_and_active(chara) &&
+            chara->check_value_equals(TObjPlayer_name)) {
             chara->receive_direct_attack(this, payload, NULL, -1, -1);
             if (payload.kind < 5) {
                 chara->apply_knockback_from_attacker(this, 0.0f);
@@ -408,7 +408,7 @@ void TOTrapSeabed01::release_trapped_player() {
         if (target != NULL) {
             held = get_player_by_client_id(target->get_entity_id());
             if (held != NULL) {
-                if (held->check_player_flag1() != 0) {
+                if (held->check_player_flag1()) {
                     send_release_hold(held);
                 }
                 obj_clear_flag30_20000(held);
@@ -416,7 +416,7 @@ void TOTrapSeabed01::release_trapped_player() {
         }
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
         held = get_player_by_client_id(local_client_id);
-        if (held != NULL && held->check_player_flag1() != 0) {
+        if (held != NULL && held->check_player_flag1()) {
             send_release_hold(held);
         }
     }

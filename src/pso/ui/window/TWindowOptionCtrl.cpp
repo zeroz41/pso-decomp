@@ -156,9 +156,9 @@ void TWindowOptionCtrl::run_task() {
         main_menu->clear_flag_and_release();
         state = 2;
     case 2:
-        if (main_menu->is_cancelled() != 0) {
+        if (main_menu->is_cancelled()) {
             state = 0x1B;
-        } else if (main_menu->is_decided() != 0) {
+        } else if (main_menu->is_decided()) {
             state = main_menu->get_selected_value();
         }
         break;
@@ -169,7 +169,7 @@ void TWindowOptionCtrl::run_task() {
         }
         state = 4;
     case 4:
-        if (option_menu->is_cancelled() != 0) {
+        if (option_menu->is_cancelled()) {
             state = 1;
         }
         if (handle_input(option_menu->update_selected_item()) != 0) {
@@ -184,7 +184,7 @@ void TWindowOptionCtrl::run_task() {
         }
         state = 6;
     case 6:
-        if (sub_menu->is_cancelled() != 0) {
+        if (sub_menu->is_cancelled()) {
             if (flags & 2) {
                 start_music_crossfade(0x1E);
                 flags &= ~2;
@@ -197,7 +197,7 @@ void TWindowOptionCtrl::run_task() {
                 break;
             }
         }
-        if (sub_menu->is_decided() != 0) {
+        if (sub_menu->is_decided()) {
             apply_and_close(sub_menu->get_selected_value());
             sub_menu->clear_flag_and_release();
         }
@@ -210,7 +210,7 @@ void TWindowOptionCtrl::run_task() {
         state = 8;
     case 8:
         sound_mode = option_menu->update_selected_item();
-        if (option_menu->is_cancelled() != 0) {
+        if (option_menu->is_cancelled()) {
             state = 1;
         }
         break;
@@ -221,11 +221,11 @@ void TWindowOptionCtrl::run_task() {
         }
         state = 0xA;
     case 10:
-        if (sound_balance_window->is_cancelled() != 0) {
+        if (sound_balance_window->is_cancelled()) {
             s16 b = sound_balance_window->get_sound_effect_gain();
             set_sound_balance(sound_balance_window->get_music_gain(), b);
             state = 1;
-        } else if (sound_balance_window->is_active() != 0) {
+        } else if (sound_balance_window->is_active()) {
             s16 b = sound_balance_window->get_sound_effect_gain();
             set_sound_balance(sound_balance_window->get_music_gain(), b);
             state = 1;
@@ -249,7 +249,7 @@ void TWindowOptionCtrl::run_task() {
         }
         break;
     case 13:
-        if (snap_shot_window->is_done() != 0) {
+        if (snap_shot_window->is_done()) {
             state = 1;
         }
         break;
@@ -295,9 +295,9 @@ void TWindowOptionCtrl::run_task() {
         sub_menu->clear_flag_and_release();
         state = 0x11;
     case 17:
-        if (sub_menu->is_cancelled() != 0) {
+        if (sub_menu->is_cancelled()) {
             state = 1;
-        } else if (sub_menu->is_decided() != 0) {
+        } else if (sub_menu->is_decided()) {
             state = sub_menu->get_selected_value();
         }
         break;
@@ -309,7 +309,7 @@ void TWindowOptionCtrl::run_task() {
         state = 0x13;
     case 19:
         set_udp_option(option_menu->update_selected_item());
-        if (option_menu->is_cancelled() != 0) {
+        if (option_menu->is_cancelled()) {
             state = 0x10;
         }
         break;
@@ -318,10 +318,10 @@ void TWindowOptionCtrl::run_task() {
         state = 0x17;
         break;
     case 22:
-        if (confirm_menu->is_cancelled() != 0) {
+        if (confirm_menu->is_cancelled()) {
             state = 0x10;
         }
-        if (confirm_menu->is_decided() != 0) {
+        if (confirm_menu->is_decided()) {
             state = 0x17;
         }
         break;
@@ -339,9 +339,9 @@ void TWindowOptionCtrl::run_task() {
         sub_menu->open();
         state = 0x18;
     case 24:
-        if (yes_no_window->is_cancelled() != 0) {
+        if (yes_no_window->is_cancelled()) {
             state = 0x10;
-        } else if (yes_no_window->is_child_visible() != 0) {
+        } else if (yes_no_window->is_child_visible()) {
             if (yes_no_window->get_selected_value() == 0) {
                 if (sub_menu->get_selected_value() == 0x14) {
                     dial_selection = 1;
@@ -361,8 +361,8 @@ void TWindowOptionCtrl::run_task() {
         main_menu->open();
         state = 0x1A;
     case 26:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) != 0 ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 6) != 0) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = 1;
         }
@@ -413,8 +413,8 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
     list->set_flag70_bit100();
     idx = 0;
     do {
-        if (is_music_flag_unlocked_stub(idx) != 0) {
-            if (check_flag_index_set(idx) == 0) {
+        if (is_music_flag_unlocked_stub(idx)) {
+            if (!check_flag_index_set(idx)) {
                 add_gray_text_entry(list, (const char *)("?????"), 0x26, idx);
             } else {
                 list->add_text_entry(get_option_table_entry(idx), 0x26, idx);

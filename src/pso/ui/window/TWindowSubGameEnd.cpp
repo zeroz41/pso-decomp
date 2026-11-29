@@ -43,11 +43,11 @@ void TWindowSubGameEnd::run_task() {
     switch (state) {
     case 0:
     case 1:
-        if (yes_no_window->is_cancelled() != 0) {
+        if (yes_no_window->is_cancelled()) {
             parent_menu->on_submenu_closed();
             return;
         }
-        if (yes_no_window->is_child_visible() != 0) {
+        if (yes_no_window->is_child_visible()) {
             slot = yes_no_window->get_selected_value();
             if (slot == 0) {
                 if (window_sub_game_end_active_flag != 1) {

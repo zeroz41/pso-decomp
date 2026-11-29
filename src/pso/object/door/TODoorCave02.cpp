@@ -109,7 +109,7 @@ void TODoorCave02::draw_light(NJS_OBJECT *node) {
 }
 
 void TODoorCave02::render() {
-    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f) != 0) {
+    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);

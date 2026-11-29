@@ -46,8 +46,8 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
             if (obj == 0) {
                 break;
             }
-            if (obj_is_hit_receivable(obj) != 0 && obj != this->owner &&
-                is_target_eligible(obj->actorFlags) != 0 &&
+            if (obj_is_hit_receivable(obj) && obj != this->owner &&
+                is_target_eligible(obj->actorFlags) &&
                 !(fabs_float(pos.y - obj->body_center.y) > 3e+01f)) {
                 ok = 1;
                 if (history != 0 && attack_target_history_add(history, obj) == 0) {
@@ -167,7 +167,7 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     Vec d;
     f32 k;
     m_name = TObjEneBm9Mericarol_Bomb::class_name;
-    if (TObjEneDD::check_v2_mode() != 0) {
+    if (TObjEneDD::check_v2_mode()) {
         attack.kind = 5;
     } else {
         switch (owner->get_phase()) {

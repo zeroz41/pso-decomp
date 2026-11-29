@@ -75,7 +75,7 @@ void TItemProArmorParticle::update_equipped() {
         area = get_current_floor_area();
         if (area != last_area) {
             last_area = area;
-            if (is_item_area_enabled(area) != 0) {
+            if (is_item_area_enabled(area)) {
                 create_effect(tl_05, get_item_id(), get_owner_client(), particle_id);
             }
         }
@@ -130,8 +130,8 @@ void TItemEffArmorParticle::run_task() {
         if (player != NULL) {
             if (item != NULL) {
                 if (item->get_mode() == 2) {
-                    if (player->test_actor_flags(0x800) == 0) {
-                        if (item->is_hidden() == 0) {
+                    if (!player->test_actor_flags(0x800)) {
+                        if (!item->is_hidden()) {
                             particle->clear_active_flag();
                         } else {
                             goto enable_particle;

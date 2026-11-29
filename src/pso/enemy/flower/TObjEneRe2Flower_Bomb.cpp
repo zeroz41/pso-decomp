@@ -57,8 +57,8 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
             if (p == 0) {
                 break;
             }
-            if (obj_is_hit_receivable(p) != 0 && p != this->owner &&
-                is_target_eligible(p->actorFlags) != 0 &&
+            if (obj_is_hit_receivable(p) && p != this->owner &&
+                is_target_eligible(p->actorFlags) &&
                 !(fabs_float(start_position.y - p->body_center.y) > 30.0f)) {
                 ok = 1;
                 if (history != 0 && attack_target_history_add(history, p) == 0) {

@@ -194,7 +194,7 @@ void TODoorJungleMain::update_door_switch_state() {
         if (switch_count > 0 && switch_count != prev) {
             play_sound_effect(0x4C123, &position, 0, 0);
         }
-        if (switch_count == 3 && is_any_player_near(this) != 0) {
+        if (switch_count == 3 && is_any_player_near(this)) {
             door_flags |= 1;
         } else {
             door_flags &= ~1;

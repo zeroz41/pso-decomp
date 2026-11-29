@@ -60,7 +60,7 @@ void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player) {
     };
     const u8 *entry = entry_code_pairs[index];
     *first = *entry++;
-    if (*first == 0x1A && TWindowKeyBoardHard::test_card_flag_2(player) != 0) {
+    if (*first == 0x1A && TWindowKeyBoardHard::test_card_flag_2(player)) {
         *first = 0x1B;
     }
     *second = *entry;
@@ -71,7 +71,7 @@ void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player) {
 // The trade lists' enable step, the reverse of deactivate.
 void TWindowMenuIconLine::activate() {
     if (status_display != NULL) {
-        if (is_decided() != 0) {
+        if (is_decided()) {
             status_display->set_state(2);
         } else {
             status_display->set_state(1);
@@ -99,7 +99,7 @@ void TWindowMenuIconLine::clamp_selection_to_valid_entry() {
             return;
         }
         e = (TWindowLayoutEntry *)get_array_entry(saved_cursor);
-        while (e->is_flag_4_set() == 0) {
+        while (!e->is_flag_4_set()) {
             saved_cursor = saved_cursor - 1;
             e = (TWindowLayoutEntry *)get_array_entry(saved_cursor);
         }
@@ -220,7 +220,7 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
             if (value > 0) {
                 row = (ItemListRow *)get_array_entry(entry_count);
                 row->setup_stat_line(get_localized_text_entry(0x10, stat + 0x13), value, item);
-                if ((gray_out != 0) && ((is_current_area_item_enabled() == 0) || (is_boss_area() != 0))) {
+                if ((gray_out != 0) && (!is_current_area_item_enabled() || is_boss_area())) {
                     row->flags |= 0x80;
                 }
                 entry_count++;
@@ -231,7 +231,7 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
 
 void TWindowMenuIconLine::advance_all_entries(s32 play_sound) {
     s32 i;
-    if (static_cast<ItemListRow *>(get_array_entry(cursor))->is_flag80_set() == 0) {
+    if (!static_cast<ItemListRow *>(get_array_entry(cursor))->is_flag80_set()) {
         if (play_sound != 0) {
             play_sound_effect(0x52D01, 0, 0, 0);
         }
@@ -246,7 +246,7 @@ void TWindowMenuIconLine::refresh_selected_entry(s32 play_sound) {
     ItemListRow *entry;
 
     entry = static_cast<ItemListRow *>(get_array_entry(cursor));
-    if (entry->is_flag80_set() == 0) {
+    if (!entry->is_flag80_set()) {
         if (play_sound != 0) {
             play_sound_effect(0x52D01, 0, 0, 0);
         }
@@ -389,7 +389,7 @@ void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s3
 }
 
 void TWindowMenuIconLine::set_flag4() {
-    if (!(this->state_flags & 8) && (is_decided() == 0)) {
+    if (!(this->state_flags & 8) && !is_decided()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u16) (this->state_flags | 4);
     }
@@ -398,7 +398,7 @@ void TWindowMenuIconLine::set_flag4() {
 void TWindowMenuIconLine::handle_open() {
     TWindowLayoutEntry *entry;
     entry = static_cast<TWindowLayoutEntry *>(get_array_entry(this->cursor));
-    if ((entry->is_flag_4_set() == 0) || (entry->is_flag80_set() != 0)) {
+    if (!entry->is_flag_4_set() || entry->is_flag80_set()) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
@@ -427,7 +427,7 @@ void TWindowMenuIconLine::move_cursor_next() {
         if (candidate == (s16) this->cursor) {
             return;
         }
-        if (is_entry_selectable(candidate) != 0) {
+        if (is_entry_selectable(candidate)) {
             this->cursor = candidate;
             return;
         }
@@ -450,7 +450,7 @@ void TWindowMenuIconLine::move_cursor() {
         if (candidate == (s16) this->cursor) {
             return;
         }
-        if (is_entry_selectable(candidate) != 0) {
+        if (is_entry_selectable(candidate)) {
             this->cursor = candidate;
             return;
         }
@@ -462,7 +462,7 @@ void TWindowMenuIconLine::set_cursor_index(s16 index) {
         if (index >= entry_capacity) {
             return;
         }
-        while (is_entry_selectable(index) == 0) {
+        while (!is_entry_selectable(index)) {
             if (index > 0) {
                 index -= 1;
                 continue;
@@ -636,29 +636,29 @@ void TWindowMenuIconLine::run_task() {
     ControllerInputContext *pad;
     ControllerInputContext *context;
     controller_index = is_player_input_active(((s32) this->client_index));
-    if ((this->is_input_disabled() == 0) && (this->is_decided() == 0) && (this->is_open_and_unblocked() != 0)) {
+    if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
-            if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor();
             }
-            if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_cursor_next();
             }
         } else {
             pad = &controller_input_state.controllers[controller_index];
-            if ((test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor();
             }
-            if ((test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) != 0) || (test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[controller_index];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->handle_open();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->set_flag4();
         }
     }
@@ -711,7 +711,7 @@ char *TWindowMenuInfomation::find_entry_value_by_id(s32 key) {
     LabelValueRow *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (LabelValueRow *)get_array_entry(i);
-        if (e != NULL && e->is_flag_4_set() != 0 && key == e->get_entry_id()) {
+        if (e != NULL && e->is_flag_4_set() && key == e->get_entry_id()) {
             return e->label;
         }
     }
@@ -722,7 +722,7 @@ void TWindowMenuInfomation::mark_entry_by_id(s32 entry_id) {
     LabelValueRow *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (LabelValueRow *)get_array_entry(i);
-        if (e != 0 && e->is_flag_4_set() != 0 && entry_id == e->get_entry_id()) {
+        if (e != 0 && e->is_flag_4_set() && entry_id == e->get_entry_id()) {
             e->flags |= 1;
             e->color = -1;
         }
@@ -733,7 +733,7 @@ void TWindowMenuInfomation::disable_entry_by_id(s32 id) {
     LabelValueRow *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (LabelValueRow *)get_array_entry(i);
-        if (e != 0 && e->is_flag_4_set() != 0 && id == e->get_entry_id()) {
+        if (e != 0 && e->is_flag_4_set() && id == e->get_entry_id()) {
             e->flags &= 0xFFFE;
             e->color = 0xFF909090;
         }
@@ -744,7 +744,7 @@ void TWindowMenuInfomation::set_entry_string_by_id(const char *string, s32 entry
     LabelValueRow *e;
     for (i = 0; i < entry_capacity; i++) {
         e = (LabelValueRow *)get_array_entry(i);
-        if (e != 0 && e->is_flag_4_set() != 0 && entry_id == e->get_entry_id()) {
+        if (e != 0 && e->is_flag_4_set() && entry_id == e->get_entry_id()) {
             e->set_string(string);
         }
     }

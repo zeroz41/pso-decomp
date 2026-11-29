@@ -127,19 +127,19 @@ inline TItemHeapObject::~TItemHeapObject() {}
 TItemMagSub::~TItemMagSub() {}
 
 void TItemMagSub::run_task() {
-    if (test_flags(0x80) != 0) {
+    if (test_flags(0x80)) {
         queue_destruction();
         return;
     }
-    if (item->is_owner_frozen() != 0 || item->is_inactive() != 0) {
+    if (item->is_owner_frozen() || item->is_inactive()) {
         return;
     }
-    if (owner->is_in_fixed_pose() != 0) {
+    if (owner->is_in_fixed_pose()) {
         update_special_pose();
         return;
     }
     material_parameters[0] = owner->render_material_state.get_alpha();
-    if (test_flags(8) != 0) {
+    if (test_flags(8)) {
         update_transition();
     } else {
         update_follow();
@@ -164,9 +164,9 @@ void TItemMagSub::update_follow() {
         } else {
             owner->get_anim_node_position(motion->joint_index, &target);
         }
-        if (test_flags(2) != 0) {
+        if (test_flags(2)) {
             VecCopy(&follow_anchor, &target);
-        } else if (test_flags(0x10) != 0) {
+        } else if (test_flags(0x10)) {
             lerp_follow_anchor(&target, &follow_anchor, &item_mag_follow_scale);
         } else {
             lerp_follow_anchor(&target, &follow_anchor, &motion->follow_scale);
@@ -325,7 +325,7 @@ void TItemMagSub::apply_placement_matrix() {
     s32 heading;
 
     post_translate_matrix(&follow_anchor.x);
-    if (owner->is_in_fixed_pose() != 0) {
+    if (owner->is_in_fixed_pose()) {
         heading = resolve_owner_heading();
         rotate_matrix_y(NULL, heading);
     } else {
@@ -342,7 +342,7 @@ void TItemMagSub::apply_placement_matrix() {
 }
 
 s32 TItemMagSub::get_world_position(Vec *output) {
-    if (item->is_owner_frozen() == 0 && output != NULL) {
+    if (!item->is_owner_frozen() && output != NULL) {
         push_matrix_from(&identity_matrix);
         apply_placement_matrix();
         Vec origin = mag_sub_local_origin;
@@ -388,7 +388,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
 
     for (i = 0; i != 2; i++) {
         state = &oscillations[i];
-        if (state->is_disabled() == 0 && drawn_node == state->node_index()) {
+        if (!state->is_disabled() && drawn_node == state->node_index()) {
             if (state->uses_x() != 0) {
                 rotate_matrix_x(NULL, state->get_angle());
             } else if (state->uses_y() != 0) {
@@ -399,7 +399,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
         }
     }
     if (drawn_node == node_ids[selected_node]) {
-        if (test_flags(0x20) == 0) {
+        if (!test_flags(0x20)) {
             model_render_flags |= 0x10;
             set_constant_material((const NJS_ARGB *)material_parameters);
             begin_effect_render();
@@ -408,7 +408,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
         if (selected_node != 2) {
             selected_node++;
         }
-    } else if (test_flags(0x20) != 0) {
+    } else if (test_flags(0x20)) {
         end_effect_render();
         copy_argb(&model_material_color, &saved_model_draw_color);
         model_render_flags = saved_model_render_flags;
@@ -490,11 +490,11 @@ void TItemMagGrowEff::run_task() {
     TItemMagSub *active;
 
     particle = effect;
-    if (particle != NULL && particle->all_parents_unqueued_for_destruction() == 0) {
+    if (particle != NULL && !particle->all_parents_unqueued_for_destruction()) {
         effect = NULL;
     }
     sub = mag;
-    if (sub != NULL && sub->all_parents_unqueued_for_destruction() == 0) {
+    if (sub != NULL && !sub->all_parents_unqueued_for_destruction()) {
         mag = NULL;
     }
     if (effect != NULL && (active = mag, active != NULL)) {

@@ -862,7 +862,7 @@ s32 load_all_floor_enemy_sets() {
     floor = 0;
     do {
         if ((get_floor_map_selection(floor, &stack) == 1) && (stack.area >= 0)) {
-            if (is_area_transfer_pending() != 0) {
+            if (is_area_transfer_pending()) {
                 return 0;
             }
             load_area_enemy_set(floor, stack.area, stack.terrain, stack.entities);
@@ -880,7 +880,7 @@ s32 load_all_floor_object_sets() {
     floor = 0;
     do {
         if ((get_floor_map_selection(floor, &stack) == 1) && (stack.area >= 0)) {
-            if (is_area_transfer_pending() != 0) {
+            if (is_area_transfer_pending()) {
                 return 0;
             }
             load_area_object_set(floor, stack.area, stack.terrain, stack.entities);

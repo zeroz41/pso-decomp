@@ -127,7 +127,7 @@ void TWindowMainMenu::handle_menu_selection() {
             create_submenu(id);
             return;
         }
-        if (node->is_flag_set() != 0) {
+        if (node->is_flag_set()) {
             if (submenu_depth <= 0) {
                 close_main_menu();
                 return;
@@ -355,7 +355,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
         if (get_main_phase() != MAIN_PHASE_ONLINE) {
             *id += 1;
             *enabled = 0;
-        } else if (is_trade_range_bit_set(local_client_id) == 0) {
+        } else if (!is_trade_range_bit_set(local_client_id)) {
             *enabled = 0;
         }
         break;
@@ -395,7 +395,7 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
 }
 
 void TWindowMainMenu::update_keyboard_card_state() {
-    if (test_keyboard_card_flag4(client_index) != 0) {
+    if (test_keyboard_card_flag4(client_index)) {
         selected_slot = 0;
         return;
     }

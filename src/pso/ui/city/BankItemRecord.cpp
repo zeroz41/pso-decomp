@@ -8,17 +8,17 @@ void BankItemRecord::sort_records(s32 count, s32 key) {
         for (j = i + 1; j < count; j++) {
             switch (key) {
             case 0:
-                if (item_class_greater(&this[i], &this[j]) != 0) {
+                if (item_class_greater(&this[i], &this[j])) {
                     this[i].swap_item_data(&this[j]);
                 }
                 break;
             case 1:
-                if (item_type_greater(&this[i], &this[j]) != 0) {
+                if (item_type_greater(&this[i], &this[j])) {
                     this[i].swap_item_data(&this[j]);
                 }
                 break;
             case 2:
-                if (item_code_greater(&this[i], &this[j]) != 0) {
+                if (item_code_greater(&this[i], &this[j])) {
                     this[i].swap_item_data(&this[j]);
                 }
                 break;

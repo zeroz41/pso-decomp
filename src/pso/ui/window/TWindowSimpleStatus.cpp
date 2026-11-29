@@ -154,7 +154,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     TWindowComCardFollower *window;
     TObjPlayer *player;
     player = get_player_by_client_id(this->client_index);
-    if (player == NULL || is_open_and_unblocked() == 0) {
+    if (player == NULL || !is_open_and_unblocked()) {
         for (i = 0; i < 5; i++) {
             if (this->w[i] != NULL) {
                 this->w[i]->close();
@@ -295,7 +295,7 @@ void WindowTextEntry::show_player_name(s32 client_id) {
         hide();
         return;
     }
-    if (player->is_inactive() == 0) {
+    if (!player->is_inactive()) {
         hide();
         return;
     }
@@ -303,7 +303,7 @@ void WindowTextEntry::show_player_name(s32 client_id) {
     if ((get_text() == NULL) || (strcmp(get_text(), str) != 0)) {
         set_text_entry_string(this, str, 0x20);
     }
-    if (player->is_actor_dead() != 0) {
+    if (player->is_actor_dead()) {
         color = 0xFFFF0000;
         return;
     }
@@ -428,7 +428,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     ctx->transform_quad(&r);
     draw_textured_quad_at_depth(&r.x0, scale);
     end_screen_draw();
-    if (scanline_crosses_window(ctx, &pos.x, &size.x) != 0) {
+    if (scanline_crosses_window(ctx, &pos.x, &size.x)) {
         begin_window_sweep_draw(0xB);
         draw_window_sweep_strip(&r, ctx);
         end_window_sweep_draw(0xB);

@@ -145,7 +145,7 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
         bound_stats_for_hp = stat_block;
         this->hpmax = (s16) (bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
         this->hp = (s16) this->hpmax;
-        if (obj_testFlag_2E4(4U) != 0) {
+        if (obj_testFlag_2E4(4U)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -478,7 +478,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
     TObjPlayer *p;
 
     if (client >= 0x1000 || (p = get_player_by_client_id(client)) == NULL ||
-        p->test_actor_flags(0x800) != 0 || p->get_floor() != get_current_floor()) {
+        p->test_actor_flags(0x800) || p->get_floor() != get_current_floor()) {
         return;
     }
     val = this->stat_block->exp;
@@ -493,9 +493,9 @@ void TObjEnemy::award_enemy_experience(u16 client) {
         val *= 0.8f;
     }
     if (is_quest_active() == 1) {
-        if (is_challenge_mode() != 0) {
+        if (is_challenge_mode()) {
             val = (s32)((f32)val * get_challenge_exp_multiplier());
-        } else if (is_challenge_mode_active() != 0) {
+        } else if (is_challenge_mode_active()) {
             val = (s32)((f32)val * get_challenge4p_exp_multiplier());
         }
     }
@@ -577,16 +577,16 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
         flags = record->flags & ~0x3F;
     } else {
         flags = record->flags;
-        if ((flags & 2) && test_actor_flags(2) == 0) {
+        if ((flags & 2) && !test_actor_flags(2)) {
             this->apply_paralysis();
         }
-        if ((flags & 4) && test_actor_flags(4) == 0) {
+        if ((flags & 4) && !test_actor_flags(4)) {
             this->apply_shock_status();
         }
-        if ((flags & 0x10) && test_actor_flags(0x10) == 0) {
+        if ((flags & 0x10) && !test_actor_flags(0x10)) {
             this->apply_confusion_status();
         }
-        if ((flags & 0x20) && test_actor_flags(0x20) == 0) {
+        if ((flags & 0x20) && !test_actor_flags(0x20)) {
             this->apply_movement_ailment(0);
         }
     }
@@ -721,14 +721,14 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimat
     if (e == NULL) {
         return;
     }
-    if (e->all_parents_unqueued_for_destruction() == 0) {
+    if (!e->all_parents_unqueued_for_destruction()) {
         return;
     }
-    if (e->test_actor_flags(0x800) != 0) {
+    if (e->test_actor_flags(0x800)) {
         return;
     }
     flags = command->status_effect_flags;
-    if (e->test_actor_flags(flags) != 0) {
+    if (e->test_actor_flags(flags)) {
         return;
     }
     e->set_actor_flags(flags);
@@ -768,8 +768,8 @@ void TObjControl::run_task() {
         queue_destruction();
         return;
     }
-    if (check_demo_mode() == 0) {
-        if (enemy->is_actor_dead() != 0) {
+    if (!check_demo_mode()) {
+        if (enemy->is_actor_dead()) {
             enemy->resume_update();
             enemy->run_death_reaction();
             return;
@@ -787,7 +787,7 @@ void TObjControl::run_task() {
             }
             enemy->resume_update();
         }
-        if (enemy->test_flag30_512() != 0) {
+        if (enemy->test_flag30_512()) {
             enemy->run_hit_reaction();
             return;
         }
@@ -818,11 +818,11 @@ void TObjControl::run_task() {
             case 1:
             case 2:
                 enemy->refresh_target();
-                if (enemy->has_no_target() != 0) {
+                if (enemy->has_no_target()) {
                     enemy->run_idle_action();
                     return;
                 }
-                if (enemy->test_flag_1000() != 0) {
+                if (enemy->test_flag_1000()) {
                     enemy->run_move_action();
                     return;
                 }
@@ -843,7 +843,7 @@ s32 TObjEnemy::remap_sound_for_area(s32 sound_id) { return ::remap_area_sound_id
 const char *TObjEnemy::get_name() { return (const char *)enemy_name_for_rt_index(this->rt_index); }
 
 void TObjEnemy::render_shadows() {
-    if (test_actor_flags(0x800) == 0) {
+    if (!test_actor_flags(0x800)) {
         this->set_shadow_flag();
         model_render_flags |= 0xC10;
         set_chunk_material_override_pair(-1, 0x800);

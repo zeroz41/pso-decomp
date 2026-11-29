@@ -196,7 +196,7 @@ void TWindowDD_WS_Word::run_task() {
     s32 last_visible;
     s32 steps;
     s32 steps_up;
-    if (can_accept_input() != 0) {
+    if (can_accept_input()) {
         if (TWindowDD::apply_both_choices(&state_flags, 0x20) != 0) {
             index = selected_token_index;
             if (index < (s32) (token_count - 1)) {
@@ -231,7 +231,7 @@ void TWindowDD_WS_Word::run_task() {
                 scroll_offset = (f32) (window_dd_row_height * (f32) -(selected_token_index - selected_row));
             }
         } else if ((TWindowDD::apply_both_choices(&state_flags, 0x10000) != 0) && ((s32) selected_token_index < (s32) (token_count - 1))) {
-            if (needs_scroll() != 0) {
+            if (needs_scroll()) {
                 rows = visible_row_count;
                 last_row = rows - 1;
                 last_visible = selected_token_index + (rows - (selected_row + 1));
@@ -252,7 +252,7 @@ void TWindowDD_WS_Word::run_task() {
                 add_scroll_offset((int)((token_count - 1) - selected_token_index));
             }
         } else if ((TWindowDD::apply_both_choices(&state_flags, 0x20000) != 0) && ((s32) selected_token_index > 0)) {
-            if (needs_scroll() != 0) {
+            if (needs_scroll()) {
                 steps_up = visible_row_count - 1;
                 first_visible = selected_token_index - selected_row;
                 if ((first_visible - steps_up) < 0) {
@@ -302,7 +302,7 @@ s32 TWindowDD_WS_Word::can_scroll(s32 direction) {
     s32 rows;
     s32 half;
 
-    if (needs_scroll() == 0) {
+    if (!needs_scroll()) {
         return 0;
     }
     rows = this->visible_row_count;
@@ -417,7 +417,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
         }
         draw_window_vertices(verts, 8, tex, 1);
     }
-    if (token_count > 0 && is_input_enabled() != 0) {
+    if (token_count > 0 && is_input_enabled()) {
         depth = word_select_inverse_depth(draw_depth, 0.1f);
         reset_window_vertices(verts, depth, -1);
         copy_window_point_table(verts, 1);
@@ -458,7 +458,7 @@ void TWindowDD_WS_Word::render() {
             item->reveal_all();
             item->color = window_dd_color_white;
         }
-        if (is_input_enabled() != 0) {
+        if (is_input_enabled()) {
             for (j = 0; j < visible_entry_count; j++) {
                 item = (WindowTextEntry *)get_array_entry(j);
                 if (j == selected_row) {

@@ -232,9 +232,9 @@ void TTecLuker::run_task() {
                 setup_telepipe_field();
                 return;
             }
-            if (queue->is_first_slot_placed() != 0) {
+            if (queue->is_first_slot_placed()) {
                 VecCopy(&pipe_pos, &source->position);
-                if ((telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) == 0) && ((s8) TTecLuker::visit_counts[sourceId] >= 1)) {
+                if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) && ((s8) TTecLuker::visit_counts[sourceId] >= 1)) {
                     queue_destruction();
                     return;
                 }
@@ -247,7 +247,7 @@ void TTecLuker::run_task() {
         if (visit_slot < 4U) {
             TTecLuker::visit_counts[visit_slot] = TTecLuker::visit_counts[visit_slot] + 1;
         }
-        if (telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) != 0) {
+        if (telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller)) {
             queue_destruction();
             return;
         }
@@ -312,7 +312,7 @@ void TTecLuker::run_task() {
                     } else {
                         send_6x21_inter_level_warp(p, 0);
                     }
-                } else if (p->obj_isState3_324() != 0) {
+                } else if (p->obj_isState3_324()) {
                     p->telepipe.flags.set_bits(owner_id);
                     if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
@@ -424,7 +424,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
 TTelepipeEffect::~TTelepipeEffect() {
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (TObject::is_parents_unqueued(particles[i]) != 0) {
+        if (TObject::is_parents_unqueued(particles[i])) {
             particles[i]->queue_destruction();
             particles[i] = NULL;
         }
@@ -467,7 +467,7 @@ void TTelepipeEffect::run_task() {
     {
       for (i = 0; i < 3; i++)
       {
-        if (TObject::is_parents_unqueued(particles[i]) != 0)
+        if (TObject::is_parents_unqueued(particles[i]))
         {
           particles[i]->enable();
           if (marker != 0)
@@ -480,7 +480,7 @@ void TTelepipeEffect::run_task() {
     }
     for (i = 0; i < 3; i++)
     {
-      if (TObject::is_parents_unqueued(particles[i]) != 0)
+      if (TObject::is_parents_unqueued(particles[i]))
       {
         particles[i]->clear_active_flag();
         if (marker != 0)
@@ -495,7 +495,7 @@ void TTelepipeEffect::run_task() {
   {
     for (i = 0; i < 3; i++)
     {
-      if (TObject::is_parents_unqueued(particles[i]) != 0)
+      if (TObject::is_parents_unqueued(particles[i]))
       {
         particles[i]->enable();
         if (marker != 0)
@@ -508,7 +508,7 @@ void TTelepipeEffect::run_task() {
   }
   for (i = 0; i < 3; i++)
   {
-    if (TObject::is_parents_unqueued(particles[i]) != 0)
+    if (TObject::is_parents_unqueued(particles[i]))
     {
       particles[i]->clear_active_flag();
       if (marker != 0)
@@ -536,7 +536,7 @@ void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
         return;
     }
     rec = &player->telepipe.state;
-    if (telepipe_record_differs(rec, command->state.floor, &command->state.pos, command->state.owner_client_id) == 0) {
+    if (!telepipe_record_differs(rec, command->state.floor, &command->state.pos, command->state.owner_client_id)) {
         return;
     }
     rec->write_telepipe_record(command->state.owner_client_id, command->state.floor, &command->state.pos, command->state.room_id);

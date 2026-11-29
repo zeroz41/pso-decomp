@@ -91,7 +91,7 @@ s32 RlcArchive::alloc_buffer() {
 }
 s32 RlcArchive::open_stream(saddr file) {
     file_size = TGStream::read_whole_file((const char *)file, buffer);
-    if (has_resource_size() == 0) {
+    if (!has_resource_size()) {
         set_mode(2);
         free_buffer();
         return 0;
@@ -100,7 +100,7 @@ s32 RlcArchive::open_stream(saddr file) {
 }
 s32 RlcArchive::init(saddr file) {
     file_size = TGStream::get_resource_file_size((const char *)file);
-    if (has_resource_size() == 0) {
+    if (!has_resource_size()) {
         set_mode(1);
         return 0;
     }

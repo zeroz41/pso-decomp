@@ -456,14 +456,14 @@ void init_game_mode_select_scene(void) {
     reset_keyboard_state();
     apply_phase_keyboard_mode();
     run_load_callback_table(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         invoke_callback();
         TLobby::clear_callback_and_reset_keyboard();
         reset_keyboard_state();
         return;
     }
     run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
-    if (is_area_transfer_pending() != 0) {
+    if (is_area_transfer_pending()) {
         invoke_callback();
         TLobby::clear_callback_and_reset_keyboard();
         reset_keyboard_state();

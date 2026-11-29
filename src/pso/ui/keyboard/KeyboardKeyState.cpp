@@ -80,13 +80,13 @@ void KeyboardKeyState::disable_disconnected_ports() {
     } while (chan < 4);
 }
 s32 KeyboardKeyState::check_input_ready() {
-    if (is_shift_held() != 0) {
+    if (is_shift_held()) {
         return 0;
     }
-    if (is_alt_held() != 0) {
+    if (is_alt_held()) {
         return 0;
     }
-    if (is_control_held() != 0) {
+    if (is_control_held()) {
         return 0;
     }
     return 1;
@@ -94,7 +94,7 @@ s32 KeyboardKeyState::check_input_ready() {
 #pragma push
 #pragma bool off
 s32 KeyboardKeyState::is_control_held() {
-    if (is_key_pressed(0x56) != 0) {
+    if (is_key_pressed(0x56)) {
         return 1;
     }
     if (hardware_keyboard_state.get_key_state() == 0) {
@@ -118,7 +118,7 @@ s32 KeyboardKeyState::is_alt_held() {
 }
 #pragma pop
 s32 KeyboardKeyState::is_shift_held() {
-    if ((is_key_pressed(0x54) != 0) || (is_key_pressed(0x55) != 0)) {
+    if (is_key_pressed(0x54) || is_key_pressed(0x55)) {
         return 1;
     }
     return 0;
@@ -171,7 +171,7 @@ void KeyboardKeyState::reset_inactive_keys() {
     i = 0;
     p = repeat;
     do {
-        if (is_key_pressed(p->key) == 0) {
+        if (!is_key_pressed(p->key)) {
             p->key = 0;
             p->timer = 0x23;
         }

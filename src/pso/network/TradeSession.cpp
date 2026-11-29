@@ -319,7 +319,7 @@ void apply_trade_items(u8) {
                         if (id == 0xFFFFFF01) {
                             player->try_spend_actor_meseta(count);
                         } else {
-                            if ((allowed != 0) && (selected_character_has_item(id) != 0)) {
+                            if ((allowed != 0) && selected_character_has_item(id)) {
                                 remove_list_entry_by_id(id);
                                 flag = 1;
                             }
@@ -473,7 +473,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
 
 
 void reset_trade_session() {
-    if (is_trade_active() == 0) {
+    if (!is_trade_active()) {
         trade_partner_client_id = 4;
         trade_proposal_state = 0;
         trade_partner_meseta = 0;
@@ -494,7 +494,7 @@ void reset_trade_session() {
 LAYOUT_ASSERT(TradeProposalAmountOffset, offsetof(G_ModifyTradeProposal_6xA6, amount) == 0xC);
 
 void reset_trade_session(const char *message) {
-    if (is_trade_active() == 0) {
+    if (!is_trade_active()) {
         trade_proposal_state = 0;
         trade_partner_client_id = 4;
         trade_partner_meseta = 0;
@@ -787,7 +787,7 @@ void update_battle_mode() {
             cancel_trade();
             return;
         }
-        if (is_trade_range_bit_set(local_client_id) == 0) {
+        if (!is_trade_range_bit_set(local_client_id)) {
             cancel_trade_for_member_out_of_range(local_client_id);
         }
     }
@@ -804,7 +804,7 @@ void update_trade_partner() {
         cancel_trade();
         return;
     }
-    if (is_trade_range_bit_set(trade_partner_client_id) == 0) {
+    if (!is_trade_range_bit_set(trade_partner_client_id)) {
         cancel_trade_for_member_out_of_range(trade_partner_client_id);
     }
 }

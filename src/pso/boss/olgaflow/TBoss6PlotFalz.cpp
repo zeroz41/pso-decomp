@@ -241,14 +241,14 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     TObjPlayer *p;
     s32 hp;
     v = damage;
-    if (client == 0xFFFF || (p = get_player_by_client_id(client)) == NULL || TBoss6PlotFalz::is_active(p) == 0) {
+    if (client == 0xFFFF || (p = get_player_by_client_id(client)) == NULL || !TBoss6PlotFalz::is_active(p)) {
         return 0;
     }
     hp = p->get_actor_hp();
     if ((u32)hp < v) {
         v = hp;
     }
-    if (p->obj_isState2_324() != 0) {
+    if (p->obj_isState2_324()) {
         return v;
     }
     hp -= v;
@@ -278,7 +278,7 @@ s32 TBoss6PlotFalz::sort_active_players() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && TBoss6PlotFalz::is_active(p) != 0 && p->hp != 0) {
+        if (p != NULL && TBoss6PlotFalz::is_active(p) && p->hp != 0) {
             boss6_plot_falz_player_order_table[n] = p->get_entity_id();
             vals[n] = p->hp;
             n++;
@@ -309,7 +309,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && TBoss6PlotFalz::is_active(p) != 0) {
+        if (p != NULL && TBoss6PlotFalz::is_active(p)) {
             ids[n] = p->get_entity_id();
             n++;
         }
@@ -321,7 +321,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
 }
 
 s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
-    if ((is_state_1f(player) != 0) && !(player->actorFlags & 0x02000800)) {
+    if (is_state_1f(player) && !(player->actorFlags & 0x02000800)) {
         return 1;
     }
     return 0;
@@ -380,7 +380,7 @@ void TBoss6PlotFalz::set_state(s32 state) {
 extern "C" {
 
 void TBoss6PlotFalz::set_visible_flag() {
-    if (is_local_client_floor_leader() != 0) {
+    if (is_local_client_floor_leader()) {
         not_floor_leader = 0;
         return;
     }
@@ -392,12 +392,12 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
     TObjPlayer *p;
     s32 i;
     f32 k;
-    if (is_boss6_ship_door_open() != 0) {
+    if (is_boss6_ship_door_open()) {
         play_sound_effect(0x40033231, 0, 0, 0);
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TBoss6PlotFalz::is_state_1f(p) != 0) {
+            if (TBoss6PlotFalz::is_state_1f(p)) {
                 VecCopy(&v, &p->position);
                 v.y += k;
                 spawn_particle_effect(&v, 0x29);
@@ -545,7 +545,7 @@ f32 TBoss6PlotFalz::cosine_ease(f32 t) {
     return 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * t)));
 }
 f32 TBoss6PlotFalz::get_value() {
-    if ((TBoss6PlotFalz::is_type1_active() == 0) || (TBoss6PlotFalz::type1_instance == NULL)) {
+    if (!TBoss6PlotFalz::is_type1_active() || (TBoss6PlotFalz::type1_instance == NULL)) {
         return 0.0f;
     }
     return TBoss6PlotFalz::type1_instance->position.y;
@@ -655,7 +655,7 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_state_1f(p) != 0 && p->is_locally_controlled() != 0) {
+        if (TBoss6PlotFalz::is_state_1f(p) && p->is_locally_controlled()) {
             d = xyz_distance(&p->position, pos);
             if (!(d >= range)) {
                 start_pad_rumble_client((s16)((f32)amount * (1.0f - d / range)), kind, (s16)p->get_entity_id());
@@ -848,7 +848,7 @@ void place_players_in_warp_circle(void) {
             p->save_previous_position();
             p->get_rotation()->y = ang + 0x8000;
             p->refresh_equipment_slot();
-            if (p->is_locally_controlled() != 0) {
+            if (p->is_locally_controlled()) {
                 reset_cameras_to_actor(p, 0);
             }
             ang += step;

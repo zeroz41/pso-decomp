@@ -16,7 +16,7 @@ void save_quest_story_flags(void) {
     CharacterSaveRecord *character_save_record;
 
     if ((get_main_phase() != MAIN_PHASE_ONLINE) && (is_split_screen_active() != 1)) {
-        if (is_quest_active() != 0) {
+        if (is_quest_active()) {
             THunterGuildSeqOffline::notify_quest_thread();
         }
         character_save_record = get_character_save_record(0);

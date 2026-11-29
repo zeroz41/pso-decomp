@@ -269,7 +269,7 @@ void TOMine::detonate() {
     check_enemy_body_collisions(this);
     for (i = 0; i < 0x10; i++) {
         obj = TObjPlayer::get_battle_param(i);
-        if (TObjCollidable::is_valid_and_active(obj) != 0) {
+        if (TObjCollidable::is_valid_and_active(obj)) {
             DirectAttackPayload pair = attack;
             f32 r = obj->receive_direct_attack(this, pair, NULL, -1, -1);
             if (attack.kind < 5) {
@@ -308,10 +308,10 @@ void TOMine::trigger_group() {
         for (i = registered_enemy_count; i < entity_table_count; i++) {
             mine = static_cast<TOMine *>(static_cast<TObject *>(TObjPlayer::get_player_data(i)));
             if (mine != NULL && mine != this &&
-                (mine->check_value_equals(mine_icon01_name) != 0 ||
-                 mine->check_value_equals(mine_icon02_name) != 0 ||
-                 mine->check_value_equals(mine_icon03_name) != 0 ||
-                 mine->check_value_equals(mine_icon04_name) != 0) &&
+                (mine->check_value_equals(mine_icon01_name) ||
+                 mine->check_value_equals(mine_icon02_name) ||
+                 mine->check_value_equals(mine_icon03_name) ||
+                 mine->check_value_equals(mine_icon04_name)) &&
                 mine->behavior == 1 && mine->group_id == group_id) {
                 mine->update_trigger();
             }
@@ -377,7 +377,7 @@ f32 TOMine::receive_direct_attack(TObjBase *player, DirectAttackPayload payload,
     return 0.0f;
   }
   locally_controlled = 0;
-  if ((player->get_entity_id() < 4U) && (((TObjChara *)player)->is_locally_controlled() != 0))
+  if ((player->get_entity_id() < 4U) && ((TObjChara *)player)->is_locally_controlled())
   {
     locally_controlled = 1;
   }
@@ -401,7 +401,7 @@ f32 TOMine::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
     if (is_target_in_list(player) == 1) {
         return 0.0f;
     }
-    if ((player->is_locally_controlled() != 0) && (player->get_special_kind() != 0)) {
+    if (player->is_locally_controlled() && (player->get_special_kind() != 0)) {
         this->receive_physical_attack(0, 1.0f);
     }
     return 0.0f;
@@ -521,7 +521,7 @@ s32 TOMine::select_melee_contact_body(TObjChara *attacker, f32) {
     if (((s32) this->behavior == 2) && (attacker == this->target)) {
         return 0;
     }
-    if (attacker->is_locally_controlled() != 0) {
+    if (attacker->is_locally_controlled()) {
         return 1;
     }
     return 0;
@@ -534,7 +534,7 @@ int TOMine::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *,
     if (((s32) this->behavior == 2) && (attacker == this->target)) {
         return 0;
     }
-    if (attacker->is_locally_controlled() != 0) {
+    if (attacker->is_locally_controlled()) {
         return 1;
     }
     return 0;
@@ -551,7 +551,7 @@ s32 TOMine::is_target_in_list(TObjBase *obj) {
         if (id < 4) {
             TObject *n;
             for (n = m_down; n != 0; n = n->m_next) {
-                if (static_cast<TOMineDisp *>(n)->matches_id(id) != 0) {
+                if (static_cast<TOMineDisp *>(n)->matches_id(id)) {
                     return 1;
                 }
             }
@@ -580,7 +580,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
     get_current_floor_area();
     floor = get_current_floor();
     if (enable_v2_features == 1 && owner != NULL && player != NULL && floor == player->get_floor() &&
-        is_current_area_item_enabled() == 1 && is_boss_area() == 0) {
+        is_current_area_item_enabled() == 1 && !is_boss_area()) {
         switch (kind) {
         default:
             kind = 0;
@@ -680,7 +680,7 @@ TOMineTrap *TOMineTrap::create_placed_trap(TObjBase *owner, s16 kind, s16 slot) 
         kind < 0 || kind >= 4 || slot < 0 || slot > 0x14) {
         return NULL;
     }
-    if (is_boss_area() == 1 || is_current_area_item_enabled() == 0) {
+    if (is_boss_area() == 1 || !is_current_area_item_enabled()) {
         return NULL;
     }
     return new TOMineTrap(owner, kind, slot);
@@ -690,7 +690,7 @@ void TOMineTrap::destroy_matching_traps() {
     s32 i;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         obj = TObjPlayer::get_player_data(i);
-        if (obj != 0 && obj->check_value_equals(TOMineTrap::class_name) != 0) {
+        if (obj != 0 && obj->check_value_equals(TOMineTrap::class_name)) {
             obj->queue_destruction();
         }
     }
@@ -726,7 +726,7 @@ void TOMineTrap::run_task() {
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(0x4000800) != 0) {
+            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(0x4000800)) {
                 continue;
             }
             if (p->alt_room != alt_room && p->room != room && p->room != alt_room) {
@@ -743,7 +743,7 @@ void TOMineTrap::run_task() {
                 TObjChara *chara = p;
                 if (TObjPlayer::get_player_count() == 1 && p->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&position, &chara->position) < trigger_radius * trigger_radius) {
-                    if (chara->obj_isState2_324() == 0) {
+                    if (!chara->obj_isState2_324()) {
                         target = chara;
                         switch (attack.kind) {
                         case 2:
@@ -773,7 +773,7 @@ void TOMineTrap::run_task() {
                     }
                     target->record_attack_source(get_trap_type());
                 }
-            } else if (p->check_value_equals(TOMineTrap::class_name) != 0) {
+            } else if (p->check_value_equals(TOMineTrap::class_name)) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     target->receive_physical_attack(this, 1.0f);
@@ -810,7 +810,7 @@ s32 TOMineTrap::find_target_in_range() {
     }
     for (i = 0; i < registered_player_count + registered_enemy_count; i++) {
         actor = TObjPlayer::get_player_data(i);
-        if (actor == NULL || actor == this || actor->test_actor_flags(0x800) != 0) {
+        if (actor == NULL || actor == this || actor->test_actor_flags(0x800)) {
             continue;
         }
         id = actor->get_entity_id();
@@ -870,7 +870,7 @@ f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
     case 0:
     case 1:
     case 2:
-        if ((attacker != NULL) && (attacker->check_value_equals(TOMineTrap::class_name) != 0)) {
+        if ((attacker != NULL) && attacker->check_value_equals(TOMineTrap::class_name)) {
             set_triggered();
             if (set_params[1] > 0xF) {
                 set_params[1] = 0xF;
@@ -909,7 +909,7 @@ void handle_6x80_trigger_trap(game_command_header *command) {
         if (p == NULL) {
             continue;
         }
-        if (p->check_value_equals(TOMineTrap::class_name) == 0) {
+        if (!p->check_value_equals(TOMineTrap::class_name)) {
             continue;
         }
         if (packet->trap_number != p->get_trap_number()) {
@@ -963,7 +963,7 @@ const char *TOMineTrap::get_name() {
 s32 TOMineTrap::show_owner_message(TObjChara *player) {
     const char *name;
     TObjPlayer *p;
-    if (player != NULL && is_technique_ready() != 0) {
+    if (player != NULL && is_technique_ready()) {
         p = get_player_by_client_id(get_trap_type());
         if (p != NULL) {
             name = p->get_name();
@@ -1022,7 +1022,7 @@ void TOMineDisp::run_task() {
     switch (this->state) {
     case 0:
         player = get_player_by_client_id(this->client_id);
-        if (player != NULL && player->is_locally_controlled() != 0 && can_see_traps(player) != 0) {
+        if (player != NULL && player->is_locally_controlled() && can_see_traps(player)) {
             if (horizontal_distance_squared(&position, &player->position) <= 40000.0f ||
                 player->get_room() == this->get_room()) {
                 this->state = 2;
@@ -1090,9 +1090,9 @@ void TOMineTrapDisp::run_task() {
         if (TOMineTrap::get_instance() == 1) {
             for (i = 0; i < 4; i++) {
                 pl = get_player_by_client_id(i);
-                if (pl != 0 && pl->is_locally_controlled() != 0) {
-                    if (can_see_traps(pl) != 0 ||
-                        (is_technique_ready() != 0 && owner_id == (u16)pl->get_entity_id())) {
+                if (pl != 0 && pl->is_locally_controlled()) {
+                    if (can_see_traps(pl) ||
+                        (is_technique_ready() && owner_id == (u16)pl->get_entity_id())) {
                         if (!(horizontal_distance_squared(&position, &pl->position) <= 40000.0f)) {
                             if ((s16)pl->get_room() != (s16)this->get_room()) {
                                 continue;

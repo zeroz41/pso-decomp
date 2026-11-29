@@ -34,14 +34,14 @@ s32 Lzss::decode(u8 *src, s32 size, void *dst) {
     for (;;) {
         if (((flags >>= 1) & 0x100) == 0) {
             fc = get_byte();
-            if (at_end() != 0) {
+            if (at_end()) {
                 break;
             }
             flags = fc | 0xFF00;
         }
         if (flags & 1) {
             c = get_byte();
-            if (at_end() != 0) {
+            if (at_end()) {
                 break;
             }
             put_byte(c);
@@ -49,11 +49,11 @@ s32 Lzss::decode(u8 *src, s32 size, void *dst) {
             r &= N - 1;
         } else {
             i = get_byte();
-            if (at_end() != 0) {
+            if (at_end()) {
                 break;
             }
             j = get_byte();
-            if (at_end() != 0) {
+            if (at_end()) {
                 break;
             }
             i |= (j & 0xF0) << 4;
@@ -97,7 +97,7 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     }
     for (len = 0; len < F; len++) {
         c = get_byte();
-        if (at_end() != 0) {
+        if (at_end()) {
             break;
         }
         text_buf[N - F + len] = c;
@@ -132,7 +132,7 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
         i = match_length;
         for (m = 0; m < i; m++) {
             c = get_byte();
-            if (at_end() != 0) {
+            if (at_end()) {
                 break;
             }
             delete_node(s);

@@ -102,7 +102,7 @@ void TObjWarpJungMain::render() {
 
 // Returns 1 once the destination menu is decided, with dest_floor set to the chosen area.
 s32 TObjWarpJungMain::is_choice_confirmed_by(s32) {
-    if (menu_window != NULL && menu_window->is_decided() != 0) {
+    if (menu_window != NULL && menu_window->is_decided()) {
         dest_floor = jungle_warp_destination_ids[menu_window->get_selected_value()];
         return 1;
     }

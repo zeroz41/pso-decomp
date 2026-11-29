@@ -40,14 +40,14 @@ __declspec(section ".data") char the_best_text[] = "theBest";
 
 
 
-void update_screen() { if (is_challenge_mode_active() != 0) { is_multi_ready(); } }
+void update_screen() { if (is_challenge_mode_active()) { is_multi_ready(); } }
 void set_challenge_split_flag() {
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         challenge4p_mode_state.retry_menu_disabled = 1;
     }
 }
 void challenge_set_min_clear_time(s32 v) {
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         if (v < 0x3c || v > 0xe10) {
             return;
         }
@@ -56,7 +56,7 @@ void challenge_set_min_clear_time(s32 v) {
 }
 
 s32 get_normalized_mode() {
-    if (is_challenge_mode_active() == 0) {
+    if (!is_challenge_mode_active()) {
         return 0;
     }
     if ((challenge4p_mode_state.boss_warp_disabled != 1) && (challenge4p_mode_state.boss_warp_disabled != 0)) {
@@ -67,7 +67,7 @@ s32 get_normalized_mode() {
 void challenge_set_boss_warp_disabled(s32 disabled) {
     s32 value;
     value = disabled;
-    if (is_challenge_mode_active() == 0) {
+    if (!is_challenge_mode_active()) {
         challenge4p_mode_state.boss_warp_disabled = 0;
         return;
     }
@@ -87,7 +87,7 @@ char split_screen_player_name[0x20];
 s32 record_challenge_stage_clear(s32 seed, u16 card);
 #define record_challenge_stage_clear ((s32 (*)(s32, s32))record_challenge_stage_clear)
 void draw_if_ready2() {
-    if ((is_challenge_mode_active() != 0) && (is_multi_ready() != 0) && (challenge_retry_object != NULL)) {
+    if (is_challenge_mode_active() && is_multi_ready() && (challenge_retry_object != NULL)) {
         TObjChallenge4PRetry::create(challenge_retry_object);
     }
 }
@@ -146,7 +146,7 @@ s32 challenge_get_time_record(void) {
                 return -1;
             }
             v = decode_challenge_time(v);
-            if (TLobby::is_value_out_of_range(v) != 0) {
+            if (TLobby::is_value_out_of_range(v)) {
                 return -2;
             }
             arr[i] = v;
@@ -173,11 +173,11 @@ s32 challenge_mode_active_flag;
 
 void store_challenge_seeds(s32 seed) {
     s32 i;
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         for (i = 0; i < 4; i++) {
             if (get_player_by_client_id(i) != NULL) {
                 s32 v = encode_challenge_time(seed);
-                if (TLobby::is_value_out_of_range(seed) != 0) {
+                if (TLobby::is_value_out_of_range(seed)) {
                     v = encode_challenge_time(0x8C9F);
                 }
                 challenge4p_mode_state.client_time_records[i] = v;
@@ -196,13 +196,13 @@ s32 challenge_set_rank_override(const char *match, const char *title, s32 color)
 
 s32 challenge_check_rank_time(s32 seed, s32 card) {
     s32 r;
-    if (is_challenge_mode_active() == 0 || challenge4p_mode_state.stage == -1 ||
+    if (!is_challenge_mode_active() || challenge4p_mode_state.stage == -1 ||
         get_character_save_record((u16)card) == NULL) {
         challenge4p_mode_state.result_rank = -4;
         return -4;
     }
     fabs_float(seed - challenge4p_mode_state.base_time);
-    if (TLobby::is_value_out_of_range(seed) != 0) {
+    if (TLobby::is_value_out_of_range(seed)) {
         seed = 0x8C9F;
     }
     r = record_challenge_stage_clear(seed, card);
@@ -215,7 +215,7 @@ s32 challenge_check_rank_time(s32 seed, s32 card) {
         return -2;
     }
     CharacterSaveRecord *record = get_character_save_record((u16)card);
-    if (record != 0 && record->is_bank_full() != 0) {
+    if (record != 0 && record->is_bank_full()) {
         challenge4p_mode_state.result_rank = -3;
         return -3;
     }
@@ -283,7 +283,7 @@ void set_split_screen_name(const char *name) {
     split_screen_player_name[0x1F] = 0;
 }
 void update_challenge_timer(s32 time) {
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         fabs_float((f32) (time - challenge4p_mode_state.base_time));
         challenge4p_mode_state.base_time = time;
         set_challenge_time_window_timer(time);
@@ -295,7 +295,7 @@ void update_challenge_timer(s32 time) {
 
 
 s32 set_camera_height_if_valid(f32 multiplier) {
-    if (is_challenge_mode_active() == 0) {
+    if (!is_challenge_mode_active()) {
         return 0;
     }
     if ((multiplier < 0.01f) || (multiplier > 10000.0f)) {
@@ -306,7 +306,7 @@ s32 set_camera_height_if_valid(f32 multiplier) {
 }
 
 s32 try_set_split_screen(s32 difficulty) {
-    if (is_challenge_mode_active() == 0) {
+    if (!is_challenge_mode_active()) {
         return 0;
     }
     game_difficulty_selection = difficulty;
@@ -400,7 +400,7 @@ s32 challenge_check_any_player_dead(void) {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && (((int)player->check_player_state_flag_2()) != 0)) {
+        if ((player != NULL) && player->check_player_state_flag_2()) {
             save_challenge_tombstone_spot((s32) i);
             found = 1;
         }
@@ -421,7 +421,7 @@ s32 challenge_check_all_players_dead(void) {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && (((int)player->check_player_state_flag_2()) == 0)) {
+        if ((player != NULL) && !player->check_player_state_flag_2()) {
             return 0;
         }
         i += 1;
@@ -481,7 +481,7 @@ s32 record_challenge_stage_time(s32 seed, u16 card, s32 id) {
         ok = 1;
     } else {
         limit = decode_challenge_time(*(s32 *)((u8 *)arr + idx));
-        if (is_challenge_time_limit_invalid(limit) != 0) {
+        if (is_challenge_time_limit_invalid(limit)) {
             *(s32 *)((u8 *)arr + idx) = 0;
             return 0;
         }
@@ -575,7 +575,7 @@ s32 record_challenge_stage_clear(s32 seed, u16 card) {
 s32 TLobby::get_clamped_time_limit() {
     s32 valid_slot;
 
-    if (is_challenge_mode_active() == 0) {
+    if (!is_challenge_mode_active()) {
         return 0x12C;
     }
     valid_slot = decode_challenge_time(challenge4p_mode_state.min_clear_time);
@@ -604,7 +604,7 @@ int get_camera_view_count(void) { return TCameraCtrl::get_view_count(); }
 #pragma push
 #pragma fp_contract on
 s32 get_challenge_mode_flag() {
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         return challenge4p_mode_state.retry_menu_disabled;
     }
     return 0;
@@ -612,7 +612,7 @@ s32 get_challenge_mode_flag() {
 #pragma pop
 
 void start_challenge_countdown() {
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         switch (challenge4p_mode_state.retry_confirmed) {
         case 0:
             challenge4p_mode_state.retry_confirmed = 1;
@@ -626,7 +626,7 @@ void set_retry_selection(s32 choice) {
     s32 selection;
 
     selection = choice;
-    if (is_challenge_mode_active() != 0) {
+    if (is_challenge_mode_active()) {
         if ((selection < 0) || (selection > 1)) {
             selection = 0;
         }

@@ -19,7 +19,7 @@
 #include "pso/effect/item/TItemEffCane.h"
 
 void TItemWeaponPsychoWand::activate_effect(s32 effect) {
-    if (owner != NULL && is_current_area_item_enabled() != 0) {
+    if (owner != NULL && is_current_area_item_enabled()) {
         if (get_current_floor() == owner->get_floor()) {
             switch (effect) {
             case 0:
@@ -59,7 +59,7 @@ void TItemWeaponPsychoWand::update_weapon() {
     s16 tp;
     s16 spent;
 
-    if (is_current_area_item_enabled() != 0) {
+    if (is_current_area_item_enabled()) {
         tp = owner->get_actor_tp();
         spent = last_tp - tp;
         if (spent != 0) {
@@ -76,7 +76,7 @@ void TItemWeaponPsychoWand::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn(tl_05, this, 4);
     }
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         psycho_wand_roll_extra();
         return;
     }

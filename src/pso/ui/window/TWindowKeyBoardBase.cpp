@@ -151,35 +151,35 @@ void TWindowKeyBoardBase::key_home() {
 }
 
 void TWindowKeyBoardBase::key_f12() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0x13) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x13)) {
         active_input_mode = 0x13;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f11() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0x12) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x12)) {
         active_input_mode = 0x12;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f10() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0x11) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x11)) {
         active_input_mode = 0x11;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f9() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0x10) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x10)) {
         active_input_mode = 0x10;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f8() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0xF) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0xF)) {
         active_input_mode = 0xF;
         state_flags = (u16) (state_flags | 0x41);
     }
@@ -208,7 +208,7 @@ void TWindowKeyBoardBase::key_f7() {
                 write_name_and_text(name, name);
             }
             set_kana_mode();
-        } else if (!(request_flags & 8) && (is_chat_shortcut_set(0xE) != 0)) {
+        } else if (!(request_flags & 8) && is_chat_shortcut_set(0xE)) {
             active_input_mode = 0xE;
             state_flags = (u16) (state_flags | 0x41);
         }
@@ -238,7 +238,7 @@ void TWindowKeyBoardBase::key_f6() {
                 write_name_and_text(name, name);
             }
             set_kanji_mode();
-        } else if (!(request_flags & 8) && (is_chat_shortcut_set(0xD) != 0)) {
+        } else if (!(request_flags & 8) && is_chat_shortcut_set(0xD)) {
             active_input_mode = 0xD;
             state_flags = (u16) (state_flags | 0x41);
         }
@@ -246,14 +246,14 @@ void TWindowKeyBoardBase::key_f6() {
 }
 
 void TWindowKeyBoardBase::key_f5() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0xC) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0xC)) {
         active_input_mode = 0xC;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f4() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && (is_chat_shortcut_set(0xB) != 0)) {
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0xB)) {
         active_input_mode = 0xB;
         state_flags = (u16) (state_flags | 0x41);
     }
@@ -265,7 +265,7 @@ void TWindowKeyBoardBase::key_f3() {
             insert_party_member_name(2);
             return;
         }
-        if (!(state_flags & 2) && (is_chat_shortcut_set(0xA) != 0)) {
+        if (!(state_flags & 2) && is_chat_shortcut_set(0xA)) {
             active_input_mode = 0xA;
             state_flags = (u16) (state_flags | 0x41);
         }
@@ -278,7 +278,7 @@ void TWindowKeyBoardBase::key_f2() {
             insert_party_member_name(1);
             return;
         }
-        if (!(state_flags & 2) && (is_chat_shortcut_set(9) != 0)) {
+        if (!(state_flags & 2) && is_chat_shortcut_set(9)) {
             active_input_mode = 9;
             state_flags = (u16) (state_flags | 0x41);
         }
@@ -291,7 +291,7 @@ void TWindowKeyBoardBase::key_f1() {
             insert_party_member_name(0);
             return;
         }
-        if (!(state_flags & 2) && (is_chat_shortcut_set(8) != 0)) {
+        if (!(state_flags & 2) && is_chat_shortcut_set(8)) {
             active_input_mode = 8;
             state_flags = (u16) (state_flags | 0x41);
         }
@@ -460,7 +460,7 @@ void TWindowKeyBoardBase::key_space() {
 
 void TWindowKeyBoardBase::key_enter() {
     if (!(state_flags & 2)) {
-        if (!(request_flags & 4) || (this->m_text.is_buffer_blank() == 0)) {
+        if (!(request_flags & 4) || !this->m_text.is_buffer_blank()) {
             state_flags = (u16) (state_flags | 1);
         }
     } else {
@@ -528,7 +528,7 @@ void TWindowKeyBoardBase::insert_character(u16 code) {
     if ((f & 0x80) && !((s32)code >= 0x41 && (s32)code <= 0x5A)) {
         return;
     }
-    if ((f & 0x100) && TWindowKeyBoardBase::is_alnum(code) == 0) {
+    if ((f & 0x100) && !TWindowKeyBoardBase::is_alnum(code)) {
         return;
     }
     f = composition_flags;
@@ -707,16 +707,16 @@ void TWindowKeyBoardBase::load_input_mode_options() {
     switch (current_language) {
     case LANGUAGE_JAPANESE:
         composition_flags = 0;
-        if (test_keyboard_card_flag_16(client_index) != 0) {
+        if (test_keyboard_card_flag_16(client_index)) {
             composition_flags = (s32)(composition_flags | 1);
         }
-        if (test_keyboard_card_flag_32(client_index) != 0) {
+        if (test_keyboard_card_flag_32(client_index)) {
             composition_flags = (s32)(composition_flags | 2);
         }
-        if (test_keyboard_card_flag_64(client_index) != 0) {
+        if (test_keyboard_card_flag_64(client_index)) {
             composition_flags = (s32)(composition_flags | 4);
         }
-        if (test_keyboard_card_flag_128(client_index) != 0) {
+        if (test_keyboard_card_flag_128(client_index)) {
             composition_flags = (s32)(composition_flags | 8);
         }
         break;
@@ -1181,7 +1181,7 @@ void TWindowKeyBoardBase::select_next() {
             if ((s32) candidate_index > (s32) candidate_count) {
                 candidate_index = 1;
             }
-        } while (can_fit_candidate(name) == 0);
+        } while (!can_fit_candidate(name));
         update_input(name);
     }
 }
@@ -1197,7 +1197,7 @@ void TWindowKeyBoardBase::update() {
             if ((s32) candidate_index <= 0) {
                 candidate_index = (s32) candidate_count;
             }
-        } while (can_fit_candidate(name) == 0);
+        } while (!can_fit_candidate(name));
         update_input(name);
     }
 }
@@ -1226,7 +1226,7 @@ void TWindowKeyBoardBase::convert_input_text() {
     }
     *dst = 0;
     current_candidate = candidate_buffer;
-    if (has_unconvertible_char(candidate_buffer) != 0) {
+    if (has_unconvertible_char(candidate_buffer)) {
         state_flags = (u16) (state_flags | 0x10);
         candidate_count = 1;
         candidate_index = 1;
@@ -1256,7 +1256,7 @@ void TWindowKeyBoardBase::convert_trailing_romaji(s32 finalize) {
     lim = cnt;
     n = 0;
     if ((s32)cnt > 4) lim = 4;
-    while (is_alpha_char(*p) != 0) { lim--; p--; n++; if (lim <= 0) break; }
+    while (is_alpha_char(*p)) { lim--; p--; n++; if (lim <= 0) break; }
     p++; j = 0;
     while (j < n) { out[j] = (u8)*p; j++; p++; }
     out[j] = 0;
@@ -1577,7 +1577,7 @@ void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
 extern "C" {
 
 void TWindowKeyBoardBase::render() {
-    if ((is_state_flag_8_set() == 0) && ((has_text() != 0) || (this->request_flags & 2))) {
+    if (!is_state_flag_8_set() && (has_text() || (this->request_flags & 2))) {
         WindowDrawContext *context = draw_default_entry();
         if (this->request_flags & 2) {
             draw_window_frame(context);

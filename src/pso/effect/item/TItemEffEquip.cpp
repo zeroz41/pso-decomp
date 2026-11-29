@@ -80,7 +80,7 @@ TItemEffEquip::~TItemEffEquip() {
 }
 
 void TItemEffEquip::run_task() {
-    if (anchor->all_parents_unqueued_for_destruction() == 0) {
+    if (!anchor->all_parents_unqueued_for_destruction()) {
         anchor = NULL;
         queue_destruction();
     }

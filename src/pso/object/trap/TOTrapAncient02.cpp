@@ -392,7 +392,7 @@ void TOTrapAncient02::update_holding() {
                 timer = reset;
                 if (target != NULL && local_client_id == target->get_entity_id()) {
                     p = get_player_by_client_id(local_client_id);
-                    if (p != NULL && p->check_player_flag1() != 0) {
+                    if (p != NULL && p->check_player_flag1()) {
                         send_release_hold(p);
                     }
                 }

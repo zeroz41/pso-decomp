@@ -135,7 +135,7 @@ void TTecGiFoie::run_task() {
         queue_destruction();
         return;
     }
-    if (TObject::is_parents_unqueued(this->orbits[0]) != 0) {
+    if (TObject::is_parents_unqueued(this->orbits[0])) {
         distance = newton_sqrtf(horizontal_distance_squared(&this->orbits[0]->pos, &this->position));
         if (this->collidable != NULL) {
             this->collidable->bodies->radius = 5.0f + distance;
@@ -151,7 +151,7 @@ void TTecGiFoie::run_task() {
 TTecGiFoie::~TTecGiFoie() {
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (TObject::is_parents_unqueued(this->orbits[i]) != 0) {
+        if (TObject::is_parents_unqueued(this->orbits[i])) {
             this->orbits[i]->queue_destruction();
         }
     }
@@ -322,7 +322,7 @@ void TTecGiFoieFlame::run_task() {
 void TTecGiFoie::calc_params() {
     TechniqueParams *scaled = calc_technique_parameters(1, level, 0xFFFF);
     params.copy(scaled);
-    if (level >= 15 && is_technique_ready() == 0) {
+    if (level >= 15 && !is_technique_ready()) {
         params.power = (f32)(tech_high_level_linear_power_table[1].base + tech_high_level_linear_power_table[1].per_level * level);
         return;
     }

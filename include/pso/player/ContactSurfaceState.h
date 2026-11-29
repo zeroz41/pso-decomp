@@ -34,15 +34,15 @@ struct ContactSurfaceState : ContactSurfaceFlags {
     s32 update_timer();
     void stop_timer();
     void save_prev_flags();
-    void test_flag_16();
+    void set_foot_stamp();
     void set_sand();
-    void set_flag_4();
-    void check_flag_2();
+    void set_water();
+    void set_grass();
     void clear_surface();
     void reset_flags();
     s32 get_contact_surface_type();
-    int set_action_flag16();
-    int test_flag_8();
+    int has_foot_stamp_flag();
+    int has_sand_ground_flag();
     int has_grass_ground_flag();
 };
 

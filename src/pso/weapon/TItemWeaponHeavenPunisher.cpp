@@ -14,7 +14,7 @@
 void TItemWeaponHeavenPunisher::activate_effect(s32 effect_variant) {
   if (owner != NULL)
   {
-    if (is_current_area_item_enabled() != 0)
+    if (is_current_area_item_enabled())
     {
       if (get_current_floor() == owner->get_floor())
       {
@@ -52,7 +52,7 @@ void TItemWeaponHeavenPunisher::heaven_punisher_strike_locks() {
 void TItemWeaponHeavenPunisher::emit_marker_effects() {
     Vec origin;
     s32 effect;
-    if (is_mode_two_and_ready() != 0) {
+    if (is_mode_two_and_ready()) {
         copy_attack_targets((u32 *)&captured_targets, (u32 *)owner->get_extended_state());
         get_gun_point(&captured_muzzle);
         effect = 0;

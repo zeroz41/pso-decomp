@@ -62,8 +62,8 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     char *buf;
     s32 cur;
     buf = password_entry_keyboard_control->realloc_buffer();
-    if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) != 0) ||
-        (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0)) {
+    if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) ||
+        (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
         delete[] buf;
         TAdEnterPPPPassGC::set_password("");
         pending_dispatch_state = 2;
@@ -72,9 +72,9 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     }
     prev_input_valid = input_valid;
     if (password_entry_keyboard_control != NULL) {
-        if (password_entry_keyboard_control->is_confirmed() != 0) {
-            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) != 0 ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, 2) != 0) {
+        if (password_entry_keyboard_control->is_confirmed()) {
+            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
                 password_entry_keyboard_control->clear_keyboard_flag60_bit1();
                 input_valid = 0;
                 if (select_cursor != NULL) {
@@ -108,7 +108,7 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
         }
     }
     if (select_cursor->confirmation_result() == 1 &&
-        password_entry_keyboard_control->is_confirmed() != 0) {
+        password_entry_keyboard_control->is_confirmed()) {
         TAdEnterPPPPassGC::set_password(buf);
         pending_dispatch_state = 3;
         password_entry_dispatch_state = 4;
@@ -148,7 +148,7 @@ void TAdEnterPPPPassGC::run_task() {
 }
 
 void TAdEnterPPPPassGC::set_password(const char *password) {
-    if ((has_broadband_adapter() != 0) && (is_pppoe_selected() != 0)) {
+    if ((has_broadband_adapter() != 0) && is_pppoe_selected()) {
         set_ppp_password(password);
         return;
     }
@@ -173,7 +173,7 @@ TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
     }
     ok = 0;
     if (has_broadband_adapter() != 0) {
-        if (is_pppoe_selected() != 0) {
+        if (is_pppoe_selected()) {
             if (*get_ppp_password() != 0) {
                 ok = 1;
             }

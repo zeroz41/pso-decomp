@@ -53,8 +53,8 @@ void THunterGuildSeqOnlineTask::run_task() {
     ControllerInputContext *p;
     if (online_quest_info_window != NULL) {
         p = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(p, 4) != 0 ||
-            test_pressed_buttons_packed(p, 2) != 0) {
+        if (test_pressed_buttons_packed(p, 4) ||
+            test_pressed_buttons_packed(p, 2)) {
             online_quest_info_window->close();
             online_quest_info_window = NULL;
             TWindowCtrl::unsuppress_slot(local_client_id);
@@ -279,7 +279,7 @@ void receive_quest_info(OnlineQuestInfo &info) {
     if (quest_list_online_selected_quest_info != NULL) {
         memcpy(quest_list_online_selected_quest_info, &info, sizeof(OnlineQuestInfo));
         set_quest_list_online_state(2);
-        if (is_near_designated_player() != 0) {
+        if (is_near_designated_player()) {
             TWindowCtrl::suppress_slot(local_client_id);
             if (online_quest_info_window != NULL) {
                 online_quest_info_window->close();

@@ -1116,7 +1116,7 @@ void spawn_decorations_in_range(TSetManager *manager) {
     if (tbl == NULL) {
         return;
     }
-    if (TObjPlayer::get_player_count() != 0 && is_quest_active() != 0 && is_battle_mode_running() == 0) {
+    if (TObjPlayer::get_player_count() != 0 && is_quest_active() && !is_battle_mode_running()) {
         return;
     }
     p = floor_decoration_rows;

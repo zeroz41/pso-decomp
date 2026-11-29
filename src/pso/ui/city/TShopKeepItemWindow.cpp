@@ -160,12 +160,12 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
             this->help_item_index = cur;
         }
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         set_state(5);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
-    if (is_decide_pressed() == 0) {
+    if (!is_decide_pressed()) {
         return;
     }
     cur = this->item_list_window->get_cursor_value();
@@ -176,7 +176,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
             count = get_bank_deposit_capacity_for_item(data, bank);
             stack = data->get_stack_count();
             count = count < stack ? count : stack;
-        } else if (bank_has_free_row(bank) != 0) {
+        } else if (bank_has_free_row(bank)) {
             count = 1;
         } else {
             count = 0;
@@ -191,7 +191,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     case 1:
     case 2:
     default:
-        if (bank_has_free_row(bank) == 0) {
+        if (!bank_has_free_row(bank)) {
             display_shop_message(0x3C, 1);
             set_state(7);
             return;
@@ -221,7 +221,7 @@ void TShopKeepItemWindow::update_number_input() {
     s32 entity_id;
     TWindowInputNumber *w;
     w = this->number_window;
-    if ((w != NULL) && (w->is_confirmed() != 0)) {
+    if ((w != NULL) && w->is_confirmed()) {
         if (this->confirm_window == NULL) {
             entity_id = this->player->get_entity_id();
             this->confirm_window = create_yes_no_window(get_window_layout_position(0x2B), entity_id, NULL, NULL);
@@ -236,7 +236,7 @@ void TShopKeepItemWindow::update_number_input() {
         return;
     }
     w = this->number_window;
-    if ((w != NULL) && (w->is_cancelled() != 0)) {
+    if ((w != NULL) && w->is_cancelled()) {
         this->number_window->close();
         this->number_window = NULL;
         set_state(3);
@@ -249,7 +249,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
     s32 i;
     TWindowMenu *win;
     win = this->confirm_window;
-    if (win != NULL && win->is_decided() != 0) {
+    if (win != NULL && win->is_decided()) {
         base = get_split_screen_slot();
         r = this->confirm_window->get_selected_value();
         if (r == 0) {
@@ -278,7 +278,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
         }
     }
     win = this->confirm_window;
-    if (win != NULL && win->is_cancelled() != 0) {
+    if (win != NULL && win->is_cancelled()) {
         this->confirm_window->close();
         this->confirm_window = 0;
         set_state(3);

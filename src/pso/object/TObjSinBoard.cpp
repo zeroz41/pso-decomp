@@ -60,7 +60,7 @@ void load_memcard_file(void) {
     if (get_current_floor_area() != AREA_PIONEER2_EP1 && get_current_floor_area() != AREA_PIONEER2_EP2) {
         return;
     }
-    if (is_signboard_texture_buffer_missing() == 0) {
+    if (!is_signboard_texture_buffer_missing()) {
         return;
     }
     while (1) {

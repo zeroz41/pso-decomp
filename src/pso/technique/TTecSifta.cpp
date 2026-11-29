@@ -70,7 +70,7 @@ void TTecSifta::create(TObjBase *owner, Vec *pos, s32 level) {
 
 void TTecSifta::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
-    if (player->is_script_controlled() == 0) {
+    if (!player->is_script_controlled()) {
         hit.kind = 9;
         hit.power = params.power;
         if (!is_split_screen()) {
@@ -102,7 +102,7 @@ void TTecSifta::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (TObject::is_parents_unqueued(member) != 0) {
+                    if (TObject::is_parents_unqueued(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }

@@ -176,7 +176,7 @@ void TObjDoor::update_state() {
         return;
     case 2:
         set_indexed_flags(0, 1);
-        if(check_player_door_proximity(this, 0, (7e+01f))!=0) {
+        if(check_player_door_proximity(this, 0, (7e+01f))) {
             this->frame=(0.0f);this->state=4;clear_player_status_flag(0, 1);
         }
         break;
@@ -194,7 +194,7 @@ void TObjDoor::update_state() {
         break;
     case 5:
         clear_player_status_flag(0, 1);
-        if(check_player_door_proximity(this, 1, 100.0f)!=0) {this->state=3;set_indexed_flags(0, 1);}
+        if(check_player_door_proximity(this, 1, 100.0f)) {this->state=3;set_indexed_flags(0, 1);}
         break;
     }
 }
@@ -209,7 +209,7 @@ void TObjDoor::render() {
         this->state = 0;
     }
     if (this->state == 0 || this->state == 2) {
-        if (is_visible(700.0f, 250.0f) != 0) {
+        if (is_visible(700.0f, 250.0f)) {
             (this->*draw_fns[this->state])();
         }
     } else if (update_object_view_visibility(700.0f, 250.0f) != 0) {

@@ -226,12 +226,12 @@ void TShopArmorListWindow::handle_selection() {
         }
         last_cursor = i;
     }
-    if (is_cancel_pressed() != 0) {
+    if (is_cancel_pressed()) {
         state = 3;
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
-    if (is_decide_pressed() != 0) {
+    if (is_decide_pressed()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
         case 0:
@@ -258,7 +258,7 @@ void TShopArmorListWindow::handle_selection() {
 }
 
 void TShopArmorListWindow::handle_select() {
-    if ((this->is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xB, 1);
         item_list->clear_decided();
         set_state(1);
@@ -266,7 +266,7 @@ void TShopArmorListWindow::handle_select() {
 }
 
 void TShopArmorListWindow::update() {
-    if ((this->is_message_ready() != 0) && ((is_decide_pressed() != 0) || (is_cancel_pressed() != 0))) {
+    if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(0xB, 1);
         item_list->clear_decided();
         set_state(1);
@@ -296,7 +296,7 @@ void TShopArmorListWindow::open_menu_window() {
 void TShopArmorListWindow::handle_buy_confirm() {
     saddr base = get_split_screen_slot();
     s32 r;
-    if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+    if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
             if (item_list != NULL) {
@@ -312,7 +312,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
                 }
                 send_6x25_equip_item(player, it.id, 0);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                     mark_shop_armor_sold_out(i, base);
                 }
                 item_list->save_cursor_selection();
@@ -328,7 +328,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
                 it.id = advance_item_id_counter(local_client_id);
                 try_buy_item(player, &it);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                     mark_shop_armor_sold_out(i, base);
                 }
                 item_list->save_cursor_selection();
@@ -338,14 +338,14 @@ void TShopArmorListWindow::handle_buy_confirm() {
             set_state(0);
         }
     }
-    if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+    if (choice_menu != NULL && choice_menu->is_cancelled()) {
         if (item_list != NULL) {
             s32 i = item_list->get_cursor_value();
             TItemData it = stock[i];
             it.id = advance_item_id_counter(local_client_id);
             try_buy_item(player, &it);
             update_selection(&stock[i]);
-            if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+            if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                 mark_shop_armor_sold_out(i, base);
             }
             item_list->save_cursor_selection();
@@ -360,7 +360,7 @@ void TShopArmorListWindow::handle_equip_offer() {
     s32 i;
     s32 r;
     f32 sc;
-    if (choice_menu != NULL && choice_menu->is_decided() != 0) {
+    if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0 && item_list != NULL) {
             if (can_equip != 0) {
@@ -376,7 +376,7 @@ void TShopArmorListWindow::handle_equip_offer() {
                 c.id = advance_item_id_counter(local_client_id);
                 try_buy_item(player, &c);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i]) != 0) {
+                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
                     mark_shop_armor_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();
@@ -391,7 +391,7 @@ void TShopArmorListWindow::handle_equip_offer() {
             set_state(0);
         }
     }
-    if (choice_menu != NULL && choice_menu->is_cancelled() != 0) {
+    if (choice_menu != NULL && choice_menu->is_cancelled()) {
         choice_menu->close();
         choice_menu = NULL;
         set_state(0);

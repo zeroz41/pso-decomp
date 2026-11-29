@@ -240,7 +240,7 @@ TObjEneDelDepth::~TObjEneDelDepth() {
 
 void TObjEneDelDepth::run_task() {
     TObjEneDelDepth::Action fn;
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         update_target_depth();
         return;
     }
@@ -262,7 +262,7 @@ void TObjEneDelDepth::run_task() {
 }
 
 void TObjEneDelDepth::render() {
-    if (check_demo_mode() != 0) {
+    if (check_demo_mode()) {
         this->render_in_demo();
         return;
     }
@@ -537,7 +537,7 @@ void TObjEneDelDepth::update_movement() {
             if (pl == 0) {
                 break;
             }
-            if (obj_is_hit_receivable(pl) != 0 && is_player_entity_id(pl->get_entity_id()) != 0) {
+            if (obj_is_hit_receivable(pl) && is_player_entity_id(pl->get_entity_id())) {
                 pl->select_melee_contact_body(this, 1.0f);
                 pl->receive_physical_attack(this, 1.0f);
                 pl->apply_knockback_from_attacker(this, 5.0f);

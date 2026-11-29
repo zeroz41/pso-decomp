@@ -149,7 +149,7 @@ void set_override_enemy_bp_index(s32 index) {
 void set_battle_param_movement(s32 index, BattleMovementParams *src) {
     s32 i;
 
-    if (is_valid_battle_param_index(index) != 0) {
+    if (is_valid_battle_param_index(index)) {
         i = 0;
         do {
             get_battle_param_movement(i, index)->values = src->values;
@@ -161,7 +161,7 @@ void set_battle_param_movement(s32 index, BattleMovementParams *src) {
 void set_battle_param_resistance(s32 index, ActorParamBlock *src) {
     s32 i;
 
-    if (is_valid_battle_param_index(index) != 0) {
+    if (is_valid_battle_param_index(index)) {
         i = 0;
         do {
             *get_battle_param_resistance(i, index) = *src;
@@ -188,7 +188,7 @@ ActorParamBlock &ActorParamBlock::operator=(ActorParamBlock &src) {
 void set_battle_param_attack(s32 index, AttackParams *src) {
     s32 i;
 
-    if (is_valid_battle_param_index(index) != 0) {
+    if (is_valid_battle_param_index(index)) {
         i = 0;
         do {
             *get_battle_param_attack(i, index) = *src;
@@ -220,7 +220,7 @@ AttackParams &AttackParams::operator=(AttackParams &src) {
 void set_battle_param_stats(s32 index, player_stats *src) {
     s32 i;
 
-    if (is_valid_battle_param_index(index) != 0) {
+    if (is_valid_battle_param_index(index)) {
         i = 0;
         do {
             *get_battle_param_stats(i, index) = *src;

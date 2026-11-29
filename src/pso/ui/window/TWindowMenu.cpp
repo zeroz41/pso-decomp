@@ -150,7 +150,7 @@ void *TWindowMenu::get_selected_entry() {
 }
 
 void TWindowMenu::set_active_flag() {
-    if (!(this->menu_flags & 8) && (is_decided() == 0)) {
+    if (!(this->menu_flags & 8) && !is_decided()) {
         if (!(this->menu_flags & 0x400)) {
             play_sound_effect(0x52F16, 0, 0, 0);
         }
@@ -161,7 +161,7 @@ void TWindowMenu::set_active_flag() {
 void TWindowMenu::confirm_selection() {
     s32 row_flags;
     u8 *window_sub_status_disp;
-    if (((int)this->is_decided()) == 0) {
+    if (!this->is_decided()) {
         row_flags = rows[selected_row].flags;
         if (row_flags & 0x10) {
             if (!(row_flags & 0x20)) {
@@ -196,7 +196,7 @@ void TWindowMenu::select_next_item() {
         if (candidate == selected_row) {
             return;
         }
-        if (is_entry_selectable(candidate) != 0) {
+        if (is_entry_selectable(candidate)) {
             selected_row = candidate;
             return;
         }
@@ -219,7 +219,7 @@ void TWindowMenu::move_cursor_prev() {
         if (candidate == selected_row) {
             return;
         }
-        if (is_entry_selectable(candidate) != 0) {
+        if (is_entry_selectable(candidate)) {
             selected_row = candidate;
             return;
         }
@@ -619,30 +619,30 @@ void TWindowMenu::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if ((this->is_input_disabled() == 0) && (this->is_decided() == 0) && (this->open_tick > 2) && (is_window_display_enabled() != 0) && (this->is_open_and_unblocked() != 0)) {
+    if (!this->is_input_disabled() && !this->is_decided() && (this->open_tick > 2) && is_window_display_enabled() && this->is_open_and_unblocked()) {
         player_idx = is_player_input_active((this->client_index));
         if (this->menu_flags & 0x10) {
             input = &controller_input_state.controllers[player_idx];
-            if ((test_buttons_press_or_repeat(input, 0x10, 6, 1) != 0) || (is_locked(0x10) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || is_locked(0x10)) {
                 move_cursor_prev();
             }
-            if ((test_buttons_press_or_repeat(input, 0x20, 6, 1) != 0) || (is_locked(0x20) != 0)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || is_locked(0x20)) {
                 select_next_item();
             }
         } else {
             pad = &controller_input_state.controllers[player_idx];
-            if ((test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) != 0) || (is_locked(0x10) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || is_locked(0x10)) {
                 move_cursor_prev();
             }
-            if ((test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) != 0) || (is_locked(0x20) != 0)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || is_locked(0x20)) {
                 select_next_item();
             }
         }
         context = &controller_input_state.controllers[player_idx];
-        if ((test_pressed_buttons_packed(context, 4) != 0) || (this->test_menu_flag(4) != 0)) {
+        if (test_pressed_buttons_packed(context, 4) || this->test_menu_flag(4)) {
             confirm_selection();
         }
-        if ((test_pressed_buttons_packed(context, 2) != 0) || (this->test_menu_flag(2) != 0)) {
+        if (test_pressed_buttons_packed(context, 2) || this->test_menu_flag(2)) {
             set_active_flag();
         }
     }

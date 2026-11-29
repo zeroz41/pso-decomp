@@ -50,7 +50,7 @@ char *TWindowMessageLog::get_active_photon_object(u16 id) {
     if (entity == NULL) {
         return 0;
     }
-    if ((entity->obj_isState2_324() == 0) && (entity->is_locally_controlled() == 0)) {
+    if (!entity->obj_isState2_324() && !entity->is_locally_controlled()) {
         return 0;
     }
     name = entity->appearance.name;

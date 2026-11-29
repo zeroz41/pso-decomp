@@ -63,12 +63,12 @@ void TWindowSubQuestBoard::run_task() {
         select_window->clear_decided();
         this->state = 2;
     case 2:
-        if (select_window->is_cancelled() != 0) {
+        if (select_window->is_cancelled()) {
             parent_menu->on_submenu_closed();
             this->state = 5;
             break;
         }
-        if (select_window->is_open() != 0) {
+        if (select_window->is_open()) {
             this->state = 3;
         }
         break;
@@ -77,7 +77,7 @@ void TWindowSubQuestBoard::run_task() {
             quest_board_handlers[(s8)select_window->get_page_index()].label);
         this->state = 4;
     case 4:
-        if (this->quest_thread_board->all_parents_unqueued_for_destruction() == 0) {
+        if (!this->quest_thread_board->all_parents_unqueued_for_destruction()) {
             this->quest_thread_board = NULL;
             this->state = 1;
         }
@@ -138,12 +138,12 @@ void TWindowSubOption::run_task() {
         menu->clear_flag_and_release();
         state = 2;
     case 2:
-        if (menu->is_cancelled() != 0) {
+        if (menu->is_cancelled()) {
             parent->on_submenu_closed();
             state = 5;
             break;
         }
-        if (menu->is_decided() != 0) {
+        if (menu->is_decided()) {
             state = 3;
         }
         break;
@@ -154,7 +154,7 @@ void TWindowSubOption::run_task() {
     case 4:
         this->update_photon_selection();
         update_quest_board_card_flags();
-        if (value_window->is_cancelled() != 0) {
+        if (value_window->is_cancelled()) {
             state = 1;
         }
         break;

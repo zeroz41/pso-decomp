@@ -18,7 +18,7 @@ void TDeferredRenderQueue::clear_queue() {
 void TDeferredRenderQueue::render_queued() {
     s32 i;
     for (i = 0; i < queued_count; i++) {
-        if (queued[i] != NULL && queued[i]->all_parents_unqueued_for_destruction() != 0) {
+        if (queued[i] != NULL && queued[i]->all_parents_unqueued_for_destruction()) {
             queued[i]->render();
         }
     }
@@ -33,7 +33,7 @@ void TDeferredRenderQueue::enqueue(TObject *object) {
 
 s32 TDeferredRenderQueue::enqueue_in_instance(TObject *object) {
     if (TDeferredRenderQueue::instance != NULL) {
-        if (TDeferredRenderQueue::instance->is_rendering() != 0) {
+        if (TDeferredRenderQueue::instance->is_rendering()) {
             return 0;
         }
         TDeferredRenderQueue::instance->enqueue(object);

@@ -147,7 +147,7 @@ void TObjEnePanBARA::set_random_action_timer(int minimum, int range) {
 
 s32 TObjEnePanBARA::is_below_half_hp() {
     u8 result = 0;
-    if (half_index == 0 && partner->is_dying() == 0 && heal_called == 0 && hp <= split_hp / 2) {
+    if (half_index == 0 && !partner->is_dying() && heal_called == 0 && hp <= split_hp / 2) {
         result = 1;
     }
     return result;
@@ -163,7 +163,7 @@ s32 TObjEnePanBARA::is_moving_to_partner() {
 
 s32 TObjEnePanBARA::check_can_attack() {
     u8 result = 0;
-    if (partner_death_seen == 0 && partner->is_dying() != 0) {
+    if (partner_death_seen == 0 && partner->is_dying()) {
         result = 1;
     }
     return result;
@@ -321,7 +321,7 @@ void TObjEnePanBARA::run_task() {
     Vec a;
     f32 s;
 
-    if (state != 0 && check_demo_mode() != 0) {
+    if (state != 0 && check_demo_mode()) {
         set_state(0);
     }
     partner_delta.x = partner->position.x - position.x;
@@ -669,12 +669,12 @@ s32 TObjEnePanBARA::find_target_in_front() {
     s32 ret;
 
     if (get_state_flag() != 0) {
-        ret = partner->is_chasing_or_attacking() == 0
+        ret = !partner->is_chasing_or_attacking()
             && (target_id = find_nearest_enemy_with_flag_alt_target(&direction, panbara_target_range[half_index])) != 0xffff
             && angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(direction.x, direction.z))) < 0x400;
         return (u8)ret;
     } else {
-        ret = partner->is_chasing_or_attacking() == 0
+        ret = !partner->is_chasing_or_attacking()
             && (target_id = find_nearest_visible_player(this, &direction, panbara_target_range[half_index])) != 0xffff
             && angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(direction.x, direction.z))) < 0x400;
         return (u8)ret;
@@ -805,7 +805,7 @@ void TObjEnePanBARA::update_wait() {
         this->motion_flags &= ~1;
         this->set_requested_action(1);
     }
-    if (this->half_index == 1 && partner->is_phase_12() != 0) {
+    if (this->half_index == 1 && partner->is_phase_12()) {
         if (partner_distance < 27.5f) {
             set_state(0xA);
             return;
@@ -857,7 +857,7 @@ void TObjEnePanBARA::update_wait() {
     a.x *= move_speed;
     a.z *= move_speed;
     try_move_with_detour(&a);
-    if (is_below_half_hp() != 0) {
+    if (is_below_half_hp()) {
         set_state(0xC);
         return;
     }
@@ -889,7 +889,7 @@ void TObjEnePanBARA::update_move_to_target() {
         set_state(0x10);
         return;
     }
-    if (this->partner->is_dying() != 0) {
+    if (this->partner->is_dying()) {
         set_state(2);
         return;
     }
@@ -943,7 +943,7 @@ void TObjEnePanBARA::update_slide_in() {
         set_state(0x10);
         return;
     }
-    if (this->partner->is_dying() != 0) {
+    if (this->partner->is_dying()) {
         set_state(2);
         return;
     }
@@ -973,7 +973,7 @@ void TObjEnePanBARA::restore_from_linked_object() {
 }
 
 void TObjEnePanBARA::update_hit_state() {
-    if (this->partner->is_dying() != 0) {
+    if (this->partner->is_dying()) {
         set_state(2);
         return;
     }
@@ -1099,7 +1099,7 @@ void TObjEnePanBARA::update_chase_target() {
         set_state(0xB);
         return;
     }
-    if (is_below_half_hp() != 0) {
+    if (is_below_half_hp()) {
         set_state(0xC);
         return;
     }
@@ -1138,7 +1138,7 @@ void TObjEnePanBARA::update_retreat() {
     v.z = this->move_speed * cos_table_lookup(this->rotation.y);
     v.y = 0.0f;
     try_move_with_detour(&v);
-    if (is_below_half_hp() != 0) {
+    if (is_below_half_hp()) {
         set_state(0xC);
         return;
     }
@@ -1196,7 +1196,7 @@ void TObjEnePanBARA::enter_call_partner() {
 #pragma push
 #pragma fp_contract on
 void TObjEnePanBARA::update_call_partner() {
-    if (partner->has_reached_partner() != 0) {
+    if (partner->has_reached_partner()) {
         set_state(0xF);
         return;
     }
@@ -1204,7 +1204,7 @@ void TObjEnePanBARA::update_call_partner() {
         set_state(0x10);
         return;
     }
-    if ((--this->action_timer < 0 && partner->is_moving_to_partner() == 0) || this->partner->is_dying() != 0) {
+    if ((--this->action_timer < 0 && !partner->is_moving_to_partner()) || this->partner->is_dying()) {
         set_state(2);
         return;
     }
@@ -1234,7 +1234,7 @@ void TObjEnePanBARA::update_move_to_partner() {
         set_state(0x10);
         return;
     }
-    if (--this->action_timer < 0 || partner->is_phase_12() == 0) {
+    if (--this->action_timer < 0 || !partner->is_phase_12()) {
         set_state(2);
         return;
     }
@@ -1274,7 +1274,7 @@ void TObjEnePanBARA::start_phase3_timer12() {
 }
 
 void TObjEnePanBARA::update_move_timer() {
-    if (this->partner->is_dying() != 0 || (this->motion_flags & 0x10)) {
+    if (this->partner->is_dying() || (this->motion_flags & 0x10)) {
         set_state(0xA);
         return;
     }

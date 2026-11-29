@@ -13,7 +13,7 @@ const char *obj_particle_class_name = particle_class_name_string;
 }
 
 void TObjParticle::render() {
-    if (all_parents_unqueued_for_destruction() != 0) {
+    if (all_parents_unqueued_for_destruction()) {
         if (emitter == NULL) {
             return;
         }

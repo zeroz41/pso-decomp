@@ -218,7 +218,7 @@ s32 check_flag_index_set(s32 flag) {
 
 
 s32 is_music_flag_unlocked_stub(s32 idx) {
-    if (check_flag_index_set(idx) == 0) {
+    if (!check_flag_index_set(idx)) {
         return 1;
     }
     return 1;

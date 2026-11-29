@@ -77,7 +77,7 @@ void TObjEneMe1GiGueBarrier::run_task() {
         break;
     default:
     case 1:
-        if (timer <= 0 || owner->is_active_state() != 0) {
+        if (timer <= 0 || owner->is_active_state()) {
             phase = 2;
             requested_action = 2;
         }
