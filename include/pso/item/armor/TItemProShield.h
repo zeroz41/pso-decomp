@@ -3,31 +3,11 @@
 
 #include "types.h"
 #include "pso/item/TItemEquipBase.h"
+#include "pso/item/item_pmt.h"
 
 struct TItem;
 struct TItemData;
 struct TechniqueBoostParam;
-
-// A shield's ItemPMT record (lookup_item_pmt_record), the fields this class
-// reads.
-struct ShieldPmtEntry {
-    u8 pad_0[0x8];
-    s16 dfp;
-    s16 evp;             // scaled by the set bonus and the clock bonus
-    u8 pad_c;
-    s8 block_effect;     // index into TItemProShield::shield_table
-    u8 pad_e[0x3];
-    s8 efr;              // the resistances the shield adds
-    s8 eth;
-    s8 eic;
-    s8 edk;
-    s8 elt;
-    u8 evp_range;        // the largest EVP bonus the item keeps
-    u8 dfp_range;        // the largest DFP bonus the item keeps
-    u8 pad_18;
-    u8 technique_boost;  // get_shield_pmt_entry's index
-    u8 model_type;       // 1 refreshes the owner's stats, 3 draws two models
-};
 
 // One entry of ItemShieldEntry.dat (byte-swapped by load_data).
 struct ShieldEffectEntry {

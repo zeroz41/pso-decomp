@@ -5,6 +5,7 @@
 #include "pso/item/MagStats.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/item/TItemEquipBase.h"
+#include "pso/item/item_pmt.h"
 #include "pso/item/mag/TItemMagSub.h"
 #include <stddef.h>
 
@@ -57,17 +58,6 @@ enum {
     MAG_EVENT_LEVEL_UP = 0x20,
     MAG_EVENT_PB_FULL = 0x40,
     MAG_EVENT_BOSS_AREA = 0x80,
-};
-
-// A mag's ItemPMT record (get_pmt_record by item group).
-struct MagPmtRecord {
-    u8 pad_0[0x8];
-    s16 feed_table;
-    u8 photon_blast;        // the blast its form adds
-    u8 activation_rate;
-    u8 trigger_actions[4];  // TItemMag::trigger_actions
-    u8 trigger_modes[4];
-    u16 class_flags;        // the classes that can equip it (check_class_equip_permission)
 };
 
 // ItemMagEdit.prs: the mag models' tables, indexed by item group.

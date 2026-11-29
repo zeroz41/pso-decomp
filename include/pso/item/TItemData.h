@@ -2,20 +2,13 @@
 #define PSO_ITEM_TITEMDATA_H
 
 #include "types.h"
+#include "pso/item/item_pmt.h"
 
 struct ObjectSetData;
 struct AttackParams;
 struct ActorParamBlock;
 struct TObjPlayer;
 struct MagStats;
-
-// The start every ItemPMT record shares (lookup_item_pmt_record): its id and
-// the ItemModel.afs / ItemTexture.afs file indices of the item's model.
-struct ItemPmtHeader {
-    u32 id;
-    s16 model;
-    s16 texture;
-};
 
 // What an equipped item adds to its owner's stats; TItemData::apply_equip_effects
 // fills it and add_equip_stats hands each stat to TObjPlayer::add_<stat>.
