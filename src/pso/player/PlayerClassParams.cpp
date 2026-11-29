@@ -72,7 +72,7 @@ s32 TObjPlayer::get_hurt_protection_ticks() {
 }
 
 s32 TObjPlayer::get_lobby_entry_yaw() {
-    return *(s32 *)((s8 *)lobby_entry_yaw_by_episode + (TLobby::get_episode() * 4));
+    return lobby_entry_yaw_by_episode[TLobby::get_episode()];
 }
 
 const Vec *TObjPlayer::get_lobby_entry_ptr() {
@@ -80,7 +80,7 @@ const Vec *TObjPlayer::get_lobby_entry_ptr() {
 }
 
 s32 TObjPlayer::get_guild_return_yaw() {
-    return *(s32 *)((s8 *)guild_return_yaw_by_episode + (TLobby::get_episode() * 4));
+    return guild_return_yaw_by_episode[TLobby::get_episode()];
 }
 
 const Vec *TObjPlayer::get_guild_return_position() {
@@ -88,7 +88,7 @@ const Vec *TObjPlayer::get_guild_return_position() {
 }
 
 s32 TObjPlayer::get_hospital_yaw() {
-    return *(s32 *)((s8 *)hospital_yaw_by_episode + (TLobby::get_episode() * 4));
+    return hospital_yaw_by_episode[TLobby::get_episode()];
 }
 
 u8 *TObjPlayer::get_hospital_position() {
@@ -324,10 +324,10 @@ int TBoss4DarkFalz::get_instance_count() {  return dark_falz_form_index; }
 
 s32 PlayerAttackController::get_begun_stage() { return begun_stage; }
 
-const Vec *hospital_position_table_by_episode[2] = {
+const Vec *hospital_position_table_by_episode[EPISODE_COUNT] = {
     hospital_positions_ep1, hospital_positions_ep2,
 };
-const Vec *guild_return_position_table_by_episode[2] = {
+const Vec *guild_return_position_table_by_episode[EPISODE_COUNT] = {
     guild_return_positions_ep1, guild_return_positions_ep2,
 };
 

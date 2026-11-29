@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
+#include "pso/map/Episode.h"
 
 struct FloorMapSelection {
     s32 area;
@@ -23,7 +24,7 @@ extern int selected_episode;
 extern const char sky_model_ext_s_njm[];
 extern const char sky_model_ext_sm_gj[];
 extern const char sky_model_ext_s_gj[];
-// Picks episode 0 or 1 and resets the floor map registry for it.
+// Picks EPISODE_1 or EPISODE_2 and resets the floor map registry for it.
 void select_episode(s32 episode);
 // Copies the game variations' (terrain, entities) pairs into the floor map registry.
 void copy_table_entries(u32 *src, u32 size);

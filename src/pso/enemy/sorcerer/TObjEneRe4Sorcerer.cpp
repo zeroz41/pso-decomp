@@ -634,7 +634,7 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
             targets.records[0].flag = 0;
             if (TObjEneDD::check_v2_mode() != 0) {
                 TTecGrants::create(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
-            } else if (TLobby::get_episode() == 1) {
+            } else if (TLobby::get_episode() == EPISODE_2) {
                 TTecGiZonde::create(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
             } else {
                 TTecRaFoie::create_ex(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));

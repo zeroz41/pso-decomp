@@ -88,7 +88,7 @@ FloorSceneEntry floor_scene_table[36] = { { floor_map_set_acity00, 1 }, { floor_
 const char *forest_rel_filename_table[6] = { "SetDataTableOff.rel", "SetDataTableOffUlti.rel", "SetDataTableOn.rel", "SetDataTableOnUlti.rel", "SetDataTable_TGS2001.rel", 0 };
 
 
-void reset_story_select() { select_episode(0); story_select_pending_state = -1; }
+void reset_story_select() { select_episode(EPISODE_1); story_select_pending_state = -1; }
 
 s32 TLobby::is_scene_ready() {
     s32 status;
@@ -222,18 +222,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case 15:
-        if ((TLobby::get_episode() == 0) && ((s32) game_difficulty_selection == 3)) {
+        if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
             return 3;
         }
         return 2;
     case 14:
         if (is_split_screen() == 1) {
-            if ((TLobby::get_episode() == 0) && ((s32) game_difficulty_selection == 3)) {
+            if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
                 return 3;
             }
             return 2;
         }
-        if ((TLobby::get_episode() == 0) && ((s32) game_difficulty_selection == 3)) {
+        if ((TLobby::get_episode() == EPISODE_1) && ((s32) game_difficulty_selection == 3)) {
             return 1;
         }
         return 0;

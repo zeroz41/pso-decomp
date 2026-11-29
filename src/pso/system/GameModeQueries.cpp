@@ -13,7 +13,7 @@
 
 
 s32 is_online_ready() {
-    if (((s32) game_difficulty_selection == 3) && (TLobby::get_episode() == 0)) {
+    if (((s32) game_difficulty_selection == 3) && (TLobby::get_episode() == EPISODE_1)) {
         return 1;
     }
     if (get_online_ready_flag() != 0) {

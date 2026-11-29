@@ -668,11 +668,11 @@ void qst_op_item_create_multi_cm(u8 i) {
 
 void qst_op_delayed_switch_episode(s32 reg) {
     switch (qst_registers[(u8)reg].i) {
-    case 0:
-        request_story_select_state(0);
+    case EPISODE_1:
+        request_story_select_state(EPISODE_1);
         return;
-    case 1:
-        request_story_select_state(1);
+    case EPISODE_2:
+        request_story_select_state(EPISODE_2);
         return;
     }
 }
@@ -1600,14 +1600,14 @@ void qst_op_file_dl_req(void) {
 
 void qst_op_set_episode(s32 episode) {
     switch (episode) {
-    case 0:
-        select_episode(0);
+    case EPISODE_1:
+        select_episode(EPISODE_1);
         return;
-    case 1:
-        select_episode(1);
+    case EPISODE_2:
+        select_episode(EPISODE_2);
         return;
     default:
-        select_episode(0);
+        select_episode(EPISODE_1);
         return;
     }
 }

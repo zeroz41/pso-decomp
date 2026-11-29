@@ -132,14 +132,14 @@ s32 resolve_challenge_record_set(s32 slot) {
     switch (slot) {
     case RECORD_SET_CURRENT:
         if (is_split_screen()) {
-            s32 inst = TLobby::get_episode();
+            s32 cur_episode = TLobby::get_episode();
             s32 r = RECORD_SET_EP1_SPLIT;
-            if (inst == 1) {
+            if (cur_episode == EPISODE_2) {
                 r = RECORD_SET_EP2_SPLIT;
             }
             return r;
         }
-        return (TLobby::get_episode() == 1) ? RECORD_SET_EP2 : RECORD_SET_EP1;
+        return (TLobby::get_episode() == EPISODE_2) ? RECORD_SET_EP2 : RECORD_SET_EP1;
     }
     return slot;
 }

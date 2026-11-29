@@ -25,7 +25,7 @@ public:
 
 LAYOUT_ASSERT(TAdStorySelectGC_size, sizeof(TAdStorySelectGC) == 0x24);
 
-s32 request_story_select_state(s32 state);
+s32 request_story_select_state(s32 episode);
 
 // Cursor of the story list: cleared by the constructor, run_task stores the list's cursor every
 // frame (name inferred from that).

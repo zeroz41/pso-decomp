@@ -23,7 +23,7 @@ static const s32 service_counter_camera_table[7] = {6, 5, 3, 0, 2, 1, 4};
 static const s32 service_counter_camera_alt_table[7] = {16, 15, 13, 10, 12, 11, 14};
 
 TCameraConversation *set_service_counter_camera(void *sequence, s32 counter) {
-    if (TLobby::get_episode() == 0) {
+    if (TLobby::get_episode() == EPISODE_1) {
         return create_conversation_camera(service_counter_camera_table[counter]);
     }
     return create_conversation_camera(service_counter_camera_alt_table[counter]);

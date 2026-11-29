@@ -304,7 +304,8 @@ extern const GetBossWarpDestinationTable boss_warp_destination_table_b = { {
 
 int selected_episode;
 s32 story_select_pending_state = -1;
-int story_select_current = -1;
+// The episode backup_story_select restores; EPISODE_NONE until sync_story_select saves one.
+int story_select_current = EPISODE_NONE;
 void backup_story_select() { selected_episode = story_select_current; }
 
 void sync_story_select() { story_select_current = selected_episode; }
@@ -375,13 +376,13 @@ void copy_table_entries(u32 *src, u32 size) {
     s32 i;
     if (n <= 0x12) {
         switch (selected_episode) {
-        case 1:
+        case EPISODE_2:
             for (i = 0; i < n; i++, src += 2) {
                 floor_map_registry[i].terrain = src[0];
                 floor_map_registry[i].entities = src[1];
             }
             break;
-        case 0:
+        case EPISODE_1:
         default:
             for (i = 0; i < n; i++, src += 2) {
                 floor_map_registry[i].terrain = src[0];
@@ -464,9 +465,9 @@ void reset_story_select_state() {
     }
 }
 
-s32 request_story_select_state(s32 state) {
+s32 request_story_select_state(s32 episode) {
     if (story_select_pending_state == -1) {
-        story_select_pending_state = state;
+        story_select_pending_state = episode;
         return 1;
     }
     return 0;
@@ -475,10 +476,10 @@ s32 request_story_select_state(s32 state) {
 void select_episode(s32 episode) {
     selected_episode = episode;
     switch (episode) {
-    case 0:
+    case EPISODE_1:
         init_floor_map_registry();
         return;
-    case 1:
+    case EPISODE_2:
         reset_floor_map_registry();
         return;
     }

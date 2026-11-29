@@ -915,7 +915,7 @@ void TObjAreaWarpEnding::confirm_area_transfer(TObjPlayer *) {
 void dispatch_select_phase(TObject *) {
 
     switch (TAdStorySelectGC::get_story_select()) {
-    case 0:
+    case EPISODE_1:
         if (should_record_episode1_quest_completion() != 0) {
             set_story_flag_or_send_quest_flag(0x3FE);
             request_main_phase(0xC);
@@ -923,7 +923,7 @@ void dispatch_select_phase(TObject *) {
             request_main_phase(0x10);
         }
         break;
-    case 1:
+    case EPISODE_2:
         request_main_phase(8);
         break;
     }

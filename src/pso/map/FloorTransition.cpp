@@ -126,7 +126,7 @@ s32 select_area_entrance(FloorTransition *transition) {
     if (transition->state_flags & 1) {
         return 2;
     }
-    if ((TLobby::get_episode() == 0) && (get_floor_area(transition->previous_floor) == 0xD)) {
+    if ((TLobby::get_episode() == EPISODE_1) && (get_floor_area(transition->previous_floor) == 0xD)) {
         switch (get_floor_area(transition->current_floor)) {
         case 8:
         case 9:

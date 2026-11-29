@@ -40,7 +40,7 @@ s32 init_spaceship_area(void) {
     }
     if (is_split_screen() != 0) {
         play_area_music("s_b.adx");
-    } else if (TLobby::get_episode() == 1) {
+    } else if (TLobby::get_episode() == EPISODE_2) {
         init_music_sequencer(8);
     }
     return 1;

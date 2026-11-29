@@ -41,7 +41,7 @@ s32 init_temple_area(void) {
     debug_area_hook(0);
     if (is_split_screen() != 0) {
         play_area_music("r_b.adx");
-    } else if (TLobby::get_episode() == 1) {
+    } else if (TLobby::get_episode() == EPISODE_2) {
         init_music_sequencer(7);
     }
     return 1;

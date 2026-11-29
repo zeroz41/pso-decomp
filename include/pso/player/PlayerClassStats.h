@@ -6,6 +6,7 @@
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/player/TPlyInventory.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include "pso/map/Episode.h"
 
 struct PlayerProfessionStatFactors { f32 hp; f32 tp; };
 
@@ -62,12 +63,12 @@ extern const TPlyInventoryItem fomar_starting_inventory[5];
 extern const TPlyInventoryItem ramarl_starting_inventory[5];
 extern const Vec hospital_positions_ep1[4];
 extern const Vec hospital_positions_ep2[4];
-extern const s32 hospital_yaw_by_episode[2];
+extern const s32 hospital_yaw_by_episode[EPISODE_COUNT];
 extern const Vec guild_return_positions_ep1[4];
 extern const Vec guild_return_positions_ep2[4];
-extern const s32 guild_return_yaw_by_episode[2];
-extern const Vec lobby_entry_table[2];
-extern const s32 lobby_entry_yaw_by_episode[2];
+extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT];
+extern const Vec lobby_entry_table[EPISODE_COUNT];
+extern const s32 lobby_entry_yaw_by_episode[EPISODE_COUNT];
 extern const s32 player_hurt_protection_ticks_table[4];
 extern const s32 player_hurt_protection_ticks_table_flagged[4];
 extern const s32 player_hurt_protection_ticks_table_phase15[4];

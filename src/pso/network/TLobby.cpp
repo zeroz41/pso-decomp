@@ -2130,9 +2130,9 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     set_area_random_seed(join_data.rare_seed);
     leader_selection.set_section_id(join_data.section_id);
     if ((s32)join_data.episode == 2) {
-        request_story_select_state(1);
+        request_story_select_state(EPISODE_2);
     } else {
-        request_story_select_state(0);
+        request_story_select_state(EPISODE_1);
     }
     set_item_drop_server_seed(join_data.rare_seed);
     for (i = 0; i < 0xC; i++) {
