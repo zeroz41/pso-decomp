@@ -294,7 +294,7 @@ s32 TObjCollidable::unregister_object_by_id() {
         }
     }
     if (entity_table[lo] == this) {
-        memcpy(&entity_table[lo], &entity_table[lo + 1], (count - (lo + 1)) * 4);
+        memcpy(&entity_table[lo], &entity_table[lo + 1], (count - (lo + 1)) * sizeof(*entity_table));
         entity_table_count--;
         u16 kind = get_entity_id();
         if (kind < 0x1000) {
@@ -340,7 +340,7 @@ u16 register_entity_by_id(TObjCollidable *actor) {
         if (id == entity_table[lo]->entity_id) {
             return id;
         }
-        memcpy(&entity_table[lo + 1], &entity_table[lo], (entity_table_count - lo) * 4);
+        memcpy(&entity_table[lo + 1], &entity_table[lo], (entity_table_count - lo) * sizeof(*entity_table));
     } else {
         lo = entity_table_count;
     }
