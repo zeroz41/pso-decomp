@@ -550,7 +550,12 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
             break;
         }
         if (p->state != -1) {
+            /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
+#ifdef __MWERKS__
             detach_pppoe_protocols(0);
+#else
+            detach_pppoe_protocols();
+#endif
         }
         p->state = -1;
         ret = 0;
@@ -870,19 +875,32 @@ s32 pppoe_close(s16 slot) {
     switch (e->state) {
     case 0:
         if (e->state != -1) {
+            /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
+#ifdef __MWERKS__
             detach_pppoe_protocols(0);
+#else
+            detach_pppoe_protocols();
+#endif
         }
         e->state = -1;
         break;
     case 1:
         if (e->state != -1) {
+#ifdef __MWERKS__
             detach_pppoe_protocols(0);
+#else
+            detach_pppoe_protocols();
+#endif
         }
         e->state = -1;
         break;
     case 2:
         if (e->state != -1) {
+#ifdef __MWERKS__
             detach_pppoe_protocols(0);
+#else
+            detach_pppoe_protocols();
+#endif
         }
         e->state = -1;
         break;
@@ -898,7 +916,11 @@ s32 pppoe_close(s16 slot) {
         break;
     case 5:
         if (e->state != -1) {
+#ifdef __MWERKS__
             detach_pppoe_protocols(0);
+#else
+            detach_pppoe_protocols();
+#endif
         }
         if (e->id != 0) {
             e->state = 6;
