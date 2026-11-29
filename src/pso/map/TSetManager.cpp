@@ -1496,7 +1496,7 @@ void init_item_drop_tables(void) {
         floor_set_archives[i].enemies = NULL;
     }
     floor_saved_row_heap = new THeap(0xA000, 0x20);
-    memset(floor_enemy_group_table, 0, 0x1B0);
+    memset(floor_enemy_group_table, 0, sizeof(floor_enemy_group_table));
     memset(floor_object_set_counts, 0, 0x48);
     memset(floor_enemy_set_counts, 0, 0x48);
     memset(TLobby__data_80513D10, 0, 0x24);
