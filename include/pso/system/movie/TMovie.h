@@ -58,7 +58,7 @@ struct MwsfdCrePrm {
     s32 max_width;
     s32 max_height;
     s32 frame_pool_count;
-    s32 pad_14;
+    s32 pad_14;  // set to 1 just before the mwPlyCreateSofdec call, read inside movie.rel
     void *work;
     s32 work_size;
 };
@@ -69,26 +69,28 @@ struct MovieFrameInfo {
     s32 frame_id;
     s32 width;
     s32 height;
-    u32 pad_10[12];
+    // The rest of the frame record. The decoder inside movie.rel writes it, the conversion hooks
+    // read it, and the game code only ever copies it alongside the words above.
+    u32 body[12];
     void copy(MovieFrameInfo *src);
 };
 
 // One Sofdec playback: the player handle, its parameters and the 0x420000-byte work buffer.
 struct MovieState {
-    s32 pad_00;
+    s32 pad_00;  // zeroed by the constructor, never read
     MwsfdPly *handle;
     MovieFrameRate init_params;
     u8 pad_18[0x28 - 0x18];
     MwsfdCrePrm create_params;
-    s32 pad_48;
+    s32 pad_48;  // set to 0x11 by init_sfd_player, never read
     u8 pad_4C[0x58 - 0x4C];
     s32 status;  // mwPlyGetStat of the last decoded frame
     MovieFrameInfo frame;
     void *buffer;
     void *work;
     char filename[0x20];
-    s32 pad_C4;
-    s32 pad_C8;
+    s32 pad_C4;  // zeroed by init, never read
+    s32 pad_C8;  // set to 1 by init, never read
     s32 movie_mode;
 
     MovieState(const char *filename, s32 movie_mode, s32 is_ending, s32 is_normal_ending);
