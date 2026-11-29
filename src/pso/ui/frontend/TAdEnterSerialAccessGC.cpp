@@ -316,19 +316,19 @@ TWindowCallBack *TAdEnterSerialAccessGC::create_draw_callback() {
 }
 
 char *TAdEnterSerialAccessGC::hex_to_decimal_string(const char *serial) {
-    s32 value = 0;
+    unsigned long value = 0;
     sscanf(serial, "%lu", &value);
     memset(serial_hex_buffer, 0, 0x40);
-    sprintf(serial_hex_buffer, "%08X", value);
+    sprintf(serial_hex_buffer, "%08X", (unsigned int)value);
     return serial_hex_buffer;
 }
 
 char *TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(const char *serial) {
-    u32 value = 0;
+    unsigned int value = 0;
     sscanf(serial, "%08X", &value);
     memset(serial_decimal_buffer, 0, 0x40);
     if (value != 0) {
-        sprintf(serial_decimal_buffer, "%010lu", value);
+        sprintf(serial_decimal_buffer, "%010lu", (unsigned long)value);
     }
     return serial_decimal_buffer;
 }

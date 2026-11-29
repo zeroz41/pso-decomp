@@ -183,11 +183,11 @@ int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *t
 }
 
 char *TAdEnterSerialAccessGC::serial_to_hex_string(const char *serial) {
-    u32 v = 0;
+    unsigned int v = 0;
     sscanf(serial, "%08X", &v);
     memset(serial_access_hex_string_buf, 0, 0x40);
     if (v != 0) {
-        sprintf(serial_access_hex_string_buf, "%010lu", v);
+        sprintf(serial_access_hex_string_buf, "%010lu", (unsigned long)v);
     }
     return serial_access_hex_string_buf;
 }
