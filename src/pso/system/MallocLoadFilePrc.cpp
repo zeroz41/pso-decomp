@@ -1256,8 +1256,9 @@ void **load_text_resource_pair(const char *name) {
 
 void *load_encrypted_archive_data(const char *name) {
     s32 size;
+    u8 *data = (u8 *)load_encrypted_text_archive((char *)name, &size);
 
-    return load_rel_data_file(name, (u8 *)load_encrypted_text_archive((char *)name, &size), size);
+    return load_rel_data_file(name, data, size);
 }
 
 void *alloc_named_object(const char *name, u8 *data, s32 size, RelFileTrailer *relocs) {
