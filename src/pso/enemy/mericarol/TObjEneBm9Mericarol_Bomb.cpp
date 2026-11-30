@@ -49,7 +49,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
             }
             if (obj_is_hit_receivable(obj) && obj != this->owner &&
                 is_target_eligible(obj->actorFlags) &&
-                !(fabs_float(pos.y - obj->body_center.y) > 3e+01f)) {
+                !(fabs_float(pos.y - obj->body_center.y) > 30.0f)) {
                 ok = 1;
                 if (history != 0 && attack_target_history_add(history, obj) == 0) {
                     ok = 0;
@@ -80,7 +80,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
     switch (state) {
     case 0:
         age++;
-        if ((f32)age >= 1.5e+02f) {
+        if ((f32)age >= 150.0f) {
             queue_destruction();
             return;
         }
@@ -106,7 +106,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         position.x = pos.x;
         position.z = pos.z;
         d = pos.y - position.y;
-        if (d > 2e+01f) {
+        if (d > 20.0f) {
             bodies->flags |= 4;
             bodies->flags &= ~2;
         } else {

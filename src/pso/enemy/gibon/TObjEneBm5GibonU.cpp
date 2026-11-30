@@ -2368,7 +2368,7 @@ s32 TObjEneBm5GibonU::calc_lunge_aim(int) {
         return (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
     }
     this->destination_direction.x = sin_table_lookup(this->rotation.y);
-    this->destination_direction.y = (f32) 0.0f;
+    this->destination_direction.y = 0.0f;
     this->destination_direction.z = cos_table_lookup(this->rotation.y);
     VecCopy(&this->destination, &this->position);
     this->destination.x = (f32) ((30.0f * this->destination_direction.x) + this->destination.x);

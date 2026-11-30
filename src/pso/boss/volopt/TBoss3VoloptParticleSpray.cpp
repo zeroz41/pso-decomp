@@ -14,7 +14,7 @@ void TBoss3VoloptParticleSpray::run_task() {
     while (pending >= 1.0f) {
         s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         Vec at = pos;
-        f32 distance = spread * (3.0517578e-05f * (f32)rand());
+        f32 distance = spread * ((1.0f / 32768.0f) * (f32)rand());
         at.x += distance * cos_table_lookup(angle);
         at.z += distance * sin_table_lookup(angle);
         spawn_directional_particle(&at, &rotation, effect_id);

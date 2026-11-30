@@ -44,7 +44,7 @@ void TItemShootDrillLauncher::render() {
         if ((object != NULL) && ((uaddr) this->texture_list != 0U)) {
             render_node = object->child->sibling;
             render_node->evalflags = (u32) (render_node->evalflags & 0xFFFFFFFB);
-            render_node->scl[0] = (f32) 10.0f;
+            render_node->scl[0] = 10.0f;
             push_matrix();
             set_texlist(this->texture_list);
             post_translate_matrix(&this->m_pos.x);
@@ -52,7 +52,7 @@ void TItemShootDrillLauncher::render() {
             rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
             draw_ginja_object((this->model));
             pop_matrix();
-            render_node->scl[0] = (f32) 1.0f;
+            render_node->scl[0] = 1.0f;
         }
     }
 }

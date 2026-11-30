@@ -65,7 +65,7 @@ void TTecShot::step_ground_technique_projectile() {
     position.x = (direction.x * speed) + position.x;
     position.z = (direction.z * speed) + position.z;
     VecCopy(&probe, &position);
-    probe.y += 1e+01f;
+    probe.y += 10.0f;
     ground = csnVecterUnder(&probe, 0x16EF);
     if (ground != NULL) {
         position.y = 5.0f + ground->contact->point.y;
@@ -155,7 +155,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     this->color.g = 1.0f;
     this->color.b = 1.0f;
     this->speed = 3.0f;
-    this->range = 3e+01f;
+    this->range = 30.0f;
     this->direction.x = dx;
     this->direction.y = dy;
     this->direction.z = dz;
@@ -167,7 +167,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
     if (this->source->get_entity_id() < 4U && ((TObjPlayer *)this->source)->pk_state.is_enabled()) {
-        this->collisionBody.offset.z = (-1e+01f);
+        this->collisionBody.offset.z = -10.0f;
     }
     this->collisionBody.radius = 5.0f;
     this->collisionBody.half_width = 1.0f;
@@ -216,7 +216,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     this->angles[0] = 0;
     this->halfWidth = 4.0f;
     this->speed = 3.0f;
-    this->range = 3e+01f;
+    this->range = 30.0f;
     this->direction.x = sin_table_lookup(this->angles[1]);
     this->direction.y = 0.0f;
     this->direction.z = cos_table_lookup(this->angles[1]);
@@ -228,7 +228,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
     if (this->source->get_entity_id() < 4U && ((TObjPlayer *)this->source)->pk_state.is_enabled()) {
-        this->collisionBody.offset.z = (-1e+01f);
+        this->collisionBody.offset.z = -10.0f;
     }
     this->collisionBody.radius = 5.0f;
     this->collisionBody.half_width = 1.0f;

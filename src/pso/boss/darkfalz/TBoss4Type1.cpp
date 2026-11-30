@@ -210,8 +210,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
   tries = 0;
   while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array)))
   {
-    w.x = 460.0f * ((3.0517578e-05f * ((f32) rand())) - 0.5f);
-    w.z = 460.0f * ((3.0517578e-05f * ((f32) rand())) - 0.5f);
+    w.x = 460.0f * (((1.0f / 32768.0f) * ((f32) rand())) - 0.5f);
+    w.z = 460.0f * (((1.0f / 32768.0f) * ((f32) rand())) - 0.5f);
     w.y = 0.0f;
     if (((w.x * w.x) + (w.z * w.z)) >= 52900.0f)
     {

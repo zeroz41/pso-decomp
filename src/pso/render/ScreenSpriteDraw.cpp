@@ -493,7 +493,7 @@ void render_tick(void) {
     set_cull_none();
     render_debug_text(debug_text_render_enabled);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-    GXSetViewport((0.0f), (0.0f), (6.4e+02f), (4.8e+02f), (0.0f), (1.0f));
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     set_cull_none();
     end_effect_render();
     copy_efb_to_framebuffer();

@@ -80,7 +80,7 @@ s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
         p.y = position.y - camera_right.y * radius;
         p.z = position.z - camera_right.z * radius;
         project_world_to_screen(0, &p, out);
-        if (out[0] > 6.4e+02f) {
+        if (out[0] > 640.0f) {
             return 0;
         }
     }
@@ -94,7 +94,7 @@ NJS_TEXLIST *container_ido_textures;
 void TObjContainerIdo::render() {
     s32 fading;
 
-    if (update_object_view_visibility(4e+02f, 2e+02f) != 0) {
+    if (update_object_view_visibility(400.0f, 200.0f) != 0) {
         fading = 0;
         if (!is_split_screen_active()) {
             fading = fade.updateFromCamera(&position);
@@ -192,16 +192,16 @@ void TObjContainerIdo::run_task() {
         }
     }
     if (!(state & 0x08000000) && (state & 0x04000000)) {
-        if (3.0517578e-05f * (f32)rand() < 0.4f && update_object_view_visibility(4e+02f, 1e+02f) != 0) {
+        if ((1.0f / 32768.0f) * (f32)rand() < 0.4f && update_object_view_visibility(400.0f, 100.0f) != 0) {
             Vec a;
             Vec b;
             Vec out;
-            a.x = 1e+01f;
+            a.x = 10.0f;
             a.y = 2.0f;
-            a.z = 3e+01f * (3.0517578e-05f * (f32)rand()) - 15.0f;
-            b.x = (-1e+01f);
+            a.z = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) - 15.0f;
+            b.x = -10.0f;
             b.y = 2.0f;
-            b.z = 3e+01f * (3.0517578e-05f * (f32)rand()) - 15.0f;
+            b.z = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) - 15.0f;
             push_matrix_from(&identity_matrix);
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
@@ -250,7 +250,7 @@ TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TObjCo
     apply_object_set_data(set);
     VecCopy(&home_position, &position);
     VecCopy(&spawn_position, &position);
-    view_radius = 1e+02f;
+    view_radius = 100.0f;
     switch_count = set_params[1];
     if (switch_count < 1) {
         switch_count = 1;

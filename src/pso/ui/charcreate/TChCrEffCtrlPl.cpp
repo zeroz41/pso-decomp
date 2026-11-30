@@ -20,9 +20,9 @@ static const vec2f target_pos = {542.0f, 82.0f};
 void TChCrEffCtrlPl::render() {
     f32 alpha;
     set_depth_buffer_settings_1();
-    alpha = (2.5f) * fade;
-    if (alpha > (1.0f)) {
-        alpha = (1.0f);
+    alpha = 2.5f * fade;
+    if (alpha > 1.0f) {
+        alpha = 1.0f;
     }
     draw_ui_sprite(sprite_id, &pos, -1.8125f, alpha);
     draw_ui_sprite(overlay_sprite_id, &pos, -1.8125f, overlay_alpha);
@@ -45,11 +45,11 @@ void TChCrEffCtrlPl::run_task() {
         fade = 1.0f;
     }
     overlay_alpha = fade;
-    if ((1.0f) == fade) {
-        s = (1.0f);
+    if (1.0f == fade) {
+        s = 1.0f;
         v = sin_table_lookup(blink_angle);
-        if ((blink_angle & 0x20000) && v > (0.7f)) {
-            s -= v - (0.7f);
+        if ((blink_angle & 0x20000) && v > 0.7f) {
+            s -= v - 0.7f;
         }
         overlay_alpha = s * fade;
     }

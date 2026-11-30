@@ -189,10 +189,10 @@ inline f32 clampMaterialChannel(f32 value, f32 lower, f32 upper) {
 }
 
 void set_constant_material(const NJS_ARGB *color) {
-    model_material_color.a = clampMaterialChannel(color->a, (-1.0f), 1.0f);
-    model_material_color.r = clampMaterialChannel(color->r, (-1.0f), 1.0f);
-    model_material_color.g = clampMaterialChannel(color->g, (-1.0f), 1.0f);
-    model_material_color.b = clampMaterialChannel(color->b, (-1.0f), 1.0f);
+    model_material_color.a = clampMaterialChannel(color->a, -1.0f, 1.0f);
+    model_material_color.r = clampMaterialChannel(color->r, -1.0f, 1.0f);
+    model_material_color.g = clampMaterialChannel(color->g, -1.0f, 1.0f);
+    model_material_color.b = clampMaterialChannel(color->b, -1.0f, 1.0f);
 }
 
 PADStatus pad_status[4];

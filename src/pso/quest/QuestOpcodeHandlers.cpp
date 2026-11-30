@@ -2717,7 +2717,7 @@ void qst_op_get_random(s32 regs, s32 dst) {
   s32 span;
   min_value = qst_registers[(u8)regs].i;
   span = qst_registers[(u8)(regs + 1)].i;
-  value = (s32) (((f32) span) * (3.0517578125e-05f * ((f32) rand())));
+  value = (s32) (((f32) span) * ((1.0f / 32768.0f) * ((f32) rand())));
   if (value < min_value)
   {
     value = min_value;

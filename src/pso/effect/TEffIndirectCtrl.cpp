@@ -394,7 +394,7 @@ void TEffIndirectCtrl::run_task() {
             &TEffIndirectCtrl::update_eff_indirect,
         };
         if ((actor_frame_tick & 0x1F) == 0) {
-            jitter = recipe->variation * (3.0517578e-05f * rand());
+            jitter = recipe->variation * ((1.0f / 32768.0f) * rand());
         }
         if (recipe->mode < 3) {
             (this->*modes[recipe->mode])();

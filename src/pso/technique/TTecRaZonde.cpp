@@ -131,18 +131,18 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
     m_name = TTecRaZonde_class_name;
     calc_damage();
     if (collidable != NULL) {
-        collidable->bodies->radius = (5.0f) + params.range;
+        collidable->bodies->radius = 5.0f + params.range;
     }
     spawn_effects(0);
-    r = (0.0f);
+    r = 0.0f;
     ang = 0;
     for (i = 0; i < 8; i++) {
         s16 lv = this->level;
-        f32 step = (5.4f);
+        f32 step = 5.4f;
         if (lv >= 15 && lv < 25) {
-            step = (8.1f);
+            step = 8.1f;
         } else if (lv >= 25 && lv < 30) {
-            step = (10.8f);
+            step = 10.8f;
         }
         r += step;
         ang += ANGLE_DEGREES(60);
@@ -157,7 +157,7 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         b.y = b.y - a.y;
         b.z = b.z - a.z;
         len = vector_length(&b);
-        if ((0.0f) != len) {
+        if (0.0f != len) {
             normalize_vector(&b);
         }
         new TTecZondeEff(tl_07, &a, &b, 0x14000000, 6, len, 5.0f);

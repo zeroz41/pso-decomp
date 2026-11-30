@@ -324,7 +324,7 @@ void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
     message->header.client_id = entity_id;
     message->attack_mode = static_cast<s8>(attack_mode);
     message->target_mode = static_cast<s8>(target_mode);
-    message->random_factor = static_cast<s8>(127.0f * (0.000030517578f * static_cast<f32>(rand())));
+    message->random_factor = static_cast<s8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
 }
 
 #pragma push
@@ -383,16 +383,16 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
     s8 u;
     init_attack_params(atk);
     base = (u8)((u32)rotation.y >> 8);
-    v = 80.0f * (0.000030517578f * (f32)rand()) + 32.0f;
-    if (0.000030517578f * (f32)rand() < 0.5f) {
+    v = 80.0f * ((1.0f / 32768.0f) * (f32)rand()) + 32.0f;
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         v = -v;
     }
     atk->angle = base + v;
     if ((s32)atk->radius == 18 && !is_near_center()) return;
     atk->radius = 28;
     if (is_high()) {
-        r = 0.000030517578f * (f32)rand();
-        w = 0x12;
+        r = (1.0f / 32768.0f) * (f32)rand();
+        w = 18;
         if (r < 0.1f) {
             w = -2;
         } else if (r < 0.3f) {
@@ -403,7 +403,7 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
     }
     tab = is_low() ? boss6_type1_low_attack_heights : boss6_type1_mid_attack_heights;
     u = tab[0];
-    if (0.000030517578f * (f32)rand() < 0.5f) {
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         u = tab[1];
     }
     atk->height = u;
@@ -459,9 +459,9 @@ void TBoss6Type1::choose_attack() {
     case 1:
         randomize_attack(&s);
         if (is_low()) {
-            id = 0x15;
-            n = count_matches(0x15, 8);
-            if (n == 0 || 0.000030517578f * (f32)rand() < 0.4f / (f32)n) {
+            id = 21;
+            n = count_matches(21, 8);
+            if (n == 0 || (1.0f / 32768.0f) * (f32)rand() < 0.4f / (f32)n) {
                 s.height = -2;
             } else {
                 id = 2;
@@ -508,7 +508,7 @@ void TBoss6Type1::send_chal_ud() {
     f32 ratio;
     s32 total;
     v = ((u32)rotation.y >> 8) & 0xFF;
-    v = 128.0f * (0.000030517578f * (f32)rand() - 0.5f) + v;
+    v = 128.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f) + v;
     ratio = 0.5f;
     atk.radius = 28;
     atk.angle = v;
@@ -517,7 +517,7 @@ void TBoss6Type1::send_chal_ud() {
         ratio = (f32)centop_count / (f32)total;
     }
     v = 20;
-    if (0.000030517578f * (f32)rand() < ratio) {
+    if ((1.0f / 32768.0f) * (f32)rand() < ratio) {
         v = -5;
     }
     atk.height = v;
@@ -852,8 +852,8 @@ void TBoss6Type1::update_sway() {
     f32 target;
     s32 v;
     if (--sway_delay < 0) {
-        sway_speed = (f32)sway_target_range() * (0.000030517578f * (f32)rand()) + (f32)sway_target_min();
-        sway_delay = (f32)sway_delay_range() * (0.000030517578f * (f32)rand()) + (f32)sway_delay_min();
+        sway_speed = (f32)sway_target_range() * ((1.0f / 32768.0f) * (f32)rand()) + (f32)sway_target_min();
+        sway_delay = (f32)sway_delay_range() * ((1.0f / 32768.0f) * (f32)rand()) + (f32)sway_delay_min();
     }
     target = 0.0f;
     switch ((s32)action_state) {
@@ -1797,9 +1797,9 @@ void TBoss6Type1::request_jittered_camera(const Vec *eye, const Vec *target, u16
     if (dist < 4.0f) {
         dist = 4.0f;
     }
-    off.x = dist * (0.000030517578f * (f32)rand() - 0.5f);
-    off.y = dist * (0.000030517578f * (f32)rand() - 0.5f);
-    off.z = dist * (0.000030517578f * (f32)rand() - 0.5f);
+    off.x = dist * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
+    off.y = dist * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
+    off.z = dist * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
     {
         Vec p = *eye;
         vec3_add_to(&p, &off);
@@ -1892,7 +1892,7 @@ s32 TBoss6Type1::pick_remapped_list_value(s32 a, s32 b, s32 n) {
             return a;
         }
     }
-    if (0.000030517578f * (f32)rand() < 0.5f) {
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         return a;
     }
     return b;
@@ -1901,11 +1901,11 @@ int TBoss6Type1::rand_range_inclusive(int lo, int hi) {
     if (lo >= hi) {
         return lo;
     }
-    return (int)((0.99f + ((f32)hi - (f32)lo)) * (0.000030517578f * (f32)rand()) + (f32)lo);
+    return (int)((0.99f + ((f32)hi - (f32)lo)) * ((1.0f / 32768.0f) * (f32)rand()) + (f32)lo);
 }
 
 s32 TBoss6Type1::pick_random_entry(const s32 *table, s32 count) {
-    s32 i = (s32)(((f32)count - 0.01f) * (0.000030517578f * (f32)rand()));
+    s32 i = (s32)(((f32)count - 0.01f) * ((1.0f / 32768.0f) * (f32)rand()));
     if (i >= count) {
         i = 0;
     }

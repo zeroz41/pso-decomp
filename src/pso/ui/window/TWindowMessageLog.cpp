@@ -309,7 +309,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
     this->window_flags = (s32) (this->window_flags | 0x80);
-    this->pending_scroll = (f32) 0.0f;
+    this->pending_scroll = 0.0f;
     this->load_chat_history();
 }
 

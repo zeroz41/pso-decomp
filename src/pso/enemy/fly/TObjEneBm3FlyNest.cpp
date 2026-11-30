@@ -173,7 +173,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
                 queue_destruction();
                 break;
             }
-            arc = (-120.0f) / (distance * distance);
+            arc = -120.0f / (distance * distance);
             height = 30.0f;
         }
         play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, origin, 0, 0);

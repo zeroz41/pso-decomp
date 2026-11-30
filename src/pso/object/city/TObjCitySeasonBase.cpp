@@ -447,13 +447,13 @@ void TObjCity_Season_FireWorkCtrl::run_task() {
             if (normalize_vector_safe(&to_camera) < 450.0f && vec3_dot(&to_camera, (Vec *)&ninja_camera.vx) > 0.0f) {
                 dx = scale.x * rand_signed_unit();
                 dz = scale.z * rand_signed_unit();
-                rise = 50.0f * (3.0517578e-05f * rand()) + scale.y;
+                rise = 50.0f * ((1.0f / 32768.0f) * rand()) + scale.y;
                 VecCopy(&pos, &position);
                 pos.x += dx;
                 pos.z += dz;
                 new TObjCity_Season_FireWork(this, &pos, rise);
             }
-            spawn_delay = 3.0f * ((set_params[0] + 0x3C) * (3.0517578e-05f * rand()));
+            spawn_delay = 3.0f * ((set_params[0] + 60) * ((1.0f / 32768.0f) * rand()));
         }
     }
 }
@@ -523,7 +523,7 @@ void TObjCity_Season_FireWork::run_task() {
         }
         timer++;
         if (timer >= 15) {
-            f32 r = 3.0517578e-05f * (f32)rand();
+            f32 r = (1.0f / 32768.0f) * (f32)rand();
             timer = 0;
             if (r < 0.33f) {
                 burstEffectId = 135;

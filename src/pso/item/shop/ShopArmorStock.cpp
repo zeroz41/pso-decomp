@@ -363,7 +363,7 @@ void free_armor_random_table(void) {
 // a random pool index the way ShopPool::shuffle (and ShopToolStock's roll_shop_technique_level)
 // draws.
 s32 draw_shop_pool_index(s32 count) {
-    return (s32)((f32)count * (3.0517578e-05f * (f32)rand()));
+    return (s32)((f32)count * ((1.0f / 32768.0f) * (f32)rand()));
 }
 
 void load_armor_random_table(void) {
@@ -405,7 +405,7 @@ void ShopPool::shuffle() {
     s32 k;
     u8 t;
     for (i = 0; i < count; i++) {
-        k = (s32)((f32)count * (3.0517578e-05f * (f32)rand()));
+        k = (s32)((f32)count * ((1.0f / 32768.0f) * (f32)rand()));
         t = entries[i];
         entries[i] = entries[k];
         entries[k] = t;

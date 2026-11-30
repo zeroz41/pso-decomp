@@ -137,13 +137,13 @@ void TBoss6GravBall::push_players() {
             destroy_part(id);
             continue;
         }
-        if (d <= 1e+01f) {
+        if (d <= 10.0f) {
             s32 a = pl->get_entity_id() << 14;
             v.x = 2.5f * sin_table_lookup(a) + v.x;
             v.z = 2.5f * cos_table_lookup(a) + v.z;
             flag = 1;
         } else {
-            f32 s = (-33.5f) + d;
+            f32 s = -33.5f + d;
             normalize_vector(&v);
             v.x *= s;
             v.z *= s;
@@ -184,7 +184,7 @@ void TBoss6GravBall::pull_players() {
         subtract_vector(&v, &pl->position);
         v.y = 0.0f;
         d = vector_length(&v);
-        if (d > 1e+01f) {
+        if (d > 10.0f) {
             f32 s;
             if (pull_flags & 1) {
                 destroy_part(id);
@@ -229,7 +229,7 @@ s32 TBoss6GravBall::clamp_to_ground() {
         queue_destruction();
         return 1;
     }
-    v.y += 1e+01f;
+    v.y += 10.0f;
     ball_position.y += -2.0f;
     if (ball_position.y < v.y) {
         ball_position.y = v.y;

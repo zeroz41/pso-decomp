@@ -61,17 +61,17 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     f32 w;
     x = context->inner_x + this->x;
     y = context->inner_y + this->y;
-    scale = (-1.0f) / ((0.299f) * this->depth + context->depth);
-    a = this->y / (21.0f);
+    scale = -1.0f / (0.299f * this->depth + context->depth);
+    a = this->y / 21.0f;
     t = a + this->x / context->inner_w;
-    t *= (7.5f);
-    len = (17.0f) * ((f32)context->open_tick - t);
-    len /= (3.5f) * this->w;
-    if (len <= (0.0f)) {
+    t *= 7.5f;
+    len = 17.0f * ((f32)context->open_tick - t);
+    len /= 3.5f * this->w;
+    if (len <= 0.0f) {
         return;
     }
-    if (len > (0.5f)) {
-        len = (0.5f);
+    if (len > 0.5f) {
+        len = 0.5f;
     }
     if (this->flags & 8) {
         set_additive_blend();
@@ -84,8 +84,8 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     set_texture_list(*this->texture_list_slot);
     set_draw_texture_and_color(this->kind, this->color);
     w = this->w;
-    lo = (0.5f) - len;
-    hi = (0.5f) + len;
+    lo = 0.5f - len;
+    hi = 0.5f + len;
     q.x0 = w * lo + x;
     q.y0 = this->h * lo + y;
     q.x1 = w * hi + x;

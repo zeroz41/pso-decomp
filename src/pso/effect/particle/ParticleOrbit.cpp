@@ -302,9 +302,9 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
         sprite.type = 1;
     }
     target_id = target;
-    size_x = entry->size_range * (3.0517578e-05f * (f32)rand()) + entry->size_min;
+    size_x = entry->size_range * ((1.0f / 32768.0f) * (f32)rand()) + entry->size_min;
     size_y = size_x;
-    life = (s32)((f32)entry->life_range * (3.0517578e-05f * (f32)rand()) + (f32)entry->life_min);
+    life = (s32)((f32)entry->life_range * ((1.0f / 32768.0f) * (f32)rand()) + (f32)entry->life_min);
     if (entry->flags & 1) {
         age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
@@ -316,7 +316,7 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     orbit_radius = entry->orbit_radius_range * ((1.0f / 32768.0f) * (f32)rand()) + entry->orbit_radius_min;
     pulse_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
     sprite.angle = orbit_angle;
-    speed = (3.0517578e-05f * (f32)rand()) - 0.5f;
+    speed = ((1.0f / 32768.0f) * (f32)rand()) - 0.5f;
     orbit_height = 0.0f;
     if (flags & 0x2000) {
         request_indirect_effect(0x1F);
@@ -341,9 +341,9 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     origin.x = at->x;
     origin.z = at->z;
     origin.y = sprite.pos.y;
-    size_x = src->size_range * (3.0517578e-05f * (f32)rand()) + src->size_min;
+    size_x = src->size_range * ((1.0f / 32768.0f) * (f32)rand()) + src->size_min;
     size_y = size_x;
-    life = (s32)((f32)src->life_range * (3.0517578e-05f * (f32)rand()) + (f32)src->life_min);
+    life = (s32)((f32)src->life_range * ((1.0f / 32768.0f) * (f32)rand()) + (f32)src->life_min);
     if (src->flags & 1) {
         age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
@@ -355,7 +355,7 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     orbit_radius = src->orbit_radius_range * ((1.0f / 32768.0f) * (f32)rand()) + src->orbit_radius_min;
     pulse_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
     sprite.angle = orbit_angle;
-    speed = (3.0517578e-05f * (f32)rand()) - 0.5f;
+    speed = ((1.0f / 32768.0f) * (f32)rand()) - 0.5f;
     orbit_height = 0.0f;
     if (flags & 0x2000) {
         request_indirect_effect(0x1F);

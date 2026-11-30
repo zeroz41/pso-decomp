@@ -15,7 +15,7 @@ void TItemToolRandomItem::apply_use_effect() {
     ItemChoiceList *list;
     list = get_item_pmt_entry(this->get_item_index());
     if (list != NULL) {
-        s32 r = (s32)(100.0f * (3.0517578e-05f * (f32)rand()));
+        s32 r = (s32)(100.0f * ((1.0f / 32768.0f) * (f32)rand()));
         ItemChoice *choice = list->choices;
         s32 i;
         for (i = list->count; i != 0; i++) {

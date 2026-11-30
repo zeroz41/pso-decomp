@@ -38,7 +38,7 @@ void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 a
     prim.tex = NULL;
     prim.count = 6;
     prim.verts = pts;
-    prim.draw_strip_swap_color(6, 6, (-1.5f));
+    prim.draw_strip_swap_color(6, 6, -1.5f);
 }
 
 void draw_hexagon_grid(void *context, f32 scale) {

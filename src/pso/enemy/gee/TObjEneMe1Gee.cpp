@@ -240,7 +240,7 @@ void TObjEneMe1Gee::init_state() {
     this->fade.reset_color();
     this->upper_hover_height = 45.0f;
     this->hover_height = 15.0f;
-    this->random_hover_height = ((5.0f * (3.0517578e-05f * (f32) rand())) + 15.0f);
+    this->random_hover_height = ((5.0f * ((1.0f / 32768.0f) * (f32) rand())) + 15.0f);
     this->hover_offset = this->hover_height;
     this->hover_y = this->position.y + this->hover_offset;
     this->attack_delay = 0;
@@ -397,7 +397,7 @@ void TObjEneMe1Gee::approach_hover_y(f32 height) {
         this->hover_y += 0.5f;
         return;
     }
-    if (delta <= (-0.5f)) {
+    if (delta <= -0.5f) {
         this->hover_y -= 0.5f;
         return;
     }
@@ -492,7 +492,7 @@ s32 TObjEneMe1Gee::find_attack_target(f32 *out, f32 range) {
     TObjPlayer *p;
     s32 i;
     found = 0;
-    *out = (-1.0f);
+    *out = -1.0f;
     n = collect_enemy_target_candidates(recs, range);
     for (i = 0; i < n; i++) {
         p = get_player_by_client_id(recs[i].id);
@@ -1293,7 +1293,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
                 s = 7.5f * inv;
                 if (this->stage_counter == 1) {
                     this->stage_counter = 0;
-                    s *= (-1.0f);
+                    s *= -1.0f;
                 } else {
                     this->stage_counter = 1;
                 }

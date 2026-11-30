@@ -922,7 +922,7 @@ void draw_fullscreen_texture_quad(s32 texture) {
     set_texture_list(&er_mes_texlist);
     begin_screen_draw(0);
     set_draw_texture_and_color(texture, -1);
-    draw_textured_quad_at_depth(v, (0.5f));
+    draw_textured_quad_at_depth(v, 0.5f);
     end_screen_draw();
 }
 
@@ -993,20 +993,20 @@ s32 run_disk_error_check() {
     d.col = colors;
     d.tex = NULL;
     d.num = 4;
-    pd->p[0].x = (0.0f);
-    pd->p[0].y = (0.0f);
+    pd->p[0].x = 0.0f;
+    pd->p[0].y = 0.0f;
     pd->col[0].color = -1;
-    pd->p[1].x = (6.4e+02f);
-    pd->p[1].y = (0.0f);
+    pd->p[1].x = 640.0f;
+    pd->p[1].y = 0.0f;
     pd->col[1].color = -1;
-    pd->p[2].x = (6.4e+02f);
-    pd->p[2].y = (4.8e+02f);
+    pd->p[2].x = 640.0f;
+    pd->p[2].y = 480.0f;
     pd->col[2].color = -1;
-    pd->p[3].x = (0.0f);
-    pd->p[3].y = (4.8e+02f);
+    pd->p[3].x = 0.0f;
+    pd->p[3].y = 480.0f;
     pd->col[3].color = -1;
     set_depth_buffer_settings_1();
-    draw_polygon_2d(&d, 4, 0x12, (-0.9f));
+    draw_polygon_2d(&d, 4, 0x12, -0.9f);
     status = DVDGetDriveStatus();
     TCameraCtrl::restore_full_screen_view();
     if (DVDCheckDisk() == 0 && (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {

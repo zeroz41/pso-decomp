@@ -64,9 +64,9 @@ s32 PageIndicator::turn_to(s8 new_page) {
         return 0;
     }
     if (new_page > page) {
-        arrow_offset = 1e+01f;
+        arrow_offset = 10.0f;
     } else {
-        arrow_offset = -1e+01f;
+        arrow_offset = -10.0f;
     }
     page = new_page;
     return 1;
@@ -82,7 +82,7 @@ void PageIndicator::draw(WindowDrawContext *context) {
     }
     pos.x = (context->x + context->w) - 79.0f;
     pos.y = (context->y + context->h) - 22.0f;
-    scale = (-1.0f) / (0.1495f + context->depth);
+    scale = -1.0f / (0.1495f + context->depth);
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(0, -1);
@@ -135,9 +135,9 @@ s32 PageIndicator::handle_flip_input() {
     }
     page = cur;
     if (test_pressed_buttons_packed(pad, 0x10000)) {
-        arrow_offset = 1e+01f;
+        arrow_offset = 10.0f;
     } else {
-        arrow_offset = (-1e+01f);
+        arrow_offset = -10.0f;
     }
     return 1;
 }

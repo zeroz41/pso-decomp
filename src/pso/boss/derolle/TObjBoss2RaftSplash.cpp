@@ -29,7 +29,7 @@ TObjBoss2RaftSplash::TObjBoss2RaftSplash(TObject *parent, const Vec *position, c
     : TObject(parent) {
     m_name = TObjBoss2RaftSplash::name;
     interval = boss2_tunnel_max_scroll_speed * (3.0f + rand_signed_unit());
-    elapsed = interval * (3.0517578e-05f * (f32)rand());
+    elapsed = interval * ((1.0f / 32768.0f) * (f32)rand());
     VecCopy(&this->position, position);
     VecCopy(&splash_offset, offset);
     step = speed;

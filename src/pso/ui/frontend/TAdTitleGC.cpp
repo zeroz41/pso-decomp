@@ -67,7 +67,7 @@ TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
         rects[i].u0 = 0.0f;
         rects[i].v0 = 40.0f * (f32)(title + off) / 512.0f;
         rects[i].u1 = 1.0f;
-        rects[i].v1 = (4e+01f) * (f32)(title + off + 1) / 512.0f;
+        rects[i].v1 = 40.0f * (f32)(title + off + 1) / 512.0f;
     }
     draw_line_ctrl = create_draw_line_ctrl(this, 8, 0.0f);
 }
@@ -104,7 +104,7 @@ void TAdTitleGC::update_title_rects() {
 #pragma push
 #pragma fp_contract on
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
-    pos[0] = (f32) ((6.2e+02f) - (f32) calc_text_width((char *)text));
+    pos[0] = (f32) (620.0f - (f32) calc_text_width((char *)text));
     pos[1] = 86.0f;
 }
 #pragma pop

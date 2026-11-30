@@ -127,8 +127,8 @@ void TObjPathObj::draw() {  }
 TObjPathObj::TObjPathObj(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = path_obj_name;
     apply_object_set_data(set_data);
-    view_distance = 5e+02f;
-    view_radius = 1.5e+02f;
+    view_distance = 500.0f;
+    view_radius = 150.0f;
 }
 
 TObjPathObj::~TObjPathObj() {}
@@ -224,17 +224,17 @@ void TObjSeabedDolphin::update() {
     ox = this->path_frame;
     this->path_frame = ox + e->path_speed;
     if (update_path_steering() == 0) {
-        this->path_frame = (0.0f);
+        this->path_frame = 0.0f;
     }
     this->motion_frame = this->motion_frame + seabed_dolphin_path_profiles[this->profile].motion_speed;
     if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
-        this->motion_frame = (0.0f);
+        this->motion_frame = 0.0f;
     }
 }
 
 void TObjSeabedDolphin::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
-        draw_line_strip(this->model, this->path, (1.0f));
+        draw_line_strip(this->model, this->path, 1.0f);
     }
     set_texture_list(seabed_dolphin_texture_handle);
     push_matrix();
@@ -259,7 +259,7 @@ s32 TObjSeabedDolphin::initialize_path() {
     this->path_pitch = 0;
     this->path_roll = 0;
     this->roll_speed = 0;
-    sample_clamped_path_position(this->model, this->path, &a, (0.0f));
+    sample_clamped_path_position(this->model, this->path, &a, 0.0f);
     VecCopy(&this->path_position, &a);
     r = sample_clamped_path_position(this->model, this->path, &b, seabed_dolphin_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
@@ -392,17 +392,17 @@ void TObjJungleEbi::update() {
     f32 ox = this->path_frame;
     this->path_frame = ox + e->path_speed;
     if (update_path_follow_rotation(e, ox) == 0) {
-        this->path_frame = (0.0f);
+        this->path_frame = 0.0f;
     }
     this->motion_frame = this->motion_frame + jungle_ebi_path_profiles[this->profile].motion_speed;
     if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
-        this->motion_frame = (0.0f);
+        this->motion_frame = 0.0f;
     }
 }
 
 void TObjJungleEbi::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
-        draw_line_strip(this->model, this->path, (1.0f));
+        draw_line_strip(this->model, this->path, 1.0f);
     }
     set_texture_list(jungle_ebi_texture_gvm_handle);
     push_matrix();
@@ -425,7 +425,7 @@ s32 TObjJungleEbi::initialize_path() {
     this->path_pitch = 0;
     this->path_roll = 0;
     this->roll_speed = 0;
-    sample_clamped_path_position(this->model, this->path, &a, (0.0f));
+    sample_clamped_path_position(this->model, this->path, &a, 0.0f);
     VecCopy(&this->path_position, &a);
     r = sample_clamped_path_position(this->model, this->path, &b, jungle_ebi_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
@@ -455,7 +455,7 @@ s32 TObjJungleEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
         Vec p = this->path_position;
         CsnHit *hit;
         vec3_add_to(&p, &this->position);
-        p.y += (1e+04f);
+        p.y += 10000.0f;
         hit = csnVecterUnder(&p, 0x16EF);
         if (hit != NULL) {
             this->position.y = hit->contact->point.y;
@@ -564,17 +564,17 @@ TObjJungleBird::~TObjJungleBird() {}
 void TObjJungleBird::update() {
     this->path_frame += lobby_pigeon_path_parameters[this->profile].path_speed;
     if (update_path_steering() == 0) {
-        this->path_frame = (0.0f);
+        this->path_frame = 0.0f;
     }
     this->motion_frame = this->motion_frame + lobby_pigeon_path_parameters[this->profile].motion_speed;
     if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
-        this->motion_frame = (0.0f);
+        this->motion_frame = 0.0f;
     }
 }
 
 void TObjJungleBird::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
-        draw_line_strip(this->model, this->path, (1.0f));
+        draw_line_strip(this->model, this->path, 1.0f);
     }
     set_texture_list(lobby_pigeon_texture_gvm);
     push_matrix();
@@ -597,7 +597,7 @@ s32 TObjJungleBird::initialize_path() {
     this->path_pitch = 0;
     this->path_roll = 0;
     this->roll_speed = 0;
-    sample_clamped_path_position(this->model, this->path, &a, (0.0f));
+    sample_clamped_path_position(this->model, this->path, &a, 0.0f);
     VecCopy(&this->path_position, &a);
     r = sample_clamped_path_position(this->model, this->path, &b, lobby_pigeon_path_parameters[this->profile].look_ahead);
     VecCopy(&d, &b);
@@ -705,8 +705,8 @@ TObjJungleKamome::TObjJungleKamome(TObject *parent, ObjectSetData *set_data) : T
     path_frame = 0.0f;
     motion_frame = 0.0f;
     initialize_path();
-    view_distance = 1e+03f;
-    cry_delay = (s32) (((3e+01f) * ((4.0f) * ((3.0517578e-05f) * (f32) rand()))) + (1.5e+02f));
+    view_distance = 1000.0f;
+    cry_delay = (s32) ((30.0f * (4.0f * ((1.0f / 32768.0f) * (f32) rand()))) + 150.0f);
 }
 
 TObjJungleKamome::~TObjJungleKamome() {}
@@ -717,11 +717,11 @@ void TObjJungleKamome::update() {
 
     this->path_frame += jungle_seagull_path_profiles[this->profile].path_speed;
     if (update_path_steering() == 0) {
-        this->path_frame = (0.0f);
+        this->path_frame = 0.0f;
     }
     this->motion_frame += jungle_seagull_path_profiles[this->profile].motion_speed;
     if (this->motion_frame > (f32) (this->motion->nbFrame - 1)) {
-        this->motion_frame = (0.0f);
+        this->motion_frame = 0.0f;
     }
     cry_delay_left = this->cry_delay - 1;
     this->cry_delay = cry_delay_left;
@@ -732,14 +732,14 @@ void TObjJungleKamome::update() {
         rotate_matrix_y(m, this->rotation.y);
         translate_matrix_vec3((u8 *)m, (u8 *)&this->path_position);
         matrix_mult_vec(m, &v, &v);
-        play_sound_effect(0x4BC04, &this->position, 0x7F, 0);
-        this->cry_delay = (s32) (((3e+01f) * ((4.0f) * ((3.0517578e-05f) * (f32) rand()))) + (1.5e+02f));
+        play_sound_effect(0x4BC04, &this->position, 127, 0);
+        this->cry_delay = (s32) ((30.0f * (4.0f * ((1.0f / 32768.0f) * (f32) rand()))) + 150.0f);
     }
 }
 
 void TObjJungleKamome::draw() {
     if ((check_demo_mode() == 1) && (TMainTask::get_render_pass() == 0)) {
-        draw_line_strip(this->model, this->path, (1.0f));
+        draw_line_strip(this->model, this->path, 1.0f);
     }
     set_texture_list(lobby_kamome_texture_gvm_handle);
     push_matrix();
@@ -762,7 +762,7 @@ s32 TObjJungleKamome::initialize_path() {
     this->path_pitch = 0;
     this->path_roll = 0;
     this->roll_speed = 0;
-    sample_clamped_path_position(this->model, this->path, &a, (0.0f));
+    sample_clamped_path_position(this->model, this->path, &a, 0.0f);
     VecCopy(&this->path_position, &a);
     r = sample_clamped_path_position(this->model, this->path, &b, jungle_seagull_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
@@ -854,7 +854,7 @@ TObjLobbyPigeon::TObjLobbyPigeon(TObject *parent, ObjectSetData *set_data) : TOb
     s32 movement;
     s32 selector;
     select_lobby_pigeon_model();
-    this->scale = (1.0f);
+    this->scale = 1.0f;
     this->model = get_bml_model(lobby_pigeon_bml_archive, this->model_index);
     this->motion = get_bml_motion(lobby_pigeon_bml_archive, 0);
     selector = this->set_params[0];
@@ -865,13 +865,13 @@ TObjLobbyPigeon::TObjLobbyPigeon(TObject *parent, ObjectSetData *set_data) : TOb
     }
     this->profile = movement;
     this->path = get_bml_motion(lobby_pigeon_bml_archive, lobby_pigeon_path_profiles[this->profile].path_motion);
-    this->path_frame = (0.0f);
-    this->motion_frame = (0.0f);
+    this->path_frame = 0.0f;
+    this->motion_frame = 0.0f;
     initialize_lobby_pigeon_path();
-    this->view_distance = (1e+03f);
+    this->view_distance = 1000.0f;
     this->random_delay =
-        (s32)((3e+01f) * ((4.0f) * ((3.0517578e-05f) * (f32)rand())) +
-              (1.5e+02f));
+        (s32)(30.0f * (4.0f * ((1.0f / 32768.0f) * (f32)rand())) +
+              150.0f);
 }
 #pragma pop
 
@@ -915,11 +915,11 @@ void TObjLobbyPigeon::update() {
   update_lobby_pigeon_visibility();
   this->path_frame += lobby_pigeon_path_profiles[this->profile].path_speed;
   if (advance_lobby_pigeon_path() == 0) {
-    this->path_frame = (0.0f);
+    this->path_frame = 0.0f;
   }
   this->motion_frame += lobby_pigeon_path_profiles[this->profile].motion_speed;
   if (this->motion_frame > (f32)(u32)(this->motion->nbFrame - 1)) {
-    this->motion_frame = (0.0f);
+    this->motion_frame = 0.0f;
   }
   if (--this->random_delay < 0) {
     Mtx34 m;
@@ -930,15 +930,15 @@ void TObjLobbyPigeon::update() {
     translate_matrix_vec3((u8 *)m, (u8 *)&this->path_position);
     matrix_mult_vec(m, &v, &v);
     this->random_delay =
-        (s32)((3e+01f) * ((4.0f) * ((3.0517578e-05f) * (f32)rand())) +
-              (1.5e+02f));
+        (s32)(30.0f * (4.0f * ((1.0f / 32768.0f) * (f32)rand())) +
+              150.0f);
   }
 }
 
 void TObjLobbyPigeon::draw() {
   if (check_demo_mode() == 1 &&
       TMainTask::get_render_pass() == 0)
-    draw_line_strip(this->model, this->path, (1.0f));
+    draw_line_strip(this->model, this->path, 1.0f);
   if (this->phase == 0 || lobby_pigeon_lobby_type == NULL)
     return;
   set_texture_list(lobby_pigeon_lobby_type);
@@ -992,7 +992,7 @@ s32 TObjLobbyPigeon::initialize_lobby_pigeon_path() {
     this->path_pitch = 0;
     this->path_roll = 0;
     this->roll_speed = 0;
-    sample_clamped_path_position(this->model, this->path, &a, (0.0f));
+    sample_clamped_path_position(this->model, this->path, &a, 0.0f);
     VecCopy(&this->path_position, &a);
     r = sample_clamped_path_position(this->model, this->path, &b, lobby_pigeon_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);

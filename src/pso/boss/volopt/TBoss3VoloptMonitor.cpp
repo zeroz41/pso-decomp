@@ -184,8 +184,8 @@ void TBoss3VoloptMonitor::init_params() {
     set_param(46);
     update_prev_position();
     register_by_id();
-    anim_frame = 8.0f * (3.0517578e-05f * (f32)rand());
-    anim_timer = 3.0f * (3.0517578e-05f * (f32)rand());
+    anim_frame = 8.0f * ((1.0f / 32768.0f) * (f32)rand());
+    anim_timer = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
     add_flags_2e4(4);
     volopt_target_slot_used[slot] = 0;
     set_actor_flags(0x8000);
@@ -253,7 +253,7 @@ void TBoss3VoloptMonitor::run_task() {
                 anim_frame = 0;
                 if (behavior_flags & 0x10000) {
                     behavior_flags &= ~0x10000;
-                } else if (3.0517578e-05f * (f32)rand() <= 0.1f) {
+                } else if ((1.0f / 32768.0f) * (f32)rand() <= 0.1f) {
                     behavior_flags |= 0x10000;
                 }
             }

@@ -493,7 +493,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     m_name = TObjDFRecBall::name;
     VecCopy(&pos, position);
     VecCopy(&target, target_position);
-    angle = (s32) (65536.0f * (0.000030517578f * (f32) rand()));
+    angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
     vel.x = sin_table_lookup(angle);
     vel.y = 0.0f;
     vel.z = cos_table_lookup(angle);
@@ -661,7 +661,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     }
     VecCopy(&body_center, VecCopy(&prev_position, VecCopy(&spawn_position, position)));
     scale = newton_sqrtf(1.08f);
-    ang = (s32)(16384.0f * (0.000030517578f * (f32)rand() - 0.5f));
+    ang = (s32)(16384.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
     p = get_player_by_client_id(this->target_id);
     if (p != NULL) {
         ang = 0;

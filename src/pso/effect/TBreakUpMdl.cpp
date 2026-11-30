@@ -166,7 +166,7 @@ TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRo
         matrix_mult_vec(NULL, &this->model->m_records[i].pos, &piece->pos);
         rotate_vector_by_matrix(0, &this->model->m_records[i].vel, &piece->velocity);
         normalize_vector_xz(&piece->velocity);
-        piece->velocity.y = scale * (3.0517578e-05f * (f32)rand()) + base;
+        piece->velocity.y = scale * ((1.0f / 32768.0f) * (f32)rand()) + base;
         piece->angle[0] = 0;
         piece->angle[1] = rotation_y;
         piece->angle[2] = 0;

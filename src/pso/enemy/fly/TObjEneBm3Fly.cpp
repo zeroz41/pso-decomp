@@ -131,22 +131,22 @@ void TObjEneBm3Fly::init_child_params() {
     set_state_flag_1();
     this->movementParameters = &bm3_fly_decision_row;
     this->initialize_enemy_state(3);
-    this->wall_reach = (5.0f);
-    enemy_init_acquire_period(0xA);
-    enemy_init_validate_period(0xA);
+    this->wall_reach = 5.0f;
+    enemy_init_acquire_period(10);
+    enemy_init_validate_period(10);
     set_active();
     this->actorFlags |= 0x01000000;
     this->status_flags = BM3_FLY_SHADOW;
     this->flightY = this->position.y;
-    this->moveDir.x = (0.0f);
-    this->moveDir.y = (0.0f);
-    this->moveDir.z = (0.0f);
-    this->moveSpeed = (0.0f);
+    this->moveDir.x = 0.0f;
+    this->moveDir.y = 0.0f;
+    this->moveDir.z = 0.0f;
+    this->moveSpeed = 0.0f;
     this->strike_count = 0;
-    this->hover_height = (0.0f);
+    this->hover_height = 0.0f;
     this->hover_angle = 0;
-    this->chase_height = (2.0f) * calc_elapsed_scaled() + (45.0f);
-    this->attack_height = (2.0f) * calc_elapsed_scaled() + (15.0f);
+    this->chase_height = 2.0f * calc_elapsed_scaled() + 45.0f;
+    this->attack_height = 2.0f * calc_elapsed_scaled() + 15.0f;
     this->attacking = 0;
     this->particle_effect = NULL;
     this->alternate_phase = 0;
@@ -158,17 +158,17 @@ void TObjEneBm3Fly::init_child_params() {
     this->orbit_angle = 0;
     this->orbit_speed = 0;
     this->pad_3dc = 0;
-    this->waypoint_distance = (0.0f);
-    this->slide_speed = (0.0f);
-    this->waypoint.x = (0.0f);
-    this->waypoint.y = (0.0f);
-    this->waypoint.z = (0.0f);
-    this->chase_position.x = (0.0f);
-    this->chase_position.y = (0.0f);
-    this->chase_position.z = (0.0f);
-    this->weave_offset.x = (0.0f);
-    this->weave_offset.y = (0.0f);
-    this->weave_offset.z = (0.0f);
+    this->waypoint_distance = 0.0f;
+    this->slide_speed = 0.0f;
+    this->waypoint.x = 0.0f;
+    this->waypoint.y = 0.0f;
+    this->waypoint.z = 0.0f;
+    this->chase_position.x = 0.0f;
+    this->chase_position.y = 0.0f;
+    this->chase_position.z = 0.0f;
+    this->weave_offset.x = 0.0f;
+    this->weave_offset.y = 0.0f;
+    this->weave_offset.z = 0.0f;
     this->mode = 0;
     this->dispatch_action(this->mode, 4);
 }
@@ -302,9 +302,9 @@ void TObjEneBm3Fly::update_height_offset() {
 #pragma fp_contract on
 void TObjEneBm3Fly::circle_destination(s32 angle) {
     this->enemy_copy_target_destination();
-    this->destination.x = (f32) (((7e+01f) * sin_table_lookup(angle)) + this->destination.x);
+    this->destination.x = (f32) ((70.0f * sin_table_lookup(angle)) + this->destination.x);
     this->destination.y = (f32) ((this->position.y) + this->chase_height);
-    this->destination.z = (f32) (((7e+01f) * cos_table_lookup(angle)) + this->destination.z);
+    this->destination.z = (f32) ((70.0f * cos_table_lookup(angle)) + this->destination.z);
 }
 #pragma pop
 void TObjEneBm3Fly::update_collide_flag() {
@@ -340,8 +340,8 @@ void TObjEneBm3Fly::store_position() {
 #pragma push
 #pragma opt_common_subs off
 void TObjEneBm3Fly::clamp_flight_height() {
-    if ((this->flightY - this->position.y) < (1.2f)) {
-        this->flightY = (1.2f) + this->position.y;
+    if ((this->flightY - this->position.y) < 1.2f) {
+        this->flightY = 1.2f + this->position.y;
     }
     this->body_center.y = this->flightY;
 }
@@ -351,7 +351,7 @@ void TObjEneBm3Fly::check_collisions() { TObjEneDD::check_collisions(); this->cl
 void TObjEneBm3Fly::update_body_colliders() {
     f32 height;
     height = this->flightY - this->position.y;
-    if (height >= (3e+01f)) {
+    if (height >= 30.0f) {
         this->set_colliders_contact_high();
     } else {
         this->set_colliders_contact_low();
@@ -364,22 +364,22 @@ f32 TObjEneBm3Fly::approach_value(f32 current, f32 target) {
     f32 delta;
 
     diff = target - current;
-    if (fabs_float(diff) < (0.2f)) {
+    if (fabs_float(diff) < 0.2f) {
         return target;
     }
-    delta = (0.1f);
+    delta = 0.1f;
     delta = diff * delta;
-    if (delta > (1.5f)) {
-        delta = (1.5f);
+    if (delta > 1.5f) {
+        delta = 1.5f;
     } else if (delta < (-1.5f)) {
-        delta = (-1.5f);
+        delta = -1.5f;
     }
     return current + delta;
 }
 
 s32 TObjEneBm3Fly::can_attack_target() {
     f32 facing;
-    if ((this->destination_distance < ((5.0f) + bm3_fly_attack_params->get_attack_range())) && (fabs_float((f32) (this->flightY - this->destination.y)) < (1.0f))) {
+    if ((this->destination_distance < (5.0f + bm3_fly_attack_params->get_attack_range())) && (fabs_float((f32) (this->flightY - this->destination.y)) < 1.0f)) {
         facing = vec3_dot(&this->moveDir, &this->destination_direction);
         if (facing >= cos_table_lookup(this->attack_params->get_attack_angle())) {
             return 1;
@@ -403,7 +403,7 @@ void TObjEneBm3Fly::choose_attack() {
         this->transition_enemy_state(3);
         return;
     }
-    count = collect_enemy_target_candidates(players, (1e+04f));
+    count = collect_enemy_target_candidates(players, 10000.0f);
     for (i = 0; i < count; i++) {
         id = players[i].id;
         if (id != this->target_id && nest->has_free_attack_slot(id)) {
@@ -418,7 +418,7 @@ void TObjEneBm3Fly::choose_attack() {
 #pragma push
 #pragma fp_contract on
 void TObjEneBm3Fly::pick_hover_point() {
-    this->hover_height = (f32) (((2.0f) * calc_elapsed_scaled()) + ((45.0f) + this->nest_position.y));
+    this->hover_height = (f32) ((2.0f * calc_elapsed_scaled()) + (45.0f + this->nest_position.y));
     this->hover_angle = get_random_scaled();
 }
 #pragma pop
@@ -460,7 +460,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         this->pick_hover_point();
         this->step = 0;
         this->counter = 0;
-        p->x = (3e+01f) * sin_table_lookup(this->hover_angle) + this->nest_position.x;
+        p->x = 30.0f * sin_table_lookup(this->hover_angle) + this->nest_position.x;
         p->y = this->hover_height;
         p->z = 30.0f * cos_table_lookup(this->hover_angle) + this->nest_position.z;
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->launch_velocity.x, this->launch_velocity.z));
@@ -480,14 +480,14 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
             this->position.x += this->launch_velocity.x;
             this->flightY += this->launch_velocity.y;
             this->position.z += this->launch_velocity.z;
-            this->launch_velocity.x *= (0.9f);
+            this->launch_velocity.x *= 0.9f;
             this->launch_velocity.y += enemy_gravity_accel;
-            this->launch_velocity.z *= (0.9f);
+            this->launch_velocity.z *= 0.9f;
             this->step++;
             if (this->step > 40) {
                 this->counter = 1;
                 this->step = 0;
-                this->moveSpeed = (0.0f);
+                this->moveSpeed = 0.0f;
             }
             break;
         case 1:
@@ -496,10 +496,10 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
             this->moveDir.y -= this->flightY;
             this->moveDir.z -= this->position.z;
             this->waypoint_distance = normalize_vector_safe(&this->moveDir);
-            if (this->moveSpeed < (2.0f)) {
-                this->moveSpeed += (0.1f);
+            if (this->moveSpeed < 2.0f) {
+                this->moveSpeed += 0.1f;
             }
-            if (this->waypoint_distance < (2.0f)) {
+            if (this->waypoint_distance < 2.0f) {
                 VecCopy(&this->position, p);
                 this->counter = 2;
             } else {
@@ -532,11 +532,11 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags |= 0x01000000;
         this->radius_wave = 0;
-        this->radius_wave_speed = (s32)((512.0f) * calc_elapsed_scaled()) + 0x800;
+        this->radius_wave_speed = (s32)(512.0f * calc_elapsed_scaled()) + 2048;
         this->orbit_angle = this->hover_angle;
-        this->orbit_speed = (s32)((512.0f) * calc_elapsed_scaled()) + 0xA00;
+        this->orbit_speed = (s32)(512.0f * calc_elapsed_scaled()) + 2560;
         d.x = this->position.x - this->nest_position.x;
-        d.y = (0.0f);
+        d.y = 0.0f;
         d.z = this->position.z - this->nest_position.z;
         if (is_vec_xz_cross_negative(&d, &this->moveDir)) {
             this->orbit_speed *= -1;
@@ -545,7 +545,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->pad_3c8 = -1;
         break;
     case 3:
-        if (this->update_linked_position(2e+02f) != 0) {
+        if (this->update_linked_position(200.0f) != 0) {
             this->transition_enemy_state(2);
         }
         break;
@@ -554,14 +554,14 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->counter++;
         if (this->counter > 300) {
             this->counter = 0;
-            this->orbit_speed = (s32)((512.0f) * calc_elapsed_scaled()) + 0xA00;
+            this->orbit_speed = (s32)(512.0f * calc_elapsed_scaled()) + 2560;
         }
         this->radius_wave += this->radius_wave_speed;
-        radius = (3e+01f) * cos_table_lookup(this->radius_wave / 2);
+        radius = 30.0f * cos_table_lookup(this->radius_wave / 2);
         this->orbit_angle += this->orbit_speed;
         a = this->orbit_angle;
         this->position.x = radius * sin_table_lookup(a) + this->nest_position.x;
-        this->flightY = (1e+01f) * sin_table_lookup(this->orbit_angle) + this->hover_height;
+        this->flightY = 10.0f * sin_table_lookup(this->orbit_angle) + this->hover_height;
         this->position.z = radius * cos_table_lookup(a) + this->nest_position.z;
         this->rotation.y = a - ANGLE_DEGREES(90);
         this->update_collide_flag();
@@ -572,7 +572,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         break;
     case 5:
         this->moveDir.x = this->position.x - this->prev_position.x;
-        this->moveDir.y = (0.0f);
+        this->moveDir.y = 0.0f;
         this->moveDir.z = this->position.z - this->prev_position.z;
         this->moveSpeed = normalize_vector_safe(&this->moveDir);
         break;
@@ -605,7 +605,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags |= 0x01000000;
         vel->x = this->moveDir.x * this->moveSpeed;
-        vel->y = (0.0f);
+        vel->y = 0.0f;
         vel->z = this->moveDir.z * this->moveSpeed;
         if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction)) {
             this->weave_angle = ANGLE_DEGREES(180);
@@ -613,23 +613,23 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
             this->weave_angle = 0;
         }
         this->counter = 0;
-        off->x = (0.0f);
-        off->y = (0.0f);
-        off->z = (0.0f);
-        pos->x = (0.0f);
+        off->x = 0.0f;
+        off->y = 0.0f;
+        off->z = 0.0f;
+        pos->x = 0.0f;
         pos->y = this->flightY - this->position.y;
-        pos->z = (0.0f);
+        pos->z = 0.0f;
         break;
     case 3:
-        if (this->destination_distance > (4.5e+02f) || this->current_target == NULL) {
+        if (this->destination_distance > 450.0f || this->current_target == NULL) {
             this->transition_enemy_state(5);
-        } else if (this->destination_distance < (1e+02f)) {
+        } else if (this->destination_distance < 100.0f) {
             this->choose_attack();
         }
         break;
     case 0:
         this->advance_animation();
-        if (validate_target() == 0 && this->acquire_target(2e+02f) == 0) {
+        if (validate_target() == 0 && this->acquire_target(200.0f) == 0) {
             break;
         }
         this->update();
@@ -637,11 +637,11 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         VecCopy(pos, &this->body_center);
         subtract_vector(pos, off);
         if (this->counter == 0) {
-            if ((0.0f) == this->moveDir.x && (0.0f) == this->moveDir.z) {
+            if (0.0f == this->moveDir.x && 0.0f == this->moveDir.z) {
                 this->moveDir.x = sin_table_lookup(this->rotation.y);
                 this->moveDir.z = cos_table_lookup(this->rotation.y);
             }
-            if (vec3_dot(&this->moveDir, &this->destination_direction) < (0.99f)) {
+            if (vec3_dot(&this->moveDir, &this->destination_direction) < 0.99f) {
                 if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction)) {
                     x = -this->moveDir.z;
                     z = this->moveDir.x;
@@ -649,9 +649,9 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
                     x = this->moveDir.z;
                     z = -this->moveDir.x;
                 }
-                vel->x = (0.18f) * x + vel->x;
-                vel->y = (0.0f);
-                vel->z = (0.18f) * z + vel->z;
+                vel->x = 0.18f * x + vel->x;
+                vel->y = 0.0f;
+                vel->z = 0.18f * z + vel->z;
                 VecCopy(&this->moveDir, vel);
                 normalize_vector_safe(&this->moveDir);
             } else {
@@ -660,19 +660,19 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
             }
         } else {
             VecCopy(&this->moveDir, &this->destination_direction);
-            s = (5.0f) * sin_table_lookup(this->weave_angle);
+            s = 5.0f * sin_table_lookup(this->weave_angle);
             this->weave_angle += 0x600;
             off->x = this->destination_direction.z * s;
-            off->y = (0.0f);
+            off->y = 0.0f;
             off->z = -this->destination_direction.x * s;
         }
         if (this->moveSpeed > this->movementParameters->move_speed) {
-            this->moveSpeed *= (0.96f);
+            this->moveSpeed *= 0.96f;
         } else {
             this->moveSpeed = this->movementParameters->move_speed;
         }
         vel->x = this->moveDir.x * this->moveSpeed;
-        vel->y = (0.0f);
+        vel->y = 0.0f;
         vel->z = this->moveDir.z * this->moveSpeed;
         pos->x += vel->x;
         pos->z += vel->z;
@@ -680,7 +680,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         vec3_add_to(&p, off);
         VecCopy(&d, &p);
         subtract_vector(&d, &this->position);
-        d.y = (0.0f);
+        d.y = 0.0f;
         len = normalize_vector_xz(&d);
         this->update_dd_flag(d.x, d.z, len);
         this->flightY = this->approach_value(pos->y, this->destination.y);
@@ -714,7 +714,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
         this->attacking = 1;
         return;
     case 3:
-        if (this->destination_distance > (4.5e+02f)) {
+        if (this->destination_distance > 450.0f) {
             this->transition_enemy_state(5);
             return;
         }
@@ -765,10 +765,10 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             if (is_passing_frame(9.0f)) {
                 this->strike_count++;
                 target = this->current_target;
-                if ((target != NULL) && (target->select_melee_contact_body(this, (1.0f)) != 0)) {
-                    this->current_target->receive_physical_attack(this, (1.0f));
-                    this->current_target->apply_knockback_from_attacker(this, (3.0f));
-                    if (TObjEneDD::check_v2_mode() && (this->random_ratio() < (0.05f))) {
+                if ((target != NULL) && (target->select_melee_contact_body(this, 1.0f) != 0)) {
+                    this->current_target->receive_physical_attack(this, 1.0f);
+                    this->current_target->apply_knockback_from_attacker(this, 3.0f);
+                    if (TObjEneDD::check_v2_mode() && (this->random_ratio() < 0.05f)) {
                         TObjEneDD::inflict_poison(this, this->current_target);
                     }
                 }
@@ -826,20 +826,20 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         break;
     case 0:
         advance_animation();
-        if (validate_target() == 0 && this->acquire_target(2e+02f) == 0) {
+        if (validate_target() == 0 && this->acquire_target(200.0f) == 0) {
             break;
         }
         switch (this->step) {
         case 0:
             circle_destination(this->circle_angle);
             this->update_velocity();
-            vertical = (0.0f);
+            vertical = 0.0f;
             speed = this->movementParameters->move_speed;
-            if (this->destination_distance < (14.0f)) {
-                if (this->random_ratio() > (0.5f)) {
-                    this->circle_speed = (s32)(((-65536.0f) * speed) / (439.82288f));
+            if (this->destination_distance < 14.0f) {
+                if (this->random_ratio() > 0.5f) {
+                    this->circle_speed = (s32)((-65536.0f * speed) / 439.82288f);
                 } else {
-                    this->circle_speed = (s32)(((65536.0f) * speed) / (439.82288f));
+                    this->circle_speed = (s32)((65536.0f * speed) / 439.82288f);
                 }
                 this->step = 1;
             }
@@ -850,7 +850,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
             circle_destination(this->circle_angle);
             this->update_velocity();
             speed = this->movementParameters->move_speed;
-            vertical = (0.0f);
+            vertical = 0.0f;
             if (this->destination_distance < speed) {
                 this->step = 2;
             }
@@ -861,7 +861,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
             circle_destination(this->circle_angle);
             this->update_velocity();
             speed = this->movementParameters->move_speed;
-            vertical = (1e+01f) * sin_table_lookup(this->bob_angle);
+            vertical = 10.0f * sin_table_lookup(this->bob_angle);
             this->bob_angle += 0x380;
             break;
         }
@@ -892,15 +892,15 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags |= 0x01000000;
         this->pick_hover_point();
-        this->destination.x = (f32) (((3e+01f) * sin_table_lookup(this->hover_angle)) + this->nest_position.x);
+        this->destination.x = (f32) ((30.0f * sin_table_lookup(this->hover_angle)) + this->nest_position.x);
         this->destination.y = (f32) this->hover_height;
-        this->destination.z = (f32) (((3e+01f) * cos_table_lookup(this->hover_angle)) + this->nest_position.z);
+        this->destination.z = (f32) ((30.0f * cos_table_lookup(this->hover_angle)) + this->nest_position.z);
         params = this->movementParameters;
         this->arrive_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(params->turn_speed, params->move_speed);
         this->update_velocity();
         break;
     case 3:
-        if (this->update_linked_position(2e+02f) != 0) {
+        if (this->update_linked_position(200.0f) != 0) {
             this->transition_enemy_state(2);
         } else if (this->destination_distance < this->arrive_distance) {
             this->transition_enemy_state(1);
@@ -940,7 +940,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
     case 3:
         if (this->motion_flags & MOTION_HELD) {
             if (this->is_confused()) {
-                this->acquire_target(2e+02f);
+                this->acquire_target(200.0f);
             }
             if (this->next_mode == 3) {
                 choose_attack();
@@ -958,8 +958,8 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
         v = normalize_vector_xz(&this->moveDir);
         update_dd_flag(this->moveDir.x, this->moveDir.z, v);
         this->clamp_flight_height();
-        this->velocity.x *= (0.5f);
-        this->velocity.z *= (0.5f);
+        this->velocity.x *= 0.5f;
+        this->velocity.z *= 0.5f;
         this->check_collisions();
         break;
     case 5:
@@ -1026,7 +1026,7 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         play_sound_effect(sound, &this->position, 0, 0);
         return;
     case 3:
-        if ((this->flightY - this->position.y) < (-2e+01f)) {
+        if ((this->flightY - this->position.y) < (-20.0f)) {
             this->transition_enemy_state(9);
         }
         break;
@@ -1036,14 +1036,14 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         case 0:
         case 1:
             update_dd_flag(this->moveDir.x, this->moveDir.z, this->slide_speed);
-            this->vertical_speed = (f32) (this->vertical_speed - (0.1f));
+            this->vertical_speed = (f32) (this->vertical_speed - 0.1f);
             this->flightY = (f32) (this->flightY + this->vertical_speed);
             if (this->flightY < (1.2f) + this->position.y) {
                 this->flightY = (1.2f) + this->position.y;
                 if ((this->step == 0) && (this->test_motion_held() == 0)) {
                     this->step = 1;
                     this->vertical_speed = 0.5f;
-                    this->slide_speed *= (0.98f);
+                    this->slide_speed *= 0.98f;
                 } else {
                     this->step = 2;
                     this->slide_speed = 0.0f;
@@ -1056,10 +1056,10 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
             break;
         case 2:
             this->counter++;
-            this->flightY = (f32) (this->flightY - (0.1f));
+            this->flightY = (f32) (this->flightY - 0.1f);
             break;
         }
-        this->slide_speed *= (0.98f);
+        this->slide_speed *= 0.98f;
         break;
     case 1:
     case 5:
@@ -1093,8 +1093,8 @@ void TObjEneBm3Fly::render() {
         return;
     }
     if (is_online()) {
-        kind = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, (15.0f));
-    } else if (this->update_object_view_visibility((4e+02f), (15.0f)) != 0) {
+        kind = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
+    } else if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
         kind = 1;
     } else {
         kind = 0;
@@ -1125,7 +1125,7 @@ void TObjEneBm3Fly::render() {
 }
 
 void TObjEneBm3Fly::render_demo() {
-    if (update_object_view_visibility((4e+02f), (15.0f)) != 0) {
+    if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         draw_ground_shadow(0, 0);
         set_texture_list(texlist);
         push_matrix();

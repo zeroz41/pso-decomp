@@ -717,7 +717,7 @@ void TObjEneSlimeOne::update_grow() {
     this->state_timer = (this->state_timer + 1);
     progress = this->state_value;
     if (progress >= 0.5f) {
-        this->alpha = (f32) 1.0f;
+        this->alpha = 1.0f;
     } else {
         this->alpha = (f32) (2.0f * progress);
     }
@@ -750,7 +750,7 @@ void TObjEneSlimeOne::update_shrink() {
     this->state_timer = (this->state_timer + 1);
     progress = this->state_value;
     if (progress >= 0.5f) {
-        this->alpha = (f32) 1.0f;
+        this->alpha = 1.0f;
     } else {
         this->alpha = (f32) (2.0f * progress);
     }
@@ -774,7 +774,7 @@ void TObjEneSlimeOne::enter_slide() {
     }
     normalize_vector(&this->movement_direction);
     this->state_value = ((20.0f * this->random_ratio()) + 50.0f);
-    this->alpha = (f32) 1.0f;
+    this->alpha = 1.0f;
     this->animation->set_state(8);
     set_display_mode(1);
 }

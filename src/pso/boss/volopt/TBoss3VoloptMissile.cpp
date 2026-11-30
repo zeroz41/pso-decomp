@@ -44,8 +44,8 @@ void TBoss3VoloptMissile::explode_and_destroy() {
     s32 i;
     TObjChara *target;
     attack.power = TBoss3VoloptP02::get_int_param(0);
-    if (TBoss3Volopt::is_v2_mode() && 3.0517578e-05f * (f32)rand() < 0.16666667f) {
-        attack.kind = 0x11;
+    if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
+        attack.kind = 17;
     }
     play_sound_effect(0x4003AD15, &position, 0, 0);
     play_sound_effect(0x4001C112, &position, 0, 0);

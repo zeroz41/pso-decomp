@@ -54,8 +54,8 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     Vec v;
     s32 rotation[3];
     if (this->recoil_state == 1) {
-        ::approach_value(&barrel_offset, (-0.5f), (-2.0f));
-        if ((-2.0f) == barrel_offset) {
+        ::approach_value(&barrel_offset, -0.5f, -2.0f);
+        if (-2.0f == barrel_offset) {
             this->recoil_state = 2;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
@@ -77,7 +77,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
 
 void TItemWeaponInfernoBazooka::transform_model_node() {
     if (get_model_node_counter() == 1) {
-        translate_matrix(0, 0.0f, (-1.0f) * barrel_offset, 0.0f);
+        translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }
 }
 
@@ -89,9 +89,9 @@ TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *v
     VecCopy(&this->position, position);
     copy_xyz(&rotation_x, rotation);
     VecCopy(&this->velocity, velocity);
-    this->velocity.x *= 0.5f * (3.0517578e-05f * (f32)rand()) + 0.5f;
-    this->velocity.y *= 0.5f * (3.0517578e-05f * (f32)rand()) + 0.5f;
-    this->velocity.z *= 0.5f * (3.0517578e-05f * (f32)rand()) + 0.5f;
+    this->velocity.x *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
+    this->velocity.y *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
+    this->velocity.z *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
 }
 #pragma pop
 

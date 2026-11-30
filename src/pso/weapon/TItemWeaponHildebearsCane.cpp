@@ -33,7 +33,7 @@ void TItemWeaponHildebearsCane::update_idle() {
     if (open_state == 3) {
         open_state = 1;
     }
-    if ((open_state == 0) && ((3.0517578e-05f * (f32)rand()) < 0.1f)) {
+    if ((open_state == 0) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
         open_state = 2;
     }
 }

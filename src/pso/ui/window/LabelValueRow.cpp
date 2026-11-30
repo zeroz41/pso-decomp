@@ -61,14 +61,14 @@ void LabelValueRow::render(WindowDrawContext *context) {
     if (is_flag_4_set() && context->open_tick >= 0) {
         pos.x = context->inner_x + x;
         pos.y = context->inner_y + y;
-        set_text_draw_params(context, 1, 1, -1.0f / (0.0897f + context->depth), 1e+05f);
-        draw_window_text(&pos.x, label, color, 1, 1e+05f);
+        set_text_draw_params(context, 1, 1, -1.0f / (0.0897f + context->depth), 100000.0f);
+        draw_window_text(&pos.x, label, color, 1, 100000.0f);
         if (!(flags & 0x10)) {
             pos.x += 154.0f;
-            draw_window_text(&pos.x, ":", color, 0, 1e+05f);
+            draw_window_text(&pos.x, ":", color, 0, 100000.0f);
         }
         pos.x += 12.0f;
-        draw_window_text(&pos.x, value, color, 1, 1e+05f);
+        draw_window_text(&pos.x, value, color, 1, 100000.0f);
     }
 }
 

@@ -84,8 +84,8 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
         texture_lists[i] = get_bml_texlist(h, k);
         motions[i] = get_bml_motion(h, df_demo0_body_motion_ids[i]);
     }
-    loop_frame = (-0.5f);
-    motion_frame = (-0.5f);
+    loop_frame = -0.5f;
+    motion_frame = -0.5f;
     for (j = 0; j < 5; j++) {
         particle_emitters[j] = NULL;
     }
@@ -136,10 +136,10 @@ void TObjDFDemo0::run_task() {
                     Vec a = p->position;
                     Vec b = df_demo0_center;
                     subtract_vector(&b, &a);
-                    b.y = (0.0f);
+                    b.y = 0.0f;
                     normalize_vector(&b);
-                    b.x *= (1.95f);
-                    b.z *= (1.95f);
+                    b.x *= 1.95f;
+                    b.z *= 1.95f;
                     vec3_add_to(&a, &b);
                     particle_emitters[i]->set_position(&a);
                 }
@@ -160,19 +160,19 @@ void TObjDFDemo0::run_task() {
             }
         }
     }
-    if (timer >= 0xAA) {
-        v = (0.1f); v = fade + v;
+    if (timer >= 170) {
+        v = 0.1f; v = fade + v;
         fade = v;
         if (v > 1.0f) {
             fade = 1.0f;
         }
     }
-    v = (0.5f); v = loop_frame + v;
+    v = 0.5f; v = loop_frame + v;
     loop_frame = v;
-    if (v >= (3e+01f)) {
-        loop_frame = (0.0f);
+    if (v >= 30.0f) {
+        loop_frame = 0.0f;
     }
-    v = (0.5f); v = motion_frame + v;
+    v = 0.5f; v = motion_frame + v;
     motion_frame = v;
     if (v > 139.0f) {
         motion_frame = 139.0f;
@@ -215,8 +215,8 @@ void TObjDFDemo0::render() {
     s32 i;
     f32 frame;
 
-    if ((0.0f) != fade) {
-        if (fade < (1.0f)) {
+    if (0.0f != fade) {
+        if (fade < 1.0f) {
             begin_alpha_blend(fade);
         }
         push_matrix();
@@ -232,7 +232,7 @@ void TObjDFDemo0::render() {
         }
         clear_motion_packed_rotation();
         pop_matrix();
-        if (fade < (1.0f)) {
+        if (fade < 1.0f) {
             end_alpha_blend();
         }
     }

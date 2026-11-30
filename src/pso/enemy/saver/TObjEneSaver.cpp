@@ -714,7 +714,7 @@ void initialize_saver_resources(void) {
     saver_attack_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[2].motion].motion), 32, 33);
     saver_jump_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[4].motion].motion), 32, 33);
     pos.x = pos.y = pos.z = 0.0f;
-    dir.x = (-10.0f);
+    dir.x = -10.0f;
     dir.y = dir.z = 0.0f;
     saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[3].motion].motion), 25, &pos, &dir);
     player_object_ptr_array = new AttackParams *[3];

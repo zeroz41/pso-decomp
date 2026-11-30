@@ -232,7 +232,7 @@ void TBoss6PlotFalz::update_random_shake() {
         shake_timer = n;
         if (n < 0) {
             TCameraCtrl::set_shake_preset(shake_preset);
-            shake_timer = (s32)(60.0f * (3.0517578125e-05f * (f32)rand()) + 60.0f);
+            shake_timer = (s32)(60.0f * ((1.0f / 32768.0f) * (f32)rand()) + 60.0f);
         }
     }
 }
@@ -319,7 +319,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
     if (n == 0) {
         return NO_ENTITY_ID;
     }
-    return ids[(s32)(((f32)n - 0.1f) * (3.0517578125e-05f * (f32)rand()))];
+    return ids[(s32)(((f32)n - 0.1f) * ((1.0f / 32768.0f) * (f32)rand()))];
 }
 
 s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
@@ -443,7 +443,7 @@ void TBoss6PlotFalz::apply_fade_alpha(s32 color, f32 alpha) {
 #pragma push
 #pragma fp_contract on
 s32 TBoss6PlotFalz::rand_vary_count(s32 base, f32 spread) {
-    s32 v = (s32)((f32)base * (spread * sin_table_lookup((s32)(65535.0f * (3.0517578125e-05f * (f32)rand())))) + (f32)base);
+    s32 v = (s32)((f32)base * (spread * sin_table_lookup((s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand())))) + (f32)base);
     if (v < 1) {
         v = 1;
     }
@@ -689,13 +689,13 @@ void TBoss6PlotFalz::update_camera_target() {
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;
     }
-    TBoss6PlotFalz::fade_amount = (-1.0f);
+    TBoss6PlotFalz::fade_amount = -1.0f;
 }
 #pragma push
 #pragma fp_contract on
 void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio) {
     f32 tint = 0.25f * hp_ratio;
-    TBoss6PlotFalz::apply_fade_material_color(fade, ((-0.75f) * hp_ratio) + 1.0f, tint, tint);
+    TBoss6PlotFalz::apply_fade_material_color(fade, (-0.75f * hp_ratio) + 1.0f, tint, tint);
 }
 #pragma pop
 
@@ -705,7 +705,7 @@ __declspec(section ".sdata2") const s32 plot_falz_tint_render_flags[1] = { 0x881
 // Tints the material toward (r, g, b) by fade; the render state is saved for restore_fade_material_color.
 void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
     NJS_ARGB color;
-    if (((-1.0f) != TBoss6PlotFalz::fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) || (g < 0.0f) || (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
+    if ((-1.0f != TBoss6PlotFalz::fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) || (g < 0.0f) || (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
         fade = 0.0f;
     }
     TBoss6PlotFalz::fade_amount = fade;
@@ -948,7 +948,7 @@ void TBoss6PlotFalz::send_6xA3_action(s8 phase) {
         storage.message.initialize();
         storage.message.header.client_id = entity_id;
         storage.message.phase = phase;
-        storage.message.mode = static_cast<s8>(127.0f * (3.0517578125e-05f * static_cast<f32>(rand())));
+        storage.message.mode = static_cast<s8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
         storage.message.send();
     }
 }
@@ -1022,7 +1022,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     TBoss6PlotFalz::type1_instance = NULL;
     TBoss6PlotFalz::type2_instance = NULL;
     wait_demo = 0;
-    TBoss6PlotFalz::fade_amount = (-1.0f);
+    TBoss6PlotFalz::fade_amount = -1.0f;
     spawn_variant = 0;
     state_index = -1;
     set_state(0);

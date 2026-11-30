@@ -15,7 +15,7 @@
 // Slides the barrel back by barrel_offset (the name s_rank_bazooka_slide_barrel was inferred).
 void TItemWeaponSRankBazooka::transform_model_node() {
     if (get_model_node_counter() == 1) {
-        translate_matrix(0, 0.0f, (-1.0f) * barrel_offset, 0.0f);
+        translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }
 }
 
@@ -26,8 +26,8 @@ void TItemWeaponSRankBazooka::update_weapon() {
     Vec v;
     s32 a[3];
     if (recoil_state == 1) {
-        ::approach_value(&barrel_offset, (-0.5f), (-2.0f));
-        if ((-2.0f) == barrel_offset) {
+        ::approach_value(&barrel_offset, -0.5f, -2.0f);
+        if (-2.0f == barrel_offset) {
             recoil_state = 2;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);

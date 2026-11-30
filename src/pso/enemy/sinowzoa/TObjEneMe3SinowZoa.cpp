@@ -983,7 +983,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
         this->set_next_mode(6);
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
-        this->destination_distance = (f32) 300.0f;
+        this->destination_distance = 300.0f;
         this->move_speed = (f32) me3_sinow_zoa_kind_param_tbls[this->kind_index]->walk_speed;
         this->state_values[0] = 0.0f;
         return;
@@ -1272,7 +1272,7 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
                 this->state_step = 0;
-                this->move_speed = (f32) 7.111111f;
+                this->move_speed = 7.111111f;
             }
         }
         this->set_active();

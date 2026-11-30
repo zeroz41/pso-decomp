@@ -1308,7 +1308,7 @@ void TNpcPlayer::decide_action() {
             aggression = 2.0f;
         }
         if (self_view->player->can_perform_physical_action() && (attack_delay == 0)) {
-            roll = fabs_float(10.0f * (3.0517578125e-05f * (f32) rand()));
+            roll = fabs_float(10.0f * ((1.0f / 32768.0f) * (f32) rand()));
             threshold = 0.1f * (f32) ai_params.attack_probability;
             threshold *= aggression;
             if (roll < threshold) {
@@ -1775,7 +1775,7 @@ void TNpcPlayer::update_combat_action() {
             alt = 0;
         }
         if (alt == 0) {
-            if (fabs_float(10.0f * (3.0517578125e-05f * (f32)rand())) >
+            if (fabs_float(10.0f * ((1.0f / 32768.0f) * (f32)rand())) >
                 0.1f * (f32)ai_params.attack_technique_probability) {
                 partner_request_physical_attack();
                 return;

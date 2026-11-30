@@ -1031,7 +1031,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
     Vec v;
     v.y = 0.0f;
     v.x = 0.0f;
-    v.z = (-150.0f);
+    v.z = -150.0f;
     push_matrix_from(&identity_matrix);
     rotate_matrix_y(0, rotation.y);
     rotate_vector_by_matrix(0, &v, &v);

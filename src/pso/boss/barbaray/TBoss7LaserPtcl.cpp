@@ -46,7 +46,7 @@ TBoss7LaserImpact::~TBoss7LaserImpact() {
 
 void TBoss7LaserImpact::run_task() {
     s32 i;
-    hit_body.radius += 2e+01f;
+    hit_body.radius += 20.0f;
     reset_global_table();
     collect_player_body_contacts(&hit_set);
     for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
@@ -54,7 +54,7 @@ void TBoss7LaserImpact::run_task() {
         static_cast<TBoss7DeRolLeC *>(m_up)->emit_hit_effect(&hit->target->position);
     }
     reset_global_table();
-    if (6e+01f < hit_body.radius) {
+    if (60.0f < hit_body.radius) {
         queue_destruction();
     }
 }
@@ -63,7 +63,7 @@ void TBoss7LaserImpact::render() {  }
 
 TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TObject(parent) {
     m_name = TBoss7LaserPtcl::class_name;
-    travel_distance = (f32) 8e+01f;
+    travel_distance = 80.0f;
     yaw = 0;
     state = 0;
     VecCopy(&position, origin);
@@ -95,7 +95,7 @@ void TBoss7LaserPtcl::run_task() {
         }
     }
     if (state == 1) {
-        travel_distance += 3e+01f;
+        travel_distance += 30.0f;
         update_position();
         VecCopy(&step, &displacement);
         VecCopy(&point, &position);
@@ -110,7 +110,7 @@ void TBoss7LaserPtcl::run_task() {
             create_oneshot_particle_emitter(&point, &angles, 519, 0x40);
             vec3_add_to(&point, &step);
         }
-        if (5e+02f <= travel_distance) {
+        if (500.0f <= travel_distance) {
             state = 2;
             destroy_particles();
         }

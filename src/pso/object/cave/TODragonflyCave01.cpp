@@ -105,7 +105,7 @@ void TODragonfly::update_idle() {
     } else {
         wait = wait_timer;
         wait_timer = wait + 1;
-        if (30.0f < (f32)wait && pick_random_destination(scale.y * (2.0f * (3.0517578e-05f * (f32)rand()) - 1.0f)) == 1) {
+        if (30.0f < (f32)wait && pick_random_destination(scale.y * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f)) == 1) {
             object_state = 1;
             wait_timer = 0;
         }
@@ -141,7 +141,7 @@ void TODragonfly::update_rest() {
                 object_state = 3;
                 wait_timer = 0;
             }
-        } else if (pick_random_destination(scale.y * (2.0f * (3.0517578e-05f * (f32)rand()) - 1.0f)) == 1) {
+        } else if (pick_random_destination(scale.y * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f)) == 1) {
             object_state = 1;
             wait_timer = 0;
         }

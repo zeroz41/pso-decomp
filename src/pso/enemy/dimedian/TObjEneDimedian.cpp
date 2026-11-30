@@ -213,7 +213,7 @@ void TObjEneDimedian::render() {
     if (is_split_screen()) {
         camera = TCameraCtrl::get_camera_mode();
     }
-    vis = classify_actor_view_detail(2e+02f, 4e+02f, 3e+01f);
+    vis = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
     if (vis == 0) {
         return;
     }

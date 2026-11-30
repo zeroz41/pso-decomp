@@ -351,11 +351,11 @@ void TObjLiveMonitor::choose_next_screen() {
     if (this->screen_timer >= 0) {
         if (--this->screen_timer <= 0) {
             if (is_split_screen()) {
-                this->screen = (u32)(3.0f * (3.0517578e-05f * (f32)rand()) + 1.0f);
+                this->screen = (u32)(3.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f);
             } else {
-                this->screen = (u32)(5.0f * (3.0517578e-05f * (f32)rand()));
+                this->screen = (u32)(5.0f * ((1.0f / 32768.0f) * (f32)rand()));
             }
-            r = 3.0517578e-05f * (f32)rand();
+            r = (1.0f / 32768.0f) * (f32)rand();
             this->screen_timer = (s32)(300.0f * r + 300.0f);
         }
     }

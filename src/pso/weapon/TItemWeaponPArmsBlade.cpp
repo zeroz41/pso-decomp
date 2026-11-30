@@ -9,7 +9,7 @@
 
 
 s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
-    return (u32)__cntlzw(((3.0517578e-05f * (f32) rand()) < 0.3f)) >> 5;
+    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32) rand()) < 0.3f)) >> 5;
 }
 
 

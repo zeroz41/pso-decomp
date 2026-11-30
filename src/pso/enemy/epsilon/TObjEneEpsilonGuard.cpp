@@ -230,8 +230,8 @@ void TObjEneEpsilonGuard::render() {
         detail = 0;
         if (!(flags & 0x10)) {
             if (is_online()) {
-                detail = classify_actor_view_detail(6e+02f, 6e+02f, 15.0f);
-            } else if (update_object_view_visibility(6e+02f, 15.0f) != 0) {
+                detail = classify_actor_view_detail(600.0f, 600.0f, 15.0f);
+            } else if (update_object_view_visibility(600.0f, 15.0f) != 0) {
                 detail = 1;
             } else {
                 detail = 0;

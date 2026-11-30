@@ -17,7 +17,7 @@ s32 TBoss4Type2::pick_weighted_random(s32 n, f32 *w, s32 *values) {
     s32 i;
     f32 acc;
     f32 r;
-    r = 3.0517578e-05f * (f32)rand();
+    r = (1.0f / 32768.0f) * (f32)rand();
     acc = w[0];
     for (i = 0; i < n - 1; i++) {
         if (r < acc) {

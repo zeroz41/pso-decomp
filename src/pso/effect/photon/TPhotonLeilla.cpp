@@ -92,10 +92,10 @@ void TPhotonLeilla::run_task() {
         if (owner_object != NULL) {
             VecCopy(&square_pos, &owner_object->position);
         }
-        square_pos.y += 3e+01f;
-        new TPhotonMagicSquare(this, 4, &square_pos, 0x78);
+        square_pos.y += 30.0f;
+        new TPhotonMagicSquare(this, 4, &square_pos, 120);
     }
-    if ((5e+01f == (f32)frame) && (requested_action == 1)) {
+    if ((50.0f == (f32)frame) && (requested_action == 1)) {
         begin_photon_summon_camera(2);
         frame = 0;
         set_requested_action(0);
@@ -107,7 +107,7 @@ void TPhotonLeilla::run_task() {
     update_photon_blast_attachments();
     uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
-    if (1.3e+02f == (f32)frame) {
+    if (130.0f == (f32)frame) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             queue_photon_blast_hit(owner_object->get_entity_id(), 4, 0, power);
@@ -185,8 +185,8 @@ TPhotonLeilla::TPhotonLeilla(PhotonSummonParams *params) {
         if (owner_object != NULL) {
             VecCopy(&pos, &owner_object->position);
         }
-        pos.y += 3e+01f;
-        new TPhotonMagicSquare(this, 4, &pos, 0x78);
+        pos.y += 30.0f;
+        new TPhotonMagicSquare(this, 4, &pos, 120);
         spawn_photon_blast_attachment_effects(4);
         play_cue_stream_file("reila2.adx");
     } else {

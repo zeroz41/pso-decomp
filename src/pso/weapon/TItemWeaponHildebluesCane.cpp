@@ -29,7 +29,7 @@ void TItemWeaponHildebluesCane::update_idle() {
     if (this->open_state == 3) {
         this->open_state = 1;
     }
-    if ((this->open_state == 0) && ((3.0517578e-05f * (f32) rand()) < 0.1f)) {
+    if ((this->open_state == 0) && (((1.0f / 32768.0f) * (f32) rand()) < 0.1f)) {
         this->open_state = 2;
     }
 }

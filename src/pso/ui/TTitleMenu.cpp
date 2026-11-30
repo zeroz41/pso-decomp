@@ -35,7 +35,7 @@
 #include "pso/math/AngleUnits.h"
 
 void TTitleMenu::draw_record_with_camera(s32 record, s32 camera) {
-    draw_with_camera(get_record(record), camera, 0x20, (-1e+01f));
+    draw_with_camera(get_record(record), camera, 0x20, -10.0f);
 }
 
 
@@ -93,7 +93,7 @@ void TTitleMenu::render() {
             model_render_flags |= 0x10;
             set_constant_material(&color);
             bind_title_texture_list();
-            draw_with_camera(get_record(0xA), 0xA, 0x22, (-1e+01f));
+            draw_with_camera(get_record(10), 10, 0x22, -10.0f);
         }
         current_state = state;
         if ((current_state == 1) || (current_state == 2)) {

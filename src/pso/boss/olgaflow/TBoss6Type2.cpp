@@ -317,7 +317,7 @@ void TBoss6Type2::build_state_packet(OlgaFlowType2ActionMsg *message) {
     u16 first;
     u16 second;
     message->header.client_id = entity_id;
-    message->random_factor = static_cast<u8>(127.0f * (3.0517578e-05f * static_cast<f32>(rand())));
+    message->random_factor = static_cast<u8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
     message->next_motion = choose_random_motion();
     message->target_mode = static_cast<s8>(target_mode);
     message->target_state = static_cast<s8>(target_state);
@@ -474,7 +474,7 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
         target.x += 150.0f * sin_table_lookup(angle);
         target.z += 150.0f * cos_table_lookup(angle);
         if (xyz_distance(&position, &boss6_arena_center) > 390.0f) {
-            angle2 = (s32) (65535.0f * (3.0517578e-05f * (f32) rand()));
+            angle2 = (s32) (65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
             VecCopy(&target, &boss6_arena_center);
             target.x += 150.0f * sin_table_lookup(angle2);
             target.z += 150.0f * cos_table_lookup(angle2);
@@ -532,7 +532,7 @@ s32 TBoss6Type2::find_index_in_table(u32 v) {
 
 s32 TBoss6Type2::pick_random_other_index() {
     s32 t = TBoss6Type2::find_index_in_table(this->target_attribute_mask);
-    s32 r = t + (s32)(2.99f * (3.0517578e-05f * (f32)rand())) + 1;
+    s32 r = t + (s32)(2.99f * ((1.0f / 32768.0f) * (f32)rand())) + 1;
     if (r >= 4) {
         r -= 4;
     }
@@ -540,7 +540,7 @@ s32 TBoss6Type2::pick_random_other_index() {
 }
 
 s32 TBoss6Type2::choose_next_index() {
-    s32 k = (s32)(2.99f * (3.0517578e-05f * (f32)rand())) + 1;
+    s32 k = (s32)(2.99f * ((1.0f / 32768.0f) * (f32)rand())) + 1;
     s32 r = variant + k;
     if (r > 4) {
         r -= 4;
@@ -1697,7 +1697,7 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
         cnt = avail;
     }
     buf = new s32[cnt];
-    step = (s32)(31.0f * (3.0517578e-05f * (f32)rand()));
+    step = (s32)(31.0f * ((1.0f / 32768.0f) * (f32)rand()));
     j = 0;
     for (k = 0; k < cnt; k++) {
         j += step;
@@ -1730,8 +1730,8 @@ void TBoss6Type2::spawn_rocks_around_players() {
     for (i = 0; i < cnt; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(pl)) {
-            f32 r = 40.0f * (3.0517578e-05f * (f32)rand()) + 10.0f;
-            s32 ang = (s32)(65535.0f * (3.0517578e-05f * (f32)rand()));
+            f32 r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+            s32 ang = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             VecCopy(&p, &pl->position);
             p.x += r * sin_table_lookup(ang);
             p.y = 0.0f;
@@ -1741,8 +1741,8 @@ void TBoss6Type2::spawn_rocks_around_players() {
         }
     }
     while (n < 10) {
-        f32 dx = 283.68796f * (2.0f * (3.0517578e-05f * (f32)rand()) - 1.0f);
-        f32 dz = 283.68796f * (2.0f * (3.0517578e-05f * (f32)rand()) - 1.0f);
+        f32 dx = 283.68796f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f);
+        f32 dz = 283.68796f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f);
         VecCopy(&q, &boss6_arena_center);
         q.x += dx;
         q.z += dz;

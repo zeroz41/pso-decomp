@@ -254,7 +254,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     fade.reset_color();
     upper_hover_height = 45.0f;
     hover_height = 15.0f;
-    random_hover_height = 5.0f * (3.0517578e-05f * (f32)rand()) + 15.0f;
+    random_hover_height = 5.0f * ((1.0f / 32768.0f) * (f32)rand()) + 15.0f;
     hover_offset = hover_height;
     hover_y = position.y + hover_offset;
     move_action = 4;

@@ -125,15 +125,15 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
     f32 fade;
     s32 t;
     t = timer;
-    if (t < 0x101) {
-        fade = (1.0f);
-    } else if (t >= 0x10F) {
-        fade = (0.0f);
+    if (t < 257) {
+        fade = 1.0f;
+    } else if (t >= 271) {
+        fade = 0.0f;
     } else {
-        fade = (f32) (0x10F - t) / (14.0f);
+        fade = (f32) (271 - t) / 14.0f;
     }
-    if ((0.0f) != fade) {
-        if (fade < (1.0f)) {
+    if (0.0f != fade) {
+        if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }
         push_matrix();
@@ -145,7 +145,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
         capture_5->clear();
         clear_motion_packed_rotation();
         pop_matrix();
-        if (fade < (1.0f)) {
+        if (fade < 1.0f) {
             TBoss6PlotFalz::restore_fade_material_color();
         }
     }
@@ -251,8 +251,8 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
                 Vec d;
                 VecCopy(&d, &p->position);
                 subtract_vector(&d, &c);
-                d.y = (0.0f);
-                if (!(vector_length(&d) > (0.25f))) {
+                d.y = 0.0f;
+                if (!(vector_length(&d) > 0.25f)) {
                     p->actorFlags |= 0x600;
                 }
             }

@@ -628,7 +628,7 @@ void TObjEneBm5Wolf::play_proximity_effect() {
 }
 
 f32 TObjEneBm5Wolf::calc_death_slide_speed(f32 speed) {
-    return (28.0f) / ((this->motion_list[this->action_table[9].motion].motion->nbFrame - 1) / speed);
+    return 28.0f / ((this->motion_list[this->action_table[9].motion].motion->nbFrame - 1) / speed);
 }
 
 int TObjEneBm5Wolf::get_flag_bit0() { return this->entity_id & 0x1; }
@@ -654,7 +654,7 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
         return (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
     }
     this->destination_direction.x = sin_table_lookup(this->rotation.y);
-    this->destination_direction.y = (f32) (0.0f);
+    this->destination_direction.y = 0.0f;
     this->destination_direction.z = cos_table_lookup(this->rotation.y);
     VecCopy(&this->destination, &this->position);
     this->destination.x = (f32) ((30.0f * this->destination_direction.x) + this->destination.x);
@@ -1023,8 +1023,8 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         this->destination.x = (f32) ((radius * sin_table_lookup(angle)) + this->group_anchor.x);
         this->destination.z = (f32) ((radius * cos_table_lookup(angle)) + this->group_anchor.z);
         this->desired_speed = (f32) ((0.7f * this->random_ratio()) + 0.3f);
-        this->current_speed = (f32) (0.0f);
-        this->stopping_distance = (f32) (2.0f + TObjBoss2Tunnel::calc_scaled_value(0x200, this->desired_speed));
+        this->current_speed = 0.0f;
+        this->stopping_distance = (f32) (2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
         this->update_velocity();
         return;
     case 3:
@@ -1056,8 +1056,8 @@ void TObjEneBm5Wolf::roaming_state(int event) {
             this->state_timer = (this->state_timer + 1);
             if ((this->destination_distance < this->stopping_distance) || (this->state_timer > 100)) {
                 this->substate = 1;
-                this->desired_speed = (f32) (0.0f);
-            } else if (has_move_failures(0x14)) {
+                this->desired_speed = 0.0f;
+            } else if (has_move_failures(20)) {
                 this->state_timer = 0;
                 choose_roaming_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
@@ -1086,8 +1086,8 @@ void TObjEneBm5Wolf::roaming_state(int event) {
             if (this->state_timer <= 0) {
                 choose_roaming_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->current_speed = (f32) (0.0f);
-                this->stopping_distance = (f32) (2.0f + TObjBoss2Tunnel::calc_scaled_value(0x200, this->desired_speed));
+                this->current_speed = 0.0f;
+                this->stopping_distance = (f32) (2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
                 this->substate = 0;
                 this->requested_action = 1;
             }
@@ -1107,7 +1107,7 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
         this->requested_action = 2;
         this->set_next_mode(8);
         this->clear_intangible();
-        this->desired_speed = (f32) (1.6f);
+        this->desired_speed = 1.6f;
         this->substate = 0;
         break;
     case 3:
@@ -1412,9 +1412,9 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         this->desired_speed = lunge_speed;
         this->current_speed = lunge_speed;
         this->near_target = 0;
-        this->jump_height = (f32) (0.0f);
+        this->jump_height = 0.0f;
         this->stopping_distance = (f32) this->position.y;
-        this->sink_depth = (f32) (20.0f);
+        this->sink_depth = 20.0f;
         this->circle_radius = -0.08888889f;
         return;
     case 3:
@@ -1474,7 +1474,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
                     this->current_speed *= 0.8f;
                     this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
                 }
-                this->jump_height = (f32) (0.0f);
+                this->jump_height = 0.0f;
             }
             break;
         case 1:
@@ -1493,7 +1493,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         this->check_collisions();
         return;
     case 5:
-        this->jump_height = (f32) (0.0f);
+        this->jump_height = 0.0f;
         break;
     }
 }

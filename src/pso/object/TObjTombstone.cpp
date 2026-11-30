@@ -230,7 +230,7 @@ void TObjTombstone::drop_recovery_items() {
 
     items_dropped = 1;
     count = 0;
-    roll = 0.000030517578f * rand();
+    roll = (1.0f / 32768.0f) * rand();
     rate = tombstone_base_matrix.count;
     sum = *rate;
     for (i = 1; i < 5; i++) {
@@ -251,7 +251,7 @@ void TObjTombstone::drop_recovery_items() {
             count = players;
         }
         kind = -1;
-        roll = 0.000030517578f * rand();
+        roll = (1.0f / 32768.0f) * rand();
         rate = tombstone_base_matrix.kind;
         sum = rate[0];
         for (j = 0; j < 6; j++, rate++) {

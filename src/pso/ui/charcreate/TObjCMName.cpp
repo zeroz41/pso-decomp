@@ -1652,7 +1652,7 @@ void TObjCMAutoMkData::run_task() {
     {
       if ((*lim) >= 2)
       {
-        v = (s16) ((0.99f * ((f32) (*lim))) * (3.0517578e-05f * ((f32) ((int)rand()))));
+        v = (s16) ((0.99f * ((f32) (*lim))) * ((1.0f / 32768.0f) * ((f32) ((int)rand()))));
         while (v == (*sel))
         {
           v++;
@@ -1664,14 +1664,14 @@ void TObjCMAutoMkData::run_task() {
         *sel = v;
       }
     }
-      red = (u8) ((s32) ((128.0f * (3.0517578e-05f * ((f32) ((int)rand())))) + (red + 0x40)));
-      green = (u8) ((s32) ((128.0f * (3.0517578e-05f * ((f32) ((int)rand())))) + (green + 0x40)));
-      blue = (u8) ((s32) ((128.0f * (3.0517578e-05f * ((f32) ((int)rand())))) + (blue + 0x40)));
-      if ((width += (0.5f * (3.0517578e-05f * ((f32) ((int)rand())))) + 0.25f) >= 1.0f)
+      red = (u8) ((s32) ((128.0f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + (red + 64)));
+      green = (u8) ((s32) ((128.0f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + (green + 64)));
+      blue = (u8) ((s32) ((128.0f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + (blue + 64)));
+      if ((width += (0.5f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + 0.25f) >= 1.0f)
     {
       width -= 1.0f;
     }
-      if ((height += (0.5f * (3.0517578e-05f * ((f32) ((int)rand())))) + 0.25f) >= 1.0f)
+      if ((height += (0.5f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + 0.25f) >= 1.0f)
     {
       height -= 1.0f;
     }
@@ -1943,7 +1943,7 @@ void TObjCMName::render()
   float right_edge;
   if (!(this->fade <= 0.33f))
   {
-    f32 amount = (this->fade >= 0.66f) ? (1.0f) : ((this->fade - 0.33f) / 0.33f);
+    f32 amount = (this->fade >= 0.66f) ? 1.0f : ((this->fade - 0.33f) / 0.33f);
     scale.y = 1.0f;
     position.y = 124.0f;
     right_edge = 115.0f + (232.0f * amount);
@@ -1960,7 +1960,7 @@ void TObjCMName::render()
   }
   if (!(this->fade <= 0.0f))
   {
-    draw_ui_sprite(0, creation_name_panel_position, -2.4375f, (this->fade >= 0.33f) ? (1.0f) : (this->fade / 0.33f));
+    draw_ui_sprite(0, creation_name_panel_position, -2.4375f, (this->fade >= 0.33f) ? 1.0f : (this->fade / 0.33f));
   }
 }
 

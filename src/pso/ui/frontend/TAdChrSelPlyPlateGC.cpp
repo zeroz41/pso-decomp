@@ -831,8 +831,8 @@ void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
             q.u1 = quad[i + 4][0].u1;
             q.v0 = quad[i + 4][0].v0;
             q.v1 = quad[i + 4][0].v1;
-            q.x = (-206.0f) + quad[i + 4][0].x;
-            q.z = (-206.0f) + quad[i + 4][0].z;
+            q.x = -206.0f + quad[i + 4][0].x;
+            q.z = -206.0f + quad[i + 4][0].z;
             q.y = quad[i + 4][0].y;
             q.w = quad[i + 4][0].w;
             if (q.x > 0.0f) {

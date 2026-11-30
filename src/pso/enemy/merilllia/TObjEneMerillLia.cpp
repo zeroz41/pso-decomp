@@ -1069,8 +1069,8 @@ void TObjEneMerillLia::spawn_ground_effect() {
     pos.y += 15.0f;
     hit = csnVectorUnder(&pos, ground_candidates.groups, 5);
     if ((hit != NULL) && (hit->hit_mask & 4)) {
-        if (((s32)((f32)actor_frame_tick * (3.0517578125e-05f * (f32)rand())) % 5) == 0) {
-            particle = spawn_particle_effect(&hit->contact[2].point, 0x49);
+        if (((s32)((f32)actor_frame_tick * ((1.0f / 32768.0f) * (f32)rand())) % 5) == 0) {
+            particle = spawn_particle_effect(&hit->contact[2].point, 73);
             if (particle != NULL) {
                 attach_particle_model(particle, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
             }

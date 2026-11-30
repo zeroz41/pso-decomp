@@ -75,9 +75,9 @@ void TODummyKeyCave01::run_task() {
     }
     if (this->switch_state == 1) {
         this->texlist = this->on_textures;
-        f32 lo = (-0.7f);
+        f32 lo = -0.7f;
         if (lo < key_offset.y) {
-            key_offset.y += (-0.023333333f);
+            key_offset.y += -0.023333333f;
             if (key_offset.y < lo) {
                 key_offset.y = lo;
             }
@@ -87,10 +87,10 @@ void TODummyKeyCave01::run_task() {
         }
     } else {
         this->texlist = this->off_textures;
-        if (key_offset.y < (0.0f)) {
+        if (key_offset.y < 0.0f) {
             key_offset.y = key_offset.y - (-0.023333333f);
-            if ((0.0f) < key_offset.y) {
-                key_offset.y = (0.0f);
+            if (0.0f < key_offset.y) {
+                key_offset.y = 0.0f;
             }
         }
         if (pulse_rising == 1) {
@@ -116,7 +116,7 @@ void TODummyKeyCave01::render() {
     NJS_TEXLIST *v;
     NJS_OBJECT *node;
     s32 id;
-    if (this->update_object_view_visibility((4e+02f), (2e+01f)) != 0 && this->model != NULL &&
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0 && this->model != NULL &&
         (v = this->texlist) != NULL) {
         set_texlist(v);
         push_matrix();

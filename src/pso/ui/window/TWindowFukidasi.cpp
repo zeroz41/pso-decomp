@@ -901,7 +901,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    t = 0.000030517578f * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32) rand();
     edge[0] += t * (dx - edge[0]);
     edge[1] += t * (dy - edge[1]);
     o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -909,7 +909,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + (32768.0f * (0.000030517578f * (f32) rand()) - 16384.0f));
+    angle = (s32) ((f32) a + (32768.0f * ((1.0f / 32768.0f) * (f32) rand()) - 16384.0f));
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
@@ -922,7 +922,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) (65536.0f * (0.000030517578f * (f32) rand()));
+    angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
@@ -967,7 +967,7 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     if (draw_resolved_window(o, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + (32768.0f * (0.000030517578f * (f32) rand()) - 16384.0f));
+    angle = (s32) ((f32) a + (32768.0f * ((1.0f / 32768.0f) * (f32) rand()) - 16384.0f));
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
@@ -987,11 +987,11 @@ s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     f32 y;
     f32 h;
     f32 t;
-    t = 0.000030517578f * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32) rand();
     out[0] = t * w + x;
     y = TWindowCtrlMain::get_top(client_index);
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size[1];
-    t = 0.000030517578f * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32) rand();
     out[1] = t * h + y;
     return (u32) __cntlzw((uaddr) draw_resolved_window(out, target_size, 4)) >> 5;
 }

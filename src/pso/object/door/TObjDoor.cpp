@@ -154,7 +154,7 @@ void TObjDoor::update_state() {
     switch(this->state) {
     case 0:
         if(is_current_floor_switch_set((u16)this->switchId)==1) {
-            if(door_masterkey_on==0)this->accentFrame=(0.0f);
+            if(door_masterkey_on==0)this->accentFrame=0.0f;
             if(this->cameraMode==0)this->state=2;
             else this->state=1;
         }
@@ -170,19 +170,19 @@ void TObjDoor::update_state() {
             if(ticks==0) {restore_player_cameras();this->state=2;return;}
         }
         if(this->cameraTicks>60) {
-            this->accentFrame+=(2.0f);
-            if(this->accentFrame>(motion_table[1]->nbFrame-1))this->accentFrame=(0.0f);
+            this->accentFrame+=2.0f;
+            if(this->accentFrame>(motion_table[1]->nbFrame-1))this->accentFrame=0.0f;
         }
         return;
     case 2:
         set_indexed_flags(0, 1);
-        if(check_player_door_proximity(this, 0, (7e+01f))) {
-            this->frame=(0.0f);this->state=4;clear_player_status_flag(0, 1);
+        if(check_player_door_proximity(this, 0, 70.0f)) {
+            this->frame=0.0f;this->state=4;clear_player_status_flag(0, 1);
         }
         break;
     case 4:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
-        this->frame+=(1.8f);
+        this->frame+=1.8f;
         if(this->frame>(motion_table[0]->nbFrame-1)) {
             this->frame=(motion_table[0]->nbFrame-1);this->state=5;
         }

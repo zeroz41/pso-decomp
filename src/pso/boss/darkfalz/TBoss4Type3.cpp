@@ -731,7 +731,7 @@ void TBoss4Type3::interp_position_between_nodes() {
             p = &pts[i];
             VecCopy(p, &boss4_type3_default_position);
             id <<= 12;
-            p->x += (-100.0f) * sin_table_lookup(id);
+            p->x += -100.0f * sin_table_lookup(id);
             p->z += 100.0f * cos_table_lookup(id);
             break;
         }
@@ -1256,7 +1256,7 @@ void TBoss4Type3::update_dark_magic() {
                 } else {
                     normalize_vector(&v);
                 }
-                s = 40.0f * (3.0517578e-05f * (f32)rand()) + 35.0f;
+                s = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 35.0f;
                 v.x *= s;
                 v.y *= s;
                 v.z *= s;

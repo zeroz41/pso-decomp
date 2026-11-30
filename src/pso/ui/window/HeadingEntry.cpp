@@ -12,7 +12,7 @@
 const WindowTabUV window_tab_uv_table[4] = {{0.0f, 98.0f}, {0.0f, 125.0f}, {0.0f, 152.0f}, {80.0f, 98.0f}};
 
 f32 get_heading_frame_width(HeadingEntry *heading) {
-    return (1.6e+02f) + heading->width;
+    return 160.0f + heading->width;
 }
 
 void draw_window_tab(WindowDrawContext *context, f32 *pos, f32 width, u8 idx) {
@@ -23,7 +23,7 @@ void draw_window_tab(WindowDrawContext *context, f32 *pos, f32 width, u8 idx) {
     f32 w;
     scale = -1.0f / (0.0299f + context->depth);
     w = width;
-    w += (8e+01f);
+    w += 80.0f;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(1, context->color);
@@ -61,7 +61,7 @@ void draw_window_tab(WindowDrawContext *context, f32 *pos, f32 width, u8 idx) {
 }
 
 f32 get_base_y(f32 width) {
-    return (1.6e+02f) + width;
+    return 160.0f + width;
 }
 
 f32 calc_title_overflow_width(f32 text_width) {
@@ -106,7 +106,7 @@ void draw_heading_text(HeadingEntry *heading, WindowDrawContext *context) {
   NJS_POINT2 pos;
   if (context->open_tick >= 0)
   {
-    pos.x = -((0.5f * heading->text_width) - ((0.5f * (1.6e+02f + heading->width)) + (context->x + heading->x)));
+    pos.x = -((0.5f * heading->text_width) - ((0.5f * (160.0f + heading->width)) + (context->x + heading->x)));
     pos.y = 4.0f + (context->y + heading->y);
     set_text_draw_params(context, 0, 1, (f32) (-1.0f / (0.0598f + context->depth)), 100000.0f);
     draw_window_text(&pos.x, (const char *)heading->text, heading->color, 1, heading->reveal_pos);
@@ -135,7 +135,7 @@ HeadingEntry::HeadingEntry(f32 *position, const char *title, s8 entry_state, s32
     set_state(entry_state);
     reveal_step = TWindowSubStatusDisp::get_card_window_scale(client_id);
     if (reveal_step <= 0.0f) {
-        reveal_pos = 1e+05f;
+        reveal_pos = 100000.0f;
     }
 }
 

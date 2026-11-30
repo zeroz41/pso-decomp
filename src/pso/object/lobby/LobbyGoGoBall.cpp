@@ -176,16 +176,16 @@ void TObjGoGoBall::start_throw(s32 angle) {
         throw_forward_speed = gogo_ball_configuration.throw_forward_speed_alt;
         throw_up_speed = gogo_ball_configuration.throw_up_speed_alt;
     }
-    pad_398[0] = (0.1f);
-    pad_398[1] = (0.1f);
-    velocity.x = (0.0f);
+    pad_398[0] = 0.1f;
+    pad_398[1] = 0.1f;
+    velocity.x = 0.0f;
     velocity.y = throw_up_speed;
     velocity.z = throw_forward_speed;
     throw_speed = vector_length(&velocity);
     rotate_vec_xz(&velocity, &velocity, angle);
     heading = angle;
     VecCopy(&home_position, &velocity);
-    home_position.y = (0.0f);
+    home_position.y = 0.0f;
 }
 
 void TObjGoGoBall::update_goal_checks(u16 id) {
@@ -196,28 +196,28 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
     if (p == NULL) {
         return;
     }
-    if (xyz_distance(&gogo_ball_configuration.team1_goal, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&gogo_ball_configuration.team1_goal, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 2;
         if (scored == 0) {
             add_gogo_ball_one_point_score(1);
             scored = 1;
         }
     }
-    if (xyz_distance(&gogo_ball_configuration.team0_goal, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&gogo_ball_configuration.team0_goal, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 1;
         if (scored == 0) {
             add_gogo_ball_one_point_score(0);
             scored = 1;
         }
     }
-    if (xyz_distance(&three_point_goal_team0, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&three_point_goal_team0, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 0x10;
         if (scored == 0) {
             add_gogo_ball_three_point_score(0);
             scored = 1;
         }
     }
-    if (xyz_distance(&three_point_goal_team1, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&three_point_goal_team1, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 0x20;
         if (scored == 0) {
             add_gogo_ball_three_point_score(1);
@@ -231,7 +231,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         scored = 0;
     }
     len = vector_length(&velocity);
-    if ((0.0f) == len) {
+    if (0.0f == len) {
         if (resting == 0) {
             rest_count++;
             TWindowCtrl::open(get_entity_id(), "Go!", 0x1B);
@@ -288,7 +288,7 @@ void TObjGoGoBall::run_task() {
     }
     update_goal_checks(local_client_id);
     update_best_time();
-    if (position.y <= (-5e+02f)) {
+    if (position.y <= -500.0f) {
         queue_destruction();
     }
     VecCopy(&q, &position);
@@ -439,12 +439,12 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     end.z = pos->z + vel->z;
     VecCopy(&dir, vel);
     len = vector_length(&dir);
-    if ((0.0f) != len) {
+    if (0.0f != len) {
         normalize_vector(&dir);
         VecCopy(&a, pos);
-        a.x -= (3.0f) * (dir.x * len);
-        a.y -= (3.0f) * (dir.y * len);
-        a.z -= (3.0f) * (dir.z * len);
+        a.x -= 3.0f * (dir.x * len);
+        a.y -= 3.0f * (dir.y * len);
+        a.z -= 3.0f * (dir.z * len);
     } else {
         return 0;
     }
@@ -460,13 +460,13 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     r.x = vel->x;
     r.y = vel->y;
     r.z = vel->z;
-    d = (2.0f) * vec3_dot(&r, &tri->normal);
+    d = 2.0f * vec3_dot(&r, &tri->normal);
     r.x -= d * nx;
     r.y -= d * ny;
     r.z -= d * nz;
     q.x = px - pos->x;
     q.z = pz - pos->z;
-    q.y = (0.0f);
+    q.y = 0.0f;
     vector_length(&q);
     vel->x = r.x * restitution;
     vel->z = r.z * restitution;
@@ -476,14 +476,14 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     s.x = vel->x;
     s.z = vel->z;
     s.y = throw_up_speed;
-    if (vector_length(&s) < (1.0f) - restitution) {
-        vel->x = (0.0f);
-        vel->y = (0.0f);
-        vel->z = (0.0f);
+    if (vector_length(&s) < 1.0f - restitution) {
+        vel->x = 0.0f;
+        vel->y = 0.0f;
+        vel->z = 0.0f;
     }
     pos->x += vel->x;
     pos->z += vel->z;
-    pos->y = (0.001f) * r.y + py;
+    pos->y = 0.001f * r.y + py;
     return 1;
     }
     return 0;
@@ -771,10 +771,10 @@ void TGoGoBallRocket::run_task() {
         if (timer <= 20) {
             Vec v;
             VecCopy(&v, &pos);
-            v.y += (18.0f);
-            spawn_particle_effect(&v, 0x1DB);
+            v.y += 18.0f;
+            spawn_particle_effect(&v, 475);
         }
-        pos.y = (0.001f) * (f32)(timer * timer) + pos.y;
+        pos.y = 0.001f * (f32)(timer * timer) + pos.y;
         if (effect != NULL) {
             ((TParticleCtrl *)effect)->set_position(&pos);
         }

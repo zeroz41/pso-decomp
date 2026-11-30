@@ -42,7 +42,7 @@ void TButterfly::init_motion() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    this->motion_frame = (f32) ((0.5f) * ((3.0517578e-05f) * (f32) rand()));
+    this->motion_frame = (f32) (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
     this->lift = 0.0f;
     this->state = 0;
     this->alt_mode = 0;
@@ -51,7 +51,7 @@ void TButterfly::init_motion() {
 }
 
 void TButterfly::render() {
-    if (this->update_object_view_visibility((4e+02f), (2e+01f)) != 0) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         set_texture_list(get_bml_texlist(butterfly_bml_resource, 0));
         draw_model();
     }
@@ -98,52 +98,52 @@ void TButterfly::run_task() {
     }
     switch (this->state) {
     case 0:
-        this->velocity.x *= (0.8f);
-        this->velocity.z *= (0.8f);
+        this->velocity.x *= 0.8f;
+        this->velocity.z *= 0.8f;
         break;
     case 1:
         if (this->alt_mode == 0) {
             Vec dir;
             Vec out;
-            dir.x = 2.0f * (0.0015f * (2.0f * (3.0517578125e-05f * (f32)rand()) - 1.0f));
+            dir.x = 2.0f * (0.0015f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f));
             dir.y = 0.0f;
-            dir.z = 2.0f * (0.0015f * (3.0517578125e-05f * (f32)rand())) + 0.05f;
+            dir.z = 2.0f * (0.0015f * ((1.0f / 32768.0f) * (f32)rand())) + 0.05f;
             push_matrix_from(identity_matrix);
             rotate_matrix_y(NULL, this->rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
             pop_matrices(1);
             this->velocity.x = this->velocity.x + out.x;
             this->velocity.z = this->velocity.z + out.z;
-            this->velocity.x *= (0.72f);
-            this->velocity.z *= (0.72f);
+            this->velocity.x *= 0.72f;
+            this->velocity.z *= 0.72f;
         } else {
-            this->velocity.x *= (0.85f);
-            this->velocity.z *= (0.85f);
+            this->velocity.x *= 0.85f;
+            this->velocity.z *= 0.85f;
         }
         break;
     case 2:
         if (this->turn_dir == 0) {
-            this->rotation.y = (f32)this->rotation.y + (200.0f * (3.0517578125e-05f * (f32)rand()) + 200.0f);
+            this->rotation.y = (f32)this->rotation.y + (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
         } else {
-            this->rotation.y = (f32)this->rotation.y - (200.0f * (3.0517578125e-05f * (f32)rand()) + 200.0f);
+            this->rotation.y = (f32)this->rotation.y - (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
         }
         if (this->alt_mode == 0) {
             Vec dir;
             Vec out;
-            dir.x = 2.0f * (0.025f * (2.0f * (3.0517578125e-05f * (f32)rand()) - 1.0f));
+            dir.x = 2.0f * (0.025f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f));
             dir.y = 0.0f;
-            dir.z = 2.0f * (0.025f * (3.0517578125e-05f * (f32)rand())) + 0.05f;
+            dir.z = 2.0f * (0.025f * ((1.0f / 32768.0f) * (f32)rand())) + 0.05f;
             push_matrix_from(identity_matrix);
             rotate_matrix_y(NULL, this->rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
             pop_matrices(1);
             this->velocity.x = this->velocity.x + out.x;
             this->velocity.z = this->velocity.z + out.z;
-            this->velocity.x *= (0.85f);
-            this->velocity.z *= (0.85f);
+            this->velocity.x *= 0.85f;
+            this->velocity.z *= 0.85f;
         } else {
-            this->velocity.x *= (0.75f);
-            this->velocity.z *= (0.75f);
+            this->velocity.x *= 0.75f;
+            this->velocity.z *= 0.75f;
         }
         break;
     }
@@ -159,39 +159,39 @@ void TButterfly::run_task() {
         switch (this->state) {
         case 0:
             this->state = 1;
-            this->timer = 2.0f * (20.0f * (3.0517578125e-05f * (f32)rand())) + 20.0f;
+            this->timer = 2.0f * (20.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
             break;
         case 1:
-            if (3.0517578125e-05f * (f32)rand() < 0.5f) {
+            if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                 this->state = 2;
-                this->timer = 50.0f * (3.0517578125e-05f * (f32)rand()) + 50.0f;
-                if (3.0517578125e-05f * (f32)rand() < 0.5f) {
+                this->timer = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 50.0f;
+                if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     this->turn_dir = 0;
                 } else {
                     this->turn_dir = 1;
                 }
             } else {
                 this->state = 0;
-                this->timer = 30.0f * (3.0517578125e-05f * (f32)rand()) + 30.0f;
+                this->timer = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) + 30.0f;
             }
             break;
         case 2:
-            if (3.0517578125e-05f * (f32)rand() < 0.4f) {
+            if ((1.0f / 32768.0f) * (f32)rand() < 0.4f) {
                 this->state = 2;
-                this->timer = 50.0f * (3.0517578125e-05f * (f32)rand()) + 50.0f;
-                if (3.0517578125e-05f * (f32)rand() < 0.5f) {
+                this->timer = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 50.0f;
+                if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     this->turn_dir = 0;
                 } else {
                     this->turn_dir = 1;
                 }
             } else {
                 this->state = 1;
-                this->timer = 2.0f * (30.0f * (3.0517578125e-05f * (f32)rand())) + 30.0f;
+                this->timer = 2.0f * (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 30.0f;
             }
             break;
         }
     }
-    this->angle = this->angle + (s32)(40.0f * (3.0517578125e-05f * (f32)rand()) + 160.0f);
+    this->angle = this->angle + (s32)(40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 160.0f);
 }
 #pragma pop
 

@@ -66,7 +66,7 @@ void TBoss2PhotonPad::run_task() {
     if (timer <= 0) {
         TBoss2DeRolLe *boss = TBoss2DeRolLe::get_instance();
         if (boss != NULL) {
-            new TBoss2PhotonBullet(m_up, boss, origin, &pos, (1.5f) * bullet_level_param_table[level].speed);
+            new TBoss2PhotonBullet(m_up, boss, origin, &pos, 1.5f * bullet_level_param_table[level].speed);
         }
         timer = bullet_level_param_table[level].interval;
         rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));

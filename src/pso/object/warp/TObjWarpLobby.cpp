@@ -91,7 +91,7 @@ void TObjWarpLobby::open_lobby_menu() {
 }
 
 void TObjWarpLobby::render() {
-    if ((show_beam != 0) && (this->update_object_view_visibility(4e+02f, 2e+01f) != 0)) {
+    if ((show_beam != 0) && (this->update_object_view_visibility(400.0f, 20.0f) != 0)) {
         set_texture_list(lobby_warp_textures);
         push_matrix();
         post_translate_matrix(&this->position.x);

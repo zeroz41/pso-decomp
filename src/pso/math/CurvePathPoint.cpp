@@ -48,8 +48,8 @@ s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, 
         return 0;
     }
     n = count - 1;
-    u = (1.0f) - t;
-    out->z = out->y = out->x = (0.0f);
+    u = 1.0f - t;
+    out->z = out->y = out->x = 0.0f;
     if (closed == 0) {
         for (i = 0; i <= n; i++) {
             k = calc_binomial_coefficient(n, i);
@@ -78,7 +78,7 @@ s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, 
             }
         }
     }
-    if ((1.0f) == t) {
+    if (1.0f == t) {
         return 1;
     }
     return 0;

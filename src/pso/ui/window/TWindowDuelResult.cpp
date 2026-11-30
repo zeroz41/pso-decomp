@@ -186,7 +186,7 @@ void TWindowDuelResult::build_ranking_page() {
             text_builder_append(get_localized_text_entry(16, 13));
             set_text_entry_string(d, get_shared_text_buffer(), 0x20);
             measure_message_text_width_default(d);
-            d->x = (372.0f) - d->width;
+            d->x = 372.0f - d->width;
         }
     }
 }

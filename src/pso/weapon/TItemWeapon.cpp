@@ -153,7 +153,7 @@ void TItemWeapon::activate_effect(s32 effect) {
 
 void TItemWeapon::roll_technique() {
     previous_technique_roll = technique_roll;
-    send_activate_effect((s32) ((f32) technique_roll_range * (3.0517578e-05f * (f32) rand())));
+    send_activate_effect((s32) ((f32) technique_roll_range * ((1.0f / 32768.0f) * (f32) rand())));
 }
 
 void TItemWeapon::set_flag_8_unless_on_ground(TObject *object) {

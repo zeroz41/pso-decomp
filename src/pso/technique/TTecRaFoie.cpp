@@ -47,7 +47,7 @@ void TFireExplosion::spawn_rafoie_explosion_bursts() {
     Vec higher;
     u32 i;
     VecCopy(&higher, &position);
-    higher.y = (8.0f) + position.y;
+    higher.y = 8.0f + position.y;
     for (i = 0; i < rafoie_burst_table[band].count; i++) {
         const TechniqueEmitter *row = &rafoie_burst_table[band].emitters[i];
         u16 mode = 0;
@@ -179,14 +179,14 @@ void TFireExplosion::render() {
     x = scale.x;
     y = scale.y;
     z = scale.z;
-    if (lv >= 0xF && lv < 0x19) {
-        x = (1.3f) * x;
-        y = (1.3f) * y;
-        z = (1.3f) * z;
-    } else if (lv >= 0x19 && lv < 0x1E) {
-        x = (1.8f) * x;
-        y = (1.8f) * y;
-        z = (1.8f) * z;
+    if (lv >= 15 && lv < 25) {
+        x = 1.3f * x;
+        y = 1.3f * y;
+        z = 1.3f * z;
+    } else if (lv >= 25 && lv < 30) {
+        x = 1.8f * x;
+        y = 1.8f * y;
+        z = 1.8f * z;
     }
     push_matrix();
     post_translate_matrix((const f32 *)&position);

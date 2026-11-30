@@ -81,7 +81,7 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
 // Drops a vertical ray from origin through the faces of the listed groups and
 // records the nearest ground contact plus one contact per special surface bit.
 #define GT_DOWN (-10000.0f)  /* ray length downwards */
-#define GT_TMAX (2.0f)       /* no hit yet */
+#define GT_TMAX 2.0f       /* no hit yet */
 #define GT_EPS_NY (1e-5f)    /* skip walls (normal y) */
 #define GT_EPS_EDGE (-1e-4f) /* edge test tolerance */
 s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg) {

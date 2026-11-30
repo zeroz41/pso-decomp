@@ -147,7 +147,7 @@ void TObjLazerFence4::wait_for_switch() {
 
 void TObjLazerFence4::render() {
 
-    if (this->update_object_view_visibility(3e+02f, 6e+01f) != 0) {
+    if (this->update_object_view_visibility(300.0f, 60.0f) != 0) {
         switch (this->state) {
         case 0:
             draw_model();

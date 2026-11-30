@@ -101,7 +101,7 @@ TBoss5GryphonColli::TBoss5GryphonColli(TObject *parent) : TObject(parent) {
     m_name = TBoss5GryphonColli::name;
     offset.x = 0.0f;
     offset.y = 0.0f;
-    offset.z = 3e+01f;
+    offset.z = 30.0f;
     this->objects[0] = new TBoss5GryphonColli_C(this, 1, &offset, 35.0f);
 }
 

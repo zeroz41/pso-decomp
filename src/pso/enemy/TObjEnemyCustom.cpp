@@ -405,7 +405,7 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
         rotate_vector_by_matrix(0, &velocity, &velocity);
         pop_matrices(1);
     }
-    if (3.0517578e-05f * (f32)rand() < 0.5f) {
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         angle = -1;
     } else {
         angle = 1;

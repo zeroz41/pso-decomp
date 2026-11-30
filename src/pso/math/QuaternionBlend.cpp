@@ -31,9 +31,9 @@ void blend_quaternions_nlerp(const f32 *a, const f32 *b, f32 t, f32 *out) {
     by = b[1];
     bz = b[2];
     bw = b[3];
-    s = (1.0f) - t;
+    s = 1.0f - t;
 
-    if (aw * bw + (az * bz + (ax * bx + ay * by)) > (0.0f)) {
+    if (aw * bw + (az * bz + (ax * bx + ay * by)) > 0.0f) {
         x = ax * s + bx * t;
         y = ay * s + by * t;
         z = az * s + bz * t;
@@ -54,7 +54,7 @@ void blend_quaternions_nlerp(const f32 *a, const f32 *b, f32 t, f32 *out) {
         r = (f32)(mag * g);
         mag = r;
     }
-    inv = (1.0f) / mag;
+    inv = 1.0f / mag;
     out[0] = x * inv;
     out[1] = y * inv;
     out[2] = z * inv;

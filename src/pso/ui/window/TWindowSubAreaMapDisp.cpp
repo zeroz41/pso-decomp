@@ -64,7 +64,7 @@ void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {
     s32 color;
     f32 scale;
 
-    scale = (-1.0f) / (0.1794f + context->depth);
+    scale = -1.0f / (0.1794f + context->depth);
     if (context->open_tick < 6) {
         color = ((s32)(0.16666667f * (f32)(context->open_tick * 0xFF)) << 24) | 0xFFFFFF;
     } else {
@@ -102,7 +102,7 @@ void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {
     context->transform_quad(&r);
     draw_textured_quad_at_depth(&r.x0, scale);
     r.x0 = 249.0f;
-    r.y0 = 4.2e+02f;
+    r.y0 = 420.0f;
     r.x1 = 14.0f + r.x0;
     r.y1 = 12.0f + r.y0;
     r.v0 = 0.109375f;
@@ -117,7 +117,7 @@ void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
     s32 color;
     f32 scale;
 
-    scale = (-1.0f) / (0.1794f + context->depth);
+    scale = -1.0f / (0.1794f + context->depth);
     if (context->open_tick < 6) {
         color = ((s32)(0.16666667f * (f32)(context->open_tick * 0xFF)) << 24) | 0xFFFFFF;
     } else {

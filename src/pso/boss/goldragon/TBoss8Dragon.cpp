@@ -1169,7 +1169,7 @@ void TBoss8Dragon::send_6xA8_action() {
     cmd.target_id = this->target_id;
     cmd.x = this->destinationX;
     cmd.z = this->destinationZ;
-    t = 0.000030517578f * (f32)rand();
+    t = (1.0f / 32768.0f) * (f32)rand();
     cmd.effect_mode = (s8)(3.0f * t);
     cmd.send();
 }
@@ -1185,7 +1185,7 @@ void TBoss8Dragon::send_action_packet(int action) {
     cmd.target_id = this->target_id;
     cmd.x = this->destinationX;
     cmd.z = this->destinationZ;
-    t = 0.000030517578f * (f32)rand();
+    t = (1.0f / 32768.0f) * (f32)rand();
     cmd.effect_mode = (s8)(3.0f * t);
     cmd.send();
 }
@@ -2186,7 +2186,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
         this->activate_attack();
         this->flags &= ~0x36;
         this->update_velocity();
-        this->curve0.init((f32)(0.1f), (f32)(-0.1f), (f32)this->destination_distance, (f32)(2.0f + boss8_dragon_behavior_params[0]->values[5]));
+        this->curve0.init(0.1f, (f32)(-0.1f), (f32)this->destination_distance, (f32)(2.0f + boss8_dragon_behavior_params[0]->values[5]));
         diff = angle_diff_s16(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z)));
         if (diff >= 0) {
             this->airTurnDirection = 1;
@@ -2194,7 +2194,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
             diff = -diff;
             this->airTurnDirection = -1;
         }
-        this->curve1.init((f32)(16.0f), (f32)(-16.0f), (f32)((f32)diff), (f32)(s32)(256.0f * (2.0f + boss8_dragon_behavior_params[0]->values[5])));
+        this->curve1.init(16.0f, (f32)(-16.0f), (f32)((f32)diff), (f32)(s32)(256.0f * (2.0f + boss8_dragon_behavior_params[0]->values[5])));
         this->action_angle = this->rotation.y;
         this->stateStep = 0;
         this->fallVelocity = 0.0f;
@@ -2572,7 +2572,7 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
         } else {
             this->set_target_destination(&boss8_dragon_arena_center);
         }
-        c = sin_table_lookup((s32)(ang = (s32) (65536.0f * (0.000030517578f * (f32) rand()))));
+        c = sin_table_lookup((s32)(ang = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()))));
         v.x = boss8_dragon_behavior_params[2]->values[3] * c + this->destination.x;
         v.y = 30.0f;
         v.z = boss8_dragon_behavior_params[2]->values[3] * cos_table_lookup(ang) + this->destination.z;
@@ -4426,7 +4426,7 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
         copySavedX(p);
         break;
     case 6: {
-        u32 v = 4294967296.0f * (0.000030517578f * (f32)rand());
+        u32 v = 4294967296.0f * ((1.0f / 32768.0f) * (f32)rand());
         this->setDestinationX((s32)v);
         break;
     }

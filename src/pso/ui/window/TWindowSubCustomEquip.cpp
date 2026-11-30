@@ -98,7 +98,7 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
         return;
     }
     t = &custom_equip_cursor_frame_uv_table[frame & 0xF];
-    scale = (-1.0f) / (0.299f * depth_scale + context->depth);
+    scale = -1.0f / (0.299f * depth_scale + context->depth);
     set_additive_blend();
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

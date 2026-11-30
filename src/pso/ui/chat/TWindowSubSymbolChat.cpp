@@ -779,7 +779,7 @@ TWindowMenu *TWindowSubSymbolChat::create_symbol_list_card() {
         }
     }
     card->set_flag70_bit10();
-    card->set_scroll_target(2.2e+02f, 188.0f);
+    card->set_scroll_target(220.0f, 188.0f);
     card->align_menu_entry_positions();
     card->set_selected_index(selected_list_index);
     return card;
@@ -1055,7 +1055,7 @@ void draw_second_window_arrow(TWindowSubSymbolChat *window) {
         } else {
             color = 0xFFFFFFFF;
         }
-        scale = (-1.0f) / TWindowCtrlMain::get_scale(window->client_id);
+        scale = -1.0f / TWindowCtrlMain::get_scale(window->client_id);
         begin_screen_draw(1);
         set_texture_list(hud_texlist);
         set_draw_texture_and_color(0, color);

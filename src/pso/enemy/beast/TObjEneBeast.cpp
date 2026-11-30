@@ -90,7 +90,7 @@ void TObjEneBeast::play_alert_sound() {
 void TObjEneBeast::spawn_death_effect() {
     Vec stack;
     stack.x = 0.0f;
-    stack.y = 1e+01f;
+    stack.y = 10.0f;
     stack.z = 0.5f * this->stat_block->proportions;
     push_matrix_from(&identity_matrix);
     rotate_matrix_y(0, this->rotation.y);
@@ -197,7 +197,7 @@ void TObjEneBeast::render() {
     if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
-    drawMode = classify_actor_view_detail(2e+02f, 4e+02f, 3e+01f);
+    drawMode = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
     if (drawMode == 0) {
         return;
     }
@@ -344,8 +344,8 @@ void TObjEneBeast::load_resources() {
 
     if (TObjEneDD::check_v2_mode()) {
         ene_beast_bml_resource = load_enemy_bml_resource_named(&beast_resource_descriptor, (const char *)beast_a_bml_filename);
-        beast_collision_body_table[0].radius = 1e+01f;
-        beast_collision_body_table[1].radius = 1e+01f;
+        beast_collision_body_table[0].radius = 10.0f;
+        beast_collision_body_table[1].radius = 10.0f;
         beast_collision_body_table[2].radius = 9.0f;
     } else {
         p = new BmlResource(1, &beast_resource_descriptor, 0, 0, NULL);

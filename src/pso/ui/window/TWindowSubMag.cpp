@@ -260,7 +260,7 @@ void TWindowSubMag::run_task() {
             break;
         }
     case 11:
-        if ((f32)timer++ > (3e+01f) && help->are_status_entries_ready()) {
+        if ((f32)timer++ > 30.0f && help->are_status_entries_ready()) {
             state = 10;
         }
         break;
@@ -275,7 +275,7 @@ void TWindowSubMag::run_task() {
             break;
         }
     case 13:
-        if ((f32)timer++ > (9e+01f) && message != NULL) {
+        if ((f32)timer++ > 90.0f && message != NULL) {
             message->close();
             message = NULL;
             state = 3;
@@ -371,7 +371,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
         add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(100)), 6, 0);
     }
     window->set_flag70_bit10();
-    window->update_layout_height((172.0f));
+    window->update_layout_height(172.0f);
     window->align_menu_entry_positions();
     return window;
 }

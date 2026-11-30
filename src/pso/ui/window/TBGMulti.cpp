@@ -30,28 +30,28 @@ void draw_split_screen_dividers() {
     d.colors = cols;
     d.tex = NULL;
     d.count = 4;
-    d.verts[0].x = (1.6e+02f);
-    d.verts[0].y = (2.4e+02f);
+    d.verts[0].x = 160.0f;
+    d.verts[0].y = 240.0f;
     d.colors[0] = 0xFF000000;
-    d.verts[1].x = (4.8e+02f);
-    d.verts[1].y = (2.4e+02f);
+    d.verts[1].x = 480.0f;
+    d.verts[1].y = 240.0f;
     d.colors[1] = 0xFF000000;
-    d.verts[2].x = (4.8e+02f);
-    d.verts[2].y = (4.8e+02f);
+    d.verts[2].x = 480.0f;
+    d.verts[2].y = 480.0f;
     d.colors[2] = 0xFF000000;
-    d.verts[3].x = (1.6e+02f);
-    d.verts[3].y = (4.8e+02f);
+    d.verts[3].x = 160.0f;
+    d.verts[3].y = 480.0f;
     d.colors[3] = 0xFF000000;
-    d.draw_strip_swap_color(4, 0x16, (-2.0f));
-    d.verts[0].x = (0.0f);
-    d.verts[0].y = (0.0f);
-    d.verts[1].x = (6.4e+02f);
-    d.verts[1].y = (0.0f);
-    d.verts[2].x = (6.4e+02f);
-    d.verts[2].y = (2.4e+02f);
-    d.verts[3].x = (0.0f);
-    d.verts[3].y = (2.4e+02f);
-    d.draw_strip_swap_color(4, 0x16, (-2.0f));
+    d.draw_strip_swap_color(4, 0x16, -2.0f);
+    d.verts[0].x = 0.0f;
+    d.verts[0].y = 0.0f;
+    d.verts[1].x = 640.0f;
+    d.verts[1].y = 0.0f;
+    d.verts[2].x = 640.0f;
+    d.verts[2].y = 240.0f;
+    d.verts[3].x = 0.0f;
+    d.verts[3].y = 240.0f;
+    d.draw_strip_swap_color(4, 0x16, -2.0f);
 }
 
 void draw_tiled_background() {
@@ -124,20 +124,20 @@ void draw_bottom_bar() {
   set_draw_texture_and_color(0, -1);
   i = 0;
   ;
-  buffer_8[0] = (0.0f);
-  buffer_8[1] = (352.0f);
-  buffer_8[2] = (64.0f);
-  buffer_8[3] = (4.8e+02f);
-  buffer_8[4] = (0.0f);
-  buffer_8[5] = (0.0f);
-  buffer_8[6] = (0.5f);
-  buffer_8[7] = (1.0f);
+  buffer_8[0] = 0.0f;
+  buffer_8[1] = 352.0f;
+  buffer_8[2] = 64.0f;
+  buffer_8[3] = 480.0f;
+  buffer_8[4] = 0.0f;
+  buffer_8[5] = 0.0f;
+  buffer_8[6] = 0.5f;
+  buffer_8[7] = 1.0f;
   do
   {
     draw_textured_quad_at_depth((&buffer_8[0]), (f32) (0.5f));
     i += 1;
-    buffer_8[0] += (64.0f);
-    buffer_8[2] += (64.0f);
+    buffer_8[0] += 64.0f;
+    buffer_8[2] += 64.0f;
   }
   while (i < 10);
   end_screen_draw();

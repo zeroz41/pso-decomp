@@ -36,14 +36,14 @@ void TOSparkMachine01::update_spark_toggle(s32 i) {
     switch (spark_on[i]) {
     case 1:
         spark_timer[i] += spark_speed;
-        if (0.000030517578f * (f32)rand() < spark_timer[i]) {
+        if ((1.0f / 32768.0f) * (f32)rand() < spark_timer[i]) {
             spark_on[i] = 0;
             spark_timer[i] = 0.0f;
         }
         break;
     default:
         spark_timer[i] += spark_speed;
-        if (0.000030517578f * (f32)rand() < spark_timer[i]) {
+        if ((1.0f / 32768.0f) * (f32)rand() < spark_timer[i]) {
             spark_on[i] = 1;
             spark_timer[i] = 0.0f;
         }

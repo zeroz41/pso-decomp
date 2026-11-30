@@ -62,9 +62,9 @@ void TBoss6Tube::render() {
     switch (plot_falz->get_scene_state()) {
     case 2: {
         f32 v = TBoss6PlotFalz::get_value();
-        if (v < (-1e+01f)) {
+        if (v < (-10.0f)) {
             mode = 1;
-        } else if (v > (1e+02f)) {
+        } else if (v > 100.0f) {
             mode = 2;
         }
         break;
@@ -105,15 +105,15 @@ void TBoss6Tube::render() {
 }
 
 f32 TBoss6Tube::scale_by_const(f32 value) {
-    return (8e+02f) * value;
+    return 800.0f * value;
 }
 
 f32 TBoss6Tube::calc_tube_progress(s32 phase) {
-    return (1.0f) - ((f32) (phase & 0x7FFFF) / (524288.0f));
+    return 1.0f - ((f32) (phase & 0x7FFFF) / 524288.0f);
 }
 
 void TBoss6Tube::update_scroll_delta() {
-    if (((0.0f) == TBoss6Tube::scroll_delta) && ((s32) TBoss6Tube::previous_scroll_phase == 0)) {
+    if ((0.0f == TBoss6Tube::scroll_delta) && ((s32) TBoss6Tube::previous_scroll_phase == 0)) {
         TBoss6Tube::previous_scroll_phase = this->scroll_phase;
         return;
     }
@@ -123,7 +123,7 @@ void TBoss6Tube::update_scroll_delta() {
 
 void TBoss6Tube::reset_state() {
     TBoss6Tube::previous_scroll_phase = 0;
-    TBoss6Tube::scroll_delta = (0.0f);
+    TBoss6Tube::scroll_delta = 0.0f;
 }
 
 #pragma fp_contract on
@@ -133,20 +133,20 @@ void TBoss6Tube::accelerate_scroll() {
     if (scroll_speed > 13107) {
         scroll_speed = 13107;
     }
-    scroll_speed = scroll_speed + (s32)((0.075f * (2.0f * ((3.0517578e-05f * (f32)rand()) - 0.5f))) * fabs_float((f32)scroll_speed));
+    scroll_speed = scroll_speed + (s32)((0.075f * (2.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f))) * fabs_float((f32)scroll_speed));
     scroll_phase = scroll_phase + scroll_speed;
 }
 
 #pragma push
 #pragma fp_contract on
 void TBoss6Tube::update_wobble() {
-    scroll_speed = (s32)(scroll_speed + (s32)(((-464.0f) * ((3.0517578e-05f) * (f32)rand())) + (-116.0f)));
-    if ((f32)scroll_speed <= (0.0f)) {
+    scroll_speed = (s32)(scroll_speed + (s32)((-464.0f * ((1.0f / 32768.0f) * (f32)rand())) + (-116.0f)));
+    if ((f32)scroll_speed <= 0.0f) {
         scroll_speed = 0;
-        scroll_phase = (s32)((f32)scroll_phase + (((13107.0f) * ((3.0517578e-05f) * (f32)rand())) - (6553.0f)));
+        scroll_phase = (s32)((f32)scroll_phase + ((13107.0f * ((1.0f / 32768.0f) * (f32)rand())) - 6553.0f));
     }
     scroll_phase = scroll_phase + scroll_speed;
-    TBoss6Tube::scroll_delta = (0.0f);
+    TBoss6Tube::scroll_delta = 0.0f;
     TBoss6Tube::previous_scroll_phase = scroll_phase;
 }
 #pragma pop

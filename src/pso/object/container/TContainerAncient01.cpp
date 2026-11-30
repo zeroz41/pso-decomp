@@ -235,7 +235,7 @@ void TContainerAncient01::run_task() {
             y = this->open_scale.y;
             if (y <= 0.2f) {
                 position.y = (f32) (position.y - 0.025f);
-                if (position.y <= ((-1e+01f) * this->open_scale.y)) {
+                if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
             } else {
@@ -253,7 +253,7 @@ void TContainerAncient01::run_task() {
 }
 
 void TContainerAncient01::render() {
-    if (this->update_object_view_visibility(3e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(300.0f, 20.0f) != 0) {
         set_texture_list(this->texlist);
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -271,7 +271,7 @@ void TContainerAncient01::render() {
 }
 
 s32 TContainerAncient01::select_melee_contact_body(TObjChara *target, f32) {
-    return xyz_distance_squared(&target->position, &position) < 4e+02f;
+    return xyz_distance_squared(&target->position, &position) < 400.0f;
 }
 
 int TContainerAncient01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
@@ -326,9 +326,9 @@ void TContainerAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
 #pragma push
 #pragma fp_contract on
 void TContainerAncient01::init_state_vectors() {
-    this->wait_limit = (f32) (3e+02f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32) (2.1e+02f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32) (4e+02f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = (f32) (300.0f + (this->scale.x - ancient01_one[0]));
+    this->active_limit = (f32) (210.0f + (this->scale.y - ancient01_one[0]));
+    this->range = (f32) (400.0f + (this->scale.z - ancient01_one[0]));
     this->spawns_per_second = this->set_params[2] + 4;
     VecCopy(&this->lower_effect_position, &this->position);
     this->lower_effect_position.y = (f32) (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
@@ -350,7 +350,7 @@ void TContainerAncient01::update_wait_for_player() {
     if (wait_limit <= this->frame_timer) {
         flag = 1;
     } else {
-        c = 6.4e+03f;
+        c = 6400.0f;
         for (i = 0; i < 4; i++) {
             p = (u8 *)get_player_by_client_id(i);
             if (p != 0 && horizontal_distance_squared(&position, &((TObjPlayer *)p)->position) < c) {
@@ -361,7 +361,7 @@ void TContainerAncient01::update_wait_for_player() {
     if (flag != 0) {
         this->mode = 1;
         requested_action = this->mode;
-        this->frame_timer = (-1.0f);
+        this->frame_timer = -1.0f;
     }
 }
 #pragma pop
@@ -371,7 +371,7 @@ void TContainerAncient01::update_spawning() {
   {
     spawn_effect(&this->lower_effect_position, 125);
   }
-  if (6e+01f <= (this->frame_timer))
+  if (60.0f <= (this->frame_timer))
   {
     this->mode = 2;
     this->requested_action = this->mode;
@@ -384,7 +384,7 @@ void TContainerAncient01::update_blast() {
     u32 phase;
     f32 t;
     this->advance_animation();
-    if (1e+01f == this->frame_timer) {
+    if (10.0f == this->frame_timer) {
         switch (get_current_floor_area()) {
         case AREA_CENTRAL_CONTROL_AREA:
         case AREA_JUNGLE_NORTH:
@@ -404,19 +404,19 @@ void TContainerAncient01::update_blast() {
             break;
         }
     }
-    if (1e+01f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
-        spawn_effect(&this->upper_effect_position, 0x7D);
+    if (10.0f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+        spawn_effect(&this->upper_effect_position, 125);
     }
-    if (4e+01f == this->frame_timer) {
-        spawn_effect(&this->lower_effect_position, 0x7E);
+    if (40.0f == this->frame_timer) {
+        spawn_effect(&this->lower_effect_position, 126);
     }
-    period = (u32)(3e+01f / (f32)this->spawns_per_second);
+    period = (u32)(30.0f / (f32)this->spawns_per_second);
     phase = (u32)(t = this->frame_timer) % period;
-    if (14.0f < t && t < 6e+01f && phase == 0) {
-        spawn_effect(&this->upper_effect_position, 0x7E);
+    if (14.0f < t && t < 60.0f && phase == 0) {
+        spawn_effect(&this->upper_effect_position, 126);
     }
-    if (6e+01f < this->frame_timer && phase == 0) {
-        spawn_effect(&this->lower_effect_position, 0x7E);
+    if (60.0f < this->frame_timer && phase == 0) {
+        spawn_effect(&this->lower_effect_position, 126);
     }
     attack_nearby_players(this->range);
     if (this->active_limit <= this->frame_timer) {
@@ -424,7 +424,7 @@ void TContainerAncient01::update_blast() {
     }
 }
 
-void TContainerAncient01::reset_state() { this->mode = 0; this->requested_action = this->mode; this->frame_timer = (-1.0f); }
+void TContainerAncient01::reset_state() { this->mode = 0; this->requested_action = this->mode; this->frame_timer = -1.0f; }
 
 void TContainerAncient01::attack_nearby_players(f32 range) {
     u16 i;
@@ -435,8 +435,8 @@ void TContainerAncient01::attack_nearby_players(f32 range) {
             if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(1) &&
                 horizontal_distance_squared(&position, &pl->position) < range) {
                 DirectAttackPayload atk;
-                atk.kind = 0xF;
-                atk.power = 1e+02f;
+                atk.kind = 15;
+                atk.power = 100.0f;
                 pl->receive_direct_attack(this, atk, NULL, -1, -1);
             }
         }
@@ -515,7 +515,7 @@ void TContainerAncient01R::run_task() {
             y = this->open_scale.y;
             if (y <= 0.2f) {
                 position.y = (f32) (position.y - 0.025f);
-                if (position.y <= ((-1e+01f) * this->open_scale.y)) {
+                if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
             } else {
@@ -533,7 +533,7 @@ void TContainerAncient01R::run_task() {
 }
 
 void TContainerAncient01R::render() {
-    if (this->update_object_view_visibility(3e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(300.0f, 20.0f) != 0) {
         set_texture_list(this->texlist);
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -551,7 +551,7 @@ void TContainerAncient01R::render() {
 }
 
 s32 TContainerAncient01R::select_melee_contact_body(TObjChara *target, f32) {
-    return xyz_distance_squared(&target->position, &position) < 4e+02f;
+    return xyz_distance_squared(&target->position, &position) < 400.0f;
 }
 
 int TContainerAncient01R::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
@@ -607,9 +607,9 @@ void TContainerAncient01R::apply_saved_state(QuestObjectEntry *state, s32 live) 
 #pragma push
 #pragma fp_contract on
 void TContainerAncient01R::init_positions() {
-    this->wait_limit = (f32) (3e+02f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32) (2.1e+02f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32) (4e+02f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = (f32) (300.0f + (this->scale.x - ancient01_one[0]));
+    this->active_limit = (f32) (210.0f + (this->scale.y - ancient01_one[0]));
+    this->range = (f32) (400.0f + (this->scale.z - ancient01_one[0]));
     this->spawns_per_second = (this->set_params[2] + 4);
     VecCopy(&this->lower_effect_position, &this->position);
     this->lower_effect_position.y = (f32) (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
@@ -637,7 +637,7 @@ void TContainerAncient01R::check_open_trigger() {
     if (this->wait_limit <= this->frame_timer) {
         hit = 1;
     } else {
-        range = 6.4e+03f;
+        range = 6400.0f;
         for (i = 0; i < registered_player_count; i++) {
             pl = get_player_by_client_id(i);
             if (pl != NULL && horizontal_distance_squared(&position, &pl->position) < range) {
@@ -648,7 +648,7 @@ void TContainerAncient01R::check_open_trigger() {
     if (hit != 0) {
         this->mode = 1;
         this->requested_action = this->mode;
-        this->frame_timer = (-1.0f);
+        this->frame_timer = -1.0f;
     }
 }
 
@@ -658,7 +658,7 @@ void TContainerAncient01R::update_spawning() {
   {
     trigger_spawn(&this->lower_effect_position, 125);
   }
-  if (6e+01f <= (this->frame_timer))
+  if (60.0f <= (this->frame_timer))
   {
     this->mode = 2;
     this->requested_action = this->mode;
@@ -672,7 +672,7 @@ void TContainerAncient01R::update_blast() {
     u32 rem;
 
     this->advance_animation();
-    if (1e+01f == this->frame_timer) {
+    if (10.0f == this->frame_timer) {
         switch (get_current_floor_area()) {
         case AREA_CENTRAL_CONTROL_AREA:
         case AREA_JUNGLE_NORTH:
@@ -692,19 +692,19 @@ void TContainerAncient01R::update_blast() {
             break;
         }
     }
-    if (1e+01f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
-        trigger_spawn(&this->upper_effect_position, 0x7D);
+    if (10.0f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+        trigger_spawn(&this->upper_effect_position, 125);
     }
-    if (4e+01f == this->frame_timer) {
-        trigger_spawn(&this->lower_effect_position, 0x7E);
+    if (40.0f == this->frame_timer) {
+        trigger_spawn(&this->lower_effect_position, 126);
     }
-    period = (u32)(3e+01f / (f32)this->spawns_per_second);
+    period = (u32)(30.0f / (f32)this->spawns_per_second);
     rem = (u32)(t = this->frame_timer) % period;
-    if (14.0f < t && t < 6e+01f && rem == 0) {
-        trigger_spawn(&this->upper_effect_position, 0x7E);
+    if (14.0f < t && t < 60.0f && rem == 0) {
+        trigger_spawn(&this->upper_effect_position, 126);
     }
-    if (6e+01f < this->frame_timer && rem == 0) {
-        trigger_spawn(&this->lower_effect_position, 0x7E);
+    if (60.0f < this->frame_timer && rem == 0) {
+        trigger_spawn(&this->lower_effect_position, 126);
     }
     attack_nearby_players(this->range);
     if (this->active_limit <= this->frame_timer) {
@@ -712,7 +712,7 @@ void TContainerAncient01R::update_blast() {
     }
 }
 
-void TContainerAncient01R::reset_state() { this->mode = 0; this->requested_action = this->mode; this->frame_timer = (-1.0f); }
+void TContainerAncient01R::reset_state() { this->mode = 0; this->requested_action = this->mode; this->frame_timer = -1.0f; }
 
 void TContainerAncient01R::attack_nearby_players(f32 range) {
     u16 i;
@@ -723,8 +723,8 @@ void TContainerAncient01R::attack_nearby_players(f32 range) {
             if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(1) &&
                 horizontal_distance_squared(&position, &pl->position) < range) {
                 DirectAttackPayload atk;
-                atk.kind = 0xF;
-                atk.power = 1e+02f;
+                atk.kind = 15;
+                atk.power = 100.0f;
                 pl->receive_direct_attack(this, atk, NULL, -1, -1);
             }
         }

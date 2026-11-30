@@ -166,9 +166,9 @@ TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCo
     TObjPlayer *pd;
     CollisionBody *c;
     if (get_current_floor_area() == AREA_DARK_FALZ) {
-        range = 6.25e+04f;
+        range = 62500.0f;
     } else {
-        range = 1e+04f;
+        range = 10000.0f;
     }
     VecCopy(&pos, &this->position);
     resetTechniqueContactQuery();
@@ -207,7 +207,7 @@ TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable
     for (i = 0; i < 4; i++) {
         pl = get_player_by_client_id(i);
         if (pl != NULL) {
-            c = (CollisionBody *)target->find_actor_body_contact(pl, 1e+04f);
+            c = (CollisionBody *)target->find_actor_body_contact(pl, 10000.0f);
             if (c != NULL) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = pl;
@@ -228,9 +228,9 @@ TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *ta
     s32 i;
     CollisionBody *c;
     if (get_current_floor_area() == AREA_DARK_FALZ) {
-        range = 6.25e+04f;
+        range = 62500.0f;
     } else {
-        range = 6.25e+04f;
+        range = 62500.0f;
     }
     VecCopy(&pos, &this->position);
     resetTechniqueContactQuery();
@@ -284,7 +284,7 @@ TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, 
                     }
                 }
                 if (ok != 0 && ((pd->actorFlags & 0x20000000) || (pd->actorFlags & 0x10000000))) {
-                    c = (CollisionBody *)target->find_actor_body_contact(pd, 1e+04f);
+                    c = (CollisionBody *)target->find_actor_body_contact(pd, 10000.0f);
                     if (c != 0 && ((c->flags & 1) || !(c->flags & 0x02000000))) {
                         technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                         technique_contact_query_results.actors[technique_contact_query_results.count] = pd;
@@ -300,7 +300,7 @@ TechniqueContactList *TTecCircle::collect_body_contacts(TObjCollidable *target, 
         for (j = 0; j < 4; j++) {
             e = find_entity_by_id(j);
             if (e != 0 && e->get_entity_id() != player->get_entity_id() && (e->actorFlags & 0x10000000)) {
-                c = (CollisionBody *)target->find_actor_body_contact(e, 1e+04f);
+                c = (CollisionBody *)target->find_actor_body_contact(e, 10000.0f);
                 if (c != 0) {
                     technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                     technique_contact_query_results.actors[technique_contact_query_results.count] = e;
@@ -340,9 +340,9 @@ TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source)
     s32 i;
     CollisionBody *c;
     if (get_current_floor_area() == AREA_DARK_FALZ) {
-        range = 6.25e+04f;
+        range = 62500.0f;
     } else {
-        range = 1e+04f;
+        range = 10000.0f;
     }
     VecCopy(&pos, &position);
     resetTechniqueContactQuery();
@@ -398,9 +398,9 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
     CollisionBody *c;
     s32 j;
     if (get_current_floor_area() == AREA_DARK_FALZ) {
-        range = 6.25e+04f;
+        range = 62500.0f;
     } else {
-        range = 1e+04f;
+        range = 10000.0f;
     }
     VecCopy(&pos, &position);
     resetTechniqueContactQuery();

@@ -56,8 +56,8 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         if (pattern == 5 && i == 0) {
             s->pos.y = 500.0f + origin->y;
         }
-        s->pos.x = 13.0f * ((f32) i * (3.0517578e-05f * (f32) rand())) + origin->x;
-        s->pos.z = 13.0f * ((f32) i * (3.0517578e-05f * (f32) rand())) + origin->z;
+        s->pos.x = 13.0f * ((f32) i * ((1.0f / 32768.0f) * (f32) rand())) + origin->x;
+        s->pos.z = 13.0f * ((f32) i * ((1.0f / 32768.0f) * (f32) rand())) + origin->z;
         d = &s->dir;
         s->dir.x = origin->x - s->pos.x;
         s->dir.y = origin->y - s->pos.y;

@@ -121,7 +121,7 @@ f32 get_drop_random_float(u32 channel) {
     if (item_mgr != NULL) {
         return item_mgr->roll_table_ratio(channel);
     }
-    return 3.0517578e-05f * (f32) rand();
+    return (1.0f / 32768.0f) * (f32) rand();
 }
 
 u32 roll_item_channel_below(u32 count, s32 channel) {

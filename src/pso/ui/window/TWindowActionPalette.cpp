@@ -214,7 +214,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     f32 scale;
     f32 depth;
     scale = get_transition_progress();
-    depth = (-1.0f) / this->draw_depth;
+    depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, ctx->color);

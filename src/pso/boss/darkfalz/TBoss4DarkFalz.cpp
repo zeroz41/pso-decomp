@@ -306,7 +306,7 @@ u16 TBoss4Type3::pick_random_target_player() {
     if (n == 0) {
         return (u16)(0xFFFF);
     }
-    return (u16)(buf[(s32)(((f32)n - 0.01f) * (3.0517578e-05f * (f32)rand()))]);
+    return (u16)(buf[(s32)(((f32)n - 0.01f) * ((1.0f / 32768.0f) * (f32)rand()))]);
 }
 
 
@@ -584,8 +584,8 @@ void TBoss4DarkFalz::place_players_on_ring() {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && p->get_area() == AREA_DARK_FALZ) {
             Vec v = base;
-            v.x += 2.5e+02f * sin_table_lookup(ang);
-            v.z += 2.5e+02f * cos_table_lookup(ang);
+            v.x += 250.0f * sin_table_lookup(ang);
+            v.z += 250.0f * cos_table_lookup(ang);
             p->set_position_from(&v);
             p->save_previous_position();
             p->get_rotation()->y = ang + ANGLE_DEGREES(180);
@@ -662,14 +662,14 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
         timer = this->roar_timer - 1;
         this->roar_timer = timer;
         if (timer < 0) {
-            if ((3.0517578e-05f * (f32) rand()) < 0.5f) {
+            if (((1.0f / 32768.0f) * (f32) rand()) < 0.5f) {
                 play_sound_effect(0x3A300, 0, 0, 0);
             } else {
                 play_sound_effect(0x3A801, 0, 0, 0);
             }
             {
-                f32 r = 3.0517578e-05f * (f32) rand();
-                this->roar_timer = (s32) ((3e+02f * r) + 3e+02f);
+                f32 r = (1.0f / 32768.0f) * (f32) rand();
+                this->roar_timer = (s32) ((300.0f * r) + 300.0f);
             }
         }
     }

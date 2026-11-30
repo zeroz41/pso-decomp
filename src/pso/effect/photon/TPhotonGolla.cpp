@@ -296,7 +296,7 @@ void TPhotonGolla::spawn_concentrate() {
     subtract_vector(&direction, &beam_origin);
     normalize_vector(&direction);
 
-    angle = (u32)(360.0f * (3.0517578e-05f * (f32)rand()) + 1.0f);
+    angle = (u32)(360.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f);
     PhotonConcentrateParams params = photon_golla_concentrate_packet;
     params.origin.x = beam_origin.x;
     params.origin.y = beam_origin.y;

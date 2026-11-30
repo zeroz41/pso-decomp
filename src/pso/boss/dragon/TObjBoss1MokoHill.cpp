@@ -80,11 +80,11 @@ s16 dragon_trail_grid_v[11];
 #pragma push
 #pragma fp_contract on
 f32 rand_signed_unit(void) {
-    return 2.0f * ((3.0517578e-05f * (f32) rand()) - 0.5f);
+    return 2.0f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f);
 }
 
 f32 random_range(f32 lo, f32 hi) {
-    return ((hi - lo) * (3.0517578e-05f * (f32) rand())) + lo;
+    return ((hi - lo) * ((1.0f / 32768.0f) * (f32) rand())) + lo;
 }
 
 #pragma pop
@@ -374,7 +374,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
             e->dst = &vtx[1];
             e->base = vtx[1];
             e->ofs = -8.0f;
-            e->state = (s32)(70.0f * (3.0517578125e-05f * (f32)rand())) + 2;
+            e->state = (s32)(70.0f * ((1.0f / 32768.0f) * (f32)rand())) + 2;
             e++;
         }
     }
@@ -527,7 +527,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
             case 0:
                 if (p->ofs < -8.0f) {
                     p->ofs = -8.0f;
-                    p->state = (s32)(70.0f * (3.0517578125e-05f * (f32)rand())) + 2;
+                    p->state = (s32)(70.0f * ((1.0f / 32768.0f) * (f32)rand())) + 2;
                 } else {
                     p->ofs = p->ofs - 0.2f;
                 }
@@ -585,7 +585,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     m_name = TObjBoss1MokoHill_Solo::name;
     VecCopy(&position, get_source_position());
     height = -32.0f;
-    peak_height = -(2.0f + 8.0f * (3.0517578e-05f * (f32)rand()));
+    peak_height = -(2.0f + 8.0f * ((1.0f / 32768.0f) * (f32)rand()));
     pad_3C = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = 0;

@@ -94,7 +94,7 @@ void TFogCtrl::reset() {
     }
     fog_entry_array = NULL;
     set_scene_fog_color(0xFFFFFFFF);
-    set_scene_fog_distances((1e+03f), (1e+04f));
+    set_scene_fog_distances(1000.0f, 10000.0f);
     reset_scene_fog();
     begin_effect_render();
 }
@@ -229,7 +229,7 @@ void TFogCtrl::run_task() {
             blend_rate = slots[blend_to]->params.rate;
         }
         if (blend_rate <= FOG_ZERO) {
-            blend_rate = (0.001f);
+            blend_rate = 0.001f;
         }
         selected = 3;
         slots[3]->entry = slots[blend_to]->entry;
@@ -446,8 +446,8 @@ void TFogCtrl::apply_fog_entry() {
         GXInitFogAdjTable(&tbl, width, scene_projection_state.matrix);
         GXSetFogRangeAdj(1, 0x140, &tbl);
     } else {
-        if (width >= (3.2e+02f)) {
-            width = (3.2e+02f);
+        if (width >= 320.0f) {
+            width = 320.0f;
         } else if (width <= FOG_ZERO) {
             width = FOG_ZERO;
         }

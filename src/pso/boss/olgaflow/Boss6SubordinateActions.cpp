@@ -47,10 +47,10 @@ void send_subordinate_actions(s32 kind, const s32 *ids, s32 n, s32 force) {
     for (i = 0; i < n; i++) {
         s32 off = ids[i] + 7;
         u8 flags = 0;
-        if (3.0517578125e-05f * (f32)rand() > 0.5f) {
+        if ((1.0f / 32768.0f) * (f32)rand() > 0.5f) {
             flags = get_random_action_flag();
         }
-        if (force != 0 || 3.0517578125e-05f * (f32)rand() < 0.25f) {
+        if (force != 0 || (1.0f / 32768.0f) * (f32)rand() < 0.25f) {
             flags |= get_forced_action_flag();
         }
         actions[off] = flags | (s8)kind;

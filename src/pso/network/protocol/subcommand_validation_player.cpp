@@ -109,7 +109,7 @@ s32 validate_6x87_shrink_player(PlayerShrinkPacket *packet) {
         return 0;
     }
     scalar = packet->scalar;
-    if ((scalar < 0.0f) || (scalar > 1e+01f)) {
+    if ((scalar < 0.0f) || (scalar > 10.0f)) {
         return 0;
     }
     return 1;

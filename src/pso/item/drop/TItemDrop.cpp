@@ -914,4 +914,4 @@ __declspec(section ".sdata2") extern const f32 item_drop_u16_scale = 65536.0f;
 __declspec(section ".sdata2") extern const f32 item_drop_u32_scale = 4294967296.0f;
 __declspec(section ".sdata2") extern const f32 item_drop_one = 1.0f;
 __declspec(section ".sdata2") extern const u8 item_unidentified_flag = 0x80;
-__declspec(section ".sdata2") extern const f32 item_drop_rand_reciprocal = 3.0517578e-05f;
+__declspec(section ".sdata2") extern const f32 item_drop_rand_reciprocal = (1.0f / 32768.0f);

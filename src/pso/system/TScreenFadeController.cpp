@@ -39,20 +39,20 @@ void TScreenFade::render() {
     q.tex = NULL;
     q.num = 4;
     color.a = (s32)alpha;
-    q.p[0].x = (0.0f);
-    q.p[0].y = (0.0f);
+    q.p[0].x = 0.0f;
+    q.p[0].y = 0.0f;
     q.col[0].color = fade_color.color;
-    q.p[1].x = (6.4e+02f);
-    q.p[1].y = (0.0f);
+    q.p[1].x = 640.0f;
+    q.p[1].y = 0.0f;
     q.col[1].color = fade_color.color;
-    q.p[2].x = (6.4e+02f);
-    q.p[2].y = (4.8e+02f);
+    q.p[2].x = 640.0f;
+    q.p[2].y = 480.0f;
     q.col[2].color = fade_color.color;
-    q.p[3].x = (0.0f);
-    q.p[3].y = (4.8e+02f);
+    q.p[3].x = 0.0f;
+    q.p[3].y = 480.0f;
     q.col[3].color = fade_color.color;
-    if ((0.0f) != (f32)color.a) {
-        draw_polygon_2d(&q, 4, 0x16, (-1e+01f));
+    if (0.0f != (f32)color.a) {
+        draw_polygon_2d(&q, 4, 0x16, -10.0f);
     }
     TCameraCtrl::restore_saved_view();
 }
@@ -71,7 +71,7 @@ TScreenFadeOut::~TScreenFadeOut() {}
 #pragma opt_common_subs off
 void TScreenFadeOut::run_task() {
     this->alpha += 8.0f;
-    if (this->alpha >= (255.0f)) {
+    if (this->alpha >= 255.0f) {
         this->alpha = 255.0f;
         if (callback != NULL) {
             callback(this);
@@ -94,7 +94,7 @@ TScreenFadeIn::~TScreenFadeIn() {}
 #pragma push
 #pragma opt_common_subs off
 void TScreenFadeIn::run_task() {
-    this->alpha = (f32) (this->alpha - (8.0f));
+    this->alpha = (f32) (this->alpha - 8.0f);
     if (this->alpha <= 0.0f) {
         this->alpha = 0.0f;
         if (callback != NULL) {
@@ -150,7 +150,7 @@ TColorOverlayFade::TColorOverlayFade(TObject *parent, s32 pad_1C, s32 duration, 
 }
 
 TColorOverlayFade::~TColorOverlayFade() {
-    TWindowCtrlMain::set_fill_color((s32)local_client_id, (s32)this->lerp_color((1.0f)));
+    TWindowCtrlMain::set_fill_color((s32)local_client_id, (s32)this->lerp_color(1.0f));
 }
 
 void TColorOverlayFade::run_task() {
@@ -287,20 +287,20 @@ void TScreenFadeController::render() {
     q.tex = NULL;
     q.num = 4;
     color.a = (s32)alpha;
-    q.p[0].x = (0.0f);
-    q.p[0].y = (0.0f);
+    q.p[0].x = 0.0f;
+    q.p[0].y = 0.0f;
     q.col[0].color = packed_color;
-    q.p[1].x = (6.4e+02f);
-    q.p[1].y = (0.0f);
+    q.p[1].x = 640.0f;
+    q.p[1].y = 0.0f;
     q.col[1].color = packed_color;
-    q.p[2].x = (6.4e+02f);
-    q.p[2].y = (4.8e+02f);
+    q.p[2].x = 640.0f;
+    q.p[2].y = 480.0f;
     q.col[2].color = packed_color;
-    q.p[3].x = (0.0f);
-    q.p[3].y = (4.8e+02f);
+    q.p[3].x = 0.0f;
+    q.p[3].y = 480.0f;
     q.col[3].color = packed_color;
-    if ((0.0f) != (f32)color.a) {
-        draw_polygon_2d(&q, 4, 0x16, (-1e+01f));
+    if (0.0f != (f32)color.a) {
+        draw_polygon_2d(&q, 4, 0x16, -10.0f);
     }
     TCameraCtrl::restore_saved_view();
 }

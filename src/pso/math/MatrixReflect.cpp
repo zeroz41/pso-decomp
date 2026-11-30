@@ -15,7 +15,7 @@ extern "C" {
 #pragma inline_depth(4)
 // A copy of MSL math.h's inline sqrtf: three Newton steps from __frsqrte.
 static inline f32 msl_sqrtf(f32 x) {
-    if (x > (0.0f)) {
+    if (x > 0.0f) {
         f64 guess = __frsqrte((f64)x);
         guess = (0.5) * guess * ((3.0) - guess * guess * x);
         guess = (0.5) * guess * ((3.0) - guess * guess * x);

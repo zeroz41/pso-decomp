@@ -324,10 +324,10 @@ const RockKindParams *TBoss6Rock::get_rock_entry(s32 i) {
 }
 
 void TBoss6Rock::randomize_motion() {
-    rotation.x = 2048.0f * (3.0517578125e-05f * rand() - 0.5f);
-    rotation.y = 65535.0f * (3.0517578125e-05f * rand());
-    rotation.z = 2048.0f * (3.0517578125e-05f * rand() - 0.5f);
-    spin_speed = 8192.0f * (3.0517578125e-05f * rand() - 0.5f);
+    rotation.x = 2048.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
+    rotation.y = 65535.0f * ((1.0f / 32768.0f) * rand());
+    rotation.z = 2048.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
+    spin_speed = 8192.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
     VecCopy(&position, &rock_point);
     position.y = 450.0f;
 }

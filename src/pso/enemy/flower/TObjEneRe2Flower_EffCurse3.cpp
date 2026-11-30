@@ -39,13 +39,13 @@ void TObjEneRe2Flower_EffCurse3::run_task() {
     }
     if (target->is_alive()) {
         VecCopy(&a, &target->position);
-        a.y += (14.0f);
+        a.y += 14.0f;
         VecCopy(&b, &camera_ctrl_instance->pos);
         subtract_vector(&b, &a);
         normalize_vector_safe(&b);
-        a.x = (2e+01f) * b.x + a.x;
-        a.y = (2e+01f) * b.y + a.y;
-        a.z = (2e+01f) * b.z + a.z;
+        a.x = 20.0f * b.x + a.x;
+        a.y = 20.0f * b.y + a.y;
+        a.z = 20.0f * b.z + a.z;
         effect->set_position(&a);
     }
 }

@@ -1704,7 +1704,7 @@ s32 TItemMag::roll_trigger(s32 trigger) {
             }
             break;
         }
-        if ((u8)(s32)(100.0f * (3.05175781e-05f * (f32)rand())) < rate) {
+        if ((u8)(s32)(100.0f * ((1.0f / 32768.0f) * (f32)rand())) < rate) {
             return 1;
         }
     }
@@ -1870,9 +1870,9 @@ void TItemMag::resolve_color() {
     }
     color = color % 9;
     if (color >= 7) {
-        color = 9.0f * (3.05175781e-05f * (f32)rand());
+        color = 9.0f * ((1.0f / 32768.0f) * (f32)rand());
     }
-    if (3.05175781e-05f * (f32)rand() < 0.5f) {
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         color += 9;
     }
     stats.color = color;

@@ -42,7 +42,7 @@ void TODragonflyMachine01::update_yaw_animation() {
     f32 choice;
     switch (yaw_animation_state) {
     case 0:
-        choice = 3.0517578e-05f * (f32)rand();
+        choice = (1.0f / 32768.0f) * (f32)rand();
         if (choice <= 0.125f) yaw_animation_state = 1;
         else if (choice <= 0.25f) yaw_animation_state = 2;
         else if (choice <= 0.375f) yaw_animation_state = 3;

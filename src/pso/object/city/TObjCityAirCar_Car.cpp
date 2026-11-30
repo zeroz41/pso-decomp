@@ -198,9 +198,9 @@ void TObjCityAirCar_Ctrl::run_task() {
         if (count < 2 && --timer <= 0) {
             timer = random_range(180.0f, 900.0f);
             if (i == 0 || i == 1) {
-                type = floor_to_float(5.0f * (3.0517578e-5f * rand()));
+                type = floor_to_float(5.0f * ((1.0f / 32768.0f) * rand()));
             } else {
-                type = (s32)floor_to_float(4.0f * (3.0517578e-5f * rand())) + 1;
+                type = (s32)floor_to_float(4.0f * ((1.0f / 32768.0f) * rand())) + 1;
             }
             if (i == 1 || i == 2) {
                 rare_car_counter++;

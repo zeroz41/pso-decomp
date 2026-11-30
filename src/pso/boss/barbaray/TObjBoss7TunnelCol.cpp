@@ -253,7 +253,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
     dust_timer--;
     if (dust_timer <= 0) {
         v.x = 200.0f * rand_signed_unit();
-        v.y = 90.0f * (3.0517578125e-05f * (f32)rand()) + 10.0f;
+        v.y = 90.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
         v.z = 600.0f;
         new TObjBoss7Dust(tl_05, &v);
         dust_timer = 30;

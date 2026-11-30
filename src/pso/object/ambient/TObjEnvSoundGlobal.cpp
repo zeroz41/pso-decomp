@@ -107,7 +107,7 @@ TObjEnvSound::TObjEnvSound(TObject *parent, ObjectSetData *set_data) : TObjBase(
     }
     radius = scale.z;
     if (radius <= 0.0f) {
-        radius = 2e+02f;
+        radius = 200.0f;
     }
     attenuation = set_params[1];
     if (attenuation < -127) {
@@ -229,7 +229,7 @@ s32 TObjEnvSoundEx::init_sound_params() {
     volume_step = fabs_float(scale.y);
     range = scale.z;
     if (range <= 0.0f) {
-        range = 2e+02f;
+        range = 200.0f;
     }
     max_volume = set_params[1];
     if (max_volume < -127) {
@@ -296,7 +296,7 @@ s32 TObjEnvSoundGlobal::setup_sound() {
     if (attenuation < (-127.0f)) {
         attenuation = -127.0f;
     }
-    if (attenuation > (127.0f)) {
+    if (attenuation > 127.0f) {
         attenuation = 127.0f;
     }
     return result;

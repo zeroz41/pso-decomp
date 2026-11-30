@@ -96,8 +96,8 @@ void TBoss7PhotonBullet::run_task() {
             fall = 3.0f;
         }
         travel.y -= fall;
-        travel.x = (2.0f) * aim.x + travel.x;
-        travel.z = (2.0f) * aim.z + travel.z;
+        travel.x = 2.0f * aim.x + travel.x;
+        travel.z = 2.0f * aim.z + travel.z;
     } else {
         travel.y = 18.7f;
         travel.x = aim.x * speed + travel.x;

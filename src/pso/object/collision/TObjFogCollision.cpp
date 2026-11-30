@@ -93,8 +93,8 @@ s32 TObjFogCollision::check_collision(u16 client) {
         if (radius_sq > distance_sq) {
             return 1;
         }
-        if ((2.5e+03f + radius_sq) < distance_sq) {
-            this->far_timer = 0x3C;
+        if ((2500.0f + radius_sq) < distance_sq) {
+            this->far_timer = 60;
         }
     }
     return 0;
@@ -132,7 +132,7 @@ void TObjFogCollision::render() {
 
 void TObjFogCollision::draw_volume() {
     f32 s;
-    if (this->update_object_view_visibility(1.5e+02f, this->scale.x) != 0) {
+    if (this->update_object_view_visibility(150.0f, this->scale.x) != 0) {
         NJS_ARGB c0 = {0.7f, 0.5f, 0.5f, 0.5f};
         NJS_ARGB c3 = {0.2f, 0.5f, 0.5f, 0.5f};
         NJS_ARGB cd = {0.5f, 0.5f, 1.0f, 1.0f};

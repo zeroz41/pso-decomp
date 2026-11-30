@@ -322,19 +322,19 @@ void controller_stuff(void) {
                     pad->cstick_x = cstick_x;
                     cstick_y = -slot->substickY;
                     pad->cstick_y = cstick_y;
-                    if ((-31.0f) < stick_x && stick_x <= 31.0f) {
+                    if (-31.0f < stick_x && stick_x <= 31.0f) {
                         stick_x = 0.0f;
                         pad->stick_x = 0;
                     }
-                    if ((-31.0f) < stick_y && stick_y <= 31.0f) {
+                    if (-31.0f < stick_y && stick_y <= 31.0f) {
                         stick_y = 0.0f;
                         pad->stick_y = 0;
                     }
-                    if ((-31.0f) < cstick_x && cstick_x <= 31.0f) {
+                    if (-31.0f < cstick_x && cstick_x <= 31.0f) {
                         cstick_x = 0.0f;
                         pad->cstick_x = 0;
                     }
-                    if ((-31.0f) < cstick_y && cstick_y <= 31.0f) {
+                    if (-31.0f < cstick_y && cstick_y <= 31.0f) {
                         cstick_y = 0.0f;
                         pad->cstick_y = 0;
                     }

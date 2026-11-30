@@ -2554,7 +2554,7 @@ void copy_window_point_table(WindowVertex *vertices, s32 idx) {
 #pragma push
 #pragma fp_contract on
 f32 word_select_inverse_depth(f32 draw_depth, f32 offset) {
-    return (-1.0f) / ((0.299f * offset) + draw_depth);
+    return -1.0f / ((0.299f * offset) + draw_depth);
 }
 #pragma pop
 

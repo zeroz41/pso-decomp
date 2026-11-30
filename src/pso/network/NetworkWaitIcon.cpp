@@ -55,12 +55,12 @@ void draw_network_wait_icon(void) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(5, -1);
-    pos[0] = (545.0f);
-    pos[1] = (3.9e+02f);
+    pos[0] = 545.0f;
+    pos[1] = 390.0f;
     scale[1] = scale[0] = 1.0f;
     draw_wait_icon_quad(pos, scale, 0, uv_angle);
     scale[0] = 1.0f;
-    scale[1] = (0.5f);
+    scale[1] = 0.5f;
     draw_wait_icon_quad(pos, scale, 0, uv_angle);
     scale[0] = 1.0f;
     scale[1] = 0.5f;

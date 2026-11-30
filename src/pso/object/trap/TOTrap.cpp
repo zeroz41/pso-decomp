@@ -188,7 +188,7 @@ void TOTrap::run_task() {
 #pragma explicit_unused_unused_members on
 void TOTrap::render() {
     if (!is_any_teammate_in_state()) {
-        this->visible = this->update_object_view_visibility(4e+02f, 2e+01f);
+        this->visible = this->update_object_view_visibility(400.0f, 20.0f);
         if (this->visible == 1) {
             push_matrix();
             post_translate_matrix(&this->position.x);

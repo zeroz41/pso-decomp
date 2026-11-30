@@ -143,8 +143,8 @@ TAdGameStartGC::TAdGameStartGC(TObject *parent) : TObject(parent) {
     m_shine = NULL;
     for (i = 0; i < ARRAY_COUNT(m_letters); i++) {
         m_letters[i].cell = i;
-        m_letters[i].x = (94.0f);
-        m_letters[i].y = (196.0f);
+        m_letters[i].x = 94.0f;
+        m_letters[i].y = 196.0f;
         m_letters[i].color = -1;
         m_letter_tasks[i] = NULL;
     }

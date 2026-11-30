@@ -129,8 +129,8 @@ void TOMonumentAncient02::render() {
     if (in_view == 1) {
         push_matrix();
         if (activated == 1) {
-            scale.x = 0.1f * (3.0517578125e-05f * (f32)rand()) - 0.05f;
-            scale.z = 0.1f * (3.0517578125e-05f * (f32)rand()) - 0.05f;
+            scale.x = 0.1f * ((1.0f / 32768.0f) * (f32)rand()) - 0.05f;
+            scale.z = 0.1f * ((1.0f / 32768.0f) * (f32)rand()) - 0.05f;
             post_translate_matrix(&scale.x);
         }
         post_translate_matrix(&position.x);

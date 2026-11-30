@@ -91,7 +91,7 @@ TBoss7Tentacle::TBoss7Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     next_state = 0;
     attack_phase = 0;
     init_segments();
-    frame = (f32)(motion->nbFrame - 1) * (3.0517578e-05f * (f32)rand());
+    frame = (f32)(motion->nbFrame - 1) * ((1.0f / 32768.0f) * (f32)rand());
     frame_speed = 0.8f;
     yaw = 0;
     pitch = 0;
@@ -506,11 +506,11 @@ TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(
     m_name = boss7_tentacle_needle_name_ptr;
     pad_34 = 1e-05f;
     rotation[0] = 0;
-    rotation[1] = (s32)(65536.0f * (3.0517578e-05f * (f32)rand()));
+    rotation[1] = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     rotation[2] = 0;
-    position.x = 5.0f * (3.0517578e-05f * (f32)rand()) + pos->x - 2.5f;
+    position.x = 5.0f * ((1.0f / 32768.0f) * (f32)rand()) + pos->x - 2.5f;
     position.y = pos->y;
-    position.z = 5.0f * (3.0517578e-05f * (f32)rand()) + pos->z - 2.5f;
+    position.z = 5.0f * ((1.0f / 32768.0f) * (f32)rand()) + pos->z - 2.5f;
     state = 0;
     timer = 0;
     s32 w0; s32 w1; s32 w2; s32 v[3];

@@ -352,7 +352,7 @@ void TChallenge4PItemSelect::open_menu() {
             } while (i < ARRAY_COUNT(challenge4p_item_select_text_ids));
             menu_window->set_scroll_target(252.0f, 140.0f);
             menu_window->clamp_scroll_offset();
-            menu_window->set_depth(3.9e+04f);
+            menu_window->set_depth(39000.0f);
             if (TCameraCtrl::get_view_count() > 2) {
                 menu_window->set_position_xy(0.9f, 0.9f);
             }

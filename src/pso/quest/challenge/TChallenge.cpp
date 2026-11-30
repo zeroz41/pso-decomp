@@ -460,7 +460,7 @@ s32 random_challenge_key() {
 
     tries = 0;
     do {
-        key = (s32)(65535.0f * (3.0517578e-05f * (f32)rand())) & 0xFFFF;
+        key = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand())) & 0xFFFF;
         bits = count_set_bits(key);
         if ((bits >= 4) && (bits <= 12)) {
             break;

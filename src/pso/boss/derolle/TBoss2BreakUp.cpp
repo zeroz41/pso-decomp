@@ -66,7 +66,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
             if (pos_y < breakup_floor_height) {
                 x = piece->pos.x;
                 z = piece->pos.z;
-                if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= 76.0f) && (z >= (-75.0f))) {
+                if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= 76.0f) && (z >= -75.0f)) {
                     piece->vel.y = (vel_y * breakup_bounce_factor);
                     piece->state = 2;
                 } else if (pos_y < boss2_water_level) {
@@ -341,7 +341,7 @@ extern const f32 breakup_rise_speed_min = 2.0f;
 extern const f32 breakup_rise_speed_max = 6.0f;
 extern const f32 breakup_back_speed_max = 5.0f;
 extern const f32 breakup_spin_max = 3400.0f;
-extern const f32 random_unit_scale = 3.0517578e-05f;
+extern const f32 random_unit_scale = (1.0f / 32768.0f);
 extern const f32 random_angle_range = 65536.0f;
 extern const f32 breakup_spread_scale = 1.1f;
 extern const f32 breakup_gravity = 0.2f;

@@ -155,7 +155,7 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
         if (stamp_enabled != 0) {
             getDateStamp(&ds);
             DateToSeconds(&ds, (int *)&secs);
-            secs = 100.0f * (3.0517578e-05f * rand()) + secs;
+            secs = 100.0f * ((1.0f / 32768.0f) * rand()) + secs;
             memmove(&stamp[0], &st->serial_seed, 4);
             memmove(&stamp[1], &secs, 4);
             memmove(obj + 0x2C0, stamp, 8);

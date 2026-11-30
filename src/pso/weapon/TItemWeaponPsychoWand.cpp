@@ -53,7 +53,7 @@ void TItemWeaponPsychoWand::psycho_wand_roll_extra() {
     }
     cast_rotation_y = owner->rotation.y;
     VecCopy(&cast_position, &owner->position);
-    send_activate_effect(3.0f * (3.0517578e-05f * (f32)rand()));
+    send_activate_effect(3.0f * ((1.0f / 32768.0f) * (f32)rand()));
 }
 
 void TItemWeaponPsychoWand::update_weapon() {

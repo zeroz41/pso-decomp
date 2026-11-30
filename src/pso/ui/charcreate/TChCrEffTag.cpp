@@ -96,8 +96,8 @@ TChCrEffTag::TChCrEffTag(TObject *parent) : TObject(parent) {
     heading = -1;
     TChCrEffTag::selected_heading = -1;
     label = NULL;
-    targetWidth = 1e+02f;
-    width = 1e+02f;
+    targetWidth = 100.0f;
+    width = 100.0f;
 }
 
 

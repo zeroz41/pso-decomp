@@ -990,7 +990,7 @@ void TObjEneDarkGunner::update_state_machine() {
 void TObjEneDarkGunner::update_hover() {
     f32 lo;
     s32 i;
-    hover_speed += (-0.10888889f);
+    hover_speed += -0.10888889f;
     hover_height += hover_speed;
     hover_height = (hover_height < 0.0f) ? 0.0f : ((hover_height < 9.0f) ? hover_height : 9.0f);
     push_matrix_from(identity_matrix);

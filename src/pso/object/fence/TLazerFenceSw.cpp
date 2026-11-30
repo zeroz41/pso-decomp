@@ -125,7 +125,7 @@ void TLazerFenceSw::draw_laser_beam() {
     }
 }
 void TLazerFenceSw::render() {
-    if (this->update_object_view_visibility(4e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         if (TMainTask::get_render_pass() != 1) {
             set_draw_list_mask(3);
             set_material_alpha_compare_reference(0x80);
@@ -187,7 +187,7 @@ void TLazerFenceSw::update_switch_on() {
 void TLazerFenceSw::update_switch_off() {
     this->animation_frame = (f32) (this->animation_frame + this->animation_step);
     if (this->animation_frame > (f32) (lazer_fence_beam_motions[0]->nbFrame - 1)) {
-        this->animation_frame = (f32) 0.0f;
+        this->animation_frame = 0.0f;
     }
     this->submit_cursor_target();
 }
@@ -282,7 +282,7 @@ TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(
     actorFlags |= 0x40000000;
     this->register_object_by_id();
     distance_fade.reset();
-    distance_fade.set_fade_distance(2.9e+02f);
+    distance_fade.set_fade_distance(290.0f);
     uv_scroll = 0.0f;
     last_scroll_tick = 0;
 }

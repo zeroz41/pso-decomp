@@ -54,7 +54,7 @@ void TObjButterflyLobby::init_params() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    animation_frame = (0.5f * (3.0517578125e-05f * (f32) rand()));
+    animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
     this->lift = 0.0f;
     this->flight_state = 0;
     this->rising = 0;
@@ -100,7 +100,7 @@ void TObjButterflyLobby::update_fade() {
 #pragma push
 #pragma fp_contract on
 
-#define FRND() (3.0517578125e-05f * (f32)rand())
+#define FRND() ((1.0f / 32768.0f) * (f32)rand())
 void TObjButterflyLobby::run_task() {
     f32 base;
     update_fade();

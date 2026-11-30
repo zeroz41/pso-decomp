@@ -61,7 +61,7 @@ void TObjFreezeShell::update_freeze_shell_timer() {
     this->color.a = (f32) (this->color.a - 0.4f);
     if (this->color.a <= -1.0f) {
         this->state = 3;
-        this->color.a = (f32) -1.0f;
+        this->color.a = -1.0f;
     }
 }
 

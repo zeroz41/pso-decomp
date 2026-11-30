@@ -70,8 +70,8 @@ void TObjBoss1Rock::init(const Vec *pos, const Vec *vel, s32 kind) {
     m_name = TObjBoss1Rock::name;
     VecCopy(&m_position, pos);
     VecCopy(&m_velocity, vel);
-    m_rotation_y = (s32)(65536.0f * (3.0517578125e-05f * (f32)rand()));
-    m_rotation_x = (s32)(65536.0f * (3.0517578125e-05f * (f32)rand()));
+    m_rotation_y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    m_rotation_x = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     m_frames = 0;
     m_color.a = 1.0f;
     m_color.r = 1.0f;
@@ -90,7 +90,7 @@ TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel, s3
 
 TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel) : TObject(parent) {
     s32 kind;
-    if (3.0517578125e-05f * (f32)rand() > 0.8f) {
+    if ((1.0f / 32768.0f) * (f32)rand() > 0.8f) {
         kind = 0;
     } else {
         kind = 1;

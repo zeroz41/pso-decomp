@@ -12,7 +12,7 @@
 extern "C" {
 
 void TObjWarpBoss03::draw_debug_range() {
-    if (this->update_object_view_visibility(4e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         debug_draw_sphere(&position, &debug_color_green_half_alpha, 2.0f * this->warp_range);
     }
 }
@@ -31,7 +31,7 @@ const char *warp_boss03_name = "TObjWarpBoss03";
 
 TObjWarpBoss03::TObjWarpBoss03(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
     m_name = warp_boss03_name;
-    warp_range = 2e+01f;
+    warp_range = 20.0f;
 }
 
 

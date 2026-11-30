@@ -300,7 +300,7 @@ void TTecGrantsFlash::render() {
     push_matrix();
     post_translate_matrix(&position.x);
     scale_matrix(0, scale.x, scale.y, scale.z);
-    translate_matrix(0, 0.0f, 1e+01f, 0.0f);
+    translate_matrix(0, 0.0f, 10.0f, 0.0f);
     set_texture_list(&grants_ring_texlist);
     draw_ginja_object(get_bml_model(technique_effect_bml, 10));
     pop_matrix();

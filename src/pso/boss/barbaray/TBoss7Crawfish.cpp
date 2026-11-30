@@ -155,8 +155,8 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
             }
         } else if (!target->obj_isState2_324()) {
             if (game_difficulty_selection == 3) {
-                if ((3.0517578125e-05f * (f32) rand()) <= 0.5f) {
-                    attack.kind = 0x10;
+                if (((1.0f / 32768.0f) * (f32) rand()) <= 0.5f) {
+                    attack.kind = 16;
                 } else {
                     attack.kind = 16;
                 }

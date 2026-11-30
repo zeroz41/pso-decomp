@@ -1104,9 +1104,9 @@ void send_6x7D_set_battle_mode_data(void *) {
     for (i = 0; i < ARRAY_COUNT(msg.params); i++) {
         msg.params[i] = i;
     }
-    for (i = 0; i < 0x1E; i++) {
-        a = (s32) (4.0f * (3.0517578125e-05f * (f32) rand()));
-        b = (s32) (4.0f * (3.0517578125e-05f * (f32) rand()));
+    for (i = 0; i < 30; i++) {
+        a = (s32) (4.0f * ((1.0f / 32768.0f) * (f32) rand()));
+        b = (s32) (4.0f * ((1.0f / 32768.0f) * (f32) rand()));
         if (a != b) {
             t = msg.params[a];
             msg.params[a] = msg.params[b];

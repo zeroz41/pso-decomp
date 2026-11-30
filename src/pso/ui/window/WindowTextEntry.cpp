@@ -23,7 +23,7 @@ u8 get_small_font_glyph_width(u8);
 s32 get_small_font_glyph_id(u8);
 
 void WindowTextEntry::reveal_all() {
-    reveal_pos = 9e+05f;
+    reveal_pos = 900000.0f;
 }
 
 extern const u32 text_entry_zero = 0;
@@ -179,16 +179,16 @@ void WindowTextEntry::render(WindowDrawContext *context) {
     if (text != NULL && *text != 0) {
     pt.x = context->inner_x + x;
     pt.y = context->inner_y + y;
-    scale = (-1.0f) / ((0.299f) * depth + context->depth);
+    scale = -1.0f / (0.299f * depth + context->depth);
     if (flags & 0x40) {
         clip = TEXT_ENTRY_NO_WRAP_WIDTH;
     } else {
         clip = context->clip_x1;
     }
-    a = y / (21.0f);
+    a = y / 21.0f;
     t = a + x / context->inner_w;
-    t *= (7.5f);
-    len = (17.0f) * ((f32)context->open_tick - t);
+    t *= 7.5f;
+    len = 17.0f * ((f32)context->open_tick - t);
     if (len > reveal_pos) {
         len = reveal_pos;
     }
@@ -212,8 +212,8 @@ void WindowTextEntry::render(WindowDrawContext *context) {
 void WindowTextEntry::update() {
     if (!(flags & 8)) {
         reveal_pos = reveal_pos + reveal_step;
-        if (reveal_pos > (9e+05f)) {
-            reveal_pos = (9e+05f);
+        if (reveal_pos > 900000.0f) {
+            reveal_pos = 900000.0f;
         }
     }
 }
@@ -242,7 +242,7 @@ WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLay
         reveal_step = reveal_step * TEXT_ENTRY_HALF;
     }
     if (reveal_step <= TEXT_ENTRY_ZERO) {
-        reveal_pos = (9e+05f);
+        reveal_pos = 900000.0f;
     }
     text = (char *)rec->text;
 }

@@ -1047,7 +1047,7 @@ void TBoss3Volopt::update_phase1() {
         angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         radius = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) + 60.0f;
         pos.x = radius * cos_table_lookup(angle);
-        pos.y = 50.0f * (3.0517578e-05f * (f32)rand()) + 10.0f;
+        pos.y = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
         pos.z = radius * sin_table_lookup(angle);
         spawn_particle_effect(&pos, 251);
         play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
@@ -1173,8 +1173,8 @@ void TBoss3Volopt::spawn_parts() {
             new TBoss3VoloptP01(this, i, volopt_target_entity_ids[i], get_part_group(i + 1));
         }
         boss3_volopt_monitor_base_actor_id = get_part_id(7);
-        for (j = 0; j < 0x18; j++) {
-            timer = (s32)(30.0f * (5.0f * (3.0517578e-05f * (f32)rand())) + 90.0f);
+        for (j = 0; j < 24; j++) {
+            timer = (s32)(30.0f * (5.0f * ((1.0f / 32768.0f) * (f32)rand())) + 90.0f);
             new TBoss3VoloptMonitor(this, boss3_volopt_monitor_base_actor_id + j, get_part_group(j + 7), j, timer);
         }
         volopt_core_id = get_part_id(34);
@@ -1500,7 +1500,7 @@ u16 TBoss3Volopt::find_random_player() {
     if (collect_candidate_players() == 0) {
         return NO_ENTITY_ID;
     }
-    player = candidate_players[(s32)((f32)volopt_candidate_count * (3.0517578e-05f * (f32)rand()))];
+    player = candidate_players[(s32)((f32)volopt_candidate_count * ((1.0f / 32768.0f) * (f32)rand()))];
     if (player != NULL) {
         return player->get_entity_id();
     }

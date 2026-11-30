@@ -103,7 +103,7 @@ void TObjCMIcon::render() {
         g = &icon_group_table[id];
         pos.x = x0 + (creation_icon_states)[id].x;
         pos.y = cm_icon_screen_position.y * TObjCMMainMenu::get_scale();
-        z = (-2.0f) - (1.0f - (f32)(i / 7));
+        z = -2.0f - (1.0f - (f32)(i / 7));
         for (n = 0; n < g->count; n++) {
             s = get_sprite_id(g->sprite_ids[n]);
             draw_ui_sprite(s, &pos, z, depth);

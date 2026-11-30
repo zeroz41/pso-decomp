@@ -47,8 +47,8 @@ void TObjBoss2CeilJunk::render() {
   {
     Vec s;
     f32 t = TObjBoss2CeilJunk::radius_table[kind];
-    shadow_scale = (0.2f) * t;
-    s.y = (1.0f);
+    shadow_scale = 0.2f * t;
+    s.y = 1.0f;
     s.x = (s.z = shadow_scale);
     TObjEneDD::draw_oriented_shadow(&prev_position, &ground_normal, 0, &s);
   }
@@ -107,15 +107,15 @@ void TObjBoss2CeilJunk::run_task() {
             case 4:
             case 5:
                 id = 0x171;
-                p.y += (5.0f);
+                p.y += 5.0f;
                 break;
             }
             TObjBoss2CeilJunk::create_particle(&p, id);
         }
         break;
     case 1:
-        position.y -= (3.0f);
-        if (position.y < (-5e+01f)) {
+        position.y -= 3.0f;
+        if (position.y < (-50.0f)) {
             queue_destruction();
         }
         break;
@@ -125,12 +125,12 @@ void TObjBoss2CeilJunk::run_task() {
             velocity.y = -10.0f;
         }
         position.y += velocity.y;
-        if (position.y - home_position.y < (3e+01f)) {
+        if (position.y - home_position.y < 30.0f) {
             hit = 0;
             n = TLobby::get_game_mode();
             top = position.y - velocity.y;
             bottom = position.y - TObjBoss2CeilJunk::height_offset_table[kind];
-            rad = (1e+01f) + TObjBoss2CeilJunk::radius_table[kind];
+            rad = 10.0f + TObjBoss2CeilJunk::radius_table[kind];
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (pl->is_valid_target()) {
@@ -151,9 +151,9 @@ void TObjBoss2CeilJunk::run_task() {
                 TObjBoss2CeilJunk::create_particle(&position, 352);
             }
             if (hit != 0) {
-                velocity.y *= (-0.5f);
-                velocity.x = (2.0f) * sin_table_lookup(rotation.y);
-                velocity.z = (2.0f) * cos_table_lookup(rotation.y);
+                velocity.y *= -0.5f;
+                velocity.x = 2.0f * sin_table_lookup(rotation.y);
+                velocity.z = 2.0f * cos_table_lookup(rotation.y);
                 state = 3;
                 play_sound_effect(0x4003A801, &position, 0, 0);
                 TCameraCtrl::set_shake_preset(0);
@@ -193,7 +193,7 @@ TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TOb
     m_name = TObjBoss2CeilJunk::name;
     VecCopy(&this->position, position);
     random = (f32) rand();
-    fraction = 3.0517578e-05f * random;
+    fraction = (1.0f / 32768.0f) * random;
     scale = &ceil_junk_kind_count;
     kind = (s32) (*scale * fraction);
     if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {

@@ -458,7 +458,7 @@ void AccelerationCurve::init(f32 accel, f32 decel, f32 dist, f32 peak) {
     }
     this->decel = decel;
     if (this->decel >= 0.0f) {
-        this->decel = (-0.1f);
+        this->decel = -0.1f;
     }
     sq = peak * peak;
     this->dist = dist;

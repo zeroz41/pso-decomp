@@ -100,10 +100,10 @@ void TObjLight::run_task() {
                 f32 r2 = radius * radius;
                 if (r2 >= d) {
                     f32 t;
-                    d = (1.0f) - d / r2;
+                    d = 1.0f - d / r2;
                     t = d * strength;
-                    if (t > (1.0f)) {
-                        t = (1.0f);
+                    if (t > 1.0f) {
+                        t = 1.0f;
                     }
                     actor_color.r = t * (color.x - scene_color.r) + scene_color.r;
                     actor_color.g = t * (color.y - scene_color.g) + scene_color.g;
@@ -122,10 +122,10 @@ void TObjLight::run_task() {
                 f32 r2 = radius * radius;
                 if (r2 >= d) {
                     f32 t;
-                    d = (1.0f) - d / r2;
+                    d = 1.0f - d / r2;
                     t = d * strength;
-                    if (t > (1.0f)) {
-                        t = (1.0f);
+                    if (t > 1.0f) {
+                        t = 1.0f;
                     }
                     actor_color.r = t * (color.x - scene_color.r) + scene_color.r;
                     actor_color.g = t * (color.y - scene_color.g) + scene_color.g;
