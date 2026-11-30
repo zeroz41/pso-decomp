@@ -28,55 +28,55 @@ u8 *TChCrLoadAfs::get_load_buffer() {
     return 0;
 }
 
-uaddr advance_character_load_buffer(s32 slot, s32 size) {
-    uaddr p;
+u8 *advance_character_load_buffer(s32 slot, s32 size) {
+    u8 *p;
     if (chr_select_load_buffer_base == NULL) {
-        return 0U;
+        return NULL;
     }
     check_load_buffer_slot_stub(slot);
     if ((size < 0) || (size > CHARACTER_LOAD_SLOT_SIZE)) {
-        return 0U;
+        return NULL;
     }
     size = (size + 0x1F) & ~0x1F;
     if (slot < 4) {
-        p = reinterpret_cast<uaddr>(chr_select_load_buffer_base_table[slot]);
+        p = chr_select_load_buffer_base_table[slot];
         p += size;
-        if (p >= reinterpret_cast<uaddr>(chr_select_load_buffer_base) + (slot + 1) * CHARACTER_LOAD_SLOT_SIZE) {
-            return 0U;
+        if (p >= chr_select_load_buffer_base + (slot + 1) * CHARACTER_LOAD_SLOT_SIZE) {
+            return NULL;
         }
-        chr_select_load_buffer_base_table[slot] = reinterpret_cast<u8 *>(p);
+        chr_select_load_buffer_base_table[slot] = p;
         return p;
     }
     {
         s32 j = slot - 4;
-        p = reinterpret_cast<uaddr>(chr_select_load_buffer_table[j]);
+        p = chr_select_load_buffer_table[j];
         p += size;
-        if (p >= reinterpret_cast<uaddr>(chr_select_load_buffer) + (j + 1) * CHARACTER_LOAD_SLOT_SIZE) {
-            return 0U;
+        if (p >= chr_select_load_buffer + (j + 1) * CHARACTER_LOAD_SLOT_SIZE) {
+            return NULL;
         }
-        chr_select_load_buffer_table[j] = reinterpret_cast<u8 *>(p);
+        chr_select_load_buffer_table[j] = p;
     }
     return p;
 }
 
 
-void *get_character_load_buffer(s32 slot) { return (void *)advance_character_load_buffer(slot, 0); }
+void *get_character_load_buffer(s32 slot) { return advance_character_load_buffer(slot, 0); }
 
-uaddr reset_character_load_buffer(s32 slot) {
-    uaddr address;
+u8 *reset_character_load_buffer(s32 slot) {
+    u8 *address;
     s32 extended_slot;
     if (chr_select_load_buffer_base == NULL) {
-        return 0U;
+        return NULL;
     }
     check_load_buffer_slot_stub(slot);
     if (slot < 4) {
-        address = reinterpret_cast<uaddr>(chr_select_load_buffer_base) + (u32)slot * CHARACTER_LOAD_SLOT_SIZE;
-        chr_select_load_buffer_base_table[slot] = reinterpret_cast<u8 *>(address);
+        address = chr_select_load_buffer_base + slot * CHARACTER_LOAD_SLOT_SIZE;
+        chr_select_load_buffer_base_table[slot] = address;
         return address;
     }
     extended_slot = slot - 4;
-    address = reinterpret_cast<uaddr>(chr_select_load_buffer) + (u32)extended_slot * CHARACTER_LOAD_SLOT_SIZE;
-    chr_select_load_buffer_table[extended_slot] = reinterpret_cast<u8 *>(address);
+    address = chr_select_load_buffer + extended_slot * CHARACTER_LOAD_SLOT_SIZE;
+    chr_select_load_buffer_table[extended_slot] = address;
     return address;
 }
 
