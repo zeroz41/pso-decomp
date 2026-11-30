@@ -29,7 +29,7 @@ extern "C" {
 TargetEntityManager *find_entity_by_id(u32);
 }
 
-void rocket_punch_target_impact(s32 layer, u32 weapon, u32 target, s32 extra) {
+void rocket_punch_target_impact(s32 layer, TObject *weapon, u32 target, s32 extra) {
     TargetEntityManager *m;
     rocket_punch_return_timer(weapon);
     m = find_entity_by_id(target);
@@ -38,10 +38,10 @@ void rocket_punch_target_impact(s32 layer, u32 weapon, u32 target, s32 extra) {
     }
 }
 
-void rocket_punch_wall_impact(u32 layer, u32 weapon, u32 target, uaddr pos) {
-    if ((weapon != 0U) && (pos != 0U)) {
+void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
+    if (weapon != NULL && end != NULL) {
         rocket_punch_return_timer(weapon);
-        spawn_particle_effect((const Vec *)pos, 0x45);
+        spawn_particle_effect(end, 0x45);
         play_sound_effect(0x4001C112, 0, 0, 0);
     }
 }
@@ -94,7 +94,7 @@ void TItemWeaponRocketPunch::emit_marker_effects() {
             burst_count += 1;
         } while (burst_count != 2);
         punch_flags.set(2);
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)rocket_punch_return_timer, 0x3C);
+        TItemAttacker::spawn_item_timer(this, rocket_punch_return_timer, 0x3C);
         punch_flags.set(4);
         if (launch_shot(&shot_origins[0], 0, 0, 1) == 1) {
             punch_flags.clear(4);
@@ -143,7 +143,7 @@ TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {
 TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     effect_flags.set(32);
     set_weapon_flags(515);
-    impact_callback = (WeaponImpactCallback)rocket_punch_wall_impact;
+    impact_callback = rocket_punch_wall_impact;
     hit_callback = (WeaponHitCallback)rocket_punch_target_impact;
     shot_callback = rocket_punch_create_shot;
     shot_speed = 8.0f;
@@ -161,9 +161,9 @@ TItemShootRocketPunch::~TItemShootRocketPunch() {
 
 }
 
-void rocket_punch_return_timer(uaddr weapon) {
-    if (weapon != 0U) {
-        ((TItemWeaponRocketPunch *)weapon)->punch_flags.clear(2);
+void rocket_punch_return_timer(TObject *weapon) {
+    if (weapon != NULL) {
+        static_cast<TItemWeaponRocketPunch *>(weapon)->punch_flags.clear(2);
     }
 }
 

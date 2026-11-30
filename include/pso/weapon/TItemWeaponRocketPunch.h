@@ -24,6 +24,6 @@ public:
 LAYOUT_ASSERT(TItemWeaponRocketPunch_size, sizeof(TItemWeaponRocketPunch) == 0x214);
 
 // Clears punch_flags 2 when a fist comes back (TItemAttacker::spawn_item_timer).
-void rocket_punch_return_timer(uaddr weapon);
+void rocket_punch_return_timer(TObject *weapon);
 
 #endif
