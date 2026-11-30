@@ -231,15 +231,15 @@ void decode_audio_stream_step(AudioStreamInputState *st) {
 
 s16 *audio_stream_get_write_window(void *state_ptr, s32 *out_offset, s32 *out_available, s32 *out_remaining) {
     AudioStreamInputState *state = (AudioStreamInputState *)state_ptr;
-    saddr h;
+    SjRingBuffer *h;
     s32 i;
     s32 t;
     s32 v;
-    h = (saddr)state->rings[0];
+    h = state->rings[0];
     for (i = 0; i < state->decoder->get_channels(); i++) {
         state->rings[i]->interface->get_chunk(state->rings[i], 0, 0x4000, &state->out_chunks[i]);
     }
-    *out_offset = ((saddr)state->out_chunks[0].data - (saddr)sj_ring_buffer_get_buffer((SjRingBuffer*)h)) / 2;
+    *out_offset = (state->out_chunks[0].data - sj_ring_buffer_get_buffer(h)) / 2;
     v = state->max_samples;
     t = state->out_chunks[0].size / 2;
     if (t < v) {
