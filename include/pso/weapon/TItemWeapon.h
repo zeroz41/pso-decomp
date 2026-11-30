@@ -19,7 +19,7 @@ struct WeaponMotionRecord { u32 unknown; u32 frame_count; };
 struct TItemWeapon;
 
 // hit_callback: (task layer, weapon, target, extra).
-typedef s32 (*WeaponHitCallback)(s32 layer, void *weapon, u16 target, s32 extra);
+typedef s32 (*WeaponHitCallback)(TObject *layer, void *weapon, u16 target, s32 extra);
 // impact_callback: (task layer, weapon, shot start, wall hit point).
 typedef void (*WeaponImpactCallback)(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 // shot_callback: draws a shot from origin to end over frames.
@@ -31,7 +31,7 @@ typedef TItemShoot *(*WeaponShotCallback)(TItemWeapon *weapon, const Vec *origin
 struct TItemWeapon : public TItemEquipBase {
     TItemWeapon(TObject *parent, u8 *item);
     virtual ~TItemWeapon();
-    saddr get_tp();
+    s32 get_tp();
     void update_active_game_effect();
     void launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale);
     void fill_status_info(AttackColParams *params);

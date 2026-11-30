@@ -239,7 +239,7 @@ u32 pack_weapon_trail_color(TItemWeapon *weapon) {
     return ((u32)(255.0f * w.a) << 24 | (u32)(255.0f * w.r) << 16 | (u32)(255.0f * w.g) << 8) | (u32)(255.0f * w.b);
 }
 
-void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, saddr item, f32 radius) {
+void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, s32 item, f32 radius) {
     ItemEffPGParams prm;
     if (item < 0 || item >= 200) {
         return;
@@ -604,7 +604,7 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
                     break;
                 }
                 if (hit_callback != NULL) {
-                    hit_callback((saddr)tl_05, this, target->get_entity_id(), body);
+                    hit_callback(tl_05, this, target->get_entity_id(), body);
                 }
                 damage = (s32)damage_dealt;
                 owner->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(owner, damage));

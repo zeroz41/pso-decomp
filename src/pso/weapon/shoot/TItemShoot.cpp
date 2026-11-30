@@ -279,7 +279,7 @@ TItemShootGun::TItemShootGun(void *owner, const Vec *pos, const Vec *endpoint, f
     TItemLoad::get_item_texture_list(0, &texture_list);
     spin = 0;
     texture_id = weapon->get_item_index();
-    if ((s32)texture_id < 0 || (s32)texture_id > 4) {
+    if (texture_id < 0 || texture_id > 4) {
         texture_id = 4;
     }
 }

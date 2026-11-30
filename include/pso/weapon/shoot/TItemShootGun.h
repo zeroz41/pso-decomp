@@ -7,7 +7,7 @@
 class TItemShootGun : public TItemShootModel {
 public:
  s32 spin;
- uaddr texture_id;
+ s32 texture_id;
 
 public:
     TItemShootGun(void* owner, const Vec* pos, const Vec* endpoint, f32 life);

@@ -11,7 +11,7 @@
 
 void TItemWeaponMaserBeam::emit_marker_effects() {
     CapturedTarget *item;
-    saddr kind;
+    s32 kind;
     CapturedTargetList *ext;
     s32 i;
     Vec buf;
