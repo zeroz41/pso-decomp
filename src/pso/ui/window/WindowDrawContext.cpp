@@ -8,6 +8,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/Vec2Constants.h"
+#include "pso/system/ArrayCount.h"
 
 WindowDrawContext *shared_window_draw_context;
 // Window offsets per player viewport for two, three and four split-screen views (camera ids 2-4).
@@ -209,12 +210,12 @@ const NJS_POINT2 *WindowDrawContext::get_viewport_offset(s32 i) {
     case 1:
         break;
     case 2:
-        if (i >= 0 && i <= 2) {
+        if (i >= 0 && i <= ARRAY_COUNT(window_viewport_offset_table_3p) - 1) {
             return &window_viewport_offset_table[i];
         }
         break;
     case 3:
-        if (i >= 0 && i <= 3) {
+        if (i >= 0 && i <= ARRAY_COUNT(window_viewport_offset_table_4p) - 1) {
             return &window_viewport_offset_table_3p[i];
         }
         break;

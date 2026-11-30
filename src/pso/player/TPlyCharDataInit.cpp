@@ -4,6 +4,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/PlayerCharDataEntry.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 
@@ -20,7 +21,7 @@ void TPlyCharData::initialize_player_data() { m_inventory.m_language = 0; m_inve
 
 void TPlyCharData::clear_technique_levels() {
     s32 i;
-    for (i = 0; i < 0x14; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_tech_levels); i++) {
         m_tech_levels[i] = get_item_count_max();
     }
 }

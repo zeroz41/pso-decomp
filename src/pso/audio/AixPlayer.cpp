@@ -7,6 +7,7 @@
 #include "pso/audio/AdxStreamRuntime.h"
 #include "pso/audio/AdxStreamLock.h"
 #include "pso/system/CvFs.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 void update_file_stream_range(void *context);
@@ -14,7 +15,7 @@ AixPlayer aix_player_pool[4];
 void aix_exec_server(void) {
     s32 i;
     aix_demuxer_exec_server();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(aix_player_pool); i++) {
         if ((s32)aix_player_pool[i].used == 1) {
             aix_exec_handle(&aix_player_pool[i]);
         }

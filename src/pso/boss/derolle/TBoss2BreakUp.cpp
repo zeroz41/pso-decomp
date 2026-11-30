@@ -24,6 +24,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/DebugFont.h"
+#include "pso/system/ArrayCount.h"
 
 extern const f32 breakup_unit;
 extern const f32 breakup_zero;
@@ -181,7 +182,7 @@ void TBoss2JointBreakUp::run_task() {
             }
         }
         i += 1;
-    } while (i < 0x13);
+    } while (i < ARRAY_COUNT(m_pieces));
 }
 
 void TBoss2JointBreakUp::render() {
@@ -285,7 +286,7 @@ void TBoss2BodyBreakUp::run_task() {
             }
         }
         i += 1;
-    } while (i < 0x1C);
+    } while (i < ARRAY_COUNT(m_pieces));
 }
 
 void TBoss2BodyBreakUp::render() {

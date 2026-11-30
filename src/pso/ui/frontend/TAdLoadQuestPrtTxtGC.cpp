@@ -4,6 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 void TAdLoadQuestPrtTxtGC::render() {  }
 
@@ -63,7 +64,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
     m_name = TAdLoadQuestPrtTxtGC::name;
     this->slot = slot;
     timer = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
         particles[i] = NULL;
     }
     switch (this->slot) {

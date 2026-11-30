@@ -6,6 +6,7 @@
 #include "pso/audio/GcrnaError.h"
 #include <dolphin/os/OSAlloc.h>
 #include "pso/audio/GcrnaControlBridge.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -326,12 +327,12 @@ GcrnaStream *GCRNA_Create(SjRingBuffer **inputs, s32 channels) {
         }
     }
     u32 index;
-    for (index = 0; index < 16; ++index) {
+    for (index = 0; index < ARRAY_COUNT(gcrna_stream_pool); ++index) {
         if ((s8)gcrna_stream_pool[index].in_use == 0) {
             break;
         }
     }
-    if (index == 16) {
+    if (index == ARRAY_COUNT(gcrna_stream_pool)) {
         return 0;
     }
     GcrnaStream *stream = &gcrna_stream_pool[index];
@@ -388,7 +389,7 @@ GcrnaStream *GCRNA_Create(SjRingBuffer **inputs, s32 channels) {
 
 void gcrna_shutdown(void) {
     if (--gcrna_init_count == 0) {
-        for (s32 index = 0; index < 16; ++index) {
+        for (s32 index = 0; index < ARRAY_COUNT(gcrna_stream_pool); ++index) {
             if ((s32)gcrna_stream_pool[index].in_use == 1) {
                 gcrna_destroy_stream(&gcrna_stream_pool[index]);
             }

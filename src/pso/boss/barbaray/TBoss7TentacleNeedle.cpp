@@ -31,6 +31,7 @@
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
 // The striking tentacle's draw scale (TBoss7Tentacle::render, state 3).
@@ -69,7 +70,7 @@ void TBoss7Tentacle::load_static_resource() {
     copy_model_node(dst, src);
     dst->sibling = dst + 1;
     copy_model_node(&dst[1], src->sibling);
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss7_tentacle_model_nodes); i++) {
         boss7_tentacle_model_nodes[i].evalflags &= ~3;
         TBoss7Tentacle::segment_offsets[i].x = (f64)boss7_tentacle_model_nodes[i].pos[0];
         TBoss7Tentacle::segment_offsets[i].y = boss7_tentacle_model_nodes[i].pos[1];
@@ -143,7 +144,7 @@ void TBoss7Tentacle::speed_up_sway() {
 
 void TBoss7Tentacle::init_segments() {
     s32 i;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss7Tentacle::segment_offsets[i]);
         segment_ang[i] = TBoss7Tentacle::needle_offsets[i];
     }
@@ -471,7 +472,7 @@ void TBoss7Tentacle::render() {
         post_translate_matrix(&position.x);
         scale_current_matrix(boss7_tentacle_draw_scale);
         rotate_matrix_zyx(0, 0, yaw, pitch);
-        for (i = 0; i < 14; i++) {
+        for (i = 0; i < ARRAY_COUNT(boss7_tentacle_model_nodes); i++) {
             boss7_tentacle_model_nodes[i].pos[0] = segment_pos[i].x;
             boss7_tentacle_model_nodes[i].pos[1] = segment_pos[i].y;
             boss7_tentacle_model_nodes[i].pos[2] = segment_pos[i].z;

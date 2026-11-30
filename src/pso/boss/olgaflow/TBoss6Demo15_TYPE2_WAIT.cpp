@@ -21,6 +21,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
@@ -103,7 +104,7 @@ void TBoss6Demo15_TYPE2_WAIT::check_any_player_near() {
 
 void TBoss6Demo15_TYPE2_WAIT::destroy_csn_objects() {
     s32 i;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(csn_objects); i++) {
         if (csn_objects[i] != NULL) {
             csn_objects[i]->queue_destruction();
             csn_objects[i] = NULL;
@@ -115,12 +116,12 @@ void TBoss6Demo15_TYPE2_WAIT::create_csn_objects() {
     ObjectSetData set;
     s32 i;
     s32 j;
-    for (j = 0; j < 10; j++) {
+    for (j = 0; j < ARRAY_COUNT(csn_objects); j++) {
         csn_objects[j] = NULL;
     }
     set.set_params[0] = 2;
     set.set_params[1] = 0;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(wait_demo_csn_entries); i++) {
         const WaitDemoCsnEntry *e = &wait_demo_csn_entries[i];
         VecCopy(&set.position, &e->position);
         set.rotation[0] = 0;

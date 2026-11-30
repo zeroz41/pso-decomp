@@ -25,6 +25,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -50,7 +51,7 @@ void TBoss4Thanks::dispatch_main_phase() { set_story_flag_or_send_quest_flag(151
 
 void TBoss4Thanks::update_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_thanks_emitter_table); i++) {
         const Boss4ThanksEmitter *e = &boss4_thanks_emitter_table[i];
         if (this->fade_frame >= e->first_frame && this->fade_frame <= e->last_frame) {
             if (particle_emitters[i] == NULL) {
@@ -70,7 +71,7 @@ void TBoss4Thanks::update_particle_emitters() {
 
 void TBoss4Thanks::destroy_effects() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -80,7 +81,7 @@ void TBoss4Thanks::destroy_effects() {
 
 void TBoss4Thanks::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         particle_emitters[i] = NULL;
     }
 }
@@ -235,7 +236,7 @@ s32 any_player_has_listed_item(void) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
         if (pl != NULL && is_player_in_boss_area(pl->get_entity_id())) {
             s32 j;
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < ARRAY_COUNT(boss4_thanks_listed_item_table); j++) {
                 const u8 *e = boss4_thanks_listed_item_table[j];
                 s32 k;
                 for (k = 0; k < 13; k++) {

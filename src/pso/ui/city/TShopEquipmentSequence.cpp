@@ -19,6 +19,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TShopEquipmentSequence::slot_active_flags[4];
 extern const char *shop_equipment_sequence_class_name;
@@ -30,14 +31,14 @@ s32 shop_equipment_pending_state;
 const char *shop_equipment_sequence_class_name = "TShopEquipmentSequence";
 void TShopEquipmentSequence::init_slot_active_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopEquipmentSequence::slot_active_flags); i++) {
         TShopEquipmentSequence::slot_active_flags[i] = 0;
     }
 }
 
 void TShopEquipmentSequence::release_slot_active_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopEquipmentSequence::slot_active_flags); i++) {
         TShopEquipmentSequence::slot_active_flags[i] = 0;
     }
 }

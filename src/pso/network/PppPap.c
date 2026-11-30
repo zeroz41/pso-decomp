@@ -13,6 +13,7 @@
 
 #include "pso/network/PppBuffer.h"
 #include "pso/network/PppFsm.h"
+#include "pso/system/ArrayCount.h"
 
 
 void init_net_block_620(void) {
@@ -224,14 +225,14 @@ s32 pap_set_secret(u8 *source, u8 *pap_password, PppFsm *ppp_fsm) {
     opts = ppp_fsm->pap;
     g = &ppp_pap_authentication_state;
     n = NetStringLength((const char *)(source));
-    if (n >= 0x80) {
-        n = 0x7F;
+    if (n >= ARRAY_COUNT(g->peer_id)) {
+        n = ARRAY_COUNT(g->peer_id) - 1;
     }
     NetMemcpy(g->peer_id, source, n);
     g->peer_id[n] = 0;
     m = NetStringLength((const char *)(pap_password));
-    if (m >= 0x80) {
-        m = 0x7F;
+    if (m >= ARRAY_COUNT(g->password)) {
+        m = ARRAY_COUNT(g->password) - 1;
     }
     NetMemcpy(g->password, pap_password, m);
     g->password[m] = 0;

@@ -20,6 +20,7 @@
 #include "pso/system/MemoryMove.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/ArrayCount.h"
 
 static const s32 symbol_chat_sound_ids[9] = {
     0x53507, 0x52608, 0x52A09, 0x5250A, 0x5230B, 0x5250C, 0x5280D, 0x5250E, 0x53719,
@@ -66,7 +67,7 @@ void SymbolChatPreset::set_symbol_index(s32 symbol_index) {
 s32 SymbolChatPreset::count_empty_slots() {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(payload.parts); i++) {
         if (payload.parts[i].id == -1) {
             n++;
         }
@@ -77,7 +78,7 @@ s32 SymbolChatPreset::count_empty_slots() {
 s32 SymbolChatPreset::count_used_slots() {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(payload.facial_parts); i++) {
         s32 v = (u8)payload.facial_parts[i];
         if (v != 0xFF) {
             n++;
@@ -87,7 +88,7 @@ s32 SymbolChatPreset::count_used_slots() {
 }
 
 s32 SymbolChatPreset::find_free_entry(s32 i) {
-    for (; i < 12; i++) {
+    for (; i < ARRAY_COUNT(payload.parts); i++) {
         if (payload.parts[i].id == -1) {
             return i;
         }
@@ -96,14 +97,14 @@ s32 SymbolChatPreset::find_free_entry(s32 i) {
 }
 
 void SymbolChatPreset::remove_slot_shift_down(s32 i) {
-    if (i < 11) {
+    if (i < ARRAY_COUNT(payload.parts) - 1) {
         SymbolChatPart *p = &payload.parts[i];
-        move_words(p, p + 1, (11 - i) * sizeof(SymbolChatPart) / sizeof(u32));
+        move_words(p, p + 1, (ARRAY_COUNT(payload.parts) - 1 - i) * sizeof(SymbolChatPart) / sizeof(u32));
     }
-    payload.parts[11].id = -1;
-    payload.parts[11].x = 0;
-    payload.parts[11].y = 0;
-    payload.parts[11].flags = 0;
+    payload.parts[ARRAY_COUNT(payload.parts) - 1].id = -1;
+    payload.parts[ARRAY_COUNT(payload.parts) - 1].x = 0;
+    payload.parts[ARRAY_COUNT(payload.parts) - 1].y = 0;
+    payload.parts[ARRAY_COUNT(payload.parts) - 1].flags = 0;
 }
 
 void clear_facial_part(SymbolChatPreset *preset, s32 index) {
@@ -161,7 +162,7 @@ void SymbolChatPreset::update_selected_symbol() {
 }
 
 void TWindowSubSymbolChat::play_symbol_sound(s32 sound_index) {
-    if ((sound_index >= 0) && (sound_index < 9)) {
+    if ((sound_index >= 0) && (sound_index < ARRAY_COUNT(symbol_chat_sound_ids))) {
         play_sound_effect(symbol_chat_sound_ids[sound_index], 0, 0, 0);
     }
 }
@@ -201,10 +202,10 @@ void SymbolChatPreset::clear_entries() {
     flags = 0;
     name[0] = 0;
     payload.appearance = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(payload.facial_parts); i++) {
         payload.facial_parts[i] = 0xFF;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(payload.parts); i++) {
         payload.parts[i].id = -1;
         payload.parts[i].x = 0;
         payload.parts[i].y = 0;
@@ -245,7 +246,7 @@ void G_SymbolChat_6x07::bswap() {
     bswap_32(&client_id);
     data.byteswap_entry();
 }
-void SymbolChatPayload::byteswap_entry() { bswap_32(&appearance); { int i; for (i = 0; i < 4; i++) { bswap_16(&facial_parts[i]); } } }
+void SymbolChatPayload::byteswap_entry() { bswap_32(&appearance); { int i; for (i = 0; i < ARRAY_COUNT(facial_parts); i++) { bswap_16(&facial_parts[i]); } } }
 void G_SymbolChat_6x07::send() {
     bswap();
     broadcast_subcommand(this);

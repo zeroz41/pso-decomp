@@ -31,6 +31,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 // Defined after the constructor: it follows the constructor's angle template in .rodata.
 extern const ModelNodeSpec df_demo1_strip_specs[6];
@@ -108,7 +109,7 @@ TObjDFDemo1::~TObjDFDemo1() {
 void TObjDFDemo1::run_task() {
     DFDemo1Emitter *e;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(df_demo1_emitters); i++) {
         e = &df_demo1_emitters[i];
         if (timer >= e->end) {
             if (particle_emitters[i] != NULL) {
@@ -229,7 +230,7 @@ void TObjDFDemo1::draw_zanzo_parts() {
     } else if (timer > 0xF0) {
         f = (timer - 0xF0) / 20.0f;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(df_demo1_node_colors); i++) {
         e = &df_demo1_node_colors[i];
         col = find_model_node(zanzo_parts[e->part].model, e->node)->chunk_model->polygon_list;
         s32 old = col[e->slot];

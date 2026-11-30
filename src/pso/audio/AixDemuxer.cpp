@@ -7,6 +7,7 @@
 #include "pso/audio/AdxStreamLock.h"
 #include "pso/system/FourCC.h"
 #include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -27,7 +28,7 @@ void aix_demuxer_exec_server(void) {
     s32 used;
     SjChunk chunk;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(aix_demuxer_pool); i++) {
         demuxer = &aix_demuxer_pool[i];
         used = demuxer->used;
         if (used == 1) {

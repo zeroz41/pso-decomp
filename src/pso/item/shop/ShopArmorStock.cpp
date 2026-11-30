@@ -10,6 +10,7 @@
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 #pragma inline_depth(1)
@@ -368,11 +369,11 @@ s32 draw_shop_pool_index(s32 count) {
 void load_armor_random_table(void) {
     s32 i;
     armor_random_rel = static_cast<ArmorRandomTables *>(create_named_object("ArmorRandom.rel"));
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(shop_armor_stock_buffers); i++) {
         shop_armor_stock_buffers[i] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(shop_armor_stock_buffers); i++) {
             shop_armor_stock_buffers[i] = new TItemData[21];
         }
     } else {
@@ -413,7 +414,7 @@ void ShopPool::shuffle() {
 
 void ShopPool::push(u8 entry) {
     s32 n = count;
-    if (n < 100) {
+    if (n < ARRAY_COUNT(entries)) {
         count = n + 1;
         entries[n] = entry;
     }

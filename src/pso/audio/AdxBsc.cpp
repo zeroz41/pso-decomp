@@ -8,6 +8,7 @@
 #include "pso/audio/AdxbDecoder.h"
 #include "pso/audio/AdxExpand.h"
 #include "pso/audio/AdxHeader.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 AdxbDecoder adx_channel_record_pool[16];
@@ -359,12 +360,12 @@ inline void free_decoder(AdxbDecoder *r) {
 AdxbDecoder *AdxbDecoder::alloc_record(s32 channels, u8 *buffer, s32 size, s32 wrap_offset) {
     s32 i;
     AdxbDecoder *r;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_channel_record_pool); i++) {
         if (adx_channel_record_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(adx_channel_record_pool)) {
         return NULL;
     }
     r = &adx_channel_record_pool[i];

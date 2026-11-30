@@ -17,6 +17,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXLighting.h>
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 // Defined at the end of the unit.
 extern PADStatus pad_status[4];
@@ -50,7 +51,7 @@ void read_pads() {
   u16 prev;
   memmove(prev_pad_status, pad_status, sizeof(prev_pad_status));
   PADRead(pad_status);
-  for (i = 0; i < 4; i++)
+  for (i = 0; i < ARRAY_COUNT(pad_status); i++)
   {
     pad = &pad_status[i];
     old = &prev_pad_status[i];

@@ -53,6 +53,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TObjCityMainWarpChallenge::class_name = "TObjCityMainWarpChallenge";
 s32 city_main_warp_destination_id;
@@ -112,7 +113,7 @@ TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetD
         field_collider->queue_destruction();
         field_collider = NULL;
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         player_in_range[i] = 0;
     }
 }
@@ -283,7 +284,7 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
             player_count++;
         }
     }
-    for (i = player_count; i < 4; i++) {
+    for (i = player_count; i < ARRAY_COUNT(player_names); i++) {
         player_names[i][0] = 0;
     }
     if (old != player_count && player_list_window != 0) {

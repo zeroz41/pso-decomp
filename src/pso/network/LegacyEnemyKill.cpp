@@ -5,6 +5,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ArrayCount.h"
 
 static s32 camera_override_active;
 static f32 unused_param_0;
@@ -58,7 +59,7 @@ void release_legacy_enemy_kill_flags() {
 
 void clear_legacy_enemy_kill_flags() {
     s32 i;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < ARRAY_COUNT(legacy_enemy_kill_received); i++) {
         legacy_enemy_kill_received[i] = 0;
     }
 }

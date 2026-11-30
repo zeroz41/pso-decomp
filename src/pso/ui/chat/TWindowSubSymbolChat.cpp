@@ -6,6 +6,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatHelp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatFaceType.h"
 #include "pso/ui/chat/TWindowSubSymbolChatParts.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 TWindowSubSymbolChatFaceType::get_face_index() {
@@ -981,7 +982,7 @@ void TWindowSubSymbolChat::draw_selected_entry() {
     } else {
         n = this->symbol_index - rem;
         pos = x + y * 2;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(data->facial_parts); i++) {
             if (is_facial_part_set(inst, i) && n-- <= 0) {
                 v = data->facial_parts[i];
                 clear_facial_part(this->selected_preset, i);

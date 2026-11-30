@@ -57,6 +57,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";
@@ -277,7 +278,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     if (wait_frames < 0) {
         wait_frames = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     set_state(1);
@@ -430,7 +431,7 @@ void TObjEnePanarms::draw_shadow() {
 
 void TObjEnePanarms::set_state(s32 next) {
     this->state = next;
-    if (this->state < 0 || this->state >= 14) {
+    if (this->state < 0 || this->state >= ARRAY_COUNT(panarms_state_table)) {
         return;
     }
     destroy_handles();

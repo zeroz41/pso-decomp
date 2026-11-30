@@ -27,6 +27,7 @@
 #include "pso/player/TPlayerBattleCtrl4P.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/system/ArrayCount.h"
 
 static const ChrSelPlateLayout chr_sel_b_slot_plate_layout = { 180.0f, 38.0f, { 0xBC, 0x98, 0x36, 0x00 }, 0 };
 // Plate positions of the four entries
@@ -112,7 +113,7 @@ void TAdChrSelBSlotGC::populate_slot_entries() {
 
     if (plate->is_slot_value_ready(2)) {
         slot_gc->init_slot_entry(2, &chr_sel_b_slot_entry_position);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(chr_sel_b_slot_positions); i++) {
             player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_b_slot_positions[i]));
             if (is_character_transferred(i)) {
                 move_plate->add_plate_rect(const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_positions[i]));

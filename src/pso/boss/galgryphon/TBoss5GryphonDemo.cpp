@@ -12,6 +12,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/boss/goldragon/BossAssetVariant.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
@@ -60,7 +61,7 @@ void Boss5GryphonMotionEntry::init() {
     s32 i;
     state = 0x21;
     timer = -1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(args.words); i++) {
         args.words[i] = 0;
     }
 }

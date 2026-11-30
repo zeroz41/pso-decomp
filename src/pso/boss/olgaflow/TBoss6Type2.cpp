@@ -67,6 +67,7 @@
 #include "pso/system/ByteBlocks.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.
@@ -251,7 +252,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     move_target.heading = rotation.y;
     VecCopy(&move_target.position, &position);
     action_flags = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(action_history); i++) {
         action_history[i] = 0;
     }
     berserk = 0;
@@ -739,7 +740,7 @@ void TBoss6Type2::set_action_state(s32 action) {
     const TBoss6Type2BattleAction *entry;
     TBoss6Type2BattleHandler handler;
     action_state = action;
-    for (i = 31; i > 0; i--) {
+    for (i = ARRAY_COUNT(action_history) - 1; i > 0; i--) {
         action_history[i] = action_history[i - 1];
     }
     action_history[0] = action_state;
@@ -1251,7 +1252,7 @@ void TBoss6Type2::update_collision_bodies() {
     Vec *base;
     CollisionBody *e;
     if (this->bodies != NULL) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(boss6_type2_collision_body_nodes); i++) {
             const CollisionBodyNode *t;
             e = &this->bodies[i];
             t = &boss6_type2_collision_body_nodes[i];
@@ -1354,7 +1355,7 @@ void TBoss6Type2::apply_rock_hits_to_players() {
     TObjChara *p;
     s32 v;
     range = 10.0f;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Type2::player_hit_rock_indices); i++) {
         rock = &this->node_positions[TBoss6Type2::player_hit_rock_indices[i]];
         TBoss6Rock::break_rocks_in_radius(rock, 10.0f);
         if (!(rock->y - this->position.y > range)) {
@@ -1682,7 +1683,7 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
         return;
     }
     avail = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(avail_tbl); i++) {
         avail_tbl[i] = 0;
         if (!TBoss6Rock::is_rock_state_2(i)) {
             avail_tbl[i] = 1;
@@ -1700,12 +1701,12 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
     j = 0;
     for (k = 0; k < cnt; k++) {
         j += step;
-        if (j >= 32) {
+        if (j >= ARRAY_COUNT(avail_tbl)) {
             j = 0;
         }
         while (avail_tbl[j] == 0) {
             j++;
-            if (j >= 32) {
+            if (j >= ARRAY_COUNT(avail_tbl)) {
                 j = 0;
             }
         }
@@ -1848,7 +1849,7 @@ s32 TBoss6Type2::should_use_dpb() {
             return 0;
         }
         i++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(boss6_type2_hit_check_value_table));
     return dpb_damage_threshold <= get_hit_count() ? 1 : 0;
 }
 
@@ -1890,7 +1891,7 @@ void TBoss6Type2::update_leg_ground_effects() {
             spawn_particle_slot(e->particle_slot);
         }
         i++;
-    } while (i < 6);
+    } while (i < ARRAY_COUNT(boss6_type2_leg_effect_table));
 }
 
 void TBoss6Type2::reset_lower_contact() { lower_contact_index = -1; }
@@ -2184,7 +2185,7 @@ void TBoss6Type2::update_footstep_effects() {
 
 void TBoss6Type2::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 14; i++) particle_emitters[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) particle_emitters[i] = 0;
 }
 
 void TBoss6Type2::init_parts() {
@@ -2192,7 +2193,7 @@ void TBoss6Type2::init_parts() {
     do {
         destroy_part(i);
         i++;
-    } while (i < 14);
+    } while (i < ARRAY_COUNT(particle_emitters));
 }
 
 void TBoss6Type2::update_part_positions() {
@@ -2208,7 +2209,7 @@ void TBoss6Type2::update_part_positions() {
             particle_emitters[i]->set_position(&v);
         }
         i++;
-    } while (i < 14);
+    } while (i < ARRAY_COUNT(TBoss6Type2::particle_attachment_table));
 }
 
 void TBoss6Type2::spawn_particle_slot(s32 slot) {

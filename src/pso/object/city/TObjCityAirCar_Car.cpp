@@ -35,6 +35,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 // Deferred TU: code is generated last-defined-first, so the functions are written in
@@ -77,7 +78,7 @@ void measure_traffic_path_lengths(void) {
   NJS_MOTION *m;
   s32 i;
   s32 j;
-  for (i = 0; i < 5; i++)
+  for (i = 0; i < ARRAY_COUNT(city_traffic_path_motion_index_table); i++)
   {
     m = get_city_common_motion(city_traffic_path_motion_index_table[i]);
     f32 frame;
@@ -107,7 +108,7 @@ void measure_traffic_path_lengths(void) {
   if (city_air_car_model_resource != 0)
   {
     city_air_car_model_handle = get_city_season_texlist(2);
-    for (j = 0; j < 5; j++)
+    for (j = 0; j < ARRAY_COUNT(city_traffic_car_chunk_index_table); j++)
     {
       air_car_buffer_pair_table[j] = new StripBufferPair(city_air_car_model_resource->models[city_traffic_car_chunk_index_table[j]].model, 1);
     }
@@ -153,8 +154,8 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
     m_name = TObjCityAirCar_Ctrl::class_name;
     pad_1C = 0;
     pad_20 = 0.0f;
-    rare_car_counter = 0x14;
-    for (i = 0; i < 5; i++) {
+    rare_car_counter = 20;
+    for (i = 0; i < ARRAY_COUNT(lanes); i++) {
         lane = &lanes[i];
         lane->timer = 0;
         lane->count = 0;
@@ -180,7 +181,7 @@ void TObjCityAirCar_Ctrl::run_task() {
     s32 type;
     f32 speed;
     TObjCityAirCar_Car *last;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(lanes); i++) {
         r = &lanes[i];
         count = r->count;
         timer = r->timer;

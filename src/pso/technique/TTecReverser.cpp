@@ -20,6 +20,7 @@
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -144,7 +145,7 @@ TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(pa
     s32 i;
     m_timer = 0;
     VecCopy(&m_pos, &chara->body_center);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(revival_particle_table); i++) {
         if (i == 0) {
             Vec v;
             VecCopy(&v, &m_pos);

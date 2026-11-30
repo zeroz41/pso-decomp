@@ -12,6 +12,7 @@
 #include "pso/audio/AiffHeader.h"
 #include "pso/system/FourCC.h"
 #include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 // The RIFF chunk ids parse_wav_header_info scans a WAVE header for.
 const char *wav_fmt_chunk_id = "fmt ";
@@ -85,7 +86,7 @@ s32 audio_stream_get_output_samples(AudioStreamInputState *st) {
 
 void process_audio_stream_inputs(void) {
     s32 i;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(audio_stream_input_pool); i++) {
         if ((s32)audio_stream_input_pool[i].in_use == 1) {
             process_audio_stream_input(&audio_stream_input_pool[i]);
         }
@@ -301,12 +302,12 @@ AudioStreamInputState *alloc_audio_stream_state(SjRingBuffer *source, s32 channe
     u8 *buffer;
     SjRingBuffer *ring = rings[0];
     s32 size;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(audio_stream_input_pool); i++) {
         if (audio_stream_input_pool[i].in_use == 0) {
             break;
         }
     }
-    if (i == 0x10) {
+    if (i == ARRAY_COUNT(audio_stream_input_pool)) {
         return NULL;
     }
     st = &audio_stream_input_pool[i];

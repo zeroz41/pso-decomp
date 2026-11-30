@@ -22,6 +22,7 @@
 #include "pso/render/TextureLoad.h"
 #include "pso/system/FileExtension.h"
 #include "pso/system/FourCC.h"
+#include "pso/system/ArrayCount.h"
 
 
 LAYOUT_ASSERT(BmlModelLoadRequestSize, sizeof(BmlModelLoadRequest) == 0x18);
@@ -779,7 +780,7 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
     s32 i;
     resource->reset();
     resource->flags = kind;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < ARRAY_COUNT(resource->handles); i++) {
         resource->handles[i] = 0;
     }
     resource->callback = on_loaded;

@@ -55,6 +55,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/map/FloorArea.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -218,7 +219,7 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
         body = player->bodies;
         if (body == NULL || !(body->flags & 0x20000)) continue;
         if (xyz_distance(&entered->center, &player->position) <= radius) continue;
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < ARRAY_COUNT(dark_falz_push_zone_table); j++) {
             other = &dark_falz_push_zone_table[j];
             other_radius = dark_falz_push_zone_table[j].radius;
             if (j != zone && !(xyz_distance(&player->position, &other->center) > other_radius)) {
@@ -234,7 +235,7 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
                 break;
             }
         }
-        if (j != 3) {
+        if (j != ARRAY_COUNT(dark_falz_push_zone_table)) {
             v.x = v.x * spread;
             v.z = v.z * spread;
             v.y = 7.5f;
@@ -385,7 +386,7 @@ void TBoss4DarkFalz::send_action_packet(s32 arg) {
 }
 
 void TBoss4DarkFalz::change_state(s32 state) {
-    if (state < 0 || state >= 16) {
+    if (state < 0 || state >= ARRAY_COUNT(dark_falz_state_table)) {
         return;
     }
     if (state_index != -1) {

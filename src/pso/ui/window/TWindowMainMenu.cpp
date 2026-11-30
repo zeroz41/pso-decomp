@@ -61,6 +61,7 @@ extern const f32 main_menu_help_message_size[2] = {206.0f, 140.0f};
 #include "pso/ui/window/TWindowSubShortCut.h"
 #include "pso/ui/window/TWindowSubInformationBoard.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
+#include "pso/system/ArrayCount.h"
 
 
 int test_keyboard_card_flag4(s32 client_id) { return test_card_flag(client_id, 4); }
@@ -76,7 +77,7 @@ TWindowMainMenu::TWindowMainMenu(TObject *parent, s32 client) : TObject(parent) 
     submenu_depth = 0;
     selected_slot = 0;
     description_item_id = 0x1F;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(slots); i++) {
         slots[i].first = 0;
         slots[i].second = 0;
         slots[i].entries = NULL;

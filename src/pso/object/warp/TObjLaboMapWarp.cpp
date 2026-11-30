@@ -80,6 +80,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 city_main_warp_enabled_destinations;
@@ -355,10 +356,10 @@ TObjCityMainWarp::TObjCityMainWarp(TObject *parent, ObjectSetData *set_data) : T
     m_name = class_name;
     warp_range = 25.0f;
     frame = 0.0f;
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
         episode1_menu_destinations[i] = 0;
     }
-    for (j = 0; j < 17; j++) {
+    for (j = 0; j < ARRAY_COUNT(episode2_menu_destinations); j++) {
         episode2_menu_destinations[j] = 0;
     }
     if (is_split_screen() == 1) {
@@ -400,21 +401,21 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
         city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     }
     if (get_episode() == EPISODE_1) {
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             episode1_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode1_menu_destinations[n++] = i;
             }
         }
     } else {
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             episode2_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode2_menu_destinations[n++] = i;
             }
@@ -435,7 +436,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                     }
                 }
             } else {
-                for (j2 = 0, k2 = 0; j2 < 17; j2++) {
+                for (j2 = 0, k2 = 0; j2 < ARRAY_COUNT(episode2_city_warp_text_ids); j2++) {
                     if (city_main_warp_visible_destination_mask & (1 << j2)) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k2);

@@ -61,6 +61,7 @@
 #include "pso/render/MaterialShadeFade.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
@@ -220,7 +221,7 @@ void TObjEneDf2Bringer::load_resources() {
     ids[1] = 0x1A;
     ids[2] = 0x1E;
     ids[3] = 0x1E;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(offs); i++)
     {
       offs[i].x = 0.0f;
       offs[i].y = 0.0f;
@@ -317,10 +318,10 @@ void TObjEneDf2Bringer::init_enemy() {
     this->status_flags = 0;
     this->status_flags |= 1;
     this->body_fade.reset_obstruction_fade();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
         this->renderFadeStates[i].activate_and_dispatch();
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->node_points); i++) {
         VecCopy(&this->node_points[i], &this->position);
     }
     this->twist_angle = 0;
@@ -1377,7 +1378,7 @@ void TObjEneDf2Bringer::render() {
         texlist->textures[1].texture = saved_texture;
         return;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_points); i++) {
         VecCopy(&node_points[i], &body_center);
     }
 }

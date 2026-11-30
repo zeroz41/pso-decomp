@@ -13,6 +13,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const u32 input_button_mask_table[14] = {
     0x10, 0x20, 0x40, 0x80, 0x100000, 0x200000, 0x400000, 0x800000,
@@ -45,7 +46,7 @@ void clear_controller_reset_request() { controller_reset_requested = 0; }
 
 s32 any_pad_input_active() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.sources); i++) {
         PadSlot *slot = controller_input_state.sources[i];
         if (slot->pressed != 0 || slot->trigR >= 10 || slot->trigL >= 10 || slot->stickX >= 10 || slot->stickX <= -10 || slot->stickY >= 10 || slot->stickY <= -10) {
             return 1;
@@ -220,12 +221,12 @@ void update_pad_recalibration(void) {
     s32 i;
     s32 j;
     u32 channels[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
         if ((controller_input_state.controllers[i].buttons & 0x40A) == 0x40A) {
             pad_recalibration_hold_frames[i]++;
             if (15.0 == (f64)pad_recalibration_hold_frames[i]) {
                 controller_reset_requested = 1;
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(channels); j++) {
                     PADRecalibrate(channels[j]);
                 }
             } else if ((f64)pad_recalibration_hold_frames[i] > 15.0) {
@@ -235,7 +236,7 @@ void update_pad_recalibration(void) {
             pad_recalibration_hold_frames[i] = 0;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
         if ((controller_input_state.controllers[i].buttons & 0x608) == 0x608) {
             pad_recalibration_counters[i]++;
             if ((f32)pad_recalibration_counters[i] >= 9.0e1f) {
@@ -248,7 +249,7 @@ void update_pad_recalibration(void) {
     }
     if (check_reset_button() != 0) {
         controller_reset_requested = 1;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < ARRAY_COUNT(channels); j++) {
             PADRecalibrate(channels[j]);
         }
     }
@@ -303,7 +304,7 @@ void controller_stuff(void) {
                 sources = controller_physical_port_bank.sources;
                 state = &controller_physical_port_bank;
             }
-            for (i = 0; i < 4; pad++, i++) {
+            for (i = 0; i < ARRAY_COUNT(state->source_status); pad++, i++) {
                 slot = *sources++;
                 if (state->source_status[i] == 1) {
                     previous = pad->buttons;
@@ -412,7 +413,7 @@ void controller_stuff(void) {
                     pad->cstick_y = controller_default_pad_state.substickY;
                     pad->stick_angle = 0;
                     pad->stick_magnitude = 0.0f;
-                    for (j = 0; j < 14; j++) {
+                    for (j = 0; j < ARRAY_COUNT(pad->hold_frames); j++) {
                         pad->hold_frames[j] = 0;
                     }
                     pad->held_with_sticks = 0;
@@ -443,7 +444,7 @@ void bind_controller_devices(void) {
     status = controller_input_state.source_status;
     devices = controller_device_id_table;
     bank_status = controller_physical_port_bank.source_status;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_physical_port_bank.source_status); i++) {
         slot = get_pad_slot(*devices++);
         if (*slot->conn & 1) {
             *bank_sources++ = slot;
@@ -455,7 +456,7 @@ void bind_controller_devices(void) {
     }
     devices = controller_device_id_table;
     if (is_split_screen()) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(controller_device_id_table); i++) {
             slot = get_pad_slot(*devices++);
             if (*slot->conn & 1) {
                 *sources++ = slot;
@@ -467,7 +468,7 @@ void bind_controller_devices(void) {
         }
     } else {
         count = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(controller_device_id_table); i++) {
             slot = get_pad_slot(*devices++);
             if (slot != NULL && (*slot->conn & 1)) {
                 *sources = slot;
@@ -476,7 +477,7 @@ void bind_controller_devices(void) {
                 *status++ = 1;
             }
         }
-        for (; count < 4; count++) {
+        for (; count < ARRAY_COUNT(controller_input_state.sources); count++) {
             *sources++ = &controller_default_pad_state;
             *status++ = 0;
         }
@@ -489,7 +490,7 @@ void reset_controller_input_state(void) {
     ControllerInputContext *pad;
 
     pad = controller_input_state.controllers;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
         pad->buttons = controller_default_pad_state.held;
         pad->not_held = controller_default_pad_state.notHeld;
         pad->pressed_buttons = controller_default_pad_state.pressed;
@@ -502,7 +503,7 @@ void reset_controller_input_state(void) {
         pad->cstick_y = controller_default_pad_state.substickY;
         pad->stick_angle = 0;
         pad->stick_magnitude = 0.0f;
-        for (j = 0; j < 14; j++) {
+        for (j = 0; j < ARRAY_COUNT(pad->hold_frames); j++) {
             pad->hold_frames[j] = 0;
         }
         pad->held_with_sticks = 0;
@@ -545,7 +546,7 @@ void copy_controller_input(ControllerInputContext *destination, ControllerInputC
 
 void init_pad_state() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_recalibration_counters); i++) {
         pad_recalibration_counters[i] = 0;
     }
     controller_input_state.sources[0] = get_pad_slot(0);
@@ -555,7 +556,7 @@ void init_pad_state() {
     lbl_805D5D08 = 0;
     controller_reset_requested = 0;
     keyboard_reset_button_pressed = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_recalibration_hold_frames); i++) {
         pad_recalibration_hold_frames[i] = 0;
     }
     controller_polling_enabled = 1;
@@ -566,7 +567,7 @@ s32 ControllerInputContext::poll_key_state() {
     s32 j;
     buttons = 0;
     pressed_buttons = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_poll_key_codes); i++) {
         if (keyboard_read_input((u8)keyboard_poll_key_codes[i]) != 0) {
             buttons |= TKeyBoardControl_key_bit_table[i];
         }
@@ -584,7 +585,7 @@ s32 ControllerInputContext::poll_key_state() {
 
 void accumulate_key_bits(s32 key, u32 *buttons) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_poll_key_codes); i++) {
         if (key == (s32)keyboard_poll_key_codes[i]) {
             *buttons |= TKeyBoardControl_key_bit_table[i];
         }
@@ -716,7 +717,7 @@ s32 check_packed_flag_match(ControllerInputContext *pad, u32 mask, s32 delay, s3
         return 0;
     }
     result = 0;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(input_button_mask_table); i++) {
         if (mask & input_button_mask_table[i]) {
             elapsed = pad->hold_frames[i] - (delay + 1);
             if (elapsed >= 0 && elapsed % period == 0) {
@@ -731,7 +732,7 @@ s32 input_press_or_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 
     if (!mask) return 0;
     if (pad->pressed_with_sticks & mask) return 1;
     s32 result = 0;
-    for (int i = 0; i < 14; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(input_button_mask_table); ++i) {
         if (mask & input_button_mask_table[i]) {
             const s32 elapsed = pad->hold_frames[i] - (delay + 1);
             if (elapsed >= 0 && elapsed % period == 0) result |= 1;

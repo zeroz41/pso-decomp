@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/player/PlayerTrapCounts.h"
+#include "pso/system/ArrayCount.h"
 
 s32 PlayerSonarStock::consume(s32 amount) {
     count -= amount;
@@ -42,10 +43,10 @@ void PlayerTrapCounts::clear() {
 s32 PlayerTrapCounts::is_full(s32 level, s8 char_class) {
     s32 kind;
     s8 max;
-    for (kind = 0; kind < 4; kind++) {
+    for (kind = 0; kind < ARRAY_COUNT(counts); kind++) {
         if (kind != 2) {
             max = calc_trap_capacity(level, char_class, kind);
-            if (kind < 4 && counts[kind] < max) {
+            if (kind < ARRAY_COUNT(counts) && counts[kind] < max) {
                 return 0;
             }
         }
@@ -55,7 +56,7 @@ s32 PlayerTrapCounts::is_full(s32 level, s8 char_class) {
 
 void PlayerTrapCounts::refill(s32 level, s8 char_class) {
     s32 kind;
-    for (kind = 0; kind < 4; kind++) {
+    for (kind = 0; kind < ARRAY_COUNT(counts); kind++) {
         s8 capacity = calc_trap_capacity(level, char_class, kind);
         set_count(capacity, kind);
     }

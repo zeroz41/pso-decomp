@@ -39,6 +39,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/TSetManager.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -272,7 +273,7 @@ void TObjCollidable::send_object_state_update(QuestObjectEntry *source) {
 
 void clear_entity_table() {
     s32 i;
-    for (i = 0; i < 0x18c; i++) {
+    for (i = 0; i < ARRAY_COUNT(entity_table); i++) {
         entity_table[i] = NULL;
     }
     entity_table_count = 0;
@@ -478,7 +479,7 @@ s32 build_collision_box_corners(Vec origin, s32 facing, CollisionBody *body, Col
     box.corners[7].z = z;
     push_matrix_from(identity_matrix);
     rotate_matrix_y(0, facing);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(box.corners); i++) {
         rotate_vector_by_current_matrix(&box.corners[i], &box.corners[i]);
         vec3_add_to(&box.corners[i], &pos);
     }

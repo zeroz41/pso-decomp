@@ -3,6 +3,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/item/drop/TItemDrop.h"
+#include "pso/system/ArrayCount.h"
 
 s32 LobbyRuleSettings::get_sonar_count() {
     s32 count = sonar_count;
@@ -357,8 +358,8 @@ void LobbyRuleSettings::reset_settings_to_default() {
     set_char_level(0);
     set_time_limit(0xA);
     pad_12 = 0;
-    for (k = 0; k < 4; k++) {
-        trap_counts[k] = 0x14;
+    for (k = 0; k < ARRAY_COUNT(trap_counts); k++) {
+        trap_counts[k] = 20;
     }
     pad_0F = 0;
 }

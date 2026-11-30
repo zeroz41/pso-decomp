@@ -13,6 +13,7 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/vi.h>
 #include <dolphin/gx.h>
+#include "pso/system/ArrayCount.h"
 
 u8 video_black_pending = 1;
 
@@ -182,7 +183,7 @@ void init_projection_state(void) {
     motion_node_draw_callback = NULL;
     lbl_805D777C = 1.52590219e-05f;
     init_sin_cos_table();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(render_contexts); i++) {
         init_render_context(&render_contexts[i]);
     }
     select_render_context(0);

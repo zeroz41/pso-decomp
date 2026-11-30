@@ -67,6 +67,7 @@
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/InventoryItemList.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -196,7 +197,7 @@ u8 TObjPlayer::get_power_materials_used() { return materials.get_power_used(); }
 InventoryItemList::InventoryItemList() {
     s32 i;
     count = 0;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(items); i++) {
         items[i].init();
     }
 }
@@ -1255,7 +1256,7 @@ void G_PlaceTrap_6x83::init() {
 
 void G_PlaceTrap_6x83::send() { bswap(); send_subcommand(this); }
 
-void G_DeleteMultipleInventoryItems_6xAC::bswap() { header.bswap(); bswap_32((u32 *)&num_items); { int i; for (i = 0; i < 30; i++) { bswap_32(&item_ids.id[i]); } } }
+void G_DeleteMultipleInventoryItems_6xAC::bswap() { header.bswap(); bswap_32((u32 *)&num_items); { int i; for (i = 0; i < ARRAY_COUNT(item_ids.id); i++) { bswap_32(&item_ids.id[i]); } } }
 
 G_DeleteMultipleInventoryItems_6xAC &G_DeleteMultipleInventoryItems_6xAC::operator=(G_DeleteMultipleInventoryItems_6xAC &src) {
     copy_subcommand_header(this, &src);
@@ -1267,7 +1268,7 @@ G_DeleteMultipleInventoryItems_6xAC &G_DeleteMultipleInventoryItems_6xAC::operat
 void G_DeleteMultipleInventoryItems_6xAC::init() {
     s32 i;
     num_items = 0;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(item_ids.id); i++) {
         item_ids.id[i] = -1;
     }
     header.subcommand = 0xAC;

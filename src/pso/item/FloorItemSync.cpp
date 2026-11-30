@@ -44,6 +44,7 @@
 #include "pso/system/FileExtension.h"
 #include "pso/map/Episode.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;
@@ -124,13 +125,13 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
     s32 n;
     reset_floor_items();
     bswap_sync_item_state_header(this);
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(next_drop_number_per_floor); i++) {
         floor_item_next_sort_keys[i] = next_drop_number_per_floor[i];
     }
     for (b = 0; b != CLIENT_SLOT_COUNT; b++) {
         set_boss_buf_entry(next_item_id_per_player[b], b);
     }
-    for (i = 0; i < 0xF; i++) {
+    for (i = 0; i < ARRAY_COUNT(floor_item_count_per_floor); i++) {
         floor_item_counts_by_floor[i] = floor_item_count_per_floor[i];
     }
     k = 0;
@@ -161,13 +162,13 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
     s32 count;
     FloorItem *p;
     s32 n;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(dst->next_drop_number_per_floor); i++) {
         dst->next_drop_number_per_floor[i] = floor_item_next_sort_keys[i];
     }
     for (b = 0; b != CLIENT_SLOT_COUNT; b++) {
         dst->next_item_id_per_player[b] = get_sync_counter(b);
     }
-    for (i = 0; i < 0xF; i++) {
+    for (i = 0; i < ARRAY_COUNT(dst->floor_item_count_per_floor); i++) {
         dst->floor_item_count_per_floor[i] = floor_item_counts_by_floor[i];
     }
     d = dst->items;
@@ -439,13 +440,13 @@ FloorItem *copy_floor_item_entry(FloorItem *dst, FloorItem *src) {
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
 LAYOUT_ASSERT(SyncItemHeaderFloorCounts, offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
-    for (s32 i = 0; i < 16; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
         bswap_16((&header->next_drop_number_per_floor[i]));
     }
     for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
         bswap_32((&header->next_item_id_per_player[i]));
     }
-    for (s32 i = 0; i < 15; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(header->floor_item_count_per_floor); ++i) {
         bswap_32((&header->floor_item_count_per_floor[i]));
     }
 }

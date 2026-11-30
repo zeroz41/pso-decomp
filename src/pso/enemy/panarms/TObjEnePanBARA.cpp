@@ -56,6 +56,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
@@ -304,7 +305,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
         }
     }
     VecCopy(&shadow_position, &position);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     state = 0;
@@ -540,7 +541,7 @@ void TObjEnePanBARA::set_state(s32 next) {
         prev_state = *current;
     }
     state = next;
-    if (state < 0 || state >= 17) {
+    if (state < 0 || state >= ARRAY_COUNT(panarms_state_fn_table)) {
         return;
     }
     enter = panarms_state_fn_table[state].enter;

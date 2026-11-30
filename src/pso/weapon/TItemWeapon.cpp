@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/object/TActorLight.h"
 #include "pso/item/item_pmt.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 #include <string.h>
@@ -223,7 +224,7 @@ void TItemWeapon::create_weapon_trail_effects() {
     s32 i;
     flags = pack_weapon_trail_color(this) & 0x8FFFFFFF;
     if (effect_objects != NULL) {
-        for (i = 0; i != 4; i++) {
+        for (i = 0; i != ARRAY_COUNT(trail_start_joints); i++) {
             if (trail_start_joints[i] != -1) {
                 trails[i] = new TItemEffectWeapon(effect_objects, flags);
             }
@@ -712,7 +713,7 @@ void TItemWeapon::render_equipped() {
                 trail->render_trail();
             }
             count++;
-        } while (count != 4);
+        } while (count != ARRAY_COUNT(this->trails));
     }
 }
 void TItemWeapon::update_equipped() {
@@ -746,7 +747,7 @@ void TItemWeapon::update_equipped() {
                 TItemEffectWeapon* trail=this->trails[count];
                 if(trail) trail->update_hidden();
                 count++;
-            } while(count!=4);
+            } while(count!=ARRAY_COUNT(this->trails));
             return;
         }
         idle_count=0;
@@ -754,7 +755,7 @@ void TItemWeapon::update_equipped() {
             TItemEffectWeapon* trail=this->trails[idle_count];
             if(trail) trail->update_shown();
             idle_count++;
-        } while(idle_count!=4);
+        } while(idle_count!=ARRAY_COUNT(this->trails));
     }
 }
 

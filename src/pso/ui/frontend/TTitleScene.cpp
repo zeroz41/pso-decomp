@@ -33,6 +33,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/ArrayCount.h"
 
 
     extern int lobby_game_mode_state;
@@ -237,7 +238,7 @@ void hide_title_layers_and_release(TTitleScene *scene) {
     if (scene->overlay_layer != NULL) {
         scene->overlay_layer->disallow_rendering();
     }
-    for (s32 i = 0; i != 3; i++) {
+    for (s32 i = 0; i != ARRAY_COUNT(scene->transition_children); i++) {
         if (scene->transition_children[i] != NULL) {
             scene->transition_children[i]->queue_destruction();
             scene->transition_children[i] = NULL;
@@ -274,7 +275,7 @@ void TTitleScene::render() {  }
 void TTitleScene::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
-        for (s32 i = 0; i != 3; i++) {
+        for (s32 i = 0; i != ARRAY_COUNT(transition_children); i++) {
             if (transition_children[i] != NULL) {
                 transition_children[i]->queue_destruction();
                 transition_children[i] = NULL;

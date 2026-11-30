@@ -60,6 +60,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x38);
 
@@ -191,7 +192,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     if (set_data->wave != 0) {
         start_appear();
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();
@@ -211,13 +212,13 @@ void TObjEneGyaranzo::load_resources() {
     } else {
         gyaranzo_bml_resource = new BmlResource(5, &bm_ene_gyaranzo_resource_descriptor, 0, 0, NULL);
     }
-    for (i = 0; i < 0x16; i++) {
+    for (i = 0; i < ARRAY_COUNT(gyaranzo_model_resources); i++) {
         gyaranzo_model_resources[i] = find_model_node(gyaranzo_bml_resource->models[3].model, gyaranzo_resource_index_table[i]);
     }
-    for (i = 0; i < 0xD; i++) {
+    for (i = 0; i < ARRAY_COUNT(gyaranzo_resource_ptrs); i++) {
         gyaranzo_resource_ptrs[i] = find_model_node(gyaranzo_bml_resource->models[4].model, gyaranzo_resource_index_table[i]);
     }
-    for (i = 0; i < 0xD; i++) {
+    for (i = 0; i < ARRAY_COUNT(gyaranzo_resource_ptrs); i++) {
         gyaranzo_resource_ptrs[i]->sibling = NULL;
     }
     gyaranzo_broken_node25 = find_model_node(gyaranzo_bml_resource->models[3].model, 0x19);
@@ -747,10 +748,10 @@ void TObjEneGyaranzo::spawn_missile_volley() {
         GyaranzoMissileLaunch high_left = { &pos, -0x1000, rotation.y + 0x800, 1024.0f, 3.0f, 0.0f };
         GyaranzoMissileLaunch low_left = { &pos, -ANGLE_DEGREES(45), rotation.y + 0x800, 2048.0f, 10.0f, 0.4f };
         GyaranzoMissileLaunch high_right = { &pos, -0x1000, rotation.y - 0x800, 1024.0f, 3.0f, 0.0f };
-        GyaranzoMissileLaunch low_right = { &pos, -0x2000, rotation.y - 0x800, 2048.0f, 10.0f, 0.4f };
-        u16 ids[4] = { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF };
+        GyaranzoMissileLaunch low_right = { &pos, -ANGLE_DEGREES(45), rotation.y - 0x800, 2048.0f, 10.0f, 0.4f };
+        u16 ids[4] = { NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID };
         s32 order[4] = { 0, 3, 1, 2 };
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(ids); i++) {
             ids[i] = target_ids[order[i]];
         }
         get_anim_node_position(0x10, &pos);
@@ -837,31 +838,31 @@ void TObjEneGyaranzo::select_targets() {
             best = n;
         }
         n++;
-        if (n >= 4) break;
+        if (n >= ARRAY_COUNT(TObjGyaranzoMissile_target_slots)) break;
     }
     {
         EnemyTargetCandidate def = { NO_ENTITY_ID, 0.0f };
         switch (n) {
         case 0:
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
                 TObjGyaranzoMissile_target_slots[i].copy_from(&def);
             }
             break;
         case 2:
-            for (i = n; i < 4; i++) {
+            for (i = n; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
                 TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[i % n]);
             }
             break;
         default:
-            for (i = n; i < 4; i++) {
+            for (i = n; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); i++) {
                 TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[best]);
             }
             break;
         }
     }
     target_count = n;
-    for (i = 0; i < 3; i++) {
-        for (j = i + 1; j < 4; j++) {
+    for (i = 0; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots) - 1; i++) {
+        for (j = i + 1; j < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); j++) {
             if (TObjGyaranzoMissile_target_slots[i].distance_squared > TObjGyaranzoMissile_target_slots[j].distance_squared) {
                 EnemyTargetCandidate tmp;
                 tmp.copy_from(&TObjGyaranzoMissile_target_slots[i]);
@@ -870,7 +871,7 @@ void TObjEneGyaranzo::select_targets() {
             }
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(target_ids); i++) {
         target_ids[i] = TObjGyaranzoMissile_target_slots[i].id;
     }
 }

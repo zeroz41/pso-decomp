@@ -2,6 +2,7 @@
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
@@ -735,7 +736,7 @@ TObjEneEpsilonGuard::TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *bo
     init_model_and_state();
     set_intangible();
     flags |= 0x10;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
 }

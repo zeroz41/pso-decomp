@@ -26,6 +26,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 // The mag data files TItemMag::load_data_files reads.
 extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
@@ -88,7 +89,7 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
     item = mag;
     animation_frame = 0.0f;
     transition_frame = 0.0f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_ids); i++) {
         node_ids[i] = -1;
     }
     if (0.5 < player->appearance.height) {

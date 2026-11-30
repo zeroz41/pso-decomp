@@ -6,6 +6,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include "pso/system/save/CardFileEntry.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 
 s32 take_card_read_result(s32 channel, s32 *card_detail) {
@@ -43,7 +44,7 @@ s32 request_card_read(s32 file, void *buffer, s32 length, s32 offset) {
     if (get_load_state() < 1) {
         return -1;
     }
-    if (file < 0 || file >= 100 || ((chan = card_open_files[file].channel) != 0 && chan != 1)) {
+    if (file < 0 || file >= ARRAY_COUNT(card_open_files) || ((chan = card_open_files[file].channel) != 0 && chan != 1)) {
         return -2;
     }
     if (load_request_slots[chan].kind != 0) {
@@ -109,13 +110,13 @@ s32 begin_card_file_request(s32 chan, const char *name) {
         return -4;
     }
     i = 0;
-    while (i < 100) {
+    while (i < ARRAY_COUNT(card_open_files)) {
         if (card_open_files[i].in_use == 0) {
             break;
         }
         i++;
     }
-    if (i == 100) {
+    if (i == ARRAY_COUNT(card_open_files)) {
         return -204;
     }
     card_open_files[i].in_use = 1;

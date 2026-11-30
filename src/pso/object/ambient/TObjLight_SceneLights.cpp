@@ -28,6 +28,7 @@
 #include "pso/render/TextureLoad.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -77,8 +78,8 @@ TSceneAmbientLight::~TSceneAmbientLight() {}
 void TObjLight::init_light_tables() {
     s32 i;
     s32 j;
-    for (i = 0; i < 32; i++) {
-        actor_light_table[i].id = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(actor_light_table); i++) {
+        actor_light_table[i].id = NO_ENTITY_ID;
         actor_light_table[i].direction.x = 0.0f;
         actor_light_table[i].direction.y = 0.0f;
         actor_light_table[i].direction.z = 0.0f;
@@ -91,8 +92,8 @@ void TObjLight::init_light_tables() {
         actor_light_table[i].flags = 0;
     }
     actor_light_count = 0;
-    for (j = 0; j < 8; j++) {
-        light_table[j].id = 0xFFFF;
+    for (j = 0; j < ARRAY_COUNT(light_table); j++) {
+        light_table[j].id = NO_ENTITY_ID;
         light_table[j].direction.x = 0.0f;
         light_table[j].direction.y = 0.0f;
         light_table[j].direction.z = 0.0f;
@@ -108,7 +109,7 @@ void TObjLight::init_light_tables() {
 }
 
 void register_actor_light(s32 id, TObjLight *light) {
-    if (actor_light_count < 32) {
+    if (actor_light_count < ARRAY_COUNT(actor_light_table)) {
         actor_light_table[actor_light_count].id = id;
         VecCopy(&actor_light_table[actor_light_count].direction, &light->actor_direction);
         copy_argb(&actor_light_table[actor_light_count].color, &light->actor_color);
@@ -122,8 +123,8 @@ void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
     s32 i;
     ActorLight *e;
     add = 1;
-    if (light_count < 8) {
-        for (i = 0; i < 8; i++) {
+    if (light_count < ARRAY_COUNT(light_table)) {
+        for (i = 0; i < ARRAY_COUNT(light_table); i++) {
             e = &light_table[i];
             if (id == e->id) {
                 light_table[i].id = id;
@@ -153,8 +154,8 @@ void publish_actor_light_scalars(u32 id, f32 intensity, f32 ambient) {
     s32 i;
     ActorLight *e;
     add = 1;
-    if (count < 8) {
-        for (i = 0; i < 8; i++) {
+    if (count < ARRAY_COUNT(light_table)) {
+        for (i = 0; i < ARRAY_COUNT(light_table); i++) {
             if (id == light_table[i].id) {
                 add = 0;
                 light_table[i].id = id;
@@ -317,8 +318,8 @@ TActorLightTable::~TActorLightTable() {}
 void TActorLightTable::run_task() {
     s32 i;
     s32 j;
-    for (i = 0; i < 32; i++) {
-        actor_light_table[i].id = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(actor_light_table); i++) {
+        actor_light_table[i].id = NO_ENTITY_ID;
         actor_light_table[i].direction.x = 0.0f;
         actor_light_table[i].direction.y = 0.0f;
         actor_light_table[i].direction.z = 0.0f;
@@ -330,8 +331,8 @@ void TActorLightTable::run_task() {
         actor_light_table[i].intensity = 0.0f;
         actor_light_table[i].flags = 0;
     }
-    for (j = 0; j < 8; j++) {
-        light_table[j].id = 0xFFFF;
+    for (j = 0; j < ARRAY_COUNT(light_table); j++) {
+        light_table[j].id = NO_ENTITY_ID;
         light_table[j].direction.x = 0.0f;
         light_table[j].direction.y = 0.0f;
         light_table[j].direction.z = 0.0f;
@@ -466,7 +467,7 @@ TSceneAmbientLight::TSceneAmbientLight(TObject *parent) : TSceneLight(parent) {
     submit_scene_ambient_color();
     init_stub();
     update_stub();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(light_slots); i++) {
         light_slots[i] = 0;
     }
 }
@@ -484,7 +485,7 @@ PointLight *TObjLight::alloc_light_slot() {
     s32 i;
     PointLight **slot;
     slot = light_slots;
-    for (i = 0; i < 3; slot++, i++) {
+    for (i = 0; i < ARRAY_COUNT(light_slots); slot++, i++) {
         if (*slot == NULL) {
             *slot = new PointLight(i);
             active_light_count++;
@@ -497,7 +498,7 @@ PointLight *TObjLight::alloc_light_slot() {
 void PointLight::unregister_and_free() {
     s32 i;
     PointLight **slot = light_slots;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(light_slots); i++) {
         if (*slot == this) {
             *slot = NULL;
             active_light_count--;

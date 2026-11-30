@@ -55,6 +55,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -295,7 +296,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     if (total_num > set_data->child_count) {
         total_num = set_data->child_count;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_398); i++) {
         pad_398[i] = 0;
     }
     fallen = 0;
@@ -303,17 +304,17 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     child_count = 0;
     spawned_count = 0;
     next_child_id = entity_id + 1;
-    for (i = 0; i < 6; i++) {
-        child_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(child_ids); i++) {
+        child_ids[i] = NO_ENTITY_ID;
     }
     for (i = 0; i < 2; i++) {
         VecCopy(&attachment_points[i], &position);
     }
     attachment_points[1].y += 25.0f;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(carry_origins); i++) {
         VecCopy(&carry_origins[i], &position);
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     height_offset = 0.0f;
@@ -935,7 +936,7 @@ s32 TObjEneBm3FlyNest::has_free_attack_slot(u16 id) {
 
 void TObjEneBm3FlyNest::remove_child(TObjEneBm3Fly *child) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(child_ids); i++) {
         if (find_entity_by_id(child_ids[i]) == child) {
             child_count--;
             child_ids[i] = child_ids[child_count];

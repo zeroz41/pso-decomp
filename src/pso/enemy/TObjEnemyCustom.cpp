@@ -32,6 +32,7 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The whole unit is built with deferred inlining, so the compiler emits the
 // functions in reverse order: the last function here sits first in the DOL.
@@ -550,7 +551,7 @@ u16 TObjEnemyCustom::pick_random_nearby_player(f32 radius) {
         }
         if (xz_distance_squared(&entity->body_center, &body_center) < radius_sq) {
             candidates[found++] = i;
-            if (found >= 32) {
+            if (found >= ARRAY_COUNT(candidates)) {
                 break;
             }
         }

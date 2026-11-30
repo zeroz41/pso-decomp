@@ -4,6 +4,7 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/math/BoxCollision.h"
 #include "pso/render/GinjaDrawUtil.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma push
 #pragma fp_contract off
@@ -67,7 +68,7 @@ s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
         f32 edgeT;
         f32 toEdgeZ;
         f32 startZ;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(normals); i++) {
             s32 *face = faces.v[i];
             Vec *normal = &normals[i];
             normal->x = -((corners[face[1]].y - corners[face[0]].y) * (corners[face[2]].z - corners[face[0]].z) - (corners[face[1]].z - corners[face[0]].z) * (corners[face[2]].y - corners[face[0]].y));
@@ -78,7 +79,7 @@ s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
             normal->y *= normalScale;
             normal->z *= normalScale;
         }
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(normals); i++) {
             s32 faceHit = 1;
             Vec *normal = &normals[i];
             s32 *face = faces.v[i];

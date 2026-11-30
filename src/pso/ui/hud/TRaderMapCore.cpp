@@ -72,6 +72,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/map/Episode.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
@@ -281,7 +282,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     player_marker_model = init_map_ptr(&countdown, 2);
     square_marker_model = init_map_ptr(&countdown, 0);
     wide_marker_model = init_map_ptr(&countdown, 1);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(radar_map_view_state); i++) {
         g = &radar_map_view_state[i].camera;
         init_ninja_camera(g);
         g->py = radar_camera_height_default;
@@ -294,7 +295,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     viewport.screen_height = 480.0f;
     viewport.center_x = 544.0f;
     viewport.center_y = 140.0f;
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
         player_marker_records[j].position.z = 0.0f;
         player_marker_records[j].position.y = 0.0f;
         player_marker_records[j].position.x = 0.0f;
@@ -790,7 +791,7 @@ void TRaderMapCore::draw_player_markers() {
         }
         i += 1;
         marker++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(player_marker_records));
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     copy_argb(&model_material_color, &saved_model_draw_color);
@@ -910,17 +911,17 @@ void TRaderMapCore::gather_player_markers() {
     }
     switch (zoom_state) {
     case 0:
-        for (s32 j = 0; j < 4; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 22.0f;
         }
         break;
     case 1:
-        for (s32 j = 0; j < 4; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 22.0f;
         }
         break;
     case 2:
-        for (s32 j = 0; j < 4; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 15.4f;
         }
         break;
@@ -1038,7 +1039,7 @@ s32 minimap_render_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
     u8 pad[0x10];
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1063,7 +1064,7 @@ s32 add_radar_scaled_marker(Vec *pos, s32 color, s16 kind, s32 flags, f32 scale)
     Vec v;
     u8 pad[0x10];
     RadarDot *d;
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1087,7 +1088,7 @@ s32 add_radar_scaled_marker(Vec *pos, s32 color, s16 kind, s32 flags, f32 scale)
 s32 add_radar_scaled_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags, f32 scale) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1111,7 +1112,7 @@ s32 add_radar_scaled_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags, f32
 // between pan_horizontal's and add_radar_scaled_gate's). It gives every player marker the scale
 // that the constructor and gather_player_markers (map modes 0 and 1) store. Name inferred.
 void TRaderMapCore::reset_marker_scale() {
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(player_marker_records); i++) {
         player_marker_records[i].scale = 22.0f;
     }
 }

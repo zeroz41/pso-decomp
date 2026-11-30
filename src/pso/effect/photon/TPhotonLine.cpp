@@ -13,6 +13,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TPhotonLine::class_name = "TPhotonLine";
 
@@ -86,8 +88,8 @@ TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id
     init_collision_body_parts(this, photon_line_collision_body_part, 1);
     refresh_collision_body_centers();
     register_object_by_id();
-    for (i = 0; i < 10; i++) {
-        hit_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
+        hit_ids[i] = NO_ENTITY_ID;
     }
     hit_count = 0;
 }

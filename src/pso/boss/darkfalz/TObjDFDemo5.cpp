@@ -19,6 +19,7 @@
 #include "pso/system/vector.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
@@ -46,7 +47,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type3_model_ids); i++) {
         id = boss4_type3_model_ids[i];
         parts[i].model = get_bml_model(res, id);
         parts[i].texlist = get_bml_texlist(res, id);
@@ -56,7 +57,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     parts[3].texlist = get_bml_texlist(res, 1);
     parts[3].motion = get_bml_motion(res, 0x23);
     frame = -0.5f;
-    for (s32 j = 0; j < 5; j++) {
+    for (s32 j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
     activate_camera_mode(5);
@@ -82,7 +83,7 @@ TObjDFDemo5::~TObjDFDemo5() {
         ModelNodePositionCapture::destroy(node_list1);
         node_list1 = NULL;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;

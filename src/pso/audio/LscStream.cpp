@@ -5,6 +5,8 @@
 #include "pso/audio/SjRingBuffer.h"
 #include "pso/audio/AdxStreamRuntime.h"
 #include "pso/network/TLobby.h"
+#include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 void (*lsc_queue_empty_callback)(void *, void *);
 void *lsc_queue_empty_object;
@@ -51,12 +53,12 @@ s32 lsc_get_stream_progress(LscStream *lsc_stream, s32 stream_id) {
         lsc_log_printf("E0003: Illigal parameter lsc=NULL");
         return 0;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(lsc_stream->entries); i++) {
         if (lsc_stream->entries[i].stream_id == stream_id) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(lsc_stream->entries)) {
         lsc_log_printf("E0012: Can not find stream ID =%d");
         return 0;
     }
@@ -69,12 +71,12 @@ s32 lsc_get_stream_status(LscStream *lsc_stream, s32 stream_id) {
         lsc_log_printf("E0003: Illigal parameter lsc=NULL");
         return -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(lsc_stream->entries); i++) {
         if (lsc_stream->entries[i].stream_id == stream_id) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(lsc_stream->entries)) {
         lsc_log_printf("E0012: Can not find stream ID =%d");
         return -1;
     }
@@ -87,12 +89,12 @@ char *lsc_get_stream_filename(LscStream *lsc_stream, s32 stream_id) {
         lsc_log_printf("E0003: Illigal parameter lsc=NULL");
         return 0;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(lsc_stream->entries); i++) {
         if (lsc_stream->entries[i].stream_id == stream_id) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(lsc_stream->entries)) {
         lsc_log_printf("E0012: Can not find stream ID =%d");
         return 0;
     }
@@ -108,7 +110,7 @@ s32 lsc_get_queued_stream_id(LscStream *lsc_stream, s32 ordinal) {
         lsc_log_printf("E0009: Illigal parameter no=%d");
         return -1;
     }
-    return lsc_stream->entries[(lsc_stream->read_index + ordinal) % 16].stream_id;
+    return lsc_stream->entries[(lsc_stream->read_index + ordinal) % ARRAY_COUNT(lsc_stream->entries)].stream_id;
 }
 
 s32 lsc_get_queued_stream_count(LscStream *stream) {
@@ -131,7 +133,7 @@ void lsc_poll_all(void) {
     u8 lock[8];
     s32 i;
     lsc_interrupt_lock_enter(lock);
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(lsc_slot_table); i++) {
         if ((s32)lsc_slot_table[i].in_use == 1) {
             lsc_poll(&lsc_slot_table[i]);
         }
@@ -219,15 +221,15 @@ s32 lsc_enqueue_range(LscStream *lsc_stream, const char *filename, s32 open_mode
         lsc_log_printf("E0003: Illigal parameter lsc=NULL");
         return -1;
     }
-    if (lsc_stream->queued_count >= 16) {
+    if (lsc_stream->queued_count >= ARRAY_COUNT(lsc_stream->entries)) {
         return -1;
     }
     if (filename == 0) {
         lsc_log_printf("E0011: Illigal parameter fname=%s", filename);
         return -1;
     }
-    prev = lsc_stream->entries[(lsc_stream->write_index + 15) % 16].stream_id;
-    if (prev == 0x7FFFFFFF) {
+    prev = lsc_stream->entries[(lsc_stream->write_index + ARRAY_COUNT(lsc_stream->entries) - 1) % ARRAY_COUNT(lsc_stream->entries)].stream_id;
+    if (prev == S32_MAX) {
         id = 0;
     } else {
         id = prev + 1;
@@ -241,7 +243,7 @@ s32 lsc_enqueue_range(LscStream *lsc_stream, const char *filename, s32 open_mode
     entry->status = 0;
     entry->progress = 0;
     lsc_stream->queued_count++;
-    lsc_stream->write_index = (lsc_stream->write_index + 1) % 16;
+    lsc_stream->write_index = (lsc_stream->write_index + 1) % ARRAY_COUNT(lsc_stream->entries);
     if (lsc_stream->state == 1) {
         lsc_stream->state = 2;
     }
@@ -264,7 +266,7 @@ s32 lsc_enqueue_file(LscStream *lsc_stream, const char *filename) {
 inline LscStream *lsc_find_free_slot(void) {
     s32 i;
     LscStream *o = 0;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(lsc_slot_table); i++) {
         if ((s8)lsc_slot_table[i].in_use == 0) {
             o = (LscStream *)&lsc_slot_table[i];
             break;
@@ -325,7 +327,7 @@ LscStream *LSC_Create(SjRingBuffer *sj) {
         o->state = 0;
         o->buffer_capacity = sj->interface->get_available(sj, 0) + sj->interface->get_available(sj, 1);
         o->min_buffer_bytes = (o->buffer_capacity * 8) / 10;
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(o->entries); i++) {
             o->entries[i].status = 0;
         }
         o->in_use = 1;

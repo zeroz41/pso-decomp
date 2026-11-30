@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TChCrEffFade::class_name = "TChCrEffFade";
 
@@ -25,12 +26,12 @@ void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 a
     ColorLineVertex pts[6];
     s32 i;
     u32 c;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(pts); i++) {
         pts[i].x = scale * hexagon[i].x + center->x;
         pts[i].y = scale * hexagon[i].y + center->y;
     }
     c = (color & 0x00FFFFFF) | ((u32)(255.0f * alpha) << 24);
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(colors); i++) {
         colors[i] = c;
     }
     prim.colors = colors;

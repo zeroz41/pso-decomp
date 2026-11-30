@@ -15,6 +15,7 @@
 #include "pso/ui/window/DeferredPackets.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/map/TSetManager.h"
+#include "pso/system/ArrayCount.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -606,11 +607,11 @@ void TBoss1Dragon::load_resources() {
     for (s32 i = 0; i < 1; i++) { static_cast<player_stats **>(out)[i] = register_boss(boss1_dragon_base_param_ids[i]); }
     table = boss1_dragon_attack_param_ids;
     out = boss1_dragon_part_hp_stats;
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(boss1_dragon_part_hp_stats); i++) {
         static_cast<AttackParams **>(out)[i] = dispatch_shared_handler_b(table[i]);
     }
     for (s32 i = 0; i < 1; i++) { boss1_dragon_resistance_params[i] = register_object(boss1_dragon_register_object_ids[i]); }
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(boss1_dragon_behavior_params); i++) {
         boss1_dragon_behavior_params[i] = (Boss1DragonParams *)dispatch_shared_handler_a(boss1_dragon_behavior_param_ids[i]);
     }
     boss1_dragon_hold_mode = 0;
@@ -688,13 +689,13 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->enemy_init_validate_period(10);
     this->phase = 0;
     this->flags |= 0x100;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->breath_node_points); i++) {
         VecCopy(&this->breath_node_points[i], &this->position);
     }
     VecCopy(&this->breath_origin, &this->position);
     VecCopy(&this->breath_direction, &this->position);
     VecCopy(&this->breath_effect_position, &this->position);
-    for (i = 0; i < 0x22; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->node_positions); i++) {
         VecCopy(&this->node_positions[i], &this->position);
     }
     this->target_vector.x = (0.0f);
@@ -732,12 +733,12 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->savedZ = (0.0f);
     this->sector_count = 0;
     this->crater_count = 0;
-    for (i = 0; i < 12; i++) {
-        this->sector_radii[i] = (0.0f);
+    for (i = 0; i < ARRAY_COUNT(this->sector_radii); i++) {
+        this->sector_radii[i] = 0.0f;
     }
     this->moko_hill = new TObjBoss1MokoHill_SoloM(tl_05, &this->position, &this->rotation.y);
     this->burrow_run_count = 0;
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(this->viewFade); j++) {
         this->viewFade[j].activate_and_dispatch();
     }
     this->pad_758 = 0;
@@ -1191,12 +1192,12 @@ s32 TBoss1Dragon::select_air_fire_target(Vec *out) {
 s32 TBoss1Dragon::choose_burrow_ring_destination(Vec *out) {
     s32 idx;
     f32 r;
-    idx = (s32)floor_to_float((12.0f) * this->random_ratio());
-    if (this->sector_count < 12) {
+    idx = (s32)floor_to_float((f32)ARRAY_COUNT(this->sector_radii) * this->random_ratio());
+    if (this->sector_count < ARRAY_COUNT(this->sector_radii)) {
         this->sector_count++;
         while ((0.0f) != this->sector_radii[idx]) {
             idx++;
-            if (idx >= 12) {
+            if (idx >= ARRAY_COUNT(this->sector_radii)) {
                 idx = 0;
             }
         }
@@ -4052,13 +4053,13 @@ void TBoss1Dragon::update_fade_state(u32 reason) {
         this->clearState();
         this->beginHeightTransition();
         this->flags |= 0xE80;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->viewFade); i++) {
             this->viewFade[i].set_speed(0.005f);
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->viewFade); i++) {
             if (this->viewFade[i].decay_value_toward_floor() != 0) {
                 queue_destruction();
             }
@@ -5110,8 +5111,8 @@ void TBoss1Dragon::render() {
                     points[1] = &this->node_positions[4];
                     points[2] = &this->node_positions[5];
                     points[3] = &this->node_positions[6];
-                    for (i = 0; i < 4; i++) {
-                        if (this->is_sphere_visible(points[i], (12.0f))) {
+                    for (i = 0; i < ARRAY_COUNT(points); i++) {
+                        if (this->is_sphere_visible(points[i], 12.0f)) {
                             hit = 1;
                             break;
                         }

@@ -23,6 +23,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/item_pmt.h"
+#include "pso/system/ArrayCount.h"
 
 // The item file helpers (MallocLoadFilePrc.cpp).
 // The class name and the effect table's file name.
@@ -53,7 +54,7 @@ void TItemProShield::load_data() {
             bswap_32((u32 *)word);
             j += 1;
             word += 1;
-        } while (j < 8);
+        } while (j < ARRAY_COUNT(entry->particle_ids));
         bswap_32((u32 *)&entry->first_delay);
         bswap_32((u32 *)&entry->interval);
         bswap_32((u32 *)&entry->burst_count);

@@ -13,6 +13,8 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
@@ -57,8 +59,8 @@ TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 requi
     // of the rotation spawn_particle_effect_with_rotation reads.
     s32 effect_ids[18] = {132, 149, 175, 196, 207, 223, 225, 371, 430,
                           34, 69, 232, 332, 333, 412, 200, 244, 452};
-    s32 rotation_z[18] = {0x8000, 0, 0x8000, 0x8000};
-    if (type < 18) {
+    s32 rotation_z[18] = {ANGLE_DEGREES(180), 0, ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
+    if (type < ARRAY_COUNT(rotation_z)) {
         rotation.y = 0;
         rotation.x = 0;
         rotation.z = rotation_z[type];

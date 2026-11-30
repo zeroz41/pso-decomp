@@ -66,6 +66,7 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 s32 is_card_flag_set(s32 client_id) { return test_card_flag(client_id, 1); }
 void draw_ginja_box_tree(NJS_OBJECT *node) {
@@ -327,7 +328,7 @@ s32 CharacterSaveRecord::init_char_slot_record() {
     magic = 0xA205B064;
     bank_item_count = 0;
     bank_meseta = 0;
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < ARRAY_COUNT(bank_items); i++) {
         bank_items[i].init();
     }
     return 1;
@@ -362,7 +363,7 @@ s32 CharacterSaveRecord::find_bank_item(TItemData *item) {
         }
         i++;
         entry++;
-    } while (i < 200);
+    } while (i < ARRAY_COUNT(bank_items));
     return 0;
 }
 
@@ -380,7 +381,7 @@ s32 CharacterSaveRecord::register_in_free_room_slot(TItemData *item) {
         }
         i++;
         entry++;
-    } while (i < 200);
+    } while (i < ARRAY_COUNT(bank_items));
     return 0;
 }
 
@@ -642,7 +643,7 @@ s32 TAdSinglePlyChrSelectGC::poll_memcard_status() { return verify_system_file()
 s32 CharacterFile::has_valid_slot() {
     s32 i;
     if (this != NULL) {
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < ARRAY_COUNT(slots); i++) {
             u32 m = slots[i].record.magic;
             if (m != 0 && m != 0xA205B064) {
                 return 1;
@@ -658,7 +659,7 @@ void load_tables(int a0) { TAdSinglePlyChrSelectGC::selection_index = a0; memcpy
 
 void TAdSinglePlyChrSelectGC::free_char_data_slots(CharacterBufferTable *table) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(table->char_data); i++) {
         if (table->char_data[i] != NULL) {
             delete table->char_data[i];
         }
@@ -672,7 +673,7 @@ void TAdSinglePlyChrSelectGC::free_char_data_slots(CharacterBufferTable *table) 
 
 void TAdSinglePlyChrSelectGC::alloc_char_records(CharacterBufferTable *table) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(table->char_data); i++) {
         table->char_data[i] = new TPlyCharData;
         table->records[i] = new CharacterSaveRecord;
         memset(table->char_data[i], 0, sizeof(TPlyCharData));
@@ -695,7 +696,7 @@ s32 CharacterFile::get_checksum() { return checksum; }
 
 
 s32 CharacterFile::is_entry_valid(int i) {
-    if (i >= 7) return 0;
+    if (i >= ARRAY_COUNT(slots)) return 0;
     return slots[i].record.creation_seconds ? 1 : 0;
 }
 
@@ -1000,7 +1001,7 @@ s32 TAdSinglePlyChrSelectGC::all_players_loaded() {
     s32 i;
     u32 v;
     if (card_character_save_buffer != 0) {
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < ARRAY_COUNT(card_character_save_buffer->slots); i++) {
             v = card_character_save_buffer->slots[i].record.magic;
             if (v != 0 && v + 0x5DFB0000 != 0xB064) return 0;
         }
@@ -1011,7 +1012,7 @@ s32 TAdSinglePlyChrSelectGC::all_players_loaded() {
 
 void TAdSinglePlyChrSelectGC::refresh_char_slots() {
     s32 i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(card_character_save_buffer->slots); i++) {
         if (card_character_save_buffer->slots[i].record.magic == 0xA205B064) {
             if (card_character_save_buffer->slots[i].copy_stamp.copied == 0) {
                 init_fresh_character_slot(i);
@@ -1033,7 +1034,7 @@ s32 check_slot_a_card_save(void) {
     if (card_character_save_buffer == 0) return 0;
     if (TAdSinglePlyChrSelectGC::init_and_register(card_character_save_buffer) == 0) return 1;
     TAdPlayerLoadGC::reset_load_state(0, &serial_number);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(system_save_payload->serial_number); i++) {
         u8 b = ((u8 *)&serial_number)[i];
         u8 a = system_save_payload->serial_number[i];
         if (a != b) return 1;
@@ -1049,7 +1050,7 @@ s32 check_slot_b_card_save(void) {
     if (p == 0) return 0;
     if (TAdSinglePlyChrSelectGC::init_and_register(p) == 0) return 1;
     TAdPlayerLoadGC::reset_load_state(1, &serial_number);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(secondary_card_system_save_payload->serial_number); i++) {
         u8 b = ((u8 *)&serial_number)[i];
         u8 a = secondary_card_system_save_payload->serial_number[i];
         if (a != b) return 1;
@@ -1275,7 +1276,7 @@ s32 TAdSinglePlyChrSelectGC::copy_character_to_slot(CharacterFile *src_file, int
     dst_file->slots[dst_slot].chardata.m_stats.meseta = 0;
     dst_file->slots[dst_slot].record.bank_item_count = 0;
     dst_file->slots[dst_slot].record.bank_meseta = 0;
-    for (j = 0; j < 200; j++) {
+    for (j = 0; j < ARRAY_COUNT(dst_file->slots[0].record.bank_items); j++) {
         dst_file->slots[dst_slot].record.bank_items[j].init();
     }
     dst_file->slots[dst_slot].copy_stamp.copied = 1;
@@ -1363,7 +1364,7 @@ CardSlotSummary *get_card_slot_summary(u32 i) {
 
 void TAdSinglePlyChrSelectGC::copy_chr_slots_from_request() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(chr_select_request_buffer.card_slots); i++) {
         if (chr_select_request_buffer.card_slots[i] < 7 && chr_select_request_buffer.card_slots[i] >= 0) {
             memcpy(&card_character_save_buffer->slots[chr_select_request_buffer.card_slots[i]].chardata, chr_select_buffer_ptr_table.char_data[chr_select_request_buffer.player_ids[i]], 0x41C);
             memcpy(&card_character_save_buffer->slots[chr_select_request_buffer.card_slots[i]].record, chr_select_buffer_ptr_table.records[chr_select_request_buffer.player_ids[i]], 0x2370);
@@ -1374,16 +1375,16 @@ void TAdSinglePlyChrSelectGC::copy_chr_slots_from_request() {
 
 void copy_selected_characters(const CharacterSelectionRequest *request) {
     s32 i;
-    if (request->count <= 4) {
+    if (request->count <= ARRAY_COUNT(request->card_slots)) {
         copy_character_selection_request(&chr_select_request_buffer, request);
-        for (i = 0; i < 4; i++) {
-            memset(chr_select_buffer_ptr_table.char_data[i], 0, 0x41C);
-            memset(chr_select_buffer_ptr_table.records[i], 0, 0x2370);
+        for (i = 0; i < ARRAY_COUNT(chr_select_buffer_ptr_table.char_data); i++) {
+            memset(chr_select_buffer_ptr_table.char_data[i], 0, sizeof(*chr_select_buffer_ptr_table.char_data[i]));
+            memset(chr_select_buffer_ptr_table.records[i], 0, sizeof(*chr_select_buffer_ptr_table.records[i]));
         }
-        for (i = 0; i < 4; i++) {
-            if (request->card_slots[i] < 7 && request->player_ids[i] != -1) {
-                memcpy(chr_select_buffer_ptr_table.char_data[request->player_ids[i]], &card_character_save_buffer->slots[request->card_slots[i]].chardata, 0x41C);
-                memcpy(chr_select_buffer_ptr_table.records[request->player_ids[i]], &card_character_save_buffer->slots[request->card_slots[i]].record, 0x2370);
+        for (i = 0; i < ARRAY_COUNT(request->card_slots); i++) {
+            if (request->card_slots[i] < ARRAY_COUNT(card_character_save_buffer->slots) && request->player_ids[i] != -1) {
+                memcpy(chr_select_buffer_ptr_table.char_data[request->player_ids[i]], &card_character_save_buffer->slots[request->card_slots[i]].chardata, sizeof(*chr_select_buffer_ptr_table.char_data[request->player_ids[i]]));
+                memcpy(chr_select_buffer_ptr_table.records[request->player_ids[i]], &card_character_save_buffer->slots[request->card_slots[i]].record, sizeof(*chr_select_buffer_ptr_table.records[request->player_ids[i]]));
             }
         }
     }
@@ -2685,7 +2686,7 @@ void init_fresh_character_card(void) {
     clear_all_story_flags();
     card->bank_item_count = 0;
     card->bank_meseta = 0;
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < ARRAY_COUNT(card->bank_items); i++) {
         card->bank_items[i].init();
     }
     card->load_symbol_chat_data();
@@ -3223,7 +3224,7 @@ void TAdSinglePlyChrSelectGC::init_char_select_globals() {
     {
         s8 buf[6];
         s32 i;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(buf); i++) {
             buf[i] = 0;
         }
         lbl_80513918[0] = buf[3] | ((buf[2] << 8) | ((buf[0] << 24) | (buf[1] << 16)));

@@ -9,6 +9,7 @@
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/RenderFadeState.h"
@@ -187,7 +188,7 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjE
     attack_colliders[1] = new TObjCollidable(NULL);
     init_collision_body_parts(attack_colliders[1], &gibbles_collision_bodies[2], 1);
     fade.reset_obstruction_fade();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();

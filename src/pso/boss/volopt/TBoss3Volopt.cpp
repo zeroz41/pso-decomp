@@ -59,6 +59,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 #pragma readonly_strings on
 
 
@@ -344,7 +345,7 @@ void VoloptPhase2Message::swap() {
     s32 i;
     ((G_ClientIDHeader *)&header)->bswap();
     bswap_16((u16 *)&mode);
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(delays); i++) {
         bswap_16((u16 *)&delays[i]);
     }
 }
@@ -383,10 +384,10 @@ TBoss3Volopt::~TBoss3Volopt() {
     vol_opt_active_hit_zone = 0xFFFF;
     volopt_cage_id = NO_ENTITY_ID;
     volopt_cage_group = 0xFFFF;
-    volopt_p02_id = 0xFFFF;
-    volopt_hiraisin_id = 0xFFFF;
-    for (i = 0; i < 6; i++) {
-        volopt_target_entity_ids[i] = 0xFFFF;
+    volopt_p02_id = NO_ENTITY_ID;
+    volopt_hiraisin_id = NO_ENTITY_ID;
+    for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
+        volopt_target_entity_ids[i] = NO_ENTITY_ID;
     }
     volopt_core_id = NO_ENTITY_ID;
 }
@@ -1024,9 +1025,9 @@ void TBoss3Volopt::update_phase1() {
         }
         break;
     case 2: {
-        state_timer = 0x96;
-        start_camera_shake(0xB4, 0.03f);
-        for (i = 0; i < 6; i++) {
+        state_timer = 150;
+        start_camera_shake(180, 0.03f);
+        for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
             TObject *p01 = (TObject *)find_entity_by_id(volopt_target_entity_ids[i]);
             if (p01 != NULL) {
                 p01->pause_update();
@@ -1167,7 +1168,7 @@ void TBoss3Volopt::spawn_parts() {
 
     switch (state) {
     case 0:
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
             volopt_target_entity_ids[i] = get_part_id(i + 1);
             new TBoss3VoloptP01(this, i, volopt_target_entity_ids[i], get_part_group(i + 1));
         }
@@ -1197,7 +1198,7 @@ u16 TBoss3Volopt::find_attack_target() {
 BOOL TBoss3Volopt::are_p01s_idle() {
     s32 i;
     TBoss3VoloptP01 *p01;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
         p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
         if (p01 != NULL && !p01->is_broken() && !p01->is_mode_0()) {
             return 0;
@@ -1220,7 +1221,7 @@ BOOL TBoss3Volopt::are_p01s_broken() {
     if (core != NULL && (core->actorFlags & 0x800)) {
         return 1;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
         TBoss3VoloptP01 *p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
         if (p01 != NULL && !p01->is_broken()) {
             return 0;
@@ -1243,7 +1244,7 @@ s32 TBoss3Volopt::shuffle_p01_order() {
     s32 swap;
 
     count = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
         TBoss3VoloptP01 *p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
         if (p01 != NULL && !p01->is_broken()) {
             volopt_p01_order[count] = i;
@@ -1344,7 +1345,7 @@ void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet) {
         if (hiraisin != NULL) {
             hiraisin->start_attack();
         }
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
             TBoss3VoloptP01 *p01 = (TBoss3VoloptP01 *)find_entity_by_id(volopt_target_entity_ids[i]);
             if (p01 != NULL) {
                 p01->enter_state_machine();

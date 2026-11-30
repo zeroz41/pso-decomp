@@ -11,6 +11,7 @@
 
 #include "types.h"
 #include "pso/audio/CriSvm.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 s32 adx_expand_odd_result_flag;
@@ -109,12 +110,12 @@ AdxDecoderChannel *adx_allocate_decoder_channel(void) {
     s32 i;
     AdxDecoderChannel *c;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_decoder_channel_pool); i++) {
         if (adx_decoder_channel_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(adx_decoder_channel_pool)) {
         return NULL;
     }
     c = &adx_decoder_channel_pool[i];

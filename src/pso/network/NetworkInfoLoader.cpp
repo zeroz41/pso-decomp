@@ -13,6 +13,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/system/save/McFsGc.h"
 #include "pso/network/NetworkConfig.h"
+#include "pso/system/ArrayCount.h"
 
 extern char default_provider_name_0[];
 extern char default_provider_name_1[];
@@ -305,7 +306,7 @@ void init_network_config_defaults(void) {
     s16 i;
     memset(lobby_net_config_buffer, 0, 0x19D4);
     lobby_net_config_buffer->cnum = -1;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_net_config_buffer->a); i++) {
         lobby_net_config_buffer->a[i].pan = i;
         lobby_net_config_buffer->a[i].man = -1;
         lobby_net_config_buffer->a[i].sgn = -1;

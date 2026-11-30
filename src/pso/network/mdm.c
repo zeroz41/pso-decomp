@@ -10,6 +10,7 @@
 #include "dolphin/os.h"
 #include "dolphin/os/OSReset.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -598,7 +599,7 @@ s32 MDMATCommand(char *cmd) {
     if (memcmp(cmd, "AT", 2) != 0) {
         return -8;
     }
-    for (i = 0; i < 22; i++) {
+    for (i = 0; i < ARRAY_COUNT(modem_exi_ptr_table); i++) {
         if (memcmp(cmd + 2, modem_exi_ptr_table[i], strlen(modem_exi_ptr_table[i])) == 0) {
             return -8;
         }
@@ -945,7 +946,7 @@ s32 MDMErrorCorrectMode(s32 mode) {
     char buf[0x80];
     s32 result;
     ModemErrorCorrectModeNames names = {{"", "3", "4", "0"}};
-    if (mode <= 0 || mode > 3) {
+    if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
         return -2;
     }
     strcpy(buf, "AT+ES=");
@@ -959,7 +960,7 @@ s32 MDMCompressMode(s32 mode) {
     char buf[0x80];
     s32 result;
     ModemCompressModeNames names = {{"", "2", "1", "0", "3"}};
-    if (mode <= 0 || mode > 4) {
+    if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
         return -2;
     }
     strcpy(buf, "AT%C");
@@ -980,7 +981,7 @@ s32 MDMWaitToneMode(s32 mode) {
     char buf[0x80];
     ModemWaitToneModeNames names = {{"", "3", "4"}};
     s32 result;
-    if (mode <= 0 || mode > 2) {
+    if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
         return -2;
     }
     strcpy(buf, "ATX");

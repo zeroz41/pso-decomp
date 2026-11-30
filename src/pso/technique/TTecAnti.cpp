@@ -21,6 +21,7 @@
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -160,7 +161,7 @@ TTecAntiEff::TTecAntiEff(Vec *body_pos, Vec *ground_pos, u16 owner_id, TObject *
     s32 i;
     VecCopy(&m_body_pos, body_pos);
     VecCopy(&m_ground_pos, ground_pos);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(anti_self_effect_rows); i++) {
         AntiEmitterRow *row = &anti_self_effect_rows[i];
         TParticleCtrl *p;
         if (row->flags & 1) {

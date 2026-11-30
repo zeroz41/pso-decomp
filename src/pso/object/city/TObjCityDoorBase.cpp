@@ -47,6 +47,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_bigbeam.gj";
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_citybeam.gj";
@@ -452,13 +453,13 @@ void TObjCityDoor_Lobby::build_door_collision_triangles() {
     zero = 0.0f;
     t = collision_faces;
     three = 3.0f;
-    for (m = 0; m < 8; m++, t++) {
+    for (m = 0; m < ARRAY_COUNT(collision_faces); m++, t++) {
         f32 dz;
         f32 dx;
         sum.x = zero;
         sum.y = zero;
         sum.z = zero;
-        for (k = 0; k < 3; k++) {
+        for (k = 0; k < ARRAY_COUNT(t->vertex); k++) {
             vec3_add_to(&sum, &collision_vertices[t->vertex[k]]);
         }
         sum.x /= three;

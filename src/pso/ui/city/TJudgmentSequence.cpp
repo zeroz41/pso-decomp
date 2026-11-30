@@ -9,6 +9,7 @@
 #include "pso/ui/city/TShopJudgmentItemWindow.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TJudgmentSequence::slot_flags[4];
 TJudgmentSequence *judgment_sequence_instance;
@@ -119,14 +120,14 @@ TJudgmentSequence::TJudgmentSequence(TObject *parent, TObjPlayer *player) : TSho
 
 void TJudgmentSequence::release_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TJudgmentSequence::slot_flags); i++) {
         TJudgmentSequence::slot_flags[i] = 0;
     }
 }
 
 void TJudgmentSequence::init_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TJudgmentSequence::slot_flags); i++) {
         TJudgmentSequence::slot_flags[i] = 0;
     }
 }

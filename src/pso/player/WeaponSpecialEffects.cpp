@@ -30,6 +30,7 @@
 #include "pso/player/WeaponSpecialEffects.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};
@@ -49,7 +50,7 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
     s32 j;
     s32 k;
     s32 m;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(strikes); i++) {
         s = &strikes[i];
         s->pos.y = 100.0f + origin->y;
         if (pattern == 5 && i == 0) {
@@ -91,7 +92,7 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         }
         break;
     case 5:
-        for (m = 0; m < 14; m++) {
+        for (m = 0; m < ARRAY_COUNT(strikes); m++) {
             if (m == 0) {
                 new TTecZondeEff(tl_07, &strikes[m].pos, &strikes[m].dir, 0x14000000, 0x14, strikes[m].len, 5.0f);
             } else {
@@ -477,7 +478,7 @@ void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *
         return;
     }
     selector = weapon->get_special_selector();
-    if (selector < 41) {
+    if (selector < ARRAY_COUNT(weapon_special_effect_callbacks)) {
         WeaponSpecialEffect effect = weapon_special_effect_callbacks[selector];
         if (effect != NULL) {
             effect(player, target, pos, phase);

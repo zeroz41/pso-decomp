@@ -9,6 +9,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/Meseta.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
@@ -192,14 +193,14 @@ void TradeItemList::remove_trade_entry(u32 id) {
         return;
     }
     p = entries;
-    for (i = 0; i < 0x1F; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(entries); i++, p++) {
         if (id == p->id) {
             break;
         }
     }
     i++;
     p++;
-    while (i < 0x1F) {
+    while (i < ARRAY_COUNT(entries)) {
         if ((p->id + 0x10000) == 0xFF01) {
             break;
         }

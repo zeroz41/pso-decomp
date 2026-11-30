@@ -26,6 +26,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/GinjaDrawUtil.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 void draw_boss4_zako_entries();
@@ -164,7 +165,7 @@ s32 TBoss4Zako::queue_entry(Vec *v, s32 a, s32 b) {
     Boss4ZakoDrawBuffer *t = &boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index ^ 1];
     s32 n = t->count;
     Boss4ZakoDrawEntry *e = &t->entries[n];
-    if (n >= 0x60) {
+    if (n >= ARRAY_COUNT(t->entries)) {
         return 0;
     }
     VecCopy(&e->position, v);

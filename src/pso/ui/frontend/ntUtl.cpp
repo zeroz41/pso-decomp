@@ -7,6 +7,7 @@
 #include <dolphin/exi.h>
 #include <string.h>
 #include "pso/network/ModemRuntime.h"
+#include "pso/system/ArrayCount.h"
 #include <dolphin/exi.h>
 
 // ntUtl library banner; init_shared_memory publishes it in shared_memory_version.
@@ -163,7 +164,7 @@ s32 set_disc_error_message(s32 index, const char *message) {
     if (shared_memory_ready == 0) {
         return -1;
     }
-    if (index < 0 || index > 4) {
+    if (index < 0 || index > ARRAY_COUNT(shared_memory_disc_messages->message) - 1) {
         return -2;
     }
     memset(shared_memory_disc_messages->message[index], 0, sizeof(shared_memory_disc_messages->message[index]));

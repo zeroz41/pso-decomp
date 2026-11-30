@@ -26,6 +26,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/ShopToolStock.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TShopItemTecSequence::slot_table[4];
 extern "C" {
@@ -47,14 +48,14 @@ void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) 
 
 void TShopItemTecSequence::init_slot_table() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopItemTecSequence::slot_table); i++) {
         TShopItemTecSequence::slot_table[i] = 0;
     }
 }
 
 void TShopItemTecSequence::release_slot_table() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopItemTecSequence::slot_table); i++) {
         TShopItemTecSequence::slot_table[i] = 0;
     }
 }

@@ -16,6 +16,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 NJS_TEXNAME mc_select_cursor_texname = { "f256_memorycard_select", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST mc_select_cursor_texture_list = { &mc_select_cursor_texname, 1 };
@@ -90,7 +91,7 @@ void TAdMcSelectCursorGC::run_task() {
         cursor_alpha += 0x19;
         cursor_alpha = cursor_alpha > 0xFF ? 0xFF : cursor_alpha;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(quads); i++) {
         quads[i].x0 = 286.0f * selected_slot + 51.0f;
         quads[i].y0 = 116.0f;
         quads[i].x1 = 256.0f + quads[i].x0;
@@ -119,7 +120,7 @@ TAdMcSelectCursorGC::TAdMcSelectCursorGC(TObject *parent) : TObject(parent) {
     selection_locked = 0;
     selected_slot = 0;
     previous_slot = selected_slot;
-    for (s32 i = 0; i < 8; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(quads); i++) {
         quads[i].u0 = 0.0f;
         quads[i].v0 = 0.0f;
         quads[i].u1 = 1.0f;

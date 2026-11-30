@@ -14,6 +14,7 @@
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TItemEffShield::class_name = "TItemEffShield";
 // Per shield item index (0x53 on, every 8 indices): whether its particle is a
@@ -78,7 +79,7 @@ void TItemEffShield::run_task() {
 
 void TItemEffShield::spawn_recipe_particles() {
     s32 i;
-    for (i = 0; i != 8; i++) {
+    for (i = 0; i != ARRAY_COUNT(entry->particle_ids); i++) {
         s32 id = entry->particle_ids[i];
         if (id != -1) {
             create_oneshot_particle_emitter(&position, (Angle3 *)&rotation_x, id, 4);
@@ -142,8 +143,8 @@ void TItemEffShieldAura::run_task() {
 
 TItemEffShieldPulse::TItemEffShieldPulse(TObject *parent, u16 client_id, u8 item_index) : TObject(parent) {
     timer = 0;
-    particle_id = shield_particle_ids[(item_index - 0x53) % 8];
-    oneshot = shield_particle_oneshot[(item_index - 0x53) % 8];
+    particle_id = shield_particle_ids[(item_index - 83) % ARRAY_COUNT(shield_particle_ids)];
+    oneshot = shield_particle_oneshot[(item_index - 83) % ARRAY_COUNT(shield_particle_oneshot)];
     this->client_id = client_id;
     this->item_index = item_index;
     item_generation = get_item_system_generation();

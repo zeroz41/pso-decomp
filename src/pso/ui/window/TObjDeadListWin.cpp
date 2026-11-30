@@ -14,6 +14,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 extern const char TObjDeadListWin_class_name[] = "TObjDeadListWin";
 const char *TObjDeadListWin::class_name = TObjDeadListWin_class_name;
 __declspec(section ".data") f32 dead_list_window_position[2] = {210.0f, 100.0f};
@@ -21,7 +22,7 @@ extern const char dead_list_text_prefix[] = "\tC8";
 extern const char dead_list_name_separator[] = "\n";
 
 void TObjDeadListWin::build_dead_list_window() {
-    char text[0x44];
+    char text[68];
     s32 i;
     m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(0x3C)), (const f32 *)dead_list_window_position, 1);
     if (m_window_handle != NULL) {
@@ -31,10 +32,10 @@ void TObjDeadListWin::build_dead_list_window() {
         do {
             if (m_names[i].text[0] != 0) {
                 strcat(text, m_names[i].text);
-                if (i != 3) strcat(text, dead_list_name_separator);
+                if (i != ARRAY_COUNT(m_names) - 1) strcat(text, dead_list_name_separator);
             }
             i += 1;
-        } while (i < 4);
+        } while (i < ARRAY_COUNT(m_names));
         m_window_handle->append_line(text, (int)2);
     }
 }
@@ -63,7 +64,7 @@ void TObjDeadListWin::refresh_names() {
     s32 i;
     TObjPlayer *player;
     TObjPlayer *me;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_names); i++) {
         player = get_player_by_client_id(i);
         if (m_names[i].text[0] == 0 && player != NULL && challenge_client_died(i) != 0) {
             strncpy(m_names[i].text, player->appearance.name, 15);
@@ -96,8 +97,8 @@ TObjDeadListWin::TObjDeadListWin(TObject* parent) : TObject(parent) {
     s32 i;
     m_name = class_name;
     m_window_handle = NULL;
-    m_countdown = 0x12C;
-    for (i = 0; i < 4; i++) m_names[i].text[0] = 0;
+    m_countdown = 300;
+    for (i = 0; i < ARRAY_COUNT(m_names); i++) m_names[i].text[0] = 0;
     m_phase = 0;
 }
 

@@ -23,6 +23,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 // Written last-to-first: the unit is built with -inline off,deferred, which emits the functions
 // (and pools their constants) in reverse order.
@@ -98,7 +99,7 @@ void init_bringer_effect_tables(void) {
     f32 cs;
     angle = 0;
     v = bringer_effect_vec_table;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(bringer_effect_vec_table); i++) {
         sn = sin_table_lookup(angle);
         cs = cos_table_lookup(angle);
         v->x = sn;
@@ -112,7 +113,7 @@ void init_bringer_effect_tables(void) {
     green = floor_to_float(255.0f * (3.0517578125e-05f * rand()));
     c = (((u8)((u32)green)) << 8) | blue;
     p = bringer_effect_color_table;
-    for (j = 0; j < 12; j++) {
+    for (j = 0; j < ARRAY_COUNT(bringer_effect_color_table); j++) {
         c = ((u16)c) << 8;
         c |= (u8)((u32)floor_to_float(255.0f * (3.0517578125e-05f * rand())));
         *p = c;
@@ -143,7 +144,7 @@ void TObjEneDf2BringerRing::update_vertex_positions() {
     f32 inner = radius - 3.0f;
     Vec *src = bringer_effect_vec_table;
     TrailStripVertex *dst = vertices;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(bringer_effect_vec_table); i++) {
         f32 x = src->x;
         f32 z = src->z;
         src++;

@@ -24,6 +24,7 @@
 #include "pso/player/PlayerTaskEffects.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // One TU: apply_player_slot_status (jumptable after the TNpcPartnerSpawner vtable in .data),
 // TNpcPartnerSpawner, TObjBase::is_active, the 4-player notifiers and the
@@ -96,8 +97,8 @@ void init_partner_dialogue() {
     partner_chatter_flags = 0;
     clear_partner_dialogue_flags();
     quest_npc_visual_pending = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 6; j++) {
+    for (i = 0; i < ARRAY_COUNT(partner_dialogue_table); i++) {
+        for (j = 0; j < ARRAY_COUNT(partner_dialogue_table[0].kind); j++) {
             partner_dialogue_table[i].text[j] = 0;
             partner_dialogue_table[i].kind[j] = 0x19;
         }
@@ -496,7 +497,7 @@ void send_warp_toward_player(u16 id, const Vec *destination) {
 
 void clear_partner_dialogue_flags() {
     s32 i;
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < ARRAY_COUNT(npc_partner_dialogue_state); i++) {
         npc_partner_dialogue_state[i].text[0] = 0;
     }
 }
@@ -504,7 +505,7 @@ void clear_partner_dialogue_flags() {
 void set_partner_common_remark(s32 kind, const char *text) {
     char buf[0x40];
 
-    if (kind < 25 && strlen(text) < 53) {
+    if (kind < ARRAY_COUNT(npc_partner_dialogue_state) && strlen(text) < 53) {
         sprintf(buf, "%s", text);
         strcpy(npc_partner_dialogue_state[kind].text, buf);
     }
@@ -662,10 +663,10 @@ void apply_player_slot_status(s32 client, u32 status) {
 }
 void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
     s32 i;
-    if (player >= 4) {
+    if (player >= ARRAY_COUNT(partner_dialogue_table)) {
         return;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(partner_dialogue_table[0].kind); i++) {
         if (partner_dialogue_table[player].kind[i] == 25 || kind == partner_dialogue_table[player].kind[i]) {
             partner_dialogue_table[player].kind[i] = kind;
             partner_dialogue_table[player].text[i] = text;
@@ -675,10 +676,10 @@ void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
 }
 const char *get_partner_custom_text(s32 kind, u16 player) {
     s32 i;
-    if (player >= 4) {
+    if (player >= ARRAY_COUNT(partner_dialogue_table)) {
         return NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(partner_dialogue_table[0].kind); i++) {
         if (kind == partner_dialogue_table[player].kind[i]) {
             return partner_dialogue_table[player].text[i];
         }

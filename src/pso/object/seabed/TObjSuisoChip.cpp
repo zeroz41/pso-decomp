@@ -33,6 +33,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/player/LocalClientId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma push
@@ -252,8 +253,8 @@ TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data)
     apply_object_set_data(set_data);
     init_kind_params();
     kind = (s32)fabs_float((f32)set_params[0]);
-    if (kind > 3) {
-        kind = 3;
+    if (kind > ARRAY_COUNT(seabed_suiso_chip_collision_bodies) - 1) {
+        kind = ARRAY_COUNT(seabed_suiso_chip_collision_bodies) - 1;
     }
     init_collision_body_parts(this, &seabed_suiso_chip_collision_bodies[kind], 1);
     register_object_by_id();
@@ -268,8 +269,8 @@ void TObjSeabedSuiso_CH::init_kind_params() {
     u32 params;
 
     kind = (s32)fabs_float((f32)set_params[0]);
-    if (kind > 3) {
-        kind = 3;
+    if (kind > ARRAY_COUNT(seabed_suiso_kind_params) - 1) {
+        kind = ARRAY_COUNT(seabed_suiso_kind_params) - 1;
     }
     kind_model = TObjSeabedSuisoBrakable::get_model(seabed_suiso_kind_params[kind].model);
     if (seabed_suiso_kind_params[kind].motion != -1) {
@@ -417,8 +418,8 @@ TObjSeabedSuisoBrakable::TObjSeabedSuisoBrakable(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
     kind = (s32)fabs_float((f32)set_params[1]);
-    if (kind > 2) {
-        kind = 2;
+    if (kind > ARRAY_COUNT(seabed_suiso_brakable_collision_bodies) - 1) {
+        kind = ARRAY_COUNT(seabed_suiso_brakable_collision_bodies) - 1;
     }
     init_model();
     switch_id = set_params[0];

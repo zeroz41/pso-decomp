@@ -4,6 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <string.h>
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 #pragma pool_data off
@@ -49,7 +50,7 @@ TAdFloorLoadPrtGC::~TAdFloorLoadPrtGC() {
         origin_particle->queue_destruction();
         origin_particle = NULL;
     }
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i].particle) {
             emitters[i].particle->queue_destruction();
             emitters[i].particle = NULL;
@@ -62,7 +63,7 @@ TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
     m_name = TAdFloorLoadPrtGC::class_name;
     memset(emitters, 0, sizeof(emitters));
     origin_particle = NULL;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(floor_load_particle_positions); i++) {
         VecCopy(&emitters[i].position, &floor_load_particle_positions[i]);
         copy_xyz(&emitters[i].angles, (void *)&TAdFloorLoadPrtGC::emitter_angles[i]);
         emitters[i].particle = (TObject *)create_particle_controller_with_angles(

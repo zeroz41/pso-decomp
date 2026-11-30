@@ -60,6 +60,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 #pragma defer_codegen on
 
 
@@ -168,7 +169,7 @@ void TObjEneBm9Mericarol::load_resources() {
     lbl_805D6878 = 0;
     create_mericarol_render_texture();
     init_alt_model();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(bm9_mericarol_phase_hp_table); i++) {
         bm9_mericarol_phase_hp_table[i] = register_boss(mericarol_phase_hp_ids[i]);
         bm9_mericarol_phase_attack_table[i] = dispatch_shared_handler_b(mericarol_phase_attack_ids[i]);
         bm9_mericarol_phase_resist_table[i] = register_object(mericarol_phase_resist_ids[i]);
@@ -270,7 +271,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     mode = 0;
     dispatch_action(mode, 4);
     enable_motion_blend();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
 }

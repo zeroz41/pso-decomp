@@ -19,6 +19,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 Vec boss2_dust_points[6];
 s32 boss2_dust_rotation_table[20];
@@ -36,7 +37,7 @@ void TObjBoss2DustCtrl::init_strips() {
     s32 i;
     s32 j;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss2_dust_points); i++) {
         int a = (int)(10922.667f * (f32)i);
         f32 sine = sin_table_lookup(a);
         boss2_dust_points[i].x = 0.7f * sine;
@@ -45,13 +46,13 @@ void TObjBoss2DustCtrl::init_strips() {
     }
     {
         s32 *p = boss2_dust_rotation_table;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < ARRAY_COUNT(boss2_dust_rotation_table); i++) {
             *p++ = random_angle();
         }
     }
     {
         TrailStripVertex *o = boss2_dust_output_table;
-        for (i = 0; i < 60; i++) {
+        for (i = 0; i < ARRAY_COUNT(boss2_dust_output_table); i++) {
             o->x = 0.0f;
             o->y = 0.0f;
             o->z = 0.0f;
@@ -59,7 +60,7 @@ void TObjBoss2DustCtrl::init_strips() {
             o++;
         }
     }
-    for (j = 0; j < 10; j++) {
+    for (j = 0; j < ARRAY_COUNT(boss2_dust_random_angles); j++) {
         boss2_dust_random_angles[j] = random_angle();
     }
     TObjBoss2DustCtrl_dust_counter = 0;
@@ -90,7 +91,7 @@ void TObjBoss2DustCtrl::run_task() {
     out = boss2_dust_output_table;
     push_matrix();
     ang = boss2_dust_random_angles;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss2_dust_random_angles); i++) {
         set_matrix_identity(0);
         translate_matrix(0, 0.0f, 6.0f * sin_table_lookup(ang[i]), 0.0f);
         {
@@ -103,7 +104,7 @@ void TObjBoss2DustCtrl::run_task() {
         }
         *rot += 0x555;
         rotate_matrix_x(0, *rot++);
-        for (j = 0; j < 6; j++) {
+        for (j = 0; j < ARRAY_COUNT(boss2_dust_points); j++) {
             matrix_mult_vec(0, &boss2_dust_points[j], (Vec *)out++);
         }
     }

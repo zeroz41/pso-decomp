@@ -46,6 +46,7 @@
 #include "pso/ui/charcreate/TObjCMHexTile.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
 #include "pso/ui/charcreate/FigureRotationReset.h"
+#include "pso/system/ArrayCount.h"
 
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();
@@ -683,7 +684,7 @@ void TObjCMMainMenu::draw_root_menu() {
         for (i = 0; i < entry_count; i++) {
             k = 0;
             v = TObjCMMainMenu::get_creation_sprite_id(entries[i] + 0x8F) + 0x90;
-            for (j = 0; j < 15; j++) {
+            for (j = 0; j < ARRAY_COUNT(char_creation_root_menu_tab_table); j++) {
                 e = char_creation_root_menu_tab_table[j];
                 if (v < e) {
                     break;
@@ -1085,8 +1086,8 @@ void TObjCMAssignMenu::render() {
     idx = columns - 1;
     if (idx < 0) {
         idx = 0;
-    } else if (idx >= 10) {
-        idx = 9;
+    } else if (idx >= ARRAY_COUNT(char_creation_assign_menu_tab_positions)) {
+        idx = ARRAY_COUNT(char_creation_assign_menu_tab_positions) - 1;
     }
     base = char_creation_assign_menu_tab_positions[idx];
     if (!(fade <= 0.33f)) {
@@ -1226,7 +1227,7 @@ void TObjCMAssignMenu::draw_assign_sprites() {
                 bit <<= 1;
                 idx++;
             }
-            if (idx < 7) draw_ui_sprite(char_creation_assign_sprite_id_table[idx], &pos, -2.4375f, a);
+            if (idx < ARRAY_COUNT(char_creation_assign_sprite_id_table)) draw_ui_sprite(char_creation_assign_sprite_id_table[idx], &pos, -2.4375f, a);
         }
     }
 }
@@ -1270,7 +1271,7 @@ TObjCMHairMenu::TObjCMHairMenu(TObject *parent) : TObject(parent) {
     count = class_appearance_table[character_display_index(appearance)].counts[4];
     active = 1;
     fade = 0.0f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(trailing); i++) {
         trailing[i] = 0;
     }
     TChCrEffTag::set_eff_tag(5);
@@ -1406,8 +1407,8 @@ void TObjCMHairMenu::render() {
     idx = count - 1;
     if (idx < 0) {
         idx = 0;
-    } else if (idx >= 10) {
-        idx = 9;
+    } else if (idx >= ARRAY_COUNT(char_creation_hair_menu_tab_positions)) {
+        idx = ARRAY_COUNT(char_creation_hair_menu_tab_positions) - 1;
     }
     base = char_creation_hair_menu_tab_positions[idx];
     if (!(fade <= 0.33f)) {
@@ -1418,7 +1419,7 @@ void TObjCMHairMenu::render() {
         }
         scl.y = 1.0f;
         pos.y = 146.0f;
-        for (s32 i = 0; i < 4; i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(hair_bar_widths); i++) {
             s32 sprite = 0;
             if (i == 0) {
                 w = r * (base - 75.0f) + 75.0f;
@@ -1539,7 +1540,7 @@ void TObjCMHairMenu::render() {
                 pts[1].x = hair_bar_corners[1].x;
                 pts[2].x = v * (hair_bar_corners[2].x - hair_bar_corners[1].x) + hair_bar_corners[1].x;
                 pts[3].x = v * (hair_bar_corners[3].x - hair_bar_corners[0].x) + hair_bar_corners[0].x;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(hair_bar_corners); j++) {
                     pts[j].y = scale * hair_bar_corners[j].y + i * step;
                 }
                 HairBarColor bar_color = hair_bar_colors[i];

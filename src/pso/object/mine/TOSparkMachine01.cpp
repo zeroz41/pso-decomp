@@ -16,6 +16,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -57,7 +58,7 @@ void TOSparkMachine01::run_task() {
         do {
             update_spark_toggle(i);
             i += 1;
-        } while (i < 4);
+        } while (i < ARRAY_COUNT(spark_timer));
         return;
     }
     spark_on[3] = 0;
@@ -76,7 +77,7 @@ void TOSparkMachine01::render() {
         set_texture_list(texlist);
         n = model->child;
         begin_effect_render();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(spark_on); i++) {
             switch (spark_on[i]) {
             case 1:
                 push_matrix();
@@ -122,7 +123,7 @@ TOSparkMachine01::TOSparkMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     view_range = 500.0f;
     model_radius = 40.0f;
     actorFlags |= 0x40000000;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(spark_timer); i++) {
         spark_timer[i] = 0.0f;
         spark_on[i] = 0;
     }

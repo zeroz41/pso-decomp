@@ -208,6 +208,7 @@
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/map/Episode.h"
 #include "pso/item/Meseta.h"
+#include "pso/system/ArrayCount.h"
 
 // ---- TLobby_80104374.cpp
 
@@ -438,7 +439,7 @@ int get_drop_flag() {  return lobby_drop_flag; }
 
 ItemCreateFunction get_tool_factory_for_item(u8 *item) {
     u8 i = item[1];
-    if (i < 0x18) {
+    if (i < ARRAY_COUNT(item_tool_factory_table)) {
         return item_tool_factory_table[i];
     }
     return TItemObject::create;
@@ -446,7 +447,7 @@ ItemCreateFunction get_tool_factory_for_item(u8 *item) {
 
 ItemCreateFunction get_weapon_factory_for_item(u8 *item) {
     u8 i = item[1];
-    if (i < 0xAA) {
+    if (i < ARRAY_COUNT(weapon_factory_table)) {
         return weapon_factory_table[i];
     }
     return create_common_weapon;

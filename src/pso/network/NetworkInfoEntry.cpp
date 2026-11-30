@@ -4,6 +4,7 @@
 #include "pso/network/NetworkInfoCodec.h"
 #include "pso/network/NetworkInfoEntry.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -23,11 +24,11 @@ s32 get_network_config_login_user(char *dst, s32 len) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->b)) {
         return -3;
     }
     if (len <= 0) {
@@ -54,11 +55,11 @@ s32 get_network_config_login_password(char *dst, s32 len) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->b)) {
         return -3;
     }
     if (len <= 0) {
@@ -87,11 +88,11 @@ s32 get_network_config_dns_server1(void *dst) {
     }
     cfg = lobby_net_config_buffer;
     i = cfg->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->a)) {
         return -3;
     }
     i = cfg->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
     memcpy(dst, &cfg->b[i].dns_server1, 4);
@@ -113,11 +114,11 @@ s32 get_network_config_dns_server2(void *dst) {
     }
     cfg = lobby_net_config_buffer;
     i = cfg->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->a)) {
         return -3;
     }
     i = cfg->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
     memcpy(dst, &cfg->b[i].dns_server2, 4);
@@ -139,11 +140,11 @@ s32 get_network_config_dial_type(u8 *dst) {
     }
     cfg = lobby_net_config_buffer;
     i = cfg->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->a)) {
         return -3;
     }
     i = cfg->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
     if (cfg->b[i].device_type != 1) {
@@ -166,11 +167,11 @@ s32 get_network_config_outside_line_number(char *dst, s32 len) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->b)) {
         return -3;
     }
     if (lobby_net_config_buffer->b[i].device_type != 1) {
@@ -200,11 +201,11 @@ s32 get_network_config_phone_number(s32 n, char *dst, s32 len) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->b)) {
         return -3;
     }
     if (n < 0 || n >= 3) {
@@ -237,11 +238,11 @@ s32 get_network_config_modem_command(char *dst, s32 len) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->b)) {
         return -3;
     }
     if (lobby_net_config_buffer->b[i].device_type != 1) {
@@ -273,11 +274,11 @@ s32 get_network_config_ip_set_type(u8 *dst) {
     }
     cfg = lobby_net_config_buffer;
     i = cfg->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->a)) {
         return -3;
     }
     i = cfg->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
     if (cfg->b[i].device_type != 4) {
@@ -302,11 +303,11 @@ s32 get_network_config_ip_address(void *dst) {
     }
     cfg = lobby_net_config_buffer;
     i = cfg->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->a)) {
         return -3;
     }
     i = cfg->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
     if (cfg->b[i].device_type != 4) {
@@ -325,9 +326,9 @@ s32 get_network_config_subnet_mask(void *dst) {
     if (get_network_config_backup_mode() == 0 && get_network_config_mode() == 1) return -5;
     NetworkInfoConfig *s = lobby_net_config_buffer; s16 i;
     i = s->cnum;
-    if (i < 0 || i >= 6) return -3;
+    if (i < 0 || i >= ARRAY_COUNT(s->a)) return -3;
     i = s->a[i].pan;
-    if (i < 0 || i >= 6) return -3;
+    if (i < 0 || i >= ARRAY_COUNT(s->b)) return -3;
     if (s->b[i].device_type != 4) return -3;
     memcpy(dst, &s->b[i].subnet_mask, 4);
     return 0;
@@ -348,11 +349,11 @@ s32 get_network_config_default_gateway(void *dst) {
     }
     s = lobby_net_config_buffer;
     i = s->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(s->a)) {
         return -3;
     }
     i = s->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(s->b)) {
         return -3;
     }
     if (s->b[i].device_type != 4) {
@@ -377,11 +378,11 @@ s32 get_network_config_pc_name(char *buf, u32 n) {
     }
     s = lobby_net_config_buffer;
     i = s->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(s->a)) {
         return -3;
     }
     i = s->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(s->b)) {
         return -3;
     }
     if (s->b[i].device_type != 4) {
@@ -408,11 +409,11 @@ s32 get_network_config_mail_name(char *buf, s32 n) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].man;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->c)) {
         return -3;
     }
     if (n <= 0) {
@@ -439,11 +440,11 @@ s32 get_network_config_mail_address(char *buf, s32 n) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].man;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->c)) {
         return -3;
     }
     if (n <= 0) {
@@ -470,11 +471,11 @@ s32 get_network_config_mail_server(char *buf, s32 n) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].man;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->c)) {
         return -3;
     }
     if (n <= 0) {
@@ -501,11 +502,11 @@ s32 get_network_config_pop_server(char *buf, s32 n) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].man;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->c)) {
         return -3;
     }
     if (n <= 0) {
@@ -532,11 +533,11 @@ s32 get_network_config_pop_id(char *buf, s32 n) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].man;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->c)) {
         return -3;
     }
     if (n <= 0) {
@@ -563,11 +564,11 @@ s32 get_network_config_pop_password(char *buf, s32 n) {
         return -5;
     }
     i = lobby_net_config_buffer->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->a)) {
         return -3;
     }
     i = lobby_net_config_buffer->a[i].man;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(lobby_net_config_buffer->c)) {
         return -3;
     }
     if (n <= 0) {
@@ -596,11 +597,11 @@ s32 get_network_config_proxy_port(u16 *out) {
     }
     s = lobby_net_config_buffer;
     i = s->cnum;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(s->a)) {
         return -3;
     }
     i = s->a[i].pan;
-    if (i < 0 || i >= 6) {
+    if (i < 0 || i >= ARRAY_COUNT(s->b)) {
         return -3;
     }
     *out = s->b[i].proxy_port;

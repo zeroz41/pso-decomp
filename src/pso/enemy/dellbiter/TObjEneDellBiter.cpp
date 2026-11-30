@@ -79,6 +79,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 player_stats *dellbiter_boss_stat_handle;
@@ -225,10 +226,10 @@ void TObjEneDellBiter::init_params() {
     VecCopy(&reflection_position, &position);
     flags |= 1;
     fade.reset_obstruction_fade();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(part_positions); i++) {
         VecCopy(&part_positions[i], &position);
     }
     part_rotation_x = 0;
@@ -1521,7 +1522,7 @@ void TObjEneDellBiter::render() {
         model_render_flags = saved_model_render_flags;
         update_primary_light();
     } else if (!is_split_screen()) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(part_positions); i++) {
             VecCopy(&part_positions[i], (const Vec *)(&body_center));
         }
     }

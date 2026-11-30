@@ -15,6 +15,7 @@
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/render/TextureState.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 
 // One node of the list ModelNodePositionCapture::create reads (node -1 ends it).
@@ -139,7 +140,7 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         spawn_particle_effect_with_flags(q, 0x13D, 0x40);
     }
     found = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fish_spawn_entry_table); i++) {
         t = &fish_spawn_entry_table[i];
         if (timer >= t->start && timer < t->end) {
             p = &effect_points[t->point];

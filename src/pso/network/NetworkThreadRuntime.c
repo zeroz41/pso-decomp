@@ -22,6 +22,7 @@
 
 
 #include "pso/network/PppBuffer.h"
+#include "pso/system/ArrayCount.h"
 
 /* The scratch bytes the configure-option readers below read a 16/32-bit or 8-bit field into. */
 u8 ppp_option_byte_buf[1];
@@ -42,12 +43,12 @@ void net_sleep_ms(s32 ms) {
     OSAlarm *alarm;
     s64 ticks;
     level = OSDisableInterrupts();
-    for (i = 0; i < 0x40; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         if (lobby_alarm_slot_table[i].active == 0) {
             break;
         }
     }
-    if (i >= 0x40) {
+    if (i >= ARRAY_COUNT(lobby_alarm_slot_table)) {
         OSRestoreInterrupts(level);
         return;
     }
@@ -68,12 +69,12 @@ void signal_alarm_queue(void *alarm) {
     s32 i;
     NetworkAlarmSlot *s;
 
-    for (i = 0; i < 0x40; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         if (&lobby_alarm_slot_table[i].alarm == alarm) {
             break;
         }
     }
-    if (i < 0x40) {
+    if (i < ARRAY_COUNT(lobby_alarm_slot_table)) {
         s = &lobby_alarm_slot_table[i];
         if (s->active != 0) {
             OSSendMessage(&s->queue, NULL, 0);

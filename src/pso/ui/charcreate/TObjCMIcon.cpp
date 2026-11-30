@@ -6,6 +6,7 @@
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 void TObjCMIcon::set_screen_position(const vec2f *pos) {
     copy_vec2(&cm_icon_screen_position, (void *)pos);
@@ -19,7 +20,7 @@ f32 TObjCMIcon::horizontal_scroll_offset;
 void TObjCMIcon::reset_icon_flags() {
     s32 i;
     CreationIconState *p = creation_icon_states;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++) {
         p->hidden = 1;
         p++;
     }
@@ -47,7 +48,7 @@ void TObjCMIcon::init_icon_table() {
         copy_icon_state(entry, &creation_initial_icon_state);
         i += 1;
         entry++;
-    } while (i < 7);
+    } while (i < ARRAY_COUNT(creation_icon_states));
     horizontal_scroll_offset = 0.0f;
 }
 
@@ -77,7 +78,7 @@ void TObjCMIcon::render() {
     f32 depth;
     f32 x0;
     e = creation_icon_states;
-    for (i = 0; i < 7; i++, e++) {
+    for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++, e++) {
         k = e->fade * e->fade;
         id = i;
         for (j = 0; j < i; j++) {
@@ -96,7 +97,7 @@ void TObjCMIcon::render() {
     set_depth_buffer_settings_1();
     set_draw_list_mask(2);
     x0 = cm_icon_screen_position.x - horizontal_scroll_offset;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(idx); i++) {
         id = idx[i];
         depth = keys[i];
         g = &icon_group_table[id];
@@ -120,7 +121,7 @@ void TObjCMIcon::run_task() {
     f32 v;
     f32 x;
     p = creation_icon_states;
-    for (i = 0; i < 7; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++, p++) {
         if (p->hidden == 0) {
             if ((p->fade += 0.16666667f) > 1.0f) {
                 p->fade = 1.0f;
@@ -136,7 +137,7 @@ void TObjCMIcon::run_task() {
     p = creation_icon_states;
     {
     s32 k;
-    for (k = 0; k < 7; k++, p++, g++) {
+    for (k = 0; k < ARRAY_COUNT(creation_icon_states); k++, p++, g++) {
         if (p->hidden == 1) {
             v = p->x - 1.0f;
             p->x = v;

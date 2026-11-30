@@ -24,6 +24,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 opening_movie_selector = 1;
@@ -61,7 +62,7 @@ s32 verify_game_file_integrity(void) {
     u32 crc;
     s32 j;
     s32 k;
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < ARRAY_COUNT(file_integrity_table); i++) {
         size = get_disc_file_size(file_integrity_table[i].file);
         if (size != file_integrity_table[i].size) {
             game_files_modified_flag = 1;

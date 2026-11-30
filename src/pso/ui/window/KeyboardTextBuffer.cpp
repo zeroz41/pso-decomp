@@ -5,6 +5,7 @@
 #include "pso/ui/Language.h"
 #include "pso/math/FloatRound.h"
 #include "pso/system/memory.h"
+#include "pso/system/ArrayCount.h"
 
 u16 keyboard_dakuten_kana_sjis[20] = {33449, 33451, 33453, 33455, 33457, 33459, 33461, 33463, 33465, 33467, 33469, 33471, 33474, 33476, 33478, 33485, 33488, 33491, 33494, 33497};
 u16 keyboard_handakuten_kana_sjis[6] = {33485, 33488, 33491, 33494, 33497, 0};
@@ -116,7 +117,7 @@ s32 KeyboardTextBuffer::make_last_char_small_kana() {
     if (c >= 0x8340) {
         c -= 0xA1;
     }
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_small_kana_sjis); i++) {
         if (c == keyboard_small_kana_sjis[i]) {
             p[-1]--;
             return 1;
@@ -166,7 +167,7 @@ s32 KeyboardTextBuffer::apply_dakuten_to_last_char() {
     if (c >= 0x8340) {
         c -= 0xA1;
     }
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_dakuten_kana_sjis); i++) {
         if (c == keyboard_dakuten_kana_sjis[i]) {
             p[-1]++;
             return 1;

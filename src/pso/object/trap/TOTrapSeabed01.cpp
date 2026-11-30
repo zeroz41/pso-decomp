@@ -49,6 +49,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *seabed_trap_model_filenames[] = {
@@ -378,7 +379,7 @@ void TOTrapSeabed01::play_sounds() {
     s32 i;
     TObjChip::copy_transform(&params, const_cast<TObjChipParams *>(&trap_seabed01_transform_params));
     params.chip.textures = trap_seabed01_texture_file;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(seabed_trap_fragment_spawns); i++) {
         fragment = &seabed_trap_fragment_spawns[i];
         VecCopy(&params.chip.pos, &fragment->pos);
         params.chip.model = get_bml_model(trap_seabed01_bml_resource, fragment->model);

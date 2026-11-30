@@ -6,6 +6,7 @@
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 // The particles the lightning technique charge spawns every 10 frames.
 u32 lightning_charge_particle_ids[3] = {0xA0, 0xA1, 0xA3};
@@ -13,7 +14,7 @@ u32 lightning_charge_particle_ids[3] = {0xA0, 0xA1, 0xA3};
 void TTecThunderCharge::run_task() {
     ++m_age;
     if (m_age % 10 == 0) {
-        for (int i = 0; i < 3; ++i) spawn_particle_effect(&m_position, lightning_charge_particle_ids[i]);
+        for (int i = 0; i < ARRAY_COUNT(lightning_charge_particle_ids); ++i) spawn_particle_effect(&m_position, lightning_charge_particle_ids[i]);
     }
     if (!m_actor->is_technique_charging()) queue_destruction();
     else if (m_age >= 180) queue_destruction();

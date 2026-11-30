@@ -25,6 +25,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"
+#include "pso/system/ArrayCount.h"
 
 
 BmlResource *dragon_ground_resource;
@@ -134,10 +135,10 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     rotation.y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     emitter = create_particle_emitter(&position, 0x40);
     attack_history = new AreaAttackHistory(4);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(hit_timers); i++) {
         hit_timers[i] = 0;
     }
-    if (TObjBoss1Crater::instance_count < 0x14) {
+    if (TObjBoss1Crater::instance_count < ARRAY_COUNT(TObjBoss1Crater::instance_list)) {
         TObjBoss1Crater::instance_list[TObjBoss1Crater::instance_count++] = this;
     }
     switch (TBoss1Dragon::isV2Mode()) {
@@ -200,7 +201,7 @@ void TObjBoss1Crater::free_resources() {  }
 void clear_boss1_crater_instances(void) {
     s32 i;
     TObjBoss1Crater::instance_count = 0;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < ARRAY_COUNT(TObjBoss1Crater::instance_list); i++) {
         TObjBoss1Crater::instance_list[i] = 0;
     }
 }

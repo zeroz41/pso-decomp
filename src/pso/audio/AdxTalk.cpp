@@ -25,6 +25,7 @@
 #include "pso/audio/CriSvm.h"
 #include "pso/audio/AdxManager.h"
 #include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 
@@ -123,7 +124,7 @@ inline void adxt_run_server(void) {
         adxt_server_stage = 1;
         process_audio_stream_inputs();
         adxt_server_stage = 2;
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
             if (adx_stream_player_pool[i].used == 1) {
                 adxt_exec_handle(&adx_stream_player_pool[i]);
             }
@@ -198,7 +199,7 @@ void adxt_exec_server(void) {
         adxt_server_stage = 1;
         process_audio_stream_inputs();
         adxt_server_stage = 2;
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
             if (adx_stream_player_pool[i].used == 1) {
                 adxt_exec_handle(&adx_stream_player_pool[i]);
             }
@@ -566,12 +567,12 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     s32 rem = size - (s32)(aligned - (uaddr)work);
     s32 i;
     s32 t;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
         if (adx_stream_player_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(adx_stream_player_pool)) {
         return NULL;
     }
     c = &adx_stream_player_pool[i];

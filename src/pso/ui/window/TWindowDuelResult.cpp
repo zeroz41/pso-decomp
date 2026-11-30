@@ -20,6 +20,7 @@
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -122,7 +123,7 @@ void TWindowDuelResult::build_stats_page() {
         vals[1] = pl->battle_score.deaths.get_total();
         vals[2] = pl->battle_score.damage_given.get_total();
         vals[3] = pl->battle_score.damage_taken.get_total();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(vals); i++) {
             a = (WindowTextEntry *)get_array_entry(i * 3 + 2);
             b = static_cast<TWindowLayoutNumber *>(get_array_entry(i * 3 + 4));
             set_default_status(a, get_localized_text_entry(0x10, i + 1));

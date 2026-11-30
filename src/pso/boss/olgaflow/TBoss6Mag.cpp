@@ -47,6 +47,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 #pragma inline_depth(1)
@@ -657,9 +658,9 @@ void TBoss6Mag::spawn_falling_rocks() {
     s32 i;
     s32 ang;
     f32 r;
-    for (i = 0; i < 3; i++) {
-        ang = rotation.y + boss6_mag_rock_spread_angles[i] + (s32)(4096.0f * (0.5f - 3.0517578e-05f * (f32)rand()));
-        r = 40.0f * (3.0517578e-05f * (f32)rand()) + 80.0f;
+    for (i = 0; i < ARRAY_COUNT(boss6_mag_rock_spread_angles); i++) {
+        ang = rotation.y + boss6_mag_rock_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
+        r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 80.0f;
         p = &pts[i];
         VecCopy(p, &node_positions[0]);
         p->x = r * sin_table_lookup(ang) + p->x;
@@ -946,7 +947,7 @@ s32 TBoss6Mag::step_angle_toward(s32 from, s32 to, s32 turn) {
 
 void TBoss6Mag::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
 }
@@ -957,7 +958,7 @@ void TBoss6Mag::update_all_parts() {
     do {
         destroy_part_object(i);
         i += 1;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(emitters));
 }
 
 void TBoss6Mag::update_state_effects() {
@@ -993,7 +994,7 @@ void TBoss6Mag::update_state_effects() {
 void TBoss6Mag::update_effect_positions() {
     s32 i;
     const TBoss6MagEmitter *table = TBoss6Mag::effect_emitter_id_table;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Mag::effect_emitter_id_table); i++) {
         Vec pos = position;
         const TBoss6MagEmitter *entry = &table[i];
         if (emitters[i] != NULL) {

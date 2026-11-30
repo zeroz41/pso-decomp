@@ -54,6 +54,7 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -936,7 +937,7 @@ void G_Attack_6x45::send() {
 
 void PartnerCounters::clear() {
     s32 i;
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < ARRAY_COUNT(count); i++) {
         count[i] = 0;
     }
 }
@@ -2284,8 +2285,8 @@ NpcPlayerView::NpcPlayerView(s32 id) {
     last_hp = -1;
     target_collider = 0;
     target_count = 0;
-    for (i = 0; i < 10; i++) {
-        targets[i].entity_id = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(targets); i++) {
+        targets[i].entity_id = NO_ENTITY_ID;
         targets[i].distance_sq = 0.0f;
     }
     obstacle_angle = 0;
@@ -2346,8 +2347,8 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     ((TObjBase *)(player))->get_room();
     VecCopy(&origin, pos);
     target_count = 0;
-    for (j = 0; j < 10; j++) {
-        targets[j].entity_id = 0xFFFF;
+    for (j = 0; j < ARRAY_COUNT(targets); j++) {
+        targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
     i = TLobby::get_game_mode();
@@ -2370,7 +2371,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
                 targets[target_count].entity_id = actor->get_entity_id();
                 targets[target_count].distance_sq = d;
                 targets[target_count].collider = c;
-                if (target_count >= 9) {
+                if (target_count >= ARRAY_COUNT(targets) - 1) {
                     break;
                 }
                 target_count++;
@@ -2390,8 +2391,8 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
 
     target_count = 0;
     found = 0;
-    for (j = 0; j < 10; j++) {
-        targets[j].entity_id = 0xFFFF;
+    for (j = 0; j < ARRAY_COUNT(targets); j++) {
+        targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
     actor = find_entity_by_id(id);
@@ -2407,7 +2408,7 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
                 targets[target_count].entity_id = actor->get_entity_id();
                 targets[target_count].distance_sq = d;
                 targets[target_count].collider = i;
-                if (target_count >= 9) {
+                if (target_count >= ARRAY_COUNT(targets) - 1) {
                     break;
                 }
                 target_count++;

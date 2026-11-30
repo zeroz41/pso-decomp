@@ -20,6 +20,7 @@
 #include "pso/render/TextureState.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 
@@ -48,7 +49,7 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
     self = this;
     self->m_name = TObjDFDemoF::name;
     archive = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(TObjDFDemoF::bml_model_id_table); i++) {
         s32 model_index = TObjDFDemoF::bml_model_id_table[i];
         motion_indices = df_demof_motion_ids;
         texture_index = model_index;
@@ -103,7 +104,7 @@ void TObjDFDemoF::render() {
             draw_model_motion(models[i], motion, frame);
         }
         i++;
-    } while (i < 3);
+    } while (i < ARRAY_COUNT(textures));
     clear_motion_packed_rotation();
     pop_matrix();
 }

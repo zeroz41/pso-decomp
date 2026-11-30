@@ -9,6 +9,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/slime/TObjEneSlime.h"
@@ -339,7 +340,7 @@ void copy_child_slot(SlimeChildSlot *dst, SlimeChildSlot *src) { *dst = *src; }
 
 void TObjEneSlime::init_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(child_slots); i++) {
         copy_child_slot(&child_slots[i], (SlimeChildSlot *)&slime_empty_child_slot);
     }
     this->spawn_slime_in_slot(0, NULL, NULL);
@@ -347,7 +348,7 @@ void TObjEneSlime::init_slots() {
 
 void TObjEneSlime::release_split_slimes() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(child_slots); i++) {
         SlimeChildSlot *s = &child_slots[i];
         if (s->state == 1) {
             if (s->slime != 0) {
@@ -361,7 +362,7 @@ void TObjEneSlime::release_split_slimes() {
 
 s32 TObjEneSlime::has_no_active_slot() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->child_slots); i++) {
         if (this->child_slots[i].state == 1) {
             return 0;
         }
@@ -401,7 +402,7 @@ s32 TObjEneSlime::spawn_slime_in_slot(s32 index, Vec *position, Vec *velocity) {
 
 void TObjEneSlime::release_child_slot(s32 id) {
     s32 i = id - entity_id - 1;
-    if (i < 0 || i >= 4 || child_slots[i].state != 1) {
+    if (i < 0 || i >= ARRAY_COUNT(child_slots) || child_slots[i].state != 1) {
         return;
     }
     child_slots[i].slime = 0;
@@ -1607,7 +1608,7 @@ void TObjEneSlimeTailAttack::draw_blob_shadows() {
     s32 angle_x;
     s32 angle_z;
     k = 10.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pose.shadows); i++) {
         Vec v = pose.shadows[i];
         Vec normal;
         v.y += k;

@@ -35,6 +35,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -201,7 +202,7 @@ void TBoss3VoloptMonitor::load_resources() {
     volopt_monitor_resources = boss3_volopt_resources;
     clear_texlist_names(&volopt_monitor_texture_table);
     psoLoadTexturePvmFile("fe_obj_vo_momitor.gvm", volopt_monitor_textures);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(volopt_monitor_screen_meshes); i++) {
         volopt_monitor_screen_meshes[i] = get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
     }
     volopt_monitor_stats = (BossStats *)register_boss(0x23);
@@ -260,8 +261,8 @@ void TBoss3VoloptMonitor::run_task() {
     }
     if (volopt_monitor_last_tick != actor_frame_tick) {
         volopt_monitor_last_tick = actor_frame_tick;
-        for (i = 0; i < 4; i++) {
-            scroll_ginja_mesh_uvs(volopt_monitor_screen_meshes[i], 0, 0x20, 0, 1);
+        for (i = 0; i < ARRAY_COUNT(volopt_monitor_screen_meshes); i++) {
+            scroll_ginja_mesh_uvs(volopt_monitor_screen_meshes[i], 0, 32, 0, 1);
             PPCSync();
         }
     }

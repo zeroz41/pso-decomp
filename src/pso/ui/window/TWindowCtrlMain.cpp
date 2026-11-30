@@ -47,6 +47,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";
@@ -384,7 +385,7 @@ void TWindowCtrlMain::reset_all(s32) {
     window_clip_out_instance = NULL;
     TWindowCtrlMain::instance = NULL;
     window_depth_order_cursor = -1.5999999f;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
         TWindowCtrlMain::viewport_states[i].init();
     }
 }
@@ -406,7 +407,7 @@ void TWindowCtrlMain::free_all_windows() {
         delete TWindowCtrlMain::screen_controller;
         TWindowCtrlMain::screen_controller = NULL;
     }
-    for (i = 5; i >= 0; i--) {
+    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
         TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
     if (TWindowCtrlMain::instance != NULL) {
@@ -430,7 +431,7 @@ TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
     if (TWindowCtrlMain::instance == NULL) {
         TWindowCtrlMain::instance = new TObject(TWindowCtrlMain::window_task_root);
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
         e = &TWindowCtrlMain::viewport_states[i];
         e->init();
         e->window_root = new TObject(TWindowCtrlMain::window_task_root);
@@ -463,7 +464,7 @@ TWindowCtrlMain::~TWindowCtrlMain() {
         delete TWindowCtrlMain::screen_controller;
         TWindowCtrlMain::screen_controller = NULL;
     }
-    for (i = 5; i >= 0; i--) {
+    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
         TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
     if (TWindowCtrlMain::instance != NULL) {

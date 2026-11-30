@@ -40,6 +40,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/network/LobbyName.h"
 #include "pso/ui/city/THunterGuildWarning.h"
+#include "pso/system/ArrayCount.h"
 
 static const char challenge_label_N[] = "N";
 static const char challenge_label_C[] = "C";
@@ -115,7 +116,7 @@ s32 challenge_set_stage_count(s32 slot) {
 
 s32 *challenge_set_stage_times(ChallengeRecord *record, s32 slot) {
     s32 idx = resolve_challenge_record_set(slot);
-    if (idx < 3) {
+    if (idx < ARRAY_COUNT(challenge_record_time_offsets)) {
         return &record->stage_times[challenge_record_time_offsets[idx]];
     }
     return record->ep2_split_stage_times;
@@ -123,7 +124,7 @@ s32 *challenge_set_stage_times(ChallengeRecord *record, s32 slot) {
 
 ChallengeStageRank *challenge_set_rank(ChallengeRecord *record, s32 slot) {
     s32 idx = resolve_challenge_record_set(slot);
-    if (idx < 3) {
+    if (idx < ARRAY_COUNT(challenge_record_rank_slots)) {
         return &record->ranks[challenge_record_rank_slots[idx]];
     }
     return &record->ep2_split_rank;
@@ -220,7 +221,7 @@ s32 challenge_rank_for_total(s32 total) {
     }
     record = &get_character_save_record(0xFFFF)->challenge;
     rank = challenge_set_rank(record, RECORD_SET_CURRENT);
-    for (i = 2, threshold = &challenge_mode_state.rank_thresholds[2]; i >= 0; i--, threshold--) {
+    for (i = ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1, threshold = &challenge_mode_state.rank_thresholds[ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1]; i >= 0; i--, threshold--) {
         if (threshold->time != 0 && threshold->time >= total) {
             if (threshold->time < min_total || threshold->time > max_total) {
                 return -4;
@@ -586,7 +587,7 @@ void spawn_challenge_tombstones() {
     ChallengeClientRecords *rec;
     TObjTombstoneRecord *info;
     reset_tombstone_values();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         rec = &challenge_mode_state.client_records[i];
         if (rec->present != 0 && get_player_by_client_id(i) != NULL) {
             info = &rec->records.tombstone;
@@ -763,7 +764,7 @@ void TChallenge::restore_challenge_from_save() {
 
 void TChallenge::clear_four_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         challenge_mode_state.client_records[i].present = 0;
     }
 }
@@ -773,7 +774,7 @@ void TChallenge::request_missing_challenge_records() {
     s32 i;
     s32 *p;
     found = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         if (i != local_client_id) {
             p = &challenge_mode_state.client_records[i].present;
             if (get_player_by_client_id(i) == NULL) {

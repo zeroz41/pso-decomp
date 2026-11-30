@@ -19,6 +19,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -53,7 +54,7 @@ void THunterGuildWarning::close_windows() {
             windows[i] = NULL;
         }
         i++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(windows));
 }
 
 // Opens the warning message windows for the local or remote players.
@@ -95,7 +96,7 @@ void THunterGuildWarning::open_warning_windows(s32) {
             text = 106;
         }
         id = TCameraCtrl::get_nth_view_player_id(0);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(windows); i++) {
             if (id != i) {
                 if (get_player_by_client_id(i) != NULL) {
                     windows[i] = TWindowMessage::create(get_window_layout_position(0x31), size, 1, i);
@@ -112,7 +113,7 @@ void THunterGuildWarning::open_warning_windows(s32) {
 
 void clear_windows(THunterGuildWarning *warning) {
     s32 i;
-    for (i = 0; i < 4; i++) warning->windows[i] = NULL;
+    for (i = 0; i < ARRAY_COUNT(warning->windows); i++) warning->windows[i] = NULL;
 }
 
 void THunterGuildWarning::run_task() {

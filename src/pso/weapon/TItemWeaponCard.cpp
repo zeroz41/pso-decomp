@@ -26,6 +26,7 @@
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 struct VecWords { s32 a; s32 b; s32 c; };
 
@@ -214,7 +215,7 @@ TItemWeaponDancingHitogata::TItemWeaponDancingHitogata(TObject *parent, u8 *item
     orbit_timer = 0;
     orbit_count = 0;
     origin = orbit_points;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(orbit_points); i++) {
         origin->x = 0.0f;
         origin->y = 0.0f;
         origin->z = 0.0f;

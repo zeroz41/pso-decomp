@@ -5,6 +5,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 // Per-NPC body BML descriptors: one model (<name>.nj), no motions.
 static const char *npc_delta_w_body_motion_names[1] = { NULL };
@@ -194,7 +195,7 @@ void *TObjNpcNgcBase::create_michel_t(EnemyPlacement *set_data) {
 
 void TObjNpcNgcBase::free_shared_resources() {
     s32 i;
-    for (i = 13; i >= 0; i--) {
+    for (i = ARRAY_COUNT(body_resources) - 1; i >= 0; i--) {
         if (body_resources[i] != NULL) {
             delete body_resources[i];
             body_resources[i] = NULL;
@@ -205,7 +206,7 @@ void TObjNpcNgcBase::free_shared_resources() {
 void TObjNpcNgcBase::load_resources() {
     NpcBodyResourceSlot *entry;
     s32 i;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(body_resources); i++) {
         body_resources[i] = NULL;
     }
     entry = NULL;

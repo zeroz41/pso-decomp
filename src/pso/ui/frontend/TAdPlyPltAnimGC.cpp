@@ -10,6 +10,7 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/render_util.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/system/ArrayCount.h"
 
 NJS_TEXNAME player_prate_texname = { "f256_player_prate", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST player_prate_texture_list = { &player_prate_texname, 1 };
@@ -87,7 +88,7 @@ void TAdPlyPltAnimGC::run_task() {
 
 TAdPlyPltAnimGC::~TAdPlyPltAnimGC() {
     s32 i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(TAdPlyPltAnimGC::instances); i++) {
         if (TAdPlyPltAnimGC::instances[i] != NULL) {
             TAdPlyPltAnimGC::instances[i] = NULL;
         }

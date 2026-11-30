@@ -65,6 +65,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern "C" {
@@ -156,7 +157,7 @@ void TObjEneMe1Canadin::load_resources() {
     } else {
         bm_ene_me1_mb_resource = load_enemy_bml_resource(&bm_ene_me1_mb_resource_descriptor);
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(canadin_boss_stat_handle_table); i++) {
         canadin_boss_stat_handle_table[i] = register_boss(canadin_base_stat_ids[i]);
         canadin_shared_handler_b_table[i] = dispatch_shared_handler_b(canadin_attack_stat_ids[i]);
         canadin_object_handle_table[i] = register_object(canadin_resist_stat_ids[i]);
@@ -262,7 +263,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     eff_light = new TObjEneMe1Canadin_EffLight(this, 5);
     pad_40c = 0;
     alt_model_color = 0;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_points); i++) {
         VecCopy(&node_points[i], &position);
     }
     attack_pattern = 0;
@@ -1884,9 +1885,9 @@ TObjEneMe1CanadinLeader::TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement
     m_name = me1_canadin_leader_class_name;
     select_model();
     upper_hover_height += 10.0f;
-    member_total = 8;
+    member_total = ARRAY_COUNT(members);
     member_count = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(members); i++) {
         members[i] = 0;
     }
     formation_state = 0;

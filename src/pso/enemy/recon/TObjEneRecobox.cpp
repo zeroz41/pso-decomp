@@ -91,6 +91,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
 
@@ -250,7 +251,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     if (recon_max > recon_total) {
         recon_max = recon_total;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_3FC); i++) {
         pad_3FC[i] = 0;
     }
     status_flags = 0;
@@ -258,13 +259,13 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     fade.start_fade_in();
     live_recons = 0;
     spawned_recons = 0;
-    for (i = 0; i < 30; i++) {
-        recon_id_slots[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(recon_id_slots); i++) {
+        recon_id_slots[i] = NO_ENTITY_ID;
     }
-    for (i = 0; i < 6; i++) {
-        live_recon_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
+        live_recon_ids[i] = NO_ENTITY_ID;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     spawn_timer = 0;
@@ -642,7 +643,7 @@ s32 TObjEneRecobox::has_child_in_anim_5() {
     if (live_recons <= 0) {
         return 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         TObjEneRecon *child = (TObjEneRecon *)find_entity_by_id(live_recon_ids[i]);
         if (child != NULL && child->is_anim_5() == 1) {
             return 1;
@@ -653,7 +654,7 @@ s32 TObjEneRecobox::has_child_in_anim_5() {
 
 void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {
             remove_tracked_id(live_recon_ids[i]);
             live_recons--;
@@ -670,7 +671,7 @@ void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
 
 void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {
             live_recons--;
             live_recon_ids[i] = live_recon_ids[live_recons];
@@ -723,7 +724,7 @@ s32 TObjEneRecobox::alloc_child_id() {
 
 void TObjEneRecobox::remove_tracked_id(s32 id) {
     s32 i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(recon_id_slots); i++) {
         if (recon_id_slots[i] == id) {
             recon_id_slots[i] = NO_ENTITY_ID;
             return;

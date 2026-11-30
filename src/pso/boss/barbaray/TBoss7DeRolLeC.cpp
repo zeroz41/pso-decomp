@@ -10,6 +10,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 
@@ -507,7 +508,7 @@ void TBoss7DeRolLeC::load_resources() {
     run_load_callback_table(boss7_derolle_c_load_callbacks, 0x30);
     boss7_derolle_c_hideable_node = find_model_node(boss7_derolle_c_bml_resource->models[0].model, 0x4D);
     boss7_derolle_c_hideable_node_child = boss7_derolle_c_hideable_node->child;
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss7_derolle_light_pool); i++) {
         NJS_OBJECT *node = &boss7_derolle_light_pool[i];
         node->evalflags = 0xF;
         node->model = NULL;
@@ -523,11 +524,11 @@ void TBoss7DeRolLeC::load_resources() {
         node->child = NULL;
         node->sibling = NULL;
     }
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss7_derolle_light_pool) - 1; i++) {
         boss7_derolle_light_pool[i].child = &boss7_derolle_light_pool[i + 1];
     }
     {
-        NJS_OBJECT *last = &boss7_derolle_light_pool[10];
+        NJS_OBJECT *last = &boss7_derolle_light_pool[ARRAY_COUNT(boss7_derolle_light_pool) - 1];
         last->evalflags = 0x1F;
         last->child = NULL;
     }
@@ -584,25 +585,25 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     stat_phase = 0;
     pad_6B0 = 0;
     action_index = 0;
-    for (s32 i = 0; i < 20; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(node_positions); i++) {
         node_positions[i].x = 0.0f;
         node_positions[i].y = 0.0f;
         node_positions[i].z = 0.0f;
     }
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(part_points); i++) {
         part_points[i].x = 0.0f;
         part_points[i].y = 0.0f;
         part_points[i].z = 0.0f;
     }
     tentacle_matrices = new GC_Mtx[4];
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(tentacles); i++) {
         set_matrix_identity((u8 *)tentacle_matrices[i]);
         tentacles[i] = new TBoss7Tentacle(&part_group, tentacle_matrices[i], i);
     }
     Vec v = boss7_derolle_c_joint_start_position;
     u16 id = entity_id + 1;
     s32 set = set_index + 1;
-    for (s32 i = 0; i < 10; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(joint_positions); i++) {
         VecCopy(&joint_positions[i], &v);
         joints[i] = new TBoss7Joint(this, id++, set++, &joint_positions[i], i);
     }
@@ -629,7 +630,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     fill_value_array(attack_history);
     hit_trail = NULL;
     hit_trail_long = NULL;
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(sound_origins); i++) {
         VecCopy(&sound_origins[i], &position);
     }
     loop_sound_frames = 0;
@@ -637,7 +638,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     for (s32 i = 0; i < 12; i++) {
         set_matrix_identity((u8 *)node_matrices[i]);
     }
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         splash_ctrls[i] = NULL;
     }
     splash_joint = 0;
@@ -705,7 +706,7 @@ TBoss7DeRolLeC::~TBoss7DeRolLeC() {
         state_emitter->queue_destruction();
         state_emitter = NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] != NULL) {
             splash_ctrls[i]->queue_destruction();
             splash_ctrls[i] = NULL;
@@ -729,7 +730,7 @@ TBoss7DeRolLeC::~TBoss7DeRolLeC() {
         ((TObject *)laser_light)->queue_destruction();
         laser_light = NULL;
     }
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(tentacles) - 1; i >= 0; i--) {
         ((TObject *)tentacles[i])->queue_destruction();
         tentacles[i] = NULL;
     }
@@ -1224,7 +1225,7 @@ void TBoss7DeRolLeC::pick_random_target() {
 void TBoss7DeRolLeC::set_all_intangible() {
     s32 i;
     set_intangible();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->set_intangible();
     }
 }
@@ -1232,7 +1233,7 @@ void TBoss7DeRolLeC::set_all_intangible() {
 void TBoss7DeRolLeC::clear_all_intangible() {
     s32 i;
     clear_intangible();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->clear_intangible();
     }
 }
@@ -1394,7 +1395,7 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
     s32 j;
     s32 m;
     ok = 1;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] == 0) {
             void *r;
             p.z = 0;
@@ -1416,7 +1417,7 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
     }
     if (ok != 0) {
         if (splash_joint == 0) {
-            for (k = 0; k < 3; k++) {
+            for (k = 0; k < ARRAY_COUNT(particle_pos_index_table); k++) {
                 Vec *src = &joint_positions[particle_pos_index_table[k]];
                 r = fabs_float(src->y - -10.0f);
                 w = boss7_derolle_c_particle_limits[k];
@@ -1440,12 +1441,12 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
             splash_ctrls[0]->set_position(&v);
             v.x -= 40.0f;
             splash_ctrls[1]->set_position(&v);
-            for (j = 2; j < 6; j++) {
+            for (j = 2; j < ARRAY_COUNT(splash_ctrls); j++) {
                 splash_ctrls[j]->enable();
             }
             splash_joint = 0;
         }
-        for (m = 0; m < 6; m++) {
+        for (m = 0; m < ARRAY_COUNT(splash_ctrls); m++) {
             release_splash_particles(splash_ctrls[m]);
         }
     }
@@ -2220,7 +2221,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                         s32 i;
                         state_ints[2] = 0;
                         VecCopy(&v, &position);
-                        for (i = 0; i < 10; i++) {
+                        for (i = 0; i < ARRAY_COUNT(joint_positions); i++) {
                             if (v.y * joint_positions[i].y < 0.0f) {
                                 break;
                             }
@@ -2573,7 +2574,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
                 play_sound_at(0x3A107, &sound_origins[0]);
                 new TBoss7LaserImpact(this, &part_points[0]);
                 state_flags |= 0x200;
-                for (i = 0; i < 4; i++) {
+                for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                     tentacles[i]->raise();
                 }
             }
@@ -2738,7 +2739,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
                 }
                 tentacles[state_ints[1]]->start_attack_at_position(&v, state_ints[3]);
                 state_ints[1]++;
-                if (state_ints[1] >= 4) {
+                if (state_ints[1] >= ARRAY_COUNT(tentacles)) {
                     state_ints[0] = 0;
                     state_step = 2;
                 }
@@ -2747,7 +2748,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
         case 2:
             ok = 1;
             state_ints[0]++;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                 if (!tentacles[i]->is_attack_finished()) {
                     ok = 0;
                     break;
@@ -2763,7 +2764,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
         pick_random_target();
         break;
     case 5:
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < ARRAY_COUNT(tentacles); j++) {
             tentacles[j]->drop_back();
         }
         break;
@@ -2776,7 +2777,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
 void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
     switch (event) {
     case 4:
-        for (s32 i = 0; i < 4; i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(tentacles); i++) {
             tentacles[i]->drop_back();
         }
         clear_all_intangible();
@@ -3195,7 +3196,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         state_ints[0] = 0;
         state_ints[4] = 0;
         body_hp = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
             tentacles[i]->speed_up_sway();
         }
         if (crawfish_parent != NULL) {
@@ -3253,7 +3254,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         position.y = 12.0f;
         position.z = -90.0f;
         update_prev_position();
-        for (i = 0; i != 10; i++) {
+        for (i = 0; i != ARRAY_COUNT(joints); i++) {
             assign_slots_from_list(joints[i]);
         }
         refresh_and_send_entity_flags();
@@ -3439,7 +3440,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
                         v.z = scale * cos_table_lookup(r);
                         TObjBoss2Tunnel::adjust_to_ground(&v, &v);
                     }
-                    for (j = 0; j != 4; j++) {
+                    for (j = 0; j != ARRAY_COUNT(tentacles); j++) {
                         tentacles[j]->start_attack_at_position(&v, state_ints[3]);
                     }
                     state_ints[1] = 1;
@@ -3452,7 +3453,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         case 2:
             ok = 1;
             state_ints[0]++;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                 if (!tentacles[i]->is_attack_finished()) {
                     ok = 0;
                     break;
@@ -3468,7 +3469,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         pick_random_target();
         return;
     case 5:
-        for (k = 0; k < 4; k++) {
+        for (k = 0; k < ARRAY_COUNT(tentacles); k++) {
             tentacles[k]->drop_back();
         }
         return;
@@ -3631,7 +3632,7 @@ void TBoss7DeRolLeC::render() {
             }
             i += 1;
             joint++;
-        } while (i != 10);
+        } while (i != ARRAY_COUNT(joints));
         saved_model_render_flags = model_render_flags;
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -3671,7 +3672,7 @@ void TBoss7DeRolLeC::restore_joint_polygons() {
     s32 i;
     NJS_OBJECT *node;
     model = get_archive_model(0);
-    for (i = 0; i != 10; i++) {
+    for (i = 0; i != ARRAY_COUNT(boss7_derolle_c_joint_node_ids); i++) {
         node = find_model_node(model, boss7_derolle_c_joint_node_ids[i]);
         node->chunk_model->polygon_list = joint_polygons[i];
         node = find_model_node(model, boss7_derolle_c_shell_node_ids[i]);
@@ -3681,7 +3682,7 @@ void TBoss7DeRolLeC::restore_joint_polygons() {
 
 void TBoss7DeRolLeC::hide_joint_polygons(s32 joint) {
     NJS_OBJECT *node;
-    if (joint >= 0 && joint < 10) {
+    if (joint >= 0 && joint < ARRAY_COUNT(boss7_derolle_c_joint_node_ids)) {
         node = find_model_node(get_archive_model(0), boss7_derolle_c_joint_node_ids[joint]);
         if (node != NULL) {
             node->chunk_model->polygon_list = NULL;
@@ -3697,7 +3698,7 @@ void TBoss7DeRolLeC::save_joint_polygons() {
     NJS_OBJECT *model;
     s32 i;
     model = get_archive_model(0);
-    for (i = 0; i != 10; i++) {
+    for (i = 0; i != ARRAY_COUNT(joint_polygons); i++) {
         joint_polygons[i] = find_model_node(model, boss7_derolle_c_joint_node_ids[i])->chunk_model->polygon_list;
         shell_polygons[i] = find_model_node(model, boss7_derolle_c_shell_node_ids[i])->chunk_model->polygon_list;
     }
@@ -3756,7 +3757,7 @@ s16 TBoss7DeRolLeC::find_free_crawfish_slot() {
     for (child = crawfish_parent->m_down; child != NULL; child = child->m_next) {
         used[((TObjBase *)child)->get_entity_id() - base] = 1;
     }
-    for (i = 35; i >= 0; i--) {
+    for (i = ARRAY_COUNT(used) - 1; i >= 0; i--) {
         if (used[i] == 0) {
             return i;
         }
@@ -3785,7 +3786,7 @@ void TBoss7DeRolLeC::try_spawn_pattern_crawfish(s32 variant, s32 index) {
 
 void TBoss7DeRolLeC::retract_all_tentacles() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
         if (tentacles[i] != NULL) {
             tentacles[i]->enable_retract();
         }
@@ -3794,7 +3795,7 @@ void TBoss7DeRolLeC::retract_all_tentacles() {
 
 void TBoss7DeRolLeC::extend_all_tentacles() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
         if (tentacles[i] != NULL) {
             tentacles[i]->enable_extend();
         }

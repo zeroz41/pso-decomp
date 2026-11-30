@@ -38,6 +38,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/DeferredPackets.h"
+#include "pso/system/ArrayCount.h"
 
 void TWindowCtrl::clear_flag_8() {
     if (instance != NULL) {
@@ -424,7 +425,7 @@ void TWindowShortListCtrl::swap_card_entries(s32 index_a, s32 index_b) {
 void init_default_short_list_order(s16 *dst) {
     s32 i;
     s16 order[19] = {0, 6, 3, 1, 7, 4, 2, 8, 5, 9, 0x12, 0xF, 0x10, 0x11, 0xD, 0xA, 0xB, 0xC, 0xE};
-    for (i = 0; i < 19; i++) {
+    for (i = 0; i < ARRAY_COUNT(order); i++) {
         dst[i] = order[i];
     }
 }

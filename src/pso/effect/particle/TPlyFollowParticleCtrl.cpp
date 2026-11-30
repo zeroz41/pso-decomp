@@ -21,6 +21,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TPlyFollowParticleCtrl::class_name = "TPlyFollowParticleCtrl";
 const char *TPlyPtclObjectLeftHand::class_name = "TPlyPtclObjectLeftHand";
@@ -178,8 +180,8 @@ PlayerFollowParticles::PlayerFollowParticles() {
     s32 i;
     Vec *p;
     pad_2 = 0xFFFF;
-    owner_id = 0xFFFF;
-    for (i = 0; i < 3; i++) {
+    owner_id = NO_ENTITY_ID;
+    for (i = 0; i < ARRAY_COUNT(contact_points); i++) {
         p = &contact_points[i];
         p->z = 0.0f;
         p->y = 0.0f;

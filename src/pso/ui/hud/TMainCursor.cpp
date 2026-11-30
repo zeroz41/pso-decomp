@@ -61,6 +61,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/render/DebugFont.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 
 #ifdef __MWERKS__
@@ -252,7 +253,7 @@ void TLockOnCursor::reset_and_spawn_cursors() {
     TLOC_ListClear *list_clear;
     s32 i;
     flags.reset();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(action_slots); i++) {
         action_slots[i].reset_state();
     }
     selection.reset_state();
@@ -756,7 +757,7 @@ LockOnActionSlot *TLockOnCursor::find_by_pos(s16 mode, s16 kind) {
         }
         i += 1;
         slot += 1;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(action_slots));
     return NULL;
 }
 
@@ -778,7 +779,7 @@ void TLockOnCursor::reset_slots() {
         slot->target_records.clear();
         i += 1;
         slot++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(action_slots));
 }
 
 void LockOnActionSlot::quick_sort(TargetCursorRecord *records, s32 lo, s32 hi) {

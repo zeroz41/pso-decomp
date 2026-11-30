@@ -17,6 +17,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -70,7 +71,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
     i = 0;
     selection_mode = 3;
     skip = part_id - free_slots;
-    for (; i < 4; i++) {
+    for (; i < ARRAY_COUNT(data_ptr->facial_parts); i++) {
         if (is_facial_part_set(instance, i)) {
             if (skip-- <= 0) {
                 sign = (u32) i >> 0x1FU;

@@ -12,6 +12,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 client_cleared_stages(s32 client, s32 slot) {
@@ -42,7 +43,7 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
     TObjPlayer *p;
     ChallengeStageStart *t;
     ChallengeTechniqueLevel *e;
-    if (stage < 0 || stage >= 0x10) {
+    if (stage < 0 || stage >= ARRAY_COUNT(hunter_stage_start_parameters)) {
         return;
     }
     {

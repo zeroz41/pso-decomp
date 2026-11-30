@@ -110,6 +110,7 @@
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -460,7 +461,7 @@ void handle_6x71_unblock_game_join(void) {
         strncpy(lobby_player_names[local_client_id], p->get_name(), 0x10);
         lobby_debug_printf_stub(lobby_debug_make_player_format, local_client_id);
         pend = game_join_pending_clients;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(game_join_pending_clients); i++) {
             if (pend[i] != 0) {
                 TLobby::send_6x70_player_data(i);
                 if (get_player_by_client_id(i) == NULL) {
@@ -2144,7 +2145,7 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
             lobby_debug_printf_stub(lobby_debug_delete_player_format, i);
         }
     }
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(game_join_pending_clients); j++) {
         game_join_pending_clients[j] = 0;
     }
     clear_enabled_main_warps();
@@ -2681,7 +2682,7 @@ void TLobby::bswap_player_data(PlayerSyncRecord *record) {
     bswap_16((u16 *)&record->current_hp);
     bswap_16((u16 *)&record->hp_material_bonus);
     bswap_16((u16 *)&record->tp_material_bonus);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(record->status_effects); i++) {
         record->status_effects[i].bswap();
     }
     bswap_32(&record->language);
@@ -2699,7 +2700,7 @@ void TLobby::bswap_player_data(PlayerSyncRecord *record) {
 void InventoryItemList::bswap() {
     s32 i;
     bswap_32((u32 *)&count);
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(items); i++) {
         items[i].bswap();
     }
 }
@@ -2806,7 +2807,7 @@ void disp_data_part2::bswap() {
     bswap_32(&name_colour);
     bswap_32(&name_colour_checksum);
     bswap_32(&v1_flags);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
         bswap_16(&appearance_data[i]);
     }
     bswap_32((u32 *)&proportions.x);

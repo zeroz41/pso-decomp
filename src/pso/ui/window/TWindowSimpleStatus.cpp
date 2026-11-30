@@ -36,6 +36,7 @@
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma push
@@ -155,7 +156,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     TObjPlayer *player;
     player = get_player_by_client_id(this->client_index);
     if (player == NULL || !is_open_and_unblocked()) {
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->w); i++) {
             if (this->w[i] != NULL) {
                 this->w[i]->close();
                 this->w[i] = NULL;
@@ -470,7 +471,7 @@ TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client,
     client_index = (s16)client;
     shake_ticks = 0;
     display_age = -1.0f;
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(w); i++) {
         w[i] = NULL;
     }
 }

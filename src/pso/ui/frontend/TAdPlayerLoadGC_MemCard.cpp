@@ -14,6 +14,7 @@
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -273,7 +274,7 @@ void free_banner_buffers(void) {
         xfree(banner_file_buf);
         banner_file_buf = NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         if (banner_buffers[i] != NULL) {
             xfree(banner_buffers[i]);
             banner_buffers[i] = NULL;
@@ -285,7 +286,7 @@ void TAdPlayerLoadGC::load_banner_files() {
     CardBannerFileNames names = memory_card_banner_filenames;
     const char* path = "pso_bana_f.tp";
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         banner_buffers[i] = NULL;
     }
     banner_file_buf = NULL;
@@ -293,8 +294,8 @@ void TAdPlayerLoadGC::load_banner_files() {
     if (banner_file_buf == NULL) {
         return;
     }
-    for (i = 0; i < 6; i++) {
-        banner_buffers[i] = xmalloc(0x800);
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
+        banner_buffers[i] = xmalloc(2048);
         if (banner_buffers[i] == NULL) {
             return;
         }
@@ -302,7 +303,7 @@ void TAdPlayerLoadGC::load_banner_files() {
     if (read_disc_file(path, banner_file_buf) <= 0) {
         return;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         if (read_disc_file(names.p[i], banner_buffers[i]) <= 0) {
             return;
         }
@@ -313,7 +314,7 @@ void release_card_banner_and_icon(CardSaveDescriptor *) {}
 
 
 void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index) {
-    if (index < 6) {
+    if (index < ARRAY_COUNT(banner_buffers)) {
         file->banner = banner_file_buf;
         file->icon = banner_buffers[index];
     }

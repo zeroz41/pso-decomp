@@ -10,6 +10,7 @@
 #include "pso/audio/CriSvm.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/movie/Mfci.h"
+#include "pso/system/ArrayCount.h"
 
 
 // inferred: named after gcrna_version_pointer, the same banner pointer in GCRNA.
@@ -23,7 +24,7 @@ s32 mfci_error_callback_context;
 inline MfciFileEntry *mfci_find_free_entry(void) {
     MfciFileEntry *r = 0;
     s32 i;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(mfci_file_pool.entries); i++) {
         if (mfci_file_pool.entries[i].used == 0) {
             r = &mfci_file_pool.entries[i];
             break;

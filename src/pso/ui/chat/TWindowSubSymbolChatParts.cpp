@@ -25,6 +25,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma push
 #pragma readonly_strings on
@@ -247,7 +248,7 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     }
     i -= n;
     e0->kind = 10;
-    for (; i < 4; i++) {
+    for (; i < ARRAY_COUNT(chat->facial_parts); i++) {
         v = chat->facial_parts[i];
         if ((u8)v != 0xFF) {
             e1->x = 40.0f * (f32)col + 10.0f;

@@ -26,6 +26,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/window/TWindowCallBack.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -92,14 +93,14 @@ void TAdPlyStatusGC::draw_status_window(void *window, void *context) {
     }
     format_status_strings(text);
     set_text_draw_params(draw_context, 1, 1, 0.8f, 100000.0f);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(ply_status_window_points_first); i++) {
         labels[i].x = ply_status_window_points_first[i].x + ply_status_window_offset_table[window_offset_index].x;
         labels[i].y = ply_status_window_points_first[i].y + ply_status_window_offset_table[window_offset_index].y;
     }
-    draw_window_text(&labels[0].x, get_localized_text_entry(0x26, 1), -1, 0, 100000.0f);
-    draw_window_text(&labels[1].x, get_localized_text_entry(0x26, 2), -1, 0, 100000.0f);
-    draw_window_text(&labels[2].x, get_localized_text_entry(0x26, 3), -1, 0, 100000.0f);
-    for (i = 0; i < 3; i++) {
+    draw_window_text(&labels[0].x, get_localized_text_entry(38, 1), -1, 0, 100000.0f);
+    draw_window_text(&labels[1].x, get_localized_text_entry(38, 2), -1, 0, 100000.0f);
+    draw_window_text(&labels[2].x, get_localized_text_entry(38, 3), -1, 0, 100000.0f);
+    for (i = 0; i < ARRAY_COUNT(ply_status_window_points_second); i++) {
         values[i].x = ply_status_window_points_second[i].x + ply_status_window_offset_table[window_offset_index].x;
         values[i].y = ply_status_window_points_second[i].y + ply_status_window_offset_table[window_offset_index].y;
     }
@@ -224,7 +225,7 @@ void TAdPlyStatusGC::update_shown() {
     TAdGuideButtonGC *guide_button;
     s32 port;
     TAdPlyStatusGC::is_shown = 1;
-    if ((s32) TAdPlyStatusGC::window_offset_index < 3) {
+    if ((s32) TAdPlyStatusGC::window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
         }

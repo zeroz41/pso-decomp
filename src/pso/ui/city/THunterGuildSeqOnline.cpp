@@ -33,6 +33,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ArrayCount.h"
 
 // Online quest download state, read by TQuestListOnline (THunterGuildSeqOnlineTask.cpp).
 OnlineQuestDownloadState quest_list_online_dat_download_state;
@@ -88,14 +89,14 @@ THunterGuildSeqOnline_Server::~THunterGuildSeqOnline_Server() {
 
 void zero_four_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(hunter_guild_online_server_instance_table); i++) {
         hunter_guild_online_server_instance_table[i] = 0;
     }
 }
 
 void clear_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(hunter_guild_online_server_instance_table); i++) {
         hunter_guild_online_server_instance_table[i] = 0;
     }
 }
@@ -392,14 +393,14 @@ THunterGuildSeqOnline_Client::~THunterGuildSeqOnline_Client() {
 
 void clear_online_client_instance_table(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(hunter_guild_online_client_instance_table); i++) {
         hunter_guild_online_client_instance_table[i] = 0;
     }
 }
 
 void clear_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) hunter_guild_online_client_instance_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(hunter_guild_online_client_instance_table); i++) hunter_guild_online_client_instance_table[i] = 0;
 }
 
 void THunterGuildSeqOnline_Client::update_state() {

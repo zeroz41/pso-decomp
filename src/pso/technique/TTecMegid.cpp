@@ -25,6 +25,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 // The per-band emitter lists of megid_emitter_bands, named after their band (technique level tier)
@@ -157,7 +158,7 @@ void TTecMegid::init_parameters() {
 void TTecMegid::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -165,8 +166,8 @@ void TTecMegid::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 5;
@@ -235,8 +236,8 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecS
     m_name = TTecMegid::class_name;
     init_parameters();
     pad_178 = 0.0f;
-    for (i = 0; i < 0x20; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     spawn_particle_emitters();
@@ -252,8 +253,8 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
     m_name = TTecMegid::class_name;
     init_parameters();
     pad_178 = 0.0f;
-    for (i = 0; i < 0x20; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     spawn_particle_emitters();

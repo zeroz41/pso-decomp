@@ -47,6 +47,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The Ninja camera the view matrix is built from each frame: position,
 // direction, roll, angle and clip planes.
@@ -135,7 +136,7 @@ TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     look.x = 0.0f;
     look.y = 0.0f;
     look.z = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(view_yaw); i++) {
         view_yaw[i] = 0;
         view_pos[i].x = 0.0f;
         view_pos[i].y = 0.0f;
@@ -191,12 +192,12 @@ TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     pad_80 = 0.0f;
     pad_80 = 0.0f;
     {
-        for (k = 0; k < 13; k++) {
+        for (k = 0; k < ARRAY_COUNT(camera_controller_factories); k++) {
             camera_controller_registry[TCameraCtrl::view_state.controller_count++] = camera_controller_factories[k]();
         }
     }
     TCameraCtrl::view_state.controller = 0;
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(split_pos); j++) {
         split_pos[j].x = 0.0f;
         split_pos[j].y = 0.0f;
         split_pos[j].z = 0.0f;
@@ -289,7 +290,7 @@ void TCameraCtrl::run_task() {
     if (is_split_screen()) {
         if (TCameraCtrl::view_state.controller == 5) {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[TCameraCtrl::get_camera_no()]);
-            for (i = 1; i < 4; i++) {
+            for (i = 1; i < ARRAY_COUNT(TCameraCtrl::view_matrices); i++) {
                 copy_view_params(&TCameraCtrl::view_matrices[i], &TCameraCtrl::view_matrices[0]);
             }
         } else {
@@ -344,7 +345,7 @@ void TCameraCtrl::render() {
 TCameraCtrl::~TCameraCtrl() {
     s32 i;
     camera_ctrl_instance = NULL;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_controller_registry); i++) {
         if (camera_controller_registry[i] != NULL) {
             delete camera_controller_registry[i];
             camera_controller_registry[i] = NULL;
@@ -504,7 +505,7 @@ void reset_cameras_to_actor(TObjPlayer *actor, s32 view_unused) {
         view = 0;
     } else {
         const CharacterSelectionRequest *request = get_character_select_request_buffer();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
             s32 p = request->player_ids[i];
             if (p == id) {
                 view = count;
@@ -1295,7 +1296,7 @@ u16 TCameraCtrl::get_nth_view_player_id(s32 n) {
         return local_client_id;
     }
     request = get_character_select_request_buffer();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
         v = request->player_ids[i];
         if (v >= 0 && v != 0xFFFF) {
             if (count == n) {
@@ -1316,7 +1317,7 @@ s32 TCameraCtrl::get_split_screen_view_index(u16 id) {
         return 0;
     }
     request = get_character_select_request_buffer();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
         if (request->player_ids[i] == id) {
             result = n;
         }
@@ -1338,7 +1339,7 @@ void TCameraCtrl::sync_split_view_slots(s32 view, s32 all_views) {
         }
     }
     if (all_views != 0) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(camera_ctrl_instance->view_yaw); i++) {
             camera_ctrl_instance->view_yaw[i] = camera_ctrl_instance->yaw;
             VecCopy(&camera_ctrl_instance->view_pos[i], &camera_ctrl_instance->pos);
         }

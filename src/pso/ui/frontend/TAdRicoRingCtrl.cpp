@@ -17,6 +17,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 BmlResource *TAdRicoRing::resource_bundle;
 f32 rico_ring_quad_x_min;
@@ -298,7 +299,7 @@ void TAdRicoRingCtrl::render() {
         NJS_POINT2COL args = { rico_ring_fade_positions, rico_ring_fade_colors, NULL, 4 };
         u32 cnt = (u32)(255.0f * t);
         s32 i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(rico_ring_fade_colors); i++) {
             rico_ring_fade_colors[i].color = cnt;
         }
         draw_polygon_2d(&args, 4, 6, -2.0f);

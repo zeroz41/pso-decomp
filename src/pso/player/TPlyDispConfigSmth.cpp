@@ -22,6 +22,7 @@
 #include "pso/ui/hud/LockOnPaletteOverride.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled) {
     return find_action_slot(player, type, enabled, get_bank());
@@ -68,7 +69,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
     } else {
         tag = m_tags1;
     }
-    for (i = 0; i < 4; i++, tag++) {
+    for (i = 0; i < ARRAY_COUNT(m_tags1); i++, tag++) {
         if (get_action_palette_tag_mode(tag) != 0) {
             return 0;
         }
@@ -102,7 +103,7 @@ void TPlyDispConfigSmth::bswap() {
     s32 i;
 
     bswap_32((u32 *)&bank);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_tags); i++) {
         m_tags[i].bswap_disp_config_field();
         m_tags1[i].bswap_disp_config_field();
     }
@@ -120,7 +121,7 @@ void TPlyDispConfigSmth::init() {
         m_tags[i].init();
         m_tags1[i].init();
         i++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(m_tags));
 }
 s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
     s32 tec;

@@ -39,6 +39,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
@@ -289,7 +290,7 @@ void TCharaMaking::setup_from_data(NJS_OBJECT *model, CharacterAppearanceFields 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id) {
     s32 index;
     index = class_id;
-    if ((index < 0) || (index >= 0xD)) {
+    if ((index < 0) || (index >= ARRAY_COUNT(class_appearance_preset_table))) {
         index = 0;
     }
     return &class_appearance_preset_table[index];
@@ -344,7 +345,7 @@ s32 validate_player_visual_record(void *record) {
         char *p;
         char *end;
         s32 found;
-        end = d->name + 0xD;
+        end = d->name + 13;
         found = 0;
         for (p = d->name; p < end; p++) {
             if (*p == 0) {
@@ -391,7 +392,7 @@ s32 validate_player_visual_record(void *record) {
         ok = 0;
         d->section %= 10;
     }
-    if (d->classId < 0 || d->classId >= 12) {
+    if (d->classId < 0 || d->classId >= ARRAY_COUNT(player_class_trait_table)) {
         flags |= 2;
         d->classId = 0;
         ok = 0;
@@ -549,7 +550,7 @@ void request_chara_making_archives(void) {
     if (is_ready() != 0) {
         return;
     }
-    for (i = 0; i < 0x13; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_class_texture_archive_table); i++) {
         if (is_ready() != 0) {
             return;
         }

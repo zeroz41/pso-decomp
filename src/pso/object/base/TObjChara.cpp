@@ -128,6 +128,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/item/Meseta.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 class TObjPlayer;
@@ -169,7 +170,7 @@ f64 fabs_double(f64 x);
 
 void CsnGroundCandidates::clear() {
     s32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->groups); i++) {
         this->groups[i] = NULL;
     }
 }
@@ -499,12 +500,12 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     this->target_attribute_mask = 0;
     this->add_flags_2e4(0);
     this->control_state = 0;
-    this->owner_entity_id = 0xFFFF;
-    for (i = 0; i < 3; i++) {
+    this->owner_entity_id = NO_ENTITY_ID;
+    for (i = 0; i < ARRAY_COUNT(attack_attributes); i++) {
         attack_attributes[i].area = 0;
         attack_attributes[i].percent = 0;
     }
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < ARRAY_COUNT(this->status_effects); j++) {
         this->status_effects[j].clear();
     }
     special_kind = 0;
@@ -1472,7 +1473,7 @@ int TObjChara::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody
 
 #pragma pop
 WeaponAttribute *TObjPlayer::get_attribute_entry(s32 i) {
-    if (i < 3) {
+    if (i < ARRAY_COUNT(attack_attributes)) {
         return &attack_attributes[i];
     }
     return 0;
@@ -1484,7 +1485,7 @@ void WeaponAttribute::copy(WeaponAttribute *src) {
 }
 
 void TObjPlayer::set_attribute_entry(s32 i, WeaponAttribute *attribute) {
-    if (i < 3) {
+    if (i < ARRAY_COUNT(attack_attributes)) {
         attack_attributes[i].copy(attribute);
     }
 }
@@ -1859,7 +1860,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
     scl0 = this->random_ratio();
     dmg = 0.2f * (attacker->atp_range * scl0 + attacker->atp);
     elem = 0.2f * attacker->get_actor_attack_params_atp_min();
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(attacker->attack_attributes); j++) {
         switch (this->target_attribute_mask) {
         case 1:
             if (attacker->attack_attributes[j].area == 1) {

@@ -61,6 +61,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 extern "C" {
@@ -145,7 +146,7 @@ void TObjEneMe1Gee::load_resources() {
     }
     TObjEneMe1Gee_NEEDLE::init_global();
     gee_model_node7 = find_model_node(me1_gee_resource_bundle->models->model, 7);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(gee_boss_stat_handle_table); i++) {
         gee_boss_stat_handle_table[i] = register_boss(gee_base_stat_ids[i]);
         gee_shared_handler_b_table[i] = dispatch_shared_handler_b(gee_attack_stat_ids[i]);
         gee_object_handle_table[i] = register_object(gee_resist_stat_ids[i]);

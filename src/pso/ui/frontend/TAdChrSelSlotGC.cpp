@@ -31,6 +31,7 @@ NJS_TEXLIST *const chr_sel_slot_texlist_table[6] = { &chr_sel_slot_texlist, &chr
 #include "pso/system/vector.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/ArrayCount.h"
 
 NJS_TEXLIST *chr_sel_slot_texlist_current;
 f32 char_select_slot_quad_width, char_select_slot_quad_height;
@@ -39,7 +40,7 @@ extern const s32 current_language;
 
 void TAdChrSelSlotGC::draw_slot_icons() {
     u32 i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(visible); i++) {
         if (visible[i] != 0) {
             begin_screen_draw(1);
             set_texture_list(chr_sel_slot_texlist_current);
@@ -109,7 +110,7 @@ void TAdChrSelSlotGC::init_slot(s32 slot, const CharacterSlotPosition *position)
 
 void TAdChrSelSlotGC::run_task() {
     ++frame;
-    for (u32 i = 0; i < 5; ++i) {
+    for (u32 i = 0; i < ARRAY_COUNT(quads); ++i) {
         if (i < 2) {
             char_select_slot_quad_width = 174.0f;
             char_select_slot_quad_height = 32.0f;
@@ -144,7 +145,7 @@ TAdChrSelSlotGC::TAdChrSelSlotGC(TObject*object) : TObject((object)) {
     m_name = TAdChrSelSlotGC::name;
     frame = -1;
     enabled = 1;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(colors); i++) {
         colors[i] = 0;
         alpha[i] = 0;
     }

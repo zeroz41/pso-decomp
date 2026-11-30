@@ -39,6 +39,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TTitleBackground.h"
 #include "pso/ui/TCharSaveSequence.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -90,7 +91,7 @@ void TItemReverseTech::init_scene() {
     reset_controller_input_state();
     clear_resource_load_tasks();
     e = cleanup_callback_table;
-    for (i = 0; i != 7; i++) {
+    for (i = 0; i != ARRAY_COUNT(cleanup_callback_table); i++) {
         fn = e->load;
         e++;
         if (fn != NULL) {

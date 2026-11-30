@@ -36,6 +36,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 const char *bm_obj_warp_jung_model_names[3] = { "fe_obj_warp_dodai.gj", "fe_obj_warp_jogo_light.gj", NULL };
 __declspec(section ".data") const char *bm_obj_warp_jung_motion_names[2] = { "fe_obj_warp_jogo_light.njm", NULL };
@@ -75,14 +76,14 @@ void TObjWarpJungMain::render() {
         switch (set_params[2]) {
         case 0:
             if (warp_jung_beam_entry_index >= 0) {
-                for (i = 0; i < 6; i++) {
+                for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                     set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
                 }
             }
             break;
         case 1:
             if (warp_jung_beam_blue_tex_entry >= 0) {
-                for (i = 0; i < 6; i++) {
+                for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                     set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
                 }
             }
@@ -117,8 +118,8 @@ void TObjWarpJungMain::close_menu() { TObjWarpBase::close_menu(); TWindowCtrl::c
 void TObjWarpJungMain::open_confirm_window(s32 client_id) {
     s32 i;
     if (menu_window == NULL) {
-        menu_window = create_window_menu(get_window_layout_position(0x32), 3, client_id);
-        for (i = 0; i < 3; i++) {
+        menu_window = create_window_menu(get_window_layout_position(50), 3, client_id);
+        for (i = 0; i < ARRAY_COUNT(jungle_warp_destination_text_ids); i++) {
             menu_window->add_text_entry(get_localized_text_entry(9, jungle_warp_destination_text_ids[i]), 0xE, i);
         }
         menu_window->calc_window_size();
@@ -232,14 +233,14 @@ s32 TObjWarpJung::set_beam_texture(s32 color) {
     switch (color) {
     case 0:
         if (warp_jung_beam_entry_index >= 0) {
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                 set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
             }
         }
         break;
     case 1:
         if (warp_jung_beam_blue_tex_entry >= 0) {
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                 set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
             }
         }
@@ -265,7 +266,7 @@ void free_warp_jung_beam_resources(void) {
     warp_jung_beam_bml_resource = NULL;
     warp_jung_beam_motion = NULL;
     warp_jung_textures = NULL;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
         warp_jung_beam_models[i] = NULL;
     }
 }

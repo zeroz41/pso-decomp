@@ -36,6 +36,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 extern const char TObjBs4CutAtk_type_name[] = "TObjBs4CutAtk";
 extern const char TBoss4Type3_type_name[] = "TBoss4Type3";
@@ -243,7 +244,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     anim_looped = 0;
     anim_speed = 0.6f;
     anim_frame = 0.0f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(render_lists); i++) {
         render_lists[i] = ModelNodePositionCapture::create(boss4_type3_effect_desc_ptr_table[i], node_positions[i]);
     }
     set_motion_packed_rotation();
@@ -300,7 +301,7 @@ TBoss4Type3::~TBoss4Type3() {
         trails[1]->queue_destruction();
         trails[1] = 0;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(render_lists); i++) {
         ModelNodePositionCapture::destroy(render_lists[i]);
         render_lists[i] = 0;
     }
@@ -488,7 +489,7 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     s32 i;
     f32 v;
 
-    if (anim < 0 || anim >= 0xA) {
+    if (anim < 0 || anim >= ARRAY_COUNT(TBoss4Type3::anim_state_table)) {
         return;
     }
     v = anim_frame;
@@ -507,7 +508,7 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     model_render_flags |= 0x20000;
     set_texture_scroll(0.0f, texture_scroll);
     set_motion_packed_rotation();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(render_lists); i++) {
         set_texture_list(get_bml_texlist(archive, tbl[i]));
         render_lists[i]->install();
         draw_model_motion(get_bml_model(archive, tbl[i]), get_bml_motion(archive, TBoss4Type3::anim_state_table[anim].motions[i]), anim_frame);
@@ -561,20 +562,20 @@ void TBoss4Type3::set_action_from_table(s32 action) {
 
 void TBoss4Type3::create_particle_emitters() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type3_effect_ids); i++) {
         effect_parts[i] = create_particle_emitter(&position, boss4_type3_effect_ids[i]);
         if (effect_parts[i] != 0) {
             effect_parts[i]->set_flags(0x40);
         }
     }
-    for (; i < 13; i++) {
+    for (; i < ARRAY_COUNT(effect_parts); i++) {
         effect_parts[i] = 0;
     }
 }
 
 void TBoss4Type3::destroy_parts() {
     s32 i;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < ARRAY_COUNT(effect_parts); i++) {
         if (effect_parts[i] != 0) {
             TParticleCtrl::release(effect_parts[i]);
             effect_parts[i] = 0;
@@ -603,7 +604,7 @@ void TBoss4Type3::copy_positions_to_parts() {
 
 void TBoss4Type3::release_state_effects() {
     s32 i;
-    for (i = 8; i < 13; i++) {
+    for (i = 8; i < ARRAY_COUNT(effect_parts); i++) {
         TParticleCtrl **slot = &effect_parts[i];
         if (*slot != 0) {
             TParticleCtrl::release(*slot);
@@ -800,11 +801,11 @@ void TBoss4Type3::update_radar_markers() {
     s32 j;
     col = RADAR_ENEMY_COLOR;
     id = captured_player;
-    if (id != 0xFFFF) {
-        if (id >= 4) return;
+    if (id != NO_ENTITY_ID) {
+        if (id >= ARRAY_COUNT(boss4_type3_radar_marker_colors)) return;
         col = boss4_type3_radar_marker_colors[id];
     }
-    for (i = 0, sh = 0; i < 3; i++, sh += 8) {
+    for (i = 0, sh = 0; i < ARRAY_COUNT(c); i++, sh += 8) {
         tgt = col >> sh;
         c[i] = (u8)(radar_color >> sh);
         d = tgt - c[i];

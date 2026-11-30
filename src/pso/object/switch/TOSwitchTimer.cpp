@@ -12,6 +12,7 @@
 #include "pso/object/switch/TOChatSensor.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
+#include "pso/system/ArrayCount.h"
 #pragma readonly_strings on
 
 void handle_6x93_set_switch_flag_from_timer(G_SetSwitchFlagFromTimer_6x93 *command) {
@@ -53,7 +54,7 @@ void TOSwitchTimer::send_switch_states() {
             }
             i += 1;
             switch_id++;
-        } while (i != 3);
+        } while (i != ARRAY_COUNT(target_switches));
     }
 }
 #pragma pop
@@ -87,7 +88,7 @@ void TOSwitchTimer::init_from_set_data() {
         this->trigger_state = 0;
     }
     ids = target_switches;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         *ids = (u32)set_params[i] >> 16;
         if (*ids >= 0x100) {
             *ids = 0xFFFF;

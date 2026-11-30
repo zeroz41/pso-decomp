@@ -65,6 +65,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 BmlResource * TObjEneMe3ShinowaMirage::bml_resource;
@@ -1582,7 +1583,7 @@ void TObjEneMe3Shinowa::render_demo() {
         toggle_particle_effect();
         if (gold != 0) {
             textures = texlist->textures;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < ARRAY_COUNT(saved_texaddr); i++) {
                 saved_texaddr[i] = textures[i + 3].texture;
             }
             for (i = 0; i < 3; i++) {
@@ -1628,7 +1629,7 @@ void TObjEneMe3Shinowa::render_demo() {
         pop_matrix();
         if (gold != 0) {
             textures = texlist->textures;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < ARRAY_COUNT(saved_texaddr); i++) {
                 textures[i + 3].texture = saved_texaddr[i];
             }
         }
@@ -1648,8 +1649,8 @@ TObjEneMe3ShinowaReal::TObjEneMe3ShinowaReal(TObject *parent, EnemyPlacement *se
     init_enemy();
     mirage_index = 0;
     behavior_flags &= ~0x1000;
-    for (i = 0; i < 4; i++) {
-        mirage_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(mirage_ids); i++) {
+        mirage_ids[i] = NO_ENTITY_ID;
     }
     mode = 0;
     dispatch_action(mode, 4);

@@ -17,6 +17,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 #pragma readonly_strings on
 __declspec(section ".rodata") extern const char message_tag_error[];
 
@@ -77,15 +78,15 @@ void TMessageWindowController::parse_tag_command() {
         { "title string", &TMessageWindowController::append_title_string },
         { "file num", &TMessageWindowController::append_file_number },
     };
-    char buf[0x40];
+    char buf[64];
     u32 n = 0;
-    while (n < 0x40 && !at_end()) {
+    while (n < ARRAY_COUNT(buf) && !at_end()) {
         u8 ch = read_byte();
         switch ((s8)ch) {
         case '>': {
             u32 i;
             buf[n] = 0;
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < ARRAY_COUNT(commands); i++) {
                 if (strcmp(commands[i].name, buf) == 0) {
                     (this->*commands[i].callback)();
                 }

@@ -7,6 +7,7 @@
 #include "pso/ui/window/ScreenQuadDraw.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/render/TextureState.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TAdChrSelMovePlateGC_class_name = "TAdChrSelMovePlateGC";
 NJS_TEXLIST *chr_sel_move_plate_texture;
@@ -42,7 +43,7 @@ void TAdChrSelMovePlateGC::add_plate_rect(CharacterSlotPosition *position) {
 
 void TAdChrSelMovePlateGC::init_plate_rects() {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(quads); i++) {
         quads[i].values[4] = 0.0f;
         quads[i].values[5] = 0.59375f;
         quads[i].values[6] = 0.703125f;
@@ -70,7 +71,7 @@ TAdChrSelMovePlateGC::TAdChrSelMovePlateGC(TObject *parent) : TObject(parent) {
     count = 0;
     init_plate_rects();
     TAdChrSelMovePlateGC *owner = this;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(owner->other); i++) {
         owner->other[i] = 0;
         owner->opacity[i] = 0;
     }

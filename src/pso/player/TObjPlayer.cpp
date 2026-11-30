@@ -164,6 +164,7 @@
 #include "pso/player/CountdownTimer.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
@@ -610,7 +611,7 @@ void TObjPlayer::init_session_technique_caps(PlayerSyncRecord *record) {
     for (i = 0; i < 0x13; i++) {
         set_technique_level_clamped(this, record->technique_levels[i] + record->inventory.items[i].m_present[2], i);
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(status_effects); i++) {
         status_effects[i] = record->status_effects[i];
     }
 }
@@ -2818,11 +2819,11 @@ CsnHit *TObjPlayer::apply_wall_response() {
 
     VecCopy(&move, &velocity);
     query.radius = radius;
-    query.count = 8;
+    query.count = ARRAY_COUNT(rays);
     origin->x = position.x + move.x;
     origin->z = position.z + move.z;
     offset = rays;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(rays); i++) {
         offset->x = radius * sin_table_lookup(angle);
         offset->y = player_zero;
         offset->z = radius * cos_table_lookup(angle);
@@ -2860,7 +2861,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
             VecCopy(&first_ray, &query.rays[ray]);
             angle = (s32)(RADIANS_TO_ANGLE * atan2_float(move.x, move.z));
             offset = rays;
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < ARRAY_COUNT(rays); i++) {
                 offset->x = radius * sin_table_lookup(angle);
                 offset->y = player_zero;
                 offset->z = radius * cos_table_lookup(angle);
@@ -3211,7 +3212,7 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
     tp = tpmax;
     set_flag_20000();
     EquippedItemSlot *p = saved;
-    for (s32 i = 0; i < 9; i++, p++) {
+    for (s32 i = 0; i < ARRAY_COUNT(saved); i++, p++) {
         TItem *item = p->item;
         if (item == NULL) {
             break;
@@ -3221,7 +3222,7 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
         }
     }
     EquippedItemSlot *q = saved;
-    for (s32 i = 0; i < 9; i++, q++) {
+    for (s32 i = 0; i < ARRAY_COUNT(saved); i++, q++) {
         TItem *item = q->item;
         if (item == NULL) {
             break;
@@ -3565,7 +3566,7 @@ LockOnActionSlot *TObjPlayer::find_palette_lockon_slot() {
         return NULL;
     }
     cursor = lock_on_cursor->action_slots;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(lock_on_cursor->action_slots); i++) {
         if (is_active_channel_matching(cursor, action_palette_state.get_mode(),
                 action_palette_state.get_slot())) {
             return cursor;
@@ -3810,7 +3811,7 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     copy_xyz(record->angle, &rotation);
     record->phase = mode;
     record->current_hp = hp;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(record->status_effects); i++) {
         record->status_effects[i] = status_effects[i];
     }
     record->guild_card_tag.copy_from(&guild_card_tag);
@@ -3910,7 +3911,7 @@ void submit_target_to_player_cursor(TObjCollidable *target, s32 id) {
     }
     player = (TObjPlayer *)get_player_by_client_id((u16)id);
     if (player != NULL && player->lock_on_cursor != NULL) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(player->lock_on_cursor->action_slots); i++) {
             entry = &player->lock_on_cursor->action_slots[i];
             if (entry->get_selected_entry() != 0) {
                 TMainCursor::try_add_target_candidate(entry, target, player, &player->lock_on_cursor->nearest_target);
@@ -3929,7 +3930,7 @@ void submit_cursor_candidate(TObjCollidable *target, s32) {
         for (i = 0; i < 4; i++) {
             o = *pp++;
             if (o != 0 && o->lock_on_cursor != 0) {
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(o->lock_on_cursor->action_slots); j++) {
                     LockOnActionSlot *c = &o->lock_on_cursor->action_slots[j];
                     if (c->get_selected_entry() != 0) {
                         TMainCursor::try_add_target_candidate(c, target, o, &o->lock_on_cursor->nearest_target);

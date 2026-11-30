@@ -24,6 +24,7 @@
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"
 #include "pso/network/TPlyOnCreated.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 int init_new_character_data(TPlyCharData *record) {
     record->m_inventory.m_num_items = 0;
@@ -384,7 +385,7 @@ void TPlyCharData::set_mag_level(u8 level) { m_inventory.m_items[13].m_present[3
 
 void TPlyCharData::clear_inventory() {
     int i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
         m_inventory.m_items[i].clear();
     }
 }

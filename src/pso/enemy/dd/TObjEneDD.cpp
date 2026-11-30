@@ -99,6 +99,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {
@@ -245,7 +246,7 @@ void TObjEneDD::reset_state_fields() {
     rotation.x = 0;
     rotation.y = 0;
     rotation.z = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(parameters); i++) {
         parameters[i] = 0.0f;
     }
     variant = 0;

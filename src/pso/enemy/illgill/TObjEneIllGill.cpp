@@ -59,6 +59,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 extern "C" {
 BmlResource * illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -441,7 +442,7 @@ s32 TObjEneIllGill::project_step_to_ground(s32 angle) {
 }
 
 void TObjEneIllGill::clear_charge_hits() {
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(chargeHits); i++) {
         chargeHits[i] = NULL;
     }
 }
@@ -664,7 +665,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
                 }
                 return 0;
             }
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(ill_gill_combat_parameter_variants); i++) {
                 f32 r2;
                 s32 m;
                 this->attack_params = ill_gill_combat_parameter_variants[i];
@@ -1288,7 +1289,7 @@ void TObjEneIllGill::update_charge_attack() {
             this->play_speed = this->action_table[this->requested_action].speed;
         }
         this->advance_animation();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->chargeHits); i++) {
 
             hit = &this->chargeHits[i];
             if (*hit == NULL) {

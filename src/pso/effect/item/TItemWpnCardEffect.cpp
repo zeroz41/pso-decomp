@@ -30,6 +30,7 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 
@@ -130,7 +131,7 @@ void TItemWpnCardEffect::run_task() {
         return;
     }
     anchor_card_effect();
-    for (i = 0; i != 3; i++) {
+    for (i = 0; i != ARRAY_COUNT(particles); i++) {
         if (particles[i] != NULL) {
             ((TParticleCtrl *)particles[i])->set_position(&position);
         }
@@ -172,7 +173,7 @@ void TItemWpnCardEffect::start_card_effect_trail() {
 void TItemWpnCardEffect::update_fade() {  }
 void TItemWpnCardEffect::destroy_effect_objects() {
     s32 i;
-    for (i = 0; i != 3; i++) {
+    for (i = 0; i != ARRAY_COUNT(particles); i++) {
         if (particles[i] != 0) {
             ((TObject *)particles[i])->queue_destruction();
             particles[i] = 0;

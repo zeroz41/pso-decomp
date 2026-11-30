@@ -55,6 +55,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/item/item_create.h"
 #include "pso/map/TSetManager.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 area_random_seed;
@@ -106,7 +107,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     resetTimer = 0;
     timer = 0;
     referenceHp = hp;
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(parameters); ++i) {
         parameters[i] = 0.0f;
     }
     actorFlags |= 0x20000000;
@@ -556,7 +557,7 @@ void TObjEnemy::apply_set_data(EnemyPlacement *data) {
     VecCopy(&home_position, &data->position);
     VecCopy(&position, &home_position);
     copy_xyz(&rotation, data->rotation);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(parameters); i++) {
         parameters[i] = data->parameters[i];
     }
     variant = data->variant;

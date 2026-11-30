@@ -14,6 +14,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/ui/city/TShopItemListWindow.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -540,7 +541,7 @@ void mark_shop_weapon_sold_out(s32 index, s32 slot) {
 #pragma optimization_level 1
 void free_weapon_random_tables(void) {
     s32 i;
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(shop_weapon_stock_buffers) - 1; i >= 0; i--) {
         if (shop_weapon_stock_buffers[i] != NULL) {
             delete[] shop_weapon_stock_buffers[i];
             shop_weapon_stock_buffers[i] = NULL;
@@ -576,11 +577,11 @@ void load_weapon_random_tables(void) {
         lobby_weapon_random_tables_ptr = (ShopWeaponRandomTables *)create_named_object("WeaponRandomNormal.rel");
         break;
     }
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(shop_weapon_stock_buffers); j++) {
         shop_weapon_stock_buffers[j] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(shop_weapon_stock_buffers); i++) {
             shop_weapon_stock_buffers[i] = new TItemData[16];
         }
     } else {

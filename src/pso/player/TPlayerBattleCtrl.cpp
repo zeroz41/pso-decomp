@@ -72,6 +72,7 @@
 #include "pso/player/PlayerCharDataEntry.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 void PlayerSubObjectSlots::set_score(s32 v) { score = v; }
 
@@ -235,10 +236,10 @@ void TPlayerBattleCtrl::update_battle_intro() {
         BattleTeamTotals cnt = {0, 0};
         UpdateBattleIntroName names[4];
         s32 i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(names); i++) {
             names[i].s[0] = 0;
         }
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(battle_intro_value_table); i++) {
             TObjPlayer *pl = get_player_by_client_id(i);
             if (pl != NULL) {
                 s32 team = battle_intro_value_table[i] != 1 ? 1 : 0;
@@ -592,7 +593,7 @@ void TPlayerBattleCtrl::apply_game_settings(s32 use_config) {
         lobby_rule_settings.set_hide_target_reticle(battle_config_ptr->hide_target_reticle);
         lobby_rule_settings.set_meseta_mode(battle_config_ptr->meseta_mode);
         lobby_rule_settings.set_death_level_up(battle_config_ptr->death_level_up);
-        for (s32 i = 0; i < 4; i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(battle_config_ptr->trap_counts); i++) {
             lobby_rule_settings.set_rule_slot_clamped(battle_config_ptr->trap_counts[i], i);
         }
         lobby_rule_settings.set_enable_sonar(battle_config_ptr->enable_sonar);
@@ -606,7 +607,7 @@ void TPlayerBattleCtrl::apply_game_settings(s32 use_config) {
         flag = 0;
         if ((s32) battle_config_ptr->is_teams == 1 && TLobby::get_game_mode() == 4) {
             s32 toggle = 1;
-            for (s32 i = 0; i < 4; i++) {
+            for (s32 i = 0; i < ARRAY_COUNT(battle_intro_value_table); i++) {
                 TObjPlayer *p = get_player_by_client_id(i);
                 if (p != NULL) {
                     toggle = 1 - toggle;
@@ -824,7 +825,7 @@ void handle_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *pkt) {
     case 6:
         if (battle_mode_data_ptr != NULL) {
             battle_mode_data_ptr->state_24 = 6;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(battle_mode_data_table); i++) {
                 battle_mode_data_table[i] = pkt->params[i];
             }
         }
@@ -854,8 +855,8 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
     s32 rank;
     s32 m;
     s32 k;
-    for (k = 0; k < 4; k++) {
-        duel_result_table[k].client_id = 0xFFFF;
+    for (k = 0; k < ARRAY_COUNT(duel_result_table); k++) {
+        duel_result_table[k].client_id = NO_ENTITY_ID;
         duel_result_table[k].place = 0;
         duel_result_table[k].score = 0;
     }
@@ -920,7 +921,7 @@ void record_local_battle_placement(void *battle_ctrl) {
     TObjPlayer *pl;
 
     slot = -1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         pl = get_player_by_client_id(duel_result_table[i].client_id);
         if (pl != NULL && local_client_id == (u16)pl->get_entity_id()) {
             slot = duel_result_table[i].place;
@@ -1033,7 +1034,7 @@ void TPlayerBattleCtrl::init_battle_round() {
   }
   state_send_wait = 0x5A;
   calc_player_rankings();
-  for (i = 0; i < 4; i++)
+  for (i = 0; i < ARRAY_COUNT(battle_team_table); i++)
   {
     battle_team_table[i] = 1;
   }
@@ -1054,8 +1055,8 @@ void TPlayerBattleCtrl::start_duel_battle() {
     reset_score_counters();
     area = get_current_floor_area();
     name = (area == AREA_BATTLE1) ? "duel1.adx" : "duel2.adx";
-    new TDelayedAreaMusic(this, name, 0x2D);
-    for (i = 0; i < 8; i++) {
+    new TDelayedAreaMusic(this, name, 45);
+    for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
         timed_event_flags[i] = 1;
         if (battle_event_second_table[i] == 0) {
             timed_event_flags[i] = 0;
@@ -1100,7 +1101,7 @@ void send_6x7D_set_battle_mode_data(void *) {
     s32 t;
     build_6x7D_set_battle_mode_data(&msg);
     msg.what = 6;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(msg.params); i++) {
         msg.params[i] = i;
     }
     for (i = 0; i < 0x1E; i++) {
@@ -1141,7 +1142,7 @@ void TLobby::destroy_matching_children() {
 
 void clear_battle_player_ready_flags(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_player_ready_flags); i++) {
         battle_player_ready_flags[i] = 0;
     }
 }
@@ -1161,7 +1162,7 @@ s32 TPlayerBattleCtrl::check_all_players_ready() {
 
     ready_flag = battle_player_ready_flags;
     all_ready = 1;
-    for (client = 0; client < 4; client++, ready_flag++) {
+    for (client = 0; client < ARRAY_COUNT(battle_player_ready_flags); client++, ready_flag++) {
         if ((get_player_by_client_id(client) != NULL) && ((s8) *ready_flag == 0)) {
             all_ready = 0;
             break;
@@ -1178,7 +1179,7 @@ void TPlayerBattleCtrl::show_score_results() {
     reset_score_counters();
     calc_player_rankings();
     TWindowCtrl::append_message_all("SCORE");
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         e = &duel_result_table[i];
         p = get_player_by_client_id(e->client_id);
         if (p != NULL) {
@@ -1243,7 +1244,7 @@ void TPlayerBattleCtrl::update_battle_sync(s32 t) {
     switch (timed_event_state) {
     case 0:
         if (local_client_id == designated_client_id) {
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
                 if (timed_event_flags[i] != 0 && t / 60 == battle_event_second_table[i]) {
                     timed_event_flags[i] = 0;
                     TLobby::send_battle_mode_data(this);
@@ -1268,7 +1269,7 @@ s32 TPlayerBattleCtrl::check_battle_end() {
     s32 idx;
     s32 seen[2] = {0, 0};
     cnt = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_team_table); i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             ok = 1;
@@ -1303,7 +1304,7 @@ s32 is_duel_ranking_empty(void) {
     BattleRanking *e;
     s32 result = 1;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         e = &duel_result_table[i];
         if (get_player_by_client_id(e->client_id) != NULL && e->place != 0) {
             result = 0;

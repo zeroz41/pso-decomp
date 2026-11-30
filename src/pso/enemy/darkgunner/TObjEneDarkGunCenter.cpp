@@ -18,6 +18,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *dark_gun_center_name = "TObjEneDarkGunCenter";
 
@@ -128,13 +129,13 @@ void TObjEneDarkGunCenter::gather_gunners() {
             parameters[0] == gunner->parameters[0] && room == gunner->room) {
             gunner->center_id = entity_id;
             gunner_ids[gunner_count++] = gunner->get_entity_id();
-            if (gunner_count >= 16) {
+            if (gunner_count >= ARRAY_COUNT(gunner_ids)) {
                 break;
             }
         }
     }
-    for (m = gunner_count; m < 16; m++) {
-        gunner_ids[m] = 0xFFFF;
+    for (m = gunner_count; m < ARRAY_COUNT(gunner_ids); m++) {
+        gunner_ids[m] = NO_ENTITY_ID;
     }
     for (i = 0; i < gunner_count - 1; i++) {
         for (j = i + 1; j < gunner_count; j++) {
@@ -165,8 +166,8 @@ TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_
     set_param(0x22);
     selected_gunner = -1;
     gunner_count = 0;
-    for (i = 0; i < 16; i++) {
-        gunner_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(gunner_ids); i++) {
+        gunner_ids[i] = NO_ENTITY_ID;
     }
     despawn_timer = -1;
 }

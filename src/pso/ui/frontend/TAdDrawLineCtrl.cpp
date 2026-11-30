@@ -8,6 +8,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 void copy_draw_line_record(DrawLineRecord *, const DrawLineRecord *);
@@ -136,7 +137,7 @@ void TAdDrawLineTask::set_depth(f32 depth) {
     line.start.w = reciprocal;
     line.end.w = reciprocal;
     step_w = draw_line_zero;
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(vertices); i++) {
         vertices[i].w = reciprocal;
     }
 }

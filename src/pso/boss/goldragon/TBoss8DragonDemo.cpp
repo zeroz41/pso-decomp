@@ -8,6 +8,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/CameraHelpers.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
@@ -39,14 +40,14 @@ TBoss8DragonDemo::TBoss8DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
 }
 void TBoss8DragonColli::disable_blocking_bodies() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(objects); i++) {
         objects[i]->disable();
     }
 }
 
 void TBoss8DragonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(objects); i++) {
         objects[i]->enable_at(pos, angle);
     }
 }

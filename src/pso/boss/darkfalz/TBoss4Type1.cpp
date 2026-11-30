@@ -62,6 +62,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/map/FloorArea.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -156,7 +157,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
   Vec w;
   Vec v;
   out = TBoss4Type2::tenchu_furu_array;
-  for (total = 0; total < 0x40; total++, out++)
+  for (total = 0; total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); total++, out++)
   {
     VecCopy(out, (const Vec *)lbl_80485AE0);
   }
@@ -207,7 +208,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
   }
 
   tries = 0;
-  while ((tries < 0x100) && (total < 0x40))
+  while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array)))
   {
     w.x = 460.0f * ((3.0517578e-05f * ((f32) rand())) - 0.5f);
     w.z = 460.0f * ((3.0517578e-05f * ((f32) rand())) - 0.5f);
@@ -260,7 +261,7 @@ void spawn_tenchu_furu(TObject *parent) {
         TObjDFTenchuFuru::create(parent, spot);
         i += 1;
         spot++;
-    } while (i < 64);
+    } while (i < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array));
 }
 
 void apply_tenchu_hits(TObject *source) {
@@ -277,7 +278,7 @@ void apply_tenchu_hits(TObject *source) {
 
     power = (f32)((TBoss4Type2Params *)dispatch_shared_handler_a(0x36))->power;
     spot = TBoss4Type2::tenchu_furu_array;
-    for (i = 0; i < 0x40; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); i++) {
         TParticleCtrl *effect = spawn_particle_effect(spot, boss4_type1_tenchu_hit_effect_ids[i & 1]);
         if (effect != NULL) {
             effect->set_flags(0x40);
@@ -297,7 +298,7 @@ void apply_tenchu_hits(TObject *source) {
         target = TBoss4Type2::tenchu_furu_array;
         VecCopy(&pos, player->get_position_ptr());
         pos.y = 0.0f;
-        for (j = 0; j < 0x40; j++) {
+        for (j = 0; j < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); j++) {
             if (xyz_distance(&pos, target) < 25.0f) {
                 hit = 1;
                 break;
@@ -343,14 +344,14 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     register_by_id();
     set_param(0x2F);
     anim_speed = 0.4f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_captures); i++) {
         node_captures[i] = ModelNodePositionCapture::create(boss4_type1_node_capture_entries, node_positions[i]);
     }
     core_capture = ModelNodePositionCapture::create(boss4_type1_core_capture_entries, core_positions);
-    for (j = 0; j < 8; j++) {
+    for (j = 0; j < ARRAY_COUNT(boss4_type1_emitter_id_table); j++) {
         parts[j] = create_particle_emitter(&position, boss4_type1_emitter_id_table[j]);
     }
-    for (; j < 13; j++) {
+    for (; j < ARRAY_COUNT(parts); j++) {
         parts[j] = 0;
     }
     model_nodes.init(boss4_type1_model_node_table, 7);
@@ -383,13 +384,13 @@ TBoss4Type1::~TBoss4Type1() {
     s32 i;
     s32 j;
     model_nodes.destroy();
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         if (parts[i] != 0) {
             TParticleCtrl::release(parts[i]);
             parts[i] = 0;
         }
     }
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(node_captures); j++) {
         ModelNodePositionCapture::destroy(node_captures[j]);
         node_captures[j] = 0;
     }
@@ -514,7 +515,7 @@ void TBoss4Type1::draw_parts() {
     s32 head;
     NJS_OBJECT *body_model;
     set_motion_packed_rotation();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type1_model_ids); i++) {
         set_texture_list(get_bml_texlist(archive, boss4_type1_model_ids[i]));
         switch (i) {
         case 2:
@@ -552,7 +553,7 @@ void TBoss4Type1::set_state(s32 next_state) {
     TParticleCtrl **p;
 
     state = next_state;
-    for (i = 8; i < 13; i++) {
+    for (i = 8; i < ARRAY_COUNT(parts); i++) {
         p = &parts[i];
         if (*p != NULL) {
             TParticleCtrl::release(*p);
@@ -671,7 +672,7 @@ void TBoss4Type1::update_collision_bodies() {
     f32 s;
     f32 c;
     body = collision_body_parts;
-    for (i = 0; i < 3; i++, body++) {
+    for (i = 0; i < ARRAY_COUNT(node_positions); i++, body++) {
         Vec v = node_positions[i][0];
         VecCopy(&body->center, &v);
         subtract_vector(&v, &position);
@@ -883,7 +884,7 @@ void TBoss4Type1::update_effect_positions() {
     if (state == 4) {
         return;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type1_vec_table); i++) {
         VecCopy(&v, &position);
         vec3_add_to(&v, &boss4_type1_vec_table[i]);
         if (parts[i] != NULL) {

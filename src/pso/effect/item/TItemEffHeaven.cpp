@@ -7,6 +7,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TItemEffHeaven::class_name = "TItemEffHeaven";
 
@@ -53,7 +54,7 @@ void TItemEffHeaven::run_task() {
         queue_destruction();
         return;
     }
-    for (j = 0; j != 3; j++) {
+    for (j = 0; j != ARRAY_COUNT(emitters); j++) {
         if (emitters[j] != NULL) {
             emitters[j]->set_position(&position);
         }
@@ -63,7 +64,7 @@ void TItemEffHeaven::run_task() {
 }
 
 TItemEffHeaven::~TItemEffHeaven() {
-    for (int i = 0; i != 3; i++) {
+    for (int i = 0; i != ARRAY_COUNT(emitters); i++) {
         TParticleCtrl::release(emitters[i]);
     }
 }
@@ -80,7 +81,7 @@ TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target
     position.y = 0.0f;
     position.x = 0.0f;
     frame = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
     disallow_rendering();

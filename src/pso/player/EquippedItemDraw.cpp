@@ -14,6 +14,7 @@
 #include "pso/item/EquippedItemDrawQueue.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 
@@ -29,7 +30,7 @@ EquippedItemDrawQueue::EquippedItemDrawQueue() {
 void EquippedItemDrawQueue::reset() {
     u32 *p = item_ids;
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(item_ids); i++) {
         *p++ = -1;
     }
     count = 0;
@@ -37,7 +38,7 @@ void EquippedItemDrawQueue::reset() {
 
 void EquippedItemDrawQueue::push(s32 id) {
     s32 n = count;
-    if (n < 0x20) {
+    if (n < ARRAY_COUNT(item_ids)) {
         item_ids[n] = (u32)id;
         count = count + 1;
     }

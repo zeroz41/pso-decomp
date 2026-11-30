@@ -44,6 +44,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/MenuText.h"
+#include "pso/system/ArrayCount.h"
 
 
 // show_message_window: position and size of the message window it opens.
@@ -270,7 +271,7 @@ TWindowCallBack *TAdEnterBaseGC::create_default_callback() {
 
 TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *parent, s32 field) {
     TKeyBoardControl *kb;
-    if (field < 0 || field >= 4) {
+    if (field < 0 || field >= ARRAY_COUNT(serial_keyboard_field_width_table)) {
         return NULL;
     }
     KeyboardModes modes = serial_keyboard_mode_table;

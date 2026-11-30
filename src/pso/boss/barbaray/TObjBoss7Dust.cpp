@@ -19,6 +19,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 // TObjBoss7DustCtrl and TObjBoss7Dust share one TU, built deferred and written from the unit's last
 // function back: Dust's code comes first in .text, yet DustCtrl's class name precedes Dust's in .sdata
@@ -38,7 +39,7 @@ void TObjBoss7DustCtrl::init_strips() {
     s32 i;
     s32 j;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::helix_points); i++) {
         int a = (int)(10922.667f * (f32)i);
         f32 sine = sin_table_lookup(a);
         TObjBoss7DustCtrl::helix_points[i].x = 0.7f * sine;
@@ -47,13 +48,13 @@ void TObjBoss7DustCtrl::init_strips() {
     }
     {
         s32 *p = TObjBoss7DustCtrl::rotation_pairs;
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::rotation_pairs); i++) {
             *p++ = random_angle();
         }
     }
     {
         TrailStripVertex *o = TObjBoss7DustCtrl::transformed_vertices;
-        for (i = 0; i < 60; i++) {
+        for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::transformed_vertices); i++) {
             o->x = 0.0f;
             o->y = 0.0f;
             o->z = 0.0f;
@@ -61,7 +62,7 @@ void TObjBoss7DustCtrl::init_strips() {
             o++;
         }
     }
-    for (j = 0; j < 10; j++) {
+    for (j = 0; j < ARRAY_COUNT(TObjBoss7DustCtrl::vertical_phase_angles); j++) {
         TObjBoss7DustCtrl::vertical_phase_angles[j] = random_angle();
     }
     TObjBoss7DustCtrl_dust_counter = 0;
@@ -92,7 +93,7 @@ void TObjBoss7DustCtrl::run_task() {
     out = TObjBoss7DustCtrl::transformed_vertices;
     push_matrix();
     ang = TObjBoss7DustCtrl::vertical_phase_angles;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::vertical_phase_angles); i++) {
         set_matrix_identity(0);
         translate_matrix(0, 0.0f, 6.0f * sin_table_lookup(ang[i]), 0.0f);
         {
@@ -105,7 +106,7 @@ void TObjBoss7DustCtrl::run_task() {
         }
         *rot += 0x555;
         rotate_matrix_x(0, *rot++);
-        for (j = 0; j < 6; j++) {
+        for (j = 0; j < ARRAY_COUNT(TObjBoss7DustCtrl::helix_points); j++) {
             matrix_mult_vec(NULL, &TObjBoss7DustCtrl::helix_points[j], (Vec *)out++);
         }
     }

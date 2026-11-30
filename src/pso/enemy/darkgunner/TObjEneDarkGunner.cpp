@@ -105,6 +105,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -322,7 +323,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     bodies->flags |= 4;
     bodies->flags &= ~2;
     pad_39e = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(children); i++) {
         children[i] = NULL;
     }
     {
@@ -336,7 +337,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
 TObjEneDarkGunner::~TObjEneDarkGunner() {
     s32 i;
     free_collision_body_parts(this);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(children); i++) {
         if (children[i] != NULL) {
             children[i]->queue_destruction();
         }
@@ -656,7 +657,7 @@ void TObjEneDarkGunner::update_attack() {
         play_sound_effect(0x4003B52A, &position, 0, 0);
         {
             s32 i;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(child_offsets); i++) {
                 children[i] = new TeneFakeTecThunderEff(this, &shadow_pos, &child_offsets[i], 2);
             }
         }
@@ -668,7 +669,7 @@ void TObjEneDarkGunner::update_attack() {
         behavior_flags &= ~0x200000;
         {
             s32 i;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(children); i++) {
                 TeneFakeTecThunderEff *q = children[i];
                 if (q != NULL) {
                     q->queue_destruction();
@@ -715,7 +716,7 @@ void TObjEneDarkGunner::update_attack() {
         actorFlags &= ~0x200000;
         {
             s32 i;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(children); i++) {
                 TeneFakeTecThunderEff *q = children[i];
                 if (q != NULL) {
                     q->queue_destruction();
@@ -896,7 +897,7 @@ void TObjEneDarkGunner::render() {
             restore_scene_lighting();
             end_effect_render();
             cancel = view == 1 && (behavior_flags & 0x200000) && !test_actor_flags(0x22);
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(children); i++) {
                 if (children[i] != NULL) {
                     if (cancel) {
                         children[i]->set_cancel_flag();
@@ -938,7 +939,7 @@ void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
     HamonOffsets ofs = hamon_effect_offset_table;
     s32 i;
     p.y = 0.01f + (position.y + render_y_offset);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(ofs.v); i++) {
         p.x = position.x + ofs.v[i].x;
         p.z = position.z + ofs.v[i].z;
         new TEneEffHamon(&p, type, variant, scale);
@@ -1001,7 +1002,7 @@ void TObjEneDarkGunner::update_hover() {
     t.y = lo + render_y_offset;
     matrix_mult_vec(0, &t, &shadow_pos);
     if (mode == 2) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(dark_gunner_child_local_offsets); i++) {
             matrix_mult_vec(0, &dark_gunner_child_local_offsets[i], &child_offsets[i]);
         }
     }

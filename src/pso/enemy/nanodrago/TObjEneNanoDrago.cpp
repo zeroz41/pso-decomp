@@ -51,6 +51,7 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);
@@ -218,7 +219,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
         start_appear();
     }
     flightHeight = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(cameraFades); i++) {
         cameraFades[i].activate_and_dispatch();
     }
     set_actor_flags(0x1000000);

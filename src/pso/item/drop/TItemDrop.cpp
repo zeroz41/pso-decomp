@@ -32,6 +32,7 @@
 #include "pso/item/TItemDisconnectCtrl.h"
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProUnit.h"
+#include "pso/system/ArrayCount.h"
 
 
 void *TItemDrop::relocatable_load_buffer;
@@ -668,8 +669,8 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
   item->init();
   item->data1.data_u8[0] = 0;
   w[0] = 0;
-  memcpy(&w[1], common_probability_table->weapon_kind_weights, 0xC);
-  for (i = 1; i < 13; i++)
+  memcpy(&w[1], common_probability_table->weapon_kind_weights, 12);
+  for (i = 1; i < ARRAY_COUNT(w); i++)
   {
     if ((area + common_probability_table->weapon_tier_bases[i - 1]) < 0)
     {

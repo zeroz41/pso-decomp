@@ -37,6 +37,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicUnlockFlags.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/system/ArrayCount.h"
 
 extern const char dark_falz_state_name_editor[] = "EDITOR";
 extern const char dark_falz_state_name_wait_casket[] = "WAIT_CASKET";
@@ -151,7 +152,7 @@ void TBoss4DarkFalz::begin_defeat_sequence() {
         do {
             set_attack_credit_slot(i, defeat_params[i]);
             i += 1;
-        } while (i < 4);
+        } while (i < ARRAY_COUNT(defeat_params));
     }
     state_timer = 0x12E;
 }
@@ -287,7 +288,7 @@ void TBoss4DarkFalz::enter_demo2_phase() {
         TBoss4DarkFalz::type2_instance->get_demo2_params(&local_attacker_id, &attacker_id, arr);
         TBoss4DarkFalz::type2_instance->queue_destruction();
         TBoss4DarkFalz::type2_instance = NULL;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(arr); i++) {
             set_attack_credit_slot(i, arr[i]);
         }
     }

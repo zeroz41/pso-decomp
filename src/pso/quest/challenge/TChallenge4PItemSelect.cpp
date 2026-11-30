@@ -33,6 +33,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 challenge4p_item_select_text_ids[8] = { 0x120, 0x13D, 0x159, 0x11D, 0x12A, 0x147, 0x11F, 0x14E };
@@ -56,7 +57,7 @@ TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode
     message_window = 0;
     wait_frames = 90;
     pad_30 = 0;
-    for (s32 i = 0; i < 3; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(reward_items); ++i) {
         (&reward_items[i])->init();
         reward_available[i] = 0;
     }
@@ -232,7 +233,7 @@ void TChallenge4PResult::set_entry_item(TItemData *item, s32 slot) {
 }
 void TChallenge4PResult::clear_slot_entries() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge4p_result_slot_entries); i++) {
         challenge4p_result_slot_entries[i] = NULL;
     }
 }
@@ -244,7 +245,7 @@ void TChallenge4PResult::create(u16 client, s32 result_code) {
 
 s32 update_challenge_result_player_locks() {
     s32 active = 0;
-    for (s32 i = 0; i < 4; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(challenge4p_result_slot_entries); ++i) {
         if (challenge4p_result_slot_entries[i] != NULL) active = 1;
     }
     if (active) {
@@ -292,7 +293,7 @@ void TChallenge4PResult::update_entries(TItemData *item, s32 slot) {
         }
         i += 1;
         index += 1;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(challenge4p_result_slot_entries));
 }
 
 void resume_challenge_result_processing(TChallenge4PResult *result) {
@@ -348,8 +349,8 @@ void TChallenge4PItemSelect::open_menu() {
             do {
                 menu_window->add_text_entry(get_text_collection(challenge4p_item_select_text_ids[i]), 6, i);
                 i += 1;
-            } while (i < 8);
-            menu_window->set_scroll_target(252.0f, 1.4e+02f);
+            } while (i < ARRAY_COUNT(challenge4p_item_select_text_ids));
+            menu_window->set_scroll_target(252.0f, 140.0f);
             menu_window->clamp_scroll_offset();
             menu_window->set_depth(3.9e+04f);
             if (TCameraCtrl::get_view_count() > 2) {

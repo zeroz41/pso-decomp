@@ -67,6 +67,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
 extern "C" {
@@ -684,7 +685,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
 
 TObjEneSaver::~TObjEneSaver() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(attack_traces); i++) {
         if (attack_traces[i] != NULL) {
             attack_traces[i]->queue_destruction();
             attack_traces[i] = NULL;

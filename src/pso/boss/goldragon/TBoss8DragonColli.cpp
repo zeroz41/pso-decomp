@@ -14,6 +14,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 
@@ -104,7 +105,7 @@ TBoss8DragonColli::TBoss8DragonColli(TObject *parent) : TObject(parent) {
 }
 
 TBoss8DragonColli::~TBoss8DragonColli() {
-    for (s32 index = 0; index < 3; ++index) {
+    for (s32 index = 0; index < ARRAY_COUNT(objects); ++index) {
         if (objects[index] != NULL) {
             objects[index]->queue_destruction();
             objects[index] = NULL;

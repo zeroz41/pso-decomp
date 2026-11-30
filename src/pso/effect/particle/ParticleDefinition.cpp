@@ -9,6 +9,7 @@
 #include "pso/effect/sprite/TQuadSpriteSclCol.h"
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 NJS_TEXLIST *particle_texture_lists[2] = { &shared_effect_texture_list, 0 };
 
@@ -18,11 +19,11 @@ extern f32 particle_full_texture_uv[1][4];
 
 void reset_emitter_table() {
     s32 i;
-    for (i = 0; i < 0x6C; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
         particle_definitions[i].texlist = NULL;
         particle_sprites[i] = 0;
     }
-    for (i = 0; i < 0x6C; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
         particle_definitions[i].texlist = NULL;
     }
 }
@@ -85,7 +86,7 @@ void init_particle_sprite_atlas(void) {
             p++;
         }
     }
-    for (i = 0; i < 0x6C; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
         particle_definitions[i].texlist = particle_texture_lists[particle_definitions[i].texlist_index];
         particle_sprites[i] = 0;
     }

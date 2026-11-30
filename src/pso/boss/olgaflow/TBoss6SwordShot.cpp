@@ -24,6 +24,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";
@@ -39,7 +40,7 @@ const char *TBoss6SwordShot::name = TBoss6SwordShot::class_name_string;
 
 void Boss6WaveArcMask::clear_all() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(words); i++) {
         words[i] = 0;
     }
 }

@@ -38,6 +38,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -555,7 +556,7 @@ void TCheckRoomSequence::reset_slot_state() {
     TCheckRoomSequence::error_return_text_id = 0;
     TCheckRoomSequence::error_return_state = 0;
     TCheckRoomSequence::active_instance = NULL;
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
         TCheckRoomSequence::slot_active_flags[i] = 0;
     }
 }
@@ -568,7 +569,7 @@ void TCheckRoomSequence::reset_slots() {
     TCheckRoomSequence::error_return_text_id = 0;
     TCheckRoomSequence::error_return_state = 0;
     TCheckRoomSequence::active_instance = NULL;
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
         TCheckRoomSequence::slot_active_flags[i] = 0;
     }
 }
@@ -833,7 +834,7 @@ void copy_bank_from_card_window(s32 slot) {
 #pragma dont_inline off
 void TCheckRoomSequence::free_bank_item_records() {
     s32 i;
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(bank_item_records_by_slot) - 1; i >= 0; i--) {
         if (bank_item_records_by_slot[i] != NULL) {
             delete[] bank_item_records_by_slot[i];
             bank_item_records_by_slot[i] = NULL;
@@ -851,13 +852,13 @@ void TCheckRoomSequence::alloc_item_buffers() {
     s32 i;
     s32 j;
 
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(bank_meseta_by_slot); j++) {
         bank_meseta_by_slot[j] = 0;
         bank_item_count_by_slot[j] = 0;
         bank_item_records_by_slot[j] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(bank_item_records_by_slot); i++) {
             bank_item_records_by_slot[i] = new BankItemRecord[200];
         }
     } else {

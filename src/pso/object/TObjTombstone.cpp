@@ -42,6 +42,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern "C" {
@@ -295,7 +296,7 @@ void TObjTombstone::init_parts() {
 
 void TObjTombstone::reset_entries_and_format_name() {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->labels); i++) {
         this->labels[i][0] = 0;
     }
     format_player_name();
@@ -484,7 +485,7 @@ void TObjTombstone::draw_name_labels() {
     pos.y += 14.0f;
     if (project_to_screen(&screen, &pos) == 0) return;
     m = 0.0f;
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(this->labels); i++) {
         f32 w = calc_text_width(this->labels[i]);
         if (m < w) m = w;
     }
@@ -501,7 +502,7 @@ void TObjTombstone::draw_name_labels() {
     alpha = (s32)(40.0f * sin_table_lookup(this->age << 8)) + 200;
     c1 = (u32)(alpha * a) << 24;
     c2 = ((u32)(alpha * b) << 24) | 0xFFFFFF;
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(this->labels); i++) {
         char *name;
         NJS_POINT2 p = screen;
         name = this->labels[i];
@@ -509,7 +510,7 @@ void TObjTombstone::draw_name_labels() {
             p.x -= 0.5f * TWindowSubStatusDisp::calc_text_width(name);
             if (a > 0.0f) {
                 s32 j;
-                for (j = 0; j < 8; j++) {
+                for (j = 0; j < ARRAY_COUNT(tombstone_name_label_offset_table); j++) {
                     LabelOffset o = tombstone_name_label_offset_table[j];
                     draw_menu_font_string(name, c1, 1, p.x + o.x, p.y + o.y, 0.5f);
                 }
@@ -577,7 +578,7 @@ s32 TObjTombstone::is_other_tombstone_closer() {
         return 0;
     }
     ppos = &player->position;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tombstone_position_table); i++) {
         if (i != this->client_id && -10000.0f != tombstone_position_table[i].y) {
             Vec v = tombstone_position_table[i];
             subtract_vector(&v, ppos);
@@ -660,14 +661,14 @@ void set_tombstone_drop_rates(TObjTombstoneDropRates *rates) {
 
 void reset_tombstone_values() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tombstone_position_table); i++) {
         tombstone_position_table[i].y = -10000.0f;
     }
 }
 
 extern "C" {
 void set_tombstone_position(s32 i, Vec *pos) {
-    if (i < 0 || i >= 4) {
+    if (i < 0 || i >= ARRAY_COUNT(tombstone_position_table)) {
         return;
     }
     VecCopy(&tombstone_position_table[i], pos);

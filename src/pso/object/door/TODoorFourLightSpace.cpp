@@ -28,6 +28,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -67,7 +68,7 @@ TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_d
     this->animation_step = 0.5f;
     {
         FourLightNodeTable t = door_four_light_ruins_index_table;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->light_nodes); i++) {
             this->light_nodes[i] = find_object_node(this->model_tree, t.node[i]);
         }
     }
@@ -123,7 +124,7 @@ void TODoorFourLightRuins::draw_model_and_lights() {
     s32 lit[4];
     NJS_OBJECT **lamp;
     NJS_OBJECT **glow;
-    for (s32 k = 0; k < 4; k++) {
+    for (s32 k = 0; k < ARRAY_COUNT(lit); k++) {
         lit[k] = 1;
     }
     if (!(this->door_flags & DOOR_FLAG_UNLOCKED)) {
@@ -148,7 +149,7 @@ void TODoorFourLightRuins::draw_model_and_lights() {
     draw_ginja_model(body->child->model);
     }
     begin_effect_render();
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(lit); i++) {
         if (lit[i] == 1) {
             set_texture_list(get_green_door_textures());
         } else {
@@ -269,7 +270,7 @@ TODoorFourLightSpace::TODoorFourLightSpace(TObject *parent, ObjectSetData *set_d
     this->animation_step = 0.5f;
     {
         FourLightNodeTable t = door_four_light_space_index_table;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(light_nodes); i++) {
             light_nodes[i] = find_object_node(this->model_tree, t.node[i]);
         }
     }
@@ -325,7 +326,7 @@ void TODoorFourLightSpace::draw_lights() {
     NJS_OBJECT *mdl;
     NJS_OBJECT **pa;
     NJS_OBJECT **pb;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(flags); i++) {
         flags[i] = 1;
     }
     if (!(this->door_flags & 1)) {
@@ -377,7 +378,7 @@ void TODoorFourLightSpace::draw_lights() {
         i++;
         pa++;
         pb++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(flags));
     end_effect_render();
     pop_matrix();
 }

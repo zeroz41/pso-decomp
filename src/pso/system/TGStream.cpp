@@ -16,6 +16,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/FileExtension.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 static const char gstream_class_name[] = "TGStream";
@@ -103,7 +104,7 @@ s32 TGStream::get_resource_file_size(const char *filename) {
 
 void load_area_gsl(void) {
     s32 current_floor_area_type = get_current_floor_area();
-    if (current_floor_area_type < 23) {
+    if (current_floor_area_type < ARRAY_COUNT(ultimate_area_gsl_filename_table)) {
         if (TObjEneDD::check_v2_mode()) {
             open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
         } else {

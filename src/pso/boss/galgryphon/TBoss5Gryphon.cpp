@@ -100,6 +100,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 const char *bm_modelparticle_gryphon_model_names[4] = {
     "boss_rock.gj", "fe_obj001_iwaware_01.gj", "fe_obj001_iwaware_02.gj", NULL,
 };
@@ -378,7 +379,7 @@ void Boss5GryphonMotionEntry::bswap() {
     s32 i;
     bswap_16((u16 *)&state);
     bswap_16((u16 *)&timer);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(args.words); i++) {
         bswap_32(&args.words[i]);
     }
 }
@@ -471,13 +472,13 @@ void load_boss5_gryphon_resources(void) {
     for (s32 i = 0; i < 1; i++) {
         boss5_gryphon_base_params[i] = register_boss(boss5_gryphon_base_param_ids[i]);
     }
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(boss5_gryphon_attack_params); i++) {
         boss5_gryphon_attack_params[i] = dispatch_shared_handler_b(boss5_gryphon_attack_param_ids[i]);
     }
     for (s32 i = 0; i < 1; i++) {
         boss5_gryphon_resistance_params[i] = register_object(boss5_gryphon_resistance_param_ids[i]);
     }
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(boss5_gryphon_behavior_params); i++) {
         boss5_gryphon_behavior_params[i] = (Boss5GryphonParams *)dispatch_shared_handler_a(boss5_gryphon_behavior_param_ids[i]);
     }
     TWindowCtrl::suppress_all_slots();
@@ -558,13 +559,13 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     }
     this->motion = this->motions;
     this->flight_mode = 0;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->bone_positions); i++) {
         VecCopy(&this->bone_positions[i], &this->position);
     }
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->body_points); i++) {
         VecCopy(&this->body_points[i], &this->position);
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->parts); i++) {
         this->parts[i] = 0;
     }
     this->script_entry = 0;
@@ -574,7 +575,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     stat_block->proportions = gryphon_ten;
     this->attack_history = new AreaAttackHistory(4);
     this->collider = new TBoss5GryphonColli(&this->sub_tasks);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
         this->renderFadeStates[i].activate_and_dispatch();
     }
     switch (get_boss_asset_variant()) {
@@ -622,7 +623,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
 
 TBoss5Gryphon::~TBoss5Gryphon() {
     s32 i;
-    for (i = 15; i >= 0; i--) {
+    for (i = ARRAY_COUNT(this->parts) - 1; i >= 0; i--) {
         if (this->parts[i] != 0) {
             this->parts[i]->queue_destruction();
             this->parts[i] = 0;
@@ -703,7 +704,7 @@ void TBoss5Gryphon::run_task() {
         this->sub_tasks.run_tasks();
     }
     project_sound_origin_from_camera(&this->position, &this->sound_origin, gryphon_point_four);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(renderFadeStates); i++) {
         renderFadeStates[i].update();
     }
     if (this->flight_mode != 0) {
@@ -1008,7 +1009,7 @@ void TBoss5Gryphon::emit_wing_attacks() {
     VecCopy(p, &bone_positions[10]);
     reset_hp(NULL, boss5_gryphon_attack_params[3], NULL);
     p = pts;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(gryphon_effect_scale_table); i++) {
         fx.radius = gryphon_effect_scale_table[i];
         boss5_attack_pillars_in_range(p, &fx);
         TObjEneDD::emit_enemy_effect(this, p++, &fx, attack_history);
@@ -3391,7 +3392,7 @@ void TBoss5Gryphon::update_ground_effects() {
     p[4].y = 0.5f * (this->bone_positions[9].y + this->bone_positions[10].y);
     p[4].z = 0.5f * (this->bone_positions[9].z + this->bone_positions[10].z);
     q = pts;
-    for (i = 0; i < 16; i++, q++) {
+    for (i = 0; i < ARRAY_COUNT(pts); i++, q++) {
         CsnHit *hit = csnVecterUnder(q, 0x16EF);
         if (hit == NULL) {
             q->y = gryphon_negative_thousand;
@@ -3414,7 +3415,7 @@ void TBoss5Gryphon::update_ground_effects() {
 #pragma pop
 void TBoss5Gryphon::enable_particles() {
     s32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->parts); i++) {
         if (this->parts[i] != 0) {
             this->parts[i]->set_position(&gryphon_particle_enable_pos);
             this->parts[i]->enable();
@@ -3424,7 +3425,7 @@ void TBoss5Gryphon::enable_particles() {
 
 void TBoss5Gryphon::destroy_parts() {
     s32 i;
-    for (i = 15; i >= 0; i--) {
+    for (i = ARRAY_COUNT(this->parts) - 1; i >= 0; i--) {
         if (this->parts[i] != 0) {
             this->parts[i]->queue_destruction();
             this->parts[i] = 0;
@@ -3550,7 +3551,7 @@ void TBoss5Gryphon::draw_body() {
 void TBoss5Gryphon::copy_bone_positions() {
     s32 i;
     Vec *d = this->body_points;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(gryphon_bone_copy_index_table); i++) {
         VecCopy(d, &this->bone_positions[gryphon_bone_copy_index_table[i]]);
         d++;
     }

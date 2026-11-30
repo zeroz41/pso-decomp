@@ -14,6 +14,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 const char *bm_fs_obj_kenkyu_com_model_names[2] = { "fs_obj_kenkyu_com.gj", NULL };
 const char *bm_fs_obj_kenkyu_com_motion_names[1] = { NULL };
@@ -74,7 +75,7 @@ void *TOComputerMachine01::create(ObjectSetData *set_data) {
 void TOComputerMachine01::unload_resources() {
     s32 i;
     last_scroll_frame = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(screen_meshes); i++) {
         screen_meshes[i] = NULL;
     }
     if (model_resource != NULL) {

@@ -43,6 +43,7 @@ __declspec(section ".rodata") Vec follow_camera_reset_eye_offset = { 0.0f, 0.0f,
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/Draw2D.h"
 #include "pso/ui/hud/TLockOnCursor.h"
+#include "pso/system/ArrayCount.h"
 
 u8 camera_override_flags;
 
@@ -758,7 +759,7 @@ TCameraFollow::TCameraFollow() {
     recenter_requested = 0;
     target_yaw = 0;
     target_y_offset = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(slots); i++) {
         slots[i].clear();
     }
 }

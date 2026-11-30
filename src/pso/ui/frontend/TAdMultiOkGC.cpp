@@ -14,6 +14,7 @@ __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { mul
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/render/TextureState.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ArrayCount.h"
 NJS_TEXLIST *multi_confirm_texture_list;
 
 const char *TAdMultiOkGC::name = "TAdMultiOkGC";
@@ -42,8 +43,8 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
     m_flags = 0;
     if (m_count < 2) {
         m_count = 2;
-    } else if (m_count > 12) {
-        m_count = 12;
+    } else if (m_count > ARRAY_COUNT(m_entries)) {
+        m_count = ARRAY_COUNT(m_entries);
     }
     n = 0;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
@@ -69,7 +70,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
         f32 y1;
         y1 = 32.0f + y;
         x1 = 64.0f + x;
-        for (k = 0; k < 5; k++) {
+        for (k = 0; k < ARRAY_COUNT(m_entries[0].colors); k++) {
             m_entries[i].colors[k] = a | (colors[m_players[i]] & 0xFFFFFF);
             m_entries[i].quads[k].x0 = x;
             m_entries[i].quads[k].y0 = y;
@@ -124,7 +125,7 @@ void TAdMultiOkGC::update_entry_animation(int index) {
     f32 f;
     if (m_entries[index].flags & 2) {
         m_entries[index].frame++;
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < ARRAY_COUNT(m_entries[0].quads); i++) {
             d = m_entries[index].frame - (i - 1);
             if (m_entries[index].flags & 1) {
                 if (d > 10) {
@@ -170,7 +171,7 @@ void TAdMultiOkGC::draw_entry(int index) {
         begin_screen_draw(1);
         set_texture_list(multi_confirm_texture_list);
         base = 0.0050000004f * (f32)index;
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < ARRAY_COUNT(m_entries[0].colors); i++) {
             set_draw_texture_and_color(0, m_entries[index].colors[i]);
             if (m_entries[index].frame - (i - 1) >= 0) {
                 f32 depth = 0.001f * (f32)i + 0.01f;

@@ -58,6 +58,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 BmlResource *dubchik_resource;
@@ -230,7 +231,7 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     tp = tpmax;
     referenceHp = hp;
     collapsed = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         parts[i] = NULL;
     }
     update_prev_position();
@@ -259,7 +260,7 @@ TObjEneDubchik::~TObjEneDubchik() {
         effect->queue_destruction();
     }
     free_collision_body_parts(this);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         if (parts[i] != NULL) {
             parts[i]->queue_destruction();
         }
@@ -320,7 +321,7 @@ void TObjEneDubchik::load_resources() {
         dubchik_behavior_params_by_variant[i] = (TObjEneDubchikBehaviorParams *)dispatch_shared_handler_a(i + 0x1B);
     }
     mdl = dubchik_resource->models[0].model;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(dubchik_part_root_node_ids); i++) {
         nodes[i] = find_model_node(mdl, dubchik_part_root_node_ids[i]);
     }
     collect_visible_nodes(nodes[0], dubchik_part0_nodes);
@@ -680,7 +681,7 @@ void TObjEneDubchik::update_fall_apart() {
         requested_action = 4;
         enemy_set_heading_velocity(-7.0f, this, rotation.y);
         render_model_and_set_attach_points();
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(part_offsets); i++) {
             if (parts[i] == NULL && random_ratio() >= 0.5f) {
                 parts[i] = new TDubchikPart(i, this, (s32)variant != 0 ? dubchik_variant_texlist : dubchik_texlist, &part_offsets[i]);
                 behavior_flags |= 0x20000 << i;
@@ -718,7 +719,7 @@ void TObjEneDubchik::update_fall_apart() {
         state_timer--;
         if (state_timer <= 0) {
             s32 j;
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < ARRAY_COUNT(part_hit); j++) {
                 if (parts[j] != NULL) {
                     if (random_ratio() >= 0.5f) {
                         part_hit[j] = 1;
@@ -748,7 +749,7 @@ void TObjEneDubchik::update_fall_apart() {
         render_model_and_set_attach_points();
         play_persistent_sound(remap_sound_for_area(0x4003AD07), this, &position, 0, 0);
         all_done = 1;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(part_hit); i++) {
             if (part_hit[i] != 0 && parts[i] != NULL) {
                 if (parts[i]->get_action_priority() != 0) {
                     parts[i]->queue_destruction();

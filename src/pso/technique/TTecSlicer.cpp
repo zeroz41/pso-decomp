@@ -35,6 +35,7 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 // The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.
@@ -110,7 +111,7 @@ s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *ou
     TObjChara *hit;
     s32 found;
     if (out_pos != NULL) {
-        while (idx < count && idx < 10) {
+        while (idx < count && idx < ARRAY_COUNT(ids)) {
             found = 0;
             hit = resolve_hittable_target(ids[idx], parts[idx]);
             if (hit != NULL) {
@@ -132,7 +133,7 @@ s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *ou
 }
 
 void SlicerTargetList::add_target(u16 id, s8 part) {
-    if (count < 10) {
+    if (count < ARRAY_COUNT(ids)) {
         ids[count] = id;
         parts[count] = part;
         count++;

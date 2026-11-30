@@ -1,6 +1,7 @@
 #include <string.h>
 #include "pso/system/MiddlewareInterruptLock.h"
 #include "pso/audio/SjRingBuffer.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma optimize_for_size off
 
@@ -187,12 +188,12 @@ SjRingBuffer *sj_ring_buffer_create(void* buffer, s32 buffer_size, s32 extra_buf
     SjRingBuffer *s;
     s32 i;
     middleware_interrupt_lock_enter();
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < ARRAY_COUNT(sj_ring_buffer_pool); i++) {
         if (sj_ring_buffer_pool[i].in_use == 0) {
             break;
         }
     }
-    if (i == 256) {
+    if (i == ARRAY_COUNT(sj_ring_buffer_pool)) {
         s = 0;
     } else {
         s = &sj_ring_buffer_pool[i];

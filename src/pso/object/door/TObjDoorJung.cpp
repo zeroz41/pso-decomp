@@ -28,6 +28,7 @@ struct NJS_TEXLIST;
 #include "pso/system/MatrixStack.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *bm_obj_beamdoa_model_names[3] = {"fe_obj_beamdoa.gj", "fe_obj_beamdoa_singo.gj", NULL};
@@ -129,7 +130,7 @@ void TObjDoorJung::render() {
                 set_ginja_model_texture_slot(door_jung_child_table[i], static_cast<u16>(door_jung_signal_red_texture));
             }
         }
-        for (j = this->active_light_count; j < 4; j++) {
+        for (j = this->active_light_count; j < ARRAY_COUNT(door_jung_child_table); j++) {
             if (door_jung_signal_blue_texture >= 0) {
                 set_ginja_model_texture_slot(door_jung_child_table[j], static_cast<u16>(door_jung_signal_blue_texture));
             }

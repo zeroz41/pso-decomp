@@ -23,6 +23,7 @@
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TWindowGetComCard.h"
 #include "pso/player/TPlyCharData.h"
+#include "pso/system/ArrayCount.h"
 
 
 void TWindowSubComCard::set_card_text(s32 index, const char *text) {
@@ -403,7 +404,7 @@ void remove_guild_card_entry(s32 index, GuildCardEntry *entries, s32 count) {
 }
 void clear_received_guild_cards(void) {
     destroy_com_card_window();
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(TWindowGetComCard::received_guild_card_tags); i++) {
         clear_entry_active_flag(&TWindowGetComCard::received_guild_card_tags[i]);
     }
 }

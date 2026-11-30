@@ -6,6 +6,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 extern const char particle_class_name_string[] = "TObjParticle";
@@ -58,7 +59,7 @@ TObjParticle::TObjParticle(TObject *parent, ObjectSetData *set_data) : TObjBase(
     VecCopy(&position, &set_data->position);
     copy_xyz(&rotation, &set_data->rotation);
     VecCopy(&scale, &set_data->scale);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         set_params[i] = set_data->set_params[i];
     }
     particle_id = (s32)set_data->scale.x;

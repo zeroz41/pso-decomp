@@ -28,6 +28,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -290,7 +291,7 @@ void TWindowSubCustomEquip::layout_entry_group(s32 index) {
   s32 idx;
   s32 v;
   base = static_cast<WindowSpritePart *>(get_array_entry(index));
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(custom_equip_entry_offset_table); i++)
   {
     idx = index + i;
     e1 = static_cast<WindowSpritePart *>(get_array_entry(idx + 1));

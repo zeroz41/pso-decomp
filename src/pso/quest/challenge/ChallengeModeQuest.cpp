@@ -19,6 +19,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "libc/ctype.h"
 #include "pso/network/LobbyName.h"
+#include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -91,7 +93,7 @@ void reset_challenge_map() {
         challenge_mode_state.retry_choice = -1;
         challenge_mode_state.retry_confirmed = 0;
         challenge_mode_state.solo_play_notice_shown = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_died); i++) {
             challenge_mode_state.client_died[i] = 0;
             challenge_mode_state.client_time_records[i] = 0;
         }
@@ -145,10 +147,10 @@ s32 get_challenge_time_record() {
     s32 best;
     s32 time;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(times); i++) {
         times[i] = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_time_records); i++) {
         if (get_player_by_client_id(i) != 0) {
             s32 code = challenge_mode_state.client_time_records[i];
             if (code == 0) {
@@ -166,7 +168,7 @@ s32 get_challenge_time_record() {
         challenge_time_limit_initialized = 1;
     }
     best = challenge_time_limit_sentinel;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(times); i++) {
         if (times[i] != 0 && best < times[i]) {
             best = times[i];
         }
@@ -281,7 +283,7 @@ s32 set_challenge_rank_threshold(s32 rank, s32 time, u32 award_flags) {
     ChallengeRankThreshold *p;
     ChallengeRankThreshold *end;
 
-    if (rank < 0 || rank >= 3 || time < challenge_set_min_time(RECORD_SET_CURRENT)) {
+    if (rank < 0 || rank >= ARRAY_COUNT(challenge_mode_state.rank_thresholds) || time < challenge_set_min_time(RECORD_SET_CURRENT)) {
         return 0;
     }
     if (rank == 0) {
@@ -293,8 +295,8 @@ s32 set_challenge_rank_threshold(s32 rank, s32 time, u32 award_flags) {
     }
     threshold->time = time;
     threshold->award_flags = award_flags;
-    prev = 0x7FFFFFFF;
-    end = &challenge_mode_state.rank_thresholds[3];
+    prev = S32_MAX;
+    end = &challenge_mode_state.rank_thresholds[ARRAY_COUNT(challenge_mode_state.rank_thresholds)];
     for (p = challenge_mode_state.rank_thresholds; p < end; p++) {
         s32 t = p->time;
         if (t != 0) {
@@ -322,7 +324,7 @@ s32 add_challenge_rank_override(const char *match, const char *title, s32 color)
     ChallengeRankOverride *entry;
 
     if (!is_challenge_mode() || (challenge_mode_state.rank_override_count < 0) ||
-        (challenge_mode_state.rank_override_count >= 16)) {
+        (challenge_mode_state.rank_override_count >= ARRAY_COUNT(challenge_mode_state.rank_overrides))) {
         return 0;
     }
     entry = &challenge_mode_state.rank_overrides[challenge_mode_state.rank_override_count];
@@ -402,7 +404,7 @@ s32 party_min_cleared_stages(s32 slot) {
     s32 cleared;
 
     fewest = challenge_set_stage_count(slot);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         if (get_player_by_client_id(i) != 0U) {
             if (challenge_mode_state.client_records[i].present == 0) {
                 return -1;

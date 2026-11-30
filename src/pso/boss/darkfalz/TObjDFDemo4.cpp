@@ -20,6 +20,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
@@ -66,7 +67,7 @@ TObjDFDemo4::TObjDFDemo4(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         zanzo_parts[i].texlist = get_bml_texlist(res, id);
         zanzo_parts[i].motion = get_bml_motion(res, df_demo4_zanzo_motion_ids[i]);
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type3_model_ids); i++) {
         int id = boss4_type3_model_ids[i];
         body_parts[i].model = get_bml_model(res, id);
         body_parts[i].texlist = get_bml_texlist(res, id);
@@ -200,7 +201,7 @@ void TObjDFDemo4::draw_body_parts() {
         set_motion_packed_rotation();
         post_translate_matrix(&pos.x);
         rotate_matrix_y(NULL, angle);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(body_parts); i++) {
             set_texture_list(reinterpret_cast<NJS_TEXLIST *>(body_parts[i].texlist));
             if (i == 0) {
                 node_list->install();

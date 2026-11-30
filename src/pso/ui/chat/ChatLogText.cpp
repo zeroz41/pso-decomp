@@ -6,6 +6,7 @@
 #include "pso/system/THeap.h"
 #include "pso/ui/Language.h"
 #include "pso/ui/window/TWindowMessageLog.h"
+#include "pso/system/ArrayCount.h"
 
 THeap *scroll_win_chat_log_heap;
 char *chat_last_line_buffer;
@@ -13,7 +14,7 @@ char *chat_last_line_buffer;
 
 void clear_chat_log() {
     s32 i;
-    for (i = 0x1D; i >= 0; i--) {
+    for (i = ARRAY_COUNT(chat_log_lines) - 1; i >= 0; i--) {
         if (chat_log_lines[i] != NULL) {
             scroll_win_chat_log_heap->heap_free(chat_log_lines[i]);
             chat_log_lines[i] = NULL;

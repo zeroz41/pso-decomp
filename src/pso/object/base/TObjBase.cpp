@@ -15,6 +15,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 u16 next_player_id;
@@ -61,7 +62,7 @@ void TObjBase::apply_object_set_data(ObjectSetData *src) {
     copy_xyz(&rotation, src->rotation);
     VecCopy(&scale, &src->scale);
     room = src->room;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         set_params[i] = src->set_params[i];
     }
 }

@@ -33,7 +33,9 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 extern Vec attachment_up;
 extern Vec joint_local_origin;
@@ -48,8 +50,8 @@ u32 last_deferred_photon_blast_hit_identity;
 void clear_deferred_photon_blast_hits(void) {
     s32 i;
     deferred_photon_blast_hit_count = 0;
-    for (i = 0; i < 32; i++) {
-        deferred_photon_blast_hit_queue[i].identity = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(deferred_photon_blast_hit_queue); i++) {
+        deferred_photon_blast_hit_queue[i].identity = NO_ENTITY_ID;
         deferred_photon_blast_hit_queue[i].value = 0.0f;
         deferred_photon_blast_hit_queue[i].kind = -1;
     }
@@ -58,8 +60,8 @@ void clear_deferred_photon_blast_hits(void) {
 void clear_photon_blast_hits(void) {
     s32 i;
     photon_blast_hit_count = 0;
-    for (i = 0; i < 32; i++) {
-        photon_blast_hit_queue[i].identity = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(photon_blast_hit_queue); i++) {
+        photon_blast_hit_queue[i].identity = NO_ENTITY_ID;
         photon_blast_hit_queue[i].value = 0.0f;
         photon_blast_hit_queue[i].kind = -1;
     }
@@ -67,7 +69,7 @@ void clear_photon_blast_hits(void) {
 
 void queue_deferred_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 scale) {
     s32 found = 0;
-    if (deferred_photon_blast_hit_count < 0x20) {
+    if (deferred_photon_blast_hit_count < ARRAY_COUNT(deferred_photon_blast_hit_queue)) {
         const PhotonBlastEntry *e = get_photon_blast_entry(kind);
         if (allow_duplicate == 0) {
             s32 i;
@@ -91,7 +93,7 @@ void queue_photon_blast_hit(u32 identity, s32 kind, s32 allow_duplicate, f32 sca
     const PhotonBlastEntry *entry;
     s32 duplicate = 0;
     s32 i;
-    if (photon_blast_hit_count >= 32) {
+    if (photon_blast_hit_count >= ARRAY_COUNT(photon_blast_hit_queue)) {
         return;
     }
     entry = get_photon_blast_entry(kind);

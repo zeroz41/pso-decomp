@@ -46,6 +46,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = {
@@ -89,7 +90,7 @@ void TBoss7Crawfish::register_attack_hits() {
     set.facing = rotation.y;
     collect_player_body_contacts(&set);
     for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
-        if ((u32)hit_count < 4) {
+        if ((u32)hit_count < ARRAY_COUNT(hits)) {
             entry = TObjOnlineEnding::get_attack_entry(i);
             for (j = 0; j != hit_count; j++) {
                 if (hits[j].target == entry->target && hits[j].body == entry->body) {
@@ -303,7 +304,7 @@ void TBoss7Crawfish::change_state(s32 state) {
         break;
     case 2:
         set_anim_timer(0);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(hits); i++) {
             hits[i].target = NULL;
             hits[i].body = 0;
         }

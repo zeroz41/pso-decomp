@@ -25,6 +25,7 @@
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/system/ArrayCount.h"
 
 static const ChrSelPlateLayout chr_sel_a_slot_plate_layout = { 180.0f, 38.0f, { 0xDD, 0x90, 0x48, 0x00 }, 0 };
 // Plate positions of the four entries (slot kind 0)
@@ -278,7 +279,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
         switch (this->mode) {
         case 0:
             slot_gc->init_slot_entry(0, &chr_sel_a_slot_label_pos);
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(chr_sel_a_slot_plate_positions); i++) {
                 this->player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_a_slot_plate_positions[i]));
                 if (is_character_transferred(i)) {
                     this->move_plate->add_plate_rect(const_cast<CharacterSlotPosition *>(&chr_sel_a_slot_plate_positions[i]));
@@ -288,13 +289,13 @@ void TAdChrSelASlotGC::populate_slot_entries() {
         case 1:
             slot_gc->init_slot_entry(0, &chr_sel_a_slot_left_label_pos);
             slot_gc->init_slot_entry(1, &chr_sel_a_slot_right_label_pos);
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(chr_sel_a_slot_left_plate_positions); i++) {
                 this->player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_a_slot_left_plate_positions[i]));
                 if (is_character_transferred(i)) {
                     this->move_plate->add_plate_rect(const_cast<CharacterSlotPosition *>(&chr_sel_a_slot_left_plate_positions[i]));
                 }
             }
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < ARRAY_COUNT(chr_sel_a_slot_right_plate_positions); j++) {
                 this->player_items_b->set_entry_text(build_slot_entry(j, j + 4, &chr_sel_a_slot_right_plate_positions[j]));
             }
             break;

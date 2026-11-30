@@ -26,6 +26,8 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/math/MatrixTransforms.h"
 #include "pso/system/MatrixOps.h"
+#include "pso/system/ArrayCount.h"
+#include "pso/math/AngleUnits.h"
 
 const char TBoss6Demo21_TYPE2_DEAD::class_name_string[] = "TBoss6Demo21_TYPE2_DEAD";
 extern "C" const Vec boss6_type2_dead_origin = {-10000.0f, 0.0f, 0.0f};
@@ -211,7 +213,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         ptrs[1] = &effect_position_5;
         ptrs[2] = &effect_position_8;
         ptrs[3] = &effect_position_5;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(ptrs); i++) {
             if (timer >= boss6_type2_death_emitter_ranges[i].start && timer < boss6_type2_death_emitter_ranges[i].end) {
                 if (emitters[i] == 0) {
                     emitters[i] = create_particle_emitter(ptrs[i], boss6_type2_death_emitter_ranges[i].id);
@@ -275,7 +277,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
 #pragma pop
 TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i] != NULL) {
             TParticleCtrl::release(emitters[i]);
             emitters[i] = NULL;
@@ -331,8 +333,8 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     capture_13 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_c, trail_positions);
     activate_camera_mode(5);
     set_scripted_camera_origin(&camera_position, &camera_position, &boss6_type2_dead_camera_angles);
-    boss6_type2_dead_camera_script.play(0x416C);
-    for (i = 0; i < 4; i++) {
+    boss6_type2_dead_camera_script.play(ANGLE_DEGREES(92));
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
     trail_effect = TBoss6Zanzo::create(this, 3, 0xF);

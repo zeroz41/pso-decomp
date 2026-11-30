@@ -26,6 +26,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 // Written from the last function back: the unit is compiled with deferred
 // code generation (its vtable precedes its switch tables).
@@ -240,7 +241,7 @@ void TODoorAncient08::draw_switch_lights() {
     draw_ginja_model(root->model);
     draw_ginja_model(root->child->model);
     begin_effect_render();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(on); i++) {
         if (on[i] != 0) {
             set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[0]));
         } else {

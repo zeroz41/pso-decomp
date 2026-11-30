@@ -38,6 +38,7 @@
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -68,11 +69,11 @@ void TObjLuker::show_part(u16 part_index) {
 void TObjLuker::update_floor_name_windows() {
     s32 target = get_player_by_client_id(this->owner_id)->telepipe.state.floor;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0 && target > 0) {
             if (this->current_floor != target) {
                 s32 j;
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(windows); j++) {
                     ((TWindowMenu *)(windows[j]))->reset_entries();
                 }
                 this->current_floor = target;
@@ -86,7 +87,7 @@ void TObjLuker::update_floor_name_windows() {
 
 void TObjLuker::close_windows() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
             if (!(windows[i]->m_flags & 4)) {
                 play_sound_effect(0x53704, NULL, 0, 0);
@@ -100,7 +101,7 @@ void TObjLuker::close_windows() {
 void TObjLuker::open_destination_windows() {
     s32 target = get_player_by_client_id(this->owner_id)->telepipe.state.floor;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] == 0 && target > 0) {
             if (is_split_screen()) {
                 windows[i] = (TObject *)create_window_menu(get_window_layout_position(0x33), 1, i);
@@ -381,7 +382,7 @@ void TObjLuker::run_task() {
 
 TObjLuker::~TObjLuker() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
             ((TWindowBase *)windows[i])->close();
             windows[i] = 0;
@@ -399,7 +400,7 @@ TObjLuker::TObjLuker(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     if (owner_id > 4) {
         owner_id = NO_ENTITY_ID;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         windows[i] = 0;
     }
     effect_pending = 1;

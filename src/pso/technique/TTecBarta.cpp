@@ -23,6 +23,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
@@ -150,7 +151,7 @@ void TTecBarta::create_ex(TObjBase *source, Vec *origin, s32 angle, s32 level) {
 void TTecBarta::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -158,8 +159,8 @@ void TTecBarta::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 19;
@@ -216,8 +217,8 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
     m_name = TTecBarta::class_name;
     init_parameters();
     collisionBody.flags = 0x40003;
-    for (i = 0; i < 32; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     create_particle_emitters();
@@ -233,8 +234,8 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
     s32 i;
     m_name = TTecBarta::class_name;
     init_parameters();
-    for (i = 0; i < 32; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     collisionBody.flags = 0x40003;

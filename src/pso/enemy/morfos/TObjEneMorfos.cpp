@@ -63,6 +63,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 // Written last function first: the unit is built with deferred code generation.
 #pragma defer_codegen on
 
@@ -216,7 +217,7 @@ void TObjEneMorfos::init_instance() {
     texture_scroll = 0;
     body_fade.reset_color();
     wall_fade.reset_color();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(part_fades); i++) {
         part_fades[i].activate_and_dispatch();
     }
     node_points[0].x = 0.0f;

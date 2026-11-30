@@ -11,6 +11,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 PadSlot *get_creation_pad(void) {
     return controller_physical_port_bank.sources[TChCrEffCtrlPl::get_clamped_player_index()];
@@ -119,7 +120,7 @@ void TObjCMProportion::poll_pad_buttons() {
         } else if (get_creation_pad()->stickY > 0x73) {
             creation_input_state.held_buttons |= 0x20;
         } else {
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(cm_proportion_pad_button_masks); i++) {
                 if (test_previous_buttons_color(&controller_input_state.keyboard, cm_proportion_pad_button_masks[i])) {
                     creation_input_state.held_buttons |= cm_proportion_pad_button_masks[i];
                     break;

@@ -9,9 +9,10 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/technique/TTecDeband.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/ArrayCount.h"
 
 void TechniqueBoostTable::set(s32 index, TechniqueBoost *boost) {
-    if (index < 6) {
+    if (index < ARRAY_COUNT(boosts)) {
         boosts[index].copy_from(boost);
     }
 }
@@ -24,7 +25,7 @@ void TechniqueBoost::copy_from(TechniqueBoost *src) {
 
 void TechniqueBoostTable::clear() {
     int i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(boosts); i++) {
         boosts[i].clear();
     }
 }
@@ -37,7 +38,7 @@ TechniqueBoostTable::TechniqueBoostTable() {
 void TTecMegidCharge::run_task() {
     ++m_age;
     if(m_age%10==0) {
-        for(int i=0;i<3;++i)spawn_particle_effect(&m_position,dark_technique_charge_effect_ids[i]);
+        for(int i=0;i<ARRAY_COUNT(dark_technique_charge_effect_ids);++i)spawn_particle_effect(&m_position,dark_technique_charge_effect_ids[i]);
     }
     if(!m_actor->is_technique_charging())queue_destruction();
     else if(m_age>=180)queue_destruction();

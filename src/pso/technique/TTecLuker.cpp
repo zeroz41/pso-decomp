@@ -52,6 +52,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -133,21 +134,21 @@ void CursorAction::set_telepipe() { kind = CURSOR_ACTION_TELEPIPE; }
 
 void TTecLuker::reset_visit_counts_on_floor_load() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
         TTecLuker::visit_counts[i] = 0;
     }
 }
 
 void reset_telepipe_visit_counts(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
         TTecLuker::visit_counts[i] = 0;
     }
 }
 
 void TTecLuker::reset_visit_counts_on_floor_free() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
         TTecLuker::visit_counts[i] = 0;
     }
 }
@@ -389,7 +390,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
   row = telepipe_visual_template_table[id];
   off = id * 4;
   pt = (const u8 *) telepipe_owner_tint_table;
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(particles); i++)
   {
     switch (i)
     {
@@ -426,7 +427,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
 
 TTelepipeEffect::~TTelepipeEffect() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
         if (TObject::is_parents_unqueued(particles[i])) {
             particles[i]->queue_destruction();
             particles[i] = NULL;
@@ -468,7 +469,7 @@ void TTelepipeEffect::run_task() {
     }
     if (nearest_sq >= 102400.0f)
     {
-      for (i = 0; i < 3; i++)
+      for (i = 0; i < ARRAY_COUNT(particles); i++)
       {
         if (TObject::is_parents_unqueued(particles[i]))
         {
@@ -481,7 +482,7 @@ void TTelepipeEffect::run_task() {
       }
       return;
     }
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < ARRAY_COUNT(particles); i++)
     {
       if (TObject::is_parents_unqueued(particles[i]))
       {
@@ -496,7 +497,7 @@ void TTelepipeEffect::run_task() {
   }
   if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f)
   {
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < ARRAY_COUNT(particles); i++)
     {
       if (TObject::is_parents_unqueued(particles[i]))
       {
@@ -509,7 +510,7 @@ void TTelepipeEffect::run_task() {
     }
     return;
   }
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(particles); i++)
   {
     if (TObject::is_parents_unqueued(particles[i]))
     {

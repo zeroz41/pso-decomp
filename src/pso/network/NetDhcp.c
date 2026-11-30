@@ -14,6 +14,7 @@
 #include "pso/network/NetIpv6Route.h"
 #include <stddef.h>
 #include "pso/network/BufferRef.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -957,7 +958,7 @@ static inline void dhcp_reset_state(s16 iface) {
     dhcp_reply_received = 0;
     dhcp_interface_mode = dhcp_set_interface_mode(0);
     dhcp_socket = -1;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(dhcp_options); i++) {
         dhcp_options[i].present = 0;
         NetMemset(dhcp_options[i].data, 0, dhcp_options[i].size);
     }
@@ -1082,7 +1083,7 @@ s32 dhcp_get_option(s16 id, void *out) {
     DhcpOption *tbl = dhcp_options;
     s32 result = -1;
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(dhcp_options); i++) {
         if (id == tbl[i].id) {
             if (tbl[i].present != 0) {
                 result = 0;
@@ -1107,7 +1108,7 @@ s32 dhcp_set_option(s16 id, s16 len, void *value) {
     DhcpOption *tbl = dhcp_options;
     s32 result = -1;
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(dhcp_options); i++) {
         if (id == tbl[i].id) {
             result = 0;
             switch (tbl[i].kind) {

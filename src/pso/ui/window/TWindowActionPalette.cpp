@@ -29,6 +29,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // Built with deferred code generation: data come first, functions come out
 // in reverse source order (so they are written last to first).
@@ -449,8 +450,8 @@ s32 get_palette_consumable_count(u16 slot, s32 client_id) {
     if (player == NULL) {
         return -1;
     }
-    if (slot >= 13) {
-        if (player->trap_counts.get_count(slot - 13) > 0) {
+    if (slot >= ARRAY_COUNT(action_palette_item_kinds)) {
+        if (player->trap_counts.get_count(slot - ARRAY_COUNT(action_palette_item_kinds)) > 0) {
             return slot;
         }
         return -1;

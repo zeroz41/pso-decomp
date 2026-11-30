@@ -6,6 +6,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/render/TextureState.h"
 #include "pso/system/vector.h"
+#include "pso/system/ArrayCount.h"
 
 // The label call passes the label size as a fourth float, which the white-text helper ignores.
 extern "C" s32 draw_menu_font_string_white(const char *, f32, f32, f32);
@@ -50,7 +51,7 @@ void TAdGuideButtonGC::setup_button(GuideButtonSpec *spec) {
     this->duration = spec->duration;
     this->label = spec->label;
     this->active = 1;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->quads); i++) {
         this->quads[i].u0 = guide_button_atlas_origins[this->kind].x / 256.0f;
         this->quads[i].v0 = guide_button_atlas_origins[this->kind].y / 256.0f;
         this->quads[i].u1 = (20.0f + guide_button_atlas_origins[this->kind].x) / 256.0f;
@@ -93,7 +94,7 @@ void TAdGuideButtonGC::run_task() {
         if (this->frame < this->duration) {
             this->frame++;
         }
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->alpha); i++) {
             if (this->alpha[i] < 0xFF) {
                 this->alpha[i] += this->alpha_step;
             }

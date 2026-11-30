@@ -6,6 +6,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/animation/MotionContext.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 
@@ -473,7 +474,7 @@ void TBoss2DeRolLe::load_resources() {
     for (i = 0; i < 1; i++) {
         TBoss2DeRolLe::base_params[i] = register_boss(de_rol_le_base_param_ids[i]);
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss2DeRolLe::attack_params_table); i++) {
         TBoss2DeRolLe::attack_params_table[i] = dispatch_shared_handler_b(TBoss2DeRolLe::shared_handler_id_table[i]);
     }
     for (i = 0; i < 1; i++) {
@@ -485,14 +486,14 @@ void TBoss2DeRolLe::load_resources() {
     TBoss2DeRolLe::instance = 0;
     TBoss2Tentacle::load_shared_model();
     TBoss2Mine::load_resources();
-    for (k = 0; k < 5; k++) {
+    for (k = 0; k < ARRAY_COUNT(derolle_mine_offsets); k++) {
         TObjBoss2Tunnel::adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
     }
     TBoss2Fin::init_effect_table();
     res = boss2_derolle_resource;
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(derolle_segment_joint_node_offsets); i++) {
         derolle_segment_joint_node_offsets[i] = (TBoss2JointMaterial *)(n->chunk_model->polygon_list + 4);
         boss2_derolle_segment_color_targets[i] = (TBoss2JointMaterial *)(n->child->chunk_model->polygon_list + 4);
         n = n->sibling;
@@ -503,7 +504,7 @@ void TBoss2DeRolLe::load_resources() {
     boss2_derolle_primary_color_targets[2] = (u32 *)(m->sibling->chunk_model->polygon_list + 4);
     derolle_breakup_node = find_model_node(res->models[2].model, 0x4D);
     derolle_breakup_node_child = derolle_breakup_node->child;
-    for (m2 = 0; m2 < 11; m2++) {
+    for (m2 = 0; m2 < ARRAY_COUNT(derolle_breakup_stub_nodes); m2++) {
         p = &derolle_breakup_stub_nodes[m2];
         p->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE;
         p->model = 0;
@@ -519,10 +520,10 @@ void TBoss2DeRolLe::load_resources() {
         p->child = 0;
         p->sibling = 0;
     }
-    for (m3 = 0; m3 < 10; m3++) {
+    for (m3 = 0; m3 < ARRAY_COUNT(derolle_breakup_stub_nodes) - 1; m3++) {
         derolle_breakup_stub_nodes[m3].child = &derolle_breakup_stub_nodes[m3 + 1];
     }
-    p = &derolle_breakup_stub_nodes[10];
+    p = &derolle_breakup_stub_nodes[ARRAY_COUNT(derolle_breakup_stub_nodes) - 1];
     p->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE | NJD_EVAL_BREAK;
     p->child = 0;
     TBoss2JointBreakUp::create_model();
@@ -595,33 +596,33 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     stat_phase = 0;
     pad_3D0 = 0;
     action_index = 0;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_positions); i++) {
         node_positions[i].x = 0.0f;
         node_positions[i].y = 0.0f;
         node_positions[i].z = 0.0f;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(part_points); i++) {
         part_points[i].x = 0.0f;
         part_points[i].y = 0.0f;
         part_points[i].z = 0.0f;
     }
     tentacle_matrices = new GC_Mtx[4];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
         set_matrix_identity((u8 *)tentacle_matrices[i]);
         tentacles[i] = new TBoss2Tentacle(&part_group, tentacle_matrices[i], i);
     }
     Vec v = {10000.0f, 10000.0f, 10000.0f};
     id = entity_id + 1;
     set = set_index + 1;
-    for (j = 0; j < 10; j++) {
+    for (j = 0; j < ARRAY_COUNT(joint_positions); j++) {
         VecCopy(&joint_positions[j], &v);
         pad_5B8[j] = -1;
         joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j], boss2_derolle_segment_color_targets[j]);
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(mines); i++) {
         mines[i] = new TBoss2FloorMine(&part_group, id++, set++);
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(target_mines); i++) {
         target_mines[i] = new TBoss2TargetMine(&part_group, id++, set++);
     }
     fin = new TBoss2Fin(&part_group, &node_positions[1], &node_positions[10]);
@@ -646,7 +647,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     hit_trail_long = NULL;
     pulse_phase = 1.0f;
     pulse_speed = 0.1f;
-    for (k = 0; k < 3; k++) {
+    for (k = 0; k < ARRAY_COUNT(sound_origins); k++) {
         VecCopy(&sound_origins[k], &position);
     }
     loop_sound_frames = 0;
@@ -658,7 +659,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     for (i = 0; i < 12; i++) {
         set_matrix_identity((u8 *)node_matrices[i]);
     }
-    for (m = 0; m < 6; m++) {
+    for (m = 0; m < ARRAY_COUNT(splash_ctrls); m++) {
         splash_ctrls[m] = NULL;
     }
     splash_joint = 0;
@@ -713,7 +714,7 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
         state_emitter->queue_destruction();
         state_emitter = NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] != NULL) {
             splash_ctrls[i]->queue_destruction();
             splash_ctrls[i] = NULL;
@@ -741,19 +742,19 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
         fin->queue_destruction();
         fin = NULL;
     }
-    for (i = 2; i >= 0; i--) {
+    for (i = ARRAY_COUNT(target_mines) - 1; i >= 0; i--) {
         target_mines[i]->queue_destruction();
         target_mines[i] = NULL;
     }
-    for (i = 4; i >= 0; i--) {
+    for (i = ARRAY_COUNT(mines) - 1; i >= 0; i--) {
         mines[i]->queue_destruction();
         mines[i] = NULL;
     }
-    for (i = 9; i >= 0; i--) {
+    for (i = ARRAY_COUNT(joints) - 1; i >= 0; i--) {
         joints[i]->queue_destruction();
         joints[i] = NULL;
     }
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(tentacles) - 1; i >= 0; i--) {
         tentacles[i]->queue_destruction();
         tentacles[i] = NULL;
     }
@@ -1296,7 +1297,7 @@ void TBoss2DeRolLe::pick_random_target() {
 void TBoss2DeRolLe::set_all_intangible() {
     s32 i;
     set_intangible();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->set_intangible();
     }
 }
@@ -1304,7 +1305,7 @@ void TBoss2DeRolLe::set_all_intangible() {
 void TBoss2DeRolLe::clear_all_intangible() {
     s32 i;
     clear_intangible();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->clear_intangible();
     }
 }
@@ -1502,7 +1503,7 @@ void TBoss2DeRolLe::update_particle_ctrls() {
     s32 m;
     s32 n;
     ok = 1;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] == NULL) {
             ang.z = 0;
             ang.y = 0;
@@ -1523,7 +1524,7 @@ void TBoss2DeRolLe::update_particle_ctrls() {
     }
     if (ok != 0) {
         if (splash_joint == 0) {
-            for (k = 0; k < 3; k++) {
+            for (k = 0; k < ARRAY_COUNT(boss2_derolle_particle_node_indices); k++) {
                 Vec *v = &joint_positions[boss2_derolle_particle_node_indices[k]];
                 f32 r = fabs_float(v->y - -10.0f);
                 f32 lim = boss2_derolle_particle_limits[k];
@@ -1547,12 +1548,12 @@ void TBoss2DeRolLe::update_particle_ctrls() {
             splash_ctrls[0]->set_position(&t);
             t.x -= 40.0f;
             splash_ctrls[1]->set_position(&t);
-            for (m = 2; m < 6; m++) {
+            for (m = 2; m < ARRAY_COUNT(splash_ctrls); m++) {
                 splash_ctrls[m]->enable();
             }
             splash_joint = 0;
         }
-        for (n = 0; n < 6; n++) {
+        for (n = 0; n < ARRAY_COUNT(splash_ctrls); n++) {
             release_splash_particles(splash_ctrls[n]);
         }
     }
@@ -2304,7 +2305,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
                         s32 i;
                         state_ints[2] = 0;
                         VecCopy(&v, &position);
-                        for (i = 0; i < 10; i++) {
+                        for (i = 0; i < ARRAY_COUNT(joint_positions); i++) {
                             if (v.y * joint_positions[i].y < 0.0f) {
                                 break;
                             }
@@ -2652,7 +2653,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                     TObjBoss2Tunnel::start_sway_positive_x();
                 }
                 play_sound(0x4003A507, &sound_origins[0]);
-                for (i = 0; i < 4; i++) {
+                for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                     tentacles[i]->raise();
                 }
             }
@@ -2824,7 +2825,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
                 }
                 tentacles[state_ints[1]]->start_attack_at_target(&v, state_ints[3]);
                 state_ints[1]++;
-                if (state_ints[1] >= 4) {
+                if (state_ints[1] >= ARRAY_COUNT(tentacles)) {
                     state_ints[0] = 0;
                     state_step = 2;
                 }
@@ -2833,7 +2834,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
         case 2:
             ok = 1;
             state_ints[0]++;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                 if (!tentacles[i]->is_turning_to_rest()) {
                     ok = 0;
                     break;
@@ -2851,7 +2852,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     case 5:
         {
             s32 j;
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(tentacles); j++) {
                 tentacles[j]->drop_back();
             }
         }
@@ -3144,12 +3145,12 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         advance_animation();
         if (is_passing_frame(18.0f)) {
             pos = &node_positions[18];
-            if (state == 0x18) {
-                for (i = 0; i < 5; i++) {
+            if (state == 24) {
+                for (i = 0; i < ARRAY_COUNT(mines); i++) {
                     mines[i]->set_launch_position_velocity(pos, &TBoss2DeRolLe::mine_ground_targets[i]);
                 }
             } else if (enemy_has_live_target() != 0) {
-                for (j = 0; j < 3; j++) {
+                for (j = 0; j < ARRAY_COUNT(target_mines); j++) {
                     target_mines[j]->init_launch(pos, current_target, j);
                 }
             }
@@ -3526,7 +3527,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         state_ints[0] = 0;
         state_ints[4] = 0;
         body_hp = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
             tentacles[i]->speed_up_sway();
         }
         TWindowCtrl::suppress_all_slots();
@@ -3569,7 +3570,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
                 if ((f32)state_ints[0] >= 2.0f) {
                     state_ints[0] = 0;
                     VecCopy(&v, &position);
-                    for (i = 0; i < 10; i++) {
+                    for (i = 0; i < ARRAY_COUNT(joint_positions); i++) {
                         if (v.y * joint_positions[i].y < 0.0f) {
                             break;
                         }
@@ -3619,7 +3620,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         position.y = 2.0f;
         position.z = 60.29f;
         update_prev_position();
-        for (i = 0; i != 10; i++) {
+        for (i = 0; i != ARRAY_COUNT(joints); i++) {
             assign_slots_from_list(joints[i]);
         }
         refresh_and_send_entity_flags();
@@ -3752,7 +3753,7 @@ void TBoss2DeRolLe::render() {
         scale_current_matrix(&sc.x);
     }
     update_pulsing_colors();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->apply_flash_color();
     }
     if (state_flags & 0x40) {
@@ -3835,7 +3836,7 @@ void TBoss2DeRolLe::render_body() {
     Vec scale = {2.0f, 2.0f, 2.0f};
     TObjEneDD::check_v2_mode();
     scale_current_matrix(&scale.x);
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->apply_flash_color();
     }
     idx = parameters[0];

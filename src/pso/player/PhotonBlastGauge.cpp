@@ -18,6 +18,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 s32 PhotonBlastGauge::get_target_count() {
     if ((target_count < 0) || (target_count > 0xA)) {
@@ -231,7 +232,7 @@ void PhotonBlastGauge::reset_photon_blast_gauge() {
     s32 i;
     reset_blast();
     set_section_index(0);
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(targets); i++) {
         targets[i].reset();
     }
     clear_charge();
@@ -252,7 +253,7 @@ void PhotonBlastGauge::reset_state() {
     do {
         targets[i].reset();
         i++;
-    } while (i < 10);
+    } while (i < ARRAY_COUNT(targets));
     charge = 0.0f;
     flags.reset();
     for (k = 0, fp = blast_levels; k < 6; k++, fp++) {
@@ -328,7 +329,7 @@ G_SetPhotonBlastReadyFlag_6x39 &G_SetPhotonBlastReadyFlag_6x39::operator=(const 
 
 PlayerSubObjectSlots::PlayerSubObjectSlots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_0); i++) {
         pad_0[i] = 0;
     }
     pad_10 = 0;

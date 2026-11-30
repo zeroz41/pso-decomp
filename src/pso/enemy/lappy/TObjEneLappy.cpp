@@ -897,6 +897,7 @@ void *TObjEneLappy::create(EnemyPlacement *set) {
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 __declspec(section ".data") player_stats *lappy_boss_stats_handles[2];
@@ -1052,7 +1053,7 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     motion_list = rappy_bml_resource->motions;
     VecCopy(&position, &set->position);
     copy_xyz(&rotation, set->rotation);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(parameters); i++) {
         parameters[i] = set->parameters[i];
     }
     variant = set->variant != 0 ? 1 : 0;

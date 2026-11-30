@@ -18,6 +18,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/system/ArrayCount.h"
 #pragma defer_codegen off
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -64,7 +65,7 @@ void TObjResultWin::build_result_text() {
     s32 d;
     char c;
     const char *n;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_text); i++) {
         m_text[i] = 0;
     }
     c = m_result.summary.stage_index + '1';

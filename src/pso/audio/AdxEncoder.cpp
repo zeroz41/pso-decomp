@@ -9,6 +9,7 @@
 #include "pso/audio/AdxHeader.h"
 
 #include "types.h"
+#include "pso/system/ArrayCount.h"
 
 #define ADXENC_MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define ADXENC_MIN(a, b) (((a) < (b)) ? (a) : (b))
@@ -34,7 +35,7 @@ void adx_encoder_exec_server(void) {
             adx_encoder_step_context(&enc[i]);
         }
         i++;
-    } while (i < 8);
+    } while (i < ARRAY_COUNT(adx_encoder_context_pool));
 }
 
 inline void set_coef(AdxEncCoef *d, s16 coef1, s16 coef2) {
@@ -158,13 +159,13 @@ void adx_encoder_destroy(AdxEncoder *enc) {
 inline AdxEncHistory *alloc_history(void) {
     AdxEncHistory *h;
     s32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_encoder_history_pool); i++) {
         h = &adx_encoder_history_pool[i];
         if (h->used == 0) {
             break;
         }
     }
-    return (i < 16) ? h : NULL;
+    return (i < ARRAY_COUNT(adx_encoder_history_pool)) ? h : NULL;
 }
 
 inline AdxEncChannel *alloc_channel(s32 block_samples) {
@@ -174,7 +175,7 @@ inline AdxEncChannel *alloc_channel(s32 block_samples) {
     if (h == NULL) {
         return NULL;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_encoder_channel_work_pools); i++) {
         c = &adx_encoder_channel_work_pools[i];
         if (c->used == 0) {
             break;
@@ -182,7 +183,7 @@ inline AdxEncChannel *alloc_channel(s32 block_samples) {
     }
     c->block_samples = block_samples;
     c->history = h;
-    if (i < 16) {
+    if (i < ARRAY_COUNT(adx_encoder_channel_work_pools)) {
         c->used = 1;
     } else {
         c = NULL;
@@ -197,12 +198,12 @@ AdxEncoder *adx_encoder_create(s32 nch, SjRingBuffer **src, SjRingBuffer *dst) {
     s32 i;
 
     len = strlen(adx_encoder_copyright_tag);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_encoder_context_pool); i++) {
         if (adx_encoder_context_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 8) {
+    if (i == ARRAY_COUNT(adx_encoder_context_pool)) {
         return NULL;
     }
     enc = &adx_encoder_context_pool[i];

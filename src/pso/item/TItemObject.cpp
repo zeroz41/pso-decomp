@@ -21,6 +21,7 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -47,7 +48,7 @@ void G_UseStarAtomizer_6x66::bswap() {
     ((G_ClientIDHeader *)&header)->bswap();
     {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(target_client_ids); i++) {
             bswap_16((u16 *)&target_client_ids[i]);
         }
     }
@@ -158,7 +159,7 @@ void send_star_atomizer_targets(TObjPlayer *player) {
         if (slot != NULL) {
             cmd.init_header();
             cmd.target_client_ids[0] = player->get_entity_id();
-            for (i = 0; i != 3; i++) {
+            for (i = 0; i != ARRAY_COUNT(cmd.target_client_ids) - 1; i++) {
                 cmd.target_client_ids[i + 1] = slot->target_records.get_record(i)->get_entity_id();
             }
             cmd.send();
@@ -212,7 +213,7 @@ void handle_6x66_use_star_atomizer(G_UseStarAtomizer_6x66 *packet) {
                 }
             }
             i += 1;
-        } while (i != 4);
+        } while (i != ARRAY_COUNT(packet->target_client_ids));
     }
 }
 

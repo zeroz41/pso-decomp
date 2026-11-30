@@ -29,6 +29,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/system/ArrayCount.h"
 
 // The wreck family is one TU built with -inline off,deferred: its code runs Brakable05, Brakable, 07, 06, 05,
 // 04, 01, TOWreckAncient while its strings, name pointers and vtables run the other way, so the source is
@@ -301,7 +302,7 @@ void TOWreckAncientBrakable::spawn_debris() {
     p.pos.y = position.y;
     p.pos.z = position.z;
     p.floor_y = p.pos.y;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(arr.offsets); i++) {
         VecCopy(&tmp, &arr.offsets[i]);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, rotation.y);

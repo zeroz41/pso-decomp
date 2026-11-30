@@ -14,6 +14,7 @@
 #include "types.h"
 #include "pso/audio/CriSvm.h"
 #include "pso/system/CvFs.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 s32 adx_stream_request_base;
@@ -95,7 +96,7 @@ void update_active_stream_reads(void) {
             update_adx_stream_read(&requests[index]);
         }
         index++;
-    } while (index < 40);
+    } while (index < ARRAY_COUNT(adx_stream_read_requests));
 }
 extern "C" {
 

@@ -16,6 +16,7 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *item_pro_armor_particle_class_name = "TItemProArmorParticle";
@@ -41,8 +42,8 @@ TItemProArmorParticle::TItemProArmorParticle(TObject *parent, u8 *item) : TItemP
     u8 index;
     m_name = item_pro_armor_particle_class_name;
     last_area = -1;
-    index = get_item_index() - 0x29;
-    if (index < 12) {
+    index = get_item_index() - 41;
+    if (index < ARRAY_COUNT(armor_particle_ids)) {
         particle_id = armor_particle_ids[index];
         if (index < 5) {
             particle_mode = ARMOR_PARTICLE_TIMER;

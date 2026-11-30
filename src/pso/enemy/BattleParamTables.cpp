@@ -25,6 +25,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -82,7 +83,7 @@ void load_battle_param_entry(void) {
     {
       player_stats *p = dst->stats;
       s32 i;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(dst->stats); i++)
       {
         p->bswap();
         p++;
@@ -93,7 +94,7 @@ void load_battle_param_entry(void) {
     {
       AttackParams *p = bank->attacks;
       s32 i;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(bank->attacks); i++)
       {
         p->byteswap_packet();
         p++;
@@ -104,7 +105,7 @@ void load_battle_param_entry(void) {
     {
       s32 i;
       ActorParamBlock *p = bank->resistances;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(bank->resistances); i++)
       {
         p->swap_endian();
         p++;
@@ -115,10 +116,10 @@ void load_battle_param_entry(void) {
     {
       s32 i;
       BattleMovementParams *p = bank->movement;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(bank->movement); i++)
       {
         s32 j;
-        for (j = 0; j < 6; j++)
+        for (j = 0; j < ARRAY_COUNT(p->words.integers); j++)
         {
           bswap_32(&p->words.floats[j]);
           bswap_32(&p->words.integers[j]);

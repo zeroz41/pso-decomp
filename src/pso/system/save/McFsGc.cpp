@@ -7,6 +7,7 @@
 #include "dolphin/os.h"
 #include "dolphin/card.h"
 #include "pso/system/save/CardFileEntry.h"
+#include "pso/system/ArrayCount.h"
 
 // memory-card library version banner
 static const char *const mcfs_version = "\nmcFsGc Ver 1.10.00 Build:Sep 17 2002 20:22:41\n";
@@ -906,7 +907,7 @@ void reset_slot_entry(s32 channel) {
 s32 close_card_slot(s32 file_handle) {
     CardFileEntry *s;
     s32 ret;
-    if (file_handle >= 0 && file_handle < 0x64) {
+    if (file_handle >= 0 && file_handle < ARRAY_COUNT(card_open_files)) {
         s = &card_open_files[file_handle];
         ret = CARDClose(&s->file_info);
         memset(s, 0, 0x88);

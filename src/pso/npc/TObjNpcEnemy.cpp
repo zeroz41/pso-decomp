@@ -25,6 +25,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/math/MatrixTransforms.h"
 #include "pso/render/GinjaTextureMatrices.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -124,7 +125,7 @@ TObjNpcEnemyEntry *TObjNpcEnemy::get_entry_by_index(s16 index) {
     if (index < 0) {
         return NULL;
     }
-    if (index >= 0x10) {
+    if (index >= ARRAY_COUNT(entry_table)) {
         return NULL;
     }
     entry = &entry_table[index];
@@ -137,7 +138,7 @@ TObjNpcEnemyEntry *TObjNpcEnemy::get_entry_by_index(s16 index) {
 TObjNpcEnemyEntry *TObjNpcEnemy::insert_slot_by_id(s16 id) {
     s32 i;
     TObjNpcEnemyEntry *e;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(entry_table); i++) {
         e = &entry_table[i];
         if (e->id == 0) {
             return e;
@@ -149,14 +150,14 @@ TObjNpcEnemyEntry *TObjNpcEnemy::insert_slot_by_id(s16 id) {
             break;
         }
     }
-    if (i >= 0x10) {
+    if (i >= ARRAY_COUNT(entry_table)) {
         return NULL;
     }
-    if (entry_table[15].id != 0) {
+    if (entry_table[ARRAY_COUNT(entry_table) - 1].id != 0) {
         return NULL;
     }
-    if (i < 0xF) {
-        memmove(e + 1, e, (0xF - i) * sizeof(TObjNpcEnemyEntry));
+    if (i < ARRAY_COUNT(entry_table) - 1) {
+        memmove(e + 1, e, (ARRAY_COUNT(entry_table) - 1 - i) * sizeof(TObjNpcEnemyEntry));
     }
     e->reset();
     return e;
@@ -164,7 +165,7 @@ TObjNpcEnemyEntry *TObjNpcEnemy::insert_slot_by_id(s16 id) {
 
 void TObjNpcEnemy::reset_all_anim_fields() {
     s32 i;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(entry_table); i++) {
         entry_table[i].reset();
     }
 }

@@ -48,6 +48,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const char *empty_string = "";
 
@@ -872,7 +873,7 @@ void flush_pending() {
 void flush_checked_reads() {
     s32 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_checked_read_ptr_table); i++) {
         if (lobby_checked_read_ptr_table[i] != NULL && lobby_checked_read_sector_counts[i] != 0 && lobby_checked_read_buffers[i] != 0) {
             ADXF_ReadNw(*lobby_checked_read_ptr_table[i], lobby_checked_read_sector_counts[i], lobby_checked_read_buffers[i]);
         }
@@ -883,7 +884,7 @@ void reset_read_state() { (pending_file_read_handle_ref) = 0; pending_file_read_
 void clear_player_slot_tables(s32 n) {
     s32 i;
     if (n == -1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(lobby_checked_read_ptr_table); i++) {
             lobby_checked_read_ptr_table[i] = 0;
             lobby_checked_read_sector_counts[i] = 0;
             lobby_checked_read_buffers[i] = 0;

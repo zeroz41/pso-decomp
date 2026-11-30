@@ -29,6 +29,7 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/system/FileExtension.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -543,7 +544,7 @@ void set_pre_retrace_callback() {
 }
 void shutdown_buffers() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(adxt_players); i++) {
         adx_destroy_stream_player(adxt_players[i]);
     }
     if (adx_rna_work_buffer != NULL) {

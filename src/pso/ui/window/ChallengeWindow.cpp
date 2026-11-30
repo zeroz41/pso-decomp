@@ -20,6 +20,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 __declspec(section ".data") f32 challenge_window_extent[2] = {240.0f, 200.0f};
@@ -120,7 +121,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     }
     sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(0x4F));
     rec = challenge_mode_state.client_records;
-    for (i = 0; i < 4; i++, rec++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++, rec++) {
         if (rec->present != 0) {
             strcat(challenge_progress_text_buffer, get_player_by_client_id(i)->appearance.name);
             strcat(challenge_progress_text_buffer, "\n    ");

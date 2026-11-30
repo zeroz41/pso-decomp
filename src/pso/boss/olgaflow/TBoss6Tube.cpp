@@ -21,6 +21,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/render/GinjaMaterial.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/system/ArrayCount.h"
 
 const char *boss06_tube_dat_model_names[4] = { "boss06_light01.gj", "boss06_light02.gj", "boss06_tube01.gj", NULL };
 const char *boss06_tube_dat_motion_names[1] = { NULL };
@@ -48,8 +49,8 @@ void TBoss6Tube::start_wobble() {
 s32 TBoss6Tube::run_task_check_stub() { return 0; }
 
 void TBoss6Tube::render() {
-    f32 lo = (-1.6e+03f);
-    f32 hi = (2.4e+03f);
+    f32 lo = -1600.0f;
+    f32 hi = 2400.0f;
     s32 mode;
     f32 start;
     f32 y;
@@ -77,23 +78,23 @@ void TBoss6Tube::render() {
     case 0:
         break;
     case 1:
-        lo = (-4.8e+03f);
-        hi = (1.6e+03f);
+        lo = -4800.0f;
+        hi = 1600.0f;
         break;
     case 2:
-        lo = (-8e+02f);
-        hi = (5.6e+03f);
+        lo = -800.0f;
+        hi = 5600.0f;
         break;
     case 3:
-        lo = (-4.8e+03f);
-        hi = (5.6e+03f);
+        lo = -4800.0f;
+        hi = 5600.0f;
         break;
     }
     start = lo - TBoss6Tube::scale_by_const(TBoss6Tube::calc_tube_progress(scroll_phase));
     set_texture_list(boss6_tube_texture_list);
     set_draw_list_mask(3);
-    for (i = 0; i < 3; i++) {
-        for (y = start; y < hi; y += (8e+02f)) {
+    for (i = 0; i < ARRAY_COUNT(boss6_tube_model_order); i++) {
+        for (y = start; y < hi; y += 800.0f) {
             push_matrix();
             translate_matrix(0, 0.0f, y, 0.0f);
             draw_ginja_object(get_bml_model(boss6_tube_bml_resource, boss6_tube_model_order[i]));

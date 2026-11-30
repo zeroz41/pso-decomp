@@ -139,6 +139,7 @@ inline const s32 &main_anim_index() { return boss6_type1_main_anim_index; }
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/TObjControl.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -278,7 +279,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     copy_boss6_type1_vec((saddr)&pad_42C, (saddr)&boss6_type1_origin);
     attack_mode = 1;
     active_parts = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(action_history); i++) {
         action_history[i] = 0;
     }
     load_params_from_table();
@@ -898,7 +899,7 @@ void TBoss6Type1::update_part_positions() {
     Vec *base;
     CollisionBody *e;
     if (this->bodies != NULL) {
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < ARRAY_COUNT(TBoss6Type1::part_position_sources); i++) {
             const Boss6PartPositionSource *t;
             e = &bodies[i];
             t = &TBoss6Type1::part_position_sources[i];
@@ -1082,7 +1083,7 @@ void TBoss6Type1::spawn_sword_shots() {
         p.y = 0.0f;
         p.z = t * d.z + a->z;
         idx = game_difficulty_selection;
-        if (idx < 0 || idx >= 4) {
+        if (idx < 0 || idx >= ARRAY_COUNT(TBoss6Type1::sword_shot_hit_radii)) {
             idx = 0;
         }
         sc = TBoss6Type1::sword_shot_hit_radii[idx];
@@ -1324,7 +1325,7 @@ void TBoss6Type1::fire_kakusan_shots() {
     s32 first = random_factor & 3;
     u16 target = first;
     f32 height = 5.0f * first;
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(boss6_type1_kakusan_shot_nodes); i++) {
         Vec pos = node_points[boss6_type1_kakusan_shot_nodes[i]];
         Vec dir;
         dir.x = side * cos_table_lookup(-rotation.y);
@@ -2020,7 +2021,7 @@ void TBoss6Type1::rotate_around_center(s32 num, s32 den) {
 
 void TBoss6Type1::clear_effect_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) effect_slots[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(effect_slots); i++) effect_slots[i] = 0;
 }
 
 void TBoss6Type1::release_effect_slots() {
@@ -2032,7 +2033,7 @@ void TBoss6Type1::release_effect_slots() {
 void TBoss6Type1::update_effect_slots() {
     s32 i;
     const Boss6EffectSlotDesc *t = TBoss6Type1::effect_slot_table;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(effect_slots); i++) {
         Vec v = position;
         const Boss6EffectSlotDesc *e = &t[i];
         if (effect_slots[i] != 0) {

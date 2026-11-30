@@ -37,6 +37,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *fog_collision_name = "TObjFogCollision";
@@ -354,7 +355,7 @@ void TObjFogCollisionPoison::draw_debug_text() {
 
 void TObjFogCollisionPoison::clear_state_array() {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(fog_collision_poison_instances); i++) {
         fog_collision_poison_instances[i] = 0;
     }
 }
@@ -398,7 +399,7 @@ void TObjFogCollision_Manager::record_hit(s32 level, s32 link) {
 
 void record_fog_collision_hit(s32 index, s32 level, s32 link) {
     TObjFogCollision_Manager *manager;
-    if ((index >= 0) && (index < 0xC)) {
+    if ((index >= 0) && (index < ARRAY_COUNT(fog_collision_poison_instances))) {
         manager = fog_collision_poison_instances[index];
         if (manager != 0) {
             manager->record_hit(level, link);

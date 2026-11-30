@@ -48,6 +48,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 extern player_stats **shark_resource_node;
 extern AttackParams **shark_resource_buf;
@@ -481,7 +482,7 @@ void TObjEneShark::load_resources() {
     {
         s16 ids[3] = { 0x2F, 0x30, 0x31 };
         NpcAnimationBinding anim = { shark_bml_resource->motions, shark_action_table, 0, 2, 12 };
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(ids); i++) {
             TObjNpcEnemy::register_animated_chunk(ids[i], shark_bml_resource->models[i].model, shark_bml_resource->models[i].texlist, &anim,
                 7.5f, 0.0f);
         }
@@ -604,7 +605,7 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     far_anim_speed = shark_resource_buffer[subtype]->values.floats[1];
     near_move_speed = shark_resource_buffer[subtype]->values.floats[2];
     near_anim_speed = shark_resource_buffer[subtype]->values.floats[3];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();

@@ -6,6 +6,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
+#include "pso/system/ArrayCount.h"
 
 int city_season_flags[6];
 const s32 lobby_event_theme_id_table[6] = {4, 3, 1, 5, 2, 6};
@@ -157,7 +158,7 @@ s32 is_city_season_enabled(s32 season) { return city_season_flags[season]; }
 void enable_city_season_for_event_theme() {
     s32 i;
     clear_city_season_flags();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_event_theme_id_table); i++) {
         if (TLobby::event_theme_id == lobby_event_theme_id_table[i]) {
             city_season_flags[i] = 1;
             return;
@@ -169,7 +170,7 @@ void disable_city_seasons() { clear_city_season_flags(); }
 
 void clear_city_season_flags() {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(city_season_flags); i++) {
         city_season_flags[i] = 0;
     }
 }
@@ -191,7 +192,7 @@ void free_city_season_resources() {
         delete city_season_strips;
         city_season_strips = NULL;
     }
-    for (i = 5; i >= 0; i--) {
+    for (i = ARRAY_COUNT(city_season_resources) - 1; i >= 0; i--) {
         if (city_season_resources[i] != NULL) {
             delete city_season_resources[i];
         }
@@ -220,7 +221,7 @@ void load_city_season_resources() {
         }
     }
     if (city_season_index != -1) {
-        for (s32 j = 0; j < 6; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(city_season_resources); j++) {
             city_season_resources[j] = NULL;
             city_season_texlists[j] = NULL;
         }

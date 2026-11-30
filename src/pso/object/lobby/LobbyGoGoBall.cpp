@@ -63,6 +63,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 BmlResource *gogo_ball_bml_resource;
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -617,9 +618,9 @@ void TGoGoBallGame::run_task() {
     r = (s32)fabs_float((f32)(m - this->beat));
     if (r == 1 || r == 999) {
         gogo_ball_sync_state.applied = 1;
-        idx = m % 10;
-        if (idx >= 10) {
-            idx = 9;
+        idx = m % ARRAY_COUNT(gogo_ball_configs);
+        if (idx >= ARRAY_COUNT(gogo_ball_configs)) {
+            idx = ARRAY_COUNT(gogo_ball_configs) - 1;
         } else if (idx < 0) {
             idx = 0;
         }
@@ -678,7 +679,7 @@ void free_lobby_textures() {
     gogo_ball_sync_state.angle = 0;
     delete gogo_ball_bml_resource;
     gogo_ball_bml_resource = NULL;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_gvm_texture_handles); i++) {
         free_if_valid(lobby_gvm_texture_handles[i]);
         lobby_gvm_texture_handles[i] = NULL;
     }

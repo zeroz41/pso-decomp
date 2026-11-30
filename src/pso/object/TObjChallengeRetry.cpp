@@ -28,6 +28,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -128,11 +129,11 @@ void ChallengeRecord::bswap() {
     }
     tombstone.bswap();
     tombstone_spot.bswap();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(ranks); i++) {
         ranks[i].bswap();
     }
     ep2_split_rank.bswap();
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(ep2_split_stage_times); i++) {
         bswap_packet_field(&ep2_split_stage_times[i]);
     }
 }

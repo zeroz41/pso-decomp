@@ -11,6 +11,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 s32 scripted_camera_saved_fov;
 s32 scripted_camera_fov;
@@ -117,7 +118,7 @@ TCameraScripted::TCameraScripted() {
 
 void free_camera_banks() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_banks); i++) {
         if (camera_banks[i].buffer != NULL) {
             xfree(camera_banks[i].buffer);
             camera_banks[i].buffer = NULL;
@@ -132,7 +133,7 @@ void load_camera_banks() {
     u32 k;
     s32 i;
     s32 size;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_banks); i++) {
         camera_banks[i].buffer = NULL;
     }
     list = &camera_path_bank_table[get_current_floor_area()];
@@ -140,7 +141,7 @@ void load_camera_banks() {
         return;
     }
     count = list->count;
-    if (count >= 8) {
+    if (count >= ARRAY_COUNT(camera_banks)) {
         return;
     }
     for (j = 0; j < count; j++) {

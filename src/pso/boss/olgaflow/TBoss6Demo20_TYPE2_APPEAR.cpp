@@ -20,6 +20,7 @@
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/system/ArrayCount.h"
 #include "pso/math/AngleUnits.h"
 
 
@@ -197,7 +198,7 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
         spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 0x225, 0x40);
         break;
     }
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss6_type2_appear_particle_schedule); i++) {
         const ParticleScheduleEntry *e = &boss6_type2_appear_particle_schedule[i];
         if (timer >= e->start && timer < e->end) {
             const Vec *p = &boss6_type2_appear_origin;
@@ -238,7 +239,7 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
 
 TBoss6Demo20_TYPE2_APPEAR::~TBoss6Demo20_TYPE2_APPEAR() {
     s32 i;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i] != 0) {
             TParticleCtrl::release(emitters[i]);
             emitters[i] = 0;
@@ -290,7 +291,7 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     model12.texture = get_bml_texlist(archive, 0xC);
     model12.motion = get_bml_motion(archive, 0x22);
     capture = ModelNodePositionCapture::create(boss6_type2_appear_model_node_descriptors, effect_positions);
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = 0;
     }
     activate_camera_mode(5);

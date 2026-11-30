@@ -26,6 +26,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char TBoss6GravBall::class_name_string[] = "TBoss6GravBall";
@@ -39,7 +40,7 @@ const char *TBoss6GravBall::name = TBoss6GravBall::class_name_string;
 void TBoss6GravBall::update_emitter_positions() {
     s32 i;
     Vec position;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i] != NULL) {
             switch (i) {
             case 5: case 6: case 7: case 8: {
@@ -89,11 +90,11 @@ void TBoss6GravBall::init_parts() {
     do {
         destroy_part(i);
         i += 1;
-    } while (i < 9);
+    } while (i < ARRAY_COUNT(emitters));
 }
 
 void TBoss6GravBall::clear_emitters() {
-    for (s32 i = 0; i < 9; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
 }

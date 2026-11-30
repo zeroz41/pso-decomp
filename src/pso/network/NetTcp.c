@@ -19,6 +19,7 @@
 #include "pso/network/NetStackTypes.h"
 #include "pso/network/NetTcpState.h"
 #include "pso/network/NetApi.h"
+#include "pso/system/ArrayCount.h"
 
 /* This file's functions. */
 void clear_position(TcpTcb *tcb);
@@ -171,7 +172,7 @@ extern void tcp_slowtimo(void) {
     tcb = g->tcbs;
     for (i = 0; i < g->count; tcb++, i++) {
         if (tcb->state != 0 && tcb->state == 1) {
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(tcb->timers); j++) {
                 if (tcb->timers[j] > 0) {
                     tcb->timers[j]--;
                     if (tcb->timers[j] == 0) {
@@ -1654,11 +1655,11 @@ void insert_item_at(TcpTcb *tcb, s16 idx, s32 a, s32 b) {
     if (idx > n + 1) {
         return;
     }
-    if (idx > 0x1F) {
+    if (idx > ARRAY_COUNT(tcb->segs) - 1) {
         return;
     }
-    if (n >= 0x1F) {
-        tcb->seg_top = 0x1E;
+    if (n >= ARRAY_COUNT(tcb->segs) - 1) {
+        tcb->seg_top = ARRAY_COUNT(tcb->segs) - 2;
     }
     for (i = tcb->seg_top; i >= idx; i--) {
         tcb->segs[i + 1] = tcb->segs[i];
@@ -2457,7 +2458,7 @@ void tcp_init_tcb(s16 idx) {
     NetMemset(&t->ip6_opts, 0, sizeof(t->ip6_opts));
     t->sack_flags = tcp_protocol_state.sack_flags;
     p = t->sack;
-    for (i = 0; i < 5; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(t->sack); i++, p++) {
         p->end = 0;
         p->start = 0;
     }

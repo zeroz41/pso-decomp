@@ -16,6 +16,7 @@
 #include "pso/ui/Language.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/memory.h"
+#include "pso/system/ArrayCount.h"
 
 u8 *gba_download_data_buffer;
 TDLGraph *gba_download_graph;
@@ -170,7 +171,7 @@ void gba_calc_joyboot_checksum() {
     u8 *data = gba_joyboot_send_buffer;
     s32 k;
     u8 c;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(joyboot_game_code); i++) {
         data[0xAC + i] = joyboot_game_code[i];
     }
     q = data + 0xA0;

@@ -42,6 +42,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
 
@@ -119,8 +120,8 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
     hover_height_max = 40.0f;
     hover_height = hover_height_min;
     child_count = 4;
-    for (i = 0; i < 4; i++) {
-        child_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(child_ids); i++) {
+        child_ids[i] = NO_ENTITY_ID;
     }
     this->set_form(1);
     bind_enemy_combat_stats(balclaw_body_base_params[0], balclaw_body_attack_params[0], balclaw_body_resistance_params[0]);
@@ -688,7 +689,7 @@ void TObjEneBalClawBody::show_claw_arms(s32 count) {
             e->evalflags &= ~NJD_EVAL_HIDE;
         }
     }
-    for (; i < 4; i++) {
+    for (; i < ARRAY_COUNT(balclaw_arm_part_models); i++) {
         for (j = 0; (e = balclaw_arm_part_models[i][j]) != NULL; j++) {
             e->evalflags |= NJD_EVAL_HIDE;
         }

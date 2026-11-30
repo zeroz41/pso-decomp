@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/render/TDeferredRenderQueue.h"
+#include "pso/system/ArrayCount.h"
 
 // Own TU: the .data vtable starts 8-aligned after TAdEnterPasswordGC's vtable and its 4-byte pad,
 // the .sbss instance pointer starts 8-aligned after TAdEnterPasswordGC's PMF guard, and every function of this unit
@@ -9,7 +10,7 @@ TDeferredRenderQueue *TDeferredRenderQueue::instance;
 
 void TDeferredRenderQueue::clear_queue() {
     s32 i;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < ARRAY_COUNT(queued); i++) {
         queued[i] = NULL;
     }
     queued_count = 0;
@@ -25,7 +26,7 @@ void TDeferredRenderQueue::render_queued() {
 }
 
 void TDeferredRenderQueue::enqueue(TObject *object) {
-    if (queued_count < 24) {
+    if (queued_count < ARRAY_COUNT(queued)) {
         queued[queued_count] = object;
         queued_count++;
     }
@@ -57,7 +58,7 @@ TDeferredRenderQueue::TDeferredRenderQueue(TObject *parent) : TObject(parent) {
     s32 i;
     queued_count = 0;
     instance = this;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < ARRAY_COUNT(queued); i++) {
         queued[i] = NULL;
     }
     rendering = 0;

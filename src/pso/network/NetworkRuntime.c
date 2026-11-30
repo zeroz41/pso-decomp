@@ -17,6 +17,7 @@
 #include "pso/network/ModemSession.h"
 #include "pso/network/NetPppoe.h"
 #include "pso/network/PppApi.h"
+#include "pso/system/ArrayCount.h"
 
 NetworkAlarmSlot lobby_alarm_slot_table[0x40];
 NetworkMutexSlot network_mutex_slot_table[8];
@@ -26,7 +27,7 @@ s32 AT_TerminateRTOS(void) {
     s32 lvl;
     NetworkAlarmSlot *s;
     lvl = OSDisableInterrupts();
-    for (i = 0; i < 0x40; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         s = &lobby_alarm_slot_table[i];
         if (s->active != 0) {
             OSCancelAlarm(&s->alarm);
@@ -253,20 +254,20 @@ void lock_mutex(NetMutexHandle mutex) {
 
 void NetReleaseMutex(NetMutexHandle handle) {
     s32 index;
-    for (index = 0; index < 8; index++) {
+    for (index = 0; index < ARRAY_COUNT(network_mutex_slot_table); index++) {
         if (handle == network_mutex_slot_table[index].handle) break;
     }
-    if (index < 8) network_mutex_slot_table[index].active = 0;
+    if (index < ARRAY_COUNT(network_mutex_slot_table)) network_mutex_slot_table[index].active = 0;
 }
 
 s16 create_mutex(NetMutexHandle *out) {
     NetworkMutexSlot *m;
     s32 i;
     s32 off;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(network_mutex_slot_table); i++) {
         if (network_mutex_slot_table[i].active == 0) break;
     }
-    if (i >= 8) {
+    if (i >= ARRAY_COUNT(network_mutex_slot_table)) {
         return -1;
     }
     off = i * sizeof(NetworkMutexSlot);

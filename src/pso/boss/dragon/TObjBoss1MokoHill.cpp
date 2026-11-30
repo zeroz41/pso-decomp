@@ -55,6 +55,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/boss/dragon/TObjBoss1Crater.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
+#include "pso/system/ArrayCount.h"
 
 
 ChunkStripGrid *dragon_trail_grid;
@@ -277,7 +278,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
         z -= 12.0f;
     }
     v = verts;
-    for (uv_index = 0; uv_index < 11; uv_index++, v++) {
+    for (uv_index = 0; uv_index < ARRAY_COUNT(dragon_trail_grid_u); uv_index++, v++) {
         dragon_trail_grid_u[uv_index] = (s16)(1024.0f * (0.0125f * v->pos.x));
         dragon_trail_grid_v[uv_index] = (s16)(1024.0f * (-0.0125f * v->pos.x));
     }

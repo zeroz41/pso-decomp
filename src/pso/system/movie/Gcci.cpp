@@ -11,6 +11,7 @@
 #include "pso/system/movie/CvFsErrorBridge.h"
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 extern const char gcci_version_string[] = "\nGCCI Ver.1.07 Build:Jun 13 2002 19:00:24\n";
 
@@ -154,7 +155,7 @@ inline s32 dvd_request_ready(GcciRequest *r) {
 
 inline s32 dvd_any_request_busy(void) {
     s32 i;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(dvd_request_table); i++) {
         if ((s8)dvd_request_table[i].active == 1 && dvd_request_table[i].state == 2) {
             return 1;
         }
@@ -166,7 +167,7 @@ inline void dvd_poll_requests(void) {
     GcciRequest *r;
     s32 i;
     s32 n;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(dvd_request_table); i++) {
         r = &dvd_request_table[i];
         if ((s32)r->active == 1 && (s32)r->state == 2) {
             r->status = DVDGetCommandBlockStatus(&r->block.cb);
@@ -360,7 +361,7 @@ extern "C" {
 inline GcciRequest *dvd_find_free_request(void) {
     GcciRequest *found = NULL;
     s32 i;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(dvd_request_table); i++) {
         if ((s8)dvd_request_table[i].active == 0) {
             found = &dvd_request_table[i];
             break;
@@ -477,7 +478,7 @@ void poll_dvd_requests(void) {
     GcciRequest *r;
     s32 i;
     s32 n;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(dvd_request_table); i++) {
         r = &dvd_request_table[i];
         if ((s32)r->active == 1 && (s32)r->state == 2) {
             r->status = DVDGetCommandBlockStatus(&r->block.cb);

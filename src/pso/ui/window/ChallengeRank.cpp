@@ -4,6 +4,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
+#include "pso/system/ArrayCount.h"
 
 static char no_rank_title[4] = "";
 
@@ -48,7 +49,7 @@ s32 get_challenge_rank(u16 client, s32 set) {
         return 0;
     }
     index = resolve_challenge_record_set(set);
-    if (index < 3) {
+    if (index < ARRAY_COUNT(record->challenge.ranks)) {
         rank = record->challenge.ranks[index].rank;
     } else {
         rank = record->challenge.ep2_split_rank.rank;

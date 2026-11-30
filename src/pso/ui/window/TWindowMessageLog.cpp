@@ -25,12 +25,13 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 char *chat_log_lines[30];
 
 void TWindowMessageLog::load_chat_history() {
     s32 i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(chat_log_lines); i++) {
         if (chat_log_lines[i] != 0) {
             append_line(chat_log_lines[i]);
         }
@@ -146,13 +147,13 @@ void TWindowMessageLog::set_target_height(f32 height) {
 }
 s32 find_free_chat_log_slot() {
     s32 i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(chat_log_lines); i++) {
         if (chat_log_lines[i] == 0) {
             return i;
         }
     }
     chat_log_remove_line(0);
-    return 29;
+    return ARRAY_COUNT(chat_log_lines) - 1;
 }
 
 void chat_log_remove_line(s32 index) {
@@ -163,10 +164,10 @@ void chat_log_remove_line(s32 index) {
     if (line != NULL) {
         scroll_win_chat_log_heap->heap_free(line);
         *destination = NULL;
-        if (index < 0x1D) {
-            move_words(destination, &chat_log_lines[index + 1], (0x1D - index) & 0x3FFFFFFF);
+        if (index < ARRAY_COUNT(chat_log_lines) - 1) {
+            move_words(destination, &chat_log_lines[index + 1], (ARRAY_COUNT(chat_log_lines) - 1 - index) & 0x3FFFFFFF);
         }
-        chat_log_lines[29] = 0;
+        chat_log_lines[ARRAY_COUNT(chat_log_lines) - 1] = 0;
     }
 }
 
@@ -315,7 +316,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
 void free_chat_log_lines(void) {
     s32 i;
     char *v;
-    for (i = 29; i >= 0; i--) {
+    for (i = ARRAY_COUNT(chat_log_lines) - 1; i >= 0; i--) {
         v = chat_log_lines[i];
         if (v != 0) {
             scroll_win_chat_log_heap->heap_free(v);
@@ -334,7 +335,7 @@ void init_chat_log_heap(void) {
     s32 i;
     scroll_win_chat_log_heap = new THeap(0x2000, 8);
     chat_last_line_buffer = NULL;
-    for (i = 0; i < 0x1E; i++) {
+    for (i = 0; i < ARRAY_COUNT(chat_log_lines); i++) {
         chat_log_lines[i] = NULL;
     }
 }

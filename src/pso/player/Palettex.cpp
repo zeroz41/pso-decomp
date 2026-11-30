@@ -4,6 +4,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/TQuestThread.h"
+#include "pso/system/ArrayCount.h"
 
 PalettexState palettex_states[4];
 
@@ -70,7 +71,7 @@ s32 is_local_client(u16 client_index) {
 
 void reset_client_quest_slot_table() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(palettex_states); i++) {
         palettex_states[i].reset();
     }
 }

@@ -2,6 +2,7 @@
 #include "types.h"
 #include <string.h>
 #include "pso/system/byteswap.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 u8 save_block_shuffle_permutation[256];
@@ -21,7 +22,7 @@ void SubtractiveRng::unshuffle(const u8 *source, u8 *destination, u32 size) {
     u32 block, i;
     memcpy(destination, source, size);
     for (block = 0; block < (size >> 8); block++) {
-        for (i = 0; i < 256; i++) destination[(block << 8) + save_block_unshuffle_permutation[i]] = source[(block << 8) + i];
+        for (i = 0; i < ARRAY_COUNT(save_block_unshuffle_permutation); i++) destination[(block << 8) + save_block_unshuffle_permutation[i]] = source[(block << 8) + i];
     }
 }
 
@@ -29,7 +30,7 @@ void SubtractiveRng::permute_save_blocks(const u8 *source, u8 *destination, u32 
     u32 block, i;
     memcpy(destination, source, size);
     for (block = 0; block < (size >> 8); block++) {
-        for (i = 0; i < 256; i++) destination[(block << 8) + save_block_shuffle_permutation[i]] = source[(block << 8) + i];
+        for (i = 0; i < ARRAY_COUNT(save_block_shuffle_permutation); i++) destination[(block << 8) + save_block_shuffle_permutation[i]] = source[(block << 8) + i];
     }
 }
 
@@ -37,8 +38,8 @@ void SubtractiveRng::make_shuffle() {
     s32 i;
     u16 index;
     u8 value;
-    for (i = 0; i < 256; i++) save_block_shuffle_permutation[i] = (u8)i;
-    for (i = 255; i >= 0; i--) {
+    for (i = 0; i < ARRAY_COUNT(save_block_shuffle_permutation); i++) save_block_shuffle_permutation[i] = (u8)i;
+    for (i = ARRAY_COUNT(save_block_shuffle_permutation) - 1; i >= 0; i--) {
         index = range(i + 1);
         value = save_block_shuffle_permutation[index];
         save_block_shuffle_permutation[index] = save_block_shuffle_permutation[i];
@@ -83,7 +84,7 @@ void SubtractiveRng::refill() {
     for (i = 1; i < 25; i++) {
         table[i] -= table[i + 31];
     }
-    for (i = 25; i < 56; i++) {
+    for (i = 25; i < ARRAY_COUNT(table); i++) {
         table[i] -= table[i - 24];
     }
 }

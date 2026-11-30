@@ -78,6 +78,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *boss4_type2_class_name = "TBoss4Type2";
@@ -167,7 +168,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     for (i = 0; i < 2; i++) {
         parts[i] = create_particle_emitter(&position, boss4_type2_emitter_ids[i]);
     }
-    for (; i < 8; i++) {
+    for (; i < ARRAY_COUNT(parts); i++) {
         parts[i] = 0;
     }
     node_tables.init(boss4_type2_model_node_table, 6);
@@ -201,7 +202,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
 TBoss4Type2::~TBoss4Type2() {
     s32 i;
     node_tables.destroy();
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         if (parts[i] != 0) {
             TParticleCtrl::release(parts[i]);
             parts[i] = 0;
@@ -401,7 +402,7 @@ void TBoss4Type2::change_action(s32 next_action) {
     void (TBoss4Type2::*enter)();
 
     action = next_action;
-    for (i = 2; i < 8; i++) {
+    for (i = 2; i < ARRAY_COUNT(parts); i++) {
         TParticleCtrl **part = &parts[i];
         if (*part != NULL) {
             TParticleCtrl::release(*part);
@@ -622,7 +623,7 @@ void TBoss4Type2::spawn_bishi_around_players() {
     for (i = 0; i < registered_player_count; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (pl != 0 && is_player_in_boss_area(pl->get_entity_id())) {
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < ARRAY_COUNT(bishi_spawn_offset_table); j++) {
                 if (owner->alloc_child_ids(&b.entry.enemy_index, &b.entry.id) != 0) {
                     VecCopy(&b.entry.position, &pl->position);
                     b.entry.position.x += bishi_spawn_offset_table[j].x;

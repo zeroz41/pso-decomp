@@ -10,6 +10,7 @@
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include <stddef.h>
 #include "pso/quest/AskDicFile.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -231,7 +232,7 @@ s32 quest_download_request_extend_segment(ImeRequestWord *args) {
 
 s32 quest_download_request_open(ImeRequestWord *args) {
     u32 i;
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < ARRAY_COUNT(name_entry_name_buffer); i++) {
         name_entry_name_buffer[i] = 0;
         name_entry_text_buffer[i] = 0;
     }

@@ -49,6 +49,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 s16 TObjPlayer::get_atp() { return this->atp; }
@@ -445,7 +446,7 @@ void TObjEneDimedian::load_resources() {
     {
         s16 ids[3] = { 0x1B, 0x1C, 0x1D };
         NpcAnimationBinding anim = { dimedian_resource_ptr->motions, dimedian_action_table, 0, 2, 12 };
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(dimedian_collision_body_table); i++) {
             TObjNpcEnemy::register_animated_chunk(ids[i], dimedian_resource_ptr->models[i].model, dimedian_resource_ptr->models[i].texlist, &anim,
                 dimedian_collision_body_table[i].radius, 0.0f);
         }
@@ -536,7 +537,7 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     far_anim_speed = dimedian_buffer_ptr[subtype][1];
     near_move_speed = dimedian_buffer_ptr[subtype][2];
     near_anim_speed = dimedian_buffer_ptr[subtype][3];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();

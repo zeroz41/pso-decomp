@@ -7,7 +7,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
 
-#define ARRAY_COUNT(arr) (sizeof(arr) / sizeof((arr)[0]))
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -58,7 +58,7 @@ __declspec(section ".sdata2") const f32 boss7_tunnel_max_scroll_speed = 9.259259
 void free_boss7_common_resources(void) {
     s32 i;
     TParticleCtrl::free_heap();
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss7_dermt_slot_table); i++) {
         boss7_dermt_slot_table[i] = 0;
     }
     if (boss7_common_texture_list != 0) {

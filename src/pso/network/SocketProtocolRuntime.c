@@ -7,6 +7,7 @@
 #include "pso/network/BufferRef.h"
 #include "pso/network/NetTcpState.h"
 #include "pso/network/NetApi.h"
+#include "pso/system/ArrayCount.h"
 
 void tcp_reass_advance(TcpTcb *o);
 
@@ -451,11 +452,11 @@ void tcp_reass_insert_block(TcpTcb *tcb, s16 idx, u32 start, u32 end) {
     if (idx > tcb->reasm_n + 1) {
         return;
     }
-    if (idx > 0x1F) {
+    if (idx > ARRAY_COUNT(tcb->reasm) - 1) {
         return;
     }
-    if (tcb->reasm_n >= 0x1F) {
-        tcb->reasm_n = 0x1E;
+    if (tcb->reasm_n >= ARRAY_COUNT(tcb->reasm) - 1) {
+        tcb->reasm_n = ARRAY_COUNT(tcb->reasm) - 2;
     }
     for (i = tcb->reasm_n; i >= idx; i--) {
         tcb->reasm[i + 1] = tcb->reasm[i];
@@ -467,7 +468,7 @@ void tcp_reass_insert_block(TcpTcb *tcb, s16 idx, u32 start, u32 end) {
 }
 
 void expire_timeout_entries(TcpTcb *tcb) {
-    const s16 count = sizeof(tcb->sack) / sizeof(tcb->sack[0]);
+    const s16 count = ARRAY_COUNT(tcb->sack);
     s16 i;
     s16 j;
     i = 0;
@@ -488,7 +489,7 @@ void expire_timeout_entries(TcpTcb *tcb) {
 }
 
 void tcp_update_sack_blocks(TcpTcb *tcb) {
-    const s16 last = sizeof(tcb->sack) / sizeof(tcb->sack[0]) - 1;
+    const s16 last = ARRAY_COUNT(tcb->sack) - 1;
     u32 start;
     u32 end;
     s16 i;

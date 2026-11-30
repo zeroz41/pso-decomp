@@ -20,6 +20,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 shop_gear_pending_message;
@@ -38,14 +39,14 @@ const char *shop_equipment_gear_sequence_class_name = "TShopEquipmentGearSequenc
 
 void TShopEquipmentGearSequence::clear_window_slot_table() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopEquipmentGearSequence::window_slot_table); i++) {
         TShopEquipmentGearSequence::window_slot_table[i] = 0;
     }
 }
 
 void TShopEquipmentGearSequence::clear_window_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopEquipmentGearSequence::window_slot_table); i++) {
         TShopEquipmentGearSequence::window_slot_table[i] = 0;
     }
 }

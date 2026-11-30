@@ -23,6 +23,7 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 
 ComCardLayout com_card_layout_entries = {
@@ -164,8 +165,8 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     t14 = (WindowTextEntry *)s[5];
     set_text_entry_string(t0, card->get_name(), 0x220);
     n = card->get_language();
-    if (n > 5) {
-        n = 5;
+    if (n > ARRAY_COUNT(com_card_status_text_table) - 1) {
+        n = ARRAY_COUNT(com_card_status_text_table) - 1;
     }
     TWindowDuelResult::set_default_status(tC, com_card_status_text_table[n]);
     n = card->get_char_class();

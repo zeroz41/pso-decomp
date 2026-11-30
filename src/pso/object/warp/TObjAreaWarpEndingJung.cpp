@@ -93,6 +93,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The original TU was built with deferred codegen: functions below are in reverse
 // address order, and the pool (three {3, 2} initializers, then the float literals
@@ -273,7 +274,7 @@ const char *TObjMapWarp::class_name = "TObjMapWarp";
 TObjMapWarp::TObjMapWarp(TObject *parent, ObjectSetData *set_data) : TObjWarpBase(parent, set_data) {
     s32 i;
     m_name = class_name;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(map_warp_destination_offsets); i++) {
         push_matrix_from(identity_matrix);
         post_translate_matrix(&scale.x);
         rotate_matrix_y(0, rotation.y);
@@ -288,7 +289,7 @@ TObjMapWarp::~TObjMapWarp() {
 }
 
 void TObjMapWarp::close_menu() {
-    for(s32 slot=0;slot<4;++slot)closePlayerWindow((u16)slot);
+    for(s32 slot=0;slot<ARRAY_COUNT(playerPopups);++slot)closePlayerWindow((u16)slot);
 }
 
 void TObjMapWarp::closePlayerWindow(u16 slot) {
@@ -344,7 +345,7 @@ void TObjMapWarp::process_player_warps() {
     TObjPlayer *t;
     s32 j;
     if (is_split_screen_active() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(playerPopups); i++) {
             if (!can_warp(i)) {
                 if (playerPopups[i] != NULL) {
                     ((TWindowBase *)(playerPopups[i]))->close();
@@ -359,7 +360,7 @@ void TObjMapWarp::process_player_warps() {
                 if (t != NULL) {
                     this->open_confirm_window(t->get_entity_id());
                     if (t->is_target_valid() && this->is_choice_confirmed_by(t->get_controller_port()) != 0) {
-                        for (j = 0; j < 4; j++) {
+                        for (j = 0; j < ARRAY_COUNT(destinations); j++) {
                             if (test_player_body_overlap_at(this, t, &destinations[j]) == 0) {
                                 send_6x55_intra_map_warp(t->get_entity_id(), &destinations[j], this->set_params[0]);
                             }
@@ -388,7 +389,7 @@ void TObjMapWarp::process_player_warps() {
         if (t2 != NULL) {
             this->open_confirm_window(local_client_id);
             if (t2->is_target_valid() && this->is_choice_confirmed_by(t2->get_controller_port()) != 0) {
-                for (j2 = 0; j2 < 4; j2++) {
+                for (j2 = 0; j2 < ARRAY_COUNT(destinations); j2++) {
                     if (test_player_body_overlap_at(this, t2, &destinations[j2]) == 0) {
                         send_6x55_intra_map_warp(t2->get_entity_id(), &destinations[j2], this->set_params[0]);
                     }
@@ -409,7 +410,7 @@ void TObjMapWarp::draw_debug_destinations() {
     debug_printf_at(0x13001E, "<- DST POS Z");
     debug_printf_at(0x130020, "<- DST ANG Y");
     set_debug_text_color(0xF0F0F0FF);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(destinations); i++) {
         Vec b;
         Vec a = {0.0f, 0.0f, -3.0f};
         push_matrix_from(identity_matrix);

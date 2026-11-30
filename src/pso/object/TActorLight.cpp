@@ -26,6 +26,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/ArrayCount.h"
 
 
 static const f32 actor_light_one[1] = {1.0f};
@@ -456,7 +457,7 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
 }
 
 void resetTechniqueContactQuery() {
-    for (s32 i = 0; i < 16; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(technique_contact_query_results.actors); ++i) {
         technique_contact_query_results.actors[i] = 0;
         technique_contact_query_results.bodies[i] = 0;
     }

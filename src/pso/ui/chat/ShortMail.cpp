@@ -10,6 +10,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include <string.h>
 #include "pso/ui/window/TWindowCtrl.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -88,7 +89,7 @@ s32 find_free_short_mail_slot() {
     }
     slot += 1;
     entry++;
-  } while (slot < 8);
+  } while (slot < ARRAY_COUNT(short_mail_entries));
   remove_short_mail_at(0);
   return 7;
 }
@@ -116,11 +117,11 @@ void remove_short_mail_by_id(u32 id) {
 }
 
 void remove_short_mail_at(s32 idx) {
-    if (idx < 7) {
+    if (idx < ARRAY_COUNT(short_mail_entries) - 1) {
         ShortMailEntry *entry = &short_mail_entries[idx];
-        move_words(entry, entry + 1, (7 - idx) * sizeof(ShortMailEntry) / sizeof(u32));
+        move_words(entry, entry + 1, (ARRAY_COUNT(short_mail_entries) - 1 - idx) * sizeof(ShortMailEntry) / sizeof(u32));
     }
-    short_mail_entries[7].flags &= ~1;
+    short_mail_entries[ARRAY_COUNT(short_mail_entries) - 1].flags &= ~1;
     lobby_short_mail_entry_count--;
 }
 
@@ -131,7 +132,7 @@ void clear_short_mails() {
     lobby_short_mail_entry_count = 0;
     TLobby::clear_lobby_flag();
     entry = short_mail_entries;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(short_mail_entries); i++) {
         entry->flags &= ~1;
         entry++;
     }

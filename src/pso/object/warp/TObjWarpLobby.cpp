@@ -26,6 +26,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -77,10 +78,10 @@ NJS_TEXLIST *lobby_warp_textures;
 void TObjWarpLobby::open_lobby_menu() {
     NJS_POINT2 position;
     s32 i;
-    position.x = 4.5e+02f;
-    position.y = 1e+02f;
-    this->menu_window = create_window_menu_default(&position, 0xF);
-    for (i = 0; i < 0xF; i++) {
+    position.x = 450.0f;
+    position.y = 100.0f;
+    this->menu_window = create_window_menu_default(&position, 15);
+    for (i = 0; i < ARRAY_COUNT(warp_lobby_directory_label_table); i++) {
         this->menu_window->add_text_entry(warp_lobby_directory_label_table[i], 6, i);
     }
     this->menu_window->calc_window_size();

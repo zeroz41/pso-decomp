@@ -63,6 +63,7 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -211,10 +212,10 @@ void TPlayerBattleCtrl4P::show_team_matchup() {
     s32 i;
     s32 team;
     TObjPlayer *p;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(names); i++) {
         names[i][0] = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_teams); i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             team = player_teams[i] != 1 ? 1 : 0;
@@ -532,7 +533,7 @@ void TPlayerBattleCtrl4P::init_battle() {
     }
     player_refresh_timer = 0x5A;
     calculate_rankings();
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(player_active); j++) {
         player_active[j] = 1;
     }
 }
@@ -555,8 +556,8 @@ void TPlayerBattleCtrl4P::start_duel() {
     }
     this->reset_score_counters();
     name = get_current_floor_area() == AREA_BATTLE1 ? "duel1.adx" : "duel2.adx";
-    new TDelayedAreaMusic(this, name, 0x2D);
-    for (j = 0; j < 8; j++) {
+    new TDelayedAreaMusic(this, name, 45);
+    for (j = 0; j < ARRAY_COUNT(timed_event_flags); j++) {
         timed_event_flags[j] = 1;
         if (battle_event_second_table[j] == 0) {
             timed_event_flags[j] = 0;
@@ -599,19 +600,19 @@ void TPlayerBattleCtrl4P::shuffle_order() {
     s32 a;
     s32 b;
     s32 t;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(order); i++) {
         order[i] = i;
     }
     for (i = 0; i < 30; i++) {
-        a = (s32)(4.0f * (3.0517578e-05f * (f32)rand()));
-        b = (s32)(4.0f * (3.0517578e-05f * (f32)rand()));
+        a = (s32)((f32)ARRAY_COUNT(order) * ((1.0f / 32768.0f) * (f32)rand()));
+        b = (s32)((f32)ARRAY_COUNT(order) * ((1.0f / 32768.0f) * (f32)rand()));
         if (a != b) {
             t = order[a];
             order[a] = order[b];
             order[b] = t;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_order); i++) {
         player_order[i] = order[i];
     }
     if (this->intro_window != NULL) {
@@ -705,7 +706,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
     lobby_rule_settings.set_hide_target_reticle(rule_data->hide_target_reticle);
     lobby_rule_settings.set_meseta_mode(rule_data->meseta_mode);
     lobby_rule_settings.set_death_level_up(rule_data->death_level_up);
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(rule_data->trap_counts); i++)
     {
       lobby_rule_settings.set_rule_slot_clamped(rule_data->trap_counts[i], i);
     }
@@ -721,7 +722,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
     if ((((s32) rule_data->is_teams) == 1) && (TLobby::get_game_mode() == 4))
     {
       t = 1;
-      for (j = 0; j < 4; j++)
+      for (j = 0; j < ARRAY_COUNT(player_teams); j++)
       {
         p = get_player_by_client_id(j);
         if (p != 0)
@@ -798,8 +799,8 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
     s32 rank;
     s32 m;
     s32 k;
-    for (k = 0; k < 4; k++) {
-        split_screen_battle_rankings[k].client_id = 0xFFFF;
+    for (k = 0; k < ARRAY_COUNT(split_screen_battle_rankings); k++) {
+        split_screen_battle_rankings[k].client_id = NO_ENTITY_ID;
         split_screen_battle_rankings[k].place = 0;
         split_screen_battle_rankings[k].score = 0;
     }
@@ -912,7 +913,7 @@ s32 TPlayerBattleCtrl4P::is_battle_decided() {
             }
         }
         i++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(player_active));
     if (lobby_rule_settings.get_is_teams() == 1 && (seen.team[0] == 0 || seen.team[1] == 0)) {
         return (u8)(1);
     }
@@ -924,7 +925,7 @@ void TPlayerBattleCtrl4P::update_timed_events(s32 frames) {
     switch (timed_event_state) {
     case 0:
         if (local_client_id == designated_client_id) {
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
                 if (timed_event_flags[i] != 0 && frames / 60 == battle_event_second_table[i]) {
                     timed_event_flags[i] = 0;
                     request_timed_event();
@@ -952,8 +953,8 @@ void TPlayerBattleCtrl4P::start_match() {
     TObjPlayer *p;
     reset_score_counters();
     calculate_rankings();
-    TWindowCtrl::append_message_all("SCORE", 0x200);
-    for (i = 0; i < 4; i++) {
+    TWindowCtrl::append_message_all("SCORE", 512);
+    for (i = 0; i < ARRAY_COUNT(split_screen_battle_rankings); i++) {
         e = &split_screen_battle_rankings[i];
         p = get_player_by_client_id(e->client_id);
         if (p != 0) {
@@ -1075,7 +1076,7 @@ void TPlayerBattleCtrl4P::update_player_alive_flags() {
     s32 i;
     TObjPlayer *e;
     s32 v;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_active); i++) {
         e = get_player_by_client_id(i);
         if (e != NULL) {
             calc_battle_score(e);
@@ -1110,7 +1111,7 @@ s32 are_split_screen_battle_players_tied(void) {
     s32 result;
     s32 i;
     result = 1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(split_screen_battle_rankings); i++) {
         e = &split_screen_battle_rankings[i];
         if (get_player_by_client_id(e->client_id) != NULL && e->place != 0) {
             result = 0;
@@ -1133,13 +1134,13 @@ s32 TPlayerBattleCtrl4P::is_battle_mode_active() {
 
 void TPlayerBattleCtrl4P::clear_player_windows() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         player_windows[i] = 0;
     }
 }
 
 void TPlayerBattleCtrl4P::create_result_windows() {
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if (get_player_by_client_id(i) != 0) {
             player_windows[i] = new TWindowDuelResult(i);
         }
@@ -1148,7 +1149,7 @@ void TPlayerBattleCtrl4P::create_result_windows() {
 
 void TPlayerBattleCtrl4P::close_player_windows() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if (player_windows[i] != 0) {
             player_windows[i]->close();
             player_windows[i] = 0;
@@ -1160,7 +1161,7 @@ s32 TPlayerBattleCtrl4P::close_windows_on_button() {
     s32 r = 1;
     s32 i;
     TObjPlayer *p;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if ((p = get_player_by_client_id(i)) != NULL) {
             if (player_windows[i] != NULL) {
                 if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 2)) {

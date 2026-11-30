@@ -30,6 +30,7 @@
 #include "pso/map/FloorArea.h"
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
@@ -67,7 +68,7 @@ void init_scene_fog_system(void) {
     fog_default_entry.start = 100.0f;
     fog_default_entry.rate = 0.01f;
     fog_default_entry.pad_14 = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(fog_default_entry.waves); i++) {
         fog_default_entry.waves[i] = FOG_ZERO;
         fog_default_entry.wave_phases[i] = 0;
     }
@@ -77,7 +78,7 @@ void init_scene_fog_system(void) {
         copy_fog_entry(&fog_entry_array[i], &fog_default_entry);
     }
     read_disc_file(fog_entry_file_name, fog_entry_array);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TFogCtrl::fog_instance_table); i++) {
         TFogCtrl::fog_instance_table[i] = NULL;
     }
     end_effect_render();
@@ -125,7 +126,7 @@ void TFogCtrl::update_fog_entries() {
         read_disc_file(fog_entry_file_name, fog_entry_array);
         fog_update_flags &= ~2;
     }
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
         if (fog_instance_table[i] != NULL) {
             fog_instance_table[i]->on_entries_loaded();
         }
@@ -137,7 +138,7 @@ void TFogCtrl::on_entries_loaded() { }
 
 void TFogCtrl::release_fog_entries() {
     s32 i;
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
         if (fog_instance_table[i] != NULL) {
             fog_instance_table[i]->on_entries_released();
         }
@@ -153,12 +154,12 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     f32 zero;
     m_name = TFogCtrl_name;
     this->index = index;
-    if (this->index >= 0 && this->index < 4) {
+    if (this->index >= 0 && this->index < ARRAY_COUNT(fog_instance_table)) {
         fog_instance_table[this->index] = this;
     }
     mode = 0;
     zero = FOG_ZERO;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(slot_storage); i++) {
         slot_storage[i].entry = 0;
         copy_fog_entry(&slot_storage[i].params, &fog_default_entry);
         slot_storage[i].scroll = zero;
@@ -184,7 +185,7 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
 TFogCtrl::~TFogCtrl() {
     reset_scene_fog();
     end_effect_render();
-    if (index >= 0 && index < 4) {
+    if (index >= 0 && index < ARRAY_COUNT(fog_instance_table)) {
         fog_instance_table[index] = NULL;
     }
 }
@@ -285,7 +286,7 @@ void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     f->entry = entry;
     copy_fog_entry(&f->params, TFogCtrl::get_entry(entry));
     f->scroll = FOG_ZERO;
-    for (k = 0; k < 3; k++) {
+    for (k = 0; k < ARRAY_COUNT(f->pad_48); k++) {
         f->pad_48[k] = 0;
     }
 }
@@ -484,7 +485,7 @@ void TFogCtrl::clear_active_flag() {
 void TFogCtrl::update_all() {
     s32 i;
     if (!is_split_screen()) {
-        for (i = 0; i != 4; i++) {
+        for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
             if (fog_instance_table[i] != NULL) {
                 fog_instance_table[i]->clear_active_flag();
             }
@@ -540,7 +541,7 @@ s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     if (!is_split_screen()) {
         owner_client_id = 0;
     }
-    if ((owner_client_id >= 0) && (owner_client_id < 4)) {
+    if ((owner_client_id >= 0) && (owner_client_id < ARRAY_COUNT(fog_instance_table))) {
         if (fog_instance_table[owner_client_id] != NULL) {
             return fog_instance_table[owner_client_id]->restore_fog(player);
         }
@@ -557,7 +558,7 @@ s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     if (!is_split_screen()) {
         view = 0;
     }
-    if (view >= 0 && view < 4 && fog_instance_table[view] != NULL) {
+    if (view >= 0 && view < ARRAY_COUNT(fog_instance_table) && fog_instance_table[view] != NULL) {
         return fog_instance_table[view]->select_fog(entry, flags);
     }
     return 0;
@@ -566,7 +567,7 @@ s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
 
 s32 TFogCtrl::update_all(s32 flags) {
     s32 i;
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
         if (fog_instance_table[i] != NULL) {
             fog_instance_table[i]->restore_fog(flags);
         }
@@ -576,7 +577,7 @@ s32 TFogCtrl::update_all(s32 flags) {
 
 s32 TFogCtrl::update_first_active_fog() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fog_instance_table); i++) {
         if (fog_instance_table[i] != NULL) {
             return fog_instance_table[i]->get_current_entry();
         }
@@ -586,7 +587,7 @@ s32 TFogCtrl::update_first_active_fog() {
 
 s32 TFogCtrl::apply_all(s32 entry, s32 flags) {
     s32 i;
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
         if (fog_instance_table[i] != NULL) {
             fog_instance_table[i]->select_fog(entry, flags);
         }
@@ -596,7 +597,7 @@ s32 TFogCtrl::apply_all(s32 entry, s32 flags) {
 
 s32 TFogCtrl::update_all(s32 entry, s32 flags) {
     s32 i;
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(fog_instance_table); i++) {
         if (fog_instance_table[i] != NULL) {
             fog_instance_table[i]->request_fog(entry, flags);
         }

@@ -30,6 +30,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/OtherPlayersHold.h"
 #include "pso/quest/QuestActiveFlag.h"
+#include "pso/system/ArrayCount.h"
 
 // The quest-list callbacks before the guild sequence proper are built in source order;
 // the rest of the file uses deferred code generation (reverse order in .text).
@@ -321,7 +322,7 @@ s32 get_online_client_state(void) {
 
 void THunterGuildSeqOffline::reset_quest_result_callbacks() {
     s32 i;
-    for (i = 0; i < 4; i++) quest_result_callbacks[i] = -1;
+    for (i = 0; i < ARRAY_COUNT(quest_result_callbacks); i++) quest_result_callbacks[i] = -1;
 }
 
 void THunterGuildSeqOffline::unload_quest_result_callbacks() { reset_quest_result_callbacks(); }
@@ -338,12 +339,12 @@ void THunterGuildSeqOffline::notify_quest_thread() {
 
 void clear_offline_instance_table(void) {
     s32 i;
-    for (i = 0; i < 4; i++) THunterGuildSeqOffline::instance_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(THunterGuildSeqOffline::instance_table); i++) THunterGuildSeqOffline::instance_table[i] = 0;
 }
 
 void THunterGuildSeqOffline::clear_instance_table() {
     s32 i;
-    for (i = 0; i < 4; i++) THunterGuildSeqOffline::instance_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(THunterGuildSeqOffline::instance_table); i++) THunterGuildSeqOffline::instance_table[i] = 0;
 }
 
 THunterGuildSeqOffline::THunterGuildSeqOffline(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {

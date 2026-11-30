@@ -11,6 +11,7 @@
 #include "pso/ui/charcreate/TChCrEffTag.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TChCrLoadAfs::is_load_complete() {
     return load_state == 2;
@@ -38,7 +39,7 @@ u8 *advance_character_load_buffer(s32 slot, s32 size) {
         return NULL;
     }
     size = (size + 0x1F) & ~0x1F;
-    if (slot < 4) {
+    if (slot < ARRAY_COUNT(chr_select_load_buffer_base_table)) {
         p = chr_select_load_buffer_base_table[slot];
         p += size;
         if (p >= chr_select_load_buffer_base + (slot + 1) * CHARACTER_LOAD_SLOT_SIZE) {
@@ -69,7 +70,7 @@ u8 *reset_character_load_buffer(s32 slot) {
         return NULL;
     }
     check_load_buffer_slot_stub(slot);
-    if (slot < 4) {
+    if (slot < ARRAY_COUNT(chr_select_load_buffer_base_table)) {
         address = chr_select_load_buffer_base + slot * CHARACTER_LOAD_SLOT_SIZE;
         chr_select_load_buffer_base_table[slot] = address;
         return address;

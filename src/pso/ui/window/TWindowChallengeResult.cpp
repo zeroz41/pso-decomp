@@ -12,6 +12,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma push
 #pragma readonly_strings on
@@ -56,7 +57,7 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
     s32 hours;
 
     m_name = TWindowChallengeResult::class_name;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_result_labels); i++) {
         e = (WindowTextEntry *)get_array_entry(i * 2);
         set_text_entry_string(e, challenge_result_labels[i], 0);
         measure_message_text_width_default(e);

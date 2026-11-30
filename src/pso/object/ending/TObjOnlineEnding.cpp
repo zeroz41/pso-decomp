@@ -35,6 +35,7 @@
 #include <string.h>
 #include "pso/ui/MenuText.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -194,7 +195,7 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     scene_textures = get_bml_texlist(online_ending_resource, 0);
     scene_motion = get_bml_motion(online_ending_resource, 0x18);
     player_count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(players); i++) {
         players[i].active = 0;
         players[i].name[0] = 0;
     }

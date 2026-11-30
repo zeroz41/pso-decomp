@@ -4,6 +4,7 @@
 #include "pso/quest/QuestDownloadAramFile.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/quest/QuestDownloadServer.h"
+#include "pso/system/ArrayCount.h"
 
 char quest_vm_download_server_file_info[0x44] ATTRIBUTE_ALIGN(4);
 QuestDownloadFileCache quest_download_slot_table;
@@ -527,7 +528,7 @@ s32 can_connect_word_class(u8 a, u8 b, u8 c) {
 
 void invalidate_entries_by_id(s32 id) {
     s32 i;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < ARRAY_COUNT(quest_download_slot_table.entries); i++) {
         if (id == quest_download_slot_table.entries[i].cachedId) {
             quest_download_slot_table.entries[i].cachedId = -1;
         }
@@ -536,7 +537,7 @@ void invalidate_entries_by_id(s32 id) {
 
 void clear_entries_by_id(s32 id) {
     s32 i;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < ARRAY_COUNT(quest_download_slot_table.entries); i++) {
         if (id == (s16)(quest_download_slot_table.entries[i].cachedId >> 12)) {
             quest_download_slot_table.entries[i].cachedId = -1;
         }
@@ -572,7 +573,7 @@ s32 get_max_size_of_indices(s32 *ids, s32 count) {
     s32 max = 0;
     for (i = 0; i < count; i++) {
         s32 idx = ids[i];
-        if (idx >= 0 && idx < 0x80) {
+        if (idx >= 0 && idx < ARRAY_COUNT(quest_download_slot_table.entries)) {
             QuestDownloadCacheEntry *r = &quest_download_slot_table.entries[idx];
             if (r->referenceCount != 0) {
                 if (max < r->value) {
@@ -629,7 +630,7 @@ u32 acquire_slot_entry(s32 page_index, s32 file_offset, s32 cached_id, s32 value
 
 void clear_entry_reference_counts(void) {
     int i;
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < ARRAY_COUNT(quest_download_slot_table.entries); i++) {
         quest_download_slot_table.entries[i].referenceCount = 0;
     }
 }

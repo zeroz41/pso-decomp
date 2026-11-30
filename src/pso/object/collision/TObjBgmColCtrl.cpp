@@ -19,6 +19,7 @@
 #include "pso/quest/TQuestBgmCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma defer_codegen on
@@ -146,7 +147,7 @@ void create_bgm_col_zones(void) {
     init_object_set_data(&set);
     switch (get_current_floor_area()) {
     case AREA_PIONEER2_EP1:
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < ARRAY_COUNT(pioneer2_ep1_bgm_zones); i++) {
             VecCopy(&set.position, &pioneer2_ep1_bgm_zones[i].pos);
             set.scale.x = pioneer2_ep1_bgm_zones[i].radius;
             set.set_params[0] = pioneer2_ep1_bgm_zones[i].category;
@@ -154,7 +155,7 @@ void create_bgm_col_zones(void) {
         }
         break;
     case AREA_PIONEER2_EP2:
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < ARRAY_COUNT(pioneer2_ep2_bgm_zones); i++) {
             VecCopy(&set.position, &pioneer2_ep2_bgm_zones[i].pos);
             set.scale.x = pioneer2_ep2_bgm_zones[i].radius;
             set.set_params[0] = pioneer2_ep2_bgm_zones[i].category;

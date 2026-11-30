@@ -31,6 +31,7 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 
@@ -67,7 +68,7 @@ void TObjBoss1Floor::run_task() {
     s32 i;
     TObjPlayer *player;
     if (TObjEneDD::check_v2_mode()) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->player_emitters); i++) {
             player = get_player_by_client_id(i);
             if (player != NULL) {
                 Vec pos = player->position;
@@ -100,7 +101,7 @@ TObjBoss1Floor::TObjBoss1Floor(TObject *parent) : TObject(parent) {
     this->position.x = 0.0f;
     this->position.y = 0.0f;
     this->position.z = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->player_emitters); i++) {
         this->player_emitters[i] = NULL;
     }
 }

@@ -19,6 +19,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern const char *medical_center_mes_class_name;
@@ -41,14 +42,14 @@ const char *medical_center_sequence_class_name = "TMedicalCenterSequence";
 const char *medical_center_mes_class_name = "TMedicalCenterMes";
 void TMedicalCenterSequence::clear_window_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(medical_center_slot_active_flags); i++) {
         medical_center_slot_active_flags[i] = 0;
     }
 }
 
 void TMedicalCenterSequence::clear_slot_data() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(medical_center_slot_active_flags); i++) {
         medical_center_slot_active_flags[i] = 0;
     }
 }
@@ -237,14 +238,14 @@ TMedicalCenterMes::~TMedicalCenterMes() {
 
 void TMedicalCenterMes::init_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TMedicalCenterMes::slot_flags); i++) {
         TMedicalCenterMes::slot_flags[i] = 0;
     }
 }
 
 void TMedicalCenterMes::clear_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TMedicalCenterMes::slot_flags); i++) {
         TMedicalCenterMes::slot_flags[i] = 0;
     }
 }

@@ -25,6 +25,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 static const int boss2_tentacle_rest_angles[] = {-2048, 2048, -4864, 4864};
 static const s32 boss2_tentacle_angle_limit_table[] = {4096, -4096, 6144, -6144};
@@ -339,7 +340,7 @@ void TBoss2Tentacle::request_sway() { next_state = 0; }
 
 void TBoss2Tentacle::reset_segment_points() {
     s32 i;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
         segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
     }
@@ -373,7 +374,7 @@ TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     state = 0;
     next_state = 0;
     attack_phase = 0;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
         segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
     }
@@ -417,7 +418,7 @@ void TBoss2Tentacle::load_shared_model() {
     copy_model_node(dst, src);
     dst->sibling = dst + 1;
     copy_model_node(&dst[1], src->sibling);
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(tentacle_model_nodes); i++) {
         tentacle_model_nodes[i].evalflags &= ~3;
         TBoss2Tentacle::segment_points[i].x = (f64)tentacle_model_nodes[i].pos[0];
         TBoss2Tentacle::segment_points[i].y = tentacle_model_nodes[i].pos[1];

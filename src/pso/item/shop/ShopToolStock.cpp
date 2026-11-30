@@ -11,6 +11,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/system/ArrayCount.h"
 
 
 // Per shop list (four in split screen): the stock array (18 items, allocated by
@@ -376,11 +377,11 @@ void free_tool_random_rel(void) {
 void load_tool_random_rel(void) {
     s32 i;
     lobby_tool_random_rel = static_cast<ShopToolRandomTables *>(create_named_object("ToolRandom.rel"));
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(shop_tool_stock_buffers); i++) {
         shop_tool_stock_buffers[i] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(shop_tool_stock_buffers); i++) {
             shop_tool_stock_buffers[i] = new TItemData[18];
         }
     } else {

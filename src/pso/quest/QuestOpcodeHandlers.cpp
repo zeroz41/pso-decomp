@@ -165,6 +165,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01, 0x52802, 0x53703, 0x53704, 0x53705,
@@ -1084,7 +1085,7 @@ void parse_message_tag() {
     u32 i;
     s32 idx;
     s8 c;
-    for (i = 0; i < 0x40 && !is_message_source_exhausted(); i++) {
+    for (i = 0; i < ARRAY_COUNT(buf) && !is_message_source_exhausted(); i++) {
         c = TLobby::read_byte_advance();
         switch (c) {
         case 0x3E:
@@ -1101,7 +1102,7 @@ void parse_message_tag() {
                 TLobby::append_color_code(idx);
                 return;
             }
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < ARRAY_COUNT(tbl.e); i++) {
                 if (strcmp(tbl.e[i].name, buf) == 0) {
                     tbl.e[i].fn();
                 }
@@ -1591,7 +1592,7 @@ void qst_op_write_counter() {
     s32 idx = qst_args[0].i;
     s32 val = qst_args[1].i;
     CharacterSaveRecord *record = get_character_save_record(0xFFFFU);
-    if (record != NULL && idx >= 0 && idx < 0x10) {
+    if (record != NULL && idx >= 0 && idx < ARRAY_COUNT(record->quest_counters)) {
         record->quest_counters[idx] = val;
     }
 }
@@ -1601,7 +1602,7 @@ void qst_op_read_counter(void) {
     u8 dest_reg = (u8)qst_args[1].i;
     CharacterSaveRecord *record = get_character_save_record(0xFFFFU);
     if (record != NULL) {
-        if (counter_index >= 0 && counter_index < 0x10) {
+        if (counter_index >= 0 && counter_index < ARRAY_COUNT(record->quest_counters)) {
             qst_registers[dest_reg].i = record->quest_counters[counter_index];
         }
     } else {
@@ -2359,7 +2360,7 @@ void qst_op_start_or_update_gba_joyboot(s32 idx) {
     *(StartOrUpdateGbaJoybootTable *)tbl = lobby_index_identity_table_a;
     update_gba_joyboot_transfer();
     n = get_gba_download_state();
-    if (n >= 0 && n < 5) {
+    if (n >= 0 && n < ARRAY_COUNT(tbl)) {
         qst_registers[(u8)idx].i = tbl[n];
     } else {
         qst_registers[(u8)idx].i = 2;
@@ -3064,7 +3065,7 @@ void qst_op_get_eventflag(s32 index_reg, s32 dst) {
     if (flags != NULL) {
         regs = qst_registers;
         index = regs[(u8)index_reg].i;
-        if (index >= 0 && index < 0x100) {
+        if (index >= 0 && index < ARRAY_COUNT(flags->event_flags)) {
             regs[(u8)dst].i = flags->event_flags[index];
         }
     }
@@ -3389,7 +3390,7 @@ void qst_op_give_s_rank_weapon() {
 void qst_op_set_score_announce() {
     s32 i;
     s32 v = qst_args[0].i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_event_second_table); i++) {
         if (battle_event_second_table[i] == 0) {
             battle_event_second_table[i] = v;
             return;
@@ -3399,7 +3400,7 @@ void qst_op_set_score_announce() {
 
 void qst_op_clear_score_announce() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_event_second_table); i++) {
         battle_event_second_table[i] = 0;
     }
 }
@@ -3525,7 +3526,7 @@ void qst_op_ba_hide_target_reticle(void) {
 void qst_op_ba_set_trap_count(s32 reg) {
     s32 slot = qst_registers[(u8)reg++].i;
     s32 value = qst_registers[(u8)reg].i;
-    if (slot >= 0 && slot <= 3) {
+    if (slot >= 0 && slot <= ARRAY_COUNT(trap_count_slots) - 1) {
         battle_rules.trap_counts[trap_count_slots[slot]] = value;
     }
 }
@@ -4091,7 +4092,7 @@ void qst_op_set_eventflag2(void) {
     u32 x = (u32)qst_args[0].i;
     u32 y = (u32)qst_args[1].i;
     SystemSaveData *s = TAdSinglePlyChrSelectGC::get_global_state();
-    if (s != 0 && x < 0x100) {
+    if (s != 0 && x < ARRAY_COUNT(s->event_flags)) {
         s->event_flags[x] = y;
     }
 }
@@ -4100,7 +4101,7 @@ void qst_op_set_eventflag(void) {
     u32 x = (u32)qst_args[0].i;
     u32 y = (u32)qst_args[1].i;
     SystemSaveData *s = TAdSinglePlyChrSelectGC::get_global_state();
-    if (s != 0 && x < 0x100) {
+    if (s != 0 && x < ARRAY_COUNT(s->event_flags)) {
         s->event_flags[x] = y;
     }
 }
@@ -4170,7 +4171,7 @@ void qst_op_set_quest_board_handler(void) {
     s32 i = qst_args[0].i;
     s32 v = qst_args[1].i;
     const char *title = qst_args[2].str;
-    if (i <= 5) {
+    if (i <= ARRAY_COUNT(quest_board_handlers) - 1) {
         QuestBoardHandler *e = &quest_board_handlers[i];
         e->label = v;
         strncpy(e->title, title, 0x20);
@@ -6124,7 +6125,7 @@ Vec *copy_position(Vec *dst, const Vec *src) { return VecCopy(dst, src); }
 #pragma fp_contract on
 void BattleMovementParams::bswap() {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(words.integers); i++) {
         bswap_32(&words.floats[i]);
         bswap_32(&words.integers[i]);
     }

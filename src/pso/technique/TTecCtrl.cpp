@@ -61,6 +61,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.
@@ -743,7 +744,7 @@ f32 calc_technique_boost(s32 technique, u16 actor) {
     s32 i;
 
     sum = 0.0f;
-    if (actor >= 4) {
+    if (actor >= ARRAY_COUNT(technique_boost_tables)) {
         return sum;
     }
     for (i = 0; i < 6; i++) {

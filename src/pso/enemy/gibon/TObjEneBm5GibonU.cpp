@@ -10,6 +10,7 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -597,7 +598,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->target_heading = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < ARRAY_COUNT(offs); i++) {
                 d = offs[i] * 0x1FFF;
                 ang = this->target_heading + ANGLE_DEGREES(360) + d - ANGLE_DEGREES(180);
                 if (this->check_hit_sphere(ang, 160.0f) == 0) {
@@ -2087,7 +2088,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->transform_part_positions();
     this->mode = 0;
     this->dispatch_action(this->mode, 4);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->camera_fades); i++) {
         this->camera_fades[i].activate_and_dispatch();
     }
 }

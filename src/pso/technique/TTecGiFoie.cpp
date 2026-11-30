@@ -31,6 +31,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TTecGiFoie::name = "TTecGiFoie";
 
@@ -62,10 +63,10 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     if (this->collidable != NULL) {
         this->collidable->bodies->radius = 5.0f + this->params.range;
     }
-    for (i = 0; i < 32; i++) {
-        this->hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(this->hitIds); i++) {
+        this->hitIds[i] = NO_ENTITY_ID;
     }
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(this->orbits); j++) {
         this->orbits[j] = NULL;
     }
     this->hitCursor = 0;
@@ -153,7 +154,7 @@ void TTecGiFoie::run_task() {
 
 TTecGiFoie::~TTecGiFoie() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->orbits); i++) {
         if (TObject::is_parents_unqueued(this->orbits[i])) {
             this->orbits[i]->queue_destruction();
         }
@@ -163,7 +164,7 @@ TTecGiFoie::~TTecGiFoie() {
 void TTecGiFoie::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -171,8 +172,8 @@ void TTecGiFoie::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 1;

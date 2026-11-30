@@ -57,6 +57,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 extern "C" {
@@ -218,11 +219,11 @@ void TObjEneRe7Berura::load_static_resources() {
     belra_uv_animation_buffer = new StripBufferPair(re7_berura_shared_resource->models->model, 2);
     SampledMotionPoints *sampled = new SampledMotionPoints(4, 14.0f, 17.0f, 0.8f);
     belra_trail_buffer = sampled;
-    pair[0] = 0x2E;
-    pair[1] = 0x2E;
-    pair[2] = 0x45;
-    pair[3] = 0x45;
-    for (i = 0; i < 4; i++) {
+    pair[0] = 46;
+    pair[1] = 46;
+    pair[2] = 69;
+    pair[3] = 69;
+    for (i = 0; i < ARRAY_COUNT(vecs); i++) {
         vecs[i].x = 0.0f;
         vecs[i].y = 0.0f;
         vecs[i].z = 0.0f;
@@ -320,7 +321,7 @@ void TObjEneRe7Berura::init_enemy() {
     }
     attack_trails[0] = TAttackTraceStrip::create(0xFF00FF00, 0xA0703030);
     attack_trails[1] = TAttackTraceStrip::create(0xFF00FF00, 0xA0703030);
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(camera_fades); j++) {
         camera_fades[j].activate_and_dispatch();
     }
     turn_limit = 0;

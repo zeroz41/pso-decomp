@@ -28,6 +28,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 lobby_request_flags;
@@ -201,7 +202,7 @@ void update_pulse_colors(s32 request) {
     c1 = (u32)(178.0f * t) << 24;
     a = lobby_pulse_color_table;
     b = title_pulse_color_table;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(title_pulse_color_table); i++) {
         a->color = c0;
         a++;
         b->color = c1;

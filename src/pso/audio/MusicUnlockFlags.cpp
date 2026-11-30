@@ -5,6 +5,7 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/save/CharacterFile.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -158,7 +159,7 @@ u32 *get_flag_word_mask(s32 flag, u32 *mask) {
 
 void unlock_sequencer_flag(s32 program) {
     s32 flag;
-    if ((program >= 0) && (program < 9)) {
+    if ((program >= 0) && (program < ARRAY_COUNT(music_sequencer_flag_ids))) {
         flag = music_sequencer_flag_ids[program];
         if (check_flag_index_set(flag) != 1) {
             unlock_music_flag(flag);
@@ -228,7 +229,7 @@ char *get_bgm_filename(s32 index) {
     if (index < 0) {
         return NULL;
     }
-    if (index >= 0x31) {
+    if (index >= ARRAY_COUNT(bgm_adx_filename_table)) {
         return NULL;
     }
     return bgm_adx_filename_table[index];
@@ -239,7 +240,7 @@ const char *get_option_table_entry(s32 idx) {
     if (idx < 0) {
         return 0;
     }
-    if (idx >= 0x31) {
+    if (idx >= ARRAY_COUNT(option_name_table)) {
         return 0;
     }
     return option_name_table[idx];

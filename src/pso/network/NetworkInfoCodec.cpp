@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "pso/network/NetworkInfoCodec.h"
+#include "pso/system/ArrayCount.h"
 char network_info_file_header[19] = "GAMECUBE_NETINFO\r\n";
 extern char network_info_unparsed_config_lines[0x400];
 extern char network_info_config_key_iver[5];
@@ -107,7 +108,7 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
     } else if (strncmp(s, network_info_config_key_bnum, 4) == 0) {
         q->bnum = parse_network_info_config_decimal(s, n);
     }
-    if (network_info_config_field_handled == 0 && i < 6) {
+    if (network_info_config_field_handled == 0 && i < ARRAY_COUNT(q->a)) {
         if (strncmp(s, network_info_config_key_nam, 3) == 0) {
             copy_network_info_config_string(q->a[i].name, s, n, 0x20);
         } else if (strncmp(s, network_info_config_key_pan, 3) == 0) {
@@ -120,7 +121,7 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
             q->a[i].urn = parse_network_info_config_decimal(s, n);
         }
     }
-    if (network_info_config_field_handled == 0 && i < 6) {
+    if (network_info_config_field_handled == 0 && i < ARRAY_COUNT(q->b)) {
         if (strncmp(s, network_info_config_key_pn, 3) == 0) {
             copy_network_info_config_string(q->b[i].provider_name, s, n, 0x20);
         } else if (strncmp(s, network_info_config_key_li, 3) == 0) {
@@ -177,7 +178,7 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
             q->b[i].mr = parse_network_info_config_decimal(s, n);
         }
     }
-    if (network_info_config_field_handled == 0 && i < 6) {
+    if (network_info_config_field_handled == 0 && i < ARRAY_COUNT(q->c)) {
         if (strncmp(s, network_info_config_key_sa, 3) == 0) {
             q->c[i].sa = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_sd, 3) == 0) {

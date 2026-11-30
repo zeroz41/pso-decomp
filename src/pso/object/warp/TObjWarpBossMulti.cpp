@@ -62,6 +62,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma defer_codegen on
@@ -212,7 +213,7 @@ TObjWarpBoss::TObjWarpBoss(TObject *parent, ObjectSetData *set_data) : TObjAreaW
         field_collider->queue_destruction();
         field_collider = NULL;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         player_in_range[i] = 0;
     }
 }
@@ -399,7 +400,7 @@ void TObjWarpBoss::update_warp_occupants() {
             player_count++;
         }
     }
-    for (i = player_count; i < 4; i++) {
+    for (i = player_count; i < ARRAY_COUNT(player_names); i++) {
         player_names[i][0] = 0;
     }
     if (old != player_count && player_list_window != NULL) {
@@ -796,7 +797,7 @@ TObjWarpBossMulti::TObjWarpBossMulti(TObject *parent, ObjectSetData *set_data) :
         party_check = NULL;
     }
     warp_range = 19.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         player_in_range[i] = 0;
     }
 }
@@ -810,7 +811,7 @@ void TObjWarpBossMulti::run_task() {
     TObjPlayer *pl;
     f32 r;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         pl = player_slot_table[i];
         if (pl != NULL && pl->is_locally_controlled()) {
             if (pl->get_floor() == get_current_floor()) {

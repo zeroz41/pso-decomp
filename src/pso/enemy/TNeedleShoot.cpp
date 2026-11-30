@@ -18,6 +18,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -26,7 +27,7 @@ const char *TNeedleShoot::class_name = "TNeedleShoot";
 TechniqueContactList technique_contact_list;
 
 void TNeedleShoot::clear_technique_contacts() {
-    for (s32 i = 0; i < 16; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(technique_contact_list.actors); ++i) {
         technique_contact_list.actors[i] = 0;
         technique_contact_list.bodies[i] = 0;
     }

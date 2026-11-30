@@ -23,6 +23,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/system/ArrayCount.h"
 
 // The model node each joint index breaks off.
 static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
@@ -137,7 +138,7 @@ TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index
     BarbaRayBreakupPiece *piece;
     Vec *vel;
     s32 i;
-    if (index >= 0 && (u32)index < 6) {
+    if (index >= 0 && (u32)index < ARRAY_COUNT(joint_breakup_nodes)) {
         node = joint_breakup_nodes[index];
     } else {
         node = -1;

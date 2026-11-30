@@ -44,6 +44,7 @@
 #include "pso/system/TLanguage.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -512,7 +513,7 @@ s32 get_item_icon_index(const TItemData *item) {
         if ((v = item->data1.data_u8[1]) < 0xAA) {
             v = get_weapon_class_motion_type(v);
         }
-        if (v < 0x13) {
+        if (v < ARRAY_COUNT(t.w)) {
             return t.w[v];
         }
     }

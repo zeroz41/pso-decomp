@@ -20,6 +20,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -70,8 +71,8 @@ void TOKeyJungleMain::debug_draw_key_id() {
     if (switch_id < 0) {
         switch_id = 0;
     }
-    if (switch_id > 2) {
-        switch_id = 2;
+    if (switch_id > ARRAY_COUNT(story_flags) - 1) {
+        switch_id = ARRAY_COUNT(story_flags) - 1;
     }
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130020, "<- GLOBAL FLAG : %d", story_flags[switch_id]);

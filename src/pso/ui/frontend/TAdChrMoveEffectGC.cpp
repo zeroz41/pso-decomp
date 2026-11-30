@@ -12,6 +12,7 @@
 #include "pso/system/vector.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 const f32 chr_move_effect_pos_table[7][2] = {
     { 28.0f, 182.0f }, { 28.0f, 225.0f }, { 28.0f, 268.0f },
@@ -36,7 +37,7 @@ void TAdChrMoveEffectGC::draw_entries() {
     s32 i;
     RgbaBytes *src;
     if (this->active != 0) {
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
             if (this->entries[i].flags & 1) {
                 desc.p = pos;
                 desc.col = col;
@@ -76,7 +77,7 @@ void TAdChrMoveEffectGC::render() { if (TMainTask::get_render_pass() != 1) { set
 void TAdChrMoveEffectGC::reset_effect_entries() {
     s32 i;
     this->step = 0;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
         copy_vec2(&this->entries[i].current, &this->entries[i].start);
         copy4(&this->entries[i].current_color, &this->entries[i].start_color);
         this->entries[i].alpha = this->entries[i].start_color.a;
@@ -88,7 +89,7 @@ void TAdChrMoveEffectGC::reset_effect_entries() {
 void TAdChrMoveEffectGC::clear_entries() {
     s32 i;
     this->active = 0;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
         this->entries[i].flags &= ~1;
     }
 }
@@ -105,7 +106,7 @@ void TAdChrMoveEffectGC::setup_move_effect_params(s32 from_index, s32 to_index) 
 
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(entries); i++) {
         copy_effect_data__18TAdChrMoveEffectGCFPvPv((ChrMoveEffectParamsWords *)(&entries[i]), (ChrMoveEffectParamsWords *)(params));
     }
     reset_effect_entries();
@@ -145,7 +146,7 @@ void TAdChrMoveEffectGC::run_task() {
     } else if (this->step > 0x28) {
         reset_effect_entries();
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
         if (this->entries[i].flags & 1) {
             if (this->entries[i].frame < 0x1E) {
                 dx = (this->entries[i].end.x - this->entries[i].start.x) / 14.4f;

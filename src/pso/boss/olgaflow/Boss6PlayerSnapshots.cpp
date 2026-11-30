@@ -6,6 +6,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/system/ArrayCount.h"
 
 
 Boss6PlayerSnapshot boss6_type2_player_snapshot_table[4] = { 0 };
@@ -36,7 +37,7 @@ void capture_boss6_player_snapshots() {
     s32 i;
     Boss6PlayerSnapshot *snapshot;
     TObjPlayer *player;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss6_type2_player_snapshot_table); i++) {
         snapshot = &boss6_type2_player_snapshot_table[i];
         snapshot->active = 0;
         player = get_player_by_client_id(i);
@@ -55,7 +56,7 @@ void capture_boss6_player_snapshots() {
 
 void clear_boss6_player_snapshots(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss6_type2_player_snapshot_table); i++) {
         boss6_type2_player_snapshot_table[i].active = 0;
     }
 }

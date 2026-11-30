@@ -31,6 +31,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // Per band: the particle emitters spawn_effects places.
 extern const TechniqueEmitter rabarta_band_emitters_0[3] = {{473, 0, 0.0f}, {475, 0, 0.0f}, {479, 0x20060, 1.0f}};
@@ -147,7 +148,7 @@ void TTecRaBarta::calc_parameters() {
 void TTecRaBarta::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
         if (hit_ids[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -155,8 +156,8 @@ void TTecRaBarta::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hit_ids[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hit_ids)) {
+            hitCursor = ARRAY_COUNT(hit_ids) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 2;
@@ -217,8 +218,8 @@ TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : T
     if (collidable != NULL) {
         collidable->bodies->radius = params.range;
     }
-    for (i = 0; i < 32; i++) {
-        hit_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
+        hit_ids[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     spawn_effects(&position);
@@ -237,8 +238,8 @@ TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
     if (collidable != NULL) {
         collidable->bodies->radius = params.range;
     }
-    for (i = 0; i < 32; i++) {
-        hit_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
+        hit_ids[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     spawn_effects(0);

@@ -16,6 +16,7 @@
 #include "pso/system/vector.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 
@@ -36,7 +37,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     m_name = multi_confirm_name;
     state = 0;
     guide = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(players); i++) {
         players[i] = 0;
     }
     new TAdBackGC(this);
@@ -44,10 +45,10 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     new TAdTitleGC(this, 0x10);
     new TAdTitleTexGC(this);
     count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         ids[i] = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(players); i++) {
         if (is_multiplayer_character_slot_selected(i)) {
             ids[count] = i;
             count++;
@@ -81,7 +82,7 @@ void TAdMultiConfirmGC::run_task() {
         this->state = 1;
         break;
     case 1:
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(players); i++) {
             if (players[i] != NULL) {
                 players[i]->request_state(2);
             }

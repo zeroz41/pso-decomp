@@ -41,6 +41,7 @@
 #include "pso/ui/frontend/TAdChrSelBSlotGC.h"
 #include "pso/ui/frontend/TAdChrSelPlayerGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TAdSinglePlyChrSelectGC::check_slot_flags(s32 slot, u32 mask) {
     u32 flags;
@@ -1829,7 +1830,7 @@ void TAdMultiPlyChrSelectGC::collect_player_slots() {
     CharacterSelectionRequest request;
     u32 i;
     request.count = TAdMultiPlyChrSelectGC::count_selected_slots();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(request.card_slots); i++) {
         if (is_multiplayer_character_slot_selected(i)) {
             request.card_slots[i] = TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(i);
             request.player_ids[i] = i;

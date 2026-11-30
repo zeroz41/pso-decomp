@@ -54,6 +54,7 @@ void TTecZonde::apply_to_target(TObjChara *target) {
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 
 TTecZonde::~TTecZonde() {
@@ -86,7 +87,7 @@ void TTecZonde::run_task() {
     }
     t = static_cast<TObjChara *>(find_entity_by_id(targets.records[0].id));
     if (TObject::is_parents_unqueued(t)) {
-        for (i = 0; i < 14; i++) {
+        for (i = 0; i < ARRAY_COUNT(segs); i++) {
             s = &segs[i];
             s->start.y = 100.0f + t->position.y;
             if (band == 5 && i == 0) {
@@ -128,7 +129,7 @@ void TTecZonde::run_task() {
             }
             break;
         case 5:
-            for (l = 0; l < 14; l++) {
+            for (l = 0; l < ARRAY_COUNT(segs); l++) {
                 if (l == 0) {
                     new TTecZondeEff(tl_07, &segs[l].start, &segs[l].dir, 0x14000000, 0x14, segs[l].len, 5.0f);
                 } else {

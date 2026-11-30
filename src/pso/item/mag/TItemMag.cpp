@@ -42,6 +42,7 @@
 #include "pso/item/item_create.h"
 #include "pso/ui/font/TFontSmallLobby.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/system/ArrayCount.h"
 
 const char *item_mag_class_name = "TItemMag";
 
@@ -151,7 +152,7 @@ s32 MagStats::get_photon_blast(s32 slot) {
             used[(u8)(blasts & photon_blast_masks[0])] = 1;
             used[(u8)((blasts & photon_blast_masks[1]) >> 3)] = 1;
             rank = (blasts & photon_blast_masks[2]) >> 6;
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < ARRAY_COUNT(used); i++) {
                 if (used[i] != 1) {
                     if (rank == 0) {
                         return i;
@@ -427,7 +428,7 @@ void TItemMag::load_data_files() {
         bswap_32((u32 *)&motion->drift_velocity[1]);
         bswap_32((u32 *)&motion->drift_velocity[2]);
         axis = motion->translation;
-        for (j = 0; j < 3; j++, axis++) {
+        for (j = 0; j < ARRAY_COUNT(motion->translation); j++, axis++) {
             bswap_32((u32 *)&axis->amplitude);
             bswap_32((u32 *)&axis->pad_04);
             bswap_32((u32 *)&axis->phase_offset);

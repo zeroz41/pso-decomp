@@ -12,6 +12,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -111,7 +112,7 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     q.v = 0.0f;
     q.uw = 0.203125f;
     q.vh = 0.203125f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(ring_offsets); i++) {
         pos[0] = ring_center[0] - ring_offsets[i][0] * cos_table_lookup(angle) + ring_offsets[i][1] * sin_table_lookup(angle);
         pos[1] = ring_center[1] + ring_offsets[i][0] * sin_table_lookup(angle) + ring_offsets[i][1] * cos_table_lookup(angle);
         q.z = -1.0f / (2.0f + depth);

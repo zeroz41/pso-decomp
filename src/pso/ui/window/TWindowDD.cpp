@@ -29,6 +29,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 TWindowDDStateEntry word_select_state_table[21] = {
     { 0x04, 0x687 },
@@ -263,7 +264,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
   scroll_bar = TWindowDD_WS_ScrollBar::create();
   {
     s32 i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ARRAY_COUNT(word_windows); i++)
     {
       word_windows[i] = 0;
       level_states[i] = 0;
@@ -300,7 +301,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
   }
   {
     s32 i;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < ARRAY_COUNT(labels); i++)
     {
       labels[i] = 0;
     }

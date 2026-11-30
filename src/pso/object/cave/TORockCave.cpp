@@ -40,6 +40,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/ArrayCount.h"
 
 // The source is written from the last function back: the unit is built
 // -inline off,deferred, which emits it in reverse (the class-name and
@@ -243,7 +244,7 @@ void TORockCaveBrakable::throw_debris() {
     params.pos.y = position.y;
     params.pos.z = position.z;
     params.floor_y = params.pos.y;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(offsets); i++) {
         VecCopy(&offset, &offsets[i]);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(NULL, rotation.y);

@@ -96,6 +96,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];
@@ -417,10 +418,10 @@ void TBoss8Dragon::load_resources() {
     boss8_dragon_capture_points_out = 0;
     boss8_dragon_capture_flags = 0;
     boss8_dragon_main_instance = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss8_dragon_part_hp_stats); i++) {
         boss8_dragon_part_hp_stats[i] = dispatch_shared_handler_b(TBoss8Dragon::part_stat_param_ids[i]);
     }
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(boss8_dragon_behavior_params); j++) {
         boss8_dragon_behavior_params[j] = (Boss8DragonParams *)dispatch_shared_handler_a(boss8_dragon_behavior_param_ids[j]);
     }
     boss8_dragon_hold_mode = 0;
@@ -484,13 +485,13 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->enemy_init_validate_period(0xA);
     this->phase = 0;
     this->flags |= 1;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->breath_node_points); i++) {
         VecCopy(&this->breath_node_points[i], &this->position);
     }
     VecCopy(&this->breath_origin, &this->position);
     VecCopy(&this->breath_direction, &this->position);
     VecCopy(&this->breath_effect_position, &this->position);
-    for (i = 0; i < 0x22; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->node_positions); i++) {
         VecCopy(&this->node_positions[i], &this->position);
     }
     this->target_vector.x = 0.0f;
@@ -526,11 +527,11 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->savedZ = 0.0f;
     this->sector_count = 0;
     this->crater_count = 0;
-    for (i = 0; i < 0xC; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->sector_radii); i++) {
         this->sector_radii[i] = 0.0f;
     }
     this->burrow_run_count = 0;
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(this->renderFadeStates); j++) {
         this->renderFadeStates[j].activate_and_dispatch();
     }
     this->player_controlled = 0;
@@ -704,7 +705,7 @@ void TBoss8Dragon::run_task() {
     }
     project_sound_origin_from_camera(&this->position, &this->sound_origin, 0.4f);
     if (!(this->flags & 0x100)) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].update();
         }
     }
@@ -957,13 +958,13 @@ s32 TBoss8Dragon::choose_burrow_ring_destination(f32 *out) {
     s32 i;
     s32 n;
     f32 r;
-    i = (s32)floor_to_float(12.0f * this->random_ratio());
+    i = (s32)floor_to_float((f32)ARRAY_COUNT(this->sector_radii) * this->random_ratio());
     n = this->sector_count;
-    if (n < 12) {
+    if (n < ARRAY_COUNT(this->sector_radii)) {
         this->sector_count = n + 1;
         while (0.0f != this->sector_radii[i]) {
             i++;
-            if (i >= 12) {
+            if (i >= ARRAY_COUNT(this->sector_radii)) {
                 i = 0;
             }
         }
@@ -2069,7 +2070,7 @@ void TBoss8Dragon::update_vanish_lift_state(s32 event) {
     s32 i;
     switch (event) {
     case 4:
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.08f);
         }
         this->flags |= 0x100;
@@ -2092,7 +2093,7 @@ void TBoss8Dragon::update_vanish_lift_state(s32 event) {
         case 0:
             break;
         case 1:
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
                 this->renderFadeStates[i].decay_value_toward_floor();
             }
             break;
@@ -2554,7 +2555,7 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
     CsnHit *hit;
     switch (event) {
     case 4:
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.008f);
         }
         this->flags = (s32) (this->flags | 0x100);
@@ -2583,7 +2584,7 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
         this->save_position();
         return;
     case 0:
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].advance_toward_max();
         }
         update_fall_state(event);
@@ -3546,13 +3547,13 @@ void TBoss8Dragon::update_fade_out_state(s32 event) {
         this->reset_timer();
         this->set_active_flag();
         this->flags |= 0x136;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.005f);
         }
         break;
     case 0:
         this->advance_animation();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             if (this->renderFadeStates[i].decay_value_toward_floor() != 0) {
                 TObject::queue_destruction();
                 return;
@@ -4116,7 +4117,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         this->reset_timer();
         this->set_active_flag();
         this->flags = (s32) (this->flags & ~0x36);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.02f);
         }
         this->flags = (this->flags | 0x100);
@@ -4161,7 +4162,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         return;
     case 0:
         this->update_movement();
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < ARRAY_COUNT(this->renderFadeStates); j++) {
             this->renderFadeStates[j].decay_value_toward_floor();
         }
         return;
@@ -4187,7 +4188,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         this->set_active_flag();
         this->flags = (s32) (this->flags & ~0x36);
         move_to_on_ground(&this->destination);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             this->renderFadeStates[i].set_speed(0.02f);
         }
         this->flags = (s32) (this->flags | 0x100);
@@ -4230,7 +4231,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         return;
     case 0:
         this->update_movement();
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < ARRAY_COUNT(this->renderFadeStates); j++) {
             this->renderFadeStates[j].advance_toward_max();
         }
         return;
@@ -4534,7 +4535,7 @@ s32 TBoss8Dragon::is_sphere_visible(Vec *center, f32 radius) {
 
 #pragma pop
 s32 TBoss8Dragon::is_any_fade_visible() {
-    for (s32 i = 0; i < 4; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(renderFadeStates); ++i) {
         if (renderFadeStates[i].has_visible_opacity()) {
             return 1;
         }
@@ -4543,7 +4544,7 @@ s32 TBoss8Dragon::is_any_fade_visible() {
 }
 
 s32 TBoss8Dragon::hasActiveRenderFade() {
-    for (s32 i = 0; i < 4; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(renderFadeStates); ++i) {
         if (renderFadeStates[i].isFading()) {
             return 1;
         }
@@ -4739,7 +4740,7 @@ s32 TBoss8Dragon::is_hiding_camera_target() {
     VecCopy(&boss8_dragon_reference_pos_vec, &eye);
     VecCopy(&dragon_forward_reference_vec, &dir);
     boss8_dragon_visibility_distance = dist;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss8_dragon_point_index_table); i++) {
         if (this->is_sphere_visible(&this->node_positions[boss8_dragon_point_index_table[i]], 12.0f)) {
             return 1;
         }

@@ -20,6 +20,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -237,7 +238,7 @@ BmlResource *get_labo_design_object(int design) { return labo_design_object_tabl
 
 void free_object_table(void) {
     s32 i;
-    for (i = 5; i >= 0; i--) {
+    for (i = ARRAY_COUNT(labo_design_object_table) - 1; i >= 0; i--) {
         if (labo_design_object_table[i] != 0) {
             delete labo_design_object_table[i];
             labo_design_object_table[i] = NULL;
@@ -249,7 +250,7 @@ void load_labo_design_object_table(void) {
     s32 i;
     LaboDesignObjectEntry *e;
     BmlResource *resource;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(labo_design_object_table); i++) {
         labo_design_object_table[i] = NULL;
     }
     e = labo_design_object_descriptors;

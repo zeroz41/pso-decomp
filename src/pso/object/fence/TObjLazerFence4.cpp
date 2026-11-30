@@ -32,6 +32,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -84,13 +85,13 @@ void TObjLazerFence4::init_models() {
         post_model = get_bml_model(lazer_fence_norm_bml_resource, 7);
         motion = get_bml_motion(lazer_fence_norm_bml_resource, 3);
     }
-    for (j = 0; j < 12; j++) {
+    for (j = 0; j < ARRAY_COUNT(beam_nodes); j++) {
         beam_nodes[j] = 0;
     }
     i = 0;
     node = beam_model->child;
     if (node != 0) {
-        while (node != 0 && i < 12) {
+        while (node != 0 && i < ARRAY_COUNT(beam_nodes)) {
             beam_nodes[i++] = node->ginja_model;
             node = node->sibling;
         }
@@ -114,7 +115,7 @@ void TObjLazerFence4::draw_model() {
     set_ginja_model_texture_slot(beam_nodes[i], color_slot);
     i += 1;
   }
-  while (i < 0xC);
+  while (i < ARRAY_COUNT(beam_nodes));
   set_texture_list(lazer_fence_norm_texture_list);
   push_matrix();
   post_translate_matrix(&this->position.x);
@@ -197,8 +198,8 @@ TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TOb
     if (i < 0) {
         i = 0;
     }
-    if (i > 3) {
-        i = 3;
+    if (i > ARRAY_COUNT(lazer_fence4_color_slots) - 1) {
+        i = ARRAY_COUNT(lazer_fence4_color_slots) - 1;
     }
     color_slot = lazer_fence4_color_slots[i];
     init_models();

@@ -33,6 +33,7 @@
 #include "pso/system/ToUpperLatin1.h"
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
@@ -2030,7 +2031,7 @@ TWindowDD_WS_Word *TWindowDD::get_or_create_word_select_child(s32 offset, s32 id
     TWindowDD_WS_Word *win;
 
     i = depth + offset;
-    if (i >= 8) {
+    if (i >= ARRAY_COUNT(word_windows)) {
         return NULL;
     }
     win = word_windows[i];
@@ -2345,13 +2346,13 @@ void TWindowDD::close_all_windows() {
         scroll_bar->close();
         scroll_bar = NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(labels); i++) {
         if (labels[i] != NULL) {
             labels[i]->close();
             labels[i] = NULL;
         }
     }
-    for (i = 7; i >= 0; i--) {
+    for (i = ARRAY_COUNT(word_windows) - 1; i >= 0; i--) {
         if (word_windows[i] != NULL) {
             word_windows[i]->close();
             word_windows[i] = NULL;
@@ -2641,7 +2642,7 @@ void WordSelectMessage::bswap() {
     s32 i;
     bswap_16((u16 *)&count);
     bswap_16((u16 *)&type);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         bswap_16((u16 *)&ids[i]);
     }
     bswap_32((u32 *)&numeric_parameter);
@@ -2674,7 +2675,7 @@ void WordSelectMessage::init() {
     s32 i;
     type = 0;
     count = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         ids[i] = -1;
     }
     numeric_parameter = 0;

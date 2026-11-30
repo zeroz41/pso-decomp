@@ -15,6 +15,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/ArrayCount.h"
 
 // The title banner textures: English (title_midashi_texnames_eng/78) and Japanese (title_midashi_texnames/98) name lists and texlists.
 NJS_TEXNAME title_midashi_texnames_eng[2] = { { "f512_midashi_eng", 0, 0 }, { "f512_midashi_eng_b", 0, 0 } };
@@ -62,9 +63,9 @@ TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
     render_direct = 1;
     draw_line_ctrl = NULL;
     off = (title > 11) ? -12 : 0;
-    for (i = 0; i < 8; i++) {
-        rects[i].u0 = (0.0f);
-        rects[i].v0 = (4e+01f) * (f32)(title + off) / 512.0f;
+    for (i = 0; i < ARRAY_COUNT(rects); i++) {
+        rects[i].u0 = 0.0f;
+        rects[i].v0 = 40.0f * (f32)(title + off) / 512.0f;
         rects[i].u1 = 1.0f;
         rects[i].v1 = (4e+01f) * (f32)(title + off + 1) / 512.0f;
     }
@@ -92,11 +93,11 @@ const f32 title_rect_scale_table[8] = { 1.0f, 0.8f, 0.6f, 0.4f, -1.0f, -0.8f, -0
 
 void TAdTitleGC::update_title_rects() {
     s32 i;
-    for (i = 0; i < 8; i++) {
-        rects[i].x0 = (64.0f) - ((f32)(10 - frames) * ((f32)(10 - frames) * title_rect_scale_table[i]));
-        rects[i].y0 = (43.0f);
-        rects[i].x1 = (512.0f) + rects[i].x0;
-        rects[i].y1 = (4e+01f) + rects[i].y0;
+    for (i = 0; i < ARRAY_COUNT(title_rect_scale_table); i++) {
+        rects[i].x0 = 64.0f - ((f32)(10 - frames) * ((f32)(10 - frames) * title_rect_scale_table[i]));
+        rects[i].y0 = 43.0f;
+        rects[i].x1 = 512.0f + rects[i].x0;
+        rects[i].y1 = 40.0f + rects[i].y0;
     }
 }
 
@@ -135,8 +136,8 @@ void TAdTitleGC::draw_title_layer(s32 layer, s32 color) {
     begin_screen_draw(1);
     set_texture_list(title_midashi_texlist_current);
     set_draw_texture_and_color(layer > 0xB, color);
-    for (i = 0; i < 8; i++) {
-        draw_textured_quad_at_depth(&rects[i].x0, (-1.0f) / -((113.0f) - (f32)i));
+    for (i = 0; i < ARRAY_COUNT(rects); i++) {
+        draw_textured_quad_at_depth(&rects[i].x0, -1.0f / -(113.0f - (f32)i));
     }
     end_screen_draw();
 }

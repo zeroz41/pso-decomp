@@ -19,6 +19,7 @@
 #include <dolphin/os/OSRtc.h>
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
+#include "pso/system/ArrayCount.h"
 
 
 s8 sound_mode_value = 1;
@@ -226,7 +227,7 @@ s32 play_persistent_sound(s32 id, const void *actor, const Vec *position, s32 vo
     if (id == 0xF0000) {
         return -1;
     }
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
         if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id) {
             idx = i;
             break;
@@ -280,8 +281,8 @@ s32 play_sound_effect(s32 id, const Vec *position, s32 volume, s32 flags) {
         return -1;
     }
     idx = -1;
-    for (i = 0; i < 40; i++) {
-        if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id && sound_pitch_requests[i].timer >= 0x94) {
+    for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
+        if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id && sound_pitch_requests[i].timer >= 148) {
             return -1;
         }
     }
@@ -354,7 +355,7 @@ void update_sound_request_slots(void) {
             sound_listener_position[0] = 0.0f;
         }
         if (sound_request_expiry_suspended == 0) {
-            for (i = 0; i < 0x28; i++) {
+            for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
                 r = get_sound_voice_state(i);
                 if (r == -1 || r == 1) {
                     e = &sound_pitch_requests[i];
@@ -411,7 +412,7 @@ s32 reset_sound_request_state(void) {
     cue_stream_scaled_gain = 0;
     cue_stream_user_gain = 0;
     init_layout_positions();
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
         sound_pitch_requests[i].flags = 1;
     }
     return 1;

@@ -53,6 +53,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/TradeProposalCmd.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 TWindowCtrl *TWindowCtrl::instance;
 u16 short_mail_flags;
@@ -259,10 +260,10 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         players[i] = NULL;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(simple_status); i++) {
         simple_status[i] = NULL;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(balloons); i++) {
         balloons[i] = NULL;
     }
     break_in = new TWindowBreakIn();
@@ -277,7 +278,7 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
         }
     } else {
         players[local_client_id] = new TWindowCtrlPlayer(this, local_client_id);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(simple_status); i++) {
             if (get_current_floor_area() != AREA_LOBBY && !is_split_screen()) {
                 simple_status[i] = (TWindowSimpleStatus *)create_party_status_window(i);
                 simple_status[i]->suspend_update();
@@ -383,8 +384,8 @@ void TWindowCtrl::update_party_status_rows() {
     u32 i;
     TObjPlayer *pl;
     TWindowSimpleStatus *w;
-    y = get_window_layout_y(0xAB);
-    for (i = 0; i < 3; i++) {
+    y = get_window_layout_y(171);
+    for (i = 0; i < ARRAY_COUNT(simple_status); i++) {
         w = simple_status[i];
         if (w != NULL && !w->is_update_suspended()) {
             pl = get_player_by_client_id(w->get_width());
@@ -473,7 +474,7 @@ void TWindowCtrl::update_trade_request_window() {
 
 void prune_destroyed_balloons(TWindowCtrl *ctrl) {
     u32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(ctrl->balloons); i++) {
         TWindowFukidasi *child = ctrl->balloons[i];
         if (child != 0 && !child->all_parents_unqueued_for_destruction()) {
             if (ctrl->window_id == child->get_speaker_id()) {
@@ -552,7 +553,7 @@ const char *get_party_member_name(s32 n) {
     if (get_current_floor_area() == AREA_LOBBY) {
         return NULL;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(TWindowCtrl::instance->simple_status); i++) {
         status = TWindowCtrl::instance->simple_status[i];
         if (status != NULL && status->is_open_and_unblocked() && n-- == 0) {
             player = get_player_by_client_id(status->get_width());
@@ -648,7 +649,7 @@ s32 is_actor_speech_balloon_done(u16 id) {
     if (TWindowCtrl::instance == NULL) {
         return 1;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TWindowCtrl::instance->balloons); i++) {
         w = TWindowCtrl::instance->balloons[i];
         if (w != NULL && w->all_parents_unqueued_for_destruction() && id == w->get_speaker_id() && !w->is_speech_balloon_ready()) {
             return 0;
@@ -661,7 +662,7 @@ void complete_actor_speech_balloons(u16 id) {
     u32 i;
     TWindowFukidasi *w;
     if (TWindowCtrl::instance != NULL) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(TWindowCtrl::instance->balloons); i++) {
             w = TWindowCtrl::instance->balloons[i];
             if (w != NULL && w->all_parents_unqueued_for_destruction() && id == w->get_speaker_id()) {
                 w->show_immediately();
@@ -674,7 +675,7 @@ void TWindowCtrl::close_windows_by_flags(u16 flags) {
     u32 i;
     TWindowFukidasi *w;
     if (instance != NULL) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(instance->balloons); i++) {
             w = instance->balloons[i];
             if (w != NULL && w->all_parents_unqueued_for_destruction() && flags == w->get_speaker_id()) {
                 w->close();
@@ -960,7 +961,7 @@ TWindowFukidasi *TWindowCtrl::show_chat_balloon(u16 player, s32 flags, const cha
         return 0;
     }
     if (flags & 8) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(balloons); i++) {
             TWindowFukidasi *b = balloons[i];
             if (b != 0 && b->all_parents_unqueued_for_destruction() &&
                 player == b->get_speaker_id() &&
@@ -981,9 +982,9 @@ TWindowFukidasi *TWindowCtrl::acquire_balloon_slot(u16 player, s32 flags, s32 cl
     u32 i;
     TWindowFukidasi *b;
     get_speaker_balloon_anchor(player, &f, &n);
-    i = 4;
+    i = ARRAY_COUNT(balloons);
     if (!(flags & 0x10)) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(balloons); i++) {
             b = balloons[i];
             if (b != 0 && b->all_parents_unqueued_for_destruction() &&
                 player == b->get_speaker_id()) {
@@ -991,12 +992,12 @@ TWindowFukidasi *TWindowCtrl::acquire_balloon_slot(u16 player, s32 flags, s32 cl
             }
         }
     }
-    if (i >= 4) {
+    if (i >= ARRAY_COUNT(balloons)) {
         i = count_balloon_slots();
-        if (i >= 4) {
+        if (i >= ARRAY_COUNT(balloons)) {
             i = find_farthest_balloon_slot(player);
         }
-        if (i >= 4) {
+        if (i >= ARRAY_COUNT(balloons)) {
             return 0;
         }
         if (balloons[i] != 0) {
@@ -1013,7 +1014,7 @@ TWindowFukidasi *TWindowCtrl::acquire_balloon_slot(u16 player, s32 flags, s32 cl
 s32 TWindowCtrl::count_balloon_slots() {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(balloons); i++) {
         if (balloons[i] == 0) break;
         n++;
     }
@@ -1033,11 +1034,11 @@ s32 TWindowCtrl::find_farthest_balloon_slot(u16 speaker) {
 
     local = get_player_by_client_id(local_client_id);
     if (local == NULL) {
-        return 4;
+        return ARRAY_COUNT(balloons);
     }
-    result = 4;
+    result = ARRAY_COUNT(balloons);
     farthest = get_squared_distance_to_entity(local, speaker);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(balloons); i++) {
         b = balloons[i];
         if (b != NULL) {
             id = b->get_speaker_id();

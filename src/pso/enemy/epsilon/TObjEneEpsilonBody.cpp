@@ -5,6 +5,7 @@
 #include "pso/technique/TFireExplosion.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -92,7 +93,7 @@ const char *epsilon_body_class_name = "TObjEneEpsilonBody";
 // Writes the body's colour into the material colour bytes of the nine guard parts.
 void TObjEneEpsilonBody::set_guard_part_colors(NJS_ARGB *color) {
     s32 i;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(epsilon_guard_part_color_table); i++) {
         epsilon_guard_part_color_table[i][7] = color->r;
         epsilon_guard_part_color_table[i][4] = color->g;
         epsilon_guard_part_color_table[i][5] = color->b;
@@ -121,7 +122,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     wall_reach = 10.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
-    color_index = (s32)(4.0f * random_ratio()) % 4;
+    color_index = (s32)((f32)ARRAY_COUNT(epsilon_body_colors) * random_ratio()) % ARRAY_COUNT(epsilon_body_colors);
     copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
     fire_phase_timer = fire_phase_frames;
     guard_phase_timer = guard_phase_frames;
@@ -138,7 +139,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     target_position.x = 0.0f;
     target_position.y = 0.0f;
     target_position.z = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         TObjEneEpsilonGuard *guard = TObjEneEpsilonGuard::create(this, (u16)(entity_id + 1 + i), set_index + 1 + i, &position, rotation.y);
         if (guard != NULL) {
             guard_ids[i] = guard->get_entity_id();
@@ -148,7 +149,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     }
     mode = 0;
     dispatch_action(mode, 4);
-    for (s32 j = 0; j < 4; j++) {
+    for (s32 j = 0; j < ARRAY_COUNT(fades); j++) {
         fades[j].activate_and_dispatch();
     }
     warp_emitter = NULL;
@@ -167,7 +168,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
         emitter->queue_destruction();
         emitter = NULL;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (guard_ids[i] != 0) {
             TObjCollidable *guard = (TObjCollidable *)find_entity_by_id(guard_ids[i]);
             if (guard != NULL) {
@@ -704,7 +705,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
                 action_step = 1;
                 action_timer = 0x1E;
                 copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
-                color_index = (color_index + 1) % 4;
+                color_index = (color_index + 1) % ARRAY_COUNT(epsilon_body_colors);
                 color_step.r = (epsilon_body_colors[color_index].r - color.r) / 30.0f;
                 color_step.g = (epsilon_body_colors[color_index].g - color.g) / 30.0f;
                 color_step.b = (epsilon_body_colors[color_index].b - color.b) / 30.0f;
@@ -930,8 +931,8 @@ void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
 
     if (i < 0) {
         i = 0;
-    } else if (i > 3) {
-        i = 3;
+    } else if (i > ARRAY_COUNT(t.v) - 1) {
+        i = ARRAY_COUNT(t.v) - 1;
     }
     push_matrix_from(identity_matrix);
     post_translate_matrix(&position.x);
@@ -1118,7 +1119,7 @@ void TObjEneEpsilonBody::update_attack_pattern() {
     if (flags & 0x400) {
         attack_pattern_timer--;
         if (attack_pattern_timer <= 0) {
-            row = t.v[(s32)(20.0f * random_ratio()) % 20];
+            row = t.v[(s32)((f32)ARRAY_COUNT(t.v) * random_ratio()) % ARRAY_COUNT(t.v)];
             for (i = 0; i < 4; i++) {
                 if (row[i] == 1) {
                     clear_guard_state_flag(i);
@@ -1169,7 +1170,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
         list[n].distance_squared = dist;
         list[n].id = id;
         n++;
-        if (n >= 4) break;
+        if (n >= ARRAY_COUNT(list)) break;
     }
     if (n <= 0) {
         return NO_ENTITY_ID;
@@ -1185,15 +1186,15 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
             }
         }
     }
-    for (k = n; k < 4; k++) {
+    for (k = n; k < ARRAY_COUNT(list); k++) {
         list[k].copy_from(&list[k % n]);
     }
-    return list[order.v[slot % 4]].id;
+    return list[order.v[slot % ARRAY_COUNT(order.v)]].id;
 }
 
 s32 TObjEneEpsilonBody::all_guards_ready() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (!((TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]))->is_guard_ready()) {
             return 0;
         }
@@ -1203,7 +1204,7 @@ s32 TObjEneEpsilonBody::all_guards_ready() {
 
 s32 TObjEneEpsilonBody::all_children_gone() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (find_entity_by_id(guard_ids[i]) != 0) {
             return 0;
         }
@@ -1214,7 +1215,7 @@ s32 TObjEneEpsilonBody::all_children_gone() {
 s32 TObjEneEpsilonBody::all_guard_state_flags_set() {
     s32 i;
     TObjEneEpsilonGuard *guard;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0 && !guard->is_state_flag_set()) {
             return 0;
         }
@@ -1224,7 +1225,7 @@ s32 TObjEneEpsilonBody::all_guard_state_flags_set() {
 
 s32 TObjEneEpsilonBody::all_guards_active() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if (!((TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]))->is_guard_active()) {
             return 0;
         }
@@ -1236,7 +1237,7 @@ void TObjEneEpsilonBody::update_flag_20() {
     s32 i;
     TObjCollidable *guard;
     flags &= ~0x20;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0 && ((TObjEneEpsilonGuard *)guard)->test_flag_80() == 1) {
             flags |= 0x20;
         }
@@ -1245,12 +1246,12 @@ void TObjEneEpsilonBody::update_flag_20() {
 s32 TObjEneEpsilonBody::notify_guards_if_ready() {
     s32 i;
     TObjEneEpsilonGuard *guard;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0 && !guard->is_guard_ready()) {
             return 0;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i])) != 0) {
             guard->set_flag_8_and_notify();
         }
@@ -1261,7 +1262,7 @@ s32 TObjEneEpsilonBody::notify_guards_if_ready() {
 void TObjEneEpsilonBody::set_guards_flag_2() {
     s32 i;
     TObjCollidable *guard;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         if ((guard = find_entity_by_id(guard_ids[i])) != 0) {
             ((TObjEneEpsilonGuard *)guard)->set_flag_2_and_clear_status();
         }
@@ -1272,14 +1273,14 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
     s32 i;
     s32 reverse;
     TObjEneEpsilonGuard *guard;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]);
         if (guard != 0 && !guard->is_following_body()) {
             return 0;
         }
     }
     reverse = random_ratio() < 0.5;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
         guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[i]);
         if (guard != 0) {
             guard->set_target(&guard_position[i], guard_rotation_y[i], reverse);
@@ -1295,7 +1296,7 @@ s32 TObjEneEpsilonBody::test_flag_800() { return ((u32)flags >> 11) & 1; }
 s16 TObjEneEpsilonBody::get_table_value_by_index() {
     s16 i = this->color_index;
     EpsilonGuardSlotValues t = {{1, 2, 3, 5}};
-    if (i < 0 || i > 3) {
+    if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
     return t.v[i];
@@ -1304,7 +1305,7 @@ s16 TObjEneEpsilonBody::get_table_value_by_index() {
 s16 TObjEneEpsilonBody::get_immune_special_kind() {
     s16 i = this->color_index;
     EpsilonGuardSlotValues16 t = {{9, 7, 10, 11}};
-    if (i < 0 || i > 3) {
+    if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
     return t.v[i];
@@ -1312,7 +1313,7 @@ s16 TObjEneEpsilonBody::get_immune_special_kind() {
 
 void TObjEneEpsilonBody::clear_guard_state_flag(s32 slot) {
     TObjEneEpsilonGuard *guard;
-    if (slot < 0 || slot >= 4) {
+    if (slot < 0 || slot >= ARRAY_COUNT(guard_ids)) {
         return;
     }
     guard = (TObjEneEpsilonGuard *)find_entity_by_id(guard_ids[slot]);

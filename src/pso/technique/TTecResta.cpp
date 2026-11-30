@@ -22,6 +22,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -168,11 +169,11 @@ TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject
     s32 i;
     RecoveryEffectRow *row;
     m_timer = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_emitters); i++) {
         m_emitters[i] = 0;
     }
     m_owner = owner;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(resta_self_recovery_effect_table); i++) {
         VecCopy(&v, pos);
         row = &resta_self_recovery_effect_table[i];
         if (row->flags & 1) {
