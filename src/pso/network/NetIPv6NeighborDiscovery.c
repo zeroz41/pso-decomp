@@ -1165,7 +1165,7 @@ s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetI
     }
     params->traffic_class_bits = 0;
     params->flow_label = 0;
-    params->next_header = 0x3A;
+    params->next_header = IPV6_NH_ICMPV6;
     params->hop_limit = 0xFF;
     pkt->total_bytes += 0x18;
     pkt->fragments[pkt->fragment_count].length = 0x18;
@@ -1386,7 +1386,7 @@ s16 NetIPv6EmitNeighborSolicitation(NetPacket *pkt, u8 *target, NetIPv6SendParam
     }
     params->traffic_class_bits = 0;
     params->flow_label = 0;
-    params->next_header = 0x3A;
+    params->next_header = IPV6_NH_ICMPV6;
     params->hop_limit = 0xFF;
     pkt->total_bytes += 0x18;
     pkt->fragments[pkt->fragment_count].length = 0x18;
@@ -1425,7 +1425,7 @@ s16 NetIPv6EmitRouterSolicitation(NetPacket *net_packet, NetIPv6SendParameters *
     }
     addr->traffic_class_bits = 0;
     addr->flow_label = 0;
-    addr->next_header = 0x3A;
+    addr->next_header = IPV6_NH_ICMPV6;
     addr->hop_limit = 0xFF;
     net_packet->total_bytes += 8;
     net_packet->fragments[net_packet->fragment_count].length = 8;

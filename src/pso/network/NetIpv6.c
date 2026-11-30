@@ -376,7 +376,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   {
     switch (state)
     {
-      case 0:
+      case IPV6_NH_HOP_BY_HOP:
         if (process_hop_by_hop(p, lim, ctx, l, rem, q, prev) < 0)
       {
         return -1;
@@ -388,7 +388,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
         q += adv;
         break;
 
-      case 0x2c:
+      case IPV6_NH_FRAGMENT:
         flags = ((Ipv6FragmentHeader *) q)->offset_flags & 0xFFF8;
         flag = 1;
 
@@ -641,7 +641,7 @@ s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link
     fh.reserved = 0;
     fh.offset_flags = 0;
     fh.ident = ipv6_protocol_state.ident;
-    hdr->next_header = 0x2c;
+    hdr->next_header = IPV6_NH_FRAGMENT;
     limit = room - sizeof(Ipv6FragmentHeader);
     limit &= 0xFFF8;
     iovp = &iov;
