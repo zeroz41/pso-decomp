@@ -3,6 +3,7 @@
 #include "pso/audio/AdxLock.h"
 #include "pso/network/TLobby.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/IntLimits.h"
 #include <string.h>
 #include "pso/audio/AdxEncoder.h"
 #include "pso/audio/AdxHeader.h"
@@ -630,7 +631,7 @@ void adx_encoder_finish_block(AdxEncoder *enc, s32 ch) {
     for (i = 0; i < enc->block_samples; i++) {
         in[i] = (c == NULL) ? 0 : c->samples[i];
         v = (s32)(c->inv_scale * in[i]);
-        r = ADXENC_MIN(0x7FFF, ADXENC_MAX(-0x8000, v));
+        r = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, v));
         clamped[i] = r;
         if (clamped[i] < 0) {
             q = (r - 0x924) / 0x1249;
@@ -639,7 +640,7 @@ void adx_encoder_finish_block(AdxEncoder *enc, s32 ch) {
         }
         q = ADXENC_MIN(ADXENC_MAX(-8, q), 7);
         v = (s32)(c->inv_scale * (q * c->scale));
-        r = ADXENC_MIN(0x7FFF, ADXENC_MAX(-0x8000, v));
+        r = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, v));
         decoded[i] = r;
         if (i % per_byte == 0) {
             k = 1;
@@ -663,7 +664,7 @@ inline void predict_sample(AdxEncChannel *c, s32 i, s16 smp) {
     }
     if (c != NULL) {
         s32 d = smp - ((c->coef.coef1 * c->hist1) >> 12) - ((c->coef.coef2 * c->hist2) >> 12);
-        s16 r = ADXENC_MIN(32767, ADXENC_MAX(-32768, d));
+        s16 r = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, d));
         c->samples[i] = r;
         if (__abs(r) > c->peak) {
             c->peak = __abs(r);
@@ -690,7 +691,7 @@ inline void decode_sample(AdxEncChannel *c, s16 v) {
     AdxEncHistory *dec = c->history;
     if (dec != NULL) {
         s32 d = v + ((dec->coef.coef1 * dec->hist1 + dec->coef.coef2 * dec->hist2) >> 12);
-        s16 h = ADXENC_MIN(ADXENC_MAX(d, -32768), 32767);
+        s16 h = ADXENC_MIN(ADXENC_MAX(d, S16_MIN), S16_MAX);
         dec->hist2 = dec->hist1;
         dec->hist1 = h;
     }
@@ -727,7 +728,7 @@ s32 adx_encoder_process_step(AdxEncoder *enc, s32 ch) {
         predict_sample(c, i, s);
         d = residual(c, i);
         f = d * c->inv_scale;
-        v = ADXENC_MIN(32767, ADXENC_MAX(-32768, f));
+        v = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, f));
         if (v < 0) {
             q = (v - 2340) / 4681;
         } else {
@@ -736,7 +737,7 @@ s32 adx_encoder_process_step(AdxEncoder *enc, s32 ch) {
         k = ADXENC_MIN(ADXENC_MAX(-8, q), 7);
         c->quantized[i] = k;
         f = k * c->scale;
-        d = ADXENC_MIN(32767, ADXENC_MAX(-32768, f));
+        d = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, f));
         decode_sample(c, d);
         smp++;
     }

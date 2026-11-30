@@ -10,6 +10,7 @@
 #include "pso/system/movie/Gcci.h"
 #include "pso/system/movie/CvFsErrorBridge.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/IntLimits.h"
 
 extern const char gcci_version_string[] = "\nGCCI Ver.1.07 Build:Jun 13 2002 19:00:24\n";
 
@@ -413,7 +414,7 @@ void *gcCiOpen(const char *name, s32 entry, s32 mode) {
     r->unit = 0x800;
     size = r->block.length;
     if (size & 0x80000000) {
-        size = 0x7FFFFFFF;
+        size = S32_MAX;
     }
     r->file_size = size;
     r->sector_count = (r->unit - 1 + r->file_size) / r->unit;
@@ -455,7 +456,7 @@ s32 gcCiGetFileSize(char *name) {
     }
     size = info.length;
     if (size & 0x80000000) {
-        size = 0x7FFFFFFF;
+        size = S32_MAX;
     }
     if (DVDClose(&info) == 0) {
         if (fileio_error_callback != NULL) {

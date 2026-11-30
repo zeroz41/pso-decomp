@@ -12,6 +12,7 @@
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/render/DebugFont.h"
+#include "pso/math/IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
@@ -937,7 +938,7 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
 }
 void TObjEneDolmOlm::run_demo_task() {  }
 s32 max_difficulty_level_stub(void) {
-    return 0x7FFFFFFF;
+    return S32_MAX;
 }
 void TObjEneDolmOlm::reset_count() { multi_chr_select_state = 0; }
 

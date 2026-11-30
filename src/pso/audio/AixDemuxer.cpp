@@ -6,6 +6,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/audio/AdxStreamLock.h"
 #include "pso/system/FourCC.h"
+#include "pso/math/IntLimits.h"
 
 #pragma readonly_strings on
 
@@ -98,7 +99,7 @@ s32 demux_stream_chunks(AixDemuxer *demuxer) {
     layer_count = demuxer->header.layer_count;
     input = demuxer->input;
     for (i = 0; i < layer_count; i++) {
-        input->interface->get_chunk(input, 1, 0x7FFFFFFF, &packet);
+        input->interface->get_chunk(input, 1, S32_MAX, &packet);
         if (parse_aix_packet_header(packet.data, packet.size, &header) == 0) {
             input->interface->unget_chunk(input, 1, &packet);
             return ret;

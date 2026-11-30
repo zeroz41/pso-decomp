@@ -2,6 +2,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResourceDescriptor.h"
+#include "pso/math/IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
@@ -861,10 +862,10 @@ void TObjEneSlimeOne::update_dive_timer() {
 
 void TObjEneSlimeOne::enter_scan() {
   unsigned int next_state;
-  this->target_client_id = 0xFFFF;
-  this->motion_phase = (s32) ((((s32) (4.0f * this->random_ratio())) + 4) << 0x10);
-  this->state_timer = 0x7FFFFFFF;
-  this->turn_speed = 0x400;
+  this->target_client_id = NO_ENTITY_ID;
+  this->motion_phase = (s32) ((((s32) (4.0f * this->random_ratio())) + 4) << 16);
+  this->state_timer = S32_MAX;
+  this->turn_speed = 1024;
   next_state = 1;
   if (this->random_ratio() > 0.5f)
   {

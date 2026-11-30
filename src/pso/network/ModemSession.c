@@ -13,6 +13,7 @@
 #include "pso/network/NetStackTypes.h"
 #include "pso/network/NetworkRuntime.h"
 #include "pso/network/NetStack.h"
+#include "pso/math/IntLimits.h"
 
 /* The script strings are read-only: the short ones are in .sdata2. */
 #pragma readonly_strings on
@@ -535,6 +536,7 @@ s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
     return 1;
 }
 
+// idx is the timeout in seconds (S16_MAX: wait forever); the original reuses it as the reply scan index.
 s16 WaitStringConnect(s32 idx) {
     s16 *lenp;
     u8 **bufp;
@@ -552,7 +554,7 @@ s16 WaitStringConnect(s32 idx) {
         return 1;
     }
     get_time_ms((s32 *)&lobby_modem_wait_start_ms);
-    if ((s16)idx == 0x7fff) {
+    if ((s16)idx == S16_MAX) {
         lobby_modem_wait_timeout_ms = -1;
     } else {
         lobby_modem_wait_timeout_ms = (s16)idx * 1000;

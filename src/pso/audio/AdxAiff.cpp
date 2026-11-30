@@ -11,6 +11,7 @@
 #include <string.h>
 #include "pso/audio/AiffHeader.h"
 #include "pso/system/FourCC.h"
+#include "pso/math/IntLimits.h"
 
 // The RIFF chunk ids parse_wav_header_info scans a WAVE header for.
 const char *wav_fmt_chunk_id = "fmt ";
@@ -141,7 +142,7 @@ inline void feed_audio_stream_decoder(AudioStreamInputState *st) {
         st->state = 3;
         return;
     }
-    s->interface->get_chunk(s, 1, 0x7FFFFFFF, &st->src_chunk);
+    s->interface->get_chunk(s, 1, S32_MAX, &st->src_chunk);
     // An ADX footer ends the stream before the next block is submitted.
     if (h->get_format() == 0 && st->src_chunk.size >= 2 && (u16)*(s16 *)st->src_chunk.data == 0x8001) {
         st->state = 3;
@@ -264,7 +265,7 @@ void audio_stream_start(AudioStreamInputState *st) {
     st->output_samples = 0;
     st->consumed_bytes = 0;
     st->decoded_samples = 0;
-    st->max_samples = 0x7FFFFFFF;
+    st->max_samples = S32_MAX;
     st->notify_samples = -1;
     st->notify_count = 0;
     st->notify_bytes = 0;
@@ -326,7 +327,7 @@ AudioStreamInputState *alloc_audio_stream_state(SjRingBuffer *source, s32 channe
     st->output_samples = 0;
     st->consumed_bytes = 0;
     st->decoded_samples = 0;
-    st->max_samples = 0x7FFFFFFF;
+    st->max_samples = S32_MAX;
     st->notify_samples = -1;
     st->notify_count = 0;
     st->notify_bytes = 0;

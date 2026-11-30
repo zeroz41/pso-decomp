@@ -24,6 +24,7 @@
 #include "pso/audio/GcrnaStream.h"
 #include "pso/audio/CriSvm.h"
 #include "pso/audio/AdxManager.h"
+#include "pso/math/IntLimits.h"
 
 extern "C" {
 
@@ -460,7 +461,7 @@ void configure_audio_stream_output(AdxtPlayer *player) {
     player->stat = 1;
     player->reserved_4C = 0;
     player->started_playback = 0;
-    player->total_pages = 0x7FFFFFFF;
+    player->total_pages = S32_MAX;
     player->loop_end_sample = -1;
     player->base_time = 0;
     player->played_samples = 0;
@@ -479,7 +480,7 @@ void start_stream_playback(AdxtPlayer *player, SjRingBuffer *sj) {
     player->stat = 1;
     player->reserved_4C = 0;
     player->started_playback = 0;
-    player->total_pages = 0x7FFFFFFF;
+    player->total_pages = S32_MAX;
     player->loop_end_sample = -1;
     player->base_time = 0;
     player->played_samples = 0;

@@ -2,6 +2,7 @@
 #include "types.h"
 #include "pso/audio/AdxDecode4.h"
 #include "pso/network/TLobby.h"
+#include "pso/math/IntLimits.h"
 
 // Sign-extend the low four bits in the same way as the high nibble.
 extern const s32 adx_signed_nibbles[16] = {
@@ -21,13 +22,13 @@ s32 adx_decode_stereo_blocks(s8 *src, s32 nblk, s16 *outl, s16 *dlyl, s16 *outr,
     return decode_adx_stereo_downmix(src, nblk, outl, dlyl, outr, dlyr, k0, k1);
 }
 
-#define ADX_CLIP16(v)                    \
-    if ((v) > 0x7FFF || (v) < -0x8000) { \
-        if ((v) < -0x8000) {             \
-            (v) = -0x8000;               \
-        } else if ((v) > 0x7FFF) {       \
-            (v) = 0x7FFF;                \
-        }                                \
+#define ADX_CLIP16(v)                      \
+    if ((v) > S16_MAX || (v) < S16_MIN) { \
+        if ((v) < S16_MIN) {               \
+            (v) = S16_MIN;                 \
+        } else if ((v) > S16_MAX) {        \
+            (v) = S16_MAX;                 \
+        }                                  \
     }
 
 s32 decode_adx_stereo_downmix(s8 *src, s32 nblk, s16 *outl, s16 *dlyl, s16 *outr, s16 *dlyr, s16 k0, s16 k1) {

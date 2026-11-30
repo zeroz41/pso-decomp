@@ -57,6 +57,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/math/IntLimits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -672,7 +673,7 @@ void TObjEneDelDepth::try_enter_appear() {
 void TObjEneDelDepth::enter_look_around() {
     targetPlayer = NO_ENTITY_ID;
     angle = ((s32)(4.0f * random_ratio()) + 4) << 16;
-    timer = 0x7FFFFFFF;
+    timer = S32_MAX;
     turnSpeed = tune_params->turnSpeed;
     if (random_ratio() > 0.5f) {
         turnSpeed *= -1;

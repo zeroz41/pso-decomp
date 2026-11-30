@@ -4,6 +4,7 @@
 #include "pso/audio/AdxHeader.h"
 
 #include <math.h>
+#include "pso/math/IntLimits.h"
 
 
 
@@ -149,14 +150,14 @@ s32 adx_parse_header_info(u8 *hdr, s32 size, s16 *len, u8 *encoding, s8 *bits, s
 s32 adx_find_end_marker(s16 *samples, s32 count, s16 *out_index) {
     s16 *p = samples;
     s32 i;
-    s32 best = 0x7FFFFFFF;
+    s32 best = S32_MAX;
     for (i = 0; i < count - 1; i += 2, p++) {
-        if (*p == -0x8000) {
-            best = (i < 0x7FFFFFFF) ? i : 0x7FFFFFFF;
+        if (*p == (s16)0x8000) {
+            best = (i < S32_MAX) ? i : S32_MAX;
             break;
         }
     }
-    if (best != 0x7FFFFFFF) {
+    if (best != S32_MAX) {
         *out_index = best;
         return 0;
     }

@@ -19,6 +19,7 @@
 #include "pso/network/PppBuffer.h"
 #include "pso/network/NetApi.h"
 #include "pso/network/PppFsm.h"
+#include "pso/math/IntLimits.h"
 
 u8 ppp_rx_buffer[0x200];
 NetPacketPool lobby_udp_socket_table;
@@ -350,7 +351,7 @@ s32 ppp_poll_input(void)
   PppBuffers *base;
   if (lobby_modem_connect_state == 10)
   {
-    if (WaitStringConnect(0x7fff) == 0)
+    if (WaitStringConnect(S16_MAX) == 0)
     {
       lobby_modem_connect_state = 1;
     }
