@@ -118,7 +118,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
 s32 check_player_action_allowed();
 s32 selected_character_has_item(s32 item_id);
 void remove_list_entry_by_id(s32 id);
-saddr reset(void *p);
+void *reset(void *p);
 void start_placement_search(PositionPlacementQueue *queue, Vec *pos, TObjBase *source);
 
 struct InventorySortEntry {
