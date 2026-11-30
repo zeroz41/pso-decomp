@@ -18,6 +18,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/MemoryMove.h"
+#include "pso/system/FourCC.h"
 
 u8 *gvm_stream_cursor;
 
@@ -365,17 +366,17 @@ void seek_gvrt_chunk() {
         magic = *(s32 *)gvm_stream_read(4);
         bswap32_in_place((u32 *)&magic);
         switch (magic) {
-        case 0x4D4D4F43:
-        case 0x564E4F43:
-        case 0x4E4C444D:
-        case 0x494D5650:
-        case 0x4C505647:
-        case 0x43474D49:
+        case FOURCC_LE('C', 'O', 'M', 'M'):
+        case FOURCC_LE('C', 'O', 'N', 'V'):
+        case FOURCC_LE('M', 'D', 'L', 'N'):
+        case FOURCC_LE('P', 'V', 'M', 'I'):
+        case FOURCC_LE('G', 'V', 'P', 'L'):
+        case FOURCC_LE('I', 'M', 'G', 'C'):
             size = *(s32 *)gvm_stream_read(4);
             bswap32_in_place((u32 *)&size);
             gvm_stream_seek(size, 1);
             break;
-        case 0x54525647:
+        case FOURCC_LE('G', 'V', 'R', 'T'):
             gvm_stream_seek(-4, 1);
             break;
         default:
@@ -384,7 +385,7 @@ void seek_gvrt_chunk() {
             gvm_stream_seek(size, 1);
             break;
         }
-    } while (magic != 0x54525647);
+    } while (magic != FOURCC_LE('G', 'V', 'R', 'T'));
 }
 
 #pragma push
@@ -410,7 +411,7 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     header = (GvmTextureHeader *)gvm_stream_read(sizeof(GvmTextureHeader));
     bswap32_in_place(&header->magic);
     bswap32_in_place(&header->size);
-    if (header->magic != 0x484D5647) {
+    if (header->magic != FOURCC_LE('G', 'V', 'M', 'H')) {
         texture_error.code = 4;
         return -1;
     }
@@ -433,7 +434,7 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
         chunk = (GvrTextureChunk *)gvm_stream_read(sizeof(GvrTextureChunk));
         bswap32_in_place(&chunk->magic);
         bswap32_in_place(&chunk->size);
-        if (chunk->magic != 0x54525647) {
+        if (chunk->magic != FOURCC_LE('G', 'V', 'R', 'T')) {
             texture_error.code = 4;
             return -1;
         }
@@ -496,39 +497,39 @@ void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out) {
     *off += 8;
     magic = bswap32_value(magic);
     switch ((s32) magic) {
-    case 0x4E4A494E:
-        *out = 0x4E4A494E;
+    case FOURCC('N', 'J', 'I', 'N'):
+        *out = FOURCC('N', 'J', 'I', 'N');
         break;
-    case 0x4E4A434D:
-    case 0x474A434D:
-        *out = 0x4E4A434D;
+    case FOURCC('N', 'J', 'C', 'M'):
+    case FOURCC('G', 'J', 'C', 'M'):
+        *out = FOURCC('N', 'J', 'C', 'M');
         break;
-    case 0x474A424D:
-        *out = 0x4E4A424D;
+    case FOURCC('G', 'J', 'B', 'M'):
+        *out = FOURCC('N', 'J', 'B', 'M');
         break;
-    case 0x4E4A544C:
-    case 0x474A544C:
-        *out = 0x4E4A544C;
+    case FOURCC('N', 'J', 'T', 'L'):
+    case FOURCC('G', 'J', 'T', 'L'):
+        *out = FOURCC('N', 'J', 'T', 'L');
         break;
-    case 0x4E4A4C49:
-        *out = 0x4E4A4C49;
+    case FOURCC('N', 'J', 'L', 'I'):
+        *out = FOURCC('N', 'J', 'L', 'I');
         break;
-    case 0x4E4A4341:
-        *out = 0x4E4A4341;
+    case FOURCC('N', 'J', 'C', 'A'):
+        *out = FOURCC('N', 'J', 'C', 'A');
         break;
-    case 0x4E4D444D:
-    case 0x474D444D:
-        *out = 0x4E4D444D;
+    case FOURCC('N', 'M', 'D', 'M'):
+    case FOURCC('G', 'M', 'D', 'M'):
+        *out = FOURCC('N', 'M', 'D', 'M');
         break;
-    case 0x474C494D:
-        *out = 0x4E4C494D;
+    case FOURCC('G', 'L', 'I', 'M'):
+        *out = FOURCC('N', 'L', 'I', 'M');
         break;
-    case 0x4743414D:
-        *out = 0x4E43414D;
+    case FOURCC('G', 'C', 'A', 'M'):
+        *out = FOURCC('N', 'C', 'A', 'M');
         break;
-    case 0x4E53534D:
-    case 0x4753534D:
-        *out = 0x4E53534D;
+    case FOURCC('N', 'S', 'S', 'M'):
+    case FOURCC('G', 'S', 'S', 'M'):
+        *out = FOURCC('N', 'S', 'S', 'M');
         break;
     default:
         goto unknown;
@@ -543,14 +544,14 @@ void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out) {
     *off += size;
     goto relocate;
 unknown:
-    *out = 0x2A2A2A2A;
+    *out = FOURCC('*', '*', '*', '*');
     return NULL;
 relocate:
     move_data(((&magic)), (src), 4);
     bswap_u32(&magic);
     *off += 4;
     magic = bswap32_value(magic);
-    if (magic == 0x504F4630) {
+    if (magic == FOURCC('P', 'O', 'F', '0')) {
         move_data(((&size)), (src + 4), 4);
         bswap_u32(&size);
         src += 8;

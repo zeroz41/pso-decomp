@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include <stddef.h>
+#include "pso/system/FourCC.h"
 
-#define SHARED_MEMORY_MAGIC 0x53454741 // 'SEGA'
+#define SHARED_MEMORY_MAGIC FOURCC('S', 'E', 'G', 'A')
 
 // SharedMemory::flags
 #define SHARED_MEMORY_DATA_SET 0x1

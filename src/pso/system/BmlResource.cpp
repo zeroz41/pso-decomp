@@ -21,6 +21,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/TextureLoad.h"
 #include "pso/system/FileExtension.h"
+#include "pso/system/FourCC.h"
 
 
 LAYOUT_ASSERT(BmlModelLoadRequestSize, sizeof(BmlModelLoadRequest) == 0x18);
@@ -425,7 +426,7 @@ void LoadBinModelCallBack(BmlModelLoadRequest *request) {
     while (i < request->size) {
         data = request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &i, &tag);
         switch (tag) {
-        case 0x4E4A544C:
+        case FOURCC('N', 'J', 'T', 'L'):
             slot = request->texture;
             *slot = (NJS_TEXLIST *)data;
             params.resource = request->resource;
@@ -439,7 +440,7 @@ void LoadBinModelCallBack(BmlModelLoadRequest *request) {
                 file_debug_printf("LoadBinModelCallBack: %s ERROR(%+2d)", name, r);
             }
             break;
-        case 0x4E4A434D:
+        case FOURCC('N', 'J', 'C', 'M'):
             *request->model = (NJS_OBJECT *)data;
             request->resource->loaded_models++;
             break;
@@ -476,10 +477,10 @@ s32 LoadBinModelSub(BmlResource *resource, u32 size, s32 index, u8 *bytes) {
     while (offset < size) {
         data = resource->allocate_bml_chunk(bytes, &offset, &tag);
         switch (tag) {
-        case 0x4E4A434D:
+        case FOURCC('N', 'J', 'C', 'M'):
             resource->models[index].model = static_cast<NJS_OBJECT *>(data);
             break;
-        case 0x4E4A544C:
+        case FOURCC('N', 'J', 'T', 'L'):
             resource->models[index].texlist = static_cast<NJS_TEXLIST *>(data);
             break;
         default:

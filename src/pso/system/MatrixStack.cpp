@@ -14,6 +14,7 @@
 #include "pso/render/GinjaMaterialState.h"
 #include <dolphin/mtx.h>
 #include "pso/math/AngleUnits.h"
+#include "pso/system/FourCC.h"
 
 
 
@@ -166,10 +167,10 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
         tag = *p;
         swap_gvrt_word(&tag);
         switch (tag) {
-        case 0x54525647:
+        case FOURCC_LE('G', 'V', 'R', 'T'):
             move_data(desc, p + 2, 8);
             return p + 4;
-        case 0x58494247: {
+        case FOURCC_LE('G', 'B', 'I', 'X'): {
             u32 len;
             p++;
             len = *p++;
@@ -184,7 +185,7 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
             texture_error.code = 4;
             return NULL;
         }
-    } while (tag != 0x54525647);
+    } while (tag != FOURCC_LE('G', 'V', 'R', 'T'));
     return p;
 }
 

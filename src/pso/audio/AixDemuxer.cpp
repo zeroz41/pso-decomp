@@ -5,6 +5,7 @@
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/AdxStreamLock.h"
+#include "pso/system/FourCC.h"
 
 #pragma readonly_strings on
 
@@ -106,7 +107,7 @@ s32 demux_stream_chunks(AixDemuxer *demuxer) {
             input->interface->unget_chunk(input, 1, &packet);
             return ret;
         }
-        if (header.magic == 0x41495845) {
+        if (header.magic == FOURCC('A', 'I', 'X', 'E')) {
             sj_split_chunk(&packet, header.size + 8, &packet, &rest);
             input->interface->put_chunk(input, 0, &packet);
             input->interface->unget_chunk(input, 1, &rest);
@@ -159,7 +160,7 @@ s32 parse_aix_header(u8 *data, s32 size, AixHeader *header) {
     if (size < 0x1800) {
         return 0;
     }
-    if (READ_BE32(data) != 0x41495846) {
+    if (READ_BE32(data) != FOURCC('A', 'I', 'X', 'F')) {
         return 0;
     }
     header_size = READ_BE32(data + 4);

@@ -10,6 +10,7 @@
 #include "pso/system/RefCountedWorkBuffer.h"
 #include <string.h>
 #include "pso/audio/AiffHeader.h"
+#include "pso/system/FourCC.h"
 
 // The RIFF chunk ids parse_wav_header_info scans a WAVE header for.
 const char *wav_fmt_chunk_id = "fmt ";
@@ -803,10 +804,10 @@ u8 *adx_aiff_parse_header(u8 *hdr, s32 *rate, s32 *channels, s32 *bits, s32 *fra
     size = READ_LE32(hdr + 4);
     size = SWAP32(size);
     type = READ_LE32(hdr + 8);
-    if (id != 0x4D524F46) {
+    if (id != FOURCC_LE('F', 'O', 'R', 'M')) {
         return NULL;
     }
-    if (type != 0x46464941) {
+    if (type != FOURCC_LE('A', 'I', 'F', 'F')) {
         return NULL;
     }
     end = p + size - 4;
@@ -816,7 +817,7 @@ u8 *adx_aiff_parse_header(u8 *hdr, s32 *rate, s32 *channels, s32 *bits, s32 *fra
         size = SWAP32(size);
         p += 8;
         switch (id) {
-        case 0x4D4D4F43:
+        case FOURCC_LE('C', 'O', 'M', 'M'):
             if (have_comm != 0) {
                 break;
             }
@@ -840,7 +841,7 @@ u8 *adx_aiff_parse_header(u8 *hdr, s32 *rate, s32 *channels, s32 *bits, s32 *fra
                 return data;
             }
             break;
-        case 0x444E5353:
+        case FOURCC_LE('S', 'S', 'N', 'D'):
             if (have_ssnd != 0) {
                 break;
             }
