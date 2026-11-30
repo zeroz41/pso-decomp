@@ -562,7 +562,7 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
 AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     AdxtPlayer *c;
     uaddr aligned = ((uaddr)work + 0x3F) & ~0x3F;
-    s32 rem = size - (aligned - (uaddr)work);
+    s32 rem = size - (s32)(aligned - (uaddr)work);
     s32 i;
     s32 t;
     for (i = 0; i < 16; i++) {
