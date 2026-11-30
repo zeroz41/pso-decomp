@@ -139,7 +139,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
 #pragma opt_propagation off
 s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
-    uaddr sz = size;
+    u32 sz = size;
     s32 n = (0, sz / sizeof(EnemySetRecord));
     LobbyFloorRows *t = &floor_enemy_group_table[idx];
     EnemySetRecord *s;
@@ -191,7 +191,7 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
 #pragma opt_propagation off
 s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
-    uaddr sz = size;
+    u32 sz = size;
     s32 n = sz / sizeof(FloorObjectSetRow);
     LobbyFloorRows *t = &floor_enemy_group_table[idx];
     FloorObjectSetRow *s;
@@ -569,7 +569,7 @@ s32 TLobby::clear_record_flags_b() {
 }
 
 s32 TObjEnemy::send_entity_set_flags() {
-    if ((uaddr) this->set_entry != 0U) {
+    if (this->set_entry != NULL) {
         send_6x76_set_entity_set_flags(this, 8);
         return 1;
     }
@@ -1264,7 +1264,7 @@ void clear_floor_flags_and_depart() {
 
 void setup_floor_decorations() {
     FloorMapSelection v;
-    saddr r;
+    s32 r;
     arrive_floor_population();
     floor_decoration_rows = NULL;
     floor_set_flags &= ~8;
@@ -1432,7 +1432,7 @@ void free_item_drop_tables() {
 void arrive_floor_population() {
     s32 index;
     LobbyFloorRows *floor;
-    saddr bytes;
+    s32 bytes;
     FloorObjectSetRow *o;
     FloorSavedSetRow *r;
     s32 i;

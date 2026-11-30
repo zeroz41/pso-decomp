@@ -2895,7 +2895,7 @@ void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from) {
     dst->m_tag2 = src->m_tag2;
     dst->m_guildcard_number = src->m_guildcard_number;
 }
-void set_item_drop_server_seed(int seed) { item_drop_server_seed = seed; }
+void set_item_drop_server_seed(u32 seed) { item_drop_server_seed = seed; }
 void set_area_random_seed(int a0) { area_random_seed = a0; }
 
 void set_quest_list_online_state(s32 state) {

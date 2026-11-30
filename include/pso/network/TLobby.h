@@ -133,7 +133,6 @@ struct TLobby : public TObject {
     void add_status_disp_entry(s32 name, s32 id);
     static void send_challenge_records(TChallenge *challenge);
     static void set_fade_params(void (*callback)());
-    void copy_record_entry(saddr src);
 
     void update_alloc_size();
     static void create_tasks();
@@ -402,7 +401,7 @@ const char *get_connection_message_text(s32 id);
 u8 *get_access_key_input_buffer(void);
 u8 *get_raw_serial_input_buffer(void);
 void set_quest_list_online_state(s32 state);
-void set_item_drop_server_seed(int seed);
+void set_item_drop_server_seed(u32 seed);
 
 extern TObject *lobby_player_construction_window;
 

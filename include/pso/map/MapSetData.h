@@ -50,7 +50,7 @@ extern s32 map_set_object_id_counter;
 extern s32 next_enemy_set_actor_id;
 extern s32 map_object_id_counter;
 extern s32 map_set_enemy_id_counter;
-extern saddr item_drop_server_seed;
+extern u32 item_drop_server_seed;
 
 struct DestroyEventShuffleTableEntry {
     f32 a, b, c;
@@ -73,7 +73,12 @@ struct ItemDataTableHeader {
     s32 weighted_count;
 };
 
-struct AppendRecord { f32 f[5]; s16 h[6]; };
+struct AppendRecord {
+    f32 f[5];
+    s16 h[6];
+
+    void copy_record_entry(const AppendRecord *src);
+};
 
 // slot_index indexes lobby_random_slot_id_table, record_key is the lookup_item_data_record key.
 struct PickWeightedEntryEntry { u8 slot_index; u8 record_key; u8 weight; u8 pad; };
@@ -96,7 +101,7 @@ s32 load_object_set_file(s32 idx, const char *filename);
 
 s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities);
 
-s32 load_area_object_set(s32 floor, saddr lobby, s32 terrain, s32 entities);
+s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities);
 
 void clear_map_set_data(void);
 void append_swapped_u32(s32 *value);
