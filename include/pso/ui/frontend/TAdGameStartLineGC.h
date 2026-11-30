@@ -5,12 +5,14 @@
 #include "pso/math/TMath.h"
 #include "types.h"
 
+struct NJS_TEXLIST;
+
 // The two light streaks of the GAME START banner: they shrink onto the band
 // over ten frames and slide apart from frame 29 on.
 class TAdGameStartLineGC : public TObject {
 public:
     static const char *name;
-    static saddr texture_list;
+    static NJS_TEXLIST *texture_list;
     TAdGameStartLineGC(TObject *parent);
     virtual ~TAdGameStartLineGC();
     virtual void run_task();

@@ -19,7 +19,7 @@
 
 extern s32 multi_ply_chr_select_slot_table[][5];
 NJS_TEXLIST *chr_sel_plate_texlist;
-s32 chr_sel_plate_cursor_texture_list;
+NJS_TEXLIST *chr_sel_plate_cursor_texture_list;
 
 s32 multi_ply_chr_select_player_slot[4] = {
     0, 0, 0, 0,
@@ -75,7 +75,7 @@ TAdChrSelPlyPlateGC *ad_chr_sel_ply_plate_instance;
 
 NJS_TEXLIST *get_player_tex_texture_list(void) { return player_tex_texture_list_ptr; }
 
-int TAdChrSelPlyPlateGC::get_cursor_texture_list() { return (saddr)menu_selection_cursor_texture_list; }
+NJS_TEXLIST *TAdChrSelPlyPlateGC::get_cursor_texture_list() { return menu_selection_cursor_texture_list; }
 
 TAdPlyPltAnimCtrlGC *TAdMultiPlyChrSelectGC::get_selected_slot() { return plyplt_anim_ctrl_instance; }
 
@@ -784,7 +784,7 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
                 set_color_blending_mode(0, 8);
                 set_color_blending_mode(1, 0xA);
                 begin_screen_draw(1);
-                set_texture_list(reinterpret_cast<NJS_TEXLIST *>(chr_sel_plate_cursor_texture_list));
+                set_texture_list(chr_sel_plate_cursor_texture_list);
                 set_draw_texture_and_color(0, cursor_color[i][j]);
                 draw_textured_quad_at_depth(cursor[0], 0.53f);
                 draw_textured_quad_at_depth(cursor[1], 0.53f);

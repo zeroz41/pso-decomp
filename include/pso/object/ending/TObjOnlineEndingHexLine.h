@@ -49,8 +49,8 @@ struct NJS_TEXLIST;
 // The f512_multiplay texture list register_texture_f512_multiplay loads for the
 // game start screens; release_texture_f512_multiplay releases it.
 extern NJS_TEXLIST *multiplay_texture_f512_handle;
-// multiplay_texture_f512_handle as an integer.
-saddr get_multiplay_texture_list();
+// Returns multiplay_texture_f512_handle.
+NJS_TEXLIST *get_multiplay_texture_list();
 
 void handle_6x92(u8 *packet);
 

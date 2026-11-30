@@ -17,11 +17,11 @@ extern const char *game_start_sub_class_name[2];
 #pragma push
 #pragma fp_contract on
 
-s32 game_start_player_instance;
+NJS_TEXLIST *game_start_player_instance;
 
 void TAdGameStartSubGC::draw_background() {
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(game_start_player_instance));
+    set_texture_list(game_start_player_instance);
     set_draw_texture_and_color(0, ((m_alpha << 0x18) | 0xFF0000 | 0xFFFF));
     draw_textured_quad_at_depth(&m_quad.x0, 0.01f * (f32)m_cell + 0.8f);
     end_screen_draw();

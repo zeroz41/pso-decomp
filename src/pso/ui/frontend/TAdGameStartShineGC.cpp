@@ -14,11 +14,11 @@
 
 #pragma readonly_strings on
 
-s32 multiplay_texlist;
+NJS_TEXLIST *multiplay_texlist;
 
 void TAdGameStartShineGC::render_status_box() {
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(multiplay_texlist));
+    set_texture_list(multiplay_texlist);
     set_draw_texture_and_color(0, ((m_alpha << 0x18) | 0xFF0000 | 0xFFFF));
     draw_textured_quad_at_depth(&m_quad.x0, 0.899f);
     end_screen_draw();

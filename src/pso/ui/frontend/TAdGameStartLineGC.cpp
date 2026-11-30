@@ -9,13 +9,13 @@
 #include "pso/render/render_util.h"
 const char *TAdGameStartLineGC::name = "TAdGameStartLineGC";
 
-saddr TAdGameStartLineGC::texture_list;
+NJS_TEXLIST *TAdGameStartLineGC::texture_list;
 
 #pragma push
 #pragma fp_contract on
 void TAdGameStartLineGC::draw_lines() {
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_list));
+    set_texture_list(texture_list);
     set_draw_texture_and_color(0, m_color);
     for (u32 i = 0; i < 4; i++) {
         draw_textured_quad_at_depth(&m_quads[i].x0, 0.0001f * i + 0.795f);
