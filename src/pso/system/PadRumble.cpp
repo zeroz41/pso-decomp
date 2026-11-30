@@ -147,14 +147,14 @@ void stop_pad_rumble() {
     } while (channel < PAD_RUMBLE_CHANNEL_COUNT);
 }
 
-void cancel_pad_rumble(u32 id) {
+void cancel_pad_rumble(uaddr id) {
     PadRumbleEffect *effect = find_active_pad_rumble_effect_by_id(id);
     if (effect != NULL) {
         effect->clear();
     }
 }
 
-void start_pad_rumble(s16 strength, u32 id) {
+void start_pad_rumble(s16 strength, uaddr id) {
     PadRumbleEffect *effect = find_active_pad_rumble_effect_by_id(id);
     if (effect != NULL || (effect = find_free_pad_rumble_effect_slot()) != NULL) {
         effect->flags = PAD_RUMBLE_HAS_ID | PAD_RUMBLE_ALL_CLIENTS | PAD_RUMBLE_FADE | PAD_RUMBLE_ACTIVE;
@@ -163,7 +163,7 @@ void start_pad_rumble(s16 strength, u32 id) {
     }
 }
 
-void start_pad_rumble_at(const Vec *pos, s16 strength, u32 id) {
+void start_pad_rumble_at(const Vec *pos, s16 strength, uaddr id) {
     PadRumbleEffect *effect = find_active_pad_rumble_effect_by_id(id);
     if (effect != NULL || (effect = find_free_pad_rumble_effect_slot()) != NULL) {
         effect->flags = PAD_RUMBLE_HAS_ID | PAD_RUMBLE_FIRST_FRAME | PAD_RUMBLE_ONE_SHOT | PAD_RUMBLE_ALL_CLIENTS |
@@ -214,7 +214,7 @@ s32 get_pad_rumble_client(s32 channel) {
     return PAD_RUMBLE_NO_CLIENT;
 }
 
-PadRumbleEffect *find_active_pad_rumble_effect_by_id(u32 id) {
+PadRumbleEffect *find_active_pad_rumble_effect_by_id(uaddr id) {
     PadRumbleEffect *effect = pad_rumble_effect_slots;
     s32 i = 0;
     do {

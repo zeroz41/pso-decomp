@@ -46,7 +46,7 @@ struct PadRumbleEffect {
     Vec pos;
     s16 strength;
     s16 duration;
-    u32 id;
+    uaddr id;  // the caller's key, 0 or the address of the object that started it
 
     BOOL is_active();
     void update();
@@ -54,13 +54,13 @@ struct PadRumbleEffect {
 };
 
 void stop_pad_rumble();
-void cancel_pad_rumble(u32 id);
-void start_pad_rumble(s16 strength, u32 id);
-void start_pad_rumble_at(const Vec *pos, s16 strength, u32 id);
+void cancel_pad_rumble(uaddr id);
+void start_pad_rumble(s16 strength, uaddr id);
+void start_pad_rumble_at(const Vec *pos, s16 strength, uaddr id);
 void start_pad_rumble_all(s16 strength, s16 duration);
 void start_pad_rumble_client(s16 strength, s16 duration, s16 client_id);
 s32 get_pad_rumble_client(s32 channel);
-PadRumbleEffect *find_active_pad_rumble_effect_by_id(u32 id);
+PadRumbleEffect *find_active_pad_rumble_effect_by_id(uaddr id);
 PadRumbleEffect *find_free_pad_rumble_effect_slot();
 void reset_pad_rumble_effects_and_channels(s16 phase);
 PadRumbleEffect *get_pad_rumble_effect_slots();
