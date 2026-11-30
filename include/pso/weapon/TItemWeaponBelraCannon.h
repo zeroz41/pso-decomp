@@ -10,7 +10,7 @@ public:
     static TItem *create(u8 *item);
     virtual void update_weapon();
     virtual void emit_marker_effects();
-    // 0 after a shot until belra_cannon_return_timer fires (0x1E frames); update_weapon
+    // 0 after a shot until belra_cannon_return_timer fires (30 frames); update_weapon
     // hides model node child bit 8 while 0.
     s32 shot_ready;
 };

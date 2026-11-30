@@ -126,7 +126,7 @@ void relocate_name_record(s32 id) {
     invalidate_entries_by_id(id);
 }
 
-// Id of a name-cache record: its 0x400-byte page in bits 12 and up, its offset in the page below.
+// Id of a name-cache record: its 1024-byte page in bits 12 and up, its offset in the page below.
 inline s32 get_name_record_id(QuestDownloadNameCacheImage *cache, void *rec) {
     s32 off = (u8 *)rec - (u8 *)cache;
     return ((off / NAME_CACHE_PAGE_SIZE) << 12) | (off % NAME_CACHE_PAGE_SIZE);

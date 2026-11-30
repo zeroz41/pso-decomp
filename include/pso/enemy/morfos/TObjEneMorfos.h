@@ -110,9 +110,9 @@ extern f32 morfos_projectile_speed;        // morfos_param_table->projectile_spe
 extern f32 morfos_param_table_speed_copy;  // morfos_param_table->projectile_speed_b
 
 // What TObjEneMorfos::load_static_data fetches from TLobby; reset_hp reads one entry of each.
-extern player_stats *morfos_base_params[1];        // register_boss(0x40)
+extern player_stats *morfos_base_params[1];        // register_boss(64)
 extern AttackParams *morfos_attack_params[3];      // dispatch_shared_handler_b(morfos_attack_param_ids[i])
-extern ActorParamBlock *morfos_resistance_params[1];  // register_object(0x40)
+extern ActorParamBlock *morfos_resistance_params[1];  // register_object(64)
 extern const s32 morfos_attack_param_ids[2];
 extern const s32 morfos_base_params_index[2];  // the entries reset_hp passes
 extern const s32 morfos_attack_params_index[2];

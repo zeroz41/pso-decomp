@@ -13,7 +13,7 @@ public:
     virtual void update_attack();
     virtual void emit_marker_effects();
     u8 pad_1fc[0x200 - 0x1FC];
-    s32 barrel_angle;  // rotate_matrix_z angle in transform_model_node; update_idle winds it up to 0x2000
+    s32 barrel_angle;  // rotate_matrix_z angle in transform_model_node; update_idle winds it up to 45 degrees
 };
 
 #endif

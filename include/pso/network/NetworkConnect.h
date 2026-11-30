@@ -55,7 +55,7 @@ void copy_ip_address(u32 *dst, const u32 *src);
 s32 disconnect_network(void);
 s32 connect_with_any_phone_number(s32 id);
 // What follows the online character save: 0 asks the server for the time, 1 and 2
-// close the lobby with state 0x13 or 0x14. Always 0 in this build.
+// close the lobby (state 13) showing join-entry message 19 or 20. Always 0 in this build.
 int get_post_save_lobby_action();
 s32 connect_modem(s32 idx, s16 id);
 s32 connect_pppoe(s32 *out_value);

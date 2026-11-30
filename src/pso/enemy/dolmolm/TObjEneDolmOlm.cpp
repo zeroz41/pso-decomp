@@ -482,7 +482,7 @@ void TObjEneDolmOlm::select_post_attack_mode() {
 }
 #pragma push
 #pragma opt_common_subs off
-// Mode 10: backs away from the target (heading turned 0x8000) at four times its speed until it has gone 50 units or
+// Mode 10: backs away from the target (heading turned 180 degrees) at four times its speed until it has gone 50 units or
 // is out of the target's reach, then goes back to mode 3.
 void TObjEneDolmOlm::update_retreat() {
     Vec v;

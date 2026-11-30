@@ -306,6 +306,7 @@ void update_card_write(s32 file) {
 
     off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+    // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
     st = &load_request_slots[0].step;
     id = *channel;
 
@@ -434,6 +435,7 @@ void update_card_read(s32 file) {
 
     off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+    // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
     st = &load_request_slots[0].step;
     id = *channel;
 
@@ -510,6 +512,7 @@ void update_card_open(s32 file) {
 
     off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+    // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
     st = &load_request_slots[0].step;
     id = *channel;
 
@@ -583,6 +586,7 @@ void update_card_create(s32 file) {
   CardFileEntry *rec;
   off = file * sizeof(card_open_files[0]);
   channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+  // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
   st = &load_request_slots[0].step;
   id = *channel;
   switch (st[id * 26])

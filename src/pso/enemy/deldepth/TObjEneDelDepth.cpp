@@ -731,6 +731,7 @@ void TObjEneDelDepth::init_depth() {
     this->set_depth_offset(30, 30);
     this->turnSpeed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
+        // Reverses the turn direction (multiplies by -1).
         this->turnSpeed = this->turnSpeed * 0xFFFFFFFF;
     }
     this->motionController->set_motion(0);

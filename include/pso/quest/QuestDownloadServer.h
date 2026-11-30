@@ -35,7 +35,7 @@ struct QuestNameLookupResult {
 LAYOUT_ASSERT(QuestSymbolLookupRecordOffset, offsetof(QuestSymbolLookupResult, encodedRecord) == 0xC);
 LAYOUT_ASSERT(QuestNameLookupRecordOffset, offsetof(QuestNameLookupResult, encodedRecord) == 0xC);
 
-// Name cache: eight 0x400-byte record pages (name_cache_image), then the hash buckets (name_cache_index)
+// Name cache: eight 1024-byte record pages (name_cache_image), then the hash buckets (name_cache_index)
 // and the free-list node pool that __VIRetraceHandler links up.
 enum name_cache_layout { NAME_CACHE_PAGE_COUNT = 8, NAME_CACHE_PAGE_SIZE = 1024 };
 

@@ -2,7 +2,7 @@
 #define PSO_TECHNIQUE_TECHNIQUE_ID_H
 
 // Technique numbers: the index into a player's technique levels and the case
-// TTecCtrl's cast switch creates each technique for. The names in brackets are
+// TTecCtrl's cast switch creates each technique for. The trailing comments give
 // the TTec classes' internal spellings.
 enum TechniqueId {
     TECHNIQUE_FOIE     = 0,

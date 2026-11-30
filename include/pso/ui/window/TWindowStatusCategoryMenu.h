@@ -7,7 +7,7 @@ struct TWindowMainMenu;
 struct TWindowMenu;
 struct TWindowSubStatusDisp;
 
-// Opened by TWindowMainMenu::create_submenu (case 25): a three-entry category menu (messages 0x10A-0x10C)
+// Opened by TWindowMainMenu::create_submenu (case 25): a three-entry category menu (messages 266-268)
 // over a TWindowSubStatusDisp page window that follows the selected entry.
 class TWindowStatusCategoryMenu : public TObject {
 public:

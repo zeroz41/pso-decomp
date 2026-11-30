@@ -70,7 +70,7 @@ TPlyPtclObjectLeftHand::TPlyPtclObjectLeftHand(TObjBase *owner) : TPlyFollowPart
 
 TPlyPtclObjectLeftHand::~TPlyPtclObjectLeftHand() {}
 
-// Follows the left hand (node 0x23).
+// Follows the left hand (node 35).
 Vec *TPlyPtclObjectLeftHand::get_center() {
     TObjPlayer *player = get_player_by_client_id(get_owner_id());
     if (player == NULL) {
@@ -86,7 +86,7 @@ TPlyPtclObjectRightHand::TPlyPtclObjectRightHand(TObjBase *owner) : TPlyFollowPa
 
 TPlyPtclObjectRightHand::~TPlyPtclObjectRightHand() {}
 
-// Follows the right hand (node 0x30) of the player it belongs to.
+// Follows the right hand (node 48) of the player it belongs to.
 Vec *TPlyPtclObjectRightHand::get_center() {
     TObjPlayer *player = get_player_by_client_id(get_owner_id());
     if (player == NULL) {

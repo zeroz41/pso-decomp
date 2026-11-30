@@ -76,8 +76,8 @@ __declspec(section ".data") YutaiRange yutai_scale_range = {2.0f, 1.0f};
 __declspec(section ".data") YutaiRange yutai_weight_range = {0.0f, 0.75f};
 
 int TObjDFTenchuFuru::matrix_node_index;
-// World positions transform_node_tree captures at player nodes 0x3B (where the head and hair are drawn)
-// and 0x3A (the attachment part).
+// World positions transform_node_tree captures at player nodes 59 (where the head and hair are drawn)
+// and 58 (the attachment part).
 Vec dark_falz_head_node_position;
 Vec dark_falz_part_node_position;
 Mtx34 df_captured_matrix_pair[2];

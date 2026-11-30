@@ -11,7 +11,7 @@ struct TWindowMessage;
 // (flags bit 0) and a name_text -1 terminator. Field names are inferred from the list code.
 struct OfflineQuestEntry {
     s32 quest_no;          // 0x00
-    s32 name_text;         // 0x04: get_quest_list_text(0xE, ..) list label; -1 ends the table
+    s32 name_text;         // 0x04: get_quest_list_text(14, ..) list label; -1 ends the table
     s32 description_text;  // 0x08: description window text while the entry is selected
     s32 confirm_text;      // 0x0C: confirm window text once it is decided
     s16 unlock_flag;       // 0x10: story flag that lists the entry

@@ -46,6 +46,8 @@ struct TObjEneDD : public TObjEnemy {
     virtual CsnHit *snap_to_ground_at(u8 *dest);
     // The table ends at slot 103 (the word after it is padding): dispatch_action's state handlers
     // start at slot 104 and each subclass declares its own (TObjEneDD_ST f32, TBoss2Mine s32, FlyNest init).
+
+    // The same test as TObjMotion::is_motion_held (MOTION_HELD), in its own out-of-line copy.
     int test_motion_held();
     f32 calc_elapsed_scaled();
     static void init_lights();

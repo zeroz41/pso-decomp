@@ -88,6 +88,7 @@ s16 buffer_pool_free(NetBufferRef *self)
     if (entry > network_buffer_pool_state.count) {
         return -1;
     }
+    /* Also lets seg 8 through, one past the end of segs[]. */
     if (seg > 8) {
         return -1;
     }

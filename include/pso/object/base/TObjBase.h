@@ -67,10 +67,6 @@ public:
     s32 set_params[3];  // the set entry's params 4-6
 };
 
-// The entity id pools: ids below 0x1000 are players and the like,
-// 0x1000-0x3FFF enemies, 0x4000 and up objects. A floor's set files take the
-// first ids of the enemy and object pools (advance_*_id_counter); ids handed
-// out later wrap around to just after them.
 u16 alloc_player_ids(s32 count);
 u16 alloc_enemy_ids(s32 count);
 u16 alloc_object_ids(s32 count);

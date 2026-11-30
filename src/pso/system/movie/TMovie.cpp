@@ -316,6 +316,7 @@ void TMovie::run_task() {
             Vec eye = movie_camera_eye;
             Vec at = movie_camera_target;
             Vec up = movie_camera_up;
+            // 0x4B angle units (under half a degree), not 75 degrees like the other callers.
             set_perspective_projection_from_fov(0x4B, 1.1333334f, 1.0f, 21000.0f);
             set_camera_look_at(&eye, &at, &up);
             this->player->update_stop();

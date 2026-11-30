@@ -69,8 +69,7 @@ NJS_TEXLIST *lobby_pigeon_lobby_type;
 // TObjPathObj's class name.
 const char *path_obj_name = "TObjPathObj";
 
-// Path profiles: {path motion, path speed, motion speed, look-ahead frames, turn step};
-// a turn step of 182 is one degree in 0x10000 units.
+// Path profiles: {path motion, path speed, motion speed, look-ahead, turn step}.
 extern const PathProfile seabed_dolphin_path_profiles[5] = {
     {0, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
     {1, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
@@ -78,7 +77,7 @@ extern const PathProfile seabed_dolphin_path_profiles[5] = {
     {3, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
     {4, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
 };
-// The dolphin's one action (mode 1, motion 5 at 0.6 speed); inferred name: the action table of
+// The dolphin's one action (MOTION_MODE_LOOP, motion 5 at 0.6 speed); inferred name: the action table of
 // seabed_dolphin_anim_binding, which load_seabed_dolphin hands to TObjNpcEnemy::register_animated_chunk.
 TObjMotionAction seabed_dolphin_actions[1] = {
     {1, 0, 5, 0.6f, 0},

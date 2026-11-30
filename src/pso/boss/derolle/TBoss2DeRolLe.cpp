@@ -286,7 +286,7 @@ Vec *derolle_capture_part_points;
 GC_Mtx *derolle_capture_tentacle_matrices;
 GC_Mtx *derolle_capture_node_matrices;
 TBoss2DeRolLe *TBoss2DeRolLe::instance;
-NJS_OBJECT *derolle_breakup_node;        // body node 0x4D; its children are swapped while broken up
+NJS_OBJECT *derolle_breakup_node;        // body node 77; its children are swapped while broken up
 NJS_OBJECT *derolle_breakup_node_child;  // the node's own first child
 
 

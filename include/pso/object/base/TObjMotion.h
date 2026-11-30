@@ -17,7 +17,8 @@ struct TObjMotionAction {
     s16 next;    // the action MOTION_MODE_CHAIN goes on to
     s32 motion;  // index into motion_list
     f32 speed;
-    u32 flags;   // ACTION_*
+    u32 flags;   // ACTION_* in the high bits; the low bits are a per-action tag that
+                 // subclasses compare by value (action_flags != 8)
 };
 
 // TObjMotion::motion_flags.

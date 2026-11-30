@@ -351,7 +351,7 @@ const char *TBoss7DeRolLeC::class_name = TBoss7DeRolLeC::class_name_string;
 
 extern const Vec boss7_derolle_c_joint_start_position = {10000.0f, 10000.0f, 10000.0f};
 
-// Where handle_intro_camera_state spawns effect 0x20F at frames 85 (far) and 98 (near).
+// Where handle_intro_camera_state spawns effect 527 at frames 85 (far) and 98 (near).
 extern const Vec boss7_derolle_c_intro_effect_far_point = {0.0f, 0.0f, -600.0f};
 
 extern const Vec boss7_derolle_c_intro_effect_near_point = {0.0f, 0.0f, -275.0f};
@@ -472,7 +472,7 @@ Vec *boss7_derolle_c_part_points;
 GC_Mtx *boss7_derolle_c_tentacle_matrix_cursor;
 GC_Mtx *boss7_derolle_c_node_matrix_cursor;
 TBoss7DeRolLeC *boss7_joint_state; // the destructor clears it when it holds this object
-// Model node 0x4D; render swaps its children for the hidden boss7_derolle_light_pool
+// Model node 77; render swaps its children for the hidden boss7_derolle_light_pool
 // nodes while state flag 0x40 is set.
 NJS_OBJECT *boss7_derolle_c_hideable_node;
 NJS_OBJECT *boss7_derolle_c_hideable_node_child;

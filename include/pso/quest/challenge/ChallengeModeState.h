@@ -45,7 +45,7 @@ struct ChallengeModeState {
     s32 solo_play_notice_shown; // the solo play notice closed; it is not shown again
     s32 retry_menu_disabled;  // set by the quest opcode that disables the retry menu
     s32 client_died[4];       // per client: listed in the dead-list window
-    s32 record_window_mode;   // 0 closed, 1/2 progress, 3..0x10 a stage's times
+    s32 record_window_mode;   // 0 closed, 1/2 progress, 3..16 a stage's times
     TWindowMessage *record_window;
     char rank_result_title[12];  // obfuscated; the title for a character no override matches
     ChallengeRankOverride rank_overrides[16];

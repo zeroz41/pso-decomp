@@ -20,7 +20,7 @@ struct TObjBoss1Crater : public TAttackCollider {
     TParticleCtrl *emitter;            // particle emitter 0x40 over the crater
     AreaAttackHistory *attack_history; // actors it hit, four at most
     s32 hit_timers[4];                 // frames until each attack_history entry is dropped (60 on a hit)
-    s32 attack_kind;                   // 1, or 0x13 in V2 mode
+    s32 attack_kind;                   // 1, or 19 in V2 mode
     static const char *name;
     static void free_resources();
     static s32 instance_count;

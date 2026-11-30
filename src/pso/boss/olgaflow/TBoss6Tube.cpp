@@ -127,7 +127,7 @@ void TBoss6Tube::reset_state() {
 }
 
 #pragma fp_contract on
-// Speeds the scroll up by 0x3A per frame (capped at 0x3333) with a +-7.5% jitter.
+// Speeds the scroll up by 58 per frame (capped at 13107) with a +-7.5% jitter.
 void TBoss6Tube::accelerate_scroll() {
     scroll_speed = scroll_speed + 58;
     if (scroll_speed > 13107) {

@@ -84,7 +84,7 @@ TObjEneDubchikBehaviorParams *dubchik_behavior_params_by_variant[20];
 NJS_OBJECT *dubchik_part0_nodes[4];
 NJS_OBJECT *dubchik_part1_nodes[12];
 NJS_OBJECT *dubchik_part2_nodes[42];
-// The two claw edges (nodes 0x1C/0x24 and 0x2E/0x32) sampled over scratch01 [0] and scratch02 [1].
+// The two claw edges (nodes 28/36 and 46/50) sampled over scratch01 [0] and scratch02 [1].
 __declspec(section ".data") SampledMotionPoints *dubchik_scratch_trail0_points[2];
 __declspec(section ".data") SampledMotionPoints *dubchik_scratch_trail1_points[2];
 

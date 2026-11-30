@@ -7,8 +7,7 @@
 struct NJS_MOTION;
 
 // A row of a path object's profile table (profile picks it): the path motion, the path and motion
-// frame steps per frame, how far ahead along the path it looks to steer, and its turn step
-// (182 is one degree in 0x10000 units).
+// frame steps per frame, how far ahead along the path it looks to steer, and its turn step.
 struct PathProfile {
     s32 path_motion;
     f32 path_speed;

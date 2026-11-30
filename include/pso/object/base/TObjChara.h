@@ -30,7 +30,7 @@ struct StatusEffect {
 
 
 struct DirectAttackPayload {
-    s32 kind;
+    s32 kind; // attack kind, not a technique id: Shifta sends 9, Deband 10, Jellen 11, Zalure 12, Ryuker 14
     f32 power;
 };
 

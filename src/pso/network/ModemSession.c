@@ -459,7 +459,7 @@ s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
     u8 c;
     s32 escape;
     s32 hex;
-    s32 value;
+    s32 value; /* computed but never used: only the second digit of a \x escape is written to dst */
 
     p = src;
     n = 0;

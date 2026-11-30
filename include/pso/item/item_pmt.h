@@ -316,10 +316,10 @@ struct ItemSoundRemapList {
 // units and mags are inferred from the item type order (weapon, armor,
 // unit, tool, mag) of the first five lists.
 struct ItemPmt {
-    ItemPmtWeaponList *weapons;         // per weapon group, 0xAA of them
+    ItemPmtWeaponList *weapons;         // per weapon group, 170 of them
     ItemPmtArmorList *armors;           // armors, shields
     ItemPmtUnitList *units;
-    ItemPmtToolList *tools;             // per tool group, 0x18 of them
+    ItemPmtToolList *tools;             // per tool group, 24 of them
     ItemPmtMagList *mags;
     u8 *weapon_motion_types;            // per weapon group
     WeaponColorDescriptor *photon_colors; // 20 of them

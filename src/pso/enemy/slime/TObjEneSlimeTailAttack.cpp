@@ -923,6 +923,7 @@ void TObjEneSlimeOne::init_slime_state() {
     set_random_timer(30, 30);
     this->turn_speed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
+        // Reverses the turn direction (multiplies by -1).
         this->turn_speed = this->turn_speed * 0xFFFFFFFF;
     }
     animation->set_state(1);

@@ -220,6 +220,7 @@ const NJS_POINT2 *WindowDrawContext::get_viewport_offset(s32 i) {
         }
         break;
     case 4:
+        // Also lets i == 4 through, one past the end of the table.
         if (i >= 0 && i <= 4) {
             return &window_viewport_offset_table_4p[i];
         }

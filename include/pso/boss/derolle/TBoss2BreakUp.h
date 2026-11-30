@@ -30,10 +30,10 @@ public:
     static void scale_piece_positions(TBreakUpMdlData *model, s32 n);
     // Scales the first n piece velocities of model by breakup_spread_scale in x and z and flattens y.
     static void spread_piece_velocities(TBreakUpMdlData *model, s32 n);
-    s32 m_frames;  // the subclasses' run_task destroy the effect after 0xA0 frames
+    s32 m_frames;  // the subclasses' run_task destroy the effect after 160 frames
 };
 
-// The 0x1C pieces TBoss2DeRolLe::run_task spawns from body_breakup_model.
+// The 28 pieces TBoss2DeRolLe::run_task spawns from body_breakup_model.
 class TBoss2BodyBreakUp : public TBoss2BreakUp {
 public:
     TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]);

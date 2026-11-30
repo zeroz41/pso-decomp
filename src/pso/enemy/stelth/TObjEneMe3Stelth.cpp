@@ -437,7 +437,7 @@ f32 TObjEneMe3Stelth::get_node_world_y() {
     pop_matrix();
     return v.y;
 }
-// inferred parameter names: the callers pass a facing (rotation_y, backstep_angle + 0x8000) and the
+// inferred parameter names: the callers pass a facing (rotation_y, backstep_angle + 180 degrees) and the
 // distance to test, which becomes a body of radius half that distance, centred half that far ahead.
 s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     CollisionBody *s = bodies;

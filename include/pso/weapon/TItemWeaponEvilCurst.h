@@ -15,7 +15,7 @@ public:
     static TItem *create(u8 *item);
 
     u32 pad_1f8;
-    s32 swing_direction;  // 1 while swing_angle climbs to 0x2000, 0 while it falls to -0x2000
+    s32 swing_direction;  // 1 while swing_angle climbs to 45 degrees, 0 while it falls to -45
     s32 swing_angle;      // the model's swing about y, drawn by transform_model_node
     s32 floor_area;       // floor update_weapon last spawned its star light on
 };

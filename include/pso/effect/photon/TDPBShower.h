@@ -11,7 +11,7 @@ class TDPBShower : public TObject {
 public:
     Vec position;       // starts 300 above the spawn point and falls 60 a frame
     s32 m_countdown;
-    TParticleCtrl *particle_emitter;  // create_particle_emitter(&position, 0x134)
+    TParticleCtrl *particle_emitter;  // create_particle_emitter(&position, 308)
 
     TDPBShower(TObject *parent, const Vec *position);
     virtual ~TDPBShower();

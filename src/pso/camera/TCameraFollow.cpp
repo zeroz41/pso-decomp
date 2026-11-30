@@ -294,7 +294,7 @@ s32 TCameraFollow::is_side_obstructed(s32 heading) {
 
 #pragma pop
 
-// Turns the follow camera to whichever side of the actor (facing +-0x6000) is nearer
+// Turns the follow camera to whichever side of the actor (facing +-135 degrees) is nearer
 // and not blocked.
 void begin_conversation_camera() {
     s32 facing;

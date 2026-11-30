@@ -16,7 +16,7 @@ struct TOTrapAncient02 : public TOTrap {
     virtual void render();
     f32 h344;
     f32 h348;
-    s32 spin_angle;     // name inferred: += 0x888 per update_effects frame, the y turn of the fourth model part
+    s32 spin_angle;     // name inferred: += 12 degrees per update_effects frame, the y turn of the fourth model part
     s32 reset;
     s32 timer;
     s32 particle_tev;   // name inferred: rotation_z > 0 in the ctor; render draws with setup_particle_tev when set

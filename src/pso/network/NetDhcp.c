@@ -983,7 +983,7 @@ static inline void dhcp_reset_state(s16 iface) {
     dhcp_iface = iface;
 }
 
-/* Brings the interface up (mode-4 request), then reads its 0x1C-byte info into dhcp_client_hw_addr. */
+/* Brings the interface up (mode-4 request), then reads its 28-byte address record into addr. */
 static inline s32 dhcp_open_interface(s16 iface) {
     s32 addr[7];
     addr[0] = 4;

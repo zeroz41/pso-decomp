@@ -49,7 +49,7 @@ s32 df_demo0_body_motion_ids[6] = {80, 78, 25, 25, 25, 24};
 Vec df_demo0_center = {0.0f, 0.0f, -120.0f};
 Angle3 df_demo0_camera_angles = {0, 0, 0};
 CameraPlayback df_demo0_camera_playback = {0, 1, 0, 0.0f, 0.5f};
-// Offsets from df_demo0_center of the bursts spawned on frames 0x8C-0x90, one per frame.
+// Offsets from df_demo0_center of the bursts spawned on frames 140-144, one per frame.
 Vec df_demo0_burst_offsets[5] = {
     {0.0f, 0.0f, 0.0f}, {30.0f, 0.0f, 60.0f}, {0.0f, 60.0f, 0.0f}, {-30.0f, 0.0f, 60.0f}, {0.0f, 120.0f, 0.0f},
 };

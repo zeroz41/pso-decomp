@@ -45,7 +45,7 @@ void TWindowStatusCategoryMenu::run_task() {
 void TWindowStatusCategoryMenu::render() {
 }
 
-// The category menu: "status" pages 0x10A-0x10C, titled by message 0x1D on the full-screen layouts.
+// The category menu: "status" pages 266-268, titled by message 29 on the full-screen layouts.
 TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
     TWindowMenu *menu;
     if (TCameraCtrl::get_camera_id() > 2) {

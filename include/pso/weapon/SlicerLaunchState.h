@@ -24,7 +24,7 @@ struct SlicerLaunchState {
     f32 damage_multiplier;   // query_extended_state, 1.0 by default
     NJS_ARGB color;          // get_weapon_color, all 0.0 by default
     s32 facing;              // the owner's rotation_y
-    s32 spin_velocity;       // -0x2AAA by default
+    s32 spin_velocity;       // -60 degrees by default
     Vec first_joint;         // get_joint_position results
     Vec second_joint;
 };
