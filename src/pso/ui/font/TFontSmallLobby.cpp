@@ -22,7 +22,7 @@ const char *TFontSmallLobby_class_name = "TFontSmallLobby";
 // One letter per language (J/E/G/F/S), appended after the player name.
 char *status_text_label_table[5] = { "J", "E", "G", "F", "S" };
 
-saddr TWindowCtrlMain::get_instance() {  return (saddr)instance; }
+TObject *TWindowCtrlMain::get_instance() { return instance; }
 
 void advance_card_status(s32 local_client_id) {
     s32 card_status_bits;

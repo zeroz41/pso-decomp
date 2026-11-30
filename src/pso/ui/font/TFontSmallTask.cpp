@@ -205,7 +205,7 @@ LeaderSelection leader_selection;
 #pragma fp_contract on
 
 TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view)
-    : TObject((TObject *)TWindowCtrlMain::get_instance()) {
+    : TObject(TWindowCtrlMain::get_instance()) {
     m_name = font_small_task_class_name;
     VecCopy(&position, pos);
     offset_x = 0.0f;

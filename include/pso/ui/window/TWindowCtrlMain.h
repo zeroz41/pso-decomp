@@ -28,7 +28,7 @@ struct TWindowCtrlMain : public TObject {
     void run_task();
     static void free_all_windows();
     static void reset_all(s32);
-    static saddr get_instance();
+    static TObject *get_instance();
     static void free_window();
     static void release_ptr(TObject **ptr);
     static f32 get_scale(s32 viewport);
