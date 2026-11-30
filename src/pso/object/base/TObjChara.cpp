@@ -129,7 +129,6 @@
 
 class TObjPlayer;
 
-
 s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);
 s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 power);
 

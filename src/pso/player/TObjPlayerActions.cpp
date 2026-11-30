@@ -89,7 +89,6 @@ void update_player_action_palette(TObjPlayer *player, u8 slot);
 int is_android_player(TObjPlayer *p);
 void remove_photon_blast_participant(s32 id);
 extern "C" {
-
 const f64 freeze_escape_timer_scale = 0.1;
 const f64 player_radians_to_angle_scale = 10430.38043493439;
 
