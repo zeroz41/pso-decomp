@@ -72,7 +72,7 @@ LAYOUT_ASSERT(TAdEnterSerialAccessGC_size, sizeof(TAdEnterSerialAccessGC) == 0x6
 char *format_saved_serial(void);
 char *format_entered_access_key(void);
 char *format_entered_serial(void);
-void *create_callback_at_zero_vec2(WindowCallback callback);
+TWindowCallBack *create_callback_at_zero_vec2(WindowCallback callback);
 void clear_serial_buffer();
 void store_serial_access_key(saddr serial, saddr access_key, saddr password);
 

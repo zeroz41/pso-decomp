@@ -64,7 +64,7 @@ void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
     s32 remaining;
     SymbolChatPreset *preset;
     i = parts->calc_symbol_index();
-    preset = reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance());
+    preset = TWindowSubSymbolChat::get_instance();
     remaining = TWindowSubSymbolChat::calc_remaining_slots();
     if (remaining > i) {
         preset->remove_slot_shift_down(i);
@@ -216,7 +216,7 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
 
     col = 0;
     row = 0;
-    chat = &reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance())->payload;
+    chat = &TWindowSubSymbolChat::get_instance()->payload;
     e1 = (WindowSpritePart *)get_array_entry(1);
     e2 = (WindowSpritePart *)get_array_entry(2);
     e0 = (WindowSpritePart *)get_array_entry(0);

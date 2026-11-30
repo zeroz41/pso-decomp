@@ -39,7 +39,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
     SymbolChatPreset *instance;
     result_out = result;
     *(result_out) = 0;
-    instance = reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance());
+    instance = TWindowSubSymbolChat::get_instance();
     data_ptr = instance->get_data_ptr();
     free_slots = TWindowSubSymbolChat::calc_remaining_slots();
     part_index = part_id;
@@ -127,7 +127,7 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     third_entry->flags |= 2;
   }
   while (sel < 4);
-  instance = reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance());
+  instance = TWindowSubSymbolChat::get_instance();
   first_part_index = instance->find_free_entry(0);
   second_part_index = instance->find_free_entry((first_part_index) + 1);
   selection_mode = 0;
@@ -353,6 +353,6 @@ TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *pos
     offset_y = 49.0f;
     scale = 1.0f;
     window_flags |= 0x40;
-    set_selection(reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance()));
+    set_selection(TWindowSubSymbolChat::get_instance());
 }
 
