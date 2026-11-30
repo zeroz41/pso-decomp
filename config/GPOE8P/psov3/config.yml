@@ -15914,7 +15914,7 @@ force_active:
   - spawn_mirages__21TObjEneMe3ShinowaRealFv
   - spawn_offset_particle__17TObjEneDf2BringerFv
   - spawn_paralysis_feedback_effect__9TObjCharaFl
-  - spawn_particle_at_entity_slot__10TObjPlayerFllll
+  - spawn_particle_at_entity_slot__10TObjPlayerFllUsl
   - spawn_particle_emitters__9TTecMegidFv
   - spawn_particle_if_in_band__17TObjEneDf2BringerFv
   - spawn_particles_at__FP3Vec

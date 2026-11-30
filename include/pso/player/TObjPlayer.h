@@ -941,7 +941,7 @@ struct TObjPlayer : public TObjChara {
     void process_trade_target(TItemData *item_data);
     void trade_item_by_group_kind(s16 group, s16 kind);
     f32 select_normal_attack_marker();
-    static void spawn_particle_at_entity_slot(s32 layer, s32 weapon, s32 id, s32 body);
+    static void spawn_particle_at_entity_slot(s32 layer, s32 weapon, u16 id, s32 body);
     static void spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity);
     static void spawn_fire_explosion(TItemWeapon *weapon, const Vec *position);
     void push_model_fade_color();
