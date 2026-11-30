@@ -50,8 +50,6 @@ typedef struct NetIpOption {
 
 
 void deliver_to_receive_callback(NetworkReceiveCallback cb, NetworkReceivePrefix *hdr, NetPacket *pkt);
-s32 route4_del(saddr dst, saddr mask, saddr gateway);
-s32 route4_add(saddr dst, saddr mask, saddr gateway);
 void OSReport(const char *, ...);
 /* The avetcp.a version strings; avetcp_init checks the banner's leading '\n' through avetcp_version_banner_ptr. */
 const u8 avetcp_version_banner[] =
@@ -229,7 +227,7 @@ s32 raw_socket_deliver(NetPacket *pkt, u8 *src, u8 *dst, NetworkReceiveCallback 
     return 0;
 }
 
-s32 route4_del(saddr dst, saddr mask, saddr gateway) {
+s32 route4_del(u32 dst, u32 mask, u32 gateway) {
     s32 result;
     lock_mutex(network_dispatch_state.lock_handle);
     result = ipv4_route_delete(dst, mask, gateway, 0);
@@ -237,7 +235,7 @@ s32 route4_del(saddr dst, saddr mask, saddr gateway) {
     return result;
 }
 
-s32 route4_add(saddr dst, saddr mask, saddr gateway) {
+s32 route4_add(u32 dst, u32 mask, u32 gateway) {
     s32 result;
     lock_mutex(network_dispatch_state.lock_handle);
     result = NetIPv4AddRoute(dst, mask, gateway, 1, 0, 0);
