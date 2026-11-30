@@ -677,7 +677,7 @@ s32 ADXF_LoadPartitionNw(s32 id, const char *name, s32 mode, void *ptinfo) {
     strncpy(e->name, name, 0x100);
     e->dir = mode;
     e->fe = 0;
-    buf = (u8 *)((saddr)(adxf_open_file_buffer + 0x20) & ~0x1F);
+    buf = (u8 *)((uaddr)(adxf_open_file_buffer + 0x20) & ~0x1F);
     adxf_load_partition_buffer = buf;
     afs_toc_buffer = buf;
     r = ADXF_ReadNw32(lobby_adxf_open_file_handle, 1, buf);
