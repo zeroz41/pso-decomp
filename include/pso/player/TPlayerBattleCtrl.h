@@ -99,7 +99,7 @@ void record_local_battle_placement(void *battle_ctrl);
 void send_6x7D_set_battle_mode_data(void *battle_ctrl);
 // Battle-mode setup run outside any battle controller.
 void init_char_slots(void);
-void init_battle_ctrl(BattleRules *config, saddr src);
+void init_battle_ctrl(BattleRules *config, const char *src);
 void init_and_set_flag(void);
 void finish_chr_select_scene_init(void);
 void send_battle_mode_params(s8 command, s32 value, s32 extra);

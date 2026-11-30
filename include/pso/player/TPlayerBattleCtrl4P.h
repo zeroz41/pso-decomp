@@ -111,7 +111,7 @@ public:
     void update();
 
     static void reset_random_enemies_mode(TObject *fade);
-    static void init_instance_with_text(BattleRules *rules, saddr text);
+    static void init_instance_with_text(BattleRules *rules, const char *text);
 
     static const char *class_name;
     static TPlayerBattleCtrl4P *instance;

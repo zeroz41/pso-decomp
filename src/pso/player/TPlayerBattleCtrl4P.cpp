@@ -94,12 +94,12 @@ const char *TPlayerBattleCtrl4P::english_messages[7] = {
 
 const char *TPlayerBattleCtrl4P::class_name = "TPlayerBattleCtrl4P";
 
-void TPlayerBattleCtrl4P::init_instance_with_text(BattleRules *rules, saddr text) {
+void TPlayerBattleCtrl4P::init_instance_with_text(BattleRules *rules, const char *text) {
     if (instance == NULL) {
         new TPlayerBattleCtrl4P(tl_00);
     }
     if (instance != NULL) {
-        strncpy(instance->intro_text, (const char *)text, 0x200);
+        strncpy(instance->intro_text, text, 0x200);
         instance->rule_data = rules;
     }
 }

@@ -733,12 +733,12 @@ void free_char_slots(void) {
     }
 }
 
-void init_battle_ctrl(BattleRules *config, saddr src) {
+void init_battle_ctrl(BattleRules *config, const char *src) {
     if (battle_mode_data_ptr == NULL) {
         battle_mode_data_ptr = new TPlayerBattleCtrl(tl_00);
     }
     if (battle_mode_data_ptr != NULL) {
-        strncpy(battle_mode_data_ptr->intro_text, (const char *)src, 0x200);
+        strncpy(battle_mode_data_ptr->intro_text, src, 0x200);
         battle_config_ptr = config;
     }
 }
