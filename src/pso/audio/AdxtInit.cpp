@@ -69,7 +69,7 @@ void adxt_init() {
         adxf_init();
         gcrna_bridge_initialize();
         gcrna_bridge_set_error_callback(adxt_error_callback, NULL);
-        memset(adx_stream_player_pool, 0, 0xA80);
+        memset(adx_stream_player_pool, 0, sizeof(adx_stream_player_pool));
         lsc_init();
         if (adxt_svm_server_sw == 1) {
             SVM_SetCbSvrId(2, 1, adxt_exec_main_server_cb, 0);

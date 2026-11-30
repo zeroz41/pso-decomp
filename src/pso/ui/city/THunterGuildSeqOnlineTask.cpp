@@ -175,10 +175,10 @@ void handle_quest_download_chunk(TRecvDownload &download) {
     int *flag;
     u8 *buf;
     if (p != NULL) {
-        if (strncmp(quest_list_online_dat_download_state.name, p->filename, 0x10) == 0) {
+        if (strncmp(quest_list_online_dat_download_state.name, p->filename, sizeof(p->filename)) == 0) {
             flag = &online_quest_dat_download_complete;
             buf = quest_list_online_dat_download_state.buffer;
-        } else if (strncmp(quest_list_online_bin_download_state.name, p->filename, 0x10) == 0) {
+        } else if (strncmp(quest_list_online_bin_download_state.name, p->filename, sizeof(p->filename)) == 0) {
             flag = &online_quest_bin_download_complete;
             buf = quest_list_online_bin_download_state.buffer;
         } else {
@@ -255,7 +255,7 @@ void begin_file_download(TRecvDownloadHead &file) {
     if (strncmp(tok, "dat", 4) == 0) {
         s = &quest_list_online_dat_download_state;
         if (s->buffer == NULL) {
-            strncpy(s->name, head->filename, 0x10);
+            strncpy(s->name, head->filename, sizeof(head->filename));
             quest_list_online_dat_download_state.size = head->file_size;
             s->buffer = new u8[head->file_size];
             memset(s->buffer, 0, head->file_size);
@@ -265,7 +265,7 @@ void begin_file_download(TRecvDownloadHead &file) {
     } else if (strncmp(tok, "bin", 4) == 0) {
         s = &quest_list_online_bin_download_state;
         if (s->buffer == NULL) {
-            strncpy(s->name, head->filename, 0x10);
+            strncpy(s->name, head->filename, sizeof(head->filename));
             quest_list_online_bin_download_state.size = head->file_size;
             s->buffer = new u8[head->file_size];
             memset(s->buffer, 0, head->file_size);

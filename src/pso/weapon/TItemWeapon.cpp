@@ -145,7 +145,7 @@ void TItemWeapon::update_attack() {  }
 
 void TItemWeapon::emit_marker_effects() {  }
 
-void TItemWeapon::carry_over_stats(TItemData *data, TItem *item) { memcpy(data->data1.data_u8 + 6, ((TItemWeapon *)item)->attributes, 6); }
+void TItemWeapon::carry_over_stats(TItemData *data, TItem *item) { memcpy(data->data1.data_u8 + 6, ((TItemWeapon *)item)->attributes, sizeof(((TItemWeapon *)item)->attributes)); }
 
 void TItemWeapon::activate_effect(s32 effect) {
     technique_roll = effect;
@@ -1061,7 +1061,7 @@ void TItemWeapon::draw_weapon_at_joint(s8 joint) {
     draw_weapon_model();
     set_attach_joint(saved_joint);
 }
-void TItemWeapon::release_model() { memset(trails, 0, 16); clear_weapon_flags((uaddr)((void*)12)); TItemEquipBase::release_model(); }
+void TItemWeapon::release_model() { memset(trails, 0, sizeof(trails)); clear_weapon_flags((uaddr)((void*)0xC)); TItemEquipBase::release_model(); }
 
 
 void TItemWeapon::request_equipped_model() {
@@ -1096,7 +1096,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     if (identified == 0) {
         special_selector = (u8) (special_selector | weapon_unidentified_flag);
     }
-    memcpy(attributes, item + 6, 6);
+    memcpy(attributes, item + 6, sizeof(attributes));
     impact_callback = 0;
     hit_callback = 0;
     shot_callback = create_gun_shot;
@@ -1105,7 +1105,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     set_weapon_trail_joints(this, 1, parameters->trail_joints[2], parameters->trail_joints[3]);
     set_weapon_trail_joints(this, 2, -1, -1);
     set_weapon_trail_joints(this, 3, -1, -1);
-    memset(trails, 0, 0x10);
+    memset(trails, 0, sizeof(trails));
     weapon_flags = 0;
     shot_speed = 19.0f;
     technique_roll = 0;

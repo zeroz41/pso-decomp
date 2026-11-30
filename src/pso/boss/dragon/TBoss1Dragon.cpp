@@ -1035,7 +1035,7 @@ void TBoss1Dragon::update_body_colliders() {
             set_collider_contact_low(c);
         }
         i++;
-        off += 0x2C;
+        off += sizeof(CollisionBody);
     } while (i < 7);
     if (this->mode != 9) {
         set_collider_contact_high(&this->bodies[3]);

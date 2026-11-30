@@ -81,7 +81,7 @@ s32 ADXF_GetFnameRangeEx(s32 archive, s32 file_id, char *dest, s32 *mode, s32 *o
         GetAfsFileInfoChunk *c = (GetAfsFileInfoChunk *)&e->first_sector;
         for (i = 0; i < e->entry_count; i++, c++) {
             if (c->id == file_id) {
-                strncpy(dest, e->name, 0x100);
+                strncpy(dest, e->name, sizeof(e->name));
                 *mode = e->dir;
                 *offset = c->off;
                 *size = c->len;
@@ -95,7 +95,7 @@ s32 ADXF_GetFnameRangeEx(s32 archive, s32 file_id, char *dest, s32 *mode, s32 *o
     for (i = 0; i < file_id; i++) {
         sum += arr[i];
     }
-    strncpy(dest, e->name, 0x100);
+    strncpy(dest, e->name, sizeof(e->name));
     *mode = e->dir;
     *offset = sum;
     *size = arr[file_id];
@@ -672,10 +672,10 @@ s32 ADXF_LoadPartitionNw(s32 id, const char *name, s32 mode, void *ptinfo) {
     }
     lobby_adxf_current_file_id = id;
     lobby_afs_toc_entry_index = 0;
-    memset(e, 0, 0x118);
+    memset(e, 0, sizeof(*e));
     afs_archive_toc_table[id] = e;
     e->next = NULL;
-    strncpy(e->name, name, 0x100);
+    strncpy(e->name, name, sizeof(e->name));
     e->dir = mode;
     e->fe = 0;
     buf = (u8 *)((uaddr)(adxf_open_file_buffer + 0x20) & ~0x1F);

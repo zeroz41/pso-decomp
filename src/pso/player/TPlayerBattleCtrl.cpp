@@ -244,7 +244,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
             if (pl != NULL) {
                 s32 team = battle_intro_value_table[i] != 1 ? 1 : 0;
                 if (cnt.team[team] < 2) {
-                    strncpy(names[team * 2 + cnt.team[team]].s, pl->get_name(), 0x10);
+                    strncpy(names[team * 2 + cnt.team[team]].s, pl->get_name(), sizeof(names[0].s));
                     cnt.team[team]++;
                 }
             }
@@ -740,7 +740,7 @@ void init_battle_ctrl(BattleRules *config, const char *src) {
         battle_mode_data_ptr = new TPlayerBattleCtrl(tl_00);
     }
     if (battle_mode_data_ptr != NULL) {
-        strncpy(battle_mode_data_ptr->intro_text, src, 0x200);
+        strncpy(battle_mode_data_ptr->intro_text, src, sizeof(battle_mode_data_ptr->intro_text));
         battle_config_ptr = config;
     }
 }
@@ -989,7 +989,7 @@ s32 TLobby::assign_player_id(void *) {
 
 TDelayedAreaMusic::TDelayedAreaMusic(TObject *parent, const char *name, s32 delay) : TObject(parent) {
     delay_frames = delay;
-    strncpy(music_name, name, 32);
+    strncpy(music_name, name, sizeof(music_name));
 }
 
 TDelayedAreaMusic::~TDelayedAreaMusic() {}

@@ -42,8 +42,8 @@ void send_selected_symbol_chat(s32 *preset_index) {
 int is_preset_flag_bit9_set(const SymbolChatPreset *preset) { return (preset->payload.appearance >> 9) & 1; }
 
 void SymbolChatPreset::set_entry_name(const char *text) {
-    strncpy(name, text, 0x16);
-    name[0x16] = 0;
+    strncpy(name, text, sizeof(name) - 1);
+    name[sizeof(name) - 1] = 0;
     flags = flags | 1;
 }
 

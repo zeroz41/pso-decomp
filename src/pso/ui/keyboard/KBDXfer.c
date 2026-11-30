@@ -26,8 +26,8 @@ void init_pad_states(void) {
         state->type = 0;
         state->layout = 0;
         state->err = 0;
-        memset(state->cur, 0, 4);
-        memset(state->prev, 0, 4);
+        memset(state->cur, 0, sizeof(state->cur));
+        memset(state->prev, 0, sizeof(state->prev));
         OSInitThreadQueue(&state->queue);
     }
     SIRefreshSamplingRate();
@@ -218,7 +218,7 @@ s32 start_get_type_async(s32 chan, s32 out_bytes, s32 in_bytes, KeyboardTypeCall
 
 void update_pressed_keys(KeyboardChannelState *state) {
     s32 n;
-    memcpy(state->prev, state->cur, 4);
+    memcpy(state->prev, state->cur, sizeof(state->prev));
     if (state->in[4] == 1 || state->in[4] == 2) {
         return;
     }
@@ -260,8 +260,8 @@ void update_key_events(s32 chan) {
     s32 i2;
     state = &keyboard_pad_state_table[chan];
     if (state->err == -1) {
-        memset(state->prev, 0, 4);
-        memset(state->cur, 0, 4);
+        memset(state->prev, 0, sizeof(state->prev));
+        memset(state->cur, 0, sizeof(state->cur));
     }
     if (state->err != 0) {
         return;

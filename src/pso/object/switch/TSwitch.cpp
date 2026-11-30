@@ -15,8 +15,8 @@ void restore_switch_table(const void *src, s32 size) {
 }
 
 u32 copy_switch_table(void* destination) {
-    memcpy(destination, TSwitch::floor_switch_table, 0x240);
-    return 0x240;
+    memcpy(destination, TSwitch::floor_switch_table, sizeof(TSwitch::floor_switch_table));
+    return sizeof(TSwitch::floor_switch_table);
 }
 
 s32 get_floor_switch_flag(u32 id, s16 floor) {
@@ -108,10 +108,10 @@ TSwitch::TSwitch(TObject *parent) : TObject(parent) {
     pad_24 = 0;
 }
 void clear_switch_table(void) {
-    memset(TSwitch::floor_switch_table, 0, 0x240);
+    memset(TSwitch::floor_switch_table, 0, sizeof(TSwitch::floor_switch_table));
 }
 void init_switch_table(void) {
-    memset(TSwitch::floor_switch_table, 0, 0x240);
+    memset(TSwitch::floor_switch_table, 0, sizeof(TSwitch::floor_switch_table));
 }
 
 TSwitch::~TSwitch() {}

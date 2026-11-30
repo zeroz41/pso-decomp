@@ -104,8 +104,8 @@ void WarpPartyCheck::open_player_names_window() {
         for (i = 0; i < ARRAY_COUNT(names); i++) {
             p = get_player_by_client_id(i);
             if (p != NULL) {
-                strncpy(names[i], p->appearance.name, 0x17);
-                names[i][0x17] = 0;
+                strncpy(names[i], p->appearance.name, sizeof(names[i]) - 1);
+                names[i][sizeof(names[i]) - 1] = 0;
                 win->dispatch_without_flags(names[i], i);
             } else {
                 names[i][0] = 0;

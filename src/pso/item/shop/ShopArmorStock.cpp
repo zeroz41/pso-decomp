@@ -312,7 +312,7 @@ void mark_shop_armor_sold_out(s32 index, s32 shop) {
 }
 
 void clear_shop_armor_flags(void) {
-    memset(shop_armor_stock_generated_flags, 0, 0x10);
+    memset(shop_armor_stock_generated_flags, 0, sizeof(shop_armor_stock_generated_flags));
 }
 
 void get_shop_armor_stock_item(TItemData *dst, s32 index, s32 shop) {

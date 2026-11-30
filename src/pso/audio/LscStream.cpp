@@ -236,7 +236,7 @@ s32 lsc_enqueue_range(LscStream *lsc_stream, const char *filename, s32 open_mode
     }
     entry = &lsc_stream->entries[lsc_stream->write_index];
     entry->stream_id = id;
-    strncpy(entry->filename, filename, 0x28);
+    strncpy(entry->filename, filename, sizeof(entry->filename));
     entry->range_offset = range_offset;
     entry->range_length = range_length;
     entry->open_mode = open_mode;
@@ -305,7 +305,7 @@ void lsc_destroy(LscStream *lsc_stream) {
             lsc_interrupt_lock_leave(&inner_lock);
         }
         lsc_stream->in_use = 0;
-        memset(lsc_stream, 0, (unsigned long)(0x438));
+        memset(lsc_stream, 0, sizeof(*lsc_stream));
         lsc_interrupt_lock_leave(&outer_lock);
     }
 }

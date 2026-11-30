@@ -79,7 +79,7 @@ s32 adxb_decode_header_spsd(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 2;
-    memset(adxb->start_pos, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return len;
 }
 

@@ -186,8 +186,9 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
         ext = strtok(NULL, "");
         quest_download_kind = head->download_kind;
         if (strncmp(ext, "dat", 4) == 0) {
-            strncpy(quest_download_file_state.name, head->filename, 0x10);
-            strncpy(quest_download_file_state.title, head->path, 0x22);
+            strncpy(quest_download_file_state.name, head->filename, sizeof(quest_download_file_state.name));
+            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
+            strncpy(quest_download_file_state.title, head->path, 34);
             s = &quest_download_file_state;
             s->size = (s32)head->file_size + 8;
             s->data = (u8 *)alloc(s->size);
@@ -195,8 +196,9 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
             quest_dat_download_complete = 0;
             quest_total_download_bytes += (s32)head->file_size;
         } else if (strncmp(ext, "bin", 4) == 0) {
-            strncpy(quest_download_file_slot.name, head->filename, 0x10);
-            strncpy(quest_download_file_slot.title, head->path, 0x22);
+            strncpy(quest_download_file_slot.name, head->filename, sizeof(quest_download_file_slot.name));
+            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
+            strncpy(quest_download_file_slot.title, head->path, 34);
             s = &quest_download_file_slot;
             s->size = (s32)head->file_size + 8;
             s->data = (u8 *)alloc(s->size);
@@ -207,8 +209,9 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
                 TDLGraph::update_graph(quest_received_file_bytes, quest_total_download_bytes);
             }
         } else if (strncmp(ext, "pvr", 4) == 0) {
-            strncpy(quest_download_file_info.name, head->filename, 0x10);
-            strncpy(quest_download_file_info.title, head->path, 0x22);
+            strncpy(quest_download_file_info.name, head->filename, sizeof(quest_download_file_info.name));
+            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
+            strncpy(quest_download_file_info.title, head->path, 34);
             quest_download_file_info.size = (s32)head->file_size;
             quest_download_file_info.data = (u8 *)alloc(quest_download_file_info.size);
             memset(quest_download_file_info.data, 0, (s32)head->file_size);
@@ -218,8 +221,9 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
                 TDLGraph::update_graph(quest_received_file_bytes, quest_total_download_bytes);
             }
         } else if (strncmp(ext, "gba", 4) == 0) {
-            strncpy(quest_download_file_header.name, head->filename, 0x10);
-            strncpy(quest_download_file_header.title, head->path, 0x22);
+            strncpy(quest_download_file_header.name, head->filename, sizeof(quest_download_file_header.name));
+            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
+            strncpy(quest_download_file_header.title, head->path, 34);
             quest_download_file_header.size = (s32)head->file_size;
             quest_download_file_header.data = (u8 *)alloc(quest_download_file_header.size);
             quest_gba_download_complete = 0;
@@ -235,16 +239,16 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
     s32 v;
 
     if (chunk != NULL) {
-        if (strncmp(quest_download_file_state.name, chunk->filename, 0x10) == 0) {
+        if (strncmp(quest_download_file_state.name, chunk->filename, sizeof(quest_download_file_state.name)) == 0) {
             flag = &quest_dat_download_complete;
             dst = quest_download_file_state.data + 8;
-        } else if (strncmp(quest_download_file_slot.name, chunk->filename, 0x10) == 0) {
+        } else if (strncmp(quest_download_file_slot.name, chunk->filename, sizeof(quest_download_file_slot.name)) == 0) {
             flag = &quest_bin_download_complete;
             dst = quest_download_file_slot.data + 8;
-        } else if (strncmp(quest_download_file_info.name, chunk->filename, 0x10) == 0) {
+        } else if (strncmp(quest_download_file_info.name, chunk->filename, sizeof(quest_download_file_info.name)) == 0) {
             flag = &quest_pvr_download_complete;
             dst = quest_download_file_info.data;
-        } else if (strncmp(quest_download_file_header.name, chunk->filename, 0x10) == 0) {
+        } else if (strncmp(quest_download_file_header.name, chunk->filename, sizeof(quest_download_file_header.name)) == 0) {
             flag = &quest_gba_download_complete;
             dst = quest_download_file_header.data;
         } else {
@@ -392,8 +396,8 @@ TQuestVmDownLoadServer::TQuestVmDownLoadServer(TObject *parent) : TObject(parent
     prev_card_mask = 0;
     memcard_slot = -1;
     save_image = NULL;
-    memset(slot_file_name, 0, 0xD);
-    memset(state_file_name, 0, 0xD);
+    memset(slot_file_name, 0, sizeof(slot_file_name));
+    memset(state_file_name, 0, sizeof(state_file_name));
     icon_menu = NULL;
     status_window = NULL;
     message_window = 0;
@@ -746,8 +750,8 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
 void TQuestVmDownLoadServer::find_free_file_names() {
     char buf[0xD];
     s32 i;
-    memset(this->slot_file_name, 0, 0xD);
-    memset(this->state_file_name, 0, 0xD);
+    memset(this->slot_file_name, 0, sizeof(this->slot_file_name));
+    memset(this->state_file_name, 0, sizeof(this->state_file_name));
     for (i = quest_file_first_index; i < quest_file_index_limit; i += 2) {
         memset(buf, 0, 0xD);
         sprintf(buf, "%s%02d", quest_file_prefix, i);
@@ -776,9 +780,9 @@ void TQuestVmDownLoadServer::build_file_slot_image() {
             this->save_image = alloc(this->slot_file_blocks << 13);
             if (this->save_image != NULL) {
                 memset(&req, 0, sizeof(req));
-                strncpy(req.filename, quest_card_file_name, 0x12);
-                strncpy(req.title, quest_download_file_slot.title, 0x22);
-                memcpy(req.key, quest_memcard_key, 0x10);
+                strncpy(req.filename, quest_card_file_name, sizeof(req.filename));
+                strncpy(req.title, quest_download_file_slot.title, sizeof(req.title));
+                memcpy(req.key, quest_memcard_key, sizeof(req.key));
                 req.banner = memcard_default_banner;
                 req.icon = memcard_default_icon;
                 req.pad_4c = 1;
@@ -845,9 +849,9 @@ void TQuestVmDownLoadServer::write_memcard_file() {
             this->save_image = alloc(this->state_file_blocks << 13);
             if (this->save_image != NULL) {
                 memset(&req, 0, sizeof(req));
-                strncpy(req.filename, quest_card_file_name, 0x12);
-                strncpy(req.title, quest_download_file_state.title, 0x22);
-                memcpy(req.key, quest_memcard_key, 0x10);
+                strncpy(req.filename, quest_card_file_name, sizeof(req.filename));
+                strncpy(req.title, quest_download_file_state.title, sizeof(req.title));
+                memcpy(req.key, quest_memcard_key, sizeof(req.key));
                 req.banner = memcard_default_banner;
                 req.icon = memcard_default_icon;
                 req.pad_4c = 1;
@@ -922,9 +926,9 @@ void TQuestVmDownLoadServer::build_file_info_image() {
                 this->save_image = alloc(this->info_file_blocks << 13);
                 if (this->save_image != NULL) {
                     memset(&req, 0, sizeof(req));
-                    strncpy(req.filename, quest_card_file_name, 0x12);
-                    strncpy(req.title, quest_download_file_info.title, 0x22);
-                    memcpy(req.key, quest_memcard_key, 0x10);
+                    strncpy(req.filename, quest_card_file_name, sizeof(req.filename));
+                    strncpy(req.title, quest_download_file_info.title, sizeof(req.title));
+                    memcpy(req.key, quest_memcard_key, sizeof(req.key));
                     req.banner = memcard_default_banner;
                     req.icon = memcard_default_icon;
                     req.pad_4c = 1;

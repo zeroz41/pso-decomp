@@ -74,8 +74,8 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
     s32 found;
     s8 *p;
     s8 *q;
-    strncpy((char *)buf, (const char *)name, 0xC);
-    buf[12] = 0;
+    strncpy((char *)buf, (const char *)name, sizeof(buf) - 1);
+    buf[sizeof(buf) - 1] = 0;
     found = 0;
     p = buf;
     while (*p != 0) {

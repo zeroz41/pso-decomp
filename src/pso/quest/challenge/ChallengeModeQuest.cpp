@@ -316,7 +316,7 @@ char *decode_active_challenge_title() {
     CharacterSaveRecord *record;
 
     record = get_character_save_record(0xFFFF);
-    decode_obfuscated_string(active_challenge_title, record->challenge.rank_title, 0xC);
+    decode_obfuscated_string(active_challenge_title, record->challenge.rank_title, sizeof(record->challenge.rank_title));
     return active_challenge_title;
 }
 
@@ -328,15 +328,15 @@ s32 add_challenge_rank_override(const char *match, const char *title, s32 color)
         return 0;
     }
     entry = &challenge_mode_state.rank_overrides[challenge_mode_state.rank_override_count];
-    encode_obfuscated_string(entry->match, match, 0xC);
-    encode_obfuscated_string(entry->title, title, 0xC);
+    encode_obfuscated_string(entry->match, match, sizeof(entry->match));
+    encode_obfuscated_string(entry->title, title, sizeof(entry->title));
     entry->color = color;
     challenge_mode_state.rank_override_count++;
     return 1;
 }
 
 void set_challenge_rank_result(const char *title, s32 color) {
-    encode_obfuscated_string(challenge_mode_state.rank_result_title, title, 0xC);
+    encode_obfuscated_string(challenge_mode_state.rank_result_title, title, sizeof(challenge_mode_state.rank_result_title));
     challenge_mode_state.rank_result_color = color | 0xFF000000;
 }
 

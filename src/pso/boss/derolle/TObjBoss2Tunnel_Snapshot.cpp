@@ -903,7 +903,7 @@ s32 take_snapshot(void) {
         memset(&card, 0, sizeof(card));
         strcpy(card.filename, episode_i_and_ii_card_filename.game_name);
         strcpy(card.title, snapshot_card_title);
-        memcpy(card.key, snapshot_card_icon, 0x10);
+        memcpy(card.key, snapshot_card_icon, sizeof(card.key));
         set_card_banner_and_icon(&card, 4);
         card.pad_4c = 1;
         card.pad_4e = 1;
@@ -1060,7 +1060,7 @@ void load_data_buffers(void) {
     buf = static_cast<ScreenSnapshot *>(xmalloc(sizeof(ScreenSnapshot)));
     boss2_tunnel_snapshot_buffer = buf;
     if (buf != NULL) {
-        memset(buf, 0, 0x1818C);
+        memset(buf, 0, sizeof(*buf));
     }
     size = get_resource_file_size(screen_binary_filename);
     if (size <= (s32)sizeof(ScreenSnapshot)) {
@@ -1125,10 +1125,10 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
         return 0;
     }
     memset(TObjBoss2Tunnel::snapshot_buffer, 0, 4);
-    memset(&c, 0, 0x60);
+    memset(&c, 0, sizeof(c));
     strcpy(c.filename, episode_i_and_ii_card_filename.game_name);
     strcpy(c.title, snapshot_card_title);
-    memcpy(c.key, snapshot_card_icon, 0x10);
+    memcpy(c.key, snapshot_card_icon, sizeof(c.key));
     set_card_banner_and_icon(&c, 4);
     c.pad_4c = 1;
     checksum = &boss2_tunnel_snapshot_buffer->checksum;

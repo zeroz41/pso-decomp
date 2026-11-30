@@ -66,9 +66,9 @@ void RlcArchive::set_directory_pointer() { directory = (RlcDirectoryEntry *)(buf
 void RlcArchive::set_header_pointer() { header = (RlcHeader *)buffer; }
 
 void RlcArchive::store_capture_filename(const char *file) {
-    if ((s32)strlen(file) > 0x1F) {
-        strncpy(name, file, 0x1F);
-        name[0x1F] = 0;
+    if ((s32)strlen(file) > (s32)(sizeof(name) - 1)) {
+        strncpy(name, file, sizeof(name) - 1);
+        name[sizeof(name) - 1] = 0;
         return;
     }
     strcpy(name, file);
@@ -109,7 +109,7 @@ s32 RlcArchive::init(const char *file) {
 void RlcArchive::reset() {
     header = 0;
     directory = 0;
-    memset(name, 0, 0x20);
+    memset(name, 0, sizeof(name));
     buffer = 0;
     file_size = 0;
     loaded = 0;

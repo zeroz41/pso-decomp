@@ -2533,7 +2533,7 @@ void qst_op_is_there_grave_message(s32 reg) {
     CharacterSaveRecord *record;
     record = get_character_save_record(0xFFFFU);
     if (record != NULL) {
-        if (strncmp(record->challenge.tombstone.unit_name, "", 0x20) == 0) {
+        if (strncmp(record->challenge.tombstone.unit_name, "", sizeof(record->challenge.tombstone.unit_name)) == 0) {
             qst_registers[(u8)reg].i = 0;
             return;
         }
@@ -2902,10 +2902,10 @@ void qst_op_send_mail(void) {
         delete fields;
     } else {
         mail.tag.m_guildcard_number = qst_registers[i].i;
-        strncpy(mail.name, fields->tokens[0], 0xF);
-        mail.name[0xF] = 0;
-        strncpy(mail.text, fields->tokens[1], 0x1FF);
-        mail.text[0x1FF] = 0;
+        strncpy(mail.name, fields->tokens[0], sizeof(mail.name) - 1);
+        mail.name[sizeof(mail.name) - 1] = 0;
+        strncpy(mail.text, fields->tokens[1], sizeof(mail.text) - 1);
+        mail.text[sizeof(mail.text) - 1] = 0;
         receive_short_mail(mail);
         delete fields;
     }
@@ -3032,8 +3032,8 @@ void qst_op_get_pl_job(s32 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer, (const char *)(get_class_type_name((int) (player->appearance.classFlags))), 0xF);
-        quest_player_class_name_buffer[0xF] = 0;
+        strncpy(quest_player_class_name_buffer, (const char *)(get_class_type_name((int) (player->appearance.classFlags))), sizeof(quest_player_class_name_buffer) - 1);
+        quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[(u8)reg].i = 1;
         return;
     }
@@ -3044,8 +3044,8 @@ void qst_op_get_pl_name(s32 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)reg].i);
     if (player != NULL) {
-        strncpy(quest_player_name_buffer, player->get_name(), 0xF);
-        quest_player_name_buffer[0xF] = 0;
+        strncpy(quest_player_name_buffer, player->get_name(), sizeof(quest_player_name_buffer) - 1);
+        quest_player_name_buffer[sizeof(quest_player_name_buffer) - 1] = 0;
         qst_registers[(u8)reg].i = 1;
         return;
     }
@@ -4174,7 +4174,7 @@ void qst_op_set_quest_board_handler(void) {
     if (i <= ARRAY_COUNT(quest_board_handlers) - 1) {
         QuestBoardHandler *e = &quest_board_handlers[i];
         e->label = v;
-        strncpy(e->title, title, 0x20);
+        strncpy(e->title, title, sizeof(e->title));
     }
 }
 

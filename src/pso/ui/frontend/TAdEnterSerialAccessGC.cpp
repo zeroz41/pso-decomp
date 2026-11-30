@@ -203,7 +203,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control->queue_destruction();
                 keyboard_control = NULL;
             }
-            memset(raw_serial_buffer, 0, 0xB);
+            memset(raw_serial_buffer, 0, sizeof(raw_serial_buffer) - 1);
             next_state = 6;
             input_state = 5;
             break;
@@ -283,7 +283,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control->queue_destruction();
                 keyboard_control = NULL;
             }
-            strncpy(raw_serial_buffer, text, 0xB);
+            strncpy(raw_serial_buffer, text, sizeof(raw_serial_buffer) - 1);
             set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 0);
             next_state = 3;
             input_state = 5;
@@ -318,7 +318,7 @@ TWindowCallBack *TAdEnterSerialAccessGC::create_draw_callback() {
 char *TAdEnterSerialAccessGC::hex_to_decimal_string(const char *serial) {
     unsigned long value = 0;
     sscanf(serial, "%lu", &value);
-    memset(serial_hex_buffer, 0, 0x40);
+    memset(serial_hex_buffer, 0, sizeof(serial_hex_buffer));
     sprintf(serial_hex_buffer, "%08X", (unsigned int)value);
     return serial_hex_buffer;
 }
@@ -326,7 +326,7 @@ char *TAdEnterSerialAccessGC::hex_to_decimal_string(const char *serial) {
 char *TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(const char *serial) {
     unsigned int value = 0;
     sscanf(serial, "%08X", &value);
-    memset(serial_decimal_buffer, 0, 0x40);
+    memset(serial_decimal_buffer, 0, sizeof(serial_decimal_buffer));
     if (value != 0) {
         sprintf(serial_decimal_buffer, "%010lu", (unsigned long)value);
     }
@@ -336,8 +336,8 @@ char *TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(const char *serial) 
 #pragma push
 #pragma opt_common_subs off
 void TAdEnterSerialAccessGC::set_raw_serial(const char *serial) {
-    memset(raw_serial_buffer, 0, 0xB);
-    strncpy(raw_serial_buffer, serial, 0xB);
+    memset(raw_serial_buffer, 0, sizeof(raw_serial_buffer) - 1);
+    strncpy(raw_serial_buffer, serial, sizeof(raw_serial_buffer) - 1);
 }
 #pragma pop
 
@@ -351,7 +351,7 @@ void TAdEnterSerialAccessGC::initialize_serial_input(const char *serial) {
 }
 
 char *format_entered_serial(void) {
-    memset(TAdEnterSerialAccessGC_serial_buffer, 0, 0x14);
+    memset(TAdEnterSerialAccessGC_serial_buffer, 0, sizeof(TAdEnterSerialAccessGC_serial_buffer));
     u32 lengths[3] = { 2, 4, 4 };
     TAdEnterSerialAccessGC::format_dashed_serial(TAdEnterSerialAccessGC_serial_buffer,
         TAdEnterSerialAccessGC::raw_serial_buffer, 3, lengths);
@@ -365,14 +365,14 @@ s32 TAdEnterSerialAccessGC::parse_serial_value() {
 }
 
 char *format_entered_access_key(void) {
-    memset(access_key_dashed_buffer, 0, 0x18);
+    memset(access_key_dashed_buffer, 0, sizeof(access_key_dashed_buffer));
     u32 lengths[3] = { 4, 4, 4 };
     TAdEnterSerialAccessGC::format_dashed_serial(access_key_dashed_buffer, TAdEnterSerialAccessGC::access_key_input_buffer, 3, lengths);
     return access_key_dashed_buffer;
 }
 
 char *format_saved_serial(void) {
-    memset(stored_serial_dashed_buffer, 0, 0x14);
+    memset(stored_serial_dashed_buffer, 0, sizeof(stored_serial_dashed_buffer));
     u32 lengths[3] = { 2, 4, 4 };
     TAdEnterSerialAccessGC::format_dashed_serial(stored_serial_dashed_buffer,
         TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(TAdSinglePlyChrSelectGC::get_instance()->serial_number),
@@ -381,7 +381,7 @@ char *format_saved_serial(void) {
 }
 
 char *TAdEnterSerialAccessGC::get_formatted_serial() {
-    memset(enter_serial_formatted_buffer, 0, 0x18);
+    memset(enter_serial_formatted_buffer, 0, sizeof(enter_serial_formatted_buffer));
     u32 lengths[3] = { 4, 4, 4 };
     format_dashed_serial(enter_serial_formatted_buffer, TAdSinglePlyChrSelectGC::get_instance()->access_key,
         3, lengths);
@@ -463,15 +463,15 @@ void TAdEnterSerialAccessGC::draw_serial_chars(WindowDrawContext *context) {
     s32 field;
     if (keyboard_control != NULL) {
         input = keyboard_control->realloc_buffer();
-        memset(text, 0, 0xFF);
-        strncpy(text, input, 0xFF);
+        memset(text, 0, sizeof(text));
+        strncpy(text, input, sizeof(text));
         delete[] input;
         p = text;
         field = input_state == 2 ? 0 : 1;
         row = serial_char_row_x_table[field];
         count = field * 2 + 10;
         for (i = 0; i < count; i++, p++) {
-            memset(buf, 0, 8);
+            memset(buf, 0, sizeof(buf));
             sprintf(buf, "%c", *p);
             draw_menu_text_scaled(row[i], 230.0f, 0.8f, buf, -1);
         }

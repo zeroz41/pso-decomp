@@ -407,9 +407,9 @@ s32 TAdPlayerLoadGC::build_save_file_image(void *image, CardSaveDescriptor *file
     CardSaveHeader *h;
     memset(buf, 0, 0x80);
     h = (CardSaveHeader *)::operator new(sizeof(*h));
-    memset(h->title, 0, 0x20);
-    memset(h->comment, 0, 0x20);
-    strncpy(h->title, "PSO EPISODE I & II Plus", 0x20);
+    memset(h->title, 0, sizeof(h->title));
+    memset(h->comment, 0, sizeof(h->comment));
+    strncpy(h->title, "PSO EPISODE I & II Plus", sizeof(h->title));
     getDateStamp(&ds);
     memset(buf, 0, 0x80);
     if (file->omit_title_space != 0) {

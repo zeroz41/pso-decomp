@@ -177,5 +177,5 @@ void load_quest_story_flags(u16 client) {
 }
 
 void clear_all_story_flags(void) {
-    memset(quest_story_flags_by_difficulty, 0, 0x200);
+    memset(quest_story_flags_by_difficulty, 0, sizeof(quest_story_flags_by_difficulty));
 }

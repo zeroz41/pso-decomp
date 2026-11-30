@@ -53,7 +53,7 @@ const char *TAdChrSelASlotGC::name = "TAdChrSelASlotGC";
 
 TAdChrSelASlotGC *chr_sel_a_slot_instance;
 extern PlayerSlotLabel chr_select_a_slot_entry;
-extern char char_select_format_message_buffer[];
+extern char char_select_format_message_buffer[256];
 
 void TAdChrSelASlotGC::render() {
     if (TMainTask::get_render_pass() == 1) { return;
@@ -184,8 +184,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(NJS_POINT2 *
 
     TWindowMessageYesNo *w;
     w = TWindowMessageYesNo::create(this, client_id, 0, 0);
-    memset(char_select_format_message_buffer, 0, 0x100);
-    sprintf(char_select_format_message_buffer, get_localized_text_entry(0x16, 0x1E), 10000);
+    memset(char_select_format_message_buffer, 0, sizeof(char_select_format_message_buffer));
+    sprintf(char_select_format_message_buffer, get_localized_text_entry(22, 30), 10000);
     w->open_yes_no_prompt_with_text(char_select_format_message_buffer, pos, 193.0f);
     w->set_menu_selected_index(1);
     return w;

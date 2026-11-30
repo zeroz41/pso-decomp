@@ -319,7 +319,7 @@ void generate_shop_common_tool_pool(s32 shop) {
 }
 
 void clear_shop_tool_flags(void) {
-    memset(shop_tool_flags, 0, 0x10);
+    memset(shop_tool_flags, 0, sizeof(shop_tool_flags));
 }
 
 void get_shop_tool_stock_item(TItemData *dst, s32 index, s32 shop) {

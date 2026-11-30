@@ -32,8 +32,8 @@ void TWindowSubComCard::set_card_text(s32 index, const char *text) {
     if (text != NULL) {
         slot = TWindowSubComCard::get_card_entry(index);
         if (slot != NULL) {
-            strncpy(slot->note.text, text, 0x6B);
-            slot->note.text[0x6B] = 0;
+            strncpy(slot->note.text, text, sizeof(slot->note.text) - 1);
+            slot->note.text[sizeof(slot->note.text) - 1] = 0;
         }
     }
 }
@@ -279,8 +279,8 @@ void replace_matching_card(GuildCardSlotBase *card, GuildCardSlotBase *entries, 
 extern "C" {
 
 void GuildCardEntry::set_text(const char *src) {
-    strncpy(text, src, 0x6B);
-    text[0x6B] = 0;
+    strncpy(text, src, sizeof(text) - 1);
+    text[sizeof(text) - 1] = 0;
 }
 
 }
@@ -297,9 +297,9 @@ s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id) {
         return 0;
     }
     card->flags |= 3;
-    strncpy(card->name, mail->get_sender_name(), 0x17);
-    card->name[0x17] = 0;
-    card->char_class = 0xC;
+    strncpy(card->name, mail->get_sender_name(), sizeof(card->name) - 1);
+    card->name[sizeof(card->name) - 1] = 0;
+    card->char_class = 12;
     card->section_id = 0xA;
     card->language = 5;
     card->tag.m_guildcard_number = mail->get_sender_card_id();
@@ -316,8 +316,8 @@ s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
     return 0;
   }
   card->flags |= 3;
-  strncpy(card->name, player->get_name(), 0x17);
-  card->name[0x17] = 0;
+  strncpy(card->name, player->get_name(), sizeof(card->name) - 1);
+  card->name[sizeof(card->name) - 1] = 0;
   card->char_class = player->appearance.classId;
   card->section_id = player->get_section_id();
   language = player->get_language();
@@ -351,8 +351,8 @@ void GuildCardEntry::fill_from_char(s32 index) {
         disp = &chr->m_disp_part2;
         if (disp != NULL) {
             flags |= 1;
-            strncpy(name, disp->name, 0x17);
-            name[0x17] = 0;
+            strncpy(name, disp->name, sizeof(name) - 1);
+            name[sizeof(name) - 1] = 0;
             char_class = disp->char_class;
             section_id = disp->section_id;
             language = current_language;

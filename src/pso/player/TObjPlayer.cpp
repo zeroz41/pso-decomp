@@ -2426,7 +2426,7 @@ void handle_6x2B_create_inventory_item(G_CreateInventoryItem_PC_V3_BB_6x2B *comm
     if (validate_6x2B_create_inventory_item(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);
         if ((player != NULL) && !player->is_in_lobby()) {
-            if ((u32)(pkt.header.size * 4) == 0x18) {
+            if ((u32)(pkt.header.size * 4) == sizeof(G_CreateInventoryItem_DC_6x2B)) {
                 kind = 0;
                 pkt.item_data.convert_from_version(0);
             } else {

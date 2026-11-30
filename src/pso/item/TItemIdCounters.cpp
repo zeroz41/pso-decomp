@@ -219,7 +219,7 @@ void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6
     s32 slot;
     s8 rt_index;
     req->__base_G_StandardDropItemRequest_DC_6x60.bswap();
-    if ((u32)(drop.header.size * 4) == 0x14) {
+    if ((u32)(drop.header.size * 4) == sizeof(G_StandardDropItemRequest_DC_6x60)) {
         client = drop.floor;
         slot = get_floor_area(client);
     } else {
@@ -240,7 +240,7 @@ void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6
 
 void handle_6x5F_drop_item(G_DropItem_DC_6x5F *pkt) {
     bswap_item_packet(pkt);
-    if ((u32)pkt->header.size * 4 == 0x28) {
+    if ((u32)pkt->header.size * 4 == sizeof(G_DropItem_DC_6x5F)) {
         pkt->item.item.convert_from_version(0);
     } else {
         pkt->item.item.convert_from_version(2);

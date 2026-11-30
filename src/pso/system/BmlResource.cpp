@@ -100,7 +100,7 @@ s32 tmp_buf_is_free() {
 u8 *tmp_buf_use_req(const char *name) {
     if (tmp_buf_free_flag != 0) {
         tmp_buf_free_flag = 0;
-        strncpy(tmp_buf_name, name, 0x20);
+        strncpy(tmp_buf_name, name, sizeof(tmp_buf_name));
         return lobby_download_buffer;
     }
     file_debug_printf("TmpBufUseReq(%s) can't use");

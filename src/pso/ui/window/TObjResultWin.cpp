@@ -95,8 +95,8 @@ void TObjResultWin::build_result_text() {
     }
     strncat(m_text, challenge_result_newline, 2);
     if (resolve_challenge_record_set(-1) == 0) {
-        n = get_message_text(0x57);
-        if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name, 0xC) == 0) {
+        n = get_message_text(87);
+        if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name, sizeof(m_result.previous.award_name)) == 0) {
             sprintf(tmp, challenge_result_value_format, n, m_result.current.award_name);
         } else {
             sprintf(tmp, challenge_result_changed_value_format, n, m_result.previous.award_name, m_result.current.award_name);

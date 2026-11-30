@@ -209,7 +209,7 @@ void TQuestListVM::scan_memcard_quest_files() {
     char file_name[13];
     s32 has_dat;
     while (scan_index < quest_file_index_limit) {
-        memset(file_name, 0, 0xD);
+        memset(file_name, 0, sizeof(file_name));
         sprintf(file_name, quest_file_name_format, quest_file_prefix, scan_index + 1);
         switch (TAdPlayerLoadGC::find_card_file(scan_card_slot, file_name)) {
         case 0:
@@ -227,7 +227,7 @@ void TQuestListVM::scan_memcard_quest_files() {
             has_dat = 0;
             break;
         }
-        memset(file_name, 0, 0xD);
+        memset(file_name, 0, sizeof(file_name));
         sprintf(file_name, quest_file_name_format, quest_file_prefix, scan_index);
         switch (TAdPlayerLoadGC::find_card_file(scan_card_slot, file_name)) {
         case 0:
@@ -323,8 +323,8 @@ void TQuestListVM::process_download_entry() {
                                           decompression_capacity) != 0) {
                 header = (QuestBinHeader *)decrypted_quest_buffer;
                 if (is_downloadable_new_entry(header)) {
-                    memcpy(entries[entry_count].title, header->name, 0x20);
-                    memcpy(entries[entry_count].description, header->short_description, 0x80);
+                    memcpy(entries[entry_count].title, header->name, sizeof(entries[entry_count].title));
+                    memcpy(entries[entry_count].description, header->short_description, sizeof(entries[entry_count].description));
                     entries[entry_count].episode = header->episode;
                     entry_count++;
                 }

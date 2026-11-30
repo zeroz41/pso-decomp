@@ -511,7 +511,7 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 1;
-    memset(adxb->start_pos, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return n;
 }
 
@@ -765,7 +765,7 @@ s32 adxb_decode_header_aiff(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     } else {
         adxb->encoding = 0;
     }
-    memset(adxb->start_pos, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return len;
 }
 

@@ -266,8 +266,8 @@ void TProtocol::handle_cmd_C5(packet &pkt) {
 }
 
 s32 TProtocol::send_login_9e_extended(const char *player_name, int udp_disabled) {
-    memset(m_player_name, 0, 0x10);
-    strncpy(m_player_name, player_name, 0x10);
+    memset(m_player_name, 0, sizeof(m_player_name));
+    strncpy(m_player_name, player_name, sizeof(m_player_name));
     m_udp_disabled = udp_disabled;
     TSendLogin pkt;
     memset(&pkt, 0, sizeof(pkt));
@@ -384,10 +384,10 @@ s32 TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1,
     if (error != 0) {
         return 2;
     }
-    memset(m_serial_number_v1, 0, 0x11);
-    memset(m_access_key_v1, 0, 0x11);
-    memset(m_serial_number2, 0, 0x11);
-    memset(m_access_key2, 0, 0x11);
+    memset(m_serial_number_v1, 0, sizeof(m_serial_number_v1));
+    memset(m_access_key_v1, 0, sizeof(m_access_key_v1));
+    memset(m_serial_number2, 0, sizeof(m_serial_number2));
+    memset(m_access_key2, 0, sizeof(m_access_key2));
     strncpy(m_serial_number_v1, serial_v1, 8);
     strncpy(m_access_key_v1, access_key_v1, 0xC);
     strncpy(m_serial_number2, serial, 8);

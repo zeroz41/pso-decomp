@@ -225,7 +225,7 @@ s32 is_duplicate_shop_weapon(TItemData *item, s32 tbl) {
     n = 0;
     p = shop_weapon_stock_buffers[tbl];
     for (i = 0; i < shop_weapon_stock_counts[tbl]; i++, p++) {
-        if (memcmp(item, p, 0x14) == 0) {
+        if (memcmp(item, p, sizeof(*item)) == 0) {
             return 0;
         }
         if (p->data1.data_u8[0] == item->data1.data_u8[0] && p->data1.data_u8[1] == item->data1.data_u8[1]) {
@@ -521,7 +521,7 @@ void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
 #pragma pop
 
 void clear_shop_weapon_flags(void) {
-    memset(shop_weapon_stock_generated_flags, 0, 0x10);
+    memset(shop_weapon_stock_generated_flags, 0, sizeof(shop_weapon_stock_generated_flags));
 }
 
 #pragma push

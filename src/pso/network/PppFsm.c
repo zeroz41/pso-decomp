@@ -733,7 +733,7 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
     u32 tmp;
     u8 pad[0x8];
 
-    tmp = ip->optlen + 0x14;
+    tmp = ip->optlen + (s32)sizeof(*hdr);
     n = tmp;
     if (n > 0x40) {
         n = 0x40;

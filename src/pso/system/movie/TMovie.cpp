@@ -335,7 +335,7 @@ TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TM
     module = NULL;
     this->movie_mode = movie_mode;
     player = NULL;
-    strncpy(this->filename, filename, 0x20);
+    strncpy(this->filename, filename, sizeof(this->filename));
     RelModuleBuffer *loaded = new RelModuleBuffer;
     if (loaded != NULL) {
         loaded = load_rel_module(loaded, "movie.rel");

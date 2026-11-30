@@ -505,8 +505,8 @@ void TBoss7DeRolLeC::load_resources() {
     boss7_derolle_c_tentacle_matrix_cursor = NULL;
     boss7_derolle_c_node_matrix_cursor = NULL;
     boss7_joint_state = NULL;
-    run_load_callback_table(boss7_derolle_c_load_callbacks, 0x30);
-    boss7_derolle_c_hideable_node = find_model_node(boss7_derolle_c_bml_resource->models[0].model, 0x4D);
+    run_load_callback_table(boss7_derolle_c_load_callbacks, sizeof(boss7_derolle_c_load_callbacks));
+    boss7_derolle_c_hideable_node = find_model_node(boss7_derolle_c_bml_resource->models[0].model, 77);
     boss7_derolle_c_hideable_node_child = boss7_derolle_c_hideable_node->child;
     for (i = 0; i < ARRAY_COUNT(boss7_derolle_light_pool); i++) {
         NJS_OBJECT *node = &boss7_derolle_light_pool[i];
@@ -540,7 +540,7 @@ void *TBoss7DeRolLeC::create(EnemyPlacement *set_data) {
 }
 
 void TBoss7DeRolLeC::run_exit_callbacks() {
-    call_funcs_reverse(boss7_derolle_c_load_callbacks, (unsigned int)0x30U);
+    call_funcs_reverse(boss7_derolle_c_load_callbacks, (unsigned int)sizeof(boss7_derolle_c_load_callbacks));
     if (boss7_derolle_c_bml_resource != NULL) {
         delete boss7_derolle_c_bml_resource;
         boss7_derolle_c_bml_resource = NULL;

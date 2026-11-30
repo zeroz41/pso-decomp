@@ -87,8 +87,8 @@ void TObjBagWarnWin::open_message_window() {
         if (TCameraCtrl::get_camera_id() == 4) {
             message_window->set_position_xy(0.8f, 0.8f);
         }
-        strncpy(message_text, get_message_text(0x59), 0x7F);
-        message_text[0x7F] = 0;
+        strncpy(message_text, get_message_text(89), sizeof(message_text) - 1);
+        message_text[sizeof(message_text) - 1] = 0;
         message_window->append_line(message_text, (int)0);
     }
 }
@@ -167,8 +167,8 @@ void TObjBagWarnWin4P::create_window() {
     const NJS_POINT2 *position = get_window_layout_position(0x5B);
     message_window = TWindowMessage::create(position, message_window_size, 1, 4);
     if (message_window != NULL) {
-        strncpy(message_text, get_message_text(0x69), 0x7F);
-        message_text[0x7F] = 0;
+        strncpy(message_text, get_message_text(105), sizeof(message_text) - 1);
+        message_text[sizeof(message_text) - 1] = 0;
         message_window->append_line(message_text, (int)0);
     }
 }

@@ -146,7 +146,7 @@ s32 MagStats::get_photon_blast(s32 slot) {
         break;
     case 2:
         if (photon_blast_flags & photon_blast_slots[2]) {
-            memset(used, 0, 6);
+            memset(used, 0, sizeof(used));
             packed = photon_blasts;
             u8 blasts = packed;
             used[(u8)(blasts & photon_blast_masks[0])] = 1;
@@ -1654,8 +1654,8 @@ void TItemMag::evolve_special_form(u8 kind) {
 }
 
 void TItemMag::set_triggers(const u8 *actions, const u8 *modes) {
-    memcpy(trigger_actions, actions, 4);
-    memcpy(trigger_modes, modes, 4);
+    memcpy(trigger_actions, actions, sizeof(trigger_actions));
+    memcpy(trigger_modes, modes, sizeof(trigger_modes));
 }
 
 s32 TItemMag::roll_trigger(s32 trigger) {

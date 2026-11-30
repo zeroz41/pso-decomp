@@ -98,7 +98,7 @@ TChCrLoadGmNjReq::TChCrLoadGmNjReq(TObject *parent, TChCrLoadGmNjReqArgs *args) 
     completion_flags = args->completion_flags;
     model_out = args->model_out;
     completion_mask = args->completion_mask;
-    strncpy(name, args->name, 48);
+    strncpy(name, args->name, sizeof(name));
     model_ids[0] = name;
     model_ids[1] = NULL;
     loaded_bml = 0;

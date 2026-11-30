@@ -119,7 +119,7 @@ void TShopJudgmentItemWindow::build_item_list() {
     TItem *it;
     s32 j;
     s32 k;
-    memset(entries, 0, 0xF0);
+    memset(entries, 0, sizeof(entries));
     n = player->inventory_objects->apply_shop_judgment(items);
     item_count = 0;
     for (i = 0; i < n; i++) {

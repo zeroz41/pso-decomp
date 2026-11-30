@@ -167,7 +167,7 @@ TMemberCheck::~TMemberCheck() {
 TMemberCheck::TMemberCheck(TObject* parent) : TObject(parent) {
     m_name = member_check_name_ptr;
     member_window = 0;
-    memset(names, 0, 0x60);
+    memset(names, 0, sizeof(names));
     TMemberCheck::previous_member_count = count_members();
     open_member_name_window();
 }

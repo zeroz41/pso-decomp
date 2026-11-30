@@ -28,15 +28,16 @@ void adxt_encode_into_input(AdxtPlayer *player, s32 channels, s32 sample_rate, s
     SjRingBuffer *dst;
     AdxEncoder *enc;
     adx_encoder_pool_init();
-    src = sj_ring_buffer_create(adx_stream_ring_buffer, 0x400, 0);
-    arr[0] = sj_ring_buffer_create(adx_stream_ring_buffer_storage, 0x400, 0);
-    arr[1] = sj_ring_buffer_create(adx_stream_ring_buffer_storage + 0x20, 0x400, 0);
+    src = sj_ring_buffer_create(adx_stream_ring_buffer, sizeof(adx_stream_ring_buffer), 0);
+    // The game declares each 32-byte half of the storage as a 1024-byte ring.
+    arr[0] = sj_ring_buffer_create(adx_stream_ring_buffer_storage, 1024, 0);
+    arr[1] = sj_ring_buffer_create(adx_stream_ring_buffer_storage + 32, 1024, 0);
     dst = player->input_sj;
     enc = adx_encoder_create(2, arr, src);
     adx_encoder_set_input_info(enc, channels, sample_rate, total_samples);
     adx_encoder_start(enc);
     adx_encoder_exec_server();
-    src->interface->get_chunk(src, 1, 0x400, &b1);
+    src->interface->get_chunk(src, 1, sizeof(adx_stream_ring_buffer), &b1);
     if (b1.size == 0) {
         for (;;) {
         }

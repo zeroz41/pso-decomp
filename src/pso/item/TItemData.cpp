@@ -551,8 +551,8 @@ void init_srank_weapon_item(TItemData *item_data, const char *name, u8 group) {
         item_data->data1.data_u8[0] = 0;
         item_data->data1.data_u8[1] = group;
         item_data->data1.data_u8[2] = 0;
-        memset(custom_name, 0, 0xA);
-        custom_name[0] = 0x41;
+        memset(custom_name, 0, sizeof(custom_name));
+        custom_name[0] = 65;
         strncpy((char *)&custom_name[1], name, 8);
         item_data->pack_three_colors((u8 *)custom_name);
     }
@@ -1495,7 +1495,7 @@ void TItemData::format_item_name(char *buf) {
     t = data1.data_u8[0];
     if (t == 0) {
         if (is_custom_name_srank()) {
-            memset(tmp, 0, 10);
+            memset(tmp, 0, sizeof(tmp));
             decode_packed_name_chars(tmp);
             if (tmp[0] - 0x41 == 1) {
                 if (data1.data_u8[3] != 0) {
@@ -1558,7 +1558,7 @@ void TItemData::format_item_name(char *buf) {
             sprintf(buf, name);
         }
     } else if (t == 1 && data1.data_u8[1] == 3) {
-        memset(sign, 0, 3);
+        memset(sign, 0, sizeof(sign));
         unit = static_cast<UnitPmtEntry *>(lookup_item_pmt_record(data1.data_u8));
         if (unit != NULL) {
             lim = unit->modifier_amount;

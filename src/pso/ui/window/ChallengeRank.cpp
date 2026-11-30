@@ -37,7 +37,7 @@ char *decode_challenge_rank_title(ChallengeRecord *record) {
     if (record == NULL) {
         return no_rank_title;
     }
-    decode_obfuscated_string(challenge_rank_title, record->rank_title, 0xC);
+    decode_obfuscated_string(challenge_rank_title, record->rank_title, sizeof(record->rank_title));
     return challenge_rank_title;
 }
 

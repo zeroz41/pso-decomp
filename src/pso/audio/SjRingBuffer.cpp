@@ -171,7 +171,7 @@ const u8* sj_ring_buffer_get_uuid(SjRingBuffer *sj_ring_buffer) {
 void sj_ring_buffer_destroy(SjRingBuffer *sj_ring_buffer) {
     middleware_interrupt_lock_enter();
     if (sj_ring_buffer != NULL) {
-        memset(sj_ring_buffer, 0, 0x30);
+        memset(sj_ring_buffer, 0, sizeof(*sj_ring_buffer));
         sj_ring_buffer->in_use = 0;
     }
     middleware_interrupt_lock_leave();

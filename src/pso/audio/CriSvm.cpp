@@ -109,13 +109,13 @@ void svm_set_single_callback(s32 group, AdxTransitionCallback callback, s32 cont
 void SVM_SetCbSvrId(s32 group, s32 id, AdxWorkerCallback fn, s32 arg) {
     SvmWorkerSlot *c;
     if (id < 0 || id >= 4) {
-        strncpy(svm_callback_message_buffer, "1071201:SVM_SetCbSvrId:illegal id", 0xFF);
+        strncpy(svm_callback_message_buffer, "1071201:SVM_SetCbSvrId:illegal id", sizeof(svm_callback_message_buffer) - 1);
         if (svm_message_slot.fn != NULL) {
             svm_message_slot.fn(svm_message_slot.arg, svm_callback_message_buffer);
         }
     }
     if (group < 0 || id >= 7) {
-        strncpy(svm_callback_message_buffer, "1071202:SVM_SetCbSvrId:illegal svtype", 0xFF);
+        strncpy(svm_callback_message_buffer, "1071202:SVM_SetCbSvrId:illegal svtype", sizeof(svm_callback_message_buffer) - 1);
         if (svm_message_slot.fn != NULL) {
             svm_message_slot.fn(svm_message_slot.arg, svm_callback_message_buffer);
         }
@@ -133,7 +133,7 @@ void SVM_SetCbSvrId(s32 group, s32 id, AdxWorkerCallback fn, s32 arg) {
 
 void SVM_DelCbSvr(s32 group, s32 id) {
     if (id < 0 || id >= 4) {
-        strncpy(svm_callback_message_buffer, "1051002:SVM_DelCbSvr:illegal id", 0xFF);
+        strncpy(svm_callback_message_buffer, "1051002:SVM_DelCbSvr:illegal id", sizeof(svm_callback_message_buffer) - 1);
         if (svm_message_slot.fn != NULL) {
             svm_message_slot.fn(svm_message_slot.arg, svm_callback_message_buffer);
         }
@@ -163,7 +163,7 @@ s32 SVM_SetCbSvr(s32 group, AdxWorkerCallback fn, s32 arg) {
         }
     }
     if (i == 4) {
-        strncpy(svm_callback_message_buffer, "1051001:SVM_SetCbSvr:too many server function", 0xFF);
+        strncpy(svm_callback_message_buffer, "1051001:SVM_SetCbSvr:too many server function", sizeof(svm_callback_message_buffer) - 1);
         if (svm_message_slot.fn != NULL) {
             svm_message_slot.fn(svm_message_slot.arg, svm_callback_message_buffer);
         }
@@ -178,7 +178,7 @@ s32 SVM_SetCbSvr(s32 group, AdxWorkerCallback fn, s32 arg) {
 }
 
 void svm_report_message(char *src) {
-    strncpy(svm_callback_message_buffer, src, 0xFF);
+    strncpy(svm_callback_message_buffer, src, sizeof(svm_callback_message_buffer) - 1);
     if (svm_message_slot.fn != NULL) {
         svm_message_slot.fn(svm_message_slot.arg, svm_callback_message_buffer);
     }

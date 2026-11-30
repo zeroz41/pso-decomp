@@ -445,8 +445,8 @@ void set_ppp_password(const char *src) {
     has_broadband_adapter();
     is_pppoe_selected();
     password = network_config.ppp_password;
-    memset(password, 0, 0x20);
-    strncpy(password, src, 0x1F);
+    memset(password, 0, sizeof(network_config.ppp_password));
+    strncpy(password, src, sizeof(network_config.ppp_password) - 1);
 }
 
 
@@ -475,14 +475,14 @@ void load_network_configs() {
         lobby_network_info_loaded[1] = 0;
     }
     if (init_work(1, &w) == 0) {
-        strncpy(lobby_account_entries[0].login_user, w.login_user, 0x7F);
-        strncpy(lobby_account_entries[0].login_password, w.login_password, 0x1F);
-        strncpy(lobby_account_entries[0].phone[0].number, w.phone[0], 0x1F);
-        strncpy(lobby_account_entries[0].phone[1].number, w.phone[1], 0x1F);
-        strncpy(lobby_account_entries[0].phone[2].number, w.phone[2], 0x1F);
-        strncpy(lobby_account_entries[0].mail_address, w.mail_address, 0x3F);
-        strncpy(lobby_account_entries[0].mail_server, w.mail_server, 0x3F);
-        strncpy(lobby_account_entries[0].pop_server, w.pop_server, 0x3F);
+        strncpy(lobby_account_entries[0].login_user, w.login_user, sizeof(lobby_account_entries[0].login_user) - 1);
+        strncpy(lobby_account_entries[0].login_password, w.login_password, sizeof(lobby_account_entries[0].login_password) - 1);
+        strncpy(lobby_account_entries[0].phone[0].number, w.phone[0], sizeof(lobby_account_entries[0].phone[0].number) - 1);
+        strncpy(lobby_account_entries[0].phone[1].number, w.phone[1], sizeof(lobby_account_entries[0].phone[1].number) - 1);
+        strncpy(lobby_account_entries[0].phone[2].number, w.phone[2], sizeof(lobby_account_entries[0].phone[2].number) - 1);
+        strncpy(lobby_account_entries[0].mail_address, w.mail_address, sizeof(lobby_account_entries[0].mail_address) - 1);
+        strncpy(lobby_account_entries[0].mail_server, w.mail_server, sizeof(lobby_account_entries[0].mail_server) - 1);
+        strncpy(lobby_account_entries[0].pop_server, w.pop_server, sizeof(lobby_account_entries[0].pop_server) - 1);
         copy_ip_address(&lobby_account_entries[0].dns1, &w.dns1);
         copy_ip_address(&lobby_account_entries[0].dns2, &w.dns2);
         lobby_account_entries[0].valid = 1;
@@ -490,14 +490,14 @@ void load_network_configs() {
         lobby_account_entries[0].valid = 0;
     }
     if (init_work(2, &w) == 0) {
-        strncpy(lobby_account_entries[1].login_user, w.login_user, 0x7F);
-        strncpy(lobby_account_entries[1].login_password, w.login_password, 0x1F);
-        strncpy(lobby_account_entries[1].phone[0].number, w.phone[0], 0x1F);
-        strncpy(lobby_account_entries[1].phone[1].number, w.phone[1], 0x1F);
-        strncpy(lobby_account_entries[1].phone[2].number, w.phone[2], 0x1F);
-        strncpy(lobby_account_entries[1].mail_address, w.mail_address, 0x3F);
-        strncpy(lobby_account_entries[1].mail_server, w.mail_server, 0x3F);
-        strncpy(lobby_account_entries[1].pop_server, w.pop_server, 0x3F);
+        strncpy(lobby_account_entries[1].login_user, w.login_user, sizeof(lobby_account_entries[1].login_user) - 1);
+        strncpy(lobby_account_entries[1].login_password, w.login_password, sizeof(lobby_account_entries[1].login_password) - 1);
+        strncpy(lobby_account_entries[1].phone[0].number, w.phone[0], sizeof(lobby_account_entries[1].phone[0].number) - 1);
+        strncpy(lobby_account_entries[1].phone[1].number, w.phone[1], sizeof(lobby_account_entries[1].phone[1].number) - 1);
+        strncpy(lobby_account_entries[1].phone[2].number, w.phone[2], sizeof(lobby_account_entries[1].phone[2].number) - 1);
+        strncpy(lobby_account_entries[1].mail_address, w.mail_address, sizeof(lobby_account_entries[1].mail_address) - 1);
+        strncpy(lobby_account_entries[1].mail_server, w.mail_server, sizeof(lobby_account_entries[1].mail_server) - 1);
+        strncpy(lobby_account_entries[1].pop_server, w.pop_server, sizeof(lobby_account_entries[1].pop_server) - 1);
         copy_ip_address(&lobby_account_entries[1].dns1, &w.dns1);
         copy_ip_address(&lobby_account_entries[1].dns2, &w.dns2);
         lobby_account_entries[1].valid = 1;
@@ -505,14 +505,14 @@ void load_network_configs() {
         lobby_account_entries[1].valid = 0;
     }
     if (init_work(0, &w) == 0) {
-        strncpy(lobby_account_entries[2].login_user, w.login_user, 0x7F);
-        strncpy(lobby_account_entries[2].login_password, w.login_password, 0x1F);
-        strncpy(lobby_account_entries[2].phone[0].number, w.phone[0], 0x1F);
-        strncpy(lobby_account_entries[2].phone[1].number, w.phone[1], 0x1F);
-        strncpy(lobby_account_entries[2].phone[2].number, w.phone[2], 0x1F);
-        strncpy(lobby_account_entries[2].mail_address, w.mail_address, 0x3F);
-        strncpy(lobby_account_entries[2].mail_server, w.mail_server, 0x3F);
-        strncpy(lobby_account_entries[2].pop_server, w.pop_server, 0x3F);
+        strncpy(lobby_account_entries[2].login_user, w.login_user, sizeof(lobby_account_entries[2].login_user) - 1);
+        strncpy(lobby_account_entries[2].login_password, w.login_password, sizeof(lobby_account_entries[2].login_password) - 1);
+        strncpy(lobby_account_entries[2].phone[0].number, w.phone[0], sizeof(lobby_account_entries[2].phone[0].number) - 1);
+        strncpy(lobby_account_entries[2].phone[1].number, w.phone[1], sizeof(lobby_account_entries[2].phone[1].number) - 1);
+        strncpy(lobby_account_entries[2].phone[2].number, w.phone[2], sizeof(lobby_account_entries[2].phone[2].number) - 1);
+        strncpy(lobby_account_entries[2].mail_address, w.mail_address, sizeof(lobby_account_entries[2].mail_address) - 1);
+        strncpy(lobby_account_entries[2].mail_server, w.mail_server, sizeof(lobby_account_entries[2].mail_server) - 1);
+        strncpy(lobby_account_entries[2].pop_server, w.pop_server, sizeof(lobby_account_entries[2].pop_server) - 1);
         copy_ip_address(&lobby_account_entries[2].dns1, &w.dns1);
         copy_ip_address(&lobby_account_entries[2].dns2, &w.dns2);
         lobby_account_entries[2].valid = 1;
@@ -528,10 +528,10 @@ void load_network_configs() {
         network_config.dns_server1 = info.dns1;
         network_config.dns_server2 = info.dns2;
         network_config.gateway = info.gateway;
-        strncpy(network_config.ppp_user, info.ppp_user, 0x7F);
-        strncpy(network_config.ppp_password, info.ppp_password, 0x1F);
-        strncpy(network_config.dhcp_hostname, info.dhcp_hostname, 0x1F);
-        strncpy(network_config.domain, info.domain, 0x3F);
+        strncpy(network_config.ppp_user, info.ppp_user, sizeof(network_config.ppp_user) - 1);
+        strncpy(network_config.ppp_password, info.ppp_password, sizeof(network_config.ppp_password) - 1);
+        strncpy(network_config.dhcp_hostname, info.dhcp_hostname, sizeof(network_config.dhcp_hostname) - 1);
+        strncpy(network_config.domain, info.domain, sizeof(network_config.domain) - 1);
         network_config.proxy_port = info.proxy_port;
         network_config.valid = 1;
     }
@@ -843,10 +843,10 @@ void init_account_entries() {
         net_session_mode = 1;
     }
     load_network_configs();
-    memset(modem_login_password, 0, 0x20);
-    strncpy(modem_login_password, lobby_account_entries[2].login_password, 0x1F);
-    memset(account_login_password_copy, 0, 0x20);
-    strncpy(account_login_password_copy, lobby_account_entries[0].login_password, 0x1F);
+    memset(modem_login_password, 0, sizeof(modem_login_password));
+    strncpy(modem_login_password, lobby_account_entries[2].login_password, sizeof(modem_login_password) - 1);
+    memset(account_login_password_copy, 0, sizeof(account_login_password_copy));
+    strncpy(account_login_password_copy, lobby_account_entries[0].login_password, sizeof(account_login_password_copy) - 1);
 }
 
 void set_network_lease_time(s32 seconds) { network_lease_time = seconds; }

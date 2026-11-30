@@ -206,7 +206,7 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
             entry = &players[player_count];
             entry->active = 1;
             entry->id = i;
-            strncpy(entry->name, player->appearance.name, 0x10);
+            strncpy(entry->name, player->appearance.name, sizeof(player->appearance.name));
             class_type = player->appearance.classId;
             {
                 OnlineEndingPlayerPlacement *placement =

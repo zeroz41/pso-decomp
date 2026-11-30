@@ -155,7 +155,7 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
         }
         s++;
     }
-    t->enemy_rows = (FloorSavedSetRow *)floor_saved_row_heap->heap_alloc(t->enemy_count * 8);
+    t->enemy_rows = (FloorSavedSetRow *)floor_saved_row_heap->heap_alloc(t->enemy_count * sizeof(FloorSavedSetRow));
     memset(t->enemy_rows, 0, t->enemy_count * 8);
     s = src;
     d = t->enemy_rows;
@@ -207,7 +207,7 @@ s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 
         }
         s++;
     }
-    t->object_rows = (FloorSavedSetRow *)floor_saved_row_heap->heap_alloc(t->object_count * 8);
+    t->object_rows = (FloorSavedSetRow *)floor_saved_row_heap->heap_alloc(t->object_count * sizeof(FloorSavedSetRow));
     memset(t->object_rows, 0, t->object_count * 8);
     s = src;
     d = t->object_rows;

@@ -115,7 +115,7 @@ void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, 
             }
             return;
         }
-        off += 0x2C;
+        off += sizeof(CollisionBody);
     }
 }
 

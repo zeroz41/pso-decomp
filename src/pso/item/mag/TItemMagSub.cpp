@@ -200,8 +200,8 @@ void TItemMagSub::update_transition() {
     transition_frame += 1.0f;
     if (mag_sub_transition_frames == transition_frame) {
         clear_flags(0x18);
-        memset(rotation_delta, 0, 0xC);
-        memset(drift_phase, 0, 0xC);
+        memset(rotation_delta, 0, sizeof(rotation_delta));
+        memset(drift_phase, 0, sizeof(drift_phase));
         drift_offset[2] = 0.0f;
         drift_offset[1] = 0.0f;
         drift_offset[0] = 0.0f;
@@ -417,8 +417,8 @@ void TItemMagSub::apply_node_oscillation(void *node) {
 }
 
 void TItemMagSub::reset_oscillation(s32 from, s32 to) {
-    memset(rotation_delta, 0, 0xC);
-    memset(drift_phase, 0, 0xC);
+    memset(rotation_delta, 0, sizeof(rotation_delta));
+    memset(drift_phase, 0, sizeof(drift_phase));
     drift_offset[2] = 0.0f;
     drift_offset[1] = 0.0f;
     drift_offset[0] = 0.0f;

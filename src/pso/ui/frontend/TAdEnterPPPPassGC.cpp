@@ -152,8 +152,8 @@ void TAdEnterPPPPassGC::set_password(const char *password) {
         set_ppp_password(password);
         return;
     }
-    memset(ppp_password_buffer, 0, 0x20);
-    strncpy(ppp_password_buffer, password, 0x1F);
+    memset(ppp_password_buffer, 0, sizeof(ppp_password_buffer));
+    strncpy(ppp_password_buffer, password, sizeof(ppp_password_buffer) - 1);
 }
 
 TAdEnterPPPPassGC::~TAdEnterPPPPassGC() {}

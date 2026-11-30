@@ -169,8 +169,8 @@ void init_music_sequencer(s32 program) {
     ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[1]);
     adxt_start_seamless(adxt_players[0]);
     close_option_window();
-    strncpy(music_slot_entries[0], music_program->archive, 32);
-    strncpy(music_slot_entries[1], music_program->archive, 32);
+    strncpy(music_slot_entries[0], music_program->archive, sizeof(music_slot_entries[0]));
+    strncpy(music_slot_entries[1], music_program->archive, sizeof(music_slot_entries[1]));
 }
 void update_music_sequencer(void) {
     UpdateMusicSequencerPassage *passage;
@@ -502,7 +502,7 @@ void play_area_music(char *name) {
     close_option_window();
     music_active = 0;
     music_state = 1;
-    strncpy(music_slot_entries[music_fade_slot_index], name, 0x20);
+    strncpy(music_slot_entries[music_fade_slot_index], name, sizeof(music_slot_entries[music_fade_slot_index]));
 }
 
 void update_music_fade(void) {

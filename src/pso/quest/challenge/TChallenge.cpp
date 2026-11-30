@@ -252,20 +252,20 @@ void apply_challenge_rank_title() {
         return;
     }
     if (challenge_mode_state.rank_override_count > 0) {
-        decode_obfuscated_string(title, record->challenge.rank_title, 12);
+        decode_obfuscated_string(title, record->challenge.rank_title, sizeof(record->challenge.rank_title));
         for (i = 0; i < challenge_mode_state.rank_override_count; i++) {
             entry = &challenge_mode_state.rank_overrides[i];
-            decode_obfuscated_string(match, entry->match, 12);
-            if (strncmp(match, title, 12) == 0) {
-                strncpy(record->challenge.rank_title, entry->title, 11);
-                record->challenge.rank_title[11] = 0;
+            decode_obfuscated_string(match, entry->match, sizeof(entry->match));
+            if (strncmp(match, title, sizeof(match)) == 0) {
+                strncpy(record->challenge.rank_title, entry->title, sizeof(record->challenge.rank_title) - 1);
+                record->challenge.rank_title[sizeof(record->challenge.rank_title) - 1] = 0;
                 record->challenge.title_color = argb_to_rgb555(entry->color);
                 return;
             }
         }
     }
-    strncpy(record->challenge.rank_title, challenge_mode_state.rank_result_title, 11);
-    record->challenge.rank_title[11] = 0;
+    strncpy(record->challenge.rank_title, challenge_mode_state.rank_result_title, sizeof(record->challenge.rank_title) - 1);
+    record->challenge.rank_title[sizeof(record->challenge.rank_title) - 1] = 0;
     record->challenge.title_color = argb_to_rgb555(challenge_mode_state.rank_result_color);
 }
 
@@ -339,12 +339,12 @@ s32 show_challenge_result(s32 clear_time) {
     best_time = &challenge_set_stage_times(client, RECORD_SET_CURRENT)[challenge_mode_state.stage];
     stage_rank = challenge_set_rank(client, RECORD_SET_CURRENT);
     rec.previous.time = decode_challenge_time(*best_time);
-    decode_obfuscated_string(rec.previous.award_name, client->rank_title, 12);
+    decode_obfuscated_string(rec.previous.award_name, client->rank_title, sizeof(client->rank_title));
     rec.previous.rank = decode_challenge_count(stage_rank->rank);
     saved = &get_character_save_record(0xFFFF)->challenge;
     stage_rank = challenge_set_rank(saved, RECORD_SET_CURRENT);
     rec.current.time = clear_time;
-    decode_obfuscated_string(rec.current.award_name, saved->rank_title, 12);
+    decode_obfuscated_string(rec.current.award_name, saved->rank_title, sizeof(saved->rank_title));
     rec.current.rank = decode_challenge_count(stage_rank->rank);
     TObjResultWin::create(&rec);
     result = rank;
@@ -355,8 +355,8 @@ s32 show_challenge_result(s32 clear_time) {
 }
 
 void set_area_title(const char *title) {
-    strncpy(area_title, title, 0x1F);
-    area_title[0x1F] = 0;
+    strncpy(area_title, title, sizeof(area_title) - 1);
+    area_title[sizeof(area_title) - 1] = 0;
 }
 
 void decode_obfuscated_string(char *dst, const void *src, int length) {
@@ -551,8 +551,8 @@ void TChallenge::update_card_save_info() {
     stamp <<= 8;
     stamp |= date.minute;
     record->challenge.tombstone.date = stamp;
-    strncpy(record->challenge.tombstone.display_name, get_lobby_name(), 0x13);
-    record->challenge.tombstone.display_name[0x13] = 0;
+    strncpy(record->challenge.tombstone.display_name, get_lobby_name(), sizeof(record->challenge.tombstone.display_name) - 1);
+    record->challenge.tombstone.display_name[sizeof(record->challenge.tombstone.display_name) - 1] = 0;
     unit_name = record->challenge.tombstone.unit_name;
     record->challenge.tombstone.unit_name[0] = 0;
     chat = get_chat_last_line();

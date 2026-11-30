@@ -993,7 +993,7 @@ static inline s32 dhcp_open_interface(s16 iface) {
     if (if_config(iface, addr) < 0) {
         return -1;
     }
-    if (if_get(iface, addr, 0x1C, dhcp_client_hw_addr) < 0) {
+    if (if_get(iface, addr, sizeof(addr), dhcp_client_hw_addr) < 0) {
         if_down(iface, 4);
         return -1;
     }

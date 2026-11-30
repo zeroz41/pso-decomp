@@ -304,7 +304,7 @@ void update_card_write(s32 file) {
     s32 *result;
     s32 ioff;
 
-    off = file * 0x88;
+    off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
     st = &load_request_slots[0].step;
     id = *channel;
@@ -322,7 +322,7 @@ void update_card_write(s32 file) {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
             s32 rc;
             rc = CARDWriteAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
-            ioff = *channel * 0x68;
+            ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
         }
@@ -331,32 +331,32 @@ void update_card_write(s32 file) {
             if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
-            ioff = *channel * 0x68;
-            load_request_slots[*channel].status = -0xCE;
-            *(s32 *)((u8 *)st + ioff) = 0x18;
+            ioff = *channel * sizeof(load_request_slots[0]);
+            load_request_slots[*channel].status = -206;
+            *(s32 *)((u8 *)st + ioff) = 24;
             break;
         }
         *(s32 *)((u8 *)st + ioff) = 0xC;
     case 0xC:
         {
             s32 r = CARDGetResultCode(*channel);
-            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * 0x68);
+            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * sizeof(load_request_slots[0]));
             *result = r;
             if (*result == 0) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                *(s32 *)((u8 *)st + *channel * 0x68) = 0x14;
+                *(s32 *)((u8 *)st + *channel * sizeof(load_request_slots[0])) = 20;
             } else {
                 if (*result != -1) {
                     id = *channel;
                     if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                         CARDSetDiskID(id, saved_card_disk_id);
                     }
-                    ioff = *channel * 0x68;
-                    load_request_slots[*channel].status = -0xCE;
-                    *(s32 *)((u8 *)st + ioff) = 0x18;
+                    ioff = *channel * sizeof(load_request_slots[0]);
+                    load_request_slots[*channel].status = -206;
+                    *(s32 *)((u8 *)st + ioff) = 24;
                 }
                 break;
             }
@@ -374,7 +374,7 @@ void update_card_write(s32 file) {
             CardFileEntry *entry = (CardFileEntry *)((u8 *)card_open_files + off);
             s32 rc;
             rc = CARDSetStatusAsync(*channel, entry->file_info.fileNo, &entry->stat, 0);
-            ioff = *channel * 0x68;
+            ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
         }
@@ -383,23 +383,23 @@ void update_card_write(s32 file) {
             if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
-            ioff = *channel * 0x68;
-            load_request_slots[*channel].status = -0xD0;
-            *(s32 *)((u8 *)st + ioff) = 0x18;
+            ioff = *channel * sizeof(load_request_slots[0]);
+            load_request_slots[*channel].status = -208;
+            *(s32 *)((u8 *)st + ioff) = 24;
             break;
         }
         *(s32 *)((u8 *)st + ioff) = 0x15;
     case 0x15:
         {
             s32 r = CARDGetResultCode(*channel);
-            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * 0x68);
+            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * sizeof(load_request_slots[0]));
             *result = r;
             if (*result == 0) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
+                ioff = *channel * sizeof(load_request_slots[0]);
                 load_request_slots[*channel].status = 0;
                 *(s32 *)((u8 *)st + ioff) = 0x16;
             } else if (*result != -1) {
@@ -407,9 +407,9 @@ void update_card_write(s32 file) {
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
-                load_request_slots[*channel].status = -0xD0;
-                *(s32 *)((u8 *)st + ioff) = 0x18;
+                ioff = *channel * sizeof(load_request_slots[0]);
+                load_request_slots[*channel].status = -208;
+                *(s32 *)((u8 *)st + ioff) = 24;
             }
         }
         break;
@@ -432,7 +432,7 @@ void update_card_read(s32 file) {
     s32 *result;
     s32 ioff;
 
-    off = file * 0x88;
+    off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
     st = &load_request_slots[0].step;
     id = *channel;
@@ -450,7 +450,7 @@ void update_card_read(s32 file) {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
             s32 rc;
             rc = CARDReadAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
-            ioff = *channel * 0x68;
+            ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
         }
@@ -459,23 +459,23 @@ void update_card_read(s32 file) {
             if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
-            ioff = *channel * 0x68;
-            load_request_slots[*channel].status = -0xCD;
-            *(s32 *)((u8 *)st + ioff) = 0x18;
+            ioff = *channel * sizeof(load_request_slots[0]);
+            load_request_slots[*channel].status = -205;
+            *(s32 *)((u8 *)st + ioff) = 24;
             break;
         }
         *(s32 *)((u8 *)st + ioff) = 0xA;
     case 0xA:
         {
             s32 r = CARDGetResultCode(*channel);
-            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * 0x68);
+            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * sizeof(load_request_slots[0]));
             *result = r;
             if (*result == 0) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
+                ioff = *channel * sizeof(load_request_slots[0]);
                 load_request_slots[*channel].status = 0;
                 *(s32 *)((u8 *)st + ioff) = 0x16;
             } else if (*result != -1) {
@@ -483,9 +483,9 @@ void update_card_read(s32 file) {
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
-                load_request_slots[*channel].status = -0xCD;
-                *(s32 *)((u8 *)st + ioff) = 0x18;
+                ioff = *channel * sizeof(load_request_slots[0]);
+                load_request_slots[*channel].status = -205;
+                *(s32 *)((u8 *)st + ioff) = 24;
             }
         }
         break;
@@ -508,7 +508,7 @@ void update_card_open(s32 file) {
     s32 res;
     CardFileEntry *rec;
 
-    off = file * 0x88;
+    off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
     st = &load_request_slots[0].step;
     id = *channel;
@@ -581,7 +581,7 @@ void update_card_create(s32 file) {
   s32 id;
   s32 res;
   CardFileEntry *rec;
-  off = file * 0x88;
+  off = file * sizeof(card_open_files[0]);
   channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
   st = &load_request_slots[0].step;
   id = *channel;
@@ -910,7 +910,7 @@ s32 close_card_slot(s32 file_handle) {
     if (file_handle >= 0 && file_handle < ARRAY_COUNT(card_open_files)) {
         s = &card_open_files[file_handle];
         ret = CARDClose(&s->file_info);
-        memset(s, 0, 0x88);
+        memset(s, 0, sizeof(*s));
         s->channel = 2;
     }
     return ret;

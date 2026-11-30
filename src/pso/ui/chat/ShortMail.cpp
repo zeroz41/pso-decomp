@@ -156,10 +156,10 @@ void ShortMailEntry::fill_from_packet(TChatMessage &message) {
     short_mail_next_id = id + 1;
     sequence_id = id;
     flags = 0xB;
-    strncpy(sender_name, message.name, 0x17);
-    sender_name[0x17] = 0;
-    strncpy(body, message.text, 0xAB);
-    body[0xAB] = 0;
+    strncpy(sender_name, message.name, sizeof(sender_name) - 1);
+    sender_name[sizeof(sender_name) - 1] = 0;
+    strncpy(body, message.text, sizeof(body) - 1);
+    body[sizeof(body) - 1] = 0;
 }
 
 void clear_short_mail_on_unload() { clear_short_mails(); }

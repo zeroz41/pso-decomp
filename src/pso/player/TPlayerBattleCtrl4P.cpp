@@ -101,7 +101,7 @@ void TPlayerBattleCtrl4P::init_instance_with_text(BattleRules *rules, const char
         new TPlayerBattleCtrl4P(tl_00);
     }
     if (instance != NULL) {
-        strncpy(instance->intro_text, text, 0x200);
+        strncpy(instance->intro_text, text, sizeof(instance->intro_text));
         instance->rule_data = rules;
     }
 }
@@ -220,7 +220,7 @@ void TPlayerBattleCtrl4P::show_team_matchup() {
         if (p != NULL) {
             team = player_teams[i] != 1 ? 1 : 0;
             if (cnt.team[team] < 2) {
-                strncpy(names[team * 2 + cnt.team[team]], p->get_name(), 16);
+                strncpy(names[team * 2 + cnt.team[team]], p->get_name(), sizeof(names[0]));
                 cnt.team[team]++;
             }
         }

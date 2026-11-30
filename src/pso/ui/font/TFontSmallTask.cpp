@@ -221,8 +221,8 @@ TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const c
         this->view = NO_ENTITY_ID;
     }
     disallow_rendering();
-    strncpy(text, str, 0xF);
-    text[0xF] = 0;
+    strncpy(text, str, sizeof(text) - 1);
+    text[sizeof(text) - 1] = 0;
     text_width = calc_small_font_text_width(text);
     offset_x -= 0.5f * text_width * calc_font_scale();
 }

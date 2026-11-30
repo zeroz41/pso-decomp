@@ -39,7 +39,7 @@ void TItemEffectWeapon::run_task() {
         segment = (TrailVertex*)((u8*)vertices + offset);
         decrement_timer(&segment[1].color, 0x3F);
         i++;
-        offset += 0x20;
+        offset += 2 * sizeof(TrailVertex);
     }
 }
 

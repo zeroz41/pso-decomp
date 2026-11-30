@@ -195,8 +195,8 @@ static inline u32 bba_calc_response(u32 val) {
     u8 c3;
     u8 i[4];
     u8 devid[2];
-    memcpy(i, &val, 4);
-    memcpy(devid, &bba_device_id, 2);
+    memcpy(i, &val, sizeof(i));
+    memcpy(devid, &bba_device_id, sizeof(devid));
     c0 = (i[0] + i[1] * 0xC1 + 0x18 + bba_revision_id) ^ (i[3] * i[2] + 0x90);
     c1 = (i[1] + i[2] + 0x90) ^ (i[0] + (c0 - 0xC1));
     c2 = (i[2] + 0xC8) ^ (c0 + ((devid[0] + bba_revision_id * 0x23) ^ 0x19));
@@ -640,11 +640,11 @@ void bba_send_dma_done(s32 chan, OSContext *ctx) {
 }
 
 void copy_6_byte_config(void *out) {
-    memcpy(out, exi_mac_address, 6);
+    memcpy(out, exi_mac_address, sizeof(exi_mac_address));
 }
 
 void copy_mac_address(void *address) {
-    memcpy(exi_mac_address, address, 6);
+    memcpy(exi_mac_address, address, sizeof(exi_mac_address));
 }
 
 /* Lays out the receive ring (boundary, write and read pages at page 1, the high boundary at page 0x0F; the page

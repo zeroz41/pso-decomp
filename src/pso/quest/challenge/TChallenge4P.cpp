@@ -277,12 +277,12 @@ s32 challenge_create_reward_item(TItemData *item, u16 slot_index) {
     return 0;
 }
 void set_challenge4p_rank_result(const char *title, s32 color) {
-    encode_obfuscated_string(challenge4p_mode_state.rank_result_title, title, 0xC);
+    encode_obfuscated_string(challenge4p_mode_state.rank_result_title, title, sizeof(challenge4p_mode_state.rank_result_title));
     challenge4p_mode_state.rank_result_color = color | 0xFF000000;
 }
 void set_split_screen_name(const char *name) {
-    strncpy(split_screen_player_name, name, 0x20);
-    split_screen_player_name[0x1F] = 0;
+    strncpy(split_screen_player_name, name, sizeof(split_screen_player_name));
+    split_screen_player_name[sizeof(split_screen_player_name) - 1] = 0;
 }
 void update_challenge_timer(s32 time) {
     if (is_challenge_mode_active()) {

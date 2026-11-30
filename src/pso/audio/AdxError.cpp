@@ -42,8 +42,9 @@ void adxerr_format_id_pair(s32 first_val, s32 second_val, char *out_buf, s32 max
 }
 
 void adxerr_report_pair(const char *msg, const char *arg) {
-    strncpy(adx_error_message_buffer, msg, 0xFF);
-    strncat(adx_error_message_buffer, arg, 0xFF);
+    strncpy(adx_error_message_buffer, msg, sizeof(adx_error_message_buffer) - 1);
+    // The count bounds arg only: msg and arg together can overrun the buffer.
+    strncat(adx_error_message_buffer, arg, 255);
     if (lobby_error_callback != NULL) {
         lobby_error_callback(tlobby_error_callback_arg, adx_error_message_buffer);
     }
@@ -51,7 +52,7 @@ void adxerr_report_pair(const char *msg, const char *arg) {
 }
 
 void adxerr_report(const char *msg) {
-    strncpy(adx_error_message_buffer, msg, 0xFF);
+    strncpy(adx_error_message_buffer, msg, sizeof(adx_error_message_buffer) - 1);
     if (lobby_error_callback != NULL) {
         lobby_error_callback(tlobby_error_callback_arg, adx_error_message_buffer);
     }

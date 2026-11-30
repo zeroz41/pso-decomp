@@ -160,9 +160,9 @@ s32 load_network_info(void) {
         if (has_broadband_adapter() != 0) {
             return 1;
         }
-        memset(&buf, 0, 0x270);
-        get_network_config_login_user(buf.name, 0x80);
-        get_network_config_phone_number(0, (char *)buf.x, 0x40);
+        memset(&buf, 0, sizeof(buf));
+        get_network_config_login_user(buf.name, 128);
+        get_network_config_phone_number(0, (char *)buf.x, 64);
         if (buf.name[0] == 0 || buf.x[0] == 0) {
             return 0;
         }

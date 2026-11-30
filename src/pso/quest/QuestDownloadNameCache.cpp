@@ -544,7 +544,7 @@ void rotate_cache_page(void) {
 void save_name_cache(void) {
     if (name_cache_dirty != 0) {
         if (seek_or_reopen(0x1400) != -1) {
-            aram_write_stub(quest_download_file_handle, name_cache_image.pages, 0x2000);
+            aram_write_stub(quest_download_file_handle, name_cache_image.pages, sizeof(name_cache_image.pages));
         }
     }
 }

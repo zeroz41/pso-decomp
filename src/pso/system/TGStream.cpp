@@ -241,7 +241,7 @@ void close_gsl_archive(void) {
 void open_gsl_archive(char *name) {
     GslArchiveEntry *e;
     s32 i;
-    strncpy(gsl_archive_filename, name, 0x20);
+    strncpy(gsl_archive_filename, name, sizeof(gsl_archive_filename));
     if (gsl_archive_write_mode == 0) {
         gsl_adxf_handle = ADXF_Open(name, 0);
         if (gsl_adxf_handle != 0) {
@@ -357,13 +357,13 @@ TGStream::TGStream(const char *file, s32 direct_read_mode) {
         adxf_handle = gsl_adxf_handle;
         ADXF_Seek(adxf_handle, archive_entry->archive_offset, 0);
         gstream_file_size = archive_entry->file_size;
-        strncpy(name, archive_entry->name, 0x20);
+        strncpy(name, archive_entry->name, sizeof(name));
     } else {
         size = get_disc_file_size(file);
         gstream_file_size = size;
         if (size > 0) {
             adxf_handle = ADXF_Open(file, 0);
-            strncpy(name, file, 0x20);
+            strncpy(name, file, sizeof(name));
         } else {
             gstream_file_size = 0;
             name[0] = 0;

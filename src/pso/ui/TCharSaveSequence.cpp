@@ -338,7 +338,7 @@ void release_single_ply_chr_select_scene(void) {
     main_task.delete_layer_children();
     stop_audio_streams();
     set_and_notify(0);
-    call_funcs_reverse(&character_select_scene_resource_callbacks, 0x30);
+    call_funcs_reverse(&character_select_scene_resource_callbacks, sizeof(character_select_scene_resource_callbacks));
     render_tick();
 }
 
@@ -373,7 +373,7 @@ void run_single_player_char_select_frame() {
 void init_single_player_char_select_scene(void) {
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
-    run_load_callback_table(&character_select_scene_resource_callbacks, 0x30);
+    run_load_callback_table(&character_select_scene_resource_callbacks, sizeof(character_select_scene_resource_callbacks));
     init_menu_scene_lights(&default_scene_light_config, 4);
     new TCameraCtrl(tl_camera);
     Vec a = char_select_camera_position;

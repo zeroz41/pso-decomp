@@ -4,7 +4,7 @@
 extern "C" {
 
 void gcrna_report_error(const char* message) {
-    strncpy(gcrna_error_text, message, 255);
+    strncpy(gcrna_error_text, message, sizeof(gcrna_error_text) - 1);
     if (gcrna_error_callback != 0) {
         gcrna_error_callback(gcrna_error_context, gcrna_error_text);
     }

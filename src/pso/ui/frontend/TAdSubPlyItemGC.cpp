@@ -25,7 +25,7 @@ TAdSubPlyItemGC::TAdSubPlyItemGC(TObject *parent) : TObject(parent) {
     for (i = 0; i < ARRAY_COUNT(alpha); i++) {
         alpha[i] = 0;
         visible[i] = 0;
-        memset(names[i], 0, 0xFF);
+        memset(names[i], 0, sizeof(names[i]));
         levels[i] = 0;
     }
 }
@@ -47,7 +47,7 @@ void TAdSubPlyItemGC::run_task() {
 
 void TAdSubPlyItemGC::set_entry_text(PlayerSlotLabel *e) {
     s32 i = e->slot;
-    strncpy(names[i], e->name, 0xFE);
+    strncpy(names[i], e->name, sizeof(names[i]) - 1);
     levels[i] = e->level;
     copy_vec2(&name_pos[i], &e->position);
     level_pos[i].x = (180.0f + name_pos[i].x) -
@@ -65,7 +65,7 @@ void TAdSubPlyItemGC::hide_all_entries() {
 }
 
 u8 *TAdSubPlyItemGC::format_level_text(int level) {
-    memset(level_text_buffer, 0, 0x40);
+    memset(level_text_buffer, 0, sizeof(level_text_buffer));
     sprintf((char *)level_text_buffer, "LV%d", level);
     return level_text_buffer;
 }

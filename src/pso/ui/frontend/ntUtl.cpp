@@ -169,7 +169,7 @@ s32 set_disc_error_message(s32 index, const char *message) {
     }
     memset(shared_memory_disc_messages->message[index], 0, sizeof(shared_memory_disc_messages->message[index]));
     strncpy(shared_memory_disc_messages->message[index], message, sizeof(shared_memory_disc_messages->message[index]) - 1);
-    if (strlen(message) >= 0x100) {
+    if (strlen(message) >= sizeof(shared_memory_disc_messages->message[index])) {
         ret = -2;
     }
     return ret;

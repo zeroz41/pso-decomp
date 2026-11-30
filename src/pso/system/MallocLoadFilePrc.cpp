@@ -65,15 +65,15 @@ s32 *get_player_name_copy_buffer(void) {
     return (s32 *)player_name_copy_buffer;
 }
 void copy_name(char *name) {
-    strncpy(player_name_copy_buffer, name, 0x10);
-    if (strncmp(name, "..", 0x10) == 0) {
+    strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));
+    if (strncmp(name, "..", 16) == 0) {
         clear_player_name_copy_buffer();
     }
     change_disc_directory(name);
 }
 
 void clear_player_name_copy_buffer(void) {
-    memset(player_name_copy_buffer, 0, 0x10);
+    memset(player_name_copy_buffer, 0, sizeof(player_name_copy_buffer));
 }
 
 AdxfHandle **lobby_checked_read_ptr_table[4] = { 0, 0, 0, 0 };

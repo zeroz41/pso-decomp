@@ -250,8 +250,8 @@ void TLobby::dispatch_by_index(s32 index) {
 void TLobby::open_scroll_text_window(const char *text) {
     void *obj;
     if (lobby_scroll_text_window == 0) {
-        strncpy((char *)lobby_scroll_text_buffer, text, 0x1000);
-        lobby_scroll_text_buffer[0xFFF] = 0;
+        strncpy((char *)lobby_scroll_text_buffer, text, sizeof(lobby_scroll_text_buffer));
+        lobby_scroll_text_buffer[sizeof(lobby_scroll_text_buffer) - 1] = 0;
         lobby_scroll_text_window = new TAdScrollWinGC(tl_window, 2, (const char *)lobby_scroll_text_buffer);
     }
     lobby_state = 0x1A;
@@ -355,7 +355,7 @@ void TLobby::send_game_character() {
     memset(&auto_reply, 0, sizeof(auto_reply));
     if (get_flag_bit0() != 0) {
         auto_reply.header.flags = 1;
-        strncpy(auto_reply.text, (char *)get_card_window_area(), 0x200);
+        strncpy(auto_reply.text, (char *)get_card_window_area(), sizeof(auto_reply.text));
     }
     memset(&challenge, 0, sizeof(challenge));
     challenge.challenge = card->challenge;
@@ -458,7 +458,7 @@ void handle_6x71_unblock_game_join(void) {
         p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&TLobby::protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
-        strncpy(lobby_player_names[local_client_id], p->get_name(), 0x10);
+        strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
         lobby_debug_printf_stub(lobby_debug_make_player_format, local_client_id);
         pend = game_join_pending_clients;
         for (i = 0; i < ARRAY_COUNT(game_join_pending_clients); i++) {
@@ -506,7 +506,7 @@ void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt) {
                 delete p;
             }
             plr = create_remote_player_object(disp);
-            strncpy(lobby_player_names[plr->get_entity_id()], plr->get_name(), 0x10);
+            strncpy(lobby_player_names[plr->get_entity_id()], plr->get_name(), sizeof(lobby_player_names[0]));
             TLobby::open_udp_socket_for_player(disp->client_id);
             lobby_debug_printf_stub(lobby_debug_create_player_format, plr->get_entity_id());
         }
@@ -515,13 +515,13 @@ void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt) {
 void TLobby::send_6x70_player_data(int size) {
     PlayerSyncRecord record;
     PlayerSyncPacket *packet;
-    packet = (PlayerSyncPacket *)::operator new[](0x494);
+    packet = (PlayerSyncPacket *)::operator new[](sizeof(PlayerSyncPacket));
     if (packet != NULL) {
         get_player_by_client_id(local_client_id)->fill_player_record(&packet->record);
         packet->header.subcommand = 0x70;
         packet->header.size = 0;
         packet->header.client_id = local_client_id;
-        packet->total_size = 0x494;
+        packet->total_size = sizeof(PlayerSyncPacket);
         bswap_and_send_extended_subcommand(packet, size);
         ::operator delete[](packet);
     }
@@ -530,8 +530,8 @@ void TLobby::send_6x70_player_data(int size) {
 #pragma push
 #pragma peephole off
 void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt) {
-    if (((s16) lobby_floor_reload_pending == 0) && (((s32) TLobby::lobby_state == 0xE) || ((s32) TLobby::lobby_state == 0xF))) {
-        memcpy(quest_story_flags_by_difficulty, pkt->quest_flags, 0x200);
+    if (((s16) lobby_floor_reload_pending == 0) && (((s32) TLobby::lobby_state == 14) || ((s32) TLobby::lobby_state == 15))) {
+        memcpy(quest_story_flags_by_difficulty, pkt->quest_flags, sizeof(quest_story_flags_by_difficulty));
     }
 }
 #pragma pop
@@ -1963,7 +1963,7 @@ void TLobby::send_selected_character() {
     memset(&auto_reply, 0, sizeof(auto_reply));
     if (get_flag_bit0() != 0) {
         auto_reply.header.flags = 1;
-        strncpy(auto_reply.text, (char *)get_card_window_area(), 0x200);
+        strncpy(auto_reply.text, (char *)get_card_window_area(), sizeof(auto_reply.text));
     }
     memset(&challenge, 0, sizeof(challenge));
     challenge.challenge = card->challenge;
@@ -2055,8 +2055,9 @@ void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameLis
         TLobby::set_menu_mode_0();
     }
     if (strncmp(entry.name, lobby_list_header_block, 5) != 0) {
-        memset(lobby_ship_name, 0, 0x11);
-        strncpy(lobby_ship_name, entry.name, 0x10);
+        // The copy is bounded by the entry's name field, not by lobby_ship_name (40 bytes).
+        memset(lobby_ship_name, 0, 17);
+        strncpy(lobby_ship_name, entry.name, sizeof(entry.name));
     }
 }
 void TLobby::open_information_list(int count, GameListEntry *list, GameListEntry &) {
@@ -2115,7 +2116,7 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     TObjPlayer *p;
     s32 i;
     s32 j;
-    memcpy(game_join_player_records, join_data.lobby_data, 0x80);
+    memcpy(game_join_player_records, join_data.lobby_data, sizeof(game_join_player_records));
     bswap_32(&game_join_player_records[0].ip_addr);
     bswap_32(&game_join_player_records[1].ip_addr);
     bswap_32(&game_join_player_records[2].ip_addr);
@@ -2162,7 +2163,7 @@ void TLobby::make_players() {
         p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
-        strncpy(lobby_player_names[local_client_id], p->get_name(), 0x10);
+        strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
         lobby_debug_printf_stub(lobby_debug_make_player_format, local_client_id);
         protocol_instance->send_6F_burst_done();
         lobby_state = 0xF;
@@ -2183,7 +2184,7 @@ void TLobby::make_players() {
         p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
-        strncpy(lobby_player_names[local_client_id], p->get_name(), 0x10);
+        strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
         lobby_debug_printf_stub(lobby_debug_make_player_format, local_client_id);
         protocol_instance->send_6F_burst_done();
         lobby_state = 0xF;
@@ -2218,7 +2219,7 @@ void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, 
         lobby_player_names[j][0] = 0;
     }
     for (i = 0; i < n; i++) {
-        strncpy(lobby_player_names[ents[i].client_id], ents[i].name, 0x10);
+        strncpy(lobby_player_names[ents[i].client_id], ents[i].name, sizeof(lobby_player_names[0]));
     }
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
@@ -2293,7 +2294,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&game_join_player_records[e.client_id], &e);
     game_join_player_records[e.client_id].ip_addr = e.ip_addr;
     game_join_player_records[e.client_id].client_id = e.client_id;
-    strncpy(game_join_player_records[e.client_id].name, e.name, 0x10);
+    strncpy(game_join_player_records[e.client_id].name, e.name, sizeof(game_join_player_records[e.client_id].name));
     join_state_flag = disable_udp;
     sprintf(player_joined_message, (const char *)TLobby::get_seq_phase(0x10), e.name);
     show_dialog_value_line(player_joined_message);
@@ -2379,8 +2380,8 @@ void TLobby::remove_player(unsigned int client, int new_leader_id, int join_stat
         }
         delete p;
     }
-    strncpy(lobby_player_names[client], "", 0x10);
-    if (lobby_state == 0xE) {
+    strncpy(lobby_player_names[client], "", sizeof(lobby_player_names[0]));
+    if (lobby_state == 14) {
         lobby_floor_reload_pending = 1;
     }
     if (current_dialog_window != 0) {
@@ -2409,7 +2410,7 @@ void TLobby::on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
         delete p;
         lobby_debug_printf_stub(lobby_debug_delete_player_format, e.client_id);
     }
-    strncpy(lobby_player_names[e.client_id], e.name, 0x10);
+    strncpy(lobby_player_names[e.client_id], e.name, sizeof(lobby_player_names[0]));
     plr = create_player_object(e.client_id, 4, reinterpret_cast<TPlyCharData *>(e.char_data));
     plr->guild_card_tag.copy_from((PlayerGuildCardTag *)e.tag);
     plr->reset_motion_fields();
@@ -2424,7 +2425,7 @@ void TLobby::retire_lobby_player(int idx, int v) {
         delete p;
         lobby_debug_printf_stub(lobby_debug_player_exit_format, idx);
     }
-    strncpy(lobby_player_names[idx], "", 0x10);
+    strncpy(lobby_player_names[idx], "", sizeof(lobby_player_names[0]));
 }
 
 void handle_generate_id(TRecvGenerateID) {  }
@@ -2577,7 +2578,7 @@ TLobby::TLobby(TObject *parent) : TObject(parent) {
     local_client_id = 0;
     designated_client_id = 0;
     memset(lobby_room_title, 0, sizeof(lobby_room_title));
-    memset(lobby_player_names, 0, 0xC0);
+    memset(lobby_player_names, 0, sizeof(lobby_player_names));
     memset(lobby_player_status_records, 0, sizeof(lobby_player_status_records));
     protocol = new TProtocol(this, 0x36, current_language, TLobby::init_serial_access(), (char *)get_access_key_input_buffer(), (char *)get_password_input_buffer());
     protocol_instance = protocol;

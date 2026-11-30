@@ -53,9 +53,9 @@ void load_selected_guild_card_record(ChoiceSearchResult *src) {
   char *cursor;
   selected_guild_card_record.id = src->guildcard_number;
   selected_guild_card_record.serial = 0;
-  memset(selected_guild_card_record.name, 0, 0x11);
-  strncpy(selected_guild_card_record.name, src->name, 0x10);
-  selected_guild_card_record.name[0x10] = 0;
+  memset(selected_guild_card_record.name, 0, sizeof(selected_guild_card_record.name));
+  strncpy(selected_guild_card_record.name, src->name, sizeof(selected_guild_card_record.name) - 1);
+  selected_guild_card_record.name[sizeof(selected_guild_card_record.name) - 1] = 0;
   list = src->location;
   list = build_text_from_comma_list(list);
   cursor = list;
@@ -151,9 +151,10 @@ char *build_text_from_comma_list(char *list) {
 
 void jump_to_guild_card_owner(GuildCardRecord *entry) {
     if (TLobby::protocol_instance != NULL) {
-        memset(lobby_ship_name, 0, 0x11);
-        strncpy(lobby_ship_name, entry->ship_name, 0x10);
-        lobby_ship_name[0x10] = 0;
+        // The copy is bounded by the card's ship_name field, not by lobby_ship_name (40 bytes).
+        memset(lobby_ship_name, 0, 17);
+        strncpy(lobby_ship_name, entry->ship_name, sizeof(entry->ship_name) - 1);
+        lobby_ship_name[sizeof(entry->ship_name) - 1] = 0;
         TLobby::protocol_instance->seq_jump(entry->recv_port, entry->ext);
     }
 }
@@ -171,11 +172,11 @@ void init_player_entry(GuildCardRecord *entry, TUserAns *response) {
     entry->ext = response->extension;
     GuildCardSlot *card = TWindowSubComCard::find_card_by_id(entry->get_id());
     if (card == NULL) {
-        strncpy(entry->name, entry->get_sub_disp_ptr(), 0x10);
+        strncpy(entry->name, entry->get_sub_disp_ptr(), sizeof(entry->name) - 1);
     } else {
-        strncpy(entry->name, card->get_name(), 0x10);
+        strncpy(entry->name, card->get_name(), sizeof(entry->name) - 1);
     }
-    entry->name[0x10] = 0;
+    entry->name[sizeof(entry->name) - 1] = 0;
     p = build_text_from_comma_list(response->location);
     p = parse_csv_token(p, entry->ship_name);
     p = parse_csv_token(p, entry->block_name);
