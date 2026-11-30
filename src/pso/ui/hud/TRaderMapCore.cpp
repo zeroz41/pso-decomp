@@ -22,6 +22,7 @@
 #include "pso/ui/UISprite.h"
 #include "pso/system/BmlResource.h"
 #include "pso/map/FloorArea.h"
+#include "pso/map/FloorWaveEvents.h"
 #include "pso/render/render_util.h"
 #include <string.h>
 
@@ -212,24 +213,25 @@ s32 TRaderMapCore::apply_compass_param(const s32 *counter) {
 
 void TRaderMapCore::load_map_resources() {
     char buf[32];
-    RadarSceneEntry *e;
+    FloorSceneFiles *files;
+    RadarPieceInitMap *pieces;
     s32 status;
     s32 area;
     area = get_current_floor_area();
     status = TScene::get_status();
-    e = (RadarSceneEntry *)get_floor_scene_table(area);
-    replace_file_extension(buf, (char *)e[status].name, (char *)"r.rel");
+    files = get_floor_scene_table(area);
+    replace_file_extension(buf, (char *)files[status].map_name, "r.rel");
     TRaderMapCore::floor_map_resource = static_cast<u8 *>(create_named_object(buf));
     if (TRaderMapCore::floor_map_resource != NULL && RADAR_REGION_MAP->textures != 0) {
-        replace_file_extension(buf, (char *)e[status].name, "r");
+        replace_file_extension(buf, (char *)files[status].map_name, "r");
         bind_gvm_texture_list(buf, (NJS_TEXLIST *)((u8 *)RADAR_REGION_MAP->textures));
     }
     copy_name("..");
     memcard_access_active = 0;
     TRaderMapCore::load_frame_texture();
-    e = (RadarSceneEntry *)TRaderMapCore::floor_map_resource;
-    if (e != NULL) {
-        init_radar_floor_flags(get_current_floor(), (RadarPieceInitMap *)e);
+    pieces = (RadarPieceInitMap *)TRaderMapCore::floor_map_resource;
+    if (pieces != NULL) {
+        init_radar_floor_flags(get_current_floor(), pieces);
     }
     radar_marker_count = 0;
     lbl_805D5F34 = 0;
