@@ -747,11 +747,11 @@ s32 tcp_gather_send_data(u32 offset, u32 length, NetPacket *packet, TcpTcb *cont
             appended_count = packet->fragment_count - first_fragment;
             left_index = (appended_count - 2) / 2;
             right_index = (appended_count + 1) / 2;
-            // The reverse copy restores only the value word of the left descriptor.
+            // The swap gives the left descriptor the right one's data word but leaves the left one's kind.
             while (left_index >= 0 && right_index < appended_count) {
                 NetMemcpy(&swap_buffer, &packet->fragments[right_index].buffer, sizeof(NetBufferRef));
                 NetMemcpy(&packet->fragments[right_index].buffer, &packet->fragments[left_index].buffer, sizeof(NetBufferRef));
-                NetMemcpy(&packet->fragments[left_index].buffer.value, &swap_buffer.value, sizeof(swap_buffer.value));
+                NetMemcpy(&packet->fragments[left_index].buffer.data, &swap_buffer.data, sizeof(swap_buffer.data));
                 swapped_length = packet->fragments[right_index].length;
                 packet->fragments[right_index].length = packet->fragments[left_index].length;
                 packet->fragments[left_index].length = swapped_length;

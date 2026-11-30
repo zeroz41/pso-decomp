@@ -1033,17 +1033,17 @@ u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
         e = pkt->fragments + count - 1;
         while (count != 0) {
             u8 kind = e->buffer.kind;
-            const uaddr *w = &e->buffer.value;
+            const NetBufferRef *buf = &e->buffer;
             s16 len;
             e--;
             count--;
             switch (kind) {
             case 1:
             case 4:
-                ptr = (u8 *)*w;
+                ptr = buf->data;
                 break;
             case 2: {
-                u32 word = *w;
+                u32 word = buf->handle;
                 s16 k = (s16)(word >> 24);
                 NetBufferPoolEntry *ent;
                 u16 seg;
@@ -1062,7 +1062,7 @@ u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
                 break;
             }
             case 3:
-                ptr = (u8 *)e[1].buffer.data;
+                ptr = e[1].buffer.data;
                 break;
             }
             len = e[1].length;
@@ -1089,15 +1089,15 @@ u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
     } else {
         e = pkt->fragments;
         for (i = 1; i < count; e++, i++) {
-            const uaddr *w = &e[1].buffer.value;
+            const NetBufferRef *buf = &e[1].buffer;
             s16 len;
             switch (e[1].buffer.kind) {
             case 1:
             case 4:
-                ptr = (u8 *)*w;
+                ptr = buf->data;
                 break;
             case 2: {
-                u32 word = *w;
+                u32 word = buf->handle;
                 s16 k = (s16)(word >> 24);
                 NetBufferPoolEntry *ent;
                 u16 seg;
@@ -1116,7 +1116,7 @@ u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
                 break;
             }
             case 3:
-                ptr = (u8 *)e[1].buffer.data;
+                ptr = e[1].buffer.data;
                 break;
             }
             len = e[1].length;
@@ -1154,13 +1154,13 @@ void netbuf_ref_advance(NetBufferRef *ref, s32 n) {
     case 4:
         break;
     case 1:
-        ref->value += n;
+        ref->data += n;
         break;
     case 2:
-        ref->value += n;
+        ref->handle += n;
         break;
     case 3:
-        ref->value += n;
+        ref->data += n;
         break;
     }
 }
@@ -1176,9 +1176,9 @@ u8 *netbuf_ref_data(NetBufferRef *self)
     switch (self->kind) {
     case 1:
     case 4:
-        return (u8 *)self->data;
+        return self->data;
     case 2:
-        w = self->value;
+        w = self->handle;
         k = (s16)(w >> 24);
         if (network_buffer_pool_state.count < k) {
             return 0;
@@ -1189,24 +1189,24 @@ u8 *netbuf_ref_data(NetBufferRef *self)
         sub = rec + j * (s32)sizeof(NetBufferSegment);
         return (u8 *)(*(u16 *)(sub + offsetof(NetBufferPoolEntry, segs[0].offset)) + (w & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf)));
     case 3:
-        return (u8 *)self->data;
+        return self->data;
     default:
         return 0;
     }
 }
 
 void init_msg(NetBufferRef *ref, void *data) {
-    ref->data = data;
+    ref->data = (u8 *)data;
     ref->kind = 4;
 }
 
 void init_packet_header(NetBufferRef *ref, void *data) {
-    ref->data = data;
+    ref->data = (u8 *)data;
     ref->kind = 3;
 }
 
 void set_value_and_enable(NetBufferRef *ref, void *data) {
-    ref->data = data;
+    ref->data = (u8 *)data;
     ref->kind = 1;
 }
 
@@ -1224,7 +1224,7 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
             break;
         case 2:
             {
-        u32 word = dst->value;
+        u32 word = dst->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
@@ -1251,7 +1251,7 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
         case 1:
         case 4:
             {
-        u32 word = src->value;
+        u32 word = src->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
@@ -1270,7 +1270,7 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
     }
         case 2:
             {
-        u32 word = src->value;
+        u32 word = src->handle;
         u32 word2;
         s16 id = (s16)(word >> 24);
         s16 cnt = network_buffer_pool_state.count;
@@ -1286,7 +1286,7 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
             return;
         }
         hi = word >> 16;
-        word2 = dst->value;
+        word2 = dst->handle;
         ents = network_buffer_pool_state.ents;
         rec = (u8 *)&ents[id];
         raw = word2 >> 24;
@@ -1305,7 +1305,7 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
     }
         case 3:
             {
-        u32 word = src->value;
+        u32 word = src->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
@@ -1332,7 +1332,7 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
             break;
         case 2:
             {
-        u32 word = dst->value;
+        u32 word = dst->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;

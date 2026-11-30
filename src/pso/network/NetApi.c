@@ -430,7 +430,7 @@ s32 complete_request_callback(s16 handle, TcpSendCallback cb, s16 code, const Tc
     TcpTcb *s = tcp_protocol_state.tcbs;
     s += idx;
     if (cb != NULL && !(s->waits[1].flags & 8)) {
-        cb(code, idx, request->buffer.value);
+        cb(code, idx, request->buffer.data);
     } else if (!(s->waits[2].flags & 4)) {
         s->waits[1].status = code;
         s->waits[2].flags |= 4;

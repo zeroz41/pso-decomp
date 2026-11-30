@@ -6,8 +6,8 @@
 
 typedef struct NetBufferRef {
     union {
-        uaddr value; /* kinds 2 and 3: a pool slot handle (entry << 24 | segment << 16) */
-        void *data;  /* kinds 1 and 4: the bytes themselves */
+        u32 handle; /* kind 2: a pool segment handle (entry << 24 | segment << 16 | offset) */
+        u8 *data;   /* kinds 1, 3 and 4: the bytes themselves */
     };
     u8 kind;
     u8 padding[3];
