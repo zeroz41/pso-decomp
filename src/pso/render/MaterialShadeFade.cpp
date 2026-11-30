@@ -8,7 +8,7 @@ s32 MaterialShadeFade::has_visible_opacity() {
     return phase > 0.0f;
 }
 
-void MaterialShadeFade::set_flags_and_apply_damage_color() { MaterialColorFade::set_flags_and_apply_damage_color(); set_chunk_blend(7424); }
+void MaterialShadeFade::set_flags_and_apply_damage_color() { MaterialColorFade::set_flags_and_apply_damage_color(); set_chunk_blend(0x1D00); }
 s32 MaterialShadeFade::advance_toward_max() {
     f32 current;
     current = phase;

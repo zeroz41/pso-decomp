@@ -65,7 +65,7 @@ void TItemWeaponWindmill::emit_marker_effects() {
         get_gun_point(&gun_point);
         if (spin_speed > ANGLE_DEGREES(36)) {
             send_activate_effect(0);
-            TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)charge_ready_timer, 0x1E);
+            TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)charge_ready_timer, 30);
             charge_ready = 0;
             return;
         }
@@ -125,7 +125,7 @@ void TItemWeaponWindmill::update_weapon() {
 TItemWeaponWindmill::~TItemWeaponWindmill() {}
 
 TItemWeaponWindmill::TItemWeaponWindmill(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(35);
+    set_weapon_flags(0x23);
     shot_callback = create_shoot_model;
     rotation = 0;
     spin_speed = ANGLE_DEGREES(18);

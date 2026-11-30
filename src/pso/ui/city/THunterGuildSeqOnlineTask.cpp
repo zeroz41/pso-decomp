@@ -103,7 +103,7 @@ void close_windows_and_reset() {
         }
         online_quest_bin_download_complete = 0;
         online_quest_dat_download_complete = 0;
-        set_quest_list_online_state(0xB);
+        set_quest_list_online_state(11);
         TQuestListOnline::ensure_online_quests_loaded();
         main_task.resume_layers();
         TQuestVmDownLoadServer::reset_download();
@@ -145,7 +145,7 @@ void handle_quest_ready() {
         }
         online_quest_bin_download_complete = 0;
         online_quest_dat_download_complete = 0;
-        set_quest_list_online_state(0xB);
+        set_quest_list_online_state(11);
     }
     if (online_quest_download_window != NULL) {
         online_quest_download_window->close();
@@ -188,7 +188,7 @@ void handle_quest_download_chunk(TRecvDownload &download) {
             memcpy(buf + (p->header.flags << 10), p->data, p->data_size);
             quest_download_graph_current_bytes += p->data_size;
             TDLGraph::update_graph(quest_download_graph_current_bytes, quest_download_received_bytes);
-            if (p->data_size < 0x400) {
+            if (p->data_size < 1024) {
                 *flag = 1;
             }
         } else {
@@ -198,8 +198,8 @@ void handle_quest_download_chunk(TRecvDownload &download) {
     if (online_quest_bin_download_complete != 0 && online_quest_dat_download_complete != 0) {
         if (online_quest_download_barrier_window == NULL) {
             NJS_POINT2 pos = download_barrier_window_size;
-            online_quest_download_barrier_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(0xBE), &pos);
-            online_quest_download_barrier_window->append_line((get_message_text(0x61)), (int)1);
+            online_quest_download_barrier_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
+            online_quest_download_barrier_window->append_line((get_message_text(97)), (int)1);
             online_quest_download_barrier_window->set_depth(36000.0f);
             online_quest_download_barrier_window->complete_reveal();
         }
@@ -210,13 +210,13 @@ void handle_quest_download_chunk(TRecvDownload &download) {
 
 void begin_file_download(TRecvDownloadHead &file) {
     TRecvDownloadHead *head = &file;
-    char buf[0x10];
+    char buf[16];
     char *tok;
     OnlineQuestDownloadState *s;
     if (online_quest_download_window == NULL) {
         NJS_POINT2 p = download_window_size;
-        online_quest_download_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(0x2C), &p);
-        online_quest_download_window->append_line(get_guild_text(0x14), 1);
+        online_quest_download_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(44), &p);
+        online_quest_download_window->append_line(get_guild_text(20), 1);
         online_quest_download_window->complete_reveal();
         online_quest_download_window->set_depth(37000.0f);
         main_task.begin_frame();
@@ -244,7 +244,7 @@ void begin_file_download(TRecvDownloadHead &file) {
         return;
     }
     memset(buf, 0, sizeof(buf));
-    strncpy(buf, head->filename, 0x10);
+    strncpy(buf, head->filename, sizeof(buf));
     if (strtok(buf, ".") == NULL) {
         return;
     }
@@ -286,7 +286,7 @@ void receive_quest_info(OnlineQuestInfo &info) {
                 online_quest_info_window = NULL;
             }
             NJS_POINT2 p = quest_info_window_size;
-            online_quest_info_window = TWindowMessage::create(get_window_layout_position(0x2E), (const f32 *)&p, 1, local_client_id);
+            online_quest_info_window = TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
             online_quest_info_window->set_depth(37000.0f);
             online_quest_info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
             if (TCameraCtrl::get_camera_id() >= 2) {

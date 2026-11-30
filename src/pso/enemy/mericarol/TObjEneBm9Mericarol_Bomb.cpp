@@ -42,7 +42,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
         mask |= 0x100000;
     }
     if (this->bodies->flags & mask) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             obj = TObjPlayer::get_battle_param(i);
             if (obj == 0) {
                 break;
@@ -117,7 +117,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         if (this->deliver_direct_no_history(&this->contact, &this->attack) != 0) {
             ((TObjEneBm9Mericarol *)(find_entity_by_id(owner_id)))->notify_bomb_hit();
             if (attack.kind == 0 && this->final_blast != 0) {
-                attack.kind = 0x12;
+                attack.kind = 18;
                 this->deliver_direct_no_history(&this->contact, &this->attack);
             }
             queue_destruction();
@@ -129,7 +129,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r1.x = 0;
             r1.y = this->yaw + ANGLE_DEGREES(90);
             r1.z = 0;
-            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 0x207, 0x40);
+            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 519, 0x40);
             if (effect != NULL) {
                 effect->enable();
             }
@@ -188,14 +188,14 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     this->attack.power = power;
     switch (owner->get_phase()) {
     case 1:
-        phase_effect_id = 0x20A;
+        phase_effect_id = 522;
         break;
     case 2:
-        phase_effect_id = 0x209;
+        phase_effect_id = 521;
         break;
     case 0:
     default:
-        phase_effect_id = 0x208;
+        phase_effect_id = 520;
         break;
     }
     bodies->radius = 2.0f;

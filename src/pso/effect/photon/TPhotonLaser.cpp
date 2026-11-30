@@ -63,7 +63,7 @@ void TPhotonLaser::run_task() {
         vel.x = 0.0f;
         vel.y = 0.0f;
         vel.z = 0.0f;
-        spawn_particle_effect(&pos, 0x13D);
+        spawn_particle_effect(&pos, 317);
         queue_destruction();
     }
 }
@@ -87,6 +87,6 @@ TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner
     vel.z *= params->speed;
     range = params->range;
     pad_35C = params->pad_2C;
-    emitter = create_particle_emitter(&pos, 0x134);
+    emitter = create_particle_emitter(&pos, 308);
     angle = 0;
 }

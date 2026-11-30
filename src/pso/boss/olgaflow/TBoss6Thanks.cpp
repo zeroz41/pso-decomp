@@ -70,8 +70,8 @@ s32 TBoss6Thanks::was_thanks_shown() {
 s32 TBoss6Thanks::check_ship_door() {
     return get_story_flag(0x98) != 0;
 }
-void TBoss6Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(154); }
-void TBoss6Thanks::dispatch_darkfalz_phase() { set_story_flag_or_send_quest_flag(152); }
+void TBoss6Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(0x9A); }
+void TBoss6Thanks::dispatch_darkfalz_phase() { set_story_flag_or_send_quest_flag(0x98); }
 
 void TBoss6Thanks::update_particle_emitters() {
     s32 i;
@@ -220,10 +220,10 @@ TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
     model0 = get_bml_model(archive, 7);
     texture0 = get_bml_texlist(archive, 7);
     motions[0] = get_bml_motion(archive, 9);
-    motions[1] = get_bml_motion(archive, 0xB);
+    motions[1] = get_bml_motion(archive, 11);
     model1 = get_bml_model(archive, 9);
     texture1 = get_bml_texlist(archive, 9);
-    motion1 = get_bml_motion(archive, 0xA);
+    motion1 = get_bml_motion(archive, 10);
     clear_particle_emitters();
     state = 0;
     next_motion = 0;

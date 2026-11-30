@@ -54,7 +54,7 @@ void handle_6x71_unblock_game_join(void);
 void handle_6x72_done_loading_into_game(void);
 void send_6x6F_quest_flags(s32 client_id);
 
-extern char lobby_ship_name[0x28];
+extern char lobby_ship_name[40];
 
 // Lobby log lines, window titles and messages; defined at the end of TLobby.cpp,
 // after the code that uses them.

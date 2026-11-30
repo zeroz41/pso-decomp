@@ -147,7 +147,7 @@ s16 dns_init(void) {
             p->socket = -1;
             p->id = 0;
             p->waiter = DNS_NO_WAITER;
-            p->status = -65;
+            p->status = -0x41;
             p->outstanding = 0;
             p->msg = 0;
             p->reply = 0;
@@ -165,7 +165,7 @@ s32 dns_close(s16 i) {
     DnsResolverState *g = &dns_resolver_state;
     DnsQuery *e;
     if (i < 0 || i > g->nqueries) { return -2; }
-    e = (DnsQuery *)((u8 *)g->queries + i * 0x3C);
+    e = (DnsQuery *)((u8 *)g->queries + i * 60);
     if (e->active == 0) { return -2; }
     return close_and_reset_connection(e);
 }
@@ -311,7 +311,7 @@ static inline DnsQuery *dns_alloc_query(DnsResolverState *g) {
     return e;
 }
 static inline s16 dns_open_socket(DnsQuery *e) {
-    e->socket = udp_open(0, 0, 0, 0x35, complete_pending_request, AT_DNS_UdpReceiver);
+    e->socket = udp_open(0, 0, 0, 53, complete_pending_request, AT_DNS_UdpReceiver);
     return e->socket;
 }
 static inline s16 dns_send_query(DnsQuery *e, NetworkAddress *dst) {
@@ -461,7 +461,7 @@ static inline s32 addr_compare(u32 family, NetworkAddress *a, NetworkAddress *b)
         if (b->family != 6) {
             return -1;
         }
-        return NetMemcmp(a->address, b->address, 0x10);
+        return NetMemcmp(a->address, b->address, 16);
     default:
     case 0:
         return -1;
@@ -713,7 +713,7 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
   s16 reply_len;
   DnsBuffer *s;
   s32 pad[2];
-  if (((UdpDatagram *)req)->port != 0x35)
+  if (((UdpDatagram *)req)->port != 53)
   {
     return 1;
   }
@@ -1055,7 +1055,7 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
             }
             rec.rtype = DNS_TYPE_AAAA;
             rec.addr.family = 6;
-            NetMemcpy(rec.addr.address, rr + DNS_RR_HEADER_SIZE, 0x10);
+            NetMemcpy(rec.addr.address, rr + DNS_RR_HEADER_SIZE, 16);
             found = find_host_addr(host, &rec);
             if (found == 0) {
                 found = dns_alloc_addr(host);
@@ -1065,7 +1065,7 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
                 found->used = 1;
                 found->rtype = DNS_TYPE_AAAA;
                 found->addr.family = 6;
-                NetMemcpy(found->addr.address, rr + DNS_RR_HEADER_SIZE, 0x10);
+                NetMemcpy(found->addr.address, rr + DNS_RR_HEADER_SIZE, 16);
                 found->host = host;
                 append_to_list(host, found);
             }
@@ -1396,7 +1396,7 @@ r = -1;
 }
 else
 {
-r = NetMemcmp(node->addr.address, key, 0x10);
+r = NetMemcmp(node->addr.address, key, 16);
 }
 break;
 case 0:
@@ -1679,8 +1679,8 @@ s32 dns_compare_addr(DnsAddr *node, DnsAddr *rec) {
             }
             addr = node->addr.address;
             right = rec->addr.address;
-            addr_len = 0x10;
-            return NetMemcmp(addr, right, 0x10);
+            addr_len = 16;
+            return NetMemcmp(addr, right, 16);
         default:
         case 0:
             addr = (u8 *)((void *)-1);
@@ -1709,8 +1709,8 @@ s32 dns_compare_addr(DnsAddr *node, DnsAddr *rec) {
             }
             addr = node->addr.address;
             right = rec->addr.address;
-            addr_len = 0x10;
-            return NetMemcmp(addr, right, 0x10);
+            addr_len = 16;
+            return NetMemcmp(addr, right, 16);
         default:
         case 0:
             addr = (u8 *)((void *)-1);

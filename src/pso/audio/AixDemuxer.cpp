@@ -61,7 +61,7 @@ void aix_demuxer_exec_server(void) {
 static inline s32 parse_aix_packet_header(u8 *data, u32 size, AixPacketHeader *out) {
     AixPacketHeader *header = out;
     u8 *p;
-    if (size < 0x10) {
+    if (size < 16) {
         return 0;
     }
     p = data;
@@ -79,7 +79,7 @@ static inline s32 parse_aix_packet_header(u8 *data, u32 size, AixPacketHeader *o
         while (1) {
         }
     }
-    return 0x10;
+    return 16;
 }
 
 s32 demux_stream_chunks(AixDemuxer *demuxer) {
@@ -180,7 +180,7 @@ s32 parse_aix_header(u8 *data, s32 size, AixHeader *header) {
         header->segments[i].size = READ_BE32(p + 4);
         header->segments[i].sample_count = READ_BE32(p + 8);
         header->segments[i].sample_rate = READ_BE32(p + 12);
-        p += 0x10;
+        p += 16;
     }
     header->info_count = (s8)p[0];
     p += 8;

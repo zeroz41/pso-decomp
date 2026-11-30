@@ -84,7 +84,7 @@ void TChCrCharSelect::handle_menu_input() {
     }
     if (creation_buttons_pressed(4)) {
         play_sound_effect(0x52D01, 0, 0, 0);
-        apply_delay = 0xA;
+        apply_delay = 10;
         TChCrCharSelect::input_mode = 2;
     }
 }

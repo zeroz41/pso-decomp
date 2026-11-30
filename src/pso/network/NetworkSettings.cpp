@@ -15,7 +15,7 @@
 #include "pso/player/PlayerDataLoad.h"
 
 BOOL read_dial_prefix(char *dst) {
-    if (get_network_config_outside_line_number(dst, 0x20) == 0) {
+    if (get_network_config_outside_line_number(dst, 32) == 0) {
         return strlen(dst) != 0 ? TRUE : FALSE;
     }
     return FALSE;
@@ -257,10 +257,10 @@ s32 init_struct(LanConfigRecord *info) {
 }
 
 s32 init_work(s32 unused, AccountConfigRecord *info) {
-    u8 scratch[0x40];
-    u8 dst[0x20];
+    u8 scratch[64];
+    u8 dst[32];
 
-    memset(info, 0, 0x270);
+    memset(info, 0, 624);
     if (!(network_info_flags & 1)) {
         return 0;
     }
@@ -273,9 +273,9 @@ s32 init_work(s32 unused, AccountConfigRecord *info) {
     get_network_config_pop_server(info->pop_server, sizeof(info->pop_server));
     get_network_config_pop_id(info->pop_user, sizeof(info->pop_user));
     get_network_config_pop_password(info->pop_password, sizeof(info->pop_password));
-    memset(dst, 0, 0x20);
-    memset(scratch, 0, 0x40);
-    get_network_config_outside_line_number((char *)((s32 *)dst), 0x20);
+    memset(dst, 0, sizeof(dst));
+    memset(scratch, 0, sizeof(scratch));
+    get_network_config_outside_line_number((char *)((s32 *)dst), sizeof(dst));
     get_network_config_phone_number(0, info->phone[0], sizeof(info->phone[0]));
     get_network_config_phone_number(1, info->phone[1], sizeof(info->phone[1]));
     get_network_config_phone_number(2, info->phone[2], sizeof(info->phone[2]));

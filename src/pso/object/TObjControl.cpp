@@ -503,7 +503,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
         }
     }
     p->add_actor_exp(val);
-    create_font_small_task(&body_center, 0xFFFF00FF, 0x14, 0x14, "EXP", val, p->get_entity_id());
+    create_font_small_task(&body_center, 0xFFFF00FF, 20, 20, "EXP", val, p->get_entity_id());
 }
 
 void TObjEnemy::distribute_experience() {

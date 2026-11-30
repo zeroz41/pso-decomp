@@ -85,8 +85,8 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     register_object_by_id();
     set_indexed_flags(0, 0x08000000);
     mode = 0;
-    hp = 0x12C;
-    hpmax = 0x12C;
+    hp = 300;
+    hpmax = 300;
     view_range = 400.0f;
     model_radius = model->chunk_model->r;
     hover_height = 60.0f;
@@ -298,8 +298,8 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     s32 area;
     s32 i;
     TObjEnemy *p;
-    spawn_particle_effect(&position, 0x45);
-    spawn_particle_effect(&position, 0x46);
+    spawn_particle_effect(&position, 69);
+    spawn_particle_effect(&position, 70);
     area = get_current_floor_area();
     if (area >= AREA_CENTRAL_CONTROL_AREA || area < AREA_VR_TEMPLE_ALPHA) {
         play_sound_effect(0x4003AD16, &position, 0, 0);
@@ -324,7 +324,7 @@ f32 TOCtrlDubchik::receive_weapon_special_attack(TObjChara *attacker, CollisionB
         } else {
             VecCopy(&pos, &body_center);
         }
-        TOCtrlDubchik::create_font(&pos, (s32)0xFFFF0000, 0x14, "MISS");
+        TOCtrlDubchik::create_font(&pos, (s32)0xFFFF0000, 20, "MISS");
     }
     return 0.0f;
 }

@@ -178,7 +178,7 @@ void TOChatSensor::init_params() {
         this->script_label = (s32) this->set_params[0];
     } else {
         this->switch_id = (u16) this->set_params[0];
-        if ((u16) this->switch_id > 0x100U) {
+        if ((u16) this->switch_id > 256U) {
             this->switch_id = 0xFFFF;
         }
     }
@@ -200,7 +200,7 @@ void TOChatSensor::handle_chat_message(char *message) {
         mode = match_mode;
         r = -1;
         if (mode == 0) {
-            r = find_chat_keyword(message, (char (*)[0x20])trigger_text, current_language);
+            r = find_chat_keyword(message, (char (*)[32])trigger_text, current_language);
         } else if (mode == 1) {
             r = 0;
         }
@@ -213,7 +213,7 @@ void TOChatSensor::handle_chat_message(char *message) {
                     }
                     state = 1;
                 }
-            } else if (this->switch_id < 0x100) {
+            } else if (this->switch_id < 256) {
                 pkt.init();
                 pkt.switch_flag_floor = get_current_floor();
                 pkt.switch_flag_num = this->switch_id;

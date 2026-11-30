@@ -37,7 +37,7 @@ void TItemWeaponTwinPsychogun::draw_held_model() {
 TItemWeaponTwinPsychogun::~TItemWeaponTwinPsychogun() {}
 
 TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(547);
+    set_weapon_flags(0x223);
 }
 
 TItem *TItemWeaponTwinPsychogun::create(u8 *item) {

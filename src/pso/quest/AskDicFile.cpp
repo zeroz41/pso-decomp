@@ -6,10 +6,10 @@
 #include "pso/quest/QuestDownloadServer.h"
 #include "pso/system/ArrayCount.h"
 
-char quest_vm_download_server_file_info[0x44] ATTRIBUTE_ALIGN(4);
+char quest_vm_download_server_file_info[68] ATTRIBUTE_ALIGN(4);
 QuestDownloadFileCache quest_download_slot_table;
 u8 quest_name_index_table[1024][4] ATTRIBUTE_ALIGN(4);
-u8 ask_header_buffer[0x404];
+u8 ask_header_buffer[1028];
 s32 quest_download_ask_header_size;
 s32 quest_download_header_name_index_hi_count;
 QuestDownloadCachePage *file_page_cache_head;
@@ -79,10 +79,10 @@ void reset_text_input_state(s32 mode) {
     input_code_end = quest_download_scratch_storage;
     input_code_cursor = quest_download_scratch_storage;
     quest_text_end = 0;
-    reset_slot_range(0, 0x50, 0);
+    reset_slot_range(0, 80, 0);
     reset_entry_text_accumulator();
     if (mode == 1) {
-        quest_download_match_length_limit = 0x23;
+        quest_download_match_length_limit = 35;
         text_input_mode = 1;
     }
 }
@@ -201,13 +201,13 @@ void init_buffer_pointers() {
     input_code_end = quest_download_scratch_storage;
     input_code_cursor = quest_download_scratch_storage;
     quest_text_end = 0;
-    reset_slot_range(0, 0x50, 0);
+    reset_slot_range(0, 80, 0);
     reset_entry_text_accumulator();
 }
 #pragma pop
 
 s32 get_buffer_size() {
-    return 0x48;
+    return 72;
 }
 
 
@@ -561,7 +561,7 @@ s32 set_slot_values_for_indices(s32 *ids, s32 count, u32 value) {
     s32 i;
     for (i = 0; i < count; i++, ids++) {
         s32 idx = *ids;
-        if (idx >= 0 && idx < 0x80 && quest_download_slot_table.entries[idx].referenceCount != 0) {
+        if (idx >= 0 && idx < 128 && quest_download_slot_table.entries[idx].referenceCount != 0) {
             quest_download_slot_table.entries[idx].value = (u8)value;
         }
     }
@@ -692,7 +692,7 @@ inline s32 seek_file_retry(s32 pos) {
 }
 void retry_seek_active_entries() {
     QuestDownloadCachePage *e;
-    u8 unused[0x18];
+    u8 unused[24];
     for (e = file_page_cache_head; e != NULL; e = e->next) {
         if (e->state == 1) {
             seek_file_retry((e->pageIndex << 10) + 0x3400);
@@ -706,7 +706,7 @@ void set_active() {
 }
 
 u8 *get_cached_page(s32 page) {
-    u8 unused[0x38];
+    u8 unused[56];
     QuestDownloadCachePage *prev = NULL;
     QuestDownloadCachePage *p = file_page_cache_head;
 
@@ -736,7 +736,7 @@ u8 *get_cached_page(s32 page) {
     p->pageIndex = page;
     p->state = 0;
     if (seek_dictionary(p->pageIndex * 0x400 + 0x3400) != -1) {
-        aram_dma_read(quest_download_file_handle, p->bytes, 0x400);
+        aram_dma_read(quest_download_file_handle, p->bytes, 1024);
     }
     return p->bytes;
 }
@@ -891,7 +891,7 @@ s32 is_char_allowed(const u8 *text, s16 len) {
 #pragma dont_inline off
 #pragma inline_depth(2)
 s32 read_name_index_table(void) {
-    if (seek_dictionary(0x400) == -1) {
+    if (seek_dictionary(1024) == -1) {
         return -1;
     }
     if (aram_dma_read(quest_download_file_handle, quest_name_index_table, 0x1000) != 0x1000) {
@@ -952,11 +952,11 @@ inline s32 seek_dictionary_file(const char *filename, s32 pos) {
 }
 s32 read_ask_header() {
     u8 *h;
-    u8 unused[0x18];
+    u8 unused[24];
     if (seek_dictionary_file(quest_vm_download_server_file_info, 0) == -1) {
         return -1;
     }
-    if (aram_dma_read(quest_download_file_handle, ask_header_buffer, 0x400) != 0x400) {
+    if (aram_dma_read(quest_download_file_handle, ask_header_buffer, 1024) != 1024) {
         return -1;
     }
     h = ask_header_buffer;

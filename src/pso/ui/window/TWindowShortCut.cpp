@@ -70,9 +70,9 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     WindowTextEntry *preview = (WindowTextEntry *)get_array_entry(10);
 
     kind = shortcut[0];
-    set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(0xC4), 0);
+    set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(196), 0);
     get_shortcut_entry_codes(index, &icon, &icon_detail, client_index);
-    if (icon != 0x33) {
+    if (icon != 51) {
         const NJS_POINT2 *origin = get_entry_ptr(icon);
         shortcut_icon->flags &= ~2;
         shortcut_icon->set_sprite_uv_from_pixels(origin->x, origin->y);
@@ -82,15 +82,15 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
 
     const NJS_POINT2 *detail_origin = get_entry_ptr(icon_detail);
     detail_icon->set_sprite_uv_from_pixels(detail_origin->x, detail_origin->y);
-    set_text_entry_string(kind_label, TWindowSubStatusDisp::get_message_10(0xC5), 0);
-    set_text_entry_string(kind_name, TWindowSubStatusDisp::get_message_10(0xC0 + kind), 0);
+    set_text_entry_string(kind_label, TWindowSubStatusDisp::get_message_10(197), 0);
+    set_text_entry_string(kind_name, TWindowSubStatusDisp::get_message_10(192 + kind), 0);
     s32 kind_sprite = shortcut_kind_sprites[kind - 1];
     const NJS_POINT2 *kind_origin = get_entry_ptr(kind_sprite);
     kind_icon->set_sprite_uv_from_pixels(kind_origin->x, kind_origin->y);
 
     position.x = 211.0f;
     position.y = 380.0f;
-    set_text_entry_string(preview_label, TWindowSubStatusDisp::get_message_10(0x35), 0);
+    set_text_entry_string(preview_label, TWindowSubStatusDisp::get_message_10(53), 0);
 
     switch (kind) {
     case 0:
@@ -171,7 +171,7 @@ TWindowShortCut::~TWindowShortCut() {
 TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut) : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
     WindowHeading *heading;
     m_name = TWindowShortCut::class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x35), this->client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(53), this->client_index);
     this->heading = heading;
     this->preview_window = NULL;
     this->symbol_preview = NULL;

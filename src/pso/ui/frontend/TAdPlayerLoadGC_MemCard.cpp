@@ -322,7 +322,7 @@ void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index) {
 
 int get_card_wait_state(void) {  return card_wait_state; }
 s32 card_blocks_for_size(s32, s32, u32 size) {
-    return (s32) (((size >> 0xDU) + 3) << 0xD) / 8192;
+    return (s32) (((size >> 13U) + 3) << 13) / 8192;
 }
 s32 TAdPlayerLoadGC::get_load_result(s32) {
     return card_result_code;
@@ -402,24 +402,24 @@ s32 start_memcard_write(s32 chan, const char *name, void *buf, s32 blocks, CardW
 
 s32 TAdPlayerLoadGC::build_save_file_image(void *image, CardSaveDescriptor *file) {
     DateStamp ds;
-    char buf[0x80];
+    char buf[128];
     s32 size;
     CardSaveHeader *h;
-    memset(buf, 0, 0x80);
+    memset(buf, 0, sizeof(buf));
     h = (CardSaveHeader *)::operator new(sizeof(*h));
     memset(h->title, 0, sizeof(h->title));
     memset(h->comment, 0, sizeof(h->comment));
     strncpy(h->title, "PSO EPISODE I & II Plus", sizeof(h->title));
     getDateStamp(&ds);
-    memset(buf, 0, 0x80);
+    memset(buf, 0, sizeof(buf));
     if (file->omit_title_space != 0) {
         sprintf(buf, "%s", file->title);
     } else {
         sprintf(buf, "%s ", file->title);
     }
-    strncpy(h->comment, buf, 0x20);
-    memcpy(h->banner, file->banner, 0x1800);
-    memcpy(h->icon, file->icon, 0x800);
+    strncpy(h->comment, buf, sizeof(h->comment));
+    memcpy(h->banner, file->banner, sizeof(h->banner));
+    memcpy(h->icon, file->icon, sizeof(h->icon));
     {
         s32 t = file->size;
         h->size = t;
@@ -670,8 +670,8 @@ check:
     if (CARDGetResultCode(chan) == -1) {
         goto busy;
     }
-    for (i = 0; i < 0x7F; i++) {
-        if (CARDGetStatus(chan, i, &st) == 0 && strncmp(st.fileName, name, 0x20) == 0) {
+    for (i = 0; i < 127; i++) {
+        if (CARDGetStatus(chan, i, &st) == 0 && strncmp(st.fileName, name, 32) == 0) {
             if (st.iconAddr == 0xFFFFFFFF) {
                 card_result_code = -0xBF;
                 return -0xBF;
@@ -742,7 +742,7 @@ check:
         goto busy;
     }
     found = 0;
-    for (i = 0; i < 0x7F; i++) {
+    for (i = 0; i < 127; i++) {
         if (CARDGetStatus(chan, i, &st) == 0 && strcmp(st.fileName, name) == 0) {
             found = 1;
             break;

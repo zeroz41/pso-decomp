@@ -317,11 +317,11 @@ G_DropItem_PC_V3_BB_6x5F::G_DropItem_PC_V3_BB_6x5F() {
     version[1] = 0;
     version[2] = 0;
     version[3] = 0;
-    __base_G_DropItem_DC_6x5F.header.size = 0xB;
+    __base_G_DropItem_DC_6x5F.header.size = 11;
 }
 G_DropItem_DC_6x5F::G_DropItem_DC_6x5F() {
     header.subcommand = 0x5F;
-    header.size = 0xA;
+    header.size = 10;
 }
 void G_DestroyFloorItem_6x5C::bswap() {
     header.bswap();

@@ -35,7 +35,7 @@ void TItemWeaponSealedJSword::update_weapon() {
 
 void TItemWeaponSealedJSword::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventSlowCurse(effect_objects, get_owner_client(), 0xE10, 0.25f);
+        new TItemTimerEventSlowCurse(effect_objects, get_owner_client(), 3600, 0.25f);
     }
     kill_count_seen = owner->get_kill_count();
 }

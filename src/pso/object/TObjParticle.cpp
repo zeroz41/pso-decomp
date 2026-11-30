@@ -71,7 +71,7 @@ TObjParticle::TObjParticle(TObject *parent, ObjectSetData *set_data) : TObjBase(
     if (scale.z < 0.0f) {
         base = 2;
         if (set_params[0] == 1) {
-            base = 0x42;
+            base = 66;
         }
         flags = base;
         if (set_params[1] == 1) {

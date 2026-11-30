@@ -63,7 +63,7 @@ void TAdChrSelSlotGC::render() {
         set_depth_buffer_settings_2();
     }
     set_color_blending_mode(0, 8);
-    set_color_blending_mode(1, 0xA);
+    set_color_blending_mode(1, 10);
     draw_slot_icons();
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);

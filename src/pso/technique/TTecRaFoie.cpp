@@ -105,23 +105,23 @@ void TTecRaFoie::spawn_effects(Vec *) {
     TObjChara *chara;
     if (bursts_in_place == 1) {
         if (is_split_screen()) {
-            spawn_particle_effect(&target, 0x39);
+            spawn_particle_effect(&target, 57);
         } else {
-            emitter = spawn_particle_effect(&target, 0x1A);
+            emitter = spawn_particle_effect(&target, 26);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
             }
         }
-        spawn_particle_effect(&target, 0x3A);
-        spawn_particle_effect(&target, 0x3B);
+        spawn_particle_effect(&target, 58);
+        spawn_particle_effect(&target, 59);
         return;
     }
     if (m_targets.count != 0) {
         chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
         if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
             Vec point = chara->body_center;
-            spawn_particle_effect(&point, 0x39);
-            emitter = spawn_particle_effect(&point, 0x1A);
+            spawn_particle_effect(&point, 57);
+            emitter = spawn_particle_effect(&point, 26);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
             }
@@ -195,7 +195,7 @@ void TFireExplosion::render() {
     set_texture_list(reinterpret_cast<NJS_TEXLIST *>(technique_texture_list));
     set_cull_back();
     set_draw_list_mask(3);
-    draw_ginja_object(get_bml_model(technique_effect_bml, 0xB));
+    draw_ginja_object(get_bml_model(technique_effect_bml, 11));
     restore_draw_list_mask();
     set_cull_none();
     pop_matrix();

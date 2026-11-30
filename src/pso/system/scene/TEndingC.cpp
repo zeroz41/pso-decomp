@@ -200,10 +200,10 @@ void TEndingC::run_task() {
 void TEndingC::render() {
     set_texture_list(reinterpret_cast<NJS_TEXLIST *>(&ending_c_wall_texlist));
     begin_screen_draw(1);
-    set_draw_texture_and_color(1, ((s32) (255.0f * primary_opacity) << 0x18) | 0xFF0000 | 0xFFFF);
+    set_draw_texture_and_color(1, ((s32) (255.0f * primary_opacity) << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(render_geometry[0], 0.98f);
     draw_textured_quad_at_depth(render_geometry[1], 0.98f);
-    set_draw_texture_and_color(0, ((s32) (255.0f * secondary_opacity) << 0x18) | 0xFF0000 | 0xFFFF);
+    set_draw_texture_and_color(0, ((s32) (255.0f * secondary_opacity) << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(render_geometry[2], 0.99f);
     end_screen_draw();
 }

@@ -153,27 +153,27 @@ const s32 boss6_type1_spawn_rotation[3] = {ANGLE_DEGREES(180), 0, 0};
 const Boss6EffectSlotDesc TBoss6Type1::effect_slot_table[4] = {{528, -1}, {529, -1}, {533, 7}, {542, -1}};
 // Node -1 ends a node list.
 const ModelNodePositionEntry boss6_type1_model_node_desc[12] = {
-    {0x06, {0.0f, 0.0f, 0.0f}},
-    {0x09, {20.0f, 20.0f, 0.0f}},
-    {0x10, {0.0f, 0.0f, 0.0f}},
-    {0x23, {0.0f, 0.0f, 0.0f}},
-    {0x24, {0.0f, 0.0f, 0.0f}},
-    {0x27, {0.0f, 0.0f, 0.0f}},
-    {0x28, {0.0f, 0.0f, 0.0f}},
-    {0x2A, {0.0f, 0.0f, 0.0f}},
-    {0x37, {0.0f, 0.0f, 0.0f}},
-    {0x38, {0.0f, 0.0f, 0.0f}},
-    {0x38, {0.0f, 1.0f, 0.0f}},
+    {6, {0.0f, 0.0f, 0.0f}},
+    {9, {20.0f, 20.0f, 0.0f}},
+    {16, {0.0f, 0.0f, 0.0f}},
+    {35, {0.0f, 0.0f, 0.0f}},
+    {36, {0.0f, 0.0f, 0.0f}},
+    {39, {0.0f, 0.0f, 0.0f}},
+    {40, {0.0f, 0.0f, 0.0f}},
+    {42, {0.0f, 0.0f, 0.0f}},
+    {55, {0.0f, 0.0f, 0.0f}},
+    {56, {0.0f, 0.0f, 0.0f}},
+    {56, {0.0f, 1.0f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 const ModelNodePositionEntry boss6_type1_model_node_desc_b[8] = {
-    {0x0F, {25.0f, 0.0f, 0.0f}},
-    {0x1C, {25.0f, 0.0f, 0.0f}},
-    {0x29, {25.0f, 0.0f, 0.0f}},
-    {0x36, {25.0f, 0.0f, 0.0f}},
-    {0x3C, {25.0f, 0.0f, 0.0f}},
-    {0x4D, {0.0f, 0.0f, 0.0f}},
-    {0x53, {0.0f, 0.0f, 0.0f}},
+    {15, {25.0f, 0.0f, 0.0f}},
+    {28, {25.0f, 0.0f, 0.0f}},
+    {41, {25.0f, 0.0f, 0.0f}},
+    {54, {25.0f, 0.0f, 0.0f}},
+    {60, {25.0f, 0.0f, 0.0f}},
+    {77, {0.0f, 0.0f, 0.0f}},
+    {83, {0.0f, 0.0f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 const Boss6StripDesc boss6_type1_build_table[2] = {{3, 1, 0}, {6, 1, 0}};
@@ -261,17 +261,17 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x2B), dispatch_shared_handler_b(0x2B), register_object(0x2B));
+    bind_enemy_combat_stats(register_boss(43), dispatch_shared_handler_b(43), register_object(43));
     referenceHp = hp;
     register_by_id();
-    set_param(0x4E);
+    set_param(78);
     init_motions();
     draw_callback_lists[1] = ModelNodePositionCapture::create(boss6_type1_model_node_desc, node_points);
     draw_callback_lists[0] = ModelNodePositionCapture::create(boss6_type1_model_node_desc_b, arm_node_positions);
     scroll_strips_u.build_tables(boss6_type1_build_table, 2);
     scroll_strips_v.build_tables(boss6_type1_scroll_strip_descs, 1);
-    trail_point_receiver = TBoss6Zanzo::create(this, 7, 0xF);
-    effect_point_receiver = TBoss6Zanzo::create(this, 2, 0xF);
+    trail_point_receiver = TBoss6Zanzo::create(this, 7, 15);
+    effect_point_receiver = TBoss6Zanzo::create(this, 2, 15);
     target_mode = 0;
     random_factor = 0;
     copy_boss6_type1_vec((saddr)&target_position, (saddr)&boss6_type1_origin);
@@ -388,8 +388,8 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
         v = -v;
     }
     atk->angle = base + v;
-    if ((s32)atk->radius == 0x12 && !is_near_center()) return;
-    atk->radius = 0x1C;
+    if ((s32)atk->radius == 18 && !is_near_center()) return;
+    atk->radius = 28;
     if (is_high()) {
         r = 0.000030517578f * (f32)rand();
         w = 0x12;
@@ -425,11 +425,11 @@ void TBoss6Type1::send_ret_rnd() {
     Boss6Type1AttackTarget s;
     s32 action;
     init_attack_params(&s);
-    s.radius = 0x1C;
-    action = 0x21;
+    s.radius = 28;
+    action = 33;
     attack_mode = 1;
     if (position.y < -20.0f) {
-        action = 0x26;
+        action = 38;
     }
     send_6xA4_action(action, &s);
 }
@@ -445,7 +445,7 @@ void TBoss6Type1::choose_attack() {
             send_flow_action_if_idle(this, rand_range_inclusive(5, 6));
             break;
         }
-        switch (pick_remapped_list_value(3, 5, 0x20)) {
+        switch (pick_remapped_list_value(3, 5, 32)) {
         case 3:
             send_flow_action_if_idle(this, (s8)(3));
             return;
@@ -479,7 +479,7 @@ void TBoss6Type1::choose_attack() {
             if (s.height == -2) {
                 action = 2;
             } else {
-                s.radius = 0x1C;
+                s.radius = 28;
             }
             break;
         case 22:
@@ -510,7 +510,7 @@ void TBoss6Type1::send_chal_ud() {
     v = ((u32)rotation.y >> 8) & 0xFF;
     v = 128.0f * (0.000030517578f * (f32)rand() - 0.5f) + v;
     ratio = 0.5f;
-    atk.radius = 0x1C;
+    atk.radius = 28;
     atk.angle = v;
     total = centop_count + cenbtm_count;
     if (total > 0) {
@@ -522,7 +522,7 @@ void TBoss6Type1::send_chal_ud() {
     }
     atk.height = v;
     attack_mode = 1;
-    send_6xA4_action(0x18, &atk);
+    send_6xA4_action(24, &atk);
 }
 #pragma pop
 
@@ -591,7 +591,7 @@ void TBoss6Type1::run_task() {
     }
     this->hp_ratio = (f32)this->hp / (f32)this->referenceHp;
     scroll_strips_u.scroll_strips_uv(8, 0);
-    scroll_strips_v.scroll_strips_uv(0, 0x22);
+    scroll_strips_v.scroll_strips_uv(0, 34);
     update_sway();
     update_effect_slots();
     this->frame_counter += 1;
@@ -757,7 +757,7 @@ void TBoss6Type1::draw_part_motions() {
 }
 #pragma pop
 void TBoss6Type1::load_params_from_table() {
-    const BattleMovementParams *rec = dispatch_shared_handler_a(0x2B);
+    const BattleMovementParams *rec = dispatch_shared_handler_a(43);
     this->beam_damage = (s32)rec->values.floats[0];
     if ((f32) this->beam_damage <= 0.0f) {
         this->beam_damage = (s32) TBoss6Type1::param_table[0];
@@ -802,7 +802,7 @@ void TBoss6Type1::load_params_from_table() {
     if (this->laser_fire_time <= 0) {
         this->laser_fire_time = (s32) TBoss6Type1::param_table[9];
     }
-    this->low_hp_float_time = (s32)dispatch_shared_handler_a(0x2F)->values.floats[5];
+    this->low_hp_float_time = (s32)dispatch_shared_handler_a(47)->values.floats[5];
     if ((f32) this->low_hp_float_time <= 0.0f) {
         this->low_hp_float_time = (s32) TBoss6Type1::param_table[11];
     }
@@ -1040,8 +1040,8 @@ void TBoss6Type1::update_beam_attack() {
         dlt.y *= s;
         dlt.z *= s;
         for (j = 0; j < cnt; j++) {
-            spawn_particle_effect_with_flags(&e, 0x212, 0x40);
-            spawn_particle_effect_with_flags(&e, 0x213, 0x40);
+            spawn_particle_effect_with_flags(&e, 530, 0x40);
+            spawn_particle_effect_with_flags(&e, 531, 0x40);
             vec3_add_to(&e, &dlt);
         }
         VecCopy(&last_beam_point, &c);
@@ -1625,7 +1625,7 @@ int TBoss6Type1::is_delta_threshold_reached() {
     return get_hp_drop_since_latch() >= delta_threshold ? 1 : 0;
 }
 s32 TBoss6Type1::has_enough_free_child_ids() {
-    return this->plot_falz->count_free_child_ids() > 0x20;
+    return this->plot_falz->count_free_child_ids() > 32;
 }
 
 void TBoss6Type1::reset_fields_4e0() { this->timer_limit = 0; this->timer_elapsed = 0; }
@@ -1880,8 +1880,8 @@ void TBoss6Type1::clamp_to_arena_radius(Vec *out) {
 
 s32 TBoss6Type1::pick_remapped_list_value(s32 a, s32 b, s32 n) {
     s32 i;
-    if (n > 0x20) {
-        n = 0x20;
+    if (n > 32) {
+        n = 32;
     }
     for (i = 0; i < n; i++) {
         s32 v = action_history[i];
@@ -1915,8 +1915,8 @@ s32 TBoss6Type1::pick_random_entry(const s32 *table, s32 count) {
 s32 TBoss6Type1::count_matches(s32 action, s32 depth) {
     s32 i;
     s32 cnt;
-    if (depth > 0x20) {
-        depth = 0x20;
+    if (depth > 32) {
+        depth = 32;
     }
     cnt = 0;
     for (i = 0; i < depth; i++) {

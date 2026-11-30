@@ -98,8 +98,8 @@ static CollisionBody collision_bodies[5] = {
 static f32 pulse_color_start[3] = {0.0f, 178.0f, 255.0f};
 static f32 pulse_color_end[3] = {255.0f, 0.0f, 0.0f};
 static s32 pulse_speeds[2] = {0x300, 0x2000};
-static BreakUpParamRow death_breakup_params = {0x14, 0.06f, 3.0f, 0.9f, 0.2f, 0.55f, 0.8f};
-static BreakUpParamRow part_breakup_params = {0x14, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f};
+static BreakUpParamRow death_breakup_params = {20, 0.06f, 3.0f, 0.9f, 0.2f, 0.55f, 0.8f};
+static BreakUpParamRow part_breakup_params = {20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f};
 static s16 part_breakup_node_ids[5] = {2, 0x12, 0x32, 0x22, 0x29};
 
 static inline f32 max_f32(f32 a, f32 b) { return (a > b) ? a : b; }
@@ -107,7 +107,7 @@ static inline f32 min_f32(f32 a, f32 b) { return (a < b) ? a : b; }
 static inline s32 max_s32(s32 a, s32 b) { return (a > b) ? a : b; }
 static inline s32 min_s32(s32 a, s32 b) { return (a < b) ? a : b; }
 
-static u8 lbl_804FF008[0x28];
+static u8 lbl_804FF008[40];
 static s16 wave_delays[3];
 static TBreakUpMdlData *breakup_models[5];
 static NJS_OBJECT *breakup_flags_a[32];
@@ -199,7 +199,7 @@ void TBoss3VoloptP02::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     update_prev_position();
     register_by_id();
     load_params_from_table(19);
@@ -298,11 +298,11 @@ void TBoss3VoloptP02::load_resources() {
     node_44_color = reinterpret_cast<u8 *>(model_node_44->chunk_model->polygon_list);
     node_27_color = reinterpret_cast<u8 *>(model_node_27->chunk_model->polygon_list);
     node_3f_color = reinterpret_cast<u8 *>(model_node_3f->chunk_model->polygon_list);
-    boss_stat_handle = register_boss(0x25);
-    shared_handler_b = dispatch_shared_handler_b(0x25);
-    object_handle = register_object(0x25);
-    volopt_p02_params = (VoloptP02Params *)dispatch_shared_handler_a(0x25);
-    part_params = (s32 *)dispatch_shared_handler_a(0x2A);
+    boss_stat_handle = register_boss(37);
+    shared_handler_b = dispatch_shared_handler_b(37);
+    object_handle = register_object(37);
+    volopt_p02_params = (VoloptP02Params *)dispatch_shared_handler_a(37);
+    part_params = (s32 *)dispatch_shared_handler_a(42);
 }
 
 void TBoss3VoloptP02::free_resources() {
@@ -421,7 +421,7 @@ void TBoss3VoloptP02::check_and_trigger() {
     if (!test_actor_flags(0x800) && !(behavior_flags & 0x40000)) {
         check_and_notify();
         behavior_flags &= ~1;
-        this->update_if_active(0xB);
+        this->update_if_active(11);
     }
 }
 
@@ -434,12 +434,12 @@ void TBoss3VoloptP02::set_motion(u16 target_id) {
 }
 
 void TBoss3VoloptP02::set_action_wait(u16 target_id) {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x80000) && (mode != 0xA)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x80000) && (mode != 10)) {
         check_and_notify();
         if (target_id != NO_ENTITY_ID) {
             targetId = target_id;
             behavior_flags &= ~1;
-            this->update_if_active(0xA);
+            this->update_if_active(10);
         }
     }
 }
@@ -511,7 +511,7 @@ void TBoss3VoloptP02::update_attack() {
         this->requested_action = 0;
         cycle_count = 0;
     case 1:
-        timer = 0x5A;
+        timer = 90;
         state = 2;
         push_players_out_of_radius();
     case 2:
@@ -524,7 +524,7 @@ void TBoss3VoloptP02::update_attack() {
         play_persistent_sound(0x4003A60E, this, &position, 0, 0);
         advance_animation();
         render_anim_model_at_pos();
-        get_anim_node_position(0x3C, &line_origin);
+        get_anim_node_position(60, &line_origin);
         if (--timer <= 0) {
             this->requested_action = 2;
             play_sound_effect(0x4003A817, &position, 0, 0);
@@ -543,12 +543,12 @@ void TBoss3VoloptP02::update_attack() {
         play_persistent_sound(0x4003A60E, this, &position, 0, 0);
         advance_animation();
         render_anim_model_at_pos();
-        get_anim_node_position(0x3C, &line_origin);
+        get_anim_node_position(60, &line_origin);
         if (this->frame >= 33.0f) {
             render_anim_model_at_pos();
-            get_anim_node_position(0x39, &pos);
-            emitter = (TObject *)create_particle_emitter(&pos, 0x1A0);
-            timer = 0x1E;
+            get_anim_node_position(57, &pos);
+            emitter = (TObject *)create_particle_emitter(&pos, 416);
+            timer = 30;
             state = 4;
         }
         collect_targets_in_arc();
@@ -565,7 +565,7 @@ void TBoss3VoloptP02::update_attack() {
         turn_toward_point(&target->position, 1382, -ANGLE_DEGREES(90));
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
         render_anim_model_at_pos();
-        get_anim_node_position(0x3C, &line_origin);
+        get_anim_node_position(60, &line_origin);
         push_matrix_from(identity_matrix);
         {
             Vec v = {38.0f, 31.0f, 0.0f};
@@ -609,7 +609,7 @@ void TBoss3VoloptP02::update_attack() {
             if (TBoss3Volopt::is_v2_mode()) {
                 timer = wave_delays[wave_index];
             } else {
-                timer = 0x14;
+                timer = 20;
             }
             state = 7;
         }
@@ -680,11 +680,11 @@ void TBoss3VoloptP02::update_front_attack() {
             s32 turn;
             advance_animation();
             push_players_out_of_radius();
-            turn = turn_toward_point(&target->position, 0x566, 0);
+            turn = turn_toward_point(&target->position, 1382, 0);
             play_persistent_sound(0x4003A60E, this, &position, 0, 0);
-            if ((turn < 0 ? -turn : turn) <= 0x566) {
+            if ((turn < 0 ? -turn : turn) <= 1382) {
                 timer = 45;
-                emitter = (TObject *)create_particle_emitter(&position, 0x11F);
+                emitter = (TObject *)create_particle_emitter(&position, 287);
                 state = 2;
             }
         }
@@ -732,7 +732,7 @@ void TBoss3VoloptP02::update_front_attack() {
     case 5: {
         f32 blend;
         f32 inverse;
-        turn_toward_point(&target->position, 0x566, 0);
+        turn_toward_point(&target->position, 1382, 0);
         play_persistent_sound(0x4003A30C, this, &position, 0, 0);
         for (i = 0; i < ARRAY_COUNT(chain_nodes_a); i++) {
             if (timer < (duration / 6) * (5 - i)) {
@@ -757,7 +757,7 @@ void TBoss3VoloptP02::update_front_attack() {
             rotate_matrix_y(0, rotation.y);
             matrix_mult_vec(0, &v, &v);
             pop_matrix();
-            emitter = (TObject *)create_particle_emitter(&v, 0x11F);
+            emitter = (TObject *)create_particle_emitter(&v, 287);
             timer = 15;
             state = 6;
         }
@@ -832,7 +832,7 @@ void TBoss3VoloptP02::update_back_attack() {
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
     case 0:
-        timer = 0x3C;
+        timer = 60;
         volley_count = 0;
         state = 1;
     case 1:
@@ -854,7 +854,7 @@ void TBoss3VoloptP02::update_back_attack() {
             play_sound_effect(0x4003A811, &position, 0, 0);
         }
         if (this->frame >= 22.0f) {
-            timer = 0xA;
+            timer = 10;
             state = 3;
         }
         break;
@@ -876,7 +876,7 @@ void TBoss3VoloptP02::update_back_attack() {
         if (count > 0) {
             play_sound_effect(0x4003AD13, &position, 0, 0);
         }
-        timer = 0xF;
+        timer = 15;
         state = 5;
     }
     case 5:
@@ -939,8 +939,8 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
             matrix_mult_vec(0, &v, &out);
             vec3_add_to(&out, &position);
             pop_matrix();
-            heal_emitter = (TObject *)create_particle_emitter(&out, 0x1A1);
-            timer = 0x1E;
+            heal_emitter = (TObject *)create_particle_emitter(&out, 417);
+            timer = 30;
             state = 2;
         }
         break;
@@ -954,7 +954,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                 heal_emitter = NULL;
             }
             n = TBoss3VoloptP02::get_int_param(3) / 5;
-            create_boss_health_font(&body_center, (s32)(0xFF00FF00), 0x1E, "HP", n);
+            create_boss_health_font(&body_center, (s32)(0xFF00FF00), 30, "HP", n);
             hp = min_s32(hp + n, hpmax);
             for (s32 i = 0; i < ARRAY_COUNT(part_hp); i++) {
                 if (part_hp[i] > 0) {
@@ -966,9 +966,9 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                     part_hp[i] = lim;
                 }
             }
-            timer = 0x3C;
-            hp = min_s32(hp + 0xA, hpmax);
-            heal_emitter = (TObject *)create_particle_emitter(&position, 0x1A2);
+            timer = 60;
+            hp = min_s32(hp + 10, hpmax);
+            heal_emitter = (TObject *)create_particle_emitter(&position, 418);
             state = 3;
             play_sound_effect(0x4002AB0E, &position, 0, 0);
         }
@@ -1043,8 +1043,8 @@ void TBoss3VoloptP02::update_death_sequence() {
         destroy_children();
         this->requested_action = 0;
         advance_animation();
-        timer = 0x3C;
-        start_camera_shake(0xB4, 0.04f);
+        timer = 60;
+        start_camera_shake(180, 0.04f);
         state = 1;
         TBoss3Volopt::start_rumble();
         break;
@@ -1091,7 +1091,7 @@ void TBoss3VoloptP02::update_death_sequence() {
             TBoss3Volopt::update_phase();
             TBoss3Volopt::stop_rumble();
             state = 4;
-            timer = 0x10;
+            timer = 16;
         }
         break;
     case 4:
@@ -1121,7 +1121,7 @@ void TBoss3VoloptP02::spawn_ambient_particles() {
         pos.x = (radius * cos_table_lookup(angle)) + position.x;
         pos.y = (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
         pos.z = (radius * sin_table_lookup(angle)) + position.z;
-        spawn_particle_effect(&pos, 0xFB);
+        spawn_particle_effect(&pos, 251);
     }
     play_persistent_sound(0x4003AD21, this, &position, 0, 0);
 }
@@ -1160,7 +1160,7 @@ void TBoss3VoloptP02::spawn_breakup_models() {
         get_anim_node_position(2, &pos);
         create_breakup_mdl(breakup_models[0], &part_breakup_params,
                            texlist, &pos, rotation.y);
-        get_anim_node_position(0x12, &pos);
+        get_anim_node_position(18, &pos);
         create_breakup_mdl(breakup_models[1], &part_breakup_params,
                            texlist, &pos, rotation.y);
         hide_model_nodes(breakup_flags_a);
@@ -1179,7 +1179,7 @@ void TBoss3VoloptP02::break_off_part_b() {
         behavior_flags = flags | 0x20000;
         bodies[1].flags &= ~0x10000001;
         render_anim_model_at_pos();
-        get_anim_node_position(0x32, &pos);
+        get_anim_node_position(50, &pos);
         create_breakup_mdl(breakup_models[2], &part_breakup_params,
                            texlist, &pos, rotation.y);
         hide_model_nodes(breakup_flags_b);
@@ -1199,7 +1199,7 @@ void TBoss3VoloptP02::break_off_part_c() {
         behavior_flags = flags | 0x40000;
         bodies[2].flags &= ~0x10000001;
         render_anim_model_at_pos();
-        get_anim_node_position(0x22, &pos);
+        get_anim_node_position(34, &pos);
         create_breakup_mdl(breakup_models[3], &part_breakup_params,
                            texlist, &pos, rotation.y);
         hide_model_nodes(breakup_flags_c);
@@ -1215,7 +1215,7 @@ void TBoss3VoloptP02::trigger_breakup() {
         behavior_flags = flags | 0x80000;
         bodies[3].flags &= ~0x10000001;
         render_anim_model_at_pos();
-        get_anim_node_position(0x29, &pos);
+        get_anim_node_position(41, &pos);
         create_breakup_mdl(breakup_models[4], &part_breakup_params,
                            texlist, &body_center, rotation.y);
         hide_model_nodes(breakup_flags_d);
@@ -1507,11 +1507,11 @@ void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message 
 }
 
 void TBoss3VoloptP02::apply_hit_reaction(f32 delay) {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 0xC)) {
+    if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 12)) {
         check_and_notify();
         ring_radius = 55.0f + delay;
         behavior_flags &= ~1;
-        this->update_if_active(0xC);
+        this->update_if_active(12);
     }
 }
 
@@ -1543,9 +1543,9 @@ void TBoss3VoloptP02::update_ring_attack() {
         advance_animation();
         if (this->frame >= 33.0f) {
             render_anim_model_at_pos();
-            get_anim_node_position(0x39, &pos);
-            emitter = (TObject *)create_particle_emitter(&pos, 0x1A0);
-            timer = 0x1E;
+            get_anim_node_position(57, &pos);
+            emitter = (TObject *)create_particle_emitter(&pos, 416);
+            timer = 30;
             state = 2;
         }
         if (is_passing_frame(15.0f)) {
@@ -1570,7 +1570,7 @@ void TBoss3VoloptP02::update_ring_attack() {
                 emitter = NULL;
             }
             wave_index = 0;
-            timer = 0x12C;
+            timer = 300;
             state = 3;
         }
         break;
@@ -1584,7 +1584,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         ring_angle += 0x180;
         ring_timer -= 0x180;
         if (wave_index == 0) {
-            ring_phase += 0x400;
+            ring_phase += 1024;
             ring_radius = 25.0f * sin_table_lookup(ring_phase) + 75.0f;
         }
         push_matrix_from(identity_matrix);
@@ -1632,7 +1632,7 @@ void TBoss3VoloptP02::update_ring_attack() {
     case 6:
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
         if (--timer <= 0) {
-            timer = 0x14;
+            timer = 20;
             state = 7;
         }
         spawn_sub_objects();

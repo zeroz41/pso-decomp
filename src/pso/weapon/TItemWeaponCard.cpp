@@ -106,7 +106,7 @@ void TItemWeaponCard::transform_model_node() {
 
 void TItemWeaponCard::emit_marker_effects() {
     Vec pos;
-    owner->get_anim_node_position(0x30, &pos);
+    owner->get_anim_node_position(48, &pos);
     if (owner->attack_state.get_validated_attack_stage() == 2) {
         fire_shot_at_target(&pos, item_model, 0);
         fire_shot_at_target(&pos, item_model, ANGLE_DEGREES(30));
@@ -180,10 +180,10 @@ void spawn_hitogata_particle(Vec *pos) {
     NJS_TEXLIST *texture;
     TParticleCtrl *particle;
 
-    particle = spawn_particle_effect(pos, 0x1BF);
+    particle = spawn_particle_effect(pos, 447);
     if (particle != NULL) {
-        TItemLoad::get_item_model(0xD, &model);
-        TItemLoad::get_item_texture_list(0xD, &texture);
+        TItemLoad::get_item_model(13, &model);
+        TItemLoad::get_item_texture_list(13, &texture);
         attach_particle_model(particle, model, texture, 0, 0, 1.0f);
         particle->set_scale(10.0f, 10.0f);
     }
@@ -239,7 +239,7 @@ void TItemWeaponDancingHitogata::update_weapon() {
     frames = orbit_timer;
     frames += 1;
     orbit_timer = frames;
-    if (frames == 0x96) {
+    if (frames == 150) {
         count = orbit_count;
         if (count < 5) {
             orbit_count = count + 1;
@@ -337,7 +337,7 @@ void TItemWeaponDancingHitogata::emit_marker_effects() {
     }
     spawn_throw_effect(&owner->body_center);
     orbit_count = 0;
-    orbit_timer = 0x87;
+    orbit_timer = 135;
 }
 
 void TItemWeaponDancingHitogata::spawn_throw_effect(Vec *pos) {
@@ -370,12 +370,12 @@ void TItemWeaponSectionIdCard::spawn_hit_particles_at_vec(s32 item_id, const Vec
 extern const f64 radians_to_angle_scale[1] = { RADIANS_TO_ANGLE };
 void TItemWeaponSectionIdCard::spawn_hit_particles(Vec *pos, const Vec *dir) {
     Angle3 angles;
-    create_timed_particle_emitter(pos, 0x1EF, 0, 0xF);
+    create_timed_particle_emitter(pos, 495, 0, 15);
     angles.x = 0;
     angles.y = (s32)(radians_to_angle_scale[0] * atan2_float(dir->x, dir->z));
     angles.z = 0;
     {
-        TParticleCtrl *particle = create_timed_particle_emitter_with_angles(pos, &angles, 0x1B8, 0, 0xF, 4);
+        TParticleCtrl *particle = create_timed_particle_emitter_with_angles(pos, &angles, 440, 0, 15, 4);
         if (particle != NULL) {
             particle->set_scale(1.5f, 1.5f);
         }
@@ -395,7 +395,7 @@ void TItemWeaponAmoreRose::init_weapon_effect_descriptor(WeaponEffectDescriptor 
 
 TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
     effect_scale = 5.0f;
-    set_weapon_flags(32);
+    set_weapon_flags(0x20);
     hit_effect = spawn_hit_effect;
     wall_effect = create_needle_pos_effect;
 }

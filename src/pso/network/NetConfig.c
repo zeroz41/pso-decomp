@@ -30,7 +30,7 @@ s32 net_param_tcp_buffer_size = 0x2000;
 s16 net_param_with_ppp = 1;
 s32 net_param_thread_stack_size = 0x2000;
 s32 net_param_ring_buffer_size = 0x2000;
-s32 net_default_thread_priority = 0x10;
+s32 net_default_thread_priority = 16;
 
 /* CodeWarrior emits these .sbss globals in reverse order of definition. */
 NetworkThreadSlot *lobby_thread_pool_base;
@@ -50,14 +50,14 @@ static DnsPtr dns_ptrs[16];
 static DnsHost dns_hosts[16];
 static DnsAddr dns_addrs[32];
 static DnsBuffer dns_buffers[8];
-static u8 dns_buffer_data[8 * 0x200];
+static u8 dns_buffer_data[8 * 512];
 static NetworkAddress dns_servers[2];
 static Ipv6Header ipv6_interface_config;
 static Ipv6RawSocket ipv6_raw_sockets[1];
 static Ipv6PmtuEntry ipv6_pmtu_storage[9];
 static Ipv6AddrNode ipv6_addr_pool_storage[9];
 static Ipv6Iface ipv6_iface_storage[3];
-static Ipv6Route ipv6_route_storage[0x1A];
+static Ipv6Route ipv6_route_storage[26];
 static u8 ipv6_nd_buffers[2 * 1500];
 static Ipv6NdRouter ipv6_nd_routers[8];
 static Ipv6NdNeighbor ipv6_nd_neighbors[8];
@@ -65,14 +65,14 @@ static Ipv6NdPending ipv6_nd_pending[2];
 static Ipv4RawSocket ipv4_raw_sockets[1];
 static Ipv4Alias ipv4_alias_pool[9];
 static Ipv4Iface ipv4_iface_storage[3];
-static Ipv4Route ipv4_routes[0x1A];
-static NetFragment ip_fragments[0x10];
+static Ipv4Route ipv4_routes[26];
+static NetFragment ip_fragments[16];
 static NetFragPacket ip_frag_packets[2];
 static u8 net_buffer_pool_data[0x4000] ATTRIBUTE_ALIGN(4);
 static NetBufferPoolEntry net_buffer_pool_entries[2];
 static NetPacket net_packets[5];
-static u8 arp_packet[0x1C];
-static u8 arp_hold_buffers[2 * 0x5DC];
+static u8 arp_packet[28];
+static u8 arp_hold_buffers[2 * 1500];
 static ArpAlias arp_aliases[9];
 static ArpHold arp_holds[2];
 static ArpIface arp_ifaces[3];
@@ -82,16 +82,16 @@ static EthFrameSlot eth_slots[8];
 static EthSocket eth_sockets[3];
 static EthLink eth_link;
 static EthDriver eth_driver;
-static u8 loopback_slots[2 * 0x500];
+static u8 loopback_slots[2 * 1280];
 
 void term_dns_config(DnsResolverState *cfg) {
 }
 
 void init_net_config(DnsResolverState *c) {
     c->next_id = 0;
-    c->max_label = 0x3F;
+    c->max_label = 63;
     c->max_name = 0xFF;
-    c->msg_size = 0x200;
+    c->msg_size = 512;
     c->ntimeouts = 3;
     c->timeouts = dns_resolver_timeouts;
     dns_resolver_timeouts[0] = 2;
@@ -100,15 +100,15 @@ void init_net_config(DnsResolverState *c) {
     c->nservers = 2;
     c->servers = dns_servers;
     c->max_tries = 6;
-    c->buffer_size = 0x200;
+    c->buffer_size = 512;
     c->buffer_base = dns_buffer_data;
     c->nbuffers = 8;
     c->buffers = dns_buffers;
-    c->naddrs = 0x20;
+    c->naddrs = 32;
     c->addrs = dns_addrs;
-    c->nhosts = 0x10;
+    c->nhosts = 16;
     c->hosts = dns_hosts;
-    c->nptrs = 0x10;
+    c->nptrs = 16;
     c->ptrs = dns_ptrs;
     c->nqueries = 8;
     c->queries = dns_queries;
@@ -121,7 +121,7 @@ void init_params(TcpState *cfg) {
     cfg->count = net_param_tcp_socket_count;
     cfg->snd_bufsize = net_param_tcp_buffer_size;
     cfg->rcv_bufsize = net_param_tcp_buffer_size;
-    cfg->ack_ticks = 0x64;
+    cfg->ack_ticks = 100;
     cfg->tcbs = net_tcp_socket_storage;
 }
 
@@ -140,7 +140,7 @@ void init_ipv6_interface_config(Ipv6ProtocolState *cfg) {
     cfg->nsockets = 1;
     cfg->traffic_class = 0;
     cfg->flow_label = 0;
-    cfg->hop_limit = 0x40;
+    cfg->hop_limit = 64;
     cfg->sockets = ipv6_raw_sockets;
     cfg->hdr = ipv6_interface_config;
 }
@@ -150,7 +150,7 @@ void term_ipv6_routing_config(Ipv6State *cfg) {
 
 /* Fills ipv6_address_routing_state. */
 void init_udp_socket_config(Ipv6State *cfg) {
-    cfg->route_count = 0x1A;
+    cfg->route_count = 26;
     cfg->count = 3;
     cfg->max_addrs = 9;
     cfg->pmtu_count = 9;
@@ -160,8 +160,8 @@ void init_udp_socket_config(Ipv6State *cfg) {
     cfg->rs_timer_init = 1;
     cfg->rs_interval = 1;
     cfg->rs_count_init = 2;
-    cfg->pmtu_lifetime = 0x1E;
-    cfg->min_mtu = 0x500;
+    cfg->pmtu_lifetime = 30;
+    cfg->min_mtu = 1280;
     cfg->routes = ipv6_route_storage;
     cfg->ifaces = ipv6_iface_storage;
     cfg->addr_pool = ipv6_addr_pool_storage;
@@ -190,7 +190,7 @@ void term_ipv4_config(Ipv4ProtocolState *cfg) {
 void init_ipv4_raw_socket_config(Ipv4ProtocolState *cfg) {
     cfg->nsockets = 1;
     cfg->def_tos = 0;
-    cfg->def_ttl = 0x78;
+    cfg->def_ttl = 120;
     cfg->sockets = ipv4_raw_sockets;
 }
 #pragma pop
@@ -199,10 +199,10 @@ void term_ipv4_routing_config(Ipv4RoutingState *cfg) {
 }
 
 void init_buffer_descriptor_a(Ipv4RoutingState *cfg) {
-    cfg->nroutes = 0x1A;
+    cfg->nroutes = 26;
     cfg->nifaces = 3;
     cfg->max_aliases = 9;
-    cfg->min_mtu = 0x240;
+    cfg->min_mtu = 576;
     cfg->routes = ipv4_routes;
     cfg->ifaces = ipv4_iface_storage;
     cfg->alias_pool = ipv4_alias_pool;
@@ -213,7 +213,7 @@ void term_fragment_config(NetFragPool *cfg) {
 
 void init_fragment_pool_config(NetFragPool *cfg) {
     cfg->npackets = 2;
-    cfg->nfrags = 0x10;
+    cfg->nfrags = 16;
     cfg->max_frags = 8;
     cfg->packets = ip_frag_packets;
     cfg->frags = ip_fragments;
@@ -244,9 +244,9 @@ void init_net_buffer_config(ArpState *cfg) {
     cfg->nentries = 8;
     cfg->nifaces = 3;
     cfg->nholds = 2;
-    cfg->hold_size = 0x5DC;
+    cfg->hold_size = 1500;
     cfg->naliases = 9;
-    cfg->timeout = 0x14;
+    cfg->timeout = 20;
     cfg->retry = 3;
     cfg->entries = arp_entries;
     cfg->ifaces = arp_ifaces;
@@ -290,7 +290,7 @@ void term_loopback_config(LoopbackState *cfg) {
 }
 
 void init_net_recv_desc(LoopbackState *cfg) {
-    cfg->slot_size = 0x500;
+    cfg->slot_size = 1280;
     cfg->slot_count = 2;
     cfg->slot_used = loopback_slot_used;
     cfg->slots = loopback_slots;
@@ -371,7 +371,7 @@ s32 calc_work_area_size(NetTransportParams *h) {
     if (h->with_ppp != 0) {
         n += 2;
     }
-    size = (h->thread_stack_size + 0x328) * n;
+    size = (h->thread_stack_size + 808) * n;
     size += (h->tcp_buffer_size + 12) * h->tcp_socket_count * 2;
     size += h->buffer_pool_size * 2;
     size += h->modem_ring_size;

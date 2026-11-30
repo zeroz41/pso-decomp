@@ -17,7 +17,7 @@ void TItemWeaponMadamsParasol::transform_model_node() {
 // madam_parasol_start_regen before; vtable slot 57).
 void TItemWeaponMadamsParasol::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
     }
 }
 

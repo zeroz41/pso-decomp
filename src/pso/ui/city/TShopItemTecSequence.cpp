@@ -123,8 +123,8 @@ void TShopItemTecSequence::open_greeting() {
     NJS_POINT2 pos;
     pos.x = 332.0f;
     pos.y = 80.0f;
-    create_message_window(get_window_layout_position(0x2C), &pos);
-    display_shop_message(0x2E, 1);
+    create_message_window(get_window_layout_position(44), &pos);
+    display_shop_message(46, 1);
     meseta_window = (TWindowBase *)create_meseta_window((u16)get_player_entity_id());
     set_state(2);
     counter_camera = set_service_counter_camera(this, 5);
@@ -134,7 +134,7 @@ void TShopItemTecSequence::update_buy_sell_choice() {
     s32 r;
     if (choice_menu == NULL) {
         s32 id = player->get_entity_id();
-        choice_menu = create_window_menu(get_window_layout_position(0x2B), 2, id);
+        choice_menu = create_window_menu(get_window_layout_position(43), 2, id);
         choice_menu->add_text_entry(get_shop_text(4), 6, 0);
         choice_menu->add_text_entry(get_shop_text(6), 6, 1);
         choice_menu->calc_window_size();
@@ -145,7 +145,7 @@ void TShopItemTecSequence::update_buy_sell_choice() {
     if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
-            display_shop_message(0xB, 1);
+            display_shop_message(11, 1);
             set_state(3);
             choice_menu->close();
             choice_menu = NULL;
@@ -159,7 +159,7 @@ void TShopItemTecSequence::update_buy_sell_choice() {
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
-        display_shop_message(0x2C, 1);
+        display_shop_message(44, 1);
         set_state(7);
         choice_menu->close();
         choice_menu = NULL;
@@ -198,16 +198,16 @@ void TShopItemTecSequence::handle_select() {
 
 void TShopItemTecSequence::close(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(0x1A, 1);
+        window->display_shop_message(26, 1);
         window->set_state(2);
     }
 }
 
 void TShopItemTecSequence::select_and_advance(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(0x1B, 1);
+        window->display_shop_message(27, 1);
         window->set_state(6);
-        shop_tec_pending_message = 0x1A;
+        shop_tec_pending_message = 26;
         shop_tec_pending_state = 2;
     }
 }

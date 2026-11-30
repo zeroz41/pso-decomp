@@ -53,7 +53,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
         return;
     case 1:
         timer++;
-        if (timer >= 0x5A) {
+        if (timer >= 90) {
             queue_destruction();
             return;
         }
@@ -88,8 +88,8 @@ void TObjNanoDragoTargetedBeam::run_task() {
             if (target->actorFlags & 0x800) {
                 nano_drago->request_growth();
             }
-            spawn_particle_effect(&target->body_center, 0xFB);
-            spawn_particle_effect(&target->body_center, 0xFC);
+            spawn_particle_effect(&target->body_center, 251);
+            spawn_particle_effect(&target->body_center, 252);
             if (!is_split_screen() && local_client_id == target_id) {
                 nano_drago->trigger_hit_camera_shake(target);
             }

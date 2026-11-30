@@ -133,7 +133,7 @@ Vec shadow_light_position = {0.0f, 0.0f, 0.0f};
 #include "pso/math/MatrixReflect.h"
 #include "pso/ui/window/TWindowBase.h"
 
-u8 camera_capture_overlay_alpha = 143;
+u8 camera_capture_overlay_alpha = 0x8F;
 
 int shadow_pass_requested;
 u8 camera_capture_flags;

@@ -68,7 +68,7 @@ void TLogo::init_logo_scene() {
 
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < 128; i++) {
     }
     init_menu_scene_lights(&default_scene_light_config, 4);
     new TCameraCtrl(tl_camera);

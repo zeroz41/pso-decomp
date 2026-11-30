@@ -10,7 +10,7 @@ void TItemWeaponMorningGlory::update_weapon() {
 }
 
 void TItemWeaponMorningGlory::draw_held_model() {
-    draw_weapon_at_joint(0x30);
+    draw_weapon_at_joint(48);
     update_trail_slot(0);
     update_trail_slot(1);
     update_trail_slot(2);

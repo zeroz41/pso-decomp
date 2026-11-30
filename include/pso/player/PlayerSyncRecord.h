@@ -40,7 +40,7 @@ struct PlayerSyncRecord {
     MovementHold hold_state;
     u32 area;
     u32 player_flags;
-    u8 technique_levels[0x14];
+    u8 technique_levels[20];
     disp_data_part2 visual;
     player_stats stats;
     // Item `tech`'s m_present[2] holds the technique levels above the cast level, as in TPlyCharData.

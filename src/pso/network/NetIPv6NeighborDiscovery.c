@@ -170,7 +170,7 @@ s16 NetIPv6NeighborOutput(NetPacket *a, u8 *b, NetIPv6SendParameters *c, s16 d) 
         e->lladdr_len = 0;
         e->used = 1;
         e->iface = d;
-        NetMemcpy(e->addr, b, 0x10);
+        NetMemcpy(e->addr, b, 16);
         e->nud = 0;
         break;
     default:
@@ -219,7 +219,7 @@ done:
         e->lladdr_len = 0;
         return ret;
     }
-    NetMemcpy(&e->pending->params, c, 0x28);
+    NetMemcpy(&e->pending->params, c, 40);
     e->timer = g->retrans_ticks;
     e->pending->ttl = e->timer;
     e->probes = 0;
@@ -239,7 +239,7 @@ s16 NetIPv6SendUnspecifiedSourceNeighborSolicitation(u8 *addr, s16 idx) {
     }
     free_entry->fragment_count = 0;
     free_entry->total_bytes = 0;
-    NetMemset(&params.source, 0, 0x10);
+    NetMemset(&params.source, 0, 16);
     NetIPv6MakeSolicitedNodeMulticastAddress(params.destination.bytes, addr);
     ret = NetIPv6EmitNeighborSolicitation(free_entry, addr, &params, idx, NULL);
     release_entry(free_entry);
@@ -259,7 +259,7 @@ s16 NetIPv6SendRouterSolicitation(s16 iface) {
     free_entry->total_bytes = 0;
     init_ipv6_all_routers_multicast_address(params.destination.bytes, 2);
     if (NetIPv6GetLinkLocalAddress(&params.source, iface) < 0) {
-        NetMemset(&params.source, 0, 0x10);
+        NetMemset(&params.source, 0, 16);
     }
     result = NetIPv6EmitRouterSolicitation(free_entry, &params, iface);
     release_entry(free_entry);
@@ -270,7 +270,7 @@ static inline u8 *find_neighbor_slot(Ipv6NdState *g, u8 *addr) {
     s16 n = g->nneighbors;
     Ipv6NdNeighbor *nb = g->neighbors;
     for (; n > 0; n--, nb++) {
-        if (nb->used == 1 && NetMemcmp(nb->addr, addr, 0x10) == 0) {
+        if (nb->used == 1 && NetMemcmp(nb->addr, addr, 16) == 0) {
             return (u8 *)nb;
         }
     }
@@ -412,7 +412,7 @@ void NetIPv6TickNeighborCache(void) {
 s16 NetIPv6HandleRedirect(NetPacket *pkt, u8 *right, u8 *dst, s16 iface) {
     NetBufferRef ref;
     NetIcmpv6Redirect msg;
-    u8 opts[0x38];
+    u8 opts[56];
     s16 optlen;
     struct { u8 *p; s16 h; u8 *a; u8 *b; } rec;
     Ipv6Route *e;
@@ -423,31 +423,31 @@ s16 NetIPv6HandleRedirect(NetPacket *pkt, u8 *right, u8 *dst, s16 iface) {
     s16 r;
 
     frag = &pkt->fragments[1];
-    optlen = 0x38;
+    optlen = 56;
     len = pkt->fragments[1].length;
-    if (len < 0x28) {
+    if (len < 40) {
         return -1;
     }
     if (!NetIPv6IsLinkLocal(right)) {
         return -1;
     }
     set_value_and_enable(&ref, &msg);
-    netbuf_copy_by_ref(&ref, &frag->buffer, 0x28);
+    netbuf_copy_by_ref(&ref, &frag->buffer, 40);
     dest = msg.destination.bytes;
     if (NetIPv6IsMulticast(dest)) {
         return -1;
     }
     target = msg.target.bytes;
-    if (!NetIPv6IsLinkLocal(target) && NetMemcmp(target, dest, 0x10) != 0) {
+    if (!NetIPv6IsLinkLocal(target) && NetMemcmp(target, dest, 16) != 0) {
         return -1;
     }
     e = NetIPv6LookupRoute(dest, right);
-    if (e == NULL || NetMemcmp(e->gateway, right, 0x10) != 0) {
+    if (e == NULL || NetMemcmp(e->gateway, right, 16) != 0) {
         return -1;
     }
-    len -= 0x28;
+    len -= 40;
     if (len >= 8) {
-        netbuf_ref_advance(&frag->buffer, 0x28);
+        netbuf_ref_advance(&frag->buffer, 40);
         r = NetIPv6ParseRedirectOptions(frag, len, &msg, opts, &optlen, iface);
         if (r < 0) {
             return r;
@@ -494,7 +494,7 @@ s16 NetIPv6ParseRedirectOptions(NetPacketFragment *frag, s32 n, NetIcmpv6Redirec
             u8 *p = h + 2;
             s16 l = len - 2;
             e = NetIPv6UpdateNeighborLinkAddress(msg->target.bytes, p, l, iface);
-            if (e != NULL && NetMemcmp(msg->target.bytes, msg->destination.bytes, 0x10) != 0) {
+            if (e != NULL && NetMemcmp(msg->target.bytes, msg->destination.bytes, 16) != 0) {
                 e->flags |= 0x80;
             }
             netbuf_ref_advance(&frag->buffer, len);
@@ -518,15 +518,15 @@ s16 NetIPv6HandleNeighborAdvertisement(NetPacket *pkt, u8 *src, u8 *address, s16
 
     hdr = &pkt->fragments[1];
     len = pkt->fragments[1].length;
-    if (len < 0x18) {
+    if (len < 24) {
         return -1;
     }
     set_value_and_enable(&ref, &msg);
-    netbuf_copy_by_ref(&ref, &hdr->buffer, 0x18);
+    netbuf_copy_by_ref(&ref, &hdr->buffer, 24);
     if (NetIPv6IsMulticast(msg.target.bytes)) {
         return -1;
     }
-    len -= 0x18;
+    len -= 24;
     if (len >= 8) {
         netbuf_ref_advance(&hdr->buffer, 24);
         r = NetIPv6FindTargetLinkLayerAddressOption(hdr, len, &lladdr, &lladlen);
@@ -571,7 +571,7 @@ static inline Ipv6NdNeighbor *find_neighbor(Ipv6NdState *g, void *name) {
     s16 n = g->nneighbors;
     Ipv6NdNeighbor *e = g->neighbors;
     for (; n > 0; n--, e++) {
-        if (e->used == 1 && NetMemcmp(e->addr, name, 0x10) == 0) {
+        if (e->used == 1 && NetMemcmp(e->addr, name, 16) == 0) {
             return e;
         }
     }
@@ -592,7 +592,7 @@ static inline Ipv6NdRouter *forget_router(Ipv6NdState *g, void *name) {
     p = g->routers;
     for (; m > 0; m--, p++) {
         if (p->used == 1) {
-            if (NetMemcmp(p->addr, name, 0x10) == 0) {
+            if (NetMemcmp(p->addr, name, 16) == 0) {
                 clear_router(p);
             } else {
                 hit = p;
@@ -644,7 +644,7 @@ s16 NetIPv6ApplyNeighborAdvertisement(NetIcmpv6NeighborAdvertisement *msg, u8 *n
     switch (e->nud) {
     case 0:
         if (len != 0 && name != 0) {
-            e->lladdr_len = ((u32)len > 0x20) ? 0x20 : len;
+            e->lladdr_len = ((u32)len > 32) ? 32 : len;
             NetMemcpy(e->lladdr, name, e->lladdr_len);
             if (msg->flags & 0x40) {
                 e->nud = 1;
@@ -677,7 +677,7 @@ s16 NetIPv6ApplyNeighborAdvertisement(NetIcmpv6NeighborAdvertisement *msg, u8 *n
     case 1:
         if (len != 0 && name != 0 && (e->lladdr_len != len || NetMemcmp(e->lladdr, name, len) != 0)) {
             if (msg->flags & 0x20) {
-                e->lladdr_len = ((u32)len > 0x20) ? 0x20 : len;
+                e->lladdr_len = ((u32)len > 32) ? 32 : len;
                 NetMemcpy(e->lladdr, name, e->lladdr_len);
                 e->flags = msg->flags;
                 if (msg->flags & 0x40) {
@@ -695,7 +695,7 @@ s16 NetIPv6ApplyNeighborAdvertisement(NetIcmpv6NeighborAdvertisement *msg, u8 *n
     case 4:
         if (len != 0 && name != 0 && (e->lladdr_len != len || NetMemcmp(e->lladdr, name, len) != 0)) {
             if (msg->flags & 0x20) {
-                e->lladdr_len = ((u32)len > 0x20) ? 0x20 : len;
+                e->lladdr_len = ((u32)len > 32) ? 32 : len;
                 NetMemcpy(e->lladdr, name, e->lladdr_len);
                 if (msg->flags & 0x40) {
                     e->nud = 1;
@@ -720,7 +720,7 @@ static inline Ipv6NdRouter *find_router_in(s16 *cnt, Ipv6NdRouter **list, void *
     s16 n = *cnt;
     Ipv6NdRouter *p = *list;
     for (; n > 0; n--, p++) {
-        if (p->used == 1 && NetMemcmp(p->addr, name, 0x10) == 0) {
+        if (p->used == 1 && NetMemcmp(p->addr, name, 16) == 0) {
             return p;
         }
     }
@@ -736,7 +736,7 @@ static inline Ipv6NdRouter *forget_router_in(s16 *cnt, Ipv6NdRouter **list, void
     p = *list;
     for (; m > 0; m--, p++) {
         if (p->used == 1) {
-            if (NetMemcmp(p->addr, name, 0x10) == 0) {
+            if (NetMemcmp(p->addr, name, 16) == 0) {
                 p->used = 0;
                 p->uses = 0;
             } else {
@@ -757,18 +757,18 @@ s16 NetIPv6HandleNeighborSolicitation(NetPacket *pkt, u8 *src, u8 *dst, s16 ifac
     s16 r;
     hdr = &pkt->fragments[1];
     len = pkt->fragments[1].length;
-    if (len < 0x18) {
+    if (len < 24) {
         return -1;
     }
     if (NetIPv6IsUnspecified(src) && !NetIPv6IsSolicitedNodeAddress(dst, iface)) {
         return -1;
     }
     set_value_and_enable(&ref, &ns);
-    netbuf_copy_by_ref(&ref, &hdr->buffer, 0x18);
+    netbuf_copy_by_ref(&ref, &hdr->buffer, 24);
     if (NetIPv6IsMulticast(ns.target.bytes)) {
         return -1;
     }
-    len -= 0x18;
+    len -= 24;
     if (len >= 8) {
         netbuf_ref_advance(&hdr->buffer, 24);
         r = NetIPv6ParseNeighborSolicitationOptions(hdr, len, src, iface);
@@ -816,7 +816,7 @@ extern s16 NetIPv6ParseNeighborSolicitationOptions(NetPacketFragment *self, s32 
 }
 
 s16 NetIPv6AnswerNeighborSolicitation(IPv6NeighborSolicitation *ns, u8 *a, u8 *b, s16 iface) {
-    u8 opt[0x28];
+    u8 opt[40];
     NetIPv6SendParameters params;
     Ipv6NdAddrEvent event;
     NetPacket *p;
@@ -834,7 +834,7 @@ s16 NetIPv6AnswerNeighborSolicitation(IPv6NeighborSolicitation *ns, u8 *a, u8 *b
     if (!NetIPv6IsValidAddress(ns->target.bytes, iface)) {
         return 0;
     }
-    NetMemcpy(params.source.bytes, ns->target.bytes, 0x10);
+    NetMemcpy(params.source.bytes, ns->target.bytes, 16);
     p = alloc_free_entry();
     if (p == NULL) {
         return -0x10e;
@@ -844,7 +844,7 @@ s16 NetIPv6AnswerNeighborSolicitation(IPv6NeighborSolicitation *ns, u8 *a, u8 *b
     if (NetIPv6IsUnspecified(a)) {
         init_ipv6_all_nodes_multicast_address(params.destination.bytes, 2);
     } else {
-        NetMemcpy(params.destination.bytes, a, 0x10);
+        NetMemcpy(params.destination.bytes, a, 16);
     }
     if (NetIPv6IsMulticast(b)) {
         n = NetIPv6GetInterfaceLinkLayerAddress(opt + 2, 0x20, iface);
@@ -873,7 +873,7 @@ s16 NetIPv6HandleRouterAdvertisement(NetPacket *pkt, u8 *src, u8 *dst, s16 iface
 
     p = &pkt->fragments[1];
     n = pkt->fragments[1].length;
-    if (n < 0x10U) {
+    if (n < 16U) {
         return -1;
     }
     r = NetIPv6IsLinkLocal(src);
@@ -881,10 +881,10 @@ s16 NetIPv6HandleRouterAdvertisement(NetPacket *pkt, u8 *src, u8 *dst, s16 iface
         return -1;
     }
     set_value_and_enable(&ref, &ra);
-    netbuf_copy_by_ref(&ref, &p->buffer, 0x10);
-    n -= 0x10;
+    netbuf_copy_by_ref(&ref, &p->buffer, 16);
+    n -= 16;
     if (n >= 8U) {
-        netbuf_ref_advance(&p->buffer, 0x10);
+        netbuf_ref_advance(&p->buffer, 16);
         r = NetIPv6ParseRouterAdvertisementOptions(p, n, src, iface);
         if (r < 0) {
             return r;
@@ -934,11 +934,11 @@ extern s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n
         break;
 
       case 3:
-        if (len == 0x20U)
+        if (len == 32U)
       {
         set_value_and_enable(&ref, &prefix_opt);
         prefix = prefix_opt.prefix.bytes;
-        netbuf_copy_by_ref(&ref, &self->buffer, 0x20);
+        netbuf_copy_by_ref(&ref, &self->buffer, 32);
         prefix_event.prefix = prefix;
         prefix_event.prefix_len = prefix_opt.prefix_len;
         prefix_event.preferred_lifetime = prefix_opt.preferred_lifetime;
@@ -1126,7 +1126,7 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
     p = (u8 *) ipv6_neighbor_discovery_state.neighbors;
     for (; i > 0; i--, p += sizeof(Ipv6NdNeighbor))
     {
-      if ((((Ipv6NdNeighbor *) p)->used == 1) && (NetMemcmp(((Ipv6NdNeighbor *) p)->addr, out, 0x10) == 0))
+      if ((((Ipv6NdNeighbor *) p)->used == 1) && (NetMemcmp(((Ipv6NdNeighbor *) p)->addr, out, 16) == 0))
       {
         ((Ipv6NdNeighbor *) p)->used += 0;
         goto found;
@@ -1167,15 +1167,15 @@ s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetI
     params->flow_label = 0;
     params->next_header = IPV6_NH_ICMPV6;
     params->hop_limit = 0xFF;
-    pkt->total_bytes += 0x18;
-    pkt->fragments[pkt->fragment_count].length = 0x18;
+    pkt->total_bytes += 24;
+    pkt->fragments[pkt->fragment_count].length = 24;
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, &na);
     pkt->fragment_count++;
     na.type = 0x88;
     na.code = 0;
     na.flags = flags;
     NetMemset(na.reserved, 0, 3);
-    NetMemcpy(na.target.bytes, address, 0x10);
+    NetMemcpy(na.target.bytes, address, 16);
     if (NetIPv6IsMulticast(params->destination.bytes) || !NetIPv6InterfaceNeedsResolution(iface)) {
         na.flags |= 0xFFBF;
         na.checksum = 0;
@@ -1210,7 +1210,7 @@ s16 NetIPv6SendNeighborAdvertisement(NetPacket *pkt, u8 *address, u8 flags, NetI
             e->nud = 0;
             e->timer = ipv6_neighbor_discovery_state.retrans_ticks;
             e->probes = 0;
-            NetMemcpy(e->addr, params->destination.bytes, 0x10);
+            NetMemcpy(e->addr, params->destination.bytes, 16);
             if (e->pending == NULL) {
                 e->pending = NetIPv6SelectPendingPacketSlot();
             }
@@ -1254,7 +1254,7 @@ done:
                 e->lladdr_len = 0;
                 return ret;
             }
-            NetMemcpy(&e->pending->params, params, 0x28);
+            NetMemcpy(&e->pending->params, params, 40);
             return NetIPv6SendMulticastNeighborProbe(e);
         }
     }
@@ -1299,7 +1299,7 @@ s16 NetIPv6SendMulticastNeighborProbe(Ipv6NdNeighbor *e) {
     pkt->total_bytes = 0;
     queued = e->pending;
     if (queued != NULL && NetIPv6IsOwnAddress(&queued->params, e->iface)) {
-        NetMemcpy(&params.source, &e->pending->params, 0x10);
+        NetMemcpy(&params.source, &e->pending->params, 16);
     } else {
         NetIPv6GetLinkLocalAddress(&params, e->iface);
     }
@@ -1345,11 +1345,11 @@ s16 NetIPv6SendUnicastNeighborProbe(Ipv6NdNeighbor *e) {
     pkt->total_bytes = 0;
     queued = e->pending;
     if (queued != NULL && NetIPv6IsOwnAddress(&queued->params, e->iface)) {
-        NetMemcpy(&params.source, &e->pending->params, 0x10);
+        NetMemcpy(&params.source, &e->pending->params, 16);
     } else {
         NetIPv6GetLinkLocalAddress(&params, e->iface);
     }
-    NetMemcpy(&params.destination, e->addr, 0x10);
+    NetMemcpy(&params.destination, e->addr, 16);
     ret = NetIPv6EmitNeighborSolicitation(pkt, e->addr, &params, e->iface, e->lladdr);
     release_entry(pkt);
     return ret;
@@ -1388,14 +1388,14 @@ s16 NetIPv6EmitNeighborSolicitation(NetPacket *pkt, u8 *target, NetIPv6SendParam
     params->flow_label = 0;
     params->next_header = IPV6_NH_ICMPV6;
     params->hop_limit = 0xFF;
-    pkt->total_bytes += 0x18;
-    pkt->fragments[pkt->fragment_count].length = 0x18;
+    pkt->total_bytes += 24;
+    pkt->fragments[pkt->fragment_count].length = 24;
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, &message);
     pkt->fragment_count += 1;
     message.header.type = 0x87;
     message.header.code = 0;
     message.header.reserved = 0;
-    NetMemcpy(&message.target, target, 0x10);
+    NetMemcpy(&message.target, target, 16);
     message.header.checksum = 0;
     message.header.checksum = calc_ipv6_pseudo_header_checksum(&params->source, &params->destination, params->next_header, pkt, 1);
     return ipv6_transmit(pkt, params, iface, lladdr);
@@ -1475,10 +1475,10 @@ Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(u8 *addr, u8 *lladdr, s16 lladd
     case 0:
         e->used = 1;
     case 1:
-        NetMemcpy(e->addr, addr, 0x10);
+        NetMemcpy(e->addr, addr, 16);
         n = lladdr_len;
-        if ((u32)n > 0x20) {
-            n = 0x20;
+        if ((u32)n > 32) {
+            n = 32;
         }
         e->lladdr_len = n;
         NetMemcpy(e->lladdr, lladdr, e->lladdr_len);
@@ -1488,8 +1488,8 @@ Ipv6NdNeighbor *NetIPv6UpdateNeighborLinkAddress(u8 *addr, u8 *lladdr, s16 lladd
         break;
     case 2:
         n = lladdr_len;
-        if ((u32)n > 0x20) {
-            n = 0x20;
+        if ((u32)n > 32) {
+            n = 32;
         }
         e->lladdr_len = n;
         NetMemcpy(e->lladdr, lladdr, e->lladdr_len);
@@ -1536,7 +1536,7 @@ Ipv6NdNeighbor *NetIPv6FindOrSelectNeighborCacheEntry(u8 *addr, u8 *key, s16 kle
             if (empty == NULL) {
                 empty = e;
             }
-        } else if (NetMemcmp(e->addr, addr, 0x10) == 0) {
+        } else if (NetMemcmp(e->addr, addr, 16) == 0) {
             if (klen == 0) {
                 if (e->lladdr_len != 0) {
                     e->match = 2;
@@ -1592,7 +1592,7 @@ Ipv6NdRouter *NetIPv6SelectDefaultRouter(void *right) {
     e = ipv6_neighbor_discovery_state.routers;
     while (n > 0) {
         if (e->used == 1) {
-            if (NetMemcmp(e->addr, right, 0x10) == 0) {
+            if (NetMemcmp(e->addr, right, 16) == 0) {
                 found = e;
                 e->uses++;
             } else if (best == NULL) {
@@ -1633,7 +1633,7 @@ extern s32 NetIPv6UpdateRouterEntry(void *addr, NetIcmpv6RouterAdvertisement *ra
     }
     else
     {
-      if (NetMemcmp(e->addr, addr, 0x10) == 0)
+      if (NetMemcmp(e->addr, addr, 16) == 0)
       {
         e->iface = iface;
         e->lifetime = ra->router_lifetime;
@@ -1673,7 +1673,7 @@ extern s32 NetIPv6UpdateRouterEntry(void *addr, NetIcmpv6RouterAdvertisement *ra
   {
     return -0x10e;
   }
-  NetMemcpy(e->addr, addr, 0x10);
+  NetMemcpy(e->addr, addr, 16);
   e->iface = iface;
   e->lifetime = ra->router_lifetime;
   w = ra->reachable_time;

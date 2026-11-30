@@ -42,7 +42,7 @@ void TTecReverser::apply_to_target(TObjChara *target) {
     hit.kind = 8;
     hit.power = params.power;
     target->receive_direct_attack(source, hit, 0, -1, -1);
-    new TDelayedSoundEffect(&target->position, 0x2D, 0x4002AD13, tl_07);
+    new TDelayedSoundEffect(&target->position, 45, 0x4002AD13, tl_07);
 }
 
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
@@ -139,17 +139,17 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
             new TTecRestaEff(&player->body_center, source, tl_07);
         }
     } else if (show_effects != 0) {
-        TParticleCtrl *e = spawn_particle_effect_with_flags(&player->body_center, 0x1F6, 0x10);
+        TParticleCtrl *e = spawn_particle_effect_with_flags(&player->body_center, 502, 0x10);
         if (e != NULL) {
             e->set_owner_id(player->get_entity_id());
         }
-        e = spawn_particle_effect_with_flags(&player->body_center, 0x1F7, 0x10);
+        e = spawn_particle_effect_with_flags(&player->body_center, 503, 0x10);
         if (e != NULL) {
             e->set_owner_id(player->get_entity_id());
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 0x14, 0x4002A80F, tl_07);
+        new TDelayedSoundEffect(&player->body_center, 20, 0x4002A80F, tl_07);
     }
 }
 #pragma pop

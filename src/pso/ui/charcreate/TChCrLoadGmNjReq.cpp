@@ -35,7 +35,7 @@ void TChCrLoadGmNjReq::update_model_load() {
         }
         loaded_bml = request;
         if (request != NULL) {
-            load_timer = 0x12C;
+            load_timer = 300;
         }
     } else if (is_bml_loaded(loaded_bml)) {
         bml_model = get_bml_model(loaded_bml, 0);
@@ -61,7 +61,7 @@ void TChCrLoadGmNjReq::start_character_load_task() {
         }
         loaded_bml = request;
         if (request != NULL) {
-            load_timer = 0x12C;
+            load_timer = 300;
             state = 1;
         }
     }

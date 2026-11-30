@@ -37,7 +37,7 @@ u16 *indirect_effect_tile_buffer;
 // Built -inline off,deferred: functions come out in reverse source order.
 
 TEffIndirectRecipe *get_indirect_recipe(s32 index) {
-    if (index >= 0x40) return 0;
+    if (index >= 64) return 0;
     return &indirect_recipe_buffer[index];
 }
 
@@ -50,19 +50,19 @@ void TEffIndirectCtrl::resume_indirect_effect() { paused = 0; }
 void load_indirect_info() {
     s32 i;
     s32 j;
-    indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(0x200);
-    memset(indirect_recipe_buffer, 0, 0x200);
+    indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(512);
+    memset(indirect_recipe_buffer, 0, 512);
     indirect_effect_tile_buffer = (u16 *)xmalloc(0x2000);
     if (indirect_effect_tile_buffer != NULL) {
         i = 0;
         do {
             j = 0;
             do {
-                indirect_effect_tile_buffer[i * 0x40 + j] = calc_i8_tiled_texel_offset(j, i, 0x40);
+                indirect_effect_tile_buffer[i * 64 + j] = calc_i8_tiled_texel_offset(j, i, 64);
                 j++;
-            } while (j < 0x40);
+            } while (j < 64);
             i++;
-        } while (i < 0x40);
+        } while (i < 64);
     }
     read_disc_file(indinfo_dat_filename, indirect_recipe_buffer);
 }
@@ -205,7 +205,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
           v += offset;
           if (((s16) v) >= 0xFF)
           {
-            v = 0xFE;
+            v = 254;
           }
           if (((s16) v) <= 0)
           {
@@ -245,7 +245,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
           w += off16;
           if (w >= 0xFF)
           {
-            w = 0xFE;
+            w = 254;
           }
           if (w <= 0)
           {
@@ -293,7 +293,7 @@ void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
             v = pixels[i];
             v += off;
             if ((s16)v >= 0xFF) {
-                v = 0xFE;
+                v = 254;
             }
             if ((s16)v <= 0) {
                 v = 0;
@@ -320,7 +320,7 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
             if ((s16)v != 0xFF) {
                 v = v + off;
                 if ((s16)v >= 0xFF) {
-                    v = 0xFE;
+                    v = 254;
                 }
                 if ((s16)v <= 0) {
                     v = 0;
@@ -360,7 +360,7 @@ TEffIndirectCtrl::TEffIndirectCtrl(s32 kind, TObject *parent) : TObject(parent) 
     global_index += k * 1000;
     texture_list->textures = &texture_entry;
     texture_list->nbTexture = 1;
-    texture_info->set_render_rect(NULL, 1, 0x40, 0x40);
+    texture_info->set_render_rect(NULL, 1, 64, 64);
     set_texture_name(&texture_entry, texture_info, global_index, 0x8800000);
     load_texture_list(texture_list);
     pixels = (u8 *)texture_list->textures->texture->surface->header.pixels;

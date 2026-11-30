@@ -50,7 +50,7 @@ void set_challenge_split_flag() {
 }
 void challenge_set_min_clear_time(s32 v) {
     if (is_challenge_mode_active()) {
-        if (v < 0x3c || v > 0xe10) {
+        if (v < 60 || v > 3600) {
             return;
         }
         challenge4p_mode_state.min_clear_time = encode_challenge_time(v);
@@ -84,7 +84,7 @@ void challenge_set_boss_warp_disabled(s32 disabled) {
 
 
 
-char split_screen_player_name[0x20];
+char split_screen_player_name[32];
 // challenge_check_rank_time passes card unextended: it saw an int card, the definition takes u16.
 s32 record_challenge_stage_clear(s32 seed, u16 card);
 #define record_challenge_stage_clear ((s32 (*)(s32, s32))record_challenge_stage_clear)
@@ -322,7 +322,7 @@ void rebuild_players_for_stage(s32 stage) {
     ChallengeStageStart *tbl;
     s32 map;
     ChallengeTechniqueLevel *e;
-    if (stage < 0 || stage >= 0x10) {
+    if (stage < 0 || stage >= 16) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -578,11 +578,11 @@ s32 TLobby::get_clamped_time_limit() {
     s32 valid_slot;
 
     if (!is_challenge_mode_active()) {
-        return 0x12C;
+        return 300;
     }
     valid_slot = decode_challenge_time(challenge4p_mode_state.min_clear_time);
-    if ((valid_slot < 0x3C) || (valid_slot > 0xE10)) {
-        valid_slot = 0x12C;
+    if ((valid_slot < 60) || (valid_slot > 3600)) {
+        valid_slot = 300;
     }
     return valid_slot;
 }
@@ -597,7 +597,7 @@ s32 TLobby::is_value_out_of_range(s32 seed) {
     return 0;
 }
 s32 is_challenge_time_limit_invalid(s32 limit) {
-    if ((limit < 0x3C) || (limit > 0x8C9F)) {
+    if ((limit < 60) || (limit > 0x8C9F)) {
         return 1;
     }
     return 0;

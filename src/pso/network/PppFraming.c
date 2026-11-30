@@ -21,7 +21,7 @@
 #include "pso/network/PppFsm.h"
 #include "pso/math/IntLimits.h"
 
-u8 ppp_rx_buffer[0x200];
+u8 ppp_rx_buffer[512];
 NetPacketPool lobby_udp_socket_table;
 s32 lbl_805D7AEC;
 /* The receive path's running FCS: reset to 0xFFFF, folded per byte, good at 0xF0B8. */
@@ -189,7 +189,7 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   s32 ret;
   u8 c;
   u32 n;
-  ret = ppp_buffer_read(pp, &hdr, 0x14);
+  ret = ppp_buffer_read(pp, &hdr, 20);
   (void) (&pad);
   record->src_port = hdr.src_port;
   record->dst_port = hdr.dst_port;
@@ -208,8 +208,8 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   record->checksum = hdr.checksum;
   record->urgent = hdr.urgent;
   record->mss = 0;
-  record->option_len = cb - 0x14;
-  if ((((u16) ret) < 0x14) || (0x14 > cb))
+  record->option_len = cb - 20;
+  if ((((u16) ret) < 20) || (20 > cb))
   {
     return 0;
   }
@@ -270,7 +270,7 @@ typedef struct TcpHeaderOut {
     u16 window;
     u16 checksum;
     u16 urgent;
-    u8 options[0x28];
+    u8 options[40];
 } TcpHeaderOut;
 
 PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHeader *pseudo) {
@@ -282,12 +282,12 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     u8 flags;
     u32 len;
 
-    if (record->option_len != 0 && record->option_len <= 0x28) {
+    if (record->option_len != 0 && record->option_len <= 40) {
         n = record->option_len;
     } else if (record->mss != 0) {
         n = 4;
     }
-    buf = alloc_from_buffer(frame, n + 0x14);
+    buf = alloc_from_buffer(frame, n + 20);
     if (buf == NULL) {
         return NULL;
     }
@@ -298,7 +298,7 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     hp->dst_port = record->dst_port;
     hp->seq = record->seq;
     hp->ack = record->ack;
-    hp->data_offset = (u8)((n + 0x14) << 2);
+    hp->data_offset = (u8)((n + 20) << 2);
     if (record->urg) {
         flags |= 0x20;
     }
@@ -329,7 +329,7 @@ PppFrame *NetTcpWriteHeader(ParsedTcpHeader *record, PppFrame *frame, IpPseudoHe
     if ((u16)n > len) {
         NetMemcpy(hp->options, record->options, record->option_len);
     }
-    len = (u16)(n + 0x14);
+    len = (u16)(n + 20);
     NetMemcpy(dst, hp, len);
     if (pseudo != NULL) {
         hp->checksum = ip_pseudo_header_checksum(pseudo, buf, pseudo->length);
@@ -365,7 +365,7 @@ s32 ppp_poll_input(void)
       ppp_rx_frame_ptr = (frame = base->frame_in);
       ppp_rx_frame_ptr->data = ((u8 *) frame) + ((base->headroom + 0x83) & (~3));
       ppp_rx_frame_ptr->len = 0;
-      if ((recv_network_frame(0x5d6, ppp_rx_frame_ptr->data, &ppp_rx_frame_ptr->len) != 0) || (ppp_rx_frame_ptr->len < 1))
+      if ((recv_network_frame(1494, ppp_rx_frame_ptr->data, &ppp_rx_frame_ptr->len) != 0) || (ppp_rx_frame_ptr->len < 1))
       {
         break;
       }
@@ -413,7 +413,7 @@ s32 ppp_poll_input(void)
     c = *(ppp_rx_read_ptr++);
     if (c == 0x7e)
     {
-      if (((ppp_rx_frame_ptr != 0) && (ppp_rx_frame_ptr->len < 0x800)) && (ppp_rx_fcs == 0xf0b8))
+      if (((ppp_rx_frame_ptr != 0) && (ppp_rx_frame_ptr->len < 2048)) && (ppp_rx_fcs == 0xf0b8))
       {
         n = ppp_frame_length(ppp_rx_frame_ptr) - 2;
         ppp_buffer_truncate(&ppp_rx_frame_ptr, n);
@@ -443,7 +443,7 @@ s32 ppp_poll_input(void)
       ppp_rx_escape_pending &= ~1;
       c ^= 0x20;
     }
-    if (ppp_rx_frame_ptr->len >= 0x800)
+    if (ppp_rx_frame_ptr->len >= 2048)
     {
       continue;
     }
@@ -678,7 +678,7 @@ s32 ppp_init_protocols(s32 ignored)
     G = &ppp_proto_blocks;
     q = G;
     blocks = q;
-    NetMemset(q, 0, 0x144);
+    NetMemset(q, 0, 324);
     G->phase = z;
     init_lcp_protocol(blocks);
     PP_pap_init(blocks);
@@ -929,7 +929,7 @@ s16 ppp_output_frame(PppFrame *p) {
     frame->data = (u8 *)frame + ((bufs->headroom + 3) & ~3);
     out = frame->data;
     if (ppp_use_pppoe != 0) {
-        NetMemcpy(out + 0x14, p->data, p->len);
+        NetMemcpy(out + 20, p->data, p->len);
         frame->len = p->len;
     } else {
         *out++ = 0x7e;

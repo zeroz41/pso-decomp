@@ -17,18 +17,18 @@
 
 /* The CHAP and PAP buffers init_net_buffer_table and init_net_block_620_params hand out (PppAuthState, PppPapState). */
 typedef struct PppAuthBuffers {
-    u8 chap_message[0x100];
-    u8 chap_response[0x100];
-    u8 chap_hash_input[0x184];           /* 0x181 used */
-    u8 chap_response_input[0x184];           /* 0x181 used */
-    u8 chap_rx_value[0x100];
-    u8 chap_rx_challenge[0x100];
-    u8 chap_tx_challenge[0x80];
-    u8 chap_rx_name[0x80];
-    u8 chap_rx_challenge_name[0x80];
-    u8 pap_message[0x100];
-    u8 pap_password[0x80];
-    u8 pap_peer_id[0x80];
+    u8 chap_message[256];
+    u8 chap_response[256];
+    u8 chap_hash_input[388];           /* 385 used */
+    u8 chap_response_input[388];           /* 385 used */
+    u8 chap_rx_value[256];
+    u8 chap_rx_challenge[256];
+    u8 chap_tx_challenge[128];
+    u8 chap_rx_name[128];
+    u8 chap_rx_challenge_name[128];
+    u8 pap_message[256];
+    u8 pap_password[128];
+    u8 pap_peer_id[128];
 } PppAuthBuffers;
 LAYOUT_ASSERT(PppAuthBuffers_size, sizeof(PppAuthBuffers) == 0xA88);
 
@@ -89,15 +89,15 @@ __declspec(section ".sdata2") const char modem_default_connect_argument[] = "00"
 
 static PppAuthBuffers ppp_auth_buffers;
 static ModemConfig modem_default_config;
-static u8 modem_rx_buf[0x80];
-static u8 modem_window_buf[0x80];
-static u8 modem_expect_buf[0x80];
-static u8 modem_out_buf[0x80];
-static u8 modem_cmd_buf[0x80];
-static u8 modem_token_buf[0x80];
-static u8 modem_line_buf[0x80];
+static u8 modem_rx_buf[128];
+static u8 modem_window_buf[128];
+static u8 modem_expect_buf[128];
+static u8 modem_out_buf[128];
+static u8 modem_cmd_buf[128];
+static u8 modem_token_buf[128];
+static u8 modem_line_buf[128];
 static ModemFieldSlot modem_script_fields[4];
-static char modem_script_strings[4][0x80];
+static char modem_script_strings[4][128];
 static const char *modem_script_subst[6];
 static NetworkPacketBufferStorage network_packet_buffer_storage;
 static PppoeNames pppoe_discovery_name_storage;
@@ -120,16 +120,16 @@ void init_net_buffer_table(PppAuthState *auth) {
     auth->hash_input = ppp_auth_buffers.chap_hash_input;
     auth->response = ppp_auth_buffers.chap_response;
     auth->message = (char *)ppp_auth_buffers.chap_message;
-    auth->rx_challenge_name_size = 0x80;
-    auth->rx_name_size = 0x80;
-    auth->tx_challenge_size = 0x80;
-    auth->rx_challenge_size = 0x100;
-    auth->rx_value_size = 0x100;
-    auth->response_input_size = 0x181;
-    auth->hash_input_size = 0x181;
-    auth->response_size = 0x100;
-    auth->message_size = 0x100;
-    auth->max_request_attempts = 0xA;
+    auth->rx_challenge_name_size = 128;
+    auth->rx_name_size = 128;
+    auth->tx_challenge_size = 128;
+    auth->rx_challenge_size = 256;
+    auth->rx_value_size = 256;
+    auth->response_input_size = 385;
+    auth->hash_input_size = 385;
+    auth->response_size = 256;
+    auth->message_size = 256;
+    auth->max_request_attempts = 10;
     auth->max_peer_attempts = 5;
     auth->timeout_secs = 3;
 }
@@ -142,10 +142,10 @@ void init_net_block_620_params(PppPapState *pap) {
     pap->peer_id = ppp_auth_buffers.pap_peer_id;
     pap->password = ppp_auth_buffers.pap_password;
     pap->message = ppp_auth_buffers.pap_message;
-    pap->peer_id_size = 0x80;
-    pap->password_size = 0x80;
-    pap->message_size = 0x100;
-    pap->max_request_attempts = 0xA;
+    pap->peer_id_size = 128;
+    pap->password_size = 128;
+    pap->message_size = 256;
+    pap->max_request_attempts = 10;
     pap->max_peer_attempts = 5;
     pap->timeout_secs = 3;
 }
@@ -159,7 +159,7 @@ void init_modem_buffer_config(ModemSessionState *state) {
     state->subst_count = 6;
     state->strbuf = modem_script_strings[0];
     state->strbuf_count = 4;
-    state->strstride = 0x80;
+    state->strstride = 128;
     state->fields = modem_script_fields;
     state->field_count = 4;
     state->ints = modem_script_ints;
@@ -171,13 +171,13 @@ void init_modem_buffer_config(ModemSessionState *state) {
     state->expect = modem_expect_buf;
     state->window = modem_window_buf;
     state->rxbuf = modem_rx_buf;
-    state->line_len = 0x80;
-    state->token_len = 0x80;
-    state->cmd_len = 0x80;
-    state->out_len = 0x80;
-    state->expect_len = 0x80;
-    state->window_len = 0x80;
-    state->rxlen = 0x80;
+    state->line_len = 128;
+    state->token_len = 128;
+    state->cmd_len = 128;
+    state->out_len = 128;
+    state->expect_len = 128;
+    state->window_len = 128;
+    state->rxlen = 128;
     state->config = &modem_default_config;
     state->config->send_init = 1;
     state->config->dial = 1;
@@ -209,7 +209,7 @@ void init_buffer_desc_b(PppLink *link) {
     link->used = packet_buffer_used;
     link->buffers = network_packet_buffer_storage.packet_slots[0];
     link->count = 4;
-    link->size = 0x5DC;
+    link->size = 1500;
 }
 
 void term_net_thread_config(void *cfg) {
@@ -217,7 +217,7 @@ void term_net_thread_config(void *cfg) {
 }
 
 void init_thread_poll_config(NetThreadState *t) {
-    t->poll_ms = 0x28;
+    t->poll_ms = 40;
 }
 
 void term_ppp_buffers_config(void *cfg) {
@@ -227,18 +227,18 @@ void term_ppp_buffers_config(void *cfg) {
 void init_net_buffer_desc(PppBuffers *bufs) {
     bufs->pool = (u8 *)network_packet_buffer_storage.workspace_550_pair;
     bufs->npool = 2;
-    bufs->pool_words = 0x226;
+    bufs->pool_words = 550;
     bufs->packet = (PppFrame *)network_packet_buffer_storage.workspace_70_b;
     bufs->frame_out = (PppFrame *)network_packet_buffer_storage.workspace_1030;
     bufs->ip_out = (PppFrame *)network_packet_buffer_storage.workspace_550_b;
     bufs->frame_in = (PppFrame *)network_packet_buffer_storage.workspace_550_a;
     bufs->reply = (PppFrame *)network_packet_buffer_storage.workspace_70_a;
-    bufs->headroom = 0x18;
-    bufs->packet_words = 0x46;
-    bufs->frame_out_words = 0x406;
-    bufs->ip_out_words = 0x226;
-    bufs->frame_in_words = 0x226;
-    bufs->reply_words = 0x46;
+    bufs->headroom = 24;
+    bufs->packet_words = 70;
+    bufs->frame_out_words = 1030;
+    bufs->ip_out_words = 550;
+    bufs->frame_in_words = 550;
+    bufs->reply_words = 70;
 }
 
 void stop_network_thread(void) {
@@ -301,8 +301,8 @@ NetSendChunk *get_next_send_chunk(void) {
     } else {
         lobby_send_chunk_size = lobby_send_ring_pending_bytes;
     }
-    if (lobby_send_chunk_size > 0x200) {
-        lobby_send_chunk_size = 0x200;
+    if (lobby_send_chunk_size > 512) {
+        lobby_send_chunk_size = 512;
     }
     lobby_send_ring_read_pos += lobby_send_chunk_size;
     if (lobby_send_ring_read_pos >= lobby_ring_buffer_size) {
@@ -373,9 +373,9 @@ s16 map_state_to_mode_id(void) {
     case 5:
         return 9;
     case 6:
-        return 0xA;
+        return 10;
     case 7:
-        return 0xB;
+        return 11;
     default:
         return 1;
     }
@@ -443,7 +443,7 @@ s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, 
     }
     while (count != 0) {
         cmd_len = NetStringLength(cmd);
-        if (cmd_len > 0x3FU) {
+        if (cmd_len > 63U) {
             return -1;
         }
         result = MDMATCommand(cmd);
@@ -541,10 +541,10 @@ void close_network_transport(void) {
             pppoe_close(net_slot_id);
             tries = 0;
 retry_close:
-            net_sleep_ms(0xA);
+            net_sleep_ms(10);
             if ((pppoe_recv_packet(NULL, 0U, NULL) >= 0) && (get_pppoe_session_id(net_slot_id) != -1)) {
                 tries += 1;
-                if (tries < 0x12C) {
+                if (tries < 300) {
                     goto retry_close;
                 }
             }
@@ -640,12 +640,12 @@ s32 AT_SetWorkArea(u8 *data, s32 size) {
         return -1;
     }
     net_udp_socket_storage = (struct UdpControlBlock *)data;
-    cur = data + params.udp_socket_count * 0x44;
+    cur = data + params.udp_socket_count * 68;
     if (cur > end) {
         return -1;
     }
     net_tcp_socket_storage = (struct TcpTcb *)cur;
-    cur += params.tcp_socket_count * 0x544;
+    cur += params.tcp_socket_count * 1348;
     if (cur > end) {
         return -1;
     }
@@ -664,14 +664,14 @@ s32 AT_SetWorkArea(u8 *data, s32 size) {
 #pragma opt_common_subs off
 s32 AT_SetInitParam(NetTransportParams *params) {
     s32 e;
-    if ((u16) params->udp_socket_count > 0x200U) {
+    if ((u16) params->udp_socket_count > 512U) {
         return -1;
     }
-    if ((u16) params->tcp_socket_count > 0x400U) {
+    if ((u16) params->tcp_socket_count > 1024U) {
         return -1;
     }
     e = params->tcp_buffer_size;
-    if ((e < 0x400) || (e > 0xFFFF)) {
+    if ((e < 1024) || (e > 0xFFFF)) {
         return -1;
     }
     net_param_with_ethernet = params->with_ethernet;
@@ -698,9 +698,9 @@ s32 AT_GetInitParam(NetTransportParams *out) {
     out->with_ethernet = net_param_with_ethernet;
     out->with_ppp = net_param_with_ppp;
     out->udp_socket_count = net_param_udp_socket_count;
-    udp_sockets_size = net_param_udp_socket_count * 0x44;
+    udp_sockets_size = net_param_udp_socket_count * 68;
     out->tcp_socket_count = net_param_tcp_socket_count;
-    tcp_sockets_size = net_param_tcp_socket_count * 0x544;
+    tcp_sockets_size = net_param_tcp_socket_count * 1348;
     out->ring_buffer_size = net_param_ring_buffer_size;
     total = udp_sockets_size + tcp_sockets_size;
     total += net_param_ring_buffer_size;

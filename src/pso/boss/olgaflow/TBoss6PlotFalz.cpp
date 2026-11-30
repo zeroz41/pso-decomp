@@ -106,10 +106,10 @@ s32 TBoss6PlotFalz::get_next_point(s16 *set_index_out, u16 *entity_id_out) {
 s32 TBoss6PlotFalz::count_free_child_ids() {
     s32 n;
     n = next_child_index;
-    if ((n < 1) || (n > 0x1FD)) {
+    if ((n < 1) || (n > 509)) {
         return 0;
     }
-    return 0x1FD - n;
+    return 509 - n;
 }
 
 void TBoss6PlotFalz::reset_child_ids() { next_child_index = 1; }
@@ -402,7 +402,7 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
             if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
                 VecCopy(&v, &p->position);
                 v.y += k;
-                spawn_particle_effect(&v, 0x29);
+                spawn_particle_effect(&v, 41);
             }
         }
     }
@@ -620,8 +620,8 @@ void TBoss6PlotFalz::spawn_type1() {
         params.owner = this;
         params.variant = spawn_variant;
         copy_set_entry(&params.set_entry, &set_entry);
-        params.set_entry.enemy_index = set_index + 0x200;
-        params.set_entry.id = entity_id + 0x200;
+        params.set_entry.enemy_index = set_index + 512;
+        params.set_entry.id = entity_id + 512;
         TBoss6PlotFalz::type1_instance = TBoss6Type1::create(&params);
     }
 }
@@ -639,8 +639,8 @@ f32 TBoss6Mine::next_random_float(s32 *seed) {
 
 s32 next_random_seed(s32 seed) {
     seed = seed * 0x41C64E6D + 12345;
-    seed = seed / 65536;
-    seed = seed % 32768;
+    seed = seed / 0x10000;
+    seed = seed % 0x8000;
     return seed & 0x7FFF;
 }
 
@@ -1004,9 +1004,9 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    base_params = register_boss(0x2C);
-    attack_params = dispatch_shared_handler_b(0x2C);
-    resistance_params = register_object(0x2C);
+    base_params = register_boss(44);
+    attack_params = dispatch_shared_handler_b(44);
+    resistance_params = register_object(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
     actorFlags = (s32) (actorFlags | 0x02000000);

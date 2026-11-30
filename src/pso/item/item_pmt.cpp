@@ -104,7 +104,7 @@ void find_tool_pmt_base_id(s32 tool_id, u8 *item) {
         return;
     }
     found = 0;
-    for (i = 0; i != 0x18 && found != 1; i++) {
+    for (i = 0; i != 24 && found != 1; i++) {
         for (j = 0; j != item_pmt_tbl->tools[i].count && found != 1; j++) {
             ItemToolPmt *e = &item_pmt_tbl->tools[i].records[j];
             if (e->id == tool_id) {
@@ -197,7 +197,7 @@ ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
 
 s32 get_weapon_special_star_count(u8 special) {
     if ((special & 0x3F) && !(special & 0x80)) {
-        return get_item_star_count(special + 0x1CB);
+        return get_item_star_count(special + 459);
     }
     return 0;
 }
@@ -229,13 +229,13 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
     u16 target_id;
     s32 cls;
     s32 i;
-    if (request->group == 2 && request->index == 6) {
+    if (request->group == 0x02 && request->index == 6) {
         group = 0x32;
     }
     if (request->group == 0x89 && request->index == 3) {
         group = 0x10;
     }
-    if (group < 0xAA) {
+    if (group < 170) {
         target = request->target;
         key[0] = item_pmt_tbl->weapon_sounds[group].target[0].key;
         pitch[0] = item_pmt_tbl->weapon_sounds[group].target[0].pitch;
@@ -251,7 +251,7 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
             mode = 3;
         } else {
             mode = 3;
-            cls = 0x30;
+            cls = 48;
         }
         for (i = 0; i != 2; i++) {
             s32 k = key[i];
@@ -286,13 +286,13 @@ void play_weapon_owner_sounds(ItemSoundRequest *request) {
     u8 group = request->group;
     const Vec *pos;
     s32 i;
-    if (request->group == 2 && request->index == 6) {
+    if (request->group == 0x02 && request->index == 6) {
         group = 0x32;
     }
     if (request->group == 0x89 && request->index == 3) {
         group = 0x10;
     }
-    if (group < 0xAA) {
+    if (group < 170) {
         pos = &request->player->position;
         key[0] = item_pmt_tbl->weapon_sounds[group].owner[0].key;
         pitch[0] = item_pmt_tbl->weapon_sounds[group].owner[0].pitch;
@@ -313,7 +313,7 @@ void play_weapon_owner_sounds(ItemSoundRequest *request) {
 
 void get_weapon_special_type_amount(u8 x, s16 *a, s16 *b) {
     u8 idx = x & 0x3f;
-    if (idx < 0x29 && a != 0 && b != 0) {
+    if (idx < 41 && a != 0 && b != 0) {
         *a = item_pmt_tbl->weapon_specials[idx].type;
         *b = item_pmt_tbl->weapon_specials[idx].amount;
         return;
@@ -357,7 +357,7 @@ u8 roll_weapon_special_for_stars(u8 stars) {
                 c++;
             }
             i++;
-        } while (i != 0x29);
+        } while (i != 41);
     }
     return result;
 }
@@ -365,7 +365,7 @@ u8 roll_weapon_special_for_stars(u8 stars) {
 f32 get_item_price_coefficient(u8 type, u8 sub) {
     switch (type) {
     case 0:
-        if (sub < 0xAA) {
+        if (sub < 170) {
             return item_pmt_tbl->weapon_price_coefficients[sub];
         }
         break;
@@ -381,7 +381,7 @@ f32 get_item_price_coefficient(u8 type, u8 sub) {
 }
 
 u8 get_weapon_class_motion_type(u8 group) {
-    if (group < 0xAAU) {
+    if (group < 170U) {
         return item_pmt_tbl->weapon_motion_types[group];
     }
     return 0U;
@@ -401,7 +401,7 @@ const char *get_item_by_slot_flag(u8 flags) {
 WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode) {
     if (item != 0) {
         u8 id = item->get_item_group();
-        if (id < 0xAA) {
+        if (id < 170) {
             u8 slots = item->get_item_index();
             WeaponRangeRule *r = item_pmt_tbl->weapon_range_rules->rules;
             s32 v = item->is_identified();

@@ -97,11 +97,11 @@ void TItemDrop::format_drop_table_filename(char *out, const char *prefix) {
 s32 TItemDrop::calc_drop_offset(s32 section) {
     s32 offset;
 
-    offset = section + (game_difficulty_selection * 0xA);
+    offset = section + (game_difficulty_selection * 10);
     if (get_game_play_mode() == 1) {
-        offset += 0x50;
+        offset += 80;
     } else if (get_episode() == EPISODE_2) {
-        offset += 0x28;
+        offset += 40;
     }
     return offset;
 }
@@ -210,7 +210,7 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
     UnitPmtEntry *unit;
     s16 v;
     u8 cnt;
-    if (stars >= 0xD) {
+    if (stars >= 13) {
         return;
     }
     item->init();
@@ -223,10 +223,10 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
     }
     pick = roll_channel_below((s32)cnt, (u32)(0xB));
     n = 0;
-    for (i = 0; i < 0x88; i++) {
+    for (i = 0; i < 136; i++) {
         if (unit_star_classes[i] == stars) {
             if (n == pick) {
-                if (i < 0x50) {
+                if (i < 80) {
                     item->data1.data_u8[2] = i / 5;
                     r = (u8)(i % 5);
                     unit = static_cast<UnitPmtEntry *>(lookup_item_pmt_record(item->data1.data_u8));
@@ -250,8 +250,8 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
                         item->set_unit_modifier(v * 2);
                         break;
                     }
-                } else if (stars < 0x88) {
-                    item->data1.data_u8[2] = i - 0x40;
+                } else if (stars < 136) {
+                    item->data1.data_u8[2] = i - 64;
                 }
                 return;
             }
@@ -271,7 +271,7 @@ void TItemDrop::init_drop_table() {
     i = 0;
     out = unit_star_classes;
     do {
-        item_star_count = get_item_star_count(i + 0x2AF);
+        item_star_count = get_item_star_count(i + 687);
         stars = item_star_count;
         i += 1;
         below = stars - 1;
@@ -282,9 +282,9 @@ void TItemDrop::init_drop_table() {
         out[3] = above;
         out[4] = above;
         out += 5;
-    } while (i != 0x10);
-    while (i != 0x48) {
-        *out = get_item_star_count(i + 0x2AF);
+    } while (i != 16);
+    while (i != 72) {
+        *out = get_item_star_count(i + 687);
         out += 1;
         i += 1;
     }
@@ -293,11 +293,11 @@ void TItemDrop::init_drop_table() {
 void TItemDrop::count_unit_star_buckets() {
     s32 i;
     u8 v;
-    memset(unit_star_bucket_counts, 0, 0xD);
+    memset(unit_star_bucket_counts, 0, 13);
     TItemDrop::init_drop_table();
-    for (i = 0; i < 0x88; i++) {
+    for (i = 0; i < 136; i++) {
         v = unit_star_classes[i];
-        if (v < 0xD) {
+        if (v < 13) {
             unit_star_bucket_counts[v]++;
         }
     }
@@ -319,18 +319,18 @@ void TItemDrop::free_unit_star_tables() {
 }
 
 void TItemDrop::alloc_unit_star_tables() {
-    unit_star_classes = new u8[0x88];
-    unit_star_bucket_counts = new u8[0xD];
+    unit_star_classes = new u8[136];
+    unit_star_bucket_counts = new u8[13];
     TItemDrop::count_unit_star_buckets();
 }
 
 void TItemDrop::unload_drop_tables() {  }
 
 void TItemDrop::load_drop_tables() {
-    char path[0x48];
+    char path[72];
     item_drop_cached_offset = TItemDrop::calc_drop_offset(section_id);
     drop_table_mode_flags = get_drop_table_mode_flags();
-    if (item_drop_cached_offset >= 0 && item_drop_cached_offset <= 0xA0) {
+    if (item_drop_cached_offset >= 0 && item_drop_cached_offset <= 160) {
         open_gsl_archive("ItemPT.gsl");
         format_drop_table_filename(path, "ItemPT");
         common_probability_table = (ItemDropTable *)load_relocatable_file(path, relocatable_load_buffer);
@@ -343,17 +343,17 @@ void TItemDrop::load_drop_tables() {
 }
 
 f32 TItemDrop::roll_table_ratio(u32 channel) {
-    if (channel < 0x10U) {
+    if (channel < 16U) {
         return (rngs[channel])->next_ratio();
     }
-    return (rngs[0x10])->next_ratio();
+    return (rngs[16])->next_ratio();
 }
 
 u32 TItemDrop::roll_channel_below(s32 count, u32 channel) {
-    if (channel < 0x10U) {
+    if (channel < 16U) {
         return (u32)item_drop_rng_below(rngs[channel], count);
     }
-    return (u32)item_drop_rng_below(rngs[0x10], count);
+    return (u32)item_drop_rng_below(rngs[16], count);
 }
 
 void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
@@ -363,10 +363,10 @@ void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
         return;
     }
     item->init();
-    if (enemy_type > 0x58) {
+    if (enemy_type > 88) {
         return;
     }
-    if (roll_channel_below(0x64, 0) >= common_probability_table->enemy_drop_chance[enemy_type]) {
+    if (roll_channel_below(100, 0) >= common_probability_table->enemy_drop_chance[enemy_type]) {
         return;
     }
     if (drop_item(enemy_type, item) != 0) {
@@ -428,7 +428,7 @@ void TItemDrop::select_box_item(s32 area, TItemData *item) {
     if (select_rare_box_item(area, item) != 0) {
         return;
     }
-    switch (select_weighted_byte(common_probability_table->box_kind_weights, area, 7, 0xA)) {
+    switch (select_weighted_byte(common_probability_table->box_kind_weights, area, 7, 10)) {
     case 0:
         item->data1.data_u8[0] = 0;
         break;
@@ -468,7 +468,7 @@ void TItemDrop::generate_drop_item(s32 area, TItemData *item) {
     case 1:
         if (item->data1.data_u8[1] == 3) {
             f = item_drop_one + (f32)common_probability_table->unit_max_stars[area];
-            select_unit_drop((u8)(s32)(f * roll_table_ratio(0xE)), item);
+            select_unit_drop((u8)(s32)(f * roll_table_ratio(14)), item);
             if (item->data1.data_u8[2] == 0xFF) {
                 item->init();
             }
@@ -511,7 +511,7 @@ s32 TItemDrop::select_rare_box_item(s32 area, TItemData *item) {
 }
 
 s32 TItemDrop::drop_item(s32 enemy_type, TItemData *item) {
-    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (enemy_type > 0) && (enemy_type < 0x58)) {
+    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (enemy_type > 0) && (enemy_type < 88)) {
         return try_generate_rare_item(&rare_item_table_file->enemy_items[enemy_type], item);
     }
     return 0;
@@ -623,7 +623,7 @@ void TItemDrop::roll_rare_weapon_attributes(TItemData *item, s32 area) {
     if (item->data1.data_u8[0] == 0) {
         for (i = 0; i != 3; i++) {
             item->data1.data_u8_pair[3 + i][0] = select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
-            item->data1.data_u8_pair[3 + i][1] = (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, 5, 0x17, 6) * 5 - 10;
+            item->data1.data_u8_pair[3 + i][1] = (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, 5, 23, 6) * 5 - 10;
             if (item->data1.data_u8_pair[3 + i][0] == 5) {
                 item->data1.data_u8_pair[3 + i][1] = (s8)item->data1.data_u8_pair[3 + i][1] / 5;
                 item->data1.data_u8_pair[3 + i][1] = item->data1.data_u8_pair[3 + i][1] * 5;
@@ -642,7 +642,7 @@ void TItemDrop::build_weapon_type_weights(TItemData *item, s32 area) {
             row[0] = common_probability_table->attribute_rows[i * 10 + area];
             if (row[0] != -1) {
                 item->data1.data_u8_pair[3 + i][0] = select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
-                item->data1.data_u8_pair[3 + i][1] = (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, row[0], 0x17, 6) * 5 - 10;
+                item->data1.data_u8_pair[3 + i][1] = (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, row[0], 23, 6) * 5 - 10;
             }
             if (item->data1.data_u8_pair[3 + i][0] == 5) {
                 item->data1.data_u8_pair[3 + i][1] = (s8)item->data1.data_u8_pair[3 + i][1] / 5;
@@ -677,7 +677,7 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
       w[i] = 0;
     }
   }
-  item->data1.data_u8[1] = select_weighted_byte(w, 0, 0xD, 1);
+  item->data1.data_u8[1] = select_weighted_byte(w, 0, 13, 1);
   k = item->data1.data_u8[1];
   if (k == 0)
   {
@@ -710,10 +710,10 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
 void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
     s32 tool;
     item->init();
-    tool = select_weighted_column_u16(common_probability_table->tool_weights, area, 0x1C, 0xA);
+    tool = select_weighted_column_u16(common_probability_table->tool_weights, area, 28, 10);
     switch (tool) {
-    case 0x1A:
-        tool = 0x73;
+    case 26:
+        tool = 115;
         break;
     }
     find_tool_pmt_base_id(tool, item->data1.data_u8);
@@ -745,7 +745,7 @@ s32 TItemDrop::try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item)
                 item->data1.data_u8[2] = entry->type[2];
                 switch ((s32) (item->data1.data_u8[0])) {
                 case 0:
-                    attribute_area = roll_channel_below(0xA, 7);
+                    attribute_area = roll_channel_below(10, 7);
                     roll_rare_weapon_attributes(item, attribute_area);
                     set_flag(item);
                     break;
@@ -857,7 +857,7 @@ TItemDrop::~TItemDrop() {
     relocatable_load_buffer = 0;
     safe_free(second_relocatable_load_buffer);
     second_relocatable_load_buffer = 0;
-    for (i = 0; i != 0x11; i++) {
+    for (i = 0; i != 17; i++) {
         delete rngs[i];
     }
     delete[] rngs;
@@ -879,13 +879,13 @@ TItemDrop::TItemDrop(TObject *parent, s8 section) : TObject(parent) {
     m_name = item_drop_class_name;
     section_id = section;
     rngs = new SubtractiveRng *[17];
-    for (i = 0; i != 0x11; i++) {
+    for (i = 0; i != 17; i++) {
         a = (u32)(item_drop_u32_scale * (item_drop_rand_reciprocal * (f32)rand()));
         b = (u32)(item_drop_u16_scale * (item_drop_rand_reciprocal * (f32)rand()));
         rngs[i] = new SubtractiveRng(a | b);
     }
-    second_relocatable_load_buffer = alloc(0xC00);
-    relocatable_load_buffer = alloc(0xC00);
+    second_relocatable_load_buffer = alloc(3072);
+    relocatable_load_buffer = alloc(3072);
     load_unload_set = create_load_unload_set(item_drop_load_unload_table);
 }
 
@@ -895,7 +895,7 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
     char_data = TAdSinglePlyChrSelectGC::get_char_index(0U);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
-        if (((s8) section >= 0) && ((s8) section < 0xA)) {
+        if (((s8) section >= 0) && ((s8) section < 10)) {
             return new TItemDrop(parent, (s8)section);
         }
     }

@@ -53,9 +53,9 @@ public:
     f32 pad_18;
     f32 pad_1c;
     PhotonBlastTarget targets[10];
-    u8 learned_levels[0x14];
-    u8 levels[0x14];
-    u8 caps[0x14];
+    u8 learned_levels[20];
+    u8 levels[20];
+    u8 caps[20];
 
     static s32 technique_count();
     PhotonBlastTarget *get_target(s32 slot);

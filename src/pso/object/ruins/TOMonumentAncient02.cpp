@@ -239,7 +239,7 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
     light_color.r = 0.0f;
     light_color.g = 0.0f;
     light_color.b = 0.0f;
-    effect = create_particle_emitter(&position, 0x7F);
+    effect = create_particle_emitter(&position, 127);
     in_view = 1;
     if (enable_v2_features == 1) {
         if (get_game_play_mode() == 1) {

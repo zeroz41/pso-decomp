@@ -79,11 +79,11 @@ void TObjFreezeShell::freeze_shell_hold() {
         }
     }
     this->state = 2;
-    effect = spawn_particle_effect(&this->owner_position, 0x153);
+    effect = spawn_particle_effect(&this->owner_position, 339);
     if (effect != NULL) {
         attach_particle_model(effect, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
     }
-    effect = spawn_particle_effect(&this->position, 0x33);
+    effect = spawn_particle_effect(&this->position, 51);
     if (effect != NULL) {
         attach_particle_model(effect, get_bml_model(freeze_shell_bml_resource, 0), get_bml_texlist(freeze_shell_bml_resource, 1), get_bml_motion(freeze_shell_bml_resource, 0), 0, 1.0f);
         effect->set_scale(this->scale.x, this->scale.y);
@@ -112,7 +112,7 @@ void TObjFreezeShell::freeze_shell_grow() {
         rotate_vector_by_matrix(0, &mist_pos, &mist_pos);
         pop_matrix();
         vec3_add_to(&mist_pos, &this->position);
-        create_timed_particle_emitter(&mist_pos, 0x12D, 0, 0xA);
+        create_timed_particle_emitter(&mist_pos, 301, 0, 10);
     }
 }
 
@@ -244,7 +244,7 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         this->color.r = 0.0f;
         this->color.g = 0.0f;
         this->color.b = 0.0f;
-        this->emitter = create_particle_emitter(&this->position, 0x12E);
+        this->emitter = create_particle_emitter(&this->position, 302);
         this->hit_count = 0;
     } else {
         this->emitter = NULL;

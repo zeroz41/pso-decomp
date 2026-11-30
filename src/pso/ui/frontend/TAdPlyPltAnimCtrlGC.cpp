@@ -94,7 +94,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         }
         break;
     case 6:
-        if (this->frame > 0x1A) {
+        if (this->frame > 26) {
             this->state = 7;
         }
         break;

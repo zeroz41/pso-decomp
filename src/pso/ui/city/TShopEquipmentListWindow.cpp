@@ -160,7 +160,7 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
         this->item_list->clamp_selection_to_valid_entry();
     }
     if (this->help_window == NULL) {
-        this->help_window = new TWindowHelpItem(get_window_layout_position(0x27), this->player->get_entity_id());
+        this->help_window = new TWindowHelpItem(get_window_layout_position(39), this->player->get_entity_id());
         if (this->help_window != NULL && get_active_view_count() > 2) {
             this->help_window->set_scale(0.75f, 0.75f);
         }
@@ -172,7 +172,7 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
             c->set_cost(this->stock[0].data2.price);
         }
     }
-    display_shop_message(0xB, 1);
+    display_shop_message(11, 1);
 }
 
 #pragma pop
@@ -221,19 +221,19 @@ void TShopEquipmentListWindow::handle_selection() {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
         case 0:
-            display_shop_message(0xF, 1);
+            display_shop_message(15, 1);
             set_state(5);
             break;
         case 1:
-            display_shop_message(0x19, 1);
+            display_shop_message(25, 1);
             set_state(6);
             break;
         case 2:
-            display_shop_message(0x12, 1);
+            display_shop_message(18, 1);
             set_state(7);
             break;
         case 3:
-            display_shop_message(0x11, 1);
+            display_shop_message(17, 1);
             set_state(7);
             break;
         case 4:
@@ -245,7 +245,7 @@ void TShopEquipmentListWindow::handle_selection() {
 
 void TShopEquipmentListWindow::handle_select() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(0xB, 1);
+        display_shop_message(11, 1);
         this->item_list->clear_decided();
         this->TShopWindowBase::set_state(1);
     }
@@ -253,7 +253,7 @@ void TShopEquipmentListWindow::handle_select() {
 
 void TShopEquipmentListWindow::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(0xB, 1);
+        display_shop_message(11, 1);
         this->item_list->clear_decided();
         this->TShopWindowBase::set_state(1);
     }
@@ -267,7 +267,7 @@ void TShopEquipmentListWindow::open_menu_window() {
 
     if (this->confirm_menu == NULL) {
         entity_id = this->player->get_entity_id();
-        this->confirm_menu = create_window_menu(get_window_layout_position(0x2B), 2, entity_id);
+        this->confirm_menu = create_window_menu(get_window_layout_position(43), 2, entity_id);
         this->confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
         this->confirm_menu->add_text_entry(get_shop_text(5), 6, 1);
         confirm_menu->calc_window_size();
@@ -352,9 +352,9 @@ void TShopEquipmentListWindow::handle_equip_offer() {
         r = confirm_menu->get_selected_value();
         if (r == 0 && item_list != NULL) {
             if (can_equip != 0) {
-                display_shop_message(0x18, 1);
+                display_shop_message(24, 1);
                 confirm_menu->close();
-                confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+                confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 sc = get_scale();
                 confirm_menu->set_position_xy(get_scale(), sc);
                 set_state(9);

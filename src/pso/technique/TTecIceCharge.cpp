@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/audio/SoundRequests.h"
 
-__declspec(section ".data") u32 ice_technique_charge_particle_ids[2] = {0xBB, 0xBC};
+__declspec(section ".data") u32 ice_technique_charge_particle_ids[2] = {187, 188};
 
 void TTecIceCharge::run_task() {
     ++m_age;

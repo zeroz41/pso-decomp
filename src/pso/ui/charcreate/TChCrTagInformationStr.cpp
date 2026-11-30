@@ -104,10 +104,10 @@ TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) :
     m_name = class_name;
     this->tag_index = tag_index;
     if (this->tag_index <= 2) {
-        text_group = 0x11;
+        text_group = 17;
         first_text_entry = this->tag_index * 7;
     } else {
-        text_group = 0x12;
+        text_group = 18;
         first_text_entry = (this->tag_index - 3) * 7;
     }
     frame = 0;

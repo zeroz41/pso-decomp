@@ -17,14 +17,14 @@ void TItemEffCane::create(TObject *parent, TItem *item, s32 attachment, s32 effe
 
 void TItemEffCane::spawn(TObject *parent, TItem *item, s32 attachment) {
     if (parent != NULL && item != NULL && item->all_parents_unqueued_for_destruction()) {
-        new TItemEffCane(parent, item, attachment, 0x1BD);
+        new TItemEffCane(parent, item, attachment, 445);
     }
 }
 
 void TItemEffCane::spawn_pair(TObject *parent, TItem *item, s32 first_attachment, s32 second_attachment) {
     if (parent != NULL && item != NULL && item->all_parents_unqueued_for_destruction()) {
-        new TItemEffCane(parent, item, first_attachment, 0x1BD);
-        new TItemEffCane(parent, item, second_attachment, 0x1BD);
+        new TItemEffCane(parent, item, first_attachment, 445);
+        new TItemEffCane(parent, item, second_attachment, 445);
     }
 }
 

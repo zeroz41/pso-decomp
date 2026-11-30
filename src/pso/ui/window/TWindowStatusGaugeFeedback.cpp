@@ -163,7 +163,7 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
         scale = -1.0f / (0.299f * sz + context->depth);
         begin_screen_draw(1);
         set_texture_list(hud_texlist);
-        set_draw_texture_and_color(0xB, -1);
+        set_draw_texture_and_color(11, -1);
         if (this->flags & 8) {
             draw_gauge_frame(context, &pos, scale);
         }

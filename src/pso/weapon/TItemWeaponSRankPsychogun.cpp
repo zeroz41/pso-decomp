@@ -23,7 +23,7 @@ void TItemWeaponSRankPsychogun::draw_held_model() {
 TItemWeaponSRankPsychogun::~TItemWeaponSRankPsychogun() {}
 
 TItemWeaponSRankPsychogun::TItemWeaponSRankPsychogun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(547);
+    set_weapon_flags(0x223);
     shot_callback = create_gun_shot;
     impact_callback = spawn_weapon_impact_effect;
 }

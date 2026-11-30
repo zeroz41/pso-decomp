@@ -22,7 +22,7 @@ TItem *create_dark_meteor_weapon(u8 *item) {
 }
 
 TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
     rotation_z = 0;
     shot_callback = TItemShoot::spawn_shoot_particle;
 }
@@ -63,9 +63,9 @@ void TItemWeaponDarkMeteor::emit_marker_effects() {
         get_joint_position(3, &info.joints[1]);
         get_joint_position(6, &info.joints[2]);
         get_joint_position(9, &info.joints[3]);
-        get_joint_position(0xA, &info.joints[4]);
+        get_joint_position(10, &info.joints[4]);
         info.rotation_y = owner->rotation.y;
-        info.hits = 0xA;
+        info.hits = 10;
         TItemEffOrgaFlowShot::create(tl_05, &info);
         restore_action_type();
         return;
@@ -84,7 +84,7 @@ void TItemWeaponDarkMeteor::emit_marker_effects() {
 
 void TItemWeaponDarkMeteor::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->flags |= 0x400;
-    desc->particle = 0x12;
+    desc->particle = 18;
 }
 
 OrgaFlowShotParams *OrgaFlowShotParams::reset_defaults() {

@@ -27,23 +27,23 @@
 
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
-    {0x190, 2, 1.0f}, {0x191, 0, 1.0f}, {0x192, 0, 1.0f},
+    {400, 2, 1.0f}, {401, 0, 1.0f}, {402, 0, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band1_emitters[3] = {
-    {0x190, 2, 1.2f}, {0x191, 2, 1.2f}, {0x192, 0, 1.0f},
+    {400, 2, 1.2f}, {401, 2, 1.2f}, {402, 0, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band2_emitters[3] = {
-    {0x190, 2, 1.4f}, {0x191, 2, 1.4f}, {0x192, 0, 1.0f},
+    {400, 2, 1.4f}, {401, 2, 1.4f}, {402, 0, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band3_emitters[4] = {
-    {0x190, 2, 1.0f}, {0x191, 2, 1.0f}, {0x192, 0, 1.0f}, {0x198, 1, 1.0f},
+    {400, 2, 1.0f}, {401, 2, 1.0f}, {402, 0, 1.0f}, {408, 1, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band4_emitters[4] = {
-    {0x190, 2, 1.2f}, {0x191, 2, 1.2f}, {0x192, 0, 1.0f}, {0x198, 1, 1.0f},
+    {400, 2, 1.2f}, {401, 2, 1.2f}, {402, 0, 1.0f}, {408, 1, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band5_emitters[7] = {
-    {0x190, 2, 1.6f}, {0x191, 2, 1.6f}, {0x192, 0, 1.0f}, {0x198, 1, 1.0f},
-    {0x193, 0x20, 1.0f}, {0x1D8, 0x20, 1.0f}, {0x1D7, 0x20, 1.0f},
+    {400, 2, 1.6f}, {401, 2, 1.6f}, {402, 0, 1.0f}, {408, 1, 1.0f},
+    {403, 0x20, 1.0f}, {472, 0x20, 1.0f}, {471, 0x20, 1.0f},
 };
 static const TechniqueEmitterSourceTable barta_emitter_bands[6] = {
     {barta_band0_emitters, 3}, {barta_band1_emitters, 3}, {barta_band2_emitters, 3},
@@ -199,7 +199,7 @@ void TTecBarta::run_task() {
         }
     }
     if (this->band == 5) {
-        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 0x18A, 0x14, 1);
+        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
         if (e != NULL) {
             attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
         }

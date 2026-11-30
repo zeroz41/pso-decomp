@@ -183,8 +183,8 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
     this->type = type;
     last_hit_player = NULL;
     last_hit_enemy = NULL;
-    set_param(0x15);
-    attack_power = ((f32 *)dispatch_shared_handler_a(0x31))[panarms_atk_colli_type_index_table[this->type]];
+    set_param(21);
+    attack_power = ((f32 *)dispatch_shared_handler_a(49))[panarms_atk_colli_type_index_table[this->type]];
     if (attack_power < 0.0f) {
         attack_power = 0.0f;
     }

@@ -175,7 +175,7 @@ s16 get_checked_status_value(s16 ch) {
         return -0x112;
     }
     if (ppp_use_pppoe != 0) {
-        return 0x5AE;
+        return 1454;
     }
     return lobby_net_buffer_desc_b.size;
 }
@@ -194,13 +194,13 @@ s32 clear_socket_slot(s16 i) {
 s16 ppp_link_attach_protocol(s16 h, s16 v) {
     s16 r;
     PppLink *g = &lobby_net_buffer_desc_b;
-    if (h != g->id) { return -274; }
+    if (h != g->id) { return -0x112; }
     if (g->protocols[0].used == 0) {
         r = 0;
     } else if (g->protocols[1].used == 0) {
         r = 1;
     } else {
-        return -274;
+        return -0x112;
     }
     g->protocols[r].used = 1;
     g->protocols[r].type = v;

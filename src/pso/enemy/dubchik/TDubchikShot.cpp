@@ -76,7 +76,7 @@ void TDubchikShot::try_hit_target(TObjPlayer *player) {
         DirectAttackPayload hit = {0, 0.0f};
         hit.power = power;
         player->receive_direct_attack(source, hit, 0, -1, -1);
-        spawn_particle_effect(&player->body_center, 0xFB);
+        spawn_particle_effect(&player->body_center, 251);
         queue_destruction();
     }
 }

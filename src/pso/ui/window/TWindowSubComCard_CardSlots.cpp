@@ -222,7 +222,7 @@ s32 has_free_card_slot(GuildCardEntry *cards, s32 count) {
     return 0;
 }
 s32 is_guild_card_invalid(GuildCardEntry *card) {
-    if (card->text[0x67] != 0) {
+    if (card->text[103] != 0) {
         return 1;
     }
     if (card->flags != 1) {

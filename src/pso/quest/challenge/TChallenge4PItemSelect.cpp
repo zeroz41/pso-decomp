@@ -98,7 +98,7 @@ void TChallenge4PResult::update_input() {
     TObjPlayer *player;
 
     if (message_window == NULL) {
-        show_message(get_localized_text_entry(0x2B, 6));
+        show_message(get_localized_text_entry(43, 6));
     }
     window = message_window;
     if ((window != NULL) && window->is_message_window_ready()) {
@@ -170,13 +170,13 @@ void TChallenge4PResult::wait_for_reward_message() {
 void TChallenge4PResult::handle_third_reward() {
     TChallenge4PItemSelect *selector;
     if (reward_available[2] != 0) {
-        show_message(get_localized_text_entry(0x2B, 0));
+        show_message(get_localized_text_entry(43, 0));
         challenge_create_reward_item(&reward_items[2], slot_index);
         wait_frames = 90;
         state_1c = 5;
         return;
     }
-    show_message(get_localized_text_entry(0x2B, 7));
+    show_message(get_localized_text_entry(43, 7));
     selector = new TChallenge4PItemSelect(this, this);
     selector->onClosed = resume_challenge_result_processing;
     state_1c = 4;
@@ -184,38 +184,38 @@ void TChallenge4PResult::handle_third_reward() {
 
 
 void TChallenge4PResult::handle_second_reward() {
-    show_message(get_localized_text_entry(0x2B, 2));
+    show_message(get_localized_text_entry(43, 2));
     challenge_create_reward_item(&reward_items[1], slot_index);
-    this->wait_frames = 0x5A;
+    this->wait_frames = 90;
     this->state_1c = 5;
 }
 void TChallenge4PResult::handle_first_reward() {
-    show_message(get_localized_text_entry(0x2B, 1));
+    show_message(get_localized_text_entry(43, 1));
     challenge_create_reward_item(&reward_items[0], slot_index);
-    this->wait_frames = 0x5A;
+    this->wait_frames = 90;
     this->state_1c = 5;
 }
 void TChallenge4PResult::finish_result() { this->state_1c = 3; }
 void TChallenge4PResult::init() {
-    show_message(get_localized_text_entry(0x2B, 3));
-    this->wait_frames = 0x5A;
+    show_message(get_localized_text_entry(43, 3));
+    this->wait_frames = 90;
     this->state_1c = 5;
 }
 void TChallenge4PResult::init_result_state() {
-    show_message(get_localized_text_entry(0x2B, 4));
-    this->wait_frames = 0x5A;
+    show_message(get_localized_text_entry(43, 4));
+    this->wait_frames = 90;
     this->state_1c = 5;
 }
 void TChallenge4PResult::init_timer() {
-    show_message(get_localized_text_entry(0x2B, 5));
-    this->wait_frames = 0x5A;
+    show_message(get_localized_text_entry(43, 5));
+    this->wait_frames = 90;
     this->state_1c = 5;
 }
 
 void TChallenge4PResult::show_message(const char *text_handle) {
     if (message_window == NULL) {
         NJS_POINT2 pos = {332.0f, 80.0f};
-        message_window = (TWindowMessagePage *)TWindowMessagePage::create(get_window_layout_position(0x40), &pos, 1, slot_index);
+        message_window = (TWindowMessagePage *)TWindowMessagePage::create(get_window_layout_position(64), &pos, 1, slot_index);
     }
     if (message_window != NULL) {
         message_window->set_message(text_handle, 0x81);
@@ -343,7 +343,7 @@ void TChallenge4PItemSelect::open_menu() {
     waitFrames = frames_left;
     if (frames_left <= 0) {
         client_id = result->get_slot_index();
-        menu_window = create_window_menu(get_window_layout_position(0x42), 8, client_id);
+        menu_window = create_window_menu(get_window_layout_position(66), 8, client_id);
         if (menu_window != NULL) {
             i = 0;
             do {

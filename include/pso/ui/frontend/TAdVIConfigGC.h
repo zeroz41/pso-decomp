@@ -42,7 +42,7 @@ struct WarpPartyCheck {
     s32 confirmed_mask;    // in_range_mask of the last pass that left someone out
     s32 in_range_mask;     // bit per client
     TWindowCheckBox *win;  // the player-name check boxes
-    char names[4][0x18];
+    char names[4][24];
 };
 
 LAYOUT_ASSERT(TAdVIConfigGC_size, sizeof(TAdVIConfigGC) == 0x4C);

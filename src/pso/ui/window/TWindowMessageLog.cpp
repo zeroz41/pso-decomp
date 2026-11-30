@@ -264,7 +264,7 @@ void post_chat_log_message(u16 id, const char *text) {
 }
 
 TWindowMessageLog *create_message_log_window(const NJS_POINT2 *position, const f32 *size, s32 client) {
-    set_message_window_size(size, 0x1E);
+    set_message_window_size(size, 30);
     return new TWindowMessageLog(position, client);
 }
 
@@ -299,7 +299,7 @@ TWindowMessageLog::~TWindowMessageLog() {
     delete scroll_bar;
     clear_message_log_window();
 }
-TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 0x1E, client) {
+TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 30, client) {
     NJS_POINT2 extent;
     f32 bar_width;
     m_name = TWindowMessageLog::class_name;

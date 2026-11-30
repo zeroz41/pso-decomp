@@ -379,14 +379,14 @@ inline AdxfHandle *alloc_adxf_handle(void) {
     s->read_start_sector = 0;
     s->read_sector_count = 0;
     s->sectors_read = 0;
-    s->requested_read_sectors = 0x200;
+    s->requested_read_sectors = 512;
     s->external_buffer = 0;
     s->buffer = 0;
     s->used = 1;
     return s;
 }
 inline s32 open_partition_file(AdxfHandle *s, s32 partition, s32 file_index) {
-    char filename[0x10C];
+    char filename[268];
     s32 c;
     s32 b;
     s32 a;
@@ -512,7 +512,7 @@ inline s32 open_named_file(AdxfHandle *s, const void *name, s32 mode) {
     }
     s->stream = h;
     sz = get_adx_stream_size(h);
-    s->sector_count = (sz + 0x7FF) / 2048;
+    s->sector_count = (sz + 0x7FF) / 0x800;
     s->byte_size = sz;
     return 0;
 }
@@ -559,7 +559,7 @@ AdxfHandle *ADXF_Open(const void *name, s32 mode) {
 
 // adxf_ChkPrmPt (named by its messages): inlined into ADXF_LoadPartitionNw below.
 s32 adxf_chk_prm_pt(s32 ptid, void *ptinfo) {
-    if (ptid < 0 || ptid >= 0x100) {
+    if (ptid < 0 || ptid >= 256) {
         adxerr_report("E9040801:partition ID is range outside.(adxf_ChkPrmPt)");
         return -3;
     }
@@ -618,20 +618,20 @@ s32 ADXF_GetPtStat(s32 id) {
         i = 3;
         e->file_count = (u16)n;
         e->info_size = ADXF_CALC_PTINFO_SIZE(e->file_count);
-        e->first_sector = read_le32(afs_toc_buffer + 8) / 2048;
+        e->first_sector = read_le32(afs_toc_buffer + 8) / 0x800;
     } else {
         i = 1;
     }
-    for (; i < 0x200; i += 2) {
+    for (; i < 512; i += 2) {
         u8 *q = afs_toc_buffer + i * 4;
-        arr[lobby_afs_toc_entry_index++] = (read_le32(q) + 0x7FF) / 2048;
+        arr[lobby_afs_toc_entry_index++] = (read_le32(q) + 0x7FF) / 0x800;
         if (lobby_afs_toc_entry_index >= e->file_count) {
             st = 3;
             adxf_end_partition_load();
             break;
         }
     }
-    if (i >= 0x200) {
+    if (i >= 512) {
         if (ADXF_ReadNw32(lobby_adxf_open_file_handle, 1, afs_toc_buffer) < 0) {
             st = 4;
             adxf_end_partition_load();

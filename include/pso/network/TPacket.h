@@ -9,7 +9,7 @@
 class TPacket : public TUdpSocket {
 public:
     s32 m_send_size;
-    u8 m_send_buffer[0x5B4];
+    u8 m_send_buffer[1460];
 public:
     TPacket(TObject *parent);
     virtual ~TPacket();

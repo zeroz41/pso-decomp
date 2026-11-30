@@ -146,7 +146,7 @@ u32 *get_flag_word_mask(s32 flag, u32 *mask) {
     if (flag < 0) {
         return 0;
     }
-    if (flag >= 0x31) {
+    if (flag >= 49) {
         return 0;
     }
     word = flag / 32;
@@ -179,7 +179,7 @@ void update_all_zones(const char *filename) {
             }
         }
         i += 1;
-    } while (i < 0x31);
+    } while (i < 49);
 }
 
 void unlock_music_flag(s32 flag) {
@@ -187,7 +187,7 @@ void unlock_music_flag(s32 flag) {
     u32 *word;
     s32 i;
 
-    if (check_flag_index_set(flag) != 1 && flag >= 0 && flag < 0x31) {
+    if (check_flag_index_set(flag) != 1 && flag >= 0 && flag < 49) {
         word = get_flag_word_mask(flag, &mask);
         if (word != 0) {
             *word |= mask;
@@ -207,7 +207,7 @@ s32 check_flag_index_set(s32 flag) {
     if (flag < 0) {
         return 0;
     }
-    if (flag >= 0x31) {
+    if (flag >= 49) {
         return 0;
     }
     flag_word_mask = (s32 *)get_flag_word_mask(flag, (u32 *)&mask);

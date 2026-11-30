@@ -38,18 +38,18 @@ u8 get_material_limit_for_class(s8 class_index) {
     case 6:
     case 10:
     case 11:
-        return 0xFA;
+        return 250;
     case 1:
     case 7:
     case 8:
-        return 0x96;
+        return 150;
     case 2:
     case 4:
     case 5:
     case 9:
-        return 0x96;
+        return 150;
     }
-    return 0xFA;
+    return 250;
 }
 
 MaterialUsage::MaterialUsage() {

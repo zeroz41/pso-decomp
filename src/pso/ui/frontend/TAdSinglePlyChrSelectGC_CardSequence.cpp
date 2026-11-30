@@ -229,9 +229,9 @@ CharacterCardMetadata pso_character_card_filename = {
     "PSO_CHARACTER", "CHARACTER_FILE", 0,
     { 0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 'T', 'T', 'T', 'U' },
 };
-char pso_system_card_filename[0x20] = "PSO_SYSTEM";
-char memory_card_system_dir_name[0x20] = "PSO3_SYSTEM";
-char memory_card_character_dir_name[0x20] = "PSO3_CHARACTER";
+char pso_system_card_filename[32] = "PSO_SYSTEM";
+char memory_card_system_dir_name[32] = "PSO3_SYSTEM";
+char memory_card_character_dir_name[32] = "PSO3_CHARACTER";
 EpisodeCardMetadata episode_i_and_ii_card_filename = {
     "EPISODE I & II", "SYSTEM_FILE", 0,
     { 0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 'U', 'T', 'T', 'T' },
@@ -239,7 +239,7 @@ EpisodeCardMetadata episode_i_and_ii_card_filename = {
 GuildCardFile pso_guildcard_card_filename = {
     "PSO_GUILDCARD", "GUILDCARD_FILE", 0, "PSO______000", "PSOV2/DOWNLOAD", 0,
 };
-u8 quest_memcard_key[0x10] = {
+u8 quest_memcard_key[16] = {
     0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 'V', 'T', 'T', 'T',
 };
 const char memcard_default_banner[4] = "\xF0\x04";
@@ -309,7 +309,7 @@ s32 TAdSinglePlyChrSelectGC::load_system_file(s32 chan, s32 *out_value) {
         *out_value = v;
         sum = h->checksum;
         h->checksum = 0;
-        r = calc_crc32_bitwise((u8 *)h, 0x12CU);
+        r = calc_crc32_bitwise((u8 *)h, 300U);
         if (r != sum) {
             ok = 0;
         }
@@ -489,7 +489,7 @@ u16 TAdSinglePlyChrSelectGC::get_online_first_place_count(int client) {
 s32 TPlyInventory::append_item(TItemData *item) {
     u8 n = m_num_items;
 
-    if (n < 0x1E) {
+    if (n < 30) {
         clear_item(n);
         memcpy(get_item_data(n), item, sizeof(TItemData));
         m_num_items += 1;
@@ -721,7 +721,7 @@ void TAdSinglePlyChrSelectGC::render_frame() {
             }
             TCameraCtrl::set_split_viewport(1, 0);
             main_task.render();
-            TCameraCtrl::set_mode(0x64);
+            TCameraCtrl::set_mode(100);
             TCameraCtrl::set_fullscreen_viewport();
         } else {
             controller_stuff();
@@ -817,7 +817,7 @@ s32 save_active_character_to_card(void) {
             return ret;
         }
         memcpy(card_character_save_buffer->get_selected_slot(),
-               file->get_selected_slot(), 0x41C);
+               file->get_selected_slot(), 1052);
         if (buf != 0) {
             safe_free(buf);
         }
@@ -1117,7 +1117,7 @@ s32 begin_character_card_save(void) {
         memcard_access_active = 1;
         result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename, character_save_file_buffer, character_save_file_block_count));
     }
-    card_load_sequence_state = 0x13;
+    card_load_sequence_state = 19;
     return result;
 }
 
@@ -1472,7 +1472,7 @@ s32 load_guild_card_save(void) {
             if (card_file == 0) {
                 result = TAdSinglePlyChrSelectGC::load_player_by_slot(card_load_channel);
                 if (result == 0) {
-                    card_load_sequence_state = 0xD;
+                    card_load_sequence_state = 13;
                 }
                 return result;
             }
@@ -1498,9 +1498,9 @@ s32 load_system_file(s32 mode) {
                 result = TAdSinglePlyChrSelectGC::load_pso_system(system_save_card_channel);
                 if (result == 0) {
                     if (mode != 0) {
-                        card_load_sequence_state = 0x11;
+                        card_load_sequence_state = 17;
                     } else {
-                        card_load_sequence_state = 0x10;
+                        card_load_sequence_state = 16;
                     }
                 }
                 return result;
@@ -1524,7 +1524,7 @@ s32 load_pso_system(void) {
             if (card_file == 0) {
                 result = TAdSinglePlyChrSelectGC::load_pso_system_slot();
                 if (result == 0) {
-                    card_load_sequence_state = 0x16;
+                    card_load_sequence_state = 22;
                 }
                 return result;
             }
@@ -1570,12 +1570,12 @@ s32 TAdSinglePlyChrSelectGC::check_system_load_result() {
 s32 poll_secondary_card_load(void) {
     s32 result;
     result = 0xFFFF0000;
-    if ((secondary_card_character_save_buffer != NULL) && (get_card_load_sequence_state() == 0x16)) {
+    if ((secondary_card_character_save_buffer != NULL) && (get_card_load_sequence_state() == 22)) {
         result = poll_memcard_result(1);
         if (result == 0) {
             result = load_character_file_slot_b(1);
             if (result == 0) {
-                card_load_sequence_state = 0x14;
+                card_load_sequence_state = 20;
                 getDateStamp(&char_select_date_stamp.stamp);
             }
         }
@@ -1589,7 +1589,7 @@ s32 TAdSinglePlyChrSelectGC::load_selected_char() {
 
     character_save_card_slot = (s32) (s8)TAdSinglePlyChrSelectGC::get_chr_select_state();
     result = 0xFFFF0000;
-    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 0x10) && (character_save_card_slot >= 0) && (character_save_card_slot <= 7)) {
+    if ((selected_character_data != NULL) && (active_character_save_record != NULL) && (card_character_save_buffer != 0) && (get_card_load_sequence_state() == 16) && (character_save_card_slot >= 0) && (character_save_card_slot <= 7)) {
         result = poll_memcard_result(character_save_card_slot);
         if (result == 0) {
             result = TAdSinglePlyChrSelectGC::load_chr_select_slot();
@@ -1677,7 +1677,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     if (TAdSinglePlyChrSelectGC::load_save_from_card() == 0) {
         w = TWindowMessage::create(&chr_select_save_message_window_pos, &chr_select_save_message_window_size.x, 1, 4);
         if (w != NULL) {
-            w->append_line(get_localized_text_entry(0x20, 4), 3);
+            w->append_line(get_localized_text_entry(32, 4), 3);
             w->reparent_to_main_ctrl();
         }
         w->complete_reveal();
@@ -1727,9 +1727,9 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     set_message_window_default_flags();
     if (w != NULL) {
         if (TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF81 || TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF83) {
-            w->append_line(get_localized_text_entry(0x1C, 1), 3);
+            w->append_line(get_localized_text_entry(28, 1), 3);
         } else {
-            w->append_line(get_localized_text_entry(0x20, 5), 3);
+            w->append_line(get_localized_text_entry(32, 5), 3);
         }
         w->reparent_to_main_ctrl();
     }
@@ -2123,7 +2123,7 @@ s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     memcpy(system_save_payload, system_save_file_buffer + sizeof(CardSaveHeader), sizeof(*system_save_payload));
     stored_sum = system_save_payload->checksum;
     system_save_payload->checksum = 0U;
-    actual_sum = ((u32)calc_crc32_bitwise((u8 *)system_save_payload, 0x11C));
+    actual_sum = ((u32)calc_crc32_bitwise((u8 *)system_save_payload, 284));
     if (actual_sum != stored_sum) {
         if (keep_on_mismatch == 0) {
             TAdSinglePlyChrSelectGC::reset_save_header();
@@ -2141,7 +2141,7 @@ void TAdSinglePlyChrSelectGC::verify_save_checksum(void) {
     memcpy(secondary_card_system_save_payload, system_save_file_buffer + sizeof(CardSaveHeader), sizeof(*secondary_card_system_save_payload));
     sum = secondary_card_system_save_payload->checksum;
     secondary_card_system_save_payload->checksum = 0;
-    r = (u32)calc_crc32_bitwise((u8 *)secondary_card_system_save_payload, 0x11C);
+    r = (u32)calc_crc32_bitwise((u8 *)secondary_card_system_save_payload, 284);
     if (r != sum) {
         return;
     }
@@ -2159,7 +2159,7 @@ void rebuild_guild_card_save_file(void) {
 
 void TAdSinglePlyChrSelectGC::create_instance(void) {
     system_save_payload->checksum = 0;
-    system_save_payload->checksum = calc_crc32_bitwise((u8 *)system_save_payload, 0x11C);
+    system_save_payload->checksum = calc_crc32_bitwise((u8 *)system_save_payload, 284);
     TAdSinglePlyChrSelectGC::build_default_save_file();
 }
 
@@ -2366,7 +2366,7 @@ void TAdSinglePlyChrSelectGC::build_default_save_file() {
     f.pad_50 = 0;
     f.omit_title_space = 0;
     f.data = (u8 *)system_save_payload;
-    f.size = 0x11C;
+    f.size = 284;
     TAdPlayerLoadGC::build_save_file_image(system_save_file_buffer, &f);
     release_card_banner_and_icon(&f);
 }
@@ -2409,7 +2409,7 @@ void TAdSinglePlyChrSelectGC::reset_character_data(void) {
             result->clear();
             i += 1;
             result++;
-        } while (i < 0x1E);
+        } while (i < 30);
         selected_character_data->m_inventory.m_num_items = 0;
         init_class_starting_inventory(selected_character_data);
         TPlyCharData *character = selected_character_data;
@@ -2717,7 +2717,7 @@ s32 buffer_init(void) {
     s32 size;
 
     if (guild_card_save_file_buffer == NULL) {
-        size = guild_card_save_file_block_count << 0xD;
+        size = guild_card_save_file_block_count << 13;
         guild_card_save_file_buffer = (u8 *)alloc(size);
         memset(guild_card_save_file_buffer, 0, size);
         return 1;
@@ -2730,7 +2730,7 @@ s32 alloc_global_buffer(void) {
     s32 size;
 
     if (system_save_file_buffer == NULL) {
-        size = system_save_file_block_count << 0xD;
+        size = system_save_file_block_count << 13;
         system_save_file_buffer = (u8 *)alloc(size);
         memset(system_save_file_buffer, 0, size);
         return 1;
@@ -2751,7 +2751,7 @@ s32 init_buffer(void) {
     s32 size;
 
     if (character_save_file_buffer == NULL) {
-        size = character_save_file_block_count << 0xD;
+        size = character_save_file_block_count << 13;
         character_save_file_buffer = (u8 *)alloc(size);
         memset(character_save_file_buffer, 0, size);
         return 1;
@@ -2828,7 +2828,7 @@ void TAdSinglePlyChrSelectGC::run_save_load_sequence(void) {
     case 13:
         stop_pad_rumble();
         if (poll_memcard_result(card_load_channel) == 0) {
-            card_load_sequence_state = 0xE;
+            card_load_sequence_state = 14;
             break;
         }
         break;
@@ -2899,7 +2899,7 @@ void TAdSinglePlyChrSelectGC::run_save_load_sequence(void) {
     case 20:
         stop_pad_rumble();
         if (poll_memcard_result(1) == 0) {
-            card_load_sequence_state = 0x15;
+            card_load_sequence_state = 21;
             break;
         }
         break;
@@ -3208,8 +3208,8 @@ void TAdSinglePlyChrSelectGC::init_char_select_globals() {
     memset(system_save_payload, 0, sizeof(*system_save_payload));
     TAdSinglePlyChrSelectGC::reset_save_header();
     init_timestamped_data();
-    character_save_file_block_count = 0xB;
-    guild_card_save_file_block_count = 0xA;
+    character_save_file_block_count = 11;
+    guild_card_save_file_block_count = 10;
     system_save_file_block_count = 3;
     init_buffer();
     buffer_init();

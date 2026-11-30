@@ -20,7 +20,7 @@ inline const u8 &get_forced_action_flag() { return forced_action_flag; }
 void send_6xAD_grid_positions(s32 index, Vec *points, s32 count) {
     u8 a;
     u8 b;
-    u8 buf[0x44];
+    u8 buf[68];
     Vec *p;
     s32 j;
     s32 i;
@@ -40,7 +40,7 @@ void send_6xAD_grid_positions(s32 index, Vec *points, s32 count) {
 }
 
 void send_subordinate_actions(s32 kind, const s32 *ids, s32 n, s32 force) {
-    u8 actions[0x40];
+    u8 actions[64];
     s32 i;
 
     clear_6xAD_action_buffer((s8 *)actions);

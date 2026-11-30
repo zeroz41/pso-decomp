@@ -73,8 +73,8 @@ TBoss7PhotonBullet::TBoss7PhotonBullet(TObject *parent, TObjBase *owner, const V
     age = 0;
     grounded = 0;
     fall = 0.0f;
-    effects[0] = spawn_continuous_particle_effect_with_flags(&travel, 0x202, 0x40);
-    effects[1] = spawn_continuous_particle_effect_with_flags(&travel, 0x203, 0x40);
+    effects[0] = spawn_continuous_particle_effect_with_flags(&travel, 514, 0x40);
+    effects[1] = spawn_continuous_particle_effect_with_flags(&travel, 515, 0x40);
 }
 
 TBoss7PhotonBullet::~TBoss7PhotonBullet() {
@@ -126,7 +126,7 @@ void TBoss7PhotonBullet::run_task() {
         }
     }
     age++;
-    if (age >= 0x78) {
+    if (age >= 120) {
         queue_destruction();
     }
 }

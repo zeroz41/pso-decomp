@@ -237,7 +237,7 @@ s32 AdxbDecoder::get_block_samples() {
 s32 AdxbDecoder::get_bits_per_sample() {
     s16 s = format;
     if (s == 0) {
-        return 0x10;
+        return 16;
     }
     if (s == 2) {
         if (encoding == 2) {
@@ -246,15 +246,15 @@ s32 AdxbDecoder::get_bits_per_sample() {
         if (encoding == 1) {
             return 8;
         }
-        return 0x10;
+        return 16;
     }
     if (s == 1) {
         if (encoding == 2) {
             return 4;
         }
-        return 0x10;
+        return 16;
     }
-    return 0x10;
+    return 16;
 }
 
 s32 AdxbDecoder::get_channels() const {
@@ -312,8 +312,8 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
             return 0;
         }
         adxb->bits = 8;
-        adxb->block_bytes = (u8)(adxb->channels * 0xC0);
-        adxb->block_samples = 0x60;
+        adxb->block_bytes = (u8)(adxb->channels * 192);
+        adxb->block_samples = 96;
         adxb->format = 0xA;
     } else {
         if (adx_parse_header_cutoff(hdr, size, (u16 *)&adxb->cutoff) < 0) {

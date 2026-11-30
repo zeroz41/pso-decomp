@@ -24,14 +24,14 @@
 
 extern "C" {
 __declspec(section ".data") f32 challenge_window_extent[2] = {240.0f, 200.0f};
-char challenge_progress_text_buffer[0x100];
+char challenge_progress_text_buffer[256];
 const char *challenge_grade_letter_table[4] = {"", "B", "A", "S"};
 int TWindowMenu::is_decided() { return (this->menu_flags >> 1) & 0x1; }
 
 }
 void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
-    char buf2[0x18];
-    char buf1[0x10];
+    char buf2[24];
+    char buf1[16];
     s32 h1, m1, s1;
     s32 h2, m2, s2;
     s32 idx;
@@ -46,14 +46,14 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
     s32 n;
     s32 j;
     s32 sl;
-    if (challenge_id >= 3 && challenge_id <= 0xB) {
+    if (challenge_id >= 3 && challenge_id <= 11) {
         idx = challenge_id - 3;
         kind = 0;
-    } else if (challenge_id >= 0xC && challenge_id <= 0x10) {
+    } else if (challenge_id >= 12 && challenge_id <= 16) {
         kind = 1;
-        idx = challenge_id - 0xC;
+        idx = challenge_id - 12;
     }
-    sprintf(challenge_progress_text_buffer, "< %s%1d >\n", get_message_text(0x53), idx + 1, 0xFF);
+    sprintf(challenge_progress_text_buffer, "< %s%1d >\n", get_message_text(83), idx + 1, 0xFF);
     for (i = 0, rec = challenge_mode_state.client_records; i < 4; i++, rec++) {
         if (rec->present != 0) {
             strcat(challenge_progress_text_buffer, get_player_by_client_id(i)->appearance.name);
@@ -63,7 +63,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
             t = decode_challenge_time(challenge_set_stage_times(data, kind)[idx]);
             if (t == 0) {
                 strcat(challenge_progress_text_buffer, "      ");
-                strcat(challenge_progress_text_buffer, get_message_text(0x51));
+                strcat(challenge_progress_text_buffer, get_message_text(81));
                 strcat(challenge_progress_text_buffer, "\n");
             } else {
                 if ((s32)decode_challenge_count(slot->rank) == 0) {
@@ -90,7 +90,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
 }
 void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
     TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(0x3B), challenge_window_extent, 1);
+    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
     challenge_mode_state.record_window = window;
     if (window == NULL) {
         return;
@@ -110,7 +110,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     ChallengeClientRecords *rec;
     s32 i;
     TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(0x3B), challenge_window_extent, 1);
+    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
     challenge_mode_state.record_window = window;
     if (window == NULL) {
         return;
@@ -119,7 +119,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     if (TCameraCtrl::get_camera_id() >= 2) {
         challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
     }
-    sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(0x4F));
+    sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(79));
     rec = challenge_mode_state.client_records;
     for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++, rec++) {
         if (rec->present != 0) {
@@ -127,11 +127,11 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
             strcat(challenge_progress_text_buffer, "\n    ");
             n = count_cleared_stages(&rec->records, slot);
             if (n >= challenge_set_stage_count(slot)) {
-                strcat(challenge_progress_text_buffer, get_message_text(0x52));
+                strcat(challenge_progress_text_buffer, get_message_text(82));
             } else if (n == 0) {
-                strcat(challenge_progress_text_buffer, get_message_text(0x51));
+                strcat(challenge_progress_text_buffer, get_message_text(81));
             } else {
-                sprintf(tmp, "%s%02d", get_message_text(0x50), n);
+                sprintf(tmp, "%s%02d", get_message_text(80), n);
                 strcat(challenge_progress_text_buffer, tmp);
             }
             strcat(challenge_progress_text_buffer, "\n");

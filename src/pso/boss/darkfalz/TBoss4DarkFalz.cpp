@@ -314,10 +314,10 @@ EnemyPlacement dark_falz_set_entry;
 
 s32 TBoss4DarkFalz::alloc_child_ids(s16 *set_index_out, u16 *entity_id_out) {
     s32 n = next_child_index;
-    if ((n < 1) || (n > 0x1FE)) {
+    if ((n < 1) || (n > 510)) {
         return 0;
     }
-    if (n > 0x1FD) {
+    if (n > 509) {
         return 0;
     }
     *set_index_out = set_index + n;
@@ -421,8 +421,8 @@ s32 TBoss4DarkFalz::calc_rate_from_field() {
 s32 TBoss4DarkFalz::is_timer_expired() {
     s32 losses_per_player;
 
-    losses_per_player = dispatch_shared_handler_a(0x35)->values.integers[0];
-    if ((losses_per_player < 1) || (losses_per_player > 0x13)) {
+    losses_per_player = dispatch_shared_handler_a(53)->values.integers[0];
+    if ((losses_per_player < 1) || (losses_per_player > 19)) {
         losses_per_player = 2;
     }
     if (this->minions_lost >= (s32) (losses_per_player * this->active_player_count)) {
@@ -515,7 +515,7 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
             if (p != 0 && p->get_area() == AREA_DARK_FALZ) {
                 VecCopy(&v, &p->position);
                 v.y += k;
-                spawn_particle_effect(&v, 0x28);
+                spawn_particle_effect(&v, 40);
             }
         }
     }
@@ -750,7 +750,7 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
 TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     m_name = TBoss4DarkFalz::name;
     reset_child_ids();
-    if (set_data->child_count != 0x200) {
+    if (set_data->child_count != 512) {
         return;
     }
     dark_falz_controller_instance = this;
@@ -763,9 +763,9 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
     if (game_difficulty_selection == 0) {
-        bind_enemy_combat_stats(register_boss(0x37), dispatch_shared_handler_b(0x37), register_object(0x37));
+        bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
     } else {
-        bind_enemy_combat_stats(register_boss(0x38), dispatch_shared_handler_b(0x38), register_object(0x38));
+        bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
     }
     register_entity_by_id(this);
     actorFlags |= 0x02000000;
@@ -782,12 +782,12 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     init_music_sequencer(4);
     dark_falz_form_index = 0;
     roar_timer = 0;
-    boss4_type2_rafoie_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(0x36))->rafoie_level;
-    if (boss4_type2_rafoie_level < 0 || boss4_type2_rafoie_level > 0xE) {
+    boss4_type2_rafoie_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rafoie_level;
+    if (boss4_type2_rafoie_level < 0 || boss4_type2_rafoie_level > 14) {
         boss4_type2_rafoie_level = 0;
     }
-    boss4_type2_rabarta_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(0x36))->rabarta_level;
-    if (boss4_type2_rabarta_level < 0 || boss4_type2_rabarta_level > 0xE) {
+    boss4_type2_rabarta_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rabarta_level;
+    if (boss4_type2_rabarta_level < 0 || boss4_type2_rabarta_level > 14) {
         boss4_type2_rabarta_level = 0;
     }
     push_players_out_of_zone(0);

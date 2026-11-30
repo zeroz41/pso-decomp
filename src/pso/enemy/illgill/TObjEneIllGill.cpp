@@ -119,13 +119,13 @@ void TObjEneIllGill::load_shared_resources() {
     Vec *q;
 
     illGillResource = new BmlResource(1, &illGillResourceDescriptor, 0, 0, NULL);
-    ill_gill_boss_registration_id = register_boss(0x26);
-    ill_gill_combat_parameter_variants[0] = dispatch_shared_handler_b(0x26);
-    ill_gill_combat_parameter_variants[1] = dispatch_shared_handler_b(0x27);
-    ill_gill_combat_parameter_variants[2] = dispatch_shared_handler_b(0x28);
-    ill_gill_combat_parameter_variants[3] = dispatch_shared_handler_b(0x29);
-    ill_gill_resistance_params = register_object(0x26);
-    illGillAttackBehavior = (IllGillAttackBehavior *)dispatch_shared_handler_a(0x26);
+    ill_gill_boss_registration_id = register_boss(38);
+    ill_gill_combat_parameter_variants[0] = dispatch_shared_handler_b(38);
+    ill_gill_combat_parameter_variants[1] = dispatch_shared_handler_b(39);
+    ill_gill_combat_parameter_variants[2] = dispatch_shared_handler_b(40);
+    ill_gill_combat_parameter_variants[3] = dispatch_shared_handler_b(41);
+    ill_gill_resistance_params = register_object(38);
+    illGillAttackBehavior = (IllGillAttackBehavior *)dispatch_shared_handler_a(38);
     illGillModelNodeIndex = 0;
     q = &illGillWeaponEffectPosition;
     q->x = q->y = q->z = 0.0f;
@@ -150,7 +150,7 @@ void TObjEneIllGill::free_effect() {
 
 TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = TObjEneIllGill_class_name;
-    this->set_param(0x52);
+    this->set_param(82);
     this->apply_set_data(setData);
     this->clear_lobby_object_state();
     init_position_vectors();
@@ -316,7 +316,7 @@ void TObjEneIllGill::refresh_target() {
     f32 d;
     u16 t;
     TObjPlayer *ent;
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if (fadingIn != 0) {
             targetId = NO_ENTITY_ID;
             target = 0;
@@ -780,24 +780,24 @@ void TObjEneIllGill::update_weapon_attack() {
                 case 1:
                     this->requested_action = 2;
                     if (this->primaryEffect == 0U) {
-                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1E);
+                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 30);
                     }
                     if (this->secondaryEffect == 0U) {
-                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1F);
+                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 31);
                     }
-                    this->hitFrame = 0x1E;
+                    this->hitFrame = 30;
                     this->tertiaryEffect = NULL;
                     play_sound_effect(0x4003A352, &position, 0, 0);
                     break;
                 case 2:
                     this->requested_action = 2;
                     if (this->primaryEffect == 0U) {
-                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 0xA1);
+                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 161);
                     }
                     if (this->secondaryEffect == 0U) {
-                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 0x188);
+                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 392);
                     }
-                    this->hitFrame = 0x1E;
+                    this->hitFrame = 30;
                     this->tertiaryEffect = NULL;
                     play_sound_effect(0x4003A352, &position, 0, 0);
                     break;
@@ -805,15 +805,15 @@ void TObjEneIllGill::update_weapon_attack() {
                 default:
                     this->requested_action = 3;
                     if (this->primaryEffect == 0U) {
-                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1C4);
+                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 452);
                     }
                     if (this->secondaryEffect == 0U) {
-                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1C5);
+                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 453);
                     }
                     if (this->tertiaryEffect == 0U) {
-                        this->tertiaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1C8);
+                        this->tertiaryEffect = create_particle_emitter((&weaponEffectPosition), 456);
                     }
-                    this->hitFrame = 0x23;
+                    this->hitFrame = 35;
                     play_sound_effect(0x4003A352, &position, 0, 0);
                     break;
                 }
@@ -873,7 +873,7 @@ void TObjEneIllGill::update_weapon_attack() {
         if ((u32) this->action_flags != 4U) {
             this->phase = 3;
             this->requested_action = 0;
-            this->actionTimer = 0x1E;
+            this->actionTimer = 30;
             this->free_resources();
         }
         break;
@@ -905,7 +905,7 @@ void TObjEneIllGill::free_resources() {
     }
 }
 
-void TObjEneIllGill::run_miss_reaction() { clear_actor_flags(256); }
+void TObjEneIllGill::run_miss_reaction() { clear_actor_flags(0x100); }
 
 void TObjEneIllGill::update_state_6() {
     this->clear_actor_flags((int)(0x04040000U));
@@ -972,7 +972,7 @@ void TObjEneIllGill::run_death_reaction() {
         this->requested_action = 6;
         bodies->flags = (s32) (bodies->flags & 0xFFFF7FFE);
         this->free_resources();
-        spawn_particle_effect(&body_center, 0xF2);
+        spawn_particle_effect(&body_center, 242);
         refresh_lobby_state();
         this->send_entity_set_flags();
     }
@@ -1002,7 +1002,7 @@ void TObjEneIllGill::update_death_fall() {
       if (this->is_passing_frame((f32)(30.0f)))
     {
       this->phase = 3;
-      spawn_particle_effect(&position, 0xF0);
+      spawn_particle_effect(&position, 240);
       return;
     }
       break;
@@ -1010,10 +1010,10 @@ void TObjEneIllGill::update_death_fall() {
       if (this->is_passing_frame((f32)(52.0f)))
     {
       play_sound_effect(0x4003A358, &position, 0, 0);
-      spawn_dead_spot_kind0_scale15(&position, 0xA);
+      spawn_dead_spot_kind0_scale15(&position, 10);
       create_particle_emitter_pair(&position);
       this->phase = 4;
-      this->deathTimer = 0xA;
+      this->deathTimer = 10;
       return;
     }
       break;
@@ -1108,9 +1108,9 @@ void TObjEneIllGill::update_shadow_attack() {
                 ang.y = 0;
                 ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.y));
                 if (this->primaryEffect == 0U) {
-                    this->primaryEffect = (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 0x224);
+                    this->primaryEffect = (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 548);
                 }
-                spawn_directional_particle(&shadowEffectPosition, &ang, 0x223);
+                spawn_directional_particle(&shadowEffectPosition, &ang, 547);
             }
         }
         break;
@@ -1271,10 +1271,10 @@ void TObjEneIllGill::update_charge_attack() {
             this->clear_actor_flags(0x4000000);
             this->clear_player_status_flag(0, 0x80);
             if (this->primaryEffect == 0) {
-                this->primaryEffect = create_particle_emitter(&this->chargeEffectPosition1, 0x222);
+                this->primaryEffect = create_particle_emitter(&this->chargeEffectPosition1, 546);
             }
             if (this->secondaryEffect == 0) {
-                this->secondaryEffect = create_particle_emitter(&this->chargeEffectPosition2, 0x222);
+                this->secondaryEffect = create_particle_emitter(&this->chargeEffectPosition2, 546);
             }
         }
         break;
@@ -1377,7 +1377,7 @@ TObjIllGillKage::TObjIllGillKage(TObject *parent, TObjBase *target) : TObjBase(p
     if (target != NULL) {
         VecCopy(&position, &target->position);
         this->target_id = target->get_entity_id();
-        this->timer = 0xB4;
+        this->timer = 180;
         this->state = 0;
     } else {
         this->target_id = NO_ENTITY_ID;

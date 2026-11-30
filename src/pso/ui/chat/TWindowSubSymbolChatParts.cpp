@@ -359,7 +359,7 @@ void TWindowSubSymbolChatParts::update_height() {
 
 void TWindowSubSymbolChatParts::open(s8 *selected_value) {
     selection = selected_value;
-    item_count = 0xC0;
+    item_count = 192;
     update_row_count();
     view_mode = 1;
 }
@@ -376,7 +376,7 @@ void TWindowSubSymbolChatParts::init_help(s32 *help_value) {
     e0->set_sprite_dimensions(32.0f, 32.0f);
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
     e0->kind = 0;
-    item_count = 0x44;
+    item_count = 68;
     update_row_count();
     view_mode = 0;
 }
@@ -446,7 +446,7 @@ TWindowSubSymbolChatParts::TWindowSubSymbolChatParts(const NJS_POINT2 *position,
     item_count = 0;
     flip_u = flip_u_flag;
     flip_v = flip_v_flag;
-    p = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x33), client_index);
+    p = new WindowHeading(TWindowSubStatusDisp::get_message_10(51), client_index);
     heading = p;
     v.x = 0.0f;
     v.y = 0.0f;

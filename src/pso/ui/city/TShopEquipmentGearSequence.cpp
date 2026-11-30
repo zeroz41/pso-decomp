@@ -114,11 +114,11 @@ void TShopEquipmentGearSequence::open_greeting() {
     NJS_POINT2 pos;
     pos.x = 332.0f;
     pos.y = 80.0f;
-    create_message_window(get_window_layout_position(0x2C), &pos);
-    display_shop_message(0x2b, 1);
+    create_message_window(get_window_layout_position(44), &pos);
+    display_shop_message(43, 1);
     meseta_window = (TWindowBase *)create_meseta_window((s32)(unsigned short)get_player_entity_id());
     set_state(2);
-    counter_camera = set_service_counter_camera(this, 0x4);
+    counter_camera = set_service_counter_camera(this, 4);
 }
 
 
@@ -127,7 +127,7 @@ void TShopEquipmentGearSequence::update_buy_sell_choice() {
     s32 r;
     if (choice_menu == NULL) {
         id = player->get_entity_id();
-        choice_menu = create_window_menu(get_window_layout_position(0x2B), 2, id);
+        choice_menu = create_window_menu(get_window_layout_position(43), 2, id);
         choice_menu->add_text_entry(get_shop_text(4), 6, 0);
         choice_menu->add_text_entry(get_shop_text(6), 6, 1);
         choice_menu->calc_window_size();
@@ -151,7 +151,7 @@ void TShopEquipmentGearSequence::update_buy_sell_choice() {
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
-        display_shop_message(0x2C, 1);
+        display_shop_message(44, 1);
         set_state(6);
         choice_menu->close();
         choice_menu = NULL;
@@ -190,16 +190,16 @@ void TShopEquipmentGearSequence::handle_confirm() {
 
 void TShopEquipmentGearSequence::enter_quest_list(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        sequence->display_shop_message(0x1A, 1);
+        sequence->display_shop_message(26, 1);
         sequence->set_state(2);
     }
 }
 
 void TShopEquipmentGearSequence::open_gear_shop(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        sequence->display_shop_message(0x1B, 1);
+        sequence->display_shop_message(27, 1);
         sequence->set_state(7);
-        shop_gear_pending_message = 0x1A;
+        shop_gear_pending_message = 26;
         shop_gear_pending_state = 2;
     }
 }

@@ -30,8 +30,8 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEf
     this->source = source;
     if (level < 0) {
         this->level = 0;
-    } else if (level >= 0x1E) {
-        this->level = 0x1E;
+    } else if (level >= 30) {
+        this->level = 30;
     } else {
         this->level = level;
     }
@@ -77,8 +77,8 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
     this->source = source;
     if (level < 0) {
         this->level = 0;
-    } else if (level >= 0x1E) {
-        this->level = 0x1E;
+    } else if (level >= 30) {
+        this->level = 30;
     } else {
         this->level = level;
     }

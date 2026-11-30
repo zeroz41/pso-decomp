@@ -173,7 +173,7 @@ void *run_current_thread_callback(void *unused) {
 #pragma pop
 
 s32 NetSetDefaultThreadPriority(s32 priority) {
-    if ((priority < 0) || (priority > 0x1F)) {
+    if ((priority < 0) || (priority > 31)) {
         return -1;
     }
     net_default_thread_priority = priority;
@@ -290,7 +290,7 @@ void init_ipv6cp_protocol(PppProtoBlocks *connection) {
     base->max_request_attempts = 5;
     base->max_peer_attempts = 5;
     base->max_terminate_attempts = 5;
-    base->timeout = 0xBB8;
+    base->timeout = 3000;
     base->release_resources = ipv6cp_release_resources;
     base->reset_options = ipv6cp_reset_options;
     base->start_negotiation = ipv6cp_start_negotiation;
@@ -678,9 +678,9 @@ PppFrame *build_ipv6cp_config_request(PppFsm *self) {
         }
     }
     s = ipv6cp_option_lengths + 1;
-    for (i = 1; i < 0x20; i++) {
+    for (i = 1; i < 32; i++) {
         if (bits & (1 << i)) {
-            append_ipv6cp_option(&obj, &p->local.requested, (i < 8) ? i : ((i < 0x20) ? i + 0x78 : 0), *s, NULL);
+            append_ipv6cp_option(&obj, &p->local.requested, (i < 8) ? i : ((i < 32) ? i + 0x78 : 0), *s, NULL);
         }
         s++;
     }
@@ -715,7 +715,7 @@ void append_masked_ipv6cp_options(PppFrame **self, Ipv6cpOptionSet *opts, s32 ma
     }
   }
   m = (option_mask = (s16) mask);
-  for (i = 1; i < 0x20; i++)
+  for (i = 1; i < 32; i++)
   {
     if (m & (1 << i))
     {

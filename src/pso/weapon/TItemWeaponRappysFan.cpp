@@ -93,7 +93,7 @@ void TObjPlayer::spawn_particle_at_entity_slot(s32 layer, s32 weapon, u16 id, s3
     if (entity != NULL) {
         CollisionBody *bodies = entity->bodies;
         if (bodies != NULL && body < entity->body_count) {
-            spawn_particle_effect(&bodies[body].center, 0x1BF);
+            spawn_particle_effect(&bodies[body].center, 447);
         }
     }
 }
@@ -126,6 +126,6 @@ void TItemWeaponRikasClaw::transform_model_node() {
 
 void TItemWeaponRikasClaw::emit_marker_effects() {
     Vec joint_samples[2];
-    owner->get_anim_node_position(0x30, joint_samples);
-    spawn_particle_effect(&joint_samples[0], 0x1D0);
+    owner->get_anim_node_position(48, joint_samples);
+    spawn_particle_effect(&joint_samples[0], 464);
 }

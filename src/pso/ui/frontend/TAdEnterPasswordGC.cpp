@@ -190,5 +190,5 @@ TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent)
         return;
     }
     create_parts();
-    new TAdTitleGC(this, 0xC);
+    new TAdTitleGC(this, 12);
 }

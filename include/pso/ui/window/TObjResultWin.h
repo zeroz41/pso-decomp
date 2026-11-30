@@ -27,7 +27,7 @@ public:
     TWindowMessage *m_window;
     s32 m_close_requested;
     s32 m_countdown;
-    char m_text[0x100];
+    char m_text[256];
     ChallengeResultRecord m_result;
 
     TObjResultWin(TObject* parent, const ChallengeResultRecord* result);

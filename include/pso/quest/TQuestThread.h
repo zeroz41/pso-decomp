@@ -53,7 +53,7 @@ public:
 // One quest board entry set by the quest opcode set_quest_board_handler:
 // the title the board lists and the label TQuestThreadBoard runs.
 struct QuestBoardHandler {
-    char title[0x20];
+    char title[32];
     s32 label;
 };
 
@@ -78,7 +78,7 @@ char *get_offline_quest_filename();
 void load_area_dialogue_script();
 
 // The name typed into the item-name entry window, read back by the quest VM.
-extern char entered_item_name[0x10];
+extern char entered_item_name[16];
 
 void clear_quest_floor_handlers(void);
 

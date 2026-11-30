@@ -171,13 +171,13 @@ TBoss7JointBreakUp::~TBoss7JointBreakUp() {
 void TBoss7JointBreakUp::run_task() {
     s32 i;
     age++;
-    if (age >= 0xA0) {
+    if (age >= 160) {
         queue_destruction();
         return;
     }
     for (i = 0; i < count; i++) {
         if (pieces[i].update() != 0 && i % 2 == 0) {
-            spawn_particle_effect(&pieces[i].position, 0x200);
+            spawn_particle_effect(&pieces[i].position, 512);
         }
     }
 }
@@ -258,13 +258,13 @@ TBoss7BodyBreakUp::~TBoss7BodyBreakUp() {
 void TBoss7BodyBreakUp::run_task() {
     s32 i;
     age++;
-    if (age >= 0xA0) {
+    if (age >= 160) {
         queue_destruction();
         return;
     }
     for (i = 0; i < count; i++) {
         if (pieces[i].update() != 0 && i % 2 == 0) {
-            spawn_particle_effect(&pieces[i].position, 0x200);
+            spawn_particle_effect(&pieces[i].position, 512);
         }
     }
 }

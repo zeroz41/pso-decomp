@@ -33,7 +33,7 @@ void TPhotonConcentrate::run_task() {
     if (dist < 10.0f) {
         emitter->queue_destruction();
         emitter = NULL;
-        spawn_particle_effect(&pos, 0xC6);
+        spawn_particle_effect(&pos, 198);
         queue_destruction();
         return;
     }
@@ -100,5 +100,5 @@ TPhotonConcentrate::TPhotonConcentrate(PhotonConcentrateParams *params, TObject 
     target_object = params->target_object;
     angle = params->angle;
     owner = find_entity_by_id(owner_id);
-    emitter = create_particle_emitter(&pos, 0x135);
+    emitter = create_particle_emitter(&pos, 309);
 }

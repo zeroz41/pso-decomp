@@ -181,7 +181,7 @@ struct ScreenSnapshot {
     u16 player_count;
     u32 class_flags[12];
     u32 levels[12];
-    char names[12][0x18];
+    char names[12][24];
 };
 // The "GetFrameBuffer" temp buffer: the snapshot, then its card file image at the next 32-byte boundary.
 struct SnapshotFrameBuffer {

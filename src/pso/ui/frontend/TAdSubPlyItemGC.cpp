@@ -15,7 +15,7 @@
 const char *TAdSubPlyItemGC::name = "TAdSubPlyItemGC";
 
 
-u8 level_text_buffer[0x40];
+u8 level_text_buffer[64];
 
 #pragma push
 #pragma opt_common_subs off

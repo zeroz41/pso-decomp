@@ -102,7 +102,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
             switch (*rec) {
             case 0:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x18));
+                o = (WindowSpritePart *)(::operator new(24));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__17TWindowLayoutRectFPUcl(o, (u8 *)rec, client);
                 }
@@ -110,7 +110,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 o = (WindowSpritePart *)(new TWindowLayoutRect((u8 *)rec, client));
 #endif
                 *out = o;
-                rec += 0x14 / 4;
+                rec += 20 / 4;
                 break;
             case 1:
                 o = (WindowSpritePart *)(new TWindowStatusGauge(reinterpret_cast<StatusGaugeLayout *>(rec), client));
@@ -124,7 +124,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 break;
             case 3:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x2C));
+                o = (WindowSpritePart *)(::operator new(44));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__15WindowTextEntryFP16TextLayoutRecordl(o, reinterpret_cast<TextLayoutRecord *>(rec), client);
                 }
@@ -136,7 +136,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 break;
             case 4:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x24));
+                o = (WindowSpritePart *)(::operator new(36));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__19TWindowLayoutNumberFP17ValueLayoutRecordl(o, reinterpret_cast<ValueLayoutRecord *>(rec), client);
                 }
@@ -144,11 +144,11 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 o = (WindowSpritePart *)(new TWindowLayoutNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
 #endif
                 *out = o;
-                rec += 0x1C / 4;
+                rec += 28 / 4;
                 break;
             case 5:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x30));
+                o = (WindowSpritePart *)(::operator new(48));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__27TWindowLayoutCountingNumberFP17ValueLayoutRecordl(o, reinterpret_cast<ValueLayoutRecord *>(rec), client);
                 }
@@ -156,7 +156,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 o = (WindowSpritePart *)(new TWindowLayoutCountingNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
 #endif
                 *out = o;
-                rec += 0x1C / 4;
+                rec += 28 / 4;
                 break;
             case 6:
 #ifdef __MWERKS__
@@ -184,7 +184,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 break;
             case 8:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x38));
+                o = (WindowSpritePart *)(::operator new(56));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__11ItemListRowFPUcl(o, (u8 *)rec, client);
                 }
@@ -196,7 +196,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 break;
             case 9:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x28));
+                o = (WindowSpritePart *)(::operator new(40));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__13LabelValueRowFPUcl(o, (u8 *)rec, client);
                 }
@@ -208,7 +208,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 break;
             case 10:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x14));
+                o = (WindowSpritePart *)(::operator new(20));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__21HelpItemRarityStarRowFP17PointLayoutRecordl(o, reinterpret_cast<PointLayoutRecord *>(rec), client);
                 }
@@ -216,11 +216,11 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 o = (WindowSpritePart *)(new HelpItemRarityStarRow(reinterpret_cast<PointLayoutRecord *>(rec), client));
 #endif
                 *out = o;
-                rec += 0xC / 4;
+                rec += 12 / 4;
                 break;
             case 11:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x24));
+                o = (WindowSpritePart *)(::operator new(36));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__22HelpItemStatCompareRowFP17PointLayoutRecordl(o, reinterpret_cast<PointLayoutRecord *>(rec), client);
                 }
@@ -228,11 +228,11 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 o = (WindowSpritePart *)(new HelpItemStatCompareRow(reinterpret_cast<PointLayoutRecord *>(rec), client));
 #endif
                 *out = o;
-                rec += 0xC / 4;
+                rec += 12 / 4;
                 break;
             case 12:
 #ifdef __MWERKS__
-                o = (WindowSpritePart *)(::operator new(0x28));
+                o = (WindowSpritePart *)(::operator new(40));
                 if (o != NULL) {
                     o = (WindowSpritePart *)__ct__12TGameListRowFPUcl(o, (u8 *)rec, client);
                 }

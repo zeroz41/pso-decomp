@@ -10,8 +10,8 @@
 typedef struct PppChapAuthenticationState PppChapAuthenticationState;
 typedef struct PppHeader PppHeader;
 struct PppChapAuthenticationState {
-    char peer_id[0x80];
-    char secret[0x80];
+    char peer_id[128];
+    char secret[128];
     PppChap options;
     PppFsmProtocol proto;
 };

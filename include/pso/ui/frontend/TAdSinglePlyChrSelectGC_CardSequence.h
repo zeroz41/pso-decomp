@@ -15,7 +15,7 @@ struct SubtractiveRng;
 extern SubtractiveRng chr_select_rng_state;
 // The two serial number generator seeds.
 extern s32 chr_select_serial_seeds[];
-extern char memory_card_character_dir_name[0x20];
+extern char memory_card_character_dir_name[32];
 
 struct GuildCardSaveData;
 
@@ -68,9 +68,9 @@ union CharSelectDate {
 // The save writers address the neighboring card records relative to the character record.
 struct CardSaveMetadataBlock {
     CharacterCardMetadata character;
-    char system_filename[0x20];
-    char system_dir_name[0x20];
-    char character_dir_name[0x20];
+    char system_filename[32];
+    char system_dir_name[32];
+    char character_dir_name[32];
     EpisodeCardMetadata episode;
     GuildCardFile guild_card;
 };

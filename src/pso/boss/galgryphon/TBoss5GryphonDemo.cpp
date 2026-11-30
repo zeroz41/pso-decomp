@@ -59,7 +59,7 @@ void set_camera_capture_overlay_alpha(int alpha) {
 
 void Boss5GryphonMotionEntry::init() {
     s32 i;
-    state = 0x21;
+    state = 33;
     timer = -1;
     for (i = 0; i < ARRAY_COUNT(args.words); i++) {
         args.words[i] = 0;

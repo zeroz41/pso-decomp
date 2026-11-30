@@ -306,8 +306,8 @@ void TObjMapWarp::closePlayerWindow(u16 slot) {
 
 void TObjMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
-        playerPopups[client_id] = create_window_menu(get_window_layout_position(0x33), 1, client_id);
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, 0x25), 2, 0, -1);
+        playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, 37), 2, 0, -1);
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
         playerPopups[client_id]->set_flag70_bit10();
@@ -486,7 +486,7 @@ void TObjAreaWarp::open_confirm_window(s32 client_id) {
     TObjPlayer *player;
 
     if (this->menu_window == NULL) {
-        this->menu_window = create_window_menu(get_window_layout_position(0x33), 1, client_id);
+        this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         if (get_game_play_mode() == 1) {
             this->menu_window->add_text_entry(get_area_title(), 2, 0, -1);
         } else {
@@ -895,11 +895,11 @@ void TObjAreaWarpEnding::debug_print_area_num() {
 
 void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
     if (this->menu_window == NULL) {
-        this->menu_window = create_window_menu(get_window_layout_position(0x33), 1, client_id);
+        this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-            this->menu_window->add_text_entry(get_localized_text_entry(9, 0x26), 3, 0, -1);
+            this->menu_window->add_text_entry(get_localized_text_entry(9, 38), 3, 0, -1);
         } else {
-            this->menu_window->add_text_entry(get_localized_text_entry(9, 0x23), 2, 0, -1);
+            this->menu_window->add_text_entry(get_localized_text_entry(9, 35), 2, 0, -1);
         }
         this->menu_window->calc_window_size();
         this->menu_window->align_menu_entry_positions();
@@ -996,7 +996,7 @@ TObjWarpString::TObjWarpString(TObject *parent, char *src, u16 client_id) : TObj
     this->client_id = client_id;
     pad_3C = -1;
     alpha = 0.0f;
-    timer = 0x18;
+    timer = 24;
     state = 0;
 }
 
@@ -1032,7 +1032,7 @@ void TObjWarpString::update_fade_in() {
     if (alpha > 255.0f) {
         alpha = 255.0f;
         state = 2;
-        timer = 0x5A;
+        timer = 90;
     }
 }
 #pragma pop

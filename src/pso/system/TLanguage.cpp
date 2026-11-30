@@ -63,12 +63,12 @@ void TLanguage::free_text_resources() {
 void TLanguage::load_fonts(s32 language) {
     GvplPalette palette;
     palette.data = tmp_buf_use_req(class_name);
-    TLanguage::load_palette_tlut(f256_alphabet_gvp, &palette, 0x48);
+    TLanguage::load_palette_tlut(f256_alphabet_gvp, &palette, 72);
     tmp_buf_release(class_name);
 
     switch (language) {
         case LANGUAGE_JAPANESE:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 0x49);
+            TLanguage::load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 73);
             TLanguage::load_palette_tlut(f128_keyjpn_gvp, &palette, 2);
             TLanguage::load_palette_tlut(f064_wordmojitex_jpn_gvp, &palette, 3);
             TLanguage::decode_font_data(b256_menutext01_j_gvp, &palette, 0x4B, 0x4C);
@@ -76,7 +76,7 @@ void TLanguage::load_fonts(s32 language) {
             break;
 
         case LANGUAGE_GERMAN:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 0x49);
+            TLanguage::load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 73);
             TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
             TLanguage::load_palette_tlut(f064_wordmojitex_ger_gvp, &palette, 3);
             TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
@@ -84,7 +84,7 @@ void TLanguage::load_fonts(s32 language) {
             break;
 
         case LANGUAGE_FRENCH:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 0x49);
+            TLanguage::load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 73);
             TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
             TLanguage::load_palette_tlut(f064_wordmojitex_fre_gvp, &palette, 3);
             TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
@@ -92,7 +92,7 @@ void TLanguage::load_fonts(s32 language) {
             break;
 
         case LANGUAGE_SPANISH:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 0x49);
+            TLanguage::load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 73);
             TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
             TLanguage::load_palette_tlut(f064_wordmojitex_spa_gvp, &palette, 3);
             TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
@@ -100,7 +100,7 @@ void TLanguage::load_fonts(s32 language) {
             break;
 
         default:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 0x49);
+            TLanguage::load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 73);
             TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
             TLanguage::load_palette_tlut(f064_wordmojitex_eng_gvp, &palette, 3);
             TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
@@ -110,9 +110,9 @@ void TLanguage::load_fonts(s32 language) {
 
     TWindowSubStatusDisp::begin_render();
 
-    set_context_texture_palette_bank(LANGUAGE_JAPANESE, 0x48);
-    set_context_texture_palette_bank(LANGUAGE_GERMAN, 0x4B);
-    set_context_texture_palette_bank(LANGUAGE_ENGLISH, 0x49);
+    set_context_texture_palette_bank(LANGUAGE_JAPANESE, 72);
+    set_context_texture_palette_bank(LANGUAGE_GERMAN, 75);
+    set_context_texture_palette_bank(LANGUAGE_ENGLISH, 73);
     set_context_texture_palette_bank(LANGUAGE_FRENCH, 2);
     set_context_texture_palette_bank(LANGUAGE_SPANISH, 3);
 }

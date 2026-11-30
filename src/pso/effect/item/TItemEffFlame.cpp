@@ -15,7 +15,7 @@ const char *TItemEffFlame::class_name = "TItemEffFlame";
 static void release_flame(TObject *flame);
 
 void spawn_flame_wall_impact(TObject *parent, TItemEquipBase *weapon, const Vec *from, Vec *hit) {
-    spawn_particle_effect(hit, 0x45);
+    spawn_particle_effect(hit, 69);
     play_sound_effect(0x4001C112, NULL, 0, 0);
 }
 
@@ -44,7 +44,7 @@ TItemEffFlame::TItemEffFlame(TObject *parent, ActorBodyHit *hit) : TObject(paren
     m_name = class_name;
     target_id = hit->target->get_entity_id();
     body_index = hit->body;
-    emitter = create_particle_emitter(&hit->target->bodies[body_index].center, 0x1BB);
+    emitter = create_particle_emitter(&hit->target->bodies[body_index].center, 443);
     disallow_rendering();
 }
 

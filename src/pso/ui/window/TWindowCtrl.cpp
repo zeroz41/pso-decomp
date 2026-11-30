@@ -399,7 +399,7 @@ void TWindowCtrl::update_party_status_rows() {
                 w->request_show();
                 if (w->target_position[1] != y) {
                     w->target_position[1] = y;
-                    w->tween_ticks = 0xF;
+                    w->tween_ticks = 15;
                 }
                 y += 55.0f;
             }
@@ -609,7 +609,7 @@ void TWindowCtrl::create_level_up_window(const PlayerLevelStats *stats, s32 clie
     new TWindowSetLevelUp(tl_07, stats, client);
 }
 
-TWindowFukidasi *TWindowCtrl::open_default(u16 id, const char *text) { return TWindowCtrl::open(id, text, 15); }
+TWindowFukidasi *TWindowCtrl::open_default(u16 id, const char *text) { return TWindowCtrl::open(id, text, 0xF); }
 
 
 TWindowFukidasi *TWindowCtrl::open(u16 id, const char *text, s32 flags) {
@@ -779,11 +779,11 @@ const NJS_POINT2 *TWindowCtrl::get_message_by_type(s8 type, s32 client_id) {
         return 0;
     }
     if (window->is_log_active()) {
-        base = 0x4D;
+        base = 77;
     } else if (window->is_main_menu_open()) {
-        base = 0x48;
+        base = 72;
     } else {
-        base = 0x43;
+        base = 67;
     }
     return get_window_layout_position(base + type);
 }
@@ -843,7 +843,7 @@ void TWindowCtrl::unsuppress_all_slots() {
     do {
         TWindowCtrl::unsuppress_slot(i);
         i += 1;
-    } while (i < 0xC);
+    } while (i < 12);
 }
 
 void TWindowCtrl::suppress_all_slots() {
@@ -853,7 +853,7 @@ void TWindowCtrl::suppress_all_slots() {
     do {
         TWindowCtrl::suppress_slot(i);
         i += 1;
-    } while (i < 0xC);
+    } while (i < 12);
 }
 
 void TWindowCtrl::show_client_status_window(s32 client_id) {
@@ -1179,7 +1179,7 @@ void TWindowCtrl::close_active_window() {
 
 void TWindowCtrl::open_status_112() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
-        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(0x112));
+        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(274));
     }
 }
 
@@ -1187,7 +1187,7 @@ void TWindowCtrl::open_status_112() {
 
 void TWindowCtrl::open_status_111() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
-        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(0x111));
+        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(273));
     }
 }
 
@@ -1241,7 +1241,7 @@ s32 TWindowCtrl::is_client_countdown_done(s32 client_id) {
 
 void TWindowCtrl::start_submit_cooldown() {
     if (instance != NULL) {
-        instance->submit_cooldown = 0x2D;
+        instance->submit_cooldown = 45;
     }
 }
 

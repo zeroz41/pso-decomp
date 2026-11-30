@@ -76,7 +76,7 @@ void TOSymbolchatColli::init_collision_params() {
     if (symbolchat_colli_param_table[i] == 0)
     {
       hi = v >> 16;
-      if (lo < 0x18)
+      if (lo < 24)
       {
         balloon_chats[i] = (u8 *)&symbol_chat_colli_entries[lo].payload;
       }
@@ -91,7 +91,7 @@ void TOSymbolchatColli::init_collision_params() {
     }
     {
       SymbolChatIdPair *h = (SymbolChatIdPair *) (((u8 *) this) + (i * 2));
-      if (hi < 0x100)
+      if (hi < 256)
       {
         h->hi = hi;
       }
@@ -151,7 +151,7 @@ void TOSymbolchatColli::load_symbol_chat_data() {
         prs_decompress_buffer(h, symbol_chat_colli_entries);
     }
     safe_free(h);
-    for (i = 0; i < 0x18; i++) {
+    for (i = 0; i < 24; i++) {
         symbol_chat_colli_entries[i].bswap_entry();
     }
     for (i = 0; i < 3; i++) {

@@ -56,7 +56,7 @@ TObjMistCtrl::TObjMistCtrl(TObject *parent, ObjectSetData *set_data) : TObjBase(
     if (set_data != NULL) {
         apply_object_set_data(set_data);
     }
-    particle = spawn_continuous_particle_effect_with_flags(&position, 0x200, 0x800);
+    particle = spawn_continuous_particle_effect_with_flags(&position, 512, 0x800);
 }
 
 __declspec(section ".rodata") Vec mist_camera_forward = { 0, 0, -1.0f };

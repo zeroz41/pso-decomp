@@ -74,7 +74,7 @@ void TItemWeaponHildebluesCane::on_equipped() { roll_technique(); roll_technique
 TItemWeaponHildebluesCane::~TItemWeaponHildebluesCane() {}
 
 TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
     open_angle = 0;
     open_state = 0;
     set_technique_roll_range(10);

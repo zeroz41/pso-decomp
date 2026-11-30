@@ -29,7 +29,7 @@ void on_judgment_item_window_state_8(TShopWindowBase *window) {
 
 void TJudgmentSequence::on_judgment_cancelled(TShopWindowBase *window) {
     if (window != NULL) {
-        window->send_message(0xD, 1);
+        window->send_message(13, 1);
         window->set_state(4);
     }
 }
@@ -61,7 +61,7 @@ void TJudgmentSequence::setup_counter_camera() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     x = 332.0f;
-    create_message_window(get_window_layout_position(0x2C), &pos);
+    create_message_window(get_window_layout_position(44), &pos);
     send_message(1, 1);
     meseta_window = (TWindowBase *)create_meseta_window(((s32)get_player_entity_id()) & 0xFFFF);
     set_state(2);

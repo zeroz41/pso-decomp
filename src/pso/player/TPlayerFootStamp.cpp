@@ -284,8 +284,8 @@ void TPlayerFootStamp::run_task() {
     f32 bz = position.z;
     v = verts;
     for (i = 0; i < 4; i++) {
-        if (timer < 0x40) {
-            v->color = color - ((0x40 - timer) << 26);
+        if (timer < 64) {
+            v->color = color - ((64 - timer) << 26);
         }
         v->x = bx + corners[i].x;
         v->y = by + corners[i].y;

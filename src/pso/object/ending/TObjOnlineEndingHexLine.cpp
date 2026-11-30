@@ -67,7 +67,7 @@ TObjOnlineEndingHexMove::TObjOnlineEndingHexMove(TObject *parent) : TObject(pare
         TObjOnlineEndingHexLine::create(parent, &online_ending_hex_corner_offsets[i]);
     }
     copy_move_params(&online_ending_hex_line_state, &online_ending_hex_move_default_params);
-    timer = 0x1E;
+    timer = 30;
 }
 
 TObjOnlineEndingHexMove::~TObjOnlineEndingHexMove() {}
@@ -137,7 +137,7 @@ void TObjOnlineEndingHexMove::run_task() {
                 break;
             }
             TAdGameStartGC::send_6x92(&pkt);
-            timer = 0x1E;
+            timer = 30;
         }
     }
     update_line_params();
@@ -214,9 +214,9 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     if (ending_hex_point->y & 1) {
         p.x = 30.0f * (0.5f + (f32) ending_hex_point->x);
     } else {
-        p.x = (f32) (ending_hex_point->x * 0x1E);
+        p.x = (f32) (ending_hex_point->x * 30);
     }
-    f32 y = (f32) (ending_hex_point->y * 0x19);
+    f32 y = (f32) (ending_hex_point->y * 25);
     NJS_POINT2 ctr = ending_hex_screen_center[0];
     ang = hex_line_params.angle;
     p.x = p.x - ctr.x;
@@ -291,14 +291,14 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
     EndingHexPoint pos = *start;
     if (pos.y & 1) {
         if (pos.x % 3 == 2) {
-            if (pos.x + 1 < 0x16) {
+            if (pos.x + 1 < 22) {
                 pos.x++;
             } else {
                 pos.x--;
             }
         }
     } else if (pos.x % 3 == 1) {
-        if (pos.x + 1 < 0x16) {
+        if (pos.x + 1 < 22) {
             pos.x++;
         } else {
             pos.x--;
@@ -401,7 +401,7 @@ void TObjOnlineEndingHexLine::step_line() {
         }
         t.x += points[0].x;
         t.y += points[0].y;
-        if (t.x < 0 || t.x >= 0x16 || t.y < 0 || t.y >= 0x14) {
+        if (t.x < 0 || t.x >= 22 || t.y < 0 || t.y >= 20) {
             bad[j] = 1;
             nbad++;
         } else {

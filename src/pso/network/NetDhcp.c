@@ -31,8 +31,8 @@ typedef struct Ipv4IfConfig {
 
 s16 if_config(s16 iface, void *req);
 DhcpClientBuffers dhcp_buffers;
-extern u8 dhcp_domain_name[0x100]; /* defined at the end of the file */
-extern u8 dhcp_hostname[0x2C]; /* defined at the end of the file */
+extern u8 dhcp_domain_name[256];   /* defined at the end of the file */
+extern u8 dhcp_hostname[44];   /* defined at the end of the file */
 volatile s32 dhcp_error;
 s32 dhcp_release_retries_left;
 u32 dhcp_release_send_time;
@@ -138,7 +138,7 @@ s32 dhcp_store_ack_options(BootpPacket *pkt) {
     s32 w;
     u32 mask;
     u32 n;
-    dhcp_set_option(0xF, 4, &pkt->yiaddr);
+    dhcp_set_option(15, 4, &pkt->yiaddr);
     dhcp_options_received = 0;
     if (find_dhcp_option(opts, 1, &p) == 4) {
         dhcp_options_received++;
@@ -156,7 +156,7 @@ s32 dhcp_store_ack_options(BootpPacket *pkt) {
         dhcp_set_option(1, 0, NULL);
         dhcp_netmask = mask;
     }
-    if (find_dhcp_option(opts, 0x1C, &p) == 4) {
+    if (find_dhcp_option(opts, 28, &p) == 4) {
         dhcp_options_received++;
         dhcp_set_option(2, 4, p);
     } else {
@@ -177,7 +177,7 @@ s32 dhcp_store_ack_options(BootpPacket *pkt) {
         dhcp_broadcast_out = NULL;
     }
     parse_dhcp_lease_times(opts);
-    n = find_dhcp_option(opts, 0xF, &p);
+    n = find_dhcp_option(opts, 15, &p);
     if (n != 0) {
         dhcp_set_option(3, (s16)n, p);
     } else {
@@ -222,21 +222,21 @@ s32 build_dhcp_release(DhcpMessage *packet) {
     p = (u8 *)&packet->hdr.cookie;
     *(s32 *)p = dhcp_magic_cookie;
     p += sizeof(packet->hdr.cookie);
-    *p++ = 0x35;
+    *p++ = 53;
     *p++ = 1;
     *p++ = 7;
-    *p++ = 0x3D;
+    *p++ = 61;
     *p++ = 7;
     *p++ = 1;
     NetMemcpy(p, dhcp_client_hw_addr, 6);
     p += 6;
-    *p++ = 0x36;
+    *p++ = 54;
     *p++ = 4;
     NetMemcpy(p, dhcp_server_id, 4);
     p += 4;
     len = NetStringLength((const char*)dhcp_hostname);
     if (len != 0) {
-        *p++ = 0xC;
+        *p++ = 12;
         m = len + 1;
         *p++ = m;
         NetMemcpy(p, dhcp_hostname, m);
@@ -265,43 +265,43 @@ s32 dhcp_build_packet(DhcpMessage *packet) {
     p = (u8 *)&packet->hdr.cookie;
     *(s32 *)p = (s32)dhcp_magic_cookie;
     p += sizeof(packet->hdr.cookie);
-    *p++ = 0x35;
+    *p++ = 53;
     *p++ = 1;
     *p++ = 3;
-    *p++ = 0x3D;
+    *p++ = 61;
     *p++ = 7;
     *p++ = 1;
     NetMemcpy(p, dhcp_client_hw_addr, 6);
     p += 6;
-    *p++ = 0x37;
+    *p++ = 55;
     *p++ = 5;
     *p++ = 1;
     *p++ = 3;
     *p++ = 6;
-    *p++ = 0xF;
-    *p++ = 0x1C;
+    *p++ = 15;
+    *p++ = 28;
     if (dhcp_state != 4 && dhcp_state != 5) {
-        *p++ = 0x36;
+        *p++ = 54;
         *p++ = 4;
         NetMemcpy(p, dhcp_server_id, 4);
         p += 4;
     }
     if (dhcp_requested_lease != 0) {
-        *p++ = 0x33;
+        *p++ = 51;
         *p++ = 4;
         tmp = dhcp_requested_lease;
         NetMemcpy(p, &tmp, 4);
         p += 4;
     }
     if (dhcp_state != 4 && dhcp_state != 5) {
-        *p++ = 0x32;
+        *p++ = 50;
         *p++ = 4;
         NetMemcpy(p, &dhcp_client_addr, 4);
         p += 4;
     }
     len = NetStringLength((const char*)&dhcp_hostname);
     if (len != 0) {
-        *p++ = 0xC;
+        *p++ = 12;
         m = len + 1;
         *p++ = m;
         NetMemcpy(p, dhcp_hostname, m);
@@ -329,23 +329,23 @@ s32 build_dhcp_discover_packet(DhcpMessage *packet) {
     p = (u8 *)&packet->hdr.cookie;
     *(u32 *)p = dhcp_magic_cookie;
     p += sizeof(packet->hdr.cookie);
-    *p++ = 0x35;
+    *p++ = 53;
     *p++ = 1;
     *p++ = 1;
-    *p++ = 0x3D;
+    *p++ = 61;
     *p++ = 7;
     *p++ = 1;
     NetMemcpy(p, dhcp_client_hw_addr, 6);
     p += 6;
-    *p++ = 0x37;
+    *p++ = 55;
     *p++ = 5;
     *p++ = 1;
     *p++ = 3;
     *p++ = 6;
-    *p++ = 0xF;
-    *p++ = 0x1C;
+    *p++ = 15;
+    *p++ = 28;
     if (dhcp_requested_lease != 0) {
-        *p++ = 0x33;
+        *p++ = 51;
         *p++ = 4;
         source = dhcp_requested_lease;
         NetMemcpy(p, &source, 4);
@@ -353,7 +353,7 @@ s32 build_dhcp_discover_packet(DhcpMessage *packet) {
     }
     len = NetStringLength((const char*)dhcp_hostname);
     if (len != 0) {
-        *p++ = 0xC;
+        *p++ = 12;
         n = len + 1;
         *p++ = n;
         NetMemcpy(p, dhcp_hostname, n);
@@ -414,7 +414,7 @@ s32 dhcp_release_step(void) {
         len = len > 300 ? len : 300;
         buf.len = len;
         buf.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 0x43, NULL, 1, &buf) < 0) {
+        if (udp_send(sock, &src, &dst, 67, NULL, 1, &buf) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -434,8 +434,8 @@ s32 dhcp_release_step(void) {
                 }
                 dhcp_state = 0;
                 dhcp_step = 0;
-                dhcp_set_option(0xF, 0, NULL);
-                dhcp_set_option(0xE, 0, NULL);
+                dhcp_set_option(15, 0, NULL);
+                dhcp_set_option(14, 0, NULL);
             }
         }
         break;
@@ -483,7 +483,7 @@ s32 dhcp_request_step(void) {
         len = len > 300 ? len : 300;
         buf.len = len;
         buf.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 0x43, NULL, 1, &buf) < 0) {
+        if (udp_send(sock, &src, &dst, 67, NULL, 1, &buf) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -604,7 +604,7 @@ s32 dhcp_discover_step(void) {
         dhcp_interface_mode = 1;
         buf[0] = 4;
         buf[1] = 0;
-        sock = udp_open(NULL, 0x44, buf, 0x43, 0, dhcp_handle_reply);
+        sock = udp_open(NULL, 68, buf, 67, 0, dhcp_handle_reply);
         dhcp_socket = sock;
         if (sock < 0) {
             if_down(dhcp_iface, 4);
@@ -627,7 +627,7 @@ s32 dhcp_discover_step(void) {
         len = len > 300 ? len : 300;
         rd.len = len;
         rd.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 0x43, NULL, 1, &rd) < 0) {
+        if (udp_send(sock, &src, &dst, 67, NULL, 1, &rd) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -676,8 +676,8 @@ s16 DHCP_hostname(char *hostname) {
         return -1;
     }
     length = NetStringLength(hostname);
-    if ((u16)length < 0x20 && (u16)length != 0) {
-        dhcp_set_option(0x10, (u16)length, hostname);
+    if ((u16)length < 32 && (u16)length != 0) {
+        dhcp_set_option(16, (u16)length, hostname);
         return 0;
     }
     dhcp_error = 1;
@@ -720,13 +720,13 @@ void parse_dhcp_lease_times(u8 *packet) {
     s32 v;
     s32 w;
 
-    if (find_dhcp_option(packet, 0x33, &p) == 4) {
+    if (find_dhcp_option(packet, 51, &p) == 4) {
         NetMemcpy(&v, p, 4);
         w = v;
         dhcp_set_option(7, 4, &w);
         get_time_seconds((s32 *)&dhcp_lease_start);
         dhcp_lease_expiry = dhcp_lease_start + dhcp_lease_time;
-        if (find_dhcp_option(packet, 0x3A, &p) == 4) {
+        if (find_dhcp_option(packet, 58, &p) == 4) {
             NetMemcpy(&v, p, 4);
             w = v;
             dhcp_set_option(8, 4, &w);
@@ -734,7 +734,7 @@ void parse_dhcp_lease_times(u8 *packet) {
             dhcp_set_option(8, 0, NULL);
             dhcp_renewal_time = dhcp_lease_time >> 1;
         }
-        if (find_dhcp_option(packet, 0x3B, &p) == 4) {
+        if (find_dhcp_option(packet, 59, &p) == 4) {
             NetMemcpy(&v, p, 4);
             w = v;
             dhcp_set_option(9, 4, &w);
@@ -771,7 +771,7 @@ s32 find_dhcp_option(u8 *p, u8 tag, u8 **out) {
     u8 t;
     u8 len;
     p += 4;
-    while ((s32)((uaddr)base - (uaddr)p) < 0x4D4) {
+    while ((s32)((uaddr)base - (uaddr)p) < 1236) {
         t = *p++;
         if (t == 0) {
             continue;
@@ -853,28 +853,28 @@ s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record) {
     case 3:
         break;
     case 1:
-        if (dhcp_reply_received == 0 && find_dhcp_option(q, 0x35, &p) == 1 && *p == 2 &&
-            find_dhcp_option(q, 0x36, &p) == 4) {
-            dhcp_set_option(0xE, 4, p);
+        if (dhcp_reply_received == 0 && find_dhcp_option(q, 53, &p) == 1 && *p == 2 &&
+            find_dhcp_option(q, 54, &p) == 4) {
+            dhcp_set_option(14, 4, p);
             dhcp_client_addr = pk->yiaddr;
             dhcp_reply_received = 1;
         }
         break;
     case 2:
-        if (dhcp_reply_received == 0 && find_dhcp_option(q, 0x35, &p) == 1 && *p == 5) {
+        if (dhcp_reply_received == 0 && find_dhcp_option(q, 53, &p) == 1 && *p == 5) {
             NetMemcpy(&g->reply, &g->received, record->len);
             dhcp_reply_received = 1;
         }
         break;
     case 4:
-        if (dhcp_reply_received == 0 && find_dhcp_option(q, 0x35, &p) == 1 && *p == 5 &&
+        if (dhcp_reply_received == 0 && find_dhcp_option(q, 53, &p) == 1 && *p == 5 &&
             dhcp_client_addr == pk->yiaddr) {
             NetMemcpy(&g->reply, &g->received, record->len);
             dhcp_reply_received = 1;
         }
         break;
     case 5:
-        if (dhcp_reply_received == 0 && find_dhcp_option(q, 0x35, &p) == 1 && *p == 5 &&
+        if (dhcp_reply_received == 0 && find_dhcp_option(q, 53, &p) == 1 && *p == 5 &&
             dhcp_client_addr == pk->yiaddr) {
             NetMemcpy(&g->reply, &g->received, record->len);
             dhcp_reply_received = 1;
@@ -902,7 +902,7 @@ s32 DHCP_release(s32 session, s32 ip, s32 retries) {
     dhcp_error = 0;
     do {
         state = dhcp_state;
-        net_sleep_ms(0x10);
+        net_sleep_ms(16);
     } while (state == 6);
     if (state != 0) {
         return -1;
@@ -917,7 +917,7 @@ s16 dhcp_discover_and_request(s16 iface, s32 reserved, s32 lease_time, void *ign
     }
     do {
         state = dhcp_state;
-        net_sleep_ms(0x10);
+        net_sleep_ms(16);
     } while (state == 1 || state == 2);
     if (state == -1) {
         return 1;
@@ -969,7 +969,7 @@ static inline void dhcp_reset_state(s16 iface) {
     dhcp_xid = 0;
     dhcp_request_reserved = 0;
     dhcp_requested_lease = 0;
-    NetMemset(dhcp_hostname, 0, 0x20);
+    NetMemset(dhcp_hostname, 0, 32);
     dhcp_elapsed_ms = 0;
     dhcp_last_tick_ms = 0;
     dhcp_lease_time = 0;
@@ -1020,7 +1020,7 @@ s32 ensure_dhcp_reply_socket(void) {
         }
         addr[0] = 4;
         addr[1] = 0;
-        if ((dhcp_socket = udp_open(0, 0x44, addr, 0x43, 0, dhcp_handle_reply)) < 0) {
+        if ((dhcp_socket = udp_open(0, 68, addr, 67, 0, dhcp_handle_reply)) < 0) {
             if (dhcp_state == 6) {
                 dhcp_interface_mode = dhcp_set_interface_mode(0);
             }
@@ -1037,7 +1037,7 @@ s32 ensure_dhcp_reply_socket(void) {
 #pragma use_lmw_stmw off
 s32 dhcp_set_interface_mode(s32 mode) {
     u8 hw_addr[6];
-    u8 buf[0x1c];
+    u8 buf[28];
     u8 pad1[0xc];
     struct Ipv4IfConfig req;
     u8 pad[0x10];
@@ -1045,7 +1045,7 @@ s32 dhcp_set_interface_mode(s32 mode) {
     s32 ret;
     s32 r;
 
-    ret = (s16)if_get(dhcp_iface, buf, 0x1c, hw_addr) < 0 ? 0 : 1;
+    ret = (s16)if_get(dhcp_iface, buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
     r = ret;
     if (ret != mode) {
         switch (mode) {
@@ -1141,5 +1141,5 @@ s32 dhcp_set_option(s16 id, s16 len, void *value) {
 }
 
 
-u8 dhcp_hostname[0x2C];
-u8 dhcp_domain_name[0x100];
+u8 dhcp_hostname[44];
+u8 dhcp_domain_name[256];

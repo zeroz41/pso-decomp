@@ -61,7 +61,7 @@ typedef struct ModemResponseState {
     s32 result;
     s32 fifo_count;
     s32 length;
-    u8 buf[0x80];
+    u8 buf[128];
 } ModemResponseState;
 
 typedef struct ModemConnectModeNames {
@@ -888,7 +888,7 @@ static char modem_pulse_dial_prefix[5] = "ATDP";
 static char modem_pulse_ratio_alt_command[7] = "AT&P2\r";
 
 s32 MDMDial(const char *number, s32 mode, void (*callback)(s32 result)) {
-    char buf[0x40];
+    char buf[64];
     s32 result;
 
     memset(&modem_connection_info, 0, sizeof(modem_connection_info));
@@ -929,7 +929,7 @@ void ModemSetFwt(s32 value) {
 }
 
 s32 MDMConnectMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     s32 result;
     ModemConnectModeNames names = {{"", "V90", "V34", "V32B", "V22B", ""}};
     if (mode <= 0 || mode >= 5) {
@@ -943,7 +943,7 @@ s32 MDMConnectMode(s32 mode) {
 }
 
 s32 MDMErrorCorrectMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     s32 result;
     ModemErrorCorrectModeNames names = {{"", "3", "4", "0"}};
     if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
@@ -957,7 +957,7 @@ s32 MDMErrorCorrectMode(s32 mode) {
 }
 
 s32 MDMCompressMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     s32 result;
     ModemCompressModeNames names = {{"", "2", "1", "0", "3"}};
     if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
@@ -978,7 +978,7 @@ s32 copy_default_and_get_state(ModemConnectionInfo *out) {
 }
 
 s32 MDMWaitToneMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     ModemWaitToneModeNames names = {{"", "3", "4"}};
     s32 result;
     if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {

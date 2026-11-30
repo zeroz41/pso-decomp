@@ -25,7 +25,7 @@ void TObjEneHoldEffect::run_task() {
     if (player != NULL && player->all_parents_unqueued_for_destruction() &&
         !player->test_actor_flags(0x800) && particle != NULL &&
         particle->all_parents_unqueued_for_destruction()) {
-        if (effect == 0x20F && !is_split_screen()) {
+        if (effect == 527 && !is_split_screen()) {
             Vec to_camera;
             Vec pos;
             VecCopy(&to_camera, &position);
@@ -87,13 +87,13 @@ TObjEneHoldEffect::TObjEneHoldEffect(TObjBase *target, s32 type, s32 frames) : T
         frames_left = frames;
         switch (type) {
         case 1:
-            effect = 0x12F;
+            effect = 303;
             break;
         case 2:
-            effect = 0x20F;
+            effect = 527;
             break;
         case 3:
-            effect = 0x223;
+            effect = 547;
             break;
         default:
             queue_destruction();

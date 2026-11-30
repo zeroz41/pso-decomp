@@ -232,11 +232,11 @@ s32 TObjEnvSoundEx::init_sound_params() {
         range = 2e+02f;
     }
     max_volume = set_params[1];
-    if (max_volume < -0x7F) {
-        max_volume = -0x7F;
+    if (max_volume < -127) {
+        max_volume = -127;
     }
-    if (max_volume > 0x7F) {
-        max_volume = 0x7F;
+    if (max_volume > 127) {
+        max_volume = 127;
     }
     return ok;
 }

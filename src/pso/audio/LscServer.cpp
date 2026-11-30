@@ -7,7 +7,7 @@
 #include <string.h>
 #include "pso/system/ArrayCount.h"
 
-static char lsc_repeat_filename[0x28];
+static char lsc_repeat_filename[40];
 
 extern "C" {
 

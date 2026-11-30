@@ -73,8 +73,8 @@ void init_scene_fog_system(void) {
         fog_default_entry.wave_phases[i] = 0;
     }
     fog_default_entry.waves[6] = FOG_MAX;
-    fog_entry_array = new FogEntry[0x80];
-    for (i = 0; i < 0x80; i++) {
+    fog_entry_array = new FogEntry[128];
+    for (i = 0; i < 128; i++) {
         copy_fog_entry(&fog_entry_array[i], &fog_default_entry);
     }
     read_disc_file(fog_entry_file_name, fog_entry_array);

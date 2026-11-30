@@ -88,7 +88,7 @@ s32 set_shared_memory_data(u8 *src, u32 size) {
     if ((s32) shared_memory_ready == 0) {
         return -1;
     }
-    if (size > 0x800U) {
+    if (size > 2048U) {
         return -2;
     }
     dst = shared_memory_block->data;

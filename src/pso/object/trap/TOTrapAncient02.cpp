@@ -79,7 +79,7 @@ s32 uv_scroll_mesh_index;   // the mesh of it that scrolls
 
 void TOTrapAncient02R::init_trap_object_id() {
     switch_id = set_params[1];
-    if (switch_id < 0 || switch_id >= 0x100) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
 }
@@ -97,8 +97,8 @@ void TOTrapAncient02R::init_trap_param_clamped() {
     hits = scale.y;
     if (hits < 1) {
         hits = 1;
-    } else if (hits > 0x100) {
-        hits = 0x100;
+    } else if (hits > 256) {
+        hits = 256;
     }
 }
 
@@ -429,7 +429,7 @@ void TOTrapAncient02::update_holding() {
 void TOTrapAncient02::update_effects() {
     if (uv_scroll_last_tick != actor_frame_tick && uv_scroll_model != NULL) {
         uv_scroll_last_tick = actor_frame_tick;
-        scroll_ginja_mesh_uvs(uv_scroll_model, 0, 0xE, uv_scroll_mesh_index, 1);
+        scroll_ginja_mesh_uvs(uv_scroll_model, 0, 14, uv_scroll_mesh_index, 1);
     }
     spin_angle += ANGLE_DEGREES(12);
     switch (mode) {
@@ -532,7 +532,7 @@ f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
     if (entity_id >= FIRST_OBJECT_ID && set_entry != NULL) {
         Vec v = position;
         v.y += h344 + h348;
-        spawn_particle_effect(&v, 0x1D0);
+        spawn_particle_effect(&v, 464);
         spawn_particle_effect(&v, 1);
         if (--hits <= 0) {
             hits = 0;
@@ -622,10 +622,10 @@ void TOTrapAncient02R::update_springing() {
                         payload.kind = 3;
                         payload.power = scale_by_table_value(20.0f * (f32)tech_level + 240.0f);
                         target->receive_direct_attack(this, payload, NULL, -1, -1);
-                        spawn_particle_effect(&scratch_vec, 0xB9);
-                        spawn_particle_effect(&scratch_vec, 0xBA);
+                        spawn_particle_effect(&scratch_vec, 185);
+                        spawn_particle_effect(&scratch_vec, 186);
                         {
-                            new TTecZondeEff(tl_07, &scratch_vec, &scratch_vec2, 0x14000000, 0x14, range, 1.8f);
+                            new TTecZondeEff(tl_07, &scratch_vec, &scratch_vec2, 0x14000000, 20, range, 1.8f);
                         }
                         play_sound_effect(0x4002A408, &scratch_vec, 0, 0);
                         break;
@@ -721,11 +721,11 @@ void TOTrapAncient02R::calc_trap_count() {
     if (tech_level < 0) {
         tech_level = 0;
     } else if (game_difficulty_selection == 3) {
-        if (tech_level > 0x1D) {
-            tech_level = 0x1D;
+        if (tech_level > 29) {
+            tech_level = 29;
         }
-    } else if (tech_level > 0xE) {
-        tech_level = 0xE;
+    } else if (tech_level > 14) {
+        tech_level = 14;
     }
 }
 

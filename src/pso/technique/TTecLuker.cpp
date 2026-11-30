@@ -262,10 +262,10 @@ void TTecLuker::run_task() {
         }
         if ((get_player_by_client_id(traveller) != NULL) && (field->get_interacted() != 0) && (are_players_gathered_near(&pipe_pos, 0, 10.0f) != 0)) {
             offset_point_toward_camera(&pipe_pos, (Vec *)&position, 10.0f);
-            spawn_particle_effect((const Vec *)&position, 0xB3);
+            spawn_particle_effect((const Vec *)&position, 179);
             player = get_player_by_client_id(traveller);
             if (player != NULL) {
-                send_impose_hold(player, 0xA);
+                send_impose_hold(player, 10);
                 play_sound_effect(0x40022D1A, &player->position, 0, 0);
             }
             TWindowCtrl::suppress_all_slots();
@@ -275,7 +275,7 @@ void TTecLuker::run_task() {
         break;
     case 2:
         warp_frames = warp_frames + 1;
-        if (warp_frames > 0xA) {
+        if (warp_frames > 10) {
             phase = 3;
             return;
         }
@@ -364,7 +364,7 @@ void TTecLuker::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
 
 void TTecLuker::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0xE;
+    hit.kind = 14;
     hit.power = 10.0f;
     target->receive_direct_attack(source, hit, 0, -1, -1);
 }
@@ -674,7 +674,7 @@ void create_quest_telepipe_for_client(u16 client) {
 void TTecLuker::create_for_player(int client, Vec *pos) {
     TObjPlayer *player = get_player_by_client_id((s32)((u16)client));
     if (player != NULL) {
-        TTecLuker::create(player, pos, pos, 0xA);
+        TTecLuker::create(player, pos, pos, 10);
     }
 }
 

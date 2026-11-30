@@ -95,9 +95,9 @@ void TCharSaveSequence::alloc_download_buffer() {
     }
 }
 void TCharSaveSequence::report_missing_file() {
-    state = 0xB;
+    state = 11;
     char_save_message_flags &= 0xFFFFFFFE;
-    set_char_slots(0xA, chr_select_state + 0xF);
+    set_char_slots(10, chr_select_state + 15);
     init_warps();
 }
 void TCharSaveSequence::queue_destruction() { TObject::queue_destruction(); }
@@ -111,7 +111,7 @@ void TCharSaveSequence::handle_retry_menu() {
             close_window();
             break;
         default:
-            state = 0xE;
+            state = 14;
             close_message_window();
             close_window();
             new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
@@ -132,14 +132,14 @@ void TCharSaveSequence::handle_player_load() {
         case 0:
             switch (TAdPlayerLoadGC::get_load_result(chr_select_state)) {
             case 0:
-                state = 0xE;
+                state = 14;
                 close_window();
                 new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
                 break;
             default:
-                state = 0xD;
+                state = 13;
                 char_save_message_flags &= ~1;
-                set_char_slots(0xB, -1);
+                set_char_slots(11, -1);
                 init_warps();
                 break;
             }
@@ -170,7 +170,7 @@ void TCharSaveSequence::check_memcard_space() {
         if (flag_count <= (s32)TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
             state = 7;
         } else {
-            state = 0xA;
+            state = 10;
             char_save_message_flags &= ~1;
             set_char_slots(8, -1);
             init_warps();
@@ -197,9 +197,9 @@ void TCharSaveSequence::wait_character_file_write() {
                 TAdSinglePlyChrSelectGC::check_ready();
                 break;
             default:
-                state = 0xD;
+                state = 13;
                 char_save_message_flags &= ~1;
-                set_char_slots(0xB, -1);
+                set_char_slots(11, -1);
                 init_warps();
                 break;
             }
@@ -213,7 +213,7 @@ void TCharSaveSequence::update_select_state() {
     if (start_character_file_write() == 0) {
         state = 5;
         TAdSinglePlyChrSelectGC::set_player_index(6);
-        set_char_slots(0xC, -1);
+        set_char_slots(12, -1);
         return;
     }
     state = 0;
@@ -233,8 +233,8 @@ void TCharSaveSequence::handle_load_result() {
         TAdSinglePlyChrSelectGC::decrypt_char_data(obj);
         if (TAdSinglePlyChrSelectGC::init_and_register(obj) == 0) {
             char_save_message_flags &= ~1;
-            message_window->append_line(get_message_text(0x6D), 1);
-            state = 0xB;
+            message_window->append_line(get_message_text(109), 1);
+            state = 11;
             init_warp();
             if (obj != NULL) {
                 delete obj;
@@ -242,9 +242,9 @@ void TCharSaveSequence::handle_load_result() {
         } else {
             r = TAdSinglePlyChrSelectGC::compare_save_headers(obj->get_selected_record(), get_character_save_record(0xFFFF), obj, TAdSinglePlyChrSelectGC::get_instance());
             if (r != 7) {
-                state = 0xC;
+                state = 12;
                 char_save_message_flags &= ~1;
-                message_window->append_line(get_message_text(0xA), 1);
+                message_window->append_line(get_message_text(10), 1);
                 if (r == 6) {
                     init_warp();
                 } else {
@@ -307,7 +307,7 @@ void TCharSaveSequence::wait_card_check() {
         if (check_memory_card->prompt_was_accepted() == 1) {
             check_memory_card->queue_destruction();
             check_memory_card = NULL;
-            state = 0xE;
+            state = 14;
             close_message_window();
             close_window();
             new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);

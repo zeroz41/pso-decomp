@@ -205,10 +205,10 @@ void TObjEneDf2Bringer::load_resources() {
   {
     TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
   }
-  bringer_boss_stats_handle = register_boss(0xD);
-  bringer_boss_stats_ptr_b = dispatch_shared_handler_b(0xD);
-  bringer_object_handle = register_object(0xD);
-  df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(0xD);
+  bringer_boss_stats_handle = register_boss(13);
+  bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
+  bringer_object_handle = register_object(13);
+  df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(13);
   df2_bringer_render_node_index = 0;
   df2_bringer_render_rotation_x = 0;
   df2_bringer_render_point_cursor = 0;
@@ -311,10 +311,10 @@ void TObjEneDf2Bringer::init_enemy() {
     reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
     set_state_8();
     this->movementParameters = &bringer_init_params;
-    initialize_enemy_state(0x24);
+    initialize_enemy_state(36);
     this->wall_reach = 20.0f;
-    enemy_init_acquire_period(0x1E);
-    enemy_init_validate_period(0x1E);
+    enemy_init_acquire_period(30);
+    enemy_init_validate_period(30);
     this->status_flags = 0;
     this->status_flags |= 1;
     this->body_fade.reset_obstruction_fade();
@@ -371,7 +371,7 @@ void TObjEneDf2Bringer::run_task() {
     }
     if (update_status_effects() != 4) {
         update_action_state();
-        texture_scroll = texture_scroll + 0xC;
+        texture_scroll = texture_scroll + 12;
         texture_scroll = (u8)texture_scroll;
         hits = hit_count;
         if (hits <= 2) {
@@ -452,7 +452,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     check_enemy_body_collisions(this);
     if (bodies->flags & 0x180000) {
         hit = 1;
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             player = (TObjPlayer *)TObjPlayer::get_battle_param(i);
             if (player == NULL) {
                 break;
@@ -493,12 +493,12 @@ void TObjEneDf2Bringer::spawn_offset_particle() {
     stack.z = 7.0f;
     rotate_xz_pair_by_angle(&stack.x, &stack.z, rotation.y);
     vec3_add_to(&stack, &position);
-    spawn_particle_effect(&stack, 0xF3);
+    spawn_particle_effect(&stack, 243);
 }
 
 void TObjEneDf2Bringer::spawn_particle_if_in_band() {
     if (is_passing_frame(0.0f) || is_passing_frame(8.0f)) {
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 240);
     }
 }
 
@@ -713,7 +713,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         this->step++;
         switch (this->counter) {
         case 0:
-            if (this->step > 0x14) {
+            if (this->step > 20) {
                 this->counter = 1;
                 this->requested_action = 3;
                 play_sound_effect(this->remap_sound_for_area(0x4003B40E), &this->position, 0, 0);
@@ -770,7 +770,7 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
                 this->step = 2;
             } else {
                 this->counter++;
-                if (this->counter >= 0x3C) {
+                if (this->counter >= 60) {
                     this->step = 1;
                     this->body_fade.reset_color();
                     this->status_flags |= 2;
@@ -1048,7 +1048,7 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
         advance_animation();
         stagger_timer--;
         if (emitter == NULL) {
-            emitter = create_particle_emitter(&node_points[0], 0x100);
+            emitter = create_particle_emitter(&node_points[0], 256);
             if (emitter != NULL) {
                 emitter->enable();
             }
@@ -1117,7 +1117,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                     play_sound_effect(remap_sound_for_area(0x4003B20B), &position, 0, 0);
                 }
                 if ((e = emitter) == NULL) {
-                    emitter = create_particle_emitter(&node_points[3], 0xEB);
+                    emitter = create_particle_emitter(&node_points[3], 235);
                     if (emitter != NULL) {
                         emitter->enable();
                     }
@@ -1179,7 +1179,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 shot_launcher->setup_dir_shot(&node_points[2], target_angle, spd);
             }
             if ((e = emitter) == NULL) {
-                emitter = create_particle_emitter(&position, 0xED);
+                emitter = create_particle_emitter(&position, 237);
                 if (emitter != NULL) {
                     Angle3 ang;
                     ang.x = 0;
@@ -1250,7 +1250,7 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
 void TObjEneDf2Bringer::update_death_state(s32 reason) {
     switch (reason) {
     case 4:
-        this->requested_action = 0xA;
+        this->requested_action = 10;
         this->status_flags &= ~3;
         this->status_flags |= 2;
         this->disable_body_collision();

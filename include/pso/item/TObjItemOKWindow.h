@@ -8,7 +8,7 @@ struct TWindowMenu;
 
 class TObjItemOKWindow : public TObject {
 public:
-    char m_text[0x40];
+    char m_text[64];
     TWindowMenu *name_menu;       // shows the entered item name
     TWindowMenu *confirm_menu;    // the yes/no choice get_result reads
     void *message_window;

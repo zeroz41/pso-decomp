@@ -102,7 +102,7 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
     set_additive_blend();
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
-    set_draw_texture_and_color(0xC, -1);
+    set_draw_texture_and_color(12, -1);
     r.x0 = position->x + context->inner_x;
     r.y0 = position->y + context->inner_y;
     r.x1 = 72.32f + r.x0;
@@ -257,16 +257,16 @@ void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
     WindowSpritePart *c;
     WindowSpritePart *d;
     if (this->front_bank == 0) {
-        a = static_cast<WindowSpritePart *>(get_array_entry(0x11));
-        b = static_cast<WindowSpritePart *>(get_array_entry(0x10));
+        a = static_cast<WindowSpritePart *>(get_array_entry(17));
+        b = static_cast<WindowSpritePart *>(get_array_entry(16));
         c = static_cast<WindowSpritePart *>(get_array_entry(8));
         d = static_cast<WindowSpritePart *>(get_array_entry(7));
         p = static_cast<WindowSpritePart *>(get_array_entry(9));
     } else {
         a = static_cast<WindowSpritePart *>(get_array_entry(8));
         b = static_cast<WindowSpritePart *>(get_array_entry(7));
-        c = static_cast<WindowSpritePart *>(get_array_entry(0x11));
-        d = static_cast<WindowSpritePart *>(get_array_entry(0x10));
+        c = static_cast<WindowSpritePart *>(get_array_entry(17));
+        d = static_cast<WindowSpritePart *>(get_array_entry(16));
         p = static_cast<WindowSpritePart *>(get_array_entry(0));
     }
     pos.x = 45.0f + p->x;
@@ -348,7 +348,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
         shade = (0.5f * cos_table_lookup(angle + 0xFFFF4E00)) + 1.0f;
         part->depth = 0.1f;
         brightness = (s32) (255.0f * shade);
-        part->color = (s32) ((u8) brightness | (((brightness << 0x10) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
+        part->color = (s32) ((u8) brightness | (((brightness << 16) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
         return;
     }
     part->depth = 0.6f;
@@ -485,7 +485,7 @@ TWindowSubCustomEquip::~TWindowSubCustomEquip() {
     delete status_disp;
 }
 
-TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(0xF)) {
+TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(15)) {
     WindowHeading *heading;
     this->m_name = TWindowSubCustomEquip::class_name;
     this->client_index = slot;
@@ -497,7 +497,7 @@ TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&cust
     this->back_bank = 1;
     this->cursor_frame = 0;
     this->angle = 0xB200;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x23), this->client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(35), this->client_index);
     status_disp = heading;
     this->refresh_palette_slots();
 }

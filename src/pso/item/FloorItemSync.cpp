@@ -109,7 +109,7 @@ void evict_lowest_key_floor_item(s32 n) {
 }
 
 s32 is_stat_over_limit(s32 floor) {
-    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32) floor_item_counts_by_floor[floor] < 0x32)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32) floor_item_counts_by_floor[floor] < 50)) {
         return 0;
     }
     return 1;
@@ -135,7 +135,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
         floor_item_counts_by_floor[i] = floor_item_count_per_floor[i];
     }
     k = 0;
-    for (j = 0; j != 0xF; j++) {
+    for (j = 0; j != 15; j++) {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++) {
@@ -173,7 +173,7 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
     }
     d = dst->items;
     k = 0;
-    for (j = 0; j != 0xF; j++) {
+    for (j = 0; j != 15; j++) {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++, k++) {
@@ -183,7 +183,7 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
             d++;
         }
     }
-    i = k * 0x24 + 0x8C;
+    i = k * 36 + 140;
     bswap_sync_item_state_header(dst);
     return i;
 }
@@ -210,7 +210,7 @@ s32 push_free_entity_id(u16 id) {
 }
 
 s32 is_entry_valid(s32 floor) {
-    if (((s32) floor_item_counts_by_floor[floor] < 0xC0) && (floor < FLOOR_COUNT)) {
+    if (((s32) floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
@@ -256,7 +256,7 @@ s32 remove_item_condition(s32 floor, s32 item_id) {
             }
         }
         if (item_id == (s32)list[lo].item.id) {
-            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * 0x24);
+            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * 36);
             floor_item_counts_by_floor[floor]--;
             list[floor_item_counts_by_floor[floor]].clear();
             return 1;
@@ -360,7 +360,7 @@ void reset_floor_items() {
     s32 i;
     s32 j;
     s32 k;
-    for (i = 0; i != 0xD80; i++) {
+    for (i = 0; i != 3456; i++) {
         if (floor_item_entry_pool != NULL) {
             floor_item_entry_pool[i].clear();
         }
@@ -372,7 +372,7 @@ void reset_floor_items() {
     }
     for (k = 0; k < FLOOR_COUNT; k++) {
         if (floor_item_row_table != NULL && floor_item_entry_pool != NULL && floor_item_counts_by_floor != NULL) {
-            floor_item_row_table[k] = &floor_item_entry_pool[k * 0xC0];
+            floor_item_row_table[k] = &floor_item_entry_pool[k * 192];
             floor_item_counts_by_floor[k] = 0;
         }
     }
@@ -394,7 +394,7 @@ void free_boss_rocks() {
     floor_items_synced_flag.reset();
 }
 void alloc_objects() {
-    floor_item_entry_pool = new FloorItem[0xD80];
+    floor_item_entry_pool = new FloorItem[3456];
     floor_item_row_table = new FloorItem *[FLOOR_COUNT];
     floor_item_counts_by_floor = new s32[FLOOR_COUNT];
     floor_item_free_id_stack = new u16[32];

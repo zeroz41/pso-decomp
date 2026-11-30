@@ -35,8 +35,8 @@ inline const ModelNodePositionEntry *dead_effect_nodes() {
         {0, {0.0f, 0.0f, 0.0f}},
         {4, {0.0f, 0.0f, 0.0f}},
         {6, {0.0f, 0.0f, 0.0f}},
-        {0x19, {0.0f, 0.0f, 0.0f}},
-        {0x31, {0.0f, 0.0f, 0.0f}},
+        {25, {0.0f, 0.0f, 0.0f}},
+        {49, {0.0f, 0.0f, 0.0f}},
         {-1, {0.0f, 0.0f, 0.0f}},
     };
     return boss6_demo11_dead_effect_nodes;
@@ -89,10 +89,10 @@ static const f32 TBoss6Demo11_TYPE1_DEAD_progress_limit = 179.0f;
 
 void TBoss6Demo11_TYPE1_DEAD::run_task() {
     static const FishSpawnEntry fish_spawn_entry_table[4] = {
-        {0x07, 0x2A, 4},
-        {0x47, 0x80, 3},
-        {0x6B, 0x89, 1},
-        {0x8E, 0xB9, 2},
+        {7, 42, 4},
+        {71, 128, 3},
+        {107, 137, 1},
+        {142, 185, 2},
     };
     s32 found;
     s32 i;
@@ -119,25 +119,25 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         play_sound_effect(0x40032E23, 0, 0, 0);
         break;
     }
-    if (timer >= 0x89) {
+    if (timer >= 137) {
         play_persistent_sound(0x4003A424, this, NULL, 0, 0);
     }
     switch (timer) {
     case 14:
         q = &effect_points[4];
-        spawn_particle_effect_with_flags(q, 0x21C, 0x40);
-        spawn_particle_effect_with_flags(q, 0x21D, 0x40);
+        spawn_particle_effect_with_flags(q, 540, 0x40);
+        spawn_particle_effect_with_flags(q, 541, 0x40);
         break;
     case 78:
         q = &effect_points[3];
-        spawn_particle_effect_with_flags(q, 0x21C, 0x40);
-        spawn_particle_effect_with_flags(q, 0x21D, 0x40);
+        spawn_particle_effect_with_flags(q, 540, 0x40);
+        spawn_particle_effect_with_flags(q, 541, 0x40);
         break;
     }
-    if (timer >= 0xB9 && !(timer & 3)) {
+    if (timer >= 185 && !(timer & 3)) {
         q = &effect_points[0];
-        spawn_particle_effect_with_flags(q, 0x13C, 0x40);
-        spawn_particle_effect_with_flags(q, 0x13D, 0x40);
+        spawn_particle_effect_with_flags(q, 316, 0x40);
+        spawn_particle_effect_with_flags(q, 317, 0x40);
     }
     found = 0;
     for (i = 0; i < ARRAY_COUNT(fish_spawn_entry_table); i++) {
@@ -145,7 +145,7 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         if (timer >= t->start && timer < t->end) {
             p = &effect_points[t->point];
             if (emitter == NULL) {
-                emitter = create_particle_emitter(p, 0x21F);
+                emitter = create_particle_emitter(p, 543);
                 if (emitter != NULL) {
                     emitter->set_flags(0x40);
                 }
@@ -162,18 +162,18 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
     }
     switch (timer) {
     case 5:
-    case 0x19:
-    case 0x46:
-    case 0x5F:
-    case 0x6E:
-    case 0x8C:
-    case 0xBE:
-    case 0xFF:
-        start_pad_rumble_all(0xC0, 0xF);
+    case 25:
+    case 70:
+    case 95:
+    case 110:
+    case 140:
+    case 190:
+    case 255:
+        start_pad_rumble_all(0xC0, 15);
         break;
     }
     timer++;
-    if (timer >= 0x101 || plot->get_scene_state() != 3) {
+    if (timer >= 257 || plot->get_scene_state() != 3) {
         queue_destruction();
     }
 }
@@ -182,12 +182,12 @@ void TBoss6Demo11_TYPE1_DEAD::render() { render_fade_model(); }
 
 void TBoss6Demo11_TYPE1_DEAD::render_fade_model() {
     f32 fade;
-    if (timer < 0xBF) {
+    if (timer < 191) {
         fade = 1.0f;
-    } else if (timer >= 0xCC) {
+    } else if (timer >= 204) {
         fade = 0.0f;
     } else {
-        fade = (f32)(0xCC - timer) / 13.0f;
+        fade = (f32)(204 - timer) / 13.0f;
     }
     if (0.0f != fade) {
         if (fade < 1.0f) {

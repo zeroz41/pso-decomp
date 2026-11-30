@@ -100,7 +100,7 @@ s32 TLobby::is_scene_ready() {
         return 0;
     }
     status = TScene::get_status();
-    if ((status >= 0xD) && (status < 0xF)) {
+    if ((status >= 13) && (status < 15)) {
         return 1;
     }
     return 0;

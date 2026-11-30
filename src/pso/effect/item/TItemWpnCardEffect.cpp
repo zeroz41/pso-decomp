@@ -151,20 +151,20 @@ void TItemWpnCardEffect::run_task() {
 #pragma push
 #pragma fp_contract on
 void TItemWpnCardEffect::start_card_effect_flash() {
-    particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 0x1B9, 0x104);
+    particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 441, 0x104);
     if (particles[0] != NULL) {
         ((TParticleCtrl *)particles[0])->set_scale(1.5f, 1.5f);
         if (tint != 0) {
             ((TParticleCtrl *)particles[0])->set_tint_color(tint);
         }
     }
-    spawn_particle_effect(&position, 0x30);
+    spawn_particle_effect(&position, 48);
 }
 #pragma pop
 #pragma push
 #pragma fp_contract on
 void TItemWpnCardEffect::start_card_effect_trail() {
-    particles[2] = create_particle_emitter(&position, 0x1B6);
+    particles[2] = create_particle_emitter(&position, 438);
     if (particles[2] != NULL) {
         ((TParticleCtrl *)(particles[2]))->set_tint_color(-0x78);
     }
@@ -292,7 +292,7 @@ void TItemWeaponGuardianna::emit_marker_effects() {
     }
 }
 void TItemWeaponGuardianna::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->particle = 0x176;
+    desc->particle = 374;
     desc->hit_effect = start_guardianna_hit_card;
     desc->wall_effect = start_guardianna_wall_card;
 }

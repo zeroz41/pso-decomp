@@ -77,8 +77,8 @@ void advance_network_wait_icon(void) {
 
     frame = network_wait_icon_frame + 1;
     network_wait_icon_frame = frame;
-    if (frame >= 0x1E) {
-        network_wait_icon_frame = frame - 0x1E;
+    if (frame >= 30) {
+        network_wait_icon_frame = frame - 30;
     }
 }
 

@@ -107,33 +107,33 @@ void TTecZonde::run_task() {
         scale = 0.5f;
         switch (band) {
         case 0:
-            new TTecZondeEff(tl_07, &segs[0].start, &segs[0].dir, 0x14000000, 0x14, segs[0].len, 0.5f);
+            new TTecZondeEff(tl_07, &segs[0].start, &segs[0].dir, 0x14000000, 20, segs[0].len, 0.5f);
             break;
         case 1:
             scale *= 1.2f;
-            new TTecZondeEff(tl_07, &segs[0].start, &segs[0].dir, 0x14000000, 0x14, segs[0].len, scale);
+            new TTecZondeEff(tl_07, &segs[0].start, &segs[0].dir, 0x14000000, 20, segs[0].len, scale);
             break;
         case 2:
             scale *= 1.4f;
-            new TTecZondeEff(tl_07, &segs[0].start, &segs[0].dir, 0x14000000, 0x14, segs[0].len, scale);
+            new TTecZondeEff(tl_07, &segs[0].start, &segs[0].dir, 0x14000000, 20, segs[0].len, scale);
             break;
         case 3:
             for (j = 0; j < 3; j++) {
-                new TTecZondeEff(tl_07, &segs[j].start, &segs[j].dir, 0x14000000, 0x14, segs[j].len, 0.5f);
+                new TTecZondeEff(tl_07, &segs[j].start, &segs[j].dir, 0x14000000, 20, segs[j].len, 0.5f);
             }
             break;
         case 4:
             scale *= 1.4f;
             for (k = 0; k < 3; k++) {
-                new TTecZondeEff(tl_07, &segs[k].start, &segs[k].dir, 0x14000000, 0x14, segs[k].len, scale);
+                new TTecZondeEff(tl_07, &segs[k].start, &segs[k].dir, 0x14000000, 20, segs[k].len, scale);
             }
             break;
         case 5:
             for (l = 0; l < ARRAY_COUNT(segs); l++) {
                 if (l == 0) {
-                    new TTecZondeEff(tl_07, &segs[l].start, &segs[l].dir, 0x14000000, 0x14, segs[l].len, 5.0f);
+                    new TTecZondeEff(tl_07, &segs[l].start, &segs[l].dir, 0x14000000, 20, segs[l].len, 5.0f);
                 } else {
-                    new TTecZondeEff(tl_07, &segs[l].start, &segs[l].dir, 0x14000000, 0x14, segs[l].len, 0.5f);
+                    new TTecZondeEff(tl_07, &segs[l].start, &segs[l].dir, 0x14000000, 20, segs[l].len, 0.5f);
                 }
             }
             break;

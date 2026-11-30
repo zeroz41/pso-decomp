@@ -135,17 +135,17 @@ void TCheckMemoryCard::create_card_message(s32 kind, s32 sel, s32 sub_entry, s32
     sub_text = 0;
 
     if (use_main_ctrl != 0) {
-        entry = 0x6E;
+        entry = 110;
     }
     if (get_previous_main_phase() == MAIN_PHASE_ONLINE) {
         entry = check_memory_card_text[kind].keyboard_entry;
     }
     text = get_localized_text_entry(group, entry);
     if (sub_entry >= 0) {
-        sub_text = get_localized_text_entry(0x1C, sub_entry);
+        sub_text = get_localized_text_entry(28, sub_entry);
     }
     if (alt_sub_entry >= 0) {
-        sub_text = get_localized_text_entry(0x1C, alt_sub_entry);
+        sub_text = get_localized_text_entry(28, alt_sub_entry);
     }
     create_message_and_menu(text, sel, sub_text, 0);
 }
@@ -188,13 +188,13 @@ void TCheckMemoryCard::create_message_and_menu(const char *text, s32 sel, const 
     }
     entry_text = first_entry;
     if (first_entry == 0) {
-        entry_text = TWindowSubStatusDisp::get_message_10(0x5B);
+        entry_text = TWindowSubStatusDisp::get_message_10(91);
     }
     menu_window->add_text_entry(entry_text, 5, 0);
     if (sel != -2) {
         entry_text = second_entry;
         if (second_entry == 0) {
-            entry_text = TWindowSubStatusDisp::get_message_10(0x5C);
+            entry_text = TWindowSubStatusDisp::get_message_10(92);
         }
         menu_window->add_text_entry(entry_text, 5, 1);
     }
@@ -289,16 +289,16 @@ void TCheckMemoryCard::enter_prompt_state() {
     const char *first_entry;
 
     if (get_previous_main_phase() == MAIN_PHASE_ONLINE) {
-        text = get_message_text(0xA);
-        first_entry = get_message_text(0xE);
+        text = get_message_text(10);
+        first_entry = get_message_text(14);
         recreate_message_and_menu(text, -2, first_entry, 0);
         return;
     }
-    text = get_message_text(0x62);
-    first_entry = get_message_text(0xE);
+    text = get_message_text(98);
+    first_entry = get_message_text(14);
     if (status & 0x20) {
-        text = get_message_text(0x6D);
-        first_entry = get_message_text(0xE);
+        text = get_message_text(109);
+        first_entry = get_message_text(14);
     }
     recreate_message_and_menu(text, -2, first_entry, 0);
 }

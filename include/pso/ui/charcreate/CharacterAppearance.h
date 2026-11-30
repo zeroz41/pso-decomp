@@ -8,7 +8,7 @@ struct NJS_OBJECT;
 // The player's visual record (same 0x50-byte layout as disp_data_part2 in TPlyDispData.h, whose
 // names nameColor/extraModel/version follow).
 struct CharacterAppearanceFields {
-    char name[0x10];
+    char name[16];
     u8 pad_10[0x18 - 0x10];
     u32 nameColor;
     u8 extraModel;

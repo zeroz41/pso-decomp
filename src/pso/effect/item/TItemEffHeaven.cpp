@@ -22,11 +22,11 @@ void TItemEffHeaven::run_task() {
         }
     }
     if (frame == 0) {
-        emitters[0] = spawn_continuous_particle_effect_with_flags(&position, 0x13B, 0x40);
+        emitters[0] = spawn_continuous_particle_effect_with_flags(&position, 315, 0x40);
     }
     if (frame == 15) {
         play_sound_effect(0x4002A408, &position, 0, 0);
-        emitters[1] = spawn_continuous_particle_effect_with_flags(&position, 0x134, 0x40);
+        emitters[1] = spawn_continuous_particle_effect_with_flags(&position, 308, 0x40);
         rise_speed = 200.0f;
     }
     if (frame >= 15 && frame < 25) {
@@ -46,7 +46,7 @@ void TItemEffHeaven::run_task() {
         }
     }
     if (frame == 20) {
-        emitters[2] = spawn_continuous_particle_effect_with_flags(&position, 0x139, 0x40);
+        emitters[2] = spawn_continuous_particle_effect_with_flags(&position, 313, 0x40);
     }
     if (frame == 40) {
         TParticleCtrl::release(emitters[2]);

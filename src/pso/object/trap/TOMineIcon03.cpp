@@ -19,8 +19,8 @@ const char *mine_icon03_name = "TOMineIcon03";
 void TOMineIcon03::vfunc_84() {  }
 
 void TOMineIcon03::spawn_blast_particle() {
-    spawn_particle_effect(&body_center, 0x8D);
-    spawn_particle_effect(&body_center, 0x8D);
+    spawn_particle_effect(&body_center, 141);
+    spawn_particle_effect(&body_center, 141);
 }
 
 void *TOMineIcon03::create(ObjectSetData *set_data) {

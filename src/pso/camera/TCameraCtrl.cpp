@@ -644,22 +644,22 @@ void TCameraCtrl::set_shake_preset(s32 preset) {
     if (camera_ctrl_instance != NULL) {
         switch (preset) {
         case 0:
-            camera_ctrl_instance->shake_timer = 0x14;
+            camera_ctrl_instance->shake_timer = 20;
             camera = camera_ctrl_instance;
             camera->shake_amplitude = 0.0175f;
-            start_pad_rumble_all(0x60, 0x14);
+            start_pad_rumble_all(0x60, 20);
             return;
         case 1:
-            camera_ctrl_instance->shake_timer = 0x1E;
+            camera_ctrl_instance->shake_timer = 30;
             camera = camera_ctrl_instance;
             camera->shake_amplitude = 0.175f;
-            start_pad_rumble_all(0xA0, 0x1E);
+            start_pad_rumble_all(0xA0, 30);
             return;
         case 2:
-            camera_ctrl_instance->shake_timer = 0x1E;
+            camera_ctrl_instance->shake_timer = 30;
             camera = camera_ctrl_instance;
             camera->shake_amplitude = 0.05f;
-            start_pad_rumble_all(0xE0, 0x1E);
+            start_pad_rumble_all(0xE0, 30);
             break;
         }
     }
@@ -1037,7 +1037,7 @@ void TCameraCtrl::init_default_view() {
     CameraViewParams view;
     TCameraCtrl::camera_mode = 0;
     TCameraCtrl::set_target_coords(0, 0);
-    TCameraCtrl::set_target(0x280, 0x1E0);
+    TCameraCtrl::set_target(640, 480);
     view.screen.projection.center_x = 320.0f;
     view.screen.projection.center_y = 240.0f;
     view.screen.viewport_width = 640.0f;
@@ -1059,7 +1059,7 @@ void TCameraCtrl::reset_default_view() {
     CameraViewParams view;
     TCameraCtrl::camera_mode = 0;
     TCameraCtrl::set_target_coords(0, 0);
-    TCameraCtrl::set_target(0x280, 0x1E0);
+    TCameraCtrl::set_target(640, 480);
     TCameraCtrl::set_fullscreen_viewport();
     TCameraCtrl::reset_viewport_scissor();
     init_ninja_camera(&ninja_camera);
@@ -1153,7 +1153,7 @@ void TCameraCtrl::restore_full_screen_view() {
         TCameraCtrl::saved_view_params.copy_view_state(&TCameraCtrl::view_params);
         set_screen_center(320.0f, 240.0f);
         GXSetScissorBoxOffset(0, 0);
-        GXSetScissor(0, 0, 0x280, 0x1E0);
+        GXSetScissor(0, 0, 640, 480);
         TCameraCtrl::view_offset_active = 0;
     }
 }
@@ -1225,30 +1225,30 @@ void TCameraCtrl::set_split_viewport(s32 views, s32 view) {
         break;
     case 2:
         TCameraCtrl::set_target_coords(0, 0);
-        TCameraCtrl::set_target(0x280, 0xF0);
+        TCameraCtrl::set_target(640, 240);
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         if (view == 0) {
-            GXSetScissor(0, 0x6A, 0x280, 0xF0);
-            GXSetScissorBoxOffset(0, 0x6A);
+            GXSetScissor(0, 106, 640, 240);
+            GXSetScissorBoxOffset(0, 106);
         } else {
-            GXSetScissor(0, 0x74, 0x280, 0xF0);
-            GXSetScissorBoxOffset(0, -0x7C);
+            GXSetScissor(0, 116, 640, 240);
+            GXSetScissorBoxOffset(0, -124);
         }
         break;
     case 3:
         if (view != 2) {
             TCameraCtrl::set_target_coords(320.0f * (f32)(view % 2), 240.0f * (f32)(view / 2));
-            TCameraCtrl::set_target(0x140, 0xF0);
+            TCameraCtrl::set_target(320, 240);
         } else {
-            TCameraCtrl::set_target_coords(0xA0, 0xF0);
-            TCameraCtrl::set_target(0x140, 0xF0);
+            TCameraCtrl::set_target_coords(160, 240);
+            TCameraCtrl::set_target(320, 240);
         }
         GXSetViewport(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height, 0.0f, 1.0f);
         GXSetScissor(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height);
         break;
     case 4:
         TCameraCtrl::set_target_coords(320.0f * (f32)(view % 2), 240.0f * (f32)(view / 2));
-        TCameraCtrl::set_target(0x140, 0xF0);
+        TCameraCtrl::set_target(320, 240);
         GXSetViewport(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height, 0.0f, 1.0f);
         GXSetScissor(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height);
         break;
@@ -1260,7 +1260,7 @@ void TCameraCtrl::set_split_viewport(s32 views, s32 view) {
 
 void TCameraCtrl::set_fullscreen_viewport() {
     TCameraCtrl::set_target_coords(0, 0);
-    TCameraCtrl::set_target(0x280, 0x1E0);
+    TCameraCtrl::set_target(640, 480);
     GXSetViewport(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height, 0.0f, 1.0f);
     GXSetScissor(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height);
     GXSetScissorBoxOffset(0, 0);

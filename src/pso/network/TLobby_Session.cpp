@@ -103,7 +103,7 @@ void G_SendGuildCard_6x06::send_to(u32 client) {
 GuildCardEntry *TWindowSubComCard::get_own_guild_card() { return own_guild_card; }
 
 G_SendGuildCard_6x06::G_SendGuildCard_6x06() {
-    header.subcommand = 6;
+    header.subcommand = 0x06;
     header.size = sizeof(G_SendGuildCard_6x06) / 4;
 }
 
@@ -282,7 +282,7 @@ GuildCardEntry *TWindowSubComCard::get_card_slot(s32 index) {
     if (index < 0) {
         return NULL;
     }
-    if (index >= 0x1C) {
+    if (index >= 28) {
         return NULL;
     }
     cards = TAdSinglePlyChrSelectGC::get_state()->tags.entries;
@@ -308,32 +308,32 @@ void TLobby::collect_active_card_ids() {
         i++;
         n++;
         card++;
-    } while (i < 0x1c);
+    } while (i < 28);
     self->count = n;
-    for (i = n; i < 0x1e; i++) {
+    for (i = n; i < 30; i++) {
         *p++ = 0;
     }
 }
 
 void TLobby::send_status_packet() {
-    char lobby[0x84];
+    char lobby[132];
 
     ((TLobby *)lobby)->collect_active_card_ids();
     protocol_instance->send_c6_packet((TBlockedSenders *)lobby);
 }
 
 s32 TWindowSubComCard::init_card() {
-    return has_free_card_slot(TWindowSubComCard::get_card_slot(0), 0x1C);
+    return has_free_card_slot(TWindowSubComCard::get_card_slot(0), 28);
 }
 
 void TWindowSubComCard::remove_entry(s32 index) {
     GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
-    remove_guild_card_entry(index, cards, 0x1C);
+    remove_guild_card_entry(index, cards, 28);
 }
 
 s32 TWindowSubComCard::scroll_list(GuildCardEntry *card) {
     GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
-    return update_matching_card_slot(static_cast<GuildCardSlotBase *>(card), static_cast<GuildCardSlotBase *>(cards), 0x1C);
+    return update_matching_card_slot(static_cast<GuildCardSlotBase *>(card), static_cast<GuildCardSlotBase *>(cards), 28);
 }
 
 void TWindowSubComCard::handle_press_a(GuildCardEntry *card, s32 id) {
@@ -371,5 +371,5 @@ void TWindowSubComCard::update_press(s32 index) {
 
 void TWindowSubComCard::select_card_entry(GuildCardEntry *card) {
     GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
-    replace_matching_card(static_cast<GuildCardSlotBase *>(card), static_cast<GuildCardSlotBase *>(cards), 0x1C);
+    replace_matching_card(static_cast<GuildCardSlotBase *>(card), static_cast<GuildCardSlotBase *>(cards), 28);
 }

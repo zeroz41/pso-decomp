@@ -84,9 +84,9 @@ void TWindowMakeTeam::run_task() {
         }
         break;
     case 3: {
-        TKeyBoardControl *kb = new TKeyBoardControl(this, 0xE, 0, 4, local_client_id);
+        TKeyBoardControl *kb = new TKeyBoardControl(this, 14, 0, 4, local_client_id);
         keyboard = kb;
-        keyboard->set_sub_position((u8 *)(get_window_layout_position(0xCB)));
+        keyboard->set_sub_position((u8 *)(get_window_layout_position(203)));
         keyboard->set_depth(38500.0f);
         keyboard->set_composer_flag62_bit4();
         keyboard->set_text(name);
@@ -110,9 +110,9 @@ void TWindowMakeTeam::run_task() {
         }
         break;
     case 5: {
-        TKeyBoardControl *kb = new TKeyBoardControl(this, 0x10, 0, 0, local_client_id);
+        TKeyBoardControl *kb = new TKeyBoardControl(this, 16, 0, 0, local_client_id);
         keyboard = kb;
-        keyboard->set_sub_position((u8 *)(get_window_layout_position(0xCC)));
+        keyboard->set_sub_position((u8 *)(get_window_layout_position(204)));
         keyboard->set_depth(38500.0f);
         keyboard->set_text(comment);
         m_menu->set_entry_string_by_id(NULL, 1);
@@ -169,11 +169,11 @@ TWindowMenuInfomation *TWindowMakeTeam::create_menu() {
     TWindowMenuInfomation *information_counter_window;
 
     information_counter_window = create_information_counter_window(5);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(0x4D), 0, 0);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(0x4E), 0, 1);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(0x4F), 0, 2);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(0x50), 0, 3);
-    information_counter_window->add_text_entry(TWindowSubStatusDisp::get_message_10(0x51), 4);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(77), 0, 0);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(78), 0, 1);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(79), 0, 2);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(80), 0, 3);
+    information_counter_window->add_text_entry(TWindowSubStatusDisp::get_message_10(81), 4);
     return information_counter_window;
 }
 
@@ -239,7 +239,7 @@ void TWindowMakeTeam::set_state(s32 state) {
         return;
     case 4:
         this->flags = (u8) (this->flags | 1);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
 }
@@ -262,10 +262,10 @@ s32 TWindowMakeTeam::is_enabled() {
 }
 
 const char *TWindowMakeTeam::get_mode_label(s8 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 0x110);
+    return TWindowSubStatusDisp::get_message_10(index + 272);
 }
 
 const char *TWindowMakeTeam::get_value_label(s8 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 0x113);
+    return TWindowSubStatusDisp::get_message_10(index + 275);
 }
 

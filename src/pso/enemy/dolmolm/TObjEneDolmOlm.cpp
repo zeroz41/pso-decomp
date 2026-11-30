@@ -75,22 +75,22 @@
 
 extern const f64 dolmolm_radians_to_angle[];
 
-__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01_wola_body_nj[0x14] ATTRIBUTE_ALIGN(4) = "abgc01_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01l_wola_body_nj[0x15] ATTRIBUTE_ALIGN(4) = "abgc01l_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[0x1D] ATTRIBUTE_ALIGN(4) = "atack_l_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[0x1D] ATTRIBUTE_ALIGN(4) = "atack_r_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[0x1C] ATTRIBUTE_ALIGN(4) = "damage_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[0x1A] ATTRIBUTE_ALIGN(4) = "dead_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[0x1B] ATTRIBUTE_ALIGN(4) = "odori_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[0x1A] ATTRIBUTE_ALIGN(4) = "wait_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[0x1B] ATTRIBUTE_ALIGN(4) = "wait2_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[0x1A] ATTRIBUTE_ALIGN(4) = "wake_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[0x1A] ATTRIBUTE_ALIGN(4) = "walk_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_bml_filename[0x1C] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body.bml";
-__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[0x17] ATTRIBUTE_ALIGN(4) = "lo_abgc01_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[0x18] ATTRIBUTE_ALIGN(4) = "lo_abgc01l_wola_body.nj";
-__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_low_bml_filename[0x20] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body_low.bml";
-__declspec(section ".rodata") extern const char dolm_olm_class_name_string[0xF] ATTRIBUTE_ALIGN(4) = "TObjEneDolmOlm";
+__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01_wola_body_nj[20] ATTRIBUTE_ALIGN(4) = "abgc01_wola_body.nj";
+__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01l_wola_body_nj[21] ATTRIBUTE_ALIGN(4) = "abgc01l_wola_body.nj";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) = "atack_l_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) = "atack_r_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[28] ATTRIBUTE_ALIGN(4) = "damage_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "dead_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "odori_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wait_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "wait2_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wake_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "walk_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_bml_filename[28] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body.bml";
+__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[23] ATTRIBUTE_ALIGN(4) = "lo_abgc01_wola_body.nj";
+__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[24] ATTRIBUTE_ALIGN(4) = "lo_abgc01l_wola_body.nj";
+__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_low_bml_filename[32] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body_low.bml";
+__declspec(section ".rodata") extern const char dolm_olm_class_name_string[15] ATTRIBUTE_ALIGN(4) = "TObjEneDolmOlm";
 
 const char *dolmolm_model_names[3] = {
     dolmolm_model_name_abgc01_wola_body_nj, dolmolm_model_name_abgc01l_wola_body_nj, NULL,
@@ -217,21 +217,21 @@ void TObjEneDolmOlm::load_shared_resources() {
     dolm_olm_left_attack_samples = new SampledMotionPoints(2, 0.0f, 20.0f, 0.8f);
     dolm_olm_right_attack_samples = new SampledMotionPoints(2, 0.0f, 20.0f, 0.8f);
     set_motion_packed_rotation();
-    dolm_olm_left_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models->model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 0x1C, 0x1D);
-    dolm_olm_right_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models->model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 0x14, 0x15);
+    dolm_olm_left_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models->model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 28, 29);
+    dolm_olm_right_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models->model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
     clear_motion_packed_rotation();
     dolm_olm_combat_stat_id_pair = new player_stats *[2];
     dolm_olm_shared_handler_ids = new AttackParams *[2];
     dolm_olm_registered_object_ids = new ActorParamBlock *[2];
     dolm_olm_behavior_params_by_variant = new DolmOlmBehaviorParams *[2];
-    dolm_olm_combat_stat_id_pair[0] = register_boss(0x4F);
-    dolm_olm_combat_stat_id_pair[1] = register_boss(0x50);
-    dolm_olm_shared_handler_ids[0] = dispatch_shared_handler_b(0x54);
-    dolm_olm_shared_handler_ids[1] = dispatch_shared_handler_b(0x55);
-    dolm_olm_registered_object_ids[0] = register_object(0x4E);
-    dolm_olm_registered_object_ids[1] = register_object(0x4F);
-    dolm_olm_behavior_params_by_variant[0] = (DolmOlmBehaviorParams *)dispatch_shared_handler_a(0x4E);
-    dolm_olm_behavior_params_by_variant[1] = (DolmOlmBehaviorParams *)dispatch_shared_handler_a(0x4F);
+    dolm_olm_combat_stat_id_pair[0] = register_boss(79);
+    dolm_olm_combat_stat_id_pair[1] = register_boss(80);
+    dolm_olm_shared_handler_ids[0] = dispatch_shared_handler_b(84);
+    dolm_olm_shared_handler_ids[1] = dispatch_shared_handler_b(85);
+    dolm_olm_registered_object_ids[0] = register_object(78);
+    dolm_olm_registered_object_ids[1] = register_object(79);
+    dolm_olm_behavior_params_by_variant[0] = (DolmOlmBehaviorParams *)dispatch_shared_handler_a(78);
+    dolm_olm_behavior_params_by_variant[1] = (DolmOlmBehaviorParams *)dispatch_shared_handler_a(79);
     dolm_olm_effect_render_state = 0;
     {
         s16 ids[2] = { 69, 79 };
@@ -476,7 +476,7 @@ void TObjEneDolmOlm::beast_update_appear() {
 }
 void TObjEneDolmOlm::select_post_attack_mode() {
     if (random_ratio() < retreat_chance) {
-        mode = 0xA;
+        mode = 10;
         phase = 0;
     }
 }
@@ -512,7 +512,7 @@ void TObjEneDolmOlm::update_retreat() {
             }
             advance_animation();
             play_sound_effect(remap_sound_for_area(0x4003B205), &position, 0, 0);
-            if (horizontal_distance_squared(&move_destination, &position) < 0.00001f || is_actor_cadence_frame(0x1E)) {
+            if (horizontal_distance_squared(&move_destination, &position) < 0.00001f || is_actor_cadence_frame(30)) {
                 if (select_enemy_destination(this, v, 1) != 0) {
                     copy_position_if_valid(this, body_center);
                 }
@@ -612,9 +612,9 @@ void TObjEneDolmOlm::update_special_attack() {
             subtract_vector(&v, &body_center);
             if (turn_toward_direction(movementParameters->turn_speed, &v) < dolm_olm_behavior_params_by_variant[variant]->special_angle) {
                 phase = 3;
-                requested_action = 0xC;
+                requested_action = 12;
                 play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
-                spawn_particle_effect(&position, 0x20E);
+                spawn_particle_effect(&position, 526);
             }
         } else {
             requested_action = phase = 2;
@@ -708,7 +708,7 @@ void TObjEneDolmOlm::run_move_action() {
             requested_action = 7;
         } else {
             mode = 2;
-            requested_action = 0xA;
+            requested_action = 10;
         }
         clear_actor_flags(0x04040000U);
         clear_player_status_flag(0, 0x0A000000U);
@@ -749,7 +749,7 @@ void TObjEneDolmOlm::run_attack_action() {
             requested_action = 7;
         } else {
             mode = 2;
-            requested_action = 0xA;
+            requested_action = 10;
         }
         clear_actor_flags(0x04040000);
         clear_player_status_flag(0, 0x0A000000);
@@ -777,7 +777,7 @@ void TObjEneDolmOlm::run_attack_action() {
             }
         }
         if (start_special == 1) {
-            mode = 0xB;
+            mode = 11;
             phase = 0;
             set_actor_flags(0x200000);
             clear_actor_flags(0x04040000);
@@ -823,16 +823,16 @@ void TObjEneDolmOlm::apply_variant() {
     if (variant < 1) {
         subtype = 0;
         variant = 0;
-        set_param(0x40);
+        set_param(64);
     } else {
         subtype = 2;
         variant = 1;
-        set_param(0x41);
+        set_param(65);
     }
     load_params_from_table(variant);
     set_motion_packed_rotation();
-    dolm_olm_left_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models[variant].model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 0x1C, 0x1D);
-    dolm_olm_right_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models[variant].model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 0x14, 0x15);
+    dolm_olm_left_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models[variant].model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 28, 29);
+    dolm_olm_right_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models[variant].model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
     clear_motion_packed_rotation();
     retreat_chance = 0.3f + parameters[2];
     special_attack_chance = 0.3f + parameters[3];
@@ -883,8 +883,8 @@ void TObjEneDolmOlm::spawn_death_effect() {
     rotate_vector_by_matrix(0, &stack, &stack);
     pop_matrix();
     vec3_add_to(&stack, &position);
-    spawn_ground_effect(&stack, 0x23);
-    spawn_dead_spot_kind1_scale7_5(&stack, 0xF);
+    spawn_ground_effect(&stack, 35);
+    spawn_dead_spot_kind1_scale7_5(&stack, 15);
 }
 void TObjEneDolmOlm::play_alert_sound() {
     play_sound_effect(remap_sound_for_area(0x4003AD00), &position, 0, 0);
@@ -913,20 +913,20 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
             if (actor_frame_tick % 5 == 0) {
                 play_ground_landing_sound(&position);
             }
-            e = spawn_particle_effect(&hit->contact[2].point, 0x49);
+            e = spawn_particle_effect(&hit->contact[2].point, 73);
             if (e != NULL) {
                 attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
             }
-            spawn_particle_effect(&hit->contact[2].point, 0xA4);
+            spawn_particle_effect(&hit->contact[2].point, 164);
         } else if (hit->hit_mask & 2) {
             if (actor_frame_tick % 10 == 0) {
                 play_ground_landing_sound(&position);
             }
-            e = spawn_particle_effect(&hit->contact[3].point, 0x49);
+            e = spawn_particle_effect(&hit->contact[3].point, 73);
             if (e != NULL) {
                 attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
             }
-            spawn_particle_effect(&hit->contact[3].point, 0xA4);
+            spawn_particle_effect(&hit->contact[3].point, 164);
         }
         floor_flags = hit->contact->flags;
         if (floor_flags & 0x4000) {

@@ -70,7 +70,7 @@ void TWindowMenu::update_cursor_pos() {
 s16 TWindowMenu::get_cursor_pos() { return selected_row; }
 
 void TWindowShortListCtrl::set_card_window_flags(s32 client_id, s32 page) {
-    ::set_card_window_flags(client_id, (s32)(page << 0x10), (s32)0xFFFCFFFF);
+    ::set_card_window_flags(client_id, (s32)(page << 16), (s32)0xFFFCFFFF);
 }
 
 TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TObject(parent) {
@@ -338,7 +338,7 @@ void TWindowShortListCtrl::refresh_technique_rows(saddr tech_window, const NJS_P
     s16 *order = get_character_save_record(client_id)->short_list_order;
     cur = ((TWindowMenu *)tech_window)->get_cursor_pos();
     ((TWindowMenu *)tech_window)->reset_entries();
-    for (i = 0; i < 0x13; i++) {
+    for (i = 0; i < 19; i++) {
         TWindowSubTechnique::draw_technique_row(order[i], client_id, tech_window);
     }
     ((TWindowMenu *)tech_window)->set_scroll_target(pos->x, pos->y);

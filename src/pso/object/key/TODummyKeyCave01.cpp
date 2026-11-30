@@ -60,7 +60,7 @@ void TODummyKeyCave01::run_task() {
     if (check_demo_mode() == 1) {
         clear_actor_flags(0x08000000);
     }
-    if (this->id < 0x100) {
+    if (this->id < 256) {
         st = is_current_floor_switch_set(this->id);
         if (st != this->switch_state) {
             this->switch_state = st;
@@ -155,7 +155,7 @@ void TODummyKeyCave01::render() {
 void TODummyKeyCave01::init_from_set_data() {
     spins = 0;
     id = set_params[0];
-    if (id < 0x100) {
+    if (id < 256) {
         switch_state = is_current_floor_switch_set(id);
     } else {
         id = 0xFFFF;

@@ -82,5 +82,5 @@ void build_6x75_update_quest_flag_dc(G_UpdateQuestFlag_V3_BB_6x75 *packet) {
 }
 
 
-char offline_quest_filename_buffer_a[0x20];
-char offline_quest_filename_buffer_b[0x20];
+char offline_quest_filename_buffer_a[32];
+char offline_quest_filename_buffer_b[32];

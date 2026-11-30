@@ -43,9 +43,9 @@ s32 get_player_action_motion_count() {
     selector = get_player_action_provider_selector();
     switch (selector) {
     case 0:
-        return 0x38;
+        return 56;
     case 1:
-        return 0x10;
+        return 16;
     default:
         return 0;
     }
@@ -130,7 +130,7 @@ void free_player_motion_directory() {
 }
 
 s32 copy_player_motion_directory() {
-    if (player_motion_archive->get_chunk_count() >= 0x258) {
+    if (player_motion_archive->get_chunk_count() >= 600) {
         return 0;
     }
     memcpy(player_motion_directory, player_motion_archive->get_header(), player_motion_directory_size);

@@ -4,17 +4,17 @@
 #include "types.h"
 
 struct PhoneNumber {
-    char number[0x20];
+    char number[32];
 };
 
 // A dial-up account (the login fields of a network settings entry); load_network_configs fills three of them, [2] is the modem account.
 struct AccountEntry {
-    char login_user[0x80];
-    char login_password[0x20];
+    char login_user[128];
+    char login_password[32];
     PhoneNumber phone[3]; /* dial-up numbers (get_modem_phone_number, connect_modem) */
-    char mail_address[0x40];
-    char mail_server[0x40];
-    char pop_server[0x40];
+    char mail_address[64];
+    char mail_server[64];
+    char pop_server[64];
     u32 dns1; /* primary DNS server address (set_dns_servers) */
     u32 dns2; /* secondary DNS server address */
     s32 valid;
@@ -29,10 +29,10 @@ struct NetworkConfig {
     s32 dns_server1;
     s32 dns_server2;
     s32 gateway;
-    char dhcp_hostname[0x20];
-    char domain[0x40];
-    char ppp_user[0x80];
-    char ppp_password[0x20];
+    char dhcp_hostname[32];
+    char domain[64];
+    char ppp_user[128];
+    char ppp_password[32];
     u16 proxy_port;
     s32 valid; /* 1 once load_network_configs read the settings */
 };

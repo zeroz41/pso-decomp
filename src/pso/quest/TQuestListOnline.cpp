@@ -136,12 +136,12 @@ void TQuestListOnline::build_list_window() {
     if (sequence->is_message_ready()) {
         if (list_window == NULL) {
             id = player->get_entity_id();
-            list_window = create_item_list_window(get_guild_text(0), 0x40, id);
+            list_window = create_item_list_window(get_guild_text(0), 64, id);
         } else {
             list_window->reset_list();
         }
         if (quest_list_online_quest_list_buffer != NULL && quest_list_online_quest_list_buffer->header.flags == 0) {
-            set_state(0xB);
+            set_state(11);
             return;
         }
         if (quest_list_online_quest_list_buffer != NULL) {
@@ -149,16 +149,16 @@ void TQuestListOnline::build_list_window() {
                 entry = (QuestListEntry *)((u8 *)&quest_list_online_quest_list_buffer->entries + off);
                 switch (entry->tag.m_tag1) {
                 case 0:
-                    list_window->add_list_entry(0x2C, entry->name, i);
+                    list_window->add_list_entry(44, entry->name, i);
                     break;
                 case 1:
-                    list_window->add_list_entry(0x17, entry->name, i);
+                    list_window->add_list_entry(23, entry->name, i);
                     break;
                 case 2:
-                    list_window->add_list_entry(0x31, entry->name, i);
+                    list_window->add_list_entry(49, entry->name, i);
                     break;
                 default:
-                    list_window->add_list_entry(0x17, entry->name, i);
+                    list_window->add_list_entry(23, entry->name, i);
                     break;
                 }
             }
@@ -166,7 +166,7 @@ void TQuestListOnline::build_list_window() {
         }
         if (description_window == NULL) {
             WindowSize size = online_description_window_size;
-            description_window = TWindowMessage::create(get_window_layout_position(0x2D), size.dimensions, 1);
+            description_window = TWindowMessage::create(get_window_layout_position(45), size.dimensions, 1);
             description_window->append_line(quest_list_online_quest_list_buffer->entries[0].short_description, (int)0x80);
         } else {
             description_window->append_line(quest_list_online_quest_list_buffer->entries[0].short_description, (int)0x80);
@@ -181,7 +181,7 @@ void TQuestListOnline::show_info_window() {
     if (info_window == NULL) {
         WindowSize size = online_info_window_size;
         entity_id = player->get_entity_id();
-        info_window = TWindowMessage::create(get_window_layout_position(0x2E), size.dimensions, 1, entity_id);
+        info_window = TWindowMessage::create(get_window_layout_position(46), size.dimensions, 1, entity_id);
         info_window->set_depth(37000.0f);
         if (TCameraCtrl::get_camera_id() >= 2) {
             info_window->set_position_xy(0.75f, 0.75f);
@@ -230,20 +230,20 @@ void TQuestListOnline::handle_list_selection() {
             }
             list_window->close();
             list_window = NULL;
-            set_state(0xC);
+            set_state(12);
             selection_stage++;
             return;
         } else if (selection_stage == 1) {
             s32 idx = list_window->get_cursor_value();
             __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&selected_entry.tag, &quest_list_online_quest_list_buffer->entries[idx].tag);
             TLobby::protocol_instance->send_info(selected_entry.tag);
-            set_state(0xC);
+            set_state(12);
             selection_stage++;
             return;
         } else if (selection_stage == 2) {
             if (confirm_window == NULL) {
                 s32 id = player->get_entity_id();
-                confirm_window = create_yes_no_window(get_window_layout_position(0x2B), id, NULL, NULL);
+                confirm_window = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
                 confirm_window->set_position_xy(get_scale(), get_scale());
                 if (sequence != NULL) {
                     sequence->display_guild_message(5, 1);
@@ -287,7 +287,7 @@ void TQuestListOnline::handle_quest_confirm() {
         if (v == 0) {
             if (check_party_gathered() == 1) {
                 if (this->sequence != NULL) {
-                    sequence->display_guild_message(0x14, 1);
+                    sequence->display_guild_message(20, 1);
                 }
                 TLobby::protocol_instance->send_action(selected_entry, 0, "", "");
                 this->confirm_window->queue_destruction();
@@ -304,11 +304,11 @@ void TQuestListOnline::handle_quest_confirm() {
                     this->list_window->queue_destruction();
                     this->list_window = NULL;
                 }
-                set_state(0xC);
+                set_state(12);
                 return;
             }
             if (this->sequence != NULL) {
-                sequence->display_guild_message(0x10, 1);
+                sequence->display_guild_message(16, 1);
             }
             ((TWindowMenu *)(this->confirm_window))->clear_flag_and_release();
             return;
@@ -327,7 +327,7 @@ void TQuestListOnline::handle_quest_confirm() {
             selection_stage = n - 1;
             close_windows();
             if (this->sequence != NULL) {
-                sequence->display_guild_message(0x19, 1);
+                sequence->display_guild_message(25, 1);
             }
             set_state(1);
             return;
@@ -347,7 +347,7 @@ void TQuestListOnline::handle_quest_confirm() {
         selection_stage = n - 1;
         close_windows();
         if (this->sequence != NULL) {
-            sequence->display_guild_message(0x19, 1);
+            sequence->display_guild_message(25, 1);
         }
         set_state(1);
     }

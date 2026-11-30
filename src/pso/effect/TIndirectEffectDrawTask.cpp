@@ -98,7 +98,7 @@ void TIndirectEffectDrawTask::setup_projection_tex_matrix() {
 }
 
 void TIndirectEffectDrawTask::store_record(IndirectDrawRecord *record) {
-    if (entry_count < 0x10) {
+    if (entry_count < 16) {
         entries[entry_count] = *record;
     }
 }
@@ -161,7 +161,7 @@ TIndirectEffectDrawTask::TIndirectEffectDrawTask(TObject *parent) : TObject(pare
     entry_count = 0;
     entries = (IndirectDrawRecord *)::operator new[](16 * sizeof(IndirectDrawRecord));
     if (entries != NULL) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             clear_draw_record(&entries[i]);
         }
     }
@@ -169,7 +169,7 @@ TIndirectEffectDrawTask::TIndirectEffectDrawTask(TObject *parent) : TObject(pare
 }
 
 void TIndirectEffectDrawTask::queue_record(IndirectDrawRecord *record) {
-    if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 0x10) {
+    if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 16) {
         indirect_draw_task->store_record(record);
         indirect_draw_task->entry_count = indirect_draw_task->entry_count + 1;
     }

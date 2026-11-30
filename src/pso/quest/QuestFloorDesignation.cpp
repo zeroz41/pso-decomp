@@ -22,7 +22,7 @@
 #include "pso/quest/QuestOpcodeHandlers.h"
 
 
-s16 quest_floor_designations[0x14];
+s16 quest_floor_designations[20];
 u8 *quest_dat_buffer;
 
 void refresh_quest_list(const char *path) {
@@ -155,7 +155,7 @@ void set_quest_floor_designation(s16 mode, s32 floor, s32 terrain, s32 unused) {
 }
 
 void clear_quest_floor_designations(void) {
-    memset(quest_floor_designations, 0, 0x24);
+    memset(quest_floor_designations, 0, 36);
 }
 
 void populate_quest_floor_sets(void) {

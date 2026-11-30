@@ -256,7 +256,7 @@ s32 quest_download_request_open(ImeRequestWord *args) {
     japanese_punctuation_enabled = 1;
     lbl_805D78E0 = 0x4000;
     text_input_mode = 0;
-    quest_download_match_length_limit = 0x24;
+    quest_download_match_length_limit = 36;
     strcpy((char *)candidate_number_label, (const char *)"  1.");
     strcpy((char *)quest_download_display_prefix.text, (const char *)"  \x8E\x63      "); // "  残      " (remaining)
     quest_download_server_state = 0;
@@ -547,7 +547,7 @@ s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
     }
     p = quest_download_text_buffer.words;
     n = 0;
-    while (*src != 0 && p < quest_download_text_buffer.words + 0x200) {
+    while (*src != 0 && p < quest_download_text_buffer.words + 512) {
         *p++ = *src++ | flag;
         n++;
     }
@@ -588,7 +588,7 @@ QuestConvertString quest_convert_string;
 s32 ime_dispatch_request(ImeRequest *request) {
     s32 i = request->id.value;
     ImeRequestWord *args = (ImeRequestWord *)(request + 1);
-    if (i <= 0 || (u32)i > 0x3F) {
+    if (i <= 0 || (u32)i > 63) {
         return -1;
     }
     return keyboard_soft_dispatch_fn_table[i - 1](args);

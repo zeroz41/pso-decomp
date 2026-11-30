@@ -111,8 +111,8 @@ void TOTrap::find_target_player() {
 }
 
 void TOTrap::play_sounds() {
-    spawn_particle_effect(&body_center, 0x45);
-    spawn_particle_effect(&body_center, 0x46);
+    spawn_particle_effect(&body_center, 69);
+    spawn_particle_effect(&body_center, 70);
 }
 
 void TOTrap::apply_saved_state(QuestObjectEntry *state, s32 live) {

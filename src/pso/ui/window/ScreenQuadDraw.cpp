@@ -115,7 +115,7 @@ void draw_rotated_quad(f32 *q) {
 #pragma peephole off
 void set_draw_texture_and_color(s32 idx, s32 color) {
     load_list_texture((idx), 0, 0, 0);
-    constant_material_color = ((color & 0xFFFFFF) << 8) | ((u32) (color & 0xFF000000) >> 0x18U);
+    constant_material_color = ((color & 0xFFFFFF) << 8) | ((u32) (color & 0xFF000000) >> 24U);
 }
 #pragma pop
 

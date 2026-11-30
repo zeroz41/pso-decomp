@@ -268,7 +268,7 @@ s32 KeyboardTextBuffer::measure_char_overflow(u16 code, u32 *x, u32 *y, u32 *cou
     if (*x <= width) {
         return 0;
     }
-    *y += 0x14;
+    *y += 20;
     *x = w;
     return (*y >= line_pixels) ? 1 : 0;
 }
@@ -368,7 +368,7 @@ void KeyboardTextBuffer::init(u32 width, u32 lines) {
     cursor = 0;
     length = 0;
     this->width = width;
-    line_pixels = lines * 0x14;
+    line_pixels = lines * 20;
 }
 
 KeyboardTextBuffer::~KeyboardTextBuffer() {

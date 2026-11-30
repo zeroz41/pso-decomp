@@ -60,11 +60,11 @@ void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
             color = rgb | ((s32)(255.0f * a) << 24);
             break;
         case 1:
-            set_context_texture_palette_bank(2, 0x4C);
+            set_context_texture_palette_bank(2, 76);
             color = 0xFFFF6121;
             break;
         case 2:
-            set_context_texture_palette_bank(2, 0x4C);
+            set_context_texture_palette_bank(2, 76);
             color = 0xFF51EAFF;
             break;
         }
@@ -82,7 +82,7 @@ void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
             draw_textured_quad_at_depth(&r.x0, scale);
         }
         end_screen_draw();
-        set_context_texture_palette_bank(2, 0x4B);
+        set_context_texture_palette_bank(2, 75);
     }
 }
 
@@ -179,7 +179,7 @@ void TMainMenuEntry::copy_color_entry(TMainMenuEntry *src) {
 
 int TWindowMenuMainMenu::get_selected_item_type() {
     TMainMenuEntry *p = slots[selected_slot];
-    if (p == 0) return 0x1f;
+    if (p == 0) return 31;
     return p->icon;
 }
 
@@ -203,8 +203,8 @@ TMainMenuEntry *TWindowMenuMainMenu::find_active_item_by_id(int id) {
     TMainMenuEntry *entry;
     s32 icon;
     icon = id;
-    if (icon == 0x1B) {
-        icon = 0x1A;
+    if (icon == 27) {
+        icon = 26;
     }
     entry = entries;
     for (i = 0; i < 8; i++, entry++) {

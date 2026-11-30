@@ -241,13 +241,13 @@ void TObjEneBalClawBody::update_attack_distance_state() {
         switch (mode) {
         case 0:
         case 1:
-            if (form_timer > 0x708 || melee_hit_count >= 2) {
-                update_if_active(0xB);
+            if (form_timer > 1800 || melee_hit_count >= 2) {
+                update_if_active(11);
                 return;
             }
             break;
         }
-        if (is_actor_cadence_frame(0x1E)) {
+        if (is_actor_cadence_frame(30)) {
             find_target_in_range(250.0f);
         }
         switch (mode) {
@@ -302,20 +302,20 @@ void TObjEneBalClawBody::update_attack_distance_state() {
             break;
         }
     } else {
-        if (is_actor_cadence_frame(0x1E) && mode != 2) {
+        if (is_actor_cadence_frame(30) && mode != 2) {
             find_target_in_range(250.0f);
         }
         switch (mode) {
         case 0:
-            if (is_actor_cadence_frame(0x1E) && target == NULL) {
-                update_if_active(0xA);
+            if (is_actor_cadence_frame(30) && target == NULL) {
+                update_if_active(10);
                 return;
             }
             break;
         case 1:
         case 12:
-            if (form_timer > 0x708) {
-                update_if_active(0xA);
+            if (form_timer > 1800) {
+                update_if_active(10);
                 return;
             }
             break;
@@ -324,7 +324,7 @@ void TObjEneBalClawBody::update_attack_distance_state() {
         case 0:
         case 8:
             if (target != NULL) {
-                update_if_active(0xC);
+                update_if_active(12);
             } else {
                 return_home_or_idle();
             }
@@ -410,7 +410,7 @@ void TObjEneBalClawBody::update_damage() {
             if (!this->is_form_1()) {
                 percent = this->get_int_parameter(0);
                 if (percent <= 0) {
-                    percent = 0xA;
+                    percent = 10;
                 }
                 if (this->hp <= (this->hpmax * percent) / 100) {
                     if (!(this->behavior_flags & 0x02000000)) {
@@ -527,9 +527,9 @@ void TObjEneBalClawBody::update_attack() {
             if (this->target_distance_sq <= this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 7;
                 this->state = 2;
-                this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 0x12B, 2);
+                this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 299, 2);
                 this->effects[2]->enable();
-                this->effects[3] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 0x12C, 2);
+                this->effects[3] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 300, 2);
                 this->effects[3]->enable();
             }
         }
@@ -757,14 +757,14 @@ void TObjEneBalClawBody::set_form(s32 form) {
     s32 j;
     if (form == 1) {
         this->behavior_flags |= 0x01000000;
-        this->set_param(0x28);
+        this->set_param(40);
         this->requested_action = 0;
         this->set_model(1);
         this->melee_hit_count = 0;
         this->clear_all_status_effects();
     } else {
         this->behavior_flags &= ~0x01000000;
-        this->set_param(0x27);
+        this->set_param(39);
         this->requested_action = 5;
         this->set_model(0);
         this->clear_all_status_effects();
@@ -896,10 +896,10 @@ void TObjEneBalClawBody::update_combine() {
         }
         this->behavior_flags |= 1;
         this->behavior_flags &= ~0x04020000;
-        this->state_timer = 0x258;
+        this->state_timer = 600;
         this->state = 1;
         this->requested_action = 5;
-        this->effects[0] = create_particle_emitter(&this->body_center, 0x128);
+        this->effects[0] = create_particle_emitter(&this->body_center, 296);
         break;
     case 1:
         this->effects[0]->set_position(&this->body_center);
@@ -932,9 +932,9 @@ void TObjEneBalClawBody::update_combine() {
                     this->hp += ((TObjChara *)claw2)->get_actor_hp();
                 }
             }
-            this->effects[1] = create_particle_emitter(&this->body_center, 0x12A);
+            this->effects[1] = create_particle_emitter(&this->body_center, 298);
             this->effects[1]->enable();
-            this->requested_action = 0xB;
+            this->requested_action = 11;
             this->behavior_flags |= 0x04000000;
             this->state = 2;
         }
@@ -949,14 +949,14 @@ void TObjEneBalClawBody::update_combine() {
             this->effects[1]->clear_active_flag();
             this->effects[1]->set_position(&this->body_center);
         }
-        if (this->requested_action != 0xB) {
+        if (this->requested_action != 11) {
             this->effects[0]->queue_destruction();
             this->effects[0] = NULL;
-            spawn_particle_effect(&this->body_center, 0x129);
+            spawn_particle_effect(&this->body_center, 297);
             this->set_form(1);
             this->advance_animation();
             this->behavior_flags &= ~0x04000000;
-            this->timer = 0x1E;
+            this->timer = 30;
             this->state = 3;
             play_sound_effect(0x4003AD30, &this->position, 0, 0);
         }
@@ -1007,7 +1007,7 @@ void TObjEneBalClawBody::update_split() {
         }
         this->form_timer = 0;
         this->set_form(0);
-        this->timer = 0x1E;
+        this->timer = 30;
         this->state = 1;
         return;
     case 1:
@@ -1043,7 +1043,7 @@ s32 TObjEneBalClawBody::summon_claws() {
     this->child_count = 0;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEneBalClawClaw *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p->get_rt_index() == 0x26 &&
+        if (p != NULL && p->get_rt_index() == 38 &&
             this->room == p->room && p->check_active()) {
             this->child_ids[this->child_count++] = p->get_entity_id();
             if (this->child_count >= 4) {
@@ -1076,7 +1076,7 @@ void TObjEneBalClawBody::update_retreat() {
             reset_enemy_state();
             break;
         }
-        if (this->is_actor_cadence_frame(0x5A)) {
+        if (this->is_actor_cadence_frame(90)) {
             Vec d2 = this->body_center;
             subtract_vector(&d2, &((TObjChara *)this->target)->body_center);
             this->pick_open_direction((f32 *)&d2, 60.0f, 30.0f);

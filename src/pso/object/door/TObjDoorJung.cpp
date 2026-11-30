@@ -116,7 +116,7 @@ void TObjDoorJung::render() {
         }
         if (actor_frame_tick != door_jung_scroll_tick) {
             if (door_jung_door_scene_buffer != NULL) {
-                door_jung_door_scene_buffer->offset_position(0, -0xA);
+                door_jung_door_scene_buffer->offset_position(0, -10);
             }
             door_jung_scroll_tick = actor_frame_tick;
             PPCSync();

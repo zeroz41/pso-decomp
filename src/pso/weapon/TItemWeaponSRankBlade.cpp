@@ -5,7 +5,7 @@
 #include "pso/system/task/TMainTask.h"
 
 TItemWeaponSRankBlade::TItemWeaponSRankBlade(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(1536);
+    set_weapon_flags(0x600);
 }
 
 

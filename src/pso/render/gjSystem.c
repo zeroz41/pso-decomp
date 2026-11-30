@@ -17,7 +17,7 @@
 
 u8 video_black_pending = 1;
 
-GXTlutRegion gx_tlut_region_table[0x50];
+GXTlutRegion gx_tlut_region_table[80];
 
 void *video_initial_display_framebuffer;
 void *video_initial_draw_framebuffer;
@@ -138,11 +138,11 @@ void init_gx_display(void) {
     }
     addr = 0xC0000;
     n = 0;
-    for (i = 0; i < 0x40; i++, n++) {
+    for (i = 0; i < 64; i++, n++) {
         GXInitTlutRegion(&gx_tlut_region_table[n], addr, GX_TLUT_16);
         addr += 0x200;
     }
-    for (i = 0; i < 0x10; i++, n++) {
+    for (i = 0; i < 16; i++, n++) {
         GXInitTlutRegion(&gx_tlut_region_table[n], addr, GX_TLUT_256);
         addr += 0x2000;
     }

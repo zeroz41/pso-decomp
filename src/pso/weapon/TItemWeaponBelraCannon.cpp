@@ -16,12 +16,12 @@ void TItemWeaponBelraCannon::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         shot_callback = belra_cannon_create_extra_shot;
         shot_ready = 0;
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 0x1E);
+        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
         launch_rare_weapon_special(0, 1, 1.0f);
     } else {
         shot_callback = belra_cannon_create_shot;
         shot_ready = 0;
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 0x1E);
+        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
         get_joint_position(1, &v);
         launch_shot(&v, 0, 0, 1);
     }
@@ -60,7 +60,7 @@ TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, 
                 model->ang[2] = ANGLE_DEGREES(180);
             }
         }
-        particle_shot->spawn_slot_emitter(0xDD, 0);
+        particle_shot->spawn_slot_emitter(221, 0);
         particle_shot->set_parent(model_shot);
     }
     return model_shot;
@@ -85,7 +85,7 @@ TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const V
 TItemWeaponBelraCannon::~TItemWeaponBelraCannon() {}
 
 TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(32);
+    effect_flags.set(0x20);
     shot_speed = 7.0f;
     set_weapon_flags(2);
     shot_ready = 1;

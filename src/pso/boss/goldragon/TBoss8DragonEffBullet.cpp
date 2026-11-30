@@ -38,7 +38,7 @@ void TBoss8DragonEffBullet::run_task() {
             trail = spawn_continuous_particle_effect_with_flags(&position, particles->trail, 0x40);
         }
         if (mode == 3 && secondary_emitter == NULL) {
-            secondary_emitter = spawn_continuous_particle_effect_with_flags(&position, 0x204, 0x40);
+            secondary_emitter = spawn_continuous_particle_effect_with_flags(&position, 516, 0x40);
         }
         if (trail != NULL) {
             trail->set_position(&position);

@@ -60,8 +60,8 @@ void TPhotonLine::run_task() {
                     break;
                 }
                 queue_photon_blast_hit(player->get_entity_id(), 1, 0, power);
-                spawn_particle_effect(&player->position, 0x162);
-                spawn_particle_effect(&player->position, 0x163);
+                spawn_particle_effect(&player->position, 354);
+                spawn_particle_effect(&player->position, 355);
             }
         }
     }

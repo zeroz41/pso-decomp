@@ -129,9 +129,9 @@ void TBoss6Tube::reset_state() {
 #pragma fp_contract on
 // Speeds the scroll up by 0x3A per frame (capped at 0x3333) with a +-7.5% jitter.
 void TBoss6Tube::accelerate_scroll() {
-    scroll_speed = scroll_speed + 0x3A;
-    if (scroll_speed > 0x3333) {
-        scroll_speed = 0x3333;
+    scroll_speed = scroll_speed + 58;
+    if (scroll_speed > 13107) {
+        scroll_speed = 13107;
     }
     scroll_speed = scroll_speed + (s32)((0.075f * (2.0f * ((3.0517578e-05f * (f32)rand()) - 0.5f))) * fabs_float((f32)scroll_speed));
     scroll_phase = scroll_phase + scroll_speed;
@@ -158,7 +158,7 @@ void TBoss6Tube::spawn_trap() {
 
 void TBoss6Tube::update_timer() {
     timer = timer + 1;
-    if ((s32) timer >= 0x10E) {
+    if ((s32) timer >= 270) {
         timer = 0;
         state = 1;
         play_sound_effect(0x4003351F, 0, 0, 0);

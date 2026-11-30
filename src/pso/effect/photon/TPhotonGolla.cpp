@@ -120,7 +120,7 @@ TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBlastSummon() {
             VecCopy(&pos, &owner_object->position);
         }
         pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 3, &pos, 0x96, 0.5f);
+        new TPhotonMagicSquare(this, 3, &pos, 150, 0.5f);
         spawn_photon_blast_attachment_effects(2);
         play_cue_stream_file("goula2.adx");
     } else {
@@ -141,7 +141,7 @@ void TPhotonGolla::run_task() {
     s32 now;
     TObjCollidable *owner_object;
     frame = frame + 1;
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
         frame = 0;
         owner_object = find_entity_by_id(owner_id);
@@ -149,7 +149,7 @@ void TPhotonGolla::run_task() {
             VecCopy(&pos, &owner_object->position);
         }
         pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 3, &pos, 0xFA, 0.5f);
+        new TPhotonMagicSquare(this, 3, &pos, 250, 0.5f);
     }
     if ((50.0f == (f32)frame) && (requested_action == 1)) {
         begin_photon_summon_camera(5);
@@ -161,15 +161,15 @@ void TPhotonGolla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
-    if (frame == 0x50) {
+    if (frame == 80) {
         VecCopy(&beam_origin, &attachments[2].pos);
-        spawn_particle_effect(&beam_origin, 0x133);
+        spawn_particle_effect(&beam_origin, 307);
         spawn_concentrate();
     }
     now = frame;
-    if ((now == 0x56) || (now == 0x5C) || (now == 0x62) || (now == 0x68) || (now == 0x6E) || (now == 0x74)) {
+    if ((now == 86) || (now == 92) || (now == 98) || (now == 104) || (now == 110) || (now == 116)) {
         spawn_concentrate();
     }
     if (visible != 0) {

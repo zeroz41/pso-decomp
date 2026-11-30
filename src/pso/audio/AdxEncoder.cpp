@@ -122,7 +122,7 @@ void adx_encoder_set_input_info(AdxEncoder *enc, s32 channels, s32 sample_rate, 
     enc->sample_rate = sample_rate;
     enc->total_samples = total_samples;
     enc->header_samples = total_samples;
-    enc->data_offset = 0x11C;
+    enc->data_offset = 284;
 }
 
 void adx_encoder_end_input(AdxEncoder *enc) {
@@ -217,7 +217,7 @@ AdxEncoder *adx_encoder_create(s32 nch, SjRingBuffer **src, SjRingBuffer *dst) {
     enc->bytes_written = 0;
     enc->samples_encoded = 0;
     enc->pad_34 = 0x7FFF0000;
-    enc->data_offset = len + 0x20;
+    enc->data_offset = len + 32;
     enc->data_offset = (enc->data_offset + 3) / 4 * 4;
     enc->data_offset = (enc->data_offset - 4 > 14) ? enc->data_offset - 4 : 14;
     enc->encoding_type = 3;
@@ -383,7 +383,7 @@ s32 write_adx_header(AdxEncoder *encoder, SjRingBuffer *s) {
     if (header_put16(s, &h) != 1) {
         goto fail;
     }
-    total = 0x1C;
+    total = 28;
     if (encoder->loop_count > 0) {
         h = encoder->loop_type;
         if (header_put16(s, &h) != 1) {
@@ -419,7 +419,7 @@ s32 write_adx_header(AdxEncoder *encoder, SjRingBuffer *s) {
             if (header_put32(s, &w) != 1) {
                 goto fail;
             }
-            total += 0x14;
+            total += 20;
         }
     }
     c = 0;
@@ -477,7 +477,7 @@ s32 adx_write_zero_padded_block(AdxEncoder *enc) {
     if (enc->loop_count <= 0) {
         n = enc->block_size;
     } else {
-        n = (((off + enc->block_size + 0x7FF) / 2048) << 11) - off;
+        n = (((off + enc->block_size + 0x7FF) / 0x800) << 11) - off;
     }
     len = n - 4;
     if (s->interface->get_available(s, 0) < n) {
@@ -601,7 +601,7 @@ s32 adx_write_encoded_blocks(AdxEncoder *enc) {
         c = v;
         stream_put_bytes(s, &c, 1);
         stream_put_bytes(s, enc->block_data[i], 16);
-        total += 0x12;
+        total += 18;
     }
     return total;
 }
@@ -731,9 +731,9 @@ s32 adx_encoder_process_step(AdxEncoder *enc, s32 ch) {
         f = d * c->inv_scale;
         v = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, f));
         if (v < 0) {
-            q = (v - 2340) / 4681;
+            q = (v - 0x924) / 0x1249;
         } else {
-            q = (v + 2340) / 4681;
+            q = (v + 0x924) / 0x1249;
         }
         k = ADXENC_MIN(ADXENC_MAX(-8, q), 7);
         c->quantized[i] = k;

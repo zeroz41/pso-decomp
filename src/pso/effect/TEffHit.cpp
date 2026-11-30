@@ -19,7 +19,7 @@ void TEffHit::run_task() {
                 shifted_position.z = position.z;
                 spawn_particle_effect(&shifted_position, particle + 4);
             } else if (particle == 3) {
-                spawn_particle_effect(&position, 0xD);
+                spawn_particle_effect(&position, 13);
             } else {
                 spawn_particle_effect(&position, particle + 4);
             }

@@ -8,7 +8,7 @@ void PlayerTechniqueState::set_tech_level(s16 count) {
     s16 clamped;
 
     clamped = count;
-    if ((clamped < 0) || (clamped > 0xA)) {
+    if ((clamped < 0) || (clamped > 10)) {
         clamped = 0;
     }
     target_count = clamped;

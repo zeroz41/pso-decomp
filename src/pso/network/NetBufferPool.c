@@ -141,8 +141,8 @@ s16 buffer_pool_alloc(NetBufferRef *ref, int size, s16 owner) {
         ref->data = p;
         return 0;
     }
-    if (size < 0x400) {
-        size = 0x400;
+    if (size < 1024) {
+        size = 1024;
     }
     pool = &network_buffer_pool_state;
     e = pool->ents;

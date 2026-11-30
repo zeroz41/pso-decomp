@@ -33,7 +33,7 @@ void TAdFadeGC::draw_fade() {
     d.count = 4;
     switch (fade_mode) {
     case 0:
-        set_color_blending_mode(0, 0xB);
+        set_color_blending_mode(0, 11);
         set_color_blending_mode(1, 4);
         for (i = 0; i < 120; i++) {
             d.verts[0].x = (0.0f);

@@ -171,7 +171,7 @@ TArrowColorEntry *copy_arrow_color_entry(TArrowColorEntry *dst, TArrowColorEntry
 // to TLobby::reset_lobby_state.
 struct TRecvServerTime {
     packet_header header;
-    char time[0x19];
+    char time[25];
     s8 time_flags_low;
     s8 time_flags_mid;
     s8 time_flags_high;
@@ -197,7 +197,7 @@ struct ChangeShipOrBlockPacket {
 
     packet_header header;
     TPlyGuildCardTag tag;
-    u8 unused[0x10];
+    u8 unused[16];
 
     void bswap();
 };
@@ -205,7 +205,7 @@ struct ChangeShipOrBlockPacket {
 // D8: one player's name and info board text.
 struct TInfoBoardEntry {
     char name[16];
-    char text[0xAC];
+    char text[172];
 };
 LAYOUT_ASSERT(TInfoBoardEntrySize, sizeof(TInfoBoardEntry) == 0xBC);
 

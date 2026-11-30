@@ -32,19 +32,19 @@
 
 const char *TObjDFDemo0::name = "TObjDFDemo0";
 const ModelNodeSpec TObjDFDemo0::model_node_entries[7] = {
-    {9, 1, 0}, {7, 1, 0}, {5, 2, 0}, {4, 2, 0}, {6, 2, 0}, {3, 5, 0}, {3, 0x5E, 0},
+    {9, 1, 0}, {7, 1, 0}, {5, 2, 0}, {4, 2, 0}, {6, 2, 0}, {3, 5, 0}, {3, 94, 0},
 };
 
 DFDemo0Emitter TObjDFDemo0::entry_table[5] = {
-    {0x14B, 0, 0x82, {0.0f, 0.0f, -120.0f}},
-    {0x14C, 0x50, 0x8C, {0.0f, 0.0f, 10.0f}},
-    {0x14C, 0x64, 0x8C, {130.0f, 0.0f, -120.0f}},
-    {0x14C, 0x78, 0x8C, {-130.0f, 0.0f, -120.0f}},
-    {0x14D, 0x92, 0xC8, {0.0f, 0.0f, -120.0f}},
+    {331, 0, 130, {0.0f, 0.0f, -120.0f}},
+    {332, 80, 140, {0.0f, 0.0f, 10.0f}},
+    {332, 100, 140, {130.0f, 0.0f, -120.0f}},
+    {332, 120, 140, {-130.0f, 0.0f, -120.0f}},
+    {333, 146, 200, {0.0f, 0.0f, -120.0f}},
 };
 extern "C" {
 // The motions of the six body models.
-s32 df_demo0_body_motion_ids[6] = {0x50, 0x4E, 0x19, 0x19, 0x19, 0x18};
+s32 df_demo0_body_motion_ids[6] = {80, 78, 25, 25, 25, 24};
 // Where the demo plays out: the camera looks from it, effects gather on it and sounds play from it.
 Vec df_demo0_center = {0.0f, 0.0f, -120.0f};
 Angle3 df_demo0_camera_angles = {0, 0, 0};
@@ -150,11 +150,11 @@ void TObjDFDemo0::run_task() {
     }
     {
         s32 t = timer;
-        if (t >= 0x8C && t < 0x91) {
+        if (t >= 140 && t < 145) {
             TParticleCtrl *p;
             Vec c = df_demo0_center;
-            vec3_add_to(&c, &df_demo0_burst_offsets[t - 0x8C]);
-            p = spawn_particle_effect(&c, 0x14A);
+            vec3_add_to(&c, &df_demo0_burst_offsets[t - 140]);
+            p = spawn_particle_effect(&c, 330);
             if (p != NULL) {
                 p->set_flags(0x40);
             }
@@ -181,18 +181,18 @@ void TObjDFDemo0::run_task() {
     case 0:
         play_sound_effect(0x4003BC07, &df_demo0_center, 0, 1);
         play_sound_effect(0x3C604, &df_demo0_center, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
         break;
     case 80:
         play_sound_effect(0x3A805, 0, 0, 0);
     case 100:
     case 120:
         play_sound_effect(0x4003D006, &df_demo0_center, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
         break;
     case 140:
         play_sound_effect(0x36408, &df_demo0_center, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
         break;
     case 146:
         play_sound_effect(0x3DA03, &df_demo0_center, 0, 1);
@@ -202,11 +202,11 @@ void TObjDFDemo0::run_task() {
         break;
     case 200:
         play_sound_effect(0x40039E21, &df_demo0_center, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
         break;
     }
     strips.scroll_strips();
-    if (++timer >= 0x118) {
+    if (++timer >= 280) {
         queue_destruction();
     }
 }

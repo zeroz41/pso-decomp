@@ -141,7 +141,7 @@ void TWindowEffectParty::set_slot_position(s32 slot, f32 *position) {
     TWindowBase *window;
 
     if (slot <= 0) {
-        copy_vec2(position, (void*)(get_window_layout_position(0x1C)));
+        copy_vec2(position, (void*)(get_window_layout_position(28)));
         position[0] += 228.0f;
         position[1] += 32.0f;
         return;

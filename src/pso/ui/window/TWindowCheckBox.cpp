@@ -98,7 +98,7 @@ TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, co
 }
 
 TWindowCheckBox *TWindowCheckBox::create(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
-    set_menu_icon_line_params(size, 0x5);
+    set_menu_icon_line_params(size, 5);
     return new TWindowCheckBox((u8 *)position, client);
 }
 

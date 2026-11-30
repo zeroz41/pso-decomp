@@ -106,8 +106,8 @@ void TSceneSora::release_sky_scene() {
 }
 
 void TSceneSora::load_sky_resources() {
-    char name2[0x20];
-    char name1[0x20];
+    char name2[32];
+    char name1[32];
     FloorMapSelection ref;
     const char *models[2];
     const char *motions[2];

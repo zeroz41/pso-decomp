@@ -28,13 +28,13 @@ void TChCrTagPlBack::draw_frame() {
         a = m_fade / 0.5f;
     }
     vec2f p1 = tag_back_top_left;
-    draw_ui_sprite(0x7E, &p1, -3.375f, a);
+    draw_ui_sprite(126, &p1, -3.375f, a);
     vec2f p2 = tag_back_top_right;
-    draw_ui_sprite(0x80, &p2, -3.375f, a);
+    draw_ui_sprite(128, &p2, -3.375f, a);
     vec2f p3 = tag_back_bottom_left;
-    draw_ui_sprite(0x84, &p3, -3.375f, a);
+    draw_ui_sprite(132, &p3, -3.375f, a);
     vec2f p4 = tag_back_bottom_right;
-    draw_ui_sprite(0x86, &p4, -3.375f, a);
+    draw_ui_sprite(134, &p4, -3.375f, a);
     vec2f scale = tag_back_scale;
     vec2f p5 = tag_back_inner_top;
     draw_ui_sprite_scaled(0x7F, &p5, &scale, -3.375f, a);
@@ -44,11 +44,11 @@ void TChCrTagPlBack::draw_frame() {
     vec2f cur;
     for (; base.y <= 396.0f; base.y += 8.0f) {
         copy_vec2((&cur), &base);
-        draw_ui_sprite(0x81, &cur, -3.375f, a);
+        draw_ui_sprite(129, &cur, -3.375f, a);
         cur.x += 32.0f;
         draw_ui_sprite_scaled(0x82, &cur, &scale, -3.375f, a);
         cur.x = 575.0f;
-        draw_ui_sprite(0x83, &cur, -3.375f, a);
+        draw_ui_sprite(131, &cur, -3.375f, a);
     }
 }
 

@@ -143,7 +143,7 @@ TItemEffPGModel::TItemEffPGModel(TItemEffPG *parent, ItemEffPGParams *params) : 
     color.r = 0.0f;
     color.g = 0.0f;
     color.b = 0.0f;
-    particle = create_particle_emitter(&position, 0x83);
+    particle = create_particle_emitter(&position, 131);
     fading = 0;
 }
 

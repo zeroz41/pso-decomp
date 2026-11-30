@@ -22,8 +22,8 @@
 __declspec(section ".rodata") extern const char message_tag_error[];
 
 void TMessageWindowController::append_file_number() {
-    char buf[0x20];
-    memset(buf, 0, 0x20);
+    char buf[32];
+    memset(buf, 0, sizeof(buf));
     sprintf(buf, "%d", 2);
     append_text(buf);
 }
@@ -36,9 +36,9 @@ void TMessageWindowController::append_title_string() {
     append_text(message_tag_error);
 }
 void TMessageWindowController::append_block_space() {
-    char buf[0x20];
+    char buf[32];
     s32 value = TQuestVmDownLoadServer::get_total_blocks();
-    memset(buf, 0, 0x20);
+    memset(buf, 0, sizeof(buf));
     sprintf(buf, "%d", value);
     append_text(buf);
 }
@@ -153,14 +153,14 @@ void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
         text = (const char *)get_guild_text(index);
-        memset(buffer, 0, 0x200);
+        memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
         window->set_message(buffer, (s32)(flags | 0x80));
     }
 }
 void TMessageWindowController::display_message(const char *text, s32 flags) {
     if (window != NULL) {
-        memset(buffer, 0, 0x200);
+        memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
         window->set_message(buffer, (s32)(flags | 0x80));
     }
@@ -169,7 +169,7 @@ void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
         text = get_shop_text(index);
-        memset(buffer, 0, 0x200);
+        memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
         window->set_message(buffer, (s32)(flags | 0x80));
     }
@@ -210,7 +210,7 @@ TMessageWindowController::~TMessageWindowController() {
 }
 TMessageWindowController::TMessageWindowController() {
     window = NULL;
-    memset(buffer, 0, 0x200);
+    memset(buffer, 0, sizeof(buffer));
     input = NULL;
     output = NULL;
 }

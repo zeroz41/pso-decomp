@@ -110,7 +110,7 @@ void set_card_window_flags(s32 client_id, s32 value) {
 }
 
 void set_board_flags(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, value << 0xA, -0x1C01);
+    set_card_window_flags(client_id, value << 10, -0x1C01);
 }
 
 TWindowSubOption::TWindowSubOption(TWindowMainMenu *parent, s32 client) : TObject(parent) {
@@ -166,16 +166,16 @@ void TWindowSubOption::render() {  }
 TWindowMenu *TWindowSubOption::create_option_menu_window() {
     TWindowMenu *titled_window_menu;
 
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(0x15), 6, TWindowSubStatusDisp::get_message_10(0x2A), client_id);
+    titled_window_menu = create_titled_window_menu(get_window_layout_position(21), 6, TWindowSubStatusDisp::get_message_10(42), client_id);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x66)), 6, 0);
+        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(102)), 6, 0);
     }
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x67)), 6, 1);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x68)), 6, 2);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x69)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x6A)), 6, 4);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(103)), 6, 1);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(104)), 6, 2);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(105)), 6, 3);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(106)), 6, 4);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x6E)), 6, 5);
+        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(110)), 6, 5);
     }
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(195.0f);
@@ -188,48 +188,48 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     s16 value;
     TWindowCheckBox *window;
     s32 flag;
-    window = TWindowCheckBox::create(get_window_layout_position(0x16), &option_value_window_size, (s32)client_id);
+    window = TWindowCheckBox::create(get_window_layout_position(22), &option_value_window_size, (s32)client_id);
     switch (option) {
     case 0:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0x66));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x6F), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x70), 1);
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(102));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(111), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(112), 1);
         value = is_card_flag_set(client_id);
         break;
     case 1:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0x67));
-        window->draw_status(TWindowSubStatusDisp::get_message_10(0x71), 0);
-        window->draw_status(TWindowSubStatusDisp::get_message_10(0x72), 1);
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(103));
+        window->draw_status(TWindowSubStatusDisp::get_message_10(113), 0);
+        window->draw_status(TWindowSubStatusDisp::get_message_10(114), 1);
         value = TWindowKeyBoardHard::test_card_flag_2(client_id);
         break;
     case 2:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0x68));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x73), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x74), 1);
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(104));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(115), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(116), 1);
         value = test_keyboard_card_flag4(client_id);
         break;
     case 4:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0x6A));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0xA6), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0xA7), 1);
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(106));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(166), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(167), 1);
         flag = TWindowKeyBoardHard::test_card_flag_8(client_id);
         vibration = flag;
         value = (s16) flag;
         break;
     case 3:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0x69));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x75), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x76), 1);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x77), 2);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x78), 3);
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(105));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(117), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(118), 1);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(119), 2);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(120), 3);
         value = TWindowSubStatusDisp::get_card_window_flags(client_id);
         break;
     case 5:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(0x6E));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x79), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x7A), 1);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x7B), 2);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(0x7C), 3);
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(110));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(121), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(122), 1);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(123), 2);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(124), 3);
         value = get_idle_timeout_setting(client_id);
         break;
     }
@@ -276,7 +276,7 @@ void TWindowSubOption::update_photon_selection() {
     if ((selected_menu_value == 4) && ((s8)vibration != value)) {
         (vibration) = (u8) value;
         if ((s8)vibration == 0) {
-            start_pad_rumble_client(0xC0, 0xF, (s16)client_id);
+            start_pad_rumble_client(0xC0, 15, (s16)client_id);
         }
     }
 }

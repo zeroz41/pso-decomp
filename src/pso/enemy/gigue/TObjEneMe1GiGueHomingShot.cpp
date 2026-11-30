@@ -104,7 +104,7 @@ void TObjEneMe1GiGueHomingShot::run_task() {
         return;
     case 1:
         timer++;
-        if (timer >= 0x5A) {
+        if (timer >= 90) {
             queue_destruction();
             return;
         }
@@ -133,10 +133,10 @@ void TObjEneMe1GiGueHomingShot::run_task() {
             DirectAttackPayload hit = {1, (f32)gigue_shot_power};
             tgt->receive_direct_attack(src, hit, 0, -1, -1);
             if (double_hit == 1) {
-                hit.kind = 0x12;
+                hit.kind = 18;
                 tgt->receive_direct_attack(src, hit, 0, -1, -1);
             }
-            spawn_particle_effect(&tgt->body_center, 0x8E);
+            spawn_particle_effect(&tgt->body_center, 142);
             if (local_client_id == target_id) {
                 src->apply_hit_shake(tgt);
             }

@@ -30,7 +30,7 @@ void TechniqueBoostTable::clear() {
     }
 }
 
-u32 dark_technique_charge_effect_ids[3] = {0x1E7, 0x1E8, 0x1EF};
+u32 dark_technique_charge_effect_ids[3] = {487, 488, 495};
 TechniqueBoostTable::TechniqueBoostTable() {
     clear();
 }

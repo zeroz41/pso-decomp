@@ -14,7 +14,7 @@ typedef void (*AsyncFileReadCallback)(void *);
 struct AsyncFileReadRequest {
     u32 flags;
     s32 id;
-    char name[0x20];
+    char name[32];
     u8 *dst;
     s32 size;
     s32 count;

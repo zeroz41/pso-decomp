@@ -69,7 +69,7 @@ void TWindowMenu::update_scroll_target_position() {
     WindowScrollBar *scroll = scroll_bar;
     if (scroll != NULL) {
         extent.x = (frame_size[0] - 4.0f) - 9.0f;
-        extent.y = (f32) ((entry_count * 0x14) - 2);
+        extent.y = (f32) ((entry_count * 20) - 2);
         scroll->set_extent(&extent);
     }
 }
@@ -233,7 +233,7 @@ void TWindowMenu::update_target_y() {
     f32 t;
     f32 base;
     if (scroll_bar != 0 && this->tween_ticks == 0) {
-        v = 9.0f + (f32)(this->selected_row * 0x14);
+        v = 9.0f + (f32)(this->selected_row * 20);
         v -= 0.5f * (this->frame_size[1] - 20.0f);
         if (heading != NULL) {
             v -= 3.0f;
@@ -472,7 +472,7 @@ s32 TWindowMenu::add_text_entry(const char *text, s32 flags, s32 id, s32 color) 
     entry = static_cast<WindowTextEntry *>(get_array_entry(entry_count));
     row_index = entry_count;
     row = &rows[row_index];
-    entry->y = (f32)(row_index * 0x14);
+    entry->y = (f32)(row_index * 20);
     entry->color = color;
     if (flags & 1) {
         set_text_entry_string(entry, text, 0x20);
@@ -517,7 +517,7 @@ TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char
   TWindowMenu *window_menu = create_window_menu(position, 2, id);
   if (yes_text == NULL)
   {
-    window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x5B)), 6, 0);
+    window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(91)), 6, 0);
   }
   else
   {
@@ -525,7 +525,7 @@ TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char
   }
   if (no_text == NULL)
   {
-    window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x5C)), 6, 1);
+    window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(92)), 6, 1);
   }
   else
   {

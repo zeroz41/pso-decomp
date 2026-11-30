@@ -136,7 +136,7 @@ ChunkStripGrid::ChunkStripGrid(s32 width, s32 strips, s32 materialWords, s16 *ma
     for (i = 0; i < this->materialWords; i++) {
         *p++ = *material++;
     }
-    *p++ = 0x242;
+    *p++ = 578;
     *p++ = this->stripWords * this->strips + 1;
     *p++ = this->strips;
     first = 0;
@@ -307,8 +307,8 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
     poly[7] = (poly[7] & 0xC000) | 5;
     poly[8] |= 0x900;
     poly = dragon_trail_small_grid->get_strips();
-    upper_v = 0x400;
-    lower_v = 0x300;
+    upper_v = 1024;
+    lower_v = 768;
     for (uv_row = 0; uv_row < 4; uv_row++) {
         u = 0;
         poly++;
@@ -318,10 +318,10 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
             poly[4] = u;
             poly[5] = lower_v;
             poly += 6;
-            u += 0x100;
+            u += 256;
         }
         upper_v = lower_v;
-        lower_v -= 0x100;
+        lower_v -= 256;
     }
 
     grid = new ChunkStripGrid(11, 1, 8, material);

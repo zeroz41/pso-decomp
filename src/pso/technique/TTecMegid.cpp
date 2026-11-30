@@ -30,22 +30,22 @@
 
 // The per-band emitter lists of megid_emitter_bands, named after their band (technique level tier)
 static const TechniqueEmitterSourceRow megid_band0_emitters[2] = {
-    {0x1C5, 0, 0.0f}, {0x1C8, 0, 0.0f},
+    {453, 0, 0.0f}, {456, 0, 0.0f},
 };
 static const TechniqueEmitterSourceRow megid_band1_emitters[2] = {
-    {0x1C5, 0x40, 1.4f}, {0x1C8, 0x40, 1.4f},
+    {453, 0x40, 1.4f}, {456, 0x40, 1.4f},
 };
 static const TechniqueEmitterSourceRow megid_band2_emitters[2] = {
-    {0x1C5, 0x40, 1.8f}, {0x1C8, 0x40, 1.8f},
+    {453, 0x40, 1.8f}, {456, 0x40, 1.8f},
 };
 static const TechniqueEmitterSourceRow megid_band3_emitters[3] = {
-    {0x1C4, 2, 1.0f}, {0x1C5, 0x40, 2.2f}, {0x1C8, 0x40, 2.2f},
+    {452, 2, 1.0f}, {453, 0x40, 2.2f}, {456, 0x40, 2.2f},
 };
 static const TechniqueEmitterSourceRow megid_band4_emitters[3] = {
-    {0x1C4, 2, 1.0f}, {0x1C5, 0x40, 2.6f}, {0x1C8, 0x40, 2.6f},
+    {452, 2, 1.0f}, {453, 0x40, 2.6f}, {456, 0x40, 2.6f},
 };
 static const TechniqueEmitterSourceRow megid_band5_emitters[5] = {
-    {0x1C4, 2, 1.0f}, {0x1C5, 0x40, 3.0f}, {0x1C8, 0x40, 3.0f}, {0x1C7, 0, 1.0f}, {0x1CF, 0x1002, 1.0f},
+    {452, 2, 1.0f}, {453, 0x40, 3.0f}, {456, 0x40, 3.0f}, {455, 0, 1.0f}, {463, 0x1002, 1.0f},
 };
 static const TechniqueEmitterSourceTable megid_emitter_bands[6] = {
     {megid_band0_emitters, 2}, {megid_band1_emitters, 2}, {megid_band2_emitters, 2},

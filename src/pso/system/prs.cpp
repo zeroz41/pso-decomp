@@ -68,7 +68,7 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
         } else {
             a = prs_read_control_bit();
             size = (a << 1) + prs_read_control_bit() + 2;
-            off = prs_read_src_byte() - 0x100;
+            off = prs_read_src_byte() - 256;
         }
         off += n;
         while (size-- != 0) {

@@ -327,7 +327,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
             trail_particle = NULL;
         }
         if (params->flags & 0x10) {
-            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 0x19E, 0x2000);
+            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 414, 0x2000);
         } else {
             continuous_particle = NULL;
         }
@@ -460,7 +460,7 @@ void TItemAttackCol::shift_collision_bounds() {
     extra_rotation[2] -= ANGLE_DEGREES(18);
 }
 
-void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) { apply_extra_node_transform(attack_collider_render_owner, node); attack_collider_active_count = (attack_collider_active_count + 0x1); }
+void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) { apply_extra_node_transform(attack_collider_render_owner, node); attack_collider_active_count = (attack_collider_active_count + 1); }
 
 // Called for each node of the model before add_to_active_list counts it:
 // with flag 8 the second node drawn gets the collider's extra rotation and scale.

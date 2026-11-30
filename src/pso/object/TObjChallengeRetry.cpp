@@ -118,13 +118,13 @@ void G_SetChallengeRecords_V3_6x7C::send() {
 }
 G_SetChallengeRecords_V3_6x7C::G_SetChallengeRecords_V3_6x7C() {
     __base_G_SetChallengeRecordsBase_6x7C.header.subcommand = 0x7C;
-    __base_G_SetChallengeRecordsBase_6x7C.header.size = 0x42;
+    __base_G_SetChallengeRecordsBase_6x7C.header.size = 66;
 }
 
 void ChallengeRecord::bswap() {
     s32 i;
     bswap_16(&title_color);
-    for (i = 0; i < 0x17; i++) {
+    for (i = 0; i < 23; i++) {
         bswap_packet_field(&stage_times[i]);
     }
     tombstone.bswap();
@@ -178,11 +178,11 @@ void TObjChallengeRetry::open_message() {
         this->message = NULL;
     }
     this->message = TWindowMessage::create(
-        get_window_layout_position(0x39),
+        get_window_layout_position(57),
         challenge_retry_window_pos, 1);
     if (this->message != NULL) {
         this->message->set_depth(70200.0f);
-        this->message->append_line(get_message_text(0x5E), 1);
+        this->message->append_line(get_message_text(94), 1);
     }
 }
 
@@ -197,11 +197,11 @@ void TObjChallengeRetry::open_loss_menu() {
         this->menu->close();
         this->menu = NULL;
     }
-    this->menu = reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(0x3A), 3));
+    this->menu = reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
-        this->menu->add_text_entry(get_message_text(0x5B), 5, 0);
-        this->menu->add_text_entry(get_message_text(0x5C), 5, 1);
-        this->menu->add_text_entry(get_message_text(0x5D), 5, 2);
+        this->menu->add_text_entry(get_message_text(91), 5, 0);
+        this->menu->add_text_entry(get_message_text(92), 5, 1);
+        this->menu->add_text_entry(get_message_text(93), 5, 2);
         this->menu->calc_window_size();
         this->menu->set_loss_flag();
         this->menu->set_selected_index(2);
@@ -265,7 +265,7 @@ void TObjChallengeRetry::handle_loss_sequence() {
         play_default_effect();
         close_message();
         close_window_2c();
-        this->countdown = 0x1E;
+        this->countdown = 30;
         this->state = 4;
         return;
     default:

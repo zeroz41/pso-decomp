@@ -174,10 +174,10 @@ void TObjEneRecobox::load_resources() {
         }
         recobox_static_instance = res;
     }
-    recobox_boss_register_id = register_boss(0x41);
-    recobox_attack_params = dispatch_shared_handler_b(0x41);
-    recobox_shared_object_handle = register_object(0x41);
-    recobox_behavior_params = dispatch_shared_handler_a(0x41);
+    recobox_boss_register_id = register_boss(65);
+    recobox_attack_params = dispatch_shared_handler_b(65);
+    recobox_shared_object_handle = register_object(65);
+    recobox_behavior_params = dispatch_shared_handler_a(65);
     TObjEneRecon::load_resources();
     {
         NpcAnimationBinding binding = recobox_resource_binding_desc;
@@ -239,7 +239,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     reset_hp(recobox_boss_register_id, recobox_attack_params, recobox_shared_object_handle);
     set_state_flag_4();
     movementParameters = &movement;
-    initialize_enemy_state(0x43);
+    initialize_enemy_state(67);
     wall_reach = 10.0f;
     apply_set_parameters();
     n = set_data->child_count;
@@ -603,20 +603,20 @@ void TObjEneRecobox::spawn_debris_chips() {
     const TObjChipParams chip0 = {
         0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
         {5.0f, 5.0f, 5.0f}, {0x400, 0x100, 0x400}, 5, 50, this->position.y, 0.6f,
-        recobox_static_instance->models[3].model, recobox_static_instance->models[3].texlist, 20,
+        recobox_static_instance->models[3].model, recobox_static_instance->models[3].texlist, 0x14,
     };
     const TObjChipParams chip1 = {
         0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
         {4.0f, 4.5f, 4.0f}, {0x200, 0x100, 0x200}, 6, 50, this->position.y, 0.5f,
-        recobox_static_instance->models[4].model, recobox_static_instance->models[3].texlist, 20,
+        recobox_static_instance->models[4].model, recobox_static_instance->models[3].texlist, 0x14,
     };
     const TObjChipParams chip2 = {
         0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
         {4.0f, 4.5f, 4.0f}, {0x200, 0x100, 0x200}, 6, 50, this->position.y, 0.5f,
-        recobox_static_instance->models[5].model, recobox_static_instance->models[3].texlist, 20,
+        recobox_static_instance->models[5].model, recobox_static_instance->models[3].texlist, 0x14,
     };
-    spawn_particle_effect_with_flags(&this->position, 0x45, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 0x46, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 69, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 70, 0x40);
     new TObjChip(tl_05, (TObjChipParams *)&chip0);
     new TObjChip(tl_05, (TObjChipParams *)&chip1);
     new TObjChip(tl_05, (TObjChipParams *)&chip2);
@@ -846,7 +846,7 @@ void TObjEneRecobox::draw_with_debug_info() {
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : SIDE");
             break;
         }
-        debug_printf_at(pack_debug_text_position(0, 0xA), "RECON TOTAL + 1");
+        debug_printf_at(pack_debug_text_position(0, 10), "RECON TOTAL + 1");
         debug_printf_at(pack_debug_text_position(0, 2), "RECON OFFSET MAX(+45.f)");
         debug_printf_at(pack_debug_text_position(0, 3), "RECON ROTATE RAD(+50.f)");
         debug_printf_at(pack_debug_text_position(0, 5), "RECON MAX(Min:0 Max:6)");

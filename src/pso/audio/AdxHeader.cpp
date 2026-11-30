@@ -12,7 +12,7 @@ extern "C" {
 
 s32 adx_parse_packet_header_len(u8 *hdr, s32 size, s16 *out) {
     AdxPacketHeader *p = (AdxPacketHeader *)hdr;
-    if (size < 0x10) {
+    if (size < 16) {
         return -1;
     }
     if (p->type != 0x8001) {
@@ -30,11 +30,11 @@ s32 adx_parse_header_loop(u8 *hdr, s32 size, s32 *loop_enabled, s16 *loop_type, 
     s32 off;
     AdxHeaderBlock *f;
     *loop_type = err = 0;
-    if (size < 0x14) {
+    if (size < 20) {
         err = -1;
     } else if (h->magic != 0x8000) {
         err = -2;
-    } else if (h->header_offset < 0x10) {
+    } else if (h->header_offset < 16) {
         err = -1;
     } else {
         ver = h->version;
@@ -42,9 +42,9 @@ s32 adx_parse_header_loop(u8 *hdr, s32 size, s32 *loop_enabled, s16 *loop_type, 
     if (err != 0) {
         return err;
     }
-    hsz = 0x30;
+    hsz = 48;
     if (ver == 4) {
-        hsz = 0x3C;
+        hsz = 60;
     }
     if (size < hsz) {
         return -1;
@@ -77,11 +77,11 @@ s32 adx_parse_header_loop_points(u8 *hdr, s32 size, u16 *out0, u16 *out1) {
     AdxHeader *h = (AdxHeader *)hdr;
     s32 err;
     u8 ver;
-    if (size < 0x14) {
+    if (size < 20) {
         err = -1;
     } else if (h->magic != 0x8000) {
         err = -2;
-    } else if (h->header_offset < 0x10) {
+    } else if (h->header_offset < 16) {
         err = -1;
     } else {
         ver = h->version;
@@ -91,13 +91,13 @@ s32 adx_parse_header_loop_points(u8 *hdr, s32 size, u16 *out0, u16 *out1) {
         return -1;
     }
     if (ver >= 4U) {
-        if (size < 0x20) {
+        if (size < 32) {
             return -1;
         }
         if (h->magic != 0x8000) {
             return -2;
         }
-        if (h->header_offset < 0x1C) {
+        if (h->header_offset < 28) {
             return -1;
         }
         out0[0] = h->loop_points[0];
@@ -112,13 +112,13 @@ s32 adx_parse_header_loop_points(u8 *hdr, s32 size, u16 *out0, u16 *out1) {
 
 s32 adx_parse_header_cutoff(u8 *hdr, s32 size, u16 *cutoff) {
     AdxHeader *h = (AdxHeader *)hdr;
-    if (size < 0x12) {
+    if (size < 18) {
         return -1;
     }
     if (h->magic != 0x8000) {
         return -2;
     }
-    if (h->header_offset < 0xE) {
+    if (h->header_offset < 14) {
         return -1;
     }
     *cutoff = h->cutoff;
@@ -126,7 +126,7 @@ s32 adx_parse_header_cutoff(u8 *hdr, s32 size, u16 *cutoff) {
 }
 
 s32 adx_parse_header_info(u8 *hdr, s32 size, s16 *len, u8 *encoding, s8 *bits, s8 *block_bytes, u8 *channels, s32 *rate, s32 *samples, s32 *block_samples) {
-    if (size < 0x10) {
+    if (size < 16) {
         return -1;
     }
     if ((u16)((hdr[0] << 8) | hdr[1]) != 0x8000) {

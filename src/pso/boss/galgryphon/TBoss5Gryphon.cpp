@@ -112,8 +112,8 @@ BmlResourceDescriptor boss5_gryphon_bml_desc = {
     "bm_modelparticle_gryphon.bml", bm_modelparticle_gryphon_model_names, bm_modelparticle_gryphon_motion_names, 3, 1,
 };
 // Ids resolved into boss5_gryphon_attack_params / boss5_gryphon_behavior_params by the resource loader.
-s32 boss5_gryphon_attack_param_ids[5] = { 0x1E, 0x1F, 0x20, 0x21, 0x22 };
-s32 boss5_gryphon_behavior_param_ids[3] = { 0x1E, 0x1F, 0x20 };
+s32 boss5_gryphon_attack_param_ids[5] = { 30, 31, 32, 33, 34 };
+s32 boss5_gryphon_behavior_param_ids[3] = { 30, 31, 32 };
 s32 boss5_gryphon_base_stat_indices[3] = { 0, 0, 0 };
 s32 boss5_gryphon_attack_stat_indices[3] = { 0, 1, 2 };
 s32 boss5_gryphon_resistance_stat_indices[3] = { 0, 0, 0 };
@@ -132,7 +132,7 @@ CollisionBody boss5_gryphon_collision_body_parts[10] = {
 };
 extern const Vec boss5_gryphon_arena_center = { 0.0f, 0.0f, 0.0f };
 extern const DragonAttackParams boss5_gryphon_params_b = { 0, 0.0f, 30.0f, {7.0f, 1} };
-extern const s32 boss5_gryphon_effect_ids[9] = { 0x220, 0x221, 0x222, 0x202, 0x200, 0x207, 0x223, 0x224, 0x225 };
+extern const s32 boss5_gryphon_effect_ids[9] = { 544, 545, 546, 514, 512, 519, 547, 548, 549 };
 extern const s32 boss5_gryphon_bone_capture_node_indices[16] = {
     4, 11, 27, 43, 46, 47, 48, 66, 69, 70, 71, 95, 128, 144, 159, 999,
 };
@@ -182,7 +182,7 @@ AttackParams *boss5_gryphon_attack_params[5];
 Boss5GryphonParams *boss5_gryphon_behavior_params[3];
 Vec boss5_gryphon_bone_capture_origin;
 Vec boss5_gryphon_camera_pos_vec;
-u8 boss5_gryphon_direction_vec[0x10];  // a Vec; the split end counts the 4 bytes of .bss alignment after it
+u8 boss5_gryphon_direction_vec[16];    // a Vec; the split end counts the 4 bytes of .bss alignment after it
 // Set up by this file's static initializer (the last function in the object): 3x and 2x the enemies'
 // per-frame gravity (TObjEneDD's -0.1f), the pair TBoss1Dragon names lift and gravity accel.
 f32 boss5_gryphon_lift_accel = gryphon_three * enemy_gravity_accel;
@@ -210,11 +210,11 @@ TObjMotionAction boss5_gryphon_action_table[27] = {
     { MOTION_MODE_LOOP, 0, 5, 0.9f, 0x7 },
     { MOTION_MODE_ONCE, 0, 4, 0.57f, 0 },
     { MOTION_MODE_ONCE, 0, 3, 0.7f, 0 },
-    { MOTION_MODE_CHAIN, 11, 22, 1.0f, 0xa },
-    { MOTION_MODE_LOOP, 0, 21, 1.0f, 0xb },
+    { MOTION_MODE_CHAIN, 11, 22, 1.0f, 0xA },
+    { MOTION_MODE_LOOP, 0, 21, 1.0f, 0xB },
     { MOTION_MODE_ONCE, 0, 23, 1.0f, 0 },
-    { MOTION_MODE_CHAIN, 14, 15, 0.4f, 0xd },
-    { MOTION_MODE_LOOP, 0, 14, 0.35f, 0xe },
+    { MOTION_MODE_CHAIN, 14, 15, 0.4f, 0xD },
+    { MOTION_MODE_LOOP, 0, 14, 0.35f, 0xE },
     { MOTION_MODE_ONCE, 0, 12, 0.4f, 0 },
     { MOTION_MODE_CHAIN, 17, 25, 0.75f, 0x10 },
     { MOTION_MODE_LOOP, 0, 24, 0.35f, 0x11 },
@@ -339,8 +339,8 @@ inline s32 TBoss5Gryphon::angle_to_move_target() {
 
 extern "C" {
 // Ids resolved into boss5_gryphon_base_params / boss5_gryphon_resistance_params by the resource loader.
-s32 boss5_gryphon_base_param_ids[1] = { 0x1E };
-s32 boss5_gryphon_resistance_param_ids[1] = { 0x1E };
+s32 boss5_gryphon_base_param_ids[1] = { 30 };
+s32 boss5_gryphon_resistance_param_ids[1] = { 30 };
 const char *boss5_gryphon_type_name_pointer = boss5_gryphon_type_name;
 }
 
@@ -1148,7 +1148,7 @@ void TBoss5Gryphon::spawn_lightning_effect() {
 void TBoss5Gryphon::spawn_attack_effect(const Vec *pos) {
     TParticleCtrl *particle;
 
-    particle = spawn_particle_effect_with_flags(pos, 0x210, 0x40);
+    particle = spawn_particle_effect_with_flags(pos, 528, 0x40);
     if (particle != 0) {
         attach_particle_model(particle, get_bml_model(boss5_gryphon_bml_resource, 1), boss5_gryphon_texture_list, 0, 0, (f32)gryphon_one);
     }
@@ -1157,7 +1157,7 @@ void TBoss5Gryphon::spawn_attack_effect(const Vec *pos) {
 void TBoss5Gryphon::spawn_switch_attack(const Vec *pos) {
     TParticleCtrl *particle;
 
-    particle = spawn_particle_effect_with_flags(pos, 0x211, 0x40);
+    particle = spawn_particle_effect_with_flags(pos, 529, 0x40);
     if (particle != 0) {
         attach_particle_model(particle, get_bml_model(boss5_gryphon_bml_resource, 2), boss5_gryphon_texture_list, 0, 0, (f32)gryphon_one);
     }
@@ -1263,7 +1263,7 @@ void TBoss5Gryphon::update_ground_takeoff(u32 event) {
                 this->flags |= 4;
                 this->run_default_state();
                 enter_flight_mode();
-                start_camera_shake(0x14, gryphon_point_one_five);
+                start_camera_shake(20, gryphon_point_one_five);
                 this->play_se(0x40033409);
                 this->takeoff.step = 1;
             }
@@ -1321,7 +1321,7 @@ void TBoss5Gryphon::update_shockwave_attack(u32 event) {
     f32 speed;
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x18;
+        this->requested_action = 24;
         this->clear_intangible();
         enter_flight_mode();
         this->set_flight_height();
@@ -1472,7 +1472,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
     const Vec *p;
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x1A;
+        this->requested_action = 26;
         this->set_intangible();
         enter_flight_mode();
         this->set_flight_height();
@@ -1508,10 +1508,10 @@ void TBoss5Gryphon::update_death_state(u32 event) {
             v.x = this->position.x;
             v.y = gryphon_negative_thirty;
             v.z = this->position.z;
-            spawn_particle_effect_with_flags(&v, 0x201, 0x40);
-            spawn_particle_effect_with_flags(&v, 0x20D, 0x40);
-            spawn_particle_effect_with_flags(&v, 0x20D, 0x40);
-            spawn_particle_effect_with_flags(&v, 0x20D, 0x40);
+            spawn_particle_effect_with_flags(&v, 513, 0x40);
+            spawn_particle_effect_with_flags(&v, 525, 0x40);
+            spawn_particle_effect_with_flags(&v, 525, 0x40);
+            spawn_particle_effect_with_flags(&v, 525, 0x40);
             play_sound_effect(0x4003230C, 0, 0, 0);
         }
         }
@@ -1584,7 +1584,7 @@ void TBoss5Gryphon::update_demo_state(u32 event) {
         this->work.timer = 0;
         *demo_flag = 1;
         new TBoss5GryphonDemo(tl_01, demo_flag, gryphon_one);
-        this->requested_action = 0x19;
+        this->requested_action = 25;
         TWindowCtrl::suppress_all_slots();
         this->get_target_state_b();
         return;
@@ -1608,18 +1608,18 @@ void TBoss5Gryphon::update_demo_state(u32 event) {
                 if (is_passing_frame((f32)gryphon_sixty_eight)) {
                     VecCopy(&pos, boss5_gryphon_waypoint_vecs);
                     spawn_particle_effect_with_flags(&pos, this->effect_ids[1], 0x40);
-                    start_pad_rumble_all(0x1C, 0x3C);
+                    start_pad_rumble_all(0x1C, 60);
                 } else if (is_passing_frame((f32)gryphon_two_hundred_ten)) {
                     VecCopy(&pos, &boss5_gryphon_waypoint_vecs[1]);
                     spawn_particle_effect_with_flags(&pos, this->effect_ids[1], 0x40);
-                    start_pad_rumble_all(0xC0, 0xF);
+                    start_pad_rumble_all(0xC0, 15);
                 } else if (is_passing_frame((f32)gryphon_four_hundred_twenty) || is_passing_frame((f32)gryphon_four_hundred_sixty_three)) {
                     VecCopy(&pos, &boss5_gryphon_waypoint_vecs[1]);
                     spawn_particle_effect_with_flags(&pos, this->effect_ids[0], 0x40);
                 }
                 if (is_passing_frame((f32)gryphon_two_hundred_ninety)) {
                     play_sound_effect(0x40032A00, NULL, 0, 0);
-                    start_pad_rumble_all(0xA0, 0x3C);
+                    start_pad_rumble_all(0xA0, 60);
                 }
                 if (is_passing_frame(100.0f) || is_passing_frame((f32)gryphon_four_hundred_five)) {
                     play_sound_effect(0x40033409, NULL, 0, 0);
@@ -1666,8 +1666,8 @@ void TBoss5Gryphon::wait_for_players(s32 event) {
         this->work.step = 0;
         return;
     case 3:
-        if (this->work.step > 0x96) {
-            this->transition_enemy_state(0xB);
+        if (this->work.step > 150) {
+            this->transition_enemy_state(11);
         }
     case ENEMY_STATE_LEAVE:
     case 1:
@@ -1816,14 +1816,14 @@ void TBoss5Gryphon::update_glide_in(s32 event) {
                 d = gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             } else {
-                f = (f32)(0x1E - t);
+                f = (f32)(30 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_fifteen));
                 d = -gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(gryphon_three_32nds_turn * f / gryphon_fifteen);
             this->work.timer++;
-            if (this->work.timer > 0x1E) {
+            if (this->work.timer > 30) {
                 this->enter_low_flight_mode();
                 this->set_low_flight_height();
                 this->rotation.x = 0;
@@ -1860,7 +1860,7 @@ void TBoss5Gryphon::update_low_flight_straight(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         if (this->flags & 0x100) {
-            this->requested_action = 0x14;
+            this->requested_action = 20;
         } else {
             this->requested_action = 7;
         }
@@ -1902,7 +1902,7 @@ void TBoss5Gryphon::update_low_flight_circle(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         if (this->flags & 0x100) {
-            this->requested_action = 0x14;
+            this->requested_action = 20;
         } else {
             this->requested_action = 7;
         }
@@ -1937,7 +1937,7 @@ void TBoss5Gryphon::update_low_flight_circle(s32 event) {
         move_along_angle(speed, this->rotation.y);
         if ((f32)this->motion->timer > 6.0f) {
             v = (s32)(gryphon_negative_four * (f32)this->turn_velocity);
-            v = (v < -0x600) ? -0x600 : ((v < 0x600) ? v : 0x600);
+            v = (v < -1536) ? -1536 : ((v < 1536) ? v : 1536);
             d = angle_diff_s16(this->rotation.z, v);
             this->rotation.z = (s32)(gryphon_point_two * (f32)d + (f32)this->rotation.z);
         } else {
@@ -2049,16 +2049,16 @@ void TBoss5Gryphon::update_dive_motion(s32 event) {
                 d = -gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             } else {
-                f = (f32)(0x27 - t);
+                f = (f32)(39 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_nineteen_and_half));
                 d = gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(-(gryphon_five_64ths_turn * f) / gryphon_nineteen_and_half);
             this->work.timer++;
-            if (this->work.timer == 0x11) {
+            if (this->work.timer == 17) {
                 this->requested_action = 8;
-            } else if (this->work.timer > 0x27) {
+            } else if (this->work.timer > 39) {
                 this->position.y = gryphon_three_hundred;
                 this->rotation.x = 0;
                 this->work.step = 1;
@@ -2095,7 +2095,7 @@ void TBoss5Gryphon::update_spiral_in(s32 event) {
 
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x13;
+        this->requested_action = 19;
         this->clear_intangible();
         enter_flight_mode();
         this->set_flight_height();
@@ -2122,14 +2122,14 @@ void TBoss5Gryphon::update_spiral_in(s32 event) {
                 d = gryphon_sixty_six_and_half * d + gryphon_sixty_six_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             } else {
-                f = (f32)(0x14 - t);
+                f = (f32)(20 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_ten));
                 d = -gryphon_sixty_six_and_half * d + gryphon_sixty_six_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(gryphon_three_32nds_turn * f / gryphon_ten);
             this->work.timer++;
-            if (this->work.timer > 0x14) {
+            if (this->work.timer > 20) {
                 this->enter_low_flight_mode();
                 this->set_low_flight_height();
                 this->rotation.x = 0;
@@ -2168,7 +2168,7 @@ void TBoss5Gryphon::handle_descend_state(s32 event) {
 
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x16;
+        this->requested_action = 22;
         this->clear_intangible();
         enter_flight_mode();
         this->set_flight_height();
@@ -2226,7 +2226,7 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
 
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x14;
+        this->requested_action = 20;
         this->clear_intangible();
         enter_flight_mode();
         this->set_flight_height();
@@ -2247,16 +2247,16 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
                 d = -gryphon_eighty_one_and_half * d + gryphon_eighty_one_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             } else {
-                f = (f32)(0x27 - t);
+                f = (f32)(39 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_nineteen_and_half));
                 d = gryphon_eighty_one_and_half * d + gryphon_eighty_one_and_half;
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(-(gryphon_five_64ths_turn * f) / gryphon_nineteen_and_half);
             this->work.timer++;
-            if (this->work.timer == 0xB) {
-                this->requested_action = 0x15;
-            } else if (this->work.timer > 0x27) {
+            if (this->work.timer == 11) {
+                this->requested_action = 21;
+            } else if (this->work.timer > 39) {
                 this->position.y = gryphon_two_hundred_thirty;
                 this->rotation.x = 0;
                 this->work.step = 1;
@@ -2300,7 +2300,7 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
 void TBoss5Gryphon::update_run_in(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0xA;
+        this->requested_action = 10;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2328,7 +2328,7 @@ void TBoss5Gryphon::state_move(s32 event) {
     s32 ang;
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0xB;
+        this->requested_action = 11;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2386,7 +2386,7 @@ void TBoss5Gryphon::update_run_out(s32 event) {
 
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0xC;
+        this->requested_action = 12;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2433,7 +2433,7 @@ void TBoss5Gryphon::update_run_out(s32 event) {
 void TBoss5Gryphon::update_crouch_in(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0xD;
+        this->requested_action = 13;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2464,7 +2464,7 @@ void TBoss5Gryphon::update_crouch_in(s32 event) {
 void TBoss5Gryphon::update_crouch(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0xE;
+        this->requested_action = 14;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2487,7 +2487,7 @@ void TBoss5Gryphon::update_crouch(s32 event) {
 void TBoss5Gryphon::update_crouch_out(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0xF;
+        this->requested_action = 15;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2516,7 +2516,7 @@ void TBoss5Gryphon::update_crouch_out(s32 event) {
 void TBoss5Gryphon::update_horn_in(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x10;
+        this->requested_action = 16;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2545,7 +2545,7 @@ void TBoss5Gryphon::update_ground_lightning_attack(s32 event) {
 
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x11;
+        this->requested_action = 17;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2596,7 +2596,7 @@ void TBoss5Gryphon::update_ground_lightning_attack(s32 event) {
 void TBoss5Gryphon::update_horn_out(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x12;
+        this->requested_action = 18;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -2624,7 +2624,7 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
 
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x13;
+        this->requested_action = 19;
         this->clear_intangible();
         enter_flight_mode();
         this->set_flight_height();
@@ -2650,7 +2650,7 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
             this->position.y += gryphon_forty;
             speed = gryphon_point_two_eight;
             this->work.timer++;
-            if (this->work.timer >= 0x28) {
+            if (this->work.timer >= 40) {
                 this->enter_offscreen_mode();
                 this->set_offscreen_height();
                 this->rotation.x = ANGLE_DEGREES(90);
@@ -2681,7 +2681,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
     Vec p;
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x14;
+        this->requested_action = 20;
         this->clear_intangible();
         this->enter_offscreen_mode();
         this->set_offscreen_height();
@@ -2714,7 +2714,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
             this->position.y -= this->dive.fall_speed;
             this->rotation.z += 0x3311;
             if (this->dive.frame >= this->dive.frame_limit) {
-                this->requested_action = 0x16;
+                this->requested_action = 22;
                 this->disable_motion_blend();
                 this->dive.step = 1;
             }
@@ -2756,7 +2756,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
             if (this->dive.frame % 5 == 0) {
                 TBoss5GryphonLightningWing::spawn_corner(this, &w, &v, 0x28, 0x11);
             }
-            if (this->dive.frame == 0x14) {
+            if (this->dive.frame == 20) {
                 this->play_se(0x40033C12);
             }
             this->dive.frame++;
@@ -2858,7 +2858,7 @@ void TBoss5Gryphon::update_roar_state(s32 event) {
 void TBoss5Gryphon::update_howl_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
-        this->requested_action = 0x17;
+        this->requested_action = 23;
         this->clear_intangible();
         this->enter_ground_mode();
         this->set_ground_height();
@@ -3095,16 +3095,16 @@ void TBoss5Gryphon::set_animation_by_state() {
     switch (flight_mode) {
     default:
     case 0:
-        play_animation_index(0x19);
+        play_animation_index(25);
         return;
     case 1:
-        play_animation_index(0x1A);
+        play_animation_index(26);
         return;
     case 3:
-        play_animation_index(0x1B);
+        play_animation_index(27);
         return;
     case 2:
-        play_animation_index(0x1C);
+        play_animation_index(28);
         return;
     }
 }
@@ -3242,7 +3242,7 @@ s32 TBoss5Gryphon::run_action_script_step(Boss5GryphonMotionEntry *out, Boss5Gry
     if (*action != NULL) {
         (this->**action)(out, step);
     }
-    if (index == 0x22) {
+    if (index == 34) {
         return 1;
     }
     return 0;
@@ -3780,8 +3780,8 @@ void TBoss5Gryphon::render_demo() {
         action = (s32)this->parameters[0];
         if (action < 0) {
             action = 0;
-        } else if (action >= 0x1B) {
-            action = 0x1A;
+        } else if (action >= 27) {
+            action = 26;
         }
         anim = this->motion_list[this->action_table[action].motion].motion;
         frame = this->parameters[1];

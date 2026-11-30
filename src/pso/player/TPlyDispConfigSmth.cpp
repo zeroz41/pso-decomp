@@ -302,7 +302,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             item.data1.data_u8[1] = 8;
             break;
         }
-        if (arg < 0xd || arg > 0x10) {
+        if (arg < 13 || arg > 16) {
             if (inventory_objects->set_mode_and_refresh_object(&item) == 0) {
                 return 0;
             }

@@ -126,7 +126,7 @@ void TObjEneBeastBase::beast_update_dead() {
         play_death_sound();
     }
     if (is_passing_frame(BEAST_DEATH_EFFECT_FRAME)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
         spawn_death_effect();
     }
     if (frame < (BEAST_DEATH_SLIDE_FRAME_SCALE * (BEAST_DEATH_SLIDE_FRAME_COUNT * play_speed))) {
@@ -197,7 +197,7 @@ void TObjEneBeastBase::run_hit_reaction() {
     clear_actor_flags(0x240000);
 }
 void TObjEneBeastBase::vfunc_89() {  }
-void TObjEneBeastBase::run_miss_reaction() { clear_actor_flags(256); }
+void TObjEneBeastBase::run_miss_reaction() { clear_actor_flags(0x100); }
 
 void TObjEneBeastBase::beast_update_attack() {
     if (targetId < FIRST_ENEMY_ID) {
@@ -228,7 +228,7 @@ void TObjEneBeastBase::beast_update_attack() {
         if (action_flags != 4) {
             phase = 2;
             requested_action = 0;
-            timer = 0xF;
+            timer = 15;
         }
         break;
     case 2:
@@ -398,7 +398,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
         }
         break;
     case 1:
-        if (target != NULL && is_actor_cadence_frame(0x1E)) {
+        if (target != NULL && is_actor_cadence_frame(30)) {
             Vec d;
             VecCopy(&d, &target->body_center);
             subtract_vector(&d, &body_center);
@@ -414,7 +414,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
         }
         break;
     case 2:
-        if (target != NULL && is_actor_cadence_frame(0x1E)) {
+        if (target != NULL && is_actor_cadence_frame(30)) {
             Vec d;
             VecCopy(&d, &target->body_center);
             subtract_vector(&d, &body_center);
@@ -447,7 +447,7 @@ void TObjEneBeastBase::run_move_action() {
             requested_action = 7;
         } else {
             mode = 2;
-            requested_action = 0xA;
+            requested_action = 10;
         }
         clear_actor_flags(0x04040000);
         clear_player_status_flag(0, 0x0A000000);
@@ -627,7 +627,7 @@ void TObjEneBeastBase::refresh_target() {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
     } else if (test_actor_flags(0x10)) {
-        if (is_actor_cadence_frame(0x1E)) {
+        if (is_actor_cadence_frame(30)) {
             s32 i = 0;
             best = NO_ENTITY_ID;
             Vec d = beast_zero_vector;
@@ -653,7 +653,7 @@ void TObjEneBeastBase::refresh_target() {
         }
     } else if (in_group != 0) {
         targetId = get_enemy_target_id(groupRoot());
-    } else if (is_actor_cadence_frame(0x1E)) {
+    } else if (is_actor_cadence_frame(30)) {
         targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
     }
     if (targetId < FIRST_ENEMY_ID) {

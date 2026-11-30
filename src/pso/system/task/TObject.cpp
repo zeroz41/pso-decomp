@@ -244,8 +244,8 @@ TMainTask::TMainTask() : TObject(NULL) {
 }
 
 void TMainTask::init_main_task() {
-    obj_heap = new THeap(0x7a000, 16);
-    alt_heap = new THeap(0x17000, 16);
+    obj_heap = new THeap(0x7a000, 0x10);
+    alt_heap = new THeap(0x17000, 0x10);
     #define o(var, dummy) \
         var = new TObject(this); \
         var->m_name = var##_name;

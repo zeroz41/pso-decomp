@@ -98,10 +98,10 @@ CollisionBody forest_box_collision_body_parts = {
 };
 
 static TObjChipParams forest_box_break_params[4] = {
-    { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 0x32, 0.0f, 1.0f, 0, 0, 0x16 },
-    { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 1.0f, 0, 0, 0x16 },
-    { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 0x32, 0.0f, 0.5f, 0, 0, 0x16 },
-    { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 0.5f, 0, 0, 0x16 },
+    { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 1.0f, 0, 0, 0x16 },
+    { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 1.0f, 0, 0, 0x16 },
+    { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 0.5f, 0, 0, 0x16 },
+    { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.5f, 0, 0, 0x16 },
 };
 
 // TObjContainerBase's name (its constructor and TObjContainerAbeItem's install it)
@@ -111,19 +111,19 @@ const char *container_enemy_name = "TObjContainerEnemy";
 const char *container_no_item_name = "TObjContainerNoItem";
 
 extern const TObjChipParams container_break_particle_parameters = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 0.6f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x14,
 };
 extern const TObjChipParams container_break_small_debris_parameters = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 0x32, 0.0f, 0.5f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x14,
 };
 
 const char *container_abe_enemy_name = "TObjContainerAbeEnemy";
 
 extern const TObjChipParams container_break_debris_desc = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 0.6f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x14,
 };
 extern const TObjChipParams container_break_debris_desc_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 0x32, 0.0f, 0.5f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x14,
 };
 static __declspec(section ".rodata") const char container_event_number_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
 static __declspec(section ".rodata") const char container_random_item_message[] ATTRIBUTE_ALIGN(4) = "<- RANDOM ITEM";
@@ -280,7 +280,7 @@ f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPay
     s32 kind;
 
     kind = payload.kind;
-    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 0x13)) {
+    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 19)) {
         receive_physical_attack(NULL, container_item_one);
     }
     return container_item_zero;
@@ -465,8 +465,8 @@ void TObjContainerItem::spawn_break_effects() const {
         b.floor_y = position.y;
         b.model = get_forest_box_model(0);
         b.textures = forest_box_textures;
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -579,8 +579,8 @@ void TObjContainerEnemy::spawn_break_effects() const {
         b.floor_y = position.y;
         b.model = get_forest_box_model(0);
         b.textures = forest_box_textures;
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -677,8 +677,8 @@ void TObjContainerNoItem::spawn_break_effects() const {
         b.floor_y = position.y;
         b.model = get_forest_box_model(0);
         b.textures = forest_box_textures;
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -776,8 +776,8 @@ void TObjContainerAbeItem::spawn_break_effects() const {
     b.floor_y = yb;
     b.model = get_container_breakup_model(1);
     b.textures = container_breakup_textures;
-    spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-    spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+    spawn_particle_effect_with_flags(&position, 69, 0x40);
+    spawn_particle_effect_with_flags(&position, 70, 0x40);
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
@@ -904,8 +904,8 @@ void TObjContainerAbeEnemy::spawn_break_effects() const {
         b.floor_y = yb;
         b.model = get_container_breakup_model(1);
         b.textures = container_breakup_textures;
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);

@@ -207,12 +207,12 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
     case 5:
         break;
     case 3:
-        if (state_step > 0x1C2) {
+        if (state_step > 450) {
             actorFlags |= 0x800;
-            transition_enemy_state(0xA);
+            transition_enemy_state(10);
             VecCopy(&v, &position);
             v.y += re2_flower_five;
-            spawn_particle_effect_with_flags(&v, 0xD3, 0x40);
+            spawn_particle_effect_with_flags(&v, 211, 0x40);
             {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
                 prm.contact.recoil = prm.attack.power = *re2_flower_movement_params;
@@ -234,23 +234,23 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
             }
         }
         if (TObjEneDD::check_v2_mode()) {
-            state_step += 0x14;
+            state_step += 20;
         } else {
             state_step += 1;
         }
-        if (state_step < 0x12C) {
-            step = 0x11;
+        if (state_step < 300) {
+            step = 17;
             rotation.y += 0x400;
-        } else if (state_step < 0x168) {
-            step = 0x22;
+        } else if (state_step < 360) {
+            step = 34;
             rotation.y += 0x800;
-        } else if (state_step < 0x1B3) {
-            step = 0x44;
+        } else if (state_step < 435) {
+            step = 68;
             rotation.y += 0x1000;
         } else {
-            step = 0x44;
+            step = 68;
         }
-        if (state_step < 0x1B3) {
+        if (state_step < 435) {
             if (state_timer == 0) {
                 blink_level += step;
                 if (blink_level > 0xFF) {

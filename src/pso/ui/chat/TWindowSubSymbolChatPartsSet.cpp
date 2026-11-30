@@ -74,7 +74,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
     for (; i < ARRAY_COUNT(data_ptr->facial_parts); i++) {
         if (is_facial_part_set(instance, i)) {
             if (skip-- <= 0) {
-                sign = (u32) i >> 0x1FU;
+                sign = (u32) i >> 31U;
                 facial = data_ptr->facial_parts[i];
                 first_part_index = i;
                 second_part_index = i;
@@ -82,8 +82,8 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
                 cursor_y = (s16) (i / 2);
                 part_id = (s16) (u8) facial;
                 *selection_out = (facial >> 8U) & 7;
-                *first_flag_out = (facial >> 0xBU) & 1;
-                *second_flag_out = (facial >> 0xCU) & 1;
+                *first_flag_out = (facial >> 11U) & 1;
+                *second_flag_out = (facial >> 12U) & 1;
                 return 1;
             }
         }
@@ -108,13 +108,13 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
   scale = 2.0f;
   if (((s32) (*result)) == 1)
   {
-    cursor_x = 0x14;
-    cursor_y = 0x20;
+    cursor_x = 20;
+    cursor_y = 32;
   }
   else
   {
-    cursor_x = 0x20;
-    cursor_y = 0x20;
+    cursor_x = 32;
+    cursor_y = 32;
   }
   sel = 0;
   do
@@ -189,9 +189,9 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
         if (*result_out != 0) {
             e2 = get_entry_offset_d((u32)second_part_index);
             e2->flags &= ~2;
-            set_pos(e2, (s16)(0x40 - cursor_x), cursor_y);
+            set_pos(e2, (s16)(64 - cursor_x), cursor_y);
             set_part_sprite(e2, part_id, *first_flag_out == 0, *second_flag_out);
-        } else if ((u32)second_part_index < 0xC) {
+        } else if ((u32)second_part_index < 12) {
             get_entry_offset_d((u32)second_part_index)->flags |= 2;
         }
         break;
@@ -251,14 +251,14 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
             if (cursor_x < 0) {
                 cursor_x = 0;
             }
-            if (cursor_x >= 0x40) {
-                cursor_x = 0x3F;
+            if (cursor_x >= 64) {
+                cursor_x = 63;
             }
             if (cursor_y < 0) {
                 cursor_y = 0;
             }
-            if (cursor_y >= 0x40) {
-                cursor_y = 0x3F;
+            if (cursor_y >= 64) {
+                cursor_y = 63;
             }
             break;
         case 1:
@@ -348,7 +348,7 @@ TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *pos
     selection_out = NULL;
     first_flag_out = first;
     second_flag_out = second;
-    WindowHeading *heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x34), client_index);
+    WindowHeading *heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(52), client_index);
     heading_display = heading;
     offset_x = 21.0f;
     offset_y = 49.0f;

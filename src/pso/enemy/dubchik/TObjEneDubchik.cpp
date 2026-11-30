@@ -154,14 +154,14 @@ CollisionBody dubchik_collision_body[1] = {
     { { 0.0f, 9.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-BreakUpParamRow dubchik_breakup_params = { 0x14, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
+BreakUpParamRow dubchik_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 
 EnemyMoveParams dubchik_movement = {150.0f, 0.37037036f, 0x400, { 0x1E0000, 0, 1, 0 }};
 
-__declspec(section ".data") s16 dubchik_part0_node_ids[3] = { 0x14, 0x15, -1 };
-s16 dubchik_part1_node_ids[6] = { 0x2B, 0x31, 0x32, 0x33, 0x34, -1 };
-s16 dubchik_part2_node_ids[9] = { 0x17, 0x1A, 0x1D, 0x1F, 0x20, 0x21, 0x23, 0x24, -1 };
-__declspec(section ".data") s16 dubchik_part_root_node_ids[3] = { 0x14, 0x2B, 0x17 };
+__declspec(section ".data") s16 dubchik_part0_node_ids[3] = { 20, 21, -1 };
+s16 dubchik_part1_node_ids[6] = { 43, 49, 50, 51, 52, -1 };
+s16 dubchik_part2_node_ids[9] = { 23, 26, 29, 31, 32, 33, 35, 36, -1 };
+__declspec(section ".data") s16 dubchik_part_root_node_ids[3] = { 20, 43, 23 };
 
 
 
@@ -295,30 +295,30 @@ void TObjEneDubchik::load_resources() {
     } else {
         dubchik_variant_texlist = LoadPvmFileTls(dubchik_gvm_filename());
     }
-    n = find_model_node(dubchik_resource->models[1].model, 0x17);
+    n = find_model_node(dubchik_resource->models[1].model, 23);
     n->sibling = NULL;
     init_fake_tec_texlist();
-    lbl_805D509C = find_model_node(dubchik_resource->models[0].model, 0x15);
-    lbl_805D50A0 = find_model_node(dubchik_resource->models[0].model, 0x2A);
-    find_model_node(dubchik_resource->models[1].model, 0x15)->evalflags |= NJD_EVAL_HIDE;
+    lbl_805D509C = find_model_node(dubchik_resource->models[0].model, 21);
+    lbl_805D50A0 = find_model_node(dubchik_resource->models[0].model, 42);
+    find_model_node(dubchik_resource->models[1].model, 21)->evalflags |= NJD_EVAL_HIDE;
     breakup_model_ptr = new TBreakUpMdlData(dubchik_resource->models[0].model);
     dubchik_scratch_trail0_points[0] = new SampledMotionPoints(2, 28.0f, 35.0f, 1.0f);
-    dubchik_scratch_trail0_points[0]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 6), 0x1C, 0x24);
+    dubchik_scratch_trail0_points[0]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 6), 28, 36);
     dubchik_scratch_trail1_points[0] = new SampledMotionPoints(2, 36.0f, 40.0f, 1.0f);
-    dubchik_scratch_trail1_points[0]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 6), 0x2E, 0x32);
+    dubchik_scratch_trail1_points[0]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 6), 46, 50);
     p = new SampledMotionPoints(2, 30.0f, 38.0f, 1.0f);
     t = dubchik_scratch_trail0_points;
     t[1] = p;
-    t[1]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 7), 0x1C, 0x24);
+    t[1]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 7), 28, 36);
     p = new SampledMotionPoints(2, 50.0f, 58.0f, 1.0f);
     t = dubchik_scratch_trail1_points;
     t[1] = p;
-    t[1]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 7), 0x2E, 0x32);
+    t[1]->sample_two_nodes(get_bml_model(dubchik_resource, 0), get_bml_motion(dubchik_resource, 7), 46, 50);
     for (i = 0; i < 2; i++) {
-        dubchik_base_params_by_variant[i] = register_boss(i + 0x1B);
-        dubchik_attack_params_by_variant[i] = dispatch_shared_handler_b(i + 0x1B);
-        dubchik_resistance_params_by_variant[i] = register_object(i + 0x1B);
-        dubchik_behavior_params_by_variant[i] = (TObjEneDubchikBehaviorParams *)dispatch_shared_handler_a(i + 0x1B);
+        dubchik_base_params_by_variant[i] = register_boss(i + 27);
+        dubchik_attack_params_by_variant[i] = dispatch_shared_handler_b(i + 27);
+        dubchik_resistance_params_by_variant[i] = register_object(i + 27);
+        dubchik_behavior_params_by_variant[i] = (TObjEneDubchikBehaviorParams *)dispatch_shared_handler_a(i + 27);
     }
     mdl = dubchik_resource->models[0].model;
     for (i = 0; i < ARRAY_COUNT(dubchik_part_root_node_ids); i++) {
@@ -487,12 +487,12 @@ void TObjEneDubchik::update_proximity_state() {
     switch (this->mode) {
     case 8:
     case 0:
-        if (this->is_actor_cadence_frame(0x1E) && (find_target_in_range(this->search_range) != 0)) {
+        if (this->is_actor_cadence_frame(30) && (find_target_in_range(this->search_range) != 0)) {
             this->update_if_active(1);
         }
         break;
     case 1:
-        if (this->is_actor_cadence_frame(0x1E)) {
+        if (this->is_actor_cadence_frame(30)) {
             find_target_in_range((f32) (50.0f + this->search_range));
         }
         current_target = target;
@@ -522,7 +522,7 @@ void TObjEneDubchik::update_proximity_state() {
                 this->update_if_active(2);
                 return;
             }
-        } else if (this->is_actor_cadence_frame(0x1E)) {
+        } else if (this->is_actor_cadence_frame(30)) {
             this->find_target_in_range((f32) (50.0f + this->search_range));
         }
         break;
@@ -630,7 +630,7 @@ void TObjEneDubchik::update_knockback() {
         }
         velocity.x *= 0.75f;
         velocity.z *= 0.75f;
-        if (requested_action == 0xE) {
+        if (requested_action == 14) {
             velocity.x = velocity.z = 0.0f;
             state = 3;
             set_invuln_flags();
@@ -703,7 +703,7 @@ void TObjEneDubchik::update_fall_apart() {
         }
         velocity.x *= 0.75f;
         velocity.z *= 0.75f;
-        if (requested_action == 0xE) {
+        if (requested_action == 14) {
             if ((s32)variant != 0 || reassemble_count >= 5) {
                 start_dying();
             } else {
@@ -887,9 +887,9 @@ void TObjEneDubchik::update_shoot() {
         }
     case 1:
         if (shot_count == 1) {
-            s16 v = 0x11;
+            s16 v = 17;
             if (collapsed != 0) {
-                v = 0x12;
+                v = 18;
             }
             requested_action = v;
         }
@@ -913,8 +913,8 @@ void TObjEneDubchik::update_shoot() {
         }
         if (fire != 0) {
             render_anim_model_at_pos();
-            get_anim_node_position(0x22, &muzzle_position);
-            effect = create_particle_emitter(&muzzle_position, 0x119);
+            get_anim_node_position(34, &muzzle_position);
+            effect = create_particle_emitter(&muzzle_position, 281);
             timer = get_int_parameter(1);
             state = 3;
         }
@@ -928,7 +928,7 @@ void TObjEneDubchik::update_shoot() {
         check_object_collisions();
         check_enemy_body_collisions(this);
         render_anim_model_at_pos();
-        get_anim_node_position(0x22, &muzzle_position);
+        get_anim_node_position(34, &muzzle_position);
         if (effect != NULL) {
             effect->set_position(&muzzle_position);
         }
@@ -955,11 +955,11 @@ void TObjEneDubchik::update_shoot() {
                 fire = is_passing_frame(7.0f);
             }
             if (fire != 0) {
-                timer = 0xF;
+                timer = 15;
                 state = 5;
             }
         } else if (action_flags != 4U) {
-            timer = 0x1E;
+            timer = 30;
             state = 6;
         }
         break;
@@ -1102,9 +1102,9 @@ void TObjEneDubchik::load_params() {
 
 void TObjEneDubchik::render_model_and_set_attach_points() {
     render_anim_model_at_pos();
-    get_anim_node_position(0x13, &part_offsets[0]);
-    get_anim_node_position(0x28, &part_offsets[1]);
-    get_anim_node_position(0x29, &part_offsets[2]);
+    get_anim_node_position(19, &part_offsets[0]);
+    get_anim_node_position(40, &part_offsets[1]);
+    get_anim_node_position(41, &part_offsets[2]);
 }
 
 void TObjEneDubchik::apply_broken_part_visibility() {
@@ -1154,7 +1154,7 @@ void TObjEneDubchik::set_flag_start_effect() {
         behavior_flags = flags | 0x04000000;
         behavior_flags |= 1;
         behavior_flags &= 0xFF7FFFFF;
-        timer = 0x1E;
+        timer = 30;
         create_dead_spot(&body_center, timer, 2.0f);
     }
 }

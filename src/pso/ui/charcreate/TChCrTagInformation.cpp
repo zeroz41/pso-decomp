@@ -33,13 +33,13 @@ void TChCrTagInformation::draw_char_info_sprites() {
     draw_ui_sprite_scaled(0x8A, &b, &bs, -1.8125f, 0.5f * alpha);
     restore_saved_depth_alpha_state();
     vec2f d = {307.0f, 272.0f};
-    draw_ui_sprite(0x47, &d, -1.8125f, alpha);
+    draw_ui_sprite(71, &d, -1.8125f, alpha);
     vec2f e = {599.0f, 272.0f};
-    draw_ui_sprite(0x48, &e, -1.8125f, alpha);
+    draw_ui_sprite(72, &e, -1.8125f, alpha);
     vec2f f = {307.0f, 420.0f};
-    draw_ui_sprite(0x45, &f, -1.8125f, alpha);
+    draw_ui_sprite(69, &f, -1.8125f, alpha);
     vec2f g = {599.0f, 420.0f};
-    draw_ui_sprite(0x46, &g, -1.8125f, alpha);
+    draw_ui_sprite(70, &g, -1.8125f, alpha);
     vec2f hs = {35.5f, 1.0f};
     vec2f h = {315.0f, 272.0f};
     draw_ui_sprite_scaled(0x41, &h, &hs, -1.8125f, alpha);

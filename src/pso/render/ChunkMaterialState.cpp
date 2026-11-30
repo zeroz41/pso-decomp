@@ -134,15 +134,15 @@ s16 scale_axis_value(s16 x) {
 }
 
 void clamp_pad_axes(PADStatus *pad) {
-    if (pad->stickX > 0x59) {
-        pad->stickX = 0x59;
-    } else if (pad->stickX < -0x59) {
-        pad->stickX = -0x59;
+    if (pad->stickX > 89) {
+        pad->stickX = 89;
+    } else if (pad->stickX < -89) {
+        pad->stickX = -89;
     }
-    if (pad->stickY > 0x59) {
-        pad->stickY = 0x59;
-    } else if (pad->stickY < -0x59) {
-        pad->stickY = -0x59;
+    if (pad->stickY > 89) {
+        pad->stickY = 89;
+    } else if (pad->stickY < -89) {
+        pad->stickY = -89;
     }
 }
 
@@ -153,7 +153,7 @@ void init_matrix_stack(void *buffer, s32 depth) {
     current_matrix = stack;
     matrix_stack_limit = stack + (depth - 1);
     PSMTXIdentity(identity_matrix == 0 ? *stack : identity_matrix);
-    move_data(matrix_stack_base, identity_matrix, 0x30);
+    move_data(matrix_stack_base, identity_matrix, 48);
 }
 
 void init_light_globals(s32, s32) {

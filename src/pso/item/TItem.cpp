@@ -480,7 +480,7 @@ void TItem::place_on_ground(s16 floor, f32 *pos, s32 quiet) {
     snap_to_ground();
     refresh_collision_body_centers();
     if (item_ground_placement_enabled != 0) {
-        spawn_particle_effect(&position, 0x9B);
+        spawn_particle_effect(&position, 155);
     }
 }
 
@@ -564,7 +564,7 @@ void TItem::handle_pickup(s16 floor, TObjPlayer *player) {
 
 void TItem::send_field_state(s16 floor, TObjPlayer *player) {
     if (floor == get_current_floor()) {
-        spawn_particle_effect(&position, 0x9B);
+        spawn_particle_effect(&position, 155);
         player->play_sound_if_on_floor(0x52802);
     }
 }
@@ -777,7 +777,7 @@ s32 is_item_stackable(s32 type, s32 kind) {
     if (kind < 9 && kind != 2) {
         return 1;
     }
-    if (kind == 0x10) {
+    if (kind == 16) {
         return 1;
     }
     return 0;
@@ -1112,7 +1112,7 @@ void TItem::end_particle_tev() {
     }
 }
 
-void TItem::request_particle_indirect_effect() { request_indirect_effect(31); }
+void TItem::request_particle_indirect_effect() { request_indirect_effect(0x1F); }
 
 void TItem::end_shield_tev() {
     if (item_render_state.test_flags_any(ITEM_RENDER_SHIELD_TEV)) {
@@ -1580,7 +1580,7 @@ void TItem::use_combination_recipe() {
                 replaced->add_item_flags(0x80);
             }
         }
-        apply_switch_attack(0x8D);
+        apply_switch_attack(141);
         notify_owner(0x40001421);
         consume_item_by_id(get_item_id());
     }

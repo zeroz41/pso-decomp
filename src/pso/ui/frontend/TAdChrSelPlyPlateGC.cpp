@@ -732,7 +732,7 @@ u32 get_multiplayer_controller_active_index(int index) {
       missing = missing + 1;
     }
   }
-  return index - missing & ~(index - missing >> 0x1f);
+  return index - missing & ~(index - missing >> 31);
 }
 
 void TAdChrSelPlyPlateGC::render() {
@@ -763,7 +763,7 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
     }
     if (TAdMultiPlyChrSelectGC::select_mode == 1) {
         TAdMultiPlyChrSelectGC::get_state();
-        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() < 0xD) {
+        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() < 13) {
             return;
         }
     }
@@ -783,7 +783,7 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
                 cursor[2][1] = quad[i][j].y;
                 cursor[2][3] = quad[i][j].w;
                 set_color_blending_mode(0, 8);
-                set_color_blending_mode(1, 0xA);
+                set_color_blending_mode(1, 10);
                 begin_screen_draw(1);
                 set_texture_list(chr_sel_plate_cursor_texture_list);
                 set_draw_texture_and_color(0, cursor_color[i][j]);

@@ -54,7 +54,7 @@ void TBoss6Rock::spawn_crush_rocks(Vec *point, s32 kind) {
         n = 3;
         break;
     }
-    for (i = 0; i < 0x12 / n; i++) {
+    for (i = 0; i < 18 / n; i++) {
         for (j = 0; j < n; j++) {
             Vec p = *point;
             s32 angle = (s32)(65535.0f * (0.000030517578f * (f32)rand()));
@@ -132,8 +132,8 @@ TBoss6CrushPtcl *TBoss6CrushPtcl::create(Vec *point) {
 TBoss6CrushPtcl::TBoss6CrushPtcl(TObject *parent, Vec *point) : TObject(parent) {
     m_name = TBoss6CrushPtcl::name;
     Vec position = *point;
-    dust_emitter = create_particle_emitter(&position, 0x203);
-    debris_emitter = create_particle_emitter(&position, 0x204);
+    dust_emitter = create_particle_emitter(&position, 515);
+    debris_emitter = create_particle_emitter(&position, 516);
     age = 0;
 }
 

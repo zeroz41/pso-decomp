@@ -24,7 +24,7 @@ void TItemWeaponTechnicalCrozier::emit_marker_effects() {
 
 
 TItemWeaponTechnicalCrozier::TItemWeaponTechnicalCrozier(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 
 

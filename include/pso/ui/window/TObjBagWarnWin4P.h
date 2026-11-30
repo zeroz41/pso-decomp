@@ -18,7 +18,7 @@ public:
     void create_window();
 
     TWindowMessage *message_window;
-    char message_text[0x80];
+    char message_text[128];
     s32 open_delay; // name inferred: frames left before the window opens
 };
 

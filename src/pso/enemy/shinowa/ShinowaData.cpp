@@ -6,7 +6,7 @@
 
 // The Shinowa code's constant objects; string objects are named after their contents.
 
-extern const BreakUpParamRow shinowa_mirage_breakup_params = { 0x14, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
+extern const BreakUpParamRow shinowa_mirage_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
 extern const s32 shinowa_mirage_base_param_ids[2] = { 6, 19 };
 extern const s32 shinowa_mirage_attack_param_ids[2] = { 6, 71 };
 extern const s32 shinowa_mirage_resistance_param_ids[2] = { 6, 19 };

@@ -22,8 +22,8 @@ void TItemWeaponPartisan::emit_marker_effects() {
             owner->try_spend_actor_meseta(10000);
             show_meseta_label(owner, &owner->body_center, 0, -10000);
             apply_scale_if_active(3.0f);
-            spawn_particle_effect(&owner->body_center, 0x66);
-            spawn_particle_effect(&owner->body_center, 0x66);
+            spawn_particle_effect(&owner->body_center, 102);
+            spawn_particle_effect(&owner->body_center, 102);
         } else {
             ((TItemWeapon *)this)->update_active_game_effect();
         }

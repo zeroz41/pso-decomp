@@ -328,7 +328,7 @@ TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
     reveal_line = 0;
     next_line = 0;
     line_count = rows;
-    line_display_ticks = 0xB4;
+    line_display_ticks = 180;
     target_scroll_y = 0.0f;
     next_line_y = 0.0f;
     lines = new TWindowMessageLine[rows];

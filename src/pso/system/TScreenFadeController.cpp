@@ -175,7 +175,7 @@ s32 TColorOverlayFade::lerp_color(f32 t) {
     b0 = start_color[2];
     r0 = start_color[0];
     a0 = start_color[3];
-    return (((((((s32) ((t * (f32) (target_color[0] - r0)) + (f32) r0) << 0x18)) | (((s32) ((t * (f32) (target_color[1] - g0)) + (f32) g0) << 0x10) & 0xFF0000 & ~0xFF000000)) & ~0xFF00) | (((s32) ((t * (f32) (target_color[2] - b0)) + (f32) b0) << 8) & 0xFF00)) & ~0xFF) | ((s32) ((t * (f32) (target_color[3] - a0)) + (f32) a0) & 0xFF);
+    return (((((((s32) ((t * (f32) (target_color[0] - r0)) + (f32) r0) << 24)) | (((s32) ((t * (f32) (target_color[1] - g0)) + (f32) g0) << 16) & 0xFF0000 & ~0xFF000000)) & ~0xFF00) | (((s32) ((t * (f32) (target_color[2] - b0)) + (f32) b0) << 8) & 0xFF00)) & ~0xFF) | ((s32) ((t * (f32) (target_color[3] - a0)) + (f32) a0) & 0xFF);
 }
 #pragma pop
 

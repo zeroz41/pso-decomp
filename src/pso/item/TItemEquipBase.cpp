@@ -30,7 +30,7 @@ void play_target_impact_effect(TObject *layer, void *weapon, u16 actor_id, s32 c
         VecCopy(&pos, &target->position);
         pos.y = target->body_center.y;
     }
-    spawn_particle_effect(&pos, 0x45);
+    spawn_particle_effect(&pos, 69);
 }
 
 EquipHpTpBonus *TItemEquipBase::get_stat_bonus_ptr() { return &hp_tp_bonus; }

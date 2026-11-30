@@ -10,10 +10,10 @@
 struct GuildCardRecord {
     s32 id;
     s32 serial;
-    char name[0x11];
-    char ship_name[0x11];
-    char block_name[0x11];
-    char team_name[0x11];
+    char name[17];
+    char ship_name[17];
+    char block_name[17];
+    char team_name[17];
     TRecvPort recv_port;
     TPlyMeetUserExtension ext;
 

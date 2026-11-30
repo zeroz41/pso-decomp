@@ -74,8 +74,8 @@ void TObjFogCollision::init_params() {
         this->set_params[0] = 0;
         return;
     }
-    if (level >= 0x80) {
-        this->set_params[0] = 0x7F;
+    if (level >= 128) {
+        this->set_params[0] = 127;
     }
 }
 
@@ -419,8 +419,8 @@ void TObjFogCollision_Manager::run_task() {
                 }
                 if (level < 0) {
                     level = 0;
-                } else if (level >= 0x80) {
-                    level = 0x7F;
+                } else if (level >= 128) {
+                    level = 127;
                 }
                 if (fog_link != 0) {
                     TFogCtrl::select_fog_for_viewport(this->player, level, 0);
@@ -452,7 +452,7 @@ void TObjFogCollision_Manager::run_task() {
 // per client; callers pass the client as u16).
 TObjFogCollisionPoison_Ticker::TObjFogCollisionPoison_Ticker(TObject *parent, u16 client) : TObject(parent) {
     this->client = client;
-    damage_interval = 0x96;
+    damage_interval = 150;
     damage_timer = 0;
     contact_ticks = 0;
 }
@@ -472,18 +472,18 @@ void TObjFogCollisionPoison_Ticker::run_task() {
             if (damage_timer >= damage_interval) {
                 poison->apply_poison_damage(client);
                 damage_timer = 0;
-                damage_interval = 0x1E;
+                damage_interval = 30;
             }
             contact_ticks++;
         } else {
-            damage_interval = 0x96;
+            damage_interval = 150;
             contact_ticks = 0;
         }
         if (contact_ticks == 1) {
             poison->play_poison_sound();
             return;
         }
-        if (contact_ticks > 0x3C) {
+        if (contact_ticks > 60) {
             poison->play_poison_persistent_sound();
         }
     }

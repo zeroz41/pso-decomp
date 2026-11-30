@@ -50,7 +50,7 @@ void TWindowDeposit::run_task() { update_window(); update_window_entry_list(&ent
 
 TWindowDeposit::~TWindowDeposit() {}
 TWindowDeposit::TWindowDeposit(s16 client)
-    : TWindowBase((u8 *)&window_deposit_layout, client, (u8 *)get_window_layout_position(0x29)) {
+    : TWindowBase((u8 *)&window_deposit_layout, client, (u8 *)get_window_layout_position(41)) {
     WindowTextEntry *label;
     TWindowLayoutRect *amount;
     f32 text_width;

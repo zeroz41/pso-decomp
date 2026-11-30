@@ -114,8 +114,8 @@ TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 targe
     VecCopy(&position, pos);
     target_id = target;
     rotation.x = 0;
-    trail = spawn_particle_effect_with_rotation(&position, &rotation, 0x11C, 2);
-    glow = spawn_particle_effect_with_rotation(&position, &rotation, 0x11D, 2);
+    trail = spawn_particle_effect_with_rotation(&position, &rotation, 284, 2);
+    glow = spawn_particle_effect_with_rotation(&position, &rotation, 285, 2);
     push_matrix_from(identity_matrix);
     {
         Vec dir = volopt_shot_forward;

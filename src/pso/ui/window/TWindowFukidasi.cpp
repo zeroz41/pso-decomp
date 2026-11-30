@@ -424,7 +424,7 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
     this->speaker_id = speaker;
     this->client_index = client;
     if (str != NULL) {
-        len = bounded_strlen(str, (u32)0x18);
+        len = bounded_strlen(str, (u32)24);
         this->name = new char[len + 1];
         strncpy(this->name, str, len + 1);
     } else {
@@ -551,7 +551,7 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
     }
     set_symbol_chat_parts(&entry_list, symbol);
     TWindowSubSymbolChat::play_symbol_sound(((u32) *symbol >> 5U) & 0xF);
-    hide_ticks = 0x5A;
+    hide_ticks = 90;
 }
 
 #pragma push
@@ -591,7 +591,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
-    if (((u32)color < 0xCU) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
+    if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
         this->balloon_color = (s32) balloon_color_table[(u16)color];
     }
 }
@@ -1104,11 +1104,11 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     init_flags(flags);
     switch (content_kind) {
     case 0:
-        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)0x100);
+        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
         hide_ticks = (s16) ((3.3f * (f32) n) + 55.5f);
         break;
     case 1:
-        hide_ticks = 0x5A;
+        hide_ticks = 90;
         break;
     case 2:
         break;
@@ -1139,7 +1139,7 @@ void TWindowFukidasi::show_immediately() {
     save_position();
     tail_scale = 1.0f;
     sync_display_pos();
-    open_tick = 0x186A0;
+    open_tick = 100000;
     t = content_kind;
     switch (t) {
     case 0:

@@ -42,7 +42,7 @@ public:
     virtual void run_task();
     static void create_model();
     static void free_model();
-    BreakupPiece m_pieces[0x1C];
+    BreakupPiece m_pieces[28];
     const f32 (*m_matrix)[4];  // concatenated before each piece is drawn
     Vec m_origin;  // m_matrix applied to the origin
 };

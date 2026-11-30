@@ -323,7 +323,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
                     } else {
                         this->language = 0;
                     }
-                    set_state(0xA);
+                    set_state(10);
                     return;
                 }
             }

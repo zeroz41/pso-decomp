@@ -26,8 +26,8 @@ s32 csn_query_hit_count;
 f32 csn_query_nearest_hit_t;
 CsnHit *csn_query_hit_buffer;
 CsnContact *wall_query_hit_result;
-CsnContact csn_query_contacts[0x20];
-CsnGroup *csn_query_groups[0x100];
+CsnContact csn_query_contacts[32];
+CsnGroup *csn_query_groups[256];
 __declspec(section ".data") CsnHit csn_hit_storage;
 WallRayResult csn_query_map_object;
 
@@ -441,7 +441,7 @@ s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *
         wall_query_hit_result->flags = face->flags;
         break;
     case 2:
-        if (csn_query_hit_count >= 0x20) {
+        if (csn_query_hit_count >= 32) {
             return 0;
         }
         csn_query_hit_buffer->hit_mask = 1;
@@ -486,7 +486,7 @@ CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mas
             rr *= rr;
             if (dx * dx + dz * dz <= rr) {
                 n++;
-                if (n >= 0xF) {
+                if (n >= 15) {
                     break;
                 }
                 *out_groups++ = m;
@@ -527,7 +527,7 @@ CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
       if (((dx * dx) + zSquared) <= r)
       {
         count++;
-        capacityReached = count >= 0x100;
+        capacityReached = count >= 256;
         if (capacityReached)
         {
           break;
@@ -569,7 +569,7 @@ CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
             r *= r;
             if (dsq <= r) {
                 if (calc_segment_xz_distance_sq(&w->center, from, to, &d, w->radius, lenSq, inv) != 0) {
-                    if (++n >= 0x100) {
+                    if (++n >= 256) {
                         break;
                     }
                     *dst++ = w;
@@ -612,7 +612,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
             b = r + g->radius;
             b *= b;
             if (dx * dx + dz * dz <= b) {
-                if (++n >= 0x100) {
+                if (++n >= 256) {
                     break;
                 }
                 *dst++ = g;
@@ -635,7 +635,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
             f32 b = r + face->radius;
             b *= b;
             if (dx * dx + dz * dz <= b) {
-                if (++cnt >= 0x200) {
+                if (++cnt >= 512) {
                     break;
                 }
                 out->copy_wall_polygon(face);
@@ -694,7 +694,7 @@ CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
             r *= r;
             if (dsq <= r) {
                 if (calc_segment_xz_distance_sq(&w->center, a, b, &d, w->radius, lenSq, inv) != 0) {
-                    if (++n >= 0x100) {
+                    if (++n >= 256) {
                         break;
                     }
                     *dst++ = w;
@@ -809,12 +809,12 @@ void free_wall_query_buffer(void) {
     }
 }
 
-void alloc_wall_query_buffer(void) { wall_query_scene_buffer = new WallPolygon[0x200]; }
+void alloc_wall_query_buffer(void) { wall_query_scene_buffer = new WallPolygon[512]; }
 
 // Builds the query buffers, spelled out because the original's static initializer precedes this file's inline
 // copies.
 void __sinit_CsnQuery_cpp() {
-    __construct_array(csn_query_contacts, (ObjectConstructor)init_csn_contact, NULL, sizeof(CsnContact), 0x20);
+    __construct_array(csn_query_contacts, (ObjectConstructor)init_csn_contact, NULL, sizeof(CsnContact), 32);
     csn_hit_storage.init_and_return();
     csn_query_map_object.init();
 }

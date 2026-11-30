@@ -30,12 +30,12 @@
 #include "pso/ui/MenuText.h"
 
 
-char serial_hex_buffer[0x40];
-char serial_decimal_buffer[0x40];
-char TAdEnterSerialAccessGC_serial_buffer[0x14];
-char access_key_dashed_buffer[0x18];
-char stored_serial_dashed_buffer[0x14];
-char enter_serial_formatted_buffer[0x18];
+char serial_hex_buffer[64];
+char serial_decimal_buffer[64];
+char TAdEnterSerialAccessGC_serial_buffer[20];
+char access_key_dashed_buffer[24];
+char stored_serial_dashed_buffer[20];
+char enter_serial_formatted_buffer[24];
 TKeyBoardControl *TAdEnterSerialAccessGC::keyboard_control;
 s32 TAdEnterSerialAccessGC::input_state;
 
@@ -48,8 +48,8 @@ const NJS_POINT2 serial_access_cursor_size = { 330.0f, 20.0f };
 const char *TAdEnterSerialAccessGC::name = "TAdEnterSerialAccessGC";
 
 __declspec(section ".data") NJS_POINT2 serial_entry_status_line_position = { 0.0f, 0.0f };
-__declspec(section ".data") char TAdEnterSerialAccessGC::raw_serial_buffer[0xC] = { 0 };
-__declspec(section ".data") char TAdEnterSerialAccessGC::access_key_input_buffer[0x10] = { 0 };
+__declspec(section ".data") char TAdEnterSerialAccessGC::raw_serial_buffer[12] = { 0 };
+__declspec(section ".data") char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
 
 void TAdSelectCurGC::request_navigation_unlock() { pending_command = 3; }
 
@@ -65,8 +65,8 @@ s32 TKeyBoardControl::get_cursor_position() {
 }
 
 TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC(parent) {
-    char serial[0x10];
-    char access_key[0x10];
+    char serial[16];
+    char access_key[16];
     m_name = TAdEnterSerialAccessGC::name;
     state_timer = 0;
     input_state = 0;
@@ -114,7 +114,7 @@ TAdEnterSerialAccessGC::~TAdEnterSerialAccessGC() {
 }
 
 void TAdEnterSerialAccessGC::run_task() {
-    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(0x17, 4)) >> 1);
+    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(23, 4)) >> 1);
     serial_entry_status_line_position.y = 250.0f;
     serial_entry_status_line_position.x = x;
     prev_state = input_state;
@@ -124,7 +124,7 @@ void TAdEnterSerialAccessGC::run_task() {
         break;
     case 1:
         serial_valid = 0;
-        title = new TAdTitleGC(this, 0xA);
+        title = new TAdTitleGC(this, 10);
         message_window = open_message_window(0);
         draw_window = create_draw_callback();
         if (cursor != NULL) {
@@ -145,7 +145,7 @@ void TAdEnterSerialAccessGC::run_task() {
             cursor->append_entry(&selection_positions[0]);
             cursor->lock_navigation();
         }
-        title = new TAdTitleGC(this, 0xB);
+        title = new TAdTitleGC(this, 11);
         message_window = open_message_window(1);
         draw_window = create_draw_callback();
         keyboard_control = create_keyboard_control(this, 1);
@@ -225,7 +225,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control = NULL;
             }
             cursor->reset_entries();
-            memset(access_key_input_buffer, 0, 0xD);
+            memset(access_key_input_buffer, 0, 13);
             next_state = 1;
             input_state = 5;
             break;
@@ -293,7 +293,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control->queue_destruction();
                 keyboard_control = NULL;
             }
-            strncpy(access_key_input_buffer, text, 0xD);
+            strncpy(access_key_input_buffer, text, 13);
             set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 1);
             next_state = 7;
             input_state = 5;
@@ -307,7 +307,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
 TWindowBase *TAdEnterSerialAccessGC::open_message_window(s32 text_index) {
     TWindowMessage *window = create_message_window_for_size(
         const_cast<NJS_POINT2 *>(&serial_message_window_position), const_cast<NJS_POINT2 *>(&serial_message_window_size));
-    window->append_line(get_localized_text_entry(0x17, text_index), 1);
+    window->append_line(get_localized_text_entry(23, text_index), 1);
     return window;
 }
 
@@ -342,8 +342,8 @@ void TAdEnterSerialAccessGC::set_raw_serial(const char *serial) {
 #pragma pop
 
 void TAdEnterSerialAccessGC::set_access_key(const char *key) {
-    memset(access_key_input_buffer, 0, 0xD);
-    strncpy(access_key_input_buffer, key, 0xD);
+    memset(access_key_input_buffer, 0, 13);
+    strncpy(access_key_input_buffer, key, 13);
 }
 
 void TAdEnterSerialAccessGC::initialize_serial_input(const char *serial) {
@@ -485,7 +485,7 @@ void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
     WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
     static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
-        get_localized_text_entry(0x17, 4), -1);
+        get_localized_text_entry(23, 4), -1);
     draw_serial_plates();
     draw_serial_chars(draw_context);
 }

@@ -123,7 +123,7 @@ void TEquippedWeaponDrawTask::run_task() {
 
     TItemLoad::get_drop_model(5, &model, &texture);
     if (model != NULL) {
-        scroll_item_model_uvs(model->child, 2, 2, 0xB);
+        scroll_item_model_uvs(model->child, 2, 2, 11);
     }
 }
 

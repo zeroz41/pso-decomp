@@ -105,7 +105,7 @@ void handle_6x8A_show_challenge_time_records_window(G_ShowChallengeTimeRecordsWi
         return;
     }
     command->bswap();
-    if (command->which < 0 || command->which >= 0x11) {
+    if (command->which < 0 || command->which >= 17) {
         return;
     }
     challenge_task->set_challenge_record_page(command->which);

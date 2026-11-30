@@ -35,7 +35,7 @@ void TItemWeaponTwinBlaze::on_unequipped() { floor_area = -1; }
 void TItemWeaponTwinBlaze::on_equipped() {
     floor_area = -1;
     if (effect_objects != NULL) {
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
     }
     this->roll_technique();
     this->roll_technique();
@@ -46,8 +46,8 @@ void TItemWeaponTwinBlaze::update_weapon() {
     if ((area != floor_area) && this->is_model_shown()) {
         floor_area = area;
         if (is_item_area_enabled(area)) {
-            spawn_item_follow_effect(tl_05, this, 1, 0x1AE);
-            spawn_item_follow_effect(tl_05, this, 2, 0x1AE);
+            spawn_item_follow_effect(tl_05, this, 1, 430);
+            spawn_item_follow_effect(tl_05, this, 2, 430);
         }
     }
 }
@@ -57,7 +57,7 @@ TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {
 }
 
 TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
     set_technique_roll_range(10);
     floor_area = -1;
 }

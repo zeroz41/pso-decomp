@@ -232,8 +232,8 @@ void TOTrapAncient01::update_springing() {
         clear_player_status_flag(0, 0x08001F04);
         set_indexed_flags(0, 0x8003);
         clear_actor_flags(0x40000);
-        spawn_particle_effect(&position, 0x8F);
-        spawn_particle_effect(&position, 0x8F);
+        spawn_particle_effect(&position, 143);
+        spawn_particle_effect(&position, 143);
         this->player = find_nearest_visible_player(this, NULL, range);
         if (this->player != NO_ENTITY_ID) {
             player = get_player_by_client_id(this->player);
@@ -346,22 +346,22 @@ void TOTrapAncient01::play_sounds() {
     const TObjChipParams chip0 = {
         0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
         {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 0), get_bml_texlist(trap_ancient01_bml_resource, 0), 22,
+        get_bml_model(trap_ancient01_bml_resource, 0), get_bml_texlist(trap_ancient01_bml_resource, 0), 0x16,
     };
     const TObjChipParams chip1 = {
         0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
         {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 1), get_bml_texlist(trap_ancient01_bml_resource, 1), 22,
+        get_bml_model(trap_ancient01_bml_resource, 1), get_bml_texlist(trap_ancient01_bml_resource, 1), 0x16,
     };
     const TObjChipParams chip2 = {
         0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
         {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 2), get_bml_texlist(trap_ancient01_bml_resource, 2), 22,
+        get_bml_model(trap_ancient01_bml_resource, 2), get_bml_texlist(trap_ancient01_bml_resource, 2), 0x16,
     };
     new TObjChip(tl_06, &chip0);
     new TObjChip(tl_06, &chip1);
     new TObjChip(tl_06, &chip2);
-    TParticleCtrl *particle = spawn_particle_effect(&position, 0x8B);
+    TParticleCtrl *particle = spawn_particle_effect(&position, 139);
     if (particle != NULL) {
         particle->set_scale(1.25f, 1.25f);
     }

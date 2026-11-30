@@ -106,10 +106,10 @@ TObjCity_Season_EasterEgg::TObjCity_Season_EasterEgg(TObject *parent, ObjectSetD
     if (get_anim_frame() != NULL) {
         VecCopy(&pos, &position);
         pos.y += 4.0f;
-        emitter = create_particle_emitter(&pos, 0x90);
+        emitter = create_particle_emitter(&pos, 144);
         VecCopy(&pos, &position);
         pos.y += 25.0f;
-        upper_emitter = create_particle_emitter(&pos, 0x91);
+        upper_emitter = create_particle_emitter(&pos, 145);
     } else {
         emitter = NULL;
         upper_emitter = NULL;
@@ -159,7 +159,7 @@ TObjCity_Season_ValentineHeart::TObjCity_Season_ValentineHeart(TObject *parent, 
     if (get_anim_frame() != NULL) {
         VecCopy(&pos, &position);
         pos.y += 4.0f;
-        emitter = create_particle_emitter(&pos, 0x90);
+        emitter = create_particle_emitter(&pos, 144);
     } else {
         emitter = NULL;
     }
@@ -196,7 +196,7 @@ TObjCity_Season_XmasTree::TObjCity_Season_XmasTree(TObject *parent, ObjectSetDat
     if (get_anim_frame() != NULL) {
         VecCopy(&pos, &position);
         pos.y += 4.0f;
-        emitter = create_particle_emitter(&pos, 0x90);
+        emitter = create_particle_emitter(&pos, 144);
     } else {
         emitter = NULL;
     }
@@ -292,7 +292,7 @@ TObjCity_Season_21_21::TObjCity_Season_21_21(TObject *parent, ObjectSetData *set
     if (get_anim_frame() != NULL) {
         VecCopy(&pos, &position);
         pos.y += 20.0f;
-        emitter = create_particle_emitter(&pos, 0x90);
+        emitter = create_particle_emitter(&pos, 144);
     } else {
         emitter = NULL;
     }
@@ -402,8 +402,8 @@ void *TObjCity_Season_Board::create(ObjectSetData *set) {
 }
 void TObjCity_Season_Board::run_task() {
     uv_scroll += 2;
-    if (uv_scroll >= 0x100) {
-        uv_scroll -= 0x100;
+    if (uv_scroll >= 256) {
+        uv_scroll -= 256;
     }
 }
 void TObjCity_Season_Board::render() {
@@ -500,7 +500,7 @@ void TObjCity_Season_FireWork::run_task() {
     switch (state) {
     case 0:
         if (handle == NULL) {
-            handle = spawn_continuous_particle_effect_with_flags(&pos, 0x84, 0x40);
+            handle = spawn_continuous_particle_effect_with_flags(&pos, 132, 0x40);
         }
         if (handle != NULL) {
             riseDistance += 4.0f;
@@ -518,18 +518,18 @@ void TObjCity_Season_FireWork::run_task() {
         break;
     case 1:
         if (timer == 10) {
-            spawn_particle_effect_with_flags(&pos, 0x85, 0x40);
-            spawn_particle_effect_with_flags(&pos, 0x86, 0x40);
+            spawn_particle_effect_with_flags(&pos, 133, 0x40);
+            spawn_particle_effect_with_flags(&pos, 134, 0x40);
         }
         timer++;
         if (timer >= 15) {
             f32 r = 3.0517578e-05f * (f32)rand();
             timer = 0;
             if (r < 0.33f) {
-                burstEffectId = 0x87;
+                burstEffectId = 135;
                 state = 2;
             } else if (r < 0.66f) {
-                burstEffectId = 0x88;
+                burstEffectId = 136;
                 state = 2;
             } else {
                 state = 3;
@@ -552,7 +552,7 @@ void TObjCity_Season_FireWork::run_task() {
             angle.x = 0;
             angle.y = random_angle();
             angle.z = random_angle();
-            create_oneshot_particle_emitter(&pos, &angle, 0x89, 0x40);
+            create_oneshot_particle_emitter(&pos, &angle, 137, 0x40);
         }
         timer++;
         pos.y -= 0.8f;

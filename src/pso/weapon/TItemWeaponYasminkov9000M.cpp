@@ -83,7 +83,7 @@ TItemWeaponYasminkov9000M::TItemWeaponYasminkov9000M(TObject *parent, u8 *item) 
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
-    set_weapon_flags(515);
+    set_weapon_flags(0x203);
     slide_state = 0;
     slide.x = slide.y = slide.z = 0.0f;
 }

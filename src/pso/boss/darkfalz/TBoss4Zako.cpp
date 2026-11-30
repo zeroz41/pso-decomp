@@ -91,12 +91,12 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     TObjChara::velocity.y = 0.0f;
     TObjChara::velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x35), dispatch_shared_handler_b(0x35), register_object(0x35));
+    bind_enemy_combat_stats(register_boss(53), dispatch_shared_handler_b(53), register_object(53));
     referenceHp = hp;
     register_by_id();
     set_param(0);
     target_id = 0;
-    if ((emitter = create_particle_emitter(&position, 0x103)) != 0) {
+    if ((emitter = create_particle_emitter(&position, 259)) != 0) {
         emitter->set_flags(0x40);
     }
     speed = 0.0f;
@@ -112,11 +112,11 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     spin_ratio = 0.0f;
     bob_angle = 65536.0f * random_ratio();
     bob_angle_step = 2184.0f * random_ratio() + 1092.0f;
-    max_speed = dispatch_shared_handler_a(0x35)->values.floats[0];
+    max_speed = dispatch_shared_handler_a(53)->values.floats[0];
     if (max_speed <= one_third || max_speed > 5.833333f) {
         max_speed = 0.5833333f;
     }
-    max_speed_alt = dispatch_shared_handler_a(0x39)->values.floats[0];
+    max_speed_alt = dispatch_shared_handler_a(57)->values.floats[0];
     if (max_speed_alt <= one_third || max_speed_alt > 10.208332f) {
         max_speed_alt = 1.0208333f;
     }
@@ -246,7 +246,7 @@ void TBoss4Zako::update_move_to_target_state() {
                 state_timer = 60;
                 return;
             }
-            state_timer = 0xB4;
+            state_timer = 180;
             state = 2;
         }
         return;
@@ -278,12 +278,12 @@ void TBoss4Zako::update_surround_player_state() {
     s32 ang;
     pl = get_player_by_client_id(target_id);
     if (pl == NULL) {
-        state_timer = 0x3C;
+        state_timer = 60;
         state = 1;
         return;
     }
     Vec t = pl->position;
-    ang = entity_id << 0xD;
+    ang = entity_id << 13;
     t.x = 8.0f * sin_table_lookup(ang) + t.x;
     t.z = 8.0f * cos_table_lookup(ang) + t.z;
     if (position.x < t.x) {
@@ -305,7 +305,7 @@ void TBoss4Zako::update_surround_player_state() {
     }
     vec3_add_to(&position, &velocity);
     if (--state_timer < 0) {
-        state_timer = 0x3C;
+        state_timer = 60;
         state = 1;
     }
 }
@@ -316,7 +316,7 @@ void TBoss4Zako::update_sink_state() {
     position.y += -0.33333334f;
     y = position.y;
     if ((y < 0.0f) && (y >= -0.33333334f)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
     }
     rotation.x = (rotation.x + 0x111);
     if (position.y < -13.0f) {
@@ -528,7 +528,7 @@ void TBoss4Uro::update_orbit_velocity() {
             VecCopy(&orbit_center, &pl->position);
         }
     }
-    ang = entity_id << 0xD;
+    ang = entity_id << 13;
     tx = 16.0f * sin_table_lookup(ang) + orbit_center.x;
     tz = 16.0f * cos_table_lookup(ang) + orbit_center.z;
     velocity.y = 0.0f;
@@ -558,7 +558,7 @@ void TBoss4Uro::update_sink_state() {
     position.y += -0.33333334f;
     y = position.y;
     if ((y < 0.0f) && (y >= -0.33333334f)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
     }
     rotation.x = (rotation.x + 0x111);
     if (position.y < -13.0f) {
@@ -608,7 +608,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     velocity.x *= speed;
     velocity.z *= speed;
     position.y = -13.0f;
-    charge_timer = 0x96;
+    charge_timer = 150;
     state = 0;
     collision->flags |= 1;
 }
@@ -699,7 +699,7 @@ void TBoss4Bishi::update_sink_state() {
     position.y += -0.33333334f;
     y = position.y;
     if ((y < 0.0f) && (y >= -0.33333334f)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
     }
     rotation.x = (rotation.x + 0x111);
     if (position.y < -13.0f) {

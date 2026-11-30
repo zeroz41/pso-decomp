@@ -354,8 +354,8 @@ void TBoss2Tentacle::speed_up_sway() {
 void TBoss2Tentacle::drop_back() { request_drop_back(); }
 
 void TBoss2Tentacle::start_attack_at_target(const Vec *target_pos, s32 hold_time) {
-    if ((hold_time <= 0) || (hold_time >= 0x258)) {
-        hold_time = 0x78;
+    if ((hold_time <= 0) || (hold_time >= 600)) {
+        hold_time = 120;
     }
     this->hold_time = hold_time;
     VecCopy(&target, target_pos);
@@ -382,12 +382,12 @@ TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     frame_speed = 0.8f;
     yaw = 0;
     pitch = 0;
-    sway_speed = 0x5EF;
+    sway_speed = 1519;
     sway_phase = random_angle();
     reach = 0.0f;
     bend = 0.0f;
     timer = 0;
-    hold_time = 0x78;
+    hold_time = 120;
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;

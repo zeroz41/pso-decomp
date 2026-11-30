@@ -147,7 +147,7 @@ void TWindowMainMenu::populate_menu(const TWindowMainMenuEntry *window_main_menu
     s16 id;
     s32 i;
     if (menu_window == NULL) {
-        menu_window = create_menu(get_window_layout_position(0x1A), client_index);
+        menu_window = create_menu(get_window_layout_position(26), client_index);
         description_item_id = 0x1F;
     }
     TWindowMenuMainMenu *menu = menu_window;
@@ -173,7 +173,7 @@ void TWindowMainMenu::populate_menu(const TWindowMainMenuEntry *window_main_menu
 void TWindowMainMenu::open_menu_with_entry(s16 id) {
     TWindowMenuMainMenu *menu;
     if (menu_window == NULL) {
-        menu_window = create_menu(get_window_layout_position(0x1A), client_index);
+        menu_window = create_menu(get_window_layout_position(26), client_index);
     }
     menu = menu_window;
     menu->append_child_rows(id);
@@ -315,7 +315,7 @@ void TWindowMainMenu::update_description_text(s32 id) {
     if ((s32)description_item_id != id) {
         description_item_id = id;
         if (help_window == NULL) {
-            const NJS_POINT2 *tmp = get_window_layout_position(0x1B);
+            const NJS_POINT2 *tmp = get_window_layout_position(27);
             help_window = TWindowMessage::create(tmp, main_menu_help_message_size, 1, this->client_index);
             help_window->set_depth(49999.0f);
             call_if_split_screen(help_window, this->client_index);

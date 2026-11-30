@@ -256,7 +256,7 @@ void TObjEneDD::reset_state_fields() {
 }
 
 s32 pack_debug_text_position(s32 x, s32 y) {
-    return ((x + 0x13) << 0x10) | (y + 0x1A);
+    return ((x + 19) << 16) | (y + 26);
 }
 
 int TObjEneDD::get_target_info() { return is_stored_target(this); }
@@ -1001,9 +1001,9 @@ s32 TObjEneDD::clamp_frame_index(s32 frame) {
     s32 idx;
 
     idx = frame;
-    limit = 0xE;
+    limit = 14;
     if (TObjEneDD::check_v2_mode()) {
-        limit = 0x1D;
+        limit = 29;
     }
     if (idx < 0) {
         idx = 0;

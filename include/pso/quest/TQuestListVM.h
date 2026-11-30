@@ -13,9 +13,9 @@ struct TWindowMessage;
 // A quest found on a memory card: the .bin file holding its header, the
 // header's title and description, and where the file lives.
 struct QuestFileEntry {
-    char file_name[0xD];
-    char title[0x20];
-    char description[0x80];
+    char file_name[13];
+    char title[32];
+    char description[128];
     u8 pad_AD[0x3];
     s32 file_index;
     s32 card_slot;

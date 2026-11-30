@@ -59,7 +59,7 @@ void TBoss7Tentacle::load_static_resource() {
     s32 i;
 
     src = TBoss7DeRolLeC::get_archive_model(1);
-    get_boss7_motion(0x11);
+    get_boss7_motion(17);
     dst = boss7_tentacle_model_nodes;
     for (i = 0; i < 12; i++) {
         copy_model_node(dst, src);
@@ -84,7 +84,7 @@ void TBoss7Tentacle::destroy_instance() {}
 TBoss7Tentacle::TBoss7Tentacle(TObject *parent, const f32 (*joint)[4], s32 index) : TObject(parent) {
     m_name = TBoss7Tentacle::name;
     model = TBoss7DeRolLeC::get_archive_model(1);
-    motion = get_boss7_motion(0x11);
+    motion = get_boss7_motion(17);
     this->joint = joint;
     this->index = index;
     state = 0;
@@ -95,12 +95,12 @@ TBoss7Tentacle::TBoss7Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     frame_speed = 0.8f;
     yaw = 0;
     pitch = 0;
-    sway_speed = 0x5EF;
+    sway_speed = 1519;
     sway_phase = random_angle();
     reach = 0.0f;
     bend = 0.0f;
     timer = 0;
-    hold_time = 0x78;
+    hold_time = 120;
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;
@@ -122,8 +122,8 @@ void TBoss7Tentacle::raise() {
 }
 
 void TBoss7Tentacle::start_attack_at_position(const Vec *target, s32 hold_time) {
-    if ((hold_time <= 0) || (hold_time >= 0x258)) {
-        hold_time = 0x78;
+    if ((hold_time <= 0) || (hold_time >= 600)) {
+        hold_time = 120;
     }
     this->hold_time = hold_time;
     VecCopy(&this->target, target);
@@ -487,9 +487,9 @@ void TBoss7Tentacle::render() {
 
 void TBoss7TentacleNeedle::load_static_resource() {
     boss7_tentacle_needle_model = TBoss7DeRolLeC::get_archive_model(5);
-    boss7_tentacle_needle_motions[0] = get_boss7_motion(0x13);
-    boss7_tentacle_needle_motions[1] = get_boss7_motion(0x14);
-    boss7_tentacle_needle_motions[2] = get_boss7_motion(0x12);
+    boss7_tentacle_needle_motions[0] = get_boss7_motion(19);
+    boss7_tentacle_needle_motions[1] = get_boss7_motion(20);
+    boss7_tentacle_needle_motions[2] = get_boss7_motion(18);
 }
 
 void TBoss7TentacleNeedle::destroy_instance() {
@@ -602,13 +602,13 @@ void TBoss7TentacleNeedle::damage_nearby_players() {
                 hit.power = 100.0f;
                 player->receive_direct_attack((TObjBase *)m_up, hit, NULL, -1, -1);
                 if (player_hit[(u16)i] == 0) {
-                    spawn_particle_effect(&player->body_center, 0x214);
+                    spawn_particle_effect(&player->body_center, 532);
                     player_hit[(u16)i] = 1;
                 }
             }
         }
     }
-    if (timer == 0x3C) {
+    if (timer == 60) {
         state = 3;
         timer = 0;
         motion = boss7_tentacle_needle_motions[2];
@@ -648,7 +648,7 @@ void TBoss7TentacleNeedle::restart_particle_effect() {
         particle_emitter->queue_destruction();
         particle_emitter = NULL;
     }
-    effect = spawn_particle_effect(&position, 0x215);
+    effect = spawn_particle_effect(&position, 533);
     if (effect != NULL) {
         attach_particle_model(effect, TBoss7DeRolLeC::get_archive_model(4), TBoss7DeRolLeC::get_archive_textures(), 0, 0, 1.0f);
     }

@@ -85,7 +85,7 @@ void TPhotonLeilla::run_task() {
     f32 alpha;
     TObjCollidable *owner_object;
     frame = frame + 1;
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
         frame = 0;
         owner_object = find_entity_by_id(owner_id);
@@ -105,7 +105,7 @@ void TPhotonLeilla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     if (1.3e+02f == (f32)frame) {
         owner_object = find_entity_by_id(owner_id);

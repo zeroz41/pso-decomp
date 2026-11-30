@@ -4,12 +4,12 @@
 #include "pso/network/TProtocol.h"
 #include "pso/network/LobbyName.h"
 
-char lobby_name[0x18] = { 0 };
+char lobby_name[24] = { 0 };
 
 void receive_lobby_name(char *name) {
     clear_lobby_name();
-    strncpy(lobby_name, name, 0x10);
-    lobby_name[0x10] = 0;
+    strncpy(lobby_name, name, 16);
+    lobby_name[16] = 0;
 }
 
 s32 start_lobby_name_request() {
@@ -24,7 +24,7 @@ s32 start_lobby_name_request() {
 
 void clear_lobby_name() {
     s32 i;
-    for (i = 0; i < 0x14; i++) {
+    for (i = 0; i < 20; i++) {
         lobby_name[i] = 0;
     }
 }

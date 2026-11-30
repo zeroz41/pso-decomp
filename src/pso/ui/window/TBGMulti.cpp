@@ -90,7 +90,7 @@ void draw_tiled_background() {
 void draw_scanline_sweep() {
     s32 i;
     f32 buf[8];
-    if (split_screen_hud_animation_frame <= 0x1E) {
+    if (split_screen_hud_animation_frame <= 30) {
         set_additive_blend();
         begin_screen_draw(1);
         set_texture_list(bg_multi_textures);
@@ -139,7 +139,7 @@ void draw_bottom_bar() {
     buffer_8[0] += (64.0f);
     buffer_8[2] += (64.0f);
   }
-  while (i < 0xA);
+  while (i < 10);
   end_screen_draw();
 }
 void draw_split_screen_hud() {
@@ -158,7 +158,7 @@ void draw_split_screen_hud() {
         restore_saved_depth_alpha_state();
         frame = split_screen_hud_animation_frame;
         split_screen_hud_animation_frame = frame + 1;
-        if (frame > 0x708) {
+        if (frame > 1800) {
             split_screen_hud_animation_frame = 0;
         }
     }
@@ -179,10 +179,10 @@ void load_bg_multi_textures() {
     GvplPalette palette;
     if (TCameraCtrl::get_camera_id() == 3) {
         palette.data = tmp_buf_use_req("TBGMulti");
-        TLanguage::load_palette_tlut("f128_gr.gvp", &palette, 0x4D);
+        TLanguage::load_palette_tlut("f128_gr.gvp", &palette, 77);
         tmp_buf_release("TBGMulti");
         set_texture_list(bg_multi_textures = LoadPvmFileTls("bg_multi.gvm"));
-        set_context_texture_palette_bank(0, 0x4D);
+        set_context_texture_palette_bank(0, 77);
     }
-    split_screen_hud_animation_frame = 0x384;
+    split_screen_hud_animation_frame = 900;
 }

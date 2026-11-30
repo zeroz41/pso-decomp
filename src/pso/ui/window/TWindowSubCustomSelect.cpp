@@ -242,7 +242,7 @@ const PaletteAction custom_select_android_action_table[20] = {
 #pragma fp_contract on
 TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     : TWindowAddition((u8 *)&TWindowSubCustomSelect::window_settings,
-                      static_cast<s16>(client), (u8 *)get_window_layout_position(0x10)) {
+                      static_cast<s16>(client), (u8 *)get_window_layout_position(16)) {
     NJS_POINT2 pos;
     TObjPlayer *player;
     CharacterAppearanceFields *q;
@@ -273,7 +273,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
         e += 3;
         (this->row_count)++;
     }
-    o = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x22), client_index);
+    o = new WindowHeading(TWindowSubStatusDisp::get_message_10(34), client_index);
     status_display = o;
     pos.x = 196.0f;
     pos.y = 51.0f * (f32)(s8)row_count + 18.0f;

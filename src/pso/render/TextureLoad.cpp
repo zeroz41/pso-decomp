@@ -35,7 +35,7 @@ void bind_texture_name_table(NJS_TEXLIST *list, NJS_TEXNAME *entries, uaddr name
     int i;
 
     for (i = 0; i < count; ++i) {
-        entries[i].filename = (char *)(names + i * 0x1C);
+        entries[i].filename = (char *)(names + i * 28);
     }
     list->textures = entries;
 }
@@ -93,7 +93,7 @@ s32 read_gvrt_file_header(NJS_TEXLIST *list, s32 index) {
         return -1;
     }
     size = (file.length + 0x1F) & ~0x1F;
-    if (DVDReadPrio(pfile, header, 0x20, 0, 2) == -1) {
+    if (DVDReadPrio(pfile, header, 32, 0, 2) == -1) {
         DVDClose(pfile);
         return -1;
     }
@@ -331,7 +331,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
             if (length > 0) {
                 move_data(texture->filename, record, length);
             }
-            record += 0x1C;
+            record += 28;
         }
         if (formats) record += 2;
         if (dimensions) record += 2;
@@ -352,7 +352,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
 
 s32 calc_gvm_entry_stride(u16 flags) {
     s32 r = 2;
-    if (flags & 1) r = 0x1E;
+    if (flags & 1) r = 30;
     if (flags & 2) r += 2;
     if (flags & 4) r += 2;
     if (flags & 8) r += 4;
@@ -597,5 +597,5 @@ relocate:
 }
 
 GXLightObj gx_light_objects[5];
-s16 *chunk_polygon_list_cache[0x7E];
-u8 gvrt_header_read_buffer[0x20];
+s16 *chunk_polygon_list_cache[126];
+u8 gvrt_header_read_buffer[32];

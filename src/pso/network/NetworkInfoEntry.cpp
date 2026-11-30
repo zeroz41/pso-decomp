@@ -218,7 +218,7 @@ s32 get_network_config_phone_number(s32 n, char *dst, s32 len) {
         return -2;
     }
     memset(dst, 0, len);
-    strncpy(dst, lobby_net_config_buffer->b[lobby_net_config_buffer->a[lobby_net_config_buffer->cnum].pan].phone_numbers[0] + (n *= 0x20), len - 1);
+    strncpy(dst, lobby_net_config_buffer->b[lobby_net_config_buffer->a[lobby_net_config_buffer->cnum].pan].phone_numbers[0] + (n *= 32), len - 1);
     if ((u32)len <= strlen(lobby_net_config_buffer->b[lobby_net_config_buffer->a[lobby_net_config_buffer->cnum].pan].phone_numbers[0] + n)) {
         return -2;
     }

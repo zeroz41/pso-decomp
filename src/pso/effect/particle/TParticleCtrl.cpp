@@ -205,8 +205,8 @@ void TParticleCtrl::set_param_ptr(s32 index) {
     emit_count = 0.0f;
     emit_phase = 0;
     emit_rate = 1.0f;
-    if (index >= 0x200) {
-        emitter_entry = &particle_area_entry_table[index - 0x200];
+    if (index >= 512) {
+        emitter_entry = &particle_area_entry_table[index - 512];
         return;
     }
     emitter_entry = &particle_global_entry_table[index];

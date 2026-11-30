@@ -14,7 +14,7 @@
 NJS_TEXLIST *particle_texture_lists[2] = { &shared_effect_texture_list, 0 };
 
 
-extern f32 particle_sprite_atlas_uv_rects[0x10][4];
+extern f32 particle_sprite_atlas_uv_rects[16][4];
 extern f32 particle_full_texture_uv[1][4];
 
 void reset_emitter_table() {
@@ -57,7 +57,7 @@ void create_quad_sprites() {
 
         sprites[index] = sprite;
         index++;
-    } while (index < 0x6C);
+    } while (index < 108);
 }
 
 void init_particle_sprite_atlas(void) {
@@ -92,10 +92,10 @@ void init_particle_sprite_atlas(void) {
     }
 }
 
-TQuadSprite *particle_sprites[0x6C];
-f32 particle_sprite_atlas_uv_rects[0x10][4];
+TQuadSprite *particle_sprites[108];
+f32 particle_sprite_atlas_uv_rects[16][4];
 
-ParticleDefinition particle_definitions[0x6C] = {
+ParticleDefinition particle_definitions[108] = {
     {2, &shared_effect_texture_list, 0, 1, particle_full_texture_uv, 4.0f, 4.0f, 0xFFFFFFFF, 0, 4},
     {1, &shared_effect_texture_list, 1, 1, particle_full_texture_uv, 16.0f, 16.0f, 0xFFFFFFFF, 0, 3},
     {2, &shared_effect_texture_list, 2, 1, particle_full_texture_uv, 16.0f, 16.0f, 0xFFFFFFFF, 0, 3},

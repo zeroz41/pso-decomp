@@ -70,8 +70,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
             if (r == 0) continue;
             technique_contact_list.bodies[technique_contact_list.count] = r;
             technique_contact_list.actors[technique_contact_list.count] = p;
-            if (++technique_contact_list.count >= 0x10) {
-                technique_contact_list.count = 0xF;
+            if (++technique_contact_list.count >= 16) {
+                technique_contact_list.count = 15;
                 break;
             }
         } else if ((p->actorFlags & 0x40000000) && !(p->actorFlags & 0x80000000)) {
@@ -110,8 +110,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
                 if (r != 0) {
                     technique_contact_list.bodies[technique_contact_list.count] = r;
                     technique_contact_list.actors[technique_contact_list.count] = p;
-                    if (++technique_contact_list.count >= 0x10) {
-                        technique_contact_list.count = 0xF;
+                    if (++technique_contact_list.count >= 16) {
+                        technique_contact_list.count = 15;
                         break;
                     }
                 }
@@ -155,8 +155,8 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
             if ((p->actorFlags & 0x20000000) || (p->actorFlags & 0x10000000)) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
-                if (++technique_contact_list.count >= 0x10) {
-                    technique_contact_list.count = 0xF;
+                if (++technique_contact_list.count >= 16) {
+                    technique_contact_list.count = 15;
                     break;
                 }
             }
@@ -172,8 +172,8 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
             if (p->actorFlags & 0x10000000) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
-                if (++technique_contact_list.count >= 0x10) {
-                    technique_contact_list.count = 0xF;
+                if (++technique_contact_list.count >= 16) {
+                    technique_contact_list.count = 15;
                     break;
                 }
             }

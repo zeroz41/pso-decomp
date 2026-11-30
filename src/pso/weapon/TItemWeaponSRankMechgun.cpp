@@ -20,7 +20,7 @@ void TItemWeaponSRankMechgun::draw_held_model() {
 }
 
 TItemWeaponSRankMechgun::TItemWeaponSRankMechgun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(515);
+    set_weapon_flags(0x203);
     impact_callback = spawn_weapon_impact_effect;
 }
 

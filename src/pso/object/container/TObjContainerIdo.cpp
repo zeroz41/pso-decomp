@@ -207,9 +207,9 @@ void TObjContainerIdo::run_task() {
             rotate_matrix_y(0, rotation.y);
             rotate_matrix_x(0, rotation.x);
             matrix_mult_vec(0, &a, &out);
-            spawn_particle_effect(&out, 0x42);
+            spawn_particle_effect(&out, 66);
             matrix_mult_vec(0, &b, &out);
-            spawn_particle_effect(&out, 0x42);
+            spawn_particle_effect(&out, 66);
             pop_matrix();
         }
     }

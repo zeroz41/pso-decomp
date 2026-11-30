@@ -9,7 +9,7 @@
 #include "pso/system/ArrayCount.h"
 
 // The particles the lightning technique charge spawns every 10 frames.
-u32 lightning_charge_particle_ids[3] = {0xA0, 0xA1, 0xA3};
+u32 lightning_charge_particle_ids[3] = {160, 161, 163};
 
 void TTecThunderCharge::run_task() {
     ++m_age;

@@ -24,10 +24,10 @@ void spawn_hit_particle_trio(Vec *pos) {
     v.w.x = x;
     v.w.y = y;
     v.w.z = z;
-    spawn_particle_effect(&v.f, 0x1D0);
-    spawn_particle_effect(&v.f, 0x1D1);
+    spawn_particle_effect(&v.f, 464);
+    spawn_particle_effect(&v.f, 465);
     v.f.y = v.f.y - 15.0f;
-    spawn_particle_effect(&v.f, 0x1D2);
+    spawn_particle_effect(&v.f, 466);
 }
 #pragma pop
 

@@ -270,7 +270,7 @@ void handle_6x02(void) {  }
 
 void dispatch_6x_subcommand(G_ParameterHeader *command) {
     s32 i;
-    char buf[0x80];
+    char buf[128];
     s32 key = command->subcommand;
     for (i = 0; pso_command_dispatch_table[i].command != 0; i++) {
         if (key == pso_command_dispatch_table[i].command && (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()])) {
@@ -283,7 +283,7 @@ void dispatch_6x_subcommand(G_ParameterHeader *command) {
 }
 
 void TPsoDataBuf::recv_pso_data_buf(size_t size) {
-    char message[0x80];
+    char message[128];
     s32 remaining;
     game_command_header *command;
     u8 *cursor;
@@ -322,7 +322,7 @@ void TPsoDataBuf::recv_pso_data_buf(size_t size) {
 
 // The commands a packet received: m_buffer_offset walks m_packet_buffer up to m_size.
 void dispatch_pso_data_commands(TPacket *packet) {
-    char msg[0x80];
+    char msg[128];
     extended_game_command_header *command;
     s32 i;
     while (packet->m_buffer_offset < packet->m_size) {

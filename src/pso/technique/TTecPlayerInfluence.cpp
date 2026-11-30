@@ -161,8 +161,8 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
             SupportEffectParticles fx = {{NULL, NULL, NULL}};
             fx.w[0] = spawn_particle_effect(&pos, support_tec_range_effect_id_table[distanceBand]);
             if (distanceBand == 3) {
-                fx.w[1] = spawn_particle_effect(&pos, 0x1F2);
-                fx.w[2] = spawn_particle_effect(&pos, 0x19D);
+                fx.w[1] = spawn_particle_effect(&pos, 498);
+                fx.w[2] = spawn_particle_effect(&pos, 413);
             }
             switch (kind) {
             case TECHNIQUE_RYUKER:

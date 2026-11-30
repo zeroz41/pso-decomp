@@ -46,17 +46,17 @@ void TAdRayGC::render() {
 
     if (TMainTask::get_render_pass() != 1) {
         set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 0xA);
+        set_color_blending_mode(1, 10);
         switch (state) {
         case 0:
             draw_ray_quads(frames, -1, 0);
             break;
         case 1:
             draw_ray_quads(frames, -1, 0);
-            draw_ray_quads(frames - 0xD, -1, 1);
+            draw_ray_quads(frames - 13, -1, 1);
             break;
         case 2:
-            draw_ray_quads(frames - 0xD, -1, 1);
+            draw_ray_quads(frames - 13, -1, 1);
             break;
         }
         set_color_blending_mode(0, 8);
@@ -69,19 +69,19 @@ void TAdRayGC::run_task() {
     frames = frames + 1;
     switch (state) {
     case 0:
-        if (frames > 0xC) {
+        if (frames > 12) {
             state = 1;
         }
         break;
     case 1:
-        if (frames > 0x12) {
+        if (frames > 18) {
             state = 2;
             return;
         }
         break;
     case 2:
-        if (frames > 0x1F) {
-            frames = 0x20;
+        if (frames > 31) {
+            frames = 32;
             queue_destruction();
         }
         break;

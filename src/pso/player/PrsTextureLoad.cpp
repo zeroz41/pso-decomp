@@ -83,7 +83,7 @@ s32 bind_gvm_texture_list(const char *name, NJS_TEXLIST *texlist) {
         return 0;
     }
     memset(temporary_texture_entries, 0, 0x1800);
-    bind_texture_name_table(&temporary_texture_list, temporary_texture_entries, temporary_texture_names, 0x200);
+    bind_texture_name_table(&temporary_texture_list, temporary_texture_entries, temporary_texture_names, 512);
     if (psoLoadTexturePvmFile(name, &temporary_texture_list) == -1) {
         return 0;
     }

@@ -60,7 +60,7 @@ void TItemWeaponSRankWindmill::update_weapon() {
 TItemWeaponSRankWindmill::~TItemWeaponSRankWindmill() {}
 
 TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(35);
+    set_weapon_flags(0x23);
     blade_angle = 0;
     blade_speed = ANGLE_DEGREES(18);
     attack_frames = 0;

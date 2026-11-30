@@ -45,7 +45,7 @@ TObjEneEpsilonGuardParams *epsilon_guard_movement_params;
 Vec epsilon_guard_node_origin;
 s32 epsilon_guard_camera_step;
 Vec *epsilon_guard_camera_ctrl_ptr;
-extern const BreakUpParamRow epsilon_guard_breakup_params = { 0x14, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
+extern const BreakUpParamRow epsilon_guard_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 const char *epsilon_guard_class_name = "TObjEneEpsilonGuard";
 
 extern CollisionBody epsilon_guard_model_desc[];
@@ -60,7 +60,7 @@ f32 TObjEneEpsilonGuard::receive_physical_attack(TObjChara *, f32) {
     return 0.0f;
 }
 f32 TObjEneEpsilonGuard::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *body, s32 tech, s32 flags) {
-    if (msg.kind == 0x14) {
+    if (msg.kind == 20) {
         return TObjChara::receive_direct_attack(attacker, msg, body, tech, flags);
     }
     try_apply_damage(&body_center, 0);
@@ -282,7 +282,7 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
         flags |= 0x40;
         flags &= ~0x14;
         clear_intangible();
-        spawn_effect_f8(&effect_anchor, 0x14);
+        spawn_effect_f8(&effect_anchor, 20);
         state_step = 0;
         break_timer = 0;
         break;
@@ -296,7 +296,7 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
     case 0:
         advance_animation();
         break_timer++;
-        if (break_timer >= 0x14) {
+        if (break_timer >= 20) {
             clear_intangible();
             create_breakup_mdl(epsilon_guard_breakup_model, &epsilon_guard_breakup_params,
                                texlist, &position, rotation.y);
@@ -314,7 +314,7 @@ void TObjEneEpsilonGuard::state_fade_out(s32 msg) {
     case 4:
         requested_action = 0;
         set_next_mode(3);
-        fade.set_rate_from_divisor(0x14);
+        fade.set_rate_from_divisor(20);
         fade.reset_color();
         flags &= ~0x14;
         clear_intangible();
@@ -460,7 +460,7 @@ void TObjEneEpsilonGuard::update_effect_attack() {
             effect_timer = 0;
             effect_frame = 0.0f;
             effect_step = 1;
-            emitter = create_particle_emitter(&body_center, 0x221);
+            emitter = create_particle_emitter(&body_center, 545);
             break;
         case 1:
             effect_scale += 0.1f;
@@ -697,7 +697,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     set_indexed_flags(0, 0x80020);
     set_state_flag_4();
     movementParameters = &epsilon_guard_params;
-    initialize_enemy_state(0x57);
+    initialize_enemy_state(87);
     VecCopy(&effect_anchor, &position);
     flags = 0;
     flags |= 0x10;

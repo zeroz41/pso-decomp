@@ -66,7 +66,7 @@ s32 validate_6x90_set_player_battle_team(G_SetPlayerBattleTeam_6x90 *packet) {
         return 0;
     }
     team = packet->team_number;
-    if ((team < 0) || (team >= 0xD)) {
+    if ((team < 0) || (team >= 13)) {
         return 0;
     }
     return 1;
@@ -91,7 +91,7 @@ s32 validate_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *packet) {
     if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
-    return packet->num_levels <= 0x1D ? 1 : 0;
+    return packet->num_levels <= 29 ? 1 : 0;
 }
 
 s32 validate_subcommand_client(G_ClientIDHeader *packet) {

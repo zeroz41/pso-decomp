@@ -16,7 +16,7 @@ struct SlimeChildSlot {
 // and id, with child_count 0. Copied whole, as 0x40 bytes.
 union SlimeSpawnTemplate {
     EnemyPlacement entry;
-    u8 bytes[0x40];
+    u8 bytes[64];
 };
 
 struct TObjEneSlime : public TObjEnemy {

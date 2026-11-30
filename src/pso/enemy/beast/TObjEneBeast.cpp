@@ -97,8 +97,8 @@ void TObjEneBeast::spawn_death_effect() {
     rotate_vector_by_matrix(0, &stack, &stack);
     pop_matrix();
     vec3_add_to(&stack, &this->position);
-    spawn_effect_at_ground(&stack, 0x23);
-    spawn_dead_spot_kind2_scale7_5(&stack, 0xF);
+    spawn_effect_at_ground(&stack, 35);
+    spawn_dead_spot_kind2_scale7_5(&stack, 15);
 }
 
 void TObjEneBeast::update_attack_trail() {
@@ -146,11 +146,11 @@ void TObjEneBeast::select_subtype() {
     switch (subtype) {
     case 2:
         variant = 1;
-        set_param(0xB);
+        set_param(11);
         return;
     case 1:
         variant = 2;
-        set_param(0xA);
+        set_param(10);
         return;
     default:
         variant = 0;
@@ -166,7 +166,7 @@ void TObjEneBeast::beast_update_appear() {
             phase = 2;
         } else {
             phase = 1;
-            requested_action = 0xB;
+            requested_action = 11;
             set_indexed_flags(0, 0x0A000000);
             set_actor_flags(0x04000000);
             play_sound_effect(0x4003AB32, &position, 0, 0);
@@ -362,18 +362,18 @@ void TObjEneBeast::load_resources() {
     beast_boss4_rock_handler_ids = new AttackParams *[3];
     boss4_rock_pool = new ActorParamBlock *[3];
     boss4_rock_shared_handler_ids = new f32 *[3];
-    ene_beast_boss_id_buffer[0] = register_boss(0x4B);
-    ene_beast_boss_id_buffer[1] = register_boss(0x4C);
-    ene_beast_boss_id_buffer[2] = register_boss(0x4D);
-    beast_boss4_rock_handler_ids[0] = dispatch_shared_handler_b(0x4E);
-    beast_boss4_rock_handler_ids[1] = dispatch_shared_handler_b(0x4F);
-    beast_boss4_rock_handler_ids[2] = dispatch_shared_handler_b(0x50);
-    boss4_rock_pool[0] = register_object(0x4A);
-    boss4_rock_pool[1] = register_object(0x4B);
-    boss4_rock_pool[2] = register_object(0x4C);
-    boss4_rock_shared_handler_ids[0] = (f32 *)dispatch_shared_handler_a(0x4A);
-    boss4_rock_shared_handler_ids[1] = (f32 *)dispatch_shared_handler_a(0x4B);
-    boss4_rock_shared_handler_ids[2] = (f32 *)dispatch_shared_handler_a(0x4C);
+    ene_beast_boss_id_buffer[0] = register_boss(75);
+    ene_beast_boss_id_buffer[1] = register_boss(76);
+    ene_beast_boss_id_buffer[2] = register_boss(77);
+    beast_boss4_rock_handler_ids[0] = dispatch_shared_handler_b(78);
+    beast_boss4_rock_handler_ids[1] = dispatch_shared_handler_b(79);
+    beast_boss4_rock_handler_ids[2] = dispatch_shared_handler_b(80);
+    boss4_rock_pool[0] = register_object(74);
+    boss4_rock_pool[1] = register_object(75);
+    boss4_rock_pool[2] = register_object(76);
+    boss4_rock_shared_handler_ids[0] = (f32 *)dispatch_shared_handler_a(74);
+    boss4_rock_shared_handler_ids[1] = (f32 *)dispatch_shared_handler_a(75);
+    boss4_rock_shared_handler_ids[2] = (f32 *)dispatch_shared_handler_a(76);
     {
         s16 ids[3] = {2, 3, 4};
         NpcAnimationBinding q = { NULL, beast_action_table, 0, 2, 12 };

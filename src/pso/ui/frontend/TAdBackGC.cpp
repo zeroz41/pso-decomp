@@ -60,7 +60,7 @@ void TAdBackGC::render() {
 draw:
         draw_backdrop();
         set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 0xA);
+        set_color_blending_mode(1, 10);
         draw_title_background_layer(&chr_select_ad_pic_2_texture_descriptor, 0, -1, m_depth);
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 6);

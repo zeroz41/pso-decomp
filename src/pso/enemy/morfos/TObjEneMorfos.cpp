@@ -76,9 +76,9 @@
 
 
 // The boss, object and handler ids the Morfos registers, one each.
-static const s32 morfos_boss_ids[1] = { 0x40 };
-static const s32 morfos_object_ids[1] = { 0x40 };
-static const s32 morfos_handler_a_ids[1] = { 0x40 };
+static const s32 morfos_boss_ids[1] = { 64 };
+static const s32 morfos_object_ids[1] = { 64 };
+static const s32 morfos_handler_a_ids[1] = { 64 };
 
 
 
@@ -207,10 +207,10 @@ void TObjEneMorfos::init_instance() {
     load_params();
     set_state_8();
     this->movementParameters = &morfos_movement_params;
-    initialize_enemy_state(0x42);
+    initialize_enemy_state(66);
     this->wall_reach = 10.0f;
-    enemy_init_acquire_period(0x3C);
-    enemy_init_validate_period(0x3C);
+    enemy_init_acquire_period(60);
+    enemy_init_validate_period(60);
     morfos_flags = 0;
     ground_attributes = 0;
     VecCopy(&reflection_point, &position);
@@ -304,7 +304,7 @@ void TObjEneMorfos::run_hit_reaction() {
     Vec v;
     TObjPlayer *pl;
     s32 d;
-    if (this->mode == 0xA) {
+    if (this->mode == 10) {
         return;
     }
     pl = get_player_by_client_id(this->attacker_id);
@@ -323,7 +323,7 @@ void TObjEneMorfos::run_hit_reaction() {
     } else if (morfos_flags & 4) {
         clear_attack_receipts();
     } else {
-        transition_enemy_state(0xA);
+        transition_enemy_state(10);
     }
 }
 
@@ -538,8 +538,8 @@ void TObjEneMorfos::state_appear(s32 ev) {
         case 1:
             this->accum += 0.5f;
             texture_scroll = (s32) floor_to_float(this->accum);
-            if ((s32) texture_scroll >= 0xC) {
-                texture_scroll = 0xC;
+            if ((s32) texture_scroll >= 12) {
+                texture_scroll = 12;
                 step = 2;
             }
             play_effect_if_v2(-0x100);
@@ -549,7 +549,7 @@ void TObjEneMorfos::state_appear(s32 ev) {
         this->check_collisions();
         return;
     case 5:
-        texture_scroll = 0xC;
+        texture_scroll = 12;
         this->clear_intangible();
         break;
     }
@@ -616,7 +616,7 @@ void TObjEneMorfos::state_fade_out(s32 ev) {
                 step = 2;
             } else {
                 counter = (s32) (counter + 1);
-                if ((s32) counter > 0x3C) {
+                if ((s32) counter > 60) {
                     counter = 0;
                     step = 1;
                     body_fade.reset_color();
@@ -759,7 +759,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
             if (this->approach_value(this->target_angle, morfos_param_table->attack_turn_step) != 0) {
                 step = 1;
                 this->requested_action = 2;
-                spawn_particle_effect(node_points, 0x212);
+                spawn_particle_effect(node_points, 530);
             }
             break;
         case 1:
@@ -849,7 +849,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         step = 0;
         step_timer = 0;
         requested_action = 0;
-        burst_emitter = create_particle_emitter(node_points, 0x10A);
+        burst_emitter = create_particle_emitter(node_points, 266);
         break;
     case 3:
         if (step == 5 && !check_confused()) {
@@ -902,7 +902,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
             break;
         }
         case 2:
-            spawn_particle_effect(node_points, 0x212);
+            spawn_particle_effect(node_points, 530);
             if (is_passing_frame(1.0f)) {
                 step = 3;
             }
@@ -1004,7 +1004,7 @@ void TObjEneMorfos::state_attack(s32 ev) {
             break;
         case 2:
             this->counter = (this->counter + 1);
-            if ((s32) this->counter >= 0x32) {
+            if ((s32) this->counter >= 50) {
                 step = 3;
                 this->requested_action = 0;
             }
@@ -1218,7 +1218,7 @@ void TObjEneMorfos::render() {
     if (vis != 0 && this->render_model_if_visible() == 0) {
         this->defer_render();
         this->render_part(cam, vis);
-        if (this->mode != 0xB && !(ground_attributes & 0x4000)) {
+        if (this->mode != 11 && !(ground_attributes & 0x4000)) {
             Vec v = morfos_render_shadow_scale;
             this->draw_ground_shadow(&v, 0);
         }
@@ -1338,7 +1338,7 @@ void TObjEneMorfos::render_demo() {
     NJS_MOTION *anim;
     get_target_info();
     if (update_object_view_visibility(400.0f, 15.0f) != 0) {
-        if (mode != 0xB) {
+        if (mode != 11) {
             Vec v = morfos_vfunc_106_shadow_scale;
             draw_ground_shadow(&v, 0);
         }

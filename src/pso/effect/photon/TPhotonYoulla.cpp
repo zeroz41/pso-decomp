@@ -77,7 +77,7 @@ void TPhotonYoulla::render() {
 void TPhotonYoulla::run_task() {
     f32 alpha;
 
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
     }
     if ((100.0f == (f32)frame) && (requested_action == 1)) {
@@ -88,7 +88,7 @@ void TPhotonYoulla::run_task() {
     last_action = requested_action;
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     frame = frame + 1;
     if ((f32)frame > 116.0f) {

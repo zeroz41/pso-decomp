@@ -21,7 +21,7 @@
 #include "pso/system/ArrayCount.h"
 
 s32 PhotonBlastGauge::get_target_count() {
-    if ((target_count < 0) || (target_count > 0xA)) {
+    if ((target_count < 0) || (target_count > 10)) {
         set_section_index(0);
     }
     return target_count;
@@ -41,7 +41,7 @@ void PhotonBlastGauge::set_section_index(s16 count) {
     s16 clamped;
 
     clamped = count;
-    if ((clamped < 0) || (clamped > 0xA)) {
+    if ((clamped < 0) || (clamped > 10)) {
         clamped = 0;
     }
     target_count = clamped;
@@ -286,13 +286,13 @@ void PhotonBlastGauge::set_ready_flag() { flags.set(2); }
 
 s32 PhotonBlastDonation::get_state() { return state; }
 s32 PhotonBlastDonation::get_count() { return count; }
-void PhotonBlastGauge::clear_donated() { flags.clear(32); }
+void PhotonBlastGauge::clear_donated() { flags.clear(0x20); }
 void PhotonBlastDonation::set_target_count(s32 v) { count = v; }
 void PhotonBlastDonation::set_target_index(s32 v) { state = v; }
 void PhotonBlastDonation::add_count(int n) { count = count + n; }
-void PhotonBlastGauge::set_donated() { flags.set(32); }
-void PhotonBlastGauge::clear_charge_capped() { flags.clear(16); }
-void PhotonBlastGauge::set_charge_capped() { flags.set(16); }
+void PhotonBlastGauge::set_donated() { flags.set(0x20); }
+void PhotonBlastGauge::clear_charge_capped() { flags.clear(0x10); }
+void PhotonBlastGauge::set_charge_capped() { flags.set(0x10); }
 u16 PhotonBlastGauge::get_type() { return client_id; }
 
 s32 PhotonBlastGauge::is_photon_blast_charge_full() {
@@ -302,11 +302,11 @@ s32 PhotonBlastGauge::is_photon_blast_charge_full() {
 void PhotonBlastGauge::reset_blast() { blast = 6; }
 void *PhotonBlastDonation::init_reset_fields() { reset_fields(); return this; }
 G_ClearTemporaryPhotonBlastStateFlags_6x3B &G_ClearTemporaryPhotonBlastStateFlags_6x3B::operator=(const G_ClearTemporaryPhotonBlastStateFlags_6x3B &src) { copy_subcommand_header(this, &src); return *this; }
-void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() { header.subcommand = 59; header.size = 1; }
+void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() { header.subcommand = 0x3B; header.size = 1; }
 void G_ClearTemporaryPhotonBlastStateFlags_6x3B::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
-void G_ClearPhotonBlastReadyFlag_6x3A::init() { header.subcommand = 58; header.size = 1; }
+void G_ClearPhotonBlastReadyFlag_6x3A::init() { header.subcommand = 0x3A; header.size = 1; }
 void G_ClearPhotonBlastReadyFlag_6x3A::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
-void G_SetPhotonBlastReadyFlag_6x39::init() { header.subcommand = 57; header.size = 1; }
+void G_SetPhotonBlastReadyFlag_6x39::init() { header.subcommand = 0x39; header.size = 1; }
 void G_SetPhotonBlastReadyFlag_6x39::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
 void G_DonateToPhotonBlast_6x38::bswap_fields() { header.bswap(); bswap_16(&target_client_id); bswap_16((u16 *)&unused); }
 

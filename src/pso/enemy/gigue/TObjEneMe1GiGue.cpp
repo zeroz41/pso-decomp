@@ -196,7 +196,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     }
     cameraShakeCooldown = 0;
     approachCount = 0;
-    set_param(0x37);
+    set_param(55);
     sinkingOffset = 0.0f;
     volleyCount = 0;
     if (behavior_flags & 0x40000) {
@@ -223,10 +223,10 @@ void TObjEneMe1GiGue::load_resources() {
     } else {
         gigue_resource = new BmlResource(1, &gigue_bml_descriptor, 0, 0, NULL);
     }
-    ene_me1_gigue_boss_id = register_boss(0x1A);
-    gigue_attack_params = dispatch_shared_handler_b(0x1A);
-    gigue_resistance_params = register_object(0x1A);
-    me1_gi_gue_param_table = (GiGueParameters *)dispatch_shared_handler_a(0x1A);
+    ene_me1_gigue_boss_id = register_boss(26);
+    gigue_attack_params = dispatch_shared_handler_b(26);
+    gigue_resistance_params = register_object(26);
+    me1_gi_gue_param_table = (GiGueParameters *)dispatch_shared_handler_a(26);
     gigue_breakup_model = new TBreakUpMdlData(gigue_resource->models->model);
     TObjEneMe1GiGueMissile::init_global();
     TObjEneMe1GiGueBarrier::init_global();
@@ -733,7 +733,7 @@ void TObjEneMe1GiGue::update_technique_state() {
         case 1:
             if (frame >= 5.0f) {
                 capture_shot_origins();
-                spawn_particle_effect(&shotOrigin, 0x204);
+                spawn_particle_effect(&shotOrigin, 516);
                 state = 2;
             }
             break;
@@ -838,7 +838,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         }
         update_collisions();
         if (is_action_passing_frame(1, 22.0f) && this->check_vector_bit(&this->position) != 0) {
-            spawn_particle_effect(&this->position, 0xF0);
+            spawn_particle_effect(&this->position, 240);
         }
         if (this->flightHeight >= 50.0f) {
             this->state = 3;
@@ -863,7 +863,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
             }
         }
         if (this->is_passing_frame(10.0f) && this->check_vector_bit(&this->position) != 0) {
-            spawn_particle_effect(&this->position, 0xF0);
+            spawn_particle_effect(&this->position, 240);
         }
         this->refresh_collision_body_centers();
         if (this->flightHeight > 15.0f) {
@@ -895,8 +895,8 @@ void TObjEneMe1GiGue::update_rush_attack() {
             }
         } else {
             s32 frame = (s32)this->frame;
-            if ((frame == 0x14 || frame == 0x28) && this->check_vector_bit(&this->position) != 0) {
-                spawn_particle_effect(&this->position, 0xF0);
+            if ((frame == 20 || frame == 40) && this->check_vector_bit(&this->position) != 0) {
+                spawn_particle_effect(&this->position, 240);
             }
         }
         play_persistent_sound((s32)(remap_sound_id(0x3A819)), this, &this->position, (s32)(0), (s32)(0));
@@ -929,7 +929,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
             action = 5;
         }
         requested_action = action;
-        spawn_particle_effect(&body_center, 0xF2);
+        spawn_particle_effect(&body_center, 242);
         state = 1;
     case 1:
         advance_animation();
@@ -988,8 +988,8 @@ void TObjEneMe1GiGue::break_apart() {
                        texlist, &pos, rotation.y);
     refresh_lobby_state();
     send_entity_set_flags();
-    spawn_particle_effect(&pos, 0x205);
-    spawn_particle_effect(&pos, 0x206);
+    spawn_particle_effect(&pos, 517);
+    spawn_particle_effect(&pos, 518);
     play_sound_effect(remap_sound_id(0x3AF1C), &pos, 0, 0);
     queue_destruction();
 }
@@ -1105,8 +1105,8 @@ void TObjEneMe1GiGue::update_landing_state() {
             }
         } else {
             whole_frame = (s32)frame;
-            if ((whole_frame == 0x14 || whole_frame == 0x28) && check_vector_bit(&position) != 0) {
-                spawn_particle_effect(&position, 0xF0);
+            if ((whole_frame == 20 || whole_frame == 40) && check_vector_bit(&position) != 0) {
+                spawn_particle_effect(&position, 240);
             }
         }
         play_persistent_sound((s32)(remap_sound_id(0x3A819)), this, &position, (s32)(0), (s32)(0));
@@ -1182,8 +1182,8 @@ void TObjEneMe1GiGue::capture_shot_origins() {
     clear_motion_packed_rotation();
     pop_matrix();
     get_anim_node_position(0, &rootPosition);
-    get_anim_node_position(0x2A, &missileOrigin);
-    get_anim_node_position(0x16, &shotOrigin);
+    get_anim_node_position(42, &missileOrigin);
+    get_anim_node_position(22, &shotOrigin);
 }
 
 void TObjEneMe1GiGue::update_direction() {

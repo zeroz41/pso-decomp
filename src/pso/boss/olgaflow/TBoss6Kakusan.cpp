@@ -111,7 +111,7 @@ void TBoss6Kakusan::run_task() {
         boss6_kakusan_homing_start_initialized = 1;
     }
     if ((s8)TBoss6Kakusan::homing_end_frame_initialized == 0) {
-        boss6_kakusan_homing_end_frame = 0x25;
+        boss6_kakusan_homing_end_frame = 37;
         TBoss6Kakusan::homing_end_frame_initialized = 1;
     }
     if (frame >= TBoss6Kakusan::homing_start_frame && frame <= boss6_kakusan_homing_end_frame) {
@@ -180,16 +180,16 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     }
     VecCopy(&position, pos);
     VecCopy(&prev_position, &position);
-    f32 param = dispatch_shared_handler_a(0x2B)->values.floats[1];
+    f32 param = dispatch_shared_handler_a(43)->values.floats[1];
     damage = (s32)param;
     if (0.0f == param) {
-        damage = 0x14;
+        damage = 20;
     }
-    homing_weight = dispatch_shared_handler_a(0x2F)->values.floats[4];
+    homing_weight = dispatch_shared_handler_a(47)->values.floats[4];
     if (homing_weight < 0.0f) {
         homing_weight = 0.0f;
     }
-    particle = create_particle_emitter(&position, 0x214);
+    particle = create_particle_emitter(&position, 532);
     if (particle != NULL) {
         particle->set_flags(0x40);
     }

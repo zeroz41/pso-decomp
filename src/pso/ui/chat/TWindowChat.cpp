@@ -327,7 +327,7 @@ void TWindowChat::handle_chat_input() {
 void TWindowChat::open_next_input_window() {
     if (flags & 2) {
         result->kind.value = 1;
-        copy_vec2(composer->target_position, (void *)(get_window_layout_position(0xB7)));
+        copy_vec2(composer->target_position, (void *)(get_window_layout_position(183)));
         composer->tween_ticks = 3;
         return;
     }
@@ -336,7 +336,7 @@ void TWindowChat::open_next_input_window() {
         result->kind.value = 1;
         softKeyboard = new TWindowKeyBoardSoft(composer, local_client_id);
         softKeyboard->set_flag60_bit1();
-        copy_vec2(composer->target_position, (void *)(get_window_layout_position(0xB8)));
+        copy_vec2(composer->target_position, (void *)(get_window_layout_position(184)));
         composer->tween_ticks = 3;
         hardKeyboard->reset_status_text();
         return;

@@ -74,7 +74,7 @@ void TObjBoss1Floor::run_task() {
                 Vec pos = player->position;
                 pos.y -= 4.0f;
                 if (this->player_emitters[i] == NULL) {
-                    this->player_emitters[i] = create_particle_emitter(&pos, 0x144);
+                    this->player_emitters[i] = create_particle_emitter(&pos, 324);
                 } else {
                     this->player_emitters[i]->set_position(&pos);
                 }
@@ -88,7 +88,7 @@ void TObjBoss1Floor::run_task() {
 
 TObjBoss1Floor::~TObjBoss1Floor() {
     s32 i;
-    for (i = 0; i * 0x10 != 0; i++) {
+    for (i = 0; i * 16 != 0; i++) {
         if (this->player_emitters[i] != NULL) {
             this->player_emitters[i]->queue_destruction();
             this->player_emitters[i] = NULL;

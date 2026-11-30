@@ -71,7 +71,7 @@ TItemShoot *drill_launcher_create_shot(TItemWeapon *owner, const Vec *pos, const
     }
     particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (particle != NULL) {
-        particle->spawn_slot_emitter(0x1BB, 0);
+        particle->spawn_slot_emitter(443, 0);
     }
     return shot;
 }
@@ -81,7 +81,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 burst_added;
     if (projectile_visible == 1) {
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)drill_launcher_return_timer, 0x1E);
+        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)drill_launcher_return_timer, 30);
         projectile_visible = 0;
     }
     recoil_phase = 2;

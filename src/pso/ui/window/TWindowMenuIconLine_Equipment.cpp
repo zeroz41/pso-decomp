@@ -21,7 +21,7 @@ void TWindowMenuIconLine::refresh_equipment_list() {
 
 u8 TWindowMenuIconLine::get_class_weapon_icon_index(TObjPlayer *player) {
     CharacterAppearanceFields *appearance = &player->appearance;
-    if (appearance == NULL) return 0x33;
+    if (appearance == NULL) return 51;
     if (appearance->classFlags & 0x20) return 0;
     if (appearance->classFlags & 0x40) return 1;
     return 2;
@@ -58,7 +58,7 @@ void TWindowMenuIconLine::build_equipment_list() {
         item = TObjPlayer::get_slot_value(player->equipped_items.items, 6);
         add_status_line(weapon_icon, item, 6);
         item = TObjPlayer::get_slot_value(player->equipped_items.items, 2);
-        add_status_line(0xb, item, 2);
+        add_status_line(11, item, 2);
         if (item != NULL) {
             item->copy_to_item_data(&data);
             slots = (s8)data.data1.data_u8[5];
@@ -68,7 +68,7 @@ void TWindowMenuIconLine::build_equipment_list() {
             }
         }
         item = TObjPlayer::get_slot_value(player->equipped_items.items, 3);
-        add_status_line(0xa, item, 3);
+        add_status_line(10, item, 3);
         item = TObjPlayer::get_slot_value(player->equipped_items.items, 1);
         add_status_line(3, item, 1);
     }

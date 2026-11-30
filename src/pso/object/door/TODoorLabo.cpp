@@ -275,7 +275,7 @@ s32 TODoorFourLightBase::init_door_switch_binding() {
 
     this->switch_id = (s32) this->set_params[0];
     switch_id = this->switch_id;
-    if (switch_id > 0x100) {
+    if (switch_id > 256) {
         this->lock_mode = 0;
     } else if (switch_id < 0) {
         this->lock_mode = 1;

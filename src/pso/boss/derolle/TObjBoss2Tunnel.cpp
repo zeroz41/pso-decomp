@@ -200,7 +200,7 @@ TObjBoss2Tunnel::TObjBoss2Tunnel(TObject *parent) : TObject(parent) {
     for (j = 0; j < ARRAY_COUNT(particles); j++) {
         particles[j] = 0;
     }
-    dust_timer = 0xA;
+    dust_timer = 10;
 }
 
 TObjBoss2Tunnel::~TObjBoss2Tunnel() {}
@@ -270,11 +270,11 @@ s32 TObjBoss2Tunnel::is_swaying() {
 }
 
 s32 TObjBoss2Tunnel::is_flag_set() {
-    return (TObjBoss2Tunnel::global_flags >> 0xCU) & 1;
+    return (TObjBoss2Tunnel::global_flags >> 12U) & 1;
 }
 
 s32 TObjBoss2Tunnel::is_swaying_positive_x() {
-    return (TObjBoss2Tunnel::global_flags >> 0xDU) & 1;
+    return (TObjBoss2Tunnel::global_flags >> 13U) & 1;
 }
 
 void TObjBoss2Tunnel::update_particles() {
@@ -289,7 +289,7 @@ void TObjBoss2Tunnel::update_particles() {
     for (i = 0; i < ARRAY_COUNT(boss2_tunnel_particle_pos_table); i++) {
         particle = particles[i];
         if (particle == 0) {
-            TParticleCtrl *created = (TParticleCtrl *)create_particle_controller(&boss2_tunnel_particle_pos_table[i], 0x171, 1);
+            TParticleCtrl *created = (TParticleCtrl *)create_particle_controller(&boss2_tunnel_particle_pos_table[i], 369, 1);
             if (created != 0) {
                 created->enable();
                 particles[i] = created;

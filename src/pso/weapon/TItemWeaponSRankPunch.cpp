@@ -31,14 +31,14 @@ void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body
     TItemWeaponSRankPunch::clear_rico_ring_flag(player);
     o = find_entity_by_id(target_id);
     if (o != 0 && o->bodies != 0 && body < o->body_count) {
-        spawn_particle_effect(&o->bodies[body].center, 0x45);
+        spawn_particle_effect(&o->bodies[body].center, 69);
     }
 }
 
 void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
     if ((weapon != NULL) && (end != NULL)) {
         TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
-        spawn_particle_effect(end, 0x45);
+        spawn_particle_effect(end, 69);
         play_sound_effect(0x4001C112, 0, 0, 0);
     }
 }
@@ -69,7 +69,7 @@ TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *
         model = new TItemShootSRankPunch(owner, origin, end, frames);
         particle = TItemShootParticle::spawn_shoot_particle(owner, origin, end, frames);
         if ((model != NULL) && (particle != NULL)) {
-            particle->spawn_slot_emitter(0x1BB, 0);
+            particle->spawn_slot_emitter(443, 0);
             particle->set_parent(model);
         }
     }
@@ -93,7 +93,7 @@ void TItemWeaponSRankPunch::emit_marker_effects() {
             i += 1;
         } while (i != 2);
         this->flags.set(2);
-        TItemAttacker::spawn_item_timer(this, clear_rico_ring_flag, 0x3C);
+        TItemAttacker::spawn_item_timer(this, clear_rico_ring_flag, 60);
         this->flags.set(4);
         if (launch_shot(&shot_origins[0], 0, 0, 1) == 1) {
             this->flags.clear(4);
@@ -130,11 +130,11 @@ void TItemWeaponSRankPunch::draw_held_model() {
 
     saved_model = item_model;
     this->flags.set(1);
-    draw_weapon_at_joint(0x30);
+    draw_weapon_at_joint(48);
     get_joint_position(1, &shot_origins[0]);
     item_model = model_data[0];
     this->flags.clear(1);
-    draw_weapon_at_joint(0x23);
+    draw_weapon_at_joint(35);
     get_joint_position(1, &shot_origins[1]);
     item_model = saved_model;
 }
@@ -142,8 +142,8 @@ void TItemWeaponSRankPunch::draw_held_model() {
 TItemWeaponSRankPunch::~TItemWeaponSRankPunch() {}
 
 TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    this->effect_flags.set(32);
-    set_weapon_flags(515);
+    this->effect_flags.set(0x20);
+    set_weapon_flags(0x203);
     impact_callback = notify_hit_target;
     hit_callback = (WeaponHitCallback)s_rank_punch_hit_effect;
     shot_callback = spawn_shot_effect;

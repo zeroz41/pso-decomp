@@ -61,12 +61,12 @@ s32 get_chain_help_mode(s32 chain_slot) { return chain_slot + 10; }
 void WindowSpritePart::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
 
-    if (help_mode == 0xE) {
+    if (help_mode == 14) {
         flags = (u16)(flags | 2);
         return;
     }
     flags = (u16)(flags & 0xFFFFFFFD);
-    if (help_mode < 0xA) {
+    if (help_mode < 10) {
         kind = 1;
     } else {
         kind = 2;
@@ -170,13 +170,13 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     }
     TWindowDuelResult::set_default_status(tC, com_card_status_text_table[n]);
     n = card->get_char_class();
-    if (n > 0xC) {
-        n = 0xC;
+    if (n > 12) {
+        n = 12;
     }
     TWindowDuelResult::set_default_status(t8, get_class_name_text(n));
     n = card->get_section_id();
-    if (n > 0xA) {
-        n = 0xA;
+    if (n > 10) {
+        n = 10;
     }
     TWindowDuelResult::set_default_status(t10, get_section_id_name(n));
     if (card->is_own_card()) {

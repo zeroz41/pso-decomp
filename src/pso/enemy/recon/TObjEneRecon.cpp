@@ -64,7 +64,7 @@ extern "C" {
 extern TObjMotionAction recon_animation_entries[6];
 
 // Breakup-model parameters TObjEneRecon::state_death hands to create_breakup_mdl.
-extern const BreakUpParamRow recon_breakup_params = { 0x14, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
+extern const BreakUpParamRow recon_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 const char *TObjEneRecon_name_ref = "TObjEneRecon";
 extern const NpcAnimationBinding recon_anim_binding = { NULL, recon_animation_entries, 1, 1, 6 };
 // Scale of the ground shadow render draws under the Recon.
@@ -304,7 +304,7 @@ void TObjEneRecon::state_death(s32 reason) {
         set_entry = 0;
         refresh_lobby_state();
         enemy_death_stub();
-        debug_effect_hook_scaled(0xF1, 1.0f);
+        debug_effect_hook_scaled(241, 1.0f);
         state_step = 0;
         rise_speed = 0.0f;
         velocity.x = TObjChara::velocity.x;
@@ -354,8 +354,8 @@ void TObjEneRecon::state_death(s32 reason) {
         case 2:
             recon_flags |= 1;
             state_step = 3;
-            spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-            spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+            spawn_particle_effect_with_flags(&position, 69, 0x40);
+            spawn_particle_effect_with_flags(&position, 70, 0x40);
             play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80D), &position, 0, 0);
             create_breakup_mdl(boss3_volopt_instance, &recon_breakup_params,
                                texlist, &body_center, rotation.y);
@@ -430,7 +430,7 @@ void TObjEneRecon::state_fade_out(s32 reason) {
         recon_flags |= 2;
         actorFlags |= 0x01000000;
         fade.reset_color();
-        create_timed_particle_emitter(&position, 0x79, 0, 0xF);
+        create_timed_particle_emitter(&position, 121, 0, 15);
         return;
     case 3:
         box = (TObjEneRecobox *)find_entity_by_id(owner_id);
@@ -541,7 +541,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
                 update_velocity();
                 r = movementParameters->move_speed;
                 h = 10.0f * sin_table_lookup(bob_phase);
-                bob_phase += 0x380;
+                bob_phase += 896;
                 break;
             }
             VecCopy(&velocity, &destination_direction);
@@ -600,7 +600,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
                 (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
                 0x400);
             (state_timer)++;
-            if (state_timer > 0xF) {
+            if (state_timer > 15) {
                 state_step = 1;
                 requested_action = 3;
                 play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A808), &position, 0, 0);
@@ -738,7 +738,7 @@ void TObjEneRecon::state_search(s32 reason) {
         actorFlags |= 0x01000000;
         return;
     case 3:
-        if (acquire_counter >= 0x96) {
+        if (acquire_counter >= 150) {
             transition_enemy_state(5);
         }
     case 5:
@@ -1100,10 +1100,10 @@ void TObjEneRecon::load_resources() {
   boss3_volopt_instance = new TBreakUpMdlData(recon_recobox_static_instance->models->model);
   recon_intro_stage = 0;
   recon_model_matrix_ptr = 0;
-  recon_base_params = register_boss(0x42);
-  recon_attack_params = dispatch_shared_handler_b(0x42);
-  recon_resistance_params = register_object(0x42);
-  recon_behavior_params = (ReconParams *)dispatch_shared_handler_a(0x42);
+  recon_base_params = register_boss(66);
+  recon_attack_params = dispatch_shared_handler_b(66);
+  recon_resistance_params = register_object(66);
+  recon_behavior_params = (ReconParams *)dispatch_shared_handler_a(66);
   TObjEneReconBomb::load_resources();
   NpcAnimationBinding binding = recon_anim_binding;
   binding.motions = recon_recobox_static_instance->motions;
@@ -1158,10 +1158,10 @@ void TObjEneRecon::init_state() {
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
     set_state_flag_4();
     movementParameters = &recon_ai_parameters;
-    initialize_enemy_state(0x44);
+    initialize_enemy_state(68);
     wall_reach = 5.0f;
-    enemy_init_acquire_period(0xA);
-    enemy_init_validate_period(0xA);
+    enemy_init_acquire_period(10);
+    enemy_init_validate_period(10);
     set_active();
     actorFlags = (actorFlags | 0x01000000);
     recon_flags = 2;
@@ -1245,7 +1245,7 @@ void TObjEneRecon::run_task() {
         update_action_state();
         e = emitter;
         if (e == NULL) {
-            emitter = create_particle_emitter(&body_center, 0x217);
+            emitter = create_particle_emitter(&body_center, 535);
             if (emitter != NULL) {
                 emitter->enable();
             }

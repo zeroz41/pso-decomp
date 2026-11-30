@@ -12,9 +12,9 @@
 void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
     saddr len;
     if (locked != 0) {
-        this->icon = 0x18;
+        this->icon = 24;
     } else {
-        this->icon = 0x33;
+        this->icon = 51;
     }
     len = measure_string_len(name);
     this->text = new char[len + 1];
@@ -30,21 +30,21 @@ void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_pl
 }
 
 const char *TGameListRow::get_difficulty_name(s8 difficulty) {
-    return TWindowSubStatusDisp::get_message_10(difficulty + 0x113);
+    return TWindowSubStatusDisp::get_message_10(difficulty + 275);
 }
 
 const char *TGameListRow::get_game_mode_name(s8 mode) {
     if (mode == 0) {
         return NULL;
     }
-    return TWindowSubStatusDisp::get_message_10(mode + 0x110);
+    return TWindowSubStatusDisp::get_message_10(mode + 272);
 }
 
 const char *TGameListRow::get_episode_name(s8 episode) {
     if (episode == 0) {
         return NULL;
     }
-    return TWindowSubStatusDisp::get_message_10(episode + 0x10D);
+    return TWindowSubStatusDisp::get_message_10(episode + 269);
 }
 
 void TGameListRow::render(WindowDrawContext *context) {

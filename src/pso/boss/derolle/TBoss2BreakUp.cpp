@@ -130,8 +130,8 @@ TBoss2BreakUp::~TBoss2BreakUp() {
 void TBoss2JointBreakUp::create_model() {
     TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[6].model);
     joint_breakup_model = model;
-    scale_piece_positions(model, 0x13);
-    spread_piece_velocities(joint_breakup_model, 0x13);
+    scale_piece_positions(model, 19);
+    spread_piece_velocities(joint_breakup_model, 19);
 }
 
 void TBoss2JointBreakUp::free_model() {
@@ -169,7 +169,7 @@ void TBoss2JointBreakUp::run_task() {
     BreakupPiece *piece;
     s32 i;
     m_frames += 1;
-    if (m_frames >= 0xA0) {
+    if (m_frames >= 160) {
         queue_destruction();
         return;
     }
@@ -178,7 +178,7 @@ void TBoss2JointBreakUp::run_task() {
         piece = &m_pieces[i];
         if (move_piece(piece) != 0) {
             if ((i % 2) == 0) {
-                TObjBoss2CeilJunk::create_particle(&piece->pos, 0x171);
+                TObjBoss2CeilJunk::create_particle(&piece->pos, 369);
             }
         }
         i += 1;
@@ -230,7 +230,7 @@ void TBoss2JointBreakUp::render() {
 void TBoss2BodyBreakUp::create_model() {
     TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[5].model);
     body_breakup_model = model;
-    spread_piece_velocities(model, 0x1C);
+    spread_piece_velocities(model, 28);
 }
 
 void TBoss2BodyBreakUp::free_model() {
@@ -252,7 +252,7 @@ TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : 
     v->y = breakup_zero;
     v->z = breakup_zero;
     matrix_mult_vec(NULL, v, v);
-    for (i = 0; i < 0x1C; i++, p++) {
+    for (i = 0; i < 28; i++, p++) {
         matrix_mult_vec(NULL, &body_breakup_model->m_records[i].pos, &p->pos);
         rotate_vector_by_matrix(0, &body_breakup_model->m_records[i].vel, &p->vel);
         p->vel.y = random_range(breakup_rise_speed_min, breakup_rise_speed_max);
@@ -273,7 +273,7 @@ void TBoss2BodyBreakUp::run_task() {
     BreakupPiece *piece;
     s32 i;
     m_frames += 1;
-    if (m_frames >= 0xA0) {
+    if (m_frames >= 160) {
         queue_destruction();
         return;
     }
@@ -282,7 +282,7 @@ void TBoss2BodyBreakUp::run_task() {
         piece = &m_pieces[i];
         if (move_piece(piece) != 0) {
             if ((i % 2) == 0) {
-                TObjBoss2CeilJunk::create_particle(&piece->pos, 0x170);
+                TObjBoss2CeilJunk::create_particle(&piece->pos, 368);
             }
         }
         i += 1;
@@ -303,7 +303,7 @@ void TBoss2BodyBreakUp::render() {
         n = mesh->child;
         set_texture_list(models[2].texlist);
         push_matrix();
-        for (i = 0; i < 0x1C; i++, n = n->sibling, p++) {
+        for (i = 0; i < 28; i++, n = n->sibling, p++) {
             push_matrix();
             post_translate_matrix(&p->pos.x);
             rotate_matrix_z(0, p->ang_z);

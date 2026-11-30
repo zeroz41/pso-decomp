@@ -466,7 +466,7 @@ TItemMagGrowEff::TItemMagGrowEff(TObject *parent, TItemMagSub *sub) : TObject(pa
     if (sub != NULL) {
         mag = sub;
         progress_ticks = 0;
-        effect = create_particle_emitter(&mag->cached_position, 0x9D);
+        effect = create_particle_emitter(&mag->cached_position, 157);
         mag->set_growth_flag();
     } else {
         mag = NULL;
@@ -501,7 +501,7 @@ void TItemMagGrowEff::run_task() {
         if (active->get_world_position(&position) != 0) {
             if (progress_ticks == 10) {
                 TParticleCtrl::release(effect);
-                effect = create_particle_emitter(&position, 0x9E);
+                effect = create_particle_emitter(&position, 158);
             }
             effect->set_position(&position);
             ticks = progress_ticks;

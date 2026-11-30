@@ -104,7 +104,7 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
     }
     enemies = 0;
     out->object_count = objects;
-    out->enemy_offset = out->object_count * 2 + 0x10;
+    out->enemy_offset = out->object_count * 2 + 16;
     for (s32 i = 0; i < FLOOR_COUNT; i++) {
         if (floor_enemy_group_table[i].enemy_count > 0) {
             FloorSavedSetRow *e = floor_enemy_group_table[i].enemy_rows;
@@ -369,7 +369,7 @@ int get_floor_set_flags_size(void) {
     s32 count = 0;
     count += get_total_object_set_count();
     count += sum_floor_enemy_counts();
-    return count * 2 + 0x10;
+    return count * 2 + 16;
 }
 
 int serialize_area_set_flags(FloorSetFlagsPayload *buffer) {
@@ -1199,7 +1199,7 @@ s32 floor_enemy_set_counts[FLOOR_COUNT];
 u32 TLobby__data_80513D10[9];
 #pragma push
 #pragma force_active on
-u8 lbl_80513D34[0x24];
+u8 lbl_80513D34[36];
 #pragma pop
 extern const char decoration_file_suffix_ult[7] = "ad.dat";
 extern const char decoration_file_suffix_normal[6] = "d.dat";
@@ -1225,7 +1225,7 @@ s32 load_map_decoration_rows(s32 map, s32 grp, s32 room) {
     MapSetEntry *r;
     s32 i;
     s32 size;
-    char path[0x20];
+    char path[32];
     if (map_set_areas[map].variants == NULL || map_set_areas[map].count - 1 < grp) {
         return 0;
     }

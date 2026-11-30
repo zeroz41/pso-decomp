@@ -8,8 +8,8 @@
 
 void TItemWeaponYamigarasu::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 0xE10, 0.25f);
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 3600, 0.25f);
+        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
     }
 }
 

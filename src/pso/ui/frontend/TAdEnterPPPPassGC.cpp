@@ -129,7 +129,7 @@ void TAdEnterPPPPassGC::open_keyboard_window(void *arg) {
     password_entry_dispatch_state = 1;
 }
 
-char ppp_password_buffer[0x20] = "";
+char ppp_password_buffer[32] = "";
 
 void TAdEnterPPPPassGC::run_task() {
     this->get_title_position(password_screen_status_line_position);

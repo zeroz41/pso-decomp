@@ -15,7 +15,7 @@
 #include "pso/map/Episode.h"
 
 s32 validate_attack_target_entry(CapturedTarget *target) {
-    return ((u32)target->collider_index >> 0x1FU) ^ 1;
+    return ((u32)target->collider_index >> 31U) ^ 1;
 }
 
 s32 validate_6x45_attack(G_Attack_6x43_6x44_6x45 *packet) {
@@ -124,7 +124,7 @@ s32 validate_6x83_place_trap(G_PlaceTrap_6x83 *packet) {
     if ((trap_type < 0) || (trap_type >= 4)) {
         return 0;
     }
-    return ((u32) packet->trap_index >> 0x1FU) ^ 1;
+    return ((u32) packet->trap_index >> 31U) ^ 1;
 }
 
 s32 validate_6x3B_clear_temporary_photon_blast_state_flags(G_ClientIDHeader *packet) {
@@ -150,7 +150,7 @@ s32 validate_6x37_photon_blast(G_PhotonBlast_6x37 *packet) {
     if (validate_subcommand_client(&packet->header) == 0) {
         return 0;
     }
-    return ((u32) packet->amount >> 0x1FU) ^ 1;
+    return ((u32) packet->amount >> 31U) ^ 1;
 }
 
 s32 validate_6x33_revive_player(G_RevivePlayer_6x33 *packet) {
@@ -262,7 +262,7 @@ s32 validate_6xAC(G_DeleteMultipleInventoryItems_6xAC *packet) {
         return 0;
     }
     num_items = packet->num_items;
-    if ((num_items < 0) || (num_items > 0x1E)) {
+    if ((num_items < 0) || (num_items > 30)) {
         return 0;
     }
     return 1;
@@ -286,7 +286,7 @@ s32 validate_6x26_unequip_item(G_UnequipItem_6x26 *packet) {
         return 0;
     }
     equip_slot = packet->equip_slot;
-    if ((equip_slot < 0) || (equip_slot >= 0xD)) {
+    if ((equip_slot < 0) || (equip_slot >= 13)) {
         return 0;
     }
     return 1;
@@ -298,7 +298,7 @@ s32 validate_6x25_equip_item(G_EquipItem_6x25 *packet) {
         return 0;
     }
     equip_slot = packet->equip_slot;
-    if ((equip_slot < 0) || (equip_slot >= 0xD)) {
+    if ((equip_slot < 0) || (equip_slot >= 13)) {
         return 0;
     }
     return 1;

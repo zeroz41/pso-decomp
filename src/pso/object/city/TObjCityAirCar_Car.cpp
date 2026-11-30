@@ -274,25 +274,25 @@ s32 TObjCityAirCar_Car::update_path_motion() {
     rotation.y = ang;
     p = rotation.z;
     r = rotation.x;
-    if (d > 0x30) {
+    if (d > 48) {
         if (r > 0) {
             r = 0;
         }
-        r -= 0x40;
-        if (r < -0x200) {
-            r = -0x200;
+        r -= 64;
+        if (r < -512) {
+            r = -512;
         }
         p += r;
         if (p < -0x3800) {
             p = -0x3800;
         }
-    } else if (d < -0x30) {
+    } else if (d < -48) {
         if (r < 0) {
             r = 0;
         }
-        r += 0x40;
-        if (r > 0x200) {
-            r = 0x200;
+        r += 64;
+        if (r > 512) {
+            r = 512;
         }
         p += r;
         if (p > 0x3800) {
@@ -300,10 +300,10 @@ s32 TObjCityAirCar_Car::update_path_motion() {
         }
     } else {
         r = 0;
-        if (p > 0x100) {
-            p -= 0x100;
-        } else if (p < -0x100) {
-            p += 0x100;
+        if (p > 256) {
+            p -= 256;
+        } else if (p < -256) {
+            p += 256;
         } else {
             p = 0;
         }
@@ -330,16 +330,16 @@ void TObjCityAirCar_Car::run_task() {
         }
     }
     if (city_air_car_model_resource != 0) {
-        uv_scroll -= 0xA;
+        uv_scroll -= 10;
         if (uv_scroll < 0) {
-            uv_scroll += 0x100;
+            uv_scroll += 256;
         }
         light_blink++;
-        if (light_blink >= 0x28) {
+        if (light_blink >= 40) {
             light_blink = 0;
         }
         if (light == 0) {
-            light = spawn_continuous_particle_effect_with_flags(&position, 0x8A, 0x40);
+            light = spawn_continuous_particle_effect_with_flags(&position, 138, 0x40);
         }
         if (light != 0) {
             if (model_type == 0) {
@@ -375,7 +375,7 @@ void TObjCityAirCar_Car::render() {
         if (city_air_car_model_resource != NULL) {
             texture_entries = city_air_car_model_handle->textures;
             texture_index = texture_entries[2].global_index;
-            if (light_blink >= 0x14) {
+            if (light_blink >= 20) {
                 texture_entries[2].global_index = texture_entries[0].global_index;
             }
             set_texture_list(city_air_car_model_handle);

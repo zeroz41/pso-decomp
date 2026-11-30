@@ -971,7 +971,7 @@ void TObjLobbyPigeon::select_lobby_pigeon_model() {
         if (theme_param > 1) {
             this->theme = 3;
         } else {
-            this->theme = 0xA;
+            this->theme = 10;
         }
     } else {
         this->theme = 5;

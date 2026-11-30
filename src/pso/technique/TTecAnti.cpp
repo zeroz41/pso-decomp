@@ -143,17 +143,17 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
             new TTecAntiEff(&player->body_center, &player->position, player->get_entity_id(), tl_07);
         }
     } else if (show_effects != 0) {
-        o = spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+        o = spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
         if (o != NULL) {
             o->set_owner_id(player->get_entity_id());
         }
-        o = spawn_particle_effect_with_flags(&player->body_center, 0x1FF, 0x10);
+        o = spawn_particle_effect_with_flags(&player->body_center, 511, 0x10);
         if (o != NULL) {
             o->set_owner_id(player->get_entity_id());
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 0xF, 0x4002AD11, tl_07);
+        new TDelayedSoundEffect(&player->body_center, 15, 0x4002AD11, tl_07);
     }
 }
 

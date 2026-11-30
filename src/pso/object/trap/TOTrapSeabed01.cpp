@@ -75,7 +75,7 @@ SeabedTrapFragmentSpawn seabed_trap_fragment_spawns[6] = {
 };
 static const TObjChipParams trap_seabed01_transform_params = {
     0.35f, 0.07f, 0.54f, {0.0f, 0.0f, 0.0f}, {2.5f, 6.5f, 2.5f},
-    {0x300, 0x250, 0x300}, 1, 60, 0.0f, 1.0f, 0, 0, 17,
+    {0x300, 0x250, 0x300}, 1, 60, 0.0f, 1.0f, 0, 0, 0x11,
 };
 static const s32 trap_seabed01_param_index_table[6] = {0, 1, 2, 3, 4, 5};
 const char *TOTrapSeabed01_class_name = "TOTrapSeabed01";
@@ -391,7 +391,7 @@ void TOTrapSeabed01::play_sounds() {
         translate_matrix_vec3((u8 *)m, (u8 *)&position);
         rotate_matrix_y(m, rotation.y);
         matrix_mult_vec(m, &v, &v);
-        TParticleCtrl *particle = spawn_particle_effect(&v, 0x8B);
+        TParticleCtrl *particle = spawn_particle_effect(&v, 139);
         if (particle != NULL) {
             particle->set_scale(0.5f, 0.5f);
         }

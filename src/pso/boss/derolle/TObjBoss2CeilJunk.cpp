@@ -148,7 +148,7 @@ void TObjBoss2CeilJunk::run_task() {
             if (position.y <= home_position.y) {
                 position.y = home_position.y;
                 hit = 1;
-                TObjBoss2CeilJunk::create_particle(&position, 0x160);
+                TObjBoss2CeilJunk::create_particle(&position, 352);
             }
             if (hit != 0) {
                 velocity.y *= (-0.5f);

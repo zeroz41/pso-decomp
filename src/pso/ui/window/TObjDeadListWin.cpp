@@ -24,7 +24,7 @@ extern const char dead_list_name_separator[] = "\n";
 void TObjDeadListWin::build_dead_list_window() {
     char text[68];
     s32 i;
-    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(0x3C)), (const f32 *)dead_list_window_position, 1);
+    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(60)), (const f32 *)dead_list_window_position, 1);
     if (m_window_handle != NULL) {
         text[0] = 0;
         strcat(text, dead_list_text_prefix);
@@ -48,7 +48,7 @@ void TObjDeadListWin::update_countdown() {
         queue_destruction();
         return;
     }
-    if (!player->check_player_flag1() && (m_countdown > 0x5A)) m_countdown = 0x5A;
+    if (!player->check_player_flag1() && (m_countdown > 90)) m_countdown = 90;
     countdown = m_countdown - 1;
     m_countdown = countdown;
     if (countdown < 0) {

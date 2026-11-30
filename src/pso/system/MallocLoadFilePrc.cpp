@@ -1221,7 +1221,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
         tmp_buf_release(load_file_prc_buffer_tag);
     } else {
         TGStream st(name, 1);
-        buf = (QuestDownloadFile *)alloc(0x800);
+        buf = (QuestDownloadFile *)alloc(2048);
         st.read_sectors_sync(1, buf);
         archive_size = buf->decompressed_size;
         h = buf->seed;
@@ -1242,7 +1242,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
 
 void **load_text_resource_pair(const char *name) {
     s32 size;
-    char path[0x40];
+    char path[64];
     u8 *data;
     RelFileTrailer *relocs;
     void **root;

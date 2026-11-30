@@ -62,9 +62,9 @@ int TBoss7Joint::is_part_active() { return part_flags & 0x1; }
 
 void TBoss7Joint::init_boss_stats() {
     part_flags = part_flags | 1;
-    reload_stats_keep_hp_tp(register_boss(0x10), dispatch_shared_handler_b(0xF), register_object(0x10));
-    hp = 0x4E20;
-    hpmax = 0x4E20;
+    reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
+    hp = 20000;
+    hpmax = 20000;
     new TBoss7JointBreakUp(this, &position, index);
     play_sound_effect(0x3A312, &position, 0, 0);
 }
@@ -142,9 +142,9 @@ s32 TBoss7Joint::init_params() {
     copy_collision_body(&collision_body, &boss7_joint_collision_body_desc);
     set_collision_body(&collision_body);
     transform_part_positions();
-    reset_hp(register_boss(0x10), dispatch_shared_handler_b(0xF), register_object(0x10));
-    hp = 0x4E20;
-    hpmax = 0x4E20;
+    reset_hp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
+    hp = 20000;
+    hpmax = 20000;
     set_state_flag_2();
     movementParameters = &boss7_joint_params;
     referenceHp = hpmax;
@@ -161,7 +161,7 @@ TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, 
     this->set_index = set_index;
     source_position = position;
     this->index = index;
-    initialize_enemy_state(0x49);
+    initialize_enemy_state(73);
     init_params();
 }
 

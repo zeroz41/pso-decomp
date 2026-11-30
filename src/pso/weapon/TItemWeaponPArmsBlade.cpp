@@ -33,7 +33,7 @@ void TItemWeaponPArmsBlade::draw_held_model() {
     } else {
         set_photon_color_id(saved);
     }
-    draw_weapon_at_joint(0x23);
+    draw_weapon_at_joint(35);
     if (get_photon_color_id() != 8) {
         update_trail_slot(1);
     }
@@ -43,7 +43,7 @@ void TItemWeaponPArmsBlade::draw_held_model() {
 
 
 TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(513);
+    set_weapon_flags(0x201);
 }
 
 TItem *TItemWeaponPArmsBlade::create(u8 *item) {

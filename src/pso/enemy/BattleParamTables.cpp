@@ -251,7 +251,7 @@ s32 is_valid_battle_param_index(s32 index) {
     u8 valid;
 
     valid = 0;
-    if ((index >= 0) && (index < 0x60)) {
+    if ((index >= 0) && (index < 96)) {
         valid = 1;
     }
     return valid;
@@ -413,9 +413,9 @@ s32 calc_time_from_hms(char *time) {
     s32 hours;
     s32 minutes;
     s32 seconds;
-    hours = parse_two_digit_number(time + 0xC);
-    minutes = hours * 60 + parse_two_digit_number(time + 0xF);
-    seconds = minutes * 60 + parse_two_digit_number(time + 0x12);
+    hours = parse_two_digit_number(time + 12);
+    minutes = hours * 60 + parse_two_digit_number(time + 15);
+    seconds = minutes * 60 + parse_two_digit_number(time + 18);
     return (s32)(30.0f * (f32)seconds);
 }
 s32 parse_two_digit_number(const char *text) {
@@ -424,7 +424,7 @@ s32 parse_two_digit_number(const char *text) {
     return v;
 }
 s32 calc_alpha_shifted(f32 alpha) {
-    return (u32)(255.0f * alpha) << 0x18;
+    return (u32)(255.0f * alpha) << 24;
 }
 
 
@@ -588,7 +588,7 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         verts[0].y = bar_y;
         verts[1].y = bar_y;
         verts[2].y = bar_y;
-        draw_color_lines(&lines, 3, 20, size);
+        draw_color_lines(&lines, 3, 0x14, size);
     }
 }
 #pragma fp_contract reset

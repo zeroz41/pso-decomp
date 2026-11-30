@@ -32,7 +32,7 @@
 
 const char *TObjDFDemo2::name = "TObjDFDemo2";
 __declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = {0, 0, 0};
-__declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = {0x12, 0x11};
+__declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = {18, 17};
 CameraPlayback df_demo2_camera_playback = {0, 0, 0, 0.0f, 0.5f};
 
 TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle, s32 variant) {
@@ -77,17 +77,17 @@ TObjDFDemo2::~TObjDFDemo2() {
 
 void TObjDFDemo2::run_task() {
     TParticleCtrl *effect;
-    if (timer == 0x90) {
-        effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 0xC3);
+    if (timer == 144) {
+        effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 195);
         if (effect != NULL) {
             effect->set_flags(0x40);
         }
         play_sound_effect(0x4003AD15, &camera_position, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
-    while (timer >= 0xB4) {
-        if (variant != 0 || timer <= 0xDC) {
-            effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 0x14E);
+    while (timer >= 180) {
+        if (variant != 0 || timer <= 220) {
+            effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 334);
             if (effect != NULL) {
                 effect->set_flags(0x40);
             }
@@ -97,7 +97,7 @@ void TObjDFDemo2::run_task() {
     if ((frame += 0.5f) > 119.0f) {
         frame = 119.0f;
     }
-    if (++timer >= 0x118) {
+    if (++timer >= 280) {
         queue_destruction();
     }
 }
@@ -107,11 +107,11 @@ void TObjDFDemo2::render() {
     s32 i;
     alpha = 1.0f;
     if (variant == 0) {
-        if (timer >= 0xF0) {
+        if (timer >= 240) {
             return;
         }
-        if (timer > 0xC8) {
-            alpha = (f32)(0xF0 - timer) / 40.0f;
+        if (timer > 200) {
+            alpha = (f32)(240 - timer) / 40.0f;
         }
     }
     if (alpha <= 0.0f) {

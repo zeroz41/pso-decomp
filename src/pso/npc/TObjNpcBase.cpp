@@ -224,15 +224,15 @@ void TObjNpcBase::update_conversation() {
                 deactivate_local_player_collision();
                 break;
             case 0x41A:
-                conversation_camera = create_conversation_camera(0x11);
+                conversation_camera = create_conversation_camera(17);
                 deactivate_local_player_collision();
                 break;
             case 0x41B:
-                conversation_camera = create_conversation_camera(0x12);
+                conversation_camera = create_conversation_camera(18);
                 deactivate_local_player_collision();
                 break;
             case 0x41F:
-                conversation_camera = create_conversation_camera(0x13);
+                conversation_camera = create_conversation_camera(19);
                 deactivate_local_player_collision();
                 break;
             default:

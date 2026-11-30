@@ -42,7 +42,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    new TAdTitleGC(this, 0x10);
+    new TAdTitleGC(this, 16);
     new TAdTitleTexGC(this);
     count = 0;
     for (i = 0; i < ARRAY_COUNT(ids); i++) {
@@ -64,7 +64,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     ok = new TAdMultiOkGC(this, &arg);
     p = new TAdGuideTxtGC(this);
     guide = p;
-    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(0x25, 0))));
+    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(37, 0))));
     guide->set_line(1, multi_confirm_empty_line);
     set_preview_camera();
 }

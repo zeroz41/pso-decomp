@@ -102,7 +102,7 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
     s = st->source;
     h = st->decoder;
     s->interface->get_chunk(s, 1, 0x1000, &b);
-    if (b.size < 0x10) {
+    if (b.size < 16) {
         s->interface->unget_chunk(s, 1, &b);
         return;
     }
@@ -116,7 +116,7 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
         st->stop_when_drained = 1;
     }
     if (h->get_format() == 2) {
-        memcpy(st->header, b.data, b.size < 0x40 ? b.size : 0x40);
+        memcpy(st->header, b.data, b.size < 64 ? b.size : 64);
     }
     if (h->get_format() == 10) {
         s->interface->unget_chunk(s, 1, &b);

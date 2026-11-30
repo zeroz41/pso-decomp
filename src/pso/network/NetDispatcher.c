@@ -30,7 +30,7 @@ void rtos_term(void) {
 }
 s16 rtos_init(void) {
     NetMemset(&network_dispatch_state, 0, offsetof(NetworkDispatchState, pad_F4));
-    network_dispatch_state.interval = 0x1E;
+    network_dispatch_state.interval = 30;
     return AT_InitializeRTOS();
 }
 

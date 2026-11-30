@@ -193,7 +193,7 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     }
     scene_model = get_bml_model(online_ending_resource, 0);
     scene_textures = get_bml_texlist(online_ending_resource, 0);
-    scene_motion = get_bml_motion(online_ending_resource, 0x18);
+    scene_motion = get_bml_motion(online_ending_resource, 24);
     player_count = 0;
     for (i = 0; i < ARRAY_COUNT(players); i++) {
         players[i].active = 0;

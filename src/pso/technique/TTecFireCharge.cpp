@@ -9,7 +9,7 @@
 #include "pso/system/ArrayCount.h"
 
 // The particles the fire technique charge spawns every 10 frames.
-u32 fire_technique_charge_effect_ids[3] = {0x3C, 0x3D, 0x3E};
+u32 fire_technique_charge_effect_ids[3] = {60, 61, 62};
 
 void TTecFireCharge::run_task() {
     ++m_age;

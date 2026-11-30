@@ -15,7 +15,7 @@ s32 take_card_read_result(s32 channel, s32 *card_detail) {
     if (get_load_state() < 1) {
         return -1;
     }
-    if (load_request_slots[channel].kind == 0x4) {
+    if (load_request_slots[channel].kind == 4) {
         *card_detail = load_request_slots[channel].result;
         t = load_request_slots[channel].status;
         r = t;

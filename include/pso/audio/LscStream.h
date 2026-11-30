@@ -8,7 +8,7 @@ struct SjRingBuffer;
 
 struct LscQueueEntry {
     s32 stream_id;
-    char filename[0x28];
+    char filename[40];
     s32 open_mode;
     s32 range_offset;
     s32 range_length;

@@ -84,12 +84,12 @@ s32 adxb_decode_header_spsd(AdxbDecoder *adxb, u8 *hdr, s32 size) {
 }
 
 s32 adx_parse_spsd_header(SpsdHeader *hdr, s32 size, s16 *len, s8 *encoding_type, s8 *bits, s8 *block_bytes, s8 *channels, s32 *rate, s32 *samples, s32 *block_samples, s16 *encoding) {
-    *len = hdr->header_length * 0x10;
+    *len = hdr->header_length * 16;
     *channels = (hdr->channel_flags & 3) + 1;
     *rate = hdr->rate;
     switch (hdr->encoding) {
     case 0:
-        *bits = 0x10;
+        *bits = 16;
         *block_bytes = *channels * 2;
         *block_samples = 1;
         *samples = hdr->data_size / 2;
@@ -114,7 +114,7 @@ s32 adx_parse_spsd_header(SpsdHeader *hdr, s32 size, s16 *len, s8 *encoding_type
     *block_bytes = 2;
     *block_samples = 1;
     *samples = hdr->data_size / 2;
-    *bits = 0x10;
+    *bits = 16;
     *encoding_type = -1;
     return 0;
 }

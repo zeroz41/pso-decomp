@@ -83,28 +83,28 @@ NJS_TEXLIST *jungle_container_textures;
 BmlResource *jungle_container_ex_archive;
 
 extern const TObjChipParams container_jung_debris_desc = {
-    0.5f, 0.03f, 0.3f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 6.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 4, 0x32, 0.0f, 0.8f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.3f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 6.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 4, 50, 0.0f, 0.8f, 0, 0, 0x16,
 };
 extern const TObjChipParams container_jung_spawn_params = {
-    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 6.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 4, 0x32, 0.0f, 0.7f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 6.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 4, 50, 0.0f, 0.7f, 0, 0, 0x16,
 };
 
 const char *container_jung_ex_name = "TObjContainerJungEx";
 
 extern const TObjChipParams container_jung_ex_spawn_params_a = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 0.6f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x16,
 };
 extern const TObjChipParams container_jung_ex_spawn_params_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 0x32, 0.0f, 0.5f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x16,
 };
 
 const char *container_jung_enemy_name = "TObjContainerJungEnemy";
 
 extern const TObjChipParams container_jung_enemy_spawn_params_a = {
-    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 0x32, 0.0f, 1.0f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 1.0f, 0, 0, 0x16,
 };
 extern const TObjChipParams container_jung_enemy_spawn_params_b = {
-    0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 1.0f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 1.0f, 0, 0, 0x16,
 };
 
 
@@ -236,8 +236,8 @@ void TObjContainerJung::spawn_break_effects() const {
         b.floor_y = qy;
         b.model = get_bml_model(jungle_container_archive, 2);
         b.textures = jungle_container_textures;
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -364,8 +364,8 @@ void TObjContainerJungEx::spawn_break_effects() const {
     b.floor_y = qy;
     b.model = TObjContainerJungEx::get_model(2);
     b.textures = TObjContainerJungEx::get_textures(0);
-    spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-    spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+    spawn_particle_effect_with_flags(&position, 69, 0x40);
+    spawn_particle_effect_with_flags(&position, 70, 0x40);
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
@@ -513,8 +513,8 @@ void TObjContainerJungEnemy::spawn_break_effects() const {
         b.floor_y = yb;
         b.model = small_fragment_model;
         b.textures = texlist;
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);

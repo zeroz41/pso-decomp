@@ -54,7 +54,7 @@ s16 wait_for_ipcp_open(PppFsm *self) {
         if (self->abort != 0) goto after;
         st = check_connection_status(p);
         unlock_mutex(pd->mutex);
-        net_sleep_ms(0x64);
+        net_sleep_ms(100);
         process_expired_timers();
         lock_mutex(pd->mutex);
 test:
@@ -76,7 +76,7 @@ after:
     while (st > 0) {
         st = check_connection_status(p);
         unlock_mutex(pd->mutex);
-        net_sleep_ms(0x64);
+        net_sleep_ms(100);
         process_expired_timers();
         lock_mutex(pd->mutex);
     }
@@ -117,10 +117,10 @@ void init_ipcp_protocol(PppProtoBlocks *connection) {
     protocol->proto = 0x8021;
     protocol->code_mask = 0xfe;
     protocol->tx_counter_index = 2;
-    protocol->max_request_attempts = 0x14;
+    protocol->max_request_attempts = 20;
     protocol->max_peer_attempts = 10;
     protocol->max_terminate_attempts = 10;
-    protocol->timeout = 0xbb8;
+    protocol->timeout = 3000;
     protocol->release_resources = ipcp_release_resources;
     protocol->reset_options = ipcp_reset_options;
     protocol->start_negotiation = ipcp_start_negotiation;
@@ -146,7 +146,7 @@ void init_ipcp_protocol(PppProtoBlocks *connection) {
 s16 ipcp_set_vj_compression(s16 disabled, IpcpSide *side) {
     if (disabled == 0) {
         side->want.vj_protocol = 0x2D;
-        side->want.vj_slots = 0x10;
+        side->want.vj_slots = 16;
         side->want.vj_comp_slot = 1;
         side->want.flags |= 4;
         side->got.flags |= 4;
@@ -562,8 +562,8 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
                 if ((side->got.vj_slots = ch + 1) < 1) {
                     side->got.vj_slots = 1;
                     res = 3;
-                } else if (side->got.vj_slots > 0x10) {
-                    side->got.vj_slots = 0x10;
+                } else if (side->got.vj_slots > 16) {
+                    side->got.vj_slots = 16;
                     res = 3;
                 }
                 ch = (ppp_buffer_read(cursor, &lcp_read_byte_buffer, 1) != 1) ? -1 : (s16)lcp_read_byte_buffer;
@@ -585,7 +585,7 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
                     side->got.vj_comp_slot = side->want.vj_comp_slot;
                 } else {
                     side->got.vj_protocol = 0x2d;
-                    side->got.vj_slots = 0x10;
+                    side->got.vj_slots = 16;
                     side->got.vj_comp_slot = 1;
                 }
                 res = 3;
@@ -681,9 +681,9 @@ PppFrame *build_ipcp_config_request(PppFsm *self) {
         }
     }
     p = ipcp_option_lengths + 1;
-    for (i = 1; i < 0x20; i++) {
+    for (i = 1; i < 32; i++) {
         if (flags & (1 << i)) {
-            append_ipcp_option(&blk, &base->local.got, (i < 8) ? i : ((i < 0x20) ? i + 0x78 : 0), *p, 0);
+            append_ipcp_option(&blk, &base->local.got, (i < 8) ? i : ((i < 32) ? i + 0x78 : 0), *p, 0);
         }
         p++;
     }
@@ -715,7 +715,7 @@ void append_masked_ipcp_options(PppFrame **self, IpcpOptions *opt, s32 mask) {
         }
     }
     m = (option_mask = (s16)mask);
-    for (i = 1; i < 0x20; i++) {
+    for (i = 1; i < 32; i++) {
         if (m & (1 << i)) {
             append_ipcp_option(self, opt, ppp_option_type(i), ipcp_option_lengths[i], 0);
         }

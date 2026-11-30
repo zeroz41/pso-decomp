@@ -248,7 +248,7 @@ s32 TObjEneLappy::advance_flee_step() {
     VecCopy(&prev_position, &position);
     VecCopy(&next, &body_center);
     vec3_add_to(&next, &velocity);
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if (csnVector(&body_center, &next, -1) != NULL) {
             return 0;
         }
@@ -257,7 +257,7 @@ s32 TObjEneLappy::advance_flee_step() {
         } else {
             dir = 1;
         }
-        for (tries = 0, angle = 0; tries < 0xF; tries++, angle += 0x1000) {
+        for (tries = 0, angle = 0; tries < 15; tries++, angle += 0x1000) {
             if (tries == 0) {
                 VecCopy(&step, &velocity);
             } else {
@@ -483,7 +483,7 @@ void TObjEneLappy::update_attacking() {
             }
             play_sound_effect(remap_area_sound_id(0x3BC0D, 5), &position, 0, 0);
             phase = 2;
-            timer = 0x1E;
+            timer = 30;
         }
         break;
     case 2:
@@ -618,7 +618,7 @@ void TObjEneLappy::update_moving() {
                     return;
                 }
                 if (--dust_timer < 0) {
-                    spawn_particle_effect(&position, 0xF3);
+                    spawn_particle_effect(&position, 243);
                     dust_timer = 2;
                 }
                 play_persistent_sound(remap_sound_for_area(0x3AF12), this, &position, 0, 0);
@@ -664,7 +664,7 @@ void TObjEneLappy::run_move_action() {
 void TObjEneLappy::update_idle_state() {
     f32 range;
 
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if ((s8)home_idle_mode != 0) {
             range = 10.0f;
         } else {
@@ -767,7 +767,7 @@ void TObjEneLappy::refresh_target() {
     TObjPlayer *p;
     f32 best;
     f32 d;
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if (actorFlags & 0x1000) {
             if ((frame_timer -= 1.0f) < 0.0f) {
                 targetId = NO_ENTITY_ID;
@@ -980,12 +980,12 @@ void TObjEneLappy::load_resources() {
     } else {
         rappy_alternate_texture_list = rappy_bml_resource->models[1].texlist;
     }
-    rappy_visibility_node = find_model_node(rappy_bml_resource->models[0].model, 0x12);
+    rappy_visibility_node = find_model_node(rappy_bml_resource->models[0].model, 18);
     for (i = 0; i < 2; i++) {
-        lappy_boss_stats_handles[i] = register_boss(i + 0x18);
-        lappy_boss_stats_ptrs_b[i] = dispatch_shared_handler_b(i + 0x18);
-        lappy_object_handles[i] = register_object(i + 0x18);
-        lappy_variant_speed_ptr_table[i] = (f32 *)dispatch_shared_handler_a(i + 0x18);
+        lappy_boss_stats_handles[i] = register_boss(i + 24);
+        lappy_boss_stats_ptrs_b[i] = dispatch_shared_handler_b(i + 24);
+        lappy_object_handles[i] = register_object(i + 24);
+        lappy_variant_speed_ptr_table[i] = (f32 *)dispatch_shared_handler_a(i + 24);
     }
     {
         BmlResource *res = rappy_bml_resource;
@@ -1060,7 +1060,7 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     if (random_ratio() < 0.002f) {
         variant = 1;
         if (get_episode() == EPISODE_2) {
-            rappy_visibility_node = find_model_node(rappy_bml_resource->models[1].model, 0x12);
+            rappy_visibility_node = find_model_node(rappy_bml_resource->models[1].model, 18);
         }
     }
     if (variant == 0) {
@@ -1068,23 +1068,23 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     } else if (get_episode() == EPISODE_2) {
         switch (lappy_variant_id) {
         case 1:
-            set_param(0x4F);
+            set_param(79);
             break;
         case 2:
-            set_param(0x51);
+            set_param(81);
             break;
         case 3:
-            set_param(0x50);
+            set_param(80);
             break;
         default:
-            set_param(0x33);
+            set_param(51);
             break;
         }
     } else {
         set_param(6);
     }
     state36C = set->state;
-    resetTimer = 0xF;
+    resetTimer = 15;
     timer = resetTimer;
     VecCopy(&prev_position, &position);
     VecCopy(&home_position, &position);

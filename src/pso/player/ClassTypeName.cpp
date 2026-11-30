@@ -19,5 +19,5 @@ const char *get_class_type_name(s32 class_flags) {
 }
 
 const char *select_main_menu_item_10(s32 id) {
-    return get_localized_text_entry(0xA, id);
+    return get_localized_text_entry(10, id);
 }

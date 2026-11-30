@@ -118,7 +118,7 @@ void TBoss2PhotonBullet::run_task() {
     position.x = travel.x;
     position.z = travel.z;
     if (effect == NULL) {
-        effect = spawn_continuous_particle_effect_with_flags(&travel, 0xDF, 0x40);
+        effect = spawn_continuous_particle_effect_with_flags(&travel, 223, 0x40);
     } else {
         effect->set_position(&travel);
     }
@@ -138,7 +138,7 @@ void TBoss2PhotonBullet::run_task() {
         }
     }
     age++;
-    if (age >= 0x78) {
+    if (age >= 120) {
         queue_destruction();
     }
 }

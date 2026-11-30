@@ -193,7 +193,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         v = velocity.y;
         v = v - 0.05f * spd;
         if (v < 0.5f * -spd) {
-            spawn_particle_effect(target, 0xC8);
+            spawn_particle_effect(target, 200);
             play_sound_effect(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003AB27), target, 0, 0);
             play_effect_if_v2(-0x400);
             queue_destruction();
@@ -477,7 +477,7 @@ void TObjEneBm3FlyNest::spawn_child() {
             child_ids[child_count++] = next_child_id;
             next_child_id++;
             spawned_count++;
-            spawn_particle_effect(&attachment_points[1], 0xC8);
+            spawn_particle_effect(&attachment_points[1], 200);
             play_sound_effect(remap_sound_for_area(0x4003AB27), &position, 0, 0);
             play_effect_if_v2(-0x400);
         }
@@ -502,8 +502,8 @@ void TObjEneBm3FlyNest::init_params() {
         total_num = 0;
         return;
     }
-    if (total > 0x1E) {
-        total_num = 0x1E;
+    if (total > 30) {
+        total_num = 30;
     }
 }
 
@@ -540,7 +540,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
                 }
             }
             height_offset = height_offset - ((0.3f * (1.0f + sin_table_lookup(descent_wave))) + 0.2f);
-            descent_wave += 0x700;
+            descent_wave += 1792;
             if (height_offset < 18.0f && requested_action != 9) {
                 requested_action = 9;
             }
@@ -548,7 +548,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
                 height_offset = -5.0f;
                 step = 1;
                 counter = 0;
-                spawn_particle_effect(&position, 0xF0);
+                spawn_particle_effect(&position, 240);
                 play_sound_effect(remap_sound_for_area(0x4003B72A), &position, 0, 0);
             }
             break;
@@ -613,7 +613,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
         counter += 1;
         switch (step) {
         case 0:
-            if (counter > 0x3C) {
+            if (counter > 60) {
                 step = 2;
                 requested_action = 1;
             }
@@ -649,7 +649,7 @@ void TObjEneBm3FlyNest::state_wait(s32 reason) {
         set_next_mode(2);
         height_offset = -5.0f;
         replenish_count = 1;
-        replenish_interval = 0x96;
+        replenish_interval = 150;
         return;
     case 3:
         if (has_pending_spawns()) {
@@ -718,13 +718,13 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
             play_sound_effect(remap_sound_for_area(0x4003B72A), &position, 0, 0);
         }
         if (is_passing_frame(9.0f)) {
-            spawn_particle_effect(&position, 0xF0);
+            spawn_particle_effect(&position, 240);
         } else if (is_passing_frame(27.0f)) {
             angle = rotation.y - ANGLE_DEGREES(90);
             VecCopy(&pos, &position);
             pos.x += 16.0f * sin_table_lookup(angle);
             pos.z += 16.0f * cos_table_lookup(angle);
-            spawn_particle_effect(&pos, 0xF0);
+            spawn_particle_effect(&pos, 240);
         }
         height_offset += 0.1f;
         if (height_offset > 0.0f) {
@@ -749,7 +749,7 @@ void TObjEneBm3FlyNest::update_state(s32 reason) {
         if (fallen == 0) {
             fallen = 1;
             replenish_count = 2;
-            replenish_interval = 0x78;
+            replenish_interval = 120;
         }
         break;
     case 5:
@@ -800,7 +800,7 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
     case 4:
         clear_intangible();
         this->noop();
-        debug_effect_hook(0xF1);
+        debug_effect_hook(241);
         play_sound_effect(remap_sound_for_area(0x4003A829), &position, 0, 0);
         if (fallen != 0) {
             requested_action = 6;
@@ -848,7 +848,7 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
         height_offset = 0.0f;
         refresh_lobby_state();
         counter = 4;
-        sound_timer = 0x14;
+        sound_timer = 20;
         step = 0;
         sink_depth = 0.0f;
         break;
@@ -870,8 +870,8 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
                 v.z = -8.0f;
                 rotate_xz_pair_by_angle(&v.x, &v.z, rotation.y);
                 vec3_add_to(&v, &position);
-                spawn_dead_spot_kind2_scale15(&v, 0x32);
-                create_dead_spot_e4(&v, 0x46, 10.0f);
+                spawn_dead_spot_kind2_scale15(&v, 50);
+                create_dead_spot_e4(&v, 70, 10.0f);
             }
             if (frame < 25.0f) {
                 counter += 1;
@@ -882,11 +882,11 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
                     p.x = r * sin_table_lookup(a) + p.x;
                     p.y += 5.0f;
                     p.z = r * cos_table_lookup(a) + p.z;
-                    spawn_particle_effect(&p, 0xF1);
+                    spawn_particle_effect(&p, 241);
                     counter = 0;
                 }
                 sound_timer += 1;
-                if (sound_timer >= 0x14) {
+                if (sound_timer >= 20) {
                     play_sound_effect(remap_sound_for_area(0x4003AD2B), &position, 0, 0);
                     sound_timer = 0;
                 }

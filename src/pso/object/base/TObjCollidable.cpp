@@ -171,7 +171,7 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
 void add_unique_pair_entry(TObjCollidable *target, s32 body) {
     ActorBodyHit *p;
     s32 i;
-    if ((u32)player_unique_pair_entry_count < 0x10) {
+    if ((u32)player_unique_pair_entry_count < 16) {
         p = player_unique_pair_entries;
         for (i = 0; i != player_unique_pair_entry_count; i++, p++) {
             if (p->target == target && p->body == body) {
@@ -411,7 +411,7 @@ s32 find_or_alloc_battle_param_slot(TObjCollidable *actor) {
             return set_battle_param_slot(slot, actor);
         }
         slot += 1;
-        if (slot >= 0x10) {
+        if (slot >= 16) {
             return -1;
         }
     }
@@ -1147,6 +1147,6 @@ s32 TObjCollidable::access_object_saved_state(QuestObjectEntry *saved_state, s16
     return 1;
 }
 
-TObjCollidable *entity_table[0x18C];
-TObjCollidable *player_battle_param_table[0x10];
-ActorBodyHit player_unique_pair_entries[0x10];
+TObjCollidable *entity_table[396];
+TObjCollidable *player_battle_param_table[16];
+ActorBodyHit player_unique_pair_entries[16];

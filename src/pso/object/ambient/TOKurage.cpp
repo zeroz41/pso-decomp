@@ -72,7 +72,7 @@ void TOKurage::init() {
     lift = 0.0f;
     state = 0;
     rising = 0;
-    timer = 0x1E;
+    timer = 30;
     bob_phase = 0;
     color.a = 1.0f;
     color.r = 1.0f;

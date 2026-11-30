@@ -31,7 +31,7 @@ const char TBoss6Demo20_TYPE2_APPEAR::class_name[] = "TBoss6Demo20_TYPE2_APPEAR"
 const Vec boss6_type2_appear_origin = {-10000.0f, 0.0f, 0.0f};
 extern "C" {
 const ModelNodePositionEntry boss6_type2_appear_model_node_descriptors[9] = {
-    {0x24}, {0x30}, {0x36}, {0x3A}, {0x48}, {0x4B}, {0x4E}, {0x52}, {-1},
+    {36}, {48}, {54}, {58}, {72}, {75}, {78}, {82}, {-1},
 };
 const ParticleScheduleEntry boss6_type2_appear_particle_schedule[9] = {
     {42, 142, 554, -1},
@@ -63,12 +63,12 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
     union { f64 d; u32 w[2]; } cvt;
     s32 t;
     t = timer;
-    if (t < 0x181) {
+    if (t < 385) {
         fade = 0.0f;
-    } else if (t >= 0x190) {
+    } else if (t >= 400) {
         fade = 1.0f;
     } else {
-        fade = (t - 0x181) / (-15.0f);
+        fade = (t - 385) / (-15.0f);
     }
     if (0.0f != fade) {
         if (fade < 1.0f) {
@@ -97,12 +97,12 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_4() {
     union { f64 d; u32 w[2]; } cvt;
 
     t = timer;
-    if (t < 0x72) {
+    if (t < 114) {
         fade = 0.0f;
-    } else if (t >= 0x8E) {
+    } else if (t >= 142) {
         fade = 1.0f;
     } else {
-        fade = (t - 0x72) / 28.0f;
+        fade = (t - 114) / 28.0f;
     }
     if ((0.0f != fade) && (capture != NULL)) {
         if (fade < 1.0f) {
@@ -127,12 +127,12 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
     f32 fade;
     s32 t;
     t = timer;
-    if (t < 0x72) {
+    if (t < 114) {
         fade = 1.0f;
-    } else if (t >= 0x8E) {
+    } else if (t >= 142) {
         fade = 0.0f;
     } else {
-        fade = (f32) (0x8E - t) / 28.0f;
+        fade = (f32) (142 - t) / 28.0f;
     }
     if (0.0f != fade) {
         if (fade < 1.0f) {
@@ -189,13 +189,13 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
     }
     play_persistent_sound(0x4003C627, this, NULL, 0, 0);
     switch (timer) {
-    case 0xB9:
-        spawn_particle_effect_with_flags(&effect_positions[3], 0x220, 0x40);
-        spawn_particle_effect_with_flags(&effect_positions[7], 0x220, 0x40);
+    case 185:
+        spawn_particle_effect_with_flags(&effect_positions[3], 544, 0x40);
+        spawn_particle_effect_with_flags(&effect_positions[7], 544, 0x40);
         break;
-    case 0xED:
-        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 0x221, 0x40);
-        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 0x225, 0x40);
+    case 237:
+        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 545, 0x40);
+        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 549, 0x40);
         break;
     }
     for (i = 0; i < ARRAY_COUNT(boss6_type2_appear_particle_schedule); i++) {
@@ -222,17 +222,17 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
     }
     switch (timer) {
     case 5:
-    case 0x32:
-    case 0x78:
-    case 0x8C:
-    case 0xEB:
-    case 0x122:
-    case 0x136:
-        start_pad_rumble_all(0xC0, 0xF);
+    case 50:
+    case 120:
+    case 140:
+    case 235:
+    case 290:
+    case 310:
+        start_pad_rumble_all(0xC0, 15);
         break;
     }
     timer++;
-    if (timer >= 0x197 || plot->get_scene_state() != 5) {
+    if (timer >= 407 || plot->get_scene_state() != 5) {
         queue_destruction();
     }
 }
@@ -283,13 +283,13 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     }
     model4.model = get_bml_model(archive, 4);
     model4.texture = get_bml_texlist(archive, 4);
-    model4.motion = get_bml_motion(archive, 0x20);
+    model4.motion = get_bml_motion(archive, 32);
     model1.model = get_bml_model(archive, 1);
     model1.texture = get_bml_texlist(archive, 1);
-    model1.motion = get_bml_motion(archive, 0x36);
-    model12.model = get_bml_model(archive, 0xC);
-    model12.texture = get_bml_texlist(archive, 0xC);
-    model12.motion = get_bml_motion(archive, 0x22);
+    model1.motion = get_bml_motion(archive, 54);
+    model12.model = get_bml_model(archive, 12);
+    model12.texture = get_bml_texlist(archive, 12);
+    model12.motion = get_bml_motion(archive, 34);
     capture = ModelNodePositionCapture::create(boss6_type2_appear_model_node_descriptors, effect_positions);
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = 0;

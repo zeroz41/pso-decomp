@@ -8,7 +8,7 @@ s16 PlayerTechniqueState::get_section_clamped() {
     s16 section;
 
     section = this->target_count;
-    if ((section < 0) || (section > 0xA)) {
+    if ((section < 0) || (section > 10)) {
         this->target_count = 0;
     }
     return this->target_count;
@@ -22,13 +22,13 @@ s16 PlayerTechniqueState::get_technique_id() {
 }
 
 void TObjPlayer::split_capped_value(u8 level, u8 *capped, u8 *overflow) {
-    if (TObjPlayer::is_invalid_slot(level) || (level <= 0xEU)) {
+    if (TObjPlayer::is_invalid_slot(level) || (level <= 14U)) {
         *capped = level;
         *overflow = 0;
         return;
     }
-    *capped = 0xE;
-    *overflow = level - 0xE;
+    *capped = 14;
+    *overflow = level - 14;
 }
 
 u8 PlayerTechniqueState::get_valid_technique() {
@@ -45,7 +45,7 @@ u8 PlayerTechniqueState::get_castable_technique_level() {
     u8 level = this->level;
     u8 cap;
     if (!check_technique_level(technique, level)) {
-        level = 0x1D;
+        level = 29;
     }
     if (TObjPlayer::is_invalid_slot(level)) {
         return level;

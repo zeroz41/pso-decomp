@@ -69,8 +69,8 @@ TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TO
     VecCopy(&position, origin);
     VecCopy(&direction, target);
     update_position();
-    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 0x204, 0x40);
-    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 0x205, 0x40);
+    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 516, 0x40);
+    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 517, 0x40);
 }
 
 TBoss7LaserPtcl::~TBoss7LaserPtcl() {
@@ -106,8 +106,8 @@ void TBoss7LaserPtcl::run_task() {
         angles.y = (s32)(RADIANS_TO_ANGLE * atan2_float(step.x, step.z));
         direction_to_rotation_xz((u8 *)&step, &angles.x, &angles.z);
         for (n = (s32)travel_distance / 8; n != 0; n--) {
-            create_oneshot_particle_emitter(&point, &angles, 0x206, 0x40);
-            create_oneshot_particle_emitter(&point, &angles, 0x207, 0x40);
+            create_oneshot_particle_emitter(&point, &angles, 518, 0x40);
+            create_oneshot_particle_emitter(&point, &angles, 519, 0x40);
             vec3_add_to(&point, &step);
         }
         if (5e+02f <= travel_distance) {

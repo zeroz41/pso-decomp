@@ -111,8 +111,8 @@ TObjBoss5PillarSmoke::TObjBoss5PillarSmoke(TObject *parent, NJS_OBJECT *node) : 
     this->particles_a = new TParticleCtrl *[this->count];
     this->particles_b = new TParticleCtrl *[this->count];
     for (i = 0; i < this->count; i++) {
-        this->particles_a[i] = spawn_continuous_particle_effect_with_flags(&pillar_smoke_parked_position, 0x213, 0x40);
-        this->particles_b[i] = spawn_continuous_particle_effect_with_flags(&pillar_smoke_parked_position, 0x214, 0x40);
+        this->particles_a[i] = spawn_continuous_particle_effect_with_flags(&pillar_smoke_parked_position, 531, 0x40);
+        this->particles_b[i] = spawn_continuous_particle_effect_with_flags(&pillar_smoke_parked_position, 532, 0x40);
     }
 }
 

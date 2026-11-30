@@ -275,7 +275,7 @@ void free_floor_event_sets() {
 }
 
 s32 load_area_event_set(s32 floor, s32 area, s32 terrain, s32 entities) {
-    char path[0x20];
+    char path[32];
     s32 n;
     FloorEventSet *set;
     if (map_set_areas[area].variants == 0 || map_set_areas[area].count - 1 < terrain) {

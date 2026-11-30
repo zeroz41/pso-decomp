@@ -34,8 +34,8 @@ void aix_exec_handle(AixPlayer *player) {
     if (player->state == 1) {
         if (get_demuxer_state(demuxer) == 2) {
             get_entry_pair(demuxer, player->segment = player->start_segment, &offset, &size);
-            seek_adx_stream_sector(player->stream, (long long)(offset / 2048));
-            set_adx_stream_end_sector(player->stream, (offset + size) / 2048);
+            seek_adx_stream_sector(player->stream, (long long)(offset / 0x800));
+            set_adx_stream_end_sector(player->stream, (offset + size) / 0x800);
             set_adx_stream_completion(player->stream, update_file_stream_range, player);
             set_client_slot(demuxer, 0);
             if (player->loop == 1 || player->continue_segments == 1) {
@@ -83,8 +83,8 @@ extern "C" void update_file_stream_range(void *context) {
     if (player->continue_segments == 1 && player->segment < get_demuxer_segment_count(player->demuxer)) {
         aix_interrupt_lock_enter();
         get_entry_pair(player->demuxer, player->segment, &offset, &size);
-        seek_adx_stream_sector(player->stream, offset / 2048);
-        set_adx_stream_end_sector(player->stream, (offset + size) / 2048);
+        seek_adx_stream_sector(player->stream, offset / 0x800);
+        set_adx_stream_end_sector(player->stream, (offset + size) / 0x800);
         init_adx_stream_position(player->stream);
         adx_interrupt_lock_leave();
     }

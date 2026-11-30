@@ -118,7 +118,7 @@ s32 TObjBoss7DustCtrl::next_strip_slot() {
     s32 index = TObjBoss7DustCtrl_dust_counter;
 
     TObjBoss7DustCtrl_dust_counter = index + 1;
-    if (index + 1 >= 0xA) {
+    if (index + 1 >= 10) {
         TObjBoss7DustCtrl_dust_counter = 0;
     }
     return index;

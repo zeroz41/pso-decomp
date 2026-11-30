@@ -58,7 +58,7 @@ static __declspec(section ".rodata") const char bm_obj_city_board_xmas_bml[] ATT
 static __declspec(section ".rodata") const char fd_obj_n_keijiban_board_y_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_board_y.nj";
 static __declspec(section ".rodata") const char fd_obj_n_keijiban_hasira_y_nj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_keijiban_hasira_y.nj";
 
-static __declspec(section ".rodata") const char bm_obj_city_board_2001_bml[0x20] ATTRIBUTE_ALIGN(4) =
+static __declspec(section ".rodata") const char bm_obj_city_board_2001_bml[32] ATTRIBUTE_ALIGN(4) =
     "bm_obj_city_board_2001.bml";
 
 const char *bm_obj_city_21_model_names[3] = {ds_obj_21_nj, ds_obj_21_dai_1_nj, NULL};

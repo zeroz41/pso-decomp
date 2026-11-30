@@ -183,11 +183,11 @@ void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, 
         if (player != NULL && !(player->actorFlags & 0x40000000)) {
             if (is_split_screen()) {
                 hold1.power = (f32)duration;
-                hold1.kind = 0x14;
+                hold1.kind = 20;
                 player->receive_direct_attack(owner, hold1, NULL, -1, -1);
             } else if (player->room == ((TObjBase *)owner)->get_room()) {
                 hold2.power = (f32)duration;
-                hold2.kind = 0x14;
+                hold2.kind = 20;
                 player->receive_direct_attack(owner, hold2, NULL, -1, -1);
             }
         }
@@ -289,7 +289,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -299,15 +299,15 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     play_sound_effect(0x4002AB0E, NULL, 0, 0);
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
-                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 0x16C, 0x10);
+                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 364, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16D, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 365, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
@@ -320,7 +320,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                             payload.kind = 8;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -331,7 +331,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     payload.kind = 8;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
@@ -356,11 +356,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     play_sound_effect(0x4002AD14, NULL, 0, 0);
                     play_sound_effect(0x4002AA16, NULL, 0, 0);
                 }
-                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 0x16E, 0, 0xF, 0x10);
+                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 366, 0, 15, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16F, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 367, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
@@ -387,7 +387,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -397,15 +397,15 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     play_sound_effect(0x4002AB0E, NULL, 0, 0);
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
-                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 0x16C, 0x10);
+                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 364, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16D, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 365, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
@@ -418,7 +418,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                             payload.kind = 8;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -429,7 +429,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     payload.kind = 8;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
@@ -454,11 +454,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     play_sound_effect(0x4002AD14, NULL, 0, 0);
                     play_sound_effect(0x4002AA16, NULL, 0, 0);
                 }
-                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 0x16E, 0, 0xF, 0x10);
+                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 366, 0, 15, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16F, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 367, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
@@ -739,7 +739,7 @@ void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
         if (player->is_locally_controlled()) {
             send_impose_hold(player, entry->effect_id);
         }
-        spawn_particle_effect(&player->position, 0x13D);
+        spawn_particle_effect(&player->position, 317);
         TCameraCtrl::set_shake_preset(0);
         switch (kind) {
         case 2:

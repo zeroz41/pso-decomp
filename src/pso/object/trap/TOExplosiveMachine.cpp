@@ -108,8 +108,8 @@ void TOExplosiveMachine::run_task() {
                 {0x800, 0x100, 0x800}, 7, 50, -100, 1,
                 debris_models[1], debris_textures[1], 22
             };
-            spawn_particle_effect(&position, 0x45);
-            spawn_particle_effect(&position, 0x46);
+            spawn_particle_effect(&position, 69);
+            spawn_particle_effect(&position, 70);
             new TObjChip(tl_05, &first);
             new TObjChip(tl_05, &second);
             queue_destruction();

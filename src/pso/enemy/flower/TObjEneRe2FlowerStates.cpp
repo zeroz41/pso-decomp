@@ -42,7 +42,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
         clear_child_flags();
         flags &= ~8;
         refresh_and_send_entity_flags();
-        debug_effect_hook(0xF2);
+        debug_effect_hook(242);
         state_step = 0;
         sink_depth = re2_flower_zero;
         play_sound_effect(remap_sound_for_variant(0x4003A812), &position, 0, 0);
@@ -50,7 +50,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
         return;
     case 3:
         if (state_step == 2) {
-            transition_enemy_state(0xB);
+            transition_enemy_state(11);
         }
     case 5:
         return;
@@ -66,12 +66,12 @@ void TObjEneRe2Flower::state_die(s32 reason) {
                 effect_pos.z = re2_flower_ten * cos_table_lookup(rotation.y);
                 vec3_add_to(&effect_pos, &position);
                 if (is_tower_variant()) {
-                    spawn_dead_spot_kind0_scale7_5(&effect_pos, 0x32);
+                    spawn_dead_spot_kind0_scale7_5(&effect_pos, 50);
                     create_particle_emitter_pair(&effect_pos);
                     appear_fade.init_death_params();
                 } else {
-                    spawn_dead_spot_kind1_scale2_5(&effect_pos, 0x32);
-                    spawn_ground_effect(&effect_pos, 0x46);
+                    spawn_dead_spot_kind1_scale2_5(&effect_pos, 50);
+                    spawn_ground_effect(&effect_pos, 70);
                 }
             }
             update_ground_contact();
@@ -106,7 +106,7 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~8;
-        debug_effect_hook(0xF2);
+        debug_effect_hook(242);
         play_sound_effect(remap_sound_for_variant(0x4003AB13), &position, 0, 0);
         play_effect_if_v2(-0x200);
         break;
@@ -150,7 +150,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         state_timer = 0;
         break;
     case 3:
-        if (state_step >= 0x1E) {
+        if (state_step >= 30) {
             transition_enemy_state(3);
         }
         break;
@@ -165,7 +165,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
                 play_sound_effect(remap_sound_for_variant(0x4003A50F), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
-        } else if (state_step == 0x19 && state_timer != 0 && current_target->is_alive()) {
+        } else if (state_step == 25 && state_timer != 0 && current_target->is_alive()) {
             if (is_tower_variant()) {
                 if (is_player_entity_id(current_target->get_entity_id())) {
                     send_6x2F_change_player_hp(entity_id, current_target->get_entity_id(), 1);

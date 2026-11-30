@@ -98,7 +98,7 @@ TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TO
     vel.x = morfos_projectile_speed * sin_table_lookup(angle);
     vel.y = 0.0f;
     vel.z = morfos_projectile_speed * cos_table_lookup(angle);
-    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 0x213, 2);
+    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 531, 2);
     VecCopy(&ground_pos, &pos);
     snap_to_ground(&ground_pos);
     ground_timer = 0;

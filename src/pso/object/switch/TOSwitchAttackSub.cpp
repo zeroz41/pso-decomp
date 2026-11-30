@@ -89,16 +89,16 @@ void TOSwitchAttack::init_params() {
     this->range_sq = (f32) (x * x);
     this->damage = (f32) (this->scale.y * (2.0f * (game_difficulty_selection + 1)));
     this->size = (f32) this->scale.z;
-    if ((u8) this->effect_type >= 0x15U) {
+    if ((u8) this->effect_type >= 21U) {
         this->effect_type = 0U;
     }
     this->fired = 0;
     this->trigger_switch = (u16) this->set_params[0];
-    if ((u16) this->trigger_switch >= 0x100U) {
+    if ((u16) this->trigger_switch >= 256U) {
         this->trigger_switch = 0xFFFFU;
     }
     this->stop_switch = (u16) this->set_params[1];
-    if ((u16) this->stop_switch >= 0x100U) {
+    if ((u16) this->stop_switch >= 256U) {
         this->stop_switch = 0xFFFFU;
     }
     this->repeatable = (u16) this->set_params[2];

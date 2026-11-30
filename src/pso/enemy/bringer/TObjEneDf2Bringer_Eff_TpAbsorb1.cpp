@@ -307,7 +307,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
         VecCopy(&sample, &position);
         sample.x = sample_distance * direction.x + sample.x;
         sample.z = sample_distance * direction.z + sample.z;
-        create_timed_particle_emitter(&sample, 0xEE, 0, 1);
+        create_timed_particle_emitter(&sample, 238, 0, 1);
         sample_distance += spacing;
     }
     sample_distance -= step;

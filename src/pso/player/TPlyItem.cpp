@@ -585,10 +585,10 @@ InventorySortBuffer::~InventorySortBuffer() {
 void InventorySortEntry::set_key(TItem *item) {
     s32 type_bits;
     key = 0;
-    type_bits = item->get_item_type() << 0x19;
+    type_bits = item->get_item_type() << 25;
     key |= type_bits;
     if (item->get_item_type() == 1) {
-        key |= (item->get_item_group() << 0x11) & 0x01FE0000;
+        key |= (item->get_item_group() << 17) & 0x01FE0000;
     } else {
         key |= (item->get_item_group() << 8) & 0xFF00;
     }

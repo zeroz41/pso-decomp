@@ -60,7 +60,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         frame = 349.0f;
     }
     scroll_strips.scroll_strips_uv(8, 0);
-    if (timer == 0x78) {
+    if (timer == 120) {
         play_sound_effect(0x4003A105, 0, 0, 0);
     }
     switch (timer) {
@@ -73,18 +73,18 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         break;
     }
     switch (timer) {
-    case 0x14:
-    case 0xC6:
-    case 0xFA:
-    case 0x13F:
-    case 0x1B8:
-        start_pad_rumble_all(0xC0, 0xF);
+    case 20:
+    case 198:
+    case 250:
+    case 319:
+    case 440:
+        start_pad_rumble_all(0xC0, 15);
         break;
     }
     origin = &effect_position;
     switch (timer) {
-    case 0x1:
-        emitter = create_particle_emitter(origin, 0x210);
+    case 1:
+        emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
             emitter->set_flags(0x40);
         }
@@ -95,7 +95,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
             TParticleCtrl::release(emitter);
             emitter = NULL;
         }
-        emitter = create_particle_emitter(origin, 0x211);
+        emitter = create_particle_emitter(origin, 529);
         if (emitter != NULL) {
             emitter->set_flags(0x40);
         }
@@ -105,7 +105,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
             TParticleCtrl::release(emitter);
             emitter = NULL;
         }
-        emitter = create_particle_emitter(origin, 0x210);
+        emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
             emitter->set_flags(0x40);
         }
@@ -115,7 +115,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         emitter->set_position(origin);
     }
     timer++;
-    if ((timer >= 0x1F4) || (plot->get_scene_state() != 1)) {
+    if ((timer >= 500) || (plot->get_scene_state() != 1)) {
         queue_destruction();
     }
 }

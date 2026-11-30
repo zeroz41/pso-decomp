@@ -45,7 +45,7 @@ inline void adxt_stat_prep(AdxtPlayer *adxt) {
         adxt_prep_channel_count = n;
         for (i = 0; i < n; i++) {
             adxt_prep_available = adxt->output_rings[i]->interface->get_available(adxt->output_rings[i], 1);
-            if (adxt_prep_available >= 0x40) {
+            if (adxt_prep_available >= 64) {
                 break;
             }
         }
@@ -190,19 +190,19 @@ void adxt_stat_decinfo(AdxtPlayer *adxt) {
         gcrna_bridge_set_pan_id(adxt->rna_handle, pid);
         gcrna_bridge_set_volume(adxt->rna_handle, adxt->output_vol);
         if (adxt->input_state->get_channels() == 1) {
-            if (adxt->out_pan[0] == -0x80) {
+            if (adxt->out_pan[0] == -128) {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, 0);
             } else {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, adxt->out_pan[0]);
             }
         } else {
-            if (adxt->out_pan[0] == -0x80) {
-                gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, -0xF);
+            if (adxt->out_pan[0] == -128) {
+                gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, -15);
             } else {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, adxt->out_pan[0]);
             }
-            if (adxt->out_pan[1] == -0x80) {
-                gcrna_bridge_set_channel_pan(adxt->rna_handle, 1, 0xF);
+            if (adxt->out_pan[1] == -128) {
+                gcrna_bridge_set_channel_pan(adxt->rna_handle, 1, 15);
             } else {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 1, adxt->out_pan[1]);
             }
@@ -304,7 +304,7 @@ void adxt_loop_callback(void *context) {
         set_adx_stream_end_sector(player->stream_file, S32_MAX);
         return;
     }
-    seek_adx_stream_sector(file, loop_start_byte / 2048);
+    seek_adx_stream_sector(file, loop_start_byte / 0x800);
 }
 
 }

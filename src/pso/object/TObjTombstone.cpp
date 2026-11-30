@@ -148,7 +148,7 @@ void TObjTombstone::setup(s32 client, const TObjTombstoneRecord *src) {
     this->client_id = client;
     this->record = *src;
     VecCopy(&this->position, &this->record.position);
-    this->rotation.y = this->client_id << 0xD;
+    this->rotation.y = this->client_id << 13;
     this->local_distance = 0.0f;
     this->label_fade = 0.0f;
     this->outline_fade = 0.0f;
@@ -303,26 +303,26 @@ void TObjTombstone::reset_entries_and_format_name() {
 }
 
 void TObjTombstone::format_player_name() {
-    char buf[0x30];
+    char buf[48];
     char *p;
     TObjPlayer *player;
     char *dst = this->labels[0];
     player = get_player_by_client_id(this->client_id);
     dst[0] = 0;
     if (player != NULL) {
-        strncpy(buf, player->appearance.name, 0x2F);
-        buf[0x2F] = 0;
+        strncpy(buf, player->appearance.name, sizeof(buf) - 1);
+        buf[sizeof(buf) - 1] = 0;
         for (p = buf + strlen(buf) - 1; p > buf && *p == ' '; p--) {
             *p = 0;
         }
         sprintf(dst, "< %s >", buf);
     }
-    dst[0x2F] = 0;
+    dst[47] = 0;
 }
 
 void TObjTombstone::format_label() {
-    sprintf(this->labels[1], "%s%d", get_message_text(0x4D), this->record.deaths);
-    this->labels[1][0x2F] = 0;
+    sprintf(this->labels[1], "%s%d", get_message_text(77), this->record.deaths);
+    this->labels[1][47] = 0;
 }
 
 void TObjTombstone::build_name_text() {
@@ -330,25 +330,25 @@ void TObjTombstone::build_name_text() {
     if (this->record.display_name[0] == 0 || contains_profanity(this->record.display_name) != 0) {
         buf[0] = 0;
     } else {
-        sprintf(buf, "%s%s", get_message_text(0x4C), this->record.display_name);
+        sprintf(buf, "%s%s", get_message_text(76), this->record.display_name);
     }
-    buf[0x2F] = 0;
+    buf[47] = 0;
 }
 
 void TObjTombstone::format_enemy_text() {
-    char fmt[0x30];
+    char fmt[48];
     char *text = this->labels[3];
     const char *name;
     text[0] = 0;
     if (this->record.rt_index > 0) {
         name = enemy_name_for_rt_index(this->record.rt_index);
         if (name != 0) {
-            strncpy(fmt, get_message_text(0x4E), 0x2F);
-            fmt[0x2F] = 0;
+            strncpy(fmt, get_message_text(78), sizeof(fmt) - 1);
+            fmt[sizeof(fmt) - 1] = 0;
             sprintf(text, fmt, name);
         }
     }
-    text[0x2F] = 0;
+    text[47] = 0;
 }
 
 void TObjTombstone::format_quoted_name() {
@@ -358,7 +358,7 @@ void TObjTombstone::format_quoted_name() {
     } else {
         sprintf(buf, "\"%s\"", this->record.unit_name);
     }
-    buf[0x2F] = 0;
+    buf[47] = 0;
 }
 
 void TObjTombstone::format_date_text() {

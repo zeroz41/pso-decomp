@@ -19,7 +19,7 @@ NJS_TEXLIST *multiplay_texlist;
 void TAdGameStartShineGC::render_status_box() {
     begin_screen_draw(1);
     set_texture_list(multiplay_texlist);
-    set_draw_texture_and_color(0, ((m_alpha << 0x18) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
     draw_textured_quad_at_depth(&m_quad.x0, 0.899f);
     end_screen_draw();
 }
@@ -32,7 +32,7 @@ const char *TAdGameStartShineGC_class_name = "TAdGameStartShineGC";
 void TAdGameStartShineGC::render() {
     if ((TMainTask::get_render_pass() != 1) && ((s32) m_visible != 0)) {
         set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 0xA);
+        set_color_blending_mode(1, 10);
         render_status_box();
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 6);
@@ -46,7 +46,7 @@ void TAdGameStartShineGC::run_task() {
     s32 alpha;
     frame = m_frame;
     m_frame = (frame + 1);
-    if (frame >= 0xA) {
+    if (frame >= 10) {
         m_visible = 1;
         m_alpha = (m_alpha - 0xE);
         alpha = m_alpha;
@@ -54,7 +54,7 @@ void TAdGameStartShineGC::run_task() {
             alpha = 0;
         }
         m_alpha = alpha;
-        m_scale_x = 1.0f - -0.011111114f * (m_frame - 0xB);
+        m_scale_x = 1.0f - -0.011111114f * (m_frame - 11);
         m_scale_y = 1.0f;
         center = m_center_x;
         m_quad.x0 = (f32) ((m_scale_x * (m_rest_x0 - center)) + center);

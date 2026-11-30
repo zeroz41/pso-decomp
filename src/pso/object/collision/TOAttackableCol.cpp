@@ -49,8 +49,8 @@ void TOAttackableCol::init_params() {
     hits = this->hits_left;
     if (hits < 1) {
         this->hits_left = 1;
-    } else if (hits > 0x100) {
-        this->hits_left = 0x100;
+    } else if (hits > 256) {
+        this->hits_left = 256;
     }
     this->script_kind = (s32) this->set_params[1];
     if ((s32) this->script_kind < 0) {
@@ -62,7 +62,7 @@ void TOAttackableCol::init_params() {
     }
     this->required_switch = (s32) this->scale.x;
     switch_value = this->required_switch;
-    if ((switch_value < 0) || (switch_value >= 0x100)) {
+    if ((switch_value < 0) || (switch_value >= 256)) {
         this->required_switch = -1;
     }
     if (this->scale.y < 0.0f) {
@@ -73,7 +73,7 @@ void TOAttackableCol::init_params() {
     if ((s32) this->label == 0) {
         this->done_switch = (s32) this->scale.z;
         done_value = this->done_switch;
-        if ((done_value < 0) || (done_value >= 0x100)) {
+        if ((done_value < 0) || (done_value >= 256)) {
             this->done_switch = -1;
         }
     } else {
@@ -119,7 +119,7 @@ void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *co
                 entry.flags = command->flags;
                 set_quest_object_entry(command->object_index, &entry);
             }
-            if (command->should_set == 1 && command->switch_flag_num < 0x100 && command->floor < FLOOR_COUNT) {
+            if (command->should_set == 1 && command->switch_flag_num < 256 && command->floor < FLOOR_COUNT) {
                 set_floor_switch_flag(command->switch_flag_num, command->floor);
             }
         }
@@ -193,7 +193,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
   if (is_local_player != 0)
   {
     id = this->required_switch;
-    if (((id >= 0) && (id < 0x100)) && !is_current_floor_switch_set(((u16) id)))
+    if (((id >= 0) && (id < 256)) && !is_current_floor_switch_set(((u16) id)))
     {
       return 0.0f;
     }
@@ -229,7 +229,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
       send_state_change((u16)(0));
     }
   }
-  spawn_particle_effect(&this->position, 0x1D0);
+  spawn_particle_effect(&this->position, 464);
   spawn_particle_effect(&this->position, 1);
   return 0.0f;
 }
@@ -240,7 +240,7 @@ void TOAttackableCol::check_door_trigger() {
     s32 done_switch;
 
     required = this->required_switch;
-    if (((required < 0) || (required >= 0x100) || (is_current_floor_switch_set((u16) required) == 1)) && ((submit_cursor_candidate(this, -1), (((s32) this->hits_left > 0) == 0)) || (((s32) this->label == 0) && (done_switch = this->done_switch, ((done_switch < 0) == 0)) && (done_switch < 0x100) && (is_current_floor_switch_set((u16) done_switch) == 1)))) {
+    if (((required < 0) || (required >= 256) || (is_current_floor_switch_set((u16) required) == 1)) && ((submit_cursor_candidate(this, -1), (((s32) this->hits_left > 0) == 0)) || (((s32) this->label == 0) && (done_switch = this->done_switch, ((done_switch < 0) == 0)) && (done_switch < 256) && (is_current_floor_switch_set((u16) done_switch) == 1)))) {
         this->hits_left = 0;
         send_state_change((u16)(1));
     }

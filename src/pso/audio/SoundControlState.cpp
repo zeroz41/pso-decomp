@@ -509,35 +509,35 @@ u16 sound_bank_group_ids[38] = {
 #include "pso/system/ArrayCount.h"
 
 
-SoundRequestVoice sound_request_voices[0x28];
-u8 sound_bin_data[0x258];   // contents of SOUND.BIN (read by init_sound_aux_effects)
-void *musyx_sdir_buffers[0x27];  // MusyX sdir buffers per sound bank (inferred)
+SoundRequestVoice sound_request_voices[40];
+u8 sound_bin_data[600];     // contents of SOUND.BIN (read by init_sound_aux_effects)
+void *musyx_sdir_buffers[39];    // MusyX sdir buffers per sound bank (inferred)
 u16 calculate_crc16_ccitt(const u8* bytes, s32 count);
 
 void SoundControlState::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol) {
     if (span < 0) {
         span = 0;
     }
-    if (span > 0x7F) {
-        span = 0x7F;
+    if (span > 127) {
+        span = 127;
     }
     if (vol < 0) {
         vol = 0;
     }
-    if (vol > 0x7F) {
-        vol = 0x7F;
+    if (vol > 127) {
+        vol = 127;
     }
     if (pan < 0) {
         pan = 0;
     }
-    if (pan > 0x7F) {
-        pan = 0x7F;
+    if (pan > 127) {
+        pan = 127;
     }
     if (fxvol < 0) {
         fxvol = 0;
     }
-    if (fxvol > 0x7F) {
-        fxvol = 0x7F;
+    if (fxvol > 127) {
+        fxvol = 127;
     }
     if (output_mode != 2) {
         span = 0;
@@ -554,7 +554,7 @@ s32 SoundControlState::advance_rng() {
 }
 
 void set_sound_voice_position(s32 slot, const Vec *position) {
-    if (slot < 0 || slot >= 0x20) {
+    if (slot < 0 || slot >= 32) {
         return;
     }
     sound_request_voices[slot].position = position;
@@ -615,7 +615,7 @@ void fade_out_sound_slot(s32 slot, s32 step) {
 }
 
 void set_sound_slot_pitch(s32 slot, s32 pitch, s32 duration) {
-    if (slot < 0 || slot >= 0x20) {
+    if (slot < 0 || slot >= 32) {
         return;
     }
     set_voice_pitch_slide(&sound_request_voices[slot], (s32)((u32)pitch << 13) / 3072, duration);
@@ -814,13 +814,13 @@ void SoundControlState::update_sound_bank_load() {
 
 void reset_sound_group_fade() {
     s32 i;
-    for (i = 0; i < 0x20; i++) {
-        sound_request_voices[i].extra = -0x100;
+    for (i = 0; i < 32; i++) {
+        sound_request_voices[i].extra = -256;
     }
 }
 void fade_voice_channels(s32 step) {
     s32 i;
-    for (i = 0; i < 0x20; i++) {
+    for (i = 0; i < 32; i++) {
         start_voice_fade(&sound_request_voices[i], step);
     }
 }
@@ -939,7 +939,7 @@ s32 SoundControlState::init_sound_aux_effects() {
     depth = 0;
     set_output_mode(1);
     memset(sound_bin_data, 0, sizeof(sound_bin_data));
-    result = open_afs_file_wait_render(0, "SOUND.BIN", sound_bin_data, 0xA0);
+    result = open_afs_file_wait_render(0, "SOUND.BIN", sound_bin_data, 160);
     if (result != 0) {
         return 1;
     }
@@ -968,8 +968,8 @@ s32 SoundControlState::init_sound_aux_effects() {
         memset(musyx_sdir_buffers[i], 0, size);
         AdxfHandle *handle = ADXF_OpenAfs(0, sound_bank_file_indices[i][2]);
         if (handle != NULL) {
-            ADXF_ReadNw(handle, (s32)size / 2048, musyx_sdir_buffers[i]);
-            set_read_params(&handle, (s32)size / 2048, musyx_sdir_buffers[i]);
+            ADXF_ReadNw(handle, (s32)size / 0x800, musyx_sdir_buffers[i]);
+            set_read_params(&handle, (s32)size / 0x800, musyx_sdir_buffers[i]);
             do {
                 draw_loading_compass();
                 run_disk_error_check();
@@ -1051,7 +1051,7 @@ s32 SoundControlState::pop_sound_groups(s32 pop_all) {
 #pragma fp_contract on
 
 s32 SoundControlState::validate_and_set_selection(s32 bank) {
-    if ((bank < 0) || (bank >= 0x16)) {
+    if ((bank < 0) || (bank >= 22)) {
         return 4;
     }
     if ((bank != 0) && (group_state == -1)) {

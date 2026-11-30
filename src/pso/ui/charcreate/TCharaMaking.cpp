@@ -60,8 +60,8 @@ void invalidate_creation_visual_record(void) {
 }
 
 void copy_char_name(const char *name) {
-    strncpy(character_creation_name_buffer, name, 0xC);
-    character_creation_name_buffer[0xC] = 0;
+    strncpy(character_creation_name_buffer, name, 12);
+    character_creation_name_buffer[12] = 0;
 }
 
 void select_char_menu() {
@@ -429,7 +429,7 @@ s32 validate_player_visual_record(void *record) {
 
 void TCharaMaking::clear_flag_bit0() { restore_alpha_ref(); model_render_flags = (model_render_flags & 0xfffffffe); }
 
-void TCharaMaking::enable_making() { model_render_flags = (model_render_flags | 0x1); set_alpha_ref_override((u8)31); }
+void TCharaMaking::enable_making() { model_render_flags = (model_render_flags | 0x1); set_alpha_ref_override((u8)0x1F); }
 void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head, CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance) {
   CharacterClassAppearance *definition;
   CharacterTextureList **hairTextures;
@@ -493,7 +493,7 @@ s32 character_display_index(CharacterAppearanceFields *appearance) {
         return appearance->classId;
     }
     if (TCharaMaking::is_end()) {
-        return 0x12 - (s8)appearance->extraModel;
+        return 18 - (s8)appearance->extraModel;
     }
     return appearance->classId;
 }
@@ -564,7 +564,7 @@ void request_chara_making_archives(void) {
     if (is_ready() != 0) {
         return;
     }
-    if (open_afs_file_wait_render(0xDB, "PLZSMPNJ.AFS", chara_making_load_buffer, 0x17A) != 0) {
+    if (open_afs_file_wait_render(219, "PLZSMPNJ.AFS", chara_making_load_buffer, 378) != 0) {
         if (is_ready() == 0) {
             return;
         }

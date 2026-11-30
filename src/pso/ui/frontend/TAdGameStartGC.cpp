@@ -101,7 +101,7 @@ void TAdGameStartGC::run_task() {
         if (m_frame < ARRAY_COUNT(m_letter_tasks)) {
             m_letter_tasks[m_frame] = new TAdGameStartSubGC(this, &m_letters[m_frame]);
         }
-        if (m_frame > 0x3C) {
+        if (m_frame > 60) {
             destroy_windows();
             return;
         }

@@ -195,11 +195,11 @@ void chap_input(PppFsm *self, PppFrame *source) {
 s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm) {
     PppChap *options = fsm->chap;
 
-    if (NetStringLength((const char *)((void *)source)) >= 0x80) {
-        source[0x7F] = 0;
+    if (NetStringLength((const char *)((void *)source)) >= 128) {
+        source[127] = 0;
     }
-    if (NetStringLength((const char *)((void *)chap_secret)) >= 0x80) {
-        chap_secret[0x7F] = 0;
+    if (NetStringLength((const char *)((void *)chap_secret)) >= 128) {
+        chap_secret[127] = 0;
     }
     NetCopyString(ppp_chap_authentication_state.peer_id, (const char *)source);
     NetCopyString(ppp_chap_authentication_state.secret, (const char *)chap_secret);
@@ -302,8 +302,8 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
     if (m < 0) {
         m = 0;
     }
-    if (m >= 0x80) {
-        m = 0x7F;
+    if (m >= 128) {
+        m = 127;
     }
     if (m != 0) {
         q = name = chap_state.rx_name;
@@ -336,7 +336,7 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
     MD5Update(&ctx, chap_state.hash_input, len + 1);
     MD5Update(&ctx, chap_state.tx_challenge + 1, chap_challenge_length);
     MD5Final((u8 *)chap_state.message, &ctx);
-    if (NetMemcmp(chap_state.message, value, 0x10) == 0) {
+    if (NetMemcmp(chap_state.message, value, 16) == 0) {
         NetCopyString(chap_state.message, "Wellcome!!");
         code = 3;
         ret = 0;
@@ -400,8 +400,8 @@ void chap_recv_challenge(PppFsm *connection, PppHeader *header, PppFrame *source
     }
     raw_peer_length = (total - challenge_length) - 1;
     peer_name_length = raw_peer_length;
-    if (peer_name_length >= 0x80) {
-        peer_name_length = 0x7f;
+    if (peer_name_length >= 128) {
+        peer_name_length = 127;
     }
     if (peer_name_length != 0) {
         peer_name = chap_state.rx_challenge_name;
@@ -418,16 +418,16 @@ void chap_recv_challenge(PppFsm *connection, PppHeader *header, PppFrame *source
     string_length = raw_name_length;
     NetMemcpy(chap_state.response_input + challenge_offset, challenge_slot.value, challenge_length);
     NetMemset(chap_state.response, 0, chap_state.response_size);
-    *chap_state.response = 0x10;
+    *chap_state.response = 16;
     init_md5_state(&context);
     MD5Update(&context, chap_state.response_input, challenge_offset + challenge_length);
     MD5Final(chap_state.response + 1, &context);
     {
         u32 response_name_length = string_length;
-        NetMemcpy(chap_state.response + 0x11, chap->name, response_name_length);
+        NetMemcpy(chap_state.response + 17, chap->name, response_name_length);
     }
     chap->id = header->id;
-    chap->len = string_length + 0x11;
+    chap->len = string_length + 17;
     reply = ppp_buffer_from_bytes(chap_state.response, chap->len);
     ppp_fsm_send_packet(connection, 2, chap->id, reply);
     lobby_timer_start(&connection->timer);

@@ -53,7 +53,7 @@ void TItemWeaponFrozenShooter::emit_marker_effects() {
 // Starts the freeze curse timer on the equip effect objects.
 void TItemWeaponFrozenShooter::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 0xE10, 0.25f);
+        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 3600, 0.25f);
     }
 }
 
@@ -64,10 +64,10 @@ TItemWeaponFrozenShooter::TItemWeaponFrozenShooter(TObject *parent, u8 *item) : 
     set_weapon_flags(0x22);
     if (get_item_index() == 1) {
         hits = 10;
-        particle = 0x1F5;
+        particle = 501;
     } else {
         hits = 1;
-        particle = 0x95;
+        particle = 149;
     }
     skip_freeze = 0;
 }

@@ -143,7 +143,7 @@ void TObjVoloptPillar::run_task() {
             {
                 Vec pos = *&position;
                 pos.y = 5.0f;
-                new TBoss3VoloptParticleSpray(&pos, 0x11E, 0xF, NULL, 0.25f, 40.0f);
+                new TBoss3VoloptParticleSpray(&pos, 286, 15, NULL, 0.25f, 40.0f);
             }
             TCameraCtrl::set_shake_preset(1);
             play_sound_effect(0x4003AD09, &position, 0, 0);
@@ -164,10 +164,10 @@ void TObjVoloptPillar::run_task() {
 }
 
 void TObjVoloptPillar::cache_target_values() {
-    volopt_pillar_model = boss3_volopt_resources->models[0x17].model;
-    volopt_pillar_textures = boss3_volopt_resources->models[0x17].texlist;
-    volopt_pillar_base_model = boss3_volopt_resources->models[0x15].model;
-    volopt_pillar_base_textures = boss3_volopt_resources->models[0x15].texlist;
+    volopt_pillar_model = boss3_volopt_resources->models[23].model;
+    volopt_pillar_textures = boss3_volopt_resources->models[23].texlist;
+    volopt_pillar_base_model = boss3_volopt_resources->models[21].model;
+    volopt_pillar_base_textures = boss3_volopt_resources->models[21].texlist;
 }
 
 TObjVoloptPillar::~TObjVoloptPillar() {

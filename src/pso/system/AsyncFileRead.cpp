@@ -246,7 +246,7 @@ void process_async_file_reads(void) {
             async_file_read_state = 0;
         } else if (ADXF_GetStat(lobby_download_state_ptr) == 3) {
             u8 *dst = async_file_read_current_request->dst + ((async_file_read_current_request->count - 1) << 11);
-            s32 n = async_file_read_current_request->size % 2048;
+            s32 n = async_file_read_current_request->size % 0x800;
             if (n == 0) {
                 n = 0x800;
             }

@@ -111,7 +111,7 @@ void TPhotonEstlla::run_task() {
     TObjCollidable *owner;
 
     timer++;
-    if (timer == 0x32 && started == 0) {
+    if (timer == 50 && started == 0) {
         started = 1;
         owner = find_entity_by_id(owner_id);
         if (owner != NULL) {
@@ -119,9 +119,9 @@ void TPhotonEstlla::run_task() {
             at.y = 30.0f + owner->position.y;
             at.z = owner->position.z;
         }
-        new TPhotonMagicSquare(this, 1, &at, 0x78);
+        new TPhotonMagicSquare(this, 1, &at, 120);
     }
-    if (timer == 0x64 && requested_action == 1) {
+    if (timer == 100 && requested_action == 1) {
         begin_photon_summon_camera(0);
         timer = 0;
         set_requested_action(0);
@@ -131,7 +131,7 @@ void TPhotonEstlla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     if (90.0f == timer) {
         spawn_line();
@@ -207,7 +207,7 @@ TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
             at.y = 30.0f + owner->position.y;
             at.z = owner->position.z;
         }
-        new TPhotonMagicSquare(this, 1, &at, 0x78);
+        new TPhotonMagicSquare(this, 1, &at, 120);
         spawn_photon_blast_attachment_effects(1);
         play_cue_stream_file("estla2.adx");
     } else {

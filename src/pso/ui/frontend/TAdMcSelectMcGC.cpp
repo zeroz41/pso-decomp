@@ -20,7 +20,7 @@ NJS_TEXLIST *TAdMcSelectMcGC::texture_list_ptr;
 void TAdMcSelectMcGC::draw_status_window() {
     begin_screen_draw(1);
     set_texture_list(TAdMcSelectMcGC::texture_list_ptr);
-    set_draw_texture_and_color(0, (alpha << 0x18) | 0xFF0000 | 0xFFFF);
+    set_draw_texture_and_color(0, (alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&quads[0].x0, 0.8f);
     end_screen_draw();
 }

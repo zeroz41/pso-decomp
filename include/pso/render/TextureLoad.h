@@ -54,8 +54,8 @@ s32 calc_gvm_entry_stride(u16 flags);
 // The five GX light objects (0x40 bytes each), one per light slot: 0 is the scene light, 2..4 the point lights.
 extern struct _GXLightObj gx_light_objects[];
 
-// read_gvrt_file_header reads the first 0x20 bytes of a GVR file here.
-extern u8 gvrt_header_read_buffer[0x20];
+// read_gvrt_file_header reads the first 32 bytes of a GVR file here.
+extern u8 gvrt_header_read_buffer[32];
 #ifdef __cplusplus
 void set_ginja_draw_flags(s32 flags);
 #endif

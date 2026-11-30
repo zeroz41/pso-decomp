@@ -90,7 +90,7 @@ public:
     Vec breath_origin;  // the TBoss8DragonEffBreath and the fire bullets start here
     Vec breath_direction;  // breath_node_points[1] - [0], the breath's direction
     Vec breath_effect_position;
-    Vec node_positions[0x22];  // the model's node positions; update_body_colliders reads seven
+    Vec node_positions[34];    // the model's node positions; update_body_colliders reads seven
     Vec target_vector;  // as TBoss1Dragon::target_vector: calc_target_vector's normalized xz direction
     f32 target_distance;  // its length before normalizing
     f32 height;  // as TBoss1Dragon::height

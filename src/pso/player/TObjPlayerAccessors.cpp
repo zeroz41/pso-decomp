@@ -72,7 +72,7 @@
 
 
 void TObjPlayer::get_pos(Vec *out) {
-    this->get_anim_node_position(0x3A, out);
+    this->get_anim_node_position(58, out);
 }
 
 void TObjPlayer::spend_photon_blast_charge(f32 charge) { photon_blast_gauge.subtract_photon_blast_charge(charge); }
@@ -87,7 +87,7 @@ void TObjPlayer::set_regen_timer(s32 v) { this->regen_timer = v; }
 s32 TObjPlayer::get_regen_timer() { return this->regen_timer; }
 int TObjPlayer::is_newman() { return (this->appearance.classFlags & CLASS_FLAG_NEWMAN) != 0; }
 int TObjPlayer::is_android() { return (this->appearance.classFlags & CLASS_FLAG_ANDROID) != 0; }
-void TObjPlayer::mark_meseta_clamped() { pending_actions.set(32); }
+void TObjPlayer::mark_meseta_clamped() { pending_actions.set(0x20); }
 void TObjPlayer::mark_exp_clamped() { pending_actions.set(4); }
 void TObjPlayer::mark_level_clamped() { pending_actions.set(2); }
 void TObjPlayer::mark_stat_clamped() { pending_actions.set(8); }
@@ -167,8 +167,8 @@ G_SetPlayerInvisible_6x22 &G_SetPlayerInvisible_6x22::operator=(const G_SetPlaye
     return *this;
 }
 void clear_flag_4000_callback(TObjPlayer *player) { player->clear_flag_4000(); }
-void TObjPlayer::clear_flag_4000() { clear_state_flags(16384); }
-void TObjPlayer::set_flag_4000() { this->set_state_flags(16384); }
+void TObjPlayer::clear_flag_4000() { clear_state_flags(0x4000); }
+void TObjPlayer::set_flag_4000() { this->set_state_flags(0x4000); }
 void TObjPlayer::set_return_destination(s32 destination) { this->return_destination = destination; }
 s32 TObjPlayer::get_return_destination() { return this->return_destination; }
 int TObjPlayer::is_hold_flag_set() { return (this->state_flags >> 30) & 0x1; }
@@ -390,7 +390,7 @@ void ContactSurfaceState::set_water() { word.set(4); }
 
 void ContactSurfaceState::set_sand() { word.set(8); }
 
-void ContactSurfaceState::set_foot_stamp() { word.set(16); }
+void ContactSurfaceState::set_foot_stamp() { word.set(0x10); }
 
 f32 PlayerMoveSpeed::get_speed() { return speed; }
 
@@ -468,7 +468,7 @@ void ContactSurfaceState::set_timer(s32 v) { timer = v; }
 
 s32 ContactSurfaceState::check_surface_exit() {
     if (has_water_or_sand(get_changed_flags()) && has_water_or_sand(prev_flags)) {
-        set_timer(0x96);
+        set_timer(150);
         return 1;
     }
     return 0;
@@ -528,8 +528,8 @@ void PlayerFollowParticles::set_surface_contact_point(const Vec *point) { VecCop
 
 void PlayerHandParticles::emit_photon_blast_feedback(u16 target_id) {
     check_hit_by_id(target_id, 5);
-    check_hit_by_id(target_id, 0x2C);
-    check_hit_by_id(target_id, 0x3B);
+    check_hit_by_id(target_id, 44);
+    check_hit_by_id(target_id, 59);
 }
 
 void PlayerFollowParticles::emit_photon_blast_feedback() { hands.emit_photon_blast_feedback(owner_id); }
@@ -566,10 +566,10 @@ void PlayerFollowParticles::emit_idle_water_effect() {
 #pragma fp_contract on
 void PlayerHandParticles::emit_shifta_support_effect() {
     if (left_hand != NULL) {
-        check_hit_by_id(left_hand->get_entity_id(), 0x1C);
+        check_hit_by_id(left_hand->get_entity_id(), 28);
     }
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 0x1C);
+        check_hit_by_id(right_hand->get_entity_id(), 28);
     }
 }
 #pragma pop
@@ -580,10 +580,10 @@ void PlayerFollowParticles::emit_shifta_support() { hands.emit_shifta_support_ef
 #pragma fp_contract on
 void PlayerHandParticles::emit_jellen_support_effect() {
     if (left_hand != NULL) {
-        create_attached_oneshot_emitter(this, left_hand->get_entity_id(), 0x1C);
+        create_attached_oneshot_emitter(this, left_hand->get_entity_id(), 28);
     }
     if (right_hand != NULL) {
-        create_attached_oneshot_emitter(this, right_hand->get_entity_id(), 0x1C);
+        create_attached_oneshot_emitter(this, right_hand->get_entity_id(), 28);
     }
 }
 #pragma pop
@@ -602,8 +602,8 @@ TParticleCtrl *PlayerFollowParticles::emit_zalure_support() { return hands.emit_
 #pragma fp_contract on
 void PlayerHandParticles::prepare_heavy_attack_particles() {
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 0x11);
-        check_hit_by_id(right_hand->get_entity_id(), 0x12);
+        check_hit_by_id(right_hand->get_entity_id(), 17);
+        check_hit_by_id(right_hand->get_entity_id(), 18);
     }
 }
 #pragma pop
@@ -1272,7 +1272,7 @@ void G_DeleteMultipleInventoryItems_6xAC::init() {
         item_ids.id[i] = -1;
     }
     header.subcommand = 0xAC;
-    header.size = 0x20;
+    header.size = 32;
 }
 
 void G_DeleteInventoryItem_6x29::bswap() { header.bswap(); bswap_32(&item_id); bswap_32(&amount); }

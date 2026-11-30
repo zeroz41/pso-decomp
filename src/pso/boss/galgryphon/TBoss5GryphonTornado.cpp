@@ -37,7 +37,7 @@ void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
 
 // The particle ids run_task spawns (installed by select_particle_table at the end of
 // the file). Defined first: the table opens the unit's .rodata, before the class name.
-static const s32 gryphon_tornado_particle_ids[3] = {0x203, 0x204, 0x205};
+static const s32 gryphon_tornado_particle_ids[3] = {515, 516, 517};
 const char *TBoss5GryphonTornado::class_name = "TBoss5GryphonTornado";
 extern "C" {
 
@@ -93,7 +93,7 @@ void TBoss5GryphonTornado::run_task() {
         if (this->particles[2] != NULL) {
             this->particles[2]->set_position(&this->position);
         }
-        if (this->timer > 0x168) {
+        if (this->timer > 360) {
             this->state = 2;
             this->timer = 0;
         }
@@ -119,7 +119,7 @@ void TBoss5GryphonTornado::run_task() {
         if (this->particles[2] != NULL) {
             this->particles[2]->enable();
         }
-        if (this->timer > 0x3C) {
+        if (this->timer > 60) {
             queue_destruction();
         } else {
             this->timer++;

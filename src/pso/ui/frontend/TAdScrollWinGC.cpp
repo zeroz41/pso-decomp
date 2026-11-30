@@ -41,7 +41,7 @@ TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TO
     case 0:
     case 1:
         for (i = 0; i < 10; i++) {
-            m_window->TWindowMessage::append_line(get_localized_text_entry(0x1A, base + i), 1);
+            m_window->TWindowMessage::append_line(get_localized_text_entry(26, base + i), 1);
         }
         break;
     case 2:
@@ -90,13 +90,13 @@ void TAdScrollWinGC::run_task() {
     m_marker.y1 = 373.0f;
     d = controller_physical_port_bank.controllers[0].cstick_y;
     if (d < 0) {
-        d += 0x19;
+        d += 25;
         if (m_window != NULL) {
             m_window->add_pending_scroll(0.3f * d);
         }
     }
     if (d > 0 && m_window != NULL) {
-        m_window->advance_scroll(0.3f * (d - 0x19));
+        m_window->advance_scroll(0.3f * (d - 25));
     }
 }
 
@@ -112,13 +112,13 @@ s32 TAdScrollWinGC::get_scroll_delay_for_mode() {
     switch (m_mode) {
     case 0:
         if (has_network_adapter(4) != 0) {
-            r = 0x14;
+            r = 20;
         } else {
             r = 0;
         }
         break;
     case 1:
-        r = 0xA;
+        r = 10;
         break;
     case 2:
         r = -1;
@@ -132,7 +132,7 @@ void TAdScrollWinGC::render() { if (TMainTask::get_render_pass() != 1) { set_col
 void TAdScrollWinGC::render_status_value() {
     begin_screen_draw(1);
     set_texture_list(scroll_win_texture_handle);
-    set_draw_texture_and_color(0, ((m_alpha << 0x18) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
     draw_textured_quad_at_depth(&m_marker.x0, 0.1f);
     end_screen_draw();
 }

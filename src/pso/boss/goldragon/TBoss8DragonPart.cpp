@@ -43,7 +43,7 @@ void TBoss8DragonPart::run_task() {
     this->update_defense_stat_status();
     if (teammate_state == 0) {
         mode = this->mode;
-        if ((mode == 0x15) || (mode == 0x17)) {
+        if ((mode == 21) || (mode == 23)) {
             this->actorFlags |= 0x800;
         } else {
             this->actorFlags &= ~0x800;

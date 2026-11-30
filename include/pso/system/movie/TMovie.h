@@ -16,7 +16,7 @@ struct TMovie : public TObject {
     virtual void run_task();
     RelModuleBuffer *module;
     MovieState *player;
-    char filename[0x20];
+    char filename[32];
     void (*finish_callback)(TMovie *);
     s32 movie_mode;  // nonzero: the opening, shown straight in the frame buffer; 0: the ending
     void render_until_finished();
@@ -88,7 +88,7 @@ struct MovieState {
     MovieFrameInfo frame;
     void *buffer;
     void *work;
-    char filename[0x20];
+    char filename[32];
     s32 pad_C4;  // zeroed by init, never read
     s32 pad_C8;  // set to 1 by init, never read
     s32 movie_mode;

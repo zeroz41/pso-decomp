@@ -38,7 +38,7 @@
 
 void THunterGuildSeqOffline::set_state_close(TShopWindowBase *) {
     if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(0xC, 1);
+        THunterGuildSeqOffline::active_instance->display_guild_message(12, 1);
         THunterGuildSeqOffline::active_instance->exit_action = 0;
         THunterGuildSeqOffline::active_instance->set_state(5);
     }
@@ -54,7 +54,7 @@ void THunterGuildSeqOffline::set_state_4(TShopWindowBase *) {
 
 void THunterGuildSeqOffline::handle_click() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_guild_message(0x19, 1);
+        display_guild_message(25, 1);
         set_state(4);
     }
 }
@@ -73,7 +73,7 @@ void THunterGuildSeqOffline::init_quest_list() {
 
 void THunterGuildSeqOffline::notify_close() {
     if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(0x19, 1);
+        THunterGuildSeqOffline::active_instance->display_guild_message(25, 1);
         THunterGuildSeqOffline::active_instance->set_state(4);
     }
 }
@@ -90,7 +90,7 @@ void THunterGuildSeqOffline::create_quest_list_vm(TShopWindowBase *) {
 
 void THunterGuildSeqOffline::set_state_close2(TShopWindowBase *) {
     if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(0xC, 1);
+        THunterGuildSeqOffline::active_instance->display_guild_message(12, 1);
         THunterGuildSeqOffline::active_instance->exit_action = 0;
         THunterGuildSeqOffline::active_instance->set_state(5);
     }
@@ -131,7 +131,7 @@ void THunterGuildSeqOffline::handle_cancel_choice() {
             if (selected_menu_value == 1) {
                 choice_menu->close();
                 this->choice_menu = NULL;
-                this->display_guild_message(0xA, 1);
+                this->display_guild_message(10, 1);
                 exit_action = 0;
                 this->set_state(5);
                 return;
@@ -140,7 +140,7 @@ void THunterGuildSeqOffline::handle_cancel_choice() {
         if (choice_menu->is_cancelled()) {
             choice_menu->close();
             this->choice_menu = NULL;
-            this->display_guild_message(0xA, 1);
+            this->display_guild_message(10, 1);
             exit_action = 0;
             this->set_state(5);
         }
@@ -230,7 +230,7 @@ void THunterGuildSeqOffline::handle_window_input() {
         quest_thread = NULL;
     }
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        this->display_guild_message(0xC, 1);
+        this->display_guild_message(12, 1);
         exit_action = 1;
         set_state(5);
     }
@@ -250,7 +250,7 @@ const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 
 void THunterGuildSeqOnline_Client::open_judgment_item_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        choice_menu = create_yes_no_window(get_window_layout_position(0x2B), (u16)player->get_entity_id(), NULL, NULL);
+        choice_menu = create_yes_no_window(get_window_layout_position(43), (u16)player->get_entity_id(), NULL, NULL);
         choice_menu->set_selected_index(1);
         choice_menu->set_position_xy(get_scale(), get_scale());
         display_guild_message(8, 1);
@@ -269,23 +269,23 @@ void THunterGuildSeqOnline_Client::handle_confirm_window() {
             if (quest_result_callbacks[2] != -1) {
                 quest_thread = reinterpret_cast<TQuestThread *>(TQuestThread::create_in_root(quest_result_callbacks[2]));
             }
-            set_state(0xC);
+            set_state(12);
             break;
         case 1:
             choice_menu->close();
             choice_menu = NULL;
-            display_guild_message(0xA, 1);
+            display_guild_message(10, 1);
             exit_action = 0;
-            set_state(0xC);
+            set_state(12);
             break;
         }
     }
     if ((choice_menu != NULL) && choice_menu->is_cancelled()) {
         choice_menu->close();
         choice_menu = NULL;
-        display_guild_message(0xA, 1);
+        display_guild_message(10, 1);
         exit_action = 0;
-        set_state(0xC);
+        set_state(12);
     }
 }
 
@@ -399,7 +399,7 @@ void THunterGuildSeqOffline::open_greeting() {
     NJS_POINT2 window_size;
     window_size.x = 332.0f;
     window_size.y = 80.0f;
-    this->create_message_window(get_window_layout_position(0x2C), &window_size);
+    this->create_message_window(get_window_layout_position(44), &window_size);
     this->display_guild_message(1, 1);
     counter_camera = set_service_counter_camera(this, 1);
     this->set_state(2);
@@ -409,7 +409,7 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
     if (this->is_message_ready() && (this->is_decide_pressed() || this->is_cancel_pressed())) {
         if (is_quest_active() == 1) {
             if (TQuestThread::get_register(quest_mission_manager, 0xFF) == 1) {
-                this->display_guild_message(0xB, 1);
+                this->display_guild_message(11, 1);
                 if (quest_result_callbacks[1] != -1) {
                     this->quest_thread = reinterpret_cast<TQuestThread *>(TQuestThread::create_in_root(quest_result_callbacks[1]));
                 }
@@ -417,7 +417,7 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
                 return;
             }
             if (TQuestThread::get_register(quest_mission_manager, 0xFD) == 1) {
-                this->display_guild_message(0x12, 1);
+                this->display_guild_message(18, 1);
                 if (quest_result_callbacks[0] != -1) {
                     this->quest_thread = reinterpret_cast<TQuestThread *>(TQuestThread::create_in_root(quest_result_callbacks[0]));
                 }
@@ -437,7 +437,7 @@ void THunterGuildSeqOffline::open_judgment_window() {
 
     if (this->is_message_ready()
         && (is_decide_pressed() || is_cancel_pressed())) {
-        this->choice_menu = (TWindowMenu *)create_yes_no_window(get_window_layout_position(0x2B), (u16)this->player->get_entity_id(), NULL, NULL);
+        this->choice_menu = (TWindowMenu *)create_yes_no_window(get_window_layout_position(43), (u16)this->player->get_entity_id(), NULL, NULL);
         this->choice_menu->set_selected_index(1);
         this->choice_menu->set_position_xy(get_scale(), get_scale());
         this->display_guild_message(8, 1);
@@ -454,7 +454,7 @@ void THunterGuildSeqOffline::handle_select() {
         this->quest_thread = 0U;
     }
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        this->display_guild_message(0xC, 1);
+        this->display_guild_message(12, 1);
         this->exit_action = 1;
         set_state(5);
     }

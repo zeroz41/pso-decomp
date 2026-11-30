@@ -230,7 +230,7 @@ void update_pad_recalibration(void) {
                     PADRecalibrate(channels[j]);
                 }
             } else if ((f64)pad_recalibration_hold_frames[i] > 15.0) {
-                pad_recalibration_hold_frames[i] = 0x10;
+                pad_recalibration_hold_frames[i] = 16;
             }
         } else {
             pad_recalibration_hold_frames[i] = 0;
@@ -603,31 +603,31 @@ void set_stick_button_bits(ControllerInputContext *pad, u32 mask, u32 previous) 
 }
 
 void map_c_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous) {
-    if (y > 0x30) {
+    if (y > 48) {
         set_stick_button_bits(pad, 0x08000000, previous);
-    } else if (y < -0x30) {
+    } else if (y < -48) {
         set_stick_button_bits(pad, 0x04000000, previous);
     }
-    if (x > 0x30) {
+    if (x > 48) {
         set_stick_button_bits(pad, 0x20000000, previous);
         return;
     }
-    if (x < -0x30) {
+    if (x < -48) {
         set_stick_button_bits(pad, 0x10000000, previous);
     }
 }
 
 void map_main_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous) {
-    if (y > 0x30) {
+    if (y > 48) {
         set_stick_button_bits(pad, 0x200000, previous);
-    } else if (y < -0x30) {
+    } else if (y < -48) {
         set_stick_button_bits(pad, 0x100000, previous);
     }
-    if (x > 0x30) {
+    if (x > 48) {
         set_stick_button_bits(pad, 0x800000, previous);
         return;
     }
-    if (x < -0x30) {
+    if (x < -48) {
         set_stick_button_bits(pad, 0x400000, previous);
     }
 }
@@ -660,16 +660,16 @@ void update_button_hold_counters(ControllerInputContext *pad) {
 }
 
 s32 all_direction_mask(ControllerInputContext *pad, s32 mask) {
-    s32 bits = mask | ((mask << 0x10) & 0xF00000);
-    return bits | ((bits << 0x16) & 0x3C000000);
+    s32 bits = mask | ((mask << 16) & 0xF00000);
+    return bits | ((bits << 22) & 0x3C000000);
 }
 
 s32 cstick_direction_mask(ControllerInputContext *pad, s32 mask) {
-    return (mask & 0xFFFFFF0F) | ((mask << 0x16) & 0x3C000000);
+    return (mask & 0xFFFFFF0F) | ((mask << 22) & 0x3C000000);
 }
 
 s32 pack_button_mask(ControllerInputContext *pad, s32 mask) {
-    return (mask & 0xFF0FFFFF) | ((mask << 0x16) & 0x3C000000);
+    return (mask & 0xFF0FFFFF) | ((mask << 22) & 0x3C000000);
 }
 
 s32 test_flags_04_packed(ControllerInputContext *pad, s32 mask) {

@@ -139,8 +139,8 @@ void TBoss7Crawfish::spawn_ground_effects() {
     ground.x = position.x;
     ground.y = 0.0f;
     ground.z = position.z;
-    spawn_particle_effect(&ground, 0x20D);
-    spawn_particle_effect(&ground, 0x20E);
+    spawn_particle_effect(&ground, 525);
+    spawn_particle_effect(&ground, 526);
 }
 
 void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
@@ -158,10 +158,10 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
                 if ((3.0517578125e-05f * (f32) rand()) <= 0.5f) {
                     attack.kind = 0x10;
                 } else {
-                    attack.kind = 0x10;
+                    attack.kind = 16;
                 }
             } else {
-                attack.kind = 0x12;
+                attack.kind = 18;
             }
             attack.power = 100.0f;
             target->receive_direct_attack(this, attack, &hit->target->bodies[hit->body], -1, -1);
@@ -310,7 +310,7 @@ void TBoss7Crawfish::change_state(s32 state) {
         }
         hit_count = 0;
         free_child();
-        effect = create_particle_emitter(&position, 0x20B);
+        effect = create_particle_emitter(&position, 523);
         break;
     case 3:
         set_anim_timer(4);
@@ -376,12 +376,12 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     add_flags_2e4(2);
     apply_set_data(set);
     if (is_small_variant()) {
-        set_param(0x4A);
+        set_param(74);
         bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 0);
     } else {
-        set_param(0x4B);
+        set_param(75);
         bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 1);

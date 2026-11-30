@@ -74,16 +74,16 @@ void TEffClitical::run_task() {
                 spawn_particle_effect(&position, 7);
                 break;
             case 1:
-                spawn_particle_effect(&position, 0xB);
+                spawn_particle_effect(&position, 11);
                 break;
             case 2:
                 pos.x = position.x;
                 pos.y = position.y - 20.0f;
                 pos.z = position.z;
-                spawn_particle_effect(&pos, 0xC);
+                spawn_particle_effect(&pos, 12);
                 break;
             case 3:
-                spawn_particle_effect(&position, 0xE);
+                spawn_particle_effect(&position, 14);
                 break;
             }
             i += 1;

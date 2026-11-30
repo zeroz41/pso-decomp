@@ -9,7 +9,7 @@ void TItemWeaponChainSawd::emit_marker_effects() {
 
     get_joint_position(2, &pos);
     pos.y -= 15.0f;
-    spawn_particle_effect(&pos, 0x1D2);
+    spawn_particle_effect(&pos, 466);
 }
 
 void TItemWeaponChainSawd::update_weapon() {

@@ -13,7 +13,7 @@ struct MfciFileEntry {
     s32 position_sector;
     s32 read_bytes;
     s32 read_sectors;
-    char name[0x14];
+    char name[20];
     s32 read_offset;
     s32 request_size;
 };

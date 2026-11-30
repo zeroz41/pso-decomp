@@ -166,8 +166,8 @@ void TODoorJungleMain::run_task() {
                 rotate_matrix_y(mtx, this->rotation.y);
                 matrix_mult_vec(mtx, &a, &a);
                 matrix_mult_vec(mtx, &b, &b);
-                spawn_particle_effect_with_flags(&a, 0x229, 0x800);
-                spawn_particle_effect_with_flags(&b, 0x229, 0x800);
+                spawn_particle_effect_with_flags(&a, 553, 0x800);
+                spawn_particle_effect_with_flags(&b, 553, 0x800);
             }
         }
         minimap_render_gate(&this->position, 0xFF00FF00, this->rotation.y, 0, 0);

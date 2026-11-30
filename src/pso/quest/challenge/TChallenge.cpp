@@ -96,7 +96,7 @@ s32 challenge_set_max_time(s32 slot) {
 }
 
 s32 challenge_set_min_time(s32 slot) {
-    return challenge_set_stage_count(slot) * 0x12C;
+    return challenge_set_stage_count(slot) * 300;
 }
 
 
@@ -187,7 +187,7 @@ void confirm_challenge_retry() {
     }
 }
 
-char area_title[0x20];
+char area_title[32];
 
 s32 is_challenge_time_invalid(s32 clear_time) {
     if ((clear_time < challenge_min_clear_time()) || (clear_time > 35999)) {
@@ -367,8 +367,8 @@ void decode_obfuscated_string(char *dst, const void *src, int length) {
     s32 i;
     if (n < 1) {
         n = 1;
-    } else if (n > 0x20) {
-        n = 0x20;
+    } else if (n > 32) {
+        n = 32;
     }
     for (i = 0; i < n - 1; i++, in++, out++) {
         c = *in;
@@ -390,8 +390,8 @@ void encode_obfuscated_string(char *dst, const char *src, s32 length) {
     s32 i;
     if (length < 1) {
         length = 1;
-    } else if (length > 0x20) {
-        length = 0x20;
+    } else if (length > 32) {
+        length = 32;
     }
     for (i = 0; i < length - 1; i++, src++, dst++) {
         c = *src;
@@ -500,8 +500,8 @@ void split_challenge_time(s32 time, s32 *hours, s32 *minutes, s32 *seconds) {
 }
 
 void TChallenge::update_card_save_info() {
-    char line[0x60];
-    char name[0x20];
+    char line[96];
+    char name[32];
     DateStamp date;
     CharacterSaveRecord *record;
     TObjPlayer *player;
@@ -557,17 +557,17 @@ void TChallenge::update_card_save_info() {
     record->challenge.tombstone.unit_name[0] = 0;
     chat = get_chat_last_line();
     if (chat != NULL) {
-        strncpy(line, chat, 0x5F);
-        line[0x5F] = 0;
+        strncpy(line, chat, sizeof(line) - 1);
+        line[sizeof(line) - 1] = 0;
         year = strlen(line);
         if (year != 0) {
-            if (year <= 0x1F) {
-                strncpy(name, line, 0x1F);
+            if (year <= (s32)sizeof(name) - 1) {
+                strncpy(name, line, sizeof(name) - 1);
             } else {
                 strncpy(name, ellipsis, 4);
-                copy_clipped_text(name + 4, line, 0x1B);
+                copy_clipped_text(name + 4, line, 27);
             }
-            name[0x1F] = 0;
+            name[sizeof(name) - 1] = 0;
             strcpy(unit_name, name);
         }
     }
@@ -866,7 +866,7 @@ void TChallenge::update_quest_challenge_state() {
 }
 
 void TChallenge::set_challenge_record_page(s32 mode) {
-    if (mode < 0 || mode >= 0x11) {
+    if (mode < 0 || mode >= 17) {
         return;
     }
     if (challenge_mode_state.record_window_mode != mode) {

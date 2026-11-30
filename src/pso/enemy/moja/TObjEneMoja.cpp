@@ -242,18 +242,18 @@ void TObjEneMoja::load_resources() {
     moja_attack_params = new AttackParams *[6];
     moja_object_handles = new ActorParamBlock *[2];
     moja_behavior_params = new BattleMovementParams *[2];
-    moja_boss_stats_handles[0] = register_boss(0x49);
-    moja_boss_stats_handles[1] = register_boss(0x4A);
-    moja_attack_params[0] = dispatch_shared_handler_b(0x48);
-    moja_attack_params[1] = dispatch_shared_handler_b(0x49);
-    moja_attack_params[2] = dispatch_shared_handler_b(0x4A);
-    moja_attack_params[3] = dispatch_shared_handler_b(0x4B);
-    moja_attack_params[4] = dispatch_shared_handler_b(0x4C);
-    moja_attack_params[5] = dispatch_shared_handler_b(0x4D);
-    moja_object_handles[0] = register_object(0x48);
-    moja_object_handles[1] = register_object(0x49);
-    moja_behavior_params[0] = dispatch_shared_handler_a(0x48);
-    moja_behavior_params[1] = dispatch_shared_handler_a(0x49);
+    moja_boss_stats_handles[0] = register_boss(73);
+    moja_boss_stats_handles[1] = register_boss(74);
+    moja_attack_params[0] = dispatch_shared_handler_b(72);
+    moja_attack_params[1] = dispatch_shared_handler_b(73);
+    moja_attack_params[2] = dispatch_shared_handler_b(74);
+    moja_attack_params[3] = dispatch_shared_handler_b(75);
+    moja_attack_params[4] = dispatch_shared_handler_b(76);
+    moja_attack_params[5] = dispatch_shared_handler_b(77);
+    moja_object_handles[0] = register_object(72);
+    moja_object_handles[1] = register_object(73);
+    moja_behavior_params[0] = dispatch_shared_handler_a(72);
+    moja_behavior_params[1] = dispatch_shared_handler_a(73);
     s16 ids[3] = { 0x32, 0x33, 0x34 };
     NpcAnimationBinding binding = { moja_bml_resource->motions, moja_motion_actions, 0, 2, 9 };
     for (s32 i = 0; i < ARRAY_COUNT(ids); i++) {
@@ -453,7 +453,7 @@ void TObjEneMoja::refresh_target() {
     f32 d;
     TObjPlayer *q;
     u16 tid;
-    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(0x1E))) {
+    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(30))) {
         if (test_actor_flags(0x10)) {
             i = 0;
             best_id = NO_ENTITY_ID;
@@ -666,8 +666,8 @@ void TObjEneMoja::update_appearance_jump() {
                 }
             }
         }
-        spawn_particle_effect(&position, 0xCB);
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 203);
+        spawn_particle_effect(&position, 240);
         play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
         play_effect_if_v2(-0x300);
         break;
@@ -746,8 +746,8 @@ void TObjEneMoja::update_appearance_drop() {
                 }
             }
         }
-        spawn_particle_effect(&position, 0xCB);
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 203);
+        spawn_particle_effect(&position, 240);
         play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
         play_effect_if_v2(-0x300);
         break;
@@ -806,7 +806,7 @@ void TObjEneMoja::update_approach_state() {
             }
             phase = 1;
             roar = 0;
-            timer = 0x96;
+            timer = 150;
         }
         break;
     case 1:
@@ -1070,7 +1070,7 @@ void TObjEneMoja::update_technique_state() {
                 subtract_vector(&dir, &body_center);
                 a = turn_toward_direction(movementParameters->turn_speed, &dir);
             }
-            if (a < 0x100) {
+            if (a < 256) {
                 phase = 1;
                 requested_action = 4;
             } else {
@@ -1106,8 +1106,8 @@ void TObjEneMoja::update_technique_state() {
                     play_sound_effect(0x4002A60B, &pos, 0, 0);
                     break;
                 default:
-                    spawn_particle_effect(&pos, 0xB9);
-                    spawn_particle_effect(&pos, 0xBA);
+                    spawn_particle_effect(&pos, 185);
+                    spawn_particle_effect(&pos, 186);
                     if (ang2 < attack_params->get_attack_angle() / 2) {
                         if (normalize_vector_safe(&dir) < 0.00001f) {
                             dir.y = dir.x = 0.0f;
@@ -1216,7 +1216,7 @@ void TObjEneMoja::update_attack_jump() {
             } else {
                 phase = 2;
             }
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
             play_sound_effect(remap_sound_for_area(0x3A802), &position, 0, 0);
         }
         break;
@@ -1244,8 +1244,8 @@ void TObjEneMoja::update_attack_jump() {
                     }
                 }
             }
-            spawn_particle_effect(&position, 0xCB);
-            spawn_particle_effect(&position, 0xF0);
+            spawn_particle_effect(&position, 203);
+            spawn_particle_effect(&position, 240);
             play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
             play_effect_if_v2(-0x300);
         }
@@ -1273,7 +1273,7 @@ void TObjEneMoja::run_miss_reaction() {
         break;
     default:
         mode = 7;
-        (this->timer) = 0xF;
+        (this->timer) = 15;
     case 7:
         this->requested_action = 0;
         (this->actorFlags) = (s32) ((this->actorFlags) & 0xFF9BFFFF);
@@ -1341,7 +1341,7 @@ void TObjEneMoja::run_death_reaction() {
         this->mode = 9;
         this->requested_action = 7;
         bodies->flags &= 0xFFFF7FFE;
-        spawn_particle_effect(&body_center, 0xF1);
+        spawn_particle_effect(&body_center, 241);
         refresh_lobby_state();
         send_entity_set_flags();
         this->appearance = 0;
@@ -1366,9 +1366,9 @@ void TObjEneMoja::update_death_state() {
         vec3_add_to(&v, &position);
         play_sound_effect(remap_sound_for_area(0x3AD03), &v, 0, 0);
         play_effect_if_v2(-0x300);
-        spawn_particle_effect(&v, 0xF0);
-        spawn_dead_spot_kind2_scale15(&v, 0x14);
-        spawn_effect_at_ground(&v, 0x32);
+        spawn_particle_effect(&v, 240);
+        spawn_dead_spot_kind2_scale15(&v, 20);
+        spawn_effect_at_ground(&v, 50);
     }
     if (this->frame < 0.5f * (30.0f * this->play_speed)) {
         move_with_wall_slide(this);

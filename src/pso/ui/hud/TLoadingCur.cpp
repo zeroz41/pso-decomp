@@ -192,6 +192,6 @@ TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
     angles.y = 0;
     angles.z = 0;
     direction_to_rotation_xz((u8 *)&facing, &angles.x, &angles.z);
-    particle = create_particle_controller_with_angles(&offset, &angles, 0x16, 1);
+    particle = create_particle_controller_with_angles(&offset, &angles, 22, 1);
 }
 #pragma pop

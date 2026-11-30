@@ -41,7 +41,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
     case 128:
         reply = alloc_free_entry();
         if (reply == NULL) {
-            return -257;
+            return -0x101;
         }
         reply->fragment_count = pkt->fragment_count - 1;
         reply->total_bytes = pkt->total_bytes - pkt->fragments[0].length;
@@ -52,7 +52,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
             from--;
             NetMemcpy(&reply->fragments[i].buffer, buf, sizeof(NetBufferRef));
         }
-        r = icmp6_send_echo_reply(0x81, 0, dst, src, reply, iface);
+        r = icmp6_send_echo_reply(129, 0, dst, src, reply, iface);
         release_entry(reply);
         return r;
     case 1:
@@ -198,8 +198,8 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
     pkt->fragments[pkt->fragment_count].length = 8;
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, msg);
     pkt->fragment_count += 1;
-    if (pkt->total_bytes + 0x28 > 0x500) {
-        d = len = pkt->total_bytes - 0x4d8;
+    if (pkt->total_bytes + 40 > 1280) {
+        d = len = pkt->total_bytes - 1240;
         if (d > pkt->fragments[0].length) {
             return -1;
         }

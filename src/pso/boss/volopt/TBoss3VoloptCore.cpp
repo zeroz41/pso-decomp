@@ -122,10 +122,10 @@ void TBoss3VoloptCore::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     update_prev_position();
     register_by_id();
-    load_entry_params_volopt(0x18);
+    load_entry_params_volopt(24);
     behavior_flags |= 0x10000;
     orbit_angle = 0;
     bodies->flags |= 0xC00;
@@ -152,10 +152,10 @@ void *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
 
 void TBoss3VoloptCore::load_resources() {
     core_resources = boss3_volopt_resources;
-    core_combat_stats_a = register_boss(0x21);
-    core_combat_stats_b = dispatch_shared_handler_b(0x21);
-    core_combat_stats_c = register_object(0x21);
-    core_orbit_speeds = (TBoss3VoloptOrbitSpeeds *)dispatch_shared_handler_a(0x21);
+    core_combat_stats_a = register_boss(33);
+    core_combat_stats_b = dispatch_shared_handler_b(33);
+    core_combat_stats_c = register_object(33);
+    core_orbit_speeds = (TBoss3VoloptOrbitSpeeds *)dispatch_shared_handler_a(33);
 }
 
 void TBoss3VoloptCore::release() {}
@@ -271,7 +271,7 @@ void TBoss3VoloptCore::update_charge_state() {
             VecCopy(&home_pos, &position);
             charge_step = 1;
             state = 1;
-            charge_timer = 0x1E;
+            charge_timer = 30;
         }
         break;
     case 1:
@@ -279,7 +279,7 @@ void TBoss3VoloptCore::update_charge_state() {
         subtract_vector(&velocity, &position);
         turn_toward_direction(0x800, &velocity);
         if (--charge_timer <= 0) {
-            charge_timer = 0x96;
+            charge_timer = 150;
             charge_step = 2;
             state = 2;
             angles[1] = facing_angle;
@@ -338,16 +338,16 @@ void TBoss3VoloptCore::update_grabbed_state() {
         play_sound_effect(0x4003A81F, NULL, 0, 0);
         play_sound_effect(0x4003BC20, NULL, 0, 0);
         if (local_client_id == attacker_id) {
-            start_camera_shake(0x1E, 0.08f);
+            start_camera_shake(30, 0.08f);
         }
-        hit_cooldown = 0x14;
+        hit_cooldown = 20;
         state = 1;
     case 1:
         advance_animation();
         if (this->action_flags != 8) {
             behavior_flags &= ~1;
             if (behavior_flags & 0x40000) {
-                set_grabbed_state(0xF);
+                set_grabbed_state(15);
             } else {
                 this->update_if_active(previous_action);
             }
@@ -398,7 +398,7 @@ s32 TBoss3VoloptCore::check_target_collision() {
     clear_battle_param_slots();
     this->check_object_collisions();
     if (bodies->flags & 0x80000) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             object = TObjPlayer::get_battle_param(i);
             if (object == NULL) {
                 break;
@@ -431,7 +431,7 @@ void TBoss3VoloptCore::update_state_spin() {
         update_orbit_position();
         facing_angle = calc_spin_value();
         rotation.y = facing_angle;
-        timer = 0x5A;
+        timer = 90;
         state = 1;
     case 1:
         advance_animation();
@@ -482,15 +482,15 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     zone = -1;
     offset = (u16)angle % ANGLE_DEGREES(60) - ANGLE_DEGREES(30);
     if (position.y >= 25.0f) {
-        if (__abs(offset) <= 0x8DC) {
+        if (__abs(offset) <= 2268) {
             zone = 0;
         }
-    } else if (offset <= 0xDB2) {
-        if (offset >= 0x510) {
+    } else if (offset <= 3506) {
+        if (offset >= 1296) {
             zone = 1;
-        } else if (offset >= -0x510) {
+        } else if (offset >= -1296) {
             zone = 2;
-        } else if (offset >= -0xDB2) {
+        } else if (offset >= -3506) {
             zone = 3;
         }
     }
@@ -576,7 +576,7 @@ void TBoss3VoloptCore::update_orbit_end_state() {
         if (--timer <= 0) {
             Vec pos = *&position;
             pos.y -= 20.0f;
-            effect = create_particle_emitter(&pos, 0x31);
+            effect = create_particle_emitter(&pos, 49);
             play_sound_effect(0x4003AD1E, reinterpret_cast<const Vec *>(&position.x), 0, 0);
             state = 3;
         }

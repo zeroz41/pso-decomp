@@ -74,9 +74,9 @@ void TItemWeaponSoulEater::update_attack() {
 void TItemWeaponSoulEater::on_equipped() {
     if (effect_objects != NULL) {
         if (get_item_index() == 0) {
-            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 0x96);
+            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 150);
         } else {
-            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 0x5A);
+            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
         }
     }
 }
@@ -85,7 +85,7 @@ void TItemWeaponSoulEater::emit_marker_effects() {
     Vec pos;
 
     if (get_item_index() == 1) {
-        TItemEffCane::create(tl_05, this, 2, 0x101);
+        TItemEffCane::create(tl_05, this, 2, 257);
         if (is_mode_two_and_ready()) {
             if (get_joint_position(2, &pos) != 0) {
                 TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);

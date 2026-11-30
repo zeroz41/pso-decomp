@@ -157,10 +157,10 @@ void TObjEneDellBiter::load_resources() {
     } else {
         dell_biter_shared_model_resource = load_enemy_bml_resource(&dell_biter_bml_resource);
     }
-    dellbiter_boss_stat_handle = register_boss(0xD);
-    dell_biter_shared_handler_param = dispatch_shared_handler_b(0xD);
-    dellbiter_object_stat_handle = register_object(0xD);
-    dell_biter_movement_params = (DelbiterMovementParameters *)dispatch_shared_handler_a(0xD);
+    dellbiter_boss_stat_handle = register_boss(13);
+    dell_biter_shared_handler_param = dispatch_shared_handler_b(13);
+    dellbiter_object_stat_handle = register_object(13);
+    dell_biter_movement_params = (DelbiterMovementParameters *)dispatch_shared_handler_a(13);
     dell_biter_demo_script_step = 0;
     dell_biter_demo_rotate_x_angle = 0;
     dell_biter_demo_script_cursor = 0;
@@ -217,7 +217,7 @@ void TObjEneDellBiter::init_params() {
     reset_hp(dellbiter_boss_stat_handle, dell_biter_shared_handler_param, dellbiter_object_stat_handle);
     set_state_8();
     movementParameters = &TObjEneDellBiter::param_table;
-    initialize_enemy_state(0x48);
+    initialize_enemy_state(72);
     wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
@@ -301,7 +301,7 @@ void TObjEneDellBiter::run_task() {
         this->update_action_state();
         if (dell_biter_last_uv_scroll_tick != (s32) actor_frame_tick) {
             dell_biter_last_uv_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs((s16 *)dell_biter_scrolling_uv_polygon_list, 0xC, 0, 0);
+            scroll_chunk_plist_uvs((s16 *)dell_biter_scrolling_uv_polygon_list, 12, 0, 0);
         }
     }
     this->update_particle_emitters();
@@ -322,7 +322,7 @@ void TObjEneDellBiter::run_death_reaction() {
 }
 
 void TObjEneDellBiter::run_hit_reaction() {
-    if ((s16) mode != 0xA) {
+    if ((s16) mode != 10) {
         retarget_attacker();
         if (flags & 0x14) {
             this->clear_attack_receipts();
@@ -354,20 +354,20 @@ void TObjEneDellBiter::update_particle_emitters() {
             if (game_difficulty_selection == 3) {
                 TParticleCtrl *emitter = status_effects[0];
                 if (emitter == NULL) {
-                    status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 0x216);
+                    status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 534);
                 } else {
                     emitter->set_position(&emission_position);
                 }
             } else {
                 TParticleCtrl *emitter = status_effects[0];
                 if (emitter == NULL) {
-                    status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 0x215);
+                    status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 533);
                 } else {
                     emitter->set_position(&emission_position);
                 }
                 emitter = status_effects[1];
                 if (emitter == NULL) {
-                    status_effects[1] = (TParticleCtrl *)create_particle_emitter(&emission_position, 0x219);
+                    status_effects[1] = (TParticleCtrl *)create_particle_emitter(&emission_position, 537);
                 } else {
                     emitter->set_position(&emission_position);
                 }
@@ -433,7 +433,7 @@ s32 TObjEneDellBiter::check_rush_collisions() {
     rush_body->check_object_collisions();
     if (rush_body->bodies->flags & 0x180000) {
         hit = 1;
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {
                 break;
@@ -478,7 +478,7 @@ void TObjEneDellBiter::spawn_front_particle() {
     rotate_xz_pair_by_angle(&front.x, &front.z, rotation.y);
     vec3_add_to(&front, &position);
     if (spawn_ground_splash(&front) == 0) {
-        spawn_particle_effect(&front, 0xF3);
+        spawn_particle_effect(&front, 243);
     }
 }
 
@@ -497,24 +497,24 @@ s32 TObjEneDellBiter::spawn_ground_splash(const Vec *origin) {
             VecCopy(&reflection_position, &position);
         }
         if (hit->hit_mask & 4) {
-            e = spawn_particle_effect(&hit->contact[2].point, 0x49);
+            e = spawn_particle_effect(&hit->contact[2].point, 73);
             if (e != NULL) {
                 attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
                 e->set_scale(3.0f, 3.0f);
             }
-            e = spawn_particle_effect(&hit->contact[2].point, 0xA4);
+            e = spawn_particle_effect(&hit->contact[2].point, 164);
             if (e != NULL) {
                 e->set_scale(3.0f, 3.0f);
             }
             return 1;
         }
         if (hit->hit_mask & 2) {
-            e = spawn_particle_effect(&hit->contact[3].point, 0x49);
+            e = spawn_particle_effect(&hit->contact[3].point, 73);
             if (e != NULL) {
                 attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
                 e->set_scale(3.0f, 3.0f);
             }
-            e = spawn_particle_effect(&hit->contact[3].point, 0xA4);
+            e = spawn_particle_effect(&hit->contact[3].point, 164);
             if (e != NULL) {
                 e->set_scale(3.0f, 3.0f);
             }
@@ -531,7 +531,7 @@ void TObjEneDellBiter::play_step_effect() {
             return;
         }
         play_persistent_sound(this->remap_sound_for_area(0x40039E13), this, &position, 0, 0);
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 240);
     }
 }
 
@@ -764,7 +764,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
         state_timer = (state_timer + 1);
         switch (step) {
         case 0:
-            if ((s32) state_timer > 0x14) {
+            if ((s32) state_timer > 20) {
                 step = 1;
                 this->requested_action = 3;
                 play_sound_effect(this->remap_sound_for_area(0x40039B14), &position, 0, 0);
@@ -891,7 +891,7 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
                 state_timer = 2;
             } else {
                 step = step + 1;
-                if (step >= 0x3C) {
+                if (step >= 60) {
                     state_timer = 1;
                     fade.reset_color();
                     flags = (s32) (flags | 2);
@@ -1169,7 +1169,7 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
                     }
                 }
             } else if (is_passing_frame(1.0f)) {
-                effect = (TParticleCtrl *)create_particle_emitter((&position), 0x211);
+                effect = (TParticleCtrl *)create_particle_emitter((&position), 529);
             }
             if (is_passing_frame(11.0f)) {
                 this->confuse_nearby_players();
@@ -1212,11 +1212,11 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
             VecCopy(&effect_position, &position);
             effect_position.y += 10.0f;
             if ((s32) game_difficulty_selection == 3) {
-                spawn_particle_effect(&effect_position, 0x21D);
-                spawn_particle_effect(&effect_position, 0x21E);
+                spawn_particle_effect(&effect_position, 541);
+                spawn_particle_effect(&effect_position, 542);
             } else {
-                spawn_particle_effect(&effect_position, 0x21B);
-                spawn_particle_effect(&effect_position, 0x21C);
+                spawn_particle_effect(&effect_position, 539);
+                spawn_particle_effect(&effect_position, 540);
             }
         }
         if (is_passing_frame(11.0f)) {
@@ -1298,16 +1298,16 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
             if (is_passing_frame(14.0f)) {
                 drained = drained_tp;
                 power = (f32) dell_biter_movement_params->tp_attack_power;
-                if (drained > 0x96) {
+                if (drained > 150) {
                     power *= 2.0f;
-                } else if (drained > 0x46) {
+                } else if (drained > 70) {
                     power *= 1.5f;
                 }
                 new TObjEneDellBiter_Eff_TpAbsorb1(this, this, &part_positions[0], target_angle, attack_history, power);
                 play_sound_effect(this->remap_sound_for_area(0x40039F17), &position, 0, 0);
             }
             if (is_passing_frame(1.0f)) {
-                spawn_particle_effect(&part_positions[0], 0x21F);
+                spawn_particle_effect(&part_positions[0], 543);
             }
             break;
         }

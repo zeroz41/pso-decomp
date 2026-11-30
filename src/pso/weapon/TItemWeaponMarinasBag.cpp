@@ -11,7 +11,7 @@ void TItemWeaponMarinasBag::emit_marker_effects() {
 
     if (is_mode_two_and_ready()) {
         get_joint_position(2, &pos);
-        spawn_particle_effect(&pos, 0x1BE);
+        spawn_particle_effect(&pos, 446);
     }
 }
 
@@ -19,7 +19,7 @@ void TItemWeaponMarinasBag::emit_marker_effects() {
 // marina_bag_start_regen before; vtable slot 57).
 void TItemWeaponMarinasBag::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
     }
 }
 

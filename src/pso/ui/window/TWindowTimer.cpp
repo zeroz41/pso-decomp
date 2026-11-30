@@ -68,11 +68,11 @@ void TWindowTimer::update_chat_parts() {
     const NJS_POINT2 *window_layout_position;
 
     if (this->flags & 1) {
-        window_layout_position = get_window_layout_position(0xA9);
+        window_layout_position = get_window_layout_position(169);
     } else if (TWindowSubShortMail::is_active() || is_com_card_active() || is_guild_card_receive_active()) {
-        window_layout_position = get_window_layout_position(0xA8);
+        window_layout_position = get_window_layout_position(168);
     } else {
-        window_layout_position = get_window_layout_position(0x22);
+        window_layout_position = get_window_layout_position(34);
     }
     copy_vec2(target_position, (void *)window_layout_position);
 }

@@ -58,7 +58,7 @@ void TObjButterflyLobby::init_params() {
     this->lift = 0.0f;
     this->flight_state = 0;
     this->rising = 0;
-    this->state_timer = 0x1E;
+    this->state_timer = 30;
     this->bob_phase = 0;
 }
 

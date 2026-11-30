@@ -248,7 +248,7 @@ struct WeaponRangeRecord {
 
 // The per-group range records, then the special ones the rules pick.
 struct WeaponRangeTable {
-    WeaponRangeRecord groups[0xAA];
+    WeaponRangeRecord groups[170];
     WeaponRangeRecord specials[6];
 };
 

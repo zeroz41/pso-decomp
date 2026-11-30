@@ -18,7 +18,7 @@ void TMapCsnCtrl::remove_group(CsnGroup *group) {
             CsnGroup **dst = p;
             s32 k;
             src = ++p;
-            for (k = i; k < 0x200; k++) {
+            for (k = i; k < 512; k++) {
                 *dst = *src++;
                 if (*++dst == NULL) {
                     return;

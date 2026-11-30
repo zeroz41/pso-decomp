@@ -135,17 +135,17 @@ Type3MotionView TBoss4Type3::anim_state_table[10] = {
     { 1, 0, 19, 84, 85 },
 };
 ModelNodePositionEntry boss4_type3_body_node_captures[7] = {
-    {0x38, {0.0f, 0.0f, 0.0f}},
-    {0x34, {0.0f, 0.0f, 0.0f}},
-    {0x35, {0.0f, 0.0f, 0.0f}},
-    {0x9, {0.0f, 0.0f, 0.0f}},
-    {0xA, {0.0f, 0.0f, 0.0f}},
-    {0x39, {0.0f, 0.0f, 0.0f}},
+    {56, {0.0f, 0.0f, 0.0f}},
+    {52, {0.0f, 0.0f, 0.0f}},
+    {53, {0.0f, 0.0f, 0.0f}},
+    {9, {0.0f, 0.0f, 0.0f}},
+    {10, {0.0f, 0.0f, 0.0f}},
+    {57, {0.0f, 0.0f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 ModelNodePositionEntry boss4_type3_wing_node_captures[3] = {
-    {0xB, {0.0f, 0.0f, 0.0f}},
-    {0xC, {0.0f, 0.0f, 0.0f}},
+    {11, {0.0f, 0.0f, 0.0f}},
+    {12, {0.0f, 0.0f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 Vec boss4_type3_start_position = {10000.0f, -10.0f, 0.0f};
@@ -201,7 +201,7 @@ void TObjBs4CutAtk::run_task() {
             DirectAttackPayload hit;
             attacker = (TObjBase *)m_up;
             hit.kind = 0;
-            hit.power = *(s16 *)register_boss(0x38);
+            hit.power = *(s16 *)register_boss(56);
             player->receive_direct_attack(attacker, hit, NULL, -1, -1);
         }
     }
@@ -236,10 +236,10 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x38), dispatch_shared_handler_b(0x38), register_object(0x38));
+    bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
     referenceHp = drained_hp = hp;
     register_by_id();
-    set_param(0x2F);
+    set_param(47);
     anim = 0;
     anim_looped = 0;
     anim_speed = 0.6f;
@@ -250,7 +250,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     set_motion_packed_rotation();
     body = get_bml_model(archive, boss4_type3_model_ids[0]);
     trail_samples[0] = new SampledMotionPoints(2, 3.0f, 9.0f, 0.6f);
-    trail_samples[0]->sample_two_nodes(body, get_bml_motion(archive, TBoss4Type3::anim_state_table[3].motions[0]), 0x16, 0x17);
+    trail_samples[0]->sample_two_nodes(body, get_bml_motion(archive, TBoss4Type3::anim_state_table[3].motions[0]), 22, 23);
     trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
     trail_samples[1] = new SampledMotionPoints(2, 3.0f, 9.0f, 0.6f);
     trail_samples[1]->sample_two_nodes(body, get_bml_motion(archive, TBoss4Type3::anim_state_table[4].motions[0]), 9, 10);
@@ -260,11 +260,11 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     node_tables.init(boss4_type3_model_node_specs, 2);
     prev_hp = hp;
     radius_shown = 0;
-    radius_hidden = dispatch_shared_handler_a(0x38)->values.integers[3];
+    radius_hidden = dispatch_shared_handler_a(56)->values.integers[3];
     fade = 1.0f;
     fade_timer = 0;
-    prev_node = 0x10;
-    node = 0x10;
+    prev_node = 16;
+    node = 16;
     prev_heading = 0;
     heading = 0;
     capture_target = NO_ENTITY_ID;
@@ -628,15 +628,15 @@ void TBoss4Type3::update_scale_sound() {
     } else {
         fade_timer++;
         t = fade_timer;
-        if (t < 0x78) {
+        if (t < 120) {
             fade = 1.0f;
-        } else if (t < 0x96) {
+        } else if (t < 150) {
             if ((fade += -0.033333335f) < 0.0f) {
                 fade = 0.0f;
             }
-        } else if (t < 0x10E) {
+        } else if (t < 270) {
             fade = 0.0f;
-        } else if (t < 0x12C) {
+        } else if (t < 300) {
             if ((fade += 0.033333335f) > 1.0f) {
                 fade = 1.0f;
             }
@@ -676,7 +676,7 @@ void TBoss4Type3::spawn_random_effect() {
     s32 sector;
 
     sector = (s32)(15.99f * random_ratio());
-    send_packed_action(0xF, sector, sector);
+    send_packed_action(15, sector, sector);
 }
 
 // Unpacks an action sent by send_action, send_attack_code or send_packed_action.
@@ -810,9 +810,9 @@ void TBoss4Type3::update_radar_markers() {
         c[i] = (u8)(radar_color >> sh);
         d = tgt - c[i];
         if (d > 0) {
-            if ((c[i] = c[i] + 0x10) > tgt) c[i] = tgt;
+            if ((c[i] = c[i] + 16) > tgt) c[i] = tgt;
         } else if (d < 0) {
-            if ((c[i] = c[i] - 0x10) < tgt) c[i] = tgt;
+            if ((c[i] = c[i] - 16) < tgt) c[i] = tgt;
         }
     }
     radar_color = c[0] | ((c[2] << 16) | 0xFF000000 | (c[1] << 8));
@@ -830,7 +830,7 @@ void TBoss4Type3::update_radar_markers() {
             f = vector_length(&v);
             if (!(f < 25.0f)) {
                 n = (s32)(f / 25.0f);
-                if (n > 0xE) n = 0xE;
+                if (n > 14) n = 14;
                 normalize_vector(&v);
                 v.x *= 25.0f;
                 v.z *= 25.0f;
@@ -873,7 +873,7 @@ void TBoss4Type3::handle_damage_taken() {
     dir.y *= 25.0f;
     dir.z *= 25.0f;
     for (i = 0; i < 8; i++) {
-        e = spawn_particle_effect(&pos, 0x38);
+        e = spawn_particle_effect(&pos, 56);
         if (e != 0) {
             e->set_flags(0x40);
         }
@@ -889,7 +889,7 @@ void TBoss4Type3::update_target_effect_timer() {
     s32 active;
 
     active = 1;
-    if (state == 0x10) {
+    if (state == 16) {
         active = 0;
     }
     if (is_split_screen()) {
@@ -906,7 +906,7 @@ void TBoss4Type3::update_target_effect_timer() {
     static s32 sound_frame = (s32)8.0f;
     frame = rumble_timer % 39;
     if (frame == 0) {
-        start_pad_rumble_client(0x60, 0xF, (s16)captured_player);
+        start_pad_rumble_client(0x60, 15, (s16)captured_player);
     }
     if (frame == sound_frame) {
         play_sound_effect(0x4003C133, 0, 0, 0);
@@ -955,7 +955,7 @@ void TBoss4Type3::advance_wait_next() {
 
 void TBoss4Type3::enter_dead() {
     anim_speed = 0.2f;
-    state_timer = 0x31;
+    state_timer = 49;
 }
 
 void TBoss4Type3::advance_dead() {  }
@@ -971,7 +971,7 @@ void TBoss4Type3::enter_cut() {
     trails[1]->clear_segments();
     set_anim_state(((state - 4) & 1) + 3);
     camera_mode = 0;
-    state_timer = 0x31;
+    state_timer = 49;
 }
 
 void TBoss4Type3::advance_cut() {
@@ -991,13 +991,13 @@ void TBoss4Type3::update_cut() {
     Vec seg[2];
     s32 side;
     Vec *e;
-    if (state_timer > 0x2A) {
-        move_ratio = 1.0f - ((state_timer - 0x2A) / 7.0f);
+    if (state_timer > 42) {
+        move_ratio = 1.0f - ((state_timer - 42) / 7.0f);
     } else {
         move_ratio = 1.0f;
     }
     interp_position_between_nodes();
-    if (state_timer == 0x28) {
+    if (state_timer == 40) {
         TObjBs4CutAtk::create(this, heading, (state - 4) & 1);
         play_sound_effect(0x4003B228, &position, 0, 1);
     }
@@ -1022,11 +1022,11 @@ void TBoss4Type3::update_cut() {
 
 void TBoss4Type3::enter_go_up() {
     prev_node = node;
-    node = 0x11;
+    node = 17;
     prev_heading = heading;
     play_sound_effect(0x4003B031, &position, 0, 1);
     camera_mode = 1;
-    state_timer = 0x31;
+    state_timer = 49;
 }
 
 void TBoss4Type3::advance_go_up() {
@@ -1039,7 +1039,7 @@ void TBoss4Type3::advance_go_up() {
             if (id != NO_ENTITY_ID) {
                 send_attack_code(11, id);
             } else {
-                send_action(0xC);
+                send_action(12);
             }
         }
     }
@@ -1055,15 +1055,15 @@ void TBoss4Type3::update_go_up() {
 }
 
 void TBoss4Type3::enter_go_down() {
-    prev_node = 0x11;
-    node = 0x10;
+    prev_node = 17;
+    node = 16;
     prev_heading = heading;
     play_sound_effect(0x4003B032, &position, 0, 1);
     if (captured_player == NO_ENTITY_ID) {
         play_sound_effect(0x4003C62D, 0, 0, 0);
     }
     camera_mode = 0;
-    state_timer = 0x31;
+    state_timer = 49;
 }
 
 void TBoss4Type3::advance_go_down() {
@@ -1092,11 +1092,11 @@ void TBoss4Type3::update_go_down() {
 }
 
 void TBoss4Type3::enter_homing() {
-    node = 0x11;
-    prev_node = 0x11;
+    node = 17;
+    prev_node = 17;
     prev_heading = heading;
     camera_mode = 1;
-    state_timer = 0xC4;
+    state_timer = 196;
 }
 
 void TBoss4Type3::advance_homing() {
@@ -1121,17 +1121,17 @@ void TBoss4Type3::update_homing() {
         set_action_from_table(1);
         return;
     }
-    if (state_timer > 0x93) {
+    if (state_timer > 147) {
         turn_toward_player(id);
-    } else if (state_timer == 0x93) {
-        if ((effect_parts[8] = create_particle_emitter(a, 0xF7)) != 0) {
+    } else if (state_timer == 147) {
+        if ((effect_parts[8] = create_particle_emitter(a, 247)) != 0) {
             effect_parts[8]->set_flags(0x40);
         }
-        if ((effect_parts[9] = create_particle_emitter(b, 0xF7)) != 0) {
+        if ((effect_parts[9] = create_particle_emitter(b, 247)) != 0) {
             effect_parts[9]->set_flags(0x40);
         }
         set_anim_state(6);
-    } else if (state_timer == 0x75) {
+    } else if (state_timer == 117) {
         if (effect_parts[8] != 0) {
             TParticleCtrl::release(effect_parts[8]);
             effect_parts[8] = 0;
@@ -1142,15 +1142,15 @@ void TBoss4Type3::update_homing() {
         }
         camera_mode = 0;
     }
-    n = dispatch_shared_handler_a(0x38)->values.integers[2];
+    n = dispatch_shared_handler_a(56)->values.integers[2];
     if (n < 1 || n > 8) {
         n = 4;
     }
-    step = 0x42 / n;
+    step = 66 / n;
     if (step < 1) {
         step = 1;
     }
-    v = 0x75;
+    v = 117;
     for (i = 0; i < n; i++) {
         if (state_timer == v) {
             create_horming(this, a, capture_target);
@@ -1172,11 +1172,11 @@ void TBoss4Type3::update_homing() {
 }
 
 void TBoss4Type3::enter_light_magic() {
-    node = 0x11;
-    prev_node = 0x11;
+    node = 17;
+    prev_node = 17;
     prev_heading = heading;
     camera_mode = 1;
-    state_timer = 0x93;
+    state_timer = 147;
 }
 
 void TBoss4Type3::advance_light_magic() {
@@ -1191,17 +1191,17 @@ void TBoss4Type3::update_light_magic() {
     Vec *origin;
     s32 i;
     origin = &node_positions[0][4];
-    if (state_timer == 0x62) {
+    if (state_timer == 98) {
         set_anim_state(7);
     }
-    if (state_timer == 0x49) {
-        p = spawn_particle_effect(origin, 0x133);
+    if (state_timer == 73) {
+        p = spawn_particle_effect(origin, 307);
         if (p != 0) {
             p->set_flags(0x40);
         }
     }
-    if (state_timer == 0x45) {
-        level = dispatch_shared_handler_a(0x38)->values.integers[0];
+    if (state_timer == 69) {
+        level = dispatch_shared_handler_a(56)->values.integers[0];
         for (i = 0; i < 4; i++) {
             if (is_player_in_boss_area(i)) {
                 TargetCursorList targets;
@@ -1212,7 +1212,7 @@ void TBoss4Type3::update_light_magic() {
                 TTecGrants::create(this, origin, &targets, level);
             }
         }
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
     if (--state_timer < 0) {
         set_action_from_table(1);
@@ -1220,12 +1220,12 @@ void TBoss4Type3::update_light_magic() {
 }
 
 void TBoss4Type3::enter_dark_magic() {
-    node = 0x11;
-    prev_node = 0x11;
+    node = 17;
+    prev_node = 17;
     prev_heading = heading;
     play_sound_effect(0x4003B238, 0, 0, 0);
     camera_mode = 1;
-    state_timer = 0x62;
+    state_timer = 98;
 }
 
 void TBoss4Type3::advance_dark_magic() {
@@ -1243,8 +1243,8 @@ void TBoss4Type3::update_dark_magic() {
     s32 level;
     s32 i;
     f32 s;
-    if (state_timer == 0x46) {
-        level = dispatch_shared_handler_a(0x38)->values.integers[1];
+    if (state_timer == 70) {
+        level = dispatch_shared_handler_a(56)->values.integers[1];
         for (i = 0; i < TLobby::get_game_mode(); i++) {
             player = get_player_by_client_id(i);
             if (is_player_in_boss_area(i)) {
@@ -1264,7 +1264,7 @@ void TBoss4Type3::update_dark_magic() {
                 TTecMegid::create(this, &v, target, level);
             }
         }
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
     if (--state_timer < 0) {
         set_action_from_table(1);
@@ -1275,7 +1275,7 @@ void TBoss4Type3::update_dark_magic() {
 void TBoss4Type3::enter_capture() {
     play_sound_effect(0x4003C12B, 0, 0, 0);
     camera_mode = 0;
-    state_timer = 0x62;
+    state_timer = 98;
 }
 
 void TBoss4Type3::advance_capture() {
@@ -1311,19 +1311,19 @@ void TBoss4Type3::update_capture() {
         VecCopy(&v, &p->body_center);
     }
     turn_toward_player(capture_target);
-    if (state_timer == 0x31) {
+    if (state_timer == 49) {
         play_sound_effect(0x4003AA2E, 0, 0, 0);
-        start_pad_rumble_client(0xC0, 0xF, (s16)capture_target);
+        start_pad_rumble_client(0xC0, 15, (s16)capture_target);
         set_anim_state(5);
     }
     pos = &node_positions[0][4];
-    if (state_timer < 0x12) {
+    if (state_timer < 18) {
         if (effect_parts[10] != NULL) {
             TParticleCtrl::release(effect_parts[10]);
             effect_parts[10] = NULL;
         }
-    } else if (state_timer <= 0x21 && effect_parts[10] == 0) {
-        h = create_particle_emitter(pos, 0x142);
+    } else if (state_timer <= 33 && effect_parts[10] == 0) {
+        h = create_particle_emitter(pos, 322);
         effect_parts[10] = h;
         if (h != 0) {
             effect_parts[10]->set_flags(0x40);
@@ -1332,11 +1332,11 @@ void TBoss4Type3::update_capture() {
     if (effect_parts[10] != NULL) {
         effect_parts[10]->set_position(pos);
     }
-    if (state_timer == 0x21) {
+    if (state_timer == 33) {
         create_yutai(this, 0, capture_target);
     }
-    if (state_timer == 0x1C) {
-        h = spawn_particle_effect(&v, 0x38);
+    if (state_timer == 28) {
+        h = spawn_particle_effect(&v, 56);
         if (h != 0) {
             h->set_flags(0x40);
         }
@@ -1351,16 +1351,16 @@ void TBoss4Type3::update_capture() {
             TParticleCtrl::release(effect_parts[12]);
             effect_parts[12] = NULL;
         }
-    } else if (state_timer <= 0x12) {
+    } else if (state_timer <= 18) {
         if (effect_parts[11] == 0) {
-            h = create_particle_emitter(pos, 0xEA);
+            h = create_particle_emitter(pos, 234);
             effect_parts[11] = h;
             if (h != 0) {
                 effect_parts[11]->set_flags(0x40);
             }
         }
         if (effect_parts[12] == 0) {
-            h = create_particle_emitter(pos, 0x139);
+            h = create_particle_emitter(pos, 313);
             effect_parts[12] = h;
             if (h != 0) {
                 effect_parts[12]->set_flags(0x40);
@@ -1402,8 +1402,8 @@ void TBoss4Type3::advance_bura() {
 }
 
 void TBoss4Type3::update_bura() {
-    if (state_timer > 0x48) {
-        move_ratio = 1.0f - (state_timer - 0x48) / 75.0f;
+    if (state_timer > 72) {
+        move_ratio = 1.0f - (state_timer - 72) / 75.0f;
     } else {
         move_ratio = 1.0f;
     }
@@ -1417,7 +1417,7 @@ void TBoss4Type3::update_bura() {
 void TBoss4Type3::enter_libera() {
     create_yutai(this, 1, captured_player);
     camera_mode = 0;
-    state_timer = 0x62;
+    state_timer = 98;
 }
 
 void TBoss4Type3::advance_libera() {

@@ -31,9 +31,9 @@
 
 const char *TObjDFDemo4::name = "TObjDFDemo4";
 // The motions of the afterimage and body models.
-s32 df_demo4_zanzo_motion_ids[2] = {0x12, 0x11};
-s32 df_demo4_body_motion_ids[3] = {0x20, 0x21, 0x22};
-ModelNodePositionEntry df_demo4_node_capture_entries[3] = {{0x34}, {0x35}, {-1}};
+s32 df_demo4_zanzo_motion_ids[2] = {18, 17};
+s32 df_demo4_body_motion_ids[3] = {32, 33, 34};
+ModelNodePositionEntry df_demo4_node_capture_entries[3] = {{52}, {53}, {-1}};
 
 TObjDFDemo4 *TObjDFDemo4::create(TObject *parent, const Vec *position, s32 angle) {
     return new TObjDFDemo4(parent, position, angle);
@@ -41,7 +41,7 @@ TObjDFDemo4 *TObjDFDemo4::create(TObject *parent, const Vec *position, s32 angle
 
 // The nodes ModelNodeTables::init builds the strips on.
 inline const ModelNodeSpec *strip_nodes() {
-    static const ModelNodeSpec df_demo4_strip_nodes[2] = {{0xC, 0x4A, 1}, {0xE, 0x4A, 1}};
+    static const ModelNodeSpec df_demo4_strip_nodes[2] = {{12, 74, 1}, {14, 74, 1}};
     return df_demo4_strip_nodes;
 }
 // The intro camera: its playback and angles (the yaw is the object's).
@@ -108,34 +108,34 @@ TObjDFDemo4::~TObjDFDemo4() {
 
 void TObjDFDemo4::run_task() {
     TParticleCtrl *fx;
-    if (timer <= 0x3C && (fx = spawn_particle_effect(&pos, 0x14E)) != NULL) {
+    if (timer <= 60 && (fx = spawn_particle_effect(&pos, 334)) != NULL) {
         fx->set_flags(0x40);
     }
-    if (timer == 0x44) {
-        if ((fx = spawn_particle_effect(&pos, 0x17B)) != NULL) {
+    if (timer == 68) {
+        if ((fx = spawn_particle_effect(&pos, 379)) != NULL) {
             fx->set_flags(0x40);
         }
-        if ((fx = spawn_particle_effect(&pos, 0x17C)) != NULL) {
+        if ((fx = spawn_particle_effect(&pos, 380)) != NULL) {
             fx->set_flags(0x40);
         }
     }
-    if (timer == 0x48) {
-        if ((fx = spawn_particle_effect(&pos, 0x17A)) != NULL) {
+    if (timer == 72) {
+        if ((fx = spawn_particle_effect(&pos, 378)) != NULL) {
             fx->set_flags(0x40);
         }
         play_sound_effect(0x40039E09, &pos, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
-    if (timer == 0x72) {
+    if (timer == 114) {
         play_sound_effect(0x4003B227, &pos, 0, 1);
     }
-    if (timer >= 0xAA) {
+    if (timer >= 170) {
         TParticleCtrl **p = &particle_emitters[0];
         s32 i;
         for (i = 0; i < 2; i++) {
             Vec *v = &node_positions[i];
             if (*p == NULL) {
-                *p = create_particle_emitter(v, 0x147);
+                *p = create_particle_emitter(v, 327);
                 if (*p != NULL) {
                     (*p)->set_flags(0x40);
                 }
@@ -145,7 +145,7 @@ void TObjDFDemo4::run_task() {
             p = &particle_emitters[1];
         }
     }
-    if (timer == 0x72) {
+    if (timer == 114) {
         Vec p = {10000.0f, -10.0f, 0.0f};
         Angle3 angles = {0, 0, 0};
         VecCopy(&pos, &p);
@@ -156,7 +156,7 @@ void TObjDFDemo4::run_task() {
         frame = 119.0f;
     }
     node_tables.scroll_strips();
-    if (++timer >= 0xF0) {
+    if (++timer >= 240) {
         queue_destruction();
     }
 }
@@ -170,11 +170,11 @@ void TObjDFDemo4::draw_zanzo_parts() {
     f32 alpha;
     s32 i;
     alpha = 1.0f;
-    if (timer > 0x4C) {
+    if (timer > 76) {
         return;
     }
-    if (timer > 0x44) {
-        alpha = (f32)(0x4C - timer) / 8.0f;
+    if (timer > 68) {
+        alpha = (f32)(76 - timer) / 8.0f;
     }
     if (alpha < 1.0f) {
         begin_alpha_blend(alpha);
@@ -196,7 +196,7 @@ void TObjDFDemo4::draw_zanzo_parts() {
 
 void TObjDFDemo4::draw_body_parts() {
     s32 i;
-    if (timer >= 0x44) {
+    if (timer >= 68) {
         push_matrix();
         set_motion_packed_rotation();
         post_translate_matrix(&pos.x);

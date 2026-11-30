@@ -352,7 +352,7 @@ void draw_creation_ruler_lines(f32 fade) {
     d.col = colors;
     d.tex = NULL;
     d.num = 32;
-    draw_line_list(&d, 0x10, 5);
+    draw_line_list(&d, 16, 5);
     c = (u32)(64.0f * fade) | 0x40400000 | 0x4000;
     creation_ruler_line_colors[0] = creation_ruler_line_colors[1] = c;
     draw_tri_fan_3d(&creation_ruler_line_desc, 4, 7);

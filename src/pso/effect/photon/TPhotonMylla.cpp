@@ -87,14 +87,14 @@ void TPhotonMylla::run_task() {
     Vec strike_pos;
     f32 alpha;
     TObjCollidable *owner_object;
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&square_pos, &owner_object->position);
         }
         square_pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 5, &square_pos, 0xAA, 0.5f);
+        new TPhotonMagicSquare(this, 5, &square_pos, 170, 0.5f);
     }
     if ((100.0f == (f32)frame) && (requested_action == 1)) {
         begin_photon_summon_camera(3);
@@ -106,7 +106,7 @@ void TPhotonMylla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     frame = frame + 1;
     if (118.0f == (f32)frame) {
@@ -115,8 +115,8 @@ void TPhotonMylla::run_task() {
             VecCopy(&first_flash_pos, &owner_object->position);
         }
         first_flash_pos.y += 45.0f;
-        spawn_particle_effect(&first_flash_pos, 0x174);
-        spawn_particle_effect(&first_flash_pos, 0x175);
+        spawn_particle_effect(&first_flash_pos, 372);
+        spawn_particle_effect(&first_flash_pos, 373);
     }
     if (120.0f == (f32)frame) {
         owner_object = find_entity_by_id(owner_id);
@@ -124,7 +124,7 @@ void TPhotonMylla::run_task() {
             VecCopy(&second_flash_pos, &owner_object->position);
         }
         second_flash_pos.y += 45.0f;
-        spawn_particle_effect(&second_flash_pos, 0x169);
+        spawn_particle_effect(&second_flash_pos, 361);
     }
     if (122.0f == (f32)frame) {
         owner_object = find_entity_by_id(owner_id);
@@ -132,7 +132,7 @@ void TPhotonMylla::run_task() {
             VecCopy(&strike_pos, &owner_object->position);
         }
         strike_pos.y += 45.0f;
-        spawn_particle_effect(&strike_pos, 0x169);
+        spawn_particle_effect(&strike_pos, 361);
         if (owner_object != NULL) {
             queue_photon_blast_hit(owner_object->get_entity_id(), 5, 0, power);
         }
@@ -225,7 +225,7 @@ TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
             VecCopy(&pos, &owner_object->position);
         }
         pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 5, &pos, 0xAA, 0.5f);
+        new TPhotonMagicSquare(this, 5, &pos, 170, 0.5f);
         spawn_photon_blast_attachment_effects(5);
         play_cue_stream_file("maila2.adx");
     } else {

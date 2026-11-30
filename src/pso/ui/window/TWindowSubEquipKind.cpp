@@ -183,7 +183,7 @@ void TWindowMenuIconLine::fill_trade_item_list(TradeItemEntry *entries) {
             }
             i++;
             p++;
-        } while (i < 0x1F);
+        } while (i < 31);
         if (entry_count <= 0) {
             add_list_entry(-1);
         }
@@ -192,7 +192,7 @@ void TWindowMenuIconLine::fill_trade_item_list(TradeItemEntry *entries) {
 }
 
 void TWindowMenuIconLine::build_usable_item_list() {
-    s32 list[0x20];
+    s32 list[32];
     TItem *item;
     u32 i;
     u32 count;
@@ -329,7 +329,7 @@ void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
 }
 
 void TWindowMenuIconLine::populate_judgment_item_list() {
-    s32 list[0x20];
+    s32 list[32];
     TItem *item;
     u32 i;
     u32 count;
@@ -351,7 +351,7 @@ void TWindowMenuIconLine::populate_judgment_item_list() {
 }
 
 TWindowSubEquipKind *create_equip_kind_window(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
-    set_menu_icon_line_params(size, 0x1F);
+    set_menu_icon_line_params(size, 31);
     return new TWindowSubEquipKind((u8 *)position, client);
 }
 
@@ -386,7 +386,7 @@ void TWindowSubEquipKind::run_task() {
 
 TWindowSubEquipKind::~TWindowSubEquipKind() {}
 
-TWindowSubEquipKind::TWindowSubEquipKind(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 0x1F, client) {
+TWindowSubEquipKind::TWindowSubEquipKind(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 31, client) {
     m_name = TWindowSubEquipKind::class_name;
     create_menu_scroll_bar();
     trade_state = 4;

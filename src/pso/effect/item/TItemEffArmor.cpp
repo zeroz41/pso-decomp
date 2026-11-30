@@ -43,8 +43,8 @@ void TObjPlayer::spawn_appearance_effect(u16 client) {
             Vec upper;
             Vec lower;
             f32 scale;
-            player->get_anim_node_position(0x28, &upper);
-            player->get_anim_node_position(0x1B, &lower);
+            player->get_anim_node_position(40, &upper);
+            player->get_anim_node_position(27, &lower);
             scale = 1.2f * (xyz_distance(&upper, &lower) / 20.0f);
             new TItemEffArmor(player, scale, proportions);
             play_sound_effect(0x4000B20A, &player->position, 0, 0);
@@ -63,11 +63,11 @@ TItemEffArmor::TItemEffArmor(TObjPlayer *owner, f32 scale, f32 rise) : TObject(t
     light_level = default_scene_light_config.ambient;
     light_intensity = default_scene_light_config.intensity;
     light_step = (1.0f - light_level) / 14.5f;
-    particle = create_particle_emitter(&this->owner->position, 0x1BA);
+    particle = create_particle_emitter(&this->owner->position, 442);
     copy_argb(&color, (NJS_ARGB *)&armor_glow_color);
     {
         Vec up = { 0.0f, 1.0f, 0.0f };
-        new TActorLight(0.2f, (NJS_ARGB *)&armor_glow_color, &up, 0x3A, owner, tl_07);
+        new TActorLight(0.2f, (NJS_ARGB *)&armor_glow_color, &up, 58, owner, tl_07);
     }
 }
 
@@ -128,7 +128,7 @@ void TItemEffArmorPulse::run_task() {
         if (player != NULL) {
             if (is_item_area_enabled(player->get_area()) == 1) {
                 if (is_opposite_sex_player_near(player->get_entity_id())) {
-                    spawn_particle_effect(&player->body_center, 0x1BE);
+                    spawn_particle_effect(&player->body_center, 446);
                 }
             }
         }

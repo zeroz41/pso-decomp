@@ -16,7 +16,7 @@ SvmMessageSlot svm_message_slot;
 SvmTransitionSlot svm_unlock_slot;
 SvmTransitionSlot svm_lock_slot;
 u32 worker_callback_slots[8];
-char svm_callback_message_buffer[0x100];
+char svm_callback_message_buffer[256];
 }
 
 SvmTransitionSlot svm_callback_single_table[7];

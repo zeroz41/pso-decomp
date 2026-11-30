@@ -131,8 +131,8 @@ TChCrEffFade::TChCrEffFade(s32 new_step, s32 new_length, s32 unused) : TObject(t
     len = length;
     if (len < 4) {
         length = 4;
-    } else if (len > 0x1C2) {
-        length = 0x1C2;
+    } else if (len > 450) {
+        length = 450;
     }
     direction = step;
     if (direction == 1) {

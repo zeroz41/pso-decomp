@@ -493,7 +493,7 @@ void init_item_drop_rng(void) {
     item_drop_rng = new SubtractiveRng(item_drop_server_seed);
     EventShuffleTable *table = static_cast<EventShuffleTable *>(::operator new(sizeof(EventShuffleTable)));
     if (table != NULL) {
-        table = construct_event_shuffle_table(table, 0x20);
+        table = construct_event_shuffle_table(table, 32);
     }
     challenge_event_shuffle = table;
 }
@@ -744,7 +744,7 @@ void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
 int TLobby::rebuild_entry() { return clear_record_flags_a(); }
 
 s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
-    char buf[0x28];
+    char buf[40];
     const char *filename;
     s32 size;
     EnemySetRecord *p;
@@ -803,7 +803,7 @@ int TLobby::init_sub_state() { return clear_record_flags_b(); }
 
 
 s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
-    char name[0x20];
+    char name[32];
     MapSetVariant *subs;
     MapSetEntry *items;
     const char *filename;
@@ -920,7 +920,7 @@ void clear_map_set_data(void) {
     map_set_enemy_id_counter = 0;
     map_set_file_buffer_size = 0;
     const char *name = (const char *)get_player_name_copy_buffer();
-    if (strncmp(name, "SET", 0x10) == 0) {
+    if (strncmp(name, "SET", 16) == 0) {
         copy_name("..");
     }
 }

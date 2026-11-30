@@ -58,7 +58,7 @@ void draw_window_scrollbar(const WindowScrollBar *scroll, WindowDrawContext *con
     q.v1 = 0.25f;
     context->transform_quad(&q);
     draw_textured_quad_at_depth(&q.x0, depth);
-    set_constant_material_color(calc_pulse_flash_color(0x86, 0xFF, 0x41, scroll->frame, 0x1C2, 0x12C, 0x13B, 0x14A));
+    set_constant_material_color(calc_pulse_flash_color(0x86, 0xFF, 0x41, scroll->frame, 450, 300, 315, 330));
     depth = -1.0f / (0.1495f + context->depth);
     t = context->h;
     if (t >= 35.0f) {

@@ -44,7 +44,7 @@ void update_network_info_load(void) {
     NetworkInfoLoadState *s;
     u32 crc;
     u32 sum;
-    u8 key[0x10];
+    u8 key[16];
     s = &network_info_load_state;
     switch (s->phase) {
     case 3:
@@ -510,8 +510,8 @@ u32 crc32_table[256] = {
 
 u8 network_info_payload_buffer[0x23C0];
 NetworkInfoLoadState network_info_load_state;
-u8 network_info_trailer_buffer[0x400];
-u8 network_info_trailer_backup[0x404];
+u8 network_info_trailer_buffer[1024];
+u8 network_info_trailer_backup[1028];
 LAYOUT_ASSERT(NetworkInfoPayloadBufferExtent, sizeof(network_info_payload_buffer) == 0x23C0);
 LAYOUT_ASSERT(NetworkInfoTrailerExtent, sizeof(network_info_trailer_buffer) == 0x400);
 LAYOUT_ASSERT(NetworkInfoTrailerBackupExtent, sizeof(network_info_trailer_backup) == 0x404);

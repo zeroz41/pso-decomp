@@ -47,7 +47,7 @@ s32 TObjEneDarkGunCenter::all_gunners_landed() {
 
 void TObjEneDarkGunCenter::hide_gunners() {
     s32 i;
-    state_timer = 0x78;
+    state_timer = 120;
     state = 6;
     for (i = 0; i < gunner_count; i++) {
         TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
@@ -59,7 +59,7 @@ void TObjEneDarkGunCenter::hide_gunners() {
 
 void TObjEneDarkGunCenter::start_gunners_attack() {
     s32 i;
-    state_timer = 0x1a4;
+    state_timer = 420;
     state = 5;
     for (i = 0; i < gunner_count; i++) {
         TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
@@ -77,7 +77,7 @@ void TObjEneDarkGunCenter::move_gunners() {
             gunner->start_move();
         }
     }
-    state_timer = 0x78;
+    state_timer = 120;
     state = 4;
 }
 
@@ -163,7 +163,7 @@ TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_
     VecCopy(&body_center, &position);
     actorFlags = actorFlags | 0x06000000 | 0x800;
     state = 0;
-    set_param(0x22);
+    set_param(34);
     selected_gunner = -1;
     gunner_count = 0;
     for (i = 0; i < ARRAY_COUNT(gunner_ids); i++) {
@@ -196,7 +196,7 @@ void TObjEneDarkGunCenter::run_task() {
     gather_gunners();
     switch (state) {
     case 0:
-        if (is_actor_cadence_frame(0x1e)) {
+        if (is_actor_cadence_frame(30)) {
             id = find_nearest_visible_player(this, NULL, 1000.0f);
             if (id != NO_ENTITY_ID) {
                 target = get_player_by_client_id(id);
@@ -209,7 +209,7 @@ void TObjEneDarkGunCenter::run_task() {
                     }
                     ang += ANGLE_DEGREES(30);
                 }
-                state_timer = 0x5a;
+                state_timer = 90;
                 state = 1;
             } else {
                 send_gunners_home();
@@ -220,7 +220,7 @@ void TObjEneDarkGunCenter::run_task() {
         state_timer--;
         if (state_timer <= 0) {
             move_gunners();
-            state_timer = 0xd2;
+            state_timer = 210;
             state = 2;
         }
         break;
@@ -260,16 +260,16 @@ void TObjEneDarkGunCenter::run_task() {
     t = despawn_timer;
     if (t < 0) {
         if (gunner_count > 0) {
-            despawn_timer = 0x5a;
+            despawn_timer = 90;
         } else {
             despawn_timer = t - 1;
             if ((f32)(t - 1) <= -30.0f) {
-                despawn_timer = 0x5a;
+                despawn_timer = 90;
             }
         }
     } else {
         if (gunner_count > 0) {
-            despawn_timer = 0x5a;
+            despawn_timer = 90;
         } else if ((despawn_timer = t - 1) <= 0) {
             send_entity_set_flags();
             queue_destruction();

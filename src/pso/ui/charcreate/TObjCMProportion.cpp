@@ -111,13 +111,13 @@ void TObjCMProportion::poll_pad_buttons() {
     old = creation_input_state.held_buttons;
     creation_input_state.held_buttons = get_creation_pad()->held;
     if (!(creation_input_state.held_buttons & 0xF0)) {
-        if (get_creation_pad()->stickX < -0x73) {
+        if (get_creation_pad()->stickX < -115) {
             creation_input_state.held_buttons |= 0x40;
-        } else if (get_creation_pad()->stickX > 0x73) {
+        } else if (get_creation_pad()->stickX > 115) {
             creation_input_state.held_buttons |= 0x80;
-        } else if (get_creation_pad()->stickY < -0x73) {
+        } else if (get_creation_pad()->stickY < -115) {
             creation_input_state.held_buttons |= 0x10;
-        } else if (get_creation_pad()->stickY > 0x73) {
+        } else if (get_creation_pad()->stickY > 115) {
             creation_input_state.held_buttons |= 0x20;
         } else {
             for (i = 0; i < ARRAY_COUNT(cm_proportion_pad_button_masks); i++) {

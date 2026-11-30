@@ -23,7 +23,7 @@ void TWindowSubTradeMessage::show_message(const char* text) {
 
 TWindowMessage* TWindowSubTradeMessage::create_message_window(const char* text) {
     TWindowMessage* window;
-    window=TWindowMessage::create(get_window_layout_position(0x5B),trade_message_window_dimensions,1,playerIndex);
+    window=TWindowMessage::create(get_window_layout_position(91),trade_message_window_dimensions,1,playerIndex);
     window->append_line(text, 0x82);
     return window;
 }

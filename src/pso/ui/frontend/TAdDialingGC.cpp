@@ -135,9 +135,9 @@ void draw_dialing_rectangle(const NJS_POINT2 *origin, const NJS_POINT2 *size) {
 void dialing_render_stub(TAdDialingGC *) {}
 
 void TAdDialingGC::draw_dialing_status() {
-    char a[0x20];
-    char c[0x100];
-    char b[0x100];
+    char a[32];
+    char c[256];
+    char b[256];
     if (read_dial_prefix(a) == 0) {
         a[0] = 0;
     }
@@ -161,16 +161,16 @@ void TAdDialingGC::update_status_display() {
         TAdDialingGC::update_dialing_display(9);
         return;
     case 3:
-        TAdDialingGC::update_dialing_display(0xA);
+        TAdDialingGC::update_dialing_display(10);
         return;
     case 4:
-        TAdDialingGC::update_dialing_display(0xC);
+        TAdDialingGC::update_dialing_display(12);
         return;
     case 5:
-        TAdDialingGC::update_dialing_display(0xB);
+        TAdDialingGC::update_dialing_display(11);
         return;
     case 6:
-        TAdDialingGC::update_dialing_display(0xD);
+        TAdDialingGC::update_dialing_display(13);
         return;
     case 7:
         TAdDialingGC::update_dialing_display(6);
@@ -179,13 +179,13 @@ void TAdDialingGC::update_status_display() {
         TAdDialingGC::update_dialing_display(5);
         return;
     case 8:
-        TAdDialingGC::update_dialing_display(0xF);
+        TAdDialingGC::update_dialing_display(15);
         return;
     case 9:
-        TAdDialingGC::update_dialing_display(0x10);
+        TAdDialingGC::update_dialing_display(16);
         return;
     case 10:
-        TAdDialingGC::update_dialing_display(0x10);
+        TAdDialingGC::update_dialing_display(16);
         return;
     case 0:
     case 11:
@@ -202,22 +202,22 @@ void TAdDialingGC::handle_state() {
 
     switch (this->status_code) {
     case 11:
-        TAdDialingGC::update_dialing_display(0x11);
+        TAdDialingGC::update_dialing_display(17);
         return;
     case 12:
-        TAdDialingGC::update_dialing_display(0x12);
+        TAdDialingGC::update_dialing_display(18);
         return;
     case 13:
-        TAdDialingGC::update_dialing_display(0x13);
+        TAdDialingGC::update_dialing_display(19);
         return;
     case 14:
         refresh_display();
         return;
     case 15:
-        TAdDialingGC::update_dialing_display(0x16);
+        TAdDialingGC::update_dialing_display(22);
         return;
     default:
-        TAdDialingGC::update_dialing_display(0x10);
+        TAdDialingGC::update_dialing_display(16);
         return;
     }
 }
@@ -225,25 +225,25 @@ void TAdDialingGC::handle_state() {
 void TAdDialingGC::update_status_message() {
     switch (this->status_code) {
     case 11:
-        TAdDialingGC::update_dialing_display(0x11);
+        TAdDialingGC::update_dialing_display(17);
         return;
     case 12:
-        TAdDialingGC::update_dialing_display(0x12);
+        TAdDialingGC::update_dialing_display(18);
         return;
     case 13:
-        TAdDialingGC::update_dialing_display(0x13);
+        TAdDialingGC::update_dialing_display(19);
         return;
     case 14:
         refresh_display();
         return;
     case 8:
-        TAdDialingGC::update_dialing_display(0xF);
+        TAdDialingGC::update_dialing_display(15);
         return;
     case 15:
-        TAdDialingGC::update_dialing_display(0x16);
+        TAdDialingGC::update_dialing_display(22);
         return;
     default:
-        TAdDialingGC::update_dialing_display(0x10);
+        TAdDialingGC::update_dialing_display(16);
         return;
     }
 }
@@ -302,7 +302,7 @@ void TAdDialingGC::show_guide_button() {
     if (!(this->dial_flags & 2)) {
         GuideButtonSpec spec;
         spec.kind = 1;
-        spec.label = get_localized_text_entry(0xF, 0x13);
+        spec.label = get_localized_text_entry(15, 19);
         spec.from.x = 485.0f;
         spec.to.x = 485.0f;
         spec.from.y = 421.0f;
@@ -319,7 +319,7 @@ void TAdDialingGC::update_state_display() {
             this->update_status_display();
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(0x14);
+            TAdDialingGC::update_dialing_display(20);
             break;
         case 6:
             TAdDialingGC::update_dialing_display(3);
@@ -334,7 +334,7 @@ void TAdDialingGC::update_state_display() {
     if (this->dial_step == 1) {
         switch (this->selection) {
         case 0:
-            TAdDialingGC::update_dialing_display(0x17);
+            TAdDialingGC::update_dialing_display(23);
             break;
         case 2:
             init_dialog();
@@ -344,11 +344,11 @@ void TAdDialingGC::update_state_display() {
             TAdDialingGC::update_dialing_display(2);
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(0x14);
+            TAdDialingGC::update_dialing_display(20);
             break;
         case 6:
         case 8:
-            TAdDialingGC::update_dialing_display(0x17);
+            TAdDialingGC::update_dialing_display(23);
             break;
         case 1: case 5: case 7:
             break;
@@ -380,7 +380,7 @@ void TAdDialingGC::spawn_title_screen() {
         if ((s32) this->dial_mode == 0) {
             new TAdTitleGC(this, 5);
         }
-        create_draw_line_ctrl(this, 0x11, 0.0f);
+        create_draw_line_ctrl(this, 17, 0.0f);
         this->dial_flags = (s32) (this->dial_flags | 1);
     }
 }
@@ -389,7 +389,7 @@ void TAdDialingGC::update_idle_dial_state() {
     switch (this->dial_step) {
     case 0:
         this->wait_frames++;
-        if ((s32) this->wait_frames > 0x5A) {
+        if ((s32) this->wait_frames > 90) {
             spawn_title_screen();
             show_guide_button();
             this->wait_frames = 0;
@@ -405,7 +405,7 @@ void TAdDialingGC::update_idle_dial_state() {
         switch (this->status_code) {
         case 16:
         case 0:
-            if ((s32) this->wait_frames > 0x5A) {
+            if ((s32) this->wait_frames > 90) {
                 this->dial_step = 3;
                 return;
             }

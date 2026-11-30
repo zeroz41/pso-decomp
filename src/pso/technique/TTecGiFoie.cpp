@@ -218,11 +218,11 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
             p = &gifoie_emitter_bands[this->band].rows[i];
             this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->center, &r, p->entry, (p->flags & 0x1000) ? (u16)0x2000 : (u16)0);
             if (this->band == 2) {
-                if (level >= 0xF && level < 0x19) {
+                if (level >= 15 && level < 25) {
                     if (i <= 1 && this->particles[i] != NULL) {
                         this->particles[i]->set_scale(1.3f, 1.3f);
                     }
-                } else if (level >= 0x19 && level < 0x1E) {
+                } else if (level >= 25 && level < 30) {
                     if (i <= 1 && this->particles[i] != NULL) {
                         this->particles[i]->set_scale(1.3f, 1.8f);
                     }

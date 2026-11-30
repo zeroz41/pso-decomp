@@ -133,7 +133,7 @@ f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
 #pragma push
 #pragma fp_contract on
 s32 TWindowKeyBoardSoft::calc_key_index(s32 col, s32 row) {
-    return col + (row * 0x10);
+    return col + (row * 16);
 }
 #pragma pop
 
@@ -865,7 +865,7 @@ void TWindowKeyBoardSoft::run_task() {
 TWindowKeyBoardSoft::~TWindowKeyBoardSoft() {}
 
 TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 client)
-    : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(0xBA)) {
+    : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(186)) {
     m_name = class_name;
     state_flags = 0;
     layout_page = 0;

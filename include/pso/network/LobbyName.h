@@ -4,7 +4,7 @@
 #include "types.h"
 
 // The lobby name the server sends (packet 0x8A) after start_lobby_name_request.
-extern char lobby_name[0x18];
+extern char lobby_name[24];
 void receive_lobby_name(char *name);
 void clear_lobby_name();
 s32 start_lobby_name_request();

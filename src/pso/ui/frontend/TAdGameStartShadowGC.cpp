@@ -32,14 +32,14 @@ void TAdGameStartShadowGC::run_task() {
 
     m_frame = (m_frame + 1);
     frame = m_frame;
-    if (frame < 0xA) {
+    if (frame < 10) {
         m_alpha = (m_alpha + 0x19);
         alpha = m_alpha;
         if (alpha > 0xFF) {
             alpha = 0xFF;
         }
         m_alpha = alpha;
-    } else if (frame > 0x1C) {
+    } else if (frame > 28) {
         m_alpha = (m_alpha - 0x19);
         faded = m_alpha;
         if (faded < 0) {
@@ -47,7 +47,7 @@ void TAdGameStartShadowGC::run_task() {
         }
         m_alpha = faded;
     }
-    m_color = (s32) ((m_alpha << 0x18) | 0xFF0000 | 0xFFFF);
+    m_color = (s32) ((m_alpha << 24) | 0xFF0000 | 0xFFFF);
 }
 TAdGameStartShadowGC::~TAdGameStartShadowGC() {}
 TAdGameStartShadowGC::TAdGameStartShadowGC(TObject *parent) : TObject(parent) {

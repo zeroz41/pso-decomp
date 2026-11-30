@@ -34,8 +34,8 @@ typedef struct BbaState {
 } BbaState;
 
 static BbaState bba_state;
-static u8 exi_dma_buffer[0x600];
-static u8 exi_dma_write_buffer[0xC00];
+static u8 exi_dma_buffer[1536];
+static u8 exi_dma_write_buffer[3072];
 
 void bba_send_dma_done(s32 chan, OSContext *ctx);
 
@@ -548,7 +548,7 @@ s32 init_bba_exi_adapter(s32 nego_mode) {
         OSRestoreInterrupts(level);
     }
     exi_send_started_flag = 0;
-    memset(&bba_state.rx_count, 0, 0x24);
+    memset(&bba_state.rx_count, 0, 36);
     exi_accepted_types = 0;
     exi_accepted_type_count = 0;
     exi_receive_alloc_callback = NULL;
@@ -596,8 +596,8 @@ void exi_start_send_dma(s32 chan, OSContext *ctx) {
     u8 pad[4];
     s32 cmd;
     if (EXILock(0, 2, exi_start_send_dma) != 0) {
-        if (exi_send_size < 0x3C) {
-            exi_send_size = 0x3C;
+        if (exi_send_size < 60) {
+            exi_send_size = 60;
         }
         exi_send_dma_length = exi_send_size & ~0x1F;
         exi_send_tail_length = exi_send_size - exi_send_dma_length;

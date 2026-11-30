@@ -310,7 +310,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     TRaderMapCore::view_mode = 0;
     map_angle = 0;
     TRaderMapCore::instance = this;
-    countdown = 0x3C;
+    countdown = 60;
     angle = 0;
     pulse_alpha = 0.0f;
     target_player = 0;
@@ -1014,7 +1014,7 @@ s32 minimap_render_dot(Vec *pos, s32 color, s16 kind, s32 flags) {
     Vec v;
     u8 pad[0x10];
     RadarDot *d;
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > 127) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1222,7 +1222,7 @@ void TRaderMapCore::free_heap() {
 
 void TRaderMapCore::free_map_data() {
     s32 i;
-    for (i = 0x11; i >= 0; i--) {
+    for (i = 17; i >= 0; i--) {
         if (((s16* *)&TRaderMapCore::floor_discovery_table)[i] != NULL) {
             TRaderMapCore::map_heap->heap_free(((s16* *)&TRaderMapCore::floor_discovery_table)[i]);
             ((s16* *)&TRaderMapCore::floor_discovery_table)[i] = NULL;
@@ -1298,7 +1298,7 @@ void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
         y = 240.0f - 0.5f * h;
         GXSetScissor((u32)(320.0f - 0.5f * w), y, w, h);
     } else {
-        GXSetScissor(0, 0, 0x280, 0x1E0);
+        GXSetScissor(0, 0, 640, 480);
     }
 }
 

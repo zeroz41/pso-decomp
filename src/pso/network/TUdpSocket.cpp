@@ -54,7 +54,7 @@ short TUdpSocket::send(u8 *data, size_t size) {
     src.family = 4;
     src.ipv4 = m_src_addr.addr;
     options.family = 4;
-    options.ipv4[0] = 0x78;
+    options.ipv4[0] = 120;
     options.ipv4[1] = 0;
     options.ipv4[2] = 0;
     buffer.buff = data;
@@ -76,7 +76,7 @@ short TUdpSocket::send(u8 *data) {
     src.family = 4;
     src.ipv4 = m_src_addr.addr;
     options.family = 4;
-    options.ipv4[0] = 0x78;
+    options.ipv4[0] = 120;
     options.ipv4[1] = 0;
     options.ipv4[2] = 0;
     buffer.buff = data;
@@ -87,9 +87,9 @@ short TUdpSocket::send(u8 *data) {
 }
 
 void TUdpSocket::close() {
-    if (m_sock_fd >= 0x400) {
+    if (m_sock_fd >= 1024) {
         udp_close(m_sock_fd);
-        udp_socket_slots[m_sock_fd - 0x400] = NULL;
+        udp_socket_slots[m_sock_fd - 1024] = NULL;
     }
 }
 
@@ -113,12 +113,12 @@ int TUdpSocket::open() {
     if (m_sock_fd < 0) {
         return -1;
     }
-    udp_socket_slots[m_sock_fd - 0x400] = this;
+    udp_socket_slots[m_sock_fd - 1024] = this;
     return m_sock_fd;
 }
 
 s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
-    int slot = event->socket - 0x400;
+    int slot = event->socket - 1024;
     TUdpSocket *socket = udp_socket_slots[slot];
     if (socket == NULL) {
         return 1;
@@ -126,7 +126,7 @@ s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
     if (received == 0) {
         event->buf = socket->m_packet_buffer;
         copy_udp_socket_event_record(&socket->m_event, (UdpSocketEventRecord *)event);
-        event->len = 0x800;
+        event->len = 2048;
     } else {
         socket->m_buffer_cleared = false;
         socket->m_buffer_offset = 0;

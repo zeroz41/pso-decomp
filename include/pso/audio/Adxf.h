@@ -42,7 +42,7 @@ struct AdxfPartitionInfo {
     u16 entry_count;
     s8 fe;
     u8 pad_f;
-    char name[0x100];
+    char name[256];
     s32 dir;
     u16 first_sector; // the first file's sector in the archive
     u16 sector_counts[1];

@@ -149,7 +149,7 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16
 #pragma pop
 
 WindowSpritePart *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
-    return (WindowSpritePart *)this->get_array_entry(sel + 0xD);
+    return (WindowSpritePart *)this->get_array_entry(sel + 13);
 }
 
 void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index) {
@@ -202,7 +202,7 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, Wi
 }
 
 WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
-    return (WindowSpritePart *)window->get_array_entry(sel + 0x1);
+    return (WindowSpritePart *)window->get_array_entry(sel + 1);
 }
 
 WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {

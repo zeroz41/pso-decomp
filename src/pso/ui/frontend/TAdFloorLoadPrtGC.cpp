@@ -67,7 +67,7 @@ TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
         VecCopy(&emitters[i].position, &floor_load_particle_positions[i]);
         copy_xyz(&emitters[i].angles, (void *)&TAdFloorLoadPrtGC::emitter_angles[i]);
         emitters[i].particle = (TObject *)create_particle_controller_with_angles(
-            &floor_load_particle_positions[i], const_cast<Angle3 *>(&TAdFloorLoadPrtGC::emitter_angles[i]), 0x65, 1, 0x40);
+            &floor_load_particle_positions[i], const_cast<Angle3 *>(&TAdFloorLoadPrtGC::emitter_angles[i]), 101, 1, 0x40);
     }
-    origin_particle = (TObject *)create_particle_controller_with_angles(origin_particle_position, const_cast<Angle3 *>(origin_particle_angles), 0x2F, 1, 0x40);
+    origin_particle = (TObject *)create_particle_controller_with_angles(origin_particle_position, const_cast<Angle3 *>(origin_particle_angles), 47, 1, 0x40);
 }

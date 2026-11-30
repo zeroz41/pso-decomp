@@ -145,7 +145,7 @@ void TObjCityMainWarpChallenge::run_task() {
 }
 
 void TObjCityMainWarpChallenge::render() {
-    if (dest_floor == 0xE) {
+    if (dest_floor == 14) {
         if (xz_distance_squared(&camera_ctrl_instance->pos, &this->position) > 160000.0f) {
             return;
         }
@@ -210,7 +210,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                this->yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(0x41), get_window_layout_position(0x36), 368.0f);
+                this->yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65), get_window_layout_position(54), 368.0f);
                 this->yes_no_window->set_menu_selected_index(1);
                 this->yes_no_window->set_choice_menu_flag70_bit10();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
@@ -223,7 +223,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                initialize_option_dialog(this->yes_no_window, TWindowSubStatusDisp::get_message_10(0x42), get_window_layout_position(0x36), 368.0f);
+                initialize_option_dialog(this->yes_no_window, TWindowSubStatusDisp::get_message_10(66), get_window_layout_position(54), 368.0f);
             }
         }
         break;
@@ -231,7 +231,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
     if (this->player_list_window == 0) {
         pos[0] = 229.0f;
         pos[1] = 104.0f;
-        this->player_list_window = create_check_box_window_for_local_client(get_window_layout_position(0x34), pos);
+        this->player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
         if (this->player_list_window != 0) {
             this->player_list_window->disable_input();
             this->player_list_window->set_close_flag();
@@ -386,7 +386,7 @@ void TObjCityMainWarpChallenge::update_warp_sequence() {
     s32 r;
     switch (this->state_step) {
     case 0:
-        this->warp_countdown = 0x12C;
+        this->warp_countdown = 300;
         play_sound_effect(0x40003205, &this->position, 0, 0);
         this->state_step = 1;
         this->model = city_common_model_archive->models[0].model;
@@ -428,7 +428,7 @@ void TObjCityMainWarpChallenge::update_area_transfer() {
 
     switch (state_step) {
     case 0:
-        state_timer = 0x96;
+        state_timer = 150;
         state_step = 1;
         state_flags |= 1;
         model = city_common_model_archive->models[0].model;
@@ -467,9 +467,9 @@ void TObjCityMainWarpChallenge::update_warp_window() {
     case 1:
         if (find_local_city_warp_player(this, warp_range) != NULL) {
             if (menu_window == NULL) {
-                menu_window = create_window_menu_default(get_window_layout_position(0x35), 7);
+                menu_window = create_window_menu_default(get_window_layout_position(53), 7);
                 if (menu_window != NULL) {
-                    menu_window->add_text_entry(TWindowSubStatusDisp::get_message_10(0x40), 0, 0, -1);
+                    menu_window->add_text_entry(TWindowSubStatusDisp::get_message_10(64), 0, 0, -1);
                     menu_window->disable_input();
                     menu_window->calc_window_size();
                     menu_window->align_menu_entry_positions();
@@ -526,7 +526,7 @@ void TObjCityMainWarpChallenge::trigger_warp_effect(s32 client) {
     if (player != NULL) {
         send_impose_hold(player, -1);
         obj_set_flag_20000(player);
-        this->warp_effect_timer = 0x12C;
+        this->warp_effect_timer = 300;
     }
 }
 

@@ -239,12 +239,12 @@ s32 TObjDoor::is_visible(f32 far_dist, f32 near_dist) {
 void TObjDoor::update_locked_pulse() {
     this->accentFrame += 2.0f;
     if (this->accentFrame > motion_table[1]->nbFrame - 1) this->accentFrame = 0.0f;
-    this->phase += 0x300;
+    this->phase += 768;
     this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
 }
 
 void TObjDoor::update_anim() {
-    this->phase += 0x300;
+    this->phase += 768;
     this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
 }
 
@@ -289,9 +289,9 @@ void TObjDoor::draw_locked() {
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xB);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 11);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xB);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 11);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -323,9 +323,9 @@ void TObjDoor::draw_closed() {
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -340,9 +340,9 @@ void TObjDoor::draw_closing() {
     draw_ginja_model_with_motion(model_resource_ptrs.body, motion_table[0], this->frame);
     begin_effect_render();
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -366,9 +366,9 @@ void TObjDoor::draw_opening() {
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -383,9 +383,9 @@ void TObjDoor::draw_model() {
     draw_ginja_model_with_motion(model_resource_ptrs.body, motion_table[0], this->frame);
     begin_effect_render();
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();

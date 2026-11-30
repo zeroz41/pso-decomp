@@ -58,7 +58,7 @@ inline QuestDownloadCachedNameNode *find_cached_name(char *buf, s16 len, QuestDo
 }
 
 void relocate_name_record(s32 id) {
-    char buf[0x50];
+    char buf[80];
     s32 unused[3];
     s16 page;
     int page_wide;
@@ -447,7 +447,7 @@ inline s32 read_cached_name_image(s32 handle, u8 *image) {
 s32 load_name_cache_image(void) {
     // Keep the decoded name at the retail stack offset.
     union {
-        char name[0x50];
+        char name[80];
         f64 alignment;
     } scratch;
     u8 *pageStart;
@@ -506,7 +506,7 @@ u8 *get_buffer_ptr(s32 id) {
 #pragma opt_common_subs off
 
 void rotate_cache_page(void) {
-    char name[0x50];
+    char name[80];
 
     size_t cacheAddress = (size_t)&name_cache_image;
     u8 *cacheBytes = reinterpret_cast<u8 *>(cacheAddress);

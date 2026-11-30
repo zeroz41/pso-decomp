@@ -79,8 +79,8 @@ void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollid
             nano_drago->trigger_hit_camera_shake(target);
         }
     }
-    spawn_particle_effect(&target->body_center, 0xFB);
-    spawn_particle_effect(&target->body_center, 0xFC);
+    spawn_particle_effect(&target->body_center, 251);
+    spawn_particle_effect(&target->body_center, 252);
 }
 
 s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
@@ -164,7 +164,7 @@ TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s
     if (this->trail != 0) {
         VecCopy(&trail_pos, &pos);
         snap_to_ground(&trail_pos);
-        trail_effect = spawn_continuous_particle_effect_with_flags(&trail_pos, 0xF9, 2);
+        trail_effect = spawn_continuous_particle_effect_with_flags(&trail_pos, 249, 2);
         trail_snap_timer = 0;
     } else {
         trail_effect = NULL;

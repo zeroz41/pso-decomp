@@ -45,7 +45,7 @@ s32 TObjFish::update_state() {
         case 0:
             if (!is_lobby_event_active()) {
                 school_state = 2;
-                this->state_timer = 0x28;
+                this->state_timer = 40;
             }
             goto Lend;
         case 2:

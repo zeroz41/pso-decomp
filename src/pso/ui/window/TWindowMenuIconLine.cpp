@@ -219,7 +219,7 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
             }
             if (value > 0) {
                 row = (ItemListRow *)get_array_entry(entry_count);
-                row->setup_stat_line(get_localized_text_entry(0x10, stat + 0x13), value, item);
+                row->setup_stat_line(get_localized_text_entry(16, stat + 19), value, item);
                 if ((gray_out != 0) && (!is_current_area_item_enabled() || is_boss_area())) {
                     row->flags |= 0x80;
                 }
@@ -260,17 +260,17 @@ void TWindowMenuIconLine::add_status_entry(s8 flags, const char *src, s32 item) 
 
     if (index < entry_capacity) {
         if (flags & 8) {
-            category_icon = 0xD;
+            category_icon = 13;
         } else if (flags & 4) {
-            category_icon = 0xF;
+            category_icon = 15;
         } else {
-            category_icon = 0x33;
+            category_icon = 51;
         }
         ItemListRow *row = static_cast<ItemListRow *>(get_array_entry(index));
         row->init_status_entry(category_icon, src, item);
         row->x = -18.0f;
         if (flags & 2) {
-            row->status_icon = 0xE;
+            row->status_icon = 14;
             row->flags |= 0x100;
         }
         ++entry_count;
@@ -525,7 +525,7 @@ void TWindowMenuIconLine::center_list_selection() {
 
     if ((this->scroll_bar != 0U) && (this->tween_ticks == 0U)) {
         f32 t = (this->frame_size[1] - 16.0f) - 10.0f;
-        target = 9.0f + (f32) (this->cursor * 0x14);
+        target = 9.0f + (f32) (this->cursor * 20);
         target -= 0.5f * t;
         scroll_offset[1] += target - scroll_offset[1];
     }
@@ -596,7 +596,7 @@ void TWindowMenuIconLine::init(u32 count, s32 client) {
     scroll_bar = 0;
     for (i = 0; i < count; i++) {
         e = static_cast<WindowTextEntry *>(get_array_entry(i));
-        e->y = (f32)(i * 0x14);
+        e->y = (f32)(i * 20);
     }
 }
 

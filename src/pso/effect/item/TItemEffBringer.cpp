@@ -22,7 +22,7 @@ const char *TItemEffBringer::class_name = "TItemEffBringer";
 void TItemEffBringer::hook() {
     Vec work = m_pos;
     for (int i = 0; i != particle_count; i++) {
-        spawn_particle_effect(&work, 0x9C);
+        spawn_particle_effect(&work, 156);
         subtract_vector(&work, &particle_step);
     }
 }

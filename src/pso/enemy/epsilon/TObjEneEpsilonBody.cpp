@@ -79,7 +79,7 @@ CollisionBody epsilon_body_collision_bodies[2] = {
 NJS_COLOR epsilon_body_debug_line_colors[2] = {{0x80FF4040}, {0x80FF4040}};
 NJS_POINT3COL epsilon_guard_debug_line_list = {epsilon_body_debug_line_points, &epsilon_body_debug_line_colors[0].color, NULL, 4};
 
-const BreakUpParamRow epsilon_guard_destroy_breakup_params = { 0x14, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
+const BreakUpParamRow epsilon_guard_destroy_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 // Body colour per color_index, copied into the guard parts.
 const NJS_ARGB epsilon_body_colors[4] = {
     {255.0f, 255.0f, 0.0f, 0.0f},
@@ -105,7 +105,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     m_name = epsilon_body_class_name;
     invoke_initialization_hook(set_data);
     init_params();
-    set_param(0x54);
+    set_param(84);
     init_position_vectors();
     init_model(epsilon_body_collision_bodies, 2);
     flags = 0;
@@ -501,7 +501,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
         flags &= ~0x201;
         set_guard_state();
         action_step = 0;
-        action_timer = 0xF;
+        action_timer = 15;
         play_sound_effect(0x4003A64B, &position, 0, 0);
         break;
     case 3:
@@ -522,14 +522,14 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
                 flags &= ~2;
                 set_guard_state();
                 action_step = 1;
-                action_timer = 0x3C;
+                action_timer = 60;
             } else if (action_timer <= 0) {
                 action_step = 2;
             }
             break;
         case 1:
             action_timer--;
-            if (action_timer == 0xF) {
+            if (action_timer == 15) {
                 play_sound_effect(0x4003A345, &position, 0, 0);
             }
             if (all_guards_active() || action_timer <= 0) {
@@ -599,8 +599,8 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
         flags &= ~0x253;
         set_guard_state();
         action_step = 0;
-        action_timer = 0xF;
-        emitter = create_particle_emitter(&position, 0x225);
+        action_timer = 15;
+        emitter = create_particle_emitter(&position, 549);
         if (emitter != 0) {
             emitter->enable();
         }
@@ -622,7 +622,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
                 set_next_mode(5);
                 flags |= 0x40;
                 action_step = 1;
-                action_timer = 0x3C;
+                action_timer = 60;
             } else if (action_timer <= 0) {
                 action_step = 4;
             }
@@ -685,7 +685,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
         action_step = 0;
         action_timer = 0;
         effect_scale = 0.0f;
-        warp_emitter = create_particle_emitter(&body_center, 0x220);
+        warp_emitter = create_particle_emitter(&body_center, 544);
         break;
     case 3:
         if (action_step == 3) {
@@ -703,7 +703,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
             if (effect_scale >= 1.0f) {
                 effect_scale = 1.0f;
                 action_step = 1;
-                action_timer = 0x1E;
+                action_timer = 30;
                 copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
                 color_index = (color_index + 1) % ARRAY_COUNT(epsilon_body_colors);
                 color_step.r = (epsilon_body_colors[color_index].r - color.r) / 30.0f;
@@ -756,7 +756,7 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
         flags &= ~0x201;
         set_guard_state();
         action_step = 0;
-        action_timer = 0x3C;
+        action_timer = 60;
         return;
     case 5:
         break;
@@ -805,7 +805,7 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         flags &= ~0x243;
         set_guard_state();
         action_step = 0;
-        flash_level = -0x22U;
+        flash_level = -34U;
         return;
     case 3:
         if (action_step == 2) {
@@ -816,15 +816,15 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         advance_animation();
         switch (action_step) {
         case 0:
-            flash_level += 0x22;
+            flash_level += 34;
             if (flash_level > 0xFFU) {
                 flash_level = 0xFFU;
                 action_step = 1;
             }
             break;
         case 1:
-            flash_level -= 0x22;
-            if (flash_level <= 0x22U) {
+            flash_level -= 34;
+            if (flash_level <= 34U) {
                 flash_level = 0U;
                 action_step = 2;
             }
@@ -865,7 +865,7 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
         if (action_step == 0) {
             advance_animation();
             action_timer++;
-            if (action_timer >= 0x14) {
+            if (action_timer >= 20) {
                 set_intangible();
                 create_breakup_mdl(epsilon_body_breakup_model, &epsilon_guard_destroy_breakup_params,
                                    texlist, &body_center, rotation.y);
@@ -1016,7 +1016,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     epsilon_guard_angle_sample_write_ptr = guard_rotation_y;
     epsilon_guard_camera_sample_end_ptr = &position;
     if (mode == 8) {
-        s32 c = (flash_level & 0xFF) << 0x10;
+        s32 c = (flash_level & 0xFF) << 16;
         epsilon_guard_camera_sample_phase = -1;
         draw_with_alt_model(c | 0xFF000000);
     } else {
@@ -1328,7 +1328,7 @@ f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPa
         if (payload.kind != get_table_value_by_index()) {
             return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
         }
-    } else if (payload.kind == 0x14) {
+    } else if (payload.kind == 20) {
         return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
     }
     try_apply_damage(&body_center, 0);

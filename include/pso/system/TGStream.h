@@ -24,7 +24,7 @@ public:
     void align_read_offset(s32 alignment);
     s32 read_data(void *destination, s32 byte_count);
 
-    char name[0x20];
+    char name[32];
     AdxfHandle *adxf_handle;
     s32 direct_read_mode;
     GslArchiveEntry *archive_entry;

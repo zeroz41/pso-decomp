@@ -82,7 +82,7 @@ void gba_joyboot_transfer_callback(s32 channel, s32 status) {
     GbaJoybootState* q = gba_joyboot_states;
     q->timeout_counter = q->timeout_counter + 1;
     if ((f32)q->timeout_counter >= 120.0f) {
-        gba_joyboot_states[0].timeout_counter = 0x78;
+        gba_joyboot_states[0].timeout_counter = 120;
         gba_download_state = 2;
     }
 }
@@ -130,7 +130,7 @@ u8 gba_download_update_graph() {
             return 0U;
         }
         if (gba_download_graph != NULL) {
-            TDLGraph::update_graph(percentp + 1, 0x65);
+            TDLGraph::update_graph(percentp + 1, 101);
         }
         return percentp;
     }
@@ -177,7 +177,7 @@ void gba_calc_joyboot_checksum() {
     q = data + 0xA0;
     c = 0xE7;
     k = 0xA0;
-    for (i = 0; i < 0x1D; i++) {
+    for (i = 0; i < 29; i++) {
         k++;
         c -= *q++;
     }
@@ -235,7 +235,7 @@ void update_gba_joyboot_transfer(void) {
             GbaJoybootState *q = gba_joyboot_states;
             q->timeout_counter = q->timeout_counter + 1;
             if ((f32)q->timeout_counter >= 120.0f) {
-                gba_joyboot_states[0].timeout_counter = 0x78;
+                gba_joyboot_states[0].timeout_counter = 120;
                 gba_download_state = 2;
             }
         }

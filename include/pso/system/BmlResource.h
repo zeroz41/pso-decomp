@@ -116,7 +116,7 @@ struct BmlTextureLoadRequest {
 };
 
 struct BmlArchiveEntry {
-    char name[0x20];
+    char name[32];
     s32 size;
     u8 pad24[4];
     s32 rawSize;

@@ -72,10 +72,10 @@ void TWindowSubComCardList::refresh_page() {
     if (this->get_entry_count() <= 0) {
         switch ((s8)this->empty_message) {
         case 0:
-            msg = TWindowSubStatusDisp::get_message_10(0xD4);
+            msg = TWindowSubStatusDisp::get_message_10(212);
             break;
         case 1:
-            msg = TWindowSubStatusDisp::get_message_10(0xD2);
+            msg = TWindowSubStatusDisp::get_message_10(210);
             break;
         }
         add_gray_text_entry((TWindowMenu *)this, msg, 4, -1);

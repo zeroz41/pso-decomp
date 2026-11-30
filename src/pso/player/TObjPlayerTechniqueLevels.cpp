@@ -44,7 +44,7 @@ s32 PlayerTechniqueState::is_valid_technique_id(s16 technique) {
 }
 
 s32 is_valid_technique_slot(u8 slot) {
-    return (u8)((u8)(slot <= 0xFU));
+    return (u8)((u8)(slot <= 15U));
 }
 
 s32 PlayerTechniqueState::check_technique_level(s16 technique, u8 level) {

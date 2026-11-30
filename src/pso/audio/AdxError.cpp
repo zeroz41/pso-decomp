@@ -8,8 +8,8 @@
 extern "C" {
 AdxMessageCallback lobby_error_callback;
 s32 tlobby_error_callback_arg;
-char number_format_digit_buffer[0x20];
-char adx_error_message_buffer[0x100];
+char number_format_digit_buffer[32];
+char adx_error_message_buffer[256];
 const char adx_error_space_sep[2] = " ";
 }
 

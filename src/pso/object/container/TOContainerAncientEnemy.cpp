@@ -95,16 +95,16 @@ const char *TOContainerAncientEnemyRare::class_name = "TOContainerAncientEnemyRa
 extern NJS_TEXLIST **ancient_container_fragment_texture_lists;
 
 static const TObjChipParams fish_break_debris_desc = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 0.6f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x16,
 };
 static const TObjChipParams fish_break_debris_desc_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 0x32, 0.0f, 0.5f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x16,
 };
 static const TObjChipParams ancient_enemy_break_debris_desc = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 0x32, 0.0f, 0.6f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x16,
 };
 static const TObjChipParams ancient_enemy_break_debris_desc_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 0x32, 0.0f, 0.5f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x16,
 };
 static __declspec(section ".rodata") const char ancient_enemy_event_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
 static __declspec(section ".rodata") const char fs_obj_ex_box2_texture[] ATTRIBUTE_ALIGN(4) = "fs_obj_ex_box2.gvm";
@@ -305,8 +305,8 @@ void TOContainerAncientItem::spawn_break_effects() const {
     }
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
-    spawn_particle_effect(&this->position, 0x45);
-    spawn_particle_effect(&this->position, 0x46);
+    spawn_particle_effect(&this->position, 69);
+    spawn_particle_effect(&this->position, 70);
     play_container_break_sound(this);
 }
 
@@ -484,8 +484,8 @@ void TOContainerAncientEnemy::spawn_break_effects() const {
             a.textures = ancient_container_fragment_texture_lists[1];
             b.textures = ancient_container_fragment_texture_lists[2];
         }
-        spawn_particle_effect(&this->position, 0x45);
-        spawn_particle_effect(&this->position, 0x46);
+        spawn_particle_effect(&this->position, 69);
+        spawn_particle_effect(&this->position, 70);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);

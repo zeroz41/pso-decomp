@@ -27,7 +27,7 @@ void MD5Final(u8 *dst, MD5Context *ctx) {
     buf[6] = *high >> 16;
     buf[7] = *high >> 24;
     x = (ctx->count[0] >> 3) & 0x3f;
-    n = (x < 0x38) ? (0x38 - x) : (0x78 - x);
+    n = (x < 56) ? (56 - x) : (120 - x);
     MD5Update(ctx, md5_padding, n);
     MD5Update(ctx, buf, 8);
     dst[0] = ctx->state[0];

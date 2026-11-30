@@ -127,7 +127,7 @@ TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBlastSummon() {
         started = 1;
         Vec at = position;
         at.y += 40.0f;
-        new TPhotonMagicSquare(this, 3, &at, 0xAA, 0.5f);
+        new TPhotonMagicSquare(this, 3, &at, 170, 0.5f);
         spawn_photon_blast_attachment_effects(3);
         play_cue_stream_file("paila2.adx");
     } else {
@@ -149,7 +149,7 @@ void TPhotonPilla::run_task() {
     s32 frame;
 
     timer++;
-    if (timer == 0x32 && started == 0) {
+    if (timer == 50 && started == 0) {
         started = 1;
         timer = 0;
         summoner = find_entity_by_id(owner_id);
@@ -157,7 +157,7 @@ void TPhotonPilla::run_task() {
             VecCopy(&at, &summoner->position);
         }
         at.y += 30.0f;
-        new TPhotonMagicSquare(this, 3, &at, 0xD2, 0.5f);
+        new TPhotonMagicSquare(this, 3, &at, 210, 0.5f);
     }
     if (50.0f == timer && requested_action == 1 && started == 1) {
         begin_photon_summon_camera(4);
@@ -169,7 +169,7 @@ void TPhotonPilla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     frame = timer;
     if (80.0f == frame || 82.0f == frame || 84.0f == frame || 86.0f == frame || 88.0f == frame || 90.0f == frame) {
@@ -239,7 +239,7 @@ void TPhotonPilla::apply_photon_blast_effects() {
                 queue_photon_blast_hit(player->get_entity_id(), 2, 0, power);
             }
             index += 1;
-        } while (index < 0x10);
+        } while (index < 16);
     }
 }
 

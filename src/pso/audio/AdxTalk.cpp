@@ -46,7 +46,7 @@ s32 adxt_insert_silence(AdxtPlayer *player, s32 channels, s32 samples) {
     if (p == NULL) {
         return 0;
     }
-    blk = channels * 0x12;
+    blk = channels * 18;
     total = (samples / 32) * blk;
     sj->interface->get_chunk(sj, 0, total, &a);
     n1 = blk * (a.size / blk);
@@ -580,8 +580,8 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     c->max_channels = n;
     t = (n * 0x2060) << 1;
     c->input_buf = (u8 *)aligned + t;
-    c->input_buf_size = (rem - t - 0x24) / 2048 * 2048;
-    c->input_extra_size = 0x24;
+    c->input_buf_size = (rem - t - 36) / 0x800 * 0x800;
+    c->input_extra_size = 36;
     c->output_buf = (u8 *)aligned;
     c->output_buf_size = 0x2000;
     c->output_stride = 0x2060;
@@ -610,12 +610,12 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
         adx_destroy_stream_player(c);
         return NULL;
     }
-    c->server_freq = 0x3C;
-    c->total_sectors = c->input_buf_size / 2048;
+    c->server_freq = 60;
+    c->total_sectors = c->input_buf_size / 0x800;
     c->min_sectors = 0.85 * c->total_sectors;
     c->output_vol = 0;
     for (i = 0; i < n; i++) {
-        c->out_pan[i] = -0x80;
+        c->out_pan[i] = -128;
     }
     c->loop_flag = 1;
     c->reserved_54 = 0;

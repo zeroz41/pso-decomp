@@ -993,7 +993,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         s32 id;
         s32 k;
         id = src->ids[0];
-        if (id != 712) {
+        if (id != 0x2C8) {
             append_word_select_token(id, buf, &pos);
         }
         k = 0;
@@ -1005,7 +1005,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             TWindowDD::append_char(',', buf, &pos);
             TWindowDD::append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
             k = 2;
-        } else if (id == 1688) {
+        } else if (id == 0x698) {
             TWindowDD::append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
             k = 2;
         }
@@ -1015,7 +1015,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             if (k == 0) {
                 append_word_select_token(i, buf, &pos);
             } else {
-                TWindowDD::append_string(ws_word_strings[(ws_word_variant_lists->values[i - 1452])], buf, &pos);
+                TWindowDD::append_string(ws_word_strings[(ws_word_variant_lists->values[i - 0x5AC])], buf, &pos);
             }
         }
         if (n > 2) {
@@ -1043,13 +1043,13 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         s32 id;
         id = src->ids[0];
         append_word_select_word(src, id, buf, &pos);
-        if (id == 708) {
+        if (id == 0x2C4) {
             kind = 0;
-        } else if (id == 711) {
+        } else if (id == 0x2C7) {
             kind = 2;
             TWindowDD::append_char(',', buf, &pos);
             TWindowDD::append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
-        } else if (id >= 1676 && id <= 1687) {
+        } else if (id >= 0x68C && id <= 0x697) {
             kind = 1;
             TWindowDD::append_char(',', buf, &pos);
             TWindowDD::append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
@@ -2255,9 +2255,9 @@ void TWindowDD::set_default_positions(TWindowDD_WS_Word *child) {
     child->frame_size[1] = word_page_height;
 }
 
-void TWindowDD::spawn_window() { play_sound_effect(344320, 0, 0, 0); }
-void TWindowDD::play_se() { play_sound_effect(339734, 0, 0, 0); }
-void TWindowDD::play_sound() { play_sound_effect(339201, 0, 0, 0); }
+void TWindowDD::spawn_window() { play_sound_effect(0x54100, 0, 0, 0); }
+void TWindowDD::play_se() { play_sound_effect(0x52F16, 0, 0, 0); }
+void TWindowDD::play_sound() { play_sound_effect(0x52D01, 0, 0, 0); }
 s32 TWindowDD::is_word_select_cancel_input() {
     u8 cancel;
     cancel = 0;
@@ -2634,7 +2634,7 @@ void G_WordSelect_6x74::send_message(WordSelectMessage *data) {
 }
 
 void G_WordSelect_6x74::send() { bswap_message(); send_subcommand(this); }
-void G_WordSelect_6x74::init_header() { subcommand = 116; size = 8; }
+void G_WordSelect_6x74::init_header() { subcommand = 0x74; size = 8; }
 
 
 

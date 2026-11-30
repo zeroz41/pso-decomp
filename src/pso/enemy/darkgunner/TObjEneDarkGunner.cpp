@@ -288,10 +288,10 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     apply_set_data(set_data);
     initialize_enemy_photon_effect(this);
     variant = 0;
-    set_param(0x22);
+    set_param(34);
     add_flags_2e4(8);
     state36C = set_data->state;
-    resetTimer = 0xF;
+    resetTimer = 15;
     timer = resetTimer;
     VecCopy(&prev_position, &position);
     VecCopy(&home_position, &position);
@@ -414,14 +414,14 @@ void TObjEneDarkGunner::run_task() {
     update_defense_stat_status();
     if ((behavior_flags & 0x400000) && !test_actor_flags(0x22)) {
         s32 phase = material_phase;
-        material_phase = phase + 0x800;
+        material_phase = phase + 2048;
         bodies->defense = get_int_parameter(2);
     } else {
         bodies->defense = 0.0f;
     }
     if ((behavior_flags & 0x800000) && !test_actor_flags(0x22)) {
         if (glow_emitter == NULL) {
-            glow_emitter = create_particle_emitter(&body_center, 0xDB);
+            glow_emitter = create_particle_emitter(&body_center, 219);
         } else {
             glow_emitter->set_position(&body_center);
         }
@@ -432,9 +432,9 @@ void TObjEneDarkGunner::run_task() {
     if ((behavior_flags & 0x200000) && !test_actor_flags(0x22)) {
         if (trail_emitter == NULL) {
             if (is_death_gunner()) {
-                trail_emitter = create_particle_emitter(&shadow_pos, 0xD9);
+                trail_emitter = create_particle_emitter(&shadow_pos, 217);
             } else {
-                trail_emitter = create_particle_emitter(&shadow_pos, 0xD4);
+                trail_emitter = create_particle_emitter(&shadow_pos, 212);
             }
         } else {
             trail_emitter->set_position(&shadow_pos);
@@ -471,7 +471,7 @@ void TObjEneDarkGunner::run_task() {
         classify_actor_view_detail(150.0f, 400.0f, 15.0f) != 0) {
         Vec p = position;
         p.y += render_y_offset;
-        spawn_particle_effect(&p, 0xD6);
+        spawn_particle_effect(&p, 214);
     }
 }
 
@@ -551,9 +551,9 @@ void TObjEneDarkGunner::update_move() {
             actorFlags &= 0xFBFBFFFF;
             bodies->flags &= ~4;
             bodies->flags |= 2;
-            spawn_hamon_effects(0xF, 0, 2.2f);
-            spawn_hamon_effects(0xF, 3, 2.0f);
-            spawn_hamon_effects(0xF, 6, 1.8f);
+            spawn_hamon_effects(15, 0, 2.2f);
+            spawn_hamon_effects(15, 3, 2.0f);
+            spawn_hamon_effects(15, 6, 1.8f);
         }
         break;
     case 2:
@@ -618,7 +618,7 @@ void TObjEneDarkGunner::update_move() {
             }
         }
         if (!(actor_frame_tick & 2)) {
-            spawn_hamon_effects(0xF, 0, 1.5f);
+            spawn_hamon_effects(15, 0, 1.5f);
         }
         apply_actor_gravity(this, NULL, 0.0f);
         break;
@@ -679,9 +679,9 @@ void TObjEneDarkGunner::update_attack() {
         }
         state = 3;
         if (is_death_gunner()) {
-            spawn_particle_effect(&shadow_pos, 0xD8);
+            spawn_particle_effect(&shadow_pos, 216);
         } else {
-            spawn_particle_effect(&shadow_pos, 0xD2);
+            spawn_particle_effect(&shadow_pos, 210);
         }
         break;
     case 3:
@@ -769,7 +769,7 @@ void TObjEneDarkGunner::update_damage() {
             velocity.z = (velocity.z * limit) / speed;
         }
         if (behavior_flags & 0x400000) {
-            spawn_particle_effect(&body_center, 0xD7);
+            spawn_particle_effect(&body_center, 215);
         }
         pad_39e = 0;
         state = 1;
@@ -953,7 +953,7 @@ int TObjEneDarkGunner::is_on_ground() { return (actorFlags >> 23) & 0x1; }
 
 void TObjEneDarkGunner::run_miss_reaction() {
     this->clear_actor_flags((s32)(0x100U));
-    spawn_particle_effect(&body_center, 0xD7);
+    spawn_particle_effect(&body_center, 215);
     play_sound_effect(0x4003B22D, &position, 0, 0);
 }
 
@@ -1182,11 +1182,11 @@ void TObjEneDarkGunner::clear_state7_flag() {  }
 
 void TObjEneDarkGunner::become_death_gunner() {
     behavior_flags |= 0x04000000;
-    set_param(0x23);
+    set_param(35);
 }
 
 void TObjEneDarkGunner::become_dark_gunner() {
     behavior_flags &= ~0x04000000;
-    set_param(0x22);
+    set_param(34);
 }
 }

@@ -102,7 +102,7 @@ void create_needle_effect(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
         needle->texlist = item->get_texlist();
         needle->rotation[0] += ANGLE_DEGREES(180);
     }
-    create_timed_particle_emitter(&hit->target->bodies[hit->body].center, 0x180, 0, 60);
+    create_timed_particle_emitter(&hit->target->bodies[hit->body].center, 384, 0, 60);
 }
 
 TItemEffNeedle::TItemEffNeedle(TObject *parent, TItem *item, u16 target_id, s32 body_index)
@@ -150,7 +150,7 @@ void create_needle_pos_effect(s32 item_id, const Vec *pos, Vec *dir) {
         needle->rotation[0] += ANGLE_DEGREES(180);
     }
     Vec at = *pos;
-    create_timed_particle_emitter(&at, 0x180, 0, 60);
+    create_timed_particle_emitter(&at, 384, 0, 60);
 }
 
 #pragma fp_contract on

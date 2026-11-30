@@ -30,7 +30,7 @@ TObject *TAdMcCheckGC::create(s32 message) {
     TWindowMenu *menu;
 
     menu = create_window_menu_default(&mc_check_window_positions[this->card_slot], 1);
-    menu->add_text_entry(get_localized_text_entry(0x16, message), 0x20, 0);
+    menu->add_text_entry(get_localized_text_entry(22, message), 0x20, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -66,7 +66,7 @@ void TAdMcCheckGC::run_task() {
         break;
     case 1:
         if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) && ((u32) (TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF83U)) {
-            if (((s32) this->step_frames > 0xA) && (this->warning_windows[0] == NULL)) {
+            if (((s32) this->step_frames > 10) && (this->warning_windows[0] == NULL)) {
                 this->warning_windows[0] = create(this->card_slot + 2);
             }
         } else {
@@ -79,7 +79,7 @@ void TAdMcCheckGC::run_task() {
         break;
     case 2:
         if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) && ((u32) (TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF21U)) {
-            if (((s32) this->step_frames > 0xA) && (this->warning_windows[1] == NULL)) {
+            if (((s32) this->step_frames > 10) && (this->warning_windows[1] == NULL)) {
                 this->warning_windows[1] = create(this->card_slot + 4);
             }
         } else {
@@ -101,7 +101,7 @@ void TAdMcCheckGC::run_task() {
                 this->warning_windows[2]->queue_destruction();
                 this->warning_windows[2] = NULL;
             }
-        } else if (((s32) this->step_frames > 0xA) && (this->warning_windows[2] == NULL)) {
+        } else if (((s32) this->step_frames > 10) && (this->warning_windows[2] == NULL)) {
             this->warning_windows[2] = create(this->card_slot + 6);
         }
         break;
@@ -112,7 +112,7 @@ void TAdMcCheckGC::run_task() {
                 this->warning_windows[3]->queue_destruction();
                 this->warning_windows[3] = NULL;
             }
-        } else if (((s32) this->step_frames > 0xA) && (this->warning_windows[3] == NULL)) {
+        } else if (((s32) this->step_frames > 10) && (this->warning_windows[3] == NULL)) {
             this->warning_windows[3] = create(this->card_slot + 8);
         }
         break;

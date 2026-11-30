@@ -132,7 +132,7 @@ void TShopJudgmentItemWindow::build_item_list() {
         set_state(1);
     } else {
         send_message(2, 1);
-        set_state(0xB);
+        set_state(11);
         return;
     }
     if (item_list == NULL) {
@@ -154,12 +154,12 @@ void TShopJudgmentItemWindow::build_item_list() {
 void TShopJudgmentItemWindow::handle_input() {
 
     if (is_cancel_pressed()) {
-        set_state(0xA);
+        set_state(10);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
     if (is_decide_pressed()) {
-        this->yes_no_menu = create_yes_no_window(get_window_layout_position(0x2B), this->player->get_entity_id(), NULL, NULL);
+        this->yes_no_menu = create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->yes_no_menu->set_position_xy(get_scale(), get_scale());
         send_message(3, 1);
         set_state(2);
@@ -177,11 +177,11 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
         if ((yes_no_menu != NULL) && yes_no_menu->is_decided()) {
             selected_menu_value = yes_no_menu->get_selected_value();
             if ((selected_menu_value == 0) && (item_list != NULL)) {
-                if (this->player->get_actor_meseta() < 0x64) {
+                if (this->player->get_actor_meseta() < 100) {
                     yes_no_menu->close();
                     this->yes_no_menu = NULL;
                     send_message(5, 1);
-                    set_state(0xB);
+                    set_state(11);
                     return;
                 }
                 cursor = item_list->get_cursor_value();
@@ -189,7 +189,7 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
                     this->at_tekker = entries[cursor].item->is_at_tekker();
                     judged_item.copy_from(&selected_item);
                     update_item_appraisal(&judged_item);
-                    this->timer = 0x5F;
+                    this->timer = 95;
                     if (item_list != NULL) {
                         item_list->close();
                         this->item_list = NULL;
@@ -251,11 +251,11 @@ void TShopJudgmentItemWindow::create_result_windows() {
             this->item_list->calc_content_extent();
         }
         if (this->texture_window == NULL) {
-            this->texture_window = TWindowLoadItemTexture::create(get_window_layout_position(0x30), this->player->get_entity_id());
+            this->texture_window = TWindowLoadItemTexture::create(get_window_layout_position(48), this->player->get_entity_id());
             this->texture_window->set_mag_slot_state(&judged_item);
         }
         if (this->help_window == NULL) {
-            this->help_window = new TWindowHelpItem(get_window_layout_position(0x27), this->player->get_entity_id());
+            this->help_window = new TWindowHelpItem(get_window_layout_position(39), this->player->get_entity_id());
             if ((this->help_window != NULL) && (get_active_view_count() > 2)) {
                 this->help_window->set_scale(0.75f, 0.75f);
             }
@@ -270,7 +270,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
     s32 selected_menu_value;
     if (is_message_ready()) {
         if (yes_no_menu == NULL) {
-            yes_no_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+            yes_no_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
             yes_no_menu->set_position_xy(get_scale(), get_scale());
         }
         if ((yes_no_menu != NULL) && yes_no_menu->is_decided()) {
@@ -288,9 +288,9 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                     help_window->close();
                     help_window = NULL;
                 }
-                player->try_spend_actor_meseta(0x64);
+                player->try_spend_actor_meseta(100);
                 if (check_equip_requirements(player, &judged_item, NULL) != 0) {
-                    send_message(0xC, 1);
+                    send_message(12, 1);
                     yes_no_menu->close();
                     yes_no_menu = NULL;
                     set_state(7);
@@ -300,7 +300,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(this, &judged_item);
-                send_message(0xB, 1);
+                send_message(11, 1);
                 yes_no_menu->close();
                 yes_no_menu = NULL;
                 if (get_shop_value() > 0) {
@@ -336,7 +336,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
     if (this->is_message_ready()) {
         if (yes_no_menu == NULL) {
             id = player->get_entity_id();
-            yes_no_menu = create_yes_no_window(get_window_layout_position(0x2B), id, NULL, NULL);
+            yes_no_menu = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
             yes_no_menu->set_selected_index(0);
             y = get_scale();
             yes_no_menu->set_position_xy(get_scale(), y);
@@ -367,7 +367,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                     player->send_6x26_unequip_item(equipped->get_item_id());
                 }
                 send_6x25_equip_item(player, judged_item.id, 0);
-                send_message(0xB, 1);
+                send_message(11, 1);
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
@@ -380,7 +380,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(this, &judged_item);
-                send_message(0xB, 1);
+                send_message(11, 1);
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
@@ -394,7 +394,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
             judged_item.id = selected_item.id;
             player->request_inventory_item(&judged_item);
             set_judgment_target_flag(this, &judged_item);
-            send_message(0xB, 1);
+            send_message(11, 1);
             if (get_shop_value() > 0) {
                 play_cue_stream_file("miniclear.adx");
             }
@@ -407,7 +407,7 @@ void TShopJudgmentItemWindow::update() {
     s32 c = this->timer - 1;
     this->timer = c;
     if (c <= 0 && is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        send_message(0xB, 1);
+        send_message(11, 1);
         set_state(0);
     }
 }
@@ -417,7 +417,7 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
 
     if (this->is_message_ready()) {
         if (this->yes_no_menu == NULL) {
-            this->yes_no_menu = create_yes_no_window(get_window_layout_position(0x2B), this->player->get_entity_id(), NULL, NULL);
+            this->yes_no_menu = create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
             this->yes_no_menu->set_selected_index(0);
             this->yes_no_menu->set_position_xy(get_scale(), get_scale());
         }
@@ -443,8 +443,8 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
                 this->timer = 3;
                 this->yes_no_menu->close();
                 this->yes_no_menu = NULL;
-                reinterpret_cast<TObjChara *>(this->player)->try_spend_actor_meseta(0x64);
-                send_message(0xA, 1);
+                reinterpret_cast<TObjChara *>(this->player)->try_spend_actor_meseta(100);
+                send_message(10, 1);
                 this->set_state(5);
                 return;
             }

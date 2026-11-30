@@ -43,10 +43,10 @@ struct QuestDownloadNameCacheImage {
     u8 pages[NAME_CACHE_PAGE_COUNT][NAME_CACHE_PAGE_SIZE];
 };
 
-extern u8 name_entry_text_buffer[0x50];
-extern u8 name_entry_name_buffer[0x50];
-extern u8 learned_name_text_buffer[0x50];
-extern u8 quest_request_text_buffer[0x50];
+extern u8 name_entry_text_buffer[80];
+extern u8 name_entry_name_buffer[80];
+extern u8 learned_name_text_buffer[80];
+extern u8 quest_request_text_buffer[80];
 extern s32 ask_tokens_only;
 extern s32 lbl_805D7884;
 extern s32 quest_download_free_list_ready_flag;
@@ -67,8 +67,8 @@ s32 remove_record_entry(u8 *rec, QuestDownloadRequest *msg);
 s32 update_entry_frequency(u32 id, u16 key, s32 *ids, s32 n);
 s32 lookup_dictionary_prefix(u8 *name, s16 len, QuestNameLookupResult *out);
 extern "C" {
-extern u8 quest_download_scratch_storage[0x28] ATTRIBUTE_ALIGN(4);
-extern u16 quest_download_buffer_storage[0x64] ATTRIBUTE_ALIGN(4);
+extern u8 quest_download_scratch_storage[40] ATTRIBUTE_ALIGN(4);
+extern u16 quest_download_buffer_storage[100] ATTRIBUTE_ALIGN(4);
 extern s32 quest_download_state;
 extern s32 text_input_mode;
 extern u8 *input_code_end;
@@ -82,11 +82,11 @@ extern s32 quest_download_match_length_limit;
 extern s32 quest_download_server_state;
 // The ARAM backend returns -1 for a closed file.
 extern s32 quest_download_file_handle;
-extern char quest_vm_download_server_file_info[0x44] ATTRIBUTE_ALIGN(4);
+extern char quest_vm_download_server_file_info[68] ATTRIBUTE_ALIGN(4);
 extern s32 ask_dictionary_open_mode;
 extern QuestDownloadNameCacheImage name_cache_image;
 extern u8 name_cache_dirty;
-extern const u8 romaji_kana_char_class_table[0x100];
+extern const u8 romaji_kana_char_class_table[256];
 extern s32 quest_download_initialized;
 extern s32 quest_download_state;
 extern s32 lbl_805D7908;
@@ -110,7 +110,7 @@ s32 store_name_entry(QuestDownloadRequest *req);
 void relocate_name_record(s32 id);
 void clear_record_values(u8 *p);
 extern u32 quest_download_aram_size;
-extern u8 ask_header_buffer[0x404];
+extern u8 ask_header_buffer[1028];
 extern s32 ask_header_dirty;
 extern s32 quest_download_ask_header_size;
 extern s32 quest_download_header_name_index_hi_count;

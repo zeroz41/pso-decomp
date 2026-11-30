@@ -65,9 +65,9 @@ struct DownloadDecoderState {
 };
 
 struct FormatNumberTextAllModesTable {
-    u8 units[0x14];
-    u8 fullwidth_digits[0x18];
-    u8 kanji_digits[0x18];
+    u8 units[20];
+    u8 fullwidth_digits[24];
+    u8 kanji_digits[24];
     const u8 *sets[3];
 };
 

@@ -141,7 +141,7 @@ void reset_effect_count() { fake_tec_texture = 0; }
 
 void init_fake_tec_texlist() {
     fake_tec_texlist.textures = technique_ringwave_texnames;
-    fake_tec_texlist.nbTexture = 0x10;
+    fake_tec_texlist.nbTexture = 16;
     fake_tec_texture = fake_tec_texlist.textures->texture->surface->id;
 }
 
@@ -236,13 +236,13 @@ void TObjEneSaver::update_collapse_and_destroy() {
 }
 
 void TObjEneSaver::run_death_reaction() {
-    if (mode != 0xA) {
-        mode = 0xA;
+    if (mode != 10) {
+        mode = 10;
         phase = 0;
         if (random_ratio() < 0.5f) {
             requested_action = 9;
         } else {
-            requested_action = 0xA;
+            requested_action = 10;
         }
         bodies->flags &= ~1;
         refresh_lobby_state();
@@ -497,7 +497,7 @@ void TObjEneSaver::state_jump_attack() {
         fail:
             phase = 2;
         done:
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
         }
         break;
     case 1:
@@ -520,7 +520,7 @@ void TObjEneSaver::state_jump_attack() {
             check_enemy_body_collisions(this);
             phase = 2;
             damage_targets_in_reach();
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
             play_sound_effect(remap_sound_for_area(0x4003AD04), &position, 0, 0);
             state_flags &= ~0x10;
         }
@@ -650,7 +650,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     mode = 0;
     phase = 0;
     variant = 0;
-    set_param(0x1E);
+    set_param(30);
     subtype = 0;
     select_model_record(variant);
     action_table = saver_action_table;
@@ -711,19 +711,19 @@ void initialize_saver_resources(void) {
     saver_attack_trail_points = new SampledMotionPoints(2, 15.0f, 60.0f, 1.0f);
     saver_jump_trail_points = new SampledMotionPoints(2, 11.0f, 27.0f, 1.0f);
     saver_nail_trail_points = new SampledMotionPoints(2, 0.0f, 7.0f, 1.0f);
-    saver_attack_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[2].motion].motion), 0x20, 0x21);
-    saver_jump_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[4].motion].motion), 0x20, 0x21);
+    saver_attack_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[2].motion].motion), 32, 33);
+    saver_jump_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[4].motion].motion), 32, 33);
     pos.x = pos.y = pos.z = 0.0f;
     dir.x = (-10.0f);
     dir.y = dir.z = 0.0f;
-    saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[3].motion].motion), 0x19, &pos, &dir);
+    saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[3].motion].motion), 25, &pos, &dir);
     player_object_ptr_array = new AttackParams *[3];
-    saver_boss_stat_handle = register_boss(0x52);
-    player_object_ptr_array[0] = dispatch_shared_handler_b(0x57);
-    player_object_ptr_array[2] = dispatch_shared_handler_b(0x58);
-    player_object_ptr_array[1] = dispatch_shared_handler_b(0x59);
-    saver_object_stat_handle = register_object(0x51);
-    saver_ai_params = (f32 *)dispatch_shared_handler_a(0x51);
+    saver_boss_stat_handle = register_boss(82);
+    player_object_ptr_array[0] = dispatch_shared_handler_b(87);
+    player_object_ptr_array[2] = dispatch_shared_handler_b(88);
+    player_object_ptr_array[1] = dispatch_shared_handler_b(89);
+    saver_object_stat_handle = register_object(81);
+    saver_ai_params = (f32 *)dispatch_shared_handler_a(81);
     NpcAnimationBinding init = saver_init_binding_desc;
     init.motions = saver_bml_resource->motions;
     TObjNpcEnemy::register_animated_chunk((s16)0x1A, saver_bml_resource->models[0].model, saver_bml_resource->models[0].texlist, &init, saver_collision_body_part_table[0].radius, (f32)0.0f);
@@ -760,7 +760,7 @@ void *create_ene_saver(EnemyPlacement *set_data) {
 void TObjEneSaver::run_task() {
     if (saver_scroll_tick != actor_frame_tick) {
         saver_scroll_tick = actor_frame_tick;
-        scroll_chunk_plist_uvs(saver_scroll_polygons, 0xE, 0, 0);
+        scroll_chunk_plist_uvs(saver_scroll_polygons, 14, 0, 0);
     }
     if (check_demo_mode() == 1) {
         run_demo_task();
@@ -895,10 +895,10 @@ void TObjEneSaver::render() {
 }
 
 void step_cutscene_frame(NJS_OBJECT *) {
-    if (saver_render_node_index == 0x15) {
+    if (saver_render_node_index == 21) {
         rotate_matrix_x(NULL, saver_render_rotation_x);
     }
-    if (saver_render_node_index == 0x1A) {
+    if (saver_render_node_index == 26) {
         saver_particle_node_position.pos.x = 0.0f;
         saver_particle_node_position.pos.y = 0.0f;
         saver_particle_node_position.pos.z = 0.0f;
@@ -932,7 +932,7 @@ void TObjEneSaver::refresh_target() {
         target = NULL;
         return;
     }
-    if (!is_actor_cadence_frame(0x1E)) {
+    if (!is_actor_cadence_frame(30)) {
         return;
     }
     if (test_actor_flags(0x10)) {
@@ -1087,7 +1087,7 @@ void TObjEneSaver::run_idle_action() {
     switch (mode) {
     case 0:
         if (body_fade.has_visible_opacity()) {
-            mode = 0xB;
+            mode = 11;
             phase = 0;
             requested_action = 0;
             clear_actor_flags(0x200000);
@@ -1104,7 +1104,7 @@ void TObjEneSaver::run_idle_action() {
         }
         break;
     default:
-        mode = 0xB;
+        mode = 11;
         phase = 0;
         requested_action = 0;
         clear_actor_flags(0x200000);
@@ -1442,7 +1442,7 @@ void TObjEneSaver::state_attack() {
             if (!(actorFlags & 0x800000)) {
                 apply_actor_gravity(this, NULL, 0.0f);
             }
-            if (a < 0x10) {
+            if (a < 16) {
                 phase = 1;
                 requested_action = 2;
                 set_override_speed(saver_ai_params[0]);

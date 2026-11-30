@@ -153,14 +153,14 @@ void TBoss6Mine::explode_damage_players() {
 }
 
 void TBoss6Mine::state_7() {
-    spawn_particle_effect_with_flags(&this->position, 0xFC, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 252, 0x40);
     queue_destruction();
 }
 
 void TBoss6Mine::state_6() {
     explode_damage_players();
-    spawn_particle_effect_with_flags(&this->position, 0xFB, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 0xFC, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 251, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 252, 0x40);
     TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, (s16)0xC0, (s16)0xF, 100.0f);
     queue_destruction();
 }
@@ -262,8 +262,8 @@ void TBoss6Mine::state_0() {
     s32 left;
     frames = this->state_frames;
     step = this->travel_distance / 30.0f;
-    if (frames > 0xF) {
-        left = 0x1E - frames;
+    if (frames > 15) {
+        left = 30 - frames;
         if (left > 0) {
             height = this->start_pos.y;
             this->start_pos.y = (f32)(height + ((-50.0f - height) / (f32)left));
@@ -271,10 +271,10 @@ void TBoss6Mine::state_0() {
     }
     this->position.x = (f32)((step * sin_table_lookup(this->heading)) + this->position.x);
     this->position.z = (f32)((step * cos_table_lookup(this->heading)) + this->position.z);
-    this->position.y = (f32)((-100.0f * sin_table_lookup((s32)(this->state_frames << 0xF) / 30)) + this->start_pos.y);
+    this->position.y = (f32)((-100.0f * sin_table_lookup((s32)(this->state_frames << 15) / 30)) + this->start_pos.y);
     frames = this->state_frames + 1;
     this->state_frames = frames;
-    if (frames > 0x1E) {
+    if (frames > 30) {
         this->state_frames = 0;
         this->state = 1;
     }
@@ -363,18 +363,18 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x2D), dispatch_shared_handler_b(0x2D), register_object(0x2D));
+    bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
     referenceHp = hp;
     register_by_id();
     set_param(0);
     rise_delay = (s32)(136.0f * next_random_float(&seed) + 7.0f);
-    spread_frames = 0x96 - rise_delay;
+    spread_frames = 150 - rise_delay;
     arm_delay = (s32)(57.0f * next_random_float(&seed) + 3.0f);
     travel_distance = 80.0f * next_random_float(&seed) + 120.0f;
-    f = dispatch_shared_handler_a(0x2D)->values.floats[0];
+    f = dispatch_shared_handler_a(45)->values.floats[0];
     damage = f;
     if (0.0f == f) {
-        damage = 0x14;
+        damage = 20;
     }
     fade_amount = 0.0f;
     VecCopy(&start_pos, &position);
@@ -384,7 +384,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     spin = 0;
     state_frames = 0;
     state = 0;
-    emitter = create_particle_emitter(&position, 0x146);
+    emitter = create_particle_emitter(&position, 326);
     if (emitter != NULL) {
         emitter->set_flags(0x40);
     }

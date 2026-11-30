@@ -292,7 +292,7 @@ void TTitleScene::run_task() {
     }
     if (attract_timeout == attract_tick) {
         transition_controller->suspend_update();
-        start_music_crossfade(0x1E);
+        start_music_crossfade(30);
     }
     if (attract_timeout < attract_tick && start_offline_seq() != 0) {
         set_fallback_main_phase(MAIN_PHASE_TITLE);
@@ -332,9 +332,9 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     clear_multi_chr_select_slot_chosen();
     lobby_game_mode_state = 0;
     if (get_video_standard() == 0) {
-        attract_timeout = 0x4B0;
+        attract_timeout = 1200;
     } else {
-        attract_timeout = 0x320;
+        attract_timeout = 800;
     }
     title_layer = new TTitleBackground(this);
     transition_controller = new TTitleMenu(this);
@@ -359,9 +359,9 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     }
     {
         NJS_POINT3 v = {0.0f, 0.0f, -47.0f};
-        transition_children[0] = create_particle_controller(&v, 0x1E3, 1);
-        transition_children[1] = create_particle_controller(&v, 0x1E4, 1);
-        transition_children[2] = create_particle_controller(&v, 0x1E5, 1);
+        transition_children[0] = create_particle_controller(&v, 483, 1);
+        transition_children[1] = create_particle_controller(&v, 484, 1);
+        transition_children[2] = create_particle_controller(&v, 485, 1);
     }
     new TScreenFadeIn(tl_fade, destroy_download_server);
     TItemReverseTechCtrl::create(this);

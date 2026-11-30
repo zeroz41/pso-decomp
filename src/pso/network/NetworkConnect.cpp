@@ -54,13 +54,13 @@ s32 lobby_net_session_id = -1;
 
 u32 lobby_if_config[7];
 u32 dhcp_work_buffer[368];
-char lobby_dns_domain[0x100];
+char lobby_dns_domain[256];
 AccountEntry lobby_account_entries[3];
 NetworkConfig network_config;
 __declspec(section ".data") s32 lobby_network_info_loaded[2];
-char modem_login_password[0x20];
-char account_login_password_copy[0x20];
-u8 lbl_8050CE54[0x114];
+char modem_login_password[32];
+char account_login_password_copy[32];
+u8 lbl_8050CE54[276];
 
 void init_keyboard_buffer() {
     network_lease_time = 0;
@@ -75,7 +75,7 @@ s32 poll_connect() {
 
     tries = 0;
     for (;;) {
-        if (tries > 0x12C) {
+        if (tries > 300) {
             return 0;
         }
         tries += 1;
@@ -159,11 +159,11 @@ s32 connect_pppoe(s32 *out_value) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
             keyboard_read_key_checked(0x4C) != 0) {
             cancel = 1;
-            result = 0x10;
+            result = 16;
         }
         if (static_cast<s8>(poll_reset_request()) != 0) {
             cancel = 1;
-            result = 0x11;
+            result = 17;
         }
         if (cancel != 0) {
             stop.wait = 1;
@@ -217,24 +217,24 @@ s32 apply_dhcp_network_config(s32 *netmask) {
     s32 broadcast;
 
     if (DHCP_init((s16)lobby_net_session_id) != 0) {
-        return 0xC;
+        return 12;
     }
     connect_pending_flags |= 0x10;
     lobby_connect_active_flag = 1;
     char *name = network_config.dhcp_hostname;
     if (*name != 0 && DHCP_hostname(name) < 0) {
-        return 0xC;
+        return 12;
     }
     lobby_local_ip_addr = 0;
     lbl_805D56E8 = 0;
     if (dhcp_discover_and_request((s16)lobby_net_session_id, 0, 0, dhcp_work_buffer, &lobby_local_ip_addr, netmask, &broadcast, 3) != 0) {
-        return 0xC;
+        return 12;
     }
     if (DHCP_get_gateway(dhcp_work_buffer, &lobby_gateway_addr) != 0) {
-        return 0xC;
+        return 12;
     }
     if (dhcp_get_lease_times(&lobby_dhcp_lease_time, &lobby_dhcp_renew_time, &lobby_dhcp_rebind_time) != 0) {
-        return 0xC;
+        return 12;
     }
     set_network_lease_time(lobby_dhcp_lease_time);
     return DHCP_get_dns(dhcp_work_buffer, lobby_dns_domain, &lobby_dns_server_addr, &lobby_dns_server_addr2) != 0 ? 0xC : 0;
@@ -319,7 +319,7 @@ void cleanup() {
 s32 init_network_and_connect() {
     NetTransportParams params;
     s32 size;
-    NetSetDefaultThreadPriority(0x10);
+    NetSetDefaultThreadPriority(16);
     size = AT_GetInitParam(&params);
     params.tcp_socket_count = 1;
     params.tcp_buffer_size = 0x1000;
@@ -395,10 +395,10 @@ s32 run_connect_sequence() {
         connect_pending_flags |= 0x40;
         r = poll_connect();
         if (r == 0) {
-            return 0xF;
+            return 15;
         }
         if (r == 1) {
-            return 0x11;
+            return 17;
         }
         connect_pending_flags |= 1;
         AT_SetEtherNegoMode(4);
@@ -406,7 +406,7 @@ s32 run_connect_sequence() {
         connect_pending_flags |= 0x20;
         lobby_connect_active_flag = 0;
         if (ok != 0) {
-            return 0xE;
+            return 14;
         }
         if (is_dhcp_selected()) {
             lobby_net_session_id = id;
@@ -425,13 +425,13 @@ s32 run_connect_sequence() {
             if (if_config((s16)lobby_net_session_id, lobby_if_config) == 0) {
                 set_default_gateway(lobby_gateway_addr);
             } else {
-                return 0xD;
+                return 13;
             }
             return set_dns_servers();
         }
         return r;
     }
-    return 0xE;
+    return 14;
 }
 
 char *get_dialing_phone_number() { return get_modem_phone_number(phone_number_index); }
@@ -568,9 +568,9 @@ s32 set_dns_servers() {
         if (r1 == 0 || r2 == 0) {
             return 0;
         }
-        return 0xB;
+        return 11;
     }
-    return 0xB;
+    return 11;
 }
 
 s32 disconnect_network(void) {
@@ -607,9 +607,9 @@ s32 connect_modem(s32 idx, s16 id) {
     ModemConfig modem;
     NetLinkStatus status;
     NetLinkStatus final_status;
-    char dial_prefix[0x20];
-    char response[0x100];
-    char command[0x100];
+    char dial_prefix[32];
+    char response[256];
+    char command[256];
     s16 state;
     s16 reason;
     NetWaitParam stop;
@@ -746,18 +746,18 @@ s32 connect_modem(s32 idx, s16 id) {
     connect_pending_flags |= 4;
     state = -1;
     cancel = 0;
-    result = 0x10;
+    result = 16;
     countdown = 0;
     do {
         if (countdown == 0) {
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
                 keyboard_read_key_checked(0x4C) != 0) {
                 cancel = 1;
-                result = 0x10;
+                result = 16;
             }
             if (static_cast<s8>(poll_reset_request()) != 0) {
                 cancel = 1;
-                result = 0x11;
+                result = 17;
             }
         } else {
             countdown--;
@@ -812,7 +812,7 @@ s32 connect_modem(s32 idx, s16 id) {
 s32 connect_with_any_phone_number(s32 id) {
     s32 count;
     s32 result;
-    char name[0x81];
+    char name[129];
     result = 4;
     count = get_phone_number_count();
     for (phone_number_index = 0; phone_number_index < count; phone_number_index++) {

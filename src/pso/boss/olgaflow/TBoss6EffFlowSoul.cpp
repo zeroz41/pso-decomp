@@ -73,7 +73,7 @@ TBoss6EffFlowSoul::TBoss6EffFlowSoul(TObject *parent, Vec *pos, s32 player, s32 
     VecCopy(&position, pos);
     this->player = player;
     this->duration = duration;
-    if ((emitter = create_particle_emitter(&position, 0x225)) != NULL) {
+    if ((emitter = create_particle_emitter(&position, 549)) != NULL) {
         emitter->set_flags(0x40);
     }
     age = 0;

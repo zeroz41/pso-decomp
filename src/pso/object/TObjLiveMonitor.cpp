@@ -267,11 +267,11 @@ void TObjLiveCameraCtrl::turn_orbit_toward(int angle) {
     f32 diff = angle_diff_s16(orbit_angle, angle);
     s32 wanted = (diff *= 0.05f);
     s32 step;
-    if (wanted < -0x280) {
-        step = -0x280;
+    if (wanted < -640) {
+        step = -640;
     } else {
-        step = 0x280;
-        if (wanted < 0x280) {
+        step = 640;
+        if (wanted < 640) {
             step = wanted;
         }
     }

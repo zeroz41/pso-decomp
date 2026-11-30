@@ -75,7 +75,7 @@ void TBoss6Rock::load_resources() {
     for (i = 0; i < ARRAY_COUNT(TBoss6Rock::instance_table); i++) {
         TBoss6Rock::instance_table[i] = NULL;
     }
-    boss6_rock_damage = dispatch_shared_handler_a(0x2C)->values.floats[3];
+    boss6_rock_damage = dispatch_shared_handler_a(44)->values.floats[3];
     if (boss6_rock_damage < 1) {
         boss6_rock_damage = 20;
     }
@@ -219,8 +219,8 @@ void TBoss6Rock::update_fall() {
         push_out_players(1);
         create_map_csn();
         play_sound_effect(0x4006B51E, &position, 0, 0);
-        spawn_particle_effect(&position, 0x220);
-        spawn_particle_effect(&position, 0x222);
+        spawn_particle_effect(&position, 544);
+        spawn_particle_effect(&position, 546);
         TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
         fall_state = 2;
     }

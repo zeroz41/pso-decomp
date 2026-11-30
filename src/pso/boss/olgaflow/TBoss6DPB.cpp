@@ -45,12 +45,12 @@ TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject
     VecCopy(&this->position, position);
     this->position.y = 0.0f;
     this->radius = radius;
-    f32 param = dispatch_shared_handler_a(0x2C)->values.floats[2];
+    f32 param = dispatch_shared_handler_a(44)->values.floats[2];
     power = (s32)param;
     if (0.0f == param) {
-        power = 0x14;
+        power = 20;
     }
-    f32 scale = dispatch_shared_handler_a(0x2F)->values.floats[2];
+    f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
     power_scale = scale;
     if (0.0f == scale) {
         power_scale = 1.0f;
@@ -110,8 +110,8 @@ void TBoss6DPB::apply_shower_damage_to_players() {
 void TBoss6DPB::spawn_shower() {
     Vec v = position;
     v.y = 5.0f;
-    spawn_particle_effect_with_flags(&v, 0x21C, 0x40);
-    spawn_particle_effect_with_flags(&v, 0x21D, 0x40);
+    spawn_particle_effect_with_flags(&v, 540, 0x40);
+    spawn_particle_effect_with_flags(&v, 541, 0x40);
     create_TDPBShower(tl_02, &position);
 }
 #pragma pop
@@ -125,7 +125,7 @@ TDPBShower::TDPBShower(TObject *parent, const Vec *pos) : TObject(parent) {
     m_countdown = 5;
     VecCopy(&position, pos);
     position.y += 300.0f;
-    if ((particle_emitter = create_particle_emitter(&position, 0x134)) != NULL) {
+    if ((particle_emitter = create_particle_emitter(&position, 308)) != NULL) {
         particle_emitter->set_flags(0x40);
     }
 }

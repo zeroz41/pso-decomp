@@ -109,7 +109,7 @@ void TItemWeaponEvilCurst::draw_held_model() {
         model_link = item_model->child->sibling;
         effect_model = model_link->sibling;
         effect_model->evalflags |= 0x18;
-        draw_weapon_at_joint(0x30);
+        draw_weapon_at_joint(48);
         effect_model->evalflags &= ~0x18;
         if (get_joint_position(5, &joint_position) != 0) {
             push_matrix();
@@ -134,7 +134,7 @@ void TItemWeaponEvilCurst::draw_held_model() {
 void TItemWeaponEvilCurst::on_equipped() {
     floor_area = -1;
     if (effect_objects != NULL) {
-        new TItemTimerEventTpDrain(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventTpDrain(effect_objects, get_owner_client(), 90);
     }
     roll_technique();
     roll_technique();
@@ -145,8 +145,8 @@ TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {
 }
 
 TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(32);
-    set_weapon_flags(35);
+    effect_flags.set(0x20);
+    set_weapon_flags(0x23);
     set_technique_roll_range(12);
     pad_1f8 = 0;
     swing_angle = 0;

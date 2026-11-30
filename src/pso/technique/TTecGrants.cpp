@@ -109,7 +109,7 @@ void TTecGrants::run_task() {
         new TTecGrantsEffect(entity, level, tl_07);
     }
     frames = frames + 1;
-    if (frames > 0x1E) {
+    if (frames > 30) {
         if ((entity != NULL) && TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
             apply_to_target((TObjChara *)entity);
         }
@@ -123,7 +123,7 @@ void TTecGrants::create(TObjBase *source, Vec *origin, TargetCursorList *targets
 
 void TTecGrants::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0x4;
+    hit.kind = 4;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_GRANTS, -1);
 }
@@ -138,8 +138,8 @@ TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : 
     this->level = level;
     if (this->level < 0) {
         this->level = 0;
-    } else if (level >= 0x1E) {
-        this->level = 0x1E;
+    } else if (level >= 30) {
+        this->level = 30;
     }
     tier = get_technique_level_tier(this->level);
     emitters = new TParticleCtrl *[grants_effect_emitter_table[tier].count];
@@ -231,7 +231,7 @@ void TTecGrantsEffect::run_task() {
             dir = -0x100;
             break;
         }
-        new TTimedSoundEffect(&position, 0xF, 0x4002A60D, dir, tl_07);
+        new TTimedSoundEffect(&position, 15, 0x4002A60D, dir, tl_07);
         queue_destruction();
     }
 }

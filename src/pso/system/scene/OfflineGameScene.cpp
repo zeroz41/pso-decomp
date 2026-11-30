@@ -449,7 +449,7 @@ void run_offline_game_frame(void) {
     begin_gx_frame();
     controller_stuff();
     update_keyboard_input_frame();
-    debug_printf("Condition E%d", enemy_condition_count * 0xC);
+    debug_printf("Condition E%d", enemy_condition_count * 12);
     debug_printf("Condition O%d", object_condition_count * 4);
     if (is_split_screen()) {
         run_split_screen_frame();
@@ -481,7 +481,7 @@ void run_offline_transfer_frame(void) {
     begin_gx_frame();
     controller_stuff();
     update_keyboard_input_frame();
-    debug_printf("Condition E%d", enemy_condition_count * 0xC);
+    debug_printf("Condition E%d", enemy_condition_count * 12);
     debug_printf("Condition O%d", object_condition_count * 4);
     if (is_split_screen()) {
         run_split_screen_frame();
@@ -564,7 +564,7 @@ void run_split_screen_frame(void) {
             }
         }
     }
-    TCameraCtrl::set_mode(0x64);
+    TCameraCtrl::set_mode(100);
     TCameraCtrl::set_fullscreen_viewport();
     main_task.render_screen_overlay();
 }

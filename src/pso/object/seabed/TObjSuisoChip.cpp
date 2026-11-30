@@ -290,7 +290,7 @@ void TObjSeabedSuiso_CH::init_kind_params() {
         switch_count = params >> 16;
         switch_count = (s32)switch_count < 0 ? 0 : (0xFF < (s32)switch_count ? 0xFF : (s32)switch_count);
         first_switch = params & 0xFFFF;
-        first_switch = first_switch < 0 ? 0 : (0x100 - (s32)switch_count < first_switch ? 0x100 - (s32)switch_count : first_switch);
+        first_switch = first_switch < 0 ? 0 : (256 - (s32)switch_count < first_switch ? 256 - (s32)switch_count : first_switch);
     } else {
         switch_count = 0;
         first_switch = 0;
@@ -423,7 +423,7 @@ TObjSeabedSuisoBrakable::TObjSeabedSuisoBrakable(ObjectSetData *set_data) {
     }
     init_model();
     switch_id = set_params[0];
-    if ((s32)switch_id < 0 || (s32)switch_id >= 0x100) {
+    if ((s32)switch_id < 0 || (s32)switch_id >= 256) {
         switch_id = -1;
     }
     init_collision_body_parts(this, &seabed_suiso_brakable_collision_bodies[kind], 1);
@@ -462,7 +462,7 @@ void TObjSeabedSuisoBrakable::throw_debris() {
     params.scale = 1.0f;
     params.model = 0;
     params.textures = get_texlist(0);
-    params.flags = 17;
+    params.flags = 0x11;
     piece = seabed_suiso_break_sets[kind].chips;
     for (i = 0; i < 17; i++, piece++) {
         if (piece->model >= 0) {

@@ -67,11 +67,11 @@ CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 TBoss6MagMotionEntry boss6_type2_motion_table[5] = {
-    {0x0, 0x0, 0x36, 0.8f},
-    {0x0, 0x1, 0x31, 0.8f},
-    {0x2, 0x3, 0x3, 0.4f},
-    {0x0, 0x3, 0x32, 0.4f},
-    {0x2, 0x0, 0xc, 0.5f},
+    {0, 0, 54, 0.8f},
+    {0, 1, 49, 0.8f},
+    {2, 3, 3, 0.4f},
+    {0, 3, 50, 0.4f},
+    {2, 0, 12, 0.5f},
 };
 __declspec(section ".data") TBoss6Mag *TBoss6Mag::instance_slots[2] = {
     NULL, NULL,
@@ -113,13 +113,13 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = NULL;
-    bind_enemy_combat_stats(register_boss(0x2E), dispatch_shared_handler_b(0x2E), register_object(0x2E));
+    bind_enemy_combat_stats(register_boss(46), dispatch_shared_handler_b(46), register_object(46));
     referenceHp = hp;
     initial_hp = hp;
     register_by_id();
-    param_index = 0x55;
+    param_index = 85;
     if (index == 1) {
-        param_index = 0x56;
+        param_index = 86;
     }
     set_param(param_index);
     add_flags_2e4(params->flags);
@@ -128,10 +128,10 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     init_motion_state();
     capture = ModelNodePositionCapture::create(boss6_mag_capture_nodes, node_positions);
     copy_mag_target(&chase_target, (TBoss6MagTarget *)&boss6_mag_initial_target);
-    tuning = (f32 *)dispatch_shared_handler_a(0x2E);
+    tuning = (f32 *)dispatch_shared_handler_a(46);
     dead_duration = (s32)tuning[0];
     if ((f32)dead_duration <= 0.0f) {
-        dead_duration = 0x96;
+        dead_duration = 150;
     }
     chase_speed_scale = tuning[1];
     if (chase_speed_scale <= 0.0f) {
@@ -273,7 +273,7 @@ f32 TBoss6Mag::receive_physical_attack(TObjChara *attacker, f32 scale) {
 
 f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision, s32 tech, s32 flags) {
     while (attackable == 0) {
-        if (payload.kind != 0x14 && TObjEneDD::query_teammate_state() == 0) {
+        if (payload.kind != 20 && TObjEneDD::query_teammate_state() == 0) {
             return 0.0f;
         }
         break;
@@ -621,7 +621,7 @@ void TBoss6Mag::turn_toward_target() {
     }
     subtract_vector(&v, &position);
     turn = 0x1B4;
-    if (owner->get_state() == 0xE) {
+    if (owner->get_state() == 14) {
         turn = 0x6D0;
     }
     calc_dir_angles(&yaw, &pitch, &v);
@@ -635,7 +635,7 @@ void TBoss6Mag::apply_random_drift() {
     f32 k;
     compute_random_dir_vec(&v, rotation.y, rotation.x);
     k = 1.3333334f;
-    if (owner->get_state() == 0xE) {
+    if (owner->get_state() == 14) {
         k *= chase_speed_scale;
     }
     v.x = v.x * k;
@@ -987,7 +987,7 @@ void TBoss6Mag::update_state_effects() {
         break;
     }
     if (!(frame_counter & 0x1F) && owner->is_active()) {
-        spawn_particle_effect_with_flags(&position, 0x224, 0x2040);
+        spawn_particle_effect_with_flags(&position, 548, 0x2040);
     }
 }
 

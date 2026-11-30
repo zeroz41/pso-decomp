@@ -39,13 +39,13 @@ void TItemWeaponSRankCard::update_weapon() {
 
 void TItemWeaponSRankCard::create_cane_if_ready(Vec *pos) {
     if (get_attack_stage() == 0) {
-        TItemEffCane::create(tl_05, this, -1, 0x1BD);
+        TItemEffCane::create(tl_05, this, -1, 445);
     }
 }
 
 void TItemWeaponSRankCard::emit_marker_effects() {
     Vec pos;
-    owner->get_anim_node_position(0x30, &pos);
+    owner->get_anim_node_position(48, &pos);
     if (owner->attack_state.get_validated_attack_stage() == 2) {
         fire_shot_at_target(&pos, item_model, 0);
         fire_shot_at_target(&pos, item_model, ANGLE_DEGREES(30));

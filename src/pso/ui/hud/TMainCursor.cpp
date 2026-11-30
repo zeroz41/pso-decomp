@@ -610,7 +610,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         case 4:
         case 5:
             VecCopy(&cur->origin, &player->body_center);
-            cur->set_max_targets(0xA);
+            cur->set_max_targets(10);
             break;
         }
         break;
@@ -674,7 +674,7 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
         break;
     case 4:
         if (TObjPlayer::is_effect_channel_active(player, index) && is_current_area_item_enabled() && player->test_action_mask(0x43001E) && (sub == 0xA || sub == 9)) {
-            return 0xF;
+            return 15;
         }
         break;
     case 5:
@@ -829,7 +829,7 @@ void LockOnActionSlot::reset_target_list() {
         target_list.get_record(i)->set_value(cursor_float_zero);
         target_list.get_record(i)->set_id(NO_ENTITY_ID);
         i += 1;
-    } while (i < 0xA);
+    } while (i < 10);
 }
 
 s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner, LockOnNearestTarget *best) {

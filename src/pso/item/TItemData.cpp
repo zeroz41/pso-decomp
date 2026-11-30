@@ -465,8 +465,8 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
 
     if (set != NULL) {
         init();
-        this->data1.data_u8[0] = (u8) (((u32) set->set_params[0] >> 0x18U) & 0xF);
-        this->data1.data_u8[1] = (u8) ((u32) set->set_params[0] >> 0x10U);
+        this->data1.data_u8[0] = (u8) (((u32) set->set_params[0] >> 24U) & 0xF);
+        this->data1.data_u8[1] = (u8) ((u32) set->set_params[0] >> 16U);
         item_kind = this->data1.data_u8[0];
         if ((item_kind == 0) || (item_kind == 1)) {
             this->data1.data_u8[1] = (u8) (this->data1.data_u8[1] + 1);
@@ -476,11 +476,11 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
         case 0:
             this->data1.data_u8[6] = (u8) ((u32) set->set_params[1] >> 8U);
             this->data1.data_u8[7] = (u8) set->set_params[1];
-            this->data1.data_u8[8] = (u8) ((u32) set->set_params[2] >> 0x18U);
-            this->data1.data_u8[9] = (u8) ((u32) set->set_params[2] >> 0x10U);
+            this->data1.data_u8[8] = (u8) ((u32) set->set_params[2] >> 24U);
+            this->data1.data_u8[9] = (u8) ((u32) set->set_params[2] >> 16U);
             this->data1.data_u8[10] = (u8) ((u32) set->set_params[2] >> 8U);
             this->data1.data_u8[11] = (u8) set->set_params[2];
-            this->data1.data_u8[3] = (u8) ((u32) set->set_params[1] >> 0x18U);
+            this->data1.data_u8[3] = (u8) ((u32) set->set_params[1] >> 24U);
             this->data1.data_u8[4] = (u8) set->set_params[0];
             return;
         case 3:
@@ -490,12 +490,12 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
             set_stack_count(1);
             return;
         case 4:
-            this->data2.data_u32 = (s32) (((u32) set->set_params[1] >> 0x10U) * 0xA);
+            this->data2.data_u32 = (s32) (((u32) set->set_params[1] >> 16U) * 10);
             return;
         case 1:
             this->data1.data_u8[5] = (u8) set->set_params[0];
-            this->data1.data_u8[3] = (u8) ((u32) set->set_params[1] >> 0x18U);
-            this->data1.data_u8[4] = (u8) ((u32) set->set_params[1] >> 0x10U);
+            this->data1.data_u8[3] = (u8) ((u32) set->set_params[1] >> 24U);
+            this->data1.data_u8[4] = (u8) ((u32) set->set_params[1] >> 16U);
             return;
         case 2:
             mag.init();
@@ -510,7 +510,7 @@ s32 get_item_icon_index(const TItemData *item) {
     u8 v;
     if (item->data1.data_u8[0] == 0) {
         ItemIconIndexTable t = item_icon_index_by_category_table;
-        if ((v = item->data1.data_u8[1]) < 0xAA) {
+        if ((v = item->data1.data_u8[1]) < 170) {
             v = get_weapon_class_motion_type(v);
         }
         if (v < ARRAY_COUNT(t.w)) {
@@ -559,7 +559,7 @@ void init_srank_weapon_item(TItemData *item_data, const char *name, u8 group) {
 }
 
 s8 TItemData::letter_index_to_char(s8 index) {
-    return (index != 0) ? (s8)(index + 0x40) : (s8)0;
+    return (index != 0) ? (s8)(index + 64) : (s8)0;
 }
 
 s8 TItemData::char_to_letter_index(s8 c) {
@@ -644,9 +644,9 @@ void TItemData::register_drop() { register_item_drop(this); }
 s32 TItemData::get_max_stack_size() {
     if (lookup_item_def() != 0) {
         if (((u8) this->data1.data_u8[0] == 3) && ((u8) this->data1.data_u8[1] == 0x10)) {
-            return 0x63;
+            return 99;
         }
-        return 0xA;
+        return 10;
     }
     return 1;
 }
@@ -823,13 +823,13 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
         switch (data1.data_u8[2])
       {
         case 0:
-          if (player->get_status_effect_type(0) != 0xF)
+          if (player->get_status_effect_type(0) != 15)
         {
           result |= 1;
         }
           break;
         case 1:
-          if (player->get_status_effect_type(0) != 0x10)
+          if (player->get_status_effect_type(0) != 16)
         {
           result |= 1;
         }
@@ -1030,7 +1030,7 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
   {
     case 26:
       weapon = player->get_equipped_weapon();
-      if ((weapon != 0) && (weapon->get_item_group() == 0x1A))
+      if ((weapon != 0) && (weapon->get_item_group() == 26))
     {
       multiplier = 2.0f;
     }
@@ -1038,7 +1038,7 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     case 38:
       item = player->get_equipped_weapon();
       partner = player->get_equipped_armor();
-      if (((((item != NULL) && (partner != NULL)) && (item->get_item_group() == 1)) && (item->get_item_index() == 5)) && (partner->get_item_index() == 0x28))
+      if (((((item != NULL) && (partner != NULL)) && (item->get_item_group() == 1)) && (item->get_item_index() == 5)) && (partner->get_item_index() == 40))
     {
       multiplier = 1.5f;
     }
@@ -1046,7 +1046,7 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     case 36:
       weapon_2 = player->get_equipped_weapon();
       partner_2 = player->get_equipped_armor();
-      if (((((weapon_2 != NULL) && (partner_2 != NULL)) && (weapon_2->get_item_group() == 2)) && (weapon_2->get_item_index() == 5)) && (partner_2->get_item_index() == 0x26))
+      if (((((weapon_2 != NULL) && (partner_2 != NULL)) && (weapon_2->get_item_group() == 2)) && (weapon_2->get_item_index() == 5)) && (partner_2->get_item_index() == 38))
     {
       multiplier = 1.5f;
     }
@@ -1054,7 +1054,7 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     case 37:
       weapon_3 = player->get_equipped_weapon();
       partner_3 = player->get_equipped_armor();
-      if (((((weapon_3 != NULL) && (partner_3 != NULL)) && (weapon_3->get_item_group() == 6)) && (weapon_3->get_item_index() == 6)) && (partner_3->get_item_index() == 0x27))
+      if (((((weapon_3 != NULL) && (partner_3 != NULL)) && (weapon_3->get_item_group() == 6)) && (weapon_3->get_item_index() == 6)) && (partner_3->get_item_index() == 39))
     {
       multiplier = 1.5f;
     }
@@ -1090,7 +1090,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
                 armor = other->get_equipped_armor();
                 if (armor != NULL) {
                     c = armor->get_item_index();
-                    if (c == 0x19 || c == 0x1A) {
+                    if (c == 25 || c == 26) {
                         v = 1.2f;
                         found = 1;
                     }
@@ -1106,7 +1106,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
                 armor = other->get_equipped_armor();
                 if (armor != NULL) {
                     c = armor->get_item_index();
-                    if (c == 0x1A || c == 0x18) {
+                    if (c == 26 || c == 24) {
                         v = 1.2f;
                         hit = 1;
                     }
@@ -1122,7 +1122,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
                 armor = other->get_equipped_armor();
                 if (armor != NULL) {
                     c = armor->get_item_index();
-                    if (c == 0x19 || c == 0x18) {
+                    if (c == 25 || c == 24) {
                         v = 1.2f;
                         hit2 = 1;
                     }
@@ -1133,21 +1133,21 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     case 40:
         a1 = player->get_equipped_weapon();
         b1 = player->get_equipped_shield();
-        if (a1 != NULL && b1 != NULL && a1->get_item_group() == 1 && a1->get_item_index() == 5 && b1->get_item_index() == 0x26) {
+        if (a1 != NULL && b1 != NULL && a1->get_item_group() == 1 && a1->get_item_index() == 5 && b1->get_item_index() == 38) {
             v = 1.5f;
         }
         break;
     case 38:
         a2 = player->get_equipped_weapon();
         b2 = player->get_equipped_shield();
-        if (a2 != NULL && b2 != NULL && a2->get_item_group() == 2 && a2->get_item_index() == 5 && b2->get_item_index() == 0x24) {
+        if (a2 != NULL && b2 != NULL && a2->get_item_group() == 2 && a2->get_item_index() == 5 && b2->get_item_index() == 36) {
             v = 1.5f;
         }
         break;
     case 39:
         a3 = player->get_equipped_weapon();
         b3 = player->get_equipped_shield();
-        if (a3 != NULL && b3 != NULL && a3->get_item_group() == 6 && a3->get_item_index() == 6 && b3->get_item_index() == 0x25) {
+        if (a3 != NULL && b3 != NULL && a3->get_item_group() == 6 && a3->get_item_index() == 6 && b3->get_item_index() == 37) {
             v = 1.5f;
         }
         break;
@@ -1179,7 +1179,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
     {
       first = player->get_equipped_shield();
       second = player->get_equipped_armor();
-      if (((first != NULL) && (second != NULL)) && (first->get_item_index() == 0x26) && (second->get_item_index() == 0x28))
+      if (((first != NULL) && (second != NULL)) && (first->get_item_index() == 38) && (second->get_item_index() == 40))
       {
         multiplier = 1.5f;
       }
@@ -1190,7 +1190,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
     {
       first_2 = player->get_equipped_shield();
       second_2 = player->get_equipped_armor();
-      if (((first_2 != NULL) && (second_2 != NULL)) && (first_2->get_item_index() == 0x24) && (second_2->get_item_index() == 0x26))
+      if (((first_2 != NULL) && (second_2 != NULL)) && (first_2->get_item_index() == 36) && (second_2->get_item_index() == 38))
       {
         multiplier = 1.5f;
       }
@@ -1201,7 +1201,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
     {
       first_3 = player->get_equipped_shield();
       second_3 = player->get_equipped_armor();
-      if (((first_3 != NULL) && (second_3 != NULL)) && (first_3->get_item_index() == 0x25) && (second_3->get_item_index() == 0x27))
+      if (((first_3 != NULL) && (second_3 != NULL)) && (first_3->get_item_index() == 37) && (second_3->get_item_index() == 39))
       {
         multiplier = 1.5f;
       }
@@ -1209,7 +1209,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
       break;
     case 26:
       item = player->get_equipped_shield();
-      if ((item != 0) && (item->get_item_index() == 0x1A))
+      if ((item != 0) && (item->get_item_index() == 26))
     {
       multiplier = 2.0f;
     }
@@ -1294,7 +1294,7 @@ s32 TItemData::calc_price() {
     else
       if (is_rare_item())
     {
-      price = 0x50;
+      price = 80;
     }
     else
     {
@@ -1327,7 +1327,7 @@ s32 TItemData::calc_price() {
     case 1:
       if (is_rare_item())
     {
-      price = 0x50;
+      price = 80;
     }
     else
       if (data1.data_u8[1] != 3)
@@ -1446,7 +1446,7 @@ const char *format_item_description(TItemData *item) {
                 }
             } else if (item->data1.data_u8[0] == 1 && item->data1.data_u8[1] == 3) {
                 if (name < 0x2E2) {
-                    if (p != NULL && out != NULL && p->stat != 0x1C) {
+                    if (p != NULL && out != NULL && p->stat != 28) {
                         sprintf(out, get_item_description_text(name), p->stat_amount + TItemData::get_unit_modifier(item));
                         return out;
                     }
@@ -1605,7 +1605,7 @@ void *lookup_item_pmt_record(u8 *item) {
         break;
     case 3:
         if (item[1] == 2) {
-            if (item[2] <= 0x1D) {
+            if (item[2] <= 29) {
                 r = get_pmt_record_by_type_id(item[1], item[4]);
             }
         } else {
@@ -1644,8 +1644,8 @@ int TItemData::calc_display_grade() {
         }
         break;
     }
-    if ((u8) base_rarity > 0xCU) {
-        base_rarity = 0xC;
+    if ((u8) base_rarity > 12U) {
+        base_rarity = 12;
     }
     return base_rarity;
 }
@@ -1663,12 +1663,12 @@ s32 TItemData::get_base_rarity() {
     case 3:
         p = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
         if (p != NULL && (p->flags & 0x80)) {
-            return 0xC;
+            return 12;
         }
         break;
     case 2:
         if (data1.data_u8[1] >= 0x28) {
-            return 0xC;
+            return 12;
         }
         break;
     }

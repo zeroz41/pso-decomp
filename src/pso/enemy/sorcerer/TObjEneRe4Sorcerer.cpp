@@ -198,10 +198,10 @@ void TObjEneRe4Sorcerer::load_resources() {
     } else {
         sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
-    re4_sorcerer_base_params = register_boss(0xA);
-    re4_sorcerer_attack_params = dispatch_shared_handler_b(0xA);
-    re4_sorcerer_resistance_params = register_object(0xA);
-    sorcerer_behavior_params = (s32 *)dispatch_shared_handler_a(0xA);
+    re4_sorcerer_base_params = register_boss(10);
+    re4_sorcerer_attack_params = dispatch_shared_handler_b(10);
+    re4_sorcerer_resistance_params = register_object(10);
+    sorcerer_behavior_params = (s32 *)dispatch_shared_handler_a(10);
     re4_sorcerer_render_node_index = 0;
     re4_sorcerer_saved_render_flags = 0;
     re4_sorcerer_effect_render_scale = 0.0f;
@@ -259,10 +259,10 @@ void TObjEneRe4Sorcerer::init_enemy() {
     reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
     set_state_8();
     movementParameters = &re4_sorcerer_init_params;
-    initialize_enemy_state(0x1F);
+    initialize_enemy_state(31);
     wall_reach = 15.0f;
-    enemy_init_acquire_period(0x1E);
-    enemy_init_validate_period(0x1E);
+    enemy_init_acquire_period(30);
+    enemy_init_validate_period(30);
     set_active();
     mode = 0;
     dispatch_action(mode, 4);
@@ -463,7 +463,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
 #pragma pop
 extern "C" {
 s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
-    if (tick_period_counter(this, &acquire_counter, 0x1E) != 0) {
+    if (tick_period_counter(this, &acquire_counter, 30) != 0) {
         return select_attack_target(ranger_range_sq, range_sq);
     }
     if (enemy_has_live_target() != 0) {
@@ -791,7 +791,7 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
         play_area_variant_sound(&this->position);
         break;
     case 3:
-        if (this->state_timer >= 0x3C) {
+        if (this->state_timer >= 60) {
             this->set_motion_by_state();
         }
         break;
@@ -852,7 +852,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
         play_area_variant_sound(&this->position);
         break;
     case 3:
-        if (this->state_timer >= 0x1E) {
+        if (this->state_timer >= 30) {
             this->request_death_effect();
         }
         break;
@@ -907,7 +907,7 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
             transition_enemy_state(2);
             return;
         }
-        if (state_timer > 0x5A) {
+        if (state_timer > 90) {
             transition_enemy_state(1);
         }
     case 5:
@@ -961,7 +961,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                     }
                     this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
                 }
-            } else if (this->state_timer >= 0xF0) {
+            } else if (this->state_timer >= 240) {
                 this->state_step = 5;
             }
             this->turn_to_target();
@@ -970,7 +970,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         case 1:
             if ((bit != NULL) && !bit->can_cast()) {
                 this->state_step = 5;
-            } else if (this->state_timer >= 0x5A) {
+            } else if (this->state_timer >= 90) {
                 this->requested_action = 3;
                 this->state_step = 3;
             }
@@ -1003,7 +1003,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
             }
             break;
         case 4:
-            if (this->state_timer >= 0x3C) {
+            if (this->state_timer >= 60) {
                 this->state_step = 5;
             }
             break;

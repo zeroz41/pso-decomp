@@ -249,10 +249,10 @@ void reload_lobby_floor_scene(void) {
     create_map_csn_ctrl();
     create_quad_sprites();
     TLoadCtrl::start_loading(2);
-    load_floor_object_set(0xF);
-    initialize_floor_transition(&floor_transition_state, 0xF, TLobby::lobby_number);
+    load_floor_object_set(15);
+    initialize_floor_transition(&floor_transition_state, 15, TLobby::lobby_number);
     floor_transition_state.set_next_floor_index(0);
-    set_current_floor_area(0xF);
+    set_current_floor_area(15);
     TScene::set_scene(TLobby::lobby_number);
     load_area_scene_and_init(&floor_transition_state);
     load_battle_param_entry();
@@ -326,7 +326,7 @@ void reload_floor_scene() {
     init_area_lights();
     depart_floor_population();
     clear_floor_population();
-    load_floor_object_set(0xF);
+    load_floor_object_set(15);
     arrive_floor_population();
     TLobby::create_tasks();
     TLoadCtrl::cleanup_scene();
@@ -456,7 +456,7 @@ void change_floor_reload_area(void) {
         new_game_setup_flags &= ~1;
         reset_enemy_and_object_ids();
         select_game_player_actions();
-        copy_game_variations(game_variations[0], 0x80);
+        copy_game_variations(game_variations[0], 128);
         apply_phase_keyboard_mode();
         run_load_callback_table(lobby_area_reload_callbacks, sizeof(lobby_area_reload_callbacks));
         reset_item_id_counters();
@@ -508,7 +508,7 @@ void cleanup_online_lobby_scene(void) {
     do {
         render_tick();
         i += 1;
-    } while (i < 0x1E);
+    } while (i < 30);
     cleanup();
     if (online_lobby_scene_handle == 0) {
         run_area_scene_cleanup(&floor_transition_state);
@@ -545,7 +545,7 @@ void run_lobby_frame() {
         } else {
             frame_count = online_lobby_frame_counter + 1;
             online_lobby_frame_counter = frame_count;
-            if (frame_count > 0xC) {
+            if (frame_count > 12) {
                 TLobby::disconnect_protocol();
             }
         }
@@ -595,7 +595,7 @@ void run_main_frame() {
         } else {
             frame_count = online_lobby_frame_counter + 1;
             online_lobby_frame_counter = frame_count;
-            if (frame_count > 0xC) {
+            if (frame_count > 12) {
                 TLobby::disconnect_protocol();
             }
         }
@@ -661,7 +661,7 @@ void run_online_lobby_scene(void) {
     }
     TLobby::clear_callback_and_reset_keyboard();
     reset_online_story_select();
-    load_floor_object_set(0xF);
+    load_floor_object_set(15);
     TAdDialingGC::open();
     ((TAdDialingGC *)tl_window)->create();
     online_lobby_scene_handle = init_network_and_connect();
@@ -699,9 +699,9 @@ void run_online_lobby_scene(void) {
             load_set_gsl_files();
             floor_transition_state.init_range(0);
         } else {
-            floor_transition_state.init_range(0xF);
+            floor_transition_state.init_range(15);
             floor_transition_state.set_next_floor_index(0);
-            set_current_floor_area(0xF);
+            set_current_floor_area(15);
             TScene::set_scene(0);
         }
         load_area_scene_and_init(&floor_transition_state);

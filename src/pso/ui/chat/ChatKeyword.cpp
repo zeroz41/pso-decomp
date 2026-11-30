@@ -2,7 +2,7 @@
 #include "pso/ui/chat/ChatKeyword.h"
 
 s32 find_chat_keyword(char *s, char (*names)[0x20], s32 lower) {
-    char buf[0x100];
+    char buf[256];
     s32 len;
     s32 i;
     s32 j;

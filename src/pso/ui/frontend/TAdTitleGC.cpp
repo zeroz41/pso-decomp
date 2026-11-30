@@ -77,7 +77,7 @@ TAdTitleGC::~TAdTitleGC() {}
 
 
 void TAdTitleGC::run_task() {
-    if (frames < 0xA) {
+    if (frames < 10) {
         frames = frames + 1;
     }
     alpha = alpha + 0xC;
@@ -85,7 +85,7 @@ void TAdTitleGC::run_task() {
         alpha = 0xFF;
     }
     update_title_rects();
-    calc_text_pos(text_pos, get_localized_text_entry(0x13, title));
+    calc_text_pos(text_pos, get_localized_text_entry(19, title));
 }
 
 // Per-rect slide-in factor update_title_rects scales the remaining frames by.
@@ -121,11 +121,11 @@ void TAdTitleGC::render() {
         set_depth_buffer_settings_2();
     }
     set_color_blending_mode(0, 8);
-    set_color_blending_mode(1, 0xA);
+    set_color_blending_mode(1, 10);
     draw_title_layer(title, 0x1FFFFFFF);
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
-    draw_title_text(this, text_pos, title, (alpha << 0x18) | 0xFF0000 | 0xFFFF, get_localized_text_entry(0x13, title));
+    draw_title_text(this, text_pos, title, (alpha << 24) | 0xFF0000 | 0xFFFF, get_localized_text_entry(19, title));
     if (render_direct == 0) {
         restore_saved_depth_alpha_state();
     }

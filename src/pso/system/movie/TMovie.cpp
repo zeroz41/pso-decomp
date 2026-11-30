@@ -185,7 +185,7 @@ void MovieState::free_buffer() {
 
 void MovieState::init(const char *filename) {
     reset_movie_state();
-    memset(&handle, 0, 0xC8);
+    memset(&handle, 0, 200);
     buffer = xmalloc(0x420000);
     handle = NULL;
     pad_C8 = 1;

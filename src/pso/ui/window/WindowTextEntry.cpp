@@ -26,7 +26,7 @@ void WindowTextEntry::reveal_all() {
     reveal_pos = 9e+05f;
 }
 
-extern const u32 text_entry_zero = 0x00000000;
+extern const u32 text_entry_zero = 0;
 extern const u32 text_entry_no_wrap_width = 0x4B189680;
 extern const u32 text_entry_small_advance = 0x41200000;
 extern const u32 text_entry_small_line_height = 0x41500000;
@@ -148,7 +148,7 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
         }
     }
     if ((str != 0U) && (flags & 0x20)) {
-        num = bounded_strlen(str, 0x400);
+        num = bounded_strlen(str, 1024);
         entry->text = new char[num + 1];
         strncpy(entry->text, str, num);
         *(char *)(num + (uaddr)entry->text) = 0;

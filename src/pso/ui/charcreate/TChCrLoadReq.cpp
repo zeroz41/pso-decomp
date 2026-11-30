@@ -32,9 +32,9 @@ s32 is_node_tree_valid(NJS_OBJECT *object) {
     if (object->evalflags & 0xFFFFE000) {
         return 0;
     }
-    static NJS_OBJECT *node_tree_range_start = (NJS_OBJECT *)0x0;
+    static NJS_OBJECT *node_tree_range_start = (NJS_OBJECT *)0;
     static NJS_OBJECT *node_tree_range_end = (NJS_OBJECT *)0x200000;
-    static void *model_range_start = (void *)0x0;
+    static void *model_range_start = (void *)0;
     static void *model_range_end = (void *)0x200000;
     if ((object->child > node_tree_range_start && object->child < node_tree_range_end) ||
         (object->sibling > node_tree_range_start && object->sibling < node_tree_range_end) ||

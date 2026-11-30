@@ -93,7 +93,7 @@ void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *sec
 
 void TItemEffectWeapon::push_trail_entry(const f32* first, const f32* second) {
     if (vertices != NULL && first != NULL && second != NULL) {
-        if (vertex_count == 0x20) {
+        if (vertex_count == 32) {
             vertex_count -= 2;
         }
         s32 count = vertex_count;

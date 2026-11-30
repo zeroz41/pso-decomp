@@ -86,21 +86,21 @@ extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {
 };
 
 void ItemListRow::advance_state() {
-    if ((u8) this->category_icon == 0x14) {
-        this->category_icon = 0x15U;
+    if ((u8) this->category_icon == 20) {
+        this->category_icon = 21U;
     }
 }
 
 void ItemListRow::finalize_state() {
-    if ((u8) this->category_icon == 0x15) {
-        this->category_icon = 0x14U;
+    if ((u8) this->category_icon == 21) {
+        this->category_icon = 20U;
     }
 }
 
 
 void ItemListRow::reset() {
-    this->status_icon = 0x33;
-    this->category_icon = 0x33;
+    this->status_icon = 51;
+    this->category_icon = 51;
     this->status_style = -1;
     this->category_style = -1;
     this->style = -1;
@@ -153,19 +153,19 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
         identified = item->is_identified();
         if (usable_action_flags != 0) {
             if (item_flags != 0) {
-                this->status_icon = 0x30;
+                this->status_icon = 48;
             } else {
-                this->status_icon = 0x2F;
+                this->status_icon = 47;
             }
         } else if (item_flags != 0) {
-            this->status_icon = 0xC;
+            this->status_icon = 12;
         } else {
             if ((identified == 0) && item->is_rare_item()) {
-                this->status_icon = 0x19;
+                this->status_icon = 25;
             } else if (requirement & 1) {
-                this->status_icon = 0x13;
+                this->status_icon = 19;
             } else {
-                this->status_icon = 0x33;
+                this->status_icon = 51;
             }
             this->status_style = -1;
         }
@@ -223,11 +223,11 @@ void ItemListRow::update_item_colors(TItemData *item) {
     if (player != NULL) {
         equip_requirements = check_equip_requirements(player, item, &requirement);
         item_flags = item->check_item_flags();
-        if ((u8) this->status_icon == 0x33) {
+        if ((u8) this->status_icon == 51) {
             if ((item_flags == 0) && item->is_rare_item()) {
-                this->status_icon = 0x19U;
+                this->status_icon = 25U;
             } else if (requirement & 1) {
-                this->status_icon = 0x13U;
+                this->status_icon = 19U;
             }
             this->status_style = -1;
         }
@@ -294,10 +294,10 @@ void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s
                 return;
             }
             if (item_group == 2) {
-                this->category_icon = 0xA;
+                this->category_icon = 10;
                 return;
             }
-            this->category_icon = 0xB;
+            this->category_icon = 11;
             return;
         case 2:
             this->category_icon = 3;
@@ -322,7 +322,7 @@ void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s
             return;
         case 0:
         default:
-            this->category_icon = 0x33;
+            this->category_icon = 51;
             return;
         }
         break;
@@ -331,9 +331,9 @@ void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s
 
 void ItemListRow::setup_entry_msg_d1(s32 item) {
     this->x = -18.0f;
-    this->status_icon = 0x33;
-    this->category_icon = 0x33;
-    this->label = replace_owned_string(TWindowSubStatusDisp::get_message_10(0xD1), this->label, 8, 1);
+    this->status_icon = 51;
+    this->category_icon = 51;
+    this->label = replace_owned_string(TWindowSubStatusDisp::get_message_10(209), this->label, 8, 1);
     this->style = 0xFF909090;
     this->item = item;
     this->flags |= 0xC5;
@@ -341,9 +341,9 @@ void ItemListRow::setup_entry_msg_d1(s32 item) {
 
 void ItemListRow::setup_entry_msg_d0(s32 item) {
     this->x = 0.0f;
-    this->status_icon = 0x33;
-    this->category_icon = 0x33;
-    this->label = replace_owned_string(TWindowSubStatusDisp::get_message_10(0xD0), this->label, 8, 1);
+    this->status_icon = 51;
+    this->category_icon = 51;
+    this->label = replace_owned_string(TWindowSubStatusDisp::get_message_10(208), this->label, 8, 1);
     this->style = 0xFF909090;
     this->item = item;
     this->flags |= 0xC5;
@@ -351,9 +351,9 @@ void ItemListRow::setup_entry_msg_d0(s32 item) {
 
 void ItemListRow::init_no_item_entry(s32 item) {
     this->x = 0.0f;
-    this->status_icon = 0x33;
-    this->category_icon = 0x33;
-    this->label = replace_owned_string(TWindowSubStatusDisp::get_message_10(0xCF), this->label, 8, 1);
+    this->status_icon = 51;
+    this->category_icon = 51;
+    this->label = replace_owned_string(TWindowSubStatusDisp::get_message_10(207), this->label, 8, 1);
     this->style = 0xFF909090;
     this->item = item;
     this->flags |= 0xC5;
@@ -373,7 +373,7 @@ void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 status_style, 
 
 void ItemListRow::init_meseta(s32 meseta, s32 item) {
     this->x = 0.0f;
-    this->status_icon = 0x33;
+    this->status_icon = 51;
     this->category_icon = 9;
     text_builder_reset();
     text_builder_append_int(meseta);
@@ -386,8 +386,8 @@ void ItemListRow::init_meseta(s32 meseta, s32 item) {
 
 void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
     this->x = 0.0f;
-    this->status_icon = 0x33;
-    this->category_icon = 0x2D;
+    this->status_icon = 51;
+    this->category_icon = 45;
     this->label = replace_owned_string(src, this->label, 8, 1);
     update_stat_line(stat);
     this->item = item;
@@ -409,9 +409,9 @@ void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
 void ItemListRow::init_status_entry_by_flag(s32 flag, const char *src, s32 item) {
     u8 category_icon;
     if (flag) {
-        category_icon = 0x14;
+        category_icon = 20;
     } else {
-        category_icon = 0x15;
+        category_icon = 21;
     }
     init_status_entry(category_icon, src, item);
     this->x = -18.0f;
@@ -422,11 +422,11 @@ void ItemListRow::init_list_entry(u8 icon, const char *src, s32 item) {
 
     status_icon_value = icon;
     this->x = -18.0f;
-    if (icon == 0x18) {
-        status_icon_value = 0x16;
+    if (icon == 24) {
+        status_icon_value = 22;
     }
     this->status_icon = status_icon_value;
-    this->category_icon = 0x33;
+    this->category_icon = 51;
     this->status_style = -1;
     this->category_style = -1;
     this->label = replace_owned_string(src, this->label, 8, 1);
@@ -434,14 +434,14 @@ void ItemListRow::init_list_entry(u8 icon, const char *src, s32 item) {
     this->suffix_style = -1;
     this->item = item;
     this->flags |= 0x145;
-    if (icon == 0x18) {
+    if (icon == 24) {
         this->flags |= 0x80;
         this->style = 0xFF909090;
     }
 }
 void ItemListRow::init_status_entry(u8 category_icon, const char *src, s32 item) {
     this->x = -18.0f;
-    this->status_icon = 0x33;
+    this->status_icon = 51;
     this->category_icon = category_icon;
     this->status_style = -1;
     this->category_style = -1;
@@ -527,7 +527,7 @@ void ItemListRow::set_ground_item(TItemData *item, s32 index) {
     s32 item_data;
 
     this->x = 0.0f;
-    this->status_icon = 0x33;
+    this->status_icon = 51;
     item_data = get_item_data(item);
     select_item_icon(item_data, item->data1.data_u8[0], item->data1.data_u8[1], item->is_wrapped());
     forward_message(get_shared_text_buffer(), item);
@@ -545,8 +545,8 @@ void ItemListRow::set_ground_item(TItemData *item, s32 index) {
 
 void ItemListRow::init_display(const char *src, s32 item) {
     this->x = -36.0f;
-    this->status_icon = 0x33;
-    this->category_icon = 0x33;
+    this->status_icon = 51;
+    this->category_icon = 51;
     this->label = replace_owned_string(src, this->label, 8, 1);
     this->style = -1;
     this->item = item;
@@ -573,9 +573,9 @@ char *ItemListRow::replace_owned_string(const char *src, char *buf, s32 mask, s3
 void ItemListRow::calc_row_width() {
     this->width = 0.0f;
     if (this->is_flag_4_set()) {
-        if (this->status_icon != 0x33) {
+        if (this->status_icon != 51) {
             this->width += 36.0f;
-        } else if (this->category_icon != 0x33) {
+        } else if (this->category_icon != 51) {
             this->width += 18.0f;
         }
         if (this->label != 0) {
@@ -601,7 +601,7 @@ void draw_item_list_icon(WindowDrawContext *win, ItemListPosition *pos, s32 icon
     f32 offset;
     f32 edge;
 
-    if ((u8)icon != 0x33) {
+    if ((u8)icon != 51) {
         p = pos;
         begin_screen_draw(1);
         set_texture_list(hud_texlist);

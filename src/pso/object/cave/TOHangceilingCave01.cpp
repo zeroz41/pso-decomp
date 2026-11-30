@@ -185,7 +185,7 @@ void TOHangceilingCaveBase::run_task() {
         update_state();
         play_mode_sound();
         if (is_in_view() != 0 && mode != 3 && is_passing_frame(8.0f)) {
-            spawn_particle_effect(&position, 0x64);
+            spawn_particle_effect(&position, 100);
         }
     }
 }

@@ -55,7 +55,7 @@ Bm3FlyParameters * bm3_fly_lobby_params;
 BmlResource * bm3_fly_nest_resources;
 TBreakUpMdlData * bm3_fly_breakup_model;
 
-const BreakUpParamRow bm3_fly_breakup_params = { 0x14, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
+const BreakUpParamRow bm3_fly_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 const char *bm3_fly_name = "TObjEneBm3Fly";
 
 EnemyMoveParams bm3_fly_decision_row = {
@@ -200,7 +200,7 @@ void TObjEneBm3Fly::run_task() {
         this->update_action_state();
         effect = this->particle_effect;
         if (effect == NULL) {
-            this->particle_effect = create_particle_emitter(&this->body_center, 0xC7);
+            this->particle_effect = create_particle_emitter(&this->body_center, 199);
             effect = this->particle_effect;
             if (effect != NULL) {
                 effect->enable();
@@ -983,7 +983,7 @@ void TObjEneBm3Fly::action(s32 msg) {
             nest->remove_child(this);
         }
         enemy_death_stub();
-        debug_effect_hook_scaled(0xF1, 1.0f);
+        debug_effect_hook_scaled(241, 1.0f);
         play_sound_effect(this->remap_sound_for_area(0x4003E425), &this->position, 0, 0);
         create_breakup_mdl(bm3_fly_breakup_model, &bm3_fly_breakup_params,
                            this->texlist, &this->body_center, this->rotation.y);
@@ -1048,8 +1048,8 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
                     this->step = 2;
                     this->slide_speed = 0.0f;
                     this->status_flags &= ~BM3_FLY_SHADOW;
-                    spawn_dead_spot_kind2_scale2_5(&position, 0xA);
-                    spawn_effect_at_ground(&this->position, 0x1E);
+                    spawn_dead_spot_kind2_scale2_5(&position, 10);
+                    spawn_effect_at_ground(&this->position, 30);
                 }
             }
             this->clamp_flight_height();

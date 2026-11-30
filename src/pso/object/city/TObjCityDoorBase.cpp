@@ -269,7 +269,7 @@ void TObjCityDoor_Guild::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(get_city_common_model(0x15), get_city_common_motion(0xC), frame);
+        draw_ginja_model_with_motion(get_city_common_model(21), get_city_common_motion(12), frame);
         pop_matrix();
     }
 }
@@ -366,7 +366,7 @@ void TObjCityDoor_Med::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         translate_matrix(0, 0.0f, 0.0f, -80.0f);
-        draw_ginja_model_with_motion(get_city_common_model(0x14), get_city_common_motion(0xB), frame);
+        draw_ginja_model_with_motion(get_city_common_model(20), get_city_common_motion(11), frame);
         pop_matrix();
     }
 }
@@ -492,7 +492,7 @@ void TObjCityDoor_Lobby::draw_door() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_object(get_city_common_model(0xE));
+        draw_ginja_object(get_city_common_model(14));
         pop_matrix();
     }
 }

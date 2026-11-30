@@ -59,8 +59,8 @@ TODoorAncient08::TODoorAncient08(TObject *parent, ObjectSetData *set_data) : TOD
     register_object_by_id();
     if (set_params[0] < 0) {
         set_params[0] = 0;
-    } else if (set_params[0] > 0xFC) {
-        set_params[0] = 0xFC;
+    } else if (set_params[0] > 252) {
+        set_params[0] = 252;
     }
     init_door_switch_binding();
     extra_switch_ids[0] = set_params[0] + 1;
@@ -329,7 +329,7 @@ void TODoorAncient08::play_open_sound() {
 
 s32 TODoorAncient08::init_door_switch_binding() {
     switch_id = set_params[0];
-    if (switch_id > 0x100) {
+    if (switch_id > 256) {
         lock_mode = 0;
     } else if (switch_id < 0) {
         lock_mode = 1;

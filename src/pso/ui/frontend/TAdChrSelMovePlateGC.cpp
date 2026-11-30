@@ -54,7 +54,7 @@ void TAdChrSelMovePlateGC::run_task() {
     u32 i;
     for (i = 0; i < count; i++) {
         s32 v;
-        opacity[i] += 0x16;
+        opacity[i] += 22;
         v = opacity[i];
         if (v > 0xFF) {
             v = 0xFF;

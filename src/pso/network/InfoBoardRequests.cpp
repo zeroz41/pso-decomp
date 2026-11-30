@@ -38,8 +38,8 @@ void set_info_board_text(char *text) {
     char *board_text;
     board_text = get_character_save_record(0xFFFFU)->info_board_text;
     mask_profanity_words(text, get_shared_text_buffer());
-    strncpy(board_text, get_shared_text_buffer(), 0xAB);
-    board_text[0xAB] = 0;
+    strncpy(board_text, get_shared_text_buffer(), 171);
+    board_text[171] = 0;
     info_board_state_flags |= 1;
 }
 void reset_info_board() { (info_board_state_flags) = 0; (information_board_response_buffer) = 0; }

@@ -33,8 +33,8 @@ const char TBoss6Demo21_TYPE2_DEAD::class_name_string[] = "TBoss6Demo21_TYPE2_DE
 extern "C" const Vec boss6_type2_dead_origin = {-10000.0f, 0.0f, 0.0f};
 extern "C" const Vec boss6_type2_dead_burst_offset = {0.0f, 0.0f, -142.0f};
 extern "C" const Vec boss6_type2_dead_final_offset = {0.0f, -2.0f, 6.4f};
-extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_a[] = {{0x24}, {-1}};
-extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_b[] = {{0x19}, {-1}};
+extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_a[] = {{36}, {-1}};
+extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_b[] = {{25}, {-1}};
 extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_c[] = {{2}, {3}, {-1}};
 extern "C" const Angle3 boss6_type2_dead_camera_angles = {0, 0, 0};
 extern "C" const CameraPlayback boss6_type2_dead_camera_script = {1, 1, 0, 0.0f, 0.7f};
@@ -43,7 +43,7 @@ extern "C" const u32 boss6_type2_dead_trail_colors[3] = {0xffff4000, 0xffffff60,
 const char *TBoss6Demo21_TYPE2_DEAD::name = TBoss6Demo21_TYPE2_DEAD::class_name_string;
 #pragma pool_data off
 void TBoss6Demo21_TYPE2_DEAD::draw_model_13() {
-    if (timer >= 0x1AC) {
+    if (timer >= 428) {
         push_matrix();
         set_motion_packed_rotation();
         post_translate_matrix(&camera_position.x);
@@ -60,11 +60,11 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
     s32 t;
     f = 0.0f;
     t = timer;
-    if (t > 0x11D && t < 0x1AC) {
-        if (t >= 0x12C && t <= 0x1AC) {
+    if (t > 285 && t < 428) {
+        if (t >= 300 && t <= 428) {
             f = 1.0f;
-        } else if (t > 0x11D && t < 0x12C) {
-            f = (f32)(t - 0x11D) / 15.0f;
+        } else if (t > 285 && t < 300) {
+            f = (f32)(t - 285) / 15.0f;
         }
     }
     if (0.0f != f) {
@@ -93,13 +93,13 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
 
     f = 0.0f;
     t = timer;
-    if (t > 0x101 && t < 0x12C) {
-        if (t >= 0x10F && t <= 0x11D) {
+    if (t > 257 && t < 300) {
+        if (t >= 271 && t <= 285) {
             f = 1.0f;
-        } else if (t > 0x101 && t < 0x10F) {
-            f = (f32)(t - 0x101) / 14.0f;
-        } else if (t > 0x11D && t < 0x12C) {
-            f = (f32) (0x12C - t) / 15.0f;
+        } else if (t > 257 && t < 271) {
+            f = (f32)(t - 257) / 14.0f;
+        } else if (t > 285 && t < 300) {
+            f = (f32) (300 - t) / 15.0f;
         }
     }
     if (0.0f != f) {
@@ -177,10 +177,10 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         play_sound_effect(0x40032830, 0, 0, 0);
         break;
     }
-    if (timer >= 0x12C && timer <= 0x1AC) {
+    if (timer >= 300 && timer <= 428) {
         play_persistent_sound(0x4003352E, this, NULL, 0, 0);
     }
-    if (timer >= 0x1D7 && timer <= 0x23A) {
+    if (timer >= 471 && timer <= 570) {
         play_persistent_sound(0x32D2F, this, NULL, 0, 0);
     }
     switch (timer) {
@@ -188,23 +188,23 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
     case 207: {
         Vec p = camera_position;
         vec3_add_to(&p, &boss6_type2_dead_burst_offset);
-        spawn_particle_effect_with_flags(&p, 0x221, 0x40);
-        spawn_particle_effect_with_flags(&p, 0x22F, 0x40);
+        spawn_particle_effect_with_flags(&p, 545, 0x40);
+        spawn_particle_effect_with_flags(&p, 559, 0x40);
         break;
     }
-    case 0x1AC:
-        spawn_particle_effect_with_flags(&effect_position_8, 0x223, 0x40);
+    case 428:
+        spawn_particle_effect_with_flags(&effect_position_8, 547, 0x40);
         break;
     case 570: {
         Vec p = camera_position;
         vec3_add_to(&p, &boss6_type2_dead_final_offset);
-        spawn_particle_effect_with_flags(&p, 0xA4, 0x40);
-        spawn_particle_effect_with_flags(&p, 0xE3, 0x40);
+        spawn_particle_effect_with_flags(&p, 164, 0x40);
+        spawn_particle_effect_with_flags(&p, 227, 0x40);
         break;
     }
     }
-    if (timer >= 0x12C && timer < 0x1BA) {
-        spawn_particle_effect_with_flags(&effect_position_8, 0x22E, 0x40);
+    if (timer >= 300 && timer < 442) {
+        spawn_particle_effect_with_flags(&effect_position_8, 558, 0x40);
     }
     {
         Vec *ptrs[4];
@@ -229,7 +229,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
             }
         }
     }
-    if (timer >= 0x1AE) {
+    if (timer >= 430) {
         VecCopy(&points[0], &trail_positions[0]);
         VecCopy(&points[2], &trail_positions[1]);
         VecCopy(&points[1], &points[0]);
@@ -239,7 +239,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         points[1].z *= 0.5f;
         trail_effect->set_effect_points(points, boss6_type2_dead_trail_colors);
     }
-    if (timer == 0x23A) {
+    if (timer == 570) {
         s32 n = TLobby::get_game_mode();
         Vec c;
         s32 i;
@@ -259,18 +259,18 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         }
     }
     switch (timer) {
-    case 0x5F:
-    case 0x82:
-    case 0xB1:
-    case 0xCD:
-    case 0xFA:
-    case 0x10E:
-    case 0x23C:
-        start_pad_rumble_all(0xC0, 0xF);
+    case 95:
+    case 130:
+    case 177:
+    case 205:
+    case 250:
+    case 270:
+    case 572:
+        start_pad_rumble_all(0xC0, 15);
         break;
     }
     timer++;
-    if (timer >= 0x2CA || plot->get_scene_state() != 7) {
+    if (timer >= 714 || plot->get_scene_state() != 7) {
         queue_destruction();
     }
 }
@@ -325,9 +325,9 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     models[2].model = get_bml_model(archive, 8);
     models[2].texture = get_bml_texlist(archive, 8);
     models[2].motion = get_bml_motion(archive, 8);
-    models[3].model = get_bml_model(archive, 0xD);
-    models[3].texture = get_bml_texlist(archive, 0xD);
-    models[3].motion = get_bml_motion(archive, 0x3D);
+    models[3].model = get_bml_model(archive, 13);
+    models[3].texture = get_bml_texlist(archive, 13);
+    models[3].motion = get_bml_motion(archive, 61);
     capture_5 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_a, &effect_position_5);
     capture_8 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_b, &effect_position_8);
     capture_13 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_c, trail_positions);
@@ -337,7 +337,7 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
-    trail_effect = TBoss6Zanzo::create(this, 3, 0xF);
+    trail_effect = TBoss6Zanzo::create(this, 3, 15);
     frame = 0.0f;
     timer = 0;
 }

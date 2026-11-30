@@ -157,11 +157,11 @@ s32 TObjEnePanBARA::is_below_half_hp() {
 }
 
 s32 TObjEnePanBARA::has_reached_partner() {
-    return (u8)(state == 0xE);
+    return (u8)(state == 14);
 }
 
 s32 TObjEnePanBARA::is_moving_to_partner() {
-    return (u8)(state == 0xD);
+    return (u8)(state == 13);
 }
 
 s32 TObjEnePanBARA::check_can_attack() {
@@ -173,7 +173,7 @@ s32 TObjEnePanBARA::check_can_attack() {
 }
 
 s32 TObjEnePanBARA::is_phase_12() {
-    return (u8)(state == 0xC);
+    return (u8)(state == 12);
 }
 
 void TObjMotion::clear_motion_flags(s32 flags) {
@@ -704,16 +704,16 @@ void TObjEnePanBARA::attack_target_player(s32 id) {
         }
         roll = random_ratio();
         if (roll <= jelin_chance) {
-            level = dispatch_shared_handler_a(0x33)->values.integers[1]; // Jelin level
-            if (level < 0 || level > 0xE) {
+            level = dispatch_shared_handler_a(51)->values.integers[1];   // Jelin level
+            if (level < 0 || level > 14) {
                 level = 0;
             }
             TTecJelin::create(this, &body_center, &player->body_center, level);
             return;
         }
         if (roll <= jelin_chance + zalure_chance) {
-            level = dispatch_shared_handler_a(0x33)->values.integers[2]; // Zalure level
-            if (level < 0 || level > 0xE) {
+            level = dispatch_shared_handler_a(51)->values.integers[2];   // Zalure level
+            if (level < 0 || level > 14) {
                 level = 0;
             }
             TTecZarua::create_instance(this, &body_center, &player->body_center, level);
@@ -733,7 +733,7 @@ void TObjEnePanBARA::spawn_periodic_particle() {
     if (!(frame_count & 7)) {
         VecCopy(&point, &shadow_position);
         point.y += 5.0f;
-        spawn_particle_effect(&point, 0xF3);
+        spawn_particle_effect(&point, 243);
     }
 }
 #pragma pop
@@ -777,7 +777,7 @@ void TObjEnePanBARA::handle_split_flag() {
 }
 
 void TObjEnePanBARA::start_action() {
-    this->set_random_action_timer(0xF, 0x3C);
+    this->set_random_action_timer(15, 60);
     collision_body_parts->flags |= 1;
     this->collision_enabled = 1;
     if (this->prev_state == 1) {
@@ -810,10 +810,10 @@ void TObjEnePanBARA::update_wait() {
     }
     if (this->half_index == 1 && partner->is_phase_12()) {
         if (partner_distance < 27.5f) {
-            set_state(0xA);
+            set_state(10);
             return;
         }
-        set_state(0xD);
+        set_state(13);
         return;
     }
     idx = find_nearest_visible_player(this, &v, 500.0f);
@@ -861,17 +861,17 @@ void TObjEnePanBARA::update_wait() {
     a.z *= move_speed;
     try_move_with_detour(&a);
     if (is_below_half_hp()) {
-        set_state(0xC);
+        set_state(12);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     if (find_target_in_front() != 0) {
         e = find_entity_by_id(this->target_id);
         if (e != NULL && horizontal_distance_squared(&e->position, &position) < 756.25f) {
-            set_state(0xA);
+            set_state(10);
             return;
         }
         set_state(9);
@@ -889,7 +889,7 @@ void TObjEnePanBARA::update_move_to_target() {
     Vec step;
     f32 dist;
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     if (this->partner->is_dying()) {
@@ -943,7 +943,7 @@ void TObjEnePanBARA::update_slide_in() {
     f32 fraction;
     s32 frames_left;
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     if (this->partner->is_dying()) {
@@ -1018,7 +1018,7 @@ void TObjEnePanBARA::enter_dead() {
     set_requested_action(motion);
     static s32 sound_ids[2] = { remap_sound_for_area(0x4003B836), remap_sound_for_area(0x4003BB35) };
     play_sound_effect(sound_ids[this->half_index], &position, 0, 0);
-    this->action_timer = 0xA4;
+    this->action_timer = 164;
 }
 #pragma pop
 
@@ -1031,11 +1031,11 @@ void TObjEnePanBARA::update_dead() {
     if (f >= 24.0f && f < 24.0f + panarms_particle_frame_window) {
         VecCopy(&v, &shadow_position);
         v.y += 5.0f;
-        spawn_particle_effect(&v, 0xF3);
+        spawn_particle_effect(&v, 243);
     }
-    if (this->action_timer <= 0x78) {
-        if (this->action_timer == 0x78) {
-            spawn_ground_effect(&shadow_position, 0x78);
+    if (this->action_timer <= 120) {
+        if (this->action_timer == 120) {
+            spawn_ground_effect(&shadow_position, 120);
             spawn_dead_spot_kind1_scale15(&shadow_position, 6);
         }
         this->position.y += -0.15625f;
@@ -1095,19 +1095,19 @@ void TObjEnePanBARA::update_chase_target() {
     step.z *= this->move_speed;
     try_move_with_detour(&step);
     if (0.0f == this->move_speed) {
-        set_state(0xA);
+        set_state(10);
         return;
     }
     if (horizontal_distance_squared(&p->position, &this->position) < 625.0f) {
-        set_state(0xB);
+        set_state(11);
         return;
     }
     if (is_below_half_hp()) {
-        set_state(0xC);
+        set_state(12);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     spawn_periodic_particle();
@@ -1115,7 +1115,7 @@ void TObjEnePanBARA::update_chase_target() {
 
 void TObjEnePanBARA::init_action() {
     collision_body_parts->flags |= 1;
-    this->set_random_action_timer(0xF, 0x1E);
+    this->set_random_action_timer(15, 30);
     this->visible = 1;
     this->collision_enabled = 1;
     this->move_speed = 0.0f;
@@ -1142,11 +1142,11 @@ void TObjEnePanBARA::update_retreat() {
     v.y = 0.0f;
     try_move_with_detour(&v);
     if (is_below_half_hp()) {
-        set_state(0xC);
+        set_state(12);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     this->spawn_periodic_particle();
@@ -1188,7 +1188,7 @@ void TObjEnePanBARA::enter_call_partner() {
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
-        this->action_timer = 0x96;
+        this->action_timer = 150;
         this->heal_called = 1;
         play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->position, 0, 0);
         this->motion_flags &= ~MOTION_NO_BLEND;
@@ -1200,11 +1200,11 @@ void TObjEnePanBARA::enter_call_partner() {
 #pragma fp_contract on
 void TObjEnePanBARA::update_call_partner() {
     if (partner->has_reached_partner()) {
-        set_state(0xF);
+        set_state(15);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     if ((--this->action_timer < 0 && !partner->is_moving_to_partner()) || this->partner->is_dying()) {
@@ -1234,7 +1234,7 @@ void TObjEnePanBARA::start_phase2_timer150() {
 void TObjEnePanBARA::update_move_to_partner() {
     Vec v;
     if (check_can_attack() != 0) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     if (--this->action_timer < 0 || !partner->is_phase_12()) {
@@ -1258,7 +1258,7 @@ void TObjEnePanBARA::update_move_to_partner() {
         try_move_with_detour(&v);
     }
     if (partner_distance < 25.0f) {
-        set_state(0xE);
+        set_state(14);
         return;
     }
     this->spawn_periodic_particle();
@@ -1305,8 +1305,8 @@ void TObjEnePanBARA::update_heal() {
         set_requested_action(4);
     }
     if (-15.0f == (f32) this->action_timer) {
-        level = dispatch_shared_handler_a(0x33)->values.integers[0]; // Resta level
-        if (level < 0 || level > 0xE) {
+        level = dispatch_shared_handler_a(51)->values.integers[0];   // Resta level
+        if (level < 0 || level > 14) {
             level = 0;
         }
         TTecResta::create(this, &position, level);
@@ -1322,7 +1322,7 @@ void TObjEnePanBARA::init_attack_state() {
     this->visible = 1;
     this->collision_enabled = 1;
     this->move_speed = 0.0f;
-    this->action_timer = 0x3C;
+    this->action_timer = 60;
     this->partner_death_seen = 1;
     if (angle_difference_abs(this->rotation.y, this->partner_angle) < ANGLE_DEGREES(45)) {
         if (angle_diff_s16(this->rotation.y, this->partner_angle) >= 0) {

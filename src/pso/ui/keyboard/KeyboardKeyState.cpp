@@ -32,7 +32,7 @@ void TWindowKeyBoardBase::set_flag62_bit8() { request_flags |= 0x8; }
 s32 KeyboardKeyState::append_char(s8 port_index) {
     s32 err;
     u8 *p;
-    if (raw_count >= 0x7C) {
+    if (raw_count >= 124) {
         return 1;
     }
     err = poll_keyboard_port(port_index, (u8 *)(s32 *)&raw[raw_count]);
@@ -174,7 +174,7 @@ void KeyboardKeyState::reset_inactive_keys() {
     do {
         if (!is_key_pressed(p->key)) {
             p->key = 0;
-            p->timer = 0x23;
+            p->timer = 35;
         }
         i += 1;
         p += 1;
@@ -200,7 +200,7 @@ void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
     for (i = 0; i < ARRAY_COUNT(repeat); i++, q++) {
         if (q->key == 0) {
             q->key = key;
-            q->timer = 0x23;
+            q->timer = 35;
         }
     }
 }
@@ -271,7 +271,7 @@ void KeyboardKeyState::clear_key_state() {
     }
     for (i = 0; i < ARRAY_COUNT(repeat); i++) {
         repeat[i].key = 0;
-        repeat[i].timer = 0x23;
+        repeat[i].timer = 35;
     }
     for (i = 0; i < ARRAY_COUNT(pressed); i++) {
         pressed[i] = 0;

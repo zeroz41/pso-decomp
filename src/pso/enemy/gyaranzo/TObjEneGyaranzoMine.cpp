@@ -78,7 +78,7 @@ void TObjEneGyaranzoMine::explode() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & 0x180000) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {
                 break;
@@ -90,7 +90,7 @@ void TObjEneGyaranzoMine::explode() {
             }
         }
     }
-    spawn_particle_effect(&position, 0xFB);
+    spawn_particle_effect(&position, 251);
     play_sound_effect(remap_area_sound_id(0x4003A80C, 0x19), &position, 0, 0);
     queue_destruction();
 }
@@ -126,7 +126,7 @@ void TObjEneGyaranzoMine::run_task() {
             rotate_vector_by_matrix(0, &velocity, &velocity);
             pop_matrix();
             pitch = 0;
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
             state = 1;
         }
         break;
@@ -162,7 +162,7 @@ void TObjEneGyaranzoMine::run_task() {
     }
     VecCopy(&probe_position, &position);
     probe_position.y += 5.0f;
-    if (timer >= 0x96) {
+    if (timer >= 150) {
         explode();
     }
 }

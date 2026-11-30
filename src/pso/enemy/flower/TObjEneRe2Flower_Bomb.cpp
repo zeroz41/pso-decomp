@@ -53,7 +53,7 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
         flags |= 0x100000;
     }
     if (this->bodies->flags & flags) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             p = TObjPlayer::get_battle_param(i);
             if (p == 0) {
                 break;
@@ -94,7 +94,7 @@ void TObjEneRe2Flower_Bomb::run_task() {
             queue_destruction();
             return;
         }
-        if (age >= 0x12) {
+        if (age >= 18) {
             vertical_speed -= 0.1f;
         }
         VecCopy(&tmp, &start_position);
@@ -126,7 +126,7 @@ void TObjEneRe2Flower_Bomb::run_task() {
             bodies->flags |= 2;
         }
         bodies->offset.y = d;
-        if (age >= 0x14) {
+        if (age >= 20) {
             contact.contact_flags |= 2;
         }
         if (deliver_direct_no_history(&contact, const_cast<DirectAttackPayload *>(&flower_bomb_attack.attack)) != 0) {
@@ -141,7 +141,7 @@ void TObjEneRe2Flower_Bomb::run_task() {
         rot.x = ANGLE_DEGREES(180);
         rot.y = heading;
         rot.z = 0;
-        effect = static_cast<TParticleCtrl *>(spawn_particle_effect_with_rotation(&start_position, &rot, 0xD0, 0x40));
+        effect = static_cast<TParticleCtrl *>(spawn_particle_effect_with_rotation(&start_position, &rot, 208, 0x40));
         if (effect != NULL) {
             effect->enable();
         }

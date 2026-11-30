@@ -243,12 +243,12 @@ void TAdChrSelPlayerGC::run_task() {
             }
             animation_ticks = animation_ticks + 1;
             t = animation_ticks;
-            if (t == 0x384 || t == 0x708) {
+            if (t == 900 || t == 1800) {
                 set_cursor_index_1();
-            } else if (t == 0x546) {
+            } else if (t == 1350) {
                 set_cursor_index_2();
             }
-            if (animation_ticks == 0x8CA) {
+            if (animation_ticks == 2250) {
                 reset_cursor();
                 animation_ticks = 0;
             }
@@ -298,12 +298,12 @@ void TAdChrSelPlayerGC::update_chara_making() {
     rotate_matrix_y(0, rotation.y);
     set_texture_list(preview_data->get_status_sub());
     draw_model_with_arg(preview_data->get_body_model());
-    push_matrix_from(get_joint_matrix(0x3A));
+    push_matrix_from(get_joint_matrix(58));
     set_texture_list(preview_data->get_status_data());
     TObjPlayer::draw_part_model(preview_data->get_attachment_model());
     pop_matrix();
     if (preview_data->get_head_model() != NULL) {
-        push_matrix_from(get_joint_matrix(0x3B));
+        push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
         TCharaMaking::enable_making();
         TObjPlayer::draw_part_model(preview_data->get_head_model());
@@ -311,7 +311,7 @@ void TAdChrSelPlayerGC::update_chara_making() {
         pop_matrix();
     }
     if (preview_data->get_hair_model() != NULL) {
-        push_matrix_from(get_joint_matrix(0x3B));
+        push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
         TCharaMaking::enable_making();
         draw_model_tinted_opaque(preview_data->get_hair_model(), &visual_record);

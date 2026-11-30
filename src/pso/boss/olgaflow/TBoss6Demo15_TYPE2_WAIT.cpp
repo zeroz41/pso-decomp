@@ -41,7 +41,7 @@ static const WaitDemoCsnEntry wait_demo_csn_entries[10] = {
 };
 static const Vec wait_demo_orbit_center = {-10000.0f, 0.0f, 0.0f};
 
-__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = {0x1F, 0x21};
+__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = {31, 33};
 
 void TBoss6Demo15_TYPE2_WAIT::draw_parts() {
     s32 i;
@@ -181,7 +181,7 @@ TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject
     reset_orbit();
     update_orbit_position();
     VecCopy(&prev_position, &position);
-    emitter = create_particle_emitter(&position, 0x225);
+    emitter = create_particle_emitter(&position, 549);
     if (emitter != NULL) {
         emitter->set_flags(0x40);
     }

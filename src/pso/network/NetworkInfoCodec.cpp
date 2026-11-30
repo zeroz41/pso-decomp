@@ -3,7 +3,7 @@
 #include "pso/network/NetworkInfoCodec.h"
 #include "pso/system/ArrayCount.h"
 char network_info_file_header[19] = "GAMECUBE_NETINFO\r\n";
-extern char network_info_unparsed_config_lines[0x400];
+extern char network_info_unparsed_config_lines[1024];
 extern char network_info_config_key_iver[5];
 extern char network_info_config_key_cnum[5];
 extern char network_info_config_key_mnum[5];
@@ -232,9 +232,9 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
 #pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_decimal(char *s, u32 n) {
-    char buf[0x20];
+    char buf[32];
     s32 r;
-    if (n > 0x20) {
+    if (n > 32) {
         return 0;
     }
     strncpy(buf, s, n);
@@ -249,9 +249,9 @@ s32 parse_network_info_config_decimal(char *s, u32 n) {
 #pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_hex(char *s, u32 n) {
-    char buf[0x20];
+    char buf[32];
     s32 r;
-    if (n > 0x20) {
+    if (n > 32) {
         return 0;
     }
     strncpy(buf, s, n);
@@ -325,8 +325,8 @@ s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfo
     s32 r;
     bind_network_info_cipher_pool((u32 *)&network_info_cipher_workspace, 1);
     key = allocate_network_info_cipher_key(key_data);
-    for (i = 0; i < size; i += 0x10) {
-        if (decrypt_network_info_cipher_blocks(key, payload + i, 0x10, payload + i) != 0) {
+    for (i = 0; i < size; i += 16) {
+        if (decrypt_network_info_cipher_blocks(key, payload + i, 16, payload + i) != 0) {
             return -1;
         }
     }
@@ -468,7 +468,7 @@ void release_network_info_cipher_key(u32 *mask) {
 #pragma pop
 
 NetworkInfoCipherWorkspace network_info_cipher_workspace;
-char network_info_unparsed_config_lines[0x400];
+char network_info_unparsed_config_lines[1024];
 s32 network_info_config_field_handled;
 u32 network_info_unparsed_config_length;
 NetworkInfoCipherPoolBinding network_info_cipher_pool_binding;

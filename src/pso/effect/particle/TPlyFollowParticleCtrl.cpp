@@ -76,7 +76,7 @@ Vec *TPlyPtclObjectLeftHand::get_center() {
     if (player == NULL) {
         return NULL;
     }
-    player->get_anim_node_position(0x23, get_position_ptr());
+    player->get_anim_node_position(35, get_position_ptr());
     return get_position_ptr();
 }
 
@@ -92,7 +92,7 @@ Vec *TPlyPtclObjectRightHand::get_center() {
     if (player == NULL) {
         return NULL;
     }
-    player->get_anim_node_position(0x30, get_position_ptr());
+    player->get_anim_node_position(48, get_position_ptr());
     return get_position_ptr();
 }
 
@@ -157,20 +157,20 @@ void PlayerHandParticles::create_right_hand(TObjBase *owner) {
 }
 
 void emit_water_step_particles(PlayerHandParticles *owner, const Vec *position) {
-    emit_player_model_particle(owner, position, 0x237, 2);
-    emit_player_model_particle(owner, position, 0x239, 0);
-    emit_player_particle(owner, position, 0x238);
+    emit_player_model_particle(owner, position, 567, 2);
+    emit_player_model_particle(owner, position, 569, 0);
+    emit_player_particle(owner, position, 568);
 }
 
 void emit_sand_step_particles(PlayerHandParticles *owner, const Vec *position) {
-    emit_player_model_particle(owner, position, 0x23D, 2);
-    emit_player_model_particle(owner, position, 0x23F, 0);
-    emit_player_particle(owner, position, 0x23E);
+    emit_player_model_particle(owner, position, 573, 2);
+    emit_player_model_particle(owner, position, 575, 0);
+    emit_player_particle(owner, position, 574);
 }
 
 void emit_idle_water_splash(PlayerHandParticles *owner, const Vec *position) {
-    emit_player_sprite_particle(owner, position, 0xA2);
-    emit_player_model_particle(owner, position, 0xA6, 2);
+    emit_player_sprite_particle(owner, position, 162);
+    emit_player_model_particle(owner, position, 166, 2);
 }
 
 

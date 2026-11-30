@@ -141,14 +141,14 @@ void TAdChrMoveEffectGC::run_task() {
     if (this->active == 0) {
         return;
     }
-    if (++this->step < 0x11) {
+    if (++this->step < 17) {
         this->entries[this->step].flags |= 1;
-    } else if (this->step > 0x28) {
+    } else if (this->step > 40) {
         reset_effect_entries();
     }
     for (i = 0; i < ARRAY_COUNT(this->entries); i++) {
         if (this->entries[i].flags & 1) {
-            if (this->entries[i].frame < 0x1E) {
+            if (this->entries[i].frame < 30) {
                 dx = (this->entries[i].end.x - this->entries[i].start.x) / 14.4f;
                 dy = (this->entries[i].end.y - this->entries[i].start.y) / 14.4f;
                 vx = -dx / 30.0f * (f32)this->entries[i].frame + dx;

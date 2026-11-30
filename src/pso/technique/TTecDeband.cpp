@@ -36,7 +36,7 @@ void TTecDeband::update_effect_params() {
 
 void TTecDeband::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
-    hit.kind = 0xA;
+    hit.kind = 10;
     hit.power = params.power;
     if (!player->is_script_controlled()) {
         player->receive_direct_attack(source, hit, 0, TECHNIQUE_DEBAND, -1);

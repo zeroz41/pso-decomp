@@ -129,8 +129,8 @@ u8 *TGStream::load_file(const char *name) {
     if (size <= 0) {
         return 0;
     }
-    sectors = (size + 0x7FF) / 2048;
-    buf = (u8 *)alloc(sectors << 0xB);
+    sectors = (size + 0x7FF) / 0x800;
+    buf = (u8 *)alloc(sectors << 11);
     if (buf == 0) {
         return 0;
     }
@@ -147,14 +147,14 @@ s32 TGStream::read_whole_file(const char *name, u8 *dst) {
     if (size <= 0) {
         return -1;
     }
-    n = size / 2048;
+    n = size / 0x800;
     if (n > 0) {
         stream.read_sectors_sync(n, dst);
     }
-    rem = size % 2048;
+    rem = size % 0x800;
     if (rem > 0) {
         stream.read_sectors_sync(1, gstream_sector_buffer);
-        move_data(((dst + n * 2048)), ((const void *)gstream_sector_buffer), rem);
+        move_data(((dst + n * 0x800)), ((const void *)gstream_sector_buffer), rem);
     }
     return size;
 }
@@ -168,9 +168,9 @@ s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
     if (size <= 0) {
         return -1;
     }
-    sectors = (size + 0x7FF) / 2048;
+    sectors = (size + 0x7FF) / 0x800;
     if (stream.archive_entry != NULL && stream.archive_entry->decoded_size != 0) {
-        buf = (u8 *)alloc(((stream.archive_entry->decoded_size + 0x7FF) / 2048) << 11);
+        buf = (u8 *)alloc(((stream.archive_entry->decoded_size + 0x7FF) / 0x800) << 11);
         if (buf == 0) {
             file_debug_printf("TGStream::gsSctLoadFile Malloc Failed.");
         }
@@ -193,7 +193,7 @@ void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
         run_frame();
     }
     reset_read_state();
-    gstream_read_offset += sector_count << 0xB;
+    gstream_read_offset += sector_count << 11;
 }
 
 void TGStream::reset() { gstream_read_offset = 0; reset_gstream_buffer(); }
@@ -281,7 +281,7 @@ void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
         run_frame();
     }
     reset_read_state();
-    gstream_read_offset += sector_count << 0xB;
+    gstream_read_offset += sector_count << 11;
 }
 
 void TGStream::align_read_offset(s32 alignment) {
@@ -314,7 +314,7 @@ s32 get_gstream_buffered_bytes(void) {
   unsigned long unread;
   unread = gstream_buffer_read_offset;
   unread = gstream_buffer_valid_size - unread;
-  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 0x1F);
+  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 31);
 }
 
 s32 refill_gstream_buffer(AdxfHandle *handle) {
@@ -331,7 +331,7 @@ s32 refill_gstream_buffer(AdxfHandle *handle) {
         if (chunk_size > 0) {
             gstream_buffer_valid_size = chunk_size;
             gstream_buffer_read_offset = 0;
-            read_data_sync(handle, (chunk_size + 0x7FF) / 2048, gstream_tmp_buffer);
+            read_data_sync(handle, (chunk_size + 0x7FF) / 0x800, gstream_tmp_buffer);
         }
     }
     return get_gstream_buffered_bytes();

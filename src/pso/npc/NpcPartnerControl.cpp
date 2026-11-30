@@ -100,7 +100,7 @@ void init_partner_dialogue() {
     for (i = 0; i < ARRAY_COUNT(partner_dialogue_table); i++) {
         for (j = 0; j < ARRAY_COUNT(partner_dialogue_table[0].kind); j++) {
             partner_dialogue_table[i].text[j] = 0;
-            partner_dialogue_table[i].kind[j] = 0x19;
+            partner_dialogue_table[i].kind[j] = 25;
         }
     }
 }
@@ -503,7 +503,7 @@ void clear_partner_dialogue_flags() {
 }
 
 void set_partner_common_remark(s32 kind, const char *text) {
-    char buf[0x40];
+    char buf[64];
 
     if (kind < ARRAY_COUNT(npc_partner_dialogue_state) && strlen(text) < 53) {
         sprintf(buf, "%s", text);

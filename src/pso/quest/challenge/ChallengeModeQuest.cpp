@@ -309,8 +309,8 @@ s32 set_challenge_rank_threshold(s32 rank, s32 time, u32 award_flags) {
     return 1;
 }
 
-char challenge_rank_title[0xC];
-char active_challenge_title[0xC];
+char challenge_rank_title[12];
+char active_challenge_title[12];
 
 char *decode_active_challenge_title() {
     CharacterSaveRecord *record;

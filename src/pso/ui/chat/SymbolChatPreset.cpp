@@ -127,7 +127,7 @@ void SymbolChatPreset::set_entry(s32 index, s32 part_id, s32 x, s32 y, s32 part_
 void SymbolChatPreset::add(s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1) {
     s32 temp;
     temp = find_free_entry(0);
-    if (temp < 0xC) {
+    if (temp < 12) {
         set_entry(temp, part_id, x, y, part_flags, flag_bit_1);
         flags |= 1;
     }
@@ -169,10 +169,10 @@ void TWindowSubSymbolChat::play_symbol_sound(s32 sound_index) {
 
 u8 *SymbolChatPreset::get_symbol_chat_data() {
     if (!is_symbol_chat_preset_in_use(this)) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(0xCC));
+        return (u8 *)(TWindowSubStatusDisp::get_message_10(204));
     }
     if (name[0] == 0) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(0xCD));
+        return (u8 *)(TWindowSubStatusDisp::get_message_10(205));
     }
     return reinterpret_cast<u8 *>(name);
 }
@@ -220,12 +220,12 @@ void CharacterSaveRecord::load_symbol_chat_data() {
     SymbolChatPreset *e;
     e = symbol_chat_presets;
     data = load_disc_file("symbolchat.dat");
-    move_data(e, data, 0x420);
+    move_data(e, data, 1056);
     safe_free(data);
     for (i = 0; i < 6; i++) {
         e[i].bswap_entry();
         preset = get_symbol_chat_preset(i);
-        preset->set_entry_name((const char *)(TWindowSubStatusDisp::get_message_10(i + 0xC6)));
+        preset->set_entry_name((const char *)(TWindowSubStatusDisp::get_message_10(i + 198)));
     }
     for (; i < 12; i++) {
         e[i].bswap_entry();

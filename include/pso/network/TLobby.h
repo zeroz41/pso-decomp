@@ -383,7 +383,7 @@ struct LobbyPlayerEntry {
     u32 ip_addr;
     s32 client_id;
     char name[16];
-    u8 char_data[0x41C];
+    u8 char_data[1052];
 };
 void construct_lobby_players(LobbyPlayerEntry *records, s32 count, int self_id, s32 unused);
 

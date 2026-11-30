@@ -135,17 +135,17 @@ void TOHealGeneral::find_heal_target() {
             TParticleCtrl *effect;
             object_state = 1;
             if (is_local_player(heal_target)) {
-                send_6x2C_impose_hold(player, &position, 0x3C, 0, r);
+                send_6x2C_impose_hold(player, &position, 60, 0, r);
                 player->clear_harmful_statuses();
             }
             if (player->is_alive_and_ready()) {
                 player->refill_traps();
             }
-            effect = spawn_particle_effect_with_flags(&player->body_center, 0x1F6, 0x10);
+            effect = spawn_particle_effect_with_flags(&player->body_center, 502, 0x10);
             if (effect != NULL) {
                 effect->set_owner_id(heal_target);
             }
-            effect = spawn_particle_effect_with_flags(&player->body_center, 0x1F7, 0x10);
+            effect = spawn_particle_effect_with_flags(&player->body_center, 503, 0x10);
             if (effect != NULL) {
                 effect->set_owner_id(heal_target);
             }
@@ -265,11 +265,11 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     }
     effect_pos[0].y += 26.100002f;
     effect_pos[1].y += 22.3f;
-    effects[0] = create_particle_emitter(&effect_pos[0], 0x63);
+    effects[0] = create_particle_emitter(&effect_pos[0], 99);
     if (effects[0] != NULL && !effects[0]->all_parents_unqueued_for_destruction()) {
         effects[0] = NULL;
     }
-    effects[1] = spawn_continuous_particle_effect_with_flags(&effect_pos[1], 0x63, 0x10);
+    effects[1] = spawn_continuous_particle_effect_with_flags(&effect_pos[1], 99, 0x10);
     if (effects[1] != NULL && effects[1]->all_parents_unqueued_for_destruction()) {
         effects[1]->set_owner_id(entity_id);
     } else {

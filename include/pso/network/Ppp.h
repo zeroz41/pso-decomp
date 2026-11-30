@@ -18,8 +18,8 @@ typedef struct PppPapAuthenticationState PppPapAuthenticationState;
 struct PppPapAuthenticationState {
     PppFsmProtocol proto;
     PapOptions options;
-    u8 peer_id[0x80];
-    u8 password[0x80];
+    u8 peer_id[128];
+    u8 password[128];
 };
 LAYOUT_ASSERT(PppPapAuthenticationState_size, sizeof(PppPapAuthenticationState) == 0x148);
 

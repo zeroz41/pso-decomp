@@ -43,12 +43,12 @@ void TItemWeaponSorcerersCane::transform_model_node() {
     case 1:
         TItem::begin_effect_render();
         scale_step = this->scale_step;
-        scale_current_matrix((const f32 *)((u8 *)&cane_node1_scale_steps.value + (scale_step * 0xC)));
+        scale_current_matrix((const f32 *)((u8 *)&cane_node1_scale_steps.value + (scale_step * 12)));
         return;
     case 4:
         TItem::begin_effect_render();
         step = this->scale_step;
-        scale_current_matrix((const f32 *)((u8 *)&cane_node4_scale_steps.value + (step * 0xC)));
+        scale_current_matrix((const f32 *)((u8 *)&cane_node4_scale_steps.value + (step * 12)));
         return;
     case 7:
         TItem::begin_effect_render();

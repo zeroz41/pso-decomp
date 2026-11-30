@@ -14,7 +14,7 @@ s32 is_current_room(void *object) {
 void TObjRoomId::draw_debug_line(s32 row, s32 column, const char *format) {
     if (this == current_room_id) {
         set_debug_text_color(0xFF00FF);
-        debug_printf_at((row << 0x10) | column, format);
+        debug_printf_at((row << 16) | column, format);
         set_debug_text_color(0xF0F0F0FF);
     }
 }

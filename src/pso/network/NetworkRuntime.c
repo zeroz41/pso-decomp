@@ -19,7 +19,7 @@
 #include "pso/network/PppApi.h"
 #include "pso/system/ArrayCount.h"
 
-NetworkAlarmSlot lobby_alarm_slot_table[0x40];
+NetworkAlarmSlot lobby_alarm_slot_table[64];
 NetworkMutexSlot network_mutex_slot_table[8];
 
 s32 AT_TerminateRTOS(void) {
@@ -76,7 +76,7 @@ s16 AT_InitializeRTOS(void)
     slot->key = &slot->thread;
   }
 
-  for (i = 0; i < 0x40; i++)
+  for (i = 0; i < 64; i++)
   {
     alarm = &alarm_base[i];
     alarm->active = 0;
@@ -197,7 +197,7 @@ void send_message_queue(NetQueueHandle handle, void *source, s32 size)
 
     if (i < 32)
     {
-      slot = base + (index * 0x3a8);
+      slot = base + (index * 936);
       ((NetworkMessageQueueSlot *) (slot + 0x1700))->messages[i].active = 1;
       NetMemcpy(((NetworkMessageQueueSlot *) (base + 0x1700))[index].messages[i].data, source, size);
       OSSendMessage(&((NetworkMessageQueueSlot *) (base + 0x1700))[index].queue, &((NetworkMessageQueueSlot *) (base + 0x1700))[index].messages[i], 0);
@@ -237,7 +237,7 @@ s16 create_message_queue(NetQueueHandle *out) {
     }
     off = i * sizeof(NetworkMessageQueueSlot);
     s = (NetworkMessageQueueSlot *)((u8 *)network_message_queue_slot_table + off);
-    OSInitMessageQueue(&s->queue, s->pending, 0x20);
+    OSInitMessageQueue(&s->queue, s->pending, 32);
     s->active = 1;
     *out = ((NetworkMessageQueueSlot *)((u8 *)network_message_queue_slot_table + off))->handle;
     return 0;

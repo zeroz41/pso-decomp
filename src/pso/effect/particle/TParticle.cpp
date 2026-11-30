@@ -55,7 +55,7 @@ ParticleGenerator particle_ctrl_generator_table[] = {
 
 void TParticleCtrl::init_heap(u32 size) {
     if (heap == NULL) {
-        heap = new THeap(size, 16);
+        heap = new THeap(size, 0x10);
     }
 }
 

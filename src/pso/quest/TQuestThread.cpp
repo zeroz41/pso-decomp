@@ -343,7 +343,7 @@ int item_name_selection_index;
 ItemNameEntry *item_name_selection_table;
 QuestBoardHandler quest_board_handlers[6];
 s32 quest_thread_floor_handler_ids[FLOOR_COUNT];
-char entered_item_name[0x10];
+char entered_item_name[16];
 
 char *get_offline_quest_filename() { return offline_quest_filename_buffer_a; }
 
@@ -923,13 +923,13 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     m_name = obj_item_name_entry_class_name;
     keyboard = new TKeyBoardControl(this, 8, 0, 1, local_client_id);
     if (keyboard != NULL) {
-        keyboard->set_sub_position((u8 *)get_window_layout_position(0xBF));
-        keyboard->set_soft_position((u8 *)get_window_layout_position(0xC0));
+        keyboard->set_sub_position((u8 *)get_window_layout_position(191));
+        keyboard->set_soft_position((u8 *)get_window_layout_position(192));
         keyboard->set_hard_position((u8 *)get_large_vec2());
     }
-    prompt_menu = create_window_menu_default(get_window_layout_position(0x56), 1);
+    prompt_menu = create_window_menu_default(get_window_layout_position(86), 1);
     if (prompt_menu != NULL) {
-        prompt_menu->add_text_entry(get_message_text(0x47), 0x81, 0);
+        prompt_menu->add_text_entry(get_message_text(71), 0x81, 0);
     }
     prompt_menu->set_scroll_target(442.0f, 64.0f);
     prompt_menu->align_menu_entry_positions();
@@ -978,7 +978,7 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
 
     m_name = obj_item_name_select_class_name;
     item_name_selection_table = get_episode() == EPISODE_1 ? item_name_table_a : item_name_table_b;
-    selection_menu = create_window_menu_default(get_window_layout_position(0x58), 0x19);
+    selection_menu = create_window_menu_default(get_window_layout_position(88), 25);
     for (i = 0; item_name_selection_table[i].text_id != -1; i++) {
         selection_menu->add_text_entry(get_text_collection(item_name_selection_table[i].text_id), 6, i);
     }
@@ -987,9 +987,9 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     selection_menu->set_depth(39000.0f);
     pos.x = 332.0f;
     pos.y = 80.0f;
-    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(0x55), &pos);
+    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(0x46), 0x81);
+        ((TWindowMessage *)message_window)->append_line(get_message_text(70), 0x81);
     }
 }
 
@@ -1030,12 +1030,12 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     const char *name;
 
     m_name = obj_item_ok_window_class_name;
-    confirm_menu = init_shop_judgment_window(get_window_layout_position(0x57));
+    confirm_menu = init_shop_judgment_window(get_window_layout_position(87));
     if (confirm_menu != NULL) {
         confirm_menu->set_scroll_target(104.0f, 74.0f);
         confirm_menu->align_menu_entry_positions();
     }
-    name_menu = create_window_menu_default(get_window_layout_position(0x56), 1);
+    name_menu = create_window_menu_default(get_window_layout_position(86), 1);
     if (name_menu != NULL) {
         name = TObjItemNameSelect::get_selected_name();
         if (name != NULL) {
@@ -1043,7 +1043,7 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
         } else {
             sprintf(m_text, "%s", get_entered_item_name());
         }
-        m_text[0x3F] = 0;
+        m_text[63] = 0;
         name_menu->add_text_entry(m_text, 0x81, 0);
     }
     name_menu->set_scroll_target(442.0f, 64.0f);
@@ -1051,9 +1051,9 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     name_menu->set_status_flag_80();
     pos.x = 332.0f;
     pos.y = 80.0f;
-    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(0x55), &pos);
+    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(0x48), 0x81);
+        ((TWindowMessage *)message_window)->append_line(get_message_text(72), 0x81);
     }
 }
 

@@ -143,7 +143,7 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/enemy/BattleParamTables.h"
 
-extern const s32 boss7_derolle_c_body_point_node_ids[21] = {0x18, 0x1a, 0x1c, 0x1d, 0x1e, 0x1f, 0x22, 0x45, 0x4a, 0x5f, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, -1};
+extern const s32 boss7_derolle_c_body_point_node_ids[21] = {24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, -1};
 
 extern const Vec boss7_derolle_c_position_points[10] = {
     {-175.0f, 7.0f, 25.0f},
@@ -227,9 +227,9 @@ extern const s32 boss7_derolle_c_crawfish_patterns[10][9] = {
     1, 2, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2,
 };
 
-extern const s32 boss7_derolle_c_joint_node_ids[10] = {0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x19, 0x19, 0x19, 0x19};
+extern const s32 boss7_derolle_c_joint_node_ids[10] = {98, 99, 100, 101, 102, 103, 25, 25, 25, 25};
 
-extern const s32 boss7_derolle_c_shell_node_ids[10] = {0x19, 0x1c, 0x1c, 0x1c, 0x1c, 0x19, 0x1c, 0x1c, 0x1c, 0x1c};
+extern const s32 boss7_derolle_c_shell_node_ids[10] = {25, 28, 28, 28, 28, 25, 28, 28, 28, 28};
 
 extern const Vec boss7_derolle_c_crawfish_positions_pos_x[9] = {
     {72.0f, 12.0f, 60.0f},
@@ -576,7 +576,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     set_requested_action(requested_action);
     set_state_flag_2();
     movementParameters = &boss7_derolle_c_movement;
-    initialize_enemy_state(0x49);
+    initialize_enemy_state(73);
     wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
@@ -782,7 +782,7 @@ void TBoss7DeRolLeC::run_task() {
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {
-        if ((this->mode == 0x1C) || (this->mode == 0x1D) || (this->mode == 0x1B)) {
+        if ((this->mode == 28) || (this->mode == 29) || (this->mode == 27)) {
             this->actorFlags |= 0x800;
         } else {
             this->actorFlags &= ~0x800;
@@ -916,7 +916,7 @@ void TBoss7DeRolLeC::set_state_and_send(s32 state) {
     G_BarbaRayBossActions_6xAA pa;
     G_BarbaRayBossActions_6xA9 pb;
     dispatch_action(state, 6);
-    if (((state - 0x13) <= 1U) || ((state - 0x40) <= 1U) || (state == 0x44) || (state == 0x18)) {
+    if (((state - 19) <= 1U) || ((state - 64) <= 1U) || (state == 68) || (state == 24)) {
         pa.init();
         pa.header.client_id = this->entity_id;
         pa.what = state;
@@ -937,16 +937,16 @@ void TBoss7DeRolLeC::reload_stats_for_phase(s32 phase) {
     switch (phase) {
     case 0:
     default:
-        v = 0xF;
+        v = 15;
         break;
     case 1:
-        v = 0x10;
+        v = 16;
         break;
     case 2:
-        v = 0x11;
+        v = 17;
         break;
     }
-    reload_stats_keep_hp_tp(register_boss(0xF), dispatch_shared_handler_b(v), register_object(0xF));
+    reload_stats_keep_hp_tp(register_boss(15), dispatch_shared_handler_b(v), register_object(15));
 }
 
 void TBoss7DeRolLeC::emit_hit_effect(const Vec *position) {
@@ -956,11 +956,11 @@ void TBoss7DeRolLeC::emit_hit_effect(const Vec *position) {
 }
 
 f32 TBoss7PhotonBullet::get_target_pos_y() {
-    return ((TBoss7DeRolLeCParams *)dispatch_shared_handler_a(0xF))->target_pos_y;
+    return ((TBoss7DeRolLeCParams *)dispatch_shared_handler_a(15))->target_pos_y;
 }
 
 s32 TBoss7Joint_get_shell_max_hp(void) {
-    return ((TBoss7DeRolLeCParams *)dispatch_shared_handler_a(0xF))->shell_max_hp;
+    return ((TBoss7DeRolLeCParams *)dispatch_shared_handler_a(15))->shell_max_hp;
 }
 
 void TBoss7DeRolLeC::set_position_index(s32 index) {
@@ -1259,13 +1259,13 @@ s32 TBoss7DeRolLeC::is_ready() {
 }
 
 void TBoss7DeRolLeC::start_death_sequence() {
-    if (mode == 0x1C || mode == 0x1D) {
-    } else if (mode == 0x13 || mode == 0x14) {
+    if (mode == 28 || mode == 29) {
+    } else if (mode == 19 || mode == 20) {
         advance_action_sequence();
-    } else if (mode == 0x15 || mode == 0x16) {
-        set_state_and_send(0x1C);
+    } else if (mode == 21 || mode == 22) {
+        set_state_and_send(28);
     } else {
-        set_state_and_send(0x1B);
+        set_state_and_send(27);
     }
 }
 
@@ -1327,51 +1327,51 @@ void TBoss7DeRolLeC::advance_action_sequence() {
             break;
         case 32:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 0xC;
+                mode = 12;
             } else {
-                mode = 0xE;
+                mode = 14;
             }
             break;
         case 33:
             if (this->next_position_slot == 0) {
                 mode = 3;
             } else {
-                mode = 0xB;
+                mode = 11;
             }
             break;
         case 35:
             if (this->next_position_slot == 0) {
                 mode = 4;
             } else {
-                mode = 0xA;
+                mode = 10;
             }
             break;
         case 36:
             if (this->next_position_slot == 0) {
-                mode = 0xF;
+                mode = 15;
             } else {
-                mode = 0x10;
+                mode = 16;
             }
             break;
         case 37:
             if (this->next_position_slot == 0) {
-                mode = 0x11;
+                mode = 17;
             } else {
-                mode = 0x12;
+                mode = 18;
             }
             break;
         case 38:
             if (this->next_position_slot == 0) {
-                mode = 0x13;
+                mode = 19;
             } else {
-                mode = 0x14;
+                mode = 20;
             }
             break;
         case 39:
             if (this->next_position_slot == 0) {
-                mode = 0x15;
+                mode = 21;
             } else {
-                mode = 0x16;
+                mode = 22;
             }
             break;
         case 69:
@@ -1401,7 +1401,7 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
             p.z = 0;
             p.y = 0;
             p.x = 0;
-            r = create_particle_controller_with_angles(joint_positions, &p, 0x200, 1, 0x40);
+            r = create_particle_controller_with_angles(joint_positions, &p, 512, 1, 0x40);
             if (r != 0) {
                 splash_ctrls[i] = (TParticleCtrl *)r;
                 splash_ctrls[i]->set_flags(2);
@@ -1457,7 +1457,7 @@ void TBoss7DeRolLeC::release_splash_particles(TParticleCtrl *ctrl) {
 }
 
 void TBoss7DeRolLeC::spawn_particle_201(Vec *pos) {
-    TObjBoss7RaftSplash::create_particle(pos, 0x201);
+    TObjBoss7RaftSplash::create_particle(pos, 513);
 }
 #pragma push
 #pragma fp_contract on
@@ -1467,7 +1467,7 @@ void TBoss7DeRolLeC::spawn_offset_particle(const Vec *pos, f32 lift, f32 back) {
     v.x -= ninja_camera.vx * back;
     v.y -= ninja_camera.vy * back - lift;
     v.z -= ninja_camera.vz * back;
-    spawn_particle_effect_with_flags(&v, 0x127, 0x40);
+    spawn_particle_effect_with_flags(&v, 295, 0x40);
 }
 #pragma pop
 void TBoss7DeRolLeC::update_projectile_spawns() {
@@ -1484,7 +1484,7 @@ void TBoss7DeRolLeC::update_projectile_spawns() {
     if ((state_flags & 0x100) && (is_passing_frame(3.0f) || is_passing_frame(20.0f))) {
         loop_sound_frames = 0;
     }
-    if (loop_sound_frames <= 0x10) {
+    if (loop_sound_frames <= 16) {
         if (state_flags & 0x400) {
             play_persistent_sound_at(0x39704, &sound_origins[2]);
         } else {
@@ -1755,18 +1755,18 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
             }
             if (is_passing_frame(83.0f)) {
                 destroy_child();
-                aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 0x20F, 0x40);
+                aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
             }
             if (is_passing_frame(105.0f)) {
                 destroy_child();
             }
             if (is_passing_frame(85.0f)) {
                 Vec v = boss7_derolle_c_intro_effect_far_point;
-                spawn_particle_effect_with_flags(&v, 0x20F, 0x40);
+                spawn_particle_effect_with_flags(&v, 527, 0x40);
             }
             if (is_passing_frame(98.0f)) {
                 Vec w = boss7_derolle_c_intro_effect_near_point;
-                spawn_particle_effect_with_flags(&w, 0x20F, 0x40);
+                spawn_particle_effect_with_flags(&w, 527, 0x40);
                 play_sound_effect(0x39906, NULL, 0, 0);
             }
             update_attached_orientation();
@@ -1811,9 +1811,9 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
             } else if (b & 0x20) {
                 set_state_and_send(5);
             } else if (b & 0x400) {
-                set_state_and_send(0x11);
+                set_state_and_send(17);
             } else if (b & 4) {
-                set_state_and_send(0xF);
+                set_state_and_send(15);
             } else if (b & 2) {
                 position.z = -210.0f;
                 set_state_and_send(1);
@@ -1827,7 +1827,7 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
                 if (b & 0x80) {
                     set_state_and_send(8);
                 } else if (b & 2) {
-                    set_state_and_send(0x1B);
+                    set_state_and_send(27);
                 }
             }
             break;
@@ -1836,29 +1836,29 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
             if (b & 0x20) {
                 set_state_and_send(9);
             } else if (b & 0x80) {
-                set_state_and_send(0xA);
+                set_state_and_send(10);
             } else if (b & 0x10) {
-                set_state_and_send(0xB);
+                set_state_and_send(11);
             } else if (b & 0x400) {
-                set_state_and_send(0x12);
+                set_state_and_send(18);
             } else if (b & 4) {
-                set_state_and_send(0x10);
+                set_state_and_send(16);
             } else if (b & 2) {
-                set_state_and_send(0x1B);
+                set_state_and_send(27);
             }
             break;
         case 3:
             b = debug_pad->pressed_buttons;
             if (b & 0x80) {
-                set_state_and_send(0xC);
+                set_state_and_send(12);
             } else if (b & 0x10) {
-                set_state_and_send(0xD);
+                set_state_and_send(13);
             } else if (b & 0x40) {
-                set_state_and_send(0xE);
+                set_state_and_send(14);
             } else if (b & 4) {
-                set_state_and_send(0x17);
+                set_state_and_send(23);
             } else if (!(b & 0x200) && (b & 2)) {
-                set_state_and_send(0x1C);
+                set_state_and_send(28);
             }
             break;
         }
@@ -2036,10 +2036,10 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
                 state_flags &= ~0x800;
                 switch (next_position_slot) {
                 case 0:
-                    set_state_and_send(0xF);
+                    set_state_and_send(15);
                     break;
                 case 2:
-                    set_state_and_send(0x10);
+                    set_state_and_send(16);
                     break;
                 case 1:
                 default:
@@ -2133,10 +2133,10 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                 state_flags &= ~0x800;
                 switch (next_position_slot) {
                 case 0:
-                    set_state_and_send(0xF);
+                    set_state_and_send(15);
                     break;
                 case 2:
-                    set_state_and_send(0x10);
+                    set_state_and_send(16);
                     break;
                 case 1:
                 default:
@@ -2170,7 +2170,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                     state_ints[1] = 2;
                     state_floats[4] = -5.625f * state_floats[0];
                     state_floats[5] = ((270.0f - position.z) + 72.666664f * -state_floats[3]) / 1034.6666f;
-                    aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 0x20F, 0x40);
+                    aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
                 }
                 break;
             case 2:
@@ -2333,7 +2333,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
         switch (state_step) {
         case 0:
             state_ints[1]++;
-            if (state_ints[1] > 0x14) {
+            if (state_ints[1] > 20) {
                 set_requested_action(4);
                 state_step = 1;
             }
@@ -2490,15 +2490,15 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         u32 f = debug_pad->pressed_buttons;
         if (f & 0x400) {
             if (position_slot == 0) {
-                set_state_and_send(0x13);
+                set_state_and_send(19);
             } else {
-                set_state_and_send(0x14);
+                set_state_and_send(20);
             }
         } else if (f & 4) {
             if (position_slot == 0) {
-                set_state_and_send(0x15);
+                set_state_and_send(21);
             } else {
-                set_state_and_send(0x16);
+                set_state_and_send(22);
             }
         }
         break;
@@ -2600,7 +2600,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
             }
             p_ = state_emitter;
             if (p_ == NULL) {
-                state_emitter = create_particle_emitter(&position, 0x161);
+                state_emitter = create_particle_emitter(&position, 353);
                 if (state_emitter != NULL) {
                     state_emitter->enable();
                 }
@@ -2690,20 +2690,20 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
         if (position_slot == 0) {
             set_requested_action(9);
         } else {
-            set_requested_action(0xA);
+            set_requested_action(10);
         }
         state_step = 0;
         state_ints[0] = 0;
         state_ints[1] = 0;
-        state_ints[2] = 0xB4;
-        state_ints[3] = 0x78;
+        state_ints[2] = 180;
+        state_ints[3] = 120;
         break;
     case 2:
         if (state_step == 3) {
             if (position_slot == 0) {
-                set_state_and_send(0x15);
+                set_state_and_send(21);
             } else {
-                set_state_and_send(0x16);
+                set_state_and_send(22);
             }
         }
         break;
@@ -2717,7 +2717,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] > 0x28) {
+            if (state_ints[0] > 40) {
                 state_step = 1;
                 state_ints[0] = 0;
                 state_ints[1] = 0;
@@ -2754,7 +2754,7 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
                     break;
                 }
             }
-            if (ok != 0 || state_ints[0] > 0x258) {
+            if (ok != 0 || state_ints[0] > 600) {
                 state_step = 3;
             }
             break;
@@ -2790,14 +2790,14 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
             set_requested_action(9);
         } else {
             state_floats[1] = 1.0f;
-            set_requested_action(0xA);
+            set_requested_action(10);
         }
         state_step = 0;
         state_ints[0] = 0;
         state_floats[0] = 0.0f;
         state_floats[3] = -1.0f;
         state_floats[2] = 0.0f;
-        state_ints[4] = 0x500;
+        state_ints[4] = 1280;
         TObjBoss7Tunnel::stop_sway();
         state_flags &= 0xFFFFFDFF;
         break;
@@ -2924,19 +2924,19 @@ void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
         state_flags &= ~4;
         state_flags |= 0x100;
         clear_all_intangible();
-        set_requested_action(0xC);
+        set_requested_action(12);
         position_slot = 3;
         set_position_index(position_slot);
         state_step = 0;
         laser_shot_count = 0;
         return;
     case 2:
-        if (requested_action == 0xF) {
-            set_state_and_send(0x18);
+        if (requested_action == 15) {
+            set_state_and_send(24);
         }
         return;
     case 9:
-        if (requested_action == 0xF) {
+        if (requested_action == 15) {
             advance_action_sequence();
             return;
         }
@@ -2970,7 +2970,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
         state_flags &= ~4;
         state_flags |= 0x100;
         clear_all_intangible();
-        set_requested_action(0xF);
+        set_requested_action(15);
         position_slot = 3;
         set_position_index(position_slot);
         fill_value_array(attack_history);
@@ -2987,9 +2987,9 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
     case 2:
         if (state_step == 4) {
             if (laser_shot_count >= 4) {
-                set_state_and_send(0x19);
+                set_state_and_send(25);
             } else {
-                set_state_and_send(0x18);
+                set_state_and_send(24);
             }
         }
         break;
@@ -3005,11 +3005,11 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] >= 0x14) {
+            if (state_ints[0] >= 20) {
                 state_ints[0] = 0;
                 state_step = 1;
                 fill_value_array(attack_history);
-                set_requested_action(0xD);
+                set_requested_action(13);
                 if (enemy_check_target_valid() != 0) {
                     VecCopy(aim, &current_target->position);
                 } else {
@@ -3057,12 +3057,12 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             if (hit != NULL) {
                 VecCopy(beam_end, &hit->contact->point);
                 if (hit_trail == NULL) {
-                    hit_trail = new TBoss7DeRolLeCLaserTrail(this, 6, 0x208);
+                    hit_trail = new TBoss7DeRolLeCLaserTrail(this, 6, 520);
                 } else {
                     hit_trail->push_ring_point(beam_end);
                 }
                 if (hit_trail_long == NULL) {
-                    hit_trail_long = new TBoss7DeRolLeCLaserTrail(this, 0xF, 0x209);
+                    hit_trail_long = new TBoss7DeRolLeCLaserTrail(this, 15, 521);
                 } else {
                     hit_trail_long->push_ring_point(beam_end);
                 }
@@ -3121,7 +3121,7 @@ void TBoss7DeRolLeC::handle_surface_state(u32 event, s32) {
     case 4:
         state_flags &= ~4;
         state_flags |= 0x100;
-        set_requested_action(0xE);
+        set_requested_action(14);
         clear_all_intangible();
         position_slot = 3;
         set_position_index(position_slot);
@@ -3164,7 +3164,7 @@ void TBoss7DeRolLeC::handle_deep_sink_state(u32 event) {
         return;
     case 8:
         if (body_offset.y < -200.0f) {
-            set_state_and_send(0x1C);
+            set_state_and_send(28);
         }
         return;
     case 0:
@@ -3187,7 +3187,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         state_flags &= ~0x300;
         state_flags |= 4;
         set_all_intangible();
-        set_requested_action(0x10);
+        set_requested_action(16);
         position_slot = 3;
         set_position_index(position_slot);
         rotation.x = 0;
@@ -3223,7 +3223,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         break;
     case 9:
         if (state_step == 1) {
-            set_state_and_send(0x1D);
+            set_state_and_send(29);
         }
         break;
     case 0:
@@ -3235,12 +3235,12 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         }
         if (is_passing_frame(85.0f)) {
             Vec v = boss7_derolle_c_death_effect_point;
-            create_timed_particle_emitter_with_flags(&v, 0x20C, 0, 0xA0, 0x40);
+            create_timed_particle_emitter_with_flags(&v, 524, 0, 160, 0x40);
             play_sound_effect(0x39614, NULL, 0, 0);
         }
         if (is_passing_frame(20.0f)) {
             destroy_child();
-            aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 0x20F, 0x40);
+            aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
         }
         if (is_passing_frame(123.0f)) {
             destroy_child();
@@ -3273,7 +3273,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
 void TBoss7DeRolLeC::handle_despawn_state(u32 event) {
     switch (event) {
     case 4:
-        set_requested_action(0x10);
+        set_requested_action(16);
         set_all_intangible();
         state_flags |= 4;
         state_flags &= ~0x100;
@@ -3392,20 +3392,20 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         if (position_slot == 0) {
             set_requested_action(9);
         } else {
-            set_requested_action(0xA);
+            set_requested_action(10);
         }
         state_step = 0;
         state_ints[0] = 0;
         state_ints[1] = 0;
-        state_ints[2] = 0xB4;
-        state_ints[3] = 0x78;
+        state_ints[2] = 180;
+        state_ints[3] = 120;
         return;
     case 2:
         if (state_step == 3) {
             if (position_slot == 0) {
-                set_state_and_send(0x15);
+                set_state_and_send(21);
             } else {
-                set_state_and_send(0x16);
+                set_state_and_send(22);
             }
         }
         return;
@@ -3419,7 +3419,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] > boss7_derolle_c_difficulty_actions[game_difficulty_selection][action_index].param * 0x1E) {
+            if (state_ints[0] > boss7_derolle_c_difficulty_actions[game_difficulty_selection][action_index].param * 30) {
                 state_step = 1;
                 state_ints[0] = 0;
                 state_ints[1] = 0;
@@ -3568,13 +3568,13 @@ void TBoss7DeRolLeC::record_node_transforms(NJS_OBJECT *) {
     Vec emitter_point;
     Vec aim_point;
     Vec body_point;
-    if (boss7_derolle_c_node_index == 0x5F) {
+    if (boss7_derolle_c_node_index == 95) {
         emitter_point.x = 0.0f;
         emitter_point.y = 0.0f;
         emitter_point.z = 0.0f;
         transform_point_by_current_matrix(&emitter_point.x, boss7_derolle_c_emitter_points);
     }
-    if (boss7_derolle_c_node_index == 0x71) {
+    if (boss7_derolle_c_node_index == 113) {
         aim_point.x = 0.0f;
         aim_point.y = 0.0f;
         aim_point.z = 0.0f;
@@ -3588,19 +3588,19 @@ void TBoss7DeRolLeC::record_node_transforms(NJS_OBJECT *) {
         boss7_derolle_c_body_point_index += 1;
         boss7_derolle_c_body_point_cursor++;
     }
-    if (boss7_derolle_c_node_index == 0x33) {
+    if (boss7_derolle_c_node_index == 51) {
         push_matrix();
         matrix_mult_vec_array(NULL, boss7_derolle_c_part_transform_template, boss7_derolle_c_part_points, 4);
         pop_matrix();
         subtract_vector(boss7_derolle_c_part_points + 1, boss7_derolle_c_part_points);
     }
-    if ((boss7_derolle_c_draw_state_flags & 0x80) && (boss7_derolle_c_node_index >= 0x4D) && (boss7_derolle_c_node_index <= 0x58)) {
+    if ((boss7_derolle_c_draw_state_flags & 0x80) && (boss7_derolle_c_node_index >= 77) && (boss7_derolle_c_node_index <= 88)) {
         push_matrix();
         get_current_matrix(boss7_derolle_c_node_matrix_cursor);
         pop_matrix();
         boss7_derolle_c_node_matrix_cursor++;
     }
-    if ((boss7_derolle_c_node_index >= 0x1D) && (boss7_derolle_c_node_index <= 0x20)) {
+    if ((boss7_derolle_c_node_index >= 29) && (boss7_derolle_c_node_index <= 32)) {
         push_matrix();
         get_current_matrix(boss7_derolle_c_tentacle_matrix_cursor);
         pop_matrix();

@@ -14,7 +14,7 @@ struct GuildCardList {
 
 struct GuildCardTags {
     GuildCardTags();
-    GuildCardEntry entries[0x1C];
+    GuildCardEntry entries[28];
 };
 
 struct GuildCardSaveData {

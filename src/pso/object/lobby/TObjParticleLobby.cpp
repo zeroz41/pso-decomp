@@ -83,35 +83,35 @@ void TObjParticleLobby::setup_emitter() {
     if (kind < 0) {
         kind = 0;
     }
-    if (kind >= 0x240) {
-        kind = 0x23F;
+    if (kind >= 576) {
+        kind = 575;
     }
     if (emitter != NULL) {
         emitter->set_param_ptr(kind);
     }
     dir = scale.z;
     if (dir < 0.0f) {
-        base = 0x2;
+        base = 2;
         if (set_params[1] == 1) {
-            base = 0x42;
+            base = 66;
         }
         flags = base;
         if (set_params[2] == 1) {
             flags = base | 0x2000;
         }
     } else if ((s32)dir == 2) {
-        base = 0x8;
+        base = 8;
         if (set_params[1] == 1) {
-            base = 0x48;
+            base = 72;
         }
         flags = base;
         if (set_params[2] == 1) {
             flags = base | 0x2000;
         }
     } else if ((s32)dir == 3) {
-        base = 0x4;
+        base = 4;
         if (set_params[1] == 1) {
-            base = 0x44;
+            base = 68;
         }
         flags = base;
         if (set_params[2] == 1) {

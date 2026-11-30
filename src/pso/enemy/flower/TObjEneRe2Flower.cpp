@@ -279,8 +279,8 @@ void TObjEneRe2Flower::run_death_reaction() {
     s16 mode;
 
     mode = this->mode;
-    if ((mode != 0xA) && (mode != 0xB)) {
-        transition_enemy_state(0xA);
+    if ((mode != 10) && (mode != 11)) {
+        transition_enemy_state(10);
     }
 }
 
@@ -337,7 +337,7 @@ s32 TObjEneRe2Flower::check_hit_flag() {
 
 void TObjEneRe2Flower::start_hit_cooldown() {
     if (hit_cooldown == 0) {
-        debug_effect_hook(0xF2);
+        debug_effect_hook(242);
         hit_cooldown = 20;
     }
 }
@@ -564,7 +564,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
     case 0:
         advance_animation();
         if (charge_effect == NULL) {
-            charge_effect = create_particle_emitter(&node_points[1], 0xD1);
+            charge_effect = create_particle_emitter(&node_points[1], 209);
             if (charge_effect != NULL) {
                 charge_effect->enable();
             }
@@ -612,7 +612,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         swing_count = 0;
         return;
     case 3:
-        if (state_step >= 0x14) {
+        if (state_step >= 20) {
             transition_enemy_state(3);
         }
     case 1:

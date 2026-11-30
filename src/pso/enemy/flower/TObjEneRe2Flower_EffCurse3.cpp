@@ -25,7 +25,7 @@
 
 void * player_render_texture_buffer;
 
-extern const char re2_flower_eff_curse3_class_name_string[0x1C] = "TObjEneRe2Flower_EffCurse3";
+extern const char re2_flower_eff_curse3_class_name_string[28] = "TObjEneRe2Flower_EffCurse3";
 const char *TObjEneRe2Flower_EffCurse3::class_name = re2_flower_eff_curse3_class_name_string;
 #pragma push
 #pragma fp_contract on
@@ -63,7 +63,7 @@ TObjEneRe2Flower_EffCurse3::TObjEneRe2Flower_EffCurse3(TObject *parent, TObjBase
     timer = 0;
     this->target = target;
     if (this->target->is_alive()) {
-        effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 0xDE, 0x40);
+        effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 222, 0x40);
     }
 }
 
@@ -83,7 +83,7 @@ void free_curse_resources(void) {
 }
 
 void create_render_texture() {
-    player_render_target.set_render_rect(player_render_texture_buffer = ::operator new[](0x800), 0x902, 0x20, 0x20);
+    player_render_target.set_render_rect(player_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
     set_texture_name(&player_render_texture_name, &player_render_target, 0x18696, 0x40800000);
     player_render_texlist.textures = &player_render_texture_name;
     player_render_texlist.nbTexture = 1;

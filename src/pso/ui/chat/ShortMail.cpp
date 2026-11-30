@@ -28,12 +28,12 @@ void TLobby::send_simple_mail(s32 target_card_id, void *message) {
     if (protocol_instance != NULL) {
         own_card = TWindowSubComCard::get_own_guild_card();
         __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&mail.tag, &protocol_instance->m_guildcard_tag);
-        strncpy(mail.name, own_card->get_name(), 0x17);
+        strncpy(mail.name, own_card->get_name(), 23);
         mail.to_guildcard_number = target_card_id;
-        // The game terminates the name as if it were 0x18 bytes long; the byte lands in the text.
-        mail.name[0x17] = 0;
-        strncpy(mail.text, (char *)message, 0xAB);
-        mail.text[0xAB] = 0;
+        // The game terminates the name as if it were 24 bytes long; the byte lands in the text.
+        mail.name[23] = 0;
+        strncpy(mail.text, (char *)message, 171);
+        mail.text[171] = 0;
         protocol_instance->send_simple_mail(mail);
     }
 }
@@ -142,7 +142,7 @@ s32 TChatMessage::is_text_too_long() {
     s32 i = 0;
     char *p = text;
     while (*p++ != 0) {
-        if (i > 0xaa) {
+        if (i > 170) {
             return 1;
         }
         i++;

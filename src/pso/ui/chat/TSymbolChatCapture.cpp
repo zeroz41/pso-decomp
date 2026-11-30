@@ -34,7 +34,7 @@ void TSymbolChatCapture::capture_symbol_chat(u16 slot, SymbolChatPayload *chat) 
     if (entries != NULL) {
         s32 i = slot;
         TLobby::copy_symbol_chat_entry(&entries[i], chat);
-        timers[i] = 0x78;
+        timers[i] = 120;
     }
 }
 

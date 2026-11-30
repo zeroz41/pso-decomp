@@ -46,7 +46,7 @@ void TButterfly::init_motion() {
     this->lift = 0.0f;
     this->state = 0;
     this->alt_mode = 0;
-    this->timer = 0x1E;
+    this->timer = 30;
     this->angle = 0;
 }
 

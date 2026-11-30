@@ -21,7 +21,7 @@ LAYOUT_ASSERT(TNpcPartnerSpawner_size, sizeof(TNpcPartnerSpawner) == 0x20);
 
 // The common partner remarks, one per remark kind; an empty text means none is set.
 struct PartnerRemark {
-    char text[0x36];
+    char text[54];
 };
 
 extern PartnerRemark npc_partner_dialogue_state[25];

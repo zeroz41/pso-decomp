@@ -87,7 +87,7 @@ TAdTitleTexGC::~TAdTitleTexGC() {}
 void TAdTitleTexGC::run_task() {
     u32 faded;
 
-    if (frames < 0x14) {
+    if (frames < 20) {
         frames = frames + 1;
     }
     if (alpha < 0xFFU) {
@@ -114,8 +114,8 @@ void TAdTitleTexGC::update_title_tex_positions() {
 
 void TAdTitleTexGC::render() {
     if (TMainTask::get_render_pass() != 1) {
-        render_status_pair((alpha << 0x18) | 0xFF0000 | 0xFFFF);
-        draw_status_texts((alpha << 0x18) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(0x28, 0)), (u8 *)(get_localized_text_entry(0x28, 1)));
+        render_status_pair((alpha << 24) | 0xFF0000 | 0xFFFF);
+        draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(40, 0)), (u8 *)(get_localized_text_entry(40, 1)));
     }
 }
 

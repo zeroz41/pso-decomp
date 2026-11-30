@@ -72,7 +72,7 @@ WindowDescriptor lock_on_window_descriptor = {
 };
 
 
-TWindowLockOn::TWindowLockOn(s32 player, u16 id) : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(0x1E)) {
+TWindowLockOn::TWindowLockOn(s32 player, u16 id) : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(30)) {
     this->m_name = TWindowLockOn::class_name;
     if (TCameraCtrl::get_camera_id() > 2) {
         this->scale = 0.7f;
@@ -145,14 +145,14 @@ void TWindowLockOn::bind_target(u16 id) {
         return;
     }
     if (target_id == id) {
-        frames_left = 0x5A;
+        frames_left = 90;
         return;
     }
     if ((f32)frames_left > 90.0f) {
         return;
     }
     target_id = id;
-    frames_left = 0x5A;
+    frames_left = 90;
     update_for_target(actor);
     if (refresh) {
         (this->*refresh)();
@@ -189,7 +189,7 @@ void TWindowLockOn::update_for_other_player(TObjCollidable *player) {
     target_size[0] = 34.0f + name->width;
     target_size[1] = 49.0f;
     target_size[0] += 28.0f;
-    target_position[1] = get_window_layout_y(0x1E) - target_size[1] * height_scale;
+    target_position[1] = get_window_layout_y(30) - target_size[1] * height_scale;
     tween_ticks = 0;
 }
 #pragma pop
@@ -206,7 +206,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
     e->init_item_row(item, 0);
     e->calc_row_width();
     e->x = -8.0f;
-    if (e->status_icon != 0x33) {
+    if (e->status_icon != 51) {
         e->x += 18.0f;
     }
     target_size[0] = e->width;
@@ -224,7 +224,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
         e2->flags |= 2;
     }
     target_size[0] += 28.0f;
-    target_position[1] = get_window_layout_y(0x1E) - target_size[1] * height_scale;
+    target_position[1] = get_window_layout_y(30) - target_size[1] * height_scale;
     tween_ticks = 0;
 }
 #pragma pop
@@ -244,7 +244,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_layout_entries, client_index);
     refresh = &TWindowLockOn::refresh_enemy_statuses;
     e = (WindowTextEntry *)get_array_entry(1);
-    TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(0xA5));
+    TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(165));
     e->reveal_all();
     width = calc_text_width(e->get_text());
     e = (WindowTextEntry *)get_array_entry(0);
@@ -279,7 +279,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
         target_size[0] = (f32)w2;
     }
     target_size[0] += 28.0f;
-    target_position[1] = get_window_layout_y(0x1E) - target_size[1] * height_scale;
+    target_position[1] = get_window_layout_y(30) - target_size[1] * height_scale;
     tween_ticks = 0;
     p = (TWindowStatusGaugeFeedback *)get_array_entry(7);
     p->length = target_size[0] - 28.0f;
@@ -364,20 +364,20 @@ void TWindowLockOn::validate_target() {
         if (target == NULL || !target->all_parents_unqueued_for_destruction()) {
             target_id = NO_ENTITY_ID;
             if ((f32)frames_left > 15.0f) {
-                frames_left = 0xF;
+                frames_left = 15;
             }
         } else if (!target->test_actor_flags(0x10000000)) {
             if (target->test_actor_flags(0x20000000)) {
                 if (((TObjChara *)target)->is_actor_dead()) {
                     target_id = NO_ENTITY_ID;
                     if ((f32)frames_left > 15.0f) {
-                        frames_left = 0xF;
+                        frames_left = 15;
                     }
                 }
             } else if (target->test_actor_flags(0x80000000) && ((TItem *)target)->get_mode() != 0) {
                 target_id = NO_ENTITY_ID;
                 if ((f32)frames_left > 15.0f) {
-                    frames_left = 0xF;
+                    frames_left = 15;
                 }
             }
         }

@@ -35,7 +35,7 @@ void TTecZarua::calc_range() {
 
 void TTecZarua::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0xc;
+    hit.kind = 12;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_ZALURE, -1);
 }

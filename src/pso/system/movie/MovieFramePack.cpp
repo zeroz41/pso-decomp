@@ -226,7 +226,7 @@ void calc_frame_buffer_size(void *fb_a, void *fb_b) {
 }
 
 void flush_framebuffer(MovieState *movie, MwsfdPly *ply, MovieFrameInfo *frame) {
-    mwPlyFxSetOutBufSize_hook(ply, 0x280, 0x1E0);
+    mwPlyFxSetOutBufSize_hook(ply, 640, 480);
     mwPlyFxCnvFrmARGB8888_hook(ply, frame, get_capture_texture_pixels());
-    DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(0x280, 0x1E0, 6, 0, 0));
+    DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(640, 480, 6, 0, 0));
 }

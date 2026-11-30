@@ -81,7 +81,7 @@ TObjBagWarnWin::TObjBagWarnWin(TObject *parent) : TObject(parent) {
 TObjBagWarnWin::~TObjBagWarnWin() {}
 
 void TObjBagWarnWin::open_message_window() {
-    message_window = TWindowMessage::create(get_window_layout_position(0x38), (const f32 *)message_window_size, 1);
+    message_window = TWindowMessage::create(get_window_layout_position(56), (const f32 *)message_window_size, 1);
     if (message_window != NULL) {
         message_window->set_depth(70200.0f);
         if (TCameraCtrl::get_camera_id() == 4) {
@@ -104,7 +104,7 @@ void TObjBagWarnWin::run_task() {
                     open_delay = 0;
                 }
             } else {
-                open_delay = 0x1E;
+                open_delay = 30;
             }
             if (open_delay == 0) {
                 open_message_window();
@@ -113,7 +113,7 @@ void TObjBagWarnWin::run_task() {
     } else if (!should_show_warning()) {
         message_window->close();
         message_window = NULL;
-        open_delay = 0x1E;
+        open_delay = 30;
     }
 }
 
@@ -164,7 +164,7 @@ TObjBagWarnWin4P::TObjBagWarnWin4P(TObject *parent) : TObject(parent) {
 TObjBagWarnWin4P::~TObjBagWarnWin4P() {}
 
 void TObjBagWarnWin4P::create_window() {
-    const NJS_POINT2 *position = get_window_layout_position(0x5B);
+    const NJS_POINT2 *position = get_window_layout_position(91);
     message_window = TWindowMessage::create(position, message_window_size, 1, 4);
     if (message_window != NULL) {
         strncpy(message_text, get_message_text(105), sizeof(message_text) - 1);
@@ -184,7 +184,7 @@ void TObjBagWarnWin4P::run_task() {
                     open_delay = 0;
                 }
             } else {
-                open_delay = 0x1E;
+                open_delay = 30;
             }
             if (open_delay == 0) {
                 create_window();
@@ -193,7 +193,7 @@ void TObjBagWarnWin4P::run_task() {
     } else if (!check_can_open()) {
         message_window->close();
         message_window = NULL;
-        open_delay = 0x1E;
+        open_delay = 30;
     }
 }
 

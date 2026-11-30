@@ -70,7 +70,7 @@ const char *TObjDFYutai::name = "TObjDFYutai";
 // The TU's .data opens with these, ahead of the vtables.
 Vec uso_tower_start_position = {0.0f, 0.0f, -81.0f}; // name inferred: TObjDFUsoTower's ctor copies it to its position
 Vec dark_falz_jisin_zero_vec = {0.0f, 0.0f, 0.0f};
-__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = {0xE0, 0xF4};
+__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = {224, 244};
 __declspec(section ".data") YutaiRange yutai_height_range = {10.0f, 0.0f};
 __declspec(section ".data") YutaiRange yutai_scale_range = {2.0f, 1.0f};
 __declspec(section ".data") YutaiRange yutai_weight_range = {0.0f, 0.75f};
@@ -387,7 +387,7 @@ TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObje
     timer = 5;
     VecCopy(&pos, position);
     pos.y += 300.0f;
-    if ((effect = create_particle_emitter(&pos, 0x134)) != NULL) {
+    if ((effect = create_particle_emitter(&pos, 308)) != NULL) {
         effect->set_flags(0x40);
     }
 }
@@ -449,14 +449,14 @@ void TObjDFRecover::run_task() {
     switch (current_phase) {
     case 0:
         if (countdown <= 0) {
-            emitter = create_particle_emitter(&position, 0xEB);
+            emitter = create_particle_emitter(&position, 235);
             effect = emitter;
             if (emitter == NULL) {
                 queue_destruction();
                 return;
             }
             effect->set_flags(0x40);
-            countdown = 0xA;
+            countdown = 10;
             phase = 1;
         }
         break;
@@ -465,8 +465,8 @@ void TObjDFRecover::run_task() {
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
-            start_pad_rumble_client(0xC0, 0xF, (int) ((s16) target_id));
-            countdown = 0xB;
+            start_pad_rumble_client(0xC0, 15, (int) ((s16) target_id));
+            countdown = 11;
             phase = 2;
             return;
         }
@@ -499,7 +499,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     vel.z = cos_table_lookup(angle);
     speed = 1.0f;
     timer = 150;
-    if ((model = create_particle_emitter(&pos, 0xAF)) != NULL) {
+    if ((model = create_particle_emitter(&pos, 175)) != NULL) {
         ((TParticleCtrl *)model)->set_flags(0x40);
     }
 }
@@ -560,7 +560,7 @@ TObjDFBeamCursor::~TObjDFBeamCursor() {}
 
 void TObjDFBeamCursor::run_task() {
     if (--timer <= 0) {
-        spawn_particle_effect(&position, 0x38);
+        spawn_particle_effect(&position, 56);
         queue_destruction();
     }
 }
@@ -614,7 +614,7 @@ void TObjDFJisin::spawn_particle_f3(const Vec *point) {
     TParticleCtrl *effect;
     VecCopy(&position, point);
     position.y += 2.0f;
-    effect = spawn_particle_effect(&position, 0xF3);
+    effect = spawn_particle_effect(&position, 243);
     if (effect != NULL) {
         effect->set_flags(0x40);
     }
@@ -628,7 +628,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     if (!TBoss4DarkFalz::is_state_ready()) {
         return;
     }
-    hit.kind = 0x11;
+    hit.kind = 17;
     hit.power = 0.0f;
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         p = TObjPlayer::get_player_data(i);
@@ -672,8 +672,8 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     velocity.z = 1.2f * cos_table_lookup(ang) / scale;
     velocity.y = -6.0f / scale;
     speed = 6.0f;
-    damage = dispatch_shared_handler_a(0x38)->values.integers[4];
-    homing_rate = dispatch_shared_handler_a(0x38)->values.floats[0];
+    damage = dispatch_shared_handler_a(56)->values.integers[4];
+    homing_rate = dispatch_shared_handler_a(56)->values.floats[0];
     if (homing_rate < 0.0f || homing_rate > 1.0f) {
         homing_rate = 0.5f;
     }
@@ -803,7 +803,7 @@ void TObjDFHorming::steer_homing_direction() {
 
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
-    if (game_difficulty_selection == 3 && lifetime >= 0x78 && target_distance > 2.5f * lock_distance) {
+    if (game_difficulty_selection == 3 && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
         state = 1;
     }
 }

@@ -45,7 +45,7 @@ typedef struct ParsedTcpHeader {
     u8 syn;
     u8 fin;
     u8 option_len;
-    u8 options[0x28];
+    u8 options[40];
 } ParsedTcpHeader;
 LAYOUT_ASSERT(ParsedTcpHeader_size_check, sizeof(ParsedTcpHeader) == 0x44);
 

@@ -83,10 +83,10 @@ TAdMcSelectGC::TAdMcSelectGC(TObject *parent) : TObject(parent) {
     back->set_render_direct(0);
     txt->set_depth(0.006666667f);
     txt->set_render_direct(0);
-    title = new TAdTitleGC(this, 0xD);
+    title = new TAdTitleGC(this, 13);
     title->set_render_direct(0);
-    create_draw_line_ctrl(this, 0x16, 0.0f)->set_render_mode(0);
-    create_draw_line_ctrl(this, 0x17, 0.0f)->set_render_mode(0);
+    create_draw_line_ctrl(this, 22, 0.0f)->set_render_mode(0);
+    create_draw_line_ctrl(this, 23, 0.0f)->set_render_mode(0);
     slot_gc = new TAdChrSelSlotGC(this);
     slot_gc->set_select_index(0);
     slot_gc->init_slot(0, &mc_slot_a_position);

@@ -37,7 +37,7 @@
 
 static const char *TBoss3VoloptHiraisin_name = "TBoss3VoloptHiraisin";
 
-static BreakUpParamRow volopt_hiraisin_breakup_params = { 0x14, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
+static BreakUpParamRow volopt_hiraisin_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 static TObjMotionAction volopt_hiraisin_motions[5] = {
     {1, 0, 6, 0.7f, 0},
     {1, 0, 6, 0.7f, 1},
@@ -102,7 +102,7 @@ void TBoss3VoloptHiraisin::start_attack() {
     s16 max_hp;
     u32 flags;
     create_breakup_mdl(volopt_hiraisin_breakup_model, &volopt_hiraisin_breakup_params,
-                       get_bml_texlist(volopt_hiraisin_resources, 0x10), &body_center, rotation.y);
+                       get_bml_texlist(volopt_hiraisin_resources, 16), &body_center, rotation.y);
     trigger_dell_biter_events(&body_center);
     play_sound_effect(0x4001C112, &position, 0, 0);
     behavior_flags &= ~1;
@@ -279,14 +279,14 @@ void TBoss3VoloptHiraisin::destroy() {
 void TBoss3VoloptHiraisin::init_models() {
     TBreakUpMdlData *breakup;
     volopt_hiraisin_resources = boss3_volopt_resources;
-    volopt_hiraisin_spin_node = find_model_node(get_bml_model((BmlResource *)boss3_volopt_resources, 0x10), 0xB);
+    volopt_hiraisin_spin_node = find_model_node(get_bml_model((BmlResource *)boss3_volopt_resources, 16), 11);
     volopt_hiraisin_spin_node->evalflags &= ~NJD_EVAL_UNIT_ANG;
-    breakup = new TBreakUpMdlData(get_bml_model(volopt_hiraisin_resources, 0x10));
+    breakup = new TBreakUpMdlData(get_bml_model(volopt_hiraisin_resources, 16));
     volopt_hiraisin_breakup_model = breakup;
-    volopt_hiraisin_stats = register_boss(0x24);
-    volopt_hiraisin_stats_b = dispatch_shared_handler_b(0x24);
-    volopt_hiraisin_object_params = register_object(0x24);
-    volopt_hiraisin_stat_table = dispatch_shared_handler_a(0x24);
+    volopt_hiraisin_stats = register_boss(36);
+    volopt_hiraisin_stats_b = dispatch_shared_handler_b(36);
+    volopt_hiraisin_object_params = register_object(36);
+    volopt_hiraisin_stat_table = dispatch_shared_handler_a(36);
 }
 
 void *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
@@ -314,9 +314,9 @@ void TBoss3VoloptHiraisin::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     register_by_id();
-    load_params_from_table(0x10);
+    load_params_from_table(16);
     start_appear();
     add_flags_2e4(4);
     set_actor_flags(0x8000);

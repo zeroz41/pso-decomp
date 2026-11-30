@@ -92,7 +92,7 @@ TWindowCtrlPlayer::TWindowCtrlPlayer(TObject *parent, s32 client_id) : TObject(p
     } else {
         main_menu = new TWindowMainMenu1P(this, this->client_id);
     }
-    message_information = create_message_information_window(get_window_layout_position(0x20), &message_information_window_extent, this->client_id);
+    message_information = create_message_information_window(get_window_layout_position(32), &message_information_window_extent, this->client_id);
     simple_status = create_status_window(this->client_id);
     simple_status->suspend_update();
     action_palette = new TWindowActionPalette(this->client_id);
@@ -242,10 +242,10 @@ void TWindowCtrlPlayer::show_active_window() {
         }
         message_information->request_show();
         if (is_main_menu_open()) {
-            message_information->set_position((f32 *)get_window_layout_position(0x21));
+            message_information->set_position((f32 *)get_window_layout_position(33));
             return;
         }
-        message_information->set_position((f32 *)get_window_layout_position(0x20));
+        message_information->set_position((f32 *)get_window_layout_position(32));
     }
 }
 
@@ -290,39 +290,39 @@ void TWindowCtrlPlayer::update_countdown() {
 
 s16 get_function_key_menu(void *menu) {
     if (is_split_screen()) {
-        return 0x1F;
+        return 31;
     }
     if (is_keyboard_control_held()) {
-        return 0x1F;
+        return 31;
     }
     if (!is_keyboard_shift_held()) {
-        return 0x1F;
+        return 31;
     }
     if (keyboard_is_key_down(0x44)) {
-        return 0x13;
+        return 19;
     }
     if (keyboard_is_key_down(0x45)) {
-        return 0x15;
+        return 21;
     }
     if (keyboard_is_key_down(0x46)) {
-        return 0xE;
+        return 14;
     }
     if (keyboard_is_key_down(0x47)) {
-        return 0x1A;
+        return 26;
     }
     if (keyboard_is_key_down(0x48)) {
-        return 0x17;
+        return 23;
     }
     if (keyboard_is_key_down(0x49)) {
-        return 0xC;
+        return 12;
     }
     if (keyboard_is_key_down(0x4A)) {
-        return 0xB;
+        return 11;
     }
     if (keyboard_is_key_down(0x4B)) {
         return 0;
     }
-    return 0x1F;
+    return 31;
 }
 
 s32 TWindowCtrlPlayer::is_main_menu_open() {
@@ -553,7 +553,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.0f;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = 480.0f - 0.5f * (480.0f - s->bottom);
@@ -563,7 +563,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.5f * s->left;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     colors[2] = 0;
     colors[3] = 0;
@@ -575,7 +575,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f - 0.5f * (480.0f - s->bottom);
     verts[3].x = s->left;
     verts[3].y = 0.0f;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = 480.0f - 0.5f * (480.0f - s->bottom);
@@ -585,7 +585,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = s->bottom;
     verts[3].x = 0.5f * s->left;
     verts[3].y = s->bottom;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

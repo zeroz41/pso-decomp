@@ -74,7 +74,7 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
         mask |= 0x100000;
     }
     if (bodies->flags & mask) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             t = TObjPlayer::get_battle_param(i);
             if (t == NULL) {
                 break;
@@ -130,7 +130,7 @@ s32 TAttackCollider::area_attack_deliver_direct(const AreaAttackContact *contact
         mask |= 0x100000;
     }
     if (bodies->flags & mask) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             t = TObjPlayer::get_battle_param(i);
             if (t == NULL) {
                 break;

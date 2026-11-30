@@ -83,7 +83,7 @@ void TObjWarnChime::update_player_hp_ratios() {
     if (changed == 0 || min >= 1.0f) {
         return;
     }
-    m_countdown = 0x5A;
+    m_countdown = 90;
     m_chime_interval = (s32)(12.0f * min) + 3;
 }
 void TObjWarnChime::update_when_camera_active() {

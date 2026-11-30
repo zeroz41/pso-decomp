@@ -586,7 +586,7 @@ NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface) {
     t = iface->hlen * 2 + 8;
     t += iface->plen * 2;
     len = t;
-    if ((u32)len > 0x1CU) {
+    if ((u32)len > 28U) {
         return NULL;
     }
     pkt = alloc_free_entry();

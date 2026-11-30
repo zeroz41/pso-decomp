@@ -104,9 +104,9 @@ void TObjLuker::open_destination_windows() {
     for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] == 0 && target > 0) {
             if (is_split_screen()) {
-                windows[i] = (TObject *)create_window_menu(get_window_layout_position(0x33), 1, i);
+                windows[i] = (TObject *)create_window_menu(get_window_layout_position(51), 1, i);
             } else {
-                windows[i] = (TObject *)create_window_menu_default(get_window_layout_position(0x33), 1);
+                windows[i] = (TObject *)create_window_menu_default(get_window_layout_position(51), 1);
             }
             if (windows[i] != 0) {
                 this->current_floor = target;
@@ -342,10 +342,10 @@ void TObjLuker::run_task() {
                     if (flag != 0) {
                         this->state = 1;
                         offset_point_toward_camera(&this->position, &effect_position, 10.0f);
-                        spawn_particle_effect(&effect_position, 0xB3);
+                        spawn_particle_effect(&effect_position, 179);
                         p = get_player_by_client_id(local_client_id);
                         if (p != NULL) {
-                            send_impose_hold(p, 0xA);
+                            send_impose_hold(p, 10);
                             play_sound_effect(0x40022D1A, &this->position, 0, 0);
                         }
                         TWindowCtrl::suppress_all_slots();

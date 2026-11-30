@@ -47,7 +47,7 @@ void TPlyCharData::reset_technique_levels() {
     s32 i;
     u8 *p;
     p = get_technique_levels();
-    for (i = 0; i < 0x14; i++) {
+    for (i = 0; i < 20; i++) {
         *p = get_item_count_max();
         p++;
     }
@@ -60,7 +60,7 @@ void TPlyCharData::reset_technique_levels() {
 void init_technique_levels(s32 flags, u8 *counts) {
     s32 i;
     u8 *p = counts;
-    for (i = 0; i < 0x14; i++, p++) {
+    for (i = 0; i < 20; i++, p++) {
         *p = get_item_count_max();
     }
     if (flags & 0x80) {
@@ -94,7 +94,7 @@ void init_character_stats_for_level(s8 cls, TPlyCharData *c, s32 level) {
     c->m_stats.stats.dfp = st.dfp;
     c->m_stats.stats.ata = st.ata;
     c->m_stats.stats.lck = st.lck;
-    c->m_stats.esp = 0x28;
+    c->m_stats.esp = 40;
     c->m_stats.knockback_resist = 10.0f;
     c->m_stats.level = level;
     c->m_stats.exp = TObjPlayer::get_current_state_field(cls, level);
@@ -201,7 +201,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     character->m_inventory.m_num_items = query_state_if_present(character->m_inventory.get_items());
     hp = get_actor_hp();
     tp = get_actor_tp();
-    for (i = 0; i != 0xD; i++) {
+    for (i = 0; i != 13; i++) {
         item = get_equipped_item(i);
         if (item != NULL) {
             item->remove_equip_stats(1);
@@ -218,12 +218,12 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     clamp_stats(&character->m_stats, get_class_stat_entry());
     copy_player_visual_record(&character->m_disp_part2, (disp_data_part2 *)&appearance);
     copy_disp_config(&character->m_config, &action_palettes);
-    for (j = 0; j < 0x13; j++) {
+    for (j = 0; j < 19; j++) {
         overflow = character->technique_level_overflow(j);
         split_capped_value(technique_state.get_learned_level(j),
             character->technique_level(j), overflow);
     }
-    for (k = 0; k != 0xD; k++) {
+    for (k = 0; k != 13; k++) {
         item = get_equipped_item(k);
         if (item != NULL) {
             item->add_equip_stats(1);
@@ -365,7 +365,7 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     set_def_materials_used(player->get_def_materials_used());
     set_luck_materials_used(player->get_luck_materials_used());
     copy_disp_config(&m_config, &player->action_palettes);
-    for (i = 0; i < 0x13; i++) {
+    for (i = 0; i < 19; i++) {
         overflow = technique_level_overflow(i);
         TObjPlayer::split_capped_value(player->technique_state.get_learned_level(i),
             technique_level(i), overflow);
@@ -446,5 +446,5 @@ void init_character_action_config(TPlyDispConfig *config) { config->m_smth1.init
 
 void TPlyDispConfigSmth::init_tag(s32 row, s32 index, s32 mode, u16 slot) { set_tag(row, index, mode, slot); }
 
-void TObjPlayer::clear_flag_80000() { clear_state_flags((saddr)((void*)524288)); }
-void TObjPlayer::set_flag_80000() { set_state_flags((uaddr)((void*)524288)); }
+void TObjPlayer::clear_flag_80000() { clear_state_flags((saddr)((void*)0x80000)); }
+void TObjPlayer::set_flag_80000() { set_state_flags((uaddr)((void*)0x80000)); }

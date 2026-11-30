@@ -30,8 +30,8 @@ struct GuildCardEntry {
     void bswap();
 
     TPlyGuildCardTag tag;
-    char name[0x18];
-    char text[0x6C];
+    char name[24];
+    char text[108];
     s8 flags;
     s8 language;  // index of the Jpn./Eng./Ger./Fr./Span. label
     s8 section_id;
@@ -43,7 +43,7 @@ LAYOUT_ASSERT(GuildCardEntry_name_offset, offsetof(GuildCardEntry, name) == 8);
 LAYOUT_ASSERT(GuildCardEntry_flags_offset, offsetof(GuildCardEntry, flags) == 0x8C);
 
 struct GuildCardNote {
-    char text[0x6C];
+    char text[108];
 };
 
 // Inferred name: the base GuildCardSlot derives from. It adds nothing to GuildCardEntry, but it

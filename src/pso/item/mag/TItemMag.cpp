@@ -748,7 +748,7 @@ void TItemMag::update_invincibility_action() {
         request_action(MAG_ACTION_IDLE);
     }
     if (action_frames % 60 == 0) {
-        apply_switch_attack(0x6C);
+        apply_switch_attack(108);
     }
 }
 
@@ -918,7 +918,7 @@ s32 TItemMag::feed(TItemData *food) {
     if (!is_hidden()) {
         for (i = 0; i != 2; i++) {
             if (children[i] != NULL && children[i]->get_world_position(&pos) != 0) {
-                spawn_particle_effect(&pos, 0x9B);
+                spawn_particle_effect(&pos, 155);
             }
         }
         play_sound_effect(0x5B211, &owner->position, 0, 0);

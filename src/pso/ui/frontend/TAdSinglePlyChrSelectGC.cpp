@@ -58,15 +58,15 @@ TWindowMenu *TAdSinglePlyChrSelectGC::create_chr_warp(NJS_POINT2 *pos) {
 
     if (can_pay_fee()) {
         menu = create_window_menu_default(pos, 4);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 1), 6, 0);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 2), 6, 1);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 3), 6, 2);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 4), 6, 3);
+        menu->add_text_entry(get_localized_text_entry(30, 1), 6, 0);
+        menu->add_text_entry(get_localized_text_entry(30, 2), 6, 1);
+        menu->add_text_entry(get_localized_text_entry(30, 3), 6, 2);
+        menu->add_text_entry(get_localized_text_entry(30, 4), 6, 3);
     } else {
         menu = create_window_menu_default(pos, 3);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 1), 6, 0);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 3), 6, 2);
-        menu->add_text_entry(get_localized_text_entry(0x1E, 4), 6, 3);
+        menu->add_text_entry(get_localized_text_entry(30, 1), 6, 0);
+        menu->add_text_entry(get_localized_text_entry(30, 3), 6, 2);
+        menu->add_text_entry(get_localized_text_entry(30, 4), 6, 3);
     }
     menu->calc_window_size();
     menu->align_menu_entry_positions();
@@ -153,7 +153,7 @@ void TAdSinglePlyChrSelectGC::handle_card_select() {
         switch (this->replace_prompt->get_selected_value()) {
         case 0:
             this->menu_choice = 3;
-            this->state = 0xC;
+            this->state = 12;
             return;
         case 1:
             this->chr_menu->clear_transition_flag();
@@ -178,7 +178,7 @@ void TAdSinglePlyChrSelectGC::handle_card_select2() {
         switch (this->meseta_prompt->get_selected_value()) {
         case 0:
             this->menu_choice = 1;
-            this->state = 0xC;
+            this->state = 12;
             return;
         case 1:
             this->chr_menu->clear_transition_flag();
@@ -203,7 +203,7 @@ void TAdSinglePlyChrSelectGC::update_card_input() {
         switch (this->create_character_prompt->get_selected_value()) {
         case 0:
             this->menu_choice = 3;
-            this->state = 0xC;
+            this->state = 12;
             return;
         case 1:
             this->cursor->set_selection_state(1);
@@ -227,7 +227,7 @@ void TAdSinglePlyChrSelectGC::update() {
         case 0:
             TAdSinglePlyChrSelectGC::clear_entry(cursor->selection_index());
             this->slot_window->get_state();
-            this->slot_window->set_state(0xF);
+            this->slot_window->set_state(15);
             this->cursor->set_selection_state(1);
             this->state = 0;
             return;
@@ -251,7 +251,7 @@ void TAdSinglePlyChrSelectGC::handle_menu_selection() {
         this->menu_choice = this->chr_menu->get_selected_value();
         switch (this->menu_choice) {
         case 0:
-            this->state = 0xC;
+            this->state = 12;
             return;
         case 1:
             this->chr_menu->open();
@@ -265,7 +265,7 @@ void TAdSinglePlyChrSelectGC::handle_menu_selection() {
         case 3:
             this->chr_menu->open();
             this->replace_prompt = this->slot_window->open_replace_character_prompt((NJS_POINT2 *)&single_chr_select_message_pos, 0);
-            this->state = 0xA;
+            this->state = 10;
             return;
         }
     } else if (this->chr_menu->is_cancelled()) {
@@ -304,7 +304,7 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
     }
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
     if (this->slot_window->get_state() == 1) {
@@ -319,12 +319,12 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
             player->request_state(2);
             if (TAdSinglePlyChrSelectGC::check_flag(1) != 0U) {
                 flag_notice_shown = 1;
-                this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x1E, 5)));
-                this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(0x1E, 6)));
+                this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(30, 5)));
+                this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(30, 6)));
             }
         }
         if (flag_notice_shown == 0) {
-            this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x1E, 0)));
+            this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(30, 0)));
             this->guide->set_line(1, "");
         }
         this->last_cursor_index = cursor->selection_index();
@@ -352,7 +352,7 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
 void TAdSinglePlyChrSelectGC::run_state_4() {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
     if (this->slot_window->get_state() == 1) {
@@ -369,7 +369,7 @@ void TAdSinglePlyChrSelectGC::run_state_4() {
 void TAdSinglePlyChrSelectGC::run_state_3() {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
     if (this->slot_window->get_state() == 1) {
@@ -389,7 +389,7 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
     s32 frames;
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
     if (this->slot_window->get_state() == 1) {
@@ -412,8 +412,8 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
         }
         frames = this->state_timer + 1;
         this->state_timer = frames;
-        if ((frames > 0xA) && (this->card_load_message == NULL)) {
-            this->card_load_message = this->slot_window->create_slot_message_window(0, 0x18);
+        if ((frames > 10) && (this->card_load_message == NULL)) {
+            this->card_load_message = this->slot_window->create_slot_message_window(0, 24);
         }
     }
 }
@@ -421,7 +421,7 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
     s32 frames;
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
     if (this->slot_window->get_state() == 1) {
@@ -443,8 +443,8 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
         }
         frames = this->state_timer + 1;
         this->state_timer = frames;
-        if ((frames > 0xA) && (this->card_check_message == NULL)) {
-            this->card_check_message = this->slot_window->create_slot_message_window(0, 0x16);
+        if ((frames > 10) && (this->card_check_message == NULL)) {
+            this->card_check_message = this->slot_window->create_slot_message_window(0, 22);
         }
     }
 }
@@ -491,11 +491,11 @@ void TAdSinglePlyChrSelectGC::cleanup() {
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 0xB;
+        this->state = 11;
         return;
     }
-    if (this->slot_window->get_state() == 0xE) {
-        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x1E, 0)));
+    if (this->slot_window->get_state() == 14) {
+        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(30, 0)));
         this->guide->set_line(1, "");
         this->state = 1;
     }

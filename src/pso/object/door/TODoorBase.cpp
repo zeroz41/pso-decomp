@@ -212,7 +212,7 @@ void TODoorBase::update_closing() {
 
 s32 TODoorBase::init_door_switch_binding() {
     switch_id = set_params[0];
-    if (switch_id > 0x100) {
+    if (switch_id > 256) {
         lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         lock_mode = LOCK_UNLOCKED;

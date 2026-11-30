@@ -216,7 +216,7 @@ TTecSlicer *TTecSlicer::create(SlicerLaunchState *launch) {
         TObjPlayer *player = get_player_by_client_id(launch->player_id);
         if (player != NULL) {
             object = new TTecSlicer(launch, player, &player->position, player->rotation.y);
-            TItemAttacker::spawn_item_timer(object, destroy_if_set, 0x5A);
+            TItemAttacker::spawn_item_timer(object, destroy_if_set, 90);
         }
     }
     return object;

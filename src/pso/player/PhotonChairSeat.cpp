@@ -26,8 +26,8 @@ TBoss7LaserImpact::TBoss7LaserImpact(TObject *parent, const Vec *origin) : TObje
     hit_set.colliders = &hit_body;
     hit_set.count = 1;
     VecCopy(&hit_set.position, origin);
-    spawn_particle_effect(&hit_set.position, 0x211);
-    create_timed_particle_emitter(&hit_set.position, 0x213, 0, 0x1E);
+    spawn_particle_effect(&hit_set.position, 529);
+    create_timed_particle_emitter(&hit_set.position, 531, 0, 30);
 }
 
 void TBoss7LaserImpact::destroy_instance() {  }

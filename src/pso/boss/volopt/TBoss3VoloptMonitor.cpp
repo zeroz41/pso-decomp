@@ -181,7 +181,7 @@ void TBoss3VoloptMonitor::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     update_prev_position();
     register_by_id();
     anim_frame = 8.0f * (3.0517578e-05f * (f32)rand());
@@ -205,10 +205,10 @@ void TBoss3VoloptMonitor::load_resources() {
     for (i = 0; i < ARRAY_COUNT(volopt_monitor_screen_meshes); i++) {
         volopt_monitor_screen_meshes[i] = get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
     }
-    volopt_monitor_stats = (BossStats *)register_boss(0x23);
-    volopt_monitor_stats_b = dispatch_shared_handler_b(0x23);
-    volopt_monitor_object_params = register_object(0x23);
-    volopt_monitor_stat_table = (MonitorStatTable *)dispatch_shared_handler_a(0x23);
+    volopt_monitor_stats = (BossStats *)register_boss(35);
+    volopt_monitor_stats_b = dispatch_shared_handler_b(35);
+    volopt_monitor_object_params = register_object(35);
+    volopt_monitor_stat_table = (MonitorStatTable *)dispatch_shared_handler_a(35);
 }
 
 void TBoss3VoloptMonitor::release() {
@@ -444,8 +444,8 @@ void TBoss3VoloptMonitor::spawn_effects() {
     angle.x = 0;
     angle.y = rotation.y;
     angle.z = 0;
-    spawn_directional_particle(&body_center, &angle, (slot & 3) == 0 ? 0x62 : 0x61);
-    spawn_particle_effect(&body_center, 0x45);
+    spawn_directional_particle(&body_center, &angle, (slot & 3) == 0 ? 98 : 97);
+    spawn_particle_effect(&body_center, 69);
 }
 
 void TBoss3VoloptMonitor::set_hit_flags_and_notify() {

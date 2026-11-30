@@ -31,8 +31,8 @@ public:
     s32 slot_file_blocks;      // blocks of quest_download_file_slot
     s32 state_file_blocks;     // blocks of quest_download_file_state
     s32 info_file_blocks;      // blocks of quest_download_file_info
-    char slot_file_name[0xD];  // written with slot_file_blocks
-    char state_file_name[0xD]; // written with state_file_blocks
+    char slot_file_name[13];   // written with slot_file_blocks
+    char state_file_name[13];  // written with state_file_blocks
     TWindowBase *icon_menu;    // TWindowMenuIconLine (clear_decided)
     TWindowBase *status_window; // init_shop_judgment_window
     TWindowMessagePage *message_window; // create_window's window, closed by close_message
@@ -106,8 +106,8 @@ void reset_download_graph(void);
 // the type name is inferred. size is the packet's file size, +8 for .dat/.bin whose buffer starts with a
 // QuestDownloadFile header (receive_file_chunk writes their chunks at data + 8); data is alloc(size).
 struct QuestDownloadRecord {
-    char name[0x10];
-    char title[0x24];
+    char name[16];
+    char title[36];
     s32 size;
     u8 *data;
 

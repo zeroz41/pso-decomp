@@ -165,12 +165,12 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         }
         flags = card.v2_flags;
         if (flags & 2) {
-            sprintf(text[0], ":%s", get_localized_text_entry(0x26, 0));
+            sprintf(text[0], ":%s", get_localized_text_entry(38, 0));
         } else {
             sprintf(text[0], ":%s", get_class_name_text(card.char_class));
         }
         if (flags & 1) {
-            sprintf(text[1], ":%s", get_localized_text_entry(0x26, 0));
+            sprintf(text[1], ":%s", get_localized_text_entry(38, 0));
         } else {
             sprintf(text[1], ":%s", get_section_id_name(card.section_id));
         }
@@ -284,19 +284,19 @@ TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(pare
     buttons[0].from.y = 421.0f;
     buttons[0].to.x = 432.0f;
     buttons[0].to.y = 421.0f;
-    buttons[0].label = get_localized_text_entry(0x26, 4);
+    buttons[0].label = get_localized_text_entry(38, 4);
     buttons[0].alpha = 0;
     buttons[0].alpha_step = 8;
-    buttons[0].duration = 0x1E;
+    buttons[0].duration = 30;
     buttons[1].kind = 2;
     buttons[1].from.x = 432.0f;
     buttons[1].from.y = 421.0f;
     buttons[1].to.x = 432.0f;
     buttons[1].to.y = 421.0f;
-    buttons[1].label = get_localized_text_entry(0x26, 5);
+    buttons[1].label = get_localized_text_entry(38, 5);
     buttons[1].alpha = 0;
     buttons[1].alpha_step = 8;
-    buttons[1].duration = 0x1E;
+    buttons[1].duration = 30;
     create_guide_button(this, buttons);
     {
         TAdGuideButtonGC *guide_button = TAdPlyStatusGC::get_player_index();

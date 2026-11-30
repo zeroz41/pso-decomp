@@ -311,7 +311,7 @@ s16 open_bba_receive_filter(EthernetReceiveFilter *config) {
     lobby_exi_prev_status = 0;
     lobby_exi_stable_count = 1;
     lobby_exi_stable_target = 1;
-    NetRegisterTimer(0x64, 0, update_exi_status);
+    NetRegisterTimer(100, 0, update_exi_status);
     return 0;
 }
 
@@ -407,11 +407,11 @@ s32 queue_timeout_message(s16 dev, u8 *packet, s16 timeout) {
     s32 clamped;
     NetworkPacketBufferDescriptor *msg;
     u8 pad[8];
-    if ((timeout <= 0) || (timeout > 0x5EA)) {
+    if ((timeout <= 0) || (timeout > 1514)) {
         return -0x113;
     }
-    if (timeout < 0x3C) {
-        clamped = 0x3C;
+    if (timeout < 60) {
+        clamped = 60;
     } else {
         clamped = timeout;
     }
@@ -533,7 +533,7 @@ u8 *alloc_receive_frame(u16 key, s32 len, u8 status) {
     u8 *ret = NULL;
     EthernetFrameHeader hdr;
 
-    if (len <= 0 || len > 0x5EE) {
+    if (len <= 0 || len > 1518) {
         return NULL;
     }
     for (i = 0; i < o->protocol_count; i++) {

@@ -18,7 +18,7 @@ s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
     s32 id;
     s32 empty = 1;
     side->lists[1].clear_stale_entries();
-    for (p = side->lists[0].entries, i = 0; i < 0x1F; i++, p++) {
+    for (p = side->lists[0].entries, i = 0; i < 31; i++, p++) {
         id = p->id;
         if ((u32)(id + 0x10000) != 0xFFFF && p->count > 0) {
             s32 r;
@@ -75,7 +75,7 @@ void TradeSide::set_inventory_meseta(s32 meseta) {
 }
 
 void snapshot_player_trade_inventory(TradeSide *side, s32 client) {
-    s32 ids[0x1E];
+    s32 ids[30];
     s32 count;
     TradeItemEntry *meseta;
     TObjPlayer *player;
@@ -130,7 +130,7 @@ void TradeItemList::clear_stale_entries() {
         }
         i += 1;
         e++;
-    } while (i < 0x1E);
+    } while (i < 30);
 }
 
 s32 TradeItemList::add_trade_item(u32 id, s32 count) {

@@ -39,7 +39,7 @@ TItemEffShield::TItemEffShield(TObject *parent, u16 client_id, ShieldEffectEntry
     this->client_id = client_id;
     timer = 0;
     burst = 0;
-    node = 0x24;
+    node = 36;
     disallow_rendering();
 }
 
@@ -113,12 +113,12 @@ void TItemEffShieldAura::run_task() {
     }
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
-        player->get_anim_node_position(0x24, &position);
+        player->get_anim_node_position(36, &position);
         current_floor = get_current_floor();
         if (current_floor != floor) {
             floor = current_floor;
             if (is_current_area_item_enabled() && current_floor == player->get_floor()) {
-                particle = create_particle_emitter(&position, 0x101);
+                particle = create_particle_emitter(&position, 257);
             } else {
                 particle = NULL;
             }
@@ -126,7 +126,7 @@ void TItemEffShieldAura::run_task() {
         item = player->get_equipped_weapon();
         if (particle != NULL) {
             s32 hidden = 0;
-            if (item != NULL && item->get_item_group() == 0x1A) {
+            if (item != NULL && item->get_item_group() == 26) {
                 hidden = 1;
             }
             if (hidden != 0) {
@@ -170,7 +170,7 @@ void TItemEffShieldPulse::run_task() {
             if (player != NULL) {
                 if (is_item_area_enabled(player->get_area()) == 1) {
                     if (oneshot == 0) {
-                        create_timed_particle_emitter(&player->body_center, particle_id, 0, 0xA);
+                        create_timed_particle_emitter(&player->body_center, particle_id, 0, 10);
                     } else {
                         spawn_particle_effect(&player->body_center, particle_id);
                     }

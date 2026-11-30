@@ -35,7 +35,7 @@ void TItemWeaponGAssassinsSabers::update_attack() {
 TItemWeaponGAssassinsSabers::~TItemWeaponGAssassinsSabers() {}
 
 TItemWeaponGAssassinsSabers::TItemWeaponGAssassinsSabers(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1536);
+    set_weapon_flags(0x600);
     pass1_angle = 0;
     pass2_angle = 0;
 }

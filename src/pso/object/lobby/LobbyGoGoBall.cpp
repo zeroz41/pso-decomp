@@ -280,8 +280,8 @@ void TObjGoGoBall::run_task() {
     if (time >= gogo_ball_configuration.lifetime) {
         VecCopy(&p, &position);
         p.y += gogo_ball_configuration.radius;
-        spawn_particle_effect_with_flags(&p, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&p, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&p, 69, 0x40);
+        spawn_particle_effect_with_flags(&p, 70, 0x40);
         TWindowCtrl::open(this->get_entity_id(), "Good Bye", 0x1B);
         queue_destruction();
         return;
@@ -733,8 +733,8 @@ TGoGoBallRocket::~TGoGoBallRocket() {
 void TGoGoBallRocket::run_task() {
     s32 state;
     if (this->counter++ >= limit) {
-        spawn_particle_effect_with_flags(&pos, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&pos, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&pos, 69, 0x40);
+        spawn_particle_effect_with_flags(&pos, 70, 0x40);
         queue_destruction();
         return;
     }
@@ -760,7 +760,7 @@ void TGoGoBallRocket::run_task() {
         if (effect == NULL) {
             Angle3 init = boss3_volopt_init_vec;
             if (gogo_ball_configuration.ball_type != 6) {
-                effect = spawn_particle_effect_with_rotation(&pos, &init, 0xC0, 2);
+                effect = spawn_particle_effect_with_rotation(&pos, &init, 192, 2);
             }
         }
         if (timer++ >= 1000) {
@@ -835,10 +835,10 @@ void TGoGoBallGoal::update_effects() {
         }
     } else if (gogo_ball_configuration.ball_type == 6) {
         (this->goal_frames)++;
-        if (this->goal_frames % 5 == 0 && this->goal_frames <= 0x1E) {
+        if (this->goal_frames % 5 == 0 && this->goal_frames <= 30) {
             VecCopy(&v6, &this->pos);
             v6.y += 7.0f;
-            spawn_particle_effect_with_flags(&v6, 0x20D, 0x40);
+            spawn_particle_effect_with_flags(&v6, 525, 0x40);
             play_sound_effect(0x4001A82E, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
         }
     } else if (gogo_ball_configuration.ball_type == 2) {
@@ -848,8 +848,8 @@ void TGoGoBallGoal::update_effects() {
                 TCameraCtrl::set_shake_preset(2);
                 VecCopy(&v2a, &this->pos);
                 v2a.y += 7.0f;
-                spawn_particle_effect_with_flags(&v2a, 0x45, 0x40);
-                spawn_particle_effect_with_flags(&v2a, 0x189, 0x40);
+                spawn_particle_effect_with_flags(&v2a, 69, 0x40);
+                spawn_particle_effect_with_flags(&v2a, 393, 0x40);
                 play_sound_effect(0x4001C112, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
             }
         } else {
@@ -857,25 +857,25 @@ void TGoGoBallGoal::update_effects() {
                 TCameraCtrl::set_shake_preset(2);
                 VecCopy(&v2b, &this->pos);
                 v2b.y += 7.0f;
-                spawn_particle_effect_with_flags(&v2b, 0x45, 0x40);
-                spawn_particle_effect_with_flags(&v2b, 0x189, 0x40);
+                spawn_particle_effect_with_flags(&v2b, 69, 0x40);
+                spawn_particle_effect_with_flags(&v2b, 393, 0x40);
                 play_sound_effect(0x4001C112, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
             }
         }
     } else if (gogo_ball_configuration.ball_type != 0) {
         (this->goal_frames)++;
         if (this->team0 != 0) {
-            if (this->goal_frames % 5 == 0 && this->goal_frames <= 0x32) {
+            if (this->goal_frames % 5 == 0 && this->goal_frames <= 50) {
                 VecCopy(&vda, &this->pos);
                 vda.y += 7.0f;
-                spawn_particle_effect_with_flags(&vda, 0x20E, 0x40);
+                spawn_particle_effect_with_flags(&vda, 526, 0x40);
                 new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         } else {
-            if (this->goal_frames % 5 == 0 && this->goal_frames <= 0x32) {
+            if (this->goal_frames % 5 == 0 && this->goal_frames <= 50) {
                 VecCopy(&vdb, &this->pos);
                 vdb.y += 7.0f;
-                spawn_particle_effect_with_flags(&vdb, 0x20F, 0x40);
+                spawn_particle_effect_with_flags(&vdb, 527, 0x40);
                 new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         }

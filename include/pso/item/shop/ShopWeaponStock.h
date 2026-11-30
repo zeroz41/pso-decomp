@@ -82,6 +82,6 @@ struct ShopWeaponRandomTables {
 };
 
 // A stocked item copied as plain bytes, word by word.
-struct ItemDataBytes { u8 bytes[0x14]; };
+struct ItemDataBytes { u8 bytes[20]; };
 
 #endif

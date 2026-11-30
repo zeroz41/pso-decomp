@@ -39,11 +39,11 @@ const NJS_ARGB boss2_mine_render_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 extern "C" {
 
-__declspec(section ".data") s32 boss2_mine_params[2] = { 0x11, 0x11 };
+__declspec(section ".data") s32 boss2_mine_params[2] = { 17, 17 };
 
-__declspec(section ".data") s32 boss2_mine_attack_params[2] = { 0xF, 0xF };
+__declspec(section ".data") s32 boss2_mine_attack_params[2] = { 15, 15 };
 
-__declspec(section ".data") s32 boss2_mine_resist_params[2] = { 0x11, 0x11 };
+__declspec(section ".data") s32 boss2_mine_resist_params[2] = { 17, 17 };
 
 EnemyMoveParams boss2_mine_movement[2] = {
     { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } },
@@ -311,7 +311,7 @@ void TBoss2Mine::state_explode(s32 reason) {
         flash_level = 0;
         step = 0;
         timer = 0;
-        create_timed_particle_emitter(&bodies->center, 0x16A, 0, 6);
+        create_timed_particle_emitter(&bodies->center, 362, 0, 6);
         return;
     case 3:
         if (timer == 2) {
@@ -325,7 +325,7 @@ void TBoss2Mine::state_explode(s32 reason) {
             __memcpy(&hit, &boss2_mine_collision_desc, sizeof(hit));
             hit.attack.power = TBoss2DeRolLe::get_mine_power();
             setup_attack_at_owner(this, &hit);
-            spawn_particle_effect_with_flags(&bodies->center, 0x16B, 0x40);
+            spawn_particle_effect_with_flags(&bodies->center, 363, 0x40);
             timer = 2;
             play_sound_effect(0x4003AD05, &body_center, 0, 0);
         }

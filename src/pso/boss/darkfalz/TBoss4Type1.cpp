@@ -66,7 +66,7 @@
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
-s32 boss4_type1_tenchu_hit_effect_ids[2] = { 0xFB, 0xFC };
+s32 boss4_type1_tenchu_hit_effect_ids[2] = { 251, 252 };
 TBoss4Type1State boss4_type1_states[11] = {
     { "APPEAR", 0, &TBoss4Type1::init_appear_state, &TBoss4Type1::check_state_if_idle, &TBoss4Type1::update_appear },
     { "WAITNEXT", 0, 0, &TBoss4Type1::update_flag800_state, 0 },
@@ -87,34 +87,34 @@ CollisionBody boss4_type1_collision_body_desc[3] = {
 };
 s32 boss4_type1_model_ids[6] = { 9, 7, 5, 4, 6, 3 };
 TBoss4Type1Motion boss4_type1_motion_states[15] = {
-    { 0, 0, { 0x50, 0x4e, 0x4d, 0x4d, 0x4d, 0x4c } },
-    { 1, 0, { 0x50, 0x4e, 0x15, 0x15, 0x15, 0x14 } },
-    { 2, 3, { 0x50, 0x4e, 0x2a, 0x4d, 0x4d, 0x14 } },
-    { 0, 4, { 0x50, 0x4e, 0x28, 0x4d, 0x4d, 0x14 } },
-    { 2, 0, { 0x50, 0x4e, 0x2c, 0x4d, 0x4d, 0x14 } },
-    { 2, 6, { 0x50, 0x4e, 0x4d, 0x2a, 0x4d, 0x14 } },
-    { 0, 7, { 0x50, 0x4e, 0x4d, 0x28, 0x4d, 0x14 } },
-    { 2, 0, { 0x50, 0x4e, 0x4d, 0x2c, 0x4d, 0x14 } },
-    { 2, 9, { 0x50, 0x4e, 0x4d, 0x4d, 0x2a, 0x14 } },
-    { 0, 0xa, { 0x50, 0x4e, 0x4d, 0x4d, 0x28, 0x14 } },
-    { 2, 0, { 0x50, 0x4e, 0x4d, 0x4d, 0x2c, 0x14 } },
-    { 2, 0, { 0x50, 0x4e, 0x4d, 0x4d, 0x4d, 0x0 } },
-    { 2, 0, { 0x50, 0x4e, 0x4d, 0x4d, 0x4d, 0x4 } },
-    { 2, 0xe, { 0x50, 0x4e, 0x4d, 0x4d, 0x4d, 0x43 } },
-    { 2, 0, { 0x50, 0x4e, 0x4d, 0x4d, 0x4d, 0x3d } },
+    { 0, 0, { 80, 78, 77, 77, 77, 76 } },
+    { 1, 0, { 80, 78, 21, 21, 21, 20 } },
+    { 2, 3, { 80, 78, 42, 77, 77, 20 } },
+    { 0, 4, { 80, 78, 40, 77, 77, 20 } },
+    { 2, 0, { 80, 78, 44, 77, 77, 20 } },
+    { 2, 6, { 80, 78, 77, 42, 77, 20 } },
+    { 0, 7, { 80, 78, 77, 40, 77, 20 } },
+    { 2, 0, { 80, 78, 77, 44, 77, 20 } },
+    { 2, 9, { 80, 78, 77, 77, 42, 20 } },
+    { 0, 10, { 80, 78, 77, 77, 40, 20 } },
+    { 2, 0, { 80, 78, 77, 77, 44, 20 } },
+    { 2, 0, { 80, 78, 77, 77, 77, 0 } },
+    { 2, 0, { 80, 78, 77, 77, 77, 4 } },
+    { 2, 14, { 80, 78, 77, 77, 77, 67 } },
+    { 2, 0, { 80, 78, 77, 77, 77, 61 } },
 };
 f32 player_collider_radius_table[6] = { 75.0f, 60.0f, 60.0f, 60.0f, 40.0f, 30.0f };
 TBoss4Type1XZ boss4_type1_xz_offset_table[6] = {
     { 0.0f, 0.0f }, { 50.0f, 0.0f }, { 0.0f, 50.0f }, { -50.0f, 0.0f }, { 0.0f, -80.0f }, { 0.0f, 0.0f },
 };
 ModelNodePositionEntry boss4_type1_node_capture_entries[3] = {
-    {0x1A, {-15.0f, 0.0f, 0.0f}},
-    {0x1A, {0.0f, 7.5f, 0.0f}},
+    {26, {-15.0f, 0.0f, 0.0f}},
+    {26, {0.0f, 7.5f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 ModelNodePositionEntry boss4_type1_core_capture_entries[3] = {
-    {0xE, {0.0f, 0.0f, 0.0f}},
-    {0x54, {0.0f, 0.0f, 0.0f}},
+    {14, {0.0f, 0.0f, 0.0f}},
+    {84, {0.0f, 0.0f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 Vec boss4_type1_start_position = { 0.0f, 0.0f, -120.0f };
@@ -134,9 +134,9 @@ s32 boss4_type1_turn_motion_ids[3] = { 2, 5, 8 };
 TBoss4Type1XZ boss4_type1_turn_xz_offsets[3] = { { 130.0f, 0.0f }, { 0.0f, 130.0f }, { -130.0f, 0.0f } };
 s32 boss4_type2_state_motion_index_table[3] = { 4, 7, 10 };
 
-extern const s32 boss4_type1_emitter_id_table[8] = { 0x144, 0x144, 0x144, 0x144, 0x145, 0x145, 0x145, 0x145 };
+extern const s32 boss4_type1_emitter_id_table[8] = { 324, 324, 324, 324, 325, 325, 325, 325 };
 extern const ModelNodeSpec boss4_type1_model_node_table[7] = {
-    { 9, 1, 0 }, { 7, 1, 0 }, { 5, 2, 0 }, { 4, 2, 0 }, { 6, 2, 0 }, { 3, 5, 0 }, { 3, 0x5E, 0 },
+    { 9, 1, 0 }, { 7, 1, 0 }, { 5, 2, 0 }, { 4, 2, 0 }, { 6, 2, 0 }, { 3, 5, 0 }, { 3, 94, 0 },
 };
 
 Vec TBoss4Type2::tenchu_furu_array[64];
@@ -276,7 +276,7 @@ void apply_tenchu_hits(TObject *source) {
     f32 power;
     Vec pos;
 
-    power = (f32)((TBoss4Type2Params *)dispatch_shared_handler_a(0x36))->power;
+    power = (f32)((TBoss4Type2Params *)dispatch_shared_handler_a(54))->power;
     spot = TBoss4Type2::tenchu_furu_array;
     for (i = 0; i < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); i++) {
         TParticleCtrl *effect = spawn_particle_effect(spot, boss4_type1_tenchu_hit_effect_ids[i & 1]);
@@ -313,7 +313,7 @@ void apply_tenchu_hits(TObject *source) {
         }
     }
     play_sound_effect(0x4003A818, 0, 0, 0);
-    start_pad_rumble_all(0xC0, 0xF);
+    start_pad_rumble_all(0xC0, 15);
 }
 
 TBoss4Type1 *TBoss4Type1::create(TBoss4FormSetData *set_data) {
@@ -339,10 +339,10 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x36), dispatch_shared_handler_b(0x36), register_object(0x36));
+    bind_enemy_combat_stats(register_boss(54), dispatch_shared_handler_b(54), register_object(54));
     referenceHp = hp;
     register_by_id();
-    set_param(0x2F);
+    set_param(47);
     anim_speed = 0.4f;
     for (i = 0; i < ARRAY_COUNT(node_captures); i++) {
         node_captures[i] = ModelNodePositionCapture::create(boss4_type1_node_capture_entries, node_positions[i]);
@@ -359,12 +359,12 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     slot = 0;
     prev_turn = 1;
     turn = 1;
-    move_frames = ((TBoss4Type2Params *)dispatch_shared_handler_a(0x36))->move_seconds;
+    move_frames = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->move_seconds;
     if (move_frames < 1 || move_frames > 60) {
         move_frames = 25;
     }
     move_frames *= 30.0f;
-    uro_limit = dispatch_shared_handler_a(0x39)->values.integers[0];
+    uro_limit = dispatch_shared_handler_a(57)->values.integers[0];
     if (uro_limit < 1) {
         uro_limit = 1;
     } else if (uro_limit > 6) {
@@ -695,7 +695,7 @@ void TBoss4Type1::send_darkfalz_code(s32 next_state, s32 next_slot, s32 next_tur
     TBoss4DarkFalz *boss4_dark_falz;
     boss4_dark_falz = owner;
     if (boss4_dark_falz != NULL) {
-        boss4_dark_falz->send_code_25_4(((((((((((((slot * 0x10) & 0x30 & ~0xF) | (next_state & 0xF)) & ~0xC0) | ((next_slot << 6) & 0xC0)) & ~0x300) | ((turn << 8) & 0x300)) & ~0xC00) | ((next_turn << 0xA) & 0xC00)) & ~0xF000) | ((grid_x << 0xC) & 0xF000)) & ~0xF0000) | ((grid_z << 0x10) & 0xF0000));
+        boss4_dark_falz->send_code_25_4(((((((((((((slot * 0x10) & 0x30 & ~0xF) | (next_state & 0xF)) & ~0xC0) | ((next_slot << 6) & 0xC0)) & ~0x300) | ((turn << 8) & 0x300)) & ~0xC00) | ((next_turn << 10) & 0xC00)) & ~0xF000) | ((grid_x << 12) & 0xF000)) & ~0xF0000) | ((grid_z << 16) & 0xF0000));
     }
 }
 
@@ -704,15 +704,15 @@ void TBoss4Type1::apply_packed_state(u32 code) {
     prev_slot = (code >> 4U) & 3;
     slot = (code >> 6U) & 3;
     prev_turn = (code >> 8U) & 3;
-    turn = (code >> 0xAU) & 3;
+    turn = (code >> 10U) & 3;
     if (prev_turn > 2 || turn > 2) {
         return;
     }
-    grid_x = (code >> 0xCU) & 0xF;
-    grid_z = (code >> 0x10U) & 0xF;
+    grid_x = (code >> 12U) & 0xF;
+    grid_z = (code >> 16U) & 0xF;
     calc_target_position();
     n = code & 0xF;
-    if (n < 0 || n >= 0xB) {
+    if (n < 0 || n >= 11) {
         return;
     }
     set_state(n);
@@ -813,7 +813,7 @@ void TBoss4Type1::update_radar_markers() {
     c = cos_table_lookup(rotation.y);
     step = 37.5f;
     i = 0;
-    dist = 0x25;
+    dist = 37;
     do {
         VecCopy(&pos, &position);
         pos.x += (f32)(-dist) * c;
@@ -855,7 +855,7 @@ void TBoss4Type1::choose_next_attack() {
             send_state_to_target(r);
             break;
         default:
-            send_state_to_target(0xA);
+            send_state_to_target(10);
             break;
         }
     } else {
@@ -864,7 +864,7 @@ void TBoss4Type1::choose_next_attack() {
 }
 
 void TBoss4Type1::check_state_transition() {
-    if (owner->get_live_minion_count() <= (s32) (0xC - uro_limit)) {
+    if (owner->get_live_minion_count() <= (s32) (12 - uro_limit)) {
         send_state_to_target(5);
         return;
     }
@@ -895,7 +895,7 @@ void TBoss4Type1::update_effect_positions() {
         }
     }
     model_nodes.scroll_strips();
-    play_persistent_sound(0x4003BC0E, this, &position, 0x40, 2);
+    play_persistent_sound(0x4003BC0E, this, &position, 64, 2);
 }
 
 void TBoss4Type1::update_follow_camera_offsets() {
@@ -1030,9 +1030,9 @@ void TBoss4Type1::start_motion_for_index() {
     copy_vec2(&boss4_type1_xz_offset_table[5], &boss4_type1_turn_xz_offsets[turn]);
     collider_count = 6;
     if (state == 5) {
-        state_timer = 0x12C;
+        state_timer = 300;
     } else {
-        state_timer = 0x96;
+        state_timer = 150;
     }
 }
 
@@ -1042,21 +1042,21 @@ void TBoss4Type1::update_spawn_uro() {
     s32 t;
     s = &node_positions[turn][1];
     t = state_timer;
-    if (t < 0x106 && (t & 0x1F) == 0 && uro_count < uro_limit) {
+    if (t < 262 && (t & 0x1F) == 0 && uro_count < uro_limit) {
         copy_set_entry(&p.entry, &dark_falz_set_entry);
         if (owner->alloc_child_ids(&p.entry.enemy_index, &p.entry.id) != 0) {
             p.owner = owner;
             p.entry.room = 1;
             VecCopy(&p.entry.position, s);
             if (TBoss4Uro::create(&p) != NULL) {
-                spawn_particle_effect(s, 0x7D);
+                spawn_particle_effect(s, 125);
                 play_sound_effect(0x4003A810, s, 0, 1);
                 uro_count++;
             }
         }
     }
     owner->get_live_minion_count();
-    if (state_timer == 0x106) {
+    if (state_timer == 262) {
         play_sound_effect(0x4003AD0F, s, 0, 1);
     }
     if (--state_timer < 0) {
@@ -1074,7 +1074,7 @@ void TBoss4Type1::tick_countdown_set_state7() {
 
 void TBoss4Type1::set_motion_for_state() {
     set_motion_index(boss4_type2_state_motion_index_table[turn]);
-    state_timer = 0x3C;
+    state_timer = 60;
 }
 
 void TBoss4Type1::update_state() {
@@ -1088,7 +1088,7 @@ void TBoss4Type1::update_state() {
 }
 
 void TBoss4Type1::update_attack_countdown() {
-    if (state_timer == 0x2D) {
+    if (state_timer == 45) {
         play_sound_effect(0x4003AD11, &node_positions[turn][1], 0, 1);
     }
     if (--state_timer < 0) {
@@ -1132,26 +1132,26 @@ void TBoss4Type1::update_tech_charge() {
             parts[8] = 0;
         }
     } else if (anim_frame >= 8.0f && parts[8] == 0) {
-        if ((parts[8] = create_particle_emitter(ent, 0xF7)) != 0) {
+        if ((parts[8] = create_particle_emitter(ent, 247)) != 0) {
             parts[8]->set_flags(0x40);
         }
     }
     if (anim_frame >= 8.0f && anim_frame <= 17.0f) {
         play_persistent_sound(0x4003B512, this, &position, 0, 1);
     }
-    if (state_timer == 0x26) {
-        if ((particle = spawn_particle_effect(ent, 0xFD)) != 0) {
+    if (state_timer == 38) {
+        if ((particle = spawn_particle_effect(ent, 253)) != 0) {
             particle->set_flags(0x40);
         }
         play_sound_effect(0x4003A813, &position, 0, 1);
         if (idx == 0) {
-            TBoss4Type2Params *params = (TBoss4Type2Params *)dispatch_shared_handler_a(0x36);
+            TBoss4Type2Params *params = (TBoss4Type2Params *)dispatch_shared_handler_a(54);
             TTecRaBarta::create(this, &grid_target, &grid_target, params->rabarta_level);
         } else {
-            TBoss4Type2Params *params = (TBoss4Type2Params *)dispatch_shared_handler_a(0x36);
+            TBoss4Type2Params *params = (TBoss4Type2Params *)dispatch_shared_handler_a(54);
             TTecRaFoie::create(this, &grid_target, &grid_target, params->rafoie_level);
         }
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
     if (--state_timer < 0) {
         set_state(1);
@@ -1160,7 +1160,7 @@ void TBoss4Type1::update_tech_charge() {
 
 void TBoss4Type1::init_timer() {
     pick_tenchu_furu_spots_around(&position, 125.0f);
-    state_timer = 0x96;
+    state_timer = 150;
 }
 
 void TBoss4Type1::advance_tenchu() {
@@ -1183,7 +1183,7 @@ void TBoss4Type1::update_tenchu() {
     } else if (state_timer == 1) {
         apply_tenchu_hits(this);
     }
-    if (anim == 0xD) {
+    if (anim == 13) {
         f32 frame = anim_frame;
         if (frame > 28.0f) {
             if (parts[9] != 0) {
@@ -1196,12 +1196,12 @@ void TBoss4Type1::update_tenchu() {
             }
         } else if (frame >= 15.0f) {
             if (parts[9] == 0) {
-                if ((parts[9] = create_particle_emitter(pos0, 0x142)) != 0) {
+                if ((parts[9] = create_particle_emitter(pos0, 322)) != 0) {
                     parts[9]->set_flags(0x40);
                 }
             }
             if (parts[11] == 0) {
-                if ((parts[11] = create_particle_emitter(pos1, 0x142)) != 0) {
+                if ((parts[11] = create_particle_emitter(pos1, 322)) != 0) {
                     parts[11]->set_flags(0x40);
                 }
             }
@@ -1213,7 +1213,7 @@ void TBoss4Type1::update_tenchu() {
             parts[11]->set_position(pos1);
         }
     }
-    if (anim == 0xE) {
+    if (anim == 14) {
         f32 frame = anim_frame;
         if (frame > 10.0f) {
             if (parts[9] != 0) {
@@ -1234,23 +1234,23 @@ void TBoss4Type1::update_tenchu() {
             }
         } else if (frame >= 2.0f) {
             if (parts[9] == 0) {
-                if ((parts[9] = create_particle_emitter(pos0, 0x13A)) != 0) {
+                if ((parts[9] = create_particle_emitter(pos0, 314)) != 0) {
                     parts[9]->set_flags(0x40);
                 }
                 play_sound_effect(0x40039717, &position, 0, 1);
             }
             if (parts[10] == 0) {
-                if ((parts[10] = create_particle_emitter(pos0, 0x13B)) != 0) {
+                if ((parts[10] = create_particle_emitter(pos0, 315)) != 0) {
                     parts[10]->set_flags(0x40);
                 }
             }
             if (parts[11] == 0) {
-                if ((parts[11] = create_particle_emitter(pos1, 0x13A)) != 0) {
+                if ((parts[11] = create_particle_emitter(pos1, 314)) != 0) {
                     parts[11]->set_flags(0x40);
                 }
             }
             if (parts[12] == 0) {
-                if ((parts[12] = create_particle_emitter(pos1, 0x13B)) != 0) {
+                if ((parts[12] = create_particle_emitter(pos1, 315)) != 0) {
                     parts[12]->set_flags(0x40);
                 }
             }

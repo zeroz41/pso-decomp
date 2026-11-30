@@ -14,7 +14,7 @@ void TAdPsoPassSaveGC::render() {
 }
 
 const char *TAdPsoPassSaveGC::get_message_text() {
-    return get_localized_text_entry(0x2A, 0);
+    return get_localized_text_entry(42, 0);
 }
 
 

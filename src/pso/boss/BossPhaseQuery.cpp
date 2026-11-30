@@ -15,5 +15,5 @@ int is_boss_phase_reached() {
     if (game_difficulty_selection == 0) {
         return (phase >= 9) ? 1 : 0;
     }
-    return (phase >= 0xE) ? 1 : 0;
+    return (phase >= 14) ? 1 : 0;
 }

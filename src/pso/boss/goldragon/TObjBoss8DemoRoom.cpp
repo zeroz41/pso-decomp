@@ -35,7 +35,7 @@ void TObjBoss8DemoRoom::render() {
 // Scrolls the UVs of the room model's first two child meshes.
 void TObjBoss8DemoRoom::run_task() {
     scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->chunk_model->polygon_list, 0, 1, 3);
-    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 0x14, 1);
+    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 20, 1);
     TBoss8Dragon *leader = get_boss8_dragon_part(0);
     if ((leader != NULL) && leader->has_appeared()) {
         this->queue_destruction();

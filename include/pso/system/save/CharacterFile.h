@@ -44,9 +44,9 @@ struct CharacterFile {
     u32 checksum;    // CRC32 of the file, written by encrypt_save_data
     CharacterFileSlot slots[7];
     // The online registration the player entered, each a NUL-terminated string of up to 15 characters.
-    char serial_number[0x10];
-    char access_key[0x10];
-    char password[0x10];
+    char serial_number[16];
+    char access_key[16];
+    char password[16];
     u32 music_flags[2]; // songs unlocked in the options jukebox, one bit per music flag
     u32 save_count;  // raised on every save; the two cards' copies are compared by it
     s32 cipher_seed; // seeds the cipher over everything before it

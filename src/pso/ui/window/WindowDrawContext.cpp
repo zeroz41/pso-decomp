@@ -194,7 +194,7 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
 
 void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
     const NJS_POINT2 *p;
-    if (!is_split_screen() || view == 0x64) {
+    if (!is_split_screen() || view == 100) {
         return;
     }
     p = get_viewport_offset(view);

@@ -243,7 +243,7 @@ void TBoss6GravBall::update_lifetime() {
 
     next_age = age + 1;
     age = next_age;
-    if (next_age > 0x1E) {
+    if (next_age > 30) {
         queue_destruction();
     }
 }
@@ -256,22 +256,22 @@ void TBoss6GravBall::update_charge_effects() {
     push_players();
     play_persistent_sound(0x4003C418, this, &ball_position, 0, 0);
     charge = charge_age;
-    if (charge >= 0x96) {
-        if (charge == 0x96) {
+    if (charge >= 150) {
+        if (charge == 150) {
             create_emitter(3);
         }
-    } else if (charge > 0x4B) {
+    } else if (charge > 75) {
         pulse = charge & 0xF;
         if (pulse == 0) {
             create_emitter(3);
-        } else if (pulse == 0xE) {
+        } else if (pulse == 14) {
             destroy_part(3);
         }
     } else {
         slow_pulse = charge & 0xF;
         if (slow_pulse == 0) {
             create_emitter(3);
-        } else if (slow_pulse == 0xA) {
+        } else if (slow_pulse == 10) {
             destroy_part(3);
         }
     }
@@ -284,8 +284,8 @@ void TBoss6GravBall::update_charge_effects() {
         return;
     case 31:
         if ((s32) burst_played == 0) {
-            spawn_particle_effect((&ball_position), 0x21C);
-            spawn_particle_effect((&ball_position), 0x21D);
+            spawn_particle_effect((&ball_position), 540);
+            spawn_particle_effect((&ball_position), 541);
             burst_played = 1;
         }
         destroy_part(5);

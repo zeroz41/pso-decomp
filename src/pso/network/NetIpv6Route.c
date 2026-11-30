@@ -51,8 +51,8 @@ s16 NetIPv6InitRouting(void) {
     NetMemset(ipv6_address_routing_state.ifaces, 0, ipv6_address_routing_state.count * sizeof(Ipv6Route));
     NetMemset(ipv6_address_routing_state.addr_pool, 0, ipv6_address_routing_state.max_addrs * sizeof(Ipv6AddrNode));
     NetMemset(ipv6_address_routing_state.pmtu, 0, ipv6_address_routing_state.pmtu_count * sizeof(Ipv6PmtuEntry));
-    NetRegisterTimer(0x3E8, (s16)(1), (NetTimerCallback)(NetIPv6TickAddresses));
-    NetRegisterTimer(0x3E8, (s16)(1), (NetTimerCallback)(tick_entry_timers));
+    NetRegisterTimer(1000, (s16)(1), (NetTimerCallback)(NetIPv6TickAddresses));
+    NetRegisterTimer(1000, (s16)(1), (NetTimerCallback)(tick_entry_timers));
     return 0;
 }
 
@@ -223,7 +223,7 @@ s32 NetIPv6HandleRoutingEvent(s16 id, int n, void *pp)
   s16 err;
   if ((id < 0) || (id >= g->count))
   {
-    return -266;
+    return -0x10A;
   }
   e = g->ifaces;
   e += id;
@@ -427,7 +427,7 @@ s32 NetIPv6UpdatePathMtu(IPv6Address *addr, s16 mtu)
     s32 r;
     s16 c;
 
-    if (mtu < 0x28) {
+    if (mtu < 40) {
         return -1;
     }
     e = G->pmtu;
@@ -446,7 +446,7 @@ s32 NetIPv6UpdatePathMtu(IPv6Address *addr, s16 mtu)
         if (c != 0) {
             continue;
         }
-        if (mtu >= 0x500 && mtu < e->mtu) {
+        if (mtu >= 1280 && mtu < e->mtu) {
             e->mtu = mtu;
         }
         e->timer = G->pmtu_lifetime;
@@ -516,7 +516,7 @@ s16 NetIPv6SelectSourceAddress(u8 *out, u8 *dst, s16 idx) {
 extern s32 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8 *out) {
     struct Ipv6IfaceAddrRecord { /* as Ipv4IfaceAddrRecord, kind 6 */
         u32 kind;
-        u8 addr[0x10];
+        u8 addr[16];
         s16 prefix_len;
         s16 flags;
         Ipv6EventCallback callback;
@@ -538,34 +538,34 @@ extern s32 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8
     if (ent->state != 1) {
         return -2;
     }
-    if ((u32)(s16)len < 0x1C) {
+    if ((u32)(s16)len < 28) {
         return -2;
     }
     rec.kind = 6;
-    NetMemcpy(rec.addr, ent->addr, 0x10);
+    NetMemcpy(rec.addr, ent->addr, 16);
     rec.prefix_len = ent->prefix_len;
     rec.flags = ent->flags;
     rec.callback = ent->callback;
     set_value_and_enable(&ref, &rec);
-    netbuf_copy_by_ref(self, &ref, 0x1C);
-    netbuf_ref_advance(self, 0x1C);
+    netbuf_copy_by_ref(self, &ref, 28);
+    netbuf_ref_advance(self, 28);
     cur = ent->addrs;
     i = 1;
     n = 0;
-    len -= 0x1C;
-    while ((u32)(s16)len >= 0x1C && cur != NULL && n < st->max_addrs) {
+    len -= 28;
+    while ((u32)(s16)len >= 28 && cur != NULL && n < st->max_addrs) {
         rec.kind = 6;
-        NetMemcpy(rec.addr, &cur->addr, 0x10);
+        NetMemcpy(rec.addr, &cur->addr, 16);
         rec.prefix_len = cur->prefix_len;
         rec.flags = cur->flags;
         rec.callback = 0;
         set_value_and_enable(&ref, &rec);
-        netbuf_copy_by_ref(self, &ref, 0x1C);
-        netbuf_ref_advance(self, 0x1C);
+        netbuf_copy_by_ref(self, &ref, 28);
+        netbuf_ref_advance(self, 28);
         cur = cur->next;
         i++;
         n++;
-        len -= 0x1C;
+        len -= 28;
     }
     if (link_get_address_length(id, ent->handle) <= 6) {
         link_get_address(id, ent->handle, out);
@@ -588,7 +588,7 @@ static inline void remove_host_route(Ipv6State *g, void *grp, void *src) {
     s16 n = g->route_count;
     Ipv6Route *e = g->routes;
     for (; n > 0; n--, e++) {
-        if (e->state == 1 && e->prefix_len == 0x80 && ipv6_addr_compare(e->prefix, grp) == 0 && ipv6_addr_compare(e->gateway, src) == 0) {
+        if (e->state == 1 && e->prefix_len == 128 && ipv6_addr_compare(e->prefix, grp) == 0 && ipv6_addr_compare(e->gateway, src) == 0) {
             e->state = 0;
             return;
         }
@@ -693,7 +693,7 @@ s16 NetIPv6AutoconfigurePrefix(Ipv6NdPrefixEvent *pi, s16 idx)
     Ipv6AddrNode *node;
 
     if (idx <= 0 || idx >= *(s16 *)((u8 *)g + offsetof(Ipv6State, count))) {
-        return -266;
+        return -0x10A;
     }
     e = *(Ipv6Iface **)((u8 *)g + offsetof(Ipv6State, ifaces));
     e += idx;
@@ -759,7 +759,7 @@ s16 NetIPv6AutoconfigurePrefix(Ipv6NdPrefixEvent *pi, s16 idx)
     }
 
     if (i >= *pc) {
-        return -266;
+        return -0x10A;
     }
     r = link_update_address(idx, e->handle, 1, new_addr);
     if (r < 0) {
@@ -861,7 +861,7 @@ s16 bring_up_ipv6_interface(u8 *addr, s16 plen, s16 flags, s16 idx, Ipv6EventCal
     s32 err;
 
     if (idx < 0 || idx >= *(pn = &g->count)) {
-        return -266;
+        return -0x10A;
     }
     e = *(pifs = &g->ifaces);
     e += idx;
@@ -1062,7 +1062,7 @@ s16 NetIPv6AddRoute(u8 *prefix, s16 prefix_len, u8 *gateway, s16 iface, s16 type
     s16 plen;
     u8 buf[16];
 
-    if (prefix_len < 0 || prefix_len > 0x80) {
+    if (prefix_len < 0 || prefix_len > 128) {
         return -2;
     }
     if (iface < 0 || iface >= tbl->count) {
@@ -1123,7 +1123,7 @@ s16 ipv6_iface_for_address(void *self) {
     s16 c;
     for (i = 0, e = base->ifaces; i < base->count; i++, e++) {
         if (*(s16 *)e == 1) {
-            r = NetMemcmp(&e->addr, self, 0x10);
+            r = NetMemcmp(&e->addr, self, 16);
             if (r < 0) c = -1;
             else if (r > 0) c = 1;
             else c = 0;
@@ -1131,7 +1131,7 @@ s16 ipv6_iface_for_address(void *self) {
                 return i;
             }
             for (n = e->addrs, j = 0; n != 0 && j < base->max_addrs; n = n->next, j++) {
-                r = NetMemcmp(&n->addr, self, 0x10);
+                r = NetMemcmp(&n->addr, self, 16);
                 if (r < 0) c = -1;
                 else if (r > 0) c = 1;
                 else c = 0;
@@ -1664,12 +1664,12 @@ s32 NetIPv6MakeSolicitedNodeMulticastAddress(u8 *dst, u8 *addr) {
     dst[7] = 0;
     dst[8] = 0;
     dst[9] = 0;
-    dst[0xA] = 0;
-    dst[0xB] = 1;
-    dst[0xC] = 0xFF;
-    dst[0xD] = addr[0xD];
-    dst[0xE] = addr[0xE];
-    dst[0xF] = addr[0xF];
+    dst[10] = 0;
+    dst[11] = 1;
+    dst[12] = 0xFF;
+    dst[13] = addr[13];
+    dst[14] = addr[14];
+    dst[15] = addr[15];
     return 0;
 }
 
@@ -1684,12 +1684,12 @@ s32 init_ipv6_all_routers_multicast_address(u8 *address, s8 scope) {
     address[7] = 0;
     address[8] = 0;
     address[9] = 0;
-    address[0xA] = 0;
-    address[0xB] = 0;
-    address[0xC] = 0;
-    address[0xD] = 0;
-    address[0xE] = 0;
-    address[0xF] = 2;
+    address[10] = 0;
+    address[11] = 0;
+    address[12] = 0;
+    address[13] = 0;
+    address[14] = 0;
+    address[15] = 2;
     return 0;
 }
 
@@ -1704,12 +1704,12 @@ u8 init_ipv6_all_nodes_multicast_address(u8 *address, s8 scope) {
     address[7] = 0;
     address[8] = 0;
     address[9] = 0;
-    address[0xA] = 0;
-    address[0xB] = 0;
-    address[0xC] = 0;
-    address[0xD] = 0;
-    address[0xE] = 0;
-    address[0xF] = 1;
+    address[10] = 0;
+    address[11] = 0;
+    address[12] = 0;
+    address[13] = 0;
+    address[14] = 0;
+    address[15] = 1;
     return 0;
 }
 
@@ -1839,7 +1839,7 @@ s16 NetIPv6IsUnspecified(u8 *address) {
 
 s16 NetIPv6CompareAddresses(u8 *a, u8 *b) {
     s32 order;
-    order = NetMemcmp(a, b, 0x10);
+    order = NetMemcmp(a, b, 16);
     if (order < 0) {
         return -1;
     }

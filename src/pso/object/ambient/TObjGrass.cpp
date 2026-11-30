@@ -143,8 +143,8 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     motion_list = grass_resource_bundle->motions;
     scale.y = (1.3f);
     variant = 0;
-    ((TObjEnemy *)this)->set_param(0xC);
-    resetTimer = 0x1E;
+    ((TObjEnemy *)this)->set_param(12);
+    resetTimer = 30;
     timer = resetTimer;
     subtype = 0;
     init_from_table_entry(variant);
@@ -209,12 +209,12 @@ void TObjGrass::load_resources() {
     grass_right_attack_points->sample_two_nodes((NJS_OBJECT *)grass_resource_bundle->models[0].model,
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[3].motion].motion, 0x3C, 0x3E);
     grass_attack_params = new AttackParams *[3];
-    grass_base_stats = register_boss(0x4E);
-    grass_attack_params[0] = (AttackParams *)dispatch_shared_handler_b(0x51);
-    grass_attack_params[2] = (AttackParams *)dispatch_shared_handler_b(0x52);
-    grass_attack_params[1] = (AttackParams *)dispatch_shared_handler_b(0x53);
-    grass_resistance_stats = register_object(0x4D);
-    grass_battle_movement_params = dispatch_shared_handler_a(0x4D);
+    grass_base_stats = register_boss(78);
+    grass_attack_params[0] = (AttackParams *)dispatch_shared_handler_b(81);
+    grass_attack_params[2] = (AttackParams *)dispatch_shared_handler_b(82);
+    grass_attack_params[1] = (AttackParams *)dispatch_shared_handler_b(83);
+    grass_resistance_stats = register_object(77);
+    grass_battle_movement_params = dispatch_shared_handler_a(77);
     {
         NpcAnimationBinding binding = grass_spawn_descriptor;
         binding.motions = grass_resource_bundle->motions;
@@ -397,7 +397,7 @@ void TObjGrass::refresh_target() {
     f32 d;
     TObjPlayer *q;
     u16 tid;
-    if (this->is_actor_cadence_frame(0x1E)) {
+    if (this->is_actor_cadence_frame(30)) {
         if (this->fading_in == 1) {
             this->targetId = NO_ENTITY_ID;
             this->target = NULL;
@@ -894,7 +894,7 @@ void TObjGrass::update_swing_attack() {
         if (this->action_flags != 4U) {
             this->phase = 2;
             this->requested_action = 0;
-            this->timer = 0xF;
+            this->timer = 15;
         }
         break;
     case 2:
@@ -978,7 +978,7 @@ void TObjGrass::update_charge_attack() {
                     } else {
                         this->phase = 2;
                         this->requested_action = 0;
-                        this->timer = 0x5A;
+                        this->timer = 90;
                     }
                     clear_hit_targets();
                 }
@@ -1048,7 +1048,7 @@ void TObjGrass::update_charge_attack() {
                 } else {
                     this->phase = 2;
                     this->requested_action = 0;
-                    this->timer = 0x5A;
+                    this->timer = 90;
                 }
                 clear_hit_targets();
                 this->lost_target_frames = 0;
@@ -1159,7 +1159,7 @@ void TObjGrass::update_web_attack() {
         if (this->action_flags != 4) {
             this->phase = 2;
             this->requested_action = 1;
-            this->timer = 0xF;
+            this->timer = 15;
         }
         break;
     case 2:
@@ -1255,7 +1255,7 @@ void TObjGrass::run_death_reaction() {
         this->phase = 0;
         this->requested_action = 6;
         this->bodies->flags &= 0xFFFF7FFE;
-        spawn_particle_effect(&this->body_center, 0xF2);
+        spawn_particle_effect(&this->body_center, 242);
         refresh_lobby_state();
         this->send_entity_set_flags();
     }
@@ -1319,7 +1319,7 @@ void TObjGrass::update_dying() {
         velocity.z *= (0.5f);
         if (is_passing_frame((f32)(23.0f))) {
             phase = 2;
-            spawn_particle_effect(&position, 0xF0);
+            spawn_particle_effect(&position, 240);
         }
         break;
     case 2:
@@ -1342,8 +1342,8 @@ void TObjGrass::update_dying() {
             }
             }
             play_sound_effect(remap_sound_for_area(0x4003AB0A), &position, 0, 0);
-            spawn_dead_spot_kind1_scale15(&position, 0xA);
-            spawn_ground_effect(&position, 0x1E);
+            spawn_dead_spot_kind1_scale15(&position, 10);
+            spawn_ground_effect(&position, 30);
         }
         scale.y -= 0.01f;
         if (scale.y < 0.0f) {
@@ -1361,7 +1361,7 @@ void TObjGrass::update_dying() {
         particle_timer++;
         if (particle_timer == 4) {
             particle_timer = 0;
-            spawn_particle_effect(&origin_vec, 0xF2);
+            spawn_particle_effect(&origin_vec, 242);
         }
     }
 }
@@ -1375,7 +1375,7 @@ TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjCollidable *target) : TObjBase(p
         VecCopy(&position, &target->position);
         state = 0;
         target_id = target->get_entity_id();
-        set_params[0] = 0xB4;
+        set_params[0] = 180;
     } else {
         TObject::queue_destruction();
     }

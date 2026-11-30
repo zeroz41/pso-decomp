@@ -363,7 +363,7 @@ void TCameraFollow::update_follow_motion_state() {
             if ((actor_flags & 0x100000) || (actor_flags & 0x20) || (player->mode == 8)) {
                 idle_frames = 0;
             }
-            if (idle_frames > 0xFA) {
+            if (idle_frames > 250) {
                 motion_state = 2;
                 return;
             }
@@ -788,7 +788,7 @@ s32 TWindowCtrl::get_flag_bit3() {
     return ((u16)instance->flags >> 3U) & 1;
 }
 
-s32 TObjPlayer::is_flag_4000_set() { return check_flag(16384); }
+s32 TObjPlayer::is_flag_4000_set() { return check_flag(0x4000); }
 
 Vec camera_override_position = { 0.0f, 0.0f, 0.0f };
 Vec camera_fixed_target_position = { 0.0f, 0.0f, 0.0f };

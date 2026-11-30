@@ -156,7 +156,7 @@ void TProtocol::recv_trade_result(packet &pkt) {
 }
 
 void TProtocol::handle_cmd_D3(packet &pkt) {
-    char message[0x80];
+    char message[128];
     TTradeList trade_list = as(TTradeList &, pkt);
     trade_list.bswap();
     sprintf(message, "RcvTradeList %d %d", trade_list.item_count, trade_list.target_client_id);
@@ -182,7 +182,7 @@ void TProtocol::recv_advance_trade_state(packet &pkt) {
 }
 
 void TProtocol::send_trade_list(TTradeList *list) {
-    char message[0x80];
+    char message[128];
     sprintf(message, "SndTradeList %d %d", list->item_count, list->target_client_id);
     TTradeList pkt = *list;
     pkt.header.command = 0xD0;
@@ -389,9 +389,9 @@ s32 TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1,
     memset(m_serial_number2, 0, sizeof(m_serial_number2));
     memset(m_access_key2, 0, sizeof(m_access_key2));
     strncpy(m_serial_number_v1, serial_v1, 8);
-    strncpy(m_access_key_v1, access_key_v1, 0xC);
+    strncpy(m_access_key_v1, access_key_v1, 12);
     strncpy(m_serial_number2, serial, 8);
-    strncpy(m_access_key2, access_key, 0xC);
+    strncpy(m_access_key2, access_key, 12);
     if (open() < 0) {
         return 1;
     }
@@ -637,9 +637,9 @@ void TProtocol::send_simple_mail(TChatMessage &message) {
     if (m_connected != 0) {
         message.header.command = 0x81;
         message.header.flags = 0;
-        message.header.size = 0x220;
+        message.header.size = 544;
         message.bswap();
-        send((u8 *)&message, 0x220);
+        send((u8 *)&message, 544);
     }
 }
 
@@ -867,7 +867,7 @@ void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t
 
 
 void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
-    char buf[0x80];
+    char buf[128];
     sprintf(buf, "SndPsoData2 %d %d %d", packet.header.command, size, flags);
     if (this->m_connected != 0) {
         TRecvPsoData pkt;
@@ -883,7 +883,7 @@ void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
 }
 
 void TProtocol::send_pso_data(game_command &packet, u32 size) {
-    char buf[0x80];
+    char buf[128];
     sprintf(buf, "SndPsoData %d %d", packet.header.command, size);
     if (this->m_connected != 0) {
         TRecvPsoData pkt;

@@ -11,13 +11,13 @@
 // The Sinow Zoa code's constant objects; string objects are named after their contents.
 
 
-extern const BreakUpParamRow sinow_zoa_breakup_params = { 0x14, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
+extern const BreakUpParamRow sinow_zoa_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
 // TLobby kind ids for the two Sinow Zoa kinds, one list per TLobby table
 // TObjEneMe3SinowZoa::load_resources registers them with.
-extern const s32 sinow_zoa_base_param_ids[2] = { 0x43, 0x44 };
-extern const s32 sinow_zoa_attack_param_ids[2] = { 0x43, 0x44 };
-extern const s32 sinow_zoa_resistance_param_ids[2] = { 0x43, 0x44 };
-extern const s32 sinow_zoa_kind_param_ids[2] = { 0x43, 0x44 };
+extern const s32 sinow_zoa_base_param_ids[2] = { 67, 68 };
+extern const s32 sinow_zoa_attack_param_ids[2] = { 67, 68 };
+extern const s32 sinow_zoa_resistance_param_ids[2] = { 67, 68 };
+extern const s32 sinow_zoa_kind_param_ids[2] = { 67, 68 };
 extern const char sinow_zoa_model[] = "me3_y_me3.nj";
 extern const char sinow_zoa_t_wait_motion[] = "t_wait_me3_y_me3.njm";
 extern const char sinow_zoa_apper_motion[] = "apper_me3_y_me3.njm";

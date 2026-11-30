@@ -56,14 +56,14 @@ void TTecFoie::play_foie_cast_sound() {
 }
 
 // foie_emitter_rows_N: the particle parts entry N of
-// TTecFoie::emitter_bands spawns; the scale of part 0x14 grows with the band.
-static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = {{0x14, 2, 1.0f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_1[1] = {{0x14, 2, 1.2f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_2[1] = {{0x14, 2, 1.4f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_3[2] = {{0x14, 2, 1.6f}, {0xAC, 1, 1.0f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_4[2] = {{0x14, 2, 1.8f}, {0xAC, 1, 1.0f}};
+// TTecFoie::emitter_bands spawns; the scale of part 20 grows with the band.
+static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = {{20, 2, 1.0f}};
+static const TechniqueEmitterSourceRow foie_emitter_rows_1[1] = {{20, 2, 1.2f}};
+static const TechniqueEmitterSourceRow foie_emitter_rows_2[1] = {{20, 2, 1.4f}};
+static const TechniqueEmitterSourceRow foie_emitter_rows_3[2] = {{20, 2, 1.6f}, {172, 1, 1.0f}};
+static const TechniqueEmitterSourceRow foie_emitter_rows_4[2] = {{20, 2, 1.8f}, {172, 1, 1.0f}};
 static const TechniqueEmitterSourceRow foie_emitter_rows_5[4] = {
-    {0x19E, 0x1000, 1.0f}, {0x14, 2, 2.2f}, {0xAC, 1, 1.0f}, {0x19C, 2, 1.0f},
+    {414, 0x1000, 1.0f}, {20, 2, 2.2f}, {172, 1, 1.0f}, {412, 2, 1.0f},
 };
 const TechniqueEmitterSourceTable TTecFoie::emitter_bands[6] = {
     {foie_emitter_rows_0, 1}, {foie_emitter_rows_1, 1}, {foie_emitter_rows_2, 1},
@@ -79,7 +79,7 @@ void TTecFoie::create_particle_emitters() {
   fwd.x = angles[0];
   fwd.y = 0;
   fwd.z = angles[2];
-  spawn_directional_particle(&position, &fwd, 0x18);
+  spawn_directional_particle(&position, &fwd, 24);
   emitters = new void *[TTecFoie::emitter_bands[band].count];
   for (i = 0; i < TTecFoie::emitter_bands[band].count; i++)
   {
@@ -128,8 +128,8 @@ void TTecFoie::init_projectile_params() {
 }
 
 void TTecFoie::spawn_miss_effect() {
-    spawn_particle_effect(&position, 0x1DC);
-    spawn_particle_effect(&position, 0x1DD);
+    spawn_particle_effect(&position, 476);
+    spawn_particle_effect(&position, 477);
 }
 
 void TTecFoie::apply_to_target(TObjChara *target) {

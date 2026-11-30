@@ -87,7 +87,7 @@ static void draw_quest_load_scanlines(void) {
     d.colors = col;
     d.tex = NULL;
     d.count = 4;
-    for (i = 0; i < 0x78; i++) {
+    for (i = 0; i < 120; i++) {
         d.verts[0].x = 0.0f;
         y = 8.0f * (f32) i;
         d.verts[0].y = y;

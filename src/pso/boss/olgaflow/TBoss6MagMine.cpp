@@ -95,7 +95,7 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
             status = variant;
             break;
         case 4:
-            status = 0x12;
+            status = 18;
             break;
         }
     }
@@ -155,12 +155,12 @@ s32 TBoss6MagMine::is_player_in_range() {
     return 0;
 }
 
-void TBoss6MagMine::state_4() { spawn_particle_effect_with_flags(&position, 252, 64); queue_destruction(); }
+void TBoss6MagMine::state_4() { spawn_particle_effect_with_flags(&position, 252, 0x40); queue_destruction(); }
 
 void TBoss6MagMine::state_3() {
     explode();
-    spawn_particle_effect_with_flags(&position, 0xFB, 0x40);
-    spawn_particle_effect_with_flags(&position, 0xFC, 0x40);
+    spawn_particle_effect_with_flags(&position, 251, 0x40);
+    spawn_particle_effect_with_flags(&position, 252, 0x40);
     TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
     queue_destruction();
 }
@@ -170,7 +170,7 @@ void TBoss6MagMine::state_3() {
 void TBoss6MagMine::state_2() {
     f32 frame;
     if (is_player_in_range() != 0) {
-        state_timer = 0x96;
+        state_timer = 150;
     }
     motion_frame += 0.33333334f;
     frame = motion_frame;
@@ -178,7 +178,7 @@ void TBoss6MagMine::state_2() {
         motion_frame = frame - 10.0f;
     }
     state_timer = state_timer + 1;
-    if (state_timer >= 0x96) {
+    if (state_timer >= 150) {
         state = 3;
     }
 }
@@ -290,17 +290,17 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x2D), dispatch_shared_handler_b(0x2D), register_object(0x2D));
+    bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
     referenceHp = hp;
     register_by_id();
     set_param(0);
-    params = (f32 *)dispatch_shared_handler_a(0x2D);
+    params = (f32 *)dispatch_shared_handler_a(45);
     attack_power = (s32)params[1];
     if ((f32) attack_power <= 0.0f) {
-        attack_power = 0x14;
+        attack_power = 20;
     }
     status_chance = (s32)params[2];
-    if ((f32) status_chance < 0.0f || status_chance > 0x64) {
+    if ((f32) status_chance < 0.0f || status_chance > 100) {
         status_chance = 0;
     }
     status_count = (u16) (entity_id + (s32) (10.0f * (position.x + position.z))) % 100;
@@ -317,7 +317,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     normalize_vector(&flight_velocity);
     flight_velocity.x *= 4.166667f;
     flight_velocity.z *= 4.166667f;
-    particle_emitter = create_particle_emitter(&position, 0x146);
+    particle_emitter = create_particle_emitter(&position, 326);
     if (particle_emitter != NULL) {
         particle_emitter->set_flags(0x40);
     }

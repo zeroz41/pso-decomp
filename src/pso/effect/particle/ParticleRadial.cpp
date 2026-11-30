@@ -251,7 +251,7 @@ void TParticleRadial::render() {
             return;
         }
         if (param->flags & 0x20) {
-            (particle_sprites + 0x36)[sprite_index]->append_node_to_tail(&sprite);
+            (particle_sprites + 54)[sprite_index]->append_node_to_tail(&sprite);
             return;
         }
         particle_sprites[sprite_index]->append_node_to_tail(&sprite);

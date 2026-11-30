@@ -61,7 +61,7 @@ void TObjBoss8PillerCtrl::run_task() {
         step++;
         break;
     }
-    if (frame++ > 0x32) {
+    if (frame++ > 50) {
         queue_destruction();
     }
 }

@@ -36,14 +36,14 @@ void TItemWeaponDarkFlow::update_weapon() {
 
     model = item_model;
     if (model != NULL) {
-        scroll_item_model_uvs(model->child->sibling, 0x10, 0, 0);
+        scroll_item_model_uvs(model->child->sibling, 16, 0, 0);
     }
 }
 
 TItemWeaponDarkFlow::~TItemWeaponDarkFlow() {}
 
 TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 
 TItem *TItemWeaponDarkFlow::create(u8 *item) {

@@ -23,7 +23,7 @@ TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, con
             model->evalflags &= ~NJD_EVAL_UNIT_ANG;
             model->ang[0] = ANGLE_DEGREES(90);
         }
-        particle_shot->spawn_slot_emitter(0x1BB, 0);
+        particle_shot->spawn_slot_emitter(443, 0);
         particle_shot->set_parent(model_shot);
     }
     return model_shot;

@@ -98,7 +98,7 @@ GuildCardRecord *TLobby::get_com_card_entry(int a0) { return &com_card_entries[a
 #pragma pop
 char *parse_csv_token(char *src, char *dst) {
     s32 i;
-    for (i = 0x10; i != 0; i--) {
+    for (i = 16; i != 0; i--) {
         char c = *src;
         if (c == 0) break;
         src++;
@@ -123,7 +123,7 @@ char *skip_to_comma_field(char *s, s32 a, s32 b) {
 }
 
 char *build_text_from_comma_list(char *list) {
-    char buf[0x11];
+    char buf[17];
     char *s;
     char *d;
     s32 i;

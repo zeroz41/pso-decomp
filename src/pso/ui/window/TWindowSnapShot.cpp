@@ -93,7 +93,7 @@ void TWindowSnapShot::render() {
             draw_screen_snapshot(position);
         }
     } else {
-        draw_window_text(&context->inner_x, (const char *)(get_localized_text_entry(0x24, 7)), -1, 0, 1000000.0f);
+        draw_window_text(&context->inner_x, (const char *)(get_localized_text_entry(36, 7)), -1, 0, 1000000.0f);
     }
 }
 
@@ -118,7 +118,7 @@ TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase((u8 *
         this->result_flags = (u8) (this->result_flags | 2);
     }
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
-    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(0xF, 0x13));
+    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(15, 19));
 }
 
 RlcArchive *player_motion_archive;

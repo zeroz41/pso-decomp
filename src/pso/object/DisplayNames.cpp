@@ -35,7 +35,7 @@ const char *enemy_name_for_rt_index(s32 rt_index) {
     if (index < 0) {
         index = 0;
     }
-    if (index >= 0x58) {
+    if (index >= 88) {
         index = 0;
     }
     if ((s32) game_difficulty_selection >= 3) {

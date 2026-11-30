@@ -108,7 +108,7 @@ WindowDescriptor twindow_action_palette_layout = {
     {150.0f, 107.0f}, 50000.0f, &action_palette_layout_entries, 0xB28,
 };
 
-TWindowActionPalette::TWindowActionPalette(s32 slot) : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(0x1F))) {
+TWindowActionPalette::TWindowActionPalette(s32 slot) : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
     u32 i;
 
     this->m_name = TWindowActionPalette::class_name;
@@ -422,12 +422,12 @@ void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePar
         label->hide();
         return;
     }
-    if (index >= 0xD) {
+    if (index >= 13) {
         p = get_player_by_client_id(client_id);
         if (p == NULL) {
             v = 0;
         } else {
-            v = p->trap_counts.get_count(index - 0xD);
+            v = p->trap_counts.get_count(index - 13);
         }
     } else {
         v = get_palette_item_amount(index, client_id);

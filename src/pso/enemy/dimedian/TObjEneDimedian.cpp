@@ -161,15 +161,15 @@ void TObjEneDimedian::apply_subtype() {
     switch (subtype) {
     case 2:
         variant = 0;
-        set_param(0x2B);
+        set_param(43);
         return;
     case 1:
         variant = 1;
-        set_param(0x2A);
+        set_param(42);
         return;
     default:
         variant = 2;
-        set_param(0x29);
+        set_param(41);
         return;
     }
 }
@@ -207,7 +207,7 @@ void TObjEneDimedian::render() {
     Vec pos;
     if (actor_frame_tick != dimedian_last_draw_tick[variant]) {
         dimedian_last_draw_tick[variant] = actor_frame_tick;
-        scroll_chunk_plist_uvs((s16 *)dimedian_resource_handles[variant], 0xE, 0, 0);
+        scroll_chunk_plist_uvs((s16 *)dimedian_resource_handles[variant], 14, 0, 0);
     }
     camera = 0;
     if (is_split_screen()) {
@@ -426,23 +426,23 @@ void TObjEneDimedian::load_resources() {
     dimedian_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     dimedian_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     dimedian_attack_left_trail->sample_two_nodes(dimedian_resource_ptr->models->model, (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[3].motion].motion, 5, 8);
-    dimedian_attack_right_trail->sample_two_nodes(dimedian_resource_ptr->models->model, (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 0xA, 0xD);
+    dimedian_attack_right_trail->sample_two_nodes(dimedian_resource_ptr->models->model, (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 10, 13);
     dimedian_boss_object_buf = new player_stats *[3];
     dimedian_attack_stat_table = new AttackParams *[3];
     dimedian_boss_objects = new ActorParamBlock *[3];
     dimedian_buffer_ptr = new f32 *[3];
-    dimedian_boss_object_buf[0] = register_boss(0x53);
-    dimedian_boss_object_buf[1] = register_boss(0x54);
-    dimedian_boss_object_buf[2] = register_boss(0x55);
-    dimedian_attack_stat_table[0] = dispatch_shared_handler_b(0x5A);
-    dimedian_attack_stat_table[1] = dispatch_shared_handler_b(0x5B);
-    dimedian_attack_stat_table[2] = dispatch_shared_handler_b(0x5C);
-    dimedian_boss_objects[0] = register_object(0x52);
-    dimedian_boss_objects[1] = register_object(0x53);
-    dimedian_boss_objects[2] = register_object(0x54);
-    dimedian_buffer_ptr[0] = (f32 *)dispatch_shared_handler_a(0x52);
-    dimedian_buffer_ptr[1] = (f32 *)dispatch_shared_handler_a(0x53);
-    dimedian_buffer_ptr[2] = (f32 *)dispatch_shared_handler_a(0x54);
+    dimedian_boss_object_buf[0] = register_boss(83);
+    dimedian_boss_object_buf[1] = register_boss(84);
+    dimedian_boss_object_buf[2] = register_boss(85);
+    dimedian_attack_stat_table[0] = dispatch_shared_handler_b(90);
+    dimedian_attack_stat_table[1] = dispatch_shared_handler_b(91);
+    dimedian_attack_stat_table[2] = dispatch_shared_handler_b(92);
+    dimedian_boss_objects[0] = register_object(82);
+    dimedian_boss_objects[1] = register_object(83);
+    dimedian_boss_objects[2] = register_object(84);
+    dimedian_buffer_ptr[0] = (f32 *)dispatch_shared_handler_a(82);
+    dimedian_buffer_ptr[1] = (f32 *)dispatch_shared_handler_a(83);
+    dimedian_buffer_ptr[2] = (f32 *)dispatch_shared_handler_a(84);
     {
         s16 ids[3] = { 0x1B, 0x1C, 0x1D };
         NpcAnimationBinding anim = { dimedian_resource_ptr->motions, dimedian_action_table, 0, 2, 12 };

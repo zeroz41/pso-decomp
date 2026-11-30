@@ -53,7 +53,7 @@ void sound_request_voice_update_pitch(SoundRequestVoice *v) {
     switch (v->kind) {
     case 0:
         if (v->previousPitch != v->pitch) {
-            sndFXCtrl14(v->token, 0x80, v->pitch);
+            sndFXCtrl14(v->token, 128, v->pitch);
             v->previousPitch = v->pitch;
         }
         break;
@@ -540,7 +540,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             switch (sound->index) {
             case 5: case 6: case 7: case 8: case 9:
                 mask = 0x3F;
-                min = 0x40;
+                min = 64;
                 sound->flags |= 0x80;
                 break;
             }
@@ -553,7 +553,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             switch (sound->index) {
             case 6:
                 mask = 0x3F;
-                min = 0x20;
+                min = 32;
                 sound->flags |= 0x80;
                 break;
             }
@@ -566,7 +566,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             switch (sound->index) {
             case 0: case 1:
                 mask = 0x3F;
-                min = 0x80;
+                min = 128;
                 sound->flags |= 0x80;
                 break;
             }
@@ -579,12 +579,12 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             switch (sound->index) {
             case 11:
                 mask = 0x3F;
-                min = 0x20;
+                min = 32;
                 sound->flags |= 0x80;
                 break;
             case 12: case 13:
                 mask = 0x3F;
-                min = 0x60;
+                min = 96;
                 sound->flags |= 0x80;
                 break;
             }
@@ -594,7 +594,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             case 20:
                 den = 6;
                 mask = 0x3F;
-                min = 0x20;
+                min = 32;
                 sound->flags |= 0x80;
                 sound->pitchLimit = 0x1000;
                 break;
@@ -609,12 +609,12 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             case 5:
                 num = 2;
                 mask = 0x3F;
-                min = 0xC0;
+                min = 192;
                 sound->flags |= 0x80;
                 break;
             case 21: case 22:
                 mask = 0x3F;
-                min = 0x40;
+                min = 64;
                 sound->flags |= 0x80;
                 break;
             }
@@ -663,15 +663,15 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
     }
     if ((voice->previousPan) != voice->pan) {
         voice->previousPan = voice->pan;
-        sndFXCtrl((int) (voice->token), 0xA, (int) ((u8) voice->pan));
+        sndFXCtrl((int) (voice->token), 10, (int) ((u8) voice->pan));
     }
     if (voice->bank == 5) {
-        sndFXCtrl((int) (voice->token), 0x83, (int) (0U));
+        sndFXCtrl((int) (voice->token), 131, (int) (0U));
         return;
     }
     if ((voice->previousSurround) != voice->surround) {
         voice->previousSurround = voice->surround;
-        sndFXCtrl((int) (voice->token), 0x83, (int) ((u8) voice->surround));
+        sndFXCtrl((int) (voice->token), 131, (int) ((u8) voice->surround));
     }
         break;
     }
@@ -679,26 +679,26 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
 
 void SoundRequestVoice::clamp_params() {
     volume = (((fade + extra) + base) + spatial) + 0x7F;
-    pan = (s32) (0x40 - (panExtra + panSpatial));
-    surround = (s32) ((surroundExtra + surroundSpatial) + 0x40);
+    pan = (s32) (64 - (panExtra + panSpatial));
+    surround = (s32) ((surroundExtra + surroundSpatial) + 64);
     volume = (s32) (volume + owner->voice_volume_adjustment);
     if (volume < 0) {
         volume = 0;
     }
-    if (volume > 0x7F) {
-        volume = 0x7F;
+    if (volume > 127) {
+        volume = 127;
     }
     if (pan < 0) {
         pan = 0;
     }
-    if (pan > 0x7F) {
-        pan = 0x7F;
+    if (pan > 127) {
+        pan = 127;
     }
     if (surround < 0) {
         surround = 0;
     }
-    if (surround > 0x7F) {
-        surround = 0x7F;
+    if (surround > 127) {
+        surround = 127;
     }
 }
 
@@ -821,9 +821,9 @@ s32 SoundRequestVoice::init_sound_voice(s32 kind, s32 bank, s32 index, s32 flags
     this->index = index;
     actor = NULL;
     token = 0;
-    volume = 0x7F;
+    volume = 127;
     previousVolume = 0x88888888;
-    pan = 0x40;
+    pan = 64;
     previousPan = 0x88888888;
     surround = 0;
     previousSurround = 0x88888888;

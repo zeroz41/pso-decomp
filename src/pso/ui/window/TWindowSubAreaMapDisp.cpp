@@ -160,7 +160,7 @@ TWindowSubAreaMapDisp::~TWindowSubAreaMapDisp() {
     }
     delete heading;
 }
-TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(0x59))) {
+TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(89))) {
     s32 title_len;
     WindowHeading *display;
     u8 *str;
@@ -168,7 +168,7 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAr
     this->m_name = TWindowSubAreaMapDisp::class_name;
     if (get_game_play_mode() == 1) {
         text_builder_reset();
-        text_builder_append((const char *)(get_message_text(0x67)));
+        text_builder_append((const char *)(get_message_text(103)));
         append_text_space();
         append_padded_number((get_window_count_ratio_value()), (2U));
         str = (u8 *)get_shared_text_buffer();

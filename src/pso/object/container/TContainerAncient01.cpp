@@ -179,14 +179,14 @@ void TContainerAncient01::load_resources() {
     container_ancient01_bml_resource = NULL;
     if (TContainerAncient01::is_global_state_in_table()) {
         p = new BmlResource(5, &container_ancient01_resource_descriptor_2, 0, 0, NULL);
-        container_ancient01_effect_id_table[0] = 0x230;
+        container_ancient01_effect_id_table[0] = 560;
         container_ancient01_bml_resource = p;
-        container_ancient01_effect_id_table[1] = 0x231;
+        container_ancient01_effect_id_table[1] = 561;
     } else {
         p = new BmlResource(5, &container_ancient01_resource_descriptor, 0, 0, NULL);
-        container_ancient01_effect_id_table[0] = 0x45;
+        container_ancient01_effect_id_table[0] = 69;
         container_ancient01_bml_resource = p;
-        container_ancient01_effect_id_table[1] = 0x46;
+        container_ancient01_effect_id_table[1] = 70;
     }
     NpcAnimationBinding prm = container_ancient_anim_binding;
     prm.motions = container_ancient01_bml_resource->motions;
@@ -280,7 +280,7 @@ f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload p
     s32 kind;
 
     kind = payload.kind;
-    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 0x13)) {
+    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 19)) {
         receive_physical_attack(NULL, ancient01_one[0]);
     }
     return ancient01_zero[0];
@@ -369,7 +369,7 @@ void TContainerAncient01::update_spawning() {
   advance_animation();
   if (((u32)this->frame_timer % 15) == 0)
   {
-    spawn_effect(&this->lower_effect_position, 0x7D);
+    spawn_effect(&this->lower_effect_position, 125);
   }
   if (6e+01f <= (this->frame_timer))
   {
@@ -560,7 +560,7 @@ f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload 
     s32 kind;
 
     kind = payload.kind;
-    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 0x13)) {
+    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 19)) {
         receive_physical_attack(NULL, ancient01_one[0]);
     }
     return ancient01_zero[0];
@@ -656,7 +656,7 @@ void TContainerAncient01R::update_spawning() {
   advance_animation();
   if (((u32)this->frame_timer % 15) == 0)
   {
-    trigger_spawn(&this->lower_effect_position, 0x7D);
+    trigger_spawn(&this->lower_effect_position, 125);
   }
   if (6e+01f <= (this->frame_timer))
   {

@@ -97,7 +97,7 @@ void WarpPartyCheck::open_player_names_window() {
         win->close();
         win = 0;
     }
-    win = create_check_box_window_on_layer(get_window_layout_position(0x5A), &player_names_window_pos, (s32)local_client_id);
+    win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos, (s32)local_client_id);
     if (win != 0) {
         win->disable_input();
         win->set_close_flag();

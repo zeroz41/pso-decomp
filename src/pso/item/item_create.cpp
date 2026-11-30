@@ -1373,7 +1373,7 @@ G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init()
     __base_G_StandardDropItemRequest_PC_V3_BB_6x60.init();
     G_UnusedHeader &header = __base_G_StandardDropItemRequest_PC_V3_BB_6x60.__base_G_StandardDropItemRequest_DC_6x60.header;
     header.subcommand = 0xA2;
-    header.size = 0x0A;
+    header.size = 10;
     return this;
 }
 

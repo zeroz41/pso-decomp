@@ -49,7 +49,7 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
 void clear_6xAD_action_buffer(s8 *buf) {
     s32 var_ctr;
 
-    for (var_ctr = 0x40; var_ctr != 0; var_ctr -= 1) {
+    for (var_ctr = 64; var_ctr != 0; var_ctr -= 1) {
         *buf = -1;
         buf += 1;
     }
@@ -209,7 +209,7 @@ TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *
     length = 0.0f;
     max_length = 200.0f;
     spread = 0.0f;
-    linger_frames = 0x14;
+    linger_frames = 20;
     forward.x = sin_table_lookup(angle);
     forward.y = 0.0f;
     forward.z = cos_table_lookup(angle);

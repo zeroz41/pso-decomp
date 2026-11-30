@@ -376,7 +376,7 @@ void *gcCiOpen(const char *name, s32 entry, s32 mode) {
     s32 size;
     u32 len;
     u32 j;
-    char path[0x100];
+    char path[256];
 
     if (name == NULL) {
         if (fileio_error_callback != NULL) {
@@ -434,7 +434,7 @@ s32 gcCiGetFileSize(char *name) {
     u32 len;
     u32 i;
     DVDFileInfo info;
-    char path[0x100];
+    char path[256];
     if (name == NULL) {
         if (fileio_error_callback != NULL) {
             fileio_error_callback(fileio_error_context, "E0092901:fname is null.(gcCiGetFileSize)", 0);
@@ -533,4 +533,4 @@ void set_dvd_synchronous_read_mode(s32 unused0, s32 unused1, s32 unused2, s32 en
 #pragma pop
 GcciStatus dvd_active_request;
 GcciRequest dvd_request_table[40];
-char dvd_default_path_buffer[0x100] ATTRIBUTE_ALIGN(8);
+char dvd_default_path_buffer[256] ATTRIBUTE_ALIGN(8);

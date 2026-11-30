@@ -18,88 +18,88 @@
 #pragma dont_inline off
 
 s32 get_armor_pool_table_row(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 1;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 2;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 3;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 4;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 4;
     }
     return -1;
 }
 
 s32 get_shop_unit_count(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 3;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 5;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 6;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 6;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 6;
     }
     return -1;
 }
 
 s32 get_shop_shield_count(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 4;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 5;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 6;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 7;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 7;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 7;
     }
     return -1;
 }
 
 s32 get_shop_armor_count(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 4;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 6;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 7;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 8;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 8;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 8;
     }
     return -1;
@@ -304,7 +304,7 @@ void generate_shop_armor_pool(s32 shop) {
 
 void mark_shop_armor_sold_out(s32 index, s32 shop) {
     TItemData *stock = shop_armor_stock_buffers[shop];
-    if (index >= 0 && index <= 0x14) {
+    if (index >= 0 && index <= 20) {
         if (stock[index].data2.price != -1) {
             stock[index].data2.price = -1;
         }
