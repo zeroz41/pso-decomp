@@ -715,7 +715,7 @@ void TLiveCameraView::render_shadows() {
             dir.y = target.y - eye.y;
             dir.z = target.z - eye.z;
             direction_to_pitch_yaw(&dir, &pitch, &yaw);
-            TCameraCtrl::calc_axes_from_angles((saddr)camera_ctrl_instance, pitch, yaw);
+            camera_ctrl_instance->calc_axes_from_angles(pitch, yaw);
         }
         begin_live_view_render();
         main_task.render_scene_passes();
