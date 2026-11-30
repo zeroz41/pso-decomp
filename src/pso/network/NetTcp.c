@@ -1910,12 +1910,13 @@ void tcp_sack_doack(TcpTcb *tcb, TcpHdr *th, TcpSeqRange *blocks, s16 n) {
 
 #pragma push
 #pragma pool_data off
-/* CodeWarrior: these K&R definitions take their callers' promoted int arguments and narrow them on entry. */
+/* CodeWarrior: these K&R definitions take their callers' promoted int arguments and narrow them on entry;
+ * elsewhere the prototypes in NetTcpState.h narrow them at the call. */
 #ifdef __MWERKS__
 s16 tcp_get_socket_handle(nh)
 s16 nh;
 #else
-s16 tcp_get_socket_handle(int nh)
+s16 tcp_get_socket_handle(s16 nh)
 #endif
 {
     s16 r;
@@ -1970,7 +1971,7 @@ NetPacket *req;
 TcpCompletion completion;
 u8 urgent;
 #else
-s16 tcp_start_send(int id, NetPacket *req, TcpCompletion completion, int urgent)
+s16 tcp_start_send(s16 id, NetPacket *req, TcpCompletion completion, u8 urgent)
 #endif
 {
     s16 r;
@@ -2106,7 +2107,7 @@ s16 *pending;
 u32 *snd_space;
 u32 *rcv_count;
 #else
-s32 get_tcp_stat(int id, s16 *state, s16 *pending, u32 *snd_space, u32 *rcv_count)
+s32 get_tcp_stat(s16 id, s16 *state, s16 *pending, u32 *snd_space, u32 *rcv_count)
 #endif
 {
     s16 r;
@@ -2150,7 +2151,7 @@ s32 get_tcp_stat(int id, s16 *state, s16 *pending, u32 *snd_space, u32 *rcv_coun
 s32 mark_connection_closed(id)
 s16 id;
 #else
-s32 mark_connection_closed(int id)
+s32 mark_connection_closed(s16 id)
 #endif
 {
     s16 r;
@@ -2181,7 +2182,7 @@ s32 mark_connection_closed(int id)
 s32 abort_tcp_connection(id)
 s16 id;
 #else
-s32 abort_tcp_connection(int id)
+s32 abort_tcp_connection(s16 id)
 #endif
 {
     s16 r;
@@ -2216,7 +2217,7 @@ s16 idx;
 void *ip4_opts;
 void *ip6_opts;
 #else
-void tcp_set_ip_options(int idx, void *ip4_opts, void *ip6_opts)
+void tcp_set_ip_options(s16 idx, void *ip4_opts, void *ip6_opts)
 #endif
 {
     TcpTcb *e;
@@ -2521,7 +2522,7 @@ u16 tcp_next_ephemeral_port(void)
 s16 validate_tcp_handle(nh)
 s16 nh;
 #else
-s16 validate_tcp_handle(int nh)
+s16 validate_tcp_handle(s16 nh)
 #endif
 {
     if (nh < 0 || nh >= tcp_protocol_state.count) { return -4; }
