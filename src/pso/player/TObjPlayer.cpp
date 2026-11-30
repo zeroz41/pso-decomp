@@ -649,7 +649,7 @@ void TObjPlayer::init_action_provider() {
     class_flag_1 = 0;
     mag_level = 0;
     action_state = 0;
-    return_city_window = 0;
+    return_city_window = NULL;
     regen_timer = 0;
     reset_entrance_id();
     unit_scale.reset();
@@ -1823,7 +1823,7 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
     AttackParams a;
     ActorParamBlock d;
     TItem *prev;
-    saddr slot;
+    s32 slot;
     s32 atp;
     f32 rate;
     if (incoming != NULL && out != NULL) {
@@ -2097,7 +2097,7 @@ s32 TObjPlayer::can_pickup_item(TItemData *item_data) {
     return 1;
 }
 
-u32 TObjPlayer::pickup_item(TItem *item) {
+TItemList *TObjPlayer::pickup_item(TItem *item) {
     u32 item_data[5];
     TItemList *id;
     TItemList *list;
@@ -2105,17 +2105,17 @@ u32 TObjPlayer::pickup_item(TItem *item) {
     TItem *owner;
     s16 idx;
     if (item == NULL) {
-        return 0;
+        return NULL;
     }
     if (item->get_item_type() == 4) {
         this->add_meseta(item->calc_price());
         record_meseta_pickup(item->calc_price());
         item->destroy();
         this->play_sound_if_on_floor(0x52802);
-        return 0;
+        return NULL;
     }
     if (this->can_pickup_item_by_id(item) == 0) {
-        return 0;
+        return NULL;
     }
     ((void (*)(void *))on_inventory_item_added)(item);
     list = 0;
@@ -2142,7 +2142,7 @@ u32 TObjPlayer::pickup_item(TItem *item) {
                 owner->add_amount(n);
             }
             item->destroy();
-            return 0;
+            return NULL;
         }
         list = new TItemList(this->inventory_objects->item_list);
         break;
@@ -2153,9 +2153,9 @@ u32 TObjPlayer::pickup_item(TItem *item) {
         item->set_mode(1);
         ((TObject *)item)->set_parent(this->inventory_objects->item_root);
         item->set_owner_client(this->get_entity_id());
-        return (uaddr)list;
+        return list;
     }
-    return 0;
+    return NULL;
 }
 
 void TObjPlayer::send_6x29_delete_item(TObjPlayer *player, s32 item_id, s32 count) {
@@ -2430,7 +2430,7 @@ void handle_6x2B_create_inventory_item(G_CreateInventoryItem_PC_V3_BB_6x2B *comm
             }
             pkt.item_data.decode_from_network();
             item = create_item(&pkt.item_data);
-            if ((item != NULL) && (player->pickup_item(item) != 0U) && (kind == 2) && (pkt.equip_item != 0) && (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U)) {
+            if ((item != NULL) && (player->pickup_item(item) != NULL) && (kind == 2) && (pkt.equip_item != 0) && (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U)) {
                 set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
                 player->set_flag_20000();
                 item->equip();
@@ -2475,7 +2475,7 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
 #pragma opt_common_subs off
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
-    if (item != NULL && player->pickup_item(item) != 0 && (record->m_flags & 8) &&
+    if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & 8) &&
         TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U) {
         set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
         player->set_flag_20000();
@@ -4485,8 +4485,8 @@ void TObjPlayer::clear_flag_4096() { this->clear_state_flags(4096); }
 int TObjPlayer::is_flag_clear() { return check_flag(4096) == 0; }
 
 s32 TObjPlayer::create_return_city_window() {
-    if (this->is_locally_controlled() && ((u32) this->return_city_window == 0U) && (this->death_fade != NULL)) {
-        this->return_city_window = (saddr)new TWindowReturnCity(tl_07, (u16)this->get_entity_id());
+    if (this->is_locally_controlled() && (this->return_city_window == NULL) && (this->death_fade != NULL)) {
+        this->return_city_window = new TWindowReturnCity(tl_07, (u16)this->get_entity_id());
         return 1;
     }
     return 0;
@@ -5491,7 +5491,7 @@ void apply_battle_rules_to_players() {
     s32 i;
     LobbyRuleSettings *q;
     TObjPlayer *p;
-    saddr j;
+    s32 j;
     TItem *weapon;
     s8 lv;
     q = &lobby_rule_settings;

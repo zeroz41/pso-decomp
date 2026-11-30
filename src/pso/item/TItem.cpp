@@ -554,7 +554,7 @@ void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
 
 void TItem::handle_pickup(s16 floor, TObjPlayer *player) {
     remove_item_condition_at(floor, get_item_id());
-    if (player != NULL && player->pickup_item(this) != 0) {
+    if (player != NULL && player->pickup_item(this) != NULL) {
         set_mode(ITEM_MODE_OWNED);
         set_flag8();
     }

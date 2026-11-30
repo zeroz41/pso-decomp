@@ -1481,7 +1481,7 @@ void TObjPlayer::exit_death_state() {
 
     flags = this->actorFlags & 0xFFFFFDFF;
     this->actorFlags = flags;
-    this->return_city_window = 0;
+    this->return_city_window = NULL;
     this->death_sink.reset();
     this->resume_motion();
 }
@@ -1576,7 +1576,7 @@ void TObjPlayer::prepare_death() {
     G_SetKillerEntityID_6x89 c1;
     if (this->is_locally_controlled()) {
         TWindowCtrl::disable_client_main_menu((u16)this->get_entity_id());
-        this->return_city_window = 0;
+        this->return_city_window = NULL;
         this->death_fade = NULL;
         death_flags.clear(4);
         if (this->find_revival_item() == 0) {
@@ -1619,10 +1619,10 @@ void TObjPlayer::request_revival_if_not_dead() {
 
 void TObjPlayer::check_reopen_return_city_window() {
   TWindowCtrl::disable_client_main_menu((u16)this->get_entity_id());
-  uaddr window = this->return_city_window;
-  if ((window != 0) && (!((TObject *)window)->all_parents_unqueued_for_destruction() || !reinterpret_cast<TObject *>(return_city_window)->check_value_equals(TWindowReturnCity::class_name)))
+  TWindowReturnCity *window = this->return_city_window;
+  if ((window != NULL) && (!window->all_parents_unqueued_for_destruction() || !return_city_window->check_value_equals(TWindowReturnCity::class_name)))
   {
-    this->return_city_window = 0U;
+    this->return_city_window = NULL;
   }
   if ((((pad_binding.is_button_pressed(4) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) && (!TObjPlayer::check_camera_mode() || (TObjPlayer::check_camera_mode() && (get_main_phase() == MAIN_PHASE_ONLINE)))) && !is_controls_locked())
   {

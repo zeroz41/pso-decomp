@@ -57,6 +57,7 @@ struct ActorBodyHit;
 class TItemShoot;
 class TItemShootParticle;
 class TItemList;
+struct TWindowReturnCity;
 class TObjHMS_EZRope_Player;
 struct TObjHMSRopeSpec;
 struct TObjHMSColliderSpec;
@@ -250,7 +251,7 @@ struct TObjPlayer : public TObjChara {
     PlayerActionPaletteState action_palette_state;
     PhotonChairSeat chair_seat;
     ContactSurfaceState contact_surface;
-    s32 return_city_window;
+    TWindowReturnCity *return_city_window;
     s32 regen_timer;  // frames toward the next regeneration tick (tick_regen_timer)
     MaterialUsage materials;
     // Inferred: the action provider init_action_provider creates
@@ -404,7 +405,7 @@ struct TObjPlayer : public TObjChara {
     s32 is_body_collision_inactive();
     static TItem *get_slot_value(TItem **slots, int slot);
     void play_sound_if_on_floor(s32 sound_id);
-    u32 pickup_item(TItem *item);
+    TItemList *pickup_item(TItem *item);
     s32 can_pickup_item_by_id(TItem *item);
     s32 can_pickup_item(TItemData *data);
     s32 is_script_controlled();
