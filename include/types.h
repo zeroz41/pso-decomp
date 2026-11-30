@@ -60,8 +60,12 @@ typedef __SIZE_TYPE__ size_t;
 
 #define AT_ADDRESS(addr) : (addr)
 #define ATTRIBUTE_ALIGN(num) __attribute__((aligned(num)))
-/* An aligned parameter, which the console's compiler gives an aligned home in the frame. A port defines it empty. */
+/* CodeWarrior: an aligned parameter gets an aligned home in the frame; its value and how it is passed are unchanged. */
+#ifdef __MWERKS__
 #define ATTRIBUTE_ALIGN_PARAM(num) __attribute__((aligned(num)))
+#else
+#define ATTRIBUTE_ALIGN_PARAM(num)
+#endif
 #define DECL_WEAK __declspec(weak)
 #define __REGISTER register
 
