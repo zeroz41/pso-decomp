@@ -81,7 +81,7 @@ void copy_rotation_to_current_matrix(const GC_Mtx *src) {
 
 void traverse_model_node_tree(NJS_OBJECT *node, s32 (*draw)(void *model)) {
     do {
-        uaddr f = node->evalflags;
+        u32 f = node->evalflags;
         if (f & 0x800) {
             get_current_matrix(&node_saved_matrix);
         }
