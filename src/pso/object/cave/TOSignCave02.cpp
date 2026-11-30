@@ -20,17 +20,13 @@ BmlResourceDescriptor bm_fs_obj_dokanban02_resource_descriptor = {
 const char *sign_cave02_class_name = "TOSignCave02";
 BmlResource *sign_cave02_bml_resource;
 
-#ifdef __MWERKS__
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(1)
-#endif
 void TOSignCave02::render() {
     render_cave_sign(this);
 }
-#ifdef __MWERKS__
 #pragma pop
-#endif
 
 void *TOSignCave02::create(ObjectSetData *set_data) {
     return new TOSignCave02(tl_05, set_data);
