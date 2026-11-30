@@ -15,9 +15,10 @@ struct TAdMcSelectGC : public TObject {
     virtual void render();
     u32 state;  // 0 on the first frame, then 1
     u8 _pad20[0x4];
+    // m_24, m_28 and m_2c are zeroed by the ctor and never read.
     u32 m_24;
-    uaddr m_28;
-    uaddr m_2c;
+    u32 m_28;
+    u32 m_2c;
     TAdChrSelSlotGC *slot_gc; // 0x30
     static void render(void *self);
     static void update_state();
