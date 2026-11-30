@@ -952,7 +952,7 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
             }
             break;
         case 2:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->requested_action = 9;
                 this->state_step = 3;
                 this->body_y = this->position.y;
@@ -1034,7 +1034,7 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
         this->set_active();
         break;
     case 3:
-        if (this->state_step == 7 || this->test_motion_held() != 0) {
+        if (this->state_step == 7 || this->test_motion_held()) {
             if (this->update_ground_contact() == 0) {
                 this->transition_enemy_state(10);
             } else {
@@ -1221,7 +1221,7 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
             } else {
                 this->update_ground_contact();
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 2;
             }
             break;
@@ -1321,7 +1321,7 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
             this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z, this->move_speed);
             return;
         case 2:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 3;
             }
             this->update_ground_contact();
@@ -1372,7 +1372,7 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
                 (this->state_step) = 1;
             }
         case 1:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 cast_technique();
                 if (TObjEneDD::check_v2_mode()) {
                     (this->state_step) = 3;
@@ -1463,7 +1463,7 @@ void TObjEneMe3SinowZoa::state_vanish(s32 mode) {
         this->advance_animation();
         switch (this->state_step) {
         case 0:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 1;
             }
             break;
@@ -1493,7 +1493,7 @@ void TObjEneMe3SinowZoa::state_knockback(s32 mode) {
         this->behavior_flags &= 0xFFEFFFF8;
         break;
     case 3:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             if (this->stealthed == 1 && this->random_ratio() <= this->stealth_off_chance) {
                 this->transition_enemy_state(0x12);
             } else {
@@ -1542,7 +1542,7 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
             if (this->is_passing_frame(18.0f) || this->is_passing_frame(28.0f)) {
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 1;
                 this->state_timer = 0;
                 v.x = 0.0f;
@@ -1620,7 +1620,7 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
         switch (this->state_step) {
         case 0:
             this->advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->behavior_flags |= 4;
                 play_sound_effect(0x4003AD2F, &this->position, 0, 0);
                 this->fade.set_rate_from_divisor(0x1E);
@@ -1892,7 +1892,7 @@ void TObjEneMe3SinowZoa::state_stealth_on(s32 mode) {
         break;
     case 0:
         this->advance_animation();
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->state_step = 1;
         }
         this->update_ground_contact();
@@ -1925,7 +1925,7 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
         break;
     case 0:
         this->advance_animation();
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->state_step = 1;
         }
         this->update_ground_contact();
@@ -2006,7 +2006,7 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
             }
         case 2:
             this->advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_timer = 0;
                 this->state_step = 3;
             }

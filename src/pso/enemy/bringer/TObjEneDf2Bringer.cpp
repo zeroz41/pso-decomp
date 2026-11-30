@@ -722,7 +722,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
             break;
         case 1:
             this->update_if_in_band();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->counter = 2;
             }
             break;
@@ -872,7 +872,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (is_passing_frame(11.0f) || is_passing_frame(21.0f)) {
                 spawn_offset_particle();
             }
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 requested_action = 2;
                 step = 1;
                 status_flags |= 4;
@@ -928,7 +928,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (counter >= 10) {
                 requested_action = 3;
                 update_if_in_band();
-                if (test_motion_held() != 0) {
+                if (test_motion_held()) {
                     step = 3;
                 }
                 speed *= 0.95f;
@@ -1006,7 +1006,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
                 play_sound_effect(remap_sound_for_area(0x4003A30C), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 requested_action = 0;
                 counter = 1;
                 step = 0;
@@ -1093,7 +1093,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
         advance_animation();
         switch (step) {
         case 0:
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 if (target_farthest_visible_player() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
@@ -1139,7 +1139,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
             play_move_sound();
             break;
         case 2:
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 if (TObjEneDD::check_v2_mode()) {
                     counter++;
                     if (counter < 3) {
@@ -1222,7 +1222,7 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->test_motion_held() != 0 && this->check_stage_advance() == 0) {
+        if (this->test_motion_held() && this->check_stage_advance() == 0) {
             this->transition_enemy_state(this->next_mode);
         }
         break;

@@ -1918,7 +1918,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             } else if (frame >= 18.0f) {
                 position.x -= 5.0f;
             }
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 state_step = 2;
                 state_flags |= 0x100;
             }
@@ -3080,13 +3080,13 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
         }
         return;
     case 2:
-        if (test_motion_held() != 0) {
+        if (test_motion_held()) {
             set_state_and_send(2);
             return;
         }
         break;
     case 9:
-        if (test_motion_held() != 0) {
+        if (test_motion_held()) {
             advance_action_sequence();
             return;
         }
@@ -3131,12 +3131,12 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         set_position_index(position_index);
         break;
     case 2:
-        if (test_motion_held() != 0) {
+        if (test_motion_held()) {
             set_state_and_send(2);
         }
         break;
     case 9:
-        if (test_motion_held() != 0) {
+        if (test_motion_held()) {
             advance_action_sequence();
         }
         break;
@@ -3405,7 +3405,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             if (TObjEneDD::check_v2_mode()) {
                 state_step = 4;
             }
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 state_step = 4;
             }
             break;

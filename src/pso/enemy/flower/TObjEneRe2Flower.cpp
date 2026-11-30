@@ -554,7 +554,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         charge_effect = NULL;
         break;
     case 3:
-        if (check_hit_flag() == 0 && test_motion_held() != 0) {
+        if (check_hit_flag() == 0 && test_motion_held()) {
             transition_enemy_state(3);
             break;
         }

@@ -772,7 +772,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
             }
             break;
         case 3:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->requested_action = 0;
                 this->counter = (this->counter + 1);
                 if (this->enemy_has_live_target() != 0) {
@@ -912,7 +912,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
             }
             break;
         case 4:
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 requested_action = 0;
                 counter = counter + 1;
                 if (game_difficulty_selection == 3 || game_difficulty_selection == 2) {
@@ -993,7 +993,7 @@ void TObjEneMorfos::state_attack(s32 ev) {
                     this->current_target->apply_knockback_from_attacker(this, 5.0f);
                 }
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 step = 2;
                 this->counter = 0;
                 this->requested_action = 0;
@@ -1054,7 +1054,7 @@ void TObjEneMorfos::state_damage(s32 ev) {
         this->set_active();
         return;
     case 3:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             flags = morfos_flags;
             if (flags & 0x20) {
                 morfos_flags = (s32) (flags & 0xFFFFFFDF);

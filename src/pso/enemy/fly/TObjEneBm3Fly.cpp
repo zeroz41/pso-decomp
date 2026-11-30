@@ -773,7 +773,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
                 play_sound_effect(this->remap_sound_for_area(0x4003A524), &this->position, 0, 0);
                 play_effect_if_v2(-0x400);
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 if (this->strike_count >= 4) {
                     this->strike_count = 0;
                     this->step = 3;

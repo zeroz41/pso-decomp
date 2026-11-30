@@ -2429,7 +2429,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
             this->calc_target_vector();
             this->rotation.y = approach_angle_limited(this->rotation.y, ((s32) (boss1_dragon_angle_units_per_radian * atan2_float(this->destination_direction.x, this->destination_direction.z))), 0xA0);
             this->rotation.y = (s32) (s16) this->rotation.y;
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->requested_action = 5;
                 this->stateStep = 1;
                 return;
@@ -2490,7 +2490,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
             if ((s32) this->impactAge < 0x1E) {
                 this->spawn_trap(0x4003AD0D);
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 3;
                 return;
             }
@@ -2531,12 +2531,12 @@ void TBoss1Dragon::update_tail_attack_state(u32 reason) {
         break;
     case 2:
     case 11:
-        if (this->test_motion_held() != 0) {
-            this->request_state_change(0x17);
+        if (this->test_motion_held()) {
+            this->request_state_change(23);
         }
         break;
     case 9:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             next_sequence_action();
         }
         break;
@@ -2923,8 +2923,8 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
             if (this->frame > 22.0f) {
                 this->rotation.x = (s32)((-16384.0f) * ((this->frame - 22.0f) / (this->frame_count - 22.0f)));
             }
-            if (this->test_motion_held() != 0) {
-                this->requested_action = 0x18;
+            if (this->test_motion_held()) {
+                this->requested_action = 24;
                 this->stateStep = 2;
             }
             break;
@@ -2999,7 +2999,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
             this->advance_animation();
             delta = (f32)angle_diff_s16(this->rotation.y, this->action_spin);
             delta *= 0.3f;
-            if ((delta < 512.0f && delta >= (-512.0f)) || this->test_motion_held() != 0) {
+            if ((delta < 512.0f && delta >= -512.0f) || this->test_motion_held()) {
                 this->rotation.y = this->action_spin;
                 this->stateStep = 6;
             } else {
@@ -3056,12 +3056,12 @@ void TBoss1Dragon::handleFallState(u32 reason) {
     case 2:
     case 11:
         this->controlTimer = 0;
-        if (test_motion_held() != 0) {
-            this->request_state_change(0x17);
+        if (test_motion_held()) {
+            this->request_state_change(23);
         }
         return;
     case 9:
-        if (test_motion_held() != 0) {
+        if (test_motion_held()) {
             switch (this->mode) {
             default:
             case 8:
@@ -3257,13 +3257,13 @@ void TBoss1Dragon::update_stretch_state(u32 reason) {
         return;
     case 2:
     case 11:
-        if (this->test_motion_held() != 0) {
-            this->request_state_change(0x17);
+        if (this->test_motion_held()) {
+            this->request_state_change(23);
             return;
         }
         break;
     case 9:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             next_sequence_action();
             return;
         }
@@ -3452,8 +3452,8 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
                 this->stateStep = 3;
                 this->play_se_at_pos(0x4003AD0F);
             }
-            if (this->test_motion_held() != 0) {
-                this->requested_action = 0x17;
+            if (this->test_motion_held()) {
+                this->requested_action = 23;
             }
             break;
         case 3:
@@ -4006,7 +4006,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             if (this->is_passing_frame((f32)(97.0f))) {
                 this->sweep_death_body_attack();
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 1;
                 this->impactAge = 0;
             }
@@ -4714,7 +4714,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             break;
         case 1:
             advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 4;
                 TWindowCtrl::unsuppress_all_slots();
                 this->requested_action = 0;
@@ -4781,7 +4781,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             break;
         case 2:
             advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 4;
                 TWindowCtrl::unsuppress_all_slots();
                 this->requested_action = 0;
@@ -4847,7 +4847,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             break;
         case 3:
             advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 4;
                 TWindowCtrl::unsuppress_all_slots();
                 this->requested_action = 0;

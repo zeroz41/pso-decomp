@@ -1932,7 +1932,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
             calc_target_vector();
             this->rotation.y = approach_angle_limited(this->rotation.y, (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z)), 0xA0);
             this->rotation.y = (s16)this->rotation.y;
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->requested_action = 5;
                 this->stateStep = 1;
             }
@@ -1999,7 +1999,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
             if (this->impactAge < 0x1E) {
                 this->spawn_trap(0x4003AD0D);
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 3;
             }
             break;
@@ -2037,12 +2037,12 @@ void TBoss8Dragon::handle_tail_attack_state(s32 event) {
         break;
     case 2:
     case 11:
-        if (this->test_motion_held() != 0) {
-            send_action_packet(0x18);
+        if (this->test_motion_held()) {
+            send_action_packet(24);
         }
         break;
     case 9:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->pick_next_action();
         }
         break;
@@ -2445,8 +2445,8 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
             if (this->frame > 22.0f) {
                 this->rotation.x = (s32)(-16384.0f * ((this->frame - 22.0f) / (this->frame_count - 22.0f)));
             }
-            if (this->test_motion_held() != 0) {
-                this->requested_action = 0x18;
+            if (this->test_motion_held()) {
+                this->requested_action = 24;
                 this->stateStep = 2;
             }
             break;
@@ -2509,7 +2509,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
             this->advance_animation();
             step = (f32)angle_diff_s16(this->rotation.y, this->action_spin);
             step *= 0.3f;
-            if ((step < 512.0f && step >= -512.0f) || this->test_motion_held() != 0) {
+            if ((step < 512.0f && step >= -512.0f) || this->test_motion_held()) {
                 this->rotation.y = this->action_spin;
                 this->stateStep = 6;
             } else {
@@ -2616,12 +2616,12 @@ void TBoss8Dragon::update_fall_state(s32 event) {
     case 2:
     case 11:
         this->controlTimer = 0;
-        if (this->test_motion_held() != 0) {
-            send_action_packet(0x18);
+        if (this->test_motion_held()) {
+            send_action_packet(24);
         }
         break;
     case 9:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             switch (this->mode) {
             default:
             case 8:
@@ -2788,12 +2788,12 @@ void TBoss8Dragon::update_stretch_state(s32 event) {
         break;
     case 2:
     case 11:
-        if (this->test_motion_held() != 0) {
-            send_action_packet(0x18);
+        if (this->test_motion_held()) {
+            send_action_packet(24);
         }
         break;
     case 9:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->pick_next_action();
         }
         break;
@@ -3460,7 +3460,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
             if (this->is_passing_frame(97.0f)) {
                 this->sweep_death_body_attack();
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 1;
                 this->impactAge = 0;
             }
@@ -4296,7 +4296,7 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
         case 0: {
             s32 step;
             this->advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->stateStep = 1;
                 TWindowCtrl::unsuppress_all_slots();
                 this->requested_action = 0;

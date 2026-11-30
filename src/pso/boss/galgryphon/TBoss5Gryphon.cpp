@@ -1515,7 +1515,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
         }
         switch (this->work.step) {
         case 0:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->work.step = 1;
                 this->work.timer = 0;
             }
@@ -1596,7 +1596,7 @@ void TBoss5Gryphon::update_demo_state(u32 event) {
         switch (this->work.step) {
         case 0:
             advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->work.step = 1;
                 TWindowCtrl::unsuppress_all_slots();
                 this->requested_action = 4;

@@ -481,7 +481,7 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
             }
         } else {
             advance_animation();
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 substate = 2;
             }
             if (is_passing_frame(15.0f)) {
@@ -636,7 +636,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
         switch (this->substate) {
         case 0:
             this->advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->substate = 1;
             }
             play_jump_footsteps();
@@ -718,7 +718,7 @@ void TObjEneBm5GibonU::update_dying_state(s32 msg) {
         switch (this->substate) {
         case 0:
             this->advance_animation();
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->substate = 1;
                 spot.x = 0.0f;
                 spot.y = 0.0f;
@@ -835,7 +835,7 @@ void TObjEneBm5GibonU::action(s32 msg) {
         TObjEneBm5GibonU::find_pack_leader(this->group_id);
         return;
     case 3:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->transition_enemy_state(8);
         }
     case 5:
@@ -922,7 +922,7 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
             }
             break;
         case 1:
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->update_target();
                 this->substate = 2;
             }
@@ -1041,7 +1041,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
         switch (this->substate) {
         case 0:
             (this->advance_animation());
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->substate = 1;
             }
             play_jump_footsteps();
@@ -1591,7 +1591,7 @@ void TObjEneBm5GibonU::howling_state(s32 msg) {
         this->substate = 0;
         break;
     case 3:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->transition_enemy_state(8);
         }
         break;
@@ -1787,7 +1787,7 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         this->stopping_distance = 3.5714285f;
         break;
     case 3:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             if (this->update_target() != 0) {
                 this->transition_enemy_state(8);
             } else {

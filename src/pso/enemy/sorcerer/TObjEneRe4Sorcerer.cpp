@@ -993,7 +993,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                     break;
                 }
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 5;
                 if (bit != NULL) {
                     bit->set_attack_flag();
@@ -1188,7 +1188,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                     break;
                 }
             }
-            if (this->test_motion_held() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 5;
                 if (bit != NULL) {
                     bit->set_attack_flag();
@@ -1226,7 +1226,7 @@ void TObjEneRe4Sorcerer::update_damage_state(s32 reason) {
         this->advance_animation();
         break;
     case 3:
-        if (this->test_motion_held() != 0) {
+        if (this->test_motion_held()) {
             this->transition_enemy_state(this->next_mode);
         }
         break;

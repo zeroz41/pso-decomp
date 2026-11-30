@@ -608,7 +608,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
             if (is_passing_frame(10.0f)) {
                 play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80A), &position, 0, 0);
                 TObjEneReconBomb::create(this, this, &root_node_position);
-            } else if (test_motion_held() != 0) {
+            } else if (test_motion_held()) {
                 state_step = 2;
             }
             break;
@@ -711,7 +711,7 @@ void TObjEneRecon::state_attack(s32 reason) {
                     }
                 }
             }
-            if (test_motion_held() != 0) {
+            if (test_motion_held()) {
                 state_step = 3;
             }
             update_flag2_from_ground_contact();
