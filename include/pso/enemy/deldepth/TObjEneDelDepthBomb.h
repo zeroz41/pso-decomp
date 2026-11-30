@@ -18,7 +18,7 @@ struct TObjEneDelDepthBomb : public TObjChara {
     f32 distance;
     TObjChara *source;
     s32 age;
-    saddr techniqueLevel;
+    s32 techniqueLevel;
     f32 speed;
 };
 

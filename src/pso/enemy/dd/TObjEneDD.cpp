@@ -930,7 +930,7 @@ void TObjEneDD::update_secondary_light() { select_actor_lighting(this); }
 
 void TObjEneDD::update_primary_light() { restore_scene_lighting(); }
 
-void TObjEneDD::draw_oriented_shadow(const Vec *position, const Vec *normal, saddr angle, const Vec *scale) {
+void TObjEneDD::draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale) {
     s32 rot[3];
     direction_to_rotation_xz((u8 *)normal, &rot[0], &rot[2]);
     push_matrix();

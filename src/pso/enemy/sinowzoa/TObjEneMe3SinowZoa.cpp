@@ -600,7 +600,7 @@ void TObjEneMe3SinowZoa::init_variant() {
 }
 
 void TObjEneMe3SinowZoa::cast_technique() {
-    saddr lv;
+    s32 lv;
     lv = TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
     if (is_alternate_variant()) {
         if (game_difficulty_selection == 3) {

@@ -466,7 +466,7 @@ s32 TObjEneBm3FlyNest::has_pending_spawns() {
 void TObjEneBm3FlyNest::spawn_child() {
     Vec velocity = {0.0f, 3.0f, 0.0f};
     Vec pos;
-    saddr n;
+    s32 n;
     if (child_count <= 6) {
         n = (set_index + 1) + spawned_count;
         VecCopy(&pos, get_spawn_point());

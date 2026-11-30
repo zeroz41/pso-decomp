@@ -102,7 +102,7 @@ static const NpcAnimationBinding bm5_wolf_spawn_descriptor = { NULL, wolf_action
 __declspec(section ".data") player_stats *bm5_wolf_stat_params[2];
 __declspec(section ".data") AttackParams *wolf_stat_handle_a_table[2];
 __declspec(section ".data") ActorParamBlock *wolf_stat_handle_b_table[2];
-__declspec(section ".data") s32 wolf_param_table[2];
+__declspec(section ".data") BattleMovementParams *wolf_param_table[2];
 s32 bm5_wolf_render_node_index;
 s32 bm5_wolf_render_joint_y_rotation;
 }
@@ -228,7 +228,7 @@ void TObjEneBm5Wolf::load_resources() {
         bm5_wolf_stat_params[i] = register_boss(wolf_base_stat_ids[i]);
         wolf_stat_handle_a_table[i] = dispatch_shared_handler_b(wolf_attack_stat_ids[i]);
         wolf_stat_handle_b_table[i] = register_object(wolf_resist_stat_ids[i]);
-        wolf_param_table[i] = (saddr)dispatch_shared_handler_a(wolf_param_ids[i]);
+        wolf_param_table[i] = dispatch_shared_handler_a(wolf_param_ids[i]);
     }
     {
     NpcAnimationBinding sp = bm5_wolf_spawn_descriptor;
@@ -239,8 +239,8 @@ void TObjEneBm5Wolf::load_resources() {
 }
 
 // A random float below range. Dead-stripped from the game: only its literal remains.
-static f32 actor_rand_float(saddr actor, s32 range) {
-    return (f32)range * ((TObjChara *)actor)->random_ratio();
+static f32 actor_rand_float(TObjChara *actor, s32 range) {
+    return (f32)range * actor->random_ratio();
 }
 
 void *TObjEneBm5Wolf::create(EnemyPlacement *set_data) {
@@ -1110,7 +1110,7 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
         this->substate = 0;
         break;
     case 3:
-        if ((uaddr) this->current_target == 0U) {
+        if (this->current_target == NULL) {
             this->transition_enemy_state(7);
             break;
         }

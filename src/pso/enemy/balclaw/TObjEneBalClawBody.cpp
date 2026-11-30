@@ -747,7 +747,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
     s32 angB;
     s32 i;
     s32 id;
-    saddr id2;
+    s32 id2;
     s32 n;
     s32 k;
     TObjChara *ent;
