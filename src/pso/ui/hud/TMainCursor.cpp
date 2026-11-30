@@ -69,8 +69,6 @@ extern const char *lockon_list_clear_task_name;
 
 
 extern "C" {
-extern const f32 cursor_float_zero;
-
 extern const char *lock_on_start_task_name;
 }
 
@@ -134,8 +132,6 @@ NJS_OBJECT *TLockOnCursor::target_cursor_model;
 
 NJS_OBJECT *main_cursor_model;
 void reset_target_part_entry(LockOnTargetPart *);
-
-extern const f32 lock_on_max_target_dist;
 
 
 // TMainCursor and TLockOnCursor are one translation unit: their vtables and the lock-on tasks' sit

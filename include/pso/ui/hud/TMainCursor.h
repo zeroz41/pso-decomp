@@ -98,6 +98,10 @@ struct TMainCursor : public TObject {
 
 LAYOUT_ASSERT(TMainCursor_size, sizeof(TMainCursor) == 0x68);
 
+extern const f32 cursor_float_zero;
+// The square of the farthest distance a target can be locked on from (800 units).
+extern const f32 lock_on_max_target_dist;
+
 s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist);
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
 
