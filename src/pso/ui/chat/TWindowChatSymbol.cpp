@@ -204,7 +204,7 @@ WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
     return (WindowSpritePart *)window->get_array_entry(sel + 0x1);
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(saddr index) {
+WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
     return (WindowSpritePart *)get_array_entry(index + 9);
 }
 

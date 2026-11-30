@@ -44,7 +44,7 @@ NJS_OBJECT *chara_select_hair_node_a;
 NJS_OBJECT *chara_select_hair_node_b;
 NJS_OBJECT *chara_select_head_node;
 void ***char_creation_data_block;
-saddr chara_select_preview_resource;
+BmlResource *chara_select_preview_resource;
 #pragma common off
 CreationHeadModelStates creation_head_shape_destination;
 CreationHeadModelStates creation_head_shape_samples[7];
@@ -229,7 +229,7 @@ extern s32 creation_region_sample_index_table[24]; extern CreationShapePoint cre
 #pragma defer_codegen on
 TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     CreationTextureCacheEntry *p;
-    s32 res;
+    BmlResource *res;
     CharacterAppearanceFields *cm;
 
     m_name = TCMCharacter::name;
@@ -238,7 +238,7 @@ TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     char_select_active_flag = 0;
     char_creation_figure_draw_flag = 0;
     creation_figure_object = this;
-    res = (saddr)new BmlResource(6, character_making_resource_descriptor_table[character_display_index(cm)], 0, 0, NULL);
+    res = new BmlResource(6, character_making_resource_descriptor_table[character_display_index(cm)], 0, 0, NULL);
     chara_select_preview_resource = res;
     for (p = creation_texture_cache; p < creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY; p++) {
         p->in_use = 0;
@@ -276,8 +276,8 @@ TCMCharacter::~TCMCharacter() {
         }
     }
     free_shape_rel();
-    delete (BmlResource *)chara_select_preview_resource;
-    chara_select_preview_resource = 0;
+    delete chara_select_preview_resource;
+    chara_select_preview_resource = NULL;
     reset_model_parts();
     chara_select_head_node = 0;
     chara_select_hair_node_b = 0;
@@ -312,7 +312,7 @@ void TCMCharacter::load_model_parts() {
     CharacterAppearanceFields *appearance = creation_player_character;
     CharacterClassAppearance *entry = &class_appearance_table[character_display_index(creation_player_character)];
     creation_models_ready = 1;
-    model = get_bml_model((BmlResource *)chara_select_preview_resource, 0);
+    model = get_bml_model(chara_select_preview_resource, 0);
     s32 next = bind_model_parts(&chara_select_hair_node_b, entry->capModels, creation_cap_model_parts, 4, 1);
     next = bind_model_parts(&chara_select_hair_node_a, entry->hairModels, creation_hair_model_parts, 4, next);
     bind_model_parts(&chara_select_head_node, entry->headModels, creation_head_model_parts, 3, next);
@@ -337,7 +337,7 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
             parts->model = 0;
         } else {
             parts->present = 1;
-            parts->model = get_bml_model((BmlResource *)chara_select_preview_resource, model_index++);
+            parts->model = get_bml_model(chara_select_preview_resource, model_index++);
         }
         i++;
         names++;
@@ -507,7 +507,7 @@ void TCMCharacter::apply_character_appearance() {
     CharacterAppearanceFields *raw;
     s32 hair;
     s32 head;
-    if (!is_bml_loaded((BmlResource *)chara_select_preview_resource) || this->shape_rel_ready == 0) {
+    if (!is_bml_loaded(chara_select_preview_resource) || this->shape_rel_ready == 0) {
         return;
     }
     update_pair();

@@ -4,6 +4,8 @@
 #include "types.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 
+struct BmlResource;
+
 struct CreationModelPart {
     u32 present;
     NJS_OBJECT *model;
@@ -16,7 +18,7 @@ extern u32 creation_models_ready;
 extern NJS_OBJECT *chara_select_hair_node_a;
 extern NJS_OBJECT *chara_select_hair_node_b;
 extern NJS_OBJECT *chara_select_head_node;
-extern saddr chara_select_preview_resource;
+extern BmlResource *chara_select_preview_resource;
 extern CharacterAppearanceFields *creation_player_character;
 
 class TCMCharacter;

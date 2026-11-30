@@ -9,6 +9,7 @@ struct NJS_POINT2;
 
 struct TObjPlayer;
 class TMessageWindowController;
+struct TWindowMessagePage;
 
 // Base of the city counter sequences (shops, bank, guild, medical centre, tekker).
 struct TShopSequence : public TShopWindowBase {
@@ -16,7 +17,7 @@ struct TShopSequence : public TShopWindowBase {
     virtual ~TShopSequence();
     virtual void restore_player_state();
     virtual void close_window();
-    u32 create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent);
+    TWindowMessagePage *create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent);
     void close_message_window();
     virtual void display_shop_message(s32 id, s32 flags);
     virtual void display_message(const char *text, s32 flags);
