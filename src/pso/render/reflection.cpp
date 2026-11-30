@@ -284,7 +284,10 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
 
 }
 
-void load_reflection_texture(void) { set_texture_list(reflection_texture_list); load_list_texture((saddr)((void*)0), (saddr)((void*)0), (saddr)((void*)0), (saddr)((void*)2)); }
+void load_reflection_texture(void) {
+    set_texture_list(reflection_texture_list);
+    load_list_texture(0, 0, 0, 2);
+}
 
 
 const f64 reflection_angle_to_degrees = 0.0054931640625;

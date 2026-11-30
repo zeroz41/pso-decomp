@@ -41,8 +41,8 @@ void adxt_finish() {
         adxstm_finish_fs();
         lsc_shutdown();
         adx_lock();
-        SVM_DelCbSvr(2, (saddr)((void *) (1)));
-        SVM_DelCbSvr(2, (saddr)((void *) (3)));
+        SVM_DelCbSvr(2, 1);
+        SVM_DelCbSvr(2, 3);
         SVM_DelCbSvr(4, svm_cb_svr_handle);
         svm_finish();
         adx_unlock();
