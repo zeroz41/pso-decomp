@@ -1708,8 +1708,8 @@ force_active:
   - is_node_visible__6TSceneFP10NJS_OBJECTff
   - get_cull_mode__6TSceneFv
   - release_material_nodes__6TSceneFv
-  - empty_floor_loader_2__6TSceneFl
-  - empty_floor_loader_1__6TSceneFl
+  - empty_floor_loader_2__6TSceneFPCc
+  - empty_floor_loader_1__6TSceneFPCc
   - supplementary_rel_buffer
   - texture_animation_buffer
   - texture_wave_resource
@@ -8785,14 +8785,14 @@ force_active:
   - load_entry_into_slot__8TFogCtrlFll
   - select_model_record__16TObjEneMerillLiaFl
   - load_entry_params_volopt__16TBoss3VoloptCoreFl
-  - load_file_to_buffer__6TSceneFl
-  - load_floor_bin_file__6TSceneFl
-  - load_floor_rel_file__6TSceneFl
+  - load_file_to_buffer__6TSceneFPCc
+  - load_floor_bin_file__6TSceneFPCc
+  - load_floor_rel_file__6TSceneFPCc
   - load_floor_resources__Fl
   - load_globals__14QuestVmContextFv
   - load_indirect_info__Fv
   - load_item_pmt__Fv
-  - load_map_texture_archive__6TSceneFl
+  - load_map_texture_archive__6TSceneFPCc
   - load_model__15TBoss3VoloptP01Fl
   - load_models__22TObjContainerJungEnemyFv
   - load_object_set_file__FlPCc
@@ -8810,18 +8810,18 @@ force_active:
   - load_quest_data__22TQuestVmDownLoadServerFv
   - load_quest_encounter_section__Fl
   - load_quest_vm__12TQuestListVMFv
-  - load_scene_collision_file__Fl
-  - load_scene_data__6TSceneFl
-  - load_scene_map_file__Fl
-  - load_scene_rel_file__6TSceneFl
+  - load_scene_collision_file__FPCc
+  - load_scene_data__6TSceneFPCc
+  - load_scene_map_file__FPCc
+  - load_scene_rel_file__6TSceneFPCc
   - load_selected_bin__12TQuestListVMFv
   - load_selected_char__23TAdSinglePlyChrSelectGCFv
   - load_selected_character__23TAdSinglePlyChrSelectGCFv
   - load_selected_player_slot__12TQuestListVMFv
   - load_selected_slot__12TQuestListVMFv
-  - load_supplementary_t_rel__6TSceneFl
+  - load_supplementary_t_rel__6TSceneFPCc
   - load_system_on_mode_default__20TAdSystemFileCheckGCFv
-  - load_tam_file__6TSceneFl
+  - load_tam_file__6TSceneFPCc
   - load_texture__12TItemTexLoadFl
   - load_texture_archive__12TItemTexLoadFv
   - load_texture_sequence_frame__FPvP18SceneMaterialCycle
