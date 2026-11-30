@@ -14600,9 +14600,9 @@ force_active:
   - rock_jungle_collision_body_parts
   - rock_jungle_vec3_table
   - rocket_punch_create_shot__FP11TItemWeaponPC3VecPC3Vecf
-  - rocket_punch_return_timer__FUl
-  - rocket_punch_target_impact__FlUlUll
-  - rocket_punch_wall_impact__FUlUlUlUl
+  - rocket_punch_return_timer__FP7TObject
+  - rocket_punch_target_impact__FlP7TObjectUsl
+  - rocket_punch_wall_impact__FP7TObjectP14TItemEquipBasePC3VecP3Vec
   - roll_armor_bonuses__9TItemDropFv
   - roll_item_channel_below__FUll
   - roll_meseta_range__9TItemDropFPviiii

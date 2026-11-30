@@ -21,20 +21,15 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/MatrixStack.h"
-#include "pso/weapon/TItemWeaponRocketPunchTypes.h"
+#include "pso/object/base/CollisionActorLookup.h"
+#include "pso/object/base/TObjCollidable.h"
 
-
-
-extern "C" {
-TargetEntityManager *find_entity_by_id(u32);
-}
-
-void rocket_punch_target_impact(s32 layer, TObject *weapon, u32 target, s32 extra) {
-    TargetEntityManager *m;
+void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
+    TObjCollidable *o;
     rocket_punch_return_timer(weapon);
-    m = find_entity_by_id(target);
-    if (m && m->ents && extra < m->count) {
-        spawn_particle_effect((const Vec *)m->ents[extra].position, 0x45);
+    o = find_entity_by_id(target);
+    if (o && o->bodies && extra < o->body_count) {
+        spawn_particle_effect(&o->bodies[extra].center, 0x45);
     }
 }
 
