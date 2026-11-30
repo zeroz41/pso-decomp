@@ -3,12 +3,12 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/render/RenderSbssGlobals.h"
+#include "pso/system/MatrixStack.h"
 
 extern "C" {
 void GXGetProjectionv(f32 *p);
 void GXGetViewportv(f32 *vp);
 void GXProject(f32 x, f32 y, f32 z, f32 mtx[3][4], f32 *pm, f32 *vp, f32 *sx, f32 *sy, f32 *sz);
-void project_world_to_screen(u8 *mtx, Vec *pos, f32 *out);
 
 void scale_matrix_vec3(u8 *matrix, u8 *vec) {
     const Vec *scale = (const Vec *)vec;
@@ -71,7 +71,7 @@ f32 vec_squared_length(const Vec *v) {
 }
 #pragma pop
 
-void project_world_to_screen(u8 *mtx, Vec *pos, f32 *out) {
+void project_world_to_screen(u8 *mtx, const Vec *pos, f32 *out) {
     f32 proj[7];
     f32 vp[6];
     f32 sz;

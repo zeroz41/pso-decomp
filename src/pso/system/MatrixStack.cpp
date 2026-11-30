@@ -2,6 +2,7 @@
 #include "types.h"
 #include "pso/render/GinjaModelQueue.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/system/MatrixOps.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/math/AngleLookup.h"
@@ -21,16 +22,14 @@
 
 
 extern "C" {
-void rotate_matrix_x(Matrix34* matrix, s32 angle);
-
-void rotate_matrix_x(Matrix34* matrix, s32 angle) {
-    Matrix34 rotation;
-    Matrix34* selected;
+void rotate_matrix_x(MtxP matrix, s32 angle) {
+    GC_Mtx rotation;
+    MtxP selected;
     if (angle != 0) {
-        if (matrix == NULL) selected = (Matrix34*)current_matrix;
+        if (matrix == NULL) selected = *current_matrix;
         else selected = matrix;
-        PSMTXRotRad(rotation.elements, 'x', (f32)((9.587378008291125e-05) * (f64)angle));
-        PSMTXConcat(selected->elements, rotation.elements, selected->elements);
+        PSMTXRotRad(rotation, 'x', (f32)((9.587378008291125e-05) * (f64)angle));
+        PSMTXConcat(selected, rotation, selected);
     }
 }
 }
