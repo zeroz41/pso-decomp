@@ -1049,7 +1049,7 @@ s32 load_texture_sequence_frame(void *task, SceneMaterialCycle *c) {
 void TScene::create_texture_wave_tasks(TObject *parent) {
     TextureWaveEntry *e = *texture_wave_resource;
     do {
-        new TEF_PvrWave(parent, e->image, e->size, e->texture_index);
+        new TEF_PvrWave(parent, e->image, e->displacement_map, e->texture_index);
         e++;
     } while (e->texture_index >= 0);
 }

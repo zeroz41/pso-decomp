@@ -40,7 +40,7 @@ struct TextureWaveEntry {
     s16 texture_index;
     u8 pad_02[2];
     u8 *image;
-    s32 size;
+    u8 *displacement_map; /* width * height x offsets, then as many y offsets */
 };
 
 // A scene format tag and the scene_format_index it selects (scene_format_dispatch_tables).
