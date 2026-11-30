@@ -645,7 +645,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_04000000() && player->is_on_current_floor()) {
+            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_400000() && player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {
                         player->render_material_state.fade_color.a = 1.0f;
@@ -740,7 +740,7 @@ TPlyOnCountOver::~TPlyOnCountOver() {}
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
 
 void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
-s32 TObjPlayer::check_flag_04000000() { return check_flag((saddr)((void*)4194304)); }
+s32 TObjPlayer::check_flag_400000() { return check_flag((saddr)((void*)4194304)); }
 void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
 s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
 PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {

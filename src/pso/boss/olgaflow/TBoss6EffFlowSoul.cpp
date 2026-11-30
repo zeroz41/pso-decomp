@@ -33,7 +33,7 @@ void TBoss6EffFlowSoul::run_task() {
         owner->copy_pos_620(&target);
     } else {
         p = get_player_by_client_id(player);
-        if (p != NULL && TBoss6PlotFalz::is_state_1f(p)) {
+        if (p != NULL && TBoss6PlotFalz::is_in_olga_flow_area(p)) {
             VecCopy(&target, &p->position);
             target.y += 10.0f;
         } else {

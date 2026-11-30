@@ -58,7 +58,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 state_step = 1;
                 x = re2_flower_ten * sin_table_lookup(rotation.y);
                 effect_pos.y = re2_flower_zero;
@@ -111,7 +111,7 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
         play_effect_if_v2(-0x200);
         break;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             if (next_mode == 8) {
                 transition_enemy_state(next_mode);
             } else if (hp < hpmax / 4) {

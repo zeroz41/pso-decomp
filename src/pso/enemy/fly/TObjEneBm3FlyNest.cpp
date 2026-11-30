@@ -521,7 +521,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
         descent_wave = 0;
         break;
     case 3:
-        if (step == 2 && get_flag_b4() != 0) {
+        if (step == 2 && test_motion_held() != 0) {
             transition_enemy_state(1);
         }
         break;
@@ -621,7 +621,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
             }
             break;
         case 2:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 requested_action = 0;
             }
             if ((counter % 10) == 0) {
@@ -808,7 +808,7 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
         height_offset = -5.0f;
         return;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             if (fallen != 0) {
                 transition_enemy_state(5);
                 return;
@@ -860,7 +860,7 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
         switch (step) {
         case 0:
             advance_animation();
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 step = 1;
                 v.x = -10.0f;
                 v.y = 0.0f;

@@ -33,7 +33,7 @@ void TItemWeaponSoulEater::update_attack() {
 
     if (owner != NULL) {
         frame = owner->get_frame();
-        flag = owner->is_flag_b0_4();
+        flag = owner->test_motion_blending();
         ok = 1;
         if (owner->test_action_mask(0x20)) {
             flo = 15.6f;

@@ -301,7 +301,7 @@ public:
     // Mode 0: no motion of its own; the next choice picks the next action (mode 24 when controlled).
     void update_idle_state(s32 event);
     static CurvePathPoint dive_height_curve[3];
-    static s32 camera_offset_index_table[5];
+    static s32 part_stat_param_ids[5];
     static const DragonAttackParams breath_params;
 };
 

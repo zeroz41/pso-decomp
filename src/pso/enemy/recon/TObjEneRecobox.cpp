@@ -518,7 +518,7 @@ void TObjEneRecobox::update_state(s32 reason) {
         set_next_mode(3);
         return;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             spawn_timer = 0;
             spawn_interval = 30;
             transition_enemy_state(4);
@@ -561,7 +561,7 @@ void TObjEneRecobox::state_close(s32 reason) {
         set_next_mode(5);
         break;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             transition_enemy_state(2);
         }
         break;

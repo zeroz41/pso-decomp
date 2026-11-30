@@ -1396,7 +1396,7 @@ s32 TBoss6Type2::push_players_away(const Vec *target, f32 range) {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (!TBoss6PlotFalz::is_state_1f(pl)) {
+        if (!TBoss6PlotFalz::is_in_olga_flow_area(pl)) {
             continue;
         }
         VecCopy(&dir, &pl->position);

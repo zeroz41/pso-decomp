@@ -31,7 +31,7 @@ struct TChallenge : public TObject {
     s32 count_cleared_stages(ChallengeRecord *record, s32 slot);
     void refresh_challenge_windows();
     void request_missing_challenge_records();
-    void send_6x7c_reset();
+    void send_6x7c_request_all_records();
     void clear_four_slots();
     void restore_challenge_from_save();
     s32 destroy_on_phase_change();

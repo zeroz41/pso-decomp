@@ -321,7 +321,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
 }
 
 s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
-    if (is_state_1f(player) && !(player->actorFlags & 0x02000800)) {
+    if (is_in_olga_flow_area(player) && !(player->actorFlags & 0x02000800)) {
         return 1;
     }
     return 0;
@@ -331,7 +331,7 @@ s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
 
 extern "C" {
 
-s32 TBoss6PlotFalz::is_state_1f(TObjPlayer *player) {
+s32 TBoss6PlotFalz::is_in_olga_flow_area(TObjPlayer *player) {
     if (player == NULL || player->get_area() != AREA_OLGA_FLOW) {
         return 0;
     }
@@ -397,7 +397,7 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TBoss6PlotFalz::is_state_1f(p)) {
+            if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
                 VecCopy(&v, &p->position);
                 v.y += k;
                 spawn_particle_effect(&v, 0x29);
@@ -655,7 +655,7 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_state_1f(p) && p->is_locally_controlled()) {
+        if (TBoss6PlotFalz::is_in_olga_flow_area(p) && p->is_locally_controlled()) {
             d = xyz_distance(&p->position, pos);
             if (!(d >= range)) {
                 start_pad_rumble_client((s16)((f32)amount * (1.0f - d / range)), kind, (s16)p->get_entity_id());

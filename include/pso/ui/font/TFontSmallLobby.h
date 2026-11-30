@@ -11,7 +11,7 @@ extern const char *TFontSmallLobby_class_name;
 struct TFontSmallLobby
 {
     static TFontPlayerStatusHelp *create(s32 id);
-    static s32 is_lobby_floor_15();
+    static s32 is_current_area_lobby();
     static void draw_small_label(int line);
 };
 

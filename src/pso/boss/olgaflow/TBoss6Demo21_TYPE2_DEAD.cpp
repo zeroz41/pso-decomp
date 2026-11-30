@@ -245,7 +245,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         vec3_add_to(&c, &boss6_type2_dead_final_offset);
         for (i = 0; i < n; i++) {
             TObjPlayer *p = TObjPlayer::get_player_data(i);
-            if (p->is_locally_controlled() && TBoss6PlotFalz::is_state_1f(p)) {
+            if (p->is_locally_controlled() && TBoss6PlotFalz::is_in_olga_flow_area(p)) {
                 Vec d;
                 VecCopy(&d, &p->position);
                 subtract_vector(&d, &c);

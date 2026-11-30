@@ -85,10 +85,10 @@ void TObjPlayer::set_regen_timer(s32 v) { this->regen_timer = v; }
 s32 TObjPlayer::get_regen_timer() { return this->regen_timer; }
 int TObjPlayer::is_newman() { return (this->appearance.classFlags & CLASS_FLAG_NEWMAN) != 0; }
 int TObjPlayer::is_android() { return (this->appearance.classFlags & CLASS_FLAG_ANDROID) != 0; }
-void TObjPlayer::check_stat_flag_41c() { pending_actions.set(32); }
-void TObjPlayer::check_flag_at_41c() { pending_actions.set(4); }
-void TObjPlayer::set_flag_41c_bit1() { pending_actions.set(2); }
-void TObjPlayer::clamp_stat_41c() { pending_actions.set(8); }
+void TObjPlayer::mark_meseta_clamped() { pending_actions.set(32); }
+void TObjPlayer::mark_exp_clamped() { pending_actions.set(4); }
+void TObjPlayer::mark_level_clamped() { pending_actions.set(2); }
+void TObjPlayer::mark_stat_clamped() { pending_actions.set(8); }
 
 
 s8 TObjPlayer::get_rules_active() {

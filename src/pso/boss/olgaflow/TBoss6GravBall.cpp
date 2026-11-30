@@ -105,7 +105,7 @@ void TBoss6GravBall::clear_player_grav_flags() {
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_state_1f(p)) {
+        if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
             p->actorFlags &= 0xFFFDFFFF;
         }
     }

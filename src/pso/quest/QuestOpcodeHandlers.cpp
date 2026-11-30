@@ -2922,7 +2922,7 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             qst_registers[(u8)dst].i = 2;
             return;
         }
-        if (player->test_flag_16()) {
+        if (player->test_action_10()) {
             qst_registers[(u8)dst].i = 3;
             return;
         }
@@ -2942,7 +2942,7 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             qst_registers[(u8)dst].i = 7;
             return;
         }
-        if (player->check_flag_24576()) {
+        if (player->test_action_6000()) {
             qst_registers[(u8)dst].i = 8;
             return;
         }
@@ -6058,12 +6058,12 @@ int test_player_action_10000(TObjPlayer *p) {
 s32 TObjPlayer::test_action_8000() {
     return test_action_mask(0x8000);
 }
-int TObjPlayer::check_flag_24576() { return test_action_mask(24576); }
+int TObjPlayer::test_action_6000() { return test_action_mask(24576); }
 int test_player_action_400(TObjPlayer *p) { return p->test_action_mask(1024); }
 int test_player_action_200(TObjPlayer *p) { return p->test_action_mask(512); }
 int test_player_action_100(TObjPlayer *p) { return p->test_action_mask(256); }
 int test_player_action_E0(TObjPlayer *p) { return p->test_action_mask(224); }
-int TObjPlayer::test_flag_16() { return test_action_mask(16); }
+int TObjPlayer::test_action_10() { return test_action_mask(16); }
 s32 TObjPlayer::test_action_4() { return test_action_mask(4); }
 
 int test_player_action_2(TObjPlayer *p) { return p->test_action_mask(2); }

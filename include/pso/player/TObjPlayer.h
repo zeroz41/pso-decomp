@@ -388,8 +388,8 @@ struct TObjPlayer : public TObjChara {
     s32 test_action_mask(s32 bits);
     s32 test_action_4();
     s32 test_action_8000();
-    int check_flag_24576();
-    int test_flag_16();
+    int test_action_6000();
+    int test_action_10();
     s32 test_action_40000();
     s32 test_action_80000();
     int is_inactive();
@@ -456,10 +456,10 @@ struct TObjPlayer : public TObjChara {
     static s32 check_camera_mode();
     int is_android();
     int is_newman();
-    void check_stat_flag_41c();
-    void check_flag_at_41c();
-    void set_flag_41c_bit1();
-    void clamp_stat_41c();
+    void mark_meseta_clamped();
+    void mark_exp_clamped();
+    void mark_level_clamped();
+    void mark_stat_clamped();
     void clear_flag_400000();
     short get_model_field_m25();
     short get_action_animation();
@@ -497,7 +497,7 @@ struct TObjPlayer : public TObjChara {
     void set_power_materials_used(u8 v);
     static s32 decrement_clamp(s32 *value, s32 amount);
     void set_visible_flag();
-    s32 check_flag_04000000();
+    s32 check_flag_400000();
     void clear_quest_control_flag();
     s32 check_quest_control_flag();
     s32 interpolate_angle(s32 from_angle, s32 to_angle, s32 *step);
@@ -565,7 +565,7 @@ struct TObjPlayer : public TObjChara {
     void complete_hurt_reaction();
     void do_action_19_5_if_flag30();
     void begin_action11();
-    void run_if_flag_10();
+    void follow_target_if_motion_held();
     int try_apply_status_action();
     s32 try_status_action();
     s32 check_flag30_bit20();
@@ -644,14 +644,14 @@ struct TObjPlayer : public TObjChara {
     void reset_lockon();
     void finish_attack_stage1();
     void update_active_item();
-    void apply_damage_and_reset();
+    void clear_override_speed_and_velocity();
     void send_6x42_run_to_position();
     void handle_ring_release();
     void try_trigger_effect();
     void select_run_request();
     int apply_status_action_b();
     void calc_movement_target(s32 angle, f32 *out_x, f32 *out_z);
-    void reset_and_flag();
+    void clear_velocity_and_override_speed();
     void send_6x40_walk_to_position();
     void handle_ring_hit();
     void check_ring_action();
@@ -680,7 +680,7 @@ struct TObjPlayer : public TObjChara {
     void set_float_param(s16 value);
     // The speed of the requested action in the action table.
     f32 get_action_rate_entry();
-    void set_field_d4_and_flag_200(f32 value);
+    void set_override_blend_speed(f32 value);
     void set_action_flag();
     void set_action_palette_state_mode(u8 mode);
     void clear_flag_128();
@@ -753,7 +753,7 @@ struct TObjPlayer : public TObjChara {
     void draw_blob_shadows();
     void set_flag_8_if_check_passes();
     static void new_child_object(u16 player_id);
-    int is_flag_b0_4();
+    int test_motion_blending();
     static void start_photon_blast(s32 kind, s32 client_id);
     s32 get_total_deaths();
     void init_local_pad_binding();

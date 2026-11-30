@@ -1178,7 +1178,7 @@ struct G_SetChallengeRecordsBase_6x7C {
  u8 unused[2];
 };
 
-// 6x7C: A player's challenge mode records. Sent by TChallenge::send_6x7c_reset and
+// 6x7C: A player's challenge mode records. Sent by TChallenge::send_6x7c_request_all_records and
 // TLobby::send_challenge_records; received by handle_6x7C_set_challenge_records. Size checked: its
 // constructor sets the header size to 66 words.
 struct G_SetChallengeRecords_V3_6x7C {

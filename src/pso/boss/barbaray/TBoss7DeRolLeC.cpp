@@ -2875,13 +2875,13 @@ void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index
         }
         return;
     case 2:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             set_state_and_send(2);
             return;
         }
         break;
     case 9:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             advance_action_sequence();
             return;
         }
@@ -3080,7 +3080,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             }
             break;
         case 3:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 state_step = 4;
                 return;
             }

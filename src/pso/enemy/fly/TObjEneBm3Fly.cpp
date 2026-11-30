@@ -773,7 +773,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
                 play_sound_effect(this->remap_sound_for_area(0x4003A524), &this->position, 0, 0);
                 play_effect_if_v2(-0x400);
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 if (this->strike_count >= 4) {
                     this->strike_count = 0;
                     this->step = 3;
@@ -1038,7 +1038,7 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
             this->flightY = (f32) (this->flightY + this->vertical_speed);
             if (this->flightY < (1.2f) + this->position.y) {
                 this->flightY = (1.2f) + this->position.y;
-                if ((this->step == 0) && (this->get_flag_b4() == 0)) {
+                if ((this->step == 0) && (this->test_motion_held() == 0)) {
                     this->step = 1;
                     this->vertical_speed = 0.5f;
                     this->slide_speed *= (0.98f);

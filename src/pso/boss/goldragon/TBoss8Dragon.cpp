@@ -135,7 +135,7 @@ extern const s32 dragon_next_action_table[11] = {3, 0x27, 0x28, 0x29, 0x2a, 3, 5
 extern const s32 boss8_dragon_state_transition_table[8] = {0, 0, 2, 3, 3, 3, 0, 0};
 extern const s32 boss8_dragon_action_pick_table[29] = {5, 6, 0xf, 0x2b, 0x13, 8, 0x27, 0x28, 3, 5, 6, 0x23, 8, 3, 2, 0x29, 0x2a, 0x27, 0x28, 3, 5, 6, 0x23, 8, 0x27, 0x28, 3, 2, 0x22};
 extern const s32 boss8_dragon_action_pick_table_b[28] = {0x13, 8, 0x27, 0x28, 3, 0x27, 0x28, 3, 2, 3, 0x27, 0x28, 5, 6, 0x23, 8, 3, 5, 6, 0x23, 8, 2, 3, 5, 6, 0xf, 0x16, 0x21};
-s32 TBoss8Dragon::camera_offset_index_table[5] = {
+s32 TBoss8Dragon::part_stat_param_ids[5] = {
     0x12, 0x14, 0x15, 0x16, 0x17,
 };
 s32 boss8_dragon_behavior_param_ids[3] = {
@@ -417,7 +417,7 @@ void TBoss8Dragon::load_resources() {
     boss8_dragon_capture_flags = 0;
     boss8_dragon_main_instance = 0;
     for (i = 0; i < 5; i++) {
-        boss8_dragon_part_hp_stats[i] = dispatch_shared_handler_b(TBoss8Dragon::camera_offset_index_table[i]);
+        boss8_dragon_part_hp_stats[i] = dispatch_shared_handler_b(TBoss8Dragon::part_stat_param_ids[i]);
     }
     for (j = 0; j < 3; j++) {
         boss8_dragon_behavior_params[j] = (Boss8DragonParams *)dispatch_shared_handler_a(boss8_dragon_behavior_param_ids[j]);
@@ -1932,7 +1932,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
             calc_target_vector();
             this->rotation.y = approach_angle_limited(this->rotation.y, (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z)), 0xA0);
             this->rotation.y = (s16)this->rotation.y;
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->requested_action = 5;
                 this->stateStep = 1;
             }
@@ -1999,7 +1999,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
             if (this->impactAge < 0x1E) {
                 this->spawn_trap(0x4003AD0D);
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->stateStep = 3;
             }
             break;
@@ -2037,12 +2037,12 @@ void TBoss8Dragon::handle_tail_attack_state(s32 event) {
         break;
     case 2:
     case 11:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             send_action_packet(0x18);
         }
         break;
     case 9:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->pick_next_action();
         }
         break;
@@ -2445,7 +2445,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
             if (this->frame > 22.0f) {
                 this->rotation.x = (s32)(-16384.0f * ((this->frame - 22.0f) / (this->frame_count - 22.0f)));
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->requested_action = 0x18;
                 this->stateStep = 2;
             }
@@ -2509,7 +2509,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
             this->advance_animation();
             step = (f32)angle_diff_s16(this->rotation.y, this->action_spin);
             step *= 0.3f;
-            if ((step < 512.0f && step >= -512.0f) || this->get_flag_b4() != 0) {
+            if ((step < 512.0f && step >= -512.0f) || this->test_motion_held() != 0) {
                 this->rotation.y = this->action_spin;
                 this->stateStep = 6;
             } else {
@@ -2616,12 +2616,12 @@ void TBoss8Dragon::update_fall_state(s32 event) {
     case 2:
     case 11:
         this->controlTimer = 0;
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             send_action_packet(0x18);
         }
         break;
     case 9:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             switch (this->mode) {
             default:
             case 8:
@@ -2704,18 +2704,18 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
         if (((s32) this->stateStep >= 0x96) && (this->mask_flags(this->controller_input->pressed_buttons, 2) != 0)) {
             this->stateStep = 0x1C2;
         }
-        if (((s32) this->impactAge == 2) && (this->get_flag_b4() != 0)) {
+        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
             send_action_packet(0x18);
         }
         return;
     case 2:
-        if (((s32) this->impactAge == 2) && (this->get_flag_b4() != 0)) {
+        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
             send_action_packet(0x18);
             return;
         }
         break;
     case 9:
-        if (((s32) this->impactAge == 2) && (this->get_flag_b4() != 0)) {
+        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
             remap_sequence_after_recovery();
             return;
         }
@@ -2788,12 +2788,12 @@ void TBoss8Dragon::update_stretch_state(s32 event) {
         break;
     case 2:
     case 11:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             send_action_packet(0x18);
         }
         break;
     case 9:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->pick_next_action();
         }
         break;
@@ -3460,7 +3460,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
             if (this->is_passing_frame(97.0f)) {
                 this->sweep_death_body_attack();
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->stateStep = 1;
                 this->impactAge = 0;
             }
@@ -4296,7 +4296,7 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
         case 0: {
             s32 step;
             this->advance_animation();
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->stateStep = 1;
                 TWindowCtrl::unsuppress_all_slots();
                 this->requested_action = 0;

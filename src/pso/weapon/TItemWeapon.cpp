@@ -208,7 +208,7 @@ void TItemWeapon::update_trail_slot(s32 slot) {
     Vec b;
     if (is_default_camera() && !has_no_defer_render() &&
         owner->test_action_mask(0xE0) &&
-        !owner->is_flag_b0_4() &&
+        !owner->test_motion_blending() &&
         !((s32)main_task.get_task_flags() & 0x78)) {
         if (trails[slot] != NULL) {
             get_joint_position(trail_start_joints[slot], &a);
@@ -1195,7 +1195,7 @@ void TItemWeapon::set_model_node_callback(void (*callback)(NJS_OBJECT *)) { mode
 
 void reset_model_node_counter(void) { model_node_counter = 0; }
 
-int TObjPlayer::is_flag_b0_4() { return this->motion_flags & 0x4; }
+int TObjPlayer::test_motion_blending() { return this->motion_flags & 0x4; }
 void TItemEffectWeapon::set_flags(u32 mask) { flags |= mask; }
 s16 CapturedTarget::get_captured_target_collider_index() { return collider_index; }
 u16 CapturedTarget::get_uid() { return uid; }

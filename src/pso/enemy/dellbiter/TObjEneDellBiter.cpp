@@ -772,7 +772,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
             break;
         case 1:
             update_front_particle();
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 step = 2;
             }
             break;
@@ -841,7 +841,7 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
             if (state_timer >= 10) {
                 this->requested_action = 3;
                 update_front_particle();
-                if (this->get_flag_b4() != 0) {
+                if (this->test_motion_held() != 0) {
                     step = 2;
                 }
                 current_speed *= 0.9f;
@@ -992,7 +992,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
                 play_sound_effect(this->remap_sound_for_area(0x40039E12), &position, 0, 0);
                 this->spawn_front_particle();
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->requested_action = 2;
                 state_timer = 1;
                 bodies->flags |= 0x700;
@@ -1049,7 +1049,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             if (step >= 10) {
                 this->requested_action = 3;
                 update_front_particle();
-                if (this->get_flag_b4() != 0) {
+                if (this->test_motion_held() != 0) {
                     flags &= ~4;
                     state_timer = 3;
                 }
@@ -1110,7 +1110,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
             if (is_passing_frame(10.8f)) {
                 play_sound_effect(remap_sound_for_area(0x40039E16), &position, 0, 0);
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->requested_action = 0;
                 step = 1;
                 state_timer = 0;
@@ -1150,7 +1150,7 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
         return;
     case 0:
         (advance_animation());
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             state_timer = 1;
         } else {
             if (effect != NULL) {
@@ -1219,7 +1219,7 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
         if (is_passing_frame(11.0f)) {
             play_sound_effect(this->remap_sound_for_area(0x40039E15), &position, 0, 0);
         }
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             state_timer = 1;
             flags = (s32) (flags | 0x10);
             effect_timer = (s32) (30.0f * (f32) dell_biter_movement_params->effect_duration);
@@ -1272,7 +1272,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
             walk_state_stub();
             break;
         case 2:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 if (TObjEneDD::check_v2_mode()) {
                     step = (step + 1);
                     if ((s32) step < 3) {
@@ -1327,7 +1327,7 @@ void TObjEneDellBiter::update_damage_state(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->get_flag_b4() != 0 && this->check_low_hp_transition() == 0 &&
+        if (this->test_motion_held() != 0 && this->check_low_hp_transition() == 0 &&
             this->try_howl() == 0 && this->try_laser() == 0) {
             transition_enemy_state(next_mode);
         }
@@ -1373,7 +1373,7 @@ void TObjEneDellBiter::state_death(s32 reason) {
         advance_animation();
         switch (state_timer) {
         case 0:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 create_particle_emitter_pair(&body_center);
                 play_sound_effect(0x4003A830, &body_center, 0, 0);
                 state_timer = 1;

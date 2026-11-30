@@ -900,7 +900,7 @@ void TObjEneMe3Stelth::state_appear(s32 reason) {
             }
             break;
         case 2:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 requested_action = 9;
                 state_step = 3;
                 body_y = position.y;
@@ -987,7 +987,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->state_step == 5 || this->get_flag_b4() != 0) {
+        if (this->state_step == 5 || this->test_motion_held() != 0) {
             if (this->update_ground_contact() == 0) {
                 this->transition_enemy_state(0xA);
             } else {
@@ -1116,7 +1116,7 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
         this->state_timer = 0;
         return;
     case 3:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->select_next_attack_state();
         }
     case 5:
@@ -1235,7 +1235,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
             this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z, this->move_speed);
             return;
         case 2:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->state_step = 3;
             }
             this->update_ground_contact();
@@ -1273,7 +1273,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         advance_animation();
         switch (state_step) {
         case 0:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 create_resta_effect();
                 if (TObjEneDD::check_v2_mode()) {
                     state_step = 2;
@@ -1355,7 +1355,7 @@ void TObjEneMe3Stelth::state_vanish(s32 reason) {
         this->advance_animation();
         switch (this->state_step) {
         case 0:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->state_step = 1;
             }
             break;
@@ -1383,7 +1383,7 @@ void TObjEneMe3Stelth::state_knockback(s32 reason) {
         play_sound_effect(0x3A839, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
         break;
     case 3:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             if (this->stealthed == 1 && this->random_ratio() <= this->stealth_off_chance) {
                 this->transition_enemy_state(0x12);
             } else {
@@ -1428,7 +1428,7 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
             if (is_passing_frame(18.0f) || is_passing_frame(28.0f)) {
                 play_sound_effect(0x3A836, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 state_step = 1;
                 state_timer = 0;
                 ofs.x = 0.0f;
@@ -1512,7 +1512,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         switch (this->state_step) {
         case 0:
             this->advance_animation();
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->behavior_flags |= 4;
                 this->fade.reset_color();
                 VecCopy(&v, &this->position);
@@ -1827,7 +1827,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         return;
     case 0:
         this->advance_animation();
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->state_step = 3;
         } else if (is_split_screen()) {
             switch (this->state_step) {
@@ -1881,7 +1881,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         break;
     case 0:
         this->advance_animation();
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->state_step = 3;
         } else if (is_split_screen()) {
             switch (this->state_step) {
@@ -1966,7 +1966,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
             break;
         case 1:
             this->advance_animation();
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->state_timer = 0;
                 this->state_step = 2;
             }

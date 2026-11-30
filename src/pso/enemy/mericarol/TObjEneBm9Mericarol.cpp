@@ -614,7 +614,7 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
         charge_effect = 0;
         break;
     case 3:
-        if (check_hit_flag() == 0 && get_flag_b4() != 0) {
+        if (check_hit_flag() == 0 && test_motion_held() != 0) {
             transition_enemy_state(3);
         }
         break;
@@ -931,7 +931,7 @@ void TObjEneBm9Mericarol::state_damaged(s32 reason) {
         play_sound_effect(remap_sound_for_area(0x3AA0C), &position, 0, 0);
         return;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             max = hpmax;
             cur = hp;
             if (cur <= max / 2 && cur >= max / 5 && random_ratio() <= rush_chance) {
@@ -984,7 +984,7 @@ void TObjEneBm9Mericarol::state_die(s32 reason) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 state_step = 1;
                 x = 10.0f * sin_table_lookup(rotation.y);
                 pos.y = 0.0f;
@@ -1101,7 +1101,7 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
                     mericarol_phase_param_table[get_phase()]->technique_radius);
                 play_sound_effect(remap_sound_for_area(0x3A80A), &position, 0, 0);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 state_step = 3;
             }
             break;

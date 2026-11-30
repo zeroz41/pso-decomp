@@ -140,7 +140,7 @@ void handle_6x7C_set_challenge_records(G_SetChallengeRecords_V3_6x7C *command) {
     rec->records = command->records;
 }
 
-void TChallenge::send_6x7c_reset() {
+void TChallenge::send_6x7c_request_all_records() {
     G_SetChallengeRecords_V3_6x7C packet;
     packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = 0xFFFF;
     packet.send();

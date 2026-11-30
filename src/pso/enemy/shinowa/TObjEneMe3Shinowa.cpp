@@ -811,7 +811,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
             }
             break;
         case 2:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->requested_action = 8;
                 this->state_step = 3;
                 this->body_y = this->position.y;
@@ -898,7 +898,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->state_step == 5 || ((int)this->get_flag_b4()) != 0) {
+        if (this->state_step == 5 || ((int)this->test_motion_held()) != 0) {
             if (this->update_ground_contact() == 0U) {
                 this->transition_enemy_state(9);
             } else {
@@ -1025,7 +1025,7 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
         this->attack_traces[1]->clear_segments();
         break;
     case 3:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->select_next_attack_state();
         }
         break;
@@ -1136,7 +1136,7 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
             this->update_body_colliders();
             return;
         case 2:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->state_step = 3;
             }
             this->update_ground_contact();
@@ -1298,7 +1298,7 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
         advance_animation();
         switch (state_step) {
         case 0:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 cast_resta();
                 if (TObjEneDD::check_v2_mode()) {
                     state_step = 2;
@@ -1381,7 +1381,7 @@ void TObjEneMe3Shinowa::state_vanish(s32 reason) {
         this->advance_animation();
         switch (this->state_step) {
         case 0:
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held() != 0) {
                 this->state_step = 1;
             }
             break;
@@ -1406,7 +1406,7 @@ void TObjEneMe3Shinowa::state_damage(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held() != 0) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
@@ -1448,7 +1448,7 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
             if (is_passing_frame(13.0f) || is_passing_frame(25.0f)) {
                 play_sound_effect(remap_sound_for_area(0x4003AD12), &position, 0, 0);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 state_step = 1;
                 state_timer = 0;
                 effect_pos.x = 0.0f;
@@ -1721,7 +1721,7 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
         particle_emitters[0] = NULL;
         break;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             validate_counter = validate_period;
             i = 0;
             if (is_confused() || is_player_entity_id(target_id)) {
@@ -1801,7 +1801,7 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 flags = behavior_flags;
                 if (flags & 0x80000) {
                     fade.reset_obstruction_fade();

@@ -1131,7 +1131,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
                 attack_trails[0]->add_segment(&trail_points[0], &trail_points[1]);
                 attack_trails[1]->add_segment(&trail_points[2], &trail_points[3]);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held() != 0) {
                 step = 2;
                 counter = 0;
                 requested_action = 0;
@@ -1252,7 +1252,7 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
         set_active();
         break;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held() != 0) {
             transition_enemy_state(next_mode);
         }
         break;

@@ -788,7 +788,7 @@ void TChallenge::request_missing_challenge_records() {
     if (found != 0) {
         missing_records_timer++;
         if (missing_records_timer % 30 == 0) {
-            send_6x7c_reset();
+            send_6x7c_request_all_records();
         }
     } else {
         missing_records_timer = 0;
