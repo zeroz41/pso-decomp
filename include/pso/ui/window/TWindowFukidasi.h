@@ -65,7 +65,7 @@ public:
     s32 approach(f32 target);
     void get_boundary_offset(s32 angle, f32 *out);
     TWindowFukidasi *find_balloon_overlap_for(TWindowFukidasi *first);
-    void rearm_balloon(saddr flags);
+    void rearm_balloon(s32 flags);
     void refresh_rect_placement();
     s32 shift_rect_with_head(f32 *rect, f32 *out);
     s32 rest_balloon(f32 *rect, f32 *out);

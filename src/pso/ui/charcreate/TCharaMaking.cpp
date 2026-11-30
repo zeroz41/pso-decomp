@@ -581,7 +581,7 @@ void TCharaMaking::update_light_direction() {
 }
 
 s32 TCharaMaking::update_main_menu() {
-    saddr dressing_room;
+    s32 dressing_room;
 
     if (creation_main_menu_obj->is_state_3()) {
         destroy_character_creation_effects();

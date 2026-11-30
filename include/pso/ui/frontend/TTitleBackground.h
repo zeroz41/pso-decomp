@@ -13,7 +13,7 @@ public:
     virtual ~TTitleBackground();
     virtual void render();
     virtual void run_task();
-    void rotate_title_background_quad(u8 *quad, u8 *center, saddr angle, f32 radius);
+    void rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius);
     void draw_title_background_pulse(f32 depth, s32 frame);
     void draw_title_rings(f32 depth, s32 frame);
     TTitleScene *scene;

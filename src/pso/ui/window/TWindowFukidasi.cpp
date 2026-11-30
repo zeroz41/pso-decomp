@@ -1093,7 +1093,7 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
 
 #pragma push
 #pragma fp_contract on
-void TWindowFukidasi::rearm_balloon(saddr flags) {
+void TWindowFukidasi::rearm_balloon(s32 flags) {
     u32 n;
 
     if (is_closed()) {

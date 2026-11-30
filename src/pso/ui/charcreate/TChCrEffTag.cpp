@@ -28,7 +28,7 @@ void TChCrEffTag::draw_chcr_tag_frame() {
 
 const char *TChCrEffTag::name = "TChCrEffTag";
 s32 TChCrEffTag::selected_heading = -1;
-static const saddr heading_sprite_ids[] = {0xA4, 0xA5, 0xA6, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3};
+static const s32 heading_sprite_ids[] = {0xA4, 0xA5, 0xA6, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3};
 
 void TChCrEffTag::render() { set_depth_buffer_settings_1(); draw_chcr_tag_frame(); draw_chcr_tag_heading_frame(); restore_saved_depth_alpha_state(); }
 void TChCrEffTag::refresh_label() {

@@ -835,7 +835,7 @@ void TWindowCtrl::suppress_slot(s32 local_client_id) {
 }
 
 void TWindowCtrl::unsuppress_all_slots() {
-    saddr i;
+    s32 i;
 
     i = 0;
     do {
@@ -845,7 +845,7 @@ void TWindowCtrl::unsuppress_all_slots() {
 }
 
 void TWindowCtrl::suppress_all_slots() {
-    saddr i;
+    s32 i;
 
     i = 0;
     do {

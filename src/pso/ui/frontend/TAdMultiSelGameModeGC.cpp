@@ -28,7 +28,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-saddr multi_sel_rule;
+s32 multi_sel_rule;
 void apply_multi_sel_rule(void) {
     if (is_split_screen()) {
         switch (multi_sel_rule) {
@@ -54,7 +54,7 @@ void apply_multi_sel_rule(void) {
 typedef void (TAdMultiSelGameModeGC::*StateAction)();
 
 
-saddr multi_sel_episode;
+s32 multi_sel_episode;
 
 
 static const TAdSelectTxtLayout multi_sel_text_layouts[7] = {

@@ -275,12 +275,12 @@ WindowDescriptor *get_message_window_settings(void) {
     return &message_window_settings;
 }
 
-TWindowMessage *TWindowMessage::create(const NJS_POINT2 *position, const f32 *size, uaddr rows, s32 client) {
+TWindowMessage *TWindowMessage::create(const NJS_POINT2 *position, const f32 *size, u32 rows, s32 client) {
     set_message_window_size(size, rows);
     return new TWindowMessage(position, rows, client);
 }
 
-TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, saddr rows) {
+TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, s32 rows) {
     return TWindowMessage::create(pos, size, (u32)rows, 4);
 }
 

@@ -235,7 +235,7 @@ TChCrTagName *TChCrTagName::create(s32 index) {
 }
 
 void TChCrTagName::create_all() {
-    saddr i;
+    s32 i;
     for (i = 0; i < 12; i++) {
         TChCrTagName::create(i);
     }

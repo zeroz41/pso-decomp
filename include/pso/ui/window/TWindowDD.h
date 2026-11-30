@@ -73,7 +73,7 @@ struct TWindowDD : public TObject
     u8 pad_fe[0x2];
     s32 pad_100;
     s32 pad_104;
-    static s32 apply_both_choices(void *unused, saddr buttons);
+    static s32 apply_both_choices(void *unused, s32 buttons);
     static s32 check_all_ready(s32 floor);
     void enter_state_19();
     void enter_state_18();

@@ -53,7 +53,7 @@ void TFontSmallHelp::set_help_text(const char *text_source) {
 void TFontSmallHelp::render() {
     TObjPlayer *player;
     f32 fade;
-    uaddr rgba;
+    u32 rgba;
 
     player = get_player_by_client_id(player_id);
     if (player != NULL && player->is_body_collision_inactive()) {

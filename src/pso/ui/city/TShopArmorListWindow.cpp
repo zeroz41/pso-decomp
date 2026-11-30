@@ -294,7 +294,7 @@ void TShopArmorListWindow::open_menu_window() {
 }
 
 void TShopArmorListWindow::handle_buy_confirm() {
-    saddr base = get_split_screen_slot();
+    s32 base = get_split_screen_slot();
     s32 r;
     if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();

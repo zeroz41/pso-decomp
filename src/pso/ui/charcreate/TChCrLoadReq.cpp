@@ -155,11 +155,11 @@ void TChCrLoadReq::close_and_destroy() {
     }
 }
 
-saddr TChCrLoadReq::calc_preview_offset(s32 display_index, s32 head, s32 region_index) {
+u32 TChCrLoadReq::calc_preview_offset(s32 display_index, s32 head, s32 region_index) {
     return head + (region_index * chr_select_preview_stride_table[display_index] + chr_select_preview_base_offset_table[display_index]);
 }
 
-saddr TChCrLoadReq::calc_preview_last_index(s32 display_index, s32 region_index) {
+u32 TChCrLoadReq::calc_preview_last_index(s32 display_index, s32 region_index) {
     s32 stride=chr_select_preview_stride_table[display_index];
     return stride + region_index * stride - 1 + chr_select_preview_base_offset_table[display_index];
 }

@@ -148,7 +148,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     PhotonBlastChainCopy chain;
     s32 k;
     s32 count;
-    saddr i;
+    s32 i;
     s32 j;
     s32 help_mode;
     TWindowComCardFollower *window;
