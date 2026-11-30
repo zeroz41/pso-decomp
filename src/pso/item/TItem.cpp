@@ -5,6 +5,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 // TItem, the base of every item object, with the item registry, the item
 // packets (6x59/5A/5D/5E/61) and the item system's set-up. The data is
 // emitted before the vtable; the static initializer is followed by this
@@ -126,7 +127,7 @@ __declspec(section ".ctors") static void *const item_global_initializer = (void 
 void CursorAction::set_pick_up() { kind = CURSOR_ACTION_PICK_UP; }
 
 
-s32 TObjCollidable::has_interactor() { return interactor != 0xFFFF; }
+s32 TObjCollidable::has_interactor() { return interactor != NO_ENTITY_ID; }
 
 void FloorItem::clear() {
     source_type = 0;
@@ -164,7 +165,7 @@ void G_PickUpItemRequest_6x5A::send() {
 }
 
 G_PickUpItem_6x59::G_PickUpItem_6x59() {
-    client_id2 = 0xFFFF;
+    client_id2 = NO_ENTITY_ID;
     floor = 0;
     item_id = -1;
     header.subcommand = 0x59;
@@ -356,7 +357,7 @@ TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
     copy_collision_body(&collision_body, &item_collider_body);
     cursor_action.set_pick_up();
     set_collision_body(&collision_body);
-    owner_client_id = 0xFFFF;
+    owner_client_id = NO_ENTITY_ID;
     item_id = data->id;
     item_flags = 0;
     pickup_wait_frames = 0;
@@ -376,7 +377,7 @@ TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
     }
     if (item_object_set_data != NULL) {
         apply_object_set_data(item_object_set_data);
-        set_entity_id(0xFFFF);
+        set_entity_id(NO_ENTITY_ID);
         set_mode(ITEM_MODE_GROUND);
     } else {
         set_mode(ITEM_MODE_INACTIVE);
@@ -463,7 +464,7 @@ void TItem::place_on_ground(s16 floor, f32 *pos, s32 quiet) {
     set_parent(tl_05);
     set_mode(ITEM_MODE_GROUND);
     VecCopy(&position, (const Vec *)pos);
-    owner_client_id = 0xFFFF;
+    owner_client_id = NO_ENTITY_ID;
     if (quiet == 0) {
         copy_to_item_data(&data);
         add_item_condition(floor, position.x, position.z, room, &data);
@@ -489,7 +490,7 @@ void TItem::update_timer() {
     if (has_interactor()) {
         s16 timer = pickup_wait_frames;
         if (timer == 900) {
-            interactor = 0xFFFF;
+            interactor = NO_ENTITY_ID;
             pickup_wait_frames = 0;
         } else {
             pickup_wait_frames = timer + 1;
@@ -500,7 +501,7 @@ void TItem::update_timer() {
 
 void TItem::interact(u16 client) {
     u16 id = client;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         if ((get_player_by_client_id(id))->can_pickup_item_by_id(this) != 0 && !has_interactor()) {
             TObjCollidable::interact(client);
             G_PickUpItemRequest_6x5A cmd;
@@ -522,7 +523,7 @@ void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
     if (player != NULL) {
         TItem *item = find_item_by_id(cmd->item_id);
         if (item != NULL) {
-            item->interactor = 0xFFFF;
+            item->interactor = NO_ENTITY_ID;
             if (item->get_item_type() == 4) {
                 item->handle_pickup(floor, player);
                 item->send_field_state(floor, player);
@@ -932,7 +933,7 @@ void TItem::set_mode(s8 new_mode) {
 }
 
 void TItem::register_in_world(s32 clear_status) {
-    if (this->get_entity_id() == 0xFFFF) {
+    if (this->get_entity_id() == NO_ENTITY_ID) {
         set_entity_id(pop_free_entity_id());
         this->register_object_by_id();
         if (clear_status != 0) {
@@ -944,10 +945,10 @@ void TItem::register_in_world(s32 clear_status) {
 // Gives the object id back to the free list and drops the item out of the
 // world's object table.
 void TItem::unregister_from_world() {
-    if (this->get_entity_id() != 0xFFFF) {
+    if (this->get_entity_id() != NO_ENTITY_ID) {
         unregister_object_by_id();
         push_free_entity_id(this->get_entity_id());
-        set_entity_id(0xFFFF);
+        set_entity_id(NO_ENTITY_ID);
         set_indexed_flags(0, 1);
     }
 }

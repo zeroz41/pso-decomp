@@ -33,6 +33,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/NpcPartnerControl.h"
+#include "pso/object/base/EntityId.h"
 
 extern NJS_ARGB debug_color_green_half_alpha;
 extern NJS_ARGB debug_color_purple_half_alpha;
@@ -71,7 +72,7 @@ const char *quest_col_base_class_name = "TObjQuestColBase";
 TObjQuestColBase::TObjQuestColBase(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
     m_name = quest_col_base_class_name;
     apply_object_set_data(set_data);
-    if (entity_id == 0xFFFF) {
+    if (entity_id == NO_ENTITY_ID) {
         entity_id = alloc_object_ids(0);
     }
     m_id = quest_collision_next_id++;
@@ -307,7 +308,7 @@ TObjQuestColApc::TObjQuestColApc(TObject *parent, ObjectSetData *set_data) : TOb
 int TObjQuestColApc::is_triggered() {
     s32 i;
     TObjPlayer *p;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL && ((TObjChara *)p)->obj_isState3_324() == 1) {
             if (xyz_distance_squared(&p->position, &position) < radius * radius) {
@@ -347,7 +348,7 @@ int TObjQuestColApcIN::is_triggered() {
     if (p != NULL) {
         if (xyz_distance_squared(&p->position, &position) < radius * radius) {
             s32 i;
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
                 if (i != local_client_id) {
                     TObjPlayer *q = get_player_by_client_id(i);
                     if (q != NULL) {
@@ -399,7 +400,7 @@ int TObjQuestColApcINW::is_triggered() {
             return 0;
         }
         s32 i;
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             if (i != local_client_id) {
                 TObjPlayer *q = get_player_by_client_id(i);
                 if (q != NULL) {

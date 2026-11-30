@@ -23,6 +23,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/scene/TScene.h"
+#include "pso/object/base/EntityId.h"
 
 const char TItemTimerEvent::class_name_string[] = "TItemTimerEvent";
 const char *TItemTimerEvent::class_name = TItemTimerEvent::class_name_string;
@@ -70,13 +71,13 @@ void TItemTimerEvent::check_battle_ctrl(int client) {
 }
 
 void TItemTimerEvent::start_event_by_index(u16 client_id) {
-    if ((item_timer_event_instance != NULL) && (client_id < 0xCU)) {
+    if ((item_timer_event_instance != NULL) && (client_id < (u32)CLIENT_SLOT_COUNT)) {
         item_timer_event_instance->lock(client_id);
     }
 }
 
 void TItemTimerEvent::clear_timer_slot(u16 client_id) {
-    if ((item_timer_event_instance != NULL) && (client_id < 0xCU)) {
+    if ((item_timer_event_instance != NULL) && (client_id < (u32)CLIENT_SLOT_COUNT)) {
         item_timer_event_instance->unlock(client_id);
     }
 }

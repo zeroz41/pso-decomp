@@ -39,6 +39,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
+#include "pso/object/base/EntityId.h"
 
 
 TObjMotionAction balclaw_claw_actions[7] = {
@@ -300,7 +301,7 @@ void TObjEneBalClawClaw::update_chase() {
     switch (state) {
     case 0:
         find_target_in_range(250.0f);
-        if (targetId != 0xFFFF) {
+        if (targetId != NO_ENTITY_ID) {
             actorFlags &= 0xFBFFFEFF;
             clear_flags_30();
             state = requested_action = 1;

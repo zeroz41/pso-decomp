@@ -11,7 +11,7 @@ class TObjChara;
 // and set_cursor_pos read them).
 struct PhotonBlastTarget {
     PhotonBlastTarget();
-    // No target: entity_id 0xFFFF, part 0.
+    // No target: entity_id NO_ENTITY_ID, part 0.
     void reset();
     void set_entity_id(u16 id);
     void set_index(s16 part);

@@ -51,6 +51,7 @@
 #include "pso/ui/hud/TLockOnCursor.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/render/TextureState.h"
+#include "pso/object/base/EntityId.h"
 
 
 #undef get_player_by_client_id
@@ -330,7 +331,7 @@ TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
 
 
 TPlayerParticleOwner::TPlayerParticleOwner(TObject* parent) : TObject(parent) {
-    player_id = 0xFFFF;
+    player_id = NO_ENTITY_ID;
     particle = 0;
 }
 

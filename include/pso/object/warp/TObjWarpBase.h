@@ -23,7 +23,7 @@ struct TObjWarpBase : public TObjCollidable {
     f32 warp_range;        // how close a player must come (the range find_warp_player_in_range tests)
     TWindowMenu *menu_window; // the menu window open for the user; close_menu closes it
     TTelepipeSelectField *field_collider; // the selectable field the constructor news
-    u16 user_client_id;    // client id of the player using the warp, 0xFFFF for none
+    u16 user_client_id;    // client id of the player using the warp, NO_ENTITY_ID for none
     u8 pad_ba[2];
 };
 LAYOUT_ASSERT(TObjWarpBase_size, sizeof(TObjWarpBase) == 0xBC);

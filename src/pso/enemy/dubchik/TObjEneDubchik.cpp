@@ -2,6 +2,7 @@
 #include "pso/map/Episode.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
@@ -502,7 +503,7 @@ void TObjEneDubchik::update_proximity_state() {
             this->chase_distance = 0.0f;
             if ((parameters[0] >= 0.0f) && (this->random_ratio() < 0.35f)) {
                 this->targetId = pick_random_nearby_player(150.0f);
-                if (this->targetId != 0xFFFF) {
+                if (this->targetId != NO_ENTITY_ID) {
                     target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
                     this->update_if_active(9);
                     return;

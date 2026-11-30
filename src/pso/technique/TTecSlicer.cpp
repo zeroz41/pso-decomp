@@ -33,6 +33,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/player/CapturedTargetList.h"
+#include "pso/object/base/EntityId.h"
 
 
 // The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.
@@ -124,7 +125,7 @@ s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *ou
             }
         }
     }
-    *out_id = 0xFFFF;
+    *out_id = NO_ENTITY_ID;
     *out_part = 0;
     return 0;
 }
@@ -141,7 +142,7 @@ SlicerTargetList::SlicerTargetList() { count = 0; idx = 0; }
 
 void TTecSlicer::deliver_target_hit() {
     TObjChara *target;
-    if (targetId != 0xFFFF) {
+    if (targetId != NO_ENTITY_ID) {
         f32 dist = horizontal_distance_squared(&origin, &position);
         f32 reach = range + radius;
         if (dist < reach * reach) {
@@ -339,7 +340,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     star = NULL;
     currentPlayer = NULL;
     currentWeapon = NULL;
-    targetId = 0xFFFF;
+    targetId = NO_ENTITY_ID;
     targetPart = 0;
 }
 #pragma pop

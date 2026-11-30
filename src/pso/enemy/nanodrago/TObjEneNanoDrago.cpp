@@ -50,6 +50,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);
@@ -669,8 +670,8 @@ void TObjEneNanoDrago::update_multi_beam_state() {
         if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
-        if (find_nearest_visible_player(this, NULL, 50.0f) != 0xFFFF) {
-            this->update_if_active(0xB);
+        if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
+            this->update_if_active(11);
         } else {
             state_timer--;
             if (state_timer <= 0) {
@@ -1002,8 +1003,8 @@ void TObjEneNanoDrago::request_growth() {
 void TObjEneNanoDrago::update_proximity_state() {
     switch (mode) {
     case 0:
-        if (is_actor_cadence_frame(0x1E)) {
-            if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != 0xFFFF) {
+        if (is_actor_cadence_frame(30)) {
+            if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != NO_ENTITY_ID) {
                 select_nearest_target(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {
                     begin_hidden_flight();
@@ -1016,10 +1017,10 @@ void TObjEneNanoDrago::update_proximity_state() {
     case 11:
         break;
     case 1:
-        if (find_nearest_visible_player(this, NULL, 50.0f) != 0xFFFF) {
-            this->update_if_active(0xB);
+        if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
+            this->update_if_active(11);
             resume_action = 1;
-        } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == 0xFFFF) {
+        } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
             this->update_if_active(0);
         }
         break;

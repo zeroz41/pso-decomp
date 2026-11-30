@@ -59,8 +59,8 @@ struct TBoss4Type3 : public TObjEnemy {
     s32 prev_heading;
     f32 fade;                   // 1 shown, 0 hidden
     s32 fade_timer;
-    u16 capture_target;         // client id it reaches for, 0xFFFF for none
-    u16 captured_player;        // client id it holds, 0xFFFF for none
+    u16 capture_target;         // client id it reaches for, NO_ENTITY_ID for none
+    u16 captured_player;        // client id it holds, NO_ENTITY_ID for none
     s32 move_count;
     s32 radar_frame;
     u32 radar_color;

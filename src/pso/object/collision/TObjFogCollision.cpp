@@ -36,6 +36,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *fog_collision_name = "TObjFogCollision";
@@ -335,7 +336,7 @@ void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
         if (v < 0) {
             v = 0;
         }
-        send_6x2F_change_player_hp(0xFFFF, p->get_entity_id(), v);
+        send_6x2F_change_player_hp(NO_ENTITY_ID, p->get_entity_id(), v);
     }
 }
 

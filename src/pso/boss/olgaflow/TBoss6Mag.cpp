@@ -1,5 +1,6 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -55,7 +56,7 @@
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { {555, -1}, {556, -1}, {537, -1}, {542, 0} };
 extern const ModelNodePositionEntry boss6_mag_capture_nodes[2] = {{3}, {-1}};
-extern const TBoss6MagTarget boss6_mag_initial_target = { 0xFFFF, 1 };
+extern const TBoss6MagTarget boss6_mag_initial_target = { NO_ENTITY_ID, 1 };
 extern const TBoss6MagMotion boss6_type2_zero_vec3_block = { 0 };
 extern const TBoss6MagMotionTrack boss6_type2_initial_state = { NULL, 0.0f, 0.0f, 0.0f, 0.06666667f, NULL, 0.0f };
 extern const s32 boss6_mag_rock_spread_angles[3] = { -0x2000, 0, 0x2000 };
@@ -595,7 +596,7 @@ void TBoss6Mag::turn_toward_target() {
     u16 id;
     player = NULL;
     id = chase_target.client_id;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
     }
     if (player == NULL) {
@@ -740,7 +741,7 @@ void TBoss6Mag::update_rotation_ramp() {
 }
 
 s32 TBoss6Mag::is_action_ready() {
-    if (action == 2 && chase_target.client_id != 0xFFFF && position.y <= 75.0f) {
+    if (action == 2 && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
         return 1;
     }
     return 0;
@@ -750,7 +751,7 @@ s32 TBoss6Mag::is_action_ready() {
 #pragma fp_contract on
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
-    if (chase_target.client_id != 0xFFFF) {
+    if (chase_target.client_id != NO_ENTITY_ID) {
         player = get_player_by_client_id(chase_target.client_id);
     }
     if (player == NULL) {

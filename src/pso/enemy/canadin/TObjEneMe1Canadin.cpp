@@ -64,6 +64,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern "C" {
@@ -292,7 +293,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     if (leader != NULL) {
         leader_id = leader->get_entity_id();
     } else {
-        leader_id = 0xFFFF;
+        leader_id = NO_ENTITY_ID;
     }
 }
 #pragma pop

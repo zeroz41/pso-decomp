@@ -58,6 +58,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x38);
 
@@ -324,21 +325,21 @@ void TObjEneGyaranzo::update_target_selection() {
                         targetId = target_ids[1];
                         next = 1;
                     }
-                    if (targetId != 0xFFFF) {
+                    if (targetId != NO_ENTITY_ID) {
                         update_if_active(next);
                         resume_action = 2;
                     }
                     break;
                 case 1:
                     targetId = target_ids[1];
-                    if (targetId != 0xFFFF) {
+                    if (targetId != NO_ENTITY_ID) {
                         update_if_active(9);
                         resume_action = 2;
                     }
                     break;
                 case 2:
                     targetId = target_ids[0];
-                    if (targetId != 0xFFFF) {
+                    if (targetId != NO_ENTITY_ID) {
                         update_if_active(9);
                         resume_action = 2;
                     }
@@ -353,10 +354,10 @@ void TObjEneGyaranzo::update_target_selection() {
     case 1:
         if (is_actor_cadence_frame(0x1E)) {
             found = find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range);
-            if (targetId == 0xFFFF) {
+            if (targetId == NO_ENTITY_ID) {
                 targetId = found;
             }
-            if (targetId == 0xFFFF) {
+            if (targetId == NO_ENTITY_ID) {
                 update_if_active(8);
             }
         }
@@ -810,7 +811,7 @@ void TObjEneGyaranzo::select_targets() {
     s32 k;
     f32 dist;
     Vec d;
-    TObjGyaranzoMissile_target_slots[0].id = 0xFFFF;
+    TObjGyaranzoMissile_target_slots[0].id = NO_ENTITY_ID;
     TObjGyaranzoMissile_target_slots[0].distance_squared = 0.0f;
     n = 0;
     best = 0;
@@ -838,7 +839,7 @@ void TObjEneGyaranzo::select_targets() {
         if (n >= 4) break;
     }
     {
-        EnemyTargetCandidate def = { 0xFFFF, 0.0f };
+        EnemyTargetCandidate def = { NO_ENTITY_ID, 0.0f };
         switch (n) {
         case 0:
             for (i = 0; i < 4; i++) {

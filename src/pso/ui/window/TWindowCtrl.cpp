@@ -52,6 +52,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/TradeProposalCmd.h"
+#include "pso/object/base/EntityId.h"
 
 TWindowCtrl *TWindowCtrl::instance;
 u16 short_mail_flags;
@@ -188,7 +189,7 @@ TWindowCtrlPlayer *TWindowCtrl::get_window(s32 client_id) {
     if (client_id < 0) {
         return NULL;
     }
-    if (client_id >= 0xC) {
+    if (client_id >= CLIENT_SLOT_COUNT) {
         return NULL;
     }
     return instance->players[client_id];
@@ -255,7 +256,7 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
     com_card_window = NULL;
     trade_request = NULL;
     message_log = NULL;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         players[i] = NULL;
     }
     for (i = 0; i < 3; i++) {
@@ -421,7 +422,7 @@ void TWindowCtrl::update_window_visibility() {
             return;
         }
         current_target_id = TObjPlayer::get_current_target_id();
-        if ((TWindowCtrl::get_display_flag() != 0) || TWindowCtrl::has_player_active_menu(local_client_id) || TWindowCtrl::is_slot_suppressed(local_client_id) || has_client_short_list(local_client_id) || ((current_target_id != 0xffffU) && (current_target_id != local_client_id))) {
+        if ((TWindowCtrl::get_display_flag() != 0) || TWindowCtrl::has_player_active_menu(local_client_id) || TWindowCtrl::is_slot_suppressed(local_client_id) || has_client_short_list(local_client_id) || ((current_target_id != NO_ENTITY_ID) && (current_target_id != local_client_id))) {
             chat_window->update();
             return;
         }
@@ -584,7 +585,7 @@ void TWindowCtrl::append_message_all(const char *text) {
 
 void TWindowCtrl::append_message_all(const char *text, s32 mode) {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         TWindowCtrl::append_client_message(i, text, mode);
     }
 }
@@ -937,7 +938,7 @@ void TWindowCtrl::handle_recv_chat(TPlyGuildCardTag &tag, char *message) {
     if (TWindowCtrl::instance != NULL) {
         v = TWindowCtrl::instance->skip_name_prefix(message);
         key = tag.m_guildcard_number;
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             p = get_player_by_client_id(i);
             if (p != NULL && p->guild_card_tag.guildcard_number == key) {
                 break;

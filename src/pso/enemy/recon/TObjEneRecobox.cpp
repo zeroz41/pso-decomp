@@ -89,6 +89,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
 
@@ -409,7 +410,7 @@ void TObjEneRecobox::update_child_spawn() {
     id = alloc_child_id();
     set_index = this->set_index + (id - entity_id);
     VecCopy(&pos, get_position_ptr());
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         spawned_recons = recon_total;
         return;
     }
@@ -656,7 +657,7 @@ void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
             remove_tracked_id(live_recon_ids[i]);
             live_recons--;
             live_recon_ids[i] = live_recon_ids[live_recons];
-            live_recon_ids[live_recons] = 0xFFFF;
+            live_recon_ids[live_recons] = NO_ENTITY_ID;
             spawned_recons--;
             if (spawned_recons < 0) {
                 spawned_recons = 0;
@@ -672,7 +673,7 @@ void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {
             live_recons--;
             live_recon_ids[i] = live_recon_ids[live_recons];
-            live_recon_ids[live_recons] = 0xFFFF;
+            live_recon_ids[live_recons] = NO_ENTITY_ID;
             return;
         }
     }
@@ -708,7 +709,7 @@ s32 TObjEneRecobox::alloc_child_id() {
     s32 i;
     s32 v;
     for (i = 0; i < recon_total; i++) {
-        if (recon_id_slots[i] == 0xFFFF) {
+        if (recon_id_slots[i] == NO_ENTITY_ID) {
             v = (0, entity_id + i);
             slot = i;
             recon_id_slots[slot] = v + 1;
@@ -723,7 +724,7 @@ void TObjEneRecobox::remove_tracked_id(s32 id) {
     s32 i;
     for (i = 0; i < 30; i++) {
         if (recon_id_slots[i] == id) {
-            recon_id_slots[i] = 0xFFFF;
+            recon_id_slots[i] = NO_ENTITY_ID;
             return;
         }
     }

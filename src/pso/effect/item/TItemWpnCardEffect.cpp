@@ -28,6 +28,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 
@@ -78,7 +79,7 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *
 TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id) : TObject(parent) {
     hit_target.target = NULL;
     hit_target.body = 0;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     this->item_id = item_id;
     VecCopy(&this->direction, direction);
     VecCopy(&this->position, position);
@@ -98,7 +99,7 @@ void TItemWpnCardEffect::init() {
     rotation.x = 0;
     rotation.z = 0;
     normalize_vector(&direction);
-    if (target_id != 0xFFFF) {
+    if (target_id != NO_ENTITY_ID) {
         radius = hit_target.target->bodies[hit_target.body].radius;
         anchor_offset.x = direction.x * radius;
         anchor_offset.y = direction.y * radius;
@@ -179,7 +180,7 @@ void TItemWpnCardEffect::destroy_effect_objects() {
 }
 void TItemWpnCardEffect::anchor_card_effect() {
     CollisionBody *body;
-    if (target_id != 0xFFFF) {
+    if (target_id != NO_ENTITY_ID) {
         if (find_entity_by_id(target_id) != NULL) {
             body = &hit_target.target->bodies[hit_target.body];
             position.x = body->center.x - anchor_offset.x;

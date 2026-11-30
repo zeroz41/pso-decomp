@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/object/base/EntityId.h"
 
 void PlayerTechniqueState::set_tech_level(s16 count) {
     s16 clamped;
@@ -44,7 +45,7 @@ void PlayerTechniqueState::reset_slots() {
 
     target_count = 0;
     for (i = 0; i < 10; i++) {
-        set_target(i, 0xFFFF, 0);
+        set_target(i, NO_ENTITY_ID, 0);
     }
 }
 

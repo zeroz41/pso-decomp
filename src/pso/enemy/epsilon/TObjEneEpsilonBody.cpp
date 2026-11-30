@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TFireExplosion.h"
@@ -356,7 +357,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
         action_step = 0;
         action_timer = 0;
         fire_timer = 0;
-        target_player = 0xFFFF;
+        target_player = NO_ENTITY_ID;
         target_slot = 0;
         break;
     case 3:
@@ -382,18 +383,18 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             } else {
                 enemy_turn_and_move_on_ground(turn_step, move_speed);
             }
-            if (target_player != 0xFFFF) {
+            if (target_player != NO_ENTITY_ID) {
                 TObjPlayer *player = TObjPlayer::get_player_data(target_player);
                 if (TObjCollidable::is_valid_and_active(player)) {
                     if (check_path_obstructed(this, &player->body_center) == 1) {
                         action_timer = 0;
-                        target_player = 0xFFFF;
+                        target_player = NO_ENTITY_ID;
                     } else {
                         VecCopy(tgt, &player->position);
                     }
                 } else {
                     action_timer = 0;
-                    target_player = 0xFFFF;
+                    target_player = NO_ENTITY_ID;
                 }
             } else {
                 action_timer = 0;
@@ -409,7 +410,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             } else {
                 target_slot++;
                 target_player = select_slot_target(target_slot);
-                if (target_player != 0xFFFF) {
+                if (target_player != NO_ENTITY_ID) {
                     if (TObjCollidable::is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
                         VecCopy(d, &position);
                         d->y += 10.0f;
@@ -474,13 +475,13 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             fire_timer--;
             if (fire_timer <= 0) {
                 action_timer = 0;
-                target_player = 0xFFFF;
+                target_player = NO_ENTITY_ID;
             }
             break;
         default:
             flags &= ~0x100;
             action_timer = 0;
-            target_player = 0xFFFF;
+            target_player = NO_ENTITY_ID;
             break;
         }
         check_collisions();
@@ -1147,7 +1148,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
     TObjPlayer *player;
     f32 dist;
 
-    list[0].id = 0xFFFF;
+    list[0].id = NO_ENTITY_ID;
     list[0].distance_squared = 0.0f;
     n = 0;
     extra = is_confused();
@@ -1170,7 +1171,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
         if (n >= 4) break;
     }
     if (n <= 0) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     if (n >= 2) {
         for (i = 0; i < n - 1; i++) {
@@ -1345,7 +1346,7 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
         s32 strong;
         src->get_special_power();
         strong = 0;
-        if (src == NULL || src->get_entity_id() == 0xFFFF) {
+        if (src == NULL || src->get_entity_id() == NO_ENTITY_ID) {
             show_miss_popup(&position);
             return 0.0f;
         }

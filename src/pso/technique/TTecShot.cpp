@@ -15,6 +15,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 void TTecShot::check_technique_projectile_wall_hit() {
     Vec to;
@@ -124,7 +125,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     s32 yaw;
     Vec *from = pos;
     Vec *to = target;
-    this->sourceId = 0xFFFF;
+    this->sourceId = NO_ENTITY_ID;
     dx = to->x - from->x;
     dz = to->z - from->z;
     dy = to->y - from->y;
@@ -189,7 +190,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
 // The facing form: the technique starts at `pos` and flies along the y angle
 // `angle` instead of towards a target point.
 TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect() {
-    this->sourceId = 0xFFFF;
+    this->sourceId = NO_ENTITY_ID;
     this->position.x = pos->x;
     this->position.y = pos->y;
     this->position.z = pos->z;

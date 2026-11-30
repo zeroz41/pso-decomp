@@ -71,6 +71,7 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/object/base/EntityId.h"
 
 player_stats *grass_base_stats;
 AttackParams **grass_attack_params;  // the three attack parameter sets
@@ -128,7 +129,7 @@ void TObjGrass::init_from_table_entry(s32 i) {
 }
 void TObjGrass::clear_hit_targets() {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         hit_targets[i] = NULL;
     }
 }
@@ -268,7 +269,7 @@ void TObjGrass::run_task() {
     } else if (client < 0x4000U) {
         this->target = get_enemy_entity(client);
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     mode = this->mode;
@@ -397,13 +398,13 @@ void TObjGrass::refresh_target() {
     u16 tid;
     if (this->is_actor_cadence_frame(0x1E)) {
         if (this->fading_in == 1) {
-            this->targetId = 0xFFFFU;
+            this->targetId = NO_ENTITY_ID;
             this->target = NULL;
             return;
         }
         if (this->test_actor_flags(0x10)) {
             i = 0;
-            best_id = 0xFFFF;
+            best_id = NO_ENTITY_ID;
             Vec v = grass_zero_vector;
             best = this->movementParameters->search_range * this->movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -412,7 +413,7 @@ void TObjGrass::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != this->entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != this->entity_id && !(p->actorFlags & 0x02000800)) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -705,7 +706,7 @@ void TObjGrass::update_chase_target() {
             dist = horizontal_distance_squared(&move_destination, &body_center);
             r = speed + bodies->radius;
             if (dist < r * r) {
-                if (targetId == 0xFFFF) {
+                if (targetId == NO_ENTITY_ID) {
                     target = NULL;
                 } else {
                     phase = 0;
@@ -734,7 +735,7 @@ s32 TObjGrass::is_target_in_attack_range() {
     f32 r;
     TObjChara *tgt;
     s32 i;
-    u16 kind;
+    u16 target_id;
     Vec v;
 
     tgt = this->target;
@@ -750,8 +751,8 @@ s32 TObjGrass::is_target_in_attack_range() {
     } else {
         r = (1e+01f);
     }
-    kind = ((TObjBase *)(t))->get_entity_id();
-    if (kind < 0x1000) {
+    target_id = ((TObjBase *)(t))->get_entity_id();
+    if (target_id < FIRST_ENEMY_ID) {
         t = this->target;
         if (((TObjPlayer *)t)->check_player_flag1() == 1 || (enable_v2_features == 1 && t->test_actor_flags(0x20))) {
             T318 = TBL[0];
@@ -766,7 +767,7 @@ s32 TObjGrass::is_target_in_attack_range() {
                 BIND(i)
             }
         }
-    } else if (kind < 0x4000) {
+    } else if (target_id < FIRST_OBJECT_ID) {
         T318 = TBL[0];
         if (IN_RANGE()) {
             BIND(0)
@@ -913,7 +914,7 @@ void TObjGrass::update_swing_attack() {
 #pragma push
 #pragma opt_common_subs off
 void TObjGrass::update_charge_attack() {
-    if (this->targetId < 0x1000) {
+    if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             this->target = p;
@@ -921,12 +922,12 @@ void TObjGrass::update_charge_attack() {
             this->target = NULL;
         }
     } else {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x40000);
     if (this->target == NULL) {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->clear_actor_flags(0x4202000);
         this->timer = 0;
         return;
@@ -971,7 +972,7 @@ void TObjGrass::update_charge_attack() {
                     play_sound_effect(this->remap_sound_for_area(0x4003A806), &this->position, 0, 0);
                     play_effect_if_v2(-0x200);
                 } else {
-                    if (this->targetId == 0xFFFF) {
+                    if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
                         this->phase = 2;
@@ -1002,14 +1003,14 @@ void TObjGrass::update_charge_attack() {
         this->clear_player_status_flag(0, 0x80);
         this->play_speed = (2.0f) * this->action_table[this->requested_action].speed;
         this->advance_animation();
-        for (i = 0; i < 12; i++) {
-            k = i * 4 + 0x3D4;
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+            k = i * 4 + 980;
             if (this->hit_targets[i] == NULL) {
                 TObjChara *p = TObjPlayer::get_player_data(i);
                 if (p == NULL) {
                     break;
                 }
-                if ((u16)p->get_entity_id() >= 0x1000) {
+                if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (obj_is_hit_receivable(p) && this->find_actor_body_contact(p, (f32)((1e+04f))) != 0 &&
@@ -1036,12 +1037,12 @@ void TObjGrass::update_charge_attack() {
             enemy_set_heading_velocity(spd, this, this->rotation.y);
             move_with_wall_slide(this);
             d2 = horizontal_distance_squared(&this->move_destination, &this->body_center);
-            if (this->targetId == 0xFFFF) {
+            if (this->targetId == NO_ENTITY_ID) {
                 this->lost_target_frames++;
             }
             t = spd + this->bodies->radius;
-            if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 || (1.5e+02f) < (f32)this->lost_target_frames) {
-                if (this->targetId == 0xFFFF) {
+            if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 || 150.0f < (f32)this->lost_target_frames) {
+                if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
                     this->phase = 2;
@@ -1081,7 +1082,7 @@ void TObjGrass::update_charge_attack() {
         if (this->timer < 0) {
             this->clear_actor_flags(0x200000);
             this->timer = 0;
-            this->targetId = 0xFFFF;
+            this->targetId = NO_ENTITY_ID;
             this->target = NULL;
         }
         break;
@@ -1095,7 +1096,7 @@ void TObjGrass::update_web_attack() {
     Vec v;
     Vec v2;
     Angle3 ang;
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
@@ -1103,7 +1104,7 @@ void TObjGrass::update_web_attack() {
             target = NULL;
         }
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     clear_actor_flags(0x4040000);

@@ -45,6 +45,7 @@
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/object/base/EntityId.h"
 
 
 extern "C" {
@@ -746,7 +747,7 @@ s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
     TObjCollidable *e;
     Vec tmp;
 
-    if (speaker_id == 0xFFFF) {
+    if (speaker_id == NO_ENTITY_ID) {
         return 0;
     }
     e = find_entity_by_id(speaker_id);

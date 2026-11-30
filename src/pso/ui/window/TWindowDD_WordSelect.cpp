@@ -32,6 +32,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/system/ToUpperLatin1.h"
 #include "pso/ui/window/TWindowDD_WordSelect.h"
+#include "pso/object/base/EntityId.h"
 
 
 s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
@@ -1674,7 +1675,7 @@ void TWindowDD::build_player_word_lists() {
     n = 0;
     list = word_select_lists[2].values;
     list[n++] = 0x2c7;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         player = get_player_by_client_id(i);
         if (player != NULL) {
             strncpy(player_name_buffers[i], player->appearance.name, 0x18);

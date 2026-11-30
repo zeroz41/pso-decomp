@@ -16,6 +16,7 @@
 #include "pso/system/vector.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemEffNeedleBase::class_name = "TItemEffNeedleBase";
 const char *TItemEffNeedle::class_name = "TItemEffNeedle";
@@ -82,7 +83,7 @@ void TItemEffNeedleBase::render() {
 }
 
 void spawn_target_needle(TObject *parent, TItemEquipBase *weapon, u16 target_id, s32 body_index) {
-    if (target_id != 0xFFFF && weapon != NULL) {
+    if (target_id != NO_ENTITY_ID && weapon != NULL) {
         TItemEffNeedle *needle = new TItemEffNeedle(parent, weapon, target_id, body_index);
         if (needle != NULL) {
             needle->model = weapon->second_model;

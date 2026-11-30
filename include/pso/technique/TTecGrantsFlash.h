@@ -13,7 +13,7 @@ public:
     virtual ~TTecGrantsFlash();
     virtual void render();
     virtual void run_task();
-    u16 owner_id;     // find_entity_by_id'd each frame; 0xFFFF = no owner, use pos
+    u16 owner_id;     // find_entity_by_id'd each frame; NO_ENTITY_ID = no owner, use pos
     Vec position;     // the owner's position, copied each frame
     Vec scale;        // approaches 1.2 at scale_rate
     NJS_ARGB color;   // fades to zero; the flash ends once alpha reaches 0

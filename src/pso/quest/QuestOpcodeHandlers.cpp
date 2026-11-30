@@ -163,6 +163,7 @@
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoorBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01, 0x52802, 0x53703, 0x53704, 0x53705,
@@ -1483,7 +1484,7 @@ void qst_op_chat_bubble(void) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL) {
             win = player->get_entity_id();
-            if (win < 0x4000) {
+            if (win < FIRST_OBJECT_ID) {
                 v = get_npc_object_number(static_cast<TObjNpcBase *>(player));
             } else {
                 v = get_field_d4(player);
@@ -3290,7 +3291,7 @@ void qst_op_get_player_proximity(u8 regs, u8 dst) {
     self = get_player_by_client_id(idx);
     if (self != NULL) {
         field = self->get_floor();
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             if (i != idx) {
                 other = get_player_by_client_id(i);
                 if (other != NULL && field == other->get_floor() &&
@@ -3671,7 +3672,7 @@ void qst_op_clear_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.unused1 = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3684,7 +3685,7 @@ void qst_op_set_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.unused1 = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3992,7 +3993,7 @@ void qst_op_update_switch_flag(s32 regs) {
     G_SwitchStateChanged_6x05 pkt;
     pkt.init();
     pkt.unused1 = 0;
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.switch_id = qst_registers[(u8)regs++].i;
     pkt.floor = qst_registers[(u8)regs++].i;
     pkt.flags = qst_registers[(u8)regs].i;
@@ -5224,7 +5225,7 @@ void qst_op_mesend(void) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL) {
             f = p->get_entity_id();
-            if (f < 0x4000) {
+            if (f < FIRST_OBJECT_ID) {
                 v = get_npc_object_number(static_cast<TObjNpcBase *>(p));
             } else {
                 v = get_field_d4(p);
@@ -5355,7 +5356,7 @@ void qst_op_message(void) {
             if (actor != NULL) {
                 s32 identity = actor->get_entity_id();
                 s32 entity;
-                if (identity < 0x4000) {
+                if (identity < FIRST_OBJECT_ID) {
                     entity = get_npc_object_number(static_cast<TObjNpcBase *>(actor));
                 } else {
                     entity = get_field_d4(actor);

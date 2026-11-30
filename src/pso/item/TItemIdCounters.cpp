@@ -25,6 +25,7 @@
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/item/item_create.h"
 #include "pso/item/item_pmt.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -280,7 +281,7 @@ void reset_item_id_counters() {
     if (item_sync_counter_table == NULL || item_id_counter_table == NULL) {
         return;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         item_sync_counter_table[i] = (i << 21) + 0x10000;
         item_id_counter_table[i] = (i << 21) + 0x10010000;
     }

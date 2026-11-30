@@ -34,6 +34,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/object/base/EntityId.h"
 
 
 __declspec(section ".data") const char *bm_eff_ice_model_names[3] = { "ice_break_root.gj", "ice_root.gj", NULL };
@@ -187,7 +188,7 @@ void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration
 
     if (is_current_area_item_enabled() && (chara != NULL)) {
         entity_id = chara->get_entity_id();
-        if ((entity_id != 0xFFFF) && (entity_id < 0x4000U)) {
+        if ((entity_id != NO_ENTITY_ID) && (entity_id < 0x4000U)) {
             new TObjFreezeShell(chara, body, duration);
         }
     }

@@ -42,6 +42,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/object/base/EntityId.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
 // The variant's movement block (dispatch_shared_handler_a of re2_flower_param_ids), set by the constructor.
@@ -513,16 +514,16 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         break;
     case 0:
         advance_animation();
-        idx = 0xFFFF;
-        if (tick_period_counter(this, &retarget_counter, 0x14) != 0) {
+        idx = NO_ENTITY_ID;
+        if (tick_period_counter(this, &retarget_counter, 20) != 0) {
             if (destination_distance > re2_flower_retarget_margin) {
                 if (is_confused()) {
                     idx = enemy_nearest_visible_enemy(destination_distance - re2_flower_retarget_margin);
                 }
-                if (idx == 0xFFFF) {
+                if (idx == NO_ENTITY_ID) {
                     idx = enemy_find_nearest_player_in_range(destination_distance - re2_flower_retarget_margin);
                 }
-                if (idx != 0xFFFF) {
+                if (idx != NO_ENTITY_ID) {
                     enemy_set_target_id(idx);
                 }
             }

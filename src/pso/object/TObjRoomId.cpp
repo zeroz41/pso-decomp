@@ -19,6 +19,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include "pso/render/gjSystem.h"
+#include "pso/object/base/EntityId.h"
 
 
 // The class name, then the direction run_task rotates by the object's yaw into normal, the plane
@@ -139,8 +140,8 @@ void set_player_room_control_flag(TObjPlayer *player) {
 
 u16 get_entity_id_kind(u16 entity_id) {
     u16 r;
-    if (entity_id == 0xFFFF) {
-        r = 0xFFFF;
+    if (entity_id == NO_ENTITY_ID) {
+        r = NO_ENTITY_ID;
     } else {
         r = entity_id & 0x5000;
     }

@@ -22,6 +22,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/object/base/EntityId.h"
 
 // Eye offsets behind the actor that init_pose and reset_to_actor turn by its facing.
 __declspec(section ".rodata") Vec follow_camera_init_eye_offset = { 0.0f, 0.0f, 45.42f };
@@ -54,7 +55,7 @@ Vec follow_camera_default_eye_offsets[2] = {
 
 void reset_camera_to_local_player() {
     camera_override_flags = 0;
-    camera_override_client_id = 0xFFFF;
+    camera_override_client_id = NO_ENTITY_ID;
     reset_cameras_to_actor(get_player_by_client_id(local_client_id), 0);
 }
 
@@ -381,7 +382,7 @@ void TCameraFollow::update_follow_motion_state() {
                 rate = (follow & 4) ? 2 : 5;
                 locked_on = 0;
                 cursor = this->actor->lock_on_cursor;
-                if ((cursor != NULL) && (cursor->nearest_target.published_target_id != 0xFFFF) && (cursor->nearest_target.published_target_dist <= 4900.0f)) {
+                if ((cursor != NULL) && (cursor->nearest_target.published_target_id != NO_ENTITY_ID) && (cursor->nearest_target.published_target_dist <= 4900.0f)) {
                     locked_on = 1;
                 }
                 if (locked_on == 0) {
@@ -739,7 +740,7 @@ TCameraFollow::~TCameraFollow() {
 TCameraFollow::TCameraFollow() {
     s32 i;
     camera_override_flags = 0;
-    camera_override_client_id = 0xFFFF;
+    camera_override_client_id = NO_ENTITY_ID;
     follow_flags = 0;
     idle_frames = 0;
     motion_state = 0;
@@ -791,4 +792,4 @@ Vec camera_override_position = { 0.0f, 0.0f, 0.0f };
 Vec camera_fixed_target_position = { 0.0f, 0.0f, 0.0f };
 
 
-u16 camera_override_client_id = 0xFFFF;
+u16 camera_override_client_id = NO_ENTITY_ID;

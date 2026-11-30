@@ -71,6 +71,7 @@
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/player/PlayerCharDataEntry.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 void PlayerSubObjectSlots::set_score(s32 v) { score = v; }
 
@@ -718,8 +719,8 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
 
 void init_char_slots(void) {
     battle_mode_data_ptr = 0;
-    battle_frame_rate = get_video_standard() == 1 ? 0x19 : 0x1E;
-    lobby_char_slot_array = new PlayerCharDataEntry[12];
+    battle_frame_rate = get_video_standard() == 1 ? 25 : 30;
+    lobby_char_slot_array = new PlayerCharDataEntry[CLIENT_SLOT_COUNT];
     TBattleProximitySound::clear_battle_proximity_sound();
     clear_battle_player_ready_flags();
     battle_ctrl_default_value = 1;
@@ -890,9 +891,9 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
         }
     }
     for (i = 0; i < n - 1; i++) {
-        if (duel_result_table[i].client_id != 0xFFFF) {
+        if (duel_result_table[i].client_id != NO_ENTITY_ID) {
             for (j = i + 1; j < n; j++) {
-                if (duel_result_table[j].client_id != 0xFFFF && duel_result_table[i].score < duel_result_table[j].score) {
+                if (duel_result_table[j].client_id != NO_ENTITY_ID && duel_result_table[i].score < duel_result_table[j].score) {
                     BattleRanking tmp = duel_result_table[i];
                     copy_battle_ranking(&duel_result_table[i], &duel_result_table[j]);
                     copy_battle_ranking(&duel_result_table[j], &tmp);

@@ -58,6 +58,7 @@
 #include "pso/technique/TechniqueRingwaveList.h"
 #include "pso/network/client_id.h"
 #include "pso/render/gjSystem.h"
+#include "pso/object/base/EntityId.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.
@@ -133,7 +134,7 @@ BmlResource *technique_effect_bml;
 NJS_TEXLIST *technique_texture_list;
 
 #define ONE_SLOT()                                                                       \
-    if (c->target_records.get_record(0)->get_entity_id() != 0xFFFF) { \
+    if (c->target_records.get_record(0)->get_entity_id() != NO_ENTITY_ID) { \
         slots->set_target(0,                                                \
             c->target_records.get_record(0)->get_entity_id(),           \
             c->target_records.get_record(0)->get_part());           \
@@ -143,7 +144,7 @@ NJS_TEXLIST *technique_texture_list;
 #define COLLECT_TARGETS()                                              \
     list.count = 0;                                                     \
     for (i = 0; i < n; i++) {                                           \
-        if (targets == NULL || targets->entity_id == 0xFFFF) {                 \
+        if (targets == NULL || targets->entity_id == NO_ENTITY_ID) {                 \
             break;                                                      \
         }                                                               \
         list.records[i].id = targets->entity_id;                               \
@@ -152,7 +153,7 @@ NJS_TEXLIST *technique_texture_list;
     }                                                                   \
     list.count = n;
 #define AIM_AT_TARGET()                                                  \
-    if (targets->entity_id == 0xFFFF) {                                        \
+    if (targets->entity_id == NO_ENTITY_ID) {                                        \
         return;                                                         \
     }                                                                   \
     ent = find_entity_by_id(targets->entity_id);                               \
@@ -613,7 +614,7 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         int n = 0;
         int i;
         for (i = 0; i < c->target_records.get_count(); i++) {
-            if (c->target_records.get_record(n)->get_entity_id() != 0xFFFF) {
+            if (c->target_records.get_record(n)->get_entity_id() != NO_ENTITY_ID) {
                 slots->set_target(n,
                     c->target_records.get_record(n)->get_entity_id(),
                     c->target_records.get_record(n)->get_part());

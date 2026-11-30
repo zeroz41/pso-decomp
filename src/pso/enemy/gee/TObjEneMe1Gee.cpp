@@ -60,6 +60,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 extern "C" {
@@ -277,7 +278,7 @@ void TObjEneMe1Gee::init_state() {
         this->leader_id = this->leader->get_entity_id();
         return;
     }
-    this->leader_id = 0xFFFF;
+    this->leader_id = NO_ENTITY_ID;
 }
 #pragma pop
 TObjEneMe1Gee::~TObjEneMe1Gee() {

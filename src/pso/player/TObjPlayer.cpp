@@ -13,6 +13,7 @@
 #include "pso/player/PlayerSyncRecord.h"
 #include "pso/player/PlayerHoldPacket.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/object/base/EntityId.h"
 // Built with -inline off,deferred (configure.py): CodeWarrior emits deferred functions
 // last to first, so they are defined here from the highest address down.
 #include "pso/ui/window/TWindowReturnCity.h"
@@ -176,10 +177,10 @@ s32 lbl_805D5D7C;
 PlayerModelJointMatrices *TObjPlayer::shared_model_buffer;
 PlayerJointMatrixSet *TObjPlayer::player_shared_buffer_base;
 u32 shared_state_flags[2];
-ArrivalOverride player_arrival_overrides[12];
-TObjPlayer *player_slot_table[12];
+ArrivalOverride player_arrival_overrides[CLIENT_SLOT_COUNT];
+TObjPlayer *player_slot_table[CLIENT_SLOT_COUNT];
 LobbyRuleSettings lobby_rule_settings;
-PlayerCharDataEntry TObjPlayer::char_data_array[12];
+PlayerCharDataEntry TObjPlayer::char_data_array[CLIENT_SLOT_COUNT];
 
 void init_player_shared() { TObjPlayer::alloc_shared_buffers(); TLobby::set_player_count(0); TObjPlayer::set_shared_count(1); TObjPlayer::set_shared_flag(0); lbl_805D5D7C = 0; alloc_player_motion_directory(); load_player_motion_data(); copy_player_motion_directory(); upload_player_motion_data(); free_player_motion_archive(); load_target_cursor_models(); load_player_footstamp(); reset_client_quest_slot_table(); shared_state_flags[0] = 0; }
 
@@ -187,10 +188,10 @@ void finalize_player_shared() { TLobby::set_player_count(0); TObjPlayer::set_sha
 
 void TObjPlayer::alloc_shared_buffers() {
     if (shared_model_buffer == NULL) {
-        shared_model_buffer = new PlayerModelJointMatrices[12];
+        shared_model_buffer = new PlayerModelJointMatrices[CLIENT_SLOT_COUNT];
     }
     if (player_shared_buffer_base == NULL) {
-        player_shared_buffer_base = new PlayerJointMatrixSet[12];
+        player_shared_buffer_base = new PlayerJointMatrixSet[CLIENT_SLOT_COUNT];
     }
     if (shared_photon_blast_state == NULL) {
         shared_photon_blast_state = new PhotonBlastRegistry();
@@ -255,7 +256,7 @@ void TObjPlayer::refresh_player_lobby_headers() {
         }
         client++;
         entry++;
-    } while (client < 12);
+    } while (client < CLIENT_SLOT_COUNT);
 }
 
 void TObjPlayer::create_active_players() {
@@ -269,7 +270,7 @@ void TObjPlayer::create_active_players() {
         }
         slot++;
         entry++;
-    } while (slot < 12);
+    } while (slot < CLIENT_SLOT_COUNT);
 }
 
 // C linkage: TObjPlayer_801BC194.cpp declares it unmangled.
@@ -902,7 +903,7 @@ void TObjPlayer::send_respawn_position() {
         if (obj->check_value_equals(TObjPlayerSet::class_name) && obj->set_params[0] == 0) {
             f32 range = player_lock_range_sq;
             ok = 1;
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
                 if (i != (u16)this->get_entity_id()) {
                     TObjPlayer *p = get_player_by_client_id(i);
                     if (p != NULL && horizontal_distance_squared(&obj->position, &p->position) < range) {
@@ -1542,10 +1543,10 @@ void handle_6xAE_set_animation_state(G_SetAnimationState_6xAE *command) {
 }
 
 TObjPlayer *get_player_by_client_id(s32 client) {
-    if (client == 0xFFFF) {
+    if (client == NO_ENTITY_ID) {
         return 0;
     }
-    if (client < 0 || client >= 12) {
+    if (client < 0 || client >= CLIENT_SLOT_COUNT) {
         return 0;
     }
     return player_slot_table[client];
@@ -1557,7 +1558,7 @@ s32 TObjPlayer::register_player_slot() {
         delete previous;
     }
     player_slot_table[(u16)this->get_entity_id()] = this;
-    return register_entity_by_id(this) == (u16)0xFFFF ? 1 : 0;
+    return register_entity_by_id(this) == (u16)NO_ENTITY_ID ? 1 : 0;
 }
 
 void TObjPlayer::set_action_state(s16 state, s16 animation_number) {
@@ -1987,7 +1988,7 @@ s32 TObjPlayer::update_target_lock() {
     lock_target_distance_sq = this->lock_on_cursor->nearest_target.get_published_target_dist();
     this->lock_on_cursor->nearest_target.get_candidate_part_index();
     if (!(this->actorFlags & 0x100000)) {
-        if (lock_target_id == 0xFFFF) {
+        if (lock_target_id == NO_ENTITY_ID) {
             return 0;
         }
         if ((target = (TObjPlayer *)find_entity_by_id(lock_target_id)) == NULL) {
@@ -1998,7 +1999,7 @@ s32 TObjPlayer::update_target_lock() {
             return 1;
         }
     } else {
-        if (lock_target_id == 0xFFFF) {
+        if (lock_target_id == NO_ENTITY_ID) {
             this->actorFlags = (s32) (this->actorFlags & 0xFFEFFFFF);
             return 0;
         }
@@ -3419,7 +3420,7 @@ void TObjPlayer::select_contextual_pickup_action() {
     if (obj != NULL) {
         cursor = &obj->selection.target;
         type = 0;
-        if (cursor->get_entity_id() != 0xFFFF) {
+        if (cursor->get_entity_id() != NO_ENTITY_ID) {
             ent = find_entity_by_id(cursor->get_entity_id());
             if (ent != 0) {
                 type = ent->get_cursor_action();
@@ -3776,7 +3777,7 @@ s32 TObjPlayer::is_outside_movement_hold(f32 *pos) {
 
 PlayerSyncRecord::PlayerSyncRecord() {
     s32 i;
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     room_id = 0;
     game_flags = 0;
     position.x = position.y = position.z = player_zero;
@@ -3902,7 +3903,7 @@ void submit_target_to_player_cursor(TObjCollidable *target, s32 id) {
     s32 i;
     TObjPlayer *player;
     LockOnActionSlot *entry;
-    if (target == NULL || (u16)id == 0xFFFF || (u16)id >= 0x1000) {
+    if (target == NULL || (u16)id == NO_ENTITY_ID || (u16)id >= FIRST_ENEMY_ID) {
         return;
     }
     player = (TObjPlayer *)get_player_by_client_id((u16)id);
@@ -3943,11 +3944,11 @@ u16 TObjPlayer::get_battle_ctrl_id(u16 client) {
 
     player = (TObjPlayer *)get_player_by_client_id(client);
     if (player == NULL) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     cursor = player->lock_on_cursor;
     if (cursor == NULL) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     return cursor->selection.target.get_entity_id();
 }
@@ -3972,7 +3973,7 @@ s32 TObjPlayer::is_target_valid() {
     if (this->lock_on_cursor == NULL) {
         return 0;
     }
-    if (((u16) this->interactor != 0xFFFF) || is_controls_locked() || !this->lock_on_cursor->is_cursor_clear() || this->is_hold_flag_set() || !test_action_mask(0x1E)) {
+    if (((u16) this->interactor != NO_ENTITY_ID) || is_controls_locked() || !this->lock_on_cursor->is_cursor_clear() || this->is_hold_flag_set() || !test_action_mask(0x1E)) {
         return 0;
     }
     return 1;
@@ -3982,7 +3983,7 @@ void TObjPlayer::update_target() {
     u16 current_target_id;
 
     current_target_id = TObjPlayer::get_current_target_id();
-    if ((current_target_id == 0xFFFF) || (current_target_id == this->get_entity_id())) {
+    if ((current_target_id == NO_ENTITY_ID) || (current_target_id == this->get_entity_id())) {
         this->photon_blast_gauge.reset_targets();
         return;
     }
@@ -4399,7 +4400,7 @@ s32 TObjPlayer::can_use_item(TItem *item) {
                 if (slot == NULL) {
                     return 0;
                 }
-                if (slot->target_records.get_record(0)->get_entity_id() == 0xFFFF) {
+                if (slot->target_records.get_record(0)->get_entity_id() == NO_ENTITY_ID) {
                     return 0;
                 }
             }
@@ -4498,7 +4499,7 @@ void TObjPlayer::stop_battle() { this->set_return_destination(0); }
 void complete_deferred_player_death(TDeathTintFade *fade) {
     u8 lvl;
     s16 aim;
-    u16 room;
+    u16 attacker_kind;
     TObjPlayer *p;
     p = get_player_by_client_id(fade->get_viewport_index());
     if (p == NULL) {
@@ -4519,11 +4520,11 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         }
         p->send_respawn_position();
         aim = lobby_rule_settings.get_death_level_up();
-        room = get_entity_id_kind(p->get_attacker_id());
-        if (aim != 0 && (room == 0 || room == 0x1000)) {
+        attacker_kind = get_entity_id_kind(p->get_attacker_id());
+        if (aim != 0 && (attacker_kind == FIRST_PLAYER_ID || attacker_kind == FIRST_ENEMY_ID)) {
             p->update_aim_angle(aim);
         }
-        if ((lvl = (u8)lobby_rule_settings.get_death_tech_level_up()) != 0 && (room == 0 || room == 0x1000)) {
+        if ((lvl = (u8)lobby_rule_settings.get_death_tech_level_up()) != 0 && (attacker_kind == FIRST_PLAYER_ID || attacker_kind == FIRST_ENEMY_ID)) {
             p->send_level_up_all_techniques(lvl);
         }
         p->reset_pose();
@@ -5134,7 +5135,7 @@ void TObjPlayer::for_each_player_slot(void (*callback)(TObjPlayer *)) {
     s32 i;
     TObjPlayer **p;
     p = player_slot_table;
-    for (i = 0; i < 12; i++, p++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++, p++) {
         if (*p != NULL) {
             callback(*p);
         }
@@ -5159,7 +5160,7 @@ void TObjPlayer::foreach_player(void (*callback)(TObjPlayer *)) {
         }
         i += 1;
         slot += 1;
-    } while (i < 0xC);
+    } while (i < CLIENT_SLOT_COUNT);
 }
 
 s32 TObjPlayer::is_item_area_enabled_here() { return is_item_area_enabled(this->get_area()); }
@@ -5496,7 +5497,7 @@ void apply_battle_rules_to_players() {
     TItem *weapon;
     s8 lv;
     q = &lobby_rule_settings;
-    for (i = 0; i < 0xC; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = (TObjPlayer *)get_player_by_client_id(i);
         if (p == NULL) {
             continue;
@@ -5618,21 +5619,21 @@ s32 TObjPlayer::check_switch_available(s32 item_id) {
 }
 
 void recreate_all_players(void) {
-    TObjPlayer *players[12];
+    TObjPlayer *players[CLIENT_SLOT_COUNT];
     s32 i;
     TObjPlayer *p;
     shared_state_flags[0] |= 1;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         players[i] = NULL;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             players[i] = p;
             delete p;
         }
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         if (players[i] != NULL) {
             TObjPlayer::create_player_instance((u16)i, &lobby_char_slot_array[i]);
             TWindowCtrl::enable_client_main_menu(i);
@@ -5645,7 +5646,7 @@ s32 count_members() {
     TObjPlayer **p = player_slot_table;
     s32 n = 0;
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         if (*p) {
             n++;
         }

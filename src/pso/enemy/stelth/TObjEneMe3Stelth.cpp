@@ -82,6 +82,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/frontend/TAdEnterPasswordGC.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -2045,8 +2046,8 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     return result;
 }
 f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32) {
-    if (stealthed == 1 && source->get_entity_id() < 0x1000 && random_ratio() <= stealth_off_chance) {
-        transition_enemy_state(0x12);
+    if (stealthed == 1 && source->get_entity_id() < FIRST_ENEMY_ID && random_ratio() <= stealth_off_chance) {
+        transition_enemy_state(18);
     } else if (mode == 2) {
         transition_enemy_state(6);
     }

@@ -16,6 +16,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 const char *dark_gun_center_name = "TObjEneDarkGunCenter";
 
@@ -195,7 +196,7 @@ void TObjEneDarkGunCenter::run_task() {
     case 0:
         if (is_actor_cadence_frame(0x1e)) {
             id = find_nearest_visible_player(this, NULL, 1000.0f);
-            if (id != 0xFFFF) {
+            if (id != NO_ENTITY_ID) {
                 target = get_player_by_client_id(id);
                 ang = (s32)(10430.38043493439 * atan2_float(target->position.z - position.z,
                                                             target->position.x - position.x)) + 0x4000;
@@ -228,7 +229,7 @@ void TObjEneDarkGunCenter::run_task() {
         }
         break;
     case 3:
-        if (find_nearest_visible_player(this, NULL, 1000.0f) != 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 1000.0f) != NO_ENTITY_ID) {
             move_gunners();
             select_death_gunner();
         } else {

@@ -17,6 +17,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TTecPlayerInfluence::class_name = "TTecPlayerInfluence";
 
@@ -27,7 +28,7 @@ void TTecPlayerInfluence::apply_to_player(TObjPlayer *) {  }
 
 TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) : TEffect() {
   m_name = class_name;
-  sourceId = 0xFFFF;
+  sourceId = NO_ENTITY_ID;
   VecCopy(&position, pos);
   if (level < 0)
   {

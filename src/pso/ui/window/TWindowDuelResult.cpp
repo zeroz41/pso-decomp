@@ -19,6 +19,7 @@
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -149,7 +150,7 @@ void TWindowDuelResult::build_ranking_page() {
     none = 1;
     e = get_battle_rankings();
     for (i = 0; i < 4; i++, e++) {
-        player = (e->client_id == 0xFFFF) ? NULL : get_player_by_client_id(e->client_id);
+        player = (e->client_id == NO_ENTITY_ID) ? NULL : get_player_by_client_id(e->client_id);
         if (player != NULL && e->place != 0) {
             none = 0;
         }
@@ -160,7 +161,7 @@ void TWindowDuelResult::build_ranking_page() {
         b = (WindowTextEntry *)get_array_entry(i * 4 + 2);
         c = (WindowTextEntry *)get_array_entry(i * 4 + 3);
         d = (WindowTextEntry *)get_array_entry(i * 4 + 4);
-        player = (e->client_id == 0xFFFF) ? NULL : get_player_by_client_id(e->client_id);
+        player = (e->client_id == NO_ENTITY_ID) ? NULL : get_player_by_client_id(e->client_id);
         if (player == NULL) {
             a->flags |= 2;
             b->flags |= 2;

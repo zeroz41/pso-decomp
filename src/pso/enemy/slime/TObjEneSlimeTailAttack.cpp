@@ -2,6 +2,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResourceDescriptor.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -530,7 +531,7 @@ void TObjEneSlimeOne::initialize_slime_instance_state() {
     }
     this->animation = new SlimeAnimationState(this);
     this->particle = NULL;
-    this->target_client_id = 0xFFFF;
+    this->target_client_id = NO_ENTITY_ID;
     this->copy_position();
 }
 
@@ -680,7 +681,7 @@ void TObjEneSlimeOne::init_state() { project_to_ground(); this->draw_offset_y = 
 
 void TObjEneSlimeOne::update_wait_search() {
     if (--this->state_timer <= 0) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) == 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->search_count >= 5) {
                 position.x = home_position.x;
                 position.z = home_position.z;
@@ -718,7 +719,7 @@ void TObjEneSlimeOne::update_grow() {
         this->alpha = (f32) (2.0f * progress);
     }
     if ((this->state_value += 0.033333335f) > 1.0f) {
-        if (find_nearest_visible_player(this, 0, 200.0f) != 0xFFFF) {
+        if (find_nearest_visible_player(this, 0, 200.0f) != NO_ENTITY_ID) {
             this->set_state(3);
         } else {
             this->set_state(2);
@@ -756,8 +757,8 @@ void TObjEneSlimeOne::update_shrink() {
 }
 void TObjEneSlimeOne::enter_slide() {
     s32 angle;
-    this->move_speed = (f32) 0.0f;
-    if (find_nearest_visible_player(this, &movement_direction, 200.0f) == 0xFFFF) {
+    this->move_speed = 0.0f;
+    if (find_nearest_visible_player(this, &movement_direction, 200.0f) == NO_ENTITY_ID) {
         this->set_state(2);
         return;
     }
@@ -813,7 +814,7 @@ void TObjEneSlimeOne::update_slide() {
         VecCopy(&position, &prev_position);
     }
     if (state_value <= 0.0f && 0.0f == move_speed) {
-        if (find_nearest_visible_player(this, &to_player, 50.0f) != 0xFFFF && vector_length(&to_player) > 15.0f) {
+        if (find_nearest_visible_player(this, &to_player, 50.0f) != NO_ENTITY_ID && vector_length(&to_player) > 15.0f) {
             set_state(4);
         } else {
             set_state(3);
@@ -883,7 +884,7 @@ void TObjEneSlimeOne::update_scan() {
         f = 0.0f;
     }
     this->rotation.y = f * (f32)this->turn_speed + (f32)this->rotation.y;
-    if (this->target_client_id == 0xFFFF) {
+    if (this->target_client_id == NO_ENTITY_ID) {
         r = find_nearest_visible_player(this, &to_player, 162.5f);
         if (r != 0xFFFF &&
             angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(to_player.x, to_player.z))) < 0x1C71) {
@@ -895,7 +896,7 @@ void TObjEneSlimeOne::update_scan() {
     if (this->motion_phase <= 0) {
         n = (f32)get_bml_motion(model_archive, 10)->nbFrame / 0.5f;
         this->motion_phase = 0;
-        if (this->target_client_id != 0xFFFF) {
+        if (this->target_client_id != NO_ENTITY_ID) {
             direction.x = 1.0f;
             direction.y = 0.0f;
             direction.z = 0.0f;
@@ -906,7 +907,7 @@ void TObjEneSlimeOne::update_scan() {
             animation->set_state(0);
             this->state_timer = n;
         } else if (--this->state_timer <= 0) {
-            if (this->target_client_id == 0xFFFF) {
+            if (this->target_client_id == NO_ENTITY_ID) {
                 this->set_state(5);
             } else {
                 this->set_state(8);
@@ -951,7 +952,7 @@ void TObjEneSlimeOne::update_approach() {
     v.x = 1.0f;
     v.y = 0.0f;
     v.z = 0.0f;
-    if (target_client_id != 0xFFFF) {
+    if (target_client_id != NO_ENTITY_ID) {
         TObjPlayer::calc_distance_to_client(this, static_cast<u16>(target_client_id), &v);
     }
     t = (s32) (10430.38043493439 * atan2_float(v.x, v.z));
@@ -1368,7 +1369,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
     attack.power = attack_power;
     VecCopy(&body_center, &position);
     player_id = find_nearest_visible_player(this, 0, 25.0f);
-    if (player_id != 0xFFFF) {
+    if (player_id != NO_ENTITY_ID) {
         player = get_player_by_client_id(player_id);
         if (player != NULL && !(horizontal_distance_squared(&body_center, &player->body_center) > 25.0f)) {
             f32 damage = player->receive_direct_attack(owner, attack, 0, -1, -1);
@@ -1379,7 +1380,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
         }
     }
     enemy_id = find_nearest_enemy_masked(25.0f);
-    if (enemy_id != 0xFFFF) {
+    if (enemy_id != NO_ENTITY_ID) {
         enemy = (TObjChara *)get_enemy_entity(enemy_id);
         if (enemy != NULL && !(horizontal_distance_squared(&body_center, &enemy->body_center) > 25.0f)) {
             f32 damage = enemy->receive_direct_attack(owner, attack, 0, -1, -1);
@@ -1413,7 +1414,7 @@ TObjEneSlimeTailAttack::TObjEneSlimeTailAttack(TObject *parent, const Vec *posit
     this->rotation.y = angle;
     VecCopy(&this->position, position);
     active = 1;
-    last_hit_player = 0xFFFF;
+    last_hit_player = NO_ENTITY_ID;
     stretch_scale.x = stretch_scale.y = stretch_scale.z = 1.0f;
     fade = 1.0f;
 }
@@ -1475,7 +1476,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     result = 0;
     hit.power = *(s16 *)register_boss(slime_tail_attack_param_ids[this->owner->get_attack_target()]);
     id = find_nearest_visible_player(this, 0, 25.0f);
-    if (id != 0xFFFF && id != this->last_hit_player) {
+    if (id != NO_ENTITY_ID && id != this->last_hit_player) {
         e = get_player_by_client_id(id);
         if (e != NULL) {
             TObjPlayer *pl = (TObjPlayer *)e;
@@ -1493,7 +1494,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
         }
     }
     id2 = this->find_nearest_enemy_with_flag(25.0f);
-    if (id2 != 0xFFFF) {
+    if (id2 != NO_ENTITY_ID) {
         TObjEneSlimeOne *owner = this->owner;
         if (owner == NULL || id2 != (u16)owner->get_entity_id()) {
             e2 = (TObjChara *)get_enemy_entity(id2);

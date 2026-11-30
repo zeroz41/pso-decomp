@@ -13,7 +13,7 @@ struct PlayerTelepipe {
     FlagWord flags;
 
     PlayerTelepipe &operator=(PlayerTelepipe &src);
-    // No telepipe: owner 0xFFFF, floor 0, at the origin.
+    // No telepipe: owner NO_ENTITY_ID, floor 0, at the origin.
     PlayerTelepipe();
     s32 is_placed();  // a telepipe is open (floor set)
     void bswap();

@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include "pso/object/base/EntityId.h"
 
-// Where a player appears on the next floor when an override is set (12 slots,
+// Where a player appears on the next floor when an override is set (CLIENT_SLOT_COUNT slots,
 // one per client id).
 struct ArrivalOverride {
     s32 active;
@@ -19,7 +20,7 @@ struct ArrivalOverride {
     s32 get_active();
 };
 
-extern ArrivalOverride player_arrival_overrides[12];
+extern ArrivalOverride player_arrival_overrides[CLIENT_SLOT_COUNT];
 
 // Overrides where player `slot` appears on the next floor: at `pos`, facing `heading`.
 void set_arrival_override_pos(u16 slot, s32 heading, const Vec *pos);

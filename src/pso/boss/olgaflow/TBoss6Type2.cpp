@@ -65,6 +65,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.
@@ -256,10 +257,10 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     state_progress = 0.0f;
     berserk_wait_count = 0;
     low_hp = 0;
-    possess_target = 0xFFFF;
+    possess_target = NO_ENTITY_ID;
     target_client = pick_target_client();
-    first_action_client = 0xFFFF;
-    second_action_client = 0xFFFF;
+    first_action_client = NO_ENTITY_ID;
+    second_action_client = NO_ENTITY_ID;
     last_walk_def = -1;
     iai_count = 0;
     load_battle_params();
@@ -334,16 +335,16 @@ void TBoss6Type2::parse_action_packet(OlgaFlowType2ActionMsg *packet) {
     first_action_client = packet->first_action_client;
     second_action_client = packet->second_action_client;
     if (possess_target >= 4) {
-        possess_target = 0xFFFF;
+        possess_target = NO_ENTITY_ID;
     }
     if (target_client >= 4) {
-        target_client = 0xFFFF;
+        target_client = NO_ENTITY_ID;
     }
     if (first_action_client >= 4) {
-        first_action_client = 0xFFFF;
+        first_action_client = NO_ENTITY_ID;
     }
     if (second_action_client >= 4) {
-        second_action_client = 0xFFFF;
+        second_action_client = NO_ENTITY_ID;
     }
     mags[0]->set_chase_target_client(first_action_client);
     mags[1]->set_chase_target_client(second_action_client);
@@ -434,14 +435,14 @@ void TBoss6Type2::update_attack_target() {
     case 0x21:
         previous_target = target_client;
         target = pick_target_client();
-        if (target == 0xFFFF) {
+        if (target == NO_ENTITY_ID) {
             if (TBoss6PlotFalz::is_active(get_player_by_client_id(previous_target))) {
                 target = previous_target;
             }
         }
         target_client = target;
         if (TBoss6PlotFalz::get_phase() == 0 && (action_state & 1)) {
-            target_client = 0xFFFF;
+            target_client = NO_ENTITY_ID;
         }
         action = action_state - 1;
         break;
@@ -465,8 +466,8 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
     if (player != NULL) {
         VecCopy(&target, &player->position);
     } else {
-        target_client = 0xFFFFU;
-        angle = (s32) ((6144.0f * -((3.0517578e-05f * (f32) rand()) - 0.5f)) + (f32) (s32) rotation.y);
+        target_client = NO_ENTITY_ID;
+        angle = (s32) ((6144.0f * -(((1.0f / 32768.0f) * (f32) rand()) - 0.5f)) + (f32) (s32) rotation.y);
         VecCopy(&target, &position);
         target.x += 150.0f * sin_table_lookup(angle);
         target.z += 150.0f * cos_table_lookup(angle);
@@ -1110,7 +1111,7 @@ s32 TBoss6Type2::is_target_valid() {
     if ((s32) this->berserk == 0) {
         return 0;
     }
-    if (possessed_client == 0xFFFF) {
+    if (possessed_client == NO_ENTITY_ID) {
         return 1;
     }
     if (is_split_screen()) {
@@ -1475,7 +1476,7 @@ void TBoss6Type2::call_mags_to_shoulders() {
 #pragma optimization_level 2
 u16 TBoss6Type2::pick_target_client() {
     s32 count = TBoss6PlotFalz::sort_active_players();
-    u16 id = 0xFFFF;
+    u16 id = NO_ENTITY_ID;
     s32 i;
     if (count < 1) {
         return id;
@@ -1488,7 +1489,7 @@ u16 TBoss6Type2::pick_target_client() {
             }
         }
         if (i == count) {
-            id = 0xFFFF;
+            id = NO_ENTITY_ID;
         }
     } else {
         for (i = count - 1; i >= 0; i--) {
@@ -1498,7 +1499,7 @@ u16 TBoss6Type2::pick_target_client() {
             }
         }
         if (i < 0) {
-            id = 0xFFFF;
+            id = NO_ENTITY_ID;
         }
     }
     return id;
@@ -1507,8 +1508,8 @@ u16 TBoss6Type2::pick_target_client() {
 
 void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
     s32 count = TBoss6PlotFalz::sort_active_players();
-    *first = 0xFFFF;
-    *second = 0xFFFF;
+    *first = NO_ENTITY_ID;
+    *second = NO_ENTITY_ID;
     if (count < 1) {
         return;
     }
@@ -1526,9 +1527,9 @@ void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
             s8 flags = random_factor;
             if (flags & 2) {
                 if (flags & 4) {
-                    *first = 0xFFFF;
+                    *first = NO_ENTITY_ID;
                 } else {
-                    *second = 0xFFFF;
+                    *second = NO_ENTITY_ID;
                 }
             }
         }
@@ -1954,7 +1955,7 @@ void TBoss6Type2::cache_fish_params() {
 }
 
 void TBoss6Type2::reset_counters() {
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         restore_target_player_state();
     }
     reset_fish_fields();
@@ -1970,7 +1971,7 @@ void TBoss6Type2::update_possess_target() {
     s32 done;
     u16 id;
     id = possessed_client;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         done = 0;
         pl = get_player_by_client_id(id);
         if (pl == NULL) {
@@ -1988,14 +1989,14 @@ void TBoss6Type2::update_possess_target() {
         }
         if (done != 0) {
             restore_target_player_state();
-            this->possess_target = 0xFFFF;
+            this->possess_target = NO_ENTITY_ID;
             this->target_mode = this->pick_random_other_index();
             this->target_state = this->choose_next_index();
         }
         switch (this->action_state) {
         case 0x1A:
             restore_target_player_state();
-            this->possess_target = 0xFFFF;
+            this->possess_target = NO_ENTITY_ID;
             break;
         }
     }
@@ -2004,14 +2005,14 @@ void TBoss6Type2::update_possess_target() {
 u16 TBoss6Type2::is_falz_ready() { return TBoss6PlotFalz::pick_random_active_player(); }
 
 s32 TBoss6Type2::check_target() {
-    if (this->possess_target == 0xFFFF) {
+    if (this->possess_target == NO_ENTITY_ID) {
         return 0;
     }
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         restore_target_player_state();
     }
     if (grab_player(this->possess_target) == 0) {
-        this->possess_target = 0xFFFFU;
+        this->possess_target = NO_ENTITY_ID;
         return 0;
     }
     return 1;
@@ -2019,7 +2020,7 @@ s32 TBoss6Type2::check_target() {
 
 s32 TBoss6Type2::grab_player(u16 client_id) {
     TObjPlayer *player;
-    if ((client_id == 0xFFFF) || (possessed_client != 0xFFFF)) {
+    if ((client_id == NO_ENTITY_ID) || (possessed_client != NO_ENTITY_ID)) {
         return 0;
     }
     player = get_player_by_client_id(client_id);
@@ -2052,7 +2053,7 @@ void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src) { *dst = *src; }
 void TBoss6Type2::restore_target_player_state() {
     TObjPlayer *player;
     u32 id = possessed_client;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
         if (player == NULL) {
             reset_fish_fields();
@@ -2069,7 +2070,7 @@ void TBoss6Type2::restore_target_player_state() {
 }
 
 void TBoss6Type2::reset_fish_fields() {
-    possessed_client = 0xFFFF;
+    possessed_client = NO_ENTITY_ID;
     grab_appearance = NULL;
     saved_look.model = NULL;
     saved_look.head_model = NULL;
@@ -2081,7 +2082,7 @@ void TBoss6Type2::reset_fish_fields() {
 #pragma opt_common_subs off
 void TBoss6Type2::damage_possessed_player() {
     TObjPlayer *p;
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         p = get_player_by_client_id(possessed_client);
         if (TBoss6PlotFalz::is_active(p)) {
             s32 r = TBoss6PlotFalz::rand_vary_count(possessed_damage, 0.1f);
@@ -2321,7 +2322,7 @@ void TBoss6Type2::render_body_effects() {
 }
 
 void TBoss6Type2::draw() {
-    if (this->possessed_client != 65535) {
+    if (this->possessed_client != NO_ENTITY_ID) {
         push_matrix();
         post_translate_matrix((const f32 *)&this->node_positions[11]);
         rotate_matrix_y(NULL, this->rotation.y);

@@ -82,7 +82,7 @@ public:
     u8 content_kind;     // 0 text entry, 1 symbol chat, 2 none (calc_text_size)
     s8 slot;             // the balloon slot taken from TWindowCtrl (alloc_nearest_free_slot)
     s16 hide_ticks;      // frames left before the balloon starts to close (counts down in run_task state 4)
-    u16 speaker_id;  // Speaker entity ID, or 0xFFFF for no entity.
+    u16 speaker_id;  // Speaker entity ID, or NO_ENTITY_ID for no entity.
     char *name;  // speaker name, drawn by draw_name_plate
     f32 scale;
     f32 tail_scale;

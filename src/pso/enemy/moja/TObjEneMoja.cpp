@@ -67,6 +67,7 @@
 #include "pso/enemy/shark/TObjEneShark.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/object/base/EntityId.h"
 extern "C" {
 f32 enemy_pursue_point(void *, s32, Vec *, void *, f32, f32);
 s32 select_enemy_destination(void *, Vec *, int);
@@ -313,7 +314,7 @@ void TObjEneMoja::run_task() {
     } else if (id < 0x4000U) {
         this->target = get_enemy_entity(id);
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     {
@@ -453,7 +454,7 @@ void TObjEneMoja::refresh_target() {
     if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(0x1E))) {
         if (test_actor_flags(0x10)) {
             i = 0;
-            best_id = 0xFFFF;
+            best_id = NO_ENTITY_ID;
             Vec v = { 0.0f, 0.0f, 0.0f };
             best = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -462,7 +463,7 @@ void TObjEneMoja::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -496,7 +497,7 @@ void TObjEneMoja::refresh_target() {
             target = get_enemy_entity(tid);
             return;
         }
-        targetId = 0xFFFFU;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
 }
@@ -646,7 +647,7 @@ void TObjEneMoja::update_appearance_jump() {
             if (p == NULL) {
                 break;
             }
-            if ((u16)p->get_entity_id() >= 0x1000) {
+            if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                 break;
             }
             if (obj_is_hit_receivable(p)) {
@@ -726,7 +727,7 @@ void TObjEneMoja::update_appearance_drop() {
             if (p == NULL) {
                 break;
             }
-            if ((u16)p->get_entity_id() >= 0x1000) {
+            if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                 break;
             }
             if (obj_is_hit_receivable(p)) {
@@ -1005,7 +1006,7 @@ void TObjEneMoja::update_punch_attack() {
                 timer = 0;
                 phase = 1;
                 roar = 0;
-                targetId = 0xFFFF;
+                targetId = NO_ENTITY_ID;
                 target = NULL;
                 if (attackSequence >= 3) {
                     attackSequence = -1;
@@ -1032,7 +1033,7 @@ void TObjEneMoja::update_technique_state() {
     s32 a;
     u16 id;
     id = targetId;
-    if (id < 0x1000) {
+    if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor() &&
             get_room() == p->get_room()) {
@@ -1040,10 +1041,10 @@ void TObjEneMoja::update_technique_state() {
         } else {
             target = NULL;
         }
-    } else if (id < 0x4000) {
+    } else if (id < FIRST_OBJECT_ID) {
         target = get_enemy_entity(id);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     advance_animation();
@@ -1224,7 +1225,7 @@ void TObjEneMoja::update_attack_jump() {
             phase = 2;
             for (i = 0; i < entity_table_count; i++) {
                 p = TObjPlayer::get_player_data(i);
-                if (p == NULL || (u16)p->get_entity_id() >= 0x1000) {
+                if (p == NULL || (u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (obj_is_hit_receivable(p)) {

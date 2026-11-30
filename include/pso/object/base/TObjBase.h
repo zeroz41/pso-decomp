@@ -45,7 +45,7 @@ public:
     s32 is_alive();
     s32 is_active();
     s32 is_valid_target();
-    u16 entity_id;  // the object table id, 0xFFFF while unregistered
+    u16 entity_id;  // the object table id, NO_ENTITY_ID while unregistered
     s16 visibility; // update_object_view_visibility: 0 culled, 1 visible, 2 near
     s32 pad_20;
     NJS_TEXLIST *texlist;  // its texture list, made current before it draws

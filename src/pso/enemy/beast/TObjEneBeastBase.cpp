@@ -35,6 +35,7 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
@@ -90,7 +91,7 @@ void TObjEneBeastBase::update_target_near_flag() {
         clear_actor_flags(0x100000);
         return;
     }
-    if (((TObjBase *)target)->get_entity_id() < 0x1000 && is_actor_cadence_frame(0x1E)) {
+    if (((TObjBase *)target)->get_entity_id() < FIRST_ENEMY_ID && is_actor_cadence_frame(30)) {
         player = (TObjPlayer *)target;
         dist = horizontal_distance_squared(&player->position, &position);
         switch (player->appearance.classFlags & CLASS_FLAG_TYPE_MASK) {
@@ -199,14 +200,14 @@ void TObjEneBeastBase::vfunc_89() {  }
 void TObjEneBeastBase::run_miss_reaction() { clear_actor_flags(256); }
 
 void TObjEneBeastBase::beast_update_attack() {
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *player = get_player_by_client_id(targetId);
         if (player != NULL && player->get_floor() == get_current_floor()) {
             target = player;
         } else {
             target = NULL;
         }
-    } else if (targetId < 0x4000) {
+    } else if (targetId < FIRST_OBJECT_ID) {
         target = get_enemy_entity(targetId);
     } else {
         target = NULL;
@@ -368,7 +369,7 @@ void TObjEneBeastBase::beast_update_approach() {
             select_move_speed();
             advance_animation();
             enemy_move_toward(this, movementParameters->turn_speed, dest, 0, move_speed);
-            if (targetId == 0xFFFF) {
+            if (targetId == NO_ENTITY_ID) {
                 if (horizontal_distance_squared(&move_destination, &position) < (r = move_speed + bodies->radius) * r ||
                     BEAST_DESTINATION_TIMEOUT_FRAMES < (f32)move_timer++) {
                     target = NULL;
@@ -615,11 +616,11 @@ void TObjEneBeastBase::refresh_target() {
     f32 dist;
 
     if (appearing == 1) {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         set_actor_flags(0x04040000);
     } else if (test_actor_flags(0x1000)) {
         if (--retreat_timer < 0) {
-            targetId = 0xFFFF;
+            targetId = NO_ENTITY_ID;
             retreat_timer = 0;
             set_actor_flags(0x1000);
         } else {
@@ -628,7 +629,7 @@ void TObjEneBeastBase::refresh_target() {
     } else if (test_actor_flags(0x10)) {
         if (is_actor_cadence_frame(0x1E)) {
             s32 i = 0;
-            best = 0xFFFF;
+            best = NO_ENTITY_ID;
             Vec d = beast_zero_vector;
             best_dist = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -637,7 +638,7 @@ void TObjEneBeastBase::refresh_target() {
                     break;
                 }
                 id = player->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !player->test_actor_flags(0x03000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !player->test_actor_flags(0x03000800)) {
                     VecCopy(&d, &player->body_center);
                     subtract_vector(&d, &body_center);
                     dist = d.x * d.x + d.z * d.z;
@@ -655,14 +656,14 @@ void TObjEneBeastBase::refresh_target() {
     } else if (is_actor_cadence_frame(0x1E)) {
         targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
     }
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (targetId < 0x4000) {
+    } else if (targetId < FIRST_OBJECT_ID) {
         target = get_enemy_entity(targetId);
     } else {
         target = NULL;

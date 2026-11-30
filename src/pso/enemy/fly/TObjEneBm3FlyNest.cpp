@@ -53,6 +53,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -937,7 +938,7 @@ void TObjEneBm3FlyNest::remove_child(TObjEneBm3Fly *child) {
         if (find_entity_by_id(child_ids[i]) == child) {
             child_count--;
             child_ids[i] = child_ids[child_count];
-            child_ids[child_count] = 0xFFFF;
+            child_ids[child_count] = NO_ENTITY_ID;
             return;
         }
     }

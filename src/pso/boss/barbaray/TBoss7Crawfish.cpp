@@ -44,6 +44,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = {
@@ -232,7 +233,7 @@ void TBoss7Crawfish::update_motion_and_release() {
 void TBoss7Crawfish::aim_at_nearest_player() {
     u16 player = find_nearest_visible_player(this, &velocity, 400.0f);
     f32 speed = 1.0f + params->speed;
-    if (player != 0xFFFF) {
+    if (player != NO_ENTITY_ID) {
         normalize_vector(&velocity);
         velocity.x *= speed;
         velocity.y *= speed;

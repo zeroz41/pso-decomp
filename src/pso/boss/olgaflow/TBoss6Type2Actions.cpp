@@ -11,6 +11,7 @@
 #include "pso/player/PlayerCommands.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 // TBoss6Type2 state handlers and their state-action table (one TU: the table's
 // strings and "DPB" lead this TU's .rodata and .sdata2, its __sinit ends the .text).
@@ -120,7 +121,7 @@ void TBoss6Type2::init_timer_and_play_sound() {
 void TBoss6Type2::pick_next_zako() {
     if ((s32) state_timer == 0) {
         target_client = pick_target_client();
-        if (target_client == 0xFFFF) {
+        if (target_client == NO_ENTITY_ID) {
             update_action_state();
             return;
         }
@@ -139,7 +140,7 @@ void TBoss6Type2::act_niramu() { state_duration = 45; state_timer = 45; }
 void TBoss6Type2::send_action_on_timer_end() { if (state_timer == 0) { send_state_action_packet(); } }
 
 void TBoss6Type2::update_niramu() {
-    if ((state_timer == state_duration - 0x1E) && (target_client != 0xFFFF)) {
+    if ((state_timer == state_duration - 30) && (target_client != NO_ENTITY_ID)) {
         play_sound_effect(0x4006A10A, &position, 0, 1);
         play_sound_effect(0x69E27, &position, 0, 1);
         spawn_particle_effect_with_flags(&node_positions[12], 0x223, 0x40);
@@ -426,7 +427,7 @@ void TBoss6Type2::spawn_death_soul() {
     play_sound_effect(0x68A25, &position, 0, 1);
     spawn_particle_slot(6);
     call_mags_to_shoulders();
-    if (possess_target != 0xFFFF) {
+    if (possess_target != NO_ENTITY_ID) {
         create_flow_soul(this, &node_positions[11], possess_target, state_duration);
         TBoss6EffHyoui::create(possess_target, 0, state_duration);
     }
@@ -468,7 +469,7 @@ void TBoss6Type2::act_bsk_again() {
     state_timer = duration;
     play_sound_effect(0x68A25, &position, 0, 1);
     call_mags_to_shoulders();
-    if (possess_target != 0xFFFF) {
+    if (possess_target != NO_ENTITY_ID) {
         create_flow_soul(this, &node_positions[11], possess_target, state_duration);
         TBoss6EffHyoui::create(possess_target, 0, state_duration);
     }
@@ -502,7 +503,7 @@ void TBoss6Type2::start_flow_soul_effect() {
     play_sound_effect(0x68A25, &position, 0, 1);
     spawn_particle_slot(7);
     call_mags_to_shoulders();
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         player = get_player_by_client_id(possessed_client);
         if (player != NULL) {
             VecCopy(&v, &player->position);
@@ -556,9 +557,9 @@ void TBoss6Type2::select_next_state() {
                 send_action_packet(0x1A);
                 return;
             }
-            if (possessed_client == 0xFFFF) {
+            if (possessed_client == NO_ENTITY_ID) {
                 client = is_falz_ready();
-                if (client != 0xFFFF) {
+                if (client != NO_ENTITY_ID) {
                     possess_target = client;
                     send_action_packet(0x19);
                     return;

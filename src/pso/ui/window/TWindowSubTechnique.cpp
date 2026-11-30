@@ -26,6 +26,7 @@
 #include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/technique/TechniqueParams.h"
+#include "pso/object/base/EntityId.h"
 // get_technique_name, for draw_technique_row off CodeWarrior (CodeWarrior declares its short-id view below).
 #ifndef __MWERKS__
 #include "pso/ui/chat/SymbolChatCommand.h"
@@ -215,8 +216,8 @@ void TWindowSubTechnique::update_selected_help(s16 technique) {
         text_builder_append(get_technique_description_text(0x13));
         text_builder_append_int(cast_technique_level + 1);
       }
-      text_builder_append(get_help_text_string(0x2E));
-      text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, 0xFFFF)->tp_cost);
+      text_builder_append(get_help_text_string(46));
+      text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, NO_ENTITY_ID)->tp_cost);
       text_builder_append(get_technique_description_text(technique));
       help_window->append_line(get_shared_text_buffer(), 0x82);
     }

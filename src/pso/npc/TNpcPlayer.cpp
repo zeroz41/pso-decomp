@@ -52,6 +52,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/object/base/EntityId.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -791,7 +792,7 @@ u16 TObjPlayer::get_npc_controller() { return npc_control.controller_client_id; 
 int get_registered_object_count(void) {  return registered_object_count; }
 
 void PhotonBlastTarget::reset() {
-    entity_id = 0xFFFF;
+    entity_id = NO_ENTITY_ID;
     index = 0;
 }
 
@@ -1240,7 +1241,7 @@ void TNpcPlayer::run_task() {
         queue_destruction();
         return;
     }
-    if (self_view->player->is_inactive() && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != 0xFFFF))) {
+    if (self_view->player->is_inactive() && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
         if (!(leader_view->player->actorFlags & 0x800)) {
             if (self_view->player->actorFlags & 0x800) {
@@ -1749,7 +1750,7 @@ void TNpcPlayer::update_combat_action() {
     f32 diff;
     f32 mx;
 
-    if (self_view->get_prev_target_id() == 0xFFFF) {
+    if (self_view->get_prev_target_id() == NO_ENTITY_ID) {
         return;
     }
     if (!self_view->player->can_perform_physical_action()) {
@@ -1779,7 +1780,7 @@ void TNpcPlayer::update_combat_action() {
             }
         }
         id = npc_player_combat_action_table[tier][alt];
-        tec = calc_technique_parameters(id, *(s8 *)&ai_params.attack_technique_level, 0xFFFF);
+        tec = calc_technique_parameters(id, *(s8 *)&ai_params.attack_technique_level, NO_ENTITY_ID);
         diff = (f32)(self_view->player->get_actor_tp() - tec->tp_cost);
         mx = (f32)self_view->player->get_tpmax();
         if (diff / mx <= 0.2f && 0.0f != mx) {
@@ -2298,8 +2299,8 @@ NpcPlayerView::NpcPlayerView(s32 id) {
     if (probe != 0) {
         init_collision_body_parts(probe, &probe_body, 1);
     }
-    target_id = 0xFFFF;
-    prev_target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
+    prev_target_id = NO_ENTITY_ID;
 }
 
 #pragma push
@@ -2850,7 +2851,7 @@ void TNpcPlayer::deliver_partner_chatter() {
         return;
     }
     id = self_view->player->get_entity_id();
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         text = (char *)get_partner_custom_text(chatter_id, id);
         if (text != 0) {
             TWindowCtrl::open(id, text, 0x1B);

@@ -28,6 +28,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -41,7 +42,7 @@ s32 TObjEneReconBomb::has_player_nearby() {
     TObjPlayer *player;
     VecCopy(&body_center, &position);
     u16 id = find_nearest_visible_player(this, NULL, 25.0f);
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
         if (player != 0) {
             if (!(horizontal_distance_squared(&body_center, &player->body_center) > (1.0f + player->bodies->radius) * (1.0f + player->bodies->radius))) {
@@ -144,7 +145,7 @@ void TObjEneReconBomb::run_task() {
         spawn_particle_effect_with_flags(&position, 0x46, 0x40);
         for (i = 0; i < entity_table_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < 0x1000 && !pl->is_actor_dead()) {
+            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID && !pl->is_actor_dead()) {
                 if (horizontal_distance_squared(&pl->body_center, &body_center) <= blast_radius * blast_radius) {
                     DirectAttackPayload attack;
                     attack.kind = 0;

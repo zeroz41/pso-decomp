@@ -56,7 +56,7 @@ struct ActorLight {
     f32 intensity;  // 0x1C
     f32 ambient;    // 0x20
     u32 flags;      // 0x24: 1 = intensity and ambient published, 2 = direction and colour published
-    u32 id;         // 0x28: entity id, 0xFFFF when free
+    u32 id;         // 0x28: entity id, NO_ENTITY_ID when free
 };
 LAYOUT_ASSERT(ActorLight_size, sizeof(ActorLight) == 0x2C);
 

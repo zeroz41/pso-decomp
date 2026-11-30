@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "dolphin/mtx/GeoTypes.h"
+#include "pso/object/base/EntityId.h"
 
 struct NJS_OBJECT;
 struct NJS_TEXLIST;
@@ -1221,7 +1222,7 @@ extern s16 item_equip_attach_equip_flag_table[];
 extern s16 demo_camera_index;
 
 // The player object of each client id (NULL while the slot is empty).
-extern TObjPlayer *player_slot_table[12];
+extern TObjPlayer *player_slot_table[CLIENT_SLOT_COUNT];
 
 void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot);
 void assign_inventory_item_ids(TObjPlayer *player, TPlyInventoryItem *records, s32 count);

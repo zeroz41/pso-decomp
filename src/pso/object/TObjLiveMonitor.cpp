@@ -32,6 +32,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/CameraCapture.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 
@@ -89,7 +90,7 @@ TObjLiveCameraCtrl::TObjLiveCameraCtrl(TObject *parent) : TObject(parent) {
     shot = SHOT_NONE;
     shot_frames = 0;
     enabled = 1;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     orbit_angle = 0;
     orbit_speed = 0;
     height_offset = 0.0f;

@@ -67,6 +67,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -427,7 +428,7 @@ void TObjEneMerillLia::beast_update_approach() {
             select_move_speed();
             advance_animation();
             enemy_move_toward(this, movementParameters->turn_speed, dest, 0, move_speed);
-            if (targetId == 0xFFFF) {
+            if (targetId == NO_ENTITY_ID) {
                 if (horizontal_distance_squared(&move_destination, &position) < (r = move_speed + bodies->radius) * r ||
                     150.0f < (f32)move_timer++) {
                     target = NULL;
@@ -531,7 +532,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         if (is_actor_cadence_frame(0x1E)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
-        if (targetId < 0x1000) {
+        if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
             if (p != NULL && p->get_floor() == get_current_floor()) {
                 target = p;
@@ -549,7 +550,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         if (is_actor_cadence_frame(0x1E)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
-        if (targetId < 0x1000) {
+        if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
             if (p != NULL && p->get_floor() == get_current_floor() &&
                 xz_distance_squared(&p->position, &position) < 10000.0f) {
@@ -821,7 +822,7 @@ void TObjEneMerillLia::search_target() {
     TObjPlayer *p;
     s32 floor;
     targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(targetId);
         if (p != NULL) {
             s32 player_floor;

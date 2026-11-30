@@ -39,6 +39,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -213,7 +214,7 @@ void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner
     TObjPlayer *q;
     PhotonBlastChainCounts counts = photon_blast_result_counts_init;
     for (n = 0; n < 4; n++) {
-        b[n].set_client_id(0xFFFF);
+        b[n].set_client_id(NO_ENTITY_ID);
         b[n].set_kind(-1);
     }
     n = 0;
@@ -228,7 +229,7 @@ void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner
         }
     }
     for (i = n; i < 4; i++) {
-        a[i].set_client_id(0xFFFF);
+        a[i].set_client_id(NO_ENTITY_ID);
         a[i].set_kind(-1);
     }
     for (m = 0; m < 4; m++) {
@@ -478,7 +479,7 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
     if (this->owner != NULL) {
         params.owner_id = this->owner->get_entity_id();
     } else {
-        params.owner_id = 0xFFFF;
+        params.owner_id = NO_ENTITY_ID;
     }
     switch (this->state) {
     case 0:
@@ -611,7 +612,7 @@ TPhotonBlastSequence::~TPhotonBlastSequence() {
             if (participants[i] < 4) {
                 for (j = 0; j < 4; j++) {
                     photon_blast_sequence_table[participants[i]].kinds[j] = -1;
-                    photon_blast_sequence_table[participants[i]].participants[j] = 0xFFFF;
+                    photon_blast_sequence_table[participants[i]].participants[j] = NO_ENTITY_ID;
                 }
                 photon_blast_sequence_table[participants[i]].state = 0;
             }
@@ -633,7 +634,7 @@ TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastReque
     for (i = 0; i < 4; i++) {
         levels[i] = counts[i] + 1;
         kinds[i] = -1;
-        holds[i] = 0xFFFF;
+        holds[i] = NO_ENTITY_ID;
     }
     power_level = 0;
     player = get_player_by_client_id(owner_client_id);
@@ -799,7 +800,7 @@ void TObjPlayer::clear_photon_blast_slots() {
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             photon_blast_sequence_table[i].kinds[j] = -1;
-            photon_blast_sequence_table[i].participants[j] = 0xFFFF;
+            photon_blast_sequence_table[i].participants[j] = NO_ENTITY_ID;
         }
         photon_blast_sequence_table[i].state = 0;
     }
@@ -832,7 +833,7 @@ PhotonBlastRequest::PhotonBlastRequest() { reset(); }
 PhotonBlastRequestSlot::PhotonBlastRequestSlot() { clear(); }
 
 void PhotonBlastRequestSlot::clear() {
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     amount = 0;
 }
 

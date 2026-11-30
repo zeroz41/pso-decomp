@@ -28,6 +28,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/WeaponSpecialEffectsTypes.h"
 #include "pso/player/WeaponSpecialEffects.h"
+#include "pso/object/base/EntityId.h"
 
 
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};
@@ -456,7 +457,7 @@ void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *
     if (attacker == NULL && target == NULL) {
         return;
     }
-    if ((s32)attacker->get_entity_id() >= 0xC) {
+    if ((s32)attacker->get_entity_id() >= CLIENT_SLOT_COUNT) {
         return;
     }
     if (!is_current_area_item_enabled()) {

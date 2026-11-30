@@ -121,7 +121,7 @@ public:
     s32 grid_z;                      // set_grid_pos: grid cell z
     Vec grid_target;                 // calc_grid_target_position
     f32 texture_scroll;
-    u16 target_player;               // 0xFFFF, or the player TObjDFRecover::create gets
+    u16 target_player;               // NO_ENTITY_ID, or the player TObjDFRecover::create gets
     u8 pad_3c6[0x2];
     s32 anim;                        // row of TBoss4Type2__attack_pattern_table
     s32 pad_3cc;

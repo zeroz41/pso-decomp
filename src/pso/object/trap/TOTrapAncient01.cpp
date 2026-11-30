@@ -42,6 +42,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 
 BmlResource *trap_ancient01_bml_resource;
@@ -105,7 +106,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     }
     payload.kind = set_params[1];
     dist = 15.0f;
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     init_collision_body_parts(this, trap_ancient01_collision_body, 1);
     refresh_collision_body_centers();
     actorFlags |= 0x60040000;
@@ -233,7 +234,7 @@ void TOTrapAncient01::update_springing() {
         spawn_particle_effect(&position, 0x8F);
         spawn_particle_effect(&position, 0x8F);
         this->player = find_nearest_visible_player(this, NULL, range);
-        if (this->player != 0xFFFF) {
+        if (this->player != NO_ENTITY_ID) {
             player = get_player_by_client_id(this->player);
             target = player;
             if (target != NULL) {
@@ -245,7 +246,7 @@ void TOTrapAncient01::update_springing() {
                         obj_set_flag_20000(player);
                     }
                 } else {
-                    this->player = 0xFFFF;
+                    this->player = NO_ENTITY_ID;
                     target = NULL;
                 }
             }

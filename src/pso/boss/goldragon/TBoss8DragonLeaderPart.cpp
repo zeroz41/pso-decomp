@@ -11,6 +11,7 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/EntityId.h"
 
 TBoss8DragonLeaderPart *boss8_dragon_leader_part;
 
@@ -23,7 +24,7 @@ TBoss8Dragon *get_boss8_dragon_part(s32 index) {
 
 u16 get_boss8_dragon_part_entity_id(s32 index) {
     if (boss8_dragon_leader_part == NULL) {
-        return 0xFFFFU;
+        return NO_ENTITY_ID;
     }
     return boss8_dragon_leader_part->get_part_entity_id(index);
 }

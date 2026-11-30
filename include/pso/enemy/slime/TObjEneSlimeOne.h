@@ -39,7 +39,7 @@ struct TObjEneSlimeOne : public TObjEnemy {
     Vec movement_direction;  // position += move_speed * movement_direction
     s32 turn_speed;  // added to rotation.yaw per frame, +-0x888
     s32 search_count;  // update_wait_search: searches without a player in range; at 5 it snaps back home
-    s32 target_client_id;  // 0xFFFF for none; calc_distance_to_client
+    s32 target_client_id;  // NO_ENTITY_ID for none; calc_distance_to_client
     Vec attack_position;
     Vec launch_velocity;  // the ctor's start vector; falls by 0.075 per frame, added to position
     TParticleCtrl *particle;  // TParticleCtrl, released in the dtor

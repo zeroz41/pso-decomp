@@ -31,6 +31,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/ByteBlocks.h"
 #include "pso/map/FloorArea.h"
+#include "pso/object/base/EntityId.h"
 
 
 EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 delete_storage) {
@@ -710,7 +711,7 @@ void reserve_enemy_set_actor_ids(u8 *source, s32 count, s32 floor) {
     s32 n;
     for (i = 0; i < count; i++) {
         r = &records[i];
-        r->placement.id = map_set_enemy_id_counter++ + 0x1000;
+        r->placement.id = map_set_enemy_id_counter++ + FIRST_ENEMY_ID;
         r->placement.enemy_index = next_enemy_set_actor_id++;
         if (r->placement.child_count > 0) {
             next_enemy_set_actor_id += r->placement.child_count;
@@ -730,7 +731,7 @@ void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
     s32 i;
     s32 r;
     for (i = 0; i < count; i++) {
-        rows[i].placement.entity_id = map_object_id_counter++ + 0x4000;
+        rows[i].placement.entity_id = map_object_id_counter++ + FIRST_OBJECT_ID;
         rows[i].placement.set_index = map_set_object_id_counter++;
         r = find_floor_object_factory(area, &rows[i].type);
         if (r >= 0) {

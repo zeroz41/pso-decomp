@@ -21,7 +21,7 @@ struct TBoss5GryphonTornado : public TObject {
 
     s32 state;
     s32 timer;
-    u16 target_client_id;  // the player it drifts towards (get_player_by_client_id); 0xFFFF for none
+    u16 target_client_id;  // the player it drifts towards (get_player_by_client_id); NO_ENTITY_ID for none
     Vec position;
     Vec velocity;
     u8 pad_40[0xC];

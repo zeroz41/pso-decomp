@@ -21,6 +21,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/item_create.h"
 #include "pso/weapon/WeaponAttackActions.h"
+#include "pso/object/base/EntityId.h"
 
 void *item_pmt;
 
@@ -225,7 +226,7 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
     TObjChara *target;
     u32 mode;
     const Vec *pos;
-    u16 type;
+    u16 target_id;
     s32 cls;
     s32 i;
     if (request->group == 2 && request->index == 6) {
@@ -241,11 +242,11 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
         key[1] = item_pmt_tbl->weapon_sounds[group].target[1].key;
         pitch[1] = item_pmt_tbl->weapon_sounds[group].target[1].pitch;
         pos = &target->bodies[request->collider].center;
-        type = target->get_entity_id();
-        if (type < 0x1000) {
+        target_id = target->get_entity_id();
+        if (target_id < FIRST_ENEMY_ID) {
             cls = static_cast<TObjPlayer *>(target)->appearance.classId;
             mode = 1;
-        } else if (type < 0x4000) {
+        } else if (target_id < FIRST_OBJECT_ID) {
             cls = static_cast<TObjEnemy *>(target)->rt_index;
             mode = 3;
         } else {

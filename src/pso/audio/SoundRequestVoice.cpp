@@ -26,6 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <dolphin/os/OSInterrupt.h>
 #include "pso/audio/SoundPlayback.h"
+#include "pso/object/base/EntityId.h"
 
 
 void SoundRequestVoice::set_owner(SoundControlState *owner) { this->owner = owner; }
@@ -727,7 +728,7 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
                 TCameraCtrl::get_camera_id();
                 for (s32 i = 0; i < TCameraCtrl::get_camera_id(); i++) {
                     s32 id = TCameraCtrl::get_nth_view_player_id(i);
-                    if (id < 12) {
+                    if (id < CLIENT_SLOT_COUNT) {
                         TObjPlayer *player = get_player_by_client_id(id);
                         if (player != NULL) {
                             listener.x = player->position.x;

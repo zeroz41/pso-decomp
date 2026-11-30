@@ -56,6 +56,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
@@ -215,7 +216,7 @@ void TObjEneDelDepth::init() {
     this->movementParameters = 0;
     this->set_param(0x47);
     this->motionController = (new DelDepthMotion(this));
-    this->targetPlayer = 0xFFFF;
+    this->targetPlayer = NO_ENTITY_ID;
     this->groundFlags = 0;
     VecCopy(&this->groundPoint, &this->position);
     this->clear_lobby_object_state();
@@ -410,7 +411,7 @@ void TObjEneDelDepth::init_params() {
 
 void TObjEneDelDepth::try_relocate_on_timer() {
     if (--this->timer <= 0) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) == 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
                 this->position.x = (f32) this->home_position.x;
                 this->position.z = (f32) this->home_position.z;
@@ -452,7 +453,7 @@ void TObjEneDelDepth::update_surface() {
         this->opacity = 2.0f * this->progress;
     }
     if ((this->progress += 0.033333335f) > 1.0f) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) != 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 200.0f) != NO_ENTITY_ID) {
             this->set_action_state(3);
             play_sound_effect(0x4003A822, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
         } else {
@@ -500,7 +501,7 @@ void TObjEneDelDepth::update_scale_pulse() {
 void TObjEneDelDepth::start_move_toward_player() {
     s32 angle;
     this->movementSpeed = 0.0f;
-    if (find_nearest_visible_player(this, &direction, 200.0f) == 0xFFFF) {
+    if (find_nearest_visible_player(this, &direction, 200.0f) == NO_ENTITY_ID) {
         this->set_action_state(2);
         return;
     }
@@ -622,7 +623,7 @@ void TObjEneDelDepth::update_movement() {
     }
     if (this->progress <= 0.0f && 0.0f == this->movementSpeed) {
         Vec q;
-        if (find_nearest_visible_player(this, &q, 50.0f) != 0xFFFF && vector_length(&q) > 15.0f) {
+        if (find_nearest_visible_player(this, &q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
             this->set_action_state(4);
         } else {
             this->set_action_state(3);
@@ -668,7 +669,7 @@ void TObjEneDelDepth::try_enter_appear() {
 }
 
 void TObjEneDelDepth::enter_look_around() {
-    targetPlayer = 0xFFFF;
+    targetPlayer = NO_ENTITY_ID;
     angle = ((s32)(4.0f * random_ratio()) + 4) << 16;
     timer = 0x7FFFFFFF;
     turnSpeed = tune_params->turnSpeed;
@@ -692,7 +693,7 @@ void TObjEneDelDepth::update_look_around() {
         f = 0.0f;
     }
     this->rotation.y = (s32)(f * (f32)this->turnSpeed + (f32)this->rotation.y);
-    if (this->targetPlayer == 0xFFFF) {
+    if (this->targetPlayer == NO_ENTITY_ID) {
         id = find_nearest_visible_player(this, &v, 162.5f);
         if (id != 0xFFFF && angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) < 0x1C71) {
             this->angle = 0;
@@ -704,7 +705,7 @@ void TObjEneDelDepth::update_look_around() {
         u32 n = get_bml_motion(shared_resource, 0xB)->nbFrame;
         lim = (s32)((f32)n / 0.5f);
         this->angle = 0;
-        if (this->targetPlayer != 0xFFFF) {
+        if (this->targetPlayer != NO_ENTITY_ID) {
             w.x = 1.0f;
     w.z = w.y = 0.0f;
             TObjPlayer::calc_distance_to_client(this, this->targetPlayer, &w);
@@ -714,7 +715,7 @@ void TObjEneDelDepth::update_look_around() {
             this->motionController->set_motion(0);
             this->timer = lim;
         } else if (--this->timer <= 0) {
-            if (this->targetPlayer == 0xFFFF) {
+            if (this->targetPlayer == NO_ENTITY_ID) {
                 this->set_action_state(5);
             } else {
                 this->set_action_state(8);
@@ -761,7 +762,7 @@ void TObjEneDelDepth::move_toward_target() {
     v.x = 1.0f;
     v.z = v.y = 0.0f;
     id = this->targetPlayer;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         TObjPlayer::calc_distance_to_client(this, static_cast<u16>(id), &v);
     }
     ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
@@ -895,7 +896,7 @@ void TObjEneDelDepth::update_ai_state() {
         timer = this->timer - 1;
         this->timer = timer;
         if (timer <= 0) {
-            if (((find_nearest_visible_player(this, &direction, 50.0f)) != 0xFFFF) && (vector_length(&direction) > 15.0f)) {
+            if (((find_nearest_visible_player(this, &direction, 50.0f)) != NO_ENTITY_ID) && (vector_length(&direction) > 15.0f)) {
                 this->set_action_state(4);
                 return;
             }

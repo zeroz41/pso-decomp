@@ -37,6 +37,7 @@
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -312,7 +313,7 @@ void TObjLuker::run_task() {
         close_windows();
         return;
     }
-    if (this->owner_id != 0xFFFF && p != NULL) {
+    if (this->owner_id != NO_ENTITY_ID && p != NULL) {
         if (p->telepipe.is_placed()) {
             this->warp_active = 1;
             if (this->effect_pending != 0 && this->effect == NULL) {
@@ -393,10 +394,10 @@ TObjLuker::TObjLuker(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     m_name = luker_name;
     apply_object_set_data(set_data);
     state = 0;
-    partner_id = 0xFFFF;
+    partner_id = NO_ENTITY_ID;
     owner_id = set_params[0];
     if (owner_id > 4) {
-        owner_id = 0xFFFF;
+        owner_id = NO_ENTITY_ID;
     }
     for (i = 0; i < 4; i++) {
         windows[i] = 0;

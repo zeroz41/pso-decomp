@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
@@ -174,7 +175,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
     if (0.0f == alpha) {
         return;
     }
-    if ((u16)client_id == 0xFFFF) {
+    if ((u16)client_id == NO_ENTITY_ID) {
         return;
     }
     player = get_player_by_client_id((u16)client_id);
@@ -276,7 +277,7 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
     if (0.0f == alpha) {
         return;
     }
-    if (client_id == 0xFFFF) {
+    if (client_id == NO_ENTITY_ID) {
         return;
     }
     player = get_player_by_client_id(client_id);
@@ -437,7 +438,7 @@ void TObjDFRecover::run_task() {
         return;
     }
     id = target_id;
-    if ((id == 0xFFFF) || ((target = get_player_by_client_id(id)) == NULL)) {
+    if ((id == NO_ENTITY_ID) || ((target = get_player_by_client_id(id)) == NULL)) {
         queue_destruction();
         return;
     }
@@ -704,7 +705,7 @@ void TObjDFHorming::run_task() {
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    if (target_id == 0xFFFF || (p = get_player_by_client_id(target_id)) == NULL) {
+    if (target_id == NO_ENTITY_ID || (p = get_player_by_client_id(target_id)) == NULL) {
         queue_destruction();
         return;
     }
@@ -729,7 +730,7 @@ void TObjDFHorming::run_task() {
     vec3_add_to(&body_center, &velocity);
     {
         s32 id = find_nearest_visible_player(this, NULL, 7.5f);
-        if (id != 0xFFFF && (p = get_player_by_client_id(id)) != NULL) {
+        if (id != NO_ENTITY_ID && (p = get_player_by_client_id(id)) != NULL) {
             if (is_boss_active()) {
                 s.kind = 0;
                 s.power = damage;

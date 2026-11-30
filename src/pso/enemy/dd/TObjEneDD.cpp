@@ -1,5 +1,6 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/EnemyBmlResource.h"
+#include "pso/object/base/EntityId.h"
 #pragma fp_contract on
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/system/BmlResource.h"
@@ -298,7 +299,7 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     u16 result;
     s32 i;
     best = range;
-    result = 0xFFFF;
+    result = NO_ENTITY_ID;
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(i);
@@ -391,7 +392,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     s32 i;
     f32 d;
 
-    best = 0xFFFF;
+    best = NO_ENTITY_ID;
     base = TLobby::get_game_mode();
     count = TObjEneDD::get_enemy_count();
     for (i = 0; i < count; i++) {
@@ -714,7 +715,7 @@ void update_collider_contact_by_height(CollisionBody *body, f32 height) {
 
 
 s32 is_player_entity_id(u16 id) {
-    return (u32)(id - 0x1000) >> 0x1FU;
+    return (u32)(id - FIRST_ENEMY_ID) >> 31U;
 }
 
 int is_enemy_entity_id(u16 id) {
@@ -1047,10 +1048,10 @@ void TObjEneDD_ST::init_float_params() {
 
 void TObjEneDD_ST::enemy_set_target_id(u16 id) {
     this->target_id = id;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         this->current_target = (TObjChara *)find_active_entity_by_id(this->target_id);
     } else {
-        this->target_id = 0xFFFF;
+        this->target_id = NO_ENTITY_ID;
         this->current_target = 0;
     }
 }
@@ -1058,7 +1059,7 @@ void TObjEneDD_ST::enemy_set_target_id(u16 id) {
 void TObjEneDD_ST::set_target_player(TObjChara *player) {
     s32 n;
     s32 i;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     current_target = 0;
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
@@ -1072,7 +1073,7 @@ void TObjEneDD_ST::set_target_player(TObjChara *player) {
 
 void TObjEneDD_ST::enemy_clear_target() {
     current_target = 0;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
 }
 
 void TObjEneDD_ST::enemy_init_acquire_period(s32 period) {
@@ -1083,7 +1084,7 @@ void TObjEneDD_ST::enemy_init_acquire_period(s32 period) {
 s32 TObjEneDD_ST::acquire_target(f32 distance) { return select_nearest_target(distance); }
 
 s32 TObjEneDD_ST::enemy_bind_or_clear_target(u16 id) {
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         enemy_set_target_id(id);
         return 1;
     }
@@ -1098,7 +1099,7 @@ s32 TObjEneDD_ST::select_and_apply_target(f32 range) {
     if (this->is_confused()) {
         enemy = enemy_nearest_visible_enemy(range);
         target = enemy;
-        if (enemy == 0xFFFF) {
+        if (enemy == NO_ENTITY_ID) {
             target = enemy_find_nearest_player_in_range(range);
         }
     } else {
@@ -1228,7 +1229,7 @@ s32 TObjEneDD_ST::update_status_effects() {
 
 s32 TObjEneDD_ST::enemy_check_target_valid() {
     u16 id = target_id;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         return 0;
     }
     if (find_entity_by_id(id) == 0U) {
@@ -1242,7 +1243,7 @@ s32 TObjEneDD_ST::enemy_check_target_valid() {
 #pragma fp_contract on
 s32 TObjEneDD_ST::enemy_has_live_target() {
     u32 id = target_id;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         return 0;
     }
     if (find_entity_by_id(id) == 0U) {

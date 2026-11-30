@@ -55,6 +55,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -699,7 +700,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             if (hit_window == 1) {
                 for (i = 0; i < entity_table_count; i++) {
                     p = TObjPlayer::get_player_data(i);
-                    if (TObjCollidable::is_valid_and_active(p) && p != NULL && p->get_entity_id() < 0x1000 && !p->is_actor_dead()) {
+                    if (TObjCollidable::is_valid_and_active(p) && p != NULL && p->get_entity_id() < FIRST_ENEMY_ID && !p->is_actor_dead()) {
                         d = horizontal_distance_squared(&p->body_center, &root_node_position);
                         if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                             DirectAttackPayload attack;
@@ -865,7 +866,7 @@ u16 TObjEneRecon::get_attack_target_id() {
     if (attacking != 0) {
         return target_id;
     }
-    return 0xFFFFU;
+    return NO_ENTITY_ID;
 }
 
 }

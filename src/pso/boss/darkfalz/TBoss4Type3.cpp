@@ -34,6 +34,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 extern const char TObjBs4CutAtk_type_name[] = "TObjBs4CutAtk";
 extern const char TBoss4Type3_type_name[] = "TBoss4Type3";
@@ -314,8 +315,8 @@ void TBoss4Type3::run_hit_reaction() {
 
 void TBoss4Type3::run_death_reaction() {
     if (state != 3 && state != 2) {
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
         set_action_from_table(3);
     }
 }
@@ -329,11 +330,11 @@ void TBoss4Type3::run_task() {
     f32 lim;
     Vec *e;
 
-    if (captured_player != 0xFFFF && !is_player_in_boss_area(captured_player)) {
-        captured_player = 0xFFFF;
+    if (captured_player != NO_ENTITY_ID && !is_player_in_boss_area(captured_player)) {
+        captured_player = NO_ENTITY_ID;
     }
-    if (capture_target != 0xFFFF && !is_player_in_boss_area(capture_target)) {
-        capture_target = 0xFFFF;
+    if (capture_target != NO_ENTITY_ID && !is_player_in_boss_area(capture_target)) {
+        capture_target = NO_ENTITY_ID;
     }
     if (owner->is_floor_leader()) {
         fn = boss4_type3_states[state].advance;
@@ -362,7 +363,7 @@ void TBoss4Type3::run_task() {
         copy_positions_to_parts();
         node_tables.scroll_strips();
     }
-    if (captured_player == 0xFFFF) {
+    if (captured_player == NO_ENTITY_ID) {
         if ((captured_fade -= 0.06666667f) < 0.0f) {
             captured_fade = 0.0f;
         }
@@ -592,7 +593,7 @@ void TBoss4Type3::copy_positions_to_parts() {
             effect_parts[i]->set_position(*p);
         }
     }
-    if (captured_player == 0xFFFF) {
+    if (captured_player == NO_ENTITY_ID) {
         effect_parts[7]->set_position(&boss4_type3_zero_vec);
     } else {
         effect_parts[7]->set_position(&node_positions[0][5]);
@@ -686,13 +687,13 @@ void TBoss4Type3::apply_packed_state(u32 packed) {
     heading = (packed >> 19) & 0xF;
     v = (packed >> 23) & 0xF;
     capture_target = v;
-    if (v == 0xF) {
-        capture_target = 0xFFFF;
+    if (v == 15) {
+        capture_target = NO_ENTITY_ID;
     }
     v = (packed >> 27) & 0xF;
     captured_player = v;
-    if (v == 0xF) {
-        captured_player = 0xFFFF;
+    if (v == 15) {
+        captured_player = NO_ENTITY_ID;
     }
     action = packed & 0x1F;
     if (action < 0 || action >= 17) {
@@ -747,7 +748,7 @@ s32 TBoss4Type3::choose_attack_heading_sector() {
     f32 dx;
     u16 id;
     id = pick_random_target_player();
-    if (id == 0xFFFFU || !is_player_in_boss_area(id)) {
+    if (id == NO_ENTITY_ID || !is_player_in_boss_area(id)) {
         return get_random_scaled();
     }
     VecCopy(&v, &get_player_by_client_id(id)->position);
@@ -762,7 +763,7 @@ s32 TBoss4Type3::get_random_scaled() {
 
 void TBoss4Type3::turn_toward_player(s32 id) {
     TObjPlayer *p;
-    if ((u16)id != 0xFFFF) {
+    if ((u16)id != NO_ENTITY_ID) {
         p = get_player_by_client_id((u16)id);
         if (p != NULL) {
             rotation.y = approach_angle_limited(rotation.y, (s32)(10430.38043493439 * atan2_float(p->position.x - 10000.0f, p->position.z)), 0x888);
@@ -818,7 +819,7 @@ void TBoss4Type3::update_radar_markers() {
     } else {
         add_radar_scaled_marker(&body_center, radar_color, 1, 1, 5.0f);
     }
-    if (!(radar_frame & 1) && captured_player != 0xFFFF) {
+    if (!(radar_frame & 1) && captured_player != NO_ENTITY_ID) {
         p = get_player_by_client_id(captured_player);
         if (p != NULL) {
             VecCopy(&v, &p->position);
@@ -849,7 +850,7 @@ void TBoss4Type3::handle_damage_taken() {
     TObjPlayer *p;
     s32 i;
     TParticleCtrl *e;
-    if (captured_player == 0xFFFF || state == 2 || state == 3 || hp >= drained_hp ||
+    if (captured_player == NO_ENTITY_ID || state == 2 || state == 3 || hp >= drained_hp ||
         (p = get_player_by_client_id(captured_player)) == NULL) {
         drained_hp = hp;
         return;
@@ -890,7 +891,7 @@ void TBoss4Type3::update_target_effect_timer() {
         active = 0;
     }
     if (is_split_screen()) {
-        if (captured_player == 0xFFFF) {
+        if (captured_player == NO_ENTITY_ID) {
             active = 0;
         }
     } else if (captured_player != local_client_id) {
@@ -944,8 +945,8 @@ void TBoss4Type3::advance_wait_next() {
     if (actorFlags & 0x800) {
         send_action(2);
     } else {
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
         send_action(10);
     }
 }
@@ -1029,12 +1030,12 @@ void TBoss4Type3::enter_go_up() {
 void TBoss4Type3::advance_go_up() {
     u16 id;
     if (state_timer == 0) {
-        if (captured_player != 0xFFFF) {
-            send_action(0xD);
+        if (captured_player != NO_ENTITY_ID) {
+            send_action(13);
         } else {
             id = pick_random_target_player();
-            if (id != 0xFFFF) {
-                send_attack_code(0xB, id);
+            if (id != NO_ENTITY_ID) {
+                send_attack_code(11, id);
             } else {
                 send_action(0xC);
             }
@@ -1056,7 +1057,7 @@ void TBoss4Type3::enter_go_down() {
     node = 0x10;
     prev_heading = heading;
     play_sound_effect(0x4003B032, &position, 0, 1);
-    if (captured_player == 0xFFFF) {
+    if (captured_player == NO_ENTITY_ID) {
         play_sound_effect(0x4003C62D, 0, 0, 0);
     }
     camera_mode = 0;
@@ -1066,12 +1067,12 @@ void TBoss4Type3::enter_go_down() {
 void TBoss4Type3::advance_go_down() {
     u16 id;
     if (state_timer == 0) {
-        if (captured_player != 0xFFFF) {
+        if (captured_player != NO_ENTITY_ID) {
             send_action(16);
             return;
         }
         id = pick_random_target_player();
-        if (hp <= capture_hp && id != 0xFFFF) {
+        if (hp <= capture_hp && id != NO_ENTITY_ID) {
             send_attack_code(14, id);
             return;
         }
@@ -1098,8 +1099,8 @@ void TBoss4Type3::enter_homing() {
 
 void TBoss4Type3::advance_homing() {
     if (state_timer == 0) {
-        capture_target = 0xFFFF;
-        send_action(0xC);
+        capture_target = NO_ENTITY_ID;
+        send_action(12);
     }
 }
 
@@ -1114,7 +1115,7 @@ void TBoss4Type3::update_homing() {
     a = &node_positions[0][1];
     b = &node_positions[0][2];
     id = capture_target;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         set_action_from_table(1);
         return;
     }
@@ -1277,14 +1278,14 @@ void TBoss4Type3::enter_capture() {
 
 void TBoss4Type3::advance_capture() {
     if (!is_player_in_boss_area(capture_target)) {
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
         send_random_action(0, 2);
         return;
     }
     if (state_timer == 0) {
         captured_player = capture_target;
-        capture_target = 0xFFFF;
+        capture_target = NO_ENTITY_ID;
         play_sound_effect(0x4003C12C, 0, 0, 0);
         move_count = 0;
         spawn_random_effect();
@@ -1298,11 +1299,11 @@ void TBoss4Type3::update_capture() {
     Vec *pos;
     TParticleCtrl *h;
     id = capture_target;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         set_action_from_table(1);
         return;
     }
-    if (id == 0xFFFF || (p = get_player_by_client_id(id)) == NULL) {
+    if (id == NO_ENTITY_ID || (p = get_player_by_client_id(id)) == NULL) {
         v.x = v.y = v.z = 0.0f;
     } else {
         VecCopy(&v, &p->body_center);
@@ -1383,9 +1384,9 @@ void TBoss4Type3::enter_bura() {
 void TBoss4Type3::advance_bura() {
     s32 count;
     u16 id = captured_player;
-    if (id != 0xFFFF && !is_player_in_boss_area(id)) {
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+    if (id != NO_ENTITY_ID && !is_player_in_boss_area(id)) {
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
     }
     if (state_timer == 0) {
         move_count = move_count + 1;
@@ -1419,29 +1420,29 @@ void TBoss4Type3::enter_libera() {
 
 void TBoss4Type3::advance_libera() {
     if (!is_player_in_boss_area(captured_player)) {
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
         send_random_action(0, 2);
         return;
     }
     if (state_timer == 0) {
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
         send_random_action(0, 2);
     }
 }
 
 void TBoss4Type3::update_libera() {
     u16 id = captured_player;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         set_action_from_table(1);
         return;
     }
     turn_toward_player(id);
-    if (state_timer == 0x31) {
-        start_pad_rumble_client(0xC0, 0xF, (s16)captured_player);
-        capture_target = 0xFFFF;
-        captured_player = 0xFFFF;
+    if (state_timer == 49) {
+        start_pad_rumble_client(0xC0, 15, (s16)captured_player);
+        capture_target = NO_ENTITY_ID;
+        captured_player = NO_ENTITY_ID;
     }
     if (--state_timer < 0) {
         set_action_from_table(1);

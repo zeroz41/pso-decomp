@@ -34,6 +34,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 static const char *TBoss3VoloptCore_name = "TBoss3VoloptCore";
@@ -315,7 +316,7 @@ void TBoss3VoloptCore::update_charge_state() {
         vec3_add_to(&position, &velocity);
         check_target_collision();
         if (distance < 10.0f) {
-            targetId = 0xFFFF;
+            targetId = NO_ENTITY_ID;
             run_move_action();
         }
         break;

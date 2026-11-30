@@ -55,6 +55,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";
@@ -498,7 +499,7 @@ u16 TObjEnePanarms::turn_to_nearest_player(s32 max_step, s32 mode) {
     Vec sp;
     s32 t;
     s32 var;
-    if ((t = find_nearest_visible_player(this, &sp, 200.0f)) != 0xFFFF) {
+    if ((t = find_nearest_visible_player(this, &sp, 200.0f)) != NO_ENTITY_ID) {
         if (mode == 0 || vector_length(&sp) < 30.0f) {
             var = 0;
         } else {
@@ -514,7 +515,7 @@ u16 TObjEnePanarms::turn_to_nearest_player(s32 max_step, s32 mode) {
 
 void TObjEnePanarms::turn_toward_target(s32 max_step) {
     Vec sp;
-    if (this->find_nearest_enemy_with_flag(&sp, (f32)500.0f) == 0xFFFF) {
+    if (this->find_nearest_enemy_with_flag(&sp, 500.0f) == NO_ENTITY_ID) {
         if (entity_id & 1) {
             max_step *= -1;
         }
@@ -844,7 +845,7 @@ void TObjEnePanarms::enter_dead() {
     refresh_lobby_state();
     this->send_entity_set_flags();
     st = 5;
-    if (find_nearest_visible_player(this, &v, 200.0f) != 0xFFFF) {
+    if (find_nearest_visible_player(this, &v, 200.0f) != NO_ENTITY_ID) {
         if (v.x * sin_table_lookup(this->rotation.y) + v.z * cos_table_lookup(this->rotation.y) < 0.0f) {
             st = 4;
         }

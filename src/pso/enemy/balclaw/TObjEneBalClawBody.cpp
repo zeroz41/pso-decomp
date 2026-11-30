@@ -40,6 +40,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
+#include "pso/object/base/EntityId.h"
 
 static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
 
@@ -487,17 +488,17 @@ void TObjEneBalClawBody::update_attack() {
             this->reset_enemy_state();
             return;
         }
-        if (this->attacker_id < 0x1000) {
+        if (this->attacker_id < FIRST_ENEMY_ID) {
             this->targetId = this->attacker_id;
             this->target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
             if (this->target != NULL && (((TObjChara *)this->target)->actorFlags & 0x04000800)) {
-                this->targetId = 0xFFFF;
+                this->targetId = NO_ENTITY_ID;
                 this->target = NULL;
             }
         } else {
             this->find_target_in_range(250.0f);
         }
-        if (this->targetId != 0xFFFF) {
+        if (this->targetId != NO_ENTITY_ID) {
             this->behavior_flags &= ~0x20000;
             this->requested_action = 6;
             this->state = 1;
@@ -604,7 +605,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             return;
         }
         this->find_target_in_range(250.0f);
-        if (this->targetId != 0xFFFF) {
+        if (this->targetId != NO_ENTITY_ID) {
             this->requested_action = 1;
             this->state = 1;
             if (select_enemy_destination(this, this->body_center, 1) != 0) {
@@ -913,7 +914,7 @@ void TObjEneBalClawBody::update_combine() {
                     all = 0;
                 }
             } else {
-                this->child_ids[i] = 0xFFFF;
+                this->child_ids[i] = NO_ENTITY_ID;
             }
         }
         if (--this->state_timer <= 0 || cnt == 0) {

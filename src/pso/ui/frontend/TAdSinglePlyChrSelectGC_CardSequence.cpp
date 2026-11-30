@@ -65,6 +65,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
+#include "pso/object/base/EntityId.h"
 
 s32 is_card_flag_set(s32 client_id) { return test_card_flag(client_id, 1); }
 void draw_ginja_box_tree(NJS_OBJECT *node) {
@@ -3267,7 +3268,7 @@ s32 TAdEnterSerialAccessGC::get_serial_seed() {
 
 CharacterSaveRecord *get_character_save_record(u32 client) {
     if (is_split_screen()) {
-        if (client == 0xFFFF) {
+        if (client == NO_ENTITY_ID) {
             return get_split_screen_character_save_record(0U);
         }
         return get_split_screen_character_save_record(client);

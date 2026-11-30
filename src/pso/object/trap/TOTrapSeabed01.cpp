@@ -47,6 +47,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *seabed_trap_model_filenames[] = {
@@ -332,7 +333,7 @@ void TOTrapSeabed01::check_hold_player() {
     f32 distance;
     target = NULL;
     player = find_nearest_visible_player(this, NULL, range);
-    if (player != 0xFFFF) {
+    if (player != NO_ENTITY_ID) {
         held = get_player_by_client_id(player);
         target = held;
         if (target != NULL) {
@@ -347,7 +348,7 @@ void TOTrapSeabed01::check_hold_player() {
                 play_floor_sound(0);
                 return;
             }
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
     }

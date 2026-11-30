@@ -76,6 +76,7 @@
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *boss4_type2_class_name = "TBoss4Type2";
@@ -171,8 +172,8 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     node_tables.init(boss4_type2_model_node_table, 6);
     angle = 0;
     move_count = 0;
-    target_player = 0xFFFF;
-    move_frames = floor_to_float(dispatch_shared_handler_a(0x37)->values.floats[0]);
+    target_player = NO_ENTITY_ID;
+    move_frames = floor_to_float(dispatch_shared_handler_a(55)->values.floats[0]);
     if (move_frames < 1 || move_frames > 25) {
         move_frames = 4;
     }
@@ -445,7 +446,7 @@ void TBoss4Type2::apply_packed_state(u32 code) {
     target_bits = code >> 20;
     target_player = target_bits & 0xF;
     if (((code >> 20) & 0xF) == 0xF) {
-        target_player = 0xFFFF;
+        target_player = NO_ENTITY_ID;
     }
     calc_grid_target_position();
     next_action = code & 0xF;
@@ -554,7 +555,7 @@ void TBoss4Type2::choose_next_action() {
     s32 r;
     u16 id;
     id = TBoss4Type3::pick_random_target_player();
-    if (hp <= half_hp && id != 0xFFFF) {
+    if (hp <= half_hp && id != NO_ENTITY_ID) {
         r = pick_weighted_random(4, boss4_type2_next_action_weights_a, boss4_type2_next_actions_a);
     } else {
         r = pick_weighted_random(3, boss4_type2_next_action_weights_b, boss4_type2_next_actions_b);
@@ -1036,7 +1037,7 @@ void TBoss4Type2::md_recover_update() {
         if (effect != 0) {
             effect->set_flags(0x40);
         }
-        if (target_player != 0xFFFF) {
+        if (target_player != NO_ENTITY_ID) {
             player = get_player_by_client_id(target_player);
             if (player != 0) {
                 VecCopy(&pos, player->get_position_ptr());

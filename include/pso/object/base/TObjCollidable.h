@@ -47,7 +47,7 @@ public:
     // Clear / set the collision flag (bit 1) of every body.
     void disable_all_bodies();
     void enable_all_bodies();
-    // A per-client mark on each body: is_body_flag_valid checks the body index and client (< 12),
+    // A per-client mark on each body: is_body_flag_valid checks the body index and client (< CLIENT_SLOT_COUNT),
     // test_body_flag reads body_flags[index] against the client's bit, set_body_flag / clear_body_flag change it.
     s32 is_body_flag_valid(s32 index, u16 client);
     s32 test_body_flag(s32 index, u16 client);
@@ -68,7 +68,7 @@ public:
     void register_object_by_id();
     s32 unregister_object_by_id();
     void send_object_state_update(QuestObjectEntry *saved_state);
-    // A player (client id, 0xFFFF for none) uses the action button on it.
+    // A player (client id, NO_ENTITY_ID for none) uses the action button on it.
     virtual void interact(u16 client);
     s32 set_flag8();
     s32 has_interactor();
@@ -78,7 +78,7 @@ public:
     // The ground polygons project_actor_to_ground last found (csnVectorUnder's
     // cache), NULL to query without one.
     CsnGroundCandidates *ground_cache;
-    u16 interactor;  // client id of the player interacting, 0xFFFF for none
+    u16 interactor;  // client id of the player interacting, NO_ENTITY_ID for none
     u16 hit_receive_state;  // 1 allows this object to receive hits
     CursorAction cursor_action;
     FlagWord *body_flags;  // one word per collision body

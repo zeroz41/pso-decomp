@@ -46,6 +46,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/object/base/EntityId.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";
@@ -171,7 +172,7 @@ void TWindowCtrlPlayer::update_target_info_window() {
         }
     } else {
         u16 id = TObjPlayer::get_battle_ctrl_id(client_id);
-        if (id != 0xFFFF) {
+        if (id != NO_ENTITY_ID) {
             TWindowLockOn *w = lock_on_window;
             if (w == NULL) {
                 lock_on_window = TWindowLockOn::create_for_target(client_id, id);
@@ -264,7 +265,7 @@ void TWindowCtrlPlayer::update_short_list_request() {
             idx = is_player_input_active(client_id);
             id = TObjPlayer::get_current_target_id();
             if (is_main_menu_open() || is_suppressed() ||
-                (id != 0xFFFF && id != client_id) || is_main_menu_disabled() ||
+                (id != NO_ENTITY_ID && id != client_id) || is_main_menu_disabled() ||
                 TWindowCtrl::get_display_flag() != 0) {
                 if (short_list != NULL) {
                     short_list->queue_destruction();

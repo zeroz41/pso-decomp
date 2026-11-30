@@ -42,6 +42,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 
@@ -424,7 +425,7 @@ u16 TObjEneBm3Fly::get_active_id() {
     if (this->attacking != 0) {
         return this->target_id;
     }
-    return 0xFFFFU;
+    return NO_ENTITY_ID;
 }
 
 void TObjEneBm3Fly::play_pitched_cue() {

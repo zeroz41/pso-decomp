@@ -95,6 +95,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];
@@ -424,7 +425,7 @@ void TBoss8Dragon::load_resources() {
     }
     boss8_dragon_hold_mode = 0;
     boss8_dragon_player_control = 0;
-    boss8_dragon_control_client_id = 0xFFFF;
+    boss8_dragon_control_client_id = NO_ENTITY_ID;
     TWindowCtrl::suppress_all_slots();
     TBoss8DragonEffTail::load_resources();
 }
@@ -533,7 +534,7 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
         this->renderFadeStates[j].activate_and_dispatch();
     }
     this->player_controlled = 0;
-    this->target_client_id = 0xFFFF;
+    this->target_client_id = NO_ENTITY_ID;
     this->controlTimer = 0;
     this->facingAngle = 0;
     this->set_mode_params(2);
@@ -886,7 +887,7 @@ void TBoss8Dragon::update_damage_threshold() {
 }
 
 s32 TBoss8Dragon::select_air_fire_target(Vec *out) {
-    TObjPlayer *list[12];
+    TObjPlayer *list[CLIENT_SLOT_COUNT];
     TObjPlayer *p;
     s32 bestHp;
     s32 n;
@@ -902,7 +903,7 @@ s32 TBoss8Dragon::select_air_fire_target(Vec *out) {
     f32 lim;
     lim = 6400.0f;
     n = 0;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p->is_valid_target() &&
             horizontal_distance_squared(&p->position, &this->position) >= lim) {
@@ -1511,13 +1512,13 @@ void TBoss8Dragon::select_freeze_target() {
         this->player_controlled = 1;
     } else {
         this->player_controlled = 0;
-        this->target_client_id = 0xFFFFU;
+        this->target_client_id = NO_ENTITY_ID;
         return;
     }
     this->controlTimer = 0x96;
     this->controller_input = &controller_input_state.controllers[0];
     if (is_online()) {
-        if (boss8_dragon_control_client_id == 0xFFFFU) {
+        if (boss8_dragon_control_client_id == NO_ENTITY_ID) {
             client_id = this->find_player_on_floor();
         } else {
             client_id = boss8_dragon_control_client_id;
@@ -1560,8 +1561,8 @@ void TBoss8Dragon::release_grabbed_player() {
         player->protection.reset_lobby_model();
         player->position.y = 0.0f;
         client_id = this->target_client_id;
-        if ((client_id == local_client_id) && ((s16) this->mode == 0x15)) {
-            send_6x2F_change_player_hp(0xFFFF, client_id, 0);
+        if ((client_id == local_client_id) && ((s16) this->mode == 21)) {
+            send_6x2F_change_player_hp(NO_ENTITY_ID, client_id, 0);
         }
     }
     this->player_controlled = 0;

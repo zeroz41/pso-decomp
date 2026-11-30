@@ -36,6 +36,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/FloorPopulation.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -296,10 +297,10 @@ s32 TObjCollidable::unregister_object_by_id() {
     if (entity_table[lo] == this) {
         memcpy(&entity_table[lo], &entity_table[lo + 1], (count - (lo + 1)) * sizeof(*entity_table));
         entity_table_count--;
-        u16 kind = get_entity_id();
-        if (kind < 0x1000) {
+        u16 own_id = get_entity_id();
+        if (own_id < FIRST_ENEMY_ID) {
             registered_player_count--;
-        } else if (kind < 0x4000) {
+        } else if (own_id < FIRST_OBJECT_ID) {
             registered_enemy_count--;
         } else {
             registered_object_count--;
@@ -320,10 +321,10 @@ u16 register_entity_by_id(TObjCollidable *actor) {
     s32 lo;
     s32 mid;
     s32 hi;
-    u16 kind;
+    u16 actor_id;
 
     id = actor->entity_id;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         return id;
     }
     hi = entity_table_count - 1;
@@ -346,10 +347,10 @@ u16 register_entity_by_id(TObjCollidable *actor) {
     }
     entity_table[lo] = actor;
     entity_table_count++;
-    kind = actor->get_entity_id();
-    if (kind < 0x1000) {
+    actor_id = actor->get_entity_id();
+    if (actor_id < FIRST_ENEMY_ID) {
         registered_player_count++;
-    } else if (kind < 0x4000) {
+    } else if (actor_id < FIRST_OBJECT_ID) {
         registered_enemy_count++;
     } else {
         registered_object_count++;
@@ -362,10 +363,10 @@ TObjCollidable *find_entity_by_id(u16 id) {
     s32 mid;
     s32 hi;
     TObjCollidable *entity;
-    if (id == 0xffff) {
+    if (id == NO_ENTITY_ID) {
         return NULL;
     }
-    if (id < 12) {
+    if (id < CLIENT_SLOT_COUNT) {
         return get_player_by_client_id(id);
     }
     lo = 0;
@@ -576,7 +577,7 @@ s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, Col
     }
     VecCopy(&radial, &actor->prev_position);
     subtract_vector(&radial, &contact->center);
-    if (enable_v2_features != 0 && actor->entity_id < 0x1000) {
+    if (enable_v2_features != 0 && actor->entity_id < FIRST_ENEMY_ID) {
         f32 hw = contact->half_width;
         f32 hd = contact->radius;
         f32 xl;
@@ -969,7 +970,7 @@ void check_enemy_body_collisions(TObjCollidable *actor) {
         for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
             other = TObjPlayer::get_player_data(i);
             if (other != NULL) {
-                if (actor->room == other->room || actor->entity_id < 0x1000) {
+                if (actor->room == other->room || actor->entity_id < FIRST_ENEMY_ID) {
                     contact = actor->find_actor_body_contact(other, 10000.0f);
                     if (contact != NULL) {
                         actor->bodies->flags |= 0x100000;
@@ -1060,14 +1061,14 @@ CollisionBody *init_collision_body_parts(TObjCollidable *actor, const CollisionB
 s32 project_actor_to_ground(TObjCollidable *actor, Vec *pos, Vec *normal) {
     Vec origin;
     CsnHit *hit;
-    u16 room_kind;
+    u16 id_kind;
     CsnGroundCandidates *cache;
     s32 mask;
     VecCopy(&origin, pos);
     origin.y += 10.0f;
-    room_kind = get_entity_id_kind(actor->entity_id);
+    id_kind = get_entity_id_kind(actor->entity_id);
     mask = 0x15;
-    if (room_kind == 0) {
+    if (id_kind == FIRST_PLAYER_ID) {
         mask = 0x55;
     }
     cache = actor->ground_cache;
@@ -1115,7 +1116,7 @@ TObjCollidable::TObjCollidable(TObject *parent) : TObjBase(parent) {
     ground_cache = NULL;
     body_count = 0;
     bodies = NULL;
-    interactor = 0xFFFF;
+    interactor = NO_ENTITY_ID;
     body_flags = NULL;
     clear_hit_receive_state();
 }

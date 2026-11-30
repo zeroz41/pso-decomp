@@ -2,6 +2,7 @@
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/hud/CollisionBodyFlags.h"
+#include "pso/object/base/EntityId.h"
 
 void free_main_cursor_resources() {  }
 void load_main_cursor_resources() {  }
@@ -58,7 +59,7 @@ s32 TObjCollidable::is_body_flag_valid(s32 index, u16 client) {
     if (body_flags == NULL) {
         return 0;
     }
-    if (client >= 0xCU) {
+    if (client >= (u32)CLIENT_SLOT_COUNT) {
         return 0;
     }
     return index < body_count;

@@ -45,6 +45,7 @@
 #include "pso/quest/QuestOpcodeTables.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 // The Ninja camera the view matrix is built from each frame: position,
 // direction, roll, angle and clip planes.
@@ -1121,14 +1122,14 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
     TObjPlayer *actor;
     TCameraController *controller;
     if (is_split_screen()) {
-        id = 0xFFFF;
+        id = NO_ENTITY_ID;
         if (view < 0) {
             index = view;
         } else {
             index = TCameraCtrl::get_camera_mode();
         }
         if (index >= 4) {
-            return 0xFFFF;
+            return NO_ENTITY_ID;
         }
         controller = camera_controller_registry[index];
         if (controller != NULL) {
@@ -1142,7 +1143,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
             return ((TObjBase *)actor)->get_entity_id();
         }
     }
-    return 0xFFFF;
+    return NO_ENTITY_ID;
 }
 
 void TCameraCtrl::restore_full_screen_view() {
@@ -1330,7 +1331,7 @@ void TCameraCtrl::sync_split_view_slots(s32 view, s32 all_views) {
     s32 id;
     if (camera_ctrl_instance != NULL) {
         id = (u16)TCameraCtrl::get_nth_view_player_id(view);
-        if (id != 0xFFFF) {
+        if (id != NO_ENTITY_ID) {
             camera_ctrl_instance->view_yaw[id] = camera_ctrl_instance->yaw;
             VecCopy(&camera_ctrl_instance->view_pos[id], &camera_ctrl_instance->pos);
         }

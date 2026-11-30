@@ -9,9 +9,9 @@ class TObjCollidable;
 extern "C" TObjCollidable *find_entity_by_id(u16 id);
 
 // The entity table find_entity_by_id searches, sorted by entity id:
-// entity_table_count entries in all, players (ids below 0x1000) first, then
-// enemies (ids below 0x4000), then the other objects; the three counts split it.
-extern TObjCollidable *entity_table[0x18C];
+// entity_table_count entries in all, players (ids below FIRST_ENEMY_ID) first, then
+// enemies (ids below FIRST_OBJECT_ID), then the other objects; the three counts split it.
+extern TObjCollidable *entity_table[396];
 extern s32 entity_table_count;
 extern s32 registered_player_count;
 extern s32 registered_enemy_count;

@@ -15,6 +15,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TOTrap::class_name = "TOTrap";
 
@@ -66,7 +67,7 @@ void TOTrap::update_springing() {
     TObjPlayer *pl;
     calc_attach_pos();
     this->player = find_nearest_visible_player(this, 0, this->range);
-    if (this->player != 0xFFFF) {
+    if (this->player != NO_ENTITY_ID) {
         pl = get_player_by_client_id(this->player);
         this->target = pl;
         if (this->target != 0) {
@@ -77,7 +78,7 @@ void TOTrap::update_springing() {
                         this->dist, pl, &position, this->set_params[0], 0);
                 }
             } else {
-                this->player = 0xFFFF;
+                this->player = NO_ENTITY_ID;
                 this->target = 0;
             }
         }
@@ -94,14 +95,14 @@ void TOTrap::submit_cursor_and_notify() {
 void TOTrap::find_target_player() {
     calc_attach_pos();
     this->player = find_nearest_visible_player(this, 0, this->range);
-    if (this->player != (u16)0xFFFF) {
+    if (this->player != (u16)NO_ENTITY_ID) {
         this->target = get_player_by_client_id(this->player);
         if (this->target != 0) {
             if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) < this->range * this->range) {
                 this->mode = 2;
             }
         } else {
-            this->player = 0xFFFF;
+            this->player = NO_ENTITY_ID;
             this->target = 0;
         }
     } else {
@@ -209,7 +210,7 @@ TOTrap::~TOTrap() {}
 TOTrap::TOTrap(TObject *parent) : TObjChara(parent) {
     m_name = TOTrap::class_name;
     range = dist = 0.0f;
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     visible = 1;
 }
 

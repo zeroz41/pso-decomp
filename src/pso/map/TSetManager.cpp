@@ -64,6 +64,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -307,7 +308,7 @@ void handle_6x76_set_entity_set_flags(G_SetEntitySetFlags_6x76 *command) {
     u16 id;
     command->bswap();
     id = command->header.entity_id;
-    if (id >= 0x1000 && id < 0x4000) {
+    if (id >= FIRST_ENEMY_ID && id < FIRST_OBJECT_ID) {
         a = &floor_enemy_group_table[command->floor];
         if (a->enemy_rows != NULL) {
             e = a->enemy_rows;
@@ -328,7 +329,7 @@ void handle_6x76_set_entity_set_flags(G_SetEntitySetFlags_6x76 *command) {
         }
     }
     id = command->header.entity_id;
-    if (id >= 0x4000 && id < 0xFFFF) {
+    if (id >= FIRST_OBJECT_ID && id < NO_ENTITY_ID) {
         a2 = &floor_enemy_group_table[command->floor];
         if (a2->object_rows != NULL) {
             e2 = a2->object_rows;
@@ -1123,7 +1124,7 @@ void spawn_decorations_in_range(TSetManager *manager) {
     for (i = 0; i < floor_decoration_row_count; i++, p++) {
         if (p->type != -1 && !(p->flags & 2) && !(p->flags & 8)
             && is_within_camera_distance(manager, &p->placement.position, tbl[p->type].creation_distance_squared) == 1) {
-            p->placement.entity_id = 0xFFFF;
+            p->placement.entity_id = NO_ENTITY_ID;
             p->placement.set_index = -1;
             obj = call_area_set_factory(manager, p);
             if (obj != NULL) {
@@ -1249,7 +1250,7 @@ s32 load_map_decoration_rows(s32 map, s32 grp, s32 room) {
     for (i = 0; i < floor_decoration_row_count; i++) {
         swap_object_row_endian(&floor_decoration_rows[i]);
         floor_decoration_rows[i].flags = 0;
-        floor_decoration_rows[i].placement.entity_id = 0xFFFF;
+        floor_decoration_rows[i].placement.entity_id = NO_ENTITY_ID;
         floor_decoration_rows[i].placement.set_index = -1;
     }
     return 1;

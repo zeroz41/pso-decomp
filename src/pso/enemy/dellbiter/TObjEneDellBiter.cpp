@@ -77,6 +77,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 player_stats *dellbiter_boss_stat_handle;
@@ -557,7 +558,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
     f32 distance;
     f32 best;
     best = 0.0f;
-    id = 0xFFFF;
+    id = NO_ENTITY_ID;
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
@@ -570,7 +571,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
             }
         }
     }
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         enemy_set_target_id(id);
         return 1;
     }

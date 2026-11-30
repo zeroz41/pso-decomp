@@ -32,6 +32,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma fp_contract on
 
@@ -102,7 +103,7 @@ void TTecRaZonde::run_task() {
         return;
     }
     for (i = 0; i < razonde_band_emitter_table[this->band].count; i++) {
-        if (this->sourceId < 12) {
+        if (this->sourceId < CLIENT_SLOT_COUNT) {
             if (i == 1) {
                 create_timed_particle_emitter(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
             } else {

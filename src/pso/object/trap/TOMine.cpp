@@ -2,6 +2,7 @@
 #include "pso/object/trap/TOMine.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
+#include "pso/object/base/EntityId.h"
 struct game_command_header;
 
 #include "types.h"
@@ -158,7 +159,7 @@ TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     detect_radius = 0.0f;
     attack.power = 0.0f;
     attack.kind = 0;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     color.a = 0.0f;
     color.r = 0.0f;
     color.g = 0.0f;
@@ -571,7 +572,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
     if (owner != NULL) {
         set_trap_type(owner->get_entity_id());
     } else {
-        owner_entity_id = 0xFFFF;
+        owner_entity_id = NO_ENTITY_ID;
     }
     player = NULL;
     if (get_trap_type() != 0xFFFF && get_trap_type() < 0x1000) {
@@ -655,7 +656,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             set_instance(1);
         }
         behavior = 0;
-        target_id = 0xFFFF;
+        target_id = NO_ENTITY_ID;
         actorFlags |= 0x60000000;
         init_collision_body_parts(this, mine_collision_body_parts, 1);
         register_object_by_id();
@@ -675,7 +676,7 @@ void *TOMineTrap::get_mine_data_ptr() { return &float_position; }
 TOMineTrap *TOMineTrap::create_placed_trap(TObjBase *owner, s16 kind, s16 slot) {
     u16 id;
     TObjPlayer *player;
-    if (enable_v2_features != 1 || owner == NULL || (id = owner->get_entity_id()) == 0xFFFF || id >= 0x1000 ||
+    if (enable_v2_features != 1 || owner == NULL || (id = owner->get_entity_id()) == NO_ENTITY_ID || id >= FIRST_ENEMY_ID ||
         (player = get_player_by_client_id(id)) == NULL || player->get_floor() != get_current_floor() ||
         kind < 0 || kind >= 4 || slot < 0 || slot > 0x14) {
         return NULL;
@@ -733,13 +734,13 @@ void TOMineTrap::run_task() {
                 continue;
             }
             id = p->get_entity_id();
-            if (id == 0xFFFF) {
+            if (id == NO_ENTITY_ID) {
                 continue;
             }
             if (id == get_trap_type() && TOMineTrap::get_trap_count() != 1) {
                 continue;
             }
-            if (id < 0x1000) {
+            if (id < FIRST_ENEMY_ID) {
                 TObjChara *chara = p;
                 if (TObjPlayer::get_player_count() == 1 && p->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&position, &chara->position) < trigger_radius * trigger_radius) {
@@ -759,7 +760,7 @@ void TOMineTrap::run_task() {
                         owner_message_state = show_owner_message(chara);
                     }
                 }
-            } else if (id < 0x4000) {
+            } else if (id < FIRST_OBJECT_ID) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     switch (attack.kind) {
@@ -802,7 +803,7 @@ s32 TOMineTrap::find_target_in_range() {
     s32 i;
     u16 id;
 
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     target = 0;
     if (set_params[0] > 0) {
         set_params[0]--;
@@ -814,14 +815,14 @@ s32 TOMineTrap::find_target_in_range() {
             continue;
         }
         id = actor->get_entity_id();
-        if (id == 0xFFFF) {
+        if (id == NO_ENTITY_ID) {
             continue;
         }
         if (id == get_trap_type() && TOMineTrap::get_trap_count() != 1 &&
             lobby_rule_settings.get_rules_active() != 0) {
             continue;
         }
-        if (id < 0x1000) {
+        if (id < FIRST_ENEMY_ID) {
             if (((TObjPlayer *)actor)->get_floor() != get_current_floor()) {
                 continue;
             }
@@ -830,7 +831,7 @@ s32 TOMineTrap::find_target_in_range() {
                 target = actor;
                 return 1;
             }
-        } else if (id < 0x4000) {
+        } else if (id < FIRST_OBJECT_ID) {
             if (horizontal_distance_squared(&position, &actor->position) < detect_radius * detect_radius) {
                 target_id = id;
                 target = actor;

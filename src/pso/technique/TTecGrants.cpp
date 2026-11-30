@@ -37,6 +37,7 @@
 #include <stddef.h>
 #include "pso/technique/TTecLuker.h"
 #include "pso/player/TargetCursorList.h"
+#include "pso/object/base/EntityId.h"
 
 
 // One-texture list that render() fills with a copy of the ring-wave frame and draws with; same shape as
@@ -243,7 +244,7 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
     scale.y = 0.05f;
     scale.z = 0.05f;
     scale_rate = 0.05f;
-    if ((u16)owner_id == 0xffff && pos != NULL) {
+    if ((u16)owner_id == NO_ENTITY_ID && pos != NULL) {
         VecCopy(&position, pos);
         scale.x = start_scale;
         scale.y = start_scale;

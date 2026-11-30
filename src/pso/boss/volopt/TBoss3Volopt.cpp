@@ -57,6 +57,7 @@
 #include "pso/object/door/TODoorVoShip.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 #pragma readonly_strings on
 
 
@@ -168,7 +169,7 @@ static BmlResourceDescriptor bm_boss3_volopt_ap_resource_descriptor = {
     "bm_boss3_volopt_ap.bml", bm_boss3_volopt_ap_model_names, bm_boss3_volopt_ap_motion_names, 25, 17,
 };
 
-static u16 volopt_target_entity_ids[6] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+static u16 volopt_target_entity_ids[6] = {NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID};
 static Vec boss3_volopt_intro_camera_poses[4] = {
     {0.0f, 20.0f, -4890.0f},
     {0.0f, 20.0f, -6000.0f},
@@ -183,11 +184,11 @@ static Vec volopt_phase2_player_positions[4] = {
 };
 static s32 volopt_phase2_player_angles[4] = {0, 0x8000, 0x4000, 0xC000};
 
-u16 volopt_cage_id = 0xFFFF;
+u16 volopt_cage_id = NO_ENTITY_ID;
 s32 volopt_cage_group = 0xFFFF;
-u16 volopt_p02_id = 0xFFFF;
-u16 volopt_hiraisin_id = 0xFFFF;
-u16 volopt_core_id = 0xFFFF;
+u16 volopt_p02_id = NO_ENTITY_ID;
+u16 volopt_hiraisin_id = NO_ENTITY_ID;
+u16 volopt_core_id = NO_ENTITY_ID;
 static const char *TBoss3Volopt_name = "TBoss3Volopt";
 
 BmlResource *boss3_volopt_resources;
@@ -379,14 +380,14 @@ TBoss3Volopt::~TBoss3Volopt() {
         send_entity_set_flags();
     }
     vol_opt_active_hit_zone = 0xFFFF;
-    volopt_cage_id = 0xFFFF;
+    volopt_cage_id = NO_ENTITY_ID;
     volopt_cage_group = 0xFFFF;
     volopt_p02_id = 0xFFFF;
     volopt_hiraisin_id = 0xFFFF;
     for (i = 0; i < 6; i++) {
         volopt_target_entity_ids[i] = 0xFFFF;
     }
-    volopt_core_id = 0xFFFF;
+    volopt_core_id = NO_ENTITY_ID;
 }
 
 void TBoss3Volopt::load_resources() {
@@ -411,7 +412,7 @@ void TBoss3Volopt::load_resources() {
     volopt_shutter_global_param = boss3_volopt_resources->models[13].texlist;
     TObjVoloptPillar::cache_target_values();
     TObjVoloptCage::init_break_model();
-    volopt_p02_id = 0xFFFF;
+    volopt_p02_id = NO_ENTITY_ID;
     volopt_resources_loaded = 0;
     volopt_phase1_camera = (VoloptCameraParams *)dispatch_shared_handler_a(0x27);
     volopt_phase2_camera = (VoloptCameraParams *)dispatch_shared_handler_a(0x28);
@@ -534,7 +535,7 @@ void TBoss3Volopt::move_to_arena(s32 phase2) {
         if (phase2 != 0) {
             for (i = 0; i < registered_player_count; i++) {
                 player = TObjPlayer::get_player_data(i);
-                if (player != NULL && get_entity_id_kind(player->get_entity_id()) == 0 && player->get_area() == AREA_VOL_OPT) {
+                if (player != NULL && get_entity_id_kind(player->get_entity_id()) == FIRST_PLAYER_ID && player->get_area() == AREA_VOL_OPT) {
                     send_position(player, &volopt_phase2_player_positions[i], volopt_phase2_player_angles[i]);
                 }
             }
@@ -557,7 +558,7 @@ void TBoss3Volopt::select_phase1_attack() {
     s32 count;
     s32 count_v1;
 
-    if (are_p01s_idle() && find_nearest_visible_player(this, 0, 400.0f) != 0xFFFF) {
+    if (are_p01s_idle() && find_nearest_visible_player(this, 0, 400.0f) != NO_ENTITY_ID) {
     if (attack_delay > 0) {
         attack_delay--;
     } else if (is_v2_mode()) {
@@ -698,7 +699,7 @@ void TBoss3Volopt::select_phase2_attack() {
     if (!is_p02_idle()) {
         return;
     }
-    if (find_nearest_visible_player(this, 0, 400.0f) == 0xFFFF) {
+    if (find_nearest_visible_player(this, 0, 400.0f) == NO_ENTITY_ID) {
         return;
     }
     if (attack_delay > 0) {
@@ -774,7 +775,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 1:
-            if (p02->can_action() && targetId != 0xFFFF) {
+            if (p02->can_action() && targetId != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -800,7 +801,7 @@ void TBoss3Volopt::select_phase2_attack() {
             attack_step++;
             return;
         case 3:
-            if (p02->can_set_motion() && target != 0xFFFF) {
+            if (p02->can_set_motion() && target != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
@@ -840,7 +841,7 @@ void TBoss3Volopt::select_phase2_attack() {
         case 1:
             if (p02->can_action()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
-                if (target != 0xFFFF) {
+                if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
                     packet.header.entity_id = entity_id;
@@ -869,7 +870,7 @@ void TBoss3Volopt::select_phase2_attack() {
         case 3:
             if (p02->can_set_motion()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
-                if (target != 0xFFFF) {
+                if (target != NO_ENTITY_ID) {
                     TBoss3VoloptActionPacket packet;
                     packet.init();
                     packet.header.entity_id = entity_id;
@@ -1495,13 +1496,13 @@ s32 TBoss3Volopt::collect_candidate_players() {
 u16 TBoss3Volopt::find_random_player() {
     TObjPlayer *player;
     if (collect_candidate_players() == 0) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     player = candidate_players[(s32)((f32)volopt_candidate_count * (3.0517578e-05f * (f32)rand()))];
     if (player != NULL) {
         return player->get_entity_id();
     }
-    return 0xFFFF;
+    return NO_ENTITY_ID;
 }
 
 u16 TBoss3Volopt::find_strongest_player() {
@@ -1511,7 +1512,7 @@ u16 TBoss3Volopt::find_strongest_player() {
     TObjPlayer *player;
 
     if (collect_candidate_players() == 0) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     best_hp = 0;
     best = NULL;
@@ -1528,5 +1529,5 @@ u16 TBoss3Volopt::find_strongest_player() {
     if (best != NULL) {
         return best->get_entity_id();
     }
-    return 0xFFFF;
+    return NO_ENTITY_ID;
 }

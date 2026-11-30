@@ -43,6 +43,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/FileExtension.h"
 #include "pso/map/Episode.h"
+#include "pso/object/base/EntityId.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;
@@ -126,7 +127,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
     for (i = 0; i < 0x10; i++) {
         floor_item_next_sort_keys[i] = next_drop_number_per_floor[i];
     }
-    for (b = 0; b != 0xC; b++) {
+    for (b = 0; b != CLIENT_SLOT_COUNT; b++) {
         set_boss_buf_entry(next_item_id_per_player[b], b);
     }
     for (i = 0; i < 0xF; i++) {
@@ -163,7 +164,7 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
     for (i = 0; i < 0x10; i++) {
         dst->next_drop_number_per_floor[i] = floor_item_next_sort_keys[i];
     }
-    for (b = 0; b != 0xC; b++) {
+    for (b = 0; b != CLIENT_SLOT_COUNT; b++) {
         dst->next_item_id_per_player[b] = get_sync_counter(b);
     }
     for (i = 0; i < 0xF; i++) {
@@ -194,11 +195,11 @@ u16 pop_free_entity_id() {
         floor_item_free_id_count = count;
         return floor_item_free_id_stack[count];
     }
-    return 0xFFFFU;
+    return NO_ENTITY_ID;
 }
 
 s32 push_free_entity_id(u16 id) {
-  if ((floor_item_free_id_count < 0x20) && (id != 0xFFFF))
+  if ((floor_item_free_id_count < 32) && (id != NO_ENTITY_ID))
   {
     floor_item_free_id_stack[floor_item_free_id_count] = id;
     floor_item_free_id_count += 1;
@@ -441,7 +442,7 @@ void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
     for (s32 i = 0; i < 16; ++i) {
         bswap_16((&header->next_drop_number_per_floor[i]));
     }
-    for (s32 i = 0; i < 12; ++i) {
+    for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
         bswap_32((&header->next_item_id_per_player[i]));
     }
     for (s32 i = 0; i < 15; ++i) {

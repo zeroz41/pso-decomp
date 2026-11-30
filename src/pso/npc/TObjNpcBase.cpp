@@ -54,6 +54,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TObjNpcBase::class_name = "TObjNpcBase";
 
@@ -119,8 +120,8 @@ void TObjNpcBase::interact(u16 client) {
                 move_timer = 0;
             }
         } else {
-            interactor = 0xFFFFU;
-            targetId = 0xFFFFU;
+            interactor = NO_ENTITY_ID;
+            targetId = NO_ENTITY_ID;
         }
     }
 }
@@ -276,8 +277,8 @@ void TObjNpcBase::update_conversation() {
     case 3:
         mode = 0;
         phase = 0;
-        targetId = 0xFFFF;
-        interactor = 0xFFFF;
+        targetId = NO_ENTITY_ID;
+        interactor = NO_ENTITY_ID;
         target = 0;
         quest_thread = 0;
         break;
@@ -396,7 +397,7 @@ void TObjNpcBase::refresh_target() {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             {
                 u32 id = targetId;
-                if (id != 0xFFFF) {
+                if (id != NO_ENTITY_ID) {
                     target = get_player_by_client_id(id);
                 } else {
                     target = 0;

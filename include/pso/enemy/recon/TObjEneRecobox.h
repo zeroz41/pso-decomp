@@ -68,7 +68,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     s32 live_recons;              // Recons alive now (against recon_max)
     s32 spawned_recons;           // Recons spawned so far (against recon_total)
     u16 live_recon_ids[6];        // entity ids of the live Recons
-    u16 recon_id_slots[30];       // entity ids handed out by alloc_child_id, 0xFFFF free
+    u16 recon_id_slots[30];       // entity ids handed out by alloc_child_id, NO_ENTITY_ID free
     RenderFadeState fades[4];
     f32 recon_offset_max;         // debug "RECON OFFSET MAX(+45.f)": added to each Recon's orbit height
     f32 recon_rotate_rad;         // debug "RECON ROTATE RAD(+50.f)": added to each Recon's orbit radius, >= -30

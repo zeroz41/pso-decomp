@@ -28,6 +28,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
+#include "pso/object/base/EntityId.h"
 
 TWindowDDStateEntry word_select_state_table[21] = {
     { 0x04, 0x687 },
@@ -121,15 +122,15 @@ void load_word_select_data(void) {
         TWindowDD::window_mode = 0;
     }
     ws_data_load();
-    TWindowDD::work_buffer = new char[0x80];
-    window_dd_buffer_a = new char[0x80];
-    memset(TWindowDD::work_buffer, 0, 0x80);
-    memset(window_dd_buffer_a, 0, 0x80);
-    window_dd_buffer_b = new char[0x120];
-    memset(window_dd_buffer_b, 0, 0x120);
-    TWindowDD::player_name_buffers = new char *[12];
-    for (i = 0; i < 12; i++) {
-        TWindowDD::player_name_buffers[i] = window_dd_buffer_b + i * 0x18;
+    TWindowDD::work_buffer = new char[128];
+    window_dd_buffer_a = new char[128];
+    memset(TWindowDD::work_buffer, 0, 128);
+    memset(window_dd_buffer_a, 0, 128);
+    window_dd_buffer_b = new char[288];
+    memset(window_dd_buffer_b, 0, 288);
+    TWindowDD::player_name_buffers = new char *[CLIENT_SLOT_COUNT];
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+        TWindowDD::player_name_buffers[i] = window_dd_buffer_b + i * 24;
         TWindowDD::player_name_buffers[i][0] = 0;
     }
     word_select_word_storage = new s16[128];

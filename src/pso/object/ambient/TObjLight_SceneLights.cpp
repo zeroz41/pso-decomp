@@ -27,6 +27,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/render/TextureLoad.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -132,7 +133,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
                 light_table[i].flags |= 2;
                 break;
             }
-            if (e->id == 0xFFFF) {
+            if (e->id == NO_ENTITY_ID) {
                 break;
             }
         }
@@ -162,7 +163,7 @@ void publish_actor_light_scalars(u32 id, f32 intensity, f32 ambient) {
                 light_table[i].flags |= 1;
                 break;
             }
-            if (light_table[i].id == 0xFFFF) {
+            if (light_table[i].id == NO_ENTITY_ID) {
                 break;
             }
         }

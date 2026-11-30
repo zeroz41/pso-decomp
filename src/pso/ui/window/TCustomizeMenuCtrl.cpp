@@ -28,6 +28,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowActionPalette.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern "C" {
@@ -151,8 +152,8 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
             text_builder_append(get_help_text_string(0x2D));
             text_builder_append_int(lvl + 1);
         }
-        text_builder_append(get_help_text_string(0x2E));
-        text_builder_append_int(calc_technique_parameters(ev->slot, lvl, 0xFFFF)->tp_cost);
+        text_builder_append(get_help_text_string(46));
+        text_builder_append_int(calc_technique_parameters(ev->slot, lvl, NO_ENTITY_ID)->tp_cost);
         text_builder_append(get_help_text_string(ev->slot));
         break;
     case 4:

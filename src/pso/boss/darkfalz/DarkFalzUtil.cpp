@@ -8,6 +8,7 @@
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/boss/darkfalz/TBoss4Type3.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/object/base/EntityId.h"
 
 // Its own TU: the u32-to-float bias double and the 1/32768 scale are pooled again here, after
 // TObjDFJisin's copies of both.
@@ -55,7 +56,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
     TObjPlayer *p;
     s32 hp;
     drained = damage;
-    if (client == 0xFFFF || (p = get_player_by_client_id(client)) == NULL ||
+    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL ||
         !is_player_in_boss_area(client)) {
         return 0;
     }
@@ -67,7 +68,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
         return drained;
     }
     hp -= drained;
-    send_6x2F_change_player_hp(0xFFFF, client, hp);
+    send_6x2F_change_player_hp(NO_ENTITY_ID, client, hp);
     p->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(p, drained));
     return drained;
 }
@@ -87,7 +88,7 @@ f32 compute_wave_offset(f32 wave) {
 
 s32 is_player_in_boss_area(u16 id) {
     TObjPlayer *p;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         p = get_player_by_client_id(id);
         if (p != 0 && !(p->actorFlags & 0x2000800) && p->get_area() == 0xE) {
             return 1;

@@ -6,6 +6,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemEffHeaven::class_name = "TItemEffHeaven";
 
@@ -86,7 +87,7 @@ TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target
 }
 
 void spawn_heaven_effect(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) {
-    if (parent != NULL && target_id != 0xFFFF && attacker != NULL) {
+    if (parent != NULL && target_id != NO_ENTITY_ID && attacker != NULL) {
         new TItemEffHeaven(parent, attacker, target_id, body_index);
     }
 }

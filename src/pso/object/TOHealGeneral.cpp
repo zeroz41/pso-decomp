@@ -26,6 +26,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 const char *bm_fe_obj_kaifuku_moto_model_names[2] = { "fe_obj_kaifuku_moto.nj", NULL };
 const char *bm_fe_obj_kaifuku_moto_motion_names[1] = { NULL };
@@ -72,7 +73,7 @@ void TOHealGeneral::update_closing() {
             if (player != NULL) {
                 hp = ((TObjChara *)player)->get_actor_hp();
                 if (hp > 0) {
-                    send_6x2F_change_player_hp(0xFFFF, heal_target, hp);
+                    send_6x2F_change_player_hp(NO_ENTITY_ID, heal_target, hp);
                 }
             }
         }
@@ -94,7 +95,7 @@ void TOHealGeneral::update_opening() {
 void TOHealGeneral::apply_heal_to_target() {
     TObjPlayer *player;
     u32 id = heal_target;
-    if (id != 0xFFFF && id < 0x1000) {
+    if (id != NO_ENTITY_ID && id < FIRST_ENEMY_ID) {
         player = get_player_by_client_id(id);
         if (player != NULL && !player->test_actor_flags(0x800) &&
             horizontal_distance_squared(&player->position, &position) < 225.0f) {
@@ -112,14 +113,14 @@ void TOHealGeneral::find_heal_target() {
     u16 id;
     f32 r;
     rotor_angle += 0x147;
-    heal_target = 0xFFFF;
+    heal_target = NO_ENTITY_ID;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
         id = player->get_entity_id();
         if (player == NULL) {
             continue;
         }
-        if (id >= 0x1000) {
+        if (id >= FIRST_ENEMY_ID) {
             continue;
         }
         r = 10.0f - ((TObjCollidable *)player)->get_collision_body_radius(0);
@@ -274,7 +275,7 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     } else {
         effects[1] = NULL;
     }
-    heal_target = 0xFFFF;
+    heal_target = NO_ENTITY_ID;
 }
 
 Vec *TOHealGeneral::get_center() { return &effect_pos[1]; }

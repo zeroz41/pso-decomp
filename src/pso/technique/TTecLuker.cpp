@@ -50,6 +50,7 @@
 #include "pso/object/TObjLuker.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -222,8 +223,9 @@ void TTecLuker::run_task() {
     switch (phase) {
     case 0:
         entity_id = owner->get_entity_id();
-        if (entity_id != 0xFFFFU) {
-            if (entity_id > 0xCU) {
+        if (entity_id != NO_ENTITY_ID) {
+            // Off by one: an entity id of CLIENT_SLOT_COUNT still counts as a player here.
+            if (entity_id > (u32)CLIENT_SLOT_COUNT) {
                 phase = 4;
                 return;
             }
@@ -525,7 +527,7 @@ void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
     TObjPlayer *other;
     TObjPlayer *local;
     command->bswap();
-    if (command->state.owner_client_id == 0xffff) {
+    if (command->state.owner_client_id == NO_ENTITY_ID) {
         return;
     }
     player = (TObjPlayer *)find_entity_by_id(command->state.owner_client_id);
@@ -583,7 +585,7 @@ void TelepipeState::init_fields(u16 owner) {
 }
 
 void TelepipeState::reset() {
-    owner_client_id = 0xffff;
+    owner_client_id = NO_ENTITY_ID;
     room_id = 0;
     floor = 0;
     pos.x = 0.0f;
@@ -637,7 +639,7 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
     p = get_player_by_client_id(slot);
     if (p != 0) {
         owner = p->telepipe.flags.get_bits();
-        if (owner == 0xffff) {
+        if (owner == NO_ENTITY_ID) {
             return 0;
         }
         p->telepipe.flags.set_bits(0xffff);

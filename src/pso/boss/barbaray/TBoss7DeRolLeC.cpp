@@ -8,6 +8,7 @@
 
 #include "pso/animation/MotionContext.h"
 #include "pso/render/DebugFont.h"
+#include "pso/object/base/EntityId.h"
 
 struct NJS_OBJECT;
 
@@ -691,10 +692,10 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     emitter_points[1].x = 0.0f;
     emitter_points[1].y = 0.0f;
     emitter_points[1].z = 0.0f;
-    needle_targets[0] = 0xFFFF;
-    needle_targets[1] = 0xFFFF;
-    needle_targets[2] = 0xFFFF;
-    needle_targets[3] = 0xFFFF;
+    needle_targets[0] = NO_ENTITY_ID;
+    needle_targets[1] = NO_ENTITY_ID;
+    needle_targets[2] = NO_ENTITY_ID;
+    needle_targets[3] = NO_ENTITY_ID;
 }
 
 TBoss7DeRolLeC::~TBoss7DeRolLeC() {

@@ -66,6 +66,7 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/InventoryItemList.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -287,13 +288,13 @@ u8 PlayerSyncRecord::get_power_materials_used() { return inventory.items[8].m_pr
 int TObjPlayer::is_mounted() { return (state_flags >> 26) & 0x1; }
 
 PhotonBlastAim::PhotonBlastAim() {
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     pad_2 = 0;
     position.x = position.y = position.z = player_zero;
 }
 
 PlayerNpcControl::PlayerNpcControl() {
-    controller_client_id = 0xFFFF;
+    controller_client_id = NO_ENTITY_ID;
     state = 0;
 }
 
@@ -756,7 +757,7 @@ PlayerAppearFade::PlayerAppearFade() { reset(); }
 
 void PlayerAppearFade::reset() {
     state = WAITING;
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     delay = 0;
 }
 
@@ -772,7 +773,7 @@ void PlayerAnimationState::reset() {
 PlayerMoveSpeed::PlayerMoveSpeed() { reset(); }
 PlayerScaleState::PlayerScaleState() { init(); }
 void PlayerScaleState::init() {
-    actor_id = 0xFFFF;
+    actor_id = NO_ENTITY_ID;
     flags.reset();
     set_scalar(player_scale_initial);
 }
@@ -939,7 +940,7 @@ G_AddBattleDamageScores_6x8F &G_AddBattleDamageScores_6x8F::operator=(G_AddBattl
 }
 
 void G_AddBattleDamageScores_6x8F::init() {
-    target_entity_id = 0xFFFF;
+    target_entity_id = NO_ENTITY_ID;
     amount = 0;
     header.subcommand = 0x8F;
     header.size = 2;
@@ -1011,7 +1012,7 @@ G_ChangePlayerHP_6x2F &G_ChangePlayerHP_6x2F::operator=(G_ChangePlayerHP_6x2F &s
 void G_ChangePlayerHP_6x2F::init() {
     type = 0;
     amount = 0;
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     header.subcommand = 0x2F;
     header.size = 3;
 }
@@ -1586,7 +1587,7 @@ PendingItemDrop::PendingItemDrop() {}
 PlacementSlot::PlacementSlot() { state = 0; }
 
 PlayerTelepipe::PlayerTelepipe() {
-    state.owner_client_id = 0xFFFF;
+    state.owner_client_id = NO_ENTITY_ID;
     state.room_id = 0;
     state.pos.x = player_zero;
     state.pos.y = player_zero;

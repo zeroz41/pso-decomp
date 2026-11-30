@@ -9,6 +9,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/BmlResource.h"
+#include "pso/object/base/EntityId.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -1887,7 +1888,7 @@ void __sinit_TObjEneBm5GibonU_cpp() {
 TObjEneBm5GibonUNode::TObjEneBm5GibonUNode() {
     prev = NULL;
     next = NULL;
-    entity_id = 0xFFFF;
+    entity_id = NO_ENTITY_ID;
 }
 
 TObjEneBm5GibonUNode::~TObjEneBm5GibonUNode() {}
@@ -2049,7 +2050,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
         instance_node.set_owner(this);
         this->add_to_instance_list();
     }
-    this->leader_id = 0xFFFF;
+    this->leader_id = NO_ENTITY_ID;
     this->turn_offset = 0;
     VecCopy(&this->spawn_position, &this->position);
     VecCopy(&this->group_anchor, &this->position);
@@ -2059,7 +2060,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->attack_collider = new TObjCollidable(NULL);
     init_collision_body_parts(this->attack_collider, &gibon_collision_body_templates[2], 1);
     this->reaction_delay = 0;
-    this->reaction_attacker_id = 0xFFFF;
+    this->reaction_attacker_id = NO_ENTITY_ID;
     this->set_colliders_contact_low();
     this->substate = 0;
     this->state_timer = 0;

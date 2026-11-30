@@ -57,6 +57,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 extern "C" {
 BmlResource * illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -201,7 +202,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     if (0.0f != parameters[0]) {
         actorFlags |= 0x2000;
         target = 0;
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         VecCopy(&move_origin, &body_center);
         VecCopy(&move_destination, &body_center);
         chargeDistance = 0.0f;
@@ -315,13 +316,13 @@ void TObjEneIllGill::refresh_target() {
     TObjPlayer *ent;
     if (is_actor_cadence_frame(0x1E)) {
         if (fadingIn != 0) {
-            targetId = 0xFFFF;
+            targetId = NO_ENTITY_ID;
             target = 0;
             return;
         }
         if (test_actor_flags(0x10)) {
             i = 0;
-            best = 0xFFFF;
+            best = NO_ENTITY_ID;
             Vec v = ill_gill_target_zero_vec;
             bestDist = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -329,7 +330,7 @@ void TObjEneIllGill::refresh_target() {
                 if (pl == NULL) break;
                 if (!obj_is_hit_receivable(pl)) continue;
                 id = pl->get_entity_id();
-                if (id >= 0x4000) continue;
+                if (id >= FIRST_OBJECT_ID) continue;
                 if (id == entity_id) continue;
                 if (pl->actorFlags & 0x02000800) continue;
                 VecCopy(&v, &pl->body_center);
@@ -345,7 +346,7 @@ void TObjEneIllGill::refresh_target() {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
         t = targetId;
-        if (t < 0x1000) {
+        if (t < FIRST_ENEMY_ID) {
             ent = get_player_by_client_id(t);
             if (ent != 0) {
                 if (ent->get_floor() == get_current_floor()) {
@@ -358,7 +359,7 @@ void TObjEneIllGill::refresh_target() {
             set_actor_flags(0x04040000);
             return;
         }
-        if (t < 0x4000) {
+        if (t < FIRST_OBJECT_ID) {
             target = get_enemy_entity(t);
             clear_actor_flags(0x04040000);
         }
@@ -602,7 +603,7 @@ void TObjEneIllGill::update_chase_target() {
             d = horizontal_distance_squared(&move_destination, &body_center);
             t = r + this->bodies->radius;
             if (d < t * t) {
-                if (this->targetId == 0xFFFF) {
+                if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
                     this->phase = 0;
@@ -649,7 +650,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             rad = 10.0f;
         }
         id = pl->get_entity_id();
-        if (id < 0x1000) {
+        if (id < FIRST_ENEMY_ID) {
             s32 i;
             pl = this->target;
             if (((TObjPlayer *)pl)->check_player_flag1() == 1 || (enable_v2_features == 1 && pl->test_actor_flags(0x20))) {
@@ -674,7 +675,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
                     return 1;
                 }
             }
-        } else if (id < 0x4000) {
+        } else if (id < FIRST_OBJECT_ID) {
             this->attack_params = ill_gill_combat_parameter_variants[0];
             if (dist <= (rad + this->attack_params->get_attack_range()) * (rad + this->attack_params->get_attack_range()) &&
                 ang <= this->attack_params->get_attack_angle()) {
@@ -736,7 +737,7 @@ void TObjEneIllGill::update_weapon_attack() {
     } else if (target_id < 0x4000U) {
         this->target = get_enemy_entity(target_id);
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x04040000);
@@ -952,7 +953,7 @@ void TObjEneIllGill::update_damage_recovery() {
         if ((f32)this->hp < 0.25f * (f32)this->hpmax) {
             this->actorFlags |= 0x2000;
             this->target = 0;
-            this->targetId = 0xFFFF;
+            this->targetId = NO_ENTITY_ID;
             VecCopy(&this->move_origin, (const Vec *)(&body_center));
             VecCopy(&move_destination, (const Vec *)(&body_center));
             this->chargeDistance = 0.0f;
@@ -1069,7 +1070,7 @@ void TObjEneIllGill::update_shadow_attack() {
             this->target = NULL;
         }
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x04040000);
@@ -1156,7 +1157,7 @@ void TObjEneIllGill::update_shadow_attack() {
 #pragma push
 #pragma opt_common_subs off
 void TObjEneIllGill::update_charge_attack() {
-    if (this->targetId < 0x1000) {
+    if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             this->target = p;
@@ -1164,12 +1165,12 @@ void TObjEneIllGill::update_charge_attack() {
             this->target = NULL;
         }
     } else {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x40000);
     if (this->target == NULL) {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->clear_actor_flags(0x4202000);
         this->actionTimer = 0;
         return;
@@ -1213,7 +1214,7 @@ void TObjEneIllGill::update_charge_attack() {
                     this->actionTimer = 10;
                     play_sound_effect(0x4003A34E, &this->position, 0, 0);
                 } else {
-                    if (this->targetId == 0xFFFF) {
+                    if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
                         this->phase = 4;
@@ -1248,7 +1249,7 @@ void TObjEneIllGill::update_charge_attack() {
                 pop_matrices(1);
                 vec3_add_to(&v, &this->body_center);
                 if (select_enemy_destination(this, v, 1) == 0 && select_enemy_destination(this, this->target->body_center, 1) == 0) {
-                    if (this->targetId == 0xFFFF) {
+                    if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
                         this->phase = 4;
@@ -1294,7 +1295,7 @@ void TObjEneIllGill::update_charge_attack() {
                 if (p == NULL) {
                     break;
                 }
-                if (p->get_entity_id() >= 0x1000) {
+                if (p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (this->find_actor_body_contact(p, 10000.0f) != 0 &&
@@ -1324,7 +1325,7 @@ void TObjEneIllGill::update_charge_attack() {
             d2 = horizontal_distance_squared(&this->move_destination, &this->body_center);
             t = spd + this->bodies->radius;
             if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 || 120.0f < (f32)(c = this->chargeFrames)) {
-                if (this->targetId == 0xFFFF) {
+                if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
                     this->phase = 4;
@@ -1359,7 +1360,7 @@ void TObjEneIllGill::update_charge_attack() {
         if (this->actionTimer < 0) {
             this->clear_actor_flags(0x200000);
             this->actionTimer = 0;
-            this->targetId = 0xFFFF;
+            this->targetId = NO_ENTITY_ID;
             this->target = NULL;
         }
         break;
@@ -1377,7 +1378,7 @@ TObjIllGillKage::TObjIllGillKage(TObject *parent, TObjBase *target) : TObjBase(p
         this->timer = 0xB4;
         this->state = 0;
     } else {
-        this->target_id = 0xFFFFU;
+        this->target_id = NO_ENTITY_ID;
         ((TObject *)this)->queue_destruction();
     }
 }

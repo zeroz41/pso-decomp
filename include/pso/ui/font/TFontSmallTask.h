@@ -9,6 +9,7 @@ struct TObjPlayer;
 
 class TFontSmallTask : public TObject {
 public:
+    // view: the client whose view shows the text; NO_ENTITY_ID (or any id >= 4) shows it in every view.
     TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view);
     virtual ~TFontSmallTask();
     virtual void render();

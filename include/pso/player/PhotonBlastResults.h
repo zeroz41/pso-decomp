@@ -35,7 +35,7 @@ struct PhotonBlastChainCopy {
 // One player who chipped in to a photon blast request: append_photon_blast_request
 // claims a free slot for them and adds 10 to amount on each donation.
 struct PhotonBlastRequestSlot {
-    u16 client_id;  // 0xFFFF while free
+    u16 client_id;  // NO_ENTITY_ID while free
     s16 amount;
 
     PhotonBlastRequestSlot();
@@ -51,7 +51,7 @@ struct PhotonBlastRequestSlot {
 // players who donated to it. admit_photon_blast_sequence chains these
 // into a TPhotonBlastSequence.
 struct PhotonBlastRequest {
-    u16 client_id;  // the player firing it, 0xFFFF while unused
+    u16 client_id;  // the player firing it, NO_ENTITY_ID while unused
     s16 kind;       // photon blast kind, -1 for none
     FlagWord flags; // bit 0: in use
     PhotonBlastRequestSlot slots[4];

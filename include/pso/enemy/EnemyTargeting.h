@@ -14,7 +14,7 @@ f32 calc_xz_distance_sq(const TObjBase *actor, const TObjBase *target, Vec *offs
 // The nearest visible player on the current floor, with its direction if requested.
 u16 find_nearest_visible_player(TObjChara *searcher, Vec *direction, f32 range);
 
-// The nearest hit-receivable enemy within range of the searcher (0xFFFF for none), with its offset if requested.
+// The nearest hit-receivable enemy within range of the searcher (NO_ENTITY_ID for none), with its offset if requested.
 u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range);
 
 #endif

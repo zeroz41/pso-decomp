@@ -33,6 +33,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/item/item_pmt.h"
 #include "pso/render/render_util.h"
+#include "pso/object/base/EntityId.h"
 
 // The collider render() is drawing, and how many of its model's nodes have been drawn.
 TItemAttackCol *attack_collider_render_owner;
@@ -213,7 +214,7 @@ void reset_attack_params(AttackColParams *params) {
     params->position.z = 0.0f;
     params->radius = 5.0f;
     params->hits = 1;
-    params->client_id = 0xFFFF;
+    params->client_id = NO_ENTITY_ID;
     params->room = -1;
     params->item_id = -1;
     params->accuracy = 0.0f;

@@ -14,11 +14,12 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 // Built with deferred code generation (configure.py): the functions run last to first.
 
 TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
-    this->sourceId = 0xFFFF;
+    this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);
     VecCopy(&this->target, target);
     this->scale.x = 1.0f;
@@ -63,7 +64,7 @@ TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEf
 }
 
 TTecCircle::TTecCircle(TObjBase *source, Vec *pos, s32 level) : TEffect() {
-    this->sourceId = 0xFFFF;
+    this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);
     this->target.x = 0.0f;
     this->target.y = 0.0f;

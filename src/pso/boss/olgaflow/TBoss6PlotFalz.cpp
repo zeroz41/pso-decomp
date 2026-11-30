@@ -38,6 +38,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 extern const char *boss06_plotfalz_dat_model_names[15];
 extern const char *boss06_plotfalz_dat_motion_names[63];
@@ -241,7 +242,7 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     TObjPlayer *p;
     s32 hp;
     v = damage;
-    if (client == 0xFFFF || (p = get_player_by_client_id(client)) == NULL || !TBoss6PlotFalz::is_active(p)) {
+    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL || !TBoss6PlotFalz::is_active(p)) {
         return 0;
     }
     hp = p->get_actor_hp();
@@ -252,13 +253,13 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
         return v;
     }
     hp -= v;
-    send_6x2F_change_player_hp(0xFFFF, client, hp);
+    send_6x2F_change_player_hp(NO_ENTITY_ID, client, hp);
     p->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(p, v));
     return v;
 }
 
 u16 TBoss6PlotFalz::get_sorted_player(s32 i) {
-    if (i < 0 || i >= 4) return 0xFFFF;
+    if (i < 0 || i >= 4) return NO_ENTITY_ID;
     return boss6_plot_falz_player_order_table[i];
 }
 
@@ -272,7 +273,7 @@ s32 TBoss6PlotFalz::sort_active_players() {
     s32 k;
     u16 s;
     for (i = 0; i < 4; i++) {
-        boss6_plot_falz_player_order_table[i] = 0xFFFF;
+        boss6_plot_falz_player_order_table[i] = NO_ENTITY_ID;
         vals[i] = -1;
     }
     n = 0;
@@ -315,7 +316,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
         }
     }
     if (n == 0) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     return ids[(s32)(((f32)n - 0.1f) * (3.0517578125e-05f * (f32)rand()))];
 }

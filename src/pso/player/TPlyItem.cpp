@@ -37,6 +37,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemList::class_name = "TItemList";
 const char *TPlyItem::class_name = "TPlyItem";
@@ -760,7 +761,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
 
 TPlacementSearch::TPlacementSearch(TObject *parent, TObjBase *source, const Vec *pos, s32 slot) : TObject(parent) {
     if (source == NULL) {
-        this->client_id = 0xFFFF;
+        this->client_id = NO_ENTITY_ID;
         this->room = 0;
         this->heading = 0;
     } else {

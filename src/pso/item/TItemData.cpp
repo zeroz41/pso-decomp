@@ -42,6 +42,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/TLanguage.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -694,7 +695,7 @@ s16 TItemData::get_technique_level() {
     TechniqueParams *tech_params;
 
     if (((u8) this->data1.data_u8[0] == 3) && ((u8) this->data1.data_u8[1] == 2)) {
-        tech_params = calc_technique_parameters(this->data1.data_u8[4], this->data1.data_u8[2], 0xFFFF);
+        tech_params = calc_technique_parameters(this->data1.data_u8[4], this->data1.data_u8[2], NO_ENTITY_ID);
         if (tech_params != NULL) {
             return tech_params->mental;
         }
@@ -845,7 +846,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
         u8 cur;
         u8 lim;
         lvl = data1.data_u8[2];
-        tech = calc_technique_parameters(data1.data_u8[4], lvl, 0xFFFF);
+        tech = calc_technique_parameters(data1.data_u8[4], lvl, NO_ENTITY_ID);
         if (tech != 0)
         {
           if (player->get_stats()->stats.mst < tech->mental)
@@ -1081,7 +1082,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     switch (data1.data_u8[2]) {
     case 24:
         found = 0;
-        for (i = 0; i != 12 && found != 1; i++) {
+        for (i = 0; i != CLIENT_SLOT_COUNT && found != 1; i++) {
             other = get_player_by_client_id(i);
             if (other != NULL) {
                 armor = other->get_equipped_armor();
@@ -1097,7 +1098,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
         break;
     case 25:
         hit = 0;
-        for (j = 0; j != 12 && hit != 1; j++) {
+        for (j = 0; j != CLIENT_SLOT_COUNT && hit != 1; j++) {
             other = get_player_by_client_id(j);
             if (other != NULL) {
                 armor = other->get_equipped_armor();
@@ -1113,7 +1114,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
         break;
     case 26:
         hit2 = 0;
-        for (k = 0; k != 12 && hit2 != 1; k++) {
+        for (k = 0; k != CLIENT_SLOT_COUNT && hit2 != 1; k++) {
             other = get_player_by_client_id(k);
             if (other != NULL) {
                 armor = other->get_equipped_armor();

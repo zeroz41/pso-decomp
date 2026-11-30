@@ -5,6 +5,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/object/base/EntityId.h"
 const char multi_confirm_texture_archive_name[] = "f064_multiconfirm";
 NJS_TEXNAME multi_confirm_texture_entries[1] = {{(char *)multi_confirm_texture_archive_name, 0, {0}}};
 __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { multi_confirm_texture_entries, 1 };
@@ -45,7 +46,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
         m_count = 12;
     }
     n = 0;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         if (setup->mask & (1 << i)) {
             m_players[n++] = i;
             if (n >= m_count) {

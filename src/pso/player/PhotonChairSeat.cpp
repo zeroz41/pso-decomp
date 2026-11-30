@@ -9,6 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
+#include "pso/object/base/EntityId.h"
 
 TBoss7LaserImpact::TBoss7LaserImpact(TObject *parent, const Vec *origin) : TObject(parent) {
     hit_body.offset.x = 0.0f;
@@ -55,6 +56,6 @@ PhotonChairSeat::~PhotonChairSeat() {}
 
 void PhotonChairSeat::reset() {
     animation = get_no_action();
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     delay_6xB0 = delay_6xAF = pad_4 = 0;
 }

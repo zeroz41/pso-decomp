@@ -1,6 +1,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/object/base/EntityId.h"
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/effect/sprite/TQuadSprite.h"
@@ -138,7 +139,7 @@ TParticle::TParticle(ParticleParam *src, TObject *parent) : TObject(parent) {
     sprite.angle = 0;
     sprite.next = 0;
     flags = 0;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
 }
 
 TParticle::~TParticle() {

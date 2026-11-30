@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/player/PlayerPadBinding.h"
+#include "pso/object/base/EntityId.h"
 
 s32 PlayerPadBinding::get_stick_angle() {
     if (controller == NULL) {
@@ -53,7 +54,7 @@ void PlayerPadBinding::init(u16 entity_id, s16 port) {
 PlayerPadBinding::~PlayerPadBinding() {}
 
 PlayerPadBinding::PlayerPadBinding() {
-    entity_id = 0xFFFF;
+    entity_id = NO_ENTITY_ID;
     port = 0;
     flags = -1;
     enabled_buttons = -1;

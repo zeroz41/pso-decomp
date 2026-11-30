@@ -29,6 +29,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 
@@ -240,8 +241,8 @@ void TBoss4Zako::update_move_to_target_state() {
         if (--state_timer < 0) {
             id = find_nearest_visible_player(this, 0, 150.0f);
             target_id = id;
-            if (id == 0xFFFF) {
-                state_timer = 0x3C;
+            if (id == NO_ENTITY_ID) {
+                state_timer = 60;
                 return;
             }
             state_timer = 0xB4;
@@ -350,7 +351,7 @@ void TBoss4Zako::apply_contact_damage() {
         return;
     }
     id = find_nearest_visible_player(this, 0, 8.0f);
-    if (id == 0xFFFF || (p = get_player_by_client_id(id)) == 0) {
+    if (id == NO_ENTITY_ID || (p = get_player_by_client_id(id)) == 0) {
         return;
     }
     hit.kind = 0;
@@ -378,7 +379,7 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     speed = 0.41666666f * random_ratio() + 1.6666666f;
     velocity.x = velocity.x * speed;
     velocity.z = velocity.z * speed;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;
     orbit_center.z = 0.0f;
@@ -493,11 +494,11 @@ void TBoss4Uro::update_target_position() {
     s32 angle;
     TBoss4Type1 *instance;
     if (!(frame_count & 0x7F)) {
-        if (target_id == 0xFFFF) {
+        if (target_id == NO_ENTITY_ID) {
             target_id = find_nearest_visible_player(this, 0, 287.5f);
             return;
         }
-        target_id = 0xFFFF;
+        target_id = NO_ENTITY_ID;
         if (owner != 0) {
             instance = TBoss4DarkFalz::get_instance();
             if (instance != NULL) {
@@ -520,7 +521,7 @@ void TBoss4Uro::update_orbit_velocity() {
     f32 tz;
     s32 ang;
     TObjPlayer *pl;
-    if (target_id != 0xFFFF) {
+    if (target_id != NO_ENTITY_ID) {
         pl = get_player_by_client_id(target_id);
         if (pl != 0) {
             VecCopy(&orbit_center, &pl->position);
@@ -585,7 +586,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     s32 id;
     TObjPlayer *pl;
     m_name = TBoss4Bishi::name;
-    if ((id = find_nearest_visible_player(this, 0, 100.0f)) == 0xFFFF ||
+    if ((id = find_nearest_visible_player(this, 0, 100.0f)) == NO_ENTITY_ID ||
         (pl = get_player_by_client_id(id)) == 0) {
         velocity.x = velocity.z = 0.0f;
     } else {

@@ -103,6 +103,7 @@
 #include "pso/render/StripBufferPair.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 extern "C" {
 
 
@@ -300,7 +301,7 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
         if ((p = find_entity_by_id(bit_ids[i])) != NULL) {
             p->queue_destruction();
         }
-        bit_ids[i] = 0xFFFF;
+        bit_ids[i] = NO_ENTITY_ID;
     }
     free_collision_body_parts(this);
 }
@@ -405,7 +406,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     void *o2;
     if (this->is_confused()) {
         best = range_sq;
-        id = 0xFFFF;
+        id = NO_ENTITY_ID;
         o1 = find_entity_by_id(this->bit_ids[0]);
         o2 = find_entity_by_id(this->bit_ids[1]);
         first = TLobby::get_game_mode();
@@ -426,7 +427,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     }
     {
     TObjChara *q; u16 tA; u16 tB; s32 j; s32 m; f32 e;
-    tA = 0xFFFF;
+    tA = NO_ENTITY_ID;
     tB = tA;
     m = TLobby::get_game_mode();
     for (j = 0; j < m; j++) {
@@ -444,11 +445,11 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
             }
         }
     }
-    if (tA != 0xFFFF) {
+    if (tA != NO_ENTITY_ID) {
         enemy_set_target_id(tA);
         return 1;
     }
-    if (tB != 0xFFFF) {
+    if (tB != NO_ENTITY_ID) {
         enemy_set_target_id(tB);
         return 1;
     }

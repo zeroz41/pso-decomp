@@ -9,6 +9,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 void TItemWeaponHeavenPunisher::activate_effect(s32 effect_variant) {
@@ -102,6 +103,6 @@ CapturedTarget::CapturedTarget() {
 }
 
 void CapturedTarget::clear() {
-    uid = 0xffff;
+    uid = NO_ENTITY_ID;
     collider_index = 0;
 }

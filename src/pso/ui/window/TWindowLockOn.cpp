@@ -33,6 +33,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -80,7 +81,7 @@ TWindowLockOn::TWindowLockOn(s32 player, u16 id) : TWindowBase((u8 *)&lock_on_wi
         this->scale = 1.0f;
         this->height_scale = 1.0f;
     }
-    this->target_id = 0xFFFF;
+    this->target_id = NO_ENTITY_ID;
     this->client_index = player;
     this->frames_left = 0;
     this->refresh = NULL;
@@ -122,7 +123,7 @@ void TWindowLockOn::render() {
 
 TWindowLockOn *TWindowLockOn::create_for_target(s32 player, u16 id) {
     TWindowLockOn *p;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         return NULL;
     }
     if (!is_lockable_target(find_entity_by_id(id))) {
@@ -135,7 +136,7 @@ TWindowLockOn *TWindowLockOn::create_for_target(s32 player, u16 id) {
 void TWindowLockOn::bind_target(u16 id) {
     TObjCollidable *actor;
 
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         queue_destruction();
         return;
     }
@@ -302,7 +303,7 @@ void TWindowLockOn::refresh_enemy_statuses() {
     TObjChara *enemy;
     s32 mode;
     TWindowStatusGaugeFeedback *g;
-    if (target_id == 0xFFFF) {
+    if (target_id == NO_ENTITY_ID) {
         return;
     }
     enemy = (TObjChara *)find_entity_by_id(target_id);
@@ -358,23 +359,23 @@ void TWindowLockOn::validate_target() {
     u16 id;
     TObjCollidable *target;
     id = target_id;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         target = find_entity_by_id(id);
         if (target == NULL || !target->all_parents_unqueued_for_destruction()) {
-            target_id = 0xFFFF;
+            target_id = NO_ENTITY_ID;
             if ((f32)frames_left > 15.0f) {
                 frames_left = 0xF;
             }
         } else if (!target->test_actor_flags(0x10000000)) {
             if (target->test_actor_flags(0x20000000)) {
                 if (((TObjChara *)target)->is_actor_dead()) {
-                    target_id = 0xFFFF;
+                    target_id = NO_ENTITY_ID;
                     if ((f32)frames_left > 15.0f) {
                         frames_left = 0xF;
                     }
                 }
             } else if (target->test_actor_flags(0x80000000) && ((TItem *)target)->get_mode() != 0) {
-                target_id = 0xFFFF;
+                target_id = NO_ENTITY_ID;
                 if ((f32)frames_left > 15.0f) {
                     frames_left = 0xF;
                 }

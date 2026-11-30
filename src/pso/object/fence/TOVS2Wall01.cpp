@@ -45,6 +45,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 
@@ -98,10 +99,10 @@ void handle_6x86_hit_destructible_object(game_command_header *command) {
     }
     wall_hit_packet->byteswap();
     id = wall_hit_packet->header.entity_id;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         return;
     }
-    if (id < 0x4000) {
+    if (id < FIRST_OBJECT_ID) {
         return;
     }
     o = (TOVS2Wall01 *)find_entity_by_id(id);

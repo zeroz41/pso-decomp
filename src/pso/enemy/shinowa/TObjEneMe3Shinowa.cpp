@@ -64,6 +64,7 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 BmlResource * TObjEneMe3ShinowaMirage::bml_resource;
@@ -1677,7 +1678,7 @@ u16 TObjEneMe3ShinowaReal::get_target_id() { return this->target_id; }
 
 TObjEneMe3ShinowaMirage *TObjEneMe3ShinowaReal::get_or_create_mirage(s32 index) {
     TObjEneMe3ShinowaMirage *mirage;
-    if (mirage_ids[index] == 0xFFFF) {
+    if (mirage_ids[index] == NO_ENTITY_ID) {
         mirage = TObjEneMe3ShinowaMirage::create(this, (u16)(entity_id + index + 1), set_index + index + 1);
         if (mirage != NULL) {
             mirage_ids[index] = mirage->get_entity_id();

@@ -31,7 +31,7 @@ public:
 class CursorTarget {
 public:
     ActionPaletteTag palette_tag;
-    u16 entity_id;  // 0xFFFF when there is no target
+    u16 entity_id;  // NO_ENTITY_ID when there is no target
     s16 target_id;
 
     CursorTarget();

@@ -42,7 +42,7 @@ struct TBoss4Zako : public TObjEnemy {
     s32 charge_timer;   // TBoss4Bishi's frames left before it sinks
     BmlResource *archive;
     CollisionBody *collision;
-    s32 target_id;      // client id of the player it follows, 0xFFFF for none
+    s32 target_id;      // client id of the player it follows, NO_ENTITY_ID for none
     Vec velocity;
     f32 speed;
     f32 max_speed;      // dispatch_shared_handler_a(0x35)

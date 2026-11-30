@@ -30,6 +30,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/TargetPlayerLookup.h"
+#include "pso/object/base/EntityId.h"
 
 // The whole unit is built with deferred inlining, so the compiler emits the
 // functions in reverse order: the last function here sits first in the DOL.
@@ -442,9 +443,9 @@ BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
     f32 player_distance;
     player = find_nearest_visible_player(this, NULL, radius);
     enemy = find_nearest_enemy(NULL, radius);
-    if (player == 0xFFFF) {
-        targetId = 0xFFFF;
-    } else if (enemy == 0xFFFF) {
+    if (player == NO_ENTITY_ID) {
+        targetId = NO_ENTITY_ID;
+    } else if (enemy == NO_ENTITY_ID) {
         targetId = player;
     } else {
         player_distance = xz_distance_squared(&position, (Vec *)&find_entity_by_id(player)->position);
@@ -468,7 +469,7 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
     f32 distance;
     u16 id;
     best_distance = radius * radius;
-    best = 0xFFFF;
+    best = NO_ENTITY_ID;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         entity = (TObjChara *)TObjPlayer::get_player_data(i);
         if (entity == NULL) {
@@ -478,7 +479,7 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
         if (id == entity_id) {
             continue;
         }
-        if (id < 0x1000 || id >= 0x4000) {
+        if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
             continue;
         }
         if (entity->actorFlags & 0x2000800) {
@@ -504,7 +505,7 @@ void TObjEneDubchik::target_nearest_player(f32 radius) {
     f32 distance;
     TObjEnemyCustom *entity;
     best_distance = radius * radius;
-    best = 0xFFFF;
+    best = NO_ENTITY_ID;
     if (test_actor_flags(0x10)) {
         count = registered_player_count + registered_enemy_count;
     } else {
@@ -554,7 +555,7 @@ u16 TObjEnemyCustom::pick_random_nearby_player(f32 radius) {
         }
     }
     if (found == 0) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     return candidates[(s32)((f32)found * random_ratio())];
 }
@@ -640,6 +641,6 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
 void TObjEnemyCustom::release_destroyed_target() {
     if (target != NULL && (((TObjBase *)target)->actorFlags & 0x800)) {
         target = NULL;
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
     }
 }

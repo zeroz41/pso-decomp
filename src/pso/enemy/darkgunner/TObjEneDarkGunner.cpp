@@ -2,6 +2,7 @@
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/enemy/darkgunner/DarkGunner.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
@@ -688,7 +689,7 @@ void TObjEneDarkGunner::update_attack() {
         attack_timer = 15;
         state = 4;
         find_target_in_range(200.0f);
-        if (targetId == 0xFFFF) break;
+        if (targetId == NO_ENTITY_ID) break;
         new TObjEneDarkGunnerShot(this, &shadow_pos, &target->body_center);
         play_sound_effect(0x40039E2B, &position, 0, 0);
         break;

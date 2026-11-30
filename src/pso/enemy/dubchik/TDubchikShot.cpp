@@ -14,6 +14,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen, which emits the
 // functions in reverse definition order.
@@ -63,7 +64,7 @@ void TDubchikShot::run_task() {
         queue_destruction();
         return;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
         try_hit_target(player);
     }

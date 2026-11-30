@@ -106,6 +106,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
 #include "pso/system/SwitcherLaunch.h"
+#include "pso/object/base/EntityId.h"
 
 extern "C" {
 void reload_lobby_floor_stub(void);
@@ -310,7 +311,7 @@ void reload_floor_scene() {
     reset_controller_input_state();
     render_tick();
     render_tick();
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             p->set_parent(&holder);
@@ -332,7 +333,7 @@ void reload_floor_scene() {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < 12; j++) {
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
         p = get_player_by_client_id(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -378,7 +379,7 @@ void start_quest_mission(void) {
     render_tick();
     render_tick();
     leader_selection.find_leader_section_id(designated_client_id);
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             p->set_parent(&holder);
@@ -411,7 +412,7 @@ void start_quest_mission(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < 12; j++) {
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
         p = get_player_by_client_id(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -438,7 +439,7 @@ void change_floor_reload_area(void) {
     render_tick();
     render_tick();
     leader_selection.find_leader_section_id(designated_client_id);
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             p->set_parent(&holder);
@@ -467,7 +468,7 @@ void change_floor_reload_area(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < 12; j++) {
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
         p = get_player_by_client_id(j);
         if (p != NULL) {
             p->set_parent(tl_03);

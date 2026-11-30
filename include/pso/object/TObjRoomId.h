@@ -18,7 +18,9 @@ struct TObjRoomId : public TObjBase {
     Vec normal;
 };
 
-// The kind bits (0x5000) of an entity id, 0xFFFF for none; 0 means a player.
+// The entity id masked with 0x5000 (NO_ENTITY_ID stays NO_ENTITY_ID). For player
+// ids, enemy ids below 0x2000 and object ids below 0x5000 that is the pool start:
+// FIRST_PLAYER_ID, FIRST_ENEMY_ID or FIRST_OBJECT_ID.
 u16 get_entity_id_kind(u16 entity_id);
 
 LAYOUT_ASSERT(TObjRoomId_size, sizeof(TObjRoomId) == 0x9C);

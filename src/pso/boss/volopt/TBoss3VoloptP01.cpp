@@ -41,6 +41,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
@@ -90,7 +91,7 @@ s32 TBoss3VoloptP01::get_shared_value(s32 index) {
 }
 
 void TargetCursorRecord::init_cursor_record() {
-    id = 0xFFFF;
+    id = NO_ENTITY_ID;
     flag = 0;
     value = 0.0f;
 }
@@ -691,7 +692,7 @@ void TBoss3VoloptP01::push_nearby_players() {
     radius_sq = 64.0f;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL || player->get_entity_id() >= 0x1000) {
+        if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
         {
@@ -733,7 +734,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL || player->get_entity_id() >= 0x1000) {
+        if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
         if (!(player->actorFlags & 0x02000800)) {
@@ -788,7 +789,7 @@ void TBoss3VoloptP01::cast_tech_on_players() {
         n = 0;
         for (i = 0; i < registered_player_count; i++) {
             player = TObjPlayer::get_player_data(i);
-            if (player != NULL && player->get_entity_id() < 0x1000 && !(player->actorFlags & 0x02000800)) {
+            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID && !(player->actorFlags & 0x02000800)) {
                 targets.records[n].id = player->get_entity_id();
                 targets.records[n].flag = 1;
                 n++;
@@ -802,16 +803,16 @@ void TBoss3VoloptP01::cast_tech_on_players() {
     case 1:
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
-            if (player != NULL && player->get_entity_id() < 0x1000 && !(player->actorFlags & 0x02000800)) {
-                TTecFoie::create_ex(this, &pos, &player->body_center, 0x1D);
+            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID && !(player->actorFlags & 0x02000800)) {
+                TTecFoie::create_ex(this, &pos, &player->body_center, 29);
             }
         }
         break;
     case 2:
         for (k = 0; k < registered_player_count; k++) {
             target = TObjPlayer::get_player_data(k);
-            if (target != NULL && target->get_entity_id() < 0x1000 && !(target->actorFlags & 0x02000800)) {
-                TTecGiBarta::create(this, &pos, &target->body_center, 0x1D);
+            if (target != NULL && target->get_entity_id() < FIRST_ENEMY_ID && !(target->actorFlags & 0x02000800)) {
+                TTecGiBarta::create(this, &pos, &target->body_center, 29);
             }
         }
         break;

@@ -56,6 +56,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 extern "C" {
@@ -435,7 +436,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
             }
         }
     }
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         enemy_set_target_id(id);
         return 1;
     }

@@ -19,7 +19,7 @@
 // A player as the 6x70 subcommand carries it; create_remote_player_object builds the remote player
 // from it.
 struct PlayerSyncRecord {
-    // An empty record: no client (0xFFFF), every item stack at its maximum count.
+    // An empty record: no client (NO_ENTITY_ID), every item stack at its maximum count.
     PlayerSyncRecord();
 
     u16 client_id;

@@ -59,6 +59,7 @@
 
 #include "pso/object/base/TAttackCollider.h"
 #include "pso/render/MaterialShadeFade.h"
+#include "pso/object/base/EntityId.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
@@ -528,7 +529,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     f32 dist;
     f32 best;
     best = 0.0f;
-    id = 0xFFFF;
+    id = NO_ENTITY_ID;
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
@@ -541,7 +542,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
             }
         }
     }
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         enemy_set_target_id(id);
         return 1;
     }

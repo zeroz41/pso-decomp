@@ -18,7 +18,7 @@ struct TOMineTrap : public TOMine {
     virtual void spawn_disp_objects();
     virtual void set_armed();
     virtual void spawn_blast_particle();
-    // The client id of the player that placed it (0xFFFF for none); get_trap_type reads it.
+    // The client id of the player that placed it (NO_ENTITY_ID for none); get_trap_type reads it.
     void set_trap_type(u16 type);
     virtual const char *get_name();
     virtual void run_task();

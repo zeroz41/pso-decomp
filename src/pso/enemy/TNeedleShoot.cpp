@@ -17,6 +17,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -285,7 +286,7 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     f32 dz;
     f32 dy;
     m_name = class_name;
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     dx = to->x - from->x;
     dz = to->z - from->z;
     dy = to->y - from->y;

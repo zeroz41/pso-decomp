@@ -54,6 +54,7 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
@@ -761,13 +762,13 @@ void TObjEnePanBARA::init_split() {
     this->hp = (s16) ((this->body->hp + 1) / 2);
     this->split_hp = (s32) this->hp;
     this->heal_called = 0;
-    clear_motion_flags(0x10);
-    this->motion_flags |= 1;
+    clear_motion_flags(MOTION_HELD);
+    this->motion_flags |= MOTION_NO_BLEND;
     set_requested_action(9);
 }
 
 void TObjEnePanBARA::handle_split_flag() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         calc_default_part_position();
         set_state(2);
     }
@@ -778,9 +779,9 @@ void TObjEnePanBARA::start_action() {
     collision_body_parts->flags |= 1;
     this->collision_enabled = 1;
     if (this->prev_state == 1) {
-        this->motion_flags |= 1;
+        this->motion_flags |= MOTION_NO_BLEND;
     } else {
-        this->motion_flags &= ~1;
+        this->motion_flags &= ~MOTION_NO_BLEND;
     }
     set_requested_action(0);
 }
@@ -802,7 +803,7 @@ void TObjEnePanBARA::update_wait() {
         return;
     }
     if (this->action_timer == 0) {
-        this->motion_flags &= ~1;
+        this->motion_flags &= ~MOTION_NO_BLEND;
         this->set_requested_action(1);
     }
     if (this->half_index == 1 && partner->is_phase_12()) {
@@ -878,7 +879,7 @@ void TObjEnePanBARA::update_wait() {
 
 void TObjEnePanBARA::init_state_1() {
     collision_body_parts->flags |= 1;
-    this->motion_flags &= ~1;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(1);
 }
 
@@ -928,8 +929,8 @@ void TObjEnePanBARA::update_move_to_target() {
 
 void TObjEnePanBARA::init_state_16() {
     collision_body_parts->flags |= 1;
-    this->action_timer = 0x16;
-    this->motion_flags &= ~1;
+    this->action_timer = 22;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(1);
 }
 
@@ -968,7 +969,7 @@ void TObjEnePanBARA::restore_from_linked_object() {
     collision_body_parts->flags &= ~1;
     VecCopy(&this->position, &this->body->position);
     this->rotation.y = this->body->rotation.y;
-    this->motion_flags |= 1;
+    this->motion_flags |= MOTION_NO_BLEND;
     set_requested_action(8);
 }
 
@@ -977,7 +978,7 @@ void TObjEnePanBARA::update_hit_state() {
         set_state(2);
         return;
     }
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         set_state(0);
     }
 }
@@ -987,12 +988,12 @@ void TObjEnePanBARA::enter_damage() {
     collision_enabled = 1;
     static s32 panarms_sound_effect_pair[2] = { remap_sound_for_area(0x4003BC34), remap_sound_for_area(0x4003BC33) };
     play_sound_effect(panarms_sound_effect_pair[half_index], &position, 0, 0);
-    motion_flags &= ~1;
+    motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(5);
 }
 
 void TObjEnePanBARA::apply_effect_if_flagged() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         set_state(this->prev_state);
     }
 }
@@ -1006,8 +1007,8 @@ void TObjEnePanBARA::enter_dead() {
     this->collision_enabled = 0;
     refresh_lobby_state();
     motion = 7;
-    this->motion_flags &= ~1;
-    if (find_nearest_visible_player(this, &v, 500.0f) != 0xFFFF) {
+    this->motion_flags &= ~MOTION_NO_BLEND;
+    if (find_nearest_visible_player(this, &v, 500.0f) != NO_ENTITY_ID) {
         if (v.x * sin_table_lookup(this->rotation.y) + v.z * cos_table_lookup(this->rotation.y) < 0.0f) {
             motion = 6;
         }
@@ -1054,8 +1055,8 @@ void TObjEnePanBARA::init_state_2() {
     collision_body_parts->flags |= 1;
     this->visible = 1;
     this->collision_enabled = 1;
-    this->action_timer = 0x5A;
-    this->motion_flags &= ~1;
+    this->action_timer = 90;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(2);
 }
 
@@ -1116,7 +1117,7 @@ void TObjEnePanBARA::init_action() {
     this->visible = 1;
     this->collision_enabled = 1;
     this->move_speed = 0.0f;
-    this->motion_flags &= ~1;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(2);
 }
 
@@ -1155,7 +1156,7 @@ void TObjEnePanBARA::init_attack_state2() {
     this->collision_enabled = 1;
     this->move_speed = 0.0f;
     this->action_timer = 12;
-    this->motion_flags &= ~1;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(3);
 }
 
@@ -1174,8 +1175,8 @@ void TObjEnePanBARA::update_attack() {
     if (this->frame < 5.0f) {
         this->rotation.y = approach_angle_limited(this->rotation.y, panbara_retreat_angle_offset[this->half_index] + (s32) (10430.38043493439 * atan2_float(entity->position.x - this->position.x, entity->position.z - this->position.z)), 0x200);
     }
-    if (this->motion_flags & 0x10) {
-        set_state(0xA);
+    if (this->motion_flags & MOTION_HELD) {
+        set_state(10);
     }
 }
 
@@ -1188,7 +1189,7 @@ void TObjEnePanBARA::enter_call_partner() {
         this->action_timer = 0x96;
         this->heal_called = 1;
         play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->position, 0, 0);
-        this->motion_flags &= ~1;
+        this->motion_flags &= ~MOTION_NO_BLEND;
         this->set_requested_action(2);
     }
 }
@@ -1222,8 +1223,8 @@ void TObjEnePanBARA::start_phase2_timer150() {
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
-        this->action_timer = 0x96;
-        this->motion_flags &= ~1;
+        this->action_timer = 150;
+        this->motion_flags &= ~MOTION_NO_BLEND;
         set_requested_action(2);
     }
 }
@@ -1267,15 +1268,15 @@ void TObjEnePanBARA::start_phase3_timer12() {
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
-        this->action_timer = 0xC;
-        this->motion_flags &= ~1;
+        this->action_timer = 12;
+        this->motion_flags &= ~MOTION_NO_BLEND;
         set_requested_action(3);
     }
 }
 
 void TObjEnePanBARA::update_move_timer() {
-    if (this->partner->is_dying() || (this->motion_flags & 0x10)) {
-        set_state(0xA);
+    if (this->partner->is_dying() || (this->motion_flags & MOTION_HELD)) {
+        set_state(10);
         return;
     }
     if (--this->action_timer == 0) {
@@ -1291,7 +1292,7 @@ void TObjEnePanBARA::init_open_state() {
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
         this->action_timer = 6;
-        this->motion_flags &= ~1;
+        this->motion_flags &= ~MOTION_NO_BLEND;
         set_requested_action(0);
     }
 }
@@ -1309,7 +1310,7 @@ void TObjEnePanBARA::update_heal() {
         TTecResta::create(this, &position, level);
         play_sound_effect(this->remap_sound_for_area(0x4003BC31), &position, 0, 0);
     }
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         set_state(2);
     }
 }
@@ -1328,7 +1329,7 @@ void TObjEnePanBARA::init_attack_state() {
             this->rotation.y = (this->partner_angle + 0x2000);
         }
     }
-    this->motion_flags &= ~1;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(2);
 }
 

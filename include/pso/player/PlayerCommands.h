@@ -13,11 +13,11 @@ class TObjCollidable;
 void delete_item(TObjPlayer *player, s32 id, s32 count);
 s32 try_send_6x27_use_item(TObjPlayer *player, s32 key);
 void submit_cursor_candidate(TObjCollidable *object, s32 id);
-// Offers target to the lock-on cursor of player `id` (a client id below 0x1000).
+// Offers target to the lock-on cursor of player `id` (a client id below FIRST_ENEMY_ID).
 void submit_target_to_player_cursor(TObjCollidable *target, s32 id);
 // Lets every player move again after a boss cutscene.
 void release_players_from_cutscene(void);
-// 6x2F: sets a player's HP (sender 0xFFFF for an object).
+// 6x2F: sets a player's HP (sender NO_ENTITY_ID when an object, not a player, sets it).
 void send_6x2F_change_player_hp(u16 sender, u16 client, s16 hp);
 
 // True when obj exists and neither it nor a parent is queued for destruction.

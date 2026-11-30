@@ -31,7 +31,7 @@ public:
     s8 ring;
     s8 sample;
     s8 count;
-    u16 client_id; // get_entity_id(source), 0xFFFF without one
+    u16 client_id; // get_entity_id(source), NO_ENTITY_ID without one
     s32 room;
     s32 heading;
     s32 step;

@@ -60,6 +60,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 player_stats *ene_me1_gigue_boss_id;
 AttackParams *gigue_attack_params;
@@ -1021,7 +1022,7 @@ void TObjEneMe1GiGue::update_proximity_state() {
     switch (mode) {
     case 0:
         if (is_actor_cadence_frame(30)) {
-            if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != 0xFFFF) {
+            if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != NO_ENTITY_ID) {
                 find_target_in_range(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {
                     init_move();
@@ -1032,14 +1033,14 @@ void TObjEneMe1GiGue::update_proximity_state() {
         }
         break;
     case 1:
-        if (find_nearest_visible_player(this, NULL, 50.0f) != 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
             if (random_ratio() <= techniqueChance) {
                 update_if_active(11);
             } else {
                 update_if_active(13);
                 resume_action = 1;
             }
-        } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == 0xFFFF) {
+        } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
             update_if_active(0);
         }
         break;

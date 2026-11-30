@@ -47,6 +47,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 extern "C" {
 BmlResource *bm5_wolf_bml_resource;
 
@@ -154,7 +155,7 @@ void __sinit_TObjEneBm5Wolf_cpp() {
 TObjEneBm5WolfNode::TObjEneBm5WolfNode() {
     prev = NULL;
     next = NULL;
-    entity_id = 0xFFFF;
+    entity_id = NO_ENTITY_ID;
 }
 
 TObjEneBm5WolfNode::~TObjEneBm5WolfNode() {}
@@ -312,7 +313,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
         instance_node.set_owner(this);
         add_to_instance_list();
     }
-    leader_id = 0xFFFF;
+    leader_id = NO_ENTITY_ID;
     turn_offset = 0;
     VecCopy(&spawn_position, &position);
     VecCopy(&group_anchor, &position);
@@ -323,7 +324,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     attack_collider = new TObjCollidable(NULL);
     init_collision_body_parts(attack_collider, &bm5_wolf_collider_params[1], 1);
     reaction_delay = 0;
-    reaction_attacker_id = 0xFFFF;
+    reaction_attacker_id = NO_ENTITY_ID;
     set_colliders_contact_low();
     substate = 0;
     state_timer = 0;

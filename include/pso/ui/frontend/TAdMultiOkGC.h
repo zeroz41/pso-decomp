@@ -4,6 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
+#include "pso/object/base/EntityId.h"
 
 // The players taking part (count) and the bit set of their character slots
 // (mask), filled by TAdMultiConfirmGC.
@@ -43,7 +44,7 @@ public:
     int multi_confirm_cancel_requested();
 
     TAdMultiOkEntry m_entries[12];
-    s32 m_players[12];
+    s32 m_players[CLIENT_SLOT_COUNT];
     s32 m_count;
     u32 m_flags;
 };

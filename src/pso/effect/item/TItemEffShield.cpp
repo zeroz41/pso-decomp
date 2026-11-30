@@ -13,6 +13,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 #include "types.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemEffShield::class_name = "TItemEffShield";
 // Per shield item index (0x53 on, every 8 indices): whether its particle is a
@@ -26,7 +27,7 @@ const s32 shield_particle_ids[8] = { -1, 446, 447, 145, 32, 416, 417, 177 };
 TItemEffShield::~TItemEffShield() {}
 
 void TItemProShield::create_shield_effect(TObject *parent, u16 client, ShieldEffectEntry *entry) {
-    if (parent != NULL && client != 0xFFFF && entry != NULL) {
+    if (parent != NULL && client != NO_ENTITY_ID && entry != NULL) {
         new TItemEffShield(parent, client, entry);
     }
 }

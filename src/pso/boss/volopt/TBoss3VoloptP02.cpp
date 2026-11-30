@@ -1,5 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
+#include "pso/object/base/EntityId.h"
 #pragma readonly_strings on
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
@@ -432,7 +433,7 @@ void TBoss3VoloptP02::set_motion(u16 target_id) {
 void TBoss3VoloptP02::set_action_wait(u16 target_id) {
     if (!test_actor_flags(0x800) && !(behavior_flags & 0x80000) && (mode != 0xA)) {
         check_and_notify();
-        if (target_id != 0xFFFF) {
+        if (target_id != NO_ENTITY_ID) {
             targetId = target_id;
             behavior_flags &= ~1;
             this->update_if_active(0xA);
@@ -1252,7 +1253,7 @@ s16 TBoss3VoloptP02::collect_targets_in_front() {
     front_target_count = 0;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL || player->get_entity_id() >= 0x1000) {
+        if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
         if (player->get_area() != 0xD) {
@@ -1278,13 +1279,13 @@ s16 TBoss3VoloptP02::collect_targets_in_front() {
 
 u16 TBoss3VoloptP02::find_facing_player() {
     s32 best = 0x10000;
-    u16 id = 0xFFFF;
+    u16 id = NO_ENTITY_ID;
     s32 i;
     TObjPlayer *player;
     s32 d;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL || player->get_entity_id() >= 0x1000) {
+        if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
         if (player->get_area() != 0xD) {
@@ -1362,7 +1363,7 @@ void TBoss3VoloptP02::push_players_out_of_radius() {
         if (player == NULL) {
             continue;
         }
-        if (get_entity_id_kind(player->get_entity_id()) != 0) {
+        if (get_entity_id_kind(player->get_entity_id()) != FIRST_PLAYER_ID) {
             continue;
         }
         if (xz_distance_squared(&position, &player->position) <= 1225.0f) {
@@ -1420,7 +1421,7 @@ void TBoss3VoloptP02::collect_targets_in_arc() {
         if (player == NULL) {
             continue;
         }
-        if (player->get_entity_id() >= 0x1000) {
+        if (player->get_entity_id() >= FIRST_ENEMY_ID) {
             continue;
         }
         if (player->actorFlags & 0x02000800) {

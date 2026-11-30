@@ -92,6 +92,7 @@
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 // The original TU was built with deferred codegen: functions below are in reverse
 // address order, and the pool (three {3, 2} initializers, then the float literals
@@ -201,7 +202,7 @@ TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjColli
     warp_range = 10.0f;
     menu_window = NULL;
     field_collider = new TTelepipeSelectField(&position, this, 1);
-    user_client_id = 0xFFFF;
+    user_client_id = NO_ENTITY_ID;
 }
 
 TObjWarpBase::~TObjWarpBase() {
@@ -228,7 +229,7 @@ void TObjWarpBase::close_menu() {
         if (player != NULL) {
             player->pad_binding.enable_buttons(4);
         }
-        user_client_id = 0xFFFF;
+        user_client_id = NO_ENTITY_ID;
     }
 }
 
@@ -237,7 +238,7 @@ s32 TObjWarpBase::is_warp_enabled() {
     u32 id = this->user_client_id;
 
     player = NULL;
-    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
+    if ((id != NO_ENTITY_ID) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
         return 0;
     }
     if (quest_warp_enabled == 0) {
@@ -319,7 +320,7 @@ s32 TObjMapWarp::can_warp(u16 client_id) {
 
     id = client_id;
     player = NULL;
-    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
+    if ((id != NO_ENTITY_ID) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
         return 0;
     }
     if (quest_warp_enabled == 0) {

@@ -15,6 +15,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/CollisionActorLookup.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -49,7 +50,7 @@ void TItemAttacker::deliver_delayed_weapon_hit() {
 }
 
 void spawn_item_attacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record) {
-    if ((parent != NULL) && (attack_record != NULL) && (position != NULL) && (attack_record->source != 0xFFFF) && (attack_record->target != 0xFFFF)) {
+    if ((parent != NULL) && (attack_record != NULL) && (position != NULL) && (attack_record->source != NO_ENTITY_ID) && (attack_record->target != NO_ENTITY_ID)) {
         TItemAttacker::spawn_item_timer(new TItemAttacker(parent, position, frames, attack_record), deliver_attacker_timer_hit, frames);
     }
 }

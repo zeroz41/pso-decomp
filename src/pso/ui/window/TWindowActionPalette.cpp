@@ -28,6 +28,7 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 // Built with deferred code generation: data come first, functions come out
 // in reverse source order (so they are written last to first).
@@ -175,7 +176,7 @@ void TWindowActionPalette::run_task() {
     v = palette->get_current_tag_slot(3);
     update_slot_sprites(2, palette->get_current_tag_mode(3), v);
     target = TObjPlayer::get_current_target_id();
-    if (target == 0xFFFF || target == client_index || player->get_photon_blast_charge() <= 0) {
+    if (target == NO_ENTITY_ID || target == client_index || player->get_photon_blast_charge() <= 0) {
         if (player->action_palettes.is_primary_first_bank()) {
             if (is_split_screen()) {
                 set_bank_panel_art(3);

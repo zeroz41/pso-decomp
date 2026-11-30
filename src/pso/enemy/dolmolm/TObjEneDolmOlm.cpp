@@ -12,6 +12,7 @@
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/render/DebugFont.h"
+#include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
 #include "types.h"
@@ -555,7 +556,7 @@ void TObjEneDolmOlm::update_retreat() {
 // Mode 11: turns to the player, plays action 12 (the odori motion) and hits a player in front of it and in range
 // with TObjPlayer::play_effect(kind 2).
 void TObjEneDolmOlm::update_special_attack() {
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *tgt = get_player_by_client_id(targetId);
         f32 d = horizontal_distance_squared(&tgt->position, &position);
         if (tgt != 0 && tgt->get_floor() == get_current_floor() &&
@@ -565,14 +566,14 @@ void TObjEneDolmOlm::update_special_attack() {
             target = 0;
         }
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = 0;
     }
     clear_actor_flags(0x4040000);
     advance_animation();
     switch (phase) {
     case 0:
-        if (target == 0 || target->get_entity_id() >= 0x1000) {
+        if (target == 0 || target->get_entity_id() >= FIRST_ENEMY_ID) {
             actorFlags &= ~0x200000;
             phase = 2;
             requested_action = 2;

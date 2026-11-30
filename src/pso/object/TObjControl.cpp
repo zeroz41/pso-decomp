@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
+#include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
@@ -91,7 +92,7 @@ s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
 
 TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     m_name = TObjEnemy_class_name;
-    targetId = 0xFFFF;
+    targetId = NO_ENTITY_ID;
     variant = 0;
     state36C = 0;
     rt_index = 0;
@@ -235,7 +236,7 @@ void TObjEneBeastBase::link_into_group_chain() {
                 continue;
             }
             id = ((TObjBase *)(p))->get_entity_id();
-            if (id < 0x1000 || id >= 0x4000) {
+            if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
                 continue;
             }
             if (p->actorFlags & 0x800) {
@@ -477,7 +478,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
     s32 val;
     TObjPlayer *p;
 
-    if (client >= 0x1000 || (p = get_player_by_client_id(client)) == NULL ||
+    if (client >= FIRST_ENEMY_ID || (p = get_player_by_client_id(client)) == NULL ||
         p->test_actor_flags(0x800) || p->get_floor() != get_current_floor()) {
         return;
     }
@@ -513,7 +514,7 @@ void TObjEnemy::distribute_experience() {
         count = get_attack_credit_slot_count(this);
         for (i = 0; i < count; i++) {
             id = get_attack_credit_slot(i);
-            if (id == 0xFFFF) {
+            if (id == NO_ENTITY_ID) {
                 break;
             }
             award_enemy_experience(id);
@@ -529,7 +530,7 @@ TObjChara *get_enemy_entity(u16 entity_id) {
     s32 low;
     s32 mid;
     s32 high;
-    if (entity_id >= 0x1000 && entity_id < 0x4000) {
+    if (entity_id >= FIRST_ENEMY_ID && entity_id < FIRST_OBJECT_ID) {
         high = (registered_player_count + registered_enemy_count) - 1;
         low = registered_player_count;
         while (low < high) {
@@ -621,7 +622,7 @@ s32 TObjEnemy::sync_enemy_state(s32 status) {
     EnemyStateRecord pkt;
     s32 ret;
     ret = 0;
-    if (this->entity_id >= 0x1000 && this->entity_id < 0x4000) {
+    if (this->entity_id >= FIRST_ENEMY_ID && this->entity_id < FIRST_OBJECT_ID) {
         this->exchange_object_state(&pkt, 1);
         pkt.damage = this->hpmax - this->hp;
         pkt.flags = this->actorFlags;
@@ -711,10 +712,10 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimat
         return;
     }
     command->bswap();
-    if (command->header.entity_id < 0x1000) {
+    if (command->header.entity_id < FIRST_ENEMY_ID) {
         return;
     }
-    if (command->header.entity_id >= 0x4000) {
+    if (command->header.entity_id >= FIRST_OBJECT_ID) {
         return;
     }
     e = (TObjChara *)find_active_entity_by_id(command->header.entity_id);

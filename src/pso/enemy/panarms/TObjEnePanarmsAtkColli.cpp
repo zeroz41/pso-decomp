@@ -20,6 +20,7 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 // Stored in the object name field by the constructor.
 const char *TObjEnePanarmsAtkColli_class_name = "TObjEnePanarmsAtkColli";
@@ -52,7 +53,7 @@ void TObjEnePanarmsAtkColli::hit_enemy_near(Vec *point) {
     s32 id;
     TObjChara *enemy;
     VecCopy(&position, point);
-    if ((id = find_nearest_hittable_enemy(this, NULL, radius)) != 0xFFFF) {
+    if ((id = find_nearest_hittable_enemy(this, NULL, radius)) != NO_ENTITY_ID) {
         if ((enemy = get_enemy_entity(id)) != NULL && enemy != m_up) {
             hit_enemy(enemy);
         }

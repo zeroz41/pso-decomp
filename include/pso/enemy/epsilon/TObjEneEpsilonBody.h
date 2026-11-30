@@ -105,7 +105,7 @@ public:
     s32 action_step;   // sub-step of the current action
     s32 action_timer;  // frame counter in most actions; the 0..3 phase of action 2 (fire_timer counts there)
     s32 fire_timer;    // frames left in the current fire phase of action 2 (fire_travel_frames, fire_fuse_frames, 30)
-    s32 target_player;  // player index from get_player_data, 0xFFFF for none
+    s32 target_player;  // player index from get_player_data, NO_ENTITY_ID for none
     s32 target_slot;   // guard slot counter handed to select_slot_target, +1 per pick (action 2)
     f32 effect_scale;  // 0..1 x/z scale of the warp effect model (handle_warp_state, render_body_effect); action 2
                        // keeps the facing cosine toward its destination here

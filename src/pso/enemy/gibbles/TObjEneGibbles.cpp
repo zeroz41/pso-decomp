@@ -7,6 +7,7 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/player/PlayerAttackParams.h"
+#include "pso/object/base/EntityId.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/RenderFadeState.h"
@@ -439,7 +440,7 @@ void TObjEneGibbles::turn_toward_target() {
 
 void TObjEneGibbles::refresh_target() {
     if (status_flags & 0x40) {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
         return;
     }
@@ -455,14 +456,14 @@ void TObjEneGibbles::refresh_target() {
         f32 d;
         u16 tid;
         i = 0;
-        best_id = 0xFFFF;
+        best_id = NO_ENTITY_ID;
         Vec v = gibbles_target_zero_vec;
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (TObjCollidable::is_valid_and_active(p) && p != (TObjChara *)this) {
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
                     VecCopy(&v, &p->body_center);
                     subtract_vector(&v, &body_center);
                     d = v.x * v.x + v.z * v.z;
@@ -502,7 +503,7 @@ void TObjEneGibbles::refresh_target() {
         f32 best;
         f32 d;
         Vec v = gibbles_target_pair_zero_vec;
-        best_id = 0xFFFF;
+        best_id = NO_ENTITY_ID;
         best_p2 = NULL;
         best_id2 = best_id;
         best_p = NULL;
@@ -512,7 +513,7 @@ void TObjEneGibbles::refresh_target() {
         for (; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (p == NULL) continue;
-            if (p->get_entity_id() >= 0x1000) continue;
+            if (p->get_entity_id() >= FIRST_ENEMY_ID) continue;
             if (p->get_floor() != get_current_floor()) continue;
             if (p->actorFlags & 0x02000800) continue;
             VecCopy(&v, &p->body_center);
@@ -545,7 +546,7 @@ void TObjEneGibbles::refresh_target() {
             target = best_p2;
             return;
         }
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
 }
@@ -979,7 +980,7 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(p) && p->get_entity_id() < 0x1000) {
+            if (TObjCollidable::is_valid_and_active(p) && p->get_entity_id() < FIRST_ENEMY_ID) {
                 d = horizontal_distance_squared(&p->body_center, &v);
                 if (d <= gibbles_combat_stat_entries[0]->get_damage_radius() * gibbles_combat_stat_entries[0]->get_damage_radius()) {
                     a.kind = 0;
@@ -1112,17 +1113,17 @@ void TObjEneGibbles::state_attack() {
     bodies->flags |= 1;
     actorFlags &= 0xF9FBFFFF;
     u16 id = targetId;
-    if (id < 0x1000) {
+    if (id < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (id < 0x4000) {
+    } else if (id < FIRST_OBJECT_ID) {
         target = get_enemy_entity(id);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     switch (phase) {
@@ -1243,17 +1244,17 @@ void TObjEneGibbles::state_punch() {
     TObjPlayer *p;
     u16 id;
     id = targetId;
-    if (id < 0x1000) {
+    if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (id < 0x4000) {
+    } else if (id < FIRST_OBJECT_ID) {
         target = get_enemy_entity(id);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     bodies->flags |= 1;
@@ -1303,17 +1304,17 @@ void TObjEneGibbles::state_punch() {
     submit_cursor_candidate(this, -1);
 }
 void TObjEneGibbles::state_jump_attack() {
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (targetId < 0x4000) {
+    } else if (targetId < FIRST_OBJECT_ID) {
         target = get_enemy_entity(targetId);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     advance_animation();

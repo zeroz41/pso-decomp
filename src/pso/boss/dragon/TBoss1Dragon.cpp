@@ -1,5 +1,6 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/SubtractiveRng.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
@@ -612,7 +613,7 @@ void TBoss1Dragon::load_resources() {
     }
     boss1_dragon_hold_mode = 0;
     boss1_dragon_player_control = 0;
-    boss1_dragon_control_client_id = 0xFFFF;
+    boss1_dragon_control_client_id = NO_ENTITY_ID;
     TWindowCtrl::suppress_all_slots();
     TBoss1Dragon::select_fireball_particle_table();
 }
@@ -740,7 +741,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->pad_758 = 0;
     this->pad_75c = 0xA8C;
     this->player_controlled = 0;
-    this->target_client_id = 0xFFFF;
+    this->target_client_id = NO_ENTITY_ID;
     this->controlTimer = 0;
     this->facingAngle = 0;
     switch (TBoss1Dragon::isV2Mode()) {
@@ -1139,7 +1140,7 @@ s32 TBoss1Dragon::select_air_fire_target(Vec *out) {
     s32 sum;
     range = 6400.0f;
     count = 0;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p->is_valid_target() && horizontal_distance_squared(&p->position, &this->position) >= range) {
             list[count++] = p;
@@ -1918,13 +1919,13 @@ void TBoss1Dragon::init_control_mode() {
         this->player_controlled = 1;
     } else {
         this->player_controlled = 0;
-        this->target_client_id = 0xFFFF;
+        this->target_client_id = NO_ENTITY_ID;
         return;
     }
     this->controlTimer = 0x96;
     this->controller_input = &controller_input_state.controllers[0];
     if (is_online()) {
-        if (boss1_dragon_control_client_id == 0xFFFF) {
+        if (boss1_dragon_control_client_id == NO_ENTITY_ID) {
             id = this->find_player_on_floor();
         } else {
             id = boss1_dragon_control_client_id;
@@ -1976,8 +1977,8 @@ void TBoss1Dragon::release_held_player() {
         player->protection.reset_lobby_model();
         player->position.y = 0.0f;
         client_id = this->target_client_id;
-        if (((s32) client_id == (s32) local_client_id) && ((s16) this->mode == 0x15)) {
-            send_6x2F_change_player_hp((0xFFFFU), (client_id), 0);
+        if (((s32) client_id == (s32) local_client_id) && ((s16) this->mode == 21)) {
+            send_6x2F_change_player_hp(NO_ENTITY_ID, client_id, 0);
         }
     }
     this->player_controlled = 0;

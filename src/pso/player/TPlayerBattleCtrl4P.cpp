@@ -62,6 +62,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -834,9 +835,9 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
         }
     }
     for (i = 0; i < n - 1; i++) {
-        if (split_screen_battle_rankings[i].client_id != 0xFFFF) {
+        if (split_screen_battle_rankings[i].client_id != NO_ENTITY_ID) {
             for (j = i + 1; j < n; j++) {
-                if (split_screen_battle_rankings[j].client_id != 0xFFFF && split_screen_battle_rankings[i].score < split_screen_battle_rankings[j].score) {
+                if (split_screen_battle_rankings[j].client_id != NO_ENTITY_ID && split_screen_battle_rankings[i].score < split_screen_battle_rankings[j].score) {
                     BattleRanking tmp = split_screen_battle_rankings[i];
                     copy_battle_ranking(&split_screen_battle_rankings[i], &split_screen_battle_rankings[j]);
                     copy_battle_ranking(&split_screen_battle_rankings[j], &tmp);

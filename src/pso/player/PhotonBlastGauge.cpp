@@ -17,6 +17,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 s32 PhotonBlastGauge::get_target_count() {
     if ((target_count < 0) || (target_count > 0xA)) {
@@ -242,7 +243,7 @@ void PhotonBlastGauge::reset_state() {
     s32 k;
     s8 *fp;
     i = 0;
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     blast = 0;
     target_count = 0;
     countdown = 0;
@@ -316,7 +317,7 @@ void *G_DonateToPhotonBlast_6x38::copy_packet_header_6x38(G_DonateToPhotonBlast_
 }
 
 void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
-    target_client_id = 0xFFFF;
+    target_client_id = NO_ENTITY_ID;
     unused = 0;
     header.subcommand = 0x38;
     header.size = 2;

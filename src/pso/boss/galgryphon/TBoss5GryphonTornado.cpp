@@ -16,6 +16,7 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/object/base/EntityId.h"
 
 
 void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
@@ -23,7 +24,7 @@ void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
     dir->x = 0.0f;
     dir->y = 0.0f;
     dir->z = 0.0f;
-    if (this->target_client_id != 0xFFFF) {
+    if (this->target_client_id != NO_ENTITY_ID) {
         player = get_player_by_client_id(this->target_client_id);
         if (player != NULL) {
             dir->x = player->position.x - this->position.x;

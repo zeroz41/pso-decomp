@@ -14,6 +14,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/TLoadCtrl.h"
+#include "pso/object/base/EntityId.h"
 
 ParticleParam *particle_global_entry_table;
 ParticleParam *particle_area_entry_table;
@@ -219,7 +220,7 @@ void TParticleCtrl::set_direction(Angle3 *dir) {
 void TParticleCtrl::set_flags(u16 flags) { emit_flags |= flags; }
 
 void TParticleCtrl::set_owner_id(u16 id) {
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         owner_id = id;
     }
 }
@@ -367,7 +368,7 @@ void TParticleCtrl::run_task() {
         } else if (emit_flags & 0x80) {
             if (kind == 1) {
                 p = create_orbit_particle(
-                    emitter_entry, &position, &direction, particle_parent, 0x80, 0xFFFF);
+                    emitter_entry, &position, &direction, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -389,7 +390,7 @@ void TParticleCtrl::run_task() {
                 }
             } else if (kind == 2) {
                 p = create_radial_particle(
-                    emitter_entry, &position, particle_parent, 0x80, 0xFFFF);
+                    emitter_entry, &position, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -468,7 +469,7 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, 
     emitter_entry = entry;
     VecCopy(&position, pos);
     emit_flags = flags;
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     direction.x = dir->x;
     direction.z = dir->z;
     direction.y = dir->y;
@@ -505,7 +506,7 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, 
     emitter_entry = entry;
     VecCopy(&position, pos);
     emit_flags = 0;
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     direction.x = dir->x;
     direction.z = dir->z;
     direction.y = dir->y;
@@ -542,7 +543,7 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, 
     emitter_entry = entry;
     VecCopy(&position, pos);
     emit_flags = flags;
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     direction.x = 0;
     direction.y = 0;
     direction.z = 0;
@@ -579,7 +580,7 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, 
     emitter_entry = entry;
     VecCopy(&position, pos);
     emit_flags = 0;
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     direction.x = 0;
     direction.y = 0;
     direction.z = 0;

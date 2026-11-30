@@ -109,6 +109,7 @@
 #include "pso/ui/window/DeferredPackets.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -185,13 +186,13 @@ DestructorChain lobby_join_entries_dtor_chain;
 #pragma push
 #pragma suppress_init_code on
 #pragma no_static_dtors on
-TPlyJoinLobbyEntry lobby_join_entries[12];
+TPlyJoinLobbyEntry lobby_join_entries[CLIENT_SLOT_COUNT];
 #pragma pop
-char lobby_room_title[0x20];
-TPlyChallenge lobby_player_status_records[12];
-char lobby_ship_name[0x28];
-char selected_game_name[0x14];
-LobbyPlayerName lobby_player_names[12];
+char lobby_room_title[32];
+TPlyChallenge lobby_player_status_records[CLIENT_SLOT_COUNT];
+char lobby_ship_name[40];
+char selected_game_name[20];
+LobbyPlayerName lobby_player_names[CLIENT_SLOT_COUNT];
 s32 game_join_pending_clients[4];
 #pragma push
 #pragma suppress_init_code on
@@ -261,7 +262,8 @@ void TLobby::render() { { (void)(get_card_load_sequence_state()); return; } }
 // C5: the server's player records for the lobby.
 void TLobby::copy_player_records(TPlyChallenge *records, s32 count) {
     for (s32 i = 0; i < count; i++) {
-        if (records[i].client_id > 12) {
+        // Off by one: a client id of CLIENT_SLOT_COUNT gets through and writes past the table.
+        if (records[i].client_id > CLIENT_SLOT_COUNT) {
             return;
         }
         lobby_player_status_records[records[i].client_id] = records[i];
@@ -274,7 +276,7 @@ void apply_arrow_colors(TArrowColorList *list) {
     s32 i;
     for (i = 0; i < list->header.flags; i++, e++) {
         s32 j;
-        for (j = 0; j < 12; j++) {
+        for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
             TObjPlayer *p = get_player_by_client_id(j);
             if (p != NULL && p->guild_card_tag.guildcard_number == e->tag.m_guildcard_number) {
                 p->set_lobby_marker(e->color);
@@ -2135,7 +2137,7 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
         request_story_episode(EPISODE_1);
     }
     set_item_drop_server_seed(join_data.rare_seed);
-    for (i = 0; i < 0xC; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             delete p;
@@ -2211,13 +2213,13 @@ void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, 
         lobby_debug_printf_stub(lobby_debug_udp_close_ip_format, node->m_dst_addr.addr_bytes[0], node->m_dst_addr.addr_bytes[1], node->m_dst_addr.addr_bytes[2], node->m_dst_addr.addr_bytes[3]);
         delete node;
     }
-    for (j = 0; j < 12; j++) {
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
         lobby_player_names[j][0] = 0;
     }
     for (i = 0; i < n; i++) {
         strncpy(lobby_player_names[ents[i].client_id], ents[i].name, 0x10);
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             delete p;
@@ -2638,7 +2640,7 @@ void destroy_lobby_join_entries(void *, s16);
 
 void __sinit_TLobby_cpp() {
     __construct_array(lobby_join_entries, __ct__18TPlyJoinLobbyEntryFv, __dt__18TPlyJoinLobbyEntryFv,
-        sizeof(TPlyJoinLobbyEntry), 12);
+        sizeof(TPlyJoinLobbyEntry), CLIENT_SLOT_COUNT);
     __register_global_object(NULL, destroy_lobby_join_entries, &lobby_join_entries_dtor_chain);
     __construct_array(game_join_player_records, __ct__17TPlyJoinLobbyDataFv, NULL, sizeof(TPlyJoinLobbyData), 4);
 }
@@ -2650,7 +2652,7 @@ TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 // CodeWarrior: the exit-time destructor of lobby_join_entries that __sinit_TLobby_cpp registers.
 #ifdef __MWERKS__
 void destroy_lobby_join_entries(void *, s16) {
-    __destroy_arr(lobby_join_entries, __dt__18TPlyJoinLobbyEntryFv, sizeof(TPlyJoinLobbyEntry), 12);
+    __destroy_arr(lobby_join_entries, __dt__18TPlyJoinLobbyEntryFv, sizeof(TPlyJoinLobbyEntry), CLIENT_SLOT_COUNT);
 }
 #endif
 

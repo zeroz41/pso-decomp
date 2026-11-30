@@ -49,6 +49,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = {NULL};
@@ -148,7 +149,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
         reset = 0;
     }
     timer = reset;
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     init_collision_body_parts(this, &trap_ancient02_collision_body, 1);
     refresh_collision_body_centers();
     actorFlags |= 0x60000000;
@@ -328,7 +329,7 @@ void TOTrapAncient02::update_springing() {
         break;
     case 2:
         player = find_nearest_visible_player(this, NULL, range);
-        if (player != 0xFFFF) {
+        if (player != NO_ENTITY_ID) {
             p = get_player_by_client_id(player);
             target = p;
             if (target != NULL) {
@@ -341,7 +342,7 @@ void TOTrapAncient02::update_springing() {
                     mode = 3;
                     phase = 2;
                 } else {
-                    player = 0xFFFF;
+                    player = NO_ENTITY_ID;
                     target = NULL;
                 }
             }
@@ -367,7 +368,7 @@ void TOTrapAncient02::update_springing() {
             mode = 0;
             phase = 0;
             h344 = 0.0f;
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
         break;
@@ -417,7 +418,7 @@ void TOTrapAncient02::update_holding() {
             mode = 0;
             phase = 0;
             h344 = 0.0f;
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
         break;
@@ -507,7 +508,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
     clamp_trap_level_param();
     calc_trap_count();
     init_trap_param_clamped();
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     target = NULL;
     h348 = 0.0f;
     h344 = 0.0f;
@@ -527,7 +528,7 @@ void *TOTrapAncient02R::create(ObjectSetData *set_data) {
 
 f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry state;
-    if (entity_id >= 0x4000 && set_entry != NULL) {
+    if (entity_id >= FIRST_OBJECT_ID && set_entry != NULL) {
         Vec v = position;
         v.y += h344 + h348;
         spawn_particle_effect(&v, 0x1D0);
@@ -551,14 +552,14 @@ void TOTrapAncient02R::find_target_player() {
     calc_attach_pos();
     if (switch_id == -1 || is_current_floor_switch_set((u16)switch_id) == 1) {
         player = find_nearest_visible_player(this, NULL, range);
-        if (player != 0xFFFF) {
+        if (player != NO_ENTITY_ID) {
             target = get_player_by_client_id(player);
             if (target != NULL) {
                 if (horizontal_distance_squared(&target->position, &position) < range * range) {
                     mode = 2;
                 }
             } else {
-                player = 0xFFFF;
+                player = NO_ENTITY_ID;
                 target = NULL;
             }
         } else {
@@ -590,7 +591,7 @@ void TOTrapAncient02R::update_springing() {
         break;
     case 2:
         player = find_nearest_visible_player(this, NULL, range);
-        if (player != 0xFFFF) {
+        if (player != NO_ENTITY_ID) {
             TObjPlayer *p = get_player_by_client_id(player);
             target = p;
             if (target != NULL && p->get_floor() == get_current_floor() &&
@@ -642,11 +643,11 @@ void TOTrapAncient02R::update_springing() {
                         break;
                     }
                 } else {
-                    player = 0xFFFF;
+                    player = NO_ENTITY_ID;
                     target = NULL;
                 }
             } else {
-                player = 0xFFFF;
+                player = NO_ENTITY_ID;
                 target = NULL;
             }
         } else {
@@ -671,7 +672,7 @@ void TOTrapAncient02R::update_springing() {
             mode = 0;
             phase = 0;
             h344 = 0.0f;
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
         break;
@@ -708,7 +709,7 @@ void TOTrapAncient02R::update_holding() {
         mode = 0;
         phase = 0;
         h344 = 0.0f;
-        player = 0xFFFF;
+        player = NO_ENTITY_ID;
         target = NULL;
         break;
     }

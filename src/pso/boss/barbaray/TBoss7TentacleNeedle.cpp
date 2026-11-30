@@ -29,6 +29,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/object/base/EntityId.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
 // The striking tentacle's draw scale (TBoss7Tentacle::render, state 3).
@@ -518,8 +519,8 @@ TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(
     v[0] = w0;
     v[1] = w1;
     v[2] = w2;
-    particle_emitter = create_particle_emitter(reinterpret_cast<Vec *>(v), 0x212);
-    for (s32 i = 0; i < 12; i++) {
+    particle_emitter = create_particle_emitter(reinterpret_cast<Vec *>(v), 530);
+    for (s32 i = 0; i < CLIENT_SLOT_COUNT; i++) {
         player_hit[i] = 0;
     }
     motion = boss7_tentacle_needle_motions[0];
@@ -587,7 +588,7 @@ void TBoss7TentacleNeedle::damage_nearby_players() {
     s32 i;
     TObjPlayer *player;
     advance_anim_time_wrapped(0.6f);
-    for (i = 0; (u16)i != 12; i++) {
+    for (i = 0; (u16)i != CLIENT_SLOT_COUNT; i++) {
         player = get_player_by_client_id((u16)i);
         if (player != NULL && horizontal_distance_squared(&player->position, &position) < 100.0f) {
             if (timer == 0 && player->roll_physical_accuracy((TObjChara *)m_up, 0, 10.0f) != 0) {

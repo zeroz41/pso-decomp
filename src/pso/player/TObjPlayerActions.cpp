@@ -79,6 +79,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -1221,8 +1222,8 @@ void TObjPlayer::init_action() {
     this->protection.set_frames(0x12C);
     this->phase = 0;
     this->frame_timer = 44.0f;
-    this->set_attacker_id(0xFFFF);
-    this->set_action_state(0x12, (s16)get_no_action());
+    this->set_attacker_id(NO_ENTITY_ID);
+    this->set_action_state(18, (s16)get_no_action());
     disable_motion_blend();
     if (is_current_area_item_enabled()) {
         new TTecReverserEff(this, tl_07);
@@ -2234,7 +2235,7 @@ u16 TObjPlayer::get_current_target_id() {
     if (shared_photon_blast_state != NULL) {
         return shared_photon_blast_state->find_first_valid_target_id();
     }
-    return 0xFFFF;
+    return NO_ENTITY_ID;
 }
 
 void remove_photon_blast_participant(s32 id) {
@@ -2296,9 +2297,9 @@ void release_photon_blast_player_holds(u16 *p) {
     TObjPlayer *obj;
     if (p != NULL) {
         i = 0;
-        while (*p != 0xFFFF) {
+        while (*p != NO_ENTITY_ID) {
             u32 id = *p++;
-            if (id >= 12) {
+            if (id >= CLIENT_SLOT_COUNT) {
                 break;
             }
             obj = get_player_by_client_id(id);
@@ -2306,7 +2307,7 @@ void release_photon_blast_player_holds(u16 *p) {
                 obj->clear_flag_200();
             }
             i++;
-            if (i >= 12) {
+            if (i >= CLIENT_SLOT_COUNT) {
                 break;
             }
         }
@@ -2376,7 +2377,7 @@ void TObjPlayer::exit_photon_blast_action() {
     this->clear_actor_flags((u32)(0x400000));
     lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
-        lock_on_cursor->target_part.actor_id = 0xFFFF;
+        lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
     }
     this->photon_blast_gauge.reset_photon_blast_gauge();
     if (TObjPlayer::is_online()) {
@@ -2454,15 +2455,15 @@ void TObjPlayer::enter_photon_blast_action() {
     run_action_state_phase(this->mode, 6);
     slot = this->photon_blast_gauge.get_target(0);
     id = slot->entity_id;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         actor = find_entity_by_id(id);
         if (actor == NULL) {
-            slot->entity_id = id = 0xFFFF;
+            slot->entity_id = id = NO_ENTITY_ID;
         } else {
             photon_blast_aim.set_position(&actor->bodies[slot->index].center);
         }
     }
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         this->target_heading = this->rotation.y;
     } else {
         this->target_heading = calc_angle_to(this->get_position_ptr(), photon_blast_aim.get_position());
@@ -2794,7 +2795,7 @@ void TObjPlayer::exit_technique_cast() {
     clear_actor_flags(0x400000);
     resume_motion();
     if (lock_on_cursor != NULL) {
-        lock_on_cursor->target_part.actor_id = 0xFFFF;
+        lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
     }
 }
 
@@ -2865,13 +2866,13 @@ void TObjPlayer::enter_technique_cast() {
     run_action_state_phase(this->mode, 6);
     td = technique_state.get_technique_data();
     target = td->entity_id;
-    if (target == 0xFFFF || target == (u16)get_entity_id() ||
+    if (target == NO_ENTITY_ID || target == (u16)get_entity_id() ||
         technique_state.get_section_clamped() == 0) {
         target_heading = rotation.y;
     } else {
         actor = find_entity_by_id(target);
         if (actor == 0) {
-            td->entity_id = 0xFFFF;
+            td->entity_id = NO_ENTITY_ID;
         } else {
             photon_blast_aim.set_position(&actor->bodies[td->index].center);
             target_heading = calc_angle_to(get_position_ptr(), photon_blast_aim.get_position());
@@ -3044,7 +3045,7 @@ void TObjPlayer::reset_linked_obj() {
     this->resume_motion();
     lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
-        lock_on_cursor->target_part.actor_id = 0xFFFF;
+        lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
     }
 }
 
@@ -3167,7 +3168,7 @@ void TObjPlayer::reset_target_link() {
     this->resume_motion();
     lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
-        lock_on_cursor->target_part.actor_id = 0xFFFF;
+        lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
     }
 }
 
@@ -3619,7 +3620,7 @@ void TObjPlayer::reset_lockon() {
     this->resume_motion();
     lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
-        lock_on_cursor->target_part.actor_id = 0xFFFF;
+        lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
     }
 }
 
@@ -4807,7 +4808,7 @@ G_SetKillerEntityID_6x89 &G_SetKillerEntityID_6x89::operator=(G_SetKillerEntityI
 }
 
 void G_SetKillerEntityID_6x89::init() {
-    killer_entity_id = 0xFFFF;
+    killer_entity_id = NO_ENTITY_ID;
     unused = 0;
     header.subcommand = 0x89;
     header.size = 2;
@@ -5048,7 +5049,7 @@ G_RevivePlayer_6x33 &G_RevivePlayer_6x33::operator=(G_RevivePlayer_6x33 &src) {
 }
 
 void G_RevivePlayer_6x33::init() {
-    client_id2 = 0xFFFF;
+    client_id2 = NO_ENTITY_ID;
     unused = 0;
     header.subcommand = 0x33;
     header.size = 2;

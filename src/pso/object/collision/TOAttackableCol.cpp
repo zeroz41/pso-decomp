@@ -25,6 +25,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -86,7 +87,7 @@ void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *co
 
     if (command != NULL) {
         command->bswap();
-        if (command->header.entity_id != 0xFFFF && command->header.entity_id >= 0x4000) {
+        if (command->header.entity_id != NO_ENTITY_ID && command->header.entity_id >= FIRST_OBJECT_ID) {
             col = (TOAttackableCol *)find_entity_by_id(command->header.entity_id);
             if (col != NULL) {
                 if (col->check_value_equals(attackable_col_name)) {

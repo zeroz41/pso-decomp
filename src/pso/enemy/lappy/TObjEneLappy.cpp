@@ -42,6 +42,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/render/TextureState.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 extern "C" const char rappy_variant_na_name[3] = "NA";
 
 // The Rag Rappy archive and its event variants (xs Christmas, es Easter, hw Halloween, picked by
@@ -768,14 +769,14 @@ void TObjEneLappy::refresh_target() {
     if (is_actor_cadence_frame(0x1E)) {
         if (actorFlags & 0x1000) {
             if ((frame_timer -= 1.0f) < 0.0f) {
-                targetId = 0xFFFFU;
+                targetId = NO_ENTITY_ID;
                 frame_timer = 0.0f;
             } else {
                 targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             }
         } else if (test_actor_flags(0x10)) {
             i = 0;
-            best_id = 0xFFFF;
+            best_id = NO_ENTITY_ID;
             Vec v = lappy_target_zero_vec;
             best = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -784,7 +785,7 @@ void TObjEneLappy::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x800)) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -828,7 +829,7 @@ void TObjEneLappy::run_task() {
     target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
     if (target != NULL && (target->actorFlags & 0x800)) {
         target = NULL;
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
     }
     switch (mode) {
     case 0:
@@ -870,7 +871,7 @@ void TObjEneLappy::run_task() {
     }
     if (test_actor_flags(0x800) && !(lappy_flags & 2)) {
         down_timer++;
-        if (is_actor_cadence_frame(0x1E) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == 0xFFFFU) || (down_timer >= 0x384))) {
+        if (is_actor_cadence_frame(30) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
             start_fleeing();
             requested_action = 9;
         }
