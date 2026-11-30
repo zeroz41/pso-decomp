@@ -325,17 +325,17 @@ u32 hwGetPos(s32 v) {
     case 1:
     case 4:
     case 5:
-        pos = ((dspVoice[v].currentAddr - (uaddr)dspVoice[v].smp_info.addr * 2) >> 4) * 14;
+        pos = ((dspVoice[v].currentAddr - (u32)(uaddr)dspVoice[v].smp_info.addr * 2) >> 4) * 14;
         off = dspVoice[v].currentAddr & 0xF;
         if (off >= 2) {
             pos = pos + (off - 2);
         }
         break;
     case 3:
-        pos = dspVoice[v].currentAddr - (uaddr)dspVoice[v].smp_info.addr;
+        pos = dspVoice[v].currentAddr - (u32)(uaddr)dspVoice[v].smp_info.addr;
         break;
     case 2:
-        pos = dspVoice[v].currentAddr - ((uaddr)dspVoice[v].smp_info.addr >> 1);
+        pos = dspVoice[v].currentAddr - ((u32)(uaddr)dspVoice[v].smp_info.addr >> 1);
         break;
     }
     return pos;
