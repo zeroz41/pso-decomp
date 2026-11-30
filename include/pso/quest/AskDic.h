@@ -14,10 +14,6 @@ struct QuestDownloadTextRecord;
 struct QuestNameLookupResult;
 struct QuestSymbolLookupResult;
 
-s32 reset_download_buffers(saddr *);
-s32 poll_download_status(saddr *);
-s32 handle_list_scroll(saddr *args);
-s32 convert_jis_to_sjis_string(saddr *args);
 void init_buffer_pointers();
 s32 get_buffer_size();
 u8 lookup_value_by_key(u16 key);

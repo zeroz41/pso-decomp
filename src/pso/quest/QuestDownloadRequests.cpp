@@ -27,7 +27,7 @@ s32 text_input_mode;
 extern u8 candidate_number_label[];
 
 // Handlers by request id (1..63); unassigned ids return -1.
-typedef s32 (*KeyBoardSoftHandler)(saddr *args);
+typedef s32 (*KeyBoardSoftHandler)(ImeRequestWord *args);
 static const KeyBoardSoftHandler keyboard_soft_dispatch_fn_table[63] = {
     quest_download_request_unassigned, // 0x01
     quest_download_request_unassigned, // 0x02
@@ -101,20 +101,20 @@ static const u8 quest_download_code_remap_table[30] = {
     0x1A, 0x1D, 0x1E, 0x1F, 0x1F, 0x32, 0x20, 0x21, 0x22, 0x26,
 };
 
-s32 quest_download_request_unassigned(saddr *) {
+s32 quest_download_request_unassigned(ImeRequestWord *) {
     return -1;
 }
 
-s32 quest_download_request_convert_as(saddr *args) {
+s32 quest_download_request_convert_as(ImeRequestWord *args) {
     char *segment;
     char *rest;
     s32 k;
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = (char *)args[0];
-    rest = (char *)args[1];
-    switch (args[-1]) {
+    segment = args[0].text;
+    rest = args[1].text;
+    switch (args[-1].value) {
     case 37:
         k = 2;
         break;
@@ -138,15 +138,15 @@ s32 quest_download_request_convert_as(saddr *args) {
     return 0;
 }
 
-s32 quest_download_request_next_segment(saddr *args) {
+s32 quest_download_request_next_segment(ImeRequestWord *args) {
     char *segment;
     char *rest;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = (char *)args[0];
-    rest = (char *)args[1];
+    segment = args[0].text;
+    rest = args[1].text;
     if ((s32) (quest_text_cursor_pos + quest_text_entry_len) >= (s32) quest_text_end) {
         return 0;
     }
@@ -158,7 +158,7 @@ s32 quest_download_request_next_segment(saddr *args) {
     strcpy(rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
-s32 quest_download_request_prev_segment(saddr *args) {
+s32 quest_download_request_prev_segment(ImeRequestWord *args) {
     char *segment;
     char *rest;
     s32 i;
@@ -167,8 +167,8 @@ s32 quest_download_request_prev_segment(saddr *args) {
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = (char *)args[0];
-    rest = (char *)args[1];
+    segment = args[0].text;
+    rest = args[1].text;
     if (quest_text_cursor_pos == 0) {
         return 0;
     }
@@ -186,15 +186,15 @@ s32 quest_download_request_prev_segment(saddr *args) {
     strcpy(rest, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
-s32 quest_download_request_shrink_segment(saddr *args) {
+s32 quest_download_request_shrink_segment(ImeRequestWord *args) {
     char *segment;
     char *rest;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = (char *)args[0];
-    rest = (char *)args[1];
+    segment = args[0].text;
+    rest = args[1].text;
     if ((s32) quest_text_entry_len <= 1) {
         return 0;
     }
@@ -207,15 +207,15 @@ s32 quest_download_request_shrink_segment(saddr *args) {
     strcpy(rest, (const char *)(get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len))));
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
-s32 quest_download_request_extend_segment(saddr *args) {
+s32 quest_download_request_extend_segment(ImeRequestWord *args) {
     char *segment;
     char *rest;
 
     if (quest_download_state != 3) {
         return -1;
     }
-    segment = (char *)args[0];
-    rest = (char *)args[1];
+    segment = args[0].text;
+    rest = args[1].text;
     if ((s32) (quest_text_cursor_pos + quest_text_entry_len) >= (s32) quest_text_end) {
         return 0;
     }
@@ -229,14 +229,14 @@ s32 quest_download_request_extend_segment(saddr *args) {
     return count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
 }
 
-s32 quest_download_request_open(saddr *args) {
+s32 quest_download_request_open(ImeRequestWord *args) {
     u32 i;
     for (i = 0; i < 80; i++) {
         name_entry_name_buffer[i] = 0;
         name_entry_text_buffer[i] = 0;
     }
     {
-        const char *src = (const char *)*args;
+        const char *src = args[0].text;
         strcpy(quest_convert_string.value, src);
     }
     quest_download_state = 0;
@@ -267,7 +267,7 @@ s32 quest_download_request_open(saddr *args) {
     return 0;
 }
 
-s32 quest_download_request_edit_word(saddr *args) {
+s32 quest_download_request_edit_word(ImeRequestWord *args) {
   s32 kind;
   u8 *text;
   s32 code;
@@ -285,16 +285,16 @@ s32 quest_download_request_edit_word(saddr *args) {
   {
     return 4;
   }
-  mode = args[0];
-  kind = args[-1];
+  mode = args[0].value;
+  kind = args[-1].value;
   if ((mode != 1) && (mode != 0))
   {
     return 1;
   }
   index_base = 1;
-  idx = args[3];
-  src = (u8 *) args[1];
-  text = (u8 *) args[2];
+  idx = args[3].value;
+  src = args[1].bytes;
+  text = args[2].bytes;
   if (((idx - 1) < 0) || ((idx - 1) >= 30))
   {
     code = -1;
@@ -356,7 +356,7 @@ s32 quest_download_request_edit_word(saddr *args) {
   return 4;
 }
 
-s32 reset_download_buffers(saddr *) {
+s32 reset_download_buffers(ImeRequestWord *) {
     if (quest_download_initialized == 0) {
         return -1;
     }
@@ -365,7 +365,7 @@ s32 reset_download_buffers(saddr *) {
     quest_download_state = 0;
     return 0;
 }
-s32 poll_download_status(saddr *) {
+s32 poll_download_status(ImeRequestWord *) {
     if (quest_download_initialized == 0) {
         return -1;
     }
@@ -376,7 +376,7 @@ s32 poll_download_status(saddr *) {
     quest_download_state = 1;
     return 0;
 }
-s32 quest_download_request_select_candidate(saddr *args) {
+s32 quest_download_request_select_candidate(ImeRequestWord *args) {
     s32 n;
     char *b;
     char *c;
@@ -387,14 +387,14 @@ s32 quest_download_request_select_candidate(saddr *args) {
     if (quest_download_state != 3) {
         return -1;
     }
-    n = args[0];
+    n = args[0].value;
     if (n <= 0 || n > quest_page_node_count) {
         return 0;
     }
-    b = (char *)args[1];
-    a = (char *)args[2];
-    c = (char *)args[3];
-    d = (s16 *)args[4];
+    b = args[1].text;
+    a = args[2].text;
+    c = args[3].text;
+    d = args[4].count;
     quest_page_node_index = n - 1;
     strcpy(b, (const char *)get_entry_text(quest_text_cursor_pos, quest_text_entry_len));
     free_slot_node_chain(quest_text_cursor_pos, 1);
@@ -413,19 +413,19 @@ s32 quest_download_request_select_candidate(saddr *args) {
     *d = (s16)count_quest_text_entries(quest_download_slot_chain_table[quest_text_cursor_pos].chain);
     return ret;
 }
-s32 quest_download_request_convert_all(saddr *args) {
+s32 quest_download_request_convert_all(ImeRequestWord *args) {
     char *out;
     if (quest_download_state != 3) {
         return -1;
     }
-    out = (char *)args[0];
+    out = args[0].text;
     process_entry_text_range(0, quest_text_end);
     strcpy(out, (const char *)convert_all_entry_text());
     init_buffer_pointers();
     quest_download_state = 1;
     return 0;
 }
-s32 quest_download_request_turn_page(saddr *args) {
+s32 quest_download_request_turn_page(ImeRequestWord *args) {
     s32 err;
     char *a;
     char *b;
@@ -433,9 +433,9 @@ s32 quest_download_request_turn_page(saddr *args) {
     if (quest_download_state != 3) {
         return 0;
     }
-    a = (char *)args[0];
-    b = (char *)args[1];
-    switch (args[-1]) {
+    a = args[0].text;
+    b = args[1].text;
+    switch (args[-1].value) {
     case 22:
         if (quest_text_prev_page(0, 0) == 0) {
             err = 1;
@@ -454,7 +454,7 @@ s32 quest_download_request_turn_page(saddr *args) {
     }
     return quest_page_node_count;
 }
-s32 handle_list_scroll(saddr *args) {
+s32 handle_list_scroll(ImeRequestWord *args) {
     char *b;
     char *a;
     s32 n;
@@ -462,9 +462,9 @@ s32 handle_list_scroll(saddr *args) {
     if (quest_download_state != 3) {
         return 0;
     }
-    a = (char *)args[0];
-    b = (char *)args[1];
-    switch (args[-1]) {
+    a = args[0].text;
+    b = args[1].text;
+    switch (args[-1].value) {
     case 20:
         if (quest_page_node_index > 0) {
             quest_page_node_index--;
@@ -491,16 +491,16 @@ s32 handle_list_scroll(saddr *args) {
     strcpy(b, (const char *)get_entry_text((quest_text_cursor_pos + quest_text_entry_len), ((quest_text_end - quest_text_cursor_pos) - quest_text_entry_len)));
     return quest_page_node_index + 1;
 }
-s32 quest_download_request_convert(saddr *args) {
+s32 quest_download_request_convert(ImeRequestWord *args) {
     const u8 *input;
     char *a;
     char *b;
     if (quest_download_state == 0) {
         return -1;
     }
-    input = (const u8 *)args[0];
-    a = (char *)args[1];
-    b = (char *)args[2];
+    input = args[0].bytes;
+    a = args[1].text;
+    b = args[2].text;
     if (input != NULL) {
         if (quest_download_state >= 2) {
             init_buffer_pointers();
@@ -526,7 +526,7 @@ s32 quest_download_request_convert(saddr *args) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(1)
-s32 convert_jis_to_sjis_string(saddr *args) {
+s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
     u16 buf[4];
     s32 cnt;
     u8 *src;
@@ -537,9 +537,9 @@ s32 convert_jis_to_sjis_string(saddr *args) {
     s32 r;
     u16 *q;
     u16 c;
-    src = (u8 *)args[0];
-    dst = (u8 *)args[1];
-    if (args[-1] == 0xF) {
+    src = args[0].bytes;
+    dst = args[1].bytes;
+    if (args[-1].value == 0xF) {
         flag = 0x4100;
     } else {
         flag = 0x4000;
@@ -585,8 +585,8 @@ QuestConvertString quest_convert_string;
 
 
 s32 ime_dispatch_request(ImeRequest *request) {
-    s32 i = request->id;
-    saddr *args = (saddr *)(request + 1);
+    s32 i = request->id.value;
+    ImeRequestWord *args = (ImeRequestWord *)(request + 1);
     if (i <= 0 || (u32)i > 0x3F) {
         return -1;
     }
@@ -595,7 +595,7 @@ s32 ime_dispatch_request(ImeRequest *request) {
 
 s32 ime_request_convert_to_fullwidth(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x28;
+    req.id.value = 0x28;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -603,7 +603,7 @@ s32 ime_request_convert_to_fullwidth(char *text, char *rest) {
 
 s32 ime_request_convert_to_halfwidth_kana(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x27;
+    req.id.value = 0x27;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -611,7 +611,7 @@ s32 ime_request_convert_to_halfwidth_kana(char *text, char *rest) {
 
 s32 ime_request_convert_to_hiragana(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x26;
+    req.id.value = 0x26;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -619,7 +619,7 @@ s32 ime_request_convert_to_hiragana(char *text, char *rest) {
 
 s32 ime_request_convert_to_katakana(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x25;
+    req.id.value = 0x25;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -627,7 +627,7 @@ s32 ime_request_convert_to_katakana(char *text, char *rest) {
 
 s32 ime_request_next_segment(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x24;
+    req.id.value = 0x24;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -635,7 +635,7 @@ s32 ime_request_next_segment(char *text, char *rest) {
 
 s32 ime_request_prev_segment(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x23;
+    req.id.value = 0x23;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -643,7 +643,7 @@ s32 ime_request_prev_segment(char *text, char *rest) {
 
 s32 ime_request_shrink_segment(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x22;
+    req.id.value = 0x22;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -651,7 +651,7 @@ s32 ime_request_shrink_segment(char *text, char *rest) {
 
 s32 ime_request_extend_segment(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x21;
+    req.id.value = 0x21;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -659,7 +659,7 @@ s32 ime_request_extend_segment(char *text, char *rest) {
 
 s32 ime_request_open(const char *a, const char *b) {
     ImeOpenRequest req;
-    req.id = 0x20;
+    req.id.value = 0x20;
     req.a = a;
     req.b = b;
     return ime_dispatch_request(&req);
@@ -667,13 +667,13 @@ s32 ime_request_open(const char *a, const char *b) {
 
 s32 ime_request_poll_status() {
     ImeRequest req;
-    req.id = 0x1C;
+    req.id.value = 0x1C;
     return ime_dispatch_request(&req);
 }
 
 s32 ime_request_next_candidate(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x15;
+    req.id.value = 0x15;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -681,7 +681,7 @@ s32 ime_request_next_candidate(char *text, char *rest) {
 
 s32 ime_request_prev_candidate(char *text, char *rest) {
     ImeTextRequest req;
-    req.id = 0x14;
+    req.id.value = 0x14;
     req.text = text;
     req.rest = rest;
     return ime_dispatch_request(&req);
@@ -689,7 +689,7 @@ s32 ime_request_prev_candidate(char *text, char *rest) {
 
 s32 ime_request_convert(const u8 *reading, char *text, char *rest) {
     ImeConvertRequest req;
-    req.id = 0x13;
+    req.id.value = 0x13;
     req.reading = reading;
     req.text = text;
     req.rest = rest;
@@ -697,14 +697,14 @@ s32 ime_request_convert(const u8 *reading, char *text, char *rest) {
 }
 s32 ime_request_romaji_to_hiragana(const char *romaji, char *kana) {
     ImeRomajiRequest req;
-    req.id = 0x10;
+    req.id.value = 0x10;
     req.romaji = romaji;
     req.kana = kana;
     return ime_dispatch_request(&req);
 }
 s32 ime_request_romaji_to_katakana(const char *romaji, char *kana) {
     ImeRomajiRequest req;
-    req.id = 0xf;
+    req.id.value = 0xf;
     req.romaji = romaji;
     req.kana = kana;
     return ime_dispatch_request(&req);
