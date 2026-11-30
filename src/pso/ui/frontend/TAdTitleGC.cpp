@@ -90,7 +90,7 @@ void TAdTitleGC::run_task() {
 // Per-rect slide-in factor update_title_rects scales the remaining frames by.
 const f32 title_rect_scale_table[8] = { 1.0f, 0.8f, 0.6f, 0.4f, -1.0f, -0.8f, -0.6f, -0.4f };
 
-s32 TAdTitleGC::update_title_rects() {
+void TAdTitleGC::update_title_rects() {
     s32 i;
     for (i = 0; i < 8; i++) {
         rects[i].x0 = (64.0f) - ((f32)(10 - frames) * ((f32)(10 - frames) * title_rect_scale_table[i]));
@@ -98,7 +98,6 @@ s32 TAdTitleGC::update_title_rects() {
         rects[i].x1 = (512.0f) + rects[i].x0;
         rects[i].y1 = (4e+01f) + rects[i].y0;
     }
-    return (saddr)this;
 }
 
 #pragma push

@@ -143,9 +143,9 @@ void draw_second_window_arrow(TWindowSubSymbolChat *window);
 #pragma auto_inline off
 #pragma dont_inline off
 
-s32 TWindowSubSymbolChat::commit(s32 *src) {
+TWindowSubSymbolChat *TWindowSubSymbolChat::commit(s32 *src) {
     *(SymbolChatPresetCopy *)this = *(const SymbolChatPresetCopy *)src;
-    return (saddr)this;
+    return this;
 }
 
 void TWindowSubSymbolChat::set_flag_bit1(s32 *flags) {
@@ -657,7 +657,7 @@ void TWindowSubSymbolChat::run_task() {
             return;
         }
         if (this->symbol_list->is_decided()) {
-            ((TWindowSubSymbolChat *)((saddr) get_symbol_chat_preset(this->symbol_list->get_selected_value())))->commit((s32 *)this->selected_preset);
+            ((TWindowSubSymbolChat *)get_symbol_chat_preset(this->symbol_list->get_selected_value()))->commit((s32 *)this->selected_preset);
             this->selected_value = 4U;
             return;
         }
@@ -665,7 +665,7 @@ void TWindowSubSymbolChat::run_task() {
     case 32:
         this->selected_value = 0x21U;
     case 33:
-        ((TWindowSubSymbolChat *)(this->selected_preset))->commit((s32 *)((saddr)get_symbol_chat_receive_buffer()));
+        ((TWindowSubSymbolChat *)(this->selected_preset))->commit((s32 *)get_symbol_chat_receive_buffer());
         TWindowSubSymbolChat::set_flag_bit1((s32 *)this->selected_preset);
         selected_preset->set_flag_bit2();
         this->selected_preset->set_entry_name(TWindowSubStatusDisp::get_message_10(0xB5));

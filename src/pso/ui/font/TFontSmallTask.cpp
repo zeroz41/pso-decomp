@@ -161,24 +161,24 @@ void TFontSmallTask::run_task() {
     }
 }
 
-s32 create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view) {
+TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view) {
     text_builder_reset();
     text_builder_append(str);
     if (value >= 0) {
         text_builder_append("+");
     }
     text_builder_append_int(value);
-    return (saddr)new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), view);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), view);
 }
 
-s32 create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
+TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
     text_builder_reset();
     text_builder_append(str);
     if (value >= 0) {
         text_builder_append("+");
     }
     text_builder_append_int(value);
-    return (saddr)new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), 0xFFFF);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), 0xFFFF);
 }
 
 void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value) {

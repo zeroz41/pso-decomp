@@ -73,7 +73,7 @@ struct TWindowSubSymbolChat : public TObject {
     virtual void render();
     virtual void run_task();
     static void set_flag_bit1(s32 *flags);
-    s32 commit(s32 *src);
+    TWindowSubSymbolChat *commit(s32 *src);
     // The "New Parts" menu.
     TWindowMenu *create_new_parts_menu();
 };
