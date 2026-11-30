@@ -52,7 +52,7 @@ void bswap_extended_subcommand_header(extended_game_command_header *header);
 void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt);
 void handle_6x71_unblock_game_join(void);
 void handle_6x72_done_loading_into_game(void);
-void send_6x6F_quest_flags(saddr size);
+void send_6x6F_quest_flags(s32 client_id);
 
 extern char lobby_ship_name[0x28];
 

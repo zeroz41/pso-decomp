@@ -449,7 +449,7 @@ void handle_6x71_unblock_game_join(void) {
     TPlyJoinLobbyEntry *e;
     s32 *pend;
     TObjPlayer *p;
-    saddr i;
+    s32 i;
 
     if (lobby_floor_reload_pending == 0) {
         p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
@@ -631,11 +631,11 @@ void handle_6x6B_sync_game_state(CompressedSyncPacket *pkt) {
     }
 }
 
-void send_6x6F_quest_flags(saddr size) {
+void send_6x6F_quest_flags(s32 client_id) {
     G_SetQuestFlags_V2_V3_6x6F packet;
     init_6x6F_quest_flags_packet(&packet);
     memcpy(packet.quest_flags, quest_story_flags_by_difficulty, sizeof(packet.quest_flags));
-    TLobby::bswap_and_handle_packet(&packet, size);
+    TLobby::bswap_and_handle_packet(&packet, client_id);
 }
 void TLobby::send_6x6E_sync_game_state(int size) {
     s32 n;
@@ -2110,7 +2110,7 @@ void handle_game_list(int count, GameListEntry *entries, GameListEntry &selected
 void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     PlayerGuildCardTag tag;
     TObjPlayer *p;
-    saddr i;
+    s32 i;
     s32 j;
     memcpy(game_join_player_records, join_data.lobby_data, 0x80);
     bswap_32(&game_join_player_records[0].ip_addr);
@@ -2192,7 +2192,7 @@ void TLobby::make_players() {
 void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, int leader, int lobby, int block, int block_high, int event_theme) {
     s32 v4;
     TObjPlayer *p;
-    saddr i;
+    s32 i;
     s32 j;
     TPacket *node;
     TLobby::destroy_all_objects();

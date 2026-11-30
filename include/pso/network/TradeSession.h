@@ -52,11 +52,11 @@ void ignore_trade_proposal_event(G_ModifyTradeProposal_6xA6 *proposal);
 void reset_trade_session(void);
 // Resets the trade state and shows message in the trade message window.
 void reset_trade_session(const char *message);
-void send_trade_busy_reply(saddr client_id);
+void send_trade_busy_reply(s32 client_id);
 void update_status_message(G_ModifyTradeProposal_6xA6 *proposal);
 
 const char *build_trade_partner_status_text(void);
-void send_6xA6_modify_trade_proposal(saddr client_id);
+void send_6xA6_modify_trade_proposal(s32 client_id);
 
 void snapshot_trade_inventories(void);
 // Buys the partner's traded items (the D3 list) once the trade reached state 8.

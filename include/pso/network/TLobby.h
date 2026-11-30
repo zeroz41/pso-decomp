@@ -381,7 +381,7 @@ void handle_game_list(int entry_count, GameListEntry *entries, GameListEntry &en
 struct LobbyPlayerEntry {
     u8 tag[8];
     u32 ip_addr;
-    saddr client_id;
+    s32 client_id;
     char name[16];
     u8 char_data[0x41C];
 };
