@@ -1095,8 +1095,7 @@ s32 TObjPlayer::try_change_action() {
 void TObjPlayer::clear_flag() { clear_actor_flags((uaddr)((void*)((void*)65536))); clear_velocity(); }
 
 void TObjPlayer::apply_velocity_if_free() {
-    void *x = (void *)resolve_move_collision();
-    if (x == NULL) {
+    if (resolve_move_collision() == 0) {
         apply_velocity();
     }
 }
@@ -1211,9 +1210,7 @@ void TObjPlayer::notify_lobby() {
 }
 
 void TObjPlayer::ensure_default() {
-    void *x;
-    x = (void *)this->resolve_move_collision();
-    if (x == NULL) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }

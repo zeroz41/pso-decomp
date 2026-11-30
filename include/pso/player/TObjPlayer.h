@@ -864,7 +864,7 @@ struct TObjPlayer : public TObjChara {
     TPlyDispConfigSmth *refresh_effect();
     void update_ground_contact();
     s32 check_actor_blocking_move();
-    s32 resolve_move_collision();
+    u32 resolve_move_collision();
     void rewind_position_history();
     s32 is_matching_id(s16 action);
     static s16 add_stat_clamped(s32 amount, s16 *stat, s16 max);

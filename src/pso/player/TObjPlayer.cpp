@@ -3347,7 +3347,7 @@ void TObjPlayer::damp_planar_velocity() {
     }
 }
 
-s32 TObjPlayer::resolve_move_collision() {
+u32 TObjPlayer::resolve_move_collision() {
     Vec p;
     p.x = position.x + velocity.x;
     p.y = position.y + velocity.y;
