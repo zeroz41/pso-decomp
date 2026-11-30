@@ -305,10 +305,10 @@ s32 parse_hex_string(char *s) {
             v -= '0';
         } else if (c >= 'a' && c <= 'f') {
             v = c + (v << 4);
-            v -= 0x57;
+            v -= 'a' - 10;
         } else if (c >= 'A' && c <= 'F') {
             v = c + (v << 4);
-            v -= 0x37;
+            v -= 'A' - 10;
         }
         i++;
     }

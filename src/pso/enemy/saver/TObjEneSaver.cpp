@@ -726,7 +726,7 @@ void initialize_saver_resources(void) {
     saver_ai_params = (f32 *)dispatch_shared_handler_a(81);
     NpcAnimationBinding init = saver_init_binding_desc;
     init.motions = saver_bml_resource->motions;
-    TObjNpcEnemy::register_animated_chunk((s16)0x1A, saver_bml_resource->models[0].model, saver_bml_resource->models[0].texlist, &init, saver_collision_body_part_table[0].radius, (f32)0.0f);
+    TObjNpcEnemy::register_animated_chunk((s16)0x1A, saver_bml_resource->models[0].model, saver_bml_resource->models[0].texlist, &init, saver_collision_body_part_table[0].radius, 0.0f);
 }
 
 void TObjEneSaver::free_resources() {

@@ -241,7 +241,7 @@ void TObjEneNanoDrago::load_resources() {
     nano_drago_behavior_params = (NanoDragoBehaviorParams *)dispatch_shared_handler_a(26);
     NpcAnimationBinding binding = { nano_drago_entry_params_resource->motions, nanodrago_action_table, 0, 1, 12 };
     modelEntries = nano_drago_entry_params_resource->models;
-    TObjNpcEnemy::register_animated_chunk((s16)(0x22), modelEntries[0].model, modelEntries[0].texlist, &binding, (f32)(15.0f), (f32)(0.0f));
+    TObjNpcEnemy::register_animated_chunk((s16)(0x22), modelEntries[0].model, modelEntries[0].texlist, &binding, 15.0f, 0.0f);
 }
 void TObjEneNanoDrago::free_resources() {
     if (nano_drago_entry_params_resource != 0U) {

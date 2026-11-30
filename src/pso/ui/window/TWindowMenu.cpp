@@ -457,8 +457,8 @@ void TWindowMenu::open() {
     }
 }
 
-void add_gray_text_entry(TWindowMenu *list, const char *text, s32 kind, s32 id) {
-    list->add_text_entry(text, kind | 0x10, id, 0xFF909090);
+void add_gray_text_entry(TWindowMenu *list, const char *text, s32 flags, s32 id) {
+    list->add_text_entry(text, flags | 0x10, id, 0xFF909090);
 }
 
 s32 TWindowMenu::add_text_entry(const char *text, s32 flags, s32 id, s32 color) {

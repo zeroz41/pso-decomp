@@ -111,8 +111,8 @@ s32 TWindowSimpleStatus::update_hp_gauge() {
         color = -1;
         rgb = 0xFF008CFC;
     } else {
-        rgb = -0x3EEC;
-        color = -0x3EEC;
+        rgb = 0xFFFFC114;
+        color = 0xFFFFC114;
     }
     gauge->start_text_color_transition(rgb, 11.1f);
     return color;

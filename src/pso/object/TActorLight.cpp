@@ -378,7 +378,7 @@ TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source)
                 }
             }
         } else if ((pd->actorFlags & 0x40000000) && !(pd->actorFlags & 0x80000000)) {
-            if (collidable->find_actor_body_contact(pd, (f32)1e+04f) != 0) {
+            if (collidable->find_actor_body_contact(pd, 10000.0f) != 0) {
                 return 0;
             }
         }
@@ -442,7 +442,7 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
             e = find_entity_by_id(j);
             if (e == 0) continue;
             if (e->get_entity_id() == source->get_entity_id()) continue;
-            c = (CollisionBody *)collidable->find_actor_body_contact(e, (f32)1e+04f);
+            c = (CollisionBody *)collidable->find_actor_body_contact(e, 10000.0f);
             if (c != 0 && (e->actorFlags & 0x10000000)) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = e;

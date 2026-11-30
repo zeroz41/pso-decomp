@@ -894,8 +894,8 @@ void TObjCollidable::mark_enemy_body_contacts() {
             if (actor == NULL) {
                 break;
             }
-            u16 kind = actor->get_entity_id();
-            if (kind >= 0x1000U && kind < 0x4000U && check_actor_body_contact(actor, 100.0f) != NULL) {
+            u16 actor_id = actor->get_entity_id();
+            if (actor_id >= 0x1000U && actor_id < 0x4000U && check_actor_body_contact(actor, 100.0f) != NULL) {
                 bodies->flags = bodies->flags | 0x100000;
             }
         }

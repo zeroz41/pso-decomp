@@ -364,14 +364,14 @@ void TBoss6Type1::send_6xA4_action(s32 t, const Boss6Type1AttackTarget *src) {
 
 void TBoss6Type1::init_attack_params(Boss6Type1AttackTarget *atk) {
     s8 dir = (u8)((u32)rotation.y >> 8);
-    u8 kind;
-    dir += 160.0f * (0.000030517578f * (f32)rand() - 0.5f);
+    u8 radius;
+    dir += 160.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
     atk->angle = dir;
-    kind = 0x12;
-    if (0.000030517578f * (f32)rand() < 0.5f) {
-        kind = 0x1C;
+    radius = 18;
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
+        radius = 28;
     }
-    atk->radius = kind;
+    atk->radius = radius;
     atk->height = 10;
 }
 void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {

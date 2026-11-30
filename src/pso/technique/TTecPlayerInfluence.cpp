@@ -177,7 +177,7 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
             case TECHNIQUE_SHIFTA:
                 for (j = 0; j < 3; j++) {
                     if (fx.w[j] != NULL) {
-                        fx.w[j]->set_tint_color(-0x6667);
+                        fx.w[j]->set_tint_color(0xFFFF9999);
                     }
                 }
                 break;

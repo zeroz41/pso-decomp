@@ -177,9 +177,9 @@ void set_model_render_flags(u32 flags) {
 #pragma inline_depth(1)
 #pragma dont_inline off
 
-void set_chunk_material_override_pair(s32 first, s32 second) {
-    chunk_polygon_flags_and_mask = first;
-    chunk_polygon_flags_or_mask = second;
+void set_chunk_material_override_pair(s32 strip_flags_and_mask, s32 strip_flags_or_mask) {
+    chunk_polygon_flags_and_mask = strip_flags_and_mask;
+    chunk_polygon_flags_or_mask = strip_flags_or_mask;
 }
 
 inline f32 clampMaterialChannel(f32 value, f32 lower, f32 upper) {

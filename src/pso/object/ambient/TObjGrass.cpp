@@ -838,10 +838,10 @@ void TObjGrass::update_swing_attack() {
         }
         break;
     case 1:
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
-        if (is_passing_frame((f32)(14.0f))) {
-            if (this->target != NULL && this->target->select_melee_contact_body(this, (1.0f)) != 0) {
-                f32 damage = this->target->receive_physical_attack(this, (1.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
+        if (is_passing_frame(14.0f)) {
+            if (this->target != NULL && this->target->select_melee_contact_body(this, 1.0f) != 0) {
+                f32 damage = this->target->receive_physical_attack(this, 1.0f);
                 this->target->apply_knockback_from_attacker(this, damage);
             }
             switch (get_current_floor_area()) {
@@ -1219,11 +1219,11 @@ void TObjGrass::update_hit_reaction() {
   CollisionBody *bodies;
   clear_actor_flags((u32)(0x04040000));
   advance_animation();
-  this->velocity.z = (f32) (0.0f);
-  this->velocity.x = (f32) (0.0f);
-  apply_actor_gravity(this, (s32 *)(0), (f32) (0.0f));
+  this->velocity.z = 0.0f;
+  this->velocity.x = 0.0f;
+  apply_actor_gravity(this, (s32 *)(0), 0.0f);
   update_collisions();
-  if (is_passing_frame((f32) (0.0f)))
+  if (is_passing_frame(0.0f))
   {
     play_sound_effect(remap_sound_for_area(0x4003A603), &this->position, 0, 0);
     play_effect_if_v2(-0x200);
@@ -1307,23 +1307,23 @@ void TObjGrass::update_dying() {
     default:
         phase = 0;
     case 0:
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
-        if (is_passing_frame((f32)(0.0f))) {
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
+        if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
             phase = 1;
         }
         break;
     case 1:
         move_with_wall_slide(this);
-        velocity.x *= (0.5f);
-        velocity.z *= (0.5f);
-        if (is_passing_frame((f32)(23.0f))) {
+        velocity.x *= 0.5f;
+        velocity.z *= 0.5f;
+        if (is_passing_frame(23.0f)) {
             phase = 2;
             spawn_particle_effect(&position, 240);
         }
         break;
     case 2:
-        if (is_passing_frame((f32)(32.0f))) {
+        if (is_passing_frame(32.0f)) {
             Vec v;
             v.y = 0.0f;
             v.x = 0.0f;

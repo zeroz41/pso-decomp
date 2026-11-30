@@ -509,7 +509,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     entry->flags &= 0xFFFFFDFF;
   }
   entry->color = 0xFF000000;
-  length = bounded_strlen(str, (u32)(0x100));
+  length = bounded_strlen(str, (u32)256);
   hide_ticks = (s16) ((3.3f * ((f32) length)) + 55.5f);
   if (TWindowSubStatusDisp::get_card_window_scale((int) ((s32) client_index)) > 0.0f)
   {

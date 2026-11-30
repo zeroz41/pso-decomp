@@ -426,8 +426,8 @@ void TWindowKeyBoardHard::process_key_input(u8 key) {
         }
         ch = (u16) apply_accent((u8) ch);
     }
-    if (is_caps_lock_on() && ((s32) ch >= 0x61) && ((s32) ch <= 0x7A)) {
-        ch -= 0x20;
+    if (is_caps_lock_on() && ((s32) ch >= 'a') && ((s32) ch <= 'z')) {
+        ch -= 'a' - 'A';
     }
     m_control->set_input_mode(mode);
     m_control->insert_character(ch);

@@ -2359,9 +2359,9 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         this->play_sound_if_in_band();
         this->update_velocity();
         this->calc_target_vector();
-        if (this->is_passing_frame((f32)(3.0f))) {
+        if (this->is_passing_frame(3.0f)) {
             this->apply_foot_attack_pair_0();
-        } else if (this->is_passing_frame((f32)(24.0f))) {
+        } else if (this->is_passing_frame(24.0f)) {
             this->apply_foot_attack_pair_1();
         }
         v = this->frame;
@@ -2547,8 +2547,8 @@ void TBoss1Dragon::update_tail_attack_state(u32 reason) {
     case 0:
         advance_animation();
         this->stateStep++;
-        if (this->is_passing_frame((f32)(0.0f)) ||
-            this->is_passing_frame((f32)(12.0f))) {
+        if (this->is_passing_frame(0.0f) ||
+            this->is_passing_frame(12.0f)) {
             this->play_se_at_pos(0x4003AD09);
         }
         if (this->stateStep > 1) {
@@ -2806,7 +2806,7 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
             }
             break;
         case 2:
-            if (this->is_passing_frame((f32)(2.0f))) {
+            if (this->is_passing_frame(2.0f)) {
                 this->play_se_at_pos(0x4003A804);
             }
             if (this->is_passing_frame(45.0f)) {
@@ -3174,18 +3174,18 @@ void TBoss1Dragon::update_head_down_attack_state(u32 reason) {
         if (((s32) this->stateStep >= 150) && (this->filter_input_flags(this->controller_input->pressed_buttons, 2) != 0)) {
             this->stateStep = 450;
         }
-        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
-            this->request_state_change(0x17);
+        if (((s32) this->impactAge == 2) && this->test_motion_held()) {
+            this->request_state_change(23);
         }
         return;
     case 2:
-        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
-            this->request_state_change(0x17);
+        if (((s32) this->impactAge == 2) && this->test_motion_held()) {
+            this->request_state_change(23);
             return;
         }
         break;
     case 9:
-        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
+        if (((s32) this->impactAge == 2) && this->test_motion_held()) {
             this->remap_sequence_after_recovery();
             return;
         }
@@ -3954,7 +3954,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
         this->advance_animation();
         switch (this->stateStep) {
         case 0:
-            if (this->is_passing_frame((f32)(60.0f)) || this->is_passing_frame((f32)((f32)(98.0f)))) {
+            if (this->is_passing_frame(60.0f) || this->is_passing_frame(98.0f)) {
                 play_sound_effect(0x4003AD07, 0, 0, 0);
                 start_pad_rumble_all(0xA0, 15);
             }
@@ -3971,7 +3971,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 ((TObject *)(this->breath_particles[0]))->queue_destruction();
                 this->breath_particles[0] = 0;
             }
-            if (this->is_passing_frame((f32)(57.0f))) {
+            if (this->is_passing_frame(57.0f)) {
                 DragonAttackParams eff1 = boss1_dragon_head_fall_attack_params;
                 eff1.radius = 12.0f;
                 VecCopy(&v, &boss1_dragon_death_impact_point_a);
@@ -3989,7 +3989,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
                 spawn_particle_effect_with_flags(&v, this->effectResource->particle_ids[2], 0x40);
             }
-            if (this->is_passing_frame((f32)(88.0f))) {
+            if (this->is_passing_frame(88.0f)) {
                 DragonAttackParams eff2 = boss1_dragon_head_fall_attack_params;
                 eff2.radius = 25.0f;
                 VecCopy(&v, &boss1_dragon_death_impact_point_b);
@@ -4007,7 +4007,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
                 spawn_particle_effect_with_flags(&v, this->effectResource->particle_ids[2], 0x40);
             }
-            if (this->is_passing_frame((f32)(97.0f))) {
+            if (this->is_passing_frame(97.0f)) {
                 this->sweep_death_body_attack();
             }
             if (this->test_motion_held()) {
@@ -4725,22 +4725,22 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             }
             switch (this->action_frames) {
             case 0:
-                if (this->is_passing_frame((f32)(2.0f))) {
+                if (this->is_passing_frame(2.0f)) {
                     play_sound_effect(0x4003A804, 0, 0, 0);
                     this->action_frames++;
                 }
                 break;
             case 1:
-                if (this->is_passing_frame((f32)(32.0f))) {
+                if (this->is_passing_frame(32.0f)) {
                     play_sound_effect(0x4003AD0E, 0, 0, 0);
                 }
-                if (this->is_passing_frame((f32)(35.0f))) {
+                if (this->is_passing_frame(35.0f)) {
                     spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
                     this->action_frames++;
                 }
                 break;
             case 2:
-                if (this->is_passing_frame((f32)(75.0f))) {
+                if (this->is_passing_frame(75.0f)) {
                     play_sound_effect(0x4003AD06, 0, 0, 0);
                     this->action_frames++;
                     this->impactAge = 0;
@@ -4757,7 +4757,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                 }
                 break;
             case 4:
-                if (this->is_passing_frame((f32)(105.0f))) {
+                if (this->is_passing_frame(105.0f)) {
                     play_cue_stream_file("dradeath.adx");
                     this->action_frames++;
                     this->impactAge = 0;
@@ -4792,21 +4792,21 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             }
             switch (this->action_frames) {
             case 0:
-                if (this->is_passing_frame((f32)(9.0f)) ||
-                    this->is_passing_frame((f32)(40.0f))) {
+                if (this->is_passing_frame(9.0f) ||
+                    this->is_passing_frame(40.0f)) {
                     play_sound_effect(0x4003A804, 0, 0, 0);
                 }
-                if (this->is_passing_frame((f32)(62.0f))) {
+                if (this->is_passing_frame(62.0f)) {
                     play_sound_effect(0x4003AD0E, 0, 0, 0);
                 }
-                if (this->is_passing_frame((f32)(64.0f))) {
+                if (this->is_passing_frame(64.0f)) {
                     play_sound_effect(0x4003A804, 0, 0, 0);
                     spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
                     this->action_frames++;
                 }
                 break;
             case 1:
-                if (this->is_passing_frame((f32)(92.0f))) {
+                if (this->is_passing_frame(92.0f)) {
                     play_sound_effect(0x4003AD06, 0, 0, 0);
                     this->action_frames++;
                     this->impactAge = 0;
@@ -4823,7 +4823,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                 }
                 break;
             case 3:
-                if (this->is_passing_frame((f32)(120.0f))) {
+                if (this->is_passing_frame(120.0f)) {
                     play_cue_stream_file("dradeath.adx");
                     this->action_frames++;
                     this->impactAge = 0;
@@ -4858,23 +4858,23 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             }
             switch (this->action_frames) {
             case 0:
-                if (this->is_passing_frame((f32)(2.0f))) {
+                if (this->is_passing_frame(2.0f)) {
                     play_sound_effect(0x4003A804, 0, 0, 0);
                     this->action_frames++;
                 }
                 break;
             case 1:
-                if (this->is_passing_frame((f32)(60.0f))) {
+                if (this->is_passing_frame(60.0f)) {
                     play_sound_effect(0x4003AD0E, 0, 0, 0);
                 }
-                if (this->is_passing_frame((f32)(63.0f))) {
+                if (this->is_passing_frame(63.0f)) {
                     spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
                     spawn_particle_effect_with_flags(&this->position, 515, 0x40);
                     this->action_frames++;
                 }
                 break;
             case 2:
-                if (this->is_passing_frame((f32)(75.0f))) {
+                if (this->is_passing_frame(75.0f)) {
                     play_sound_effect(0x4003AD06, 0, 0, 0);
                     this->action_frames++;
                     this->impactAge = 0;
@@ -4886,7 +4886,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                 }
                 break;
             case 4:
-                if (this->is_passing_frame((f32)(105.0f))) {
+                if (this->is_passing_frame(105.0f)) {
                     play_cue_stream_file("dradeath.adx");
                     this->action_frames++;
                     this->impactAge = 0;

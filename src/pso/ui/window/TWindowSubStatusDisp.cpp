@@ -410,7 +410,7 @@ void TWindowSubStatusDisp::vt12() {
 #define ROW(idx, k) \
         e = (TWindowLayoutNumber *)get_array_entry(idx); \
         e->value = cur.k; \
-        if (req.k <= cur.k) { e->color = -0x100; } else { e->color = -1; }
+        if (req.k <= cur.k) { e->color = 0xFFFFFF00; } else { e->color = 0xFFFFFFFF; }
         ROW(4, atp)
         ROW(10, dfp)
         ROW(22, ata)
@@ -446,8 +446,8 @@ void TWindowSubStatusDisp::vt13() {
     TWindowLayoutNumber *entry_2;
     TWindowLayoutNumber *entry_8;
     TWindowLayoutNumber *entry_e;
-    TWindowLayoutNumber *entry_14;
-    TWindowLayoutNumber *entry_1a;
+    TWindowLayoutNumber *entry_20;
+    TWindowLayoutNumber *entry_26;
 
     player = get_player_by_client_id(this->client_index);
     if (player != NULL) {
@@ -457,10 +457,10 @@ void TWindowSubStatusDisp::vt13() {
         entry_8->value = (s32) player->get_eic();
         entry_e = static_cast<TWindowLayoutNumber *>(this->get_array_entry(14));
         entry_e->value = (s32) player->get_eth();
-        entry_14 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(0x14));
-        entry_14->value = (s32) player->get_edk();
-        entry_1a = static_cast<TWindowLayoutNumber *>(this->get_array_entry(0x1A));
-        entry_1a->value = (s32) player->get_elt();
+        entry_20 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(20));
+        entry_20->value = (s32) player->get_edk();
+        entry_26 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(26));
+        entry_26->value = (s32) player->get_elt();
     }
 }
 

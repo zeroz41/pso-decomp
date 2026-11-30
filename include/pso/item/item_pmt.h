@@ -347,7 +347,7 @@ WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode);
 ItemChoiceList *get_item_pmt_entry(u8 index);
 TechniqueBoostParam *get_shield_pmt_entry(u8 index);
 f32 get_drop_random_float(u32 channel);
-void drop_item_from_slot(s32 area, s32 slot, TItemData *item);
+void drop_item_from_slot(s32 rt_index, s32 slot, TItemData *item);
 void drop_item(s32 slot, TItemData *item);
 void drop_meseta_from_slot(s32 slot, TItemData *item);
 const char *get_item_by_slot_flag(u8 flags);

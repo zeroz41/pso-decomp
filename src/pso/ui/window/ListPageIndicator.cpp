@@ -89,7 +89,7 @@ void PageIndicator::draw(WindowDrawContext *context) {
     draw_page_arrow_right(context, 40.0f + pos.x, 2.0f + pos.y, scale, arrow_offset);
     draw_page_arrow_left(context, pos.x - 69.0f, 2.0f + pos.y, scale, arrow_offset);
     end_screen_draw();
-    set_text_draw_params(context, 0, 1, scale, (f32)1e+05f);
+    set_text_draw_params(context, 0, 1, scale, 100000.0f);
     text_builder_reset();
     text_builder_append_int(page + 1);
     pos.x -= (f32)calc_text_width(reinterpret_cast<char *>(get_shared_text_buffer()));
@@ -97,7 +97,7 @@ void PageIndicator::draw(WindowDrawContext *context) {
     pos.x -= 0.5f * (f32)advance;
     text_builder_append("/");
     text_builder_append_int(count);
-    draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, (f32)1e+05f);
+    draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
 }
 #pragma pop
 #pragma push

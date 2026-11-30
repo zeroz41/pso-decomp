@@ -131,7 +131,7 @@ u32 roll_item_channel_below(u32 count, s32 channel) {
     return (u32)((f32) count * get_drop_random_float(channel));
 }
 
-void drop_item_from_slot(s32 area, s32 slot, TItemData *item) {
+void drop_item_from_slot(s32 rt_index, s32 slot, TItemData *item) {
     s32 floor_slot;
     s32 idx;
     floor_slot = slot;
@@ -139,7 +139,7 @@ void drop_item_from_slot(s32 area, s32 slot, TItemData *item) {
         normalize_drop_area(&floor_slot);
         idx = floor_slot - 1;
         floor_slot = idx;
-        item_mgr->select_enemy_drop(area, idx, item);
+        item_mgr->select_enemy_drop(rt_index, idx, item);
     }
 }
 void drop_item(s32 slot, TItemData *item) {

@@ -175,7 +175,7 @@ s32 keyboard_get_ascii_key() {
     case 0x4C:
       return 0x1B;
     case 0x50:
-      return 8;
+      return '\b';
     case 0x51:
       return (float) '\t';
     case 0x3C:

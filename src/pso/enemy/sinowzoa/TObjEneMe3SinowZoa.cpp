@@ -1139,7 +1139,7 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
             }
         case 6:
             this->advance_animation();
-            if (this->is_passing_frame((f32)25.0f) && this->enemy_check_target_valid() != 0) {
+            if (this->is_passing_frame(25.0f) && this->enemy_check_target_valid() != 0) {
                 if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     this->current_target->receive_physical_attack(this, 1.0f);
                     this->current_target->apply_knockback_from_attacker(this, 3.0f);

@@ -689,8 +689,8 @@ void TObjEneRecon::state_attack(s32 reason) {
             update_flag2_from_ground_contact();
             break;
         case 2:
-            if (is_passing_frame(3.0f) || is_passing_frame((f32)(4.0f))) {
-                spawn_particle_effect(&body_center, 0x218);
+            if (is_passing_frame(3.0f) || is_passing_frame(4.0f)) {
+                spawn_particle_effect(&body_center, 536);
             }
             if (is_passing_frame(7.0f)) {
                 hit_window = 1;

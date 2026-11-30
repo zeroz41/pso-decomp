@@ -123,12 +123,12 @@ void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
     } else {
         color = -1;
     }
-    set_text_draw_params(context, 0, 0, scale, (f32)1e+05f);
+    set_text_draw_params(context, 0, 0, scale, 100000.0f);
     pos.x = 487.0f + context->clip_x0;
     pos.y = 41.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(0x11B)), color, 0, (f32)1e+06f);
+    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(283)), color, 0, 1000000.0f);
     pos.y = 97.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(0x11C)), color, 0, (f32)1e+06f);
+    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(284)), color, 0, 1000000.0f);
 }
 
 void TWindowSubAreaMapDisp::render() {

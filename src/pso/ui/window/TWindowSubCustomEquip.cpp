@@ -403,19 +403,19 @@ void TWindowSubCustomEquip::handle_cursor_input() {
     u8 slot_now;
     u8 slot_wrapped;
     u8 timer;
-    WindowSpritePart *entry_10;
+    WindowSpritePart *entry_16;
     ControllerInputContext *window_choice_setting;
     WindowSpritePart *array_entry;
     controller_index = is_player_input_active((this->client_index));
-    entry_10 = static_cast<WindowSpritePart *>(get_array_entry(0x10));
+    entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
     array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
     timer = this->bank_swap_timer;
     if ((s8) timer > 0) {
         this->bank_swap_timer = (timer - 1);
-        entry_10->color = -1;
+        entry_16->color = -1;
         array_entry->color = -1;
     } else {
-        entry_10->color = 0xFF666666;
+        entry_16->color = 0xFF666666;
         array_entry->color = 0xFF666666;
     }
     window_choice_setting = &controller_input_state.controllers[controller_index];

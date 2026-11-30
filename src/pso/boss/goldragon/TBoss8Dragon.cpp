@@ -2706,18 +2706,18 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
         if (((s32) this->stateStep >= 150) && (this->mask_flags(this->controller_input->pressed_buttons, 2) != 0)) {
             this->stateStep = 450;
         }
-        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
-            send_action_packet(0x18);
+        if (((s32) this->impactAge == 2) && this->test_motion_held()) {
+            send_action_packet(24);
         }
         return;
     case 2:
-        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
-            send_action_packet(0x18);
+        if (((s32) this->impactAge == 2) && this->test_motion_held()) {
+            send_action_packet(24);
             return;
         }
         break;
     case 9:
-        if (((s32) this->impactAge == 2) && (this->test_motion_held() != 0)) {
+        if (((s32) this->impactAge == 2) && this->test_motion_held()) {
             remap_sequence_after_recovery();
             return;
         }

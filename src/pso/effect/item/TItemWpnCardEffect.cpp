@@ -59,12 +59,12 @@ void start_red_wall_card(s32 item_id, const Vec *position, Vec *velocity) {
 
 void start_guardianna_hit_card(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (hit != NULL && hit->target != NULL) {
-        new TItemWpnCardEffect(tl_05, hit, velocity, -0x100, item_id);
+        new TItemWpnCardEffect(tl_05, hit, velocity, 0xFFFFFF00, item_id);
     }
 }
 
 void start_guardianna_wall_card(s32 item_id, const Vec *position, Vec *velocity) {
-    new TItemWpnCardEffect(tl_05, position, velocity, -0x100, item_id);
+    new TItemWpnCardEffect(tl_05, position, velocity, 0xFFFFFF00, item_id);
 }
 
 TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id) : TObject(parent) {
@@ -166,7 +166,7 @@ void TItemWpnCardEffect::start_card_effect_flash() {
 void TItemWpnCardEffect::start_card_effect_trail() {
     particles[2] = create_particle_emitter(&position, 438);
     if (particles[2] != NULL) {
-        ((TParticleCtrl *)(particles[2]))->set_tint_color(-0x78);
+        ((TParticleCtrl *)(particles[2]))->set_tint_color(0xFFFFFF88);
     }
 }
 #pragma pop

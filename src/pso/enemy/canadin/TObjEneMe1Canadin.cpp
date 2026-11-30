@@ -1555,7 +1555,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         this->status_flags &= ~0x400000;
         this->status_flags |= 0x200000;
         this->actorFlags |= 0x01000000;
-        this->alt_model_color = -0x7F80;
+        this->alt_model_color = 0xFFFF8080;
         break;
     case 3:
         if (this->stage >= 150) {

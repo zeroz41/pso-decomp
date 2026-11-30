@@ -135,7 +135,7 @@ struct TWindowSubComCard : public TObject {
 LAYOUT_ASSERT(TWindowSubComCard_size, sizeof(TWindowSubComCard) == 0x88);
 struct TWindowMenu;
 struct TChallenge;
-extern "C" void add_gray_text_entry(TWindowMenu *list, const char *text, s32 kind, s32 id);
+extern "C" void add_gray_text_entry(TWindowMenu *list, const char *text, s32 flags, s32 id);
 
 void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id);
 

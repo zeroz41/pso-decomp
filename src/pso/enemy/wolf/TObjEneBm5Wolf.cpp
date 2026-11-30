@@ -1444,7 +1444,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
                 play_sound_effect(this->remap_sound_for_area(0x4003A821), &this->position, 0, 0);
                 play_effect_if_v2(-0x500);
             }
-            if (this->is_passing_frame((f32) (20.0f))) {
+            if (this->is_passing_frame(20.0f)) {
                 this->near_target = 0;
                 if (enemy_validate_retained_target() != 0) {
                     if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
@@ -1461,7 +1461,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
                     }
                 }
             }
-            approach_target((f32) (0.1f));
+            approach_target(0.1f);
             this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x1000);
             this->rotation.y = (s32) (s16) this->rotation.y;
             advance_pose_turn(this->rotation.y);

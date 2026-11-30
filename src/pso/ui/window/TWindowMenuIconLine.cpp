@@ -376,7 +376,7 @@ void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s3
     draw_window_tab(context, &pt.x, -60.0f, 0);
     pt.x += 50.0f;
     pt.y += 4.0f;
-    set_text_draw_params(context, 0, 0, (f32)(-1.0f / (0.1794f + context->depth)), (f32)100000.0f);
+    set_text_draw_params(context, 0, 0, (f32)(-1.0f / (0.1794f + context->depth)), 100000.0f);
     text_builder_reset();
     text_builder_append_int(current_items);
     pt.x -= (f32) calc_text_width(get_shared_text_buffer());
@@ -384,7 +384,7 @@ void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s3
     pt.x -= 0.5f * advance;
     text_builder_append("/");
     text_builder_append_int(capacity);
-    draw_window_text((f32 *)&pt, get_shared_text_buffer(), -1, 0, (f32)100000.0f);
+    draw_window_text((f32 *)&pt, get_shared_text_buffer(), -1, 0, 100000.0f);
   }
 }
 

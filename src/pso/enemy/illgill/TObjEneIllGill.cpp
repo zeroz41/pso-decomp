@@ -911,7 +911,7 @@ void TObjEneIllGill::update_state_6() {
     this->clear_actor_flags((int)(0x04040000U));
     this->advance_animation();
     if (!(this->actorFlags & 0x800000)) {
-        apply_actor_gravity(this, (s32 *)(0), (f32) (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
     }
     update_collisions();
     if (actionTimer-- < 0) {
@@ -987,7 +987,7 @@ void TObjEneIllGill::update_death_fall() {
       this->phase = 0;
     case 0:
       apply_actor_gravity(this, (s32 *)(0), 0.0f);
-      if (this->is_passing_frame((f32)(10.0f)))
+      if (this->is_passing_frame(10.0f))
     {
       play_sound_effect(0x4003A351, &position, 0, 0);
       this->phase = 2;
@@ -999,7 +999,7 @@ void TObjEneIllGill::update_death_fall() {
       move_with_wall_slide(this);
       velocity.x *= 0.5f;
       this->velocity.z *= 0.5f;
-      if (this->is_passing_frame((f32)(30.0f)))
+      if (this->is_passing_frame(30.0f))
     {
       this->phase = 3;
       spawn_particle_effect(&position, 240);
@@ -1007,7 +1007,7 @@ void TObjEneIllGill::update_death_fall() {
     }
       break;
     case 3:
-      if (this->is_passing_frame((f32)(52.0f)))
+      if (this->is_passing_frame(52.0f))
     {
       play_sound_effect(0x4003A358, &position, 0, 0);
       spawn_dead_spot_kind0_scale15(&position, 10);

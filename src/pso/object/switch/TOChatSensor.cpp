@@ -319,7 +319,7 @@ s32 TOChatSensorCapture::check_keyword(u16 client, const char *keyword) {
         for (i = 0; i < ARRAY_COUNT(buffer); i++) {
             c = buffer[i];
             if (c == 0) break;
-            if (c == 10 || c == 11) {
+            if (c == '\n' || c == '\v') {
                 buffer[i] = 0;
                 break;
             }

@@ -1429,7 +1429,7 @@ void show_meseta_label(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
         if (chara->is_locally_controlled()) {
             size <<= 1;
         }
-        create_font_small_task(pos, -0x100, size, delay, meseta_label_text, value, chara->get_entity_id());
+        create_font_small_task(pos, 0xFFFFFF00, size, delay, meseta_label_text, value, chara->get_entity_id());
     }
 }
 
@@ -1600,8 +1600,8 @@ void TObjChara::apply_movement_ailment(CollisionBody *body) {
             break;
         }
         this->set_status_effect_type(1, 2);
-        this->set_status_effect_amount(1, (f32) ((-0.3f)));
-        this->set_status_effect_timer(1, 0x96);
+        this->set_status_effect_amount(1, (f32) (-0.3f));
+        this->set_status_effect_timer(1, 150);
         actorFlags &= ~0x3C;
         actorFlags |= 0x20;
         adjust_evp((s32) (-0.3f * (f32) this->get_base_evp()));

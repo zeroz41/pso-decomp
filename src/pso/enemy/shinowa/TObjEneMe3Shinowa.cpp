@@ -900,7 +900,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->state_step == 5 || ((int)this->test_motion_held()) != 0) {
+        if (this->state_step == 5 || this->test_motion_held()) {
             if (this->update_ground_contact() == 0U) {
                 this->transition_enemy_state(9);
             } else {

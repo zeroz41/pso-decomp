@@ -1038,9 +1038,9 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
             update_dd_flag(this->moveDir.x, this->moveDir.z, this->slide_speed);
             this->vertical_speed = (f32) (this->vertical_speed - 0.1f);
             this->flightY = (f32) (this->flightY + this->vertical_speed);
-            if (this->flightY < (1.2f) + this->position.y) {
-                this->flightY = (1.2f) + this->position.y;
-                if ((this->step == 0) && (this->test_motion_held() == 0)) {
+            if (this->flightY < 1.2f + this->position.y) {
+                this->flightY = 1.2f + this->position.y;
+                if ((this->step == 0) && !this->test_motion_held()) {
                     this->step = 1;
                     this->vertical_speed = 0.5f;
                     this->slide_speed *= 0.98f;

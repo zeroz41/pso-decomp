@@ -1112,7 +1112,7 @@ void TObjEneMorfos::state_death(s32 ev) {
         case 0:
             this->advance_animation();
             wall_done = wall_fade.decay_value_toward_floor();
-            if ((this->test_motion_held() != 0) && (wall_done != 0)) {
+            if (this->test_motion_held() && (wall_done != 0)) {
                 create_particle_emitter_pair(&position);
                 play_sound_effect(0x4003A830, &position, 0, 0);
                 body_fade.start_fade_out();
