@@ -13,21 +13,23 @@
 #include "pso/technique/TTecCtrl.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
 const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 
 void TTecZonde::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(6, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_ZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[6].base + tech_high_level_linear_power_table[6].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_ZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[6].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_ZONDE].power;
     }
 
 }
@@ -40,7 +42,7 @@ void TTecZonde::apply_to_target(TObjChara *target) {
     hit.kind = 3;
     hit.power = this->params.power;
     if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80)) {
-        target->receive_direct_attack(source, hit, 0, 6, -1);
+        target->receive_direct_attack(source, hit, 0, TECHNIQUE_ZONDE, -1);
     }
 }
 

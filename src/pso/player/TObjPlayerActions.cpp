@@ -80,6 +80,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/ByteBlocks.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -2781,8 +2782,8 @@ s32 TObjPlayer::can_start_technique(s32 tech) {
         this->test_actor_flags(0x20006) ||
         this->test_actor_flags(0x2000000) ||
         !this->test_action_mask(0x11E) ||
-        (tech == 0xE && !is_flag_clear()) ||
-        (tech == 0x11 && TObjPlayer::is_camera_mode_active()) ||
+        (tech == TECHNIQUE_RYUKER && !is_flag_clear()) ||
+        (tech == TECHNIQUE_REVERSER && TObjPlayer::is_camera_mode_active()) ||
         TObjPlayer::validate_and_clear_slot(&this->technique_state, tech) != 0 ||
         !this->is_item_area_enabled_here()) {
         return 0;

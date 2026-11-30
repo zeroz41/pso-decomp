@@ -10,6 +10,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/technique/TechniqueId.h"
 
 
 // Per shop list (four in split screen): the stock array (18 items, allocated by
@@ -30,7 +31,7 @@ const ShopToolCode shop_tool_group_subtype_table[16] = {
     { 3, 0 }, { 4, 0 }, { 5, 0 }, { 7, 0 }, { 8, 0 }, { 9, 0 }, { 10, 0 }, { -1, -1 },
 };
 // The technique (item data1[4]) of each technique pool kind.
-const s32 shop_technique_pool_table[19] = {
+const s32 shop_technique_pool_table[TECHNIQUE_COUNT] = {
     0, 3, 6, 15, 16, 13, 10, 11, 12, 1, 4, 7, 14, 17, 2, 5, 8, 9, 18,
 };
 

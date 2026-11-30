@@ -1,6 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/technique/TechniqueId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/technique/TechniqueBandSound.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -28,6 +29,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/technique/TechniqueEmitterTable.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma push
 #pragma dont_inline off
@@ -192,14 +194,14 @@ void TTecGiBarta::create_particles() {
 #pragma auto_inline off
 
 void TTecGiBarta::calc_params() {
-    TechniqueParams *scaled = calc_technique_parameters(4, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIBARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[4].base + tech_high_level_linear_power_table[4].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base + tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[4].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_GIBARTA].power;
         }
     }
     range = params.range;
@@ -222,7 +224,7 @@ void TTecGiBarta::apply_to_target(TObjChara *target) {
         DirectAttackPayload hit;
         hit.kind = 2;
         hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, 4, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIBARTA, -1);
     }
 }
 

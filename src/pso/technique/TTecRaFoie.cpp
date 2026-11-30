@@ -25,6 +25,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 #pragma readonly_strings on
 
 // Per band: the particle bursts of the explosion. Flag 0x10 bursts at the explosion's position
@@ -143,15 +145,15 @@ void TTecRaFoie::spawn_effects(Vec *) {
 #pragma opt_common_subs off
 
 void TTecRaFoie::calc_area_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(2, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAFOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[2].base + tech_high_level_linear_power_table[2].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[2].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
 }
 
@@ -288,7 +290,7 @@ void TTecRaFoie::apply_to_target(TObjChara *target) {
     DirectAttackPayload attack;
     attack.kind = 1;
     attack.power = params.power;
-    target->receive_direct_attack(source, attack, contact, 2, -1);
+    target->receive_direct_attack(source, attack, contact, TECHNIQUE_RAFOIE, -1);
 }
 
 void TTecRaFoie::render() {  }

@@ -3046,23 +3046,23 @@ void TNpcPlayer::init_equipment() {
     flags = this->ai_params.technique_flags;
     player = this->self_view->player;
     if (flags & TECHNIQUE_FLAGS_FOIE_GIFOIE) {
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 0);
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 1);
-        player->technique_state.set_technique_level(0, this->ai_params.attack_technique_level);
-        player->technique_state.set_technique_level(1, this->ai_params.attack_technique_level);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_FOIE);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_GIFOIE);
+        player->technique_state.set_technique_level(TECHNIQUE_FOIE, this->ai_params.attack_technique_level);
+        player->technique_state.set_technique_level(TECHNIQUE_GIFOIE, this->ai_params.attack_technique_level);
     } else if (flags & TECHNIQUE_FLAGS_BARTA_GIBARTA) {
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 3);
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 4);
-        player->technique_state.set_technique_level(3, this->ai_params.attack_technique_level);
-        player->technique_state.set_technique_level(4, this->ai_params.attack_technique_level);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_BARTA);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_GIBARTA);
+        player->technique_state.set_technique_level(TECHNIQUE_BARTA, this->ai_params.attack_technique_level);
+        player->technique_state.set_technique_level(TECHNIQUE_GIBARTA, this->ai_params.attack_technique_level);
     } else if (flags & TECHNIQUE_FLAGS_ZONDE_RAZONDE) {
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 6);
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 8);
-        player->technique_state.set_technique_level(6, this->ai_params.attack_technique_level);
-        player->technique_state.set_technique_level(8, this->ai_params.attack_technique_level);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_ZONDE);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_RAZONDE);
+        player->technique_state.set_technique_level(TECHNIQUE_ZONDE, this->ai_params.attack_technique_level);
+        player->technique_state.set_technique_level(TECHNIQUE_RAZONDE, this->ai_params.attack_technique_level);
     }
-    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, 0xF);
-    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, 0x10);
-    player->technique_state.set_technique_level(0xF, this->ai_params.support_technique_level);
-    player->technique_state.set_technique_level(0x10, this->ai_params.support_technique_level);
+    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, TECHNIQUE_RESTA);
+    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, TECHNIQUE_ANTI);
+    player->technique_state.set_technique_level(TECHNIQUE_RESTA, this->ai_params.support_technique_level);
+    player->technique_state.set_technique_level(TECHNIQUE_ANTI, this->ai_params.support_technique_level);
 }

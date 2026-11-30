@@ -11,6 +11,7 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/math/AngleUnits.h"
 #pragma readonly_strings on
 
@@ -56,15 +57,15 @@ void TTecRaZonde::spawn_effects(Vec *) {
 }
 
 void TTecRaZonde::calc_damage() {
-    TechniqueParams *scaled = calc_technique_parameters(8, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[8].base + tech_high_level_linear_power_table[8].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[8].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
     }
 
 }
@@ -72,7 +73,7 @@ void TTecRaZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 3;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, 0, 8, -1);
+    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_RAZONDE, -1);
 }
 
 void TTecRaZonde::create(TObjBase *source, Vec *origin, s32 level) {

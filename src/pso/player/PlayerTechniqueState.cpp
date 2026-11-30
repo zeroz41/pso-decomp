@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
 void PlayerTechniqueState::set_tech_level(s16 count) {
@@ -54,7 +55,7 @@ void PlayerTechniqueState::reset_all_tech_slots() {
     do {
         clear_technique_level(i);
         i++;
-    } while (i < 0x13);
+    } while (i < TECHNIQUE_COUNT);
 }
 
 void PlayerTechniqueState::reset_tech_state() {
@@ -84,7 +85,7 @@ void PlayerTechniqueState::reset_tech_state() {
 }
 
 s32 PlayerTechniqueState::technique_count() {
-    return 19;
+    return TECHNIQUE_COUNT;
 }
 
 void PlayerTechniqueState::set_reserved(s16 value) {

@@ -21,6 +21,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
@@ -123,14 +125,14 @@ void TTecBarta::create_particle_emitters() {
 }
 
 void TTecBarta::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(3, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_BARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[3].base + tech_high_level_linear_power_table[3].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base + tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[3].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_BARTA].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);
@@ -162,7 +164,7 @@ void TTecBarta::apply_to_target(TObjChara *target) {
         DirectAttackPayload hit;
         hit.kind = 19;
         hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, 3, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_BARTA, -1);
     }
 }
 

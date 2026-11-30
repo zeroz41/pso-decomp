@@ -12,6 +12,7 @@
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/city/TShopEquipmentListWindow.h"
 #include "pso/item/TItem.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/Language.h"
 #include "pso/map/FloorArea.h"
@@ -1534,10 +1535,10 @@ void TItemData::format_item_name(char *buf) {
         }
     } else if (t == 3 && data1.data_u8[1] == 2) {
         u8 f = data1.data_u8[4];
-        if (f < 0x13) {
+        if (f < TECHNIQUE_COUNT) {
             switch (f) {
-            case 0xE:
-            case 0x11:
+            case TECHNIQUE_RYUKER:
+            case TECHNIQUE_REVERSER:
                 if (current_language == LANGUAGE_JAPANESE) {
                     sprintf(buf, "%s%s", get_technique_name(f), name);
                 } else {

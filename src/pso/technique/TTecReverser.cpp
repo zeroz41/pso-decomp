@@ -19,6 +19,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
 
 #pragma readonly_strings on
 
@@ -102,7 +103,7 @@ void TTecShot::dispatch_technique_contact(s32) {
 
 TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level) : TTecCircle(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
-    this->params.copy(&technique_param_table[17]);
+    this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
     this->apply_params(&this->params, level);
     copy_technique_target_list(&this->targets, targets);
     play_sound_effect(0x4002A812, &position, 0, 0);

@@ -20,6 +20,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -130,7 +132,7 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
     if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 6);
     }
-    player->receive_direct_attack(source, hit, 0, 0xF, -1);
+    player->receive_direct_attack(source, hit, 0, TECHNIQUE_RESTA, -1);
     if (source->get_entity_id() == player->get_entity_id()) {
         if (show_effects != 0) {
             new TTecRestaEff(&player->body_center, source, tl_07);
@@ -200,20 +202,20 @@ void TTecRestaEff::run_task() {
 
 void TTecResta::init_parameters() {
     TechniqueParams *res;
-    res = calc_technique_parameters(0xF, level, 0xFFFF);
+    res = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID);
     params.copy(res);
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power *= technique_scale_table[15].power;
+        params.power *= technique_scale_table[TECHNIQUE_RESTA].power;
     }
 }
 
 f32 TTecResta::calc_heal_amount(s32 level) {
     f32 amount;
-    amount = calc_technique_parameters(0xF, level, 0xFFFF)->power;
+    amount = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID)->power;
     amount = amount + (f32)(level * 5);
     if (is_technique_ready()) {
-        amount *= technique_scale_table[15].power;
+        amount *= technique_scale_table[TECHNIQUE_RESTA].power;
     }
     return amount;
 }

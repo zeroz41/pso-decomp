@@ -20,6 +20,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
 
 #pragma readonly_strings on
 
@@ -70,7 +71,7 @@ TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32
     m_name = class_name;
     use_targets = 1;
     copy_technique_target_list(&targets, target_list);
-    params.copy(&technique_param_table[16]);
+    params.copy(&technique_param_table[TECHNIQUE_ANTI]);
     setup_params();
     t = target;
     if (t != NULL) {
@@ -132,7 +133,7 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
     if (player->is_script_controlled()) {
         return;
     }
-    player->receive_direct_attack(source, hit, 0, 0x10, level);
+    player->receive_direct_attack(source, hit, 0, TECHNIQUE_ANTI, level);
     if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 7);
     }

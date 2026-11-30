@@ -28,6 +28,7 @@
 #include "pso/system/GslArchive.h"
 #include "pso/system/TGStream.h"
 #include "pso/item/item_create.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/item/TItemDisconnectCtrl.h"
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProUnit.h"
@@ -716,8 +717,8 @@ void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
     }
     find_tool_pmt_base_id(tool, item->data1.data_u8);
     if (item->data1.data_u8[1] == 2) {
-        item->data1.data_u8[4] = select_weighted_byte(common_probability_table->technique_weights, area, 0x13, 0xA);
-        item->data1.data_u8[2] = roll_technique_level(common_probability_table->technique_levels, item->data1.data_u8[4], area, 0xA);
+        item->data1.data_u8[4] = select_weighted_byte(common_probability_table->technique_weights, area, TECHNIQUE_COUNT, 10);
+        item->data1.data_u8[2] = roll_technique_level(common_probability_table->technique_levels, item->data1.data_u8[4], area, 10);
         init_rare_item_data(item);
     }
     handle_type3(item);

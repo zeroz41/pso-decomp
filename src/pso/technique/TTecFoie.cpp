@@ -18,6 +18,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 void TTecFoie::play_foie_cast_sound() {
     s32 h;
@@ -111,14 +113,14 @@ void TTecFoie::create_particle_emitters() {
 }
 
 void TTecFoie::init_projectile_params() {
-    TechniqueParams *scaled = calc_technique_parameters(0, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_FOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[0].base + tech_high_level_linear_power_table[0].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base + tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[0].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_FOIE].power;
         }
     }
     speed = params.speed + (f32)clamp_nonnegative_int(level - 4);
@@ -134,7 +136,7 @@ void TTecFoie::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 1;
     hit.power = this->params.power;
-    target->receive_direct_attack(source, hit, contact, 0, -1);
+    target->receive_direct_attack(source, hit, contact, TECHNIQUE_FOIE, -1);
     play_sound_effect(0x4002A828, &target->position, 0, 0);
     queue_destruction();
 }

@@ -16,7 +16,7 @@ struct TWindowSubTechnique : public TObject {
     s32 category_changed(); // 1 when category_menu moved to another category
     u8 state;
     u8 pad_1d[0x1];
-    s16 help_technique; // technique the help window shows; 0x13 = none
+    s16 help_technique; // technique the help window shows; TECHNIQUE_NONE = none
     s16 shown_tp;  // tp and hold status the list was built for (update_selection)
     u8 pad_22[0x2];
     s32 shown_hold_status;

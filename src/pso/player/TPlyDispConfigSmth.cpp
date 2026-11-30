@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/TPlyDispConfig.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/ui/hud/TLockOnCursor.h"
 #include "pso/ui/window/ActionPaletteTag.h"
 #include "pso/ui/hud/TMainCursor.h"
@@ -152,12 +153,12 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             return 0;
         }
         switch (tec) {
-        case 0x11:
+        case TECHNIQUE_REVERSER:
             if (get_game_play_mode() == 1) {
                 return 0;
             }
             break;
-        case 0xE:
+        case TECHNIQUE_RYUKER:
             if (!is_flag_clear()) {
                 return 0;
             }

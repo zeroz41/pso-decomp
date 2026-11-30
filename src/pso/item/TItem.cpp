@@ -73,6 +73,7 @@
 #include "pso/effect/TEffIndirectSampler.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/technique/TechniqueId.h"
 
 
 // The two colours of the present box, by wrapping colour (box_color).
@@ -1186,7 +1187,7 @@ s32 is_default_camera() {
 // Sets one of the owner's technique levels, taking the stats of the
 // equipped armor, shield and units off and back on around the change.
 void TItem::set_owner_technique_level(s16 technique, s16 level) {
-    if (technique >= 0 && technique < 19 && level >= 0 && level <= 29) {
+    if (technique >= 0 && technique < TECHNIQUE_COUNT && level >= 0 && level <= 29) {
         TObjPlayer *owner = get_player_by_client_id(get_owner_client());
         if (owner != NULL) {
             s16 hp = ((TObjChara *)owner)->get_actor_hp();

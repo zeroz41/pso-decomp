@@ -24,6 +24,9 @@ enum TechniqueId {
     TECHNIQUE_ANTI     = 16,
     TECHNIQUE_REVERSER = 17,
     TECHNIQUE_MEGID    = 18,
+    TECHNIQUE_COUNT    = 19,
+    // No technique: ends the technique menu lists and clears the help line.
+    TECHNIQUE_NONE     = TECHNIQUE_COUNT,
 };
 
 #endif

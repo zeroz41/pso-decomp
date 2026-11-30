@@ -23,6 +23,8 @@
 #include "pso/render/DebugFont.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 
 // The per-band emitter lists of megid_emitter_bands, named after their band (technique level tier)
@@ -138,14 +140,14 @@ void TTecMegid::spawn_particle_emitters() {
 }
 
 void TTecMegid::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(18, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_MEGID, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[18].base + tech_high_level_linear_power_table[18].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_MEGID].base + tech_high_level_linear_power_table[TECHNIQUE_MEGID].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[18].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_MEGID].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);
@@ -172,10 +174,10 @@ void TTecMegid::apply_to_target(TObjChara *target) {
         if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
             return;
         }
-        target->receive_direct_attack(source, hit, contact, 0x12, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_MEGID, -1);
         play_sound_effect(0x4002AD29, &target->position, 0, 0);
-        if (sourceId < 12) {
-            if ((get_technique_caster_flags(0x12, sourceId) & 1) == 0) {
+        if (sourceId < CLIENT_SLOT_COUNT) {
+            if ((get_technique_caster_flags(TECHNIQUE_MEGID, sourceId) & 1) == 0) {
                 queue_destruction();
             }
         }

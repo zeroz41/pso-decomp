@@ -37,6 +37,7 @@
 #include <stddef.h>
 #include "pso/technique/TTecLuker.h"
 #include "pso/player/TargetCursorList.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -124,7 +125,7 @@ void TTecGrants::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 0x4;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, this->contact, 0x9, -1);
+    target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_GRANTS, -1);
 }
 
 void TTecGrants::render() {  }
@@ -310,15 +311,15 @@ void TTecGrantsFlash::render() {
 
 
 void TTecGrants::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(9, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GRANTS, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[9].base + tech_high_level_linear_power_table[9].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GRANTS].base + tech_high_level_linear_power_table[TECHNIQUE_GRANTS].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[9].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_GRANTS].power;
     }
 }
 

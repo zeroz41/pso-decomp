@@ -54,6 +54,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/math/AngleUnits.h"
 #define PSO_SDK_COMPACT_MATH
 #include "pso/effect/TEffect.h"
@@ -492,7 +493,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
     case 4:
         switch (id) {
         case 10:
-            tech = (TechniqueCursorParams *)calc_technique_parameters(0xF, 0xE, player->get_entity_id());
+            tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_RESTA, 14, player->get_entity_id());
             activate_action_channel(cur);
             APPLY_TECH_RANGE(tech)
             cur->set_max_targets(tech->cursor_type);
@@ -500,7 +501,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
             set_display_flags(player, cur);
             break;
         case 9:
-            tech = (TechniqueCursorParams *)calc_technique_parameters(0x11, 0xE, player->get_entity_id());
+            tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_REVERSER, 14, player->get_entity_id());
             activate_action_channel(cur);
             APPLY_TECH_RANGE(tech)
             cur->set_max_targets(tech->cursor_type);

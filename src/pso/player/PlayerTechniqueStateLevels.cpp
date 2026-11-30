@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerTechniqueState.h"
+#include "pso/technique/TechniqueId.h"
 
 
 s16 PlayerTechniqueState::get_section_clamped() {
@@ -68,7 +69,7 @@ void PlayerTechniqueState::set_learned_technique_levels(u8 level) {
             set_learned_level(i, level);
         }
         i += 1;
-    } while (i < 0x13);
+    } while (i < TECHNIQUE_COUNT);
 }
 
 void PlayerTechniqueState::level_up_all_techniques(u8 add) {
@@ -81,5 +82,5 @@ void PlayerTechniqueState::level_up_all_techniques(u8 add) {
             set_learned_level(i, clamp_to_max(level, get_technique_level(i)));
         }
         i++;
-    } while (i < 0x13);
+    } while (i < TECHNIQUE_COUNT);
 }

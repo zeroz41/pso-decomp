@@ -18,6 +18,7 @@
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TFireExplosion.h"
 #include "pso/technique/TTecCircle.h"
+#include "pso/technique/TechniqueId.h"
 #pragma readonly_strings on
 
 #include <stddef.h>
@@ -29,6 +30,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 // Per band: the particle emitters spawn_effects places.
 extern const TechniqueEmitter rabarta_band_emitters_0[3] = {{473, 0, 0.0f}, {475, 0, 0.0f}, {479, 0x20060, 1.0f}};
@@ -130,15 +132,15 @@ void TTecRaBarta::play_cast_sound() {
 }
 
 void TTecRaBarta::calc_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(5, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RABARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = tech_high_level_linear_power_table[5].base + tech_high_level_linear_power_table[5].per_level * level;
+        params.power = tech_high_level_linear_power_table[TECHNIQUE_RABARTA].base + tech_high_level_linear_power_table[TECHNIQUE_RABARTA].per_level * level;
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[5].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_RABARTA].power;
     }
 }
 
@@ -159,7 +161,7 @@ void TTecRaBarta::apply_to_target(TObjChara *target) {
         DirectAttackPayload hit;
         hit.kind = 2;
         hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, 5, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_RABARTA, -1);
     }
 }
 
