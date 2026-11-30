@@ -62,7 +62,7 @@ MfciFileEntry *mfci_open_entry(s32 entry, s32 mode) { // inferred: mfCiOpenEntry
 // A file name is "<address>.<size>", two 8-digit hex numbers: returns the address, stores the size.
 static u8 *mfci_get_adr_size(char *fname, u32 *size) {
     char *end;
-    uaddr v;
+    u8 *adr;
     if (strlen(fname) != 17) {
         sprintf(mfci_error_message_buffer, "E01100308:length of '%s' is not 17 bytes.(mfci_get_adr_size)", fname);
         if (mfci_error_callback != NULL) {
@@ -76,14 +76,14 @@ static u8 *mfci_get_adr_size(char *fname, u32 *size) {
         }
     }
     end = fname;
-    v = strtoul(fname, &end, 16);
+    adr = (u8 *)strtoul(fname, &end, 16);
     if (*end != 0) {
         end++;
     }
     if (size != NULL) {
         *size = strtoul(end, &end, 16);
     }
-    return (u8 *)v;
+    return adr;
 }
 
 // The five calls below take an MfciFileEntry handle: mfci_callback_table holds them next to
