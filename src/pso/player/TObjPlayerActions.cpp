@@ -1,4 +1,5 @@
 #include "pso/player/PlayerClassStats.h"
+#include "pso/player/WeaponSpecialEffects.h"
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/TPlayerReadyCallback.h"
@@ -88,7 +89,6 @@ void update_player_action_palette(TObjPlayer *player, u8 slot);
 int is_android_player(TObjPlayer *p);
 void remove_photon_blast_participant(s32 id);
 extern "C" {
-s32 dispatch_weapon_special_effect(void *, int, int, int);
 
 const f64 freeze_escape_timer_scale = 0.1;
 const f64 player_radians_to_angle_scale = 10430.38043493439;
@@ -3315,7 +3315,7 @@ void TObjPlayer::start_attack_preparation() {
     case 2:
         this->phase = 1;
         this->set_state_flags(0x80);
-        dispatch_weapon_special_effect(this, 0, 0, 0);
+        dispatch_weapon_special_effect(this, NULL, NULL, 0);
         scratch_vec.y = scratch_vec.x = 0.0f;
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
         player_feedback_light_color.g = player_feedback_light_color.r = 0.8f;

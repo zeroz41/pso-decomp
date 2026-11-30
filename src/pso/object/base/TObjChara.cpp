@@ -37,6 +37,7 @@
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
+#include "pso/player/WeaponSpecialEffects.h"
 
 #include "pso/object/base/TObjMotion.h"
 
@@ -128,9 +129,6 @@
 
 class TObjPlayer;
 
-extern "C" {
-void dispatch_weapon_special_effect(void *, void *, void *, s32);
-}
 
 s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);
 s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 power);

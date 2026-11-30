@@ -27,6 +27,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/WeaponSpecialEffectsTypes.h"
+#include "pso/player/WeaponSpecialEffects.h"
 
 
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};
@@ -34,10 +35,6 @@ static const Angle3 inward_orbit_particle_dir = {0, 0, 0x4000};
 
 
 
-extern "C" {
-void dispatch_weapon_special_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase);
-
-}
 
 #pragma push
 #pragma fp_contract on
@@ -452,18 +449,20 @@ WeaponSpecialEffect weapon_special_effect_callbacks[41] = {
     weapon_fractional_hp_effect,
 };
 
-void dispatch_weapon_special_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase) {
+void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *pos, s32 phase) {
+    TObjPlayer *player;
     TItemWeapon *weapon;
     u8 selector;
-    if (player == NULL && target == NULL) {
+    if (attacker == NULL && target == NULL) {
         return;
     }
-    if ((s32)player->get_entity_id() >= 0xC) {
+    if ((s32)attacker->get_entity_id() >= 0xC) {
         return;
     }
     if (!is_current_area_item_enabled()) {
         return;
     }
+    player = static_cast<TObjPlayer *>(attacker);
     weapon = (TItemWeapon *)player->get_equipped_weapon();
     if (weapon == NULL) {
         return;
