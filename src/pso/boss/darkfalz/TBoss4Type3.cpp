@@ -919,12 +919,12 @@ void TBoss4Type3::request_follow_camera_default_offsets() {
     if (camera_mode == 1) {
         Vec target = {0.0f, 3.0f, 32.0f};
         Vec position = {0.0f, 28.8f, -5.0f};
-        request_follow_camera_offsets(&position, &target, 0xFFFF);
+        request_follow_camera_offsets(&position, &target, CAMERA_ALL_VIEWS);
         return;
     }
     Vec target = {0.0f, 25.43f, 45.42f};
     Vec position = {0.0f, 19.8f, -5.0f};
-    request_follow_camera_offsets(&position, &target, 0xFFFF);
+    request_follow_camera_offsets(&position, &target, CAMERA_ALL_VIEWS);
 }
 #pragma pop
 

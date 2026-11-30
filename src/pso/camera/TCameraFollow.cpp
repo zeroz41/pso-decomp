@@ -203,7 +203,7 @@ void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 clie
     angle = ANGLE_DEGREES(180);
     player = NULL;
     if (is_split_screen()) {
-        if (client_id != 0xFFFF) {
+        if (client_id != CAMERA_ALL_VIEWS) {
             player = get_player_by_client_id(client_id);
         }
     } else {
@@ -222,7 +222,7 @@ void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle,
     s32 yaw;
     if (TCameraCtrl::view_state.controller <= 2 || TCameraCtrl::view_state.controller == 3) {
         if (is_split_screen()) {
-            if (client_id == 0xFFFF) {
+            if (client_id == CAMERA_ALL_VIEWS) {
                 for (i = 0; i < 4; i++) {
                     camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller + i];
                     player = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(i));
@@ -425,24 +425,24 @@ void TCameraFollow::select_follow_camera_offsets() {
             Vec eye_offset;
             Vec target_offset;
             get_dragon_follow_camera_offsets(&target_offset, &eye_offset);
-            request_follow_camera_offsets(&target_offset, &eye_offset, 0xFFFF);
+            request_follow_camera_offsets(&target_offset, &eye_offset, CAMERA_ALL_VIEWS);
         }
         {
             Vec eye_offset;
             Vec target_offset;
             get_dragon_follow_camera_offsets(&target_offset, &eye_offset);
-            request_follow_camera_offsets(&target_offset, &eye_offset, 0xFFFF);
+            request_follow_camera_offsets(&target_offset, &eye_offset, CAMERA_ALL_VIEWS);
         }
     } else if (area == AREA_GAL_GRYPHON) {
         Vec eye_offset;
         Vec target_offset;
         get_gryphon_follow_camera_offsets(&target_offset, &eye_offset);
-        request_follow_camera_offsets(&target_offset, &eye_offset, 0xFFFF);
+        request_follow_camera_offsets(&target_offset, &eye_offset, CAMERA_ALL_VIEWS);
     } else if (area == AREA_GOL_DRAGON) {
         Vec eye_offset;
         Vec target_offset;
         TBoss8Dragon::get_camera_offsets(&target_offset, &eye_offset);
-        request_follow_camera_offsets(&target_offset, &eye_offset, 0xFFFF);
+        request_follow_camera_offsets(&target_offset, &eye_offset, CAMERA_ALL_VIEWS);
     } else {
         if (!(this->follow_flags & 8)) {
             this->set_target_yaw(this->actor->rotation.y + ANGLE_DEGREES(180));

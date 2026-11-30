@@ -37,8 +37,10 @@ LAYOUT_ASSERT(QuestNameLookupRecordOffset, offsetof(QuestNameLookupResult, encod
 
 // Name cache: eight 0x400-byte record pages (name_cache_image), then the hash buckets (name_cache_index)
 // and the free-list node pool that __VIRetraceHandler links up.
+enum name_cache_layout { NAME_CACHE_PAGE_COUNT = 8, NAME_CACHE_PAGE_SIZE = 1024 };
+
 struct QuestDownloadNameCacheImage {
-    u8 pages[8][0x400];
+    u8 pages[NAME_CACHE_PAGE_COUNT][NAME_CACHE_PAGE_SIZE];
 };
 
 extern u8 name_entry_text_buffer[0x50];

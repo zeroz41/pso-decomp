@@ -266,7 +266,7 @@ s32 add_floor_event_set(s32 floor, const void *data, s32 size) {
 
 void free_floor_event_sets() {
     s32 i;
-    for (i = 17; i >= 0; i--) {
+    for (i = FLOOR_COUNT - 1; i >= 0; i--) {
         if (floor_event_sets[i] != NULL) {
             area_event_set_heap->heap_free(floor_event_sets[i]);
             floor_event_sets[i] = NULL;

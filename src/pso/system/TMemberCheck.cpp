@@ -16,6 +16,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/city/THunterGuildSeqOnline.h"
 #include "pso/render/NinjaUtil.h"
+#include "pso/map/FloorArea.h"
 #pragma readonly_strings on
 
 __declspec(section ".data") f32 member_name_window_pos[2] = {219.0f, 100.0f};
@@ -42,7 +43,7 @@ s32 is_near_designated_player(void) {
         return 0;
     }
     area = player->get_area();
-    if ((area != 0x12) && ((area >= 0x12) || (area != 0))) {
+    if ((area != AREA_PIONEER2_EP2) && ((area >= AREA_PIONEER2_EP2) || (area != AREA_PIONEER2_EP1))) {
         return 0;
     }
     designated_player = get_player_by_client_id(designated_client_id);
@@ -69,8 +70,8 @@ s32 check_party_gathered() {
         TObjPlayer *q = get_player_by_client_id(i);
         if (q != 0) {
             switch (q->get_area()) {
-            case 0:
-            case 0x12:
+            case AREA_PIONEER2_EP1:
+            case AREA_PIONEER2_EP2:
                 break;
             default:
                 return 0;

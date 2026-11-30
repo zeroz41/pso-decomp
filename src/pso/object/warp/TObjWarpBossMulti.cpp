@@ -127,7 +127,7 @@ void load_boss_warp_resources() {
     s32 area;
     BmlResource *resource;
     area = get_current_floor_area();
-    if (area >= 8 && area <= 0xA) {
+    if (area >= AREA_RUINS1 && area <= AREA_RUINS3) {
         resource = new BmlResource(5, &bm_obj_warpboss_ancient_resource_descriptor, 0, 0, NULL);
         boss_warp_resource_bundle = resource;
         boss_warp_base_model = get_bml_model(resource, 0);

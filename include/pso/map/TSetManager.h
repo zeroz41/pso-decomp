@@ -6,6 +6,14 @@
 
 class TEnemyTaskList;
 
+// Capacities of the set tables: object set rows (and the quest object entry for each),
+// enemy set rows, and enemy state records.
+enum set_table_capacity {
+    SET_OBJECT_ROW_COUNT = 2976,
+    SET_ENEMY_ROW_COUNT = 1448,
+    ENEMY_STATE_RECORD_COUNT = 2896,
+};
+
 class TSetManager : public TObject {
 public:
     TSetManager(TObject *parent);

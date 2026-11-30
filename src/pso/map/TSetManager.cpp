@@ -1287,17 +1287,17 @@ void reset_id_tables() {
     s32 i;
     s32 n = 0;
     if (quest_object_entries != 0) {
-        memset(quest_object_entries, 0, 0x2E80);
-        for (i = 0; i < 0xBA0; i++) {
-            s16 t = n + 0x100;
+        memset(quest_object_entries, 0, SET_OBJECT_ROW_COUNT * sizeof(QuestObjectEntry));
+        for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
+            s16 t = n + 256;
             n++;
             quest_object_entries[i].drop_id_base = t;
         }
     }
     if (enemy_state_records != 0) {
-        memset(enemy_state_records, 0, 0x87C0);
-        for (i = 0; i < 0xB50; i++) {
-            s16 t = n + 0x100;
+        memset(enemy_state_records, 0, ENEMY_STATE_RECORD_COUNT * sizeof(EnemyStateRecord));
+        for (i = 0; i < ENEMY_STATE_RECORD_COUNT; i++) {
+            s16 t = n + 256;
             n++;
             enemy_state_records[i].drop_id = t;
         }
@@ -1310,14 +1310,14 @@ void clear_floor_population(void) {
     s32 i;
     floor_set_flags = 0;
     if (object_set_row_buffer != NULL) {
-        memset(object_set_row_buffer, 0, 0xBA0 * sizeof(FloorObjectSetRow));
-        for (i = 0; i < 0xBA0; i++) {
+        memset(object_set_row_buffer, 0, SET_OBJECT_ROW_COUNT * sizeof(FloorObjectSetRow));
+        for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
             object_set_row_buffer[i].type = -1;
         }
     }
     if (enemy_set_row_buffer != NULL) {
-        memset(enemy_set_row_buffer, 0, 0x5A8 * sizeof(EnemySetRecord));
-        for (i = 0; i < 0x5A8; i++) {
+        memset(enemy_set_row_buffer, 0, SET_ENEMY_ROW_COUNT * sizeof(EnemySetRecord));
+        for (i = 0; i < SET_ENEMY_ROW_COUNT; i++) {
             enemy_set_row_buffer[i].type = -1;
         }
     }
@@ -1326,15 +1326,15 @@ void clear_floor_population(void) {
     memset(TLobby__data_80513D10, 0, sizeof(TLobby__data_80513D10));
     n = 0;
     if (quest_object_entries != 0) {
-        memset(quest_object_entries, 0, 0x2E80);
-        for (i = 0; i < 0xBA0; i++) {
-            quest_object_entries[i].drop_id_base = n++ + 0x100;
+        memset(quest_object_entries, 0, SET_OBJECT_ROW_COUNT * sizeof(QuestObjectEntry));
+        for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
+            quest_object_entries[i].drop_id_base = n++ + 256;
         }
     }
     if (enemy_state_records != 0) {
-        memset(enemy_state_records, 0, 0x87C0);
-        for (i = 0; i < 0xB50; i++) {
-            enemy_state_records[i].drop_id = n++ + 0x100;
+        memset(enemy_state_records, 0, ENEMY_STATE_RECORD_COUNT * sizeof(EnemyStateRecord));
+        for (i = 0; i < ENEMY_STATE_RECORD_COUNT; i++) {
+            enemy_state_records[i].drop_id = n++ + 256;
         }
     }
     object_condition_count = 0;
@@ -1498,17 +1498,17 @@ void init_item_drop_tables(void) {
     }
     floor_saved_row_heap = new THeap(0xA000, 0x20);
     memset(floor_enemy_group_table, 0, sizeof(floor_enemy_group_table));
-    memset(floor_object_set_counts, 0, 0x48);
-    memset(floor_enemy_set_counts, 0, 0x48);
-    memset(TLobby__data_80513D10, 0, 0x24);
-    quest_object_entries = (QuestObjectEntry *)alloc_zeroed_array(0xBA0, sizeof(QuestObjectEntry));
-    enemy_state_records = (EnemyStateRecord *)alloc_zeroed_array(0xB50, sizeof(EnemyStateRecord));
+    memset(floor_object_set_counts, 0, sizeof(floor_object_set_counts));
+    memset(floor_enemy_set_counts, 0, sizeof(floor_enemy_set_counts));
+    memset(TLobby__data_80513D10, 0, sizeof(TLobby__data_80513D10));
+    quest_object_entries = (QuestObjectEntry *)alloc_zeroed_array(SET_OBJECT_ROW_COUNT, sizeof(QuestObjectEntry));
+    enemy_state_records = (EnemyStateRecord *)alloc_zeroed_array(ENEMY_STATE_RECORD_COUNT, sizeof(EnemyStateRecord));
     k = 0;
-    for (i = 0; i < 0xBA0; i++) {
-        quest_object_entries[i].drop_id_base = k++ + 0x100;
+    for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
+        quest_object_entries[i].drop_id_base = k++ + 256;
     }
-    for (i = 0; i < 0xB50; i++) {
-        enemy_state_records[i].drop_id = k++ + 0x100;
+    for (i = 0; i < ENEMY_STATE_RECORD_COUNT; i++) {
+        enemy_state_records[i].drop_id = k++ + 256;
     }
     object_condition_count = 0;
     enemy_condition_count = 0;

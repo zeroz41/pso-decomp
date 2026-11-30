@@ -54,6 +54,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/map/FloorArea.h"
 
 #pragma readonly_strings on
 
@@ -510,7 +511,7 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p != 0 && p->get_area() == 0xE) {
+            if (p != 0 && p->get_area() == AREA_DARK_FALZ) {
                 VecCopy(&v, &p->position);
                 v.y += k;
                 spawn_particle_effect(&v, 0x28);
@@ -562,7 +563,7 @@ void TBoss4DarkFalz::refresh_player_equipment() {
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            if (p->get_area() == 0xE) {
+            if (p->get_area() == AREA_DARK_FALZ) {
                 p->refresh_equipment_slot();
             }
         }
@@ -580,7 +581,7 @@ void TBoss4DarkFalz::place_players_on_ring() {
     ang = 0;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && p->get_area() == 0xE) {
+        if (p != NULL && p->get_area() == AREA_DARK_FALZ) {
             Vec v = base;
             v.x += 2.5e+02f * sin_table_lookup(ang);
             v.z += 2.5e+02f * cos_table_lookup(ang);
@@ -607,7 +608,7 @@ void TBoss4DarkFalz::place_players_for_demo() {
     ang = rate / 2;
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && p->get_area() == 0xE) {
+        if (p != NULL && p->get_area() == AREA_DARK_FALZ) {
             Vec v = base;
             v.x += 12.5f * sin_table_lookup(ang);
             v.z += 12.5f * cos_table_lookup(ang);

@@ -448,7 +448,7 @@ void TTelepipeEffect::run_task() {
   nearest_sq = 10000.0f;
   j = get_current_floor_area();
   area = j;
-  if ((area == 0) || (area == 0x12))
+  if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2))
   {
     return;
   }

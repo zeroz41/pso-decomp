@@ -63,6 +63,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/map/FloorArea.h"
 
 
 
@@ -1257,7 +1258,7 @@ s16 TBoss3VoloptP02::collect_targets_in_front() {
         if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
-        if (player->get_area() != 0xD) {
+        if (player->get_area() != AREA_VOL_OPT) {
             continue;
         }
         if (player->actorFlags & 0x02000800) {
@@ -1289,7 +1290,7 @@ u16 TBoss3VoloptP02::find_facing_player() {
         if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
-        if (player->get_area() != 0xD) {
+        if (player->get_area() != AREA_VOL_OPT) {
             continue;
         }
         if (player->actorFlags & 0x02000800) {

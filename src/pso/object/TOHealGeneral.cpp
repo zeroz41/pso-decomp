@@ -220,10 +220,10 @@ void TOHealGeneral::load_resources() {
     BmlResource *resource;
     switch (get_current_floor_area()) {
     case AREA_CENTRAL_CONTROL_AREA:
-    case 0x18:
-    case 0x19:
-    case 0x1A:
-    case 0x1B:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
     case AREA_SEABED_UPPER:
     case AREA_SEABED_LOWER:
     case AREA_SEASIDE_NIGHT:

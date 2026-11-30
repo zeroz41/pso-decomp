@@ -138,7 +138,7 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position) : TWind
     storage = new PageIndicator(0, (s8)n, local_client_id);
     cards = NULL;
     card_slots = TWindowSubComCard::get_card_entry(0);
-    card_count = 0xD2;
+    card_count = GUILD_CARD_SLOT_COUNT;
     empty_message = 0;
     set_flag70_bit100();
     set_selected_index(0);

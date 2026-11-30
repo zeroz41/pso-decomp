@@ -480,7 +480,7 @@ void TBoss3Volopt::dispatch_mode() {
             boss3_volopt_seq2_camera_target.x = 0.0f;
             boss3_volopt_seq2_camera_target.y = camera->target_y;
             boss3_volopt_seq2_camera_target.z = camera->target_z;
-            request_follow_camera_offsets(&boss3_volopt_seq2_camera_position, &boss3_volopt_seq2_camera_target, 0xFFFF);
+            request_follow_camera_offsets(&boss3_volopt_seq2_camera_position, &boss3_volopt_seq2_camera_target, CAMERA_ALL_VIEWS);
         }
         break;
     case 3:
@@ -501,7 +501,7 @@ void TBoss3Volopt::dispatch_mode() {
             boss3_volopt_seq4_camera_target.x = 0.0f;
             boss3_volopt_seq4_camera_target.y = camera->target_y;
             boss3_volopt_seq4_camera_target.z = camera->target_z;
-            request_follow_camera_offsets(&boss3_volopt_seq4_camera_position, &boss3_volopt_seq4_camera_target, 0xFFFF);
+            request_follow_camera_offsets(&boss3_volopt_seq4_camera_position, &boss3_volopt_seq4_camera_target, CAMERA_ALL_VIEWS);
         }
         break;
     case 5:

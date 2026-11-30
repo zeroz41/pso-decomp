@@ -21,8 +21,9 @@ const s32 floor_destination_text_id_table[AREA_COUNT] = {
 };
 
 const char *get_floor_destination_name(u32 area) {
-    if ((area == 0xB) && (game_difficulty_selection >= 3)) {
-        area = 0xE;
+    // On Ultimate the Dragon's floor is named like Dark Falz's: "????".
+    if ((area == AREA_DRAGON) && (game_difficulty_selection >= 3)) {
+        area = AREA_DARK_FALZ;
     }
     return get_localized_text_entry(9, floor_destination_text_id_table[area]);
 }

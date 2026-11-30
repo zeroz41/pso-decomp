@@ -83,10 +83,13 @@ void begin_conversation_camera();
 // The pad button that turns the follow camera back behind client_id's player; which of
 // the two depends on that player's card flag 2.
 s32 get_camera_reset_button(s32 client_id);
+// client_id value that addresses the follow camera of every split-screen view.
+enum camera_view_client { CAMERA_ALL_VIEWS = 0xFFFF };
+
 // Eases the follow camera to these offsets from the player, turned by the player's
 // facing (the local player's, or client_id's in split screen).
 void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 client_id);
-// Hands the offsets to the follow camera of each view (client_id 0xFFFF: every view, each
+// Hands the offsets to the follow camera of each view (client_id CAMERA_ALL_VIEWS: every view, each
 // turned by its player's facing plus angle).
 void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle, u16 client_id);
 

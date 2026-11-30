@@ -14,6 +14,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/map/TSetManager.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -305,7 +306,7 @@ void EnemyStateRecord::copy_header(const EnemyStateRecord *source) {
 s32 TObjEnemy::exchange_object_state(EnemyStateRecord *record, s16 mode) {
     s16 index;
     index = this->set_index;
-    if ((index < 0) || (index > 0xB4F)) {
+    if ((index < 0) || (index > ENEMY_STATE_RECORD_COUNT - 1)) {
         return 0;
     }
     if (mode == 0) {

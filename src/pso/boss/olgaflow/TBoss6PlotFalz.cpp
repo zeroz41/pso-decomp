@@ -821,7 +821,7 @@ void TBoss6PlotFalz::refresh_players_equipment() {
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != 0) {
-            if (p->get_area() == 0x1f) {
+            if (p->get_area() == AREA_OLGA_FLOW) {
                 p->refresh_equipment_slot();
             }
         }
@@ -842,13 +842,13 @@ void place_players_in_warp_circle(void) {
     }
     for (i = 0; i < registered_player_count; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
-        if (p != NULL && p->get_area() == 0x1F) {
+        if (p != NULL && p->get_area() == AREA_OLGA_FLOW) {
             Vec pos = boss6_plot_falz_warp_circle_center;
             pos.x += 350.0f * sin_table_lookup(ang);
             pos.z += 350.0f * cos_table_lookup(ang);
             p->set_position_from(&pos);
             p->save_previous_position();
-            p->get_rotation()->y = ang + 0x8000;
+            p->get_rotation()->y = ang + ANGLE_DEGREES(180);
             p->refresh_equipment_slot();
             if (p->is_locally_controlled()) {
                 reset_cameras_to_actor(p, 0);

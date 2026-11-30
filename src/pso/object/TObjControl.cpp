@@ -54,6 +54,7 @@
 #include "pso/enemy/AreaSoundRemap.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/item/item_create.h"
+#include "pso/map/TSetManager.h"
 
 
 s32 area_random_seed;
@@ -83,7 +84,7 @@ void TObjCollidable::clear_shadow_flag() { this->m_flags &= 0xfffffbff; }
 int TObjEnemy::apply_player_54a00() { return unregister_object_by_id(); }
 
 s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
-    if (index > 0xB4F) {
+    if (index > ENEMY_STATE_RECORD_COUNT - 1) {
         return 0;
     }
     enemy_state_records[index].copy_header(record);

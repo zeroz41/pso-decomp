@@ -269,7 +269,7 @@ void TBoss4Type2::run_task() {
     {
         Vec a = boss4_type2_follow_camera_offset_a;
         Vec b = boss4_type2_follow_camera_offset_b;
-        request_follow_camera_offsets(&a, &b, 0xFFFF);
+        request_follow_camera_offsets(&a, &b, CAMERA_ALL_VIEWS);
     }
     if ((texture_scroll += 0.022222223f) >= 1.0f) {
         texture_scroll -= 1.0f;

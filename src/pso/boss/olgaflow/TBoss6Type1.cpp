@@ -1693,7 +1693,7 @@ void TBoss6Type1::update_action_camera() {
         }
         break;
     default:
-        request_jittered_camera(NULL, NULL, 0xFFFF);
+        request_jittered_camera(NULL, NULL, CAMERA_ALL_VIEWS);
         break;
     }
 }
@@ -1770,18 +1770,18 @@ void TBoss6Type1::request_laser_camera() {
         target.y += t * boss6_type1_laser_camera_target_shift.y;
         target.z += t * boss6_type1_laser_camera_target_shift.z;
     }
-    request_jittered_camera(&eye, &target, 0xFFFF);
+    request_jittered_camera(&eye, &target, CAMERA_ALL_VIEWS);
 }
 
 void TBoss6Type1::request_tail_attack_camera() {
     fire_at_all_players(0.0f);
 }
 void TBoss6Type1::request_top_jittered_camera() {
-    request_jittered_camera(&boss6_type1_top_camera_eye, &boss6_type1_top_camera_target, 0xFFFF);
+    request_jittered_camera(&boss6_type1_top_camera_eye, &boss6_type1_top_camera_target, CAMERA_ALL_VIEWS);
 }
 
 void TBoss6Type1::request_default_jittered_camera() {
-    request_jittered_camera(&boss6_type1_default_camera_eye, &boss6_type1_default_camera_target, 0xFFFF);
+    request_jittered_camera(&boss6_type1_default_camera_eye, &boss6_type1_default_camera_target, CAMERA_ALL_VIEWS);
 }
 void TBoss6Type1::request_jittered_camera(const Vec *eye, const Vec *target, u16 client_id) {
     f32 dist;

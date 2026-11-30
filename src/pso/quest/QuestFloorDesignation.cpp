@@ -350,13 +350,13 @@ void open_session(const char *path) {
 void TLobby::init_id_tables() {
     s32 i;
     s32 n = 0;
-    for (i = 0; i < 0xBA0; i++) {
-        s16 v = n + 0x100;
+    for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
+        s16 v = n + 256;
         n++;
         quest_object_entries[i].drop_id_base = v;
     }
-    for (i = 0; i < 0xB50; i++) {
-        s16 v = n + 0x100;
+    for (i = 0; i < ENEMY_STATE_RECORD_COUNT; i++) {
+        s16 v = n + 256;
         n++;
         enemy_state_records[i].drop_id = v;
     }

@@ -38,6 +38,7 @@
 #include "pso/map/FloorPopulation.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/map/TSetManager.h"
 
 
 
@@ -1133,7 +1134,7 @@ s32 TObjCollidable::access_object_saved_state(QuestObjectEntry *saved_state, s16
         return 0;
     }
     index = entry->placement.set_index;
-    if (index < 0 || index > 0xB9F) {
+    if (index < 0 || index > SET_OBJECT_ROW_COUNT - 1) {
         return 0;
     }
     if (load == 0) {

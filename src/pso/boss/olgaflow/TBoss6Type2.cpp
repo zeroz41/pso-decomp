@@ -1655,7 +1655,7 @@ void TBoss6Type2::init_range() {
 }
 
 void TBoss6Type2::request_default_follow_camera() {
-    request_follow_camera_offsets(&boss6_type2_follow_camera_position, &boss6_type2_follow_camera_target, 0xFFFFU);
+    request_follow_camera_offsets(&boss6_type2_follow_camera_position, &boss6_type2_follow_camera_target, CAMERA_ALL_VIEWS);
 }
 
 void TBoss6Type2::drop_random_rocks(s32 force) {

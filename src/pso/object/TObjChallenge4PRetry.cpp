@@ -55,7 +55,7 @@ s32 init_jungle_area(void) {
     TLobby::create_tasks();
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (((s32)get_current_floor_area())) {
-        case 0x17:
+        case AREA_CENTRAL_CONTROL_AREA:
             set_story_flag_or_send_quest_flag(0x51);
             break;
         }

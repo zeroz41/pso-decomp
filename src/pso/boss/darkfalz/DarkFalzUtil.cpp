@@ -8,6 +8,7 @@
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/boss/darkfalz/TBoss4Type3.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/map/FloorArea.h"
 #include "pso/object/base/EntityId.h"
 
 // Its own TU: the u32-to-float bias double and the 1/32768 scale are pooled again here, after
@@ -90,7 +91,7 @@ s32 is_player_in_boss_area(u16 id) {
     TObjPlayer *p;
     if (id != NO_ENTITY_ID) {
         p = get_player_by_client_id(id);
-        if (p != 0 && !(p->actorFlags & 0x2000800) && p->get_area() == 0xE) {
+        if (p != 0 && !(p->actorFlags & 0x2000800) && p->get_area() == AREA_DARK_FALZ) {
             return 1;
         }
     }

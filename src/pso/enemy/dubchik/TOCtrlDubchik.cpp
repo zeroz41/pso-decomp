@@ -301,7 +301,7 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     spawn_particle_effect(&position, 0x45);
     spawn_particle_effect(&position, 0x46);
     area = get_current_floor_area();
-    if (area >= 0x17 || area < 0x13) {
+    if (area >= AREA_CENTRAL_CONTROL_AREA || area < AREA_VR_TEMPLE_ALPHA) {
         play_sound_effect(0x4003AD16, &position, 0, 0);
     }
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {

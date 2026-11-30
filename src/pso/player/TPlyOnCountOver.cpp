@@ -287,7 +287,7 @@ void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
 void PlayerScaleState::update_camera() {
   camera.position.set(0.0f, 0.6f * (25.43f * get_scalar()), 45.42f * get_scalar());
   camera.target.set(0.0f, 19.8f * get_scalar(), -5.0f);
-  request_follow_camera_offsets(camera.target.get(), camera.position.get(), 0xFFFF);
+  request_follow_camera_offsets(camera.target.get(), camera.position.get(), CAMERA_ALL_VIEWS);
 }
 
 

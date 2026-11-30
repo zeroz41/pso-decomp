@@ -763,7 +763,7 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
         return 0;
     }
     filename = t3[entities].enemy_set_name;
-    if (area == 0 || area == 0x12) {
+    if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         switch (get_game_play_mode()) {
         case 0:
             replace_file_extension(buf, (char *)filename, "e.dat");

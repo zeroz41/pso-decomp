@@ -61,6 +61,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/map/FloorArea.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -608,7 +609,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
     pop_matrix();
     for (p = 0; p < registered_player_count; p++) {
         pl = TObjPlayer::get_player_data(p);
-        if (pl != NULL && pl->get_area() == 0xE) {
+        if (pl != NULL && pl->get_area() == AREA_DARK_FALZ) {
             Vec pos = *pl->get_position_ptr();
             Vec d;
             Vec q;

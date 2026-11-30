@@ -51,7 +51,10 @@ struct GuildCardNote {
 struct GuildCardSlotBase : public GuildCardEntry {
 };
 
-// One card of the guild card file list (0xD2 of them): the card and the note written on it.
+// Number of cards in the guild card file list.
+enum guild_card_slot_count { GUILD_CARD_SLOT_COUNT = 210 };
+
+// One card of the guild card file list: the card and the note written on it.
 struct GuildCardSlot : public GuildCardSlotBase {
     u8 pad_90;
     u8 pad_91;

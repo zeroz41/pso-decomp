@@ -4,7 +4,7 @@
 #include "types.h"
 #include <stddef.h>
 
-// One set entry's enemy state as the lobby keeps it (TSetManager allocates 0xB50 of them): what
+// One set entry's enemy state as the lobby keeps it (TSetManager allocates ENEMY_STATE_RECORD_COUNT of them): what
 // TObjEnemy::exchange_object_state copies out (mode 1) or stores (mode 0), what send_6x0A_enemy_state
 // sends and what apply_enemy_state applies.
 struct EnemyStateRecord {

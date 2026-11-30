@@ -9,7 +9,7 @@
 struct GuildCardList {
     GuildCardList();
     u8 pad_0[0xC0];
-    GuildCardSlot entries[0xD2];
+    GuildCardSlot entries[GUILD_CARD_SLOT_COUNT];
 };
 
 struct GuildCardTags {

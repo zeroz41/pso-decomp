@@ -33,7 +33,9 @@ void handle_6x5F_drop_item(G_DropItem_DC_6x5F *pkt);
 void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6x60 *req);
 void handle_6x62(void);
 void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_6xA2 *request);
-void process_enemy_drop_request(s32 area, s16 source, int client, s16 room, int slot, f32 x, f32 z);
+// rt_index of a drop request that comes from a box rather than an enemy.
+enum drop_rt_index { RT_INDEX_BOX = 48 };
+void process_enemy_drop_request(s32 rt_index, s16 source, int client, s16 room, int slot, f32 x, f32 z);
 void drop_item_from_source(s16 source, int client, s16 room, int slot, f32 x, f32 z);
 void reset_item_id_counters();
 

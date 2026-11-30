@@ -4450,7 +4450,7 @@ void qst_op_pcam_param(u8 regs) {
     b.x = qst_registers[i++].i;
     b.y = qst_registers[i++].i;
     b.z = qst_registers[i].i;
-    request_follow_camera_offsets(&a, &b, 0xFFFF);
+    request_follow_camera_offsets(&a, &b, CAMERA_ALL_VIEWS);
 }
 
 void qst_op_clear_mainwarp_all() { clear_enabled_main_warps(); }
