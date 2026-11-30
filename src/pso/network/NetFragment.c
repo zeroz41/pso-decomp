@@ -280,19 +280,19 @@ NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len
     cnt = *nfrags;
     while (f != 0 && cnt > 0) {
         if (i == 0) {
-            NetMemcpy(&pkt->fragments[0].buffer, &f->data, 8);
+            NetMemcpy(&pkt->fragments[0].buffer, &f->data, sizeof(NetBufferRef));
             pkt->fragment_count = 1;
             i++;
             pkt->total_bytes = node->hdr_len;
             pkt->fragments[0].length = node->hdr_len;
-            NetMemcpy(&second->buffer, &f->data, 8);
+            NetMemcpy(&second->buffer, &f->data, sizeof(NetBufferRef));
             pkt->fragment_count += 1;
             pkt->total_bytes += f->len;
             second->length = f->len;
             slot = 2;
             netbuf_ref_advance(&second->buffer, node->hdr_len);
         } else {
-            NetMemcpy(&pkt->fragments[slot].buffer, &f->data, 8);
+            NetMemcpy(&pkt->fragments[slot].buffer, &f->data, sizeof(NetBufferRef));
             pkt->fragment_count += 1;
             pkt->total_bytes += f->len;
             pkt->fragments[i].length = f->len;

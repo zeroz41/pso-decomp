@@ -50,7 +50,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
             reply->fragments[i].length = from->length;
             buf = &from->buffer;
             from--;
-            NetMemcpy(&reply->fragments[i].buffer, buf, 8);
+            NetMemcpy(&reply->fragments[i].buffer, buf, sizeof(NetBufferRef));
         }
         r = icmp6_send_echo_reply(0x81, 0, dst, src, reply, iface);
         release_entry(reply);

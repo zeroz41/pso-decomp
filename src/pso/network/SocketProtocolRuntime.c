@@ -56,9 +56,9 @@ s32 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpComple
     do {
         m = (s32)(self->rcv_count > self->rcv_want ? self->rcv_want : self->rcv_count);
         self->rcv_done = m;
-        NetMemcpy(&src, &self->rcv_buf, 8);
+        NetMemcpy(&src, &self->rcv_buf, sizeof(NetBufferRef));
         netbuf_ref_advance(&src, self->rcv_head);
-        NetMemcpy(&dst, &self->rcv_user, 8);
+        NetMemcpy(&dst, &self->rcv_user, sizeof(NetBufferRef));
         if (self->rcv_head + m > self->rcv_bufsize) {
             k = self->rcv_bufsize - self->rcv_head;
             netbuf_copy_by_ref(&dst, &src, k);
@@ -66,7 +66,7 @@ s32 tcp_user_receive(TcpTcb *self, NetBufferRef *destination, u32 len, TcpComple
             m -= k;
             self->rcv_count -= k;
             self->rcv_head = 0;
-            NetMemcpy(&src, &self->rcv_buf, 8);
+            NetMemcpy(&src, &self->rcv_buf, sizeof(NetBufferRef));
         }
         netbuf_copy_by_ref(&dst, &src, m);
         self->rcv_count -= m;
@@ -147,9 +147,9 @@ s32 tcp_append_rcvbuf(NetPacket *pkt, u16 x, TcpTcb *self)
             return 0;
         }
         if (self->rcv_user.kind) {
-            NetMemcpy(&dst, &self->rcv_user, 8);
+            NetMemcpy(&dst, &self->rcv_user, sizeof(NetBufferRef));
             while (i < pkt->fragment_count) {
-                NetMemcpy(&src, &pkt->fragments[i].buffer, 8);
+                NetMemcpy(&src, &pkt->fragments[i].buffer, sizeof(NetBufferRef));
                 if (rem != 0) {
                     netbuf_ref_advance(&src, rem);
                 }
@@ -188,7 +188,7 @@ s32 tcp_append_rcvbuf(NetPacket *pkt, u16 x, TcpTcb *self)
                     if (!self->rcv_user.kind) {
                         goto zero;
                     }
-                    NetMemcpy(&dst, &self->rcv_user, 8);
+                    NetMemcpy(&dst, &self->rcv_user, sizeof(NetBufferRef));
                     if (i < pkt->fragment_count) {
                         continue;
                     }
@@ -223,10 +223,10 @@ s32 tcp_append_rcvbuf(NetPacket *pkt, u16 x, TcpTcb *self)
             goto fin;
         }
 zero:
-        NetMemcpy(&dst, &self->rcv_buf, 8);
+        NetMemcpy(&dst, &self->rcv_buf, sizeof(NetBufferRef));
         netbuf_ref_advance(&dst, self->rcv_tail);
         while (i < pkt->fragment_count) {
-            NetMemcpy(&src, &pkt->fragments[i].buffer, 8);
+            NetMemcpy(&src, &pkt->fragments[i].buffer, sizeof(NetBufferRef));
             if (rem != 0) {
                 netbuf_ref_advance(&src, rem);
             }
@@ -238,7 +238,7 @@ zero:
             self->rcv_count += n;
             if (self->rcv_tail + n >= self->rcv_bufsize) {
                 netbuf_copy_by_ref(&dst, &src, self->rcv_bufsize - self->rcv_tail);
-                NetMemcpy(&dst, &self->rcv_buf, 8);
+                NetMemcpy(&dst, &self->rcv_buf, sizeof(NetBufferRef));
                 netbuf_ref_advance(&src, self->rcv_bufsize - self->rcv_tail);
                 n -= self->rcv_bufsize - self->rcv_tail;
                 self->rcv_tail = 0;
@@ -361,10 +361,10 @@ s32 tcp_reass(NetPacket *pkt, u16 x, TcpTcb *o, TcpHdr *th) {
     if (pos > o->rcv_bufsize) {
         pos -= o->rcv_bufsize;
     }
-    NetMemcpy(&dst, &o->rcv_buf, 8);
+    NetMemcpy(&dst, &o->rcv_buf, sizeof(NetBufferRef));
     netbuf_ref_advance(&dst, pos);
     for (; i < pkt->fragment_count; i++) {
-        NetMemcpy(&src, &pkt->fragments[i].buffer, 8);
+        NetMemcpy(&src, &pkt->fragments[i].buffer, sizeof(NetBufferRef));
         if (skip != 0) {
             netbuf_ref_advance(&src, skip);
         }
@@ -374,7 +374,7 @@ s32 tcp_reass(NetPacket *pkt, u16 x, TcpTcb *o, TcpHdr *th) {
         total += n;
         if (pos + n >= o->rcv_bufsize) {
             netbuf_copy_by_ref(&dst, &src, o->rcv_bufsize - pos);
-            NetMemcpy(&dst, &o->rcv_buf, 8);
+            NetMemcpy(&dst, &o->rcv_buf, sizeof(NetBufferRef));
             netbuf_ref_advance(&src, o->rcv_bufsize - pos);
             n -= o->rcv_bufsize - pos;
         }
@@ -552,7 +552,7 @@ s32 tcp_drop_acked_data(u32 acknowledged, TcpTcb *control) {
         request_ref.kind = 1;
         if (acknowledged != 0 && control->snd_count != 0) {
             set_value_and_enable(&request_ref, &request);
-            NetMemcpy(&cursor, &control->snd_buf, 8);
+            NetMemcpy(&cursor, &control->snd_buf, sizeof(NetBufferRef));
             if ((s32)control->snd_head != 0) {
                 netbuf_ref_advance(&cursor, control->snd_head * sizeof(request));
             }
@@ -574,7 +574,7 @@ s32 tcp_drop_acked_data(u32 acknowledged, TcpTcb *control) {
                 complete_request_callback(ack.handle, request.callback, 0, &request);
                 // Completion can reenter the socket and move the head of its send queue.
                 ring.read_index = control->snd_head;
-                NetMemcpy(&cursor, &control->snd_buf, 8);
+                NetMemcpy(&cursor, &control->snd_buf, sizeof(NetBufferRef));
                 if ((s32)ring.read_index != 0) {
                     netbuf_ref_advance(&cursor, ring.read_index * sizeof(request));
                 }
@@ -889,19 +889,19 @@ s32 tcp_gather_send_data(u32 offset, u32 length, NetPacket *packet, TcpTcb *cont
         if (ring_position < control->snd_bufsize) {
             if (control->snd_head + control->snd_count <= control->snd_bufsize) {
                 packet->fragment_count++;
-                NetMemcpy(&output_tail->buffer, &control->snd_buf, 8);
+                NetMemcpy(&output_tail->buffer, &control->snd_buf, sizeof(NetBufferRef));
                 netbuf_ref_advance(&output_tail->buffer, ring_position);
                 output_tail->length = control->snd_count - ring_offset;
             } else {
                 packet->fragment_count += 2;
-                NetMemcpy(&output_tail->buffer, &control->snd_buf, 8);
-                NetMemcpy(&output_tail[1].buffer, &control->snd_buf, 8);
+                NetMemcpy(&output_tail->buffer, &control->snd_buf, sizeof(NetBufferRef));
+                NetMemcpy(&output_tail[1].buffer, &control->snd_buf, sizeof(NetBufferRef));
                 netbuf_ref_advance(&output_tail[1].buffer, ring_position);
                 output_tail->length = control->snd_count - ring_offset - (output_tail[1].length = control->snd_bufsize - ring_position);
             }
         } else {
             packet->fragment_count++;
-            NetMemcpy(&output_tail->buffer, &control->snd_buf, 8);
+            NetMemcpy(&output_tail->buffer, &control->snd_buf, sizeof(NetBufferRef));
             netbuf_ref_advance(&output_tail->buffer, ring_position - control->snd_bufsize);
             output_tail->length = control->snd_count - ring_offset;
         }
