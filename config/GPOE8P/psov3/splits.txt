@@ -1437,7 +1437,7 @@ pso/enemy/flower/TObjEneRe2FlowerStates.cpp:
 	.sdata2     start:0x805D9FC8 end:0x805DA000
 
 pso/enemy/flower/FlowerRe2Data.cpp:
-	.rodata     start:0x8043BA68 end:0x8043BBD0
+	.rodata     start:0x8043BA68 end:0x8043BBCC
 
 pso/enemy/flower/TObjEneRe2Flower.cpp:
 	.text       start:0x800C3088 end:0x800C45AC
