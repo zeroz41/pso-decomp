@@ -175,7 +175,7 @@ struct TObjPlayer : public TObjChara {
     virtual void reset_pose();
     s8 get_class_index();
     s32 can_use_more_materials_for_class();
-    virtual void get_pos(saddr out);
+    virtual void get_pos(Vec *out);
     virtual void apply_switch_attack();
     virtual void enemy_spawn_jellen_effect();
     virtual void trigger_switch_attack();
@@ -864,7 +864,7 @@ struct TObjPlayer : public TObjChara {
     TPlyDispConfigSmth *refresh_effect();
     void update_ground_contact();
     s32 check_actor_blocking_move();
-    saddr resolve_move_collision();
+    s32 resolve_move_collision();
     void rewind_position_history();
     s32 is_matching_id(s16 action);
     static s16 add_stat_clamped(s32 amount, s16 *stat, s16 max);

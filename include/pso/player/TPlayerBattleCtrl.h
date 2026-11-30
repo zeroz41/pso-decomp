@@ -114,7 +114,7 @@ void copy_battle_ranking(BattleRanking *dst, BattleRanking *src);
 extern BattleRanking duel_result_table[4];
 
 // Plays the result jingle and shows the duel result window for duration frames.
-void play_duel_result_stream(const char *file, saddr duration);
+void play_duel_result_stream(const char *file, s32 duration);
 
 extern s32 battle_ctrl_default_value;
 

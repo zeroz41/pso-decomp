@@ -45,11 +45,11 @@ void PhotonBlastGauge::set_section_index(s16 count) {
     target_count = clamped;
 }
 
-void handle_6x3B_clear_temporary_photon_blast_state_flags(saddr src) {
+void handle_6x3B_clear_temporary_photon_blast_state_flags(G_ClearTemporaryPhotonBlastStateFlags_6x3B *src) {
     G_ClearTemporaryPhotonBlastStateFlags_6x3B pkt;
     TObjPlayer *player;
     pkt.init();
-    pkt = *(const G_ClearTemporaryPhotonBlastStateFlags_6x3B *)src;
+    pkt = *src;
     bswap_g_client_id_header(&pkt.header);
     if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);
@@ -71,11 +71,11 @@ void PhotonBlastGauge::reinit_photon_blast_gauge() {
     pkt.send();
 }
 
-void handle_6x3A_clear_photon_blast_ready_flag(saddr src) {
+void handle_6x3A_clear_photon_blast_ready_flag(G_ClearPhotonBlastReadyFlag_6x3A *src) {
     G_ClearPhotonBlastReadyFlag_6x3A pkt;
     TObjPlayer *player;
     pkt.init();
-    pkt = *(const G_ClearPhotonBlastReadyFlag_6x3A *)src;
+    pkt = *src;
     bswap_g_client_id_header(&pkt.header);
     if (validate_6x3A_clear_photon_blast_ready_flag(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);
@@ -95,13 +95,13 @@ void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     }
 }
 
-void handle_6x39_set_photon_blast_ready_flag(saddr src) {
+void handle_6x39_set_photon_blast_ready_flag(G_SetPhotonBlastReadyFlag_6x39 *src) {
     G_SetPhotonBlastReadyFlag_6x39 pkt;
     s32 player_floor;
     TObjPlayer *player;
     s32 v;
     pkt.init();
-    pkt = *(const G_SetPhotonBlastReadyFlag_6x39 *)src;
+    pkt = *src;
     bswap_g_client_id_header(&pkt.header);
     if (validate_6x39_set_photon_blast_ready_flag(&pkt.header)) {
         player = get_player_by_client_id(pkt.header.client_id);

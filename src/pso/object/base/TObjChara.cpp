@@ -450,8 +450,8 @@ Vec *VecCopy(Vec* dst, const Vec* src) {
 }
 
 #pragma pop
-void TObjChara::get_pos(saddr out) {
-    VecCopy((Vec *)out, &this->body_center);
+void TObjChara::get_pos(Vec *out) {
+    VecCopy(out, &this->body_center);
 }
 
 #pragma push

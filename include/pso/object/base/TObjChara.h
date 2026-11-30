@@ -186,7 +186,7 @@ public:
     virtual void get_anim_node_position(s32 node, Vec *out);
     virtual u32 vfunc_66(s32 attach_slot);
     virtual int deliver_attack_hits(f32 damage_scale);
-    virtual void get_pos(saddr out);
+    virtual void get_pos(Vec *out);
     virtual void apply_switch_attack();
     virtual void enemy_spawn_jellen_effect();
     virtual void trigger_switch_attack();

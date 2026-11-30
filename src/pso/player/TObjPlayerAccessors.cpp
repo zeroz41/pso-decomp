@@ -69,8 +69,8 @@
 
 
 
-void TObjPlayer::get_pos(saddr out) {
-    this->get_anim_node_position(0x3A, (Vec *)out);
+void TObjPlayer::get_pos(Vec *out) {
+    this->get_anim_node_position(0x3A, out);
 }
 
 void TObjPlayer::spend_photon_blast_charge(f32 charge) { photon_blast_gauge.subtract_photon_blast_charge(charge); }
