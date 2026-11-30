@@ -101,7 +101,8 @@ s32 TWindowSubTechnique::lookup_technique(s32 technique, s32 client) {
     }
     return player->can_use_palette_action(3, technique);
 }
-// CodeWarrior: the original passes the technique id to these four callees as a short.
+// The technique id reaches the name lookup and the three menu entries as a short (CodeWarrior: the original
+// declares those callees with a short id).
 #ifdef __MWERKS__
 extern "C" {
 s32 add_text_entry__11TWindowMenuFPCclll(saddr, const char *, s32, s16, s32);
@@ -127,18 +128,19 @@ void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
 #else
 void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
     TWindowMenu *menu = (TWindowMenu *)list;
+    s16 technique = id;
     const char *technique_name;
 
-    technique_name = get_technique_name(id);
+    technique_name = get_technique_name(technique);
     if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
-        add_gray_text_entry(menu, technique_name, 6, id);
+        add_gray_text_entry(menu, technique_name, 6, technique);
         return;
     }
     if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
-        menu->add_text_entry(technique_name, 0x16, id, 0xFFFD3901);
+        menu->add_text_entry(technique_name, 0x16, technique, 0xFFFD3901);
         return;
     }
-    menu->add_text_entry(technique_name, 6, id);
+    menu->add_text_entry(technique_name, 6, technique);
 }
 #endif
 #pragma fp_contract on
