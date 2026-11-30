@@ -57,10 +57,10 @@ void TWindowSubComCardList::refresh_page() {
         if (index >= (s32)this->card_count) {
             break;
         }
-        if (this->cards != 0) {
-            card = (GuildCardEntry *)(this->cards + index * 0x90);
-        } else if (this->card_slots != 0) {
-            card = (GuildCardEntry *)(this->card_slots + index * 0x100);
+        if (this->cards != NULL) {
+            card = &this->cards[index];
+        } else if (this->card_slots != NULL) {
+            card = &this->card_slots[index];
         } else {
             return;
         }
@@ -82,9 +82,9 @@ void TWindowSubComCardList::refresh_page() {
     }
 }
 
-TWindowSubComCardList *TWindowSubComCard::create_card_list(const NJS_POINT2 *position, s32 card_slot, s32 count, s32 empty_message) {
+TWindowSubComCardList *TWindowSubComCard::create_card_list(const NJS_POINT2 *position, GuildCardEntry *cards, s32 count, s32 empty_message) {
     set_window_menu_rows(7);
-    return new TWindowSubComCardList(position, card_slot, count, empty_message);
+    return new TWindowSubComCardList(position, cards, count, empty_message);
 }
 
 TWindowSubComCardList *TWindowSubComCard::create_all_cards_list(const NJS_POINT2 *position) {
@@ -136,8 +136,8 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position) : TWind
         n = 1;
     }
     storage = new PageIndicator(0, (s8)n, local_client_id);
-    cards = 0;
-    card_slots = (uaddr)TWindowSubComCard::get_card_entry(0);
+    cards = NULL;
+    card_slots = TWindowSubComCard::get_card_entry(0);
     card_count = 0xD2;
     empty_message = 0;
     set_flag70_bit100();
@@ -147,16 +147,16 @@ TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position) : TWind
     set_scroll_target(223.0f, 184.0f);
 }
 
-TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position, saddr card_slot, s32 card_count, s32 empty_message) : TWindowMenu(7, 4, position) {
+TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position, GuildCardEntry *cards, s32 card_count, s32 empty_message) : TWindowMenu(7, 4, position) {
     s32 n;
     m_name = class_name;
-    n = round_away_from_zero((f32)TWindowSubComCard::count_leading_active((GuildCardEntry *)card_slot, card_count) / 7.0f);
+    n = round_away_from_zero((f32)TWindowSubComCard::count_leading_active(cards, card_count) / 7.0f);
     if (n <= 0) {
         n = 1;
     }
     storage = new PageIndicator(0, (s8)n, local_client_id);
-    cards = card_slot;
-    card_slots = 0;
+    this->cards = cards;
+    card_slots = NULL;
     this->card_count = card_count;
     this->empty_message = empty_message;
     set_flag70_bit100();

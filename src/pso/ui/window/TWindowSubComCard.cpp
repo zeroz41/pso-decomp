@@ -1491,25 +1491,25 @@ TKeyBoardControl *TWindowSubComCard::create_keyboard(s32 card_index) {
 }
 
 void TWindowSubComCard::update_display_value(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected) {
-    saddr card_entry;
+    GuildCardSlot *cards;
     s32 selected_value;
 
-    card_entry = reinterpret_cast<saddr>(TWindowSubComCard::get_card_entry(0));
+    cards = TWindowSubComCard::get_card_entry(0);
     if (list_window != NULL && card_window != NULL) {
         selected_value = list_window->get_selected_value();
         if (selected_value != *last_selected) {
             *last_selected = selected_value;
-            card_window->set_display_value(selected_value, card_entry);
+            card_window->set_display_value(selected_value, cards);
         }
     }
 }
 
 void TWindowSubComCard::update_selection(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected) {
-    s32 card_slot = TWindowSubComCard::get_card_slot(0);
-    TWindowSubComCard::update_selection(list_window, card_window, last_selected, card_slot);
+    GuildCardEntry *cards = TWindowSubComCard::get_card_slot(0);
+    TWindowSubComCard::update_selection(list_window, card_window, last_selected, cards);
 }
 
-void TWindowSubComCard::update_selection(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected, s32 cards) {
+void TWindowSubComCard::update_selection(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected, GuildCardEntry *cards) {
     s32 selected_value;
 
     if (list_window != NULL && card_window != NULL) {
@@ -1575,19 +1575,19 @@ void TWindowSubComCard::send_find_user_for_selected_card() {
 }
 TWindowSubComCardList *TWindowSubComCard::send_cmd_133() { return create_all_cards_list(get_window_layout_position(133)); }
 TWindowSubComCardList *TWindowSubComCard::init_layout() {
-    s32 card_slot;
+    GuildCardEntry *cards;
 
-    card_slot = TWindowSubComCard::get_card_slot(0);
-    return TWindowSubComCard::create_card_list(get_window_layout_position(0x91), card_slot, 0x1C, 1);
+    cards = TWindowSubComCard::get_card_slot(0);
+    return TWindowSubComCard::create_card_list(get_window_layout_position(0x91), cards, 0x1C, 1);
 }
 TWindowComCard *TWindowSubComCard::send_command(s32 index) {
     return TWindowComCard::create(get_window_layout_position(0x86), index);
 }
 TWindowComCard *TWindowSubComCard::apply_selection(s32 index) {
-    s32 card_slot;
+    GuildCardEntry *cards;
 
-    card_slot = TWindowSubComCard::get_card_slot(0);
-    return TWindowComCard::create_for_card(get_window_layout_position(0x92), index, card_slot);
+    cards = TWindowSubComCard::get_card_slot(0);
+    return TWindowComCard::create_for_card(get_window_layout_position(0x92), index, cards);
 }
 
 const char *TWindowSubComCard::get_message_10(s32 index) { return TWindowSubStatusDisp::get_message_10(index + 0xa6); }

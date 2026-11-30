@@ -123,25 +123,25 @@ TWindowComCard *TWindowComCard::create(const NJS_POINT2 *position, s32 index) {
     return new TWindowComCard(position, entry);
 }
 
-TWindowComCard *TWindowComCard::create_for_card(const NJS_POINT2 *position, s32 index, saddr records) {
+TWindowComCard *TWindowComCard::create_for_card(const NJS_POINT2 *position, s32 index, GuildCardEntry *cards) {
     if (index < 0) {
         return NULL;
     }
-    saddr data = records + index * 0x90;
-    return new TWindowComCard(position, (GuildCardEntry *)data);
+    GuildCardEntry *card = &cards[index];
+    return new TWindowComCard(position, card);
 }
 
-void TWindowComCard::set_display_value(s32 card_index, s32 cards) {
-    saddr temp = cards + (card_index << 8);
-    if (temp != 0) {
-        update_com_card_display(&entry_list, (GuildCardEntry *)temp);
+void TWindowComCard::set_display_value(s32 card_index, GuildCardSlot *cards) {
+    GuildCardSlot *card = &cards[card_index];
+    if (card != NULL) {
+        update_com_card_display(&entry_list, card);
     }
 }
 
-void TWindowComCard::set_display_entry(s32 card_index, s32 records) {
-    saddr temp = records + (card_index * 0x90);
-    if (temp != 0) {
-        update_com_card_display(&entry_list, (GuildCardEntry *)temp);
+void TWindowComCard::set_display_entry(s32 card_index, GuildCardEntry *cards) {
+    GuildCardEntry *card = &cards[card_index];
+    if (card != NULL) {
+        update_com_card_display(&entry_list, card);
     }
 }
 
