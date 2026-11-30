@@ -28,6 +28,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 // The original emits code in reverse definition order.
 #pragma defer_codegen on
@@ -238,13 +239,13 @@ void TPhotonGolla::collect_hit_targets() {
                     forward.z = 1.0f;
                     push_matrix_from(identity_matrix);
                     if (owner_object != NULL) {
-                        rotate_matrix_y(0, owner_object->rotation.y + 0x1555);
+                        rotate_matrix_y(0, owner_object->rotation.y + ANGLE_DEGREES(30));
                     }
                     rotate_vector_by_matrix(0, &forward, &left);
                     pop_matrices(1);
                     push_matrix_from(identity_matrix);
                     if (owner_object != NULL) {
-                        rotate_matrix_y(0, owner_object->rotation.y - 0x1555);
+                        rotate_matrix_y(0, owner_object->rotation.y - ANGLE_DEGREES(30));
                     }
                     rotate_vector_by_matrix(0, &forward, &right);
                     pop_matrices(1);

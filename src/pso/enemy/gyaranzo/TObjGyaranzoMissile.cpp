@@ -33,6 +33,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 
 CollisionBody gyaranzo_missile_collision_body_b = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8001, {0.0f, 0.0f, 0.0f}, 0.0f};
@@ -139,8 +140,8 @@ TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissile
     target_id = target;
     rotation.x = launch->rotation_x;
     rotation.y = launch->rotation_y;
-    wobble_phase = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
-    wobble_speed = (s32)(launch->wobble_speed * (0.5f * ((3.0517578e-05f * (f32)rand()) + 1.0f)));
+    wobble_phase = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+    wobble_speed = (s32)(launch->wobble_speed * (0.5f * (((1.0f / 32768.0f) * (f32)rand()) + 1.0f)));
     wobble_height = launch->wobble_height;
     room = owner->room;
     owner_id = owner->get_entity_id();

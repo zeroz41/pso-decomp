@@ -8,6 +8,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponYasminkov9000M::draw_held_model() {
     draw_weapon_model();
@@ -42,8 +43,8 @@ void TItemWeaponYasminkov9000M::update_weapon() {
         break;
     case 3:
         slide_state = 1;
-        yasminkov_9000m_eject_casing(&ejectors[0], 0x4000);
-        yasminkov_9000m_eject_casing(&ejectors[1], -0x4000);
+        yasminkov_9000m_eject_casing(&ejectors[0], ANGLE_DEGREES(90));
+        yasminkov_9000m_eject_casing(&ejectors[1], -ANGLE_DEGREES(90));
         break;
     }
 }
@@ -69,7 +70,7 @@ void TItemWeaponYasminkov9000M::yasminkov_9000m_eject_casing(Vec *pos, s32 angle
         dir.x = sin_table_lookup(a);
         dir.y = 1.0f;
         dir.z = cos_table_lookup(a);
-        angle[0] = 0x4000;
+        angle[0] = ANGLE_DEGREES(90);
         angle[1] = owner->rotation.y;
         angle[2] = 0;
         spawn_weapon_casing(tl_05, this, pos, &dir, angle);

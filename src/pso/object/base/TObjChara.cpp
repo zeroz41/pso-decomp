@@ -125,6 +125,7 @@
 #include "pso/player/LocalClientId.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/DebugFont.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -797,7 +798,7 @@ s32 select_destination_away_from(TObjChara *chara, Vec point) {
     VecCopy(&d, &point);
     subtract_vector(&d, &chara->body_center);
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x8000);
+    rotate_matrix_y(0, ANGLE_DEGREES(180));
     rotate_vector_by_matrix(0, &d, &d);
     pop_matrix();
     if ((1e-05f) < vec_squared_length(&d)) {
@@ -913,10 +914,10 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
     f32 dist_sq;
     s32 ang;
     dist_sq = horizontal_distance_squared(&this->body_center, &this->move_destination);
-    if ((dist_sq < (speed * speed)) || this->is_actor_cadence_frame(0x96)) {
-        v.x = v.y = (0.0f);
-        v.z = (1.0f);
-        ang = (s32) ((182.04445f) * ((3.6e+02f) * this->random_ratio()));
+    if ((dist_sq < (speed * speed)) || this->is_actor_cadence_frame(150)) {
+        v.x = v.y = 0.0f;
+        v.z = 1.0f;
+        ang = (s32) (DEGREES_TO_ANGLE * (360.0f * this->random_ratio()));
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, ang);
         rotate_vector_by_matrix(0, &v, &v);
@@ -3106,7 +3107,7 @@ void TObjEnemy::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
     rotate_matrix_z(0, rotationZ);
     rotate_matrix_x(0, rotationX);
     rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, -0x4000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(90));
     if (scale != NULL) {
         scale_matrix(0, scale->x, scale->z, 1.0f);
     }
@@ -3276,8 +3277,8 @@ void TObjChara::enemy_spawn_jellen_effect() {
     TParticleCtrl *oneshot_particle_emitter;
     rotation.y = 0;
     rotation.x = 0;
-    rotation.z = -0x8000;
-    oneshot_particle_emitter = create_oneshot_particle_emitter(&this->body_center, &rotation, 0x1FD, 0x50);
+    rotation.z = -ANGLE_DEGREES(180);
+    oneshot_particle_emitter = create_oneshot_particle_emitter(&this->body_center, &rotation, 509, 0x50);
     if (oneshot_particle_emitter != 0) {
         oneshot_particle_emitter->set_owner_id(get_entity_id());
     }
@@ -3297,8 +3298,8 @@ void TObjChara::enemy_spawn_zalure_effect() {
     TParticleCtrl *oneshot_particle_emitter;
     rotation.y = 0;
     rotation.x = 0;
-    rotation.z = -0x8000;
-    oneshot_particle_emitter = create_oneshot_particle_emitter(&this->body_center, &rotation, 0x1FE, 0x50);
+    rotation.z = -ANGLE_DEGREES(180);
+    oneshot_particle_emitter = create_oneshot_particle_emitter(&this->body_center, &rotation, 510, 0x50);
     if (oneshot_particle_emitter != 0) {
         oneshot_particle_emitter->set_owner_id(get_entity_id());
     }

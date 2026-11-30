@@ -9,6 +9,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponBelraCannon::emit_marker_effects() {
     Vec v;
@@ -55,8 +56,8 @@ TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, 
             flags = model->evalflags;
             if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
                 model->evalflags = flags & ~NJD_EVAL_UNIT_ANG;
-                model->ang[0] = -0x4000;
-                model->ang[2] = 0x8000;
+                model->ang[0] = -ANGLE_DEGREES(90);
+                model->ang[2] = ANGLE_DEGREES(180);
             }
         }
         particle_shot->spawn_slot_emitter(0xDD, 0);
@@ -73,8 +74,8 @@ TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const V
             u32 flags = model->evalflags;
             if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
                 model->evalflags = flags & ~NJD_EVAL_UNIT_ANG;
-                model->ang[0] = -0x4000;
-                model->ang[2] = 0x8000;
+                model->ang[0] = -ANGLE_DEGREES(90);
+                model->ang[2] = ANGLE_DEGREES(180);
             }
         }
     }

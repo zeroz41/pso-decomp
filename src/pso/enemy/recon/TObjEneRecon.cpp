@@ -55,6 +55,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
@@ -483,7 +484,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
             state_step = 2;
         } else {
             state_step = 0;
-            orbit_angle = rotation.y + 0x8000;
+            orbit_angle = rotation.y + ANGLE_DEGREES(180);
             orbit_step = 0;
             bob_phase = 0;
         }
@@ -491,7 +492,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
     case 3:
         if (current_target == NULL) {
             transition_enemy_state(5);
-        } else if (orbit_since_strike > 0x8000 || orbit_since_strike < -0x8000) {
+        } else if (orbit_since_strike > ANGLE_DEGREES(180) || orbit_since_strike < -ANGLE_DEGREES(180)) {
             select_next_target();
         } else if (orbit_since_bomb > 0x5000 || orbit_since_bomb < -0x5000) {
             retarget();
@@ -548,7 +549,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
             hover_height = approach_value(hover_height, destination.y + h);
             clamp_min_height();
             t = current_target;
-            rotation.y = 10430.38043493439 * atan2_float(t->position.x - position.x, t->position.z - position.z);
+            rotation.y = RADIANS_TO_ANGLE * atan2_float(t->position.x - position.x, t->position.z - position.z);
             check_collisions();
             spawn_trap_b();
         }
@@ -596,7 +597,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
             enemy_copy_target_destination();
             update_velocity();
             rotation.y = approach_angle_limited(rotation.y,
-                (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)),
+                (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
                 0x400);
             (state_timer)++;
             if (state_timer > 0xF) {
@@ -771,7 +772,7 @@ void TObjEneRecon::state_launch(s32 reason) {
         recon_flags |= 2;
         actorFlags |= 0x01000000;
         state_step = 0;
-        this->rotation.y = 10430.38043493439 * atan2_float(spawn_direction.x, spawn_direction.z);
+        this->rotation.y = RADIANS_TO_ANGLE * atan2_float(spawn_direction.x, spawn_direction.z);
         enemy_clear_target();
         break;
     case 3:

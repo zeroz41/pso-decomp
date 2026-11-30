@@ -77,6 +77,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -717,7 +718,7 @@ void TObjEneDellBiter::update_hidden_state(s32 reason) {
         if (update_linked_position(300.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            rotation.y = (s32) (10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+            rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
             if ((s32) run_type == 1) {
                 transition_enemy_state(3);
                 return;
@@ -939,8 +940,8 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
             this->enemy_copy_target_destination();
             this->update_velocity();
         }
-        rotation.y = approach_angle_limited(rotation.y, angle = (s32) (10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)), 0x300);
-        part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited((s32)rotation.y, (s32)part_rotation_x, angle, 0x200, 0x2000);
+        rotation.y = approach_angle_limited(rotation.y, angle = (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x300);
+        part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited((s32)rotation.y, (s32)part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
         delbiter_movement_parameters = dell_biter_movement_params;
         if (destination_distance <= (f32) delbiter_movement_parameters->attack_distance) {
             facing = (destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y));
@@ -1002,8 +1003,8 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
             }
-            rotation.y = approach_angle_limited(rotation.y, (10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
-            part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited((s32)rotation.y, (s32)part_rotation_x, (s32)rotation.y, 0x200, 0x2000);
+            rotation.y = approach_angle_limited(rotation.y, (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
+            part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited((s32)rotation.y, (s32)part_rotation_x, (s32)rotation.y, 0x200, ANGLE_DEGREES(45));
             this->check_collisions();
             break;
         case 1:
@@ -1101,7 +1102,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
     case 0:
         advance_animation();
         angle = rotation.y;
-        part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited(angle, (s32)part_rotation_x, angle, 0x200, 0x2000);
+        part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited(angle, (s32)part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
         switch (step) {
         case 0:
             if (is_passing_frame(11.0f)) {
@@ -1258,7 +1259,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
             if (select_farthest_visible_player() != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
-                target_angle = (s32) (u16) (s32) (10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+                target_angle = (s32) (u16) (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                 state_timer = 1;
             } else {
                 state_timer = 4;
@@ -1280,7 +1281,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
                         if (select_farthest_visible_player() != 0) {
                             this->enemy_copy_target_destination();
                             this->update_velocity();
-                            target_angle = (s32) (u16) (s32) (10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+                            target_angle = (s32) (u16) (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                             state_timer = 0;
                             this->requested_action = 1;
                         } else {

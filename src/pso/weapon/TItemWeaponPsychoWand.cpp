@@ -17,6 +17,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponPsychoWand::activate_effect(s32 effect) {
     if (owner != NULL && is_current_area_item_enabled()) {
@@ -103,8 +104,8 @@ void TItemWeaponPsychoWand::transform_model_node() {
 }
 
 void TItemWeaponPsychoWand::update_idle() {
-    ::add_angle_clamped(&rotation_z, 0x38E, 0x2AAA);
-    if (rotation_z == 0x2AAA) {
+    ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(5), ANGLE_DEGREES(60));
+    if (rotation_z == ANGLE_DEGREES(60)) {
         ::approach_value(&extension, 0.5f, 6.0f);
     }
 }
@@ -112,7 +113,7 @@ void TItemWeaponPsychoWand::update_idle() {
 void TItemWeaponPsychoWand::update_attack() {
     ::approach_value(&extension, -2.0f, 0.0f);
     if (0.0f == extension) {
-        ::add_angle_clamped(&rotation_z, -0x71C, 0);
+        ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(10), 0);
     }
 }
 

@@ -42,6 +42,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/render/TextureState.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 extern "C" const char rappy_variant_na_name[3] = "NA";
 
@@ -346,7 +347,7 @@ void TObjEneLappy::start_fleeing() {
     if (!(flags & LAPPY_FLEEING)) {
         this->lappy_flags = (flags | LAPPY_FLEEING);
         flee_turn_timer = 0;
-        this->flee_heading = (s32) (182.04445f * (360.0f * random_ratio()));
+        this->flee_heading = (s32) (DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     }
     this->mode = 1;
     this->move_phase = 3;
@@ -603,11 +604,11 @@ void TObjEneLappy::update_moving() {
             if (flags == 1U) {
                 enemy_set_heading_velocity(3.5f * movementParameters->move_speed, this, rotation.y);
                 flee_turn_timer++;
-                if (((f32)flee_turn_timer > 15.0f) && (find_nearest_visible_player(this, &probe, 300.0f) != 0xFFFFU) && (angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(probe.x, probe.z))) < 0xAAA)) {
+                if (((f32)flee_turn_timer > 15.0f) && (find_nearest_visible_player(this, &probe, 300.0f) != NO_ENTITY_ID) && (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(probe.x, probe.z))) < ANGLE_DEGREES(15))) {
                     if (random_ratio() >= 0.5f) {
-                        turn = -0x4000;
+                        turn = -ANGLE_DEGREES(90);
                     } else {
-                        turn = 0x4000;
+                        turn = ANGLE_DEGREES(90);
                     }
                     rotation.y = rotation.y + turn;
                     flee_turn_timer = 0;

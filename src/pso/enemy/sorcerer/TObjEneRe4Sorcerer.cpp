@@ -496,9 +496,9 @@ void TObjEneRe4Sorcerer::warp_around_target(f32 speed) {
     this->update_ground_contact();
     VecCopy(&this->prev_position, &this->position);
     this->update_collision_center();
-    this->rotation.y = this->warp_angle + 0x8000;
+    this->rotation.y = this->warp_angle + ANGLE_DEGREES(180);
     this->calc_orb_positions();
-    this->warp_angle += 0x2AAA;
+    this->warp_angle += ANGLE_DEGREES(60);
     this->transform_part_positions();
     for (i = 0; i < 2; i++) {
         bit = (TObjEneRe4Bit *)find_entity_by_id(this->bit_ids[i]);

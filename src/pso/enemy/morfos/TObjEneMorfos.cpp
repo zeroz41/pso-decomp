@@ -61,6 +61,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 // Written last function first: the unit is built with deferred code generation.
 #pragma defer_codegen on
@@ -279,14 +280,14 @@ f32 TObjEneMorfos::receive_physical_attack(TObjChara *attacker, f32 scale) {
     if (attacker != NULL) {
         VecCopy(&v, &attacker->body_center);
         subtract_vector(&v, &body_center);
-        d = angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+        d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
     } else {
         d = 0;
     }
     if (morfos_flags & 0x10) {
-        if (d < 0x4000) {
-            spawn_particle_effect(node_points, 0x214);
-            spawn_particle_effect(node_points, 0x21A);
+        if (d < ANGLE_DEGREES(90)) {
+            spawn_particle_effect(node_points, 532);
+            spawn_particle_effect(node_points, 538);
         } else {
             morfos_flags &= ~0x10;
             morfos_flags |= 0x20;
@@ -309,11 +310,11 @@ void TObjEneMorfos::run_hit_reaction() {
     if (pl != 0) {
         VecCopy(&v, &pl->body_center);
         subtract_vector(&v, &body_center);
-        d = angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+        d = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
     } else {
         d = 0;
     }
-    if (d < 0x4000) {
+    if (d < ANGLE_DEGREES(90)) {
         clear_attack_receipts();
         if (check_low_hp_trigger() == 0) {
             try_enter_low_hp_state();
@@ -411,8 +412,8 @@ s32 TObjEneMorfos::select_target_in_view() {
     f32 d;
     f32 best;
     best = 0.0f;
-    id = 0xFFFF;
-    cosLim = cos_table_lookup(0xAAA);
+    id = NO_ENTITY_ID;
+    cosLim = cos_table_lookup(ANGLE_DEGREES(15));
     dx = sin_table_lookup(rotation.y);
     dz = cos_table_lookup(rotation.y);
     n = TLobby::get_game_mode();
@@ -678,7 +679,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
         switch (counter) {
         case 0:
             if (this->enemy_has_live_target() != 0) {
-                target_angle = (s32) (u16) (s32) (10430.38043493439 * atan2_float((f32) (destination_direction.x), (f32) (destination_direction.z)));
+                target_angle = (s32) (u16) (s32) (RADIANS_TO_ANGLE * atan2_float((f32) (destination_direction.x), (f32) (destination_direction.z)));
             } else {
                 target_angle = (s32) this->rotation.y;
             }
@@ -698,7 +699,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
                     this->update_velocity();
                     counter = 3;
                 } else if (this->enemy_has_live_target() != 0) {
-                    target_angle = (s32) (u16) (s32) (10430.38043493439 * atan2_float((f32) (destination_direction.x), (f32) (destination_direction.z)));
+                    target_angle = (s32) (u16) (s32) (RADIANS_TO_ANGLE * atan2_float((f32) (destination_direction.x), (f32) (destination_direction.z)));
                 } else {
                     target_angle = (s32) this->rotation.y;
                 }
@@ -734,7 +735,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
         morfos_flags = (s32) (morfos_flags & 0xFFFFFFF8);
         this->set_next_mode(6);
         if (this->enemy_has_live_target() != 0) {
-            this->target_angle = (s32) (u16) ((s32) (10430.38043493439 * atan2_float(this->destination_direction.x, destination_direction.z)) + 0x8000);
+            this->target_angle = (s32) (u16) ((s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z)) + ANGLE_DEGREES(180));
             step = 0;
             this->counter = 0;
             this->requested_action = 0;
@@ -768,7 +769,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
         case 2:
             if (this->is_passing_frame(6.0f)) {
                 play_sound_effect(0x4003AD24, &position, 0, 0);
-                new TObjEneMorfosGroundShot(node_points, (u16)(this->target_angle + 0x8000), this);
+                new TObjEneMorfosGroundShot(node_points, (u16)(this->target_angle + ANGLE_DEGREES(180)), this);
                 step = 3;
             }
             break;
@@ -778,7 +779,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
                 this->counter = (this->counter + 1);
                 if (this->enemy_has_live_target() != 0) {
                     if ((s32) this->counter >= 2) {
-                        this->target_angle = (s32) (10430.38043493439 * atan2_float(this->destination_direction.x, destination_direction.z));
+                        this->target_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z));
                         step = 5;
                     } else {
                         this->requested_action = 0;
@@ -789,7 +790,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
                     if ((s32) this->counter >= 2) {
-                        this->target_angle = (s32) (10430.38043493439 * atan2_float(this->destination_direction.x, destination_direction.z));
+                        this->target_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z));
                         step = 5;
                         play_sound_effect(0x4003A528, &position, 0, 0);
                     } else {
@@ -798,7 +799,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
                         step_timer = 0;
                     }
                 } else {
-                    this->target_angle = (s32) (u16) (this->target_angle + 0x8000);
+                    this->target_angle = (s32) (u16) (this->target_angle + ANGLE_DEGREES(180));
                     step = 5;
                 }
             }
@@ -809,7 +810,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
                 if (this->enemy_has_live_target() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
-                    this->target_angle = (s32) (u16) ((s32) (10430.38043493439 * atan2_float(this->destination_direction.x, destination_direction.z)) + 0x8000);
+                    this->target_angle = (s32) (u16) ((s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z)) + ANGLE_DEGREES(180));
                     step = 0;
                     play_sound_effect(0x4003A528, &position, 0, 0);
                 } else {
@@ -883,7 +884,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
                     if (get_room() == pl->get_room()) {
                         enemy_copy_target_destination();
                         update_velocity();
-                        target_angle = (u16)((s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)) + 0x8000);
+                        target_angle = (u16)((s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)) + ANGLE_DEGREES(180));
                         if (check_value_in_range(old, rotation.y, target_angle)) {
                             rotation.y = target_angle;
                             step = 2;
@@ -908,7 +909,7 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         case 3:
             if (is_passing_frame(6.0f)) {
                 play_sound_effect(0x4003AD24, &position, 0, 0);
-                new TObjEneMorfosGroundShot(node_points, (u16)(rotation.y + 0x8000), this);
+                new TObjEneMorfosGroundShot(node_points, (u16)(rotation.y + ANGLE_DEGREES(180)), this);
                 step = 4;
             }
             break;
@@ -976,7 +977,7 @@ void TObjEneMorfos::state_attack(s32 ev) {
             if (enemy_validate_retained_target() != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
-                if (this->approach_value((s32) (10430.38043493439 * atan2_float(this->destination_direction.x, destination_direction.z)), morfos_param_table->attack_turn_step) != 0) {
+                if (this->approach_value((s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, destination_direction.z)), morfos_param_table->attack_turn_step) != 0) {
                     step = 1;
                     this->requested_action = 1;
                     play_sound_effect(0x4003A725, &position, 0, 0);

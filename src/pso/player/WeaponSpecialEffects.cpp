@@ -28,11 +28,12 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/WeaponSpecialEffectsTypes.h"
 #include "pso/player/WeaponSpecialEffects.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};
-static const Angle3 inward_orbit_particle_dir = {0, 0, 0x4000};
+static const Angle3 inward_orbit_particle_dir = {0, 0, ANGLE_DEGREES(90)};
 
 
 
@@ -115,7 +116,7 @@ void TMirrorPairParticle::update_inward_orbit_point() {
 void TMirrorPairParticle::render() {  }
 
 void TMirrorPairParticle::run_task() {
-    angle -= 0x1999;
+    angle -= ANGLE_DEGREES(36);
     radius -= 4.0f;
     update_inward_orbit_point();
     if (particle != NULL) {
@@ -142,7 +143,7 @@ TMirrorPairParticle::TMirrorPairParticle(TObject *parent, Vec *pos, s32 start_an
     center.y = pos->y;
     center.z = 5.0f * cos_table_lookup(start_angle) + pos->z;
     radius = 40.0f;
-    angle = start_angle - 0x4000;
+    angle = start_angle - ANGLE_DEGREES(90);
     frames_left = 10;
     update_inward_orbit_point();
     Angle3 dir = inward_orbit_particle_dir;
@@ -389,7 +390,7 @@ void spawn_mirror_pair(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase
     }
     if (phase == 1) {
         new TMirrorPairParticle(tl_05, pos, target->rotation.y);
-        new TMirrorPairParticle(tl_05, pos, target->rotation.y - 0x8000);
+        new TMirrorPairParticle(tl_05, pos, target->rotation.y - ANGLE_DEGREES(180));
     }
 }
 

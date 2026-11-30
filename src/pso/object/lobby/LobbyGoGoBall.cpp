@@ -62,6 +62,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 BmlResource *gogo_ball_bml_resource;
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -95,8 +96,8 @@ Vec three_point_goal_team1 = {-500.0f, 20.0f, 0.0f};
 // The lobby GVM texture lists TLanguage::load_lobby_textures loads.
 NJS_TEXLIST *lobby_gvm_texture_handles[9] = {0};
 const NJS_ARGB fish_draw_color[1] = {{0.2f, 0.0f, 0.0f, 0.0f}};
-// spawn_particle_effect_with_rotation takes x/y/z angles (0x8000 = half turn).
-const Angle3 boss3_volopt_init_vec = {0, 0, 0x8000};
+// spawn_particle_effect_with_rotation takes x/y/z angles (ANGLE_DEGREES(180) = half turn).
+const Angle3 boss3_volopt_init_vec = {0, 0, ANGLE_DEGREES(180)};
 
 void close_gogo_ball_timer() { TWindowCtrl::close_timer_window(); }
 void add_gogo_ball_one_point_score(s32 team) {
@@ -244,8 +245,8 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
     }
     if (actorFlags != 1) {
         actorFlags = 1;
-        ang = 10430.38043493439 * atan2_float(position.x - p->position.x, position.z - p->position.z);
-        if ((0.0f) == len) {
+        ang = RADIANS_TO_ANGLE * atan2_float(position.x - p->position.x, position.z - p->position.z);
+        if (0.0f == len) {
             throw_gogo_ball(&position, ang, (s32)time);
             send_local_player_walk();
         }
@@ -338,7 +339,7 @@ void TObjGoGoBall::render() {
         VecCopy(&dir, &prev_position);
     }
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x4000);
+    rotate_matrix_y(0, ANGLE_DEGREES(90));
     matrix_mult_vec(0, &dir, &dir);
     pop_matrices(1);
     saved_model_render_flags = model_render_flags;
@@ -353,7 +354,7 @@ void TObjGoGoBall::render() {
         heading = approach_angle_limited(heading, rotation.y, step);
         roll = approach_angle_limited(roll, rotation.x, step);
     }
-    rotation.x += (s32)(182.04445f * (7.0f * len));
+    rotation.x += (s32)(DEGREES_TO_ANGLE * (7.0f * len));
     push_matrix_from(0);
     translate_matrix_vec3((u8 *)(0), (u8 *)&pos);
     rate = 0.15f * gogo_ball_configuration.radius;
@@ -539,7 +540,7 @@ void TObjGoGoBall::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, 
     if (scale != NULL) {
         scale_current_matrix(&scale->x);
     }
-    rotate_matrix_x(0, -0x4000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(90));
     sprite.p.x = -5.0f;
     sprite.p.y = 0.0f;
     sprite.p.z = 0.0f;
@@ -765,8 +766,8 @@ void TGoGoBallRocket::run_task() {
             queue_destruction();
             return;
         }
-        this->rot += 0x16C;
-        if (timer <= 0x14) {
+        this->rot += ANGLE_DEGREES(2);
+        if (timer <= 20) {
             Vec v;
             VecCopy(&v, &pos);
             v.y += (18.0f);
@@ -909,12 +910,12 @@ void TGoGoBallGoal::run_task() {
 void TGoGoBallGoal::render() {
     NJS_OBJECT *bml_model;
     if (this->active != 0) {
-        this->flap_angle = (this->flap_angle + 0x38E);
-        if ((s32) this->flap_angle >= 0x4000) {
-            this->flap_angle = 0x4000;
+        this->flap_angle = (this->flap_angle + ANGLE_DEGREES(5));
+        if ((s32) this->flap_angle >= ANGLE_DEGREES(90)) {
+            this->flap_angle = ANGLE_DEGREES(90);
         }
     } else {
-        this->flap_angle = (this->flap_angle - 0x38E);
+        this->flap_angle = (this->flap_angle - ANGLE_DEGREES(5));
         if ((s32) this->flap_angle <= 0) {
             this->flap_angle = 0;
         }
@@ -934,7 +935,7 @@ void TGoGoBallGoal::render() {
         pop_matrix();
         push_matrix();
         rotate_matrix_z(0, this->flap_angle);
-        rotate_matrix_y(0, 0x8000);
+        rotate_matrix_y(0, ANGLE_DEGREES(180));
         ::draw_ginja_model(bml_model->child->sibling->model);
         pop_matrix();
         push_matrix();

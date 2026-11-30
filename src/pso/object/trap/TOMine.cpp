@@ -2,6 +2,7 @@
 #include "pso/object/trap/TOMine.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 struct game_command_header;
 
@@ -346,7 +347,7 @@ void TOMine::follow_target() {
   prev_y = prev_position.y;
   position.y = (f32) ((0.5f * ((25.0f + this->target->position.y) - prev_y)) + prev_y);
   calc_attach_pos();
-  this->rotation.y = (s32) (10430.38043493439 * atan2_float((f64) stack.x, (f64) stack.z));
+  this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float((f64) stack.x, (f64) stack.z));
   refresh_collision_body_centers();
 }
 #pragma pop

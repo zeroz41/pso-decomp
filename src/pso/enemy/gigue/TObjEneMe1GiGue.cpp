@@ -60,6 +60,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 player_stats *ene_me1_gigue_boss_id;
@@ -501,7 +502,7 @@ void TObjEneMe1GiGue::update_circling_state() {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, &position);
             if (d.x * d.x + d.z * d.z <= attackRange * attackRange &&
-                angle_difference_abs(-(s32)(10430.38043493439 * atan2_float(d.z, d.x)) + 0x4000, rotation.y) < attackAngle / 2) {
+                angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) < attackAngle / 2) {
                 s32 next;
                 approachCount++;
                 if (approachCount > 2) {
@@ -519,7 +520,7 @@ void TObjEneMe1GiGue::update_circling_state() {
         enemy_set_heading_velocity(moveSpeed, this, rotation.y);
         move_with_wall_slide(this);
         circlingAngle += movementParameters->turn_speed / 2;
-        if (circlingAngle > 0x10000) {
+        if (circlingAngle > ANGLE_DEGREES(360)) {
             wanderDistance = 0.0f;
             state = 2;
         }
@@ -586,8 +587,8 @@ void TObjEneMe1GiGue::update_missile_state() {
             play_persistent_sound((s32)(remap_sound_id(0x3A81D)), this, &position, (s32)(0), (s32)(0));
             if (frame >= 20.0f) {
                 capture_shot_origins();
-                if ((particle = spawn_particle_effect(&missileOrigin, 0x203)) != NULL) {
-                    Angle3 dir = {0x4000, 0, 0};
+                if ((particle = spawn_particle_effect(&missileOrigin, 515)) != NULL) {
+                    Angle3 dir = {ANGLE_DEGREES(90), 0, 0};
                     particle->set_direction(&dir);
                 }
                 TObjEneMe1GiGueMissile::create(this, &missileOrigin, &target->body_center, gigue_missile_speed, (f32)gigue_missile_power);
@@ -995,7 +996,7 @@ void TObjEneMe1GiGue::break_apart() {
 
 void TObjEneMe1GiGue::move_around_center(const Vec *center, f32 radius) {
     if (xz_distance_squared(&this->position, &this->moveDestination) < 400.0f) {
-        s32 angle = (s32)(182.04445f * (360.0f * this->random_ratio()));
+        s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * this->random_ratio()));
         f32 d = 0.4f * (radius * (1.0f + this->random_ratio()));
         this->moveDestination.x = d * cos_table_lookup(angle) + center->x;
         this->moveDestination.z = d * sin_table_lookup(angle) + center->z;
@@ -1010,7 +1011,7 @@ void TObjEneMe1GiGue::spawn_targeted_shot(s32 index) {
     if (find_entity_by_id(targetIds[index]) != 0) {
         Angle3 angles;
         angles.x = 0;
-        angles.y = rotation.y + ((index & 1) ? -0x2000 : 0x2000);
+        angles.y = rotation.y + ((index & 1) ? -ANGLE_DEGREES(45) : ANGLE_DEGREES(45));
         angles.z = 0;
         new TObjEneMe1GiGueHomingShot(&shotOrigin, targetIds[index], &angles, index * 3,
                           random_ratio() <= get_gigue_float_parameter(5),
@@ -1154,7 +1155,7 @@ void TObjEneMe1GiGue::add_target_in_cone(TObjChara *target) {
         Vec v = target->position;
         subtract_vector(&v, &this->position);
         if (!(v.x * v.x + v.z * v.z > this->attackRange * this->attackRange)) {
-            angle = -(s32)(10430.38043493439 * atan2_float(v.z, v.x)) + 0x4000;
+            angle = -(s32)(RADIANS_TO_ANGLE * atan2_float(v.z, v.x)) + ANGLE_DEGREES(90);
             if (angle_difference_abs(angle, this->rotation.y) <= this->attackAngle / 2) {
                 this->targetIds[this->targetCount++] = target->get_entity_id();
             }
@@ -1209,7 +1210,7 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     s32 i;
     CsnHit *hit;
     f32 d;
-    ang = (s32)(10430.38043493439 * atan2_float(dir->x, dir->z));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
     best = 0.0f;
     best_ang = ang;
     push_matrix_from(&identity_matrix);
@@ -1228,8 +1229,8 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
             best = d;
             best_ang = ang;
         }
-        rotate_matrix_y(0, 0x5555);
-        ang += 0x5555;
+        rotate_matrix_y(0, ANGLE_DEGREES(120));
+        ang += ANGLE_DEGREES(120);
     }
     pop_matrix();
     push_matrix_from(&identity_matrix);

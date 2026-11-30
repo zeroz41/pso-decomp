@@ -1,6 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include "pso/math/AngleUnits.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
@@ -599,7 +600,7 @@ s32 TObjEneEpsilonGuard::calc_angle_to_target() {
 
     enemy_copy_target_destination();
     x = position.x;
-    return (s32) (10430.38043493439 * atan2_float(x - destination.x, position.z - destination.z));
+    return (s32) (RADIANS_TO_ANGLE * atan2_float(x - destination.x, position.z - destination.z));
 }
 
 #pragma push

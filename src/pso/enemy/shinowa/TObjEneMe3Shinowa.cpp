@@ -786,7 +786,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
             this->advance_animation();
             this->state_value = this->get_node_world_y();
             this->body_y = this->body_y + (node_world_y - this->state_value);
-            this->rotation.y += 0x8000;
+            this->rotation.y += ANGLE_DEGREES(180);
             this->state_step = 1;
             this->body_offset_y = this->body_y - this->position.y;
             break;
@@ -922,7 +922,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
             if (validate_target() != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
-                angle = (s32)(10430.38043493439 * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                angle = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             } else {
                 angle = this->rotation.y;
             }
@@ -1041,7 +1041,7 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
                 if (validate_target() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
-                    angle = (s32)(10430.38043493439 * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                    angle = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
                 } else {
                     angle = this->rotation.y;
                 }
@@ -1086,8 +1086,8 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
         if (this->acquire_target(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->target_angle = (s32)(10430.38043493439 * atan2_float(this->destination_direction.x, this->destination_direction.z));
-            if (this->check_body_collision_at(this->target_angle + 0x8000, 80.0f) == 0) {
+            this->target_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+            if (this->check_body_collision_at(this->target_angle + ANGLE_DEGREES(180), 80.0f) == 0) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
                 this->state_step = 0;
@@ -1117,7 +1117,7 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
         this->advance_animation();
         switch (this->state_step) {
         case 0:
-            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_angle, 0x31C7);
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_angle, ANGLE_DEGREES(70));
             if (this->frame + this->play_speed >= 15.0f) {
                 this->state_step = 1;
                 this->set_invulnerable();
@@ -1169,7 +1169,7 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
         this->state_timer = 0;
         this->move_speed = 1.0f;
         this->wall_reach = 30.0f;
-        this->target_angle = ((this->mirage_index - (s32)floor_to_float(2.5f)) * 0x3333) / 40;
+        this->target_angle = ((this->mirage_index - (s32)floor_to_float(2.5f)) * ANGLE_DEGREES(72)) / 40;
         VecCopy(home, &this->position);
         this->particle_emitters[0] = NULL;
         this->particle_emitters[1] = NULL;
@@ -1230,15 +1230,15 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
             f32 len = normalize_vector_xz(&dest);
             this->move_clamped_on_ground(dest.x, dest.z, len);
         }
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(this->destination_direction.x, this->destination_direction.z));
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
         if (this->target_angle != 0) {
             rot.x = 0;
             if (this->target_angle > 0) {
                 rot.y = this->rotation.y;
             } else {
-                rot.y = this->rotation.y - 0x8000;
+                rot.y = this->rotation.y - ANGLE_DEGREES(180);
             }
-            rot.z = -0x4000;
+            rot.z = -ANGLE_DEGREES(90);
             if (this->particle_emitters[0] == NULL) {
                 this->particle_emitters[0] = (TParticleCtrl *)create_particle_emitter(&this->position, 0x115);
                 if (this->particle_emitters[0] != NULL) {

@@ -12,6 +12,7 @@
 #include "pso/system/data/pso_date.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
+#include "pso/math/AngleUnits.h"
 
 const u32 input_button_mask_table[14] = {
     0x10, 0x20, 0x40, 0x80, 0x100000, 0x200000, 0x400000, 0x800000,
@@ -385,15 +386,15 @@ void controller_stuff(void) {
                     map_c_stick_to_buttons(pad, pad->cstick_x, pad->cstick_y, previous);
                     if (camera_ctrl_instance != NULL) {
                         if (is_split_screen()) {
-                            stick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
-                            cstick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
+                            stick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(RADIANS_TO_ANGLE * atan2_float(stick_x, stick_y));
+                            cstick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(RADIANS_TO_ANGLE * atan2_float(cstick_x, cstick_y));
                         } else {
-                            stick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
-                            cstick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
+                            stick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(RADIANS_TO_ANGLE * atan2_float(stick_x, stick_y));
+                            cstick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(RADIANS_TO_ANGLE * atan2_float(cstick_x, cstick_y));
                         }
                     } else {
-                        stick_angle = (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
-                        cstick_angle = (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
+                        stick_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(stick_x, stick_y));
+                        cstick_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(cstick_x, cstick_y));
                     }
                     pad->stick_angle = (u16)stick_angle;
                     pad->cstick_angle = (u16)cstick_angle;

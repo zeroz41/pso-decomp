@@ -24,6 +24,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/math/AngleUnits.h"
 
 
 extern const DragonAttackParams flower_bomb_attack = { 0xF, 2.0f, 2.0f, { 0.0f, 1 } };
@@ -137,7 +138,7 @@ void TObjEneRe2Flower_Bomb::run_task() {
         break;
     }
     if (effect == NULL) {
-        rot.x = 0x8000;
+        rot.x = ANGLE_DEGREES(180);
         rot.y = heading;
         rot.z = 0;
         effect = static_cast<TParticleCtrl *>(spawn_particle_effect_with_rotation(&start_position, &rot, 0xD0, 0x40));

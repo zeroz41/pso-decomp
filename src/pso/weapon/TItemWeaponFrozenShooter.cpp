@@ -10,6 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/HitEligibility.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma push
 #pragma fp_contract on
@@ -28,7 +29,7 @@ void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescrip
         desc->hit_effect = frozen_shooter_freeze_hit;
     }
     desc->hits = hits;
-    desc->spin[0] = 0x4000;
+    desc->spin[0] = ANGLE_DEGREES(90);
     desc->scale = 2.0f;
     desc->particle = particle;
 }

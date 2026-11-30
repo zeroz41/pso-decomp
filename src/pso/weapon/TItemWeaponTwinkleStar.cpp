@@ -4,6 +4,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponTwinkleStar::transform_model_node() {
     switch (get_model_node_counter()) {
@@ -20,7 +21,7 @@ void TItemWeaponTwinkleStar::transform_model_node() {
 }
 
 void TItemWeaponTwinkleStar::update_weapon() {
-    star_angle += 0xCCC;
+    star_angle += ANGLE_DEGREES(18);
 }
 
 void TItemWeaponTwinkleStar::emit_marker_effects() {

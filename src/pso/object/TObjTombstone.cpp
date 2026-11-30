@@ -41,6 +41,7 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
 
 
 extern "C" {
@@ -260,11 +261,11 @@ void TObjTombstone::drop_recovery_items() {
             sum += rate[1];
         }
         if (kind != -1) {
-            s32 angle = rotation.y - ((count - 1) * 0x2000) / 2;
+            s32 angle = rotation.y - ((count - 1) * ANGLE_DEGREES(45)) / 2;
             TItemData item = tombstone_recovery_item_templates[kind];
             s32 dropped = 0;
             s32 step;
-            for (step = 0; step < 0x10000; step += 0x2000) {
+            for (step = 0; step < ANGLE_DEGREES(360); step += ANGLE_DEGREES(45)) {
                 Vec pos = position;
                 pos.x += 7.5f * cos_table_lookup(angle);
                 pos.z += 7.5f * sin_table_lookup(angle);
@@ -277,7 +278,7 @@ void TObjTombstone::drop_recovery_items() {
                         return;
                     }
                 }
-                angle += 0x2000;
+                angle += ANGLE_DEGREES(45);
             }
         }
     }

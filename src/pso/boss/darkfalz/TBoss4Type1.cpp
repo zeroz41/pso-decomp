@@ -60,6 +60,7 @@
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -116,7 +117,7 @@ ModelNodePositionEntry boss4_type1_core_capture_entries[3] = {
 };
 Vec boss4_type1_start_position = { 0.0f, 0.0f, -120.0f };
 // Stand angle of each slot, then the weighted attack picks of choose_next_attack.
-s32 boss4_type1_slot_angles[4] = { 0x0, 0xc000, 0x8000, 0x4000 };
+s32 boss4_type1_slot_angles[4] = { 0, ANGLE_DEGREES(270), ANGLE_DEGREES(180), ANGLE_DEGREES(90) };
 f32 boss4_type1_low_hp_attack_weights[3] = { 0.25f, 0.25f, 0.5f };
 s32 boss4_type1_low_hp_attacks[3] = { 8, 9, 10 };
 f32 boss4_type1_attack_weights[2] = { 0.5f, 0.5f };
@@ -194,7 +195,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     out->x = players[k]->position.x;
     out->z = players[k]->position.z;
     out++;
-    for (ang = 0, j = 0; j < 8; j++, ang += 0x2000)
+    for (ang = 0, j = 0; j < 8; j++, ang += ANGLE_DEGREES(45))
     {
       out->x = players[k]->position.x + ring * sin_table_lookup(ang);
       out->z = players[k]->position.z + ring * cos_table_lookup(ang);
@@ -542,7 +543,7 @@ void TBoss4Type1::draw_parts() {
 
 #pragma pop
 s32 TBoss4Type1::calc_slot_angle(s32 slot, s32 turn) {
-    return boss4_type1_slot_angles[slot] + (turn - 1) * 0x4000;
+    return boss4_type1_slot_angles[slot] + (turn - 1) * ANGLE_DEGREES(90);
 }
 
 void TBoss4Type1::set_state(s32 next_state) {
@@ -784,10 +785,10 @@ void TBoss4Type1::pick_target_position(Vec *out) {
         return;
     }
     s = 200.625f * random_ratio();
-    a1 = (s32)(10430.38043493439 * atan2_float(-position.x, -position.z));
+    a1 = (s32)(RADIANS_TO_ANGLE * atan2_float(-position.x, -position.z));
     b = (s32)(49152.0f * random_ratio());
     ang = b + a1;
-    ang -= 0x6000;
+    ang -= ANGLE_DEGREES(135);
     out->x = s * sin_table_lookup(ang);
     out->y = 0.0f;
     out->z = s * cos_table_lookup(ang);

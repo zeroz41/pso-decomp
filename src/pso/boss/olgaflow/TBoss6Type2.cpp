@@ -65,6 +65,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
@@ -72,7 +73,7 @@ const char *TBoss6Type2::name = "TBoss6Type2";
 const Vec boss6_arena_center = { -10000.0f, 0.0f, 0.0f };
 // Inferred names: the constructor copies these into position and rotation_x..z.
 const Vec TBoss6Type2::initial_position = { -10000.0f, 0.0f, 0.0f };
-const s32 TBoss6Type2::initial_rotation[3] = { 0x8000, 0, 0 };
+const s32 TBoss6Type2::initial_rotation[3] = { ANGLE_DEGREES(180), 0, 0 };
 const TBoss6Type2DefaultParams TBoss6Type2::default_battle_parameters = {
     { 20, 20, 200, 200, 200, 60, 25, 10, 60 },
     { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -1161,8 +1162,8 @@ s32 TBoss6Type2::choose_turn_motion() {
     if (player == NULL) {
         return motion;
     }
-    heading = (s32)(10430.38043493439 * atan2_float(player->position.x - position.x, player->position.z - position.z));
-    motion = 0xF;
+    heading = (s32)(RADIANS_TO_ANGLE * atan2_float(player->position.x - position.x, player->position.z - position.z));
+    motion = 15;
     if (angle_diff_s16(rotation.y, heading) < 0) {
         motion = 0x10;
     }
@@ -1809,7 +1810,7 @@ s32 TBoss6Type2::turn_toward_target_position() {
             turn_step = 0x369;
         }
         old_rotation = rotation.y;
-        rotation.y = approach_angle_limited(rotation.y, (s32)(10430.38043493439 * atan2_float(to_target.x, to_target.z)), turn_step);
+        rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(to_target.x, to_target.z)), turn_step);
         if (turn_step == angle_difference_abs(old_rotation, rotation.y)) {
             if (turn_sound_played == 0) {
                 play_sound_effect(0x4006A602, &position, 0, 0);
@@ -2120,7 +2121,7 @@ void TBoss6Type2::aim_toward_point(const Vec *point) {
     } else {
         VecCopy(&v, point);
         subtract_vector(&v, &position);
-        ang = (s16)((s32)(10430.38043493439 * atan2_float(v.x, v.z)) - rotation.y);
+        ang = (s16)((s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) - rotation.y);
     }
     if (ang < -0x2800 || ang > 0x2800) {
         ang = 0;

@@ -31,6 +31,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaModel.h"
+#include "pso/math/AngleUnits.h"
 
 static const char *bm_fs_obj_zombie_con_model_names[2] = { "fs_obj_zombie_con.gj", NULL };
 static const char *bm_fs_obj_zombie_con_motion_names[1] = { NULL };
@@ -165,7 +166,7 @@ void TOCtrlDubchik::render() {
     rotate_matrix_z(NULL, rot_z);
     rotate_matrix_x(NULL, rot_x);
     rotate_matrix_y(NULL, rotation.y);
-    rotate_matrix_x(NULL, -0x4000);
+    rotate_matrix_x(NULL, -ANGLE_DEGREES(90));
     shadow_scale = 1.0f - 0.025f * (hover_height - 20.0f);
     scale[2] = 1.0f;
     scale[1] = shadow_scale;

@@ -20,6 +20,7 @@
 #include "pso/player/TPlyPtclObjectRightHand.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TPlyFollowParticleCtrl::class_name = "TPlyFollowParticleCtrl";
 const char *TPlyPtclObjectLeftHand::class_name = "TPlyPtclObjectLeftHand";
@@ -118,7 +119,7 @@ TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 i
     }
     direction.y = 0;
     direction.x = 0;
-    direction.z = -0x8000;
+    direction.z = -ANGLE_DEGREES(180);
     TParticleCtrl *particle = (TParticleCtrl *)create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
     if (particle != NULL) {
         particle->set_owner_id(target_id);

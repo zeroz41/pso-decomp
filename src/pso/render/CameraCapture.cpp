@@ -31,6 +31,7 @@
 #include "pso/render/TextureState.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/effect/sprite/TQuadSprite.h"
+#include "pso/math/AngleUnits.h"
 
 static NJS_TEXNAME effect_textures[54] = {
     {"f008_white_npr01", 0, NULL},
@@ -502,7 +503,7 @@ f32 calc_camera_vertical_fov() {
         fov *= 0.85f;
         half = (s32)(fov / 2.0f);
         cos_half = cos_table_lookup(half);
-        vertical = (f32)((s32)(10430.38043493439 * atan_float((sin_table_lookup(half) / cos_half) / 1.1333334f)) * 2);
+        vertical = (f32)((s32)(RADIANS_TO_ANGLE * atan_float((sin_table_lookup(half) / cos_half) / 1.1333334f)) * 2);
     }
     return vertical;
 }
@@ -555,7 +556,7 @@ void load_projection_tex_matrix(s32 rotation_y) {
         calc_projection_screen_offset(&offset_x, &offset_y);
         push_matrix();
         rotate_matrix_y(NULL, rotation_y);
-        fov_y = (f32)(0.0054931640625 * calc_camera_vertical_fov());
+        fov_y = (f32)(ANGLE_TO_DEGREES * calc_camera_vertical_fov());
         if (TCameraCtrl::is_view_offset()) {
             C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
         } else {
@@ -576,7 +577,7 @@ void load_projected_texture_matrix(f32 aspect) {
     if (!is_split_screen()) {
         calc_projection_screen_offset(&offset_x, &offset_y);
         push_matrix();
-        fov_y = (f32)(0.0054931640625 * calc_camera_vertical_fov());
+        fov_y = (f32)(ANGLE_TO_DEGREES * calc_camera_vertical_fov());
         if (TCameraCtrl::is_view_offset()) {
             C_MTXLightPerspective(mtx, fov_y, aspect, 0.5f, -0.5f, (f32)(0.5f - offset_x), (f32)(0.5f - offset_y));
         } else {

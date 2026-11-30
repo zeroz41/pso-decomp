@@ -59,6 +59,7 @@
 
 #include "pso/object/base/TAttackCollider.h"
 #include "pso/render/MaterialShadeFade.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
@@ -673,7 +674,7 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
         if (((s32)this->update_linked_position(300.0f)) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->rotation.y = (s32) (10430.38043493439 * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
+            this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
             this->transition_enemy_state(2);
         }
     case 5:
@@ -820,9 +821,9 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
             enemy_copy_target_destination();
             update_velocity();
         }
-        ang = (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, 0x2000);
+        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
         prm = df2_bringer_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
@@ -883,8 +884,8 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 enemy_copy_target_destination();
                 update_velocity();
             }
-            rotation.y = approach_angle_limited(rotation.y, (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
-            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, 0x2000);
+            rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
+            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, ANGLE_DEGREES(45));
             check_collisions();
             break;
         case 1:
@@ -985,7 +986,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
     case 0:
         advance_animation();
         angle = rotation.y;
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, 0x2000);
+        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
         switch (counter) {
         case 0:
             if (is_passing_frame(11.0f)) {
@@ -1098,7 +1099,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 if (target_farthest_visible_player() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
-                    target_angle = (u16)(s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+                    target_angle = (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                     step = 1;
                     requested_action = 1;
                 } else {
@@ -1147,7 +1148,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                         if (target_farthest_visible_player() != 0) {
                             enemy_copy_target_destination();
                             update_velocity();
-                            target_angle = (u16)(s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+                            target_angle = (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                             step = 1;
                             requested_action = 1;
                         } else {
@@ -1181,8 +1182,8 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 if (emitter != NULL) {
                     Angle3 ang;
                     ang.x = 0;
-                    ang.y = target_angle - 0x4000;
-                    ang.z = -0x4000;
+                    ang.y = target_angle - ANGLE_DEGREES(90);
+                    ang.z = -ANGLE_DEGREES(90);
                     emitter->set_flags(2);
                     emitter->set_direction(&ang);
                     emitter->enable();

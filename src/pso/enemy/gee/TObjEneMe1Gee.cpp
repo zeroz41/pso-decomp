@@ -1455,7 +1455,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
                     c = normalize_vector_xz(&v);
                     this->move_to_wall_clamped_destination(v.x, v.z, c);
                 }
-                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + 0x8000;
+                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + ANGLE_DEGREES(180);
                 break;
             }
             case 0:
@@ -1919,7 +1919,7 @@ void TObjEneMe1GeeLeader::spawn_members() {
         v.y = 0.0f;
         v.z = 40.0f * cos_table_lookup(angle);
         vec3_add_to(&v, &this->position);
-        angle += 0x10000 / this->member_total;
+        angle += ANGLE_DEGREES(360) / this->member_total;
         this->members[i] = create(this, &v, a++, b++);
         this->members[i]->set_out_fighter();
         this->member_count++;
@@ -1929,7 +1929,7 @@ void TObjEneMe1GeeLeader::spawn_members() {
         v.y = 0.0f;
         v.z = 40.0f * cos_table_lookup(angle);
         vec3_add_to(&v, &this->position);
-        angle += 0x10000 / this->member_total;
+        angle += ANGLE_DEGREES(360) / this->member_total;
         this->members[j] = create(this, &v, a++, b++);
         this->members[j]->set_in_fighter();
         this->member_count++;

@@ -163,6 +163,7 @@
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoorBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const s32 quest_sound_effect_ids[29] = {
@@ -1890,7 +1891,7 @@ void qst_op_get_total_deaths() {
 void qst_op_atan2_int(void) {
     u8 dest_reg;
     dest_reg = (u8) qst_args[0].i;
-    qst_registers[dest_reg].i = (s32) (10430.38043493439 * atan2_float(qst_args[1].f, qst_args[2].f));
+    qst_registers[dest_reg].i = (s32) (RADIANS_TO_ANGLE * atan2_float(qst_args[1].f, qst_args[2].f));
 }
 
 void qst_op_tan() {
@@ -4494,7 +4495,7 @@ void qst_op_npc_talk_pl(u8 regs) {
     set.position.y = qst_registers[i++].i;
     set.position.z = qst_registers[i++].i;
     set.scale.x = qst_registers[i++].i;
-    set.rotation[1] = 182.04445f * qst_registers[i++].i;
+    set.rotation[1] = DEGREES_TO_ANGLE * qst_registers[i++].i;
     set.set_params[0] = qst_registers[i++].i;
     set.set_params[1] = qst_registers[i++].i;
     set.set_params[2] = qst_registers[i].i;
@@ -4723,7 +4724,7 @@ void qst_op_p_setpos(void) {
     pos.x = qst_registers[i++].i;
     pos.y = qst_registers[i++].i;
     pos.z = qst_registers[i++].i;
-    send_6x24_teleport_player(player, &pos, 182.04445f * qst_registers[i].i);
+    send_6x24_teleport_player(player, &pos, DEGREES_TO_ANGLE * qst_registers[i].i);
     obj = get_player_by_client_id(player);
     if (obj != NULL && player == local_client_id) {
         reset_cameras_to_actor(obj, 0);
@@ -4798,7 +4799,7 @@ void qst_op_p_move(u8 regs) {
     pos.x = (f32) qst_registers[i++].i;
     pos.y = (f32) qst_registers[i++].i;
     pos.z = (f32) qst_registers[i++].i;
-    yaw = (s32) (182.04445f * (f32) qst_registers[i++].i);
+    yaw = (s32) (DEGREES_TO_ANGLE * (f32) qst_registers[i++].i);
     id = qst_registers[i++].i;
     send_stop_at_position(id, &pos, yaw);
 }
@@ -5007,7 +5008,7 @@ void qst_op_npc_crp_id(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     leader = qst_registers[i++].i;
     slot = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
@@ -5026,7 +5027,7 @@ void qst_op_npc_crp(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     leader = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     TLobby::free_luker_object();
@@ -5046,7 +5047,7 @@ void qst_op_npc_crptalk_id(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     slot = qst_registers[i++].i;
@@ -5076,7 +5077,7 @@ void qst_op_npc_crptalk(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     TLobby::free_luker_object();
@@ -5106,7 +5107,7 @@ void qst_op_npc_crppk(u8 regs) {
     v.x = qst_registers[i++].i;
     v.y = qst_registers[i++].i;
     v.z = qst_registers[i++].i;
-    angle = 182.04445f * qst_registers[i++].i;
+    angle = DEGREES_TO_ANGLE * qst_registers[i++].i;
     a = qst_registers[i++].i;
     b = qst_registers[i++].i;
     c = qst_registers[i].i;

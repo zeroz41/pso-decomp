@@ -30,6 +30,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/TargetPlayerLookup.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // The whole unit is built with deferred inlining, so the compiler emits the
@@ -361,7 +362,7 @@ void show_model_nodes(NJS_OBJECT **nodes) {
 s32 TObjEnemyCustom::turn_toward_point(Vec *point, s32 max_step, s32 angle_offset) {
     Vec delta = *point;
     subtract_vector(&delta, &position);
-    angle_offset += (s32)(10430.38043493439 * atan2_float(delta.x, delta.z));
+    angle_offset += (s32)(RADIANS_TO_ANGLE * atan2_float(delta.x, delta.z));
     rotation.y = approach_angle_limited(rotation.y, angle_offset, max_step);
     return angle_difference_abs(rotation.y, angle_offset);
 }
@@ -391,12 +392,12 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
     vec3_add_to(&probe_end, &step);
     hit = csnVector(&body_center, &probe_end, -1);
     if (hit != NULL) {
-        angle = (s32)(10430.38043493439 * acosf(vec3_dot(&velocity, &hit->contact->normal)));
+        angle = (s32)(RADIANS_TO_ANGLE * acosf(vec3_dot(&velocity, &hit->contact->normal)));
         up.x = up.z = 0.0f;
         up.y = 1.0f;
         vec3_cross(&velocity, &hit->contact->normal, &cross);
         if (0.0f > vec3_dot(&up, &cross)) {
-            angle = 0x10000 - angle;
+            angle = ANGLE_DEGREES(360) - angle;
         }
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, angle);
@@ -602,7 +603,7 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
     f32 clearance;
     heading = atan2_float(dir[0], dir[2]);
     best = 10.0f;
-    angle = (s32)(10430.38043493439 * heading);
+    angle = (s32)(RADIANS_TO_ANGLE * heading);
     best_angle = angle;
     VecCopy(&eye, &position);
     eye.y += 5.0f;
@@ -623,8 +624,8 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
                 best = clearance;
                 best_angle = angle;
             }
-            rotate_matrix_y(0, 0x5555);
-            angle += 0x5555;
+            rotate_matrix_y(0, ANGLE_DEGREES(120));
+            angle += ANGLE_DEGREES(120);
         }
     }
     pop_matrix();

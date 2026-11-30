@@ -5,6 +5,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/animation/MotionContext.h"
+#include "pso/math/AngleUnits.h"
 
 struct NJS_OBJECT;
 
@@ -128,7 +129,6 @@ struct NJS_OBJECT;
 
 #include "pso/render/TextureState.h"
 
-#include "pso/math/AngleUnits.h"
 
 #include "pso/system/BmlResourceDescriptor.h"
 
@@ -1829,7 +1829,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             cam.frame = 0.0f;
             cam.frame_step = 0.8f;
             activate_camera_mode(5);
-            cam.play(0x1C71);
+            cam.play(ANGLE_DEGREES(40));
         } else {
             cam2.index = 0;
             cam2.bank = 1;
@@ -1837,7 +1837,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             cam2.frame = 0.0f;
             cam2.frame_step = 0.8f;
             activate_camera_mode(5);
-            cam2.play(0x1C71);
+            cam2.play(ANGLE_DEGREES(40));
         }
         TWindowCtrl::suppress_all_slots();
         get_target_state_b();
@@ -2991,7 +2991,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
                 state_step = 2;
                 requested_action = 2;
                 position.z = -1200.0f;
-                rotation.z = 0x8000;
+                rotation.z = ANGLE_DEGREES(180);
                 height_offset = 93.0f;
             }
             break;
@@ -3536,7 +3536,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         cam.frame = 0.0f;
         cam.frame_step = 0.7f;
         activate_camera_mode(5);
-        cam.play(0x2AAA);
+        cam.play(ANGLE_DEGREES(60));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
     case 2:

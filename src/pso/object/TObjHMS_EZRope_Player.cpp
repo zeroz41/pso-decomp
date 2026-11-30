@@ -22,6 +22,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma push
 #pragma readonly_strings on
@@ -214,10 +215,10 @@ void TObjHMS_EZRope_Player::draw_rope() {
             }
             yaw = 0;
             if (0.0f != fabs_float(d.x) + fabs_float(d.z)) {
-                yaw = (s32)(10430.38043493439 * atan2_float(-d.x, -d.z));
+                yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(-d.x, -d.z));
                 rotate_matrix_y(0, yaw);
             }
-            rotate_matrix_x(0, (s32)(10430.38043493439 * acosf(-d.y)));
+            rotate_matrix_x(0, (s32)(RADIANS_TO_ANGLE * acosf(-d.y)));
             rotate_matrix_y(0, ang->twist - yaw);
             if (n == 1) {
                 if (rec->tip_model != NULL) {

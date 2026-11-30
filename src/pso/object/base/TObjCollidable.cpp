@@ -36,6 +36,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/FloorPopulation.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -519,13 +520,13 @@ s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, Collis
     }
     VecCopy(&displacement, &contact->center);
     subtract_vector(&displacement, &actor->prev_position);
-    angle = angle_diff_s16((10430.38043493439 * atan2_float(displacement.x, displacement.z)), actor->rotation.y);
-    if ((s32)angle < 0x4000) {
+    angle = angle_diff_s16((RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z)), actor->rotation.y);
+    if ((s32)angle < ANGLE_DEGREES(90)) {
         tangent_scale = 0.25f;
-        turn = 0x4000;
+        turn = ANGLE_DEGREES(90);
     } else {
-        turn = 0xC000;
-        if ((s32)angle < 0xC000) {
+        turn = ANGLE_DEGREES(270);
+        if ((s32)angle < ANGLE_DEGREES(270)) {
             return 0;
         }
         tangent_scale = 0.25f;
@@ -648,7 +649,7 @@ s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, Col
             return moved;
         }
     }
-    if (angle_difference_abs((s32)(10430.38043493439 * atan2_float(radial.x, radial.z)), actor->rotation.y) < 0x3000) {
+    if (angle_difference_abs((s32)(RADIANS_TO_ANGLE * atan2_float(radial.x, radial.z)), actor->rotation.y) < 0x3000) {
         return 0;
     }
     if (project_actor_to_ground(actor, &actor->prev_position, NULL) != 0) {

@@ -25,6 +25,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/render/GinjaMaterial.h"
+#include "pso/math/AngleUnits.h"
 
 struct TItemEquipBase;
 #include "pso/weapon/shoot/TItemShootParticle.h"
@@ -56,15 +57,15 @@ void TItemWeaponEvilCurst::emit_marker_effects() {
 void TItemWeaponEvilCurst::update_weapon() {
     s32 floor;
     if (swing_direction == 1) {
-        swing_angle += 0xAAA;
-        if (swing_angle >= 0x2000) {
-            swing_angle = 0x2000;
+        swing_angle += ANGLE_DEGREES(15);
+        if (swing_angle >= ANGLE_DEGREES(45)) {
+            swing_angle = ANGLE_DEGREES(45);
             swing_direction = 0;
         }
     } else {
-        swing_angle -= 0xAAA;
-        if (swing_angle <= -0x2000) {
-            swing_angle = -0x2000;
+        swing_angle -= ANGLE_DEGREES(15);
+        if (swing_angle <= -ANGLE_DEGREES(45)) {
+            swing_angle = -ANGLE_DEGREES(45);
             swing_direction = 1;
         }
     }

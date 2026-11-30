@@ -21,6 +21,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/render/GinjaMaterial.h"
+#include "pso/math/AngleUnits.h"
 
 struct TItemEquipBase;
 #include "pso/weapon/shoot/TItemShootParticle.h"
@@ -48,7 +49,7 @@ void TItemShootDrillLauncher::render() {
             set_texlist(this->texture_list);
             post_translate_matrix(&this->m_pos.x);
             rotate_matrix_y(0, this->rot.y);
-            rotate_matrix_x(0, this->rot.x - 0x4000);
+            rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
             draw_ginja_object((this->model));
             pop_matrix();
             render_node->scl[0] = (f32) 1.0f;
@@ -118,7 +119,7 @@ void TItemWeaponDrillLauncher::transform_model_node() {
 void TItemWeaponDrillLauncher::update_weapon() {
     NJS_OBJECT *second;
     NJS_OBJECT *angled;
-    projectile_spin = (projectile_spin + 0x1999);
+    projectile_spin = (projectile_spin + ANGLE_DEGREES(36));
     second = (NJS_OBJECT *)this->second_model;
     if (second != NULL) {
         angled = second->child;
@@ -127,16 +128,16 @@ void TItemWeaponDrillLauncher::update_weapon() {
     }
     switch (recoil_phase) {
     case 1:
-        recoil_angle = (s32) (recoil_angle + 0xE38);
+        recoil_angle = (s32) (recoil_angle + ANGLE_DEGREES(20));
         if ((s32) recoil_angle >= 0) {
             recoil_angle = 0;
             recoil_phase = 0;
         }
         return;
     case 2:
-        recoil_angle = (s32) (recoil_angle - 0xE38);
-        if ((s32) recoil_angle <= -0x31C7) {
-            recoil_angle = -0x31C7;
+        recoil_angle = (s32) (recoil_angle - ANGLE_DEGREES(20));
+        if ((s32) recoil_angle <= -ANGLE_DEGREES(70)) {
+            recoil_angle = -ANGLE_DEGREES(70);
             recoil_phase = 3;
             return;
         }

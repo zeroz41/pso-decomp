@@ -23,6 +23,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";
@@ -174,7 +175,7 @@ void TBoss6SwordWave::break_rocks_in_wave() {
         if (distance < inner_radius || distance > outer_radius) {
             continue;
         }
-        bit = arcs.angle_to_bit((s32)(10430.38043493439 * atan2_float(offset.x, offset.z)));
+        bit = arcs.angle_to_bit((s32)(RADIANS_TO_ANGLE * atan2_float(offset.x, offset.z)));
         if (!arcs.test_bit(bit)) {
             continue;
         }
@@ -193,8 +194,8 @@ void TBoss6SwordWave::break_rocks_in_wave() {
         vec3_add_to(&edge_a, &side);
         VecCopy(&edge_b, &rock);
         subtract_vector(&edge_b, &side);
-        angle_a = (s32)(10430.38043493439 * atan2_float(edge_a.x - position.x, edge_a.z - position.z));
-        angle_b = (s32)(10430.38043493439 * atan2_float(edge_b.x - position.x, edge_b.z - position.z));
+        angle_a = (s32)(RADIANS_TO_ANGLE * atan2_float(edge_a.x - position.x, edge_a.z - position.z));
+        angle_b = (s32)(RADIANS_TO_ANGLE * atan2_float(edge_b.x - position.x, edge_b.z - position.z));
         lo = arcs.angle_to_bit(angle_a);
         hi = arcs.angle_to_bit(angle_b);
         if (hi < lo) {
@@ -225,7 +226,7 @@ void TBoss6SwordWave::check_player_hits() {
             if (distance < inner_radius || distance > outer_radius) {
                 continue;
             }
-            bit = arcs.angle_to_bit((s32)(10430.38043493439 * atan2_float(offset.x, offset.z)));
+            bit = arcs.angle_to_bit((s32)(RADIANS_TO_ANGLE * atan2_float(offset.x, offset.z)));
             if (!arcs.test_bit(bit)) {
                 continue;
             }
@@ -254,7 +255,7 @@ void TBoss6SwordWave::spawn_wave_ring_particles() {
         step_turns = 42.158997f / circumference;
     }
     step = (s32)(65536.0f * step_turns);
-    for (angle = 0; angle < 0x10000; angle += step) {
+    for (angle = 0; angle < ANGLE_DEGREES(360); angle += step) {
         s32 bit = arcs.angle_to_bit(angle);
         if (arcs.test_bit(bit)) {
             Vec v = position;

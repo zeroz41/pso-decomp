@@ -25,6 +25,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixTransforms.h"
+#include "pso/math/AngleUnits.h"
 
 
 #pragma defer_codegen on
@@ -91,8 +92,8 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     strips.init(TObjDFDemo0::model_node_entries, 7);
     activate_camera_mode(5);
     set_scripted_camera_origin(&df_demo0_center, &df_demo0_center, &df_demo0_camera_angles);
-    df_demo0_camera_playback.play(0x416C);
-    fade = (0.0f);
+    df_demo0_camera_playback.play(ANGLE_DEGREES(92));
+    fade = 0.0f;
     play_sound_effect(0x40039E21, &df_demo0_center, 0, 1);
     timer = 0;
 }

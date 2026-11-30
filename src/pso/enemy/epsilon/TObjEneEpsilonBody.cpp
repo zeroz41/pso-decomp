@@ -4,6 +4,7 @@
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TFireExplosion.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include "pso/math/AngleUnits.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -945,7 +946,7 @@ void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
         matrix_mult_vec(0, &v, &guard_position[i]);
     }
     pop_matrix();
-    guard_rotation_y[i] = (s32)(10430.38043493439 * atan2_float(guard_position[i].x - position.x, guard_position[i].z - position.z));
+    guard_rotation_y[i] = (s32)(RADIANS_TO_ANGLE * atan2_float(guard_position[i].x - position.x, guard_position[i].z - position.z));
 }
 #pragma pool_data reset
 
@@ -1063,7 +1064,7 @@ void TObjEneEpsilonBody::record_camera_angle_samples(NJS_OBJECT *) {
     case 0x30:
     case 0x3A:
         forward_transform_to_view(&epsilon_body_node_origin, epsilon_guard_camera_sample_read_ptr);
-        *epsilon_guard_angle_sample_write_ptr = (s32)(10430.38043493439 * atan2_float(
+        *epsilon_guard_angle_sample_write_ptr = (s32)(RADIANS_TO_ANGLE * atan2_float(
             epsilon_guard_camera_sample_read_ptr->x - epsilon_guard_camera_sample_end_ptr->x,
             epsilon_guard_camera_sample_read_ptr->z - epsilon_guard_camera_sample_end_ptr->z));
         epsilon_guard_camera_sample_read_ptr++;

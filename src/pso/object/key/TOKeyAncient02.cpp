@@ -16,6 +16,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_fs_obj_o_doorswitch01_model_names[] = {"ds_obj_o_doorswitch01_glass.gj", "fs_obj_o_doorswitch01.gj", NULL};
 const char *bm_fs_obj_o_doorswitch01_motion_names[] = {NULL};
@@ -95,7 +96,7 @@ void TOKeyAncient02::update_switch_off() {
             pulse_flags |= 1;
         }
     }
-    lamp_angle += 0x222;
+    lamp_angle += ANGLE_DEGREES(3);
     submit_cursor_target();
 }
 
@@ -115,7 +116,7 @@ void TOKeyAncient02::update_switch_on() {
             pulse_flags |= 1;
         }
     }
-    lamp_angle += 0x444;
+    lamp_angle += ANGLE_DEGREES(6);
     submit_cursor_target();
 }
 

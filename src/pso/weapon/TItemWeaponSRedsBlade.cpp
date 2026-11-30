@@ -8,6 +8,7 @@
 #include "pso/technique/TTecSifta.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponSRedsBlade::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
@@ -23,11 +24,11 @@ void TItemWeaponSRedsBlade::emit_marker_effects() {
 }
 
 void TItemWeaponSRedsBlade::update_idle() {
-    ::add_angle_clamped(&rotation_x, 1820, 10922);
+    ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60));
 }
 
 void TItemWeaponSRedsBlade::update_attack() {
-    ::add_angle_clamped(&rotation_x, -1820, 0);
+    ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0);
 }
 
 void TItemWeaponSRedsBlade::on_equipped() {
@@ -42,8 +43,8 @@ void TItemWeaponSRedsBlade::transform_model_node() {
 }
 
 TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    rotation_x = 10922;
-    set_weapon_flags(1570);
+    rotation_x = ANGLE_DEGREES(60);
+    set_weapon_flags(0x622);
     set_technique_roll_range(2);
 }
 

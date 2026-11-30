@@ -53,6 +53,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
@@ -123,7 +124,7 @@ TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *ori
     VecCopy(&v, this->origin);
     subtract_vector(&v, this->target);
     normalize_vector_safe(&v);
-    angle = (s32) (10430.38043493439 * atan2_float(v.x, v.z));
+    angle = (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
     offset.x = 6.0f * v.x;
     offset.y = 6.0f;
     offset.z = 6.0f * v.z;
@@ -718,7 +719,7 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         if (is_passing_frame(9.0f)) {
             spawn_particle_effect(&position, 0xF0);
         } else if (is_passing_frame(27.0f)) {
-            angle = rotation.y - 0x4000;
+            angle = rotation.y - ANGLE_DEGREES(90);
             VecCopy(&pos, &position);
             pos.x += 16.0f * sin_table_lookup(angle);
             pos.z += 16.0f * cos_table_lookup(angle);

@@ -27,6 +27,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -374,12 +375,12 @@ void TWindowSubCustomEquip::update_rotate_anim() {
         this->front_bank = 0;
         this->back_bank = 1;
         place_bank_slot_on_ring(this->angle, 9);
-        place_bank_slot_on_ring(this->angle + 0x8000, 0);
+        place_bank_slot_on_ring(this->angle + ANGLE_DEGREES(180), 0);
         return;
     }
     this->front_bank = 1;
     this->back_bank = 0;
-    place_bank_slot_on_ring(this->angle + 0x8000, 9);
+    place_bank_slot_on_ring(this->angle + ANGLE_DEGREES(180), 9);
     place_bank_slot_on_ring(this->angle, 0);
 }
 

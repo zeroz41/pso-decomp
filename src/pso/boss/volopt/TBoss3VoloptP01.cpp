@@ -41,6 +41,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
@@ -127,11 +128,11 @@ TBoss3VoloptP01::TBoss3VoloptP01(TBoss3Volopt *parent, s32 index, u16 id, s32 gr
     room = parent->room;
     set_group = parent->set_group;
     init_params();
-    angle = (s32)(182.04445f * (f32)(index * 60));
+    angle = (s32)(DEGREES_TO_ANGLE * (f32)(index * 60));
     position.x = 76.0f * cos_table_lookup(angle) + boss3_volopt_spawn_pos.x;
     position.z = 76.0f * sin_table_lookup(angle) + boss3_volopt_spawn_pos.z;
     position.y = 0.0f;
-    rotation.y = -0x4000 - angle;
+    rotation.y = -ANGLE_DEGREES(90) - angle;
     shutter = new TObjVoloptShutter(index);
 }
 #pragma pop

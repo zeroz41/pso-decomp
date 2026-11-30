@@ -21,6 +21,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/math/AngleUnits.h"
 
 
 void debug_weapon_attack_hook(void) {  }
@@ -48,7 +49,7 @@ void TItemShootSRankPunch::render() {
         set_texlist(texture_list);
         post_translate_matrix(&m_pos.x);
         rotate_matrix_y(NULL, rot.y);
-        rotate_matrix_x(NULL, rot.x - 0x4000);
+        rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
         draw_ginja_object(model);
         pop_matrix();
     }

@@ -29,6 +29,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/map/FloorArea.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
@@ -332,15 +333,15 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     start = row->start;
     width = FOG_MAX;
     if (FOG_ZERO != row->waves[2]) {
-        t = row->waves[2] * sin_table_lookup((s32)((182.04445f) * ((f32)actor_frame_tick * row->waves[0] + (f32)row->wave_phases[2])));
+        t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0] + (f32)row->wave_phases[2])));
         end += t;
     }
     if (FOG_ZERO != row->waves[4]) {
-        t = row->waves[4] * sin_table_lookup((s32)((182.04445f) * ((f32)actor_frame_tick * row->waves[0] + (f32)row->wave_phases[4])));
+        t = row->waves[4] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0] + (f32)row->wave_phases[4])));
         start += t;
     }
     if (FOG_ZERO != row->waves[6]) {
-        width = (f32)row->wave_phases[6] * sin_table_lookup((s32)((182.04445f) * ((f32)actor_frame_tick * row->waves[0]))) + row->waves[6];
+        width = (f32)row->wave_phases[6] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0]))) + row->waves[6];
     }
     dirty |= 1;
 }

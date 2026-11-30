@@ -1,4 +1,5 @@
 #include "pso/player/PlayerClassStats.h"
+#include "pso/math/AngleUnits.h"
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3] = {
     { 2.0f, 1.0f },
@@ -55,18 +56,18 @@ LAYOUT_ASSERT(ProfessionFactorsSize, sizeof(PlayerProfessionStatFactors)==8);
 
 extern const ActorParamBlock class_defense_template_table[12] = { 0 };
 extern const AttackParams class_attack_template_table[12] = {
-    { 5, 10, 650, 0, 30.0f, 0x2000, 10.0f },
-    { 5, 10, 610, 0, 20.0f, 0x2000, 10.0f },
-    { 5, 10, 610, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 760, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 710, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 730, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 620, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 600, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 600, 0, 20.0f, 0x2000, 10.0f },
-    { 5, 10, 680, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 620, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 680, 0, 20.0f, 0x2000, 10.0f },
+    { 5, 10, 650, 0, 30.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 760, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 710, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 730, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
 };
 extern const f32 attack_marker_table[19][3] = {
     { 17.0f, 19.0f, 19.0f },
@@ -465,7 +466,7 @@ extern const Vec hospital_positions_ep2[4] = {
     { 23.0f, 0.0f, -197.0f },
 };
 extern const s32 hospital_yaw_by_episode[EPISODE_COUNT] = {
-    0x8000, 0xb000,
+    ANGLE_DEGREES(180), 0xB000,  // 0xB000 = 247.5 degrees
 };
 extern const Vec guild_return_positions_ep1[4] = {
     { 190.0f, 0.0f, 330.0f },
@@ -480,14 +481,14 @@ extern const Vec guild_return_positions_ep2[4] = {
     { 10.0f, 0.0f, 218.0f },
 };
 extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT] = {
-    0xe400, 0xc000,
+    0xE400, ANGLE_DEGREES(270),  // 0xE400 = 320.625 degrees
 };
 extern const Vec offline_city_arrival_positions[EPISODE_COUNT] = {
     { 0.0f, 0.0f, -2015.0f },
     { -9998.0f, 30.0f, -198.0f },
 };
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
-    0x8000, 0x8000,
+    ANGLE_DEGREES(180), ANGLE_DEGREES(180),
 };
 extern const s32 hurt_protection_ticks_offline[4] = {
     60, 60, 60, 60,

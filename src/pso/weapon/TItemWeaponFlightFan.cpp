@@ -10,6 +10,7 @@
 #include "pso/object/base/TObjBase.h"
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponFlightFan::transform_model_node() {
     switch (get_model_node_counter()) {
@@ -31,7 +32,7 @@ void TItemWeaponFlightFan::update_idle() {
 }
 
 void TItemWeaponFlightFan::update_attack() {
-    rotation_x = 10922;
+    rotation_x = ANGLE_DEGREES(60);
     scale.x = scale.y = scale.z = 10.0f;
 }
 

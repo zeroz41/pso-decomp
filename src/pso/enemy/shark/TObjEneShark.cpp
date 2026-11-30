@@ -47,6 +47,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
 
 extern player_stats **shark_resource_node;
 extern AttackParams **shark_resource_buf;
@@ -558,8 +559,9 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     update_prev_position();
     copy_position();
     initialize_enemy_photon_effect(this);
-    move_timer = (s32)(182.04445f * (360.0f * random_ratio()));
-    resetTimer = 0xF;
+    // Random start phase in 0..65535, written as a random angle.
+    move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+    resetTimer = 15;
     timer = resetTimer;
     phase = 0;
     retreat_timer = 0;

@@ -10,6 +10,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/math/AngleUnits.h"
 
 s32 network_wait_icon_frame;
 
@@ -61,11 +62,11 @@ void draw_network_wait_icon(void) {
     scale[1] = (0.5f);
     draw_wait_icon_quad(pos, scale, 0, uv_angle);
     scale[0] = 1.0f;
-    scale[1] = (0.5f);
-    draw_wait_icon_quad(pos, scale, 0x2000, uv_angle);
+    scale[1] = 0.5f;
+    draw_wait_icon_quad(pos, scale, ANGLE_DEGREES(45), uv_angle);
     scale[0] = 1.0f;
-    scale[1] = (0.5f);
-    draw_wait_icon_quad(pos, scale, -0x2000, uv_angle);
+    scale[1] = 0.5f;
+    draw_wait_icon_quad(pos, scale, -ANGLE_DEGREES(45), uv_angle);
     end_screen_draw();
     set_default_alpha_blend();
 }

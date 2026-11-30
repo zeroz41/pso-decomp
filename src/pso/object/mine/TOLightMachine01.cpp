@@ -21,6 +21,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -97,8 +98,8 @@ TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     model_radius = model->chunk_model->r;
     actorFlags = (s32) (actorFlags | 0x40000000);
     bob_speed = (f32) ((0.1f * (f32) set_params[0]) + 1.0f);
-    bob_angle_step = (s32) (182.04445f * (360.0f / (30.0f / bob_speed)));
-    bob_angle = (s32) (182.04445f * (360.0f * (3.0517578e-05f * (f32) rand())));
+    bob_angle_step = (s32) (DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_speed)));
+    bob_angle = (s32) (DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32) rand())));
     bob_amplitude = (f32) ((0.1f * (f32) set_params[1]) + 0.5f);
     bob_offset = (f32) (bob_amplitude * sin_table_lookup(bob_angle));
     spin_angle = 0;

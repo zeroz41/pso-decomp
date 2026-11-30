@@ -7,6 +7,7 @@
 #include "pso/effect/item/TItemEffLavis.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponLavisCannon::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
@@ -20,7 +21,7 @@ void TItemWeaponLavisCannon::emit_marker_effects() {
 void TItemWeaponLavisCannon::transform_model_node() {
     if (get_model_node_counter() == 2) {
         rotate_matrix_z(NULL, rotation_z);
-        advance_angle_wrap(&rotation_z, 0x1999);
+        advance_angle_wrap(&rotation_z, ANGLE_DEGREES(36));
     }
 }
 

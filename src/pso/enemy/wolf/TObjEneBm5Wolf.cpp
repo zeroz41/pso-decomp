@@ -448,10 +448,10 @@ void TObjEneBm5Wolf::select_subtype() {
 void TObjEneBm5Wolf::advance_pose_turn(s32 target) {
     s32 d;
     d = angle_diff_s16(this->rotation.y, target);
-    if (d > 0x4000) {
-        d = 0x4000;
-    } else if (d < -0x4000) {
-        d = -0x4000;
+    if (d > ANGLE_DEGREES(90)) {
+        d = ANGLE_DEGREES(90);
+    } else if (d < -ANGLE_DEGREES(90)) {
+        d = -ANGLE_DEGREES(90);
     }
     if (this->turn_offset * d >= 0) {
         this->turn_offset = approach_angle_limited(this->turn_offset, d, 0x800);
@@ -487,7 +487,7 @@ void TObjEneBm5Wolf::choose_roaming_destination() {
     dir.y = 0.0f;
     dir.z = this->position.z - this->group_anchor.z;
     normalize_vector_xz(&dir);
-    rotate_xz_pair_by_angle(&dir.x, &dir.z, (s32) (32768.0f * this->random_ratio()) + 0x4000);
+    rotate_xz_pair_by_angle(&dir.x, &dir.z, (s32) (32768.0f * this->random_ratio()) + ANGLE_DEGREES(90));
     radius = 120.0f * this->rand_range(0.3f, 1.0f);
     this->destination.x = (f32) ((dir.x * radius) + this->group_anchor.x);
     this->destination.z = (f32) ((dir.z * radius) + this->group_anchor.z);
@@ -575,10 +575,10 @@ s32 TObjEneBm5Wolf::select_death_direction(s32 *heading) {
         side.z = cos_table_lookup(this->rotation.y);
         if (is_vec_xz_cross_negative(&side, &v)) {
             ret = 0;
-            *heading += 0x4000;
+            *heading += ANGLE_DEGREES(90);
         } else {
             ret = 1;
-            *heading -= 0x4000;
+            *heading -= ANGLE_DEGREES(90);
         }
     } else {
         ret = 0;
@@ -1167,7 +1167,7 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
         this->desired_speed = 2.0f;
         this->substate = 0;
         this->state_timer = 0;
-        calc_rotated_vector(0x1C71, src, ang);
+        calc_rotated_vector(ANGLE_DEGREES(40), src, ang);
         VecCopy(dst, src);
         this->base_heading = *ang;
         break;
@@ -1193,10 +1193,10 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
                 this->update_velocity();
                 if (this->state_timer == 0) {
                     this->state_timer = 1;
-                    calc_rotated_vector(-0x1C71, src, ang);
+                    calc_rotated_vector(-ANGLE_DEGREES(40), src, ang);
                 } else {
                     this->state_timer = 0;
-                    calc_rotated_vector(0x1C71, src, ang);
+                    calc_rotated_vector(ANGLE_DEGREES(40), src, ang);
                 }
             }
             if (is_passing_frame(this->frame_count - 1.0f)) {
@@ -1273,7 +1273,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
                 vx = sin_table_lookup(this->current_target->rotation.y);
                 c = cos_table_lookup(this->current_target->rotation.y);
                 vz = vx * b->x + c * b->z;
-                if (vz < cos_table_lookup(0x6AAA)) {
+                if (vz < cos_table_lookup(ANGLE_DEGREES(150))) {
                     this->transition_enemy_state(11);
                 }
             }
@@ -1868,7 +1868,7 @@ void TObjEneBm5Wolf::render() {
                 rotate_matrix_y(0, this->rotation.y);
                 translate_matrix(0, 0.0f, 0.0f, -10.0f);
                 scale_matrix(0, 1.2f, 1.0f, 3.0f);
-                rotate_matrix_x(0, -0x4000);
+                rotate_matrix_x(0, -ANGLE_DEGREES(90));
                 draw_blob_shadow(0);
                 pop_matrix();
             }

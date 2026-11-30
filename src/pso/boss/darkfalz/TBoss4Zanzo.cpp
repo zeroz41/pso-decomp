@@ -1,5 +1,6 @@
 #include "pso/player/PlayerStats.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -371,7 +372,7 @@ void TBoss4Type2::draw_hanger() {
 }
 
 s32 TBoss4Type2::pick_random_angle() {
-    return (s32)(49152.0f * random_ratio()) + 0x2000 + angle;
+    return (s32)(49152.0f * random_ratio()) + ANGLE_DEGREES(45) + angle;
 }
 
 #pragma push
@@ -513,10 +514,10 @@ void TBoss4Type2::find_target_pos(Vec *out) {
         return;
     }
     s = 200.625f * random_ratio();
-    a1 = (s32)((10430.38043493439) * atan2_float(-position.x, -position.z));
+    a1 = (s32)(RADIANS_TO_ANGLE * atan2_float(-position.x, -position.z));
     b = (s32)(49152.0f * random_ratio());
     ang = b + a1;
-    ang -= 0x6000;
+    ang -= ANGLE_DEGREES(135);
     out->x = s * sin_table_lookup(ang);
     out->y = 0.0f;
     out->z = s * cos_table_lookup(ang);
@@ -715,7 +716,7 @@ void TBoss4Type2::move_update() {
         diff = angle_diff_s16(base_angle, target_angle);
         if (!(action_timer & 3)) {
             ratio = turn_ratio;
-            if (ratio > 0.05f && ratio < 0.95f && (diff <= -0x4000 || diff >= 0x4000)) {
+            if (ratio > 0.05f && ratio < 0.95f && (diff <= -ANGLE_DEGREES(90) || diff >= ANGLE_DEGREES(90))) {
                 spawn_afterimages();
             }
         }
@@ -759,12 +760,12 @@ void TBoss4Type2::beam_enter() {
     } else {
         normalize_vector(&beam_dir);
     }
-    side = (s32)((10430.38043493439) * atan2_float(beam_dir.x, beam_dir.z));
+    side = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_dir.x, beam_dir.z));
     heading = side;
     if (action - 6 == 0) {
-        side = heading + 0x4000;
+        side = heading + ANGLE_DEGREES(90);
     } else {
-        side = 0x4000;
+        side = ANGLE_DEGREES(90);
         side = heading - side;
     }
     beam_side.x = sin_table_lookup(side);
@@ -834,8 +835,8 @@ void TBoss4Type2::beam_update() {
             normalize_vector(&beam_pos);
             beam_pos.x *= 280.0f;
             beam_pos.z *= 280.0f;
-            a = (s32)((10430.38043493439) * atan2_float(beam_pos.x, beam_pos.z));
-            b = (s32)((10430.38043493439) * atan2_float(beam_dir.x, beam_dir.z));
+            a = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_pos.x, beam_pos.z));
+            b = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_dir.x, beam_dir.z));
             b += angle_diff_s16(b, a);
             beam_dir.x = -sin_table_lookup(b);
             beam_dir.z = -cos_table_lookup(b);

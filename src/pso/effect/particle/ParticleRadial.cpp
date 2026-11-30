@@ -40,6 +40,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/math/AngleUnits.h"
 
 static const Angle3 radial_particle_zero_angles = { 0, 0, 0 };
 
@@ -179,7 +180,7 @@ void TParticleRadial::render() {
         project_world_to_screen(NULL, &end, &end_screen.x);
         end_screen.x = end_screen.x - start_screen.x;
         end_screen.y = end_screen.y - start_screen.y;
-        sprite.angle = (s16)(10430.38043493439 * atan2_float(end_screen.y, end_screen.x));
+        sprite.angle = (s16)(RADIANS_TO_ANGLE * atan2_float(end_screen.y, end_screen.x));
         sprite.scale_x = param->streak_width * len;
         sprite.scale_y = param->streak_height * len;
     } else {

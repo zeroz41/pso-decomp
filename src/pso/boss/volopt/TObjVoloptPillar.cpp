@@ -27,6 +27,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/DebugFont.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
 const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};
@@ -81,7 +82,7 @@ void TObjVoloptPillar::render() {
         push_matrix();
         translate_matrix(0, position.x, 0.3f, position.z);
         rotate_matrix_y(0, rotation.y);
-        rotate_matrix_x(0, -0x4000);
+        rotate_matrix_x(0, -ANGLE_DEGREES(90));
         scale_matrix(0, scale, scale, scale);
         draw_blob_shadow(0);
         pop_matrix();
@@ -125,7 +126,7 @@ void TObjVoloptPillar::run_task() {
                             {
                                 Vec away = *&target->position;
                                 subtract_vector(&away, &boss3_volopt_spawn_pos);
-                                angle = 10430.38043493439 * atan2_float(away.x, away.z);
+                                angle = RADIANS_TO_ANGLE * atan2_float(away.x, away.z);
                                 {
                                     Vec push = volopt_pillar_push;
                                     push.x = TBoss3VoloptP02::get_float_param(2);

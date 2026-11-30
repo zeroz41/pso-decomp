@@ -56,6 +56,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -592,7 +593,7 @@ void TObjEneDelDepth::update_movement() {
                 d = 1.2f * TObjEneDelDepth_collision_body_parts[0].radius;
                 p.x += d * n.x;
                 p.z += d * n.z;
-                this->angle = (s32)(10430.38043493439 * atan2_float(n.x, n.z));
+                this->angle = (s32)(RADIANS_TO_ANGLE * atan2_float(n.x, n.z));
                 if (csnVector(&this->prev_position, &p, 0x88E0) == 0) {
                     ang = 1;
                 }
@@ -618,7 +619,7 @@ void TObjEneDelDepth::update_movement() {
         this->direction.y = 0.0f;
         this->direction.z = s * this->direction.x + c * this->direction.z;
         normalize_vector(&this->direction);
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(this->direction.x, this->direction.z));
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->direction.x, this->direction.z));
         VecCopy((Vec *)&this->position, (const Vec *)&this->prev_position);
     }
     if (this->progress <= 0.0f && 0.0f == this->movementSpeed) {
@@ -695,7 +696,7 @@ void TObjEneDelDepth::update_look_around() {
     this->rotation.y = (s32)(f * (f32)this->turnSpeed + (f32)this->rotation.y);
     if (this->targetPlayer == NO_ENTITY_ID) {
         id = find_nearest_visible_player(this, &v, 162.5f);
-        if (id != 0xFFFF && angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) < 0x1C71) {
+        if (id != NO_ENTITY_ID && angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(40)) {
             this->angle = 0;
             this->targetPlayer = id;
         }
@@ -709,7 +710,7 @@ void TObjEneDelDepth::update_look_around() {
             w.x = 1.0f;
     w.z = w.y = 0.0f;
             TObjPlayer::calc_distance_to_client(this, this->targetPlayer, &w);
-            this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(10430.38043493439 * atan2_float(w.x, w.z)), 0x280);
+            this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(w.x, w.z)), 0x280);
         }
         if (this->timer > lim) {
             this->motionController->set_motion(0);
@@ -726,8 +727,8 @@ void TObjEneDelDepth::update_look_around() {
 #pragma pop
 
 void TObjEneDelDepth::init_depth() {
-    this->set_depth_offset(0x1E, 0x1E);
-    this->turnSpeed = 0x888;
+    this->set_depth_offset(30, 30);
+    this->turnSpeed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
         this->turnSpeed = this->turnSpeed * 0xFFFFFFFF;
     }
@@ -740,9 +741,9 @@ void TObjEneDelDepth::update_spin_search() {
     s32 r = 0;
     s32 t;
     this->rotation.y = this->rotation.y + this->turnSpeed;
-    if (this->find_nearest_enemy_with_flag(&sp, 500.0f) != 0xFFFF) {
-        t = (s32) (10430.38043493439 * atan2_float(sp.x, sp.z));
-        if (angle_difference_abs(this->rotation.y, t) < 0x444) {
+    if (this->find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
+        t = (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
+        if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
             this->rotation.y = t;
             r = 1;
         }
@@ -765,7 +766,7 @@ void TObjEneDelDepth::move_toward_target() {
     if (id != NO_ENTITY_ID) {
         TObjPlayer::calc_distance_to_client(this, static_cast<u16>(id), &v);
     }
-    ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
     this->rotation.y = approach_angle_limited(this->rotation.y, ang, 0x200);
     if (angle_difference_abs(this->rotation.y, ang) < 0x200) {
         this->timer = 0;
@@ -995,8 +996,8 @@ void TObjEneDelDepth::update_fall_to_ground() {
             }
             break;
         }
-        s = sin_table_lookup(0x4000);
-        co = cos_table_lookup(0x4000);
+        s = sin_table_lookup(ANGLE_DEGREES(90));
+        co = cos_table_lookup(ANGLE_DEGREES(90));
         tries--;
         this->fallVelocity.x = co * this->fallVelocity.x + s * this->fallVelocity.z;
         this->fallVelocity.z = -s * this->fallVelocity.x + co * this->fallVelocity.z;
@@ -1123,7 +1124,7 @@ void TObjEneDelDepthBomb::render() {
     translate_matrix(0, position.x, 0.1f + groundHeight, position.z);
     direction_to_rotation_xz((u8 *)&ground_normal, &rotationX, &rotationZ);
     rotate_matrix_z(0, rotationZ);
-    rotate_matrix_x(0, rotationX + 0x4000);
+    rotate_matrix_x(0, rotationX + ANGLE_DEGREES(90));
     f32 height = position.y - groundHeight;
     if (height > 40.0f) {
         height = 40.0f;

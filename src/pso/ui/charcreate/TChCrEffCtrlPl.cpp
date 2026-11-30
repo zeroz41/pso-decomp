@@ -7,6 +7,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/math/AngleLookup.h"
 #include "pso/system/vector.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -36,10 +37,10 @@ void TChCrEffCtrlPl::run_task() {
     f32 v;
     f32 x;
     f32 y;
-    blink_angle += 0xB60;
-    pos.x += (0.05f) * (target_pos.x - pos.x);
-    pos.y += (0.05f) * (target_pos.y - pos.y);
-    fade += (0.011111111f);
+    blink_angle += ANGLE_DEGREES(16);
+    pos.x += 0.05f * (target_pos.x - pos.x);
+    pos.y += 0.05f * (target_pos.y - pos.y);
+    fade += 0.011111111f;
     if (fade > 1.0f) {
         fade = 1.0f;
     }

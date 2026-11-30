@@ -14,15 +14,15 @@ struct TechniqueParams {
     s16 charge_speed; // "CH_SPD" in TTecShot's readout; lowered per level above 4, at least 0
     s16 mental;      // "MENTAL" in TTecShot's readout; raised by mental_per_level per level
     s16 effect_kind; // 1 Foie line, 2 Barta line, 3 Zonde line and Grants, 5 Megid, 6-14 one per support technique
-    s32 angle;       // degrees in the table; Foie, Rafoie, Barta, Gibarta and Megid turn it into angle units (65536 / 360)
-    s32 pad_1C;
+    s32 angle;       // angle units in the table; Foie, Rafoie, Barta, Gibarta and Megid still multiply it by DEGREES_TO_ANGLE
+    s32 pad_1C;      // angle-unit values in the table (40 or 90 degrees); only copied
     s16 duration;       // frames an area lasts (RaBarta); lowered every 5 or 10 levels, at least 10
     u8 pad_22;
     u8 tp_cost_percent;  // percent of a level added to tp_cost
     s16 power_per_level;  // added to power once per level
     s16 range_step;  // added to range per level above 4 or per 5 levels
     s16 mental_per_level;
-    s16 angle_step;  // degrees added to angle per 5 levels
+    s16 angle_step;  // added to angle per 5 levels, before the DEGREES_TO_ANGLE scaling
 
     void copy(TechniqueParams *src);
 };

@@ -22,6 +22,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_butterfly_lobby_model_names[3] = {"lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL};
 const char *bm_butterfly_lobby_motion_names[2] = {"lobby_chou00_bule.njm", NULL};
@@ -39,7 +40,7 @@ void TObjButterflyLobby::draw_butterfly() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, -0x2000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(45));
     if ((s32) appear_state != 3) {
         size = appear_scale;
         scale_matrix(0, size, size, size);

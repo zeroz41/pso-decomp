@@ -62,6 +62,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -517,7 +518,7 @@ void TBoss3VoloptP02::update_attack() {
             break;
         }
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
-        turn_toward_point(&target->position, 0x566, -0x4000);
+        turn_toward_point(&target->position, 1382, -ANGLE_DEGREES(90));
         play_persistent_sound(0x4003A60E, this, &position, 0, 0);
         advance_animation();
         render_anim_model_at_pos();
@@ -536,7 +537,7 @@ void TBoss3VoloptP02::update_attack() {
             break;
         }
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
-        turn_toward_point(&target->position, 0x566, -0x4000);
+        turn_toward_point(&target->position, 1382, -ANGLE_DEGREES(90));
         play_persistent_sound(0x4003A60E, this, &position, 0, 0);
         advance_animation();
         render_anim_model_at_pos();
@@ -559,7 +560,7 @@ void TBoss3VoloptP02::update_attack() {
             run_idle_action();
             break;
         }
-        turn_toward_point(&target->position, 0x566, -0x4000);
+        turn_toward_point(&target->position, 1382, -ANGLE_DEGREES(90));
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
         render_anim_model_at_pos();
         get_anim_node_position(0x3C, &line_origin);
@@ -836,7 +837,7 @@ void TBoss3VoloptP02::update_back_attack() {
         if (target != NULL) {
             Vec v = *&target->position;
             subtract_vector(&v, &position);
-            rotation.y = approach_angle_limited(rotation.y, (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(v.x, v.z)) + 0x8000, 0x566);
+            rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180), 1382);
         }
         if (--timer <= 0) {
             this->requested_action = 7;
@@ -868,7 +869,7 @@ void TBoss3VoloptP02::update_back_attack() {
         collect_targets_in_front();
         for (i = 0; i < (count = front_target_count); i++) {
             get_anim_node_position(volley_node_ids[i], &pos);
-            new TBoss3VoloptMissile(this, &pos, rotation.y + 0x8000, front_target_ids[i]);
+            new TBoss3VoloptMissile(this, &pos, rotation.y + ANGLE_DEGREES(180), front_target_ids[i]);
         }
         if (count > 0) {
             play_sound_effect(0x4003AD13, &position, 0, 0);
@@ -1016,7 +1017,7 @@ void TBoss3VoloptP02::update_fade_state() {
         }
         node_44_color[7] = alpha;
         node_3f_color[7] = alpha;
-        pulse_angle = 0x4000;
+        pulse_angle = ANGLE_DEGREES(90);
         position.y = 25.0f * -((0.025641026f * this->frame) - 1.0f);
         if (this->frame >= 38.0f) {
             position.y = 0.0f;
@@ -1114,7 +1115,7 @@ void TBoss3VoloptP02::spawn_ambient_particles() {
     s32 angle;
     if (actor_frame_tick & 1) {
         radius = (10.0f * ((1.0f / 32768.0f) * (f32)rand())) + 35.0f;
-        angle = (s32)(182.04445f * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         pos.x = (radius * cos_table_lookup(angle)) + position.x;
         pos.y = (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
         pos.z = (radius * sin_table_lookup(angle)) + position.z;
@@ -1265,7 +1266,7 @@ s16 TBoss3VoloptP02::collect_targets_in_front() {
         {
             Vec v = player->body_center;
             subtract_vector(&v, &body_center);
-            if (angle_difference_abs(rotation.y + 0x8000, (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(v.x, v.z))) > 0x1C71) {
+            if (angle_difference_abs(rotation.y + ANGLE_DEGREES(180), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) > ANGLE_DEGREES(40)) {
                 continue;
             }
         }
@@ -1297,7 +1298,7 @@ u16 TBoss3VoloptP02::find_facing_player() {
         {
             Vec v = player->body_center;
             subtract_vector(&v, &body_center);
-            d = ABS(angle_difference_abs(rotation.y + 0x8000, (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(v.x, v.z))));
+            d = ABS(angle_difference_abs(rotation.y + ANGLE_DEGREES(180), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))));
             if (d <= best) {
                 best = d;
                 id = player->get_entity_id();
@@ -1369,7 +1370,7 @@ void TBoss3VoloptP02::push_players_out_of_radius() {
         if (xz_distance_squared(&position, &player->position) <= 1225.0f) {
             Vec v = *&player->position;
             subtract_vector(&v, &position);
-            angle = (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(v.z, v.x));
+            angle = (s32)(RADIANS_TO_ANGLE * atan2_float(v.z, v.x));
             v.x = 50.0f * cos_table_lookup(angle);
             v.z = 50.0f * sin_table_lookup(angle);
             vec3_add_to(&v, &position);
@@ -1411,9 +1412,9 @@ void TBoss3VoloptP02::collect_targets_in_arc() {
     s32 i;
     TObjPlayer *player;
     phase2 = TBoss3Volopt::is_v2_mode();
-    limit = 0x31C7;
+    limit = ANGLE_DEGREES(70);
     if (phase2 != 0) {
-        limit = 0x471C;
+        limit = ANGLE_DEGREES(100);
     }
     arc_target_count = 0;
     for (i = 0; i < registered_player_count; i++) {
@@ -1430,7 +1431,7 @@ void TBoss3VoloptP02::collect_targets_in_arc() {
         {
             Vec v = player->body_center;
             subtract_vector(&v, &body_center);
-            if (angle_difference_abs(rotation.y + 0x4000, (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(v.x, v.z))) > limit) {
+            if (angle_difference_abs(rotation.y + ANGLE_DEGREES(90), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) > limit) {
                 continue;
             }
         }
@@ -1591,7 +1592,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         for (i = 0; i < 4; i++) {
             matrix_mult_vec(0, &v, &ring_positions[i]);
             vec3_add_to(&ring_positions[i], &position);
-            rotate_matrix_y(0, 0x4000);
+            rotate_matrix_y(0, ANGLE_DEGREES(90));
         }
         pop_matrix();
         if (ring_timer <= 0) {

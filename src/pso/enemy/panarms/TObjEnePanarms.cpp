@@ -55,6 +55,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -407,7 +408,7 @@ void TObjEnePanarms::draw_shadow() {
         direction_to_rotation_xz((u8 *)&ground_normal, &angle_x, &angle_z);
         rotate_matrix_z(0, angle_z);
         rotate_matrix_y(NULL, rotation.y);
-        rotate_matrix_x(0, angle_x + 0x4000);
+        rotate_matrix_x(0, angle_x + ANGLE_DEGREES(90));
         d = this->position.y - this->ground_y;
         if (d > 40.0f) {
             d = 40.0f;
@@ -508,7 +509,7 @@ u16 TObjEnePanarms::turn_to_nearest_player(s32 max_step, s32 mode) {
                 var *= -1;
             }
         }
-        rotation.y = approach_angle_limited(rotation.y, var + (s32) (10430.38043493439 * atan2_float(sp.x, sp.z)), max_step);
+        rotation.y = approach_angle_limited(rotation.y, var + (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
     }
     return t;
 }
@@ -522,7 +523,7 @@ void TObjEnePanarms::turn_toward_target(s32 max_step) {
         rotation.y = rotation.y + max_step;
         return;
     }
-    rotation.y = approach_angle_limited(rotation.y, (s32) (10430.38043493439 * atan2_float(sp.x, sp.z)), max_step);
+    rotation.y = approach_angle_limited(rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
 }
 
 #pragma push
@@ -558,9 +559,9 @@ s32 TObjEnePanarms::find_combine_position() {
             VecCopy(&position, &probe);
             left = halves[0];
             right = halves[1];
-            rotation.y = (s32) (10430.38043493439 * atan2_float(
+            rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float(
                 right->position.x - left->position.x,
-                right->position.z - left->position.z)) + 0x4000;
+                right->position.z - left->position.z)) + ANGLE_DEGREES(90);
             return 1;
         }
         t += 10.0f;
@@ -609,7 +610,7 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
     }
     for (r = 10.0f; r <= 20.0f; r += 10.0f) {
         step = (s32)(655360.0f / (6.28f * r));
-        for (a = 0; a < 0x10000; a += step) {
+        for (a = 0; a < ANGLE_DEGREES(360); a += step) {
             VecCopy(&v, pos);
             v.x += r * sin_table_lookup(a);
             v.y += 10.0f;
@@ -708,8 +709,8 @@ void TObjEnePanarms::update_wait_hidden() {
     s32 t;
     if (--this->state_timer < 0) {
         r = 1;
-    } else if ((t = find_nearest_visible_player(this, &sp, (f32) this->search_range)) != 0xFFFF) {
-        this->rotation.y = (s32) (10430.38043493439 * atan2_float(sp.x, sp.z));
+    } else if ((t = find_nearest_visible_player(this, &sp, (f32) this->search_range)) != NO_ENTITY_ID) {
+        this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         r = 1;
     }
     if (r != 0) {
@@ -936,11 +937,11 @@ void TObjEnePanarms::enter_beam_up() {
     s32 angle;
     this->collision_body_parts->flags |= 1;
     this->clear_actor_flags(0x04040000U);
-    angle = this->rotation.y + 0x4000;
+    angle = this->rotation.y + ANGLE_DEGREES(90);
     angles.y = 0;
     angles.x = angle;
-    angles.z = 0x4000;
-    particle_handles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&draw_positions[2], &angles, 0x105);
+    angles.z = ANGLE_DEGREES(90);
+    particle_handles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&draw_positions[2], &angles, 261);
     direction.y = 0.0f;
     direction.x = sin_table_lookup(this->rotation.y);
     direction.z = cos_table_lookup(this->rotation.y);
@@ -990,12 +991,12 @@ void TObjEnePanarms::enter_beam_down() {
     s32 angle;
     this->collision_body_parts->flags |= 1;
     this->clear_actor_flags(0x04040000U);
-    spawn_directional_particle(&draw_positions[4], &rotation, 0x109);
-    angle = this->rotation.y - 0x4000;
+    spawn_directional_particle(&draw_positions[4], &rotation, 265);
+    angle = this->rotation.y - ANGLE_DEGREES(90);
     angles.y = 0;
     angles.x = angle;
-    angles.z = 0x4000;
-    particle_handles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&draw_positions[4], &angles, 0x108);
+    angles.z = ANGLE_DEGREES(90);
+    particle_handles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&draw_positions[4], &angles, 264);
     direction.y = 0.0f;
     direction.x = sin_table_lookup(this->rotation.y);
     direction.z = cos_table_lookup(this->rotation.y);

@@ -89,7 +89,7 @@ void TTecShot::step_ground_technique_projectile() {
         normal.y = contact->normal.y;
         normal.z = contact->normal.z;
         direction_to_rotation_xy(&normal, &yaw, &pitch);
-        if (angle_difference_abs(0, yaw) >= 0x1555) {
+        if (angle_difference_abs(0, yaw) >= ANGLE_DEGREES(30)) {
             queue_destruction();
         }
     }

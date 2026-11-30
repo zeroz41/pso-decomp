@@ -104,6 +104,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/saver/TObjEneSaver.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -312,7 +313,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     update_prev_position();
     behavior_flags = 0x550000;
     set_actor_flags(0x04040000);
-    rotation.z = 0x8000;
+    rotation.z = ANGLE_DEGREES(180);
     render_y_offset = 0.0f;
     hover_speed = 0.0f;
     hover_height = 0.0f;
@@ -491,7 +492,7 @@ void TObjEneDarkGunner::update_wait() {
     case 0:
         if (behavior_flags & 0x10000) {
             actorFlags |= 0x04040000;
-            rotation.z = 0x8000;
+            rotation.z = ANGLE_DEGREES(180);
             state = 1;
         } else {
             requested_action = 0;
@@ -611,7 +612,7 @@ void TObjEneDarkGunner::update_move() {
         if (turn_delay > 0) {
             turn_delay--;
             if (bodies->flags & 0x300000) {
-                move_heading += 0x4000;
+                move_heading += ANGLE_DEGREES(90);
                 turn_delay = 5;
             }
         }
@@ -1125,10 +1126,10 @@ void TObjEneDarkGunner::step_along_ground() {
     vec3_add_to(&pos, &vel);
     hit = csnVector(&body_center, &pos, -1);
     if (hit != NULL) {
-        a = 10430.38043493439 * atan2_float(velocity.x, velocity.z);
+        a = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
         q = hit->contact;
-        b = 10430.38043493439 * atan2_float(q->normal.x, q->normal.z);
-        move_heading = b - (0x8000 - angle_diff_s16(a, b));
+        b = RADIANS_TO_ANGLE * atan2_float(q->normal.x, q->normal.z);
+        move_heading = b - (ANGLE_DEGREES(180) - angle_diff_s16(a, b));
     }
     if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         sign = -1;

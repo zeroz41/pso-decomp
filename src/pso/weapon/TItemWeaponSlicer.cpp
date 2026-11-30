@@ -13,6 +13,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/weapon/SlicerLaunchState.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 
 void TItemWeaponSlicer::transform_model_node() {
@@ -71,8 +72,8 @@ void TItemWeaponSlicer::update_idle() {
     int limit;
     switch (get_item_index()) {
     case 5:
-        ::add_angle_clamped(&rotation, 0x1555, 0x8000);
-        limit = 0x8000;
+        ::add_angle_clamped(&rotation, ANGLE_DEGREES(30), ANGLE_DEGREES(180));
+        limit = ANGLE_DEGREES(180);
         if (limit <= rotation) {
             ::approach_value(&scale.z, -0.1f, 0.6f);
         }
@@ -81,7 +82,7 @@ void TItemWeaponSlicer::update_idle() {
         break;
     case 7:
         ::approach_value(&scale.z, -0.7f, -2.8f);
-        ::add_angle_clamped(&rotation, -0x1555, -0x8000);
+        ::add_angle_clamped(&rotation, -ANGLE_DEGREES(30), -ANGLE_DEGREES(180));
         break;
     }
 }
@@ -91,13 +92,13 @@ void TItemWeaponSlicer::update_attack() {
     case 5:
         ::approach_value(&scale.z, 0.2f, 1.0f);
         if (1.0f <= scale.z) {
-            ::add_angle_clamped(&rotation, -0x2AAA, 0);
+            ::add_angle_clamped(&rotation, -ANGLE_DEGREES(60), 0);
         }
     case 6:
         return;
     case 7:
         ::approach_value(&scale.z, 1.6f, 0.0f);
-        ::add_angle_clamped(&rotation, 0x2AAA, 0);
+        ::add_angle_clamped(&rotation, ANGLE_DEGREES(60), 0);
         break;
     }
 }

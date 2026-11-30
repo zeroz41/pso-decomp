@@ -14,6 +14,7 @@
 #include "pso/player/PlayerHoldPacket.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 // Built with -inline off,deferred (configure.py): CodeWarrior emits deferred functions
 // last to first, so they are defined here from the highest address down.
 #include "pso/ui/window/TWindowReturnCity.h"
@@ -1424,7 +1425,7 @@ void TObjPlayer::draw_projected_shadow(Vec *scale, s32 force_draw) {
     rotate_matrix_z(0, b);
     rotate_matrix_x(0, a);
     rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, -0x4000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(90));
     if (scale != NULL) {
         scale_matrix(0, scale->x, scale->z, player_one);
     }
@@ -2025,14 +2026,14 @@ s32 TObjPlayer::is_target_in_facing_cone(Vec *target) {
     fwd.x = sin_table_lookup(rotation.y);
     fwd.y = player_zero;
     fwd.z = cos_table_lookup(rotation.y);
-    x = player_front_distance * sin_table_lookup(rotation.y + 0x8000) + position.x;
-    z = player_front_distance * cos_table_lookup(rotation.y + 0x8000) + position.z;
+    x = player_front_distance * sin_table_lookup(rotation.y + ANGLE_DEGREES(180)) + position.x;
+    z = player_front_distance * cos_table_lookup(rotation.y + ANGLE_DEGREES(180)) + position.z;
     to.x = target->x - x;
     to.y = player_zero;
     to.z = target->z - z;
     normalize_vector_safe(&to);
     dot = vec3_dot(&fwd, &to);
-    if (dot < cos_table_lookup(0x1555)) {
+    if (dot < cos_table_lookup(ANGLE_DEGREES(30))) {
         return 0;
     }
     return 1;
@@ -2725,7 +2726,7 @@ void calc_wall_slide_point(const Vec *movement, const Vec *normal, Vec *out) {
 #pragma pop
 
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed) {
-    s32 angle = (s32)(10430.38043493439 * atan2_float(direction->x, direction->z));
+    s32 angle = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z));
     out->x = speed * sin_table_lookup(angle);
     out->y = player_zero;
     out->z = speed * cos_table_lookup(angle);
@@ -2747,7 +2748,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
         f32 speed;
         Vec from;
         Vec to;
-        angle = (s32)(10430.38043493439 * atan2_float(velocity.x, velocity.z));
+        angle = (s32)(RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z));
         speed = vector_length(&velocity);
         reach = speed + get_body_radius(0);
         dx = reach * sin_table_lookup(angle);
@@ -2781,7 +2782,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
     origin->y = player_body_radius + position.y;
     origin->z = position.z;
     query.rays = rays;
-    angle = (s32)(10430.38043493439 * atan2_float(move.x, move.z));
+    angle = (s32)(RADIANS_TO_ANGLE * atan2_float(move.x, move.z));
     rays[0].x = reach * sin_table_lookup(angle);
     rays[0].y = player_zero;
     rays[0].z = reach * cos_table_lookup(angle);
@@ -2824,7 +2825,7 @@ CsnHit *TObjPlayer::apply_wall_response() {
         offset->x = radius * sin_table_lookup(angle);
         offset->y = player_zero;
         offset->z = radius * cos_table_lookup(angle);
-        angle += 0x2000;
+        angle += ANGLE_DEGREES(45);
         offset++;
     }
     WallRayResult *wall = query_prepared_wall_polygons(&query);
@@ -2856,13 +2857,13 @@ CsnHit *TObjPlayer::apply_wall_response() {
             origin->z = corner.z + move.z;
             Vec first_ray;
             VecCopy(&first_ray, &query.rays[ray]);
-            angle = (s32)(10430.38043493439 * atan2_float(move.x, move.z));
+            angle = (s32)(RADIANS_TO_ANGLE * atan2_float(move.x, move.z));
             offset = rays;
             for (i = 0; i < 8; i++) {
                 offset->x = radius * sin_table_lookup(angle);
                 offset->y = player_zero;
                 offset->z = radius * cos_table_lookup(angle);
-                angle += 0x2000;
+                angle += ANGLE_DEGREES(45);
                 offset++;
             }
             WallRayResult *next = query_prepared_wall_polygons(&query);
@@ -6432,7 +6433,7 @@ void TObjPlayer::add_luck_material(u8 amount) {
 
 __declspec(section ".sdata2") extern const f32 player_zero = 0.0f;
 __declspec(section ".sdata2") extern const char status_line_break[4] = "\n";
-__declspec(section ".sdata2") extern f32 player_angle_per_degree = 182.04445f;
+__declspec(section ".sdata2") extern f32 player_angle_per_degree = DEGREES_TO_ANGLE;
 __declspec(section ".sdata2") extern f32 player_degrees_per_turn = 360.0f;
 __declspec(section ".sdata2") extern f32 player_rand_unit = 3.0517578e-05f;
 __declspec(section ".sdata2") extern f32 player_half = 0.5f;

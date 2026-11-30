@@ -45,6 +45,7 @@
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -302,7 +303,7 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
         this->project_anchor(&pos, scr);
         cx = balloon_center[0];
         cy = balloon_center[1];
-        angle = 10430.38043493439 * atan2_float(cy - scr[1], cx - scr[0]);
+        angle = RADIANS_TO_ANGLE * atan2_float(cy - scr[1], cx - scr[0]);
         s = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &pos);
         x0 = s * cos_table_lookup(angle) + scr[0];
         y0 = s * sin_table_lookup(angle) + scr[1];
@@ -313,10 +314,10 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
         colors[2].color = colors[1].color = colors[0].color = (color << 8) | (color >> 24);
         verts[0].x = x0;
         verts[0].y = y0;
-        verts[1].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle + 0x4000)) + cx);
-        verts[1].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle + 0x4000)) + cy);
-        verts[2].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle - 0x4000)) + cx);
-        verts[2].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle - 0x4000)) + cy);
+        verts[1].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle + ANGLE_DEGREES(90))) + cx);
+        verts[1].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle + ANGLE_DEGREES(90))) + cy);
+        verts[2].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle - ANGLE_DEGREES(90))) + cx);
+        verts[2].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle - ANGLE_DEGREES(90))) + cy);
         draw_polygon_2d(&prim, 3, 2, 0.04485f + draw_depth);
     }
 }
@@ -607,8 +608,8 @@ void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
     ay = 0.5f * (0.5f * target_size[1] + 10.0f);
     out[0] = ax * cos_table_lookup(angle);
     out[1] = ay * sin_table_lookup(angle);
-    if ((angle + 0x2000) & 0x4000) {
-        kx = sin_table_lookup(angle - 0x4000) / cos_table_lookup(angle - 0x4000);
+    if ((angle + ANGLE_DEGREES(45)) & 0x4000) {
+        kx = sin_table_lookup(angle - ANGLE_DEGREES(90)) / cos_table_lookup(angle - ANGLE_DEGREES(90));
         if (!(angle & 0x8000)) {
             kx = -kx;
         }
@@ -618,7 +619,7 @@ void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
             ky = 1.0f;
         }
     } else {
-        neg = (angle + 0x2000) & 0x8000;
+        neg = (angle + ANGLE_DEGREES(45)) & 0x8000;
         if (neg) {
             kx = -1.0f;
         } else {
@@ -878,15 +879,15 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (dist < 3.0f) {
         angle = 0xD400;
     } else {
-        a = (s32) (10430.38043493439 * ((f64)atan2_float(dy, dx)));
+        a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
         edge[0] = dx - reach * cos_table_lookup(a);
         edge[1] = dy - reach * sin_table_lookup(a);
         edge[0] /= 14.0f + frame_size[0];
         edge[1] /= 10.0f + frame_size[1];
-        angle = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+        angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     }
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     if (fabs_float(dist - newton_sqrtf(edge[0] * edge[0] + edge[1] * edge[1])) < 10.0f) {
@@ -910,7 +911,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     }
     angle = (s32) ((f32) a + (32768.0f * (0.000030517578f * (f32) rand()) - 16384.0f));
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -923,7 +924,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     }
     angle = (s32) (65536.0f * (0.000030517578f * (f32) rand()));
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -948,14 +949,14 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &world);
     dx = (0.5f * frame_size[0] + rect[0]) - head_position[0];
     dy = (0.5f * frame_size[1] + rect[1]) - head_position[1];
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(dy, dx)));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
     edge[0] = dx - reach * cos_table_lookup(a);
     edge[1] = dy - reach * sin_table_lookup(a);
     edge[0] /= 14.0f + frame_size[0];
     edge[1] /= 10.0f + frame_size[1];
-    angle = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
-    get_boundary_offset(angle + 0x8000, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    get_boundary_offset(angle + ANGLE_DEGREES(180), edge);
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o[0] = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -968,7 +969,7 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     }
     angle = (s32) ((f32) a + (32768.0f * (0.000030517578f * (f32) rand()) - 16384.0f));
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o[0] = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -1031,7 +1032,7 @@ s32 TWindowFukidasi::calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 
     f32 reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, world);
     f32 dx = (0.5f * size[0] + rect[0]) - scr[0];
     f32 dy = ((0.5f * size[1] + rect[1]) - 19.0f) - (scr[1] - reach);
-    return (s32) (10430.38043493439 * atan2_float(dy, dx));
+    return (s32) (RADIANS_TO_ANGLE * atan2_float(dy, dx));
 }
 
 void TWindowFukidasi::request_balloon_hide() {

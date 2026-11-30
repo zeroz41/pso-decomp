@@ -29,6 +29,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 
@@ -76,7 +77,7 @@ void TObjLight::run_task() {
         oscillation = 70.0f * sin_table_lookup(phase);
     }
     push_matrix_from(identity_matrix);
-    rotate_matrix_z(NULL, set_params[2] + (s32)(182.04445f * (f32)oscillation));
+    rotate_matrix_z(NULL, set_params[2] + (s32)(DEGREES_TO_ANGLE * (f32)oscillation));
     rotate_matrix_y(NULL, set_params[1]);
     matrix_mult_vec(NULL, &fwd, &direction);
     pop_matrices(1);

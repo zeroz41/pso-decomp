@@ -38,6 +38,7 @@
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/math/AngleUnits.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
@@ -621,7 +622,7 @@ TCharaMaking::TCharaMaking(TObject *parent) : TObject(parent) {
     m_name = TCharaMaking::name;
     new TCMCharacter(this);
     creation_main_menu_obj = TObjCMMainMenu::create(this);
-    light_pitch = 0x1555;
+    light_pitch = ANGLE_DEGREES(30);
     light_yaw = 0x9000;
     update_light_direction();
 }

@@ -30,6 +30,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 
 
 static CollisionBody volopt_missile_collision_body[1] = {
@@ -95,7 +96,7 @@ void TBoss3VoloptMissile::run_task() {
         back.y = -back.y;
         back.z = -back.z;
         direction_to_rotation_yx(&back, &trail_rotation.y, &trail_rotation.z);
-        trail_rotation.z -= 0x4000;
+        trail_rotation.z -= ANGLE_DEGREES(90);
         trail->set_direction(&trail_rotation);
         vec_set_length(&back, 10.0f);
         vec3_add_to(&back, &position);

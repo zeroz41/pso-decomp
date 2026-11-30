@@ -44,6 +44,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
@@ -243,7 +244,7 @@ void TBoss7Crawfish::aim_at_nearest_player() {
         velocity.y = 0.0f;
         velocity.z = speed * cos_table_lookup(rotation.y);
     }
-    rotation.y = 10430.38043493439 * atan2_float(velocity.x, velocity.z);
+    rotation.y = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
     change_state(2);
 }
 

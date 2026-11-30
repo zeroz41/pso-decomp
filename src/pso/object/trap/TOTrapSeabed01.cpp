@@ -2,6 +2,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
@@ -64,12 +65,12 @@ CollisionBody seabed_trap_collision_body = {
     {0.0f, 20.0f, 0.0f}, 14.0f, 0.0f, 0, 0x08011F04, {0.0f, 0.0f, 0.0f}, 0.0f,
 };
 SeabedTrapFragmentSpawn seabed_trap_fragment_spawns[6] = {
-    {2, {9.0f, 21.0f, 9.0f}, -24576},
-    {2, {9.0f, 21.0f, -9.0f}, -8192},
-    {2, {-9.0f, 21.0f, 9.0f}, 24576},
-    {2, {-9.0f, 21.0f, -9.0f}, 8192},
+    {2, {9.0f, 21.0f, 9.0f}, -ANGLE_DEGREES(135)},
+    {2, {9.0f, 21.0f, -9.0f}, -ANGLE_DEGREES(45)},
+    {2, {-9.0f, 21.0f, 9.0f}, ANGLE_DEGREES(135)},
+    {2, {-9.0f, 21.0f, -9.0f}, ANGLE_DEGREES(45)},
     {1, {-4.0f, 0.0f, -4.0f}, 0},
-    {1, {4.0f, 0.0f, 4.0f}, 32768},
+    {1, {4.0f, 0.0f, 4.0f}, ANGLE_DEGREES(180)},
 };
 static const TObjChipParams trap_seabed01_transform_params = {
     0.35f, 0.07f, 0.54f, {0.0f, 0.0f, 0.0f}, {2.5f, 6.5f, 2.5f},
@@ -249,7 +250,7 @@ void TOTrapSeabed01::draw_object_tree(NJS_OBJECT *object) {
             if (projected != 0) {
                 setup_particle_tev(0);
                 set_texture_list(trap_seabed01_texture_file);
-                load_projection_tex_matrix(0x38E);
+                load_projection_tex_matrix(ANGLE_DEGREES(5));
                 draw_ginja_model(object->model);
                 reset_particle_tev();
             } else {

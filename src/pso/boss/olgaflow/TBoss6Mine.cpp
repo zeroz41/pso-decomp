@@ -1,5 +1,6 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -112,17 +113,17 @@ void TBoss6Mine::update_facing_angles() {
             b = 0;
         } else {
             normalize_vector(&v);
-            a = (10430.38043493439) * atan2_float(-v.x, -v.z);
-            b = (10430.38043493439) * asinf(v.y);
-            if (b < -0x2000) {
-                b = -0x2000;
-            } else if (b > 0x2000) {
-                b = 0x2000;
+            a = RADIANS_TO_ANGLE * atan2_float(-v.x, -v.z);
+            b = RADIANS_TO_ANGLE * asinf(v.y);
+            if (b < -ANGLE_DEGREES(45)) {
+                b = -ANGLE_DEGREES(45);
+            } else if (b > ANGLE_DEGREES(45)) {
+                b = ANGLE_DEGREES(45);
             }
         }
-        yaw = approach_angle_limited(yaw, a, 0x1111);
-        pitch = approach_angle_limited(pitch, b, 0x444);
-        spin += 0x888;
+        yaw = approach_angle_limited(yaw, a, ANGLE_DEGREES(24));
+        pitch = approach_angle_limited(pitch, b, ANGLE_DEGREES(6));
+        spin += ANGLE_DEGREES(12);
         break;
     }
 }

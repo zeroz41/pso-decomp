@@ -7,6 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 
 void TItemWeaponImperialPick::transform_model_node() {
@@ -38,17 +39,17 @@ void TItemWeaponImperialPick::update_attack() {
             flo = 15.6f;
             lo = 0;
             fhi = 20.4f;
-            hi = 0x4000;
+            hi = ANGLE_DEGREES(90);
         } else if (this->owner->test_action_mask(0x40)) {
             flo = 12.0f;
-            lo = 0x4000;
+            lo = ANGLE_DEGREES(90);
             fhi = 24.0f;
-            hi = -0x4000;
+            hi = -ANGLE_DEGREES(90);
         } else if (this->owner->test_action_mask(0x80)) {
             flo = 14.4f;
-            lo = -0x4000;
+            lo = -ANGLE_DEGREES(90);
             fhi = 20.0f;
-            hi = 0x2000;
+            hi = ANGLE_DEGREES(45);
         } else {
             ok = 0;
         }

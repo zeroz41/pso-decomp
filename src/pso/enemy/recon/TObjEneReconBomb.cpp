@@ -28,6 +28,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -78,7 +79,7 @@ void TObjEneReconBomb::render() {
     translate_matrix(0, position.x, 0.1f + ground_y, position.z);
     direction_to_rotation_xz((u8 *)&ground_normal, &rot_a, &rot_b);
     rotate_matrix_z(0, rot_b);
-    rotate_matrix_x(0, rot_a + 0x4000);
+    rotate_matrix_x(0, rot_a + ANGLE_DEGREES(90));
     height = position.y - ground_y;
     if (height > 40.0f) {
         height = 40.0f;

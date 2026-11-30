@@ -57,6 +57,7 @@
 #include "pso/object/door/TODoorVoShip.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #pragma readonly_strings on
 
@@ -182,7 +183,7 @@ static Vec volopt_phase2_player_positions[4] = {
     {-90.0f, 0.0f, -5000.0f},
     {90.0f, 0.0f, -5000.0f},
 };
-static s32 volopt_phase2_player_angles[4] = {0, 0x8000, 0x4000, 0xC000};
+static s32 volopt_phase2_player_angles[4] = {0, ANGLE_DEGREES(180), ANGLE_DEGREES(90), ANGLE_DEGREES(270)};
 
 u16 volopt_cage_id = NO_ENTITY_ID;
 s32 volopt_cage_group = 0xFFFF;
@@ -953,7 +954,7 @@ void TBoss3Volopt::update_intro_cutscene() {
         first.frame = 0.0f;
         first.frame_step = 0.0f;
         activate_camera_mode(5);
-        first.play(0x271C);
+        first.play(ANGLE_DEGREES(55));
         state = 1;
     case 1:
         play_persistent_sound(0x4003B202, this, NULL, 0, 0);
@@ -967,7 +968,7 @@ void TBoss3Volopt::update_intro_cutscene() {
             second.frame = 0.0f;
             second.frame_step = 1.0f;
             activate_camera_mode(5);
-            second.play(0x271C);
+            second.play(ANGLE_DEGREES(55));
         }
         break;
     case 2:
@@ -1042,8 +1043,8 @@ void TBoss3Volopt::update_phase1() {
         if (--state_timer <= 0) {
             state = 4;
         }
-        angle = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
-        radius = 30.0f * (3.0517578e-05f * (f32)rand()) + 60.0f;
+        angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        radius = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) + 60.0f;
         pos.x = radius * cos_table_lookup(angle);
         pos.y = 50.0f * (3.0517578e-05f * (f32)rand()) + 10.0f;
         pos.z = radius * sin_table_lookup(angle);

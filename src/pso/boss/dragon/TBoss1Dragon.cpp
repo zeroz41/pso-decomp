@@ -13,6 +13,7 @@
 #include "pso/animation/MotionContext.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/window/DeferredPackets.h"
+#include "pso/math/AngleUnits.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -237,7 +238,7 @@ static Vec boss1_dragon_held_camera_eye_offsets[4] = {
     {300.0f, 120.0f, 50.0f},
 };
 }
-static const f64 boss1_dragon_angle_units_per_radian = 10430.38043493439;
+static const f64 boss1_dragon_angle_units_per_radian = RADIANS_TO_ANGLE;
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/camera/CameraHelpers.h"
@@ -547,9 +548,9 @@ void TBoss1Dragon::load_resources() {
     boss1_dragon_breath_local_points.vectors[0].z = (5.0f);
     capture = &boss1_dragon_breath_local_points.vectors[0];
     delta = capture + 1;
-    delta->x = (0.0f);
-    boss1_dragon_breath_local_points.vectors[1].y = sin_table_lookup(-0x1555);
-    boss1_dragon_breath_local_points.vectors[1].z = cos_table_lookup(-0x1555);
+    delta->x = 0.0f;
+    boss1_dragon_breath_local_points.vectors[1].y = sin_table_lookup(-ANGLE_DEGREES(30));
+    boss1_dragon_breath_local_points.vectors[1].z = cos_table_lookup(-ANGLE_DEGREES(30));
     vec3_add_to(delta, &boss1_dragon_breath_local_points.vectors[0]);
     boss1_dragon_breath_local_points.vectors[2].x = (0.0f);
     boss1_dragon_breath_local_points.vectors[2].y = (-1.0f);
@@ -1203,9 +1204,9 @@ s32 TBoss1Dragon::choose_burrow_ring_destination(Vec *out) {
     } else {
         r = this->sector_radii[idx];
     }
-    out->x = r * sin_table_lookup(idx * 0x1555);
-    out->y = (0.0f);
-    out->z = r * cos_table_lookup(idx * 0x1555);
+    out->x = r * sin_table_lookup(idx * ANGLE_DEGREES(30));
+    out->y = 0.0f;
+    out->z = r * cos_table_lookup(idx * ANGLE_DEGREES(30));
     return 1;
 }
 
@@ -2942,8 +2943,8 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
             Vec position;
             s32 found;
             this->action_angle += 0x40;
-            if (this->action_angle > 0x2000) {
-                this->action_angle = 0x2000;
+            if (this->action_angle > ANGLE_DEGREES(45)) {
+                this->action_angle = ANGLE_DEGREES(45);
             }
             this->impactAge++;
             if (this->impactAge >= 4) {
@@ -2984,7 +2985,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
                 this->action_angle = 0x1300;
                 this->rotation.x -= this->action_angle;
                 angle = (u16)this->rotation.x;
-                if (angle <= 0x1300 || angle >= 0x10000 - 0x1300) {
+                if (angle <= 0x1300 || angle >= ANGLE_DEGREES(360) - 0x1300) {
                     this->rotation.x = 0;
                     this->action_spin = (s32)(boss1_dragon_angle_units_per_radian *
                         atan2_float(-this->position.x, -this->position.z));
@@ -3447,7 +3448,7 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
                 }
                 this->rotation.z += this->action_spin;
             } else {
-                this->rotation.x = approach_angle_limited(this->rotation.x, 0x4000, 0x200);
+                this->rotation.x = approach_angle_limited(this->rotation.x, ANGLE_DEGREES(90), 0x200);
             }
             if (this->breath_origin.y <= boss1_dragon_arena_center.y - (50.0f)) {
                 this->stateStep = 3;
@@ -3557,7 +3558,7 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
                 this->stateStep = 1;
                 this->moko_hill->start();
                 this->restorePosition();
-                this->rotation.y = (s32) ((s32) (boss1_dragon_angle_units_per_radian * atan2_float(this->position.x, this->position.z)) + 0x8000);
+                this->rotation.y = (s32) ((s32) (boss1_dragon_angle_units_per_radian * atan2_float(this->position.x, this->position.z)) + ANGLE_DEGREES(180));
                 this->destination_direction.x = sin_table_lookup(this->rotation.y);
                 this->destination_direction.z = cos_table_lookup(this->rotation.y);
             }
@@ -3921,7 +3922,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             cam.frame = (0.0f);
             cam.frame_step = (0.5f);
             activate_camera_mode(5);
-            cam.play(0x31C7);
+            cam.play(ANGLE_DEGREES(70));
             set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
             break;
         case 1:
@@ -3931,7 +3932,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             cam.frame = (0.0f);
             cam.frame_step = (0.5f);
             activate_camera_mode(5);
-            cam.play(0x3333);
+            cam.play(ANGLE_DEGREES(72));
             set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
             break;
         }

@@ -8,6 +8,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemShootPlantainHugeFan::render() {
     if (is_owner_alive() && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
@@ -23,7 +24,7 @@ void TItemShootPlantainHugeFan::render() {
 }
 
 void TItemShootPlantainHugeFan::hook() {
-    rot.z = rot.z + 0x3333;
+    rot.z = rot.z + ANGLE_DEGREES(72);
 }
 
 TItemShootPlantainHugeFan::TItemShootPlantainHugeFan(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)

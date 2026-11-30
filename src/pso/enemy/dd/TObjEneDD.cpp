@@ -25,6 +25,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
@@ -943,7 +944,7 @@ void TObjEneDD::draw_oriented_shadow(const Vec *position, const Vec *normal, s32
     if (scale != NULL) {
         scale_current_matrix(&scale->x);
     }
-    rotate_matrix_x(0, -0x4000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(90));
     draw_blob_shadow(0);
     pop_matrix();
 }
@@ -1166,7 +1167,7 @@ s32 TObjEneDD_ST::validate_target() {
 }
 
 void TObjEneDD_ST::turn_toward_target_direction(s32 max_step) {
-    this->rotation.y = (s16) approach_angle_limited(this->rotation.y, (s32) (10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)), max_step);
+    this->rotation.y = (s16) approach_angle_limited(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), max_step);
 }
 
 void TObjEneDD_ST::turn_and_calc_shot_destination(Vec *shot_pos, s32 iscale, f32 scale) {

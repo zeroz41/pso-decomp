@@ -34,6 +34,7 @@
 #include "types.h"
 #include <string.h>
 #include "pso/ui/MenuText.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -262,7 +263,7 @@ void TObjOnlineEnding::run_task() {
         CameraParams cam;
         VecCopy(&cam.position, &eye);
         VecCopy(&cam.target, &target);
-        cam.fov = 0x1999;
+        cam.fov = ANGLE_DEGREES(36);
         set_active_camera_pose_from_params(&cam);
         scene_state = 2;
         break;

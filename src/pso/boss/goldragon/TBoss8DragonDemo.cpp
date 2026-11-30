@@ -8,6 +8,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/CameraHelpers.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -34,7 +35,7 @@ TBoss8DragonDemo::TBoss8DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
     playback.frame = this->frame;
     playback.frame_step = this->frame_step;
     activate_camera_mode(5);
-    playback.play(0x3333);
+    playback.play(ANGLE_DEGREES(72));
 }
 void TBoss8DragonColli::disable_blocking_bodies() {
     s32 i;

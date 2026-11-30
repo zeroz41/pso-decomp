@@ -3,6 +3,7 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 #include "pso/system/NinjaTypes.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 struct QuestObjectEntry;
@@ -44,7 +45,7 @@ inline void init_slicer_launch_state(SlicerLaunchState *s) {
     s->color.g = 0.0f;
     s->color.r = 0.0f;
     s->color.a = 0.0f;
-    s->spin_velocity = -0x2AAA;
+    s->spin_velocity = -ANGLE_DEGREES(60);
 }
 #else
 void init_slicer_launch_state(SlicerLaunchState *state);

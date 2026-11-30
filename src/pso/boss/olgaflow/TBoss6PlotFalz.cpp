@@ -38,6 +38,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 extern const char *boss06_plotfalz_dat_model_names[15];
@@ -521,9 +522,9 @@ s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r) {
     vec3_add_to(&a, &dir);
     VecCopy(&b, &p);
     subtract_vector(&b, &dir);
-    ang1 = (s32)(10430.38043493439 * atan2_float(a.x - c.x, a.z - c.z));
-    ang2 = (s32)(10430.38043493439 * atan2_float(b.x - c.x, b.z - c.z));
-    ang3 = (s32)(10430.38043493439 * atan2_float(pl.x - c.x, pl.z - c.z));
+    ang1 = (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - c.x, a.z - c.z));
+    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(b.x - c.x, b.z - c.z));
+    ang3 = (s32)(RADIANS_TO_ANGLE * atan2_float(pl.x - c.x, pl.z - c.z));
     s1 = angle_diff_s16(ang1, ang3);
     s2 = angle_diff_s16(ang3, ang2);
     if ((s1 >= 0 && s2 >= 0) || (s1 <= 0 && s2 <= 0)) {
@@ -835,9 +836,9 @@ void place_players_in_warp_circle(void) {
     s32 ang = 0;
     s32 i;
     if (registered_player_count <= 2) {
-        step = 0x2000;
+        step = ANGLE_DEGREES(45);
     } else {
-        step = 0x2000 / (registered_player_count - 1);
+        step = ANGLE_DEGREES(45) / (registered_player_count - 1);
     }
     for (i = 0; i < registered_player_count; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);

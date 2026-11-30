@@ -15,6 +15,7 @@
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/render/TextureState.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 // One node of the list ModelNodePositionCapture::create reads (node -1 ends it).
 
@@ -66,7 +67,7 @@ TBoss6Demo11_TYPE1_DEAD::TBoss6Demo11_TYPE1_DEAD(TBoss6PlotFalz *plot, const Vec
     emitter = NULL;
     activate_camera_mode(5);
     set_scripted_camera_origin(&position, &position, dead_camera_angles());
-    dead_camera_playback()->play(0x416C);
+    dead_camera_playback()->play(ANGLE_DEGREES(92));
     frame = 0.0f;
     timer = 0;
 }

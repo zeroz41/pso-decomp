@@ -54,6 +54,7 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -99,11 +100,11 @@ const s32 panbara_model_index_by_half[2] = {1, 2};
 
 const Vec panarms_part_offset_table[2] = {{14.851f, 0.0f, -5.1765f}, {-14.1604f, 0.0f, -5.2659f}};
 
-const s32 panbara_part_rotation_table[2] = {-26578, 26578};
+const s32 panbara_part_rotation_table[2] = {-ANGLE_DEGREES(146), ANGLE_DEGREES(146)};
 
 const Vec panarms_parent_offset_table[2] = {{17.3438f, 0.0f, 5.6544f}, {-17.3438f, 0.0f, 5.6544f}};
 
-const s32 panbara_parent_rotation_table[2] = {-10558, 10558};
+const s32 panbara_parent_rotation_table[2] = {-ANGLE_DEGREES(58), ANGLE_DEGREES(58)};
 
 const f32 panbara_target_range[2] = {100.0f, 80.0f};
 
@@ -224,7 +225,7 @@ ModelNodePositionEntry panbara_capture_nodes[2] = {
 
 TObjMotionAction *panbara_motion_params_by_half[2] = { panbara_pal_motion_params, panbara_par_motion_params };
 
-s32 panarms_turn_delta_table[2] = { 0x4000, -0x4000 };
+s32 panarms_turn_delta_table[2] = { ANGLE_DEGREES(90), -ANGLE_DEGREES(90) };
 
 TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *setData, s32 index) {
     return new TObjEnePanBARA(new TObjControl(tl_04), setData, index);
@@ -328,7 +329,7 @@ void TObjEnePanBARA::run_task() {
     partner_delta.x = partner->position.x - position.x;
     partner_delta.y = 0.0f;
     partner_delta.z = partner->position.z - position.z;
-    partner_angle = 10430.38043493439 * atan2_float(partner_delta.x, partner_delta.z);
+    partner_angle = RADIANS_TO_ANGLE * atan2_float(partner_delta.x, partner_delta.z);
     partner_distance = vector_length(&partner_delta);
     frame_count++;
     fn = panarms_state_fn_table[state].update;
@@ -435,7 +436,7 @@ void TObjEnePanBARA::update_linked_effect() {
         direction_to_rotation_xz((u8 *)&ground_normal, &tilt_x, &tilt_z);
         rotate_matrix_z(NULL, tilt_z);
         rotate_matrix_y(NULL, rotation.y);
-        rotate_matrix_x(NULL, tilt_x + 0x4000);
+        rotate_matrix_x(NULL, tilt_x + ANGLE_DEGREES(90));
         scale_matrix(NULL, 2.0f, 2.0f, 1.0f);
         if (state != 7 && state != 8) {
             draw_blob_shadow(0);
@@ -671,13 +672,13 @@ s32 TObjEnePanBARA::find_target_in_front() {
 
     if (get_state_flag() != 0) {
         ret = !partner->is_chasing_or_attacking()
-            && (target_id = find_nearest_enemy_with_flag_alt_target(&direction, panbara_target_range[half_index])) != 0xffff
-            && angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(direction.x, direction.z))) < 0x400;
+            && (target_id = find_nearest_enemy_with_flag_alt_target(&direction, panbara_target_range[half_index])) != NO_ENTITY_ID
+            && angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(direction.x, direction.z))) < 0x400;
         return (u8)ret;
     } else {
         ret = !partner->is_chasing_or_attacking()
-            && (target_id = find_nearest_visible_player(this, &direction, panbara_target_range[half_index])) != 0xffff
-            && angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(direction.x, direction.z))) < 0x400;
+            && (target_id = find_nearest_visible_player(this, &direction, panbara_target_range[half_index])) != NO_ENTITY_ID
+            && angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(direction.x, direction.z))) < 0x400;
         return (u8)ret;
     }
 }
@@ -816,8 +817,8 @@ void TObjEnePanBARA::update_wait() {
     }
     idx = find_nearest_visible_player(this, &v, 500.0f);
     ok = 0;
-    if (idx != 0xFFFF) {
-        angle = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+    if (idx != NO_ENTITY_ID) {
+        angle = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
         if (angle_difference_abs(this->rotation.y, angle) < 0x208) {
             ok = 1;
         }
@@ -909,7 +910,7 @@ void TObjEnePanBARA::update_move_to_target() {
         step.x = step.z;
         step.z = -t;
     }
-    this->rotation.y = approach_angle_limited(this->rotation.y, (s32) (10430.38043493439 * atan2_float(step.x, step.z)), 0x208);
+    this->rotation.y = approach_angle_limited(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(step.x, step.z)), 0x208);
     if (dist > 15.0f) {
         if ((this->move_speed += 0.025f) > 0.6f) {
             this->move_speed = 0.6f;
@@ -1079,7 +1080,7 @@ void TObjEnePanBARA::update_chase_target() {
     } else {
         normalize_vector(&step);
     }
-    this->rotation.y = approach_angle_limited(this->rotation.y, (s32) (10430.38043493439 * atan2_float(step.x, step.z)), 0x101);
+    this->rotation.y = approach_angle_limited(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(step.x, step.z)), 0x101);
     if (this->action_timer > 0) {
         if ((this->move_speed += 0.075f) > 1.25f) {
             this->move_speed = 1.25f;
@@ -1173,7 +1174,7 @@ void TObjEnePanBARA::update_attack() {
         play_sound_effect(remap_sound_for_area(0x4003B72F), &this->position, 0, 0);
     }
     if (this->frame < 5.0f) {
-        this->rotation.y = approach_angle_limited(this->rotation.y, panbara_retreat_angle_offset[this->half_index] + (s32) (10430.38043493439 * atan2_float(entity->position.x - this->position.x, entity->position.z - this->position.z)), 0x200);
+        this->rotation.y = approach_angle_limited(this->rotation.y, panbara_retreat_angle_offset[this->half_index] + (s32) (RADIANS_TO_ANGLE * atan2_float(entity->position.x - this->position.x, entity->position.z - this->position.z)), 0x200);
     }
     if (this->motion_flags & MOTION_HELD) {
         set_state(10);
@@ -1209,7 +1210,7 @@ void TObjEnePanBARA::update_call_partner() {
         set_state(2);
         return;
     }
-    this->rotation.y = approach_angle_limited(this->rotation.y, (int) ((s32) ((6144.0f * sin_table_lookup((int) (this->action_timer << 0xC))) + (f32) this->partner_angle)), 0x1111);
+    this->rotation.y = approach_angle_limited(this->rotation.y, (int) ((s32) ((6144.0f * sin_table_lookup((int) (this->action_timer << 12))) + (f32) this->partner_angle)), ANGLE_DEGREES(24));
     if (!(this->action_timer & 0x3F)) {
         play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->position, 0, 0);
     }
@@ -1246,8 +1247,8 @@ void TObjEnePanBARA::update_move_to_partner() {
     } else {
         normalize_vector(&v);
     }
-    this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)), 0x888);
-    if (this->action_timer < 0x87) {
+    this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)), ANGLE_DEGREES(12));
+    if (this->action_timer < 135) {
         if ((this->move_speed += 0.075f) > 1.25f) {
             this->move_speed = 1.25f;
         }
@@ -1322,11 +1323,11 @@ void TObjEnePanBARA::init_attack_state() {
     this->move_speed = 0.0f;
     this->action_timer = 0x3C;
     this->partner_death_seen = 1;
-    if (angle_difference_abs(this->rotation.y, this->partner_angle) < 0x2000) {
+    if (angle_difference_abs(this->rotation.y, this->partner_angle) < ANGLE_DEGREES(45)) {
         if (angle_diff_s16(this->rotation.y, this->partner_angle) >= 0) {
-            this->rotation.y = (this->partner_angle - 0x2000);
+            this->rotation.y = (this->partner_angle - ANGLE_DEGREES(45));
         } else {
-            this->rotation.y = (this->partner_angle + 0x2000);
+            this->rotation.y = (this->partner_angle + ANGLE_DEGREES(45));
         }
     }
     this->motion_flags &= ~MOTION_NO_BLEND;
@@ -1341,7 +1342,7 @@ void TObjEnePanBARA::update_action_timer() {
         return;
     }
     prev_rotation = this->rotation.y;
-    this->rotation.y = approach_angle_limited(this->rotation.y, this->partner_angle, 0x888);
+    this->rotation.y = approach_angle_limited(this->rotation.y, this->partner_angle, ANGLE_DEGREES(12));
     if (angle_difference_abs(prev_rotation, this->rotation.y) == 0) {
         set_requested_action(0);
     }

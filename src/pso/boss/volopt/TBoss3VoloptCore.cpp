@@ -34,6 +34,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
@@ -283,8 +284,8 @@ void TBoss3VoloptCore::update_charge_state() {
             state = 2;
             angles[1] = facing_angle;
             angles[0] = 0;
-            angles[2] = 0x4000;
-            new TBoss3VoloptParticleSpray(&volopt_slot_positions[slot_index], 0x11B, 8, angles, 0.5f, 0.0f);
+            angles[2] = ANGLE_DEGREES(90);
+            new TBoss3VoloptParticleSpray(&volopt_slot_positions[slot_index], 283, 8, angles, 0.5f, 0.0f);
         }
         break;
     case 2:
@@ -421,9 +422,9 @@ void TBoss3VoloptCore::update_state_spin() {
     case 0:
         actorFlags |= 0x40000;
         behavior_flags |= 0x20000;
-        orbit_angle = 0x4000;
-        sweep_angle = -0x1555;
-        targetId = 0xFFFF;
+        orbit_angle = ANGLE_DEGREES(90);
+        sweep_angle = -ANGLE_DEGREES(30);
+        targetId = NO_ENTITY_ID;
         behavior_flags |= 0x10000;
         this->requested_action = 0;
         rotation.x = 0;
@@ -446,12 +447,12 @@ void TBoss3VoloptCore::update_state_spin() {
 }
 
 s32 TBoss3VoloptCore::calc_spin_value() {
-    return (s32)(182.04445f * (f32)((((s32)(u16)orbit_angle / 10922) * 0x3C) + 0x78));
+    return (s32)(DEGREES_TO_ANGLE * (f32)((((s32)(u16)orbit_angle / ANGLE_DEGREES(60)) * 60) + 120));
 }
 
 void TBoss3VoloptCore::update_orbit_position() {
     f32 radius;
-    s32 offset = ((u16)orbit_angle % 10922) - 0x1555;
+    s32 offset = ((u16)orbit_angle % ANGLE_DEGREES(60)) - ANGLE_DEGREES(30);
     if (behavior_flags & 0x20000) {
         orbit_radius = 134.0f / cos_table_lookup(offset);
         position.y = 50.0f;
@@ -479,7 +480,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     }
     angle = orbit_angle;
     zone = -1;
-    offset = (u16)angle % 0x2AAA - 0x1555;
+    offset = (u16)angle % ANGLE_DEGREES(60) - ANGLE_DEGREES(30);
     if (position.y >= 25.0f) {
         if (__abs(offset) <= 0x8DC) {
             zone = 0;
@@ -494,7 +495,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
         }
     }
     if (zone >= 0) {
-        zone += ((u16)(angle - 0x2AAA) / 0x2AAA) * 4;
+        zone += ((u16)(angle - ANGLE_DEGREES(60)) / ANGLE_DEGREES(60)) * 4;
         monitor = (TObjEnemyCustom *)find_entity_by_id(boss3_volopt_monitor_base_actor_id + zone);
         if (monitor == NULL || (monitor->actorFlags & 0x800)) {
             zone = -1;
@@ -530,9 +531,9 @@ void TBoss3VoloptCore::update_orbit_state() {
         sweep_angle -= get_orbit_speed(0);
         update_orbit_position();
         facing_angle = calc_spin_value();
-        rotation.y = facing_angle - 0x4000;
+        rotation.y = facing_angle - ANGLE_DEGREES(90);
         if (moves_left > 1) {
-            if (sweep_angle <= -0x238E) {
+            if (sweep_angle <= -ANGLE_DEGREES(50)) {
                 moves_left--;
                 if (--target_slot < 0) {
                     target_slot = 5;
@@ -542,7 +543,7 @@ void TBoss3VoloptCore::update_orbit_state() {
                 }
                 break;
             }
-        } else if (sweep_angle < -0x1555) {
+        } else if (sweep_angle < -ANGLE_DEGREES(30)) {
             drop_angle = orbit_angle;
             this->update_if_active(9);
         }
@@ -565,8 +566,8 @@ void TBoss3VoloptCore::update_orbit_end_state() {
         effect = NULL;
         state = 1;
     case 1:
-        rotation.y = approach_angle_limited(rotation.y, facing_angle - 0x8000, core_turn_angle_limit);
-        if (angle_difference_abs(rotation.y, facing_angle - 0x8000) <= core_turn_angle_limit) {
+        rotation.y = approach_angle_limited(rotation.y, facing_angle - ANGLE_DEGREES(180), core_turn_angle_limit);
+        if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(180)) <= core_turn_angle_limit) {
             timer = TBoss3Volopt::is_v2_mode() ? 5 : 0x1E;
             state = 2;
         }
@@ -614,8 +615,8 @@ s32 TBoss3VoloptCore::alloc_boss_target_slot() {
         run_idle_action();
         return 0;
     }
-    orbit_angle = (s32)(182.04445f * (f32)((target_slot + 2) * 60 - 10));
-    sweep_angle = -0x71C;
+    orbit_angle = (s32)(DEGREES_TO_ANGLE * (f32)((target_slot + 2) * 60 - 10));
+    sweep_angle = -ANGLE_DEGREES(10);
     return 1;
 }
 
@@ -637,7 +638,7 @@ void TBoss3VoloptCore::update_topple_state() {
     case 0:
         behavior_flags |= 0x10000;
         this->requested_action = 0;
-        if (angle_difference_abs(rotation.y, facing_angle - 0x4000) <= core_turn_angle_limit) {
+        if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(90)) <= core_turn_angle_limit) {
             state = 3;
         } else {
             state = 1;
@@ -649,8 +650,8 @@ void TBoss3VoloptCore::update_topple_state() {
         }
         break;
     case 2:
-        rotation.y = approach_angle_limited(rotation.y, facing_angle - 0x4000, core_turn_angle_limit);
-        if (angle_difference_abs(rotation.y, facing_angle - 0x4000) <= core_turn_angle_limit) {
+        rotation.y = approach_angle_limited(rotation.y, facing_angle - ANGLE_DEGREES(90), core_turn_angle_limit);
+        if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(90)) <= core_turn_angle_limit) {
             state = 3;
         }
         break;
@@ -661,7 +662,7 @@ void TBoss3VoloptCore::update_topple_state() {
         sweep_angle -= get_orbit_speed(0);
         update_orbit_position();
         facing_angle = calc_spin_value();
-        if (sweep_angle <= -0x238E) {
+        if (sweep_angle <= -ANGLE_DEGREES(50)) {
             run_idle_action();
         }
         break;

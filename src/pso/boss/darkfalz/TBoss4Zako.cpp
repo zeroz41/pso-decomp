@@ -29,6 +29,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
@@ -461,7 +462,7 @@ void TBoss4Uro::run_task() {
         }
         emitter->set_position(&v);
         if (is_not_sinking()) {
-            rotation.y += 0x1111;
+            rotation.y += ANGLE_DEGREES(24);
         }
         queue_entry(&position, rotation.x, rotation.y);
         apply_contact_damage();
@@ -658,7 +659,7 @@ void TBoss4Bishi::run_task() {
         }
         emitter->set_position(&v);
         if (is_not_sinking()) {
-            rotation.y += 0x1111;
+            rotation.y += ANGLE_DEGREES(24);
         }
         queue_entry(&position, rotation.x, rotation.y);
         apply_contact_damage();

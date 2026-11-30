@@ -27,6 +27,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -79,7 +80,7 @@ void TObjVoloptCage::update_breakup() {
         break;
     case 1:
         if (timer & 1) {
-            angle = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
+            angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
             pos.x = 20.0f * cos_table_lookup(angle) + body_center.x;
             pos.y = 20.0f * (3.0517578e-05f * (f32)rand()) + body_center.y;
             pos.z = 20.0f * sin_table_lookup(angle) + body_center.z;

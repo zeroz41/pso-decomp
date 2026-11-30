@@ -10,6 +10,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 s32 scripted_camera_saved_fov;
 s32 scripted_camera_fov;
@@ -34,7 +35,7 @@ void TCameraScripted::run_task() {
     set_camera_capture_overlay_alpha(0x8F);
     if (bank_file->flags & 4) {
         if (bank_file->flags & 0x80) {
-            fov = 0x36C1;
+            fov = ANGLE_DEGREES(77);
             forward.x = sample.direction.x;
             forward.y = 0.0f;
             forward.z = sample.direction.z;

@@ -52,6 +52,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
@@ -1880,7 +1881,7 @@ void TNpcPlayer::partner_observe_surroundings() {
     self_view->update_conditions();
     x = goal.x;
     self_player = self_view->player;
-    self_view->goal_angle = (s32)(10430.38043493439 * atan2_float(x - self_player->position.x, goal.z - self_player->position.z));
+    self_view->goal_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(x - self_player->position.x, goal.z - self_player->position.z));
     self_view->probe_obstacles();
     if (self_view->update_hp_change() != 0) {
         if (self_view->get_condition() & NPC_CONDITION_BIG_DAMAGE) {
@@ -2575,11 +2576,11 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     }
     VecCopy(&save, &dir);
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x4000);
+    rotate_matrix_y(0, ANGLE_DEGREES(90));
     matrix_mult_vec(0, &dir, &a);
     pop_matrices(1);
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, -0x4000);
+    rotate_matrix_y(0, -ANGLE_DEGREES(90));
     matrix_mult_vec(0, &dir, &b);
     pop_matrices(1);
     diff.x = to->x - from->x;
@@ -2670,7 +2671,7 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         a.x *= info.radius;
         b.z *= info.half_width;
         push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, self_view->obstacle_angle + 0x4000);
+        rotate_matrix_y(0, self_view->obstacle_angle + ANGLE_DEGREES(90));
         matrix_mult_vec(0, &a, &a);
         matrix_mult_vec(0, &b, &b);
         pop_matrices(1);

@@ -51,6 +51,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -92,7 +93,7 @@ static const Vec telepipe_town_position_table_b[4] = {
     { 330.0f, -30.0f, -215.0f },
     { 360.0f, -30.0f, -185.0f },
 };
-static const s32 telepipe_town_heading_table[4] = { 16384, 16384, 16384, 16384 };
+static const s32 telepipe_town_heading_table[4] = { ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
 s32 PlacementSlot::is_placed() { return (u8)(state == 2); }
 
 s32 PlacementQueue::is_first_slot_placed() { return slots[0].is_placed(); }

@@ -11,6 +11,7 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
+#include "pso/math/AngleUnits.h"
 #pragma readonly_strings on
 
 #include <stddef.h>
@@ -143,7 +144,7 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
             step = (10.8f);
         }
         r += step;
-        ang += 0x2AAA;
+        ang += ANGLE_DEGREES(60);
         bolt_points[i].x = r * cos_table_lookup(ang) + position.x;
         bolt_points[i].y = position.y;
         bolt_points[i].z = r * sin_table_lookup(ang) + position.z;

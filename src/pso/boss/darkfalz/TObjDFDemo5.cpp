@@ -19,6 +19,7 @@
 #include "pso/system/vector.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 // Built with deferred code generation: functions come out in reverse order
@@ -63,7 +64,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         CameraPlayback playback = {0, 4, 0, 0.0f, 0.5f};
         Angle3 angles = {0, this->angle, 0};
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
-        playback.play(0x416C);
+        playback.play(ANGLE_DEGREES(92));
     }
     node_list0 = ModelNodePositionCapture::create(df_demo5_emitter_node_entries, emitter_positions);
     node_list1 = ModelNodePositionCapture::create(df_demo5_tail_node_entries, &tail_position);

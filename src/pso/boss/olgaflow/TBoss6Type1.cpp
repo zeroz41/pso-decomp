@@ -55,6 +55,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/camera/TCameraFollow.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -147,8 +148,8 @@ const char *TBoss6Type1::name = TBoss6Type1::class_name_string;
 const Vec boss6_type1_spawn_position = {0.0f, 300.0f, 280.0f};
 const Vec boss6_type1_base_position = {0.0f, 100.0f, 280.0f};
 const s32 TBoss6Type1::param_table[12] = {20, 20, 20, 20, 200, 200, 200, 200, 90, 180, 7, 7};
-const s32 boss6_type1_spawn_rotation[3] = {0x8000, 0, 0};
-const Boss6EffectSlotDesc TBoss6Type1::effect_slot_table[4] = {{0x210, -1}, {0x211, -1}, {0x215, 7}, {0x21E, -1}};
+const s32 boss6_type1_spawn_rotation[3] = {ANGLE_DEGREES(180), 0, 0};
+const Boss6EffectSlotDesc TBoss6Type1::effect_slot_table[4] = {{528, -1}, {529, -1}, {533, 7}, {542, -1}};
 // Node -1 ends a node list.
 const ModelNodePositionEntry boss6_type1_model_node_desc[12] = {
     {0x06, {0.0f, 0.0f, 0.0f}},
@@ -198,7 +199,7 @@ const Vec boss6_type1_top_camera_eye = {0.0f, 24.8f, -5.0f};
 const Vec boss6_type1_top_camera_target = {0.0f, 15.43f, 70.42f};
 const Vec boss6_type1_default_camera_eye = {0.0f, 19.8f, -5.0f};
 const Vec boss6_type1_default_camera_target = {0.0f, 50.43f, 45.42f};
-const Angle3 boss6_type1_effect_direction = {0x8000, 0, 0};
+const Angle3 boss6_type1_effect_direction = {ANGLE_DEGREES(180), 0, 0};
 const Vec boss6_map_csn_offset = {62.5f, 0.0f, -35.0f};
 const Vec boss6_map_csn_scale = {30.0f, 25.0f, 30.0f};
 
@@ -820,22 +821,22 @@ void TBoss6Type1::update_turn_to_center() {
     s32 pitch;
     pitch = 0;
     if (attack_mode != 0) {
-        pitch = 0x8000;
+        pitch = ANGLE_DEGREES(180);
     }
-    if (angle_difference_abs(rotation.x, pitch) < 0x666) {
+    if (angle_difference_abs(rotation.x, pitch) < ANGLE_DEGREES(9)) {
         rotation.x = pitch;
     } else {
-        rotation.x = rotation.x + 0x666;
+        rotation.x = rotation.x + ANGLE_DEGREES(9);
     }
     to_center.x = -position.x;
     to_center.z = -position.z;
     to_center.y = 0.0f;
     if (!(vector_length(&to_center) <= 0.00001f)) {
-        heading = (s32)(10430.38043493439 * atan2_float(to_center.x, to_center.z));
+        heading = (s32)(RADIANS_TO_ANGLE * atan2_float(to_center.x, to_center.z));
         if (attack_mode != 0) {
-            heading += 0x8000;
+            heading += ANGLE_DEGREES(180);
         }
-        rotation.y = approach_angle_limited(rotation.y, heading, target_mode == 0 ? 0x1B4 : 0x1555);
+        rotation.y = approach_angle_limited(rotation.y, heading, target_mode == 0 ? 0x1B4 : ANGLE_DEGREES(30));
     }
 }
 
@@ -1407,7 +1408,7 @@ void TBoss6Type1::spawn_mines() {
         f32 radius = spacing;
         s32 k = 1;
         s32 angle = 0;
-        s32 angle_step = 0x10000 / 3;
+        s32 angle_step = ANGLE_DEGREES(360) / 3;
         s32 ring = 1;
         while (true) {
             points[k].x = radius * sin_table_lookup(angle);
@@ -1417,9 +1418,9 @@ void TBoss6Type1::spawn_mines() {
                 break;
             }
             angle += angle_step;
-            if (angle > 0x10000 - angle_step / 2) {
+            if (angle > ANGLE_DEGREES(360) - angle_step / 2) {
                 ring++;
-                angle_step = 0x10000 / (ring * 3);
+                angle_step = ANGLE_DEGREES(360) / (ring * 3);
                 radius += spacing;
                 angle = 0;
                 if (ring & 1) {
@@ -1490,7 +1491,7 @@ void TBoss6Type1::render_laser() {
         NJS_OBJECT *model = get_bml_model(bml_resource, 0);
         s32 pitch = 0;
         Vec pos = this->node_points[7];
-        s32 yaw = this->rotation.y + 0x8000;
+        s32 yaw = this->rotation.y + ANGLE_DEGREES(180);
         static f32 s_min_width = 0.15f;
         static f32 s_max_width = 0.625f;
         static f32 s_grow_end = 0.1f;
@@ -1513,7 +1514,7 @@ void TBoss6Type1::render_laser() {
             subtract_vector(&to, &from);
             Vec flat = to;
             flat.y = 0.0f;
-            pitch = (s32)(10430.38043493439 * atan2_float(-to.y, vector_length(&flat)));
+            pitch = (s32)(RADIANS_TO_ANGLE * atan2_float(-to.y, vector_length(&flat)));
             if (pitch > 0x1000) {
                 pitch = 0x1000;
             }
@@ -1938,9 +1939,9 @@ void TBoss6Type1::update_appear_position(s32 step, s32 total) {
         t = 1.0f;
     }
     angle = (s32)(24576.0f * t);
-    peak = sin_table_lookup(0x6000);
+    peak = sin_table_lookup(ANGLE_DEGREES(135));
     k = sin_table_lookup(angle) / peak;
-    if (angle > 0x4000) {
+    if (angle > ANGLE_DEGREES(90)) {
         k += (1.0f - k) * TBoss6PlotFalz::cosine_ease((t - 0.6666667f) / 0.3333333f);
     }
     VecCopy(&pos, &boss6_type1_base_position);
@@ -1974,11 +1975,11 @@ void TBoss6Type1::interpolate_pos_to_target(s32 step, s32 total) {
     VecCopy(&v, &position);
     v.y = 0.0f;
     r0 = vector_length(&v);
-    a0 = 10430.38043493439 * atan2_float(v.x, v.z);
+    a0 = RADIANS_TO_ANGLE * atan2_float(v.x, v.z);
     VecCopy(&v, &target_position.v);
     v.y = 0.0f;
     r1 = vector_length(&v);
-    a1 = 10430.38043493439 * atan2_float(v.x, v.z);
+    a1 = RADIANS_TO_ANGLE * atan2_float(v.x, v.z);
     t = (f32)step / (f32)total;
     if (total <= 10 || t <= 0.1f) {
         k = 1.0f / (f32)step;
@@ -2005,7 +2006,7 @@ void TBoss6Type1::rotate_around_center(s32 num, s32 den) {
         VecCopy(&v, &this->position);
         v.y = 0.0f;
         dist = vector_length(&v);
-        angle = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+        angle = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
         off = (s32)(40960.0f * sin_table_lookup((s32)(32768.0f * ((f32)num / (f32)den))) / (f32)num);
         if (random_factor & 1) {
             off *= -1;

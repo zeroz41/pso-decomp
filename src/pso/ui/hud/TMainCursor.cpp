@@ -54,6 +54,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 #define PSO_SDK_COMPACT_MATH
 #include "pso/effect/TEffect.h"
 #include "pso/item/item_pmt.h"
@@ -482,8 +483,8 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
             VecCopy(&cur->origin, &player->body_center);
             cur->cone_apex_offset = cursor_float_zero;
             cur->lock_range = 15.0f;
-            cur->horizontal_cone_angle = 0x8000;
-            cur->vertical_cone_angle = 0x8000;
+            cur->horizontal_cone_angle = ANGLE_DEGREES(180);
+            cur->vertical_cone_angle = ANGLE_DEGREES(180);
             cur->horizontal_cone_cos = cos_table_lookup(cur->horizontal_cone_angle);
             cur->vertical_cone_cos = cos_table_lookup(cur->vertical_cone_angle);
         }
@@ -953,8 +954,8 @@ s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist) {
                 return 0;
             }
         } else {
-            x = dist * sin_table_lookup(yaw + 0x8000) + p->x;
-            z = dist * cos_table_lookup(yaw + 0x8000) + p->z;
+            x = dist * sin_table_lookup(yaw + ANGLE_DEGREES(180)) + p->x;
+            z = dist * cos_table_lookup(yaw + ANGLE_DEGREES(180)) + p->z;
             b.x = q->x - x;
             b.y = cursor_float_zero;
             b.z = q->z - z;
@@ -994,9 +995,9 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist) {
                 return 0;
             }
         } else {
-            x = dist * sin_table_lookup(yaw + 0x8000) + p->x;
+            x = dist * sin_table_lookup(yaw + ANGLE_DEGREES(180)) + p->x;
             y = p->y;
-            z = dist * cos_table_lookup(yaw + 0x8000) + p->z;
+            z = dist * cos_table_lookup(yaw + ANGLE_DEGREES(180)) + p->z;
             a.x = q->x - x;
             a.y = cursor_float_zero;
             a.z = q->z - z;
@@ -1262,7 +1263,7 @@ void render_marker(TMainCursor *main_cursor) {
     translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();
-    rotate_matrix_z(0, 0x2AAA);
+    rotate_matrix_z(0, ANGLE_DEGREES(60));
     translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
     main_cursor->update_photon_chair();
     main_cursor->update_chair();

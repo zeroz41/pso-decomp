@@ -406,8 +406,8 @@ void TBoss8Dragon::load_resources() {
     boss8_dragon_breath_local_points[0].y = 0.0f;
     boss8_dragon_breath_local_points[0].z = 5.0f;
     boss8_dragon_breath_local_points[1].x = 0.0f;
-    boss8_dragon_breath_local_points[1].y = sin_table_lookup(-0x1555);
-    boss8_dragon_breath_local_points[1].z = cos_table_lookup(-0x1555);
+    boss8_dragon_breath_local_points[1].y = sin_table_lookup(-ANGLE_DEGREES(30));
+    boss8_dragon_breath_local_points[1].z = cos_table_lookup(-ANGLE_DEGREES(30));
     vec3_add_to(&boss8_dragon_breath_local_points[1], &boss8_dragon_breath_local_points[0]);
     boss8_dragon_breath_local_points[2].x = 0.0f;
     boss8_dragon_breath_local_points[2].y = -1.0f;
@@ -972,7 +972,7 @@ s32 TBoss8Dragon::choose_burrow_ring_destination(f32 *out) {
     } else {
         r = this->sector_radii[i];
     }
-    ang = i * 0x1555;
+    ang = i * ANGLE_DEGREES(30);
     out[0] = r * sin_table_lookup(ang);
     out[1] = 0.0f;
     out[2] = r * cos_table_lookup(ang);
@@ -2462,8 +2462,8 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
             break;
         case 3:
             this->action_angle += 0x40;
-            if (this->action_angle > 0x2000) {
-                this->action_angle = 0x2000;
+            if (this->action_angle > ANGLE_DEGREES(45)) {
+                this->action_angle = ANGLE_DEGREES(45);
             }
             this->impactAge++;
             if (this->impactAge >= 4) {
@@ -2947,7 +2947,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
         case 5: {
             Vec v;
             this->move_with_wall_stop(this->destination_direction.x, this->destination_direction.z, this->rootHeight);
-            this->rotation.x = approach_angle_limited(this->rotation.x, 0x4000, 0x400);
+            this->rotation.x = approach_angle_limited(this->rotation.x, ANGLE_DEGREES(90), 0x400);
             if (this->action_spin < 0x2811) {
                 this->action_spin += 0x117;
             }
@@ -3049,7 +3049,7 @@ void TBoss8Dragon::update_burrow_inward_run(u32 event, s32 action) {
                 this->impactAge = 0;
                 this->stateStep = 1;
                 this->restore_target_pos();
-                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->position.x, this->position.z)) + 0x8000;
+                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->position.x, this->position.z)) + ANGLE_DEGREES(180);
                 this->destination_direction.x = sin_table_lookup(this->rotation.y);
                 this->destination_direction.z = cos_table_lookup(this->rotation.y);
             }
@@ -3391,7 +3391,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
         cam.frame = 0.0f;
         cam.frame_step = 0.5f;
         activate_camera_mode(5);
-        cam.play(0x31C7);
+        cam.play(ANGLE_DEGREES(70));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
     }
@@ -4216,7 +4216,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         }
         v.x = this->destination.x - this->position.x;
         v.z = this->destination.z - this->position.z;
-        if ((s32) ((u16) ((s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) - this->rotation.y) + 0x2000) > 0x4000) {
+        if ((s32) ((u16) ((s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) - this->rotation.y) + ANGLE_DEGREES(45)) > ANGLE_DEGREES(90)) {
             v.x = sin_table_lookup(this->rotation.y);
             v.z = cos_table_lookup(this->rotation.y);
             dist = 120.0f;

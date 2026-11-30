@@ -65,6 +65,7 @@
 #include "pso/render/GinjaMaterialState.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
@@ -326,11 +327,11 @@ void TObjEneSaver::run_hit_reaction() {
         if (attacker != NULL) {
             VecCopy(&v, &attacker->body_center);
             subtract_vector(&v, &body_center);
-            d = angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+            d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
         } else {
             d = 0;
         }
-        if (d < 0x2AAA) {
+        if (d < ANGLE_DEGREES(60)) {
             mode = 8;
             requested_action = 6;
         } else {
@@ -426,7 +427,7 @@ int TObjEneSaver::test_flag_256() {
             if (!(TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f)) {
                 continue;
             }
-            if (angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) >= 0x2AAA) {
+            if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) >= ANGLE_DEGREES(60)) {
                 continue;
             }
             if (!p->test_action_mask(0xE0)) {
@@ -434,7 +435,7 @@ int TObjEneSaver::test_flag_256() {
             }
             VecCopy(&v, &body_center);
             subtract_vector(&v, &p->body_center);
-            if (angle_difference_abs(p->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) < 0x2AAA) {
+            if (angle_difference_abs(p->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)) {
                 last_attacker = p;
                 state_flags |= 0x20;
                 return 1;
@@ -909,10 +910,10 @@ void TObjEneSaver::step_angle_clamped(s32 angle) {
     s32 target_rot;
 
     target_rot = angle;
-    if (target_rot < -0x238E) {
-        target_rot = -0x238E;
-    } else if (target_rot > 0x238E) {
-        target_rot = 0x238E;
+    if (target_rot < -ANGLE_DEGREES(50)) {
+        target_rot = -ANGLE_DEGREES(50);
+    } else if (target_rot > ANGLE_DEGREES(50)) {
+        target_rot = ANGLE_DEGREES(50);
     }
     facing_angle = lerp_angle_half(facing_angle, target_rot);
 }
@@ -921,7 +922,7 @@ void TObjEneSaver::turn_toward_target() {
     Vec d;
     VecCopy(&d, &target->body_center);
     subtract_vector(&d, &body_center);
-    step_angle_clamped(angle_diff_s16(rotation.y, (s32)(10430.38043493439 * atan2_float(d.x, d.z))));
+    step_angle_clamped(angle_diff_s16(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z))));
 }
 
 void TObjEneSaver::refresh_target() {
@@ -1318,7 +1319,7 @@ s32 TObjEneSaver::is_target_in_attack_range() {
         tgt = target;
         if (tgt != NULL && attack_params != NULL && !(tgt->actorFlags & 0x02000800)) {
             dist = calc_xz_distance_sq(this, tgt, &v);
-            ang = angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+            ang = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             body = target->bodies;
             if (body != NULL) {
                 radius = body->radius;
@@ -1334,7 +1335,7 @@ s32 TObjEneSaver::is_target_in_attack_range() {
             } else if (flags & 0x10) {
                 attack_index = 1;
                 r = 150.0f + radius;
-                if (dist <= r * r && ang <= 0xAAA) {
+                if (dist <= r * r && ang <= ANGLE_DEGREES(15)) {
                     return 1;
                 }
             } else {
@@ -1357,7 +1358,7 @@ void TObjEneSaver::run_attack_action() {
         subtract_vector(&v, &body_center);
         f32 a = atan2_float(v.x, v.z);
         mode = 4;
-        if ((s32)(10430.38043493439 * a) < 0x10) {
+        if ((s32)(RADIANS_TO_ANGLE * a) < 16) {
             phase = 1;
             requested_action = 2;
             set_override_speed(*saver_ai_params);

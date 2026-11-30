@@ -29,6 +29,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 void TObjEneGyaranzo::run_miss_reaction() {  }
 void TObjEneGyaranzo::run_move_action() {  }
@@ -184,8 +185,8 @@ TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s
     room = owner->room;
     owner_id = owner->get_entity_id();
     pad_B8 = 0;
-    yaw = angle + 0x8000;
-    pitch = -0x4000;
+    yaw = angle + ANGLE_DEGREES(180);
+    pitch = -ANGLE_DEGREES(90);
     state = 0;
     timer = 0;
     push_matrix_from(identity_matrix);

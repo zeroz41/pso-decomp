@@ -13,6 +13,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TObject.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TPhotonConcentrate::class_name = "TPhotonConcentrate";
 
@@ -52,17 +53,18 @@ void TPhotonConcentrate::run_task() {
         {
             Vec offset;
             Vec turned;
-            offset.x = 4.0f * (total / 10.0f) * sin_table_lookup(182.04445f * (f32)phase);
+            offset.x = 4.0f * (total / 10.0f) * sin_table_lookup(DEGREES_TO_ANGLE * (f32)phase);
             offset.y = (offset.z = 0.0f);
             push_matrix_from(&identity_matrix);
-            rotate_matrix_z(NULL, 182.04445f * (f32)angle);
+            rotate_matrix_z(NULL, DEGREES_TO_ANGLE * (f32)angle);
             rotate_vector_by_matrix(0, &offset, &turned);
             pop_matrices(1);
             VecCopy(&offset, &turned);
             push_matrix_from(&identity_matrix);
             owner_obj = owner;
             if (owner_obj != NULL) {
-                rotate_matrix_y(NULL, 182.04445f * (f32)(owner_obj->rotation.y - 0x5A));
+                // rotation.y is already in angle units; the original converts it as degrees.
+                rotate_matrix_y(NULL, DEGREES_TO_ANGLE * (f32)(owner_obj->rotation.y - 90));
                 rotate_vector_by_matrix(0, &offset, &turned);
             }
             pop_matrices(1);

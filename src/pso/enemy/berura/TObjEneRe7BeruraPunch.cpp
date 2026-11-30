@@ -17,6 +17,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -231,8 +232,8 @@ void TObjEneRe7BeruraPunch::run_task() {
     }
     if (this->state == 1) {
         ang.x = 0;
-        ang.y = this->rotation.y + 0x4000;
-        ang.z = -0x4000;
+        ang.y = this->rotation.y + ANGLE_DEGREES(90);
+        ang.z = -ANGLE_DEGREES(90);
         s = -sin_table_lookup(this->rotation.y);
         c = -cos_table_lookup(this->rotation.y);
         if (this->trail_emitter == NULL) {

@@ -42,6 +42,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
@@ -461,8 +462,8 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         this->counter = 0;
         p->x = (3e+01f) * sin_table_lookup(this->hover_angle) + this->nest_position.x;
         p->y = this->hover_height;
-        p->z = (3e+01f) * cos_table_lookup(this->hover_angle) + this->nest_position.z;
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(this->launch_velocity.x, this->launch_velocity.z));
+        p->z = 30.0f * cos_table_lookup(this->hover_angle) + this->nest_position.z;
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->launch_velocity.x, this->launch_velocity.z));
         this->enemy_clear_target();
         break;
     case 3:
@@ -506,7 +507,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
                 this->flightY = this->moveDir.y * this->moveSpeed + this->flightY;
                 this->position.z = this->moveDir.z * this->moveSpeed + this->position.z;
             }
-            this->rotation.y = (s32)(10430.38043493439 * atan2_float(this->moveDir.x, this->moveDir.z));
+            this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->moveDir.x, this->moveDir.z));
             break;
         }
         this->update_collide_flag();
@@ -562,7 +563,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->position.x = radius * sin_table_lookup(a) + this->nest_position.x;
         this->flightY = (1e+01f) * sin_table_lookup(this->orbit_angle) + this->hover_height;
         this->position.z = radius * cos_table_lookup(a) + this->nest_position.z;
-        this->rotation.y = a - 0x4000;
+        this->rotation.y = a - ANGLE_DEGREES(90);
         this->update_collide_flag();
         this->prev_position.x = this->body_center.x;
         this->prev_position.z = this->body_center.z;
@@ -607,7 +608,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         vel->y = (0.0f);
         vel->z = this->moveDir.z * this->moveSpeed;
         if (is_vec_xz_cross_negative(&this->moveDir, &this->destination_direction)) {
-            this->weave_angle = 0x8000;
+            this->weave_angle = ANGLE_DEGREES(180);
         } else {
             this->weave_angle = 0;
         }
@@ -685,7 +686,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         this->flightY = this->approach_value(pos->y, this->destination.y);
         pos->y = this->flightY;
         this->clamp_flight_height();
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(this->moveDir.x, this->moveDir.z));
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->moveDir.x, this->moveDir.z));
         this->check_collisions();
         pos->x -= this->position.x;
         pos->y -= this->flightY;
@@ -810,7 +811,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
             this->swept_angle = 0;
         } else {
             this->step = 0;
-            this->circle_angle = this->rotation.y + 0x8000;
+            this->circle_angle = this->rotation.y + ANGLE_DEGREES(180);
             this->circle_speed = 0;
             this->swept_angle = 0;
             this->bob_angle = 0;
@@ -819,7 +820,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
     case 3:
         if (this->current_target == NULL) {
             this->transition_enemy_state(5);
-        } else if (this->swept_angle > 0x8000 || this->swept_angle < -0x8000) {
+        } else if (this->swept_angle > ANGLE_DEGREES(180) || this->swept_angle < -ANGLE_DEGREES(180)) {
             choose_attack();
         }
         break;
@@ -868,7 +869,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         update_dd_flag(this->moveDir.x, this->moveDir.z, speed);
         this->flightY = this->approach_value(this->flightY, this->destination.y + vertical);
         this->clamp_flight_height();
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(
             this->current_target->position.x - this->position.x, this->current_target->position.z - this->position.z));
         this->check_collisions();
         this->play_pitched_cue();

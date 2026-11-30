@@ -34,6 +34,7 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 
 // Deferred TU: code is generated last-defined-first, so the functions are written in
@@ -267,7 +268,7 @@ s32 TObjCityAirCar_Car::update_path_motion() {
     position.x *= 0.5f;
     position.y *= 0.5f;
     position.z *= 0.5f;
-    ang = 10430.38043493439 * atan2_float(b.x - a.x, b.z - a.z);
+    ang = RADIANS_TO_ANGLE * atan2_float(b.x - a.x, b.z - a.z);
     d = angle_diff_s16(rotation.y, ang);
     rotation.y = ang;
     p = rotation.z;

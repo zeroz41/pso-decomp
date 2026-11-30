@@ -20,6 +20,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
@@ -75,7 +76,7 @@ void TBoss6Demo15_TYPE2_WAIT::advance_offset() {
 }
 
 void TBoss6Demo15_TYPE2_WAIT::reset_orbit() {
-    orbit_angle = 0x6000;
+    orbit_angle = ANGLE_DEGREES(135);
     radius_phase = 0;
 }
 

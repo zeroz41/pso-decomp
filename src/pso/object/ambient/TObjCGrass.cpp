@@ -28,6 +28,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/render/ChunkModelDraw.h"
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 BmlResource *TObjCGrass_bml_resource;
@@ -160,9 +161,9 @@ TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) 
         Vec v;
         VecCopy(&fragments[i].position, &position);
         v.x = 0.0f;
-        v.y = 3.0517578e-05f * (f32)rand();
-        v.z = 3.0517578e-05f * (f32)rand() + 1.0f;
-        a = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
+        v.y = (1.0f / 32768.0f) * (f32)rand();
+        v.z = (1.0f / 32768.0f) * (f32)rand() + 1.0f;
+        a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         fragments[i].yaw = a;
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, a);

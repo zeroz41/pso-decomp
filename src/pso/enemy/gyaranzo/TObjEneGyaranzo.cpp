@@ -58,6 +58,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x38);
@@ -620,7 +621,7 @@ void TObjEneGyaranzo::update_aim_and_fire() {
             Vec to_target = target->position;
             subtract_vector(&to_target, &position);
             turn = turn_toward_direction(movementParameters->turn_speed, &to_target);
-            if (__abs(turn) < 0xE38) {
+            if (__abs(turn) < ANGLE_DEGREES(20)) {
                 aimed = 1;
             }
         } else {
@@ -660,8 +661,8 @@ void TObjEneGyaranzo::spawn_missile() {
     Vec launch_position;
     s32 spin;
     render_anim_model_at_pos();
-    this->get_anim_node_position(0x18, &launch_position);
-    spin = (s32) (182.04445f * ((240.0f * random_ratio()) - 120.0f));
+    this->get_anim_node_position(24, &launch_position);
+    spin = (s32) (DEGREES_TO_ANGLE * ((240.0f * random_ratio()) - 120.0f));
     new TObjEneGyaranzoMine(this, &launch_position, rotation.y, spin);
     spawn_particle_effect(&launch_position, 0xF3);
     play_sound_effect(this->remap_sound_for_area(0x4003B20D), &position, 0, 0);
@@ -744,7 +745,7 @@ void TObjEneGyaranzo::spawn_missile_volley() {
     render_anim_model_at_pos();
     {
         GyaranzoMissileLaunch high_left = { &pos, -0x1000, rotation.y + 0x800, 1024.0f, 3.0f, 0.0f };
-        GyaranzoMissileLaunch low_left = { &pos, -0x2000, rotation.y + 0x800, 2048.0f, 10.0f, 0.4f };
+        GyaranzoMissileLaunch low_left = { &pos, -ANGLE_DEGREES(45), rotation.y + 0x800, 2048.0f, 10.0f, 0.4f };
         GyaranzoMissileLaunch high_right = { &pos, -0x1000, rotation.y - 0x800, 1024.0f, 3.0f, 0.0f };
         GyaranzoMissileLaunch low_right = { &pos, -0x2000, rotation.y - 0x800, 2048.0f, 10.0f, 0.4f };
         u16 ids[4] = { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF };

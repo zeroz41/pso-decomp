@@ -24,6 +24,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 // The mine's attack template: state_explode copies it, sets the power from the boss and
 // hands it to setup_attack_at_owner, whose setup_instance installs the collision radius.
@@ -438,9 +439,9 @@ void TBoss2FloorMine::state_launch(s32 reason) {
         VecCopy(&throw_dir, &target_pos);
         subtract_vector(&throw_dir, &body_center);
         throw_distance = normalize_vector_xz(&throw_dir);
-        angle = (s32)(10430.38043493439 * atan2_float(throw_dir.x, throw_dir.z));
+        angle = (s32)(RADIANS_TO_ANGLE * atan2_float(throw_dir.x, throw_dir.z));
         rotation.y = angle;
-        rotation.x = 0x4000;
+        rotation.x = ANGLE_DEGREES(90);
         y = body_center.y;
         fall_time = newton_sqrtf((2.0f * (y - target_pos.y)) / 0.2f);
         drop_distance = 10.0f * fall_time;
@@ -464,14 +465,14 @@ void TBoss2FloorMine::state_launch(s32 reason) {
         if (throw_distance_left < drop_distance) {
             fall_speed = fall_speed - 0.2f;
             body_center.y = body_center.y + fall_speed;
-            if (rotation.x >= 0x8000) {
-                rotation.x = 0x8000;
+            if (rotation.x >= ANGLE_DEGREES(180)) {
+                rotation.x = ANGLE_DEGREES(180);
             } else {
-                tilt = tilt + 0x300;
-                rotation.x = tilt + 0x4000;
+                tilt = tilt + 768;
+                rotation.x = tilt + ANGLE_DEGREES(90);
             }
         } else {
-            rotation.x = 0x4000;
+            rotation.x = ANGLE_DEGREES(90);
         }
         update_move_flag();
         break;
@@ -489,7 +490,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
         clear_intangible();
         mine_flags &= ~5;
         mine_flags |= 2;
-        rotation.x = 0x8000;
+        rotation.x = ANGLE_DEGREES(180);
         flash_level = 0;
         step = 0;
         extra = (s32)(30.0f * calc_elapsed_scaled());
@@ -513,8 +514,8 @@ void TBoss2FloorMine::state_armed(s32 reason) {
         switch (step) {
         case 0:
             spike_angle = spike_angle + 0x280;
-            if (spike_angle >= 0x38E3) {
-                spike_angle = 0x38E3;
+            if (spike_angle >= ANGLE_DEGREES(80)) {
+                spike_angle = ANGLE_DEGREES(80);
                 step = 1;
                 return;
             }
@@ -565,13 +566,13 @@ void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     this->mine_flags |= 0x100;
     VecCopy(&this->body_center, pos);
     this->owner = owner;
-    angle = slot * 0x5555;
+    angle = slot * ANGLE_DEGREES(120);
     this->slot = slot;
     this->owner_offset.x = 20.0f * sin_table_lookup(angle);
     this->owner_offset.y = 0.0f;
     this->owner_offset.z = 20.0f * cos_table_lookup(angle);
     if (slot == 0) {
-        heading = 0x8000;
+        heading = ANGLE_DEGREES(180);
     } else if (slot == 1) {
         heading = 0x6800;
     } else {
@@ -585,7 +586,7 @@ void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     this->target_pos.y = 0.0f;
     this->target_pos.z = 0.0f;
     this->move_mine();
-    this->rotation.x = 0x4000;
+    this->rotation.x = ANGLE_DEGREES(90);
     VecCopy(&this->position, &this->body_center);
     this->spike_angle = 0;
     this->hp = this->hpmax;
@@ -602,7 +603,7 @@ void TBoss2TargetMine::state_launch(s32 reason) {
         set_intangible();
         mine_flags &= ~7;
         spike_angle = 0;
-        rotation.x = 0x4000;
+        rotation.x = ANGLE_DEGREES(90);
         rotation.z = 0;
         step = 1;
         timer = 0;
@@ -627,8 +628,8 @@ void TBoss2TargetMine::state_launch(s32 reason) {
             break;
         case 1:
             spike_angle += 0x400;
-            if (spike_angle >= 0x38E3) {
-                spike_angle = 0x38E3;
+            if (spike_angle >= ANGLE_DEGREES(80)) {
+                spike_angle = ANGLE_DEGREES(80);
                 step = 2;
             }
             body_center.x = direction.x * launch_speed + body_center.x;

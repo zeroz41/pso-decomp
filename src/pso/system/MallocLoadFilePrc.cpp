@@ -47,6 +47,7 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/scene/OfflineGameScene.h"
+#include "pso/math/AngleUnits.h"
 
 const char *empty_string = "";
 
@@ -1013,7 +1014,7 @@ s32 run_disk_error_check() {
     switch (status) {
     case -1:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(0);
         } else {
@@ -1028,7 +1029,7 @@ s32 run_disk_error_check() {
         break;
     case 4:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(1);
@@ -1041,7 +1042,7 @@ s32 run_disk_error_check() {
         break;
     case 5:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(2);
@@ -1056,7 +1057,7 @@ s32 run_disk_error_check() {
         break;
     case 6:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(3);
@@ -1071,7 +1072,7 @@ s32 run_disk_error_check() {
         break;
     case 11:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(4);
         } else {

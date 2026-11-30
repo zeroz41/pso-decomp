@@ -31,6 +31,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "pso/math/AngleUnits.h"
 // Defined after the constructor: it follows the constructor's angle template in .rodata.
 extern const ModelNodeSpec df_demo1_strip_specs[6];
 
@@ -78,7 +79,7 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         Angle3 angles = {0, this->angle, 0};
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
     }
-    df_demo1_camera_playback.play(0x4000);
+    df_demo1_camera_playback.play(ANGLE_DEGREES(90));
     play_sound_effect(0x4003A324, &position, 0, 1);
     scroll = 0.0f;
     strips.init(df_demo1_strip_specs, 6);

@@ -10,6 +10,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
+#include "pso/math/AngleUnits.h"
 
 PadSlot *get_creation_pad(void) {
     return controller_physical_port_bank.sources[TChCrEffCtrlPl::get_clamped_player_index()];
@@ -50,7 +51,7 @@ void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
     s32 ang;
     x = (f32)get_creation_pad()->stickX;
     y = (f32)get_creation_pad()->stickY;
-    ang = (s32)(10430.38043493439 * atan2_float(x, -y));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(x, -y));
     d = newton_sqrtf(x * x + y * y) / creation_stick_range;
     if (d > 1.0f) {
         d = 1.0f;

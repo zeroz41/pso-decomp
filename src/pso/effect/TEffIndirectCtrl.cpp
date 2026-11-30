@@ -19,6 +19,7 @@
 #include "pso/render/GinjaDrawUtil.h"
 #include "pso/render/TextureLoad.h"
 #include <dolphin/gx/GXBump.h>
+#include "pso/math/AngleUnits.h"
 
 typedef void (TEffIndirectCtrl::*IndirectTask)();
 
@@ -180,7 +181,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
   u32 w;
   flags = 0;
   count = 0;
-  offset = (s32) (((f32) (u8) amplitude) * sin_table_lookup((s32) (182.04445f * ((f32) phase))));
+  offset = (s32) (((f32) (u8) amplitude) * sin_table_lookup((s32) (DEGREES_TO_ANGLE * ((f32) phase))));
   if (scroll_x != 0)
   {
     flags |= 1;
@@ -284,10 +285,10 @@ void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
     s16 row;
     s32 y;
     for (y = 0; y < 64; y++) {
-        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_y + y * phase_step))));
+        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_y + y * phase_step))));
         for (x = 0; x < 64; x++) {
-            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
-            i = get_indirect_tile_coord(x, y, 0x40);
+            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
+            i = get_indirect_tile_coord(x, y, 64);
             v = pixels[i];
             v += off;
             if ((s16)v >= 0xFF) {
@@ -311,9 +312,9 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
     s16 row;
     s32 x;
     for (y = 0; y < 64; y++) {
-        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_y + y * phase_step))));
+        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_y + y * phase_step))));
         for (x = 0; x < 64; x++) {
-            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
+            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
             v = *pixels;
             if ((s16)v != 0xFF) {
                 v = v + off;

@@ -16,10 +16,9 @@
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/render/MaterialAlphaCompare.h"
 #include "pso/render/ModelDrawContext.h"
-
-#define RAD_TO_ANGLE (32768.0 / 3.141592f)
 #include "pso/system/MatrixStack.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 NJS_ARGB chunk_material_color_half_alpha_f32 = {0.5f, 0.0f, 0.0f, 0.0f};
 NJS_ARGB debug_color_purple_half_alpha = {0.5f, 0.5f, 0.0f, 0.5f};
@@ -248,7 +247,7 @@ void calc_circle_offset_pos(s32 angle, Vec *center, Vec *out, f32 radius) {
 }
 
 s32 calc_angle_to(Vec *from, Vec *to) {
-    return RAD_TO_ANGLE * atan2_float(to->x - from->x, to->z - from->z);
+    return RADIANS_TO_ANGLE * atan2_float(to->x - from->x, to->z - from->z);
 }
 
 s32 f32_bits(f32 value) {
@@ -340,19 +339,19 @@ void get_current_date_stamp(CardWriteDate *out) {
 }
 
 void direction_to_rotation_yx(Vec *dir, s32 *rot_a, s32 *rot_b) {
-    *rot_a = -(s32)(RAD_TO_ANGLE * atan2_float(dir->z, dir->x));
-    *rot_b = RAD_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->z * dir->z + dir->x * dir->x));
+    *rot_a = -(s32)(RADIANS_TO_ANGLE * atan2_float(dir->z, dir->x));
+    *rot_b = RADIANS_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->z * dir->z + dir->x * dir->x));
 }
 
 void direction_to_rotation_xz(u8 *dir, s32 *rot_a, s32 *rot_b) {
     Vec *v = (Vec *)dir;
-    *rot_b = -(s32)(RAD_TO_ANGLE * atan2_float(v->x, v->y));
-    *rot_a = RAD_TO_ANGLE * atan2_float(v->z, newton_sqrtf(v->x * v->x + v->y * v->y));
+    *rot_b = -(s32)(RADIANS_TO_ANGLE * atan2_float(v->x, v->y));
+    *rot_a = RADIANS_TO_ANGLE * atan2_float(v->z, newton_sqrtf(v->x * v->x + v->y * v->y));
 }
 
 void direction_to_rotation_xy(Vec *dir, s32 *rot_a, s32 *rot_b) {
-    *rot_a = -(s32)(RAD_TO_ANGLE * atan2_float(dir->y, dir->z));
-    *rot_b = RAD_TO_ANGLE * atan2_float(dir->x, newton_sqrtf(dir->y * dir->y + dir->z * dir->z));
+    *rot_a = -(s32)(RADIANS_TO_ANGLE * atan2_float(dir->y, dir->z));
+    *rot_b = RADIANS_TO_ANGLE * atan2_float(dir->x, newton_sqrtf(dir->y * dir->y + dir->z * dir->z));
 }
 
 s32 approach_angle_adaptive(s32 from, s32 to) {

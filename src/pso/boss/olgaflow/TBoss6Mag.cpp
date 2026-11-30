@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -59,7 +60,7 @@ extern const ModelNodePositionEntry boss6_mag_capture_nodes[2] = {{3}, {-1}};
 extern const TBoss6MagTarget boss6_mag_initial_target = { NO_ENTITY_ID, 1 };
 extern const TBoss6MagMotion boss6_type2_zero_vec3_block = { 0 };
 extern const TBoss6MagMotionTrack boss6_type2_initial_state = { NULL, 0.0f, 0.0f, 0.0f, 0.06666667f, NULL, 0.0f };
-extern const s32 boss6_mag_rock_spread_angles[3] = { -0x2000, 0, 0x2000 };
+extern const s32 boss6_mag_rock_spread_angles[3] = { -ANGLE_DEGREES(45), 0, ANGLE_DEGREES(45) };
 extern const TBoss6MagRamp boss6_mag_zero_ramp = { 0.0f, 0.0f };
 CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -532,8 +533,8 @@ s32 TBoss6Mag::fly_toward_target() {
             d.z *= 4.4444447f;
         }
         vec3_add_to(&position, &d);
-        rotation.y = step_angle_toward(rotation.y, t, 0x5B0);
-        rotation.x = approach_angle_limited(rotation.x, 0, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, t, ANGLE_DEGREES(8));
+        rotation.x = approach_angle_limited(rotation.x, 0, ANGLE_DEGREES(8));
         return 1;
     }
     VecCopy(&h, &d);
@@ -541,8 +542,8 @@ s32 TBoss6Mag::fly_toward_target() {
     len = vector_length(&h);
     if (!(len < 100.0f)) {
         f32 dy;
-        rotation.y = step_angle_toward(rotation.y, (s32)((10430.38043493439) * atan2_float(d.x, d.z)), 0x5B0);
-        rotation.x = approach_angle_limited(rotation.x, 0, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)), ANGLE_DEGREES(8));
+        rotation.x = approach_angle_limited(rotation.x, 0, ANGLE_DEGREES(8));
         VecCopy(&a, &position);
         a.x += 4.4444447f * sin_table_lookup(rotation.y);
         a.z += 4.4444447f * cos_table_lookup(rotation.y);
@@ -565,16 +566,16 @@ s32 TBoss6Mag::fly_toward_target() {
     }
     if (len < 10.0f) {
         s32 ang;
-        rotation.y = step_angle_toward(rotation.y, t, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, t, ANGLE_DEGREES(8));
         ang = 0x7FFF;
         if (tgt.y > position.y) {
             ang *= -1;
         }
-        rotation.x = approach_angle_limited(rotation.x, ang, 0x5B0);
+        rotation.x = approach_angle_limited(rotation.x, ang, ANGLE_DEGREES(8));
     } else {
         calc_dir_angles(&rx, &ry, &d);
-        rotation.y = step_angle_toward(rotation.y, rx, 0x5B0);
-        rotation.x = approach_angle_limited(rotation.x, ry, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, rx, ANGLE_DEGREES(8));
+        rotation.x = approach_angle_limited(rotation.x, ry, ANGLE_DEGREES(8));
     }
     compute_random_dir_vec(&r, rotation.y, rotation.x);
     r.x *= 4.4444447f;
@@ -762,7 +763,7 @@ s32 TBoss6Mag::is_target_in_front_range() {
     a.y = 0.0f;
     Vec b = node_positions[0];
     if (0.0f == ramp.aim) {
-        if (angle_difference_abs(rotation.y, (s32)((10430.38043493439) * atan2_float(a.x - b.x, a.z - b.z))) > 0x2000) {
+        if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - b.x, a.z - b.z))) > ANGLE_DEGREES(45)) {
             return 0;
         }
     }
@@ -795,8 +796,8 @@ s32 TBoss6Mag::calc_dir_angles(s32 *yaw, s32 *pitch, Vec *dir) {
         *pitch = -0x7FFF;
         return 1;
     }
-    *yaw = (10430.38043493439) * atan2_float(v.x, v.z);
-    *pitch = (10430.38043493439) * asinf(-v.y);
+    *yaw = RADIANS_TO_ANGLE * atan2_float(v.x, v.z);
+    *pitch = RADIANS_TO_ANGLE * asinf(-v.y);
     return 1;
 }
 

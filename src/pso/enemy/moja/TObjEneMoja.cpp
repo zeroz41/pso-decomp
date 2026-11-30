@@ -67,6 +67,7 @@
 #include "pso/enemy/shark/TObjEneShark.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 extern "C" {
 f32 enemy_pursue_point(void *, s32, Vec *, void *, f32, f32);
@@ -626,7 +627,7 @@ void TObjEneMoja::update_appearance_jump() {
         VecCopy(&move_origin, &position);
         VecCopy(&delta, &move_destination);
         subtract_vector(&delta, &position);
-        rotation.y = (s32)(10430.38043493439 * atan2_float(delta.x, delta.z));
+        rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(delta.x, delta.z));
         jumpSpeed = newton_sqrtf(delta.x * delta.x + delta.z * delta.z);
         ticks = 12.0f / play_speed;
         jumpSpeed = jumpSpeed / ticks;
@@ -696,7 +697,7 @@ void TObjEneMoja::update_appearance_drop() {
         VecCopy((Vec *)&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
         rotation.y = approach_angle_limited(rotation.y,
-            (s32)(10430.38043493439 * atan2_float(scratch_vec.x, scratch_vec.z)),
+            (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)),
             movementParameters->turn_speed);
         if (rotation.y >= movementParameters->turn_speed) {
             return;
@@ -845,7 +846,7 @@ s32 TObjEneMoja::is_target_in_attack_range() {
         this->attack_params != NULL && !(t->actorFlags & 0x02000800)) {
         dist = calc_xz_distance_sq(this, t, &d);
         angd = angle_difference_abs(this->rotation.y,
-                                    (s32)(10430.38043493439 * atan2_float(d.x, d.z)));
+                                    (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
         c = this->target->bodies;
         if (c != NULL) {
             radius = c->radius;
@@ -1155,11 +1156,11 @@ void TObjEneMoja::update_technique_state() {
                 {
                     f32 xx = dir.x * dir.x;
                     f32 yy = dir.y * dir.y;
-                    ang.x = (s32) (10430.38043493439 * atan2_float(dir.z, newton_sqrtf(xx + yy)));
+                    ang.x = (s32) (RADIANS_TO_ANGLE * atan2_float(dir.z, newton_sqrtf(xx + yy)));
                 }
                 ang.y = 0;
-                ang.z = -(s32) (10430.38043493439 * atan2_float(dir.x, dir.y));
-                spawn_directional_particle(&pos, &ang, 0xCC);
+                ang.z = -(s32) (RADIANS_TO_ANGLE * atan2_float(dir.x, dir.y));
+                spawn_directional_particle(&pos, &ang, 204);
                 play_sound_effect(remap_sound_for_area(0x3E405), &pos, 0, 0);
             }
         }

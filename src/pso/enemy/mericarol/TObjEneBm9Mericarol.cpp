@@ -559,7 +559,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
             break;
         }
         if (distance < 50.0f) {
-            if (angle_difference_abs(rotation.y, target_angle) < 0x4000) {
+            if (angle_difference_abs(rotation.y, target_angle) < ANGLE_DEGREES(90)) {
                 if (random_ratio() <= technique_chance) {
                     transition_enemy_state(9);
                     break;

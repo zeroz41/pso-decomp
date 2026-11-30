@@ -21,6 +21,7 @@
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/model_render_state.h"
+#include "pso/math/AngleUnits.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
@@ -98,7 +99,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = 182.04445f * (7.25f - 14.5f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * (7.25f - 14.5f * formation_index);
         rotation.z = 0;
         break;
     case 4:
@@ -106,7 +107,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = 182.04445f * (9.8f - 9.8f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * (9.8f - 9.8f * formation_index);
         rotation.z = 0;
         break;
     case 5: {
@@ -117,7 +118,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = zs[formation_index];
         rotation.x = 0;
-        rotation.y = 182.04445f * rs[formation_index];
+        rotation.y = DEGREES_TO_ANGLE * rs[formation_index];
         rotation.z = 0;
         break;
     }

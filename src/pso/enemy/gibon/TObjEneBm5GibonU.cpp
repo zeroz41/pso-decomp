@@ -370,7 +370,7 @@ void TObjEneBm5GibonU::render() {
                 rotate_matrix_y(0, this->rotation.y);
                 translate_matrix(0, 0.0f, 0.0f, -3.0f);
                 scale_matrix(0, 2.0f, 1.0f, 3.0f);
-                rotate_matrix_x(0, -0x4000);
+                rotate_matrix_x(0, -ANGLE_DEGREES(90));
                 draw_blob_shadow(0);
                 pop_matrix();
             }
@@ -599,7 +599,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
             this->target_heading = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             for (i = 0; i < 3; i++) {
                 d = offs[i] * 0x1FFF;
-                ang = this->target_heading + 0x10000 + d - 0x8000;
+                ang = this->target_heading + ANGLE_DEGREES(360) + d - ANGLE_DEGREES(180);
                 if (this->check_hit_sphere(ang, 160.0f) == 0) {
                     f32 dx = 2.0f * (60.0f * sin_table_lookup(ang));
                     f32 dz = 2.0f * (60.0f * cos_table_lookup(ang));
@@ -1166,7 +1166,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
         fx = sin_table_lookup(current_target->rotation.y);
         fz = cos_table_lookup(current_target->rotation.y);
         fz = (fx * b->x) + (fz * b->z);
-        if (fz < cos_table_lookup(0x6AAA))
+        if (fz < cos_table_lookup(ANGLE_DEGREES(150)))
         {
           if (random_ratio() < backjump_chance)
           {
@@ -1344,7 +1344,7 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
         this->desired_speed = 2.0f;
         this->substate = 0;
         this->state_timer = 0;
-        calc_rotated_vector(0x1C71, dir, rot);
+        calc_rotated_vector(ANGLE_DEGREES(40), dir, rot);
         VecCopy(vel, dir);
         this->base_heading = *rot;
         return;
@@ -1378,10 +1378,10 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
             this->update_velocity();
             if (this->state_timer == 0) {
                 this->state_timer = 1;
-                calc_rotated_vector(-0x1C71, dir, rot);
+                calc_rotated_vector(-ANGLE_DEGREES(40), dir, rot);
             } else {
                 this->state_timer = 0;
-                calc_rotated_vector(0x1C71, dir, rot);
+                calc_rotated_vector(ANGLE_DEGREES(40), dir, rot);
             }
         }
         if (this->is_passing_frame(this->frame_count - 1.0001f)) {
@@ -2229,7 +2229,7 @@ void TObjEneBm5GibonU::pick_wander_destination() {
     v.y = 0.0f;
     v.z = this->position.z - this->group_anchor.z;
     normalize_vector_xz(&v);
-    rotate_xz_pair_by_angle(&v.x, &v.z, (s32)(32768.0f * this->random_ratio()) + 0x4000);
+    rotate_xz_pair_by_angle(&v.x, &v.z, (s32)(32768.0f * this->random_ratio()) + ANGLE_DEGREES(90));
     d = 120.0f * this->rand_range(0.3f, 1.0f);
     this->destination.x = v.x * d + this->group_anchor.x;
     this->destination.z = v.z * d + this->group_anchor.z;

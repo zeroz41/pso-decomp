@@ -20,6 +20,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 // Built with deferred code generation (-inline deferred): functions come out in reverse
@@ -82,7 +83,7 @@ TObjDFDemo4::TObjDFDemo4(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         Angle3 angles = *intro_camera_angles();
         angles.y = this->angle;
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
-        playback.play(0x416C);
+        playback.play(ANGLE_DEGREES(92));
     }
     node_list = ModelNodePositionCapture::create(df_demo4_node_capture_entries, node_positions);
     timer = 0;

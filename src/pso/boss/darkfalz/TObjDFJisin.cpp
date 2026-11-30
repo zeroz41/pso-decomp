@@ -7,6 +7,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 struct NJS_OBJECT;
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
@@ -591,7 +592,7 @@ void TObjDFJisin::run_task() {
     count = 0;
     v.y = 0.0f;
     max = 255.0f;
-    for (ang = 0; ang < 0x10000; ang += step) {
+    for (ang = 0; ang < ANGLE_DEGREES(360); ang += step) {
         v.x = radius * sin_table_lookup(ang) + center.x;
         v.z = radius * cos_table_lookup(ang) + center.z;
         if (!(vector_length(&v) > max)) {
@@ -665,7 +666,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     if (p != NULL) {
         ang = 0;
     } else {
-        ang += (s32)(10430.38043493439 * atan2_float(p->position.x - 10000.0f, p->position.z));
+        ang += (s32)(RADIANS_TO_ANGLE * atan2_float(p->position.x - 10000.0f, p->position.z));
     }
     velocity.x = 1.2f * sin_table_lookup(ang) / scale;
     velocity.z = 1.2f * cos_table_lookup(ang) / scale;

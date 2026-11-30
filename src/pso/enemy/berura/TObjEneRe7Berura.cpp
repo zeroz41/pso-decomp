@@ -416,8 +416,8 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     f32 d;
     f32 best;
     best = 0.0f;
-    id = 0xFFFF;
-    limit = cos_table_lookup(0xAAA);
+    id = NO_ENTITY_ID;
+    limit = cos_table_lookup(ANGLE_DEGREES(15));
     s = sin_table_lookup(rotation.y);
     c = cos_table_lookup(rotation.y);
     n = TLobby::get_game_mode();

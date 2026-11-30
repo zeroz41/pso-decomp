@@ -12,6 +12,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/render/ChunkModelDraw.h"
+#include "pso/math/AngleUnits.h"
 
 void TPhotonRainbow::render() {
     if (camera_ctrl_instance != NULL) {
@@ -29,7 +30,7 @@ void TPhotonRainbow::render() {
     push_matrix();
     texlist = ring_texlist[1];
     post_translate_matrix(&position.x);
-    rotate_matrix_y(0, 0x10000 - rotation.y);
+    rotate_matrix_y(0, ANGLE_DEGREES(360) - rotation.y);
     set_texture_list(texlist);
     draw_chunk_object(ring_model[1]);
     pop_matrix();
@@ -37,7 +38,7 @@ void TPhotonRainbow::render() {
 }
 
 void TPhotonRainbow::run_task() {
-    rotation.y = rotation.y + 0xB6;
+    rotation.y = rotation.y + ANGLE_DEGREES(1);
 }
 
 TPhotonRainbow::~TPhotonRainbow() {

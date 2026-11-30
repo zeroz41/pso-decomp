@@ -26,6 +26,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -65,7 +66,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
         p.y = this->angle;
         set_scripted_camera_origin(&this->camera_position, &this->camera_position, &p);
     }
-    df_demo2_camera_playback.play(0x4444);
+    df_demo2_camera_playback.play(ANGLE_DEGREES(96));
     play_sound_effect(0x4003A325, &this->camera_position, 0, 1);
     this->timer = 0;
 }

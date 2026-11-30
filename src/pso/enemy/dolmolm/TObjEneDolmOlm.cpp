@@ -70,6 +70,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 extern const f64 dolmolm_radians_to_angle[];
 
@@ -156,8 +157,9 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     advance_position();
     copy_position();
     initialize_enemy_photon_effect(this);
-    move_timer = (s32)(182.04445f * (360.0f * random_ratio()));
-    resetTimer = 0xF;
+    // Random start phase in 0..65535, written as a random angle.
+    move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+    resetTimer = 15;
     timer = resetTimer;
     phase = 0;
     retreat_timer = 0;
@@ -515,9 +517,9 @@ void TObjEneDolmOlm::update_retreat() {
                 }
             }
             f = 4.0f * move_speed;
-            if (check_path_ahead(rotation.y + 0x8000, f) == 0) {
+            if (check_path_ahead(rotation.y + ANGLE_DEGREES(180), f) == 0) {
                 enemy_turn_toward_dest(movementParameters->turn_speed);
-                enemy_set_heading_velocity(f, this, rotation.y + 0x8000);
+                enemy_set_heading_velocity(f, this, rotation.y + ANGLE_DEGREES(180));
                 move_with_wall_slide(this);
                 retreat_distance += f;
                 if (retreat_distance >= 50.0f) {
@@ -939,7 +941,7 @@ s32 max_difficulty_level_stub(void) {
 }
 void TObjEneDolmOlm::reset_count() { multi_chr_select_state = 0; }
 
-__declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = {10430.38043493439};
+__declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = {RADIANS_TO_ANGLE};
 const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
 
 

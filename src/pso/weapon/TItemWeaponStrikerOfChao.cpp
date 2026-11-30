@@ -11,6 +11,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/model_render_state.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponStrikerOfChao::draw_held_model() {
     Vec pos;
@@ -60,15 +61,15 @@ void TItemWeaponStrikerOfChao::emit_marker_effects() {
 
 void TItemWeaponStrikerOfChao::update_weapon() {
     if (swing_rising != 0) {
-        swing_angle += 0x38E;
-        if (swing_angle >= 0x1555) {
-            swing_angle = 0x1555;
+        swing_angle += ANGLE_DEGREES(5);
+        if (swing_angle >= ANGLE_DEGREES(30)) {
+            swing_angle = ANGLE_DEGREES(30);
             swing_rising = 0;
         }
     } else {
-        swing_angle -= 0x38E;
+        swing_angle -= ANGLE_DEGREES(5);
         if (swing_angle <= 0) {
-            swing_angle = 0x1555;
+            swing_angle = ANGLE_DEGREES(30);
             swing_rising = 1;
         }
     }

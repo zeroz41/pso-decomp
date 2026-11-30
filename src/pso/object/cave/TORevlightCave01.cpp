@@ -12,6 +12,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_fs_obj_yukakaiten01_model_names[] = {"fs_obj_yukakaiten01.gj", NULL};
 const char *bm_fs_obj_yukakaiten01_motion_names[] = {"fs_obj_yukakaiten01.njm", NULL};
@@ -77,5 +78,5 @@ TORevlightCave01::TORevlightCave01(TObject *parent, ObjectSetData *set_data) : T
     view_range = 500.0f;
     model_radius = model->chunk_model->r;
     spin_angle = 0;
-    spin_speed = (s32)(182.04445f * scale.x);
+    spin_speed = (s32)(DEGREES_TO_ANGLE * scale.x);
 }

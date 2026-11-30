@@ -71,6 +71,7 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 player_stats *grass_base_stats;
@@ -543,7 +544,7 @@ void TObjGrass::update_ai() {
                 VecCopy(&scratch_vec, &home_position);
                 subtract_vector(&scratch_vec, &position);
                 d = &scratch_vec;
-                ang = (s32)((10430.38043493439) * atan2_float(d->x, d->z));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(d->x, d->z));
                 v = &scratch_vec2;
                 v->x = v->y = (0.0f);
                 v->z = movementParameters->move_speed;
@@ -559,9 +560,9 @@ void TObjGrass::update_ai() {
                 } else {
                     f32 r = fabs_float(d->z);
                     if (fabs_float(scratch_vec.x) < r) {
-                        ang = (s32)((10430.38043493439) * atan2_float(scratch_vec.x, (0.0f)));
+                        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                     } else {
-                        ang = (s32)((10430.38043493439) * atan2_float((0.0f), d->z));
+                        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                     }
                     v->y = (0.0f);
                     scratch_vec2.x = (0.0f);
@@ -579,9 +580,9 @@ void TObjGrass::update_ai() {
                         s32 ang2;
                         r = fabs_float(d->z);
                         if (fabs_float(scratch_vec.x) < r) {
-                            ang2 = (s32)((10430.38043493439) * atan2_float((0.0f), d->z));
+                            ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                         } else {
-                            ang2 = (s32)((10430.38043493439) * atan2_float(scratch_vec.x, (0.0f)));
+                            ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                         }
                         v->y = (0.0f);
                         scratch_vec2.x = (0.0f);
@@ -694,7 +695,7 @@ void TObjGrass::update_chase_target() {
             dist = enemy_move_toward(this, turn, target->body_center, 0, (0.125f) * speed);
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
-            turn = angle_difference_abs(rotation.y, (s32)((10430.38043493439) * atan2_float(v.x, v.z)));
+            turn = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             if (turn < attack_params->get_attack_angle()) {
                 phase = 1;
             }
@@ -744,7 +745,7 @@ s32 TObjGrass::is_target_in_attack_range() {
         BIND(2)
     }
     dist = calc_xz_distance_sq(this, target, &v);
-    ang = angle_difference_abs(this->rotation.y, (s32)((10430.38043493439) * atan2_float(v.x, v.z)));
+    ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
     t = this->target;
     if (t->bodies != NULL) {
         r = t->bodies->radius;
@@ -950,10 +951,10 @@ void TObjGrass::update_charge_attack() {
             subtract_vector(&v, &this->body_center);
             d = this->turn_toward_direction((s32)((2.0f) * (f32)this->movementParameters->turn_speed), &v);
             if (d < this->attack_params->get_attack_angle()) {
-                s32 ang = (s32)((10430.38043493439) * atan2_float(v.x, v.z));
-                this->charge_distance = (3e+01f) + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
-                if (this->charge_distance < (1e+02f)) {
-                    this->charge_distance = (1e+02f);
+                s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
+                this->charge_distance = 30.0f + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
+                if (this->charge_distance < 100.0f) {
+                    this->charge_distance = 100.0f;
                 }
                 v.z = (0.0f);
                 v.x = (0.0f);
@@ -1065,10 +1066,10 @@ void TObjGrass::update_charge_attack() {
             rotate_vector_by_matrix(0, &w, &w);
             pop_matrix();
             vec3_add_to(&this->camera_vec, &w);
-            ang.x = -(s32)((10430.38043493439) * atan2_float(this->velocity.z, newton_sqrtf(this->velocity.x * this->velocity.x)));
+            ang.x = -(s32)(RADIANS_TO_ANGLE * atan2_float(this->velocity.z, newton_sqrtf(this->velocity.x * this->velocity.x)));
             ang.y = 0;
-            ang.z = (s32)((10430.38043493439) * atan2_float(this->velocity.x, (0.0f)));
-            spawn_directional_particle(&this->camera_vec, &ang, 0x150);
+            ang.z = (s32)(RADIANS_TO_ANGLE * atan2_float(this->velocity.x, 0.0f));
+            spawn_directional_particle(&this->camera_vec, &ang, 336);
         }
         break;
     }
@@ -1134,14 +1135,14 @@ void TObjGrass::update_web_attack() {
             s32 d;
             VecCopy(&v2, &target->body_center);
             subtract_vector(&v2, &body_center);
-            d = angle_difference_abs(rotation.y, (s32)((10430.38043493439) * atan2_float(v2.x, v2.z)));
+            d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.z)));
             if (d < grass_attack_params[1]->get_attack_angle()) {
                 VecCopy(&v2, &target->position);
                 subtract_vector(&v2, &render_vec);
-                ang.x = (s32)((10430.38043493439) * atan2_float(v2.z, newton_sqrtf(v2.x * v2.x + v2.y * v2.y)));
+                ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(v2.z, newton_sqrtf(v2.x * v2.x + v2.y * v2.y)));
                 ang.y = 0;
-                ang.z = -(s32)((10430.38043493439) * atan2_float(v2.x, v2.y));
-                spawn_directional_particle(&this->render_vec, &ang, 0xCA);
+                ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.y));
+                spawn_directional_particle(&this->render_vec, &ang, 202);
                 if (this->action_flags != 4 && !this->target->test_actor_flags(0x4000000)) {
                     if (enable_v2_features == 1 && game_difficulty_selection == 3) {
                         target->apply_movement_ailment(0);

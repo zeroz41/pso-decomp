@@ -20,6 +20,7 @@
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 
 extern const Vec boss6_type2_appear_origin;
@@ -294,7 +295,7 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     }
     activate_camera_mode(5);
     set_scripted_camera_origin(&boss6_type2_appear_camera_position, &boss6_type2_appear_camera_position, &boss6_type2_appear_camera_angles);
-    boss6_type2_appear_camera_script.play(0x416C);
+    boss6_type2_appear_camera_script.play(ANGLE_DEGREES(92));
     frame = 0.0f;
     secondary_frame = 0.0f;
     timer = 0;

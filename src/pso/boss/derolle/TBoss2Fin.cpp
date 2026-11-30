@@ -17,6 +17,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TBoss2Fin::name = "TBoss2Fin";
 // The pull run_task() hands to the rope update every frame.
@@ -48,14 +49,14 @@ void TBoss2Fin::render() {
             }
             yaw = 0;
             if (0.0f != fabs_float(v.x) + fabs_float(v.z)) {
-                yaw = (65536.0 / (2.0 * 3.141592f)) * atan2_float(-v.x, -v.z);
+                yaw = RADIANS_TO_ANGLE * atan2_float(-v.x, -v.z);
                 rotate_matrix_y(0, yaw);
             }
-            rotate_matrix_x(0, (65536.0 / (2.0 * 3.141592f)) * acosf(-v.y));
+            rotate_matrix_x(0, RADIANS_TO_ANGLE * acosf(-v.y));
             rotate_matrix_y(0, end->twist - yaw);
             push_matrix();
             scale_matrix(0, boss2_model_scale, boss2_model_scale, boss2_model_scale);
-            rotate_matrix_x(0, -0x4000);
+            rotate_matrix_x(0, -ANGLE_DEGREES(90));
             if (j == 1) {
                 if (seg->tip_model != NULL) {
                     draw_chunk_object(seg->tip_model);

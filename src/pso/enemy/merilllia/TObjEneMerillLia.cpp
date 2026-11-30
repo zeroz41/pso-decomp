@@ -67,6 +67,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
@@ -159,8 +160,9 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     update_prev_position();
     copy_position();
     register_object_by_id();
-    move_timer = (s32)(182.04445f * (360.0f * random_ratio()));
-    resetTimer = 0xF;
+    // Random start phase in 0..65535, written as a random angle.
+    move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+    resetTimer = 15;
     timer = resetTimer;
     phase = 0;
     retreat_timer = 0;
@@ -613,7 +615,7 @@ void TObjEneMerillLia::beast_idle_update() {
         VecCopy(&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
         d = &scratch_vec;
-        ang = (s32)(10430.38043493439 * atan2_float(d->x, d->z));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(d->x, d->z));
         v = &scratch_vec2;
         v->x = v->y = 0.0f;
         v->z = move_speed;
@@ -629,9 +631,9 @@ void TObjEneMerillLia::beast_idle_update() {
         } else {
             f32 rr = fabs_float(d->z);
             if (fabs_float(scratch_vec.x) < rr) {
-                ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
             } else {
-                ang = (s32)(10430.38043493439 * atan2_float(0.0f, d->z));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
             }
             v->y = 0.0f;
             scratch_vec2.x = 0.0f;
@@ -649,9 +651,9 @@ void TObjEneMerillLia::beast_idle_update() {
                 s32 ang2;
                 rr = fabs_float(d->z);
                 if (fabs_float(scratch_vec.x) < rr) {
-                    ang2 = (s32)(10430.38043493439 * atan2_float(0.0f, d->z));
+                    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                 } else {
-                    ang2 = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+                    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                 }
                 v->y = 0.0f;
                 scratch_vec2.x = 0.0f;

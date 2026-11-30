@@ -99,6 +99,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 const char *bm_modelparticle_gryphon_model_names[4] = {
     "boss_rock.gj", "fe_obj001_iwaware_01.gj", "fe_obj001_iwaware_02.gj", NULL,
 };
@@ -332,7 +333,7 @@ inline s32 TBoss5Gryphon::angle_to_move_target() {
     f32 initial_dx = move->x;
     f32 initial_dz = move->z - this->position.z;
     initial_dx -= this->position.x;
-    return (s32)(10430.38043493439 * atan2_float(initial_dx, initial_dz));
+    return (s32)(RADIANS_TO_ANGLE * atan2_float(initial_dx, initial_dz));
 }
 
 extern "C" {
@@ -1132,7 +1133,7 @@ void TBoss5Gryphon::spawn_lightning_effect() {
     segs[2].length = 0.0f;
     a = (s32)(0.5f * (f32)(a + b));
     if (gryphon_random_unit_scale * (f32)rand() > 0.5f) {
-        a += 0x8000;
+        a += ANGLE_DEGREES(180);
     }
     segs[1].pos.x = gryphon_seventy * sin_table_lookup(a) + this->position.x;
     segs[1].pos.y = gryphon_ten;
@@ -1479,7 +1480,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
         this->work.timer = 0;
         this->work.fall_speed = 0.0f;
         p = get_arena_center();
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(p->x - this->position.x, p->z - this->position.z));
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(p->x - this->position.x, p->z - this->position.z));
         this->position.x = p->x - gryphon_six_hundred * sin_table_lookup(this->rotation.y);
         this->position.y = gryphon_three_hundred_sixty;
         this->position.z = p->z - gryphon_six_hundred * cos_table_lookup(this->rotation.y);
@@ -1493,7 +1494,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
             cam.frame = 0.0f;
             cam.frame_step = 0.5f;
             activate_camera_mode(5);
-            cam.play(0x31C7);
+            cam.play(ANGLE_DEGREES(70));
             set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
             break;
         }
@@ -1724,7 +1725,7 @@ void TBoss5Gryphon::circle_arena(s32 event) {
         if (this->position.x * this->position.x + this->position.z * this->position.z > this->motion->args.circle.radius * this->motion->args.circle.radius) {
             ofs = 0x5000;
         }
-        a = (s32)(10430.38043493439 * atan2_float(this->position.x, this->position.z));
+        a = (s32)(RADIANS_TO_ANGLE * atan2_float(this->position.x, this->position.z));
         t = this->motion;
         ang = a - ofs;
         if (t->args.circle.direction > 0) {
@@ -1765,7 +1766,7 @@ void TBoss5Gryphon::move_to_motion_destination(s32 event) {
         dx = this->motion->args.move.x - this->position.x;
         dz = this->motion->args.move.z - this->position.z;
         turn_toward_angle_limited(this->motion->args.move.turn_rate, this->work.target_angle);
-        move_along_angle(this->motion->args.move.speed, (s32)(10430.38043493439 * atan2_float(dx, dz)));
+        move_along_angle(this->motion->args.move.speed, (s32)(RADIANS_TO_ANGLE * atan2_float(dx, dz)));
         if (dx * dx + dz * dz < gryphon_ten) {
             this->advance_motion_entry();
         }
@@ -1915,7 +1916,7 @@ void TBoss5Gryphon::update_low_flight_circle(s32 event) {
             ofs = 0x5000;
         }
         speed = this->motion->args.flight.speed;
-        a = (s32)(10430.38043493439 * atan2_float(this->position.x, this->position.z));
+        a = (s32)(RADIANS_TO_ANGLE * atan2_float(this->position.x, this->position.z));
         if (this->motion->args.flight.turn > 0) {
             a += ofs;
             d = angle_diff_s16(this->rotation.y, a);
@@ -2651,7 +2652,7 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
             if (this->work.timer >= 0x28) {
                 this->enter_offscreen_mode();
                 this->set_offscreen_height();
-                this->rotation.x = 0x4000;
+                this->rotation.x = ANGLE_DEGREES(90);
                 this->advance_motion_entry();
             }
             break;
@@ -2662,7 +2663,7 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
         this->flags &= ~4;
         this->enter_offscreen_mode();
         this->set_offscreen_height();
-        this->rotation.x = 0x4000;
+        this->rotation.x = ANGLE_DEGREES(90);
         break;
     case 10:
     case 11:
@@ -2686,7 +2687,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
         this->flags |= 4;
         this->play_se(0x4003A818);
         this->rng.set_seed(this->motion->args.seed);
-        this->rotation.x = 0x4000;
+        this->rotation.x = ANGLE_DEGREES(90);
         this->dive.frame = 0;
         this->dive.frame_limit = (f32)this->motion->timer - round_away_from_zero(gryphon_seventy_five);
         this->dive.fall_speed = gryphon_offscreen_drop / ((f32)this->motion->timer - round_away_from_zero(gryphon_thirty_two_and_half));
@@ -2729,7 +2730,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
                         v.y = gryphon_fifty + pl->position.y;
                         v.z = r * cos_table_lookup(ang) + pl->position.z;
                         hit = csnVecterUnder(&v, 0x16EF);
-                        ang += 0x2000;
+                        ang += ANGLE_DEGREES(45);
                     } while (hit == NULL || hit->contact->point.y > 6.0f);
                     found = 1;
                 }
@@ -2746,7 +2747,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
                 } while (hit == NULL || hit->contact->point.y > 6.0f);
             }
             {
-                a2 = 10430.38043493439 * atan2_float(v.x - this->position.x, v.z - this->position.z);
+                a2 = RADIANS_TO_ANGLE * atan2_float(v.x - this->position.x, v.z - this->position.z);
                 w.x = gryphon_fifty * sin_table_lookup(a2) + this->position.x;
                 w.y = gryphon_fifty + this->position.y;
                 w.z = gryphon_fifty * cos_table_lookup(a2) + this->position.z;
@@ -3004,7 +3005,7 @@ void TBoss5Gryphon::move_along_angle(f32 speed, s32 ang) {
 #pragma pop
 void TBoss5Gryphon::update_facing(f32 speed) {
     update_velocity();
-    move_along_angle(speed, (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)));
+    move_along_angle(speed, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)));
 }
 
 void TBoss5Gryphon::turn_toward_angle_limited(s32 ang, s32 target) {
@@ -3019,11 +3020,11 @@ void TBoss5Gryphon::turn_toward_angle_limited(s32 ang, s32 target) {
 
 void TBoss5Gryphon::update_heading(s32 ang) {
     this->update_velocity();
-    turn_toward_angle_limited(ang, (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)));
+    turn_toward_angle_limited(ang, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)));
 }
 
 void TBoss5Gryphon::fire_at_angle(s32 ang) {
-    turn_toward_angle_limited(ang, (s32)(10430.38043493439 * atan2_float(-position.x, -position.z)));
+    turn_toward_angle_limited(ang, (s32)(RADIANS_TO_ANGLE * atan2_float(-position.x, -position.z)));
 }
 
 void TBoss5Gryphon::scale_size(f32 scale, f32 scale_y, f32 turn_scale) {
@@ -3271,7 +3272,7 @@ void TBoss5Gryphon::calc_move_params(Boss5GryphonMotionEntry *motion, Boss5Gryph
     s32 angle;
     switch (random_in_table_range(step, 0)) {
     case 0:
-        angle = (s32)(10430.38043493439 * atan2_float(position.x, position.z));
+        angle = (s32)(RADIANS_TO_ANGLE * atan2_float(position.x, position.z));
         distance = random_float_in_table_range(step, 1);
         motion->args.move.x = distance * sin_table_lookup(angle);
         motion->args.move.z = distance * cos_table_lookup(angle);
@@ -3441,7 +3442,7 @@ void TBoss5Gryphon::update_low_flight_particles() {
     pos.z = gryphon_forty * cos_table_lookup(rotation.y) + bone_positions[11].z;
     rot.x = 0;
     rot.y = rotation.y;
-    rot.x = 0x4000;
+    rot.x = ANGLE_DEGREES(90);
     if (particles[0] == NULL) {
         particles[0] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[6], 0x2040);
         particles[0]->set_direction(&rot);
@@ -3744,7 +3745,7 @@ s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec 
     if (dx * dx + dz * dz < 10000.0f) {
         return 0;
     }
-    ang = angle_diff_s16((s32)(10430.38043493439 * atan2_float(px - org->x, pz - org->z)), this->rotation.y);
+    ang = angle_diff_s16((s32)(RADIANS_TO_ANGLE * atan2_float(px - org->x, pz - org->z)), this->rotation.y);
     if (left != 0) {
         if ((f32)(s32)(u16)ang > 45056.0f) {
             return 0;

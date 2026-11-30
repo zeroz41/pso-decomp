@@ -3,6 +3,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -886,8 +887,8 @@ void TObjEneSlimeOne::update_scan() {
     this->rotation.y = f * (f32)this->turn_speed + (f32)this->rotation.y;
     if (this->target_client_id == NO_ENTITY_ID) {
         r = find_nearest_visible_player(this, &to_player, 162.5f);
-        if (r != 0xFFFF &&
-            angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(to_player.x, to_player.z))) < 0x1C71) {
+        if (r != NO_ENTITY_ID &&
+            angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(to_player.x, to_player.z))) < ANGLE_DEGREES(40)) {
             this->motion_phase = 0;
             this->target_client_id = r;
         }
@@ -901,7 +902,7 @@ void TObjEneSlimeOne::update_scan() {
             direction.y = 0.0f;
             direction.z = 0.0f;
             TObjPlayer::calc_distance_to_client(this, this->target_client_id, &direction);
-            this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(10430.38043493439 * atan2_float(direction.x, direction.z)), 0x280);
+            this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(direction.x, direction.z)), 640);
         }
         if (this->state_timer > n) {
             animation->set_state(0);
@@ -917,8 +918,8 @@ void TObjEneSlimeOne::update_scan() {
 }
 
 void TObjEneSlimeOne::init_slime_state() {
-    set_random_timer(0x1E, 0x1E);
-    this->turn_speed = 0x888;
+    set_random_timer(30, 30);
+    this->turn_speed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
         this->turn_speed = this->turn_speed * 0xFFFFFFFF;
     }
@@ -931,9 +932,9 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
     s32 r = 0;
     s32 t;
     this->rotation.y = this->rotation.y + this->turn_speed;
-    if (((TObjEneSlimeOne *)this)->find_nearest_enemy_with_flag(&sp, 500.0f) != 0xFFFF) {
-        t = (s32) (10430.38043493439 * atan2_float(sp.x, sp.z));
-        if (angle_difference_abs(this->rotation.y, t) < 0x444) {
+    if (((TObjEneSlimeOne *)this)->find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
+        t = (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
+        if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
             this->rotation.y = t;
             r = 1;
         }
@@ -955,7 +956,7 @@ void TObjEneSlimeOne::update_approach() {
     if (target_client_id != NO_ENTITY_ID) {
         TObjPlayer::calc_distance_to_client(this, static_cast<u16>(target_client_id), &v);
     }
-    t = (s32) (10430.38043493439 * atan2_float(v.x, v.z));
+    t = (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
     rotation.y = approach_angle_limited(rotation.y, t, 0x200);
     if (angle_difference_abs(rotation.y, t) < 0x200) {
         state_timer = 0;
@@ -1153,8 +1154,8 @@ void TObjEneSlimeOne::update_launched() {
             }
             break;
         }
-        s = sin_table_lookup(0x4000);
-        c = cos_table_lookup(0x4000);
+        s = sin_table_lookup(ANGLE_DEGREES(90));
+        c = cos_table_lookup(ANGLE_DEGREES(90));
         this->launch_velocity.x = c * this->launch_velocity.x + s * this->launch_velocity.z;
         this->launch_velocity.z = -s * this->launch_velocity.x + c * this->launch_velocity.z;
     } while (--tries > 0);
@@ -1223,7 +1224,7 @@ void TObjEneSlimeOne::render_trail() {
     VecCopy(&c, (const Vec *)&this->trail_position);
     vec3_add_to(&c, &a);
     c.y += -1.125f;
-    ang = 10430.38043493439 * atan2_float(a.x, a.z);
+    ang = RADIANS_TO_ANGLE * atan2_float(a.x, a.z);
     b.x = 1.25f;
     b.y = 0.21428572f;
     b.z = 1.25f * vector_length(&a) / 11.0f;
@@ -1340,7 +1341,7 @@ void TObjEneSlimeWaterBomb::render() {
     translate_matrix(0, position.x, 0.1f + ground_height, position.z);
     direction_to_rotation_xz((u8 *)&ground_normal, &angle_x, &angle_z);
     rotate_matrix_z(0, angle_z);
-    rotate_matrix_x(0, angle_x + 0x4000);
+    rotate_matrix_x(0, angle_x + ANGLE_DEGREES(90));
     height = position.y - ground_height;
     if (height > 40.0f) {
         height = 40.0f;
@@ -1585,7 +1586,7 @@ void TObjEneSlimeTailAttack::draw_stretched_segment(Vec *from, Vec *to, f32 t) {
         p.z += k * d.z;
         post_translate_matrix(&p.x);
     }
-    rotate_matrix_y(0, (s32)(10430.38043493439 * atan2_float(d.x, d.z)));
+    rotate_matrix_y(0, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
     {
         f32 r = 1.0f - t;
         scale_matrix(0, 1.0f, 0.5f, r * len / 10.0f);
@@ -1614,7 +1615,7 @@ void TObjEneSlimeTailAttack::draw_blob_shadows() {
             translate_matrix(0, v.x, 0.1f + v.y, v.z);
             direction_to_rotation_xz((u8 *)&normal, &angle_x, &angle_z);
             rotate_matrix_z(0, angle_z);
-            rotate_matrix_x(0, angle_x + 0x4000);
+            rotate_matrix_x(0, angle_x + ANGLE_DEGREES(90));
             scale_matrix(0, 0.75f, 0.75f, 0.75f);
             draw_blob_shadow(0);
             pop_matrix();

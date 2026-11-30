@@ -1,6 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/math/AngleUnits.h"
 // Compiled -inline off,deferred: the functions are written from the last
 // (load_resources) back to the first, so CodeWarrior
 // emits them in address order and the TBoss6RockMarker vtable before TBoss6Rock's.
@@ -298,7 +299,7 @@ void TBoss6Rock::init_rock_points() {
     for (s32 i = 0; i < 4; i++) {
         f32 r = rings[i].radius;
         s32 count = rings[i].count;
-        s32 step = 0x10000 / count;
+        s32 step = ANGLE_DEGREES(360) / count;
         s32 angle = (i & 1) * (step / 2);
         for (s32 j = 0; j < count; j++) {
             if (n >= 32) {

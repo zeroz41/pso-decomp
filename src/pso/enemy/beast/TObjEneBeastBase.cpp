@@ -35,6 +35,7 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -49,7 +50,6 @@ extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
 #define BEAST_ATTACK_HIT_FRAME 7.0f
 #define BEAST_ATTACK_KNOCKBACK 3.0f
 #define BEAST_HOME_CHASE_FRAME_COUNT 60.0f
-#define BEAST_ANGLE_UNITS_PER_RADIAN 10430.38043493439
 #define BEAST_DEATH_SLIDE_FRAME_SCALE 0.5f
 #define BEAST_HORIZONTAL_SPEED_DAMPING 0.5f
 #define BEAST_ATTACK_CHOICE_THRESHOLD 0.5f
@@ -418,7 +418,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
             Vec d;
             VecCopy(&d, &target->body_center);
             subtract_vector(&d, &body_center);
-            ang = angle_difference_abs(rotation.y, (s32)(BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(d.x, d.z)));
+            ang = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
             if (d.x * d.x + d.z * d.z < BEAST_GROUP_APPROACH_DISTANCE_SQ || children == 0) {
                 mode = 3;
                 phase = 1;
@@ -507,7 +507,7 @@ void TObjEneBeastBase::beast_idle_update() {
         VecCopy(&prev_position, &position);
         VecCopy(&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
-        angle = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(scratch_vec.x, scratch_vec.z);
+        angle = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z);
         scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
         scratch_vec2.z = move_speed;
         push_matrix_from(identity_matrix);
@@ -523,9 +523,9 @@ void TObjEneBeastBase::beast_idle_update() {
         }
         r = fabs_float(scratch_vec.z);
         if (fabs_float(scratch_vec.x) < r) {
-            angle = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
+            angle = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
         } else {
-            angle = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
+            angle = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
         }
         scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
         scratch_vec2.z = move_speed;
@@ -542,9 +542,9 @@ void TObjEneBeastBase::beast_idle_update() {
         }
         r = fabs_float(scratch_vec.z);
         if (fabs_float(scratch_vec.x) < r) {
-            angle2 = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
+            angle2 = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
         } else {
-            angle2 = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
+            angle2 = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
         }
         scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
         scratch_vec2.z = move_speed;

@@ -15,6 +15,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/vector.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma defer_codegen on
 
@@ -121,7 +122,7 @@ void TAdMultiConfirmGC::set_preview_camera() {
     Vec a = {0.0f, 0.0f, -100.0f};
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
-    cam.fov = 0x1999;
+    cam.fov = ANGLE_DEGREES(36);
     activate_camera_mode(9);
     set_active_camera_pose_from_params(&cam);
 }
@@ -131,7 +132,7 @@ void TAdMultiConfirmGC::restore_default_camera() {
     Vec a = {0.0f, 0.0f, -100.0f};
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
-    cam.fov = 0x36C1;
+    cam.fov = ANGLE_DEGREES(77);
     activate_camera_mode(9);
     set_active_camera_pose_from_params(&cam);
 }

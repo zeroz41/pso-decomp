@@ -12,6 +12,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/boss/goldragon/BossAssetVariant.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -45,7 +46,7 @@ TBoss5GryphonDemo::TBoss5GryphonDemo(TObject *parent, s32 *done_flag, f32 frame_
         c.frame = this->frame;
         c.frame_step = this->frame_step;
         activate_camera_mode(5);
-        c.play(0x238E);
+        c.play(ANGLE_DEGREES(50));
         break;
     }
 }

@@ -12,6 +12,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_fs_obj_hanger_moto_model_names[] = {"fs_obj_hanger_moto.gj", NULL};
 const char *bm_fs_obj_hanger_moto_motion_names[] = {NULL};
@@ -25,7 +26,7 @@ const char *hanger_machine01_class_name = "TOHangerMachine01";
 BmlResource *hanger_machine01_bml_resource;
 
 void TOHangerMachine01::run_task() {
-    fan_angle += 0x888;
+    fan_angle += ANGLE_DEGREES(12);
 }
 
 // The hangar body, its two optional arms (scale.y and scale.x switch them

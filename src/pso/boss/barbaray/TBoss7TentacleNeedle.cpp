@@ -29,6 +29,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
@@ -180,12 +181,12 @@ void TBoss7Tentacle::enter_raise() {
 
 void TBoss7Tentacle::enter_turn_to_rest() {
     yaw = 0;
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
 }
 
 void TBoss7Tentacle::setup_state() {
     yaw = TBoss7Tentacle::target_angle_table[index];
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
     attack_phase = 0;
 }
 
@@ -202,7 +203,7 @@ void TBoss7Tentacle::reset_state() {
 
 void TBoss7Tentacle::enter_drop_back() {
     yaw = 0;
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
 }
 
 s32 TBoss7Tentacle::is_attack_finished() {
@@ -251,7 +252,7 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
         dy = y - py;
         px = x;
         py = y;
-        ang = (s32)(10430.38043493439 * atan2_float(dy, dx));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dy, dx));
         segment_ang[j - 1] = ang - prev;
         prev = ang;
         segment_pos[j].x = newton_sqrtf(dy * dy + dx * dx);
@@ -290,7 +291,7 @@ void TBoss7Tentacle::run_task() {
         break;
     case 1:
         advance_path_position();
-        pitch = approach_angle_limited(pitch, 0x4000, 0x280);
+        pitch = approach_angle_limited(pitch, ANGLE_DEGREES(90), 0x280);
         break;
     case 2:
         yaw = approach_angle_limited(yaw, 0, 0x80);
@@ -314,7 +315,7 @@ void TBoss7Tentacle::run_task() {
         VecCopy(&v, &target);
         subtract_vector(&v, &position);
         len = normalize_vector_xz(&v);
-        yaw = (s32)(10430.38043493439 * atan2_float(v.x, v.z)) + 0x8000;
+        yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180);
         VecCopy(&p, &target);
         switch (attack_phase) {
         case 0:
@@ -327,7 +328,7 @@ void TBoss7Tentacle::run_task() {
             for (i = 2; i < 12; i++) {
                 segment_pos[i].x = segment_scale * TBoss7Tentacle::segment_offsets[i].x;
             }
-            segment_ang[2] = 0x4000;
+            segment_ang[2] = ANGLE_DEGREES(90);
             break;
         case 1:
             reach += 8.0f;

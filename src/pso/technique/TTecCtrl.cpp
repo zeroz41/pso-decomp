@@ -59,6 +59,7 @@
 #include "pso/network/client_id.h"
 #include "pso/render/gjSystem.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.
@@ -112,7 +113,7 @@ TechniqueParams technique_param_table[19] = {
     {50.0f, 0.0f, 60.0f, 0.0f, 15, 7, 50, 6, 0, 0, 20, 10, 120, 5, 25, 30, 0},
     {0.0f, 0.0f, 60.0f, 0.0f, 10, 7, 85, 7, 0, 0, 20, 10, 50, 0, 25, 26, 0},
     {0.0f, 0.0f, 100.0f, 0.0f, 20, 10, 150, 8, 0, 0, 30, 1, 0, 0, 0, 0, 0},
-    {27.0f, 2.0f, 100.0f, 0.0f, 30, 15, 160, 5, 7281, 7281, 35, 1, 105, 3, 20, 28, 10},
+    {27.0f, 2.0f, 100.0f, 0.0f, 30, 15, 160, 5, ANGLE_DEGREES(40), ANGLE_DEGREES(40), 35, 1, 105, 3, 20, 28, 10},
 };
 const char *TTecCtrl::class_name = "TTecCtrl";
 
@@ -243,7 +244,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
     case 1:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
@@ -262,7 +263,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
     case 3:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
@@ -272,8 +273,8 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
     case 4:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
@@ -283,7 +284,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
     case 5:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
@@ -404,7 +405,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
     }
     if (calculated_technique_params.duration <= 0) {

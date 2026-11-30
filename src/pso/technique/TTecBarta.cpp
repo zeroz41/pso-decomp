@@ -20,6 +20,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
@@ -103,7 +104,7 @@ void TTecBarta::create_particle_emitters() {
         if (flags & 2) {
             this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &angles, row->entry);
         } else if (flags & 1) {
-            reverse.x = this->angles[0] + 0x8000;
+            reverse.x = this->angles[0] + ANGLE_DEGREES(180);
             reverse.y = 0;
             reverse.z = this->angles[2];
             this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &reverse, barta_emitter_bands[this->band].rows[i].entry);

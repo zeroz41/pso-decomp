@@ -57,6 +57,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 extern "C" {
 BmlResource * illGillResource;
@@ -452,16 +453,16 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
     VecCopy((Vec *)&this->prev_position, (const Vec *)&this->position);
     VecCopy((Vec *)&scratch_vec, (const Vec *)&this->home_position);
     subtract_vector(&scratch_vec, &this->position);
-    ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, scratch_vec.z));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z));
     if (this->project_step_to_ground(ang) == 1) {
         this->requested_action = 1;
         VecCopy((Vec *)&this->position, (const Vec *)&scratch_vec2);
         this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
     } else {
         if (fabs_float(scratch_vec.x) < fabs_float(scratch_vec.z)) {
-            ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+            ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
         } else {
-            ang = (s32)(10430.38043493439 * atan2_float(0.0f, scratch_vec.z));
+            ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, scratch_vec.z));
         }
         if (this->project_step_to_ground(ang) == 1) {
             this->requested_action = 1;
@@ -469,9 +470,9 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
             this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
         } else {
             if (fabs_float(scratch_vec.x) < fabs_float(scratch_vec.z)) {
-                ang = (s32)(10430.38043493439 * atan2_float(0.0f, scratch_vec.z));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, scratch_vec.z));
             } else {
-                ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
             }
             if (this->project_step_to_ground(ang) == 1) {
                 this->requested_action = 1;
@@ -591,7 +592,7 @@ void TObjEneIllGill::update_chase_target() {
             VecCopy(&dir, (const Vec *)((u8 *)&target->body_center));
             subtract_vector(&dir, &body_center);
             a = angle_difference_abs(this->rotation.y,
-                                     (s32)(10430.38043493439 * atan2_float(dir.x, dir.z)));
+                                     (s32)(RADIANS_TO_ANGLE * atan2_float(dir.x, dir.z)));
             if (a < this->attack_params->get_attack_angle()) {
                 this->phase = 2;
             }
@@ -642,7 +643,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             return 1;
         }
         dist = calc_xz_distance_sq(this, this->target, &v);
-        ang = angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+        ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
         pl = this->target;
         if (pl->bodies != NULL) {
             rad = pl->bodies->radius - 1.0;
@@ -1102,9 +1103,9 @@ void TObjEneIllGill::update_shadow_attack() {
                 Vec d = *(Vec *)((u8 *)&target->body_center);
                 Angle3 ang;
                 subtract_vector(&d, &shadowEffectPosition);
-                ang.x = (s32)(10430.38043493439 * atan2_float(d.z, newton_sqrtf(d.x * d.x + d.y * d.y)));
+                ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(d.z, newton_sqrtf(d.x * d.x + d.y * d.y)));
                 ang.y = 0;
-                ang.z = -(s32)(10430.38043493439 * atan2_float(d.x, d.y));
+                ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.y));
                 if (this->primaryEffect == 0U) {
                     this->primaryEffect = (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 0x224);
                 }
@@ -1119,7 +1120,7 @@ void TObjEneIllGill::update_shadow_attack() {
             Vec w;
             VecCopy(&w, (const Vec *)((u8 *)&target->body_center));
             subtract_vector(&w, &body_center);
-            a = angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(w.x, w.z)));
+            a = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(w.x, w.z)));
             if (a < ((AttackParams *)(ill_gill_combat_parameter_variants[2]))->get_attack_angle()) {
                 VecCopy(&w, (const Vec *)((u8 *)&target->position));
                 subtract_vector(&w, &shadowEffectPosition);
@@ -1192,7 +1193,7 @@ void TObjEneIllGill::update_charge_attack() {
             subtract_vector(&v, &this->body_center);
             d = this->turn_toward_direction((s32)(2.0f * (f32)this->movementParameters->turn_speed), &v);
             if (d < this->attack_params->get_attack_angle()) {
-                s32 ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+                s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
                 this->chargeDistance = 30.0f + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
                 if (this->chargeDistance < 100.0f) {
                     this->chargeDistance = 100.0f;
@@ -1235,7 +1236,7 @@ void TObjEneIllGill::update_charge_attack() {
             subtract_vector(&v, &this->body_center);
             d = this->turn_toward_direction((s32)(2.0f * (f32)this->movementParameters->turn_speed), &v);
             if (d < this->attack_params->get_attack_angle()) {
-                s32 ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+                s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
                 this->chargeDistance = 30.0f + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
                 if (this->chargeDistance < 100.0f) {
                     this->chargeDistance = 100.0f;

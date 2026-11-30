@@ -27,6 +27,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/math/AngleUnits.h"
 
 
 s32 lobby_request_flags;
@@ -86,9 +87,9 @@ void draw_loading_compass(void) {
     f32 alpha;
 
     if (lobby_request_flags & 2) {
-        loading_compass_sprite.ang += 0x16C;
+        loading_compass_sprite.ang += ANGLE_DEGREES(2);
         alpha = 0.5f + (1.0f + cos_table_lookup(loading_compass_sprite.ang)) / 4.0f;
-        set_perspective_projection_from_fov(0x3555, 1.1333334f, 1.0f, 21000.0f);
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         set_depth_buffer_settings_2();
         begin_effect_render();
         TCameraCtrl::restore_full_screen_view();
@@ -195,7 +196,7 @@ void update_pulse_colors(s32 request) {
     ProjectedVertex *b;
     ProjectedStripVertex *a;
     t = 0.5f + (1.0f + cos_table_lookup(lobby_pulse_color_phase)) / 4.0f;
-    lobby_pulse_color_phase += 0xCCC;
+    lobby_pulse_color_phase += ANGLE_DEGREES(18);
     c0 = ((u32)(255.0f * t) << 24) | 0xFFFFFF;
     c1 = (u32)(178.0f * t) << 24;
     a = lobby_pulse_color_table;

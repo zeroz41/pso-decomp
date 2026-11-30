@@ -33,13 +33,14 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/player/CapturedTargetList.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
 // The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.
 static const s32 launch_angle_table[18] = {
-    -0x1555, 0x4000, 0x7555, 0x2000, -0x6000, -0x1555, 0x0AAA, 0x4000, -0x0AAA,
-    -0x1555, 0x4000, 0x7555, 0x2000, -0x6000, -0x1555, 0x2000, -0x6000, -0x1555,
+    -ANGLE_DEGREES(30), ANGLE_DEGREES(90), ANGLE_DEGREES(165), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30), ANGLE_DEGREES(15), ANGLE_DEGREES(90), -ANGLE_DEGREES(15),
+    -ANGLE_DEGREES(30), ANGLE_DEGREES(90), ANGLE_DEGREES(165), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30),
 };
 
 const char *TTecSlicer::class_name = "TTecSlicer";
@@ -188,7 +189,7 @@ void TTecSlicer::set_launch_midpoint(TObjPlayer *player, Vec *first, Vec *second
 void TTecSlicer::init_launch_angles(TObjPlayer *player, s32 angle) {
     push_matrix();
     rotation.y = angle;
-    rotation.x = -0x4000;
+    rotation.x = -ANGLE_DEGREES(90);
     s32 remaining = get_remain_count();
     rotation.z = launch_angle_table[remaining + player->has_valid_handle() * 3];
     pop_matrix();

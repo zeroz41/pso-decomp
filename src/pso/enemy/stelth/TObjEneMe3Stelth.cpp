@@ -1180,7 +1180,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->backstep_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
-            if (this->test_body_collision(this->backstep_angle + 0x8000, 80.0f) == 0) {
+            if (this->test_body_collision(this->backstep_angle + ANGLE_DEGREES(180), 80.0f) == 0) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
                 this->state_step = 0;
@@ -1218,7 +1218,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
         this->advance_animation();
         switch (this->state_step) {
         case 0:
-            this->rotation.y = approach_angle_limited(this->rotation.y, this->backstep_angle, 0x31C7);
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->backstep_angle, ANGLE_DEGREES(70));
             if ((this->frame + this->play_speed) >= 15.0f) {
                 this->state_step = 1;
                 this->set_invulnerable();
@@ -1551,7 +1551,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
                             csnVectorUnder(&p, this->ground_candidates.groups, 0x15) != 0 &&
                             find_section_at_position(&p) == this->room) {
                             VecCopy(&this->position, &p);
-                            this->rotation.y = ang + 0xC000;
+                            this->rotation.y = ang + ANGLE_DEGREES(270);
                             break;
                         }
                     }

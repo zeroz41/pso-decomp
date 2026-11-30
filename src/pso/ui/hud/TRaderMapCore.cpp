@@ -71,6 +71,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/map/Episode.h"
+#include "pso/math/AngleUnits.h"
 
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
@@ -286,7 +287,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
         g->py = radar_camera_height_default;
         g->vy = -1.0f;
         g->vz = 0.0f;
-        g->roll = 0x8000;
+        g->roll = ANGLE_DEGREES(180);
     }
     viewport.depth = 500.0f;
     viewport.screen_width = 640.0f;
@@ -380,7 +381,7 @@ void TRaderMapCore::run_task() {
 }
 
 void TRaderMapCore::advance_scroll() {
-    this->angle = (this->angle + 0x888);
+    this->angle = (this->angle + ANGLE_DEGREES(12));
     this->pulse_alpha = 127.0f + 64.0f * (1.0f + sin_table_lookup(this->angle));
 }
 #pragma fp_contract reset
@@ -714,12 +715,12 @@ void TRaderMapCore::update_follow_projection(s32 mode) {
         view->camera.pz = this->player_marker_records[this->follow_marker].position.z;
     }
     if (this->view_flags & 1) {
-        view->camera.roll = 0x8000 - camera_ctrl_instance->yaw;
+        view->camera.roll = ANGLE_DEGREES(180) - camera_ctrl_instance->yaw;
         if (get_current_floor_area() == AREA_DE_ROL_LE) {
             free_view->camera.roll = 0;
-            this->map_angle = 0x8000 - camera_ctrl_instance->yaw;
+            this->map_angle = ANGLE_DEGREES(180) - camera_ctrl_instance->yaw;
         } else {
-            free_view->camera.roll = 0x8000;
+            free_view->camera.roll = ANGLE_DEGREES(180);
             this->map_angle = -camera_ctrl_instance->yaw;
         }
     } else if (get_current_floor_area() == AREA_DE_ROL_LE) {
@@ -727,8 +728,8 @@ void TRaderMapCore::update_follow_projection(s32 mode) {
         free_view->camera.roll = 0;
         this->map_angle = 0;
     } else {
-        view->camera.roll = 0x8000;
-        free_view->camera.roll = 0x8000;
+        view->camera.roll = ANGLE_DEGREES(180);
+        free_view->camera.roll = ANGLE_DEGREES(180);
         this->map_angle = 0;
     }
     if (this->view_flags & 2) {
@@ -1278,10 +1279,10 @@ void TRaderMapCore::setup_overhead_projection(RadarMapViewState *view) {
     at.y = view->camera.vy + eye.y;
     at.z = view->camera.vz + eye.z;
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x8000 - view->camera.roll);
+    rotate_matrix_y(0, ANGLE_DEGREES(180) - view->camera.roll);
     rotate_vector_by_matrix(0, &up, &up);
     pop_matrix();
-    set_perspective_projection_from_fov((182.04445f * radar_overhead_projection_scale), 1.1333334f, 1.0f, 10000.0f);
+    set_perspective_projection_from_fov((DEGREES_TO_ANGLE * radar_overhead_projection_scale), 1.1333334f, 1.0f, 10000.0f);
     set_camera_look_at(&eye, &at, &up);
 }
 #pragma fp_contract on

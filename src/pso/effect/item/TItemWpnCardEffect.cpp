@@ -29,6 +29,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 
@@ -71,7 +72,7 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *
     copy_actor_body_hit(&hit_target, hit);
     VecCopy(&this->direction, direction);
     VecCopy(&position, &hit->target->bodies[hit->body].center);
-    rotation.y = (65536.0 / (2.0 * 3.141592f)) * atan2_float(direction->x, direction->z);
+    rotation.y = RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z);
     this->tint = tint;
     init();
 }
@@ -83,7 +84,7 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, const Vec *position, Vec
     this->item_id = item_id;
     VecCopy(&this->direction, direction);
     VecCopy(&this->position, position);
-    rotation.y = (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(direction->x, direction->z));
+    rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z));
     this->tint = tint;
     init();
 }
@@ -280,8 +281,8 @@ void TItemWeaponGuardianna::emit_marker_effects() {
     get_joint_position(4, &origin);
     if (owner->attack_state.get_validated_attack_stage() == 2) {
         fire_shot_at_target(&origin, item_model, 0);
-        fire_shot_at_target(&origin, item_model, 0x1555);
-        fire_shot_at_target(&origin, item_model, -0x1555);
+        fire_shot_at_target(&origin, item_model, ANGLE_DEGREES(30));
+        fire_shot_at_target(&origin, item_model, -ANGLE_DEGREES(30));
     } else {
         fire_shot_at_target(&origin, item_model, 0);
     }

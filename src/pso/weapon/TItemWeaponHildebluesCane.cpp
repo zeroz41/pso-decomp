@@ -6,6 +6,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/MatrixOps.h"
 #include <stdlib.h>
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponHildebluesCane::emit_marker_effects() {
     Vec muzzle;
@@ -49,17 +50,17 @@ void TItemWeaponHildebluesCane::update_weapon() {
     open_state = this->open_state;
     if (open_state == 2) {
         open_angle = this->open_angle;
-        if (open_angle < 0x2AAA) {
-            this->open_angle = (open_angle + 0x888);
-            if (this->open_angle >= 0x2AAA) {
-                this->open_angle = 0x2AAA;
+        if (open_angle < ANGLE_DEGREES(60)) {
+            this->open_angle = (open_angle + ANGLE_DEGREES(12));
+            if (this->open_angle >= ANGLE_DEGREES(60)) {
+                this->open_angle = ANGLE_DEGREES(60);
                 this->open_state = 3;
             }
         }
     } else if (open_state == 1) {
         angle = this->open_angle;
         if (angle > 0) {
-            this->open_angle = (angle - 0x444);
+            this->open_angle = (angle - ANGLE_DEGREES(6));
             if (this->open_angle <= 0) {
                 this->open_angle = 0;
                 this->open_state = 0;

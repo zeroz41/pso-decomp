@@ -15,6 +15,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/TLoadCtrl.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 
 ParticleParam *particle_global_entry_table;
 ParticleParam *particle_area_entry_table;
@@ -268,7 +269,7 @@ void TParticleCtrl::run_task() {
     if (0.0f == emitter_entry->emission_frequency) {
         emit_count += emitter_entry->emission_rate * emit_rate;
     } else {
-        emit_phase += (s32)(182.04445f * emitter_entry->emission_frequency);
+        emit_phase += (s32)(DEGREES_TO_ANGLE * emitter_entry->emission_frequency);
         emit_count += emit_rate * (emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)));
     }
     if (camera_ctrl_instance != NULL && !(emit_flags & 0x40)) {

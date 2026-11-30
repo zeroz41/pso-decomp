@@ -20,6 +20,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/player/PlayerAttackController.h"
+#include "pso/math/AngleUnits.h"
 
 
 void TItemWeaponDoubleCannon::fire_special_shots() {
@@ -85,7 +86,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
         s32 ang = owner->rotation.y;
         Vec o;
         Vec v;
-        for (i = 0; i != 4; i++, ang += 0x4000) {
+        for (i = 0; i != 4; i++, ang += ANGLE_DEGREES(90)) {
             push_matrix_from(identity_matrix);
             v.x = v.y = 0.0f;
             v.z = range->reach;
@@ -129,7 +130,7 @@ void TItemWeaponDoubleCannon::transform_model_node() {
 }
 
 void TItemWeaponDoubleCannon::update_weapon() {
-    rotation_z += 0xAAA;
+    rotation_z += ANGLE_DEGREES(15);
 }
 
 TItemWeaponDoubleCannon::~TItemWeaponDoubleCannon() {

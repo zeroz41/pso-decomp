@@ -7,6 +7,7 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/player/PlayerAttackParams.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -423,10 +424,10 @@ void gibbles_render_node_callback(NJS_OBJECT *) {
 }
 
 void TObjEneGibbles::clamp_angle(s32 angle) {
-    if (angle < -0x238E) {
-        angle = -0x238E;
-    } else if (angle > 0x238E) {
-        angle = 0x238E;
+    if (angle < -ANGLE_DEGREES(50)) {
+        angle = -ANGLE_DEGREES(50);
+    } else if (angle > ANGLE_DEGREES(50)) {
+        angle = ANGLE_DEGREES(50);
     }
     this->head_angle = lerp_angle_half(this->head_angle, angle);
 }
@@ -435,7 +436,7 @@ void TObjEneGibbles::turn_toward_target() {
     Vec d;
     VecCopy(&d, &target->body_center);
     subtract_vector(&d, &body_center);
-    clamp_angle(angle_diff_s16(rotation.y, (s32)(10430.38043493439 * atan2_float(d.x, d.z))));
+    clamp_angle(angle_diff_s16(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z))));
 }
 
 void TObjEneGibbles::refresh_target() {
@@ -894,7 +895,7 @@ s32 TObjEneGibbles::is_target_in_attack_range() {
         obj = this->target;
         if (obj != NULL && this->attack_params != NULL && !(obj->actorFlags & 0x02000800)) {
             dist = calc_xz_distance_sq(this, obj, &v);
-            ang = angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+            ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             body = this->target->bodies;
             if (body != NULL) {
                 rad = body->radius;
@@ -908,7 +909,7 @@ s32 TObjEneGibbles::is_target_in_attack_range() {
                 }
             } else if (this->status_flags & 0x10) {
                 this->attack_kind = 1;
-                if (dist <= (150.0f + rad) * (150.0f + rad) && ang <= 0xAAA) {
+                if (dist <= (150.0f + rad) * (150.0f + rad) && ang <= ANGLE_DEGREES(15)) {
                     return 1;
                 }
             } else {
@@ -931,7 +932,7 @@ void TObjEneGibbles::run_attack_action() {
         subtract_vector(&v, &this->body_center);
         f64 t = atan2_float(v.x, v.z);
         this->mode = 4;
-        if ((s32) (10430.38043493439 * t) < 0x10) {
+        if ((s32) (RADIANS_TO_ANGLE * t) < 16) {
             this->phase = 1;
             this->requested_action = 2;
         } else {
@@ -1436,11 +1437,11 @@ int TObjEneGibbles::test_flag_256() {
             pl = TObjPlayer::get_player_data(i);
             if (pl != NULL && !(pl->actorFlags & 0x800)
                 && TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f
-                && angle_difference_abs(this->rotation.y, (s32) (10430.38043493439 * atan2_float(v.x, v.z))) < 0x2AAA
+                && angle_difference_abs(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)
                 && pl->test_action_mask(0xE0)) {
                 VecCopy(&v, &body_center);
                 subtract_vector(&v, &pl->body_center);
-                if (angle_difference_abs(pl->rotation.y, (s32) (10430.38043493439 * atan2_float(v.x, v.z))) < 0x2AAA) {
+                if (angle_difference_abs(pl->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)) {
                     this->guarded_player = pl;
                     this->status_flags |= 0x20;
                     return 1;
@@ -1529,7 +1530,7 @@ void TObjEneGibbles::run_hit_reaction() {
             if (pl != NULL) {
                 VecCopy(&v, &pl->body_center);
                 subtract_vector(&v, &body_center);
-                angle_difference_abs(this->rotation.y, (s32) (10430.38043493439 * atan2_float(v.x, v.z)));
+                angle_difference_abs(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             }
             this->mode = 8;
             this->requested_action = 8;

@@ -15,6 +15,7 @@
 #include "pso/ui/frontend/TAdGameStartGC.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 
 NJS_TEXLIST *multiplay_texture_f512_handle;
 
@@ -127,9 +128,9 @@ void TObjOnlineEndingHexMove::run_task() {
             case 2:
                 ang = TObjOnlineEndingHexLine::hex_line_params.angle;
                 if (test_previous_buttons_packed(pad, 0x10000)) {
-                    ang += 0x1999;
+                    ang += ANGLE_DEGREES(36);
                 } else {
-                    ang -= 0x1999;
+                    ang -= ANGLE_DEGREES(36);
                 }
                 pkt.value = (s32)(u16)ang;
                 break;

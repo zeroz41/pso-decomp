@@ -14,6 +14,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen, which emits the
@@ -32,9 +33,9 @@ TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) :
     this->source = source;
     Angle3 rotation;
     rotation.x = 0;
-    rotation.y = angle + 0x4000;
-    rotation.z = 0x4000;
-    particle = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &rotation, 0x6D, 2);
+    rotation.y = angle + ANGLE_DEGREES(90);
+    rotation.z = ANGLE_DEGREES(90);
+    particle = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &rotation, 109, 2);
     frame = 0;
     this->power = power;
 }

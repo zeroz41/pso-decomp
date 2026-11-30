@@ -30,6 +30,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
 extern "C" {
@@ -70,7 +71,7 @@ TObjDFDemo3::TObjDFDemo3(TObject *parent, const Vec *position, s32 angle) : TObj
         const Vec *camera_position = &this->camera_position;
         set_scripted_camera_origin(camera_position, camera_position, &c);
     }
-    df_demo3_camera_playback.play(0x1555);
+    df_demo3_camera_playback.play(ANGLE_DEGREES(30));
     this->node_list = ModelNodePositionCapture::create(df_demo3_node_capture_entries, &this->emitter_position);
     this->timer = 0;
 }

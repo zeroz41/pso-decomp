@@ -24,6 +24,7 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/math/AngleUnits.h"
 
 static const int boss2_tentacle_rest_angles[] = {-2048, 2048, -4864, 4864};
 static const s32 boss2_tentacle_angle_limit_table[] = {4096, -4096, 6144, -6144};
@@ -117,7 +118,7 @@ void TBoss2Tentacle::run_task() {
         break;
     case 1:
         advance_motion_position();
-        pitch = approach_angle_limited(pitch, 0x4000, 0x280);
+        pitch = approach_angle_limited(pitch, ANGLE_DEGREES(90), 0x280);
         break;
     case 2:
         yaw = approach_angle_limited(yaw, 0, 0x80);
@@ -138,7 +139,7 @@ void TBoss2Tentacle::run_task() {
         VecCopy(&v, &target);
         subtract_vector(&v, &position);
         len = normalize_vector_xz(&v);
-        yaw = (s32)(10430.38043493439 * atan2_float(v.x, v.z)) + 0x8000;
+        yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180);
         VecCopy(&pos, &target);
         switch (attack_phase) {
         case 0: {
@@ -152,7 +153,7 @@ void TBoss2Tentacle::run_task() {
             for (i = 2; i < 12; i++) {
                 segment_pos[i].x = segment_scale * TBoss2Tentacle::segment_points[i].x;
             }
-            segment_ang[2] = 0x4000;
+            segment_ang[2] = ANGLE_DEGREES(90);
             break;
         }
         case 1:
@@ -256,7 +257,7 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         dy = y - py;
         px = x;
         py = y;
-        ang = (s32)(10430.38043493439 * atan2_float(dy, dx));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dy, dx));
         segment_ang[j - 1] = ang - prev;
         prev = ang;
         segment_pos[j].x = newton_sqrtf(dy * dy + dx * dx);
@@ -294,7 +295,7 @@ s32 TBoss2Tentacle::is_turning_to_rest() { return state == 4; }
 
 void TBoss2Tentacle::enter_drop_back() {
     yaw = 0;
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
 }
 
 void TBoss2Tentacle::reset() {
@@ -310,13 +311,13 @@ void TBoss2Tentacle::reset() {
 
 void TBoss2Tentacle::init_motion_from_table() {
     yaw = boss2_tentacle_rest_angles[index];
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
     attack_phase = 0;
 }
 
 void TBoss2Tentacle::enter_turn_to_rest() {
     yaw = 0;
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
 }
 
 void TBoss2Tentacle::enter_raise() {

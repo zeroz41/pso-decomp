@@ -11,6 +11,7 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 TBoss8DragonLeaderPart *boss8_dragon_leader_part;
@@ -39,17 +40,17 @@ void TBoss8Dragon::place_parts_in_ring(s32 n, s32 hp, s32 seed) {
     if (n <= 5 && boss8_dragon_leader_part != NULL) {
         rng.set_seed(seed);
         ang = (s32)(65535.0f * rng.next_ratio());
-        step = 0x10000 / (n + 1);
+        step = ANGLE_DEGREES(360) / (n + 1);
         leader = (TBoss8Dragon *)get_enemy_entity(boss8_dragon_leader_part->get_part_entity_id(0));
         leader->position.x = 320.0f * sin_table_lookup(ang);
         leader->position.z = 320.0f * cos_table_lookup(ang);
-        leader->rotation.y = (u16)(ang + 0x8000);
+        leader->rotation.y = (u16)(ang + ANGLE_DEGREES(180));
         for (i = 0; i < n; i++) {
             ang += step;
             v.x = 320.0f * sin_table_lookup(ang);
             v.y = leader->position.y;
             v.z = 320.0f * cos_table_lookup(ang);
-            boss8_dragon_leader_part->spawn_attack_object(&v, (ang + 0x8000) & 0xFFFF, hp, i + 1);
+            boss8_dragon_leader_part->spawn_attack_object(&v, (ang + ANGLE_DEGREES(180)) & 0xFFFF, hp, i + 1);
         }
     }
 }

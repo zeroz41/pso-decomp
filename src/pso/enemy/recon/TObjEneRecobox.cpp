@@ -89,6 +89,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
@@ -799,10 +800,10 @@ void TObjEneRecobox::render() {
             rotate_matrix_y(0, rotation.y);
             switch (mount_type) {
             case 1:
-                rotate_matrix_x(0, 0x8000);
+                rotate_matrix_x(0, ANGLE_DEGREES(180));
                 break;
             case 2:
-                rotate_matrix_x(0, 0x4000);
+                rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
             TObjEneDD::clear_global_flag_400();
@@ -856,10 +857,10 @@ void TObjEneRecobox::draw_with_debug_info() {
         rotate_matrix_y(0, this->rotation.y);
         switch (this->mount_type) {
         case 1:
-            rotate_matrix_x(0, 0x8000);
+            rotate_matrix_x(0, ANGLE_DEGREES(180));
             break;
         case 2:
-            rotate_matrix_x(0, 0x4000);
+            rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }
         TObjEneDD::clear_global_flag_400();

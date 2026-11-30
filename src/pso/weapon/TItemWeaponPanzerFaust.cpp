@@ -12,6 +12,7 @@
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
+#include "pso/math/AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 
@@ -76,7 +77,7 @@ void TItemWeaponPanzerFaust::transform_model_node() {
 void TItemWeaponPanzerFaust::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->hit_effect = spawn_faust_hit_explosion;
     desc->wall_effect = spawn_faust_wall_explosion;
-    desc->spin[0] = -0x4000;
+    desc->spin[0] = -ANGLE_DEGREES(90);
     desc->flags |= descriptor_flags;
     desc->particle = 0x1bb;
     desc->trail_particle = 0x1bc;

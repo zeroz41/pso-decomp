@@ -7,12 +7,13 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/math/AngleUnits.h"
 #pragma readonly_strings on
 
 void TAdLoadNetworkGC::render() {  }
 
 Angle3 TAdLoadNetworkGC::object_offset_table[5] = {
-    {0x4000, 0, 0}, {0x4000, 0, 0}, {0, 0, 0}, {0x4000, 0, 0}, {0x4000, 0, 0},
+    {ANGLE_DEGREES(90), 0, 0}, {ANGLE_DEGREES(90), 0, 0}, {0, 0, 0}, {ANGLE_DEGREES(90), 0, 0}, {ANGLE_DEGREES(90), 0, 0},
 };
 
 const s32 load_network_object_id_table[5] = {19, 21, 23, 29, 110};

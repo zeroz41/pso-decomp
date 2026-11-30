@@ -18,6 +18,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/math/AngleUnits.h"
 
 // TObjBoss7DustCtrl and TObjBoss7Dust share one TU, built deferred and written from the unit's last
 // function back: Dust's code comes first in .text, yet DustCtrl's class name precedes Dust's in .sdata
@@ -97,7 +98,7 @@ void TObjBoss7DustCtrl::run_task() {
         {
             s32 a = ang[i];
             s32 r;
-            *rot += 0x1333;
+            *rot += ANGLE_DEGREES(27);
             r = *rot++;
             ang[i] = a + 0x800;
             rotate_matrix_x(0, r);

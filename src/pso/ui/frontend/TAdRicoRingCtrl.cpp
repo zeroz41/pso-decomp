@@ -16,6 +16,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/DebugFont.h"
 #include "pso/render/ProjectedStripDraw.h"
+#include "pso/math/AngleUnits.h"
 
 BmlResource *TAdRicoRing::resource_bundle;
 f32 rico_ring_quad_x_min;
@@ -88,7 +89,7 @@ TAdRicoRing::TAdRicoRing(TObject *parent) : TObject(parent) {
     angles[1] = 0;
     angles[0] = 0;
     target_scale = 0.0f;
-    angular_velocity = 0x5B0;
+    angular_velocity = ANGLE_DEGREES(8);
     flags.set(4);
     switch (get_video_standard()) {
     case 0: angular_acceleration = 0x12; break;
@@ -120,12 +121,12 @@ void TAdRicoRing::run_task() {
     angles[1] += angular_velocity;
     if (flags.test_flags_any(4)) {
         angular_velocity += angular_acceleration;
-        if (angular_velocity >= 0xCCC) {
+        if (angular_velocity >= ANGLE_DEGREES(18)) {
             flags.clear(4);
         }
     } else {
         angular_velocity -= angular_acceleration;
-        if (angular_velocity <= 0x5B0) {
+        if (angular_velocity <= ANGLE_DEGREES(8)) {
             flags.set(4);
         }
     }

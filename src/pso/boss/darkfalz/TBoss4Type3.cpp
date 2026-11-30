@@ -34,6 +34,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 extern const char TObjBs4CutAtk_type_name[] = "TObjBs4CutAtk";
@@ -165,11 +166,11 @@ TObjBs4CutAtk::TObjBs4CutAtk(TObject *parent, s32 heading, s32 side) : TObject(p
     if (side == 0) {
         angle = -0x1554;
         angle = angle + (heading << 12);
-        angle_step = 0x71C;
+        angle_step = ANGLE_DEGREES(10);
     } else {
-        angle = 0xE38;
+        angle = ANGLE_DEGREES(20);
         angle = angle + (heading << 12);
-        angle_step = -0x71C;
+        angle_step = -ANGLE_DEGREES(10);
     }
     age = 0;
 }
@@ -185,7 +186,7 @@ void TObjBs4CutAtk::run_task() {
     u16 ang;
 
     lo = (u16)angle;
-    hi = lo + 0x71C;
+    hi = lo + ANGLE_DEGREES(10);
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
@@ -194,7 +195,7 @@ void TObjBs4CutAtk::run_task() {
         if (!is_player_in_boss_area(player->get_entity_id())) {
             continue;
         }
-        ang = (s32)(10430.38043493439 * atan2_float(-(player->position.x - 10000.0f), player->position.z));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(-(player->position.x - 10000.0f), player->position.z));
         if (ang >= lo && ang < hi) {
             DirectAttackPayload hit;
             attacker = (TObjBase *)m_up;
@@ -713,7 +714,7 @@ void TBoss4Type3::interp_position_between_nodes() {
     s32 i;
 
     a = prev_heading << 12;
-    rotation.y = approach_angle_limited(rotation.y, -(a + (s32)(move_ratio * (f32)angle_diff_s16(a, heading << 12))), 0x888);
+    rotation.y = approach_angle_limited(rotation.y, -(a + (s32)(move_ratio * (f32)angle_diff_s16(a, heading << 12))), ANGLE_DEGREES(12));
     ids[0] = prev_node;
     ids[1] = node;
     for (i = 0; i < 2; i++) {
@@ -754,7 +755,7 @@ s32 TBoss4Type3::choose_attack_heading_sector() {
     VecCopy(&v, &get_player_by_client_id(id)->position);
     dx = v.x - 10000.0f;
     v.x = dx;
-    return ((u32)((s32)(10430.38043493439 * atan2_float(-dx, v.z)) + 0x800) >> 12) & 0xF;
+    return ((u32)((s32)(RADIANS_TO_ANGLE * atan2_float(-dx, v.z)) + 0x800) >> 12) & 0xF;
 }
 
 s32 TBoss4Type3::get_random_scaled() {
@@ -766,7 +767,7 @@ void TBoss4Type3::turn_toward_player(s32 id) {
     if ((u16)id != NO_ENTITY_ID) {
         p = get_player_by_client_id((u16)id);
         if (p != NULL) {
-            rotation.y = approach_angle_limited(rotation.y, (s32)(10430.38043493439 * atan2_float(p->position.x - 10000.0f, p->position.z)), 0x888);
+            rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(p->position.x - 10000.0f, p->position.z)), ANGLE_DEGREES(12));
             calc_grid_index();
         }
     }

@@ -8,6 +8,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponYasminkov2000H::transform_model_node() {
     switch (get_model_node_counter()) {
@@ -56,11 +57,11 @@ void TItemWeaponYasminkov2000H::update_weapon() {
         break;
     case 3:
         slide_state = 1;
-        a = owner->rotation.y - 0x4000;
+        a = owner->rotation.y - ANGLE_DEGREES(90);
         dir.x = sin_table_lookup(a);
         dir.y = 1.0f;
         dir.z = cos_table_lookup(a);
-        angle[0] = 0x4000;
+        angle[0] = ANGLE_DEGREES(90);
         angle[1] = owner->rotation.y;
         angle[2] = 0;
         launch_weapon_casing(tl_05, this, 3, &dir, angle);

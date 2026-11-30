@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 // Written last-to-first: the unit is built with -inline off,deferred, which emits the functions
 // (and pools their constants) in reverse order.
@@ -103,7 +104,7 @@ void init_bringer_effect_tables(void) {
         v->x = sn;
         v->y = 0.0f;
         v->z = cs;
-        angle += 0x6666;
+        angle += ANGLE_DEGREES(144);
         v++;
     }
 

@@ -37,6 +37,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -249,11 +250,11 @@ void TBoss6MagMine::run_task() {
     }
     switch (state) {
     case 0:
-        angle_y += 0x1111;
+        angle_y += ANGLE_DEGREES(24);
         break;
     case 1:
     case 2:
-        angle_y += 0x888;
+        angle_y += ANGLE_DEGREES(12);
         break;
     }
     if (particle_emitter != 0) {

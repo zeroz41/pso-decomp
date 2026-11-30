@@ -37,6 +37,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const char *TItemList::class_name = "TItemList";
@@ -787,7 +788,7 @@ void TPlacementSearch::reset_placement_search_ring() {
     } else {
         this->count = this->ring * 4;
     }
-    this->step = 0x10000 / this->count;
+    this->step = ANGLE_DEGREES(360) / this->count;
     this->angle = this->heading;
     this->radius = 6.0f * this->ring;
 }

@@ -40,6 +40,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
@@ -540,8 +541,8 @@ void TObjEneBalClawBody::update_attack() {
         pop_matrix();
         this->get_anim_node_position(8, &this->attack_effect_position);
         this->attack_effect_angle.x = 0;
-        this->attack_effect_angle.y = this->rotation.y + 0x4000;
-        this->attack_effect_angle.z = -0x4000;
+        this->attack_effect_angle.y = this->rotation.y + ANGLE_DEGREES(90);
+        this->attack_effect_angle.z = -ANGLE_DEGREES(90);
         if (this->frame >= 9.0f && this->frame < 17.0f) {
             this->effects[2]->set_position(&this->attack_effect_position);
             this->effects[2]->set_direction(&this->attack_effect_angle);
@@ -1022,7 +1023,7 @@ void TObjEneBalClawBody::update_split() {
 void TObjEneBalClawBody::calc_slot_offset_position(s32 slot, Vec *out, s32 *angle_out) {
     s32 angle;
     push_matrix();
-    angle = (s32)(182.04445f * (f32)(slot * 0x5A + 0x2D));
+    angle = (s32)(DEGREES_TO_ANGLE * (f32)(slot * 90 + 45));
     *angle_out = this->rotation.y + angle;
     out->x = 0.0f;
     out->y = 0.0f;

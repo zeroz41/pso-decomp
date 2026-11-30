@@ -1407,7 +1407,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
                     c = normalize_vector_xz(&v);
                     this->move_to_wall_clamped_destination(v.x, v.z, c);
                 }
-                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + 0x8000;
+                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + ANGLE_DEGREES(180);
                 this->eff_light->push_history_entry(0.8f, this->node_points, this->core_color_packed);
                 break;
             }
@@ -1573,8 +1573,8 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         }
         this->update_velocity();
         this->approach_hover_y(this->position.y + this->hover_height);
-        enemy_turn_and_move_xz_clamped(0x200, 0.68f);
-        this->rotation.z += 0x2000;
+        enemy_turn_and_move_xz_clamped(512, 0.68f);
+        this->rotation.z += ANGLE_DEGREES(45);
         this->stage++;
         if (this->stage >= 0x96) {
             DragonAttackParams c = canadin_self_destruct_attack_params;
@@ -1950,7 +1950,7 @@ void TObjEneMe1CanadinLeader::spawn_members() {
         v.y = 0.0f;
         v.z = 40.0f * cos_table_lookup(angle);
         vec3_add_to(&v, &position);
-        angle += 0x10000 / member_total;
+        angle += ANGLE_DEGREES(360) / member_total;
         members[i] = create_canadin(this, &v, id++, sub++);
         members[i]->set_out_fighter();
         member_count++;
@@ -1960,7 +1960,7 @@ void TObjEneMe1CanadinLeader::spawn_members() {
         v.y = 0.0f;
         v.z = 40.0f * cos_table_lookup(angle);
         vec3_add_to(&v, &position);
-        angle += 0x10000 / member_total;
+        angle += ANGLE_DEGREES(360) / member_total;
         members[j] = create_canadin(this, &v, id++, sub++);
         members[j]->set_in_fighter();
         member_count++;

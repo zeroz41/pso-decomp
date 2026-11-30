@@ -13,6 +13,7 @@
 #include "pso/render/GinjaTextureAlloc.h"
 #include "pso/render/GinjaMaterialState.h"
 #include <dolphin/mtx.h>
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -28,7 +29,7 @@ void rotate_matrix_x(MtxP matrix, s32 angle) {
     if (angle != 0) {
         if (matrix == NULL) selected = *current_matrix;
         else selected = matrix;
-        PSMTXRotRad(rotation, 'x', (f32)((9.587378008291125e-05) * (f64)angle));
+        PSMTXRotRad(rotation, 'x', (f32)(ANGLE_TO_RADIANS * (f64)angle));
         PSMTXConcat(selected, rotation, selected);
     }
 }

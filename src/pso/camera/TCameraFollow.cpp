@@ -22,6 +22,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // Eye offsets behind the actor that init_pose and reset_to_actor turn by its facing.
@@ -148,24 +149,24 @@ void TCameraFollow::update_manual_camera() {
     if (len > 0.2f) {
         t = 2.5f * len;
         if (x > 0) {
-            this->yaw += (s32)(182.04445f * t);
+            this->yaw += (s32)(DEGREES_TO_ANGLE * t);
         } else {
-            this->yaw -= (s32)(182.04445f * t);
+            this->yaw -= (s32)(DEGREES_TO_ANGLE * t);
         }
         this->yaw = (u16)this->yaw;
     }
     this->eye_offset.y -= 0.1f * y;
     this->eye_offset.z -= 0.1f * r;
     if (pad->held & 0x10) {
-        this->fov += 0xB6;
+        this->fov += ANGLE_DEGREES(1);
     } else if (pad->held & 0x20) {
-        this->fov -= 0xB6;
+        this->fov -= ANGLE_DEGREES(1);
     }
-    if (this->fov >= 0x71C7) {
-        this->fov = 0x71C7;
+    if (this->fov >= ANGLE_DEGREES(160)) {
+        this->fov = ANGLE_DEGREES(160);
     }
-    if (this->fov <= 0xE38) {
-        this->fov = 0xE38;
+    if (this->fov <= ANGLE_DEGREES(20)) {
+        this->fov = ANGLE_DEGREES(20);
     }
 }
 
@@ -188,9 +189,9 @@ void TCameraFollow::rotate_heading_by_stick() {
     if (mag > 0.2f) {
         amt = (s16)(2.5f * mag);
         if (sx > 0) {
-            yaw += (s32)(182.04445f * (f32)amt);
+            yaw += (s32)(DEGREES_TO_ANGLE * (f32)amt);
         } else {
-            yaw -= (s32)(182.04445f * (f32)amt);
+            yaw -= (s32)(DEGREES_TO_ANGLE * (f32)amt);
         }
         yaw = (u16)yaw;
     }
@@ -199,7 +200,7 @@ void TCameraFollow::rotate_heading_by_stick() {
 void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 client_id) {
     TObjPlayer *player;
     s32 angle;
-    angle = 0x8000;
+    angle = ANGLE_DEGREES(180);
     player = NULL;
     if (is_split_screen()) {
         if (client_id != 0xFFFF) {
@@ -209,7 +210,7 @@ void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 clie
         player = get_player_by_client_id(local_client_id);
     }
     if (player != NULL) {
-        angle = player->rotation.y + 0x8000;
+        angle = player->rotation.y + ANGLE_DEGREES(180);
     }
     apply_follow_camera_offsets(target_offset, eye_offset, angle, client_id);
 }
@@ -307,13 +308,13 @@ void begin_conversation_camera() {
         actor = camera->actor;
         if (actor != NULL) {
             facing = actor->rotation.y;
-            diff = angle_difference_abs(camera->yaw, facing + 0x6000);
-            if (diff > angle_difference_abs(camera->yaw, facing - 0x6000)) {
-                near_heading = facing - 0x6000;
-                far_heading = facing + 0x6000;
+            diff = angle_difference_abs(camera->yaw, facing + ANGLE_DEGREES(135));
+            if (diff > angle_difference_abs(camera->yaw, facing - ANGLE_DEGREES(135))) {
+                near_heading = facing - ANGLE_DEGREES(135);
+                far_heading = facing + ANGLE_DEGREES(135);
             } else {
-                near_heading = facing + 0x6000;
-                far_heading = facing - 0x6000;
+                near_heading = facing + ANGLE_DEGREES(135);
+                far_heading = facing - ANGLE_DEGREES(135);
             }
             if (camera->is_side_obstructed(near_heading) != 0) {
                 if (camera->is_side_obstructed(far_heading) == 0) {
@@ -372,11 +373,11 @@ void TCameraFollow::update_follow_motion_state() {
             if (follow & 1) {
                 if (follow & 0x10) {
                     eye_rate = 0.05f;
-                    yaw = approach_camera_angle(yaw, get_target_yaw(), 0x16C);
+                    yaw = approach_camera_angle(yaw, get_target_yaw(), ANGLE_DEGREES(2));
                 } else {
                     eye_rate = 0.67f;
-                    set_target_yaw(this->actor->rotation.y + 0x8000);
-                    yaw = this->actor->rotation.y + 0x8000;
+                    set_target_yaw(this->actor->rotation.y + ANGLE_DEGREES(180));
+                    yaw = this->actor->rotation.y + ANGLE_DEGREES(180);
                 }
             } else {
                 rate = (follow & 4) ? 2 : 5;
@@ -395,7 +396,7 @@ void TCameraFollow::update_follow_motion_state() {
             }
             break;
         case 2:
-            set_target_yaw(this->actor->rotation.y + 0x8000);
+            set_target_yaw(this->actor->rotation.y + ANGLE_DEGREES(180));
             yaw = approach_camera_angle(yaw, get_target_yaw(), 3);
             if (moving != 0) {
                 motion_state = 1;
@@ -444,7 +445,7 @@ void TCameraFollow::select_follow_camera_offsets() {
         request_follow_camera_offsets(&target_offset, &eye_offset, 0xFFFF);
     } else {
         if (!(this->follow_flags & 8)) {
-            this->set_target_yaw(this->actor->rotation.y + 0x8000);
+            this->set_target_yaw(this->actor->rotation.y + ANGLE_DEGREES(180));
             this->target_offset.x = 0.0f;
             this->target_offset.y = 19.8f;
             this->target_offset.z = -5.0f;
@@ -520,7 +521,7 @@ void TCameraFollow::reset_to_actor(TObjPlayer *actor) {
     Vec d;
     CsnHit *hit;
     if (actor != NULL) {
-        this->yaw = actor->rotation.y + 0x8000;
+        this->yaw = actor->rotation.y + ANGLE_DEGREES(180);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, this->yaw);
         matrix_mult_vec(0, &v, &v);
@@ -555,7 +556,7 @@ void TCameraFollow::init_pose() {
     player = get_player_by_client_id(local_client_id);
     area = get_current_floor_area();
     if (player != NULL) {
-        this->yaw = player->rotation.y + 0x8000;
+        this->yaw = player->rotation.y + ANGLE_DEGREES(180);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, this->yaw);
         matrix_mult_vec(0, &v, &v);
@@ -614,7 +615,7 @@ void TCameraFollow::compute_follow_target() {
     d.z = pos->z - prev->z;
     vec_squared_length(&d);
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, this->actor->rotation.y + 0x8000);
+    rotate_matrix_y(0, this->actor->rotation.y + ANGLE_DEGREES(180));
     matrix_mult_vec(0, &this->target_offset, &o);
     pop_matrices(1);
     x = o.x + this->actor->position.x + 18.0f * d.x;
@@ -676,13 +677,13 @@ void TCameraFollow::run_task() {
     }
     if (close_up != 0) {
         idle_frames = 0;
-        fov = approach_angle_limited(fov, 0x22D8, 0xB6);
+        fov = approach_angle_limited(fov, ANGLE_DEGREES(49), ANGLE_DEGREES(1));
     } else if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) {
         if (!is_split_screen() && !test_previous_buttons_packed(&controller_input_state.controllers[3], 0x20000)) {
-            fov = approach_angle_limited(fov, 0x36C1, 0xB6);
+            fov = approach_angle_limited(fov, ANGLE_DEGREES(77), ANGLE_DEGREES(1));
         }
     } else {
-        fov = approach_angle_limited(fov, 0x36C1, 0xB6);
+        fov = approach_angle_limited(fov, ANGLE_DEGREES(77), ANGLE_DEGREES(1));
     }
     if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) {
         eye_offset.y = 20.43f;
@@ -698,7 +699,7 @@ void TCameraFollow::run_task() {
         target.x = this->actor->position.x;
         target.y = 19.8f + this->actor->position.y;
         target.z = this->actor->position.z;
-        yaw = this->actor->rotation.y + 0x8000;
+        yaw = this->actor->rotation.y + ANGLE_DEGREES(180);
         state = 1;
         break;
     case 1:
@@ -708,7 +709,7 @@ void TCameraFollow::run_task() {
             i = get_camera_reset_button(i);
             if ((test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], i) && close_up == 0) || recenter_requested != 0) {
                 recenter_requested = 0;
-                yaw = this->actor->rotation.y + 0x8000;
+                yaw = this->actor->rotation.y + ANGLE_DEGREES(180);
             }
         }
         if (is_manual_camera_held()) {

@@ -24,6 +24,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
 
 // The default constant-material colour (owner unit not split yet; 27 files
 // declare it with their own types, see the lane report).
@@ -140,7 +141,7 @@ void TOKeyCave01::update_switch_on() {
     if (-0.7f < scale.y) {
         scale.y += -0.023333333f;
     }
-    if (lid_angle < 0x2000) {
+    if (lid_angle < ANGLE_DEGREES(45)) {
         lid_angle = lid_angle + 0x333;
     }
 }

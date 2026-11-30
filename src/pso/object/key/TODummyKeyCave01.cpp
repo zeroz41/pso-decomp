@@ -24,6 +24,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *dummy_key_cave01_class_name = "TODummyKeyCave01";
 const char *dummy_key_cave01_sound_class_name = "TODummyKeyCave01Sound";
@@ -81,7 +82,7 @@ void TODummyKeyCave01::run_task() {
                 key_offset.y = lo;
             }
         }
-        if (key_angle < 0x2000) {
+        if (key_angle < ANGLE_DEGREES(45)) {
             key_angle = key_angle + 0x333;
         }
     } else {

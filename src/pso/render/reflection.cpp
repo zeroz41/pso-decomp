@@ -34,6 +34,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/AngleUnits.h"
 
 // Defined at the end of the file, where the original places it with the other out-of-line helpers.
 static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx);
@@ -290,7 +291,7 @@ void load_reflection_texture(void) {
 }
 
 
-const f64 reflection_angle_to_degrees = 0.0054931640625;
+const f64 reflection_angle_to_degrees = ANGLE_TO_DEGREES;
 
 const Vec sora_reflection_up_vec = {0.0f, 1.0f, 0.0f};
 

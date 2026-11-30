@@ -11,6 +11,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 TItemWeaponPartisan::~TItemWeaponPartisan() {}
 
@@ -81,11 +82,11 @@ void TItemWeaponPartisan::update_weapon() {
 
     if (get_item_index() == 6) {
         speed = owner->get_actor_meseta() / 100000;
-        speed = speed * 0x222;
-        if (speed > 0x1555) {
-            speed = 0x1555;
+        speed = speed * ANGLE_DEGREES(3);
+        if (speed > ANGLE_DEGREES(30)) {
+            speed = ANGLE_DEGREES(30);
         }
-        advance_angle_wrap(&rotation, speed + 0x1555);
+        advance_angle_wrap(&rotation, speed + ANGLE_DEGREES(30));
     }
 }
 

@@ -8,6 +8,7 @@
 
 #include "pso/animation/MotionContext.h"
 #include "pso/render/DebugFont.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 struct NJS_OBJECT;
@@ -277,11 +278,11 @@ extern const Vec boss7_derolle_c_crawfish_positions_neg_z[9] = {
     {-50.0f, 12.0f, -95.0f},
 };
 
-extern const s32 boss7_derolle_c_crawfish_angles_pos_x[9] = {0xc000, 0xc000, 0xc000, 0xc000, 0xc000, 0xc000, 0xc000, 0xc000, 0xc000};
+extern const s32 boss7_derolle_c_crawfish_angles_pos_x[9] = {ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270)};
 
-extern const s32 boss7_derolle_c_crawfish_angles_neg_x[9] = {0x4000, 0x4000, 0x4000, 0x4000, 0x4000, 0x4000, 0x4000, 0x4000, 0x4000};
+extern const s32 boss7_derolle_c_crawfish_angles_neg_x[9] = {ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90)};
 
-extern const s32 boss7_derolle_c_crawfish_angles_pos_z[9] = {0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000};
+extern const s32 boss7_derolle_c_crawfish_angles_pos_z[9] = {ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
 
 extern const s32 boss7_derolle_c_crawfish_angles_neg_z[9] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 
@@ -1743,7 +1744,7 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
                 cam.frame = 0.0f;
                 cam.frame_step = 0.7f;
                 activate_camera_mode(5);
-                cam.play(0x1C71);
+                cam.play(ANGLE_DEGREES(40));
                 state_ints[0] = 1;
             }
         } else {
@@ -3209,7 +3210,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
             cam.frame = 0.0f;
             cam.frame_step = 0.7f;
             activate_camera_mode(5);
-            cam.play(0x1C71);
+            cam.play(ANGLE_DEGREES(40));
         }
         break;
     case 2:
@@ -3846,8 +3847,8 @@ void TBoss7DeRolLeC::update_attached_orientation() {
         Vec d = emitter_points[0];
         Angle3 ang;
         subtract_vector(&d, &emitter_points[1]);
-        ang.x = -(s32)(10430.38043493439 * atan2_float(d.y, newton_sqrtf(d.x * d.x + d.z * d.z))) - 0x4000;
-        ang.y = (s32)(10430.38043493439 * atan2_float(d.x, d.z));
+        ang.x = -(s32)(RADIANS_TO_ANGLE * atan2_float(d.y, newton_sqrtf(d.x * d.x + d.z * d.z))) - ANGLE_DEGREES(90);
+        ang.y = (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z));
         ang.z = 0;
         aimed_emitter->set_position(&emitter_points[0]);
         aimed_emitter->set_direction(&ang);

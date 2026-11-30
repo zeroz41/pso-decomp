@@ -26,6 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <dolphin/os/OSInterrupt.h>
 #include "pso/audio/SoundPlayback.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -763,16 +764,16 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
                 pan = 0;
             } else if (dist > 0.0f) {
                 // inferred: direction to the source, 0x10000 units per turn
-                f64 direction = 10430.38043493439 * atan2_float(v->position->z - camera_ctrl_instance->pos.z,
+                f64 direction = RADIANS_TO_ANGLE * atan2_float(v->position->z - camera_ctrl_instance->pos.z,
                                                                 v->position->x - camera_ctrl_instance->pos.x);
-                pan = (s8)(127.0f * -sin_table_lookup((s32)direction + camera_ctrl_instance->yaw + 0x4000));
+                pan = (s8)(127.0f * -sin_table_lookup((s32)direction + camera_ctrl_instance->yaw + ANGLE_DEGREES(90)));
             }
             if (is_split_screen() || (v->flags & 8)) {
                 surround = 0;
             } else {
                 const Vec *pos = v->position;
-                f64 direction = 10430.38043493439 * atan2_float(pos->z - listener.z, pos->x - listener.x);
-                s32 angle = (s32)direction + camera_ctrl_instance->yaw - 0x4000;
+                f64 direction = RADIANS_TO_ANGLE * atan2_float(pos->z - listener.z, pos->x - listener.x);
+                s32 angle = (s32)direction + camera_ctrl_instance->yaw - ANGLE_DEGREES(90);
                 surround = (s32)(dist * (cos_table_lookup(angle) * v->owner->get_surround_scale()));
             }
             if (v->flags & 4) {

@@ -79,6 +79,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -91,7 +92,7 @@ int is_android_player(TObjPlayer *p);
 void remove_photon_blast_participant(s32 id);
 extern "C" {
 const f64 freeze_escape_timer_scale = 0.1;
-const f64 player_radians_to_angle_scale = 10430.38043493439;
+const f64 player_radians_to_angle_scale = RADIANS_TO_ANGLE;
 
 }
 void handle_6xB0_turn_or_move_lobby_chair(G_TurnOrMoveLobbyChair_6xAF_6xB0 *command) {
@@ -806,7 +807,7 @@ void TObjPlayer::update_warp_relocation() {
                 this->play_sound_if_on_floor(0x40003206);
             }
             if (this->is_locally_controlled()) {
-                calc_circle_offset_pos(this->rotation.y + 0x8000, this->get_position_ptr(), &pos, 10.0f);
+                calc_circle_offset_pos(this->rotation.y + ANGLE_DEGREES(180), this->get_position_ptr(), &pos, 10.0f);
                 send_6x3e_to_all_players(&pos, this->rotation.y);
                 reset_cameras_to_actor(this, 1);
             }
@@ -1748,7 +1749,7 @@ void TObjPlayer::begin_fall_reaction() {
     z = this->velocity.z;
     x = this->velocity.x;
     if (newton_sqrtf(x * x + z * z) > 1e-05f) {
-        this->rotation.y = (s32) ((s32) (player_radians_to_angle_scale * atan2_float(x, z)) + 0x8000);
+        this->rotation.y = (s32) ((s32) (player_radians_to_angle_scale * atan2_float(x, z)) + ANGLE_DEGREES(180));
     }
     if (test_actor_flags(0x800)) {
         drop_items_on_death();

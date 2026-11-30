@@ -53,6 +53,7 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -410,7 +411,7 @@ void TBoss4DarkFalz::update_visible_flag() {
 s32 TBoss4DarkFalz::calc_rate_from_field() {
     s32 count = active_player_count;
     if (count > 0) {
-        return 0x10000 / count;
+        return ANGLE_DEGREES(360) / count;
     }
     return 0;
 }
@@ -450,7 +451,7 @@ void TBoss4DarkFalz::spawn_zako_rings() {
     for (j = 0; j < 4; j++) {
         n = (j * 2 + 1) * 5;
         ang = 0;
-        step = 0x10000 / n;
+        step = ANGLE_DEGREES(360) / n;
         for (i = 0; i < n; i++) {
             if (alloc_child_ids(&p.entry.enemy_index, &p.entry.id) == 0) {
                 return;
@@ -585,7 +586,7 @@ void TBoss4DarkFalz::place_players_on_ring() {
             v.z += 2.5e+02f * cos_table_lookup(ang);
             p->set_position_from(&v);
             p->save_previous_position();
-            p->get_rotation()->y = ang + 0x8000;
+            p->get_rotation()->y = ang + ANGLE_DEGREES(180);
             p->refresh_equipment_slot();
             if (p->is_locally_controlled()) {
                 reset_cameras_to_actor(p, 0);
@@ -612,7 +613,7 @@ void TBoss4DarkFalz::place_players_for_demo() {
             v.z += 12.5f * cos_table_lookup(ang);
             p->set_position_from(&v);
             p->save_previous_position();
-            p->get_rotation()->y = 0x8000;
+            p->get_rotation()->y = ANGLE_DEGREES(180);
             p->refresh_equipment_slot();
             if (p->is_locally_controlled()) {
                 reset_cameras_to_actor(p, 0);

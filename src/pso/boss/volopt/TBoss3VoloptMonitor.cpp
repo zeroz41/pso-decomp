@@ -34,6 +34,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -155,7 +156,7 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s3
     variant = slot_index & 3;
     timer = start_timer;
     init_params();
-    rotation.y = 182.04445f * (f32)((slot_index / 4) * 60);
+    rotation.y = DEGREES_TO_ANGLE * (f32)((slot_index / 4) * 60);
     set_model(volopt_monitor_models[0][variant]);
     push_matrix();
     set_matrix_identity(NULL);

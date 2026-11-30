@@ -22,6 +22,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerTaskEffects.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // One TU: apply_player_slot_status (jumptable after the TNpcPartnerSpawner vtable in .data),
@@ -428,7 +429,7 @@ void quest_player_look_at_partner(u16 src) {
     if (player->test_actor_flags(0x100000)) {
         near_enemy = 1;
     }
-    angle = (s32)((65536.0 / (2.0 * 3.141592f)) *
+    angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(partner->position.x - player->position.x, partner->position.z - player->position.z));
     cmd.header.client_id = src;
     VecCopy(&cmd.pos, &player->position);
@@ -456,7 +457,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
     }
     cmd.init();
     player->test_actor_flags(0x100000);
-    angle = (s32)((65536.0 / (2.0 * 3.141592f)) *
+    angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(target->position.x - player->position.x, target->position.z - player->position.z));
     cmd.header.client_id = src;
     VecCopy(&cmd.pos, &player->position);
@@ -488,7 +489,7 @@ void send_warp_toward_player(u16 id, const Vec *destination) {
     }
     if (npc->get_npc_controller() != NO_ENTITY_ID) {
         send_6x55_intra_map_warp(id, destination,
-            (65536.0 / (2.0 * 3.141592f)) * atan2_float(destination->x - local_player->position.x,
+            RADIANS_TO_ANGLE * atan2_float(destination->x - local_player->position.x,
                                                        destination->z - local_player->position.z));
     }
 }
@@ -552,10 +553,10 @@ void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
 // Where prepare_hospital_return sends the NPC partners; indexed by get_episode(). The same spot in
 // both episodes, unlike the player's own hospital return spot.
 static const Vec npc_hospital_return_positions[EPISODE_COUNT] = {{214.0f, 0.0f, -236.0f}, {214.0f, 0.0f, -236.0f}};
-static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {0x8000, 0x8000};
+static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
 // Where prepare_guild_return sends the NPC partners; indexed by get_episode().
 static const Vec npc_guild_return_positions[EPISODE_COUNT] = {{200.0f, 0.0f, 320.0f}, {30.0f, 0.0f, 212.0f}};
-static const s32 npc_guild_return_yaws[EPISODE_COUNT] = {0xE400, 0xC000};
+static const s32 npc_guild_return_yaws[EPISODE_COUNT] = {0xE400, ANGLE_DEGREES(270)};  // 0xE400 = 320.625 degrees
 
 const Vec *get_npc_hospital_return_position() {
     return &npc_hospital_return_positions[get_episode()];

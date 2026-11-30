@@ -25,6 +25,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 // The mag data files TItemMag::load_data_files reads.
 extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
@@ -47,8 +48,6 @@ void accumulate_mag_axis_oscillation(f32 *out, s32 *phase, MagAxisOscillationPar
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t);
 void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s8 *offset);
 
-// Degrees to the game's 16-bit angle units.
-#define MAG_SUB_ANGLE_UNITS (65536.0f / 360.0f)
 // Inline in the original: the one kept copy follows its first caller,
 // ~TItemMagSub, and the class vtable comes out with it.
 
@@ -61,7 +60,7 @@ int MagNodeOscillationState::node_index() { return flags & 7; }
 
 int MagNodeOscillationState::uses_x() { return ((u8)flags >> 5) & 1; }
 
-s32 MagNodeOscillationState::get_angle() { return MAG_SUB_ANGLE_UNITS * (f32)value; }
+s32 MagNodeOscillationState::get_angle() { return DEGREES_TO_ANGLE * (f32)value; }
 
 int MagNodeOscillationState::uses_y() { return ((u8)flags >> 6) & 1; }
 
@@ -182,13 +181,13 @@ void TItemMagSub::update_follow() {
                              &motion->drift_angle_offset[2]);
         vec3_add_to((Vec *)translation_offset, (Vec *)drift_offset);
         if (item->is_owner_acting()) {
-            rotation_delta[0] = MAG_SUB_ANGLE_UNITS * (f32)motion->moving_pitch;
+            rotation_delta[0] = DEGREES_TO_ANGLE * (f32)motion->moving_pitch;
         } else {
             rotation_delta[0] = 0;
         }
-        rotation_delta[0] += (s32)(MAG_SUB_ANGLE_UNITS * (f32)motion->rotation_offset[0]);
-        rotation_delta[1] += (s32)(MAG_SUB_ANGLE_UNITS * (f32)motion->rotation_offset[1]);
-        rotation_delta[2] += (s32)(MAG_SUB_ANGLE_UNITS * (f32)motion->rotation_offset[2]);
+        rotation_delta[0] += (s32)(DEGREES_TO_ANGLE * (f32)motion->rotation_offset[0]);
+        rotation_delta[1] += (s32)(DEGREES_TO_ANGLE * (f32)motion->rotation_offset[1]);
+        rotation_delta[2] += (s32)(DEGREES_TO_ANGLE * (f32)motion->rotation_offset[2]);
     }
     for (i = 0; i != 2; i++) {
         oscillations[i].update();
@@ -218,7 +217,7 @@ void TItemMagSub::update_special_pose() {
         }
     }
     push_matrix_from(&identity_matrix);
-    rotate_matrix_y(NULL, resolve_owner_heading() + 0x8000);
+    rotate_matrix_y(NULL, resolve_owner_heading() + ANGLE_DEGREES(180));
     Vec in = mag_sub_special_pose_offset;
     Vec out;
     transform_point_by_current_matrix(&in.x, &out);
@@ -357,7 +356,7 @@ s32 TItemMagSub::get_world_position(Vec *output) {
 #pragma fp_contract on
 void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s8 *offset) {
     *phase += *velocity;
-    *out += *amplitude * sin_table_lookup(*phase + (s32)(MAG_SUB_ANGLE_UNITS * (f32)*offset));
+    *out += *amplitude * sin_table_lookup(*phase + (s32)(DEGREES_TO_ANGLE * (f32)*offset));
 }
 #pragma pop
 

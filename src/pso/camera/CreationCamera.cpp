@@ -11,6 +11,7 @@
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
+#include "pso/math/AngleUnits.h"
 
 static char active_challenge_title[12];
 
@@ -37,7 +38,7 @@ CreationCamera::CreationCamera() {
     distance_speed = 0.0f;
     height_speed = 0.0f;
     creation_camera_mode = CREATION_CAMERA_AUTO;
-    fov = 0x438E;
+    fov = ANGLE_DEGREES(95);
 }
 
 CreationCamera::~CreationCamera() {
@@ -113,9 +114,9 @@ void CreationCamera::advance_manual() {
             pitch = min_pitch;
         }
     } else if (creation_buttons_held(0x80)) {
-        yaw += 0x444;
+        yaw += ANGLE_DEGREES(6);
     } else if (creation_buttons_held(0x40)) {
-        yaw -= 0x444;
+        yaw -= ANGLE_DEGREES(6);
     }
 
     distance += TObjCMProportion::get_right_trigger_ratio();

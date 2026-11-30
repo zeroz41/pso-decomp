@@ -22,6 +22,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include <stdlib.h>
+#include "pso/math/AngleUnits.h"
 
 // The source is written from the last function back: the unit is built
 // -inline off,deferred, which emits it in reverse.
@@ -50,8 +51,8 @@ TODragonfly::TODragonfly() : TObjMapObject(tl_05) {
     step.y = 0.0f;
     step.x = 0.0f;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
-    bob_angle_step = 182.04445f * (360.0f / (30.0f / bob_rate));
-    bob_angle = 182.04445f * (360.0f * (3.0517578e-05f * (f32)rand()));
+    bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
+    bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
     bob_height = 0.1f * (f32)set_params[1] + 1.0f;
     bob_offset = bob_height * sin_table_lookup(bob_angle);
 }
@@ -159,8 +160,8 @@ void TODragonfly::update_flee_flight() {
 s32 TODragonfly::pick_random_destination(f32 height) {
     scratch_vec.x = 0.0f;
     scratch_vec.y = height;
-    scratch_vec.z = wander_radius * (3.0517578e-05f * (f32)rand());
-    scratch_rotation.y = 182.04445f * (360.0f * (3.0517578e-05f * (f32)rand()));
+    scratch_vec.z = wander_radius * ((1.0f / 32768.0f) * (f32)rand());
+    scratch_rotation.y = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
     push_matrix_from(&identity_matrix);
     rotate_matrix_y(NULL, scratch_rotation.y);
     rotate_vector_by_matrix(0, &scratch_vec, &scratch_vec);
@@ -171,7 +172,7 @@ s32 TODragonfly::pick_random_destination(f32 height) {
     if (normalize_if_nonzero(&scratch_vec) == 1) {
         object_state = 1;
         wait_timer = 0;
-        rotation.y = (32768.0 / 3.141592f) * atan2_float(scratch_vec.x, scratch_vec.z);
+        rotation.y = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z);
         step.x = scratch_vec.x * scale.z;
         step.y = scratch_vec.y * scale.z;
         step.z = scratch_vec.z * scale.z;
@@ -194,8 +195,8 @@ TODragonflyCave01::TODragonflyCave01(ObjectSetData *set_data) {
     model_radius = model->chunk_model->r;
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
-    bob_angle_step = 182.04445f * (360.0f / (30.0f / bob_rate));
-    bob_angle = 182.04445f * (360.0f * (3.0517578e-05f * (f32)rand()));
+    bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
+    bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
     bob_height = 0.1f * (f32)set_params[1] + 1.0f;
     bob_offset = bob_height * sin_table_lookup(bob_angle);
 }

@@ -16,6 +16,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -36,7 +37,7 @@ void TPhotonLaser::run_task() {
     step.y = step.x = 0.0f;
     step.z = 10.0f;
     push_matrix_from(&identity_matrix);
-    rotate_matrix_y(NULL, 182.04445f * (f32)angle);
+    rotate_matrix_y(NULL, DEGREES_TO_ANGLE * (f32)angle);
     rotate_vector_by_matrix(0, &step, &turned);
     pop_matrices(1);
     vec3_add_to(&pos, &turned);

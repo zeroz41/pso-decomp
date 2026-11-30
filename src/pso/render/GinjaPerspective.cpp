@@ -11,6 +11,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/math/AngleUnits.h"
 
 SceneProjectionState scene_projection_state;
 
@@ -56,8 +57,8 @@ void set_perspective_projection_from_fov(s32 fov, f32 aspect, f32 near_z, f32 fa
 #pragma pop
 
 __declspec(section ".sdata2") const f32 fov_angle_scale = 0.85f;
-__declspec(section ".sdata2") const f64 angle_to_degrees = 0.0054931640625;
-__declspec(section ".sdata2") const f64 radians_to_angle = 10430.38043493439;
+__declspec(section ".sdata2") const f64 angle_to_degrees = ANGLE_TO_DEGREES;
+__declspec(section ".sdata2") const f64 radians_to_angle = RADIANS_TO_ANGLE;
 __declspec(section ".sdata2") const f32 screen_half_scale = 0.5f;
 __declspec(section ".sdata2") const f32 projection_unit = 1.0f;
 __declspec(section ".sdata2") const f32 screen_aspect_ratio = 1.3333334f;

@@ -6,6 +6,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/technique/TFireExplosion.h"
 #include "pso/weapon/TExplosionCollider.h"
+#include "pso/math/AngleUnits.h"
 
 void spawn_nug2000_wall_explosion(s32 item_id, const Vec *pos, Vec *velocity) {
     TItemWeapon *weapon = static_cast<TItemWeapon *>(find_item_by_id(item_id));
@@ -34,9 +35,9 @@ void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos) {
 void TItemWeaponNug2000Bazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->hit_effect = spawn_nug2000_hit_explosion;
     desc->wall_effect = spawn_nug2000_wall_explosion;
-    desc->spin[0] = -0x4000;
-    desc->particle = 0x1bb;
-    desc->trail_particle = 0x1bc;
+    desc->spin[0] = -ANGLE_DEGREES(90);
+    desc->particle = 443;
+    desc->trail_particle = 444;
     desc->flags |= 0x80;
 }
 

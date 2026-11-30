@@ -23,6 +23,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCollidable.h"
+#include "pso/math/AngleUnits.h"
 
 void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
     TObjCollidable *o;
@@ -47,7 +48,7 @@ void TItemShootRocketPunch::render() {
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);
         rotate_matrix_y(0, this->rot.y);
-        rotate_matrix_x(0, this->rot.x - 0x4000);
+        rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
         draw_ginja_object(this->model);
         pop_matrix();
     }

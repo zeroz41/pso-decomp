@@ -34,6 +34,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/system/BmlResourceDescriptor.h"
+#include "pso/math/AngleUnits.h"
 
 
 // Resource descriptors of the path-following objects: seabed dolphin, jungle ebi, jungle bird,
@@ -71,11 +72,11 @@ const char *path_obj_name = "TObjPathObj";
 // Path profiles: {path motion, path speed, motion speed, look-ahead frames, turn step};
 // a turn step of 182 is one degree in 0x10000 units.
 extern const PathProfile seabed_dolphin_path_profiles[5] = {
-    {0, 0.2f, 0.6f, 0.1f, 182},
-    {1, 0.2f, 0.6f, 0.1f, 182},
-    {2, 0.2f, 0.6f, 0.1f, 182},
-    {3, 0.2f, 0.6f, 0.1f, 182},
-    {4, 0.2f, 0.6f, 0.1f, 182},
+    {0, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
+    {1, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
+    {2, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
+    {3, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
+    {4, 0.2f, 0.6f, 0.1f, ANGLE_DEGREES(1)},
 };
 // The dolphin's one action (mode 1, motion 5 at 0.6 speed); inferred name: the action table of
 // seabed_dolphin_anim_binding, which load_seabed_dolphin hands to TObjNpcEnemy::register_animated_chunk.
@@ -84,28 +85,28 @@ TObjMotionAction seabed_dolphin_actions[1] = {
 };
 extern const NpcAnimationBinding seabed_dolphin_anim_binding = { NULL, seabed_dolphin_actions, 0, 0, 1 };
 extern const EbiPathProfile jungle_ebi_path_profiles[3] = {
-    {1, 0.01f, 0.6f, 0.1f, 182, 5},
-    {2, 0.01f, 0.6f, 0.1f, 182, 5},
-    {3, 0.01f, 0.6f, 0.1f, 364, 5},
+    {1, 0.01f, 0.6f, 0.1f, ANGLE_DEGREES(1), 5},
+    {2, 0.01f, 0.6f, 0.1f, ANGLE_DEGREES(1), 5},
+    {3, 0.01f, 0.6f, 0.1f, ANGLE_DEGREES(2), 5},
 };
 extern const PathProfile lobby_pigeon_path_parameters[3] = {
-    {1, 0.1f, 0.6f, 0.1f, 364},
-    {2, 0.1f, 0.6f, 0.1f, 364},
-    {3, 0.1f, 0.6f, 0.1f, 546},
+    {1, 0.1f, 0.6f, 0.1f, ANGLE_DEGREES(2)},
+    {2, 0.1f, 0.6f, 0.1f, ANGLE_DEGREES(2)},
+    {3, 0.1f, 0.6f, 0.1f, ANGLE_DEGREES(3)},
 };
 extern const PathProfile jungle_seagull_path_profiles[3] = {
-    {1, 0.1f, 0.6f, 0.1f, 364},
-    {2, 0.1f, 0.6f, 0.1f, 364},
-    {3, 0.1f, 0.6f, 0.1f, 546},
+    {1, 0.1f, 0.6f, 0.1f, ANGLE_DEGREES(2)},
+    {2, 0.1f, 0.6f, 0.1f, ANGLE_DEGREES(2)},
+    {3, 0.1f, 0.6f, 0.1f, ANGLE_DEGREES(3)},
 };
 extern const Vec path_zero_vec = {0.0f, 0.0f, 0.0f};
 extern const PathProfile lobby_pigeon_path_profiles[3] = {
-    {1, 0.1f, 2.0f, 0.1f, 364},
-    {2, 0.1f, 2.0f, 0.1f, 364},
-    {3, 0.1f, 2.0f, 0.1f, 546},
+    {1, 0.1f, 2.0f, 0.1f, ANGLE_DEGREES(2)},
+    {2, 0.1f, 2.0f, 0.1f, ANGLE_DEGREES(2)},
+    {3, 0.1f, 2.0f, 0.1f, ANGLE_DEGREES(3)},
 };
 extern const Vec lobby_pigeon_zero_vec = {0.0f, 0.0f, 0.0f};
-extern const f64 path_angle_units_per_radian[1] = {10430.38043493439};
+extern const f64 path_angle_units_per_radian[1] = {RADIANS_TO_ANGLE};
 
 
 #include "pso/map/CsnGroundQuery.h"
@@ -298,8 +299,8 @@ s32 TObjSeabedDolphin::update_path_steering() {
             this->roll_speed = -0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll < -0x2000) {
-            this->path_roll = -0x2000;
+        if (this->path_roll < -ANGLE_DEGREES(45)) {
+            this->path_roll = -ANGLE_DEGREES(45);
         }
     } else if (diff < -0x30) {
         if (this->roll_speed < 0) {
@@ -310,8 +311,8 @@ s32 TObjSeabedDolphin::update_path_steering() {
             this->roll_speed = 0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll > 0x2000) {
-            this->path_roll = 0x2000;
+        if (this->path_roll > ANGLE_DEGREES(45)) {
+            this->path_roll = ANGLE_DEGREES(45);
         }
     } else {
         this->roll_speed = 0;
@@ -484,8 +485,8 @@ s32 TObjJungleEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
                 this->roll_speed = -0x200;
             }
             this->path_roll += this->roll_speed;
-            if (this->path_roll < -0x2000) {
-                this->path_roll = -0x2000;
+            if (this->path_roll < -ANGLE_DEGREES(45)) {
+                this->path_roll = -ANGLE_DEGREES(45);
             }
         } else if (diff < -0x30) {
             if (this->roll_speed < 0) {
@@ -496,8 +497,8 @@ s32 TObjJungleEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
                 this->roll_speed = 0x200;
             }
             this->path_roll += this->roll_speed;
-            if (this->path_roll > 0x2000) {
-                this->path_roll = 0x2000;
+            if (this->path_roll > ANGLE_DEGREES(45)) {
+                this->path_roll = ANGLE_DEGREES(45);
             }
         } else {
             this->roll_speed = 0;
@@ -636,8 +637,8 @@ s32 TObjJungleBird::update_path_steering() {
             this->roll_speed = -0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll < -0x2000) {
-            this->path_roll = -0x2000;
+        if (this->path_roll < -ANGLE_DEGREES(45)) {
+            this->path_roll = -ANGLE_DEGREES(45);
         }
     } else if (diff < -0x30) {
         if (this->roll_speed < 0) {
@@ -648,8 +649,8 @@ s32 TObjJungleBird::update_path_steering() {
             this->roll_speed = 0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll > 0x2000) {
-            this->path_roll = 0x2000;
+        if (this->path_roll > ANGLE_DEGREES(45)) {
+            this->path_roll = ANGLE_DEGREES(45);
         }
     } else {
         this->roll_speed = 0;
@@ -801,8 +802,8 @@ s32 TObjJungleKamome::update_path_steering() {
             this->roll_speed = -0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll < -0x2000) {
-            this->path_roll = -0x2000;
+        if (this->path_roll < -ANGLE_DEGREES(45)) {
+            this->path_roll = -ANGLE_DEGREES(45);
         }
     } else if (diff < -0x30) {
         if (this->roll_speed < 0) {
@@ -813,8 +814,8 @@ s32 TObjJungleKamome::update_path_steering() {
             this->roll_speed = 0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll > 0x2000) {
-            this->path_roll = 0x2000;
+        if (this->path_roll > ANGLE_DEGREES(45)) {
+            this->path_roll = ANGLE_DEGREES(45);
         }
     } else {
         this->roll_speed = 0;
@@ -1031,8 +1032,8 @@ s32 TObjLobbyPigeon::advance_lobby_pigeon_path() {
             this->roll_speed = -0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll < -0x2000) {
-            this->path_roll = -0x2000;
+        if (this->path_roll < -ANGLE_DEGREES(45)) {
+            this->path_roll = -ANGLE_DEGREES(45);
         }
     } else if (diff < -0x30) {
         if (this->roll_speed < 0) {
@@ -1043,8 +1044,8 @@ s32 TObjLobbyPigeon::advance_lobby_pigeon_path() {
             this->roll_speed = 0x200;
         }
         this->path_roll += this->roll_speed;
-        if (this->path_roll > 0x2000) {
-            this->path_roll = 0x2000;
+        if (this->path_roll > ANGLE_DEGREES(45)) {
+            this->path_roll = ANGLE_DEGREES(45);
         }
     } else {
         this->roll_speed = 0;

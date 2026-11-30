@@ -45,6 +45,7 @@
 #include "pso/quest/QuestOpcodeTables.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // The Ninja camera the view matrix is built from each frame: position,
@@ -128,7 +129,7 @@ TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     m_name = camera_ctrl_class_name;
     view_updated = 0;
     camera_ctrl_instance = this;
-    fov = 0x3555;
+    fov = ANGLE_DEGREES(75);
     focus_actor = NULL;
     obstructed = 0;
     look.x = 0.0f;
@@ -444,7 +445,7 @@ void TCameraCtrl::update_shake() {
         phase = shake_timer * 40;
         amplitude = shake_amplitude * (f32)shake_timer;
         shake_offset.x = 0.0f;
-        shake_offset.y = amplitude * sin_table_lookup((s32)(182.04445f * (f32)phase));
+        shake_offset.y = amplitude * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)phase));
         shake_offset.z = 0.0f;
     }
 }
@@ -1061,7 +1062,7 @@ void TCameraCtrl::reset_default_view() {
     TCameraCtrl::set_fullscreen_viewport();
     TCameraCtrl::reset_viewport_scissor();
     init_ninja_camera(&ninja_camera);
-    camera_renderer_setup_nop(&ninja_camera, 0x3555);
+    camera_renderer_setup_nop(&ninja_camera, ANGLE_DEGREES(75));
     update_camera_state(0.0f, 0.0f, 0.0f);
     look_at_position(0.0f, 0.0f, -1.0f);
     view.screen.projection.center_x = 320.0f;

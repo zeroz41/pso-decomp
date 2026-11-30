@@ -18,6 +18,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/math/AngleUnits.h"
 
 Vec boss2_dust_points[6];
 s32 boss2_dust_rotation_table[20];
@@ -95,7 +96,7 @@ void TObjBoss2DustCtrl::run_task() {
         {
             s32 a = ang[i];
             s32 r;
-            *rot += 0x1333;
+            *rot += ANGLE_DEGREES(27);
             r = *rot++;
             ang[i] = a + 0x800;
             rotate_matrix_x(0, r);

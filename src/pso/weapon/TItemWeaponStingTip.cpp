@@ -5,6 +5,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponStingTip::transform_model_node() {
     switch (get_model_node_counter()) {
@@ -22,7 +23,7 @@ void TItemWeaponStingTip::transform_model_node() {
     }
 }
 
-void TItemWeaponStingTip::update_weapon() { advance_angle_wrap(&rotation_z, 3276); }
+void TItemWeaponStingTip::update_weapon() { advance_angle_wrap(&rotation_z, ANGLE_DEGREES(18)); }
 
 TItemWeaponStingTip::TItemWeaponStingTip(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     rotation_z = 0;

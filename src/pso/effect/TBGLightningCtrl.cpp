@@ -19,6 +19,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TBGLightning::class_name = "TBGLightning";
 const char *TBGLightningCtrl::class_name = "TBGLightningCtrl";
@@ -49,7 +50,7 @@ void TBGLightning::render() {
     Vec dir;
     s32 angle;
     if (TMainTask::get_render_pass() != 0) {
-        angle = camera_ctrl_instance->yaw + 0x4000;
+        angle = camera_ctrl_instance->yaw + ANGLE_DEGREES(90);
         dir.x = sin_table_lookup(angle);
         dir.y = -1.0f;
         dir.z = cos_table_lookup(angle);

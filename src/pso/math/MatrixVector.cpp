@@ -4,6 +4,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/render/RenderSbssGlobals.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 void GXGetProjectionv(f32 *p);
@@ -30,7 +31,7 @@ void rotate_matrix_about_axis(u8 *matrix, const Vec *axis, s32 angle) {
         m = (MtxP)matrix;
     }
     if (angle != 0) {
-        PSMTXRotAxisRad(rotation, axis, 9.587378008291125e-05 * angle);
+        PSMTXRotAxisRad(rotation, axis, ANGLE_TO_RADIANS * angle);
         PSMTXConcat(m, rotation, m);
     }
 }

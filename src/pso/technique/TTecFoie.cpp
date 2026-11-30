@@ -17,6 +17,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 void TTecFoie::play_foie_cast_sound() {
     s32 h;
@@ -84,7 +85,7 @@ void TTecFoie::create_particle_emitters() {
     f = (b->flags & 0x1000) ? (0x2000) : (0);
     if (TTecFoie::emitter_bands[band].rows[i].flags & 1)
     {
-      rev.x = angles[0] + 0x8000;
+      rev.x = angles[0] + ANGLE_DEGREES(180);
       rev.y = 0;
       rev.z = angles[2];
       emitters[i] = spawn_particle_effect_with_rotation(&position, &rev, TTecFoie::emitter_bands[band].rows[i].entry, f);

@@ -49,6 +49,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -271,7 +272,7 @@ void TOTrapAncient02::render_particle_chain() {
     translate_matrix(0, n->pos[0], n->pos[1] + h344, n->pos[2]);
     setup_particle_tev(0);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     push_matrix();
@@ -279,7 +280,7 @@ void TOTrapAncient02::render_particle_chain() {
     translate_matrix(0, n->pos[0], n->pos[1] + h348, n->pos[2]);
     setup_particle_tev(0);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     begin_effect_render();
@@ -288,7 +289,7 @@ void TOTrapAncient02::render_particle_chain() {
     post_translate_matrix(n->pos);
     setup_particle_tev(1);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     pop_matrix();
@@ -298,7 +299,7 @@ void TOTrapAncient02::render_particle_chain() {
     rotate_matrix_y(0, spin_angle);
     setup_particle_tev(0);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     pop_matrix();
@@ -430,7 +431,7 @@ void TOTrapAncient02::update_effects() {
         uv_scroll_last_tick = actor_frame_tick;
         scroll_ginja_mesh_uvs(uv_scroll_model, 0, 0xE, uv_scroll_mesh_index, 1);
     }
-    spin_angle += 0x888;
+    spin_angle += ANGLE_DEGREES(12);
     switch (mode) {
     case 1:
     case 2:
@@ -614,7 +615,7 @@ void TOTrapAncient02R::update_springing() {
                         rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                         pop_matrix();
                     }
-                    ang = 10430.38043493439 * atan2_float(scratch_vec2.x, scratch_vec2.z);
+                    ang = RADIANS_TO_ANGLE * atan2_float(scratch_vec2.x, scratch_vec2.z);
                     switch (technique) {
                     case 1: {
                         DirectAttackPayload payload;

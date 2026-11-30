@@ -491,7 +491,7 @@ void TObjEneNanoDrago::update_circling_state() {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, (Vec *)&position);
             if (xz_length_squared(&d) <= 160000.0f &&
-                angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + 0x4000, rotation.y) < 0xAAA) {
+                angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) < ANGLE_DEGREES(15)) {
                 s32 next;
                 if (hp <= hpmax / 4) {
                     next = 10;
@@ -511,7 +511,7 @@ void TObjEneNanoDrago::update_circling_state() {
         enemy_set_heading_velocity(speed, this, rotation.y);
         move_with_wall_slide(this);
         circlingAngle += movementParameters->turn_speed / 2;
-        if (circlingAngle > 0x10000) {
+        if (circlingAngle > ANGLE_DEGREES(360)) {
             wanderDistance = 0.0f;
             state = 2;
         }
@@ -960,7 +960,7 @@ void TObjEneNanoDrago::wander_around(Vec *center, f32 radius) {
     s32 ang;
     f32 r;
     if (xz_distance_squared((Vec *)&this->position, (Vec *)&this->moveDestination) < 400.0f) {
-        ang = (s32)(182.04445f * (360.0f * random_ratio()));
+        ang = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
         r = 0.4f * (radius * (1.0f + random_ratio()));
         this->moveDestination.x = r * cos_table_lookup(ang) + center->x;
         this->moveDestination.z = r * sin_table_lookup(ang) + center->z;
@@ -973,10 +973,10 @@ void TObjEneNanoDrago::wander_around(Vec *center, f32 radius) {
 #pragma pop
 void TObjEneNanoDrago::spawn_beam_particle(s32 i) {
     Angle3 v;
-    v.x = rotation.y + 0x4000;
+    v.x = rotation.y + ANGLE_DEGREES(90);
     v.y = 0;
-    v.z = 0x4000;
-    spawn_directional_particle(&beamOrigins[i], &v, 0xfd);
+    v.z = ANGLE_DEGREES(90);
+    spawn_directional_particle(&beamOrigins[i], &v, 253);
 }
 void TObjEneNanoDrago::spawn_targeted_beam(s32 targetIndex) {
     Angle3 beam_rotation;
@@ -985,9 +985,9 @@ void TObjEneNanoDrago::spawn_targeted_beam(s32 targetIndex) {
     if (find_entity_by_id(beamTargetIds[targetIndex]) != 0) {
         originIndex = targetIndex & 1;
         beam_rotation.x = 0;
-        spreadAngle = 0x2000;
+        spreadAngle = ANGLE_DEGREES(45);
         if (originIndex != 0) {
-            spreadAngle = -0x2000;
+            spreadAngle = -ANGLE_DEGREES(45);
         }
         beam_rotation.y = rotation.y + spreadAngle;
         beam_rotation.z = 0;
@@ -1086,8 +1086,8 @@ void TObjEneNanoDrago::add_target_in_front_arc(TObjChara *candidate) {
     if (!(((v.x * v.x) + (v.z * v.z)) > 160000.0f))
     {
       dx = v.x;
-      heading = (-((s32) (RADIANS_TO_ANGLE * atan2_float(v.z, dx)))) + 0x4000;
-      if (angle_difference_abs(heading, rotation.y) <= 0xAAA)
+      heading = (-((s32) (RADIANS_TO_ANGLE * atan2_float(v.z, dx)))) + ANGLE_DEGREES(90);
+      if (angle_difference_abs(heading, rotation.y) <= ANGLE_DEGREES(15))
       {
         s16 id = candidate->get_entity_id();
         u16 *ids = beamTargetIds;
@@ -1166,8 +1166,8 @@ void TObjEneNanoDrago::find_open_direction(Vec *direction) {
                 bestv = d;
                 best = ang;
             }
-            rotate_matrix_y(0, 0x5555);
-            ang += 0x5555;
+            rotate_matrix_y(0, ANGLE_DEGREES(120));
+            ang += ANGLE_DEGREES(120);
         }
     }
     pop_matrix();
