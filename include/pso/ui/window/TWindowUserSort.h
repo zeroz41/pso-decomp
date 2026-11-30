@@ -6,9 +6,10 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct GuildCardRecord;
+struct NJS_POINT2;
 
 struct TWindowUserSort : public TWindowBase {
-    TWindowUserSort(saddr position, GuildCardRecord *record);
+    TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record);
     virtual void render();
     virtual ~TWindowUserSort();
     static const char *class_name;

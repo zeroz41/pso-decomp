@@ -544,7 +544,7 @@ void TWindowSubComCard::run_task() {
         }
         if (this->user_sort_window == NULL) {
             record = get_selected_guild_card_record();
-            this->user_sort_window = new TWindowUserSort((saddr)get_window_layout_position(0x8A), record);
+            this->user_sort_window = new TWindowUserSort(get_window_layout_position(0x8A), record);
         }
         if (this->com_card_menu == 0U) {
             this->com_card_menu = this->create_contact_menu();
