@@ -81,7 +81,7 @@ s32 read_gvrt_file_header(NJS_TEXLIST *list, s32 index) {
     DVDFileInfo *pfile;
     u32 size;
     reset_texture_error();
-    r = resolve_texlist_entry((s32 *)list, index, &id, (u32 *)&tlut_name);
+    r = resolve_texlist_entry(list, index, &id, (u32 *)&tlut_name);
     if (r != 0) {
         return r;
     }
@@ -125,7 +125,7 @@ s32 load_texture_from_memory(NJS_TEXLIST *list, s32 index) {
     const void *chunk;
     GinjaTextureInput *input;
     reset_texture_error();
-    r = resolve_texlist_entry((s32 *)list, index, &id, (u32 *)&tlut_name);
+    r = resolve_texlist_entry(list, index, &id, (u32 *)&tlut_name);
     if (r != 0) {
         return r;
     }
@@ -166,7 +166,7 @@ s32 create_texture_from_input(NJS_TEXLIST *list, s32 index) {
     s32 global_index;
     GinjaTextureInput *input;
     reset_texture_error();
-    r = resolve_texlist_entry((s32 *)list, index, &id, (u32 *)&tlut_name);
+    r = resolve_texlist_entry(list, index, &id, (u32 *)&tlut_name);
     if (r != 0) {
         return r;
     }
@@ -193,7 +193,7 @@ s32 reference_texture_by_global_index(NJS_TEXLIST *list, s32 index) {
     s32 r;
     s32 global_index;
     reset_texture_error();
-    r = resolve_texlist_entry((s32 *)list, index, &id, (u32 *)&tlut_name);
+    r = resolve_texlist_entry(list, index, &id, (u32 *)&tlut_name);
     if (r != 0) {
         return r;
     }
@@ -425,7 +425,7 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
                 break;
             }
         }
-        r = resolve_texlist_entry((s32 *)list, k, &id, (u32 *)&tlut_name);
+        r = resolve_texlist_entry(list, k, &id, (u32 *)&tlut_name);
         if (r == -1) {
             texture_error.code = 7;
             return -1;

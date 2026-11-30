@@ -203,7 +203,7 @@ s32 is_gvm_load_ok() {
     return -1;
 }
 
-s32 resolve_texlist_entry(s32 *texlist_arg, u32 idx, s32 *out_surface, u32 *out_tlut) {
+s32 resolve_texlist_entry(NJS_TEXLIST *texlist, u32 idx, s32 *out_surface, u32 *out_tlut) {
     GinjaTextureState *slot;
     u32 j;
     GinjaSurfaceState *surface;
@@ -214,12 +214,11 @@ s32 resolve_texlist_entry(s32 *texlist_arg, u32 idx, s32 *out_surface, u32 *out_
     NJS_TEXNAME *table;
     GinjaTextureState *prev_entry;
     NJS_TEXNAME *entry;
-    NJS_TEXLIST *texlist = (NJS_TEXLIST *)texlist_arg;
     table = texlist->textures;
     entry = &table[idx];
     flags = entry->attr;
     if (((u32) (flags & 0x10000) != 0) && (idx != 0)) {
-        *out_tlut = (u32) (entry->texaddr & 0xFC000000) >> 0x1AU;
+        *out_tlut = (entry->global_index & 0xFC000000) >> 0x1AU;
         j = idx - 1;
         prev_entry = (GinjaTextureState *)((ResolveTexlistEntryTable *)table)->arr[j].p;
         *out_surface = prev_entry->surface->id;
@@ -248,14 +247,14 @@ s32 resolve_texlist_entry(s32 *texlist_arg, u32 idx, s32 *out_surface, u32 *out_
         return 1;
     }
     if ((u32) (flags & 0x800000) != 0) {
-        *out_surface = entry->texaddr;
+        *out_surface = entry->global_index;
         *out_tlut = -1U;
     } else if ((u32) (flags & 0x01000000) != 0) {
-        *out_surface = entry->texaddr & 0x03FFFFFF;
-        *out_tlut = (u32) (entry->texaddr & 0xFC000000) >> 0x1AU;
+        *out_surface = entry->global_index & 0x03FFFFFF;
+        *out_tlut = (entry->global_index & 0xFC000000) >> 0x1AU;
     } else {
         *out_surface = -1;
-        *out_tlut = (u32) (entry->texaddr & 0xFC000000) >> 0x1AU;
+        *out_tlut = (entry->global_index & 0xFC000000) >> 0x1AU;
     }
     return 0;
 }

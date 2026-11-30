@@ -524,7 +524,7 @@ void TCMCharacter::apply_character_appearance() {
     if ((s32)creation_head_model_parts[head].present == 1) {
         chara_select_head_node = creation_head_model_parts[head].model;
     }
-    char_creation_data_block = (void ***)relocate_data_block_pointers(reinterpret_cast<saddr>(this->shape_rel), this->shape_rel_size);
+    char_creation_data_block = (void ***)relocate_data_block_pointers(this->shape_rel, this->shape_rel_size);
     bind_body_shape_nodes(app, this->model);
     bind_head_shape_nodes(app, chara_select_head_node);
     blend_creation_proportion_shapes(&creation_player_character->width);

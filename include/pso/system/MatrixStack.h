@@ -4,6 +4,8 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 
+struct NJS_TEXLIST;
+
 // The model matrix stack the Ninja-style draw code works on, and the
 // screen projection it feeds.
 extern "C" {
@@ -27,7 +29,7 @@ struct Vec;
 
 struct GvrTextureDesc;
 void swap_gvrt_word(u32 *p);
-s32 resolve_texlist_entry(s32 *texlist, u32 idx, s32 *out_surface, u32 *out_tlut);
+s32 resolve_texlist_entry(NJS_TEXLIST *texlist, u32 idx, s32 *out_surface, u32 *out_tlut);
 // Multiplies the current matrix by the rotation of quat (w, x, y, z).
 void concat_quaternion_rotation(const f32 *quat);
 // 1 once no texture transfer is pending, -1 otherwise.
