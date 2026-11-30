@@ -79,7 +79,7 @@ public:
     s32 player_refresh_timer;
     s32 ready_timer;
     s64 battle_start_ticks;
-    saddr remaining_seconds;
+    s32 remaining_seconds;
     s32 result_confirm_timer;
     s32 timed_event_state;
     s32 player_active[4];
@@ -98,7 +98,7 @@ public:
     static void reset_ctrl_to_default();
     static void init();
     // Plays the result jingle and shows the duel result window for duration frames.
-    void notify_lobby(const char *file, saddr duration);
+    void notify_lobby(const char *file, s32 duration);
     void reset_score_counters();
     s32 set_state();
     void update_players();

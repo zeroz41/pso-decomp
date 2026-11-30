@@ -19,7 +19,7 @@ extern "C" TBattleMusicGainTask *battle_music_gain_task;
 // The rankings of the running battle: the split-screen table in split screen, else the network duel table.
 BattleRanking *get_battle_rankings(void);
 
-void show_duel_result_window(saddr gain, saddr duration);
+void show_duel_result_window(s32 gain, s32 duration);
 
 // The battle music gain task show_duel_result_window runs; its dtor and clear_duel_result_window clear it.
 extern TBattleMusicGainTask *duel_result_window;
