@@ -1780,7 +1780,7 @@ s32 TObjEneMe3SinowZoa::render_model_if_visible() {
 }
 
 void TObjEneMe3SinowZoa::render_demo() {
-    s32 save[3];
+    uaddr save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;

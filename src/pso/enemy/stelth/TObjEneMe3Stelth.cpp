@@ -1718,7 +1718,7 @@ void TObjEneMe3Stelth::setup_move() {
     }
 }
 void TObjEneMe3Stelth::draw_with_debug_info() {
-    s32 save[3];
+    uaddr save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;

@@ -41,8 +41,8 @@ extern const f32 re2_flower_draw_scale;
 extern f32 *const re2_flower_movement_params;
 
 void TObjEneRe2Flower::render_demo() {
-    s32 save8;
-    s32 save14;
+    uaddr save8;
+    uaddr save14;
     if (update_object_view_visibility(400.0f, 25.0f) == 0) {
         return;
     }
@@ -73,8 +73,8 @@ void TObjEneRe2Flower::render_demo() {
 
 void TObjEneRe2Flower::render() {
     s32 visible;
-    s32 save8;
-    s32 save14;
+    uaddr save8;
+    uaddr save14;
     if (check_demo_mode()) {
         render_demo();
         return;
