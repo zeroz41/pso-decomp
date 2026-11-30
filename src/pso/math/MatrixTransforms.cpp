@@ -21,26 +21,10 @@ void rotate_matrix_z(MtxP matrix, s32 angle) {
     }
 }
 
-#pragma push
-#pragma peephole off
 void copy_matrix(MtxP dest, const f32 (*source)[4]) {
-    MtxP dst;
-    uaddr source_address;
-    if (dest == NULL) {
-        dst = *current_matrix;
-    } else {
-        dst = dest;
-    }
-    // Keep the source address in the original register across the null fallback.
-    if (source == NULL) {
-        source_address = reinterpret_cast<uaddr>(*current_matrix);
-    } else {
-        source_address = reinterpret_cast<uaddr>(source);
-    }
-    PSMTXCopy(reinterpret_cast<const f32 (*)[4]>(source_address), dst);
+    PSMTXCopy(source == NULL ? *current_matrix : source, dest == NULL ? *current_matrix : dest);
 }
 }
-#pragma pop
 
 asm Vec *subtract_vector(Vec *v, const Vec *sub) {
 #include "orig_asm/pso/math/MatrixTransforms/subtract_vector.inc"
