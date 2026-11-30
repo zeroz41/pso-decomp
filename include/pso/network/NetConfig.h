@@ -10,7 +10,7 @@
 typedef struct LobbyBufferSlot {
     s32 active;
     s32 size;
-    uaddr addr;
+    u8 *addr;
 } LobbyBufferSlot;
 LAYOUT_ASSERT(LobbyBufferSlot_size, sizeof(LobbyBufferSlot) == 12);
 

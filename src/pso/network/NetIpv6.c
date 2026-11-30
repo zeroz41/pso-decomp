@@ -89,7 +89,7 @@ static inline NetPacket *input_fragment_header(u8 *ip, Ipv6FragmentHeader *frag,
         }
         return 0;
     }
-    return (NetPacket *) fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
+    return fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
 }
 static inline s32 min_s32(s32 a, s32 b) {
     if (a < b) {

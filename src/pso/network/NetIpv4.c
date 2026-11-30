@@ -157,7 +157,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
       more_frags = 0;
     }
     frag_off = frag_off & 0x1FFF;
-    pkt = (NetPacket *) fragment_input(ip, hlen, data_len, h->ttl, h->id, &src, frag_off, more_frags, iface);
+    pkt = fragment_input(ip, hlen, data_len, h->ttl, h->id, &src, frag_off, more_frags, iface);
     if (pkt == 0)
     {
       return 0;

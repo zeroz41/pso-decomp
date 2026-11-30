@@ -75,7 +75,7 @@ s16 buffer_pool_free(NetBufferRef *self)
     NetBufferPoolEntry *ent;
 
     if (self->kind == 4) {
-        free_buffer_slot(self->value);
+        free_buffer_slot(self->data);
         return 0;
     }
     word = self->value;
@@ -127,17 +127,17 @@ s16 buffer_pool_free(NetBufferRef *self)
 s16 buffer_pool_alloc(NetBufferRef *ref, int size, s16 owner) {
     NetBufferPool *pool;
     NetBufferPoolEntry *e;
-    u32 p;
+    u8 *p;
     s16 i;
     s16 j;
 
     if (owner == 1) {
         p = alloc_buffer_slot(size);
-        if (p == 0) {
+        if (p == NULL) {
             return -1;
         }
         ref->kind = 4;
-        ref->value = p;
+        ref->data = p;
         return 0;
     }
     if (size < 0x400) {

@@ -40,7 +40,7 @@ static TransportMessageQueue32 pppoe_message_queue;
 static TransportMessageQueue10 transport_message_queue;
 /* The thread, link-status and Ethernet negotiation-mode state. */
 s32 network_message_pending_count;
-saddr ether_nego_mode;
+s32 ether_nego_mode;
 u8 *ether_mac_address_override;
 u32 lobby_exi_stable_target;
 u32 lobby_exi_stable_count;
