@@ -322,7 +322,7 @@ void TOTrapChainSaw::check_player_contact() {
                 if (p->get_floor() == get_current_floor()) {
                     t = rotation.y;
                     rotation.y = t + yaw_offset;
-                    if (check_actor_body_contact(p, 100.0f) != 0) {
+                    if (check_actor_body_contact(p, 100.0f) != NULL) {
                         hit_player(p);
                         set_hit_cooldown_for_player(p);
                     }
@@ -338,7 +338,7 @@ void TOTrapChainSaw::check_player_contact() {
             if (q->get_floor() == get_current_floor()) {
                 t2 = rotation.y;
                 rotation.y = t2 + yaw_offset;
-                if (check_actor_body_contact(q, 100.0f) != 0) {
+                if (check_actor_body_contact(q, 100.0f) != NULL) {
                     hit_player(q);
                     set_hit_cooldown_for_player(q);
                 }

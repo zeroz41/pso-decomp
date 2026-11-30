@@ -3170,7 +3170,7 @@ void TObjChara::send_status_effect_add(StatStatusReceipt) {  }
 
 #pragma push
 #pragma opt_pointer_analysis on
-void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, saddr damage) {
+void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, s32 damage) {
   if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) && (attacker != NULL))
   {
     record_damage_stats(victim, attacker, damage);
