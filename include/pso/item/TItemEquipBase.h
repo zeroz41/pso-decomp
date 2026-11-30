@@ -80,6 +80,6 @@ LAYOUT_ASSERT(TItemEquipBaseFlagsOffset, offsetof(TItemEquipBase, effect_flags) 
 LAYOUT_ASSERT(TItemEquipBase_size, sizeof(TItemEquipBase) == 0x18C);
 
 // A weapon's hit callback: a small burst at the target hit.
-void play_target_impact_effect(s32 unused0, s32 unused1, u16 actor_id, s16 collider);
+void play_target_impact_effect(TObject *layer, void *weapon, u16 actor_id, s32 collider);
 
 #endif

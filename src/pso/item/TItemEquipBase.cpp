@@ -18,17 +18,14 @@
 #include "pso/item/TItemLoad.h"
 #include "pso/item/TItemLockCountCtrl.h"
 #include "pso/item/StatusImmunityLocks.h"
+#include "pso/object/base/ActorCollision.h"
 
 
 const char *item_equip_base_class_name = "TItemEquipBase";
 
-extern "C" {
-void *resolve_hittable_target(u16 actor_id, s32 collider);
-}
-
-void play_target_impact_effect(s32 unused0, s32 unused1, u16 actor_id, s16 collider) {
+void play_target_impact_effect(TObject *layer, void *weapon, u16 actor_id, s32 collider) {
     Vec pos;
-    TObjChara *target = (TObjChara *)resolve_hittable_target(actor_id, collider);
+    TObjChara *target = resolve_hittable_target(actor_id, collider);
     if (target != NULL) {
         VecCopy(&pos, &target->position);
         pos.y = target->body_center.y;
