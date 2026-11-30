@@ -3861,14 +3861,14 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     TLobby::bswap_player_data(record);
 }
 
-s32 TObjPlayer::get_battle_ctrl_flag(u16 id) {
+TObjPlayer *TObjPlayer::get_battle_ctrl_flag(u16 id) {
     TObjPlayer *player;
 
     player = get_player_by_client_id(id);
     if ((player != NULL) && player->is_on_current_floor()) {
-        return (saddr)player;
+        return player;
     }
-    return 0;
+    return NULL;
 }
 
 void TObjPlayer::apply_material_color_override() {

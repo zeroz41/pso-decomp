@@ -753,7 +753,7 @@ s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
     if (e == NULL) {
         return 0;
     }
-    if (get_player_by_client_id(speaker_id) != 0 && (u32)TObjPlayer::get_battle_ctrl_flag(speaker_id) == 0) {
+    if (get_player_by_client_id(speaker_id) != NULL && TObjPlayer::get_battle_ctrl_flag(speaker_id) == NULL) {
         return 0;
     }
     if (pos == NULL) {

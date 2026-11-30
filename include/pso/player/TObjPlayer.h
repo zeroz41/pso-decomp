@@ -843,7 +843,8 @@ struct TObjPlayer : public TObjChara {
     static u16 get_battle_ctrl_id(u16 client);
     void clear_action_flag();
     void apply_material_color_override();
-    static s32 get_battle_ctrl_flag(u16 id);
+    // The player of client id when it is on the current floor, else NULL.
+    static TObjPlayer *get_battle_ctrl_flag(u16 id);
     s32 is_outside_movement_hold(f32 *pos);
     static void play_effect(TObjPlayer *player, s32 effect_id, s32 mode);
     s32 get_clamped_index();
