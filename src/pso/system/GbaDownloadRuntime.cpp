@@ -18,7 +18,7 @@
 #include "pso/system/memory.h"
 
 u8 *gba_download_data_buffer;
-uaddr gba_download_graph;
+TDLGraph *gba_download_graph;
 u32 gba_download_data_size;
 volatile s32 gba_download_state;
 s32 gba_joyboot_send_length;
@@ -30,21 +30,21 @@ u16 gba_identifier_slot_plus_1;
 const u8 joyboot_game_code[4] = {'G', 'P', 'O', 'E'};
 
 void gba_download_destroy_graph() {
-    if ((u32) gba_download_graph != 0U) {
-        ((TObject *)gba_download_graph)->queue_destruction();
-        gba_download_graph = 0U;
+    if (gba_download_graph != NULL) {
+        gba_download_graph->queue_destruction();
+        gba_download_graph = NULL;
     }
     gba_joyboot_states[0].device_present = 0;
 }
 
 void gba_download_create_graph() {
-    uaddr graph;
+    TDLGraph *graph;
 
-    if ((u32) gba_download_graph == 0U) {
-        graph = (uaddr)TDLGraph::create();
+    if (gba_download_graph == NULL) {
+        graph = TDLGraph::create();
         gba_download_graph = graph;
-        if (graph != 0U) {
-            ((TDLGraph *)graph)->set_graph_param(2);
+        if (graph != NULL) {
+            graph->set_graph_param(2);
         }
     }
 }
@@ -128,7 +128,7 @@ u8 gba_download_update_graph() {
         if (GBAGetProcessStatus(3, &percentp) == 0) {
             return 0U;
         }
-        if ((u32) gba_download_graph != 0U) {
+        if (gba_download_graph != NULL) {
             TDLGraph::update_graph(percentp + 1, 0x65);
         }
         return percentp;
