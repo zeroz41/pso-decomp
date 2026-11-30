@@ -803,10 +803,10 @@ void TBoss4Type1::update_radar_markers() {
     s32 dist;
     Vec pos;
 
-    add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 5.0f);
-    add_radar_scaled_marker(&node_positions[0][0], -0x5DB4, 1, 1, 5.0f);
-    add_radar_scaled_marker(&node_positions[1][0], -0x5DB4, 1, 1, 5.0f);
-    add_radar_scaled_marker(&node_positions[2][0], -0x5DB4, 1, 1, 5.0f);
+    add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
+    add_radar_scaled_marker(&node_positions[0][0], RADAR_ENEMY_COLOR, 1, 1, 5.0f);
+    add_radar_scaled_marker(&node_positions[1][0], RADAR_ENEMY_COLOR, 1, 1, 5.0f);
+    add_radar_scaled_marker(&node_positions[2][0], RADAR_ENEMY_COLOR, 1, 1, 5.0f);
     s = sin_table_lookup(rotation.y);
     c = cos_table_lookup(rotation.y);
     step = 37.5f;
@@ -816,20 +816,20 @@ void TBoss4Type1::update_radar_markers() {
         VecCopy(&pos, &position);
         pos.x += (f32)(-dist) * c;
         pos.z += (f32)dist * s;
-        add_radar_scaled_marker(&pos, -0x5DB4, 1, 1, 5.0f);
+        add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         VecCopy(&pos, &position);
         pos.x += (f32)dist * s;
         pos.z += (f32)dist * c;
-        add_radar_scaled_marker(&pos, -0x5DB4, 1, 1, 5.0f);
+        add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         VecCopy(&pos, &position);
         pos.x += (f32)dist * c;
         pos.z += (f32)(-dist) * s;
-        add_radar_scaled_marker(&pos, -0x5DB4, 1, 1, 5.0f);
+        add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         if (i < 2) {
             VecCopy(&pos, &position);
             pos.x += (f32)(-dist) * s;
             pos.z += (f32)(-dist) * c;
-            add_radar_scaled_marker(&pos, -0x5DB4, 1, 1, 5.0f);
+            add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         }
         i += 1;
         dist = (s32) ((f32) dist + step);

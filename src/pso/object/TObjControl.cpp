@@ -781,7 +781,7 @@ void TObjControl::run_task() {
             enemy->update_flag30_timer();
             if ((enemy->update_action_hold_status() != 0) || (enemy->update_shock_clock() != 0) || (enemy->update_movement_status() != 0)) {
                 submit_cursor_candidate(enemy, -1);
-                minimap_render_dot(&enemy->position, -0x5DB4, 1, 0);
+                minimap_render_dot(&enemy->position, RADAR_ENEMY_COLOR, 1, 0);
                 enemy->refresh_target();
                 enemy->pause_update();
                 return;

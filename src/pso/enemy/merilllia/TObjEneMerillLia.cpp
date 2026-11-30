@@ -442,7 +442,7 @@ void TObjEneMerillLia::beast_update_approach() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 
@@ -571,7 +571,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 
@@ -685,7 +685,7 @@ void TObjEneMerillLia::beast_idle_update() {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     refresh_collision_body_centers();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, 0x0A000000);
 }
@@ -727,7 +727,7 @@ void TObjEneMerillLia::beast_update_hurt() {
         }
         referenceHp = hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMerillLia::update_kafun_attack() {
@@ -783,7 +783,7 @@ void TObjEneMerillLia::update_kafun_attack() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMerillLia::update_burrow() {
@@ -817,7 +817,7 @@ void TObjEneMerillLia::update_burrow() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMerillLia::search_target() {

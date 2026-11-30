@@ -444,7 +444,7 @@ void TObjEneDarkGunner::run_task() {
     }
     if (update_action_hold_status() != 0 || update_shock_clock() != 0 || update_movement_status() != 0) {
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         return;
     }
     if (mode != next_action) {
@@ -625,7 +625,7 @@ void TObjEneDarkGunner::update_move() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 }
@@ -729,7 +729,7 @@ void TObjEneDarkGunner::update_attack() {
     advance_animation();
     apply_actor_gravity(this, NULL, 0.0f);
     update_collisions();
-    minimap_render_dot(&position, -23988, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 }
@@ -800,7 +800,7 @@ void TObjEneDarkGunner::update_damage() {
         behavior_flags = behavior_flags & 0xFFFFFFFE;
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 
@@ -983,7 +983,7 @@ void TObjEneDarkGunner::update_state_machine() {
     case -1:
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneDarkGunner::update_hover() {
@@ -1070,7 +1070,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
         behavior_flags &= 0xFF7FFFFF;
         break;
     }
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 

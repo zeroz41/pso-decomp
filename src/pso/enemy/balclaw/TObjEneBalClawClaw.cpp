@@ -175,7 +175,7 @@ void TObjEneBalClawClaw::run_task() {
         body_center.y += hover_height + wobble_offset;
         bodies->offset.y = hover_height + wobble_offset;
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         return;
     }
     parent = (TObjBase *)find_entity_by_id(body_id);

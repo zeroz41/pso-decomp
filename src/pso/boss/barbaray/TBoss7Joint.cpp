@@ -125,7 +125,7 @@ void TBoss7Joint::run_task() {
         update_body_colliders();
         if (bodies->flags & 1) {
             submit_default_cursor_candidate();
-            add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 1.2f);
+            add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
         }
     }
 }

@@ -240,7 +240,7 @@ void TBoss6MagMine::run_task() {
     if (state != 0) {
         color = 0xFF7F5126;
         if (state == 2) {
-            color = 0xFFFFA24C;
+            color = RADAR_ENEMY_COLOR;
         }
         add_radar_scaled_marker(&position, color, 1, 1, 1.0f);
     }

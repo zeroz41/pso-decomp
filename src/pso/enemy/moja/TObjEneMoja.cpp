@@ -363,7 +363,7 @@ void TObjEneMoja::run_task() {
         this->target = NULL;
     }
     this->frame_timer++;
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMoja::render() {

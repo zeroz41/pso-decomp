@@ -351,7 +351,7 @@ void TBoss7Crawfish::run_task() {
     if (!(bodies->flags & 0x02000000)) {
         submit_cursor_candidate(this, -1);
     }
-    add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 2.0f);
+    add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
     advance_animation();
 }
 

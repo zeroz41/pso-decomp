@@ -756,7 +756,7 @@ void TObjDFHorming::run_task() {
             effects[i]->set_position(&body_center);
         }
     }
-    minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+    minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
     if (--lifetime < 0) {
         queue_destruction();
     }

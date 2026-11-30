@@ -323,7 +323,7 @@ void TBoss3VoloptCore::update_charge_state() {
         break;
     }
     advance_animation();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TBoss3VoloptCore::update_grabbed_state() {
@@ -553,7 +553,7 @@ void TBoss3VoloptCore::update_orbit_state() {
         break;
     }
     if (vol_opt_active_hit_zone >= 0) {
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 
@@ -596,7 +596,7 @@ void TBoss3VoloptCore::update_orbit_end_state() {
     }
     advance_animation();
     if (vol_opt_active_hit_zone >= 0) {
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 
@@ -669,7 +669,7 @@ void TBoss3VoloptCore::update_topple_state() {
     }
     advance_animation();
     if (vol_opt_active_hit_zone >= 0) {
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 

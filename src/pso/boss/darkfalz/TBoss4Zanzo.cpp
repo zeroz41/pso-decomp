@@ -248,7 +248,7 @@ void TBoss4Type2::run_task() {
     } else {
         collision_body_parts->flags &= ~1;
     }
-    add_radar_scaled_marker(&body_center, 0xFFFFA24C, 1, 1, 5.0f);
+    add_radar_scaled_marker(&body_center, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
     if (action != 2) {
         Vec pos = position;
         Vec dir = position;
@@ -828,7 +828,7 @@ void TBoss4Type2::beam_update() {
             const TBoss4Type2Params *params = reinterpret_cast<const TBoss4Type2Params *>(dispatch_shared_handler_a(0x36));
             TTecRaFoie::create(this, &p, &p, params->rafoie_level);
         }
-        add_radar_scaled_marker(&p, -0x5DB4, 1, 1, 2.5f);
+        add_radar_scaled_marker(&p, RADAR_ENEMY_COLOR, 1, 1, 2.5f);
         beam_side.x *= -1.0f;
         beam_side.z *= -1.0f;
         if (vector_length(&beam_pos) > 280.0f) {

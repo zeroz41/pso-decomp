@@ -527,7 +527,7 @@ void TObjEneIllGill::update_idle() {
         }
         break;
     }
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
     this->clear_actor_flags(0x200000);
 }
 
@@ -557,7 +557,7 @@ void TObjEneIllGill::update_forward_movement() {
         this->target = 0;
     }
     apply_actor_gravity(this, (s32 *)(0), 0.0f);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_move_action() {
@@ -625,7 +625,7 @@ void TObjEneIllGill::update_chase_target() {
         }
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 s32 TObjEneIllGill::is_target_in_attack_range() {
@@ -886,7 +886,7 @@ void TObjEneIllGill::update_weapon_attack() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::free_resources() {
@@ -918,7 +918,7 @@ void TObjEneIllGill::update_state_6() {
         this->actionTimer = (s32) this->resetTimer;
         this->referenceHp = (s16) this->hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_hit_reaction() {
@@ -961,7 +961,7 @@ void TObjEneIllGill::update_damage_recovery() {
         }
         this->referenceHp = this->hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_death_reaction() {
@@ -1152,7 +1152,7 @@ void TObjEneIllGill::update_shadow_attack() {
         break;
     }
     this->update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma push
@@ -1367,7 +1367,7 @@ void TObjEneIllGill::update_charge_attack() {
         break;
     }
     this->refresh_collision_body_centers();
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma pop

@@ -187,7 +187,7 @@ void TObjEneBeastBase::beast_update_hurt() {
         }
         referenceHp = hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 void TObjEneBeastBase::run_hit_reaction() {
     if (mode != 7) {
@@ -243,7 +243,7 @@ void TObjEneBeastBase::beast_update_attack() {
     apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
     enemy_turn_toward_dest(movementParameters->turn_speed);
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneBeastBase::run_attack_action() {
@@ -335,7 +335,7 @@ void TObjEneBeastBase::beast_update_group_chase() {
         }
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneBeastBase::beast_update_approach() {
@@ -380,7 +380,7 @@ void TObjEneBeastBase::beast_update_approach() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 
@@ -432,7 +432,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
     }
     apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneBeastBase::run_move_action() {
@@ -571,7 +571,7 @@ end:
         apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
     refresh_collision_body_centers();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, 0x0A000000);
 }

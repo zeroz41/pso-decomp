@@ -569,7 +569,7 @@ void TObjEneSlimeOne::run_task() {
         update_trail_position();
         clear_child_flag();
         if ((s32)this->state != 13) {
-            minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+            minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
     }
 }

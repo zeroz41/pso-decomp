@@ -957,7 +957,7 @@ void TObjEneDD::clear_global_flag_400() { model_render_flags = (model_render_fla
 
 void TObjEneDD::render_minimap_dot() {
     if (!(this->actorFlags & 0x40800)) {
-        minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+        minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 

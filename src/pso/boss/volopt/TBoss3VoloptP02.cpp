@@ -356,7 +356,7 @@ void TBoss3VoloptP02::run_task() {
             update_prev_position();
             copy_position();
             submit_cursor_candidate(this, -1);
-            minimap_render_dot(&position, -0x5DB4, 1, 0);
+            minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
             fade.update();
             clear_all_status_effects();
         }

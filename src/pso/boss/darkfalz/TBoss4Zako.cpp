@@ -199,7 +199,7 @@ void TBoss4Zako::run_task() {
                 collision->flags |= 1;
                 update_collisions();
                 submit_cursor_candidate(this, -1);
-                minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+                minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
             } else {
                 collision->flags &= ~1;
                 add_radar_scaled_marker(&body_center, 0xFF7F5126, 1, 1, 1.0f);
@@ -470,7 +470,7 @@ void TBoss4Uro::run_task() {
         if (is_not_sinking()) {
             update_collisions();
             submit_cursor_candidate(this, -1);
-            minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+            minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
         frame_count++;
     }
@@ -667,7 +667,7 @@ void TBoss4Bishi::run_task() {
         if (is_not_sinking()) {
             update_collisions();
             submit_cursor_candidate(this, -1);
-            minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+            minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
         frame_count++;
     }

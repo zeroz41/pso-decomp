@@ -171,7 +171,7 @@ void TBoss2Joint::run_task() {
         update_position_history();
         update_body_colliders();
         submit_default_cursor_candidate();
-        add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 1.2f);
+        add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
     }
 }
 

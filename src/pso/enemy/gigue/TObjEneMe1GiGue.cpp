@@ -283,7 +283,7 @@ void TObjEneMe1GiGue::run_task() {
     bodies[0].offset.y = 25.0f + flightHeight;
     if (!(behavior_flags & 0x40000)) {
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
     if (cameraShakeCooldown > 0) {
         cameraShakeCooldown--;

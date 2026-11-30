@@ -82,7 +82,7 @@ void TBoss8DragonPart::run_task() {
     this->update_body_colliders();
     this->update_position_history();
     this->submit_default_cursor_candidate();
-    add_radar_scaled_marker(&this->position, -0x5DB4, 1, 1, 2.0f);
+    add_radar_scaled_marker(&this->position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
     if (teammate_state == 0) {
         this->sub_tasks.run_tasks();
     }

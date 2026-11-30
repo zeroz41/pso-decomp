@@ -333,7 +333,7 @@ void TBoss3VoloptP01::update_state() {
         break;
     }
     submit_cursor_candidate(this, -1);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TBoss3VoloptP01::update_breakup() {
@@ -458,7 +458,7 @@ void TBoss3VoloptP01::run_state_machine() {
         break;
     }
     submit_cursor_candidate(this, -1);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 
@@ -613,7 +613,7 @@ void TBoss3VoloptP01::update_attack() {
         break;
     }
     submit_cursor_candidate(this, -1);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     if ((s32)state != -1) {
         last_state = state;
     }

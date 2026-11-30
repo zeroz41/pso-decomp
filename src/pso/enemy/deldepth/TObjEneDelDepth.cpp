@@ -257,8 +257,8 @@ void TObjEneDelDepth::run_task() {
     }
     motionController->update_animation_frame();
     this->clear_body_flag_if_untargetable();
-    if (this->action != 0xD) {
-        minimap_render_dot(&this->body_center, -0x5DB4, 1, 0);
+    if (this->action != 13) {
+        minimap_render_dot(&this->body_center, RADAR_ENEMY_COLOR, 1, 0);
     }
     update_ground_check();
 }

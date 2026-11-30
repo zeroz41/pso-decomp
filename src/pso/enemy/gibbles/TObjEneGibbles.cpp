@@ -653,7 +653,7 @@ void TObjEneGibbles::update_wander() {
     update_enemy_collision_flags();
     clear_actor_flags(0x200000);
     play_ground_contact_sound();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 
@@ -699,7 +699,7 @@ void TObjEneGibbles::state_appear() {
         this->status_flags |= 1;
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneGibbles::run_move_action() {
@@ -815,7 +815,7 @@ void TObjEneGibbles::update_death_sequence() {
         }
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneGibbles::state_chase_target() {
@@ -880,7 +880,7 @@ void TObjEneGibbles::state_chase_target() {
     this->check_object_collisions();
     check_enemy_body_collisions(this);
     this->update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 
@@ -1237,7 +1237,7 @@ void TObjEneGibbles::state_attack() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 
@@ -1301,7 +1301,7 @@ void TObjEneGibbles::state_punch() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 void TObjEneGibbles::state_jump_attack() {
@@ -1419,7 +1419,7 @@ void TObjEneGibbles::state_jump_attack() {
         submit_cursor_candidate(this, -1);
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma pop
@@ -1509,7 +1509,7 @@ void TObjEneGibbles::state_guard() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     this->actorFlags &= 0xFFDFFFFF;
 }
 
@@ -1578,7 +1578,7 @@ void TObjEneGibbles::update_action_state() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     this->actorFlags &= 0xFFDFFFFF;
 }

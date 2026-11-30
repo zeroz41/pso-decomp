@@ -27,6 +27,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -264,8 +265,8 @@ void TBoss3VoloptHiraisin::run_task() {
         }
         copy_position();
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
-        volopt_hiraisin_spin_node->ang[1] += 0x4000;
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
+        volopt_hiraisin_spin_node->ang[1] += ANGLE_DEGREES(90);
         clear_all_status_effects();
     }
 }

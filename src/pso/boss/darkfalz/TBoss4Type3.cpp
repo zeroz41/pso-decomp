@@ -266,9 +266,9 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     node = 0x10;
     prev_heading = 0;
     heading = 0;
-    capture_target = 0xFFFF;
-    captured_player = 0xFFFF;
-    radar_color = -0x5DB4;
+    capture_target = NO_ENTITY_ID;
+    captured_player = NO_ENTITY_ID;
+    radar_color = RADAR_ENEMY_COLOR;
     move_count = 0;
     captured_fade = 0.0f;
     rumble_timer = 0;
@@ -798,7 +798,7 @@ void TBoss4Type3::update_radar_markers() {
     f32 f;
     s32 n;
     s32 j;
-    col = 0xFFFFA24C;
+    col = RADAR_ENEMY_COLOR;
     id = captured_player;
     if (id != 0xFFFF) {
         if (id >= 4) return;

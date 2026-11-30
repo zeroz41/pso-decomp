@@ -276,7 +276,7 @@ void TObjEneSaver::update_entry_motion() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     actorFlags &= ~0x200000;
 }
@@ -314,7 +314,7 @@ void TObjEneSaver::update_knockback_state() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     actorFlags &= ~0x200000;
 }
@@ -395,7 +395,7 @@ void TObjEneSaver::state_defence() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     actorFlags &= ~0x200000;
 }
 #pragma pop
@@ -535,7 +535,7 @@ void TObjEneSaver::state_jump_attack() {
         }
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 // Mode 5: the "nail" attack (action 3, motion 8); the damage it deals refills guard_hp.
@@ -614,7 +614,7 @@ void TObjEneSaver::state_nail() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 
@@ -1163,7 +1163,7 @@ void TObjEneSaver::state_disappear() {
         state_flags |= 1;
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneSaver::run_move_action() {
@@ -1257,7 +1257,7 @@ void TObjEneSaver::state_appear() {
         state_flags |= 4;
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneSaver::update_move_toward_target() {
@@ -1301,7 +1301,7 @@ void TObjEneSaver::update_move_toward_target() {
         turn_toward_target();
         check_object_collisions();
         check_enemy_body_collisions(this);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         submit_cursor_candidate(this, -1);
     }
 }
@@ -1525,6 +1525,6 @@ void TObjEneSaver::state_attack() {
     step_angle_clamped(0);
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }

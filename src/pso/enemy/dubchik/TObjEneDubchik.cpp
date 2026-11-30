@@ -401,7 +401,7 @@ void TObjEneDubchik::run_task() {
     if (!test_actor_flags(0x04000000)) {
         submit_cursor_candidate(this, -1);
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneDubchik::run_synced_state_handler() {

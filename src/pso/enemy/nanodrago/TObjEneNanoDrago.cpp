@@ -283,7 +283,7 @@ void TObjEneNanoDrago::run_task() {
     bodies[0].offset.y = (f32) (15.0f + flightHeight);
     if (!(behavior_flags & 0x40000)) {
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
     cooldown = cameraShakeCooldown;
     if (cooldown > 0) {

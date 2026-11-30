@@ -361,7 +361,7 @@ void TObjEnePanBARA::run_task() {
             a.x *= s;
             a.z *= s;
             vec3_add_to(&a, &body_center);
-            minimap_render_dot(&a, -0x5DB4, 1, 0);
+            minimap_render_dot(&a, RADAR_ENEMY_COLOR, 1, 0);
             break;
         case 5:
             {
@@ -371,11 +371,11 @@ void TObjEnePanBARA::run_task() {
             b.x *= s;
             b.z *= s;
             vec3_add_to(&b, &rejoin_position);
-            minimap_render_dot(&b, -0x5DB4, 1, 0);
+            minimap_render_dot(&b, RADAR_ENEMY_COLOR, 1, 0);
             }
             break;
         default:
-            minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+            minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
             break;
         }
     }

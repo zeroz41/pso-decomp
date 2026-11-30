@@ -618,7 +618,7 @@ void TObjGrass::update_ai() {
         }
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 #pragma pop
@@ -664,7 +664,7 @@ void TObjGrass::update_move_forward() {
     apply_actor_gravity(this, (s32 *)(0), (0.0f));
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &position, 0, 0);
     play_effect_if_v2(-0x200);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::update_chase_target() {
@@ -721,7 +721,7 @@ void TObjGrass::update_chase_target() {
         }
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #define TBL grass_attack_params
@@ -909,7 +909,7 @@ void TObjGrass::update_swing_attack() {
     update_collisions();
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
     play_effect_if_v2(-0x200);
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma push
@@ -1089,7 +1089,7 @@ void TObjGrass::update_charge_attack() {
         break;
     }
     this->refresh_collision_body_centers();
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 
@@ -1174,7 +1174,7 @@ void TObjGrass::update_web_attack() {
     update_collisions();
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &position, 0, 0);
     play_effect_if_v2(-0x200);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_miss_reaction() {
@@ -1203,7 +1203,7 @@ void TObjGrass::update() {
         this->timer = (s16) this->resetTimer;
         this->referenceHp = (s16) this->hp;
     }
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_hit_reaction() {
@@ -1246,7 +1246,7 @@ void TObjGrass::update_hit_reaction() {
   }
   play_persistent_sound(remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
   play_effect_if_v2(-0x200);
-  minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+  minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_death_reaction() {

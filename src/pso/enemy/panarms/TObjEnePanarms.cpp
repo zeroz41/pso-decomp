@@ -335,7 +335,7 @@ void TObjEnePanarms::run_task() {
                 advance_animation();
             }
             if ((this->visible != 0 && this->state != 4) || this->state == 1) {
-                minimap_render_dot(&this->body_center, -0x5DB4, 1, 0);
+                minimap_render_dot(&this->body_center, RADAR_ENEMY_COLOR, 1, 0);
             }
         }
     }

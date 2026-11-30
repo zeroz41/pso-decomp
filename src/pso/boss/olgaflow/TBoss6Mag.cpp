@@ -181,7 +181,7 @@ void TBoss6Mag::run_task() {
         TBoss6Rock::break_rocks_in_radius(&position, 10.0f);
         marker_color = 0xFF7F5126;
         if (attackable != 0) {
-            marker_color = -0x5DB4;
+            marker_color = RADAR_ENEMY_COLOR;
         }
         add_radar_scaled_marker(&position, marker_color, 1, 1, 2.0f);
         decay_glow_and_calc_hp_ratio();

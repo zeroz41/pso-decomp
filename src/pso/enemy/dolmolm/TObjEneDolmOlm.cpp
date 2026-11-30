@@ -549,7 +549,7 @@ void TObjEneDolmOlm::update_retreat() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 #pragma pop
@@ -659,7 +659,7 @@ void TObjEneDolmOlm::update_special_attack() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 void TObjEneDolmOlm::run_idle_action() {

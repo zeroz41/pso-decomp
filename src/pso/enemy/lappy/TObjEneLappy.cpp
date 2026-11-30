@@ -857,7 +857,7 @@ void TObjEneLappy::run_task() {
     if (!test_actor_flags(0x06000000) && !(lappy_flags & 4)) {
         submit_cursor_candidate(this, -1);
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     if (lappy_flags & 0x40) {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
         if (actorFlags & 0x800000) {

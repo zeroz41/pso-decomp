@@ -105,7 +105,7 @@ void TBoss5GryphonTornado::run_task() {
         this->velocity.z *= 0.995f;
         this->position.x += this->velocity.x;
         this->position.z += this->velocity.z;
-        add_radar_scaled_marker(&this->position, -0x5DB4, 1, 1, 1.5f);
+        add_radar_scaled_marker(&this->position, RADAR_ENEMY_COLOR, 1, 1, 1.5f);
         play_persistent_sound(0x40032D05, this, &this->position, 0, 0);
         this->timer++;
         break;

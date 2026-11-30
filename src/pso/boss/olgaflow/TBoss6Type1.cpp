@@ -582,7 +582,7 @@ void TBoss6Type1::run_task() {
     update_parts_flags();
     update_collisions();
     submit_cursor_candidate(this, -1);
-    add_radar_scaled_marker(&this->node_points[1], -0x5DB4, 1, 1, 5.0f);
+    add_radar_scaled_marker(&this->node_points[1], RADAR_ENEMY_COLOR, 1, 1, 5.0f);
     update_action_camera();
     this->hit_flash += -0.06666667f;
     if (this->hit_flash < 0.0f) {

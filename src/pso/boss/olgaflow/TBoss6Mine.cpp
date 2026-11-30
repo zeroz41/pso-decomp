@@ -311,7 +311,7 @@ void TBoss6Mine::run_task() {
     }
     color = 0xFF7F5126;
     if (this->state == 2) {
-        color = 0xFFFFA24C;
+        color = RADAR_ENEMY_COLOR;
     }
     add_radar_scaled_marker(&this->position, color, 1, 1, 1.0f);
     update_facing_angles();

@@ -243,7 +243,7 @@ void TBoss3VoloptMonitor::run_task() {
     if (!test_actor_flags(0x800)) {
         copy_position();
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
     if (!(actorFlags & 0x800)) {
         if (--anim_timer <= 0) {

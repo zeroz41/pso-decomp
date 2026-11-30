@@ -866,7 +866,7 @@ void TBoss2DeRolLe::run_task() {
   update_body_colliders();
   backup_pos();
   submit_default_cursor_candidate();
-  add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 2.0f);
+  add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
   update_particle_ctrls();
   if (teammate_state == 0)
   {

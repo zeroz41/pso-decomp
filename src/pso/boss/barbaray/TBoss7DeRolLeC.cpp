@@ -907,7 +907,7 @@ void TBoss7DeRolLeC::update_body_colliders() {
 void TBoss7DeRolLeC::flee_if_disturbed() {
     if (bodies->flags & 1) {
         submit_default_cursor_candidate();
-        add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 2.0f);
+        add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
     }
 }
 

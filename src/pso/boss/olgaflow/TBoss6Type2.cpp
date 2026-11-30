@@ -713,7 +713,7 @@ void TBoss6Type2::run_task() {
     update_parts_flags();
     update_collisions();
     submit_cursor_candidate(this, -1);
-    add_radar_scaled_marker(&this->position, -0x5DB4, 1, 1, 4.0f);
+    add_radar_scaled_marker(&this->position, RADAR_ENEMY_COLOR, 1, 1, 4.0f);
     apply_rock_hits_to_players();
     update_camera();
     decay_glow_and_calc_hp_ratio();
