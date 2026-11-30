@@ -77,6 +77,7 @@
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include "pso/ui/font/TFontSmallLobby.h"
+#include "pso/ui/font/TFontPlayerStatusHelp.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/npc/TNpcPlayer.h"
@@ -667,7 +668,7 @@ void TObjPlayer::init_action_provider() {
     item_node_matrices = NULL;
     set_floor_index(0xF);
     set_floor(0xF);
-    lobby_label = 0;
+    lobby_label = NULL;
     lobby_marker = NULL;
     record_flags_hi = 0;
     controller_port = 0;
@@ -1029,7 +1030,7 @@ void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
 }
 
 void TObjPlayer::restore_state_on_area_entry() {
-  u32 lobby_font;
+  TFontPlayerStatusHelp *lobby_font;
   TItem *equipped_weapon;
   if (is_current_area_item_enabled())
   {
@@ -1052,11 +1053,11 @@ void TObjPlayer::restore_state_on_area_entry() {
   if (TFontSmallLobby::is_lobby_floor_15())
   {
     lobby_font = this->lobby_label;
-    if ((lobby_font != 0U) && reinterpret_cast<TObject *>(lobby_font)->check_value_equals(TFontSmallLobby_class_name))
+    if ((lobby_font != NULL) && lobby_font->check_value_equals(TFontSmallLobby_class_name))
     {
-      ((TObject *)(this->lobby_label))->queue_destruction();
+      this->lobby_label->queue_destruction();
     }
-    this->lobby_label = (uaddr)TFontSmallLobby::create(this->get_entity_id() & 0xFFFFu);
+    this->lobby_label = TFontSmallLobby::create(this->get_entity_id() & 0xFFFFu);
   }
   obj_clear_flag30_20000(this);
   if (this->is_locally_controlled())

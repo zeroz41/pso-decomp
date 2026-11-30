@@ -9,6 +9,7 @@ struct NJS_TEXLIST;
 struct PhotonBlastRequest;
 struct PhotonBlastRequestSlot;
 struct PhotonBlastRegistry;
+class TFontPlayerStatusHelp;
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/player/PlayerPadBinding.h"
@@ -286,7 +287,7 @@ struct TObjPlayer : public TObjChara {
     PhotonBlastGauge photon_blast_gauge;
     TPlyDispConfig action_palettes;
     TObject *death_fade; // the TDeathTintFade of a dying player
-    saddr lobby_label;  // the TFontSmallLobby name label on lobby floor 15
+    TFontPlayerStatusHelp *lobby_label;  // the TFontSmallLobby name label on lobby floor 15
     PlayerPadBinding pad_binding;
     PlayerScaleState scale_state;
     PlayerMoveSpeed move_speed;

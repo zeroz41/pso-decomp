@@ -84,7 +84,7 @@ char *build_status_text(s32 client_id) {
     return get_shared_text_buffer();
 }
 
-void *TFontSmallLobby::create(s32 id) {
+TFontPlayerStatusHelp *TFontSmallLobby::create(s32 id) {
     return new TFontPlayerStatusHelp(id);
 }
 
