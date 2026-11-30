@@ -212,12 +212,12 @@ void TWindowSubTechnique::update_selected_help(s16 technique) {
       if ((technique != 0x11) && (technique != 0xE))
       {
         cast_technique_level = player->technique_state.get_cast_technique_level(technique);
-        text_builder_append((const char *)((saddr) get_technique_description_text(0x13)));
+        text_builder_append(get_technique_description_text(0x13));
         text_builder_append_int(cast_technique_level + 1);
       }
       text_builder_append(get_help_text_string(0x2E));
       text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, 0xFFFF)->tp_cost);
-      text_builder_append((const char *)((saddr) get_technique_description_text(technique)));
+      text_builder_append(get_technique_description_text(technique));
       help_window->append_line(get_shared_text_buffer(), 0x82);
     }
   }
@@ -328,8 +328,8 @@ TWindowSubTechnique::TWindowSubTechnique(TWindowMainMenu *parent, s32 client) : 
     state = 0;
 }
 
-saddr get_technique_description_text(s32 technique) {
-    return (saddr)text_language_group_table[5][technique];
+const char *get_technique_description_text(s32 technique) {
+    return text_language_group_table[5][technique];
 }
 
 void TWindowMenu::show_selection_highlight() { menu_flags &= ~0x80; }
