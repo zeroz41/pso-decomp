@@ -47,14 +47,14 @@ public:
     s32 get_chunk_count();
     void set_directory_pointer();
     void set_header_pointer();
-    void store_capture_filename(saddr file);
+    void store_capture_filename(const char *file);
     void free_buffer();
     s32 alloc_buffer();
-    s32 open_stream(saddr file);
-    s32 init(saddr file);
+    s32 open_stream(const char *file);
+    s32 init(const char *file);
     void reset();
     void update_both();
-    s32 start_capture(saddr file);
+    s32 start_capture(const char *file);
     void set_mode(s32 v);
     s32 get_buffer_size();
     s32 has_resource_size();
