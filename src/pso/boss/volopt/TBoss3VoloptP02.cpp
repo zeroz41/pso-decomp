@@ -77,15 +77,15 @@ static s32 chain_node_ids_b[5] = {21, 24, 27, 30, 33};
 static s16 chain_node_ids[10] = {4, 7, 10, 13, 16, 20, 23, 26, 29, 32};
 static s16 volley_node_ids[4] = {0x2E, 0x2F, 0x30, 0x31};
 static TObjMotionAction action_entries[9] = {
-    {1, 0, 16, 0.7f, 0},
-    {1, 0, 16, 0.7f, 1},
-    {2, 0, 10, 0.8f, 4},
-    {2, 0, 4, 0.6f, 8},
-    {3, 4, 5, 0.5f, 0x10},
-    {2, 0, 11, 0.7f, 4},
-    {2, 0, 9, 0.8f, 4},
-    {2, 0, 1, 0.7f, 4},
-    {2, 0, 13, 0.6f, 1},
+    {MOTION_MODE_LOOP, 0, 16, 0.7f, 0},
+    {MOTION_MODE_LOOP, 0, 16, 0.7f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 4, 0.6f, 0x8},
+    {MOTION_MODE_ONCE, 4, 5, 0.5f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 9, 0.8f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 1, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 13, 0.6f, 0x1},
 };
 static EnemyMoveParams movement_params = {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}};
 static CollisionBody collision_bodies[5] = {
@@ -209,7 +209,7 @@ void TBoss3VoloptP02::init_params() {
     for (s32 j = 0; j < ARRAY_COUNT(ring_lines); j++) {
         ring_lines[j] = NULL;
     }
-    this->motion_flags &= ~1;
+    this->motion_flags &= ~MOTION_NO_BLEND;
     reset_visual_state();
     volopt_p02_id = entity_id;
     heal_emitter = NULL;

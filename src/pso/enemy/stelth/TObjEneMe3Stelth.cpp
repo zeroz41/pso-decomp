@@ -1000,7 +1000,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
         switch (this->state_step) {
         case 0:
             this->advance_animation();
-            if (this->motion_flags & 8) {
+            if (this->motion_flags & MOTION_BLEND_DONE) {
                 this->state_step = 1;
             }
             this->update_ground_contact();

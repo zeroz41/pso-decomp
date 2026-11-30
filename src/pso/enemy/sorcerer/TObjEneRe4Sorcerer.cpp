@@ -148,14 +148,14 @@ BmlResourceDescriptor bm_ene_re4_sorcerer_resource_descriptor = {
 };
 
 TObjMotionAction re4_sorcerer_action_params[8] = {
-    {1, 0, 7, 0.6f, 0},
-    {2, 2, 2, 0.6f, 0},
-    {1, 0, 0, 0.6f, ACTION_NO_BLEND_IN},
-    {3, 0, 1, 0.7f, 0},
-    {3, 0, 3, 0.5f, 0},
-    {3, 0, 4, 0.6f, 0},
-    {3, 0, 5, 0.5f, 0},
-    {2, 0, 6, 0.6f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_LOOP, 0, 7, 0.6f, 0},
+    {MOTION_MODE_CHAIN, 2, 2, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 0, 0.6f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_ONCE, 0, 1, 0.7f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 5, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 0, 6, 0.6f, ACTION_NO_BLEND_IN},
 };
 
 // inferred: re4_sorcerer_name, from the string it holds (the ctor stores it as the object's m_name).

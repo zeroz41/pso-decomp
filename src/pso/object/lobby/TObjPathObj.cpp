@@ -80,7 +80,7 @@ extern const PathProfile seabed_dolphin_path_profiles[5] = {
 // The dolphin's one action (MOTION_MODE_LOOP, motion 5 at 0.6 speed); inferred name: the action table of
 // seabed_dolphin_anim_binding, which load_seabed_dolphin hands to TObjNpcEnemy::register_animated_chunk.
 TObjMotionAction seabed_dolphin_actions[1] = {
-    {1, 0, 5, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 0.6f, 0},
 };
 extern const NpcAnimationBinding seabed_dolphin_anim_binding = { NULL, seabed_dolphin_actions, 0, 0, 1 };
 extern const EbiPathProfile jungle_ebi_path_profiles[3] = {

@@ -95,17 +95,17 @@ BmlResourceDescriptor bm_ene_df2_bringer_resource_descriptor = {
     "bm_ene_df2_bringer.bml", bm_ene_df2_bringer_model_names, bm_ene_df2_bringer_motion_names, 1, 11
 };
 TObjMotionAction bringer_motion_actions[11] = {
-    { 1, 0, 9, 0.8f, 0 },
-    { 1, 0, 10, 1.0f, 0 },
-    { 1, 0, 7, 1.0f, 0 },
-    { 3, 0, 4, 0.6f, 0 },
-    { 3, 0, 6, 0.6f, 0 },
-    { 3, 0, 0, 0.6f, 0 },
-    { 3, 0, 2, 0.7f, 0 },
-    { 3, 0, 5, 0.6f, 0 },
-    { 1, 0, 1, 0.6f, 0 },
-    { 3, 0, 8, 0.4f, 0 },
-    { 3, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 0.8f, 0 },
+    { MOTION_MODE_LOOP, 0, 10, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 7, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 0, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
 };
 
 

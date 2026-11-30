@@ -198,34 +198,34 @@ extern const DragonAttackParams boss8_dragon_fireball_impact_params = {1, 10.0f,
 extern const DragonAttackParams boss8_dragon_pillar_attack_params = {0, 10.0f, 0.0f, {10.0f, 1}};
 extern const s32 boss8_dragon_point_index_table[4] = {3, 4, 5, 6};
 TObjMotionAction boss8_dragon_motion_actions[28] = {
-    {1, 0, 11, 0.5f, 0},
-    {1, 0, 13, 0.5f, 0},
-    {3, 0, 10, 0.7f, 0},
-    {3, 0, 18, 0.9f, 0},
-    {3, 0, 3, 0.5f, 0},
-    {1, 0, 4, 0.4f, 0},
-    {3, 0, 5, 0.5f, 0},
-    {3, 0, 12, 0.5f, 0},
-    {2, 9, 8, 0.5f, 0},
-    {1, 0, 2, 0.3f, 0},
-    {3, 0, 9, 0.3f, 0},
-    {3, 0, 17, 0.6f, 0},
-    {3, 0, 16, 0.5f, 0},
-    {3, 0, 15, 0.5f, 0},
-    {3, 0, 14, 0.5f, 0},
-    {3, 0, 7, 1.0f, 0},
-    {1, 0, 19, 1.0f, 0},
-    {2, 14, 6, 1.0f, 0},
-    {2, 16, 20, 1.1f, 0},
-    {3, 0, 0, 0.5f, 0},
-    {1, 0, 25, 1.0f, 0},
-    {1, 0, 24, 0.5f, 0},
-    {2, 23, 23, 1.0f, 0},
-    {1, 0, 21, 1.0f, 0},
-    {2, 16, 22, 0.5f, 0x80000000},
-    {3, 0, 23, 1.0f, 0},
-    {3, 0, 1, 0.5f, 0x80000000},
-    {2, 8, 17, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 11, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 13, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 10, 0.7f, 0},
+    {MOTION_MODE_ONCE, 0, 18, 0.9f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 4, 0.4f, 0},
+    {MOTION_MODE_ONCE, 0, 5, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 12, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 9, 8, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 2, 0.3f, 0},
+    {MOTION_MODE_ONCE, 0, 9, 0.3f, 0},
+    {MOTION_MODE_ONCE, 0, 17, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 16, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 15, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 14, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 7, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 19, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 14, 6, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 16, 20, 1.1f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 25, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 24, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 23, 23, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 21, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 16, 22, 0.5f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_ONCE, 0, 23, 1.0f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.5f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_CHAIN, 8, 17, 0.6f, 0},
 };
 Vec boss8_dragon_follow_camera_target_offset = {0.0f, 19.8f, -5.0f};
 Vec boss8_dragon_follow_camera_eye_offset = {0.0f, 25.43f, 45.42f};
@@ -1957,7 +1957,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                 }
                 this->stateStep = 2;
                 this->impactAge = 0;
-            } else if (!(this->motion_flags & 4)) {
+            } else if (!(this->motion_flags & MOTION_BLENDING)) {
                 this->spawn_trap(0x4003AD0D);
                 direction_to_rotation_xz((u8 *)&breath_direction, &rot.x, &rot.z);
                 this->impactAge++;
@@ -4446,7 +4446,7 @@ void TBoss8Dragon::update_movement() {
     f32 v;
     scale = 0.8f + boss8_dragon_behavior_params[0]->values[4];
     iscale = (s32) (320.0f * scale);
-    if (this->motion_flags & 4) {
+    if (this->motion_flags & MOTION_BLENDING) {
         this->play_speed = 0.125f * scale;
     } else {
         this->play_speed = 0.6f * scale;

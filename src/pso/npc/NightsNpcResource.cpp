@@ -24,8 +24,8 @@ BmlResourceDescriptor nights_npc_resource_descriptor = { "bm_ene_npc_nights.bml"
 
 // The action table both nights NPC bindings point at (motion 0 fly, motion 1 uki).
 static TObjMotionAction nights_npc_actions[2] = {
-    { 1, 0, 0, 0.6f, 0 },
-    { 1, 0, 1, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 0.7f, 0 },
 };
 
 

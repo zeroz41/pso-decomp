@@ -137,16 +137,16 @@ BmlResourceDescriptor lappy_ap_xs_bml_descriptor = {
     "bm_ene_lappy_ap_xs.bml", lappy_ap_xs_model_names, lappy_ap_xs_motion_names, 2, 10,
 };
 TObjMotionAction lappy_motion_actions[10] = {
-    {1, 0, 6, 0.9f, 0},
-    {1, 1, 5, 0.7f, 0},
-    {2, 3, 8, 0.7f, 0},
-    {1, 3, 9, 1.8f, 1},
-    {1, 4, 3, 1.2f, 1},
-    {2, 1, 0, 1.0f, 4},
-    {2, 1, 1, 1.0f, 8},
-    {3, 6, 2, 0.6f, 0x10},
-    {2, 4, 4, 0.9f, 1},
-    {2, 4, 7, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 6, 0.9f, 0},
+    {MOTION_MODE_LOOP, 1, 5, 0.7f, 0},
+    {MOTION_MODE_CHAIN, 3, 8, 0.7f, 0},
+    {MOTION_MODE_LOOP, 3, 9, 1.8f, 0x1},
+    {MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1},
+    {MOTION_MODE_CHAIN, 1, 0, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 1, 1, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1},
+    {MOTION_MODE_CHAIN, 4, 7, 0.5f, 0},
 };
 const char *lappy_variant_names[3] = {
     "RAG-LAPPY", "AL-LAPPY", rappy_variant_na_name,

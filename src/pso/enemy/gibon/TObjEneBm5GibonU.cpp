@@ -783,7 +783,7 @@ void TObjEneBm5GibonU::hurt_state(s32 msg) {
         this->set_active();
         break;
     case 3:
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             switch (this->next_mode) {
             case 12:
                 this->transition_enemy_state(14);
@@ -1801,7 +1801,7 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         break;
     case 0:
         this->advance_animation();
-        if (!(this->motion_flags & 4)) {
+        if (!(this->motion_flags & MOTION_BLENDING)) {
             play_jump_footsteps();
             if (this->is_passing_frame(8.0f)) {
                 play_sound_effect(this->remap_sound_for_area(0x3A828), &this->position, 0, 0);

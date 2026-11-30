@@ -27,7 +27,7 @@ const char *bm_fs_obj_mekatombo_motion_names[2] = { "fs_obj_mekatombo.njm", NULL
 BmlResourceDescriptor bm_fs_obj_mekatombo_resource_descriptor = {
     "bm_fs_obj_mekatombo.bml", bm_fs_obj_mekatombo_model_names, bm_fs_obj_mekatombo_motion_names, 1, 1
 };
-TObjMotionAction dragonfly_machine_motion_actions[1] = { { 1, 0, 0, 1.0f, 0 } };
+TObjMotionAction dragonfly_machine_motion_actions[1] = { { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 } };
 
 const char *TODragonflyMachine01::class_name = "TODragonflyMachine01";
 const NpcAnimationBinding dragonfly_machine_attack_effect_params = {

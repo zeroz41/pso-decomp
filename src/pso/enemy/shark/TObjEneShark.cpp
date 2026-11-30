@@ -390,17 +390,17 @@ BmlResourceDescriptor bm_ene_bm1_shark_resource_descriptor = {
     bm_ene_bm1_shark_bml_filename, bm_ene_bm1_shark_model_names, bm_ene_bm1_shark_motion_names, 3, 12,
 };
 TObjMotionAction shark_action_table[11] = {
-    { 1, 0, 9, 0.6f, 0x1 },
-    { 2, 0, 7, 0.6f, 0x20 },
-    { 1, 2, 11, 1.0f, 0x1 },
-    { 2, 0, 1, 1.0f, 0x4 },
-    { 2, 0, 2, 1.0f, 0x4 },
-    { 1, 0, 8, 1.0f, 0x1 },
-    { 2, 0, 3, 1.0f, 0x8 },
-    { 2, 0, 10, 0.8f, 0x20 },
-    { 3, 0, 5, 0.6f, 0x10 },
-    { 3, 0, 4, 0.6f, 0x10 },
-    { 2, 0, 6, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 2, 11, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4 },
+    { MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x8 },
+    { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20 },
 };
 // Per-subtype movement parameters the ctor points movementParameters at.
 EnemyMoveParams shark_movement_params[3] = {

@@ -97,14 +97,14 @@ BmlResourceDescriptor bm_ene_gyaranzo_resource_descriptor = {
 const char *gyaranzo_class_name = "TObjEneGyaranzo";
 
 TObjMotionAction gyaranzo_action_table[8] = {
-    {2, 0, 4, 0.7f, 0},
-    {2, 5, 5, 0.7f, 1},
-    {2, 0, 0, 1.0f, 4},
-    {2, 0, 2, 0.8f, 8},
-    {3, 4, 3, 1.0f, 0x10},
-    {1, 5, 6, 0.7f, 1},
-    {2, 0, 7, 0.8f, 1},
-    {2, 0, 1, 1.0f, 8},
+    {MOTION_MODE_CHAIN, 0, 4, 0.7f, 0},
+    {MOTION_MODE_CHAIN, 5, 5, 0.7f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 0, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8},
+    {MOTION_MODE_ONCE, 4, 3, 1.0f, 0x10},
+    {MOTION_MODE_LOOP, 5, 6, 0.7f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x8},
 };
 
 EnemyMoveParams gyaranzo_move_params = {

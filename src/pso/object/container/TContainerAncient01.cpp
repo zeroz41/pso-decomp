@@ -77,9 +77,9 @@ CollisionBody container_ancient01_collision_body_parts = {
 };
 
 TObjMotionAction container_ancient01_anim_table[3] = {
-    {1, 0, 0, 1.0f, 1},
-    {1, 0, 0, 6.0f, 1},
-    {2, 0, 1, 1.0f, 4},
+    {MOTION_MODE_LOOP, 0, 0, 1.0f, 0x1},
+    {MOTION_MODE_LOOP, 0, 0, 6.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4},
 };
 
 // The constructors install these names (TObject::m_name).

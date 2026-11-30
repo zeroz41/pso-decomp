@@ -507,7 +507,7 @@ void TObjPlayer::send_6x58_lobby_animation() {
 void TObjPlayer::lobby_animation_phase8_nop() {  }
 
 void TObjPlayer::update_if_flagged() {
-    if ((get_flag() == 0) && (this->motion_flags & 0x10)) {
+    if ((get_flag() == 0) && (this->motion_flags & MOTION_HELD)) {
         update_position_from_target();
     }
 }
@@ -1455,7 +1455,7 @@ void TObjPlayer::update_action_render() {
     this->frame = (f32) (this->frame_count - 1.0f);
     draw(this->frame);
     pause_motion();
-    this->motion_flags = (s32) (this->motion_flags & 0xFFFFFFDF);
+    this->motion_flags = (s32) (this->motion_flags & ~MOTION_ENDED);
 }
 
 void TObjPlayer::restart_death_pose() {
@@ -1486,7 +1486,7 @@ void TObjPlayer::exit_death_state() {
 }
 
 void TObjPlayer::update_death_pose() {
-    if (test_motion_flags(0x20) && ((s16) this->requested_action == (s16) this->current_action)) {
+    if (test_motion_flags(MOTION_ENDED) && ((s16) this->requested_action == (s16) this->current_action)) {
         this->restart_death_pose();
     }
     death_sink.add_progress(0.002f);
@@ -1676,7 +1676,7 @@ void TObjPlayer::update_fall_reaction() {
                 this->play_sound_if_on_floor(0x40009E14);
             }
         }
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->phase = 1;
             this->frame_timer = 30.0f;
         }
@@ -1773,13 +1773,13 @@ void TObjPlayer::fall_reaction_phase8_nop() {  }
 void TObjPlayer::complete_fall_reaction() {
     switch (this->phase) {
     case 1:
-        if (((s16) this->requested_action == this->get_action_animation()) && (this->motion_flags & 0x10) && this->test_actor_flags(0x800)) {
+        if (((s16) this->requested_action == this->get_action_animation()) && (this->motion_flags & MOTION_HELD) && this->test_actor_flags(0x800)) {
             death_flags.set(1);
             run_action_state_phase(15, 5);
         }
         break;
     case 2:
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->protection.set_frames((saddr)get_getup_protection_ticks());
             update_position_from_target();
         }
@@ -1890,7 +1890,7 @@ void TObjPlayer::send_6x4B_hurt_reaction() {
 void TObjPlayer::hurt_phase8_nop() {  }
 
 void TObjPlayer::complete_hurt_reaction() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         if (this->test_actor_flags(0x800)) {
             death_flags.clear(1);
             run_action_state_phase(15, 5);
@@ -1966,7 +1966,7 @@ void TObjPlayer::send_6x51_set_player_angle() {
 void TObjPlayer::action11_phase8_nop() {  }
 
 void TObjPlayer::follow_target_if_motion_held() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         update_position_from_target();
     }
 }
@@ -2053,7 +2053,7 @@ void TObjPlayer::send_6x50_switch_interaction() {
 void TObjPlayer::switch_interaction_phase8_nop() {  }
 
 void TObjPlayer::update_if_flag_set() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         update_position_from_target();
     }
 }
@@ -2161,7 +2161,7 @@ void TObjPlayer::send_object_id_packet() {
 void TObjPlayer::guard_reaction_phase8_nop() {  }
 
 void TObjPlayer::complete_guard_reaction() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         if (this->test_actor_flags(0x800)) {
             death_flags.clear(1);
             run_action_state_phase(15, 5);
@@ -2374,7 +2374,7 @@ s32 TObjPlayer::check_conditions(s16 blast) {
 
 void TObjPlayer::exit_photon_blast_action() {
     TLockOnCursor *lock_on_cursor;
-    this->motion_flags &= ~0x40;
+    this->motion_flags &= ~MOTION_PAUSED;
     this->clear_state_flags(0x80);
     this->clear_actor_flags((u32)(0x400000));
     lock_on_cursor = this->lock_on_cursor;
@@ -2557,7 +2557,7 @@ void TObjPlayer::update_band_state() {
 }
 
 void TObjPlayer::update_target_approach() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         update_position_from_target();
         return;
     }
@@ -2792,7 +2792,7 @@ s32 TObjPlayer::can_start_technique(s32 tech) {
 }
 
 void TObjPlayer::exit_technique_cast() {
-    this->motion_flags &= ~0x40;
+    this->motion_flags &= ~MOTION_PAUSED;
     clear_state_flags(0x80);
     clear_actor_flags(0x400000);
     resume_motion();
@@ -2820,7 +2820,7 @@ void TObjPlayer::update_technique_cast() {
         break;
     case 1:
         if (!this->test_motion_blending()) {
-            this->motion_flags = (s32) (this->motion_flags | 0x40);
+            this->motion_flags = (s32) (this->motion_flags | MOTION_PAUSED);
             this->frame = (f32) (this->frame + technique_state.get_charge_step());
             if (technique_state.get_charge_step() > 0.0f) {
                 if (this->frame >= 0.2f) {
@@ -2833,7 +2833,7 @@ void TObjPlayer::update_technique_cast() {
         technique_state.decrement_state();
         if (technique_state.get_state() < 0) {
             this->phase = 2;
-            this->motion_flags = (s32) (this->motion_flags & 0xFFFFFFBF);
+            this->motion_flags = (s32) (this->motion_flags & ~MOTION_PAUSED);
         }
         break;
     case 2:
@@ -3118,7 +3118,7 @@ void TObjPlayer::finish_attack_stage3() {
         if (this->is_anim_finished()) {
             run_action_state_phase(1, 5);
         }
-    } else if (this->motion_flags & 0x10) {
+    } else if (this->motion_flags & MOTION_HELD) {
         if (this->attack_state.get_flags()->test_flags_any(1)) {
             this->phase = 4;
             this->requested_action = this->get_idle_animation();
@@ -3241,7 +3241,7 @@ void TObjPlayer::finish_attack_stage2() {
         if (is_anim_finished()) {
             run_action_state_phase(1, 5);
         }
-    } else if ((this->motion_flags & 0x10) &&
+    } else if ((this->motion_flags & MOTION_HELD) &&
                this->attack_state.get_flags()->test_flags_any(1)) {
         switch (attack_state.get_validated_attack_stage()) {
         case 0:
@@ -3529,7 +3529,7 @@ void TObjPlayer::update_by_state() {
 
     switch (this->get_handle_value()) {
     case 0:
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->attack_state.end_swing();
         }
         return;
@@ -3537,7 +3537,7 @@ void TObjPlayer::update_by_state() {
         this->attack_state.tick_burst_recovery();
         return;
     default:
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->attack_state.tick_recovery_timer();
         }
         break;
@@ -3548,7 +3548,7 @@ void TObjPlayer::apply_movement_if_ready() {
     s16 handle_value;
 
     handle_value = this->get_handle_value();
-    if ((handle_value != 0x11) && ((handle_value >= 0x11) || (handle_value >= 0xA) || (handle_value < 6)) && !this->test_motion_blending() && ((s16) this->requested_action == (s16) this->current_action) && (this->action_flags & 0x20000000) && !this->is_motion_paused()) {
+    if ((handle_value != 0x11) && ((handle_value >= 0x11) || (handle_value >= 0xA) || (handle_value < 6)) && !this->test_motion_blending() && ((s16) this->requested_action == (s16) this->current_action) && (this->action_flags & ACTION_INTERPOLATE) && !this->is_motion_paused()) {
         if (0.0f > get_root_motion_step(&this->velocity.x, &this->velocity.z)) {
             clear_velocity();
         }
@@ -3578,7 +3578,7 @@ void TObjPlayer::update_anim_action() {
                     this->attack_state.get_flags()->set(8);
                     this->attack_state.register_strike(this);
                     pause_motion();
-                    this->motion_flags = (s32) (this->motion_flags | 0x10);
+                    this->motion_flags = (s32) (this->motion_flags | MOTION_HELD);
                 }
             }
         }
@@ -3687,7 +3687,7 @@ void TObjPlayer::finish_attack_stage1() {
         if (is_anim_finished()) {
             run_action_state_phase(1, 5);
         }
-    } else if ((this->motion_flags & 0x10) &&
+    } else if ((this->motion_flags & MOTION_HELD) &&
                this->attack_state.get_flags()->test_flags_any(1)) {
         switch (attack_state.get_validated_attack_stage()) {
         case 0:
@@ -3771,7 +3771,7 @@ s32 TObjPlayer::update_aim_target() {
     return 0;
 }
 
-void TObjPlayer::clear_override_speed_and_velocity() { clear_motion_flags((saddr)((void*)256)); clear_velocity(); }
+void TObjPlayer::clear_override_speed_and_velocity() { clear_motion_flags((saddr)((void*)MOTION_OVERRIDE_SPEED)); clear_velocity(); }
 
 void TObjPlayer::update_run_movement() {
     s32 ang;
@@ -4025,7 +4025,7 @@ void TObjPlayer::calc_movement_target(s32 angle, f32 *out_x, f32 *out_z) {
 }
 #pragma pop
 
-void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags((saddr)((void*)256)); }
+void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags((saddr)((void*)MOTION_OVERRIDE_SPEED)); }
 
 void TObjPlayer::update_walk_movement() {
     s32 ang;
@@ -5236,7 +5236,7 @@ int TObjPlayer::is_motion_paused() {
 }
 
 void TObjPlayer::set_action_flag() {
-    this->motion_flags |= 0x80;
+    this->motion_flags |= MOTION_KEEP_FRAME;
 }
 
 int PlayerActionProvider::get_alt_chair_sit_action() { return -1; }

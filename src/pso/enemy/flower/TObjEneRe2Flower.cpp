@@ -82,10 +82,10 @@ BmlResourceDescriptor re2_flower_resource_descriptor = {
 };
 
 TObjMotionAction re2_flower_animation_descriptors[8] = {
-    {3, 0, 0, 0.6f, 0}, {1, 0, 4, 0.3f, 0},
-    {1, 0, 5, 0.5f, 0}, {2, 2, 6, 0.6f, 0},
-    {3, 0, 1, 0.5f, 0}, {3, 0, 2, 0.5f, 0},
-    {1, 0, 3, 0.6f, 0}, {1, 0, 0, 2.0f, 0}
+    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0}, {MOTION_MODE_LOOP, 0, 4, 0.3f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 0.5f, 0}, {MOTION_MODE_CHAIN, 2, 6, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.5f, 0}, {MOTION_MODE_ONCE, 0, 2, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 3, 0.6f, 0}, {MOTION_MODE_LOOP, 0, 0, 2.0f, 0}
 };
 
 

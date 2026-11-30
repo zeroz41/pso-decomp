@@ -48,18 +48,18 @@ static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
 
 // The body's actions (TObjMotion::action_table, installed by the ctor).
 TObjMotionAction balclaw_body_actions[12] = {
-    {1, 0, 9, 0.8f, 0},
-    {1, 1, 9, 0.8f, 1},
-    {2, 0, 6, 0.5f, 4},
-    {2, 0, 7, 0.6f, 8},
-    {3, 4, 8, 0.5f, 0x10},
-    {1, 5, 5, 0.8f, 0},
-    {1, 5, 5, 0.8f, 1},
-    {2, 5, 0, 0.6f, 4},
-    {2, 5, 2, 0.7f, 8},
-    {3, 5, 3, 0.6f, 0x10},
-    {2, 5, 4, 0.5f, 1},
-    {2, 5, 1, 0.6f, 1},
+    {MOTION_MODE_LOOP, 0, 9, 0.8f, 0},
+    {MOTION_MODE_LOOP, 1, 9, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 6, 0.5f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x8},
+    {MOTION_MODE_ONCE, 4, 8, 0.5f, 0x10},
+    {MOTION_MODE_LOOP, 5, 5, 0.8f, 0},
+    {MOTION_MODE_LOOP, 5, 5, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 5, 0, 0.6f, 0x4},
+    {MOTION_MODE_CHAIN, 5, 2, 0.7f, 0x8},
+    {MOTION_MODE_ONCE, 5, 3, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 5, 4, 0.5f, 0x1},
+    {MOTION_MODE_CHAIN, 5, 1, 0.6f, 0x1},
 };
 
 // Movement rows; TObjEnemy::movementParameters points at one.

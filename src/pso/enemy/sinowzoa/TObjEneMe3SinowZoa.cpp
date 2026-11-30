@@ -130,19 +130,19 @@ BmlResourceDescriptor bm_ene_me3_zoa_low_resource_descriptor = {
 const char *me3_sinow_zoa_name = sinow_zoa_class_name;
 const char *me3_sinow_zoa_real_name = sinow_zoa_real_class_name;
 TObjMotionAction me3_sinow_zoa_animation_descriptors[13] = {
-    { 1, 0, 0, 0.5f, 0x80000000 },
-    { 3, 0, 1, 0.7f, 0x80000000 },
-    { 1, 0, 9, 0.5f, 0x80000000 },
-    { 3, 0, 2, 0.8f, 0x0 },
-    { 3, 0, 4, 0.4f, 0x0 },
-    { 3, 0, 5, 0.6f, 0x0 },
-    { 3, 0, 6, 0.7f, 0x0 },
-    { 3, 0, 7, 1.0f, 0x0 },
-    { 3, 0, 8, 1.0f, 0x0 },
-    { 1, 0, 9, 0.5f, 0x0 },
-    { 1, 0, 10, 1.1f, 0x0 },
-    { 3, 0, 3, 0.7f, 0x0 },
-    { 3, 0, 8, 1.0f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 0, 0.5f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_ONCE, 0, 1, 0.7f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_ONCE, 0, 2, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 7, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 10, 1.1f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 1.0f, 0 },
 };
 
 // load_resources (inferred): floor_resource_callbacks pairs it with free_resources.
@@ -1046,7 +1046,7 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
         switch ((u32)this->state_step) {
         case 0:
             this->advance_animation();
-            if (this->motion_flags & 8) {
+            if (this->motion_flags & MOTION_BLEND_DONE) {
                 this->state_step = 1;
             }
             this->update_ground_contact();

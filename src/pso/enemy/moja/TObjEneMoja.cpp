@@ -124,15 +124,15 @@ BmlResourceDescriptor moja_ultimate_bml_descriptor = { "bm_ene_bm2_moja_a.bml", 
 
 // The Moja's actions (TObjMotion::action_table).
 TObjMotionAction moja_motion_actions[9] = {
-    { 1, 0, 9, 0.5f, 0x1 },
-    { 2, 2, 6, 0.7f, 0x20 },
-    { 1, 0, 10, 0.6f, 0x1 },
-    { 2, 0, 8, 0.7f, 0x4 },
-    { 2, 0, 5, 0.4f, 0x4 },
-    { 2, 0, 7, 0.5f, 0x4 },
-    { 2, 0, 2, 0.8f, 0x8 },
-    { 3, 7, 4, 0.7f, 0x10 },
-    { 3, 7, 3, 0.7f, 0x10 }
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1 },
+    { MOTION_MODE_CHAIN, 2, 6, 0.7f, 0x20 },
+    { MOTION_MODE_LOOP, 0, 10, 0.6f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 8, 0.7f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 5, 0.4f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 7, 0.5f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
+    { MOTION_MODE_ONCE, 7, 4, 0.7f, 0x10 },
+    { MOTION_MODE_ONCE, 7, 3, 0.7f, 0x10 }
 };
 EnemyMoveParams moja_movement_params[2] = {
     { 250.0f, 0.75f, 0x400, { 0x1E0000, 0, 0, 0 } },

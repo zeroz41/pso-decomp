@@ -225,7 +225,7 @@ TObjMotionAction boss5_gryphon_action_table[27] = {
     { MOTION_MODE_ONCE, 0, 18, 0.4f, 0x16 },
     { MOTION_MODE_ONCE, 0, 13, 0.35f, 0 },
     { MOTION_MODE_ONCE, 0, 8, 0.65f, 0 },
-    { MOTION_MODE_ONCE, 0, 7, 1.0f, 0x80000000 },
+    { MOTION_MODE_ONCE, 0, 7, 1.0f, ACTION_NO_BLEND_IN },
     { MOTION_MODE_ONCE, 0, 16, 0.5f, 0 },
 };
 Vec boss5_gryphon_follow_camera_target_offset = {0.0f, 19.8f, -5.0f};

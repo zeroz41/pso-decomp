@@ -105,15 +105,15 @@ BmlResourceDescriptor gigue_low_bml_descriptor = {
 };
 
 TObjMotionAction gigue_enemy_param_table[9] = {
-    {2, 0, 4, 0.7f, 0},
-    {1, 1, 3, 0.7f, 1},
-    {2, 0, 2, 0.6f, 4},
-    {2, 7, 1, 0.6f, 4},
-    {2, 0, 0, 0.5f, 8},
-    {2, 7, 0, 0.5f, 8},
-    {2, 7, 3, 0.7f, 1},
-    {1, 7, 3, 0.7f, 1},
-    {2, 0, 3, 0.7f, 1},
+    {MOTION_MODE_CHAIN, 0, 4, 0.7f, 0},
+    {MOTION_MODE_LOOP, 1, 3, 0.7f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 2, 0.6f, 0x4},
+    {MOTION_MODE_CHAIN, 7, 1, 0.6f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x8},
+    {MOTION_MODE_CHAIN, 7, 0, 0.5f, 0x8},
+    {MOTION_MODE_CHAIN, 7, 3, 0.7f, 0x1},
+    {MOTION_MODE_LOOP, 7, 3, 0.7f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 3, 0.7f, 0x1},
 };
 
 EnemyMoveParams gigue_move_params = {

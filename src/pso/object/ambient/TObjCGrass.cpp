@@ -39,7 +39,7 @@ const char *bm_ene_cgrass_motion_names[2] = {"re1c_b_cgrass_base.njm", NULL};
 BmlResourceDescriptor bm_ene_cgrass_resource_descriptor = {
     "bm_ene_cgrass.bml", bm_ene_cgrass_model_names, bm_ene_cgrass_motion_names, 1, 1,
 };
-TObjMotionAction cgrass_action_desc[1] = {{1, 0, 0, 4.0f, 1}};
+TObjMotionAction cgrass_action_desc[1] = {{MOTION_MODE_LOOP, 0, 0, 4.0f, 0x1}};
 // inferred: the class name pointer the TObjCGrass constructor stores in the object's name field
 const char *c_grass_name = "TObjCGrass";
 const NpcAnimationBinding cgrass_anim_binding = {NULL, cgrass_action_desc, 0, 0, 1};

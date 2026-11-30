@@ -425,23 +425,23 @@ BmlResourceDescriptor bm_boss7_de_rol_le_c_resource_descriptor = {
 };
 
 TObjMotionAction de_rol_le_c_action_table[17] = {
-    {3, 0, 8, 0.7f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT},
-    {1, 0, 11, 0.6f, 0x0},
-    {1, 0, 9, 1.0f, 0x0},
-    {3, 0, 0, 0.4f, 0x0},
-    {2, 1, 10, 0.3f, 0x0},
-    {2, 1, 14, 0.5f, 0x0},
-    {2, 1, 12, 0.5f, 0x0},
-    {2, 9, 15, 0.28f, 0x0},
-    {2, 10, 13, 0.28f, 0x0},
-    {1, 0, 6, 2.0f, 0x0},
-    {1, 0, 5, 2.0f, 0x0},
-    {3, 0, 16, 0.6f, 0x0},
-    {2, 15, 2, 0.4f, 0x0},
-    {3, 0, 3, 0.3f, 0x0},
-    {2, 1, 4, 0.4f, 0x0},
-    {1, 0, 1, 0.5f, 0x0},
-    {3, 0, 7, 0.7f, 0x0},
+    {MOTION_MODE_ONCE, 0, 8, 0.7f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT},
+    {MOTION_MODE_LOOP, 0, 11, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.4f, 0},
+    {MOTION_MODE_CHAIN, 1, 10, 0.3f, 0},
+    {MOTION_MODE_CHAIN, 1, 14, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 1, 12, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 9, 15, 0.28f, 0},
+    {MOTION_MODE_CHAIN, 10, 13, 0.28f, 0},
+    {MOTION_MODE_LOOP, 0, 6, 2.0f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 2.0f, 0},
+    {MOTION_MODE_ONCE, 0, 16, 0.6f, 0},
+    {MOTION_MODE_CHAIN, 15, 2, 0.4f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.3f, 0},
+    {MOTION_MODE_CHAIN, 1, 4, 0.4f, 0},
+    {MOTION_MODE_LOOP, 0, 1, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 7, 0.7f, 0},
 };
 
 s32 particle_pos_index_table[3] = {0, 5, 9};
@@ -1865,7 +1865,7 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
         break;
     case 0:
         advance_animation();
-        if (!(motion_flags & 4)) {
+        if (!(motion_flags & MOTION_BLENDING)) {
             play_speed -= 0.03f;
             if (play_speed < 0.6f) {
                 play_speed = 0.6f;
@@ -2152,7 +2152,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
         switch (state_step) {
         case 0:
             advance_animation();
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 state_step = 1;
             }
             break;
@@ -2344,7 +2344,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
             position.z += state_floats[2];
             break;
         case 1:
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 state_step = 2;
             }
             break;
@@ -2526,7 +2526,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
             }
             break;
         case 1:
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 state_step = 2;
             }
             break;
@@ -2893,7 +2893,7 @@ void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index
         advance_animation();
         switch (state_ints[0]) {
         case 0:
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 spawn_photon_pad(state_step, photon_pad_level);
                 state_ints[0] = 1;
                 return;
@@ -3332,7 +3332,7 @@ void TBoss7DeRolLeC::handle_crawfish_drain_state(u32 event) {
     switch (event) {
     case 4:
         state_step = play_mode;
-        play_mode = 1;
+        play_mode = MOTION_MODE_LOOP;
         return;
     case 0:
         advance_animation();

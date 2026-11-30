@@ -60,7 +60,7 @@ void TObjEneMe1GiGueBarrier::run_task() {
     timer = timer - 1;
     switch (phase) {
     case 0:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             phase = 1;
             requested_action = 1;
             if (get_current_floor_area() == AREA_TOWER) {
@@ -71,7 +71,7 @@ void TObjEneMe1GiGueBarrier::run_task() {
         }
         break;
     case 2:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             queue_destruction();
         }
         break;

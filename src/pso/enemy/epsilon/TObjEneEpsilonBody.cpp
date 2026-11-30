@@ -66,8 +66,8 @@ Vec epsilon_body_debug_line_points[2];
 
 // The body's action table, movement parameters and collision bodies.
 TObjMotionAction epsilon_body_action_table[2] = {
-    {1, 0, 0, 0.3f, 0},
-    {1, 1, 1, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 0, 0.3f, 0},
+    {MOTION_MODE_LOOP, 1, 1, 0.6f, 0},
 };
 EnemyMoveParams epsilon_body_movement_params = {
     150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 },

@@ -111,19 +111,19 @@ const char *dolmolm_low_motion_names[10] = {
 };
 BmlResourceDescriptor dolmolm_low_resource_descriptor = { bm_ene_abgc01_wola_body_low_bml_filename, dolmolm_low_model_names, dolmolm_low_motion_names, 2, 9 };
 TObjMotionAction dolm_olm_param_table[13] = {
-    {1, 0, 5, 0.8f, 1},
-    {1, 0, 6, 0.6f, 0x20},
-    {1, 2, 8, 0.8f, 1},
-    {2, 0, 0, 0.8f, 4},
-    {2, 0, 1, 0.8f, 4},
-    {1, 0, 8, 0.8f, 1},
-    {2, 0, 2, 0.8f, 8},
-    {2, 0, 7, 0.8f, 0x20},
-    {3, 0, 3, 0.7f, 0x10},
-    {3, 0, 3, 0.7f, 0x10},
-    {2, 0, 5, 0.8f, 0x20},
-    {1, 0, 5, 0.8f, 0x20},
-    {2, 0, 4, 0.8f, 4},
+    {MOTION_MODE_LOOP, 0, 5, 0.8f, 0x1},
+    {MOTION_MODE_LOOP, 0, 6, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 2, 8, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 0, 0.8f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x4},
+    {MOTION_MODE_LOOP, 0, 8, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x20},
+    {MOTION_MODE_ONCE, 0, 3, 0.7f, 0x10},
+    {MOTION_MODE_ONCE, 0, 3, 0.7f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0x20},
+    {MOTION_MODE_LOOP, 0, 5, 0.8f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 4, 0.8f, 0x4},
 };
 EnemyMoveParams dolmolm_movement_params[2] = {
     {225.0f, 0.75f, 0x400, {0, 0x1E0000, 1, 0}},

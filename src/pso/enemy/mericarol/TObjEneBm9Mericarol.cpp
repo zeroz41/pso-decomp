@@ -120,15 +120,15 @@ BmlResourceDescriptor mericarol_low_bml_descriptor = {
 };
 
 TObjMotionAction mericarol_motion_actions[9] = {
-    { 3, 0, 3, 0.6f, 0 },
-    { 1, 0, 5, 1.0f, 0 },
-    { 1, 0, 6, 0.5f, 0 },
-    { 1, 0, 5, 0.5f, 0 },
-    { 2, 3, 7, 0.7f, 0 },
-    { 3, 0, 1, 0.8f, 0 },
-    { 3, 0, 2, 0.5f, 0 },
-    { 1, 0, 4, 0.6f, 0 },
-    { 1, 0, 0, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 6, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 3, 7, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 0.7f, 0 },
 };
 
 static const NpcAnimationBinding mericarol_animation_binding = { NULL, mericarol_motion_actions, 3, 1, 9 };

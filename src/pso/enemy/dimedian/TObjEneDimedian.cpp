@@ -343,17 +343,17 @@ BmlResourceDescriptor dimedian_resource_descriptor = {
     dimedian_bml_filename, dimedian_model_name_table, dimedian_motion_name_table, 3, 12,
 };
 TObjMotionAction dimedian_action_table[11] = {
-    {1, 0, 9, 0.6f, 1},
-    {2, 0, 7, 0.6f, 0x20},
-    {1, 2, 0xB, 1.0f, 1},
-    {2, 0, 1, 1.0f, 4},
-    {2, 0, 2, 1.0f, 4},
-    {1, 0, 8, 1.0f, 1},
-    {2, 0, 3, 1.0f, 8},
-    {2, 0, 0xA, 0.8f, 0x20},
-    {3, 0, 5, 0.6f, 0x10},
-    {3, 0, 4, 0.6f, 0x10},
-    {2, 0, 6, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 2, 11, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4},
+    {MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20},
+    {MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20},
 };
 EnemyMoveParams dimedian_movement_params[3] = {
     {225.0f, 0.75f, 0x400, {0, 0x1E0000, 1, 0}},

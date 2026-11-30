@@ -58,12 +58,12 @@ BmlResourceDescriptor bm_boss7_crawfish_resource_descriptor = {
 };
 // The action table the ctor installs (name inferred).
 TObjMotionAction crawfish_action_table[6] = {
-    { 2, 3, 0, 0.6f, 0x0 },
-    { 3, 0, 1, 0.6f, 0x0 },
-    { 2, 5, 2, 0.7f, 0x0 },
-    { 1, 0, 3, 0.6f, 0x0 },
-    { 3, 0, 4, 0.6f, 0x0 },
-    { 1, 0, 5, 1.9f, 0x0 },
+    { MOTION_MODE_CHAIN, 3, 0, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_CHAIN, 5, 2, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
 };
 const char *TBoss7Crawfish::class_name = "TBoss7Crawfish";
 const CollisionBody crawfish_collision_body_desc = {{0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};

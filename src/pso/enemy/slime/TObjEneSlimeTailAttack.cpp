@@ -1076,7 +1076,7 @@ void TObjEneSlimeOne::update_tick() {
     if (!(timer & 3)) {
         spawn_particle_effect(&body_center, 224);
     }
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         if (this->is_timer_active()) {
             this->set_state(7);
             return;
@@ -1096,7 +1096,7 @@ void TObjEneSlimeOne::init_split_effect() {
 }
 
 void TObjEneSlimeOne::update_damage() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         this->set_state(5);
     }
 }
@@ -1442,7 +1442,7 @@ void TObjEneSlimeTailAttack::run_task() {
     if (active != 0) {
         apply_tail_hits();
         advance_animation();
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             queue_destruction();
             return;
         }

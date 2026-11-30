@@ -75,25 +75,25 @@ BmlResourceDescriptor bm_ene_bm5_wolf_resource_descriptor = {
 };
 
 TObjMotionAction wolf_action_table[19] = {
-    { 1, 0, 12, 0.8f, 0x0 },
-    { 1, 0, 13, 1.0f, 0x0 },
-    { 1, 0, 9, 1.0f, 0x0 },
-    { 1, 0, 9, 1.0f, 0x0 },
-    { 3, 0, 10, 0.5f, 0x0 },
-    { 3, 0, 11, 0.5f, 0x0 },
-    { 3, 0, 0, 1.0f, 0x0 },
-    { 2, 8, 1, 1.5f, 0x0 },
-    { 3, 0, 6, 0.5f, 0x0 },
-    { 2, 10, 2, 1.5f, 0x0 },
-    { 3, 0, 7, 0.5f, 0x0 },
-    { 3, 0, 4, 0.4f, 0x0 },
-    { 3, 0, 5, 1.5f, 0x0 },
-    { 3, 0, 3, 0.8f, 0x0 },
-    { 3, 0, 1, 1.0f, 0x0 },
-    { 3, 0, 2, 1.0f, 0x0 },
-    { 2, 11, 11, 0.5f, 0x0 },
-    { 3, 0, 5, 1.0f, 0x0 },
-    { 3, 0, 9, 1.0f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 12, 0.8f, 0 },
+    { MOTION_MODE_LOOP, 0, 13, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 10, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 11, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_CHAIN, 8, 1, 1.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 10, 2, 1.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 7, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 1.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 1.0f, 0 },
+    { MOTION_MODE_CHAIN, 11, 11, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 9, 1.0f, 0 },
 };
 
 const char *bm5_wolf_class_name = "TObjEneBm5Wolf";
@@ -810,7 +810,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
         break;
     case 0:
         this->advance_animation();
-        if (!(this->motion_flags & 4)) {
+        if (!(this->motion_flags & MOTION_BLENDING)) {
             if (this->is_passing_frame(5.0f) ||
                 this->is_passing_frame(30.0f)) {
                 spawn_particle_effect(&this->position, 243);

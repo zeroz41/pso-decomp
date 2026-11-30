@@ -99,14 +99,14 @@ BmlResourceDescriptor bm_ene_grass_resource_descriptor = {
     "bm_ene_grass.bml", bm_ene_grass_model_names, bm_ene_grass_motion_names, 1, 8,
 };
 TObjMotionAction grass_grass_type_param_table[8] = {
-    {1, 0, 6, 0.7f, 1},
-    {1, 1, 7, 1.3f, 1},
-    {2, 0, 2, 0.7f, 4},
-    {2, 0, 4, 0.7f, 4},
-    {2, 0, 5, 0.7f, 4},
-    {2, 0, 0, 0.6f, 8},
-    {3, 5, 1, 0.4f, 0x10},
-    {2, 1, 3, 0.5f, 0x20},
+    {MOTION_MODE_LOOP, 0, 6, 0.7f, 0x1},
+    {MOTION_MODE_LOOP, 1, 7, 1.3f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 2, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 4, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 5, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 0, 0.6f, 0x8},
+    {MOTION_MODE_ONCE, 5, 1, 0.4f, 0x10},
+    {MOTION_MODE_CHAIN, 1, 3, 0.5f, 0x20},
 };
 EnemyMoveParams grass_movement_params[1] = {
     {400.0f, 0.75f, 0x100, {0x1E0000, 0, 1, 0}},

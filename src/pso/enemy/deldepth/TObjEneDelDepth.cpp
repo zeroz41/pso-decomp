@@ -92,14 +92,14 @@ static CollisionBody TObjEneDelDepth_collision_body_parts[] = {
     {{0.0f, 15.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f}
 };
 static TObjMotionAction deldepth_motion_actions[] = {
-    {1, 0, 11, 0.5f, 0},
-    {2, 0, 5, 0.8f, 0},
-    {3, 0, 6, 0.8f, 0},
-    {3, 0, 11, 0.5f, 0},
-    {3, 0, 9, 0.8f, 0},
-    {3, 0, 10, 0.7f, 0}
+    {MOTION_MODE_LOOP, 0, 11, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 6, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 11, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 9, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 10, 0.7f, 0}
 };
-static TObjMotionAction deldepth_motion_actions_b[] = {{1, 0, 0xB, 0.5f, 0}};
+static TObjMotionAction deldepth_motion_actions_b[] = {{MOTION_MODE_LOOP, 0, 11, 0.5f, 0}};
 
 const char *del_depth_name = "TObjEneDelDepth";
 // drawScale end points of the surfacing progress (0 = flat on the floor, 1 = full size).
@@ -863,7 +863,7 @@ void TObjEneDelDepth::init_state() {
 }
 
 void TObjEneDelDepth::update_state_flag() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         if (get_flag_bit4() != 0) {
             set_action_state(7);
             return;
@@ -892,7 +892,7 @@ void TObjEneDelDepth::update_ai_state() {
     s32 timer;
 
     if (this->motionController->get_type() < 6) {
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->set_action_state(5);
         }
     } else {

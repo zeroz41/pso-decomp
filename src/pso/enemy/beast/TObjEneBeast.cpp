@@ -268,18 +268,18 @@ BmlResourceDescriptor beast_resource_descriptor = {
 const char *beast_class_name = "TObjEneBeast";
 extern const char beast_a_bml_filename[25];
 TObjMotionAction beast_action_table[12] = {
-    {1, 0, 9, 0.6f, 1},
-    {2, 0, 7, 0.6f, 0x20},
-    {1, 2, 0xB, 0.5f, 1},
-    {2, 0, 1, 0.65f, 4},
-    {2, 0, 2, 0.85f, 4},
-    {1, 0, 8, 1.0f, 1},
-    {2, 0, 3, 1.5f, 8},
-    {2, 0, 0xA, 0.8f, 0x20},
-    {3, 0, 5, 0.6f, 0x10},
-    {3, 0, 4, 0.6f, 0x10},
-    {2, 0, 6, 0.6f, 0x20},
-    {2, 0, 0, 0.5f, 0x20},
+    {MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 2, 11, 0.5f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 0.65f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 2, 0.85f, 0x4},
+    {MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 3, 1.5f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20},
+    {MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x20},
 };
 EnemyMoveParams beast_movement_params[3] = {
     {225.0f, 0.4f, 0x400, {0, 0x1E0000, 1, 0}},

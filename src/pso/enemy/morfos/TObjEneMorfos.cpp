@@ -122,11 +122,11 @@ BmlResourceDescriptor bm_ene_morfos_low_resource_descriptor = {
     "bm_ene_morfos_low.bml", bm_ene_morfos_low_model_names, bm_ene_morfos_low_motion_names, 3, 6,
 };
 TObjMotionAction morfos_motion_param_table[5] = {
-    { 1, 0, 5, 0.5f, 0 },
-    { 3, 0, 1, 0.7f, 0 },
-    { 3, 0, 2, 0.7f, 0 },
-    { 3, 0, 3, 0.7f, 0 },
-    { 3, 0, 4, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.7f, 0 },
 };
 const char *morfos_class_name = "TObjEneMorfos";
 

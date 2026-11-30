@@ -114,17 +114,17 @@ BmlResourceDescriptor shinowa_mirage_resource_descriptor = {
 };
 
 TObjMotionAction shinowa_mirage_motion_param_table[11] = {
-    {1, 0, 7, 0.5f, ACTION_NO_BLEND_IN},
-    {3, 0, 0, 1.5f, ACTION_NO_BLEND_IN},
-    {3, 0, 1, 0.8f, 0},
-    {3, 0, 2, 0.6f, 0},
-    {3, 0, 3, 0.6f, 0},
-    {3, 0, 4, 0.7f, 0},
-    {3, 0, 5, 1.0f, 0},
-    {3, 0, 6, 0.7f, 0},
-    {1, 0, 8, 0.5f, 0},
-    {1, 0, 9, 0.5f, 0},
-    {3, 0, 6, 0.7f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_LOOP, 0, 7, 0.5f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_ONCE, 0, 0, 1.5f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_ONCE, 0, 1, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 4, 0.7f, 0},
+    {MOTION_MODE_ONCE, 0, 5, 1.0f, 0},
+    {MOTION_MODE_ONCE, 0, 6, 0.7f, 0},
+    {MOTION_MODE_LOOP, 0, 8, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 9, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 6, 0.7f, ACTION_NO_BLEND_IN},
 };
 
 const char *me3_shinowa_name = "TObjEneMe3Shinowa";
@@ -912,7 +912,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
         switch (this->state_step) {
         case 0:
             this->advance_animation();
-            if (this->motion_flags & 8) {
+            if (this->motion_flags & MOTION_BLEND_DONE) {
                 this->state_step = 1;
             }
             this->update_ground_contact();

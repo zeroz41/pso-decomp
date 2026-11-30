@@ -112,13 +112,13 @@ const NJS_ARGB canadin_formation_reset_vec4 = { 1.0f, 0.0f, 0.2f, 1.0f };
 const NJS_ARGB me1_canadin_map_core_default_vec4 = { 1.0f, 1.0f, 0.0f, 0.2f };
 const NJS_ARGB canadin_formation_fade_start_color = { 1.0f, 0.2f, 1.0f, 0.0f };
 TObjMotionAction canadin_action_table[7] = {
-    { 1, 0, 4, 0.2f, 0 },
-    { 1, 0, 5, 0.2f, 0 },
-    { 2, 1, 1, 0.5f, 0 },
-    { 2, 0, 0, 0.5f, 0 },
-    { 2, 0, 2, 0.7f, 0 },
-    { 2, 1, 3, 0.6f, 0 },
-    { 3, 0, 1, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 4, 0.2f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 0.2f, 0 },
+    { MOTION_MODE_CHAIN, 1, 1, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.7f, 0 },
+    { MOTION_MODE_CHAIN, 1, 3, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.5f, 0 },
 };
 const char *canadin_leader_fade_sequence_table[5] = {
     "ababaababaabbababbabbbbc",

@@ -111,17 +111,17 @@ BmlResourceDescriptor bm_ene_df1_saver_resource_descriptor = {
     bm_ene_df1_saver_model_names, bm_ene_df1_saver_motion_names, 1, 11,
 };
 TObjMotionAction saver_action_table[11] = {
-    {1, 0, 9, 1.0f, 1},
-    {1, 0, 10, 1.0f, 1},
-    {2, 0, 1, 1.0f, 4},
-    {2, 0, 8, 1.0f, 4},
-    {2, 0, 7, 0.7f, 4},
-    {1, 0, 6, 0.8f, 0x20},
-    {2, 7, 5, 1.0f, 8},
-    {2, 0, 0, 0.8f, 0x20},
-    {2, 0, 2, 1.0f, 8},
-    {3, 0, 4, 1.0f, 0x10},
-    {3, 0, 3, 1.0f, 0x10},
+    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0x1},
+    {MOTION_MODE_LOOP, 0, 10, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 8, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 7, 0.7f, 0x4},
+    {MOTION_MODE_LOOP, 0, 6, 0.8f, 0x20},
+    {MOTION_MODE_CHAIN, 7, 5, 1.0f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 0, 0.8f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 0, 4, 1.0f, 0x10},
+    {MOTION_MODE_ONCE, 0, 3, 1.0f, 0x10},
 };
 
 const char *saver_class_name = "TObjEneSaver";

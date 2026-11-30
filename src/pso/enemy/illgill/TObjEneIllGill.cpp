@@ -88,16 +88,16 @@ BmlResourceDescriptor illGillResourceDescriptor = {
     TObjEneIllGill_motion_name_table, 1, 10
 };
 TObjMotionAction illGillActions[10] = {
-    {1, 0, 0, 0.6f, 1},
-    {1, 1, 1, 0.8f, 1},
-    {2, 0, 4, 1.0f, 4},
-    {2, 0, 5, 1.0f, 4},
-    {2, 0, 8, 1.0f, 4},
-    {2, 0, 6, 1.0f, 8},
-    {3, 5, 9, 1.0f, 0x10},
-    {2, 8, 7, 1.0f, 0x20},
-    {3, 9, 2, 1.0f, 0x20},
-    {2, 0, 3, 1.0f, 0x20},
+    {MOTION_MODE_LOOP, 0, 0, 0.6f, 0x1},
+    {MOTION_MODE_LOOP, 1, 1, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 4, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 5, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 8, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 6, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 5, 9, 1.0f, 0x10},
+    {MOTION_MODE_CHAIN, 8, 7, 1.0f, 0x20},
+    {MOTION_MODE_ONCE, 9, 2, 1.0f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x20},
 };
 EnemyMoveParams illGillMovement = {
     400.0f, 0.9f, 0x400, {0x1e0000, 0, 1, 0}

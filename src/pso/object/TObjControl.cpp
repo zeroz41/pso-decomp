@@ -111,7 +111,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
         parameters[i] = 0.0f;
     }
     actorFlags |= 0x20000000;
-    this->motion_flags |= 1;
+    this->motion_flags |= MOTION_NO_BLEND;
 }
 
 TObjEnemy::~TObjEnemy() {

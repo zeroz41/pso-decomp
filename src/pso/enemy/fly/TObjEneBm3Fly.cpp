@@ -67,11 +67,11 @@ CollisionBody bm3_fly_collider_params[1] = {
 };
 
 TObjMotionAction bm3_fly_action_table[5] = {
-    { 1, 0, 0xA, 0.6f, 0x0 },
-    { 1, 1, 0xC, 0.6f, 0x0 },
-    { 3, 2, 0x0, 1.0f, 0x0 },
-    { 3, 0, 0x1, 1.0f, 0x0 },
-    { 3, 4, 0x3, 1.0f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 10, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 1, 12, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 2, 0, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 4, 3, 1.0f, 0 },
 };
 
 const NpcAnimationBinding bm3_fly_resource_binding_desc = { NULL, bm3_fly_action_table, 0, 1, 5 };
@@ -938,7 +938,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
         this->step = 0;
         break;
     case 3:
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             if (this->is_confused()) {
                 this->acquire_target(2e+02f);
             }

@@ -183,33 +183,33 @@ extern const DragonAttackParams dragon_fireball_attack_params = {1, 2.0f, 10.0f,
 extern const DragonAttackParams dragon_fireball_impact_damage_params = {1, 10.0f, 30.0f, {10.0f, 1}};
 extern const NJS_ARGB dragon_boss1_render_color = {0.2f, 0.0f, 0.0f, 0.0f};
 TObjMotionAction boss1_dragon_motion_actions[27] = {
-    {1, 0, 17, 0.5f, 0},
-    {1, 0, 21, 0.5f, 0},
-    {3, 0, 16, 0.7f, 0},
-    {3, 0, 5, 0.9f, 0},
-    {3, 0, 8, 0.5f, 0},
-    {1, 0, 9, 0.4f, 0},
-    {3, 0, 10, 0.5f, 0},
-    {3, 0, 18, 0.5f, 0},
-    {2, 9, 14, 0.5f, 0},
-    {1, 0, 4, 0.3f, 0},
-    {3, 0, 15, 0.3f, 0},
-    {3, 0, 2, 0.6f, 0},
-    {3, 0, 1, 0.5f, 0},
-    {3, 0, 25, 0.5f, 0},
-    {3, 0, 24, 0.5f, 0},
-    {3, 0, 13, 1.0f, 0},
-    {1, 0, 7, 1.0f, 0},
-    {2, 14, 12, 1.0f, 0},
-    {2, 16, 6, 1.1f, 0},
-    {3, 0, 3, 0.5f, 0},
-    {1, 0, 23, 1.0f, 0},
-    {1, 0, 22, 0.5f, 0},
-    {3, 0, 20, 1.0f, 0},
-    {1, 0, 11, 1.0f, 0},
-    {2, 16, 19, 0.5f, 0x80000000},
-    {3, 0, 0, 0.5f, 0x80000000},
-    {2, 8, 2, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 17, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 21, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 16, 0.7f, 0},
+    {MOTION_MODE_ONCE, 0, 5, 0.9f, 0},
+    {MOTION_MODE_ONCE, 0, 8, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 9, 0.4f, 0},
+    {MOTION_MODE_ONCE, 0, 10, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 18, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 9, 14, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 4, 0.3f, 0},
+    {MOTION_MODE_ONCE, 0, 15, 0.3f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 25, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 24, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 13, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 7, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 14, 12, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 16, 6, 1.1f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 23, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 22, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 20, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 11, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 16, 19, 0.5f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_ONCE, 0, 0, 0.5f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_CHAIN, 8, 2, 0.6f, 0},
 };
 static Vec boss1_dragon_follow_camera_target_offset[1] = {
     {0.0f, 19.8f, -5.0f},
@@ -342,7 +342,7 @@ void TObjMotion::set_motion_list(BmlMotionEntry *motions) { motion_list = motion
 void TObjMotion::set_requested_action(s16 v) { this->requested_action = v; }
 
 void TObjMotion::enable_motion_blend() {
-    this->motion_flags = (s32) (this->motion_flags & 0xFFFFFFFE);
+    this->motion_flags = (s32) (this->motion_flags & ~MOTION_NO_BLEND);
 }
 
 void MaterialColorFade::set_speed(f32 v) { rate = v; }
@@ -2350,7 +2350,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
             break;
         }
         iscale = (s32) (320.0f * scale);
-        if (this->motion_flags & 4) {
+        if (this->motion_flags & MOTION_BLENDING) {
             this->play_speed = 0.125f * scale;
         } else {
             this->play_speed = 0.6f * scale;
@@ -2459,7 +2459,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
                 this->impactAge = 0;
                 return;
             }
-            if (!(this->motion_flags & 4)) {
+            if (!(this->motion_flags & MOTION_BLENDING)) {
                 this->spawn_trap(0x4003AD0D);
                 direction_to_rotation_xz((u8 *)&this->breath_direction, &rotation.x, &rotation.z);
                 this->impactAge = (this->impactAge + 1);

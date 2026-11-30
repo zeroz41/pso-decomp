@@ -589,7 +589,7 @@ EnemyMoveParams epsilon_guard_params = {
     150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 },
 };
 TObjMotionAction epsilon_guard_action_table[1] = {
-    { 1, 0, 2, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 2, 1.0f, 0 },
 };
 CollisionBody epsilon_guard_model_desc[2] = {
     {{0.0f, 12.0f, 0.0f}, 2.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},

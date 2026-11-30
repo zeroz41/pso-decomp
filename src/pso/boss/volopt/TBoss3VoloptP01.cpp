@@ -62,12 +62,12 @@ static NJS_OBJECT *volopt_p01_chunk_list;
 static u8 *volopt_p01_breakup_color_ptr;
 
 static TObjMotionAction volopt_p01_action_table[6] = {
-    { 1, 0, 0xF, 0.7f, 0x0 },
-    { 1, 0, 0xF, 1.0f, 0x1 },
-    { 2, 0, 0x0, 0.5f, 0x4 },
-    { 2, 0, 0x3, 1.4f, 0x8 },
-    { 1, 0, 0xF, 1.0f, 0x10 },
-    { 2, 2, 0xC, 1.0f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 15, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 3, 1.4f, 0x8 },
+    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x10 },
+    { MOTION_MODE_CHAIN, 2, 12, 1.0f, 0 },
 };
 static EnemyMoveParams volopt_p01_movement = {150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 }};
 static CollisionBody volopt_p01_collision_parts = { {0.0f, 18.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f };

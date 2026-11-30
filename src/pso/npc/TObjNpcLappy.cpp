@@ -20,16 +20,16 @@
 
 
 TObjMotionAction npc_lappy_animation_table[10] = {
-    {1, 0, 5, 0.7f, 0},
-    {1, 1, 9, 1.8f, 1},
-    {1, 2, 6, 0.9f, 0},
-    {2, 1, 8, 0.7f, 0},
-    {1, 4, 3, 1.2f, 1},
-    {2, 0, 0, 1.0f, 4},
-    {2, 0, 1, 1.0f, 8},
-    {3, 6, 2, 0.6f, 0x10},
-    {2, 4, 4, 0.9f, 1},
-    {2, 4, 7, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 0.7f, 0},
+    {MOTION_MODE_LOOP, 1, 9, 1.8f, 0x1},
+    {MOTION_MODE_LOOP, 2, 6, 0.9f, 0},
+    {MOTION_MODE_CHAIN, 1, 8, 0.7f, 0},
+    {MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 0, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1},
+    {MOTION_MODE_CHAIN, 4, 7, 0.5f, 0},
 };
 CollisionBody TObjNpcLappy::collision_body_parts = {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f};
 const char *TObjNpcLappy::name = "TObjNpcLappy";

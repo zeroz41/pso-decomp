@@ -140,10 +140,10 @@ BmlResourceDescriptor recobox_low_bml_descriptor = {
 const char *TObjEneRecobox_name_ref = "TObjEneRecobox";
 
 TObjMotionAction recobox_animation_entries[4] = {
-    {1, 0, 1, 0.1f, 0},
-    {3, 0, 2, 0.6f, 0},
-    {1, 0, 3, 0.1f, 0},
-    {3, 0, 0, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 1, 0.1f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 3, 0.1f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0},
 };
 
 

@@ -1196,7 +1196,7 @@ void TItemWeapon::set_model_node_callback(void (*callback)(NJS_OBJECT *)) { mode
 
 void reset_model_node_counter(void) { model_node_counter = 0; }
 
-int TObjPlayer::test_motion_blending() { return this->motion_flags & 0x4; }
+int TObjPlayer::test_motion_blending() { return this->motion_flags & MOTION_BLENDING; }
 void TItemEffectWeapon::set_flags(u32 mask) { flags |= mask; }
 s16 CapturedTarget::get_captured_target_collider_index() { return collider_index; }
 u16 CapturedTarget::get_uid() { return uid; }

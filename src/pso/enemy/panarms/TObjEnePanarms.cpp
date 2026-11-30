@@ -121,9 +121,9 @@ CollisionBody panarms_collision_body[1] = {
     { { 0.0f, 15.000001f, 0.0f }, 12.5f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 TObjMotionAction panarms_motion_param_table[12] = {
-    { 1, 0, 0x17, 0.7f, 0 }, { 1, 0, 0x1d, 0.6f, 0 }, { 1, 0, 0x1e, 0.6f, 0 }, { 3, 0, 0x9, 0.6f, 0 },
-    { 3, 0, 0xc, 0.7f, 0 }, { 3, 0, 0xf, 0.7f, 0 }, { 3, 0, 0x5, 0.7f, 0 }, { 2, 0, 0x3, 0.9f, 0 },
-    { 3, 0, 0x4, 0.6f, 0 }, { 2, 0, 0x2, 0.8f, 0 }, { 3, 0, 0x8, 0.6f, 0 }, { 1, 0, 0x1a, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 23, 0.7f, 0 }, { MOTION_MODE_LOOP, 0, 29, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 30, 0.6f, 0 }, { MOTION_MODE_ONCE, 0, 9, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 12, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 15, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 5, 0.7f, 0 }, { MOTION_MODE_CHAIN, 0, 3, 0.9f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 }, { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0 }, { MOTION_MODE_ONCE, 0, 8, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 26, 1.0f, 0 },
 };
 
 extern const NpcAnimationBinding panarms_npc_spawn_descriptor = {
@@ -262,7 +262,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     for (i = 0; i < 2; i++) {
         particle_handles[i] = 0;
     }
-    motion_flags &= ~1;
+    motion_flags &= ~MOTION_NO_BLEND;
     node_capture = ModelNodePositionCapture::create(panarms_model_node_desc, draw_positions);
     step_right = 1;
     attack_count = 0;
@@ -927,7 +927,7 @@ void TObjEnePanarms::update_charge_beam_up() {
             }
         }
     }
-    if (motion_flags & 0x10) {
+    if (motion_flags & MOTION_HELD) {
         set_state(6);
     }
 }
@@ -981,7 +981,7 @@ void TObjEnePanarms::update_charge_beam_down() {
             }
         }
     }
-    if (motion_flags & 0x10) {
+    if (motion_flags & MOTION_HELD) {
         set_state(8);
     }
 }
@@ -1040,8 +1040,8 @@ void TObjEnePanarms::update_split() {
     if ((motion_frame >= 20.0f) && (motion_frame < 20.6f)) {
         spawn_particle_effect(&this->position, 240);
     }
-    if (this->motion_flags & 0x10) {
-        set_state(0xA);
+    if (this->motion_flags & MOTION_HELD) {
+        set_state(10);
     }
 }
 
@@ -1147,7 +1147,7 @@ void TObjEnePanarms::update_rejoin() {
     if ((motion_frame >= 20.0f) && (motion_frame < 20.6f)) {
         spawn_particle_effect(&this->position, 240);
     }
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         set_state(3);
     }
 }

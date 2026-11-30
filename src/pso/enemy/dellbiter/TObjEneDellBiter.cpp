@@ -133,16 +133,16 @@ BmlResourceDescriptor dell_biter_low_bml_resource = {
     "bm_ene_biter_body_low.bml", dell_biter_low_model_names, dell_biter_low_motion_names, 1, 10
 };
 TObjMotionAction dell_biter_param_table[10] = {
-    {1, 0, 8, 0.5f, 0},
-    {1, 0, 9, 0.7f, 0},
-    {1, 0, 5, 0.8f, 0},
-    {3, 0, 6, 0.9f, 0},
-    {3, 0, 0, 0.6f, 0},
-    {3, 0, 1, 0.6f, 0},
-    {3, 0, 2, 1.0f, 0},
-    {3, 0, 4, 0.7f, 0},
-    {3, 0, 7, 1.0f, 0},
-    {3, 0, 3, 0.7f, 0}
+    {MOTION_MODE_LOOP, 0, 8, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 9, 0.7f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 6, 0.9f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 1.0f, 0},
+    {MOTION_MODE_ONCE, 0, 4, 0.7f, 0},
+    {MOTION_MODE_ONCE, 0, 7, 1.0f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.7f, 0}
 };
 
 const char *dell_biter_class_name = "TObjEneDellBiter";

@@ -70,16 +70,16 @@ const char *bm_ene_bm3_fly_model_names[3] = { "bm3_fly_body.nj", "bm3_s_nest.nj"
 const char *bm_ene_bm3_fly_motion_names[16] = { "atack_bm3_fly_body.njm", "damage_bm3_fly_body.njm", "dam_bm3_s_nest.njm", "dead_bm3_fly_body.njm", "dead_bm3_s_nest.njm", "down_bm3_s_nest.njm", "dwndam_bm3_s_nest.njm", "dwnexit_bm3_s_nest.njm", "dwnwait_bm3_s_nest.njm", "exit_bm3_s_nest.njm", "fly_bm3_fly_body.njm", "land_bm3_s_nest.njm", "move_bm3_fly_body.njm", "trance_bm3_s_nest.njm", "wait_bm3_s_nest.njm", NULL };
 BmlResourceDescriptor bm3_fly_nest_resource_desc = { "bm_ene_bm3_fly.bml", bm_ene_bm3_fly_model_names, bm_ene_bm3_fly_motion_names, 2, 15 };
 TObjMotionAction bm3_flynest_hit_action_table[10] = {
-    { 1, 0, 0xE, 0.3f, 0x0 },
-    { 3, 0, 0x9, 0.7f, 0x0 },
-    { 3, 0, 0x2, 1.0f, 0x0 },
-    { 3, 0, 0x5, 0.5f, 0x0 },
-    { 1, 0, 0x8, 0.3f, 0x0 },
-    { 3, 0, 0x7, 0.7f, 0x0 },
-    { 3, 0, 0x6, 1.0f, 0x0 },
-    { 3, 0, 0x4, 0.3f, 0x0 },
-    { 1, 0, 0xD, 0.3f, 0x0 },
-    { 3, 0, 0xB, 0.2f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 14, 0.3f, 0 },
+    { MOTION_MODE_ONCE, 0, 9, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 8, 0.3f, 0 },
+    { MOTION_MODE_ONCE, 0, 7, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.3f, 0 },
+    { MOTION_MODE_LOOP, 0, 13, 0.3f, 0 },
+    { MOTION_MODE_ONCE, 0, 11, 0.2f, 0 },
 };
 static const s32 bm3_fly_nest_attachment_sample_table[8] = { 2, 4, 9, 11, 16, 18, 24, 26 };
 const char *bm3_fly_nest_class_name = "TObjEneBm3FlyNest";
@@ -675,7 +675,7 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
         height_offset = -5.0f;
         return;
     case 3:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             transition_enemy_state(2);
         }
         break;
@@ -707,7 +707,7 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         height_offset = -5.0f;
         break;
     case 3:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             transition_enemy_state(5);
             break;
         }
@@ -777,7 +777,7 @@ void TObjEneBm3FlyNest::state_spawn(s32 reason) {
         height_offset = 0.0f;
         return;
     case 3:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             transition_enemy_state(5);
         }
         break;

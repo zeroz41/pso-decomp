@@ -146,18 +146,18 @@ BmlResourceDescriptor bm_ene_nanodrago_resource_descriptor = {
     "bm_ene_nanodrago.bml", bm_ene_nanodrago_model_names, bm_ene_nanodrago_motion_names, 1, 12
 };
 TObjMotionAction nanodrago_action_table[12] = {
-    {2, 0, 10, 0.8f, 0},
-    {1, 1, 11, 0.8f, 1},
-    {2, 0, 0, 0.7f, 4},
-    {2, 0, 2, 0.8f, 8},
-    {3, 4, 3, 0.5f, 0x10},
-    {2, 0, 6, 0.8f, 1},
-    {2, 7, 9, 0.9f, 1},
-    {1, 7, 5, 1.4f, 1},
-    {2, 0, 7, 1.4f, 1},
-    {2, 7, 8, 0.7f, 4},
-    {2, 7, 1, 0.8f, 8},
-    {3, 11, 4, 0.5f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0},
+    {MOTION_MODE_LOOP, 1, 11, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 0, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8},
+    {MOTION_MODE_ONCE, 4, 3, 0.5f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 6, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 7, 9, 0.9f, 0x1},
+    {MOTION_MODE_LOOP, 7, 5, 1.4f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 7, 1.4f, 0x1},
+    {MOTION_MODE_CHAIN, 7, 8, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 7, 1, 0.8f, 0x8},
+    {MOTION_MODE_ONCE, 11, 4, 0.5f, 0x10},
 };
 EnemyMoveParams nano_drago_movement = {
     150.0f, 0.46296296f, 0x300, {0x1E0000, 0, 1, 0}

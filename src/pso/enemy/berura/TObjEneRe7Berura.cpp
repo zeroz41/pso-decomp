@@ -124,14 +124,14 @@ BmlResourceDescriptor ene_berura_bml_descriptor = {
 const char *re7_berura_name = "TObjEneRe7Berura";
 
 TObjMotionAction re7_berura_animation_definitions[8] = {
-    {1, 0, 6, 0.8f, 0},
-    {1, 0, 7, 0.8f, 0},
-    {3, 0, 0, 0.8f, 0},
-    {2, 0, 3, 0.8f, 0},
-    {2, 0, 5, 0.8f, 0},
-    {1, 0, 4, 0.8f, 0},
-    {3, 0, 1, 0.8f, 0},
-    {3, 0, 2, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 6, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 7, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.8f, 0},
+    {MOTION_MODE_CHAIN, 0, 3, 0.8f, 0},
+    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 4, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 0.8f, 0},
 };
 
 const NpcAnimationBinding ene_re7_berura_attack_def = { NULL, re7_berura_animation_definitions, 0, 1, 9 };

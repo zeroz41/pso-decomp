@@ -106,16 +106,16 @@ BmlResourceDescriptor bm_ene_gibbles_low_resource_descriptor = {
 };
 // actions/action_count hold gibbles_action_table and its 10 entries (same layout as GeeAnimationBinding)
 TObjMotionAction gibbles_action_table[10] = {
-    {1, 0, 8, 0.3f, 1},
-    {1, 0, 9, 0.5f, 1},
-    {2, 0, 0, 0.7f, 4},
-    {2, 0, 7, 0.6f, 4},
-    {1, 0, 5, 0.3f, 4},
-    {2, 6, 4, 0.7f, 4},
-    {1, 0, 6, 0.7f, 4},
-    {1, 0, 3, 0.8f, 0x20},
-    {2, 0, 1, 0.8f, 8},
-    {3, 0, 2, 0.7f, 0x10},
+    {MOTION_MODE_LOOP, 0, 8, 0.3f, 0x1},
+    {MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 0, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x4},
+    {MOTION_MODE_LOOP, 0, 5, 0.3f, 0x4},
+    {MOTION_MODE_CHAIN, 6, 4, 0.7f, 0x4},
+    {MOTION_MODE_LOOP, 0, 6, 0.7f, 0x4},
+    {MOTION_MODE_LOOP, 0, 3, 0.8f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x8},
+    {MOTION_MODE_ONCE, 0, 2, 0.7f, 0x10},
 };
 const char *gibbles_class_name = gibbles_class_name_string;
 const NpcAnimationBinding gibbles_resource_binding_desc = { NULL, gibbles_action_table, 0, 1, 10 };
@@ -1606,7 +1606,7 @@ void TObjEneGibbles::state_dead() {
         return;
     case 1:
         advance_animation();
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->phase = 4;
             point.x = 0.0f;
             point.y = 0.0f;

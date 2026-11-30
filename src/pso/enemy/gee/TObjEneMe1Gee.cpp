@@ -102,10 +102,10 @@ BmlResourceDescriptor bm_ene_me1_gee_low_resource_descriptor = {
 };
 
 TObjMotionAction me1_gee_motion_parameters[4] = {
-    {1, 0, 3, 0.9f, 0},
-    {2, 0, 2, 1.0f, 0},
-    {2, 0, 0, 1.0f, 0},
-    {2, 0, 1, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 3, 0.9f, 0},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 0, 0, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0},
 };
 
 const NJS_ARGB gee_formation_reset_vec4 = {1.0f, 0.0f, 0.2f, 1.0f};

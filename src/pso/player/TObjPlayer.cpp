@@ -429,9 +429,9 @@ void TObjPlayer::apply_motion_entry() {
     play_speed = a->speed;
     play_mode = a->mode;
     frame_count = current_motion->nbFrame;
-    motion_flags &= ~4;
+    motion_flags &= ~MOTION_BLENDING;
     action_flags = a->flags;
-    if (action_flags & 0x20000000) {
+    if (action_flags & ACTION_INTERPOLATE) {
         set_motion_interpolation_flag();
     }
     if (frame >= frame_count) {
@@ -1356,10 +1356,10 @@ void TObjPlayer::draw_body(s32 detail) {
     set_texture_list(&body_textures.list);
     set_motion_packed_rotation();
     if (detail == 2) {
-        motion_flags |= 0x400;
+        motion_flags |= MOTION_DRAW_UNBLENDED;
         draw_saving_joints();
     } else {
-        motion_flags &= ~0x400;
+        motion_flags &= ~MOTION_DRAW_UNBLENDED;
         draw_saving_joints_checked();
     }
     clear_motion_packed_rotation();

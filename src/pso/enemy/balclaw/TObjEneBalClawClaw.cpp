@@ -43,13 +43,13 @@
 
 
 TObjMotionAction balclaw_claw_actions[7] = {
-    {1, 0, 0xF, 1.0f, 0},
-    {1, 0, 0xF, 1.0f, 1},
-    {2, 0, 0xA, 0.8f, 4},
-    {2, 0, 0xB, 0.7f, 8},
-    {3, 0, 0xC, 0.5f, 0x10},
-    {1, 0, 0xD, 0.7f, 1},
-    {1, 0, 0xE, 0.7f, 1},
+    {MOTION_MODE_LOOP, 0, 15, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x8},
+    {MOTION_MODE_ONCE, 0, 12, 0.5f, 0x10},
+    {MOTION_MODE_LOOP, 0, 13, 0.7f, 0x1},
+    {MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1},
 };
 EnemyMoveParams balclaw_claw_movement = {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}};
 CollisionBody bal_claw_claw_collision_body_template = {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};

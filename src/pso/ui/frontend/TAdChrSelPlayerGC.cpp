@@ -369,13 +369,13 @@ void TAdChrSelPlayerGC::set_cursor_index_2() { set_cursor_index(2); }
 void reset_animation_ticks(TAdChrSelPlayerGC *player) { player->animation_ticks = 0; }
 
 TObjMotionAction chr_sel_player_actions[9] = {
-    { 1, 0, 0x21, 1.0f, 0 },
-    { 1, 0, 0x1, 1.0f, 0 },
-    { 1, 0, 0x0, 1.0f, 0 },
-    { 1, 0, 0x1F, 1.0f, 0 },
-    { 1, 0, 0x20, 1.0f, 0 },
-    { 1, 0, 0x1E, 1.0f, 0 },
-    { 1, 0, 0x2F, 1.0f, 0 },
-    { 1, 0, 0x30, 1.0f, 0 },
-    { 1, 0, 0x2E, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
 };

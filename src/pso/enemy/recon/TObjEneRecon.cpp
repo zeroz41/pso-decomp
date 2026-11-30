@@ -383,7 +383,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         state_step = 0;
         break;
     case 3:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             if (is_confused()) {
                 acquire_target(200.0f);
             }
@@ -1081,12 +1081,12 @@ CollisionBody recon_collision_body_template = {
     {0.0f, 0.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f
 };
 TObjMotionAction recon_animation_entries[6] = {
-    { 1, 0, 8, 0.7f, 0 },
-    { 1, 1, 9, 0.7f, 0 },
-    { 3, 2, 4, 0.8f, 0 },
-    { 3, 3, 5, 0.7f, 0 },
-    { 3, 4, 6, 0.6f, 0 },
-    { 1, 5, 7, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 8, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 1, 9, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 2, 4, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 3, 5, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 4, 6, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 5, 7, 0.7f, 0 },
 };
 }
 

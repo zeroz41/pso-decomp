@@ -44,7 +44,7 @@ const char *bm_ene_epsilon_motion_names[5] = {
     "body_wait_re6_b_bcbody.njm", "bal_wait_re6_b_bal_body.njm", "claw_wait_re6_b_claw_body.njm", "bc_rot_bc1_bc_body.njm", NULL,
 };
 BmlResourceDescriptor epsilon_guard_resource_descriptor = { "bm_ene_epsilon.bml", bm_ene_epsilon_model_names, bm_ene_epsilon_motion_names, 7, 4 };
-TObjMotionAction epsilon_action_table[1] = { { 1, 0, 0, 0.3f, 0 } };
+TObjMotionAction epsilon_action_table[1] = { { MOTION_MODE_LOOP, 0, 0, 0.3f, 0 } };
 
 const char *epsilon_class_name = "TObjEneEpsilon";
 
