@@ -64,7 +64,7 @@ void TPhotonMylla::render() {
         model_render_flags |= 0x200820;
         set_motion_packed_rotation();
         set_material_alpha_compare_reference(0);
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_constant_material(&material_color);
         set_photon_blast_joint_callback();
         draw();

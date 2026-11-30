@@ -39,7 +39,7 @@ void TEneEffHamon::render() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x810;
-    set_chunk_material_override_pair(0xFFFF00FF, 0x800);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_UA);
     set_texture_list(fish_texlist);
     set_constant_material(&color);
     push_matrix();

@@ -229,7 +229,7 @@ void push_material_color_override(f32 alpha, f32 r, f32 g, f32 b) {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x20;
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     color.r = r;
     color.g = g;
     color.a = -1.0f + alpha;

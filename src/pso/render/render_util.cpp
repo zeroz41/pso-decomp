@@ -427,19 +427,19 @@ void begin_constant_color_draw_argb(void *owner, f32 a, f32 r, f32 g, f32 b) {
     color.g = g;
     color.b = b;
     set_global_draw_flag_bits(owner, 0x810);
-    set_chunk_material_override_pair(-1, 0x800);
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(&color);
 }
 
 void begin_constant_color_draw(void *owner, const NJS_ARGB *color) {
     set_global_draw_flag_bits(owner, 0x810);
-    set_chunk_material_override_pair(-1, 0x800);
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(color);
 }
 
 void begin_constant_color_draw_self(NJS_ARGB *color) {
     set_global_draw_flag_bits(color, 0x810);
-    set_chunk_material_override_pair(-1, 0x800);
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
     set_constant_material(color);
 }
 

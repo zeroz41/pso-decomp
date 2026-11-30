@@ -347,8 +347,8 @@ void TObjGoGoBall::render() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x821;
-    set_chunk_material_override_pair(-1, 0x800);
-    rate = (s32)(182.04445f * (4096.0f * len));
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
+    rate = (s32)(DEGREES_TO_ANGLE * (4096.0f * len));
     if (0.0f != rate) {
         step = rate;
         heading = approach_angle_limited(heading, rotation.y, step);

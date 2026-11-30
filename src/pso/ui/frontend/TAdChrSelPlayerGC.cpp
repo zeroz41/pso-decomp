@@ -341,7 +341,7 @@ void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, CharacterAppearance
   one = 1;
   if (alpha < 1.0f)
   {
-    set_chunk_material_override_pair(-one, 0x800);
+    set_chunk_material_override_pair(-one, NJD_FST_UA);
   }
   color.a = alpha;
   color.r = 0.003921569f * ((f32) appearance->red);

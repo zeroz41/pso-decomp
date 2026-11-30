@@ -202,7 +202,7 @@ void TPhotonFarlla::render() {
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x200820;
         set_motion_packed_rotation();
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_constant_material(&material_color);
         draw();
         clear_motion_packed_rotation();

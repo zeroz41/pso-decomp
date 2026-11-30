@@ -565,7 +565,7 @@ void TObjBoss1MokoHill_SoloM::render() {
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
             model_render_flags |= 0x800;
-            set_chunk_material_override_pair(0xFF00, 0x100);
+            set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
             draw_chunk_object(dragon_ground_resource->models[3].model);
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;

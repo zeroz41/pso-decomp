@@ -80,7 +80,7 @@ void draw_boss4_zako_entries() {
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags &= ~0x10U;
     model_render_flags |= zako_model_render_flags;
-    set_chunk_material_override_pair(0xFF00, 0x900);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA | NJD_FST_IL);
     tbl = &boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index];
     e = tbl->entries;
     rot = (TBoss4ZakoDraw::rotation_phase << 16) / 16;

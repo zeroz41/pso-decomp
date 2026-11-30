@@ -174,7 +174,7 @@ void TObjFreezeShell::render() {
             set_constant_material(&this->color);
             draw_ginja_object(this->model);
             model_render_flags &= 0xFFFF77DF;
-            set_chunk_material_override_pair(0xFF00, 0);
+            set_chunk_material_override_pair(NJD_FST_MASK, 0);
             set_constant_material(&chunk_material_color_half_alpha_f32);
             model_render_flags = saved_model_render_flags;
             break;

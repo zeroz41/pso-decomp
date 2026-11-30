@@ -127,8 +127,10 @@ struct NJS_ARGB {
 // Strip chunk flags (the head's high byte).
 #define NJD_FST_SHIFT 8
 #define NJD_FST_IL (0x01 << NJD_FST_SHIFT)  // ignore light
+#define NJD_FST_IS (0x02 << NJD_FST_SHIFT)  // ignore specular
 #define NJD_FST_UA (0x08 << NJD_FST_SHIFT)  // use alpha
 #define NJD_FST_ENV (0x40 << NJD_FST_SHIFT) // environment mapping
+#define NJD_FST_MASK (0xFF << NJD_FST_SHIFT) // all strip flags
 
 // Texture-id chunk flags (the head's high byte) and the id field of its data.
 #define NJD_FFL_U 0x8000U  // flip U

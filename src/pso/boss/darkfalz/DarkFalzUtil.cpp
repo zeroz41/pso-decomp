@@ -43,7 +43,7 @@ void begin_alpha_blend(f32 alpha) {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= alpha_blend_render_flags;
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     color.a = alpha_blend_alpha_bias + alpha;
     color.r = color.g = color.b = 0.0f;
     set_constant_material(&color);

@@ -221,7 +221,7 @@ void TBreakUpMdl::render() {
     if (alpha < 1.0f) {
         NJS_ARGB color = breakup_default_color;
         model_render_flags |= 0x810;
-        set_chunk_material_override_pair(0xFF00, 0x800);
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
         color.a = alpha;
         set_constant_material(&color);
     }
@@ -237,6 +237,6 @@ void TBreakUpMdl::render() {
         }
         pop_matrix();
     }
-    set_chunk_material_override_pair(0xFF00, 0);
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
     model_render_flags = saved_model_render_flags;
 }

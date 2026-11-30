@@ -674,7 +674,7 @@ void TBoss6PlotFalz::set_fade_material_color(f32 f) {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= plot_falz_fade_render_flags[0];
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     c.a = -1.0f + f;
     c.r = c.g = c.b = 0.0f;
     set_constant_material(&c);
@@ -715,7 +715,7 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags &= ~0x20;
         model_render_flags |= plot_falz_tint_render_flags[0];
-        set_chunk_material_override_pair(0, 0x800);
+        set_chunk_material_override_pair(0, NJD_FST_UA);
         set_chunk_blend(0x2500);
         color.a = 1.0f;
         color.r = 1.0f - TBoss6PlotFalz::fade_amount * (1.0f - r);

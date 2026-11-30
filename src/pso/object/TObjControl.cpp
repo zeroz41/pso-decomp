@@ -847,7 +847,7 @@ void TObjEnemy::render_shadows() {
     if (!test_actor_flags(0x800)) {
         this->set_shadow_flag();
         model_render_flags |= 0xC10;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_shadow_material_state();
         this->render();
         this->clear_shadow_flag();

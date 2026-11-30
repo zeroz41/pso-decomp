@@ -82,7 +82,7 @@ void TEquippedWeaponDrawTask::pop_fade_color() {
 void TEquippedWeaponDrawTask::set_fade_alpha(f32 alpha) {
     if (alpha < 1.0f) {
         model_render_flags |= 0x24;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_chunk_blend(0x2500);
         NJS_ARGB color = default_fade_color;
         color.a = alpha - 1.0f;

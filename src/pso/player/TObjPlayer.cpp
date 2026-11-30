@@ -1349,7 +1349,7 @@ void TObjPlayer::draw_body(s32 detail) {
     apply_material_color_override();
     if (m_flags & 0x400) {
         model_render_flags |= 0x810;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_shadow_material_state();
     }
     set_texture_list(&body_textures.list);
@@ -3878,7 +3878,7 @@ void TObjPlayer::apply_material_color_override() {
     if (!(this->render_material_state.get_alpha() >= player_one)) {
         set_default_alpha_blend();
         model_render_flags |= 0x810;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_constant_material(&this->render_material_state.fade_color);
     }
 }

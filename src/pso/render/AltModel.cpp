@@ -21,11 +21,11 @@ void begin_alt_model_draw() {  }
 
 void clear_alt_model_flag() {
     model_render_flags &= 0xFFFFF7FF;
-    set_chunk_material_override_pair(0xFF00, 0);
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
 }
 void set_alt_model_flag() {
     model_render_flags |= 0x800;
-    set_chunk_material_override_pair(-513, 0);
+    set_chunk_material_override_pair(~NJD_FST_IS, 0);
 }
 NJS_OBJECT alt_model_object;
 NJS_CNK_MODEL alt_model;

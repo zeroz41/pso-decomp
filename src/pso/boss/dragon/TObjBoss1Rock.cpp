@@ -21,7 +21,7 @@ void TObjBoss1Rock::render() {
     if (m_color.a < 1.0f) {
         saved_model_render_flags = model_render_flags;
         model_render_flags = saved_model_render_flags | 0x810;
-        set_chunk_material_override_pair(0xFF00, 0x800);
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
         set_constant_material(&m_color);
         push_matrix();
         set_texture_list(dragon_common_texture_list);
@@ -30,7 +30,7 @@ void TObjBoss1Rock::render() {
         rotate_matrix_x(NULL, m_rotation_x);
         draw_chunk_object(dragon_ground_resource->models[m_model_index].model);
         pop_matrix();
-        set_chunk_material_override_pair(0xFF00, 0);
+        set_chunk_material_override_pair(NJD_FST_MASK, 0);
         model_render_flags = saved_model_render_flags;
     } else {
         push_matrix();

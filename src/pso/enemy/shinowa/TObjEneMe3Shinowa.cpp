@@ -1962,7 +1962,7 @@ void TObjEneMe3ShinowaMirage::clear_mirage() {
 s32 TObjEneMe3ShinowaMirage::update_effect() {
     model_render_flags |= 0x820;
     set_constant_material(&fade_color);
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     return 0;
 }
 

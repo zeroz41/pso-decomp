@@ -130,7 +130,7 @@ void TObjEneDelDepth::setup_draw_material(f32 opacity, f32 red, f32 green, f32 b
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x8820;
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     set_chunk_blend(0x2100);
     color.r = red;
     color.g = green;
@@ -145,7 +145,7 @@ void TObjEneDelDepth::setup_draw_material_default(f32 opacity) {
 
 void TObjEneDelDepth::reset_globals() {
     model_render_flags &= 0xFFFF77DF;
-    set_chunk_material_override_pair(0xFF00, 0);
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
     set_chunk_blend(0x2500);
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;

@@ -236,7 +236,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x10;
-        set_chunk_material_override_pair(0, 0x800);
+        set_chunk_material_override_pair(0, NJD_FST_UA);
         set_constant_material(&ezrope_chunk_material_color_table);
         for (b = colliders; b->radius >= 0.0f; b++) {
             f32 s;

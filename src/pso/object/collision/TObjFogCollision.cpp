@@ -140,7 +140,7 @@ void TObjFogCollision::draw_volume() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x810;
-        set_chunk_material_override_pair(0xFF00, 0x800);
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
         switch (this->debug_state) {
         case 0:
             set_constant_material(&c0);

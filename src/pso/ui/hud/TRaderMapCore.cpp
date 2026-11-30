@@ -563,7 +563,7 @@ void TRaderMapCore::render_region_records(s32 mode) {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= core->radar_render_flags;
-    set_chunk_material_override_pair(-0xFF01, 0x900);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_UA | NJD_FST_IL);
     if (RADAR_BACKDROP_MAP->tex != NULL) {
         set_texture_list(RADAR_BACKDROP_MAP->tex);
     }
@@ -774,7 +774,7 @@ void TRaderMapCore::draw_player_markers() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= this->radar_render_flags;
-    set_chunk_material_override_pair(-0xFF01, 0x100);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_IL);
     marker = player_marker_records;
     i = 0;
     do {
@@ -805,7 +805,7 @@ void TRaderMapCore::draw_enemy_gate_markers() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= this->radar_render_flags;
-    set_chunk_material_override_pair(-0xFF01, 0x100);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_IL);
     for (i = 0, g = radar_marker_buffer; i < radar_marker_count; i++, g++) {
         set_radar_marker_color(this, g->color);
         push_matrix();

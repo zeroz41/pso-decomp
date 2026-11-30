@@ -49,7 +49,7 @@ void TBoss2Joint::apply_flash_color() {
         c = color;
         mat = body_material;
         mat->diffuse = ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
-        mat->strip_head |= 0x800;
+        mat->strip_head |= NJD_FST_UA;
         ((s16 *)mat)[-2] = 0x2517;
         rim_material->diffuse = (rim_material->diffuse & ~0xFF00) | ((color >> 16) & 0xFF00);
         return;
@@ -57,7 +57,7 @@ void TBoss2Joint::apply_flash_color() {
     c = color;
     mat = body_material;
     mat->diffuse = ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
-    mat->strip_head &= ~0x800;
+    mat->strip_head &= ~NJD_FST_UA;
     ((s16 *)mat)[-2] = 0x2517;
     rim_material->diffuse |= 0xFF00;
 }

@@ -251,7 +251,7 @@ void TObjChip::draw_chips() {
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
             model_render_flags = model_render_flags | 0x810;
-            set_chunk_material_override_pair(-1, 0x800);
+            set_chunk_material_override_pair(-1, NJD_FST_UA);
             for (s32 i = 0; i < params.count; i++, c++) {
                 NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };
                 col.a = c->alpha;
@@ -282,7 +282,7 @@ void TObjChip::draw_chips() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags = model_render_flags | 0x810;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         for (s32 i = 0; i < params.count; i++, c++) {
             NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };
             col.a = c->alpha;

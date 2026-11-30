@@ -4689,7 +4689,7 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
         end_effect_render();
         current_scene_light->debug_scene_light_hook();
         pop_matrix();
-        set_chunk_material_override_pair(0xFF00, 0);
+        set_chunk_material_override_pair(NJD_FST_MASK, 0);
         set_material_alpha_compare_reference(0xBF);
         model_render_flags = saved_model_render_flags;
     }

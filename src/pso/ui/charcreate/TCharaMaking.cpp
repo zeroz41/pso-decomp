@@ -264,7 +264,7 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *
     saved_chunk_polygon_flags_or_mask = second;
     model_render_flags = flags_masked | hair_render_flags[0];
     if (alpha < 1.0f) {
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
     }
     if (specialColor != 0) {
         set_shadow_material_state();

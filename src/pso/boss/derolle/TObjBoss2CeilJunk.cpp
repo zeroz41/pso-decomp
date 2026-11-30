@@ -61,7 +61,7 @@ void TObjBoss2CeilJunk::render() {
       c.a = -1.0f + alpha;
       set_constant_material(&c);
     }
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     set_chunk_blend(0x2500);
   }
   push_matrix();
@@ -72,7 +72,7 @@ void TObjBoss2CeilJunk::render() {
   draw_ginja_object(boss2_common_resource->models[boss2_ceil_junk_model_index_table[kind]].model);
   pop_matrix();
   model_render_flags = saved_model_render_flags;
-  set_chunk_material_override_pair(0xFF00, 0);
+  set_chunk_material_override_pair(NJD_FST_MASK, 0);
 }
 
 void TObjBoss2CeilJunk::run_task() {

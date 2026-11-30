@@ -852,7 +852,7 @@ void TObjEneDarkGunner::render() {
             if (behavior_flags & 0x400000) {
                 f32 s;
                 model_render_flags |= 0x820;
-                set_chunk_material_override_pair(0xFF00, 0x800);
+                set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
                 s = -0.25f * fabs_float(sin_table_lookup(material_phase));
                 NJS_ARGB color = dark_gunner_pulse_color;
                 color.r = s;
@@ -888,7 +888,7 @@ void TObjEneDarkGunner::render() {
             }
             if (behavior_flags & 0x400000) {
                 set_constant_material(&dark_gunner_constant_material);
-                set_chunk_material_override_pair(0xFF00, 0);
+                set_chunk_material_override_pair(NJD_FST_MASK, 0);
             }
             model_render_flags = saved_model_render_flags;
             pop_matrix();
