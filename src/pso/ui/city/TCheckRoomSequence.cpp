@@ -37,6 +37,7 @@
 #include "pso/system/MemoryMove.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/item/Meseta.h"
 
 #pragma readonly_strings on
 
@@ -166,7 +167,7 @@ void TCheckRoomSequence::begin_meseta_withdrawal() {
     s32 amount;
     bank_meseta = get_room_data(get_split_screen_slot());
     if (bank_meseta > 0) {
-        amount = 999999 - player->get_actor_meseta();
+        amount = MESETA_MAX - player->get_actor_meseta();
         amount = (amount < bank_meseta) ? amount : bank_meseta;
         if (amount > 0) {
             if (number_input == NULL) {
@@ -583,7 +584,7 @@ s32 bank_has_free_row(s32 slot) {
 #pragma push
 #pragma optimization_level 1
 s32 get_bank_meseta_capacity(s32 i) {
-    return 999999 - bank_meseta_by_slot[i];
+    return MESETA_MAX - bank_meseta_by_slot[i];
 }
 #pragma pop
 

@@ -126,6 +126,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/DebugFont.h"
 #include "pso/math/AngleUnits.h"
+#include "pso/item/Meseta.h"
 #include "pso/object/base/EntityId.h"
 
 
@@ -3074,7 +3075,7 @@ s32 TObjPlayer::add_capped_counter_999(s32 amount) {
 s32 TObjChara::get_actor_level_index() { return this->stat_block->level; }
 
 s32 TObjPlayer::add_meseta(s32 amount) {
-  s32 limit = 999999;
+  s32 limit = MESETA_MAX;
   int maximum;
   this->stat_block->meseta += amount;
   maximum = limit;

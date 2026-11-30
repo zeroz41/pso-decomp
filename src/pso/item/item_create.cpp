@@ -207,6 +207,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/map/Episode.h"
+#include "pso/item/Meseta.h"
 
 // ---- TLobby_80104374.cpp
 
@@ -1079,7 +1080,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
       break;
 
     case 4:
-      meseta_limit = 0xf423f;
+      meseta_limit = MESETA_MAX;
       if (meseta_limit < item->data2.price)
     {
       flags |= 0x20;

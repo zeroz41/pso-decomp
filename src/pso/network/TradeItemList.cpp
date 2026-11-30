@@ -8,6 +8,7 @@
 #include "pso/player/TPlyItem.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/item/Meseta.h"
 
 
 s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
@@ -141,7 +142,7 @@ s32 TradeItemList::add_trade_item(u32 id, s32 count) {
     if (id == 0xFFFFFF01) {
         TradeItemEntry *meseta = get_meseta_entry();
         meseta->count += count;
-        return meseta->count > 999999;
+        return meseta->count > MESETA_MAX;
     }
     item = find_item_by_id(id);
     if (item == NULL) {

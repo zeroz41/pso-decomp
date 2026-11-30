@@ -163,6 +163,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/player/CountdownTimer.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/item/Meseta.h"
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
@@ -2081,7 +2082,7 @@ s32 TObjPlayer::can_pickup_item(TItemData *item_data) {
 
     if (item_data->lookup_item_def() != 0) {
         if ((u8) *(u8 *)item_data == 4) {
-            return get_actor_meseta() < 0xF423F;
+            return get_actor_meseta() < MESETA_MAX;
         }
         TItemList *list = this->inventory_objects->set_mode_and_refresh_object(item_data);
         if (list != NULL) {
@@ -2384,7 +2385,7 @@ s32 try_buy_item(TObjPlayer *player, TItemData *item) {
 #pragma push
 #pragma opt_propagation off
 s32 TObjPlayer::try_add_sale_meseta(s32 item_id, s32 amount, s32 count) {
-    s32 max = 999999;
+    s32 max = MESETA_MAX;
     if (max < this->stat_block->meseta + amount) {
         return 0;
     }
@@ -6100,8 +6101,8 @@ void TObjPlayer::clamp_stats(player_stats *out, player_stats *class_stats) {
         mark_meseta_clamped();
         return;
     }
-    if (meseta > 999999) {
-        out->meseta = 999999;
+    if (meseta > MESETA_MAX) {
+        out->meseta = MESETA_MAX;
         mark_meseta_clamped();
         return;
     }
