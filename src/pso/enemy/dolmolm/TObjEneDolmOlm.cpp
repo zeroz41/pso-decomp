@@ -438,9 +438,9 @@ s32 TObjEneDolmOlm::render_model_if_visible() {
 }
 void TObjEneDolmOlm::toggle_effect_render(NJS_OBJECT *) {
     switch (dolm_olm_effect_render_state) {
-    case 0x15:
-    case 0x1d:
-    case 0x49:
+    case 21:
+    case 29:
+    case 73:
         begin_effect_render();
         break;
     default:

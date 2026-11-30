@@ -1311,70 +1311,70 @@ void TBoss7DeRolLeC::advance_action_sequence() {
         this->action_index++;
         mode = boss7_derolle_c_difficulty_actions[game_difficulty_selection][this->action_index].action;
         switch (mode) {
-        case 0x1E:
+        case 30:
             if (calc_elapsed_scaled() > 0.0f) {
                 mode = 8;
             } else {
                 mode = 6;
             }
             break;
-        case 0x1F:
+        case 31:
             if (this->next_position_slot == 0) {
                 mode = 5;
             } else {
                 mode = 9;
             }
             break;
-        case 0x20:
+        case 32:
             if (calc_elapsed_scaled() > 0.0f) {
                 mode = 0xC;
             } else {
                 mode = 0xE;
             }
             break;
-        case 0x21:
+        case 33:
             if (this->next_position_slot == 0) {
                 mode = 3;
             } else {
                 mode = 0xB;
             }
             break;
-        case 0x23:
+        case 35:
             if (this->next_position_slot == 0) {
                 mode = 4;
             } else {
                 mode = 0xA;
             }
             break;
-        case 0x24:
+        case 36:
             if (this->next_position_slot == 0) {
                 mode = 0xF;
             } else {
                 mode = 0x10;
             }
             break;
-        case 0x25:
+        case 37:
             if (this->next_position_slot == 0) {
                 mode = 0x11;
             } else {
                 mode = 0x12;
             }
             break;
-        case 0x26:
+        case 38:
             if (this->next_position_slot == 0) {
                 mode = 0x13;
             } else {
                 mode = 0x14;
             }
             break;
-        case 0x27:
+        case 39:
             if (this->next_position_slot == 0) {
                 mode = 0x15;
             } else {
                 mode = 0x16;
             }
             break;
-        case 0x45:
+        case 69:
             retry = 1;
             this->action_index = 1;
             break;
@@ -1508,95 +1508,95 @@ void TBoss7DeRolLeC::play_persistent_sound_at(s32 id, Vec *pos) {
 void TBoss7DeRolLeC::dispatch_action(u32 state, s32 reason) {
     s32 slot;
     switch (state) {
-    case 0x0:
+    case 0:
         handle_opening_state(reason);
         return;
-    case 0x1:
+    case 1:
         handle_intro_camera_state(reason);
         return;
-    case 0x2:
+    case 2:
         handle_debug_pad_input(reason);
         return;
-    case 0x3:
+    case 3:
         handle_position_travel_state(reason, 0, 1);
         return;
-    case 0x4:
+    case 4:
         handle_side_jump_state(reason, 0, 2);
         return;
-    case 0x5:
+    case 5:
         handle_position_travel_state(reason, 0, 3);
         return;
-    case 0x6:
+    case 6:
         handle_position_travel_state(reason, 1, 2);
         return;
-    case 0x8:
+    case 8:
         handle_position_travel_state(reason, 1, 0);
         return;
-    case 0x9:
+    case 9:
         handle_position_travel_state(reason, 2, 3);
         return;
-    case 0xA:
+    case 10:
         handle_side_jump_state(reason, 2, 0);
         return;
-    case 0xB:
+    case 11:
         handle_position_travel_state(reason, 2, 1);
         return;
-    case 0xC:
+    case 12:
         handle_position_travel_state(reason, 3, 0);
         return;
-    case 0xD:
+    case 13:
         handle_forward_jump_state(reason);
         return;
-    case 0xE:
+    case 14:
         handle_position_travel_state(reason, 3, 2);
         return;
-    case 0x11:
+    case 17:
         handle_bite_state(reason, 0);
         return;
-    case 0x12:
+    case 18:
         handle_bite_state(reason, 2);
         return;
-    case 0x13:
+    case 19:
         handle_tentacle_attack_state(reason, 0);
         return;
-    case 0x14:
+    case 20:
         handle_tentacle_attack_state(reason, 2);
         return;
-    case 0x15:
+    case 21:
         handle_roll_dive_state(reason, 0);
         return;
-    case 0x16:
+    case 22:
         handle_roll_dive_state(reason, 2);
         return;
-    case 0xF:
+    case 15:
         handle_photon_pad_spawn_state(reason, 0);
         return;
-    case 0x10:
+    case 16:
         handle_photon_pad_spawn_state(reason, 2);
         return;
-    case 0x17:
+    case 23:
         handle_ceiling_attack_state(reason);
         return;
-    case 0x18:
+    case 24:
         handle_laser_attack_state(reason);
         return;
-    case 0x19:
+    case 25:
         handle_surface_state(reason, 0);
         return;
-    case 0x1A:
+    case 26:
         handle_surface_state(reason, 1);
         return;
-    case 0x1B:
+    case 27:
         handle_deep_sink_state(reason);
         return;
-    case 0x1C:
+    case 28:
         handle_death_state(reason);
         return;
-    case 0x1D:
+    case 29:
         handle_despawn_state(reason);
         return;
-    case 0x28:
-    case 0x29:
+    case 40:
+    case 41:
         slot = position_slot;
         if (slot < 5) {
             handle_position_travel_state(reason, slot, slot + 5);
@@ -1604,85 +1604,85 @@ void TBoss7DeRolLeC::dispatch_action(u32 state, s32 reason) {
         }
         handle_position_travel_state(reason, slot, slot - 5);
         return;
-    case 0x2A:
+    case 42:
         handle_position_travel_state(reason, 6, 7);
         return;
-    case 0x2B:
+    case 43:
         handle_position_travel_state(reason, 7, 8);
         return;
-    case 0x2C:
+    case 44:
         handle_position_travel_state(reason, 8, 5);
         return;
-    case 0x2D:
+    case 45:
         handle_position_travel_state(reason, 5, 6);
         return;
-    case 0x2E:
+    case 46:
         handle_position_travel_state(reason, 6, 5);
         return;
-    case 0x2F:
+    case 47:
         handle_position_travel_state(reason, 5, 8);
         return;
-    case 0x30:
+    case 48:
         handle_position_travel_state(reason, 8, 7);
         return;
-    case 0x31:
+    case 49:
         handle_position_travel_state(reason, 7, 6);
         return;
-    case 0x32:
+    case 50:
         handle_position_travel_state(reason, 6, 9);
         return;
-    case 0x33:
+    case 51:
         handle_position_travel_state(reason, 9, 8);
         return;
-    case 0x34:
+    case 52:
         handle_position_travel_state(reason, 8, 9);
         return;
-    case 0x35:
+    case 53:
         handle_position_travel_state(reason, 9, 6);
         return;
-    case 0x36:
+    case 54:
         handle_position_travel_state(reason, 5, 9);
         return;
-    case 0x37:
+    case 55:
         handle_position_travel_state(reason, 9, 7);
         return;
-    case 0x38:
+    case 56:
         handle_position_travel_state(reason, 7, 9);
         return;
-    case 0x39:
+    case 57:
         handle_position_travel_state(reason, 9, 5);
         return;
-    case 0x3A:
+    case 58:
         handle_crawfish_spawn_state(reason, 0);
         return;
-    case 0x3B:
+    case 59:
         handle_crawfish_spawn_state(reason, 1);
         return;
-    case 0x3C:
+    case 60:
         handle_crawfish_spawn_state(reason, 2);
         return;
-    case 0x3D:
+    case 61:
         handle_crawfish_spawn_state(reason, 3);
         return;
-    case 0x3E:
+    case 62:
         handle_crawfish_drain_state(reason);
         return;
-    case 0x3F:
+    case 63:
         handle_wait_state(reason);
         return;
-    case 0x40:
+    case 64:
         handle_tentacle_volley_state(reason, 0);
         return;
-    case 0x41:
+    case 65:
         handle_tentacle_volley_state(reason, 2);
         return;
-    case 0x42:
+    case 66:
         handle_retract_tentacles_state(reason);
         return;
-    case 0x43:
+    case 67:
         handle_extend_tentacles_state(reason);
         return;
-    case 0x44:
+    case 68:
         handle_tentacle_needle_barrage_state(reason);
     default:
         return;

@@ -1313,34 +1313,34 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
 
 void TObjEneRe7Berura::demo_frame_callback(NJS_OBJECT *) {
     switch (re7_berura_demo_state) {
-    case 0x2:
+    case 2:
         berura_node_saved_render_flags = model_render_flags;
         model_render_flags &= 0xFFFF7FFF;
         break;
-    case 0x3:
+    case 3:
         model_render_flags = berura_node_saved_render_flags;
         break;
-    case 0x4C:
-    case 0x50:
+    case 76:
+    case 80:
         forward_transform_to_view(re7_berura_demo_camera_ptr, re7_berura_demo_camera_ptr);
         re7_berura_demo_camera_ptr++;
         break;
-    case 0x21:
+    case 33:
         if (berura_demo_flag != 0) {
             re7_berura_demo_target->set_flags_and_apply_damage_color();
         }
         break;
-    case 0x38:
+    case 56:
         if (re7_berura_demo_flag != 0) {
             re7_berura_demo_target->set_flags_and_apply_damage_color();
         }
         break;
-    case 0x32:
+    case 50:
         if (berura_demo_flag != 0) {
             re7_berura_demo_target->clear_flag_and_notify();
         }
         break;
-    case 0x49:
+    case 73:
         if (re7_berura_demo_flag != 0) {
             re7_berura_demo_target->clear_flag_and_notify();
         }

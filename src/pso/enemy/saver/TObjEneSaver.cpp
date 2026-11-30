@@ -1045,7 +1045,7 @@ s32 TObjEneSaver::update_action_hold_status() {
         case 0:
         case 1:
         case 2:
-        case 0xB:
+        case 11:
             if (body_fade.advance_toward_max() == 1) {
                 state_flags &= ~0x43;
                 state_flags |= 4;
@@ -1067,7 +1067,7 @@ s32 TObjEneSaver::update_movement_status() {
         case 0:
         case 1:
         case 2:
-        case 0xB:
+        case 11:
             if (body_fade.advance_toward_max() == 1) {
                 state_flags &= ~0x43;
                 state_flags |= 4;

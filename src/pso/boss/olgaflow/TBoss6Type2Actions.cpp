@@ -322,12 +322,12 @@ void TBoss6Type2::update_attack_sequence() {
         create_dpbs();
     }
     switch (state_timer) {
-    case 0xA0:
+    case 160:
         spawn_particle_slot(8);
         spawn_particle_slot(9);
         spawn_particle_slot(0xA);
         break;
-    case 0x50:
+    case 80:
         destroy_part(8);
         destroy_part(9);
         destroy_part(0xA);

@@ -103,19 +103,19 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         frame = TBoss6Demo11_TYPE1_DEAD_progress_limit;
     }
     switch (timer) {
-    case 0x98:
+    case 152:
         play_sound_effect(0x40032104, 0, 0, 0);
         break;
-    case 0xF9:
+    case 249:
         play_sound_effect(0x40032B25, 0, 0, 0);
         break;
-    case 0x1E:
+    case 30:
         play_sound_effect(0x4003A811, 0, 0, 0);
         break;
-    case 0x3C:
-    case 0x5A:
-    case 0x14:
-    case 0xA:
+    case 60:
+    case 90:
+    case 20:
+    case 10:
         play_sound_effect(0x40032E23, 0, 0, 0);
         break;
     }
@@ -123,12 +123,12 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         play_persistent_sound(0x4003A424, this, NULL, 0, 0);
     }
     switch (timer) {
-    case 0xE:
+    case 14:
         q = &effect_points[4];
         spawn_particle_effect_with_flags(q, 0x21C, 0x40);
         spawn_particle_effect_with_flags(q, 0x21D, 0x40);
         break;
-    case 0x4E:
+    case 78:
         q = &effect_points[3];
         spawn_particle_effect_with_flags(q, 0x21C, 0x40);
         spawn_particle_effect_with_flags(q, 0x21D, 0x40);

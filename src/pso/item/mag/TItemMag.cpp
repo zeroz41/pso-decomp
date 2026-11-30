@@ -1123,7 +1123,7 @@ void TItemMag::evolve_second_form() {
             evolve_into(4);
         }
         break;
-    case 13:
+    case 0xD:
         if (dominant & 0x110) {
             evolve_into(2);
             return;
@@ -1137,7 +1137,7 @@ void TItemMag::evolve_second_form() {
             return;
         }
         break;
-    case 25:
+    case 0x19:
         if (dominant & 0x120) {
             evolve_into(0x1A);
             return;

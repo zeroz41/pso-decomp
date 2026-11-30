@@ -1060,10 +1060,10 @@ void TObjEneEpsilonBody::render_body_effect() {
 
 void TObjEneEpsilonBody::record_camera_angle_samples(NJS_OBJECT *) {
     switch (epsilon_guard_camera_sample_phase) {
-    case 0x1C:
-    case 0x26:
-    case 0x30:
-    case 0x3A:
+    case 28:
+    case 38:
+    case 48:
+    case 58:
         forward_transform_to_view(&epsilon_body_node_origin, epsilon_guard_camera_sample_read_ptr);
         *epsilon_guard_angle_sample_write_ptr = (s32)(RADIANS_TO_ANGLE * atan2_float(
             epsilon_guard_camera_sample_read_ptr->x - epsilon_guard_camera_sample_end_ptr->x,

@@ -1283,7 +1283,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
     case 2:
     case 3:
         break;
-    case 0x34: {
+    case 52: {
         f32 k = re4_sorcerer_effect_render_scale;
         t = model_render_flags;
         re4_sorcerer_saved_render_flags = t;
@@ -1292,7 +1292,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
         begin_effect_render();
         break;
     }
-    case 0x37:
+    case 55:
         model_render_flags = re4_sorcerer_saved_render_flags;
         toggle_particle_effect();
         break;

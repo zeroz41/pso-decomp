@@ -329,12 +329,12 @@ void TBoss6GravBall::update_state() {
         pull_players();
         play_persistent_sound(0x4003B51A, this, &ball_position, 0, 0);
         switch (owner->get_gravity_attack_state()) {
-        case 0x27:
+        case 39:
             return;
-        case 0x1D:
+        case 29:
             break;
-        case 0x1E:
-        case 0x1F:
+        case 30:
+        case 31:
             destroy_part(0);
             destroy_part(1);
             destroy_part(2);
@@ -344,7 +344,7 @@ void TBoss6GravBall::update_state() {
             state = 1;
             play_sound_effect(0x4003B516, &ball_position, 0, 0);
             break;
-        case 0x20:
+        case 32:
         default:
             queue_destruction();
             break;

@@ -311,7 +311,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 return 0;
             }
             switch (arg) {
-            case 0xd:
+            case 13:
                 if (is_trap_stock_empty(this, 0)) {
                     return 0;
                 }
@@ -319,7 +319,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                     return 0;
                 }
                 break;
-            case 0xe:
+            case 14:
                 if (is_trap_stock_empty(this, 1)) {
                     return 0;
                 }
@@ -327,7 +327,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                     return 0;
                 }
                 break;
-            case 0xf:
+            case 15:
                 if (is_trap_stock_empty(this, 2)) {
                     return 0;
                 }
@@ -335,7 +335,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                     return 0;
                 }
                 break;
-            case 0x10:
+            case 16:
                 if (is_trap_stock_empty(this, 3)) {
                     return 0;
                 }

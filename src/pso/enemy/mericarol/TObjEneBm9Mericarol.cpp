@@ -1143,9 +1143,9 @@ void TObjEneBm9Mericarol::run_demo_task() {  }
 
 void TObjEneBm9Mericarol::update_particle_effect(NJS_OBJECT *) {
     switch (mericarol_node_counter) {
-    case 0x21:
-    case 0x2B:
-    case 0x64:
+    case 33:
+    case 43:
+    case 100:
         begin_effect_render();
         break;
     default:

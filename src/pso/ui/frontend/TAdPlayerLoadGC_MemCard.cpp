@@ -720,7 +720,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
         break;
     }
     switch (TAdPlayerLoadGC::find_card_file(chan, name)) {
-    case -251:
+    case -0xFB:
         card_result_code = -0xFB;
         return -0xFB;
     case -1:

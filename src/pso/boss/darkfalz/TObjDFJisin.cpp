@@ -339,10 +339,10 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
         rotate_matrix_by_node_angles(node->ang, node->evalflags & 0x20);
         scale_current_matrix(node->scl);
         switch (matrix_node_index) {
-        case 0x3B:
+        case 59:
             matrix_mult_vec(0, &dark_falz_jisin_zero_vec, &dark_falz_head_node_position);
             break;
-        case 0x3A:
+        case 58:
             matrix_mult_vec(0, &dark_falz_jisin_zero_vec, &dark_falz_part_node_position);
             break;
         }
@@ -367,10 +367,10 @@ void TObjDFTenchuFuru::unregister_callback() { set_chunk_model_node_callback(0);
 extern "C" {
 void TObjDFTenchuFuru::capture_matrix_by_frame(NJS_OBJECT *) {
     switch (matrix_node_index) {
-    case 0x3B:
+    case 59:
         get_current_matrix(&df_captured_matrix_pair[0]);
         break;
-    case 0x3A:
+    case 58:
         get_current_matrix(&df_captured_matrix_pair[1]);
         break;
     }

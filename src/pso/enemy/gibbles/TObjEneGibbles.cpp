@@ -559,7 +559,7 @@ s32 TObjEneGibbles::update_action_hold_status() {
         case 0:
         case 1:
         case 2:
-        case 0xa:
+        case 10:
             if (fade.advance_toward_max() == 1) {
                 this->status_flags &= ~0x143;
                 this->status_flags |= 4;
@@ -581,7 +581,7 @@ s32 TObjEneGibbles::update_movement_status() {
         case 0:
         case 1:
         case 2:
-        case 0xa:
+        case 10:
             if (fade.advance_toward_max() == 1) {
                 this->status_flags &= ~0x143;
                 this->status_flags |= 4;
@@ -1714,7 +1714,7 @@ void TObjEneGibbles::update_position() {
     switch (this->mode) {
     case 2:
     case 6:
-    case 0xA:
+    case 10:
         this->body_center.y += this->jump_height;
         break;
     }

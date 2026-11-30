@@ -1037,11 +1037,11 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
 
           case 5:
 
-          case 0x10:
+          case 16:
 
-          case 0x12:
+          case 18:
 
-          case 0x15:
+          case 21:
             flags |= 1;
             break;
 

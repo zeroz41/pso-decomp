@@ -207,10 +207,10 @@ u32 TObjEneRecobox::remap_area_sound_id(u32 id) {
     }
     ret = get_current_floor_area();
     switch (ret) {
-    case 0x22:
+    case 34:
         ret = id - 0x40010000 + 0x4E19;
         break;
-    case 0x23:
+    case 35:
         ret = id - 0x40010000 + 0x4E28;
         break;
     default:

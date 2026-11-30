@@ -161,8 +161,8 @@ void update_card_find(s32 card_channel) {
         }
         CARDUnmount(card_channel);
         break;
-    case 0: case 6: case 7: case 8: case 9: case 0xA: case 0xB: case 0xC:
-    case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 0: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -172,7 +172,7 @@ void step_set_attributes(s32 card_channel) {
 
     switch (load_request_slots[card_channel].step) {
 
-    case 0x11:
+    case 17:
         if (get_or_set_channel_flag(card_channel, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(card_channel);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -206,7 +206,7 @@ void step_set_attributes(s32 card_channel) {
             load_request_slots[card_channel].step = 0x18;
         }
         break;
-    case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -214,7 +214,7 @@ void update_card_delete(s32 card_channel) {
     CardRequestSlot *s;
 
     switch (load_request_slots[card_channel].step) {
-    case 0xF:
+    case 15:
         if (get_or_set_channel_flag(card_channel, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(card_channel);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -248,14 +248,14 @@ void update_card_delete(s32 card_channel) {
             load_request_slots[card_channel].step = 0x18;
         }
         break;
-    case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
 void update_card_rename(s32 card_channel) {
 
     switch (load_request_slots[card_channel].step) {
-    case 0xd:
+    case 13:
         if (get_or_set_channel_flag(card_channel, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(card_channel);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -289,7 +289,7 @@ void update_card_rename(s32 card_channel) {
             load_request_slots[card_channel].step = 0x18;
         }
         break;
-    case 0xf: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -361,7 +361,7 @@ void update_card_write(s32 file) {
                 break;
             }
         }
-    case 0x14:
+    case 20:
         id = *channel;
         if (get_or_set_channel_flag(id, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(id);
@@ -413,8 +413,8 @@ void update_card_write(s32 file) {
             }
         }
         break;
-    case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12: case 0x13:
-    case 0x16: case 0x17: case 0x18:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19:
+    case 22: case 23: case 24:
         return;
     default:
         return;
@@ -489,8 +489,8 @@ void update_card_read(s32 file) {
             }
         }
         break;
-    case 0xB: case 0xC: case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12:
-    case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18:
+    case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     default:
         return;
@@ -560,11 +560,11 @@ void update_card_open(s32 file) {
             st[id * 0x1A] = 0x16;
         }
         break;
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x17:
-    case 0x18:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
         return;
     default:
         return;
@@ -587,7 +587,7 @@ void update_card_create(s32 file) {
   id = *channel;
   switch (st[id * 0x1A])
   {
-    case 0x6:
+    case 6:
       if (get_or_set_channel_flag(id, 2) == 1)
     {
       saved_card_disk_id = CARDGetDiskID(id);
@@ -613,7 +613,7 @@ void update_card_create(s32 file) {
     }
       st[id * 0x1A] = 0x7;
 
-    case 0x7:
+    case 7:
       res = CARDGetResultCode(*channel);
       id = *channel;
       load_request_slots[id].result = res;
@@ -644,7 +644,7 @@ void update_card_create(s32 file) {
       return;
     }
 
-    case 0x13:
+    case 19:
       rec = (CardFileEntry *)((reinterpret_cast<size_t>(&card_disk_id) + off) + OPEN_FILES_OFFSET);
       res = CARDGetStatus(*channel, *((s32 *) ((reinterpret_cast<size_t>(&card_disk_id) + off) + OPEN_FILE_NUMBER_OFFSET)), &rec->stat);
       id = *channel;
@@ -662,15 +662,15 @@ void update_card_create(s32 file) {
     }
       break;
 
-    case 0x14:
+    case 20:
 
-    case 0x15:
+    case 21:
 
-    case 0x16:
+    case 22:
 
-    case 0x17:
+    case 23:
 
-    case 0x18:
+    case 24:
       return;
 
     default:
@@ -749,8 +749,8 @@ void update_card_mount(s32 card_channel) {
         load_request_slots[card_channel].status = 0;
         load_request_slots[card_channel].step = 0x16;
         break;
-    case 0: case 6: case 7: case 8: case 9: case 0xA: case 0xB: case 0xC:
-    case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 0: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }

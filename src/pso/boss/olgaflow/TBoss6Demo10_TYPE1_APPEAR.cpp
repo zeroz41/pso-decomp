@@ -64,11 +64,11 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         play_sound_effect(0x4003A105, 0, 0, 0);
     }
     switch (timer) {
-    case 0x1B8:
-    case 0xFA:
+    case 440:
+    case 250:
         play_sound_effect(0x4003A811, 0, 0, 0);
         break;
-    case 0x154:
+    case 340:
         play_sound_effect(0x40031222, 0, 0, 0);
         break;
     }
@@ -89,8 +89,8 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
             emitter->set_flags(0x40);
         }
         break;
-    case 0x1AC:
-    case 0x8E:
+    case 428:
+    case 142:
         if (emitter != NULL) {
             TParticleCtrl::release(emitter);
             emitter = NULL;
@@ -100,7 +100,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
             emitter->set_flags(0x40);
         }
         break;
-    case 0x11D:
+    case 285:
         if (emitter != NULL) {
             TParticleCtrl::release(emitter);
             emitter = NULL;

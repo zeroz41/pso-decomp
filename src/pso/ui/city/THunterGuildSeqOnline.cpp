@@ -111,8 +111,8 @@ void THunterGuildSeqOnline_Server::update_state() {
     case 5: update(); break;
     case 6: create_judgment_item_window(); break;
     case 7: handle_judgment_choice(); break;
-    case 9: set_state(0xC); break;
-    case 10: set_state(0xC); break;
+    case 9: set_state(12); break;
+    case 10: set_state(12); break;
     case 12: close_window(); break;
     case 13: confirm_and_close_if_valid(); break;
     case 14: return;

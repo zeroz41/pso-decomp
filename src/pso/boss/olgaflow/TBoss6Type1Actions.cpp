@@ -610,9 +610,9 @@ void TBoss6Type1::set_phase_timer_3E() {
 void TBoss6Type1::update_action_timer() {
     interpolate_pos_to_target(action_timer, action_duration);
     switch (action_timer) {
-    case 0x48:
-    case 0x3E:
-    case 0x52:
+    case 72:
+    case 62:
+    case 82:
         fire_kakusan_shots();
         break;
     }

@@ -183,24 +183,24 @@ void TObjDFDemo0::run_task() {
         play_sound_effect(0x3C604, &df_demo0_center, 0, 1);
         start_pad_rumble_all(0xC0, 0xF);
         break;
-    case 0x50:
+    case 80:
         play_sound_effect(0x3A805, 0, 0, 0);
-    case 0x64:
-    case 0x78:
+    case 100:
+    case 120:
         play_sound_effect(0x4003D006, &df_demo0_center, 0, 1);
         start_pad_rumble_all(0xC0, 0xF);
         break;
-    case 0x8C:
+    case 140:
         play_sound_effect(0x36408, &df_demo0_center, 0, 1);
         start_pad_rumble_all(0xC0, 0xF);
         break;
-    case 0x92:
+    case 146:
         play_sound_effect(0x3DA03, &df_demo0_center, 0, 1);
         break;
-    case 0xAA:
+    case 170:
         play_sound_effect(0x40039E09, &df_demo0_center, 0, 1);
         break;
-    case 0xC8:
+    case 200:
         play_sound_effect(0x40039E21, &df_demo0_center, 0, 1);
         start_pad_rumble_all(0xC0, 0xF);
         break;

@@ -174,16 +174,16 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
         secondary_frame -= 30.0f;
     }
     switch (timer) {
-    case 0xE:
+    case 14:
         play_sound_effect(0x40039E28, 0, 0, 0);
         break;
-    case 0x72:
+    case 114:
         play_sound_effect(0x4003A129, 0, 0, 0);
         break;
-    case 0xEE:
+    case 238:
         play_sound_effect(0x4003972A, 0, 0, 0);
         break;
-    case 0x11D:
+    case 285:
         play_sound_effect(0x40031C2B, 0, 0, 0);
         break;
     }

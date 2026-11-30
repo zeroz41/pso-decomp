@@ -166,14 +166,14 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         frame = 499.0f;
     }
     switch (timer) {
-    case 0x0:
+    case 0:
         play_sound_effect(0x4003232C, 0, 0, 0);
         break;
-    case 0xAE:
-    case 0xCF:
+    case 174:
+    case 207:
         play_sound_effect(0x4003942D, 0, 0, 0);
         break;
-    case 0x23B:
+    case 571:
         play_sound_effect(0x40032830, 0, 0, 0);
         break;
     }
@@ -184,8 +184,8 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         play_persistent_sound(0x32D2F, this, NULL, 0, 0);
     }
     switch (timer) {
-    case 0xAE:
-    case 0xCF: {
+    case 174:
+    case 207: {
         Vec p = camera_position;
         vec3_add_to(&p, &boss6_type2_dead_burst_offset);
         spawn_particle_effect_with_flags(&p, 0x221, 0x40);
@@ -195,7 +195,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
     case 0x1AC:
         spawn_particle_effect_with_flags(&effect_position_8, 0x223, 0x40);
         break;
-    case 0x23A: {
+    case 570: {
         Vec p = camera_position;
         vec3_add_to(&p, &boss6_type2_dead_final_offset);
         spawn_particle_effect_with_flags(&p, 0xA4, 0x40);

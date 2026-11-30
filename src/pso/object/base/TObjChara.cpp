@@ -1062,7 +1062,7 @@ s32 TObjChara::update_evp_status() {
     if (this->obj_isState2_324()) {
         if (!this->test_actor_flags(3)) {
             switch (this->get_status_effect_type(0)) {
-            case 0x10:
+            case 16:
                 adjust_evp((s32)(this->get_base_evp() * -this->get_status_effect_amount(0)));
                 break;
             }
@@ -1652,7 +1652,7 @@ void TObjChara::apply_shock_status() {
 
 void TObjChara::clear_harmful_statuses() {
     switch (this->get_status_effect_type(0)) {
-    case 0x10:
+    case 16:
         adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
         break;
     }
@@ -1667,14 +1667,14 @@ void TObjChara::clear_harmful_statuses() {
     this->status_effects[0].clear();
     this->status_effects[1].clear();
     switch (this->get_status_effect_type(2)) {
-    case 0xB:
+    case 11:
         this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
         this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
         this->status_effects[2].clear();
         break;
     }
     switch (this->get_status_effect_type(3)) {
-    case 0xC:
+    case 12:
         this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
         this->status_effects[3].clear();
         break;
@@ -1751,7 +1751,7 @@ void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
 #pragma pop
 void TObjChara::cure_poison_ailment() {
     switch (this->get_status_effect_type(0)) {
-    case 0xf:
+    case 15:
         actorFlags &= ~3;
         low_game_flags = actorFlags & 0x3f;
         this->status_effects[0].clear();
@@ -1761,7 +1761,7 @@ void TObjChara::cure_poison_ailment() {
 
 void TObjChara::cure_paralysis() {
     switch (this->get_status_effect_type(0)) {
-    case 0x10:
+    case 16:
         adjust_evp((s32) ((f32) this->get_base_evp() * -this->get_status_effect_amount(0)));
         actorFlags &= ~3;
         low_game_flags = actorFlags & 0x3f;
@@ -1772,7 +1772,7 @@ void TObjChara::cure_paralysis() {
 
 void TObjChara::clear_all_status_effects() {
     switch (this->get_status_effect_type(0)) {
-    case 0x10:
+    case 16:
         this->adjust_evp((s32) ((f32) this->get_base_evp() * -this->get_status_effect_amount(0)));
         break;
     }
@@ -3336,7 +3336,7 @@ void TObjChara::add_id_to_slots(u16 id) {
 void TObjChara::apply_anti_technique(s32 level) {
     if (level >= 0) {
         switch (this->get_status_effect_type(0)) {
-        case 0xF:
+        case 15:
             this->actorFlags &= ~3;
             this->status_effects[0].clear();
         }
@@ -3351,7 +3351,7 @@ void TObjChara::apply_anti_technique(s32 level) {
     }
     if (level >= 2) {
         switch (this->get_status_effect_type(0)) {
-        case 0x10:
+        case 16:
             adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
             this->actorFlags &= ~3;
             this->status_effects[0].clear();
@@ -3359,27 +3359,27 @@ void TObjChara::apply_anti_technique(s32 level) {
     }
     if (level >= 3) {
         switch (this->get_status_effect_type(1)) {
-        case 0x12:
+        case 18:
             this->actorFlags &= ~0x3C;
             this->status_effects[1].clear();
         }
     }
     if (level >= 4) {
         switch (this->get_status_effect_type(1)) {
-        case 0x11:
+        case 17:
             this->actorFlags &= ~0x3C;
             this->status_effects[1].clear();
         }
     }
     if (level >= 5) {
         switch (this->get_status_effect_type(2)) {
-        case 0xB:
+        case 11:
             this->adjust_atp((int)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
             this->adjust_atp_range((int)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
             this->status_effects[2].clear();
         }
         switch (this->get_status_effect_type(3)) {
-        case 0xC:
+        case 12:
             this->adjust_dfp((int)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
             this->status_effects[3].clear();
         }

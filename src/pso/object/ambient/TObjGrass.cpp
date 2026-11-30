@@ -1265,29 +1265,29 @@ void TObjGrass::update_camera_vec_by_stage(NJS_OBJECT *) {
     Vec *v;
 
     switch (grass_render_node_index) {
-    case 0x31:
+    case 49:
         v = &grass_camera_vec;
         grass_camera_vec.x = (0.0f);
         v->y = (0.0f);
         v->z = (0.0f);
         transform_vec_by_camera(&ninja_camera, v, v);
         break;
-    case 0x32:
+    case 50:
         break;
-    case 0x34:
+    case 52:
         break;
-    case 0x35:
+    case 53:
         v = &grass_render_vec;
         grass_render_vec.x = (0.0f);
         v->y = (0.0f);
         v->z = (0.0f);
         transform_vec_by_camera(&ninja_camera, v, v);
         break;
-    case 0x3F:
+    case 63:
         break;
-    case 0x49:
+    case 73:
         break;
-    case 0xC:
+    case 12:
         v = &grass_origin_vec;
         grass_origin_vec.x = (0.0f);
         v->y = (0.0f);

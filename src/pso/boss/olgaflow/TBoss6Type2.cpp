@@ -429,12 +429,12 @@ void TBoss6Type2::update_attack_target() {
 
     action = low_hp != 0 ? 0x1F : 0x21;
     switch (action_state) {
-    case 0x1D:
+    case 29:
         return;
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x21:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
         previous_target = target_client;
         target = pick_target_client();
         if (target == NO_ENTITY_ID) {
@@ -1544,7 +1544,7 @@ void TBoss6Type2::update_head_aim() {
     switch ((s32)action_state) {
     case 3:
     case 6: case 7: case 8: case 9: case 10: case 11:
-    case 0x1B: case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21:
+    case 27: case 28: case 29: case 30: case 31: case 32: case 33:
         this->update_target();
         break;
     default:
@@ -1566,8 +1566,8 @@ void TBoss6Type2::clear_head_aim() { aim_toward_point(NULL); }
 
 void TBoss6Type2::update_camera() {
     switch ((s32)action_state) {
-    case 0xE:
-    case 0x1C:
+    case 14:
+    case 28:
         TBoss6Type2::request_default_follow_camera();
         break;
     default:
@@ -1996,7 +1996,7 @@ void TBoss6Type2::update_possess_target() {
             this->target_state = this->choose_next_index();
         }
         switch (this->action_state) {
-        case 0x1A:
+        case 26:
             restore_target_player_state();
             this->possess_target = NO_ENTITY_ID;
             break;

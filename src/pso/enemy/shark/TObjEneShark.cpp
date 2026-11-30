@@ -185,9 +185,9 @@ void TObjEneShark::beast_update_appear() {
 
 void update_particle_by_phase(NJS_OBJECT *) {
     switch (shark_render_node_index) {
-    case 0x10:
-    case 0x1A:
-    case 0x20:
+    case 16:
+    case 26:
+    case 32:
         begin_effect_render();
         break;
     default:

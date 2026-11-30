@@ -4024,12 +4024,12 @@ s32 TObjPlayer::get_recovery_need_flags() {
         flags |= 4;
     }
     switch (this->get_status_effect_type(2)) {
-    case 0xB:
+    case 11:
         flags |= 4;
         break;
     }
     switch (this->get_status_effect_type(3)) {
-    case 0xC:
+    case 12:
         flags |= 4;
         break;
     }
