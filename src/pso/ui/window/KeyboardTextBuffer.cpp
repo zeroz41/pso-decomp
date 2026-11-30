@@ -39,7 +39,7 @@ void KeyboardTextBuffer::set_text_from_string(const char *s) {
         return;
     }
     jp = current_language == LANGUAGE_JAPANESE ? 1 : 0;
-    if (*s == 9) {
+    if (*s == '\t') {
         s += 2;
         switch (s[-1]) {
         case 'J':
@@ -98,7 +98,7 @@ s32 KeyboardTextBuffer::is_buffer_blank() {
     }
     p = buffer;
     while ((s32)*p != 0) {
-        if ((s32)*p++ != 0x20) {
+        if ((s32)*p++ != ' ') {
             return 0;
         }
     }

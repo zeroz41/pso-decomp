@@ -302,7 +302,7 @@ s32 parse_hex_string(char *s) {
     while ((c = s[i]) >= '0' && c <= 'f') {
         if (c >= '0' && c <= '9') {
             v = c + (v << 4);
-            v -= 0x30;
+            v -= '0';
         } else if (c >= 'a' && c <= 'f') {
             v = c + (v << 4);
             v -= 0x57;

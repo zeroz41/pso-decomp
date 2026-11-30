@@ -24,9 +24,9 @@ s16 init_ucb_entries(void) {
     e = udp_runtime_state.entries;
     i = 0;
     while (i < udp_runtime_state.count) {
-        e->signature[0] = 0x55;
-        e->signature[1] = 0x43;
-        e->signature[2] = 0x42;
+        e->signature[0] = 'U';
+        e->signature[1] = 'C';
+        e->signature[2] = 'B';
         e->index = i;
         e->active = 0;
         i++;

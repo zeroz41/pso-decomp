@@ -590,14 +590,14 @@ void TObjEneMe1Canadin::update_fade_sequence() {
         if ((f32)this->fade_step_timer >= 2.0f) {
             this->fade_step_timer = 0;
             switch (((s8 **)canadin_leader_fade_sequence_table)[this->fade_sequence][this->fade_cursor++]) {
-            case 0x62:
+            case 'b':
                 this->core_color.a = 0.0f;
                 break;
-            case 0x63:
+            case 'c':
                 this->fade_mode = 0;
                 copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
                 break;
-            case 0x61:
+            case 'a':
                 this->core_color.a = 1.0f;
                 break;
             }

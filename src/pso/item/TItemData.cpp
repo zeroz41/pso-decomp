@@ -1497,7 +1497,7 @@ void TItemData::format_item_name(char *buf) {
         if (is_custom_name_srank()) {
             memset(tmp, 0, sizeof(tmp));
             decode_packed_name_chars(tmp);
-            if (tmp[0] - 0x41 == 1) {
+            if (tmp[0] - 'A' == 1) {
                 if (data1.data_u8[3] != 0) {
                     sprintf(buf, "%s +%d", &tmp[1], data1.data_u8[3]);
                 } else {

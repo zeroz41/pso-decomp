@@ -113,7 +113,7 @@ static inline s16 modem_read_line(u8 **src, u8 *dst) {
         return 0;
     }
     while ((c = *q++) != 0) {
-        if (c == 10) {
+        if (c == '\n') {
             q++;
             break;
         }
@@ -463,26 +463,26 @@ s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
 
     p = src;
     n = 0;
-    while (*p++ == 32) {
+    while (*p++ == ' ') {
         n++;
     }
     src += n;
     if (*src == 0) {
         return 0;
     }
-    if (*src == 34) {
+    if (*src == '"') {
         escape = 0;
         hex = 0;
         value = 0;
         src++;
-        while ((c = *src++) != 0 && c != 10) {
+        while ((c = *src++) != 0 && c != '\n') {
             if (hex != 0) {
-                if (c >= 48 && c <= 57) {
+                if (c >= '0' && c <= '9') {
                     value = value * 16 + (c - '0');
                     if (--hex == 0) {
                         *dst++ = c;
                     }
-                } else if (c >= 97 && c <= 102) {
+                } else if (c >= 'a' && c <= 'f') {
                     value = value * 16 + (c - '0' + 10);
                     if (--hex == 0) {
                         *dst++ = c;
@@ -491,22 +491,22 @@ s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
                     hex = 0;
                 }
             } else if (escape != 0) {
-                if (c == 114) {
+                if (c == 'r') {
                     *dst++ = '\r';
-                } else if (c == 110) {
+                } else if (c == 'n') {
                     *dst++ = '\n';
-                } else if (c == 92) {
+                } else if (c == '\\') {
                     *dst++ = '\\';
-                } else if (c == 34) {
+                } else if (c == '"') {
                     *dst++ = '"';
-                } else if (c == 120) {
+                } else if (c == 'x') {
                     hex = 2;
                     value = 0;
                 }
                 escape = 0;
-            } else if (c == 92) {
+            } else if (c == '\\') {
                 escape = 1;
-            } else if (c == 34) {
+            } else if (c == '"') {
                 src++;
                 break;
             } else {
@@ -514,8 +514,8 @@ s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
             }
         }
     } else {
-        while ((c = *src++) != 0 && c != 10) {
-            if (c == 32 || c == 44 || c == 34) {
+        while ((c = *src++) != 0 && c != '\n') {
+            if (c == ' ' || c == ',' || c == '"') {
                 break;
             }
             *dst++ = c;
@@ -525,11 +525,11 @@ s16 modem_script_next_token(u8 *src, u8 *dst, u8 **next) {
     *dst = 0;
     src--;
     p = src;
-    while (*p++ == 32) {
+    while (*p++ == ' ') {
         n++;
     }
     src += n;
-    if (*src == 44) {
+    if (*src == ',') {
         src++;
     }
     *next = src;

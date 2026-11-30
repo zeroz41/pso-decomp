@@ -195,7 +195,7 @@ void init_modem_buffer_config(ModemSessionState *state) {
     state->config->no_carrier_response = modem_no_carrier_response;
     state->config->no_dialtone_response = modem_no_dialtone_response;
     state->config->ring_response = modem_ring_response;
-    state->config->terminator = 0xD;
+    state->config->terminator = '\r';
     state->config->init_script = modem_initialization_script;
     state->config->dial_script = modem_dial_script;
     state->config->hangup_script = 0;

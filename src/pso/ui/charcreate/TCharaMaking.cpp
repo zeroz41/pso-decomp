@@ -360,7 +360,7 @@ s32 validate_player_visual_record(void *record) {
     if (bad == 0) {
         char *q;
         for (q = d->name; *q != 0; q++) {
-            if (*q < 0x20 || *q >= 0x7F) {
+            if (*q < ' ' || *q >= 0x7F) {
                 bad = 1;
                 break;
             }
@@ -369,7 +369,7 @@ s32 validate_player_visual_record(void *record) {
     if (bad == 0) {
         char *q;
         q = d->name;
-        while (*q == 0x20) {
+        while (*q == ' ') {
             q++;
         }
         if (*q == 0) {

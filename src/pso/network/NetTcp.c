@@ -72,9 +72,9 @@ s16 NetTCPInit(void) {
     for (i = 0; i < (n = tcp_protocol_state.count); i++) {
         e->listener = -1;
         e->state = 0;
-        e->tag[0] = 0x54;
-        e->tag[1] = 0x43;
-        e->tag[2] = 0x42;
+        e->tag[0] = 'T';
+        e->tag[1] = 'C';
+        e->tag[2] = 'B';
         e->index = i;
         e++;
     }

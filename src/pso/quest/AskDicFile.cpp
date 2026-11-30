@@ -285,7 +285,7 @@ s32 jis_to_halfwidth_kana(u8 *output, u16 code) {
         }
         return 1;
     default:
-        *output = 0x20;
+        *output = ' ';
         return 1;
     }
 }

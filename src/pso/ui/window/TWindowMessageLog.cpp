@@ -172,7 +172,7 @@ void chat_log_remove_line(s32 index) {
 }
 
 s32 chat_text_lacks_language_tag(const char *text) {
-    if (text[0] != 9) {
+    if (text[0] != '\t') {
         return 1;
     }
     switch (text[1]) {
@@ -206,7 +206,7 @@ void cache_last_chat_line(const char *text) {
         }
         chat_last_line_buffer = dest;
         if (lacks_language_tag != 0) {
-            dest[0] = 9;
+            dest[0] = '\t';
             if (current_language == LANGUAGE_JAPANESE) {
                 dest[1] = 'J';
                 dest += 2;

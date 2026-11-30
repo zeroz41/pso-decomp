@@ -169,47 +169,47 @@ s32 keyboard_get_ascii_key() {
   switch (key)
   {
     case 0x33:
-      return 0x30;
+      return '0';
     case 0x61:
-      return 0xD;
+      return '\r';
     case 0x4C:
       return 0x1B;
     case 0x50:
       return 8;
     case 0x51:
-      return (float) 9;
+      return (float) '\t';
     case 0x3C:
-      result = 0x2C;
+      result = ',';
       if (shift_held != 0)
     {
-      return 0x3C;
+      return '<';
     }
       return result;
     case 0x3D:
-      result = 0x2E;
+      result = '.';
       if (shift_held != 0)
     {
-      return 0x3E;
+      return '>';
     }
       return result;
     case 0x39:
-      result = 0x3B;
+      result = ';';
       if (shift_held != 0)
     {
-      return 0x2B;
+      return '+';
     }
       return result;
     case 0x3A:
-      result = 0x3A;
+      result = ':';
       if (shift_held != 0)
     {
-      return 0x2A;
+      return '*';
     }
       return result;
     case 0x52:
       if (shift_held != 0)
     {
-      return 0x5F;
+      return '_';
     }
     default:
       result = 0;

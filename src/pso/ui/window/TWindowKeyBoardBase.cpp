@@ -57,22 +57,22 @@ extern "C" {
 #pragma push
 #pragma readonly_strings on
 int TWindowKeyBoardBase::is_alnum(u16 code) {
-    if ((s32) code < 0x30) {
+    if ((s32) code < '0') {
         return 0;
     }
-    if ((s32) code <= 0x39) {
+    if ((s32) code <= '9') {
         return 1;
     }
-    if ((s32) code < 0x41) {
+    if ((s32) code < 'A') {
         return 0;
     }
-    if ((s32) code <= 0x5A) {
+    if ((s32) code <= 'Z') {
         return 1;
     }
-    if ((s32) code < 0x61) {
+    if ((s32) code < 'a') {
         return 0;
     }
-    if ((s32) code <= 0x7A) {
+    if ((s32) code <= 'z') {
         return 1;
     }
     return 0;
@@ -454,7 +454,7 @@ void TWindowKeyBoardBase::key_space() {
     }
     mode_flags = (s32)composition_flags;
     if (!(mode_flags & 0x80) && !(mode_flags & 0x100) && !(mode_flags & 0x200)) {
-        active_text->insert_char(0x20);
+        active_text->insert_char(' ');
     }
 }
 
@@ -525,14 +525,14 @@ void TWindowKeyBoardBase::insert_character(u16 code) {
     if ((f & 0x10) && code >= 0x80U) {
         return;
     }
-    if ((f & 0x80) && !((s32)code >= 0x41 && (s32)code <= 0x5A)) {
+    if ((f & 0x80) && !((s32)code >= 'A' && (s32)code <= 'Z')) {
         return;
     }
     if ((f & 0x100) && !TWindowKeyBoardBase::is_alnum(code)) {
         return;
     }
     f = composition_flags;
-    if ((f & 0x200) && !((s32)code >= 0x30 && (s32)code <= 0x39)) {
+    if ((f & 0x200) && !((s32)code >= '0' && (s32)code <= '9')) {
         return;
     }
     if (!(f & 1)) {
@@ -618,7 +618,7 @@ void TWindowKeyBoardBase::export_text(char *out) {
     u16 code;
     u16 *in = m_text.buffer;
     if (!(composition_flags & 0x10) && (s32)*in != 0) {
-        out[0] = 9;
+        out[0] = '\t';
         if (current_language == LANGUAGE_JAPANESE) {
             out[1] = 'J';
             out += 2;
@@ -1364,7 +1364,7 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
                 cursor->x = context->inner_x;
                 cursor->y += 20.0f;
             }
-            if ((s32)ch == 0x20) {
+            if ((s32)ch == ' ') {
                 cursor->x += (f32)(s32)adv;
             } else {
                 q.x0 = cursor->x;
@@ -1415,7 +1415,7 @@ void TWindowKeyBoardBase::draw_composition_background(WindowDrawContext *box, NJ
             cursor->x = box->inner_x;
             cursor->y += 20.0f;
         }
-        if ((s32)ch == 0x20) {
+        if ((s32)ch == ' ') {
             cursor->x += (f32)(s32)adv;
         } else {
             q.x0 = cursor->x;
@@ -1464,7 +1464,7 @@ void TWindowKeyBoardBase::draw_wrapped_text(WindowDrawContext *context, NJS_POIN
                 cursor->x = context->inner_x;
                 cursor->y += 20.0f;
             }
-            if ((s32)ch == 0x20) {
+            if ((s32)ch == ' ') {
                 cursor->x += (f32)(s32)adv;
             } else {
                 q.x0 = cursor->x;
@@ -1498,7 +1498,7 @@ void TWindowKeyBoardBase::layout_wrapped_glyphs(WindowDrawContext *box, NJS_POIN
             cursor->x = box->inner_x;
             cursor->y += 20.0f;
         }
-        if ((s32)ch == 0x20) {
+        if ((s32)ch == ' ') {
             cursor->x += (f32)(s32)adv;
         } else {
             if (scaled != 0) {

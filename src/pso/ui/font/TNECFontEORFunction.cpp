@@ -454,7 +454,7 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
       }
     }
     else
-      if (c == 0x20)
+      if (c == ' ')
     {
       quad.x0 += 9.0f;
     }

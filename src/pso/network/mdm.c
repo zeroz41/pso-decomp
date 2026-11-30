@@ -338,10 +338,10 @@ void parse_modem_command_response(void) {
 
     end = modem_command_response_state.buf + modem_command_response_state.length;
 
-    for (line = modem_command_response_state.buf; *line == 13 || *line == 10; line++) {
+    for (line = modem_command_response_state.buf; *line == '\r' || *line == '\n'; line++) {
     }
     for (p = modem_command_response_state.buf; p < end; p++) {
-        if (*p != 13 || line >= p) {
+        if (*p != '\r' || line >= p) {
             continue;
         }
         len = p - line;
@@ -407,7 +407,7 @@ void parse_modem_command_response(void) {
                 modem_command_response_state.result = 7;
             }
         }
-        for (line = p; *line == 13 || *line == 10; line++) {
+        for (line = p; *line == '\r' || *line == '\n'; line++) {
         }
         if (line >= end) {
             line = NULL;
@@ -452,9 +452,9 @@ s32 modem_wait_ok_or_error(void) {
             } else {
                 error_index = 0;
             }
-            if (c == 0x4F) { // 'O'
+            if (c == 'O') {
                 saw_o = 1;
-            } else if (saw_o == 1 && c == 0x4B) { // 'K'
+            } else if (saw_o == 1 && c == 'K') {
                 return 1;
             } else {
                 saw_o = 0;
