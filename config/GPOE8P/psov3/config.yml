@@ -4647,7 +4647,7 @@ force_active:
   - send__31G_UpdateAttackableColState_6x91Fv
   - set_battle_param_movement__FlP20BattleMovementParams
   - broadcast_values__15TBoss3VoloptP02Fv
-  - bsearch_record__FPvii
+  - bsearch_record__FP12AppendRecordii
   - bswap32_in_place
   - bswap__24G_DragonBossActions_6x12Fv
   - bswap__20GameStateSyncScratchFv

@@ -180,8 +180,7 @@ void pick_random_entry(EnemySetRecord *out) {
     out->placement.rotation[2] = e.f;
 }
 
-void *bsearch_record(void *records, int n, int key) {
-    AppendRecord *arr = (AppendRecord *)records;
+AppendRecord *bsearch_record(AppendRecord *records, int n, int key) {
     AppendRecord *e;
     AppendRecord t;
     s32 lo;
@@ -191,7 +190,7 @@ void *bsearch_record(void *records, int n, int key) {
     lo = 0;
     while (lo < hi) {
         mid = (lo + hi) / 2;
-        t.copy_record_entry(&arr[mid]);
+        t.copy_record_entry(&records[mid]);
         bswap_item_data_record(&t);
         if (t.h[2] < key) {
             lo = mid + 1;
@@ -199,7 +198,7 @@ void *bsearch_record(void *records, int n, int key) {
             hi = mid;
         }
     }
-    e = &arr[lo];
+    e = &records[lo];
     t.copy_record_entry(e);
     bswap_item_data_record(&t);
     if (t.h[2] == key) {
@@ -212,7 +211,7 @@ void lookup_item_data_record(EnemySetRecord *out, s32 key) {
     ItemDataTableHeader hdr = *(ItemDataTableHeader *)item_data_table_buffer;
     AppendRecord *p;
     bswap_table_header(&hdr);
-    p = (AppendRecord *)bsearch_record((item_data_table_buffer + hdr.record_offset), hdr.record_count, key);
+    p = bsearch_record((AppendRecord *)(item_data_table_buffer + hdr.record_offset), hdr.record_count, key);
     if (p != NULL) {
         AppendRecord r = *p;
         bswap_item_data_record(&r);

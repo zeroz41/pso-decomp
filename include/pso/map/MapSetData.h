@@ -105,7 +105,7 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities);
 
 void clear_map_set_data(void);
 void append_swapped_u32(s32 *value);
-void *bsearch_record(void *records, int n, int key);
+AppendRecord *bsearch_record(AppendRecord *records, int n, int key);
 s32 pick_random_slot(EnemySetRecord *record);
 void init_sub_objects();
 s32 set_flags_on_matching_entries(s32 floor, s16 room, s16 wave, s32 flags);
