@@ -2,13 +2,13 @@
 #define PSO_ENEMY_CANADIN_TOBJENEME1CANADIN_EFFLINEFADE_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
+#include "pso/render/RgbaColor.h"
 #include <dolphin/mtx.h>
 
 // A line end color: set as one word, faded through its alpha byte.
 union TObjEneMe1Canadin_LineColor {
     u32 rgba;
-    VoloptLineColor c;
+    RgbaBytes c;
 };
 
 // The fading copy of an EffLine segment that TObjEneMe1Canadin_EffLine::run_task leaves behind.

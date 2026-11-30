@@ -398,7 +398,7 @@ void *TObjContainerJungEnemy::create(ObjectSetData *set_data) {
 }
 
 void TObjContainerJungEnemy::load_models() {
-    saddr variant;
+    s32 variant;
     s32 param = this->set_params[1];
     if (param < 0) {
         variant = 0;

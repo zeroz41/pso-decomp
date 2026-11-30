@@ -138,7 +138,7 @@ void TEffIndirectCtrl::free_all() {
     }
 }
 
-saddr get_indirect_source_id(u8 index) {
+s32 get_indirect_source_id(u8 index) {
     if (index >= 8U) {
         index = 0;
     }
@@ -331,7 +331,7 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
 #pragma pop
 
 TEffIndirectCtrl::TEffIndirectCtrl(s32 kind, TObject *parent) : TObject(parent) {
-    saddr global_index;
+    u32 global_index;
     u8 k;
     m_name = class_name;
     texture_info = (GinjaTextureInput *)::operator new(sizeof(GinjaTextureInput));

@@ -582,7 +582,7 @@ void TChallenge::update_card_save_info() {
 }
 
 void spawn_challenge_tombstones() {
-    saddr i;
+    s32 i;
     ChallengeClientRecords *rec;
     TObjTombstoneRecord *info;
     reset_tombstone_values();

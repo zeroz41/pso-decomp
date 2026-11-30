@@ -8,8 +8,8 @@ struct TODoorFourLightSeabedU : public TODoorFourLightBase {
     TODoorFourLightSeabedU(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorFourLightSeabedU();
     static void *create(ObjectSetData *set_data);
-    virtual s32 get_unlit_textures();
-    virtual s32 get_lit_textures();
+    virtual NJS_TEXLIST *get_unlit_textures();
+    virtual NJS_TEXLIST *get_lit_textures();
 };
 LAYOUT_ASSERT(TODoorFourLightSeabedU_size, sizeof(TODoorFourLightSeabedU) == 0xFC);
 

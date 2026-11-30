@@ -101,7 +101,8 @@ s32 TWindowSubTechnique::lookup_technique(s32 technique, s32 client) {
     }
     return player->can_use_palette_action(3, technique);
 }
-// CodeWarrior: the original passes the technique id to these four callees as a short.
+// The technique id reaches the name lookup and the three menu entries as a short (CodeWarrior: the original
+// declares those callees with a short id).
 #ifdef __MWERKS__
 extern "C" {
 s32 add_text_entry__11TWindowMenuFPCclll(saddr, const char *, s32, s16, s32);
@@ -127,18 +128,19 @@ void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
 #else
 void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
     TWindowMenu *menu = (TWindowMenu *)list;
+    s16 technique = id;
     const char *technique_name;
 
-    technique_name = get_technique_name(id);
+    technique_name = get_technique_name(technique);
     if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
-        add_gray_text_entry(menu, technique_name, 6, id);
+        add_gray_text_entry(menu, technique_name, 6, technique);
         return;
     }
     if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
-        menu->add_text_entry(technique_name, 0x16, id, 0xFFFD3901);
+        menu->add_text_entry(technique_name, 0x16, technique, 0xFFFD3901);
         return;
     }
-    menu->add_text_entry(technique_name, 6, id);
+    menu->add_text_entry(technique_name, 6, technique);
 }
 #endif
 #pragma fp_contract on
@@ -210,12 +212,12 @@ void TWindowSubTechnique::update_selected_help(s16 technique) {
       if ((technique != 0x11) && (technique != 0xE))
       {
         cast_technique_level = player->technique_state.get_cast_technique_level(technique);
-        text_builder_append((const char *)((saddr) get_technique_description_text(0x13)));
+        text_builder_append(get_technique_description_text(0x13));
         text_builder_append_int(cast_technique_level + 1);
       }
       text_builder_append(get_help_text_string(0x2E));
       text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, 0xFFFF)->tp_cost);
-      text_builder_append((const char *)((saddr) get_technique_description_text(technique)));
+      text_builder_append(get_technique_description_text(technique));
       help_window->append_line(get_shared_text_buffer(), 0x82);
     }
   }
@@ -326,8 +328,8 @@ TWindowSubTechnique::TWindowSubTechnique(TWindowMainMenu *parent, s32 client) : 
     state = 0;
 }
 
-saddr get_technique_description_text(s32 technique) {
-    return (saddr)text_language_group_table[5][technique];
+const char *get_technique_description_text(s32 technique) {
+    return text_language_group_table[5][technique];
 }
 
 void TWindowMenu::show_selection_highlight() { menu_flags &= ~0x80; }

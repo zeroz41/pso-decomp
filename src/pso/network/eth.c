@@ -57,7 +57,12 @@ u8 *exi_receive_buffer;
 RecvDescriptor exi_receive_descriptor;
 u32 exi_dma_write_length;
 s32 exi_dma_read_length;
+/* CodeWarrior: as a volatile, bba_read_descriptor's copy of it goes through a temporary. */
+#ifdef __MWERKS__
 volatile RecvDescriptor bba_descriptor;
+#else
+RecvDescriptor bba_descriptor;
+#endif
 s32 bba_receive_in_interrupt; /* nonzero: a receive interrupt reads the frame at once, before the other causes */
 ExiSendCompletionCallback exi_send_callback;
 EthReceiveCallback exi_receive_callback;

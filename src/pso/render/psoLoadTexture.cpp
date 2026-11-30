@@ -221,7 +221,7 @@ void TTextureWave::distort_image() {
     s32 x;
     y = 0;
     out = output->texels;
-    dx = reinterpret_cast<u8 *>(displacement);
+    dx = displacement_map;
     image = image_data->texels;
     dy = dx + height * width;
     for (; y < height; y++) {

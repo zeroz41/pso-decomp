@@ -52,7 +52,7 @@ void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
 
 #pragma push
 #pragma fp_contract on
-void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, saddr angle, f32 radius) {
+void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius) {
     TitleQuad *q = (TitleQuad *)quad;
     const f32 *c = (const f32 *)center;
     f32 sin_r;
@@ -73,7 +73,7 @@ void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, saddr 
 void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     TitleQuad q;
     f32 pos[2];
-    saddr angle;
+    s32 angle;
     s32 i;
     u32 color;
 
@@ -143,6 +143,7 @@ void TTitleBackground::run_task() {
 TTitleBackground::~TTitleBackground() {
 }
 
+// frame is not set: it starts with the word the object heap's block held.
 TTitleBackground::TTitleBackground(TTitleScene *scene) : TObject((TObject *)scene) {
     this->scene = scene;
 }

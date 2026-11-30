@@ -569,7 +569,7 @@ void TObjEneMe3Shinowa::select_gold_or_normal_variant() {
 }
 
 void TObjEneMe3Shinowa::cast_resta() {
-    saddr f = TObjEneDD::clamp_frame_index(TObjEneMe3ShinowaMirage::mirage_info_table[this->kind_index]->support_tech_level);
+    s32 f = TObjEneDD::clamp_frame_index(TObjEneMe3ShinowaMirage::mirage_info_table[this->kind_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
 
@@ -849,7 +849,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
         state_value = 0.0f;
         return;
     case 3:
-        if ((uaddr) current_target == 0U) {
+        if (current_target == NULL) {
             on_target_lost();
             transition_enemy_state(0xB);
         } else if (check_in_range(state_value)) {

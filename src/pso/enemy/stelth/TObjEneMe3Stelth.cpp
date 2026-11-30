@@ -568,7 +568,7 @@ void TObjEneMe3Stelth::init_variant() {
     variant_index = 0;
 }
 void TObjEneMe3Stelth::create_resta_effect() {
-    saddr f = TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
+    s32 f = TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
 void TObjEneMe3Stelth::dispatch_action(u32 state, s32 reason) {
@@ -1718,7 +1718,7 @@ void TObjEneMe3Stelth::setup_move() {
     }
 }
 void TObjEneMe3Stelth::draw_with_debug_info() {
-    s32 save[3];
+    uaddr save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;

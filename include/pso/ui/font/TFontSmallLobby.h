@@ -3,12 +3,14 @@
 
 #include "types.h"
 
+class TFontPlayerStatusHelp;
+
 // Class name of the lobby player label TObject (TObjPlayer checks its lobby_label object by it).
 extern const char *TFontSmallLobby_class_name;
 
 struct TFontSmallLobby
 {
-    static void *create(s32 id);
+    static TFontPlayerStatusHelp *create(s32 id);
     static s32 is_lobby_floor_15();
     static void draw_small_label(int line);
 };

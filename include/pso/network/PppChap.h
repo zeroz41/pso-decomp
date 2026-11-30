@@ -72,7 +72,7 @@ s32 ipv6cp_set_interface_identifiers(s32 ignored, u8 *first_identifier, u8 *seco
 s32 ipcp_configure_all_options(s16 vj_disabled, s32 addr_local, s32 addr_peer, s32 dns_local_primary,
                                s32 dns_local_secondary, s32 dns_peer_primary, s32 dns_peer_secondary);
 s16 negotiate_ipcp_and_ipv6cp(void);
-void MD5Transform(u32 *state, u8 *block);
+void MD5Transform(u32 *state, const u8 *block);
 u8 *write_network_u32_be(u8 *p, u32 v);
 extern u8 vj_u16_buffer[2];
 extern u8 vj_byte_buffer[1];

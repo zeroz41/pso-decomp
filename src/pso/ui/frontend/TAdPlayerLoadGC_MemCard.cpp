@@ -77,7 +77,7 @@ s32 TAdPlayerLoadGC::check_card_result_code(s32 channel) {
 
 #pragma push
 #pragma fp_contract on
-s32 TAdPlayerLoadGC::probe_and_check_card(saddr channel) {
+s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     s32 memSize;
     s32 sectorSize;
     s32 result_code;
@@ -172,7 +172,7 @@ s32 get_memcard_free_files(s32 chan) {
     return 0;
 }
 
-s32 mount_memcard(saddr chan) {
+s32 mount_memcard(s32 chan) {
     s32 memSize;
     s32 sectorSize;
     s32 result;
@@ -580,7 +580,7 @@ s32 poll_memcard_result(s32 chan) {
     return 0;
 }
 
-s32 TAdPlayerLoadGC::probe_card_slot(saddr chan) {
+s32 TAdPlayerLoadGC::probe_card_slot(s32 chan) {
     s32 memSize;
     s32 sectorSize;
     s32 probe_result;
@@ -643,7 +643,7 @@ s32 TAdPlayerLoadGC::check_memcard_status(s32 chan) {
     }
 }
 
-s32 TAdPlayerLoadGC::find_card_file(saddr chan, const char *name) {
+s32 TAdPlayerLoadGC::find_card_file(s32 chan, const char *name) {
     CARDStat st;
     s32 i;
     if (chan >= 2) {

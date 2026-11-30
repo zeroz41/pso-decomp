@@ -5,8 +5,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MiddlewareInterruptLock.h"
 
-typedef void (*LscLogCallback)(s32, u8 *);
-
 LscLogCallback log_printf_callback;
 s32 lobby_log_callback_arg;
 u8 log_printf_buffer[0x100];
@@ -20,13 +18,13 @@ void lsc_log_printf(const char *fmt, ...) {
     }
 }
 
-void lsc_set_log_callback(uaddr callback_addr, s32 context) {
-    if (callback_addr == 0U) {
+void lsc_set_log_callback(LscLogCallback callback, s32 context) {
+    if (callback == NULL) {
         log_printf_callback = NULL;
         lobby_log_callback_arg = 0;
         return;
     }
-    log_printf_callback = (LscLogCallback)callback_addr;
+    log_printf_callback = callback;
     lobby_log_callback_arg = context;
 }
 

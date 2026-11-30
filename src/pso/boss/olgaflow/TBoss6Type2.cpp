@@ -502,7 +502,7 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
 void handle_6xA5_olga_flow_boss_actions(game_command_header *command) {
     OlgaFlowType2ActionMsg *packet = reinterpret_cast<OlgaFlowType2ActionMsg *>(command);
     TBoss6Type2 *boss;
-    saddr state;
+    s32 state;
     packet->swap_entity_id();
     boss = (TBoss6Type2 *)get_enemy_entity(packet->header.client_id);
     if (boss == NULL) {

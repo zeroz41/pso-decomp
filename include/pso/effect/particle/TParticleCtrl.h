@@ -46,8 +46,6 @@ public:
     static NJS_OBJECT *get_particle_model(s32 model);
     // The particle texture list.
     static NJS_TEXLIST *get_instance();
-    uaddr validate_ctrl();
-    void destroy_particle();
     void enable();
     static void free_all();
     static ParticleParam *get_particle_by_index(s32 particle_index);

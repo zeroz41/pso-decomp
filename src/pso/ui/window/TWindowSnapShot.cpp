@@ -66,7 +66,7 @@ s32 load_player_motion_data(void) {
     if (player_motion_archive == NULL) {
         return 0;
     }
-    player_motion_archive->start_capture((saddr)player_motion_data_filename_ptr);
+    player_motion_archive->start_capture(player_motion_data_filename_ptr);
     return 1;
 }
 

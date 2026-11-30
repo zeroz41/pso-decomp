@@ -9,6 +9,7 @@ struct NJS_TEXLIST;
 struct PhotonBlastRequest;
 struct PhotonBlastRequestSlot;
 struct PhotonBlastRegistry;
+class TFontPlayerStatusHelp;
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/player/PlayerPadBinding.h"
@@ -57,6 +58,7 @@ struct ActorBodyHit;
 class TItemShoot;
 class TItemShootParticle;
 class TItemList;
+struct TWindowReturnCity;
 class TObjHMS_EZRope_Player;
 struct TObjHMSRopeSpec;
 struct TObjHMSColliderSpec;
@@ -174,7 +176,7 @@ struct TObjPlayer : public TObjChara {
     virtual void reset_pose();
     s8 get_class_index();
     s32 can_use_more_materials_for_class();
-    virtual void get_pos(saddr out);
+    virtual void get_pos(Vec *out);
     virtual void apply_switch_attack();
     virtual void enemy_spawn_jellen_effect();
     virtual void trigger_switch_attack();
@@ -250,7 +252,7 @@ struct TObjPlayer : public TObjChara {
     PlayerActionPaletteState action_palette_state;
     PhotonChairSeat chair_seat;
     ContactSurfaceState contact_surface;
-    s32 return_city_window;
+    TWindowReturnCity *return_city_window;
     s32 regen_timer;  // frames toward the next regeneration tick (tick_regen_timer)
     MaterialUsage materials;
     // Inferred: the action provider init_action_provider creates
@@ -285,7 +287,7 @@ struct TObjPlayer : public TObjChara {
     PhotonBlastGauge photon_blast_gauge;
     TPlyDispConfig action_palettes;
     TObject *death_fade; // the TDeathTintFade of a dying player
-    saddr lobby_label;  // the TFontSmallLobby name label on lobby floor 15
+    TFontPlayerStatusHelp *lobby_label;  // the TFontSmallLobby name label on lobby floor 15
     PlayerPadBinding pad_binding;
     PlayerScaleState scale_state;
     PlayerMoveSpeed move_speed;
@@ -404,7 +406,7 @@ struct TObjPlayer : public TObjChara {
     s32 is_body_collision_inactive();
     static TItem *get_slot_value(TItem **slots, int slot);
     void play_sound_if_on_floor(s32 sound_id);
-    u32 pickup_item(TItem *item);
+    TItemList *pickup_item(TItem *item);
     s32 can_pickup_item_by_id(TItem *item);
     s32 can_pickup_item(TItemData *data);
     s32 is_script_controlled();
@@ -682,7 +684,7 @@ struct TObjPlayer : public TObjChara {
     void set_action_flag();
     void set_action_palette_state_mode(u8 mode);
     void clear_flag_128();
-    static void reset_particle_ctrl(s32 *ctrl);
+    static void reset_particle_ctrl(ParticleCtrlHandle *handle);
     s32 get_getup_protection_ticks();
     s32 get_hurt_protection_ticks();
     const Vec *get_offline_city_arrival_position();
@@ -841,7 +843,8 @@ struct TObjPlayer : public TObjChara {
     static u16 get_battle_ctrl_id(u16 client);
     void clear_action_flag();
     void apply_material_color_override();
-    static s32 get_battle_ctrl_flag(u16 id);
+    // The player of client id when it is on the current floor, else NULL.
+    static TObjPlayer *get_battle_ctrl_flag(u16 id);
     s32 is_outside_movement_hold(f32 *pos);
     static void play_effect(TObjPlayer *player, s32 effect_id, s32 mode);
     s32 get_clamped_index();
@@ -863,7 +866,7 @@ struct TObjPlayer : public TObjChara {
     TPlyDispConfigSmth *refresh_effect();
     void update_ground_contact();
     s32 check_actor_blocking_move();
-    saddr resolve_move_collision();
+    u32 resolve_move_collision();
     void rewind_position_history();
     s32 is_matching_id(s16 action);
     static s16 add_stat_clamped(s32 amount, s16 *stat, s16 max);
@@ -938,7 +941,7 @@ struct TObjPlayer : public TObjChara {
     void process_trade_target(TItemData *item_data);
     void trade_item_by_group_kind(s16 group, s16 kind);
     f32 select_normal_attack_marker();
-    static void spawn_particle_at_entity_slot(s32 layer, s32 weapon, s32 id, s32 body);
+    static void spawn_particle_at_entity_slot(s32 layer, s32 weapon, u16 id, s32 body);
     static void spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity);
     static void spawn_fire_explosion(TItemWeapon *weapon, const Vec *position);
     void push_model_fade_color();

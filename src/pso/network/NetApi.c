@@ -50,8 +50,6 @@ typedef struct NetIpOption {
 
 
 void deliver_to_receive_callback(NetworkReceiveCallback cb, NetworkReceivePrefix *hdr, NetPacket *pkt);
-s32 route4_del(saddr dst, saddr mask, saddr gateway);
-s32 route4_add(saddr dst, saddr mask, saddr gateway);
 void OSReport(const char *, ...);
 /* The avetcp.a version strings; avetcp_init checks the banner's leading '\n' through avetcp_version_banner_ptr. */
 const u8 avetcp_version_banner[] =
@@ -229,7 +227,7 @@ s32 raw_socket_deliver(NetPacket *pkt, u8 *src, u8 *dst, NetworkReceiveCallback 
     return 0;
 }
 
-s32 route4_del(saddr dst, saddr mask, saddr gateway) {
+s32 route4_del(u32 dst, u32 mask, u32 gateway) {
     s32 result;
     lock_mutex(network_dispatch_state.lock_handle);
     result = ipv4_route_delete(dst, mask, gateway, 0);
@@ -237,7 +235,7 @@ s32 route4_del(saddr dst, saddr mask, saddr gateway) {
     return result;
 }
 
-s32 route4_add(saddr dst, saddr mask, saddr gateway) {
+s32 route4_add(u32 dst, u32 mask, u32 gateway) {
     s32 result;
     lock_mutex(network_dispatch_state.lock_handle);
     result = NetIPv4AddRoute(dst, mask, gateway, 1, 0, 0);
@@ -432,7 +430,7 @@ s32 complete_request_callback(s16 handle, TcpSendCallback cb, s16 code, const Tc
     TcpTcb *s = tcp_protocol_state.tcbs;
     s += idx;
     if (cb != NULL && !(s->waits[1].flags & 8)) {
-        cb(code, idx, request->buffer.value);
+        cb(code, idx, request->buffer.data);
     } else if (!(s->waits[2].flags & 4)) {
         s->waits[1].status = code;
         s->waits[2].flags |= 4;
@@ -800,15 +798,15 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     return r;
 }
 
-s32 tcp_bind(s32 nh, void *addr, u16 port) {
-    u8 tmp[0x14];
+s32 tcp_bind(s32 nh, NetworkAddress *addr, u16 port) {
+    NetworkAddress tmp;
     s32 r;
     NetworkDispatchState *g;
     if (nh & SOCKET_TAG_MASK) { return -4; }
     nh = nh & ~SOCKET_TAG_MASK;
     if (addr == NULL) {
-        NetMemset(tmp, 0, 0x14);
-        addr = tmp;
+        NetMemset(&tmp, 0, 0x14);
+        addr = &tmp;
     }
     g = &network_dispatch_state;
     lock_mutex(g->lock_handle);

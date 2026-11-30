@@ -96,8 +96,8 @@ s32 TItemWeapon::is_mode_two_and_ready() {
 }
 
 void TItemWeapon::spawn_light_task() {
-    Vec direction = weapon_light_direction[0];
-    NJS_ARGB color = weapon_light_color[0];
+    Vec direction = weapon_light_direction;
+    NJS_ARGB color = weapon_light_color;
     new TActorLight(0.2f, &color, &direction, 1, owner, tl_07);
 }
 
@@ -239,7 +239,7 @@ u32 pack_weapon_trail_color(TItemWeapon *weapon) {
     return ((u32)(255.0f * w.a) << 24 | (u32)(255.0f * w.r) << 16 | (u32)(255.0f * w.g) << 8) | (u32)(255.0f * w.b);
 }
 
-void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, saddr item, f32 radius) {
+void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, s32 item, f32 radius) {
     ItemEffPGParams prm;
     if (item < 0 || item >= 200) {
         return;
@@ -604,7 +604,7 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
                     break;
                 }
                 if (hit_callback != NULL) {
-                    hit_callback((saddr)tl_05, this, target->get_entity_id(), body);
+                    hit_callback(tl_05, this, target->get_entity_id(), body);
                 }
                 damage = (s32)damage_dealt;
                 owner->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(owner, damage));
@@ -830,7 +830,7 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
     WeaponColorDescriptor *descriptor;
     f32 override_alpha;
     if (photon_color_id != -1) {
-        descriptor = (WeaponColorDescriptor *)get_photon_color_record(photon_color_id);
+        descriptor = get_photon_color_record(photon_color_id);
         if (descriptor->mode == 1) {
             copy_argb(&first, &descriptor->first);
             copy_argb(&second, &descriptor->second);
@@ -1063,17 +1063,11 @@ void TItemWeapon::draw_weapon_at_joint(s8 joint) {
 void TItemWeapon::release_model() { memset(trails, 0, 16); clear_weapon_flags((uaddr)((void*)12)); TItemEquipBase::release_model(); }
 
 
-extern SRankModelIds srank_weapon_model_ids[];
 void TItemWeapon::request_equipped_model() {
     u8 v = this->get_item_group();
     if (v >= 0xAA) {
-        SRankModelIds t;
-        t.a = srank_weapon_model_ids[0].a;
-        t.b = srank_weapon_model_ids[0].b;
-        t.c = srank_weapon_model_ids[0].c;
-        t.d = srank_weapon_model_ids[0].d;
-        t.e = srank_weapon_model_ids[0].e;
-        v = ((u8 *)&t)[get_motion_type()];
+        SRankModelIds ids = srank_weapon_model_ids;
+        v = ids.models[get_motion_type()];
     }
     this->request_model_load(v);
     this->create_weapon_trail_effects();
@@ -1088,7 +1082,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     u8 special;
     set_attach_slot(6);
     parameters = (WeaponParams *)lookup_item_pmt_record(item);
-    technique_boosts = (const TechniqueBoostParam *)get_shield_pmt_entry(parameters->technique_boost);
+    technique_boosts = get_shield_pmt_entry(parameters->technique_boost);
     photon_color_id = (s16) (s8) parameters->photon_color;
     grind = item[3];
     identified = ((TItemData *)item)->check_item_flags();

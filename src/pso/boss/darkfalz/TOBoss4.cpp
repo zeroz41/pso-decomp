@@ -70,7 +70,7 @@ TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(model_resource, 0);
-    model_radius = ((GinjaModelBounds *)model->model)->radius;
+    model_radius = model->chunk_model->r;
     texlist = get_bml_texlist(model_resource, 0);
     motion = get_bml_motion(model_resource, 0);
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
@@ -210,7 +210,7 @@ TOBoss4Rock::TOBoss4Rock(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
     this->model = get_bml_model(model_resource, 1);
-    model_radius = ((GinjaModelBounds *)this->model->model)->radius;
+    model_radius = this->model->chunk_model->r;
     texlist = get_bml_texlist(model_resource, 1);
     spread = 50.0f + scale.x;
     if (scale.y < 0.0f) {

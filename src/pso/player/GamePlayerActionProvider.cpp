@@ -2648,7 +2648,7 @@ PlayerMotionKey::PlayerMotionKey() {
 }
 
 u8 *GamePlayerActionProvider::get_cell_address(s32 set, s32 slot) {
-    return game_action_motion_buffer + ((slot + (set * get_motion_count())) << 0xE);
+    return game_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
 }
 
 void GamePlayerActionProvider::mark_attack_motions() {

@@ -100,11 +100,11 @@ void TItemLoad::init_resources() {
     bml_resource = resource;
     completed_model_load_task_root = new TObject(NULL);
     model_load_task_root = new TObject(NULL);
-    slots = new s32[12];
+    slots = new s32[ITEM_MODEL_SLOT_COUNT];
     model_slot_in_use = slots;
     item_load_resource_handle = 0;
     if (slots != NULL) {
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < ITEM_MODEL_SLOT_COUNT; i++) {
             model_slot_in_use[i] = 0;
         }
     }
@@ -192,7 +192,7 @@ s32 request_item_model_load(u8 *item) {
                 model += item_class_model_offsets[item[0]];
                 texture += item_class_texture_offsets[item[0]];
                 if (TItemLoad::model_load_task_root != NULL && TItemLoad::model_slot_in_use != NULL) {
-                    for (i = 0; i < 12; i++) {
+                    for (i = 0; i < ITEM_MODEL_SLOT_COUNT; i++) {
                         if (TItemLoad::model_slot_in_use[i] == 0) {
                             TItemLoad::model_slot_in_use[i] = 1;
                             new TItemModelLoadTask(TItemLoad::model_load_task_root, i, model, texture);
@@ -513,7 +513,7 @@ void ItemModelChunkLoader::start_load_with_id(u8 *dst, s32 index) {
 void TItemLoad::alloc_all_models() {
     item_texture_archive_loader = new ItemTextureArchiveLoader(item_texture_archive_path, 0xB5, 0x144);
     item_model_chunk_loader = new ItemModelChunkLoader(item_model_archive_path, 0xB4, 0x12F);
-    item_load_model_buffer = new u8[0x21000];
+    item_load_model_buffer = new u8[ITEM_MODEL_SLOT_COUNT * ITEM_MODEL_SLOT_SIZE];
 }
 
 void TItemLoad::free_all_models() {
@@ -559,7 +559,7 @@ void TItemModelLoadTask::run_task() {
     switch (state) {
     case 1:
         if ((item_model_chunk_loader != NULL) && (item_texture_archive_loader != NULL)) {
-            item_model_chunk_loader->start_load_with_id(item_load_model_buffer + slot * 0x2C00, model_index);
+            item_model_chunk_loader->start_load_with_id(item_load_model_buffer + slot * ITEM_MODEL_SLOT_SIZE, model_index);
             state = 2;
         }
         return;

@@ -82,7 +82,7 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
       for (i = 0, q = out->fragments - 1; i < out->fragment_count; i++)
     {
       q[1].length = p->length;
-      NetMemcpy(&q[1].buffer, &(--p)[1].buffer, 8);
+      NetMemcpy(&q[1].buffer, &(--p)[1].buffer, sizeof(NetBufferRef));
       q++;
     }
 

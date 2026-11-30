@@ -132,7 +132,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 o = (WindowSpritePart *)(new WindowTextEntry(reinterpret_cast<TextLayoutRecord *>(rec), client));
 #endif
                 *out = o;
-                rec += 0x1C / 4;
+                rec += sizeof(TextLayoutRecord) / 4;
                 break;
             case 4:
 #ifdef __MWERKS__

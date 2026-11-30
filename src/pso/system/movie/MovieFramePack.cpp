@@ -219,9 +219,9 @@ void wait_for_movie_retrace() {
     VIWaitForRetrace();
 }
 
-void calc_frame_buffer_size(saddr fb_a, saddr fb_b) {
-    movie_frame_buffer_a = reinterpret_cast<void *>(fb_a);
-    movie_frame_buffer_b = reinterpret_cast<void *>(fb_b);
+void calc_frame_buffer_size(void *fb_a, void *fb_b) {
+    movie_frame_buffer_a = fb_a;
+    movie_frame_buffer_b = fb_b;
     movie_frame_buffer_bytes = ((movie_framebuffer_video_mode->fbWidth + 0xF) & 0xFFF0) * movie_framebuffer_video_mode->xfbHeight * 2;
 }
 

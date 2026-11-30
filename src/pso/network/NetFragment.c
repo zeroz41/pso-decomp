@@ -13,7 +13,7 @@ NetFragPacket *fragment_alloc_packet(NetworkAddress *src, s32 ident, u8 ttl);
 s32 fragment_remove_packet(NetworkAddress *src, u32 ident);
 s16 fragment_send_time_exceeded(NetFragPacket *pkt);
 s32 fragment_flush(void);
-saddr reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16 frag_off, u16 frag_len, u8 more, s16 iface);
+NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16 frag_off, u16 frag_len, u8 more, s16 iface);
 
 /* Inline the helpers below; this applies to the rest of the file. */
 #pragma dont_inline off
@@ -71,12 +71,12 @@ s32 release_packet_fragments(NetPacket *a) {
     return 0;
 }
 
-saddr fragment_input(u8* self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident, NetworkAddress* src, u16 frag_off, u8 more, s16 iface)
+NetPacket *fragment_input(u8* self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident, NetworkAddress* src, u16 frag_off, u8 more, s16 iface)
 {
     NetFragPacket *fragment_alloc_packet(NetworkAddress *, s32, u8); /* declared here with other parameter types; the definition is NetFragPacket * (NetworkAddress *, s32, s32) */
     NetFragPool* base = &packet_fragment_pool_state;
     s16 count;
-    s32 ret;
+    NetPacket *ret;
     NetFragPacket* node;
 
     count = 0;
@@ -84,7 +84,7 @@ saddr fragment_input(u8* self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident, Net
     while (node != NULL && count < base->npackets) {
         if (compare_sockaddr(&node->src, src) == 0 && node->ident == ident) {
             ret = reassemble_fragment_packet(node, self, hdr_len, frag_off, frag_len, more, iface);
-            if (ret == 0) {
+            if (ret == NULL) {
                 return 0;
             }
             fragment_remove_packet(src, ident);
@@ -98,7 +98,7 @@ saddr fragment_input(u8* self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident, Net
         return 0;
     }
     ret = reassemble_fragment_packet(node, self, hdr_len, frag_off, frag_len, more, iface);
-    if (ret == 0) {
+    if (ret == NULL) {
         return 0;
     }
     fragment_remove_packet(src, ident);
@@ -152,7 +152,7 @@ static inline s16 frag_chain_contig_check(NetFragPacket *node, s16 *pn, NetFragP
    packet once every fragment is there, else 0.  f is the second fragment where the search for the new one's place
    starts, then walks the fragments to copy them into the packet.  pkt holds the chain's last fragment until the
    packet is allocated. */
-saddr reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16 frag_off, u16 frag_len, u8 more, s16 iface) {
+NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16 frag_off, u16 frag_len, u8 more, s16 iface) {
     NetBufferRef src;
     s16 i;
     NetFragment *f;
@@ -280,19 +280,19 @@ saddr reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16
     cnt = *nfrags;
     while (f != 0 && cnt > 0) {
         if (i == 0) {
-            NetMemcpy(&pkt->fragments[0].buffer, &f->data, 8);
+            NetMemcpy(&pkt->fragments[0].buffer, &f->data, sizeof(NetBufferRef));
             pkt->fragment_count = 1;
             i++;
             pkt->total_bytes = node->hdr_len;
             pkt->fragments[0].length = node->hdr_len;
-            NetMemcpy(&second->buffer, &f->data, 8);
+            NetMemcpy(&second->buffer, &f->data, sizeof(NetBufferRef));
             pkt->fragment_count += 1;
             pkt->total_bytes += f->len;
             second->length = f->len;
             slot = 2;
             netbuf_ref_advance(&second->buffer, node->hdr_len);
         } else {
-            NetMemcpy(&pkt->fragments[slot].buffer, &f->data, 8);
+            NetMemcpy(&pkt->fragments[slot].buffer, &f->data, sizeof(NetBufferRef));
             pkt->fragment_count += 1;
             pkt->total_bytes += f->len;
             pkt->fragments[i].length = f->len;
@@ -305,7 +305,7 @@ saddr reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16
         i++;
         cur->next = 0;
     }
-    return (saddr)pkt;
+    return pkt;
 }
 
 /* Once a second: datagrams whose time ran out are dropped (after an ICMP time-exceeded message). */
@@ -590,7 +590,7 @@ s32 fragment_flush(void) {
 }
 
 u16 ones_complement_sum(void *data, s16 n) {
-    u8 *p = data;
+    u8 *p = (u8 *)data;
     u16 *w;
     u16 tmp[2];
     u32 sum;

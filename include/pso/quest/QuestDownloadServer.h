@@ -52,7 +52,7 @@ extern s16 lbl_805D78E0;
 extern s32 japanese_punctuation_enabled;
 void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength);
 extern "C" {
-s32 set_input_text(u32 input_address);
+s32 set_input_text(const u8 *input);
 }
 s32 load_name_cache_image(void);
 void rotate_cache_page(void);
@@ -81,7 +81,7 @@ extern s32 quest_download_server_state;
 // The ARAM backend returns -1 for a closed file.
 extern s32 quest_download_file_handle;
 extern char quest_vm_download_server_file_info[0x44] ATTRIBUTE_ALIGN(4);
-extern saddr ask_dictionary_open_mode;
+extern s32 ask_dictionary_open_mode;
 extern QuestDownloadNameCacheImage name_cache_image;
 extern u8 name_cache_dirty;
 extern const u8 romaji_kana_char_class_table[0x100];
@@ -115,7 +115,7 @@ extern s32 quest_download_header_name_index_hi_count;
 extern s32 name_cache_page_index;
 extern s32 number_format_mode;
 extern s32 quest_page_text_limit;
-extern saddr quest_text_entry_len;
+extern s32 quest_text_entry_len;
 extern "C" {
 s32 quest_text_u16_to_u8(u16 *, u8 *, s32);
 }
@@ -125,7 +125,7 @@ extern u16 quest_text_u8_buffer[];
 extern s32 quest_page_node_index;
 extern QuestDownloadTextNode *quest_page_node_head;
 extern s32 quest_page_preview_enabled;
-extern saddr quest_text_cursor_pos;
+extern s32 quest_text_cursor_pos;
 extern "C" {
 void OSReport(const char *, ...);
 }

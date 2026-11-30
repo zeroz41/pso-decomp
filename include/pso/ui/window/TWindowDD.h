@@ -73,7 +73,7 @@ struct TWindowDD : public TObject
     u8 pad_fe[0x2];
     s32 pad_100;
     s32 pad_104;
-    static s32 apply_both_choices(void *unused, saddr buttons);
+    static s32 apply_both_choices(void *unused, s32 buttons);
     static s32 check_all_ready(s32 floor);
     void enter_state_19();
     void enter_state_18();
@@ -199,7 +199,8 @@ extern char *window_dd_buffer_a;
 extern char *window_dd_buffer_b;
 // Header of a word select data file (ws_data_<language>.bin, loaded by ws_data_load).
 // The Japanese file has only the first four tables; the US file stores the
-// form index before the form lists, the European files after them.
+// form index before the form lists, the European files after them. The
+// German and French files end with the form index; the Spanish one goes on.
 struct WordSelectDataUS {
     char **word_strings;
     TWindowDDValueList *base;
@@ -210,7 +211,7 @@ struct WordSelectDataUS {
     TWindowDDValueList *word_form_lists;
 };
 
-struct WordSelectDataEU {
+struct WordSelectDataDEFR {
     char **word_strings;
     TWindowDDValueList *base;
     TWindowDDValueList *table;
@@ -218,6 +219,9 @@ struct WordSelectDataEU {
     TWindowDDValueList *word_variant_lists;
     TWindowDDValueList *word_form_lists;
     u8 *word_form_index;
+};
+
+struct WordSelectDataEU : WordSelectDataDEFR {
     u8 pad_1C[4];
     u8 *spanish_prefix_categories;
 };

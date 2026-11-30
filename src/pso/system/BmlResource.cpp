@@ -279,6 +279,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 u8 *p = static_cast<u8 *>(alloc(bml_header_record_ptr->rawSize));
                 if (p != NULL) {
                     prs_decompress_buffer(lobby_bml_read_buffer, p);
+                    // The game's own count: a compressed motion advances loaded_models, not loaded_motions.
                     LoadBinMotionSub(bml, bml->loaded_models++, p);
                     safe_free(p);
                 } else {

@@ -12,7 +12,7 @@
 
 TBattleMusicGainTask *duel_result_window;
 
-void show_duel_result_window(saddr gain, saddr duration) {
+void show_duel_result_window(s32 gain, s32 duration) {
     if (duel_result_window != NULL) {
         duel_result_window->countdown = duration;
         duel_result_window->gain_offset = gain;

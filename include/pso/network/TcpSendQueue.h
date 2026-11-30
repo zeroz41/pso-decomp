@@ -4,7 +4,7 @@
 #include "pso/network/BufferRef.h"
 
 typedef void (*TcpCompletion)(s16 status, s16 handle);
-typedef void (*TcpSendCallback)(s16 status, s16 handle, s32 value);
+typedef void (*TcpSendCallback)(s16 status, s16 handle, u8 *data);
 
 /* Entry in the TCP send ring while it holds queued user buffers. */
 typedef struct TcpSendRequest {

@@ -8,7 +8,7 @@
 
 void release_photon_blast_requests(PhotonBlastRegistry *registry) {
     s32 count;
-    saddr i;
+    s32 i;
     TObjPlayer *owner;
     count = get_photon_blast_request_count();
     for (i = 0; i < count; i++) {
@@ -25,7 +25,7 @@ void release_photon_blast_requests(PhotonBlastRegistry *registry) {
 
 PhotonBlastRequestSlot *PhotonBlastRegistry::find_by_section_id(u16 section) {
     s32 n;
-    saddr i;
+    s32 i;
     PhotonBlastRequest *request;
     n = get_photon_blast_request_count();
     for (i = 0; i < n; i++) {
@@ -39,7 +39,7 @@ PhotonBlastRequestSlot *PhotonBlastRegistry::find_by_section_id(u16 section) {
 
 void PhotonBlastRegistry::create_party_effects(u16 id) {
     s32 n;
-    saddr i;
+    s32 i;
     u16 client_id;
     TObjPlayer *player;
     PhotonBlastRequest *request;
@@ -58,7 +58,7 @@ void PhotonBlastRegistry::create_party_effects(u16 id) {
 
 u16 PhotonBlastRegistry::find_first_valid_target_id() {
     s32 n;
-    saddr i;
+    s32 i;
     PhotonBlastRequest *request;
     TObjPlayer *player;
     n = get_photon_blast_request_count();
@@ -74,7 +74,7 @@ u16 PhotonBlastRegistry::find_first_valid_target_id() {
 
 void PhotonBlastRegistry::reset_client_requests(s32 client_id) {
     s32 n = get_photon_blast_request_count();
-    saddr i;
+    s32 i;
     for (i = 0; i < n; i++) {
         if ((u16)client_id == get_element(i)->get_client_id()) {
             reset_request(i);
@@ -111,7 +111,7 @@ PhotonBlastRequest *find_free_photon_blast_request(PhotonBlastRegistry *registry
 
 void PhotonBlastRequest::add_donor(u16 client_id) {
     s32 n;
-    saddr i;
+    s32 i;
     PhotonBlastRequestSlot *slot;
     n = get_slot_count();
     for (i = 0; i < n; i++) {

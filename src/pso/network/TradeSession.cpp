@@ -523,7 +523,7 @@ void cancel_trade_for_member_out_of_range(s32 client_id) {
     reset_trade_session(format_trade_out_of_range_message(client_id));
 }
 
-void send_trade_busy_reply(saddr client_id) {
+void send_trade_busy_reply(s32 client_id) {
     G_ModifyTradeProposal_6xA6 packet;
     build_6xA6_modify_trade_proposal(&packet);
     packet.what = 6;
@@ -580,7 +580,7 @@ void TLobby::send_trade_proposal_result(s8 what, s8 result) {
   packet.prepare_and_send(trade_partner_client_id);
 }
 
-void send_6xA6_modify_trade_proposal(saddr client_id) {
+void send_6xA6_modify_trade_proposal(s32 client_id) {
     G_ModifyTradeProposal_6xA6 packet;
     TObjPlayer *player;
     player_stats *stats;

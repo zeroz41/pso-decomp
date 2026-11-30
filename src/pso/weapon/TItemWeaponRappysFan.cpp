@@ -1,4 +1,5 @@
 #include "pso/math/ClampedStep.h"
+#include "pso/object/base/CollisionActorLookup.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/weapon/TItemWeapon.h"
@@ -34,9 +35,6 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
-extern "C" {
-void *find_entity_by_id(s32);
-}
 
 // Rappy's fan (TItemWeaponRappysFan) and the TItemWeaponRikasClaw weapon: its own TU, since its
 // 2.0f literal is followed by a 4-byte pad before the next pool.
@@ -89,8 +87,8 @@ void TItemWeaponRappysFan::emit_marker_effects() {
     }
 }
 
-void TObjPlayer::spawn_particle_at_entity_slot(s32 layer, s32 weapon, s32 id, s32 body) {
-    TObjCollidable *entity = static_cast<TObjCollidable *>(find_entity_by_id(id));
+void TObjPlayer::spawn_particle_at_entity_slot(s32 layer, s32 weapon, u16 id, s32 body) {
+    TObjCollidable *entity = find_entity_by_id(id);
     if (entity != NULL) {
         CollisionBody *bodies = entity->bodies;
         if (bodies != NULL && body < entity->body_count) {

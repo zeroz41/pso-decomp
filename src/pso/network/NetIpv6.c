@@ -89,7 +89,7 @@ static inline NetPacket *input_fragment_header(u8 *ip, Ipv6FragmentHeader *frag,
         }
         return 0;
     }
-    return (NetPacket *) fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
+    return fragment_input(ip, total_len - (remaining - sizeof(Ipv6FragmentHeader)), remaining - sizeof(Ipv6FragmentHeader), IPV6_REASSEMBLY_TIMEOUT, frag->ident, src, offset, more, iface);
 }
 static inline s32 min_s32(s32 a, s32 b) {
     if (a < b) {
@@ -500,15 +500,11 @@ s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
                 }
                 /* fallthrough */
             case 0x80: {
-                struct {
-                    u8 a;
-                    u8 b;
-                    u32 c;
-                } msg;
+                NetIcmpv6Header msg;
 
-                msg.a = ICMP6_PARAM_PROB;
-                msg.b = ICMP6_PARAMPROB_OPTION;
-                msg.c = cur - self;
+                msg.type = ICMP6_PARAM_PROB;
+                msg.code = ICMP6_PARAMPROB_OPTION;
+                msg.reserved = cur - self;
                 icmp6_send_error(&msg, self, c, d);
             }
             case 0x40:
@@ -524,7 +520,7 @@ s16 ipv6_process_options(u8* p, s16 n, u8* self, s16 c, s16 d) {
     return 0;
 }
 
-s16 ipv6_output(NetPacket *pkt, void *dst, void *src, NetIPv6SendOptions *opts, u8 proto) {
+s16 ipv6_output(NetPacket *pkt, u8 *dst, u8 *src, NetIPv6SendOptions *opts, u8 proto) {
     NetIPv6SendOptions defaults;
     NetIPv6SendParameters params;
     Ipv6Route *route;

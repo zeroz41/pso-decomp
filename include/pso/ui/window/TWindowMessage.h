@@ -29,8 +29,8 @@ struct TWindowMessage : public TWindowAddition {
     void advance_reveal_cursor();
     void scroll_up_line(WindowTextEntry *entry);
     int append_line(const char *text, int mode);
-    static TWindowMessage *create(const NJS_POINT2 *position, const f32 *size, uaddr rows, s32 client);
-    static TWindowMessage *create(const NJS_POINT2 *pos, const f32 *size, saddr rows);
+    static TWindowMessage *create(const NJS_POINT2 *position, const f32 *size, u32 rows, s32 client);
+    static TWindowMessage *create(const NJS_POINT2 *pos, const f32 *size, s32 rows);
     s32 oldest_line;
     s32 reveal_line;
     u32 line_display_ticks;

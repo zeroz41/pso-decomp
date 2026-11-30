@@ -17,7 +17,7 @@ static const char *TObjVoloptShutter_name = "TObjVoloptShutter";
 
 void *volopt_shutter_model_a;
 void *volopt_shutter_model_b;
-s32 volopt_shutter_global_param;
+NJS_TEXLIST *volopt_shutter_global_param;
 
 void TObjVoloptShutter::update_shutter_slide() {
     switch (substate) {
@@ -59,7 +59,7 @@ void TObjVoloptShutter::update_shutter_state() {
 
 void TObjVoloptShutter::render() {
     toggle_particle_effect();
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(volopt_shutter_global_param));
+    set_texture_list(volopt_shutter_global_param);
     push_matrix();
     model_render_flags &= ~0x400;
     rotate_matrix_y(NULL, rotation_y);

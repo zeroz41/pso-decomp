@@ -237,7 +237,7 @@ void TLobby::dispatch_by_index(s32 index) {
         clear_state();
         return;
     case 1:
-        store_serial_access_key((saddr)protocol_instance->m_serial_number2, (saddr)protocol_instance->m_access_key2, (saddr)protocol_instance->m_password);
+        store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2, protocol_instance->m_password);
         return;
     case 2:
         clear_serial_buffer();
@@ -449,7 +449,7 @@ void handle_6x71_unblock_game_join(void) {
     TPlyJoinLobbyEntry *e;
     s32 *pend;
     TObjPlayer *p;
-    saddr i;
+    s32 i;
 
     if (lobby_floor_reload_pending == 0) {
         p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
@@ -631,11 +631,11 @@ void handle_6x6B_sync_game_state(CompressedSyncPacket *pkt) {
     }
 }
 
-void send_6x6F_quest_flags(saddr size) {
+void send_6x6F_quest_flags(s32 client_id) {
     G_SetQuestFlags_V2_V3_6x6F packet;
     init_6x6F_quest_flags_packet(&packet);
     memcpy(packet.quest_flags, quest_story_flags_by_difficulty, sizeof(packet.quest_flags));
-    TLobby::bswap_and_handle_packet(&packet, size);
+    TLobby::bswap_and_handle_packet(&packet, client_id);
 }
 void TLobby::send_6x6E_sync_game_state(int size) {
     s32 n;
@@ -1906,7 +1906,7 @@ void TLobby::handle_login_result(unsigned int result) {
     switch (result) {
     case 0:
         lobby_debug_printf_stub(lobby_msg_login_success);
-        store_serial_access_key((saddr)protocol_instance->m_serial_number2, (saddr)protocol_instance->m_access_key2, (saddr)protocol_instance->m_password);
+        store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2, protocol_instance->m_password);
         if (login_pending_flag != 0) {
             event_counter = TAdSinglePlyChrSelectGC::increment_frame();
             protocol_instance->send_character_save_info(TAdSinglePlyChrSelectGC::get_player_count(), event_counter);
@@ -2110,7 +2110,7 @@ void handle_game_list(int count, GameListEntry *entries, GameListEntry &selected
 void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     PlayerGuildCardTag tag;
     TObjPlayer *p;
-    saddr i;
+    s32 i;
     s32 j;
     memcpy(game_join_player_records, join_data.lobby_data, 0x80);
     bswap_32(&game_join_player_records[0].ip_addr);
@@ -2192,7 +2192,7 @@ void TLobby::make_players() {
 void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, int leader, int lobby, int block, int block_high, int event_theme) {
     s32 v4;
     TObjPlayer *p;
-    saddr i;
+    s32 i;
     s32 j;
     TPacket *node;
     TLobby::destroy_all_objects();
@@ -2895,7 +2895,7 @@ void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from) {
     dst->m_tag2 = src->m_tag2;
     dst->m_guildcard_number = src->m_guildcard_number;
 }
-void set_item_drop_server_seed(int seed) { item_drop_server_seed = seed; }
+void set_item_drop_server_seed(u32 seed) { item_drop_server_seed = seed; }
 void set_area_random_seed(int a0) { area_random_seed = a0; }
 
 void set_quest_list_online_state(s32 state) {

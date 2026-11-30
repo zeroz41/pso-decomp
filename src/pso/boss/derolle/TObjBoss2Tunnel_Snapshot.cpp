@@ -922,7 +922,7 @@ s32 take_snapshot(void) {
         if (memcard_check_snapshot(0, NULL) != 0) {
             if (write_card_file(1, snapshot_card_filename, frame->save_image, 0xF) == 0) {
                 t = 0.0f;
-                graph = (TDLGraph *)TDLGraph::create();
+                graph = TDLGraph::create();
                 if (get_main_phase() == MAIN_PHASE_ONLINE) {
                     TLobby::reset_state_flags();
                 }
@@ -1281,7 +1281,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
         win->set_depth(36900.0f);
     }
     win->complete_reveal();
-    graph = (TDLGraph *)TDLGraph::create();
+    graph = TDLGraph::create();
     if (graph != NULL) {
         graph->set_graph_param(2);
     }

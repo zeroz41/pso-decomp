@@ -183,6 +183,8 @@ void TOChatSensor::init_params() {
     }
     this->text_index = (s32) this->set_params[1];
     index = this->text_index;
+    // Index n shows texts[n - 1] and is kept below count, so the table's last
+    // text is never shown.
     if ((index != 0) && ((index < 0) || (chat_sensor_table->count <= index))) {
         this->text_index = 0;
     }

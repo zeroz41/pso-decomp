@@ -33,7 +33,6 @@ struct NJS_OBJECT;
 // The Re2 flower's draw functions open the flower's translation unit: their
 // literal pool (400.0, 25.0, 600.0) repeats values the Lappy
 // pool before it already holds, so they are not part of the Lappy file.
-extern Vec re2_flower_demo_shadow_scale[];
 extern const f32 re2_flower_node_point0_y;
 extern const f32 re2_flower_node_point1_y;
 extern const f32 re2_flower_draw_scale;
@@ -41,8 +40,8 @@ extern const f32 re2_flower_draw_scale;
 extern f32 *const re2_flower_movement_params;
 
 void TObjEneRe2Flower::render_demo() {
-    s32 save8;
-    s32 save14;
+    uaddr save8;
+    uaddr save14;
     if (update_object_view_visibility(400.0f, 25.0f) == 0) {
         return;
     }
@@ -73,8 +72,8 @@ void TObjEneRe2Flower::render_demo() {
 
 void TObjEneRe2Flower::render() {
     s32 visible;
-    s32 save8;
-    s32 save14;
+    uaddr save8;
+    uaddr save14;
     if (check_demo_mode()) {
         render_demo();
         return;

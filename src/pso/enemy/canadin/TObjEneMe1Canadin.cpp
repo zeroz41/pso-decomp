@@ -1930,8 +1930,8 @@ void TObjEneMe1CanadinLeader::select_next_attack_state() {
 }
 
 void TObjEneMe1CanadinLeader::spawn_members() {
-    saddr id;
-    saddr sub;
+    s32 id;
+    s32 sub;
     s32 angle;
     s32 n;
     s32 i;

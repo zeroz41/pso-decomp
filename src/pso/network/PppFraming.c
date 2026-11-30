@@ -550,7 +550,7 @@ void ppp_input_packet(PppFrame *frame) {
             G->rx_err_drops++;
             return;
         }
-        ipcp = G->ipcp.opts;
+        ipcp = G->ipcp.ipcp_config;
         if (!(ipcp->local.got.flags & 4)) {
             G->rx_err_drops++;
             return;
@@ -566,7 +566,7 @@ void ppp_input_packet(PppFrame *frame) {
             G->rx_err_drops++;
             return;
         }
-        ipcp = G->ipcp.opts;
+        ipcp = G->ipcp.ipcp_config;
         if (!(ipcp->local.got.flags & 4)) {
             G->rx_err_drops++;
             return;
@@ -763,7 +763,7 @@ s16 ppp_output_datagram(PppFrame *self, s16 type) {
         return ppp_output_frame(t);
     }
     {
-        IpcpConfig *e = G->ipcp.opts;
+        IpcpConfig *e = G->ipcp.ipcp_config;
         if (lobby_session_flags & 2) {
             s16 r;
             if (!(e->local.got.flags & 4)) goto skip;
@@ -884,7 +884,7 @@ s16 ppp_output_frame(PppFrame *p) {
     s32 acfc;
 
     ppp = &ppp_proto_blocks;
-    opts = ppp->lcp.opts;
+    opts = ppp->lcp.lcp_opts;
     ppp->tx_bytes += (u16)ppp_frame_length(p) + 2;
     if (p == NULL || p->len < 4) {
         ppp->tx_drops += 1;
@@ -1012,9 +1012,9 @@ s32 netbuf_release(NetBufferRef *ref) {
 
 #pragma push
 #pragma opt_lifetimes off
-u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
+u16 packet_ones_complement_sum(const NetPacket *pkt, s16 flag)
 {
-    NetPacketFragment *e;
+    const NetPacketFragment *e;
     u32 sum;
     u8 *ptr;
     s32 count;
@@ -1033,17 +1033,17 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
         e = pkt->fragments + count - 1;
         while (count != 0) {
             u8 kind = e->buffer.kind;
-            uaddr *w = &e->buffer.value;
+            const NetBufferRef *buf = &e->buffer;
             s16 len;
             e--;
             count--;
             switch (kind) {
             case 1:
             case 4:
-                ptr = (u8 *)*w;
+                ptr = buf->data;
                 break;
             case 2: {
-                u32 word = *w;
+                u32 word = buf->handle;
                 s16 k = (s16)(word >> 24);
                 NetBufferPoolEntry *ent;
                 u16 seg;
@@ -1089,15 +1089,15 @@ u16 packet_ones_complement_sum(NetPacket *pkt, s16 flag)
     } else {
         e = pkt->fragments;
         for (i = 1; i < count; e++, i++) {
-            uaddr *w = &e[1].buffer.value;
+            const NetBufferRef *buf = &e[1].buffer;
             s16 len;
             switch (e[1].buffer.kind) {
             case 1:
             case 4:
-                ptr = (u8 *)*w;
+                ptr = buf->data;
                 break;
             case 2: {
-                u32 word = *w;
+                u32 word = buf->handle;
                 s16 k = (s16)(word >> 24);
                 NetBufferPoolEntry *ent;
                 u16 seg;
@@ -1154,13 +1154,13 @@ void netbuf_ref_advance(NetBufferRef *ref, s32 n) {
     case 4:
         break;
     case 1:
-        ref->value += n;
+        ref->data += n;
         break;
     case 2:
-        ref->value += n;
+        ref->handle += n;
         break;
     case 3:
-        ref->value += n;
+        ref->data += n;
         break;
     }
 }
@@ -1178,7 +1178,7 @@ u8 *netbuf_ref_data(NetBufferRef *self)
     case 4:
         return self->data;
     case 2:
-        w = self->value;
+        w = self->handle;
         k = (s16)(w >> 24);
         if (network_buffer_pool_state.count < k) {
             return 0;
@@ -1187,7 +1187,7 @@ u8 *netbuf_ref_data(NetBufferRef *self)
         sub = (u8 *)network_buffer_pool_state.ents + k * (s32)sizeof(NetBufferPoolEntry);
         rec = sub;
         sub = rec + j * (s32)sizeof(NetBufferSegment);
-        return (u8 *)(*(u16 *)(sub + offsetof(NetBufferPoolEntry, segs[0].offset)) + (w & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf)));
+        return *(u16 *)(sub + offsetof(NetBufferPoolEntry, segs[0].offset)) + (w & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
     case 3:
         return self->data;
     default:
@@ -1196,17 +1196,17 @@ u8 *netbuf_ref_data(NetBufferRef *self)
 }
 
 void init_msg(NetBufferRef *ref, void *data) {
-    ref->data = data;
+    ref->data = (u8 *)data;
     ref->kind = 4;
 }
 
 void init_packet_header(NetBufferRef *ref, void *data) {
-    ref->data = data;
+    ref->data = (u8 *)data;
     ref->kind = 3;
 }
 
 void set_value_and_enable(NetBufferRef *ref, void *data) {
-    ref->data = data;
+    ref->data = (u8 *)data;
     ref->kind = 1;
 }
 
@@ -1224,12 +1224,12 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
             break;
         case 2:
             {
-        u32 word = dst->value;
+        u32 word = dst->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
         u8 *ent;
-        uaddr t;
+        u8 *t;
         if (network_buffer_pool_state.count < id) {
             return;
         }
@@ -1237,8 +1237,8 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
         rec = (u8 *)network_buffer_pool_state.ents;
         rec += id * (s32)sizeof(NetBufferPoolEntry);
         ent = rec + (s16)(hi & 0xff) * (s32)sizeof(NetBufferSegment);
-        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf));
-        NetMemcpy((void *)t, src->data, len);
+        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
+        NetMemcpy(t, src->data, len);
         break;
     }
         case 3:
@@ -1251,12 +1251,12 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
         case 1:
         case 4:
             {
-        u32 word = src->value;
+        u32 word = src->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
         u8 *ent;
-        uaddr t;
+        u8 *t;
         if (network_buffer_pool_state.count < id) {
             return;
         }
@@ -1264,53 +1264,53 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
         rec = (u8 *)network_buffer_pool_state.ents;
         rec += id * (s32)sizeof(NetBufferPoolEntry);
         ent = rec + (s16)(hi & 0xff) * (s32)sizeof(NetBufferSegment);
-        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf));
-        NetMemcpy(dst->data, (void *)t, len);
+        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
+        NetMemcpy(dst->data, t, len);
         break;
     }
         case 2:
             {
-        u32 word = src->value;
+        u32 word = src->handle;
         u32 word2;
         s16 id = (s16)(word >> 24);
         s16 cnt = network_buffer_pool_state.count;
         NetBufferPoolEntry *ents;
         u32 hi;
         u8 *ent;
-        uaddr t;
+        u8 *t;
         s16 id2;
         u32 raw;
         u8 *rec;
-        uaddr t2;
+        u8 *t2;
         if (cnt < id) {
             return;
         }
         hi = word >> 16;
-        word2 = dst->value;
+        word2 = dst->handle;
         ents = network_buffer_pool_state.ents;
         rec = (u8 *)&ents[id];
         raw = word2 >> 24;
         ent = rec + (s16)(hi & 0xff) * (s32)sizeof(NetBufferSegment);
         id2 = (s16)raw;
-        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf));
+        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
         if (cnt < id2) {
             return;
         }
         hi = word2 >> 16;
         rec = (u8 *)&ents[id2];
         ent = rec + (s16)(hi & 0xff) * (s32)sizeof(NetBufferSegment);
-        t2 = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word2 & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf));
-        NetMemcpy((void *)t2, (void *)t, len);
+        t2 = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word2 & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
+        NetMemcpy(t2, t, len);
         break;
     }
         case 3:
             {
-        u32 word = src->value;
+        u32 word = src->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
         u8 *ent;
-        uaddr t;
+        u8 *t;
         if (network_buffer_pool_state.count < id) {
             return;
         }
@@ -1318,8 +1318,8 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
         rec = (u8 *)network_buffer_pool_state.ents;
         rec += id * (s32)sizeof(NetBufferPoolEntry);
         ent = rec + (s16)(hi & 0xff) * (s32)sizeof(NetBufferSegment);
-        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf));
-        NetMemcpy(dst->data, (void *)t, len);
+        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
+        NetMemcpy(dst->data, t, len);
         break;
     }
         }
@@ -1332,12 +1332,12 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
             break;
         case 2:
             {
-        u32 word = dst->value;
+        u32 word = dst->handle;
         s16 id = (s16)(word >> 24);
         u32 hi;
         u8 *rec;
         u8 *ent;
-        uaddr t;
+        u8 *t;
         if (network_buffer_pool_state.count < id) {
             return;
         }
@@ -1345,8 +1345,8 @@ void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len) {
         rec = (u8 *)network_buffer_pool_state.ents;
         rec += id * (s32)sizeof(NetBufferPoolEntry);
         ent = rec + (s16)(hi & 0xff) * (s32)sizeof(NetBufferSegment);
-        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(uaddr *)(rec + offsetof(NetBufferPoolEntry, buf));
-        NetMemcpy((void *)t, src->data, len);
+        t = *(u16 *)(ent + offsetof(NetBufferPoolEntry, segs[0].offset)) + (word & 0xffff) + *(u8 **)(rec + offsetof(NetBufferPoolEntry, buf));
+        NetMemcpy(t, src->data, len);
         break;
     }
         case 3:

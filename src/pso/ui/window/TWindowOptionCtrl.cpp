@@ -63,8 +63,8 @@ void TWindowMenu::set_flag70_bit100() { this->menu_flags |= 0x100; }
 
 void TWindowMenu::set_silent_cancel() { menu_flags |= 0x400; }
 
-saddr TWindowOptionCtrl::get_chr_select_base_plus_1154c() {
-    return (saddr)TAdSinglePlyChrSelectGC::get_instance()->password;
+const char *TWindowOptionCtrl::get_saved_password() {
+    return TAdSinglePlyChrSelectGC::get_instance()->password;
 }
 
 TWindowOptionCtrl::TWindowOptionCtrl(TObject *parent) : TObject(parent) {
@@ -500,7 +500,7 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
     case 1:
         w->add_label_value_line(get_localized_text_entry(0xF, 0x16), TWindowOptionCtrl::text_or_default(format_saved_serial()), 0);
         w->add_label_value_line(get_localized_text_entry(0xF, 0x17), TWindowOptionCtrl::text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(0xF, 0x18), TWindowOptionCtrl::text_or_default((const char *)TWindowOptionCtrl::get_chr_select_base_plus_1154c()), 0);
+        w->add_label_value_line(get_localized_text_entry(0xF, 0x18), TWindowOptionCtrl::text_or_default(TWindowOptionCtrl::get_saved_password()), 0);
         break;
     }
     w->complete_reveal();

@@ -18,7 +18,7 @@ public:
     NJS_TEXLIST *texture_list;
     GvrTexture *image_data;
     GvrTexture *output;
-    s32 displacement;
+    u8 *displacement_map;
     s32 phase;
 
     TTextureWave(NJS_TEXLIST *list);
@@ -27,7 +27,7 @@ public:
     // Redraws output from image_data, shifting each texel by the displacement map at the current phase.
     void distort_image();
     ~TTextureWave();
-    void init_image_buffer(u8 *image, s32 displacement);
+    void init_image_buffer(u8 *image, u8 *displacement_map);
 };
 
 LAYOUT_ASSERT(TTextureWave_size, sizeof(TTextureWave) == 0x54);

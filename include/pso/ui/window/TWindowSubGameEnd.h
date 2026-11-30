@@ -13,7 +13,7 @@ struct TWindowSubGameEnd : public TObject {
     TWindowSubGameEnd(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubGameEnd();
     u32 state;
-    saddr client;
+    s32 client;
     TWindowMainMenu *parent_menu;
     TWindowMessageYesNo *yes_no_window;
     static const char *class_name;

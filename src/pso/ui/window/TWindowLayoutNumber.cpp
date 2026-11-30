@@ -9,7 +9,7 @@
 #include "pso/ui/window/ScreenQuadDraw.h"
 
 extern "C" {
-u8 get_small_font_glyph_width();
+u8 get_small_font_glyph_width(s32);
 s32 get_small_font_glyph_id(s32);
 s32 build_small_font_glyph_quad(s32, TexturedQuad *);
 }
@@ -97,7 +97,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
         break;
       case 1:
         g = get_small_font_glyph_id(d + 0x30);
-        x -= get_small_font_glyph_width();
+        x -= get_small_font_glyph_width(g);
         pos.y0 = y;
         pos.x0 = x;
         build_small_font_glyph_quad(g, &pos);

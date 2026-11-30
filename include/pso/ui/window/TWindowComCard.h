@@ -6,6 +6,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct GuildCardEntry;
+struct GuildCardSlot;
 
 // The six text entries of the card: name, card id, class, language, stat and keyboard.
 struct ComCardLayout {
@@ -20,10 +21,9 @@ struct TWindowComCard : public TWindowBase {
     virtual ~TWindowComCard();
     virtual void render();
     virtual void run_task();
-    void set_display_value(s32 card_index, s32 cards);
-    // Shows record `card_index` of a GuildCardEntry table (set_display_value takes GuildCardSlots).
-    void set_display_entry(s32 card_index, s32 records);
-    static TWindowComCard *create_for_card(const NJS_POINT2 *position, s32 index, saddr card_slot);
+    void set_display_value(s32 card_index, GuildCardSlot *cards);
+    void set_display_entry(s32 card_index, GuildCardEntry *cards);
+    static TWindowComCard *create_for_card(const NJS_POINT2 *position, s32 index, GuildCardEntry *cards);
     static TWindowComCard *create(const NJS_POINT2 *position, s32 index);
     void set_help_mode(s32 mode);
 };

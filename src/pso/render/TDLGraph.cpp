@@ -22,7 +22,7 @@ static const NJS_POINT2 bar_size = {142.0f, 8.0f};
 // reverse address order.
 #pragma fp_contract on
 
-void *TDLGraph::create() {
+TDLGraph *TDLGraph::create() {
     return new TDLGraph(tl_clipout);
 }
 

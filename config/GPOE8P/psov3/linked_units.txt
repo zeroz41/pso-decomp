@@ -988,7 +988,6 @@ pso/technique/TTecGiBarta.cpp
 pso/technique/TTecGiZonde.cpp
 pso/technique/TTecZondeHitEffect.cpp
 pso/technique/TTecGrants.cpp
-pso/technique/TechniqueRingwaveNames.cpp
 pso/technique/TTecJelin.cpp
 pso/technique/TTecKafun.cpp
 pso/technique/TTecLuker.cpp
@@ -1395,9 +1394,7 @@ pso/network/protocol/subcommand_validation_movement.cpp
 pso/network/protocol/subcommand_validation_photon_blast.cpp
 pso/network/protocol/subcommand_validation_player.cpp
 pso/network/protocol/subcommand_validation_technique.cpp
-pso/quest/AreaDialogueScripts.cpp
 pso/quest/QuestOpcodeHandlers.cpp
-pso/quest/QuestOpcodeTables.cpp
 pso/quest/StoryQuestProgress.cpp
 pso/quest/TQuestListVM.cpp
 pso/ui/window/TObjNewFloorWin.cpp
@@ -1786,7 +1783,6 @@ pso/map/area/AreaMachine02.cpp
 pso/map/area/AreaVersus01.cpp
 pso/map/area/AreaVersus02.cpp
 
-pso/quest/QuestOpcodeHandlersData.cpp
 pso/ui/window/TWindowMainMenuData.cpp
 pso/system/prs.cpp
 pso/system/AramPool.cpp

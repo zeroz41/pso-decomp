@@ -65,13 +65,13 @@ s32 RlcArchive::get_chunk_count() {
 void RlcArchive::set_directory_pointer() { directory = (RlcDirectoryEntry *)(buffer + header->get_directory_offset()); }
 void RlcArchive::set_header_pointer() { header = (RlcHeader *)buffer; }
 
-void RlcArchive::store_capture_filename(saddr file) {
-    if ((s32)strlen((const char *)file) > 0x1F) {
-        strncpy(name, (const char *)file, 0x1F);
+void RlcArchive::store_capture_filename(const char *file) {
+    if ((s32)strlen(file) > 0x1F) {
+        strncpy(name, file, 0x1F);
         name[0x1F] = 0;
         return;
     }
-    strcpy(name, (const char *)file);
+    strcpy(name, file);
 }
 
 void RlcArchive::free_buffer() {
@@ -89,8 +89,8 @@ s32 RlcArchive::alloc_buffer() {
     }
     return 1;
 }
-s32 RlcArchive::open_stream(saddr file) {
-    file_size = TGStream::read_whole_file((const char *)file, buffer);
+s32 RlcArchive::open_stream(const char *file) {
+    file_size = TGStream::read_whole_file(file, buffer);
     if (!has_resource_size()) {
         set_mode(2);
         free_buffer();
@@ -98,8 +98,8 @@ s32 RlcArchive::open_stream(saddr file) {
     }
     return 1;
 }
-s32 RlcArchive::init(saddr file) {
-    file_size = TGStream::get_resource_file_size((const char *)file);
+s32 RlcArchive::init(const char *file) {
+    file_size = TGStream::get_resource_file_size(file);
     if (!has_resource_size()) {
         set_mode(1);
         return 0;
@@ -121,8 +121,8 @@ RlcArchive::~RlcArchive() {}
 RlcArchive::RlcArchive() { reset(); }
 
 void RlcArchive::update_both() { free_buffer(); reset(); }
-s32 RlcArchive::start_capture(saddr file) {
-    if (file == 0) {
+s32 RlcArchive::start_capture(const char *file) {
+    if (file == NULL) {
         set_mode(3);
         return 0;
     }

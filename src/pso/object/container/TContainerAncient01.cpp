@@ -52,7 +52,7 @@ static const f32 ancient01_zero[1] = {0.0f};
 // pair TContainerAncient01R::init_table_entries copies for its open effect.
 s32 container_ancient01_effect_id_table[2];
 
-saddr container_ancient01_open_effect_table[2];
+s32 container_ancient01_open_effect_table[2];
 
 
 

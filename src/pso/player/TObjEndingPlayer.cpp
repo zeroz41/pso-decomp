@@ -59,7 +59,7 @@ void TObjPlayer::process_trade_target(TItemData *item_data) {
             send_6x29_delete_item(this, slot_item->get_item_id(), 1);
             set_equip_slot_entry(equipped_items.items, slot, 0);
         }
-        if (pickup_item(item) != 0U) {
+        if (pickup_item(item) != NULL) {
             set_flag_20000();
             equip_item_to_slot(item, 0);
             clear_flag_20000();

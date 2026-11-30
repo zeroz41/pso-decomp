@@ -3,8 +3,7 @@
 
 #include "types.h"
 
-extern "C" {
-u8 is_challenge_task_running(void);
-}
+// 1 while the challenge task is in its running state (2).
+s32 is_challenge_task_running(void);
 
 #endif

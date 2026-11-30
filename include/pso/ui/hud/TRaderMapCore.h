@@ -7,7 +7,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/Episode.h"
 
-struct RadarPieceMap;
+struct RadarRegionMap;
 
 // Where configure_viewport puts the radar on screen; begin_map_view fills one from
 // radar_map_view_rect_table and clears the rest.
@@ -81,7 +81,7 @@ struct TRaderMapCore : public TObjBase {
     static void hide_radar();
     static void show_radar();
     void set_view_scissor(int mode, const RadarScissorRect *rect);
-    static s32 save_floor_discovery(int floor, RadarPieceMap *map);
+    static s32 save_floor_discovery(int floor, RadarRegionMap *map);
     static void free_map_data();
     static void free_heap();
     static void set_piece_flags(s32 piece_flags);
@@ -154,7 +154,5 @@ s32 add_radar_scaled_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags, f32
 // when all 128 marker slots are taken.
 s32 minimap_render_dot(Vec *pos, s32 color, s16 kind, s32 flags);
 s32 add_radar_scaled_marker(Vec *pos, s32 color, s16 kind, s32 flags, f32 scale);
-
-struct RadarSceneEntry { s32 a; char *name; };
 
 #endif

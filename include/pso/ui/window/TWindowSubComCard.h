@@ -22,7 +22,7 @@ struct TKeyBoardControl;
 
 struct TWindowSubComCard : public TObject {
     static void update_display_value(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected);
-    static void update_selection(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected, s32 cards);
+    static void update_selection(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected, GuildCardEntry *cards);
     static void update_selection(TWindowMenu *list_window, TWindowComCard *card_window, s32 *last_selected);
     static GuildCardSlot *get_card_entry(s32 index);
     static char *get_card_note_text(s32 index);
@@ -32,7 +32,7 @@ struct TWindowSubComCard : public TObject {
     static const char *class_name;
     TWindowChoiceSetting *create_choice_search_window();
     // Stores the option `val` picked for the category `key` (0 is the com param) and updates the menus.
-    void set_choice_search_option(ChoiceSearchSelection *selections, s32 key, saddr val);
+    void set_choice_search_option(ChoiceSearchSelection *selections, s32 key, s32 val);
     s32 reinit(int);
     s32 init_guild_card_tag(int);
     TWindowMessageYesNo *create_delete_entry_prompt();
@@ -48,10 +48,10 @@ struct TWindowSubComCard : public TObject {
     u8 state;
     u8 dirty_flags;
     u8 _pad1E[0x2];
-    uaddr client_id;
-    uaddr selected_card;
-    uaddr shown_message;  // help or card index last written to message_window, -1 for none
-    uaddr wait_ticks;  // frames waited in state 0x26 before giving up
+    s32 client_id;
+    s32 selected_card;
+    s32 shown_message;  // help or card index last written to message_window, -1 for none
+    s32 wait_ticks;  // frames waited in state 0x26 before giving up
     ChoiceSearchSelections choice_selections;
     // The options the server offered, taken from get_choice_search_options once they arrive.
     TRecvChoiceSearchOptions *search_options;
@@ -68,7 +68,7 @@ struct TWindowSubComCard : public TObject {
     TWindowChoiceSetting *entry_list_window;
     TKeyBoardControl *keyboard;
     TWindowSubComCardList *card_list;
-    static saddr get_card_slot(s32 slot);
+    static GuildCardEntry *get_card_slot(s32 slot);
     static TWindowComCard *send_command(s32 index);
     static TWindowComCard *apply_selection(s32 index);
     static ChoiceSearchResultList *get_choice_search_results();
@@ -87,10 +87,10 @@ struct TWindowSubComCard : public TObject {
     static void init_and_press_b(s32 client_id);
     static void update_press(s32 index);
     static void select_card_entry(GuildCardEntry *card);
-    static TWindowSubComCardList *create_card_list(const NJS_POINT2 *position, s32 card_slot, s32 count, s32 empty_message);
+    static TWindowSubComCardList *create_card_list(const NJS_POINT2 *position, GuildCardEntry *cards, s32 count, s32 empty_message);
     // Opens the list over every stored guild card (create_card_list's all-cards form).
     static TWindowSubComCardList *create_all_cards_list(const NJS_POINT2 *position);
-    void set_card_text(saddr src);
+    static void set_card_text(s32 index, const char *text);
     static GuildCardSlot *find_card_by_id(u32 id);
     static void swap_cards(s32 first_index, s32 second_index);
     static s32 init_com_card();
@@ -115,7 +115,7 @@ struct TWindowSubComCard : public TObject {
     TWindowChoiceSetting *create_entry_list_window();
     TWindowMessageYesNo *open_yesno_dialog();
     TWindowMessageYesNo *confirm_and_free();
-    static void set_com_param(saddr client_id, s32 com_param);
+    static void set_com_param(s32 client_id, s32 com_param);
     static TWindowComCard *create_com_card_window(const NJS_POINT2 *position);
     TWindowMenu *create_menu();
     TWindowMenu *create_single_entry_window();

@@ -1,12 +1,13 @@
 #include "types.h"
 #include "pso/render/RenderSbssGlobals.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/math/AngleLookup.h"
 
 // Data-only unit holding the shared render/geometry small statics.
 // Plain uninitialized globals (-sdata 8) land in .sbss in source order; the
 // many referencing units keep these extern.
 
-u32 sin_cos_table;
+SinCosPair *sin_cos_table;
 GinjaSceneState *current_render_context;
 u32 display_heap_size;
 u32 locked_cache_heap_handle;

@@ -944,7 +944,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
     case 2: {
         play_sound_effect(0x4003A819, &position, 0, 0);
         if (--timer <= 0) {
-            saddr n;
+            s32 n;
             if (heal_emitter != NULL) {
                 heal_emitter->queue_destruction();
                 heal_emitter = NULL;

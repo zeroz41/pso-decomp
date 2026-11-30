@@ -44,7 +44,7 @@
 const char *check_room_sequence_name = "TCheckRoomSequence";
 s32 lbl_805D6160;
 s32 TCheckRoomSequence::error_return_text_id;
-saddr TCheckRoomSequence::error_return_state;
+s32 TCheckRoomSequence::error_return_state;
 TCheckRoomSequence *TCheckRoomSequence::active_instance;
 
 

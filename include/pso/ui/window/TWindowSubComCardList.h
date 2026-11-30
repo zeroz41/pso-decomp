@@ -3,6 +3,8 @@
 
 #include "types.h"
 struct NJS_POINT2;
+struct GuildCardEntry;
+struct GuildCardSlot;
 #include "pso/ui/window/TWindowMenu.h"
 
 struct PageIndicator;
@@ -10,7 +12,7 @@ struct PageIndicator;
 struct WindowDrawContext;
 struct TWindowSubComCardList : public TWindowMenu {
     TWindowSubComCardList(const NJS_POINT2 *position);
-    TWindowSubComCardList(const NJS_POINT2 *position, saddr card_slot, s32 card_count, s32 empty_message);
+    TWindowSubComCardList(const NJS_POINT2 *position, GuildCardEntry *cards, s32 card_count, s32 empty_message);
     virtual ~TWindowSubComCardList();
     static const char *class_name;
     void refresh_page();
@@ -18,8 +20,8 @@ struct TWindowSubComCardList : public TWindowMenu {
 
     virtual void render();
     PageIndicator *storage;
-    uaddr cards;
-    uaddr card_slots;
+    GuildCardEntry *cards;
+    GuildCardSlot *card_slots;
     u32 card_count;
     u8 empty_message;
     virtual void run_task();

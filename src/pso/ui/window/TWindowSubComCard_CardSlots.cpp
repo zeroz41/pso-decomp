@@ -25,13 +25,13 @@
 #include "pso/player/TPlyCharData.h"
 
 
-void TWindowSubComCard::set_card_text(saddr src) {
+void TWindowSubComCard::set_card_text(s32 index, const char *text) {
     GuildCardSlot *slot;
 
-    if (src != 0) {
-        slot = TWindowSubComCard::get_card_entry(static_cast<s32>(reinterpret_cast<saddr>(this)));
+    if (text != NULL) {
+        slot = TWindowSubComCard::get_card_entry(index);
         if (slot != NULL) {
-            strncpy(slot->note.text, reinterpret_cast<const char *>(src), 0x6B);
+            strncpy(slot->note.text, text, 0x6B);
             slot->note.text[0x6B] = 0;
         }
     }
@@ -180,7 +180,7 @@ extern "C" {
 #pragma push
 #pragma fp_contract on
 }
-void send_guild_card_to_client(saddr client_id) {
+void send_guild_card_to_client(s32 client_id) {
     G_SendGuildCard_6x06 cmd;
     const GuildCardEntry *card = TWindowSubComCard::get_own_guild_card();
     cmd.card = *card;

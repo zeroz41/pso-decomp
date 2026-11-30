@@ -80,17 +80,18 @@ void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) 
     ColorBytes c;
     if (goal_color != rgb) {
         goal_color = rgb;
-        c.r = rgb >> 16;
-        c.g = rgb >> 8;
-        c.b = rgb;
-        fade_target.r = c.r;
-        fade_target.g = c.g;
-        fade_target.b = c.b;
-        copy4(&c, &color);
+        c.channels.r = rgb >> 16;
+        c.channels.g = rgb >> 8;
+        c.channels.b = rgb;
+        fade_target.r = c.channels.r;
+        fade_target.g = c.channels.g;
+        fade_target.b = c.channels.b;
+        // The fade starts from the gauge colour's top three bytes: alpha, red and green.
+        copy4(&c.word, &color);
         time = 1.0f / time;
-        fade_current.r = c.r;
-        fade_current.g = c.g;
-        fade_current.b = c.b;
+        fade_current.r = c.word.argb.a;
+        fade_current.g = c.word.argb.r;
+        fade_current.b = c.word.argb.g;
         fade_step.r = time * (fade_target.r - fade_current.r);
         fade_step.g = time * (fade_target.g - fade_current.g);
         fade_step.b = time * (fade_target.b - fade_current.b);

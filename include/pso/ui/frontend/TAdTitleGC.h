@@ -27,7 +27,7 @@ public:
 public:
     void draw_title_layer(s32 layer, s32 color);
     void calc_text_pos(f32 *pos, const char *text);
-    s32 update_title_rects();
+    void update_title_rects();
     void set_render_direct(s32 value);  // sets render_direct and the draw line ctrl's +0x28 to value
     s32 title;                        // 0x1C: the title's line in text group 0x13 and its banner strip
     TAdTitleRect rects[8];            // 0x20: slide in one after another

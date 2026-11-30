@@ -4,6 +4,8 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
+struct NJS_TEXLIST;
+
 // One of the shutters of Vol Opt's room. state 1 runs update_shutter_slide
 // (both panels return to 0), state 2 runs update_shutter_state (the panels move
 // to -3 and -18); each finishes in two phases counted by substate.
@@ -29,6 +31,6 @@ public:
 
 extern void *volopt_shutter_model_a;
 extern void *volopt_shutter_model_b;
-extern s32 volopt_shutter_global_param;
+extern NJS_TEXLIST *volopt_shutter_global_param;
 
 #endif

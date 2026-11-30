@@ -15,7 +15,13 @@
 #include "pso/network/NetStackTypes.h"
 #include "pso/network/PppApi.h"
 
+/* CodeWarrior: the K&R definition below takes promoted ints and narrows them on entry; elsewhere this prototype
+ * narrows them at the call. */
+#ifdef __MWERKS__
 s16 configure_and_open_network_transport(int a, int b, int c, int d, int e, char *modem_name, int no_modem);
+#else
+s16 configure_and_open_network_transport(s16 a, s16 b, s16 c, s16 d, s16 e, char *modem_name, s16 no_modem);
+#endif
 
 s16 network_input_available(u16 *out) {
     if (get_transport_input_count((s16 *)out) != 0) {
@@ -80,7 +86,7 @@ s16 negotiate_ipcp_and_ipv6cp(void) {
 
 s32 ipv6cp_set_interface_identifiers(s32 ignored, u8 *first_identifier, u8 *second_identifier) {
     PppFsm *fsm_state = &ppp_proto_blocks.ipv6cp;
-    Ipv6cpConfig *state = fsm_state->opts;
+    Ipv6cpConfig *state = fsm_state->ipv6cp_config;
 
     PP_doppp_active(fsm_state);
     if (clear_flag_bit4(ignored, &state->local) != 0) {
@@ -102,7 +108,7 @@ s32 ipcp_configure_all_options(s16 vj_disabled, s32 addr_local, s32 addr_peer, s
     IpcpConfig *ipcp_cfg;
     PppFsm *fsm_state;
     fsm_state = &ppp_proto_blocks.ipcp;
-    ipcp_cfg = fsm_state->opts;
+    ipcp_cfg = fsm_state->ipcp_config;
     PP_doppp_active(fsm_state);
     if (ipcp_set_vj_compression(vj_disabled, &ipcp_cfg->local) != 0) {
         return -0x11;
@@ -190,7 +196,7 @@ s16 lcp_connect(LcpConfig *cfg) {
         return -0x11;
     }
     if (cfg->auth_mode == 4) {
-        auth_side = conn->opts;
+        auth_side = &conn->lcp_opts->local;
         local_side = auth_side;
         auth_side += 1;
         if (lobby_session_flags & 2) {
@@ -230,6 +236,8 @@ s16 ppp_begin_connect(s32 ignored, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     return transport_rc;
 }
 
+/* CodeWarrior: the K&R definition takes its callers' promoted int arguments and narrows them on entry. */
+#ifdef __MWERKS__
 s16 configure_and_open_network_transport(a, b, c, d, e, modem_name, no_modem)
     s16 a;
     s16 b;
@@ -238,6 +246,9 @@ s16 configure_and_open_network_transport(a, b, c, d, e, modem_name, no_modem)
     s16 e;
     char *modem_name;
     s16 no_modem;
+#else
+s16 configure_and_open_network_transport(s16 a, s16 b, s16 c, s16 d, s16 e, char *modem_name, s16 no_modem)
+#endif
 {
     NetTransportOpenCfg cfg_block;
     s32 t;

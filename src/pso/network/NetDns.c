@@ -174,7 +174,7 @@ s32 dns_close(s16 i) {
 extern void dns_copy_lookup_result(DnsLookupRequest *self);
 #pragma push
 #pragma opt_propagation off
-extern s16 dns_get_addr(s16 idx, void *buf, s16 *len, void *buf2, s16 *len2, uaddr mode) {
+extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *len2, uaddr mode) {
     DnsResolverState *g = &dns_resolver_state;
     DnsQuery *f;
     DnsQuery *e;
@@ -718,7 +718,7 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
     return 1;
   }
   e = find_query_for_request(base, req);
-  if (e == ((void *) 0))
+  if (e == NULL)
   {
     return 1;
   }
@@ -736,7 +736,7 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
     case 0:
       s = dns_alloc_buffer(base);
       e->reply = s;
-      if (s == ((void *) 0))
+      if (s == NULL)
     {
       return 1;
     }
@@ -749,11 +749,11 @@ s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req)
   if (dns_parse_reply(e) < 0)
   {
     e->reply->used = 0;
-    e->reply = (void *) 0;
+    e->reply = NULL;
     return 1;
   }
   e->reply->used = 0;
-  e->reply = (void *) 0;
+  e->reply = NULL;
   if (e->outstanding == 0)
   {
     e->status = 0;
@@ -1291,16 +1291,16 @@ void dns_free_host(DnsHost *self, s16 x)
   self->cname[0] = 0;
   self->naddrs = 0;
   p = self->addrs;
-  while ((p != ((void *) 0)) && (j < base->naddrs))
+  while ((p != NULL) && (j < base->naddrs))
   {
     e = p;
     p = e->next;
     j++;
     e->used = 0;
-    e->next = (void *) 0;
+    e->next = NULL;
   }
 
-  self->addrs = (void *) 0;
+  self->addrs = NULL;
   q = base->queries;
   for (j = 0; j < base->nqueries; j++, q++)
   {
@@ -1308,7 +1308,7 @@ void dns_free_host(DnsHost *self, s16 x)
     {
       q->status = -0x42;
       q->outstanding = 0;
-      q->req.lookup.host = (void *) 0;
+      q->req.lookup.host = NULL;
       dispatch_request_callback(q, x);
     }
   }
@@ -1359,23 +1359,23 @@ DnsAddr *prev;
 u8 *key;
 s16 i;
 s32 r;
-if (arg == ((void *) 0))
+if (arg == NULL)
 {
 return -1;
 }
-if (self_m == ((void *) 0))
+if (self_m == NULL)
 {
 return -1;
 }
-if ((self_m->state == 0) || (self_m->addrs == ((void *) 0)))
+if ((self_m->state == 0) || (self_m->addrs == NULL))
 {
 return -1;
 }
 node = self_m->addrs;
 tbl = &dns_resolver_state;
 key = arg->addr.address;
-prev = (DnsAddr *)((void *) 0);
-for (i = 0; (node != ((void *) 0)) && (i < tbl->naddrs); node = node->next, (unsigned long long) (i++))
+prev = (DnsAddr *)NULL;
+for (i = 0; (node != NULL) && (i < tbl->naddrs); node = node->next, (unsigned long long) (i++))
 {
 switch ((s32) node->addr.family)
 {
@@ -1411,7 +1411,7 @@ prev = node;
 else
 {
 self_m->naddrs--;
-if (prev == ((void *) 0))
+if (prev == NULL)
 {
 self_m->addrs = node->next;
 }
@@ -1420,7 +1420,7 @@ else
 prev->next = node->next;
 }
 node->used = 0;
-node->next = (DnsAddr *)((void *) 0);
+node->next = (DnsAddr *)NULL;
 return 0;
 }
 }

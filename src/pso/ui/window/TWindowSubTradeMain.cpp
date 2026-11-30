@@ -141,8 +141,8 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
 
 void TWindowSubTradeMain::run_task() {
     s32 player;
-    saddr entry;
-    saddr n;
+    s32 entry;
+    s32 n;
     const char *error_text;
     player = is_player_input_active(this->client_id);
     if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
@@ -202,7 +202,7 @@ void TWindowSubTradeMain::run_task() {
         this->list->clear_decided();
         this->state = 4;
     case 4:
-        this->set_displayed_item((s32)(this->list->get_cursor_value()));
+        this->set_displayed_item(this->list->get_cursor_value());
         if (this->list->is_cancelled()) {
             this->state = 5;
         } else if (this->list->is_decided()) {
@@ -279,7 +279,7 @@ void TWindowSubTradeMain::run_task() {
         this->request->clear_decided();
         this->state = 0xB;
     case 11:
-        this->set_displayed_item((s32)(this->request->get_cursor_value()));
+        this->set_displayed_item(this->request->get_cursor_value());
         if (this->request->is_cancelled()) {
             this->state = 0xC;
         } else if (this->request->is_decided()) {
@@ -350,7 +350,7 @@ void TWindowSubTradeMain::run_task() {
         }
         this->state = 0x12;
     case 18:
-        this->set_displayed_item((s32)(this->offer->get_cursor_value()));
+        this->set_displayed_item(this->offer->get_cursor_value());
         if (this->offer->is_cancelled()) {
             this->state = 0x13;
         } else if (this->offer->is_decided()) {

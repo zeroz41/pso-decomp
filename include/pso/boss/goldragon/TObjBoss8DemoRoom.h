@@ -17,7 +17,7 @@ public:
     static void free_static_instance();
     static void load_resource();
     static const char *name;
-    static void * shared_resource_object;
+    static BmlResource *shared_resource_object;
     static BmlResourceDescriptor resource_desc;
 };
 

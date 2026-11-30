@@ -569,7 +569,7 @@ void TOTrapAncient02R::find_target_player() {
 
 void TOTrapAncient02R::update_springing() {
     f32 d;
-    saddr ang;
+    s32 ang;
     set_indexed_flags(0, 1);
     submit_cursor_candidate(this, -1);
     switch (phase) {

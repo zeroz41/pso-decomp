@@ -11,9 +11,9 @@ TScreenFade::TScreenFade(TObject *parent) : TObject(parent) {}
 TBoss3VoloptFadeOut::TBoss3VoloptFadeOut(TObject *, VoloptFadeCallback on_done) : TScreenFade(tl_fade) {
     this->on_done = on_done;
     alpha = 0.0f;
-    color[0] = 255;
-    color[1] = 255;
-    color[2] = 255;
+    color.r = 255;
+    color.g = 255;
+    color.b = 255;
     volopt_fade_out_done = 0;
 }
 
@@ -35,9 +35,9 @@ void TBoss3VoloptFadeOut::run_task() {
 TBoss3VoloptFadeIn::TBoss3VoloptFadeIn(TObject *, VoloptFadeCallback on_done) : TScreenFade(tl_fade) {
     this->on_done = on_done;
     alpha = 255.0f;
-    color[0] = 255;
-    color[1] = 255;
-    color[2] = 255;
+    color.r = 255;
+    color.g = 255;
+    color.b = 255;
     volopt_fade_in_done = 0;
 }
 

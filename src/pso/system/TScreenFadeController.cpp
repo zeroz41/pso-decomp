@@ -38,7 +38,7 @@ void TScreenFade::render() {
     q.col = col;
     q.tex = NULL;
     q.num = 4;
-    color[3] = (s32)alpha;
+    color.a = (s32)alpha;
     q.p[0].x = (0.0f);
     q.p[0].y = (0.0f);
     q.col[0].color = fade_color.color;
@@ -51,7 +51,7 @@ void TScreenFade::render() {
     q.p[3].x = (0.0f);
     q.p[3].y = (4.8e+02f);
     q.col[3].color = fade_color.color;
-    if ((0.0f) != (f32)color[3]) {
+    if ((0.0f) != (f32)color.a) {
         draw_polygon_2d(&q, 4, 0x16, (-1e+01f));
     }
     TCameraCtrl::restore_saved_view();
@@ -60,9 +60,9 @@ void TScreenFade::render() {
 TScreenFadeOut::TScreenFadeOut(TObject *parent, void (*callback)(TObject *)) : TScreenFade(tl_fade) {
     this->callback = callback;
     alpha = 0.0f;
-    color[0] = 0;
-    color[1] = 0;
-    color[2] = 0;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
 }
 
 TScreenFadeOut::~TScreenFadeOut() {}
@@ -84,9 +84,9 @@ void TScreenFadeOut::run_task() {
 TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TScreenFade(tl_fade) {
     this->callback = callback;
     alpha = 255.0f;
-    color[0] = 0;
-    color[1] = 0;
-    color[2] = 0;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
 }
 
 TScreenFadeIn::~TScreenFadeIn() {}
@@ -108,9 +108,9 @@ void TScreenFadeIn::run_task() {
 TDeathTintFade::TDeathTintFade(TObject *parent, void (*callback)(TDeathTintFade *fade), s32 viewport_index) : TScreenFade(parent) {
     this->callback = callback;
     alpha = 0.0f;
-    color[1] = 0;
-    color[2] = 0;
-    color[0] = 255;
+    color.g = 0;
+    color.b = 0;
+    color.r = 255;
     this->viewport_index = viewport_index;
 }
 
@@ -127,7 +127,7 @@ void TDeathTintFade::run_task() {
         }
         suspend_update();
     }
-    color[3] = (s8)alpha;
+    color.a = (s8)alpha;
     TWindowCtrlMain::set_fill_color(viewport_index, packed_color);
 }
 
@@ -199,9 +199,9 @@ void TLobby::set_fade_params(void (*callback)()) {
     if (screen_fade_controller != NULL) {
         screen_fade_controller->callback = callback;
         screen_fade_controller->alpha = 255.0f;
-        screen_fade_controller->color[0] = 0;
-        screen_fade_controller->color[1] = 0;
-        screen_fade_controller->color[2] = 0;
+        screen_fade_controller->color.r = 0;
+        screen_fade_controller->color.g = 0;
+        screen_fade_controller->color.b = 0;
         screen_fade_controller->mode = 1;
     }
 }
@@ -224,9 +224,9 @@ void init_fadeout_state(void (*callback)()) {
     if (screen_fade_controller != NULL) {
         screen_fade_controller->callback = callback;
         screen_fade_controller->alpha = 0.0f;
-        screen_fade_controller->color[0] = 0;
-        screen_fade_controller->color[1] = 0;
-        screen_fade_controller->color[2] = 0;
+        screen_fade_controller->color.r = 0;
+        screen_fade_controller->color.g = 0;
+        screen_fade_controller->color.b = 0;
         screen_fade_controller->mode = 2;
     }
 }
@@ -286,7 +286,7 @@ void TScreenFadeController::render() {
     q.col = col;
     q.tex = NULL;
     q.num = 4;
-    color[3] = (s32)alpha;
+    color.a = (s32)alpha;
     q.p[0].x = (0.0f);
     q.p[0].y = (0.0f);
     q.col[0].color = packed_color;
@@ -299,7 +299,7 @@ void TScreenFadeController::render() {
     q.p[3].x = (0.0f);
     q.p[3].y = (4.8e+02f);
     q.col[3].color = packed_color;
-    if ((0.0f) != (f32)color[3]) {
+    if ((0.0f) != (f32)color.a) {
         draw_polygon_2d(&q, 4, 0x16, (-1e+01f));
     }
     TCameraCtrl::restore_saved_view();

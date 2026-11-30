@@ -31,6 +31,7 @@ typedef struct IfConfigRequest {
 } IfConfigRequest;
 
 struct send_buffs;
+struct NetworkAddress;
 
 s32 raw_socket_deliver(struct NetPacket *pkt, u8 *src, u8 *dst, NetworkReceiveCallback cb, s16 index);
 s32 raw_socket_deliver_ipv4(struct NetPacket *pkt, u32 src, u32 dst, NetworkReceiveCallback cb, s16 index);
@@ -48,12 +49,12 @@ s16 set_at_timer(NetTimerCallback callback, s32 interval);
 s32 reset_at_timer(NetTimerCallback timer);
 s32 udp_close(s32 nh);
 s16 if_down(s16 idx, s32 op);
-s32 route4_del(saddr dst, saddr mask, saddr gateway);
-s32 route4_add(saddr dst, saddr mask, saddr gateway);
+s32 route4_del(u32 dst, u32 mask, u32 gateway);
+s32 route4_add(u32 dst, u32 mask, u32 gateway);
 s16 tcp_get_opt(s16 nh, s16 type, u32 *opt);
 s32 tcp_delete(s32 nh);
 s32 tcp_abort(s32 nh);
-s32 tcp_bind(s32 nh, void *addr, u16 port);
+s32 tcp_bind(s32 nh, struct NetworkAddress *addr, u16 port);
 s16 tcp_create(void);
 s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb);
 s32 tcp_stat(s32 nh, s16 *stat, s16 *backlog, u32 *sendwin, u32 *recvwin);

@@ -505,7 +505,7 @@ void ItemListRow::init_item_row(TItem *item, s32 index) {
 
 
 void ItemListRow::set_item_info(TItemData *item, s32 index, s32 count) {
-    saddr item_data;
+    s32 item_data;
 
     this->x = 0.0f;
     this->status_icon = 51;

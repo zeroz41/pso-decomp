@@ -5,10 +5,6 @@
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx.h>
 
-struct VoloptLineColor {
-    u8 r, g, b, a;
-};
-
 // A line Vol Opt draws from one point towards another; it sweeps sideways
 // (rotation_y += sweep_speed) until its lifetime runs out.
 class TBoss3VoloptSweepLine : public TObject {

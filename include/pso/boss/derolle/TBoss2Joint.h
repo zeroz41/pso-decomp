@@ -17,8 +17,8 @@ struct TBoss2JointMaterial {
 struct TBoss2Joint : public TObjEneDD {
     enum { SHELL_BROKEN = 1 };  // joint_flags
 
-    TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, saddr body_material,
-                saddr rim_material);
+    TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, TBoss2JointMaterial *body_material,
+                TBoss2JointMaterial *rim_material);
     virtual ~TBoss2Joint();
     void update_flash_color();
     virtual void run_task();

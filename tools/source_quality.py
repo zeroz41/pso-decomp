@@ -1577,10 +1577,31 @@ def _param_types(code: str, span: tuple[int, int]) -> tuple[str, ...]:
     return tuple(out)
 
 
+def _conditional_arms(kept: str) -> list[tuple[tuple[int, int], ...]]:
+    """Per line (index line - 1), the enclosing #if groups as (group, arm) pairs, outermost first; arm 0 is the
+    #if's own text, each #elif or #else starts the next one."""
+    out, stack, groups = [], [], 0
+    for text in kept.split("\n"):
+        directive = re.match(r"\s*#\s*(\w+)", text)
+        word = directive.group(1) if directive else ""
+        if word in ("if", "ifdef", "ifndef"):
+            groups += 1
+            stack.append((groups, 0))
+        elif word in ("elif", "else") and stack:
+            stack[-1] = (stack[-1][0], stack[-1][1] + 1)
+        elif word == "endif" and stack:
+            stack.pop()
+        out.append(tuple(stack))
+    return out
+
+
 def free_prototypes(blanked: "_Blanked") -> list[tuple[str, int, tuple[str, ...]]]:
     """(name, line, parameter types) of each free function a header declares without defining: not a member, not
-    in a namespace, not static (each unit has its own), not a typedef or a macro invocation."""
+    in a namespace, not static (each unit has its own), not a typedef or a macro invocation. A prototype in an
+    #elif or #else arm is the same declaration as one of its name in an earlier arm of that #if (a compiler sees
+    one of them), so only the first is kept."""
     code, out = blanked(), []
+    arms, seen = None, set()
     for d in blanked.prototypes():
         if d.in_class or d.scope or "::" in d.name or _MACRO_NAME.fullmatch(d.name):
             continue
@@ -1588,7 +1609,14 @@ def free_prototypes(blanked: "_Blanked") -> list[tuple[str, int, tuple[str, ...]
         head = _drop_attributes(code[start:d.params[0]])
         if re.search(r"\b(?:typedef|static|template|using|friend)\b", head) or "operator" in d.name:
             continue
-        out.append((d.name, blanked.line(d.params[0]), _param_types(code, d.params)))
+        line = blanked.line(d.params[0])
+        if arms is None:
+            arms = _conditional_arms(blanked.kept())
+        enclosing = arms[line - 1] if line - 1 < len(arms) else ()
+        seen.update((d.name, group, arm) for group, arm in enclosing)
+        if any((d.name, group, earlier) in seen for group, arm in enclosing for earlier in range(arm)):
+            continue
+        out.append((d.name, line, _param_types(code, d.params)))
     return out
 
 

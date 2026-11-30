@@ -157,7 +157,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
       more_frags = 0;
     }
     frag_off = frag_off & 0x1FFF;
-    pkt = (NetPacket *) fragment_input(ip, hlen, data_len, h->ttl, h->id, &src, frag_off, more_frags, iface);
+    pkt = fragment_input(ip, hlen, data_len, h->ttl, h->id, &src, frag_off, more_frags, iface);
     if (pkt == 0)
     {
       return 0;
@@ -607,7 +607,7 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
     last = 0;
     while ((rem > 0) && (j >= 0))
     {
-      NetMemcpy(&pp->fragments[j].buffer, &pkt->fragments[i].buffer, 8);
+      NetMemcpy(&pp->fragments[j].buffer, &pkt->fragments[i].buffer, sizeof(NetBufferRef));
       if (pkt->fragments[i].length > rem)
       {
         pp->fragments[j].length = rem;

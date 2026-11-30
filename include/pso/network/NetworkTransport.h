@@ -57,7 +57,7 @@ s32 AT_SetInitParam(NetTransportParams* params);
 void close_network_transport(void);
 void start_network_thread(void);
 u16 is_transport_connected(void);
-s32 recv_network_frame(u16 max_len, void *lobby, u16 *out_len);
+s32 recv_network_frame(u16 max_len, u8 *buf, u16 *out_len);
 s32 send_network_frame(u16 len, u8 *src);
 struct NetThreadState;
 void init_thread_poll_config(struct NetThreadState *t);
@@ -73,8 +73,10 @@ extern s32 net_param_thread_stack_size;
 extern s32 net_param_ring_buffer_size;
 extern u32 net_param_buffer_pool_size;
 extern u32 net_param_modem_ring_size;
-extern void *net_udp_socket_storage; /* the UDP control blocks */
-extern void *net_tcp_socket_storage; /* the TCP control blocks */
+struct UdpControlBlock;
+struct TcpTcb;
+extern struct UdpControlBlock *net_udp_socket_storage;
+extern struct TcpTcb *net_tcp_socket_storage;
 
 /* Empty in this build; each layer's term step still hands over its configuration record. */
 void term_ppp_auth_config(void *cfg);

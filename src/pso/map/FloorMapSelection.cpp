@@ -322,7 +322,7 @@ s32 get_boss_warp_destination(void) {
 }
 
 // The floor accessors from here on check only the upper bound: a negative floor indexes before floor_map_registry.
-saddr get_floor_area(s32 floor) {
+s32 get_floor_area(s32 floor) {
     FloorMapSelection buf;
 
     if (get_floor_map_selection(floor, &buf) == 1) {
@@ -399,7 +399,7 @@ void randomize_adventure_maps(void) {
   s32 main_phase;
   s32 i;
   map = floor_map_registry;
-  select_episode((saddr)selected_episode);
+  select_episode(selected_episode);
   main_phase = get_main_phase();
   if (is_split_screen_active() == 1)
   {

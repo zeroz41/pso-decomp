@@ -10,6 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerAttackController.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/math/MatrixReflect.h"
 
 
 void TItemWeaponFist::on_unequipped() {
@@ -41,21 +42,18 @@ void TItemWeaponFist::on_equipped() {
 }
 
 
-extern "C" {
-s32 reflect_matrix_in_plane(s32, f32 *, f32);
-}
 s32 knuckle_second_hand_pass;
 
 void TItemWeaponFist::transform_model_node() {
-    MirrorPlane plane;
+    ReflectionPlane plane;
     if ((get_model_node_counter() == 0) && (get_item_index() == 3) && (knuckle_second_hand_pass != 0)) {
-        plane.point_z = 0.0f;
-        plane.point_y = 0.0f;
-        plane.point_x = 0.0f;
-        plane.normal_z = 0.0f;
-        plane.normal_y = 0.0f;
-        plane.normal_x = 1.0f;
-        reflect_matrix_in_plane(0, &plane.point_x, 0.0f);
+        plane.point.z = 0.0f;
+        plane.point.y = 0.0f;
+        plane.point.x = 0.0f;
+        plane.normal.z = 0.0f;
+        plane.normal.y = 0.0f;
+        plane.normal.x = 1.0f;
+        reflect_matrix_in_plane(NULL, &plane);
     }
 }
 

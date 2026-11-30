@@ -193,7 +193,7 @@ void TWindowSubShortCut::run_task() {
 void TWindowSubShortCut::render() {  }
 
 TWindowSubShortCutList *TWindowSubShortCut::open_com_card_list() {
-    return TWindowSubShortCutList::create(get_window_layout_position(0x72), static_cast<s32>(shortcut_slot));
+    return TWindowSubShortCutList::create(get_window_layout_position(0x72), shortcut_slot);
 }
 
 TWindowMenu *TWindowSubShortCut::open_menu() {

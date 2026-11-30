@@ -22,20 +22,20 @@ BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = {
 const char *TObjBoss8DemoRoom::name = "TObjBoss8DemoRoom";
 
 
-void * TObjBoss8DemoRoom::shared_resource_object;
+BmlResource *TObjBoss8DemoRoom::shared_resource_object;
 
-extern "C" {
 void TObjBoss8DemoRoom::render() {
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(*(s32 *)((s8 *)(*(void **)((s8 *)TObjBoss8DemoRoom::shared_resource_object + 0x42C)) + 0xC)));
+    set_texture_list(TObjBoss8DemoRoom::shared_resource_object->models[0].texlist);
     push_matrix();
-    draw_chunk_object((NJS_OBJECT *)(*(saddr *)((s8 *)(*(void **)((s8 *)TObjBoss8DemoRoom::shared_resource_object + 0x42C)) + 8)));
+    draw_chunk_object(TObjBoss8DemoRoom::shared_resource_object->models[0].model);
     set_default_alpha_blend();
     pop_matrix();
 }
 
+// Scrolls the UVs of the room model's first two child meshes.
 void TObjBoss8DemoRoom::run_task() {
-    scroll_chunk_plist_uvs((s16 *)(*(saddr *)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)TObjBoss8DemoRoom::shared_resource_object + 0x42C)) + 8)) + 0x2C)) + 4)) + 4)), 0, 1, 3);
-    scroll_chunk_plist_uvs((s16 *)(*(saddr *)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)TObjBoss8DemoRoom::shared_resource_object + 0x42C)) + 8)) + 0x2C)) + 0x30)) + 4)) + 4)), 0, 0x14, 1);
+    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->chunk_model->polygon_list, 0, 1, 3);
+    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 0x14, 1);
     TBoss8Dragon *leader = get_boss8_dragon_part(0);
     if ((leader != NULL) && leader->has_appeared()) {
         this->queue_destruction();
@@ -49,16 +49,13 @@ TObjBoss8DemoRoom::TObjBoss8DemoRoom(TObject *parent) : TObject(parent) {
 
 void TObjBoss8DemoRoom::free_static_instance() {
     if (TObjBoss8DemoRoom::shared_resource_object != 0) {
-        delete (BmlResource *)TObjBoss8DemoRoom::shared_resource_object;
+        delete TObjBoss8DemoRoom::shared_resource_object;
         TObjBoss8DemoRoom::shared_resource_object = 0;
     }
 }
 
 void TObjBoss8DemoRoom::load_resource() {
-    saddr resource;
-    resource = (saddr)new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);
-    TObjBoss8DemoRoom::shared_resource_object = (void *)resource;
-}
+    TObjBoss8DemoRoom::shared_resource_object = new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);
 }
 
 s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet) {

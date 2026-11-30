@@ -316,7 +316,7 @@ void TCameraCtrl::calc_rotated_axes() {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void TCameraCtrl::calc_axes_from_angles(saddr unused_angle, saddr pitch, saddr yaw) {
+void TCameraCtrl::calc_axes_from_angles(s32 pitch, s32 yaw) {
     Vec right = {1.0f, 0.0f, 0.0f};
     Vec up = {0.0f, 1.0f, 0.0f};
     push_matrix_from(identity_matrix);

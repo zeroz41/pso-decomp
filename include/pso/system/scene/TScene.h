@@ -40,11 +40,10 @@ struct TextureWaveEntry {
     s16 texture_index;
     u8 pad_02[2];
     u8 *image;
-    s32 size;
+    u8 *displacement_map; /* width * height x offsets, then as many y offsets */
 };
 
-// A name and the index it selects: a scene format tag (scene_format_dispatch_tables) or a floor's
-// scene file (get_floor_scene_table).
+// A scene format tag and the scene_format_index it selects (scene_format_dispatch_tables).
 struct SceneNameIndex { char *name; s32 idx; };
 
 // Per area, whether players use the auxiliary surface flags there.
@@ -122,19 +121,19 @@ public:
     void cleanup_fmt1_materials();
     void cleanup_fmt2_materials();
     static void create();
-    static void load_floor_rel_file(saddr name);
-    static void load_tam_file(saddr name);
+    static void load_floor_rel_file(const char *name);
+    static void load_tam_file(const char *name);
     static void free_scene_resources();
-    static void load_file_to_buffer(saddr name);
-    static void load_floor_bin_file(saddr name);
-    static void load_map_texture_archive(saddr name);
-    static void load_supplementary_t_rel(saddr name);
-    static void load_scene_rel_file(saddr ent);
-    static void load_scene_data(saddr name);
+    static void load_file_to_buffer(const char *name);
+    static void load_floor_bin_file(const char *name);
+    static void load_map_texture_archive(const char *name);
+    static void load_supplementary_t_rel(const char *name);
+    static void load_scene_rel_file(const char *name);
+    static void load_scene_data(const char *name);
     static void load_current_floor();
     // Empty per-floor file loaders called after load_tam_file.
-    static void empty_floor_loader_1(saddr ent);
-    static void empty_floor_loader_2(saddr ent);
+    static void empty_floor_loader_1(const char *name);
+    static void empty_floor_loader_2(const char *name);
     // Reflection pass: only the sections flagged 0x100 render while it is active.
     static void begin_reflection_pass();
     static void end_reflection_pass();
@@ -145,8 +144,8 @@ public:
 LAYOUT_ASSERT(TScene_size, sizeof(TScene) == 0x40);
 LAYOUT_ASSERT(TScene_field_1c_offset, offsetof(TScene, visible_section_count) == 0x1C);
 
-void load_scene_collision_file(saddr scene_file_index);
-void load_scene_map_file(saddr name);
+void load_scene_collision_file(const char *name);
+void load_scene_map_file(const char *name);
 void load_floor_scene(void);
 // The id of the nearest map section whose radius holds pos, or -1.
 s32 find_section_at_position(Vec *pos);

@@ -85,5 +85,11 @@ char *get_ppp_password_buffer(void);
 
 extern s32 net_session_mode;
 
+extern s32 connect_pending_flags;
+// The interface record run_connect_sequence and connect_modem hand if_config: 4, the local address,
+// the netmask (0 over the modem), 0.
+extern u32 lobby_if_config[7];
+extern NetworkConfig network_config;
+
 extern s32 blocking_vsync_render_only;
 #endif

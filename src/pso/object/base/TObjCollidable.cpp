@@ -294,7 +294,7 @@ s32 TObjCollidable::unregister_object_by_id() {
         }
     }
     if (entity_table[lo] == this) {
-        memcpy(&entity_table[lo], &entity_table[lo + 1], (count - (lo + 1)) * 4);
+        memcpy(&entity_table[lo], &entity_table[lo + 1], (count - (lo + 1)) * sizeof(*entity_table));
         entity_table_count--;
         u16 kind = get_entity_id();
         if (kind < 0x1000) {
@@ -340,7 +340,7 @@ u16 register_entity_by_id(TObjCollidable *actor) {
         if (id == entity_table[lo]->entity_id) {
             return id;
         }
-        memcpy(&entity_table[lo + 1], &entity_table[lo], (entity_table_count - lo) * 4);
+        memcpy(&entity_table[lo + 1], &entity_table[lo], (entity_table_count - lo) * sizeof(*entity_table));
     } else {
         lo = entity_table_count;
     }
@@ -891,7 +891,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
                 break;
             }
             u16 kind = actor->get_entity_id();
-            if (kind >= 0x1000U && kind < 0x4000U && check_actor_body_contact(actor, 100.0f) != 0U) {
+            if (kind >= 0x1000U && kind < 0x4000U && check_actor_body_contact(actor, 100.0f) != NULL) {
                 bodies->flags = bodies->flags | 0x100000;
             }
         }
@@ -911,14 +911,14 @@ void TAttackCollider::update_body_contact_flag(f32 range) {
     }
 }
 
-u32 TObjCollidable::check_actor_body_contact(TObjCollidable *target, f32 range) {
+CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, f32 range) {
     CollisionBodySet a;
     CollisionBodySet b;
     CollisionBody *hit;
 
     if (target != this && target != NULL && !(actorFlags & 0x800) && !(target->actorFlags & 0x80000800)) {
         if (range * range < horizontal_distance_squared(&position, &target->position)) {
-            return 0;
+            return NULL;
         }
         if (bodies != NULL && target->bodies != NULL) {
             a.colliders = bodies;
@@ -933,11 +933,11 @@ u32 TObjCollidable::check_actor_body_contact(TObjCollidable *target, f32 range) 
             if (hit != NULL) {
                 find_or_alloc_battle_param_slot(target);
                 hit->flags |= 0x04000000;
-                return (uaddr)hit;
+                return hit;
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 void TObjCollidable::update_enemy_collision_flags() {

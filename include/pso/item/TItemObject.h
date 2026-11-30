@@ -4,20 +4,10 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/item/TItem.h"
+#include "pso/item/item_pmt.h"
 
 struct G_UseStarAtomizer_6x66;
 struct TItemData;
-
-// A tool's ItemPMT entry (lookup_item_pmt_record).
-struct ItemToolPmt {
-    u32 id;
-    s16 type;       // ground model - 4, 0 for the default one
-    s16 skin;
-    u16 amount;     // what using it gives (HP restored, grinds added, ...)
-    s16 technique;
-    s32 cost;
-    u32 flags;      // bit 0: used up when used (ITEM_FLAG_CONSUMABLE)
-};
 
 // A tool: a stackable item used from the inventory. Each kind of tool is a
 // subclass whose apply_use_effect does what using it does.

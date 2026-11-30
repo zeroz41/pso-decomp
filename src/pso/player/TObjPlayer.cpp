@@ -77,6 +77,7 @@
 #include "pso/item/TItemIdCounters.h"
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include "pso/ui/font/TFontSmallLobby.h"
+#include "pso/ui/font/TFontPlayerStatusHelp.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/npc/TNpcPlayer.h"
@@ -649,7 +650,7 @@ void TObjPlayer::init_action_provider() {
     class_flag_1 = 0;
     mag_level = 0;
     action_state = 0;
-    return_city_window = 0;
+    return_city_window = NULL;
     regen_timer = 0;
     reset_entrance_id();
     unit_scale.reset();
@@ -667,7 +668,7 @@ void TObjPlayer::init_action_provider() {
     item_node_matrices = NULL;
     set_floor_index(0xF);
     set_floor(0xF);
-    lobby_label = 0;
+    lobby_label = NULL;
     lobby_marker = NULL;
     record_flags_hi = 0;
     controller_port = 0;
@@ -1029,7 +1030,7 @@ void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
 }
 
 void TObjPlayer::restore_state_on_area_entry() {
-  u32 lobby_font;
+  TFontPlayerStatusHelp *lobby_font;
   TItem *equipped_weapon;
   if (is_current_area_item_enabled())
   {
@@ -1052,11 +1053,11 @@ void TObjPlayer::restore_state_on_area_entry() {
   if (TFontSmallLobby::is_lobby_floor_15())
   {
     lobby_font = this->lobby_label;
-    if ((lobby_font != 0U) && reinterpret_cast<TObject *>(lobby_font)->check_value_equals(TFontSmallLobby_class_name))
+    if ((lobby_font != NULL) && lobby_font->check_value_equals(TFontSmallLobby_class_name))
     {
-      ((TObject *)(this->lobby_label))->queue_destruction();
+      this->lobby_label->queue_destruction();
     }
-    this->lobby_label = (uaddr)TFontSmallLobby::create(this->get_entity_id() & 0xFFFFu);
+    this->lobby_label = TFontSmallLobby::create(this->get_entity_id() & 0xFFFFu);
   }
   obj_clear_flag30_20000(this);
   if (this->is_locally_controlled())
@@ -1823,7 +1824,7 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
     AttackParams a;
     ActorParamBlock d;
     TItem *prev;
-    saddr slot;
+    s32 slot;
     s32 atp;
     f32 rate;
     if (incoming != NULL && out != NULL) {
@@ -1948,7 +1949,7 @@ void TObjPlayer::send_unequip_held_item() {
 }
 
 void TObjPlayer::use_current_item() {
-    s32 position;
+    Vec position;
     TItem *item;
 
     item = this->get_equipped_shield();
@@ -1956,8 +1957,8 @@ void TObjPlayer::use_current_item() {
         item->perform_action();
         return;
     }
-    this->get_anim_node_position(0x24, (Vec *)&position);
-    TEffGuard::create((Vec *)&position);
+    this->get_anim_node_position(0x24, &position);
+    TEffGuard::create(&position);
 }
 
 void TObjPlayer::get_anim_node_position(s32 joint, Vec *out_pos) {
@@ -2097,7 +2098,7 @@ s32 TObjPlayer::can_pickup_item(TItemData *item_data) {
     return 1;
 }
 
-u32 TObjPlayer::pickup_item(TItem *item) {
+TItemList *TObjPlayer::pickup_item(TItem *item) {
     u32 item_data[5];
     TItemList *id;
     TItemList *list;
@@ -2105,17 +2106,17 @@ u32 TObjPlayer::pickup_item(TItem *item) {
     TItem *owner;
     s16 idx;
     if (item == NULL) {
-        return 0;
+        return NULL;
     }
     if (item->get_item_type() == 4) {
         this->add_meseta(item->calc_price());
         record_meseta_pickup(item->calc_price());
         item->destroy();
         this->play_sound_if_on_floor(0x52802);
-        return 0;
+        return NULL;
     }
     if (this->can_pickup_item_by_id(item) == 0) {
-        return 0;
+        return NULL;
     }
     ((void (*)(void *))on_inventory_item_added)(item);
     list = 0;
@@ -2142,7 +2143,7 @@ u32 TObjPlayer::pickup_item(TItem *item) {
                 owner->add_amount(n);
             }
             item->destroy();
-            return 0;
+            return NULL;
         }
         list = new TItemList(this->inventory_objects->item_list);
         break;
@@ -2153,9 +2154,9 @@ u32 TObjPlayer::pickup_item(TItem *item) {
         item->set_mode(1);
         ((TObject *)item)->set_parent(this->inventory_objects->item_root);
         item->set_owner_client(this->get_entity_id());
-        return (uaddr)list;
+        return list;
     }
-    return 0;
+    return NULL;
 }
 
 void TObjPlayer::send_6x29_delete_item(TObjPlayer *player, s32 item_id, s32 count) {
@@ -2430,7 +2431,7 @@ void handle_6x2B_create_inventory_item(G_CreateInventoryItem_PC_V3_BB_6x2B *comm
             }
             pkt.item_data.decode_from_network();
             item = create_item(&pkt.item_data);
-            if ((item != NULL) && (player->pickup_item(item) != 0U) && (kind == 2) && (pkt.equip_item != 0) && (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U)) {
+            if ((item != NULL) && (player->pickup_item(item) != NULL) && (kind == 2) && (pkt.equip_item != 0) && (TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U)) {
                 set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
                 player->set_flag_20000();
                 item->equip();
@@ -2475,7 +2476,7 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
 #pragma opt_common_subs off
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
-    if (item != NULL && player->pickup_item(item) != 0 && (record->m_flags & 8) &&
+    if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & 8) &&
         TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U) {
         set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
         player->set_flag_20000();
@@ -3347,7 +3348,7 @@ void TObjPlayer::damp_planar_velocity() {
     }
 }
 
-saddr TObjPlayer::resolve_move_collision() {
+u32 TObjPlayer::resolve_move_collision() {
     Vec p;
     p.x = position.x + velocity.x;
     p.y = position.y + velocity.y;
@@ -3860,14 +3861,14 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     TLobby::bswap_player_data(record);
 }
 
-s32 TObjPlayer::get_battle_ctrl_flag(u16 id) {
+TObjPlayer *TObjPlayer::get_battle_ctrl_flag(u16 id) {
     TObjPlayer *player;
 
     player = get_player_by_client_id(id);
     if ((player != NULL) && player->is_on_current_floor()) {
-        return (saddr)player;
+        return player;
     }
-    return 0;
+    return NULL;
 }
 
 void TObjPlayer::apply_material_color_override() {
@@ -4485,8 +4486,8 @@ void TObjPlayer::clear_flag_4096() { this->clear_state_flags(4096); }
 int TObjPlayer::is_flag_clear() { return check_flag(4096) == 0; }
 
 s32 TObjPlayer::create_return_city_window() {
-    if (this->is_locally_controlled() && ((u32) this->return_city_window == 0U) && (this->death_fade != NULL)) {
-        this->return_city_window = (saddr)new TWindowReturnCity(tl_07, (u16)this->get_entity_id());
+    if (this->is_locally_controlled() && (this->return_city_window == NULL) && (this->death_fade != NULL)) {
+        this->return_city_window = new TWindowReturnCity(tl_07, (u16)this->get_entity_id());
         return 1;
     }
     return 0;
@@ -5491,7 +5492,7 @@ void apply_battle_rules_to_players() {
     s32 i;
     LobbyRuleSettings *q;
     TObjPlayer *p;
-    saddr j;
+    s32 j;
     TItem *weapon;
     s8 lv;
     q = &lobby_rule_settings;

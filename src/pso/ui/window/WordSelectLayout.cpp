@@ -131,7 +131,7 @@ void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
 
 #pragma push
 #pragma opt_dead_assignments off
-s32 TWindowDD::apply_both_choices(void *unused, saddr buttons) {
+s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {
   return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) | test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
 }
 #pragma pop

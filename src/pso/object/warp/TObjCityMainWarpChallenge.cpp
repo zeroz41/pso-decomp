@@ -106,7 +106,7 @@ TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetD
     }
     state_step = 0;
     state_flags = 0;
-    model = (saddr)city_common_model_archive->models[0].model;
+    model = city_common_model_archive->models[0].model;
     motion = city_common_model_archive->motions[5].motion;
     if (field_collider != NULL) {
         field_collider->queue_destruction();
@@ -313,7 +313,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
         warp_triggered = 0;
         warp_effect_timer = 0;
         state_step = 1;
-        model = (saddr)city_common_model_archive->models[0].model;
+        model = city_common_model_archive->models[0].model;
         motion = city_common_model_archive->motions[5].motion;
         break;
     case 1:
@@ -388,7 +388,7 @@ void TObjCityMainWarpChallenge::update_warp_sequence() {
         this->warp_countdown = 0x12C;
         play_sound_effect(0x40003205, &this->position, 0, 0);
         this->state_step = 1;
-        this->model = (saddr)city_common_model_archive->models[0].model;
+        this->model = city_common_model_archive->models[0].model;
         this->motion = city_common_model_archive->motions[5].motion;
         break;
     case 1:
@@ -430,7 +430,7 @@ void TObjCityMainWarpChallenge::update_area_transfer() {
         state_timer = 0x96;
         state_step = 1;
         state_flags |= 1;
-        model = (saddr)city_common_model_archive->models[0].model;
+        model = city_common_model_archive->models[0].model;
         motion = city_common_model_archive->motions[5].motion;
         return;
     case 1:
@@ -461,7 +461,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
     switch (state_step) {
     case 0:
         state_step = 1;
-        model = 0;
+        model = NULL;
         return;
     case 1:
         if (find_local_city_warp_player(this, warp_range) != NULL) {
@@ -505,7 +505,7 @@ void TObjCityMainWarpChallenge::update_warp_window() {
 void TObjCityMainWarpChallenge::update_floor_switch_state() {
     switch (state_step) {
     case 0:
-        model = 0;
+        model = NULL;
         state_step = 1;
         break;
     case 1:

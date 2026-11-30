@@ -3,20 +3,10 @@
 
 #include "types.h"
 #include "pso/item/TItemEquipBase.h"
+#include "pso/item/item_pmt.h"
 
 struct TItem;
 struct TItemData;
-
-// A unit's ItemPMT record (lookup_item_pmt_record): the effect it gives and
-// how far its +/- modifier may go.
-struct UnitPmtEntry {
-    u32 id;
-    u16 type;
-    u16 skin;
-    s16 stat;
-    s16 stat_amount;
-    s16 modifier_amount;
-};
 
 // The stat values of TItemProUnit::effect_type with a known effect (15-17
 // start timer events, 20-27 set effect_flags bits).

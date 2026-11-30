@@ -191,7 +191,7 @@ public:
     static void reset();
     static void select_active_controller(s8 index);
     static CameraMatrix *copy_view_params(CameraMatrix *dst, const CameraMatrix *src);
-    static void calc_axes_from_angles(saddr unused_angle, saddr pitch, saddr yaw);
+    void calc_axes_from_angles(s32 pitch, s32 yaw);
     // Views on screen: 1, or 2 to 4 in a split-screen game.
     static int get_view_count();
     static int get_camera_id();

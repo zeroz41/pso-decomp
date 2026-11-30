@@ -20,6 +20,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/item_create.h"
+#include "pso/weapon/WeaponAttackActions.h"
 
 void *item_pmt;
 
@@ -30,15 +31,6 @@ const char *item_pmt_filename_descriptor = "ItemPMT.prs";
 
 // Channel count per weapon star class, rolled by roll_weapon_special_for_stars.
 const s32 weapon_special_roll_channel_table[4] = {8, 10, 11, 11};
-
-// play_shield_sound_cue's view of the ItemPmt root: armors[1].count and
-// shield_sounds through ItemPmt give the same code with r5/r6 swapped.
-typedef struct ShieldSoundCount { u8 pad[8]; s32 count; } ShieldSoundCount;
-
-typedef struct ShieldSoundEntry { s32 a; s32 b; } ShieldSoundEntry;
-
-typedef struct ItemPmtSoundRoot { u8 pad[4]; ShieldSoundCount *sub; u8 pad2[0x34]; ShieldSoundEntry *tbl; } ItemPmtSoundRoot;
-
 
 ItemChoiceList *get_item_pmt_entry(u8 index) {
     ItemChoiceListTable *table = item_pmt_tbl->random_items;
@@ -62,11 +54,11 @@ s32 is_unsealable_item(u8 *id) {
     return 0;
 }
 
-saddr get_shield_pmt_entry(u8 index) {
+TechniqueBoostParam *get_shield_pmt_entry(u8 index) {
     if (index == 0) {
-        return 0;
+        return NULL;
     }
-    return (saddr)&item_pmt_tbl->technique_boosts[index * 0x18];
+    return item_pmt_tbl->technique_boosts[index];
 }
 
 ItemCombination *find_item_combination_recipe(u8 *id, TItem *item) {
@@ -113,7 +105,7 @@ void find_tool_pmt_base_id(s32 tool_id, u8 *item) {
     found = 0;
     for (i = 0; i != 0x18 && found != 1; i++) {
         for (j = 0; j != item_pmt_tbl->tools[i].count && found != 1; j++) {
-            ItemPmtTool *e = &item_pmt_tbl->tools[i].records[j];
+            ItemToolPmt *e = &item_pmt_tbl->tools[i].records[j];
             if (e->id == tool_id) {
                 item[0] = 3;
                 found = 1;
@@ -174,22 +166,23 @@ void drop_meseta_from_slot(s32 slot, TItemData *item) {
 
 ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
     s32 idx;
-    u8 *rec;
+    WeaponParams *weapon;
+    ArmorPmtRecord *armor;
     idx = 0;
     switch ((u8) item_type) {
     case 0:
-        rec = (u8 *)get_item_pmt_record((u8)type, (u8)id);
-        if (rec != NULL) {
-            idx = rec[0x1A];
+        weapon = get_item_pmt_record((u8)type, (u8)id);
+        if (weapon != NULL) {
+            idx = weapon->stat_boost;
         }
         break;
     case 1:
         switch ((u8) type) {
         case 1:
         case 2:
-            rec = (u8 *)get_armor_pmt_record((u8)type, (u8)id);
-            if (rec != NULL) {
-                idx = rec[0x18];
+            armor = get_armor_pmt_record((u8)type, (u8)id);
+            if (armor != NULL) {
+                idx = armor->armor.stat_boost;
             }
             break;
         }
@@ -209,21 +202,17 @@ s32 get_weapon_special_star_count(u8 special) {
 }
 
 void play_shield_sound_cue(ItemSoundRequest *cue) {
-    ItemPmtSoundRoot *pmt = (ItemPmtSoundRoot *)item_pmt_tbl;
-    u8 idx = cue->index;
-    if (idx < pmt->sub->count) {
-        s32 off;
-        u8 *tbl;
-        s32 a;
-        const Vec *pos;
-        tbl = (u8 *)pmt->tbl;
-        a = *(s32 *)(tbl + (idx & 0x7f) * 8);
-        off = ((idx & 0x7f) * 2 + 1) * 4;
-        pos = &cue->player->position;
-        if (a != 0) {
-            s32 r = play_sound_effect(a, pos, 0, 0);
-            if (*(s32 *)(tbl + off) != 0) {
-                set_sound_pitch_request(r, *(s32 *)(tbl + off), 0);
+    const ItemPmt *pmt = item_pmt_tbl;
+    u8 shield = cue->index;
+    if (shield < pmt->armors[1].count) {
+        const s32 *sounds = pmt->shield_sounds;
+        s32 key = sounds[(shield & 0x7F) * 2];
+        const s32 *pitch = &sounds[(shield & 0x7F) * 2 + 1];
+        const Vec *pos = &cue->player->position;
+        if (key != 0) {
+            s32 handle = play_sound_effect(key, pos, 0, 0);
+            if (*pitch != 0) {
+                set_sound_pitch_request(handle, *pitch, 0);
             }
         }
     }
@@ -431,21 +420,21 @@ WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode) {
 }
 
 
-void*get_pmt_record(int i) {
-    ItemPmtList *c = item_pmt_tbl->mags;
+MagPmtRecord *get_pmt_record(int i) {
+    ItemPmtMagList *c = item_pmt_tbl->mags;
     if (i < c->count) {
-        return &c->records[i * 24];
+        return &c->records[i];
     }
-    return &c->records[c->count * 24];
+    return &c->records[c->count];
 }
 
-void*get_item_pmt_record(int type, int id) {
+WeaponParams *get_item_pmt_record(int type, int id) {
     if (type > 0) {
-        ItemPmtList *lists = item_pmt_tbl->weapons;
+        ItemPmtWeaponList *lists = item_pmt_tbl->weapons;
         if (type < 170) {
-            ItemPmtList *s = &lists[type];
+            ItemPmtWeaponList *s = &lists[type];
             if (id < s->count) {
-                return &s->records[id * 40];
+                return &s->records[id];
             }
         }
         return lists[170].records;
@@ -453,7 +442,7 @@ void*get_item_pmt_record(int type, int id) {
     return NULL;
 }
 
-void*get_pmt_record_by_type_id(int type, int id) {
+ItemToolPmt *get_pmt_record_by_type_id(int type, int id) {
     ItemPmtToolList *lists = item_pmt_tbl->tools;
     if (type < 24) {
         ItemPmtToolList *s = &lists[type];
@@ -464,28 +453,28 @@ void*get_pmt_record_by_type_id(int type, int id) {
     return lists[24].records;
 }
 
-void*get_pmt_record_by_index(int i) {
-    ItemPmtList *c = item_pmt_tbl->units;
+UnitPmtEntry *get_pmt_record_by_index(int i) {
+    ItemPmtUnitList *c = item_pmt_tbl->units;
     if (i < c->count) {
-        return &c->records[i * 0x10];
+        return &c->records[i];
     }
-    return &c->records[c->count * 0x10];
+    return &c->records[c->count];
 }
 
-void* get_armor_pmt_record(int type, int id) {
+ArmorPmtRecord *get_armor_pmt_record(int type, int id) {
     if (type > 0 && type < 3) {
-        ItemPmtList *s = &item_pmt_tbl->armors[type - 1];
+        ItemPmtArmorList *s = &item_pmt_tbl->armors[type - 1];
         if (id < s->count) {
-            return &s->records[id * 28];
+            return &s->records[id];
         }
-        return &s->records[s->count * 28];
+        return &s->records[s->count];
     }
     return NULL;
 }
 
-void* get_photon_color_record(int i) {
+WeaponColorDescriptor *get_photon_color_record(int i) {
     if (i < 32) {
-        return &item_pmt_tbl->photon_colors[i * 36];
+        return &item_pmt_tbl->photon_colors[i];
     }
     return NULL;
 }

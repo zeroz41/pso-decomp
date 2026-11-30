@@ -511,7 +511,7 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
 
 void TObjEneRe4Bit::render() {
     f32 range;
-    s32 saved;
+    uaddr saved;
     s32 draw;
     NJS_TEXNAME *textures;
     if (check_demo_mode()) {

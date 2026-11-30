@@ -615,7 +615,7 @@ void TObjEneRe4Sorcerer::calc_orb_positions() {
 void TObjEneRe4Sorcerer::turn_to_target() {
     enemy_copy_target_destination();
     update_velocity();
-    rotation.y = approach_angle_limited(rotation.y, (saddr)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0xA00);
+    rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0xA00);
 }
 
 s32 TObjEneRe4Sorcerer::cast_technique() {
@@ -1147,7 +1147,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                             this->behavior_flags |= 8;
                             this->apply_mylla_effect();
                         }
-                        this->rotation.y = (saddr)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
                     } else {
                         this->state_step = 1;
                         this->requested_action = 1;

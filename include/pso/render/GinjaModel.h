@@ -11,7 +11,7 @@ typedef struct GinjaVertexArray {
   u16 count;
   u8 pad_04[4];
   void *data;
-  u32 pad_0C;
+  u32 size; /* stride * count bytes */
 } GinjaVertexArray;
 typedef struct GinjaDrawRecord {
   GinjaParameter *parameters;
@@ -27,11 +27,6 @@ typedef struct GinjaModel {
   u16 primary_count;
   u16 secondary_count;
 } GinjaModel;
-// A Ginja model followed by its bounding radius.
-typedef struct GinjaModelBounds {
-  GinjaModel model;
-  f32 radius;
-} GinjaModelBounds;
 LAYOUT_ASSERT(GinjaDrawRecordSize, sizeof(GinjaDrawRecord) == 0x10);
 LAYOUT_ASSERT(GinjaModelPrefixSize, sizeof(GinjaModel) == 0x14);
 #endif

@@ -3,10 +3,11 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/render/RgbaColor.h"
 #include <dolphin/mtx.h>
 #include <stddef.h>
 
-struct Boss6TrailPoint { u32 color; Vec position; };
+struct Boss6TrailPoint { RgbaColor color; Vec position; };
 struct Boss6TrailFrame { s32 active; Boss6TrailPoint *points; };
 
 struct TBoss6Zanzo : public TObject {

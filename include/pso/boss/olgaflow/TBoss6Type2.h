@@ -133,7 +133,7 @@ struct TBoss6Type2 : public TObjEnemy
     s16 segment_max;  // the largest of the set entry's five segment values
     s16 segment_min;  // the smallest
     TBoss6Zanzo *trail_effect;
-    saddr state_duration;  // what state_timer was last set to
+    s32 state_duration;    // what state_timer was last set to
     s32 state_timer;     // counts down to 0 in the state handlers
     u16 possess_target;  // CHG_TO_BSK's flow soul and TBoss6EffHyoui go to it; grab_player's id
     u16 target_client;   // pick_target_client; pick_walk_target walks to it

@@ -600,7 +600,7 @@ void TObjEneMe3SinowZoa::init_variant() {
 }
 
 void TObjEneMe3SinowZoa::cast_technique() {
-    saddr lv;
+    s32 lv;
     lv = TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
     if (is_alternate_variant()) {
         if (game_difficulty_selection == 3) {
@@ -1780,7 +1780,7 @@ s32 TObjEneMe3SinowZoa::render_model_if_visible() {
 }
 
 void TObjEneMe3SinowZoa::render_demo() {
-    s32 save[3];
+    uaddr save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;

@@ -1,16 +1,12 @@
 #include "types.h"
+#include "pso/weapon/TItemWeapon.h"
 
-// Data-only unit split off the weapon attack actions; the referencing unit keeps these extern.
+// Data-only unit split off the weapon attack actions; TItemWeapon reads these.
 
-__declspec(section ".rodata") extern const u32 srank_weapon_model_ids[4] = {
-    0xAAABACAD, 0xAEAFB0B1, 0xB2B3B4B5, 0xB6B7B800,
+const SRankModelIds srank_weapon_model_ids = {
+    {0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8},
 };
 
-__declspec(section ".rodata") extern const u32 weapon_light_direction[3] = {
-    0x00000000, 0x00000000, 0x3F800000,
-};
+__declspec(section ".rodata") Vec weapon_light_direction = {0.0f, 0.0f, 1.0f};
 
-__declspec(section ".rodata") extern const u32 weapon_light_color[5] = {
-    0x3F800000, 0x3F4CCCCD, 0x3F4CCCCD, 0x3F800000,
-    0x00000000,
-};
+__declspec(section ".rodata") NJS_ARGB weapon_light_color = {1.0f, 0.8f, 0.8f, 1.0f};

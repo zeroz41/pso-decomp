@@ -14,6 +14,7 @@ class TKeyBoardControl;
 struct TWindowSubSymbolChatFaceType;
 struct TWindowSubSymbolChatParts;
 struct TWindowSubSymbolChatPartsSet;
+struct TWindowCallBack;
 struct TWindowSubSymbolChatHelp;
 
 struct TWindowSubSymbolChat : public TObject {
@@ -26,7 +27,7 @@ struct TWindowSubSymbolChat : public TObject {
     u8 selected_value;
     u8 _pad1D[0x1];
     s16 symbol_index;
-    uaddr selected_list_index;
+    s32 selected_list_index;
     u32 client_id;
     SymbolChatPreset *selected_preset;
     TWindowMainMenu *parent_menu;
@@ -41,7 +42,7 @@ struct TWindowSubSymbolChat : public TObject {
     TWindowSubSymbolChatPartsSet *parts_set;
     TWindowSubSymbolChatHelp *help_window;
     TKeyBoardControl *keyboard;
-    uaddr close_callback;
+    TWindowCallBack *close_callback;
     static s32 compute_total_height();
     static s32 calc_remaining_slots();
     static unsigned char get_global_4e54();
@@ -50,7 +51,7 @@ struct TWindowSubSymbolChat : public TObject {
     static void update_symbol_chat_result(s32 index);
     static void play_symbol_sound(s32 sound_index);
     u8 *get_symbol_chat_data();
-    static saddr get_instance();
+    static SymbolChatPreset *get_instance();
     int is_initialized();
     static void close_child(void *window, void *frame_context);
     s32 is_card_confirmed();
@@ -73,7 +74,7 @@ struct TWindowSubSymbolChat : public TObject {
     virtual void render();
     virtual void run_task();
     static void set_flag_bit1(s32 *flags);
-    s32 commit(s32 *src);
+    TWindowSubSymbolChat *commit(s32 *src);
     // The "New Parts" menu.
     TWindowMenu *create_new_parts_menu();
 };

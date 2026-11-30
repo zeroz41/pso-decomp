@@ -100,7 +100,7 @@ void TODoorFourLightBase::render() {
     case 1:
     case 3:
         push_matrix();
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(get_lit_textures()));
+        set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         draw_ginja_model_with_motion(model, motion, (f32)animation_frame);
@@ -108,7 +108,7 @@ void TODoorFourLightBase::render() {
         break;
     case 2:
         push_matrix();
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(get_lit_textures()));
+        set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         draw_ginja_model_with_motion(model, motion, (f32)animation_end_frame);
@@ -120,7 +120,7 @@ void TODoorFourLightBase::render() {
             break;
         }
         push_matrix();
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(get_lit_textures()));
+        set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         draw_ginja_object(model);
@@ -176,9 +176,9 @@ void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
     do {
         eval_flags = cur->evalflags;
         if (eval_flags & 0x100000) {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(get_lit_textures()));
+            set_texture_list(get_lit_textures());
         } else {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(get_unlit_textures()));
+            set_texture_list(get_unlit_textures());
         }
         if (cur->evalflags & 0x200000) {
             begin_effect_render();
@@ -361,12 +361,12 @@ TODoorFourLightSeabed::~TODoorFourLightSeabed() {
     free_collision_body_parts(this);
 }
 
-s32 TODoorFourLightSeabed::get_unlit_textures() {
-    return (saddr)seabed_door_unlit_textures;
+NJS_TEXLIST *TODoorFourLightSeabed::get_unlit_textures() {
+    return seabed_door_unlit_textures;
 }
 
-s32 TODoorFourLightSeabed::get_lit_textures() {
-    return (saddr)seabed_door_lit_textures;
+NJS_TEXLIST *TODoorFourLightSeabed::get_lit_textures() {
+    return seabed_door_lit_textures;
 }
 
 void load_seabed_u_four_light_door_resources(void) {
@@ -431,12 +431,12 @@ TODoorFourLightSeabedU::~TODoorFourLightSeabedU() {
     free_collision_body_parts(this);
 }
 
-s32 TODoorFourLightSeabedU::get_unlit_textures() {
-    return (saddr)door_four_light_seabed_u_texture_list;
+NJS_TEXLIST *TODoorFourLightSeabedU::get_unlit_textures() {
+    return door_four_light_seabed_u_texture_list;
 }
 
-s32 TODoorFourLightSeabedU::get_lit_textures() {
-    return (saddr)seabed_four_light_door_textures;
+NJS_TEXLIST *TODoorFourLightSeabedU::get_lit_textures() {
+    return seabed_four_light_door_textures;
 }
 
 void load_labo_door_resources(void) {
@@ -494,12 +494,12 @@ TODoorLabo::~TODoorLabo() {
     free_collision_body_parts(this);
 }
 
-s32 TODoorLabo::get_unlit_textures() {
-    return (saddr)labo_door_red_textures;
+NJS_TEXLIST *TODoorLabo::get_unlit_textures() {
+    return labo_door_red_textures;
 }
 
-s32 TODoorLabo::get_lit_textures() {
-    return (saddr)door_labo_green_texture_list;
+NJS_TEXLIST *TODoorLabo::get_lit_textures() {
+    return door_labo_green_texture_list;
 }
 
 void TODoorLabo::init_model_by_type() {
@@ -514,8 +514,8 @@ void TODoorLabo::init_model_by_type() {
 }
 
 void TODoorLabo::load_resources() {
-    saddr r = (saddr)new BmlResource(5, &labo_door_resource_descriptor_2, 0, 0, NULL);
-    door_labo_model_archive = (BmlResource *)r;
+    BmlResource *r = new BmlResource(5, &labo_door_resource_descriptor_2, 0, 0, NULL);
+    door_labo_model_archive = r;
     door_labo_normal_green_texture_list = LoadPvmFileTls("o_labodoor_nrm_green.GVM");
     door_labo_normal_red_texture_list = LoadPvmFileTls("o_labodoor_nrm_red.GVM");
 }
@@ -566,12 +566,12 @@ TODoorLaboNormal::~TODoorLaboNormal() {
     free_collision_body_parts(this);
 }
 
-s32 TODoorLaboNormal::get_unlit_textures() {
-    return (saddr)door_labo_normal_red_texture_list;
+NJS_TEXLIST *TODoorLaboNormal::get_unlit_textures() {
+    return door_labo_normal_red_texture_list;
 }
 
-s32 TODoorLaboNormal::get_lit_textures() {
-    return (saddr)door_labo_normal_green_texture_list;
+NJS_TEXLIST *TODoorLaboNormal::get_lit_textures() {
+    return door_labo_normal_green_texture_list;
 }
 
 void TODoorLaboNormal::load_model() { model = get_bml_model(door_labo_model_archive, 0); }

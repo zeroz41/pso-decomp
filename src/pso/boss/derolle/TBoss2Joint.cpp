@@ -206,16 +206,16 @@ void TBoss2Joint::init_params() {
 }
 #pragma pop
 
-TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, saddr body_material,
-                         saddr rim_material)
+TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, TBoss2JointMaterial *body_material,
+                         TBoss2JointMaterial *rim_material)
     : TObjEneDD(parent) {
     m_name = TBoss2Joint::name;
     init_common_from(static_cast<TObjBase *>(parent));
     this->entity_id = entity_id;
     this->set_index = set_index;
     this->anchor = anchor;
-    this->body_material = (TBoss2JointMaterial *)body_material;
-    this->rim_material = (TBoss2JointMaterial *)rim_material;
+    this->body_material = body_material;
+    this->rim_material = rim_material;
     initialize_enemy_state(0x2D);
     init_params();
 }

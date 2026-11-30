@@ -207,7 +207,7 @@ int LobbyPlayerActionProvider::get_idle_action() {
 }
 
 u8 *LobbyPlayerActionProvider::get_cell_address(s32 set, s32 slot) {
-    return lobby_action_motion_buffer + ((slot + (set * get_motion_count())) << 0xE);
+    return lobby_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
 }
 
 int LobbyPlayerActionProvider::get_gender(s32 body_type) {

@@ -1498,8 +1498,8 @@ void ws_data_load(void) {
     WordSelectDataUS *jp_data;
     WordSelectDataUS *us_data;
     WordSelectDataEU *es_data;
-    WordSelectDataEU *de_data;
-    WordSelectDataEU *fr_data;
+    WordSelectDataDEFR *de_data;
+    WordSelectDataDEFR *fr_data;
 
     switch ((s32) TWindowDD::window_mode) {
     case 0:
@@ -1540,7 +1540,7 @@ void ws_data_load(void) {
         twindowdd_entry_count = 0x13;
         return;
     case 2:
-        de_data = (WordSelectDataEU *)load_encrypted_archive_data("ws_data_de.bin");
+        de_data = (WordSelectDataDEFR *)load_encrypted_archive_data("ws_data_de.bin");
         ws_data_de = de_data;
         ws_word_strings = de_data->word_strings;
         TWindowDD::ws_data_base = de_data->base;
@@ -1553,7 +1553,7 @@ void ws_data_load(void) {
         twindowdd_entry_count = 0x13;
         return;
     case 3:
-        fr_data = (WordSelectDataEU *)load_encrypted_archive_data("ws_data_fr.bin");
+        fr_data = (WordSelectDataDEFR *)load_encrypted_archive_data("ws_data_fr.bin");
         TWindowDD::ws_data_fr = fr_data;
         ws_word_strings = fr_data->word_strings;
         TWindowDD::ws_data_base = fr_data->base;

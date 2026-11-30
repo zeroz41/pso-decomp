@@ -301,7 +301,7 @@ void KeyboardKeyState::reset_state() {
 void KeyboardKeyState::reset_input() {
     init_pad_states();
     reset_state();
-    set_si_polling_callback((uaddr)((s32 *)KeyboardKeyState::append_next_char_global));
+    set_si_polling_callback(KeyboardKeyState::append_next_char_global);
 }
 void KeyboardKeyState::reset_global_keys_a() {
     hardware_keyboard_state.clear_key_state();

@@ -30,7 +30,6 @@ struct SetDestroyEventRecord;
 void create_empty_floor_event(SetDestroyEventRecord *event);
 void spawn_destroy_event(SetDestroyEventRecord *event);
 void dispatch_wave_event_action(u8 opcode);
-saddr get_floor_scene_table(s32 area);
 // Wave event opcode 9: links the objects of a room's wave.
 s32 wave_event_link_objects(s16 room, s16 wave);
 s32 load_area_event_set(s32 floor, s32 area, s32 terrain, s32 entities);
@@ -48,10 +47,21 @@ s32 set_floor_event_flags(s32 floor, s32 id, s32 flags);
 s32 wave_event_spawn_objects(s16 room, s16 wave);
 void swap_object_row_endian(FloorObjectSetRow *row);
 
+// One map variant of an area: the area's file name ("map_city00": TScene loads the floor's textures from its
+// .gvm) and the variant's own file name ("map_city00_00": its map, collision, sky and radar files). An area
+// without variants (the boss floors) gives its own name for both.
+struct FloorSceneFiles {
+    const char *area_name;
+    const char *map_name;
+};
+
 struct FloorSceneEntry {
-    const char **names;
+    FloorSceneFiles *variants;
     s32 count;
 };
+
+// The variants of an area's maps (the Ultimate set when is_ult_map), indexed by terrain; NULL past the last area.
+FloorSceneFiles *get_floor_scene_table(s32 area);
 
 struct Send6x05WaveSetSwitchPacket { u8 hdr[2]; u16 a; s16 b; s16 pad; s16 c; s8 d; s8 e; };
 

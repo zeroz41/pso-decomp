@@ -22,7 +22,7 @@ public:
     s8 state;
     u8 vibration;          // the vibration option (entry 4) as last shown
     u8 pad_1e[0x2];
-    saddr client_id;
+    s32 client_id;
     TWindowMainMenu *parent;
     TWindowMenu *menu;     // the option list create_option_menu_window makes
     TWindowCheckBox *value_window;      // the value window create_option_value_window opens for the selected option

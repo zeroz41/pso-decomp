@@ -32,7 +32,7 @@ const char *font_small_task_class_name = "TFontSmallTask";
 
 static const Vec font_small_forward_vec = {0.0f, 0.0f, -1.0f};
 
-void update_card_window_flags(saddr client_id, s32 card_status_bits) {
+void update_card_window_flags(s32 client_id, s32 card_status_bits) {
     set_card_window_flags(client_id, (s32)(card_status_bits << 0xD), (s32)0xFFFF1FFF);
 }
 s32 get_player_status_color(TObjPlayer *player) { return player->appearance.nameColor; }
@@ -135,7 +135,7 @@ void TFontSmallTask::render() {
         q.right = scale * (q.right - x) + x;
         q.bottom = scale * (q.bottom - y) + y;
         draw_textured_quad_at_depth((f32 *)&q, depth);
-        adv = (f32)(u8)get_small_font_glyph_width(c);
+        adv = get_small_font_glyph_width(c);
         x = adv * scale + x;
         reveal = reveal - 5.5f * (adv / text_width);
     }
@@ -161,24 +161,24 @@ void TFontSmallTask::run_task() {
     }
 }
 
-s32 create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view) {
+TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view) {
     text_builder_reset();
     text_builder_append(str);
     if (value >= 0) {
         text_builder_append("+");
     }
     text_builder_append_int(value);
-    return (saddr)new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), view);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), view);
 }
 
-s32 create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
+TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
     text_builder_reset();
     text_builder_append(str);
     if (value >= 0) {
         text_builder_append("+");
     }
     text_builder_append_int(value);
-    return (saddr)new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), 0xFFFF);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), 0xFFFF);
 }
 
 void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value) {
@@ -205,7 +205,7 @@ LeaderSelection leader_selection;
 #pragma fp_contract on
 
 TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view)
-    : TObject((TObject *)TWindowCtrlMain::get_instance()) {
+    : TObject(TWindowCtrlMain::get_instance()) {
     m_name = font_small_task_class_name;
     VecCopy(&position, pos);
     offset_x = 0.0f;

@@ -5,6 +5,9 @@
 #include <dolphin/os/OSInterrupt.h>
 
 void call_si_polling_callback(__OSInterrupt interrupt, OSContext *saved_context);
-uaddr set_si_polling_callback(uaddr callback);
+// Called from the SI polling interrupt while set; set_si_polling_callback returns the one it replaces.
+typedef void (*SiPollingCallback)(void);
+
+SiPollingCallback set_si_polling_callback(SiPollingCallback callback);
 
 #endif

@@ -23,7 +23,7 @@ struct AsyncFileReadRequest {
     NJS_TEXLIST *tex;
     AsyncFileReadCallback callback;
     // The on-disc loader copies eight words of context for the callback.
-    u8 params[0x20];
+    void *params[8];
     BmlResource *mode;
 };
 

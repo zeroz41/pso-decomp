@@ -120,7 +120,7 @@ void salCtrlDsp(saddr dest) {
     DSPSendMailToDSP(dspCmdFirstSize | 0xBABE0000);
     do {
     } while (DSPCheckMailToDSP() != 0U);
-    DSPSendMailToDSP((uaddr)mail);
+    DSPSendMailToDSP((u32)(uaddr)mail);
     do {
     } while (DSPCheckMailToDSP() != 0U);
 }

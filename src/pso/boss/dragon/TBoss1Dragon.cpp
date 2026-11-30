@@ -1369,7 +1369,7 @@ void TBoss1Dragon::reset_tail_hp() {
     this->reset_hp(NULL, boss1_dragon_part_hp_stats[1], NULL);
 }
 
-void TBoss1Dragon::reload_stats_for_phase(int) {
+void TBoss1Dragon::reload_stats_for_phase(Boss1DragonParams *) {
     this->reload_stats_keep_hp_tp(boss1_dragon_base_params[boss1_dragon_base_stat_indices[2]], boss1_dragon_part_hp_stats[boss1_dragon_attack_stat_indices[2]], boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[2]]);
 }
 
@@ -1604,7 +1604,7 @@ void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
 
 #pragma pop
 void TBoss1Dragon::start_rumble() {
-    start_pad_rumble_at(&this->position, 0xE0, (saddr)this);
+    start_pad_rumble_at(&this->position, 0xE0, (uaddr)this);
 }
 
 void TBoss1Dragon::apply_foot_step_attack(int side) {
@@ -1647,7 +1647,7 @@ void TBoss1Dragon::apply_landing_attack() {
     DragonAttackParams stack;
     copy_dragon_attack_params(&stack, &boss1_dragon_attack_sphere_params);
     stack.radius = boss1_dragon_behavior_params[0]->landing_attack_radius;
-    this->reload_stats_for_phase((saddr)boss1_dragon_behavior_params[0]);
+    this->reload_stats_for_phase(boss1_dragon_behavior_params[0]);
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
         this->emit_effect_at_position(&stack);
@@ -3957,7 +3957,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             if (this->frame >= (25.0f) && this->frame < (40.0f)) {
                 direction_to_rotation_xz((u8 *)&this->breath_direction, &rot.x, &rot.z);
                 if (this->breath_particles[0] == 0) {
-                    this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation((&this->breath_origin), &rot, (saddr)((void *)((TBoss1Dragon *)((u8 *)this))->effectResource->particle_ids[5]), (int)(0x40));
+                    this->breath_particles[0] = spawn_particle_effect_with_rotation(&this->breath_origin, &rot, this->effectResource->particle_ids[5], 0x40);
                 }
                 if (this->breath_particles[0] != 0) {
                     this->breath_particles[0]->set_position(&this->breath_effect_position);

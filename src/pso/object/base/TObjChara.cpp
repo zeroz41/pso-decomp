@@ -37,6 +37,7 @@
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
+#include "pso/player/WeaponSpecialEffects.h"
 
 #include "pso/object/base/TObjMotion.h"
 
@@ -127,10 +128,6 @@
 
 
 class TObjPlayer;
-
-extern "C" {
-void dispatch_weapon_special_effect(void *, void *, void *, s32);
-}
 
 s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);
 s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 power);
@@ -450,8 +447,8 @@ Vec *VecCopy(Vec* dst, const Vec* src) {
 }
 
 #pragma pop
-void TObjChara::get_pos(saddr out) {
-    VecCopy((Vec *)out, &this->body_center);
+void TObjChara::get_pos(Vec *out) {
+    VecCopy(out, &this->body_center);
 }
 
 #pragma push
@@ -3170,7 +3167,7 @@ void TObjChara::send_status_effect_add(StatStatusReceipt) {  }
 
 #pragma push
 #pragma opt_pointer_analysis on
-void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, saddr damage) {
+void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, s32 damage) {
   if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) && (attacker != NULL))
   {
     record_damage_stats(victim, attacker, damage);

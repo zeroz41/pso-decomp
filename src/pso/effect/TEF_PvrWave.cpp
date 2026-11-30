@@ -14,12 +14,12 @@ TEF_PvrWave::~TEF_PvrWave() {
 
 const char *TEF_PvrWave::class_name = "TEF_PvrWave";
 
-TEF_PvrWave::TEF_PvrWave(TObject *parent, u8 *image, s32 size, s32 index) : TObject(parent) {
+TEF_PvrWave::TEF_PvrWave(TObject *parent, u8 *image, u8 *displacement_map, s32 index) : TObject(parent) {
     NJS_TEXLIST *list;
     m_name = class_name;
     texture_index = index;
     wave = new TTextureWave(&texture_list);
-    wave->init_image_buffer(image, size);
+    wave->init_image_buffer(image, displacement_map);
     list = get_scene_material_root()->texlist;
     saved_entry.texture = list->textures[index].texture;
     saved_entry.attr = list->textures[index].attr;

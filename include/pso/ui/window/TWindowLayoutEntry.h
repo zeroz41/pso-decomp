@@ -20,7 +20,8 @@ public:
     virtual ~TWindowLayoutEntry();
     virtual void update();
     virtual void render(WindowDrawContext *context);
-    // CodeWarrior: the layout entries' vtables keep this slot 0; the host gives it a body to build them with new.
+    // CodeWarrior: the original's layout entries keep this slot 0 (pure); elsewhere an empty body lets them be built
+    // with new. Only the status gauges, which override it, call it.
 #ifdef __MWERKS__
     virtual void calc_bar_width() = 0;
 #else

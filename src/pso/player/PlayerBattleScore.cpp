@@ -2,10 +2,9 @@
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/memory.h"
-#include "pso/effect/particle/TParticleCtrl.h"
 
 void PlayerBattleScore::reset() {
-    TObjPlayer::reset_particle_ctrl(&timer);
+    TObjPlayer::reset_particle_ctrl(this);
     kills.reset();
     deaths.reset();
     damage_taken.reset();
@@ -13,16 +12,16 @@ void PlayerBattleScore::reset() {
     meseta.reset();
 }
 
-void TObjPlayer::reset_particle_ctrl(s32 *ctrl) {
-    *ctrl = 0;
-    ((TParticleCtrl *)ctrl)->destroy_particle();
+void TObjPlayer::reset_particle_ctrl(ParticleCtrlHandle *handle) {
+    handle->timer = 0;
+    handle->destroy_particle();
 }
 
 PlayerBattleScore::~PlayerBattleScore() {
-    ((TParticleCtrl *)&timer)->destroy_particle();
+    destroy_particle();
 }
 
 PlayerBattleScore::PlayerBattleScore() {
-    pad_4 = 0;
-    TObjPlayer::reset_particle_ctrl(&timer);
+    ctrl = NULL;
+    TObjPlayer::reset_particle_ctrl(this);
 }

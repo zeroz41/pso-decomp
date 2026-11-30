@@ -72,7 +72,7 @@ struct TAdMultiPlyChrSelectGC : public TObject {
     static s32 get_multiplayer_character_slot(s32 slot);
     static void deselect_slot(s32 slot);
     static s32 is_controller_connected(s32 port);
-    static saddr get_last_selected_player();
+    static s32 get_last_selected_player();
     s32 get_current_state();
     static TAdMultiPlyChrSelectGC *get_state();
     static TAdMultiPlyChrSelectGC *get_or_create(TObject *parent, s32 mode);

@@ -91,7 +91,7 @@ s32 unregister_arp_interface(s16 id) {
     return 0;
 }
 
-s16 forward_net_op(s16 idx, u8 *name, u8 *pkt) {
+s16 forward_net_op(s16 idx, u8 *name, NetPacket *pkt) {
     return arp_resolve_and_send(idx, name, pkt);
 }
 
@@ -320,7 +320,7 @@ static inline void send_arp_request(ArpIface *e, void *name) {
     }
 }
 
-s16 arp_resolve_and_send(s16 idx, void *name, void *pkt) {
+s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
     ArpState *t = &arp_state;
     ArpIface *e;
     ArpEntry *p;

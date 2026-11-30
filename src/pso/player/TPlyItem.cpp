@@ -690,7 +690,7 @@ s32 TItem::export_inventory_entry(TPlyInventoryItem *dest) {
     return 0;
 }
 
-saddr reset(void* p) { return (saddr)memset(p, 0, 28); }
+void *reset(void *p) { return memset(p, 0, 28); }
 
 s32 selected_character_has_item(s32 id) {
     s32 i;

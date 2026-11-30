@@ -739,7 +739,7 @@ extern "C++" void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObj
 #pragma pop
 
 void spawn_player_tombstones2() {
-    saddr i;
+    s32 i;
     ChallengeClientRecords *r;
     const TObjTombstoneSpot *t;
     reset_tombstone_values();

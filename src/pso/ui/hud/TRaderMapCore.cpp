@@ -8,6 +8,7 @@
 #include "pso/render/GinjaMaterial.h"
 #include "pso/render/GinjaModel.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/render/RgbaColor.h"
 #include "pso/render/GinjaView.h"
 #include "pso/render/ChunkMaterialState.h"
 #include "types.h"
@@ -21,6 +22,7 @@
 #include "pso/ui/UISprite.h"
 #include "pso/system/BmlResource.h"
 #include "pso/map/FloorArea.h"
+#include "pso/map/FloorWaveEvents.h"
 #include "pso/render/render_util.h"
 #include <string.h>
 
@@ -61,6 +63,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/RadarMapData.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/window/TWindowKeyBoardHard.h"
 #include "pso/math/MatrixReflect.h"
@@ -107,11 +110,6 @@ NJS_POINT2 get_follow_marker_position(TRaderMapCore *core);
 }
 void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos);
 #define RADAR_REGION_MAP ((struct RadarRegionMap *) TRaderMapCore::floor_map_resource)
-
-
-#define RADAR_MODEL_REGION_MAP ((RadarModelRegionMap *) TRaderMapCore::floor_map_resource)
-
-
 
 RadarBackdropColor radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
 RadarViewportRect radar_map_view_rect_table[3] = {
@@ -215,24 +213,25 @@ s32 TRaderMapCore::apply_compass_param(const s32 *counter) {
 
 void TRaderMapCore::load_map_resources() {
     char buf[32];
-    RadarSceneEntry *e;
+    FloorSceneFiles *files;
+    RadarPieceInitMap *pieces;
     s32 status;
     s32 area;
     area = get_current_floor_area();
     status = TScene::get_status();
-    e = (RadarSceneEntry *)get_floor_scene_table(area);
-    replace_file_extension(buf, (char *)e[status].name, (char *)"r.rel");
+    files = get_floor_scene_table(area);
+    replace_file_extension(buf, (char *)files[status].map_name, "r.rel");
     TRaderMapCore::floor_map_resource = static_cast<u8 *>(create_named_object(buf));
     if (TRaderMapCore::floor_map_resource != NULL && RADAR_REGION_MAP->textures != 0) {
-        replace_file_extension(buf, (char *)e[status].name, "r");
+        replace_file_extension(buf, (char *)files[status].map_name, "r");
         bind_gvm_texture_list(buf, (NJS_TEXLIST *)((u8 *)RADAR_REGION_MAP->textures));
     }
     copy_name("..");
     memcard_access_active = 0;
     TRaderMapCore::load_frame_texture();
-    e = (RadarSceneEntry *)TRaderMapCore::floor_map_resource;
-    if (e != NULL) {
-        init_radar_floor_flags(get_current_floor(), (RadarPieceInitMap *)e);
+    pieces = (RadarPieceInitMap *)TRaderMapCore::floor_map_resource;
+    if (pieces != NULL) {
+        init_radar_floor_flags(get_current_floor(), pieces);
     }
     radar_marker_count = 0;
     lbl_805D5F34 = 0;
@@ -242,8 +241,8 @@ void TRaderMapCore::load_map_resources() {
 
 void TRaderMapCore::unload_floor_map() {
     NJS_TEXLIST *texlist;
-    RadarPieceMap *map_data;
-    map_data = (RadarPieceMap *)TRaderMapCore::floor_map_resource;
+    RadarRegionMap *map_data;
+    map_data = RADAR_REGION_MAP;
     if (map_data != NULL) {
         save_floor_discovery(get_current_floor(), map_data);
     }
@@ -629,15 +628,15 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
     NJS_POINT2 pos[4];
     NJS_POINT2COL desc;
     NJS_COLOR colors[4];
-    u32 color;
+    RgbaColor color;
     NJS_POINT2 *origin;
     NJS_POINT2 *size;
     desc.p = pos;
     desc.col = colors;
     desc.tex = NULL;
     desc.num = 4;
-    color = 0;
-    ((u8 *)&color)[3] = (u8)radar_backdrop_alpha[mode];
+    color.color = 0;
+    color.rgba.a = radar_backdrop_alpha[mode];
     origin = &radar_backdrop_origin[mode];
     size = &radar_backdrop_size[mode];
     pos[0].x = origin->x;
@@ -648,10 +647,10 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
     pos[2].y = origin->y + size->y;
     pos[3].x = origin->x;
     pos[3].y = origin->y + size->y;
-    colors[0].color = color;
-    colors[1].color = color;
-    colors[2].color = color;
-    colors[3].color = color;
+    colors[0].color = color.color;
+    colors[1].color = color.color;
+    colors[2].color = color.color;
+    colors[3].color = color.color;
     set_default_alpha_blend();
     begin_effect_render();
     draw_polygon_2d(&desc, 4, 0x16, -10.0f);
@@ -660,7 +659,7 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
 
 void TRaderMapCore::draw_compass(s32 mode) {
     NJS_SPRITE sprite;
-    u32 color;
+    RgbaColor color;
     f32 *compass_xy;
     f32 *marker_xy;
     if (apply_compass_param(&countdown) != 0) {
@@ -672,15 +671,15 @@ void TRaderMapCore::draw_compass(s32 mode) {
         sprite.ang = 0;
         sprite.tlist = radar_frame_texlist;
         sprite.tanim = radar_sprite_texanims;
-        color = 0xFFFFFFFF;
+        color.color = 0xFFFFFFFF;
         begin_effect_render();
         compass_xy = &radar_compass_positions[mode][0];
         marker_xy = compass_xy + 2;
         sprite.p.x = marker_xy[0] + radar_sprite_texanims[1].cx;
         sprite.p.y = marker_xy[1] + radar_sprite_texanims[1].cy;
         set_default_alpha_blend();
-        ((u8 *)&color)[3] = (u8)pulse_alpha;
-        draw_compass_sprite(&sprite, 1, ((color & 0xFF00) << 16) | (color >> 16) | ((color & 0xFF) << 16), 0x21, 0.8f);
+        color.rgba.a = pulse_alpha;
+        draw_compass_sprite(&sprite, 1, ((color.color & 0xFF00) << 16) | (color.color >> 16) | ((color.color & 0xFF) << 16), 0x21, 0.8f);
         sprite.p.x = compass_xy[0] + radar_sprite_texanims[0].cx;
         sprite.p.y = compass_xy[1] + radar_sprite_texanims[0].cy;
         sprite.ang = map_angle;
@@ -945,20 +944,21 @@ void TRaderMapCore::set_target_flag() {
 
 void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos) {
     Vec v;
-    RadarModelRegion *r;
+    RadarRegion *r;
     s32 i;
-    if (RADAR_MODEL_REGION_MAP != NULL) {
-        r = RADAR_MODEL_REGION_MAP->regions;
-        for (i = 0; i < RADAR_MODEL_REGION_MAP->count; i++, r++) {
+    if (RADAR_REGION_MAP != NULL) {
+        r = RADAR_REGION_MAP->regions;
+        for (i = 0; i < RADAR_REGION_MAP->count; i++, r++) {
             if (!(r->flags & 2) && (r->flags & 1)) {
                 if (r->flags & 4) {
-                    v.x = r->x + r->model->m->b.x;
-                    v.y = r->y + r->model->m->b.y;
-                    v.z = r->z + r->model->m->b.z;
+                    const SceneModel *model = static_cast<SceneModel *>(r->model->model);
+                    v.x = r->x + model->center[0];
+                    v.y = r->y + model->center[1];
+                    v.z = r->z + model->center[2];
                 } else {
-                    v.x = r->x + r->model->m->a.x;
-                    v.y = r->y + r->model->m->a.y;
-                    v.z = r->z + r->model->m->a.z;
+                    v.x = r->x + r->model->chunk_model->center[0];
+                    v.y = r->y + r->model->chunk_model->center[1];
+                    v.z = r->z + r->model->chunk_model->center[2];
                 }
                 if (xz_distance_squared(&v, pos) < r->radius * r->radius) {
                     r->flags &= ~1;
@@ -1194,12 +1194,12 @@ void set_radar_marker_color(TRaderMapCore *unused, u32 color) {
 
 void TRaderMapCore::set_piece_flags(s32 piece_flags) {
     if (TRaderMapCore::floor_map_resource != 0) {
-        RadarPieceMap* m = (RadarPieceMap*)TRaderMapCore::floor_map_resource;
-        if (m->pieces != 0) {
-            RadarPiece* piece = m->pieces;
+        RadarRegionMap *m = RADAR_REGION_MAP;
+        if (m->regions != 0) {
+            RadarRegion *region = m->regions;
             s32 i;
-            for (i = 0; i < ((RadarPieceMap*)TRaderMapCore::floor_map_resource)->count; i++, piece++) {
-                piece->flags |= piece_flags;
+            for (i = 0; i < RADAR_REGION_MAP->count; i++, region++) {
+                region->flags |= piece_flags;
             }
         }
     }
@@ -1252,14 +1252,14 @@ s32 init_radar_floor_flags(s32 floor, RadarPieceInitMap *map) {
     return 1;
 }
 
-s32 TRaderMapCore::save_floor_discovery(int floor, RadarPieceMap *map) {
+s32 TRaderMapCore::save_floor_discovery(int floor, RadarRegionMap *map) {
     s16* saved = ((s16* *)&TRaderMapCore::floor_discovery_table)[floor];
     s16* p;
-    RadarPiece* piece;
+    RadarRegion *region;
     s32 i;
     if (saved != NULL) {
-        for (i = 0, piece = map->pieces, p = saved; i < map->count; i++, piece++, p++) {
-            *p = piece->flags;
+        for (i = 0, region = map->regions, p = saved; i < map->count; i++, region++, p++) {
+            *p = region->flags;
         }
     } else {
         return 0;

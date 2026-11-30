@@ -191,7 +191,7 @@ TODragonflyCave01::TODragonflyCave01(ObjectSetData *set_data) {
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.1f;
     view_range = 500.0f;
-    model_radius = ((GinjaModelBounds *)model->model)->radius;
+    model_radius = model->chunk_model->r;
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
     bob_angle_step = 182.04445f * (360.0f / (30.0f / bob_rate));

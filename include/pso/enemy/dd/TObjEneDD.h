@@ -57,7 +57,7 @@ struct TObjEneDD : public TObjEnemy {
     int is_local_floor_leader();
     static void clear_global_flag_400();
     void draw_ground_shadow(const Vec *scale, s32 forceDraw);
-    static void draw_oriented_shadow(const Vec *position, const Vec *normal, saddr angle, const Vec *scale);
+    static void draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale);
     void update_primary_light();
     void update_secondary_light();
     void reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats);

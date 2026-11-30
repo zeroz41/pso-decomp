@@ -60,7 +60,7 @@ TBoss4Fade::TBoss4Fade(TObject *parent) : TObject(parent) {
 
 // The fade runs under the window controller, or under tl_clipout when there is none.
 TBoss4Fade *create_boss4_fade() {
-    TObject *parent = reinterpret_cast<TObject *>(TWindowCtrlMain::get_instance());
+    TObject *parent = TWindowCtrlMain::get_instance();
     if (parent == NULL) {
         parent = tl_clipout;
     }

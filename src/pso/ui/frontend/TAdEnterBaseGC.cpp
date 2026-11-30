@@ -192,15 +192,15 @@ char *TAdEnterSerialAccessGC::serial_to_hex_string(const char *serial) {
     return serial_access_hex_string_buf;
 }
 
-void store_serial_access_key(saddr serial, saddr access_key, saddr password) {
+void store_serial_access_key(const char *serial, const char *access_key, const char *password) {
     CharacterFile *instance;
 
     instance = TAdSinglePlyChrSelectGC::get_instance();
     if (instance != 0) {
-        strncpy(instance->serial_number, (const char *)serial, 0xF);
-        strncpy(instance->access_key, (const char *)access_key, 0xF);
+        strncpy(instance->serial_number, serial, 0xF);
+        strncpy(instance->access_key, access_key, 0xF);
         if (is_pso_pass_save_accepted()) {
-            strncpy(instance->password, (const char *)password, 0xF);
+            strncpy(instance->password, password, 0xF);
         }
     }
 }

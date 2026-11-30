@@ -5,6 +5,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/EnemyPlacement.h"
 
+class TBoss8DragonPart;
+
 // The first Gol Dragon part made (boss8_dragon_leader_part); the other parts are numbered from its set entry.
 class TBoss8DragonLeaderPart : public TObject {
 public:
@@ -12,7 +14,7 @@ public:
     virtual ~TBoss8DragonLeaderPart();
     virtual void render();
     virtual void run_task();
-    s32 spawn_attack_object(Vec *pos, s32 angle, s32 hp, s32 index);
+    TBoss8DragonPart *spawn_attack_object(Vec *pos, s32 angle, s32 hp, s32 index);
     s32 setup_attack_slot(Vec *pos, s32 angle, s32 index, EnemyPlacement *dst);
     u16 get_part_entity_id(s32 index);
     s32 get_part_set_index(s32 index);

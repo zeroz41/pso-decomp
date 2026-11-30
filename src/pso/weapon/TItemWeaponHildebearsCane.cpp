@@ -93,5 +93,5 @@ TItem *TItemWeaponHildebearsCane::create(u8 *item) {
     return NULL;
 }
 
-saddr TItemWeapon::get_tp() { return (this->previous_technique_roll); }
+s32 TItemWeapon::get_tp() { return (this->previous_technique_roll); }
 void TItemWeapon::set_technique_roll_range(s32 range) { technique_roll_range = range; }

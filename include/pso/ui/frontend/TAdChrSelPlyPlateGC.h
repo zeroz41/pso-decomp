@@ -45,7 +45,7 @@ struct TAdChrSelPlyPlateGC : public TObject {
     void clear_slot_entries(s32 column);
     int get_instance();
     void set_select_mode(int mode);
-    static int get_cursor_texture_list();
+    static NJS_TEXLIST *get_cursor_texture_list();
     static TAdChrSelPlyPlateGC *create_singleton(TObject *parent, vec2f *pos);
     void draw_slot_tags_shifted();
     void draw_slot_tags();

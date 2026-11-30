@@ -1,4 +1,5 @@
 #include "pso/player/PlayerClassStats.h"
+#include "pso/player/WeaponSpecialEffects.h"
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/TPlayerReadyCallback.h"
@@ -88,8 +89,6 @@ void update_player_action_palette(TObjPlayer *player, u8 slot);
 int is_android_player(TObjPlayer *p);
 void remove_photon_blast_participant(s32 id);
 extern "C" {
-s32 dispatch_weapon_special_effect(void *, int, int, int);
-
 const f64 freeze_escape_timer_scale = 0.1;
 const f64 player_radians_to_angle_scale = 10430.38043493439;
 
@@ -1095,8 +1094,7 @@ s32 TObjPlayer::try_change_action() {
 void TObjPlayer::clear_flag() { clear_actor_flags((uaddr)((void*)((void*)65536))); clear_velocity(); }
 
 void TObjPlayer::apply_velocity_if_free() {
-    void *x = (void *)resolve_move_collision();
-    if (x == NULL) {
+    if (resolve_move_collision() == 0) {
         apply_velocity();
     }
 }
@@ -1211,9 +1209,7 @@ void TObjPlayer::notify_lobby() {
 }
 
 void TObjPlayer::ensure_default() {
-    void *x;
-    x = (void *)this->resolve_move_collision();
-    if (x == NULL) {
+    if (this->resolve_move_collision() == 0) {
         this->apply_velocity();
     }
 }
@@ -1481,7 +1477,7 @@ void TObjPlayer::exit_death_state() {
 
     flags = this->actorFlags & 0xFFFFFDFF;
     this->actorFlags = flags;
-    this->return_city_window = 0;
+    this->return_city_window = NULL;
     this->death_sink.reset();
     this->resume_motion();
 }
@@ -1576,7 +1572,7 @@ void TObjPlayer::prepare_death() {
     G_SetKillerEntityID_6x89 c1;
     if (this->is_locally_controlled()) {
         TWindowCtrl::disable_client_main_menu((u16)this->get_entity_id());
-        this->return_city_window = 0;
+        this->return_city_window = NULL;
         this->death_fade = NULL;
         death_flags.clear(4);
         if (this->find_revival_item() == 0) {
@@ -1619,10 +1615,10 @@ void TObjPlayer::request_revival_if_not_dead() {
 
 void TObjPlayer::check_reopen_return_city_window() {
   TWindowCtrl::disable_client_main_menu((u16)this->get_entity_id());
-  uaddr window = this->return_city_window;
-  if ((window != 0) && (!((TObject *)window)->all_parents_unqueued_for_destruction() || !reinterpret_cast<TObject *>(return_city_window)->check_value_equals(TWindowReturnCity::class_name)))
+  TWindowReturnCity *window = this->return_city_window;
+  if ((window != NULL) && (!window->all_parents_unqueued_for_destruction() || !return_city_window->check_value_equals(TWindowReturnCity::class_name)))
   {
-    this->return_city_window = 0U;
+    this->return_city_window = NULL;
   }
   if ((((pad_binding.is_button_pressed(4) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) && (!TObjPlayer::check_camera_mode() || (TObjPlayer::check_camera_mode() && (get_main_phase() == MAIN_PHASE_ONLINE)))) && !is_controls_locked())
   {
@@ -3318,7 +3314,7 @@ void TObjPlayer::start_attack_preparation() {
     case 2:
         this->phase = 1;
         this->set_state_flags(0x80);
-        dispatch_weapon_special_effect(this, 0, 0, 0);
+        dispatch_weapon_special_effect(this, NULL, NULL, 0);
         scratch_vec.y = scratch_vec.x = 0.0f;
         player_feedback_light_color.a = scratch_vec.z = 1.0f;
         player_feedback_light_color.g = player_feedback_light_color.r = 0.8f;

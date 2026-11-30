@@ -15,16 +15,6 @@ struct LensFlareElement {
     f32 pad_14;      // -10.0, -10.1, ... -10.9 in the table; render() never reads it
 };
 
-// The flare colour, copied into the sprite as a whole word.
-struct FlareColor {
-    struct { u8 a, r, g, b; } argb;
-} ATTRIBUTE_ALIGN(4);
-
-// The glare colour: its alpha goes through a signed int before it is cut to a byte.
-struct FlareGlareColor {
-    struct { signed int a : 8; u8 r, g, b; } argb;
-};
-
 struct TEF_LensFlare : public TObjBase {
     static const char *class_name;
     TEF_LensFlare(TObject *parent, ObjectSetData *set_data);

@@ -146,7 +146,7 @@ TObjMotionAction recobox_animation_entries[4] = {
 
 Vec recobox_zero_vector;  // zeroed by the resource loader, never read
 
-s32 recobox_behavior_params;
+BattleMovementParams *recobox_behavior_params;
 
 BmlResource *recobox_static_instance;
 
@@ -174,7 +174,7 @@ void TObjEneRecobox::load_resources() {
     recobox_boss_register_id = register_boss(0x41);
     recobox_attack_params = dispatch_shared_handler_b(0x41);
     recobox_shared_object_handle = register_object(0x41);
-    recobox_behavior_params = (saddr)dispatch_shared_handler_a(0x41);
+    recobox_behavior_params = dispatch_shared_handler_a(0x41);
     TObjEneRecon::load_resources();
     {
         NpcAnimationBinding binding = recobox_resource_binding_desc;

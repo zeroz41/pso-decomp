@@ -1249,6 +1249,7 @@ void **load_text_resource_pair(const char *name) {
     data = (u8 *)load_encrypted_text_archive(path, &size);
     sprintf(path, "%s.pr3", name);
     relocs = (RelFileTrailer *)load_encrypted_text_archive(path, &size);
+    // size is the .pr3's now: the object keeps it as the .pr2 data's size.
     root = (void **)alloc_named_object(name, data, size, relocs);
     safe_free(relocs);
     return root;

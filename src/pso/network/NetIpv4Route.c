@@ -17,7 +17,13 @@
 #include "pso/network/NetIpv6Route.h"
 #include "pso/network/NetApi.h"
 
+/* CodeWarrior: the K&R definition below takes promoted ints and narrows them on entry; elsewhere this prototype
+ * narrows them at the call. */
+#ifdef __MWERKS__
 s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, int origin, int type, int flags);
+#else
+s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags);
+#endif
 
 #include <stddef.h>
 
@@ -561,6 +567,8 @@ static inline Ipv4Iface *ipv4_ifaces(Ipv4RoutingState *g) {
 }
 #pragma push
 #pragma opt_common_subs on
+/* CodeWarrior: the K&R definition takes its callers' promoted int arguments and narrows them on entry. */
+#ifdef __MWERKS__
 s16 NetIPv4AddRoute(dst, mask, gateway, origin, type, flags)
 u32 dst;
 u32 mask;
@@ -568,6 +576,9 @@ u32 gateway;
 s16 origin;
 u8 type;
 u16 flags;
+#else
+s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags)
+#endif
 {
     Ipv4RoutingState *g = &ipv4_address_routing_state;
     Ipv4Iface *ifaces;

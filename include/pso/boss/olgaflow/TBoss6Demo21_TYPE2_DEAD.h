@@ -20,7 +20,7 @@ public:
     virtual void run_task();
     OlgaFlowScenePart models[4];
     f32 frame;
-    saddr timer;
+    s32 timer;
     TBoss6PlotFalz *plot;
     Vec camera_position;
     Vec effect_position_5;

@@ -139,8 +139,8 @@ int pack_floor_set_flags(FloorSetFlagsPayload *buf) {
 #pragma opt_propagation off
 s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
-    uaddr sz = size;
-    s32 n = (0, sz / 72);
+    u32 sz = size;
+    s32 n = (0, sz / sizeof(EnemySetRecord));
     LobbyFloorRows *t = &floor_enemy_group_table[idx];
     EnemySetRecord *s;
     FloorSavedSetRow *d;
@@ -191,8 +191,8 @@ s32 init_quest_floor_enemies(s32 idx, EnemySetRecord *src, u32 size) {
 #pragma opt_propagation off
 s32 TLobby::load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size) {
     if (floor_saved_row_heap != 0 && floor_set_archive_pool != 0) {
-    uaddr sz = size;
-    s32 n = sz / 68;
+    u32 sz = size;
+    s32 n = sz / sizeof(FloorObjectSetRow);
     LobbyFloorRows *t = &floor_enemy_group_table[idx];
     FloorObjectSetRow *s;
     FloorSavedSetRow *d;
@@ -569,7 +569,7 @@ s32 TLobby::clear_record_flags_b() {
 }
 
 s32 TObjEnemy::send_entity_set_flags() {
-    if ((uaddr) this->set_entry != 0U) {
+    if (this->set_entry != NULL) {
         send_6x76_set_entity_set_flags(this, 8);
         return 1;
     }
@@ -1264,7 +1264,7 @@ void clear_floor_flags_and_depart() {
 
 void setup_floor_decorations() {
     FloorMapSelection v;
-    saddr r;
+    s32 r;
     arrive_floor_population();
     floor_decoration_rows = NULL;
     floor_set_flags &= ~8;
@@ -1432,7 +1432,7 @@ void free_item_drop_tables() {
 void arrive_floor_population() {
     s32 index;
     LobbyFloorRows *floor;
-    saddr bytes;
+    s32 bytes;
     FloorObjectSetRow *o;
     FloorSavedSetRow *r;
     s32 i;
@@ -1445,7 +1445,7 @@ void arrive_floor_population() {
     current_floor_enemy_set_count = 0;
     index = get_current_floor();
     floor = &floor_enemy_group_table[index];
-    bytes = floor->object_count * 0x44;
+    bytes = floor->object_count * sizeof(FloorObjectSetRow);
     if (bytes > 0) {
         bytes = (bytes + 0x1F) & ~0x1F;
         current_floor_object_set_rows = (FloorObjectSetRow *)alloc(bytes);
@@ -1462,7 +1462,7 @@ void arrive_floor_population() {
         floor->object_placement &= ~2U;
         current_floor_object_set_count = floor->object_count;
     }
-    bytes = floor->enemy_count * 0x48;
+    bytes = floor->enemy_count * sizeof(EnemySetRecord);
     if (bytes > 0) {
         bytes = (bytes + 0x1F) & ~0x1F;
         current_floor_enemy_set_rows = (EnemySetRecord *)alloc(bytes);
@@ -1496,7 +1496,7 @@ void init_item_drop_tables(void) {
         floor_set_archives[i].enemies = NULL;
     }
     floor_saved_row_heap = new THeap(0xA000, 0x20);
-    memset(floor_enemy_group_table, 0, 0x1B0);
+    memset(floor_enemy_group_table, 0, sizeof(floor_enemy_group_table));
     memset(floor_object_set_counts, 0, 0x48);
     memset(floor_enemy_set_counts, 0, 0x48);
     memset(TLobby__data_80513D10, 0, 0x24);

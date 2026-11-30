@@ -162,7 +162,7 @@ TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey
     refresh_collision_body_centers();
     register_object_by_id();
     view_range = 400.0f;
-    model_radius = 50.0f + ((GinjaModelBounds *)model->model)->radius;
+    model_radius = 50.0f + model->chunk_model->r;
     pulse_flags = 0;
     lamp_angle = 0;
     if (mode != KEY_MODE_NONE && set_params[1] < 0) {

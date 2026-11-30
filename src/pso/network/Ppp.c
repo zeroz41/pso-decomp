@@ -16,7 +16,7 @@
 
 PppFrame *build_avetcp_net_buffer(PppFsm *c)
 {
-  PppChap *chap = c->opts;
+  PppChap *chap = c->chap;
   s32 tick;
   char name[] = "avetcp";
   PppFrame *buf;

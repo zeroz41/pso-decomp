@@ -12,6 +12,13 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
+/* A PPPoE frame as sent: the Ethernet header, then the PPPoE header build_ethernet_frame_header writes after
+ * it (0x0E) and the payload (0x14). */
+typedef union PppoeFrame {
+    EthernetFrameHeader ethernet;
+    u8 bytes[0x5EA];
+} PppoeFrame;
+
 struct PppoeSlot {
     s16 state;
     u16 id;
@@ -31,7 +38,7 @@ struct PppoeSlot {
     u16 relay_session_id_len;
     u8 host_uniq[8];       /* Host-Uniq tag (0x103): the slot address and the open time */
     PppoeNames names;
-    u8 frame[0x5EA];
+    PppoeFrame frame;
     u16 frame_len;
     u8 rx_frame[0x5EA];
     u16 rx_frame_len;
@@ -56,7 +63,7 @@ PppoeTable lobby_pppoe_slot_table;
 
 
 
-s16 build_ethernet_frame_header(void *frame, void *dst_mac, void *src_mac, u16 type, u8 code, u16 session, u16 len) {
+s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void *src_mac, u16 type, u8 code, u16 session, u16 len) {
   u8 *p;
   u8 c;
   u16 t;
@@ -221,7 +228,7 @@ s16 pppoe_send_discovery(PppoeSlot *e) {
             n = -1;
             goto out;
         }
-        p = e->frame + 0x14;
+        p = e->frame.bytes + 0x14;
         n = put_end_of_list3(&p);
         if (n >= 0) {
             src = e->ac_mac;
@@ -236,7 +243,7 @@ s16 pppoe_send_discovery(PppoeSlot *e) {
         n = -1;
         goto out;
     }
-    n = build_ethernet_frame_header((e->frame), src, e->local_mac, type, flag, e->id, n);
+    n = build_ethernet_frame_header(&e->frame.ethernet, src, e->local_mac, type, flag, e->id, n);
     e->frame_len = n;
 out:
     return n;
@@ -246,7 +253,7 @@ s16 pppoe_build_padr_tags(PppoeSlot *e) {
     u8 *p;
     s16 n;
     s16 total;
-    p = e->frame + 0x14;
+    p = e->frame.bytes + 0x14;
     n = put_service_name(&p, e);
     if (n < 0) {
         return -1;
@@ -279,7 +286,7 @@ s16 pppoe_build_padi_tags(PppoeSlot *self) {
     s16 n;
     s16 r;
 
-    p = self->frame + 0x14;
+    p = self->frame.bytes + 0x14;
     w[6] = 0x101;
     NetMemcpy(p, &w[6], 2);
     p += 2;
@@ -355,7 +362,7 @@ static inline s16 build_padt(PppoeSlot *e) {
     u8 *payload;
     u8 *p;
     s16 n;
-    payload = e->frame + 0x14;
+    payload = e->frame.bytes + 0x14;
     p = payload;
     n = write_empty_tlv_header(&p, e);
     if (n < 0) {
@@ -387,23 +394,23 @@ void pppoe_process_slot(PppoeSlot *self) {
             if (r >= 0) {
                 u16 h;
                 if (self->reused) {
-                    p = self->frame + 0x14;
+                    p = self->frame.bytes + 0x14;
                     q = 0xC021;
                     NetMemcpy(p, &q, 2);
                     p[2] = 5;
                     p[3] = 1;
                     a = 4;
                     NetMemcpy(p + 4, &a, 2);
-                    self->frame_len = build_ethernet_frame_header(self->frame, self->ac_mac, self->local_mac, 0x8864, 0, self->id, 6);
-                    post_send_message(self->frame, self->frame_len);
+                    self->frame_len = build_ethernet_frame_header(&self->frame.ethernet, self->ac_mac, self->local_mac, 0x8864, 0, self->id, 6);
+                    post_send_message(self->frame.bytes, self->frame_len);
                     w = p;
                     r = write_empty_tlv_header(&w, self);
                     if (r < 0) {
                         r = -1;
                     }
                     if (r >= 0) {
-                        self->frame_len = build_ethernet_frame_header(self->frame, self->ac_mac, self->local_mac, 0x8863, 0xa7, self->id, r);
-                        post_send_message(self->frame, self->frame_len);
+                        self->frame_len = build_ethernet_frame_header(&self->frame.ethernet, self->ac_mac, self->local_mac, 0x8863, 0xa7, self->id, r);
+                        post_send_message(self->frame.bytes, self->frame_len);
                     }
                 }
                 self->id = 0;
@@ -412,7 +419,7 @@ void pppoe_process_slot(PppoeSlot *self) {
                     return;
                 }
                 h = self->frame_len;
-                post_send_message(self->frame, h);
+                post_send_message(self->frame.bytes, h);
                 self->state = 1;
                 get_time_ms(&self->last);
                 self->timeout = 0xbb8;
@@ -436,7 +443,7 @@ void pppoe_process_slot(PppoeSlot *self) {
             r = pppoe_send_discovery(self);
             if (r >= 0) {
                 h = self->frame_len;
-                post_send_message(self->frame, h);
+                post_send_message(self->frame.bytes, h);
             }
             tm = self->timeout * 2;
             cnt = self->retries - 1;
@@ -458,7 +465,19 @@ void pppoe_process_slot(PppoeSlot *self) {
 }
 
 static inline s16 send_frame(PppoeSlot *e, u16 len) {
-    return post_send_message(e->frame, len);
+    return post_send_message(e->frame.bytes, len);
+}
+
+/* Detaches the PPPoE protocols unless the slot is already free (state -1). */
+static inline void detach_unless_free(PppoeSlot *e) {
+    if (e->state != -1) {
+        /* CodeWarrior: the client passes detach_pppoe_protocols an argument it ignores. */
+#ifdef __MWERKS__
+        detach_pppoe_protocols(0);
+#else
+        detach_pppoe_protocols();
+#endif
+    }
 }
 
 // PPPoE discovery receive: PADO (7) / PADS (0x65) / PADT (0xA7) by the code byte of the header.
@@ -502,7 +521,7 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
         }
         {
             u16 sz = p->frame_len;
-            t = post_send_message(p->frame, sz);
+            t = post_send_message(p->frame.bytes, sz);
         }
         ret = t;
         if (ret != 0) {
@@ -545,13 +564,11 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
             ret = pppoe_send_discovery(p);
             if (ret >= 0) {
                 u16 sz = p->frame_len;
-                ret = post_send_message(p->frame, sz);
+                ret = post_send_message(p->frame.bytes, sz);
             }
             break;
         }
-        if (p->state != -1) {
-            detach_pppoe_protocols(0);
-        }
+        detach_unless_free(p);
         p->state = -1;
         ret = 0;
         break;
@@ -869,21 +886,15 @@ s32 pppoe_close(s16 slot) {
     e = &lobby_pppoe_slot_table.slots[slot];
     switch (e->state) {
     case 0:
-        if (e->state != -1) {
-            detach_pppoe_protocols(0);
-        }
+        detach_unless_free(e);
         e->state = -1;
         break;
     case 1:
-        if (e->state != -1) {
-            detach_pppoe_protocols(0);
-        }
+        detach_unless_free(e);
         e->state = -1;
         break;
     case 2:
-        if (e->state != -1) {
-            detach_pppoe_protocols(0);
-        }
+        detach_unless_free(e);
         e->state = -1;
         break;
     case 3:
@@ -893,13 +904,11 @@ s32 pppoe_close(s16 slot) {
         e->state = 5;
         if (pppoe_send_discovery(e) >= 0) {
             u16 frame_len = e->frame_len;
-            post_send_message((e->frame), frame_len);
+            post_send_message(e->frame.bytes, frame_len);
         }
         break;
     case 5:
-        if (e->state != -1) {
-            detach_pppoe_protocols(0);
-        }
+        detach_unless_free(e);
         if (e->id != 0) {
             e->state = 6;
         } else {

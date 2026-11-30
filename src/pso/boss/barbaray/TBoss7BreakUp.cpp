@@ -310,7 +310,7 @@ void TBoss7BodyBreakUp::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-saddr get_multiplay_texture_list() { return (saddr)multiplay_texture_f512_handle; }
+NJS_TEXLIST *get_multiplay_texture_list() { return multiplay_texture_f512_handle; }
 
 f32 boss7_breakup_sea_level_y = boss7_sea_level_y;
 

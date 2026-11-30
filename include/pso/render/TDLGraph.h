@@ -31,7 +31,7 @@ struct TDLGraph : public TObject {
     virtual void run_task();
     void set_graph_param(s32 flags);
     static void update_graph(s32 done, s32 total);
-    static void *create();
+    static TDLGraph *create();
 
     static const char *class_name;
     static TDLGraph *graph_object;

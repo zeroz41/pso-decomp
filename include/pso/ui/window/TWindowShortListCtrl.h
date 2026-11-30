@@ -43,8 +43,8 @@ struct TWindowShortListCtrl : public TObject {
     void destroy_children();
     TWindowMenu *create_window(const NJS_POINT2 *position, const NJS_POINT2 *list_position);
     virtual void render();
-    static void set_card_window_flags(saddr client_id, s32 page);
-    static void assign_shortcut(s32 slot, saddr item, s32 client_id);
+    static void set_card_window_flags(s32 client_id, s32 page);
+    static void assign_shortcut(s32 slot, s32 item, s32 client_id);
 };
 
 LAYOUT_ASSERT(TWindowShortListCtrl_size, sizeof(TWindowShortListCtrl) == 0x3C);

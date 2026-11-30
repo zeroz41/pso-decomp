@@ -250,7 +250,7 @@ void TWindowHelpItem::set_items_and_refresh(TItemData *item, s32 id) { this->sec
 void TWindowHelpItem::set_displayed_item_data(TItemData *item, s32 id) { this->primary_id = id; this->primary_item = item; update_cursor_selection(); dispatch_item_help(); }
 
 void TWindowHelpItem::set_displayed_item_colored(TItemData *item) {
-    saddr id;
+    s32 id;
     id = -0x100;
     if (item == NULL) {
         id = -1;
@@ -258,7 +258,7 @@ void TWindowHelpItem::set_displayed_item_colored(TItemData *item) {
     set_displayed_item_data(item, id);
 }
 
-void TWindowHelpItem::show_item_by_id(saddr id) {
+void TWindowHelpItem::show_item_by_id(s32 id) {
     TItem *item;
     if (id == -1) {
         set_items_and_refresh(NULL, -1);
@@ -273,7 +273,7 @@ void TWindowHelpItem::show_item_by_id(saddr id) {
     set_items_and_refresh(&item_copy, id);
 }
 
-void TWindowHelpItem::set_displayed_item_by_id(saddr id) {
+void TWindowHelpItem::set_displayed_item_by_id(s32 id) {
     TItem *item;
     if (id == -1) {
         set_displayed_item_data(NULL, -1);

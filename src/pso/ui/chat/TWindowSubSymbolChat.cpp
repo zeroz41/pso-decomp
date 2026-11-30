@@ -85,6 +85,7 @@ void SymbolChatPreset::set_flag_bit2() {
 #include "types.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/ui/window/TWindowBase.h"
+#include "pso/ui/window/TWindowCallBack.h"
 #include "pso/ui/window/ScreenQuadDraw.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowSubShortCutList.h"
@@ -143,9 +144,9 @@ void draw_second_window_arrow(TWindowSubSymbolChat *window);
 #pragma auto_inline off
 #pragma dont_inline off
 
-s32 TWindowSubSymbolChat::commit(s32 *src) {
+TWindowSubSymbolChat *TWindowSubSymbolChat::commit(s32 *src) {
     *(SymbolChatPresetCopy *)this = *(const SymbolChatPresetCopy *)src;
-    return (saddr)this;
+    return this;
 }
 
 void TWindowSubSymbolChat::set_flag_bit1(s32 *flags) {
@@ -190,7 +191,7 @@ TWindowSubSymbolChat::TWindowSubSymbolChat(TObject *parent, s32 client) : TObjec
     symbol_chat_flip_v = 0;
     selected_list_index = 0;
     TWindowSubSymbolChat::instance = this;
-    close_callback = (uaddr)create_callback_at_zero_vec2(close_child);
+    close_callback = create_callback_at_zero_vec2(close_child);
     selected_value = 0;
 }
 
@@ -246,9 +247,9 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
         selected_preset->clear_flag_bit2();
         selected_preset = NULL;
     }
-    if (close_callback != 0U) {
-        ((TWindowBase *)close_callback)->close();
-        close_callback = 0U;
+    if (close_callback != NULL) {
+        close_callback->close();
+        close_callback = NULL;
     }
     TWindowSubSymbolChat::instance = 0;
 }
@@ -287,7 +288,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->symbol_list->is_decided()) {
             this->selected_list_index = this->symbol_list->get_selected_value();
             TWindowSubSymbolChat::update_symbol_chat_result(this->selected_list_index);
-            this->selected_preset = reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance());
+            this->selected_preset = TWindowSubSymbolChat::get_instance();
             this->selected_preset->update_selected_symbol();
             selected_preset->set_flag_bit2();
             this->symbol_window->update_visibility();
@@ -657,7 +658,7 @@ void TWindowSubSymbolChat::run_task() {
             return;
         }
         if (this->symbol_list->is_decided()) {
-            ((TWindowSubSymbolChat *)((saddr) get_symbol_chat_preset(this->symbol_list->get_selected_value())))->commit((s32 *)this->selected_preset);
+            ((TWindowSubSymbolChat *)get_symbol_chat_preset(this->symbol_list->get_selected_value()))->commit((s32 *)this->selected_preset);
             this->selected_value = 4U;
             return;
         }
@@ -665,7 +666,7 @@ void TWindowSubSymbolChat::run_task() {
     case 32:
         this->selected_value = 0x21U;
     case 33:
-        ((TWindowSubSymbolChat *)(this->selected_preset))->commit((s32 *)((saddr)get_symbol_chat_receive_buffer()));
+        ((TWindowSubSymbolChat *)(this->selected_preset))->commit((s32 *)get_symbol_chat_receive_buffer());
         TWindowSubSymbolChat::set_flag_bit1((s32 *)this->selected_preset);
         selected_preset->set_flag_bit2();
         this->selected_preset->set_entry_name(TWindowSubStatusDisp::get_message_10(0xB5));
@@ -969,7 +970,7 @@ void TWindowSubSymbolChat::draw_selected_entry() {
     s32 rem;
     x = parts_set->get_cursor_x();
     y = parts_set->get_cursor_pos();
-    inst = (SymbolChatPreset *)(TWindowSubSymbolChat::get_instance());
+    inst = TWindowSubSymbolChat::get_instance();
     data = inst->get_data_ptr();
     rem = TWindowSubSymbolChat::calc_remaining_slots();
     if (rem > this->symbol_index) {

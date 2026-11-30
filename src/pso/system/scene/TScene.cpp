@@ -436,8 +436,8 @@ void TScene::tick_material_fmt1() {
 #pragma defer_codegen on
 
 void TScene::load_current_floor() {
-    SceneNameIndex *tbl;
-    s32 ent;
+    FloorSceneFiles *tbl;
+    const char *ent;
     s32 found;
     FloorMapSelection res;
     char path[0x2C];
@@ -457,20 +457,20 @@ void TScene::load_current_floor() {
     scene_file_buffer_size = 0;
     scene_format_index = -1;
     if (get_floor_map_selection(current_floor_index, &res) == 1) {
-        tbl = (SceneNameIndex *)get_floor_scene_table(res.area);
+        tbl = get_floor_scene_table(res.area);
         scene_resource_index = res.terrain;
-        ent = tbl[res.terrain].idx;
+        ent = tbl[res.terrain].map_name;
     }
     copy_name((char *)current_floor_name);
     TScene::load_scene_rel_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
         if (is_split_screen_active() == 1) {
-            replace_file_extension(path, tbl[scene_resource_index].name, "m.gvm");
+            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, "m.gvm");
             found = get_resource_file_size(path);
         }
         if (found <= 0) {
-            replace_file_extension(path, tbl[scene_resource_index].name, ".gvm");
+            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, ".gvm");
         }
         bind_gvm_texture_list(path, scene_material_root->texlist);
     }
@@ -487,7 +487,7 @@ void TScene::load_current_floor() {
     visibility_radius_margin = 0.0f;
 }
 
-void TScene::load_scene_data(saddr name) {
+void TScene::load_scene_data(const char *name) {
     char filename[0x20];
     s32 size;
     void *lobby_buffer;
@@ -524,7 +524,7 @@ void TScene::load_scene_data(saddr name) {
     file_debug_printf("TScene : CANNOT LOAD COLLISION DATA");
 }
 
-void TScene::load_scene_rel_file(saddr ent) {
+void TScene::load_scene_rel_file(const char *name) {
     char id[0x28];
     s32 area;
     s32 size;
@@ -535,11 +535,11 @@ void TScene::load_scene_rel_file(saddr ent) {
     map_rel_load_size_limit = 0;
     scene_format_index = -1;
     if (is_split_screen_active() == 1) {
-        replace_file_extension(id, (char *)ent, "nm.rel");
+        replace_file_extension(id, (char *)name, "nm.rel");
         size = get_resource_file_size(id);
     }
     if (size <= 0) {
-        replace_file_extension(id, (char *)ent, "n.rel");
+        replace_file_extension(id, (char *)name, "n.rel");
         size = get_resource_file_size(id);
     }
     if (area == AREA_LOBBY) {
@@ -560,7 +560,7 @@ void TScene::load_scene_rel_file(saddr ent) {
     if (scene_material_root != NULL) {
         SceneNameIndex *e;
         for (e = scene_format_dispatch_tables; e->name != NULL; e++) {
-            if (strncmp((const char *)scene_material_root, e->name, 4) == 0) {
+            if (strncmp(scene_material_root->format, e->name, 4) == 0) {
                 scene_format_index = e->idx;
                 return;
             }
@@ -568,7 +568,7 @@ void TScene::load_scene_rel_file(saddr ent) {
     }
 }
 
-void TScene::load_supplementary_t_rel(saddr name) {
+void TScene::load_supplementary_t_rel(const char *name) {
     char id[0x20];
     s32 n;
     texture_wave_resource = NULL;
@@ -585,7 +585,7 @@ void TScene::load_supplementary_t_rel(saddr name) {
     }
 }
 
-void TScene::load_map_texture_archive(saddr name) {
+void TScene::load_map_texture_archive(const char *name) {
     char filename[0x20];
     s32 area;
     s32 size;
@@ -623,7 +623,7 @@ void TScene::load_map_texture_archive(saddr name) {
     }
 }
 
-void TScene::load_floor_bin_file(saddr name) {
+void TScene::load_floor_bin_file(const char *name) {
     char filename[0x20];
     s32 size;
     floor_bin_buffer = NULL;
@@ -651,7 +651,7 @@ void TScene::load_floor_bin_file(saddr name) {
     }
 }
 
-void TScene::load_file_to_buffer(saddr name) {
+void TScene::load_file_to_buffer(const char *name) {
     char filename[0x20];
     s32 size;
     void *lobby_buffer;
@@ -728,8 +728,8 @@ void TScene::free_scene_resources() {
 }
 
 void load_floor_scene(void) {
-    SceneNameIndex *tbl;
-    s32 ent;
+    FloorSceneFiles *tbl;
+    const char *ent;
     s32 found;
     FloorMapSelection res;
     char path[0x2C];
@@ -738,9 +738,9 @@ void load_floor_scene(void) {
         scene_material_root->texlist = NULL;
     }
     if (get_floor_map_selection(current_floor_index, &res) == 1) {
-        tbl = (SceneNameIndex *)get_floor_scene_table(res.area);
+        tbl = get_floor_scene_table(res.area);
         scene_resource_index = res.terrain;
-        ent = tbl[res.terrain].idx;
+        ent = tbl[res.terrain].map_name;
     }
     copy_name((char *)current_floor_name);
     load_scene_map_file(ent);
@@ -748,11 +748,11 @@ void load_floor_scene(void) {
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
         if (is_split_screen_active() == 1) {
-            replace_file_extension(path, tbl[scene_resource_index].name, "m.gvm");
+            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, "m.gvm");
             found = get_resource_file_size(path);
         }
         if (found <= 0) {
-            replace_file_extension(path, tbl[scene_resource_index].name, ".gvm");
+            replace_file_extension(path, (char *)tbl[scene_resource_index].area_name, ".gvm");
         }
         bind_gvm_texture_list(path, scene_material_root->texlist);
     }
@@ -769,7 +769,7 @@ void load_floor_scene(void) {
     visibility_radius_margin = 0.0f;
 }
 
-void load_scene_collision_file(saddr name) {
+void load_scene_collision_file(const char *name) {
     char filename[0x20];
     replace_file_extension(filename, (char *)name, "c.rel");
     if (get_resource_file_size(filename) <= collision_file_size_limit) {
@@ -787,7 +787,7 @@ void load_scene_collision_file(saddr name) {
     }
 }
 
-void load_scene_map_file(saddr name) {
+void load_scene_map_file(const char *name) {
     char id[0x20];
     SceneNameIndex *e;
     scene_material_root = NULL;
@@ -798,7 +798,7 @@ void load_scene_map_file(saddr name) {
     }
     if (scene_material_root != NULL) {
         for (e = scene_format_dispatch_tables; e->name != NULL; e++) {
-            if (strncmp((const char *)scene_material_root, e->name, 4) == 0) {
+            if (strncmp(scene_material_root->format, e->name, 4) == 0) {
                 scene_format_index = e->idx;
                 break;
             }
@@ -806,7 +806,7 @@ void load_scene_map_file(saddr name) {
     }
 }
 
-void TScene::load_tam_file(saddr name) {
+void TScene::load_tam_file(const char *name) {
     char filename[0x20];
     replace_file_extension(filename, (char *)name, ".tam");
     if (get_resource_file_size(filename) <= texture_animation_size_limit) {
@@ -818,7 +818,7 @@ void TScene::load_tam_file(saddr name) {
     }
 }
 
-void TScene::load_floor_rel_file(saddr name) {
+void TScene::load_floor_rel_file(const char *name) {
     char id[0x20];
     replace_file_extension(id, (char *)name, "t.rel");
     if (get_resource_file_size(id) <= loaded_floor_rel_file_index) {
@@ -830,9 +830,9 @@ void TScene::load_floor_rel_file(saddr name) {
     }
 }
 
-void TScene::empty_floor_loader_1(saddr) {}
+void TScene::empty_floor_loader_1(const char *) {}
 
-void TScene::empty_floor_loader_2(saddr) {}
+void TScene::empty_floor_loader_2(const char *) {}
 
 void TScene::create() {
     new TScene(tl_02);
@@ -1049,7 +1049,7 @@ s32 load_texture_sequence_frame(void *task, SceneMaterialCycle *c) {
 void TScene::create_texture_wave_tasks(TObject *parent) {
     TextureWaveEntry *e = *texture_wave_resource;
     do {
-        new TEF_PvrWave(parent, e->image, e->size, e->texture_index);
+        new TEF_PvrWave(parent, e->image, e->displacement_map, e->texture_index);
         e++;
     } while (e->texture_index >= 0);
 }

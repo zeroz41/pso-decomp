@@ -53,6 +53,6 @@ __declspec(section ".rodata") extern const Vec re2_flower_shadow_scale[1] ATTRIB
     {2.0f, 1.0f, 2.0f},
 };
 
-__declspec(section ".rodata") extern const f32 re2_flower_demo_shadow_scale[4] ATTRIBUTE_ALIGN(4) = {
-    2.0f, 1.0f, 2.0f, 0.0f,
+__declspec(section ".rodata") extern const Vec re2_flower_demo_shadow_scale[1] ATTRIBUTE_ALIGN(4) = {
+    {2.0f, 1.0f, 2.0f},
 };

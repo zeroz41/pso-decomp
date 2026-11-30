@@ -17,7 +17,7 @@ typedef void (*QuestHandlerU16)(u16);
 typedef void (*QuestHandlerU16U8)(u16, u8);
 typedef void (*QuestHandlerS32)(s32);
 typedef void (*QuestHandlerString)(char *);
-typedef void (*SwitchJumpHandler)(s32, u8, s16 *);
+typedef void (*SwitchJumpHandler)(s32, u8, u16 *);
 typedef void (*JumpOnHandler)(u16, u8, u8 *);
 struct QuestOpcodeEntry {
     QuestArgumentDecoder decode_arguments;
@@ -29,7 +29,6 @@ extern const char* qst_bgm_filename_table[];
 // Nonzero while a quest runs (is_quest_active).
 extern int quest_active_flag;
 
-// .rodata of QuestOpcodeTables.cpp; QuestOpcodeHandlers.cpp addresses each on its own.
 // Sound effect ids of the quest opcode `se` (qst_op_se), indexed by its argument.
 extern const s32 quest_sound_effect_ids[29];
 // The BGM files of qst_bgm_filename_table.
@@ -241,7 +240,7 @@ void qst_op_chl_get_timerecord(s32 reg);
 void qst_op_chl_set_timerecord(s32 reg);
 void qst_op_get_game_version(s32 reg);
 void qst_op_send_mail();
-void qst_op_get_player_state(s32 slot_reg, saddr dst);
+void qst_op_get_player_state(s32 slot_reg, s32 dst);
 void qst_op_disable_win_pfx();
 void qst_op_enable_win_pfx();
 void qst_op_ba_get_score(u8 src, u8 dst);
@@ -305,7 +304,7 @@ void qst_op_ba_enemy_give_damage_score(s32 a);
 void qst_op_ba_player_take_damage_score(s32 a);
 void qst_op_ba_player_give_damage_score(s32 a);
 void qst_op_set_cmode_base_time(s32 reg);
-void qst_op_prepare_npc_visual(saddr label);
+void qst_op_prepare_npc_visual(s32 label);
 void qst_op_enable_npc_visual(void *p);
 void qst_op_set_shrink_cam2(u8 regs);
 void qst_op_set_shrink_cam1(u8 regs);
@@ -388,7 +387,7 @@ void qst_getargs_u8(s32 opcode);
 void qst_op_npc_crptalk_id(u8 first);
 void qst_op_npc_crptalk(u8 first);
 void qst_op_check_for_keyword();
-void qst_op_arg_pushs(int a0);
+void qst_op_arg_pushs(char *str);
 void qst_op_arg_pushw(u16 a0);
 void qst_op_arg_pushb(u8 a0);
 void qst_op_arg_pushl(int a0);
@@ -398,7 +397,7 @@ void qst_op_write2();
 void qst_op_write1();
 void qst_op_read4();
 void qst_op_read2();
-void qst_op_set_shrink_size(s32 player_variable, saddr size_variable);
+void qst_op_set_shrink_size(s32 player_variable, s32 size_variable);
 void qst_op_shift_right(s32 dst, s32 src);
 void qst_op_shift_left(s32 dst, s32 src);
 void qst_op_map_designate_ex(u32 first);
@@ -488,8 +487,8 @@ void qst_op_fadeout();
 void qst_op_fadein();
 void qst_op_list();
 void qst_op_message();
-void qst_op_switch_call(s32 reg, u8 count, saddr labels);
-void qst_op_switch_jmp(s32 reg, u8 count, saddr labels);
+void qst_op_switch_call(s32 reg, u8 count, u16 *labels);
+void qst_op_switch_jmp(s32 reg, u8 count, u16 *labels);
 void qst_op_jmpi_le(s32 reg, s32 value, s32 label);
 void qst_op_jmp_le(s32 reg1, s32 reg2, s32 label);
 void qst_op_ujmpi_le(s32 reg, u32 value, s32 label);

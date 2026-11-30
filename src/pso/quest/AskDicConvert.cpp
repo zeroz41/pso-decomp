@@ -38,10 +38,10 @@ s16 lbl_805D78E0;
 // Nonzero: romaji input turns , - . / [ ] into Japanese punctuation (key_symbol_jis) instead of full-width ASCII.
 s32 japanese_punctuation_enabled;
 s32 quest_page_preview_enabled;
-saddr quest_text_entry_len;
-saddr quest_text_cursor_pos;
+s32 quest_text_entry_len;
+s32 quest_text_cursor_pos;
 s32 quest_download_server_state;
-saddr ask_dictionary_open_mode;
+s32 ask_dictionary_open_mode;
 s32 number_format_mode;
 s32 ask_learning_enabled;
 s32 quest_download_file_handle;  // what the quest-file open returns; -1 = closed (named from use)
@@ -1746,15 +1746,13 @@ inline s32 count_encoded_download_input(QuestDownloadInputEntry *&entry) {
     }
     return encoded;
 }
-extern "C" s32 set_input_text(u32 input_address) {
+extern "C" s32 set_input_text(const u8 *input) {
     QuestDownloadInputEntry *entry;
     u8 *codes;
     s32 count;
-    u8 *input;
     DownloadDecoderState state;
     s32 encoded;
     u16 ch;
-    input = reinterpret_cast<u8 *>(input_address);
     codes = input_code_cursor;
     count = quest_text_end;
     encoded = count_encoded_download_input(entry);
@@ -2446,14 +2444,14 @@ QuestDownloadTextRecord *format_number_text(const u8 *input, s32 num, QuestDownl
 #pragma dont_inline off
 #pragma inline_depth(4)
 #pragma opt_common_subs off
-inline u32 format_number_result(const u8 *input, s32 length, QuestDownloadTextRecord *output, s32 mode) {
-    return reinterpret_cast<uaddr>(format_number_text(input, length, output, mode));
+inline QuestDownloadTextRecord *format_number_result(const u8 *input, s32 length, QuestDownloadTextRecord *output, s32 mode) {
+    return format_number_text(input, length, output, mode);
 }
 s32 format_number_current_mode(const u8 *input, s32 length, QuestDownloadTextRecord *output) {
     if (quest_download_file_handle == -1) {
         return -3;
     }
-    if (format_number_result(input, length, output, number_format_mode) == 0) {
+    if (format_number_result(input, length, output, number_format_mode) == NULL) {
         format_number_result(input, length, output, 0);
     }
     return 1;
@@ -3146,7 +3144,7 @@ s32 lookup_dictionary_prefix(u8 *name, s16 len, QuestNameLookupResult *out) {
     s16 blen;
     s16 cnt;
     s16 pre;
-    saddr idx;
+    s32 idx;
     s32 first;
     u8 *page;
     u8 *p;

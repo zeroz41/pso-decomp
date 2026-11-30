@@ -42,8 +42,8 @@ s16 loopback_slot_used[2];
 s16 dns_resolver_timeouts[3];
 u32 net_param_modem_ring_size;
 u32 net_param_buffer_pool_size;
-void *net_tcp_socket_storage;
-void *net_udp_socket_storage;
+TcpTcb *net_tcp_socket_storage;
+UdpControlBlock *net_udp_socket_storage;
 
 static DnsQuery dns_queries[8];
 static DnsPtr dns_ptrs[16];
@@ -318,7 +318,7 @@ u8 *layout_buffers(NetTransportParams *h, u8 *p, u8 *end) {
     for (i = 0; i < lobby_buffer_slot_count; i++, e++) {
         e->active = 0;
         e->size = h->tcp_buffer_size;
-        e->addr = (uaddr)p;
+        e->addr = p;
         p += h->tcp_buffer_size;
         if (p > end) {
             return NULL;
@@ -378,11 +378,11 @@ s32 calc_work_area_size(NetTransportParams *h) {
     return size;
 }
 
-void free_buffer_slot(u32 key) {
+void free_buffer_slot(void *buffer) {
     LobbyBufferSlot *e = lobby_buffer_slots;
     s32 i;
     for (i = 0; i < lobby_buffer_slot_count; i++) {
-        if (e->addr == key) {
+        if (e->addr == buffer) {
             e->active = 0;
             return;
         }
@@ -390,10 +390,10 @@ void free_buffer_slot(u32 key) {
     }
 }
 
-saddr alloc_buffer_slot(s32 size) {
+u8 *alloc_buffer_slot(s32 size) {
     LobbyBufferSlot *e = lobby_buffer_slots;
     s32 i;
-    saddr r = 0;
+    u8 *r = NULL;
     for (i = 0; i < lobby_buffer_slot_count; i++) {
         if (e->active == 0 && e->size >= size) {
             e->active = size;

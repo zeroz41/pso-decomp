@@ -5,6 +5,7 @@
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
 #include "pso/ui/window/TWindowBase.h"
+#include "pso/ui/window/TWindowCallBack.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/network/TLobby.h"
@@ -95,5 +96,5 @@ TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *pare
     this->timer = 0;
     multi_chr_select_transition_instance = this;
     this->statusWindow = new TWindowSubStatusDisp(this->client);
-    this->callback = (TWindowBase *)create_callback_at_zero_vec2(update_transition_anim_if_active);
+    this->callback = create_callback_at_zero_vec2(update_transition_anim_if_active);
 }

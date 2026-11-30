@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/render/RgbaColor.h"
 
 // Cinema letterbox: two bars over the top and bottom of the screen that grow
 // in and fade up, or shrink and fade out, for quest cutscenes.
@@ -31,9 +32,7 @@ public:
     // Bar colour; one word per vertex of draw_polygon_2d.
     union {
         u32 color;
-        struct {
-            u8 r, g, b, a;
-        } rgba;
+        RgbaBytes rgba;
     };
     s32 state;  // State
     Callback on_done;

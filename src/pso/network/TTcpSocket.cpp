@@ -212,14 +212,14 @@ int TTcpSocket::open() {
 	} else {
 		struct at_ip_option connect_option;
 		struct at_ip_addr connect_addr;
-		struct at_ip_addr bind_addr;
+		NetworkAddress bind_addr;
 
 		u32 opt = 1;
 
 		tcp_get_opt(m_sock_fd, 0x2001, &opt);
 
-		bind_addr.type = 4;
-		bind_addr.ip46.ip4 = 0;
+		bind_addr.family = 4;
+		bind_addr.ipv4 = 0;
 
 		tcp_bind(m_sock_fd, &bind_addr, m_src_port);
 

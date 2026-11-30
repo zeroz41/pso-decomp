@@ -15,6 +15,8 @@ extern const s32 player_class_texture_archive_length[19];
 
 // Resets out-of-range appearance fields (name, section, class, parts); returns 0 if any were bad.
 s32 validate_player_visual_record(void *record);
+// Zeroes a width/height pair outside [0, 1); returns 1 if it did.
+s32 reset_invalid_proportions(f32 *proportions);
 
 void chara_making_init_stub(void);
 // The section id a character name hashes to.

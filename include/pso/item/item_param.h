@@ -3,6 +3,8 @@
 
 #include "types.h"
 
-void *get_photon_color_record(int i);
+struct WeaponColorDescriptor;
+
+WeaponColorDescriptor *get_photon_color_record(int i);
 
 #endif

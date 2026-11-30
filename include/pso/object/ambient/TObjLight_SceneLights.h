@@ -27,7 +27,7 @@ void register_actor_light(s32 id, TObjLight *light);
 void restore_scene_lighting(void);
 void select_actor_lighting(TObjBase *obj);
 
-// One area's light setup: lightentry.bin holds one per area (big-endian on disc);
+// One area's light setup: lightentry.bin holds one per area (little-endian on disc);
 // init_map_lights makes it the scene light.
 struct LightEntry {
     Vec direction;          // 0x00: the configured direction, normalised

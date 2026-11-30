@@ -159,12 +159,6 @@ typedef struct SynthSeqInstance {
     SynthSeqSection section[16];
 } SynthSeqInstance;
 
-typedef struct SynthSeqBss {
-    SynthSeqNote seqNote[256];
-    SynthSeqInstance seqInstance[8];
-    u16 seqMIDIPriority[8][16];
-} SynthSeqBss;
-
 extern "C" {
 
 SynthSeqNote seqNote[256];
@@ -756,7 +750,6 @@ void seqKillInstancesByGroupID(u16 sgid) {
 }
 
 void seqSpeed(u32 id, s16 v) {
-    SynthSeqBss *bss = (SynthSeqBss *)seqNote;
     SynthSeqInstance *n;
     u32 key = id & 0x7FFFFFFF;
     s32 h;
@@ -776,25 +769,25 @@ void seqSpeed(u32 id, s16 v) {
     h = -1;
 found:
     if (!(h & 0x80000000)) {
-        bss->seqInstance[h].section[0].speed = v;
-        bss->seqInstance[h].section[1].speed = v;
-        bss->seqInstance[h].section[2].speed = v;
-        bss->seqInstance[h].section[3].speed = v;
-        bss->seqInstance[h].section[4].speed = v;
-        bss->seqInstance[h].section[5].speed = v;
-        bss->seqInstance[h].section[6].speed = v;
-        bss->seqInstance[h].section[7].speed = v;
-        bss->seqInstance[h].section[8].speed = v;
-        bss->seqInstance[h].section[9].speed = v;
-        bss->seqInstance[h].section[10].speed = v;
-        bss->seqInstance[h].section[11].speed = v;
-        bss->seqInstance[h].section[12].speed = v;
-        bss->seqInstance[h].section[13].speed = v;
-        bss->seqInstance[h].section[14].speed = v;
-        bss->seqInstance[h].section[15].speed = v;
+        seqInstance[h].section[0].speed = v;
+        seqInstance[h].section[1].speed = v;
+        seqInstance[h].section[2].speed = v;
+        seqInstance[h].section[3].speed = v;
+        seqInstance[h].section[4].speed = v;
+        seqInstance[h].section[5].speed = v;
+        seqInstance[h].section[6].speed = v;
+        seqInstance[h].section[7].speed = v;
+        seqInstance[h].section[8].speed = v;
+        seqInstance[h].section[9].speed = v;
+        seqInstance[h].section[10].speed = v;
+        seqInstance[h].section[11].speed = v;
+        seqInstance[h].section[12].speed = v;
+        seqInstance[h].section[13].speed = v;
+        seqInstance[h].section[14].speed = v;
+        seqInstance[h].section[15].speed = v;
     } else {
-        bss->seqInstance[h & 0x7FFFFFFF].syncCrossInfo.flags |= 0x20;
-        bss->seqInstance[h & 0x7FFFFFFF].syncCrossInfo.speed2 = v;
+        seqInstance[h & 0x7FFFFFFF].syncCrossInfo.flags |= 0x20;
+        seqInstance[h & 0x7FFFFFFF].syncCrossInfo.speed2 = v;
     }
 }
 
@@ -840,20 +833,19 @@ void seqContinue(s32 seqId) {
 #pragma inline_depth(4)
 #pragma opt_common_subs on
 void seqMute(s32 seqId, s32 mask1, s32 mask2) {
-    SynthSeqBss *bss = (SynthSeqBss *)seqNote;
     seqId = seqGetPrivateIdInline(seqId);
     if (seqId == 0xFFFFFFFF) {
         return;
     }
 
     if ((seqId & 0x80000000) == 0) {
-        bss->seqInstance[seqId].trackMute[0] = mask1;
-        bss->seqInstance[seqId].trackMute[1] = mask2;
+        seqInstance[seqId].trackMute[0] = mask1;
+        seqInstance[seqId].trackMute[1] = mask2;
     } else {
         seqId &= ~0x80000000;
-        bss->seqInstance[seqId].syncCrossInfo.flags |= 0x10;
-        bss->seqInstance[seqId].syncCrossInfo.trackMute2[0] = mask1;
-        bss->seqInstance[seqId].syncCrossInfo.trackMute2[1] = mask2;
+        seqInstance[seqId].syncCrossInfo.flags |= 0x10;
+        seqInstance[seqId].syncCrossInfo.trackMute2[0] = mask1;
+        seqInstance[seqId].syncCrossInfo.trackMute2[1] = mask2;
     }
 }
 #pragma pop
@@ -905,35 +897,35 @@ void seqVolume(u8 volume, u16 time, u32 seqId, u8 mode) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 #pragma opt_common_subs on
-static inline void seqSpeedCrossfade(SynthSeqBss *bss, u32 seqId, u16 speed) {
+static inline void seqSpeedCrossfade(u32 seqId, u16 speed) {
     u32 i;
 
     seqId = seqGetPrivateId(seqId);
     if ((seqId & 0x80000000) == 0) {
         for (i = 0; i < 16; ++i) {
-            bss->seqInstance[seqId].section[i].speed = speed;
+            seqInstance[seqId].section[i].speed = speed;
         }
     } else {
         seqId &= ~0x80000000;
-        bss->seqInstance[seqId].syncCrossInfo.flags |= 0x20;
-        bss->seqInstance[seqId].syncCrossInfo.speed2 = speed;
+        seqInstance[seqId].syncCrossInfo.flags |= 0x20;
+        seqInstance[seqId].syncCrossInfo.speed2 = speed;
     }
 }
 
-static inline void seqMuteCrossfade(SynthSeqBss *bss, u32 seqId, u32 mask1, u32 mask2) {
+static inline void seqMuteCrossfade(u32 seqId, u32 mask1, u32 mask2) {
     seqId = seqGetPrivateId(seqId);
     if (seqId == 0xFFFFFFFF) {
         return;
     }
 
     if ((seqId & 0x80000000) == 0) {
-        bss->seqInstance[seqId].trackMute[0] = mask1;
-        bss->seqInstance[seqId].trackMute[1] = mask2;
+        seqInstance[seqId].trackMute[0] = mask1;
+        seqInstance[seqId].trackMute[1] = mask2;
     } else {
         seqId &= ~0x80000000;
-        bss->seqInstance[seqId].syncCrossInfo.flags |= 0x10;
-        bss->seqInstance[seqId].syncCrossInfo.trackMute2[0] = mask1;
-        bss->seqInstance[seqId].syncCrossInfo.trackMute2[1] = mask2;
+        seqInstance[seqId].syncCrossInfo.flags |= 0x10;
+        seqInstance[seqId].syncCrossInfo.trackMute2[0] = mask1;
+        seqInstance[seqId].syncCrossInfo.trackMute2[1] = mask2;
     }
 }
 
@@ -941,15 +933,14 @@ void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
     SynthPlayPara pp;
     u32 seqId;
     u16 time;
-    SynthSeqBss *bss = (SynthSeqBss *)seqNote;
 
     seqId = seqGetPrivateIdInline(ci->seqId1);
 
     if ((ci->flags & 4) != 0) {
-        bss->seqInstance[seqId].syncCrossInfo = *ci;
-        bss->seqInstance[seqId].syncActive = 1;
-        bss->seqInstance[seqId].syncSeqIdPtr = new_seqId;
-        bss->seqInstance[seqId].syncCrossInfo.flags &= ~4;
+        seqInstance[seqId].syncCrossInfo = *ci;
+        seqInstance[seqId].syncActive = 1;
+        seqInstance[seqId].syncSeqIdPtr = new_seqId;
+        seqInstance[seqId].syncCrossInfo.flags &= ~4;
         *new_seqId = ci->seqId1 | 0x80000000;
         return;
     }
@@ -983,10 +974,10 @@ void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
                 seqContinue(ci->seqId2);
                 seqVolume(ci->vol2, ci->time2, ci->seqId2, 0);
                 if ((ci->flags & 0x10) != 0) {
-                    seqMuteCrossfade(bss, ci->seqId2, ci->trackMute2[0], ci->trackMute2[1]);
+                    seqMuteCrossfade(ci->seqId2, ci->trackMute2[0], ci->trackMute2[1]);
                 }
                 if ((ci->flags & 0x20) != 0) {
-                    seqSpeedCrossfade(bss, ci->seqId2, ci->speed2);
+                    seqSpeedCrossfade(ci->seqId2, ci->speed2);
                 }
             } else {
                 sndSeqContinue(ci->seqId2);
@@ -1023,7 +1014,7 @@ void seqCrossFade(SynthCrossfade *ci, u32 *new_seqId, u8 irq_call) {
             if ((*new_seqId = seqPlaySong(ci->gid2, ci->sid2, ci->arr2, &pp, 1, ci->studio2)) !=
                     0xFFFFFFFF &&
                 (ci->flags & 0x80) != 0) {
-                seqMuteCrossfade(bss, *new_seqId, 0, 0);
+                seqMuteCrossfade(*new_seqId, 0, 0);
             }
         } else {
             if ((*new_seqId = sndSeqPlayEx(ci->gid2, ci->sid2, ci->arr2, &pp, ci->studio2)) !=
@@ -1240,28 +1231,6 @@ static inline u16 HandleStream(SynthSeqStream *stream) {
     return stream->value;
 }
 
-static inline void DoPrgChangeBss(SynthSeqBss *bss, SynthSeqInstance *seq, u8 prg, u8 midi) {
-    bss->seqMIDIPriority[seqCurrentId][midi] = 0xFFFF;
-    if (midi != 9) {
-        prg = seq->normTrans[prg];
-        if (prg == 0xFF) {
-            return;
-        }
-        seq->prgState[midi].macId = seq->normtab[prg].macro;
-        seq->prgState[midi].priority = seq->normtab[prg].prio;
-        seq->prgState[midi].maxVoices = seq->normtab[prg].maxVoices;
-        return;
-    }
-
-    prg = seq->drumTrans[prg];
-    if (prg == 0xFF) {
-        return;
-    }
-    seq->prgState[midi].macId = seq->drumtab[prg].macro;
-    seq->prgState[midi].priority = seq->drumtab[prg].prio;
-    seq->prgState[midi].maxVoices = seq->drumtab[prg].maxVoices;
-}
-
 static inline void FreeNote(SynthSeqNote *n) {
     if (n->next != NULL) {
         n->next->prev = n->prev;
@@ -1279,7 +1248,6 @@ static inline void FreeNote(SynthSeqNote *n) {
 }
 
 SynthSeqEvent *HandleEvent(SynthSeqEvent *event, u8 secIndex, u32 *loopFlag) {
-    SynthSeqBss *bss = (SynthSeqBss *)seqNote;
     SynthSeqPatternState *pa;
     SynthSeqNoteData *pe;
     s32 velocity;
@@ -1308,7 +1276,7 @@ SynthSeqEvent *HandleEvent(SynthSeqEvent *event, u8 secIndex, u32 *loopFlag) {
         pattern->modulation.value = 0;
         pattern->midi = ((u8 *)ARR_PTR(seqCurrent->arrbase, seqCurrent->arrbase->tmTab))[event->trackId];
         if (tEntry->prgChange != 0xff) {
-            DoPrgChangeBss(bss, seqCurrent, tEntry->prgChange, pattern->midi);
+            DoPrgChange(seqCurrent, tEntry->prgChange, pattern->midi);
         }
         if (tEntry->velocity != 0xff) {
             inpSetMidiCtrl(7, pattern->midi, seqCurrentId, tEntry->velocity);
@@ -1325,7 +1293,7 @@ SynthSeqEvent *HandleEvent(SynthSeqEvent *event, u8 secIndex, u32 *loopFlag) {
         if ((key & 0x80) != 0) {
             switch (velocity) {
             case 0:
-                DoPrgChangeBss(bss, seqCurrent, key & 0x7f, midi);
+                DoPrgChange(seqCurrent, key & 0x7f, midi);
                 break;
             case 1:
                 inpSetMidiCtrl(0x82, midi, seqCurrentId, key & 0x7f);
@@ -1342,10 +1310,10 @@ SynthSeqEvent *HandleEvent(SynthSeqEvent *event, u8 secIndex, u32 *loopFlag) {
                     }
                     break;
                 case 0x69:
-                    bss->seqMIDIPriority[seqCurrentId][midi] = key & 0x7f;
+                    seqMIDIPriority[seqCurrentId][midi] = key & 0x7f;
                     break;
                 case 0x6a:
-                    bss->seqMIDIPriority[seqCurrentId][midi] = (key & 0x7f) + 0x80;
+                    seqMIDIPriority[seqCurrentId][midi] = (key & 0x7f) + 0x80;
                     break;
                 case 0x79:
                     inpResetMidiCtrl(midi, seqCurrentId, 0);

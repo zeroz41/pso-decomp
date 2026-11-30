@@ -25,7 +25,7 @@ NJS_TEXLIST title_midashi_texlist = { title_midashi_texnames, 2 };
 const char *ad_title_gc_class_name = "TAdTitleGC";
 
 extern "C" {
-uaddr title_midashi_texlist_current;
+NJS_TEXLIST *title_midashi_texlist_current;
 
 // The title texture helpers. The TU is compiled deferred, so its functions come out backwards:
 // these are written first and land last.
@@ -38,14 +38,14 @@ void load_title_midashi_texture() {
     update_menu_cursor();
     const char *names[5] = { "f512_midashi", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng" };
     NJS_TEXLIST *lists[5] = { &title_midashi_texlist, &title_midashi_texlist_eng, &title_midashi_texlist_eng, &title_midashi_texlist_eng, &title_midashi_texlist_eng };
-    title_midashi_texlist_current = (uaddr)lists[current_language];
+    title_midashi_texlist_current = lists[current_language];
     load_streamed_prs_texture(names[current_language], lists[current_language]);
 }
 
 void free_title_midashi_texture() {
-    if ((u32) title_midashi_texlist_current != 0U) {
-        release_texture_list((NJS_TEXLIST *)title_midashi_texlist_current);
-        title_midashi_texlist_current = 0U;
+    if (title_midashi_texlist_current != NULL) {
+        release_texture_list(title_midashi_texlist_current);
+        title_midashi_texlist_current = NULL;
     }
 }
 
@@ -90,7 +90,7 @@ void TAdTitleGC::run_task() {
 // Per-rect slide-in factor update_title_rects scales the remaining frames by.
 const f32 title_rect_scale_table[8] = { 1.0f, 0.8f, 0.6f, 0.4f, -1.0f, -0.8f, -0.6f, -0.4f };
 
-s32 TAdTitleGC::update_title_rects() {
+void TAdTitleGC::update_title_rects() {
     s32 i;
     for (i = 0; i < 8; i++) {
         rects[i].x0 = (64.0f) - ((f32)(10 - frames) * ((f32)(10 - frames) * title_rect_scale_table[i]));
@@ -98,7 +98,6 @@ s32 TAdTitleGC::update_title_rects() {
         rects[i].x1 = (512.0f) + rects[i].x0;
         rects[i].y1 = (4e+01f) + rects[i].y0;
     }
-    return (saddr)this;
 }
 
 #pragma push
@@ -134,7 +133,7 @@ void TAdTitleGC::render() {
 void TAdTitleGC::draw_title_layer(s32 layer, s32 color) {
     s32 i;
     begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(title_midashi_texlist_current));
+    set_texture_list(title_midashi_texlist_current);
     set_draw_texture_and_color(layer > 0xB, color);
     for (i = 0; i < 8; i++) {
         draw_textured_quad_at_depth(&rects[i].x0, (-1.0f) / -((113.0f) - (f32)i));

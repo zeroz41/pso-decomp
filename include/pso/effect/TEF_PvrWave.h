@@ -12,7 +12,7 @@ struct SceneMaterialRoot;
 class TEF_PvrWave : public TObject {
 public:
     static const char *class_name;
-    TEF_PvrWave(TObject *parent, u8 *image, s32 size, s32 texture_index);
+    TEF_PvrWave(TObject *parent, u8 *image, u8 *displacement_map, s32 texture_index);
     virtual ~TEF_PvrWave();
     virtual void render();
     virtual void run_task();

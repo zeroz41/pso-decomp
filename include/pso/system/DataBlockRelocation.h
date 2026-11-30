@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-uaddr relocate_data_block_pointers(uaddr data, u32 size);
+void *relocate_data_block_pointers(void *data, u32 size);
 
 #endif

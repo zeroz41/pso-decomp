@@ -68,7 +68,7 @@ TChCrTagOccupation *TChCrTagOccupation::create(s32 index) {
 }
 
 void TChCrTagOccupation::create_all() {
-    saddr i;
+    s32 i;
     for (i = 0; i < 3; i++) {
         TChCrTagOccupation::create(i);
     }

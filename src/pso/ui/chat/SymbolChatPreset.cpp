@@ -26,7 +26,7 @@ static const s32 symbol_chat_sound_ids[9] = {
 };
 
 
-    extern int selected_symbol_chat_preset;
+    extern SymbolChatPreset *selected_symbol_chat_preset;
 
 void send_selected_symbol_chat(s32 *preset_index) {
     G_SymbolChat_6x07 packet;
@@ -148,11 +148,11 @@ void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {
     flags = flags | 1;
 }
 
-s32 TWindowSubSymbolChat::count_instance_empty_slots() { return reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance())->count_empty_slots(); }
+s32 TWindowSubSymbolChat::count_instance_empty_slots() { return TWindowSubSymbolChat::get_instance()->count_empty_slots(); }
 
-s32 TWindowSubSymbolChat::update_layout() { return reinterpret_cast<SymbolChatPreset *>(TWindowSubSymbolChat::get_instance())->count_used_slots(); }
+s32 TWindowSubSymbolChat::update_layout() { return TWindowSubSymbolChat::get_instance()->count_used_slots(); }
 
-void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) { selected_symbol_chat_preset = ((saddr)get_symbol_chat_preset(index)); }
+void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) { selected_symbol_chat_preset = get_symbol_chat_preset(index); }
 
 void SymbolChatPreset::update_selected_symbol() {
     if (is_initialized()) {
@@ -234,7 +234,7 @@ void CharacterSaveRecord::load_symbol_chat_data() {
 
 void symbol_chat_on_floor_free_stub(void) {  }
 
-int selected_symbol_chat_preset;
+SymbolChatPreset *selected_symbol_chat_preset;
 unsigned char pending_symbol_chat_count;
 void clear_received_symbol_chat(void) { pending_symbol_chat_count = 0; symbol_chat_receive_buffer.clear_entries(); }
 
@@ -255,7 +255,7 @@ void init_symbol_chat_header(G_SymbolChat_6x07 *cmd) {
     cmd->header.size = sizeof(G_SymbolChat_6x07) / 4;
 }
 
-saddr TWindowSubSymbolChat::get_instance() {  return selected_symbol_chat_preset; }
+SymbolChatPreset *TWindowSubSymbolChat::get_instance() { return selected_symbol_chat_preset; }
 
 int SymbolChatPreset::is_initialized() { return flags & 1; }
 void SymbolChatPreset::bswap_entry() { bswap_32(&flags); payload.byteswap_entry(); }

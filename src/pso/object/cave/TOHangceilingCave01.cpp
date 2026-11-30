@@ -287,7 +287,7 @@ void TOHangceilingCaveBase::hit_touching_players() {
     do {
         player = get_player_by_client_id(i);
         if (player != NULL && !has_hit_player(player)) {
-            if (player->get_floor() == get_current_floor() && check_actor_body_contact(player, 100.0f) != 0) {
+            if (player->get_floor() == get_current_floor() && check_actor_body_contact(player, 100.0f) != NULL) {
                 DirectAttackPayload attack;
                 attack.kind = 0;
                 attack.power = calc_damage(damage);

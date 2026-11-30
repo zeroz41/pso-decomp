@@ -366,7 +366,7 @@ void TBoss6Type2::drop_rocks_before_timer_end() { if (state_timer == 4) { drop_r
 void TBoss6Type2::update_iai() {
     s32 sound;
     s32 n;
-    saddr idx;
+    s32 idx;
     s32 grp;
     static s32 swing_sound_time = (s32)(10.0f / boss6_type2_iai_speed - 10.0f);
     if (state_timer == state_duration - swing_sound_time) {

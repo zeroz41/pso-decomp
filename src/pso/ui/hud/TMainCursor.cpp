@@ -69,8 +69,6 @@ extern const char *lockon_list_clear_task_name;
 
 
 extern "C" {
-extern const f32 cursor_float_zero;
-
 extern const char *lock_on_start_task_name;
 }
 
@@ -134,8 +132,6 @@ NJS_OBJECT *TLockOnCursor::target_cursor_model;
 
 NJS_OBJECT *main_cursor_model;
 void reset_target_part_entry(LockOnTargetPart *);
-
-extern const f32 lock_on_max_target_dist;
 
 
 // TMainCursor and TLockOnCursor are one translation unit: their vtables and the lock-on tasks' sit
@@ -1255,13 +1251,13 @@ s32 TMainCursor::is_unpickable_item_target() {
 
 
 void render_marker(TMainCursor *main_cursor) {
-    s32 offset;
+    Vec offset;
     f32 y;
 
     begin_effect_render();
     y = main_cursor->height;
     push_matrix();
-    offset_point_toward_camera(&main_cursor->position, (Vec *)&offset, main_cursor->size);
+    offset_point_toward_camera(&main_cursor->position, &offset, main_cursor->size);
     translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();

@@ -27,11 +27,11 @@ TTextureWave::~TTextureWave() {
     safe_free(this->output);
 }
 
-void TTextureWave::init_image_buffer(u8 *image, s32 displacement) {
+void TTextureWave::init_image_buffer(u8 *image, u8 *displacement_map) {
     GvrTexture *header;
 
     this->image_data = (GvrTexture *)image;
-    this->displacement = displacement;
+    this->displacement_map = displacement_map;
     this->width = (s32)this->image_data->width;
     this->height = (s32)this->image_data->height;
     header = this->image_data;
@@ -50,7 +50,7 @@ TTextureWave::TTextureWave(NJS_TEXLIST *list) {
     phase = 0;
     image_data = 0;
     output = NULL;
-    displacement = 0;
+    displacement_map = NULL;
     height = 0;
     width = 0;
     texture_list = list;

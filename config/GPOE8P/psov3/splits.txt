@@ -1437,7 +1437,7 @@ pso/enemy/flower/TObjEneRe2FlowerStates.cpp:
 	.sdata2     start:0x805D9FC8 end:0x805DA000
 
 pso/enemy/flower/FlowerRe2Data.cpp:
-	.rodata     start:0x8043BA68 end:0x8043BBD0
+	.rodata     start:0x8043BA68 end:0x8043BBCC
 
 pso/enemy/flower/TObjEneRe2Flower.cpp:
 	.text       start:0x800C3088 end:0x800C45AC
@@ -2187,7 +2187,7 @@ pso/item/TItemTimerEvent.cpp:
 	.sdata2     start:0x805DAC78 end:0x805DAC84
 
 pso/weapon/WeaponAttackActionData.cpp:
-	.rodata     start:0x8043E828 end:0x8043E858
+	.rodata     start:0x8043E828 end:0x8043E854
 
 pso/weapon/WeaponSpecialSelection.cpp:
 	.text       start:0x8011E248 end:0x8011E2AC
@@ -4758,17 +4758,10 @@ pso/quest/TQuestBgmCtrl.cpp:
 	.sdata      start:0x805D35C8 end:0x805D35D0
 	.sbss       start:0x805D5E60 end:0x805D5E70
 
-pso/quest/QuestOpcodeTables.cpp:
-	.rodata     start:0x804499A8 end:0x80449A38
-	.data       start:0x804C69D0 end:0x804C81D8
-
-pso/quest/QuestOpcodeHandlersData.cpp:
-	.rodata     start:0x80449A38 end:0x80449A40
-
 pso/quest/QuestOpcodeHandlers.cpp:
 	.text       start:0x801E6544 end:0x801F3774
-	.rodata     start:0x80449A40 end:0x80449CD8
-	.data       start:0x804C81D8 end:0x804C8230
+	.rodata     start:0x804499A8 end:0x80449CD8
+	.data       start:0x804C69D0 end:0x804C8230
 	.bss        start:0x80512220 end:0x80512790
 	.sbss       start:0x805D5E70 end:0x805D5EE0
 	.sdata2     start:0x805DC4A0 end:0x805DC4E0
@@ -4792,14 +4785,10 @@ pso/quest/QuestStoryFlags.cpp:
 	.rodata     start:0x80449D48 end:0x80449D60
 	.bss        start:0x805127F8 end:0x805129F8
 
-pso/quest/AreaDialogueScripts.cpp:
-	.rodata     start:0x80449D60 end:0x8044A5D0
-	.data       start:0x804C8230 end:0x804C8410
-
 pso/quest/TQuestThread.cpp:
 	.text       start:0x801F49BC end:0x801F6554
-	.rodata     start:0x8044A5D0 end:0x8044A648
-	.data       start:0x804C8410 end:0x804C8690
+	.rodata     start:0x80449D60 end:0x8044A648
+	.data       start:0x804C8230 end:0x804C8690
 	.bss        start:0x805129F8 end:0x80512B28
 	.sdata      start:0x805D35D0 end:0x805D35E8
 	.sbss       start:0x805D5EE8 end:0x805D5F00
@@ -5340,10 +5329,8 @@ pso/technique/TTecGrants.cpp:
 	.sdata2     start:0x805DC840 end:0x805DC858
 
 pso/technique/TechniqueRingwaveList.cpp:
-	.data       start:0x804CC8C8 end:0x804CC940
-
-pso/technique/TechniqueRingwaveNames.cpp:
 	.rodata     start:0x8044D5D0 end:0x8044D644
+	.data       start:0x804CC8C8 end:0x804CC940
 
 pso/technique/TTecIceCharge.cpp:
 	.text       start:0x802333D4 end:0x8023355C

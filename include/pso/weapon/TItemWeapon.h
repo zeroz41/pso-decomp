@@ -3,6 +3,7 @@
 #include "types.h"
 #include <stddef.h>
 #include "pso/item/TItemEquipBase.h"
+#include "pso/item/item_pmt.h"
 #include "pso/weapon/WeaponEffectDescriptor.h"
 #include <dolphin/mtx/GeoTypes.h>
 
@@ -15,34 +16,10 @@ struct TObjPlayer;
 
 struct WeaponMotionRecord { u32 unknown; u32 frame_count; };
 
-// A weapon's item parameter record (lookup_item_pmt_record).
-struct WeaponParams {
-    u8 pad_0[0x8];
-    u16 class_flags;               // the classes that can equip it (check_class_equip_permission)
-    u16 atp_min;
-    u16 atp_max;
-    u16 atp_required;              // the ATP, MST and ATA a player needs to equip it
-    u16 mst_required;
-    u16 ata_required;
-    u16 mst;                       // MST the equipped weapon adds
-    u8 max_grind;
-    u8 photon_color;               // signed; -1: no photon colour
-    u8 special;                    // the weapon's fixed special, 0 for none
-    u8 ata;                        // ATA the equipped weapon adds
-    u8 pad_1a;
-    u8 gun_point_joint;            // where shots start
-    u8 trail_joints[4];            // start and end joints of trails 0 and 1
-    u8 color_node;                 // model node drawn in the photon colour
-    u8 effect_nodes[3];            // model nodes apply_weapon_node_material draws with the effect render
-    u8 pad_24[0x26 - 0x24];
-    u8 technique_boost;            // get_shield_pmt_entry index of the technique boosts
-    u8 flags;                      // 1, 2, 4: effect flag 0x20, weapon flags 0x40000, 0x80000
-};
-
 struct TItemWeapon;
 
 // hit_callback: (task layer, weapon, target, extra).
-typedef s32 (*WeaponHitCallback)(s32 layer, void *weapon, u16 target, s32 extra);
+typedef s32 (*WeaponHitCallback)(TObject *layer, void *weapon, u16 target, s32 extra);
 // impact_callback: (task layer, weapon, shot start, wall hit point).
 typedef void (*WeaponImpactCallback)(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 // shot_callback: draws a shot from origin to end over frames.
@@ -54,7 +31,7 @@ typedef TItemShoot *(*WeaponShotCallback)(TItemWeapon *weapon, const Vec *origin
 struct TItemWeapon : public TItemEquipBase {
     TItemWeapon(TObject *parent, u8 *item);
     virtual ~TItemWeapon();
-    saddr get_tp();
+    s32 get_tp();
     void update_active_game_effect();
     void launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale);
     void fill_status_info(AttackColParams *params);
@@ -214,6 +191,11 @@ void reset_model_node_counter(void);
 // The model node the weapon draw callback is at (counted by increment_model_node_counter).
 int get_model_node_counter(void);
 
-struct SRankModelIds { s32 a; s32 b; s32 c; u16 d; u8 e; };
+// An S-rank weapon's model id for each of its motion types.
+struct SRankModelIds { u8 models[15]; };
+extern const SRankModelIds srank_weapon_model_ids;
+// The direction and colour of the light a weapon casts.
+extern Vec weapon_light_direction;
+extern NJS_ARGB weapon_light_color;
 
 #endif

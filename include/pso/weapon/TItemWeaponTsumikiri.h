@@ -11,7 +11,7 @@ public:
     TItemWeaponTsumikiri(TObject *parent, u8 *item);
     virtual ~TItemWeaponTsumikiri();
     virtual void activate_effect(s32);
-    void spawn_pg_effect(const Vec *origin, saddr item, f32 radius);
+    void spawn_pg_effect(const Vec *origin, s32 item, f32 radius);
     virtual void emit_marker_effects();
     f32 effect_radius;
 };

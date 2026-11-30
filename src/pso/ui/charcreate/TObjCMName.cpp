@@ -1522,7 +1522,7 @@ void TObjCMHairMenu::render() {
         pts[1].y *= scale;
         pts[2].y *= scale;
         pts[3].y *= scale;
-        color.c[3] = 255.0f * t;
+        color.c.a = 255.0f * t;
         copy_u32(&cols[0].color, copy_u32(&cols[1].color,
             copy_u32(&cols[2].color, copy_u32(&cols[3].color, &color.rgba))));
         for (s32 i = 0; i < 3; i++) {
@@ -1543,7 +1543,7 @@ void TObjCMHairMenu::render() {
                     pts[j].y = scale * hair_bar_corners[j].y + i * step;
                 }
                 HairBarColor bar_color = hair_bar_colors[i];
-                bar_color.c[3] = 255.0f * t;
+                bar_color.c.a = 255.0f * t;
                 copy_u32(&cols[0].color, copy_u32(&cols[1].color,
                     copy_u32(&cols[2].color, copy_u32(&cols[3].color, &bar_color.rgba))));
                 draw_polygon_2d(&list, 4, 6, -2.4375f);

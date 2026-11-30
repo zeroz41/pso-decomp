@@ -95,9 +95,6 @@ s32 battle_ctrl_default_value;
 f32 battle_enemy_take_damage_score;
 f32 battle_meseta_score;
 
-
-void play_duel_result_stream(const char *file, saddr duration);
-
 // "TPlayerBattleCtrl" opens the unit's .rodata, ahead of the pairs below.
 f32 battle_player_give_damage_score = 0.05f;
 f32 battle_player_take_damage_score = 0.02f;
@@ -736,12 +733,12 @@ void free_char_slots(void) {
     }
 }
 
-void init_battle_ctrl(BattleRules *config, saddr src) {
+void init_battle_ctrl(BattleRules *config, const char *src) {
     if (battle_mode_data_ptr == NULL) {
         battle_mode_data_ptr = new TPlayerBattleCtrl(tl_00);
     }
     if (battle_mode_data_ptr != NULL) {
-        strncpy(battle_mode_data_ptr->intro_text, (const char *)src, 0x200);
+        strncpy(battle_mode_data_ptr->intro_text, src, 0x200);
         battle_config_ptr = config;
     }
 }
@@ -970,7 +967,7 @@ void record_local_battle_placement(void *battle_ctrl) {
     save_active_character_to_card();
 }
 
-void play_duel_result_stream(const char *file, saddr duration) {
+void play_duel_result_stream(const char *file, s32 duration) {
     play_cue_stream_file(file);
     show_duel_result_window(-50, duration);
 }

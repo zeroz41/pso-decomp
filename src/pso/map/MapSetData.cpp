@@ -30,6 +30,7 @@
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/map/FloorArea.h"
 
 
 EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 delete_storage) {
@@ -179,9 +180,8 @@ void pick_random_entry(EnemySetRecord *out) {
     out->placement.rotation[2] = e.f;
 }
 
-void *bsearch_record(void *records, int n, int key) {
-    u8 *arr = (u8 *)records;
-    u8 *e;
+AppendRecord *bsearch_record(AppendRecord *records, int n, int key) {
+    AppendRecord *e;
     AppendRecord t;
     s32 lo;
     s32 hi;
@@ -190,7 +190,7 @@ void *bsearch_record(void *records, int n, int key) {
     lo = 0;
     while (lo < hi) {
         mid = (lo + hi) / 2;
-        ((TLobby *)(&t))->copy_record_entry((saddr)(arr + mid * 32));
+        t.copy_record_entry(&records[mid]);
         bswap_item_data_record(&t);
         if (t.h[2] < key) {
             lo = mid + 1;
@@ -198,11 +198,11 @@ void *bsearch_record(void *records, int n, int key) {
             hi = mid;
         }
     }
-    e = arr + lo * 32;
-    ((TLobby *)(&t))->copy_record_entry((saddr)e);
+    e = &records[lo];
+    t.copy_record_entry(e);
     bswap_item_data_record(&t);
     if (t.h[2] == key) {
-        return (AppendRecord *)e;
+        return e;
     }
     return NULL;
 }
@@ -211,7 +211,7 @@ void lookup_item_data_record(EnemySetRecord *out, s32 key) {
     ItemDataTableHeader hdr = *(ItemDataTableHeader *)item_data_table_buffer;
     AppendRecord *p;
     bswap_table_header(&hdr);
-    p = (AppendRecord *)bsearch_record((item_data_table_buffer + hdr.record_offset), hdr.record_count, key);
+    p = bsearch_record((AppendRecord *)(item_data_table_buffer + hdr.record_offset), hdr.record_count, key);
     if (p != NULL) {
         AppendRecord r = *p;
         bswap_item_data_record(&r);
@@ -468,7 +468,7 @@ void TLobby::free_boss4rock() {
     item_drop_rng = 0;
 }
 
-saddr item_drop_server_seed;
+u32 item_drop_server_seed;
 s32 lbl_805D60D4;
 s32 map_set_data_handle_a;
 s32 map_set_data_handle_b;
@@ -554,16 +554,14 @@ void bswap_item_data_record(AppendRecord *record) {
 #pragma auto_inline off
 #pragma dont_inline off
 
-void TLobby::copy_record_entry(saddr src) {
-    AppendRecord *dst = (AppendRecord *)this;
-    AppendRecord *from = (AppendRecord *)src;
-    __memcpy(dst->f, from->f, sizeof(dst->f));
-    dst->h[0] = from->h[0];
-    dst->h[1] = from->h[1];
-    dst->h[2] = from->h[2];
-    dst->h[3] = from->h[3];
-    dst->h[4] = from->h[4];
-    dst->h[5] = from->h[5];
+void AppendRecord::copy_record_entry(const AppendRecord *src) {
+    __memcpy(f, src->f, sizeof(f));
+    h[0] = src->h[0];
+    h[1] = src->h[1];
+    h[2] = src->h[2];
+    h[3] = src->h[3];
+    h[4] = src->h[4];
+    h[5] = src->h[5];
 }
 
 void bswap_table_header(ItemDataTableHeader *header) {
@@ -661,7 +659,7 @@ s32 load_object_set_file(s32 idx, const char *filename) {
     FloorObjectSetRow *p;
     s32 n;
     s32 i;
-    saddr floor;
+    s32 area;
     replace_file_extension(name.s, (char *)filename, "o.dat");
     size = read_disc_file(name.s, map_set_file_buffer);
     if (size < 0) {
@@ -676,8 +674,8 @@ s32 load_object_set_file(s32 idx, const char *filename) {
         swap_object_row_endian(p);
         p->flags = 0;
     }
-    floor = get_floor_area(idx);
-    assign_object_ids(object_set_rows(), n, floor);
+    area = get_floor_area(idx);
+    assign_object_ids(object_set_rows(), n, area);
     TLobby::load_object_set_entries(idx, map_set_file_buffer, size);
     return 1;
 }
@@ -803,7 +801,7 @@ int TLobby::init_sub_state() { return clear_record_flags_b(); }
 
 
 
-s32 load_area_object_set(s32 floor, saddr lobby, s32 terrain, s32 entities) {
+s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     char name[0x20];
     MapSetVariant *subs;
     MapSetEntry *items;
@@ -812,8 +810,8 @@ s32 load_area_object_set(s32 floor, saddr lobby, s32 terrain, s32 entities) {
     FloorObjectSetRow *r;
     s32 n;
     s32 i;
-    subs = map_set_areas[lobby].variants;
-    if (subs == NULL || map_set_areas[lobby].count - 1 < terrain) {
+    subs = map_set_areas[area].variants;
+    if (subs == NULL || map_set_areas[area].count - 1 < terrain) {
         file_debug_printf("NOT FOUND SET");
         return 0;
     }
@@ -823,7 +821,7 @@ s32 load_area_object_set(s32 floor, saddr lobby, s32 terrain, s32 entities) {
         return 0;
     }
     filename = items[entities].object_set_name;
-    if (lobby == 0 || lobby == 0x12) {
+    if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         switch (get_game_play_mode()) {
         case 0:
             replace_file_extension(name, (char *)filename, "o.dat");
@@ -851,7 +849,7 @@ s32 load_area_object_set(s32 floor, saddr lobby, s32 terrain, s32 entities) {
         swap_object_row_endian(r);
         r->flags = 0;
     }
-    assign_object_ids(object_set_rows(), n, lobby);
+    assign_object_ids(object_set_rows(), n, area);
     TLobby::load_object_set_entries(floor, map_set_file_buffer, len);
     return 1;
 }
@@ -1015,7 +1013,7 @@ FloorObjectSetRow *get_active_floor_object_rows(s32) { return get_loaded_object_
 
 s32 TLobby::init_floor_enemy_count(s32 floor, u8 *source, s32 size) {
     if (init_quest_floor_enemies(floor, (EnemySetRecord *)source, size) == 1) {
-        floor_enemy_set_counts[floor] = size / 72U;
+        floor_enemy_set_counts[floor] = size / sizeof(EnemySetRecord);
         return 1;
     }
     floor_enemy_set_counts[floor] = -1;
@@ -1024,7 +1022,7 @@ s32 TLobby::init_floor_enemy_count(s32 floor, u8 *source, s32 size) {
 
 s32 TLobby::load_object_set_entries(s32 floor, u8 *rows, s32 byte_size) {
     if (TLobby::load_floor_enemy_group_entries(floor, (FloorObjectSetRow *)rows, byte_size) == 1) {
-        floor_object_set_counts[floor] = byte_size / 68U;
+        floor_object_set_counts[floor] = byte_size / sizeof(FloorObjectSetRow);
         return 1;
     }
     floor_object_set_counts[floor] = -1;

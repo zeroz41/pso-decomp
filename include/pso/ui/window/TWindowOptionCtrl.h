@@ -62,7 +62,8 @@ struct TWindowOptionCtrl : public TObject {
     TWindowMenu *create_menu();
     virtual void render();
     virtual void run_task();
-    static saddr get_chr_select_base_plus_1154c();
+    // The password saved in the character file (shown under the saved serial and access key).
+    static const char *get_saved_password();
     static const NJS_POINT2 *get_option_entry(int a0);
 };
 

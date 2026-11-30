@@ -266,7 +266,7 @@ __declspec(section ".sdata") extern AppearanceClassTag boss6_type2_appear_name_t
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     s32 v;
     BmlResource *archive;
-    saddr i;
+    s32 i;
     m_name = boss6_type2_appear_name_tag.value;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();

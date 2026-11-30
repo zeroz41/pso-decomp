@@ -94,12 +94,12 @@ const char *TPlayerBattleCtrl4P::english_messages[7] = {
 
 const char *TPlayerBattleCtrl4P::class_name = "TPlayerBattleCtrl4P";
 
-void TPlayerBattleCtrl4P::init_instance_with_text(BattleRules *rules, saddr text) {
+void TPlayerBattleCtrl4P::init_instance_with_text(BattleRules *rules, const char *text) {
     if (instance == NULL) {
         new TPlayerBattleCtrl4P(tl_00);
     }
     if (instance != NULL) {
-        strncpy(instance->intro_text, (const char *)text, 0x200);
+        strncpy(instance->intro_text, text, 0x200);
         instance->rule_data = rules;
     }
 }
@@ -146,7 +146,7 @@ void TPlayerBattleCtrl4P::run_task() {
     (this->*tbl[phase])();
 }
 
-void TPlayerBattleCtrl4P::initialize_battle() { init_battle(); set_split_screen_battle_phase((saddr)(1)); }
+void TPlayerBattleCtrl4P::initialize_battle() { init_battle(); set_split_screen_battle_phase(1); }
 
 void TPlayerBattleCtrl4P::update_intro_phase() {
     static BattleAction tbl[9] = { &TPlayerBattleCtrl4P::open_intro_window, &TPlayerBattleCtrl4P::show_intro_text, &TPlayerBattleCtrl4P::wait_for_intro_text, &TPlayerBattleCtrl4P::show_team_matchup, &TPlayerBattleCtrl4P::wait_for_team_matchup, &TPlayerBattleCtrl4P::begin_ready_wait, &TPlayerBattleCtrl4P::update_ready_wait, &TPlayerBattleCtrl4P::wait_for_start_countdown, &TPlayerBattleCtrl4P::close_intro_and_start_battle };
@@ -656,12 +656,12 @@ void TPlayerBattleCtrl4P::destroy_dead_spots(TObject *parent) {
 
 void TPlayerBattleCtrl4P::update_all_players() {
     s32 i;
-    uaddr p;
+    TObjPlayer *p;
 
     i = 0;
     do {
-        if ((p = (uaddr)get_player_by_client_id(i)) != 0U) {
-            ((TObjPlayer *)p)->release_attached_resource();
+        if ((p = get_player_by_client_id(i)) != NULL) {
+            p->release_attached_resource();
         }
         i += 1;
     } while (i < 4);
@@ -714,7 +714,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
     lobby_rule_settings.set_lives((u8)rule_data->lives);
     lobby_rule_settings.set_max_tech_level((u8)rule_data->max_tech_level);
     lobby_rule_settings.set_char_level((s16)rule_data->char_level);
-    lobby_rule_settings.set_time_limit((saddr)rule_data->time_limit);
+    lobby_rule_settings.set_time_limit(rule_data->time_limit);
     lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
     flag = 0;
     if ((((s32) rule_data->is_teams) == 1) && (TLobby::get_game_mode() == 4))
@@ -774,7 +774,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
 #pragma pop
 
 void TPlayerBattleCtrl4P::hold_player(u16 client_id, s32 hold_input) {
-    uaddr id;
+    s32 id;
     TObjPlayer *player;
 
     id = client_id;
@@ -1048,7 +1048,7 @@ void TPlayerBattleCtrl4P::record_results() {
 
 void TPlayerBattleCtrl4P::reset_score_counters() { this->timed_event_state = 0; battle_team_report_count = 0; }
 
-void TPlayerBattleCtrl4P::notify_lobby(const char *file, saddr duration) {
+void TPlayerBattleCtrl4P::notify_lobby(const char *file, s32 duration) {
     play_cue_stream_file(file);
     show_duel_result_window(-50, duration);
 }

@@ -53,8 +53,8 @@ void TObjVoloptPillar::spawn_debris_chips() {
 
 static NJS_OBJECT *volopt_pillar_model;
 static NJS_OBJECT *volopt_pillar_base_model;
-static s32 volopt_pillar_textures;
-static s32 volopt_pillar_base_textures;
+static NJS_TEXLIST *volopt_pillar_textures;
+static NJS_TEXLIST *volopt_pillar_base_textures;
 
 static CollisionBody volopt_pillar_collision_body[1] = {
     {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8005},
@@ -67,12 +67,12 @@ void TObjVoloptPillar::render() {
         toggle_particle_effect();
         push_matrix();
         post_translate_matrix(&position.x);
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(volopt_pillar_textures));
+        set_texture_list(volopt_pillar_textures);
         draw_chunk_object(volopt_pillar_model);
         pop_matrix();
         push_matrix();
         translate_matrix(0, position.x, start_y, position.z);
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(volopt_pillar_base_textures));
+        set_texture_list(volopt_pillar_base_textures);
         draw_chunk_object(volopt_pillar_base_model);
         pop_matrix();
         restore_scene_lighting();
@@ -164,9 +164,9 @@ void TObjVoloptPillar::run_task() {
 
 void TObjVoloptPillar::cache_target_values() {
     volopt_pillar_model = boss3_volopt_resources->models[0x17].model;
-    volopt_pillar_textures = (saddr)boss3_volopt_resources->models[0x17].texlist;
+    volopt_pillar_textures = boss3_volopt_resources->models[0x17].texlist;
     volopt_pillar_base_model = boss3_volopt_resources->models[0x15].model;
-    volopt_pillar_base_textures = (saddr)boss3_volopt_resources->models[0x15].texlist;
+    volopt_pillar_base_textures = boss3_volopt_resources->models[0x15].texlist;
 }
 
 TObjVoloptPillar::~TObjVoloptPillar() {

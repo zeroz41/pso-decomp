@@ -603,41 +603,41 @@ void TWindowCtrl::append_client_message(s32 client, const char *text, s32 mode) 
 }
 
 
-void TWindowCtrl::create_level_up_window(const PlayerLevelStats *stats, saddr client) {
+void TWindowCtrl::create_level_up_window(const PlayerLevelStats *stats, s32 client) {
     new TWindowSetLevelUp(tl_07, stats, client);
 }
 
-int TWindowCtrl::open_default(u16 id, const char *text) { return TWindowCtrl::open(id, text, 15); }
+TWindowFukidasi *TWindowCtrl::open_default(u16 id, const char *text) { return TWindowCtrl::open(id, text, 15); }
 
 
-saddr TWindowCtrl::open(u16 id, const char *text, s32 flags) {
-    saddr balloon;
+TWindowFukidasi *TWindowCtrl::open(u16 id, const char *text, s32 flags) {
+    TWindowFukidasi *balloon;
 
     if (instance == NULL) {
-        return 0;
+        return NULL;
     }
     if (flags & 0x40) {
         post_chat_log_message(id, text);
     }
-    balloon = (saddr)instance->show_chat_balloon(id, flags, text, static_cast<s32>(local_client_id));
-    if (balloon == 0) {
-        return 0;
+    balloon = instance->show_chat_balloon(id, flags, text, static_cast<s32>(local_client_id));
+    if (balloon == NULL) {
+        return NULL;
     }
-    ((TWindowFukidasi *)balloon)->set_text(text, flags);
+    balloon->set_text(text, flags);
     return balloon;
 }
 
 
-s32 TWindowCtrl::open_balloon(u16 player, u8 *text, s32 flags, s32 client) {
-    saddr balloon;
-    if (instance == 0U) {
-        return 0;
+TWindowFukidasi *TWindowCtrl::open_balloon(u16 player, u8 *text, s32 flags, s32 client) {
+    TWindowFukidasi *balloon;
+    if (instance == NULL) {
+        return NULL;
     }
-    balloon = reinterpret_cast<saddr>(instance->acquire_balloon_slot(player, flags, client));
-    if (balloon == 0) {
-        return 0;
+    balloon = instance->acquire_balloon_slot(player, flags, client);
+    if (balloon == NULL) {
+        return NULL;
     }
-    ((TWindowFukidasi *)balloon)->open((u32 *)text, flags);
+    balloon->open((u32 *)text, flags);
     return balloon;
 }
 
@@ -835,7 +835,7 @@ void TWindowCtrl::suppress_slot(s32 local_client_id) {
 }
 
 void TWindowCtrl::unsuppress_all_slots() {
-    saddr i;
+    s32 i;
 
     i = 0;
     do {
@@ -845,7 +845,7 @@ void TWindowCtrl::unsuppress_all_slots() {
 }
 
 void TWindowCtrl::suppress_all_slots() {
-    saddr i;
+    s32 i;
 
     i = 0;
     do {

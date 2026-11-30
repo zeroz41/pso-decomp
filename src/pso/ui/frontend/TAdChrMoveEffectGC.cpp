@@ -17,7 +17,7 @@ const f32 chr_move_effect_pos_table[7][2] = {
     { 28.0f, 182.0f }, { 28.0f, 225.0f }, { 28.0f, 268.0f },
     { 434.0f, 182.0f }, { 434.0f, 225.0f }, { 434.0f, 268.0f }, { 434.0f, 311.0f },
 };
-const u8 chr_move_effect_color_table[2][4] = { { 0x25, 0x76, 0x68, 0xFF }, { 0x25, 0x76, 0x30, 0xFF } };
+const u32 chr_move_effect_color_table[2] = { 0x257668FF, 0x257630FF };
 const f32 chr_move_effect_size[2] = { 180.0f, 38.0f };
 const char *TAdChrMoveEffectGC::class_name = "TAdChrMoveEffectGC";
 
@@ -33,33 +33,31 @@ void TAdChrMoveEffectGC::draw_entries() {
     NJS_POINT2 pos[4];
     NJS_POINT2COL desc;
     NJS_COLOR col[4];
-    ChrMoveEffectSlot *e;
     s32 i;
-    u8 *src;
+    RgbaBytes *src;
     if (this->active != 0) {
         for (i = 0; i < 16; i++) {
-            e = (ChrMoveEffectSlot *)((u8 *)this + i * 0x38);
-            if (e->entry.flags & 1) {
+            if (this->entries[i].flags & 1) {
                 desc.p = pos;
                 desc.col = col;
                 desc.tex = NULL;
                 desc.num = 4;
-                copy_vec2(pos, &e->entry.current);
-                src = e->entry.current_color;
+                copy_vec2(pos, &this->entries[i].current);
+                src = &this->entries[i].current_color;
                 copy4(&desc.col[0].color, src);
-                reinterpret_cast<u8 *>(&desc.col[0].color)[3] = e->entry.alpha;
-                desc.p[1].x = e->entry.current.x;
-                desc.p[1].y = e->entry.current.y + e->entry.size.y;
+                reinterpret_cast<RgbaColor *>(&desc.col[0])->rgba.a = this->entries[i].alpha;
+                desc.p[1].x = this->entries[i].current.x;
+                desc.p[1].y = this->entries[i].current.y + this->entries[i].size.y;
                 copy4(&desc.col[1].color, src);
-                reinterpret_cast<u8 *>(&desc.col[1].color)[3] = e->entry.alpha;
-                desc.p[2].x = e->entry.current.x + e->entry.size.x;
-                desc.p[2].y = e->entry.current.y + e->entry.size.y;
+                reinterpret_cast<RgbaColor *>(&desc.col[1])->rgba.a = this->entries[i].alpha;
+                desc.p[2].x = this->entries[i].current.x + this->entries[i].size.x;
+                desc.p[2].y = this->entries[i].current.y + this->entries[i].size.y;
                 copy4(&desc.col[2].color, src);
-                reinterpret_cast<u8 *>(&desc.col[2].color)[3] = e->entry.alpha;
-                desc.p[3].x = e->entry.current.x + e->entry.size.x;
-                desc.p[3].y = e->entry.current.y;
+                reinterpret_cast<RgbaColor *>(&desc.col[2])->rgba.a = this->entries[i].alpha;
+                desc.p[3].x = this->entries[i].current.x + this->entries[i].size.x;
+                desc.p[3].y = this->entries[i].current.y;
                 copy4(&desc.col[3].color, src);
-                reinterpret_cast<u8 *>(&desc.col[3].color)[3] = e->entry.alpha;
+                reinterpret_cast<RgbaColor *>(&desc.col[3])->rgba.a = this->entries[i].alpha;
                 draw_polygon_2d(&desc, 4, 7, 1e-05f * (f32)i + (-1.01f));
             }
         }
@@ -76,16 +74,14 @@ TAdChrMoveEffectGC *chr_move_effect_instance;
 void TAdChrMoveEffectGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_entries(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
 
 void TAdChrMoveEffectGC::reset_effect_entries() {
-    ChrMoveEffectSlot *e;
     s32 i;
     this->step = 0;
     for (i = 0; i < 16; i++) {
-        e = (ChrMoveEffectSlot *)((u8 *)this + i * 0x38);
-        copy_vec2(&e->entry.current, &e->entry.start);
-        copy4(e->entry.current_color, e->entry.start_color);
-        e->entry.alpha = e->entry.start_color[3];
-        e->entry.flags = 0;
-        e->entry.frame = 0;
+        copy_vec2(&this->entries[i].current, &this->entries[i].start);
+        copy4(&this->entries[i].current_color, &this->entries[i].start_color);
+        this->entries[i].alpha = this->entries[i].start_color.a;
+        this->entries[i].flags = 0;
+        this->entries[i].frame = 0;
     }
 }
 
@@ -101,8 +97,8 @@ void TAdChrMoveEffectGC::setup_move_effect_params(s32 from_index, s32 to_index) 
     ChrMoveEffectParams p;
     copy_vec2(&p.start, (void *)&chr_move_effect_pos_table[from_index]);
     copy_vec2(&p.end, (void *)&chr_move_effect_pos_table[to_index]);
-    copy4(p.start_color, (from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
-    copy4(p.end_color, (to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
+    copy4(&p.start_color, (from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
+    copy4(&p.end_color, (to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
     copy_vec2(&p.size, (void *)chr_move_effect_size);
     start_move_effect(&p);
 }
@@ -158,25 +154,25 @@ void TAdChrMoveEffectGC::run_task() {
                 vy = -dy / 30.0f * (f32)this->entries[i].frame + dy;
                 if (this->entries[i].frame == 0) {
                     copy_vec2((&this->entries[i].current), &this->entries[i].start);
-                    copy4(this->entries[i].current_color, this->entries[i].start_color);
+                    copy4(&this->entries[i].current_color, &this->entries[i].start_color);
                 } else {
                     this->entries[i].current.x += vx;
                     this->entries[i].current.y += vy;
-                    c3 = (f32)(this->entries[i].end_color[3] - this->entries[i].start_color[3]) / 30.0f;
-                    c0 = (f32)(this->entries[i].end_color[0] - this->entries[i].start_color[0]) / 30.0f;
-                    c1 = (f32)(this->entries[i].end_color[1] - this->entries[i].start_color[1]) / 30.0f;
-                    c2 = (f32)(this->entries[i].end_color[2] - this->entries[i].start_color[2]) / 30.0f;
-                    this->entries[i].current_color[3] += (s32)(0.5f + c3);
-                    this->entries[i].current_color[0] += (s32)(0.5f + c0);
-                    this->entries[i].current_color[1] += (s32)(0.5f + c1);
-                    this->entries[i].current_color[2] += (s32)(0.5f + c2);
+                    c3 = (f32)(this->entries[i].end_color.a - this->entries[i].start_color.a) / 30.0f;
+                    c0 = (f32)(this->entries[i].end_color.r - this->entries[i].start_color.r) / 30.0f;
+                    c1 = (f32)(this->entries[i].end_color.g - this->entries[i].start_color.g) / 30.0f;
+                    c2 = (f32)(this->entries[i].end_color.b - this->entries[i].start_color.b) / 30.0f;
+                    this->entries[i].current_color.a += (s32)(0.5f + c3);
+                    this->entries[i].current_color.r += (s32)(0.5f + c0);
+                    this->entries[i].current_color.g += (s32)(0.5f + c1);
+                    this->entries[i].current_color.b += (s32)(0.5f + c2);
                 }
-                this->entries[i].alpha = this->entries[i].current_color[3] / 5;
+                this->entries[i].alpha = this->entries[i].current_color.a / 5;
                 this->entries[i].frame++;
             } else {
                 copy_vec2((&this->entries[i].current), &this->entries[i].end);
-                copy4(this->entries[i].current_color, this->entries[i].end_color);
-                t = this->entries[i].end_color[3] / 10;
+                copy4(&this->entries[i].current_color, &this->entries[i].end_color);
+                t = this->entries[i].end_color.a / 10;
                 this->entries[i].alpha = (this->entries[i].alpha > t) ? this->entries[i].alpha - t : 0;
             }
         }

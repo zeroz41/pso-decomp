@@ -21,7 +21,7 @@ public:
 };
 
 // The weapon's hit callback (hit_callback).
-void s_rank_punch_hit_effect(s32 layer, TObject *player, s32 target_id, s32 body);
+void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body);
 
 TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames);
 

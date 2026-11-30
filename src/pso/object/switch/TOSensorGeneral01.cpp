@@ -126,7 +126,7 @@ TOSensorGeneral01::TOSensorGeneral01(TObject *parent, ObjectSetData *set_data) :
     texlist = sensor_general01_texture_lists[0];
     model = sensor_general_shared_bml_archive->models[0].model;
     view_range = 400.0f;
-    model_radius = ((GinjaModelBounds *)model->model)->radius;
+    model_radius = model->chunk_model->r;
     activate_range = 50.0f + scale.x;
     if (activate_range < 0.0f) {
         activate_range = 0.0f;

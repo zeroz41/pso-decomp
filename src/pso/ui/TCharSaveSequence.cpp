@@ -121,7 +121,6 @@ void TCharSaveSequence::handle_retry_menu() {
 }
 
 void TCharSaveSequence::handle_player_load() {
-    uaddr p;
     if (TAdPlayerLoadGC::probe_card_slot(chr_select_state) == 0) {
         state = 0;
         close_message_window();
@@ -296,7 +295,6 @@ void TCharSaveSequence::start_character_read() {
 }
 
 void TCharSaveSequence::wait_card_check() {
-    uaddr o;
     if (check_memory_card != NULL) {
         if (check_memory_card->is_card_ready() == 1) {
             check_memory_card->queue_destruction();

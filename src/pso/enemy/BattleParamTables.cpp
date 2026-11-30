@@ -89,7 +89,7 @@ void load_battle_param_entry(void) {
       }
 
     }
-    move_data(((bank->attacks)), ((void *) ((((saddr) &file->attacks[0]) + (idx * (saddr)sizeof(dst->attacks))))), sizeof(dst->attacks));
+    move_data(((bank->attacks)), ((u8 *)file->attacks + idx * sizeof(dst->attacks)), sizeof(dst->attacks));
     {
       AttackParams *p = bank->attacks;
       s32 i;
@@ -100,7 +100,7 @@ void load_battle_param_entry(void) {
       }
 
     }
-    move_data(((bank->resistances)), ((void *) ((((saddr) &file->resistances[0]) + (idx * (saddr)sizeof(dst->resistances))))), sizeof(dst->resistances));
+    move_data(((bank->resistances)), ((u8 *)file->resistances + idx * sizeof(dst->resistances)), sizeof(dst->resistances));
     {
       s32 i;
       ActorParamBlock *p = bank->resistances;
@@ -111,7 +111,7 @@ void load_battle_param_entry(void) {
       }
 
     }
-    move_data(((bank->movement)), ((void *) ((((saddr) &file->movement[0]) + ((saddr)sizeof(dst->movement) * idx)))), sizeof(dst->movement));
+    move_data(((bank->movement)), ((u8 *)file->movement + idx * sizeof(dst->movement)), sizeof(dst->movement));
     {
       s32 i;
       BattleMovementParams *p = bank->movement;
@@ -499,7 +499,7 @@ s32 get_clock_frames() {
 void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
     f32 scale;
     f32 clamped;
-    saddr color;
+    u32 color;
     clamped = alpha;
     if (!(clamped <= 0.0f)) {
         if (clamped > 1.0f) {
@@ -517,8 +517,8 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
 #pragma fp_contract on
 void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
     s32 frames;
-    saddr text_color;
-    saddr color;
+    u32 text_color;
+    u32 color;
     s32 beat;
     f32 scale;
     u32 elapsed;

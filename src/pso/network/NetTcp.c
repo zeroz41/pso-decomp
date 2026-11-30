@@ -630,7 +630,7 @@ send:
             tp->snd_max = tp->snd_nxt + len;
         }
         {
-            s16 rc = dispatch_by_addr_family(m, &tp->remote, &tp->local, tp->ip4_opts, tp->ip6_opts, 6);
+            s16 rc = dispatch_by_addr_family(m, &tp->remote, &tp->local, tp->ip4_opts, &tp->ip6_opts, 6);
             release_entry(m);
             if (rc < 0) {
                 return rc;
@@ -664,9 +664,9 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     void *p8;
     void *ph;
     NetPacket *pkt;
-    u8 buf[0x10];
+    UdpSendOptions opts;
 
-    NetMemset(buf, 0, 0x10);
+    NetMemset(&opts, 0, 0x10);
     if (!AT_IP_IsReachable(dst, src_addr)) {
         return -1;
     }
@@ -707,7 +707,7 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     set_value_and_enable(&pkt->fragments[0].buffer, &hdr);
     src.sum = ((s16)calc_transport_checksum(src_addr, dst, (s8)(6), pkt, (s16)(1)));
     NetMemcpy(ph, &src.sum, 2);
-    if (dispatch_by_addr_family(pkt, dst, src_addr, buf + 4, buf + 4, 6) < 0) {
+    if (dispatch_by_addr_family(pkt, dst, src_addr, opts.ipv4, &opts.ipv6, 6) < 0) {
         release_entry(pkt);
         return -1;
     }
@@ -793,7 +793,7 @@ extern TcpTcb *tcp_newconn(TcpTcb *self, TcpHdr *th, NetworkAddress *a, NetworkA
     }
     NetMemcpy(&dst->local, b, sizeof(dst->local));
     NetMemcpy(dst->ip4_opts, self->ip4_opts, 3);
-    NetMemcpy(dst->ip6_opts, self->ip6_opts, 12);
+    NetMemcpy(&dst->ip6_opts, &self->ip6_opts, 12);
 
     n = AT_IP_GetMssFromDstSrc(&dst->remote, &dst->local);
     w = dst->maxseg;
@@ -1910,19 +1910,25 @@ void tcp_sack_doack(TcpTcb *tcb, TcpHdr *th, TcpSeqRange *blocks, s16 n) {
 
 #pragma push
 #pragma pool_data off
-s16 tcp_get_socket_handle(i)
-s16 i;
+/* CodeWarrior: these K&R definitions take their callers' promoted int arguments and narrow them on entry;
+ * elsewhere the prototypes in NetTcpState.h narrow them at the call. */
+#ifdef __MWERKS__
+s16 tcp_get_socket_handle(nh)
+s16 nh;
+#else
+s16 tcp_get_socket_handle(s16 nh)
+#endif
 {
     s16 r;
-    if (i < 0 || i >= tcp_protocol_state.count) {
+    if (nh < 0 || nh >= tcp_protocol_state.count) {
         r = -4;
-    } else if (tcp_protocol_state.tcbs[i].state != 1) {
+    } else if (tcp_protocol_state.tcbs[nh].state != 1) {
         r = -4;
     } else {
         r = 0;
     }
     if (r < 0) { return -4; }
-    return tcp_protocol_state.tcbs[i].t_state;
+    return tcp_protocol_state.tcbs[nh].t_state;
 }
 #pragma pop
 
@@ -1958,11 +1964,15 @@ s32 tcp_start_receive(s16 handle, NetBufferRef *destination, s32 len, TcpComplet
 
 #pragma push
 #pragma pool_data off
+#ifdef __MWERKS__
 s16 tcp_start_send(id, req, completion, urgent)
 s16 id;
 NetPacket *req;
 TcpCompletion completion;
 u8 urgent;
+#else
+s16 tcp_start_send(s16 id, NetPacket *req, TcpCompletion completion, u8 urgent)
+#endif
 {
     s16 r;
     s16 v;
@@ -2089,12 +2099,16 @@ s16 tcp_set_option(s16 i, s16 opt, u32 *val) {
 
 #pragma push
 #pragma pool_data off
+#ifdef __MWERKS__
 s32 get_tcp_stat(id, state, pending, snd_space, rcv_count)
 s16 id;
 s16 *state;
 s16 *pending;
 u32 *snd_space;
 u32 *rcv_count;
+#else
+s32 get_tcp_stat(s16 id, s16 *state, s16 *pending, u32 *snd_space, u32 *rcv_count)
+#endif
 {
     s16 r;
     TcpTcb *e;
@@ -2133,8 +2147,12 @@ u32 *rcv_count;
 
 #pragma push
 #pragma pool_data off
+#ifdef __MWERKS__
 s32 mark_connection_closed(id)
 s16 id;
+#else
+s32 mark_connection_closed(s16 id)
+#endif
 {
     s16 r;
     TcpTcb *e;
@@ -2160,8 +2178,12 @@ s16 id;
 
 #pragma push
 #pragma pool_data off
+#ifdef __MWERKS__
 s32 abort_tcp_connection(id)
 s16 id;
+#else
+s32 abort_tcp_connection(s16 id)
+#endif
 {
     s16 r;
     TcpTcb *e;
@@ -2189,17 +2211,21 @@ s16 id;
 }
 #pragma pop
 
-void tcp_set_ip_options(idx, a, b)
+#ifdef __MWERKS__
+void tcp_set_ip_options(idx, ip4_opts, ip6_opts)
 s16 idx;
-void *a;
-void *b;
+void *ip4_opts;
+void *ip6_opts;
+#else
+void tcp_set_ip_options(s16 idx, void *ip4_opts, void *ip6_opts)
+#endif
 {
     TcpTcb *e;
 
     e = tcp_protocol_state.tcbs;
     e += idx;
-    NetMemcpy(e->ip4_opts, a, sizeof(e->ip4_opts));
-    NetMemcpy(e->ip6_opts, b, sizeof(e->ip6_opts));
+    NetMemcpy(e->ip4_opts, ip4_opts, sizeof(e->ip4_opts));
+    NetMemcpy(&e->ip6_opts, ip6_opts, sizeof(e->ip6_opts));
 }
 
 u16 tcp_next_ephemeral_port(void);
@@ -2428,7 +2454,7 @@ void tcp_init_tcb(s16 idx) {
     t->listener = -1;
     clear_position((t));
     NetMemset(t->ip4_opts, 0, sizeof(t->ip4_opts));
-    NetMemset(t->ip6_opts, 0, sizeof(t->ip6_opts));
+    NetMemset(&t->ip6_opts, 0, sizeof(t->ip6_opts));
     t->sack_flags = tcp_protocol_state.sack_flags;
     p = t->sack;
     for (i = 0; i < 5; i++, p++) {
@@ -2492,11 +2518,15 @@ u16 tcp_next_ephemeral_port(void)
     return cur;
 }
 
-s16 validate_tcp_handle(i)
-s16 i;
+#ifdef __MWERKS__
+s16 validate_tcp_handle(nh)
+s16 nh;
+#else
+s16 validate_tcp_handle(s16 nh)
+#endif
 {
-    if (i < 0 || i >= tcp_protocol_state.count) { return -4; }
-    if (tcp_protocol_state.tcbs[i].state != 1) { return -4; }
+    if (nh < 0 || nh >= tcp_protocol_state.count) { return -4; }
+    if (tcp_protocol_state.tcbs[nh].state != 1) { return -4; }
     return 0;
 }
 

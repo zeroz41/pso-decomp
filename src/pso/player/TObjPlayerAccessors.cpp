@@ -69,8 +69,8 @@
 
 
 
-void TObjPlayer::get_pos(saddr out) {
-    this->get_anim_node_position(0x3A, (Vec *)out);
+void TObjPlayer::get_pos(Vec *out) {
+    this->get_anim_node_position(0x3A, out);
 }
 
 void TObjPlayer::spend_photon_blast_charge(f32 charge) { photon_blast_gauge.subtract_photon_blast_charge(charge); }
@@ -550,9 +550,9 @@ void emit_sand_footstep_effect(PlayerFollowParticles *particles) {
 
 void PlayerFollowParticles::check_hit_by_id_431() { hands.check_hit_by_id_431(owner_id); }
 
-int PlayerHandParticles::emit_movement_effect(u16 target_id) { return check_hit_by_id(target_id, 276); }
+TParticleCtrl *PlayerHandParticles::emit_movement_effect(u16 target_id) { return check_hit_by_id(target_id, 276); }
 
-int PlayerFollowParticles::emit_movement_effect() { return hands.emit_movement_effect(owner_id); }
+TParticleCtrl *PlayerFollowParticles::emit_movement_effect() { return hands.emit_movement_effect(owner_id); }
 
 Vec *PlayerFollowParticles::get_surface_contact_point() { return &contact_points[2]; }
 
@@ -588,9 +588,9 @@ void PlayerHandParticles::emit_jellen_support_effect() {
 
 void PlayerFollowParticles::emit_jellen_support_effect_default() { hands.emit_jellen_support_effect(); }
 
-int PlayerHandParticles::emit_deband_support_effect(u16 target_id) { return check_hit_by_id(target_id, 508); }
+TParticleCtrl *PlayerHandParticles::emit_deband_support_effect(u16 target_id) { return check_hit_by_id(target_id, 508); }
 
-int PlayerFollowParticles::emit_deband_support() { return hands.emit_deband_support_effect(owner_id); }
+TParticleCtrl *PlayerFollowParticles::emit_deband_support() { return hands.emit_deband_support_effect(owner_id); }
 
 TParticleCtrl *PlayerHandParticles::emit_zalure_support_effect(u16 target_id) { return create_attached_oneshot_emitter(this, target_id, 508); }
 

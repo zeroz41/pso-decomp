@@ -1,4 +1,5 @@
 #include "pso/weapon/shoot/TItemShootModel.h"
+#include "pso/object/base/CollisionActorLookup.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/system/data/FlagWord.h"
@@ -21,13 +22,10 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
 
-extern "C" {
-TObjCollidable *find_entity_by_id(s32);
-}
 
 void debug_weapon_attack_hook(void) {  }
 
-void s_rank_punch_hit_effect(s32 layer, TObject *player, s32 target_id, s32 body) {
+void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body) {
     TObjCollidable *o;
     TItemWeaponSRankPunch::clear_rico_ring_flag(player);
     o = find_entity_by_id(target_id);

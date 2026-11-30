@@ -130,7 +130,7 @@ void PP_pap_local(PppProtoBlocks *blocks) {
 #pragma inline_depth(4)
 u8 pap_read_byte_buffer[8];
 static inline PapOptions *pap_options(PppFsm *connection) {
-    return (PapOptions *)connection->opts;
+    return connection->pap;
 }
 
 static inline u8 **pap_message_buffer(void) {
@@ -195,13 +195,13 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
         pap_auth_done(connection, 0x10);
         return;
     case 2:
-        if (pap_read_reply_message((PapOptions *)connection->opts, header.id, connection->id, source) != 0) {
+        if (pap_read_reply_message(connection->pap, header.id, connection->id, source) != 0) {
             return;
         }
         pap_auth_done(self, 0x20);
         return;
     case 3:
-        if (pap_read_reply_message((PapOptions *)self->opts, header.id, self->id, source) != 0) {
+        if (pap_read_reply_message(self->pap, header.id, self->id, source) != 0) {
             return;
         }
         lobby_timer_stop(&connection->timer);
@@ -221,7 +221,7 @@ s32 pap_set_secret(u8 *source, u8 *pap_password, PppFsm *ppp_fsm) {
     PapOptions *opts;
     u32 n;
     u32 m;
-    opts = (PapOptions *)ppp_fsm->opts;
+    opts = ppp_fsm->pap;
     g = &ppp_pap_authentication_state;
     n = NetStringLength((const char *)(source));
     if (n >= 0x80) {
@@ -262,7 +262,7 @@ void handle_request_timeout(PppFsm *self) {
     PapOptions *opts;
 
     fsm = (PppFsm *)self;
-    opts = (PapOptions *)fsm->opts;
+    opts = fsm->pap;
     if (fsm->retries != 0) {
         opts->message = (u8 *)"Request timeout";
         fsm_send_config_request(fsm);
@@ -384,7 +384,7 @@ PppFrame *pap_build_auth_request(PppFsm *fsm) {
     s32 len;
     u16 old;
 
-    opts = (PapOptions *)fsm->opts;
+    opts = fsm->pap;
     if (opts->peer_id == NULL || opts->password == NULL) {
         return NULL;
     }

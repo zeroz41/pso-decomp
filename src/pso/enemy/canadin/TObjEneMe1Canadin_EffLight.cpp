@@ -237,7 +237,7 @@ void TObjEneMe1Canadin_EffLight::render() {
     s32 j;
     s32 k;
     s32 last;
-    saddr n;
+    s32 n;
     last = head - 1;
     if (tail == last) {
         return;

@@ -75,10 +75,10 @@ s16 buffer_pool_free(NetBufferRef *self)
     NetBufferPoolEntry *ent;
 
     if (self->kind == 4) {
-        free_buffer_slot(self->value);
+        free_buffer_slot(self->data);
         return 0;
     }
-    word = self->value;
+    word = self->handle;
     entry = (s16)(word >> 24);
     seg = (s16)((word >> 16) & 0xff);
     if (entry < 0 || seg < 0) {
@@ -127,17 +127,17 @@ s16 buffer_pool_free(NetBufferRef *self)
 s16 buffer_pool_alloc(NetBufferRef *ref, int size, s16 owner) {
     NetBufferPool *pool;
     NetBufferPoolEntry *e;
-    u32 p;
+    u8 *p;
     s16 i;
     s16 j;
 
     if (owner == 1) {
         p = alloc_buffer_slot(size);
-        if (p == 0) {
+        if (p == NULL) {
             return -1;
         }
         ref->kind = 4;
-        ref->value = p;
+        ref->data = p;
         return 0;
     }
     if (size < 0x400) {
@@ -151,7 +151,7 @@ s16 buffer_pool_alloc(NetBufferRef *ref, int size, s16 owner) {
         }
         for (j = 0; j < 8; j++) {
             if (e->segs[j].owner != 0 && e->segs[j].owner == -1 && e->segs[j].len >= (u16)size) {
-                ref->value = (i << 24) + (j << 16);
+                ref->handle = (i << 24) + (j << 16);
                 ref->kind = 2;
                 e->segs[j].owner = owner;
                 if (j + 1 < 8 && e->segs[j].len - (u16)size != 0 && e->segs[j + 1].owner == 0) {

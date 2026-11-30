@@ -53,7 +53,7 @@ void TWindowUserSort::run_task() { update_window(); update_fade(); update_window
 
 TWindowUserSort::~TWindowUserSort() {}
 
-TWindowUserSort::TWindowUserSort(saddr position, GuildCardRecord *record) : TWindowBase((u8 *)&window_user_sort_settings, (s16)4, (u8 *)position) {
+TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record) : TWindowBase((u8 *)&window_user_sort_settings, (s16)4, (u8 *)position) {
     m_name = TWindowUserSort::class_name;
     this->record = record;
     entry_list.fill_card_text_entries(record);

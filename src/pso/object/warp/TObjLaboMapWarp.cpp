@@ -321,7 +321,7 @@ void TObjCityMainWarp::update_warp_flags_from_story() {
 }
 
 void TObjCityMainWarp::clear_active_bit(s32 floor) {
-    saddr floor_warp_bit;
+    s32 floor_warp_bit;
 
     floor_warp_bit = TObjCityMainWarp::get_floor_warp_bit(floor);
     if (floor_warp_bit >= 0) {
@@ -609,7 +609,7 @@ void TObjCityMapWarp::open_confirm_window(s32 client_id) {
 }
 
 void TObjCityMapWarp::clamp_destination_index() {
-    saddr dest_index;
+    s32 dest_index;
     dest_index = this->set_params[2];
     if (dest_index < 0) {
         dest_index = 0;
@@ -706,7 +706,7 @@ void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
 }
 
 void TObjLaboMapWarp::clamp_index() {
-    saddr dest_index;
+    s32 dest_index;
     dest_index = this->set_params[2];
     if (dest_index < 0) {
         dest_index = 0;

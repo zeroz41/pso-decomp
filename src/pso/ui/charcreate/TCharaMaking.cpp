@@ -200,9 +200,6 @@ CharacterHeightRange character_proportion_height_table[12] = {
     {14.0f, 17.5f}, {13.0f, 18.0f}, {14.8f, 20.5f}, {14.2f, 18.3f},
 };
 
-extern "C" {
-s32 reset_invalid_proportions(f32 *proportions);
-}
 CharacterAppearanceFields *creation_player_character;
 TObjCMMainMenu *creation_main_menu_obj;
 
@@ -584,7 +581,7 @@ void TCharaMaking::update_light_direction() {
 }
 
 s32 TCharaMaking::update_main_menu() {
-    saddr dressing_room;
+    s32 dressing_room;
 
     if (creation_main_menu_obj->is_state_3()) {
         destroy_character_creation_effects();

@@ -14,8 +14,8 @@ struct TWindowMessagePage : public TWindowMessage {
     s32 is_ready();
     void update_message();
     void set_message(const char *msg, s32 flags);
-    static u8 *create(const NJS_POINT2 *position, const NJS_POINT2 *extent, saddr rows, s32 client);
-    static u8 *set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, saddr rows);
+    static u8 *create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows, s32 client);
+    static u8 *set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows);
     void render();
     void run_task();
     s32 line_mode;

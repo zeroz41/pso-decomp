@@ -204,7 +204,7 @@ WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
     return (WindowSpritePart *)window->get_array_entry(sel + 0x1);
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(saddr index) {
+WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
     return (WindowSpritePart *)get_array_entry(index + 9);
 }
 
@@ -251,7 +251,7 @@ void set_symbol_chat_parts(WindowLayoutEntries *entries, void *data) {
     } while (j < 0xC);
 }
 
-void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, saddr player) {
+void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
     init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
 }
 

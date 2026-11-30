@@ -4,6 +4,7 @@
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "types.h"
 #include "pso/math/TMath.h"
+#include "pso/render/RgbaColor.h"
 
 extern "C" vec2f creation_name_panel_position[];
 
@@ -41,7 +42,7 @@ struct CreationMenuModeList {
 // RGBA colour of the hair colour bars (inferred: the alpha byte is set from the fade).
 union HairBarColor {
     u32 rgba;
-    u8 c[4];
+    RgbaBytes c;
 };
 
 #endif
