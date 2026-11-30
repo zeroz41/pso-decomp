@@ -843,7 +843,7 @@ s32 TItemMag::apply_feed(MagStats *change) {
 }
 
 void TItemMag::cast_support_technique(s32 technique) {
-    saddr level = stats.iq / 40;
+    s32 level = stats.iq / 40;
 
     if (owner == NULL) {
         return;
