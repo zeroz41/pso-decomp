@@ -561,8 +561,8 @@ void adx_destroy_stream_player(AdxtPlayer *player) {
 
 AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     AdxtPlayer *c;
-    u8 *aligned = (u8 *)(((uaddr)work + 0x3F) & ~0x3F);
-    s32 rem = size - (aligned - (u8 *)work);
+    uaddr aligned = ((uaddr)work + 0x3F) & ~0x3F;
+    s32 rem = size - (aligned - (uaddr)work);
     s32 i;
     s32 t;
     for (i = 0; i < 16; i++) {
@@ -577,10 +577,10 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     memset(c, 0, sizeof(AdxtPlayer));
     c->max_channels = n;
     t = (n * 0x2060) << 1;
-    c->input_buf = aligned + t;
+    c->input_buf = (u8 *)aligned + t;
     c->input_buf_size = (rem - t - 0x24) / 2048 * 2048;
     c->input_extra_size = 0x24;
-    c->output_buf = aligned;
+    c->output_buf = (u8 *)aligned;
     c->output_buf_size = 0x2000;
     c->output_stride = 0x2060;
     c->input_sj = NULL;
