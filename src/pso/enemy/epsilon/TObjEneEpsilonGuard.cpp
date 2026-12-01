@@ -544,7 +544,7 @@ void TObjEneEpsilonGuard::update_guard_state() {
 
     if (!(flags & 0x40)) {
         body = find_entity_by_id(body_id);
-        if ((body == NULL) || (((TObjEneEpsilonBody *)body)->test_flag_800() == 1)) {
+        if ((body == NULL) || (((TObjEneEpsilonBody *)body)->is_being_destroyed() == 1)) {
             if (flags & 0x10) {
                 transition_enemy_state(5);
             } else {

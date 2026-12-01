@@ -865,7 +865,7 @@ void TBoss7DeRolLeC::run_hit_reaction() {
         }
     }
     hp = (s16)hpmax;
-    set_flag_800();
+    mark_hit_received();
     clear_attack_receipts();
 }
 
@@ -1456,7 +1456,7 @@ void TBoss7DeRolLeC::release_splash_particles(TParticleCtrl *ctrl) {
     TObjBoss7RaftSplash::release_splash_children(ctrl);
 }
 
-void TBoss7DeRolLeC::spawn_particle_201(Vec *pos) {
+void TBoss7DeRolLeC::spawn_splash_particle(Vec *pos) {
     TObjBoss7RaftSplash::create_particle(pos, 513);
 }
 #pragma push
@@ -2230,7 +2230,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                         v.x = v.x - state_floats[0] * (20.0f * random_ratio() + 40.0f);
                         v.y = -5.0f;
                         v.z = v.z + (20.0f * calc_elapsed_scaled() + 70.0f);
-                        spawn_particle_201(&v);
+                        spawn_splash_particle(&v);
                     }
                 } else if (f >= 41.0f && f <= 46.0f && state_ints[2] >= 3) {
                     Vec v;
@@ -2239,7 +2239,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                     v.x = v.x + state_floats[0] * (20.0f * random_ratio() + 20.0f);
                     v.y = -5.0f;
                     v.z = v.z + (60.0f * calc_elapsed_scaled() + 10.0f);
-                    spawn_particle_201(&v);
+                    spawn_splash_particle(&v);
                 }
             }
             switch (state_ints[1]) {
@@ -2395,7 +2395,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
                     v.x = 50.0f * calc_elapsed_scaled() + v.x;
                     v.y = -5.0f;
                     v.z += 180.0f;
-                    spawn_particle_201(&v);
+                    spawn_splash_particle(&v);
                 }
                 break;
             case 2:
@@ -2410,7 +2410,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
                         v.x = 50.0f * calc_elapsed_scaled() + v.x;
                         v.y = -5.0f;
                         v.z += -20.0f;
-                        spawn_particle_201(&v);
+                        spawn_splash_particle(&v);
                     }
                 }
                 break;
@@ -2593,7 +2593,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
                 v.x = v.x - state_floats[0] * s;
                 v.y = -5.0f;
                 v.z += 40.0f;
-                spawn_particle_201(&v);
+                spawn_splash_particle(&v);
             }
             if (is_passing_frame(15.0f)) {
                 play_sound_at(0x39905, &sound_origins[0]);
@@ -2951,7 +2951,7 @@ void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
             v.x = 30.0f * calc_elapsed_scaled() + v.x;
             v.y = -5.0f;
             v.z += 80.0f;
-            spawn_particle_201(&v);
+            spawn_splash_particle(&v);
         }
         if (is_passing_frame(10.0f)) {
             play_sound_at(0x39905, &sound_origins[0]);
@@ -3807,7 +3807,7 @@ void TBoss7DeRolLeC::render_shadows() {
         this->TObjEnemy::render_shadows();
     }
 }
-void TBoss7DeRolLeC::set_flag_800() { state_flags |= 0x800; }
+void TBoss7DeRolLeC::mark_hit_received() { state_flags |= 0x800; }
 void TBoss7DeRolLeC::calc_joint_positions() {
     Vec v;
     Vec *out;

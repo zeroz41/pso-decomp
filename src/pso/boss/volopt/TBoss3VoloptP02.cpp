@@ -1726,10 +1726,10 @@ void TBoss3VoloptP02::distribute_part_damage() {
     referenceHp = hp;
 }
 
-void TBoss3VoloptP02::set_flag_08000000() {
+void TBoss3VoloptP02::exclude_from_lock_on() {
     set_indexed_flags(0, 0x08000000);
 }
 
-void TBoss3VoloptP02::clear_flag_08000000() {
+void TBoss3VoloptP02::include_in_lock_on() {
     clear_player_status_flag(0, 0x08000000);
 }

@@ -113,7 +113,7 @@ void TBoss7Joint::run_hit_reaction() {
         }
     }
     hp = (s16)hpmax;
-    static_cast<TBoss7DeRolLeC *>(m_up)->set_flag_800();
+    static_cast<TBoss7DeRolLeC *>(m_up)->mark_hit_received();
     clear_attack_receipts();
 }
 

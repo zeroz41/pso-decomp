@@ -59,11 +59,11 @@ static BmlResource *volopt_hiraisin_resources;
 static NJS_OBJECT *volopt_hiraisin_spin_node;
 static TBreakUpMdlData *volopt_hiraisin_breakup_model;
 
-void TBoss3VoloptHiraisin::clear_flag_08000000() {
+void TBoss3VoloptHiraisin::include_in_lock_on() {
     clear_player_status_flag(0, 0x08000000);
 }
 
-void TBoss3VoloptHiraisin::set_flag_08000000() {
+void TBoss3VoloptHiraisin::exclude_from_lock_on() {
     set_indexed_flags(0, 0x08000000);
 }
 

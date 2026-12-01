@@ -1291,7 +1291,7 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
 s32 TObjEneEpsilonBody::is_orbit_paused() { return 0; }
 s32 TObjEneEpsilonBody::test_flag_20() { return ((u32)flags >> 5) & 1; }
 
-s32 TObjEneEpsilonBody::test_flag_800() { return ((u32)flags >> 11) & 1; }
+s32 TObjEneEpsilonBody::is_being_destroyed() { return ((u32)flags >> 11) & 1; }
 
 s16 TObjEneEpsilonBody::get_table_value_by_index() {
     s16 i = this->color_index;

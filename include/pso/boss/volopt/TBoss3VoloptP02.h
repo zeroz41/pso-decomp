@@ -44,8 +44,9 @@ public:
     virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32 technique, s32 flags);
     virtual void apply_enemy_state(EnemyStateRecord *);
 
-    void clear_flag_08000000();
-    void set_flag_08000000();
+    // Body 0's flag 0x08000000: the lock-on cursor skips the body while it is set.
+    void include_in_lock_on();
+    void exclude_from_lock_on();
     void distribute_part_damage();
     void destroy_sub_objects();
     void spawn_sub_objects();

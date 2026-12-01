@@ -62,7 +62,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     // Draw callback of the body model: counts the nodes and records the points and
     // matrices of the ones the boss tracks.
     static void record_node_transforms(NJS_OBJECT *node);
-    void set_flag_800();
+    void mark_hit_received();
     virtual void update_body_colliders();
     virtual void render_shadows();
     void run_death_reaction();
@@ -92,7 +92,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void set_hooked_effect_target();
     void play_sound_at(s32 id, Vec *pos);
     void play_persistent_sound_at(s32 id, Vec *pos);
-    void spawn_particle_201(Vec *pos);
+    void spawn_splash_particle(Vec *pos);
     void set_position_index(s32 index);
     void set_swim_direction(s32);
     f32 calc_node_height();

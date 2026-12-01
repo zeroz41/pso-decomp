@@ -23,8 +23,9 @@ struct TBoss3VoloptHiraisin : public TObjEnemyCustom {
     static void *create(EnemyPlacement *set_data);
     void init_params();
     void load_params_from_table(s32 index);
-    void clear_flag_08000000();
-    void set_flag_08000000();
+    // Body 0's flag 0x08000000: the lock-on cursor skips the body while it is set.
+    void include_in_lock_on();
+    void exclude_from_lock_on();
     s32 is_grounded();
 
     s32 hover_angle;
