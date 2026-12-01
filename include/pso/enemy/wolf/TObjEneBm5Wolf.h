@@ -118,7 +118,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void add_to_instance_list();
     s32 get_group_id() { return this->group_id; }
     // &spawn_position: the pack leader's, copied into each member's group_anchor.
-    Vec *get_spawn_position();
+    Vec *get_spawn_position() { return &spawn_position; }
     static TObjEneBm5Wolf *find_pack_leader(s32 id);
     void advance_pose_turn(s32 target);
     void approach_target(f32 step);

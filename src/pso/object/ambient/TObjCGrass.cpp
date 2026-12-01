@@ -9,7 +9,6 @@
 #include "pso/system/BmlResourceLoad.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/vector.h"
-#include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/network/TLobby.h"
@@ -43,8 +42,6 @@ TObjMotionAction cgrass_action_desc[1] = {{MOTION_MODE_LOOP, 0, 0, 4.0f, 0x1}};
 // inferred: the class name pointer the TObjCGrass constructor stores in the object's name field
 const char *c_grass_name = "TObjCGrass";
 const NpcAnimationBinding cgrass_anim_binding = {NULL, cgrass_action_desc, 0, 0, 1};
-
-Vec *TObjEneBm5Wolf::get_spawn_position() { return &spawn_position; }
 
 void TObjCGrass::render() {
     s32 i;
