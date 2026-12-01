@@ -83,6 +83,12 @@ alignment. Many are still provisional and move as units are folded together or s
   `<Class>_<address>.cpp` is one range of a class spread across several units; `unk/text_<address>.cpp` is a
   range whose owner is not known yet. A weak inline copy of a base class's method lives in the unit of the class
   that first calls it, so a unit can hold some code of another class.
+- The game code is built with `-sym on`, as the original was: functions defined in headers (inline or not, and the
+  compiler-generated functions they use) go to extra `.text` sections after the unit's own code and its `__sinit`.
+  Code the original has in that tail lives in a header private to its unit, named after it (`TLobbyHelpers.h`
+  for `TLobby.cpp`, `RenderUtilHelpers.h` for `render_util.cpp`). Only that unit includes it, at the point the
+  header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header stops with `#error` otherwise.
+  `TObjCharaHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
 - `src/musyx/` is the MusyX sound library, one unit per original source file.
 - `libs/` holds the Dolphin SDK, MSL and the PowerPC runtime, and MetroTRK, adapted from other GameCube
   decompilations to the versions this game links. [third_party/](../third_party/) lists their origins.
