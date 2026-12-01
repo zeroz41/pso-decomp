@@ -1698,17 +1698,21 @@ def _game_and_middleware_libs() -> List[Dict[str, Any]]:
     starts = [start for _, start, _, _, _ in MIDDLEWARE]
     for unit, addr in _units_from_splits(""):
         src_dir = _middleware_src_dir(unit)
-        if not src_dir and not unit.startswith("pso/"):
-            continue
         i = bisect.bisect_right(starts, addr) - 1
         if i < 0 or addr >= MIDDLEWARE_END:
             if src_dir:
                 sys.exit(f"{src_dir}/{unit} is linked at 0x{addr:08X}, outside the middleware")
-            game.append(Unit(unit, **GAME_EXCEPTIONS.get(unit, {})))
-        else:
-            if src_dir and src_dir != libs[i]["src_dir"]:
-                sys.exit(f"{src_dir}/{unit} is linked at 0x{addr:08X}, in {MIDDLEWARE[i][0]}: move it to {libs[i]['src_dir']}")
-            libs[i]["objects"].append(Unit(unit, src_dir=src_dir or "src", **MIDDLEWARE[i][4].get(unit, {})))
+            if unit.startswith("pso/"):
+                game.append(Unit(unit, **GAME_EXCEPTIONS.get(unit, {})))
+            continue
+        in_src = unit.startswith("pso/") or (Path(__file__).resolve().parent / "src" / unit).is_file()
+        if (in_src and not src_dir) or src_dir not in ("", libs[i]["src_dir"]):
+            sys.exit(f"{src_dir or 'src'}/{unit} is linked at 0x{addr:08X}, in {MIDDLEWARE[i][0]}: move it to {libs[i]['src_dir']}")
+        # A middleware unit whose source is not written yet joins the library its address is in (built from the
+        # original until then).
+        if not src_dir:
+            print(f"configure.py: no source for {unit} (in {MIDDLEWARE[i][0]}) yet", file=sys.stderr)
+        libs[i]["objects"].append(Unit(unit, **MIDDLEWARE[i][4].get(unit, {})))
     return [{"lib": "psov3_main", "mw_version": GAME_COMPILER, "cflags": cflags_pso,
              "progress_category": "game", "src_dir": "src", "objects": game}, *libs]
 
@@ -1772,9 +1776,9 @@ def TRKLib(lib_name: str, objects: list) -> dict:
 # ===================================================================
 # Library / Object Definitions
 # ===================================================================
-# PsoV3.dol's pso/ and musyx/ units are read from splits.txt: adding a unit
-# there is all it takes. The SDK and runtime units are listed by hand so
-# each one's compiler settings sit next to it.
+# PsoV3.dol's game units (src/pso/) and middleware units (middleware/<library>/src/)
+# are read from splits.txt: adding a unit there is all it takes. The SDK and
+# runtime units are listed by hand so each one's compiler settings sit next to it.
 # ===================================================================
 
 if args.target == "psov3":

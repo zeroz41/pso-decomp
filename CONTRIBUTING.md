@@ -25,7 +25,7 @@ it: `orig/` and `build/` are ignored.
 ## Recovering a function
 
 1. Find the unit that owns its address in `config/GPOE8P/psov3/splits.txt`; its source file has the same path
-   under `src/`.
+   under `src/` (under `libs/<library>/src/` for the SDK, `middleware/<library>/src/` for the middleware).
 2. Write the function as a member of its class, using the class's header in `include/` and the declarations of what
    it calls. If the class has no header yet, add one: fields, the virtual functions in slot order, the methods.
 3. Open the repository in objdiff, select the unit and compare. objdiff rebuilds the unit when you save.
