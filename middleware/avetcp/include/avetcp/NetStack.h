@@ -2,7 +2,7 @@
 #define PSO_NETWORK_NETSTACK_H
 
 #include "types.h"
-#include "pso/network/NetworkReceiveCallback.h"
+#include <avetcp/NetworkReceiveCallback.h>
 #include <avetcp/BufferRef.h>
 #include <avetcp/UdpRuntime.h>
 #include <avetcp/IPv6.h>

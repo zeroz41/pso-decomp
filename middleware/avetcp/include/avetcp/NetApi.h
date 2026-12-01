@@ -1,8 +1,8 @@
 #ifndef PSO_NETWORK_NETAPI_H
 #define PSO_NETWORK_NETAPI_H
 
-#include "pso/network/TcpSendQueue.h"
-#include "pso/network/NetworkReceiveCallback.h"
+#include <avetcp/TcpSendQueue.h>
+#include <avetcp/NetworkReceiveCallback.h>
 #include <avetcp/NetworkTimer.h>
 
 /* NetApi.c: stack start-up and shutdown. */

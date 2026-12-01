@@ -12,7 +12,6 @@
 #include <ask/AskWorkspace.h>
 #include <ask/AskCacheTypes.h>
 #include <ask/AskDicFile.h>
-#include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ask/AskCharTables.h>
 #include <ask/AskDic.h>
 

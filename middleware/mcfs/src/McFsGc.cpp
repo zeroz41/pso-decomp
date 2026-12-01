@@ -3,7 +3,6 @@
 #include <string.h>
 #include <stdio.h>
 #include <mcfs/McFsGc.h>
-#include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "dolphin/os.h"
 #include "dolphin/card.h"
 #include <mcfs/CardFileEntry.h>

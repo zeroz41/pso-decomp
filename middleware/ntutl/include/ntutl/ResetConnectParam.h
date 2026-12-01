@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ntutl/SharedMemory.h>
-#include "pso/ui/frontend/TAdTrialModemChkGC.h"
+#include <ntutl/ntUtl.h>
 
 
 // Clears the connect parameters and fills in their defaults.

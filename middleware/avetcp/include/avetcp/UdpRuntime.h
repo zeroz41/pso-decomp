@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <avetcp/SocketEvents.h>
 #include <avetcp/IPv6Send.h>
-#include "pso/network/NetworkReceiveCallback.h"
+#include <avetcp/NetworkReceiveCallback.h>
 
 typedef struct NetworkAddress {
     u32 family;

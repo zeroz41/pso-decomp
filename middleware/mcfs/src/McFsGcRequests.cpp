@@ -1,7 +1,6 @@
 #include "types.h"
 #include <mcfs/McFsGcRequests.h>
 #include <mcfs/McFsGc.h>
-#include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include <string.h>
 #define PSO_SDK_COMPACT_MATH
 #include <mcfs/CardFileEntry.h>

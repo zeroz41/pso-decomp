@@ -2,7 +2,7 @@
 #ifndef PSO_NETWORK_NETTCPSTATE_H
 #define PSO_NETWORK_NETTCPSTATE_H
 #include "types.h"
-#include "pso/network/TcpSendQueue.h"
+#include <avetcp/TcpSendQueue.h>
 #include <avetcp/IPv6Send.h>
 #include <avetcp/SocketEvents.h>
 #include <avetcp/UdpRuntime.h>

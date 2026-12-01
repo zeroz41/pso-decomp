@@ -39,4 +39,23 @@ s32 take_card_mount_result(s32 channel, s32 *card_detail);
 s32 take_card_find_result(s32 card_channel, s32 *card_detail);
 s32 request_card_find(s32 card_channel, const char *name);
 
+// One pending memory-card request per slot (A, B), stepped by update_card_requests.
+struct CardRequestSlot {
+    void *buffer;    // read/write data
+    char name[32];
+    char new_name[32];   // rename target
+    s32 kind;        // 1 mount, 2 create, 3 open, 4 read, 5 write, 6 rename, 7 delete, 8 set attributes, 9 find file
+    s32 step;        // state of the request's state machine
+    s32 offset;      // read/write offset
+    s32 length;      // read/write/create size
+    s32 file_index;  // entry in the open-file table
+    s32 status;      // 200 while pending, then 0 or a negative error
+    s32 result;      // last CARD call's result
+    s32 file_no;     // CARDSetAttributes file number
+    u8 attr;         // CARDSetAttributes attributes
+    u8 pad65[3];
+};
+
+extern CardRequestSlot load_request_slots[2];
+
 #endif

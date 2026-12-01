@@ -2,7 +2,7 @@
 #define PSO_NETWORK_IPV6_H
 
 #include "types.h"
-#include "pso/network/NetworkReceiveCallback.h"
+#include <avetcp/NetworkReceiveCallback.h>
 #include <stddef.h>
 
 typedef struct IPv6Address {
