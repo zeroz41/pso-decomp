@@ -187,11 +187,15 @@ LAYOUT_ASSERT(TPlyJoinLobbyEntryCharDataOffset, offsetof(TPlyJoinLobbyEntry, cha
 // The guild card tag the server hands out with 80.
 class TGenGuildCardTag {
 public:
-    u8 tag0;
+    // At least one field was mutable, as in gc_tag (see TPlyGuildCardTag.h): this class's compiler-generated
+    // copy constructor copies field by field. Which field changes no code; tag0 is a guess.
+    mutable u8 tag0;
     u8 tag1;
     u16 tag2;
     u32 guildcard_number;
 public:
+    // CodeWarrior only generates a copy constructor (the game has one) for a class that declares a
+    // constructor, so this class had one; its body is unknown.
     TGenGuildCardTag() {};
 
     void bswap();

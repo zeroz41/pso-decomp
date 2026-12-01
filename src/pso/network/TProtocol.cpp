@@ -714,10 +714,6 @@ extern packet *server_packet;
 
 
 #include "pso/item/TItem.h"
-extern "C" {
-TRecvGenerateID *__ct__15TRecvGenerateIDFRC15TRecvGenerateID(TRecvGenerateID *dst, TRecvGenerateID *src);
-void __ct__16TGenGuildCardTagFRC16TGenGuildCardTag(TGenGuildCardTag *dst, TGenGuildCardTag *src);
-}
 
 void TProtocol::recv_pso_regist_check(packet &pkt) {
 	packet_header tmp = pkt.pkt.header;
@@ -1307,18 +1303,6 @@ void TProtocol::recv_generate_id(packet &pkt) {
 	}
 };
 
-TRecvGenerateID *__ct__15TRecvGenerateIDFRC15TRecvGenerateID(TRecvGenerateID *dst, TRecvGenerateID *src) {
-    *(u32 *)&dst->header = *(u32 *)&src->header;
-    dst->client_id = src->client_id;
-    __ct__16TGenGuildCardTagFRC16TGenGuildCardTag(&dst->tag, &src->tag);
-    return dst;
-}
-void __ct__16TGenGuildCardTagFRC16TGenGuildCardTag(TGenGuildCardTag *dst, TGenGuildCardTag *src) {
-    dst->tag0 = src->tag0;
-    dst->tag1 = src->tag1;
-    dst->tag2 = src->tag2;
-    dst->guildcard_number = src->guildcard_number;
-}
 void TProtocol::recv_pso_data_long(packet &pkt) {
 	TRecvPsoDataLong &tmp = as(TRecvPsoDataLong &, pkt);
 	tmp.bswap();
