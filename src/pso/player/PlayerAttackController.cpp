@@ -30,7 +30,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/item/TItemTimerEvent.h"

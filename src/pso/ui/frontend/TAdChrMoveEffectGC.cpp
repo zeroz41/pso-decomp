@@ -5,7 +5,7 @@
 #include "pso/render/Draw2D.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/NinjaTypes.h"

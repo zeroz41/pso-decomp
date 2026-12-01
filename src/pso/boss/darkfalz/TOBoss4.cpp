@@ -4,27 +4,27 @@
 #include <stdlib.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
 #include "pso/math/ScratchVectors.h"
 #include "pso/boss/darkfalz/TOBoss4.h"
 #include "pso/boss/darkfalz/TOBoss4Bird.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/boss/darkfalz/TOBoss4Tower.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaModel.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/math/AngleUnits.h"
 
 const char *bm_o_boss4_model_names[7] = {

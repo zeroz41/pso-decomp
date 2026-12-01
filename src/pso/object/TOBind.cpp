@@ -2,16 +2,16 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/object/TOBind.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/BmlResourceLoad.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjMotion.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
@@ -19,7 +19,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/quest/TQuestManager.h"
 #include "pso/quest/TQuestThread.h"
 

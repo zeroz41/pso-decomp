@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 #include "pso/math/AngleUnits.h"
 

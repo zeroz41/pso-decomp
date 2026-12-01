@@ -3,16 +3,16 @@
 #include "pso/effect/photon/TPhotonMagicSquare.h"
 #include "pso/effect/particle/ParticleFactory.h"
 
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/StripBufferPair.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/vector.h"
 
 #include "pso/audio/SoundRequests.h"
@@ -21,7 +21,7 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"

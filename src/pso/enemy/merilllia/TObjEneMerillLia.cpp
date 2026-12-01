@@ -6,7 +6,7 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "types.h"
 #include "pso/system/AreaSound.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
@@ -18,11 +18,11 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
 #include <stdlib.h>
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 
 
@@ -42,7 +42,7 @@
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/ui/TLevelSelect.h"
@@ -50,19 +50,19 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"

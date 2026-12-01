@@ -17,7 +17,7 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/network/client_id.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/ArrayCount.h"

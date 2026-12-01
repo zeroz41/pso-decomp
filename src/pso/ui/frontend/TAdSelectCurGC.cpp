@@ -1,11 +1,11 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/TextureState.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/frontend/TAdSelectCurGC.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/task/TObject.h"

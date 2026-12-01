@@ -36,7 +36,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/byteswap.h"
 #include "pso/item/item_create.h"

@@ -19,7 +19,7 @@
 #include "pso/network/NetworkWaitIcon.h"
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/network/TTcpSocketTypes.h"
 #include "libc/ctype.h"
 #include "pso/system/ArrayCount.h"

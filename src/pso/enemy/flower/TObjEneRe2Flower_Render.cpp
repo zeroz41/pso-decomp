@@ -1,7 +1,7 @@
 #include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "types.h"
 
 struct NJS_OBJECT;
@@ -9,21 +9,21 @@ struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/audio/SoundRequests.h"
 

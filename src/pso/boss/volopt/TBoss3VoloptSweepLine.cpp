@@ -2,19 +2,19 @@
 
 #include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/render/RgbaColor.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 #include <stdlib.h>
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/math/AngleUnits.h"
 
 __declspec(section ".data") static RgbaColor volopt_sweep_line_colors[2] = {

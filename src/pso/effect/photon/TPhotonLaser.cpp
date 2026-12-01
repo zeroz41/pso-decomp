@@ -1,5 +1,5 @@
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/effect/photon/TPhotonLaser.h"
 #include "pso/system/vector.h"
@@ -10,11 +10,11 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/math/AngleUnits.h"
 

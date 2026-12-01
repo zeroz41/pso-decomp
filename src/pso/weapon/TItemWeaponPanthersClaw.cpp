@@ -4,7 +4,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 void TItemWeaponPanthersClaw::transform_model_node() { if (get_model_node_counter() == 1) { scale_current_matrix(&scale.x); } }
 

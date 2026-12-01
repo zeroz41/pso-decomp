@@ -1,13 +1,13 @@
 #include "types.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include <stdlib.h>
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/model_render_state.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/boss/darkfalz/TBoss4Type3.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/EntityId.h"
 

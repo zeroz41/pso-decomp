@@ -5,7 +5,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticle.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/ParticleBallistic.h"
 #include "pso/effect/particle/ParticleOrbit.h"

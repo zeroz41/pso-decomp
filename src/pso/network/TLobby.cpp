@@ -42,7 +42,7 @@
 #include "pso/network/LegacyEnemyKill.h"
 #include "pso/ui/city/TCheckRoomSequence.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/ui/keyboard/KeyboardKeyState.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/ui/window/TWindowCtrl.h"

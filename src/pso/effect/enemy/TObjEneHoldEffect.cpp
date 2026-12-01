@@ -8,12 +8,12 @@
 
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjBase.h"
 
 #pragma readonly_strings on

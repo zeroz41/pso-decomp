@@ -3,8 +3,8 @@
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/TextureState.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"
 

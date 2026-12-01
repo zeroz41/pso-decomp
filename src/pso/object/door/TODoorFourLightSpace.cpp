@@ -8,7 +8,7 @@
 #include "pso/object/base/TObjMapObject.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/door/TODoorBase.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -19,12 +19,12 @@
 #include "pso/object/seabed/TObjSeabedSuisoBrakable.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/ui/hud/SplitScreenQuery.h"

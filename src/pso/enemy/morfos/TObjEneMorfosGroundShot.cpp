@@ -12,9 +12,9 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjBase.h"

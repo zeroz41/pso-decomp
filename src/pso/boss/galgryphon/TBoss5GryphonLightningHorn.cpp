@@ -13,14 +13,14 @@
 #include "pso/boss/galgryphon/TBoss5GryphonLightningWing.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningHorn.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/AngleLookup.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/BoxCollision.h"
+#include <ginja/BoxCollision.h>
 
 #pragma readonly_strings on
 

@@ -1,8 +1,8 @@
 #ifndef PSO_RENDER_TTEXTUREWAVE_H
 #define PSO_RENDER_TTEXTUREWAVE_H
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/GinjaTextureInput.h>
 
 struct NJS_TEXLIST;
 struct GvrTexture;

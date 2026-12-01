@@ -7,7 +7,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/Language.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowDD_WS_ScrollBar.h"

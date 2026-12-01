@@ -4,9 +4,9 @@
 #include "pso/effect/TEffStarLight2D.h"
 #include "types.h"
 #include "pso/system/data/FlagWord.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/item/TItem.h"
 #include "pso/item/TItemAttackColBase.h"
@@ -20,7 +20,7 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"

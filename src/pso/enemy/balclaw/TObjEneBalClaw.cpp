@@ -6,7 +6,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/player/LocalClientId.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ArrayCount.h"

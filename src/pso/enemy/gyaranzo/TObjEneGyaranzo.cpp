@@ -32,12 +32,12 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzo.h"
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/system/vector.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzoMine.h"
 #include "pso/object/TObjChip.h"
@@ -52,7 +52,7 @@
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"

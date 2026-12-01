@@ -6,7 +6,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/math/AngleUnits.h"
 
 void TItemWeaponMechgun::transform_model_node() {

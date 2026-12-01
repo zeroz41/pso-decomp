@@ -26,10 +26,10 @@
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
 #include "pso/audio/SoundRequests.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"

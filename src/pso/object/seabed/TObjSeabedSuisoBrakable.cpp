@@ -19,15 +19,15 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/vector.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/ArrayCount.h"
 
 s32 TObjSeabedSuisoBrakable::texture_entries[5];

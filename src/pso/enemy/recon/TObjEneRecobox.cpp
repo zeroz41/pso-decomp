@@ -13,9 +13,9 @@
 #include "pso/object/base/TObjMotion.h"
 
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 
 #include "pso/system/vector.h"
 
@@ -36,17 +36,17 @@
 
 #include "pso/render/RenderFadeState.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/player/TObjPlayer.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #include "pso/system/task/TObject.h"
 
@@ -78,14 +78,14 @@
 
 #include "pso/system/SoundEffect.h"
 
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
 
 #include "pso/ui/window/TWindowSubComCard.h"
 
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/BattleParamTables.h"

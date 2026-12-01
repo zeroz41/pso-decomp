@@ -5,7 +5,7 @@
 #include "pso/boss/goldragon/TBoss8DragonPart.h"
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/object/TObjControl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SubtractiveRng.h"

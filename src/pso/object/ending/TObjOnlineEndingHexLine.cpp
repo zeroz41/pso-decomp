@@ -7,7 +7,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include "pso/system/ControllerInput.h"

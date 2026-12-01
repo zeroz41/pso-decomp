@@ -2,7 +2,7 @@
 #include "pso/object/base/TAttackCollider.h"
 #include "pso/object/base/HitEligibility.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/AreaAttackContact.h"

@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include <cri/adx/Adxf.h>
 #include "pso/math/FloatRounding.h"
 #include "types.h"

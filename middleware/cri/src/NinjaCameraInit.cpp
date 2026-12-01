@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/math/AngleUnits.h"
 
 #pragma push

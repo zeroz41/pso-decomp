@@ -1,13 +1,13 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/effect/sprite/TQuadSprite.h"
 #include "pso/effect/particle/ParticleRadial.h"
 #include "pso/render/render_util.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/vector.h"
@@ -29,14 +29,14 @@
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/audio/SoundRequests.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"

@@ -6,7 +6,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/technique/TTecDeband.h"
 #include "pso/technique/TTecSifta.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/AngleUnits.h"
 

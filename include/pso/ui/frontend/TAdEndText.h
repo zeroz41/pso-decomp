@@ -3,7 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
 

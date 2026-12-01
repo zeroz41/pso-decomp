@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/camera/TCameraDebugOrbit.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
 
 TCameraController *TCameraDebugOrbit::create() {

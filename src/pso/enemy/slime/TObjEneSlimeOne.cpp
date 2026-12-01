@@ -3,10 +3,10 @@
 #include "pso/enemy/slime/SlimeAnimationState.h"
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/enemy/slime/TObjEneSlimeOne.h"
 #include "pso/quest/GlobalNewDelete.h"
 #include "pso/enemy/sorcerer/TObjEneRe4Bit.h"

@@ -30,19 +30,19 @@
 
 #include "pso/enemy/sorcerer/TObjEneRe4Sorcerer.h"
 
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 
 #include "pso/system/vector.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 
@@ -62,7 +62,7 @@
 
 #include "pso/enemy/sorcerer/TObjEneRe4Bit.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/render/MaterialShadeFade.h"
 #include "pso/object/base/TObjBase.h"
@@ -93,9 +93,9 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
 #include "pso/render/ScreenSpriteDraw.h"

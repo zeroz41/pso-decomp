@@ -5,7 +5,7 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
@@ -17,11 +17,11 @@
 #include "pso/ui/frontend/TAdLdQuestPrtGC.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"

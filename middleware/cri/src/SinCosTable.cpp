@@ -1,6 +1,6 @@
 #include "types.h"
 #include <cri/FloatRound.h>
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <math.h>
 
 #pragma push

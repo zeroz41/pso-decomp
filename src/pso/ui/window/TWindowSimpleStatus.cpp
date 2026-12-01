@@ -15,7 +15,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/ui/window/TWindowSubComCard.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowStatusGaugeFeedback.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
@@ -27,12 +27,12 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/window/WindowLayout.h"
 #include <stdlib.h>
 #include "pso/map/area/AreaScene.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"

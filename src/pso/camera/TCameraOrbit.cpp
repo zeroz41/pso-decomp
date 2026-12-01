@@ -1,14 +1,14 @@
 // The player 0 orbit camera (mode 7), and TCameraController::set_target_pos.
 #include "types.h"
 #include "pso/camera/TCameraOrbit.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/ControllerInputState.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 
 TCameraController *TCameraOrbit::create() {
     return new TCameraOrbit();

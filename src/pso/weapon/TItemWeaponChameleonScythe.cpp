@@ -3,7 +3,7 @@
 #include "pso/weapon/TItemWeaponChameleonScythe.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponChameleonScythe::transform_model_node() {

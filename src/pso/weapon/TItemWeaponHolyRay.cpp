@@ -7,7 +7,7 @@
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/math/AngleUnits.h"
 
 

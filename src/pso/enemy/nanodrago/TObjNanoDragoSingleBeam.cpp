@@ -19,13 +19,13 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/map/CsnQuery.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/math/AngleUnits.h"
 
 

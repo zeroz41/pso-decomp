@@ -5,7 +5,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/camera/CameraPlayback.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/animation/MotionContext.h"
+#include <ginja/MotionContext.h>
 #include <dolphin/mtx.h>
 #include "pso/map/FloorArea.h"
 

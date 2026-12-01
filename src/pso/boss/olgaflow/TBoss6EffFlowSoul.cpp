@@ -13,8 +13,8 @@
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 

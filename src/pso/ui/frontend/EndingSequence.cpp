@@ -7,7 +7,7 @@
 #include "pso/ui/frontend/EndingSequence.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/movie/TMovie.h"
@@ -17,9 +17,9 @@
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/system/AsyncFileRead.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"

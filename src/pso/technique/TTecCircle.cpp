@@ -9,7 +9,7 @@
 #include "pso/technique/TechniqueParams.h"
 
 #include "pso/system/task/TObject.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"

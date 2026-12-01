@@ -1,7 +1,7 @@
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
 #include "pso/ui/window/SmallFontText.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include <stddef.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/effect/particle/TParticleCtrl.h"

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "pso/system/memory.h"
 #include "pso/render/MericarolTexture.h"
 #include "pso/render/psoLoadTexture.h"

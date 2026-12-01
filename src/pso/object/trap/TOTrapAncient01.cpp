@@ -11,19 +11,19 @@
 #include "pso/render/RenderFadeState.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/map/FloorArea.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include <stdlib.h>
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/math/ScratchVectors.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
@@ -33,7 +33,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/client_id.h"
 #include "pso/network/TLobby.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/TObjChip.h"
 #include "pso/system/SoundEffect.h"
 

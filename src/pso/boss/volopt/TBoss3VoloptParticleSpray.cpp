@@ -2,7 +2,7 @@
 
 #include "pso/boss/volopt/TBoss3VoloptParticleSpray.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"

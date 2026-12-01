@@ -5,7 +5,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/render/GinjaModel.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/object/ambient/TOBiwaMushi.h"
 #include "pso/object/TOMekaFish00.h"

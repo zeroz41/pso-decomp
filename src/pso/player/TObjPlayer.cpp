@@ -21,10 +21,10 @@
 #include "pso/object/TActorLight.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/TPlyOnCountOver.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkMaterialState.h>
 
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/player/PlayerTaskEffects.h"
 #include "types.h"
 #include <stdlib.h>
@@ -88,7 +88,7 @@
 #include "pso/technique/TTecLuker.h"
 #include "pso/ui/window/TWindowActionPalette.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/map/FloorArea.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/object/base/CollisionBodySet.h"
@@ -97,7 +97,7 @@
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/item/TItemList.h"
 #include "pso/player/TPlyItem.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/warp/TObjAreaWarpQuest.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -111,9 +111,9 @@
 #include "pso/render/BlobShadow.h"
 #include "pso/object/base/CollisionActorLookup.h"
 
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/render/model_render_state.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/math/ScratchVectors.h"
@@ -127,13 +127,13 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/player/TPlayerBattleCtrl.h"
 #include "pso/player/TBattleMusicGainTask.h"
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/network/protocol/subcommand_validation.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"

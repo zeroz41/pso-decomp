@@ -2,7 +2,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -18,11 +18,11 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/item/TItemEquipBase.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCharaHelpers.h"

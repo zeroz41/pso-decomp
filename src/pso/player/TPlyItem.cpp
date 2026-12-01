@@ -26,7 +26,7 @@
 #include "pso/system/vector.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjCharaHelpers.h"

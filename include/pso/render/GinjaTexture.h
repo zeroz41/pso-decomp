@@ -1,7 +1,7 @@
 #ifndef PSO_RENDER_GINJATEXTURE_H
 #define PSO_RENDER_GINJATEXTURE_H
 
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 
 typedef struct GinjaTextureError {
     s32 entry_index;

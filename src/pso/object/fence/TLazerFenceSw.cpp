@@ -10,13 +10,13 @@ struct NJS_TEXLIST;
 
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/MaterialAlphaCompare.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MaterialAlphaCompare.h>
 #include "pso/render/render_util.h"
 #include <dolphin/base/PPCArch.h>
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 
 #include "pso/object/door/TObjDoorJung.h"
 #include "pso/camera/CameraDistanceFade.h"
@@ -30,16 +30,16 @@ struct NJS_TEXLIST;
 #include "pso/object/cave/TOAirconCave01.h"
 #include "pso/object/key/TOKey.h"
 #include "pso/npc/TObjNpcEnemy.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/ArrayCount.h"
 
 

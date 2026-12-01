@@ -4,8 +4,8 @@
 #include "pso/item/TItem.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/item/TItemEffLandHit.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "pso/math/AngleUnits.h"

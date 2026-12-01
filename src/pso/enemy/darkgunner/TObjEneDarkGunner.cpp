@@ -15,7 +15,7 @@
 
 #include "pso/effect/enemy/TEneEffHamon.h"
 
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 
 #include "types.h"
 
@@ -37,22 +37,22 @@
 
 #include "pso/enemy/darkgunner/TObjEneDarkGunner.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 #include "pso/system/SoundEffect.h"
 
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
 #include <stdlib.h>
 
 
 #include "pso/render/render_util.h"
 
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/map/CsnQuery.h"
@@ -74,7 +74,7 @@
 
 #include "pso/ui/hud/TNowLoading.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 
@@ -91,14 +91,14 @@
 #include "pso/object/TObjControl.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TDeadSpot.h"

@@ -16,14 +16,14 @@
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkMaterialState.h>
 #include "pso/boss/darkfalz/TBoss4Fade.h"
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
@@ -31,7 +31,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/PadRumble.h"
 #include "pso/system/vector.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 
 
 #include "pso/object/base/TObjMotion.h"
@@ -64,17 +64,17 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/DebugFont.h>
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/ending/TObjOnlineEnding.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"

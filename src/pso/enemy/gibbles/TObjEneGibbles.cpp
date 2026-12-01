@@ -16,8 +16,8 @@ struct NJS_OBJECT;
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TObjControl.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "types.h"
 #include "pso/object/base/TObjChara.h"
@@ -26,10 +26,10 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/gibbles/TObjEneGibbles.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/vector.h"
@@ -41,7 +41,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/player/PlayerCommands.h"
@@ -55,10 +55,10 @@ struct NJS_OBJECT;
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/EnemyMovement.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
 #include "pso/network/client_id.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"

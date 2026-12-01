@@ -1,5 +1,5 @@
 #include "pso/math/ClampedStep.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include "pso/network/protocol/protocol_types.h"
 #include "types.h"
 #include "pso/network/TGameProtocol.h"
@@ -15,12 +15,12 @@
 #include "pso/weapon/TItemAttackCol.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixStack.h>
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/GinjaTextureMatrices.h"
+#include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/ArrayCount.h"
 

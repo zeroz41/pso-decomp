@@ -3,15 +3,15 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/cave/TOCakeshopCave01.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/ArrayCount.h"
 
 const char *bm_fs_obj_cakeya_model_names[] = {"fs_obj_cakeya.gj", NULL};

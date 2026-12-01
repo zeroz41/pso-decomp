@@ -2,7 +2,7 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
 

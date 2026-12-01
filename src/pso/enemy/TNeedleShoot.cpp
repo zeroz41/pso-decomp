@@ -15,8 +15,8 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
 

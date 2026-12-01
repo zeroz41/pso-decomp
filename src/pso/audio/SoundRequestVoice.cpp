@@ -16,7 +16,7 @@
 #include "dolphin/mtx.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/network/client_id.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"

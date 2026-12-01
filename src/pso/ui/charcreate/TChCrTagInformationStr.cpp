@@ -1,6 +1,6 @@
 #include "pso/ui/charcreate/TChCrTagInformationStr.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
 #include "pso/math/TMath.h"
 #include "pso/ui/MenuText.h"

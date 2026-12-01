@@ -4,7 +4,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/animation/MotionContext.h"
+#include <ginja/MotionContext.h>
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
 
@@ -14,10 +14,10 @@ struct NJS_OBJECT;
 
 #include "pso/enemy/TObjEnemy.h"
 
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 
 #include "pso/system/vector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 
 #include "pso/network/protocol/protocol_types.h"
 
@@ -53,14 +53,14 @@ struct NJS_OBJECT;
 
 #include "pso/boss/derolle/TBoss2MotionProfile.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
 
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
@@ -80,7 +80,7 @@ struct NJS_OBJECT;
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
 
 #include "pso/boss/derolle/TBoss2Fin.h"
@@ -94,10 +94,10 @@ struct NJS_OBJECT;
 
 #include "pso/boss/derolle/TBoss2FloorMine.h"
 #include "pso/enemy/AttackTargetHistory.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
 #include "pso/camera/CameraHelpers.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
@@ -128,7 +128,7 @@ struct NJS_OBJECT;
 
 #include "pso/ui/window/TWindowCtrl.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 
 #include "pso/system/BmlResourceDescriptor.h"

@@ -1,5 +1,5 @@
 #include <string.h>
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include <cri/adx/Adxf.h>
 #include "pso/item/TItemTexLoad.h"
 #include "pso/system/BmlAccessors.h"

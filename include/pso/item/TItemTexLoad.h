@@ -3,7 +3,7 @@
 
 struct AdxfHandle;
 #include "pso/system/task/TObject.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/item/TItemData.h"
 
 class TItemTexLoad : public TObject {

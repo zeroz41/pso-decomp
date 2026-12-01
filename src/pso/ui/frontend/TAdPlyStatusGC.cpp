@@ -7,11 +7,11 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowTextDraw.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/charcreate/CharacterPreview.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/DisplayNames.h"
 #include "pso/ui/frontend/TAdGuideButtonGC.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"

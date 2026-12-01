@@ -1,10 +1,10 @@
 #include "pso/ui/frontend/TAdGuideButtonGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/vector.h"
 #include "pso/system/ArrayCount.h"
 

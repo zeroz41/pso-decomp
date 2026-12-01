@@ -5,9 +5,9 @@
 #include <string.h>
 #include <cri/adx/Adxf.h>
 #include "pso/system/memory.h"
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include "pso/system/TGStream.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/system/BmlResource.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"

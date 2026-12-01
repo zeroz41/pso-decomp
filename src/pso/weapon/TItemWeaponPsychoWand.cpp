@@ -11,8 +11,8 @@
 #include "pso/technique/TTecFoie.h"
 #include "pso/map/FloorArea.h"
 #include "pso/item/TItem.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"

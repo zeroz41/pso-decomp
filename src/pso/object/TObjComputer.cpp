@@ -9,7 +9,7 @@
 #include "pso/object/TObjComputer.h"
 #include "pso/object/TObjGbAdvance.h"
 #include "pso/object/TObjMesBase.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/container/TObjContainerAbeEnemy.h"
 #include "pso/map/FloorArea.h"
@@ -18,18 +18,18 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyAncient01.h"
 #include "pso/npc/TObjNpcEnemy.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
 #include "pso/player/PlayerCommands.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include <dolphin/base/PPCArch.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

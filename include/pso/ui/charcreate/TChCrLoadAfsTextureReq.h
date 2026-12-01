@@ -5,8 +5,8 @@ struct AdxfHandle;
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/GinjaTextureInput.h>
 
 struct TChCrLoadAfsTextureReqArgs {
     NJS_TEXLIST *textures;

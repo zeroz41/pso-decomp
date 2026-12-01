@@ -11,12 +11,12 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/BmlResource.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/TextureLoad.h>
 #include "pso/ui/charcreate/TChCrLoadAfs.h"
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include <string.h>
 #include "pso/system/ArrayCount.h"
 

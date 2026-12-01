@@ -4,8 +4,8 @@
 #include "pso/system/BmlResource.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/object/city/CityTraffic.h"
 #include "types.h"
 #include "pso/system/BmlResourceLoader.h"
@@ -54,7 +54,7 @@
 #include "pso/map/FloorArea.h"
 
 #include "pso/render/NinjaUtil.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 
@@ -62,11 +62,11 @@
 
 #include "pso/object/base/TObjCharaHelpers.h"
 
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/object/warp/TObjWarpBase.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -79,7 +79,7 @@
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/ArrayCount.h"
 
 

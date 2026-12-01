@@ -4,11 +4,11 @@
 #include "pso/object/TObjBigTuitate.h"
 #include "pso/object/TObjTuitate.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/system/BmlResourceLoad.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
@@ -19,10 +19,10 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/map/TObjMapCsn.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"

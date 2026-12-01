@@ -15,7 +15,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/slime/TObjEneSlime.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/enemy/slime/SlimeAnimationState.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
@@ -25,12 +25,12 @@ struct NJS_OBJECT;
 #include "pso/enemy/slime/TObjEneSlimeOne.h"
 #include "pso/enemy/slime/TObjEneSlimeTailAttack.h"
 #include "pso/enemy/slime/TObjEneSlimeWaterBomb.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/system/vector.h"
@@ -43,17 +43,17 @@ struct NJS_OBJECT;
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/TObjControl.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
 #include "pso/object/base/ActorCollision.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/system/task/TMainTask.h"
@@ -203,7 +203,7 @@ const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
 // ---- folded from src/pso/enemy/TObjEneSlime.cpp ----
 
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 
 
 #include "pso/render/model_render_state.h"
@@ -219,7 +219,7 @@ const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
 // ---- folded from src/pso/player/TObjPlayer_800EBE2C.cpp ----
 
 #include "pso/render/MaterialColorFade.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/BlobShadow.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"

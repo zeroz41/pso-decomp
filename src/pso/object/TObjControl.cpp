@@ -48,7 +48,7 @@
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/font/TFontSmallTask.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
 #include "pso/enemy/AreaSoundRemap.h"

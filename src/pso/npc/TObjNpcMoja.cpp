@@ -6,23 +6,23 @@
 #include "pso/npc/TObjNpcBase.h"
 #include "pso/npc/TObjNpcFemaleBase.h"
 #include "pso/npc/TObjNpcMoja.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/object/TObjControl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/BmlResource.h"
 #include "pso/enemy/moja/TObjEneMoja.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/GinjaTextureMatrices.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaTextureMatrices.h>
+#include <ginja/MatrixReflect.h>
 
 
 TObjMotionAction moja_action_table[2] = {

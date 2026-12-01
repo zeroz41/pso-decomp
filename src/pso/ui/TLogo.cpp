@@ -23,7 +23,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ControllerInput.h"

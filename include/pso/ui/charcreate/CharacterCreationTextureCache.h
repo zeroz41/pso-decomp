@@ -1,7 +1,7 @@
 #ifndef PSO_UI_CHARCREATE_CHARACTERCREATIONTEXTURECACHE_H
 #define PSO_UI_CHARCREATE_CHARACTERCREATIONTEXTURECACHE_H
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/charcreate/CharacterShape.h"
 #include <stddef.h>
 

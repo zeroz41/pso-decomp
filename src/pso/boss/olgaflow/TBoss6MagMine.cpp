@@ -7,7 +7,7 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/object/TObjControl.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/network/TLobby.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
@@ -15,7 +15,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -24,16 +24,16 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/boss/darkfalz/TObjDFHorming.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"

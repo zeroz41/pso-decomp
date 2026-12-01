@@ -6,7 +6,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/particle/TParticle.h"
 

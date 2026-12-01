@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/system/ControllerInputState.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/ui/window/TWindowChoiceSetting.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
@@ -18,7 +18,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/ListPageIndicator.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/ControllerInput.h"
 

@@ -6,18 +6,18 @@
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/TextureState.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/TextureState.h>
 #include "pso/system/vector.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/task/TMainTask.h"
 #include "types.h"
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 
 const char TBoss6CrushRock::class_name_string[] = "TBoss6CrushRock";
 const char TBoss6CrushPtcl::class_name_string[] = "TBoss6CrushPtcl";

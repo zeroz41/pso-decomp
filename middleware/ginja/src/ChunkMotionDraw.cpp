@@ -1,0 +1,105 @@
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ModelDrawCallback.h>
+#include <ginja/MotionContext.h>
+#include "pso/system/NinjaTypes.h"
+#include "types.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
+
+
+
+void clear_chunk_strip_blend_flags() {
+    chunk_render_flags &= 0xFFFFF9FF;
+}
+
+void set_chunk_draw_end_callback(void (*callback)()) {
+    player_chunk_draw_end_callback = callback;
+}
+
+s32 motion_packed_rotation_mode;
+
+void draw_blend_motion_tree(NJS_OBJECT *model, NJS_MOTION_LINK *motion, f32 blend_factor, ModelDrawCallback draw_model) {
+    bind_motion_blend_channels(motion, blend_factor);
+    if (motion_packed_rotation_mode != 0) {
+        select_motion_context(1);
+        current_motion_context->sample_angle_keys = motion_angle_sampler_table[3];
+        select_motion_context(0);
+        current_motion_context->sample_angle_keys = motion_angle_sampler_table[3];
+    }
+    model_draw_context->draw = draw_model;
+    draw_object_tree_recursive(model);
+}
+
+void draw_object_tree_recursive(NJS_OBJECT *node) {
+    void *model;
+    do {
+        push_matrix();
+        apply_motion_node_transform(node);
+        if (chunk_model_node_callback != NULL) {
+            chunk_model_node_callback(node);
+        }
+        model = node->model;
+        if (model != NULL && (node->evalflags & 8) == 0) {
+            model_draw_context->draw(model);
+        }
+        if (node->child != NULL) {
+            draw_object_tree_recursive(node->child);
+        }
+        pop_matrix();
+        node = node->sibling;
+    } while (node != NULL);
+}
+
+void draw_model_blend_motion(NJS_OBJECT *model, NJS_MOTION_LINK *motion, f32 blend_factor) {
+    setup_model_draw_state(model);
+    draw_blend_motion_tree(model, motion, blend_factor, draw_chunk_vertices_cached);
+    end_chunk_draw();
+}
+
+void draw_model_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
+    setup_model_draw_state(model);
+    draw_motion_tree(model, motion, frame, draw_chunk_vertices_cached);
+    end_chunk_draw();
+}
+
+void draw_chunk_model_with_shape_motion(NJS_OBJECT *child, NJS_MOTION *motion, NJS_MOTION *shape, f32 frame) {
+    setup_model_draw_state(child);
+    draw_shape_motion_tree(child, motion, shape, frame, draw_chunk_vertices_cached);
+    end_chunk_draw();
+}
+
+void set_motion_packed_rotation() {
+    motion_packed_rotation_mode = 1;
+}
+
+void clear_motion_packed_rotation() {
+    motion_packed_rotation_mode = 0;
+}
+void draw_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame, ModelDrawCallback draw_model) {
+    bind_motion_context(motion, frame);
+    model_draw_context->draw = draw_model;
+    if (motion_packed_rotation_mode != 0) {
+        current_motion_context->sample_angle_keys = motion_angle_sampler_table[3];
+    }
+    traverse_animated_node_tree(model);
+}
+void traverse_animated_node_tree(NJS_OBJECT *node) {
+    void *model;
+    do {
+        push_matrix();
+        compose_motion_node_matrix(node);
+        if (chunk_model_node_callback != NULL) {
+            chunk_model_node_callback(node);
+        }
+        model = node->model;
+        if (model != NULL && (node->evalflags & 8) == 0) {
+            model_draw_context->draw(model);
+        }
+        if (node->child != NULL) {
+            traverse_animated_node_tree(node->child);
+        }
+        pop_matrix();
+        node = node->sibling;
+    } while (node != NULL);
+}

@@ -24,7 +24,7 @@
 #include "pso/boss/TBoss3VoloptMusicTrigger.h"
 #include "pso/boss/volopt/TBoss3VoloptFadeIn.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/TFogCtrl.h"
@@ -49,7 +49,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjChara.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/enemy/TObjEnemyCustom.h"

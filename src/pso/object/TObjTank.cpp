@@ -5,18 +5,18 @@
 #include "types.h"
 #include "pso/object/TObjTank.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/BmlResourceLoad.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

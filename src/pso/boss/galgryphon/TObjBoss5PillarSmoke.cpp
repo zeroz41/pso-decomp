@@ -4,7 +4,7 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/galgryphon/Boss5CommonResource.h"
 #include "pso/boss/galgryphon/TObjBoss5Pillar.h"

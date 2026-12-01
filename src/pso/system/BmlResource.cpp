@@ -1,5 +1,5 @@
 #include <string.h>
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include "pso/system/NinjaChunk.h"
 #include <cri/adx/Adxf.h>
 #include "pso/system/ResourceFile.h"
@@ -19,7 +19,7 @@
 #include "pso/ui/keyboard/SystemBootInitInternal.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/TextureLoad.h>
 #include "pso/system/FileExtension.h"
 #include "pso/system/FourCC.h"
 #include "pso/system/ArrayCount.h"

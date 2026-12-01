@@ -1,6 +1,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/nanodrago/TObjEneNanoDrago.h"
 #include "types.h"
 #include "pso/render/NinjaUtil.h"
@@ -13,11 +13,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjChara.h"

@@ -1,12 +1,12 @@
 #include "pso/ui/frontend/TAdTitleGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TitleMenuText.h"
 #include "pso/render/render_util.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/OpeningMovie.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/network/TLobby.h"

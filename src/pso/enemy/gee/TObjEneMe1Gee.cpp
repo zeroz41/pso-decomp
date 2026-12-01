@@ -7,8 +7,8 @@
 #include "pso/enemy/TObjEnemyColorFade.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/vector.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
@@ -24,12 +24,12 @@
 #include "pso/enemy/gee/TObjEneMe1Gee.h"
 #include "pso/enemy/gee/TObjEneMe1Gee_NEEDLE.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/system/task/TObject.h"
@@ -39,23 +39,23 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/AngleLookup.h>
 #include "pso/math/AngleUnits.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/AltModel.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/TObjEnemyCustom.h"

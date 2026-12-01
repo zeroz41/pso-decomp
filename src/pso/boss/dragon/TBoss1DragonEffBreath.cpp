@@ -2,7 +2,7 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 
 
 const char TBoss1DragonEffBreath::class_name_string[] = "TBoss1DragonEffBreath";

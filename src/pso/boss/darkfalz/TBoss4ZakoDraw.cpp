@@ -5,27 +5,27 @@
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/CameraViewParams.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/system/vector.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/boss/darkfalz/TBoss4Zako.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/darkfalz/TBoss4Uro.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TBoss4ZakoDraw.h"
 #include "pso/boss/darkfalz/TBoss4ZakoDrawBuffer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/render/Draw2D.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/system/ArrayCount.h"
 
 extern "C" {

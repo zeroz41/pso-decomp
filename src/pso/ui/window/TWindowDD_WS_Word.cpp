@@ -1,7 +1,7 @@
 // Emit the native Word Select methods in their original order.
 #pragma defer_codegen on
 
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"

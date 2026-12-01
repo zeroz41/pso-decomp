@@ -10,7 +10,7 @@
 #include "types.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlResource.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/technique/TTecShot.h"
 #include "pso/technique/TTecGiBarta.h"
@@ -19,12 +19,12 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/audio/SoundRequests.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjMotion.h"

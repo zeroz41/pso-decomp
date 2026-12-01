@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/PadRumble.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjChara.h"
@@ -18,10 +18,10 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/TextureState.h>
 
 
 #include <stddef.h>
@@ -43,18 +43,18 @@
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TTecRaBarta.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
 #include "pso/camera/TCameraFollow.h"
 #include "pso/boss/darkfalz/TObjDFJisin.h"
 #include "pso/boss/darkfalz/TObjDFHorming.h"

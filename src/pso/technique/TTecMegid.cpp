@@ -2,7 +2,7 @@
 #include "pso/system/memory.h"
 #include "pso/technique/TechniqueBandSound.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/technique/TechniqueParams.h"
 #include "types.h"
@@ -16,12 +16,12 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/technique/TTecBarta.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"

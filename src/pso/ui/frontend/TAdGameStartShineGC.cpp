@@ -1,9 +1,9 @@
 #include "types.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/frontend/TAdGameStartShineGC.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/TextureState.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/player/TObjPlayer.h"

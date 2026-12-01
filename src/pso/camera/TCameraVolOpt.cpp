@@ -7,8 +7,8 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 
 void TCameraController::apply_camera_params(s32) {  }
 void TCameraController::reset_state() {  }

@@ -2,7 +2,7 @@
 #define PSO_OBJECT_TDEADSPOT_H
 
 #include "types.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx/GeoTypes.h>
 

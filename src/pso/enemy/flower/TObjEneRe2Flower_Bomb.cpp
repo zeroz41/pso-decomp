@@ -22,8 +22,8 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/AngleLookup.h>
 #include "pso/math/AngleUnits.h"
 
 

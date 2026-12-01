@@ -1,8 +1,8 @@
 #include "pso/system/RelModuleBuffer.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "types.h"
-#include "pso/render/gjSystem.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/gjSystem.h>
+#include <ginja/GinjaView.h>
 #include <stddef.h>
 #include <string.h>
 #include "pso/system/movie/TMovie.h"

@@ -11,19 +11,19 @@
 #include "pso/map/FloorArea.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/render/ChunkMaterialColor.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/math/AngleUnits.h"
 
 const char *dummy_key_cave01_class_name = "TODummyKeyCave01";

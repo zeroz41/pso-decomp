@@ -3,12 +3,12 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/quest/GlobalNewDelete.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/deldepth/TObjEneDelDepth.h"
 #include "pso/enemy/deldepth/TObjEneDelDepthBomb.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 
 #pragma defer_codegen on

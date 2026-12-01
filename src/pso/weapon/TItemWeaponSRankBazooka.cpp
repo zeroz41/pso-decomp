@@ -1,8 +1,8 @@
 #include "pso/math/ClampedStep.h"
 #include "types.h"
 #include "pso/item/TItemEquipBase.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/AngleLookup.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemWeaponSRankBazooka.h"
 #include "pso/effect/item/TItemEffFlame.h"

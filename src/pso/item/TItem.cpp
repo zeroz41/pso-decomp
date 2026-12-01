@@ -38,8 +38,8 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/byteswap.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaUvScroll.h"
 #include "pso/system/THeap.h"
 #include "pso/item/TItemLoad.h"
@@ -48,9 +48,9 @@
 #include "pso/item/item_pmt.h"
 #include "pso/render/render_util.h"
 #include "pso/item/FloorItemSync.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
 #include "pso/system/data/FlagWord.h"
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 #include "pso/weapon/TItemAttacker.h"

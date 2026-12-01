@@ -1,11 +1,11 @@
 #include "pso/system/memory.h"
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 #include "pso/camera/CameraPlayback.h"
 #include "pso/effect/photon/PhotonBlastSummon.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/system/scene/TSceneSora.h"
@@ -19,18 +19,18 @@
 
 #include "pso/map/FloorArea.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"

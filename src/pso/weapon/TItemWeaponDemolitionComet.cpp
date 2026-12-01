@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "pso/weapon/TItemWeaponDemolitionComet.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponDemolitionComet::transform_model_node() {

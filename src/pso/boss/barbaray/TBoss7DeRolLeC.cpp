@@ -6,8 +6,8 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
-#include "pso/animation/MotionContext.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MotionContext.h>
+#include <ginja/DebugFont.h>
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
@@ -49,7 +49,7 @@ struct NJS_OBJECT;
 #include "pso/map/CsnQuery.h"
 #include "pso/boss/TBoss7LaserImpact.h"
 #include "pso/network/protocol/subcmd_6x.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/boss/barbaray/TBoss7TentacleNeedle.h"
 
 #include "pso/boss/barbaray/TBoss7LaserLight.h"
@@ -76,7 +76,7 @@ struct NJS_OBJECT;
 
 #include "pso/ui/window/TWindowCtrl.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/player/TObjPlayer.h"
 
@@ -106,18 +106,18 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/object/base/TObjChara.h"
 
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
 
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 
@@ -133,7 +133,7 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 #include "pso/boss/barbaray/TBoss7JointBreakUp.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/object/TObjControl.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/model_render_state.h"
 #include "pso/map/area/AreaScene.h"

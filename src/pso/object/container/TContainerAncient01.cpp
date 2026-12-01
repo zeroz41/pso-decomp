@@ -18,7 +18,7 @@
 
 #include "pso/map/FloorArea.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 #include "pso/system/SoundEffect.h"
 
@@ -39,11 +39,11 @@ static const f32 ancient01_zero[1] = {0.0f};
 
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/render_util.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
@@ -92,9 +92,9 @@ static const NpcAnimationBinding container_ancient_anim_binding = {
 
 const char *container_ancient01_r_name = "TContainerAncient01R";
 
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/npc/TObjNpcEnemy.h"
@@ -111,7 +111,7 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 #include "pso/object/container/TObjContainerIdoBase.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/quest/QuestFloorDesignation.h"
 
 BmlResource *container_ancient01_bml_resource;

@@ -6,7 +6,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/player/PlayerAttackParams.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "types.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/object/base/TObjMotion.h"
@@ -18,10 +18,10 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/moja/TObjEneMoja.h"
 #include "pso/enemy/BattleParameters.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
@@ -31,14 +31,14 @@
 #include "pso/technique/TTecFoie.h"
 #include "pso/technique/TTecGiBarta.h"
 #include "pso/technique/TTecMegid.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/effect/TAttackTrace.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #include "pso/object/base/TObjChara.h"
 
@@ -47,15 +47,15 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TObjControl.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/math/ScratchVectors.h"
 #include "pso/network/client_id.h"
 #include "pso/render/model_render_state.h"

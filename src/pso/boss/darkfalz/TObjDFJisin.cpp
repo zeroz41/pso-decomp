@@ -12,7 +12,7 @@
 struct NJS_OBJECT;
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/system/vector.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/PadRumble.h"
 #include "pso/player/PlayerClassFlags.h"
@@ -25,9 +25,9 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjChara.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TOBoss4.h"
 #include "pso/boss/darkfalz/TBoss4Type3.h"
@@ -36,25 +36,25 @@ struct NJS_OBJECT;
 #include "pso/ui/hud/TNowLoading.h"
 #include "dolphin/mtx.h"
 #include <stddef.h>
-#include "pso/math/MatrixVector.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/darkfalz/TObjDFJisin.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/ui/charcreate/TCharaMaking.h"
-#include "pso/render/TextureState.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/TextureState.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/boss/darkfalz/TObjDFYutai.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/render_util.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/object/base/TObjBase.h"
 
 
@@ -82,7 +82,7 @@ Vec dark_falz_head_node_position;
 Vec dark_falz_part_node_position;
 Mtx34 df_captured_matrix_pair[2];
 
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"

@@ -1,9 +1,9 @@
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/system/NinjaChunk.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/item/TItemData.h"
 #include "pso/item/TRelDataFile.h"
 #include "pso/system/BmlResource.h"

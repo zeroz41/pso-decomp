@@ -1,8 +1,8 @@
 #include "pso/system/SoundEffect.h"
 #include "types.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/weapon/shoot/TItemShootWindmill.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
@@ -15,11 +15,11 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/TItemWeaponYasminkov9000M.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/math/AngleUnits.h"
 
 void TItemShootWindmill::render() {

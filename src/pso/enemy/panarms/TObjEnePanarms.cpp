@@ -6,8 +6,8 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "types.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
@@ -24,7 +24,7 @@
 #include "pso/enemy/panarms/TObjEnePanBARA.h"
 #include "pso/enemy/panarms/TObjEnePanarmsAtkColli.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TObjDFDemo5.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -37,19 +37,19 @@
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
 
 
 #include "pso/render/RenderFadeState.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/render/BlobShadow.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"

@@ -13,12 +13,12 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/byteswap.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"

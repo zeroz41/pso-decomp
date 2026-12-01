@@ -7,7 +7,7 @@
 #include "pso/ui/frontend/TTitleScene.h"
 
 #include "pso/ui/TTitleMenu.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 
 
 #include "pso/network/TLobby.h"

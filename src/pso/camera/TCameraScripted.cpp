@@ -2,14 +2,14 @@
 #include "pso/camera/TCameraScripted.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/boss/galgryphon/TBoss5GryphonDemo.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/ResourceFile.h"
 #include "pso/system/memory.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
 

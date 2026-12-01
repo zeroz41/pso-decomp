@@ -4,9 +4,9 @@
 
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/ArrayCount.h"
 
 const char *TAdChrSelMovePlateGC_class_name = "TAdChrSelMovePlateGC";

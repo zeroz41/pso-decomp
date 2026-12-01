@@ -7,10 +7,10 @@
 #include "pso/weapon/shoot/TItemShootSRankPunch.h"
 #include "pso/weapon/SpecialProjectileWeapons.h"
 #include "pso/weapon/shoot/TItemShootParticle.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/frontend/TAdRicoRing.h"
 #include "pso/weapon/TItemAttacker.h"

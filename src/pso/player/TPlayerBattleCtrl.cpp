@@ -52,7 +52,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/system/ControllerInputState.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/player/PlayerTrapCounts.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/ui/window/TWindowComCardFollower.h"

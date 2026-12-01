@@ -1,4 +1,4 @@
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "types.h"
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"

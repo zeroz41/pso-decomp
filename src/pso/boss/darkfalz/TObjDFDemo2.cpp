@@ -9,8 +9,8 @@
 #include "pso/system/PadRumble.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/boss/darkfalz/TObjDFDemo3.h"
 #include "pso/boss/darkfalz/TObjDFDemo2.h"
@@ -20,10 +20,10 @@
 #include "pso/boss/darkfalz/TBoss4Uro.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include "pso/math/AngleUnits.h"

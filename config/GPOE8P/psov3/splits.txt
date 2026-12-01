@@ -10011,25 +10011,25 @@ NinjaCameraInit.cpp:
 	.text       start:0x803D64F8 end:0x803D6538
 	.sdata2     start:0x805E0DF0 end:0x805E0DFC
 
-pso/render/GinjaView.cpp:
+GinjaView.cpp:
 	.text       start:0x803D6538 end:0x803D66DC
 	.data       start:0x804FA4F0 end:0x804FA500
 	.sdata2     start:0x805E0E00 end:0x805E0E0C
 
-pso/render/GinjaScreen.cpp:
+GinjaScreen.cpp:
 	.text       start:0x803D66DC end:0x803D676C
 	.sdata2     start:0x805E0E10 end:0x805E0E18
 
-pso/render/GinjaPerspective.cpp:
+GinjaPerspective.cpp:
 	.text       start:0x803D676C end:0x803D6960
 	.bss        start:0x8058CA60 end:0x8058CAB8
 	.sdata2     start:0x805E0E18 end:0x805E0E50
 
-pso/animation/MotionSampling.cpp:
+MotionSampling.cpp:
 	.text       start:0x803D6960 end:0x803D749C
 	.sdata2     start:0x805E0E50 end:0x805E0E88
 
-pso/animation/MotionContext.cpp:
+MotionContext.cpp:
 	.text       start:0x803D749C end:0x803D8030
 	.rodata     start:0x8047E3C8 end:0x8047E3D4
 	.data       start:0x804FA500 end:0x804FA540
@@ -10038,10 +10038,10 @@ pso/animation/MotionContext.cpp:
 	.sbss       start:0x805D76B0 end:0x805D76B8
 	.sdata2     start:0x805E0E88 end:0x805E0EA0
 
-pso/render/MotionDrawState.cpp:
+MotionDrawState.cpp:
 	.sbss       start:0x805D76B8 end:0x805D76C0
 
-pso/render/DebugFont.cpp:
+DebugFont.cpp:
 	.text       start:0x803D8030 end:0x803D8BAC
 	.data       start:0x804FA540 end:0x804FC540
 	.bss        start:0x8058CB48 end:0x8058CB68
@@ -10049,59 +10049,59 @@ pso/render/DebugFont.cpp:
 	.sbss       start:0x805D76C0 end:0x805D76E0
 	.sdata2     start:0x805E0EA0 end:0x805E0ED8
 
-pso/math/MatrixVector.cpp:
+MatrixVector.cpp:
 	.text       start:0x803D8BAC end:0x803D8DE0
 	.sdata      start:0x805D46A8 end:0x805D46B0
 	.sdata2     start:0x805E0ED8 end:0x805E0EE8
 
-pso/math/QuaternionBlend.cpp:
+QuaternionBlend.cpp:
 	.text       start:0x803D8DE0 end:0x803D8F74
 	.sdata2     start:0x805E0EE8 end:0x805E0F00
 
-pso/math/MatrixReflect.cpp:
+MatrixReflect.cpp:
 	.text       start:0x803D8F74 end:0x803D929C
 	.sdata2     start:0x805E0F00 end:0x805E0F38
 
-pso/math/MatrixTransforms.cpp:
+MatrixTransforms.cpp:
 	.text       start:0x803D929C end:0x803D9650
 	.sdata2     start:0x805E0F38 end:0x805E0F48
 
-pso/math/MatrixTranslate.cpp:
+MatrixTranslate.cpp:
 	.text       start:0x803D9650 end:0x803D96A8
 	.sdata      start:0x805D46B0 end:0x805D46B8
 
-pso/system/MatrixStack.cpp:
+MatrixStack.cpp:
 	.text       start:0x803D96A8 end:0x803D9FF0
 	.sdata      start:0x805D46B8 end:0x805D46C0
 	.sdata2     start:0x805E0F48 end:0x805E0F58
 
-pso/system/StringCharTable.cpp:
+StringCharTable.cpp:
 	.text       start:0x803D9FF0 end:0x803DA038
 
-pso/ui/frontend/TextureNameExtension.cpp:
+TextureNameExtension.cpp:
 	.text       start:0x803DA038 end:0x803DA12C
 
-pso/render/GinjaTextureAlloc.cpp:
+GinjaTextureAlloc.cpp:
 	.text       start:0x803DA12C end:0x803DA16C
 
-pso/render/TextureListRelease.cpp:
+TextureListRelease.cpp:
 	.text       start:0x803DA16C end:0x803DA204
 
-pso/render/GinjaTextureTable.cpp:
+GinjaTextureTable.cpp:
 	.text       start:0x803DA204 end:0x803DA798
 
-pso/render/TextureState.cpp:
+TextureState.cpp:
 	.text       start:0x803DA798 end:0x803DAF30
 
-pso/render/GinjaTextureHeader.cpp:
+GinjaTextureHeader.cpp:
 	.text       start:0x803DAF30 end:0x803DB23C
 
-pso/render/GinjaModelQueue.cpp:
+GinjaModelQueue.cpp:
 	.text       start:0x803DB23C end:0x803DB470
 	.bss        start:0x8058CB68 end:0x8058CD7C
 	.sdata2     start:0x805E0F58 end:0x805E0F68
 
-pso/render/GinjaMaterial.cpp:
+GinjaMaterial.cpp:
 	.text       start:0x803DB470 end:0x803DC88C
 	.data       start:0x804FC540 end:0x804FC668
 	.bss        start:0x8058CD80 end:0x8058CE10
@@ -10109,16 +10109,16 @@ pso/render/GinjaMaterial.cpp:
 	.sbss       start:0x805D76E0 end:0x805D7710
 	.sdata2     start:0x805E0F68 end:0x805E0F80
 
-pso/render/ModelDrawContext.cpp:
+ModelDrawContext.cpp:
 	.text       start:0x803DC88C end:0x803DCDA8
 	.rodata     start:0x8047E3D8 end:0x8047E428
 	.bss        start:0x8058CE10 end:0x8058CE40
 	.sbss       start:0x805D7710 end:0x805D7718
 
-pso/render/MaterialAlphaCompare.cpp:
+MaterialAlphaCompare.cpp:
 	.text       start:0x803DCDA8 end:0x803DCDB0
 
-pso/render/gjSystem.c:
+gjSystem.c:
 	.text       start:0x803DCDB0 end:0x803DD5E0
 	.data       start:0x804FC668 end:0x804FC688
 	.bss        start:0x8058CE40 end:0x8058D528
@@ -10126,126 +10126,126 @@ pso/render/gjSystem.c:
 	.sbss       start:0x805D7718 end:0x805D7748
 	.sdata2     start:0x805E0F80 end:0x805E0FB0
 
-pso/render/RenderSbssGlobals.cpp:
+RenderSbssGlobals.cpp:
 	.sbss       start:0x805D7748 end:0x805D77A0
 
-pso/render/RenderUtilSdata.cpp:
+RenderUtilSdata.cpp:
 	.sdata      start:0x805D46D0 end:0x805D46D8
 
-pso/render/TextureLoad.cpp:
+TextureLoad.cpp:
 	.text       start:0x803DD5E0 end:0x803DE778
 	.data       start:0x804FC688 end:0x804FC698
 	.bss        start:0x8058D528 end:0x8058D880
 	.sdata      start:0x805D46D8 end:0x805D46E0
 	.sbss       start:0x805D77A0 end:0x805D77A8
 
-pso/system/MemoryMove.cpp:
+MemoryMove.cpp:
 	.text       start:0x803DE778 end:0x803DE7E0
 
-pso/system/memory.cpp:
+memory.cpp:
 	.text       start:0x803DE7E0 end:0x803DE9C4
 	.rodata     start:0x8047E428 end:0x8047E438
 	.sbss       start:0x805D77A8 end:0x805D77B0
 
-pso/render/ChunkMaterialState.cpp:
+ChunkMaterialState.cpp:
 	.text       start:0x803DE9C4 end:0x803DEE48
 	.data       start:0x804FC698 end:0x804FC744
 	.bss        start:0x8058D880 end:0x8058DB90
 	.sdata      start:0x805D46E0 end:0x805D46E8
 	.sdata2     start:0x805E0FB0 end:0x805E0FC4
 
-pso/system/DiscDirectory.cpp:
+DiscDirectory.cpp:
 	.text       start:0x803DEE48 end:0x803DEE6C
 
-pso/ui/window/ScreenQuadDraw.cpp:
+ScreenQuadDraw.cpp:
 	.text       start:0x803DEE6C end:0x803DF220
 	.sbss       start:0x805D77B0 end:0x805D77B4
 	.sdata2     start:0x805E0FC8 end:0x805E0FCC
 
-pso/render/gjLight.c:
+gjLight.c:
 	.text       start:0x803DF220 end:0x803DF578
 	.data       start:0x804FC748 end:0x804FC780
 	.sdata2     start:0x805E0FD0 end:0x805E0FD8
 
-pso/system/TrailStrip.cpp:
+TrailStrip.cpp:
 	.text       start:0x803DF578 end:0x803DF7A8
 
-pso/math/BoxOverlap.cpp:
+BoxOverlap.cpp:
 	.text       start:0x803DF7A8 end:0x803E112C
 	.rodata     start:0x8047E438 end:0x8047E498
 	.sdata2     start:0x805E0FD8 end:0x805E1000
 
-pso/math/BoxSphereContact.cpp:
+BoxSphereContact.cpp:
 	.text       start:0x803E112C end:0x803E18C0
 	.rodata     start:0x8047E498 end:0x8047E570
 	.sdata2     start:0x805E1000 end:0x805E1020
 
-pso/math/PointLineDistance.cpp:
+PointLineDistance.cpp:
 	.text       start:0x803E18C0 end:0x803E1A58
 	.sdata2     start:0x805E1020 end:0x805E1038
 
-pso/render/GinjaDrawUtil.cpp:
+GinjaDrawUtil.cpp:
 	.text       start:0x803E1A58 end:0x803E1EE8
 	.data       start:0x804FC780 end:0x804FC7F8
 	.bss        start:0x8058DB90 end:0x8058DBB0
 	.sdata      start:0x805D46E8 end:0x805D46F0
 	.sdata2     start:0x805E1038 end:0x805E1050
 
-pso/render/nuReLoadTexture.c:
+nuReLoadTexture.c:
 	.text       start:0x803E1EE8 end:0x803E1F60
 	.data       start:0x804FC7F8 end:0x804FC810
 	.sdata      start:0x805D46F0 end:0x805D46F8
 
-pso/render/SceneFog.cpp:
+SceneFog.cpp:
 	.text       start:0x803E1F60 end:0x803E20B0
 	.sdata      start:0x805D46F8 end:0x805D4700
 	.sbss       start:0x805D77B8 end:0x805D77D0
 	.sdata2     start:0x805E1050 end:0x805E1058
 
-pso/render/ScreenSpaceMatrix.cpp:
+ScreenSpaceMatrix.cpp:
 	.text       start:0x803E20B0 end:0x803E21B8
 	.sdata2     start:0x805E1058 end:0x805E1070
 
-pso/render/ScreenPrimitiveDraw.cpp:
+ScreenPrimitiveDraw.cpp:
 	.text       start:0x803E21B8 end:0x803E2810
 	.bss        start:0x8058DBB0 end:0x8058DBD0
 	.sdata2     start:0x805E1070 end:0x805E1074
 
-pso/render/TexturedVertexDraw.cpp:
+TexturedVertexDraw.cpp:
 	.text       start:0x803E2810 end:0x803E29B0
 	.sdata2     start:0x805E1078 end:0x805E107C
 
-pso/effect/particle/ParticleStrip.cpp:
+ParticleStrip.cpp:
 	.text       start:0x803E29B0 end:0x803E2BAC
 
-pso/render/ProjectedColorDraw.cpp:
+ProjectedColorDraw.cpp:
 	.text       start:0x803E2BAC end:0x803E2D50
 	.sdata2     start:0x805E1080 end:0x805E1084
 
-pso/render/ProjectedStripDraw.cpp:
+ProjectedStripDraw.cpp:
 	.text       start:0x803E2D50 end:0x803E2F28
 	.sdata2     start:0x805E1088 end:0x805E1090
 
-pso/render/ChunkModelDraw.cpp:
+ChunkModelDraw.cpp:
 	.text       start:0x803E2F28 end:0x803E4954
 	.data       start:0x804FC810 end:0x804FC828
 	.bss        start:0x8058DBD0 end:0x8058DC00
 	.sbss       start:0x805D77D0 end:0x805D7808
 	.sdata2     start:0x805E1090 end:0x805E10B0
 
-pso/render/ChunkMotionDraw.cpp:
+ChunkMotionDraw.cpp:
 	.text       start:0x803E4954 end:0x803E4CE0
 	.sbss       start:0x805D7808 end:0x805D7810
 
-pso/enemy/berura/ChunkModelNodeCallback.cpp:
+ChunkModelNodeCallback.cpp:
 	.text       start:0x803E4CE0 end:0x803E4CE8
 	.sbss       start:0x805D7810 end:0x805D7818
 
-pso/render/ChunkVertexColorCache.cpp:
+ChunkVertexColorCache.cpp:
 	.text       start:0x803E4CE8 end:0x803E4D8C
 	.sdata2     start:0x805E10B0 end:0x805E10B8
 
-pso/render/ShapeMotionDraw.cpp:
+ShapeMotionDraw.cpp:
 	.text       start:0x803E4D8C end:0x803E5668
 	.data       start:0x804FC828 end:0x804FC854
 	.bss        start:0x8058DC00 end:0x8058DC48

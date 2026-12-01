@@ -1,7 +1,7 @@
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/camera/CreationCamera.h"
 #include "pso/camera/CameraViewParams.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/charcreate/CreationInput.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationModels.h"

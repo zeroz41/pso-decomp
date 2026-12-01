@@ -9,7 +9,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/reflection.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/memory.h"
 #include "pso/system/scene/TSceneSora.h"
 #include "pso/enemy/recon/TObjEneRecon.h"
@@ -18,17 +18,17 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/render/TextureState.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/TextureState.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/render/FloorReflection.h"
 #include "pso/effect/TEffIndirectSampler.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/GinjaRenderTarget.h"
-#include "pso/render/GinjaTextureMatrices.h"
+#include <ginja/GinjaTextureMatrices.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/CameraCapture.h"
 #define PSO_SDK_COMPACT_MATH
@@ -41,8 +41,8 @@ static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGe
 #include <stddef.h>
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixReflect.h>
 
 s32 is_central_control_area() {
     if ((get_current_floor_area() == AREA_SEABED_UPPER) || (get_current_floor_area() == AREA_SEABED_LOWER) || (get_current_floor_area() == AREA_BARBA_RAY) || (get_current_floor_area() == AREA_OLGA_FLOW)) {

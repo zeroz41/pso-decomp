@@ -1,17 +1,17 @@
 #define RENDER_UTIL_CPP
 #include "pso/render/render_util.h"
 #include <dolphin/gx.h>
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/MaterialAlphaCompare.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MaterialAlphaCompare.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/math/AngleUnits.h"
 

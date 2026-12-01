@@ -3,12 +3,12 @@
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowLayoutEntry.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowStatusGauge.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"

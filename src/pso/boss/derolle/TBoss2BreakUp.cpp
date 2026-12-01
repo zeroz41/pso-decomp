@@ -3,27 +3,27 @@
 // Built -inline off,deferred: the functions below are written last to first (the vtables
 // and TBoss2JointBreakUp::render's .rodata templates before TBoss2BodyBreakUp::render's only come out in that order).
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/system/vector.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/TextureState.h>
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/ArrayCount.h"
 
 extern const f32 breakup_unit;

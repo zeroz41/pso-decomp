@@ -1,7 +1,7 @@
 #pragma readonly_strings on
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/quest/TQuestManager.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
@@ -17,10 +17,10 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/quest/TQuestThread.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -28,16 +28,16 @@
 #include "pso/system/byteswap.h"
 #include "pso/npc/TObjNpcBringer.h"
 #include "pso/npc/TObjNpcEnemy.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/camera/TCameraFollow.h"
 #include "pso/network/client_id.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/EnemyTargeting.h"
@@ -45,10 +45,10 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/DebugFont.h>
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/EnemyTargeting.h"

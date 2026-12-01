@@ -5,7 +5,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/player/LocalClientId.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 FloorTransition::FloorTransition() {
     init_range(0);

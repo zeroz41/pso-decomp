@@ -1,8 +1,8 @@
 #include "types.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/system/memory.h"
 
 #pragma push

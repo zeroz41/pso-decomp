@@ -3,9 +3,9 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include <dolphin/mtx.h>
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/vector.h"
 #include "types.h"
 #include <stddef.h>
@@ -14,10 +14,10 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
 #include <stdlib.h>
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/network/TLobby.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/dragon/TBoss1DragonColli.h"
@@ -30,7 +30,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/render_util.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/CollisionBodySet.h"

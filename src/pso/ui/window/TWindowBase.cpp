@@ -1,6 +1,6 @@
 #include "pso/render/GinjaTexture.h"
 #include <cri/FloatRound.h>
-#include "pso/render/GinjaTextureHeader.h"
+#include <ginja/GinjaTextureHeader.h>
 #include "pso/render/ColorLineList.h"
 #include <stdlib.h>
 #include "types.h"
@@ -24,14 +24,14 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/TextureState.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/system/TLanguage.h"
 #include "pso/ui/chat/TWindowSubShortMail.h"
 #include "pso/system/vector.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/BmlResource.h"

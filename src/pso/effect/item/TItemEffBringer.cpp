@@ -7,14 +7,14 @@
 #include "types.h"
 #include "dolphin/mtx.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
 #include "pso/math/AngleUnits.h"
 
 const char *TItemEffBringer::class_name = "TItemEffBringer";

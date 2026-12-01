@@ -5,7 +5,7 @@
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/boss/darkfalz/TObjBs4CutAtk.h"
 #include "pso/effect/TAttackTrace.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
@@ -20,19 +20,19 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/network/TLobby.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 
 #include "pso/system/task/TObject.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
@@ -77,11 +77,11 @@ typedef TBoss4Type3Handler Type3Handler;
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TTecResta.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/MatrixVector.h>
 #include "pso/camera/TCameraFollow.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TargetCursorList.h"
@@ -89,11 +89,11 @@ typedef TBoss4Type3Handler Type3Handler;
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
 #include "pso/technique/TTecMegid.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/enemy/BattleParamTables.h"
 
 #pragma defer_codegen on

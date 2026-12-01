@@ -5,7 +5,7 @@
 #include "pso/weapon/TItemWeaponDarkMeteor.h"
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/item/TItem.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/AngleUnits.h"

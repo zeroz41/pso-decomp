@@ -20,11 +20,11 @@
 #include "pso/item/TItemEquipBase.h"
 #include "pso/item/TItem.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/math/AngleUnits.h"
 
 struct TItemEquipBase;
@@ -35,7 +35,7 @@ struct TItemEquipBase;
 #include "pso/item/mag/TItemMag.h"
 #include "pso/camera/TObjCamera.h"
 #include "pso/weapon/SpecialProjectileWeapons.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/scene/TScene.h"
 

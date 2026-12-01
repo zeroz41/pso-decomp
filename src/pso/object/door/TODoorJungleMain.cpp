@@ -7,7 +7,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/ArrayCount.h"
@@ -44,17 +44,17 @@ struct NJS_MOTION;
 #include "pso/object/base/TObjCharaHelpers.h"
 
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"

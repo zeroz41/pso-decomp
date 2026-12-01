@@ -1,8 +1,8 @@
 #include "pso/system/memory.h"
-#include "pso/render/GinjaTextureHeader.h"
+#include <ginja/GinjaTextureHeader.h>
 #include "types.h"
 #include "pso/render/ColorLineList.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/render/render_util.h"
 
 #include "pso/ui/window/TWindowCtrlMain.h"
@@ -10,7 +10,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/TLanguage.h"

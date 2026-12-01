@@ -9,8 +9,8 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/math/FloatRounding.h"
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/render/SceneFog.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/SceneFog.h>
 #include <stddef.h>
 #include "pso/map/FloorArea.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -21,8 +21,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/GinjaView.h>
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXPixel.h>
