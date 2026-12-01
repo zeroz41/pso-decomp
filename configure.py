@@ -299,6 +299,9 @@ cflags_pso = [
     "-i include",
     "-i include/clib",  # the C library's headers, as the game's code sees them
     "-i src",
+    # The middleware's headers (middleware/<library>/include/<library>/): the game calls
+    # into these libraries, and they call each other.
+    "-i middleware/musyx/include",
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
@@ -1688,7 +1691,7 @@ def _game_and_middleware_libs() -> List[Dict[str, Any]]:
     starts = [start for _, start, _, _, _ in MIDDLEWARE]
     for unit, addr in _units_from_splits(""):
         src_dir = _middleware_src_dir(unit)
-        if not src_dir and not unit.startswith(("pso/", "musyx/")):
+        if not src_dir and not unit.startswith("pso/"):
             continue
         i = bisect.bisect_right(starts, addr) - 1
         if i < 0 or addr >= MIDDLEWARE_END:

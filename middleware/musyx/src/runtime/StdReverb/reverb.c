@@ -1,7 +1,7 @@
 #include <math.h>
 #include <string.h>
 #include "musyx/runtime/musyx_internal.h"
-#include "pso/audio/SoundReverb.h"
+#include <musyx/SoundReverb.h>
 
 extern "C" {
 
@@ -84,11 +84,11 @@ static const float value0_6 = 0.6f;
 static const double i2fMagic = 4.503601774854144E15;
 
 asm void DoCrossTalk(s32 *a, s32 *b, f32 start, f32 end) {
-#include "orig_asm/musyx/runtime/StdReverb/reverb/DoCrossTalk.inc"
+#include "orig_asm/runtime/StdReverb/reverb/DoCrossTalk.inc"
 }
 
 asm void HandleReverb(s32 *sptr, SoundReverb *rv, s32 k) {
-#include "orig_asm/musyx/runtime/StdReverb/reverb/HandleReverb.inc"
+#include "orig_asm/runtime/StdReverb/reverb/HandleReverb.inc"
 }
 
 #pragma push

@@ -7,7 +7,7 @@ struct Vec;
 
 #include "types.h"
 #include "musyx/musyx.h"
-#include "pso/audio/SoundReverb.h"
+#include <musyx/SoundReverb.h>
 #include <stddef.h>
 
 // One sound group's bank files, as sndPushGroup takes them.

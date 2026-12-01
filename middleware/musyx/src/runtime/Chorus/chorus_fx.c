@@ -111,11 +111,11 @@ static float rsmpTab12khz[512] = {
 static const double i2fMagic = 4.503601774854144E15;
 
 asm void do_src1(_SND_CHORUS_SRCINFO *src) {
-#include "orig_asm/musyx/runtime/Chorus/chorus_fx/do_src1.inc"
+#include "orig_asm/runtime/Chorus/chorus_fx/do_src1.inc"
 }
 
 asm void do_src2(register _SND_CHORUS_SRCINFO *src) {
-#include "orig_asm/musyx/runtime/Chorus/chorus_fx/do_src2.inc"
+#include "orig_asm/runtime/Chorus/chorus_fx/do_src2.inc"
 }
 
 #pragma push

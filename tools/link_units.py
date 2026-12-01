@@ -794,7 +794,7 @@ def scan(write: bool) -> int:
         if meta.get("module_name") not in (None, "psov3"):
             continue
         source = meta.get("source_path") or ""
-        if not source.startswith(("src/pso/", "src/musyx/", "libs/", "build/GPOE8P/orig_asm/")):
+        if not source.startswith(("src/pso/", "libs/", "middleware/", "build/GPOE8P/orig_asm/")):
             continue
         n = unit_name(u)
         exact[n] = unit_is_exact(u) or (n in linked and _proven_by_dol(u))

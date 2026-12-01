@@ -89,7 +89,8 @@ alignment. Many are still provisional and move as units are folded together or s
   for `TLobby.cpp`, `RenderUtilHelpers.h` for `render_util.cpp`). Only that unit includes it, at the point the
   header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header stops with `#error` otherwise.
   `TObjCharaHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
-- `src/musyx/` is the MusyX sound library, one unit per original source file.
+- `middleware/musyx/` is the MusyX sound library (`src/`, and its headers in `include/musyx/`), one unit per original
+  source file.
 - `libs/` holds the Dolphin SDK, MSL and the PowerPC runtime, and MetroTRK, adapted from other GameCube
   decompilations to the versions this game links. [third_party/](../third_party/) lists their origins.
 

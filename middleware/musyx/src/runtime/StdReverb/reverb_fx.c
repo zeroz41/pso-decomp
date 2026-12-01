@@ -1,5 +1,5 @@
 #include "musyx/musyx.h"
-#include "pso/audio/SoundReverb.h"
+#include <musyx/SoundReverb.h>
 #include "musyx/runtime/musyx_internal.h"
 
 extern "C" {
