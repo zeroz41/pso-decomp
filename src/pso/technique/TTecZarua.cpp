@@ -15,6 +15,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -26,16 +28,16 @@ void TTecZarua::create_instance(TObjBase *caster, Vec *pos, TargetCursorList *ta
 
 
 void TTecZarua::calc_range() {
-    TechniqueParams *params = calc_technique_parameters(0xC, this->level, 0xFFFF);
+    TechniqueParams *params = calc_technique_parameters(TECHNIQUE_ZALURE, this->level, NO_ENTITY_ID);
     this->params.copy(params);
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 
 void TTecZarua::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0xc;
+    hit.kind = 12;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, this->contact, 0xc, -1);
+    target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_ZALURE, -1);
 }
 
 void TTecZarua::create_instance(TObjBase *source, Vec *pos, Vec *target, s32 level) {

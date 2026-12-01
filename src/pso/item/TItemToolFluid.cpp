@@ -9,11 +9,11 @@
 s16 TItemToolFluid::get_max_tp() { return this->owner->get_tpmax(); }
 
 s16 TItemToolFluid::calc_large_tp() {
-    return (game_difficulty_selection * 0x32) + get_pmt_amount();
+    return (game_difficulty_selection * 50) + get_pmt_amount();
 }
 
 s16 TItemToolFluid::calc_small_tp() {
-    return (game_difficulty_selection * 0x19) + get_pmt_amount();
+    return (game_difficulty_selection * 25) + get_pmt_amount();
 }
 
 void TItemToolFluid::apply_use_effect() {

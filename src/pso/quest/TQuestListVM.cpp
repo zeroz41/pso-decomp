@@ -32,7 +32,7 @@
 extern const char quest_file_prefix[] = "PSO______0";
 extern const char quest_file_99_name[] = "PSO______099";
 extern const s32 quest_file_first_index = 4;
-extern const s32 quest_file_index_limit = 0x5F;
+extern const s32 quest_file_index_limit = 95;
 
 static const char download_list_title_jp[] = "\x83\x5F\x83\x45\x83\x93\x83\x8D\x81\x5B\x83\x68"; // ダウンロード
 static const char download_list_title[] = "Down Load";
@@ -116,8 +116,8 @@ TQuestListVM::~TQuestListVM() {
 
 void TQuestListVM::update_state() {
     if (update_load_status() != 0) {
-        display_message(get_message_text(0x44), 1);
-        set_state(0x12);
+        display_message(get_message_text(68), 1);
+        set_state(18);
     }
     switch (state) {
     case 0:
@@ -201,7 +201,7 @@ void TQuestListVM::load_quest_vm() {
         decrypted_quest_buffer = tmp_buffer;
         decompression_capacity = 0x40000;
         set_state(2);
-        display_message(get_message_text(0x3F), 1);
+        display_message(get_message_text(63), 1);
     }
 }
 
@@ -209,7 +209,7 @@ void TQuestListVM::scan_memcard_quest_files() {
     char file_name[13];
     s32 has_dat;
     while (scan_index < quest_file_index_limit) {
-        memset(file_name, 0, 0xD);
+        memset(file_name, 0, sizeof(file_name));
         sprintf(file_name, quest_file_name_format, quest_file_prefix, scan_index + 1);
         switch (TAdPlayerLoadGC::find_card_file(scan_card_slot, file_name)) {
         case 0:
@@ -227,7 +227,7 @@ void TQuestListVM::scan_memcard_quest_files() {
             has_dat = 0;
             break;
         }
-        memset(file_name, 0, 0xD);
+        memset(file_name, 0, sizeof(file_name));
         sprintf(file_name, quest_file_name_format, quest_file_prefix, scan_index);
         switch (TAdPlayerLoadGC::find_card_file(scan_card_slot, file_name)) {
         case 0:
@@ -263,31 +263,31 @@ void TQuestListVM::scan_memcard_quest_files() {
     }
     if (entry_count != 0) {
         if (scan_download_error != 0) {
-            display_guild_message(0x1B, 1);
+            display_guild_message(27, 1);
             set_state_after_message(5);
             return;
         }
         if (scan_card_error != 0) {
-            display_message(get_message_text(0x66), 1);
+            display_message(get_message_text(102), 1);
             set_state_after_message(5);
             return;
         }
-        display_guild_message(0x19, 1);
+        display_guild_message(25, 1);
         set_state(5);
         return;
     }
     if (scan_download_error != 0) {
-        display_guild_message(0x1B, 1);
-        set_state(0x12);
+        display_guild_message(27, 1);
+        set_state(18);
         return;
     }
     if (scan_card_error != 0) {
-        display_message(get_message_text(0x66), 1);
-        set_state(0x12);
+        display_message(get_message_text(102), 1);
+        set_state(18);
         return;
     }
-    display_message(get_message_text(0x44), 1);
-    set_state(0x12);
+    display_message(get_message_text(68), 1);
+    set_state(18);
 }
 
 void TQuestListVM::load_selected_player_slot() {
@@ -302,7 +302,7 @@ void TQuestListVM::load_selected_player_slot() {
             set_state(2);
         }
     } else {
-        set_state(0x12);
+        set_state(18);
     }
 }
 
@@ -323,8 +323,8 @@ void TQuestListVM::process_download_entry() {
                                           decompression_capacity) != 0) {
                 header = (QuestBinHeader *)decrypted_quest_buffer;
                 if (is_downloadable_new_entry(header)) {
-                    memcpy(entries[entry_count].title, header->name, 0x20);
-                    memcpy(entries[entry_count].description, header->short_description, 0x80);
+                    memcpy(entries[entry_count].title, header->name, sizeof(entries[entry_count].title));
+                    memcpy(entries[entry_count].description, header->short_description, sizeof(entries[entry_count].description));
                     entries[entry_count].episode = header->episode;
                     entry_count++;
                 }
@@ -377,14 +377,14 @@ void TQuestListVM::build_download_list() {
         } else {
             switch (current_language) {
             case LANGUAGE_JAPANESE:
-                list_window = create_item_list_window(download_list_title_jp, 0x40, player->get_entity_id());
+                list_window = create_item_list_window(download_list_title_jp, 64, player->get_entity_id());
                 break;
             case LANGUAGE_ENGLISH:
             case LANGUAGE_GERMAN:
             case LANGUAGE_FRENCH:
             case LANGUAGE_SPANISH:
             default:
-                list_window = create_item_list_window(download_list_title, 0x40, player->get_entity_id());
+                list_window = create_item_list_window(download_list_title, 64, player->get_entity_id());
                 break;
             }
         }
@@ -392,13 +392,13 @@ void TQuestListVM::build_download_list() {
             for (i = 0; i < entry_count; i++) {
                 switch (entries[i].episode) {
                 case 0:
-                    list_window->add_list_entry(0x17, entries[i].title, i);
+                    list_window->add_list_entry(23, entries[i].title, i);
                     break;
                 case 1:
-                    list_window->add_list_entry(0x31, entries[i].title, i);
+                    list_window->add_list_entry(49, entries[i].title, i);
                     break;
                 default:
-                    list_window->add_list_entry(0x17, entries[i].title, i);
+                    list_window->add_list_entry(23, entries[i].title, i);
                     break;
                 }
             }
@@ -407,7 +407,7 @@ void TQuestListVM::build_download_list() {
         }
         if (description_window == NULL) {
             WindowSize size = description_window_size;
-            description_window = TWindowMessage::create(get_window_layout_position(0x2D), size.dimensions, 1);
+            description_window = TWindowMessage::create(get_window_layout_position(45), size.dimensions, 1);
             description_window->append_line(entries[0].description, 0x80);
             described_entry = 0;
         }
@@ -418,11 +418,11 @@ void TQuestListVM::update_lobby_selection() {
     s32 index;
 
     if (list_window != NULL && list_window->is_cancelled()) {
-        set_state(0x10);
+        set_state(16);
         return;
     }
     if (list_window != NULL && list_window->is_decided()) {
-        resume_state = 0xA;
+        resume_state = 10;
         set_state(8);
         return;
     }
@@ -456,7 +456,7 @@ void TQuestListVM::load_selected_bin() {
                 set_state(9);
                 return;
             }
-            display_guild_message(0x19, 1);
+            display_guild_message(25, 1);
             close_windows();
             set_state(5);
         }
@@ -474,7 +474,7 @@ void TQuestListVM::poll_quest_download() {
                 TQuestVmDownLoadServer::unshuffle_and_decrypt(file.data, file.size);
                 if (TQuestVmDownLoadServer::verify_checksum(file.data, file.size) == 0) {
                     scan_index += 2;
-                    display_guild_message(0x1A, 1);
+                    display_guild_message(26, 1);
                     set_state_after_message(5);
                     close_windows();
                 } else {
@@ -483,21 +483,21 @@ void TQuestListVM::poll_quest_download() {
                     if (size != 0) {
                         quest_data_output_cursor = decrypted_quest_buffer + size;
                         quest_decrypt_result_size = decompression_capacity - size;
-                        set_state(0xF);
+                        set_state(15);
                     } else {
-                        display_guild_message(0x1A, 1);
+                        display_guild_message(26, 1);
                         set_state_after_message(5);
                         close_windows();
                     }
                 }
                 break;
             case -0xDF:
-                display_guild_message(0x1A, 1);
+                display_guild_message(26, 1);
                 close_windows();
                 set_state(5);
                 break;
             case -0xE0:
-                display_guild_message(0x1A, 1);
+                display_guild_message(26, 1);
                 close_windows();
                 set_state(5);
                 break;
@@ -509,7 +509,7 @@ void TQuestListVM::poll_quest_download() {
 void TQuestListVM::open_confirm_window() {
     if (detail_window == NULL) {
         WindowSize size = detail_window_size;
-        detail_window = TWindowMessage::create(get_window_layout_position(0x2E), size.dimensions, 1, player->get_entity_id());
+        detail_window = TWindowMessage::create(get_window_layout_position(46), size.dimensions, 1, player->get_entity_id());
         detail_window->append_line(((QuestBinHeader *)decrypted_quest_buffer)->long_description, 1);
         detail_window->set_depth(-13000.0f);
         if (TCameraCtrl::get_camera_id() >= 2) {
@@ -517,11 +517,11 @@ void TQuestListVM::open_confirm_window() {
         }
     }
     if (detail_window != NULL) {
-        if (resume_state != 0xA) {
+        if (resume_state != 10) {
             set_state(resume_state);
             return;
         }
-        confirm_window = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+        confirm_window = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
         confirm_window->set_position_xy(get_scale(), get_scale());
         display_guild_message(5, 1);
         set_state(resume_state);
@@ -535,7 +535,7 @@ void TQuestListVM::handle_confirm_window() {
             case 0:
                 confirm_window->close();
                 confirm_window = NULL;
-                set_state(0xB);
+                set_state(11);
                 return;
             case 1:
                 confirm_window->close();
@@ -549,7 +549,7 @@ void TQuestListVM::handle_confirm_window() {
                 }
                 decrypted_quest_buffer = tmp_buffer;
                 decompression_capacity = 0x40000;
-                display_guild_message(0x19, 1);
+                display_guild_message(25, 1);
                 close_windows();
                 set_state(5);
                 return;
@@ -567,7 +567,7 @@ void TQuestListVM::handle_confirm_window() {
             }
             decrypted_quest_buffer = tmp_buffer;
             decompression_capacity = 0x40000;
-            display_guild_message(0x19, 1);
+            display_guild_message(25, 1);
             close_windows();
             set_state(5);
         }
@@ -575,18 +575,18 @@ void TQuestListVM::handle_confirm_window() {
 }
 
 void TQuestListVM::load_selected_slot() {
-    char file_name[0xD];
+    char file_name[13];
     s32 index;
-    memset(file_name, 0, 0xD);
+    memset(file_name, 0, sizeof(file_name));
     if (list_window != NULL && card_buffer != NULL) {
         index = list_window->get_cursor_value();
         if (poll_memcard_result(entries[index].card_slot) == 0) {
             sprintf(file_name, quest_file_name_format, quest_file_prefix, entries[index].file_index + 1);
             if (read_card_file(entries[index].card_slot, file_name, card_buffer) == 0) {
-                set_state(0xC);
+                set_state(12);
                 return;
             }
-            display_guild_message(0x19, 1);
+            display_guild_message(25, 1);
             close_windows();
             set_state(5);
         }
@@ -604,7 +604,7 @@ void TQuestListVM::load_downloaded_quest() {
                 TQuestVmDownLoadServer::unshuffle_and_decrypt(file.data, file.size);
                 if (TQuestVmDownLoadServer::verify_checksum(file.data, file.size) == 0) {
                     scan_index += 2;
-                    display_guild_message(0x1A, 1);
+                    display_guild_message(26, 1);
                     set_state_after_message(5);
                     close_windows();
                 } else {
@@ -612,21 +612,21 @@ void TQuestListVM::load_downloaded_quest() {
                                               quest_decrypt_result_size);
                     if (size != 0) {
                         quest_decrypt_result_size = size;
-                        set_state(0xD);
+                        set_state(13);
                     } else {
-                        display_guild_message(0x1A, 1);
+                        display_guild_message(26, 1);
                         set_state_after_message(5);
                         close_windows();
                     }
                 }
                 break;
             case -0xDF:
-                display_guild_message(0x1A, 1);
+                display_guild_message(26, 1);
                 close_windows();
                 set_state(5);
                 break;
             case -0xE0:
-                display_guild_message(0x1A, 1);
+                display_guild_message(26, 1);
                 close_windows();
                 set_state(5);
                 break;
@@ -645,13 +645,13 @@ void TQuestListVM::update_close() {
             list_window->clear_decided();
             list_window->disable_cancel();
         }
-        display_guild_message(0x19, 1);
+        display_guild_message(25, 1);
         close_windows();
         set_state(5);
         return;
     }
     if (list_window != NULL && list_window->is_decided()) {
-        set_state(0x11);
+        set_state(17);
     }
 }
 
@@ -690,7 +690,7 @@ void TQuestListVM::invoke_callback_and_queue_destruction() {
 
 void TQuestListVM::wait_for_message() {
     if (is_message_ready()) {
-        display_guild_message(0x19, 1);
+        display_guild_message(25, 1);
         set_state(deferred_state);
     }
 }

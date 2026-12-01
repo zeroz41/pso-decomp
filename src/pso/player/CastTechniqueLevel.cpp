@@ -8,7 +8,7 @@ u8 PlayerTechniqueState::get_cast_technique_level(s16 tech) {
     }
     level = learned_levels[tech];
     if (!check_technique_level(tech, level)) {
-        level = 0x1D;
+        level = 29;
     }
     return clamp_to_max(level, get_effective_technique_level(tech));
 }

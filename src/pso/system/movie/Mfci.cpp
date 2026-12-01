@@ -10,12 +10,13 @@
 #include "pso/audio/CriSvm.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/movie/Mfci.h"
+#include "pso/system/ArrayCount.h"
 
 
 // inferred: named after gcrna_version_pointer, the same banner pointer in GCRNA.
 extern const char *const volatile mfci_version_pointer = "\nMFCI/GC Ver.1.03 Build:Jun 13 2002 19:01:04\n";
 
-char mfci_error_message_buffer[0x12C];
+char mfci_error_message_buffer[300];
 MfciFilePool mfci_file_pool;
 CvFsErrorCallback mfci_error_callback;
 s32 mfci_error_callback_context;
@@ -23,7 +24,7 @@ s32 mfci_error_callback_context;
 inline MfciFileEntry *mfci_find_free_entry(void) {
     MfciFileEntry *r = 0;
     s32 i;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(mfci_file_pool.entries); i++) {
         if (mfci_file_pool.entries[i].used == 0) {
             r = &mfci_file_pool.entries[i];
             break;
@@ -280,7 +281,7 @@ void *mfci_open(const char *name, s32 entry, s32 mode) {
         return 0;
     }
     strcpy(f->name, name);
-    f->block_size = 0x800;
+    f->block_size = 2048;
     {
         u32 lo;
         mfci_get_adr_size(f->name, &lo);
@@ -308,7 +309,7 @@ void mfci_set_error_callback(CvFsErrorCallback callback, s32 context) {
 
 void mfci_exec_server(void) {
     s32 i;
-    for (i = 0x28; i != 0; i--) {
+    for (i = 40; i != 0; i--) {
     }
 }
 

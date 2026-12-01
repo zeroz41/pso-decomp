@@ -103,6 +103,8 @@
 #include "pso/render/StripBufferPair.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 extern "C" {
 
 
@@ -146,14 +148,14 @@ BmlResourceDescriptor bm_ene_re4_sorcerer_resource_descriptor = {
 };
 
 TObjMotionAction re4_sorcerer_action_params[8] = {
-    {1, 0, 7, 0.6f, 0},
-    {2, 2, 2, 0.6f, 0},
-    {1, 0, 0, 0.6f, ACTION_NO_BLEND_IN},
-    {3, 0, 1, 0.7f, 0},
-    {3, 0, 3, 0.5f, 0},
-    {3, 0, 4, 0.6f, 0},
-    {3, 0, 5, 0.5f, 0},
-    {2, 0, 6, 0.6f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_LOOP, 0, 7, 0.6f, 0},
+    {MOTION_MODE_CHAIN, 2, 2, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 0, 0.6f, ACTION_NO_BLEND_IN},
+    {MOTION_MODE_ONCE, 0, 1, 0.7f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 5, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 0, 6, 0.6f, ACTION_NO_BLEND_IN},
 };
 
 // inferred: re4_sorcerer_name, from the string it holds (the ctor stores it as the object's m_name).
@@ -196,10 +198,10 @@ void TObjEneRe4Sorcerer::load_resources() {
     } else {
         sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
-    re4_sorcerer_base_params = register_boss(0xA);
-    re4_sorcerer_attack_params = dispatch_shared_handler_b(0xA);
-    re4_sorcerer_resistance_params = register_object(0xA);
-    sorcerer_behavior_params = (s32 *)dispatch_shared_handler_a(0xA);
+    re4_sorcerer_base_params = register_boss(10);
+    re4_sorcerer_attack_params = dispatch_shared_handler_b(10);
+    re4_sorcerer_resistance_params = register_object(10);
+    sorcerer_behavior_params = (s32 *)dispatch_shared_handler_a(10);
     re4_sorcerer_render_node_index = 0;
     re4_sorcerer_saved_render_flags = 0;
     re4_sorcerer_effect_render_scale = 0.0f;
@@ -257,10 +259,10 @@ void TObjEneRe4Sorcerer::init_enemy() {
     reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
     set_state_8();
     movementParameters = &re4_sorcerer_init_params;
-    initialize_enemy_state(0x1F);
+    initialize_enemy_state(31);
     wall_reach = 15.0f;
-    enemy_init_acquire_period(0x1E);
-    enemy_init_validate_period(0x1E);
+    enemy_init_acquire_period(30);
+    enemy_init_validate_period(30);
     set_active();
     mode = 0;
     dispatch_action(mode, 4);
@@ -284,7 +286,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     effect_scale = 1.0f;
     fade.reset_obstruction_fade();
     clear_target_cursor_list(&targets);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     disable_hits();
@@ -300,7 +302,7 @@ TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
         if ((p = find_entity_by_id(bit_ids[i])) != NULL) {
             p->queue_destruction();
         }
-        bit_ids[i] = 0xFFFF;
+        bit_ids[i] = NO_ENTITY_ID;
     }
     free_collision_body_parts(this);
 }
@@ -405,7 +407,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     void *o2;
     if (this->is_confused()) {
         best = range_sq;
-        id = 0xFFFF;
+        id = NO_ENTITY_ID;
         o1 = find_entity_by_id(this->bit_ids[0]);
         o2 = find_entity_by_id(this->bit_ids[1]);
         first = TLobby::get_game_mode();
@@ -426,7 +428,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     }
     {
     TObjChara *q; u16 tA; u16 tB; s32 j; s32 m; f32 e;
-    tA = 0xFFFF;
+    tA = NO_ENTITY_ID;
     tB = tA;
     m = TLobby::get_game_mode();
     for (j = 0; j < m; j++) {
@@ -444,11 +446,11 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
             }
         }
     }
-    if (tA != 0xFFFF) {
+    if (tA != NO_ENTITY_ID) {
         enemy_set_target_id(tA);
         return 1;
     }
-    if (tB != 0xFFFF) {
+    if (tB != NO_ENTITY_ID) {
         enemy_set_target_id(tB);
         return 1;
     }
@@ -461,7 +463,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
 #pragma pop
 extern "C" {
 s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
-    if (tick_period_counter(this, &acquire_counter, 0x1E) != 0) {
+    if (tick_period_counter(this, &acquire_counter, 30) != 0) {
         return select_attack_target(ranger_range_sq, range_sq);
     }
     if (enemy_has_live_target() != 0) {
@@ -495,9 +497,9 @@ void TObjEneRe4Sorcerer::warp_around_target(f32 speed) {
     this->update_ground_contact();
     VecCopy(&this->prev_position, &this->position);
     this->update_collision_center();
-    this->rotation.y = this->warp_angle + 0x8000;
+    this->rotation.y = this->warp_angle + ANGLE_DEGREES(180);
     this->calc_orb_positions();
-    this->warp_angle += 0x2AAA;
+    this->warp_angle += ANGLE_DEGREES(60);
     this->transform_part_positions();
     for (i = 0; i < 2; i++) {
         bit = (TObjEneRe4Bit *)find_entity_by_id(this->bit_ids[i]);
@@ -789,7 +791,7 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
         play_area_variant_sound(&this->position);
         break;
     case 3:
-        if (this->state_timer >= 0x3C) {
+        if (this->state_timer >= 60) {
             this->set_motion_by_state();
         }
         break;
@@ -850,7 +852,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
         play_area_variant_sound(&this->position);
         break;
     case 3:
-        if (this->state_timer >= 0x1E) {
+        if (this->state_timer >= 30) {
             this->request_death_effect();
         }
         break;
@@ -905,7 +907,7 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
             transition_enemy_state(2);
             return;
         }
-        if (state_timer > 0x5A) {
+        if (state_timer > 90) {
             transition_enemy_state(1);
         }
     case 5:
@@ -959,7 +961,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                     }
                     this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
                 }
-            } else if (this->state_timer >= 0xF0) {
+            } else if (this->state_timer >= 240) {
                 this->state_step = 5;
             }
             this->turn_to_target();
@@ -968,7 +970,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         case 1:
             if ((bit != NULL) && !bit->can_cast()) {
                 this->state_step = 5;
-            } else if (this->state_timer >= 0x5A) {
+            } else if (this->state_timer >= 90) {
                 this->requested_action = 3;
                 this->state_step = 3;
             }
@@ -993,7 +995,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                     break;
                 }
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 5;
                 if (bit != NULL) {
                     bit->set_attack_flag();
@@ -1001,7 +1003,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
             }
             break;
         case 4:
-            if (this->state_timer >= 0x3C) {
+            if (this->state_timer >= 60) {
                 this->state_step = 5;
             }
             break;
@@ -1188,7 +1190,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                     break;
                 }
             }
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held()) {
                 this->state_step = 5;
                 if (bit != NULL) {
                     bit->set_attack_flag();
@@ -1226,7 +1228,7 @@ void TObjEneRe4Sorcerer::update_damage_state(s32 reason) {
         this->advance_animation();
         break;
     case 3:
-        if (this->get_flag_b4() != 0) {
+        if (this->test_motion_held()) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
@@ -1281,7 +1283,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
     case 2:
     case 3:
         break;
-    case 0x34: {
+    case 52: {
         f32 k = re4_sorcerer_effect_render_scale;
         t = model_render_flags;
         re4_sorcerer_saved_render_flags = t;
@@ -1290,7 +1292,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
         begin_effect_render();
         break;
     }
-    case 0x37:
+    case 55:
         model_render_flags = re4_sorcerer_saved_render_flags;
         toggle_particle_effect();
         break;

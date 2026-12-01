@@ -14,6 +14,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/Language.h"
+#include "pso/system/ArrayCount.h"
 
 // Built with -inline off,deferred: .text comes out last function first, so the functions are written
 // in reverse address order; the data below stays in source order.
@@ -86,7 +87,7 @@ TAdTitleTexGC::~TAdTitleTexGC() {}
 void TAdTitleTexGC::run_task() {
     u32 faded;
 
-    if (frames < 0x14) {
+    if (frames < 20) {
         frames = frames + 1;
     }
     if (alpha < 0xFFU) {
@@ -100,8 +101,8 @@ void TAdTitleTexGC::run_task() {
 void TAdTitleTexGC::update_title_tex_positions() {
     NJS_POINT2 sp[3];
     s32 i;
-    for (i = 0; i < 3; i++) {
-        s32 t = 0x14 - frames;
+    for (i = 0; i < ARRAY_COUNT(sp); i++) {
+        s32 t = 20 - frames;
         sp[i].x = ((640.0f - rest_pos[i].x) * (f32)(t * t)) / 400.0f;
         sp[i].y = 0.0f;
         rects[i].x0 = rest_pos[i].x + sp[i].x;
@@ -113,8 +114,8 @@ void TAdTitleTexGC::update_title_tex_positions() {
 
 void TAdTitleTexGC::render() {
     if (TMainTask::get_render_pass() != 1) {
-        render_status_pair((alpha << 0x18) | 0xFF0000 | 0xFFFF);
-        draw_status_texts((alpha << 0x18) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(0x28, 0)), (u8 *)(get_localized_text_entry(0x28, 1)));
+        render_status_pair((alpha << 24) | 0xFF0000 | 0xFFFF);
+        draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(40, 0)), (u8 *)(get_localized_text_entry(40, 1)));
     }
 }
 

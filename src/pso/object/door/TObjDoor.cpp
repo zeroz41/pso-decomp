@@ -154,7 +154,7 @@ void TObjDoor::update_state() {
     switch(this->state) {
     case 0:
         if(is_current_floor_switch_set((u16)this->switchId)==1) {
-            if(door_masterkey_on==0)this->accentFrame=(0.0f);
+            if(door_masterkey_on==0)this->accentFrame=0.0f;
             if(this->cameraMode==0)this->state=2;
             else this->state=1;
         }
@@ -170,19 +170,19 @@ void TObjDoor::update_state() {
             if(ticks==0) {restore_player_cameras();this->state=2;return;}
         }
         if(this->cameraTicks>60) {
-            this->accentFrame+=(2.0f);
-            if(this->accentFrame>(motion_table[1]->nbFrame-1))this->accentFrame=(0.0f);
+            this->accentFrame+=2.0f;
+            if(this->accentFrame>(motion_table[1]->nbFrame-1))this->accentFrame=0.0f;
         }
         return;
     case 2:
         set_indexed_flags(0, 1);
-        if(check_player_door_proximity(this, 0, (7e+01f))) {
-            this->frame=(0.0f);this->state=4;clear_player_status_flag(0, 1);
+        if(check_player_door_proximity(this, 0, 70.0f)) {
+            this->frame=0.0f;this->state=4;clear_player_status_flag(0, 1);
         }
         break;
     case 4:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
-        this->frame+=(1.8f);
+        this->frame+=1.8f;
         if(this->frame>(motion_table[0]->nbFrame-1)) {
             this->frame=(motion_table[0]->nbFrame-1);this->state=5;
         }
@@ -239,12 +239,12 @@ s32 TObjDoor::is_visible(f32 far_dist, f32 near_dist) {
 void TObjDoor::update_locked_pulse() {
     this->accentFrame += 2.0f;
     if (this->accentFrame > motion_table[1]->nbFrame - 1) this->accentFrame = 0.0f;
-    this->phase += 0x300;
+    this->phase += 768;
     this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
 }
 
 void TObjDoor::update_anim() {
-    this->phase += 0x300;
+    this->phase += 768;
     this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
 }
 
@@ -289,9 +289,9 @@ void TObjDoor::draw_locked() {
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xB);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 11);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xB);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 11);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -323,9 +323,9 @@ void TObjDoor::draw_closed() {
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -340,9 +340,9 @@ void TObjDoor::draw_closing() {
     draw_ginja_model_with_motion(model_resource_ptrs.body, motion_table[0], this->frame);
     begin_effect_render();
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -366,9 +366,9 @@ void TObjDoor::draw_opening() {
     draw_ginja_object(g0->sign);
     model_render_flags = saved_model_render_flags;
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();
@@ -383,9 +383,9 @@ void TObjDoor::draw_model() {
     draw_ginja_model_with_motion(model_resource_ptrs.body, motion_table[0], this->frame);
     begin_effect_render();
     DoorModelSet *g1 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g1->signal_front->ginja_model, 10);
     DoorModelSet *g2 = &model_resource_ptrs;
-    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 0xA);
+    set_ginja_model_texture_slot(g2->signal_back->ginja_model, 10);
     draw_ginja_object(g1->signal_front);
     draw_ginja_object(g2->signal_back);
     end_effect_render();

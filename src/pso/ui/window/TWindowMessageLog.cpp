@@ -25,12 +25,13 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 char *chat_log_lines[30];
 
 void TWindowMessageLog::load_chat_history() {
     s32 i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(chat_log_lines); i++) {
         if (chat_log_lines[i] != 0) {
             append_line(chat_log_lines[i]);
         }
@@ -146,13 +147,13 @@ void TWindowMessageLog::set_target_height(f32 height) {
 }
 s32 find_free_chat_log_slot() {
     s32 i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(chat_log_lines); i++) {
         if (chat_log_lines[i] == 0) {
             return i;
         }
     }
     chat_log_remove_line(0);
-    return 29;
+    return ARRAY_COUNT(chat_log_lines) - 1;
 }
 
 void chat_log_remove_line(s32 index) {
@@ -163,15 +164,15 @@ void chat_log_remove_line(s32 index) {
     if (line != NULL) {
         scroll_win_chat_log_heap->heap_free(line);
         *destination = NULL;
-        if (index < 0x1D) {
-            move_words(destination, &chat_log_lines[index + 1], (0x1D - index) & 0x3FFFFFFF);
+        if (index < ARRAY_COUNT(chat_log_lines) - 1) {
+            move_words(destination, &chat_log_lines[index + 1], (ARRAY_COUNT(chat_log_lines) - 1 - index) & 0x3FFFFFFF);
         }
-        chat_log_lines[29] = 0;
+        chat_log_lines[ARRAY_COUNT(chat_log_lines) - 1] = 0;
     }
 }
 
 s32 chat_text_lacks_language_tag(const char *text) {
-    if (text[0] != 9) {
+    if (text[0] != '\t') {
         return 1;
     }
     switch (text[1]) {
@@ -205,7 +206,7 @@ void cache_last_chat_line(const char *text) {
         }
         chat_last_line_buffer = dest;
         if (lacks_language_tag != 0) {
-            dest[0] = 9;
+            dest[0] = '\t';
             if (current_language == LANGUAGE_JAPANESE) {
                 dest[1] = 'J';
                 dest += 2;
@@ -263,7 +264,7 @@ void post_chat_log_message(u16 id, const char *text) {
 }
 
 TWindowMessageLog *create_message_log_window(const NJS_POINT2 *position, const f32 *size, s32 client) {
-    set_message_window_size(size, 0x1E);
+    set_message_window_size(size, 30);
     return new TWindowMessageLog(position, client);
 }
 
@@ -298,7 +299,7 @@ TWindowMessageLog::~TWindowMessageLog() {
     delete scroll_bar;
     clear_message_log_window();
 }
-TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 0x1E, client) {
+TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 30, client) {
     NJS_POINT2 extent;
     f32 bar_width;
     m_name = TWindowMessageLog::class_name;
@@ -308,14 +309,14 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
     this->window_flags = (s32) (this->window_flags | 0x80);
-    this->pending_scroll = (f32) 0.0f;
+    this->pending_scroll = 0.0f;
     this->load_chat_history();
 }
 
 void free_chat_log_lines(void) {
     s32 i;
     char *v;
-    for (i = 29; i >= 0; i--) {
+    for (i = ARRAY_COUNT(chat_log_lines) - 1; i >= 0; i--) {
         v = chat_log_lines[i];
         if (v != 0) {
             scroll_win_chat_log_heap->heap_free(v);
@@ -334,7 +335,7 @@ void init_chat_log_heap(void) {
     s32 i;
     scroll_win_chat_log_heap = new THeap(0x2000, 8);
     chat_last_line_buffer = NULL;
-    for (i = 0; i < 0x1E; i++) {
+    for (i = 0; i < ARRAY_COUNT(chat_log_lines); i++) {
         chat_log_lines[i] = NULL;
     }
 }

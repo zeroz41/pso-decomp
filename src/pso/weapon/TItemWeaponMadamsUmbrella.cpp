@@ -17,7 +17,7 @@ void TItemWeaponMadamsUmbrella::transform_model_node() {
 // madam_umbrella_start_regen before; vtable slot 57).
 void TItemWeaponMadamsUmbrella::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 90);
     }
 }
 

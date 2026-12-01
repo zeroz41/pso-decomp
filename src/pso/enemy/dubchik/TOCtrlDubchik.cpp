@@ -31,6 +31,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaModel.h"
+#include "pso/math/AngleUnits.h"
 
 static const char *bm_fs_obj_zombie_con_model_names[2] = { "fs_obj_zombie_con.gj", NULL };
 static const char *bm_fs_obj_zombie_con_motion_names[1] = { NULL };
@@ -84,8 +85,8 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     register_object_by_id();
     set_indexed_flags(0, 0x08000000);
     mode = 0;
-    hp = 0x12C;
-    hpmax = 0x12C;
+    hp = 300;
+    hpmax = 300;
     view_range = 400.0f;
     model_radius = model->chunk_model->r;
     hover_height = 60.0f;
@@ -165,7 +166,7 @@ void TOCtrlDubchik::render() {
     rotate_matrix_z(NULL, rot_z);
     rotate_matrix_x(NULL, rot_x);
     rotate_matrix_y(NULL, rotation.y);
-    rotate_matrix_x(NULL, -0x4000);
+    rotate_matrix_x(NULL, -ANGLE_DEGREES(90));
     shadow_scale = 1.0f - 0.025f * (hover_height - 20.0f);
     scale[2] = 1.0f;
     scale[1] = shadow_scale;
@@ -297,10 +298,10 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     s32 area;
     s32 i;
     TObjEnemy *p;
-    spawn_particle_effect(&position, 0x45);
-    spawn_particle_effect(&position, 0x46);
+    spawn_particle_effect(&position, 69);
+    spawn_particle_effect(&position, 70);
     area = get_current_floor_area();
-    if (area >= 0x17 || area < 0x13) {
+    if (area >= AREA_CENTRAL_CONTROL_AREA || area < AREA_VR_TEMPLE_ALPHA) {
         play_sound_effect(0x4003AD16, &position, 0, 0);
     }
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
@@ -323,7 +324,7 @@ f32 TOCtrlDubchik::receive_weapon_special_attack(TObjChara *attacker, CollisionB
         } else {
             VecCopy(&pos, &body_center);
         }
-        TOCtrlDubchik::create_font(&pos, (s32)0xFFFF0000, 0x14, "MISS");
+        TOCtrlDubchik::create_font(&pos, (s32)0xFFFF0000, 20, "MISS");
     }
     return 0.0f;
 }

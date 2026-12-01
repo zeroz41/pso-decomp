@@ -42,6 +42,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/object/base/EntityId.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
 // The variant's movement block (dispatch_shared_handler_a of re2_flower_param_ids), set by the constructor.
@@ -81,10 +82,10 @@ BmlResourceDescriptor re2_flower_resource_descriptor = {
 };
 
 TObjMotionAction re2_flower_animation_descriptors[8] = {
-    {3, 0, 0, 0.6f, 0}, {1, 0, 4, 0.3f, 0},
-    {1, 0, 5, 0.5f, 0}, {2, 2, 6, 0.6f, 0},
-    {3, 0, 1, 0.5f, 0}, {3, 0, 2, 0.5f, 0},
-    {1, 0, 3, 0.6f, 0}, {1, 0, 0, 2.0f, 0}
+    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0}, {MOTION_MODE_LOOP, 0, 4, 0.3f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 0.5f, 0}, {MOTION_MODE_CHAIN, 2, 6, 0.6f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.5f, 0}, {MOTION_MODE_ONCE, 0, 2, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 3, 0.6f, 0}, {MOTION_MODE_LOOP, 0, 0, 2.0f, 0}
 };
 
 
@@ -278,8 +279,8 @@ void TObjEneRe2Flower::run_death_reaction() {
     s16 mode;
 
     mode = this->mode;
-    if ((mode != 0xA) && (mode != 0xB)) {
-        transition_enemy_state(0xA);
+    if ((mode != 10) && (mode != 11)) {
+        transition_enemy_state(10);
     }
 }
 
@@ -336,7 +337,7 @@ s32 TObjEneRe2Flower::check_hit_flag() {
 
 void TObjEneRe2Flower::start_hit_cooldown() {
     if (hit_cooldown == 0) {
-        debug_effect_hook(0xF2);
+        debug_effect_hook(242);
         hit_cooldown = 20;
     }
 }
@@ -513,16 +514,16 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         break;
     case 0:
         advance_animation();
-        idx = 0xFFFF;
-        if (tick_period_counter(this, &retarget_counter, 0x14) != 0) {
+        idx = NO_ENTITY_ID;
+        if (tick_period_counter(this, &retarget_counter, 20) != 0) {
             if (destination_distance > re2_flower_retarget_margin) {
                 if (is_confused()) {
                     idx = enemy_nearest_visible_enemy(destination_distance - re2_flower_retarget_margin);
                 }
-                if (idx == 0xFFFF) {
+                if (idx == NO_ENTITY_ID) {
                     idx = enemy_find_nearest_player_in_range(destination_distance - re2_flower_retarget_margin);
                 }
-                if (idx != 0xFFFF) {
+                if (idx != NO_ENTITY_ID) {
                     enemy_set_target_id(idx);
                 }
             }
@@ -554,7 +555,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         charge_effect = NULL;
         break;
     case 3:
-        if (check_hit_flag() == 0 && get_flag_b4() != 0) {
+        if (check_hit_flag() == 0 && test_motion_held()) {
             transition_enemy_state(3);
             break;
         }
@@ -563,7 +564,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
     case 0:
         advance_animation();
         if (charge_effect == NULL) {
-            charge_effect = create_particle_emitter(&node_points[1], 0xD1);
+            charge_effect = create_particle_emitter(&node_points[1], 209);
             if (charge_effect != NULL) {
                 charge_effect->enable();
             }
@@ -611,7 +612,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         swing_count = 0;
         return;
     case 3:
-        if (state_step >= 0x14) {
+        if (state_step >= 20) {
             transition_enemy_state(3);
         }
     case 1:

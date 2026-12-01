@@ -25,6 +25,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -35,7 +36,7 @@ __declspec(section ".rodata") Vec boss4_thanks_position = {-9860.0f, 29.0f, -238
 // Equipment any_player_has_listed_item() (text_8035C9E8, this TU's code) looks for: {type, group, index}.
 extern const u8 boss4_thanks_listed_item_table[3][3] = {{0x00, 0x9D, 0x00}, {0x00, 0x9E, 0x00}, {0x00, 0x9F, 0x00}};
 extern const Boss4ThanksEmitter boss4_thanks_emitter_table[4] = {
-    {0x8D, 0x00, 0x32}, {0xA7, 0x1E, 0x6E}, {0x1FD, 0x32, 0x5A}, {0x1C2, 0x46, 0x78},
+    {141, 0, 50}, {167, 30, 110}, {509, 50, 90}, {450, 70, 120},
 };
 
 s32 TBoss4Thanks::was_thanks_shown() {
@@ -44,13 +45,13 @@ s32 TBoss4Thanks::was_thanks_shown() {
 s32 TBoss4Thanks::is_door_open() {
     return get_story_flag(0x97) != 0;
 }
-void TBoss4Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(153); }
-void TBoss4Thanks::dispatch_main_phase() { set_story_flag_or_send_quest_flag(151); }
+void TBoss4Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(0x99); }
+void TBoss4Thanks::dispatch_main_phase() { set_story_flag_or_send_quest_flag(0x97); }
 
 
 void TBoss4Thanks::update_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_thanks_emitter_table); i++) {
         const Boss4ThanksEmitter *e = &boss4_thanks_emitter_table[i];
         if (this->fade_frame >= e->first_frame && this->fade_frame <= e->last_frame) {
             if (particle_emitters[i] == NULL) {
@@ -70,7 +71,7 @@ void TBoss4Thanks::update_particle_emitters() {
 
 void TBoss4Thanks::destroy_effects() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -80,7 +81,7 @@ void TBoss4Thanks::destroy_effects() {
 
 void TBoss4Thanks::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         particle_emitters[i] = NULL;
     }
 }
@@ -136,7 +137,7 @@ void TBoss4Thanks::update_fade_out() {
         update_particle_emitters();
         this->fade_amount = (f32) (0.99f * (1.0f - ((f32) this->fade_frame / 120.0f)));
         frame = this->fade_frame;
-        if (frame == 0x78) {
+        if (frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);
             queue_destruction();
             return;
@@ -192,8 +193,8 @@ TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
     archive = TBoss4DarkFalz::get_dat_resource();
     this->model = get_bml_model(archive, 1);
     this->texture_list = get_bml_texlist(archive, 1);
-    motions[0] = get_bml_motion(archive, 0x46);
-    motions[1] = get_bml_motion(archive, 0x47);
+    motions[0] = get_bml_motion(archive, 70);
+    motions[1] = get_bml_motion(archive, 71);
     clear_particle_emitters();
     this->state = 0;
     this->next_motion = 0;
@@ -235,7 +236,7 @@ s32 any_player_has_listed_item(void) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
         if (pl != NULL && is_player_in_boss_area(pl->get_entity_id())) {
             s32 j;
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < ARRAY_COUNT(boss4_thanks_listed_item_table); j++) {
                 const u8 *e = boss4_thanks_listed_item_table[j];
                 s32 k;
                 for (k = 0; k < 13; k++) {

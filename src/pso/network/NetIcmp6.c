@@ -31,7 +31,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
     NetPacketFragment *body;
     NetPacket *reply;
 
-    if (calc_ipv6_pseudo_header_checksum((const IPv6Address *)src, (const IPv6Address *)dst, 0x3A, pkt, 0)) {
+    if (calc_ipv6_pseudo_header_checksum((const IPv6Address *)src, (const IPv6Address *)dst, IPV6_NH_ICMPV6, pkt, 0)) {
         return -1;
     }
     body = &pkt->fragments[1];
@@ -41,7 +41,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
     case 128:
         reply = alloc_free_entry();
         if (reply == NULL) {
-            return -257;
+            return -0x101;
         }
         reply->fragment_count = pkt->fragment_count - 1;
         reply->total_bytes = pkt->total_bytes - pkt->fragments[0].length;
@@ -52,7 +52,7 @@ s16 NetIPv6HandleIcmpMessage(NetPacket *pkt, u8 *src, u8 *dst, u8 hop_limit, s16
             from--;
             NetMemcpy(&reply->fragments[i].buffer, buf, sizeof(NetBufferRef));
         }
-        r = icmp6_send_echo_reply(0x81, 0, dst, src, reply, iface);
+        r = icmp6_send_echo_reply(129, 0, dst, src, reply, iface);
         release_entry(reply);
         return r;
     case 1:
@@ -198,8 +198,8 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
     pkt->fragments[pkt->fragment_count].length = 8;
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, msg);
     pkt->fragment_count += 1;
-    if (pkt->total_bytes + 0x28 > 0x500) {
-        d = len = pkt->total_bytes - 0x4d8;
+    if (pkt->total_bytes + 40 > 1280) {
+        d = len = pkt->total_bytes - 1240;
         if (d > pkt->fragments[0].length) {
             return -1;
         }
@@ -207,8 +207,8 @@ s16 icmp6_send_error(NetIcmpv6Header *msg, u8 *src, s16 c, s16 flag) {
         pkt->fragments[0].length -= d;
     }
     msg->checksum = 0;
-    msg->checksum = calc_ipv6_pseudo_header_checksum(&buf, p, 0x3a, pkt, 1);
-    r = ipv6_output(pkt, p->bytes, buf.bytes, 0, 0x3A);
+    msg->checksum = calc_ipv6_pseudo_header_checksum(&buf, p, IPV6_NH_ICMPV6, pkt, 1);
+    r = ipv6_output(pkt, p->bytes, buf.bytes, 0, IPV6_NH_ICMPV6);
     release_entry(pkt);
     return r;
 }
@@ -230,7 +230,7 @@ s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s1
         }
     }
     switch (type) {
-    case 0x81:
+    case 129:
         netbuf_ref_advance(&pkt->fragments[pkt->fragment_count - 1].buffer, sizeof(hdr));
         pkt->fragments[pkt->fragment_count - 1].length -= sizeof(hdr);
         pkt->fragments[pkt->fragment_count].length = sizeof(hdr);
@@ -243,8 +243,8 @@ s16 icmp6_send_echo_reply(u8 type, u8 code, u8 *src, u8 *dst, NetPacket *pkt, s1
     hdr.type = type;
     hdr.code = code;
     hdr.checksum = 0;
-    hdr.checksum = calc_ipv6_pseudo_header_checksum((const IPv6Address *)src, (const IPv6Address *)dst, 0x3A, pkt, 1);
-    if (ipv6_output(pkt, dst, src, NULL, 0x3A)) {
+    hdr.checksum = calc_ipv6_pseudo_header_checksum((const IPv6Address *)src, (const IPv6Address *)dst, IPV6_NH_ICMPV6, pkt, 1);
+    if (ipv6_output(pkt, dst, src, NULL, IPV6_NH_ICMPV6)) {
         return -1;
     }
     return 0;

@@ -92,6 +92,8 @@
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The original TU was built with deferred codegen: functions below are in reverse
 // address order, and the pool (three {3, 2} initializers, then the float literals
@@ -201,7 +203,7 @@ TObjWarpBase::TObjWarpBase(TObject *parent, ObjectSetData *set_data) : TObjColli
     warp_range = 10.0f;
     menu_window = NULL;
     field_collider = new TTelepipeSelectField(&position, this, 1);
-    user_client_id = 0xFFFF;
+    user_client_id = NO_ENTITY_ID;
 }
 
 TObjWarpBase::~TObjWarpBase() {
@@ -228,7 +230,7 @@ void TObjWarpBase::close_menu() {
         if (player != NULL) {
             player->pad_binding.enable_buttons(4);
         }
-        user_client_id = 0xFFFF;
+        user_client_id = NO_ENTITY_ID;
     }
 }
 
@@ -237,7 +239,7 @@ s32 TObjWarpBase::is_warp_enabled() {
     u32 id = this->user_client_id;
 
     player = NULL;
-    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
+    if ((id != NO_ENTITY_ID) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
         return 0;
     }
     if (quest_warp_enabled == 0) {
@@ -272,7 +274,7 @@ const char *TObjMapWarp::class_name = "TObjMapWarp";
 TObjMapWarp::TObjMapWarp(TObject *parent, ObjectSetData *set_data) : TObjWarpBase(parent, set_data) {
     s32 i;
     m_name = class_name;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(map_warp_destination_offsets); i++) {
         push_matrix_from(identity_matrix);
         post_translate_matrix(&scale.x);
         rotate_matrix_y(0, rotation.y);
@@ -287,7 +289,7 @@ TObjMapWarp::~TObjMapWarp() {
 }
 
 void TObjMapWarp::close_menu() {
-    for(s32 slot=0;slot<4;++slot)closePlayerWindow((u16)slot);
+    for(s32 slot=0;slot<ARRAY_COUNT(playerPopups);++slot)closePlayerWindow((u16)slot);
 }
 
 void TObjMapWarp::closePlayerWindow(u16 slot) {
@@ -304,8 +306,8 @@ void TObjMapWarp::closePlayerWindow(u16 slot) {
 
 void TObjMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
-        playerPopups[client_id] = create_window_menu(get_window_layout_position(0x33), 1, client_id);
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, 0x25), 2, 0, -1);
+        playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, 37), 2, 0, -1);
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
         playerPopups[client_id]->set_flag70_bit10();
@@ -319,7 +321,7 @@ s32 TObjMapWarp::can_warp(u16 client_id) {
 
     id = client_id;
     player = NULL;
-    if ((id != 0xFFFF) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
+    if ((id != NO_ENTITY_ID) && ((player = get_player_by_client_id(id)) == NULL || player->is_controls_locked())) {
         return 0;
     }
     if (quest_warp_enabled == 0) {
@@ -343,7 +345,7 @@ void TObjMapWarp::process_player_warps() {
     TObjPlayer *t;
     s32 j;
     if (is_split_screen_active() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(playerPopups); i++) {
             if (!can_warp(i)) {
                 if (playerPopups[i] != NULL) {
                     ((TWindowBase *)(playerPopups[i]))->close();
@@ -358,7 +360,7 @@ void TObjMapWarp::process_player_warps() {
                 if (t != NULL) {
                     this->open_confirm_window(t->get_entity_id());
                     if (t->is_target_valid() && this->is_choice_confirmed_by(t->get_controller_port()) != 0) {
-                        for (j = 0; j < 4; j++) {
+                        for (j = 0; j < ARRAY_COUNT(destinations); j++) {
                             if (test_player_body_overlap_at(this, t, &destinations[j]) == 0) {
                                 send_6x55_intra_map_warp(t->get_entity_id(), &destinations[j], this->set_params[0]);
                             }
@@ -387,7 +389,7 @@ void TObjMapWarp::process_player_warps() {
         if (t2 != NULL) {
             this->open_confirm_window(local_client_id);
             if (t2->is_target_valid() && this->is_choice_confirmed_by(t2->get_controller_port()) != 0) {
-                for (j2 = 0; j2 < 4; j2++) {
+                for (j2 = 0; j2 < ARRAY_COUNT(destinations); j2++) {
                     if (test_player_body_overlap_at(this, t2, &destinations[j2]) == 0) {
                         send_6x55_intra_map_warp(t2->get_entity_id(), &destinations[j2], this->set_params[0]);
                     }
@@ -408,7 +410,7 @@ void TObjMapWarp::draw_debug_destinations() {
     debug_printf_at(0x13001E, "<- DST POS Z");
     debug_printf_at(0x130020, "<- DST ANG Y");
     set_debug_text_color(0xF0F0F0FF);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(destinations); i++) {
         Vec b;
         Vec a = {0.0f, 0.0f, -3.0f};
         push_matrix_from(identity_matrix);
@@ -484,7 +486,7 @@ void TObjAreaWarp::open_confirm_window(s32 client_id) {
     TObjPlayer *player;
 
     if (this->menu_window == NULL) {
-        this->menu_window = create_window_menu(get_window_layout_position(0x33), 1, client_id);
+        this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         if (get_game_play_mode() == 1) {
             this->menu_window->add_text_entry(get_area_title(), 2, 0, -1);
         } else {
@@ -893,11 +895,11 @@ void TObjAreaWarpEnding::debug_print_area_num() {
 
 void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
     if (this->menu_window == NULL) {
-        this->menu_window = create_window_menu(get_window_layout_position(0x33), 1, client_id);
+        this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-            this->menu_window->add_text_entry(get_localized_text_entry(9, 0x26), 3, 0, -1);
+            this->menu_window->add_text_entry(get_localized_text_entry(9, 38), 3, 0, -1);
         } else {
-            this->menu_window->add_text_entry(get_localized_text_entry(9, 0x23), 2, 0, -1);
+            this->menu_window->add_text_entry(get_localized_text_entry(9, 35), 2, 0, -1);
         }
         this->menu_window->calc_window_size();
         this->menu_window->align_menu_entry_positions();
@@ -994,7 +996,7 @@ TObjWarpString::TObjWarpString(TObject *parent, char *src, u16 client_id) : TObj
     this->client_id = client_id;
     pad_3C = -1;
     alpha = 0.0f;
-    timer = 0x18;
+    timer = 24;
     state = 0;
 }
 
@@ -1030,7 +1032,7 @@ void TObjWarpString::update_fade_in() {
     if (alpha > 255.0f) {
         alpha = 255.0f;
         state = 2;
-        timer = 0x5A;
+        timer = 90;
     }
 }
 #pragma pop

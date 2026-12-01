@@ -31,21 +31,23 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "pso/system/ArrayCount.h"
+#include "pso/math/AngleUnits.h"
 // Defined after the constructor: it follows the constructor's angle template in .rodata.
 extern const ModelNodeSpec df_demo1_strip_specs[6];
 
 const char *TObjDFDemo1::name = "TObjDFDemo1";
 DFDemo1Emitter df_demo1_emitters[4] = {
-    {0x144, 0x2C, 0x7C, {130.0f, 10.0f, 0.0f}},
-    {0x144, 0x2C, 0x7C, {0.0f, 10.0f, 130.0f}},
-    {0x144, 0x2C, 0x7C, {-130.0f, 10.0f, 0.0f}},
-    {0x14F, 0x90, 0xAA, {0.0f, 40.0f, 0.0f}},
+    {324, 44, 124, {130.0f, 10.0f, 0.0f}},
+    {324, 44, 124, {0.0f, 10.0f, 130.0f}},
+    {324, 44, 124, {-130.0f, 10.0f, 0.0f}},
+    {335, 144, 170, {0.0f, 40.0f, 0.0f}},
 };
 // The motions of the body models and of the zanzo models.
-s32 df_demo1_body_motion_ids[6] = {0x50, 0x4E, 0x1B, 0x1B, 0x1B, 0x1A};
-s32 df_demo1_zanzo_motion_ids[2] = {0x1D, 0x1C};
+s32 df_demo1_body_motion_ids[6] = {80, 78, 27, 27, 27, 26};
+s32 df_demo1_zanzo_motion_ids[2] = {29, 28};
 CameraPlayback df_demo1_camera_playback = {0, 2, 0, 0.0f, 0.5f};
-DFDemo1NodeColor df_demo1_node_colors[3] = {{0, 2, 5}, {1, 6, 5}, {1, 0x69, 3}};
+DFDemo1NodeColor df_demo1_node_colors[3] = {{0, 2, 5}, {1, 6, 5}, {1, 105, 3}};
 TObjDFDemo1 *TObjDFDemo1::create(TObject *parent, const Vec *pos, s32 angle) {
     return new TObjDFDemo1(parent, pos, angle);
 }
@@ -78,7 +80,7 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         Angle3 angles = {0, this->angle, 0};
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
     }
-    df_demo1_camera_playback.play(0x4000);
+    df_demo1_camera_playback.play(ANGLE_DEGREES(90));
     play_sound_effect(0x4003A324, &position, 0, 1);
     scroll = 0.0f;
     strips.init(df_demo1_strip_specs, 6);
@@ -87,7 +89,7 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
 
 // The nodes ModelNodeTables::init builds the strips on.
 const ModelNodeSpec df_demo1_strip_specs[6] = {
-    {0xB, 3, 0}, {0xA, 5, 0}, {0xA, 0x60, 0}, {0xA, 0x63, 0}, {0xA, 0x65, 0}, {0xA, 0x68, 0},
+    {11, 3, 0}, {10, 5, 0}, {10, 96, 0}, {10, 99, 0}, {10, 101, 0}, {10, 104, 0},
 };
 
 TObjDFDemo1::~TObjDFDemo1() {
@@ -107,7 +109,7 @@ TObjDFDemo1::~TObjDFDemo1() {
 void TObjDFDemo1::run_task() {
     DFDemo1Emitter *e;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(df_demo1_emitters); i++) {
         e = &df_demo1_emitters[i];
         if (timer >= e->end) {
             if (particle_emitters[i] != NULL) {
@@ -130,16 +132,16 @@ void TObjDFDemo1::run_task() {
             }
         }
     }
-    if (timer >= 0x46 && timer <= 0x82) {
-        TParticleCtrl *fx = spawn_particle_effect(&pos, 0x14E);
+    if (timer >= 70 && timer <= 130) {
+        TParticleCtrl *fx = spawn_particle_effect(&pos, 334);
         if (fx != NULL) {
             fx->set_flags(0x40);
         }
     }
-    if (timer == 0x46 || timer == 0x2C) {
-        start_pad_rumble_all(0xC0, 0xF);
+    if (timer == 70 || timer == 44) {
+        start_pad_rumble_all(0xC0, 15);
     }
-    if (timer == 0x7C) {
+    if (timer == 124) {
         play_sound_effect(0x4003AA26, &pos, 0, 1);
     }
     if ((frame += 0.5f) > 149.0f) {
@@ -166,11 +168,11 @@ void TObjDFDemo1::draw_fading_model() {
     f32 f;
     s32 i;
     alpha = 1.0f;
-    if (timer >= 0x88) {
+    if (timer >= 136) {
         return;
     }
-    if (timer > 0x7C) {
-        alpha = (f32)(0x88 - timer) / 12.0f;
+    if (timer > 124) {
+        alpha = (f32)(136 - timer) / 12.0f;
     }
     if (alpha < 1.0f) {
         begin_alpha_blend(alpha);
@@ -208,27 +210,27 @@ void TObjDFDemo1::draw_zanzo_parts() {
     DFDemo1NodeColor *e;
     s32 j;
     alpha = 1.0f;
-    if (timer <= 0x7C) {
+    if (timer <= 124) {
         return;
     }
-    if (timer < 0x88) {
-        alpha = (timer - 0x7C) / 12.0f;
+    if (timer < 136) {
+        alpha = (timer - 124) / 12.0f;
     }
-    col = find_model_node(zanzo_parts[1].model, 0x6A)->chunk_model->polygon_list;
+    col = find_model_node(zanzo_parts[1].model, 106)->chunk_model->polygon_list;
     f = 0.0f;
-    if (timer >= 0xF0) {
+    if (timer >= 240) {
         f = 1.0f;
-    } else if (timer > 0xE6) {
-        f = (timer - 0xE6) / 10.0f;
+    } else if (timer > 230) {
+        f = (timer - 230) / 10.0f;
     }
     col[3] = (col[3] & 0xFF) | ((s32)(255.0f * f) << 8);
     f = 0.0f;
-    if (timer >= 0x104) {
+    if (timer >= 260) {
         f = 1.0f;
-    } else if (timer > 0xF0) {
-        f = (timer - 0xF0) / 20.0f;
+    } else if (timer > 240) {
+        f = (timer - 240) / 20.0f;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(df_demo1_node_colors); i++) {
         e = &df_demo1_node_colors[i];
         col = find_model_node(zanzo_parts[e->part].model, e->node)->chunk_model->polygon_list;
         s32 old = col[e->slot];

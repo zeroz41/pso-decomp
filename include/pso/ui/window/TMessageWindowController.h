@@ -8,7 +8,7 @@ class TMessageWindowController {
 public:
     TMessageWindowController();
     virtual ~TMessageWindowController();
-    char buffer[0x200];
+    char buffer[512];
     const char *input;
     char *output;
     TWindowMessagePage *window;

@@ -84,110 +84,110 @@ void TAdPlayerLoadGC::run_task() {
         break;
     case 9:
         if (get_card_load_sequence_state() == 0) {
-            state = 0xAU;
+            state = 10U;
         }
         break;
     case 10:
         if (check_slot_a_card_save() != 1) {
-            state = 0xBU;
+            state = 11U;
         }
         break;
     case 11:
         if (check_slot_a_card_save() != 5) {
-            state = 0xCU;
+            state = 12U;
         }
         break;
     case 12:
         if (mode == 1) {
-            state = 0xDU;
+            state = 13U;
         }
         break;
     case 13:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else {
-            state = 0xEU;
+            state = 14U;
         }
         break;
     case 14:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if ((probe_and_check_card(1) != 0) || ((u32)get_load_result(1) != 0xFFFFFF83U)) {
-            state = 0xFU;
+            state = 15U;
         }
         break;
     case 15:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if ((probe_and_check_card(1) != 0) || ((u32)get_load_result(1) != 0xFFFFFF21U)) {
-            state = 0x10U;
+            state = 16U;
         }
     case 16:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if (probe_and_check_card(1) != 0) {
-            state = 0x11U;
+            state = 17U;
         }
         break;
     case 17:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if (check_memcard_status(1) == 0) {
-            state = 0x12U;
+            state = 18U;
         }
         break;
     case 18:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if ((u32)find_card_file(1, pso_character_card_filename.filename) != 0xFFFFFF41U) {
-            state = 0x13U;
+            state = 19U;
         }
         break;
     case 19:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if ((find_card_file(1, pso_character_card_filename.filename) == 0) && (get_card_load_sequence_state() == 0)) {
-            state = 0x14U;
+            state = 20U;
         }
         break;
     case 20:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if ((u32)find_card_file(1, pso_system_card_filename) != 0xFFFFFF41U) {
-            state = 0x15U;
+            state = 21U;
         }
         break;
     case 21:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if ((find_card_file(1, pso_character_card_filename.filename) == 0) && ((u32)TAdSinglePlyChrSelectGC::check_system_load_result() != 0xFFFFFF05U)) {
-            state = 0x16U;
+            state = 22U;
         }
         break;
     case 22:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if (get_card_load_sequence_state() == 0) {
-            state = 0x17U;
+            state = 23U;
         }
         break;
     case 23:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if (check_slot_b_card_save() != 1) {
-            state = 0x18U;
+            state = 24U;
         }
         break;
     case 24:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         } else if (check_slot_b_card_save() != 5) {
-            state = 0x19U;
+            state = 25U;
         }
         break;
     case 25:
         if (probe_card_slot(1) == 0) {
-            state = 0xDU;
+            state = 13U;
         }
         break;
     }

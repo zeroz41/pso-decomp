@@ -76,7 +76,7 @@ TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) 
     this->position.y = 0.0f;
     this->frame = 0.0f;
     this->dragon_id = dragon_id;
-    this->frame = 3.0f * (3.0517578e-05f * (f32)rand());
+    this->frame = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
     this->motion = TObjBoss8Piller::shared_resource->motions[0].motion;
 }
 

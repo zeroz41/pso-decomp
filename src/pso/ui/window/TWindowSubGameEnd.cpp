@@ -82,17 +82,17 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     parent_menu = parent;
     this->client = client;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        text = TWindowSubStatusDisp::get_message_10(0x3B);
+        text = TWindowSubStatusDisp::get_message_10(59);
         width = 469.0f;
     } else if (is_split_screen()) {
-        text = TWindowSubStatusDisp::get_message_10(0x3C);
+        text = TWindowSubStatusDisp::get_message_10(60);
         width = 312.0f;
     } else {
-        text = TWindowSubStatusDisp::get_message_10(0x3A);
+        text = TWindowSubStatusDisp::get_message_10(58);
         width = 469.0f;
     }
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
-    yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(0x17), width);
+    yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(23), width);
     yes_no_window->set_menu_selected_index(1);
     yes_no_window->set_choice_menu_flag70_bit10();
     state = 0;

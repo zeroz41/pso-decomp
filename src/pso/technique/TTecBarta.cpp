@@ -20,26 +20,30 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
-    {0x190, 2, 1.0f}, {0x191, 0, 1.0f}, {0x192, 0, 1.0f},
+    {400, 2, 1.0f}, {401, 0, 1.0f}, {402, 0, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band1_emitters[3] = {
-    {0x190, 2, 1.2f}, {0x191, 2, 1.2f}, {0x192, 0, 1.0f},
+    {400, 2, 1.2f}, {401, 2, 1.2f}, {402, 0, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band2_emitters[3] = {
-    {0x190, 2, 1.4f}, {0x191, 2, 1.4f}, {0x192, 0, 1.0f},
+    {400, 2, 1.4f}, {401, 2, 1.4f}, {402, 0, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band3_emitters[4] = {
-    {0x190, 2, 1.0f}, {0x191, 2, 1.0f}, {0x192, 0, 1.0f}, {0x198, 1, 1.0f},
+    {400, 2, 1.0f}, {401, 2, 1.0f}, {402, 0, 1.0f}, {408, 1, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band4_emitters[4] = {
-    {0x190, 2, 1.2f}, {0x191, 2, 1.2f}, {0x192, 0, 1.0f}, {0x198, 1, 1.0f},
+    {400, 2, 1.2f}, {401, 2, 1.2f}, {402, 0, 1.0f}, {408, 1, 1.0f},
 };
 const TechniqueEmitterSourceRow barta_band5_emitters[7] = {
-    {0x190, 2, 1.6f}, {0x191, 2, 1.6f}, {0x192, 0, 1.0f}, {0x198, 1, 1.0f},
-    {0x193, 0x20, 1.0f}, {0x1D8, 0x20, 1.0f}, {0x1D7, 0x20, 1.0f},
+    {400, 2, 1.6f}, {401, 2, 1.6f}, {402, 0, 1.0f}, {408, 1, 1.0f},
+    {403, 0x20, 1.0f}, {472, 0x20, 1.0f}, {471, 0x20, 1.0f},
 };
 static const TechniqueEmitterSourceTable barta_emitter_bands[6] = {
     {barta_band0_emitters, 3}, {barta_band1_emitters, 3}, {barta_band2_emitters, 3},
@@ -103,7 +107,7 @@ void TTecBarta::create_particle_emitters() {
         if (flags & 2) {
             this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &angles, row->entry);
         } else if (flags & 1) {
-            reverse.x = this->angles[0] + 0x8000;
+            reverse.x = this->angles[0] + ANGLE_DEGREES(180);
             reverse.y = 0;
             reverse.z = this->angles[2];
             this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &reverse, barta_emitter_bands[this->band].rows[i].entry);
@@ -122,14 +126,14 @@ void TTecBarta::create_particle_emitters() {
 }
 
 void TTecBarta::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(3, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_BARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[3].base + tech_high_level_linear_power_table[3].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base + tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[3].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_BARTA].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);
@@ -147,7 +151,7 @@ void TTecBarta::create_ex(TObjBase *source, Vec *origin, s32 angle, s32 level) {
 void TTecBarta::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -155,13 +159,13 @@ void TTecBarta::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 19;
         hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, 3, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_BARTA, -1);
     }
 }
 
@@ -195,7 +199,7 @@ void TTecBarta::run_task() {
         }
     }
     if (this->band == 5) {
-        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 0x18A, 0x14, 1);
+        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
         if (e != NULL) {
             attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
         }
@@ -213,8 +217,8 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
     m_name = TTecBarta::class_name;
     init_parameters();
     collisionBody.flags = 0x40003;
-    for (i = 0; i < 32; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     create_particle_emitters();
@@ -230,8 +234,8 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
     s32 i;
     m_name = TTecBarta::class_name;
     init_parameters();
-    for (i = 0; i < 32; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     collisionBody.flags = 0x40003;

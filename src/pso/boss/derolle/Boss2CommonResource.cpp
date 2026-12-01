@@ -6,7 +6,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
 
-#define ARRAY_COUNT(arr) (sizeof(arr) / sizeof((arr)[0]))
+#include "pso/system/ArrayCount.h"
 
 const char *bm_obj_boss2_common_model_names[] = {
     "fe_boss02iwa1.gj",
@@ -51,7 +51,7 @@ const f32 boss2_tunnel_max_scroll_speed = 9.259259f;
 
 void free_boss2_common_resource(void) {
     s32 i;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss2_dermt_slot_table); i++) {
         boss2_dermt_slot_table[i] = 0;
     }
     release_texture_list(boss2_common_texture_list);

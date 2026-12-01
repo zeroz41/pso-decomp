@@ -56,7 +56,7 @@ void TObjDoaEx01::update_closing() {
 
 void TObjDoaEx01::update_open() {
     if (door_flags & 1) {
-        if (!is_any_player_within_radius_xz((f32)1e+04f)) {
+        if (!is_any_player_within_radius_xz(10000.0f)) {
             this->object_state = 3;
             switch (get_current_floor_area()) {
             case AREA_VR_TEMPLE_ALPHA:
@@ -99,7 +99,7 @@ void TObjDoaEx01::update_opening() {
 }
 void TObjDoaEx01::update_closed() {
     if (door_flags & 1) {
-        if (is_any_player_within_radius_xz(4.9e+03f) == 1) {
+        if (is_any_player_within_radius_xz(4900.0f) == 1) {
             this->object_state = 1;
             set_indexed_flags(0, 8);
             switch (get_current_floor_area()) {
@@ -169,7 +169,7 @@ void TObjDoaEx01::try_open() {
     NJS_OBJECT *bml_model;
 
     bml_model = get_bml_model(doa_ex01_resource_bundle, 0);
-    if (this->update_object_view_visibility(4e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         set_ginja_model_texture_slot(doa_ex01_alpha_model_node->ginja_model, 1);
         set_ginja_model_texture_slot(doa_ex01_alpha_model_sibling->ginja_model, 1);
         set_texture_list(get_bml_texlist(doa_ex01_resource_bundle, 0));
@@ -183,7 +183,7 @@ void TObjDoaEx01::try_open() {
 void TObjDoaEx01::draw_model() {
     f32 animation_frame;
     NJS_OBJECT *model;
-    if (this->update_object_view_visibility(4e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         set_ginja_model_texture_slot(doa_ex01_alpha_model_node->ginja_model, 0);
         set_ginja_model_texture_slot(doa_ex01_alpha_model_sibling->ginja_model, 0);
         model = get_bml_model(doa_ex01_resource_bundle, 0);

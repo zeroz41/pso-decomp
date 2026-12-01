@@ -13,7 +13,7 @@ u32 light_slot_mask_table[5] = { 1, 2, 4, 8, 16 };
 
 void assert_light_id(s32 light) {
     if (light < 0 || light > 5) {
-        OSPanic("gjLight.c", 0x12, "illegal Light ID.");
+        OSPanic("gjLight.c", 18, "illegal Light ID.");
     }
 }
 

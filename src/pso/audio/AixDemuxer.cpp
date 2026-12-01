@@ -5,6 +5,9 @@
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/AdxStreamLock.h"
+#include "pso/system/FourCC.h"
+#include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -25,7 +28,7 @@ void aix_demuxer_exec_server(void) {
     s32 used;
     SjChunk chunk;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(aix_demuxer_pool); i++) {
         demuxer = &aix_demuxer_pool[i];
         used = demuxer->used;
         if (used == 1) {
@@ -58,7 +61,7 @@ void aix_demuxer_exec_server(void) {
 static inline s32 parse_aix_packet_header(u8 *data, u32 size, AixPacketHeader *out) {
     AixPacketHeader *header = out;
     u8 *p;
-    if (size < 0x10) {
+    if (size < 16) {
         return 0;
     }
     p = data;
@@ -76,7 +79,7 @@ static inline s32 parse_aix_packet_header(u8 *data, u32 size, AixPacketHeader *o
         while (1) {
         }
     }
-    return 0x10;
+    return 16;
 }
 
 s32 demux_stream_chunks(AixDemuxer *demuxer) {
@@ -97,7 +100,7 @@ s32 demux_stream_chunks(AixDemuxer *demuxer) {
     layer_count = demuxer->header.layer_count;
     input = demuxer->input;
     for (i = 0; i < layer_count; i++) {
-        input->interface->get_chunk(input, 1, 0x7FFFFFFF, &packet);
+        input->interface->get_chunk(input, 1, S32_MAX, &packet);
         if (parse_aix_packet_header(packet.data, packet.size, &header) == 0) {
             input->interface->unget_chunk(input, 1, &packet);
             return ret;
@@ -106,7 +109,7 @@ s32 demux_stream_chunks(AixDemuxer *demuxer) {
             input->interface->unget_chunk(input, 1, &packet);
             return ret;
         }
-        if (header.magic == 0x41495845) {
+        if (header.magic == FOURCC('A', 'I', 'X', 'E')) {
             sj_split_chunk(&packet, header.size + 8, &packet, &rest);
             input->interface->put_chunk(input, 0, &packet);
             input->interface->unget_chunk(input, 1, &rest);
@@ -159,7 +162,7 @@ s32 parse_aix_header(u8 *data, s32 size, AixHeader *header) {
     if (size < 0x1800) {
         return 0;
     }
-    if (READ_BE32(data) != 0x41495846) {
+    if (READ_BE32(data) != FOURCC('A', 'I', 'X', 'F')) {
         return 0;
     }
     header_size = READ_BE32(data + 4);
@@ -177,7 +180,7 @@ s32 parse_aix_header(u8 *data, s32 size, AixHeader *header) {
         header->segments[i].size = READ_BE32(p + 4);
         header->segments[i].sample_count = READ_BE32(p + 8);
         header->segments[i].sample_rate = READ_BE32(p + 12);
-        p += 0x10;
+        p += 16;
     }
     header->info_count = (s8)p[0];
     p += 8;

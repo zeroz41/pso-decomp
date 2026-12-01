@@ -26,6 +26,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 // Written from the last function back: the unit is compiled with deferred
 // code generation (its vtable precedes its switch tables).
@@ -58,8 +59,8 @@ TODoorAncient08::TODoorAncient08(TObject *parent, ObjectSetData *set_data) : TOD
     register_object_by_id();
     if (set_params[0] < 0) {
         set_params[0] = 0;
-    } else if (set_params[0] > 0xFC) {
-        set_params[0] = 0xFC;
+    } else if (set_params[0] > 252) {
+        set_params[0] = 252;
     }
     init_door_switch_binding();
     extra_switch_ids[0] = set_params[0] + 1;
@@ -240,7 +241,7 @@ void TODoorAncient08::draw_switch_lights() {
     draw_ginja_model(root->model);
     draw_ginja_model(root->child->model);
     begin_effect_render();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(on); i++) {
         if (on[i] != 0) {
             set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[0]));
         } else {
@@ -328,7 +329,7 @@ void TODoorAncient08::play_open_sound() {
 
 s32 TODoorAncient08::init_door_switch_binding() {
     switch_id = set_params[0];
-    if (switch_id > 0x100) {
+    if (switch_id > 256) {
         lock_mode = 0;
     } else if (switch_id < 0) {
         lock_mode = 1;

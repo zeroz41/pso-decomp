@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
@@ -6,6 +7,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 struct NJS_OBJECT;
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
@@ -68,14 +70,14 @@ const char *TObjDFYutai::name = "TObjDFYutai";
 // The TU's .data opens with these, ahead of the vtables.
 Vec uso_tower_start_position = {0.0f, 0.0f, -81.0f}; // name inferred: TObjDFUsoTower's ctor copies it to its position
 Vec dark_falz_jisin_zero_vec = {0.0f, 0.0f, 0.0f};
-__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = {0xE0, 0xF4};
+__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = {224, 244};
 __declspec(section ".data") YutaiRange yutai_height_range = {10.0f, 0.0f};
 __declspec(section ".data") YutaiRange yutai_scale_range = {2.0f, 1.0f};
 __declspec(section ".data") YutaiRange yutai_weight_range = {0.0f, 0.75f};
 
 int TObjDFTenchuFuru::matrix_node_index;
-// World positions transform_node_tree captures at player nodes 0x3B (where the head and hair are drawn)
-// and 0x3A (the attachment part).
+// World positions transform_node_tree captures at player nodes 59 (where the head and hair are drawn)
+// and 58 (the attachment part).
 Vec dark_falz_head_node_position;
 Vec dark_falz_part_node_position;
 Mtx34 df_captured_matrix_pair[2];
@@ -174,7 +176,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
     if (0.0f == alpha) {
         return;
     }
-    if ((u16)client_id == 0xFFFF) {
+    if ((u16)client_id == NO_ENTITY_ID) {
         return;
     }
     player = get_player_by_client_id((u16)client_id);
@@ -276,7 +278,7 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
     if (0.0f == alpha) {
         return;
     }
-    if (client_id == 0xFFFF) {
+    if (client_id == NO_ENTITY_ID) {
         return;
     }
     player = get_player_by_client_id(client_id);
@@ -337,10 +339,10 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
         rotate_matrix_by_node_angles(node->ang, node->evalflags & 0x20);
         scale_current_matrix(node->scl);
         switch (matrix_node_index) {
-        case 0x3B:
+        case 59:
             matrix_mult_vec(0, &dark_falz_jisin_zero_vec, &dark_falz_head_node_position);
             break;
-        case 0x3A:
+        case 58:
             matrix_mult_vec(0, &dark_falz_jisin_zero_vec, &dark_falz_part_node_position);
             break;
         }
@@ -365,10 +367,10 @@ void TObjDFTenchuFuru::unregister_callback() { set_chunk_model_node_callback(0);
 extern "C" {
 void TObjDFTenchuFuru::capture_matrix_by_frame(NJS_OBJECT *) {
     switch (matrix_node_index) {
-    case 0x3B:
+    case 59:
         get_current_matrix(&df_captured_matrix_pair[0]);
         break;
-    case 0x3A:
+    case 58:
         get_current_matrix(&df_captured_matrix_pair[1]);
         break;
     }
@@ -385,7 +387,7 @@ TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObje
     timer = 5;
     VecCopy(&pos, position);
     pos.y += 300.0f;
-    if ((effect = create_particle_emitter(&pos, 0x134)) != NULL) {
+    if ((effect = create_particle_emitter(&pos, 308)) != NULL) {
         effect->set_flags(0x40);
     }
 }
@@ -437,7 +439,7 @@ void TObjDFRecover::run_task() {
         return;
     }
     id = target_id;
-    if ((id == 0xFFFF) || ((target = get_player_by_client_id(id)) == NULL)) {
+    if ((id == NO_ENTITY_ID) || ((target = get_player_by_client_id(id)) == NULL)) {
         queue_destruction();
         return;
     }
@@ -447,14 +449,14 @@ void TObjDFRecover::run_task() {
     switch (current_phase) {
     case 0:
         if (countdown <= 0) {
-            emitter = create_particle_emitter(&position, 0xEB);
+            emitter = create_particle_emitter(&position, 235);
             effect = emitter;
             if (emitter == NULL) {
                 queue_destruction();
                 return;
             }
             effect->set_flags(0x40);
-            countdown = 0xA;
+            countdown = 10;
             phase = 1;
         }
         break;
@@ -463,8 +465,8 @@ void TObjDFRecover::run_task() {
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
-            start_pad_rumble_client(0xC0, 0xF, (int) ((s16) target_id));
-            countdown = 0xB;
+            start_pad_rumble_client(0xC0, 15, (int) ((s16) target_id));
+            countdown = 11;
             phase = 2;
             return;
         }
@@ -491,13 +493,13 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     m_name = TObjDFRecBall::name;
     VecCopy(&pos, position);
     VecCopy(&target, target_position);
-    angle = (s32) (65536.0f * (0.000030517578f * (f32) rand()));
+    angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
     vel.x = sin_table_lookup(angle);
     vel.y = 0.0f;
     vel.z = cos_table_lookup(angle);
     speed = 1.0f;
     timer = 150;
-    if ((model = create_particle_emitter(&pos, 0xAF)) != NULL) {
+    if ((model = create_particle_emitter(&pos, 175)) != NULL) {
         ((TParticleCtrl *)model)->set_flags(0x40);
     }
 }
@@ -558,7 +560,7 @@ TObjDFBeamCursor::~TObjDFBeamCursor() {}
 
 void TObjDFBeamCursor::run_task() {
     if (--timer <= 0) {
-        spawn_particle_effect(&position, 0x38);
+        spawn_particle_effect(&position, 56);
         queue_destruction();
     }
 }
@@ -590,7 +592,7 @@ void TObjDFJisin::run_task() {
     count = 0;
     v.y = 0.0f;
     max = 255.0f;
-    for (ang = 0; ang < 0x10000; ang += step) {
+    for (ang = 0; ang < ANGLE_DEGREES(360); ang += step) {
         v.x = radius * sin_table_lookup(ang) + center.x;
         v.z = radius * cos_table_lookup(ang) + center.z;
         if (!(vector_length(&v) > max)) {
@@ -612,7 +614,7 @@ void TObjDFJisin::spawn_particle_f3(const Vec *point) {
     TParticleCtrl *effect;
     VecCopy(&position, point);
     position.y += 2.0f;
-    effect = spawn_particle_effect(&position, 0xF3);
+    effect = spawn_particle_effect(&position, 243);
     if (effect != NULL) {
         effect->set_flags(0x40);
     }
@@ -626,7 +628,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     if (!TBoss4DarkFalz::is_state_ready()) {
         return;
     }
-    hit.kind = 0x11;
+    hit.kind = 17;
     hit.power = 0.0f;
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         p = TObjPlayer::get_player_data(i);
@@ -659,19 +661,19 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     }
     VecCopy(&body_center, VecCopy(&prev_position, VecCopy(&spawn_position, position)));
     scale = newton_sqrtf(1.08f);
-    ang = (s32)(16384.0f * (0.000030517578f * (f32)rand() - 0.5f));
+    ang = (s32)(16384.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
     p = get_player_by_client_id(this->target_id);
     if (p != NULL) {
         ang = 0;
     } else {
-        ang += (s32)(10430.38043493439 * atan2_float(p->position.x - 10000.0f, p->position.z));
+        ang += (s32)(RADIANS_TO_ANGLE * atan2_float(p->position.x - 10000.0f, p->position.z));
     }
     velocity.x = 1.2f * sin_table_lookup(ang) / scale;
     velocity.z = 1.2f * cos_table_lookup(ang) / scale;
     velocity.y = -6.0f / scale;
     speed = 6.0f;
-    damage = dispatch_shared_handler_a(0x38)->values.integers[4];
-    homing_rate = dispatch_shared_handler_a(0x38)->values.floats[0];
+    damage = dispatch_shared_handler_a(56)->values.integers[4];
+    homing_rate = dispatch_shared_handler_a(56)->values.floats[0];
     if (homing_rate < 0.0f || homing_rate > 1.0f) {
         homing_rate = 0.5f;
     }
@@ -704,7 +706,7 @@ void TObjDFHorming::run_task() {
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    if (target_id == 0xFFFF || (p = get_player_by_client_id(target_id)) == NULL) {
+    if (target_id == NO_ENTITY_ID || (p = get_player_by_client_id(target_id)) == NULL) {
         queue_destruction();
         return;
     }
@@ -729,7 +731,7 @@ void TObjDFHorming::run_task() {
     vec3_add_to(&body_center, &velocity);
     {
         s32 id = find_nearest_visible_player(this, NULL, 7.5f);
-        if (id != 0xFFFF && (p = get_player_by_client_id(id)) != NULL) {
+        if (id != NO_ENTITY_ID && (p = get_player_by_client_id(id)) != NULL) {
             if (is_boss_active()) {
                 s.kind = 0;
                 s.power = damage;
@@ -754,7 +756,7 @@ void TObjDFHorming::run_task() {
             effects[i]->set_position(&body_center);
         }
     }
-    minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+    minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
     if (--lifetime < 0) {
         queue_destruction();
     }
@@ -801,7 +803,7 @@ void TObjDFHorming::steer_homing_direction() {
 
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
-    if (game_difficulty_selection == 3 && lifetime >= 0x78 && target_distance > 2.5f * lock_distance) {
+    if (game_difficulty_selection == 3 && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
         state = 1;
     }
 }

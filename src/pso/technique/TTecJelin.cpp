@@ -15,6 +15,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -27,16 +29,16 @@ void TTecJelin::create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s3
 
 void TTecJelin::init_tech_params() {
     TechniqueParams *res;
-    res = calc_technique_parameters(0xB, this->level, 0xFFFF);
+    res = calc_technique_parameters(TECHNIQUE_JELLEN, this->level, NO_ENTITY_ID);
     this->params.copy(res);
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 
 void TTecJelin::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0xb;
+    hit.kind = 11;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, this->contact, 0xb, -1);
+    target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_JELLEN, -1);
 }
 
 void TTecJelin::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {

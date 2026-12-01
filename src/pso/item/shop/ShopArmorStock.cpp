@@ -10,6 +10,7 @@
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 #pragma inline_depth(1)
@@ -17,88 +18,88 @@
 #pragma dont_inline off
 
 s32 get_armor_pool_table_row(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 1;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 2;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 3;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 4;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 4;
     }
     return -1;
 }
 
 s32 get_shop_unit_count(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 3;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 5;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 6;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 6;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 6;
     }
     return -1;
 }
 
 s32 get_shop_shield_count(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 4;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 5;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 6;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 7;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 7;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 7;
     }
     return -1;
 }
 
 s32 get_shop_armor_count(s32 shop_armor_stock_level) {
-    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 0xA)) {
+    if ((shop_armor_stock_level >= 1) && (shop_armor_stock_level <= 10)) {
         return 4;
     }
-    if ((shop_armor_stock_level >= 0xB) && (shop_armor_stock_level <= 0x19)) {
+    if ((shop_armor_stock_level >= 11) && (shop_armor_stock_level <= 25)) {
         return 6;
     }
-    if ((shop_armor_stock_level >= 0x1A) && (shop_armor_stock_level <= 0x2A)) {
+    if ((shop_armor_stock_level >= 26) && (shop_armor_stock_level <= 42)) {
         return 7;
     }
-    if ((shop_armor_stock_level >= 0x2B) && (shop_armor_stock_level <= 0x3C)) {
+    if ((shop_armor_stock_level >= 43) && (shop_armor_stock_level <= 60)) {
         return 8;
     }
-    if ((shop_armor_stock_level >= 0x3D) && (shop_armor_stock_level <= 0x64)) {
+    if ((shop_armor_stock_level >= 61) && (shop_armor_stock_level <= 100)) {
         return 8;
     }
-    if (shop_armor_stock_level >= 0x65) {
+    if (shop_armor_stock_level >= 101) {
         return 8;
     }
     return -1;
@@ -303,7 +304,7 @@ void generate_shop_armor_pool(s32 shop) {
 
 void mark_shop_armor_sold_out(s32 index, s32 shop) {
     TItemData *stock = shop_armor_stock_buffers[shop];
-    if (index >= 0 && index <= 0x14) {
+    if (index >= 0 && index <= 20) {
         if (stock[index].data2.price != -1) {
             stock[index].data2.price = -1;
         }
@@ -311,7 +312,7 @@ void mark_shop_armor_sold_out(s32 index, s32 shop) {
 }
 
 void clear_shop_armor_flags(void) {
-    memset(shop_armor_stock_generated_flags, 0, 0x10);
+    memset(shop_armor_stock_generated_flags, 0, sizeof(shop_armor_stock_generated_flags));
 }
 
 void get_shop_armor_stock_item(TItemData *dst, s32 index, s32 shop) {
@@ -362,17 +363,17 @@ void free_armor_random_table(void) {
 // a random pool index the way ShopPool::shuffle (and ShopToolStock's roll_shop_technique_level)
 // draws.
 s32 draw_shop_pool_index(s32 count) {
-    return (s32)((f32)count * (3.0517578e-05f * (f32)rand()));
+    return (s32)((f32)count * ((1.0f / 32768.0f) * (f32)rand()));
 }
 
 void load_armor_random_table(void) {
     s32 i;
     armor_random_rel = static_cast<ArmorRandomTables *>(create_named_object("ArmorRandom.rel"));
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(shop_armor_stock_buffers); i++) {
         shop_armor_stock_buffers[i] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(shop_armor_stock_buffers); i++) {
             shop_armor_stock_buffers[i] = new TItemData[21];
         }
     } else {
@@ -404,7 +405,7 @@ void ShopPool::shuffle() {
     s32 k;
     u8 t;
     for (i = 0; i < count; i++) {
-        k = (s32)((f32)count * (3.0517578e-05f * (f32)rand()));
+        k = (s32)((f32)count * ((1.0f / 32768.0f) * (f32)rand()));
         t = entries[i];
         entries[i] = entries[k];
         entries[k] = t;
@@ -413,7 +414,7 @@ void ShopPool::shuffle() {
 
 void ShopPool::push(u8 entry) {
     s32 n = count;
-    if (n < 100) {
+    if (n < ARRAY_COUNT(entries)) {
         count = n + 1;
         entries[n] = entry;
     }

@@ -23,6 +23,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/npc/TargetPlayerLookup.h"
+#include "pso/math/AngleUnits.h"
 
 extern const Vec nano_drago_beam_forward = {0.0f, 0.0f, 0.0f};
 
@@ -52,7 +53,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
         return;
     case 1:
         timer++;
-        if (timer >= 0x5A) {
+        if (timer >= 90) {
             queue_destruction();
             return;
         }
@@ -87,8 +88,8 @@ void TObjNanoDragoTargetedBeam::run_task() {
             if (target->actorFlags & 0x800) {
                 nano_drago->request_growth();
             }
-            spawn_particle_effect(&target->body_center, 0xFB);
-            spawn_particle_effect(&target->body_center, 0xFC);
+            spawn_particle_effect(&target->body_center, 251);
+            spawn_particle_effect(&target->body_center, 252);
             if (!is_split_screen() && local_client_id == target_id) {
                 nano_drago->trigger_hit_camera_shake(target);
             }
@@ -124,9 +125,9 @@ TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id,
         timer = delay;
         target_pos = &static_cast<TObjChara *>(find_entity_by_id(target_id))->body_center;
         angle.x = 0;
-        angle.y = (s32)(10430.38043493439 * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + 0x4000;
-        angle.z = 0x4000 - (s32)(10430.38043493439 * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
-        effect = spawn_particle_effect_with_rotation(origin, &angle, 0xf4, 2);
+        angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
+        angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
+        effect = spawn_particle_effect_with_rotation(origin, &angle, 244, 2);
     }
     homing = nano_drago_beam_homing;
     if (xz_distance_squared(target_pos, origin) < 22500.0f) {

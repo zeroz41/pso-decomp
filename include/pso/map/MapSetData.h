@@ -91,9 +91,9 @@ struct EventShuffleTableIndexEntry { s16 id; s16 count; s32 offset; };
 // its child enemies as well.
 void reserve_enemy_set_actor_ids(u8 *source, s32 count, s32 floor);
 
-struct LoadEnemySetFileName { char s[0x20]; };
+struct LoadEnemySetFileName { char s[32]; };
 
-struct LoadObjectSetFileName { char s[0x20]; };
+struct LoadObjectSetFileName { char s[32]; };
 
 s32 load_enemy_set_file(s32 idx, const char *filename);
 void load_map_set_data(s32 idx, const char *filename);

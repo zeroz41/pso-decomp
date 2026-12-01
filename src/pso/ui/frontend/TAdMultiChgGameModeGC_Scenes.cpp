@@ -79,6 +79,7 @@
 #include "pso/ui/frontend/TAdMultiPlayerNoGC.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/math/AngleUnits.h"
 
 
 // The mode the scene machine shows (create_mode_scene picks the scene object by it) and the one
@@ -196,79 +197,79 @@ void TAdMultiChgGameModeGC::apply_bgm_col_ctrl(const char *name) {
 }
 void TAdMultiChgGameModeGC::open_pso_pass_save_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x1A;
+    multi_chg_game_mode_state = 26;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::open_enter_ppp_pass_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x19;
+    multi_chg_game_mode_state = 25;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::set_mode_18() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x18;
+    multi_chg_game_mode_state = 24;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::open_trial_agreement_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x17;
+    multi_chg_game_mode_state = 23;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::open_ex_net_confirm_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x15;
+    multi_chg_game_mode_state = 21;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x14;
+    multi_chg_game_mode_state = 20;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::open_lic_agreement_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x11;
+    multi_chg_game_mode_state = 17;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::open_enter_password_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x10;
+    multi_chg_game_mode_state = 16;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::open_enter_serial_access_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0xF;
+    multi_chg_game_mode_state = 15;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::set_mode_state_0e() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0xE;
+    multi_chg_game_mode_state = 14;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::set_mode_state_0d() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0xD;
+    multi_chg_game_mode_state = 13;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::open_multi_sel_game_mode_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0xC;
+    multi_chg_game_mode_state = 12;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0xB;
+    multi_chg_game_mode_state = 11;
     game_mode_scene_change_state = 1;
 }
 
 void TAdMultiChgGameModeGC::open_multi_confirm_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0xA;
+    multi_chg_game_mode_state = 10;
     game_mode_scene_change_state = 1;
 }
 
@@ -449,7 +450,7 @@ void init_game_mode_select_scene(void) {
     void *p;
     set_screen_size(1.0f, 1.0f);
     set_copy_clear_color_argb(0, 0, 0);
-    for (i = 0; i < 0x80; i++) {
+    for (i = 0; i < 128; i++) {
     }
     reset_controller_input_state();
     clear_resource_load_tasks();
@@ -472,8 +473,8 @@ void init_game_mode_select_scene(void) {
     TLobby::clear_callback_and_reset_keyboard();
     TParticleCtrl::init_heap(0x100000);
     init_menu_scene_lights(&default_scene_light_config, 4);
-    scene_light_state.direction.y = -1.0f * sin_table_lookup(0x1555);
-    c = cos_table_lookup(0x1555);
+    scene_light_state.direction.y = -1.0f * sin_table_lookup(ANGLE_DEGREES(30));
+    c = cos_table_lookup(ANGLE_DEGREES(30));
     scene_light_state.direction.x = c * sin_table_lookup(0x9000);
     scene_light_state.direction.z = c * cos_table_lookup(0x9000);
     new TCameraCtrl(tl_camera);
@@ -533,7 +534,7 @@ void TAdMultiChgGameModeGC::init_level_select_phase() { init_game_mode_select_sc
 
 void TAdMultiChgGameModeGC::open_ep3_exist_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0x1C;
+    multi_chg_game_mode_state = 28;
     game_mode_scene_change_state = 1;
 }
 void TAdMultiChgGameModeGC::init_trial_agreement_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_trial_agreement_scene(); render_tick(); }

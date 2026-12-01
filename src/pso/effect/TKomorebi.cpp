@@ -25,6 +25,7 @@
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -101,7 +102,7 @@ void TObjLazerFenceExtra::init_models() {
         beam_model = get_bml_model(lazer_fence_norm_bml_resource, 2);
         beam_motion = get_bml_motion(lazer_fence_norm_bml_resource, 1);
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
         beam_part_models[i] = NULL;
     }
     count = 0;
@@ -109,7 +110,7 @@ void TObjLazerFenceExtra::init_models() {
     if (node != NULL) {
         beam_part_models[count++] = node->ginja_model;
         node = node->sibling;
-        while (node != NULL && count < 4) {
+        while (node != NULL && count < ARRAY_COUNT(beam_part_models)) {
             beam_part_models[count++] = node->ginja_model;
             node = node->sibling;
         }

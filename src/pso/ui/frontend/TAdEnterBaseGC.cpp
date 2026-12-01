@@ -44,6 +44,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/MenuText.h"
+#include "pso/system/ArrayCount.h"
 
 
 // show_message_window: position and size of the message window it opens.
@@ -100,7 +101,7 @@ s32 password_entry_dispatch_state;
 
 s32 TAdEnterBaseGC::entry_mode;
 
-char serial_access_hex_string_buf[0x40];
+char serial_access_hex_string_buf[64];
 
 
 s32 is_pso_pass_save_accepted(void) {
@@ -185,7 +186,7 @@ int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *t
 char *TAdEnterSerialAccessGC::serial_to_hex_string(const char *serial) {
     unsigned int v = 0;
     sscanf(serial, "%08X", &v);
-    memset(serial_access_hex_string_buf, 0, 0x40);
+    memset(serial_access_hex_string_buf, 0, sizeof(serial_access_hex_string_buf));
     if (v != 0) {
         sprintf(serial_access_hex_string_buf, "%010lu", (unsigned long)v);
     }
@@ -197,10 +198,10 @@ void store_serial_access_key(const char *serial, const char *access_key, const c
 
     instance = TAdSinglePlyChrSelectGC::get_instance();
     if (instance != 0) {
-        strncpy(instance->serial_number, serial, 0xF);
-        strncpy(instance->access_key, access_key, 0xF);
+        strncpy(instance->serial_number, serial, sizeof(instance->serial_number) - 1);
+        strncpy(instance->access_key, access_key, sizeof(instance->access_key) - 1);
         if (is_pso_pass_save_accepted()) {
-            strncpy(instance->password, password, 0xF);
+            strncpy(instance->password, password, sizeof(instance->password) - 1);
         }
     }
 }
@@ -210,9 +211,9 @@ void clear_state(void) {
 
     instance = TAdSinglePlyChrSelectGC::get_instance();
     if (instance != NULL) {
-        memset(instance->serial_number, 0, 0x10);
-        memset(instance->access_key, 0, 0x10);
-        memset(instance->password, 0, 0x10);
+        memset(instance->serial_number, 0, sizeof(instance->serial_number));
+        memset(instance->access_key, 0, sizeof(instance->access_key));
+        memset(instance->password, 0, sizeof(instance->password));
     }
 }
 
@@ -221,7 +222,7 @@ void clear_serial_buffer() {
 
     instance = TAdSinglePlyChrSelectGC::get_instance();
     if (instance != NULL) {
-        memset(instance->password, 0, 0x10);
+        memset(instance->password, 0, sizeof(instance->password));
     }
 }
 
@@ -260,7 +261,7 @@ u8 *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, s32 field) {
 
 TWindowBase *show_message_window(void *owner, s32 message_index) {
     TWindowMessage *window = create_message_window_for_size((NJS_POINT2 *)enter_base_message_window_position, (NJS_POINT2 *)enter_base_message_window_size);
-    window->append_line(get_localized_text_entry(0x17, message_index), 1);
+    window->append_line(get_localized_text_entry(23, message_index), 1);
     return window;
 }
 
@@ -270,7 +271,7 @@ TWindowCallBack *TAdEnterBaseGC::create_default_callback() {
 
 TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *parent, s32 field) {
     TKeyBoardControl *kb;
-    if (field < 0 || field >= 4) {
+    if (field < 0 || field >= ARRAY_COUNT(serial_keyboard_field_width_table)) {
         return NULL;
     }
     KeyboardModes modes = serial_keyboard_mode_table;
@@ -291,7 +292,7 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
 void render_entry_window(void *window, void *context) {
     WindowDrawContext *draw_context = (WindowDrawContext *)context;
     ((TWindowBase *)window)->draw_window_frame(draw_context);
-    draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f, get_localized_text_entry(0x17, 4), -1);
+    draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f, get_localized_text_entry(23, 4), -1);
     switch (TAdEnterBaseGC::entry_mode) {
     case 0:
     case 1:
@@ -321,7 +322,7 @@ void draw_entry_field_box(void) {
 }
 
 void draw_masked_password_field(WindowDrawContext *context) {
-    char buf[0x80];
+    char buf[128];
     char *str;
     s32 len;
     s32 i;
@@ -336,7 +337,7 @@ void draw_masked_password_field(WindowDrawContext *context) {
         str = password_entry_keyboard_control->realloc_buffer();
         len = strlen(str);
         delete[] str;
-        memset(buf, 0, 0x80);
+        memset(buf, 0, sizeof(buf));
         q = buf;
         for (i = 0; i < len; i++) {
             *q++ = '*';

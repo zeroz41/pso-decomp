@@ -47,8 +47,8 @@ void init_particle_buffer() {
 }
 
 ParticleParam *TParticleCtrl::get_particle_by_index(s32 particle_index) {
-    if (particle_index >= 0x200) {
-        return &particle_area_entry_table[particle_index - 0x200];
+    if (particle_index >= 512) {
+        return &particle_area_entry_table[particle_index - 512];
     }
     return &particle_global_entry_table[particle_index];
 }
@@ -60,9 +60,9 @@ extern char particle_area_entry_file_format[];
 extern char particle_texture_file_name[];
 
 void load_particle_entry_resources(void) {
-    char name[0x20];
+    char name[32];
     s32 area;
-    memset(name, 0, 0x20);
+    memset(name, 0, sizeof(name));
     strcpy(name, particle_entry_file_name);
     area = get_current_floor_area();
     if (area < 10) {

@@ -23,20 +23,21 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCollidable.h"
+#include "pso/math/AngleUnits.h"
 
 void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
     TObjCollidable *o;
     rocket_punch_return_timer(weapon);
     o = find_entity_by_id(target);
     if (o && o->bodies && extra < o->body_count) {
-        spawn_particle_effect(&o->bodies[extra].center, 0x45);
+        spawn_particle_effect(&o->bodies[extra].center, 69);
     }
 }
 
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
     if (weapon != NULL && end != NULL) {
         rocket_punch_return_timer(weapon);
-        spawn_particle_effect(end, 0x45);
+        spawn_particle_effect(end, 69);
         play_sound_effect(0x4001C112, 0, 0, 0);
     }
 }
@@ -47,7 +48,7 @@ void TItemShootRocketPunch::render() {
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);
         rotate_matrix_y(0, this->rot.y);
-        rotate_matrix_x(0, this->rot.x - 0x4000);
+        rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
         draw_ginja_object(this->model);
         pop_matrix();
     }
@@ -69,7 +70,7 @@ TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const V
         shot = new TItemShootRocketPunch((TItemWeaponRocketPunch *)owner, pos, dir, life);
         particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
         if ((shot != NULL) && (particle != NULL)) {
-            particle->spawn_slot_emitter(0x1BB, 0);
+            particle->spawn_slot_emitter(443, 0);
             particle->set_parent(shot);
         }
     }
@@ -89,7 +90,7 @@ void TItemWeaponRocketPunch::emit_marker_effects() {
             burst_count += 1;
         } while (burst_count != 2);
         punch_flags.set(2);
-        TItemAttacker::spawn_item_timer(this, rocket_punch_return_timer, 0x3C);
+        TItemAttacker::spawn_item_timer(this, rocket_punch_return_timer, 60);
         punch_flags.set(4);
         if (launch_shot(&shot_origins[0], 0, 0, 1) == 1) {
             punch_flags.clear(4);
@@ -126,7 +127,7 @@ void TItemWeaponRocketPunch::draw_held_model() {
     get_joint_position(1, &shot_origins[0]);
     item_model = model_data[0];
     punch_flags.clear(1);
-    draw_weapon_at_joint(0x23);
+    draw_weapon_at_joint(35);
     get_joint_position(1, &shot_origins[1]);
     item_model = saved_model;
 }
@@ -136,8 +137,8 @@ TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {
 }
 
 TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(32);
-    set_weapon_flags(515);
+    effect_flags.set(0x20);
+    set_weapon_flags(0x203);
     impact_callback = rocket_punch_wall_impact;
     hit_callback = (WeaponHitCallback)rocket_punch_target_impact;
     shot_callback = rocket_punch_create_shot;

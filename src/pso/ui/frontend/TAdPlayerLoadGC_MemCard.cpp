@@ -14,6 +14,7 @@
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -273,7 +274,7 @@ void free_banner_buffers(void) {
         xfree(banner_file_buf);
         banner_file_buf = NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         if (banner_buffers[i] != NULL) {
             xfree(banner_buffers[i]);
             banner_buffers[i] = NULL;
@@ -285,7 +286,7 @@ void TAdPlayerLoadGC::load_banner_files() {
     CardBannerFileNames names = memory_card_banner_filenames;
     const char* path = "pso_bana_f.tp";
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         banner_buffers[i] = NULL;
     }
     banner_file_buf = NULL;
@@ -293,8 +294,8 @@ void TAdPlayerLoadGC::load_banner_files() {
     if (banner_file_buf == NULL) {
         return;
     }
-    for (i = 0; i < 6; i++) {
-        banner_buffers[i] = xmalloc(0x800);
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
+        banner_buffers[i] = xmalloc(2048);
         if (banner_buffers[i] == NULL) {
             return;
         }
@@ -302,7 +303,7 @@ void TAdPlayerLoadGC::load_banner_files() {
     if (read_disc_file(path, banner_file_buf) <= 0) {
         return;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         if (read_disc_file(names.p[i], banner_buffers[i]) <= 0) {
             return;
         }
@@ -313,7 +314,7 @@ void release_card_banner_and_icon(CardSaveDescriptor *) {}
 
 
 void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index) {
-    if (index < 6) {
+    if (index < ARRAY_COUNT(banner_buffers)) {
         file->banner = banner_file_buf;
         file->icon = banner_buffers[index];
     }
@@ -321,7 +322,7 @@ void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index) {
 
 int get_card_wait_state(void) {  return card_wait_state; }
 s32 card_blocks_for_size(s32, s32, u32 size) {
-    return (s32) (((size >> 0xDU) + 3) << 0xD) / 8192;
+    return (s32) (((size >> 13U) + 3) << 13) / 8192;
 }
 s32 TAdPlayerLoadGC::get_load_result(s32) {
     return card_result_code;
@@ -401,24 +402,24 @@ s32 start_memcard_write(s32 chan, const char *name, void *buf, s32 blocks, CardW
 
 s32 TAdPlayerLoadGC::build_save_file_image(void *image, CardSaveDescriptor *file) {
     DateStamp ds;
-    char buf[0x80];
+    char buf[128];
     s32 size;
     CardSaveHeader *h;
-    memset(buf, 0, 0x80);
+    memset(buf, 0, sizeof(buf));
     h = (CardSaveHeader *)::operator new(sizeof(*h));
-    memset(h->title, 0, 0x20);
-    memset(h->comment, 0, 0x20);
-    strncpy(h->title, "PSO EPISODE I & II Plus", 0x20);
+    memset(h->title, 0, sizeof(h->title));
+    memset(h->comment, 0, sizeof(h->comment));
+    strncpy(h->title, "PSO EPISODE I & II Plus", sizeof(h->title));
     getDateStamp(&ds);
-    memset(buf, 0, 0x80);
+    memset(buf, 0, sizeof(buf));
     if (file->omit_title_space != 0) {
         sprintf(buf, "%s", file->title);
     } else {
         sprintf(buf, "%s ", file->title);
     }
-    strncpy(h->comment, buf, 0x20);
-    memcpy(h->banner, file->banner, 0x1800);
-    memcpy(h->icon, file->icon, 0x800);
+    strncpy(h->comment, buf, sizeof(h->comment));
+    memcpy(h->banner, file->banner, sizeof(h->banner));
+    memcpy(h->icon, file->icon, sizeof(h->icon));
     {
         s32 t = file->size;
         h->size = t;
@@ -669,8 +670,8 @@ check:
     if (CARDGetResultCode(chan) == -1) {
         goto busy;
     }
-    for (i = 0; i < 0x7F; i++) {
-        if (CARDGetStatus(chan, i, &st) == 0 && strncmp(st.fileName, name, 0x20) == 0) {
+    for (i = 0; i < 127; i++) {
+        if (CARDGetStatus(chan, i, &st) == 0 && strncmp(st.fileName, name, 32) == 0) {
             if (st.iconAddr == 0xFFFFFFFF) {
                 card_result_code = -0xBF;
                 return -0xBF;
@@ -719,7 +720,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
         break;
     }
     switch (TAdPlayerLoadGC::find_card_file(chan, name)) {
-    case -251:
+    case -0xFB:
         card_result_code = -0xFB;
         return -0xFB;
     case -1:
@@ -741,7 +742,7 @@ check:
         goto busy;
     }
     found = 0;
-    for (i = 0; i < 0x7F; i++) {
+    for (i = 0; i < 127; i++) {
         if (CARDGetStatus(chan, i, &st) == 0 && strcmp(st.fileName, name) == 0) {
             found = 1;
             break;

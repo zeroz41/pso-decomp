@@ -105,7 +105,7 @@ void flush_packet_send_buffer(TPacket *packet) {
 void append_command_to_batch_buffer(TPacket *batch, u8 *cmd) {
     s32 n;
     s32 i;
-    if (batch->m_send_size + cmd[1] * 4 > 0x5B4) {
+    if (batch->m_send_size + cmd[1] * 4 > 1460) {
         return;
     }
     n = cmd[1] * 4;

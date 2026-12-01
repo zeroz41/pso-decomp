@@ -60,6 +60,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 extern "C" {
@@ -100,10 +102,10 @@ BmlResourceDescriptor bm_ene_me1_gee_low_resource_descriptor = {
 };
 
 TObjMotionAction me1_gee_motion_parameters[4] = {
-    {1, 0, 3, 0.9f, 0},
-    {2, 0, 2, 1.0f, 0},
-    {2, 0, 0, 1.0f, 0},
-    {2, 0, 1, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 3, 0.9f, 0},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 0, 0, 1.0f, 0},
+    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0},
 };
 
 const NJS_ARGB gee_formation_reset_vec4 = {1.0f, 0.0f, 0.2f, 1.0f};
@@ -144,7 +146,7 @@ void TObjEneMe1Gee::load_resources() {
     }
     TObjEneMe1Gee_NEEDLE::init_global();
     gee_model_node7 = find_model_node(me1_gee_resource_bundle->models->model, 7);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(gee_boss_stat_handle_table); i++) {
         gee_boss_stat_handle_table[i] = register_boss(gee_base_stat_ids[i]);
         gee_shared_handler_b_table[i] = dispatch_shared_handler_b(gee_attack_stat_ids[i]);
         gee_object_handle_table[i] = register_object(gee_resist_stat_ids[i]);
@@ -228,17 +230,17 @@ void TObjEneMe1Gee::init_state() {
     this->reset_hp(gee_boss_stat_handle_table[this->kind], gee_shared_handler_b_table[this->kind], gee_object_handle_table[this->kind]);
     this->set_state_flag_1();
     this->movementParameters = &me1_gee_init_params;
-    this->initialize_enemy_state(0x36);
+    this->initialize_enemy_state(54);
     this->wall_reach = 10.0f;
-    this->enemy_init_acquire_period(0x2D);
-    this->enemy_init_validate_period(0x2D);
+    this->enemy_init_acquire_period(45);
+    this->enemy_init_validate_period(45);
     this->set_active();
     this->actorFlags |= 0x01000000;
     this->kind_params = gee_shared_handler_a_table[this->kind];
     this->fade.reset_color();
     this->upper_hover_height = 45.0f;
     this->hover_height = 15.0f;
-    this->random_hover_height = ((5.0f * (3.0517578e-05f * (f32) rand())) + 15.0f);
+    this->random_hover_height = ((5.0f * ((1.0f / 32768.0f) * (f32) rand())) + 15.0f);
     this->hover_offset = this->hover_height;
     this->hover_y = this->position.y + this->hover_offset;
     this->attack_delay = 0;
@@ -277,7 +279,7 @@ void TObjEneMe1Gee::init_state() {
         this->leader_id = this->leader->get_entity_id();
         return;
     }
-    this->leader_id = 0xFFFF;
+    this->leader_id = NO_ENTITY_ID;
 }
 #pragma pop
 TObjEneMe1Gee::~TObjEneMe1Gee() {
@@ -314,8 +316,8 @@ BmlResource *TObjEneMe1Gee::get_resource_bundle() { return me1_gee_resource_bund
 void TObjEneMe1Gee::refresh_target() {  }
 
 void TObjEneMe1Gee::run_death_reaction() {
-    if ((this->mode != 0xE) && (this->mode != 0xC)) {
-        this->transition_enemy_state(0xE);
+    if ((this->mode != 14) && (this->mode != 12)) {
+        this->transition_enemy_state(14);
     }
 }
 
@@ -395,7 +397,7 @@ void TObjEneMe1Gee::approach_hover_y(f32 height) {
         this->hover_y += 0.5f;
         return;
     }
-    if (delta <= (-0.5f)) {
+    if (delta <= -0.5f) {
         this->hover_y -= 0.5f;
         return;
     }
@@ -490,7 +492,7 @@ s32 TObjEneMe1Gee::find_attack_target(f32 *out, f32 range) {
     TObjPlayer *p;
     s32 i;
     found = 0;
-    *out = (-1.0f);
+    *out = -1.0f;
     n = collect_enemy_target_candidates(recs, range);
     for (i = 0; i < n; i++) {
         p = get_player_by_client_id(recs[i].id);
@@ -531,7 +533,7 @@ void TObjEneMe1Gee::spawn_members() {  }
 s32 TObjEneMe1Gee::check_retreat_trigger() {
     if (this->status_flags & 0x40) {
         this->status_flags &= 0xFFFFFFBF;
-        this->transition_enemy_state(0xC);
+        this->transition_enemy_state(12);
         return 1;
     }
     return 0;
@@ -539,7 +541,7 @@ s32 TObjEneMe1Gee::check_retreat_trigger() {
 
 s32 TObjEneMe1Gee::check_death_trigger() {
     if (this->current_target == NULL) {
-        this->transition_enemy_state(0xF);
+        this->transition_enemy_state(15);
         return 1;
     }
     return 0;
@@ -1114,7 +1116,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
                 this->stage = 2;
                 this->status_flags |= 0x40000;
             }
-            enemy_turn_and_move_xz_slide(0x200, 0.5f);
+            enemy_turn_and_move_xz_slide(512, 0.5f);
             break;
         case 2:
             this->update_velocity();
@@ -1225,7 +1227,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
         this->actorFlags &= ~0x1000000;
         this->status_flags &= ~0x80000;
         this->stage = 0;
-        this->stage_timer = 0x28;
+        this->stage_timer = 40;
         this->stage_counter = 0;
         this->work_speed = 0.0f;
         this->orbit_radius = 0.0f;
@@ -1250,7 +1252,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
             this->update_velocity();
             this->update_angle();
             this->stage_timer++;
-            if (this->stage_timer > 0x28) {
+            if (this->stage_timer > 40) {
                 this->stage_timer = 0;
                 this->stage = 1;
                 if (this->status_flags & 0x40000) {
@@ -1291,7 +1293,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
                 s = 7.5f * inv;
                 if (this->stage_counter == 1) {
                     this->stage_counter = 0;
-                    s *= (-1.0f);
+                    s *= -1.0f;
                 } else {
                     this->stage_counter = 1;
                 }
@@ -1326,7 +1328,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
                 if (this->destination_distance > 40.0f) {
                     this->stage = 1;
                 }
-                enemy_turn_and_move_xz_clamped(0x200, this->kind_params->melee_speed);
+                enemy_turn_and_move_xz_clamped(512, this->kind_params->melee_speed);
             }
             break;
         case 3:
@@ -1454,7 +1456,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
                     c = normalize_vector_xz(&v);
                     this->move_to_wall_clamped_destination(v.x, v.z, c);
                 }
-                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + 0x8000;
+                this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + ANGLE_DEGREES(180);
                 break;
             }
             case 0:
@@ -1482,7 +1484,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
     switch (mode) {
     case 4:
         this->requested_action = 0;
-        this->set_next_mode(0xA);
+        this->set_next_mode(10);
         this->status_flags &= 0xFFBFFFFF;
         this->set_intangible();
         if ((s32) this->kind == 1) {
@@ -1589,7 +1591,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
     switch (mode) {
     case 4:
         this->requested_action = 0;
-        this->set_next_mode(0xC);
+        this->set_next_mode(12);
         this->set_intangible();
         this->status_flags &= 0xFFBFFFFF;
         this->actorFlags |= 0x800;
@@ -1599,7 +1601,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
         } else {
             this->send_entity_set_flags();
         }
-        this->fade.set_rate_from_divisor(0x19);
+        this->fade.set_rate_from_divisor(25);
         this->fade.reset_color();
         return;
     case 3:
@@ -1616,7 +1618,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
 
     switch (mode) {
     case 4:
-        set_next_mode(0xF);
+        set_next_mode(15);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
         this->stage = 0;
@@ -1635,7 +1637,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
         switch (this->stage) {
         case 0:
             this->stage_timer += 1;
-            if ((s32) this->stage_timer >= 0x3C) {
+            if ((s32) this->stage_timer >= 60) {
                 this->stage = 1;
             }
             this->hover_toward(this->position.y + this->hover_offset);
@@ -1689,7 +1691,7 @@ void TObjEneMe1Gee::state_motion_test(s32 msg) {
     case 0:
         advance_animation();
         this->stage += 1;
-        if ((s32) this->stage > 0x5A) {
+        if ((s32) this->stage > 90) {
             this->stage = 0;
             this->requested_action = (this->requested_action + 1);
             if ((s16) this->requested_action >= 4) {
@@ -1772,14 +1774,14 @@ void TObjEneMe1Gee::render() {
         translate_matrix(0, 0.0f, this->hover_offset, 0.0f);
         rotate_matrix_y(0, this->rotation.y);
         draw_now = 1;
-        if ((this->mode == 1) || (this->mode == 0xC)) {
+        if ((this->mode == 1) || (this->mode == 12)) {
             this->fade.set_flags_and_apply_damage_color();
             if (this->defer_render() != 0) {
                 draw_now = 0;
             }
         }
         if (draw_now != 0) {
-            if ((s16) this->mode != 0xB) {
+            if ((s16) this->mode != 11) {
                 me1_gee_render_node_index = 0;
                 gee_camera_ctrl_step_ptr = this->node_points;
                 set_chunk_model_node_callback(TObjEneMe1Gee::advance_camera_ctrl_step);
@@ -1802,7 +1804,7 @@ void TObjEneMe1Gee::render() {
                 set_chunk_model_node_callback(NULL);
             }
         }
-        if ((this->mode == 1) || (this->mode == 0xC)) {
+        if ((this->mode == 1) || (this->mode == 12)) {
             this->fade.clear_flag_and_notify();
         }
         pop_matrix();
@@ -1918,7 +1920,7 @@ void TObjEneMe1GeeLeader::spawn_members() {
         v.y = 0.0f;
         v.z = 40.0f * cos_table_lookup(angle);
         vec3_add_to(&v, &this->position);
-        angle += 0x10000 / this->member_total;
+        angle += ANGLE_DEGREES(360) / this->member_total;
         this->members[i] = create(this, &v, a++, b++);
         this->members[i]->set_out_fighter();
         this->member_count++;
@@ -1928,7 +1930,7 @@ void TObjEneMe1GeeLeader::spawn_members() {
         v.y = 0.0f;
         v.z = 40.0f * cos_table_lookup(angle);
         vec3_add_to(&v, &this->position);
-        angle += 0x10000 / this->member_total;
+        angle += ANGLE_DEGREES(360) / this->member_total;
         this->members[j] = create(this, &v, a++, b++);
         this->members[j]->set_in_fighter();
         this->member_count++;

@@ -368,7 +368,7 @@ LAYOUT_ASSERT(G_DeleteInventoryItem_6x29Size, sizeof(G_DeleteInventoryItem_6x29)
 
 // The item ids 6xAC deletes. Layout from newserv, not used by our code yet.
 struct ItemIDList {
- u32 id[0x1E];
+ u32 id[30];
 };
 
 // 6xAC: Deletes several items from a player's inventory. Received by handle_6xAC. Size checked:
@@ -923,7 +923,7 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 // sender yet.
 struct G_OlgaFlowSubordinateBossActions_6xAD {
  struct G_UnusedHeader header;
- s8 actions[0x40];
+ s8 actions[64];
 };
 
 // 6x37: A player fires a photon blast. Sent by TObjPlayer::send_6x37_photon_blast; received by
@@ -1178,7 +1178,7 @@ struct G_SetChallengeRecordsBase_6x7C {
  u8 unused[2];
 };
 
-// 6x7C: A player's challenge mode records. Sent by TChallenge::send_6x7c_reset and
+// 6x7C: A player's challenge mode records. Sent by TChallenge::send_6x7c_request_all_records and
 // TLobby::send_challenge_records; received by handle_6x7C_set_challenge_records. Size checked: its
 // constructor sets the header size to 66 words.
 struct G_SetChallengeRecords_V3_6x7C {
@@ -1365,7 +1365,7 @@ LAYOUT_ASSERT(G_SetPosition_6x3FSize, sizeof(G_SetPosition_6x3F) == 0x18);
 // checked: init_6x6F_quest_flags_packet sets the header size to sizeof / 4.
 struct G_SetQuestFlags_V2_V3_6x6F {
  struct G_UnusedHeader header;
- u8 quest_flags[0x200];
+ u8 quest_flags[512];
 };
 LAYOUT_ASSERT(G_SetQuestFlags_V2_V3_6x6FSize, sizeof(G_SetQuestFlags_V2_V3_6x6F) == 0x204);
 

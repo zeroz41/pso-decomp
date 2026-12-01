@@ -3,6 +3,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/item/drop/TItemDrop.h"
+#include "pso/system/ArrayCount.h"
 
 s32 LobbyRuleSettings::get_sonar_count() {
     s32 count = sonar_count;
@@ -46,7 +47,7 @@ void LobbyRuleSettings::set_lives(u8 count) {
     u8 clamped;
 
     clamped = count;
-    if (clamped > 0x63U) {
+    if (clamped > 99U) {
         clamped = 0;
     }
     lives = clamped;
@@ -57,7 +58,7 @@ u8 LobbyRuleSettings::get_max_tech_level() {
     s32 t;
     t = max_tech_level;
     v = t;
-    if (!TObjPlayer::is_invalid_slot(t) && v > 0x1DU) {
+    if (!TObjPlayer::is_invalid_slot(t) && v > 29U) {
         v = 0;
     }
     return v;
@@ -67,7 +68,7 @@ void LobbyRuleSettings::set_max_tech_level(u8 level) {
     u8 max_level;
 
     max_level = level;
-    if (!TObjPlayer::is_invalid_slot(max_level) && (max_level > 0x1DU)) {
+    if (!TObjPlayer::is_invalid_slot(max_level) && (max_level > 29U)) {
         max_level = 0;
     }
     max_tech_level = max_level;
@@ -107,7 +108,7 @@ u8 LobbyRuleSettings::get_death_tech_level_up() {
     s16 level;
 
     level = death_tech_level_up;
-    if (level >= 0x1E) {
+    if (level >= 30) {
         return default_setting_18(this);
     }
     return (u8) level;
@@ -216,14 +217,14 @@ u8 LobbyRuleSettings::get_rules_active() {
 }
 
 void LobbyRuleSettings::set_death_tech_level_up(u8 value) {
-    if (value >= 0x1E) {
+    if (value >= 30) {
         value = default_setting_18(this);
     }
     death_tech_level_up = value;
 }
 
 void LobbyRuleSettings::set_death_level_up(s16 value) {
-    if (value >= 0xC8) {
+    if (value >= 200) {
         value = default_setting_16(this);
     }
     death_level_up = value;
@@ -355,10 +356,10 @@ void LobbyRuleSettings::reset_settings_to_default() {
     set_lives(0);
     set_max_tech_level(0xFF);
     set_char_level(0);
-    set_time_limit(0xA);
+    set_time_limit(10);
     pad_12 = 0;
-    for (k = 0; k < 4; k++) {
-        trap_counts[k] = 0x14;
+    for (k = 0; k < ARRAY_COUNT(trap_counts); k++) {
+        trap_counts[k] = 20;
     }
     pad_0F = 0;
 }

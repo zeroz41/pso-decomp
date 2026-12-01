@@ -17,6 +17,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -25,7 +27,7 @@ const char *TNeedleShoot::class_name = "TNeedleShoot";
 TechniqueContactList technique_contact_list;
 
 void TNeedleShoot::clear_technique_contacts() {
-    for (s32 i = 0; i < 16; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(technique_contact_list.actors); ++i) {
         technique_contact_list.actors[i] = 0;
         technique_contact_list.bodies[i] = 0;
     }
@@ -68,8 +70,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
             if (r == 0) continue;
             technique_contact_list.bodies[technique_contact_list.count] = r;
             technique_contact_list.actors[technique_contact_list.count] = p;
-            if (++technique_contact_list.count >= 0x10) {
-                technique_contact_list.count = 0xF;
+            if (++technique_contact_list.count >= 16) {
+                technique_contact_list.count = 15;
                 break;
             }
         } else if ((p->actorFlags & 0x40000000) && !(p->actorFlags & 0x80000000)) {
@@ -108,8 +110,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
                 if (r != 0) {
                     technique_contact_list.bodies[technique_contact_list.count] = r;
                     technique_contact_list.actors[technique_contact_list.count] = p;
-                    if (++technique_contact_list.count >= 0x10) {
-                        technique_contact_list.count = 0xF;
+                    if (++technique_contact_list.count >= 16) {
+                        technique_contact_list.count = 15;
                         break;
                     }
                 }
@@ -153,8 +155,8 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
             if ((p->actorFlags & 0x20000000) || (p->actorFlags & 0x10000000)) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
-                if (++technique_contact_list.count >= 0x10) {
-                    technique_contact_list.count = 0xF;
+                if (++technique_contact_list.count >= 16) {
+                    technique_contact_list.count = 15;
                     break;
                 }
             }
@@ -170,8 +172,8 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
             if (p->actorFlags & 0x10000000) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
-                if (++technique_contact_list.count >= 0x10) {
-                    technique_contact_list.count = 0xF;
+                if (++technique_contact_list.count >= 16) {
+                    technique_contact_list.count = 15;
                     break;
                 }
             }
@@ -285,7 +287,7 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     f32 dz;
     f32 dy;
     m_name = class_name;
-    owner_id = 0xFFFF;
+    owner_id = NO_ENTITY_ID;
     dx = to->x - from->x;
     dz = to->z - from->z;
     dy = to->y - from->y;

@@ -6,6 +6,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include "pso/system/save/CardFileEntry.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 
 s32 take_card_read_result(s32 channel, s32 *card_detail) {
@@ -14,14 +15,14 @@ s32 take_card_read_result(s32 channel, s32 *card_detail) {
     if (get_load_state() < 1) {
         return -1;
     }
-    if (load_request_slots[channel].kind == 0x4) {
+    if (load_request_slots[channel].kind == 4) {
         *card_detail = load_request_slots[channel].result;
         t = load_request_slots[channel].status;
         r = t;
         if (t != 200) {
             load_request_slots[channel].buffer = NULL;
-            memset(load_request_slots[channel].name, 0, 0x20);
-            memset(load_request_slots[channel].new_name, 0, 0x20);
+            memset(load_request_slots[channel].name, 0, sizeof(load_request_slots[channel].name));
+            memset(load_request_slots[channel].new_name, 0, sizeof(load_request_slots[channel].new_name));
             load_request_slots[channel].kind = 0;
             load_request_slots[channel].step = 0;
             load_request_slots[channel].offset = 0;
@@ -43,7 +44,7 @@ s32 request_card_read(s32 file, void *buffer, s32 length, s32 offset) {
     if (get_load_state() < 1) {
         return -1;
     }
-    if (file < 0 || file >= 100 || ((chan = card_open_files[file].channel) != 0 && chan != 1)) {
+    if (file < 0 || file >= ARRAY_COUNT(card_open_files) || ((chan = card_open_files[file].channel) != 0 && chan != 1)) {
         return -2;
     }
     if (load_request_slots[chan].kind != 0) {
@@ -71,12 +72,12 @@ s32 take_card_open_result(s32 channel, s32 *card_detail) {
         r = t;
         if (t != 200) {
             if (r != 0) {
-                memset(&card_open_files[load_request_slots[channel].file_index], 0, 0x88);
+                memset(&card_open_files[load_request_slots[channel].file_index], 0, sizeof(card_open_files[load_request_slots[channel].file_index]));
                 card_open_files[load_request_slots[channel].file_index].channel = 2;
             }
             load_request_slots[channel].buffer = NULL;
-            memset(load_request_slots[channel].name, 0, 0x20);
-            memset(load_request_slots[channel].new_name, 0, 0x20);
+            memset(load_request_slots[channel].name, 0, sizeof(load_request_slots[channel].name));
+            memset(load_request_slots[channel].new_name, 0, sizeof(load_request_slots[channel].new_name));
             load_request_slots[channel].kind = 0;
             load_request_slots[channel].step = 0;
             load_request_slots[channel].offset = 0;
@@ -102,20 +103,20 @@ s32 begin_card_file_request(s32 chan, const char *name) {
     if (get_load_state() < 1) {
         return -1;
     }
-    if (strlen(name) >= 0x20) {
+    if (strlen(name) >= sizeof(load_request_slots[0].name)) {
         return -2;
     }
     if (load_request_slots[chan].kind != 0) {
         return -4;
     }
     i = 0;
-    while (i < 100) {
+    while (i < ARRAY_COUNT(card_open_files)) {
         if (card_open_files[i].in_use == 0) {
             break;
         }
         i++;
     }
-    if (i == 100) {
+    if (i == ARRAY_COUNT(card_open_files)) {
         return -204;
     }
     card_open_files[i].in_use = 1;
@@ -125,7 +126,7 @@ s32 begin_card_file_request(s32 chan, const char *name) {
     load_request_slots[idx].kind = 3;
     load_request_slots[idx].step = 8;
     load_request_slots[idx].status = 200;
-    memset(load_request_slots[idx].name, 0, 0x20);
+    memset(load_request_slots[idx].name, 0, sizeof(load_request_slots[idx].name));
     strcpy(load_request_slots[*pc].name, name);
     load_request_slots[*pc].file_index = i;
     return i;
@@ -148,8 +149,8 @@ s32 take_card_mount_result(s32 channel, s32 *card_detail) {
         r = t;
         if (t != 200) {
             load_request_slots[channel].buffer = NULL;
-            memset(load_request_slots[channel].name, 0, 0x20);
-            memset(load_request_slots[channel].new_name, 0, 0x20);
+            memset(load_request_slots[channel].name, 0, sizeof(load_request_slots[channel].name));
+            memset(load_request_slots[channel].new_name, 0, sizeof(load_request_slots[channel].new_name));
             load_request_slots[channel].kind = 0;
             load_request_slots[channel].step = 0;
             load_request_slots[channel].offset = 0;
@@ -194,8 +195,8 @@ s32 take_card_find_result(s32 card_channel, s32 *card_detail) {
         r = t;
         if (t != 200) {
             load_request_slots[card_channel].buffer = NULL;
-            memset(load_request_slots[card_channel].name, 0, 0x20);
-            memset(load_request_slots[card_channel].new_name, 0, 0x20);
+            memset(load_request_slots[card_channel].name, 0, sizeof(load_request_slots[card_channel].name));
+            memset(load_request_slots[card_channel].new_name, 0, sizeof(load_request_slots[card_channel].new_name));
             load_request_slots[card_channel].kind = 0;
             load_request_slots[card_channel].step = 0;
             load_request_slots[card_channel].offset = 0;
@@ -217,7 +218,7 @@ s32 request_card_find(s32 card_channel, const char *name) {
     if (get_load_state() < 1) {
         return -1;
     }
-    if (strlen(name) >= 0x20) {
+    if (strlen(name) >= sizeof(load_request_slots[0].name)) {
         return -2;
     }
     if (load_request_slots[card_channel].kind != 0) {
@@ -236,7 +237,7 @@ s32 request_card_find(s32 card_channel, const char *name) {
     load_request_slots[card_channel].kind = 9;
     load_request_slots[card_channel].step = 1;
     load_request_slots[card_channel].status = 200;
-    memset(load_request_slots[card_channel].name, 0, 0x20);
+    memset(load_request_slots[card_channel].name, 0, sizeof(load_request_slots[card_channel].name));
     strcpy(load_request_slots[card_channel].name, name);
     return 0;
 }

@@ -8,11 +8,12 @@
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/MatrixOps.h"
+#include "pso/math/AngleUnits.h"
 
 
-void TItemWeaponHolyRay::update_idle() { ::add_angle_clamped(&rotation_x, -910, -7281); ::add_angle_clamped(&rotation_z, -910, -9102); }
+void TItemWeaponHolyRay::update_idle() { ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(5), -ANGLE_DEGREES(40)); ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(5), -ANGLE_DEGREES(50)); }
 
-void TItemWeaponHolyRay::update_attack() { ::add_angle_clamped(&rotation_x, 1820, 0); ::add_angle_clamped(&rotation_z, 1820, 0); }
+void TItemWeaponHolyRay::update_attack() { ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), 0); ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), 0); }
 
 void TItemWeaponHolyRay::transform_model_node() {
     s32 player_list;

@@ -131,7 +131,7 @@ void TItemProUnit::apply_owner_bonuses() {
     s16 bonus;
     u8 total;
     if (technique_bonus != 0) {
-        for (i = 0; i != 19; i++) {
+        for (i = 0; i != TECHNIQUE_COUNT; i++) {
             if (i == 14 || i == 17) {
                 continue;
             }
@@ -175,7 +175,7 @@ void TItemProUnit::remove_owner_bonuses() {
         owner->technique_state.set_learned_level((s16)i,
                                                  (u8)(owner->technique_state.get_cast_technique_level((s16)i) - technique_added[i]));
         i += 1;
-    } while (i != 19);
+    } while (i != TECHNIQUE_COUNT);
     memset(technique_added, 0, sizeof(technique_added));
 }
 

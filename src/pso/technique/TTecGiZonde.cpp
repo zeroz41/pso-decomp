@@ -18,21 +18,23 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
 const char *TTecGiZonde_name_ref = "TTecGiZonde";
 
 void TTecGiZonde::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(7, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[7].base + tech_high_level_linear_power_table[7].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[7].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_GIZONDE].power;
     }
 
 }
@@ -42,7 +44,7 @@ void TTecGiZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 3;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, 0, 7, -1);
+    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_GIZONDE, -1);
 }
 
 s32 TTecGiZonde::find_chain_targets() {

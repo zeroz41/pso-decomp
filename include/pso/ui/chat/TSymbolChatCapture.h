@@ -5,7 +5,7 @@
 #include "pso/ui/chat/SymbolChatPayload.h"
 
 // Holds the last symbol chat each of the four clients sent (handle_6x07_symbol_chat)
-// for 0x78 frames; a quest creates it and reads the slots back.
+// for 120 frames; a quest creates it and reads the slots back.
 class TSymbolChatCapture : public TObject {
 public:
     TSymbolChatCapture(TObject *parent);

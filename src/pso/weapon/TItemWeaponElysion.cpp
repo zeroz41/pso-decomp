@@ -22,7 +22,7 @@ void TItemWeaponElysion::emit_marker_effects() {
 TItemWeaponElysion::~TItemWeaponElysion() {}
 
 TItemWeaponElysion::TItemWeaponElysion(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 
 TItem *TItemWeaponElysion::create(u8 *item) {

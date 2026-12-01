@@ -46,7 +46,7 @@ void TWindowRoom::run_task() { update_window(); update_window_entry_list(&entry_
 TWindowRoom::~TWindowRoom() {}
 
 TWindowRoom::TWindowRoom(char *title)
-    : TWindowBase((u8 *)&room_window_base_parameters, 4, (u8 *)get_window_layout_position(0xAF)) {
+    : TWindowBase((u8 *)&room_window_base_parameters, 4, (u8 *)get_window_layout_position(175)) {
     WindowTextEntry *entry;
     m_name = TWindowRoom::class_name;
     entry = (WindowTextEntry *)this->get_array_entry(0);

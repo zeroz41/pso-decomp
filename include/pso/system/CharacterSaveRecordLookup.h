@@ -43,8 +43,8 @@ struct CharacterSaveRecord {
     s32 play_time;
     s32 card_window_flags;  // test_card_flag/set_card_window_flags
     u32 save_count;         // raised before every save; the copy with the higher count is newer
-    u8 account[0x1C];       // the account's entry, copied in when the character is created
-    u8 user_name[0x10];
+    u8 account[28];         // the account's entry, copied in when the character is created
+    u8 user_name[16];
     // The story flags of each difficulty; save_quest_story_flags and load_quest_story_flags copy
     // quest_story_flags_by_difficulty to and from here.
     u8 quest_story_flags[4][0x80];
@@ -53,16 +53,16 @@ struct CharacterSaveRecord {
     s32 bank_meseta;        // meseta kept in the bank
     BankItemRecord bank_items[200];
     // The player's own GuildCardEntry (set_com_card_window fills it); set up by init_guild_card_tag.
-    u8 guild_card[0x90];
+    u8 guild_card[144];
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[20];
-    char short_mail_text[0xAC];   // the auto-reply text
-    char info_board_text[0xAC];
+    char short_mail_text[172];    // the auto-reply text
+    char info_board_text[172];
     // Battle results sent with the character data (61/98) and shown in the lobby.
     BattleRecord online_battle;
     // Challenge mode records; the 6x7C packet carries a copy.
     ChallengeRecord challenge;
-    s16 short_list_order[0x14];   // filled by init_default_short_list_order
+    s16 short_list_order[20];     // filled by init_default_short_list_order
     // Choice search settings, sent in C2/C3 and with the character data.
     ChoiceSearchSelections choice_search;
     s32 quest_counters[16];  // the quest counter opcodes (write_counter, read_counter) read and write these

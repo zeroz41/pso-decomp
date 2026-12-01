@@ -6,10 +6,11 @@
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 
 // The spread of the five needles (launch_shot angles).
-const s32 needle_spread_angles[6] = {0, 2184, -2184, 4551, -4551, 0};
+const s32 needle_spread_angles[6] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0};
 
 void TItemWeaponSRankNeedle::emit_marker_effects() {
     Vec pos;

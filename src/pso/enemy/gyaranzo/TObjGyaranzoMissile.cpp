@@ -33,6 +33,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 
 CollisionBody gyaranzo_missile_collision_body_b = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8001, {0.0f, 0.0f, 0.0f}, 0.0f};
@@ -50,7 +51,7 @@ void TObjGyaranzoMissile::explode() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & 0x180000) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {
                 break;
@@ -62,7 +63,7 @@ void TObjGyaranzoMissile::explode() {
             }
         }
     }
-    spawn_particle_effect(&position, 0xFB);
+    spawn_particle_effect(&position, 251);
     play_sound_effect(remap_area_sound_id(0x4003A80C, 0x19), &position, 0, 0);
     queue_destruction();
 }
@@ -139,8 +140,8 @@ TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissile
     target_id = target;
     rotation.x = launch->rotation_x;
     rotation.y = launch->rotation_y;
-    wobble_phase = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
-    wobble_speed = (s32)(launch->wobble_speed * (0.5f * ((3.0517578e-05f * (f32)rand()) + 1.0f)));
+    wobble_phase = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+    wobble_speed = (s32)(launch->wobble_speed * (0.5f * (((1.0f / 32768.0f) * (f32)rand()) + 1.0f)));
     wobble_height = launch->wobble_height;
     room = owner->room;
     owner_id = owner->get_entity_id();

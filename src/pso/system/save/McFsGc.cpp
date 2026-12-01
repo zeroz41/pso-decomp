@@ -7,6 +7,7 @@
 #include "dolphin/os.h"
 #include "dolphin/card.h"
 #include "pso/system/save/CardFileEntry.h"
+#include "pso/system/ArrayCount.h"
 
 // memory-card library version banner
 static const char *const mcfs_version = "\nmcFsGc Ver 1.10.00 Build:Sep 17 2002 20:22:41\n";
@@ -80,14 +81,14 @@ void update_card_find(s32 card_channel) {
     u8 company[2];
     u8 game_name[4];
     OSCalendarTime ct;
-    char date[0x20];
+    char date[32];
 
     switch (load_request_slots[card_channel].step) {
     case 1:
         load_request_slots[card_channel].result = CARDMountAsync(card_channel, card_work_area, 0, 0);
         if (load_request_slots[card_channel].result < 0) {
             load_request_slots[card_channel].status = -200;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
             break;
         }
         load_request_slots[card_channel].step = 2;
@@ -98,7 +99,7 @@ void update_card_find(s32 card_channel) {
         } else {
             if (load_request_slots[card_channel].result != -1) {
                 load_request_slots[card_channel].status = -200;
-                load_request_slots[card_channel].step = 0x18;
+                load_request_slots[card_channel].step = 24;
             }
             break;
         }
@@ -106,7 +107,7 @@ void update_card_find(s32 card_channel) {
         load_request_slots[card_channel].result = CARDCheckAsync(card_channel, 0);
         if (load_request_slots[card_channel].result < 0) {
             load_request_slots[card_channel].status = -201;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
             break;
         }
         load_request_slots[card_channel].step = 4;
@@ -117,7 +118,7 @@ void update_card_find(s32 card_channel) {
         } else {
             if (load_request_slots[card_channel].result != -1) {
                 load_request_slots[card_channel].status = -201;
-                load_request_slots[card_channel].step = 0x18;
+                load_request_slots[card_channel].step = 24;
                 CARDUnmount(card_channel);
             }
             break;
@@ -126,7 +127,7 @@ void update_card_find(s32 card_channel) {
         load_request_slots[card_channel].result = CARDGetSectorSize(card_channel, &card_slot_info[card_channel].sector_size);
         if (load_request_slots[card_channel].result < 0) {
             load_request_slots[card_channel].status = -202;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
         } else {
             if (get_or_set_channel_flag(card_channel, 2) == 1) {
                 saved_card_disk_id = CARDGetDiskID(card_channel);
@@ -156,12 +157,12 @@ void update_card_find(s32 card_channel) {
             } else {
                 load_request_slots[card_channel].status = 0;
             }
-            load_request_slots[card_channel].step = 0x16;
+            load_request_slots[card_channel].step = 22;
         }
         CARDUnmount(card_channel);
         break;
-    case 0: case 6: case 7: case 8: case 9: case 0xA: case 0xB: case 0xC:
-    case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 0: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -171,7 +172,7 @@ void step_set_attributes(s32 card_channel) {
 
     switch (load_request_slots[card_channel].step) {
 
-    case 0x11:
+    case 17:
         if (get_or_set_channel_flag(card_channel, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(card_channel);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -184,28 +185,28 @@ void step_set_attributes(s32 card_channel) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
-            load_request_slots[card_channel].status = -0xD4;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].status = -212;
+            load_request_slots[card_channel].step = 24;
             break;
         }
-        load_request_slots[card_channel].step = 0x12;
-    case 0x12:
+        load_request_slots[card_channel].step = 18;
+    case 18:
         load_request_slots[card_channel].result = CARDGetResultCode(card_channel);
         if (load_request_slots[card_channel].result == 0) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
             load_request_slots[card_channel].status = 0;
-            load_request_slots[card_channel].step = 0x16;
+            load_request_slots[card_channel].step = 22;
         } else if (load_request_slots[card_channel].result != -1) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
-            load_request_slots[card_channel].status = -0xD4;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].status = -212;
+            load_request_slots[card_channel].step = 24;
         }
         break;
-    case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -213,7 +214,7 @@ void update_card_delete(s32 card_channel) {
     CardRequestSlot *s;
 
     switch (load_request_slots[card_channel].step) {
-    case 0xF:
+    case 15:
         if (get_or_set_channel_flag(card_channel, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(card_channel);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -226,35 +227,35 @@ void update_card_delete(s32 card_channel) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
-            load_request_slots[card_channel].status = -0xD3;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].status = -211;
+            load_request_slots[card_channel].step = 24;
             break;
         }
-        load_request_slots[card_channel].step = 0x10;
-    case 0x10:
+        load_request_slots[card_channel].step = 16;
+    case 16:
         load_request_slots[card_channel].result = CARDGetResultCode(card_channel);
         if (load_request_slots[card_channel].result == 0) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
             load_request_slots[card_channel].status = 0;
-            load_request_slots[card_channel].step = 0x16;
+            load_request_slots[card_channel].step = 22;
         } else if (load_request_slots[card_channel].result != -1) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
-            load_request_slots[card_channel].status = -0xD3;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].status = -211;
+            load_request_slots[card_channel].step = 24;
         }
         break;
-    case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
 void update_card_rename(s32 card_channel) {
 
     switch (load_request_slots[card_channel].step) {
-    case 0xd:
+    case 13:
         if (get_or_set_channel_flag(card_channel, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(card_channel);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -268,27 +269,27 @@ void update_card_rename(s32 card_channel) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
             load_request_slots[card_channel].status = -210;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
             break;
         }
-        load_request_slots[card_channel].step = 0xe;
-    case 0xe:
+        load_request_slots[card_channel].step = 14;
+    case 14:
         load_request_slots[card_channel].result = CARDGetResultCode(card_channel);
         if (load_request_slots[card_channel].result == 0) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
             load_request_slots[card_channel].status = 0;
-            load_request_slots[card_channel].step = 0x16;
+            load_request_slots[card_channel].step = 22;
         } else if (load_request_slots[card_channel].result != -1) {
             if (get_or_set_channel_flag(card_channel, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(card_channel, saved_card_disk_id);
             }
             load_request_slots[card_channel].status = -210;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
         }
         break;
-    case 0xf: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -303,13 +304,14 @@ void update_card_write(s32 file) {
     s32 *result;
     s32 ioff;
 
-    off = file * 0x88;
+    off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+    // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
     st = &load_request_slots[0].step;
     id = *channel;
 
-    switch (st[id * 0x1A]) {
-    case 0xB:
+    switch (st[id * 26]) {
+    case 11:
         if (get_or_set_channel_flag(id, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(id);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -321,7 +323,7 @@ void update_card_write(s32 file) {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
             s32 rc;
             rc = CARDWriteAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
-            ioff = *channel * 0x68;
+            ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
         }
@@ -330,37 +332,37 @@ void update_card_write(s32 file) {
             if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
-            ioff = *channel * 0x68;
-            load_request_slots[*channel].status = -0xCE;
-            *(s32 *)((u8 *)st + ioff) = 0x18;
+            ioff = *channel * sizeof(load_request_slots[0]);
+            load_request_slots[*channel].status = -206;
+            *(s32 *)((u8 *)st + ioff) = 24;
             break;
         }
-        *(s32 *)((u8 *)st + ioff) = 0xC;
-    case 0xC:
+        *(s32 *)((u8 *)st + ioff) = 12;
+    case 12:
         {
             s32 r = CARDGetResultCode(*channel);
-            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * 0x68);
+            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * sizeof(load_request_slots[0]));
             *result = r;
             if (*result == 0) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                *(s32 *)((u8 *)st + *channel * 0x68) = 0x14;
+                *(s32 *)((u8 *)st + *channel * sizeof(load_request_slots[0])) = 20;
             } else {
                 if (*result != -1) {
                     id = *channel;
                     if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                         CARDSetDiskID(id, saved_card_disk_id);
                     }
-                    ioff = *channel * 0x68;
-                    load_request_slots[*channel].status = -0xCE;
-                    *(s32 *)((u8 *)st + ioff) = 0x18;
+                    ioff = *channel * sizeof(load_request_slots[0]);
+                    load_request_slots[*channel].status = -206;
+                    *(s32 *)((u8 *)st + ioff) = 24;
                 }
                 break;
             }
         }
-    case 0x14:
+    case 20:
         id = *channel;
         if (get_or_set_channel_flag(id, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(id);
@@ -373,7 +375,7 @@ void update_card_write(s32 file) {
             CardFileEntry *entry = (CardFileEntry *)((u8 *)card_open_files + off);
             s32 rc;
             rc = CARDSetStatusAsync(*channel, entry->file_info.fileNo, &entry->stat, 0);
-            ioff = *channel * 0x68;
+            ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
         }
@@ -382,38 +384,38 @@ void update_card_write(s32 file) {
             if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
-            ioff = *channel * 0x68;
-            load_request_slots[*channel].status = -0xD0;
-            *(s32 *)((u8 *)st + ioff) = 0x18;
+            ioff = *channel * sizeof(load_request_slots[0]);
+            load_request_slots[*channel].status = -208;
+            *(s32 *)((u8 *)st + ioff) = 24;
             break;
         }
-        *(s32 *)((u8 *)st + ioff) = 0x15;
-    case 0x15:
+        *(s32 *)((u8 *)st + ioff) = 21;
+    case 21:
         {
             s32 r = CARDGetResultCode(*channel);
-            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * 0x68);
+            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * sizeof(load_request_slots[0]));
             *result = r;
             if (*result == 0) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
+                ioff = *channel * sizeof(load_request_slots[0]);
                 load_request_slots[*channel].status = 0;
-                *(s32 *)((u8 *)st + ioff) = 0x16;
+                *(s32 *)((u8 *)st + ioff) = 22;
             } else if (*result != -1) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
-                load_request_slots[*channel].status = -0xD0;
-                *(s32 *)((u8 *)st + ioff) = 0x18;
+                ioff = *channel * sizeof(load_request_slots[0]);
+                load_request_slots[*channel].status = -208;
+                *(s32 *)((u8 *)st + ioff) = 24;
             }
         }
         break;
-    case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12: case 0x13:
-    case 0x16: case 0x17: case 0x18:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19:
+    case 22: case 23: case 24:
         return;
     default:
         return;
@@ -431,13 +433,14 @@ void update_card_read(s32 file) {
     s32 *result;
     s32 ioff;
 
-    off = file * 0x88;
+    off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+    // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
     st = &load_request_slots[0].step;
     id = *channel;
 
-    switch (st[id * 0x1A]) {
-    case 0x9:
+    switch (st[id * 26]) {
+    case 9:
         if (get_or_set_channel_flag(id, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(id);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -449,7 +452,7 @@ void update_card_read(s32 file) {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
             s32 rc;
             rc = CARDReadAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
-            ioff = *channel * 0x68;
+            ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
         }
@@ -458,38 +461,38 @@ void update_card_read(s32 file) {
             if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
-            ioff = *channel * 0x68;
-            load_request_slots[*channel].status = -0xCD;
-            *(s32 *)((u8 *)st + ioff) = 0x18;
+            ioff = *channel * sizeof(load_request_slots[0]);
+            load_request_slots[*channel].status = -205;
+            *(s32 *)((u8 *)st + ioff) = 24;
             break;
         }
-        *(s32 *)((u8 *)st + ioff) = 0xA;
-    case 0xA:
+        *(s32 *)((u8 *)st + ioff) = 10;
+    case 10:
         {
             s32 r = CARDGetResultCode(*channel);
-            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * 0x68);
+            result = (s32 *)((u8 *)&load_request_slots[0].result + *channel * sizeof(load_request_slots[0]));
             *result = r;
             if (*result == 0) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
+                ioff = *channel * sizeof(load_request_slots[0]);
                 load_request_slots[*channel].status = 0;
-                *(s32 *)((u8 *)st + ioff) = 0x16;
+                *(s32 *)((u8 *)st + ioff) = 22;
             } else if (*result != -1) {
                 id = *channel;
                 if (get_or_set_channel_flag(id, 2) == 1 && saved_card_disk_id != NULL) {
                     CARDSetDiskID(id, saved_card_disk_id);
                 }
-                ioff = *channel * 0x68;
-                load_request_slots[*channel].status = -0xCD;
-                *(s32 *)((u8 *)st + ioff) = 0x18;
+                ioff = *channel * sizeof(load_request_slots[0]);
+                load_request_slots[*channel].status = -205;
+                *(s32 *)((u8 *)st + ioff) = 24;
             }
         }
         break;
-    case 0xB: case 0xC: case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12:
-    case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18:
+    case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     default:
         return;
@@ -507,13 +510,14 @@ void update_card_open(s32 file) {
     s32 res;
     CardFileEntry *rec;
 
-    off = file * 0x88;
+    off = file * sizeof(card_open_files[0]);
     channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+    // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
     st = &load_request_slots[0].step;
     id = *channel;
 
-    switch (st[id * 0x1A]) {
-    case 0x8:
+    switch (st[id * 26]) {
+    case 8:
         if (get_or_set_channel_flag(id, 2) == 1) {
             saved_card_disk_id = CARDGetDiskID(id);
             memcpy(&card_disk_id, saved_card_disk_id, sizeof(card_disk_id));
@@ -530,12 +534,12 @@ void update_card_open(s32 file) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
             id = *channel;
-            load_request_slots[id].status = -0xCC;
-            st[id * 0x1A] = 0x18;
+            load_request_slots[id].status = -204;
+            st[id * 26] = 24;
             return;
         }
-        st[id * 0x1A] = 0x13;
-    case 0x13:
+        st[id * 26] = 19;
+    case 19:
         rec = (CardFileEntry *)(reinterpret_cast<size_t>(&card_disk_id) + off + OPEN_FILES_OFFSET);
         res = CARDGetStatus(*channel, *(s32 *)(reinterpret_cast<size_t>(&card_disk_id) + off + OPEN_FILE_NUMBER_OFFSET), &rec->stat);
         id = *channel;
@@ -546,8 +550,8 @@ void update_card_open(s32 file) {
                 CARDSetDiskID(id, saved_card_disk_id);
             }
             id = *channel;
-            load_request_slots[id].status = -0xCF;
-            st[id * 0x1A] = 0x18;
+            load_request_slots[id].status = -207;
+            st[id * 26] = 24;
             CARDClose(&rec->file_info);
         } else {
             id = *channel;
@@ -556,14 +560,14 @@ void update_card_open(s32 file) {
             }
             id = *channel;
             load_request_slots[id].status = 0;
-            st[id * 0x1A] = 0x16;
+            st[id * 26] = 22;
         }
         break;
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x17:
-    case 0x18:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
         return;
     default:
         return;
@@ -580,13 +584,14 @@ void update_card_create(s32 file) {
   s32 id;
   s32 res;
   CardFileEntry *rec;
-  off = file * 0x88;
+  off = file * sizeof(card_open_files[0]);
   channel = (s32 *)((u8 *)&card_open_files[0].channel + off);
+  // st[id * 26]: load_request_slots[id].step, a slot being 26 words (104 bytes).
   st = &load_request_slots[0].step;
   id = *channel;
-  switch (st[id * 0x1A])
+  switch (st[id * 26])
   {
-    case 0x6:
+    case 6:
       if (get_or_set_channel_flag(id, 2) == 1)
     {
       saved_card_disk_id = CARDGetDiskID(id);
@@ -606,13 +611,13 @@ void update_card_create(s32 file) {
         CARDSetDiskID(id, saved_card_disk_id);
       }
       id = *channel;
-      load_request_slots[id].status = -0xCB;
-      st[id * 0x1A] = 0x18;
+      load_request_slots[id].status = -203;
+      st[id * 26] = 24;
       return;
     }
-      st[id * 0x1A] = 0x7;
+      st[id * 26] = 7;
 
-    case 0x7:
+    case 7:
       res = CARDGetResultCode(*channel);
       id = *channel;
       load_request_slots[id].result = res;
@@ -623,7 +628,7 @@ void update_card_create(s32 file) {
       {
         CARDSetDiskID(id, saved_card_disk_id);
       }
-      st[(*channel) * 0x1A] = 0x13;
+      st[(*channel) * 26] = 19;
     }
     else
       if (load_request_slots[id].result == (-1))
@@ -638,38 +643,38 @@ void update_card_create(s32 file) {
         CARDSetDiskID(id, saved_card_disk_id);
       }
       id = *channel;
-      load_request_slots[id].status = -0xCB;
-      st[id * 0x1A] = 0x18;
+      load_request_slots[id].status = -203;
+      st[id * 26] = 24;
       return;
     }
 
-    case 0x13:
+    case 19:
       rec = (CardFileEntry *)((reinterpret_cast<size_t>(&card_disk_id) + off) + OPEN_FILES_OFFSET);
       res = CARDGetStatus(*channel, *((s32 *) ((reinterpret_cast<size_t>(&card_disk_id) + off) + OPEN_FILE_NUMBER_OFFSET)), &rec->stat);
       id = *channel;
       load_request_slots[id].result = res;
       if (load_request_slots[id].result < 0)
     {
-      load_request_slots[id].status = -0xCF;
-      st[id * 0x1A] = 0x18;
+      load_request_slots[id].status = -207;
+      st[id * 26] = 24;
       CARDClose(&rec->file_info);
     }
     else
     {
       load_request_slots[id].status = 0;
-      st[id * 0x1A] = 0x16;
+      st[id * 26] = 22;
     }
       break;
 
-    case 0x14:
+    case 20:
 
-    case 0x15:
+    case 21:
 
-    case 0x16:
+    case 22:
 
-    case 0x17:
+    case 23:
 
-    case 0x18:
+    case 24:
       return;
 
     default:
@@ -685,7 +690,7 @@ void card_check_callback(s32 card_channel, s32 result) {
     switch (result) {
     default:
         load_request_slots[card_channel].status = -201;
-        load_request_slots[card_channel].step = 0x18;
+        load_request_slots[card_channel].step = 24;
         break;
     case 0:
     case -6:
@@ -702,7 +707,7 @@ void update_card_mount(s32 card_channel) {
         load_request_slots[card_channel].result = CARDMountAsync(card_channel, card_work_area, 0, 0);
         if (load_request_slots[card_channel].result < 0) {
             load_request_slots[card_channel].status = -200;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
             break;
         }
         load_request_slots[card_channel].step = 2;
@@ -713,7 +718,7 @@ void update_card_mount(s32 card_channel) {
         } else {
             if (load_request_slots[card_channel].result != -1) {
                 load_request_slots[card_channel].status = -200;
-                load_request_slots[card_channel].step = 0x18;
+                load_request_slots[card_channel].step = 24;
             }
             break;
         }
@@ -721,7 +726,7 @@ void update_card_mount(s32 card_channel) {
         load_request_slots[card_channel].result = CARDCheckAsync(card_channel, card_check_callback);
         if (load_request_slots[card_channel].result < 0) {
             load_request_slots[card_channel].status = -201;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
             break;
         }
         load_request_slots[card_channel].step = 4;
@@ -732,7 +737,7 @@ void update_card_mount(s32 card_channel) {
         } else {
             if (load_request_slots[card_channel].result != -1) {
                 load_request_slots[card_channel].status = -201;
-                load_request_slots[card_channel].step = 0x18;
+                load_request_slots[card_channel].step = 24;
                 CARDUnmount(card_channel);
             }
             break;
@@ -741,15 +746,15 @@ void update_card_mount(s32 card_channel) {
         load_request_slots[card_channel].result = CARDGetSectorSize(card_channel, &card_slot_info[card_channel].sector_size);
         if (load_request_slots[card_channel].result < 0) {
             load_request_slots[card_channel].status = -202;
-            load_request_slots[card_channel].step = 0x18;
+            load_request_slots[card_channel].step = 24;
             CARDUnmount(card_channel);
             break;
         }
         load_request_slots[card_channel].status = 0;
-        load_request_slots[card_channel].step = 0x16;
+        load_request_slots[card_channel].step = 22;
         break;
-    case 0: case 6: case 7: case 8: case 9: case 0xA: case 0xB: case 0xC:
-    case 0xD: case 0xE: case 0xF: case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
+    case 0: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
         return;
     }
 }
@@ -906,10 +911,10 @@ void reset_slot_entry(s32 channel) {
 s32 close_card_slot(s32 file_handle) {
     CardFileEntry *s;
     s32 ret;
-    if (file_handle >= 0 && file_handle < 0x64) {
+    if (file_handle >= 0 && file_handle < ARRAY_COUNT(card_open_files)) {
         s = &card_open_files[file_handle];
         ret = CARDClose(&s->file_info);
-        memset(s, 0, 0x88);
+        memset(s, 0, sizeof(*s));
         s->channel = 2;
     }
     return ret;

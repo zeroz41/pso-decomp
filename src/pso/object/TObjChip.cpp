@@ -147,15 +147,15 @@ s32 TObjChip::init_chips() {
     for (i = 0; i < params.count; i++, c++) {
         VecCopy(&c->pos, &params.pos);
         v = params.velocity_range.x;
-        c->velocity.x = v * ((3.0517578e-05f) * (f32)rand()) - (0.5f) * v;
-        c->velocity.y = params.velocity_range.y * ((3.0517578e-05f) * (f32)rand());
+        c->velocity.x = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
+        c->velocity.y = params.velocity_range.y * ((1.0f / 32768.0f) * (f32)rand());
         v = params.velocity_range.z;
-        c->velocity.z = v * ((3.0517578e-05f) * (f32)rand()) - (0.5f) * v;
+        c->velocity.z = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
         c->rotation[2] = c->rotation[1] = c->rotation[0] = 0;
-        c->angular_velocity[0] = (s32)((f32)params.spin_range[0] * ((3.0517578e-05f) * (f32)rand()));
-        c->angular_velocity[1] = (s32)((f32)params.spin_range[1] * ((3.0517578e-05f) * (f32)rand()));
-        c->angular_velocity[2] = (s32)((f32)params.spin_range[2] * ((3.0517578e-05f) * (f32)rand()));
-        c->alpha = (1.0f);
+        c->angular_velocity[0] = (s32)((f32)params.spin_range[0] * ((1.0f / 32768.0f) * (f32)rand()));
+        c->angular_velocity[1] = (s32)((f32)params.spin_range[1] * ((1.0f / 32768.0f) * (f32)rand()));
+        c->angular_velocity[2] = (s32)((f32)params.spin_range[2] * ((1.0f / 32768.0f) * (f32)rand()));
+        c->alpha = 1.0f;
         c->life = params.life;
     }
     return 1;
@@ -174,17 +174,17 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
     for (i = 0; i < params.count; i++, c++) {
         VecCopy(&c->pos, &params.pos);
         v = params.velocity_range.x;
-        c->velocity.x = v * ((3.0517578e-05f) * (f32)rand()) - (0.5f) * v;
-        c->velocity.y = params.velocity_range.y * ((3.0517578e-05f) * (f32)rand());
+        c->velocity.x = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
+        c->velocity.y = params.velocity_range.y * ((1.0f / 32768.0f) * (f32)rand());
         v = params.velocity_range.z;
-        c->velocity.z = v * ((3.0517578e-05f) * (f32)rand()) - (0.5f) * v;
+        c->velocity.z = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
         c->rotation[0] = rotation[0];
         c->rotation[1] = rotation[1];
         c->rotation[2] = rotation[2];
-        c->angular_velocity[0] = (s32)((f32)params.spin_range[0] * ((3.0517578e-05f) * (f32)rand()));
-        c->angular_velocity[1] = (s32)((f32)params.spin_range[1] * ((3.0517578e-05f) * (f32)rand()));
-        c->angular_velocity[2] = (s32)((f32)params.spin_range[2] * ((3.0517578e-05f) * (f32)rand()));
-        c->alpha = (1.0f);
+        c->angular_velocity[0] = (s32)((f32)params.spin_range[0] * ((1.0f / 32768.0f) * (f32)rand()));
+        c->angular_velocity[1] = (s32)((f32)params.spin_range[1] * ((1.0f / 32768.0f) * (f32)rand()));
+        c->angular_velocity[2] = (s32)((f32)params.spin_range[2] * ((1.0f / 32768.0f) * (f32)rand()));
+        c->alpha = 1.0f;
         c->life = params.life;
     }
     return 1;
@@ -203,8 +203,8 @@ void TObjChip::tick_chips() {
             if (!(params.flags & 4)) {
                 continue;
             }
-            c->alpha -= (0.1f);
-            if (c->alpha > (0.0f)) {
+            c->alpha -= 0.1f;
+            if (c->alpha > 0.0f) {
                 active++;
             }
         } else {
@@ -212,7 +212,7 @@ void TObjChip::tick_chips() {
             active++;
         }
         c->velocity.x = -c->velocity.x * params.drag + c->velocity.x;
-        c->velocity.y = c->velocity.y + ((0.1f) * -c->velocity.y - params.gravity);
+        c->velocity.y = c->velocity.y + (0.1f * -c->velocity.y - params.gravity);
         c->velocity.z = -c->velocity.z * params.drag + c->velocity.z;
         c->pos.x += c->velocity.x;
         c->pos.y += c->velocity.y;
@@ -220,14 +220,14 @@ void TObjChip::tick_chips() {
         c->rotation[0] += c->angular_velocity[0];
         c->rotation[1] += c->angular_velocity[1];
         c->rotation[2] += c->angular_velocity[2];
-        if ((params.flags & 2) && c->pos.y < params.floor_y && c->velocity.y < (0.0f)) {
+        if ((params.flags & 2) && c->pos.y < params.floor_y && c->velocity.y < 0.0f) {
             c->pos.y = params.floor_y;
-            c->velocity.x *= (0.9f);
+            c->velocity.x *= 0.9f;
             c->velocity.y *= -params.bounce;
-            c->velocity.z *= (0.9f);
-            c->angular_velocity[0] = (s32)((0.5f) * (f32)c->angular_velocity[0]);
-            c->angular_velocity[1] = (s32)((0.5f) * (f32)c->angular_velocity[1]);
-            c->angular_velocity[2] = (s32)((0.5f) * (f32)c->angular_velocity[2]);
+            c->velocity.z *= 0.9f;
+            c->angular_velocity[0] = (s32)(0.5f * (f32)c->angular_velocity[0]);
+            c->angular_velocity[1] = (s32)(0.5f * (f32)c->angular_velocity[1]);
+            c->angular_velocity[2] = (s32)(0.5f * (f32)c->angular_velocity[2]);
         }
     }
     if (active == 0) {
@@ -251,7 +251,7 @@ void TObjChip::draw_chips() {
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
             model_render_flags = model_render_flags | 0x810;
-            set_chunk_material_override_pair(-1, 0x800);
+            set_chunk_material_override_pair(-1, NJD_FST_UA);
             for (s32 i = 0; i < params.count; i++, c++) {
                 NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };
                 col.a = c->alpha;
@@ -282,7 +282,7 @@ void TObjChip::draw_chips() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags = model_render_flags | 0x810;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         for (s32 i = 0; i < params.count; i++, c++) {
             NJS_ARGB col = { 0.0f, 1.0f, 1.0f, 1.0f };
             col.a = c->alpha;

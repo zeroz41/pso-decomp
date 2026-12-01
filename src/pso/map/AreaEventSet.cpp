@@ -266,7 +266,7 @@ s32 add_floor_event_set(s32 floor, const void *data, s32 size) {
 
 void free_floor_event_sets() {
     s32 i;
-    for (i = 17; i >= 0; i--) {
+    for (i = FLOOR_COUNT - 1; i >= 0; i--) {
         if (floor_event_sets[i] != NULL) {
             area_event_set_heap->heap_free(floor_event_sets[i]);
             floor_event_sets[i] = NULL;
@@ -275,7 +275,7 @@ void free_floor_event_sets() {
 }
 
 s32 load_area_event_set(s32 floor, s32 area, s32 terrain, s32 entities) {
-    char path[0x20];
+    char path[32];
     s32 n;
     FloorEventSet *set;
     if (map_set_areas[area].variants == 0 || map_set_areas[area].count - 1 < terrain) {

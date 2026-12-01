@@ -67,7 +67,7 @@ s16 link_packet_length(NetPacket *pkt) {
 }
 
 static inline s32 copy_packet_out(u8 *dst, NetPacket *pkt) {
-    u8 tmp[0x10];
+    u8 tmp[16];
     NetPacketFragment *p;
     u8 *acc;
     s16 n;

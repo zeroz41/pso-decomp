@@ -71,6 +71,8 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/map/Episode.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
@@ -280,20 +282,20 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     player_marker_model = init_map_ptr(&countdown, 2);
     square_marker_model = init_map_ptr(&countdown, 0);
     wide_marker_model = init_map_ptr(&countdown, 1);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(radar_map_view_state); i++) {
         g = &radar_map_view_state[i].camera;
         init_ninja_camera(g);
         g->py = radar_camera_height_default;
         g->vy = -1.0f;
         g->vz = 0.0f;
-        g->roll = 0x8000;
+        g->roll = ANGLE_DEGREES(180);
     }
     viewport.depth = 500.0f;
     viewport.screen_width = 640.0f;
     viewport.screen_height = 480.0f;
     viewport.center_x = 544.0f;
     viewport.center_y = 140.0f;
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
         player_marker_records[j].position.z = 0.0f;
         player_marker_records[j].position.y = 0.0f;
         player_marker_records[j].position.x = 0.0f;
@@ -308,7 +310,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     TRaderMapCore::view_mode = 0;
     map_angle = 0;
     TRaderMapCore::instance = this;
-    countdown = 0x3C;
+    countdown = 60;
     angle = 0;
     pulse_alpha = 0.0f;
     target_player = 0;
@@ -380,7 +382,7 @@ void TRaderMapCore::run_task() {
 }
 
 void TRaderMapCore::advance_scroll() {
-    this->angle = (this->angle + 0x888);
+    this->angle = (this->angle + ANGLE_DEGREES(12));
     this->pulse_alpha = 127.0f + 64.0f * (1.0f + sin_table_lookup(this->angle));
 }
 #pragma fp_contract reset
@@ -562,7 +564,7 @@ void TRaderMapCore::render_region_records(s32 mode) {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= core->radar_render_flags;
-    set_chunk_material_override_pair(-0xFF01, 0x900);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_UA | NJD_FST_IL);
     if (RADAR_BACKDROP_MAP->tex != NULL) {
         set_texture_list(RADAR_BACKDROP_MAP->tex);
     }
@@ -714,12 +716,12 @@ void TRaderMapCore::update_follow_projection(s32 mode) {
         view->camera.pz = this->player_marker_records[this->follow_marker].position.z;
     }
     if (this->view_flags & 1) {
-        view->camera.roll = 0x8000 - camera_ctrl_instance->yaw;
+        view->camera.roll = ANGLE_DEGREES(180) - camera_ctrl_instance->yaw;
         if (get_current_floor_area() == AREA_DE_ROL_LE) {
             free_view->camera.roll = 0;
-            this->map_angle = 0x8000 - camera_ctrl_instance->yaw;
+            this->map_angle = ANGLE_DEGREES(180) - camera_ctrl_instance->yaw;
         } else {
-            free_view->camera.roll = 0x8000;
+            free_view->camera.roll = ANGLE_DEGREES(180);
             this->map_angle = -camera_ctrl_instance->yaw;
         }
     } else if (get_current_floor_area() == AREA_DE_ROL_LE) {
@@ -727,8 +729,8 @@ void TRaderMapCore::update_follow_projection(s32 mode) {
         free_view->camera.roll = 0;
         this->map_angle = 0;
     } else {
-        view->camera.roll = 0x8000;
-        free_view->camera.roll = 0x8000;
+        view->camera.roll = ANGLE_DEGREES(180);
+        free_view->camera.roll = ANGLE_DEGREES(180);
         this->map_angle = 0;
     }
     if (this->view_flags & 2) {
@@ -773,7 +775,7 @@ void TRaderMapCore::draw_player_markers() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= this->radar_render_flags;
-    set_chunk_material_override_pair(-0xFF01, 0x100);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_IL);
     marker = player_marker_records;
     i = 0;
     do {
@@ -789,7 +791,7 @@ void TRaderMapCore::draw_player_markers() {
         }
         i += 1;
         marker++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(player_marker_records));
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     copy_argb(&model_material_color, &saved_model_draw_color);
@@ -804,7 +806,7 @@ void TRaderMapCore::draw_enemy_gate_markers() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= this->radar_render_flags;
-    set_chunk_material_override_pair(-0xFF01, 0x100);
+    set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_IL);
     for (i = 0, g = radar_marker_buffer; i < radar_marker_count; i++, g++) {
         set_radar_marker_color(this, g->color);
         push_matrix();
@@ -909,17 +911,17 @@ void TRaderMapCore::gather_player_markers() {
     }
     switch (zoom_state) {
     case 0:
-        for (s32 j = 0; j < 4; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 22.0f;
         }
         break;
     case 1:
-        for (s32 j = 0; j < 4; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 22.0f;
         }
         break;
     case 2:
-        for (s32 j = 0; j < 4; j++) {
+        for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 15.4f;
         }
         break;
@@ -1012,7 +1014,7 @@ s32 minimap_render_dot(Vec *pos, s32 color, s16 kind, s32 flags) {
     Vec v;
     u8 pad[0x10];
     RadarDot *d;
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > 127) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1037,7 +1039,7 @@ s32 minimap_render_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
     u8 pad[0x10];
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1062,7 +1064,7 @@ s32 add_radar_scaled_marker(Vec *pos, s32 color, s16 kind, s32 flags, f32 scale)
     Vec v;
     u8 pad[0x10];
     RadarDot *d;
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1086,7 +1088,7 @@ s32 add_radar_scaled_marker(Vec *pos, s32 color, s16 kind, s32 flags, f32 scale)
 s32 add_radar_scaled_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags, f32 scale) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
-    if (radar_marker_count > 0x7F) {
+    if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
     if (!(flags & 1)) {
@@ -1110,7 +1112,7 @@ s32 add_radar_scaled_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags, f32
 // between pan_horizontal's and add_radar_scaled_gate's). It gives every player marker the scale
 // that the constructor and gather_player_markers (map modes 0 and 1) store. Name inferred.
 void TRaderMapCore::reset_marker_scale() {
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(player_marker_records); i++) {
         player_marker_records[i].scale = 22.0f;
     }
 }
@@ -1220,7 +1222,7 @@ void TRaderMapCore::free_heap() {
 
 void TRaderMapCore::free_map_data() {
     s32 i;
-    for (i = 0x11; i >= 0; i--) {
+    for (i = 17; i >= 0; i--) {
         if (((s16* *)&TRaderMapCore::floor_discovery_table)[i] != NULL) {
             TRaderMapCore::map_heap->heap_free(((s16* *)&TRaderMapCore::floor_discovery_table)[i]);
             ((s16* *)&TRaderMapCore::floor_discovery_table)[i] = NULL;
@@ -1278,10 +1280,10 @@ void TRaderMapCore::setup_overhead_projection(RadarMapViewState *view) {
     at.y = view->camera.vy + eye.y;
     at.z = view->camera.vz + eye.z;
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x8000 - view->camera.roll);
+    rotate_matrix_y(0, ANGLE_DEGREES(180) - view->camera.roll);
     rotate_vector_by_matrix(0, &up, &up);
     pop_matrix();
-    set_perspective_projection_from_fov((182.04445f * radar_overhead_projection_scale), 1.1333334f, 1.0f, 10000.0f);
+    set_perspective_projection_from_fov((DEGREES_TO_ANGLE * radar_overhead_projection_scale), 1.1333334f, 1.0f, 10000.0f);
     set_camera_look_at(&eye, &at, &up);
 }
 #pragma fp_contract on
@@ -1296,7 +1298,7 @@ void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
         y = 240.0f - 0.5f * h;
         GXSetScissor((u32)(320.0f - 0.5f * w), y, w, h);
     } else {
-        GXSetScissor(0, 0, 0x280, 0x1E0);
+        GXSetScissor(0, 0, 640, 480);
     }
 }
 

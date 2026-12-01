@@ -6,6 +6,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include <stdlib.h>
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 // ARGB tints the button cycles through.
 const u32 particle_tint_colors[6] = {
@@ -33,12 +35,12 @@ void TAdLdQuestPrtGC::run_task() {
         static f32 scale = 0.02f;
         s32 dx = stick_x * scale;
         s32 dy = stick_y * scale;
-        angle_speed[0].x = (s32)(182.04445f * -dx) / 5;
-        angle_speed[0].z = (s32)(182.04445f * -dy) / 5;
-        angle_speed[1].x = (s32)(182.04445f * (-dx * 2)) / 4;
-        angle_speed[1].z = (s32)(182.04445f * (-dy * 2)) / 3;
-        angle_speed[2].x = (s32)(182.04445f * -dy) / 2;
-        angle_speed[2].z = (s32)(182.04445f * dx) / 6;
+        angle_speed[0].x = (s32)(DEGREES_TO_ANGLE * -dx) / 5;
+        angle_speed[0].z = (s32)(DEGREES_TO_ANGLE * -dy) / 5;
+        angle_speed[1].x = (s32)(DEGREES_TO_ANGLE * (-dx * 2)) / 4;
+        angle_speed[1].z = (s32)(DEGREES_TO_ANGLE * (-dy * 2)) / 3;
+        angle_speed[2].x = (s32)(DEGREES_TO_ANGLE * -dy) / 2;
+        angle_speed[2].z = (s32)(DEGREES_TO_ANGLE * dx) / 6;
         particle_angles[0].x += angle_speed[0].x;
         particle_angles[1].x += angle_speed[1].x;
         particle_angles[2].x += angle_speed[2].x;
@@ -48,7 +50,7 @@ void TAdLdQuestPrtGC::run_task() {
     particle_angles[1].z += angle_speed[1].z;
     particle_angles[2].z += angle_speed[2].z;
     particle_angles[3].z += angle_speed[3].z;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_angles); i++) {
         if (particles[i] != NULL) {
             particles[i]->set_direction(&particle_angles[i]);
             particles[i]->set_tint_color(particle_tint_colors[tint_index]);
@@ -61,7 +63,7 @@ void TAdLdQuestPrtGC::run_task() {
 
 TAdLdQuestPrtGC::~TAdLdQuestPrtGC() {
     u32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
         if (particles[i] != NULL) {
             particles[i]->queue_destruction();
             particles[i] = NULL;
@@ -77,7 +79,7 @@ TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
     tint_index = 0;
     tint_timer = 0;
     frame_count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tints); i++) {
         tints[i].a = (u8)(particle_tint_colors[0] >> 24);
         tints[i].r = (u8)(particle_tint_colors[0] >> 16);
         tints[i].g = (u8)(particle_tint_colors[0] >> 8);
@@ -85,10 +87,10 @@ TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
         particle_pos[i].x = ninja_camera.px + 100.0f * ninja_camera.vx - 11.0f;
         particle_pos[i].y = ninja_camera.py + 100.0f * ninja_camera.vy;
         particle_pos[i].z = ninja_camera.pz + 100.0f * ninja_camera.vz;
-        particle_angles[i].x = i * 0xAAA;
+        particle_angles[i].x = i * ANGLE_DEGREES(15);
         particle_angles[i].y = 0;
-        particle_angles[i].z = i * 0xAAA;
-        particles[i] = (TParticleCtrl *)create_particle_controller_with_angles(&particle_pos[i], &particle_angles[i], 0x1B, 1, 0x800);
+        particle_angles[i].z = i * ANGLE_DEGREES(15);
+        particles[i] = (TParticleCtrl *)create_particle_controller_with_angles(&particle_pos[i], &particle_angles[i], 27, 1, 0x800);
     }
     angle_speed[0].x = 0;
     angle_speed[0].z = 91;

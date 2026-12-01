@@ -157,7 +157,7 @@ void TWindowMenuInfomation::init_entries(u32 rows) {
     scroll_bar = NULL;
     for (i = 0; i < rows; i++) {
         entry = static_cast<WindowTextEntry *>(get_array_entry(i));
-        entry->y = (f32)(i * 0x14);
+        entry->y = (f32)(i * 20);
     }
     set_depth(39000.0f);
 }
@@ -175,7 +175,7 @@ TWindowMenuInfomation *create_information_counter_window(s32 rows) {
     TWindowMenuInfomation *window;
 
     set_choice_setting_popup_size(&choice_setting_popup_extent, rows);
-    window = new TWindowMenuInfomation(get_window_layout_position(0xAE), rows);
+    window = new TWindowMenuInfomation(get_window_layout_position(174), rows);
     window->create_sub_window("Information Counter");
     return window;
 }

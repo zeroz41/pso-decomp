@@ -34,6 +34,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 ShopService TShopGenerator::service_dispatch_table[7] = {
     {"WEAPON STORE", TShopEquipmentSequence::init_slot_active_flags, TShopEquipmentSequence::release_slot_active_flags,
@@ -82,7 +83,7 @@ BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
 s32 TShopGenerator::is_no_service_active(TObjBase *player) {
     s32 i;
     int (*get_slot_flag)(int);
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(service_dispatch_table); i++) {
         get_slot_flag = service_dispatch_table[i].get_slot_flag;
         if (get_slot_flag((u16)get_client_split_screen_slot(player->get_entity_id())) == 1) {
             return 0;
@@ -193,7 +194,7 @@ void TShopGenerator::run_fn_table_reverse() {
         p--;
         f();
     } while (--n > 0);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(slot_active_table); i++) {
         slot_active_table[i] = 0;
     }
 }
@@ -209,7 +210,7 @@ void TShopGenerator::run_fn_table_forward() {
         p++;
     } while (--n > 0);
     TMedicalCenterMes::init_slot_flags();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(slot_active_table); i++) {
         slot_active_table[i] = 0;
     }
 }

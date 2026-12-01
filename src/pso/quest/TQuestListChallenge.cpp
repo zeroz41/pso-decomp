@@ -97,7 +97,7 @@ void TQuestListChallenge::handle_confirm_select() {
             if (selected_menu_value == 1) {
                 close_windows();
                 if (sequence != NULL) {
-                    sequence->display_guild_message(0x19, 0x80);
+                    sequence->display_guild_message(25, 0x80);
                 }
                 set_state(0);
                 return;
@@ -106,7 +106,7 @@ void TQuestListChallenge::handle_confirm_select() {
         if (confirmation != NULL && confirmation->is_cancelled() == 1) {
             close_windows();
             if (sequence != NULL) {
-                sequence->display_guild_message(0x19, 0x80);
+                sequence->display_guild_message(25, 0x80);
             }
             set_state(0);
         }
@@ -154,7 +154,7 @@ void TQuestListChallenge::update_selection() {
         if (info_window == NULL) {
             ChallengeWindowExtent p = quest_list_challenge_window_extent[0].extent;
             id = (u16)player->get_entity_id();
-            info_window = create_quest_detail_window(get_window_layout_position(0x2E), p.dimensions, 1, id);
+            info_window = create_quest_detail_window(get_window_layout_position(46), p.dimensions, 1, id);
             text2 = get_quest_list_text(text_group, entries[sel].confirm_text);
             info_window->append_line(text2, 0x80);
             info_window->set_depth(37000.0f);
@@ -164,7 +164,7 @@ void TQuestListChallenge::update_selection() {
         }
         if (confirmation == NULL) {
             id = (u16)player->get_entity_id();
-            confirmation = create_quest_confirmation_menu(get_window_layout_position(0x2B), id, NULL, NULL);
+            confirmation = create_quest_confirmation_menu(get_window_layout_position(43), id, NULL, NULL);
             confirmation->set_position_xy(get_scale(), get_scale());
             if (sequence != NULL) {
                 sequence->display_guild_message(5, 0x80);
@@ -183,10 +183,10 @@ void TQuestListChallenge::create_quest_list_window() {
 
     if (sequence->is_message_ready() && list_window == NULL) {
         id = player->get_entity_id();
-        list_window = create_item_list_window(get_guild_text(0), 0x40, id);
+        list_window = create_item_list_window(get_guild_text(0), 64, id);
         for (i = 0; i < count; i++) {
             e = get_quest_list_text(text_group, entries[i].title_text);
-            list_window->add_list_entry(0x2C, e, i);
+            list_window->add_list_entry(44, e, i);
         }
         ((TWindowMenuIconLine *)list_window)->calc_content_extent();
         set_state(1);
@@ -238,7 +238,7 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
         } else {
             entries = quest_list_challenge2_stage_table;
         }
-        text_group = 0xF;
+        text_group = 15;
         count = calc_min_challenge_progress() + 1;
         episode = get_episode();
         limit = 5;
@@ -250,7 +250,7 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
         }
         break;
     case 2:
-        text_group = 0x10;
+        text_group = 16;
         entries = quest_list_battle_stage_table;
         count = 8;
         break;

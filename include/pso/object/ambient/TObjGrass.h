@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include "types.h"
+#include "pso/object/base/EntityId.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
@@ -54,7 +55,7 @@ struct TObjGrass : public TObjEnemy {
     static void load_resources();
     void init_from_table_entry(s32 i);
     void clear_hit_targets();
-    TObjChara *hit_targets[12];  // players this charge has already hit
+    TObjChara *hit_targets[CLIENT_SLOT_COUNT];  // players this charge has already hit
 };
 
 LAYOUT_ASSERT(TObjGrassFadeOffset, offsetof(TObjGrass, fade) == 0x3B0);

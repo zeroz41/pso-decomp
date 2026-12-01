@@ -24,6 +24,7 @@
 #include "pso/system/vector.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_o_boss4_model_names[7] = {
     "df_obj_bird.gj", "df_obj_iwa_l.gj", "df_obj_iwa_m.gj", "df_obj_iwa_s1.gj",
@@ -92,13 +93,13 @@ TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
         TOBoss4BirdFormation formation = boss4_bird_vec_table;
         for (i = 0; i < count; i++) {
             VecCopy(&offsets[i], &formation.offsets[i]);
-            angles[i] = 0x8000;
+            angles[i] = ANGLE_DEGREES(180);
         }
     }
     target.x = target.y = target.z = 0.0f;
     bob_rate = 0.1f * (f32)set_params[1] + 1.0f;
-    bob_angle_step = (s32)(182.04445f * (360.0f / (30.0f / bob_rate)));
-    bob_angle = (s32)(182.04445f * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+    bob_angle_step = (s32)(DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate)));
+    bob_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
     bob_height = 0.1f * (f32)set_params[2] + 1.0f;
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     flight_timer = 0;
@@ -150,7 +151,7 @@ void TOBoss4Bird::run_task() {
         scratch_vec.y = wander_height * ((1.0f / 32768.0f) * (f32)rand());
         scratch_vec.z = wander_radius * ((1.0f / 32768.0f) * (f32)rand());
         push_matrix_from(&identity_matrix);
-        rotate_matrix_y(NULL, (s32)(182.04445f * (360.0f * ((1.0f / 32768.0f) * (f32)rand()))));
+        rotate_matrix_y(NULL, (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()))));
         rotate_vector_by_matrix(0, &scratch_vec, &scratch_vec);
         pop_matrices(1);
         VecCopy(&target, &home_position);
@@ -160,7 +161,7 @@ void TOBoss4Bird::run_task() {
         VecCopy(&scratch_vec, &target);
         subtract_vector(&scratch_vec, &position);
         rotation.y = approach_angle_limited(
-            rotation.y, (s32)(10430.38043493439 * atan2_float(scratch_vec.x, scratch_vec.z)), 0x100);
+            rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)), 0x100);
         scratch_vec2.x = scratch_vec2.y = 0.0f;
         scratch_vec2.z = speed;
         push_matrix_from(&identity_matrix);

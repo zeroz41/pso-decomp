@@ -33,12 +33,15 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/player/CapturedTargetList.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 // The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.
 static const s32 launch_angle_table[18] = {
-    -0x1555, 0x4000, 0x7555, 0x2000, -0x6000, -0x1555, 0x0AAA, 0x4000, -0x0AAA,
-    -0x1555, 0x4000, 0x7555, 0x2000, -0x6000, -0x1555, 0x2000, -0x6000, -0x1555,
+    -ANGLE_DEGREES(30), ANGLE_DEGREES(90), ANGLE_DEGREES(165), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30), ANGLE_DEGREES(15), ANGLE_DEGREES(90), -ANGLE_DEGREES(15),
+    -ANGLE_DEGREES(30), ANGLE_DEGREES(90), ANGLE_DEGREES(165), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30),
 };
 
 const char *TTecSlicer::class_name = "TTecSlicer";
@@ -108,7 +111,7 @@ s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *ou
     TObjChara *hit;
     s32 found;
     if (out_pos != NULL) {
-        while (idx < count && idx < 10) {
+        while (idx < count && idx < ARRAY_COUNT(ids)) {
             found = 0;
             hit = resolve_hittable_target(ids[idx], parts[idx]);
             if (hit != NULL) {
@@ -124,13 +127,13 @@ s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *ou
             }
         }
     }
-    *out_id = 0xFFFF;
+    *out_id = NO_ENTITY_ID;
     *out_part = 0;
     return 0;
 }
 
 void SlicerTargetList::add_target(u16 id, s8 part) {
-    if (count < 10) {
+    if (count < ARRAY_COUNT(ids)) {
         ids[count] = id;
         parts[count] = part;
         count++;
@@ -141,7 +144,7 @@ SlicerTargetList::SlicerTargetList() { count = 0; idx = 0; }
 
 void TTecSlicer::deliver_target_hit() {
     TObjChara *target;
-    if (targetId != 0xFFFF) {
+    if (targetId != NO_ENTITY_ID) {
         f32 dist = horizontal_distance_squared(&origin, &position);
         f32 reach = range + radius;
         if (dist < reach * reach) {
@@ -187,7 +190,7 @@ void TTecSlicer::set_launch_midpoint(TObjPlayer *player, Vec *first, Vec *second
 void TTecSlicer::init_launch_angles(TObjPlayer *player, s32 angle) {
     push_matrix();
     rotation.y = angle;
-    rotation.x = -0x4000;
+    rotation.x = -ANGLE_DEGREES(90);
     s32 remaining = get_remain_count();
     rotation.z = launch_angle_table[remaining + player->has_valid_handle() * 3];
     pop_matrix();
@@ -213,7 +216,7 @@ TTecSlicer *TTecSlicer::create(SlicerLaunchState *launch) {
         TObjPlayer *player = get_player_by_client_id(launch->player_id);
         if (player != NULL) {
             object = new TTecSlicer(launch, player, &player->position, player->rotation.y);
-            TItemAttacker::spawn_item_timer(object, destroy_if_set, 0x5A);
+            TItemAttacker::spawn_item_timer(object, destroy_if_set, 90);
         }
     }
     return object;
@@ -339,7 +342,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     star = NULL;
     currentPlayer = NULL;
     currentWeapon = NULL;
-    targetId = 0xFFFF;
+    targetId = NO_ENTITY_ID;
     targetPart = 0;
 }
 #pragma pop

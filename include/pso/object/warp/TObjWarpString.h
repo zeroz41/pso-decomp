@@ -18,7 +18,7 @@ public:
     // Packed (x, y) of the text on the split-screen view showing client_id.
     s64 get_screen_position(u16 client_id);
 
-    char text[0x20];
+    char text[32];
     s32 pad_3C;  // set to -1 by the ctor
     s32 timer;
     f32 alpha;

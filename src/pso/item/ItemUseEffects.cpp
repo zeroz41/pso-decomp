@@ -4,6 +4,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/system/ArrayCount.h"
 
 // Hits the owner with a direct attack of the given kind (15-18 by the use
 // effects below) and no power.
@@ -61,7 +62,7 @@ void TItemToolUseEffect::apply_use_effect() {
         &TItemToolUseEffect::inflict_shock, &TItemToolUseEffect::inflict_slow, &TItemToolUseEffect::inflict_confusion,
     };
     u8 technique = get_technique();
-    if (technique < 9) {
+    if (technique < ARRAY_COUNT(effects)) {
         void (TItemToolUseEffect::*effect)() = effects[technique];
         (this->*effect)();
     }

@@ -19,22 +19,22 @@ struct Pso3CharacterSaveRecord {
     s32 play_time;
     s32 card_window_flags;
     u32 save_count;
-    u8 account[0x1C];
-    u8 user_name[0x10];
+    u8 account[28];
+    u8 user_name[16];
     u8 pad_44[0x444 - 0x44];
     s32 death_count;
     s32 bank_item_count;
     s32 bank_meseta;
     BankItemRecord bank_items[4];
     // Set up by init_guild_card_tag.
-    u8 guild_card[0x90];
+    u8 guild_card[144];
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[20];
-    char short_mail_text[0xAC];
-    char info_board_text[0xAC];
+    char short_mail_text[172];
+    char info_board_text[172];
     BattleRecord online_battle;
     ChallengeRecord challenge;
-    s16 short_list_order[0x14];
+    s16 short_list_order[20];
     ChoiceSearchSelections choice_search;
     u8 pad_12B4[0x1374 - 0x12B4];
     BattleRecord split_screen_battle;
@@ -61,8 +61,8 @@ struct CardWordPair { u32 a; u32 b; };
 
 // load_and_verify_character_save hands both strings to the serial-number and access-key entry.
 struct CardTailPairs {
-    char serial_number[0x10];
-    char access_key[0x10];
+    char serial_number[16];
+    char access_key[16];
     CardWordPair p4, p5, p6;
 };
 
@@ -94,21 +94,21 @@ struct CardAccountBlock { u32 w[7]; };
 
 struct CardUserNameBlock { u32 w[4]; };
 
-struct CardPaddingBlock { u32 w[0x100]; };
+struct CardPaddingBlock { u32 w[256]; };
 
-struct GuildCardBlock { u32 w[0x24]; };
+struct GuildCardBlock { u32 w[36]; };
 
-struct SymbolChatBlock { u32 w[0x108]; };
+struct SymbolChatBlock { u32 w[264]; };
 
-struct MailTextBlock { u32 w[0x2B]; };
+struct MailTextBlock { u32 w[43]; };
 
-struct ChallengeBlock { u32 w[0x40]; };
+struct ChallengeBlock { u32 w[64]; };
 
-struct ListSettingsBlock { u32 w[0xA]; };
+struct ListSettingsBlock { u32 w[10]; };
 
-struct Pso3SettingsBlock { u32 w[0x30]; };
+struct Pso3SettingsBlock { u32 w[48]; };
 
-struct Pso3TailBlock { u32 w[0x87F]; };
+struct Pso3TailBlock { u32 w[2175]; };
 
 struct Pso3SaveRecordView {
     s32 flags, creation_seconds, magic, play_time, card_window_flags, save_count;

@@ -143,10 +143,10 @@ void TItemProArmor::carry_over_stats(TItemData *data, TItem *item) {
 
 void TItemProArmor::apply_armor_effect_flags() {
     switch (get_item_index()) {
-    case 0x23:
+    case 35:
         effect_flags.set(0x2);
         break;
-    case 0x33:
+    case 51:
         effect_flags.set(0x200);
         break;
     }

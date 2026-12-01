@@ -3,6 +3,7 @@
 #include "pso/map/TObjMapCsn.h"
 #include "types.h"
 #include "pso/map/MapCollisionSetup.h"
+#include "pso/system/ArrayCount.h"
 
 void TMapCsnCtrl::remove_object(TObjMapCsn *object) {
     remove_group(get_map_collision_group(object));
@@ -11,13 +12,13 @@ void TMapCsnCtrl::remove_object(TObjMapCsn *object) {
 void TMapCsnCtrl::remove_group(CsnGroup *group) {
     s32 i;
     CsnGroup **p = groups;
-    for (i = 0; i < 0x200; p++, i++) {
+    for (i = 0; i < ARRAY_COUNT(groups); p++, i++) {
         if (*p == group) {
             CsnGroup **src;
             CsnGroup **dst = p;
             s32 k;
             src = ++p;
-            for (k = i; k < 0x200; k++) {
+            for (k = i; k < 512; k++) {
                 *dst = *src++;
                 if (*++dst == NULL) {
                     return;
@@ -36,7 +37,7 @@ void TMapCsnCtrl::add_object(TObjMapCsn *object) {
 void TMapCsnCtrl::add_group(CsnGroup *group) {
     s32 i;
     CsnGroup **slot = groups;
-    for (i = 0; i < 0x200; i++, slot++) {
+    for (i = 0; i < ARRAY_COUNT(groups); i++, slot++) {
         if (*slot == NULL) {
             slot[0] = group;
             slot[1] = NULL;

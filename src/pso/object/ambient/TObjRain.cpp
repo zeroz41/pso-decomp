@@ -14,6 +14,7 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/render/NinjaUtil.h"
+#include "pso/math/AngleUnits.h"
 
  extern const char rain_class_name_string[9] = "TObjRain";
 NJS_POINT3 rain_streak_points[2] = {
@@ -82,17 +83,17 @@ void TObjRain::init_drops() {
     f32 z;
     d = drops;
     for (i = 0; i < count; i++, d++) {
-        radius = 150.0f * (0.000030517578f * (f32)rand());
-        angle = (s32)(182.04445f * (-15.0f - 150.0f * (0.000030517578f * (f32)rand())));
+        radius = 150.0f * ((1.0f / 32768.0f) * (f32)rand());
+        angle = (s32)(DEGREES_TO_ANGLE * (-15.0f - 150.0f * ((1.0f / 32768.0f) * (f32)rand())));
         angle -= (s32)camera_ctrl_instance->yaw;
         x = radius * cos_table_lookup(angle);
         z = radius * sin_table_lookup(angle);
         d->position.x = camera_ctrl_instance->pos.x + x;
         d->position.y = 120.0f + camera_ctrl_instance->pos.y;
         d->position.z = camera_ctrl_instance->pos.z + z;
-        d->velocity.x = 1.2f * (0.000030517578f * (f32)rand());
-        d->velocity.y = -(5.5f * (0.000030517578f * (f32)rand()) + 9.0f);
-        d->velocity.z = 1.2f * (0.000030517578f * (f32)rand());
+        d->velocity.x = 1.2f * ((1.0f / 32768.0f) * (f32)rand());
+        d->velocity.y = -(5.5f * ((1.0f / 32768.0f) * (f32)rand()) + 9.0f);
+        d->velocity.z = 1.2f * ((1.0f / 32768.0f) * (f32)rand());
         d->floor_y = -20.0f;
         d->active = 1;
     }

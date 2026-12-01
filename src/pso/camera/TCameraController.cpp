@@ -2,6 +2,7 @@
 #include "types.h"
 #include <dolphin/gx/GXTransform.h>
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/object/base/EntityId.h"
 #include "pso/camera/TCameraController.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraFollow.h"
@@ -19,6 +20,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 
 static const Vec camera_forward_axis = {0.0f, 0.0f, -1.0f};
@@ -26,24 +28,24 @@ static const Vec actor_forward_axis = {0.0f, 0.0f, -1.0f};
 
 static FollowCameraInitPose follow_camera_init_poses[4][3] = {
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, 0x3555, -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, 0x3555, -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, 0x3555, -2.0f, -10000.0f},
+        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
     },
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, 0x3555, -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, 0x3555, -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, 0x3555, -2.0f, -10000.0f},
+        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
     },
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, 0x3555, -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, 0x3555, -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, 0x3555, -2.0f, -10000.0f},
+        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
     },
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, 0x3555, -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, 0x3555, -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, 0x3555, -2.0f, -10000.0f},
+        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
     },
 };
 
@@ -223,8 +225,8 @@ TCameraController::TCameraController() : TObject(0) {
     this->flags = 0;
     this->eye_rate = 0.0f;
     this->at_rate = 0.289f;
-    this->fov = 0x36C1;
-    this->actor_id = 0xFFFF;
+    this->fov = ANGLE_DEGREES(77);
+    this->actor_id = NO_ENTITY_ID;
 }
 
 void TCameraController::run_task() {}

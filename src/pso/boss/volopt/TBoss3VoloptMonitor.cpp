@@ -34,6 +34,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -155,7 +157,7 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s3
     variant = slot_index & 3;
     timer = start_timer;
     init_params();
-    rotation.y = 182.04445f * (f32)((slot_index / 4) * 60);
+    rotation.y = DEGREES_TO_ANGLE * (f32)((slot_index / 4) * 60);
     set_model(volopt_monitor_models[0][variant]);
     push_matrix();
     set_matrix_identity(NULL);
@@ -179,11 +181,11 @@ void TBoss3VoloptMonitor::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     update_prev_position();
     register_by_id();
-    anim_frame = 8.0f * (3.0517578e-05f * (f32)rand());
-    anim_timer = 3.0f * (3.0517578e-05f * (f32)rand());
+    anim_frame = 8.0f * ((1.0f / 32768.0f) * (f32)rand());
+    anim_timer = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
     add_flags_2e4(4);
     volopt_target_slot_used[slot] = 0;
     set_actor_flags(0x8000);
@@ -200,13 +202,13 @@ void TBoss3VoloptMonitor::load_resources() {
     volopt_monitor_resources = boss3_volopt_resources;
     clear_texlist_names(&volopt_monitor_texture_table);
     psoLoadTexturePvmFile("fe_obj_vo_momitor.gvm", volopt_monitor_textures);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(volopt_monitor_screen_meshes); i++) {
         volopt_monitor_screen_meshes[i] = get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
     }
-    volopt_monitor_stats = (BossStats *)register_boss(0x23);
-    volopt_monitor_stats_b = dispatch_shared_handler_b(0x23);
-    volopt_monitor_object_params = register_object(0x23);
-    volopt_monitor_stat_table = (MonitorStatTable *)dispatch_shared_handler_a(0x23);
+    volopt_monitor_stats = (BossStats *)register_boss(35);
+    volopt_monitor_stats_b = dispatch_shared_handler_b(35);
+    volopt_monitor_object_params = register_object(35);
+    volopt_monitor_stat_table = (MonitorStatTable *)dispatch_shared_handler_a(35);
 }
 
 void TBoss3VoloptMonitor::release() {
@@ -242,7 +244,7 @@ void TBoss3VoloptMonitor::run_task() {
     if (!test_actor_flags(0x800)) {
         copy_position();
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
     if (!(actorFlags & 0x800)) {
         if (--anim_timer <= 0) {
@@ -251,7 +253,7 @@ void TBoss3VoloptMonitor::run_task() {
                 anim_frame = 0;
                 if (behavior_flags & 0x10000) {
                     behavior_flags &= ~0x10000;
-                } else if (3.0517578e-05f * (f32)rand() <= 0.1f) {
+                } else if ((1.0f / 32768.0f) * (f32)rand() <= 0.1f) {
                     behavior_flags |= 0x10000;
                 }
             }
@@ -259,8 +261,8 @@ void TBoss3VoloptMonitor::run_task() {
     }
     if (volopt_monitor_last_tick != actor_frame_tick) {
         volopt_monitor_last_tick = actor_frame_tick;
-        for (i = 0; i < 4; i++) {
-            scroll_ginja_mesh_uvs(volopt_monitor_screen_meshes[i], 0, 0x20, 0, 1);
+        for (i = 0; i < ARRAY_COUNT(volopt_monitor_screen_meshes); i++) {
+            scroll_ginja_mesh_uvs(volopt_monitor_screen_meshes[i], 0, 32, 0, 1);
             PPCSync();
         }
     }
@@ -442,8 +444,8 @@ void TBoss3VoloptMonitor::spawn_effects() {
     angle.x = 0;
     angle.y = rotation.y;
     angle.z = 0;
-    spawn_directional_particle(&body_center, &angle, (slot & 3) == 0 ? 0x62 : 0x61);
-    spawn_particle_effect(&body_center, 0x45);
+    spawn_directional_particle(&body_center, &angle, (slot & 3) == 0 ? 98 : 97);
+    spawn_particle_effect(&body_center, 69);
 }
 
 void TBoss3VoloptMonitor::set_hit_flags_and_notify() {

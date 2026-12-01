@@ -45,6 +45,8 @@
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern "C" {
@@ -301,7 +303,7 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
         this->project_anchor(&pos, scr);
         cx = balloon_center[0];
         cy = balloon_center[1];
-        angle = 10430.38043493439 * atan2_float(cy - scr[1], cx - scr[0]);
+        angle = RADIANS_TO_ANGLE * atan2_float(cy - scr[1], cx - scr[0]);
         s = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &pos);
         x0 = s * cos_table_lookup(angle) + scr[0];
         y0 = s * sin_table_lookup(angle) + scr[1];
@@ -312,10 +314,10 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
         colors[2].color = colors[1].color = colors[0].color = (color << 8) | (color >> 24);
         verts[0].x = x0;
         verts[0].y = y0;
-        verts[1].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle + 0x4000)) + cx);
-        verts[1].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle + 0x4000)) + cy);
-        verts[2].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle - 0x4000)) + cx);
-        verts[2].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle - 0x4000)) + cy);
+        verts[1].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle + ANGLE_DEGREES(90))) + cx);
+        verts[1].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle + ANGLE_DEGREES(90))) + cy);
+        verts[2].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle - ANGLE_DEGREES(90))) + cx);
+        verts[2].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle - ANGLE_DEGREES(90))) + cy);
         draw_polygon_2d(&prim, 3, 2, 0.04485f + draw_depth);
     }
 }
@@ -422,7 +424,7 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
     this->speaker_id = speaker;
     this->client_index = client;
     if (str != NULL) {
-        len = bounded_strlen(str, (u32)0x18);
+        len = bounded_strlen(str, (u32)24);
         this->name = new char[len + 1];
         strncpy(this->name, str, len + 1);
     } else {
@@ -507,7 +509,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     entry->flags &= 0xFFFFFDFF;
   }
   entry->color = 0xFF000000;
-  length = bounded_strlen(str, (u32)(0x100));
+  length = bounded_strlen(str, (u32)256);
   hide_ticks = (s16) ((3.3f * ((f32) length)) + 55.5f);
   if (TWindowSubStatusDisp::get_card_window_scale((int) ((s32) client_index)) > 0.0f)
   {
@@ -549,7 +551,7 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
     }
     set_symbol_chat_parts(&entry_list, symbol);
     TWindowSubSymbolChat::play_symbol_sound(((u32) *symbol >> 5U) & 0xF);
-    hide_ticks = 0x5A;
+    hide_ticks = 90;
 }
 
 #pragma push
@@ -589,7 +591,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
-    if (((u32)color < 0xCU) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
+    if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
         this->balloon_color = (s32) balloon_color_table[(u16)color];
     }
 }
@@ -606,8 +608,8 @@ void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
     ay = 0.5f * (0.5f * target_size[1] + 10.0f);
     out[0] = ax * cos_table_lookup(angle);
     out[1] = ay * sin_table_lookup(angle);
-    if ((angle + 0x2000) & 0x4000) {
-        kx = sin_table_lookup(angle - 0x4000) / cos_table_lookup(angle - 0x4000);
+    if ((angle + ANGLE_DEGREES(45)) & 0x4000) {
+        kx = sin_table_lookup(angle - ANGLE_DEGREES(90)) / cos_table_lookup(angle - ANGLE_DEGREES(90));
         if (!(angle & 0x8000)) {
             kx = -kx;
         }
@@ -617,7 +619,7 @@ void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
             ky = 1.0f;
         }
     } else {
-        neg = (angle + 0x2000) & 0x8000;
+        neg = (angle + ANGLE_DEGREES(45)) & 0x8000;
         if (neg) {
             kx = -1.0f;
         } else {
@@ -746,7 +748,7 @@ s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
     TObjCollidable *e;
     Vec tmp;
 
-    if (speaker_id == 0xFFFF) {
+    if (speaker_id == NO_ENTITY_ID) {
         return 0;
     }
     e = find_entity_by_id(speaker_id);
@@ -877,15 +879,15 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (dist < 3.0f) {
         angle = 0xD400;
     } else {
-        a = (s32) (10430.38043493439 * ((f64)atan2_float(dy, dx)));
+        a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
         edge[0] = dx - reach * cos_table_lookup(a);
         edge[1] = dy - reach * sin_table_lookup(a);
         edge[0] /= 14.0f + frame_size[0];
         edge[1] /= 10.0f + frame_size[1];
-        angle = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+        angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     }
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     if (fabs_float(dist - newton_sqrtf(edge[0] * edge[0] + edge[1] * edge[1])) < 10.0f) {
@@ -899,7 +901,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    t = 0.000030517578f * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32) rand();
     edge[0] += t * (dx - edge[0]);
     edge[1] += t * (dy - edge[1]);
     o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -907,9 +909,9 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + (32768.0f * (0.000030517578f * (f32) rand()) - 16384.0f));
+    angle = (s32) ((f32) a + (32768.0f * ((1.0f / 32768.0f) * (f32) rand()) - 16384.0f));
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -920,9 +922,9 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) (65536.0f * (0.000030517578f * (f32) rand()));
+    angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -947,14 +949,14 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &world);
     dx = (0.5f * frame_size[0] + rect[0]) - head_position[0];
     dy = (0.5f * frame_size[1] + rect[1]) - head_position[1];
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(dy, dx)));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
     edge[0] = dx - reach * cos_table_lookup(a);
     edge[1] = dy - reach * sin_table_lookup(a);
     edge[0] /= 14.0f + frame_size[0];
     edge[1] /= 10.0f + frame_size[1];
-    angle = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
-    get_boundary_offset(angle + 0x8000, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    get_boundary_offset(angle + ANGLE_DEGREES(180), edge);
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o[0] = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -965,9 +967,9 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     if (draw_resolved_window(o, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + (32768.0f * (0.000030517578f * (f32) rand()) - 16384.0f));
+    angle = (s32) ((f32) a + (32768.0f * ((1.0f / 32768.0f) * (f32) rand()) - 16384.0f));
     get_boundary_offset(angle, edge);
-    a = (s32) (10430.38043493439 * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] += reach * cos_table_lookup(a);
     edge[1] += reach * sin_table_lookup(a);
     o[0] = (head_position[0] + edge[0]) - 0.5f * target_size[0];
@@ -985,11 +987,11 @@ s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     f32 y;
     f32 h;
     f32 t;
-    t = 0.000030517578f * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32) rand();
     out[0] = t * w + x;
     y = TWindowCtrlMain::get_top(client_index);
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size[1];
-    t = 0.000030517578f * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32) rand();
     out[1] = t * h + y;
     return (u32) __cntlzw((uaddr) draw_resolved_window(out, target_size, 4)) >> 5;
 }
@@ -1030,7 +1032,7 @@ s32 TWindowFukidasi::calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 
     f32 reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, world);
     f32 dx = (0.5f * size[0] + rect[0]) - scr[0];
     f32 dy = ((0.5f * size[1] + rect[1]) - 19.0f) - (scr[1] - reach);
-    return (s32) (10430.38043493439 * atan2_float(dy, dx));
+    return (s32) (RADIANS_TO_ANGLE * atan2_float(dy, dx));
 }
 
 void TWindowFukidasi::request_balloon_hide() {
@@ -1102,11 +1104,11 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     init_flags(flags);
     switch (content_kind) {
     case 0:
-        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)0x100);
+        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
         hide_ticks = (s16) ((3.3f * (f32) n) + 55.5f);
         break;
     case 1:
-        hide_ticks = 0x5A;
+        hide_ticks = 90;
         break;
     case 2:
         break;
@@ -1137,7 +1139,7 @@ void TWindowFukidasi::show_immediately() {
     save_position();
     tail_scale = 1.0f;
     sync_display_pos();
-    open_tick = 0x186A0;
+    open_tick = 100000;
     t = content_kind;
     switch (t) {
     case 0:

@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
+#include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
@@ -53,6 +54,8 @@
 #include "pso/enemy/AreaSoundRemap.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/item/item_create.h"
+#include "pso/map/TSetManager.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 area_random_seed;
@@ -82,7 +85,7 @@ void TObjCollidable::clear_shadow_flag() { this->m_flags &= 0xfffffbff; }
 int TObjEnemy::apply_player_54a00() { return unregister_object_by_id(); }
 
 s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
-    if (index > 0xB4F) {
+    if (index > ENEMY_STATE_RECORD_COUNT - 1) {
         return 0;
     }
     enemy_state_records[index].copy_header(record);
@@ -91,7 +94,7 @@ s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
 
 TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     m_name = TObjEnemy_class_name;
-    targetId = 0xFFFF;
+    targetId = NO_ENTITY_ID;
     variant = 0;
     state36C = 0;
     rt_index = 0;
@@ -104,11 +107,11 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     resetTimer = 0;
     timer = 0;
     referenceHp = hp;
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(parameters); ++i) {
         parameters[i] = 0.0f;
     }
     actorFlags |= 0x20000000;
-    this->motion_flags |= 1;
+    this->motion_flags |= MOTION_NO_BLEND;
 }
 
 TObjEnemy::~TObjEnemy() {
@@ -235,7 +238,7 @@ void TObjEneBeastBase::link_into_group_chain() {
                 continue;
             }
             id = ((TObjBase *)(p))->get_entity_id();
-            if (id < 0x1000 || id >= 0x4000) {
+            if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
                 continue;
             }
             if (p->actorFlags & 0x800) {
@@ -477,7 +480,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
     s32 val;
     TObjPlayer *p;
 
-    if (client >= 0x1000 || (p = get_player_by_client_id(client)) == NULL ||
+    if (client >= FIRST_ENEMY_ID || (p = get_player_by_client_id(client)) == NULL ||
         p->test_actor_flags(0x800) || p->get_floor() != get_current_floor()) {
         return;
     }
@@ -500,7 +503,7 @@ void TObjEnemy::award_enemy_experience(u16 client) {
         }
     }
     p->add_actor_exp(val);
-    create_font_small_task(&body_center, 0xFFFF00FF, 0x14, 0x14, "EXP", val, p->get_entity_id());
+    create_font_small_task(&body_center, 0xFFFF00FF, 20, 20, "EXP", val, p->get_entity_id());
 }
 
 void TObjEnemy::distribute_experience() {
@@ -513,7 +516,7 @@ void TObjEnemy::distribute_experience() {
         count = get_attack_credit_slot_count(this);
         for (i = 0; i < count; i++) {
             id = get_attack_credit_slot(i);
-            if (id == 0xFFFF) {
+            if (id == NO_ENTITY_ID) {
                 break;
             }
             award_enemy_experience(id);
@@ -529,7 +532,7 @@ TObjChara *get_enemy_entity(u16 entity_id) {
     s32 low;
     s32 mid;
     s32 high;
-    if (entity_id >= 0x1000 && entity_id < 0x4000) {
+    if (entity_id >= FIRST_ENEMY_ID && entity_id < FIRST_OBJECT_ID) {
         high = (registered_player_count + registered_enemy_count) - 1;
         low = registered_player_count;
         while (low < high) {
@@ -554,7 +557,7 @@ void TObjEnemy::apply_set_data(EnemyPlacement *data) {
     VecCopy(&home_position, &data->position);
     VecCopy(&position, &home_position);
     copy_xyz(&rotation, data->rotation);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(parameters); i++) {
         parameters[i] = data->parameters[i];
     }
     variant = data->variant;
@@ -621,7 +624,7 @@ s32 TObjEnemy::sync_enemy_state(s32 status) {
     EnemyStateRecord pkt;
     s32 ret;
     ret = 0;
-    if (this->entity_id >= 0x1000 && this->entity_id < 0x4000) {
+    if (this->entity_id >= FIRST_ENEMY_ID && this->entity_id < FIRST_OBJECT_ID) {
         this->exchange_object_state(&pkt, 1);
         pkt.damage = this->hpmax - this->hp;
         pkt.flags = this->actorFlags;
@@ -711,10 +714,10 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimat
         return;
     }
     command->bswap();
-    if (command->header.entity_id < 0x1000) {
+    if (command->header.entity_id < FIRST_ENEMY_ID) {
         return;
     }
-    if (command->header.entity_id >= 0x4000) {
+    if (command->header.entity_id >= FIRST_OBJECT_ID) {
         return;
     }
     e = (TObjChara *)find_active_entity_by_id(command->header.entity_id);
@@ -780,7 +783,7 @@ void TObjControl::run_task() {
             enemy->update_flag30_timer();
             if ((enemy->update_action_hold_status() != 0) || (enemy->update_shock_clock() != 0) || (enemy->update_movement_status() != 0)) {
                 submit_cursor_candidate(enemy, -1);
-                minimap_render_dot(&enemy->position, -0x5DB4, 1, 0);
+                minimap_render_dot(&enemy->position, RADAR_ENEMY_COLOR, 1, 0);
                 enemy->refresh_target();
                 enemy->pause_update();
                 return;
@@ -846,7 +849,7 @@ void TObjEnemy::render_shadows() {
     if (!test_actor_flags(0x800)) {
         this->set_shadow_flag();
         model_render_flags |= 0xC10;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_shadow_material_state();
         this->render();
         this->clear_shadow_flag();

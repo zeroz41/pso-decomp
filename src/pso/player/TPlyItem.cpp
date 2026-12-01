@@ -37,6 +37,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemList::class_name = "TItemList";
 const char *TPlyItem::class_name = "TPlyItem";
@@ -583,10 +585,10 @@ InventorySortBuffer::~InventorySortBuffer() {
 void InventorySortEntry::set_key(TItem *item) {
     s32 type_bits;
     key = 0;
-    type_bits = item->get_item_type() << 0x19;
+    type_bits = item->get_item_type() << 25;
     key |= type_bits;
     if (item->get_item_type() == 1) {
-        key |= (item->get_item_group() << 0x11) & 0x01FE0000;
+        key |= (item->get_item_group() << 17) & 0x01FE0000;
     } else {
         key |= (item->get_item_group() << 8) & 0xFF00;
     }
@@ -760,7 +762,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
 
 TPlacementSearch::TPlacementSearch(TObject *parent, TObjBase *source, const Vec *pos, s32 slot) : TObject(parent) {
     if (source == NULL) {
-        this->client_id = 0xFFFF;
+        this->client_id = NO_ENTITY_ID;
         this->room = 0;
         this->heading = 0;
     } else {
@@ -786,7 +788,7 @@ void TPlacementSearch::reset_placement_search_ring() {
     } else {
         this->count = this->ring * 4;
     }
-    this->step = 0x10000 / this->count;
+    this->step = ANGLE_DEGREES(360) / this->count;
     this->angle = this->heading;
     this->radius = 6.0f * this->ring;
 }

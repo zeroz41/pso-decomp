@@ -39,20 +39,20 @@ void TScreenFade::render() {
     q.tex = NULL;
     q.num = 4;
     color.a = (s32)alpha;
-    q.p[0].x = (0.0f);
-    q.p[0].y = (0.0f);
+    q.p[0].x = 0.0f;
+    q.p[0].y = 0.0f;
     q.col[0].color = fade_color.color;
-    q.p[1].x = (6.4e+02f);
-    q.p[1].y = (0.0f);
+    q.p[1].x = 640.0f;
+    q.p[1].y = 0.0f;
     q.col[1].color = fade_color.color;
-    q.p[2].x = (6.4e+02f);
-    q.p[2].y = (4.8e+02f);
+    q.p[2].x = 640.0f;
+    q.p[2].y = 480.0f;
     q.col[2].color = fade_color.color;
-    q.p[3].x = (0.0f);
-    q.p[3].y = (4.8e+02f);
+    q.p[3].x = 0.0f;
+    q.p[3].y = 480.0f;
     q.col[3].color = fade_color.color;
-    if ((0.0f) != (f32)color.a) {
-        draw_polygon_2d(&q, 4, 0x16, (-1e+01f));
+    if (0.0f != (f32)color.a) {
+        draw_polygon_2d(&q, 4, 0x16, -10.0f);
     }
     TCameraCtrl::restore_saved_view();
 }
@@ -71,7 +71,7 @@ TScreenFadeOut::~TScreenFadeOut() {}
 #pragma opt_common_subs off
 void TScreenFadeOut::run_task() {
     this->alpha += 8.0f;
-    if (this->alpha >= (255.0f)) {
+    if (this->alpha >= 255.0f) {
         this->alpha = 255.0f;
         if (callback != NULL) {
             callback(this);
@@ -94,7 +94,7 @@ TScreenFadeIn::~TScreenFadeIn() {}
 #pragma push
 #pragma opt_common_subs off
 void TScreenFadeIn::run_task() {
-    this->alpha = (f32) (this->alpha - (8.0f));
+    this->alpha = (f32) (this->alpha - 8.0f);
     if (this->alpha <= 0.0f) {
         this->alpha = 0.0f;
         if (callback != NULL) {
@@ -150,7 +150,7 @@ TColorOverlayFade::TColorOverlayFade(TObject *parent, s32 pad_1C, s32 duration, 
 }
 
 TColorOverlayFade::~TColorOverlayFade() {
-    TWindowCtrlMain::set_fill_color((s32)local_client_id, (s32)this->lerp_color((1.0f)));
+    TWindowCtrlMain::set_fill_color((s32)local_client_id, (s32)this->lerp_color(1.0f));
 }
 
 void TColorOverlayFade::run_task() {
@@ -175,7 +175,7 @@ s32 TColorOverlayFade::lerp_color(f32 t) {
     b0 = start_color[2];
     r0 = start_color[0];
     a0 = start_color[3];
-    return (((((((s32) ((t * (f32) (target_color[0] - r0)) + (f32) r0) << 0x18)) | (((s32) ((t * (f32) (target_color[1] - g0)) + (f32) g0) << 0x10) & 0xFF0000 & ~0xFF000000)) & ~0xFF00) | (((s32) ((t * (f32) (target_color[2] - b0)) + (f32) b0) << 8) & 0xFF00)) & ~0xFF) | ((s32) ((t * (f32) (target_color[3] - a0)) + (f32) a0) & 0xFF);
+    return (((((((s32) ((t * (f32) (target_color[0] - r0)) + (f32) r0) << 24)) | (((s32) ((t * (f32) (target_color[1] - g0)) + (f32) g0) << 16) & 0xFF0000 & ~0xFF000000)) & ~0xFF00) | (((s32) ((t * (f32) (target_color[2] - b0)) + (f32) b0) << 8) & 0xFF00)) & ~0xFF) | ((s32) ((t * (f32) (target_color[3] - a0)) + (f32) a0) & 0xFF);
 }
 #pragma pop
 
@@ -287,20 +287,20 @@ void TScreenFadeController::render() {
     q.tex = NULL;
     q.num = 4;
     color.a = (s32)alpha;
-    q.p[0].x = (0.0f);
-    q.p[0].y = (0.0f);
+    q.p[0].x = 0.0f;
+    q.p[0].y = 0.0f;
     q.col[0].color = packed_color;
-    q.p[1].x = (6.4e+02f);
-    q.p[1].y = (0.0f);
+    q.p[1].x = 640.0f;
+    q.p[1].y = 0.0f;
     q.col[1].color = packed_color;
-    q.p[2].x = (6.4e+02f);
-    q.p[2].y = (4.8e+02f);
+    q.p[2].x = 640.0f;
+    q.p[2].y = 480.0f;
     q.col[2].color = packed_color;
-    q.p[3].x = (0.0f);
-    q.p[3].y = (4.8e+02f);
+    q.p[3].x = 0.0f;
+    q.p[3].y = 480.0f;
     q.col[3].color = packed_color;
-    if ((0.0f) != (f32)color.a) {
-        draw_polygon_2d(&q, 4, 0x16, (-1e+01f));
+    if (0.0f != (f32)color.a) {
+        draw_polygon_2d(&q, 4, 0x16, -10.0f);
     }
     TCameraCtrl::restore_saved_view();
 }

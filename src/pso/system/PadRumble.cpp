@@ -47,7 +47,7 @@ f32 PadRumbleLevel::on_rate() {
     if (level <= 0) {
         return 0.0f;
     }
-    if (level >= 0x80) {
+    if (level >= 128) {
         return 256.0f;
     }
     return 256.0f * level / 128.0f;
@@ -55,13 +55,13 @@ f32 PadRumbleLevel::on_rate() {
 
 f32 PadRumbleLevel::off_rate() {
     s16 level = strength;
-    if (level >= 0x100) {
+    if (level >= 256) {
         return 0.0f;
     }
-    if (level <= 0x80) {
+    if (level <= 128) {
         return 256.0f;
     }
-    return 256.0f * (0x100 - level) / 128.0f;
+    return 256.0f * (256 - level) / 128.0f;
 }
 
 void PadRumbleLevel::clear() {

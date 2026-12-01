@@ -15,6 +15,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/ArrayCount.h"
 
 // The title banner textures: English (title_midashi_texnames_eng/78) and Japanese (title_midashi_texnames/98) name lists and texlists.
 NJS_TEXNAME title_midashi_texnames_eng[2] = { { "f512_midashi_eng", 0, 0 }, { "f512_midashi_eng_b", 0, 0 } };
@@ -62,11 +63,11 @@ TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
     render_direct = 1;
     draw_line_ctrl = NULL;
     off = (title > 11) ? -12 : 0;
-    for (i = 0; i < 8; i++) {
-        rects[i].u0 = (0.0f);
-        rects[i].v0 = (4e+01f) * (f32)(title + off) / 512.0f;
+    for (i = 0; i < ARRAY_COUNT(rects); i++) {
+        rects[i].u0 = 0.0f;
+        rects[i].v0 = 40.0f * (f32)(title + off) / 512.0f;
         rects[i].u1 = 1.0f;
-        rects[i].v1 = (4e+01f) * (f32)(title + off + 1) / 512.0f;
+        rects[i].v1 = 40.0f * (f32)(title + off + 1) / 512.0f;
     }
     draw_line_ctrl = create_draw_line_ctrl(this, 8, 0.0f);
 }
@@ -76,7 +77,7 @@ TAdTitleGC::~TAdTitleGC() {}
 
 
 void TAdTitleGC::run_task() {
-    if (frames < 0xA) {
+    if (frames < 10) {
         frames = frames + 1;
     }
     alpha = alpha + 0xC;
@@ -84,7 +85,7 @@ void TAdTitleGC::run_task() {
         alpha = 0xFF;
     }
     update_title_rects();
-    calc_text_pos(text_pos, get_localized_text_entry(0x13, title));
+    calc_text_pos(text_pos, get_localized_text_entry(19, title));
 }
 
 // Per-rect slide-in factor update_title_rects scales the remaining frames by.
@@ -92,18 +93,18 @@ const f32 title_rect_scale_table[8] = { 1.0f, 0.8f, 0.6f, 0.4f, -1.0f, -0.8f, -0
 
 void TAdTitleGC::update_title_rects() {
     s32 i;
-    for (i = 0; i < 8; i++) {
-        rects[i].x0 = (64.0f) - ((f32)(10 - frames) * ((f32)(10 - frames) * title_rect_scale_table[i]));
-        rects[i].y0 = (43.0f);
-        rects[i].x1 = (512.0f) + rects[i].x0;
-        rects[i].y1 = (4e+01f) + rects[i].y0;
+    for (i = 0; i < ARRAY_COUNT(title_rect_scale_table); i++) {
+        rects[i].x0 = 64.0f - ((f32)(10 - frames) * ((f32)(10 - frames) * title_rect_scale_table[i]));
+        rects[i].y0 = 43.0f;
+        rects[i].x1 = 512.0f + rects[i].x0;
+        rects[i].y1 = 40.0f + rects[i].y0;
     }
 }
 
 #pragma push
 #pragma fp_contract on
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
-    pos[0] = (f32) ((6.2e+02f) - (f32) calc_text_width((char *)text));
+    pos[0] = (f32) (620.0f - (f32) calc_text_width((char *)text));
     pos[1] = 86.0f;
 }
 #pragma pop
@@ -120,11 +121,11 @@ void TAdTitleGC::render() {
         set_depth_buffer_settings_2();
     }
     set_color_blending_mode(0, 8);
-    set_color_blending_mode(1, 0xA);
+    set_color_blending_mode(1, 10);
     draw_title_layer(title, 0x1FFFFFFF);
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
-    draw_title_text(this, text_pos, title, (alpha << 0x18) | 0xFF0000 | 0xFFFF, get_localized_text_entry(0x13, title));
+    draw_title_text(this, text_pos, title, (alpha << 24) | 0xFF0000 | 0xFFFF, get_localized_text_entry(19, title));
     if (render_direct == 0) {
         restore_saved_depth_alpha_state();
     }
@@ -135,8 +136,8 @@ void TAdTitleGC::draw_title_layer(s32 layer, s32 color) {
     begin_screen_draw(1);
     set_texture_list(title_midashi_texlist_current);
     set_draw_texture_and_color(layer > 0xB, color);
-    for (i = 0; i < 8; i++) {
-        draw_textured_quad_at_depth(&rects[i].x0, (-1.0f) / -((113.0f) - (f32)i));
+    for (i = 0; i < ARRAY_COUNT(rects); i++) {
+        draw_textured_quad_at_depth(&rects[i].x0, -1.0f / -(113.0f - (f32)i));
     }
     end_screen_draw();
 }

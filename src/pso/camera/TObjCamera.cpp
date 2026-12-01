@@ -22,6 +22,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -55,7 +56,7 @@ s32 TObjCamera::node_scan_index;
 
 void TObjCamera::play_sound_events() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_events); i++) {
         if (sound_events[i].played == 0 && animation_frame >= sound_events[i].frame) {
             play_sound_effect(sound_events[i].sound_id, &sound_events[i].position, 0, 0);
             sound_events[i].played = 1;
@@ -65,14 +66,14 @@ void TObjCamera::play_sound_events() {
 
 void TObjCamera::reset_sound_events() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_events); i++) {
         sound_events[i].played = 0;
     }
 }
 
 void TObjCamera::init_sound_events() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_events); i++) {
         sound_events[i] = camera_sound_events[i];
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, rotation.y);
@@ -85,7 +86,7 @@ void TObjCamera::init_sound_events() {
 
 void TObjCamera::record_lamp_positions(NJS_OBJECT *node) {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_lamp_node_ids); i++) {
         if (node_scan_index == camera_lamp_node_ids[i]) {
             Vec v = { 0.0f, 0.0f, 0.0f };
             forward_transform_to_view(&v, &camera_lamp_positions[i]);
@@ -138,7 +139,7 @@ void TObjCamera::render() {
         set_model_node_callback(0);
         pop_matrix();
         if (lights_visible != 0) {
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < ARRAY_COUNT(lights); i++) {
                 if (lights[i] != NULL) {
                     lights[i]->copy_position(&camera_lamp_positions[i]);
                 }
@@ -166,14 +167,14 @@ void TObjCamera::run_task() {
         d.z = player->position.z - position.z;
         d.y = 0.0f;
         if (vec_squared_length(&d) <= 14400.0f) {
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < ARRAY_COUNT(lights); i++) {
                 if (lights[i] != NULL) {
                     lights[i]->allow_rendering();
                 }
             }
             lights_visible = 1;
         } else {
-            for (j = 0; j < 8; j++) {
+            for (j = 0; j < ARRAY_COUNT(lights); j++) {
                 if (lights[j] != NULL) {
                     lights[j]->disallow_rendering();
                     lights[j]->queue_child_destruction();
@@ -195,11 +196,11 @@ TObjCamera::TObjCamera(TObject *parent, ObjectSetData *set_data) : TObjMapObject
     animation_step = 0.8f;
     animation_end_frame = get_bml_motion(model_resource, 0)->nbFrame;
     if (is_split_screen()) {
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(lights); i++) {
             lights[i] = NULL;
         }
     } else {
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(lights); i++) {
             lights[i] = new TEffStarLight2D(&position, &params, this);
         }
     }

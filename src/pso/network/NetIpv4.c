@@ -169,7 +169,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
     pkt = alloc_free_entry();
     if (pkt == 0)
     {
-      return -257;
+      return -0x101;
     }
     pkt->fragment_count = 0;
     pkt->total_bytes = total_len;
@@ -386,7 +386,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
     rec = alloc_free_entry();
     if (rec == 0)
     {
-      return -257;
+      return -0x101;
     }
     ip = pkt;
     payload = ip + hlen;
@@ -457,7 +457,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
     rec = alloc_free_entry();
     if (rec == 0)
     {
-      return -257;
+      return -0x101;
     }
     rec->fragment_count = 0;
     rec->total_bytes = len;

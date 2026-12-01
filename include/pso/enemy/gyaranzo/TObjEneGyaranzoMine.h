@@ -20,7 +20,7 @@ public:
     Vec velocity;
     s32 pad_B8;
     s32 yaw;
-    s32 pitch;             // tips from -0x4000 up to 0 while it falls
+    s32 pitch;             // tips from -90 degrees up to 0 while it falls
     NJS_OBJECT *mine_model;
     NJS_TEXLIST *mine_textures;
     s32 state;             // 0 falling, 1 rolling, 2 stopped

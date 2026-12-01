@@ -65,7 +65,7 @@ public:
     s32 pad_5c;
     s32 state_send_wait;
     s32 battle_ctrl_default;  // battle_ctrl_default_value when the duel starts
-    char intro_text[0x200];   // the quest's ba_start text, shown by the intro window
+    char intro_text[512];     // the quest's ba_start text, shown by the intro window
     s8 timed_event_flags[8];  // one per battle_event_second_table entry still to send
     s32 timed_event_state;
     s32 pad_274;

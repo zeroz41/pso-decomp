@@ -7,6 +7,7 @@
 #include "pso/ui/Language.h"
 
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include "pso/system/ArrayCount.h"
 
 const char *chat_sensor_name = "TOChatSensor";
 
@@ -177,7 +178,7 @@ void TOChatSensor::init_params() {
         this->script_label = (s32) this->set_params[0];
     } else {
         this->switch_id = (u16) this->set_params[0];
-        if ((u16) this->switch_id > 0x100U) {
+        if ((u16) this->switch_id > 256U) {
             this->switch_id = 0xFFFF;
         }
     }
@@ -199,7 +200,7 @@ void TOChatSensor::handle_chat_message(char *message) {
         mode = match_mode;
         r = -1;
         if (mode == 0) {
-            r = find_chat_keyword(message, (char (*)[0x20])trigger_text, current_language);
+            r = find_chat_keyword(message, (char (*)[32])trigger_text, current_language);
         } else if (mode == 1) {
             r = 0;
         }
@@ -212,7 +213,7 @@ void TOChatSensor::handle_chat_message(char *message) {
                     }
                     state = 1;
                 }
-            } else if (this->switch_id < 0x100) {
+            } else if (this->switch_id < 256) {
                 pkt.init();
                 pkt.switch_flag_floor = get_current_floor();
                 pkt.switch_flag_num = this->switch_id;
@@ -226,10 +227,10 @@ void TOChatSensor::handle_chat_message(char *message) {
 void TOChatSensor::set_trigger_text(const char *trigger_text) {
     s32 i;
     if (trigger_text != NULL) {
-        strncpy(this->trigger_text, trigger_text, 0x1F);
-        this->trigger_text[0x1F] = 0;
-        for (i = 0; i < 0x20; i++) {
-            if (this->trigger_text[i] == 0xA) {
+        strncpy(this->trigger_text, trigger_text, sizeof(this->trigger_text) - 1);
+        this->trigger_text[sizeof(this->trigger_text) - 1] = 0;
+        for (i = 0; i < ARRAY_COUNT(this->trigger_text); i++) {
+            if (this->trigger_text[i] == '\n') {
                 this->trigger_text[i] = 0;
             }
         }
@@ -268,6 +269,9 @@ void TOChatSensorCapture::create_instance(TObject *parent) {
     }
 }
 
+// Bytes allocated for each captured chat message.
+enum chat_sensor_message_size { CHAT_SENSOR_MESSAGE_SIZE = 256 };
+
 #pragma push
 #pragma opt_common_subs off
 TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
@@ -275,16 +279,16 @@ TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
     s32 i = 0;
     do {
         lifetime[i] = 0;
-        messages[i] = new char[0x100];
+        messages[i] = new char[CHAT_SENSOR_MESSAGE_SIZE];
         memset(messages[i], 0, 4);
         i += 1;
-    } while (i != 4);
+    } while (i != ARRAY_COUNT(messages));
     chat_sensor_capture_instance = this;
 }
 
 #pragma pop
 TOChatSensorCapture::~TOChatSensorCapture() {
-    for (int i = 0; i != 4; i++) delete[] messages[i];
+    for (int i = 0; i != ARRAY_COUNT(messages); i++) delete[] messages[i];
     chat_sensor_capture_instance = 0;
 }
 
@@ -296,32 +300,32 @@ void TOChatSensorCapture::run_task() {
             if (lifetime[i] == 0) memset(messages[i], 0, 4);
         }
         i += 1;
-    } while (i != 4);
+    } while (i != ARRAY_COUNT(messages));
 }
 
 void TOChatSensorCapture::capture_message(u16 client, const char *message) {
-    if (chat_sensor_capture_instance != NULL && client < 4) {
-        strncpy(chat_sensor_capture_instance->messages[client], message, 0x100);
-        chat_sensor_capture_instance->lifetime[client] = 0x78;
+    if (chat_sensor_capture_instance != NULL && client < ARRAY_COUNT(chat_sensor_capture_instance->messages)) {
+        strncpy(chat_sensor_capture_instance->messages[client], message, CHAT_SENSOR_MESSAGE_SIZE);
+        chat_sensor_capture_instance->lifetime[client] = 120;
     }
 }
 
 s32 TOChatSensorCapture::check_keyword(u16 client, const char *keyword) {
-    char buffer[0x20];
+    char buffer[32];
     s32 i;
     s32 c;
-    if (chat_sensor_capture_instance != NULL && client < 4) {
-        strncpy(buffer, keyword, 0x20);
-        for (i = 0; i < 0x20; i++) {
+    if (chat_sensor_capture_instance != NULL && client < ARRAY_COUNT(chat_sensor_capture_instance->messages)) {
+        strncpy(buffer, keyword, sizeof(buffer));
+        for (i = 0; i < ARRAY_COUNT(buffer); i++) {
             c = buffer[i];
             if (c == 0) break;
-            if (c == 10 || c == 11) {
+            if (c == '\n' || c == '\v') {
                 buffer[i] = 0;
                 break;
             }
         }
         if (find_chat_keyword(chat_sensor_capture_instance->messages[client],
-                              (char (*)[0x20])buffer, current_language) > -1) return 1;
+                              (char (*)[32])buffer, current_language) > -1) return 1;
     }
     return 0;
 }

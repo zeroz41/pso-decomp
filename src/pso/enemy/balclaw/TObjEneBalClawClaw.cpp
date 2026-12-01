@@ -39,16 +39,17 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
+#include "pso/object/base/EntityId.h"
 
 
 TObjMotionAction balclaw_claw_actions[7] = {
-    {1, 0, 0xF, 1.0f, 0},
-    {1, 0, 0xF, 1.0f, 1},
-    {2, 0, 0xA, 0.8f, 4},
-    {2, 0, 0xB, 0.7f, 8},
-    {3, 0, 0xC, 0.5f, 0x10},
-    {1, 0, 0xD, 0.7f, 1},
-    {1, 0, 0xE, 0.7f, 1},
+    {MOTION_MODE_LOOP, 0, 15, 1.0f, 0},
+    {MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x8},
+    {MOTION_MODE_ONCE, 0, 12, 0.5f, 0x10},
+    {MOTION_MODE_LOOP, 0, 13, 0.7f, 0x1},
+    {MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1},
 };
 EnemyMoveParams balclaw_claw_movement = {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}};
 CollisionBody bal_claw_claw_collision_body_template = {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};
@@ -105,7 +106,7 @@ void TObjEneBalClawClaw::init() {
     this->hp = this->hpmax;
     this->tp = this->tpmax;
     this->referenceHp = this->hp;
-    this->set_param(0x26);
+    this->set_param(38);
     VecCopy(&this->body_center, &this->position);
     this->body_center.y += 5.0f;
     register_by_id();
@@ -145,7 +146,7 @@ void TObjEneBalClawClaw::run_task() {
     }
     flags = behavior_flags;
     if (flags & 0x20000000) {
-        update_if_active(0xA);
+        update_if_active(10);
     } else if (flags & 0x10000000) {
         update_if_active(9);
     } else {
@@ -174,7 +175,7 @@ void TObjEneBalClawClaw::run_task() {
         body_center.y += hover_height + wobble_offset;
         bodies->offset.y = hover_height + wobble_offset;
         submit_cursor_candidate(this, -1);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         return;
     }
     parent = (TObjBase *)find_entity_by_id(body_id);
@@ -227,13 +228,13 @@ void TObjEneBalClawClaw::update_attack_distance_state() {
     s32 prev;
     TObjChara *chased;
 
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         find_target_in_range(250.0f);
     }
     switch (mode) {
     case 8:
     case 0:
-        if (is_actor_cadence_frame(0x1E)) {
+        if (is_actor_cadence_frame(30)) {
             if (target != NULL) {
                 update_if_active(1);
                 range_band = 2;
@@ -300,7 +301,7 @@ void TObjEneBalClawClaw::update_chase() {
     switch (state) {
     case 0:
         find_target_in_range(250.0f);
-        if (targetId != 0xFFFF) {
+        if (targetId != NO_ENTITY_ID) {
             actorFlags &= 0xFBFFFEFF;
             clear_flags_30();
             state = requested_action = 1;
@@ -427,8 +428,8 @@ void TObjEneBalClawClaw::update_attack() {
             }
         }
         if (action_flags != 4) {
-            timer = 0x5A;
-            update_if_active(0xC);
+            timer = 90;
+            update_if_active(12);
         }
         break;
     }
@@ -595,7 +596,7 @@ void TObjEneBalClawClaw::join_body(u16 body_id) {
     behavior_flags |= 0x20000000;
     actorFlags &= 0xFFFBFFFF;
     target_distance_sq = 100000.0f;
-    update_if_active(0xA);
+    update_if_active(10);
     clear_all_status_effects();
 }
 
@@ -645,7 +646,7 @@ void TObjEneBalClawClaw::attach() {
 void TObjEneBalClawClaw::detach() {
     behavior_flags &= 0xEFFFFFFF;
     clear_actor_flags(0x06040000);
-    next_action = 0xB;
+    next_action = 11;
 }
 
 void TObjEneBalClawClaw::update_drop() {
@@ -697,7 +698,7 @@ void TObjEneBalClawClaw::update_retreat() {
         actorFlags &= ~0x100;
         requested_action = 1;
         state = 1;
-        retreat_timer = 0x78;
+        retreat_timer = 120;
         break;
     case 1:
         if (target == NULL || --retreat_timer <= 0) {

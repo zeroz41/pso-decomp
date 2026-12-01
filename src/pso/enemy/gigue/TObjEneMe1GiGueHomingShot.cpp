@@ -48,10 +48,10 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     {
     Angle3 ang;
     ang.x = 0;
-    ang.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target->x - start->x, target->z - start->z)) + 0x4000;
-    ang.z = 0x4000 - (s32)(RADIANS_TO_ANGLE * atan2_float(target->y - start->y, vec_xz_distance(target, start)));
-    ptcl0 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 0x201, 2);
-    ptcl1 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 0x202, 2);
+    ang.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target->x - start->x, target->z - start->z)) + ANGLE_DEGREES(90);
+    ang.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target->y - start->y, vec_xz_distance(target, start)));
+    ptcl0 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 513, 2);
+    ptcl1 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 514, 2);
     }
     speed = gigue_shot_homing;
     if (xz_distance_squared(target, start) < 22500.0f) {
@@ -104,7 +104,7 @@ void TObjEneMe1GiGueHomingShot::run_task() {
         return;
     case 1:
         timer++;
-        if (timer >= 0x5A) {
+        if (timer >= 90) {
             queue_destruction();
             return;
         }
@@ -133,10 +133,10 @@ void TObjEneMe1GiGueHomingShot::run_task() {
             DirectAttackPayload hit = {1, (f32)gigue_shot_power};
             tgt->receive_direct_attack(src, hit, 0, -1, -1);
             if (double_hit == 1) {
-                hit.kind = 0x12;
+                hit.kind = 18;
                 tgt->receive_direct_attack(src, hit, 0, -1, -1);
             }
-            spawn_particle_effect(&tgt->body_center, 0x8E);
+            spawn_particle_effect(&tgt->body_center, 142);
             if (local_client_id == target_id) {
                 src->apply_hit_shake(tgt);
             }

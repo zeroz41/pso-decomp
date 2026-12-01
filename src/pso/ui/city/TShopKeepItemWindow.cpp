@@ -112,12 +112,12 @@ void TShopKeepItemWindow::rebuild_item_list() {
     if (this->entry_count != 0) {
         set_state(1);
     } else {
-        display_shop_message(0x49, 1);
+        display_shop_message(73, 1);
         set_state(7);
         return;
     }
     if (this->item_list_window == NULL) {
-        this->item_list_window = create_item_list_window(get_shop_text(0x30), 0x40, this->player->get_entity_id());
+        this->item_list_window = create_item_list_window(get_shop_text(0x30), 64, this->player->get_entity_id());
         for (s32 j = 0; j < this->entry_count; j++) {
             this->item_list_window->add_list_entry(this->entries[j].item, j);
         }
@@ -135,7 +135,7 @@ void TShopKeepItemWindow::rebuild_item_list() {
         cur = this->item_list_window->get_cursor_index();
     }
     if (this->help_window == NULL) {
-        this->help_window = new TWindowHelpItem(get_window_layout_position(0x27), this->player->get_entity_id());
+        this->help_window = new TWindowHelpItem(get_window_layout_position(39), this->player->get_entity_id());
         if (this->help_window != NULL && get_active_view_count() > 2) {
             this->help_window->set_scale(0.75f, 0.75f);
         }
@@ -182,7 +182,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
             count = 0;
         }
         if (count == 0) {
-            display_shop_message(0x3C, 1);
+            display_shop_message(60, 1);
             set_state(7);
             return;
         }
@@ -192,7 +192,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     case 2:
     default:
         if (!bank_has_free_row(bank)) {
-            display_shop_message(0x3C, 1);
+            display_shop_message(60, 1);
             set_state(7);
             return;
         }
@@ -200,7 +200,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         break;
     }
     if (count > 1 && this->number_window == NULL) {
-        this->number_window = new TWindowInputNumber(get_window_layout_position(0x2B), 1, count, 1, get_player_entity_id());
+        this->number_window = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
         if (this->number_window != NULL && get_active_view_count() > 2) {
             this->number_window->set_scale(0.75f, 0.75f);
         }
@@ -208,7 +208,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         return;
     }
     if (this->confirm_window == NULL) {
-        this->confirm_window = create_yes_no_window(get_window_layout_position(0x2B), (this->player->get_entity_id()), NULL, NULL);
+        this->confirm_window = create_yes_no_window(get_window_layout_position(43), (this->player->get_entity_id()), NULL, NULL);
         this->confirm_window->set_ready_flag();
         f32 scale = get_scale();
         this->confirm_window->set_position_xy(get_scale(), scale);
@@ -224,7 +224,7 @@ void TShopKeepItemWindow::update_number_input() {
     if ((w != NULL) && w->is_confirmed()) {
         if (this->confirm_window == NULL) {
             entity_id = this->player->get_entity_id();
-            this->confirm_window = create_yes_no_window(get_window_layout_position(0x2B), entity_id, NULL, NULL);
+            this->confirm_window = create_yes_no_window(get_window_layout_position(43), entity_id, NULL, NULL);
             this->confirm_window->set_ready_flag();
             scale = get_scale();
             this->confirm_window->set_position_xy(get_scale(), scale);
@@ -263,7 +263,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
                 set_state(0);
                 return;
             }
-            display_shop_message(0x3C, 1);
+            display_shop_message(60, 1);
             play_sound_effect(0x53F06, 0, 0, 0);
             this->confirm_window->close();
             this->confirm_window = 0;

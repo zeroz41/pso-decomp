@@ -23,7 +23,7 @@ struct TNeedleShoot : public TObject {
     f32 range;     // the shot is destroyed once distance passes it
     f32 distance;  // speed summed each frame
     Vec prev_pos;
-    u16 owner_id;  // get_entity_id(owner), 0xFFFF for none
+    u16 owner_id;  // get_entity_id(owner), NO_ENTITY_ID for none
     u8 _pad36[0x2];
     CollisionBody *contact_body;  // the body check_target_hit hit
     CollisionBody collision_body;  // collider's only body

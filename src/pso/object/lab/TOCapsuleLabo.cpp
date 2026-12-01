@@ -13,6 +13,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_obj_labo_infocapsule_model_names[2] = { "obj_o_labo_infocapsule.gj", NULL };
 const char *bm_obj_labo_infocapsule_motion_names[1] = { NULL };
@@ -85,7 +86,7 @@ void TOCapsuleLabo::render() {
 }
 
 void TOCapsuleLabo::animate() {
-    spin_angle = spin_angle + 0x222;
+    spin_angle = spin_angle + ANGLE_DEGREES(3);
 }
 
 TOCapsuleLabo::~TOCapsuleLabo() {

@@ -440,7 +440,7 @@ void TScene::load_current_floor() {
     const char *ent;
     s32 found;
     FloorMapSelection res;
-    char path[0x2C];
+    char path[44];
     lbl_805D5FF8 = 0;
     map_rel_load_buffer = NULL;
     collision_file_buffer = NULL;
@@ -488,7 +488,7 @@ void TScene::load_current_floor() {
 }
 
 void TScene::load_scene_data(const char *name) {
-    char filename[0x20];
+    char filename[32];
     s32 size;
     void *lobby_buffer;
     void *buffer;
@@ -525,7 +525,7 @@ void TScene::load_scene_data(const char *name) {
 }
 
 void TScene::load_scene_rel_file(const char *name) {
-    char id[0x28];
+    char id[40];
     s32 area;
     s32 size;
     area = get_current_floor_area();
@@ -569,7 +569,7 @@ void TScene::load_scene_rel_file(const char *name) {
 }
 
 void TScene::load_supplementary_t_rel(const char *name) {
-    char id[0x20];
+    char id[32];
     s32 n;
     texture_wave_resource = NULL;
     supplementary_rel_buffer = NULL;
@@ -586,7 +586,7 @@ void TScene::load_supplementary_t_rel(const char *name) {
 }
 
 void TScene::load_map_texture_archive(const char *name) {
-    char filename[0x20];
+    char filename[32];
     s32 area;
     s32 size;
     void *lobby_buffer;
@@ -605,12 +605,12 @@ void TScene::load_map_texture_archive(const char *name) {
         size = get_resource_file_size(filename);
     }
     if (area == AREA_LOBBY) {
-        if ((size > 0) && ((u32) size <= 0x100U)) {
-            lobby_buffer = alloc(0x100);
+        if ((size > 0) && ((u32) size <= 256U)) {
+            lobby_buffer = alloc(256);
             texture_animation_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
-                texture_animation_size_limit = 0x100;
+                texture_animation_size_limit = 256;
             }
         }
     } else if (size > 0) {
@@ -624,7 +624,7 @@ void TScene::load_map_texture_archive(const char *name) {
 }
 
 void TScene::load_floor_bin_file(const char *name) {
-    char filename[0x20];
+    char filename[32];
     s32 size;
     floor_bin_buffer = NULL;
     floor_bin_file_size = 0;
@@ -635,11 +635,11 @@ void TScene::load_floor_bin_file(const char *name) {
     }
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if (size > 0 && (u32)size <= 0x100U) {
-            floor_bin_buffer = alloc(0x100);
+        if (size > 0 && (u32)size <= 256U) {
+            floor_bin_buffer = alloc(256);
             if (floor_bin_buffer != NULL) {
                 read_disc_file(filename, floor_bin_buffer);
-                floor_bin_file_size = 0x100;
+                floor_bin_file_size = 256;
             }
         }
     } else if (size > 0) {
@@ -652,7 +652,7 @@ void TScene::load_floor_bin_file(const char *name) {
 }
 
 void TScene::load_file_to_buffer(const char *name) {
-    char filename[0x20];
+    char filename[32];
     s32 size;
     void *lobby_buffer;
     void *buffer;
@@ -662,12 +662,12 @@ void TScene::load_file_to_buffer(const char *name) {
     replace_file_extension(filename, (char *)name, "i.bin");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32) size <= 0x100U)) {
-            lobby_buffer = alloc(0x100);
+        if ((size > 0) && ((u32) size <= 256U)) {
+            lobby_buffer = alloc(256);
             material_info_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
                 read_disc_file(filename, lobby_buffer);
-                scene_file_buffer_size = 0x100;
+                scene_file_buffer_size = 256;
             }
         }
     } else if (size > 0) {
@@ -722,7 +722,7 @@ void TScene::free_scene_resources() {
     }
     scene_collision_data = NULL;
     scene_material_root = NULL;
-    if (strncmp((const char *)get_player_name_copy_buffer(), current_floor_name, 0x10) == 0) {
+    if (strncmp((const char *)get_player_name_copy_buffer(), current_floor_name, 16) == 0) {
         copy_name("..");
     }
 }
@@ -732,7 +732,7 @@ void load_floor_scene(void) {
     const char *ent;
     s32 found;
     FloorMapSelection res;
-    char path[0x2C];
+    char path[44];
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         release_texture_list(scene_material_root->texlist);
         scene_material_root->texlist = NULL;
@@ -770,7 +770,7 @@ void load_floor_scene(void) {
 }
 
 void load_scene_collision_file(const char *name) {
-    char filename[0x20];
+    char filename[32];
     replace_file_extension(filename, (char *)name, "c.rel");
     if (get_resource_file_size(filename) <= collision_file_size_limit) {
         if (collision_file_buffer != NULL) {
@@ -788,7 +788,7 @@ void load_scene_collision_file(const char *name) {
 }
 
 void load_scene_map_file(const char *name) {
-    char id[0x20];
+    char id[32];
     SceneNameIndex *e;
     scene_material_root = NULL;
     scene_format_index = -1;
@@ -807,7 +807,7 @@ void load_scene_map_file(const char *name) {
 }
 
 void TScene::load_tam_file(const char *name) {
-    char filename[0x20];
+    char filename[32];
     replace_file_extension(filename, (char *)name, ".tam");
     if (get_resource_file_size(filename) <= texture_animation_size_limit) {
         if (texture_animation_buffer != NULL) {
@@ -819,7 +819,7 @@ void TScene::load_tam_file(const char *name) {
 }
 
 void TScene::load_floor_rel_file(const char *name) {
-    char id[0x20];
+    char id[32];
     replace_file_extension(id, (char *)name, "t.rel");
     if (get_resource_file_size(id) <= loaded_floor_rel_file_index) {
         if (supplementary_rel_buffer != NULL) {

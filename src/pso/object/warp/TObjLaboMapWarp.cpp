@@ -80,6 +80,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 city_main_warp_enabled_destinations;
@@ -211,13 +212,13 @@ void update_main_warp_visible_mask(s32 select_type) {
     if (get_episode() == EPISODE_1) {
         city_main_warp_visible_destination_mask |= 1;
         if (is_online() || is_split_screen()) {
-            a = 0x17;
-            b = 0x20;
-            c = 0x2A;
+            a = 23;
+            b = 32;
+            c = 42;
         } else {
-            a = 0x18;
-            b = 0x21;
-            c = 0x30;
+            a = 24;
+            b = 33;
+            c = 48;
         }
         if (get_story_flag(a) != 0) {
             city_main_warp_visible_destination_mask |= 4;
@@ -290,7 +291,7 @@ void TObjCityMainWarp::init_visible_mask() {
     for (i = 4; i < 11; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
-    for (i = 0xF; i < 0x11; i++) {
+    for (i = 15; i < 17; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
 }
@@ -315,7 +316,7 @@ void TObjCityMainWarp::update_warp_flags_from_story() {
     for (i = 0; i < 4; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
-    for (i = 0xF; i < 0x11; i++) {
+    for (i = 15; i < 17; i++) {
         city_main_warp_visible_destination_mask &= ~(1 << i);
     }
 }
@@ -355,10 +356,10 @@ TObjCityMainWarp::TObjCityMainWarp(TObject *parent, ObjectSetData *set_data) : T
     m_name = class_name;
     warp_range = 25.0f;
     frame = 0.0f;
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
         episode1_menu_destinations[i] = 0;
     }
-    for (j = 0; j < 17; j++) {
+    for (j = 0; j < ARRAY_COUNT(episode2_menu_destinations); j++) {
         episode2_menu_destinations[j] = 0;
     }
     if (is_split_screen() == 1) {
@@ -400,28 +401,28 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
         city_main_warp_visible_destination_mask = city_main_warp_enabled_destinations;
     }
     if (get_episode() == EPISODE_1) {
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             episode1_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode1_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode1_menu_destinations[n++] = i;
             }
         }
     } else {
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             episode2_menu_destinations[i] = 0;
         }
         n = 0;
-        for (i = 0; i < 17; i++) {
+        for (i = 0; i < ARRAY_COUNT(episode2_menu_destinations); i++) {
             if (city_main_warp_visible_destination_mask & (1 << i)) {
                 episode2_menu_destinations[n++] = i;
             }
         }
     }
     if (n > 0) {
-        menu_window = create_window_menu(get_window_layout_position(0x32), n, client_id);
+        menu_window = create_window_menu(get_window_layout_position(50), n, client_id);
         if (menu_window != NULL) {
             if (get_episode() == EPISODE_1) {
                 for (j = 0, k = 0; j < 17; j++) {
@@ -435,7 +436,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                     }
                 }
             } else {
-                for (j2 = 0, k2 = 0; j2 < 17; j2++) {
+                for (j2 = 0, k2 = 0; j2 < ARRAY_COUNT(episode2_city_warp_text_ids); j2++) {
                     if (city_main_warp_visible_destination_mask & (1 << j2)) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k2);
@@ -539,8 +540,8 @@ void *TObjCityAreaWarp::create(ObjectSetData *set_data) {
 
 void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
     if (menu_window == NULL) {
-        menu_window = create_window_menu(get_window_layout_position(0x33), 1, client_id);
-        menu_window->add_text_entry(get_localized_text_entry(9, 0x24), 0xA, 0, -1);
+        menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
+        menu_window->add_text_entry(get_localized_text_entry(9, 36), 0xA, 0, -1);
         menu_window->set_flag70_bit10();
         menu_window->disable_input();
         menu_window->calc_window_size();
@@ -598,7 +599,7 @@ void *TObjCityMapWarp::create(ObjectSetData *set_data) {
 
 void TObjCityMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
-        playerPopups[client_id] = create_window_menu(get_window_layout_position(0x33), 1, client_id);
+        playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
         clamp_destination_index();
         playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
         playerPopups[client_id]->set_flag70_bit10();
@@ -695,7 +696,7 @@ void TObjLaboMapWarp::release_static_resource() {
 
 void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
-        playerPopups[client_id] = create_window_menu(get_window_layout_position(0x33), 1, client_id);
+        playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
         clamp_index();
         playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
         playerPopups[client_id]->set_flag70_bit10();

@@ -40,7 +40,7 @@ void TObjNewFloorWin::run_task() {
         }
         break;
     case 1:
-        if (--close_timer == 0x3C) {
+        if (--close_timer == 60) {
             if (window != NULL) {
                 window->close();
                 window = NULL;
@@ -58,14 +58,14 @@ void TObjNewFloorWin::run_task() {
 
 void TObjNewFloorWin::open_window() {
     const NJS_POINT2 *pos;
-    pos = get_window_layout_position(0x3D);
+    pos = get_window_layout_position(61);
     if (client < 0) {
         window = create_window_menu_default(pos, 1);
     } else {
         window = create_window_menu(pos, 1, client);
     }
     if (window != NULL) {
-        sprintf(title, "%s %02d", get_message_text(0x67), get_current_lobby_id());
+        sprintf(title, "%s %02d", get_message_text(103), get_current_lobby_id());
         window->add_text_entry(title, 0, 0);
         window->calc_window_size();
         window->disable_input();

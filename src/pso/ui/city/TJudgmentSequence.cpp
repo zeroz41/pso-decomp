@@ -9,6 +9,7 @@
 #include "pso/ui/city/TShopJudgmentItemWindow.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TJudgmentSequence::slot_flags[4];
 TJudgmentSequence *judgment_sequence_instance;
@@ -28,7 +29,7 @@ void on_judgment_item_window_state_8(TShopWindowBase *window) {
 
 void TJudgmentSequence::on_judgment_cancelled(TShopWindowBase *window) {
     if (window != NULL) {
-        window->send_message(0xD, 1);
+        window->send_message(13, 1);
         window->set_state(4);
     }
 }
@@ -60,7 +61,7 @@ void TJudgmentSequence::setup_counter_camera() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     x = 332.0f;
-    create_message_window(get_window_layout_position(0x2C), &pos);
+    create_message_window(get_window_layout_position(44), &pos);
     send_message(1, 1);
     meseta_window = (TWindowBase *)create_meseta_window(((s32)get_player_entity_id()) & 0xFFFF);
     set_state(2);
@@ -119,14 +120,14 @@ TJudgmentSequence::TJudgmentSequence(TObject *parent, TObjPlayer *player) : TSho
 
 void TJudgmentSequence::release_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TJudgmentSequence::slot_flags); i++) {
         TJudgmentSequence::slot_flags[i] = 0;
     }
 }
 
 void TJudgmentSequence::init_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TJudgmentSequence::slot_flags); i++) {
         TJudgmentSequence::slot_flags[i] = 0;
     }
 }

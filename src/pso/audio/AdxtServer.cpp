@@ -20,6 +20,7 @@
 #include "pso/audio/GcrnaBridge.h"
 #include "pso/audio/CriSvm.h"
 #include "pso/audio/AdxManager.h"
+#include "pso/math/IntLimits.h"
 
 void adxt_trap_entry_update(void *context);
 
@@ -44,7 +45,7 @@ inline void adxt_stat_prep(AdxtPlayer *adxt) {
         adxt_prep_channel_count = n;
         for (i = 0; i < n; i++) {
             adxt_prep_available = adxt->output_rings[i]->interface->get_available(adxt->output_rings[i], 1);
-            if (adxt_prep_available >= 0x40) {
+            if (adxt_prep_available >= 64) {
                 break;
             }
         }
@@ -172,7 +173,7 @@ void adxt_stat_decinfo(AdxtPlayer *adxt) {
             audio_stream_set_notify_callback(input_state, adxt_trap_entry_update, adxt);
         } else {
             if (adxt->stream_file != NULL) {
-                set_adx_stream_end_sector(adxt->stream_file, 0x7FFFFFFF);
+                set_adx_stream_end_sector(adxt->stream_file, S32_MAX);
             }
             input_state->set_notify_sample_count(input_state->get_total_samples());
             input_state->set_notify_bytes(0);
@@ -189,19 +190,19 @@ void adxt_stat_decinfo(AdxtPlayer *adxt) {
         gcrna_bridge_set_pan_id(adxt->rna_handle, pid);
         gcrna_bridge_set_volume(adxt->rna_handle, adxt->output_vol);
         if (adxt->input_state->get_channels() == 1) {
-            if (adxt->out_pan[0] == -0x80) {
+            if (adxt->out_pan[0] == -128) {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, 0);
             } else {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, adxt->out_pan[0]);
             }
         } else {
-            if (adxt->out_pan[0] == -0x80) {
-                gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, -0xF);
+            if (adxt->out_pan[0] == -128) {
+                gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, -15);
             } else {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 0, adxt->out_pan[0]);
             }
-            if (adxt->out_pan[1] == -0x80) {
-                gcrna_bridge_set_channel_pan(adxt->rna_handle, 1, 0xF);
+            if (adxt->out_pan[1] == -128) {
+                gcrna_bridge_set_channel_pan(adxt->rna_handle, 1, 15);
             } else {
                 gcrna_bridge_set_channel_pan(adxt->rna_handle, 1, adxt->out_pan[1]);
             }
@@ -236,8 +237,8 @@ void adxt_trap_end_update(void *context) {
   if (o->sync_mode_flag != 0)
   {
     tlen = 0;
-    ring->interface->get_chunk(ring, 1, 0x7FFFFFFF, &a);
-    ring->interface->get_chunk(ring, 1, 0x7FFFFFFF, &b);
+    ring->interface->get_chunk(ring, 1, S32_MAX, &a);
+    ring->interface->get_chunk(ring, 1, S32_MAX, &b);
     if (adx_parse_packet_header_len(a.data, a.size, &hlen) != 0)
     {
       o->sync_mode_flag = 0;
@@ -300,10 +301,10 @@ void adxt_loop_callback(void *context) {
     s32 loop_start_byte = player->input_state->get_loop_start_byte();
     if (player->loop_flag == 0) {
         player->input_state->set_notify_sample_count(-1);
-        set_adx_stream_end_sector(player->stream_file, 0x7FFFFFFF);
+        set_adx_stream_end_sector(player->stream_file, S32_MAX);
         return;
     }
-    seek_adx_stream_sector(file, loop_start_byte / 2048);
+    seek_adx_stream_sector(file, loop_start_byte / 0x800);
 }
 
 }

@@ -12,6 +12,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TObjEneDellBiter_Eff_Rush::class_name = "TObjEneDellBiter_Eff_Rush";
 const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_TpAbsorb1";
@@ -81,8 +82,8 @@ TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(
     direction.z = cos_table_lookup(angle);
     attack_history = history;
     bodies->shape = 1;
-    Angle3 angles = {0, angle - 0x4000, 0x4000};
-    effect = (TParticleCtrl *)create_particle_controller_with_angles(&position, &angles, 0x210, 0x32, 2);
+    Angle3 angles = {0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90)};
+    effect = (TParticleCtrl *)create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
     effect->clear_active_flag();
 }
 

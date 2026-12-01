@@ -10,7 +10,7 @@ void LoadUnloadSet::shuffle_order() {
     init_order();
     if (order != NULL) {
         for (i = 0; i != count; i++) {
-            j = (u32)((f32)count * (3.0517578e-05f * (f32)rand()));
+            j = (u32)((f32)count * ((1.0f / 32768.0f) * (f32)rand()));
             t = order[i];
             order[i] = order[j];
             order[j] = t;

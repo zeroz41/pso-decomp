@@ -15,6 +15,10 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/quest/challenge/ChallengeCommands.h"
+#include "pso/system/ArrayCount.h"
+
+// 6x7C client_id asking every client to send its challenge records.
+enum challenge_records_request { CHALLENGE_RECORDS_REQUEST_ALL = 0xFFFF };
 
 
 
@@ -25,7 +29,7 @@ void handle_6x9D_set_challenge_dead_flag(G_SetChallengeDeadFlag_6x9D *command) {
     }
     command->bswap();
     idx = command->client_id;
-    if (idx < 0 || idx >= 4) {
+    if (idx < 0 || idx >= ARRAY_COUNT(challenge_mode_state.client_died)) {
         return;
     }
     if (get_player_by_client_id(idx) != NULL) {
@@ -79,7 +83,7 @@ void handle_6x95_set_challenge_time(G_SetChallengeTime_6x95 *command) {
     t = command->time;
     idx = command->client_id;
     r = decode_challenge_time(t);
-    if (idx < 0 || idx >= 4) {
+    if (idx < 0 || idx >= ARRAY_COUNT(challenge_mode_state.client_time_records)) {
         return;
     }
     if (is_challenge_time_invalid(r)) {
@@ -101,7 +105,7 @@ void handle_6x8A_show_challenge_time_records_window(G_ShowChallengeTimeRecordsWi
         return;
     }
     command->bswap();
-    if (command->which < 0 || command->which >= 0x11) {
+    if (command->which < 0 || command->which >= 17) {
         return;
     }
     challenge_task->set_challenge_record_page(command->which);
@@ -125,11 +129,11 @@ void handle_6x7C_set_challenge_records(G_SetChallengeRecords_V3_6x7C *command) {
     if (id == local_client_id) {
         return;
     }
-    if (id == 0xFFFF) {
+    if (id == CHALLENGE_RECORDS_REQUEST_ALL) {
         TLobby::send_challenge_records(challenge_task);
         return;
     }
-    if (id < 0 || id >= 4) {
+    if (id < 0 || id >= ARRAY_COUNT(challenge_mode_state.client_records)) {
         return;
     }
     rec = &challenge_mode_state.client_records[id];
@@ -140,9 +144,9 @@ void handle_6x7C_set_challenge_records(G_SetChallengeRecords_V3_6x7C *command) {
     rec->records = command->records;
 }
 
-void TChallenge::send_6x7c_reset() {
+void TChallenge::send_6x7c_request_all_records() {
     G_SetChallengeRecords_V3_6x7C packet;
-    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = 0xFFFF;
+    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = CHALLENGE_RECORDS_REQUEST_ALL;
     packet.send();
 }
 

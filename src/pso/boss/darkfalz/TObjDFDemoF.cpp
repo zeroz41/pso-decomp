@@ -20,11 +20,12 @@
 #include "pso/render/TextureState.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 
 s32 TObjDFDemoF::bml_model_id_table[3] = {0x0, 0x10, 0x11};
-s32 df_demof_motion_ids[3] = {-1, 0x26, 0x27};
+s32 df_demof_motion_ids[3] = {-1, 38, 39};
 Vec df_demof_camera_position = {-20000.0f, 0.0f, 0.0f};
 Angle3 df_demof_camera_angles = {0, 0, 0};
 CameraPlayback df_demof_camera_playback = {0, 5, 0, 0.0f, 0.5f};
@@ -48,7 +49,7 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
     self = this;
     self->m_name = TObjDFDemoF::name;
     archive = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(TObjDFDemoF::bml_model_id_table); i++) {
         s32 model_index = TObjDFDemoF::bml_model_id_table[i];
         motion_indices = df_demof_motion_ids;
         texture_index = model_index;
@@ -65,7 +66,7 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
     set_scripted_camera_origin(&df_demof_camera_position, &df_demof_camera_position, &df_demof_camera_angles);
     df_demof_camera_playback.play(0x392D);
     play_sound_effect(0x3A802, 0, 0, 0);
-    start_pad_rumble_all(0x20, 0xF);
+    start_pad_rumble_all(0x20, 15);
     this->timer = 0;
 }
 
@@ -103,7 +104,7 @@ void TObjDFDemoF::render() {
             draw_model_motion(models[i], motion, frame);
         }
         i++;
-    } while (i < 3);
+    } while (i < ARRAY_COUNT(textures));
     clear_motion_packed_rotation();
     pop_matrix();
 }

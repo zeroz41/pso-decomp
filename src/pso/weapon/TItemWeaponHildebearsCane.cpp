@@ -6,6 +6,7 @@
 #include "pso/technique/TTecFoie.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponHildebearsCane::emit_marker_effects() {
     Vec pos;
@@ -32,7 +33,7 @@ void TItemWeaponHildebearsCane::update_idle() {
     if (open_state == 3) {
         open_state = 1;
     }
-    if ((open_state == 0) && ((3.0517578e-05f * (f32)rand()) < 0.1f)) {
+    if ((open_state == 0) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
         open_state = 2;
     }
 }
@@ -53,17 +54,17 @@ void TItemWeaponHildebearsCane::update_weapon() {
     state = open_state;
     if (state == 2) {
         angle = open_angle;
-        if (angle < 0x2AAA) {
-            open_angle = angle + 0x888;
-            if (open_angle >= 0x2AAA) {
-                open_angle = 0x2AAA;
+        if (angle < ANGLE_DEGREES(60)) {
+            open_angle = angle + ANGLE_DEGREES(12);
+            if (open_angle >= ANGLE_DEGREES(60)) {
+                open_angle = ANGLE_DEGREES(60);
                 open_state = 3;
             }
         }
     } else if (state == 1) {
         angle = open_angle;
         if (angle > 0) {
-            open_angle = angle - 0x444;
+            open_angle = angle - ANGLE_DEGREES(6);
             if (open_angle <= 0) {
                 open_angle = 0;
                 open_state = 0;
@@ -80,7 +81,7 @@ void TItemWeaponHildebearsCane::on_equipped() {
 TItemWeaponHildebearsCane::~TItemWeaponHildebearsCane() {}
 
 TItemWeaponHildebearsCane::TItemWeaponHildebearsCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
     open_angle = 0;
     open_state = 0;
     set_technique_roll_range(10);

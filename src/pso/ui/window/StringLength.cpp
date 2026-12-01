@@ -4,5 +4,5 @@
 #include "pso/ui/window/BoundedStrlen.h"
 
 s32 measure_string_len(const char *str) {
-    return bounded_strlen(str, (u32)0x100);
+    return bounded_strlen(str, (u32)256);
 }

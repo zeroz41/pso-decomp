@@ -5,6 +5,7 @@
 #include "pso/network/NetStackTypes.h"
 #include "pso/network/netcfg.h"
 #include "pso/network/NetIpv6Route.h"
+#include "pso/system/ArrayCount.h"
 
 /* Inline the helpers below; this applies to the rest of the file. */
 #pragma dont_inline off
@@ -33,7 +34,7 @@ s16 buffer_pool_init(void) {
         out->buf = cursor;
         tmp = *step;
         cursor += (u16)tmp;
-        out->free_segs = 8;
+        out->free_segs = ARRAY_COUNT(out->segs);
         out->free_bytes = *step;
         out->segs[0].owner = -1;
         out->segs[0].offset = 0;
@@ -87,6 +88,7 @@ s16 buffer_pool_free(NetBufferRef *self)
     if (entry > network_buffer_pool_state.count) {
         return -1;
     }
+    /* Also lets seg 8 through, one past the end of segs[]. */
     if (seg > 8) {
         return -1;
     }
@@ -99,7 +101,7 @@ s16 buffer_pool_free(NetBufferRef *self)
     ent->free_segs++;
     ent->free_bytes += ent->segs[seg].len;
     /* Merge the freed segment with free neighbours below it. */
-    if (seg == 7 || ent->segs[seg + 1].owner != -1) {
+    if (seg == ARRAY_COUNT(ent->segs) - 1 || ent->segs[seg + 1].owner != -1) {
         pos = seg;
     } else {
         pos = seg + 1;
@@ -140,8 +142,8 @@ s16 buffer_pool_alloc(NetBufferRef *ref, int size, s16 owner) {
         ref->data = p;
         return 0;
     }
-    if (size < 0x400) {
-        size = 0x400;
+    if (size < 1024) {
+        size = 1024;
     }
     pool = &network_buffer_pool_state;
     e = pool->ents;
@@ -149,12 +151,12 @@ s16 buffer_pool_alloc(NetBufferRef *ref, int size, s16 owner) {
         if (e->free_segs == 0 || size > e->free_bytes) {
             continue;
         }
-        for (j = 0; j < 8; j++) {
+        for (j = 0; j < ARRAY_COUNT(e->segs); j++) {
             if (e->segs[j].owner != 0 && e->segs[j].owner == -1 && e->segs[j].len >= (u16)size) {
                 ref->handle = (i << 24) + (j << 16);
                 ref->kind = 2;
                 e->segs[j].owner = owner;
-                if (j + 1 < 8 && e->segs[j].len - (u16)size != 0 && e->segs[j + 1].owner == 0) {
+                if (j + 1 < ARRAY_COUNT(e->segs) && e->segs[j].len - (u16)size != 0 && e->segs[j + 1].owner == 0) {
                     e->segs[j + 1].offset = e->segs[j].offset + size;
                     e->segs[j + 1].len = e->segs[j].len - size;
                     e->segs[j + 1].owner = -1;

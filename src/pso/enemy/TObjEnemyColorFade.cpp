@@ -10,7 +10,7 @@ s32 TObjEnemyColorFade::has_visible_opacity() {
     return this->value > 0.0f;
 }
 
-void TObjEnemyColorFade::set_flags_and_apply_damage_color() { MaterialColorFade::set_flags_and_apply_damage_color(); set_chunk_blend(8448); }
+void TObjEnemyColorFade::set_flags_and_apply_damage_color() { MaterialColorFade::set_flags_and_apply_damage_color(); set_chunk_blend(0x2100); }
 
 s32 TObjEnemyColorFade::advance_timer(f32 limit) {
     this->value = this->value + this->rate;

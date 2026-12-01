@@ -34,7 +34,7 @@ void TAdSoniclogo::run_task() {
     case 0:
         break;
     case 1:
-        if (++m_wait_frames > 0x3c) {
+        if (++m_wait_frames > 60) {
             TAdSoniclogo::state = 2;
             new TScreenFadeOut(tl_00, TLogo::request_exit);
         }

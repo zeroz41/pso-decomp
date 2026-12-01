@@ -11,11 +11,12 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponSRankCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     NJS_ARGB color;
     desc->scale = 5.0f;
-    desc->spin[2] = 0xC000;
+    desc->spin[2] = ANGLE_DEGREES(270);
     desc->flags |= 0x282;
     // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
 #ifdef __MWERKS__
@@ -38,17 +39,17 @@ void TItemWeaponSRankCard::update_weapon() {
 
 void TItemWeaponSRankCard::create_cane_if_ready(Vec *pos) {
     if (get_attack_stage() == 0) {
-        TItemEffCane::create(tl_05, this, -1, 0x1BD);
+        TItemEffCane::create(tl_05, this, -1, 445);
     }
 }
 
 void TItemWeaponSRankCard::emit_marker_effects() {
     Vec pos;
-    owner->get_anim_node_position(0x30, &pos);
+    owner->get_anim_node_position(48, &pos);
     if (owner->attack_state.get_validated_attack_stage() == 2) {
         fire_shot_at_target(&pos, item_model, 0);
-        fire_shot_at_target(&pos, item_model, 0x1555);
-        fire_shot_at_target(&pos, item_model, -0x1555);
+        fire_shot_at_target(&pos, item_model, ANGLE_DEGREES(30));
+        fire_shot_at_target(&pos, item_model, -ANGLE_DEGREES(30));
     } else {
         fire_shot_at_target(&pos, item_model, 0);
     }
@@ -59,14 +60,14 @@ void TItemWeaponSRankCard::transform_model_node() {
     if (get_model_node_counter() == 0) {
         Vec offset = {0.0f, 0.0f, 0.5f};
         post_translate_matrix(&offset.x);
-        rotate_matrix_x(0, 0x18E3);
+        rotate_matrix_x(0, ANGLE_DEGREES(35));
         if (fan_flags & 1) {
             push_matrix();
-            rotate_matrix_x(0, 0x2AAA);
+            rotate_matrix_x(0, ANGLE_DEGREES(60));
             draw_model();
             pop_matrix();
             push_matrix();
-            rotate_matrix_x(0, -0x2AAA);
+            rotate_matrix_x(0, -ANGLE_DEGREES(60));
             draw_model();
             pop_matrix();
         }

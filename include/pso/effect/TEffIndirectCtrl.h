@@ -35,7 +35,7 @@ struct TEffIndirectRecipe {
 struct TEffIndirectSource {
     u8 header[8];
     s32 texture_id;
-    u8 header_tail[0x14];
+    u8 header_tail[20];
     u8 pixels[0x1000];
 };
 

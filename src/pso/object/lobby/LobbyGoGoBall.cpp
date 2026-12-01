@@ -62,6 +62,8 @@
 #include "pso/render/DebugFont.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 BmlResource *gogo_ball_bml_resource;
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -95,8 +97,8 @@ Vec three_point_goal_team1 = {-500.0f, 20.0f, 0.0f};
 // The lobby GVM texture lists TLanguage::load_lobby_textures loads.
 NJS_TEXLIST *lobby_gvm_texture_handles[9] = {0};
 const NJS_ARGB fish_draw_color[1] = {{0.2f, 0.0f, 0.0f, 0.0f}};
-// spawn_particle_effect_with_rotation takes x/y/z angles (0x8000 = half turn).
-const Angle3 boss3_volopt_init_vec = {0, 0, 0x8000};
+// spawn_particle_effect_with_rotation takes x/y/z angles (ANGLE_DEGREES(180) = half turn).
+const Angle3 boss3_volopt_init_vec = {0, 0, ANGLE_DEGREES(180)};
 
 void close_gogo_ball_timer() { TWindowCtrl::close_timer_window(); }
 void add_gogo_ball_one_point_score(s32 team) {
@@ -174,16 +176,16 @@ void TObjGoGoBall::start_throw(s32 angle) {
         throw_forward_speed = gogo_ball_configuration.throw_forward_speed_alt;
         throw_up_speed = gogo_ball_configuration.throw_up_speed_alt;
     }
-    pad_398[0] = (0.1f);
-    pad_398[1] = (0.1f);
-    velocity.x = (0.0f);
+    pad_398[0] = 0.1f;
+    pad_398[1] = 0.1f;
+    velocity.x = 0.0f;
     velocity.y = throw_up_speed;
     velocity.z = throw_forward_speed;
     throw_speed = vector_length(&velocity);
     rotate_vec_xz(&velocity, &velocity, angle);
     heading = angle;
     VecCopy(&home_position, &velocity);
-    home_position.y = (0.0f);
+    home_position.y = 0.0f;
 }
 
 void TObjGoGoBall::update_goal_checks(u16 id) {
@@ -194,28 +196,28 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
     if (p == NULL) {
         return;
     }
-    if (xyz_distance(&gogo_ball_configuration.team1_goal, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&gogo_ball_configuration.team1_goal, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 2;
         if (scored == 0) {
             add_gogo_ball_one_point_score(1);
             scored = 1;
         }
     }
-    if (xyz_distance(&gogo_ball_configuration.team0_goal, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&gogo_ball_configuration.team0_goal, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 1;
         if (scored == 0) {
             add_gogo_ball_one_point_score(0);
             scored = 1;
         }
     }
-    if (xyz_distance(&three_point_goal_team0, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&three_point_goal_team0, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 0x10;
         if (scored == 0) {
             add_gogo_ball_three_point_score(0);
             scored = 1;
         }
     }
-    if (xyz_distance(&three_point_goal_team1, &position) <= gogo_ball_configuration.goal_radius && (0.0f) == vector_length(&velocity)) {
+    if (xyz_distance(&three_point_goal_team1, &position) <= gogo_ball_configuration.goal_radius && 0.0f == vector_length(&velocity)) {
         gogo_ball_sync_state.goal_flags |= 0x20;
         if (scored == 0) {
             add_gogo_ball_three_point_score(1);
@@ -229,7 +231,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         scored = 0;
     }
     len = vector_length(&velocity);
-    if ((0.0f) == len) {
+    if (0.0f == len) {
         if (resting == 0) {
             rest_count++;
             TWindowCtrl::open(get_entity_id(), "Go!", 0x1B);
@@ -244,8 +246,8 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
     }
     if (actorFlags != 1) {
         actorFlags = 1;
-        ang = 10430.38043493439 * atan2_float(position.x - p->position.x, position.z - p->position.z);
-        if ((0.0f) == len) {
+        ang = RADIANS_TO_ANGLE * atan2_float(position.x - p->position.x, position.z - p->position.z);
+        if (0.0f == len) {
             throw_gogo_ball(&position, ang, (s32)time);
             send_local_player_walk();
         }
@@ -278,15 +280,15 @@ void TObjGoGoBall::run_task() {
     if (time >= gogo_ball_configuration.lifetime) {
         VecCopy(&p, &position);
         p.y += gogo_ball_configuration.radius;
-        spawn_particle_effect_with_flags(&p, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&p, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&p, 69, 0x40);
+        spawn_particle_effect_with_flags(&p, 70, 0x40);
         TWindowCtrl::open(this->get_entity_id(), "Good Bye", 0x1B);
         queue_destruction();
         return;
     }
     update_goal_checks(local_client_id);
     update_best_time();
-    if (position.y <= (-5e+02f)) {
+    if (position.y <= -500.0f) {
         queue_destruction();
     }
     VecCopy(&q, &position);
@@ -338,7 +340,7 @@ void TObjGoGoBall::render() {
         VecCopy(&dir, &prev_position);
     }
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x4000);
+    rotate_matrix_y(0, ANGLE_DEGREES(90));
     matrix_mult_vec(0, &dir, &dir);
     pop_matrices(1);
     saved_model_render_flags = model_render_flags;
@@ -346,14 +348,14 @@ void TObjGoGoBall::render() {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x821;
-    set_chunk_material_override_pair(-1, 0x800);
-    rate = (s32)(182.04445f * (4096.0f * len));
+    set_chunk_material_override_pair(-1, NJD_FST_UA);
+    rate = (s32)(DEGREES_TO_ANGLE * (4096.0f * len));
     if (0.0f != rate) {
         step = rate;
         heading = approach_angle_limited(heading, rotation.y, step);
         roll = approach_angle_limited(roll, rotation.x, step);
     }
-    rotation.x += (s32)(182.04445f * (7.0f * len));
+    rotation.x += (s32)(DEGREES_TO_ANGLE * (7.0f * len));
     push_matrix_from(0);
     translate_matrix_vec3((u8 *)(0), (u8 *)&pos);
     rate = 0.15f * gogo_ball_configuration.radius;
@@ -437,12 +439,12 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     end.z = pos->z + vel->z;
     VecCopy(&dir, vel);
     len = vector_length(&dir);
-    if ((0.0f) != len) {
+    if (0.0f != len) {
         normalize_vector(&dir);
         VecCopy(&a, pos);
-        a.x -= (3.0f) * (dir.x * len);
-        a.y -= (3.0f) * (dir.y * len);
-        a.z -= (3.0f) * (dir.z * len);
+        a.x -= 3.0f * (dir.x * len);
+        a.y -= 3.0f * (dir.y * len);
+        a.z -= 3.0f * (dir.z * len);
     } else {
         return 0;
     }
@@ -458,13 +460,13 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     r.x = vel->x;
     r.y = vel->y;
     r.z = vel->z;
-    d = (2.0f) * vec3_dot(&r, &tri->normal);
+    d = 2.0f * vec3_dot(&r, &tri->normal);
     r.x -= d * nx;
     r.y -= d * ny;
     r.z -= d * nz;
     q.x = px - pos->x;
     q.z = pz - pos->z;
-    q.y = (0.0f);
+    q.y = 0.0f;
     vector_length(&q);
     vel->x = r.x * restitution;
     vel->z = r.z * restitution;
@@ -474,14 +476,14 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     s.x = vel->x;
     s.z = vel->z;
     s.y = throw_up_speed;
-    if (vector_length(&s) < (1.0f) - restitution) {
-        vel->x = (0.0f);
-        vel->y = (0.0f);
-        vel->z = (0.0f);
+    if (vector_length(&s) < 1.0f - restitution) {
+        vel->x = 0.0f;
+        vel->y = 0.0f;
+        vel->z = 0.0f;
     }
     pos->x += vel->x;
     pos->z += vel->z;
-    pos->y = (0.001f) * r.y + py;
+    pos->y = 0.001f * r.y + py;
     return 1;
     }
     return 0;
@@ -539,7 +541,7 @@ void TObjGoGoBall::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, 
     if (scale != NULL) {
         scale_current_matrix(&scale->x);
     }
-    rotate_matrix_x(0, -0x4000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(90));
     sprite.p.x = -5.0f;
     sprite.p.y = 0.0f;
     sprite.p.z = 0.0f;
@@ -616,9 +618,9 @@ void TGoGoBallGame::run_task() {
     r = (s32)fabs_float((f32)(m - this->beat));
     if (r == 1 || r == 999) {
         gogo_ball_sync_state.applied = 1;
-        idx = m % 10;
-        if (idx >= 10) {
-            idx = 9;
+        idx = m % ARRAY_COUNT(gogo_ball_configs);
+        if (idx >= ARRAY_COUNT(gogo_ball_configs)) {
+            idx = ARRAY_COUNT(gogo_ball_configs) - 1;
         } else if (idx < 0) {
             idx = 0;
         }
@@ -677,7 +679,7 @@ void free_lobby_textures() {
     gogo_ball_sync_state.angle = 0;
     delete gogo_ball_bml_resource;
     gogo_ball_bml_resource = NULL;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_gvm_texture_handles); i++) {
         free_if_valid(lobby_gvm_texture_handles[i]);
         lobby_gvm_texture_handles[i] = NULL;
     }
@@ -731,8 +733,8 @@ TGoGoBallRocket::~TGoGoBallRocket() {
 void TGoGoBallRocket::run_task() {
     s32 state;
     if (this->counter++ >= limit) {
-        spawn_particle_effect_with_flags(&pos, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&pos, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&pos, 69, 0x40);
+        spawn_particle_effect_with_flags(&pos, 70, 0x40);
         queue_destruction();
         return;
     }
@@ -758,21 +760,21 @@ void TGoGoBallRocket::run_task() {
         if (effect == NULL) {
             Angle3 init = boss3_volopt_init_vec;
             if (gogo_ball_configuration.ball_type != 6) {
-                effect = spawn_particle_effect_with_rotation(&pos, &init, 0xC0, 2);
+                effect = spawn_particle_effect_with_rotation(&pos, &init, 192, 2);
             }
         }
         if (timer++ >= 1000) {
             queue_destruction();
             return;
         }
-        this->rot += 0x16C;
-        if (timer <= 0x14) {
+        this->rot += ANGLE_DEGREES(2);
+        if (timer <= 20) {
             Vec v;
             VecCopy(&v, &pos);
-            v.y += (18.0f);
-            spawn_particle_effect(&v, 0x1DB);
+            v.y += 18.0f;
+            spawn_particle_effect(&v, 475);
         }
-        pos.y = (0.001f) * (f32)(timer * timer) + pos.y;
+        pos.y = 0.001f * (f32)(timer * timer) + pos.y;
         if (effect != NULL) {
             ((TParticleCtrl *)effect)->set_position(&pos);
         }
@@ -833,10 +835,10 @@ void TGoGoBallGoal::update_effects() {
         }
     } else if (gogo_ball_configuration.ball_type == 6) {
         (this->goal_frames)++;
-        if (this->goal_frames % 5 == 0 && this->goal_frames <= 0x1E) {
+        if (this->goal_frames % 5 == 0 && this->goal_frames <= 30) {
             VecCopy(&v6, &this->pos);
             v6.y += 7.0f;
-            spawn_particle_effect_with_flags(&v6, 0x20D, 0x40);
+            spawn_particle_effect_with_flags(&v6, 525, 0x40);
             play_sound_effect(0x4001A82E, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
         }
     } else if (gogo_ball_configuration.ball_type == 2) {
@@ -846,8 +848,8 @@ void TGoGoBallGoal::update_effects() {
                 TCameraCtrl::set_shake_preset(2);
                 VecCopy(&v2a, &this->pos);
                 v2a.y += 7.0f;
-                spawn_particle_effect_with_flags(&v2a, 0x45, 0x40);
-                spawn_particle_effect_with_flags(&v2a, 0x189, 0x40);
+                spawn_particle_effect_with_flags(&v2a, 69, 0x40);
+                spawn_particle_effect_with_flags(&v2a, 393, 0x40);
                 play_sound_effect(0x4001C112, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
             }
         } else {
@@ -855,25 +857,25 @@ void TGoGoBallGoal::update_effects() {
                 TCameraCtrl::set_shake_preset(2);
                 VecCopy(&v2b, &this->pos);
                 v2b.y += 7.0f;
-                spawn_particle_effect_with_flags(&v2b, 0x45, 0x40);
-                spawn_particle_effect_with_flags(&v2b, 0x189, 0x40);
+                spawn_particle_effect_with_flags(&v2b, 69, 0x40);
+                spawn_particle_effect_with_flags(&v2b, 393, 0x40);
                 play_sound_effect(0x4001C112, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
             }
         }
     } else if (gogo_ball_configuration.ball_type != 0) {
         (this->goal_frames)++;
         if (this->team0 != 0) {
-            if (this->goal_frames % 5 == 0 && this->goal_frames <= 0x32) {
+            if (this->goal_frames % 5 == 0 && this->goal_frames <= 50) {
                 VecCopy(&vda, &this->pos);
                 vda.y += 7.0f;
-                spawn_particle_effect_with_flags(&vda, 0x20E, 0x40);
+                spawn_particle_effect_with_flags(&vda, 526, 0x40);
                 new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         } else {
-            if (this->goal_frames % 5 == 0 && this->goal_frames <= 0x32) {
+            if (this->goal_frames % 5 == 0 && this->goal_frames <= 50) {
                 VecCopy(&vdb, &this->pos);
                 vdb.y += 7.0f;
-                spawn_particle_effect_with_flags(&vdb, 0x20F, 0x40);
+                spawn_particle_effect_with_flags(&vdb, 527, 0x40);
                 new TTimedSoundEffect(&this->pos, 5, 0x4002A90C, 0, tl_05);
             }
         }
@@ -909,12 +911,12 @@ void TGoGoBallGoal::run_task() {
 void TGoGoBallGoal::render() {
     NJS_OBJECT *bml_model;
     if (this->active != 0) {
-        this->flap_angle = (this->flap_angle + 0x38E);
-        if ((s32) this->flap_angle >= 0x4000) {
-            this->flap_angle = 0x4000;
+        this->flap_angle = (this->flap_angle + ANGLE_DEGREES(5));
+        if ((s32) this->flap_angle >= ANGLE_DEGREES(90)) {
+            this->flap_angle = ANGLE_DEGREES(90);
         }
     } else {
-        this->flap_angle = (this->flap_angle - 0x38E);
+        this->flap_angle = (this->flap_angle - ANGLE_DEGREES(5));
         if ((s32) this->flap_angle <= 0) {
             this->flap_angle = 0;
         }
@@ -934,7 +936,7 @@ void TGoGoBallGoal::render() {
         pop_matrix();
         push_matrix();
         rotate_matrix_z(0, this->flap_angle);
-        rotate_matrix_y(0, 0x8000);
+        rotate_matrix_y(0, ANGLE_DEGREES(180));
         ::draw_ginja_model(bml_model->child->sibling->model);
         pop_matrix();
         push_matrix();

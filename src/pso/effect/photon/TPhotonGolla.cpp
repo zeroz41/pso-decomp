@@ -28,6 +28,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 // The original emits code in reverse definition order.
 #pragma defer_codegen on
@@ -119,7 +120,7 @@ TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBlastSummon() {
             VecCopy(&pos, &owner_object->position);
         }
         pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 3, &pos, 0x96, 0.5f);
+        new TPhotonMagicSquare(this, 3, &pos, 150, 0.5f);
         spawn_photon_blast_attachment_effects(2);
         play_cue_stream_file("goula2.adx");
     } else {
@@ -140,7 +141,7 @@ void TPhotonGolla::run_task() {
     s32 now;
     TObjCollidable *owner_object;
     frame = frame + 1;
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
         frame = 0;
         owner_object = find_entity_by_id(owner_id);
@@ -148,7 +149,7 @@ void TPhotonGolla::run_task() {
             VecCopy(&pos, &owner_object->position);
         }
         pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 3, &pos, 0xFA, 0.5f);
+        new TPhotonMagicSquare(this, 3, &pos, 250, 0.5f);
     }
     if ((50.0f == (f32)frame) && (requested_action == 1)) {
         begin_photon_summon_camera(5);
@@ -160,15 +161,15 @@ void TPhotonGolla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
-    if (frame == 0x50) {
+    if (frame == 80) {
         VecCopy(&beam_origin, &attachments[2].pos);
-        spawn_particle_effect(&beam_origin, 0x133);
+        spawn_particle_effect(&beam_origin, 307);
         spawn_concentrate();
     }
     now = frame;
-    if ((now == 0x56) || (now == 0x5C) || (now == 0x62) || (now == 0x68) || (now == 0x6E) || (now == 0x74)) {
+    if ((now == 86) || (now == 92) || (now == 98) || (now == 104) || (now == 110) || (now == 116)) {
         spawn_concentrate();
     }
     if (visible != 0) {
@@ -191,7 +192,7 @@ void TPhotonGolla::render() {
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x200820;
         set_motion_packed_rotation();
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_constant_material(&material_color);
         draw();
         clear_motion_packed_rotation();
@@ -238,13 +239,13 @@ void TPhotonGolla::collect_hit_targets() {
                     forward.z = 1.0f;
                     push_matrix_from(identity_matrix);
                     if (owner_object != NULL) {
-                        rotate_matrix_y(0, owner_object->rotation.y + 0x1555);
+                        rotate_matrix_y(0, owner_object->rotation.y + ANGLE_DEGREES(30));
                     }
                     rotate_vector_by_matrix(0, &forward, &left);
                     pop_matrices(1);
                     push_matrix_from(identity_matrix);
                     if (owner_object != NULL) {
-                        rotate_matrix_y(0, owner_object->rotation.y - 0x1555);
+                        rotate_matrix_y(0, owner_object->rotation.y - ANGLE_DEGREES(30));
                     }
                     rotate_vector_by_matrix(0, &forward, &right);
                     pop_matrices(1);
@@ -295,7 +296,7 @@ void TPhotonGolla::spawn_concentrate() {
     subtract_vector(&direction, &beam_origin);
     normalize_vector(&direction);
 
-    angle = (u32)(360.0f * (3.0517578e-05f * (f32)rand()) + 1.0f);
+    angle = (u32)(360.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f);
     PhotonConcentrateParams params = photon_golla_concentrate_packet;
     params.origin.x = beam_origin.x;
     params.origin.y = beam_origin.y;

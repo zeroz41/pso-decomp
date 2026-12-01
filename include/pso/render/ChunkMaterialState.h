@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
 extern "C" {
-void set_chunk_material_override_pair(s32 first, s32 second);
+void set_chunk_material_override_pair(s32 strip_flags_and_mask, s32 strip_flags_or_mask);
 // Sets up the matrix stack of depth entries in the locked cache, its first entry the identity.
 void init_matrix_stack(void *buffer, s32 depth);
 }

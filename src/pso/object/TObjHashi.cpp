@@ -23,6 +23,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no
@@ -77,20 +78,20 @@ BmlResource *TObjHashiVersus2::bml_resource;
 static s32 handle_6x78_entries[12];
 
 void start_handle_6x78_entry(u16 index) {
-    if (index < 12) {
+    if (index < ARRAY_COUNT(handle_6x78_entries)) {
         handle_6x78_entries[index] = 300;
     }
 }
 
 s32 get_handle_6x78_entry(u16 index) {
-    if (index >= 12) {
+    if (index >= ARRAY_COUNT(handle_6x78_entries)) {
         return 0;
     }
     return handle_6x78_entries[index];
 }
 
 void set_handle_6x78_entry(u16 index, s32 value) {
-    if (index < 12) {
+    if (index < ARRAY_COUNT(handle_6x78_entries)) {
         handle_6x78_entries[index] = value;
     }
 }

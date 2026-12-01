@@ -280,7 +280,7 @@ void init_game_systems(void) {
     OSSetArenaLo(hi);
     texture_state_buffer = (GinjaTextureState *)xmalloc(0x4560);
     texture_surface_buffer = (GinjaSurfaceState *)xmalloc(0x73A0);
-    init_texture_tables(texture_state_buffer, 0x2E4, texture_surface_buffer, 0x2E4);
+    init_texture_tables(texture_state_buffer, 740, texture_surface_buffer, 740);
     init_light_globals(0, 0);
     set_model_render_flags(0x100000);
     resource_decompress_buffer = (u8 *)xmalloc(0x80000);
@@ -288,8 +288,8 @@ void init_game_systems(void) {
     anim_model_matrix_array = (Mtx34 *)xmalloc(0x14A0);
     init_chunk_draw((ChunkCachedVertex *)resource_decompress_buffer, 0x2000);
     set_frame_update_callback(poll_input_devices_frame);
-    player_matrix_stack_buffer = xmalloc(0x600);
-    init_matrix_stack(player_matrix_stack_buffer, 0x20);
+    player_matrix_stack_buffer = xmalloc(1536);
+    init_matrix_stack(player_matrix_stack_buffer, 32);
     set_matrix_identity(0);
     init_pad_slots_and_read(0, 0, 0);
     enable_display_copy_filter();
@@ -297,9 +297,9 @@ void init_game_systems(void) {
     init_pad_state();
     set_shape_vertex_buffer((u32 *)motion_blend_buffer);
     keyboard_input_buffer = (DebugTextRecord *)xmalloc(0x1000);
-    init_debug_text_buffer(keyboard_input_buffer, 0x80, 0x800);
+    init_debug_text_buffer(keyboard_input_buffer, 128, 2048);
     set_debug_text_color(-1);
-    set_debug_text_scale(0xC);
+    set_debug_text_scale(12);
     init_gx_lighting_defaults();
     install_depth_alpha_state();
     alloc_buffer();

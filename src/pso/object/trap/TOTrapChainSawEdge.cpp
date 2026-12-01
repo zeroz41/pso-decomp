@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
 #include "pso/object/trap/TOTrapAncient02R.h"
@@ -58,6 +59,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -132,10 +134,10 @@ void TOTrapChainSaw::load_shared_resource() {
     NJS_OBJECT *root;
     p = new BmlResource(5, &bm_obj_jungle_nokogiri_resource_descriptor, 0, 0, NULL);
     jungle_nokogiri_resource = p;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai2m_light_nodes); i++) {
         chain_saw_sekigai2m_light_nodes[i] = NULL;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai4m_light_nodes); i++) {
         chain_saw_sekigai4m_light_nodes[i] = NULL;
     }
     if (p != NULL) {
@@ -162,10 +164,10 @@ void TOTrapChainSaw::unload_static_data() {
         delete jungle_nokogiri_resource;
         jungle_nokogiri_resource = NULL;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai2m_light_nodes); i++) {
         chain_saw_sekigai2m_light_nodes[i] = NULL;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai4m_light_nodes); i++) {
         chain_saw_sekigai4m_light_nodes[i] = NULL;
     }
 }
@@ -350,7 +352,7 @@ void TOTrapChainSaw::check_player_contact() {
 
 s32 TOTrapChainSaw::consume_counter(TObjPlayer *player) {
     s32 i = player->get_entity_id();
-    if (i >= 0 && i < 4) {
+    if (i >= 0 && i < ARRAY_COUNT(hit_cooldown)) {
         if (hit_cooldown[i] > 0) {
             hit_cooldown[i] = hit_cooldown[i] - 1;
             return 1;
@@ -361,7 +363,7 @@ s32 TOTrapChainSaw::consume_counter(TObjPlayer *player) {
 
 void TOTrapChainSaw::set_hit_cooldown_for_player(TObjPlayer *player) {
     s32 i = player->get_entity_id();
-    if (i >= 0 && i < 4) {
+    if (i >= 0 && i < ARRAY_COUNT(hit_cooldown)) {
         hit_cooldown[i] = 150;
     }
 }
@@ -561,7 +563,7 @@ void TOTrapChainSawKey::select_model() {
 void TOTrapChainSawKey::hit_player(TObjPlayer *) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
-    cmd.header.client_id = 0xFFFF;
+    cmd.header.client_id = NO_ENTITY_ID;
     cmd.unused1 = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();
@@ -618,13 +620,13 @@ void TOTrapChainSawKey::update_run() {  }
 
 void TOTrapChainSawKey::draw_node_callback(NJS_OBJECT *object) {
     s32 i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai2m_light_nodes); i++) {
         if (object == chain_saw_sekigai2m_light_nodes[i]) {
             begin_effect_render();
             return;
         }
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai4m_light_nodes); i++) {
         if (object == chain_saw_sekigai4m_light_nodes[i]) {
             begin_effect_render();
             return;

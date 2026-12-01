@@ -34,8 +34,8 @@ typedef struct BbaState {
 } BbaState;
 
 static BbaState bba_state;
-static u8 exi_dma_buffer[0x600];
-static u8 exi_dma_write_buffer[0xC00];
+static u8 exi_dma_buffer[1536];
+static u8 exi_dma_write_buffer[3072];
 
 void bba_send_dma_done(s32 chan, OSContext *ctx);
 
@@ -195,8 +195,8 @@ static inline u32 bba_calc_response(u32 val) {
     u8 c3;
     u8 i[4];
     u8 devid[2];
-    memcpy(i, &val, 4);
-    memcpy(devid, &bba_device_id, 2);
+    memcpy(i, &val, sizeof(i));
+    memcpy(devid, &bba_device_id, sizeof(devid));
     c0 = (i[0] + i[1] * 0xC1 + 0x18 + bba_revision_id) ^ (i[3] * i[2] + 0x90);
     c1 = (i[1] + i[2] + 0x90) ^ (i[0] + (c0 - 0xC1));
     c2 = (i[2] + 0xC8) ^ (c0 + ((devid[0] + bba_revision_id * 0x23) ^ 0x19));
@@ -548,7 +548,7 @@ s32 init_bba_exi_adapter(s32 nego_mode) {
         OSRestoreInterrupts(level);
     }
     exi_send_started_flag = 0;
-    memset(&bba_state.rx_count, 0, 0x24);
+    memset(&bba_state.rx_count, 0, 36);
     exi_accepted_types = 0;
     exi_accepted_type_count = 0;
     exi_receive_alloc_callback = NULL;
@@ -596,8 +596,8 @@ void exi_start_send_dma(s32 chan, OSContext *ctx) {
     u8 pad[4];
     s32 cmd;
     if (EXILock(0, 2, exi_start_send_dma) != 0) {
-        if (exi_send_size < 0x3C) {
-            exi_send_size = 0x3C;
+        if (exi_send_size < 60) {
+            exi_send_size = 60;
         }
         exi_send_dma_length = exi_send_size & ~0x1F;
         exi_send_tail_length = exi_send_size - exi_send_dma_length;
@@ -640,11 +640,11 @@ void bba_send_dma_done(s32 chan, OSContext *ctx) {
 }
 
 void copy_6_byte_config(void *out) {
-    memcpy(out, exi_mac_address, 6);
+    memcpy(out, exi_mac_address, sizeof(exi_mac_address));
 }
 
 void copy_mac_address(void *address) {
-    memcpy(exi_mac_address, address, 6);
+    memcpy(exi_mac_address, address, sizeof(exi_mac_address));
 }
 
 /* Lays out the receive ring (boundary, write and read pages at page 1, the high boundary at page 0x0F; the page

@@ -58,7 +58,7 @@ inline QuestDownloadCachedNameNode *find_cached_name(char *buf, s16 len, QuestDo
 }
 
 void relocate_name_record(s32 id) {
-    char buf[0x50];
+    char buf[80];
     s32 unused[3];
     s16 page;
     int page_wide;
@@ -126,10 +126,10 @@ void relocate_name_record(s32 id) {
     invalidate_entries_by_id(id);
 }
 
-// Id of a name-cache record: its 0x400-byte page in bits 12 and up, its offset in the page below.
+// Id of a name-cache record: its 1024-byte page in bits 12 and up, its offset in the page below.
 inline s32 get_name_record_id(QuestDownloadNameCacheImage *cache, void *rec) {
     s32 off = (u8 *)rec - (u8 *)cache;
-    return ((off / 1024) << 12) | (off % 1024);
+    return ((off / NAME_CACHE_PAGE_SIZE) << 12) | (off % NAME_CACHE_PAGE_SIZE);
 }
 
 s32 lookup_name_entry(char *name, s16 name_len, QuestNameLookupResult *out) {
@@ -431,7 +431,7 @@ inline s32 read_name_image_bytes(s32 handle, u8 *image, s32 length) {
 // Keep the fixed cache-image read distinct from its byte-count adapter; their
 // native inline lifetimes also determine the rebuild name-buffer offset.
 inline s32 read_cached_name_image(s32 handle, u8 *image) {
-    return read_name_image_bytes(handle, image, 0x2000);
+    return read_name_image_bytes(handle, image, NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE);
 }
 #pragma pop
 
@@ -447,7 +447,7 @@ inline s32 read_cached_name_image(s32 handle, u8 *image) {
 s32 load_name_cache_image(void) {
     // Keep the decoded name at the retail stack offset.
     union {
-        char name[0x50];
+        char name[80];
         f64 alignment;
     } scratch;
     u8 *pageStart;
@@ -463,11 +463,11 @@ s32 load_name_cache_image(void) {
     }
     s32 readCount = (s32)read_cached_name_image(
             quest_download_file_handle, reinterpret_cast<u8 *>(&name_cache_image));
-    if (readCount != 0x2000) {
+    if (readCount != NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE) {
         return -1;
     }
     pageStart = reinterpret_cast<u8 *>(&name_cache_image);
-    for (page = 0; page < 8; page++, pageStart += 0x400) {
+    for (page = 0; page < NAME_CACHE_PAGE_COUNT; page++, pageStart += NAME_CACHE_PAGE_SIZE) {
         for (record = pageStart;
              (u16)(record[0] + (record[1] << 8)) != 0;
              record += (u16)(record[0] + (record[1] << 8))) {
@@ -488,7 +488,7 @@ s32 load_name_cache_image(void) {
         }
         if (name_cache_page_index == page) {
             name_cache_pool_cursor = record;
-            name_cache_pool_end = pageStart + 0x400;
+            name_cache_pool_end = pageStart + NAME_CACHE_PAGE_SIZE;
         }
     }
     return 0;
@@ -506,7 +506,7 @@ u8 *get_buffer_ptr(s32 id) {
 #pragma opt_common_subs off
 
 void rotate_cache_page(void) {
-    char name[0x50];
+    char name[80];
 
     size_t cacheAddress = (size_t)&name_cache_image;
     u8 *cacheBytes = reinterpret_cast<u8 *>(cacheAddress);
@@ -517,9 +517,9 @@ void rotate_cache_page(void) {
 
     *name_cache_pool_cursor++ = 0;
     *name_cache_pool_cursor++ = 0;
-    name_cache_page_index = (name_cache_page_index + 1) % 8;
-    name_cache_pool_cursor = cacheBytes + name_cache_page_index * 0x400;
-    name_cache_pool_end = name_cache_pool_cursor + 0x400;
+    name_cache_page_index = (name_cache_page_index + 1) % NAME_CACHE_PAGE_COUNT;
+    name_cache_pool_cursor = cacheBytes + name_cache_page_index * NAME_CACHE_PAGE_SIZE;
+    name_cache_pool_end = name_cache_pool_cursor + NAME_CACHE_PAGE_SIZE;
     for (record = name_cache_pool_cursor;
          (u16)(record[0] + (record[1] << 8)) != 0;
          record += (u16)(record[0] + (record[1] << 8))) {
@@ -544,7 +544,7 @@ void rotate_cache_page(void) {
 void save_name_cache(void) {
     if (name_cache_dirty != 0) {
         if (seek_or_reopen(0x1400) != -1) {
-            aram_write_stub(quest_download_file_handle, name_cache_image.pages, 0x2000);
+            aram_write_stub(quest_download_file_handle, name_cache_image.pages, sizeof(name_cache_image.pages));
         }
     }
 }
@@ -567,15 +567,15 @@ void __VIRetraceHandler(void) {
     if (load_name_cache_image() == -1) {
         u8 *bytes = reinterpret_cast<u8 *>(cacheAddress);
         u8 *page = bytes;
-        for (s32 i = 0; i < 8; i++) {
+        for (s32 i = 0; i < NAME_CACHE_PAGE_COUNT; i++) {
             page[1] = 0;
             page[0] = 0;
-            page += 0x400;
+            page += NAME_CACHE_PAGE_SIZE;
         }
         name_cache_page_index = 0;
         name_cache_pool_cursor = bytes;
         // Rewind the completed page walk to the end of the first append page.
-        name_cache_pool_end = page -= sizeof(name_cache_image) - 0x400;
+        name_cache_pool_end = page -= sizeof(name_cache_image) - NAME_CACHE_PAGE_SIZE;
     }
     name_cache_dirty = 0;
 }

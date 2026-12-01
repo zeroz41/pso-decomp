@@ -110,7 +110,7 @@ void DelDepthMotion::draw_model_part() {
             actor->draw();
             return;
         }
-        if (current_motion < 0xA) {
+        if (current_motion < 10) {
             set_texture_list(texture);
             set_motion_packed_rotation();
             draw_model_motion(model, animation, frame);

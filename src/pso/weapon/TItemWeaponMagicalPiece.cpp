@@ -14,9 +14,9 @@ void TItemWeaponMagicalPiece::emit_marker_effects() {
     Vec pos;
     CapturedTargetList *st;
     get_joint_position(2, &pos);
-    spawn_particle_effect(&pos, 0x1BE);
+    spawn_particle_effect(&pos, 446);
     get_joint_position(3, &pos);
-    spawn_particle_effect(&pos, 0x1BE);
+    spawn_particle_effect(&pos, 446);
     get_joint_position(0, &pos);
     if (owner->is_status_subsystem_ready() == 2) {
         if (is_identified() == 1) {
@@ -38,7 +38,7 @@ void TItemWeaponMagicalPiece::emit_marker_effects() {
 }
 
 TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 
 

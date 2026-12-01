@@ -10,6 +10,7 @@
 #include "dolphin/os.h"
 #include "dolphin/os/OSReset.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -60,7 +61,7 @@ typedef struct ModemResponseState {
     s32 result;
     s32 fifo_count;
     s32 length;
-    u8 buf[0x80];
+    u8 buf[128];
 } ModemResponseState;
 
 typedef struct ModemConnectModeNames {
@@ -337,10 +338,10 @@ void parse_modem_command_response(void) {
 
     end = modem_command_response_state.buf + modem_command_response_state.length;
 
-    for (line = modem_command_response_state.buf; *line == 13 || *line == 10; line++) {
+    for (line = modem_command_response_state.buf; *line == '\r' || *line == '\n'; line++) {
     }
     for (p = modem_command_response_state.buf; p < end; p++) {
-        if (*p != 13 || line >= p) {
+        if (*p != '\r' || line >= p) {
             continue;
         }
         len = p - line;
@@ -406,7 +407,7 @@ void parse_modem_command_response(void) {
                 modem_command_response_state.result = 7;
             }
         }
-        for (line = p; *line == 13 || *line == 10; line++) {
+        for (line = p; *line == '\r' || *line == '\n'; line++) {
         }
         if (line >= end) {
             line = NULL;
@@ -451,9 +452,9 @@ s32 modem_wait_ok_or_error(void) {
             } else {
                 error_index = 0;
             }
-            if (c == 0x4F) { // 'O'
+            if (c == 'O') {
                 saw_o = 1;
-            } else if (saw_o == 1 && c == 0x4B) { // 'K'
+            } else if (saw_o == 1 && c == 'K') {
                 return 1;
             } else {
                 saw_o = 0;
@@ -598,7 +599,7 @@ s32 MDMATCommand(char *cmd) {
     if (memcmp(cmd, "AT", 2) != 0) {
         return -8;
     }
-    for (i = 0; i < 22; i++) {
+    for (i = 0; i < ARRAY_COUNT(modem_exi_ptr_table); i++) {
         if (memcmp(cmd + 2, modem_exi_ptr_table[i], strlen(modem_exi_ptr_table[i])) == 0) {
             return -8;
         }
@@ -887,7 +888,7 @@ static char modem_pulse_dial_prefix[5] = "ATDP";
 static char modem_pulse_ratio_alt_command[7] = "AT&P2\r";
 
 s32 MDMDial(const char *number, s32 mode, void (*callback)(s32 result)) {
-    char buf[0x40];
+    char buf[64];
     s32 result;
 
     memset(&modem_connection_info, 0, sizeof(modem_connection_info));
@@ -928,7 +929,7 @@ void ModemSetFwt(s32 value) {
 }
 
 s32 MDMConnectMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     s32 result;
     ModemConnectModeNames names = {{"", "V90", "V34", "V32B", "V22B", ""}};
     if (mode <= 0 || mode >= 5) {
@@ -942,10 +943,10 @@ s32 MDMConnectMode(s32 mode) {
 }
 
 s32 MDMErrorCorrectMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     s32 result;
     ModemErrorCorrectModeNames names = {{"", "3", "4", "0"}};
-    if (mode <= 0 || mode > 3) {
+    if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
         return -2;
     }
     strcpy(buf, "AT+ES=");
@@ -956,10 +957,10 @@ s32 MDMErrorCorrectMode(s32 mode) {
 }
 
 s32 MDMCompressMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     s32 result;
     ModemCompressModeNames names = {{"", "2", "1", "0", "3"}};
-    if (mode <= 0 || mode > 4) {
+    if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
         return -2;
     }
     strcpy(buf, "AT%C");
@@ -977,10 +978,10 @@ s32 copy_default_and_get_state(ModemConnectionInfo *out) {
 }
 
 s32 MDMWaitToneMode(s32 mode) {
-    char buf[0x80];
+    char buf[128];
     ModemWaitToneModeNames names = {{"", "3", "4"}};
     s32 result;
-    if (mode <= 0 || mode > 2) {
+    if (mode <= 0 || mode > ARRAY_COUNT(names.name) - 1) {
         return -2;
     }
     strcpy(buf, "ATX");

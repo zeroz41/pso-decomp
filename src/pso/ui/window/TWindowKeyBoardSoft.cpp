@@ -35,6 +35,7 @@
 #include "pso/network/client_id.h"
 #include "pso/render/ColorLineList.h"
 #include "pso/system/TLanguage.h"
+#include "pso/system/ArrayCount.h"
 
 
 WindowDescriptor soft_keyboard_window_and_action_data = { {307.0f, 161.0f}, 50040.0f, NULL, 0x803 };
@@ -132,7 +133,7 @@ f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
 #pragma push
 #pragma fp_contract on
 s32 TWindowKeyBoardSoft::calc_key_index(s32 col, s32 row) {
-    return col + (row * 0x10);
+    return col + (row * 16);
 }
 #pragma pop
 
@@ -265,7 +266,7 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
         play_sound_effect(0x52D01, 0, 0, 0);
     }
     if (code < 0x20) {
-        if (code < 22) {
+        if (code < ARRAY_COUNT(key_actions)) {
             (m_control->*key_actions[code])();
         }
         return;
@@ -630,7 +631,7 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
         tab_x += (f32)layout->tab_width;
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(soft_keyboard_button_cells); i++) {
         f32 x;
         key = calc_key_index((s32)soft_keyboard_button_cells[i].x, (s32)soft_keyboard_button_cells[i].y);
         color = key == cursor ? 0xFF000000 : 0xFF999999;
@@ -864,7 +865,7 @@ void TWindowKeyBoardSoft::run_task() {
 TWindowKeyBoardSoft::~TWindowKeyBoardSoft() {}
 
 TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 client)
-    : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(0xBA)) {
+    : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(186)) {
     m_name = class_name;
     state_flags = 0;
     layout_page = 0;

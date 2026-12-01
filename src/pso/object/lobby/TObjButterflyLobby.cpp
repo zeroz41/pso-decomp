@@ -22,6 +22,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_butterfly_lobby_model_names[3] = {"lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL};
 const char *bm_butterfly_lobby_motion_names[2] = {"lobby_chou00_bule.njm", NULL};
@@ -39,7 +40,7 @@ void TObjButterflyLobby::draw_butterfly() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, -0x2000);
+    rotate_matrix_x(0, -ANGLE_DEGREES(45));
     if ((s32) appear_state != 3) {
         size = appear_scale;
         scale_matrix(0, size, size, size);
@@ -53,11 +54,11 @@ void TObjButterflyLobby::init_params() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    animation_frame = (0.5f * (3.0517578125e-05f * (f32) rand()));
+    animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
     this->lift = 0.0f;
     this->flight_state = 0;
     this->rising = 0;
-    this->state_timer = 0x1E;
+    this->state_timer = 30;
     this->bob_phase = 0;
 }
 
@@ -99,7 +100,7 @@ void TObjButterflyLobby::update_fade() {
 #pragma push
 #pragma fp_contract on
 
-#define FRND() (3.0517578125e-05f * (f32)rand())
+#define FRND() ((1.0f / 32768.0f) * (f32)rand())
 void TObjButterflyLobby::run_task() {
     f32 base;
     update_fade();

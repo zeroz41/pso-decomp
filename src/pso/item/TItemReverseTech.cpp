@@ -39,6 +39,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TTitleBackground.h"
 #include "pso/ui/TCharSaveSequence.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -90,7 +91,7 @@ void TItemReverseTech::init_scene() {
     reset_controller_input_state();
     clear_resource_load_tasks();
     e = cleanup_callback_table;
-    for (i = 0; i != 7; i++) {
+    for (i = 0; i != ARRAY_COUNT(cleanup_callback_table); i++) {
         fn = e->load;
         e++;
         if (fn != NULL) {
@@ -156,8 +157,8 @@ void TItemReverseTech::load_textures() {
     NJS_TEXLIST *list;
     void *file;
     void *buf;
-    name_buffer = new char[0x1C];
-    strncpy(name_buffer, name, 0x1B);
+    name_buffer = new char[28];
+    strncpy(name_buffer, name, 27);
     e = new NJS_TEXNAME[17];
     texnames = e;
     for (i = 0; i < 17; i++, e++) {

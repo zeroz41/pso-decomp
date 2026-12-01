@@ -20,9 +20,10 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/system/ArrayCount.h"
 
 void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {
-    if (state < 3) {
+    if (state < ARRAY_COUNT(balloon_chats)) {
         u8 *chat = balloon_chats[state];
         if (chat != 0) {
             TWindowCtrl::open_balloon(get_entity_id(), chat, 10, player);
@@ -65,7 +66,7 @@ void TOSymbolchatColli::init_collision_params() {
   memset(&collision_stats, 0, sizeof(collision_stats));
   collision_stats.proportions = position.y / 0.92f;
   set_motion_params(&collision_stats);
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(set_params); i++)
   {
     u32 v = set_params[i];
     u32 hi;
@@ -75,7 +76,7 @@ void TOSymbolchatColli::init_collision_params() {
     if (symbolchat_colli_param_table[i] == 0)
     {
       hi = v >> 16;
-      if (lo < 0x18)
+      if (lo < 24)
       {
         balloon_chats[i] = (u8 *)&symbol_chat_colli_entries[lo].payload;
       }
@@ -90,7 +91,7 @@ void TOSymbolchatColli::init_collision_params() {
     }
     {
       SymbolChatIdPair *h = (SymbolChatIdPair *) (((u8 *) this) + (i * 2));
-      if (hi < 0x100)
+      if (hi < 256)
       {
         h->hi = hi;
       }
@@ -117,7 +118,7 @@ void TOSymbolchatColli::render() {
 void TOSymbolchatColli::run_task() {
     u16 i;
     TObjCollidable *player;
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(player_inside); i++) {
         player = find_entity_by_id(i);
         if (player != NULL && ((TObjChara *)player)->is_locally_controlled()) {
             if (horizontal_distance_squared(&player->position, &position) < radius_sq) {
@@ -150,7 +151,7 @@ void TOSymbolchatColli::load_symbol_chat_data() {
         prs_decompress_buffer(h, symbol_chat_colli_entries);
     }
     safe_free(h);
-    for (i = 0; i < 0x18; i++) {
+    for (i = 0; i < 24; i++) {
         symbol_chat_colli_entries[i].bswap_entry();
     }
     for (i = 0; i < 3; i++) {
@@ -169,7 +170,7 @@ TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) :
     init_collision_body_parts(this, symbolchatcolli_collision_body_parts, 1);
     this->register_object_by_id();
     this->init_collision_params();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_inside); i++) {
         player_inside[i] = 0;
     }
 }

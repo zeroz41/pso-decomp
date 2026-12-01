@@ -8,6 +8,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/vector.h"
 #include "pso/render/DebugFont.h"
+#include "pso/math/AngleUnits.h"
 
 static const Vec default_target_position = {0.0f, 0.0f, 0.0f};
 
@@ -24,12 +25,12 @@ void TCameraDebugView::run_task() {
     s16 stick_y = controller_input_state.controllers[2].stick_y;
     f32 radius;
     if (test_previous_buttons_packed(pad, 0x100)) {
-        debug_printf_at(0xC0014, "PERS = %d", (s32)(0.0054931640625 * fov + 1.0));
+        debug_printf_at(0xC0014, "PERS = %d", (s32)(ANGLE_TO_DEGREES * fov + 1.0));
         if (test_pressed_buttons_packed(pad, 0x20000)) {
-            fov += 0xB6;
+            fov += ANGLE_DEGREES(1);
         }
         if (test_pressed_buttons_packed(pad, 0x10000)) {
-            fov -= 0xB6;
+            fov -= ANGLE_DEGREES(1);
         }
     }
     VecCopy(&focus, &(const Vec &)get_demo_camera_position());

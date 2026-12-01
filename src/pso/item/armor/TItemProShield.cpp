@@ -23,6 +23,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/item_pmt.h"
+#include "pso/system/ArrayCount.h"
 
 // The item file helpers (MallocLoadFilePrc.cpp).
 // The class name and the effect table's file name.
@@ -53,7 +54,7 @@ void TItemProShield::load_data() {
             bswap_32((u32 *)word);
             j += 1;
             word += 1;
-        } while (j < 8);
+        } while (j < ARRAY_COUNT(entry->particle_ids));
         bswap_32((u32 *)&entry->first_delay);
         bswap_32((u32 *)&entry->interval);
         bswap_32((u32 *)&entry->burst_count);
@@ -85,7 +86,7 @@ TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(paren
     dfp_bonus = TItemData::get_dfp_bonus(item);
     evp_bonus = TItemData::get_evp_bonus(item);
     shield_flags = 0;
-    set_attach_joint(0x24);
+    set_attach_joint(36);
     apply_shield_effect_flags();
 }
 
@@ -133,7 +134,7 @@ void TItemProShield::on_equip() {
             }
             break;
         }
-        if ((index >= 0x53U) && (index <= 0x82U)) {
+        if ((index >= 83U) && (index <= 130U)) {
             new TItemEffShieldPulse(effect_objects, get_owner_client(), index);
         }
     }
@@ -197,10 +198,10 @@ void TItemProShield::draw_at_joint(s32 joint) {
 void TItemProShield::render_equipped() {
     NJS_OBJECT *model;
     if (shield_flags & SHIELD_FLAG_TWO_MODELS) {
-        draw_at_joint(0x13);
+        draw_at_joint(19);
         model = item_model;
         item_model = second_model;
-        draw_at_joint(0xA);
+        draw_at_joint(10);
         item_model = model;
         return;
     }
@@ -218,24 +219,24 @@ void TItemProShield::apply_shield_effect_flags() {
         effect_flags.set(0x80);
         break;
     case 49:
-        set_attach_joint(0x3A);
+        set_attach_joint(58);
         effect_flags.set(0x2);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     case 48:
-        set_attach_joint(0x28);
+        set_attach_joint(40);
         break;
     case 42:
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     case 50:
-        set_attach_joint(0x3A);
+        set_attach_joint(58);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     }
-    if ((index == 0x27) || ((index >= 0x33U) && (index <= 0x39U)) || ((index >= 0x53U) && (index <= 0x82U)) ||
-        (index == 0x52)) {
-        set_attach_joint(0x22);
+    if ((index == 39) || ((index >= 51U) && (index <= 57U)) || ((index >= 83U) && (index <= 130U)) ||
+        (index == 82)) {
+        set_attach_joint(34);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
     }
     switch (pmt->model_type) {

@@ -6,36 +6,36 @@
 
 // One record per GAMECUBE_NETINFO section; each field's comment names its key (NAM0=, PN_0=, SA_0=, ...).
 typedef struct NetworkInfoNamedConfig {
-    char name[0x20];
+    char name[32];
     s16 pan, man, sgn, urn;
 } NetworkInfoNamedConfig;
 
 typedef struct NetworkInfoConnectionConfig {
-    char provider_name[0x20];        // PN
-    char login_user[0x80];           // LI
-    char login_password[0x20];       // LP
+    char provider_name[32];          // PN
+    char login_user[128];            // LI
+    char login_password[32];         // LP
     s32 dns_server1;                 // D1
     s32 dns_server2;                 // D2
     s32 it;                          // IT
-    char proxy_server[0x40];         // PXS
+    char proxy_server[64];           // PXS
     u16 proxy_port;                  // PXP
     s16 device_type;                 // AT: 1 modem, 4 broadband
     u8 dial_type;                    // DT: 0 tone, 1 pulse
     u8 pa;                           // PA
     u8 pad112[2];
-    char outside_line_number[0x10];  // OL
-    char od[0x10];                   // OD
-    char phone_numbers[3][0x20];     // T1, T2, T3
+    char outside_line_number[16];    // OL
+    char od[16];                     // OD
+    char phone_numbers[3][32];       // T1, T2, T3
     s16 rc;                          // RC
     s16 ri;                          // RI
-    char modem_command[0x20];        // MI
+    char modem_command[32];          // MI
     u8 ip_set_type;                  // DY: 0 DHCP, 1 PPPoE, otherwise a fixed address
     u8 py;                           // PY
     u8 pad1BA[2];
     s32 ip_address;                  // IP
     s32 subnet_mask;                 // SNM
     s32 default_gateway;             // G1
-    char pc_name[0x40];              // HN
+    char pc_name[64];                // HN
     s32 mt;                          // MT
     s32 mr;                          // MR
 } NetworkInfoConnectionConfig;
@@ -44,29 +44,29 @@ typedef struct NetworkInfoMailConfig {
     u8 sa;                           // SA
     u8 sd;                           // SD
     s16 iv;                          // IV
-    char mail_address[0x40];         // MA
-    char mail_server[0x40];          // MS
-    char pop_server[0x40];           // PS
-    char pop_id[0x20];               // PI
-    char pop_password[0x20];         // PP
-    char mail_name[0x20];            // MN
+    char mail_address[64];           // MA
+    char mail_server[64];            // MS
+    char pop_server[64];             // PS
+    char pop_id[32];                 // PI
+    char pop_password[32];           // PP
+    char mail_name[32];              // MN
 } NetworkInfoMailConfig;
 
 typedef struct NetworkInfoCredentialConfig {
     u8 nm;
     u8 pad01[3];
-    char cni[0x20];
-    char cnp[0x20];
-    char cmi[0x20];
-    char cmp[0x20];
+    char cni[32];
+    char cnp[32];
+    char cmi[32];
+    char cmp[32];
 } NetworkInfoCredentialConfig;
 
 typedef struct NetworkInfoConfigText400 {
-    char s[0x190];
+    char s[400];
 } NetworkInfoConfigText400;
 
 typedef struct NetworkInfoConfigText256 {
-    char s[0x100];
+    char s[256];
 } NetworkInfoConfigText256;
 
 typedef struct NetworkInfoConfig {
@@ -82,7 +82,7 @@ typedef struct NetworkInfoConfig {
     NetworkInfoConfigText256 f[2];
 } NetworkInfoConfig;
 
-struct NetworkInfoCipherBlock { u8 b[0x10]; };
+struct NetworkInfoCipherBlock { u8 b[16]; };
 
 struct NetworkInfoCipherKey { u32 bit; u32 keys[4][4]; };
 

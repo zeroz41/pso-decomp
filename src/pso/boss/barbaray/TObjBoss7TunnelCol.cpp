@@ -49,7 +49,7 @@ Boss2TunnelEffectEntry boss2_tunnel_effect_name_table[5] = {
     {3, boss7_tunnel_kind3_model_indices},
     {4, boss7_tunnel_kind4_model_indices},
 };
-s32 boss2_tunnel_spawn_timer_table[0x1F] = {
+s32 boss2_tunnel_spawn_timer_table[31] = {
     2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 2,
     1, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2, 1, 2, 1,
 };
@@ -253,7 +253,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
     dust_timer--;
     if (dust_timer <= 0) {
         v.x = 200.0f * rand_signed_unit();
-        v.y = 90.0f * (3.0517578125e-05f * (f32)rand()) + 10.0f;
+        v.y = 90.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
         v.z = 600.0f;
         new TObjBoss7Dust(tl_05, &v);
         dust_timer = 30;
@@ -263,7 +263,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
 
 void TObjBoss7Tunnel::init_effect() {
     advance_effect_timer();
-    update_spawn_timer(boss2_tunnel_spawn_timer_table, 0x1F, 0);
+    update_spawn_timer(boss2_tunnel_spawn_timer_table, 31, 0);
     if (boss2_tunnel_state_flags & 0x200) {
         boss2_tunnel_state_flags &= ~0x200;
         phase = 1;
@@ -275,7 +275,7 @@ void TObjBoss7Tunnel::init_effect() {
 void TObjBoss7Tunnel::update_arrival() {
     f32 distance;
     TObject *object;
-    update_spawn_timer(boss2_tunnel_spawn_timer_table_b, 0xA, 1);
+    update_spawn_timer(boss2_tunnel_spawn_timer_table_b, 10, 1);
     if (boss2_tunnel_state_flags & 8) {
         distance = kind4_position.z;
         if (distance < 1.0f) {
@@ -505,7 +505,7 @@ void TObjBoss7TunnelCol::run_task() {  }
 void TObjBoss7TunnelCol::render() {  }
 
 TObjBoss7TunnelNode::TObjBoss7TunnelNode(TObject *parent, s32 kind) : TObject(parent) {
-    model = get_bml_model(boss7_common_bml_resource, kind + 0x11);
+    model = get_bml_model(boss7_common_bml_resource, kind + 17);
     motion = get_bml_motion(boss7_common_bml_resource, kind);
     last_frame = (f32)motion->nbFrame - 1.0f;
     frame = 0.0f;

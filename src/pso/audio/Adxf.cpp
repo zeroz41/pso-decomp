@@ -10,6 +10,7 @@
 #include "pso/audio/AdxStreamRuntime.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/SjRingBuffer.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 lbl_805D75E8;
@@ -21,7 +22,7 @@ u8 *adxf_load_partition_buffer;
 template <typename LastArgument>
 inline void log_adxf_command(s32 cmd, s32 phase, u16 &sequence, AdxfHandle *a, s32 b, LastArgument c) {
     AdxfLogEntry *e;
-    adxf_log_write_index %= 256;
+    adxf_log_write_index %= ARRAY_COUNT(adxf_log_entries);
     e = &adxf_log_entries[adxf_log_write_index];
     if (phase == 0) {
         sequence++;
@@ -47,7 +48,7 @@ void adxf_set_req_rd_sct(AdxfHandle *adxf, s32 nsct) {
 }
 
 inline s32 check_partition_range(s32 partition, s32 file_index) {
-    if (partition < 0 || partition >= 0x100) {
+    if (partition < 0 || partition >= ARRAY_COUNT(afs_archive_toc_table)) {
         adxerr_report("E9040828:'ptid' is range outside.");
         return -3;
     }
@@ -80,7 +81,7 @@ s32 ADXF_GetFnameRangeEx(s32 archive, s32 file_id, char *dest, s32 *mode, s32 *o
         GetAfsFileInfoChunk *c = (GetAfsFileInfoChunk *)&e->first_sector;
         for (i = 0; i < e->entry_count; i++, c++) {
             if (c->id == file_id) {
-                strncpy(dest, e->name, 0x100);
+                strncpy(dest, e->name, sizeof(e->name));
                 *mode = e->dir;
                 *offset = c->off;
                 *size = c->len;
@@ -94,7 +95,7 @@ s32 ADXF_GetFnameRangeEx(s32 archive, s32 file_id, char *dest, s32 *mode, s32 *o
     for (i = 0; i < file_id; i++) {
         sum += arr[i];
     }
-    strncpy(dest, e->name, 0x100);
+    strncpy(dest, e->name, sizeof(e->name));
     *mode = e->dir;
     *offset = sum;
     *size = arr[file_id];
@@ -221,7 +222,7 @@ void adxf_exec_server(void) {
     s32 i;
     s32 position;
     adx_lock();
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(adxf_file_handle_pool); i++) {
         p = &adxf_file_handle_pool[i];
         if (p->used == 1 && p->state == 2) {
             p->state = get_adx_stream_status(p->stream);
@@ -360,7 +361,7 @@ inline s32 read_le32(u8 *p) {
 inline AdxfHandle *find_free_adxf_handle(void) {
     AdxfHandle *r = NULL;
     s32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adxf_file_handle_pool); i++) {
         if (adxf_file_handle_pool[i].used == 0) {
             r = &adxf_file_handle_pool[i];
             break;
@@ -378,14 +379,14 @@ inline AdxfHandle *alloc_adxf_handle(void) {
     s->read_start_sector = 0;
     s->read_sector_count = 0;
     s->sectors_read = 0;
-    s->requested_read_sectors = 0x200;
+    s->requested_read_sectors = 512;
     s->external_buffer = 0;
     s->buffer = 0;
     s->used = 1;
     return s;
 }
 inline s32 open_partition_file(AdxfHandle *s, s32 partition, s32 file_index) {
-    char filename[0x10C];
+    char filename[268];
     s32 c;
     s32 b;
     s32 a;
@@ -408,7 +409,7 @@ inline s32 open_partition_file(AdxfHandle *s, s32 partition, s32 file_index) {
 void ADXF_CloseAll(void) {
     s32 i;
     AdxfHandle *p;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(adxf_file_handle_pool); i++) {
         p = &adxf_file_handle_pool[i];
         if (p->used == 1) {
             ADXF_Close(p);
@@ -419,7 +420,7 @@ void ADXF_CloseAll(void) {
 void ADXF_Close(AdxfHandle *adxf) {
     {
         AdxfLogEntry *e;
-        s32 i = adxf_log_write_index % 256;
+        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
         u16 seq;
         e = &adxf_log_entries[i];
         adxf_log_write_index = i;
@@ -443,7 +444,7 @@ void ADXF_Close(AdxfHandle *adxf) {
         memset(adxf, 0, sizeof(*adxf));
         adx_unlock();
         {
-            s32 i = adxf_log_write_index % 256;
+            s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
             AdxfLogEntry *e = &adxf_log_entries[adxf_log_write_index = i];
             e->type = 3;
             e->phase = 1;
@@ -460,7 +461,7 @@ AdxfHandle *ADXF_OpenAfs(s32 partition, s32 file) {
     AdxfHandle *s;
     {
         AdxfLogEntry *e;
-        s32 i = adxf_log_write_index % 256;
+        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
         u16 seq;
         e = &adxf_log_entries[i];
         adxf_log_write_index = i;
@@ -484,7 +485,7 @@ AdxfHandle *ADXF_OpenAfs(s32 partition, s32 file) {
     }
     adx_unlock();
     {
-        s32 i = adxf_log_write_index % 256;
+        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
         AdxfLogEntry *e = &adxf_log_entries[adxf_log_write_index = i];
         e->type = 2;
         e->phase = 1;
@@ -511,7 +512,7 @@ inline s32 open_named_file(AdxfHandle *s, const void *name, s32 mode) {
     }
     s->stream = h;
     sz = get_adx_stream_size(h);
-    s->sector_count = (sz + 0x7FF) / 2048;
+    s->sector_count = (sz + 0x7FF) / 0x800;
     s->byte_size = sz;
     return 0;
 }
@@ -519,7 +520,7 @@ AdxfHandle *ADXF_Open(const void *name, s32 mode) {
     AdxfHandle *s;
     {
         AdxfLogEntry *e;
-        s32 i = adxf_log_write_index % 256;
+        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
         u16 seq;
         e = &adxf_log_entries[i];
         adxf_log_write_index = i;
@@ -543,7 +544,7 @@ AdxfHandle *ADXF_Open(const void *name, s32 mode) {
     }
     adx_unlock();
     {
-        s32 i = adxf_log_write_index % 256;
+        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
         AdxfLogEntry *e = &adxf_log_entries[adxf_log_write_index = i];
         e->type = 1;
         e->phase = 1;
@@ -558,7 +559,7 @@ AdxfHandle *ADXF_Open(const void *name, s32 mode) {
 
 // adxf_ChkPrmPt (named by its messages): inlined into ADXF_LoadPartitionNw below.
 s32 adxf_chk_prm_pt(s32 ptid, void *ptinfo) {
-    if (ptid < 0 || ptid >= 0x100) {
+    if (ptid < 0 || ptid >= 256) {
         adxerr_report("E9040801:partition ID is range outside.(adxf_ChkPrmPt)");
         return -3;
     }
@@ -617,20 +618,20 @@ s32 ADXF_GetPtStat(s32 id) {
         i = 3;
         e->file_count = (u16)n;
         e->info_size = ADXF_CALC_PTINFO_SIZE(e->file_count);
-        e->first_sector = read_le32(afs_toc_buffer + 8) / 2048;
+        e->first_sector = read_le32(afs_toc_buffer + 8) / 0x800;
     } else {
         i = 1;
     }
-    for (; i < 0x200; i += 2) {
+    for (; i < 512; i += 2) {
         u8 *q = afs_toc_buffer + i * 4;
-        arr[lobby_afs_toc_entry_index++] = (read_le32(q) + 0x7FF) / 2048;
+        arr[lobby_afs_toc_entry_index++] = (read_le32(q) + 0x7FF) / 0x800;
         if (lobby_afs_toc_entry_index >= e->file_count) {
             st = 3;
             adxf_end_partition_load();
             break;
         }
     }
-    if (i >= 0x200) {
+    if (i >= 512) {
         if (ADXF_ReadNw32(lobby_adxf_open_file_handle, 1, afs_toc_buffer) < 0) {
             st = 4;
             adxf_end_partition_load();
@@ -671,10 +672,10 @@ s32 ADXF_LoadPartitionNw(s32 id, const char *name, s32 mode, void *ptinfo) {
     }
     lobby_adxf_current_file_id = id;
     lobby_afs_toc_entry_index = 0;
-    memset(e, 0, 0x118);
+    memset(e, 0, sizeof(*e));
     afs_archive_toc_table[id] = e;
     e->next = NULL;
-    strncpy(e->name, name, 0x100);
+    strncpy(e->name, name, sizeof(e->name));
     e->dir = mode;
     e->fe = 0;
     buf = (u8 *)((uaddr)(adxf_open_file_buffer + 0x20) & ~0x1F);

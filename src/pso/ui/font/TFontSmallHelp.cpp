@@ -44,7 +44,7 @@ void TFontSmallHelp::set_help_text(const char *text_source) {
         return;
     }
     strncpy(text, text_source, sizeof(text) - 1);
-    text[31] = 0;
+    text[sizeof(text) - 1] = 0;
     text_width = (f32) calc_small_font_text_width(text);
 }
 

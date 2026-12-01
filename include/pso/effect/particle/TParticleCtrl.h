@@ -35,7 +35,7 @@ public:
     void set_position(Vec *pos);
     // Queues the emitter's destruction; nothing when it is NULL.
     static void release(void *emitter);
-    // Who owns the effect; a client id of 0xFFFF leaves it unchanged.
+    // Who owns the effect; a client id of NO_ENTITY_ID leaves it unchanged.
     void set_owner_id(u16 id);
     void set_tint_color(s32 tint);
     void clear_active_flag();
@@ -65,7 +65,7 @@ public:
     // distance, 0x100 tints the children, 0x200 (0x400) attaches the model (looped), 0x800/0x4000 parent them
     // under tl_clipout, 0x2000 marks them active.
     u16 emit_flags;
-    u16 owner_id;                 // 0x2E, 0xFFFF for none
+    u16 owner_id;                 // 0x2E, NO_ENTITY_ID for none
     s32 oneshot;                  // 0x30, 1: destroyed after its first run
     s32 delay;                    // 0x34, frames before the first run
     s32 lifetime;                 // 0x38, frames; 0 runs until released

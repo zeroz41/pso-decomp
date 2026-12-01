@@ -98,7 +98,7 @@ TOFenceAncient01::TOFenceAncient01(TObject *parent, ObjectSetData *set_data) : T
 // the linker keeps this TU's copies for all four fences.
 s32 TOFenceBase::read_trigger_params() {
     switch_id = set_params[0];
-    if (switch_id > 0x100) {
+    if (switch_id > 256) {
         trigger_mode = 0;
     } else if (switch_id < 0) {
         trigger_mode = 1;

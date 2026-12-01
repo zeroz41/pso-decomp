@@ -13,6 +13,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/system/save/McFsGc.h"
 #include "pso/network/NetworkConfig.h"
+#include "pso/system/ArrayCount.h"
 
 extern char default_provider_name_0[];
 extern char default_provider_name_1[];
@@ -24,7 +25,7 @@ extern char isao_provider_name[];
 extern char isao_mail_account_name[];
 
 extern u8 network_info_payload_buffer[];
-extern u8 network_info_trailer_buffer[];
+extern u8 network_info_trailer_buffer[1024];
 extern u8 network_info_trailer_backup[];
 NetworkInfoCardFile *network_config_buffer;
 s32 network_config_mode;
@@ -43,7 +44,7 @@ void update_network_info_load(void) {
     NetworkInfoLoadState *s;
     u32 crc;
     u32 sum;
-    u8 key[0x10];
+    u8 key[16];
     s = &network_info_load_state;
     switch (s->phase) {
     case 3:
@@ -156,8 +157,8 @@ void update_network_info_load(void) {
                         network_info_load_state.result = -32;
                         s->phase = 27;
                     } else {
-                        memcpy(network_info_payload_buffer, network_config_buffer->payload, 0x23B8);
-                        memset(lobby_net_config_buffer, 0, 0x19D4);
+                        memcpy(network_info_payload_buffer, network_config_buffer->payload, sizeof(network_config_buffer->payload));
+                        memset(lobby_net_config_buffer, 0, sizeof(*lobby_net_config_buffer));
                         network_info_load_state.card_result = decode_network_info_payload(key, network_info_payload_buffer, network_config_buffer->payload_size, lobby_net_config_buffer);
                         if (network_info_load_state.card_result != 0) {
                             init_network_config_defaults();
@@ -172,10 +173,10 @@ void update_network_info_load(void) {
                             } else {
                                 lobby_net_config_buffer->cnum = lobby_net_config_buffer->bnum;
                             }
-                            memcpy(network_info_trailer_buffer, network_config_buffer->trailer, 0x400);
+                            memcpy(network_info_trailer_buffer, network_config_buffer->trailer, sizeof(network_config_buffer->trailer));
                             if (get_network_config_backup_mode() == 1) {
-                                memcpy(lobby_net_config_card_base, lobby_net_config_buffer, 0x19D4);
-                                memcpy(network_info_trailer_backup, network_info_trailer_buffer, 0x400);
+                                memcpy(lobby_net_config_card_base, lobby_net_config_buffer, sizeof(*lobby_net_config_buffer));
+                                memcpy(network_info_trailer_backup, network_info_trailer_buffer, sizeof(network_info_trailer_buffer));
                             }
                             network_info_load_state.result = 0;
                             s->phase = 25;
@@ -303,9 +304,9 @@ void update_network_info_exists(void) {
 #pragma optimization_level 2
 void init_network_config_defaults(void) {
     s16 i;
-    memset(lobby_net_config_buffer, 0, 0x19D4);
+    memset(lobby_net_config_buffer, 0, sizeof(*lobby_net_config_buffer));
     lobby_net_config_buffer->cnum = -1;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_net_config_buffer->a); i++) {
         lobby_net_config_buffer->a[i].pan = i;
         lobby_net_config_buffer->a[i].man = -1;
         lobby_net_config_buffer->a[i].sgn = -1;
@@ -356,7 +357,7 @@ void init_network_config_defaults(void) {
         lobby_net_config_buffer->cnum = lobby_net_config_buffer->bnum;
     }
     if (get_network_config_backup_mode() == 1) {
-        memcpy(lobby_net_config_card_base, lobby_net_config_buffer, 0x19D4);
+        memcpy(lobby_net_config_card_base, lobby_net_config_buffer, sizeof(*lobby_net_config_buffer));
     }
 }
 
@@ -509,8 +510,8 @@ u32 crc32_table[256] = {
 
 u8 network_info_payload_buffer[0x23C0];
 NetworkInfoLoadState network_info_load_state;
-u8 network_info_trailer_buffer[0x400];
-u8 network_info_trailer_backup[0x404];
+u8 network_info_trailer_buffer[1024];
+u8 network_info_trailer_backup[1028];
 LAYOUT_ASSERT(NetworkInfoPayloadBufferExtent, sizeof(network_info_payload_buffer) == 0x23C0);
 LAYOUT_ASSERT(NetworkInfoTrailerExtent, sizeof(network_info_trailer_buffer) == 0x400);
 LAYOUT_ASSERT(NetworkInfoTrailerBackupExtent, sizeof(network_info_trailer_backup) == 0x404);

@@ -26,8 +26,8 @@
 
 
 TObjMotionAction moja_action_table[2] = {
-    {1, 0, 0, 0.5f, 1},
-    {1, 0, 1, 0.6f, 1},
+    {MOTION_MODE_LOOP, 0, 0, 0.5f, 0x1},
+    {MOTION_MODE_LOOP, 0, 1, 0.6f, 0x1},
 };
 CollisionBody TObjNpcMoja::collision_body_parts = {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f};
 const char *TObjNpcMoja::name = "TObjNpcMoja";

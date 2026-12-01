@@ -72,7 +72,7 @@ void TOKurage::init() {
     lift = 0.0f;
     state = 0;
     rising = 0;
-    timer = 0x1E;
+    timer = 30;
     bob_phase = 0;
     color.a = 1.0f;
     color.r = 1.0f;
@@ -126,9 +126,9 @@ void TOKurage::run_task() {
         if (rising == 0) {
             Vec dir;
             Vec out;
-            dir.x = 2.0f * (0.0015f * (2.0f * (3.0517578125e-05f * (f32)rand()) - 1.0f));
+            dir.x = 2.0f * (0.0015f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f));
             dir.y = 0.0f;
-            dir.z = 2.0f * (0.0015f * (3.0517578125e-05f * (f32)rand())) + 0.05f;
+            dir.z = 2.0f * (0.0015f * ((1.0f / 32768.0f) * (f32)rand())) + 0.05f;
             push_matrix_from(&identity_matrix);
             rotate_matrix_y(NULL, rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
@@ -144,16 +144,16 @@ void TOKurage::run_task() {
         break;
     case 2:
         if (turn_dir == 0) {
-            rotation.y = (f32)rotation.y + (200.0f * (3.0517578125e-05f * (f32)rand()) + 200.0f);
+            rotation.y = (f32)rotation.y + (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
         } else {
-            rotation.y = (f32)rotation.y - (200.0f * (3.0517578125e-05f * (f32)rand()) + 200.0f);
+            rotation.y = (f32)rotation.y - (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
         }
         if (rising == 0) {
             Vec dir;
             Vec out;
-            dir.x = 2.0f * (0.025f * (2.0f * (3.0517578125e-05f * (f32)rand()) - 1.0f));
+            dir.x = 2.0f * (0.025f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f));
             dir.y = 0.0f;
-            dir.z = 2.0f * (0.025f * (3.0517578125e-05f * (f32)rand())) + 0.05f;
+            dir.z = 2.0f * (0.025f * ((1.0f / 32768.0f) * (f32)rand())) + 0.05f;
             push_matrix_from(&identity_matrix);
             rotate_matrix_y(NULL, rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
@@ -205,41 +205,41 @@ void TOKurage::run_task() {
         switch (state) {
         case 0:
             state = 1;
-            timer = 2.0f * (20.0f * (3.0517578125e-05f * (f32)rand())) + 20.0f;
+            timer = 2.0f * (20.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
             break;
         case 1:
-            if (3.0517578125e-05f * (f32)rand() < 0.5f) {
+            if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                 state = 2;
-                timer = 50.0f * (3.0517578125e-05f * (f32)rand()) + 50.0f;
-                if (3.0517578125e-05f * (f32)rand() < 0.5f) {
+                timer = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 50.0f;
+                if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     turn_dir = 0;
                 } else {
                     turn_dir = 1;
                 }
             } else {
                 state = 0;
-                timer = 30.0f * (3.0517578125e-05f * (f32)rand()) + 30.0f;
+                timer = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) + 30.0f;
             }
             break;
         case 2:
-            if (3.0517578125e-05f * (f32)rand() < 0.4f) {
+            if ((1.0f / 32768.0f) * (f32)rand() < 0.4f) {
                 state = 2;
-                timer = 50.0f * (3.0517578125e-05f * (f32)rand()) + 50.0f;
-                if (3.0517578125e-05f * (f32)rand() < 0.5f) {
+                timer = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 50.0f;
+                if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     turn_dir = 0;
                 } else {
                     turn_dir = 1;
                 }
             } else {
                 state = 1;
-                timer = 2.0f * (30.0f * (3.0517578125e-05f * (f32)rand())) + 30.0f;
+                timer = 2.0f * (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 30.0f;
             }
             break;
         case 3:
             if (turn_dir == 0) {
-                rotation.y = (f32)rotation.y + (200.0f * (3.0517578125e-05f * (f32)rand()) + 200.0f);
+                rotation.y = (f32)rotation.y + (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
             } else {
-                rotation.y = (f32)rotation.y - (200.0f * (3.0517578125e-05f * (f32)rand()) + 200.0f);
+                rotation.y = (f32)rotation.y - (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
             }
             if (rising == 0) {
                 push_matrix_from(&identity_matrix);
@@ -266,7 +266,7 @@ void TOKurage::run_task() {
     check_player_distance();
     update_state();
     update_tilt();
-    bob_phase += (s32)(40.0f * (3.0517578125e-05f * (f32)rand()) + 160.0f);
+    bob_phase += (s32)(40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 160.0f);
 }
 
 void TOKurage::render() {

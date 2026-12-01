@@ -7,6 +7,7 @@
 #include "pso/ui/chat/ChatShortcut.h"
 #include "pso/ui/window/WindowCtrlCallback.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
+#include "pso/object/base/EntityId.h"
 
 struct NJS_POINT2;
 struct PlayerLevelStats;
@@ -46,7 +47,7 @@ struct TWindowCtrl : public TObject {
     TWindowGetComCard *com_card_window;
     TWindowTradeRequest *trade_request;
     TWindowMessageLog *message_log;
-    TWindowCtrlPlayer *players[12];
+    TWindowCtrlPlayer *players[CLIENT_SLOT_COUNT];
     TWindowSimpleStatus *simple_status[3];
     TWindowFukidasi *balloons[4];
     ChatShortcut submission;

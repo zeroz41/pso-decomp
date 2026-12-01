@@ -8,6 +8,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/ArrayCount.h"
 
 // These packet classes were built by an older compiler than TProtocol.cpp. Their copy
 // constructors are the implicit ones, but the game links them as strong definitions from
@@ -51,7 +52,7 @@ public:
 
 void TMenuList<QuestListEntry, 30, 0>::bswap() {
     header.bswap();
-    for (int i = 0; i < 30; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         ((QuestListEntry *)entries[i])->bswap();
     }
 }
@@ -119,7 +120,7 @@ public:
 
 void TMenuList<LobbyListEntry, 16, 0>::bswap() {
     header.bswap();
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         ((LobbyListEntry *)entries[i])->bswap();
     }
 }
@@ -162,7 +163,7 @@ void TRecvDownloadHead::bswap() {
 
 void TPlyJoinGame::bswap() {
     header.bswap();
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < ARRAY_COUNT(variations); i++) {
         for (int j = 0; j < 2; j++) {
             bswap_32(&variations[i][j]);
         }
@@ -208,7 +209,7 @@ TPlyJoinLobbyData::TPlyJoinLobbyData(const TPlyJoinLobbyData &other)
 
 void TPlyStartGame::bswap() {
     header.bswap();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < ARRAY_COUNT(lobby_data); i++) {
         lobby_data[i].bswap();
     }
     extension.bswap();
@@ -255,7 +256,7 @@ public:
 void TMenuList<GameListEntry, 64, 1>::bswap() {
     header.bswap();
     ((GameListEntry *)pad_entries[0])->bswap();
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         ((GameListEntry *)entries[i])->bswap();
     }
 }
@@ -336,7 +337,7 @@ extern "C" u8 __eq__16TPlyGuildCardTagFR16TPlyGuildCardTag(TPlyGuildCardTag *tag
 }
 
 void TPlyCharData::bswap() {
-    for (int i = 0; i < 30; i++) {
+    for (int i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
         m_inventory.m_items[i].bswap();
     }
     m_disp_part2.bswap();

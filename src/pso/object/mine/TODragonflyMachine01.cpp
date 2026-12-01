@@ -20,13 +20,14 @@
 #include "pso/system/SoundEffect.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_fs_obj_mekatombo_model_names[2] = { "fs_obj_mekatombo.gj", NULL };
 const char *bm_fs_obj_mekatombo_motion_names[2] = { "fs_obj_mekatombo.njm", NULL };
 BmlResourceDescriptor bm_fs_obj_mekatombo_resource_descriptor = {
     "bm_fs_obj_mekatombo.bml", bm_fs_obj_mekatombo_model_names, bm_fs_obj_mekatombo_motion_names, 1, 1
 };
-TObjMotionAction dragonfly_machine_motion_actions[1] = { { 1, 0, 0, 1.0f, 0 } };
+TObjMotionAction dragonfly_machine_motion_actions[1] = { { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 } };
 
 const char *TODragonflyMachine01::class_name = "TODragonflyMachine01";
 const NpcAnimationBinding dragonfly_machine_attack_effect_params = {
@@ -41,7 +42,7 @@ void TODragonflyMachine01::update_yaw_animation() {
     f32 choice;
     switch (yaw_animation_state) {
     case 0:
-        choice = 3.0517578e-05f * (f32)rand();
+        choice = (1.0f / 32768.0f) * (f32)rand();
         if (choice <= 0.125f) yaw_animation_state = 1;
         else if (choice <= 0.25f) yaw_animation_state = 2;
         else if (choice <= 0.375f) yaw_animation_state = 3;
@@ -50,16 +51,16 @@ void TODragonflyMachine01::update_yaw_animation() {
         break;
     case 1:
         animation_yaw += 0x97B;
-        if (animation_yaw >= 0x238E) {
-            animation_yaw = 0x238E;
+        if (animation_yaw >= ANGLE_DEGREES(50)) {
+            animation_yaw = ANGLE_DEGREES(50);
             if (++yaw_animation_cycles < 4) yaw_animation_state = 2;
             else yaw_animation_state = 5;
         }
         break;
     case 2:
         animation_yaw -= 0x97B;
-        if (animation_yaw <= -0x238E) {
-            animation_yaw = -0x238E;
+        if (animation_yaw <= -ANGLE_DEGREES(50)) {
+            animation_yaw = -ANGLE_DEGREES(50);
             if (++yaw_animation_cycles < 4) yaw_animation_state = 1;
             else yaw_animation_state = 5;
         }
@@ -183,8 +184,8 @@ TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     model_radius = model->chunk_model->r;
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
-    bob_angle_step = 182.04445f * (360.0f / (30.0f / bob_rate));
-    bob_angle = 182.04445f * (360.0f * (3.0517578e-05f * (f32)rand()));
+    bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
+    bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
     bob_height = 0.1f * (f32)set_params[1] + 1.0f;
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     yaw_animation_state = 0;

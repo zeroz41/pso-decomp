@@ -7,7 +7,7 @@
 
 LscLogCallback log_printf_callback;
 s32 lobby_log_callback_arg;
-u8 log_printf_buffer[0x100];
+u8 log_printf_buffer[256];
 
 void lsc_log_printf(const char *fmt, ...) {
     va_list ap;

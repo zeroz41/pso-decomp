@@ -185,31 +185,31 @@ void TAdTimeSetGC::report_card_status() {
         return;
     }
     if (flags & 4) {
-        change_state(0x11);
+        change_state(17);
         return;
     }
     if (flags & 8) {
-        change_state(0x12);
+        change_state(18);
         return;
     }
     if (flags & 0x10) {
-        change_state(0x13);
+        change_state(19);
         return;
     }
     if (flags & 0x20) {
-        change_state(0x14);
+        change_state(20);
         return;
     }
     if (flags & 0x40) {
         if (state7_message_closed != 0) {
-            change_state(0x14);
+            change_state(20);
             return;
         }
         change_state(5);
         return;
     }
     if (flags & 0x380) {
-        change_state(0x15);
+        change_state(21);
         return;
     }
     if (system_file_loaded == 0 && !(flags & 0x400)) {
@@ -223,7 +223,7 @@ void TAdTimeSetGC::report_card_status() {
     if (flags & 0x400) {
         switch (flags & 0x1800) {
         case 0x800:
-            change_state(0xA);
+            change_state(10);
             return;
         case 0x1800:
             break;
@@ -234,32 +234,32 @@ void TAdTimeSetGC::report_card_status() {
         }
     }
     if (check_capacity() == 0) {
-        change_state(0x17);
+        change_state(23);
         return;
     }
     flags = load_status;
     if (flags & 0x400) {
         if (state12_message_closed != 0) {
-            change_state(0x14);
+            change_state(20);
             return;
         }
-        change_state(0x10);
+        change_state(16);
         return;
     }
     if (flags & 0x800) {
         if (state13_message_closed != 0) {
-            change_state(0x14);
+            change_state(20);
             return;
         }
-        change_state(0xD);
+        change_state(13);
         return;
     }
     if (flags & 0x1000) {
         if (state15_load_ended != 0) {
-            change_state(0x14);
+            change_state(20);
             return;
         }
-        change_state(0xE);
+        change_state(14);
     }
 }
 
@@ -305,14 +305,14 @@ void TAdTimeSetGC::enter_state_4() {
 void TAdTimeSetGC::reset_on_load_complete() {
     if (get_card_load_sequence_state() == 0) {
         skip_apply_options = 0;
-        change_state(0x18);
+        change_state(24);
     }
 }
 
 void TAdTimeSetGC::open_char_select() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(0x1C, 8));
-    close_and_dispatch(text, 1, get_localized_text_entry(0x1C, 0x29), get_localized_text_entry(0x1C, 0x16));
+    strcpy(text, get_localized_text_entry(28, 8));
+    close_and_dispatch(text, 1, get_localized_text_entry(28, 41), get_localized_text_entry(28, 22));
 }
 
 void TAdTimeSetGC::handle_confirm_menu() {
@@ -337,7 +337,7 @@ void TAdTimeSetGC::close_and_next_cancel() {
 void TAdTimeSetGC::update_load_state() {
     if (is_load_complete() != 0) {
         if (TAdPlayerLoadGC::check_card_result_code(0) == 0) {
-            change_state(0x16);
+            change_state(22);
             return;
         }
         change_state(7);
@@ -350,7 +350,7 @@ void TAdTimeSetGC::arm_load_countdown() {
 
 void TAdTimeSetGC::update_load_countdown() {
     if (TAdPlayerLoadGC::check_card_result_code(0) == 0) {
-        change_state(0x16);
+        change_state(22);
         return;
     }
     message_frames--;
@@ -358,7 +358,7 @@ void TAdTimeSetGC::update_load_countdown() {
         message_frames = 0;
     }
     if (!(load_status & 2)) {
-        if (message_frames < 0xF && is_decide_pressed()) {
+        if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -373,7 +373,7 @@ void TAdTimeSetGC::update_load_countdown() {
 
 void TAdTimeSetGC::close_scene() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(0x1C, 9), -1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(28, 9), -1, 0, 0);
 }
 
 void TAdTimeSetGC::run_state_8() {
@@ -392,7 +392,7 @@ void TAdTimeSetGC::update_timer() {
         message_frames = 0;
     }
     if (!(load_status & 2)) {
-        if (message_frames < 0xF && is_decide_pressed()) {
+        if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -406,12 +406,12 @@ void TAdTimeSetGC::update_timer() {
 
 void TAdTimeSetGC::enter_state_10() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(0x1C, 0xA), -1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(28, 10), -1, 0, 0);
 }
 
 void TAdTimeSetGC::advance_when_load_done() {
     if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
-        change_state(0xB);
+        change_state(11);
     }
 }
 
@@ -425,7 +425,7 @@ void TAdTimeSetGC::update_char_timer() {
         message_frames = 0;
     }
     if (!(load_status & 2)) {
-        if (message_frames < 0xF && is_decide_pressed()) {
+        if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -456,7 +456,7 @@ void TAdTimeSetGC::run_state_12() {
         message_frames = 0;
     }
     if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
-        if (message_frames < 0xF && is_decide_pressed()) {
+        if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -482,7 +482,7 @@ void TAdTimeSetGC::update_close_timer() {
         message_frames = 0;
     }
     if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
-        if (message_frames < 0xF && is_decide_pressed()) {
+        if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
@@ -508,7 +508,7 @@ void TAdTimeSetGC::enter_state_14() {
 void TAdTimeSetGC::try_setup() {
     if (TAdSinglePlyChrSelectGC::setup((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == 0) {
         TAdSinglePlyChrSelectGC::set_player_index(0xC);
-        change_state(0xF);
+        change_state(15);
     }
 }
 
@@ -524,7 +524,7 @@ void TAdTimeSetGC::update_close_on_load() {
 
 void TAdTimeSetGC::enter_state_16() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(0x1C, 0xB), 1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(28, 11), 1, 0, 0);
     if (calendar != NULL) {
         calendar->enable_calendar_draw();
     }
@@ -537,18 +537,18 @@ void TAdTimeSetGC::run_state_16() {
     switch (menu_window->get_selected_value()) {
     case 0:
         skip_apply_options = 1;
-        change_state(0x18);
+        change_state(24);
         return;
     case 1:
-        change_state(0xC);
+        change_state(12);
         break;
     }
 }
 
 void TAdTimeSetGC::enter_state_17() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(0x1C, 0x25));
-    close_and_dispatch(text, -2, get_localized_text_entry(0x1C, 0x16), 0);
+    strcpy(text, get_localized_text_entry(28, 37));
+    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
 }
 
 void TAdTimeSetGC::run_states_17_18() {
@@ -563,21 +563,21 @@ void TAdTimeSetGC::run_states_17_18() {
 
 void TAdTimeSetGC::enter_state_18() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(0x1C, 0x27));
-    close_and_dispatch(text, -2, get_localized_text_entry(0x1C, 0x16), 0);
+    strcpy(text, get_localized_text_entry(28, 39));
+    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
 }
 
 void TAdTimeSetGC::enter_state_19() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(0x1C, 0x26));
-    close_and_dispatch(text, -2, get_localized_text_entry(0x1C, 0x16), 0);
+    strcpy(text, get_localized_text_entry(28, 38));
+    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
 }
 
 void TAdTimeSetGC::init_menu_window() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(0x1C, 1));
+    strcpy(text, get_localized_text_entry(28, 1));
     strcat(text, "\n");
-    close_and_dispatch(text, -2, get_localized_text_entry(0x1C, 0x16), 0);
+    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
 }
 
 void TAdTimeSetGC::run_states_19_21() {
@@ -611,23 +611,23 @@ void TAdTimeSetGC::build_selection_summary() {
     create_backgrounds();
     text[0] = 0;
     if (load_status & 0x80) {
-        strcat(text, get_localized_text_entry(0x1C, 0x1D));
+        strcat(text, get_localized_text_entry(28, 29));
         strcat(text, "\n");
     }
     if (load_status & 0x100) {
-        strcat(text, get_localized_text_entry(0x1C, 0x1E));
+        strcat(text, get_localized_text_entry(28, 30));
         strcat(text, "\n");
     }
     if (load_status & 0x200) {
-        strcat(text, get_localized_text_entry(0x1C, 0x1F));
+        strcat(text, get_localized_text_entry(28, 31));
         strcat(text, "\n");
     }
-    close_and_dispatch(text, 1, get_localized_text_entry(0x1C, 0x2A), get_localized_text_entry(0x1C, 0x2B));
+    close_and_dispatch(text, 1, get_localized_text_entry(28, 42), get_localized_text_entry(28, 43));
 }
 
 void TAdTimeSetGC::create_result_bg() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(0x1C, 0x1C), -1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(28, 28), -1, 0, 0);
 }
 
 void TAdTimeSetGC::result_bg_exit_stub() {
@@ -637,24 +637,24 @@ void TAdTimeSetGC::show_confirm_dialog() {
     const char *files;
     s32 flags;
 
-    files = get_localized_text_entry(0x1C, 0x18);
+    files = get_localized_text_entry(28, 24);
     flags = load_status;
     if (!(flags & 0x400)) {
         switch (flags & 0x1800) {
         case 0x1800:
-            files = get_localized_text_entry(0x1C, 0x19);
+            files = get_localized_text_entry(28, 25);
             break;
         case 0x800:
-            files = get_localized_text_entry(0x1C, 0x1A);
+            files = get_localized_text_entry(28, 26);
             break;
         case 0x1000:
-            files = get_localized_text_entry(0x1C, 0x1B);
+            files = get_localized_text_entry(28, 27);
             break;
         }
     }
-    sprintf(text, "%s\n%s\n%s", get_localized_text_entry(0x1C, 0x17), files, get_localized_text_entry(0x1C, 0x14));
+    sprintf(text, "%s\n%s\n%s", get_localized_text_entry(28, 23), files, get_localized_text_entry(28, 20));
     create_backgrounds();
-    close_and_dispatch(text, 1, get_localized_text_entry(0x1C, 0x15), get_localized_text_entry(0x1C, 0x16));
+    close_and_dispatch(text, 1, get_localized_text_entry(28, 21), get_localized_text_entry(28, 22));
 }
 
 void TAdTimeSetGC::run_state_23() {
@@ -664,7 +664,7 @@ void TAdTimeSetGC::run_state_23() {
     switch (menu_window->get_selected_value()) {
     case 0:
         skip_apply_options = 1;
-        change_state(0x18);
+        change_state(24);
         break;
     case 1:
         reset_check_state();
@@ -823,13 +823,13 @@ void TAdTimeSetGC::open_message_choice(const char *text, s32 sel, const char *fi
     }
     entry_text = first_text;
     if (first_text == 0) {
-        entry_text = TWindowSubStatusDisp::get_message_10(0x5B);
+        entry_text = TWindowSubStatusDisp::get_message_10(91);
     }
     if (sel != -2) {
         menu_window->add_text_entry(entry_text, 5, 0);
         entry_text = second_text;
         if (second_text == 0) {
-            entry_text = TWindowSubStatusDisp::get_message_10(0x5C);
+            entry_text = TWindowSubStatusDisp::get_message_10(92);
         }
         menu_window->add_text_entry(entry_text, 5, 1);
     } else {
@@ -849,13 +849,13 @@ void TAdTimeSetGC::open_message_choice_by_entries(s32 entry, s32 sel, s32 first_
     const char *text;
     const char *first_text;
 
-    text = get_localized_text_entry(0x1C, entry);
+    text = get_localized_text_entry(28, entry);
     first_text = 0;
     if (first_entry >= 0) {
-        first_text = get_localized_text_entry(0x1C, first_entry);
+        first_text = get_localized_text_entry(28, first_entry);
     }
     if (second_entry >= 0) {
-        first_text = get_localized_text_entry(0x1C, second_entry);
+        first_text = get_localized_text_entry(28, second_entry);
     }
     open_message_choice(text, sel, first_text, 0);
 }
@@ -921,16 +921,16 @@ s32 TAdTimeSetGC::poll_load_status() {
         case -127:
             return 8;
         case -223:
-            return 0x10;
+            return 16;
         default:
-            return 0x20;
+            return 32;
         }
     } else {
         if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
-            return 0x40;
+            return 64;
         }
         if (is_system_card_file_missing() != 0) {
-            return 0x80;
+            return 128;
         }
         damaged = 0;
         if (is_card_file_missing_b() != 0) {
@@ -949,7 +949,7 @@ s32 TAdTimeSetGC::poll_load_status() {
             }
         }
         if (system_file_check == 1) {
-            return 0x80;
+            return 128;
         }
         if (is_system_card_file_absent() != 0) {
             if (character_file_check == -1) {
@@ -1035,7 +1035,7 @@ T_ATS_DrawCalendar::~T_ATS_DrawCalendar() {
 
 #pragma pool_data off
 void T_ATS_DrawCalendar::render() {
-    char buf[0x24];
+    char buf[36];
     DateStamp date;
     const char *s;
     f32 w;
@@ -1043,19 +1043,19 @@ void T_ATS_DrawCalendar::render() {
 
     if (visible != 0) {
         T_ATS_DrawCalendarPos p = pos;
-        s = get_localized_text_entry(0x1C, 0xC);
+        s = get_localized_text_entry(28, 12);
         draw_menu_font_string_white(s, -(0.5f * (f32)calc_text_width(s) - p.x), p.y);
         p.y += 30.0f;
         getDateStamp(&date);
         wd = date.weekday + 13;
         switch (current_language) {
         case LANGUAGE_JAPANESE:
-            sprintf(buf, "%d/%02d/%02d %s", date.year, date.month, date.day, get_localized_text_entry(0x1C, wd));
+            sprintf(buf, "%d/%02d/%02d %s", date.year, date.month, date.day, get_localized_text_entry(28, wd));
             s = buf;
             w = -0.5f * (f32)calc_text_width(s);
             break;
         default:
-            sprintf(buf, "%02d/%02d/%d %s", date.month, date.day, date.year, get_localized_text_entry(0x1C, wd));
+            sprintf(buf, "%02d/%02d/%d %s", date.month, date.day, date.year, get_localized_text_entry(28, wd));
             s = buf;
             w = -0.5f * (f32)calc_fullwidth_text_width(s);
             break;

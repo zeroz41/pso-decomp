@@ -179,7 +179,7 @@ struct TBoss6Type2 : public TObjEnemy
     Vec previous_lower_contact;
     TBoss6Type2Joint aim_joints[2];  // one per body model
     s32 foot_grounded[2];  // update_footstep_effects: set when a foot comes down (footstep sound), cleared when it lifts
-    u16 possessed_client;  // grab_player's player; 0xFFFF when none
+    u16 possessed_client;  // grab_player's player; NO_ENTITY_ID when none
     u8 pad_55E[0x2];
     // BML entries 0xB and 0xA (cache_fish_params); grab_player puts them on the grabbed player.
     NJS_TEXLIST *grab_texlists[2];

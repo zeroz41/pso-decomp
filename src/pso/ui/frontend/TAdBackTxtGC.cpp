@@ -41,7 +41,7 @@ void TAdBackTxtGC::render() {
         return;
     }
     set_color_blending_mode(0, 8);
-    set_color_blending_mode(1, 0xA);
+    set_color_blending_mode(1, 10);
     draw_character_background_frame(frame / 3, -1);
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
@@ -51,7 +51,7 @@ void TAdBackTxtGC::render() {
 }
 
 void TAdBackTxtGC::run_task() {
-    if (frame >= 0xE) {
+    if (frame >= 14) {
         frame = 0;
         return;
     }

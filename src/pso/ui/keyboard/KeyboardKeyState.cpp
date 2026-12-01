@@ -15,6 +15,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include "pso/system/SiPolling.h"
+#include "pso/system/ArrayCount.h"
 
 KeyboardKeyState hardware_keyboard_state;
 
@@ -31,7 +32,7 @@ void TWindowKeyBoardBase::set_flag62_bit8() { request_flags |= 0x8; }
 s32 KeyboardKeyState::append_char(s8 port_index) {
     s32 err;
     u8 *p;
-    if (raw_count >= 0x7C) {
+    if (raw_count >= 124) {
         return 1;
     }
     err = poll_keyboard_port(port_index, (u8 *)(s32 *)&raw[raw_count]);
@@ -126,7 +127,7 @@ s32 KeyboardKeyState::is_shift_held() {
 
 s32 KeyboardKeyState::has_any_key_pressed() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pressed); i++) {
         if (pressed[i] != 0) {
             return 1;
         }
@@ -159,7 +160,7 @@ void KeyboardKeyState::push_key_to_buffer(u8 key) {
         return;
     }
     count = pending_count;
-    if (count < 8) {
+    if (count < ARRAY_COUNT(pending)) {
         pending_count = count + 1;
         pending[count] = key;
     }
@@ -173,11 +174,11 @@ void KeyboardKeyState::reset_inactive_keys() {
     do {
         if (!is_key_pressed(p->key)) {
             p->key = 0;
-            p->timer = 0x23;
+            p->timer = 35;
         }
         i += 1;
         p += 1;
-    } while (i < 8);
+    } while (i < ARRAY_COUNT(repeat));
 }
 
 void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
@@ -185,7 +186,7 @@ void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
     KeyboardKeyRepeat *q;
     s32 i;
     p = repeat;
-    for (i = 0; i < 8; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(repeat); i++, p++) {
         if (p->key == key) {
             p->timer--;
             if (p->timer <= 0) {
@@ -196,10 +197,10 @@ void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
         }
     }
     q = repeat;
-    for (i = 0; i < 8; i++, q++) {
+    for (i = 0; i < ARRAY_COUNT(repeat); i++, q++) {
         if (q->key == 0) {
             q->key = key;
-            q->timer = 0x23;
+            q->timer = 35;
         }
     }
 }
@@ -239,7 +240,7 @@ void KeyboardKeyState::process_key_reports() {
         return;
     }
     pending_count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(bits); i++) {
         bits[i] = 0;
     }
     for (i = 0; i < raw_count; i++) {
@@ -247,7 +248,7 @@ void KeyboardKeyState::process_key_reports() {
         raw[i] = 0;
     }
     raw_count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pressed); i++) {
         pressed[i] = bits[i];
     }
     reset_inactive_keys();
@@ -257,7 +258,7 @@ void KeyboardKeyState::reset_keys() {
     s32 i;
     reports = 0;
     raw_count = 0;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < ARRAY_COUNT(raw); i++) {
         raw[i] = 0;
     }
 }
@@ -265,14 +266,14 @@ void KeyboardKeyState::reset_keys() {
 void KeyboardKeyState::clear_key_state() {
     s32 i;
     pending_count = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(pending); i++) {
         pending[i] = 0;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(repeat); i++) {
         repeat[i].key = 0;
-        repeat[i].timer = 0x23;
+        repeat[i].timer = 35;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pressed); i++) {
         pressed[i] = 0;
     }
 }

@@ -19,7 +19,7 @@
 // A player as the 6x70 subcommand carries it; create_remote_player_object builds the remote player
 // from it.
 struct PlayerSyncRecord {
-    // An empty record: no client (0xFFFF), every item stack at its maximum count.
+    // An empty record: no client (NO_ENTITY_ID), every item stack at its maximum count.
     PlayerSyncRecord();
 
     u16 client_id;
@@ -40,7 +40,7 @@ struct PlayerSyncRecord {
     MovementHold hold_state;
     u32 area;
     u32 player_flags;
-    u8 technique_levels[0x14];
+    u8 technique_levels[20];
     disp_data_part2 visual;
     player_stats stats;
     // Item `tech`'s m_present[2] holds the technique levels above the cast level, as in TPlyCharData.

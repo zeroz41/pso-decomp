@@ -50,7 +50,7 @@ void TBoss8DragonEffTail::run_task() {
     set_matrix_identity(0);
     rotate_matrix_y(0, -this->rotation.y);
     translate_matrix(0, -this->position.x, -this->position.y, -this->position.z);
-    for (i = 0; i < 0x11; i++) {
+    for (i = 0; i < 17; i++) {
         body = &this->bodies[i];
         VecCopy(&body->center, node);
         matrix_mult_vec(NULL, node++, &body->offset);
@@ -92,12 +92,12 @@ TBoss8DragonEffTail::~TBoss8DragonEffTail() {
 }
 
 TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
-    : TAttackCollider(NULL, dragon, boss8_dragon_eff_tail_init_data, 0x11) {
+    : TAttackCollider(NULL, dragon, boss8_dragon_eff_tail_init_data, 17) {
     CollisionBody *data;
     s32 i;
     data = boss8_dragon_eff_tail_init_data;
     m_name = TBoss8DragonEffTail::name;
-    for (i = 1; i < 0x11; i++) {
+    for (i = 1; i < 17; i++) {
         copy_collision_body(&bodies[i], data);
     }
     this->dragon = dragon;

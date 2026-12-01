@@ -19,6 +19,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -102,7 +104,7 @@ void TTecShot::dispatch_technique_contact(s32) {
 
 TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level) : TTecCircle(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
-    this->params.copy(&technique_param_table[17]);
+    this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
     this->apply_params(&this->params, level);
     copy_technique_target_list(&this->targets, targets);
     play_sound_effect(0x4002A812, &position, 0, 0);
@@ -143,7 +145,7 @@ TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(pa
     s32 i;
     m_timer = 0;
     VecCopy(&m_pos, &chara->body_center);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(revival_particle_table); i++) {
         if (i == 0) {
             Vec v;
             VecCopy(&v, &m_pos);
@@ -158,7 +160,7 @@ TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(pa
 void TTecReverserEff::run_task() {
     m_timer = m_timer + 1;
     if (m_timer == 10) {
-        spawn_particle_effect(&m_pos, 0x38);
+        spawn_particle_effect(&m_pos, 56);
     }
     if (m_timer > 200) {
         queue_destruction();

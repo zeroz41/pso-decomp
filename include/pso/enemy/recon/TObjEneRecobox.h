@@ -57,7 +57,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     f32 get_recon_offset_max();
 
     TObjEnemyColorFade fade;
-    s32 mount_type;               // debug TYPE: 0 NORMAL, 1 BOTTOM (rotated 0x8000), 2 SIDE (0x4000)
+    s32 mount_type;               // debug TYPE: 0 NORMAL, 1 BOTTOM (rotated 180 degrees), 2 SIDE (90 degrees)
     s32 floor_flags;              // flags of the floor under the box (update_floor_probe); 0x4000 = reflective
     Vec floor_point;              // that floor point: the reflection plane of render_trap_model_if_visible
     u8 pad_3F0[0x4];
@@ -68,7 +68,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     s32 live_recons;              // Recons alive now (against recon_max)
     s32 spawned_recons;           // Recons spawned so far (against recon_total)
     u16 live_recon_ids[6];        // entity ids of the live Recons
-    u16 recon_id_slots[30];       // entity ids handed out by alloc_child_id, 0xFFFF free
+    u16 recon_id_slots[30];       // entity ids handed out by alloc_child_id, NO_ENTITY_ID free
     RenderFadeState fades[4];
     f32 recon_offset_max;         // debug "RECON OFFSET MAX(+45.f)": added to each Recon's orbit height
     f32 recon_rotate_rad;         // debug "RECON ROTATE RAD(+50.f)": added to each Recon's orbit radius, >= -30

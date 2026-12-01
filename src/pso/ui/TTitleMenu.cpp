@@ -32,9 +32,10 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/ui/TitleTextures.h"
+#include "pso/math/AngleUnits.h"
 
 void TTitleMenu::draw_record_with_camera(s32 record, s32 camera) {
-    draw_with_camera(get_record(record), camera, 0x20, (-1e+01f));
+    draw_with_camera(get_record(record), camera, 0x20, -10.0f);
 }
 
 
@@ -51,7 +52,7 @@ void TTitleMenu::update_title_prompt() {
     play_sound_effect(0x52D01, 0, 0, 0);
     state = 1;
   }
-  wave = 1.0f + sin_table_lookup((s32) (182.04445f * ((f32) ((frame % 120) * 3))));
+  wave = 1.0f + sin_table_lookup((s32) (DEGREES_TO_ANGLE * ((f32) ((frame % 120) * 3))));
   color.a = (f32) (wave / 2.0f);
 }
 
@@ -92,27 +93,27 @@ void TTitleMenu::render() {
             model_render_flags |= 0x10;
             set_constant_material(&color);
             bind_title_texture_list();
-            draw_with_camera(get_record(0xA), 0xA, 0x22, (-1e+01f));
+            draw_with_camera(get_record(10), 10, 0x22, -10.0f);
         }
         current_state = state;
         if ((current_state == 1) || (current_state == 2)) {
-            i = 0xB;
+            i = 11;
             do {
                 draw_record_with_camera(i, i);
                 i += 1;
-            } while (i != 0xF);
+            } while (i != 15);
             bind_title_texture_list();
             set_additive_blend();
             cursor = get_cursor();
             if (state == 1) {
-                draw_record_with_camera(cursor + 0xF, 0xF);
-                draw_record_with_camera(cursor + 0x13, 0x13);
-                draw_record_with_camera(cursor + 0x17, 0x17);
+                draw_record_with_camera(cursor + 15, 15);
+                draw_record_with_camera(cursor + 19, 19);
+                draw_record_with_camera(cursor + 23, 23);
             }
             if (state == 2) {
-                draw_record_with_camera(cursor + 0x1B, 0x1B);
-                draw_record_with_camera(cursor + 0x1F, 0x1F);
-                draw_record_with_camera(cursor + 0x23, 0x23);
+                draw_record_with_camera(cursor + 27, 27);
+                draw_record_with_camera(cursor + 31, 31);
+                draw_record_with_camera(cursor + 35, 35);
             }
             set_default_alpha_blend();
         }

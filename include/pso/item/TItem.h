@@ -187,7 +187,7 @@ struct TItem : public TObjCollidable {
     u32 item_id;
     u32 item_flags;                // ITEM_FLAG_*
     void (*model_node_callback)(NJS_OBJECT *object);  // visit callback for draw_model_nodes
-    u16 owner_client_id;           // 0xFFFF: nobody's
+    u16 owner_client_id;           // NO_ENTITY_ID: nobody's
     s16 pickup_wait_frames;        // frames a pick-up request has been pending
     u16 kill_count;                // ITEM_FLAG_KILL_COUNTER items
     char box_color;                // present/drop box colour (item_box_*_colors)

@@ -26,6 +26,7 @@
 #include "pso/render/GinjaMaterial.h"
 #include "pso/ui/frontend/TAdLoadQuestPrtTxtGC.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/system/ArrayCount.h"
 #pragma defer_codegen on
 
 u32 TObjBoss2Tunnel::global_flags;
@@ -196,50 +197,50 @@ TObjBoss2Tunnel::TObjBoss2Tunnel(TObject *parent) : TObject(parent) {
     for (i = 0; i < 2; i++) {
         raft_splashes[i] = new TObjBoss2RaftSplash(this, &boss2_tunnel_raft_splash_positions[i], &boss2_tunnel_raft_splash_offsets[i], &scroll_speed);
     }
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(particles); j++) {
         particles[j] = 0;
     }
-    dust_timer = 0xA;
+    dust_timer = 10;
 }
 
 TObjBoss2Tunnel::~TObjBoss2Tunnel() {}
 
 void TObjBoss2Tunnel::init_queue_from_start() {
     s32 k = queue_pos;
-    s32 n = 6 - k;
+    s32 n = ARRAY_COUNT(segment_queue) - k;
     s32 i;
     s32 j;
     for (i = 0; i < n; i++) {
         segment_queue[i] = boss2_tunnel_queue_table[k++];
     }
-    for (j = 0; i < 6; i++, j++) {
+    for (j = 0; i < ARRAY_COUNT(segment_queue); i++, j++) {
         segment_queue[i] = boss2_tunnel_ring_queue_table[j];
     }
 }
 
 void TObjBoss2Tunnel::copy_ring_buffer_window() {
     s32 idx = queue_pos;
-    s32 n = 6;
+    s32 n = ARRAY_COUNT(segment_queue);
     s32 i;
     s32 j;
-    if (idx + 6 > 0x1F) {
-        n = 0x1F - idx;
+    if (idx + ARRAY_COUNT(segment_queue) > ARRAY_COUNT(boss2_tunnel_ring_queue_table)) {
+        n = ARRAY_COUNT(boss2_tunnel_ring_queue_table) - idx;
     }
     s32 k = idx;
     for (i = 0; i < n; i++, k++) {
         segment_queue[i] = boss2_tunnel_ring_queue_table[k];
     }
-    for (j = 0; i < 6; i++, j++) {
+    for (j = 0; i < ARRAY_COUNT(segment_queue); i++, j++) {
         segment_queue[i] = boss2_tunnel_ring_queue_table[j];
     }
 }
 
 void TObjBoss2Tunnel::shift_queue_push_next() {
     s32 i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_queue) - 1; i++) {
         segment_queue[i] = segment_queue[i + 1];
     }
-    segment_queue[5] = boss2_tunnel_shift_queue_table[shift_index++];
+    segment_queue[ARRAY_COUNT(segment_queue) - 1] = boss2_tunnel_shift_queue_table[shift_index++];
 }
 
 void TObjBoss2Tunnel::enable_fog() {
@@ -269,11 +270,11 @@ s32 TObjBoss2Tunnel::is_swaying() {
 }
 
 s32 TObjBoss2Tunnel::is_flag_set() {
-    return (TObjBoss2Tunnel::global_flags >> 0xCU) & 1;
+    return (TObjBoss2Tunnel::global_flags >> 12U) & 1;
 }
 
 s32 TObjBoss2Tunnel::is_swaying_positive_x() {
-    return (TObjBoss2Tunnel::global_flags >> 0xDU) & 1;
+    return (TObjBoss2Tunnel::global_flags >> 13U) & 1;
 }
 
 void TObjBoss2Tunnel::update_particles() {
@@ -285,10 +286,10 @@ void TObjBoss2Tunnel::update_particles() {
     } else {
         t = -5.0f;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss2_tunnel_particle_pos_table); i++) {
         particle = particles[i];
         if (particle == 0) {
-            TParticleCtrl *created = (TParticleCtrl *)create_particle_controller(&boss2_tunnel_particle_pos_table[i], 0x171, 1);
+            TParticleCtrl *created = (TParticleCtrl *)create_particle_controller(&boss2_tunnel_particle_pos_table[i], 369, 1);
             if (created != 0) {
                 created->enable();
                 particles[i] = created;
@@ -415,7 +416,7 @@ void TObjBoss2Tunnel::run_task() {
         if (dust_timer <= 0) {
             Vec v;
             v.x = 200.0f * rand_signed_unit();
-            v.y = 90.0f * (3.0517578e-05f * (f32)rand()) + 10.0f;
+            v.y = 90.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
             v.z = 600.0f;
             new TObjBoss2Dust(tl_05, &v);
             dust_timer = 10;
@@ -587,7 +588,7 @@ void TObjBoss2Tunnel::render() {
     }
     post_translate_matrix(&v.x);
     v.z = 600.0f;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_queue); i++) {
         s32 t = segment_queue[i];
         if (t == 6) {
             if (i != 0) {

@@ -26,6 +26,8 @@
 #include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/technique/TechniqueParams.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 // get_technique_name, for draw_technique_row off CodeWarrior (CodeWarrior declares its short-id view below).
 #ifndef __MWERKS__
 #include "pso/ui/chat/SymbolChatCommand.h"
@@ -67,12 +69,12 @@ s32 TWindowSubTechnique::update_selection(s16 *tp, s32 *hold_status, s32 client)
 
 const char *TWindowSubTechnique::class_name = "TWindowSubTechnique";
 static const f32 technique_help_window_size[2] = { 242.0f, 161.0f };
-/* technique ids per menu page, each ended by 19 (no technique) */
-static const s16 technique_menu_category_0[] = { 0, 6, 3, 19 };
-static const s16 technique_menu_category_1[] = { 1, 7, 4, 19 };
-static const s16 technique_menu_category_2[] = { 2, 8, 5, 9, 18, 19 };
-static const s16 technique_menu_category_3[] = { 15, 16, 17, 19 };
-static const s16 technique_menu_category_4[] = { 13, 10, 11, 12, 14, 19 };
+/* technique ids per menu page, each ended by TECHNIQUE_NONE */
+static const s16 technique_menu_category_0[] = { TECHNIQUE_FOIE, TECHNIQUE_ZONDE, TECHNIQUE_BARTA, TECHNIQUE_NONE };
+static const s16 technique_menu_category_1[] = { TECHNIQUE_GIFOIE, TECHNIQUE_GIZONDE, TECHNIQUE_GIBARTA, TECHNIQUE_NONE };
+static const s16 technique_menu_category_2[] = { TECHNIQUE_RAFOIE, TECHNIQUE_RAZONDE, TECHNIQUE_RABARTA, TECHNIQUE_GRANTS, TECHNIQUE_MEGID, TECHNIQUE_NONE };
+static const s16 technique_menu_category_3[] = { TECHNIQUE_RESTA, TECHNIQUE_ANTI, TECHNIQUE_REVERSER, TECHNIQUE_NONE };
+static const s16 technique_menu_category_4[] = { TECHNIQUE_SHIFTA, TECHNIQUE_DEBAND, TECHNIQUE_JELLEN, TECHNIQUE_ZALURE, TECHNIQUE_RYUKER, TECHNIQUE_NONE };
 const s16 *technique_menu_category_lists[5] = { technique_menu_category_0, technique_menu_category_1, technique_menu_category_2, technique_menu_category_3, technique_menu_category_4 };
 
 void TWindowSubTechnique::get_current_selection(s16 *tp, s32 *hold_status, s32 client) {
@@ -151,7 +153,7 @@ void TWindowSubTechnique::rebuildTechniqueList(saddr list, s32 category) {
     entry = technique_menu_category_lists[category];
     selected = ((TWindowMenu *)list)->get_cursor_pos();
     ((TWindowMenu *)list)->reset_entries();
-    while (*entry != 19) {
+    while (*entry != TECHNIQUE_NONE) {
         TWindowSubTechnique::draw_technique_row(*entry, playerIndex, list);
         ++entry;
     }
@@ -162,7 +164,7 @@ void TWindowSubTechnique::rebuildTechniqueList(saddr list, s32 category) {
 
 TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
   TWindowMenu *titled_window_menu;
-  titled_window_menu = create_titled_window_menu(get_window_layout_position(0x13), 5, TWindowSubStatusDisp::get_message_10(0x30), playerIndex);
+  titled_window_menu = create_titled_window_menu(get_window_layout_position(19), 5, TWindowSubStatusDisp::get_message_10(48), playerIndex);
   titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 1));
   titled_window_menu->set_flag70_bit100();
   titled_window_menu->set_flag70_bit10();
@@ -173,14 +175,14 @@ TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
 TWindowMenu *TWindowSubTechnique::open_menu() {
     TWindowMenu *titled_window_menu;
 
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(0x12), 5, TWindowSubStatusDisp::get_message_10(0x2F), this->playerIndex);
+    titled_window_menu = create_titled_window_menu(get_window_layout_position(18), 5, TWindowSubStatusDisp::get_message_10(47), this->playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 0));
     titled_window_menu->set_flag70_bit100();
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x9C)), 6, 0);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x9D)), 6, 1);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x9E)), 6, 2);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0x9F)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(0xA0)), 6, 4);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(156)), 6, 0);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(157)), 6, 1);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(158)), 6, 2);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(159)), 6, 3);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(160)), 6, 4);
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(179.0f);
     titled_window_menu->align_menu_entry_positions();
@@ -198,25 +200,26 @@ void TWindowSubTechnique::update_selected_help(s16 technique) {
   {
     if (TObjPlayer::validate_and_clear_slot(&player->technique_state, technique) != 0)
     {
-      technique = 0x13;
+      technique = TECHNIQUE_NONE;
     }
     if (technique != ((s16) help_technique))
     {
       help_technique = technique;
-      if (technique == 0x13)
+      if (technique == TECHNIQUE_NONE)
       {
         help_window->append_line(technique_empty_line, 0x82);
         return;
       }
       text_builder_reset();
-      if ((technique != 0x11) && (technique != 0xE))
+      if ((technique != TECHNIQUE_REVERSER) && (technique != TECHNIQUE_RYUKER))
       {
         cast_technique_level = player->technique_state.get_cast_technique_level(technique);
-        text_builder_append(get_technique_description_text(0x13));
+        // The level label follows the TECHNIQUE_COUNT technique descriptions.
+        text_builder_append(get_technique_description_text(TECHNIQUE_COUNT));
         text_builder_append_int(cast_technique_level + 1);
       }
-      text_builder_append(get_help_text_string(0x2E));
-      text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, 0xFFFF)->tp_cost);
+      text_builder_append(get_help_text_string(46));
+      text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, NO_ENTITY_ID)->tp_cost);
       text_builder_append(get_technique_description_text(technique));
       help_window->append_line(get_shared_text_buffer(), 0x82);
     }
@@ -234,7 +237,7 @@ void TWindowSubTechnique::run_task() {
         if (help_window != NULL) {
             help_window->close();
             help_window = NULL;
-            help_technique = 0x13;
+            help_technique = TECHNIQUE_NONE;
         }
         if (technique_menu == 0) {
             technique_menu = create_title_window(category_menu->get_selected_value());
@@ -261,7 +264,7 @@ void TWindowSubTechnique::run_task() {
         break;
     }
     case 3:
-        help_window = TWindowMessage::create(get_window_layout_position(0x14), technique_help_window_size, 1, (s32)playerIndex);
+        help_window = TWindowMessage::create(get_window_layout_position(20), technique_help_window_size, 1, (s32)playerIndex);
         help_window->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 2));
         call_if_split_screen(help_window, playerIndex);
         technique_menu->enable_input();
@@ -324,7 +327,7 @@ TWindowSubTechnique::TWindowSubTechnique(TWindowMainMenu *parent, s32 client) : 
     technique_menu = NULL;
     help_window = NULL;
     current_category = -1;
-    help_technique = 0x13;
+    help_technique = TECHNIQUE_NONE;
     state = 0;
 }
 

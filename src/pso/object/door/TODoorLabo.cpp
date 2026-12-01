@@ -33,6 +33,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
@@ -82,7 +83,7 @@ TODoorFourLightBase::TODoorFourLightBase(TObject *parent, ObjectSetData *set_dat
     m_name = door_four_light_base_class_name;
     apply_object_set_data(set_data);
     init_door_switch_binding();
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(light_nodes); i++) {
         light_nodes[i] = NULL;
     }
     light_count = 0;
@@ -274,7 +275,7 @@ s32 TODoorFourLightBase::init_door_switch_binding() {
 
     this->switch_id = (s32) this->set_params[0];
     switch_id = this->switch_id;
-    if (switch_id > 0x100) {
+    if (switch_id > 256) {
         this->lock_mode = 0;
     } else if (switch_id < 0) {
         this->lock_mode = 1;
@@ -348,7 +349,7 @@ TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set
     animation_step = 0.5f;
     {
         FourLightNodeTable tbl = door_four_light_seabed_index_table;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(light_nodes); i++) {
             light_nodes[i] = find_object_node(model, tbl.node[i]);
         }
     }
@@ -418,7 +419,7 @@ TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *s
     animation_step = 0.5f;
     {
         FourLightNodeTable tbl = door_four_light_seabed_u_table;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(light_nodes); i++) {
             light_nodes[i] = find_object_node(model, tbl.node[i]);
         }
     }
@@ -480,7 +481,7 @@ TODoorLabo::TODoorLabo(TObject *parent, ObjectSetData *set_data) : TODoorFourLig
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
     tbl = door_labo_link_table;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(tbl.node); i++) {
         if (tbl.node[i] != -1) {
             light_nodes[i] = find_object_node(model, tbl.node[i]);
         }
@@ -551,7 +552,7 @@ TODoorLaboNormal::TODoorLaboNormal(TObject *parent, ObjectSetData *set_data) : T
     animation_step = 0.5f;
     {
         FourLightNodeTable t = {{1, -1, -1, -1, 4, -1, -1, -1}};
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(t.node); i++) {
             if (t.node[i] != -1) {
                 light_nodes[i] = NULL;
             }

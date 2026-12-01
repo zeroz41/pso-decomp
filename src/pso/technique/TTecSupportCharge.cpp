@@ -9,7 +9,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/audio/SoundRequests.h"
 extern "C" {
-__declspec(section ".data") u32 support_charge_effect_ids[2] = {0x1F4, 0x1F5};
+__declspec(section ".data") u32 support_charge_effect_ids[2] = {500, 501};
 }
 
 void TTecSupportCharge::run_task() {

@@ -19,6 +19,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 
 void TOQuestTalkBase::update_demo() {}
@@ -39,7 +40,7 @@ void TOQuestTalkBase::interact(u16 client) {
             interactor = client;
             send_impose_hold(player, -1);
         } else {
-            interactor = 0xFFFF;
+            interactor = NO_ENTITY_ID;
         }
     }
 }
@@ -130,7 +131,7 @@ void TOQuestTalkBase::run_task() {
             }
         } else {
             object_state = 1;
-            interactor = 0xFFFF;
+            interactor = NO_ENTITY_ID;
         }
         break;
     case 3:

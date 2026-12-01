@@ -8,9 +8,10 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 // The spread of the five shots (launch_shot angles).
-s32 s_rank_shot_marker_offsets[5] = {0, 0x888, -0x888, 0x11C7, -0x11C7};
+s32 s_rank_shot_marker_offsets[5] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25)};
 
 // Spins the barrels by barrel_angle (the name s_rank_shot_turn_barrels was inferred).
 void TItemWeaponSRankShot::transform_model_node() {
@@ -39,19 +40,19 @@ void TItemWeaponSRankShot::emit_marker_effects() {
 }
 
 void TItemWeaponSRankShot::update_idle() {
-    if (barrel_angle < 0x2000) {
-        ::add_angle_clamped(&barrel_angle, 0x2D8, 0x2000);
+    if (barrel_angle < ANGLE_DEGREES(45)) {
+        ::add_angle_clamped(&barrel_angle, ANGLE_DEGREES(4), ANGLE_DEGREES(45));
     }
 }
 
 void TItemWeaponSRankShot::update_attack() {
     if (barrel_angle > 0) {
-        ::add_angle_clamped(&barrel_angle, -0x2000, 0);
+        ::add_angle_clamped(&barrel_angle, -ANGLE_DEGREES(45), 0);
     }
 }
 
 TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    barrel_angle = 0x2000;
+    barrel_angle = ANGLE_DEGREES(45);
     set_weapon_flags(2);
     shot_callback = create_gun_shot;
     shot_speed = 15.0f;

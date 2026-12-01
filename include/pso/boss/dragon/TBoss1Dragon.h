@@ -84,7 +84,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     Vec breath_origin;  // the TBoss1DragonEffBreath and the fire bullets start here
     Vec breath_direction;  // breath_node_points[1] - [0], the breath's direction
     Vec breath_effect_position;
-    Vec node_positions[0x22];
+    Vec node_positions[34];
     Vec target_vector;  // calc_target_vector: target - breath_origin in xz, normalized
     f32 target_distance;  // its length before normalizing
     f32 height;
@@ -131,7 +131,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     u8 pad_766[0x2];
     s32 controlTimer;
     s32 facingAngle;
-    s32 attack_kind;  // the fire attacks' DragonAttackParams kind: 1, 0x13 in V2
+    s32 attack_kind;  // the fire attacks' DragonAttackParams kind: 1, 19 in V2
     TBoss1DragonAttackCollider *attack_collider;  // the V2 attacks place this sphere instead of TObjEneDD's effects
     DragonEffectResource* effectResource;
     SubtractiveRng randomState;

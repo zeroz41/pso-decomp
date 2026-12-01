@@ -10,6 +10,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include <string.h>
 #include "pso/ui/window/TWindowCtrl.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -27,12 +28,12 @@ void TLobby::send_simple_mail(s32 target_card_id, void *message) {
     if (protocol_instance != NULL) {
         own_card = TWindowSubComCard::get_own_guild_card();
         __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&mail.tag, &protocol_instance->m_guildcard_tag);
-        strncpy(mail.name, own_card->get_name(), 0x17);
+        strncpy(mail.name, own_card->get_name(), 23);
         mail.to_guildcard_number = target_card_id;
-        // The game terminates the name as if it were 0x18 bytes long; the byte lands in the text.
-        mail.name[0x17] = 0;
-        strncpy(mail.text, (char *)message, 0xAB);
-        mail.text[0xAB] = 0;
+        // The game terminates the name as if it were 24 bytes long; the byte lands in the text.
+        mail.name[23] = 0;
+        strncpy(mail.text, (char *)message, 171);
+        mail.text[171] = 0;
         protocol_instance->send_simple_mail(mail);
     }
 }
@@ -88,7 +89,7 @@ s32 find_free_short_mail_slot() {
     }
     slot += 1;
     entry++;
-  } while (slot < 8);
+  } while (slot < ARRAY_COUNT(short_mail_entries));
   remove_short_mail_at(0);
   return 7;
 }
@@ -116,11 +117,11 @@ void remove_short_mail_by_id(u32 id) {
 }
 
 void remove_short_mail_at(s32 idx) {
-    if (idx < 7) {
+    if (idx < ARRAY_COUNT(short_mail_entries) - 1) {
         ShortMailEntry *entry = &short_mail_entries[idx];
-        move_words(entry, entry + 1, (7 - idx) * sizeof(ShortMailEntry) / sizeof(u32));
+        move_words(entry, entry + 1, (ARRAY_COUNT(short_mail_entries) - 1 - idx) * sizeof(ShortMailEntry) / sizeof(u32));
     }
-    short_mail_entries[7].flags &= ~1;
+    short_mail_entries[ARRAY_COUNT(short_mail_entries) - 1].flags &= ~1;
     lobby_short_mail_entry_count--;
 }
 
@@ -131,7 +132,7 @@ void clear_short_mails() {
     lobby_short_mail_entry_count = 0;
     TLobby::clear_lobby_flag();
     entry = short_mail_entries;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(short_mail_entries); i++) {
         entry->flags &= ~1;
         entry++;
     }
@@ -141,7 +142,7 @@ s32 TChatMessage::is_text_too_long() {
     s32 i = 0;
     char *p = text;
     while (*p++ != 0) {
-        if (i > 0xaa) {
+        if (i > 170) {
             return 1;
         }
         i++;
@@ -155,10 +156,10 @@ void ShortMailEntry::fill_from_packet(TChatMessage &message) {
     short_mail_next_id = id + 1;
     sequence_id = id;
     flags = 0xB;
-    strncpy(sender_name, message.name, 0x17);
-    sender_name[0x17] = 0;
-    strncpy(body, message.text, 0xAB);
-    body[0xAB] = 0;
+    strncpy(sender_name, message.name, sizeof(sender_name) - 1);
+    sender_name[sizeof(sender_name) - 1] = 0;
+    strncpy(body, message.text, sizeof(body) - 1);
+    body[sizeof(body) - 1] = 0;
 }
 
 void clear_short_mail_on_unload() { clear_short_mails(); }

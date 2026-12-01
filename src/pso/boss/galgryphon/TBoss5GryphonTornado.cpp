@@ -16,6 +16,7 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/object/base/EntityId.h"
 
 
 void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
@@ -23,7 +24,7 @@ void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
     dir->x = 0.0f;
     dir->y = 0.0f;
     dir->z = 0.0f;
-    if (this->target_client_id != 0xFFFF) {
+    if (this->target_client_id != NO_ENTITY_ID) {
         player = get_player_by_client_id(this->target_client_id);
         if (player != NULL) {
             dir->x = player->position.x - this->position.x;
@@ -36,7 +37,7 @@ void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
 
 // The particle ids run_task spawns (installed by select_particle_table at the end of
 // the file). Defined first: the table opens the unit's .rodata, before the class name.
-static const s32 gryphon_tornado_particle_ids[3] = {0x203, 0x204, 0x205};
+static const s32 gryphon_tornado_particle_ids[3] = {515, 516, 517};
 const char *TBoss5GryphonTornado::class_name = "TBoss5GryphonTornado";
 extern "C" {
 
@@ -92,7 +93,7 @@ void TBoss5GryphonTornado::run_task() {
         if (this->particles[2] != NULL) {
             this->particles[2]->set_position(&this->position);
         }
-        if (this->timer > 0x168) {
+        if (this->timer > 360) {
             this->state = 2;
             this->timer = 0;
         }
@@ -104,7 +105,7 @@ void TBoss5GryphonTornado::run_task() {
         this->velocity.z *= 0.995f;
         this->position.x += this->velocity.x;
         this->position.z += this->velocity.z;
-        add_radar_scaled_marker(&this->position, -0x5DB4, 1, 1, 1.5f);
+        add_radar_scaled_marker(&this->position, RADAR_ENEMY_COLOR, 1, 1, 1.5f);
         play_persistent_sound(0x40032D05, this, &this->position, 0, 0);
         this->timer++;
         break;
@@ -118,7 +119,7 @@ void TBoss5GryphonTornado::run_task() {
         if (this->particles[2] != NULL) {
             this->particles[2]->enable();
         }
-        if (this->timer > 0x3C) {
+        if (this->timer > 60) {
             queue_destruction();
         } else {
             this->timer++;

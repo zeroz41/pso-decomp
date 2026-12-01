@@ -34,6 +34,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/object/base/EntityId.h"
 
 
 __declspec(section ".data") const char *bm_eff_ice_model_names[3] = { "ice_break_root.gj", "ice_root.gj", NULL };
@@ -60,7 +61,7 @@ void TObjFreezeShell::update_freeze_shell_timer() {
     this->color.a = (f32) (this->color.a - 0.4f);
     if (this->color.a <= -1.0f) {
         this->state = 3;
-        this->color.a = (f32) -1.0f;
+        this->color.a = -1.0f;
     }
 }
 
@@ -78,11 +79,11 @@ void TObjFreezeShell::freeze_shell_hold() {
         }
     }
     this->state = 2;
-    effect = spawn_particle_effect(&this->owner_position, 0x153);
+    effect = spawn_particle_effect(&this->owner_position, 339);
     if (effect != NULL) {
         attach_particle_model(effect, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
     }
-    effect = spawn_particle_effect(&this->position, 0x33);
+    effect = spawn_particle_effect(&this->position, 51);
     if (effect != NULL) {
         attach_particle_model(effect, get_bml_model(freeze_shell_bml_resource, 0), get_bml_texlist(freeze_shell_bml_resource, 1), get_bml_motion(freeze_shell_bml_resource, 0), 0, 1.0f);
         effect->set_scale(this->scale.x, this->scale.y);
@@ -111,7 +112,7 @@ void TObjFreezeShell::freeze_shell_grow() {
         rotate_vector_by_matrix(0, &mist_pos, &mist_pos);
         pop_matrix();
         vec3_add_to(&mist_pos, &this->position);
-        create_timed_particle_emitter(&mist_pos, 0x12D, 0, 0xA);
+        create_timed_particle_emitter(&mist_pos, 301, 0, 10);
     }
 }
 
@@ -173,7 +174,7 @@ void TObjFreezeShell::render() {
             set_constant_material(&this->color);
             draw_ginja_object(this->model);
             model_render_flags &= 0xFFFF77DF;
-            set_chunk_material_override_pair(0xFF00, 0);
+            set_chunk_material_override_pair(NJD_FST_MASK, 0);
             set_constant_material(&chunk_material_color_half_alpha_f32);
             model_render_flags = saved_model_render_flags;
             break;
@@ -187,7 +188,7 @@ void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration
 
     if (is_current_area_item_enabled() && (chara != NULL)) {
         entity_id = chara->get_entity_id();
-        if ((entity_id != 0xFFFF) && (entity_id < 0x4000U)) {
+        if ((entity_id != NO_ENTITY_ID) && (entity_id < 0x4000U)) {
             new TObjFreezeShell(chara, body, duration);
         }
     }
@@ -243,7 +244,7 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         this->color.r = 0.0f;
         this->color.g = 0.0f;
         this->color.b = 0.0f;
-        this->emitter = create_particle_emitter(&this->position, 0x12E);
+        this->emitter = create_particle_emitter(&this->position, 302);
         this->hit_count = 0;
     } else {
         this->emitter = NULL;

@@ -17,6 +17,7 @@
 #include "pso/network/TPlyMeetUserExtension.h"
 #include "pso/system/memory.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
+#include "pso/system/ArrayCount.h"
 
 LAYOUT_ASSERT(TradeResultCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D4_trade_result_packet) == 0xBC9C);
 LAYOUT_ASSERT(TradeAdvanceCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D1_advance_trade_state_packet) == 0xBCA0);
@@ -72,7 +73,7 @@ void TProtocol::send_statistic(u16 id, u16 first_label, u16 second_label, u32 *v
     pkt.unused = 0;
     pkt.first_label = first_label;
     pkt.second_label = second_label;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(pkt.values); i++) {
         pkt.values[i] = values[i];
     }
     pkt.bswap();
@@ -155,7 +156,7 @@ void TProtocol::recv_trade_result(packet &pkt) {
 }
 
 void TProtocol::handle_cmd_D3(packet &pkt) {
-    char message[0x80];
+    char message[128];
     TTradeList trade_list = as(TTradeList &, pkt);
     trade_list.bswap();
     sprintf(message, "RcvTradeList %d %d", trade_list.item_count, trade_list.target_client_id);
@@ -181,7 +182,7 @@ void TProtocol::recv_advance_trade_state(packet &pkt) {
 }
 
 void TProtocol::send_trade_list(TTradeList *list) {
-    char message[0x80];
+    char message[128];
     sprintf(message, "SndTradeList %d %d", list->item_count, list->target_client_id);
     TTradeList pkt = *list;
     pkt.header.command = 0xD0;
@@ -265,8 +266,8 @@ void TProtocol::handle_cmd_C5(packet &pkt) {
 }
 
 s32 TProtocol::send_login_9e_extended(const char *player_name, int udp_disabled) {
-    memset(m_player_name, 0, 0x10);
-    strncpy(m_player_name, player_name, 0x10);
+    memset(m_player_name, 0, sizeof(m_player_name));
+    strncpy(m_player_name, player_name, sizeof(m_player_name));
     m_udp_disabled = udp_disabled;
     TSendLogin pkt;
     memset(&pkt, 0, sizeof(pkt));
@@ -383,14 +384,14 @@ s32 TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1,
     if (error != 0) {
         return 2;
     }
-    memset(m_serial_number_v1, 0, 0x11);
-    memset(m_access_key_v1, 0, 0x11);
-    memset(m_serial_number2, 0, 0x11);
-    memset(m_access_key2, 0, 0x11);
+    memset(m_serial_number_v1, 0, sizeof(m_serial_number_v1));
+    memset(m_access_key_v1, 0, sizeof(m_access_key_v1));
+    memset(m_serial_number2, 0, sizeof(m_serial_number2));
+    memset(m_access_key2, 0, sizeof(m_access_key2));
     strncpy(m_serial_number_v1, serial_v1, 8);
-    strncpy(m_access_key_v1, access_key_v1, 0xC);
+    strncpy(m_access_key_v1, access_key_v1, 12);
     strncpy(m_serial_number2, serial, 8);
-    strncpy(m_access_key2, access_key, 0xC);
+    strncpy(m_access_key2, access_key, 12);
     if (open() < 0) {
         return 1;
     }
@@ -636,9 +637,9 @@ void TProtocol::send_simple_mail(TChatMessage &message) {
     if (m_connected != 0) {
         message.header.command = 0x81;
         message.header.flags = 0;
-        message.header.size = 0x220;
+        message.header.size = 544;
         message.bswap();
-        send((u8 *)&message, 0x220);
+        send((u8 *)&message, 544);
     }
 }
 
@@ -866,7 +867,7 @@ void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t
 
 
 void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
-    char buf[0x80];
+    char buf[128];
     sprintf(buf, "SndPsoData2 %d %d %d", packet.header.command, size, flags);
     if (this->m_connected != 0) {
         TRecvPsoData pkt;
@@ -882,7 +883,7 @@ void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
 }
 
 void TProtocol::send_pso_data(game_command &packet, u32 size) {
-    char buf[0x80];
+    char buf[128];
     sprintf(buf, "SndPsoData %d %d", packet.header.command, size);
     if (this->m_connected != 0) {
         TRecvPsoData pkt;
@@ -1901,7 +1902,7 @@ void TSendQuestStatistic::bswap() {
     bswap_16(&unused);
     bswap_16(&first_label);
     bswap_16(&second_label);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(values); i++) {
         bswap_32(&values[i]);
     }
 }
@@ -1927,7 +1928,7 @@ void TTradeList::bswap() {
     header.bswap();
     bswap_16(&target_client_id);
     bswap_16(&item_count);
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < ARRAY_COUNT(items); i++) {
         items[i].bswap();
     }
 }
@@ -1936,13 +1937,13 @@ void TRecvInfoBoard::bswap() { header.bswap(); }
 template <> void TPlyText<512>::bswap() { header.bswap(); }
 void TBlockedSenders::bswap() {
     header.bswap();
-    for (int i = 0; i < 30; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(blocked_senders); ++i) {
         bswap_32(&blocked_senders[i]);
     }
 }
 void TRecvChallengeData::bswap() {
     header.bswap();
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < ARRAY_COUNT(records); i++) {
         records[i].bswap();
     }
 }
@@ -1969,7 +1970,7 @@ void TSendLogin::bswap() {
 }
 
 void TPlyMeetUserExtension::bswap() {
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(tags); ++i) {
         tags[i].bswap();
     }
     bswap_32(&unknown);
@@ -1992,7 +1993,7 @@ void TRecvLobbyName::bswap() { header.bswap(); }
 
 void TArrowColorList::bswap() {
     header.bswap();
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         entries[i].bswap();
     }
 }
@@ -2022,7 +2023,7 @@ TArrowColorEntry *copy_arrow_color_entry(TArrowColorEntry *dst, TArrowColorEntry
 
 void ChoiceSearchResultList::bswap() {
     header.bswap();
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         entries[i].bswap();
     }
 }
@@ -2082,7 +2083,7 @@ void ChoiceSearchPacket::bswap() {
 }
 void TPlyChoiceSearchConfig::bswap() {
     bswap_32(&disabled);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         entries[i].bswap();
     }
 }
@@ -2099,7 +2100,7 @@ TPlyChoiceSearchConfig *copy_choice_search_parameters(TPlyChoiceSearchConfig *ds
 
 void TRecvChoiceSearchOptions::bswap() {
     header.bswap();
-    for (int i = 0; i < 56; i++) {
+    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
         entries[i].bswap();
     }
 }
@@ -2148,7 +2149,7 @@ template<> void TRecvExit<true>::bswap() {
 
 void TPlyJoinLobby::bswap() {
     header.bswap();
-    for (int i = 0; i < 12; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(entries); ++i) {
         entries[i].bswap();
     }
 }
@@ -2214,7 +2215,7 @@ void TPlyJoinData::bswap() {
     char_data.bswap();
     challenge.bswap();
     choice_search_config.bswap();
-    for (int i = 0; i < 30; i++) {
+    for (int i = 0; i < ARRAY_COUNT(blocked_senders); i++) {
         bswap_32(&blocked_senders[i]);
     }
     bswap_32(&auto_reply_enabled);

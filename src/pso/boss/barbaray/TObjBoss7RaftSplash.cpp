@@ -25,7 +25,7 @@ void TObjBoss7RaftSplash::run_task() {
             elapsed = timer - period;
             VecCopy(&splash_position, &position);
             splash_position.y += *step - boss7_tunnel_max_scroll_speed;
-            spawn_splash(&splash_position, 0x200, &splash_offset);
+            spawn_splash(&splash_position, 512, &splash_offset);
         }
     }
 }
@@ -35,7 +35,7 @@ TObjBoss7RaftSplash::TObjBoss7RaftSplash(TObject *parent, const Vec *position, c
     : TObject(parent) {
     m_name = TObjBoss7RaftSplash::name;
     interval = boss7_tunnel_max_scroll_speed * (3.0f + rand_signed_unit());
-    elapsed = interval * (3.0517578e-05f * (f32)rand());
+    elapsed = interval * ((1.0f / 32768.0f) * (f32)rand());
     VecCopy(&this->position, position);
     VecCopy(&splash_offset, offset);
     step = speed;

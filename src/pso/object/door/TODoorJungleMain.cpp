@@ -10,6 +10,7 @@
 #include "pso/render/TextureState.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
+#include "pso/system/ArrayCount.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
@@ -165,8 +166,8 @@ void TODoorJungleMain::run_task() {
                 rotate_matrix_y(mtx, this->rotation.y);
                 matrix_mult_vec(mtx, &a, &a);
                 matrix_mult_vec(mtx, &b, &b);
-                spawn_particle_effect_with_flags(&a, 0x229, 0x800);
-                spawn_particle_effect_with_flags(&b, 0x229, 0x800);
+                spawn_particle_effect_with_flags(&a, 553, 0x800);
+                spawn_particle_effect_with_flags(&b, 553, 0x800);
             }
         }
         minimap_render_gate(&this->position, 0xFF00FF00, this->rotation.y, 0, 0);
@@ -186,7 +187,7 @@ void TODoorJungleMain::update_door_switch_state() {
         lvl = game_difficulty_selection;
         prev = switch_count;
         switch_count = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(TOKeyJungleMain::story_flags); i++) {
             if (get_story_flag_in_bank(lvl, TOKeyJungleMain::story_flags[i]) != 0) {
                 switch_count++;
             }
@@ -218,7 +219,7 @@ void TODoorJungleMain::render() {
             draw_ginja_model_with_motion(get_bml_model(TODoorJungleMain::bml_resource, 3), motion, animation_end_frame);
         } else {
             draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, 3));
-            for (i = 0; i < 3 - switch_count; i++) {
+            for (i = 0; i < ARRAY_COUNT(ids) - switch_count; i++) {
                 draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, ids[i]));
             }
         }
@@ -253,7 +254,7 @@ void init_jungle_key_slots() {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < ARRAY_COUNT(TOKeyJungleMain::story_flags); j++) {
             clear_story_flag_in_bank(i, TOKeyJungleMain::story_flags[j]);
         }
     }

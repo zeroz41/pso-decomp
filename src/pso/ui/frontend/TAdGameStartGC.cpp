@@ -24,6 +24,7 @@
 #include "pso/ui/frontend/TAdGameStartLineGC.h"
 #include "pso/ui/frontend/TAdGameStartShineGC.h"
 #include "pso/ui/window/ScreenQuadDraw.h"
+#include "pso/system/ArrayCount.h"
 
 extern const char *ad_game_start_name_ptr[2];
 
@@ -59,7 +60,7 @@ void TAdGameStartGC::destroy_windows() {
         m_shine->queue_destruction();
         m_shine = NULL;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_letter_tasks); i++) {
         if (m_letter_tasks[i] != NULL) {
             m_letter_tasks[i]->queue_destruction();
             m_letter_tasks[i] = NULL;
@@ -97,10 +98,10 @@ void TAdGameStartGC::run_task() {
     ControllerInputContext *pad;
     if (m_active != 0) {
         m_frame++;
-        if (m_frame < 8) {
+        if (m_frame < ARRAY_COUNT(m_letter_tasks)) {
             m_letter_tasks[m_frame] = new TAdGameStartSubGC(this, &m_letters[m_frame]);
         }
-        if (m_frame > 0x3C) {
+        if (m_frame > 60) {
             destroy_windows();
             return;
         }
@@ -140,10 +141,10 @@ TAdGameStartGC::TAdGameStartGC(TObject *parent) : TObject(parent) {
     m_back = NULL;
     m_line = NULL;
     m_shine = NULL;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_letters); i++) {
         m_letters[i].cell = i;
-        m_letters[i].x = (94.0f);
-        m_letters[i].y = (196.0f);
+        m_letters[i].x = 94.0f;
+        m_letters[i].y = 196.0f;
         m_letters[i].color = -1;
         m_letter_tasks[i] = NULL;
     }

@@ -251,7 +251,7 @@ void TTecZondeEff::init_bolt_points() {
         base_points[i].y = dy * t + y0;
         base_points[i].z = dz * t + z0;
         if (!is_split_screen()) {
-            spawn_particle_effect(&base_points[i], 0x1F0);
+            spawn_particle_effect(&base_points[i], 496);
         }
     }
 }
@@ -291,7 +291,7 @@ void TTecZondeEff::run_task() {
     s32 i;
     f32 s;
     TTecZondeEff::beam_texture_id = tec_zonde_texture_list.textures[idx].texture->surface->id;
-    if (timer > 0x78) {
+    if (timer > 120) {
         queue_destruction();
         return;
     }
@@ -316,7 +316,7 @@ void TTecZondeEff::run_task() {
             }
         } else {
             power = 0;
-            timer = 0x79;
+            timer = 121;
         }
     }
     timer++;
@@ -359,7 +359,7 @@ TTecZondeEff::TTecZondeEff(TObject *parent, Vec *from, Vec *dir, f32 length) : T
     m_name = TTecZondeEff_class_name;
     scale = 1.0f;
     decay = 0x08000000;
-    start = 0x14;
+    start = 20;
     VecCopy(&origin, from);
     VecCopy(&direction, dir);
     this->length = length;
@@ -378,6 +378,6 @@ void clear_zonde_beam_vertex_pointer(void) {
 }
 void TTecZondeEff::init_resources() {
     tec_zonde_texture_list.textures = technique_ringwave_texnames;
-    tec_zonde_texture_list.nbTexture = 0x10;
+    tec_zonde_texture_list.nbTexture = 16;
     TTecZondeEff::beam_texture_id = shared_effect_texture_list.textures[16].texture->surface->id;
 }

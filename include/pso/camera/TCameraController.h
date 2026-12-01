@@ -58,7 +58,7 @@ LAYOUT_ASSERT(TCameraController_size, sizeof(TCameraController) == 0x6C);
 struct FollowCameraInitPose {
     Vec pos;
     Vec target;
-    s32 fov;        // 0x3555 = 75 degrees
+    s32 fov;        // ANGLE_DEGREES(75) by default
     f32 near_clip;  // set_clip_planes clamps both to [-65535, -1]
     f32 far_clip;
 };

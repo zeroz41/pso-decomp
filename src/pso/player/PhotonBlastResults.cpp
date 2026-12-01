@@ -39,6 +39,8 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -181,11 +183,11 @@ void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, 
         if (player != NULL && !(player->actorFlags & 0x40000000)) {
             if (is_split_screen()) {
                 hold1.power = (f32)duration;
-                hold1.kind = 0x14;
+                hold1.kind = 20;
                 player->receive_direct_attack(owner, hold1, NULL, -1, -1);
             } else if (player->room == ((TObjBase *)owner)->get_room()) {
                 hold2.power = (f32)duration;
-                hold2.kind = 0x14;
+                hold2.kind = 20;
                 player->receive_direct_attack(owner, hold2, NULL, -1, -1);
             }
         }
@@ -194,7 +196,7 @@ void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, 
 
 void clear_photon_blast_donations(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(photon_blast_donation_flags); i++) {
         photon_blast_donation_flags[i] = 0;
     }
 }
@@ -213,7 +215,7 @@ void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner
     TObjPlayer *q;
     PhotonBlastChainCounts counts = photon_blast_result_counts_init;
     for (n = 0; n < 4; n++) {
-        b[n].set_client_id(0xFFFF);
+        b[n].set_client_id(NO_ENTITY_ID);
         b[n].set_kind(-1);
     }
     n = 0;
@@ -228,7 +230,7 @@ void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner
         }
     }
     for (i = n; i < 4; i++) {
-        a[i].set_client_id(0xFFFF);
+        a[i].set_client_id(NO_ENTITY_ID);
         a[i].set_kind(-1);
     }
     for (m = 0; m < 4; m++) {
@@ -283,11 +285,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
             payload.power = power * (0.01 * (power_level * summon_count));
             if (photon_blast_hit_queue[i].kind == 4) {
                 payload.kind = 6;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -297,20 +299,20 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     play_sound_effect(0x4002AB0E, NULL, 0, 0);
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
-                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 0x16C, 0x10);
+                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 364, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16D, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 365, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
             } else if (photon_blast_hit_queue[i].kind == 5) {
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     payload.kind = 7;
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -318,7 +320,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                             payload.kind = 8;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -329,12 +331,12 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     payload.kind = 8;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
                 payload.kind = 10;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
@@ -342,7 +344,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
                 payload.kind = 9;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
@@ -354,11 +356,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     play_sound_effect(0x4002AD14, NULL, 0, 0);
                     play_sound_effect(0x4002AA16, NULL, 0, 0);
                 }
-                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 0x16E, 0, 0xF, 0x10);
+                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 366, 0, 15, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16F, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 367, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
@@ -381,11 +383,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
             payload.power = power * (0.01 * (power_level * summon_count));
             if (deferred_photon_blast_hit_queue[i].kind == 4) {
                 payload.kind = 6;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -395,20 +397,20 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     play_sound_effect(0x4002AB0E, NULL, 0, 0);
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
-                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 0x16C, 0x10);
+                TParticleCtrl *effect = spawn_particle_effect_with_flags(&target->position, 364, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16D, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 365, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
             } else if (deferred_photon_blast_hit_queue[i].kind == 5) {
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     payload.kind = 7;
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -416,7 +418,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                             payload.kind = 8;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
-                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+                        TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
                         if (aura != NULL) {
                             aura->set_owner_id(player->get_entity_id());
                         }
@@ -427,12 +429,12 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     payload.kind = 8;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 0x1F8, 0x10);
+                TParticleCtrl *aura = (TParticleCtrl *)spawn_particle_effect_with_flags(&target->body_center, 504, 0x10);
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
                 payload.kind = 10;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
@@ -440,7 +442,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
                 payload.kind = 9;
-                for (s32 j = 0; j < 4; j++) {
+                for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
@@ -452,11 +454,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     play_sound_effect(0x4002AD14, NULL, 0, 0);
                     play_sound_effect(0x4002AA16, NULL, 0, 0);
                 }
-                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 0x16E, 0, 0xF, 0x10);
+                TParticleCtrl *effect = create_timed_particle_emitter_with_flags(&target->position, 366, 0, 15, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-                effect = spawn_particle_effect_with_flags(&target->position, 0x16F, 0x10);
+                effect = spawn_particle_effect_with_flags(&target->position, 367, 0x10);
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
@@ -478,7 +480,7 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
     if (this->owner != NULL) {
         params.owner_id = this->owner->get_entity_id();
     } else {
-        params.owner_id = 0xFFFF;
+        params.owner_id = NO_ENTITY_ID;
     }
     switch (this->state) {
     case 0:
@@ -515,7 +517,7 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
             break;
         case 4:
             this->summon = new TPhotonLeilla(&params);
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(this->participants); j++) {
                 if (this->participants[j] < 4) {
                     queue_photon_blast_support(this->participants[j], 4, 1);
                 }
@@ -529,7 +531,7 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
             break;
         case 5:
             this->summon = new TPhotonMylla(&params);
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(this->participants); j++) {
                 if (this->participants[j] < 4) {
                     queue_photon_blast_support(this->participants[j], 5, 1);
                 }
@@ -569,7 +571,7 @@ void TPhotonBlastSequence::update_and_destroy() {
         for (j = 0; j < 4; j++) {
             kind = kinds[j];
             if (kind == 4 || kind == 5) {
-                for (i = 0; i < 4; i++) {
+                for (i = 0; i < ARRAY_COUNT(participants); i++) {
                     recipient = participants[i];
                     if (recipient < 4) {
                         queue_deferred_photon_blast_support(recipient, kinds[j], 1);
@@ -606,12 +608,12 @@ TPhotonBlastSequence::~TPhotonBlastSequence() {
     } else {
         TFogCtrl::restore_fog_for_player(owner_client_id, 0);
     }
-    if (owner_client_id != 0xFFFF && owner_client_id < 4) {
-        for (i = 0; i < 4; i++) {
+    if (owner_client_id != NO_ENTITY_ID && owner_client_id < 4) {
+        for (i = 0; i < ARRAY_COUNT(participants); i++) {
             if (participants[i] < 4) {
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(participants); j++) {
                     photon_blast_sequence_table[participants[i]].kinds[j] = -1;
-                    photon_blast_sequence_table[participants[i]].participants[j] = 0xFFFF;
+                    photon_blast_sequence_table[participants[i]].participants[j] = NO_ENTITY_ID;
                 }
                 photon_blast_sequence_table[participants[i]].state = 0;
             }
@@ -630,21 +632,21 @@ TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastReque
     this->delay = delay;
     elapsed = 0;
     this->animated = animated;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(holds); i++) {
         levels[i] = counts[i] + 1;
         kinds[i] = -1;
-        holds[i] = 0xFFFF;
+        holds[i] = NO_ENTITY_ID;
     }
     power_level = 0;
     player = get_player_by_client_id(owner_client_id);
     if (player != NULL) {
         power_level = player->get_photon_blast_charge();
     }
-    for (i = 0; i < 4; i++) {
-        participants[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(participants); i++) {
+        participants[i] = NO_ENTITY_ID;
     }
-    summon_count = 4;
-    for (i = 0; i < 4; i++) {
+    summon_count = ARRAY_COUNT(participants);
+    for (i = 0; i < ARRAY_COUNT(participants); i++) {
         if (requests->get_kind() == -1) {
             summon_count = i;
             break;
@@ -667,10 +669,10 @@ TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastReque
         clear_deferred_photon_blast_hits();
         TFogCtrl::select_fog_for_viewport(this->owner_client_id, 0x3E, 0);
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(participants); i++) {
         if (participants[i] < 4) {
             if (photon_blast_sequence_table[participants[i]].state != 2) {
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(participants); j++) {
                     photon_blast_sequence_table[participants[i]].kinds[j] = kinds[j];
                     photon_blast_sequence_table[participants[i]].participants[j] = participants[j];
                 }
@@ -681,14 +683,14 @@ TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastReque
     state = 0;
     summon = NULL;
     summon_index = 0;
-    for (s32 k = 0; k < 4; k++) {
-        recipients[k] = 0xFFFF;
+    for (s32 k = 0; k < ARRAY_COUNT(recipients); k++) {
+        recipients[k] = NO_ENTITY_ID;
     }
     if (owner != NULL && get_player_by_client_id(local_client_id) != NULL) {
         donor = TObjPlayer::find_photon_blast_by_section_id(owner->get_entity_id());
         if (donor != NULL) {
-            for (i = 0; i < 4; i++) {
-                if (donor->get_client_id() != 0xFFFF
+            for (i = 0; i < ARRAY_COUNT(recipients); i++) {
+                if (donor->get_client_id() != NO_ENTITY_ID
                     && this->owner_client_id != donor->get_client_id()) {
                     recipients[i] = donor->get_client_id();
                 }
@@ -711,14 +713,14 @@ s32 get_photon_blast_chain(PhotonBlastChainCopy *output, s32 player) {
         return 0;
     }
     if (photon_blast_sequence_table[player].state == 2) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(output->participants); i++) {
             output->kinds[i] = photon_blast_sequence_table[player].kinds[i];
             output->participants[i] = photon_blast_sequence_table[player].participants[i];
         }
         return 2;
     }
     if (photon_blast_sequence_table[player].state == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(output->participants); i++) {
             output->kinds[i] = photon_blast_sequence_table[player].kinds[i];
             output->participants[i] = photon_blast_sequence_table[player].participants[i];
         }
@@ -737,7 +739,7 @@ void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
         if (player->is_locally_controlled()) {
             send_impose_hold(player, entry->effect_id);
         }
-        spawn_particle_effect(&player->position, 0x13D);
+        spawn_particle_effect(&player->position, 317);
         TCameraCtrl::set_shake_preset(0);
         switch (kind) {
         case 2:
@@ -788,7 +790,7 @@ void release_photon_blast_resources(void) {
         delete photon_blast_shared_resource;
         photon_blast_shared_resource = NULL;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(photon_blast_donation_flags); i++) {
         photon_blast_donation_flags[i] = 0;
     }
     TObjPlayer::clear_photon_blast_slots();
@@ -796,10 +798,10 @@ void release_photon_blast_resources(void) {
 void TObjPlayer::clear_photon_blast_slots() {
     s32 i;
     s32 j;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(photon_blast_sequence_table); i++) {
         for (j = 0; j < 4; j++) {
             photon_blast_sequence_table[i].kinds[j] = -1;
-            photon_blast_sequence_table[i].participants[j] = 0xFFFF;
+            photon_blast_sequence_table[i].participants[j] = NO_ENTITY_ID;
         }
         photon_blast_sequence_table[i].state = 0;
     }
@@ -808,7 +810,7 @@ void load_photon_blast_resources(void) {
     s32 i;
     photon_blast_shared_resource = new BmlResource(1, &photon_blast_resource_descriptor, 0, 0, NULL);
     run_load_callback_table(photon_blast_load_callback_table, sizeof(photon_blast_load_callback_table));
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(photon_blast_donation_flags); i++) {
         photon_blast_donation_flags[i] = 0;
     }
     TObjPlayer::clear_photon_blast_slots();
@@ -832,7 +834,7 @@ PhotonBlastRequest::PhotonBlastRequest() { reset(); }
 PhotonBlastRequestSlot::PhotonBlastRequestSlot() { clear(); }
 
 void PhotonBlastRequestSlot::clear() {
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     amount = 0;
 }
 

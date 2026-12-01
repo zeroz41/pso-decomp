@@ -24,6 +24,7 @@
 #include <dolphin/gx/GXGeometry.h>
 #undef PSO_SDK_COMPACT_MATH
 #include <dolphin/mtx.h>
+#include "pso/math/AngleUnits.h"
 
 // Defined at the end of the file, where the original places it after the unit's other functions.
 static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx);
@@ -76,7 +77,7 @@ void TIndirectEffectDrawTask::setup_projection_tex_matrix() {
     if (camera_ctrl_instance != NULL) {
         push_matrix();
         calc_projection_screen_offset(&offset_x, &offset_y);
-        fovY = 0.0054931640625 * calc_camera_vertical_fov();
+        fovY = ANGLE_TO_DEGREES * calc_camera_vertical_fov();
         if (TCameraCtrl::is_view_offset()) {
             C_MTXLightPerspective(mtx, fovY, 1.1333334f, 0.5f, -0.5f, 0.5f - offset_x, 0.5f - offset_y);
         } else {
@@ -97,7 +98,7 @@ void TIndirectEffectDrawTask::setup_projection_tex_matrix() {
 }
 
 void TIndirectEffectDrawTask::store_record(IndirectDrawRecord *record) {
-    if (entry_count < 0x10) {
+    if (entry_count < 16) {
         entries[entry_count] = *record;
     }
 }
@@ -160,7 +161,7 @@ TIndirectEffectDrawTask::TIndirectEffectDrawTask(TObject *parent) : TObject(pare
     entry_count = 0;
     entries = (IndirectDrawRecord *)::operator new[](16 * sizeof(IndirectDrawRecord));
     if (entries != NULL) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             clear_draw_record(&entries[i]);
         }
     }
@@ -168,7 +169,7 @@ TIndirectEffectDrawTask::TIndirectEffectDrawTask(TObject *parent) : TObject(pare
 }
 
 void TIndirectEffectDrawTask::queue_record(IndirectDrawRecord *record) {
-    if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 0x10) {
+    if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 16) {
         indirect_draw_task->store_record(record);
         indirect_draw_task->entry_count = indirect_draw_task->entry_count + 1;
     }

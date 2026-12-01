@@ -20,6 +20,6 @@ TWindowMessageInfomation::~TWindowMessageInfomation() {
 
 }
 
-TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 0x10U, client) {
+TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 16U, client) {
     this->m_name = TWindowMessageInfomation::class_name;
 }

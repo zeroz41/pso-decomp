@@ -20,6 +20,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -70,7 +72,7 @@ TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32
     m_name = class_name;
     use_targets = 1;
     copy_technique_target_list(&targets, target_list);
-    params.copy(&technique_param_table[16]);
+    params.copy(&technique_param_table[TECHNIQUE_ANTI]);
     setup_params();
     t = target;
     if (t != NULL) {
@@ -132,7 +134,7 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
     if (player->is_script_controlled()) {
         return;
     }
-    player->receive_direct_attack(source, hit, 0, 0x10, level);
+    player->receive_direct_attack(source, hit, 0, TECHNIQUE_ANTI, level);
     if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 7);
     }
@@ -141,17 +143,17 @@ void TTecAnti::apply_to_player(TObjPlayer *player) {
             new TTecAntiEff(&player->body_center, &player->position, player->get_entity_id(), tl_07);
         }
     } else if (show_effects != 0) {
-        o = spawn_particle_effect_with_flags(&player->body_center, 0x1F8, 0x10);
+        o = spawn_particle_effect_with_flags(&player->body_center, 504, 0x10);
         if (o != NULL) {
             o->set_owner_id(player->get_entity_id());
         }
-        o = spawn_particle_effect_with_flags(&player->body_center, 0x1FF, 0x10);
+        o = spawn_particle_effect_with_flags(&player->body_center, 511, 0x10);
         if (o != NULL) {
             o->set_owner_id(player->get_entity_id());
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 0xF, 0x4002AD11, tl_07);
+        new TDelayedSoundEffect(&player->body_center, 15, 0x4002AD11, tl_07);
     }
 }
 
@@ -159,7 +161,7 @@ TTecAntiEff::TTecAntiEff(Vec *body_pos, Vec *ground_pos, u16 owner_id, TObject *
     s32 i;
     VecCopy(&m_body_pos, body_pos);
     VecCopy(&m_ground_pos, ground_pos);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(anti_self_effect_rows); i++) {
         AntiEmitterRow *row = &anti_self_effect_rows[i];
         TParticleCtrl *p;
         if (row->flags & 1) {

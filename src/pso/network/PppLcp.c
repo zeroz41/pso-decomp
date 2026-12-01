@@ -471,8 +471,8 @@ s16 parse_lcp_option(PppFrame **src, LcpOpts *opts, LcpSide *side, u8 *hdr, s16 
     case 1:
         side->got.mru = READ_OPTION_U16(src);
         len -= 2;
-        if (side->got.mru < 0x80) {
-            side->got.mru = 0x80;
+        if (side->got.mru < 128) {
+            side->got.mru = 128;
             res = 3;
         } else if (side->got.mru > 0x1000) {
             side->got.mru = 0x1000;

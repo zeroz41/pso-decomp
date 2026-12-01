@@ -22,6 +22,7 @@
 
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/chat/SymbolChatPayload.h"
+#include "pso/system/ArrayCount.h"
 
 SymbolChatSpriteLayout symbol_chat_layout_sprite_records = {
     25, 1,
@@ -148,7 +149,7 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16
 #pragma pop
 
 WindowSpritePart *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
-    return (WindowSpritePart *)this->get_array_entry(sel + 0xD);
+    return (WindowSpritePart *)this->get_array_entry(sel + 13);
 }
 
 void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index) {
@@ -201,7 +202,7 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, Wi
 }
 
 WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
-    return (WindowSpritePart *)window->get_array_entry(sel + 0x1);
+    return (WindowSpritePart *)window->get_array_entry(sel + 1);
 }
 
 WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
@@ -241,14 +242,14 @@ void set_symbol_chat_parts(WindowLayoutEntries *entries, void *data) {
     s32 j;
 
     apply_face_appearance_sprite(entries, (u8)payload->appearance);
-    for (i = 0; i < 4; i += 1) {
+    for (i = 0; i < ARRAY_COUNT(payload->facial_parts); i += 1) {
         apply_facial_part_sprites(entries, payload->facial_parts[i], i);
     }
     j = 0;
     do {
         apply_part_to_window(entries, &payload->parts[j], j);
         j += 1;
-    } while (j < 0xC);
+    } while (j < ARRAY_COUNT(payload->parts));
 }
 
 void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {

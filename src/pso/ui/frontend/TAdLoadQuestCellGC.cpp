@@ -42,7 +42,7 @@ static void draw_quest_load_panel_overlays(void) {
         d.p[3].x = d.p[0].x + quest_load_panel_overlay_offsets[i].x;
         d.p[3].y = d.p[0].y;
         d.col[3].color = 0x77;
-        draw_polygon_2d(&d, 4, 7, (-490.0f));
+        draw_polygon_2d(&d, 4, 7, -490.0f);
         i++;
     } while (i < 2);
 }
@@ -70,7 +70,7 @@ static void draw_quest_load_letterbox_bars(void) {
         d.p[3].x = d.p[0].x + quest_load_letterbox_bar_sizes[i].x;
         d.p[3].y = d.p[0].y;
         d.col[3].color = 0xFF;
-        draw_polygon_2d(&d, 4, 3, (-490.0f));
+        draw_polygon_2d(&d, 4, 3, -490.0f);
         i++;
     } while (i < 2);
 }
@@ -87,7 +87,7 @@ static void draw_quest_load_scanlines(void) {
     d.colors = col;
     d.tex = NULL;
     d.count = 4;
-    for (i = 0; i < 0x78; i++) {
+    for (i = 0; i < 120; i++) {
         d.verts[0].x = 0.0f;
         y = 8.0f * (f32) i;
         d.verts[0].y = y;
@@ -102,7 +102,7 @@ static void draw_quest_load_scanlines(void) {
         d.verts[3].x = 640.0f;
         d.verts[3].y = y2;
         d.colors[3] = 0xFF001A36;
-        draw_color_lines(&d, 4, 3, (-500.0f));
+        draw_color_lines(&d, 4, 3, -500.0f);
     }
 }
 

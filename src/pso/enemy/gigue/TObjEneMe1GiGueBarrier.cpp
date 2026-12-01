@@ -21,7 +21,7 @@ const char *me1_gi_gue_barrier_name = "TObjEneMe1GiGueBarrier";
 BmlResource *me1_gi_gue_barrier_barrier_resource_object;
 TObjMotionAction me1_gi_gue_barrier_animation_definitions[3] = {
     { MOTION_MODE_ONCE, 0, 6, 1.0f, 0x1 },
-    { MOTION_MODE_LOOP, 0, 7, 1.0f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 7, 1.0f, 0 },
     { MOTION_MODE_ONCE, 0, 8, 1.0f, 0x1 },
 };
 
@@ -60,7 +60,7 @@ void TObjEneMe1GiGueBarrier::run_task() {
     timer = timer - 1;
     switch (phase) {
     case 0:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             phase = 1;
             requested_action = 1;
             if (get_current_floor_area() == AREA_TOWER) {
@@ -71,7 +71,7 @@ void TObjEneMe1GiGueBarrier::run_task() {
         }
         break;
     case 2:
-        if (motion_flags & 0x10) {
+        if (motion_flags & MOTION_HELD) {
             queue_destruction();
         }
         break;

@@ -426,8 +426,8 @@ void TWindowKeyBoardHard::process_key_input(u8 key) {
         }
         ch = (u16) apply_accent((u8) ch);
     }
-    if (is_caps_lock_on() && ((s32) ch >= 0x61) && ((s32) ch <= 0x7A)) {
-        ch -= 0x20;
+    if (is_caps_lock_on() && ((s32) ch >= 'a') && ((s32) ch <= 'z')) {
+        ch -= 'a' - 'A';
     }
     m_control->set_input_mode(mode);
     m_control->insert_character(ch);
@@ -606,7 +606,7 @@ void TWindowKeyBoardHard::run_task() {
         if (!is_key_active() && !m_control->is_confirmed()) {
             if (has_non_modifier_key()) {
                 if (current_language == LANGUAGE_JAPANESE) {
-                    this->mode_label_timer = 0x3C;
+                    this->mode_label_timer = 60;
                 }
                 this->input_flags = (s32) (this->input_flags & 0xFFFFFEFF);
                 m_control->composition_flags &= ~0x40;
@@ -627,7 +627,7 @@ void TWindowKeyBoardHard::run_task() {
 }
 
 TWindowKeyBoardHard::~TWindowKeyBoardHard() {}
-TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control) : TWindowBase((u8 *)&keyboard_hard_window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(0xB9))) {
+TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control) : TWindowBase((u8 *)&keyboard_hard_window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(185))) {
     this->m_name = TWindowKeyBoardHard::class_name;
     this->input_flags = 0;
     m_control = control;

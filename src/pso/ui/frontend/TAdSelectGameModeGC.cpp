@@ -63,7 +63,7 @@ void TAdSelectGameModeGC::run_task() {
     s32 mode_data;
     TAdMultiChgGameModeGC::set_default_camera();
     if ((s32) TAdSelectGameModeGC::cached_mode_value != cursor->selection_index()) {
-        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(0x15, cursor->selection_index() + 1)));
+        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(21, cursor->selection_index() + 1)));
     }
     TAdSelectGameModeGC::cached_mode_value = cursor->selection_index();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
@@ -108,8 +108,8 @@ TAdSelectGameModeGC::TAdSelectGameModeGC(TObject *parent) : TObject(parent) {
         cursor->append_entry(&b.x[1]);
     }
     guide = new TAdGuideTxtGC(this);
-    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x15, 0)));
-    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(0x15, 1)));
-    create_draw_line_ctrl(this, 0xA, 0.0f);
+    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(21, 0)));
+    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(21, 1)));
+    create_draw_line_ctrl(this, 10, 0.0f);
 }
 

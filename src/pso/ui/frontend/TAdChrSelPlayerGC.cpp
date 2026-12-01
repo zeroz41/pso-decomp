@@ -21,6 +21,7 @@
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/model_render_state.h"
+#include "pso/math/AngleUnits.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
@@ -98,7 +99,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = 182.04445f * (7.25f - 14.5f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * (7.25f - 14.5f * formation_index);
         rotation.z = 0;
         break;
     case 4:
@@ -106,7 +107,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = 182.04445f * (9.8f - 9.8f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * (9.8f - 9.8f * formation_index);
         rotation.z = 0;
         break;
     case 5: {
@@ -117,7 +118,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = zs[formation_index];
         rotation.x = 0;
-        rotation.y = 182.04445f * rs[formation_index];
+        rotation.y = DEGREES_TO_ANGLE * rs[formation_index];
         rotation.z = 0;
         break;
     }
@@ -242,12 +243,12 @@ void TAdChrSelPlayerGC::run_task() {
             }
             animation_ticks = animation_ticks + 1;
             t = animation_ticks;
-            if (t == 0x384 || t == 0x708) {
+            if (t == 900 || t == 1800) {
                 set_cursor_index_1();
-            } else if (t == 0x546) {
+            } else if (t == 1350) {
                 set_cursor_index_2();
             }
-            if (animation_ticks == 0x8CA) {
+            if (animation_ticks == 2250) {
                 reset_cursor();
                 animation_ticks = 0;
             }
@@ -297,12 +298,12 @@ void TAdChrSelPlayerGC::update_chara_making() {
     rotate_matrix_y(0, rotation.y);
     set_texture_list(preview_data->get_status_sub());
     draw_model_with_arg(preview_data->get_body_model());
-    push_matrix_from(get_joint_matrix(0x3A));
+    push_matrix_from(get_joint_matrix(58));
     set_texture_list(preview_data->get_status_data());
     TObjPlayer::draw_part_model(preview_data->get_attachment_model());
     pop_matrix();
     if (preview_data->get_head_model() != NULL) {
-        push_matrix_from(get_joint_matrix(0x3B));
+        push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
         TCharaMaking::enable_making();
         TObjPlayer::draw_part_model(preview_data->get_head_model());
@@ -310,7 +311,7 @@ void TAdChrSelPlayerGC::update_chara_making() {
         pop_matrix();
     }
     if (preview_data->get_hair_model() != NULL) {
-        push_matrix_from(get_joint_matrix(0x3B));
+        push_matrix_from(get_joint_matrix(59));
         set_texture_list(preview_data->get_chara_making_data());
         TCharaMaking::enable_making();
         draw_model_tinted_opaque(preview_data->get_hair_model(), &visual_record);
@@ -340,7 +341,7 @@ void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, CharacterAppearance
   one = 1;
   if (alpha < 1.0f)
   {
-    set_chunk_material_override_pair(-one, 0x800);
+    set_chunk_material_override_pair(-one, NJD_FST_UA);
   }
   color.a = alpha;
   color.r = 0.003921569f * ((f32) appearance->red);
@@ -368,13 +369,13 @@ void TAdChrSelPlayerGC::set_cursor_index_2() { set_cursor_index(2); }
 void reset_animation_ticks(TAdChrSelPlayerGC *player) { player->animation_ticks = 0; }
 
 TObjMotionAction chr_sel_player_actions[9] = {
-    { 1, 0, 0x21, 1.0f, 0 },
-    { 1, 0, 0x1, 1.0f, 0 },
-    { 1, 0, 0x0, 1.0f, 0 },
-    { 1, 0, 0x1F, 1.0f, 0 },
-    { 1, 0, 0x20, 1.0f, 0 },
-    { 1, 0, 0x1E, 1.0f, 0 },
-    { 1, 0, 0x2F, 1.0f, 0 },
-    { 1, 0, 0x30, 1.0f, 0 },
-    { 1, 0, 0x2E, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
 };

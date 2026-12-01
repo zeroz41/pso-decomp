@@ -85,7 +85,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     if (strcmp((const char *)(record->get_sub_obj()), (const char *)(record->get_sub_disp_ptr())) != 0) {
         text_builder_reset();
         text_builder_append(record->get_sub_obj());
-        text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x45)));
+        text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(69)));
         set_text_entry_string(entry_8, (get_shared_text_buffer()), 0x60);
         entry_8->show();
         return;

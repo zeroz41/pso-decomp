@@ -15,6 +15,8 @@
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/system/FourCC.h"
+#include "pso/system/ArrayCount.h"
 
 // Built with -inline off,deferred: .text comes out last function first, so the functions are
 // written in reverse address order; the data (the node range statics, the load slot count, run_task's
@@ -30,9 +32,9 @@ s32 is_node_tree_valid(NJS_OBJECT *object) {
     if (object->evalflags & 0xFFFFE000) {
         return 0;
     }
-    static NJS_OBJECT *node_tree_range_start = (NJS_OBJECT *)0x0;
+    static NJS_OBJECT *node_tree_range_start = (NJS_OBJECT *)0;
     static NJS_OBJECT *node_tree_range_end = (NJS_OBJECT *)0x200000;
-    static void *model_range_start = (void *)0x0;
+    static void *model_range_start = (void *)0;
     static void *model_range_end = (void *)0x200000;
     if ((object->child > node_tree_range_start && object->child < node_tree_range_end) ||
         (object->sibling > node_tree_range_start && object->sibling < node_tree_range_end) ||
@@ -102,7 +104,7 @@ void TChCrLoadReq::reset_request() {
     inputs.part_models[1] = 0;
     inputs.part_models[0] = 0;
     inputs.part_models[2] = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(sample_loads); i++) {
         sample_loads[i] = 0;
     }
     holds_load_slot = 0;
@@ -279,7 +281,7 @@ void TChCrLoadReq::start_preview_loads() {
     TChCrLoadAfs *load;
     get_sorted_character_proportion_samples(&inputs.appearance->width, sample_indices);
     disp = character_display_index(inputs.appearance);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(sample_indices); i++) {
         id = sample_indices[i];
         load = TChCrLoadAfs::create(this, 0xDB, calc_preview_offset(disp, inputs.appearance->head, id));
         sample_loads[i] = load;
@@ -298,32 +300,32 @@ void TChCrLoadReq::load_preview_models() {
     s32 i;
     s32 j;
     void *p;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(sample_loads); i++) {
         len = 0;
         p = read_ninja_chunk(static_cast<const u8 *>(sample_loads[i]->get_load_buffer()), &len, &tag, NULL, NULL);
-        if (p == NULL || tag != 0x4E4A544C) return;
+        if (p == NULL || tag != FOURCC('N', 'J', 'T', 'L')) return;
         safe_free(p);
         bufs[i] = (NJS_OBJECT *)read_ninja_chunk(static_cast<const u8 *>(sample_loads[i]->get_load_buffer()), &len, &tag, NULL, NULL);
-        if (bufs[i] == NULL || tag != 0x4E4A434D) {
-            for (i = 0; i < 6; i++) safe_free(bufs[i]);
+        if (bufs[i] == NULL || tag != FOURCC('N', 'J', 'C', 'M')) {
+            for (i = 0; i < ARRAY_COUNT(bufs); i++) safe_free(bufs[i]);
             return;
         }
         if (!is_node_tree_valid(bufs[i])) {
-            for (i = 0; i < 6; i++) safe_free(bufs[i]);
+            for (i = 0; i < ARRAY_COUNT(bufs); i++) safe_free(bufs[i]);
             return;
         }
     }
     models.appearance = inputs.appearance;
     models.head = *head_model_slot;
     models.body = *inputs.body_model;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(models.sample_indices); i++) {
         models.sample_indices[i] = sample_indices[i];
         models.head_samples[i] = bufs[i];
         models.body_samples[i] = bufs[i + 3];
     }
     bind_character_preview_models(&models);
     blend_creation_proportion_shapes(&inputs.appearance->width);
-    for (j = 0; j < 6; j++) safe_free(bufs[j]);
+    for (j = 0; j < ARRAY_COUNT(bufs); j++) safe_free(bufs[j]);
 }
 
 s32 TChCrLoadReq::are_preview_load_flags_clear() {
@@ -332,7 +334,7 @@ s32 TChCrLoadReq::are_preview_load_flags_clear() {
 
 s32 TChCrLoadReq::all_preview_loads_complete() {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(sample_loads); i++) {
         if (sample_loads[i]->is_load_complete() == 0) return 0;
     }
     return 1;

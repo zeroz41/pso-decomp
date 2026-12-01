@@ -72,7 +72,7 @@ public:
     u32 elapsed;
     u32 ms;
     u8 pad_30C[4];
-    SoundBankGroup ents[(0xC14 - 0x310) / 0x24];
+    SoundBankGroup ents[(0xC14 - 0x310) / sizeof(SoundBankGroup)];
     u8 padC10[4];
     AdxfHandle *bank_file_handles[4];
     s32 bank_file_sizes[4];

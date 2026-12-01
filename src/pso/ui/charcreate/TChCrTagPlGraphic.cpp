@@ -5,6 +5,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/charcreate/TChCrTagPlGraphic.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma push
 #pragma opt_common_subs off
@@ -129,8 +130,8 @@ TChCrTagPlGraphic *TChCrTagPlGraphic::create(s32 index) {
 
 void TChCrTagPlGraphic::create_matching_tags() {
     s32 i, j;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 12; j++) {
+    for (i = 0; i < ARRAY_COUNT(tag_player_graphic_match_value_table); i++) {
+        for (j = 0; j < ARRAY_COUNT(tag_player_graphic_layout_table); j++) {
             if (tag_player_graphic_layout_table[j].m_depth == tag_player_graphic_match_value_table[i]) {
                 TChCrTagPlGraphic::create(j);
             }

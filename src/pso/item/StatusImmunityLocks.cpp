@@ -7,6 +7,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The lock-counted item effects (TItemLockCountCtrl objects), one per effect.
 TItemLockCountCtrl *item_effect_object_table[7];
@@ -14,7 +16,7 @@ TItemLockCountCtrl *item_effect_object_table[7];
 // Releases client's hold on item effect `effect`; the last release stops it.
 void unlock_effect(u16 client, u32 effect) {
     TItemLockCountCtrl *ctrl;
-    if ((client < 12) && (effect < 7)) {
+    if ((client < CLIENT_SLOT_COUNT) && (effect < ARRAY_COUNT(item_effect_object_table))) {
         ctrl = item_effect_object_table[effect];
         if (ctrl != NULL) {
             ctrl->unlock(client);
@@ -25,7 +27,7 @@ void unlock_effect(u16 client, u32 effect) {
 // Takes a hold on item effect `effect` for client; the first hold starts it.
 void lock_effect(u16 client, u32 effect) {
     TItemLockCountCtrl *ctrl;
-    if ((client < 12) && (effect < 7)) {
+    if ((client < CLIENT_SLOT_COUNT) && (effect < ARRAY_COUNT(item_effect_object_table))) {
         ctrl = item_effect_object_table[effect];
         if (ctrl != NULL) {
             ctrl->lock(client);
@@ -134,17 +136,17 @@ void add_status_cleanse(int client) {
 }
 void free_all() {
     s32 i;
-    for (i = 0; i != 7; i++) {
+    for (i = 0; i != ARRAY_COUNT(item_effect_object_table); i++) {
         delete item_effect_object_table[i];
         item_effect_object_table[i] = 0;
     }
 }
 void TItemLockCountCtrl::init_effect_table() {
-    item_effect_object_table[0] = new TItemLockCountCtrl(0, 0xC, add_status_cleanse, remove_status_cleanse);
-    item_effect_object_table[1] = new TItemLockCountCtrl(0, 0xC, add_poison_immunity, remove_poison_immunity);
-    item_effect_object_table[2] = new TItemLockCountCtrl(0, 0xC, add_paralysis_immunity, remove_paralysis_immunity);
-    item_effect_object_table[3] = new TItemLockCountCtrl(0, 0xC, add_shock_immunity, remove_shock_immunity);
-    item_effect_object_table[4] = new TItemLockCountCtrl(0, 0xC, add_slow_immunity, remove_slow_immunity);
-    item_effect_object_table[5] = new TItemLockCountCtrl(0, 0xC, add_confusion_immunity, remove_confusion_immunity);
-    item_effect_object_table[6] = new TItemLockCountCtrl(0, 0xC, add_freeze_immunity, remove_freeze_immunity);
+    item_effect_object_table[0] = new TItemLockCountCtrl(0, 12, add_status_cleanse, remove_status_cleanse);
+    item_effect_object_table[1] = new TItemLockCountCtrl(0, 12, add_poison_immunity, remove_poison_immunity);
+    item_effect_object_table[2] = new TItemLockCountCtrl(0, 12, add_paralysis_immunity, remove_paralysis_immunity);
+    item_effect_object_table[3] = new TItemLockCountCtrl(0, 12, add_shock_immunity, remove_shock_immunity);
+    item_effect_object_table[4] = new TItemLockCountCtrl(0, 12, add_slow_immunity, remove_slow_immunity);
+    item_effect_object_table[5] = new TItemLockCountCtrl(0, 12, add_confusion_immunity, remove_confusion_immunity);
+    item_effect_object_table[6] = new TItemLockCountCtrl(0, 12, add_freeze_immunity, remove_freeze_immunity);
 }

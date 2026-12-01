@@ -10,7 +10,7 @@ void TItemWeaponFlowerBouquet::emit_marker_effects() {
     Vec muzzle;
 
     get_joint_position(1, &muzzle);
-    spawn_particle_effect(&muzzle, 0xC1);
+    spawn_particle_effect(&muzzle, 193);
 }
 
 TItemWeaponFlowerBouquet::~TItemWeaponFlowerBouquet() {}

@@ -8,6 +8,8 @@
 #include "pso/player/TPlyItem.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/item/Meseta.h"
+#include "pso/system/ArrayCount.h"
 
 
 s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
@@ -16,7 +18,7 @@ s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
     s32 id;
     s32 empty = 1;
     side->lists[1].clear_stale_entries();
-    for (p = side->lists[0].entries, i = 0; i < 0x1F; i++, p++) {
+    for (p = side->lists[0].entries, i = 0; i < 31; i++, p++) {
         id = p->id;
         if ((u32)(id + 0x10000) != 0xFFFF && p->count > 0) {
             s32 r;
@@ -73,7 +75,7 @@ void TradeSide::set_inventory_meseta(s32 meseta) {
 }
 
 void snapshot_player_trade_inventory(TradeSide *side, s32 client) {
-    s32 ids[0x1E];
+    s32 ids[30];
     s32 count;
     TradeItemEntry *meseta;
     TObjPlayer *player;
@@ -128,7 +130,7 @@ void TradeItemList::clear_stale_entries() {
         }
         i += 1;
         e++;
-    } while (i < 0x1E);
+    } while (i < 30);
 }
 
 s32 TradeItemList::add_trade_item(u32 id, s32 count) {
@@ -141,7 +143,7 @@ s32 TradeItemList::add_trade_item(u32 id, s32 count) {
     if (id == 0xFFFFFF01) {
         TradeItemEntry *meseta = get_meseta_entry();
         meseta->count += count;
-        return meseta->count > 999999;
+        return meseta->count > MESETA_MAX;
     }
     item = find_item_by_id(id);
     if (item == NULL) {
@@ -191,14 +193,14 @@ void TradeItemList::remove_trade_entry(u32 id) {
         return;
     }
     p = entries;
-    for (i = 0; i < 0x1F; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(entries); i++, p++) {
         if (id == p->id) {
             break;
         }
     }
     i++;
     p++;
-    while (i < 0x1F) {
+    while (i < ARRAY_COUNT(entries)) {
         if ((p->id + 0x10000) == 0xFF01) {
             break;
         }

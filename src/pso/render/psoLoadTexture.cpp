@@ -37,13 +37,13 @@
 
 
 s32 psoLoadTexturePvmFile(const char *name, NJS_TEXLIST *texlist) {
-    char path[0x40];
+    char path[64];
     u8 *buf;
     s32 allocated;
     s32 size;
     s32 ret;
     pump_frames();
-    strncpy(path, name, 0x40);
+    strncpy(path, name, sizeof(path));
     if (compare_file_extension(path, "gvm") != 0) {
         change_file_extension(0, path, "gvm");
     }
@@ -53,7 +53,7 @@ s32 psoLoadTexturePvmFile(const char *name, NJS_TEXLIST *texlist) {
         return -1;
     }
     allocated = 0;
-    size = ((size + 0x7FF) / 2048) * 2048;
+    size = ((size + 0x7FF) / 0x800) * 0x800;
     if (size > 0x40000) {
         buf = static_cast<u8 *>(alloc(size));
         if (buf == 0) {
@@ -124,7 +124,7 @@ NJS_TEXLIST *LoadPvmFileTls(const char *name) {
         file_debug_printf("LoadPvmFileTls:%s load error.", name);
         return NULL;
     }
-    size = ((size + 0x7FF) / 2048) * 2048;
+    size = ((size + 0x7FF) / 0x800) * 0x800;
     if (size > 0x40000) {
         big = static_cast<u8 *>(alloc(size));
         buf = big;
@@ -141,18 +141,18 @@ NJS_TEXLIST *LoadPvmFileTls(const char *name) {
         }
         return NULL;
     }
-    res = (NJS_TEXLIST *)alloc_zeroed_array(1, sizeof(NJS_TEXLIST) + count * (sizeof(NJS_TEXNAME) + 0x20));
+    res = (NJS_TEXLIST *)alloc_zeroed_array(1, sizeof(NJS_TEXLIST) + count * (sizeof(NJS_TEXNAME) + 32));
     res->nbTexture = count;
     i = 0;
     res->textures = (NJS_TEXNAME *)(res + 1);
     ent = (NJS_TEXNAME *)(res + 1);
     str = (char *)(ent + count);
-    for (; i < count; i++, ent++, str += 0x20) {
+    for (; i < count; i++, ent++, str += 32) {
         ent->filename = str;
         language_read_cursor += 2;
         if (hdr.flags & 1) {
-            TLanguage::read_into_buffer(str, 0x1C);
-            str[0x1C] = 0;
+            TLanguage::read_into_buffer(str, 28);
+            str[28] = 0;
         }
         if (hdr.flags & 2) {
             language_read_cursor += 2;

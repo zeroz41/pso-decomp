@@ -247,7 +247,7 @@ payload:
     if (reassembled == 0) {
         pkt = make_input_packet(hdr, total_len, ext, remaining);
         if (pkt == 0) {
-            return -257;
+            return -0x101;
         }
     }
 
@@ -328,7 +328,7 @@ ret:
 
 static inline s16 process_hop_by_hop(u8 *p, s16 lim, s16 ctx, s16 l, s16 rem, u8 *q, u8 *prev) {
     NetIcmpv6Header error;
-    if (l != rem + 0x28) {
+    if (l != rem + 40) {
         error.type = ICMP6_PARAM_PROB;
         error.code = ICMP6_PARAMPROB_NEXTHEADER;
         error.reserved = prev - p;
@@ -360,10 +360,10 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   s32 adv;
   s16 sent;
   l = lim;
-  tot = l - 0x28;
+  tot = l - 40;
   hop_limit = &params.hop_limit;
   rem = tot;
-  q = p + 0x28;
+  q = p + 40;
   prev = p + 6;
   flag = 0;
   params.flow_label = *((u32 *) self);
@@ -376,7 +376,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   {
     switch (state)
     {
-      case 0:
+      case IPV6_NH_HOP_BY_HOP:
         if (process_hop_by_hop(p, lim, ctx, l, rem, q, prev) < 0)
       {
         return -1;
@@ -388,7 +388,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
         q += adv;
         break;
 
-      case 0x2c:
+      case IPV6_NH_FRAGMENT:
         flags = ((Ipv6FragmentHeader *) q)->offset_flags & 0xFFF8;
         flag = 1;
 
@@ -456,7 +456,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   e->fragment_count = 0;
   e->total_bytes = tot;
   e->fragments[e->fragment_count].length = (s16) tot;
-  set_value_and_enable(&e->fragments[e->fragment_count].buffer, (p + 0x28));
+  set_value_and_enable(&e->fragments[e->fragment_count].buffer, (p + 40));
   e->fragment_count = e->fragment_count + 1;
   NetMemcpy(&params.source, self + 8, sizeof(params.source));
   NetMemcpy(&params.destination, self + 0x18, sizeof(params.destination));
@@ -641,7 +641,7 @@ s16 ipv6_fragment_output(NetPacket *packet, Ipv6Header *hdr, s16 iface, u8 *link
     fh.reserved = 0;
     fh.offset_flags = 0;
     fh.ident = ipv6_protocol_state.ident;
-    hdr->next_header = 0x2c;
+    hdr->next_header = IPV6_NH_FRAGMENT;
     limit = room - sizeof(Ipv6FragmentHeader);
     limit &= 0xFFF8;
     iovp = &iov;

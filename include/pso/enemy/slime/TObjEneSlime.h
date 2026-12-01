@@ -13,10 +13,10 @@ struct SlimeChildSlot {
 };
 
 // The spawner's placement; the split slimes get copies numbered up from its enemy_index
-// and id, with child_count 0. Copied whole, as 0x40 bytes.
+// and id, with child_count 0. Copied whole, as 64 bytes.
 union SlimeSpawnTemplate {
     EnemyPlacement entry;
-    u8 bytes[0x40];
+    u8 bytes[64];
 };
 
 struct TObjEneSlime : public TObjEnemy {

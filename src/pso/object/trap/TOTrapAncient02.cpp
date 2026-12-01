@@ -49,6 +49,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = {NULL};
@@ -77,7 +79,7 @@ s32 uv_scroll_mesh_index;   // the mesh of it that scrolls
 
 void TOTrapAncient02R::init_trap_object_id() {
     switch_id = set_params[1];
-    if (switch_id < 0 || switch_id >= 0x100) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
 }
@@ -95,8 +97,8 @@ void TOTrapAncient02R::init_trap_param_clamped() {
     hits = scale.y;
     if (hits < 1) {
         hits = 1;
-    } else if (hits > 0x100) {
-        hits = 0x100;
+    } else if (hits > 256) {
+        hits = 256;
     }
 }
 
@@ -148,7 +150,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
         reset = 0;
     }
     timer = reset;
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     init_collision_body_parts(this, &trap_ancient02_collision_body, 1);
     refresh_collision_body_centers();
     actorFlags |= 0x60000000;
@@ -270,7 +272,7 @@ void TOTrapAncient02::render_particle_chain() {
     translate_matrix(0, n->pos[0], n->pos[1] + h344, n->pos[2]);
     setup_particle_tev(0);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     push_matrix();
@@ -278,7 +280,7 @@ void TOTrapAncient02::render_particle_chain() {
     translate_matrix(0, n->pos[0], n->pos[1] + h348, n->pos[2]);
     setup_particle_tev(0);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     begin_effect_render();
@@ -287,7 +289,7 @@ void TOTrapAncient02::render_particle_chain() {
     post_translate_matrix(n->pos);
     setup_particle_tev(1);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     pop_matrix();
@@ -297,7 +299,7 @@ void TOTrapAncient02::render_particle_chain() {
     rotate_matrix_y(0, spin_angle);
     setup_particle_tev(0);
     set_texture_list(texlist);
-    load_projection_tex_matrix(0x38E);
+    load_projection_tex_matrix(ANGLE_DEGREES(5));
     draw_ginja_model(n->model);
     reset_particle_tev();
     pop_matrix();
@@ -328,7 +330,7 @@ void TOTrapAncient02::update_springing() {
         break;
     case 2:
         player = find_nearest_visible_player(this, NULL, range);
-        if (player != 0xFFFF) {
+        if (player != NO_ENTITY_ID) {
             p = get_player_by_client_id(player);
             target = p;
             if (target != NULL) {
@@ -341,7 +343,7 @@ void TOTrapAncient02::update_springing() {
                     mode = 3;
                     phase = 2;
                 } else {
-                    player = 0xFFFF;
+                    player = NO_ENTITY_ID;
                     target = NULL;
                 }
             }
@@ -367,7 +369,7 @@ void TOTrapAncient02::update_springing() {
             mode = 0;
             phase = 0;
             h344 = 0.0f;
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
         break;
@@ -417,7 +419,7 @@ void TOTrapAncient02::update_holding() {
             mode = 0;
             phase = 0;
             h344 = 0.0f;
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
         break;
@@ -427,9 +429,9 @@ void TOTrapAncient02::update_holding() {
 void TOTrapAncient02::update_effects() {
     if (uv_scroll_last_tick != actor_frame_tick && uv_scroll_model != NULL) {
         uv_scroll_last_tick = actor_frame_tick;
-        scroll_ginja_mesh_uvs(uv_scroll_model, 0, 0xE, uv_scroll_mesh_index, 1);
+        scroll_ginja_mesh_uvs(uv_scroll_model, 0, 14, uv_scroll_mesh_index, 1);
     }
-    spin_angle += 0x888;
+    spin_angle += ANGLE_DEGREES(12);
     switch (mode) {
     case 1:
     case 2:
@@ -507,7 +509,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
     clamp_trap_level_param();
     calc_trap_count();
     init_trap_param_clamped();
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     target = NULL;
     h348 = 0.0f;
     h344 = 0.0f;
@@ -527,10 +529,10 @@ void *TOTrapAncient02R::create(ObjectSetData *set_data) {
 
 f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry state;
-    if (entity_id >= 0x4000 && set_entry != NULL) {
+    if (entity_id >= FIRST_OBJECT_ID && set_entry != NULL) {
         Vec v = position;
         v.y += h344 + h348;
-        spawn_particle_effect(&v, 0x1D0);
+        spawn_particle_effect(&v, 464);
         spawn_particle_effect(&v, 1);
         if (--hits <= 0) {
             hits = 0;
@@ -551,14 +553,14 @@ void TOTrapAncient02R::find_target_player() {
     calc_attach_pos();
     if (switch_id == -1 || is_current_floor_switch_set((u16)switch_id) == 1) {
         player = find_nearest_visible_player(this, NULL, range);
-        if (player != 0xFFFF) {
+        if (player != NO_ENTITY_ID) {
             target = get_player_by_client_id(player);
             if (target != NULL) {
                 if (horizontal_distance_squared(&target->position, &position) < range * range) {
                     mode = 2;
                 }
             } else {
-                player = 0xFFFF;
+                player = NO_ENTITY_ID;
                 target = NULL;
             }
         } else {
@@ -590,7 +592,7 @@ void TOTrapAncient02R::update_springing() {
         break;
     case 2:
         player = find_nearest_visible_player(this, NULL, range);
-        if (player != 0xFFFF) {
+        if (player != NO_ENTITY_ID) {
             TObjPlayer *p = get_player_by_client_id(player);
             target = p;
             if (target != NULL && p->get_floor() == get_current_floor() &&
@@ -613,17 +615,17 @@ void TOTrapAncient02R::update_springing() {
                         rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                         pop_matrix();
                     }
-                    ang = 10430.38043493439 * atan2_float(scratch_vec2.x, scratch_vec2.z);
+                    ang = RADIANS_TO_ANGLE * atan2_float(scratch_vec2.x, scratch_vec2.z);
                     switch (technique) {
                     case 1: {
                         DirectAttackPayload payload;
                         payload.kind = 3;
                         payload.power = scale_by_table_value(20.0f * (f32)tech_level + 240.0f);
                         target->receive_direct_attack(this, payload, NULL, -1, -1);
-                        spawn_particle_effect(&scratch_vec, 0xB9);
-                        spawn_particle_effect(&scratch_vec, 0xBA);
+                        spawn_particle_effect(&scratch_vec, 185);
+                        spawn_particle_effect(&scratch_vec, 186);
                         {
-                            new TTecZondeEff(tl_07, &scratch_vec, &scratch_vec2, 0x14000000, 0x14, range, 1.8f);
+                            new TTecZondeEff(tl_07, &scratch_vec, &scratch_vec2, 0x14000000, 20, range, 1.8f);
                         }
                         play_sound_effect(0x4002A408, &scratch_vec, 0, 0);
                         break;
@@ -642,11 +644,11 @@ void TOTrapAncient02R::update_springing() {
                         break;
                     }
                 } else {
-                    player = 0xFFFF;
+                    player = NO_ENTITY_ID;
                     target = NULL;
                 }
             } else {
-                player = 0xFFFF;
+                player = NO_ENTITY_ID;
                 target = NULL;
             }
         } else {
@@ -671,7 +673,7 @@ void TOTrapAncient02R::update_springing() {
             mode = 0;
             phase = 0;
             h344 = 0.0f;
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
         break;
@@ -708,7 +710,7 @@ void TOTrapAncient02R::update_holding() {
         mode = 0;
         phase = 0;
         h344 = 0.0f;
-        player = 0xFFFF;
+        player = NO_ENTITY_ID;
         target = NULL;
         break;
     }
@@ -719,11 +721,11 @@ void TOTrapAncient02R::calc_trap_count() {
     if (tech_level < 0) {
         tech_level = 0;
     } else if (game_difficulty_selection == 3) {
-        if (tech_level > 0x1D) {
-            tech_level = 0x1D;
+        if (tech_level > 29) {
+            tech_level = 29;
         }
-    } else if (tech_level > 0xE) {
-        tech_level = 0xE;
+    } else if (tech_level > 14) {
+        tech_level = 14;
     }
 }
 

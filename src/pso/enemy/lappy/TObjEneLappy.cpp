@@ -42,6 +42,8 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/render/TextureState.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 extern "C" const char rappy_variant_na_name[3] = "NA";
 
 // The Rag Rappy archive and its event variants (xs Christmas, es Easter, hw Halloween, picked by
@@ -135,16 +137,16 @@ BmlResourceDescriptor lappy_ap_xs_bml_descriptor = {
     "bm_ene_lappy_ap_xs.bml", lappy_ap_xs_model_names, lappy_ap_xs_motion_names, 2, 10,
 };
 TObjMotionAction lappy_motion_actions[10] = {
-    {1, 0, 6, 0.9f, 0},
-    {1, 1, 5, 0.7f, 0},
-    {2, 3, 8, 0.7f, 0},
-    {1, 3, 9, 1.8f, 1},
-    {1, 4, 3, 1.2f, 1},
-    {2, 1, 0, 1.0f, 4},
-    {2, 1, 1, 1.0f, 8},
-    {3, 6, 2, 0.6f, 0x10},
-    {2, 4, 4, 0.9f, 1},
-    {2, 4, 7, 0.5f, 0},
+    {MOTION_MODE_LOOP, 0, 6, 0.9f, 0},
+    {MOTION_MODE_LOOP, 1, 5, 0.7f, 0},
+    {MOTION_MODE_CHAIN, 3, 8, 0.7f, 0},
+    {MOTION_MODE_LOOP, 3, 9, 1.8f, 0x1},
+    {MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1},
+    {MOTION_MODE_CHAIN, 1, 0, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 1, 1, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1},
+    {MOTION_MODE_CHAIN, 4, 7, 0.5f, 0},
 };
 const char *lappy_variant_names[3] = {
     "RAG-LAPPY", "AL-LAPPY", rappy_variant_na_name,
@@ -246,7 +248,7 @@ s32 TObjEneLappy::advance_flee_step() {
     VecCopy(&prev_position, &position);
     VecCopy(&next, &body_center);
     vec3_add_to(&next, &velocity);
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if (csnVector(&body_center, &next, -1) != NULL) {
             return 0;
         }
@@ -255,7 +257,7 @@ s32 TObjEneLappy::advance_flee_step() {
         } else {
             dir = 1;
         }
-        for (tries = 0, angle = 0; tries < 0xF; tries++, angle += 0x1000) {
+        for (tries = 0, angle = 0; tries < 15; tries++, angle += 0x1000) {
             if (tries == 0) {
                 VecCopy(&step, &velocity);
             } else {
@@ -345,7 +347,7 @@ void TObjEneLappy::start_fleeing() {
     if (!(flags & LAPPY_FLEEING)) {
         this->lappy_flags = (flags | LAPPY_FLEEING);
         flee_turn_timer = 0;
-        this->flee_heading = (s32) (182.04445f * (360.0f * random_ratio()));
+        this->flee_heading = (s32) (DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     }
     this->mode = 1;
     this->move_phase = 3;
@@ -481,7 +483,7 @@ void TObjEneLappy::update_attacking() {
             }
             play_sound_effect(remap_area_sound_id(0x3BC0D, 5), &position, 0, 0);
             phase = 2;
-            timer = 0x1E;
+            timer = 30;
         }
         break;
     case 2:
@@ -602,11 +604,11 @@ void TObjEneLappy::update_moving() {
             if (flags == 1U) {
                 enemy_set_heading_velocity(3.5f * movementParameters->move_speed, this, rotation.y);
                 flee_turn_timer++;
-                if (((f32)flee_turn_timer > 15.0f) && (find_nearest_visible_player(this, &probe, 300.0f) != 0xFFFFU) && (angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(probe.x, probe.z))) < 0xAAA)) {
+                if (((f32)flee_turn_timer > 15.0f) && (find_nearest_visible_player(this, &probe, 300.0f) != NO_ENTITY_ID) && (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(probe.x, probe.z))) < ANGLE_DEGREES(15))) {
                     if (random_ratio() >= 0.5f) {
-                        turn = -0x4000;
+                        turn = -ANGLE_DEGREES(90);
                     } else {
-                        turn = 0x4000;
+                        turn = ANGLE_DEGREES(90);
                     }
                     rotation.y = rotation.y + turn;
                     flee_turn_timer = 0;
@@ -616,7 +618,7 @@ void TObjEneLappy::update_moving() {
                     return;
                 }
                 if (--dust_timer < 0) {
-                    spawn_particle_effect(&position, 0xF3);
+                    spawn_particle_effect(&position, 243);
                     dust_timer = 2;
                 }
                 play_persistent_sound(remap_sound_for_area(0x3AF12), this, &position, 0, 0);
@@ -662,7 +664,7 @@ void TObjEneLappy::run_move_action() {
 void TObjEneLappy::update_idle_state() {
     f32 range;
 
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if ((s8)home_idle_mode != 0) {
             range = 10.0f;
         } else {
@@ -765,17 +767,17 @@ void TObjEneLappy::refresh_target() {
     TObjPlayer *p;
     f32 best;
     f32 d;
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if (actorFlags & 0x1000) {
             if ((frame_timer -= 1.0f) < 0.0f) {
-                targetId = 0xFFFFU;
+                targetId = NO_ENTITY_ID;
                 frame_timer = 0.0f;
             } else {
                 targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             }
         } else if (test_actor_flags(0x10)) {
             i = 0;
-            best_id = 0xFFFF;
+            best_id = NO_ENTITY_ID;
             Vec v = lappy_target_zero_vec;
             best = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -784,7 +786,7 @@ void TObjEneLappy::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x800)) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -828,7 +830,7 @@ void TObjEneLappy::run_task() {
     target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
     if (target != NULL && (target->actorFlags & 0x800)) {
         target = NULL;
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
     }
     switch (mode) {
     case 0:
@@ -855,7 +857,7 @@ void TObjEneLappy::run_task() {
     if (!test_actor_flags(0x06000000) && !(lappy_flags & 4)) {
         submit_cursor_candidate(this, -1);
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     if (lappy_flags & 0x40) {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
         if (actorFlags & 0x800000) {
@@ -870,7 +872,7 @@ void TObjEneLappy::run_task() {
     }
     if (test_actor_flags(0x800) && !(lappy_flags & 2)) {
         down_timer++;
-        if (is_actor_cadence_frame(0x1E) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == 0xFFFFU) || (down_timer >= 0x384))) {
+        if (is_actor_cadence_frame(30) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
             start_fleeing();
             requested_action = 9;
         }
@@ -895,6 +897,7 @@ void *TObjEneLappy::create(EnemyPlacement *set) {
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 __declspec(section ".data") player_stats *lappy_boss_stats_handles[2];
@@ -977,12 +980,12 @@ void TObjEneLappy::load_resources() {
     } else {
         rappy_alternate_texture_list = rappy_bml_resource->models[1].texlist;
     }
-    rappy_visibility_node = find_model_node(rappy_bml_resource->models[0].model, 0x12);
+    rappy_visibility_node = find_model_node(rappy_bml_resource->models[0].model, 18);
     for (i = 0; i < 2; i++) {
-        lappy_boss_stats_handles[i] = register_boss(i + 0x18);
-        lappy_boss_stats_ptrs_b[i] = dispatch_shared_handler_b(i + 0x18);
-        lappy_object_handles[i] = register_object(i + 0x18);
-        lappy_variant_speed_ptr_table[i] = (f32 *)dispatch_shared_handler_a(i + 0x18);
+        lappy_boss_stats_handles[i] = register_boss(i + 24);
+        lappy_boss_stats_ptrs_b[i] = dispatch_shared_handler_b(i + 24);
+        lappy_object_handles[i] = register_object(i + 24);
+        lappy_variant_speed_ptr_table[i] = (f32 *)dispatch_shared_handler_a(i + 24);
     }
     {
         BmlResource *res = rappy_bml_resource;
@@ -1050,14 +1053,14 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     motion_list = rappy_bml_resource->motions;
     VecCopy(&position, &set->position);
     copy_xyz(&rotation, set->rotation);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(parameters); i++) {
         parameters[i] = set->parameters[i];
     }
     variant = set->variant != 0 ? 1 : 0;
     if (random_ratio() < 0.002f) {
         variant = 1;
         if (get_episode() == EPISODE_2) {
-            rappy_visibility_node = find_model_node(rappy_bml_resource->models[1].model, 0x12);
+            rappy_visibility_node = find_model_node(rappy_bml_resource->models[1].model, 18);
         }
     }
     if (variant == 0) {
@@ -1065,23 +1068,23 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     } else if (get_episode() == EPISODE_2) {
         switch (lappy_variant_id) {
         case 1:
-            set_param(0x4F);
+            set_param(79);
             break;
         case 2:
-            set_param(0x51);
+            set_param(81);
             break;
         case 3:
-            set_param(0x50);
+            set_param(80);
             break;
         default:
-            set_param(0x33);
+            set_param(51);
             break;
         }
     } else {
         set_param(6);
     }
     state36C = set->state;
-    resetTimer = 0xF;
+    resetTimer = 15;
     timer = resetTimer;
     VecCopy(&prev_position, &position);
     VecCopy(&home_position, &position);

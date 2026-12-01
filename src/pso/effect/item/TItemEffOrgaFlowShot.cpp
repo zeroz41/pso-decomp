@@ -22,6 +22,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/render/model_render_state.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -38,7 +39,7 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
     s32 i;
     if (is_local_client_floor_leader()) {
         build_6xAD_olga_flow_subordinate_boss_actions(&b);
-        for (i = 0; i < 0x40; i++) {
+        for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
             b.actions[i] = actions[i];
         }
         ((TItemEffOrgaFlowShot *)(&b))->bswap_6xAD_subordinate_action();
@@ -48,7 +49,7 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
 void clear_6xAD_action_buffer(s8 *buf) {
     s32 var_ctr;
 
-    for (var_ctr = 0x40; var_ctr != 0; var_ctr -= 1) {
+    for (var_ctr = 64; var_ctr != 0; var_ctr -= 1) {
         *buf = -1;
         buf += 1;
     }
@@ -69,7 +70,7 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossAct
     if (boss >= 0) {
         p = &command->actions[1];
         n = 0;
-        for (i = 0; i < 3; i++, p += 2) {
+        for (i = 0; i < ARRAY_COUNT(v); i++, p += 2) {
             if (p[0] < 0 || p[1] < 0) {
                 break;
             }
@@ -78,8 +79,8 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossAct
         }
         TBoss6Mag::set_path_points_by_index(boss, v, n);
     }
-    for (j = 0; j < 0x40; j++) {
-        if (command->actions[j] >= 0 && j >= 7 && j <= 0x26) {
+    for (j = 0; j < ARRAY_COUNT(command->actions); j++) {
+        if (command->actions[j] >= 0 && j >= 7 && j <= 38) {
             s8 c = command->actions[j];
             s32 idx = j - 7;
             s32 a = 0;
@@ -184,7 +185,7 @@ void TItemEffOrgaFlowShot::run_task() {
     if (length == max_length) {
         ::approach_value(&spread, 0.6f, max_spread);
     }
-    for (i = 0; i != 10; i++) {
+    for (i = 0; i != ARRAY_COUNT(trail); i++) {
         TObjBoss2Tunnel::decrement_packed_timer(&trail[i].color, 2);
     }
     if (spread == max_spread) {
@@ -208,7 +209,7 @@ TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *
     length = 0.0f;
     max_length = 200.0f;
     spread = 0.0f;
-    linger_frames = 0x14;
+    linger_frames = 20;
     forward.x = sin_table_lookup(angle);
     forward.y = 0.0f;
     forward.z = cos_table_lookup(angle);

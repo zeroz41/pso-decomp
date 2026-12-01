@@ -185,7 +185,7 @@ void MovieState::free_buffer() {
 
 void MovieState::init(const char *filename) {
     reset_movie_state();
-    memset(&handle, 0, 0xC8);
+    memset(&handle, 0, 200);
     buffer = xmalloc(0x420000);
     handle = NULL;
     pad_C8 = 1;
@@ -316,6 +316,7 @@ void TMovie::run_task() {
             Vec eye = movie_camera_eye;
             Vec at = movie_camera_target;
             Vec up = movie_camera_up;
+            // 0x4B angle units (under half a degree), not 75 degrees like the other callers.
             set_perspective_projection_from_fov(0x4B, 1.1333334f, 1.0f, 21000.0f);
             set_camera_look_at(&eye, &at, &up);
             this->player->update_stop();
@@ -335,7 +336,7 @@ TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TM
     module = NULL;
     this->movie_mode = movie_mode;
     player = NULL;
-    strncpy(this->filename, filename, 0x20);
+    strncpy(this->filename, filename, sizeof(this->filename));
     RelModuleBuffer *loaded = new RelModuleBuffer;
     if (loaded != NULL) {
         loaded = load_rel_module(loaded, "movie.rel");

@@ -7,6 +7,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/system/ArrayCount.h"
 
 void TBoss5GryphonLightning::get_end_position(Vec *out) {
     VecCopy(out, &this->end);
@@ -64,11 +65,11 @@ TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 sc
     VecCopy(&this->end, &this->start);
     this->scale = scale;
     this->age = 0;
-    this->effects[0] = spawn_continuous_particle_effect_with_flags(&this->start, 0x20c, 0x40);
-    this->effects[1] = spawn_continuous_particle_effect_with_flags(&this->start, 0x20e, 0x40);
-    this->effects[2] = spawn_continuous_particle_effect_with_flags(&this->end, 0x20f, 0x40);
-    this->effects[3] = spawn_continuous_particle_effect_with_flags(&this->end, 0x216, 0x40);
-    for (i = 0; i < 4; i++) {
+    this->effects[0] = spawn_continuous_particle_effect_with_flags(&this->start, 524, 0x40);
+    this->effects[1] = spawn_continuous_particle_effect_with_flags(&this->start, 526, 0x40);
+    this->effects[2] = spawn_continuous_particle_effect_with_flags(&this->end, 527, 0x40);
+    this->effects[3] = spawn_continuous_particle_effect_with_flags(&this->end, 534, 0x40);
+    for (i = 0; i < ARRAY_COUNT(this->segments); i++) {
         VecCopy(&this->segments[i].pos, &this->start);
         this->segments[i].length = 0.0f;
     }

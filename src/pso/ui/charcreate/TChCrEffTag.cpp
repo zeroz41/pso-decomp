@@ -12,7 +12,7 @@ void TChCrEffTag::draw_chcr_tag_heading_frame() {
     vec2f pos;
     pos.x = 62.0f;
     pos.y = 67.0f;
-    TChCrEffWall::draw_default_sprite(0x36, &pos, -2.75f);
+    TChCrEffWall::draw_default_sprite(54, &pos, -2.75f);
 }
 void TChCrEffTag::draw_chcr_tag_frame() {
     vec2f position;
@@ -21,9 +21,9 @@ void TChCrEffTag::draw_chcr_tag_frame() {
     position.x = 0.0f;
     scale.x = width / 32.0f;
     scale.y = 1.0f;
-    draw_ui_sprite_opaque(0x34, &position, &scale, -3.0625f);
+    draw_ui_sprite_opaque(52, &position, &scale, -3.0625f);
     position.x = width;
-    TChCrEffWall::draw_default_sprite(0x35, &position, -3.0625f);
+    TChCrEffWall::draw_default_sprite(53, &position, -3.0625f);
 }
 
 const char *TChCrEffTag::name = "TChCrEffTag";
@@ -96,8 +96,8 @@ TChCrEffTag::TChCrEffTag(TObject *parent) : TObject(parent) {
     heading = -1;
     TChCrEffTag::selected_heading = -1;
     label = NULL;
-    targetWidth = 1e+02f;
-    width = 1e+02f;
+    targetWidth = 100.0f;
+    width = 100.0f;
 }
 
 

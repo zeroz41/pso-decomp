@@ -59,6 +59,9 @@
 
 #include "pso/object/base/TAttackCollider.h"
 #include "pso/render/MaterialShadeFade.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
@@ -92,17 +95,17 @@ BmlResourceDescriptor bm_ene_df2_bringer_resource_descriptor = {
     "bm_ene_df2_bringer.bml", bm_ene_df2_bringer_model_names, bm_ene_df2_bringer_motion_names, 1, 11
 };
 TObjMotionAction bringer_motion_actions[11] = {
-    { 1, 0, 9, 0.8f, 0 },
-    { 1, 0, 10, 1.0f, 0 },
-    { 1, 0, 7, 1.0f, 0 },
-    { 3, 0, 4, 0.6f, 0 },
-    { 3, 0, 6, 0.6f, 0 },
-    { 3, 0, 0, 0.6f, 0 },
-    { 3, 0, 2, 0.7f, 0 },
-    { 3, 0, 5, 0.6f, 0 },
-    { 1, 0, 1, 0.6f, 0 },
-    { 3, 0, 8, 0.4f, 0 },
-    { 3, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 0.8f, 0 },
+    { MOTION_MODE_LOOP, 0, 10, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 7, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 0, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
 };
 
 
@@ -202,10 +205,10 @@ void TObjEneDf2Bringer::load_resources() {
   {
     TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
   }
-  bringer_boss_stats_handle = register_boss(0xD);
-  bringer_boss_stats_ptr_b = dispatch_shared_handler_b(0xD);
-  bringer_object_handle = register_object(0xD);
-  df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(0xD);
+  bringer_boss_stats_handle = register_boss(13);
+  bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
+  bringer_object_handle = register_object(13);
+  df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(13);
   df2_bringer_render_node_index = 0;
   df2_bringer_render_rotation_x = 0;
   df2_bringer_render_point_cursor = 0;
@@ -218,7 +221,7 @@ void TObjEneDf2Bringer::load_resources() {
     ids[1] = 0x1A;
     ids[2] = 0x1E;
     ids[3] = 0x1E;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < ARRAY_COUNT(offs); i++)
     {
       offs[i].x = 0.0f;
       offs[i].y = 0.0f;
@@ -308,17 +311,17 @@ void TObjEneDf2Bringer::init_enemy() {
     reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
     set_state_8();
     this->movementParameters = &bringer_init_params;
-    initialize_enemy_state(0x24);
+    initialize_enemy_state(36);
     this->wall_reach = 20.0f;
-    enemy_init_acquire_period(0x1E);
-    enemy_init_validate_period(0x1E);
+    enemy_init_acquire_period(30);
+    enemy_init_validate_period(30);
     this->status_flags = 0;
     this->status_flags |= 1;
     this->body_fade.reset_obstruction_fade();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
         this->renderFadeStates[i].activate_and_dispatch();
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->node_points); i++) {
         VecCopy(&this->node_points[i], &this->position);
     }
     this->twist_angle = 0;
@@ -368,7 +371,7 @@ void TObjEneDf2Bringer::run_task() {
     }
     if (update_status_effects() != 4) {
         update_action_state();
-        texture_scroll = texture_scroll + 0xC;
+        texture_scroll = texture_scroll + 12;
         texture_scroll = (u8)texture_scroll;
         hits = hit_count;
         if (hits <= 2) {
@@ -449,7 +452,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     check_enemy_body_collisions(this);
     if (bodies->flags & 0x180000) {
         hit = 1;
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             player = (TObjPlayer *)TObjPlayer::get_battle_param(i);
             if (player == NULL) {
                 break;
@@ -490,12 +493,12 @@ void TObjEneDf2Bringer::spawn_offset_particle() {
     stack.z = 7.0f;
     rotate_xz_pair_by_angle(&stack.x, &stack.z, rotation.y);
     vec3_add_to(&stack, &position);
-    spawn_particle_effect(&stack, 0xF3);
+    spawn_particle_effect(&stack, 243);
 }
 
 void TObjEneDf2Bringer::spawn_particle_if_in_band() {
     if (is_passing_frame(0.0f) || is_passing_frame(8.0f)) {
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 240);
     }
 }
 
@@ -528,7 +531,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
     f32 dist;
     f32 best;
     best = 0.0f;
-    id = 0xFFFF;
+    id = NO_ENTITY_ID;
     count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
@@ -541,7 +544,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
             }
         }
     }
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         enemy_set_target_id(id);
         return 1;
     }
@@ -672,7 +675,7 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
         if (((s32)this->update_linked_position(300.0f)) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->rotation.y = (s32) (10430.38043493439 * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
+            this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
             this->transition_enemy_state(2);
         }
     case 5:
@@ -710,7 +713,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         this->step++;
         switch (this->counter) {
         case 0:
-            if (this->step > 0x14) {
+            if (this->step > 20) {
                 this->counter = 1;
                 this->requested_action = 3;
                 play_sound_effect(this->remap_sound_for_area(0x4003B40E), &this->position, 0, 0);
@@ -722,7 +725,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
             break;
         case 1:
             this->update_if_in_band();
-            if (this->get_flag_b4() != 0) {
+            if (this->test_motion_held()) {
                 this->counter = 2;
             }
             break;
@@ -767,7 +770,7 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
                 this->step = 2;
             } else {
                 this->counter++;
-                if (this->counter >= 0x3C) {
+                if (this->counter >= 60) {
                     this->step = 1;
                     this->body_fade.reset_color();
                     this->status_flags |= 2;
@@ -819,9 +822,9 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
             enemy_copy_target_destination();
             update_velocity();
         }
-        ang = (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, 0x2000);
+        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
         prm = df2_bringer_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
@@ -872,7 +875,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (is_passing_frame(11.0f) || is_passing_frame(21.0f)) {
                 spawn_offset_particle();
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 requested_action = 2;
                 step = 1;
                 status_flags |= 4;
@@ -882,8 +885,8 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 enemy_copy_target_destination();
                 update_velocity();
             }
-            rotation.y = approach_angle_limited(rotation.y, (s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
-            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, 0x2000);
+            rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
+            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, ANGLE_DEGREES(45));
             check_collisions();
             break;
         case 1:
@@ -928,7 +931,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (counter >= 10) {
                 requested_action = 3;
                 update_if_in_band();
-                if (get_flag_b4() != 0) {
+                if (test_motion_held()) {
                     step = 3;
                 }
                 speed *= 0.95f;
@@ -984,7 +987,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
     case 0:
         advance_animation();
         angle = rotation.y;
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, 0x2000);
+        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
         switch (counter) {
         case 0:
             if (is_passing_frame(11.0f)) {
@@ -1006,7 +1009,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
                 play_sound_effect(remap_sound_for_area(0x4003A30C), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 requested_action = 0;
                 counter = 1;
                 step = 0;
@@ -1045,7 +1048,7 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
         advance_animation();
         stagger_timer--;
         if (emitter == NULL) {
-            emitter = create_particle_emitter(&node_points[0], 0x100);
+            emitter = create_particle_emitter(&node_points[0], 256);
             if (emitter != NULL) {
                 emitter->enable();
             }
@@ -1093,11 +1096,11 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
         advance_animation();
         switch (step) {
         case 0:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 if (target_farthest_visible_player() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
-                    target_angle = (u16)(s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+                    target_angle = (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                     step = 1;
                     requested_action = 1;
                 } else {
@@ -1114,7 +1117,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                     play_sound_effect(remap_sound_for_area(0x4003B20B), &position, 0, 0);
                 }
                 if ((e = emitter) == NULL) {
-                    emitter = create_particle_emitter(&node_points[3], 0xEB);
+                    emitter = create_particle_emitter(&node_points[3], 235);
                     if (emitter != NULL) {
                         emitter->enable();
                     }
@@ -1139,14 +1142,14 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
             play_move_sound();
             break;
         case 2:
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 if (TObjEneDD::check_v2_mode()) {
                     counter++;
                     if (counter < 3) {
                         if (target_farthest_visible_player() != 0) {
                             enemy_copy_target_destination();
                             update_velocity();
-                            target_angle = (u16)(s32)(10430.38043493439 * atan2_float(destination_direction.x, destination_direction.z));
+                            target_angle = (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                             step = 1;
                             requested_action = 1;
                         } else {
@@ -1176,12 +1179,12 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 shot_launcher->setup_dir_shot(&node_points[2], target_angle, spd);
             }
             if ((e = emitter) == NULL) {
-                emitter = create_particle_emitter(&position, 0xED);
+                emitter = create_particle_emitter(&position, 237);
                 if (emitter != NULL) {
                     Angle3 ang;
                     ang.x = 0;
-                    ang.y = target_angle - 0x4000;
-                    ang.z = -0x4000;
+                    ang.y = target_angle - ANGLE_DEGREES(90);
+                    ang.z = -ANGLE_DEGREES(90);
                     emitter->set_flags(2);
                     emitter->set_direction(&ang);
                     emitter->enable();
@@ -1222,7 +1225,7 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
         this->set_active();
         break;
     case 3:
-        if (this->get_flag_b4() != 0 && this->check_stage_advance() == 0) {
+        if (this->test_motion_held() && this->check_stage_advance() == 0) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
@@ -1247,7 +1250,7 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
 void TObjEneDf2Bringer::update_death_state(s32 reason) {
     switch (reason) {
     case 4:
-        this->requested_action = 0xA;
+        this->requested_action = 10;
         this->status_flags &= ~3;
         this->status_flags |= 2;
         this->disable_body_collision();
@@ -1375,7 +1378,7 @@ void TObjEneDf2Bringer::render() {
         texlist->textures[1].texture = saved_texture;
         return;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_points); i++) {
         VecCopy(&node_points[i], &body_center);
     }
 }

@@ -28,6 +28,10 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueEmitterTable.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TTecGiFoie::name = "TTecGiFoie";
 
@@ -59,10 +63,10 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     if (this->collidable != NULL) {
         this->collidable->bodies->radius = 5.0f + this->params.range;
     }
-    for (i = 0; i < 32; i++) {
-        this->hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(this->hitIds); i++) {
+        this->hitIds[i] = NO_ENTITY_ID;
     }
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(this->orbits); j++) {
         this->orbits[j] = NULL;
     }
     this->hitCursor = 0;
@@ -71,8 +75,8 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
         Vec p;
         s32 angle;
         s32 step;
-        step = (s32)(182.04445f * (f32)(360 / orbit_counts[this->band]));
-        angle = step * k + 0x4000;
+        step = (s32)(DEGREES_TO_ANGLE * (f32)(360 / orbit_counts[this->band]));
+        angle = step * k + ANGLE_DEGREES(90);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, angle);
         matrix_mult_vec(0, &v, &v);
@@ -150,7 +154,7 @@ void TTecGiFoie::run_task() {
 
 TTecGiFoie::~TTecGiFoie() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->orbits); i++) {
         if (TObject::is_parents_unqueued(this->orbits[i])) {
             this->orbits[i]->queue_destruction();
         }
@@ -160,7 +164,7 @@ TTecGiFoie::~TTecGiFoie() {
 void TTecGiFoie::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -168,13 +172,13 @@ void TTecGiFoie::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 1;
         hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, 1, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIFOIE, -1);
     }
 }
 
@@ -199,8 +203,8 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
         this->particles = new TParticleCtrl *[1];
         r.x = 0;
         r.y = 0;
-        r.z = 0x4000;
-        this->particles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&this->center, &r, 0x19D);
+        r.z = ANGLE_DEGREES(90);
+        this->particles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&this->center, &r, 413);
         this->radius = 5.0f;
     } else {
         s32 i;
@@ -210,15 +214,15 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
             const TechniqueEmitterSourceRow *p;
             r.x = 0;
             r.y = 0;
-            r.z = 0x4000;
+            r.z = ANGLE_DEGREES(90);
             p = &gifoie_emitter_bands[this->band].rows[i];
             this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->center, &r, p->entry, (p->flags & 0x1000) ? (u16)0x2000 : (u16)0);
             if (this->band == 2) {
-                if (level >= 0xF && level < 0x19) {
+                if (level >= 15 && level < 25) {
                     if (i <= 1 && this->particles[i] != NULL) {
                         this->particles[i]->set_scale(1.3f, 1.3f);
                     }
-                } else if (level >= 0x19 && level < 0x1E) {
+                } else if (level >= 25 && level < 30) {
                     if (i <= 1 && this->particles[i] != NULL) {
                         this->particles[i]->set_scale(1.3f, 1.8f);
                     }
@@ -273,13 +277,13 @@ void TTecGiFoieFlame::run_task() {
     if (planar) {
         Vec offset;
         radius += 0.015;
-        angle += 0x1C71;
+        angle += ANGLE_DEGREES(40);
         offset.x = radius * cos_table_lookup(angle);
         offset.z = radius * sin_table_lookup(angle);
         offset.y = 0.0f;
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, yaw);
-        rotate_matrix_x(0, 0x4000);
+        rotate_matrix_x(0, ANGLE_DEGREES(90));
         rotate_vector_by_matrix(0, &offset, &offset);
         pop_matrix();
         pos.x = center.x + offset.x;
@@ -287,8 +291,8 @@ void TTecGiFoieFlame::run_task() {
         pos.z = center.z + offset.z;
     } else {
         radius += 0.55f;
-        angle += (s32)(182.04445f * (band + 9));
-        pos.y = flame_bob_heights[bob] * sin_table_lookup((s32)(182.04445f * (f32)(frames * 15))) + center.y;
+        angle += (s32)(DEGREES_TO_ANGLE * (band + 9));
+        pos.y = flame_bob_heights[bob] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(frames * 15))) + center.y;
         pos.x = radius * cos_table_lookup(angle) + center.x;
         pos.z = radius * sin_table_lookup(angle) + center.z;
     }
@@ -307,11 +311,11 @@ void TTecGiFoieFlame::run_task() {
     } else {
         u32 i;
         s16 roll;
-        rot.y = (s32)(10430.38043493439 * atan2_float(pos.x - center.x, pos.z - center.z));
+        rot.y = (s32)(RADIANS_TO_ANGLE * atan2_float(pos.x - center.x, pos.z - center.z));
         roll = i = 0;
-        rot.x = rot.y - 0x8000;
+        rot.x = rot.y - ANGLE_DEGREES(180);
         rot.y = roll;
-        rot.z = 0x4000;
+        rot.z = ANGLE_DEGREES(90);
         for (; i < gifoie_emitter_bands[band].count; i++) {
             particles[i]->set_position(&pos);
             particles[i]->set_direction(&rot);
@@ -320,15 +324,15 @@ void TTecGiFoieFlame::run_task() {
 }
 
 void TTecGiFoie::calc_params() {
-    TechniqueParams *scaled = calc_technique_parameters(1, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIFOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[1].base + tech_high_level_linear_power_table[1].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[1].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_GIFOIE].power;
     }
 }
 

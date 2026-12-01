@@ -111,9 +111,9 @@ void TObjEneRe4Bit::init() {
     set_state_8();
     movementParameters = &re4_bit_init_params;
     if (enabled == 1) {
-        initialize_enemy_state(0x20);
+        initialize_enemy_state(32);
     } else {
-        initialize_enemy_state(0x21);
+        initialize_enemy_state(33);
     }
     wall_reach = 3.0f;
     behavior_flags = 0;
@@ -453,7 +453,7 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         this->state_step = 0;
         return;
     case 3:
-        if (this->state_step > 0xF) {
+        if (this->state_step > 15) {
             this->transition_enemy_state(1);
         }
         return;

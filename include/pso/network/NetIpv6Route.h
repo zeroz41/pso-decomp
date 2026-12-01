@@ -79,9 +79,9 @@ struct Ipv6NdNeighbor {
     u8 padD[3];
     Ipv6NdPending *pending; /* 0x10 */
     s16 probes;             /* 0x14 */
-    u8 addr[0x10];          /* 0x16 */
+    u8 addr[16];            /* 0x16 */
     s16 lladdr_len;         /* 0x26 */
-    u8 lladdr[0x20];        /* 0x28 */
+    u8 lladdr[32];          /* 0x28 */
 };
 /* A default router list entry (tag "DLE"). */
 struct Ipv6NdRouter {
@@ -93,7 +93,7 @@ struct Ipv6NdRouter {
     u8 padA[2];
     s32 reachable_time; /* 0x0C: ms, from the router advertisement */
     s32 retrans_timer;  /* 0x10: ms, from the router advertisement */
-    u8 addr[0x10];      /* 0x14 */
+    u8 addr[16];        /* 0x14 */
 };
 /* ipv6_neighbor_discovery_state: init_buffer_descriptor_b fills 0x00-0x1B and
    NetIPv6ApplyNeighborDiscoveryDefaults the rest (times in seconds). */

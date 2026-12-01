@@ -37,7 +37,7 @@ struct TOHealGeneral : public TObjMapObject {
     // The two particle effects' positions; get_center returns the second.
     Vec effect_pos[2];
     TParticleCtrl *effects[2];  // the two particle effects, released by the destructor
-    u16 heal_target;  // the player being healed, 0xFFFF for none
+    u16 heal_target;  // the player being healed, NO_ENTITY_ID for none
     u8 pad_f6[0x2];
 };
 

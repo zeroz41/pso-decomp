@@ -9,7 +9,7 @@ void TItemWeaponWokOfAkikosShop::draw_held_model() {
     NJS_OBJECT *saved_model = item_model;
     draw_weapon_model();
     item_model = second_model;
-    draw_weapon_at_joint(0x23);
+    draw_weapon_at_joint(35);
     item_model = saved_model;
 }
 

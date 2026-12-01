@@ -26,7 +26,7 @@ const char *TWindowArea::class_name = "TWindowArea";
 
 TWindowArea::TWindowArea() : TWindowRoom(NULL) {
     this->m_name = TWindowArea::class_name;
-    const NJS_POINT2 *position = get_window_layout_position(0x25);
+    const NJS_POINT2 *position = get_window_layout_position(37);
     copy_vec2(frame_position, (void *)position);
     this->tabParameter = 0.0f;
 }
@@ -71,7 +71,7 @@ void update_area_count_text(TWindowArea *area) {
 
 void TWindowArea::set_count_ratio_text(s32 count, s32 total) {
     text_builder_reset();
-    text_builder_append((const char *)(get_message_text(0x67)));
+    text_builder_append((const char *)(get_message_text(103)));
     append_text_space();
     append_padded_number((count), (2U));
     text_builder_append("/");

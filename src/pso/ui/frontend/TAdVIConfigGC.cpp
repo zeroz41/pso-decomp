@@ -26,6 +26,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/player/PlayerCommands.h"
+#include "pso/system/ArrayCount.h"
 
 // The entity id of the first player whose bit is clear in confirmed_mask & in_range_mask, or 0.
 s32 WarpPartyCheck::find_active_player() {
@@ -96,15 +97,15 @@ void WarpPartyCheck::open_player_names_window() {
         win->close();
         win = 0;
     }
-    win = create_check_box_window_on_layer(get_window_layout_position(0x5A), &player_names_window_pos, (s32)local_client_id);
+    win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos, (s32)local_client_id);
     if (win != 0) {
         win->disable_input();
         win->set_close_flag();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(names); i++) {
             p = get_player_by_client_id(i);
             if (p != NULL) {
-                strncpy(names[i], p->appearance.name, 0x17);
-                names[i][0x17] = 0;
+                strncpy(names[i], p->appearance.name, sizeof(names[i]) - 1);
+                names[i][sizeof(names[i]) - 1] = 0;
                 win->dispatch_without_flags(names[i], i);
             } else {
                 names[i][0] = 0;

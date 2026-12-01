@@ -7,6 +7,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/render/render_util.h"
+#include "pso/system/ArrayCount.h"
 const char *TAdGameStartLineGC::name = "TAdGameStartLineGC";
 
 NJS_TEXLIST *TAdGameStartLineGC::texture_list;
@@ -17,7 +18,7 @@ void TAdGameStartLineGC::draw_lines() {
     begin_screen_draw(1);
     set_texture_list(texture_list);
     set_draw_texture_and_color(0, m_color);
-    for (u32 i = 0; i < 4; i++) {
+    for (u32 i = 0; i < ARRAY_COUNT(m_quads); i++) {
         draw_textured_quad_at_depth(&m_quads[i].x0, 0.0001f * i + 0.795f);
     }
     end_screen_draw();
@@ -45,11 +46,11 @@ void TAdGameStartLineGC::run_task() {
         m_rest[2].x1 = m_right_x - 384.0f;
         m_rest[3].x0 = m_right_x - 384.0f;
         m_rest[3].x1 = m_right_x - 640.0f;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(m_centers); i++) {
             m_centers[i].x = 0.5f * (m_rest[i].x1 - m_rest[i].x0) + m_rest[i].x0;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_rest); i++) {
         m_quads[i].x0 = m_scale_x * (m_rest[i].x0 - m_centers[i].x) + m_centers[i].x;
         m_quads[i].y0 = m_scale_y * (m_rest[i].y0 - m_centers[i].y) + m_centers[i].y;
         m_quads[i].x1 = m_scale_x * (m_rest[i].x1 - m_centers[i].x) + m_centers[i].x;
@@ -90,7 +91,7 @@ TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
     self->m_rest[3].y0 = self->m_right_y;
     self->m_rest[3].x1 = self->m_right_x - 640.0f;
     self->m_rest[3].y1 = self->m_right_y - 128.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(self->m_centers); i++) {
         self->m_centers[i].x = 0.5f * (self->m_rest[i].x1 - self->m_rest[i].x0) + self->m_rest[i].x0;
         self->m_centers[i].y = 0.5f * (self->m_rest[i].y1 - self->m_rest[i].y0) + self->m_rest[i].y0;
     }

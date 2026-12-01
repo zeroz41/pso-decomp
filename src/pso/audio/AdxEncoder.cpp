@@ -3,11 +3,13 @@
 #include "pso/audio/AdxLock.h"
 #include "pso/network/TLobby.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/IntLimits.h"
 #include <string.h>
 #include "pso/audio/AdxEncoder.h"
 #include "pso/audio/AdxHeader.h"
 
 #include "types.h"
+#include "pso/system/ArrayCount.h"
 
 #define ADXENC_MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define ADXENC_MIN(a, b) (((a) < (b)) ? (a) : (b))
@@ -33,7 +35,7 @@ void adx_encoder_exec_server(void) {
             adx_encoder_step_context(&enc[i]);
         }
         i++;
-    } while (i < 8);
+    } while (i < ARRAY_COUNT(adx_encoder_context_pool));
 }
 
 inline void set_coef(AdxEncCoef *d, s16 coef1, s16 coef2) {
@@ -120,7 +122,7 @@ void adx_encoder_set_input_info(AdxEncoder *enc, s32 channels, s32 sample_rate, 
     enc->sample_rate = sample_rate;
     enc->total_samples = total_samples;
     enc->header_samples = total_samples;
-    enc->data_offset = 0x11C;
+    enc->data_offset = 284;
 }
 
 void adx_encoder_end_input(AdxEncoder *enc) {
@@ -157,13 +159,13 @@ void adx_encoder_destroy(AdxEncoder *enc) {
 inline AdxEncHistory *alloc_history(void) {
     AdxEncHistory *h;
     s32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_encoder_history_pool); i++) {
         h = &adx_encoder_history_pool[i];
         if (h->used == 0) {
             break;
         }
     }
-    return (i < 16) ? h : NULL;
+    return (i < ARRAY_COUNT(adx_encoder_history_pool)) ? h : NULL;
 }
 
 inline AdxEncChannel *alloc_channel(s32 block_samples) {
@@ -173,7 +175,7 @@ inline AdxEncChannel *alloc_channel(s32 block_samples) {
     if (h == NULL) {
         return NULL;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_encoder_channel_work_pools); i++) {
         c = &adx_encoder_channel_work_pools[i];
         if (c->used == 0) {
             break;
@@ -181,7 +183,7 @@ inline AdxEncChannel *alloc_channel(s32 block_samples) {
     }
     c->block_samples = block_samples;
     c->history = h;
-    if (i < 16) {
+    if (i < ARRAY_COUNT(adx_encoder_channel_work_pools)) {
         c->used = 1;
     } else {
         c = NULL;
@@ -196,12 +198,12 @@ AdxEncoder *adx_encoder_create(s32 nch, SjRingBuffer **src, SjRingBuffer *dst) {
     s32 i;
 
     len = strlen(adx_encoder_copyright_tag);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_encoder_context_pool); i++) {
         if (adx_encoder_context_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 8) {
+    if (i == ARRAY_COUNT(adx_encoder_context_pool)) {
         return NULL;
     }
     enc = &adx_encoder_context_pool[i];
@@ -215,7 +217,7 @@ AdxEncoder *adx_encoder_create(s32 nch, SjRingBuffer **src, SjRingBuffer *dst) {
     enc->bytes_written = 0;
     enc->samples_encoded = 0;
     enc->pad_34 = 0x7FFF0000;
-    enc->data_offset = len + 0x20;
+    enc->data_offset = len + 32;
     enc->data_offset = (enc->data_offset + 3) / 4 * 4;
     enc->data_offset = (enc->data_offset - 4 > 14) ? enc->data_offset - 4 : 14;
     enc->encoding_type = 3;
@@ -381,7 +383,7 @@ s32 write_adx_header(AdxEncoder *encoder, SjRingBuffer *s) {
     if (header_put16(s, &h) != 1) {
         goto fail;
     }
-    total = 0x1C;
+    total = 28;
     if (encoder->loop_count > 0) {
         h = encoder->loop_type;
         if (header_put16(s, &h) != 1) {
@@ -417,7 +419,7 @@ s32 write_adx_header(AdxEncoder *encoder, SjRingBuffer *s) {
             if (header_put32(s, &w) != 1) {
                 goto fail;
             }
-            total += 0x14;
+            total += 20;
         }
     }
     c = 0;
@@ -475,7 +477,7 @@ s32 adx_write_zero_padded_block(AdxEncoder *enc) {
     if (enc->loop_count <= 0) {
         n = enc->block_size;
     } else {
-        n = (((off + enc->block_size + 0x7FF) / 2048) << 11) - off;
+        n = (((off + enc->block_size + 0x7FF) / 0x800) << 11) - off;
     }
     len = n - 4;
     if (s->interface->get_available(s, 0) < n) {
@@ -599,7 +601,7 @@ s32 adx_write_encoded_blocks(AdxEncoder *enc) {
         c = v;
         stream_put_bytes(s, &c, 1);
         stream_put_bytes(s, enc->block_data[i], 16);
-        total += 0x12;
+        total += 18;
     }
     return total;
 }
@@ -630,7 +632,7 @@ void adx_encoder_finish_block(AdxEncoder *enc, s32 ch) {
     for (i = 0; i < enc->block_samples; i++) {
         in[i] = (c == NULL) ? 0 : c->samples[i];
         v = (s32)(c->inv_scale * in[i]);
-        r = ADXENC_MIN(0x7FFF, ADXENC_MAX(-0x8000, v));
+        r = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, v));
         clamped[i] = r;
         if (clamped[i] < 0) {
             q = (r - 0x924) / 0x1249;
@@ -639,7 +641,7 @@ void adx_encoder_finish_block(AdxEncoder *enc, s32 ch) {
         }
         q = ADXENC_MIN(ADXENC_MAX(-8, q), 7);
         v = (s32)(c->inv_scale * (q * c->scale));
-        r = ADXENC_MIN(0x7FFF, ADXENC_MAX(-0x8000, v));
+        r = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, v));
         decoded[i] = r;
         if (i % per_byte == 0) {
             k = 1;
@@ -663,7 +665,7 @@ inline void predict_sample(AdxEncChannel *c, s32 i, s16 smp) {
     }
     if (c != NULL) {
         s32 d = smp - ((c->coef.coef1 * c->hist1) >> 12) - ((c->coef.coef2 * c->hist2) >> 12);
-        s16 r = ADXENC_MIN(32767, ADXENC_MAX(-32768, d));
+        s16 r = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, d));
         c->samples[i] = r;
         if (__abs(r) > c->peak) {
             c->peak = __abs(r);
@@ -690,7 +692,7 @@ inline void decode_sample(AdxEncChannel *c, s16 v) {
     AdxEncHistory *dec = c->history;
     if (dec != NULL) {
         s32 d = v + ((dec->coef.coef1 * dec->hist1 + dec->coef.coef2 * dec->hist2) >> 12);
-        s16 h = ADXENC_MIN(ADXENC_MAX(d, -32768), 32767);
+        s16 h = ADXENC_MIN(ADXENC_MAX(d, S16_MIN), S16_MAX);
         dec->hist2 = dec->hist1;
         dec->hist1 = h;
     }
@@ -727,16 +729,16 @@ s32 adx_encoder_process_step(AdxEncoder *enc, s32 ch) {
         predict_sample(c, i, s);
         d = residual(c, i);
         f = d * c->inv_scale;
-        v = ADXENC_MIN(32767, ADXENC_MAX(-32768, f));
+        v = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, f));
         if (v < 0) {
-            q = (v - 2340) / 4681;
+            q = (v - 0x924) / 0x1249;
         } else {
-            q = (v + 2340) / 4681;
+            q = (v + 0x924) / 0x1249;
         }
         k = ADXENC_MIN(ADXENC_MAX(-8, q), 7);
         c->quantized[i] = k;
         f = k * c->scale;
-        d = ADXENC_MIN(32767, ADXENC_MAX(-32768, f));
+        d = ADXENC_MIN(S16_MAX, ADXENC_MAX(S16_MIN, f));
         decode_sample(c, d);
         smp++;
     }

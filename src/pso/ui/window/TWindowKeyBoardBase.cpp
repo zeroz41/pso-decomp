@@ -57,22 +57,22 @@ extern "C" {
 #pragma push
 #pragma readonly_strings on
 int TWindowKeyBoardBase::is_alnum(u16 code) {
-    if ((s32) code < 0x30) {
+    if ((s32) code < '0') {
         return 0;
     }
-    if ((s32) code <= 0x39) {
+    if ((s32) code <= '9') {
         return 1;
     }
-    if ((s32) code < 0x41) {
+    if ((s32) code < 'A') {
         return 0;
     }
-    if ((s32) code <= 0x5A) {
+    if ((s32) code <= 'Z') {
         return 1;
     }
-    if ((s32) code < 0x61) {
+    if ((s32) code < 'a') {
         return 0;
     }
-    if ((s32) code <= 0x7A) {
+    if ((s32) code <= 'z') {
         return 1;
     }
     return 0;
@@ -93,8 +93,8 @@ void TWindowKeyBoardBase::key_clear() {
 void TWindowKeyBoardBase::key_none() {  }
 
 void TWindowKeyBoardBase::convert_composition() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 count;
     u16 flags;
     flags = state_flags;
@@ -113,7 +113,7 @@ void TWindowKeyBoardBase::convert_composition() {
             name[0] = 0;
             write_name_and_text(name, name);
         }
-        if ((s32) this->candidate_index != 0xF1) {
+        if ((s32) this->candidate_index != 241) {
             set_kana_mode();
             return;
         }
@@ -151,43 +151,43 @@ void TWindowKeyBoardBase::key_home() {
 }
 
 void TWindowKeyBoardBase::key_f12() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x13)) {
-        active_input_mode = 0x13;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(19)) {
+        active_input_mode = 19;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f11() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x12)) {
-        active_input_mode = 0x12;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(18)) {
+        active_input_mode = 18;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f10() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x11)) {
-        active_input_mode = 0x11;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(17)) {
+        active_input_mode = 17;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f9() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0x10)) {
-        active_input_mode = 0x10;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(16)) {
+        active_input_mode = 16;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f8() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0xF)) {
-        active_input_mode = 0xF;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(15)) {
+        active_input_mode = 15;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f7() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 count;
     u16 flags;
     if (!((s32)composition_flags & 0x20)) {
@@ -208,16 +208,16 @@ void TWindowKeyBoardBase::key_f7() {
                 write_name_and_text(name, name);
             }
             set_kana_mode();
-        } else if (!(request_flags & 8) && is_chat_shortcut_set(0xE)) {
-            active_input_mode = 0xE;
+        } else if (!(request_flags & 8) && is_chat_shortcut_set(14)) {
+            active_input_mode = 14;
             state_flags = (u16) (state_flags | 0x41);
         }
     }
 }
 
 void TWindowKeyBoardBase::key_f6() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 count;
     u16 flags;
     if (!((s32)composition_flags & 0x20)) {
@@ -238,23 +238,23 @@ void TWindowKeyBoardBase::key_f6() {
                 write_name_and_text(name, name);
             }
             set_kanji_mode();
-        } else if (!(request_flags & 8) && is_chat_shortcut_set(0xD)) {
-            active_input_mode = 0xD;
+        } else if (!(request_flags & 8) && is_chat_shortcut_set(13)) {
+            active_input_mode = 13;
             state_flags = (u16) (state_flags | 0x41);
         }
     }
 }
 
 void TWindowKeyBoardBase::key_f5() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0xC)) {
-        active_input_mode = 0xC;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(12)) {
+        active_input_mode = 12;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
 
 void TWindowKeyBoardBase::key_f4() {
-    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(0xB)) {
-        active_input_mode = 0xB;
+    if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) && is_chat_shortcut_set(11)) {
+        active_input_mode = 11;
         state_flags = (u16) (state_flags | 0x41);
     }
 }
@@ -265,8 +265,8 @@ void TWindowKeyBoardBase::key_f3() {
             insert_party_member_name(2);
             return;
         }
-        if (!(state_flags & 2) && is_chat_shortcut_set(0xA)) {
-            active_input_mode = 0xA;
+        if (!(state_flags & 2) && is_chat_shortcut_set(10)) {
+            active_input_mode = 10;
             state_flags = (u16) (state_flags | 0x41);
         }
     }
@@ -454,7 +454,7 @@ void TWindowKeyBoardBase::key_space() {
     }
     mode_flags = (s32)composition_flags;
     if (!(mode_flags & 0x80) && !(mode_flags & 0x100) && !(mode_flags & 0x200)) {
-        active_text->insert_char(0x20);
+        active_text->insert_char(' ');
     }
 }
 
@@ -525,14 +525,14 @@ void TWindowKeyBoardBase::insert_character(u16 code) {
     if ((f & 0x10) && code >= 0x80U) {
         return;
     }
-    if ((f & 0x80) && !((s32)code >= 0x41 && (s32)code <= 0x5A)) {
+    if ((f & 0x80) && !((s32)code >= 'A' && (s32)code <= 'Z')) {
         return;
     }
     if ((f & 0x100) && !TWindowKeyBoardBase::is_alnum(code)) {
         return;
     }
     f = composition_flags;
-    if ((f & 0x200) && !((s32)code >= 0x30 && (s32)code <= 0x39)) {
+    if ((f & 0x200) && !((s32)code >= '0' && (s32)code <= '9')) {
         return;
     }
     if (!(f & 1)) {
@@ -618,7 +618,7 @@ void TWindowKeyBoardBase::export_text(char *out) {
     u16 code;
     u16 *in = m_text.buffer;
     if (!(composition_flags & 0x10) && (s32)*in != 0) {
-        out[0] = 9;
+        out[0] = '\t';
         if (current_language == LANGUAGE_JAPANESE) {
             out[1] = 'J';
             out += 2;
@@ -750,7 +750,7 @@ void TWindowKeyBoardBase::init_keyboard_text_field(u32 width, u32 lines) {
         this->target_size[1] = 38.0f;
     } else {
         this->target_size[0] = (f32) (0.1f + (8.0f + (f32) width));
-        this->target_size[1] = (f32) (20.0f + (f32) (lines * 0x14));
+        this->target_size[1] = (f32) (20.0f + (f32) (lines * 20));
     }
     this->frame_size[0] = (f32) this->target_size[0];
     this->frame_size[1] = (f32) this->target_size[1];
@@ -819,11 +819,11 @@ s32 TWindowKeyBoardBase::has_unconvertible_char(u8 *text) {
 }
 
 void TWindowKeyBoardBase::skip_ime_candidates(int count) {
-    char tmp[0x100];
-    char out[0x100];
+    char tmp[256];
+    char out[256];
     u32 i;
 
-    if (count != 0xF1 && count != 0xF0) {
+    if (count != 241 && count != 240) {
         for (i = 1; i < count; i++) {
             ime_request_next_candidate(out, tmp);
         }
@@ -831,8 +831,8 @@ void TWindowKeyBoardBase::skip_ime_candidates(int count) {
 }
 
 void TWindowKeyBoardBase::add_conversion_candidate(char *text) {
-    char out[0x100];
-    char tmp[0x100];
+    char out[256];
+    char tmp[256];
     char *p;
     u16 ch;
     s32 c;
@@ -978,7 +978,7 @@ void TWindowKeyBoardBase::append_text_entry(u8 *text) {
     rec = reinterpret_cast<CandidateRecord *>(current_candidate);
     idx = rec->len;
     p = (u8 *)(idx + (saddr)rec);
-    n = bounded_strlen((const char *)text, 0x100);
+    n = bounded_strlen((const char *)text, 256);
     p[3] = idx;
     p[4] = n;
     p[5] = 1;
@@ -986,7 +986,7 @@ void TWindowKeyBoardBase::append_text_entry(u8 *text) {
     strncpy((char *)p, (const char *)text, n);
     p += n;
     *p++ = 0;
-    candidate_bytes_remaining = 0x94 - (p - candidate_buffer);
+    candidate_bytes_remaining = 148 - (p - candidate_buffer);
     if (candidate_bytes_remaining < 0) {
         state_flags |= 0x10;
     }
@@ -995,7 +995,7 @@ void TWindowKeyBoardBase::append_text_entry(u8 *text) {
 
 void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     u8 *p = current_candidate;
-    s32 n1 = bounded_strlen(name, 0x100);
+    s32 n1 = bounded_strlen(name, 256);
     s32 n2;
     p[1] = n1;
     p[2] = candidate_index;
@@ -1003,7 +1003,7 @@ void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     strncpy((char *)p, name, n1);
     p += n1;
     n1 = (s8)n1;
-    n2 = bounded_strlen(text, 0x100);
+    n2 = bounded_strlen(text, 256);
     p[0] = n1;
     p[1] = n2;
     p[2] = 1;
@@ -1011,16 +1011,16 @@ void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     strncpy((char *)p, text, n2);
     p += n2;
     *p++ = 0;
-    candidate_bytes_remaining = 0x94 - (p - candidate_buffer);
+    candidate_bytes_remaining = 148 - (p - candidate_buffer);
     last_candidate = current_candidate;
 }
 
 #pragma push
 #pragma optimization_level 2
 s32 TWindowKeyBoardBase::candidate_fits(char *name, char *text) {
-    s32 name_len = bounded_strlen(name, 0x100);
-    s32 text_len = bounded_strlen(text, 0x100);
-    s32 room = 0x94 - (current_candidate - candidate_buffer);
+    s32 name_len = bounded_strlen(name, 256);
+    s32 text_len = bounded_strlen(text, 256);
+    s32 room = 148 - (current_candidate - candidate_buffer);
 
     room -= 3;
     room -= name_len;
@@ -1032,28 +1032,28 @@ s32 TWindowKeyBoardBase::candidate_fits(char *name, char *text) {
 #pragma pop
 
 void TWindowKeyBoardBase::set_kanji_mode() {
-    char buffers[2][0x100];
+    char buffers[2][256];
 
     if (!(state_flags & 0x10)) {
         ime_request_convert_to_hiragana(buffers[0], buffers[1]);
-        candidate_index = 0xF0;
+        candidate_index = 240;
         update_input(buffers[0]);
     }
 }
 
 void TWindowKeyBoardBase::set_kana_mode() {
-    char buffers[2][0x100];
+    char buffers[2][256];
 
     if (!(state_flags & 0x10)) {
         ime_request_convert_to_katakana(buffers[0], buffers[1]);
-        candidate_index = 0xF1;
+        candidate_index = 241;
         update_input(buffers[0]);
     }
 }
 
 void TWindowKeyBoardBase::select_next_segment() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 count;
     u8 *rec;
     s32 i;
@@ -1094,8 +1094,8 @@ void TWindowKeyBoardBase::select_next_segment() {
 }
 
 void TWindowKeyBoardBase::process_input() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 count;
     u8 *cand;
 
@@ -1113,8 +1113,8 @@ void TWindowKeyBoardBase::process_input() {
 }
 
 void TWindowKeyBoardBase::shrink_segment() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 n;
     s32 i;
     if (state_flags & 0x10) {
@@ -1142,8 +1142,8 @@ void TWindowKeyBoardBase::shrink_segment() {
 }
 
 void TWindowKeyBoardBase::extend_segment() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     s32 n;
     s32 i;
     if (state_flags & 0x10) {
@@ -1171,8 +1171,8 @@ void TWindowKeyBoardBase::extend_segment() {
 }
 
 void TWindowKeyBoardBase::select_next() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
 
     if (!(state_flags & 0x10)) {
         do {
@@ -1187,8 +1187,8 @@ void TWindowKeyBoardBase::select_next() {
 }
 
 void TWindowKeyBoardBase::update() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
 
     if (!(state_flags & 0x10)) {
         do {
@@ -1203,8 +1203,8 @@ void TWindowKeyBoardBase::update() {
 }
 
 void TWindowKeyBoardBase::convert_input_text() {
-    char text[0x100];
-    char name[0x100];
+    char text[256];
+    char name[256];
     u16 *src;
     int code;
     u8 *dst;
@@ -1230,7 +1230,7 @@ void TWindowKeyBoardBase::convert_input_text() {
         state_flags = (u16) (state_flags | 0x10);
         candidate_count = 1;
         candidate_index = 1;
-        strncpy(name, (const char *)candidate_buffer, 0x100);
+        strncpy(name, (const char *)candidate_buffer, sizeof(name));
         text[0] = 0;
     } else {
         state_flags = (u16) (state_flags & 0xFFFFFFEF);
@@ -1238,7 +1238,7 @@ void TWindowKeyBoardBase::convert_input_text() {
         candidate_index = 1;
         add_conversion_candidate(name);
     }
-    candidate_bytes_remaining = 0x94;
+    candidate_bytes_remaining = 148;
     if (candidate_fits(name, text) != 0) {
         write_name_and_text(name, text);
         state_flags = (u16) (state_flags | 4);
@@ -1364,7 +1364,7 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
                 cursor->x = context->inner_x;
                 cursor->y += 20.0f;
             }
-            if ((s32)ch == 0x20) {
+            if ((s32)ch == ' ') {
                 cursor->x += (f32)(s32)adv;
             } else {
                 q.x0 = cursor->x;
@@ -1415,7 +1415,7 @@ void TWindowKeyBoardBase::draw_composition_background(WindowDrawContext *box, NJ
             cursor->x = box->inner_x;
             cursor->y += 20.0f;
         }
-        if ((s32)ch == 0x20) {
+        if ((s32)ch == ' ') {
             cursor->x += (f32)(s32)adv;
         } else {
             q.x0 = cursor->x;
@@ -1464,7 +1464,7 @@ void TWindowKeyBoardBase::draw_wrapped_text(WindowDrawContext *context, NJS_POIN
                 cursor->x = context->inner_x;
                 cursor->y += 20.0f;
             }
-            if ((s32)ch == 0x20) {
+            if ((s32)ch == ' ') {
                 cursor->x += (f32)(s32)adv;
             } else {
                 q.x0 = cursor->x;
@@ -1498,7 +1498,7 @@ void TWindowKeyBoardBase::layout_wrapped_glyphs(WindowDrawContext *box, NJS_POIN
             cursor->x = box->inner_x;
             cursor->y += 20.0f;
         }
-        if ((s32)ch == 0x20) {
+        if ((s32)ch == ' ') {
             cursor->x += (f32)(s32)adv;
         } else {
             if (scaled != 0) {
@@ -1594,7 +1594,7 @@ void TWindowKeyBoardBase::run_task() {
 TWindowKeyBoardBase::~TWindowKeyBoardBase() {
     delete[] candidate_buffer;
 }
-TWindowKeyBoardBase::TWindowKeyBoardBase() : TWindowBase((u8 *)&TWindowKeyBoardBase::window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(0xB7))) {
+TWindowKeyBoardBase::TWindowKeyBoardBase() : TWindowBase((u8 *)&TWindowKeyBoardBase::window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(183))) {
     s32 language;
 
     this->m_name = class_name;
@@ -1611,9 +1611,9 @@ TWindowKeyBoardBase::TWindowKeyBoardBase() : TWindowBase((u8 *)&TWindowKeyBoardB
     candidate_index = 0;
     candidate_count = 0;
     if (language == 0) {
-        m_text2.init(0x24, 0);
-        candidate_buffer = new u8[0x194];
-        candidate_bytes_remaining = 0x94;
+        m_text2.init(36, 0);
+        candidate_buffer = new u8[404];
+        candidate_bytes_remaining = 148;
     }
 }
 

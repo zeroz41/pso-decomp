@@ -4,6 +4,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
+#include "pso/system/ArrayCount.h"
 
 static char no_rank_title[4] = "";
 
@@ -36,7 +37,7 @@ char *decode_challenge_rank_title(ChallengeRecord *record) {
     if (record == NULL) {
         return no_rank_title;
     }
-    decode_obfuscated_string(challenge_rank_title, record->rank_title, 0xC);
+    decode_obfuscated_string(challenge_rank_title, record->rank_title, sizeof(record->rank_title));
     return challenge_rank_title;
 }
 
@@ -48,7 +49,7 @@ s32 get_challenge_rank(u16 client, s32 set) {
         return 0;
     }
     index = resolve_challenge_record_set(set);
-    if (index < 3) {
+    if (index < ARRAY_COUNT(record->challenge.ranks)) {
         rank = record->challenge.ranks[index].rank;
     } else {
         rank = record->challenge.ep2_split_rank.rank;

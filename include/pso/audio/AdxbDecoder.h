@@ -33,7 +33,7 @@ struct AdxbDecoder {
     s32 wrap_offset; // second channel's offset for that copy
     s16 start_off; // set to 0 by the SPSD, WAVE, AIFF and AU header decoders, copied to cur_off
     s16 start_line; // set to 0 like start_off, copied to cur_line
-    u8 start_pos[0x4]; // zeroed at the end of every header decode, its address becomes cur_pos
+    u8 start_pos[4];   // zeroed at the end of every header decode, its address becomes cur_pos
     u8 *src;
     s32 maxLen;
     s32 stream_channels; // 2 = two channel buffers, rOff apart

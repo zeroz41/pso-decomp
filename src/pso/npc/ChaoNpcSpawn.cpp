@@ -19,8 +19,8 @@ BmlResourceDescriptor bm_ene_npc_chao_resource_descriptor = {
 
 // inferred: the chao NPC's action table (motion 0 talk, motion 1 walk), like nights_npc_actions
 static TObjMotionAction chao_npc_actions[2] = {
-    { 1, 0, 0, 0.8f, 0 },
-    { 1, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 0.8f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 0.6f, 0 },
 };
 
 static const NpcAnimationBinding chao_npc_spawn_descriptor = { NULL, reinterpret_cast<TObjMotionAction *>(chao_npc_actions), 0, 1, 2 };
@@ -32,5 +32,5 @@ void load_and_spawn_chao_npc(void) {
     chao_npc_instance_handle = resource;
     NpcAnimationBinding binding = chao_npc_spawn_descriptor;
     binding.motions = reinterpret_cast<BmlMotionEntry *>(resource->motions);
-    TObjNpcEnemy::register_animated_chunk(11, resource->models->model, resource->models->texlist, &binding, 5.0f, 0.0f);
+    TObjNpcEnemy::register_animated_chunk(0xB, resource->models->model, resource->models->texlist, &binding, 5.0f, 0.0f);
 }

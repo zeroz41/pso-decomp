@@ -14,6 +14,8 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/render/CameraCapture.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 u16 next_player_id;
@@ -60,7 +62,7 @@ void TObjBase::apply_object_set_data(ObjectSetData *src) {
     copy_xyz(&rotation, src->rotation);
     VecCopy(&scale, &src->scale);
     room = src->room;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         set_params[i] = src->set_params[i];
     }
 }
@@ -68,7 +70,7 @@ void TObjBase::apply_object_set_data(ObjectSetData *src) {
 void TObjBase::apply_saved_state(QuestObjectEntry *, s32) {  }
 u16 TObjBase::get_or_assign_entity_id(s32 count) {
 
-    if (this->entity_id == 0xFFFF) {
+    if (this->entity_id == NO_ENTITY_ID) {
         switch (this->actorFlags & 0x70000000) {
         case 0x10000000:
             this->entity_id = alloc_player_ids(count);
@@ -100,7 +102,7 @@ u16 alloc_object_ids(s32 count) {
 u16 alloc_enemy_ids(s32 count) {
     u16 n = count;
     s32 id = next_enemy_id;
-    if (id + n + 1 >= 0x4000) {
+    if (id + n + 1 >= FIRST_OBJECT_ID) {
         next_enemy_id = first_free_enemy_id;
         id = next_enemy_id;
         next_enemy_id = id + (n + 1);
@@ -240,8 +242,8 @@ void advance_object_id_counter(s32 count) {
 }
 
 void reset_enemy_and_object_ids() {
-    next_enemy_id = 0x1000;
-    next_object_id = 0x4000;
+    next_enemy_id = FIRST_ENEMY_ID;
+    next_object_id = FIRST_OBJECT_ID;
 }
 
 void free_id_counters() {}
@@ -249,8 +251,8 @@ void free_id_counters() {}
 
 void reset_id_counters() {
     next_player_id = 0;
-    next_enemy_id = 0x1000;
-    next_object_id = 0x4000;
+    next_enemy_id = FIRST_ENEMY_ID;
+    next_object_id = FIRST_OBJECT_ID;
 }
 
 void TObjBase::reset_motion_fields() {
@@ -273,7 +275,7 @@ void TObjBase::reset_motion_fields() {
 TObjBase::~TObjBase() {
     if (set_entry != NULL) {
         u16 id = entity_id;
-        if (id >= 0x4000 && id < 0xFFFF) {
+        if (id >= FIRST_OBJECT_ID && id < NO_ENTITY_ID) {
             mask_object_set_row_flags(-3);
             set_entry = NULL;
         }
@@ -282,7 +284,7 @@ TObjBase::~TObjBase() {
 
 TObjBase::TObjBase(TObject *parent) : TObject(parent) {
     actorFlags = 0;
-    entity_id = 0xFFFF;
+    entity_id = NO_ENTITY_ID;
     room = -1;
     set_group = 0;
     set_index = -1;

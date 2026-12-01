@@ -24,6 +24,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_MOTION;
 
@@ -206,7 +207,7 @@ void TObjLazerFenceNorm::draw_model() {
 
 void TObjLazerFenceNorm::draw_animated_beam() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
         set_ginja_model_texture_slot(beam_part_models[i], (lazer_fence_texture_slots[scale_level]));
     }
     set_texture_list(lazer_fence_norm_texture_list);
@@ -233,7 +234,7 @@ void TObjLazerFenceNorm::select_models() {
         beam_model = get_bml_model(lazer_fence_norm_bml_resource, 2);
         this->beam_motion = get_bml_motion(lazer_fence_norm_bml_resource, 1);
     }
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(beam_part_models); j++) {
         beam_part_models[j] = 0;
     }
     i = 0;
@@ -241,7 +242,7 @@ void TObjLazerFenceNorm::select_models() {
     if (node != 0) {
         beam_part_models[i++] = node->ginja_model;
         node = node->sibling;
-        while (node != 0 && i < 4) {
+        while (node != 0 && i < ARRAY_COUNT(beam_part_models)) {
             beam_part_models[i++] = node->ginja_model;
             node = node->sibling;
         }
@@ -345,7 +346,7 @@ void TObjLazerFenceExtra::render_lazer_fence_model() {
 
 void TObjLazerFenceExtra::draw_lazer_fence_extra_model() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
         set_ginja_model_texture_slot(beam_part_models[i], lazer_fence_texture_slots[this->scale_level]);
     }
     set_texture_list(lazer_fence_norm_texture_list);

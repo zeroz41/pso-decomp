@@ -14,6 +14,7 @@
 #include "pso/item/EquippedItemDrawQueue.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 
@@ -29,7 +30,7 @@ EquippedItemDrawQueue::EquippedItemDrawQueue() {
 void EquippedItemDrawQueue::reset() {
     u32 *p = item_ids;
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(item_ids); i++) {
         *p++ = -1;
     }
     count = 0;
@@ -37,7 +38,7 @@ void EquippedItemDrawQueue::reset() {
 
 void EquippedItemDrawQueue::push(s32 id) {
     s32 n = count;
-    if (n < 0x20) {
+    if (n < ARRAY_COUNT(item_ids)) {
         item_ids[n] = (u32)id;
         count = count + 1;
     }
@@ -82,7 +83,7 @@ void TEquippedWeaponDrawTask::pop_fade_color() {
 void TEquippedWeaponDrawTask::set_fade_alpha(f32 alpha) {
     if (alpha < 1.0f) {
         model_render_flags |= 0x24;
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_chunk_blend(0x2500);
         NJS_ARGB color = default_fade_color;
         color.a = alpha - 1.0f;
@@ -122,7 +123,7 @@ void TEquippedWeaponDrawTask::run_task() {
 
     TItemLoad::get_drop_model(5, &model, &texture);
     if (model != NULL) {
-        scroll_item_model_uvs(model->child, 2, 2, 0xB);
+        scroll_item_model_uvs(model->child, 2, 2, 11);
     }
 }
 

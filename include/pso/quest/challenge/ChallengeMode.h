@@ -40,7 +40,7 @@ u32 argb_to_rgb555(u32 color);
 s32 rgb555_to_argb(s32 color);
 
 // The area title the set_area_title quest opcode shows.
-extern char area_title[0x20];
+extern char area_title[32];
 void set_area_title(const char *title);
 
 // Set from the lobby join packet: the lobby plays challenge mode.
@@ -79,7 +79,7 @@ void set_challenge_rank_result(const char *title, s32 color);
 void set_challenge4p_rank_result(const char *title, s32 color);
 void apply_challenge_rank_title();
 // The challenge rank title of a character record, decoded for display.
-extern char challenge_rank_title[0xC];
+extern char challenge_rank_title[12];
 char *decode_active_challenge_title();
 s32 award_challenge_item(TItemData *item);
 s32 count_free_inventory_slots();

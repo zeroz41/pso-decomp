@@ -24,7 +24,7 @@ struct TItemAttackCol : public TItemAttackColBase {
     NJS_OBJECT *model;    // the model render draws, NULL for none
     NJS_TEXLIST *texlist; // set_texlist before drawing it
     s32 rotation[3];    // heading the model is drawn at
-    s32 spin[3];        // run_task turns spin[1] 0x888 a frame with flag 0x20
+    s32 spin[3];        // run_task turns spin[1] 12 degrees a frame with flag 0x20
     Vec scale;
     s32 extra_rotation[3];
     f32 extra_scale[3];

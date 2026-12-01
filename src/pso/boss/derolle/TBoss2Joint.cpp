@@ -23,9 +23,9 @@ static const NJS_ARGB joint_flash_colors[2] = {
 const char *TBoss2Joint::name = "TBoss2Joint";
 static const u32 joint_white_rgb = 0x00FFFFFF;
 
-__declspec(section ".data") s32 TBoss2Joint::param_table[2] = {0x10, 0x10};
-__declspec(section ".data") s32 TBoss2Joint::attack_stats[2] = {0xF, 0xF};
-__declspec(section ".data") s32 TBoss2Joint::resistance_stats[2] = {0x10, 0x10};
+__declspec(section ".data") s32 TBoss2Joint::param_table[2] = {16, 16};
+__declspec(section ".data") s32 TBoss2Joint::attack_stats[2] = {15, 15};
+__declspec(section ".data") s32 TBoss2Joint::resistance_stats[2] = {16, 16};
 EnemyMoveParams TBoss2Joint::movement = {225.0f, 0.0f, 0x600};
 CollisionBody TBoss2Joint::body = {{0.0f, 0.0f, 0.0f}, 50.0f, 0.0f, 0, 0x8003};
 
@@ -49,7 +49,7 @@ void TBoss2Joint::apply_flash_color() {
         c = color;
         mat = body_material;
         mat->diffuse = ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
-        mat->strip_head |= 0x800;
+        mat->strip_head |= NJD_FST_UA;
         ((s16 *)mat)[-2] = 0x2517;
         rim_material->diffuse = (rim_material->diffuse & ~0xFF00) | ((color >> 16) & 0xFF00);
         return;
@@ -57,7 +57,7 @@ void TBoss2Joint::apply_flash_color() {
     c = color;
     mat = body_material;
     mat->diffuse = ((((c >> 16) & low_mask) | ((c << 16) & 0xFF000000)) & ~0xFF0000) | ((c << 16) & 0xFF0000);
-    mat->strip_head &= ~0x800;
+    mat->strip_head &= ~NJD_FST_UA;
     ((s16 *)mat)[-2] = 0x2517;
     rim_material->diffuse |= 0xFF00;
 }
@@ -103,8 +103,8 @@ void TBoss2Joint::break_shell() {
     reload_stats_keep_hp_tp(register_boss(param_table[1]),
                             dispatch_shared_handler_b(attack_stats[1]),
                             register_object(resistance_stats[1]));
-    hp = 0x4E20;
-    hpmax = 0x4E20;
+    hp = 20000;
+    hpmax = 20000;
     new TBoss2JointBreakUp(this, &position);
 }
 
@@ -171,7 +171,7 @@ void TBoss2Joint::run_task() {
         update_position_history();
         update_body_colliders();
         submit_default_cursor_candidate();
-        add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 1.2f);
+        add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
     }
 }
 
@@ -188,8 +188,8 @@ void TBoss2Joint::init_params() {
     init_model(&TBoss2Joint::body, 1);
     reset_hp(register_boss(param_table[0]), dispatch_shared_handler_b(attack_stats[0]),
              register_object(resistance_stats[0]));
-    hp = 0x4E20;
-    hpmax = 0x4E20;
+    hp = 20000;
+    hpmax = 20000;
     set_state_flag_2();
     movementParameters = &TBoss2Joint::movement;
     referenceHp = hpmax;
@@ -216,7 +216,7 @@ TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Ve
     this->anchor = anchor;
     this->body_material = body_material;
     this->rim_material = rim_material;
-    initialize_enemy_state(0x2D);
+    initialize_enemy_state(45);
     init_params();
 }
 

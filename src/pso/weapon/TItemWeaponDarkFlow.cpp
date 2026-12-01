@@ -7,6 +7,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->range = 160.0f;
@@ -16,11 +17,11 @@ void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *
 void TItemWeaponDarkFlow::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (owner->get_actor_hp() * 8 < owner->get_hpmax()) {
-            fire_shot_at_target(&owner->position, NULL, -0x238E);
-            fire_shot_at_target(&owner->position, NULL, -0x11C7);
+            fire_shot_at_target(&owner->position, NULL, -ANGLE_DEGREES(50));
+            fire_shot_at_target(&owner->position, NULL, -ANGLE_DEGREES(25));
             fire_shot_at_target(&owner->position, NULL, 0);
-            fire_shot_at_target(&owner->position, NULL, 0x11C7);
-            fire_shot_at_target(&owner->position, NULL, 0x238E);
+            fire_shot_at_target(&owner->position, NULL, ANGLE_DEGREES(25));
+            fire_shot_at_target(&owner->position, NULL, ANGLE_DEGREES(50));
             play_sound_effect(0x4001A642, &owner->position, 0, 0);
             return;
         }
@@ -35,14 +36,14 @@ void TItemWeaponDarkFlow::update_weapon() {
 
     model = item_model;
     if (model != NULL) {
-        scroll_item_model_uvs(model->child->sibling, 0x10, 0, 0);
+        scroll_item_model_uvs(model->child->sibling, 16, 0, 0);
     }
 }
 
 TItemWeaponDarkFlow::~TItemWeaponDarkFlow() {}
 
 TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 
 TItem *TItemWeaponDarkFlow::create(u8 *item) {

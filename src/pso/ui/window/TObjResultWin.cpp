@@ -18,6 +18,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/system/ArrayCount.h"
 #pragma defer_codegen off
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -50,7 +51,7 @@ const char *TObjResultWin::class_name = TObjResultWin_class_name;
 int get_current_lobby_id(void) {  return current_lobby_id; }
 
 void TObjResultWin::build_result_text() {
-    char tmp[0x28];
+    char tmp[40];
     s32 h;
     s32 m;
     s32 sec;
@@ -64,21 +65,21 @@ void TObjResultWin::build_result_text() {
     s32 d;
     char c;
     const char *n;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_text); i++) {
         m_text[i] = 0;
     }
     c = m_result.summary.stage_index + '1';
     split_challenge_time(m_result.current.time, &h, &m, &sec);
-    sprintf(tmp, challenge_result_time_format, get_message_text(0x54), get_message_text(0x53), c, h, m, sec);
-    strncat(m_text, tmp, 0x30);
+    sprintf(tmp, challenge_result_time_format, get_message_text(84), get_message_text(83), c, h, m, sec);
+    strncat(m_text, tmp, 48);
     if (m_result.summary.total_time != 0) {
         split_challenge_time(m_result.summary.total_time, &h2, &m2, &s2);
-        sprintf(tmp, challenge_result_total_time_format, get_message_text(0x55), h2, m2, s2);
-        strncat(m_text, tmp, 0x30);
+        sprintf(tmp, challenge_result_total_time_format, get_message_text(85), h2, m2, s2);
+        strncat(m_text, tmp, 48);
     }
     if (m_result.previous.time == 0) {
-        strncat(m_text, challenge_result_indent, 0x30);
-        strncat(m_text, get_message_text(0x56), 0x30);
+        strncat(m_text, challenge_result_indent, 48);
+        strncat(m_text, get_message_text(86), 48);
     } else {
         d = m_result.current.time - m_result.previous.time;
         if (d == 0) {
@@ -88,29 +89,29 @@ void TObjResultWin::build_result_text() {
             sprintf(tmp, challenge_result_slower_time_format, h3, m3, s3);
         } else {
             split_challenge_time(-d, &h3, &m3, &s3);
-            sprintf(tmp, challenge_result_faster_time_format, h3, m3, s3, get_message_text(0x56));
+            sprintf(tmp, challenge_result_faster_time_format, h3, m3, s3, get_message_text(86));
         }
-        strncat(m_text, tmp, 0x30);
+        strncat(m_text, tmp, 48);
     }
     strncat(m_text, challenge_result_newline, 2);
     if (resolve_challenge_record_set(-1) == 0) {
-        n = get_message_text(0x57);
-        if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name, 0xC) == 0) {
+        n = get_message_text(87);
+        if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name, sizeof(m_result.previous.award_name)) == 0) {
             sprintf(tmp, challenge_result_value_format, n, m_result.current.award_name);
         } else {
             sprintf(tmp, challenge_result_changed_value_format, n, m_result.previous.award_name, m_result.current.award_name);
         }
-        strncat(m_text, tmp, 0x30);
+        strncat(m_text, tmp, 48);
         strncat(m_text, challenge_result_newline, 2);
     }
     if (m_result.current.rank != 0) {
-        n = get_message_text(0x58);
+        n = get_message_text(88);
         if (m_result.previous.rank == 0 || m_result.previous.rank == m_result.current.rank) {
             sprintf(tmp, challenge_result_value_format, n, challenge_result_rank_labels[m_result.current.rank]);
         } else {
             sprintf(tmp, challenge_result_changed_value_format, n, challenge_result_rank_labels[m_result.previous.rank], challenge_result_rank_labels[m_result.current.rank]);
         }
-        strncat(m_text, tmp, 0x30);
+        strncat(m_text, tmp, 48);
     }
 }
 void TObjResultWin::run_task() {
@@ -136,7 +137,7 @@ void TObjResultWin::run_task() {
     }
 }
 void TObjResultWin::create_window() {
-    m_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(0x41)), (const f32 *)challenge_result_window_extent, 1);
+    m_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(65)), (const f32 *)challenge_result_window_extent, 1);
     if (m_window != NULL) {
         if (TCameraCtrl::get_camera_id() == 4) {
             m_window->set_position_xy(0.75f, 0.75f);

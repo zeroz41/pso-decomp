@@ -16,6 +16,7 @@
 #include "pso/ui/Language.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/memory.h"
+#include "pso/system/ArrayCount.h"
 
 u8 *gba_download_data_buffer;
 TDLGraph *gba_download_graph;
@@ -81,7 +82,7 @@ void gba_joyboot_transfer_callback(s32 channel, s32 status) {
     GbaJoybootState* q = gba_joyboot_states;
     q->timeout_counter = q->timeout_counter + 1;
     if ((f32)q->timeout_counter >= 120.0f) {
-        gba_joyboot_states[0].timeout_counter = 0x78;
+        gba_joyboot_states[0].timeout_counter = 120;
         gba_download_state = 2;
     }
 }
@@ -129,7 +130,7 @@ u8 gba_download_update_graph() {
             return 0U;
         }
         if (gba_download_graph != NULL) {
-            TDLGraph::update_graph(percentp + 1, 0x65);
+            TDLGraph::update_graph(percentp + 1, 101);
         }
         return percentp;
     }
@@ -154,7 +155,7 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
         if (stamp_enabled != 0) {
             getDateStamp(&ds);
             DateToSeconds(&ds, (int *)&secs);
-            secs = 100.0f * (3.0517578e-05f * rand()) + secs;
+            secs = 100.0f * ((1.0f / 32768.0f) * rand()) + secs;
             memmove(&stamp[0], &st->serial_seed, 4);
             memmove(&stamp[1], &secs, 4);
             memmove(obj + 0x2C0, stamp, 8);
@@ -170,13 +171,13 @@ void gba_calc_joyboot_checksum() {
     u8 *data = gba_joyboot_send_buffer;
     s32 k;
     u8 c;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(joyboot_game_code); i++) {
         data[0xAC + i] = joyboot_game_code[i];
     }
     q = data + 0xA0;
     c = 0xE7;
     k = 0xA0;
-    for (i = 0; i < 0x1D; i++) {
+    for (i = 0; i < 29; i++) {
         k++;
         c -= *q++;
     }
@@ -234,7 +235,7 @@ void update_gba_joyboot_transfer(void) {
             GbaJoybootState *q = gba_joyboot_states;
             q->timeout_counter = q->timeout_counter + 1;
             if ((f32)q->timeout_counter >= 120.0f) {
-                gba_joyboot_states[0].timeout_counter = 0x78;
+                gba_joyboot_states[0].timeout_counter = 120;
                 gba_download_state = 2;
             }
         }

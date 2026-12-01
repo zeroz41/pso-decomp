@@ -31,6 +31,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
+#include "pso/system/ArrayCount.h"
 
 
 LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks,state)==0x1c);
@@ -69,12 +70,12 @@ s32 TBoss6Thanks::was_thanks_shown() {
 s32 TBoss6Thanks::check_ship_door() {
     return get_story_flag(0x98) != 0;
 }
-void TBoss6Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(154); }
-void TBoss6Thanks::dispatch_darkfalz_phase() { set_story_flag_or_send_quest_flag(152); }
+void TBoss6Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(0x9A); }
+void TBoss6Thanks::dispatch_darkfalz_phase() { set_story_flag_or_send_quest_flag(0x98); }
 
 void TBoss6Thanks::update_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss6_thanks_particle_emitter_table); i++) {
         const Boss6ThanksEmitter *e = &boss6_thanks_particle_emitter_table[i];
         if (this->fade_frame >= e->first_frame && this->fade_frame <= e->last_frame) {
             if (particle_emitters[i] == NULL) {
@@ -94,7 +95,7 @@ void TBoss6Thanks::update_particle_emitters() {
 
 void TBoss6Thanks::destroy_effects() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -104,7 +105,7 @@ void TBoss6Thanks::destroy_effects() {
 
 void TBoss6Thanks::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         particle_emitters[i] = NULL;
     }
 }
@@ -219,10 +220,10 @@ TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
     model0 = get_bml_model(archive, 7);
     texture0 = get_bml_texlist(archive, 7);
     motions[0] = get_bml_motion(archive, 9);
-    motions[1] = get_bml_motion(archive, 0xB);
+    motions[1] = get_bml_motion(archive, 11);
     model1 = get_bml_model(archive, 9);
     texture1 = get_bml_texlist(archive, 9);
-    motion1 = get_bml_motion(archive, 0xA);
+    motion1 = get_bml_motion(archive, 10);
     clear_particle_emitters();
     state = 0;
     next_motion = 0;
@@ -261,7 +262,7 @@ s32 any_player_has_listed_equipment(void) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
         if (pl != NULL && TBoss6PlotFalz::is_active(pl)) {
             s32 j;
-            for (j = 0; j < 10; j++) {
+            for (j = 0; j < ARRAY_COUNT(listed_equipment_table); j++) {
                 const u8 *e = listed_equipment_table[j];
                 s32 k;
                 for (k = 0; k < 13; k++) {

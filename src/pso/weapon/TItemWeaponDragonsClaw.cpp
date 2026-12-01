@@ -31,7 +31,7 @@ TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
 
 TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 6, 5);
-    set_weapon_flags(35);
+    set_weapon_flags(0x23);
     set_technique_roll_range(13);
 }
 

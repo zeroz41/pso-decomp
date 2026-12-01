@@ -34,6 +34,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/math/AngleUnits.h"
 
 // Defined at the end of the file, where the original places it with the other out-of-line helpers.
 static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx);
@@ -156,7 +157,7 @@ void restore_render_scissor(s32 reset_scissor) {
     if (scene_sora_reflect_active != 0) {
         pop_matrix();
         if (reset_scissor != 0) {
-            GXSetScissor(0, 0, 0x280, 0x1E0);
+            GXSetScissor(0, 0, 640, 480);
         }
     }
 }
@@ -169,7 +170,7 @@ s32 set_reflection_scissor(const Vec *point, s32) {
     restore_render_scissor(1);
     project_world_to_screen(NULL, point, &v.x);
     if (v.y >= 0.0f && v.y <= 480.0f) {
-        GXSetScissor(0, (s32)((u32)v.y), 0x280, (s32)((u32)(480.0f - v.y)));
+        GXSetScissor(0, (s32)((u32)v.y), 640, (s32)((u32)(480.0f - v.y)));
         return 1;
     }
     return 0;
@@ -238,7 +239,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     if (p == 0) return 0;
     scale = 80.0f;
     if (get_current_floor_area() == AREA_SEABED_UPPER) {
-        if ((s16)p->get_room() == 0x5A) {
+        if ((s16)p->get_room() == 90) {
             scale = 300.0f;
         } else {
             scale = 80.0f;
@@ -290,7 +291,7 @@ void load_reflection_texture(void) {
 }
 
 
-const f64 reflection_angle_to_degrees = 0.0054931640625;
+const f64 reflection_angle_to_degrees = ANGLE_TO_DEGREES;
 
 const Vec sora_reflection_up_vec = {0.0f, 1.0f, 0.0f};
 

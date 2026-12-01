@@ -1,6 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/math/AngleUnits.h"
 // Compiled -inline off,deferred: the functions are written from the last
 // (load_resources) back to the first, so CodeWarrior
 // emits them in address order and the TBoss6RockMarker vtable before TBoss6Rock's.
@@ -34,6 +35,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 const char *boss06_rock_dat_model_names[8] = {
     "b_iwa_p_ori.gj",      "b_iwa_p_p01.gj",      "b_iwa_p_p02.gj",       "b_iwa_p_p03.gj",
@@ -70,10 +72,10 @@ void TBoss6Rock::load_resources() {
         return;
     }
     init_rock_points();
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Rock::instance_table); i++) {
         TBoss6Rock::instance_table[i] = NULL;
     }
-    boss6_rock_damage = dispatch_shared_handler_a(0x2C)->values.floats[3];
+    boss6_rock_damage = dispatch_shared_handler_a(44)->values.floats[3];
     if (boss6_rock_damage < 1) {
         boss6_rock_damage = 20;
     }
@@ -97,7 +99,7 @@ void TBoss6Rock::create_rock_pool(TBoss6Type2 *owner) {
         return;
     }
     boss6_rock_owner = owner;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Rock::instance_table); i++) {
         TBoss6Rock::instance_table[i] = create(i);
     }
 }
@@ -217,8 +219,8 @@ void TBoss6Rock::update_fall() {
         push_out_players(1);
         create_map_csn();
         play_sound_effect(0x4006B51E, &position, 0, 0);
-        spawn_particle_effect(&position, 0x220);
-        spawn_particle_effect(&position, 0x222);
+        spawn_particle_effect(&position, 544);
+        spawn_particle_effect(&position, 546);
         TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
         fall_state = 2;
     }
@@ -295,13 +297,13 @@ void TBoss6Rock::init_rock_points() {
         {2.0f * boss6_arena_radius / 7.0f, 8},
     };
     s32 n = 0;
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(rings); i++) {
         f32 r = rings[i].radius;
         s32 count = rings[i].count;
-        s32 step = 0x10000 / count;
+        s32 step = ANGLE_DEGREES(360) / count;
         s32 angle = (i & 1) * (step / 2);
         for (s32 j = 0; j < count; j++) {
-            if (n >= 32) {
+            if (n >= ARRAY_COUNT(TBoss6Rock::rock_point_table)) {
                 return;
             }
             Vec p = boss6_arena_center;
@@ -315,17 +317,17 @@ void TBoss6Rock::init_rock_points() {
 }
 
 const RockKindParams *TBoss6Rock::get_rock_entry(s32 i) {
-    if (i < 0 || i >= 32) {
+    if (i < 0 || i >= ARRAY_COUNT(TBoss6Rock::instance_table)) {
         return NULL;
     }
     return &boss6_rock_kind_params[TBoss6Rock::instance_table[i]->kind_index];
 }
 
 void TBoss6Rock::randomize_motion() {
-    rotation.x = 2048.0f * (3.0517578125e-05f * rand() - 0.5f);
-    rotation.y = 65535.0f * (3.0517578125e-05f * rand());
-    rotation.z = 2048.0f * (3.0517578125e-05f * rand() - 0.5f);
-    spin_speed = 8192.0f * (3.0517578125e-05f * rand() - 0.5f);
+    rotation.x = 2048.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
+    rotation.y = 65535.0f * ((1.0f / 32768.0f) * rand());
+    rotation.z = 2048.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
+    spin_speed = 8192.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
     VecCopy(&position, &rock_point);
     position.y = 450.0f;
 }
@@ -356,7 +358,7 @@ void TBoss6Rock::release_object() {
 
 void TBoss6Rock::set_rock_target(s32 i, s32 a, s32 b) {
     TBoss6Rock *rock;
-    if (i < 0 || i >= 32) {
+    if (i < 0 || i >= ARRAY_COUNT(TBoss6Rock::instance_table)) {
         return;
     }
     rock = TBoss6Rock::instance_table[i];
@@ -369,7 +371,7 @@ void TBoss6Rock::set_rock_target(s32 i, s32 a, s32 b) {
 
 void TBoss6Rock::clear_rock_state(s32 i) {
     TBoss6Rock *rock;
-    if (i < 0 || i >= 32) {
+    if (i < 0 || i >= ARRAY_COUNT(TBoss6Rock::instance_table)) {
         return;
     }
     rock = TBoss6Rock::instance_table[i];
@@ -380,7 +382,7 @@ void TBoss6Rock::clear_rock_state(s32 i) {
 
 void TBoss6Rock::reset_rock_state(s32 i) {
     TBoss6Rock *rock;
-    if (i < 0 || i >= 32) {
+    if (i < 0 || i >= ARRAY_COUNT(TBoss6Rock::instance_table)) {
         return;
     }
     rock = TBoss6Rock::instance_table[i];
@@ -392,7 +394,7 @@ void TBoss6Rock::reset_rock_state(s32 i) {
 
 s32 TBoss6Rock::is_rock_valid(s32 i) {
     TBoss6Rock *rock;
-    if (i < 0 || i >= 32) {
+    if (i < 0 || i >= ARRAY_COUNT(TBoss6Rock::instance_table)) {
         return 0;
     }
     rock = TBoss6Rock::instance_table[i];
@@ -404,7 +406,7 @@ s32 TBoss6Rock::is_rock_valid(s32 i) {
 
 s32 TBoss6Rock::is_rock_state_2(int i) {
     TBoss6Rock *rock;
-    if (i < 0 || i >= 32) {
+    if (i < 0 || i >= ARRAY_COUNT(TBoss6Rock::instance_table)) {
         return 0;
     }
     rock = TBoss6Rock::instance_table[i];
@@ -430,7 +432,7 @@ s32 TBoss6Rock::push_out_of_rocks(Vec *point, f32 r) {
     f32 y = 0.0f;
     f32 lim = 20.0f + r;
     hit = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Rock::rock_point_table); i++) {
         f32 d;
         VecCopy(&v, point);
         subtract_vector(&v, &TBoss6Rock::rock_point_table[i]);
@@ -454,7 +456,7 @@ void TBoss6Rock::break_rocks_in_radius(Vec *point, f32 r) {
     Vec v;
     s32 i;
     const RockKindParams *kind;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Rock::rock_point_table); i++) {
         kind = get_rock_entry(i);
         if (kind != NULL && is_rock_state_2(i) && !(point->y > r + kind->height)) {
             f32 lim = r + kind->radius;

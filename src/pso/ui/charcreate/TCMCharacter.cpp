@@ -32,6 +32,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/ui/charcreate/TChCrLoadAfsTextureReq.h"
 #include "pso/ui/charcreate/CreationMotion.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -300,11 +301,11 @@ void copy_creation_model_part(CreationModelPart *dst, CreationModelPart *src) {
     dst->model = src->model;
 }
 void TCMCharacter::init_entry_tables() {
-    for (s32 i = 0; i < 10; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(creation_hair_model_parts); i++) {
         copy_creation_model_part(&creation_hair_model_parts[i], &empty_creation_model_part);
         copy_creation_model_part(&creation_cap_model_parts[i], &empty_creation_model_part);
     }
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(creation_head_model_parts); i++) {
         copy_creation_model_part(&creation_head_model_parts[i], &empty_creation_model_part);
     }
 }
@@ -348,10 +349,10 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
 }
 
 void TCMCharacter::reset_model_parts() {
-    for (s32 i = 0; i < 10; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(creation_hair_model_parts); i++) {
         creation_hair_model_parts[i].present = creation_cap_model_parts[i].present = 0;
     }
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(creation_head_model_parts); i++) {
         creation_head_model_parts[i].present = 0;
     }
     creation_models_ready = 0;
@@ -395,7 +396,7 @@ void reset_creation_head_shapes() {
     while (j < 5);
     ++group;
   }
-  while (group < 7);
+  while (group < ARRAY_COUNT(creation_head_shape_samples));
 }
 #pragma pop
 
@@ -427,14 +428,14 @@ void reset_creation_body_shapes() {
     while (j < 65);
     ++group;
   }
-  while (group < 7);
+  while (group < ARRAY_COUNT(creation_body_shape_samples));
 }
 #pragma pop
 
 void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
     reset_creation_body_shapes();
     make_node_flag_table(model, (NodeFlagEntry *)&creation_body_shape_destination);
-    for (s32 i = 0; i < 7; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(creation_body_shape_samples); ++i) {
         make_node_flag_table((NJS_OBJECT *)char_creation_data_block[0][i], (NodeFlagEntry *)&creation_body_shape_samples[i]);
     }
 }
@@ -442,7 +443,7 @@ void bind_head_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *mo
     reset_creation_head_shapes();
     make_node_flag_table(model, (NodeFlagEntry *)&creation_head_shape_destination);
     s32 head = appearance->head + 1;
-    for (s32 i = 0; i < 7; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(creation_head_shape_samples); ++i) {
         make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i], (NodeFlagEntry *)&creation_head_shape_samples[i]);
     }
 }
@@ -452,7 +453,7 @@ void bind_character_preview_models(const CharacterPreviewModels *models) {
     reset_creation_body_shapes();
     make_node_flag_table(models->head, (NodeFlagEntry *)((void *)&creation_head_shape_destination));
     make_node_flag_table(models->body, (NodeFlagEntry *)((void *)&creation_body_shape_destination));
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(models->sample_indices); i++) {
         s32 t = models->sample_indices[i];
         make_node_flag_table(models->head_samples[i], (NodeFlagEntry *)&creation_head_shape_samples[t]);
         make_node_flag_table(models->body_samples[i], (NodeFlagEntry *)&creation_body_shape_samples[t]);
@@ -582,14 +583,14 @@ void TCMCharacter::draw_creation_figure() {
         rotate_matrix_y(0, creation_figure_rotation_y);
         set_texture_list(&char_select_current_entry->body_textures.textures.list);
         this->draw_player_model();
-        push_matrix_from(get_joint_matrix(0x3A));
+        push_matrix_from(get_joint_matrix(58));
         set_texture_list(&char_select_current_entry->head_textures.textures.list);
         TObjPlayer::draw_part_model(creation_head_model_parts[char_select_current_entry->head].model);
         pop_matrix();
         v = creation_cap_model_parts[char_select_current_entry->hair].model;
         if (v != 0) {
             TCharaMaking::enable_making();
-            push_matrix_from(get_joint_matrix(0x3B));
+            push_matrix_from(get_joint_matrix(59));
             set_texture_list(&char_select_current_entry->hair_textures.textures.list);
             TObjPlayer::draw_part_model(v);
             pop_matrix();
@@ -598,7 +599,7 @@ void TCMCharacter::draw_creation_figure() {
         v = creation_hair_model_parts[char_select_current_entry->hair].model;
         if (v != 0) {
             TCharaMaking::enable_making();
-            push_matrix_from(get_joint_matrix(0x3B));
+            push_matrix_from(get_joint_matrix(59));
             set_texture_list(&char_select_current_entry->hair_textures.textures.list);
             TCharaMaking::setup_from_data(v, creation_player_character);
             pop_matrix();

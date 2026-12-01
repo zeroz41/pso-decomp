@@ -45,6 +45,9 @@
 #include "pso/quest/QuestOpcodeTables.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The Ninja camera the view matrix is built from each frame: position,
 // direction, roll, angle and clip planes.
@@ -127,13 +130,13 @@ TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     m_name = camera_ctrl_class_name;
     view_updated = 0;
     camera_ctrl_instance = this;
-    fov = 0x3555;
+    fov = ANGLE_DEGREES(75);
     focus_actor = NULL;
     obstructed = 0;
     look.x = 0.0f;
     look.y = 0.0f;
     look.z = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(view_yaw); i++) {
         view_yaw[i] = 0;
         view_pos[i].x = 0.0f;
         view_pos[i].y = 0.0f;
@@ -189,12 +192,12 @@ TCameraCtrl::TCameraCtrl(TObject *parent) : TObject(parent) {
     pad_80 = 0.0f;
     pad_80 = 0.0f;
     {
-        for (k = 0; k < 13; k++) {
+        for (k = 0; k < ARRAY_COUNT(camera_controller_factories); k++) {
             camera_controller_registry[TCameraCtrl::view_state.controller_count++] = camera_controller_factories[k]();
         }
     }
     TCameraCtrl::view_state.controller = 0;
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(split_pos); j++) {
         split_pos[j].x = 0.0f;
         split_pos[j].y = 0.0f;
         split_pos[j].z = 0.0f;
@@ -287,7 +290,7 @@ void TCameraCtrl::run_task() {
     if (is_split_screen()) {
         if (TCameraCtrl::view_state.controller == 5) {
             store_inverse_current_matrix(&ninja_camera, &TCameraCtrl::view_matrices[TCameraCtrl::get_camera_no()]);
-            for (i = 1; i < 4; i++) {
+            for (i = 1; i < ARRAY_COUNT(TCameraCtrl::view_matrices); i++) {
                 copy_view_params(&TCameraCtrl::view_matrices[i], &TCameraCtrl::view_matrices[0]);
             }
         } else {
@@ -342,7 +345,7 @@ void TCameraCtrl::render() {
 TCameraCtrl::~TCameraCtrl() {
     s32 i;
     camera_ctrl_instance = NULL;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_controller_registry); i++) {
         if (camera_controller_registry[i] != NULL) {
             delete camera_controller_registry[i];
             camera_controller_registry[i] = NULL;
@@ -443,7 +446,7 @@ void TCameraCtrl::update_shake() {
         phase = shake_timer * 40;
         amplitude = shake_amplitude * (f32)shake_timer;
         shake_offset.x = 0.0f;
-        shake_offset.y = amplitude * sin_table_lookup((s32)(182.04445f * (f32)phase));
+        shake_offset.y = amplitude * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)phase));
         shake_offset.z = 0.0f;
     }
 }
@@ -502,7 +505,7 @@ void reset_cameras_to_actor(TObjPlayer *actor, s32 view_unused) {
         view = 0;
     } else {
         const CharacterSelectionRequest *request = get_character_select_request_buffer();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
             s32 p = request->player_ids[i];
             if (p == id) {
                 view = count;
@@ -641,22 +644,22 @@ void TCameraCtrl::set_shake_preset(s32 preset) {
     if (camera_ctrl_instance != NULL) {
         switch (preset) {
         case 0:
-            camera_ctrl_instance->shake_timer = 0x14;
+            camera_ctrl_instance->shake_timer = 20;
             camera = camera_ctrl_instance;
             camera->shake_amplitude = 0.0175f;
-            start_pad_rumble_all(0x60, 0x14);
+            start_pad_rumble_all(0x60, 20);
             return;
         case 1:
-            camera_ctrl_instance->shake_timer = 0x1E;
+            camera_ctrl_instance->shake_timer = 30;
             camera = camera_ctrl_instance;
             camera->shake_amplitude = 0.175f;
-            start_pad_rumble_all(0xA0, 0x1E);
+            start_pad_rumble_all(0xA0, 30);
             return;
         case 2:
-            camera_ctrl_instance->shake_timer = 0x1E;
+            camera_ctrl_instance->shake_timer = 30;
             camera = camera_ctrl_instance;
             camera->shake_amplitude = 0.05f;
-            start_pad_rumble_all(0xE0, 0x1E);
+            start_pad_rumble_all(0xE0, 30);
             break;
         }
     }
@@ -1034,7 +1037,7 @@ void TCameraCtrl::init_default_view() {
     CameraViewParams view;
     TCameraCtrl::camera_mode = 0;
     TCameraCtrl::set_target_coords(0, 0);
-    TCameraCtrl::set_target(0x280, 0x1E0);
+    TCameraCtrl::set_target(640, 480);
     view.screen.projection.center_x = 320.0f;
     view.screen.projection.center_y = 240.0f;
     view.screen.viewport_width = 640.0f;
@@ -1056,11 +1059,11 @@ void TCameraCtrl::reset_default_view() {
     CameraViewParams view;
     TCameraCtrl::camera_mode = 0;
     TCameraCtrl::set_target_coords(0, 0);
-    TCameraCtrl::set_target(0x280, 0x1E0);
+    TCameraCtrl::set_target(640, 480);
     TCameraCtrl::set_fullscreen_viewport();
     TCameraCtrl::reset_viewport_scissor();
     init_ninja_camera(&ninja_camera);
-    camera_renderer_setup_nop(&ninja_camera, 0x3555);
+    camera_renderer_setup_nop(&ninja_camera, ANGLE_DEGREES(75));
     update_camera_state(0.0f, 0.0f, 0.0f);
     look_at_position(0.0f, 0.0f, -1.0f);
     view.screen.projection.center_x = 320.0f;
@@ -1121,14 +1124,14 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
     TObjPlayer *actor;
     TCameraController *controller;
     if (is_split_screen()) {
-        id = 0xFFFF;
+        id = NO_ENTITY_ID;
         if (view < 0) {
             index = view;
         } else {
             index = TCameraCtrl::get_camera_mode();
         }
         if (index >= 4) {
-            return 0xFFFF;
+            return NO_ENTITY_ID;
         }
         controller = camera_controller_registry[index];
         if (controller != NULL) {
@@ -1142,7 +1145,7 @@ u16 TCameraCtrl::get_camera_target_id(s32 view) {
             return ((TObjBase *)actor)->get_entity_id();
         }
     }
-    return 0xFFFF;
+    return NO_ENTITY_ID;
 }
 
 void TCameraCtrl::restore_full_screen_view() {
@@ -1150,7 +1153,7 @@ void TCameraCtrl::restore_full_screen_view() {
         TCameraCtrl::saved_view_params.copy_view_state(&TCameraCtrl::view_params);
         set_screen_center(320.0f, 240.0f);
         GXSetScissorBoxOffset(0, 0);
-        GXSetScissor(0, 0, 0x280, 0x1E0);
+        GXSetScissor(0, 0, 640, 480);
         TCameraCtrl::view_offset_active = 0;
     }
 }
@@ -1222,30 +1225,30 @@ void TCameraCtrl::set_split_viewport(s32 views, s32 view) {
         break;
     case 2:
         TCameraCtrl::set_target_coords(0, 0);
-        TCameraCtrl::set_target(0x280, 0xF0);
+        TCameraCtrl::set_target(640, 240);
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         if (view == 0) {
-            GXSetScissor(0, 0x6A, 0x280, 0xF0);
-            GXSetScissorBoxOffset(0, 0x6A);
+            GXSetScissor(0, 106, 640, 240);
+            GXSetScissorBoxOffset(0, 106);
         } else {
-            GXSetScissor(0, 0x74, 0x280, 0xF0);
-            GXSetScissorBoxOffset(0, -0x7C);
+            GXSetScissor(0, 116, 640, 240);
+            GXSetScissorBoxOffset(0, -124);
         }
         break;
     case 3:
         if (view != 2) {
             TCameraCtrl::set_target_coords(320.0f * (f32)(view % 2), 240.0f * (f32)(view / 2));
-            TCameraCtrl::set_target(0x140, 0xF0);
+            TCameraCtrl::set_target(320, 240);
         } else {
-            TCameraCtrl::set_target_coords(0xA0, 0xF0);
-            TCameraCtrl::set_target(0x140, 0xF0);
+            TCameraCtrl::set_target_coords(160, 240);
+            TCameraCtrl::set_target(320, 240);
         }
         GXSetViewport(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height, 0.0f, 1.0f);
         GXSetScissor(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height);
         break;
     case 4:
         TCameraCtrl::set_target_coords(320.0f * (f32)(view % 2), 240.0f * (f32)(view / 2));
-        TCameraCtrl::set_target(0x140, 0xF0);
+        TCameraCtrl::set_target(320, 240);
         GXSetViewport(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height, 0.0f, 1.0f);
         GXSetScissor(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height);
         break;
@@ -1257,7 +1260,7 @@ void TCameraCtrl::set_split_viewport(s32 views, s32 view) {
 
 void TCameraCtrl::set_fullscreen_viewport() {
     TCameraCtrl::set_target_coords(0, 0);
-    TCameraCtrl::set_target(0x280, 0x1E0);
+    TCameraCtrl::set_target(640, 480);
     GXSetViewport(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height, 0.0f, 1.0f);
     GXSetScissor(TCameraCtrl::viewport_x, TCameraCtrl::viewport_y, TCameraCtrl::viewport_width, TCameraCtrl::viewport_height);
     GXSetScissorBoxOffset(0, 0);
@@ -1293,7 +1296,7 @@ u16 TCameraCtrl::get_nth_view_player_id(s32 n) {
         return local_client_id;
     }
     request = get_character_select_request_buffer();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
         v = request->player_ids[i];
         if (v >= 0 && v != 0xFFFF) {
             if (count == n) {
@@ -1314,7 +1317,7 @@ s32 TCameraCtrl::get_split_screen_view_index(u16 id) {
         return 0;
     }
     request = get_character_select_request_buffer();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
         if (request->player_ids[i] == id) {
             result = n;
         }
@@ -1330,13 +1333,13 @@ void TCameraCtrl::sync_split_view_slots(s32 view, s32 all_views) {
     s32 id;
     if (camera_ctrl_instance != NULL) {
         id = (u16)TCameraCtrl::get_nth_view_player_id(view);
-        if (id != 0xFFFF) {
+        if (id != NO_ENTITY_ID) {
             camera_ctrl_instance->view_yaw[id] = camera_ctrl_instance->yaw;
             VecCopy(&camera_ctrl_instance->view_pos[id], &camera_ctrl_instance->pos);
         }
     }
     if (all_views != 0) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(camera_ctrl_instance->view_yaw); i++) {
             camera_ctrl_instance->view_yaw[i] = camera_ctrl_instance->yaw;
             VecCopy(&camera_ctrl_instance->view_pos[i], &camera_ctrl_instance->pos);
         }

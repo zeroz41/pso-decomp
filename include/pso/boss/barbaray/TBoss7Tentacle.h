@@ -48,7 +48,7 @@ public:
     static void destroy_instance();
 
     NJS_OBJECT *model;
-    NJS_MOTION *motion;   // get_boss7_motion(0x11)
+    NJS_MOTION *motion;   // get_boss7_motion(17)
     Vec scale;
     s32 state;
     s32 next_state;

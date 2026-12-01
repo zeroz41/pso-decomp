@@ -11,6 +11,7 @@
 #include "pso/ui/MenuText.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TDLGraph::class_name = "TDLGraph";
 TDLGraph *TDLGraph::graph_object;
@@ -99,7 +100,7 @@ void TDLGraph::init_dl_graph_entries() {
     s32 i;
 
     m_sample_count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_samples); i++) {
         m_samples[i].frame = -1;
         m_samples[i].progress = -1.0f;
     }
@@ -117,7 +118,7 @@ s32 TDLGraph::push_sample(s32 frame, f32 progress) {
     if (frame == m_samples[0].frame || progress == m_samples[0].progress) {
         return 0;
     }
-    for (i = 3; i > 0; i--) {
+    for (i = ARRAY_COUNT(m_samples) - 1; i > 0; i--) {
         copy_graph_sample(&m_samples[i], &m_samples[i - 1]);
     }
     m_samples[0].frame = frame;

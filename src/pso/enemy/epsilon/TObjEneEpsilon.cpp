@@ -44,7 +44,7 @@ const char *bm_ene_epsilon_motion_names[5] = {
     "body_wait_re6_b_bcbody.njm", "bal_wait_re6_b_bal_body.njm", "claw_wait_re6_b_claw_body.njm", "bc_rot_bc1_bc_body.njm", NULL,
 };
 BmlResourceDescriptor epsilon_guard_resource_descriptor = { "bm_ene_epsilon.bml", bm_ene_epsilon_model_names, bm_ene_epsilon_motion_names, 7, 4 };
-TObjMotionAction epsilon_action_table[1] = { { 1, 0, 0, 0.3f, 0 } };
+TObjMotionAction epsilon_action_table[1] = { { MOTION_MODE_LOOP, 0, 0, 0.3f, 0 } };
 
 const char *epsilon_class_name = "TObjEneEpsilon";
 
@@ -65,14 +65,14 @@ void TObjEneEpsilon::load_assets() {
     epsilon_bml_resource = new BmlResource(1, &epsilon_guard_resource_descriptor, 0, 0, NULL);
     epsilon_body_breakup_model = new TBreakUpMdlData(get_bml_model(epsilon_bml_resource, 5));
     epsilon_guard_breakup_model = new TBreakUpMdlData(get_bml_model(epsilon_bml_resource, 6));
-    epsilon_body_boss_stat_handle = register_boss(0x23);
-    epsilon_body_shared_handler_b = dispatch_shared_handler_b(0x23);
-    epsilon_body_registered_object_handle = register_object(0x23);
-    epsilon_body_shared_params = (EpsilonBodySharedParams *)dispatch_shared_handler_a(0x23);
-    epsilon_guard_boss_stat_handle = register_boss(0x24);
-    epsilon_guard_shared_handler_b = dispatch_shared_handler_b(0x24);
-    epsilon_guard_registered_object_handle = register_object(0x24);
-    epsilon_guard_movement_params = (TObjEneEpsilonGuardParams *)dispatch_shared_handler_a(0x24);
+    epsilon_body_boss_stat_handle = register_boss(35);
+    epsilon_body_shared_handler_b = dispatch_shared_handler_b(35);
+    epsilon_body_registered_object_handle = register_object(35);
+    epsilon_body_shared_params = (EpsilonBodySharedParams *)dispatch_shared_handler_a(35);
+    epsilon_guard_boss_stat_handle = register_boss(36);
+    epsilon_guard_shared_handler_b = dispatch_shared_handler_b(36);
+    epsilon_guard_registered_object_handle = register_object(36);
+    epsilon_guard_movement_params = (TObjEneEpsilonGuardParams *)dispatch_shared_handler_a(36);
     epsilon_guard_part_color_table[0] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->chunk_model->polygon_list;
     epsilon_guard_part_color_table[1] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->sibling->child->child->sibling->child->child->sibling->sibling->child->chunk_model->polygon_list;
     epsilon_guard_part_color_table[2] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->sibling->child->child->sibling->child->child->sibling->sibling->sibling->child->chunk_model->polygon_list;

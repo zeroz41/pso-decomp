@@ -19,7 +19,7 @@ public:
     void add_token(const char *src);
     void clear();
 
-    char tokens[128][0x20];
+    char tokens[128][32];
     u8 pad_101c[0x80];
     s32 count;
     s32 x;

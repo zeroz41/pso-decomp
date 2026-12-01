@@ -95,7 +95,7 @@ void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale) {
 u32 get_name_text_width(void* p) { return ((u32 (*)(void*))calc_small_font_text_width)(p); }
 
 u32 calc_small_font_text_width(const char *s) {
-    f32 max = (0.0f);
+    f32 max = 0.0f;
     u32 w = 0;
     u8 c;
 
@@ -110,7 +110,7 @@ u32 calc_small_font_text_width(const char *s) {
             }
             w = 0;
         } else if (c == ' ') {
-            { f32 t = (f32)w; t += (5.0f); w = t; }
+            { f32 t = (f32)w; t += 5.0f; w = t; }
         } else {
             w += get_small_font_glyph_width(c);
         }

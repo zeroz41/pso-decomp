@@ -4,18 +4,18 @@
 #include "pso/audio/SjRingBuffer.h"
 #include "pso/system/ByteBlocks.h"
 
-u8 ref_counted_load_buffer[0xC00];
+u8 ref_counted_load_buffer[3072];
 s32 lobby_buffer_refcount;
 
 void ref_counted_work_buffer_finish(void) {
     if (--lobby_buffer_refcount == 0) {
-        memset(ref_counted_load_buffer, 0, 0xC00);
+        memset(ref_counted_load_buffer, 0, sizeof(ref_counted_load_buffer));
     }
 }
 
 void ref_counted_work_buffer_init(void) {
     if (lobby_buffer_refcount == 0) {
-        memset(ref_counted_load_buffer, 0, 0xC00);
+        memset(ref_counted_load_buffer, 0, sizeof(ref_counted_load_buffer));
     }
     lobby_buffer_refcount += 1;
 }
@@ -52,14 +52,14 @@ u8 *find_archive_entry(SjChunk *arc, const char *name, const char *stop, SjChunk
     end = arc->data + arc->size;
     while (p < end) {
         if (strncmp((char *)p, name, 7) == 0) {
-            out->data = p + 0x10;
+            out->data = p + 16;
             out->size = parse_hex_size(p);
             break;
         }
         if (stop != NULL && strncmp((char *)p, stop, 7) == 0) {
             return NULL;
         }
-        p += parse_hex_size(p) + 0x10;
+        p += parse_hex_size(p) + 16;
     }
     if (p < end) {
         return p;

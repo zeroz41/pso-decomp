@@ -50,9 +50,9 @@ void TLoadingCur::update_camera_facing_offset() {
 #pragma fp_contract on
 Vec calc_loading_cursor_pos(TLoadingCur *cursor) {
     if (camera_ctrl_instance != NULL) {
-        cursor->anchor.x = 1e+02f * ninja_camera.vx + ninja_camera.px;
-        cursor->anchor.y = 1e+02f * ninja_camera.vy + ninja_camera.py;
-        cursor->anchor.z = 1e+02f * ninja_camera.vz + ninja_camera.pz;
+        cursor->anchor.x = 100.0f * ninja_camera.vx + ninja_camera.px;
+        cursor->anchor.y = 100.0f * ninja_camera.vy + ninja_camera.py;
+        cursor->anchor.z = 100.0f * ninja_camera.vz + ninja_camera.pz;
     }
     return cursor->anchor;
 }
@@ -62,18 +62,18 @@ s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
     f32 x;
     f32 y;
     x = screen[0];
-    if (x < 3e+01f) {
-        push->x = 3e+01f - x;
-    } else if (x > 6.1e+02f) {
-        push->x = 6.1e+02f - x;
+    if (x < 30.0f) {
+        push->x = 30.0f - x;
+    } else if (x > 610.0f) {
+        push->x = 610.0f - x;
     } else {
         push->x = 0.0f;
     }
     y = screen[1];
-    if (y < 5e+01f) {
-        push->y = 5e+01f - y;
-    } else if (y > 4.3e+02f) {
-        push->y = 4.3e+02f - y;
+    if (y < 50.0f) {
+        push->y = 50.0f - y;
+    } else if (y > 430.0f) {
+        push->y = 430.0f - y;
     } else {
         push->y = 0.0f;
     }
@@ -92,7 +92,7 @@ void TLoadingCur::keep_on_screen() {
         step.y = push.y;
         step.z = 0.0f;
         step.x *= 0.07f;
-        step.y *= (-0.07f);
+        step.y *= -0.07f;
         step.z *= 0.07f;
         velocity.x += step.x;
         velocity.y += step.y;
@@ -182,9 +182,9 @@ TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
     velocity.x = 0.0f;
     velocity.y = 0.0f;
     velocity.z = 0.0f;
-    anchor.x = 1e+02f * ninja_camera.vx + ninja_camera.px;
-    anchor.y = 1e+02f * ninja_camera.vy + ninja_camera.py;
-    anchor.z = 1e+02f * ninja_camera.vz + ninja_camera.pz;
+    anchor.x = 100.0f * ninja_camera.vx + ninja_camera.px;
+    anchor.y = 100.0f * ninja_camera.vy + ninja_camera.py;
+    anchor.z = 100.0f * ninja_camera.vz + ninja_camera.pz;
     facing.x = -ninja_camera.vx;
     facing.y = -ninja_camera.vy;
     facing.z = -ninja_camera.vz;
@@ -192,6 +192,6 @@ TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
     angles.y = 0;
     angles.z = 0;
     direction_to_rotation_xz((u8 *)&facing, &angles.x, &angles.z);
-    particle = create_particle_controller_with_angles(&offset, &angles, 0x16, 1);
+    particle = create_particle_controller_with_angles(&offset, &angles, 22, 1);
 }
 #pragma pop

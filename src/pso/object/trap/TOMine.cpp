@@ -2,6 +2,8 @@
 #include "pso/object/trap/TOMine.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 struct game_command_header;
 
 #include "types.h"
@@ -158,7 +160,7 @@ TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     detect_radius = 0.0f;
     attack.power = 0.0f;
     attack.kind = 0;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     color.a = 0.0f;
     color.r = 0.0f;
     color.g = 0.0f;
@@ -267,7 +269,7 @@ void TOMine::detonate() {
     clear_battle_param_slots();
     this->check_object_collisions();
     check_enemy_body_collisions(this);
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < 16; i++) {
         obj = TObjPlayer::get_battle_param(i);
         if (TObjCollidable::is_valid_and_active(obj)) {
             DirectAttackPayload pair = attack;
@@ -345,7 +347,7 @@ void TOMine::follow_target() {
   prev_y = prev_position.y;
   position.y = (f32) ((0.5f * ((25.0f + this->target->position.y) - prev_y)) + prev_y);
   calc_attach_pos();
-  this->rotation.y = (s32) (10430.38043493439 * atan2_float((f64) stack.x, (f64) stack.z));
+  this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float((f64) stack.x, (f64) stack.z));
   refresh_collision_body_centers();
 }
 #pragma pop
@@ -439,14 +441,14 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 void TOMine::play_trigger_effects() {
-    spawn_particle_effect(&body_center, 0x47);
+    spawn_particle_effect(&body_center, 71);
     this->spawn_blast_particle();
     this->play_trigger_sound();
 }
 // Slot 82: the detonation particle (inferred; was named detonate_if_triggered on TOMineTrap).
 void TOMine::spawn_blast_particle() {
     {
-        TParticleCtrl *particle = spawn_particle_effect(&body_center, 0x45);
+        TParticleCtrl *particle = spawn_particle_effect(&body_center, 69);
         if (particle != NULL) {
             particle->set_scale(1.25f, 1.25f);
         }
@@ -482,7 +484,7 @@ void TOMine::update_state() {
     }
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         this->behavior = 0;
-        this->set_params[2] = 0x1E;
+        this->set_params[2] = 30;
         return;
     }
     this->behavior = 2;
@@ -571,7 +573,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
     if (owner != NULL) {
         set_trap_type(owner->get_entity_id());
     } else {
-        owner_entity_id = 0xFFFF;
+        owner_entity_id = NO_ENTITY_ID;
     }
     player = NULL;
     if (get_trap_type() != 0xFFFF && get_trap_type() < 0x1000) {
@@ -655,7 +657,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             set_instance(1);
         }
         behavior = 0;
-        target_id = 0xFFFF;
+        target_id = NO_ENTITY_ID;
         actorFlags |= 0x60000000;
         init_collision_body_parts(this, mine_collision_body_parts, 1);
         register_object_by_id();
@@ -675,9 +677,9 @@ void *TOMineTrap::get_mine_data_ptr() { return &float_position; }
 TOMineTrap *TOMineTrap::create_placed_trap(TObjBase *owner, s16 kind, s16 slot) {
     u16 id;
     TObjPlayer *player;
-    if (enable_v2_features != 1 || owner == NULL || (id = owner->get_entity_id()) == 0xFFFF || id >= 0x1000 ||
+    if (enable_v2_features != 1 || owner == NULL || (id = owner->get_entity_id()) == NO_ENTITY_ID || id >= FIRST_ENEMY_ID ||
         (player = get_player_by_client_id(id)) == NULL || player->get_floor() != get_current_floor() ||
-        kind < 0 || kind >= 4 || slot < 0 || slot > 0x14) {
+        kind < 0 || kind >= 4 || slot < 0 || slot > 20) {
         return NULL;
     }
     if (is_boss_area() == 1 || !is_current_area_item_enabled()) {
@@ -733,13 +735,13 @@ void TOMineTrap::run_task() {
                 continue;
             }
             id = p->get_entity_id();
-            if (id == 0xFFFF) {
+            if (id == NO_ENTITY_ID) {
                 continue;
             }
             if (id == get_trap_type() && TOMineTrap::get_trap_count() != 1) {
                 continue;
             }
-            if (id < 0x1000) {
+            if (id < FIRST_ENEMY_ID) {
                 TObjChara *chara = p;
                 if (TObjPlayer::get_player_count() == 1 && p->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&position, &chara->position) < trigger_radius * trigger_radius) {
@@ -759,7 +761,7 @@ void TOMineTrap::run_task() {
                         owner_message_state = show_owner_message(chara);
                     }
                 }
-            } else if (id < 0x4000) {
+            } else if (id < FIRST_OBJECT_ID) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     switch (attack.kind) {
@@ -802,7 +804,7 @@ s32 TOMineTrap::find_target_in_range() {
     s32 i;
     u16 id;
 
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     target = 0;
     if (set_params[0] > 0) {
         set_params[0]--;
@@ -814,14 +816,14 @@ s32 TOMineTrap::find_target_in_range() {
             continue;
         }
         id = actor->get_entity_id();
-        if (id == 0xFFFF) {
+        if (id == NO_ENTITY_ID) {
             continue;
         }
         if (id == get_trap_type() && TOMineTrap::get_trap_count() != 1 &&
             lobby_rule_settings.get_rules_active() != 0) {
             continue;
         }
-        if (id < 0x1000) {
+        if (id < FIRST_ENEMY_ID) {
             if (((TObjPlayer *)actor)->get_floor() != get_current_floor()) {
                 continue;
             }
@@ -830,7 +832,7 @@ s32 TOMineTrap::find_target_in_range() {
                 target = actor;
                 return 1;
             }
-        } else if (id < 0x4000) {
+        } else if (id < FIRST_OBJECT_ID) {
             if (horizontal_distance_squared(&position, &actor->position) < detect_radius * detect_radius) {
                 target_id = id;
                 target = actor;
@@ -845,7 +847,7 @@ void TOMineTrap::spawn_blast_particle() {
     TParticleCtrl *r;
     switch (this->attack.kind) {
     default:
-        r = spawn_particle_effect(&body_center, 0x45);
+        r = spawn_particle_effect(&body_center, 69);
         if (r != NULL) {
             r->set_scale(1.25f, 1.25f);
         }
@@ -854,13 +856,13 @@ void TOMineTrap::spawn_blast_particle() {
     case 16:
     case 17:
     case 18:
-        spawn_particle_effect(&body_center, 0x8E);
-        spawn_particle_effect(&body_center, 0x8E);
+        spawn_particle_effect(&body_center, 142);
+        spawn_particle_effect(&body_center, 142);
         break;
     case 6:
     case 7:
-        spawn_particle_effect(&body_center, 0x8D);
-        spawn_particle_effect(&body_center, 0x8D);
+        spawn_particle_effect(&body_center, 141);
+        spawn_particle_effect(&body_center, 141);
         break;
     }
 }
@@ -872,8 +874,8 @@ f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
     case 2:
         if ((attacker != NULL) && attacker->check_value_equals(TOMineTrap::class_name)) {
             set_triggered();
-            if (set_params[1] > 0xF) {
-                set_params[1] = 0xF;
+            if (set_params[1] > 15) {
+                set_params[1] = 15;
             }
             break;
         }
@@ -972,7 +974,7 @@ s32 TOMineTrap::show_owner_message(TObjChara *player) {
                 text_builder_append("\x09""C4");
                 text_builder_append(name);
                 text_builder_append(" TRAP\n");
-                TWindowCtrl::append_message_all(get_shared_text_buffer(), 0x200);
+                TWindowCtrl::append_message_all(get_shared_text_buffer(), 512);
                 return 1;
             }
         }

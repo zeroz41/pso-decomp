@@ -2,6 +2,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaTexture.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
@@ -47,6 +48,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *seabed_trap_model_filenames[] = {
@@ -63,16 +66,16 @@ CollisionBody seabed_trap_collision_body = {
     {0.0f, 20.0f, 0.0f}, 14.0f, 0.0f, 0, 0x08011F04, {0.0f, 0.0f, 0.0f}, 0.0f,
 };
 SeabedTrapFragmentSpawn seabed_trap_fragment_spawns[6] = {
-    {2, {9.0f, 21.0f, 9.0f}, -24576},
-    {2, {9.0f, 21.0f, -9.0f}, -8192},
-    {2, {-9.0f, 21.0f, 9.0f}, 24576},
-    {2, {-9.0f, 21.0f, -9.0f}, 8192},
+    {2, {9.0f, 21.0f, 9.0f}, -ANGLE_DEGREES(135)},
+    {2, {9.0f, 21.0f, -9.0f}, -ANGLE_DEGREES(45)},
+    {2, {-9.0f, 21.0f, 9.0f}, ANGLE_DEGREES(135)},
+    {2, {-9.0f, 21.0f, -9.0f}, ANGLE_DEGREES(45)},
     {1, {-4.0f, 0.0f, -4.0f}, 0},
-    {1, {4.0f, 0.0f, 4.0f}, 32768},
+    {1, {4.0f, 0.0f, 4.0f}, ANGLE_DEGREES(180)},
 };
 static const TObjChipParams trap_seabed01_transform_params = {
     0.35f, 0.07f, 0.54f, {0.0f, 0.0f, 0.0f}, {2.5f, 6.5f, 2.5f},
-    {0x300, 0x250, 0x300}, 1, 60, 0.0f, 1.0f, 0, 0, 17,
+    {0x300, 0x250, 0x300}, 1, 60, 0.0f, 1.0f, 0, 0, 0x11,
 };
 static const s32 trap_seabed01_param_index_table[6] = {0, 1, 2, 3, 4, 5};
 const char *TOTrapSeabed01_class_name = "TOTrapSeabed01";
@@ -248,7 +251,7 @@ void TOTrapSeabed01::draw_object_tree(NJS_OBJECT *object) {
             if (projected != 0) {
                 setup_particle_tev(0);
                 set_texture_list(trap_seabed01_texture_file);
-                load_projection_tex_matrix(0x38E);
+                load_projection_tex_matrix(ANGLE_DEGREES(5));
                 draw_ginja_model(object->model);
                 reset_particle_tev();
             } else {
@@ -332,7 +335,7 @@ void TOTrapSeabed01::check_hold_player() {
     f32 distance;
     target = NULL;
     player = find_nearest_visible_player(this, NULL, range);
-    if (player != 0xFFFF) {
+    if (player != NO_ENTITY_ID) {
         held = get_player_by_client_id(player);
         target = held;
         if (target != NULL) {
@@ -347,7 +350,7 @@ void TOTrapSeabed01::check_hold_player() {
                 play_floor_sound(0);
                 return;
             }
-            player = 0xFFFF;
+            player = NO_ENTITY_ID;
             target = NULL;
         }
     }
@@ -376,7 +379,7 @@ void TOTrapSeabed01::play_sounds() {
     s32 i;
     TObjChip::copy_transform(&params, const_cast<TObjChipParams *>(&trap_seabed01_transform_params));
     params.chip.textures = trap_seabed01_texture_file;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(seabed_trap_fragment_spawns); i++) {
         fragment = &seabed_trap_fragment_spawns[i];
         VecCopy(&params.chip.pos, &fragment->pos);
         params.chip.model = get_bml_model(trap_seabed01_bml_resource, fragment->model);
@@ -388,7 +391,7 @@ void TOTrapSeabed01::play_sounds() {
         translate_matrix_vec3((u8 *)m, (u8 *)&position);
         rotate_matrix_y(m, rotation.y);
         matrix_mult_vec(m, &v, &v);
-        TParticleCtrl *particle = spawn_particle_effect(&v, 0x8B);
+        TParticleCtrl *particle = spawn_particle_effect(&v, 139);
         if (particle != NULL) {
             particle->set_scale(0.5f, 0.5f);
         }

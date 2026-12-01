@@ -12,6 +12,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -27,17 +29,17 @@ void TTecDeband::init_params() { spawn_support_tec_range_effect(); }
 
 void TTecDeband::update_effect_params() {
     TechniqueParams *res;
-    res = calc_technique_parameters(0xA, this->level, 0xFFFF);
+    res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
     params.copy(res);
     this->params.power = (f32) (this->params.power_per_level * this->level);
 }
 
 void TTecDeband::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
-    hit.kind = 0xA;
+    hit.kind = 10;
     hit.power = params.power;
     if (!player->is_script_controlled()) {
-        player->receive_direct_attack(source, hit, 0, 0xA, -1);
+        player->receive_direct_attack(source, hit, 0, TECHNIQUE_DEBAND, -1);
         if (!is_split_screen()) {
             TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 0xA);
         }

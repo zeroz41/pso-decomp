@@ -32,18 +32,18 @@ void TItemWeaponPanthersClaw::update_attack() {
 void TItemWeaponPanthersClaw::draw_held_model() {
   NJS_OBJECT *saved_model;
   saved_model = item_model;
-  draw_weapon_at_joint(0x2F);
+  draw_weapon_at_joint(47);
   update_trail_slot(0);
   update_trail_slot(1);
   item_model = second_model;
-  draw_weapon_at_joint(0x22);
+  draw_weapon_at_joint(34);
   item_model = saved_model;
 }
 
 TItemWeaponPanthersClaw::~TItemWeaponPanthersClaw() {}
 
 TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(513);
+    set_weapon_flags(0x201);
     scale.x = scale.y = scale.z = 0.0f;
 }
 

@@ -28,6 +28,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 
 #pragma readonly_strings on
@@ -41,7 +43,7 @@ s32 TObjEneReconBomb::has_player_nearby() {
     TObjPlayer *player;
     VecCopy(&body_center, &position);
     u16 id = find_nearest_visible_player(this, NULL, 25.0f);
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
         if (player != 0) {
             if (!(horizontal_distance_squared(&body_center, &player->body_center) > (1.0f + player->bodies->radius) * (1.0f + player->bodies->radius))) {
@@ -77,7 +79,7 @@ void TObjEneReconBomb::render() {
     translate_matrix(0, position.x, 0.1f + ground_y, position.z);
     direction_to_rotation_xz((u8 *)&ground_normal, &rot_a, &rot_b);
     rotate_matrix_z(0, rot_b);
-    rotate_matrix_x(0, rot_a + 0x4000);
+    rotate_matrix_x(0, rot_a + ANGLE_DEGREES(90));
     height = position.y - ground_y;
     if (height > 40.0f) {
         height = 40.0f;
@@ -140,11 +142,11 @@ void TObjEneReconBomb::run_task() {
     case 3:
     default:
         play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80B), &position, 0, 0);
-        spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x46, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, 0x40);
+        spawn_particle_effect_with_flags(&position, 70, 0x40);
         for (i = 0; i < entity_table_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < 0x1000 && !pl->is_actor_dead()) {
+            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID && !pl->is_actor_dead()) {
                 if (horizontal_distance_squared(&pl->body_center, &body_center) <= blast_radius * blast_radius) {
                     DirectAttackPayload attack;
                     attack.kind = 0;

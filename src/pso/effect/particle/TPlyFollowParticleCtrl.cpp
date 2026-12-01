@@ -20,6 +20,9 @@
 #include "pso/player/TPlyPtclObjectRightHand.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TPlyFollowParticleCtrl::class_name = "TPlyFollowParticleCtrl";
 const char *TPlyPtclObjectLeftHand::class_name = "TPlyPtclObjectLeftHand";
@@ -67,13 +70,13 @@ TPlyPtclObjectLeftHand::TPlyPtclObjectLeftHand(TObjBase *owner) : TPlyFollowPart
 
 TPlyPtclObjectLeftHand::~TPlyPtclObjectLeftHand() {}
 
-// Follows the left hand (node 0x23).
+// Follows the left hand (node 35).
 Vec *TPlyPtclObjectLeftHand::get_center() {
     TObjPlayer *player = get_player_by_client_id(get_owner_id());
     if (player == NULL) {
         return NULL;
     }
-    player->get_anim_node_position(0x23, get_position_ptr());
+    player->get_anim_node_position(35, get_position_ptr());
     return get_position_ptr();
 }
 
@@ -83,13 +86,13 @@ TPlyPtclObjectRightHand::TPlyPtclObjectRightHand(TObjBase *owner) : TPlyFollowPa
 
 TPlyPtclObjectRightHand::~TPlyPtclObjectRightHand() {}
 
-// Follows the right hand (node 0x30) of the player it belongs to.
+// Follows the right hand (node 48) of the player it belongs to.
 Vec *TPlyPtclObjectRightHand::get_center() {
     TObjPlayer *player = get_player_by_client_id(get_owner_id());
     if (player == NULL) {
         return NULL;
     }
-    player->get_anim_node_position(0x30, get_position_ptr());
+    player->get_anim_node_position(48, get_position_ptr());
     return get_position_ptr();
 }
 
@@ -118,7 +121,7 @@ TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 i
     }
     direction.y = 0;
     direction.x = 0;
-    direction.z = -0x8000;
+    direction.z = -ANGLE_DEGREES(180);
     TParticleCtrl *particle = (TParticleCtrl *)create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
     if (particle != NULL) {
         particle->set_owner_id(target_id);
@@ -154,20 +157,20 @@ void PlayerHandParticles::create_right_hand(TObjBase *owner) {
 }
 
 void emit_water_step_particles(PlayerHandParticles *owner, const Vec *position) {
-    emit_player_model_particle(owner, position, 0x237, 2);
-    emit_player_model_particle(owner, position, 0x239, 0);
-    emit_player_particle(owner, position, 0x238);
+    emit_player_model_particle(owner, position, 567, 2);
+    emit_player_model_particle(owner, position, 569, 0);
+    emit_player_particle(owner, position, 568);
 }
 
 void emit_sand_step_particles(PlayerHandParticles *owner, const Vec *position) {
-    emit_player_model_particle(owner, position, 0x23D, 2);
-    emit_player_model_particle(owner, position, 0x23F, 0);
-    emit_player_particle(owner, position, 0x23E);
+    emit_player_model_particle(owner, position, 573, 2);
+    emit_player_model_particle(owner, position, 575, 0);
+    emit_player_particle(owner, position, 574);
 }
 
 void emit_idle_water_splash(PlayerHandParticles *owner, const Vec *position) {
-    emit_player_sprite_particle(owner, position, 0xA2);
-    emit_player_model_particle(owner, position, 0xA6, 2);
+    emit_player_sprite_particle(owner, position, 162);
+    emit_player_model_particle(owner, position, 166, 2);
 }
 
 
@@ -177,8 +180,8 @@ PlayerFollowParticles::PlayerFollowParticles() {
     s32 i;
     Vec *p;
     pad_2 = 0xFFFF;
-    owner_id = 0xFFFF;
-    for (i = 0; i < 3; i++) {
+    owner_id = NO_ENTITY_ID;
+    for (i = 0; i < ARRAY_COUNT(contact_points); i++) {
         p = &contact_points[i];
         p->z = 0.0f;
         p->y = 0.0f;

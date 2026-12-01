@@ -6,6 +6,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/PlayerBattleScore.h"
+#include "pso/system/ArrayCount.h"
 
 void DamageStatSlot::reset() {
     set_total(0.0f);
@@ -25,7 +26,7 @@ void G_SetBattleModeData_6x7D::send() {
 void G_SetBattleModeData_6x7D::bswap() {
     int i;
     header.bswap();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(params); i++) {
         bswap_32((u32 *)&params[i]);
     }
 }

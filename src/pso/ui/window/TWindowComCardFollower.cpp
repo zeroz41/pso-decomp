@@ -80,7 +80,7 @@ void TWindowComCardFollower::set_column(s32 column) {
     if (card_column != column) {
         card_column = column;
         target_position[0] = 16.0f * (f32)card_column + (parent_window->frame_position[0] + offset.x);
-        tween_ticks = 0xF;
+        tween_ticks = 15;
     }
 }
 #pragma pop
@@ -115,6 +115,6 @@ s32 get_status_effect_icon_index(u32 status) {
     case 2:
         return 2;
     default:
-        return 0xE;
+        return 14;
     }
 }

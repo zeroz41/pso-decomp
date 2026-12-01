@@ -5,6 +5,7 @@
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 void release_photon_blast_requests(PhotonBlastRegistry *registry) {
     s32 count;
@@ -13,7 +14,7 @@ void release_photon_blast_requests(PhotonBlastRegistry *registry) {
     count = get_photon_blast_request_count();
     for (i = 0; i < count; i++) {
         u16 client_id = registry->get_element(i)->get_client_id();
-        if (client_id != 0xFFFF) {
+        if (client_id != NO_ENTITY_ID) {
             owner = get_player_by_client_id(client_id);
             if (owner != NULL) {
                 owner->photon_blast_gauge.check_photon_blast_flag();
@@ -69,7 +70,7 @@ u16 PhotonBlastRegistry::find_first_valid_target_id() {
             return request->get_client_id();
         }
     }
-    return 0xFFFF;
+    return NO_ENTITY_ID;
 }
 
 void PhotonBlastRegistry::reset_client_requests(s32 client_id) {
@@ -120,7 +121,7 @@ void PhotonBlastRequest::add_donor(u16 client_id) {
             slot->add_amount(10);
             return;
         }
-        if (slot->get_client_id() == 0xFFFF) {
+        if (slot->get_client_id() == NO_ENTITY_ID) {
             slot->set_client_id(client_id);
             slot->add_amount(10);
             return;
@@ -144,7 +145,7 @@ s16 PhotonBlastRequest::get_kind() {
 }
 
 void PhotonBlastRequest::reset() {
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     kind = -1;
     flags.reset();
     clear_slots();

@@ -23,6 +23,8 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";
@@ -38,7 +40,7 @@ const char *TBoss6SwordShot::name = TBoss6SwordShot::class_name_string;
 
 void Boss6WaveArcMask::clear_all() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(words); i++) {
         words[i] = 0;
     }
 }
@@ -54,7 +56,7 @@ void Boss6WaveArcMask::fill_range(s32 start_angle, s32 end_angle) {
     s32 bit = angle_to_bit(start_angle);
     s32 end = angle_to_bit(end_angle);
     if (bit > end) {
-        end += 0x100;
+        end += 256;
     }
     clear_all();
     while (bit <= end) {
@@ -102,12 +104,12 @@ TBoss6SwordWave::TBoss6SwordWave(TBoss6Type2 *owner, const Vec *position, s32 st
     inner_radius = 0.0f;
     outer_radius = 0.0f;
     particle_timer = 0.0f;
-    f32 param = dispatch_shared_handler_a(0x2C)->values.floats[0];
+    f32 param = dispatch_shared_handler_a(44)->values.floats[0];
     power = (s32)param;
     if (0.0f == param) {
-        power = 0x14;
+        power = 20;
     }
-    f32 scale = dispatch_shared_handler_a(0x2F)->values.floats[2];
+    f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
     power_scale = scale;
     if (0.0f == scale) {
         power_scale = 1.0f;
@@ -145,7 +147,7 @@ void TBoss6SwordWave::render() {}
 // The wave's rock bitmap has 256 bit slots (Boss6WaveArcMask::angle_to_bit maps an angle to one); a range that wraps
 // is unwrapped by one bitmap length. The code loads it from .sdata2 ahead of run_task's float literals: a file
 // constant read through an inlined reference, emitted at its first user (the TBoss6Type2.cpp form).
-static const s32 wave_bit_count = 0x100;
+static const s32 wave_bit_count = 256;
 
 inline const s32 &get_wave_bit_count() { return wave_bit_count; }
 
@@ -174,7 +176,7 @@ void TBoss6SwordWave::break_rocks_in_wave() {
         if (distance < inner_radius || distance > outer_radius) {
             continue;
         }
-        bit = arcs.angle_to_bit((s32)(10430.38043493439 * atan2_float(offset.x, offset.z)));
+        bit = arcs.angle_to_bit((s32)(RADIANS_TO_ANGLE * atan2_float(offset.x, offset.z)));
         if (!arcs.test_bit(bit)) {
             continue;
         }
@@ -193,8 +195,8 @@ void TBoss6SwordWave::break_rocks_in_wave() {
         vec3_add_to(&edge_a, &side);
         VecCopy(&edge_b, &rock);
         subtract_vector(&edge_b, &side);
-        angle_a = (s32)(10430.38043493439 * atan2_float(edge_a.x - position.x, edge_a.z - position.z));
-        angle_b = (s32)(10430.38043493439 * atan2_float(edge_b.x - position.x, edge_b.z - position.z));
+        angle_a = (s32)(RADIANS_TO_ANGLE * atan2_float(edge_a.x - position.x, edge_a.z - position.z));
+        angle_b = (s32)(RADIANS_TO_ANGLE * atan2_float(edge_b.x - position.x, edge_b.z - position.z));
         lo = arcs.angle_to_bit(angle_a);
         hi = arcs.angle_to_bit(angle_b);
         if (hi < lo) {
@@ -225,7 +227,7 @@ void TBoss6SwordWave::check_player_hits() {
             if (distance < inner_radius || distance > outer_radius) {
                 continue;
             }
-            bit = arcs.angle_to_bit((s32)(10430.38043493439 * atan2_float(offset.x, offset.z)));
+            bit = arcs.angle_to_bit((s32)(RADIANS_TO_ANGLE * atan2_float(offset.x, offset.z)));
             if (!arcs.test_bit(bit)) {
                 continue;
             }
@@ -254,18 +256,18 @@ void TBoss6SwordWave::spawn_wave_ring_particles() {
         step_turns = 42.158997f / circumference;
     }
     step = (s32)(65536.0f * step_turns);
-    for (angle = 0; angle < 0x10000; angle += step) {
+    for (angle = 0; angle < ANGLE_DEGREES(360); angle += step) {
         s32 bit = arcs.angle_to_bit(angle);
         if (arcs.test_bit(bit)) {
             Vec v = position;
             v.x += outer_radius * sin_table_lookup(angle);
             v.z += outer_radius * cos_table_lookup(angle);
             if (!(xyz_distance(&v, &sword_wave_arena_center) > 400.0f)) {
-                spawn_particle_effect_with_flags(&v, 0x212, 0x40);
+                spawn_particle_effect_with_flags(&v, 530, 0x40);
                 if (owner->get_rotation_timer() == 0) {
-                    spawn_particle_effect(&v, 0x213);
+                    spawn_particle_effect(&v, 531);
                 } else {
-                    spawn_particle_effect_with_flags(&v, 0x229, 0x2000);
+                    spawn_particle_effect_with_flags(&v, 553, 0x2000);
                 }
             }
         }
@@ -288,20 +290,20 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
     VecCopy(&this->position, position);
     this->radius = radius;
     age = 0;
-    v = *(f32 *)dispatch_shared_handler_a(0x2B);
+    v = *(f32 *)dispatch_shared_handler_a(43);
     damage = (s32)v;
     if (0.0f == v) {
-        damage = 0x14;
+        damage = 20;
     }
     if (with_particles != 0) {
         scale = 1.0f;
         if (this->radius > 15.0f) {
             scale = this->radius / 15.0f;
         }
-        if ((particle = spawn_particle_effect_with_flags(&this->position, 0x212, 0x40)) != NULL) {
+        if ((particle = spawn_particle_effect_with_flags(&this->position, 530, 0x40)) != NULL) {
             particle->set_scale(scale, 1.0f);
         }
-        if ((particle = spawn_particle_effect_with_flags(&this->position, 0x213, 0x40)) != NULL) {
+        if ((particle = spawn_particle_effect_with_flags(&this->position, 531, 0x40)) != NULL) {
             particle->set_scale(scale, 1.0f);
         }
     }

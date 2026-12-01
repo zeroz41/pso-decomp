@@ -15,6 +15,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -140,7 +141,7 @@ void TWindowEffectParty::set_slot_position(s32 slot, f32 *position) {
     TWindowBase *window;
 
     if (slot <= 0) {
-        copy_vec2(position, (void*)(get_window_layout_position(0x1C)));
+        copy_vec2(position, (void*)(get_window_layout_position(28)));
         position[0] += 228.0f;
         position[1] += 32.0f;
         return;
@@ -177,4 +178,4 @@ s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
   return 0;
 }
 
-extern const f64 party_marker_angle_scale = 10430.38043493439;
+extern const f64 party_marker_angle_scale = RADIANS_TO_ANGLE;

@@ -40,6 +40,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/ArrayCount.h"
 
 // The source is written from the last function back: the unit is built
 // -inline off,deferred, which emits it in reverse (the class-name and
@@ -207,7 +208,7 @@ void TORockCaveBrakable::run_task() {
     default:
         state = 0;
     case 0:
-        if (switch_id >= 0 && switch_id < 0x100 && is_current_floor_switch_set((u16)switch_id) == 1) {
+        if (switch_id >= 0 && switch_id < 256 && is_current_floor_switch_set((u16)switch_id) == 1) {
             state = 1;
             spawn_break_effect();
             throw_debris();
@@ -222,8 +223,8 @@ void TORockCaveBrakable::run_task() {
 
 void TORockCaveBrakable::spawn_break_effect() {
     play_break_sound();
-    spawn_particle_effect(&position, 0x45);
-    spawn_particle_effect(&position, 0x46);
+    spawn_particle_effect(&position, 69);
+    spawn_particle_effect(&position, 70);
 }
 
 // Throws the rock's six debris chips.
@@ -234,7 +235,7 @@ void TORockCaveBrakable::throw_debris() {
     };
     TObjChipParams params = {
         0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f },
-        { 1024, 256, 1024 }, 1, 30, 0.0f, 0.6f, 0, 0, 22,
+        { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f, 0, 0, 0x16,
     };
     Vec offset;
     s32 i;
@@ -243,7 +244,7 @@ void TORockCaveBrakable::throw_debris() {
     params.pos.y = position.y;
     params.pos.z = position.z;
     params.floor_y = params.pos.y;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(offsets); i++) {
         VecCopy(&offset, &offsets[i]);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(NULL, rotation.y);
@@ -258,7 +259,7 @@ void TORockCaveBrakable::throw_debris() {
 }
 
 void TORockCaveBrakable::play_break_sound() {
-    play_sound_effect(277521, &position, 0, 0);
+    play_sound_effect(0x43C11, &position, 0, 0);
 }
 
 void TORockCaveBrakable::run_demo_task() {}
@@ -513,7 +514,7 @@ TORockCaveBL01::TORockCaveBL01(ObjectSetData *set_data) {
     refresh_collision_body_centers();
     register_object_by_id();
     switch_id = set_params[0];
-    if (switch_id < 0 || switch_id >= 0x100) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
 }
@@ -537,7 +538,7 @@ TORockCaveBL02::TORockCaveBL02(ObjectSetData *set_data) {
     refresh_collision_body_centers();
     register_object_by_id();
     switch_id = set_params[0];
-    if (switch_id < 0 || switch_id >= 0x100) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
 }
@@ -561,7 +562,7 @@ TORockCaveBL03::TORockCaveBL03(ObjectSetData *set_data) {
     refresh_collision_body_centers();
     register_object_by_id();
     switch_id = set_params[0];
-    if (switch_id < 0 || switch_id >= 0x100) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
 }

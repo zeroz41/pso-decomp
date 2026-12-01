@@ -33,85 +33,85 @@ void TChCrTagName::draw_tag_sprites() {
     vec2f pos;
     vec2f scale = name_tag_label_scale;
     if (this->m_fade > this->m_slide_end) {
-        t = (this->m_fade - this->m_slide_end) / ((1.0f) - this->m_slide_end);
+        t = (this->m_fade - this->m_slide_end) / (1.0f - this->m_slide_end);
     } else {
         return;
     }
     s = calc_highlight_scale();
     if (is_selected()) {
-        depth = (-1.8125f);
+        depth = -1.8125f;
     } else {
-        depth = (0.3125f) * s + (-2.125f);
+        depth = 0.3125f * s + (-2.125f);
     }
-    bright = (0.75f) * (s * s) + (0.25f);
+    bright = 0.75f * (s * s) + 0.25f;
     t2 = t * t;
     copy_vec2((&pos), &this->pos);
-    pos.x += (5.0f);
-    pos.y += (9.0f);
+    pos.x += 5.0f;
+    pos.y += 9.0f;
     alpha = t2;
     id = this->m_index + 0x4B;
     if (is_selected()) {
-        alpha = (0.25f) * sin_table_lookup(this->m_frame << 9) + t2;
+        alpha = 0.25f * sin_table_lookup(this->m_frame << 9) + t2;
         if (alpha < 0.0f) {
             alpha = 0.0f;
-        } else if (alpha > (1.0f)) {
-            alpha = (1.0f);
+        } else if (alpha > 1.0f) {
+            alpha = 1.0f;
         }
     }
     draw_ui_sprite_shaded(id, &pos, &scale, depth, alpha, bright);
     copy_vec2((&pos), &this->pos);
-    pos.x = (169.0f);
-    pos.y += (3.0f);
-    draw_ui_sprite_shaded(this->m_index + 0x57, &pos, &scale, depth, t2, bright);
+    pos.x = 169.0f;
+    pos.y += 3.0f;
+    draw_ui_sprite_shaded(this->m_index + 87, &pos, &scale, depth, t2, bright);
 }
 
 void TChCrTagName::draw_tag_frame() {
     f32 s;
     f32 depth;
-    f32 t = (1.0f);
+    f32 t = 1.0f;
     f32 bright;
     if (this->m_fade < this->m_slide_end) {
         t = (this->m_fade - this->m_slide_start) / (this->m_slide_end - this->m_slide_start);
     }
     s = calc_highlight_scale();
     if (is_selected()) {
-        depth = (-2.125f);
+        depth = -2.125f;
     } else {
-        depth = (0.3125f) * s + (-2.4375f);
+        depth = 0.3125f * s + (-2.4375f);
     }
-    bright = (0.75f) * (s * s) + (0.25f);
+    bright = 0.75f * (s * s) + 0.25f;
     t = t * t;
     {
         vec2f scale = name_tag_edge_scale;
         vec2f pos;
         copy_vec2((&pos), &this->pos);
-        draw_ui_sprite_shaded(0x41, &pos, &scale, depth, t, bright);
-        pos.y += (22.0f);
-        draw_ui_sprite_shaded(0x42, &pos, &scale, depth, t, bright);
+        draw_ui_sprite_shaded(65, &pos, &scale, depth, t, bright);
+        pos.y += 22.0f;
+        draw_ui_sprite_shaded(66, &pos, &scale, depth, t, bright);
     }
     {
         vec2f scale = name_tag_corner_scale;
         vec2f pos;
         copy_vec2((&pos), &this->pos);
-        pos.x += (226.0f);
+        pos.x += 226.0f;
         draw_ui_sprite_shaded(this->m_index == 0 ? 0x44 : 0x48, &pos, &scale, depth, t, bright);
-        pos.y += (22.0f);
+        pos.y += 22.0f;
         draw_ui_sprite_shaded(this->m_index == 11 ? 0x46 : 0x4A, &pos, &scale, depth, t, bright);
     }
     {
         vec2f scale = name_tag_side_scale;
         vec2f pos;
         copy_vec2((&pos), &this->pos);
-        pos.x += (226.0f);
-        pos.y += (8.0f);
-        draw_ui_sprite_shaded(0x40, &pos, &scale, depth, t, bright);
+        pos.x += 226.0f;
+        pos.y += 8.0f;
+        draw_ui_sprite_shaded(64, &pos, &scale, depth, t, bright);
     }
-    if (this->m_fade < (1.0f)) {
+    if (this->m_fade < 1.0f) {
         vec2f scale = name_tag_cap_scale;
         vec2f pos;
         copy_vec2((&pos), &this->pos);
-        pos.x -= (3.0f);
-        draw_ui_sprite_shaded(0x3F, &pos, &scale, depth, t, bright);
+        pos.x -= 3.0f;
+        draw_ui_sprite_shaded(63, &pos, &scale, depth, t, bright);
     }
 }
 
@@ -122,19 +122,19 @@ void TChCrTagName::draw_tag_sprite() {
     vec2f pos;
     s32 id = this->m_index / 4 + 0x3C;
     vec2f scale = name_tag_back_scale;
-    t = (1.0f);
+    t = 1.0f;
     if (this->m_fade < this->m_slide_end) {
         t = (this->m_fade - this->m_slide_start) / (this->m_slide_end - this->m_slide_start);
     }
     s = calc_highlight_scale();
     if (is_selected()) {
-        depth = (-2.4375f);
+        depth = -2.4375f;
     } else {
-        depth = (0.3125f) * s + (-2.75f);
+        depth = 0.3125f * s + (-2.75f);
     }
     copy_vec2((&pos), &this->pos);
-    pos.y += (3.0f);
-    draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, (0.75f) * (s * s) + (0.25f));
+    pos.y += 3.0f;
+    draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, 0.75f * (s * s) + 0.25f);
 }
 #pragma pop
 
@@ -170,7 +170,7 @@ f32 TChCrTagName::calc_highlight_scale() {
     if (r != 0) {
         return this->m_highlight;
     }
-    return (0.4f) * this->m_highlight + (0.6f);
+    return 0.4f * this->m_highlight + 0.6f;
 }
 
 void TChCrTagName::update_slide_in() {
@@ -178,17 +178,17 @@ void TChCrTagName::update_slide_in() {
     f32 fade;
     f32 slide;
     f32 start;
-    slide = (1.0f);
-    this->pos.x = (58.0f);
-    this->pos.y = (27.0f) * (f32)this->m_index + (1e+02f);
+    slide = 1.0f;
+    this->pos.x = 58.0f;
+    this->pos.y = 27.0f * (f32)this->m_index + 100.0f;
     fade = this->m_fade;
     progress = this->m_slide_end;
     if (fade < progress) {
         start = this->m_slide_start;
         progress = (fade - start) / (progress - start);
-        slide = (0.5f) * ((1.0f) - cos_table_lookup((s32)((32768.0f) * progress)));
+        slide = 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * progress)));
     }
-    this->pos.x = this->pos.x + ((3e+02f) * slide + (-3e+02f));
+    this->pos.x = this->pos.x + (300.0f * slide + (-300.0f));
 }
 
 void TChCrTagName::run_task() {
@@ -218,12 +218,12 @@ TChCrTagName::~TChCrTagName() {}
 
 TChCrTagName::TChCrTagName(TObject *parent, s32 index) : TChCrTag(parent, index) {
     m_name = class_name;
-    m_fade_in_step = (0.033333335f);
-    m_fade_out_step = (-0.022222223f);
-    m_highlight_in_step = (0.6666667f);
-    m_highlight_out_step = (-0.06666667f);
-    m_slide_start = (0.0f);
-    m_slide_end = 0.8f - 0.053333335f * (f32)(0xC - m_index);
+    m_fade_in_step = 0.033333335f;
+    m_fade_out_step = -0.022222223f;
+    m_highlight_in_step = 0.6666667f;
+    m_highlight_out_step = -0.06666667f;
+    m_slide_start = 0.0f;
+    m_slide_end = 0.8f - 0.053333335f * (f32)(12 - m_index);
     update_slide_in();
     m_frame = 0;
 }

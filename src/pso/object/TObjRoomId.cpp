@@ -19,6 +19,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include "pso/render/gjSystem.h"
+#include "pso/object/base/EntityId.h"
 
 
 // The class name, then the direction run_task rotates by the object's yaw into normal, the plane
@@ -51,10 +52,10 @@ void TObjRoomId::render() {
         end.z = 10.0f * normal.z + position.z;
         debug_draw_line(&position, &end, 0xFFFF0000, 0xFFFF0000);
         debug_draw_sphere(&end, &c2, 2.0f);
-        draw_debug_line(0x13, 0x1C, "<- SCL_TAMA");
-        draw_debug_line(0x13, 0x1D, "<- + NUMBER");
-        draw_debug_line(0x13, 0x1E, "<- - NUMBER");
-        draw_debug_line(0x13, 0x22, "<- - 10000 : BLOCK ID ");
+        draw_debug_line(19, 28, "<- SCL_TAMA");
+        draw_debug_line(19, 29, "<- + NUMBER");
+        draw_debug_line(19, 30, "<- - NUMBER");
+        draw_debug_line(19, 34, "<- - 10000 : BLOCK ID ");
     }
 }
 void set_player_room_control_flag(TObjPlayer *player);
@@ -139,8 +140,8 @@ void set_player_room_control_flag(TObjPlayer *player) {
 
 u16 get_entity_id_kind(u16 entity_id) {
     u16 r;
-    if (entity_id == 0xFFFF) {
-        r = 0xFFFF;
+    if (entity_id == NO_ENTITY_ID) {
+        r = NO_ENTITY_ID;
     } else {
         r = entity_id & 0x5000;
     }

@@ -15,6 +15,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern s32 multi_ply_chr_select_slot_table[][5];
@@ -111,8 +112,8 @@ TAdChrSelPlyPlateGC::TAdChrSelPlyPlateGC(TObject *parent, vec2f *pos) : TObject(
     ready_count = multi_ply_chr_select_active_player;
     accepting_input = 1;
     update_cell_uvs();
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 3; j++) {
+    for (i = 0; i < ARRAY_COUNT(cursor_color); i++) {
+        for (j = 0; j < ARRAY_COUNT(slot_count); j++) {
             cursor_color[i][j] = 0;
             cursor_alpha[i][j] = 0;
             slot_active[i][j] = 0;
@@ -173,14 +174,14 @@ void TAdChrSelPlyPlateGC::run_task() {
     }
     confirm_pressed = 0;
     if (accepting_input != 0) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(controller_physical_port_bank.controllers); i++) {
             if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[i], 8) && TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
                 confirm_pressed = 1;
             }
         }
     }
-    for (k = 0; k < 4; k++) {
-        for (j = 0; j < 3; j++) {
+    for (k = 0; k < ARRAY_COUNT(cursor_alpha); k++) {
+        for (j = 0; j < ARRAY_COUNT(cursor_alpha[0]); j++) {
             cursor_alpha[k][j] -= 0x16;
             if (cursor_alpha[k][j] < 0) {
                 cursor_alpha[k][j] = 0;
@@ -188,8 +189,8 @@ void TAdChrSelPlyPlateGC::run_task() {
         }
     }
     cursor_alpha[sel[multi_ply_chr_select_active_player][cursor_col]][cursor_col] = 0xFF;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 3; j++) {
+    for (i = 0; i < ARRAY_COUNT(cursor_color); i++) {
+        for (j = 0; j < ARRAY_COUNT(cursor_color[0]); j++) {
             cursor_color[i][j] = (cursor_alpha[i][j] << 24) | 0xFFFFFF;
         }
     }
@@ -212,7 +213,7 @@ s32 TAdChrSelPlyPlateGC::find_active_slot() {
 
 void TAdMultiPlyChrSelectGC::reset_slot_selections() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_player_slot); i++) {
         multi_ply_chr_select_player_slot[i] = -1;
         TAdMultiPlyChrSelectGC::selected_slot_order[i] = -1;
     }
@@ -232,7 +233,7 @@ void add_selected_slot() {
     if (multi_ply_chr_select_active_player < 0 || (u32)multi_ply_chr_select_active_player >= 4) {
         multi_ply_chr_select_active_player = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TAdMultiPlyChrSelectGC::selected_slot_order); i++) {
         if (TAdMultiPlyChrSelectGC::selected_slot_order[i] == -1) {
             TAdMultiPlyChrSelectGC::selected_slot_order[i] = multi_ply_chr_select_active_player;
             return;
@@ -247,7 +248,7 @@ s32 TAdMultiPlyChrSelectGC::get_last_selected_player(void) {
     if (multi_ply_chr_select_active_player < 0 || (u32)multi_ply_chr_select_active_player >= 4) {
         multi_ply_chr_select_active_player = 0;
     }
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(TAdMultiPlyChrSelectGC::selected_slot_order) - 1; i >= 0; i--) {
         slot = TAdMultiPlyChrSelectGC::selected_slot_order[i];
         if (slot != -1) {
             s32 result = slot;
@@ -263,21 +264,21 @@ s32 TAdMultiPlyChrSelectGC::get_last_selected_player(void) {
 void TAdMultiPlyChrSelectGC::remove_selected_slot(s32 slot) {
     u32 i;
     u32 j;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TAdMultiPlyChrSelectGC::selected_slot_order); i++) {
         if (slot == TAdMultiPlyChrSelectGC::selected_slot_order[i]) {
-            for (j = i; j < 4; j++) {
-                if (j < 3) {
+            for (j = i; j < ARRAY_COUNT(TAdMultiPlyChrSelectGC::selected_slot_order); j++) {
+                if (j < ARRAY_COUNT(TAdMultiPlyChrSelectGC::selected_slot_order) - 1) {
                     TAdMultiPlyChrSelectGC::selected_slot_order[j] = TAdMultiPlyChrSelectGC::selected_slot_order[j + 1];
                 }
             }
-            TAdMultiPlyChrSelectGC::selected_slot_order[3] = -1;
+            TAdMultiPlyChrSelectGC::selected_slot_order[ARRAY_COUNT(TAdMultiPlyChrSelectGC::selected_slot_order) - 1] = -1;
             return;
         }
     }
 }
 
 s32 TAdMultiPlyChrSelectGC::is_controller_connected(s32 port) {
-    if ((port < 0) || (port > 3)) {
+    if ((port < 0) || (port > ARRAY_COUNT(multiplayer_controller_device_codes) - 1)) {
         return 0;
     }
     return *(s32 *)((s8 *)(*(s32 **)((s8 *)(get_pad_slot(multiplayer_controller_device_codes[port])) + 0x30)) + 0) & 1;
@@ -335,8 +336,8 @@ s32 TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(s32 slot) {
     s32 value;
     s32 clamped;
     clamped = slot;
-    if ((clamped > 3) || (clamped < 0)) {
-        clamped = 3;
+    if ((clamped > ARRAY_COUNT(multi_ply_chr_select_player_slot) - 1) || (clamped < 0)) {
+        clamped = ARRAY_COUNT(multi_ply_chr_select_player_slot) - 1;
     }
     value = multi_ply_chr_select_player_slot[clamped];
     if (value == -1) {
@@ -348,7 +349,7 @@ s32 TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(s32 slot) {
 s32 TAdMultiPlyChrSelectGC::count_selected_slots(void) {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_player_slot); i++) {
         if (multi_ply_chr_select_player_slot[i] != -1) n++;
     }
     return n;
@@ -620,8 +621,8 @@ void TAdMultiPlyChrSelectGC::split_slot_index(s32 slot_index, s32 *out_cursor_co
 void TAdMultiPlyChrSelectGC::reset_slot_selection_table() {
     u32 i;
     s32 j;
-    for (i = 0; i < 6; i++) {
-        for (j = 0; j < 5; j++) {
+    for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_slot_table); i++) {
+        for (j = 0; j < ARRAY_COUNT(multi_ply_chr_select_slot_table[0]); j++) {
             multi_ply_chr_select_slot_table[i][j] = multi_ply_chr_select_default_slot_table[i][j];
         }
     }
@@ -642,7 +643,7 @@ void TAdChrSelPlyPlateGC::add_slot_position(const NJS_POINT2 *src, s32 col) {
 
 void TAdChrSelPlyPlateGC::clear_slot_entries(s32 column) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(cursor_alpha); i++) {
         cursor_alpha[i][column] = 0;
         multi_ply_chr_select_tag_alpha[i] = 0.0f;
         slot_active[i][column] = 0;
@@ -708,10 +709,10 @@ void TAdChrSelPlyPlateGC::start_selected_slot_anim() {
 void TAdChrSelPlyPlateGC::reset_cursor_state() {
     u32 i;
     s32 j;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_tag_shown); i++) {
         multi_ply_chr_select_tag_shown[i] = 0;
         multi_ply_chr_select_tag_alpha[i] = 0.0f;
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < ARRAY_COUNT(slot_count); j++) {
             slot_active[i][j] = 0;
             slot_count[j] = 0;
         }
@@ -731,7 +732,7 @@ u32 get_multiplayer_controller_active_index(int index) {
       missing = missing + 1;
     }
   }
-  return index - missing & ~(index - missing >> 0x1f);
+  return index - missing & ~(index - missing >> 31);
 }
 
 void TAdChrSelPlyPlateGC::render() {
@@ -762,12 +763,12 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
     }
     if (TAdMultiPlyChrSelectGC::select_mode == 1) {
         TAdMultiPlyChrSelectGC::get_state();
-        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() < 0xD) {
+        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() < 13) {
             return;
         }
     }
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 3; j++) {
+    for (i = 0; i < ARRAY_COUNT(slot_active); i++) {
+        for (j = 0; j < ARRAY_COUNT(slot_active[0]); j++) {
             if (slot_active[i][j] != 0) {
                 cursor[0][0] = 16.0f + quad[i][j].x;
                 cursor[0][2] = quad[i][j].z - 16.0f;
@@ -782,7 +783,7 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
                 cursor[2][1] = quad[i][j].y;
                 cursor[2][3] = quad[i][j].w;
                 set_color_blending_mode(0, 8);
-                set_color_blending_mode(1, 0xA);
+                set_color_blending_mode(1, 10);
                 begin_screen_draw(1);
                 set_texture_list(chr_sel_plate_cursor_texture_list);
                 set_draw_texture_and_color(0, cursor_color[i][j]);
@@ -801,7 +802,7 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
 #pragma fp_contract on
 void TAdChrSelPlyPlateGC::draw_slot_tags() {
     u32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_tag_shown); i++) {
         if (multi_ply_chr_select_tag_shown[i] == 1) {
             s32 alpha = (s32)(255.0f * multi_ply_chr_select_tag_alpha[i] + 0.5f);
             begin_screen_draw(1);
@@ -821,7 +822,7 @@ void TAdChrSelPlyPlateGC::draw_slot_tags() {
 void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
     u32 i;
     CharacterSelectionQuad q;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_tag_shown); i++) {
         if (multi_ply_chr_select_tag_shown[i] == 1) {
             begin_screen_draw(1);
             set_texture_list(chr_sel_plate_texlist);
@@ -830,8 +831,8 @@ void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
             q.u1 = quad[i + 4][0].u1;
             q.v0 = quad[i + 4][0].v0;
             q.v1 = quad[i + 4][0].v1;
-            q.x = (-206.0f) + quad[i + 4][0].x;
-            q.z = (-206.0f) + quad[i + 4][0].z;
+            q.x = -206.0f + quad[i + 4][0].x;
+            q.z = -206.0f + quad[i + 4][0].z;
             q.y = quad[i + 4][0].y;
             q.w = quad[i + 4][0].w;
             if (q.x > 0.0f) {

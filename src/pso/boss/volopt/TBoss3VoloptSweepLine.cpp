@@ -15,6 +15,7 @@
 #include "pso/math/MatrixTransforms.h"
 #include <stdlib.h>
 #include "pso/render/DebugFont.h"
+#include "pso/math/AngleUnits.h"
 
 __declspec(section ".data") static RgbaColor volopt_sweep_line_colors[2] = {
     {0x80FF4040},
@@ -73,6 +74,6 @@ TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32
         length = 2.0f * vector_length(&dir);
         direction_to_rotation_xy(&dir, &rotation_x, &rotation_y);
     }
-    rotation_y -= spread * 0x71C + (s32)(1820.0f * (3.0517578e-05f * (f32)rand()));
-    sweep_speed = spread * (s32)(1820.0f * ((2.0f * (3.0517578e-05f * (f32)rand()) + 1.0f) / (f32)lifetime));
+    rotation_y -= spread * ANGLE_DEGREES(10) + (s32)(1820.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    sweep_speed = spread * (s32)(1820.0f * ((2.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f) / (f32)lifetime));
 }

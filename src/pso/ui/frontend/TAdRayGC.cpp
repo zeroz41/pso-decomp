@@ -10,6 +10,7 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/ScreenQuadDraw.h"
+#include "pso/system/ArrayCount.h"
 
 extern f32 TAdRayGC_ray_quad_table[4][8];
 NJS_TEXLIST *TAdRayGC::ray_texture_list;
@@ -29,8 +30,8 @@ void TAdRayGC::draw_ray_quads(s32 frame, s32 color, s32 side) {
         }
         break;
     case 1:
-        texture = frame + 0x14;
-        for (i = 2; i < 4; i++) {
+        texture = frame + 20;
+        for (i = 2; i < ARRAY_COUNT(TAdRayGC_ray_quad_table); i++) {
             begin_screen_draw(1);
             set_texture_list(TAdRayGC::ray_texture_list);
             set_draw_texture_and_color(texture, color);
@@ -45,17 +46,17 @@ void TAdRayGC::render() {
 
     if (TMainTask::get_render_pass() != 1) {
         set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 0xA);
+        set_color_blending_mode(1, 10);
         switch (state) {
         case 0:
             draw_ray_quads(frames, -1, 0);
             break;
         case 1:
             draw_ray_quads(frames, -1, 0);
-            draw_ray_quads(frames - 0xD, -1, 1);
+            draw_ray_quads(frames - 13, -1, 1);
             break;
         case 2:
-            draw_ray_quads(frames - 0xD, -1, 1);
+            draw_ray_quads(frames - 13, -1, 1);
             break;
         }
         set_color_blending_mode(0, 8);
@@ -68,19 +69,19 @@ void TAdRayGC::run_task() {
     frames = frames + 1;
     switch (state) {
     case 0:
-        if (frames > 0xC) {
+        if (frames > 12) {
             state = 1;
         }
         break;
     case 1:
-        if (frames > 0x12) {
+        if (frames > 18) {
             state = 2;
             return;
         }
         break;
     case 2:
-        if (frames > 0x1F) {
-            frames = 0x20;
+        if (frames > 31) {
+            frames = 32;
             queue_destruction();
         }
         break;

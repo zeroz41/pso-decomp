@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
+#include "pso/object/base/EntityId.h"
 
 struct NJS_OBJECT;
 struct NJS_MOTION;
@@ -34,8 +35,8 @@ struct TBoss7TentacleNeedle : public TObject {
     f32 pad_34;
     s32 state;
     s32 timer;
-    TParticleCtrl *particle_emitter; // create_particle_emitter(pos, 0x212) in the ctor
-    s32 player_hit[12];        // set once a player has been stung
+    TParticleCtrl *particle_emitter; // create_particle_emitter(pos, 530) in the ctor
+    s32 player_hit[CLIENT_SLOT_COUNT];        // set once a player has been stung
     f32 frame;
     NJS_MOTION *motion;
 };

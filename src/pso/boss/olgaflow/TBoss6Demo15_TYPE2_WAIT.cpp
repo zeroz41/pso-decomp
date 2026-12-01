@@ -20,6 +20,8 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
@@ -39,7 +41,7 @@ static const WaitDemoCsnEntry wait_demo_csn_entries[10] = {
 };
 static const Vec wait_demo_orbit_center = {-10000.0f, 0.0f, 0.0f};
 
-__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = {0x1F, 0x21};
+__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = {31, 33};
 
 void TBoss6Demo15_TYPE2_WAIT::draw_parts() {
     s32 i;
@@ -75,7 +77,7 @@ void TBoss6Demo15_TYPE2_WAIT::advance_offset() {
 }
 
 void TBoss6Demo15_TYPE2_WAIT::reset_orbit() {
-    orbit_angle = 0x6000;
+    orbit_angle = ANGLE_DEGREES(135);
     radius_phase = 0;
 }
 
@@ -102,7 +104,7 @@ void TBoss6Demo15_TYPE2_WAIT::check_any_player_near() {
 
 void TBoss6Demo15_TYPE2_WAIT::destroy_csn_objects() {
     s32 i;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(csn_objects); i++) {
         if (csn_objects[i] != NULL) {
             csn_objects[i]->queue_destruction();
             csn_objects[i] = NULL;
@@ -114,12 +116,12 @@ void TBoss6Demo15_TYPE2_WAIT::create_csn_objects() {
     ObjectSetData set;
     s32 i;
     s32 j;
-    for (j = 0; j < 10; j++) {
+    for (j = 0; j < ARRAY_COUNT(csn_objects); j++) {
         csn_objects[j] = NULL;
     }
     set.set_params[0] = 2;
     set.set_params[1] = 0;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(wait_demo_csn_entries); i++) {
         const WaitDemoCsnEntry *e = &wait_demo_csn_entries[i];
         VecCopy(&set.position, &e->position);
         set.rotation[0] = 0;
@@ -179,7 +181,7 @@ TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject
     reset_orbit();
     update_orbit_position();
     VecCopy(&prev_position, &position);
-    emitter = create_particle_emitter(&position, 0x225);
+    emitter = create_particle_emitter(&position, 549);
     if (emitter != NULL) {
         emitter->set_flags(0x40);
     }

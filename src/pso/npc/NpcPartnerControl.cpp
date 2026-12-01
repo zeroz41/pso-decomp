@@ -22,6 +22,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerTaskEffects.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // One TU: apply_player_slot_status (jumptable after the TNpcPartnerSpawner vtable in .data),
 // TNpcPartnerSpawner, TObjBase::is_active, the 4-player notifiers and the
@@ -94,10 +97,10 @@ void init_partner_dialogue() {
     partner_chatter_flags = 0;
     clear_partner_dialogue_flags();
     quest_npc_visual_pending = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 6; j++) {
+    for (i = 0; i < ARRAY_COUNT(partner_dialogue_table); i++) {
+        for (j = 0; j < ARRAY_COUNT(partner_dialogue_table[0].kind); j++) {
             partner_dialogue_table[i].text[j] = 0;
-            partner_dialogue_table[i].kind[j] = 0x19;
+            partner_dialogue_table[i].kind[j] = 25;
         }
     }
 }
@@ -107,7 +110,7 @@ void release_partner_dialogue() { partner_chatter_flags = 0; }
 void send_npc_create(s32 controller_id, s32 npc_type) {
     G_NPCControl_6x69 cmd;
     cmd.init();
-    cmd.npc_client_id = 0xFFFF;
+    cmd.npc_client_id = NO_ENTITY_ID;
     cmd.controller_id = controller_id;
     cmd.command = 0;
     cmd.npc_type = npc_type;
@@ -122,7 +125,7 @@ void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 n
     cmd.init();
     cmd.controller_id = controller_id;
     i = 0;
-    cmd.npc_client_id = 0xFFFF;
+    cmd.npc_client_id = NO_ENTITY_ID;
     cmd.command = 3;
     cmd.npc_type = npc_type;
     cmd.npc_client_id = npc_client_id;
@@ -138,7 +141,7 @@ void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 n
 void create_default_companion(u16 leader, s32 appearance, Vec *pos, s32 heading) {
     G_NPCControl_6x69 cmd;
     cmd.init();
-    cmd.npc_client_id = 0xFFFF;
+    cmd.npc_client_id = NO_ENTITY_ID;
     cmd.controller_id = leader;
     cmd.command = 0;
     cmd.npc_type = appearance;
@@ -152,7 +155,7 @@ void create_companion(u16 leader, u16 slot, s32 appearance, Vec *pos, s32 headin
     G_NPCControl_6x69 cmd;
     cmd.init();
     cmd.controller_id = leader;
-    cmd.npc_client_id = 0xFFFF;
+    cmd.npc_client_id = NO_ENTITY_ID;
     cmd.command = 0;
     cmd.npc_type = appearance;
     cmd.npc_client_id = slot;
@@ -168,7 +171,7 @@ void send_npc_control_create(u16 controller_id, u16 npc_client_id, s32 npc_type,
     cmd.init();
     cmd.controller_id = controller_id;
     i = 0;
-    cmd.npc_client_id = 0xFFFF;
+    cmd.npc_client_id = NO_ENTITY_ID;
     cmd.command = 3;
     cmd.npc_type = npc_type;
     for (; i < 4; i++) {
@@ -204,7 +207,7 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
     s32 i;
     cmd->bswap();
     controller_id = cmd->controller_id;
-    if (controller_id == 0xFFFF) {
+    if (controller_id == NO_ENTITY_ID) {
         return;
     }
     switch (cmd->command) {
@@ -212,7 +215,7 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
         if (cmd->npc_client_id == local_client_id) {
             return;
         }
-        if (cmd->npc_client_id == 0xFFFF) {
+        if (cmd->npc_client_id == NO_ENTITY_ID) {
             return;
         }
         if (controller_id == local_client_id) {
@@ -234,7 +237,7 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
     case 1:
         p = get_player_by_client_id(controller_id);
         if (p != NULL && p->obj_isState3_324()) {
-            p->set_npc_controller(0xFFFF);
+            p->set_npc_controller(NO_ENTITY_ID);
         }
         break;
     case 2:
@@ -246,7 +249,7 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
         }
         break;
     case 3:
-        if (cmd->npc_client_id == 0xFFFF) {
+        if (cmd->npc_client_id == NO_ENTITY_ID) {
             return;
         }
         if (controller_id == local_client_id) {
@@ -276,7 +279,7 @@ void send_inter_level_warp_all(s32 value) {
 
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != 0xFFFF) {
+        if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != NO_ENTITY_ID) {
             send_6x21_inter_level_warp(player, value);
         }
     }
@@ -288,7 +291,7 @@ void apply_to_players(s32 value, const Vec *pos, s32 heading) {
     client = 0;
     do {
         player = get_player_by_client_id(client);
-        if ((player != NULL) && player->obj_isState3_324() && (player->get_npc_controller() != 0xFFFF)) {
+        if ((player != NULL) && player->obj_isState3_324() && (player->get_npc_controller() != NO_ENTITY_ID)) {
             set_arrival_override_coords(player->get_entity_id(), heading, pos->x, pos->y, pos->z);
             send_6x21_inter_level_warp(player, value);
         }
@@ -303,7 +306,7 @@ void send_6x3e_to_all_players(const Vec *pos, s32 angle) {
     s16 near_enemy;
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != 0xFFFF) {
+        if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != NO_ENTITY_ID) {
             near_enemy = 0;
             if (player->test_actor_flags(0x100000)) {
                 near_enemy = 1;
@@ -427,7 +430,7 @@ void quest_player_look_at_partner(u16 src) {
     if (player->test_actor_flags(0x100000)) {
         near_enemy = 1;
     }
-    angle = (s32)((65536.0 / (2.0 * 3.141592f)) *
+    angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(partner->position.x - player->position.x, partner->position.z - player->position.z));
     cmd.header.client_id = src;
     VecCopy(&cmd.pos, &player->position);
@@ -455,7 +458,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
     }
     cmd.init();
     player->test_actor_flags(0x100000);
-    angle = (s32)((65536.0 / (2.0 * 3.141592f)) *
+    angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(target->position.x - player->position.x, target->position.z - player->position.z));
     cmd.header.client_id = src;
     VecCopy(&cmd.pos, &player->position);
@@ -485,24 +488,24 @@ void send_warp_toward_player(u16 id, const Vec *destination) {
     if (local_player == NULL || id == 0) {
         return;
     }
-    if (npc->get_npc_controller() != 0xFFFF) {
+    if (npc->get_npc_controller() != NO_ENTITY_ID) {
         send_6x55_intra_map_warp(id, destination,
-            (65536.0 / (2.0 * 3.141592f)) * atan2_float(destination->x - local_player->position.x,
+            RADIANS_TO_ANGLE * atan2_float(destination->x - local_player->position.x,
                                                        destination->z - local_player->position.z));
     }
 }
 
 void clear_partner_dialogue_flags() {
     s32 i;
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < ARRAY_COUNT(npc_partner_dialogue_state); i++) {
         npc_partner_dialogue_state[i].text[0] = 0;
     }
 }
 
 void set_partner_common_remark(s32 kind, const char *text) {
-    char buf[0x40];
+    char buf[64];
 
-    if (kind < 25 && strlen(text) < 53) {
+    if (kind < ARRAY_COUNT(npc_partner_dialogue_state) && strlen(text) < 53) {
         sprintf(buf, "%s", text);
         strcpy(npc_partner_dialogue_state[kind].text, buf);
     }
@@ -551,10 +554,10 @@ void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
 // Where prepare_hospital_return sends the NPC partners; indexed by get_episode(). The same spot in
 // both episodes, unlike the player's own hospital return spot.
 static const Vec npc_hospital_return_positions[EPISODE_COUNT] = {{214.0f, 0.0f, -236.0f}, {214.0f, 0.0f, -236.0f}};
-static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {0x8000, 0x8000};
+static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
 // Where prepare_guild_return sends the NPC partners; indexed by get_episode().
 static const Vec npc_guild_return_positions[EPISODE_COUNT] = {{200.0f, 0.0f, 320.0f}, {30.0f, 0.0f, 212.0f}};
-static const s32 npc_guild_return_yaws[EPISODE_COUNT] = {0xE400, 0xC000};
+static const s32 npc_guild_return_yaws[EPISODE_COUNT] = {0xE400, ANGLE_DEGREES(270)};  // 0xE400 = 320.625 degrees
 
 const Vec *get_npc_hospital_return_position() {
     return &npc_hospital_return_positions[get_episode()];
@@ -578,7 +581,7 @@ TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {
     partner_count = 0;
     for (slot = 0; slot < 4; slot++) {
         player = get_player_by_client_id(slot);
-        if (player == NULL || !player->obj_isState3_324() || player->get_npc_controller() == 0xFFFF) {
+        if (player == NULL || !player->obj_isState3_324() || player->get_npc_controller() == NO_ENTITY_ID) {
             continue;
         }
         new TNpcPlayer(player->get_npc_controller(), (u16)slot, player->get_npc_control_state(), tl_00);
@@ -595,7 +598,7 @@ TNpcPartnerSpawner::~TNpcPartnerSpawner() {
         if (player != NULL) {
             if (player->is_script_controlled()) {
                 delete player;
-            } else if (player->obj_isState3_324() && player->get_npc_controller() == 0xFFFF) {
+            } else if (player->obj_isState3_324() && player->get_npc_controller() == NO_ENTITY_ID) {
                 delete player;
             }
         }
@@ -660,10 +663,10 @@ void apply_player_slot_status(s32 client, u32 status) {
 }
 void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
     s32 i;
-    if (player >= 4) {
+    if (player >= ARRAY_COUNT(partner_dialogue_table)) {
         return;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(partner_dialogue_table[0].kind); i++) {
         if (partner_dialogue_table[player].kind[i] == 25 || kind == partner_dialogue_table[player].kind[i]) {
             partner_dialogue_table[player].kind[i] = kind;
             partner_dialogue_table[player].text[i] = text;
@@ -673,10 +676,10 @@ void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
 }
 const char *get_partner_custom_text(s32 kind, u16 player) {
     s32 i;
-    if (player >= 4) {
+    if (player >= ARRAY_COUNT(partner_dialogue_table)) {
         return NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(partner_dialogue_table[0].kind); i++) {
         if (kind == partner_dialogue_table[player].kind[i]) {
             return partner_dialogue_table[player].text[i];
         }

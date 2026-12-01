@@ -19,6 +19,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern const char *medical_center_mes_class_name;
@@ -41,14 +42,14 @@ const char *medical_center_sequence_class_name = "TMedicalCenterSequence";
 const char *medical_center_mes_class_name = "TMedicalCenterMes";
 void TMedicalCenterSequence::clear_window_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(medical_center_slot_active_flags); i++) {
         medical_center_slot_active_flags[i] = 0;
     }
 }
 
 void TMedicalCenterSequence::clear_slot_data() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(medical_center_slot_active_flags); i++) {
         medical_center_slot_active_flags[i] = 0;
     }
 }
@@ -125,8 +126,8 @@ void TMedicalCenterSequence::open_greeting_window() {
     NJS_POINT2 pos;
     pos.x = 332.0f;
     pos.y = 80.0f;
-    create_message_window(get_window_layout_position(0x2C), &pos);
-    display_shop_message(0x1F, 1);
+    create_message_window(get_window_layout_position(44), &pos);
+    display_shop_message(31, 1);
     meseta_window = (TWindowBase *)create_meseta_window((u16)get_player_entity_id());
     set_state(2);
     counter_camera = set_service_counter_camera(this, 0);
@@ -168,9 +169,9 @@ void TMedicalCenterSequence::handle_window_result() {
 }
 
 void TMedicalCenterSequence::exec_heal() {
-    if (player->get_actor_meseta() < 0xA) {
-        display_shop_message(0xF, 1);
-        set_state(0xA);
+    if (player->get_actor_meseta() < 10) {
+        display_shop_message(15, 1);
+        set_state(10);
         return;
     }
     play_sound_effect(0x42D08, 0, 0, 0);
@@ -180,34 +181,34 @@ void TMedicalCenterSequence::exec_heal() {
         player->refill_traps();
     }
     player->send_field_state();
-    player->try_spend_actor_meseta(0xA);
-    display_shop_message(0x22, 1);
-    set_state(0xA);
+    player->try_spend_actor_meseta(10);
+    display_shop_message(34, 1);
+    set_state(10);
 }
 
 void TMedicalCenterSequence::show_declined() {
-    display_shop_message(0x24, 1);
+    display_shop_message(36, 1);
     set_state(8);
 }
 
 void TMedicalCenterSequence::show_already_healthy() {
-    display_shop_message(0x21, 1);
+    display_shop_message(33, 1);
     set_state(8);
 }
 
 void TMedicalCenterSequence::show_fee_prompt() {
     s32 id;
-    display_shop_message(0x20, 1);
+    display_shop_message(32, 1);
     id = player->get_entity_id();
-    yes_no_menu = create_yes_no_window((const NJS_POINT2 *)(get_window_layout_position(0x2B)), id, NULL, NULL);
+    yes_no_menu = create_yes_no_window((const NJS_POINT2 *)(get_window_layout_position(43)), id, NULL, NULL);
     ((TWindowAddition *)yes_no_menu)->set_position_xy(get_scale(), get_scale());
     set_state(3);
 }
 
 void TMedicalCenterSequence::handle_window_input() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(0x22, 1);
-        set_state(0xa);
+        display_shop_message(34, 1);
+        set_state(10);
     }
 }
 
@@ -237,14 +238,14 @@ TMedicalCenterMes::~TMedicalCenterMes() {
 
 void TMedicalCenterMes::init_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TMedicalCenterMes::slot_flags); i++) {
         TMedicalCenterMes::slot_flags[i] = 0;
     }
 }
 
 void TMedicalCenterMes::clear_slot_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TMedicalCenterMes::slot_flags); i++) {
         TMedicalCenterMes::slot_flags[i] = 0;
     }
 }
@@ -259,7 +260,7 @@ void TMedicalCenterMes::run_task() {
         TWindowCtrl::suppress_slot(player->get_entity_id());
         NJS_POINT2 pos = {332.0f, 80.0f};
         s32 id = player->get_entity_id();
-        create_message_window(get_window_layout_position(0x2C), &pos, id);
+        create_message_window(get_window_layout_position(44), &pos, id);
         format_shop_message(0x25, 1);
         if (player != NULL) {
             player->init_effect_5f0();

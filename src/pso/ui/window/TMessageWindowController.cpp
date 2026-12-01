@@ -17,12 +17,13 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 #pragma readonly_strings on
 __declspec(section ".rodata") extern const char message_tag_error[];
 
 void TMessageWindowController::append_file_number() {
-    char buf[0x20];
-    memset(buf, 0, 0x20);
+    char buf[32];
+    memset(buf, 0, sizeof(buf));
     sprintf(buf, "%d", 2);
     append_text(buf);
 }
@@ -35,9 +36,9 @@ void TMessageWindowController::append_title_string() {
     append_text(message_tag_error);
 }
 void TMessageWindowController::append_block_space() {
-    char buf[0x20];
+    char buf[32];
     s32 value = TQuestVmDownLoadServer::get_total_blocks();
-    memset(buf, 0, 0x20);
+    memset(buf, 0, sizeof(buf));
     sprintf(buf, "%d", value);
     append_text(buf);
 }
@@ -77,15 +78,15 @@ void TMessageWindowController::parse_tag_command() {
         { "title string", &TMessageWindowController::append_title_string },
         { "file num", &TMessageWindowController::append_file_number },
     };
-    char buf[0x40];
+    char buf[64];
     u32 n = 0;
-    while (n < 0x40 && !at_end()) {
+    while (n < ARRAY_COUNT(buf) && !at_end()) {
         u8 ch = read_byte();
         switch ((s8)ch) {
         case '>': {
             u32 i;
             buf[n] = 0;
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < ARRAY_COUNT(commands); i++) {
                 if (strcmp(commands[i].name, buf) == 0) {
                     (this->*commands[i].callback)();
                 }
@@ -152,14 +153,14 @@ void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
         text = (const char *)get_guild_text(index);
-        memset(buffer, 0, 0x200);
+        memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
         window->set_message(buffer, (s32)(flags | 0x80));
     }
 }
 void TMessageWindowController::display_message(const char *text, s32 flags) {
     if (window != NULL) {
-        memset(buffer, 0, 0x200);
+        memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
         window->set_message(buffer, (s32)(flags | 0x80));
     }
@@ -168,7 +169,7 @@ void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
     const char *text;
     if (window != NULL) {
         text = get_shop_text(index);
-        memset(buffer, 0, 0x200);
+        memset(buffer, 0, sizeof(buffer));
         parse_message_text(text, buffer);
         window->set_message(buffer, (s32)(flags | 0x80));
     }
@@ -209,7 +210,7 @@ TMessageWindowController::~TMessageWindowController() {
 }
 TMessageWindowController::TMessageWindowController() {
     window = NULL;
-    memset(buffer, 0, 0x200);
+    memset(buffer, 0, sizeof(buffer));
     input = NULL;
     output = NULL;
 }

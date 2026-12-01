@@ -54,12 +54,12 @@ void TBoss6Rock::spawn_crush_rocks(Vec *point, s32 kind) {
         n = 3;
         break;
     }
-    for (i = 0; i < 0x12 / n; i++) {
+    for (i = 0; i < 18 / n; i++) {
         for (j = 0; j < n; j++) {
             Vec p = *point;
-            s32 angle = (s32)(65535.0f * (0.000030517578f * (f32)rand()));
+            s32 angle = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             p.x += radius * sin_table_lookup(angle);
-            p.y += 35.0f * (0.000030517578f * (f32)rand());
+            p.y += 35.0f * ((1.0f / 32768.0f) * (f32)rand());
             p.z += radius * cos_table_lookup(angle);
             new TBoss6CrushRock(tl_02, &p, base + j);
         }
@@ -71,15 +71,15 @@ TBoss6CrushRock::TBoss6CrushRock(TObject *parent, const Vec *point, s32 model_in
     model = get_bml_model((BmlResource *)TBoss6Rock::get_resource(), model_index);
     texture_list = TBoss6Rock::get_texture_list();
     VecCopy(&position, point);
-    velocity.x = (0.5f * ((0.000030517578f * (f32) rand()) - 0.5f));
-    velocity.y = (0.5f * ((0.000030517578f * (f32) rand()) - 0.5f));
-    velocity.z = (0.5f * ((0.000030517578f * (f32) rand()) - 0.5f));
-    angles.x = (s32)(65535.0f * (0.000030517578f * (f32) rand()));
-    angles.y = (s32)(65535.0f * (0.000030517578f * (f32) rand()));
-    angles.z = (s32)(65535.0f * (0.000030517578f * (f32) rand()));
-    angular_velocity.x = (s32)(4096.0f * ((0.000030517578f * (f32) rand()) - 0.5f));
-    angular_velocity.y = (s32)(4096.0f * ((0.000030517578f * (f32) rand()) - 0.5f));
-    angular_velocity.z = (s32)(4096.0f * ((0.000030517578f * (f32) rand()) - 0.5f));
+    velocity.x = (0.5f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f));
+    velocity.y = (0.5f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f));
+    velocity.z = (0.5f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f));
+    angles.x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
+    angles.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
+    angles.z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
+    angular_velocity.x = (s32)(4096.0f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f));
+    angular_velocity.y = (s32)(4096.0f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f));
+    angular_velocity.z = (s32)(4096.0f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f));
 }
 
 TBoss6CrushRock::~TBoss6CrushRock() {}
@@ -132,8 +132,8 @@ TBoss6CrushPtcl *TBoss6CrushPtcl::create(Vec *point) {
 TBoss6CrushPtcl::TBoss6CrushPtcl(TObject *parent, Vec *point) : TObject(parent) {
     m_name = TBoss6CrushPtcl::name;
     Vec position = *point;
-    dust_emitter = create_particle_emitter(&position, 0x203);
-    debris_emitter = create_particle_emitter(&position, 0x204);
+    dust_emitter = create_particle_emitter(&position, 515);
+    debris_emitter = create_particle_emitter(&position, 516);
     age = 0;
 }
 

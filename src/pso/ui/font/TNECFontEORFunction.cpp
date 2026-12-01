@@ -53,8 +53,8 @@ s32 menu_font_char_advance_table[191] = {
 };
 void TNECFontEORFunction::run_task() {
     if (menu_font_upload_flags & 2) {
-        DCFlushRange(menu_font_palette, 0x80);
-        init_and_load_tlut(0, 2, 0x80, menu_font_palette);
+        DCFlushRange(menu_font_palette, 128);
+        init_and_load_tlut(0, 2, 128, menu_font_palette);
         menu_font_upload_flags &= 0xFFFFFFFD;
     }
     if (menu_font_upload_flags & 1) {
@@ -214,7 +214,7 @@ u32 calc_fullwidth_text_width(const char *s) {
             }
             w = 0;
         } else if (c == ' ') {
-            w += 0x12;
+            w += 18;
         } else {
             if ((c & 0xE0) == 0xE0) {
                 lo = *s++;
@@ -238,7 +238,7 @@ u8 get_font_char_advance(u16 c) {
         return 9;
     }
     if (c > 0xDF) {
-        return 0x12;
+        return 18;
     }
     return menu_font_char_advance_table[(u16)(c - 0x21)];
 }
@@ -319,8 +319,8 @@ void upload_font_glyph(u16 c, MenuGlyphEntry *g) {
     tex = (u8 *)menu_font_glyph_pixel_buffers[g->page];
     y = g->y;
     x = g->x;
-    src = menu_font_glyph_data + (u16)(c - 0x20) * 0x5A;
-    for (j = 0; j < 0x12; j++) {
+    src = menu_font_glyph_data + (u16)(c - 0x20) * 90;
+    for (j = 0; j < 18; j++) {
         for (i = 0; i < 5; i++) {
             u8 b = *src;
             u8 *dst = tex + calc_ci4_tile_offset((u32)(x + i * 4), (u32)(y + j));
@@ -360,17 +360,17 @@ MenuGlyphEntry *find_cached_glyph(u16 code) {
     if (g->code == code) {
         return g;
     }
-    if (g[0x80].code == code) {
-        return &g[0x80];
+    if (g[128].code == code) {
+        return &g[128];
     }
     if (upload_glyph_if_needed(code, g, &free_slot) != 0) {
         return g;
     }
-    if (upload_glyph_if_needed(code, &g[0x80], &free_slot) != 0) {
-        return &g[0x80];
+    if (upload_glyph_if_needed(code, &g[128], &free_slot) != 0) {
+        return &g[128];
     }
-    p = &menu_font_glyph_table[0x100];
-    for (i = 0; i < 0x1F; i++, p++) {
+    p = &menu_font_glyph_table[256];
+    for (i = 0; i < 31; i++, p++) {
         if (p->code == code) {
             return p;
         }
@@ -379,7 +379,7 @@ MenuGlyphEntry *find_cached_glyph(u16 code) {
         }
     }
     q = menu_font_glyph_table;
-    for (j = 0; j < 0x100; j++, q++) {
+    for (j = 0; j < 256; j++, q++) {
         if (q->code == code) {
             return q;
         }
@@ -388,7 +388,7 @@ MenuGlyphEntry *find_cached_glyph(u16 code) {
         }
     }
     if (free_slot == NULL) {
-        return &menu_font_glyph_table[0x11F];
+        return &menu_font_glyph_table[287];
     }
     upload_font_glyph(code, free_slot);
     return free_slot;
@@ -454,7 +454,7 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
       }
     }
     else
-      if (c == 0x20)
+      if (c == ' ')
     {
       quad.x0 += 9.0f;
     }
@@ -531,7 +531,7 @@ void load_menu_font(void) {
     menu_font_glyph_data = load_disc_file("S18all04.fon");
     release_menu_font();
     for (i = 0; i < 2; i++) {
-        menu_font_render_rects[i].set_render_rect(NULL, 0x208, 0x100, 0x100);
+        menu_font_render_rects[i].set_render_rect(NULL, 0x208, 256, 256);
         set_texture_name(menu_font_texnames + i, menu_font_render_rects + i, i + 0xDCF28, 0x08800000);
     }
     load_texture_list(menu_font_texture_list);
@@ -540,7 +540,7 @@ void load_menu_font(void) {
         clear_words(menu_font_glyph_pixel_buffers[m], 0x2000);
     }
     menu_font_palette = new s16[128];
-    clear_words((u32 *)menu_font_palette, 0x40);
+    clear_words((u32 *)menu_font_palette, 64);
     menu_font_palette[0] = 0xFFF;
     menu_font_palette[1] = 0x3FFF;
     menu_font_palette[2] = 0x5FFF;
@@ -558,7 +558,7 @@ void load_menu_font(void) {
             for (k = 0; k < 12; k++) {
                 g->code = 0x2EF;
                 g->width = 9;
-                g->epoch = 0xF0;
+                g->epoch = 240;
                 g->page = i;
                 g->x = u;
                 g->y = v;

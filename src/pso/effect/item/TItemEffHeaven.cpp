@@ -6,6 +6,8 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TItemEffHeaven::class_name = "TItemEffHeaven";
 
@@ -20,11 +22,11 @@ void TItemEffHeaven::run_task() {
         }
     }
     if (frame == 0) {
-        emitters[0] = spawn_continuous_particle_effect_with_flags(&position, 0x13B, 0x40);
+        emitters[0] = spawn_continuous_particle_effect_with_flags(&position, 315, 0x40);
     }
     if (frame == 15) {
         play_sound_effect(0x4002A408, &position, 0, 0);
-        emitters[1] = spawn_continuous_particle_effect_with_flags(&position, 0x134, 0x40);
+        emitters[1] = spawn_continuous_particle_effect_with_flags(&position, 308, 0x40);
         rise_speed = 200.0f;
     }
     if (frame >= 15 && frame < 25) {
@@ -44,7 +46,7 @@ void TItemEffHeaven::run_task() {
         }
     }
     if (frame == 20) {
-        emitters[2] = spawn_continuous_particle_effect_with_flags(&position, 0x139, 0x40);
+        emitters[2] = spawn_continuous_particle_effect_with_flags(&position, 313, 0x40);
     }
     if (frame == 40) {
         TParticleCtrl::release(emitters[2]);
@@ -52,7 +54,7 @@ void TItemEffHeaven::run_task() {
         queue_destruction();
         return;
     }
-    for (j = 0; j != 3; j++) {
+    for (j = 0; j != ARRAY_COUNT(emitters); j++) {
         if (emitters[j] != NULL) {
             emitters[j]->set_position(&position);
         }
@@ -62,7 +64,7 @@ void TItemEffHeaven::run_task() {
 }
 
 TItemEffHeaven::~TItemEffHeaven() {
-    for (int i = 0; i != 3; i++) {
+    for (int i = 0; i != ARRAY_COUNT(emitters); i++) {
         TParticleCtrl::release(emitters[i]);
     }
 }
@@ -79,14 +81,14 @@ TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target
     position.y = 0.0f;
     position.x = 0.0f;
     frame = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
     disallow_rendering();
 }
 
 void spawn_heaven_effect(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) {
-    if (parent != NULL && target_id != 0xFFFF && attacker != NULL) {
+    if (parent != NULL && target_id != NO_ENTITY_ID && attacker != NULL) {
         new TItemEffHeaven(parent, attacker, target_id, body_index);
     }
 }

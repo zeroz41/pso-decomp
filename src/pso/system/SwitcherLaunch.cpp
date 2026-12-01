@@ -63,7 +63,7 @@ void init_disc_error_messages(void) {
 
 
 s32 launch_switcher_dol(const char *url) {
-    char buf[0x100];
+    char buf[256];
     s32 r;
     u8 *v;
     r = get_resource_file_size(switcher_dol_filename);
@@ -75,7 +75,7 @@ s32 launch_switcher_dol(const char *url) {
     VIWaitForRetrace();
     VIWaitForRetrace();
     GXDrawDone();
-    memset(buf, 0, 0xFF);
+    memset(buf, 0, sizeof(buf) - 1);
     strcpy(buf, url);
     set_shared_memory_data((u8 *)buf, strlen(buf) + 1);
     launch_iwanaga_dol((DolHeader *) v, r);

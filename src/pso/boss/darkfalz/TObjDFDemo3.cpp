@@ -30,6 +30,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
 extern "C" {
@@ -58,9 +59,9 @@ TObjDFDemo3::TObjDFDemo3(TObject *parent, const Vec *position, s32 angle) : TObj
     }
     this->angle = angle;
     cnt = TBoss4DarkFalz::get_dat_resource();
-    this->part.model = get_bml_model(cnt, 0x12);
-    this->part.texlist = get_bml_texlist(cnt, 0x12);
-    this->part.motion = get_bml_motion(cnt, 0x45);
+    this->part.model = get_bml_model(cnt, 18);
+    this->part.texlist = get_bml_texlist(cnt, 18);
+    this->part.motion = get_bml_motion(cnt, 69);
     this->frame = -1.0f;
     this->emitters[0] = NULL;
     activate_camera_mode(5);
@@ -70,7 +71,7 @@ TObjDFDemo3::TObjDFDemo3(TObject *parent, const Vec *position, s32 angle) : TObj
         const Vec *camera_position = &this->camera_position;
         set_scripted_camera_origin(camera_position, camera_position, &c);
     }
-    df_demo3_camera_playback.play(0x1555);
+    df_demo3_camera_playback.play(ANGLE_DEGREES(30));
     this->node_list = ModelNodePositionCapture::create(df_demo3_node_capture_entries, &this->emitter_position);
     this->timer = 0;
 }
@@ -98,7 +99,7 @@ void TObjDFDemo3::run_task() {
     s32 current_timer;
     s32 next_timer;
     TParticleCtrl *particle;
-    if (timer >= 0x5A) {
+    if (timer >= 90) {
         if (emitters[0] != NULL) {
             TParticleCtrl::release(emitters[0]);
             emitters[0] = NULL;
@@ -106,7 +107,7 @@ void TObjDFDemo3::run_task() {
     } else {
         particle = emitters[0];
         if (particle == NULL) {
-            emitters[0] = create_particle_emitter(&emitter_position, 0x1BD);
+            emitters[0] = create_particle_emitter(&emitter_position, 445);
             if (emitters[0] != NULL) {
                 emitters[0]->set_flags(0x40);
             }
@@ -114,14 +115,14 @@ void TObjDFDemo3::run_task() {
             particle->set_position(&emitter_position);
         }
     }
-    if (timer == 0x86) {
-        particle = (TParticleCtrl *)spawn_particle_effect(&camera_position, 0x9B);
+    if (timer == 134) {
+        particle = (TParticleCtrl *)spawn_particle_effect(&camera_position, 155);
         if (particle != NULL) {
             particle->set_flags(0x40);
         }
     }
     current_timer = timer;
-    if (current_timer == 0x28 || current_timer == 0x3C) {
+    if (current_timer == 40 || current_timer == 60) {
         play_sound_effect(0x4003D03A, &camera_position, 0, 1);
     }
     if ((frame += 1.0f) > 119.0f) {
@@ -129,7 +130,7 @@ void TObjDFDemo3::run_task() {
     }
     next_timer = timer + 1;
     timer = next_timer;
-    if (next_timer >= 0x8C) {
+    if (next_timer >= 140) {
         queue_destruction();
     }
 }
@@ -140,8 +141,8 @@ void TObjDFDemo3::render() {
     s32 t = timer;
     if (t < 5) {
         a = (f32)t / 5.0f;
-    } else if (t > 0x86) {
-        a = (f32)(0x8B - t) / 5.0f;
+    } else if (t > 134) {
+        a = (f32)(139 - t) / 5.0f;
     }
     if (a <= 0.0f) {
         return;

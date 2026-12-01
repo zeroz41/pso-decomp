@@ -15,6 +15,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *mine_icon04_name = "TOMineIcon04";
@@ -51,7 +52,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     detect_radius = 0.5f * scale.x + 60.0f;
     trigger_radius = 0.5f * scale.y + 120.0f;
     update_state();
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     actorFlags |= 0x60000000;
     init_collision_body_parts(this, mine_collision_body_parts, 1);
     refresh_collision_body_centers();

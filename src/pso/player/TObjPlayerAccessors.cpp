@@ -66,11 +66,13 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/player/PlayerTelepipe.h"
 #include "pso/player/InventoryItemList.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 
 void TObjPlayer::get_pos(Vec *out) {
-    this->get_anim_node_position(0x3A, out);
+    this->get_anim_node_position(58, out);
 }
 
 void TObjPlayer::spend_photon_blast_charge(f32 charge) { photon_blast_gauge.subtract_photon_blast_charge(charge); }
@@ -85,10 +87,10 @@ void TObjPlayer::set_regen_timer(s32 v) { this->regen_timer = v; }
 s32 TObjPlayer::get_regen_timer() { return this->regen_timer; }
 int TObjPlayer::is_newman() { return (this->appearance.classFlags & CLASS_FLAG_NEWMAN) != 0; }
 int TObjPlayer::is_android() { return (this->appearance.classFlags & CLASS_FLAG_ANDROID) != 0; }
-void TObjPlayer::check_stat_flag_41c() { pending_actions.set(32); }
-void TObjPlayer::check_flag_at_41c() { pending_actions.set(4); }
-void TObjPlayer::set_flag_41c_bit1() { pending_actions.set(2); }
-void TObjPlayer::clamp_stat_41c() { pending_actions.set(8); }
+void TObjPlayer::mark_meseta_clamped() { pending_actions.set(0x20); }
+void TObjPlayer::mark_exp_clamped() { pending_actions.set(4); }
+void TObjPlayer::mark_level_clamped() { pending_actions.set(2); }
+void TObjPlayer::mark_stat_clamped() { pending_actions.set(8); }
 
 
 s8 TObjPlayer::get_rules_active() {
@@ -165,8 +167,8 @@ G_SetPlayerInvisible_6x22 &G_SetPlayerInvisible_6x22::operator=(const G_SetPlaye
     return *this;
 }
 void clear_flag_4000_callback(TObjPlayer *player) { player->clear_flag_4000(); }
-void TObjPlayer::clear_flag_4000() { clear_state_flags(16384); }
-void TObjPlayer::set_flag_4000() { this->set_state_flags(16384); }
+void TObjPlayer::clear_flag_4000() { clear_state_flags(0x4000); }
+void TObjPlayer::set_flag_4000() { this->set_state_flags(0x4000); }
 void TObjPlayer::set_return_destination(s32 destination) { this->return_destination = destination; }
 s32 TObjPlayer::get_return_destination() { return this->return_destination; }
 int TObjPlayer::is_hold_flag_set() { return (this->state_flags >> 30) & 0x1; }
@@ -195,7 +197,7 @@ u8 TObjPlayer::get_power_materials_used() { return materials.get_power_used(); }
 InventoryItemList::InventoryItemList() {
     s32 i;
     count = 0;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(items); i++) {
         items[i].init();
     }
 }
@@ -287,13 +289,13 @@ u8 PlayerSyncRecord::get_power_materials_used() { return inventory.items[8].m_pr
 int TObjPlayer::is_mounted() { return (state_flags >> 26) & 0x1; }
 
 PhotonBlastAim::PhotonBlastAim() {
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     pad_2 = 0;
     position.x = position.y = position.z = player_zero;
 }
 
 PlayerNpcControl::PlayerNpcControl() {
-    controller_client_id = 0xFFFF;
+    controller_client_id = NO_ENTITY_ID;
     state = 0;
 }
 
@@ -388,7 +390,7 @@ void ContactSurfaceState::set_water() { word.set(4); }
 
 void ContactSurfaceState::set_sand() { word.set(8); }
 
-void ContactSurfaceState::set_foot_stamp() { word.set(16); }
+void ContactSurfaceState::set_foot_stamp() { word.set(0x10); }
 
 f32 PlayerMoveSpeed::get_speed() { return speed; }
 
@@ -466,7 +468,7 @@ void ContactSurfaceState::set_timer(s32 v) { timer = v; }
 
 s32 ContactSurfaceState::check_surface_exit() {
     if (has_water_or_sand(get_changed_flags()) && has_water_or_sand(prev_flags)) {
-        set_timer(0x96);
+        set_timer(150);
         return 1;
     }
     return 0;
@@ -526,8 +528,8 @@ void PlayerFollowParticles::set_surface_contact_point(const Vec *point) { VecCop
 
 void PlayerHandParticles::emit_photon_blast_feedback(u16 target_id) {
     check_hit_by_id(target_id, 5);
-    check_hit_by_id(target_id, 0x2C);
-    check_hit_by_id(target_id, 0x3B);
+    check_hit_by_id(target_id, 44);
+    check_hit_by_id(target_id, 59);
 }
 
 void PlayerFollowParticles::emit_photon_blast_feedback() { hands.emit_photon_blast_feedback(owner_id); }
@@ -564,10 +566,10 @@ void PlayerFollowParticles::emit_idle_water_effect() {
 #pragma fp_contract on
 void PlayerHandParticles::emit_shifta_support_effect() {
     if (left_hand != NULL) {
-        check_hit_by_id(left_hand->get_entity_id(), 0x1C);
+        check_hit_by_id(left_hand->get_entity_id(), 28);
     }
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 0x1C);
+        check_hit_by_id(right_hand->get_entity_id(), 28);
     }
 }
 #pragma pop
@@ -578,10 +580,10 @@ void PlayerFollowParticles::emit_shifta_support() { hands.emit_shifta_support_ef
 #pragma fp_contract on
 void PlayerHandParticles::emit_jellen_support_effect() {
     if (left_hand != NULL) {
-        create_attached_oneshot_emitter(this, left_hand->get_entity_id(), 0x1C);
+        create_attached_oneshot_emitter(this, left_hand->get_entity_id(), 28);
     }
     if (right_hand != NULL) {
-        create_attached_oneshot_emitter(this, right_hand->get_entity_id(), 0x1C);
+        create_attached_oneshot_emitter(this, right_hand->get_entity_id(), 28);
     }
 }
 #pragma pop
@@ -600,8 +602,8 @@ TParticleCtrl *PlayerFollowParticles::emit_zalure_support() { return hands.emit_
 #pragma fp_contract on
 void PlayerHandParticles::prepare_heavy_attack_particles() {
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 0x11);
-        check_hit_by_id(right_hand->get_entity_id(), 0x12);
+        check_hit_by_id(right_hand->get_entity_id(), 17);
+        check_hit_by_id(right_hand->get_entity_id(), 18);
     }
 }
 #pragma pop
@@ -756,7 +758,7 @@ PlayerAppearFade::PlayerAppearFade() { reset(); }
 
 void PlayerAppearFade::reset() {
     state = WAITING;
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     delay = 0;
 }
 
@@ -772,7 +774,7 @@ void PlayerAnimationState::reset() {
 PlayerMoveSpeed::PlayerMoveSpeed() { reset(); }
 PlayerScaleState::PlayerScaleState() { init(); }
 void PlayerScaleState::init() {
-    actor_id = 0xFFFF;
+    actor_id = NO_ENTITY_ID;
     flags.reset();
     set_scalar(player_scale_initial);
 }
@@ -939,7 +941,7 @@ G_AddBattleDamageScores_6x8F &G_AddBattleDamageScores_6x8F::operator=(G_AddBattl
 }
 
 void G_AddBattleDamageScores_6x8F::init() {
-    target_entity_id = 0xFFFF;
+    target_entity_id = NO_ENTITY_ID;
     amount = 0;
     header.subcommand = 0x8F;
     header.size = 2;
@@ -1011,7 +1013,7 @@ G_ChangePlayerHP_6x2F &G_ChangePlayerHP_6x2F::operator=(G_ChangePlayerHP_6x2F &s
 void G_ChangePlayerHP_6x2F::init() {
     type = 0;
     amount = 0;
-    client_id = 0xFFFF;
+    client_id = NO_ENTITY_ID;
     header.subcommand = 0x2F;
     header.size = 3;
 }
@@ -1254,7 +1256,7 @@ void G_PlaceTrap_6x83::init() {
 
 void G_PlaceTrap_6x83::send() { bswap(); send_subcommand(this); }
 
-void G_DeleteMultipleInventoryItems_6xAC::bswap() { header.bswap(); bswap_32((u32 *)&num_items); { int i; for (i = 0; i < 30; i++) { bswap_32(&item_ids.id[i]); } } }
+void G_DeleteMultipleInventoryItems_6xAC::bswap() { header.bswap(); bswap_32((u32 *)&num_items); { int i; for (i = 0; i < ARRAY_COUNT(item_ids.id); i++) { bswap_32(&item_ids.id[i]); } } }
 
 G_DeleteMultipleInventoryItems_6xAC &G_DeleteMultipleInventoryItems_6xAC::operator=(G_DeleteMultipleInventoryItems_6xAC &src) {
     copy_subcommand_header(this, &src);
@@ -1266,11 +1268,11 @@ G_DeleteMultipleInventoryItems_6xAC &G_DeleteMultipleInventoryItems_6xAC::operat
 void G_DeleteMultipleInventoryItems_6xAC::init() {
     s32 i;
     num_items = 0;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(item_ids.id); i++) {
         item_ids.id[i] = -1;
     }
     header.subcommand = 0xAC;
-    header.size = 0x20;
+    header.size = 32;
 }
 
 void G_DeleteInventoryItem_6x29::bswap() { header.bswap(); bswap_32(&item_id); bswap_32(&amount); }
@@ -1586,7 +1588,7 @@ PendingItemDrop::PendingItemDrop() {}
 PlacementSlot::PlacementSlot() { state = 0; }
 
 PlayerTelepipe::PlayerTelepipe() {
-    state.owner_client_id = 0xFFFF;
+    state.owner_client_id = NO_ENTITY_ID;
     state.room_id = 0;
     state.pos.x = player_zero;
     state.pos.y = player_zero;

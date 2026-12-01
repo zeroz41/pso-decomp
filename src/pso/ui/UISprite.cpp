@@ -22,6 +22,7 @@
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/system/vector.h"
 #include "pso/render/psoLoadTexture.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma const_strings off
 NJS_TEXNAME creation_chara_sprite_entries[20] = {
@@ -344,14 +345,14 @@ void draw_creation_ruler_lines(f32 fade) {
     u32 c;
     s32 i;
     c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(colors); i++) {
         colors[i] = c;
     }
     d.p = const_cast<NJS_POINT3 *>(creation_ruler_line_vertices);
     d.col = colors;
     d.tex = NULL;
     d.num = 32;
-    draw_line_list(&d, 0x10, 5);
+    draw_line_list(&d, 16, 5);
     c = (u32)(64.0f * fade) | 0x40400000 | 0x4000;
     creation_ruler_line_colors[0] = creation_ruler_line_colors[1] = c;
     draw_tri_fan_3d(&creation_ruler_line_desc, 4, 7);

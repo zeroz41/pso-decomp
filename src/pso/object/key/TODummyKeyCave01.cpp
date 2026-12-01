@@ -24,6 +24,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *dummy_key_cave01_class_name = "TODummyKeyCave01";
 const char *dummy_key_cave01_sound_class_name = "TODummyKeyCave01Sound";
@@ -59,7 +60,7 @@ void TODummyKeyCave01::run_task() {
     if (check_demo_mode() == 1) {
         clear_actor_flags(0x08000000);
     }
-    if (this->id < 0x100) {
+    if (this->id < 256) {
         st = is_current_floor_switch_set(this->id);
         if (st != this->switch_state) {
             this->switch_state = st;
@@ -74,22 +75,22 @@ void TODummyKeyCave01::run_task() {
     }
     if (this->switch_state == 1) {
         this->texlist = this->on_textures;
-        f32 lo = (-0.7f);
+        f32 lo = -0.7f;
         if (lo < key_offset.y) {
-            key_offset.y += (-0.023333333f);
+            key_offset.y += -0.023333333f;
             if (key_offset.y < lo) {
                 key_offset.y = lo;
             }
         }
-        if (key_angle < 0x2000) {
+        if (key_angle < ANGLE_DEGREES(45)) {
             key_angle = key_angle + 0x333;
         }
     } else {
         this->texlist = this->off_textures;
-        if (key_offset.y < (0.0f)) {
+        if (key_offset.y < 0.0f) {
             key_offset.y = key_offset.y - (-0.023333333f);
-            if ((0.0f) < key_offset.y) {
-                key_offset.y = (0.0f);
+            if (0.0f < key_offset.y) {
+                key_offset.y = 0.0f;
             }
         }
         if (pulse_rising == 1) {
@@ -115,7 +116,7 @@ void TODummyKeyCave01::render() {
     NJS_TEXLIST *v;
     NJS_OBJECT *node;
     s32 id;
-    if (this->update_object_view_visibility((4e+02f), (2e+01f)) != 0 && this->model != NULL &&
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0 && this->model != NULL &&
         (v = this->texlist) != NULL) {
         set_texlist(v);
         push_matrix();
@@ -154,7 +155,7 @@ void TODummyKeyCave01::render() {
 void TODummyKeyCave01::init_from_set_data() {
     spins = 0;
     id = set_params[0];
-    if (id < 0x100) {
+    if (id < 256) {
         switch_state = is_current_floor_switch_set(id);
     } else {
         id = 0xFFFF;

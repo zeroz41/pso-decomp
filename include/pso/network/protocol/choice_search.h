@@ -21,7 +21,7 @@ TPlyChoiceSearchConfig *copy_choice_search_parameters(TPlyChoiceSearchConfig *ds
 // C0: one choice the server offers; a parent_choice_id of 0 marks a category.
 struct ChoiceSearchOption {
     TPlyChoiceSearchConfig::Entry choice;
-    char text[0x1C];
+    char text[28];
 
     void bswap();
 };

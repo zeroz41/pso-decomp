@@ -4,7 +4,7 @@
 #include "pso/weapon/TItemWeapon.h"
 
 // Weapon class (old ctor name init_state_1f8): idle swings
-// rotation_x up to 0x2AAA, attack back to 0; the model hook (slot 60) turns the
+// rotation_x up to 60 degrees, attack back to 0; the model hook (slot 60) turns the
 // models after the first by it. Made by TItemWeaponSBeatsBlade::create.
 class TItemWeaponSBeatsBlade : public TItemWeapon {
 public:

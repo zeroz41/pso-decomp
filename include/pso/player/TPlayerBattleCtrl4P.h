@@ -72,7 +72,7 @@ public:
     TWindowMessage *intro_window;
     TWindowMenu *menu_window;
     TWindowBase *player_windows[4];
-    char intro_text[0x200];
+    char intro_text[512];
     s8 timed_event_flags[8];
     s32 frame_timer;
     s32 battle_duration;

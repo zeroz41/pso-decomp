@@ -22,7 +22,7 @@
 #include "pso/quest/QuestOpcodeHandlers.h"
 
 
-s16 quest_floor_designations[0x14];
+s16 quest_floor_designations[20];
 u8 *quest_dat_buffer;
 
 void refresh_quest_list(const char *path) {
@@ -155,7 +155,7 @@ void set_quest_floor_designation(s16 mode, s32 floor, s32 terrain, s32 unused) {
 }
 
 void clear_quest_floor_designations(void) {
-    memset(quest_floor_designations, 0, 0x24);
+    memset(quest_floor_designations, 0, 36);
 }
 
 void populate_quest_floor_sets(void) {
@@ -350,13 +350,13 @@ void open_session(const char *path) {
 void TLobby::init_id_tables() {
     s32 i;
     s32 n = 0;
-    for (i = 0; i < 0xBA0; i++) {
-        s16 v = n + 0x100;
+    for (i = 0; i < SET_OBJECT_ROW_COUNT; i++) {
+        s16 v = n + 256;
         n++;
         quest_object_entries[i].drop_id_base = v;
     }
-    for (i = 0; i < 0xB50; i++) {
-        s16 v = n + 0x100;
+    for (i = 0; i < ENEMY_STATE_RECORD_COUNT; i++) {
+        s16 v = n + 256;
         n++;
         enemy_state_records[i].drop_id = v;
     }

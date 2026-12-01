@@ -9,10 +9,10 @@ struct CardWriteDate;
 
 // The banner and icon block build_save_file_image writes in front of a save file's data.
 struct CardSaveHeader {
-    char title[0x20];
-    char comment[0x20];
+    char title[32];
+    char comment[32];
     u8 banner[0x1800];
-    u8 icon[0x800];
+    u8 icon[2048];
     s32 size;
     u32 crc;
 };

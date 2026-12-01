@@ -252,7 +252,7 @@ void TWindowSubQuestBoardSelect::run_task() {
     }
     update_window();
     if ((f32)this->open_tick >= 7.5f) {
-        this->open_tick = 0x186A0;
+        this->open_tick = 100000;
         this->status_disp->update();
     }
     this->update_fade();
@@ -266,12 +266,12 @@ TWindowSubQuestBoardSelect::~TWindowSubQuestBoardSelect() {
 }
 #pragma push
 #pragma fp_contract on
-TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), (u8 *)(get_window_layout_position(0x70))) {
+TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), (u8 *)(get_window_layout_position(112))) {
     f32 title_width;
     WindowTextEntry *entry_0;
     WindowHeading *heading;
     m_name = TWindowSubQuestBoardSelect::class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x2B), (s32)((s32) this->client_index));
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(43), (s32)((s32) this->client_index));
     this->status_disp = heading;
     state_flags = 0;
     entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));

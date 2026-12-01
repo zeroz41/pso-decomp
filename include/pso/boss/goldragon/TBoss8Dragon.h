@@ -90,7 +90,7 @@ public:
     Vec breath_origin;  // the TBoss8DragonEffBreath and the fire bullets start here
     Vec breath_direction;  // breath_node_points[1] - [0], the breath's direction
     Vec breath_effect_position;
-    Vec node_positions[0x22];  // the model's node positions; update_body_colliders reads seven
+    Vec node_positions[34];    // the model's node positions; update_body_colliders reads seven
     Vec target_vector;  // as TBoss1Dragon::target_vector: calc_target_vector's normalized xz direction
     f32 target_distance;  // its length before normalizing
     f32 height;  // as TBoss1Dragon::height
@@ -301,7 +301,7 @@ public:
     // Mode 0: no motion of its own; the next choice picks the next action (mode 24 when controlled).
     void update_idle_state(s32 event);
     static CurvePathPoint dive_height_curve[3];
-    static s32 camera_offset_index_table[5];
+    static s32 part_stat_param_ids[5];
     static const DragonAttackParams breath_params;
 };
 

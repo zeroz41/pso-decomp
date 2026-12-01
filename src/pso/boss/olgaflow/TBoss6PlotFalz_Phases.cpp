@@ -17,6 +17,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/olgaflow/TBoss6Demo15_TYPE2_WAIT.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/system/ArrayCount.h"
 
 // The Falz plot script: one {name, enter, idle, update, advance} entry per
 // plot state, run by TBoss6PlotFalz::run_phase_action. Built with deferred
@@ -29,11 +30,11 @@
 void TBoss6PlotFalz::enter_fall_elev() { shake_active = 0; state_timer = 0; }
 void TBoss6PlotFalz::advance_if_ready() { if (is_ready()) { send_6xA3_action(2); } }
 void TBoss6PlotFalz::advance_intro_timer() {
-    if (state_timer == 0x69) {
+    if (state_timer == 105) {
         play_sound_effect(0x40030F00, 0, 0, 0);
     }
     state_timer = state_timer + 1;
-    if (state_timer > 0x12C) {
+    if (state_timer > 300) {
         set_state(1);
     }
 }
@@ -50,7 +51,7 @@ void TBoss6PlotFalz::init_proto1_adx() {
 void TBoss6PlotFalz::tick_demo_start() { if (is_ready()) { send_6xA3_action(2); } }
 void TBoss6PlotFalz::tick_timeout() {
     TBoss6PlotFalz::refresh_players_equipment();
-    if (++state_timer > 0x1F4) {
+    if (++state_timer > 500) {
         set_state(2);
     }
 }
@@ -85,14 +86,14 @@ void TBoss6PlotFalz::set_state4_if_ready() { if (is_ready()) { send_6xA3_action(
 void TBoss6PlotFalz::update_demo_ded_t1() {
     f32 f;
     TBoss6PlotFalz::refresh_players_equipment();
-    if (state_timer > 0xF7) {
-        f = (f32)(state_timer - 0xF7) / 8.0f;
+    if (state_timer > 247) {
+        f = (f32)(state_timer - 247) / 8.0f;
         if (f > 1.0f) {
             f = 1.0f;
         }
         apply_fade_alpha(0, f);
     }
-    if (++state_timer > 0x101) {
+    if (++state_timer > 257) {
         set_state(4);
     }
 }
@@ -114,12 +115,12 @@ void TBoss6PlotFalz::check_and_advance_state() {
 }
 void TBoss6PlotFalz::update_cutscene_fade() {
     s32 t = state_timer;
-    if (t <= 0x2D) {
+    if (t <= 45) {
         apply_fade_alpha(0, 1.0f);
-    } else if (t > 0x2D && t < 0x10E) {
-        apply_fade_alpha(0, (f32)(0x10E - t) / 225.0f);
+    } else if (t > 45 && t < 270) {
+        apply_fade_alpha(0, (f32)(270 - t) / 225.0f);
     }
-    if (state_timer == 0x2D) {
+    if (state_timer == 45) {
         TBoss6PlotFalz::end_cutscene_camera();
     }
     state_timer = state_timer + 1;
@@ -140,7 +141,7 @@ void TBoss6PlotFalz::stop_adx_audio() {
 void TBoss6PlotFalz::advance_phase_if_ready() { if (is_ready()) { this->send_6xA3_action(6); } }
 void TBoss6PlotFalz::advance_timer() {
     TBoss6PlotFalz::refresh_players_equipment();
-    if (++state_timer > 0x198) {
+    if (++state_timer > 408) {
         this->set_state(6);
     }
 }
@@ -172,7 +173,7 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
         do {
             set_attack_credit_slot(i, out[i]);
             i += 1;
-        } while (i < 4);
+        } while (i < ARRAY_COUNT(out));
     }
     get_target_pos_a(&target);
     TBoss6PlotFalz::destroy_static_instance();
@@ -187,9 +188,9 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
 void TBoss6PlotFalz::update_plot_timer() {
     refresh_players_equipment();
     if ((state_timer > 1) && is_ready()) {
-        state_timer = 0x2CA;
+        state_timer = 714;
     }
-    if (++state_timer > 0x2CA) {
+    if (++state_timer > 714) {
         if (is_online_or_split_screen()) {
             set_state(8);
             return;
@@ -207,7 +208,7 @@ void TBoss6PlotFalz::reset_ending_state() {
     TObjOnlineEnding::create(this);
 }
 void TBoss6PlotFalz::update_ol_ending() {
-    if (++state_timer > 0x1C6) {
+    if (++state_timer > 454) {
         TBoss6PlotFalz::end_cutscene_camera();
         award_exp_and_destroy();
     }

@@ -26,6 +26,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char TBoss6GravBall::class_name_string[] = "TBoss6GravBall";
@@ -39,7 +40,7 @@ const char *TBoss6GravBall::name = TBoss6GravBall::class_name_string;
 void TBoss6GravBall::update_emitter_positions() {
     s32 i;
     Vec position;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i] != NULL) {
             switch (i) {
             case 5: case 6: case 7: case 8: {
@@ -89,11 +90,11 @@ void TBoss6GravBall::init_parts() {
     do {
         destroy_part(i);
         i += 1;
-    } while (i < 9);
+    } while (i < ARRAY_COUNT(emitters));
 }
 
 void TBoss6GravBall::clear_emitters() {
-    for (s32 i = 0; i < 9; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
 }
@@ -105,7 +106,7 @@ void TBoss6GravBall::clear_player_grav_flags() {
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_state_1f(p)) {
+        if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
             p->actorFlags &= 0xFFFDFFFF;
         }
     }
@@ -136,13 +137,13 @@ void TBoss6GravBall::push_players() {
             destroy_part(id);
             continue;
         }
-        if (d <= 1e+01f) {
+        if (d <= 10.0f) {
             s32 a = pl->get_entity_id() << 14;
             v.x = 2.5f * sin_table_lookup(a) + v.x;
             v.z = 2.5f * cos_table_lookup(a) + v.z;
             flag = 1;
         } else {
-            f32 s = (-33.5f) + d;
+            f32 s = -33.5f + d;
             normalize_vector(&v);
             v.x *= s;
             v.z *= s;
@@ -183,7 +184,7 @@ void TBoss6GravBall::pull_players() {
         subtract_vector(&v, &pl->position);
         v.y = 0.0f;
         d = vector_length(&v);
-        if (d > 1e+01f) {
+        if (d > 10.0f) {
             f32 s;
             if (pull_flags & 1) {
                 destroy_part(id);
@@ -228,7 +229,7 @@ s32 TBoss6GravBall::clamp_to_ground() {
         queue_destruction();
         return 1;
     }
-    v.y += 1e+01f;
+    v.y += 10.0f;
     ball_position.y += -2.0f;
     if (ball_position.y < v.y) {
         ball_position.y = v.y;
@@ -242,7 +243,7 @@ void TBoss6GravBall::update_lifetime() {
 
     next_age = age + 1;
     age = next_age;
-    if (next_age > 0x1E) {
+    if (next_age > 30) {
         queue_destruction();
     }
 }
@@ -255,22 +256,22 @@ void TBoss6GravBall::update_charge_effects() {
     push_players();
     play_persistent_sound(0x4003C418, this, &ball_position, 0, 0);
     charge = charge_age;
-    if (charge >= 0x96) {
-        if (charge == 0x96) {
+    if (charge >= 150) {
+        if (charge == 150) {
             create_emitter(3);
         }
-    } else if (charge > 0x4B) {
+    } else if (charge > 75) {
         pulse = charge & 0xF;
         if (pulse == 0) {
             create_emitter(3);
-        } else if (pulse == 0xE) {
+        } else if (pulse == 14) {
             destroy_part(3);
         }
     } else {
         slow_pulse = charge & 0xF;
         if (slow_pulse == 0) {
             create_emitter(3);
-        } else if (slow_pulse == 0xA) {
+        } else if (slow_pulse == 10) {
             destroy_part(3);
         }
     }
@@ -283,8 +284,8 @@ void TBoss6GravBall::update_charge_effects() {
         return;
     case 31:
         if ((s32) burst_played == 0) {
-            spawn_particle_effect((&ball_position), 0x21C);
-            spawn_particle_effect((&ball_position), 0x21D);
+            spawn_particle_effect((&ball_position), 540);
+            spawn_particle_effect((&ball_position), 541);
             burst_played = 1;
         }
         destroy_part(5);
@@ -328,12 +329,12 @@ void TBoss6GravBall::update_state() {
         pull_players();
         play_persistent_sound(0x4003B51A, this, &ball_position, 0, 0);
         switch (owner->get_gravity_attack_state()) {
-        case 0x27:
+        case 39:
             return;
-        case 0x1D:
+        case 29:
             break;
-        case 0x1E:
-        case 0x1F:
+        case 30:
+        case 31:
             destroy_part(0);
             destroy_part(1);
             destroy_part(2);
@@ -343,7 +344,7 @@ void TBoss6GravBall::update_state() {
             state = 1;
             play_sound_effect(0x4003B516, &ball_position, 0, 0);
             break;
-        case 0x20:
+        case 32:
         default:
             queue_destruction();
             break;

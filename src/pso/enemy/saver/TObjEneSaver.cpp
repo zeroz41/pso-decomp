@@ -65,6 +65,9 @@
 #include "pso/render/GinjaMaterialState.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
 extern "C" {
@@ -108,17 +111,17 @@ BmlResourceDescriptor bm_ene_df1_saver_resource_descriptor = {
     bm_ene_df1_saver_model_names, bm_ene_df1_saver_motion_names, 1, 11,
 };
 TObjMotionAction saver_action_table[11] = {
-    {1, 0, 9, 1.0f, 1},
-    {1, 0, 10, 1.0f, 1},
-    {2, 0, 1, 1.0f, 4},
-    {2, 0, 8, 1.0f, 4},
-    {2, 0, 7, 0.7f, 4},
-    {1, 0, 6, 0.8f, 0x20},
-    {2, 7, 5, 1.0f, 8},
-    {2, 0, 0, 0.8f, 0x20},
-    {2, 0, 2, 1.0f, 8},
-    {3, 0, 4, 1.0f, 0x10},
-    {3, 0, 3, 1.0f, 0x10},
+    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0x1},
+    {MOTION_MODE_LOOP, 0, 10, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 8, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 7, 0.7f, 0x4},
+    {MOTION_MODE_LOOP, 0, 6, 0.8f, 0x20},
+    {MOTION_MODE_CHAIN, 7, 5, 1.0f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 0, 0.8f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 0, 4, 1.0f, 0x10},
+    {MOTION_MODE_ONCE, 0, 3, 1.0f, 0x10},
 };
 
 const char *saver_class_name = "TObjEneSaver";
@@ -138,7 +141,7 @@ void reset_effect_count() { fake_tec_texture = 0; }
 
 void init_fake_tec_texlist() {
     fake_tec_texlist.textures = technique_ringwave_texnames;
-    fake_tec_texlist.nbTexture = 0x10;
+    fake_tec_texlist.nbTexture = 16;
     fake_tec_texture = fake_tec_texlist.textures->texture->surface->id;
 }
 
@@ -233,13 +236,13 @@ void TObjEneSaver::update_collapse_and_destroy() {
 }
 
 void TObjEneSaver::run_death_reaction() {
-    if (mode != 0xA) {
-        mode = 0xA;
+    if (mode != 10) {
+        mode = 10;
         phase = 0;
         if (random_ratio() < 0.5f) {
             requested_action = 9;
         } else {
-            requested_action = 0xA;
+            requested_action = 10;
         }
         bodies->flags &= ~1;
         refresh_lobby_state();
@@ -274,7 +277,7 @@ void TObjEneSaver::update_entry_motion() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     actorFlags &= ~0x200000;
 }
@@ -312,7 +315,7 @@ void TObjEneSaver::update_knockback_state() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     actorFlags &= ~0x200000;
 }
@@ -325,11 +328,11 @@ void TObjEneSaver::run_hit_reaction() {
         if (attacker != NULL) {
             VecCopy(&v, &attacker->body_center);
             subtract_vector(&v, &body_center);
-            d = angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+            d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
         } else {
             d = 0;
         }
-        if (d < 0x2AAA) {
+        if (d < ANGLE_DEGREES(60)) {
             mode = 8;
             requested_action = 6;
         } else {
@@ -393,7 +396,7 @@ void TObjEneSaver::state_defence() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     actorFlags &= ~0x200000;
 }
 #pragma pop
@@ -425,7 +428,7 @@ int TObjEneSaver::test_flag_256() {
             if (!(TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f)) {
                 continue;
             }
-            if (angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) >= 0x2AAA) {
+            if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) >= ANGLE_DEGREES(60)) {
                 continue;
             }
             if (!p->test_action_mask(0xE0)) {
@@ -433,7 +436,7 @@ int TObjEneSaver::test_flag_256() {
             }
             VecCopy(&v, &body_center);
             subtract_vector(&v, &p->body_center);
-            if (angle_difference_abs(p->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) < 0x2AAA) {
+            if (angle_difference_abs(p->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)) {
                 last_attacker = p;
                 state_flags |= 0x20;
                 return 1;
@@ -450,17 +453,17 @@ void TObjEneSaver::state_jump_attack() {
     Vec *e;
     u16 id;
     id = targetId;
-    if (id < 0x1000) {
+    if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (id < 0x4000) {
+    } else if (id < FIRST_OBJECT_ID) {
         target = get_enemy_entity(id);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     actorFlags |= 0x06000000;
@@ -494,7 +497,7 @@ void TObjEneSaver::state_jump_attack() {
         fail:
             phase = 2;
         done:
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
         }
         break;
     case 1:
@@ -517,7 +520,7 @@ void TObjEneSaver::state_jump_attack() {
             check_enemy_body_collisions(this);
             phase = 2;
             damage_targets_in_reach();
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
             play_sound_effect(remap_sound_for_area(0x4003AD04), &position, 0, 0);
             state_flags &= ~0x10;
         }
@@ -533,7 +536,7 @@ void TObjEneSaver::state_jump_attack() {
         }
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 // Mode 5: the "nail" attack (action 3, motion 8); the damage it deals refills guard_hp.
@@ -543,17 +546,17 @@ void TObjEneSaver::state_nail() {
     u16 id;
 
     id = targetId;
-    if (id < 0x1000) {
+    if (id < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (id < 0x4000) {
+    } else if (id < FIRST_OBJECT_ID) {
         target = get_enemy_entity(id);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     bodies->flags |= 1;
@@ -612,7 +615,7 @@ void TObjEneSaver::state_nail() {
     }
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
 
@@ -647,7 +650,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     mode = 0;
     phase = 0;
     variant = 0;
-    set_param(0x1E);
+    set_param(30);
     subtype = 0;
     select_model_record(variant);
     action_table = saver_action_table;
@@ -682,7 +685,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
 
 TObjEneSaver::~TObjEneSaver() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(attack_traces); i++) {
         if (attack_traces[i] != NULL) {
             attack_traces[i]->queue_destruction();
             attack_traces[i] = NULL;
@@ -708,22 +711,22 @@ void initialize_saver_resources(void) {
     saver_attack_trail_points = new SampledMotionPoints(2, 15.0f, 60.0f, 1.0f);
     saver_jump_trail_points = new SampledMotionPoints(2, 11.0f, 27.0f, 1.0f);
     saver_nail_trail_points = new SampledMotionPoints(2, 0.0f, 7.0f, 1.0f);
-    saver_attack_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[2].motion].motion), 0x20, 0x21);
-    saver_jump_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[4].motion].motion), 0x20, 0x21);
+    saver_attack_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[2].motion].motion), 32, 33);
+    saver_jump_trail_points->sample_two_nodes(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[4].motion].motion), 32, 33);
     pos.x = pos.y = pos.z = 0.0f;
-    dir.x = (-10.0f);
+    dir.x = -10.0f;
     dir.y = dir.z = 0.0f;
-    saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[3].motion].motion), 0x19, &pos, &dir);
+    saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model, (NJS_MOTION *)(saver_bml_resource->motions[saver_action_table[3].motion].motion), 25, &pos, &dir);
     player_object_ptr_array = new AttackParams *[3];
-    saver_boss_stat_handle = register_boss(0x52);
-    player_object_ptr_array[0] = dispatch_shared_handler_b(0x57);
-    player_object_ptr_array[2] = dispatch_shared_handler_b(0x58);
-    player_object_ptr_array[1] = dispatch_shared_handler_b(0x59);
-    saver_object_stat_handle = register_object(0x51);
-    saver_ai_params = (f32 *)dispatch_shared_handler_a(0x51);
+    saver_boss_stat_handle = register_boss(82);
+    player_object_ptr_array[0] = dispatch_shared_handler_b(87);
+    player_object_ptr_array[2] = dispatch_shared_handler_b(88);
+    player_object_ptr_array[1] = dispatch_shared_handler_b(89);
+    saver_object_stat_handle = register_object(81);
+    saver_ai_params = (f32 *)dispatch_shared_handler_a(81);
     NpcAnimationBinding init = saver_init_binding_desc;
     init.motions = saver_bml_resource->motions;
-    TObjNpcEnemy::register_animated_chunk((s16)0x1A, saver_bml_resource->models[0].model, saver_bml_resource->models[0].texlist, &init, saver_collision_body_part_table[0].radius, (f32)0.0f);
+    TObjNpcEnemy::register_animated_chunk((s16)0x1A, saver_bml_resource->models[0].model, saver_bml_resource->models[0].texlist, &init, saver_collision_body_part_table[0].radius, 0.0f);
 }
 
 void TObjEneSaver::free_resources() {
@@ -757,7 +760,7 @@ void *create_ene_saver(EnemyPlacement *set_data) {
 void TObjEneSaver::run_task() {
     if (saver_scroll_tick != actor_frame_tick) {
         saver_scroll_tick = actor_frame_tick;
-        scroll_chunk_plist_uvs(saver_scroll_polygons, 0xE, 0, 0);
+        scroll_chunk_plist_uvs(saver_scroll_polygons, 14, 0, 0);
     }
     if (check_demo_mode() == 1) {
         run_demo_task();
@@ -892,10 +895,10 @@ void TObjEneSaver::render() {
 }
 
 void step_cutscene_frame(NJS_OBJECT *) {
-    if (saver_render_node_index == 0x15) {
+    if (saver_render_node_index == 21) {
         rotate_matrix_x(NULL, saver_render_rotation_x);
     }
-    if (saver_render_node_index == 0x1A) {
+    if (saver_render_node_index == 26) {
         saver_particle_node_position.pos.x = 0.0f;
         saver_particle_node_position.pos.y = 0.0f;
         saver_particle_node_position.pos.z = 0.0f;
@@ -908,10 +911,10 @@ void TObjEneSaver::step_angle_clamped(s32 angle) {
     s32 target_rot;
 
     target_rot = angle;
-    if (target_rot < -0x238E) {
-        target_rot = -0x238E;
-    } else if (target_rot > 0x238E) {
-        target_rot = 0x238E;
+    if (target_rot < -ANGLE_DEGREES(50)) {
+        target_rot = -ANGLE_DEGREES(50);
+    } else if (target_rot > ANGLE_DEGREES(50)) {
+        target_rot = ANGLE_DEGREES(50);
     }
     facing_angle = lerp_angle_half(facing_angle, target_rot);
 }
@@ -920,16 +923,16 @@ void TObjEneSaver::turn_toward_target() {
     Vec d;
     VecCopy(&d, &target->body_center);
     subtract_vector(&d, &body_center);
-    step_angle_clamped(angle_diff_s16(rotation.y, (s32)(10430.38043493439 * atan2_float(d.x, d.z))));
+    step_angle_clamped(angle_diff_s16(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z))));
 }
 
 void TObjEneSaver::refresh_target() {
     if (state_flags & 0x40) {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
         return;
     }
-    if (!is_actor_cadence_frame(0x1E)) {
+    if (!is_actor_cadence_frame(30)) {
         return;
     }
     if (test_actor_flags(0x10)) {
@@ -941,14 +944,14 @@ void TObjEneSaver::refresh_target() {
         f32 d;
         u16 tid;
         i = 0;
-        best_id = 0xFFFF;
+        best_id = NO_ENTITY_ID;
         Vec v = saver_target_zero_vec;
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (p != NULL && p != (TObjChara *)this) {
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
                     VecCopy(&v, &p->body_center);
                     subtract_vector(&v, &body_center);
                     d = v.x * v.x + v.z * v.z;
@@ -988,7 +991,7 @@ void TObjEneSaver::refresh_target() {
         f32 best;
         f32 d;
         Vec v = saver_target_pair_zero_vec;
-        best_id = 0xFFFF;
+        best_id = NO_ENTITY_ID;
         best_p2 = NULL;
         best_id2 = best_id;
         best_p = NULL;
@@ -998,7 +1001,7 @@ void TObjEneSaver::refresh_target() {
         for (; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (p == NULL) continue;
-            if (p->get_entity_id() >= 0x1000) continue;
+            if (p->get_entity_id() >= FIRST_ENEMY_ID) continue;
             if (p->get_floor() != get_current_floor()) continue;
             if (p->actorFlags & 0x02000800) continue;
             VecCopy(&v, &p->body_center);
@@ -1031,7 +1034,7 @@ void TObjEneSaver::refresh_target() {
             target = best_p2;
             return;
         }
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
 }
@@ -1042,7 +1045,7 @@ s32 TObjEneSaver::update_action_hold_status() {
         case 0:
         case 1:
         case 2:
-        case 0xB:
+        case 11:
             if (body_fade.advance_toward_max() == 1) {
                 state_flags &= ~0x43;
                 state_flags |= 4;
@@ -1064,7 +1067,7 @@ s32 TObjEneSaver::update_movement_status() {
         case 0:
         case 1:
         case 2:
-        case 0xB:
+        case 11:
             if (body_fade.advance_toward_max() == 1) {
                 state_flags &= ~0x43;
                 state_flags |= 4;
@@ -1084,7 +1087,7 @@ void TObjEneSaver::run_idle_action() {
     switch (mode) {
     case 0:
         if (body_fade.has_visible_opacity()) {
-            mode = 0xB;
+            mode = 11;
             phase = 0;
             requested_action = 0;
             clear_actor_flags(0x200000);
@@ -1101,7 +1104,7 @@ void TObjEneSaver::run_idle_action() {
         }
         break;
     default:
-        mode = 0xB;
+        mode = 11;
         phase = 0;
         requested_action = 0;
         clear_actor_flags(0x200000);
@@ -1161,7 +1164,7 @@ void TObjEneSaver::state_disappear() {
         state_flags |= 1;
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneSaver::run_move_action() {
@@ -1255,7 +1258,7 @@ void TObjEneSaver::state_appear() {
         state_flags |= 4;
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneSaver::update_move_toward_target() {
@@ -1299,7 +1302,7 @@ void TObjEneSaver::update_move_toward_target() {
         turn_toward_target();
         check_object_collisions();
         check_enemy_body_collisions(this);
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         submit_cursor_candidate(this, -1);
     }
 }
@@ -1317,7 +1320,7 @@ s32 TObjEneSaver::is_target_in_attack_range() {
         tgt = target;
         if (tgt != NULL && attack_params != NULL && !(tgt->actorFlags & 0x02000800)) {
             dist = calc_xz_distance_sq(this, tgt, &v);
-            ang = angle_difference_abs(rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+            ang = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             body = target->bodies;
             if (body != NULL) {
                 radius = body->radius;
@@ -1333,7 +1336,7 @@ s32 TObjEneSaver::is_target_in_attack_range() {
             } else if (flags & 0x10) {
                 attack_index = 1;
                 r = 150.0f + radius;
-                if (dist <= r * r && ang <= 0xAAA) {
+                if (dist <= r * r && ang <= ANGLE_DEGREES(15)) {
                     return 1;
                 }
             } else {
@@ -1356,7 +1359,7 @@ void TObjEneSaver::run_attack_action() {
         subtract_vector(&v, &body_center);
         f32 a = atan2_float(v.x, v.z);
         mode = 4;
-        if ((s32)(10430.38043493439 * a) < 0x10) {
+        if ((s32)(RADIANS_TO_ANGLE * a) < 16) {
             phase = 1;
             requested_action = 2;
             set_override_speed(*saver_ai_params);
@@ -1390,11 +1393,11 @@ void TObjEneSaver::damage_targets_in_reach() {
     s32 i;
     TObjChara *p;
     if (test_actor_flags(0x10)) {
-        limit = 0x4000;
+        limit = FIRST_OBJECT_ID;
         n = registered_player_count + registered_enemy_count;
     } else {
         n = registered_player_count;
-        limit = 0x1000;
+        limit = FIRST_ENEMY_ID;
     }
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
@@ -1411,17 +1414,17 @@ void TObjEneSaver::damage_targets_in_reach() {
 void TObjEneSaver::state_attack() {
     bodies->flags |= 1;
     actorFlags &= 0xF9FBFFFF;
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (targetId < 0x4000) {
+    } else if (targetId < FIRST_OBJECT_ID) {
         target = get_enemy_entity(targetId);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     switch (phase) {
@@ -1439,7 +1442,7 @@ void TObjEneSaver::state_attack() {
             if (!(actorFlags & 0x800000)) {
                 apply_actor_gravity(this, NULL, 0.0f);
             }
-            if (a < 0x10) {
+            if (a < 16) {
                 phase = 1;
                 requested_action = 2;
                 set_override_speed(saver_ai_params[0]);
@@ -1523,6 +1526,6 @@ void TObjEneSaver::state_attack() {
     step_angle_clamped(0);
     check_object_collisions();
     check_enemy_body_collisions(this);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }

@@ -21,6 +21,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/render/GinjaMaterial.h"
+#include "pso/math/AngleUnits.h"
 
 struct TItemEquipBase;
 #include "pso/weapon/shoot/TItemShootParticle.h"
@@ -43,15 +44,15 @@ void TItemShootDrillLauncher::render() {
         if ((object != NULL) && ((uaddr) this->texture_list != 0U)) {
             render_node = object->child->sibling;
             render_node->evalflags = (u32) (render_node->evalflags & 0xFFFFFFFB);
-            render_node->scl[0] = (f32) 10.0f;
+            render_node->scl[0] = 10.0f;
             push_matrix();
             set_texlist(this->texture_list);
             post_translate_matrix(&this->m_pos.x);
             rotate_matrix_y(0, this->rot.y);
-            rotate_matrix_x(0, this->rot.x - 0x4000);
+            rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
             draw_ginja_object((this->model));
             pop_matrix();
-            render_node->scl[0] = (f32) 1.0f;
+            render_node->scl[0] = 1.0f;
         }
     }
 }
@@ -70,7 +71,7 @@ TItemShoot *drill_launcher_create_shot(TItemWeapon *owner, const Vec *pos, const
     }
     particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (particle != NULL) {
-        particle->spawn_slot_emitter(0x1BB, 0);
+        particle->spawn_slot_emitter(443, 0);
     }
     return shot;
 }
@@ -80,7 +81,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 burst_added;
     if (projectile_visible == 1) {
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)drill_launcher_return_timer, 0x1E);
+        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)drill_launcher_return_timer, 30);
         projectile_visible = 0;
     }
     recoil_phase = 2;
@@ -94,7 +95,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
     }
     get_gun_point(&gun_point);
     if (is_mode_two_and_ready()) {
-        launch_rare_weapon_special(&gun_point, 1, (f32) (1.0f));
+        launch_rare_weapon_special(&gun_point, 1, 1.0f);
         return;
     }
     launch_shot(&gun_point, 0, 0, 1);
@@ -118,7 +119,7 @@ void TItemWeaponDrillLauncher::transform_model_node() {
 void TItemWeaponDrillLauncher::update_weapon() {
     NJS_OBJECT *second;
     NJS_OBJECT *angled;
-    projectile_spin = (projectile_spin + 0x1999);
+    projectile_spin = (projectile_spin + ANGLE_DEGREES(36));
     second = (NJS_OBJECT *)this->second_model;
     if (second != NULL) {
         angled = second->child;
@@ -127,16 +128,16 @@ void TItemWeaponDrillLauncher::update_weapon() {
     }
     switch (recoil_phase) {
     case 1:
-        recoil_angle = (s32) (recoil_angle + 0xE38);
+        recoil_angle = (s32) (recoil_angle + ANGLE_DEGREES(20));
         if ((s32) recoil_angle >= 0) {
             recoil_angle = 0;
             recoil_phase = 0;
         }
         return;
     case 2:
-        recoil_angle = (s32) (recoil_angle - 0xE38);
-        if ((s32) recoil_angle <= -0x31C7) {
-            recoil_angle = -0x31C7;
+        recoil_angle = (s32) (recoil_angle - ANGLE_DEGREES(20));
+        if ((s32) recoil_angle <= -ANGLE_DEGREES(70)) {
+            recoil_angle = -ANGLE_DEGREES(70);
             recoil_phase = 3;
             return;
         }

@@ -725,7 +725,7 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
 
 PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_checksum) {
     u16 n;
-    u8 wire[0x40];
+    u8 wire[64];
     IPv4Header *hdr = (IPv4Header *)wire;
     u8 *data;
     u32 sum;
@@ -733,10 +733,10 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
     u32 tmp;
     u8 pad[0x8];
 
-    tmp = ip->optlen + 0x14;
+    tmp = ip->optlen + (s32)sizeof(*hdr);
     n = tmp;
-    if (n > 0x40) {
-        n = 0x40;
+    if (n > sizeof(wire)) {
+        n = sizeof(wire);
     }
     frame = alloc_from_buffer(frame, n);
     data = frame->data;
@@ -764,7 +764,7 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
     hdr->dst = ip->dst;
 
     if (ip->optlen != 0) {
-        NetMemcpy((u8 *)hdr + sizeof(*hdr), ip->opts, (ip->optlen < 0x2C) ? ip->optlen : 0x2C);
+        NetMemcpy((u8 *)hdr + sizeof(*hdr), ip->opts, (ip->optlen < sizeof(wire) - sizeof(*hdr)) ? ip->optlen : sizeof(wire) - sizeof(*hdr));
     }
     {
         u32 m = n;

@@ -75,7 +75,7 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
         return;
     }
     VecCopy(&center, &ground->contact->point);
-    center.y += 0.5f * (3.0517578125e-05f * (f32)rand()) + 0.213456f;
+    center.y += 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.213456f;
     basis[0].x = 0.0f;
     basis[0].y = 0.0f;
     basis[0].z = 1.0f;

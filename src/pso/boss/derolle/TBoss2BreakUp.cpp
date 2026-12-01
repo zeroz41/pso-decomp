@@ -24,6 +24,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/DebugFont.h"
+#include "pso/system/ArrayCount.h"
 
 extern const f32 breakup_unit;
 extern const f32 breakup_zero;
@@ -65,7 +66,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
             if (pos_y < breakup_floor_height) {
                 x = piece->pos.x;
                 z = piece->pos.z;
-                if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= 76.0f) && (z >= (-75.0f))) {
+                if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= 76.0f) && (z >= -75.0f)) {
                     piece->vel.y = (vel_y * breakup_bounce_factor);
                     piece->state = 2;
                 } else if (pos_y < boss2_water_level) {
@@ -129,8 +130,8 @@ TBoss2BreakUp::~TBoss2BreakUp() {
 void TBoss2JointBreakUp::create_model() {
     TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[6].model);
     joint_breakup_model = model;
-    scale_piece_positions(model, 0x13);
-    spread_piece_velocities(joint_breakup_model, 0x13);
+    scale_piece_positions(model, 19);
+    spread_piece_velocities(joint_breakup_model, 19);
 }
 
 void TBoss2JointBreakUp::free_model() {
@@ -168,7 +169,7 @@ void TBoss2JointBreakUp::run_task() {
     BreakupPiece *piece;
     s32 i;
     m_frames += 1;
-    if (m_frames >= 0xA0) {
+    if (m_frames >= 160) {
         queue_destruction();
         return;
     }
@@ -177,11 +178,11 @@ void TBoss2JointBreakUp::run_task() {
         piece = &m_pieces[i];
         if (move_piece(piece) != 0) {
             if ((i % 2) == 0) {
-                TObjBoss2CeilJunk::create_particle(&piece->pos, 0x171);
+                TObjBoss2CeilJunk::create_particle(&piece->pos, 369);
             }
         }
         i += 1;
-    } while (i < 0x13);
+    } while (i < ARRAY_COUNT(m_pieces));
 }
 
 void TBoss2JointBreakUp::render() {
@@ -212,10 +213,10 @@ void TBoss2JointBreakUp::render() {
             model_render_flags |= 0x8810;
             color.a = p->alpha;
             set_constant_material(&color);
-            set_chunk_material_override_pair(0xFF00, 0x800);
+            set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
             set_chunk_blend(0x2500);
             draw_chunk_model(node->model);
-            set_chunk_material_override_pair(0xFF00, 0);
+            set_chunk_material_override_pair(NJD_FST_MASK, 0);
             model_render_flags = saved_model_render_flags;
             break;
         }
@@ -229,7 +230,7 @@ void TBoss2JointBreakUp::render() {
 void TBoss2BodyBreakUp::create_model() {
     TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[5].model);
     body_breakup_model = model;
-    spread_piece_velocities(model, 0x1C);
+    spread_piece_velocities(model, 28);
 }
 
 void TBoss2BodyBreakUp::free_model() {
@@ -251,7 +252,7 @@ TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : 
     v->y = breakup_zero;
     v->z = breakup_zero;
     matrix_mult_vec(NULL, v, v);
-    for (i = 0; i < 0x1C; i++, p++) {
+    for (i = 0; i < 28; i++, p++) {
         matrix_mult_vec(NULL, &body_breakup_model->m_records[i].pos, &p->pos);
         rotate_vector_by_matrix(0, &body_breakup_model->m_records[i].vel, &p->vel);
         p->vel.y = random_range(breakup_rise_speed_min, breakup_rise_speed_max);
@@ -272,7 +273,7 @@ void TBoss2BodyBreakUp::run_task() {
     BreakupPiece *piece;
     s32 i;
     m_frames += 1;
-    if (m_frames >= 0xA0) {
+    if (m_frames >= 160) {
         queue_destruction();
         return;
     }
@@ -281,11 +282,11 @@ void TBoss2BodyBreakUp::run_task() {
         piece = &m_pieces[i];
         if (move_piece(piece) != 0) {
             if ((i % 2) == 0) {
-                TObjBoss2CeilJunk::create_particle(&piece->pos, 0x170);
+                TObjBoss2CeilJunk::create_particle(&piece->pos, 368);
             }
         }
         i += 1;
-    } while (i < 0x1C);
+    } while (i < ARRAY_COUNT(m_pieces));
 }
 
 void TBoss2BodyBreakUp::render() {
@@ -302,7 +303,7 @@ void TBoss2BodyBreakUp::render() {
         n = mesh->child;
         set_texture_list(models[2].texlist);
         push_matrix();
-        for (i = 0; i < 0x1C; i++, n = n->sibling, p++) {
+        for (i = 0; i < 28; i++, n = n->sibling, p++) {
             push_matrix();
             post_translate_matrix(&p->pos.x);
             rotate_matrix_z(0, p->ang_z);
@@ -319,10 +320,10 @@ void TBoss2BodyBreakUp::render() {
                 model_render_flags = saved_model_render_flags | 0x8810;
                 c.a = p->alpha;
                 set_constant_material(&c);
-                set_chunk_material_override_pair(0xFF00, 0x800);
+                set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
                 set_chunk_blend(0x2500);
                 draw_chunk_model(n->model);
-                set_chunk_material_override_pair(0xFF00, 0);
+                set_chunk_material_override_pair(NJD_FST_MASK, 0);
                 model_render_flags = saved_model_render_flags;
                 break;
             }
@@ -340,7 +341,7 @@ extern const f32 breakup_rise_speed_min = 2.0f;
 extern const f32 breakup_rise_speed_max = 6.0f;
 extern const f32 breakup_back_speed_max = 5.0f;
 extern const f32 breakup_spin_max = 3400.0f;
-extern const f32 random_unit_scale = 3.0517578e-05f;
+extern const f32 random_unit_scale = (1.0f / 32768.0f);
 extern const f32 random_angle_range = 65536.0f;
 extern const f32 breakup_spread_scale = 1.1f;
 extern const f32 breakup_gravity = 0.2f;

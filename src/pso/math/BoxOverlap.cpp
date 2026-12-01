@@ -3,6 +3,7 @@
 #include "pso/render/GinjaDrawUtil.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include <math.h>
+#include "pso/system/ArrayCount.h"
 
 const BoxFaces box_face_corner_index_table = {
     {{0, 1, 2, 3}, {4, 5, 6, 7}, {0, 3, 7, 4}, {2, 1, 5, 6}, {0, 4, 5, 1}, {3, 2, 6, 7}}};
@@ -447,21 +448,21 @@ s32 quads_touch(Vec *a, Vec *b) {
             prevAvYZ = curAv;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pa); i++) {
         pa[i].u = a[i].x;
         pa[i].v = a[i].y;
         pb[i].u = b[i].x;
         pb[i].v = b[i].y;
     }
     inXY = quad_corner_inside(pa, pb);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pa); i++) {
         pa[i].u = a[i].x;
         pa[i].v = a[i].z;
         pb[i].u = b[i].x;
         pb[i].v = b[i].z;
     }
     inXZ = quad_corner_inside(pa, pb);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pa); i++) {
         pa[i].u = a[i].y;
         pa[i].v = a[i].z;
         pb[i].u = b[i].y;
@@ -483,7 +484,7 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b) {
     ProjectedPoint pb[4];
     s32 mask = 0;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pa); i++) {
         pa[i].u = a[i].x;
         pa[i].v = a[i].y;
         pb[i].u = b[i].x;
@@ -492,7 +493,7 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b) {
     if (quad_corner_inside(pa, pb)) {
         mask |= 4;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pa); i++) {
         pa[i].u = a[i].x;
         pa[i].v = a[i].z;
         pb[i].u = b[i].x;
@@ -501,7 +502,7 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b) {
     if (quad_corner_inside(pa, pb)) {
         mask |= 2;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pa); i++) {
         pa[i].u = a[i].y;
         pa[i].v = a[i].z;
         pb[i].u = b[i].y;
@@ -531,13 +532,13 @@ s32 test_box_overlap(Vec *cornersA, Vec *cornersB) {
     calc_box_bounds(cornersB, &minB, &maxB);
     if (test_aabb_overlap(&minA, &maxA, &minB, &maxB)) {
     BoxFaces faces = box_face_corner_index_table;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(faces.v); i++) {
         indexA = faces.v[i];
         faceA[0].x = cornersA[indexA[0]].x; faceA[0].y = cornersA[indexA[0]].y; faceA[0].z = cornersA[indexA[0]].z;
         faceA[1].x = cornersA[indexA[1]].x; faceA[1].y = cornersA[indexA[1]].y; faceA[1].z = cornersA[indexA[1]].z;
         faceA[2].x = cornersA[indexA[2]].x; faceA[2].y = cornersA[indexA[2]].y; faceA[2].z = cornersA[indexA[2]].z;
         faceA[3].x = cornersA[indexA[3]].x; faceA[3].y = cornersA[indexA[3]].y; faceA[3].z = cornersA[indexA[3]].z;
-        for (j = 0; j < 6; j++) {
+        for (j = 0; j < ARRAY_COUNT(faces.v); j++) {
             indexB = faces.v[j];
             faceB[0].x = cornersB[indexB[0]].x; faceB[0].y = cornersB[indexB[0]].y; faceB[0].z = cornersB[indexB[0]].z;
             faceB[1].x = cornersB[indexB[1]].x; faceB[1].y = cornersB[indexB[1]].y; faceB[1].z = cornersB[indexB[1]].z;

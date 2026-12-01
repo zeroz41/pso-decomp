@@ -67,6 +67,9 @@
 #include "pso/enemy/shark/TObjEneShark.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 extern "C" {
 f32 enemy_pursue_point(void *, s32, Vec *, void *, f32, f32);
 s32 select_enemy_destination(void *, Vec *, int);
@@ -121,15 +124,15 @@ BmlResourceDescriptor moja_ultimate_bml_descriptor = { "bm_ene_bm2_moja_a.bml", 
 
 // The Moja's actions (TObjMotion::action_table).
 TObjMotionAction moja_motion_actions[9] = {
-    { 1, 0, 9, 0.5f, 0x1 },
-    { 2, 2, 6, 0.7f, 0x20 },
-    { 1, 0, 10, 0.6f, 0x1 },
-    { 2, 0, 8, 0.7f, 0x4 },
-    { 2, 0, 5, 0.4f, 0x4 },
-    { 2, 0, 7, 0.5f, 0x4 },
-    { 2, 0, 2, 0.8f, 0x8 },
-    { 3, 7, 4, 0.7f, 0x10 },
-    { 3, 7, 3, 0.7f, 0x10 }
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1 },
+    { MOTION_MODE_CHAIN, 2, 6, 0.7f, 0x20 },
+    { MOTION_MODE_LOOP, 0, 10, 0.6f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 8, 0.7f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 5, 0.4f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 7, 0.5f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
+    { MOTION_MODE_ONCE, 7, 4, 0.7f, 0x10 },
+    { MOTION_MODE_ONCE, 7, 3, 0.7f, 0x10 }
 };
 EnemyMoveParams moja_movement_params[2] = {
     { 250.0f, 0.75f, 0x400, { 0x1E0000, 0, 0, 0 } },
@@ -198,7 +201,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     actorFlags |= 0x40000;
     sinkOffset = 0.0f;
     attack_trace = TAttackTraceStrip::create(0xFF303030, 0x0A303030);
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();
@@ -239,21 +242,21 @@ void TObjEneMoja::load_resources() {
     moja_attack_params = new AttackParams *[6];
     moja_object_handles = new ActorParamBlock *[2];
     moja_behavior_params = new BattleMovementParams *[2];
-    moja_boss_stats_handles[0] = register_boss(0x49);
-    moja_boss_stats_handles[1] = register_boss(0x4A);
-    moja_attack_params[0] = dispatch_shared_handler_b(0x48);
-    moja_attack_params[1] = dispatch_shared_handler_b(0x49);
-    moja_attack_params[2] = dispatch_shared_handler_b(0x4A);
-    moja_attack_params[3] = dispatch_shared_handler_b(0x4B);
-    moja_attack_params[4] = dispatch_shared_handler_b(0x4C);
-    moja_attack_params[5] = dispatch_shared_handler_b(0x4D);
-    moja_object_handles[0] = register_object(0x48);
-    moja_object_handles[1] = register_object(0x49);
-    moja_behavior_params[0] = dispatch_shared_handler_a(0x48);
-    moja_behavior_params[1] = dispatch_shared_handler_a(0x49);
+    moja_boss_stats_handles[0] = register_boss(73);
+    moja_boss_stats_handles[1] = register_boss(74);
+    moja_attack_params[0] = dispatch_shared_handler_b(72);
+    moja_attack_params[1] = dispatch_shared_handler_b(73);
+    moja_attack_params[2] = dispatch_shared_handler_b(74);
+    moja_attack_params[3] = dispatch_shared_handler_b(75);
+    moja_attack_params[4] = dispatch_shared_handler_b(76);
+    moja_attack_params[5] = dispatch_shared_handler_b(77);
+    moja_object_handles[0] = register_object(72);
+    moja_object_handles[1] = register_object(73);
+    moja_behavior_params[0] = dispatch_shared_handler_a(72);
+    moja_behavior_params[1] = dispatch_shared_handler_a(73);
     s16 ids[3] = { 0x32, 0x33, 0x34 };
     NpcAnimationBinding binding = { moja_bml_resource->motions, moja_motion_actions, 0, 2, 9 };
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(ids); i++) {
         TObjNpcEnemy::register_animated_chunk(ids[i], moja_bml_resource->models[i].model, moja_bml_resource->models[i].texlist,
             &binding, moja_collision_body.radius, 0.0f);
     }
@@ -313,7 +316,7 @@ void TObjEneMoja::run_task() {
     } else if (id < 0x4000U) {
         this->target = get_enemy_entity(id);
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     {
@@ -361,7 +364,7 @@ void TObjEneMoja::run_task() {
         this->target = NULL;
     }
     this->frame_timer++;
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMoja::render() {
@@ -450,10 +453,10 @@ void TObjEneMoja::refresh_target() {
     f32 d;
     TObjPlayer *q;
     u16 tid;
-    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(0x1E))) {
+    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(30))) {
         if (test_actor_flags(0x10)) {
             i = 0;
-            best_id = 0xFFFF;
+            best_id = NO_ENTITY_ID;
             Vec v = { 0.0f, 0.0f, 0.0f };
             best = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -462,7 +465,7 @@ void TObjEneMoja::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -496,7 +499,7 @@ void TObjEneMoja::refresh_target() {
             target = get_enemy_entity(tid);
             return;
         }
-        targetId = 0xFFFFU;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
 }
@@ -625,7 +628,7 @@ void TObjEneMoja::update_appearance_jump() {
         VecCopy(&move_origin, &position);
         VecCopy(&delta, &move_destination);
         subtract_vector(&delta, &position);
-        rotation.y = (s32)(10430.38043493439 * atan2_float(delta.x, delta.z));
+        rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(delta.x, delta.z));
         jumpSpeed = newton_sqrtf(delta.x * delta.x + delta.z * delta.z);
         ticks = 12.0f / play_speed;
         jumpSpeed = jumpSpeed / ticks;
@@ -646,7 +649,7 @@ void TObjEneMoja::update_appearance_jump() {
             if (p == NULL) {
                 break;
             }
-            if ((u16)p->get_entity_id() >= 0x1000) {
+            if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                 break;
             }
             if (obj_is_hit_receivable(p)) {
@@ -663,8 +666,8 @@ void TObjEneMoja::update_appearance_jump() {
                 }
             }
         }
-        spawn_particle_effect(&position, 0xCB);
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 203);
+        spawn_particle_effect(&position, 240);
         play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
         play_effect_if_v2(-0x300);
         break;
@@ -695,7 +698,7 @@ void TObjEneMoja::update_appearance_drop() {
         VecCopy((Vec *)&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
         rotation.y = approach_angle_limited(rotation.y,
-            (s32)(10430.38043493439 * atan2_float(scratch_vec.x, scratch_vec.z)),
+            (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)),
             movementParameters->turn_speed);
         if (rotation.y >= movementParameters->turn_speed) {
             return;
@@ -726,7 +729,7 @@ void TObjEneMoja::update_appearance_drop() {
             if (p == NULL) {
                 break;
             }
-            if ((u16)p->get_entity_id() >= 0x1000) {
+            if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                 break;
             }
             if (obj_is_hit_receivable(p)) {
@@ -743,8 +746,8 @@ void TObjEneMoja::update_appearance_drop() {
                 }
             }
         }
-        spawn_particle_effect(&position, 0xCB);
-        spawn_particle_effect(&position, 0xF0);
+        spawn_particle_effect(&position, 203);
+        spawn_particle_effect(&position, 240);
         play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
         play_effect_if_v2(-0x300);
         break;
@@ -803,7 +806,7 @@ void TObjEneMoja::update_approach_state() {
             }
             phase = 1;
             roar = 0;
-            timer = 0x96;
+            timer = 150;
         }
         break;
     case 1:
@@ -844,7 +847,7 @@ s32 TObjEneMoja::is_target_in_attack_range() {
         this->attack_params != NULL && !(t->actorFlags & 0x02000800)) {
         dist = calc_xz_distance_sq(this, t, &d);
         angd = angle_difference_abs(this->rotation.y,
-                                    (s32)(10430.38043493439 * atan2_float(d.x, d.z)));
+                                    (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
         c = this->target->bodies;
         if (c != NULL) {
             radius = c->radius;
@@ -1005,7 +1008,7 @@ void TObjEneMoja::update_punch_attack() {
                 timer = 0;
                 phase = 1;
                 roar = 0;
-                targetId = 0xFFFF;
+                targetId = NO_ENTITY_ID;
                 target = NULL;
                 if (attackSequence >= 3) {
                     attackSequence = -1;
@@ -1032,7 +1035,7 @@ void TObjEneMoja::update_technique_state() {
     s32 a;
     u16 id;
     id = targetId;
-    if (id < 0x1000) {
+    if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor() &&
             get_room() == p->get_room()) {
@@ -1040,10 +1043,10 @@ void TObjEneMoja::update_technique_state() {
         } else {
             target = NULL;
         }
-    } else if (id < 0x4000) {
+    } else if (id < FIRST_OBJECT_ID) {
         target = get_enemy_entity(id);
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     advance_animation();
@@ -1067,7 +1070,7 @@ void TObjEneMoja::update_technique_state() {
                 subtract_vector(&dir, &body_center);
                 a = turn_toward_direction(movementParameters->turn_speed, &dir);
             }
-            if (a < 0x100) {
+            if (a < 256) {
                 phase = 1;
                 requested_action = 4;
             } else {
@@ -1103,8 +1106,8 @@ void TObjEneMoja::update_technique_state() {
                     play_sound_effect(0x4002A60B, &pos, 0, 0);
                     break;
                 default:
-                    spawn_particle_effect(&pos, 0xB9);
-                    spawn_particle_effect(&pos, 0xBA);
+                    spawn_particle_effect(&pos, 185);
+                    spawn_particle_effect(&pos, 186);
                     if (ang2 < attack_params->get_attack_angle() / 2) {
                         if (normalize_vector_safe(&dir) < 0.00001f) {
                             dir.y = dir.x = 0.0f;
@@ -1154,11 +1157,11 @@ void TObjEneMoja::update_technique_state() {
                 {
                     f32 xx = dir.x * dir.x;
                     f32 yy = dir.y * dir.y;
-                    ang.x = (s32) (10430.38043493439 * atan2_float(dir.z, newton_sqrtf(xx + yy)));
+                    ang.x = (s32) (RADIANS_TO_ANGLE * atan2_float(dir.z, newton_sqrtf(xx + yy)));
                 }
                 ang.y = 0;
-                ang.z = -(s32) (10430.38043493439 * atan2_float(dir.x, dir.y));
-                spawn_directional_particle(&pos, &ang, 0xCC);
+                ang.z = -(s32) (RADIANS_TO_ANGLE * atan2_float(dir.x, dir.y));
+                spawn_directional_particle(&pos, &ang, 204);
                 play_sound_effect(remap_sound_for_area(0x3E405), &pos, 0, 0);
             }
         }
@@ -1213,7 +1216,7 @@ void TObjEneMoja::update_attack_jump() {
             } else {
                 phase = 2;
             }
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
             play_sound_effect(remap_sound_for_area(0x3A802), &position, 0, 0);
         }
         break;
@@ -1224,7 +1227,7 @@ void TObjEneMoja::update_attack_jump() {
             phase = 2;
             for (i = 0; i < entity_table_count; i++) {
                 p = TObjPlayer::get_player_data(i);
-                if (p == NULL || (u16)p->get_entity_id() >= 0x1000) {
+                if (p == NULL || (u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (obj_is_hit_receivable(p)) {
@@ -1241,8 +1244,8 @@ void TObjEneMoja::update_attack_jump() {
                     }
                 }
             }
-            spawn_particle_effect(&position, 0xCB);
-            spawn_particle_effect(&position, 0xF0);
+            spawn_particle_effect(&position, 203);
+            spawn_particle_effect(&position, 240);
             play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
             play_effect_if_v2(-0x300);
         }
@@ -1270,7 +1273,7 @@ void TObjEneMoja::run_miss_reaction() {
         break;
     default:
         mode = 7;
-        (this->timer) = 0xF;
+        (this->timer) = 15;
     case 7:
         this->requested_action = 0;
         (this->actorFlags) = (s32) ((this->actorFlags) & 0xFF9BFFFF);
@@ -1338,7 +1341,7 @@ void TObjEneMoja::run_death_reaction() {
         this->mode = 9;
         this->requested_action = 7;
         bodies->flags &= 0xFFFF7FFE;
-        spawn_particle_effect(&body_center, 0xF1);
+        spawn_particle_effect(&body_center, 241);
         refresh_lobby_state();
         send_entity_set_flags();
         this->appearance = 0;
@@ -1363,9 +1366,9 @@ void TObjEneMoja::update_death_state() {
         vec3_add_to(&v, &position);
         play_sound_effect(remap_sound_for_area(0x3AD03), &v, 0, 0);
         play_effect_if_v2(-0x300);
-        spawn_particle_effect(&v, 0xF0);
-        spawn_dead_spot_kind2_scale15(&v, 0x14);
-        spawn_effect_at_ground(&v, 0x32);
+        spawn_particle_effect(&v, 240);
+        spawn_dead_spot_kind2_scale15(&v, 20);
+        spawn_effect_at_ground(&v, 50);
     }
     if (this->frame < 0.5f * (30.0f * this->play_speed)) {
         move_with_wall_slide(this);

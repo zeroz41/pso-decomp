@@ -36,6 +36,7 @@
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma push
@@ -110,8 +111,8 @@ s32 TWindowSimpleStatus::update_hp_gauge() {
         color = -1;
         rgb = 0xFF008CFC;
     } else {
-        rgb = -0x3EEC;
-        color = -0x3EEC;
+        rgb = 0xFFFFC114;
+        color = 0xFFFFC114;
     }
     gauge->start_text_color_transition(rgb, 11.1f);
     return color;
@@ -155,7 +156,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     TObjPlayer *player;
     player = get_player_by_client_id(this->client_index);
     if (player == NULL || !is_open_and_unblocked()) {
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->w); i++) {
             if (this->w[i] != NULL) {
                 this->w[i]->close();
                 this->w[i] = NULL;
@@ -257,8 +258,8 @@ void TWindowSimpleStatus::apply_random_shake() {
 
     if (this->shake_ticks != 0) {
         (this->shake_ticks)--;
-        ang = (s32)(65536.0f * (3.0517578e-05f * (f32)rand()));
-        dist = 5.0f * (3.0517578e-05f * (f32)rand());
+        ang = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
+        dist = 5.0f * ((1.0f / 32768.0f) * (f32)rand());
         this->frame_position[0] += dist * cos_table_lookup(ang);
         this->frame_position[1] += dist * sin_table_lookup(ang);
     }
@@ -416,7 +417,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     scale = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
-    set_draw_texture_and_color(0xB, ctx->color);
+    set_draw_texture_and_color(11, ctx->color);
     r.x0 = pos.x;
     r.y0 = pos.y;
     r.x1 = r.x0 + size.x;
@@ -429,9 +430,9 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     draw_textured_quad_at_depth(&r.x0, scale);
     end_screen_draw();
     if (scanline_crosses_window(ctx, &pos.x, &size.x)) {
-        begin_window_sweep_draw(0xB);
+        begin_window_sweep_draw(11);
         draw_window_sweep_strip(&r, ctx);
-        end_window_sweep_draw(0xB);
+        end_window_sweep_draw(11);
     }
 }
 
@@ -446,7 +447,7 @@ void TWindowSimpleStatus::run_task() {
     update_hp_tp_level();
     update_lockon_window(this);
     update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(0x1D)));
+    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(29)));
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);
@@ -470,7 +471,7 @@ TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client,
     client_index = (s16)client;
     shake_ticks = 0;
     display_age = -1.0f;
-    for (s32 i = 0; i < 5; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(w); i++) {
         w[i] = NULL;
     }
 }

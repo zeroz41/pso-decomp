@@ -6,16 +6,16 @@
 // The account settings init_work reads from the network configuration.
 struct AccountConfigRecord {
     s32 f0;
-    char login_user[0x80];
-    char login_password[0x20];
-    char phone[3][0x40];
+    char login_user[128];
+    char login_password[32];
+    char phone[3][64];
     u32 dns1;
     u32 dns2;
-    char mail_address[0x20];
-    char mail_server[0x40];
-    char pop_server[0x40];
-    char pop_user[0x20];
-    char pop_password[0x20];
+    char mail_address[32];
+    char mail_server[64];
+    char pop_server[64];
+    char pop_user[32];
+    char pop_password[32];
     u8 pad[0x274 - 0x24C];
 };
 
@@ -23,8 +23,8 @@ struct AccountConfigRecord {
 struct LanConfigRecord {
     s32 f0;
     s32 connection_type; /* 0 DHCP, 1 PPPoE, otherwise a fixed address */
-    char ppp_user[0x80];
-    char ppp_password[0x20];
+    char ppp_user[128];
+    char ppp_password[32];
     s32 ip_addr;
     s32 netmask;
     s32 fB0;
@@ -32,13 +32,13 @@ struct LanConfigRecord {
     s32 dns2;
     s32 gateway;
     s32 fC0;
-    char dhcp_hostname[0x40];
-    char domain[0x40];
-    char mail_name[0x20];
-    char mail_address[0x40];
-    char pop_server[0x40];
-    char pop_user[0x20];
-    char pop_password[0x20];
+    char dhcp_hostname[64];
+    char domain[64];
+    char mail_name[32];
+    char mail_address[64];
+    char pop_server[64];
+    char pop_user[32];
+    char pop_password[32];
     u8 pad_224[0x20];
     u16 proxy_port;
     u8 pad[0x26C - 0x246];

@@ -29,7 +29,7 @@ void TItemWeaponGuldMilla::draw_held_model() {
     draw_weapon_model();
     get_gun_point(&gun_point);
     item_model = model_data[0];
-    draw_weapon_at_joint(0x23);
+    draw_weapon_at_joint(35);
     get_gun_point(&second_gun_point);
     item_model = model;
 }
@@ -37,7 +37,7 @@ void TItemWeaponGuldMilla::draw_held_model() {
 TItemWeaponGuldMilla::~TItemWeaponGuldMilla() {}
 
 TItemWeaponGuldMilla::TItemWeaponGuldMilla(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(515);
+    set_weapon_flags(0x203);
     impact_callback = spawn_weapon_impact_effect;
 }
 

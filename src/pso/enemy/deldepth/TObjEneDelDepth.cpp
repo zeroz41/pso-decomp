@@ -56,6 +56,9 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/math/IntLimits.h"
+#include "pso/object/base/EntityId.h"
 
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
@@ -89,14 +92,14 @@ static CollisionBody TObjEneDelDepth_collision_body_parts[] = {
     {{0.0f, 15.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f}
 };
 static TObjMotionAction deldepth_motion_actions[] = {
-    {1, 0, 11, 0.5f, 0},
-    {2, 0, 5, 0.8f, 0},
-    {3, 0, 6, 0.8f, 0},
-    {3, 0, 11, 0.5f, 0},
-    {3, 0, 9, 0.8f, 0},
-    {3, 0, 10, 0.7f, 0}
+    {MOTION_MODE_LOOP, 0, 11, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 6, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 11, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 9, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 10, 0.7f, 0}
 };
-static TObjMotionAction deldepth_motion_actions_b[] = {{1, 0, 0xB, 0.5f, 0}};
+static TObjMotionAction deldepth_motion_actions_b[] = {{MOTION_MODE_LOOP, 0, 11, 0.5f, 0}};
 
 const char *del_depth_name = "TObjEneDelDepth";
 // drawScale end points of the surfacing progress (0 = flat on the floor, 1 = full size).
@@ -128,7 +131,7 @@ void TObjEneDelDepth::setup_draw_material(f32 opacity, f32 red, f32 green, f32 b
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= 0x8820;
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     set_chunk_blend(0x2100);
     color.r = red;
     color.g = green;
@@ -143,7 +146,7 @@ void TObjEneDelDepth::setup_draw_material_default(f32 opacity) {
 
 void TObjEneDelDepth::reset_globals() {
     model_render_flags &= 0xFFFF77DF;
-    set_chunk_material_override_pair(0xFF00, 0);
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
     set_chunk_blend(0x2500);
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -175,7 +178,7 @@ void TObjEneDelDepth::load_assets() {
         info.motions = shared_resource->motions;
         TObjNpcEnemy::register_animated_chunk((s16)0x48, shared_resource->models[1].model, shared_resource->models[1].texlist, &info, TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
-    tune_params = (DelDepthParameters *)dispatch_shared_handler_a(0x30);
+    tune_params = (DelDepthParameters *)dispatch_shared_handler_a(48);
 }
 
 void TObjEneDelDepth::free_shared_data() {
@@ -209,13 +212,13 @@ void TObjEneDelDepth::init() {
     this->velocity.y = 0.0f;
     velocity.x = 0.0f;
     this->target = 0;
-    this->bind_enemy_combat_stats(register_boss(0x30), dispatch_shared_handler_b(0x30), register_object(0x30));
+    this->bind_enemy_combat_stats(register_boss(48), dispatch_shared_handler_b(48), register_object(48));
     this->referenceHp = (s16) this->hp;
     register_by_id();
     this->movementParameters = 0;
-    this->set_param(0x47);
+    this->set_param(71);
     this->motionController = (new DelDepthMotion(this));
-    this->targetPlayer = 0xFFFF;
+    this->targetPlayer = NO_ENTITY_ID;
     this->groundFlags = 0;
     VecCopy(&this->groundPoint, &this->position);
     this->clear_lobby_object_state();
@@ -255,8 +258,8 @@ void TObjEneDelDepth::run_task() {
     }
     motionController->update_animation_frame();
     this->clear_body_flag_if_untargetable();
-    if (this->action != 0xD) {
-        minimap_render_dot(&this->body_center, -0x5DB4, 1, 0);
+    if (this->action != 13) {
+        minimap_render_dot(&this->body_center, RADAR_ENEMY_COLOR, 1, 0);
     }
     update_ground_check();
 }
@@ -379,16 +382,16 @@ void TObjEneDelDepth::clear_body_flag_if_untargetable() {
 void TObjEneDelDepth::run_death_reaction() { if (this->action != 13) { set_action_state(13); } }
 
 void TObjEneDelDepth::run_hit_reaction() {
-    if (this->action != 0xC) {
+    if (this->action != 12) {
         this->actorFlags &= ~0x200;
-        this->set_action_state(0xC);
+        this->set_action_state(12);
     }
 }
 
 void TObjEneDelDepth::run_miss_reaction() {
-    if (this->action != 0xB) {
+    if (this->action != 11) {
         this->actorFlags &= ~0x100;
-        this->set_action_state(0xB);
+        this->set_action_state(11);
     }
 }
 
@@ -410,7 +413,7 @@ void TObjEneDelDepth::init_params() {
 
 void TObjEneDelDepth::try_relocate_on_timer() {
     if (--this->timer <= 0) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) == 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
                 this->position.x = (f32) this->home_position.x;
                 this->position.z = (f32) this->home_position.z;
@@ -452,7 +455,7 @@ void TObjEneDelDepth::update_surface() {
         this->opacity = 2.0f * this->progress;
     }
     if ((this->progress += 0.033333335f) > 1.0f) {
-        if (find_nearest_visible_player(this, NULL, 200.0f) != 0xFFFF) {
+        if (find_nearest_visible_player(this, NULL, 200.0f) != NO_ENTITY_ID) {
             this->set_action_state(3);
             play_sound_effect(0x4003A822, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
         } else {
@@ -466,7 +469,7 @@ void TObjEneDelDepth::init_draw_mode_and_motion() {
     this->progress = 1.0f;
     this->drawOffsetY = 0.0f;
     this->set_draw_mode(0);
-    this->motionController->set_motion(0x6);
+    this->motionController->set_motion(6);
 }
 
 #pragma push
@@ -500,7 +503,7 @@ void TObjEneDelDepth::update_scale_pulse() {
 void TObjEneDelDepth::start_move_toward_player() {
     s32 angle;
     this->movementSpeed = 0.0f;
-    if (find_nearest_visible_player(this, &direction, 200.0f) == 0xFFFF) {
+    if (find_nearest_visible_player(this, &direction, 200.0f) == NO_ENTITY_ID) {
         this->set_action_state(2);
         return;
     }
@@ -591,7 +594,7 @@ void TObjEneDelDepth::update_movement() {
                 d = 1.2f * TObjEneDelDepth_collision_body_parts[0].radius;
                 p.x += d * n.x;
                 p.z += d * n.z;
-                this->angle = (s32)(10430.38043493439 * atan2_float(n.x, n.z));
+                this->angle = (s32)(RADIANS_TO_ANGLE * atan2_float(n.x, n.z));
                 if (csnVector(&this->prev_position, &p, 0x88E0) == 0) {
                     ang = 1;
                 }
@@ -617,12 +620,12 @@ void TObjEneDelDepth::update_movement() {
         this->direction.y = 0.0f;
         this->direction.z = s * this->direction.x + c * this->direction.z;
         normalize_vector(&this->direction);
-        this->rotation.y = (s32)(10430.38043493439 * atan2_float(this->direction.x, this->direction.z));
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->direction.x, this->direction.z));
         VecCopy((Vec *)&this->position, (const Vec *)&this->prev_position);
     }
     if (this->progress <= 0.0f && 0.0f == this->movementSpeed) {
         Vec q;
-        if (find_nearest_visible_player(this, &q, 50.0f) != 0xFFFF && vector_length(&q) > 15.0f) {
+        if (find_nearest_visible_player(this, &q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
             this->set_action_state(4);
         } else {
             this->set_action_state(3);
@@ -635,7 +638,7 @@ void TObjEneDelDepth::update_movement() {
 void TObjEneDelDepth::enter_state8() {
     this->actorFlags = (s32) (this->actorFlags | 0x04000000);
     this->attackTimer = 8;
-    this->motionController->set_motion(0xA);
+    this->motionController->set_motion(10);
     play_sound_effect(0x4003A820, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
     this->set_draw_mode(1);
 }
@@ -653,9 +656,9 @@ void TObjEneDelDepth::update_state() {
 
 void TObjEneDelDepth::enter_appear_state() {
     this->actorFlags = (s32) (this->actorFlags | 0x04000000);
-    this->attackTimer = 0x14;
+    this->attackTimer = 20;
     play_sound_effect(0x4003A820, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
-    this->motionController->set_motion(0xB);
+    this->motionController->set_motion(11);
     this->set_draw_mode(1);
 }
 
@@ -668,9 +671,9 @@ void TObjEneDelDepth::try_enter_appear() {
 }
 
 void TObjEneDelDepth::enter_look_around() {
-    targetPlayer = 0xFFFF;
+    targetPlayer = NO_ENTITY_ID;
     angle = ((s32)(4.0f * random_ratio()) + 4) << 16;
-    timer = 0x7FFFFFFF;
+    timer = S32_MAX;
     turnSpeed = tune_params->turnSpeed;
     if (random_ratio() > 0.5f) {
         turnSpeed *= -1;
@@ -692,29 +695,29 @@ void TObjEneDelDepth::update_look_around() {
         f = 0.0f;
     }
     this->rotation.y = (s32)(f * (f32)this->turnSpeed + (f32)this->rotation.y);
-    if (this->targetPlayer == 0xFFFF) {
+    if (this->targetPlayer == NO_ENTITY_ID) {
         id = find_nearest_visible_player(this, &v, 162.5f);
-        if (id != 0xFFFF && angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z))) < 0x1C71) {
+        if (id != NO_ENTITY_ID && angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(40)) {
             this->angle = 0;
             this->targetPlayer = id;
         }
     }
     this->angle -= 0x600;
     if (this->angle <= 0) {
-        u32 n = get_bml_motion(shared_resource, 0xB)->nbFrame;
+        u32 n = get_bml_motion(shared_resource, 11)->nbFrame;
         lim = (s32)((f32)n / 0.5f);
         this->angle = 0;
-        if (this->targetPlayer != 0xFFFF) {
+        if (this->targetPlayer != NO_ENTITY_ID) {
             w.x = 1.0f;
     w.z = w.y = 0.0f;
             TObjPlayer::calc_distance_to_client(this, this->targetPlayer, &w);
-            this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(10430.38043493439 * atan2_float(w.x, w.z)), 0x280);
+            this->rotation.y = approach_angle_limited(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(w.x, w.z)), 0x280);
         }
         if (this->timer > lim) {
             this->motionController->set_motion(0);
             this->timer = lim;
         } else if (--this->timer <= 0) {
-            if (this->targetPlayer == 0xFFFF) {
+            if (this->targetPlayer == NO_ENTITY_ID) {
                 this->set_action_state(5);
             } else {
                 this->set_action_state(8);
@@ -725,9 +728,10 @@ void TObjEneDelDepth::update_look_around() {
 #pragma pop
 
 void TObjEneDelDepth::init_depth() {
-    this->set_depth_offset(0x1E, 0x1E);
-    this->turnSpeed = 0x888;
+    this->set_depth_offset(30, 30);
+    this->turnSpeed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
+        // Reverses the turn direction (multiplies by -1).
         this->turnSpeed = this->turnSpeed * 0xFFFFFFFF;
     }
     this->motionController->set_motion(0);
@@ -739,9 +743,9 @@ void TObjEneDelDepth::update_spin_search() {
     s32 r = 0;
     s32 t;
     this->rotation.y = this->rotation.y + this->turnSpeed;
-    if (this->find_nearest_enemy_with_flag(&sp, 500.0f) != 0xFFFF) {
-        t = (s32) (10430.38043493439 * atan2_float(sp.x, sp.z));
-        if (angle_difference_abs(this->rotation.y, t) < 0x444) {
+    if (this->find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
+        t = (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
+        if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
             this->rotation.y = t;
             r = 1;
         }
@@ -761,10 +765,10 @@ void TObjEneDelDepth::move_toward_target() {
     v.x = 1.0f;
     v.z = v.y = 0.0f;
     id = this->targetPlayer;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         TObjPlayer::calc_distance_to_client(this, static_cast<u16>(id), &v);
     }
-    ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
     this->rotation.y = approach_angle_limited(this->rotation.y, ang, 0x200);
     if (angle_difference_abs(this->rotation.y, ang) < 0x200) {
         this->timer = 0;
@@ -787,7 +791,7 @@ void TObjEneDelDepth::move_toward_target() {
         if (vector_length(&v) > 50.0f || random_ratio() < 0.45f) {
             this->set_action_state(9);
         } else {
-            this->set_action_state(0xA);
+            this->set_action_state(10);
         }
     }
 }
@@ -859,7 +863,7 @@ void TObjEneDelDepth::init_state() {
 }
 
 void TObjEneDelDepth::update_state_flag() {
-    if (this->motion_flags & 0x10) {
+    if (this->motion_flags & MOTION_HELD) {
         if (get_flag_bit4() != 0) {
             set_action_state(7);
             return;
@@ -877,7 +881,7 @@ void TObjEneDelDepth::start_attack_motion() {
     if (this->motionController->get_type() < 6) {
         this->motionController->set_motion(4);
     } else {
-        this->timer = 0x10;
+        this->timer = 16;
         this->motionController->set_motion(8);
     }
     this->set_draw_mode(0);
@@ -888,14 +892,14 @@ void TObjEneDelDepth::update_ai_state() {
     s32 timer;
 
     if (this->motionController->get_type() < 6) {
-        if (this->motion_flags & 0x10) {
+        if (this->motion_flags & MOTION_HELD) {
             this->set_action_state(5);
         }
     } else {
         timer = this->timer - 1;
         this->timer = timer;
         if (timer <= 0) {
-            if (((find_nearest_visible_player(this, &direction, 50.0f)) != 0xFFFF) && (vector_length(&direction) > 15.0f)) {
+            if (((find_nearest_visible_player(this, &direction, 50.0f)) != NO_ENTITY_ID) && (vector_length(&direction) > 15.0f)) {
                 this->set_action_state(4);
                 return;
             }
@@ -912,10 +916,10 @@ void TObjEneDelDepth::init_move() {
     refresh_lobby_state();
     this->actionPhase = 0;
     if (this->motionController->get_type() < 6) {
-        this->timer = 0x22;
+        this->timer = 34;
         this->motionController->set_motion(5);
     } else {
-        this->timer = 0x20;
+        this->timer = 32;
         this->motionController->set_motion(9);
     }
     this->set_draw_mode(0);
@@ -994,8 +998,8 @@ void TObjEneDelDepth::update_fall_to_ground() {
             }
             break;
         }
-        s = sin_table_lookup(0x4000);
-        co = cos_table_lookup(0x4000);
+        s = sin_table_lookup(ANGLE_DEGREES(90));
+        co = cos_table_lookup(ANGLE_DEGREES(90));
         tries--;
         this->fallVelocity.x = co * this->fallVelocity.x + s * this->fallVelocity.z;
         this->fallVelocity.z = -s * this->fallVelocity.x + co * this->fallVelocity.z;
@@ -1068,7 +1072,7 @@ void TObjEneDelDepthBomb::run_task() {
     f32 travelled;
     velocity.y += -0.05f;
     vec3_add_to(&position, &velocity);
-    if (++age > 0x14F) {
+    if (++age > 335) {
         done = 1;
     }
     Vec ground = position;
@@ -1122,7 +1126,7 @@ void TObjEneDelDepthBomb::render() {
     translate_matrix(0, position.x, 0.1f + groundHeight, position.z);
     direction_to_rotation_xz((u8 *)&ground_normal, &rotationX, &rotationZ);
     rotate_matrix_z(0, rotationZ);
-    rotate_matrix_x(0, rotationX + 0x4000);
+    rotate_matrix_x(0, rotationX + ANGLE_DEGREES(90));
     f32 height = position.y - groundHeight;
     if (height > 40.0f) {
         height = 40.0f;

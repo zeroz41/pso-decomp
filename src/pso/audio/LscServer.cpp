@@ -5,8 +5,9 @@
 #include "pso/audio/AdxStreamRuntime.h"
 #include "pso/network/TLobby.h"
 #include <string.h>
+#include "pso/system/ArrayCount.h"
 
-static char lsc_repeat_filename[0x28];
+static char lsc_repeat_filename[40];
 
 extern "C" {
 
@@ -41,13 +42,13 @@ inline void lsc_step_end(LscStream *lsc_stream) {
         lsc_stream->file_handle = 0;
         if ((s32)lsc_stream->repeat == 1) {
             entry = &lsc_stream->entries[lsc_stream->read_index];
-            memcpy(lsc_repeat_filename, entry->filename, 0x27);
+            memcpy(lsc_repeat_filename, entry->filename, sizeof(lsc_repeat_filename) - 1);
             open_mode = entry->open_mode;
             range_offset = entry->range_offset;
             range_length = entry->range_length;
         }
         lsc_stream->queued_count--;
-        lsc_stream->read_index = (lsc_stream->read_index + 1) % 16;
+        lsc_stream->read_index = (lsc_stream->read_index + 1) % ARRAY_COUNT(lsc_stream->entries);
         if (lsc_stream->queued_count <= 0) {
             lsc_notify_queue_empty();
             lsc_stream->state = 1;

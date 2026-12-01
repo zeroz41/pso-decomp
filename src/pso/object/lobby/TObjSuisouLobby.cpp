@@ -136,7 +136,7 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         matrix_mult_vec(NULL, &pos, &pos);
-        emitter0 = create_particle_emitter(&pos, 0x222);
+        emitter0 = create_particle_emitter(&pos, 546);
         pop_matrix();
         if (emitter0 != NULL) {
             emitter0->enable();
@@ -149,7 +149,7 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         matrix_mult_vec(NULL, &pos, &pos);
-        emitter1 = create_particle_emitter(&pos, 0x222);
+        emitter1 = create_particle_emitter(&pos, 546);
         pop_matrix();
         if (emitter1 != NULL) {
             emitter1->enable();

@@ -141,7 +141,7 @@ u8 *dix_input(s16 dev, s16 mode, s16 length, EthernetFrameHeader *frame) {
     NetMemcpy(hdr.source, frame->source, 6);
     NetMemcpy(&hdr.ether_type, &frame->ether_type, 2);
     if (mode == 0) {
-        if (length > 0x5EA) {
+        if (length > 1514) {
             return NULL;
         }
         base = tbl->sockets;
@@ -262,7 +262,7 @@ s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     default:
         return -2;
     }
-    c->frame = alloc_packet_buffer_locked(0x5EA);
+    c->frame = alloc_packet_buffer_locked(1514);
     if (c->frame == NULL) {
         return 0;
     }
@@ -270,17 +270,17 @@ s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     hdr.ether_type = e->type;
     NetMemcpy(c->frame, &hdr, sizeof(hdr));
     len = link_packet_length(pkt);
-    if (len > 0x5DC) {
+    if (len > 1500) {
         clear_message_entry(c->frame);
         return -2;
     }
     link_packet_copy(c->frame + sizeof(EthernetFrameHeader), pkt);
-    if (len + 0xE < 0x3C) {
-        len = 0x2E;
+    if (len + 14 < 60) {
+        len = 46;
     }
     fn = g->drivers[e->dev].send;
     if (fn != NULL) {
-        fn(c->dev, c->frame, len + 0xE);
+        fn(c->dev, c->frame, len + 14);
     } else {
         clear_message_entry(c->frame);
         return -0x111;
@@ -375,10 +375,10 @@ s32 dix_update_multicast(s16 idx, s16 mode, u8 *data) {
         } else {
             buf[0] = 0x33;
             buf[1] = 0x33;
-            buf[2] = data[0xC];
-            buf[3] = data[0xD];
-            buf[4] = data[0xE];
-            buf[5] = data[0xF];
+            buf[2] = data[12];
+            buf[3] = data[13];
+            buf[4] = data[14];
+            buf[5] = data[15];
         }
         if (mode == 1) {
             return fn->add_multicast(e->dev, buf);
@@ -494,7 +494,7 @@ s32 dix_get_mtu(s16 idx) {
     if (e->used == 0) {
         return -2;
     }
-    return 0x5dc;
+    return 1500;
 }
 
 s32 dix_detach_protocol(s16 idx) {

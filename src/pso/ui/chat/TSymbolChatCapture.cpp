@@ -4,6 +4,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include "pso/system/ArrayCount.h"
 
 TSymbolChatCapture *slot_entity_dispatcher_instance;
 
@@ -33,13 +34,13 @@ void TSymbolChatCapture::capture_symbol_chat(u16 slot, SymbolChatPayload *chat) 
     if (entries != NULL) {
         s32 i = slot;
         TLobby::copy_symbol_chat_entry(&entries[i], chat);
-        timers[i] = 0x78;
+        timers[i] = 120;
     }
 }
 
 void TSymbolChatCapture::run_task() {
     s32 i;
-    for (i = 0; i != 4; i++) {
+    for (i = 0; i != ARRAY_COUNT(timers); i++) {
         if (timers[i] != 0) {
             timers[i]--;
             if (timers[i] == 0) {

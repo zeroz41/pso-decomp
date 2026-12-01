@@ -22,7 +22,4 @@ struct TItemMoney : public TItem {
 LAYOUT_ASSERT(TItemMoneyAmountOffset, offsetof(TItemMoney, amount) == 0xF8);
 LAYOUT_ASSERT(TItemMoneySize, sizeof(TItemMoney) == 0xFC);
 
-// The most meseta one stack holds.
-#define ITEM_MONEY_MAX 999999
-
 #endif

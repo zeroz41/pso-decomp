@@ -37,20 +37,20 @@ void TWindowSubShortCutList::refresh_entries() {
         chat_shortcut = (s32 *)get_chat_shortcut(index);
         switch (*chat_shortcut) {
         case 0:
-            draw_entry(index, 0x33, 0, index);
+            draw_entry(index, 51, 0, index);
             break;
         case 1:
             text = get_chat_shortcut_text(chat_shortcut + 1);
-            draw_entry(index, 0x12, text, index);
+            draw_entry(index, 18, text, index);
             break;
         case 2:
             TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1), reinterpret_cast<char *>(get_shared_text_buffer()), (u16)local_client_id);
-            draw_entry(index, 0x10, get_shared_text_buffer(), index);
+            draw_entry(index, 16, get_shared_text_buffer(), index);
             break;
         case 3: {
             SymbolChatPreset *preset = TWindowChat::open_symbol_chat(chat_shortcut + 1);
             const char *d = (const char *)preset->get_symbol_chat_data();
-            draw_entry(index, 0x11, d, index);
+            draw_entry(index, 17, d, index);
             break;
         }
         }
@@ -96,7 +96,7 @@ TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
     m_name = TWindowSubShortCutList::class_name;
     row = index / 4;
     col = index % 4;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(0x2D));
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(45));
     storage = new PageIndicator((s8)row, 5, local_client_id);
     set_flag70_bit10();
     refresh_entries();

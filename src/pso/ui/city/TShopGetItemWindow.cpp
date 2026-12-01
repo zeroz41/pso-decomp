@@ -80,8 +80,8 @@ void init_shop_world_context(void) {
     if (shop_world_player_level < 1) {
         shop_world_player_level = 1;
     }
-    if (shop_world_player_level > 0xC7) {
-        shop_world_player_level = 0xC7;
+    if (shop_world_player_level > 199) {
+        shop_world_player_level = 199;
     }
     section_id = leader_selection.get_section_id();
     shop_section_id = section_id;
@@ -121,8 +121,8 @@ void calc_item_count(TObjPlayer *player, s32 *count) {
     if (level < 1) {
         level = 1;
     }
-    if (level > 0xC7) {
-        level = 0xC7;
+    if (level > 199) {
+        level = 199;
     }
     *count = level;
 }
@@ -200,7 +200,7 @@ void TShopGetItemWindow::rebuild_item_list() {
     withdraw_count = 1;
     room_table_entry = TCheckRoomSequence::get_room_table_entry(x = get_split_screen_slot());
     if (room_table_entry == 0) {
-        display_shop_message(0x3E, 1);
+        display_shop_message(62, 1);
         set_state(6);
         if (item_list != NULL) {
             item_list->reset_list();
@@ -209,9 +209,9 @@ void TShopGetItemWindow::rebuild_item_list() {
     if (item_list == NULL) {
         TItemData item;
         s32 count;
-        item_list = create_item_list_window(get_shop_text(0x30), 0xC8, player->get_entity_id());
-        item_list->set_capacity(0xC8);
-        for (i = 0; i < 0xC8; i++) {
+        item_list = create_item_list_window(get_shop_text(0x30), 200, player->get_entity_id());
+        item_list->set_capacity(200);
+        for (i = 0; i < 200; i++) {
             if (copy_bank_item_with_stack_limit(i, &item, &count, x) != 0) {
                 if (count > 1) {
                     item_list->add_item_info_entry(&item, i, count);
@@ -228,7 +228,7 @@ void TShopGetItemWindow::rebuild_item_list() {
         s32 j;
         item_list->save_cursor_selection();
         item_list->reset_list();
-        for (j = 0; j < 0xC8; j++) {
+        for (j = 0; j < 200; j++) {
             if (copy_bank_item_with_stack_limit(j, &item, &count, x) != 0) {
                 if (count > 1) {
                     item_list->add_item_info_entry(&item, j, count);
@@ -244,7 +244,7 @@ void TShopGetItemWindow::rebuild_item_list() {
     }
     if (help_window == NULL) {
         if (TCheckRoomSequence::copy_item_record(sel, &displayed_item_colored, x) != 0) {
-            help_window = new TWindowHelpItem(get_window_layout_position(0x27), player->get_entity_id());
+            help_window = new TWindowHelpItem(get_window_layout_position(39), player->get_entity_id());
             if (help_window != NULL && get_active_view_count() > 2) {
                 help_window->set_scale(0.75f, 0.75f);
             }
@@ -282,14 +282,14 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
     if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, x) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
-                number_input = new TWindowInputNumber(get_window_layout_position(0x2B), 1, count, 1, get_player_entity_id());
+                number_input = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }
                 set_state(2);
                 return;
             }
-            confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+            confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
             confirm_menu->set_ready_flag();
             scale = get_scale();
             ((TWindowAddition *)confirm_menu)->set_position_xy(get_scale(), scale);
@@ -303,7 +303,7 @@ void TShopGetItemWindow::update_input_number() {
     w = number_input;
     if (w != NULL && w->is_confirmed()) {
         if (confirm_menu == NULL) {
-            confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+            confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
             confirm_menu->set_ready_flag();
             ((TWindowAddition *)confirm_menu)->set_position_xy(get_scale(), get_scale());
         }
@@ -340,7 +340,7 @@ void TShopGetItemWindow::handle_withdraw_confirm() {
                     record.set_stack_count(withdraw_count);
                 }
                 if (player->can_inventory_accept_item(&record) == 0) {
-                    display_shop_message(0x4B, 1);
+                    display_shop_message(75, 1);
                     set_state(6);
                 } else {
                     player->request_inventory_item(&record);

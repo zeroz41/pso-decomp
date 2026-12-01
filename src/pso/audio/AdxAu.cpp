@@ -4,6 +4,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/audio/AdxbDecoder.h"
 #include "pso/audio/AdxExpand.h"
+#include "pso/system/FourCC.h"
 
 extern "C" {
 /* mu-law sample expansion table (8-bit code -> s16 PCM) */
@@ -242,7 +243,7 @@ u8 *adx_au_parse_header(u8 *hdr, s32 size, s32 *rate, s32 *channels, s32 *bits, 
     u32 encoding;
 
     magic = READ_LE32(hdr);
-    if (magic != 0x0064732E && magic != 0x646E732E) {
+    if (magic != FOURCC_LE('.', 's', 'd', '\0') && magic != FOURCC_LE('.', 's', 'n', 'd')) {
         return NULL;
     }
     offset = READ_LE32(hdr + 4);

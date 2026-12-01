@@ -14,9 +14,9 @@ struct QuestBinHeader {
     s8 unk_11;
     s8 quest_number;
     s8 episode;
-    char name[0x20];
-    char short_description[0x80];
-    char long_description[0x120];
+    char name[32];
+    char short_description[128];
+    char long_description[288];
 };
 
 LAYOUT_ASSERT(QuestBinScriptNameOffset, offsetof(QuestBinHeader, name) == 0x14);

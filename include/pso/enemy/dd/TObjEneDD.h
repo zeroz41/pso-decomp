@@ -46,7 +46,9 @@ struct TObjEneDD : public TObjEnemy {
     virtual CsnHit *snap_to_ground_at(u8 *dest);
     // The table ends at slot 103 (the word after it is padding): dispatch_action's state handlers
     // start at slot 104 and each subclass declares its own (TObjEneDD_ST f32, TBoss2Mine s32, FlyNest init).
-    int get_flag_b4();
+
+    // The same test as TObjMotion::is_motion_held (MOTION_HELD), in its own out-of-line copy.
+    int test_motion_held();
     f32 calc_elapsed_scaled();
     static void init_lights();
     static s32 clamp_frame_index(s32 frame);
@@ -110,7 +112,7 @@ struct TObjEneDD : public TObjEnemy {
     // many it wrote to out.
     s32 collect_enemy_target_candidates(TargetCandidate *out, f32 range);
     s32 is_target_unobstructed_from(TObjChara *target);
-    // The entity id of the nearest living player (squared range) the actor can see, 0xFFFF when none.
+    // The entity id of the nearest living player (squared range) the actor can see, NO_ENTITY_ID when none.
     u16 enemy_nearest_visible_player_sq(f32 range);
     u16 enemy_find_nearest_player_in_range(f32 range);
     // The entity id of the nearest other living enemy (squared range) the actor can see.
@@ -139,7 +141,7 @@ extern TargetCandidate enemy_target_candidate_table[4];
 void forward_split_screen_view_matrix();
 void forward_transform_to_view(const Vec *in, Vec *out);
 s32 is_player_entity_id(u16 id);
-// 1 for an enemy's entity id (0x1000-0x3FFF).
+// 1 for an enemy's entity id (FIRST_ENEMY_ID up to FIRST_OBJECT_ID).
 int is_enemy_entity_id(u16 id);
 s32 pack_debug_text_position(s32 x, s32 y);
 void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance);

@@ -9,7 +9,7 @@
 #include "pso/system/task/TObject.h"
 
 // The particles the recovery technique charge spawns every 10 frames.
-u32 recovery_technique_charge_particle_ids[2] = {0xB7, 0xB8};
+u32 recovery_technique_charge_particle_ids[2] = {183, 184};
 
 void TTecLightCharge::run_task() {
     ++age;

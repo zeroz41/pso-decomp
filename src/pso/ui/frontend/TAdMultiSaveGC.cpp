@@ -156,32 +156,32 @@ void TAdMultiSaveGC::run_task() {
 
 TWindowMessage *TAdMultiSaveGC::create_no_card_message() {
     TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(0x20, 0), 1);
+    msg->append_line(get_localized_text_entry(32, 0), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_load_error_message() {
     TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(0x20, 3), 1);
+    msg->append_line(get_localized_text_entry(32, 3), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_card_status_message() {
     TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(0x20, 3), 1);
+    msg->append_line(get_localized_text_entry(32, 3), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_saving_message() {
     TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(0x20, 2), 1);
+    msg->append_line(get_localized_text_entry(32, 2), 1);
     return msg;
 }
 
 TWindowSubComCardList *TAdMultiSaveGC::create_save_or_exit_menu() {
     TWindowSubComCardList *menu = (TWindowSubComCardList *)create_window_menu_default(&save_menu_pos, 2);
-    menu->add_text_entry(get_message_text(0xD), 6, 0);
-    menu->add_text_entry(get_message_text(0xE), 6, 1);
+    menu->add_text_entry(get_message_text(13), 6, 0);
+    menu->add_text_entry(get_message_text(14), 6, 1);
     menu->update_layout_height(289.0f);
     return menu;
 }

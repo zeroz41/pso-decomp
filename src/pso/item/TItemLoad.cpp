@@ -19,6 +19,7 @@
 #include "pso/audio/Adxf.h"
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/render/ScreenSpriteDraw.h"
+#include "pso/system/ArrayCount.h"
 
 // The loaders are written from their last function back: the unit is built
 // with deferred code generation, which emits functions in reverse order.
@@ -71,7 +72,7 @@ void AfsFileLoader::on_loaded() {}
 
 ItemModelResource::ItemModelResource() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(models); i++) {
         models[i] = NULL;
     }
     texlist = NULL;
@@ -444,7 +445,7 @@ void ItemTextureArchiveLoader::begin_load_if_pending(NJS_TEXLIST *dst, s32 index
 ItemModelChunkLoader::ItemModelChunkLoader(const char *path, s32 id, s32 nfiles) : AfsFileLoader(path, id, nfiles) {
     s32 i;
     buffer = NULL;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(models); i++) {
         models[i] = NULL;
     }
     texlist = NULL;
@@ -474,7 +475,7 @@ void ItemModelChunkLoader::on_loaded() {
             dst += (size + 0x20) & ~0x1F;
             switch (tag) {
             case 'NJCM':
-                if (n < 4) {
+                if (n < ARRAY_COUNT(models)) {
                     models[n] = (NJS_OBJECT *)chunk;
                     n++;
                 }
@@ -503,7 +504,7 @@ void ItemModelChunkLoader::start_load_with_id(u8 *dst, s32 index) {
     if (dst != NULL && begin_load(index) == 1) {
         buffer = dst;
         texlist = NULL;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(models); i++) {
             models[i] = NULL;
         }
         motion = NULL;
@@ -511,8 +512,8 @@ void ItemModelChunkLoader::start_load_with_id(u8 *dst, s32 index) {
 }
 
 void TItemLoad::alloc_all_models() {
-    item_texture_archive_loader = new ItemTextureArchiveLoader(item_texture_archive_path, 0xB5, 0x144);
-    item_model_chunk_loader = new ItemModelChunkLoader(item_model_archive_path, 0xB4, 0x12F);
+    item_texture_archive_loader = new ItemTextureArchiveLoader(item_texture_archive_path, 181, 324);
+    item_model_chunk_loader = new ItemModelChunkLoader(item_model_archive_path, 180, 303);
     item_load_model_buffer = new u8[ITEM_MODEL_SLOT_COUNT * ITEM_MODEL_SLOT_SIZE];
 }
 
@@ -565,7 +566,7 @@ void TItemModelLoadTask::run_task() {
         return;
     case 2:
         if (item_model_chunk_loader->is_loaded() == 1) {
-            for (i = 0; i != 4; i++) {
+            for (i = 0; i != ARRAY_COUNT(resource.models); i++) {
                 resource.models[i] = item_model_chunk_loader->get_model(i);
             }
             resource.texlist = item_model_chunk_loader->get_texlist();

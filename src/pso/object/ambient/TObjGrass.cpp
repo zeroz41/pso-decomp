@@ -71,6 +71,8 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 player_stats *grass_base_stats;
 AttackParams **grass_attack_params;  // the three attack parameter sets
@@ -97,14 +99,14 @@ BmlResourceDescriptor bm_ene_grass_resource_descriptor = {
     "bm_ene_grass.bml", bm_ene_grass_model_names, bm_ene_grass_motion_names, 1, 8,
 };
 TObjMotionAction grass_grass_type_param_table[8] = {
-    {1, 0, 6, 0.7f, 1},
-    {1, 1, 7, 1.3f, 1},
-    {2, 0, 2, 0.7f, 4},
-    {2, 0, 4, 0.7f, 4},
-    {2, 0, 5, 0.7f, 4},
-    {2, 0, 0, 0.6f, 8},
-    {3, 5, 1, 0.4f, 0x10},
-    {2, 1, 3, 0.5f, 0x20},
+    {MOTION_MODE_LOOP, 0, 6, 0.7f, 0x1},
+    {MOTION_MODE_LOOP, 1, 7, 1.3f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 2, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 4, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 5, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 0, 0.6f, 0x8},
+    {MOTION_MODE_ONCE, 5, 1, 0.4f, 0x10},
+    {MOTION_MODE_CHAIN, 1, 3, 0.5f, 0x20},
 };
 EnemyMoveParams grass_movement_params[1] = {
     {400.0f, 0.75f, 0x100, {0x1E0000, 0, 1, 0}},
@@ -128,7 +130,7 @@ void TObjGrass::init_from_table_entry(s32 i) {
 }
 void TObjGrass::clear_hit_targets() {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         hit_targets[i] = NULL;
     }
 }
@@ -137,18 +139,18 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     m_name = grass_class_name;
     apply_set_data(set_data);
     init_position_vectors();
-    apply_actor_gravity(this, 0, (0.0f));
+    apply_actor_gravity(this, 0, 0.0f);
     motion_list = grass_resource_bundle->motions;
-    scale.y = (1.3f);
+    scale.y = 1.3f;
     variant = 0;
-    ((TObjEnemy *)this)->set_param(0xC);
-    resetTimer = 0x1E;
+    ((TObjEnemy *)this)->set_param(12);
+    resetTimer = 30;
     timer = resetTimer;
     subtype = 0;
     init_from_table_entry(variant);
     action_table = grass_grass_type_param_table;
     set_action_table(action_table);
-    if ((0.0f) < parameters[1]) {
+    if (0.0f < parameters[1]) {
         move_mode = 2;
     } else {
         move_mode = 1;
@@ -164,7 +166,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     update_prev_position();
     copy_position();
     register_object_by_id();
-    charge_distance = (0.0f);
+    charge_distance = 0.0f;
     mode = 0;
     phase = 0;
     particle_timer = 0;
@@ -199,20 +201,20 @@ void TObjGrass::load_resources() {
         grass_resource_bundle = p;
     }
     grass_render_node_index = 0;
-    grass_origin_vec.x = grass_origin_vec.y = grass_origin_vec.z = (0.0f);
-    grass_left_attack_points = new SampledMotionPoints(2, (0.0f), (2e+01f), (0.7f));
-    grass_right_attack_points = new SampledMotionPoints(2, (0.0f), (2e+01f), (0.7f));
+    grass_origin_vec.x = grass_origin_vec.y = grass_origin_vec.z = 0.0f;
+    grass_left_attack_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
+    grass_right_attack_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     grass_left_attack_points->sample_two_nodes((NJS_OBJECT *)grass_resource_bundle->models[0].model,
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[2].motion].motion, 0x46, 0x48);
     grass_right_attack_points->sample_two_nodes((NJS_OBJECT *)grass_resource_bundle->models[0].model,
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[3].motion].motion, 0x3C, 0x3E);
     grass_attack_params = new AttackParams *[3];
-    grass_base_stats = register_boss(0x4E);
-    grass_attack_params[0] = (AttackParams *)dispatch_shared_handler_b(0x51);
-    grass_attack_params[2] = (AttackParams *)dispatch_shared_handler_b(0x52);
-    grass_attack_params[1] = (AttackParams *)dispatch_shared_handler_b(0x53);
-    grass_resistance_stats = register_object(0x4D);
-    grass_battle_movement_params = dispatch_shared_handler_a(0x4D);
+    grass_base_stats = register_boss(78);
+    grass_attack_params[0] = (AttackParams *)dispatch_shared_handler_b(81);
+    grass_attack_params[2] = (AttackParams *)dispatch_shared_handler_b(82);
+    grass_attack_params[1] = (AttackParams *)dispatch_shared_handler_b(83);
+    grass_resistance_stats = register_object(77);
+    grass_battle_movement_params = dispatch_shared_handler_a(77);
     {
         NpcAnimationBinding binding = grass_spawn_descriptor;
         binding.motions = grass_resource_bundle->motions;
@@ -268,7 +270,7 @@ void TObjGrass::run_task() {
     } else if (client < 0x4000U) {
         this->target = get_enemy_entity(client);
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     mode = this->mode;
@@ -314,24 +316,24 @@ void TObjGrass::run_task() {
     this->update_prev_position();
     this->copy_position();
     submit_cursor_candidate(this, -1);
-    this->frame_timer += (1.0f);
+    this->frame_timer += 1.0f;
 }
 
 void TObjGrass::render() {
     if (actorFlags & 0x02000000) {
         return;
     }
-    view_detail = classify_actor_view_detail((2.5e+02f), (5e+02f), (4e+01f));
+    view_detail = classify_actor_view_detail(250.0f, 500.0f, 40.0f);
     if (view_detail == 0) {
         return;
     }
     select_actor_lighting(this);
     set_texture_list(texlist);
     push_matrix();
-    translate_matrix(0, (0.0f), parameters[2], (0.0f));
+    translate_matrix(0, 0.0f, parameters[2], 0.0f);
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(0, rotation.y);
-    scale_matrix(0, (1.3f), scale.y, (1.3f));
+    scale_matrix(0, 1.3f, scale.y, 1.3f);
     if (check_demo_mode() == 1) {
         draw_chunk_object(model);
     } else {
@@ -377,9 +379,9 @@ void TObjGrass::render() {
         break;
     default: {
         Vec v;
-        v.x = (1.0f);
-        v.y = (1.0f);
-        v.z = (4.0f);
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 4.0f;
         draw_ground_shadow(&v, 0);
         break;
     }
@@ -395,15 +397,15 @@ void TObjGrass::refresh_target() {
     f32 d;
     TObjPlayer *q;
     u16 tid;
-    if (this->is_actor_cadence_frame(0x1E)) {
+    if (this->is_actor_cadence_frame(30)) {
         if (this->fading_in == 1) {
-            this->targetId = 0xFFFFU;
+            this->targetId = NO_ENTITY_ID;
             this->target = NULL;
             return;
         }
         if (this->test_actor_flags(0x10)) {
             i = 0;
-            best_id = 0xFFFF;
+            best_id = NO_ENTITY_ID;
             Vec v = grass_zero_vector;
             best = this->movementParameters->search_range * this->movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -412,7 +414,7 @@ void TObjGrass::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < 0x4000 && id != this->entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != this->entity_id && !(p->actorFlags & 0x02000800)) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -532,7 +534,7 @@ void TObjGrass::update_ai() {
         switch (move_mode) {
         case 1:
             requested_action = 1;
-            if ((1e+04f) < horizontal_distance_squared(&position, &home_position)) {
+            if (10000.0f < horizontal_distance_squared(&position, &home_position)) {
                 Vec *d;
                 Vec *v;
                 s32 ang;
@@ -542,9 +544,9 @@ void TObjGrass::update_ai() {
                 VecCopy(&scratch_vec, &home_position);
                 subtract_vector(&scratch_vec, &position);
                 d = &scratch_vec;
-                ang = (s32)((10430.38043493439) * atan2_float(d->x, d->z));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(d->x, d->z));
                 v = &scratch_vec2;
-                v->x = v->y = (0.0f);
+                v->x = v->y = 0.0f;
                 v->z = movementParameters->move_speed;
                 push_matrix_from(identity_matrix);
                 rotate_matrix_y(0, ang);
@@ -558,12 +560,12 @@ void TObjGrass::update_ai() {
                 } else {
                     f32 r = fabs_float(d->z);
                     if (fabs_float(scratch_vec.x) < r) {
-                        ang = (s32)((10430.38043493439) * atan2_float(scratch_vec.x, (0.0f)));
+                        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                     } else {
-                        ang = (s32)((10430.38043493439) * atan2_float((0.0f), d->z));
+                        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                     }
-                    v->y = (0.0f);
-                    scratch_vec2.x = (0.0f);
+                    v->y = 0.0f;
+                    scratch_vec2.x = 0.0f;
                     v->z = movementParameters->move_speed;
                     push_matrix_from(identity_matrix);
                     rotate_matrix_y(0, ang);
@@ -578,12 +580,12 @@ void TObjGrass::update_ai() {
                         s32 ang2;
                         r = fabs_float(d->z);
                         if (fabs_float(scratch_vec.x) < r) {
-                            ang2 = (s32)((10430.38043493439) * atan2_float((0.0f), d->z));
+                            ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                         } else {
-                            ang2 = (s32)((10430.38043493439) * atan2_float(scratch_vec.x, (0.0f)));
+                            ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                         }
-                        v->y = (0.0f);
-                        scratch_vec2.x = (0.0f);
+                        v->y = 0.0f;
+                        scratch_vec2.x = 0.0f;
                         v->z = movementParameters->move_speed;
                         push_matrix_from(identity_matrix);
                         rotate_matrix_y(0, ang2);
@@ -603,20 +605,20 @@ void TObjGrass::update_ai() {
                 enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
                 move_with_wall_slide(this);
             } else {
-                enemy_wander_home((0.25f) * movementParameters->move_speed, (1e+02f), (5e+01f), movementParameters->turn_speed);
+                enemy_wander_home(0.25f * movementParameters->move_speed, 100.0f, 50.0f, movementParameters->turn_speed);
             }
             refresh_collision_body_centers();
             break;
         default:
             requested_action = 0;
             if (!(actorFlags & 0x800000)) {
-                apply_actor_gravity(this, (s32 *)(0), (0.0f));
+                apply_actor_gravity(this, (s32 *)(0), 0.0f);
             }
             break;
         }
         break;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 #pragma pop
@@ -644,25 +646,25 @@ void TObjGrass::update_move_forward() {
     f32 hi2;
     set_actor_flags(0x04040000);
     advance_animation();
-    v.y = (0.0f);
-    v.x = (0.0f);
+    v.y = 0.0f;
+    v.x = 0.0f;
     v.z = parameters[1];
     push_matrix_from(identity_matrix);
     rotate_matrix_y(0, rotation.y);
     rotate_vector_by_matrix(0, &v, &v);
     pop_matrices(1);
     vec3_add_to(&v, &home_position);
-    d = step_toward_destination(this, v, (2.0f) * movementParameters->move_speed);
+    d = step_toward_destination(this, v, 2.0f * movementParameters->move_speed);
     lo2 = movementParameters->search_range * movementParameters->search_range;
     hi2 = movementParameters->move_speed * movementParameters->move_speed;
     if (lo2 < d || d < hi2) {
         target = NULL;
         move_mode = 0;
     }
-    apply_actor_gravity(this, (s32 *)(0), (0.0f));
+    apply_actor_gravity(this, (s32 *)(0), 0.0f);
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &position, 0, 0);
     play_effect_if_v2(-0x200);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::update_chase_target() {
@@ -675,9 +677,9 @@ void TObjGrass::update_chase_target() {
     speed = prm->move_speed;
     turn = prm->turn_speed;
     if (actorFlags & 0x2000) {
-        speed *= (2.0f);
-        play_speed = (2.0f) * action_table[requested_action].speed;
-        { f32 ft = (f32)turn; ft *= (2.0f); turn = (s32)ft; }
+        speed *= 2.0f;
+        play_speed = 2.0f * action_table[requested_action].speed;
+        { f32 ft = (f32)turn; ft *= 2.0f; turn = (s32)ft; }
         play_persistent_sound(remap_sound_for_area(0x4003A300), this, &position, 0, 0);
     } else {
         play_persistent_sound(remap_sound_for_area(0x4003A801), this, &position, 0, 0);
@@ -690,10 +692,10 @@ void TObjGrass::update_chase_target() {
             phase = 0;
         case 0: {
             Vec v;
-            dist = enemy_move_toward(this, turn, target->body_center, 0, (0.125f) * speed);
+            dist = enemy_move_toward(this, turn, target->body_center, 0, 0.125f * speed);
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
-            turn = angle_difference_abs(rotation.y, (s32)((10430.38043493439) * atan2_float(v.x, v.z)));
+            turn = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             if (turn < attack_params->get_attack_angle()) {
                 phase = 1;
             }
@@ -701,11 +703,11 @@ void TObjGrass::update_chase_target() {
         }
         case 1: {
             f32 r;
-            enemy_pursue_point(this, turn, target->body_center, speed, (4e+01f));
+            enemy_pursue_point(this, turn, target->body_center, speed, 40.0f);
             dist = horizontal_distance_squared(&move_destination, &body_center);
             r = speed + bodies->radius;
             if (dist < r * r) {
-                if (targetId == 0xFFFF) {
+                if (targetId == NO_ENTITY_ID) {
                     target = NULL;
                 } else {
                     phase = 0;
@@ -719,7 +721,7 @@ void TObjGrass::update_chase_target() {
         }
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #define TBL grass_attack_params
@@ -734,7 +736,7 @@ s32 TObjGrass::is_target_in_attack_range() {
     f32 r;
     TObjChara *tgt;
     s32 i;
-    u16 kind;
+    u16 target_id;
     Vec v;
 
     tgt = this->target;
@@ -743,15 +745,15 @@ s32 TObjGrass::is_target_in_attack_range() {
         BIND(2)
     }
     dist = calc_xz_distance_sq(this, target, &v);
-    ang = angle_difference_abs(this->rotation.y, (s32)((10430.38043493439) * atan2_float(v.x, v.z)));
+    ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
     t = this->target;
     if (t->bodies != NULL) {
         r = t->bodies->radius;
     } else {
-        r = (1e+01f);
+        r = 10.0f;
     }
-    kind = ((TObjBase *)(t))->get_entity_id();
-    if (kind < 0x1000) {
+    target_id = ((TObjBase *)(t))->get_entity_id();
+    if (target_id < FIRST_ENEMY_ID) {
         t = this->target;
         if (((TObjPlayer *)t)->check_player_flag1() == 1 || (enable_v2_features == 1 && t->test_actor_flags(0x20))) {
             T318 = TBL[0];
@@ -766,7 +768,7 @@ s32 TObjGrass::is_target_in_attack_range() {
                 BIND(i)
             }
         }
-    } else if (kind < 0x4000) {
+    } else if (target_id < FIRST_OBJECT_ID) {
         T318 = TBL[0];
         if (IN_RANGE()) {
             BIND(0)
@@ -794,7 +796,7 @@ void TObjGrass::run_attack_action() {
         break;
     case 2:
         this->mode = 4;
-        this->charge_distance = (f32) (0.0f);
+        this->charge_distance = 0.0f;
         clear_hit_targets();
         break;
     }
@@ -824,10 +826,10 @@ void TObjGrass::update_swing_attack() {
             VecCopy(&to_target, &this->target->body_center);
             subtract_vector(&to_target, &this->body_center);
             ang = turn_toward_direction(this->movementParameters->turn_speed, &to_target);
-            apply_actor_gravity(this, (s32 *)(0), (0.0f));
+            apply_actor_gravity(this, (s32 *)(0), 0.0f);
             if (ang < this->attack_params->get_attack_angle()) {
                 this->phase = 1;
-                if ((0.5f) < random_ratio()) {
+                if (0.5f < random_ratio()) {
                     this->requested_action = 2;
                 } else {
                     this->requested_action = 3;
@@ -836,10 +838,10 @@ void TObjGrass::update_swing_attack() {
         }
         break;
     case 1:
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
-        if (is_passing_frame((f32)(14.0f))) {
-            if (this->target != NULL && this->target->select_melee_contact_body(this, (1.0f)) != 0) {
-                f32 damage = this->target->receive_physical_attack(this, (1.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
+        if (is_passing_frame(14.0f)) {
+            if (this->target != NULL && this->target->select_melee_contact_body(this, 1.0f) != 0) {
+                f32 damage = this->target->receive_physical_attack(this, 1.0f);
                 this->target->apply_knockback_from_attacker(this, damage);
             }
             switch (get_current_floor_area()) {
@@ -862,7 +864,7 @@ void TObjGrass::update_swing_attack() {
                 break;
             }
         }
-        if (this->frame < (2e+01f)) {
+        if (this->frame < 20.0f) {
             switch (this->requested_action) {
             case 2:
                 ent = grass_left_attack_points->lookup(this->frame);
@@ -881,7 +883,7 @@ void TObjGrass::update_swing_attack() {
                 set_matrix_identity(0);
                 post_translate_matrix(&this->position.x);
                 rotate_matrix_y(0, this->rotation.y);
-                scale_matrix(0, (1.3f), (1.3f), (1.3f));
+                scale_matrix(0, 1.3f, 1.3f, 1.3f);
                 matrix_mult_vec_array(NULL, ent, &trace_base, 2);
                 pop_matrix();
                 if (this->savers[idx] != NULL) {
@@ -892,11 +894,11 @@ void TObjGrass::update_swing_attack() {
         if (this->action_flags != 4U) {
             this->phase = 2;
             this->requested_action = 0;
-            this->timer = 0xF;
+            this->timer = 15;
         }
         break;
     case 2:
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
         (this->timer)--;
         if (this->timer < 0) {
             this->actorFlags &= ~0x200000;
@@ -907,13 +909,13 @@ void TObjGrass::update_swing_attack() {
     update_collisions();
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
     play_effect_if_v2(-0x200);
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma push
 #pragma opt_common_subs off
 void TObjGrass::update_charge_attack() {
-    if (this->targetId < 0x1000) {
+    if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             this->target = p;
@@ -921,12 +923,12 @@ void TObjGrass::update_charge_attack() {
             this->target = NULL;
         }
     } else {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x40000);
     if (this->target == NULL) {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->clear_actor_flags(0x4202000);
         this->timer = 0;
         return;
@@ -939,23 +941,23 @@ void TObjGrass::update_charge_attack() {
         this->clear_player_status_flag(0, 0x80);
         play_persistent_sound(this->remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
         play_effect_if_v2(-0x200);
-        this->play_speed = (2.0f) * this->action_table[this->requested_action].speed;
+        this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
         if (this->target != NULL) {
             Vec v;
             s32 d;
             VecCopy(&v, &this->target->body_center);
             subtract_vector(&v, &this->body_center);
-            d = this->turn_toward_direction((s32)((2.0f) * (f32)this->movementParameters->turn_speed), &v);
+            d = this->turn_toward_direction((s32)(2.0f * (f32)this->movementParameters->turn_speed), &v);
             if (d < this->attack_params->get_attack_angle()) {
-                s32 ang = (s32)((10430.38043493439) * atan2_float(v.x, v.z));
-                this->charge_distance = (3e+01f) + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
-                if (this->charge_distance < (1e+02f)) {
-                    this->charge_distance = (1e+02f);
+                s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
+                this->charge_distance = 30.0f + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
+                if (this->charge_distance < 100.0f) {
+                    this->charge_distance = 100.0f;
                 }
-                v.z = (0.0f);
-                v.x = (0.0f);
+                v.z = 0.0f;
+                v.x = 0.0f;
                 v.z = this->charge_distance;
                 push_matrix_from(identity_matrix);
                 rotate_matrix_y(0, ang);
@@ -971,12 +973,12 @@ void TObjGrass::update_charge_attack() {
                     play_sound_effect(this->remap_sound_for_area(0x4003A806), &this->position, 0, 0);
                     play_effect_if_v2(-0x200);
                 } else {
-                    if (this->targetId == 0xFFFF) {
+                    if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
                         this->phase = 2;
                         this->requested_action = 0;
-                        this->timer = 0x5A;
+                        this->timer = 90;
                     }
                     clear_hit_targets();
                 }
@@ -987,7 +989,7 @@ void TObjGrass::update_charge_attack() {
         this->set_actor_flags(0x4000000);
         this->set_indexed_flags(0, 0x80);
         this->advance_animation();
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
         if (this->action_flags != 0x20) {
             this->phase = 1;
             this->requested_action = 1;
@@ -1000,23 +1002,23 @@ void TObjGrass::update_charge_attack() {
         s32 i;
         this->clear_actor_flags(0x4000000);
         this->clear_player_status_flag(0, 0x80);
-        this->play_speed = (2.0f) * this->action_table[this->requested_action].speed;
+        this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
-        for (i = 0; i < 12; i++) {
-            k = i * 4 + 0x3D4;
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+            k = i * 4 + 980;
             if (this->hit_targets[i] == NULL) {
                 TObjChara *p = TObjPlayer::get_player_data(i);
                 if (p == NULL) {
                     break;
                 }
-                if ((u16)p->get_entity_id() >= 0x1000) {
+                if ((u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
-                if (obj_is_hit_receivable(p) && this->find_actor_body_contact(p, (f32)((1e+04f))) != 0 &&
-                    p->select_melee_contact_body(this, (1.0f)) != 0) {
-                    f32 dmg = p->receive_physical_attack(this, (1.0f));
+                if (obj_is_hit_receivable(p) && this->find_actor_body_contact(p, 10000.0f) != 0 &&
+                    p->select_melee_contact_body(this, 1.0f) != 0) {
+                    f32 dmg = p->receive_physical_attack(this, 1.0f);
                     p->set_actor_flags(0x400);
-                    p->apply_knockback_from_attacker(this, (2.0f) * dmg);
+                    p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     if (!is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(1);
                     }
@@ -1026,27 +1028,27 @@ void TObjGrass::update_charge_attack() {
         }
         if (this->target != NULL) {
             EnemyMoveParams *prm = this->movementParameters;
-            f32 spd = (2.0f) * prm->move_speed;
+            f32 spd = 2.0f * prm->move_speed;
             f32 d2;
             f32 t;
             if (enable_v2_features == 1 && game_difficulty_selection == 3) {
-                spd *= (2.0f);
+                spd *= 2.0f;
             }
-            this->enemy_turn_toward_dest((s32)((2.0f) * (f32)prm->turn_speed));
+            this->enemy_turn_toward_dest((s32)(2.0f * (f32)prm->turn_speed));
             enemy_set_heading_velocity(spd, this, this->rotation.y);
             move_with_wall_slide(this);
             d2 = horizontal_distance_squared(&this->move_destination, &this->body_center);
-            if (this->targetId == 0xFFFF) {
+            if (this->targetId == NO_ENTITY_ID) {
                 this->lost_target_frames++;
             }
             t = spd + this->bodies->radius;
-            if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 || (1.5e+02f) < (f32)this->lost_target_frames) {
-                if (this->targetId == 0xFFFF) {
+            if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 || 150.0f < (f32)this->lost_target_frames) {
+                if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
                     this->phase = 2;
                     this->requested_action = 0;
-                    this->timer = 0x5A;
+                    this->timer = 90;
                 }
                 clear_hit_targets();
                 this->lost_target_frames = 0;
@@ -1056,38 +1058,38 @@ void TObjGrass::update_charge_attack() {
         if (this->view_detail != 0) {
             Vec w;
             Angle3 ang;
-            w.y = (0.0f);
-            w.x = (0.0f);
-            w.z = (4.0f);
+            w.y = 0.0f;
+            w.x = 0.0f;
+            w.z = 4.0f;
             push_matrix_from(identity_matrix);
             rotate_matrix_y(0, this->rotation.y);
             rotate_vector_by_matrix(0, &w, &w);
             pop_matrix();
             vec3_add_to(&this->camera_vec, &w);
-            ang.x = -(s32)((10430.38043493439) * atan2_float(this->velocity.z, newton_sqrtf(this->velocity.x * this->velocity.x)));
+            ang.x = -(s32)(RADIANS_TO_ANGLE * atan2_float(this->velocity.z, newton_sqrtf(this->velocity.x * this->velocity.x)));
             ang.y = 0;
-            ang.z = (s32)((10430.38043493439) * atan2_float(this->velocity.x, (0.0f)));
-            spawn_directional_particle(&this->camera_vec, &ang, 0x150);
+            ang.z = (s32)(RADIANS_TO_ANGLE * atan2_float(this->velocity.x, 0.0f));
+            spawn_directional_particle(&this->camera_vec, &ang, 336);
         }
         break;
     }
     case 2:
         this->clear_actor_flags(0x4000000);
         this->clear_player_status_flag(0, 0x80);
-        this->play_speed = (2.0f) * this->action_table[this->requested_action].speed;
+        this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
         this->timer--;
         if (this->timer < 0) {
             this->clear_actor_flags(0x200000);
             this->timer = 0;
-            this->targetId = 0xFFFF;
+            this->targetId = NO_ENTITY_ID;
             this->target = NULL;
         }
         break;
     }
     this->refresh_collision_body_centers();
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 
@@ -1095,7 +1097,7 @@ void TObjGrass::update_web_attack() {
     Vec v;
     Vec v2;
     Angle3 ang;
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
@@ -1103,7 +1105,7 @@ void TObjGrass::update_web_attack() {
             target = NULL;
         }
     } else {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         target = NULL;
     }
     clear_actor_flags(0x4040000);
@@ -1118,7 +1120,7 @@ void TObjGrass::update_web_attack() {
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
             d = turn_toward_direction(movementParameters->turn_speed, &v);
-            apply_actor_gravity(this, (s32 *)(0), (0.0f));
+            apply_actor_gravity(this, (s32 *)(0), 0.0f);
             if (d < grass_attack_params[1]->get_attack_angle()) {
                 phase = 1;
                 requested_action = 4;
@@ -1128,19 +1130,19 @@ void TObjGrass::update_web_attack() {
         break;
     case 1:
         play_persistent_sound(remap_sound_for_area(0x40039E07), this, &position, 0, 0);
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
         if (target != NULL) {
             s32 d;
             VecCopy(&v2, &target->body_center);
             subtract_vector(&v2, &body_center);
-            d = angle_difference_abs(rotation.y, (s32)((10430.38043493439) * atan2_float(v2.x, v2.z)));
+            d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.z)));
             if (d < grass_attack_params[1]->get_attack_angle()) {
                 VecCopy(&v2, &target->position);
                 subtract_vector(&v2, &render_vec);
-                ang.x = (s32)((10430.38043493439) * atan2_float(v2.z, newton_sqrtf(v2.x * v2.x + v2.y * v2.y)));
+                ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(v2.z, newton_sqrtf(v2.x * v2.x + v2.y * v2.y)));
                 ang.y = 0;
-                ang.z = -(s32)((10430.38043493439) * atan2_float(v2.x, v2.y));
-                spawn_directional_particle(&this->render_vec, &ang, 0xCA);
+                ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.y));
+                spawn_directional_particle(&this->render_vec, &ang, 202);
                 if (this->action_flags != 4 && !this->target->test_actor_flags(0x4000000)) {
                     if (enable_v2_features == 1 && game_difficulty_selection == 3) {
                         target->apply_movement_ailment(0);
@@ -1157,11 +1159,11 @@ void TObjGrass::update_web_attack() {
         if (this->action_flags != 4) {
             this->phase = 2;
             this->requested_action = 1;
-            this->timer = 0xF;
+            this->timer = 15;
         }
         break;
     case 2:
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
         timer--;
         if (timer < 0) {
             actorFlags &= ~0x200000;
@@ -1172,7 +1174,7 @@ void TObjGrass::update_web_attack() {
     update_collisions();
     play_persistent_sound(remap_sound_for_area(0x4003A801), this, &position, 0, 0);
     play_effect_if_v2(-0x200);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_miss_reaction() {
@@ -1189,7 +1191,7 @@ void TObjGrass::update() {
     this->clear_actor_flags((u32)(0x04040000));
     this->advance_animation();
     if (!(this->actorFlags & 0x800000)) {
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
     }
     update_collisions();
     play_persistent_sound(this->remap_sound_for_area(0x4003A801), (u8 *)this, &this->position, 0, 0);
@@ -1201,7 +1203,7 @@ void TObjGrass::update() {
         this->timer = (s16) this->resetTimer;
         this->referenceHp = (s16) this->hp;
     }
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_hit_reaction() {
@@ -1217,11 +1219,11 @@ void TObjGrass::update_hit_reaction() {
   CollisionBody *bodies;
   clear_actor_flags((u32)(0x04040000));
   advance_animation();
-  this->velocity.z = (f32) (0.0f);
-  this->velocity.x = (f32) (0.0f);
-  apply_actor_gravity(this, (s32 *)(0), (f32) (0.0f));
+  this->velocity.z = 0.0f;
+  this->velocity.x = 0.0f;
+  apply_actor_gravity(this, (s32 *)(0), 0.0f);
   update_collisions();
-  if (is_passing_frame((f32) (0.0f)))
+  if (is_passing_frame(0.0f))
   {
     play_sound_effect(remap_sound_for_area(0x4003A603), &this->position, 0, 0);
     play_effect_if_v2(-0x200);
@@ -1238,13 +1240,13 @@ void TObjGrass::update_hit_reaction() {
       this->targetId = (float) 0xFFFF;
       VecCopy(&this->move_origin, &this->body_center);
       VecCopy(&this->move_destination, &this->body_center);
-      this->charge_distance = (f32) (0.0f);
+      this->charge_distance = 0.0f;
     }
     this->referenceHp = this->hp;
   }
   play_persistent_sound(remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
   play_effect_if_v2(-0x200);
-  minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+  minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_death_reaction() {
@@ -1253,7 +1255,7 @@ void TObjGrass::run_death_reaction() {
         this->phase = 0;
         this->requested_action = 6;
         this->bodies->flags &= 0xFFFF7FFE;
-        spawn_particle_effect(&this->body_center, 0xF2);
+        spawn_particle_effect(&this->body_center, 242);
         refresh_lobby_state();
         this->send_entity_set_flags();
     }
@@ -1263,33 +1265,33 @@ void TObjGrass::update_camera_vec_by_stage(NJS_OBJECT *) {
     Vec *v;
 
     switch (grass_render_node_index) {
-    case 0x31:
+    case 49:
         v = &grass_camera_vec;
-        grass_camera_vec.x = (0.0f);
-        v->y = (0.0f);
-        v->z = (0.0f);
+        grass_camera_vec.x = 0.0f;
+        v->y = 0.0f;
+        v->z = 0.0f;
         transform_vec_by_camera(&ninja_camera, v, v);
         break;
-    case 0x32:
+    case 50:
         break;
-    case 0x34:
+    case 52:
         break;
-    case 0x35:
+    case 53:
         v = &grass_render_vec;
-        grass_render_vec.x = (0.0f);
-        v->y = (0.0f);
-        v->z = (0.0f);
+        grass_render_vec.x = 0.0f;
+        v->y = 0.0f;
+        v->z = 0.0f;
         transform_vec_by_camera(&ninja_camera, v, v);
         break;
-    case 0x3F:
+    case 63:
         break;
-    case 0x49:
+    case 73:
         break;
-    case 0xC:
+    case 12:
         v = &grass_origin_vec;
-        grass_origin_vec.x = (0.0f);
-        v->y = (0.0f);
-        v->z = (0.0f);
+        grass_origin_vec.x = 0.0f;
+        v->y = 0.0f;
+        v->z = 0.0f;
         transform_vec_by_camera(&ninja_camera, v, v);
         break;
     }
@@ -1305,27 +1307,27 @@ void TObjGrass::update_dying() {
     default:
         phase = 0;
     case 0:
-        apply_actor_gravity(this, (s32 *)(0), (0.0f));
-        if (is_passing_frame((f32)(0.0f))) {
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
+        if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
             phase = 1;
         }
         break;
     case 1:
         move_with_wall_slide(this);
-        velocity.x *= (0.5f);
-        velocity.z *= (0.5f);
-        if (is_passing_frame((f32)(23.0f))) {
+        velocity.x *= 0.5f;
+        velocity.z *= 0.5f;
+        if (is_passing_frame(23.0f)) {
             phase = 2;
-            spawn_particle_effect(&position, 0xF0);
+            spawn_particle_effect(&position, 240);
         }
         break;
     case 2:
-        if (is_passing_frame((f32)(32.0f))) {
+        if (is_passing_frame(32.0f)) {
             Vec v;
-            v.y = (0.0f);
-            v.x = (0.0f);
-            v.z = (-15.0f);
+            v.y = 0.0f;
+            v.x = 0.0f;
+            v.z = -15.0f;
             push_matrix_from(identity_matrix);
             rotate_matrix_y(0, rotation.y);
             rotate_vector_by_matrix(0, &v, &v);
@@ -1335,31 +1337,31 @@ void TObjGrass::update_dying() {
             case AREA_CAVE1:
             case AREA_CAVE2:
             case AREA_CAVE3: {
-                new TObjCGrass(v, (s32)((12.0f) + parameters[3]), 0xF0);
+                new TObjCGrass(v, (s32)(12.0f + parameters[3]), 240);
                 break;
             }
             }
             play_sound_effect(remap_sound_for_area(0x4003AB0A), &position, 0, 0);
-            spawn_dead_spot_kind1_scale15(&position, 0xA);
-            spawn_ground_effect(&position, 0x1E);
+            spawn_dead_spot_kind1_scale15(&position, 10);
+            spawn_ground_effect(&position, 30);
         }
         scale.y -= 0.01f;
         if (scale.y < 0.0f) {
             scale.y = 0.0f;
         }
-        parameters[2] -= (0.01f);
+        parameters[2] -= 0.01f;
         if (parameters[2] < (-5.0f)) {
             actorFlags |= 0x02000000;
-            parameters[2] = (-5.0f);
+            parameters[2] = -5.0f;
             queue_destruction();
         }
         break;
     }
-    if (frame < (32.0f)) {
+    if (frame < 32.0f) {
         particle_timer++;
         if (particle_timer == 4) {
             particle_timer = 0;
-            spawn_particle_effect(&origin_vec, 0xF2);
+            spawn_particle_effect(&origin_vec, 242);
         }
     }
 }
@@ -1373,7 +1375,7 @@ TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjCollidable *target) : TObjBase(p
         VecCopy(&position, &target->position);
         state = 0;
         target_id = target->get_entity_id();
-        set_params[0] = 0xB4;
+        set_params[0] = 180;
     } else {
         TObject::queue_destruction();
     }

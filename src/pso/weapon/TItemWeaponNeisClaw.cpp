@@ -28,6 +28,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/MatrixOps.h"
+#include "pso/math/AngleUnits.h"
 
 // Gi Gue bazooka (TItemWeaponGiGueBazooka), TItemWeaponNeisClaw and the fire-explosion spawners: its own
 // TU, since its 10.0f literal sits between two 4-byte pads.
@@ -42,15 +43,15 @@ TItem *TItemWeaponNeisClaw::create(u8 *item) {
 
 TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_flags(1);
-    spin_angle = -30947;
-    second_spin_angle = -7281;
+    spin_angle = -ANGLE_DEGREES(170);
+    second_spin_angle = -ANGLE_DEGREES(40);
 }
 
 TItemWeaponNeisClaw::~TItemWeaponNeisClaw() {}
 
-void TItemWeaponNeisClaw::update_attack() { add_angle_clamped(&spin_angle, 16384, 0); add_angle_clamped(&second_spin_angle, 3640, 0); }
+void TItemWeaponNeisClaw::update_attack() { add_angle_clamped(&spin_angle, ANGLE_DEGREES(90), 0); add_angle_clamped(&second_spin_angle, ANGLE_DEGREES(20), 0); }
 
-void TItemWeaponNeisClaw::update_idle() { add_angle_clamped(&spin_angle, -8192, -30947); add_angle_clamped(&second_spin_angle, -1820, -7281); }
+void TItemWeaponNeisClaw::update_idle() { add_angle_clamped(&spin_angle, -ANGLE_DEGREES(45), -ANGLE_DEGREES(170)); add_angle_clamped(&second_spin_angle, -ANGLE_DEGREES(10), -ANGLE_DEGREES(40)); }
 
 void TItemWeaponNeisClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); }
 
@@ -77,16 +78,16 @@ TItem *TItemWeaponGiGueBazooka::create(u8 *item) {
 
 TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x8000);
-    spin_angle = -0x1C71;
-    second_spin_angle = -0x1555;
-    third_spin_angle = 0x238E;
+    spin_angle = -ANGLE_DEGREES(40);
+    second_spin_angle = -ANGLE_DEGREES(30);
+    third_spin_angle = ANGLE_DEGREES(50);
 }
 
 TItemWeaponGiGueBazooka::~TItemWeaponGiGueBazooka() {}
 
-void TItemWeaponGiGueBazooka::update_attack() { add_angle_clamped(&spin_angle, -3640, 0); add_angle_clamped(&second_spin_angle, 2730, 0); add_angle_clamped(&third_spin_angle, -1820, 0); }
+void TItemWeaponGiGueBazooka::update_attack() { add_angle_clamped(&spin_angle, -ANGLE_DEGREES(20), 0); add_angle_clamped(&second_spin_angle, ANGLE_DEGREES(15), 0); add_angle_clamped(&third_spin_angle, -ANGLE_DEGREES(10), 0); }
 
-void TItemWeaponGiGueBazooka::update_idle() { add_angle_clamped(&spin_angle, 1820, 7281); add_angle_clamped(&second_spin_angle, -1820, -5461); add_angle_clamped(&third_spin_angle, 1820, 9102); }
+void TItemWeaponGiGueBazooka::update_idle() { add_angle_clamped(&spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(40)); add_angle_clamped(&second_spin_angle, -ANGLE_DEGREES(10), -ANGLE_DEGREES(30)); add_angle_clamped(&third_spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(50)); }
 
 void TItemWeaponGiGueBazooka::transform_model_node() {
     s32 player_list;

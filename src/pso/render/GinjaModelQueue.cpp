@@ -5,6 +5,7 @@
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/render/GinjaModelQueue.h"
 #include <stddef.h>
+#include "pso/system/ArrayCount.h"
 LAYOUT_ASSERT(queue_models_offset, offsetof(GinjaModelQueue, models) == 0);
 LAYOUT_ASSERT(queue_count_offset, offsetof(GinjaModelQueue, count) == 4);
 LAYOUT_ASSERT(queue_draw_offset, offsetof(GinjaModelQueue, draw) == 8);
@@ -38,8 +39,8 @@ void queue_model_draw_matrix(void* model, GinjaMatrix matrix) {
         PSMTXConcat(trans, inv, model_draw_queue_texture_matrices[model_draw_queue_state.count]);
     }
     model_draw_queue_state.models[model_draw_queue_state.count] = model;
-    if (++model_draw_queue_state.count == 10) {
-        draw_queued_models(10);
+    if (++model_draw_queue_state.count == ARRAY_COUNT(model_draw_queue_texture_matrices)) {
+        draw_queued_models(ARRAY_COUNT(model_draw_queue_texture_matrices));
         model_draw_queue_state.count = 0;
     }
 }

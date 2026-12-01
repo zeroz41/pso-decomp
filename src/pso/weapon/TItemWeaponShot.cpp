@@ -9,6 +9,7 @@
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponShot::transform_model_node() {
     s32 node;
@@ -34,7 +35,7 @@ void TItemWeaponShot::transform_model_node() {
     }
 }
 
-const s32 basic_shot_angle_table[6] = {0, 2184, -2184, 4551, -4551, 0};
+const s32 basic_shot_angle_table[6] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0};
 
 void TItemWeaponShot::emit_marker_effects() {
     Vec pos;
@@ -51,15 +52,15 @@ void TItemWeaponShot::emit_marker_effects() {
 }
 
 void TItemWeaponShot::update_idle() {
-    if (barrel_angle < 0x2000) {
-        ::add_angle_clamped(&barrel_angle, 0x2D8, 0x2000);
+    if (barrel_angle < ANGLE_DEGREES(45)) {
+        ::add_angle_clamped(&barrel_angle, ANGLE_DEGREES(4), ANGLE_DEGREES(45));
     }
     ::approach_value(&slide_offset, -0.4f, -1.2f);
 }
 
 void TItemWeaponShot::update_attack() {
     if (barrel_angle > 0) {
-        ::add_angle_clamped(&barrel_angle, -0x2000, 0);
+        ::add_angle_clamped(&barrel_angle, -ANGLE_DEGREES(45), 0);
     }
     ::approach_value(&slide_offset, 0.6f, 0.0f);
 }
@@ -69,7 +70,7 @@ TItemWeaponShot::TItemWeaponShot(TObject *parent, u8 *item) : TItemWeapon(parent
     shot_callback = create_gun_shot;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 15.0f;
-    barrel_angle = 0x2000;
+    barrel_angle = ANGLE_DEGREES(45);
     slide_offset = 0.0f;
     barrel_nodes[2] = -1;
     barrel_nodes[3] = -1;

@@ -114,7 +114,7 @@ void TObjDoorKey::render() {
 
 void TObjDoorKey::draw_active_beam() {
     if (beam_uv_scroll_last_tick != actor_frame_tick) {
-        scroll_ginja_mesh_uvs(door_key_ginja_model_table[1]->ginja_model, 0, 0x14, 0xE, 1);
+        scroll_ginja_mesh_uvs(door_key_ginja_model_table[1]->ginja_model, 0, 20, 14, 1);
         PPCSync();
         beam_uv_scroll_last_tick = actor_frame_tick;
     }
@@ -235,7 +235,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
     this->register_object_by_id();
     Vec pos = this->position;
     pos.y += 10.0f;
-    particle = spawn_continuous_particle_effect_with_flags(&pos, 0x60, 0x40);
+    particle = spawn_continuous_particle_effect_with_flags(&pos, 96, 0x40);
     this->cursor_action.set_use();
 }
 

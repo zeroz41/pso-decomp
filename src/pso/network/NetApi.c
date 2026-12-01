@@ -32,8 +32,8 @@ typedef struct RawIpv4Receive {
 
 typedef struct RawIpv6Receive {
     NetworkReceivePrefix receive;
-    u8 src[0x10];
-    u8 dst[0x10];
+    u8 src[16];
+    u8 dst[16];
 } RawIpv6Receive;
 
 LAYOUT_ASSERT(RawIpv6Receive_src_offset, offsetof(RawIpv6Receive, src) == 8);
@@ -44,7 +44,7 @@ LAYOUT_ASSERT(RawIpv6Receive_size, sizeof(RawIpv6Receive) == 0x28);
 /* The IP options tcp_connect takes (AVE-TCP at_ip_option, see TTcpSocket.cpp): family 4 or 6, then the options. */
 typedef struct NetIpOption {
     u32 family;
-    u8 opts[0xC];
+    u8 opts[12];
 } NetIpOption;
 
 
@@ -219,8 +219,8 @@ s32 raw_socket_deliver(NetPacket *pkt, u8 *src, u8 *dst, NetworkReceiveCallback 
     s.receive.socket = index | 0xC00;
     s.receive.len = pkt->total_bytes - pkt->fragments[0].length;
     s.receive.buf = NULL;
-    NetMemcpy(s.src, src, 0x10);
-    NetMemcpy(s.dst, dst, 0x10);
+    NetMemcpy(s.src, src, 16);
+    NetMemcpy(s.dst, dst, 16);
     if (cb != NULL) {
         deliver_to_receive_callback(cb, &s.receive, pkt);
     }
@@ -343,10 +343,10 @@ s16 udp_send(s32 nh, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSend
 }
 
 s16 udp_open(void *src, s32 sport, void *dst, s32 dport, NetSocketEventCallback eventCallback, NetUdpReceiveCallback cb) {
-    u8 any[0x14];
+    u8 any[20];
     s16 h;
     s16 r;
-    NetMemset(any, 0, 0x14);
+    NetMemset(any, 0, 20);
     if (cb == NULL) {
         return -2;
     }
@@ -761,7 +761,7 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     } else {
         return -2;
     }
-    NetMemset(&tmp, 0, 0x10);
+    NetMemset(&tmp, 0, 16);
     if (opt != NULL && opt->family != 0) {
         if (opt->family != addr->family) {
             return -2;
@@ -805,7 +805,7 @@ s32 tcp_bind(s32 nh, NetworkAddress *addr, u16 port) {
     if (nh & SOCKET_TAG_MASK) { return -4; }
     nh = nh & ~SOCKET_TAG_MASK;
     if (addr == NULL) {
-        NetMemset(&tmp, 0, 0x14);
+        NetMemset(&tmp, 0, 20);
         addr = &tmp;
     }
     g = &network_dispatch_state;
@@ -885,7 +885,7 @@ s16 if_get(s16 iface, void *hdr_src, s32 len, void *buf) {
     first = copy_ipv4_interface_addresses(iface, &ref, len, buf);
     if (first > 0) {
         total = first;
-        len -= first * 0x1C;
+        len -= first * 28;
     }
     second = copy_ipv6_interface_addresses(iface, &ref, len, buf);
     if (second > 0) {
@@ -951,7 +951,7 @@ s16 if_config(s16 iface, IfConfigRequest *req) {
         result = AT_IP4_IfUp(req->ipv4.addr, req->ipv4.mask, req->ipv4.broadcast, iface);
         break;
     case 6:
-        if (req->ipv6.prefix_len < 0 || req->ipv6.prefix_len > 0x80) {
+        if (req->ipv6.prefix_len < 0 || req->ipv6.prefix_len > 128) {
             result = -2;
         } else {
             result = bring_up_ipv6_interface(req->ipv6.addr, req->ipv6.prefix_len, req->ipv6.flags, iface, req->ipv6.callback);

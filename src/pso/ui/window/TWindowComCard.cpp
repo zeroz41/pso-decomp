@@ -23,6 +23,7 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 
 ComCardLayout com_card_layout_entries = {
@@ -60,12 +61,12 @@ s32 get_chain_help_mode(s32 chain_slot) { return chain_slot + 10; }
 void WindowSpritePart::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
 
-    if (help_mode == 0xE) {
+    if (help_mode == 14) {
         flags = (u16)(flags | 2);
         return;
     }
     flags = (u16)(flags & 0xFFFFFFFD);
-    if (help_mode < 0xA) {
+    if (help_mode < 10) {
         kind = 1;
     } else {
         kind = 2;
@@ -164,18 +165,18 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     t14 = (WindowTextEntry *)s[5];
     set_text_entry_string(t0, card->get_name(), 0x220);
     n = card->get_language();
-    if (n > 5) {
-        n = 5;
+    if (n > ARRAY_COUNT(com_card_status_text_table) - 1) {
+        n = ARRAY_COUNT(com_card_status_text_table) - 1;
     }
     TWindowDuelResult::set_default_status(tC, com_card_status_text_table[n]);
     n = card->get_char_class();
-    if (n > 0xC) {
-        n = 0xC;
+    if (n > 12) {
+        n = 12;
     }
     TWindowDuelResult::set_default_status(t8, get_class_name_text(n));
     n = card->get_section_id();
-    if (n > 0xA) {
-        n = 0xA;
+    if (n > 10) {
+        n = 10;
     }
     TWindowDuelResult::set_default_status(t10, get_section_id_name(n));
     if (card->is_own_card()) {

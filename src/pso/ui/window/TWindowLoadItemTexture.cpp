@@ -41,7 +41,7 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     enable_item_texture_frame(window);
     sprite = static_cast<WindowSpritePart *>(window->get_array_entry(0));
     sprite->x = 0.5f * window->target_size[0] - 32.0f - 4.0f;
-    sprite->y = 0.5f * window->target_size[1] - 32.0f - 1e+01f;
+    sprite->y = 0.5f * window->target_size[1] - 32.0f - 10.0f;
     sprite->w = 64.0f;
     sprite->h = 64.0f;
     sprite->set_sprite_uv_bounds(0.0f, 0.0f, 1.0f, 1.0f);

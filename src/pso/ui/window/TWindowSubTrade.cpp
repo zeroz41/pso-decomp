@@ -118,7 +118,7 @@ void TWindowSubTrade::run_task() {
             this->m_confirm_prompt = NULL;
         }
         if (this->m_message_window == NULL) {
-            this->m_message_window = this->open_player_message_window(this->selected_player, TWindowSubStatusDisp::get_message_10(0xD7));
+            this->m_message_window = this->open_player_message_window(this->selected_player, TWindowSubStatusDisp::get_message_10(215));
         }
         send_6xA6_modify_trade_proposal((this->selected_player));
         this->state = 6U;
@@ -142,7 +142,7 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
     TObjPlayer *player;
     TWindowSubComCardList *list;
 
-    list = (TWindowSubComCardList *)create_titled_window_menu_default(get_window_layout_position(0x5A), 4, (TWindowSubStatusDisp::get_message_10(0x1F)));
+    list = (TWindowSubComCardList *)create_titled_window_menu_default(get_window_layout_position(90), 4, (TWindowSubStatusDisp::get_message_10(31)));
     for (i = 0; i < 4; i++) {
         if (i == local_client_id) {
             continue;
@@ -164,7 +164,7 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
         }
     }
     if (list->get_entry_count() <= 0) {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(0xD2)), 7, 0);
+        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 7, 0);
     }
     list->set_flag70_bit10();
     list->set_scroll_target(224.0f, 88.0f);
@@ -179,7 +179,7 @@ TWindowMessage *TWindowSubTrade::open_player_message_window(s32 player, const ch
         text_builder_append(p->get_name());
     }
     text_builder_append(message);
-    window = TWindowMessage::create(get_window_layout_position(0x5B), trade_message_window_size, 1, this->client_id);
+    window = TWindowMessage::create(get_window_layout_position(91), trade_message_window_size, 1, this->client_id);
     window->append_line(get_shared_text_buffer(), 0x82);
     return window;
 }
@@ -191,9 +191,9 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     if (player != NULL) {
         text_builder_append(player->get_name());
     }
-    text_builder_append(TWindowSubStatusDisp::get_message_10(0xD6));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(214));
     prompt = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(0x20)), (get_shared_text_buffer()), get_window_layout_position(0x5B), 384.0f);
+    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(32)), (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
     prompt->set_choice_menu_flag70_bit10();
     return prompt;

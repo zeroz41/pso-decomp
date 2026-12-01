@@ -52,7 +52,7 @@ public:
     s32 status_count;                 // compared below status_chance before a status hit
     f32 hit_flash;                    // 1.0 on a hit, passed to the draw tint
     s32 angle_y;                      // render's rotate_matrix_y angle
-    TParticleCtrl *particle_emitter;  // create_particle_emitter(&position, 0x146)
+    TParticleCtrl *particle_emitter;  // create_particle_emitter(&position, 326)
     static const char *class_name;
     static CollisionBody collision_body_parts[1];
 };

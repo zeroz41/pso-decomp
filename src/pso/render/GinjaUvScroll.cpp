@@ -10,6 +10,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
+#include "pso/system/ArrayCount.h"
 
 s32 has_texture_scroll_entry(const GinjaDrawRecord *record, u16 id) {
     s32 found = 0;
@@ -162,7 +163,7 @@ void draw_compass_sprite(const NJS_SPRITE *sprite, s32 idx, s32 color, s32 flags
     f32 cs;
     f32 u0, v0, u1, v1;
     f32 cx, cy;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(v); i++) {
         v[i].z = 1.0f / -depth;
         v[i].color = color;
     }

@@ -31,6 +31,8 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 ChallengeModeState challenge_default_settings = {
     -1, 1.0f, -1, 0, 0x39383814, -10, -1, 0, 0, -1,
@@ -48,7 +50,7 @@ void set_challenge_split_flag() {
 }
 void challenge_set_min_clear_time(s32 v) {
     if (is_challenge_mode_active()) {
-        if (v < 0x3c || v > 0xe10) {
+        if (v < 60 || v > 3600) {
             return;
         }
         challenge4p_mode_state.min_clear_time = encode_challenge_time(v);
@@ -82,7 +84,7 @@ void challenge_set_boss_warp_disabled(s32 disabled) {
 
 
 
-char split_screen_player_name[0x20];
+char split_screen_player_name[32];
 // challenge_check_rank_time passes card unextended: it saw an int card, the definition takes u16.
 s32 record_challenge_stage_clear(s32 seed, u16 card);
 #define record_challenge_stage_clear ((s32 (*)(s32, s32))record_challenge_stage_clear)
@@ -120,7 +122,7 @@ void reset_menu_state_globals() {
         challenge4p_mode_state.retry_choice = -1;
         challenge4p_mode_state.retry_confirmed = 0;
         challenge4p_mode_state.solo_play_notice_shown = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_died); i++) {
             challenge4p_mode_state.client_died[i] = 0;
             challenge4p_mode_state.client_time_records[i] = 0;
         }
@@ -136,10 +138,10 @@ s32 challenge_get_time_record(void) {
     s32 i;
     s32 v;
     s32 best;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(arr); i++) {
         arr[i] = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_time_records); i++) {
         if (get_player_by_client_id(i) != NULL) {
             v = challenge4p_mode_state.client_time_records[i];
             if (v == 0) {
@@ -154,7 +156,7 @@ s32 challenge_get_time_record(void) {
     }
     static s32 time_limit_floor = TLobby::get_clamped_time_limit() - 1; // only card values above it count
     best = time_limit_floor;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(arr); i++) {
         if (arr[i] != 0 && best < arr[i]) {
             best = arr[i];
         }
@@ -174,7 +176,7 @@ s32 challenge_mode_active_flag;
 void store_challenge_seeds(s32 seed) {
     s32 i;
     if (is_challenge_mode_active()) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_time_records); i++) {
             if (get_player_by_client_id(i) != NULL) {
                 s32 v = encode_challenge_time(seed);
                 if (TLobby::is_value_out_of_range(seed)) {
@@ -229,7 +231,7 @@ s32 challenge_set_rank_threshold(s32 idx, s32 value, s32 arg) {
     ChallengeRankThreshold *e;
     ChallengeRankThreshold *p;
     ChallengeRankThreshold *end;
-    if (idx < 0 || idx >= 3 || value < challenge_set_min_time(-1)) {
+    if (idx < 0 || idx >= ARRAY_COUNT(challenge4p_mode_state.rank_thresholds) || value < challenge_set_min_time(-1)) {
         return 0;
     }
     if (idx == 0) {
@@ -241,8 +243,8 @@ s32 challenge_set_rank_threshold(s32 idx, s32 value, s32 arg) {
     }
     e->time = value;
     e->award_flags = arg;
-    prev = 0x7FFFFFFF;
-    end = &challenge4p_mode_state.rank_thresholds[3];
+    prev = S32_MAX;
+    end = &challenge4p_mode_state.rank_thresholds[ARRAY_COUNT(challenge4p_mode_state.rank_thresholds)];
     for (p = challenge4p_mode_state.rank_thresholds; p < end; p++) {
         s32 v = p->time;
         if (v != 0) {
@@ -275,12 +277,12 @@ s32 challenge_create_reward_item(TItemData *item, u16 slot_index) {
     return 0;
 }
 void set_challenge4p_rank_result(const char *title, s32 color) {
-    encode_obfuscated_string(challenge4p_mode_state.rank_result_title, title, 0xC);
+    encode_obfuscated_string(challenge4p_mode_state.rank_result_title, title, sizeof(challenge4p_mode_state.rank_result_title));
     challenge4p_mode_state.rank_result_color = color | 0xFF000000;
 }
 void set_split_screen_name(const char *name) {
-    strncpy(split_screen_player_name, name, 0x20);
-    split_screen_player_name[0x1F] = 0;
+    strncpy(split_screen_player_name, name, sizeof(split_screen_player_name));
+    split_screen_player_name[sizeof(split_screen_player_name) - 1] = 0;
 }
 void update_challenge_timer(s32 time) {
     if (is_challenge_mode_active()) {
@@ -320,7 +322,7 @@ void rebuild_players_for_stage(s32 stage) {
     ChallengeStageStart *tbl;
     s32 map;
     ChallengeTechniqueLevel *e;
-    if (stage < 0 || stage >= 0x10) {
+    if (stage < 0 || stage >= 16) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -447,8 +449,8 @@ s32 get_challenge_award_rank(s32 total, u16 card, s32 slot) {
     }
     record = &get_character_save_record(card)->challenge;
     rank = challenge_set_rank(record, slot);
-    e = &challenge4p_mode_state.rank_thresholds[2];
-    for (i = 2; i >= 0; i--, e--) {
+    e = &challenge4p_mode_state.rank_thresholds[ARRAY_COUNT(challenge4p_mode_state.rank_thresholds) - 1];
+    for (i = ARRAY_COUNT(challenge4p_mode_state.rank_thresholds) - 1; i >= 0; i--, e--) {
         if (e->time != 0 && e->time >= total) {
             if (e->time < lo || e->time > hi) {
                 return -4;
@@ -576,11 +578,11 @@ s32 TLobby::get_clamped_time_limit() {
     s32 valid_slot;
 
     if (!is_challenge_mode_active()) {
-        return 0x12C;
+        return 300;
     }
     valid_slot = decode_challenge_time(challenge4p_mode_state.min_clear_time);
-    if ((valid_slot < 0x3C) || (valid_slot > 0xE10)) {
-        valid_slot = 0x12C;
+    if ((valid_slot < 60) || (valid_slot > 3600)) {
+        valid_slot = 300;
     }
     return valid_slot;
 }
@@ -595,7 +597,7 @@ s32 TLobby::is_value_out_of_range(s32 seed) {
     return 0;
 }
 s32 is_challenge_time_limit_invalid(s32 limit) {
-    if ((limit < 0x3C) || (limit > 0x8C9F)) {
+    if ((limit < 60) || (limit > 0x8C9F)) {
         return 1;
     }
     return 0;
@@ -743,7 +745,7 @@ void spawn_player_tombstones2() {
     ChallengeClientRecords *r;
     const TObjTombstoneSpot *t;
     reset_tombstone_values();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++) {
         r = &challenge4p_mode_state.client_records[i];
         if (r->present != 0 && get_player_by_client_id(i) != NULL) {
             t = &r->records.tombstone_spot;
@@ -799,13 +801,13 @@ void TChallenge4P::refresh_challenge_windows() {
 
 void TChallenge4P::clear_four_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) challenge4p_mode_state.client_records[i].present = 0;
+    for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++) challenge4p_mode_state.client_records[i].present = 0;
 }
 
 void TChallenge4P::restore_challenge_from_save() {
     s32 i;
     clear_four_slots();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++) {
         if (get_player_by_client_id(i) != NULL && get_character_save_record(i) != NULL) {
             ChallengeClientRecords *r = &challenge4p_mode_state.client_records[i];
             r->present = 1;

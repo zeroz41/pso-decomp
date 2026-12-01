@@ -17,6 +17,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -48,7 +49,7 @@ void TBoss5GryphonSnarl::run_task() {
         scale += 1.0f;
         TBoss5Gryphon::apply_snarl_hit(instance, &position, inner, scale);
         outer = 10.0f + inner;
-        for (i = 0; i < 32; i++) {
+        for (i = 0; i < ARRAY_COUNT(children_20); i++) {
             angle = (i << 16) / 32;
             if (children_20[i] == NULL) {
                 children_20[i] = (TObject *)spawn_continuous_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[0], 0x2040);
@@ -79,7 +80,7 @@ void TBoss5GryphonSnarl::run_task() {
         }
         break;
     case 1:
-        for (j = 0; j < 32; j++) {
+        for (j = 0; j < ARRAY_COUNT(children_20); j++) {
             if (children_20[j] != NULL) {
                 ((TParticleCtrl *)children_20[j])->enable();
             }
@@ -97,7 +98,7 @@ void TBoss5GryphonSnarl::run_task() {
 #pragma pop
 
 TBoss5GryphonSnarl::~TBoss5GryphonSnarl() {
-    for (s32 index = 31; index >= 0; --index) {
+    for (s32 index = ARRAY_COUNT(children_a0) - 1; index >= 0; --index) {
         if (children_a0[index] != NULL) {
             children_a0[index]->queue_destruction();
             children_a0[index] = NULL;
@@ -120,7 +121,7 @@ TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(p
     state = 0;
     spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[3], 0x40);
     spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[2], 0x40);
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(children_20); i++) {
         children_20[i] = NULL;
         children_a0[i] = NULL;
     }

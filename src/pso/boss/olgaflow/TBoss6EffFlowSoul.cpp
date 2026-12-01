@@ -16,6 +16,7 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TBoss6EffFlowSoul::name = "TBoss6EffFlowSoul";
 
@@ -29,11 +30,11 @@ void TBoss6EffFlowSoul::run_task() {
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    if (player == 0xFFFF) {
+    if (player == NO_ENTITY_ID) {
         owner->copy_pos_620(&target);
     } else {
         p = get_player_by_client_id(player);
-        if (p != NULL && TBoss6PlotFalz::is_state_1f(p)) {
+        if (p != NULL && TBoss6PlotFalz::is_in_olga_flow_area(p)) {
             VecCopy(&target, &p->position);
             target.y += 10.0f;
         } else {
@@ -72,7 +73,7 @@ TBoss6EffFlowSoul::TBoss6EffFlowSoul(TObject *parent, Vec *pos, s32 player, s32 
     VecCopy(&position, pos);
     this->player = player;
     this->duration = duration;
-    if ((emitter = create_particle_emitter(&position, 0x225)) != NULL) {
+    if ((emitter = create_particle_emitter(&position, 549)) != NULL) {
         emitter->set_flags(0x40);
     }
     age = 0;

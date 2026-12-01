@@ -1,5 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -45,6 +47,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 #pragma inline_depth(1)
@@ -55,20 +58,20 @@
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { {555, -1}, {556, -1}, {537, -1}, {542, 0} };
 extern const ModelNodePositionEntry boss6_mag_capture_nodes[2] = {{3}, {-1}};
-extern const TBoss6MagTarget boss6_mag_initial_target = { 0xFFFF, 1 };
+extern const TBoss6MagTarget boss6_mag_initial_target = { NO_ENTITY_ID, 1 };
 extern const TBoss6MagMotion boss6_type2_zero_vec3_block = { 0 };
 extern const TBoss6MagMotionTrack boss6_type2_initial_state = { NULL, 0.0f, 0.0f, 0.0f, 0.06666667f, NULL, 0.0f };
-extern const s32 boss6_mag_rock_spread_angles[3] = { -0x2000, 0, 0x2000 };
+extern const s32 boss6_mag_rock_spread_angles[3] = { -ANGLE_DEGREES(45), 0, ANGLE_DEGREES(45) };
 extern const TBoss6MagRamp boss6_mag_zero_ramp = { 0.0f, 0.0f };
 CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 TBoss6MagMotionEntry boss6_type2_motion_table[5] = {
-    {0x0, 0x0, 0x36, 0.8f},
-    {0x0, 0x1, 0x31, 0.8f},
-    {0x2, 0x3, 0x3, 0.4f},
-    {0x0, 0x3, 0x32, 0.4f},
-    {0x2, 0x0, 0xc, 0.5f},
+    {0, 0, 54, 0.8f},
+    {0, 1, 49, 0.8f},
+    {2, 3, 3, 0.4f},
+    {0, 3, 50, 0.4f},
+    {2, 0, 12, 0.5f},
 };
 __declspec(section ".data") TBoss6Mag *TBoss6Mag::instance_slots[2] = {
     NULL, NULL,
@@ -110,13 +113,13 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = NULL;
-    bind_enemy_combat_stats(register_boss(0x2E), dispatch_shared_handler_b(0x2E), register_object(0x2E));
+    bind_enemy_combat_stats(register_boss(46), dispatch_shared_handler_b(46), register_object(46));
     referenceHp = hp;
     initial_hp = hp;
     register_by_id();
-    param_index = 0x55;
+    param_index = 85;
     if (index == 1) {
-        param_index = 0x56;
+        param_index = 86;
     }
     set_param(param_index);
     add_flags_2e4(params->flags);
@@ -125,10 +128,10 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     init_motion_state();
     capture = ModelNodePositionCapture::create(boss6_mag_capture_nodes, node_positions);
     copy_mag_target(&chase_target, (TBoss6MagTarget *)&boss6_mag_initial_target);
-    tuning = (f32 *)dispatch_shared_handler_a(0x2E);
+    tuning = (f32 *)dispatch_shared_handler_a(46);
     dead_duration = (s32)tuning[0];
     if ((f32)dead_duration <= 0.0f) {
-        dead_duration = 0x96;
+        dead_duration = 150;
     }
     chase_speed_scale = tuning[1];
     if (chase_speed_scale <= 0.0f) {
@@ -179,7 +182,7 @@ void TBoss6Mag::run_task() {
         TBoss6Rock::break_rocks_in_radius(&position, 10.0f);
         marker_color = 0xFF7F5126;
         if (attackable != 0) {
-            marker_color = -0x5DB4;
+            marker_color = RADAR_ENEMY_COLOR;
         }
         add_radar_scaled_marker(&position, marker_color, 1, 1, 2.0f);
         decay_glow_and_calc_hp_ratio();
@@ -270,7 +273,7 @@ f32 TBoss6Mag::receive_physical_attack(TObjChara *attacker, f32 scale) {
 
 f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision, s32 tech, s32 flags) {
     while (attackable == 0) {
-        if (payload.kind != 0x14 && TObjEneDD::query_teammate_state() == 0) {
+        if (payload.kind != 20 && TObjEneDD::query_teammate_state() == 0) {
             return 0.0f;
         }
         break;
@@ -531,8 +534,8 @@ s32 TBoss6Mag::fly_toward_target() {
             d.z *= 4.4444447f;
         }
         vec3_add_to(&position, &d);
-        rotation.y = step_angle_toward(rotation.y, t, 0x5B0);
-        rotation.x = approach_angle_limited(rotation.x, 0, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, t, ANGLE_DEGREES(8));
+        rotation.x = approach_angle_limited(rotation.x, 0, ANGLE_DEGREES(8));
         return 1;
     }
     VecCopy(&h, &d);
@@ -540,8 +543,8 @@ s32 TBoss6Mag::fly_toward_target() {
     len = vector_length(&h);
     if (!(len < 100.0f)) {
         f32 dy;
-        rotation.y = step_angle_toward(rotation.y, (s32)((10430.38043493439) * atan2_float(d.x, d.z)), 0x5B0);
-        rotation.x = approach_angle_limited(rotation.x, 0, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)), ANGLE_DEGREES(8));
+        rotation.x = approach_angle_limited(rotation.x, 0, ANGLE_DEGREES(8));
         VecCopy(&a, &position);
         a.x += 4.4444447f * sin_table_lookup(rotation.y);
         a.z += 4.4444447f * cos_table_lookup(rotation.y);
@@ -564,16 +567,16 @@ s32 TBoss6Mag::fly_toward_target() {
     }
     if (len < 10.0f) {
         s32 ang;
-        rotation.y = step_angle_toward(rotation.y, t, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, t, ANGLE_DEGREES(8));
         ang = 0x7FFF;
         if (tgt.y > position.y) {
             ang *= -1;
         }
-        rotation.x = approach_angle_limited(rotation.x, ang, 0x5B0);
+        rotation.x = approach_angle_limited(rotation.x, ang, ANGLE_DEGREES(8));
     } else {
         calc_dir_angles(&rx, &ry, &d);
-        rotation.y = step_angle_toward(rotation.y, rx, 0x5B0);
-        rotation.x = approach_angle_limited(rotation.x, ry, 0x5B0);
+        rotation.y = step_angle_toward(rotation.y, rx, ANGLE_DEGREES(8));
+        rotation.x = approach_angle_limited(rotation.x, ry, ANGLE_DEGREES(8));
     }
     compute_random_dir_vec(&r, rotation.y, rotation.x);
     r.x *= 4.4444447f;
@@ -595,7 +598,7 @@ void TBoss6Mag::turn_toward_target() {
     u16 id;
     player = NULL;
     id = chase_target.client_id;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
     }
     if (player == NULL) {
@@ -618,7 +621,7 @@ void TBoss6Mag::turn_toward_target() {
     }
     subtract_vector(&v, &position);
     turn = 0x1B4;
-    if (owner->get_state() == 0xE) {
+    if (owner->get_state() == 14) {
         turn = 0x6D0;
     }
     calc_dir_angles(&yaw, &pitch, &v);
@@ -632,7 +635,7 @@ void TBoss6Mag::apply_random_drift() {
     f32 k;
     compute_random_dir_vec(&v, rotation.y, rotation.x);
     k = 1.3333334f;
-    if (owner->get_state() == 0xE) {
+    if (owner->get_state() == 14) {
         k *= chase_speed_scale;
     }
     v.x = v.x * k;
@@ -655,9 +658,9 @@ void TBoss6Mag::spawn_falling_rocks() {
     s32 i;
     s32 ang;
     f32 r;
-    for (i = 0; i < 3; i++) {
-        ang = rotation.y + boss6_mag_rock_spread_angles[i] + (s32)(4096.0f * (0.5f - 3.0517578e-05f * (f32)rand()));
-        r = 40.0f * (3.0517578e-05f * (f32)rand()) + 80.0f;
+    for (i = 0; i < ARRAY_COUNT(boss6_mag_rock_spread_angles); i++) {
+        ang = rotation.y + boss6_mag_rock_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
+        r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 80.0f;
         p = &pts[i];
         VecCopy(p, &node_positions[0]);
         p->x = r * sin_table_lookup(ang) + p->x;
@@ -740,7 +743,7 @@ void TBoss6Mag::update_rotation_ramp() {
 }
 
 s32 TBoss6Mag::is_action_ready() {
-    if (action == 2 && chase_target.client_id != 0xFFFF && position.y <= 75.0f) {
+    if (action == 2 && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
         return 1;
     }
     return 0;
@@ -750,7 +753,7 @@ s32 TBoss6Mag::is_action_ready() {
 #pragma fp_contract on
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
-    if (chase_target.client_id != 0xFFFF) {
+    if (chase_target.client_id != NO_ENTITY_ID) {
         player = get_player_by_client_id(chase_target.client_id);
     }
     if (player == NULL) {
@@ -761,7 +764,7 @@ s32 TBoss6Mag::is_target_in_front_range() {
     a.y = 0.0f;
     Vec b = node_positions[0];
     if (0.0f == ramp.aim) {
-        if (angle_difference_abs(rotation.y, (s32)((10430.38043493439) * atan2_float(a.x - b.x, a.z - b.z))) > 0x2000) {
+        if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - b.x, a.z - b.z))) > ANGLE_DEGREES(45)) {
             return 0;
         }
     }
@@ -794,8 +797,8 @@ s32 TBoss6Mag::calc_dir_angles(s32 *yaw, s32 *pitch, Vec *dir) {
         *pitch = -0x7FFF;
         return 1;
     }
-    *yaw = (10430.38043493439) * atan2_float(v.x, v.z);
-    *pitch = (10430.38043493439) * asinf(-v.y);
+    *yaw = RADIANS_TO_ANGLE * atan2_float(v.x, v.z);
+    *pitch = RADIANS_TO_ANGLE * asinf(-v.y);
     return 1;
 }
 
@@ -944,7 +947,7 @@ s32 TBoss6Mag::step_angle_toward(s32 from, s32 to, s32 turn) {
 
 void TBoss6Mag::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;
     }
 }
@@ -955,7 +958,7 @@ void TBoss6Mag::update_all_parts() {
     do {
         destroy_part_object(i);
         i += 1;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(emitters));
 }
 
 void TBoss6Mag::update_state_effects() {
@@ -984,14 +987,14 @@ void TBoss6Mag::update_state_effects() {
         break;
     }
     if (!(frame_counter & 0x1F) && owner->is_active()) {
-        spawn_particle_effect_with_flags(&position, 0x224, 0x2040);
+        spawn_particle_effect_with_flags(&position, 548, 0x2040);
     }
 }
 
 void TBoss6Mag::update_effect_positions() {
     s32 i;
     const TBoss6MagEmitter *table = TBoss6Mag::effect_emitter_id_table;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Mag::effect_emitter_id_table); i++) {
         Vec pos = position;
         const TBoss6MagEmitter *entry = &table[i];
         if (emitters[i] != NULL) {

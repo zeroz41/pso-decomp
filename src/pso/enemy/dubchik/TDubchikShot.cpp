@@ -14,6 +14,8 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen, which emits the
 // functions in reverse definition order.
@@ -31,9 +33,9 @@ TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) :
     this->source = source;
     Angle3 rotation;
     rotation.x = 0;
-    rotation.y = angle + 0x4000;
-    rotation.z = 0x4000;
-    particle = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &rotation, 0x6D, 2);
+    rotation.y = angle + ANGLE_DEGREES(90);
+    rotation.z = ANGLE_DEGREES(90);
+    particle = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &rotation, 109, 2);
     frame = 0;
     this->power = power;
 }
@@ -63,7 +65,7 @@ void TDubchikShot::run_task() {
         queue_destruction();
         return;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
         try_hit_target(player);
     }
@@ -74,7 +76,7 @@ void TDubchikShot::try_hit_target(TObjPlayer *player) {
         DirectAttackPayload hit = {0, 0.0f};
         hit.power = power;
         player->receive_direct_attack(source, hit, 0, -1, -1);
-        spawn_particle_effect(&player->body_center, 0xFB);
+        spawn_particle_effect(&player->body_center, 251);
         queue_destruction();
     }
 }

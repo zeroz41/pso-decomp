@@ -30,7 +30,7 @@ void TItemWeaponTsumikiri::emit_marker_effects() {
     s32 charge;
     if (is_mode_two_and_ready()) {
         charge = owner->get_photon_blast_charge();
-        if (charge >= 0x14) {
+        if (charge >= 20) {
             send_activate_effect(charge);
             return;
         }
@@ -44,7 +44,7 @@ TItemWeaponTsumikiri::~TItemWeaponTsumikiri() {}
 
 TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
-    if (get_item_group() == 0x3D) {
+    if (get_item_group() == 61) {
         effect_radius = 70.0f;
         set_weapon_flags(0x100000);
     } else {

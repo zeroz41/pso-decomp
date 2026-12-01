@@ -35,9 +35,9 @@ struct QuestDownloadDisplayPrefix { u8 text[12]; };
 
 // Text scratch used synchronously as bytes, character codes, or item IDs.
 union QuestDownloadTextBuffer {
-    u8 bytes[0x404];
-    u16 words[0x202];
-    s32 ids[0x101];
+    u8 bytes[1028];
+    u16 words[514];
+    s32 ids[257];
 };
 
 extern "C" {

@@ -23,6 +23,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/system/ArrayCount.h"
 
 // The model node each joint index breaks off.
 static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
@@ -137,7 +138,7 @@ TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index
     BarbaRayBreakupPiece *piece;
     Vec *vel;
     s32 i;
-    if (index >= 0 && (u32)index < 6) {
+    if (index >= 0 && (u32)index < ARRAY_COUNT(joint_breakup_nodes)) {
         node = joint_breakup_nodes[index];
     } else {
         node = -1;
@@ -170,13 +171,13 @@ TBoss7JointBreakUp::~TBoss7JointBreakUp() {
 void TBoss7JointBreakUp::run_task() {
     s32 i;
     age++;
-    if (age >= 0xA0) {
+    if (age >= 160) {
         queue_destruction();
         return;
     }
     for (i = 0; i < count; i++) {
         if (pieces[i].update() != 0 && i % 2 == 0) {
-            spawn_particle_effect(&pieces[i].position, 0x200);
+            spawn_particle_effect(&pieces[i].position, 512);
         }
     }
 }
@@ -206,10 +207,10 @@ void TBoss7JointBreakUp::render() {
             model_render_flags = saved_model_render_flags | 0x8810;
             color.a = piece->opacity;
             set_constant_material(&color);
-            set_chunk_material_override_pair(0xFF00, 0x800);
+            set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
             set_chunk_blend(0x2500);
             draw_chunk_model(node->model);
-            set_chunk_material_override_pair(0xFF00, 0);
+            set_chunk_material_override_pair(NJD_FST_MASK, 0);
             model_render_flags = saved_model_render_flags;
             break;
         }
@@ -257,13 +258,13 @@ TBoss7BodyBreakUp::~TBoss7BodyBreakUp() {
 void TBoss7BodyBreakUp::run_task() {
     s32 i;
     age++;
-    if (age >= 0xA0) {
+    if (age >= 160) {
         queue_destruction();
         return;
     }
     for (i = 0; i < count; i++) {
         if (pieces[i].update() != 0 && i % 2 == 0) {
-            spawn_particle_effect(&pieces[i].position, 0x200);
+            spawn_particle_effect(&pieces[i].position, 512);
         }
     }
 }
@@ -295,10 +296,10 @@ void TBoss7BodyBreakUp::render() {
             model_render_flags = saved_model_render_flags | 0x8810;
             color.a = piece->opacity;
             set_constant_material(&color);
-            set_chunk_material_override_pair(0xFF00, 0x800);
+            set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
             set_chunk_blend(0x2500);
             draw_chunk_model(node->model);
-            set_chunk_material_override_pair(0xFF00, 0);
+            set_chunk_material_override_pair(NJD_FST_MASK, 0);
             model_render_flags = saved_model_render_flags;
             break;
         }

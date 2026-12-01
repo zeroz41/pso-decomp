@@ -13,6 +13,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_fe_obj_o_capsule01_model_names[2] = { "fe_obj_o_capsule01.gj", NULL };
 const char *bm_fe_obj_o_capsule01_motion_names[1] = { NULL };
@@ -97,5 +98,5 @@ TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data)
 }
 
 void TOCapsuleAncient01::animate() {
-    spin_angle = spin_angle + 0x222;
+    spin_angle = spin_angle + ANGLE_DEGREES(3);
 }

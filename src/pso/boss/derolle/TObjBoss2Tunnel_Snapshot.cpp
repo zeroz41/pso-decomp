@@ -62,6 +62,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
+#include "pso/system/ArrayCount.h"
 
 static s16 debug_chunk_a_strips[59] = {
     0x2517, 0x0006, 0xB2B2, 0xFFB2, 0x7F7F, 0xFF7F, 0xFFFF, 0x0BFF, 0x0040, 0x0030, 0x0006, 0xFFFA,
@@ -457,7 +458,7 @@ void AccelerationCurve::init(f32 accel, f32 decel, f32 dist, f32 peak) {
     }
     this->decel = decel;
     if (this->decel >= 0.0f) {
-        this->decel = (-0.1f);
+        this->decel = -0.1f;
     }
     sq = peak * peak;
     this->dist = dist;
@@ -670,7 +671,7 @@ void draw_snapshot_capture_overlay(void) {
     ProjectedVertex v[4];
     s32 i;
     set_default_alpha_blend();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(v); i++) {
         v[i].z = 0.25f;
         v[i].color = 0x8F000000;
     }
@@ -862,12 +863,12 @@ s32 take_snapshot(void) {
         sum = (u32 *)p;
         snap = (ScreenSnapshot *)p;
         *sum = 0;
-        frame->snapshot.width = 0x100;
-        frame->snapshot.height = 0xC0;
+        frame->snapshot.width = 256;
+        frame->snapshot.height = 192;
         p += 8;
         move_data((p), get_capture_texture_pixels(), sizeof(snap->pixels));
         p += sizeof(snap->pixels);
-        *p++ = 0x18;
+        *p++ = 24;
         *p++ = 2;
         countp = (u16 *)p;
         p += 2;
@@ -902,7 +903,7 @@ s32 take_snapshot(void) {
         memset(&card, 0, sizeof(card));
         strcpy(card.filename, episode_i_and_ii_card_filename.game_name);
         strcpy(card.title, snapshot_card_title);
-        memcpy(card.key, snapshot_card_icon, 0x10);
+        memcpy(card.key, snapshot_card_icon, sizeof(card.key));
         set_card_banner_and_icon(&card, 4);
         card.pad_4c = 1;
         card.pad_4e = 1;
@@ -920,7 +921,7 @@ s32 take_snapshot(void) {
         cmd.sound_id = 0x52B20;
         send_6xB2_play_sound(&cmd);
         if (memcard_check_snapshot(0, NULL) != 0) {
-            if (write_card_file(1, snapshot_card_filename, frame->save_image, 0xF) == 0) {
+            if (write_card_file(1, snapshot_card_filename, frame->save_image, 15) == 0) {
                 t = 0.0f;
                 graph = TDLGraph::create();
                 if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -1035,7 +1036,7 @@ s32 memcard_check_snapshot(s32 for_save, s32 *error) {
         }
         return 0;
     }
-    if (TAdPlayerLoadGC::query_memcard_capacity(1, 0) < 0xF) {
+    if (TAdPlayerLoadGC::query_memcard_capacity(1, 0) < 15) {
         if (error != NULL) {
             *error = -1;
         }
@@ -1059,7 +1060,7 @@ void load_data_buffers(void) {
     buf = static_cast<ScreenSnapshot *>(xmalloc(sizeof(ScreenSnapshot)));
     boss2_tunnel_snapshot_buffer = buf;
     if (buf != NULL) {
-        memset(buf, 0, 0x1818C);
+        memset(buf, 0, sizeof(*buf));
     }
     size = get_resource_file_size(screen_binary_filename);
     if (size <= (s32)sizeof(ScreenSnapshot)) {
@@ -1124,10 +1125,10 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
         return 0;
     }
     memset(TObjBoss2Tunnel::snapshot_buffer, 0, 4);
-    memset(&c, 0, 0x60);
+    memset(&c, 0, sizeof(c));
     strcpy(c.filename, episode_i_and_ii_card_filename.game_name);
     strcpy(c.title, snapshot_card_title);
-    memcpy(c.key, snapshot_card_icon, 0x10);
+    memcpy(c.key, snapshot_card_icon, sizeof(c.key));
     set_card_banner_and_icon(&c, 4);
     c.pad_4c = 1;
     checksum = &boss2_tunnel_snapshot_buffer->checksum;
@@ -1140,7 +1141,7 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
     c.size = sizeof(ScreenSnapshot);
     TAdPlayerLoadGC::build_save_file_image(TObjBoss2Tunnel::snapshot_buffer, &c);
     release_card_banner_and_icon(&c);
-    if (write_card_file(1, snapshot_card_filename, TObjBoss2Tunnel::snapshot_buffer, 0xF) != 0) {
+    if (write_card_file(1, snapshot_card_filename, TObjBoss2Tunnel::snapshot_buffer, 15) != 0) {
         return 0;
     }
     memcard_access_active = 1;
@@ -1220,13 +1221,13 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
         switch (message) {
         case -2:
         case -9:
-            win->append_line(get_localized_text_entry(0x24, 3), 3);
+            win->append_line(get_localized_text_entry(36, 3), 3);
             break;
         case -4:
-            win->append_line(get_localized_text_entry(0x24, 0xD), 3);
+            win->append_line(get_localized_text_entry(36, 13), 3);
             break;
         default:
-            win->append_line(get_localized_text_entry(0x24, 0xC), 3);
+            win->append_line(get_localized_text_entry(36, 12), 3);
             break;
         }
         win->set_depth(36900.0f);
@@ -1277,7 +1278,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     s32 frames;
     win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, (u32)1, 4);
     if (win != NULL) {
-        win->append_line(get_localized_text_entry(0x24, 0xB), 3);
+        win->append_line(get_localized_text_entry(36, 11), 3);
         win->set_depth(36900.0f);
     }
     win->complete_reveal();
@@ -1305,14 +1306,14 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
         }
         begin_effect_render();
         if (graph != NULL) {
-            TDLGraph::update_graph(frames, 0x78);
+            TDLGraph::update_graph(frames, 120);
             graph->run_task();
             graph->render();
         }
         win->render();
         end_effect_render();
         if (frames >= 6.0) {
-            if (test_pressed_buttons_packed(pad, 2) || frames >= 0x78) {
+            if (test_pressed_buttons_packed(pad, 2) || frames >= 120) {
                 result = 0;
                 break;
             }

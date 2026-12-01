@@ -45,7 +45,7 @@ public:
     s32 is_alive();
     s32 is_active();
     s32 is_valid_target();
-    u16 entity_id;  // the object table id, 0xFFFF while unregistered
+    u16 entity_id;  // the object table id, NO_ENTITY_ID while unregistered
     s16 visibility; // update_object_view_visibility: 0 culled, 1 visible, 2 near
     s32 pad_20;
     NJS_TEXLIST *texlist;  // its texture list, made current before it draws
@@ -67,10 +67,6 @@ public:
     s32 set_params[3];  // the set entry's params 4-6
 };
 
-// The entity id pools: ids below 0x1000 are players and the like,
-// 0x1000-0x3FFF enemies, 0x4000 and up objects. A floor's set files take the
-// first ids of the enemy and object pools (advance_*_id_counter); ids handed
-// out later wrap around to just after them.
 u16 alloc_player_ids(s32 count);
 u16 alloc_enemy_ids(s32 count);
 u16 alloc_object_ids(s32 count);

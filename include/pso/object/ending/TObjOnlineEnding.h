@@ -20,7 +20,7 @@ struct OnlineEndingPlayerPlacement {
 struct OnlineEndingPlayer {
     s32 active;
     u16 id;
-    char name[0x12];
+    char name[18];
     const Vec *position;
     s32 yaw;
     f32 scale;

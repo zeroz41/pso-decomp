@@ -1,6 +1,7 @@
 #include <string.h>
 #include "pso/system/MiddlewareInterruptLock.h"
 #include "pso/audio/SjMemoryBuffer.h"
+#include "pso/system/ArrayCount.h"
 extern "C" {
 extern SjMemoryBuffer sj_memory_buffer_pool[32];
 extern s32 sj_memory_buffer_init_count;
@@ -151,7 +152,7 @@ const u8* sj_memory_buffer_get_uuid(SjMemoryBuffer* sj_memory_buffer) {
 
 void sj_memory_buffer_destroy(SjMemoryBuffer* sj_memory_buffer) {
     if (sj_memory_buffer != NULL) {
-        memset(sj_memory_buffer, 0, 0x24);
+        memset(sj_memory_buffer, 0, sizeof(*sj_memory_buffer));
         sj_memory_buffer->in_use = 0;
     }
 }
@@ -161,12 +162,12 @@ void sj_memory_buffer_destroy(SjMemoryBuffer* sj_memory_buffer) {
 SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
     s32 i;
     SjMemoryBuffer *s;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(sj_memory_buffer_pool); i++) {
         if (((SjMemoryBuffer *)&sj_memory_buffer_pool)[i].in_use == 0) {
             break;
         }
     }
-    if (i == 32) {
+    if (i == ARRAY_COUNT(sj_memory_buffer_pool)) {
         return NULL;
     }
     s = &((SjMemoryBuffer *)&sj_memory_buffer_pool)[i];
@@ -188,13 +189,13 @@ void sj_memory_buffer_shutdown(void) {
     ref_count = sj_memory_buffer_init_count - 1;
     sj_memory_buffer_init_count = ref_count;
     if (ref_count == 0) {
-        memset(&sj_memory_buffer_pool, 0, 0x480);
+        memset(&sj_memory_buffer_pool, 0, sizeof(sj_memory_buffer_pool));
     }
 }
 
 void sj_memory_buffer_init(void) {
     if ((s32) sj_memory_buffer_init_count == 0) {
-        memset(sj_memory_buffer_pool, 0, 0x480);
+        memset(sj_memory_buffer_pool, 0, sizeof(sj_memory_buffer_pool));
     }
     sj_memory_buffer_init_count += 1;
 }

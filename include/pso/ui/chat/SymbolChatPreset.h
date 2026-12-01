@@ -8,7 +8,7 @@
 
 struct SymbolChatPreset {
     u32 flags;
-    char name[0x17];
+    char name[23];
     SymbolChatPayload payload;
 
     void set_entry_name(const char *text);

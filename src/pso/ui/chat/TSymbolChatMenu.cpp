@@ -34,7 +34,7 @@ TSymbolChatMenu::TSymbolChatMenu(TObject *parent) : TObject(parent) {
     s32 i;
     u8 *text;
     SymbolChatPreset *symbol_chat_preset;
-    preset_list = (TWindowSubComCardList *)create_window_menu_default(&preset_list_pos, 0xC);
+    preset_list = (TWindowSubComCardList *)create_window_menu_default(&preset_list_pos, 12);
     i = 0;
     do {
         symbol_chat_preset = get_symbol_chat_preset(i);
@@ -45,7 +45,7 @@ TSymbolChatMenu::TSymbolChatMenu(TObject *parent) : TObject(parent) {
             add_gray_text_entry(preset_list, (const char *)text, 0x46, i);
         }
         i += 1;
-    } while (i < 0xC);
+    } while (i < 12);
     preset_list->set_flag70_bit10();
     preset_list->set_scroll_target(220.0f, 120.0f);
     preset_list->align_menu_entry_positions();

@@ -5,6 +5,7 @@
 #include "pso/system/CvFs.h"
 #include "pso/system/movie/CvFsErrorBridge.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern s8 fs_default_device_name[];
@@ -74,7 +75,7 @@ inline char *cvfs_get_default_device(char *dev) {
 inline CvFsDeviceInterface *cvfs_lookup_device(char *name) {
     u32 i;
     s32 len = strlen(name);
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++) {
         if (strncmp(name, cvfs_entry_table[i].name, len) == 0) {
             return cvfs_entry_table[i].device;
         }
@@ -126,13 +127,13 @@ inline CvFsDeviceInterface *cvfs_get_device(char *dev, char *file, char *path) {
 inline void *cvfs_alloc_handle(void) {
     s32 i;
     CvFsHandle *h;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(si_type_info_table); i++) {
         if (si_type_info_table[i].fd == NULL) {
             break;
         }
     }
     h = &si_type_info_table[i];
-    if (i == 40) {
+    if (i == ARRAY_COUNT(si_type_info_table)) {
         h = NULL;
     }
     return h;
@@ -150,11 +151,11 @@ void cvFsInit(void) {
     s32 i;
 
     if (cvfs_init_count++ == 0) {
-        for (h = si_type_info_table, i = 0; i < 40; i++, h++) {
+        for (h = si_type_info_table, i = 0; i < ARRAY_COUNT(si_type_info_table); i++, h++) {
             h->vtbl = NULL;
             h->fd = NULL;
         }
-        for (i = 0; i < 32; i++) {
+        for (i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++) {
             cvfs_entry_table[i].name[0] = 0;
         }
         memset(fs_default_device_name, 0, 9);
@@ -439,7 +440,7 @@ extern "C" {
 void exec_device_servers(void) {
     s32 i;
     TLobbyEntry *p;
-    for (i = 0; i < 0x20; i++) {
+    for (i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++) {
         p = &cvfs_entry_table[i];
         if (p->device != NULL && p->device->exec_server != 0) {
             p->device->exec_server();
@@ -660,7 +661,7 @@ void cvFsDelDev(char *dev) {
 inline CvFsDeviceInterface *cvfs_find_device_if(char *s, s32 len) {
     TLobbyEntry *p;
     u32 i;
-    for (p = cvfs_entry_table, i = 0; i < 32; i++, p++) {
+    for (p = cvfs_entry_table, i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++, p++) {
         if (strncmp(s, p->name, len) == 0) {
             return cvfs_entry_table[i].device;
         }
@@ -673,12 +674,12 @@ inline CvFsDeviceInterface *cvfs_add_device(char *name, CvFsDeviceInterface *dev
     if (cvfs_find_device_if(name, strlen(name)) != 0) {
         return dev;
     }
-    for (k = 0; k < 32; k++) {
+    for (k = 0; k < ARRAY_COUNT(cvfs_entry_table); k++) {
         if (cvfs_entry_table[k].name[0] == 0) {
             break;
         }
     }
-    if (k == 32) {
+    if (k == ARRAY_COUNT(cvfs_entry_table)) {
         return NULL;
     }
     cvfs_entry_table[k].device = dev;
@@ -734,7 +735,7 @@ void cvFsFinish(void) {
             h->vtbl = NULL;
             h->fd = NULL;
         }
-        for (i = 0; i < 32; i++) {
+        for (i = 0; i < ARRAY_COUNT(cvfs_entry_table); i++) {
             cvfs_entry_table[i].name[0] = 0;
         }
         memset(fs_default_device_name, 0, 9);

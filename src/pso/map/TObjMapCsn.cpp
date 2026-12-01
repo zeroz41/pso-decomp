@@ -10,6 +10,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TMapCsnCtrl::class_name = "TMapCsnCtrl";
 
@@ -88,7 +89,7 @@ s32 TObjMapCsn::build_box_triangles() {
     push_matrix_from(identity_matrix);
     translate_matrix_vec3(0, (u8 *)&position);
     rotate_matrix_y(0, rotation.y);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(corners); i++) {
         matrix_mult_vec(0, &corners[i], &collision_vertices[i]);
     }
     p1 = &v1;

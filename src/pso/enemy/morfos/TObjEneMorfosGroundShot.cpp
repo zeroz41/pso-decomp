@@ -18,6 +18,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -92,12 +93,12 @@ TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TO
     distance = 0.0f;
     owner_id = owner->get_entity_id();
     a.x = 0;
-    a.y = angle - 0x4000;
-    a.z = 0x4000;
+    a.y = angle - ANGLE_DEGREES(90);
+    a.z = ANGLE_DEGREES(90);
     vel.x = morfos_projectile_speed * sin_table_lookup(angle);
     vel.y = 0.0f;
     vel.z = morfos_projectile_speed * cos_table_lookup(angle);
-    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 0x213, 2);
+    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 531, 2);
     VecCopy(&ground_pos, &pos);
     snap_to_ground(&ground_pos);
     ground_timer = 0;

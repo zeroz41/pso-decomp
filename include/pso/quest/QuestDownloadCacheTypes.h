@@ -16,7 +16,7 @@ struct QuestDownloadCachePage {
     s32 pageIndex;
     s32 state;
     QuestDownloadCachePage *next;
-    u8 bytes[0x400];
+    u8 bytes[1024];
 };
 
 // The 128 slot records precede the ten file pages in quest_download_slot_table.

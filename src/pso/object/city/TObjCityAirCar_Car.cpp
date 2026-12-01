@@ -34,6 +34,8 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 // Deferred TU: code is generated last-defined-first, so the functions are written in
@@ -76,7 +78,7 @@ void measure_traffic_path_lengths(void) {
   NJS_MOTION *m;
   s32 i;
   s32 j;
-  for (i = 0; i < 5; i++)
+  for (i = 0; i < ARRAY_COUNT(city_traffic_path_motion_index_table); i++)
   {
     m = get_city_common_motion(city_traffic_path_motion_index_table[i]);
     f32 frame;
@@ -106,7 +108,7 @@ void measure_traffic_path_lengths(void) {
   if (city_air_car_model_resource != 0)
   {
     city_air_car_model_handle = get_city_season_texlist(2);
-    for (j = 0; j < 5; j++)
+    for (j = 0; j < ARRAY_COUNT(city_traffic_car_chunk_index_table); j++)
     {
       air_car_buffer_pair_table[j] = new StripBufferPair(city_air_car_model_resource->models[city_traffic_car_chunk_index_table[j]].model, 1);
     }
@@ -152,8 +154,8 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
     m_name = TObjCityAirCar_Ctrl::class_name;
     pad_1C = 0;
     pad_20 = 0.0f;
-    rare_car_counter = 0x14;
-    for (i = 0; i < 5; i++) {
+    rare_car_counter = 20;
+    for (i = 0; i < ARRAY_COUNT(lanes); i++) {
         lane = &lanes[i];
         lane->timer = 0;
         lane->count = 0;
@@ -179,7 +181,7 @@ void TObjCityAirCar_Ctrl::run_task() {
     s32 type;
     f32 speed;
     TObjCityAirCar_Car *last;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(lanes); i++) {
         r = &lanes[i];
         count = r->count;
         timer = r->timer;
@@ -196,9 +198,9 @@ void TObjCityAirCar_Ctrl::run_task() {
         if (count < 2 && --timer <= 0) {
             timer = random_range(180.0f, 900.0f);
             if (i == 0 || i == 1) {
-                type = floor_to_float(5.0f * (3.0517578e-5f * rand()));
+                type = floor_to_float(5.0f * ((1.0f / 32768.0f) * rand()));
             } else {
-                type = (s32)floor_to_float(4.0f * (3.0517578e-5f * rand())) + 1;
+                type = (s32)floor_to_float(4.0f * ((1.0f / 32768.0f) * rand())) + 1;
             }
             if (i == 1 || i == 2) {
                 rare_car_counter++;
@@ -267,30 +269,30 @@ s32 TObjCityAirCar_Car::update_path_motion() {
     position.x *= 0.5f;
     position.y *= 0.5f;
     position.z *= 0.5f;
-    ang = 10430.38043493439 * atan2_float(b.x - a.x, b.z - a.z);
+    ang = RADIANS_TO_ANGLE * atan2_float(b.x - a.x, b.z - a.z);
     d = angle_diff_s16(rotation.y, ang);
     rotation.y = ang;
     p = rotation.z;
     r = rotation.x;
-    if (d > 0x30) {
+    if (d > 48) {
         if (r > 0) {
             r = 0;
         }
-        r -= 0x40;
-        if (r < -0x200) {
-            r = -0x200;
+        r -= 64;
+        if (r < -512) {
+            r = -512;
         }
         p += r;
         if (p < -0x3800) {
             p = -0x3800;
         }
-    } else if (d < -0x30) {
+    } else if (d < -48) {
         if (r < 0) {
             r = 0;
         }
-        r += 0x40;
-        if (r > 0x200) {
-            r = 0x200;
+        r += 64;
+        if (r > 512) {
+            r = 512;
         }
         p += r;
         if (p > 0x3800) {
@@ -298,10 +300,10 @@ s32 TObjCityAirCar_Car::update_path_motion() {
         }
     } else {
         r = 0;
-        if (p > 0x100) {
-            p -= 0x100;
-        } else if (p < -0x100) {
-            p += 0x100;
+        if (p > 256) {
+            p -= 256;
+        } else if (p < -256) {
+            p += 256;
         } else {
             p = 0;
         }
@@ -328,16 +330,16 @@ void TObjCityAirCar_Car::run_task() {
         }
     }
     if (city_air_car_model_resource != 0) {
-        uv_scroll -= 0xA;
+        uv_scroll -= 10;
         if (uv_scroll < 0) {
-            uv_scroll += 0x100;
+            uv_scroll += 256;
         }
         light_blink++;
-        if (light_blink >= 0x28) {
+        if (light_blink >= 40) {
             light_blink = 0;
         }
         if (light == 0) {
-            light = spawn_continuous_particle_effect_with_flags(&position, 0x8A, 0x40);
+            light = spawn_continuous_particle_effect_with_flags(&position, 138, 0x40);
         }
         if (light != 0) {
             if (model_type == 0) {
@@ -373,7 +375,7 @@ void TObjCityAirCar_Car::render() {
         if (city_air_car_model_resource != NULL) {
             texture_entries = city_air_car_model_handle->textures;
             texture_index = texture_entries[2].global_index;
-            if (light_blink >= 0x14) {
+            if (light_blink >= 20) {
                 texture_entries[2].global_index = texture_entries[0].global_index;
             }
             set_texture_list(city_air_car_model_handle);

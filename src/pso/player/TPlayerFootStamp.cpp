@@ -24,6 +24,7 @@
 #include "pso/render/TextureState.h"
 #include "pso/effect/particle/ParticleStrip.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 // Per player class (in the order of the switch below): the footprint's
 // length, width and offset along the facing, before the height scaling.
@@ -214,7 +215,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
         position.y += 0.5f * ((1.0f / 32768.0f) * rand()) + 0.5f;
         if (this->side != 0) {
             if (this->side == 1) {
-                angle += 0x8000;
+                angle += ANGLE_DEGREES(180);
             } else {
                 queue_destruction();
                 return;
@@ -230,7 +231,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
         dir[1].y = 1.0f;
         dir[1].z = 0.0f;
         direction_to_rotation_yx(&ground->contact->normal, &yaw, &pitch);
-        if (pitch < 0x2000 || pitch > 0x6000) {
+        if (pitch < ANGLE_DEGREES(45) || pitch > ANGLE_DEGREES(135)) {
             queue_destruction();
             return;
         }
@@ -283,8 +284,8 @@ void TPlayerFootStamp::run_task() {
     f32 bz = position.z;
     v = verts;
     for (i = 0; i < 4; i++) {
-        if (timer < 0x40) {
-            v->color = color - ((0x40 - timer) << 26);
+        if (timer < 64) {
+            v->color = color - ((64 - timer) << 26);
         }
         v->x = bx + corners[i].x;
         v->y = by + corners[i].y;

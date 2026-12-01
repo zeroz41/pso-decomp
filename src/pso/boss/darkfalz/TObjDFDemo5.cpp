@@ -19,6 +19,8 @@
 #include "pso/system/vector.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
+#include "pso/system/ArrayCount.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 // Built with deferred code generation: functions come out in reverse order
@@ -28,10 +30,10 @@
 
 
 const char *TObjDFDemo5::name = "TObjDFDemo5";
-ModelNodePositionEntry df_demo5_emitter_node_entries[3] = {{0x38}, {0x39}, {-1}};
+ModelNodePositionEntry df_demo5_emitter_node_entries[3] = {{56}, {57}, {-1}};
 ModelNodePositionEntry df_demo5_tail_node_entries[2] = {{0}, {-1}};
 // The motions of the three body models.
-s32 df_demo5_part_motion_ids[3] = {0x24, 0x54, 0x55};
+s32 df_demo5_part_motion_ids[3] = {36, 84, 85};
 
 TObjDFDemo5 *TObjDFDemo5::create(TObject *parent, const Vec *position, s32 angle) {
     return new TObjDFDemo5(parent, position, angle);
@@ -45,7 +47,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type3_model_ids); i++) {
         id = boss4_type3_model_ids[i];
         parts[i].model = get_bml_model(res, id);
         parts[i].texlist = get_bml_texlist(res, id);
@@ -53,9 +55,9 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     }
     parts[3].model = get_bml_model(res, 1);
     parts[3].texlist = get_bml_texlist(res, 1);
-    parts[3].motion = get_bml_motion(res, 0x23);
+    parts[3].motion = get_bml_motion(res, 35);
     frame = -0.5f;
-    for (s32 j = 0; j < 5; j++) {
+    for (s32 j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
     activate_camera_mode(5);
@@ -63,7 +65,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
         CameraPlayback playback = {0, 4, 0, 0.0f, 0.5f};
         Angle3 angles = {0, this->angle, 0};
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
-        playback.play(0x416C);
+        playback.play(ANGLE_DEGREES(92));
     }
     node_list0 = ModelNodePositionCapture::create(df_demo5_emitter_node_entries, emitter_positions);
     node_list1 = ModelNodePositionCapture::create(df_demo5_tail_node_entries, &tail_position);
@@ -81,7 +83,7 @@ TObjDFDemo5::~TObjDFDemo5() {
         ModelNodePositionCapture::destroy(node_list1);
         node_list1 = NULL;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -94,14 +96,14 @@ TObjDFDemo5::~TObjDFDemo5() {
 
 void TObjDFDemo5::run_task() {
     update_particle_emitters();
-    if (timer == 0x8C) {
+    if (timer == 140) {
         play_cue_stream_file("dfdeath.adx");
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
     if ((frame += 0.5f) > 149.0f) {
         frame = 149.0f;
     }
-    if (++timer >= 0x12C) {
+    if (++timer >= 300) {
         queue_destruction();
     }
 }
@@ -117,11 +119,11 @@ void TObjDFDemo5::draw_fading_motion() {
     s32 t;
     alpha = 1.0f;
     t = timer;
-    if (t >= 0xF0) {
+    if (t >= 240) {
         return;
     }
-    if (t > 0xA0) {
-        alpha = (f32)(0xF0 - t) / 80.0f;
+    if (t > 160) {
+        alpha = (f32)(240 - t) / 80.0f;
     }
     if (alpha < 1.0f) {
         begin_alpha_blend(alpha);
@@ -147,7 +149,7 @@ void TObjDFDemo5::draw_fading_motion() {
 }
 
 void TObjDFDemo5::release_subobjects() {
-    if (timer >= 0xB4) {
+    if (timer >= 180) {
         begin_alpha_blend(0.99f);
         push_matrix();
         set_motion_packed_rotation();
@@ -166,26 +168,26 @@ void TObjDFDemo5::release_subobjects() {
 void TObjDFDemo5::update_particle_emitters() {
     TParticleCtrl **emitter;
     s32 i;
-    if (timer > 0x104) {
+    if (timer > 260) {
         if (particle_emitters[0] != NULL) {
             TParticleCtrl::release(particle_emitters[0]);
             particle_emitters[0] = NULL;
         }
-    } else if (timer >= 0xA0 && particle_emitters[0] == NULL) {
-        particle_emitters[0] = create_particle_emitter(&pos, 0x178);
+    } else if (timer >= 160 && particle_emitters[0] == NULL) {
+        particle_emitters[0] = create_particle_emitter(&pos, 376);
         if (particle_emitters[0] != NULL) {
             particle_emitters[0]->set_flags(0x40);
         }
     }
-    if (timer >= 0x104 && particle_emitters[1] == NULL) {
-        particle_emitters[1] = create_particle_emitter(&pos, 0x179);
+    if (timer >= 260 && particle_emitters[1] == NULL) {
+        particle_emitters[1] = create_particle_emitter(&pos, 377);
         if (particle_emitters[1] != NULL) {
             particle_emitters[1]->set_flags(0x40);
         }
     }
-    if (timer >= 0xB4) {
+    if (timer >= 180) {
         if (particle_emitters[2] == NULL) {
-            particle_emitters[2] = create_particle_emitter(&tail_position, 0x146);
+            particle_emitters[2] = create_particle_emitter(&tail_position, 326);
             if (particle_emitters[2] != NULL) {
                 particle_emitters[2]->set_flags(0x40);
             }
@@ -195,7 +197,7 @@ void TObjDFDemo5::update_particle_emitters() {
     }
     emitter = &particle_emitters[3];
     for (i = 0; i < 2; i++) {
-        if (timer >= 0x2D) {
+        if (timer >= 45) {
             if (*emitter != NULL) {
                 TParticleCtrl::release(*emitter);
                 *emitter = NULL;
@@ -203,7 +205,7 @@ void TObjDFDemo5::update_particle_emitters() {
         } else {
             Vec *at = &emitter_positions[i];
             if (*emitter == NULL) {
-                *emitter = create_particle_emitter(at, 0x147);
+                *emitter = create_particle_emitter(at, 327);
                 if (*emitter != NULL) {
                     (*emitter)->set_flags(0x40);
                 }

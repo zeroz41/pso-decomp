@@ -28,6 +28,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TObjSeabedSuisoBrakable::texture_entries[5];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model12_nodes[3];
@@ -58,7 +59,7 @@ void TObjSeabedSuisoBrakable::load_resources() {
         bml_resource = static_cast<BmlResource *>(loaded);
         if ((texture_list = LoadPvmFileTls("obj_seabed_suiso_2.GVM")) != NULL) {
             SeabedSuisoTextureNames names = seabed_suiso_2_texture_names;
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < ARRAY_COUNT(texture_entries); i++) {
                 texture_entries[i] = find_texture_entry_by_name(texture_list, names.name[i]);
             }
         }
@@ -70,7 +71,7 @@ void TObjSeabedSuisoBrakable::load_resources() {
         bml_resource = static_cast<BmlResource *>(loaded);
         if ((texture_list = LoadPvmFileTls("obj_seabed_suiso.GVM")) != NULL) {
             SeabedSuisoTextureNames names = seabed_suiso_texture_names;
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < ARRAY_COUNT(texture_entries); i++) {
                 texture_entries[i] = find_texture_entry_by_name(texture_list, names.name[i]);
             }
         }
@@ -86,7 +87,7 @@ void TObjSeabedSuisoBrakable::load_resources() {
         model13_nodes[0] = find_object_node(static_cast<NJS_OBJECT *>(loaded), 1);
         model13_nodes[1] = find_object_node(static_cast<NJS_OBJECT *>(loaded), 2);
         model13_nodes[2] = find_object_node(static_cast<NJS_OBJECT *>(loaded), 3);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(model13_nodes); i++) {
             if (model13_nodes[i] != NULL) {
                 model13_nodes[i]->evalflags |= 0x100000;
             }

@@ -22,8 +22,8 @@ struct ChallengeClientRecords {
 
 // A title the quest gives a character whose decoded rank title is `match` (set_cmode_rank_override).
 struct ChallengeRankOverride {
-    char match[0xC];   // obfuscated
-    char title[0xC];   // obfuscated
+    char match[12];    // obfuscated
+    char title[12];    // obfuscated
     s32 color;         // ARGB
 };
 
@@ -45,9 +45,9 @@ struct ChallengeModeState {
     s32 solo_play_notice_shown; // the solo play notice closed; it is not shown again
     s32 retry_menu_disabled;  // set by the quest opcode that disables the retry menu
     s32 client_died[4];       // per client: listed in the dead-list window
-    s32 record_window_mode;   // 0 closed, 1/2 progress, 3..0x10 a stage's times
+    s32 record_window_mode;   // 0 closed, 1/2 progress, 3..16 a stage's times
     TWindowMessage *record_window;
-    char rank_result_title[0xC]; // obfuscated; the title for a character no override matches
+    char rank_result_title[12];  // obfuscated; the title for a character no override matches
     ChallengeRankOverride rank_overrides[16];
     ChallengeRankThreshold rank_thresholds[3];
     ChallengeClientRecords client_records[4];

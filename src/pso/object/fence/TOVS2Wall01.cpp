@@ -45,6 +45,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 
@@ -66,7 +67,7 @@ const char *vs2_wall01_class_name = "TOVS2Wall01";
 
 extern const TObjChipParams vs2_wall_debris_desc = {
     0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f },
-    { 1024, 256, 1024 }, 1, 20, 0.0f, 0.6f, 0, 0, 20,
+    { 0x400, 0x100, 0x400 }, 1, 20, 0.0f, 0.6f, 0, 0, 0x14,
 };
 
 // One body per wreck model (TOVS2::TOVS2 takes entry `index`), the last one the wall's.
@@ -98,10 +99,10 @@ void handle_6x86_hit_destructible_object(game_command_header *command) {
     }
     wall_hit_packet->byteswap();
     id = wall_hit_packet->header.entity_id;
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         return;
     }
-    if (id < 0x4000) {
+    if (id < FIRST_OBJECT_ID) {
         return;
     }
     o = (TOVS2Wall01 *)find_entity_by_id(id);
@@ -212,9 +213,9 @@ void TOVS2Wall01::break_wall() {
     do {
         spawn_debris(index);
         index += 1;
-    } while (index <= 0xF);
-    spawn_particle_effect(&position, 0x45);
-    spawn_particle_effect(&position, 0x46);
+    } while (index <= 15);
+    spawn_particle_effect(&position, 69);
+    spawn_particle_effect(&position, 70);
     play_sound_effect(0x4004BC05, &position, 0, 0);
 }
 
@@ -233,7 +234,7 @@ f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
         } else {
             save_and_send_state(0);
         }
-        spawn_particle_effect(&position, 0x1D0);
+        spawn_particle_effect(&position, 464);
         spawn_particle_effect(&position, 1);
     }
     return 0.0f;
@@ -387,7 +388,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     view_range = 800.0f;
     model_radius = 50.0f + model->chunk_model->r;
     initial_hits = set_params[0];
-    hits_left = initial_hits + 0x100;
+    hits_left = initial_hits + 256;
     fade.activate_and_dispatch();
     in_view = 1;
 }

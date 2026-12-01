@@ -63,7 +63,7 @@ void TBattleProximitySound::run_task() {
         queue_destruction();
         return;
     }
-    if (life > 0x5A) {
+    if (life > 90) {
         if (--timer <= 0) {
             min = 2250000.0f;
             for (i = 0; i < 4; i++) {
@@ -77,7 +77,7 @@ void TBattleProximitySound::run_task() {
             f -= 200.0f;
             min = 1.0f - 0.00076923077f * f;
             set_sound_pitch_request(play_sound_effect(0x23230, NULL, 0, 0), (256.0f * min), 0);
-            timer = (s32)(-53.0f * min) + 0x3C;
+            timer = (s32)(-53.0f * min) + 60;
         }
     }
 }
@@ -88,7 +88,7 @@ TBattleProximitySound::~TBattleProximitySound() {
 }
 
 TBattleProximitySound::TBattleProximitySound(TObject *parent) : TObject(parent) {
-    life = 0x3DE;
-    timer = 0x1E;
+    life = 990;
+    timer = 30;
     owner = get_local_player();
 }

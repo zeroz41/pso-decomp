@@ -10,6 +10,7 @@
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/system/vector.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
@@ -75,7 +76,7 @@ void TAdPlyChrSelPlateGC::reset_selection_slots() {
     s32 i;
     animation_frame = -1;
     plate_count = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         plate_shown[i] = 0;
         plate_progress[i] = 0.0f;
         plate_color[i].argb.a = 0;
@@ -86,7 +87,7 @@ void TAdPlyChrSelPlateGC::reset_selection_slots() {
 }
 
 void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *position) {
-    if ((s32)plate_count < 32) {
+    if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
         copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
         copy_vec2(&plate_pos[plate_count], target_pos);
         plate_count = plate_count + 1;
@@ -104,7 +105,7 @@ void TAdPlyChrSelPlateGC::run_task() {
     if (animation_frame < (s32)plate_count * 2 + 1) {
         animation_frame = animation_frame + 1;
     }
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         if (plate_shown[i] != 0) {
             if (plate_shown[i] == -1) {
                 plate_color[i].argb.g = 0xFF;
@@ -120,7 +121,7 @@ void TAdPlyChrSelPlateGC::run_task() {
                 plate_color[i].argb.a = active_color.argb.a;
                 plate_color[i].argb.b = (s32)plate_progress[i];
             }
-            for (j = 0; j < 32; j++) {
+            for (j = 0; j < ARRAY_COUNT(plate_pos); j++) {
                 s32 k = 0;
                 plate_pos[j].x = target_pos[j].x;
                 plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / (5.0f * (f32)k + 30.0f);
@@ -131,7 +132,7 @@ void TAdPlyChrSelPlateGC::run_task() {
     if (animation_frame % 2 == 0) {
         half = animation_frame / 2;
         m = half - 1;
-        if (m < (s32)plate_count && half - 1 >= 0 && m < 32) {
+        if (m < (s32)plate_count && half - 1 >= 0 && m < ARRAY_COUNT(plate_shown)) {
             plate_shown[half - 1] = 1;
         }
     }
@@ -150,7 +151,7 @@ TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayou
     state->settings = reinterpret_cast<const volatile ChrSelPlateLayout *>(layout)->settings;
     state->frame = -1;
     state->count = 0;
-    for (i = 0; i < 32; ++i) {
+    for (i = 0; i < ARRAY_COUNT(state->shown); ++i) {
         state->shown[i] = 0;
         state->progress[i] = 0.0f;
         state->color[i][0] = 0;

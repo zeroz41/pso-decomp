@@ -248,7 +248,7 @@ struct WeaponRangeRecord {
 
 // The per-group range records, then the special ones the rules pick.
 struct WeaponRangeTable {
-    WeaponRangeRecord groups[0xAA];
+    WeaponRangeRecord groups[170];
     WeaponRangeRecord specials[6];
 };
 
@@ -316,10 +316,10 @@ struct ItemSoundRemapList {
 // units and mags are inferred from the item type order (weapon, armor,
 // unit, tool, mag) of the first five lists.
 struct ItemPmt {
-    ItemPmtWeaponList *weapons;         // per weapon group, 0xAA of them
+    ItemPmtWeaponList *weapons;         // per weapon group, 170 of them
     ItemPmtArmorList *armors;           // armors, shields
     ItemPmtUnitList *units;
-    ItemPmtToolList *tools;             // per tool group, 0x18 of them
+    ItemPmtToolList *tools;             // per tool group, 24 of them
     ItemPmtMagList *mags;
     u8 *weapon_motion_types;            // per weapon group
     WeaponColorDescriptor *photon_colors; // 20 of them
@@ -347,7 +347,7 @@ WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode);
 ItemChoiceList *get_item_pmt_entry(u8 index);
 TechniqueBoostParam *get_shield_pmt_entry(u8 index);
 f32 get_drop_random_float(u32 channel);
-void drop_item_from_slot(s32 area, s32 slot, TItemData *item);
+void drop_item_from_slot(s32 rt_index, s32 slot, TItemData *item);
 void drop_item(s32 slot, TItemData *item);
 void drop_meseta_from_slot(s32 slot, TItemData *item);
 const char *get_item_by_slot_flag(u8 flags);

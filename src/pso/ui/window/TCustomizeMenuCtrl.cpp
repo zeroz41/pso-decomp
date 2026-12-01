@@ -28,6 +28,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowActionPalette.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern "C" {
@@ -42,7 +43,7 @@ TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TO
     client_id = client;
     custom_equip = new TWindowSubCustomEquip(client_id);
     custom_equip->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 0));
-    help_window = TWindowMessage::create(get_window_layout_position(0x11), customize_help_window_size, 1, client_id);
+    help_window = TWindowMessage::create(get_window_layout_position(17), customize_help_window_size, 1, client_id);
     help_window->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 2));
     call_if_split_screen(help_window, client_id);
     custom_select = NULL;
@@ -136,30 +137,30 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
                 break;
             }
         }
-        text_builder_append(get_help_text_string(ev->slot + 0x13));
+        text_builder_append(get_help_text_string(ev->slot + 19));
         break;
     case 3:
         if (TObjPlayer::validate_and_clear_slot(&pl->technique_state, ev->slot) != 0) {
             break;
         }
         text_builder_append(get_technique_name(ev->slot));
-        if (ev->slot != 0x11 && ev->slot != 0xE) {
+        if (ev->slot != 17 && ev->slot != 14) {
             lvl = pl->technique_state.get_cast_technique_level(ev->slot);
             if (current_language != LANGUAGE_JAPANESE) {
                 append_text_space();
             }
-            text_builder_append(get_help_text_string(0x2D));
+            text_builder_append(get_help_text_string(45));
             text_builder_append_int(lvl + 1);
         }
-        text_builder_append(get_help_text_string(0x2E));
-        text_builder_append_int(calc_technique_parameters(ev->slot, lvl, 0xFFFF)->tp_cost);
+        text_builder_append(get_help_text_string(46));
+        text_builder_append_int(calc_technique_parameters(ev->slot, lvl, NO_ENTITY_ID)->tp_cost);
         text_builder_append(get_help_text_string(ev->slot));
         break;
     case 4:
         if (get_palette_consumable_count(ev->slot, client_id) == -1) {
             break;
         }
-        text_builder_append(get_help_text_string(ev->slot + 0x16));
+        text_builder_append(get_help_text_string(ev->slot + 22));
         break;
     case 7:
         break;

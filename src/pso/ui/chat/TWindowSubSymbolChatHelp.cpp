@@ -36,11 +36,11 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     f32 scale;
     s32 i;
     s32 t;
-    scale = (-1.0f) / ((0.1794f) + context->depth);
-    q.u0 = (0.9375f);
-    q.v0 = (0.15234375f);
-    q.u1 = (0.9921875f);
-    q.v1 = (0.20703125f);
+    scale = -1.0f / (0.1794f + context->depth);
+    q.u0 = 0.9375f;
+    q.v0 = 0.15234375f;
+    q.u1 = 0.9921875f;
+    q.v1 = 0.20703125f;
     for (i = 0; i < 8; i++) {
         if (feature_flags & 2) {
             t = TWindowSubSymbolChatPartsSet::get_parts_color(i);
@@ -64,10 +64,10 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     q.y0 = 50.0f + context->inner_y;
     q.x1 = 14.0f + q.x0;
     q.y1 = 14.0f + q.y0;
-    q.u0 = (0.87109375f);
-    q.v0 = (0.15234375f);
-    q.u1 = (0.92578125f);
-    q.v1 = (0.20703125f);
+    q.u0 = 0.87109375f;
+    q.v0 = 0.15234375f;
+    q.u1 = 0.92578125f;
+    q.v1 = 0.20703125f;
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
@@ -85,16 +85,16 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
         idx = 6;
     }
     uv = &symbol_chat_help_entry_uv_table[idx];
-    scale = (-1.0f) / ((0.1794f) + context->depth);
+    scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
-    q.x0 = (16.0f) + context->inner_x;
-    q.y0 = (16.0f) * (f32)row + context->inner_y;
+    q.x0 = 16.0f + context->inner_x;
+    q.y0 = 16.0f * (f32)row + context->inner_y;
     q.x1 = 231.0f + q.x0;
-    q.y1 = (16.0f) + q.y0;
+    q.y1 = 16.0f + q.y0;
     q.u0 = uv->u / 256.0f;
     q.v0 = uv->v / 256.0f;
     q.u1 = (231.0f + uv->u) / 256.0f;
-    q.v1 = ((16.0f) + uv->v) / 256.0f;
+    q.v1 = (16.0f + uv->v) / 256.0f;
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
@@ -107,16 +107,16 @@ void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 ro
     const HelpIconUv *uv;
     f32 scale;
     uv = &symbol_chat_help_icon_uv_table[row];
-    scale = (-1.0f) / ((0.1794f) + context->depth);
+    scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
     q.x0 = context->inner_x;
-    q.y0 = (16.0f) * (f32)row + context->inner_y;
-    q.x1 = (16.0f) + q.x0;
-    q.y1 = (16.0f) + q.y0;
+    q.y0 = 16.0f * (f32)row + context->inner_y;
+    q.x1 = 16.0f + q.x0;
+    q.y1 = 16.0f + q.y0;
     q.u0 = uv->u / 256.0f;
     q.v0 = uv->v / 256.0f;
-    q.u1 = ((16.0f) + uv->u) / 256.0f;
-    q.v1 = ((16.0f) + uv->v) / 256.0f;
+    q.u1 = (16.0f + uv->u) / 256.0f;
+    q.v1 = (16.0f + uv->v) / 256.0f;
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
@@ -221,7 +221,7 @@ void TWindowSubSymbolChatHelp::run_task() { handle_page_input(); handle_toggle_i
 
 TWindowSubSymbolChatHelp::~TWindowSubSymbolChatHelp() {}
 TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
-    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4, reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(0x7E)))) {
+    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4, reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(126)))) {
     m_name = class_name;
     feature_flags = 0;
     color_selection = selection;

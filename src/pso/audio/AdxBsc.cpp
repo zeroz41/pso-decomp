@@ -8,6 +8,7 @@
 #include "pso/audio/AdxbDecoder.h"
 #include "pso/audio/AdxExpand.h"
 #include "pso/audio/AdxHeader.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 AdxbDecoder adx_channel_record_pool[16];
@@ -236,7 +237,7 @@ s32 AdxbDecoder::get_block_samples() {
 s32 AdxbDecoder::get_bits_per_sample() {
     s16 s = format;
     if (s == 0) {
-        return 0x10;
+        return 16;
     }
     if (s == 2) {
         if (encoding == 2) {
@@ -245,15 +246,15 @@ s32 AdxbDecoder::get_bits_per_sample() {
         if (encoding == 1) {
             return 8;
         }
-        return 0x10;
+        return 16;
     }
     if (s == 1) {
         if (encoding == 2) {
             return 4;
         }
-        return 0x10;
+        return 16;
     }
-    return 0x10;
+    return 16;
 }
 
 s32 AdxbDecoder::get_channels() const {
@@ -311,8 +312,8 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
             return 0;
         }
         adxb->bits = 8;
-        adxb->block_bytes = (u8)(adxb->channels * 0xC0);
-        adxb->block_samples = 0x60;
+        adxb->block_bytes = (u8)(adxb->channels * 192);
+        adxb->block_samples = 96;
         adxb->format = 0xA;
     } else {
         if (adx_parse_header_cutoff(hdr, size, (u16 *)&adxb->cutoff) < 0) {
@@ -359,12 +360,12 @@ inline void free_decoder(AdxbDecoder *r) {
 AdxbDecoder *AdxbDecoder::alloc_record(s32 channels, u8 *buffer, s32 size, s32 wrap_offset) {
     s32 i;
     AdxbDecoder *r;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_channel_record_pool); i++) {
         if (adx_channel_record_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(adx_channel_record_pool)) {
         return NULL;
     }
     r = &adx_channel_record_pool[i];

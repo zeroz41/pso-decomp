@@ -30,6 +30,9 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/TargetPlayerLookup.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // The whole unit is built with deferred inlining, so the compiler emits the
 // functions in reverse order: the last function here sits first in the DOL.
@@ -360,7 +363,7 @@ void show_model_nodes(NJS_OBJECT **nodes) {
 s32 TObjEnemyCustom::turn_toward_point(Vec *point, s32 max_step, s32 angle_offset) {
     Vec delta = *point;
     subtract_vector(&delta, &position);
-    angle_offset += (s32)(10430.38043493439 * atan2_float(delta.x, delta.z));
+    angle_offset += (s32)(RADIANS_TO_ANGLE * atan2_float(delta.x, delta.z));
     rotation.y = approach_angle_limited(rotation.y, angle_offset, max_step);
     return angle_difference_abs(rotation.y, angle_offset);
 }
@@ -390,19 +393,19 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
     vec3_add_to(&probe_end, &step);
     hit = csnVector(&body_center, &probe_end, -1);
     if (hit != NULL) {
-        angle = (s32)(10430.38043493439 * acosf(vec3_dot(&velocity, &hit->contact->normal)));
+        angle = (s32)(RADIANS_TO_ANGLE * acosf(vec3_dot(&velocity, &hit->contact->normal)));
         up.x = up.z = 0.0f;
         up.y = 1.0f;
         vec3_cross(&velocity, &hit->contact->normal, &cross);
         if (0.0f > vec3_dot(&up, &cross)) {
-            angle = 0x10000 - angle;
+            angle = ANGLE_DEGREES(360) - angle;
         }
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, angle);
         rotate_vector_by_matrix(0, &velocity, &velocity);
         pop_matrices(1);
     }
-    if (3.0517578e-05f * (f32)rand() < 0.5f) {
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         angle = -1;
     } else {
         angle = 1;
@@ -442,9 +445,9 @@ BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
     f32 player_distance;
     player = find_nearest_visible_player(this, NULL, radius);
     enemy = find_nearest_enemy(NULL, radius);
-    if (player == 0xFFFF) {
-        targetId = 0xFFFF;
-    } else if (enemy == 0xFFFF) {
+    if (player == NO_ENTITY_ID) {
+        targetId = NO_ENTITY_ID;
+    } else if (enemy == NO_ENTITY_ID) {
         targetId = player;
     } else {
         player_distance = xz_distance_squared(&position, (Vec *)&find_entity_by_id(player)->position);
@@ -468,7 +471,7 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
     f32 distance;
     u16 id;
     best_distance = radius * radius;
-    best = 0xFFFF;
+    best = NO_ENTITY_ID;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         entity = (TObjChara *)TObjPlayer::get_player_data(i);
         if (entity == NULL) {
@@ -478,7 +481,7 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
         if (id == entity_id) {
             continue;
         }
-        if (id < 0x1000 || id >= 0x4000) {
+        if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
             continue;
         }
         if (entity->actorFlags & 0x2000800) {
@@ -504,7 +507,7 @@ void TObjEneDubchik::target_nearest_player(f32 radius) {
     f32 distance;
     TObjEnemyCustom *entity;
     best_distance = radius * radius;
-    best = 0xFFFF;
+    best = NO_ENTITY_ID;
     if (test_actor_flags(0x10)) {
         count = registered_player_count + registered_enemy_count;
     } else {
@@ -548,13 +551,13 @@ u16 TObjEnemyCustom::pick_random_nearby_player(f32 radius) {
         }
         if (xz_distance_squared(&entity->body_center, &body_center) < radius_sq) {
             candidates[found++] = i;
-            if (found >= 32) {
+            if (found >= ARRAY_COUNT(candidates)) {
                 break;
             }
         }
     }
     if (found == 0) {
-        return 0xFFFF;
+        return NO_ENTITY_ID;
     }
     return candidates[(s32)((f32)found * random_ratio())];
 }
@@ -601,7 +604,7 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
     f32 clearance;
     heading = atan2_float(dir[0], dir[2]);
     best = 10.0f;
-    angle = (s32)(10430.38043493439 * heading);
+    angle = (s32)(RADIANS_TO_ANGLE * heading);
     best_angle = angle;
     VecCopy(&eye, &position);
     eye.y += 5.0f;
@@ -622,8 +625,8 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
                 best = clearance;
                 best_angle = angle;
             }
-            rotate_matrix_y(0, 0x5555);
-            angle += 0x5555;
+            rotate_matrix_y(0, ANGLE_DEGREES(120));
+            angle += ANGLE_DEGREES(120);
         }
     }
     pop_matrix();
@@ -640,6 +643,6 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
 void TObjEnemyCustom::release_destroyed_target() {
     if (target != NULL && (((TObjBase *)target)->actorFlags & 0x800)) {
         target = NULL;
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
     }
 }

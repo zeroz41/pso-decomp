@@ -48,7 +48,7 @@ s32 ime_request_romaji_to_hiragana(const char *romaji, char *kana);
 s32 ime_request_romaji_to_katakana(const char *romaji, char *kana);
 
 struct QuestConvertString {
-    char value[0x80];
+    char value[128];
 };
 
 LAYOUT_ASSERT(QuestConvertStringSize, sizeof(QuestConvertString) == 0x80);

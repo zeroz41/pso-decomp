@@ -17,6 +17,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/technique/TechniqueId.h"
 
 const char *TTecPlayerInfluence::class_name = "TTecPlayerInfluence";
 
@@ -27,7 +29,7 @@ void TTecPlayerInfluence::apply_to_player(TObjPlayer *) {  }
 
 TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) : TEffect() {
   m_name = class_name;
-  sourceId = 0xFFFF;
+  sourceId = NO_ENTITY_ID;
   VecCopy(&position, pos);
   if (level < 0)
   {
@@ -142,16 +144,16 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
         case 8:
             break;
         case 6:
-            kind = 0xF;
+            kind = TECHNIQUE_RESTA;
             break;
         case 7:
-            kind = 0x10;
+            kind = TECHNIQUE_ANTI;
             break;
         case 9:
-            kind = 0xD;
+            kind = TECHNIQUE_SHIFTA;
             break;
         case 10:
-            kind = 0xA;
+            kind = TECHNIQUE_DEBAND;
             break;
         }
         distanceBand = TTecCtrl::classify_distance_band(kind, level, sourceId);
@@ -159,27 +161,27 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
             SupportEffectParticles fx = {{NULL, NULL, NULL}};
             fx.w[0] = spawn_particle_effect(&pos, support_tec_range_effect_id_table[distanceBand]);
             if (distanceBand == 3) {
-                fx.w[1] = spawn_particle_effect(&pos, 0x1F2);
-                fx.w[2] = spawn_particle_effect(&pos, 0x19D);
+                fx.w[1] = spawn_particle_effect(&pos, 498);
+                fx.w[2] = spawn_particle_effect(&pos, 413);
             }
             switch (kind) {
-            case 14:
+            case TECHNIQUE_RYUKER:
                 break;
-            case 16:
+            case TECHNIQUE_ANTI:
                 for (i = 0; i < 3; i++) {
                     if (fx.w[i] != NULL) {
                         fx.w[i]->set_tint_color(0xFF4DFF99);
                     }
                 }
                 break;
-            case 13:
+            case TECHNIQUE_SHIFTA:
                 for (j = 0; j < 3; j++) {
                     if (fx.w[j] != NULL) {
-                        fx.w[j]->set_tint_color(-0x6667);
+                        fx.w[j]->set_tint_color(0xFFFF9999);
                     }
                 }
                 break;
-            case 10:
+            case TECHNIQUE_DEBAND:
                 for (k = 0; k < 3; k++) {
                     if (fx.w[k] != NULL) {
                         fx.w[k]->set_tint_color(0xFF337FFF);

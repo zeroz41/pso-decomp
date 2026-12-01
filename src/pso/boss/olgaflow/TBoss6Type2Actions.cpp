@@ -11,6 +11,7 @@
 #include "pso/player/PlayerCommands.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
 
 // TBoss6Type2 state handlers and their state-action table (one TU: the table's
 // strings and "DPB" lead this TU's .rodata and .sdata2, its __sinit ends the .text).
@@ -68,19 +69,19 @@ void TBoss6Type2::act_wait() { state_duration = 90; state_timer = 90; }
 void TBoss6Type2::select_attack_state() {
     if ((s32) state_timer == 0) {
         if (should_back_jump()) {
-            send_action_packet(0xD);
+            send_action_packet(13);
             return;
         }
-        if ((get_phase() == 0xD) && is_ready_to_attack()) {
+        if ((get_phase() == 13) && is_ready_to_attack()) {
             possess_target = is_falz_ready();
-            send_action_packet(0x18);
+            send_action_packet(24);
             return;
         }
         if (should_use_dpb()) {
-            send_action_packet(0xE);
+            send_action_packet(14);
             return;
         }
-        if (get_phase() == 0xD) {
+        if (get_phase() == 13) {
             target_mode = pick_random_other_index();
             target_state = choose_next_index();
             send_action_packet(1);
@@ -92,7 +93,7 @@ void TBoss6Type2::select_attack_state() {
 
 void TBoss6Type2::tick_wait_timer() {
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
@@ -120,7 +121,7 @@ void TBoss6Type2::init_timer_and_play_sound() {
 void TBoss6Type2::pick_next_zako() {
     if ((s32) state_timer == 0) {
         target_client = pick_target_client();
-        if (target_client == 0xFFFF) {
+        if (target_client == NO_ENTITY_ID) {
             update_action_state();
             return;
         }
@@ -130,7 +131,7 @@ void TBoss6Type2::pick_next_zako() {
 
 void TBoss6Type2::tick_action_timer() {
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
@@ -139,20 +140,20 @@ void TBoss6Type2::act_niramu() { state_duration = 45; state_timer = 45; }
 void TBoss6Type2::send_action_on_timer_end() { if (state_timer == 0) { send_state_action_packet(); } }
 
 void TBoss6Type2::update_niramu() {
-    if ((state_timer == state_duration - 0x1E) && (target_client != 0xFFFF)) {
+    if ((state_timer == state_duration - 30) && (target_client != NO_ENTITY_ID)) {
         play_sound_effect(0x4006A10A, &position, 0, 1);
         play_sound_effect(0x69E27, &position, 0, 1);
-        spawn_particle_effect_with_flags(&node_positions[12], 0x223, 0x40);
+        spawn_particle_effect_with_flags(&node_positions[12], 547, 0x40);
     }
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
 void TBoss6Type2::init_attack_params() {
 
-    state_duration = 0x4B;
-    state_timer = 0x4B;
+    state_duration = 75;
+    state_timer = 75;
     turn_done = 0;
     switch (action_state) {
     case 4:
@@ -168,7 +169,7 @@ void TBoss6Type2::init_attack_params() {
     release_mags();
     switch ((s32) action_state) {
     case 5:
-        spawn_particle_slot(0xD);
+        spawn_particle_slot(13);
         break;
     }
 }
@@ -179,20 +180,20 @@ void TBoss6Type2::update_zako_phase() {
     }
     update_zako();
     if (--state_timer < 0) {
-        set_action_state(0xC);
+        set_action_state(12);
     }
 }
 
 void TBoss6Type2::reset_timers_and_spawn_particle() {
-    state_duration = 0x4B;
-    state_timer = 0x4B;
+    state_duration = 75;
+    state_timer = 75;
     turn_done = 0;
     release_mags();
     switch (action_state) {
     case 9:
     case 10:
     case 11:
-        spawn_particle_slot(0xD);
+        spawn_particle_slot(13);
         break;
     }
 }
@@ -202,11 +203,11 @@ void TBoss6Type2::send_state_action() {
         switch (action_state) {
         case 6:
             last_walk_def = 0;
-            send_action_packet(0xC);
+            send_action_packet(12);
             return;
         case 9:
             last_walk_def = 1;
-            send_action_packet(0xC);
+            send_action_packet(12);
             return;
         default:
             send_state_action_packet();
@@ -221,7 +222,7 @@ void TBoss6Type2::update_zako_spawn_timer() {
     }
     update_zako();
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
@@ -242,7 +243,7 @@ void TBoss6Type2::start_death_sequence() {
         break;
     }
     play_sound_effect(sound, &position, 0, 1);
-    destroy_part(0xD);
+    destroy_part(13);
 }
 
 void TBoss6Type2::update_when_timer_zero() { if (state_timer == 0) { send_action_packet(next_motion); } }
@@ -252,7 +253,7 @@ void TBoss6Type2::update_timer() {
         play_sound_effect(0x4006A604, &position, 0, 0);
     }
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
@@ -281,19 +282,19 @@ void TBoss6Type2::update_death_sequence() {
     }
     trigger_screen_pos();
     switch (state_timer) {
-    case 0x2D:
-    case 0x37:
-    case 0x41:
-        spawn_particle_effect_with_flags(&position, 0x221, 0x40);
-        spawn_particle_effect_with_flags(&position, 0x22F, 0x40);
+    case 45:
+    case 55:
+    case 65:
+        spawn_particle_effect_with_flags(&position, 545, 0x40);
+        spawn_particle_effect_with_flags(&position, 559, 0x40);
         break;
     }
-    if (state_timer == 0x41) {
+    if (state_timer == 65) {
         TCameraCtrl::set_shake_preset(1);
     }
     if (--state_timer < 0) {
         if ((s32) berserk != 0) {
-            set_action_state(0x1C);
+            set_action_state(28);
         } else {
             set_action_state(0);
         }
@@ -301,8 +302,8 @@ void TBoss6Type2::update_death_sequence() {
 }
 
 void TBoss6Type2::init_attack_timers() {
-    state_duration = 0xB4;
-    state_timer = 0xB4;
+    state_duration = 180;
+    state_timer = 180;
     play_sound_effect(0x4006970E, &position, 0, 1);
     if ((s32) berserk == 0) {
         release_mags();
@@ -314,39 +315,39 @@ void TBoss6Type2::init_attack_timers() {
 void TBoss6Type2::update_state_34() { if (state_timer == 34) { drop_random_rocks(0); } }
 
 void TBoss6Type2::update_attack_sequence() {
-    if ((s32) state_timer == (s32) (state_duration - 0x3C)) {
+    if ((s32) state_timer == (s32) (state_duration - 60)) {
         play_sound_effect(0x69C0F, &position, 0, 1);
     }
-    if ((s32) state_timer == (s32) (state_duration - 0x78)) {
+    if ((s32) state_timer == (s32) (state_duration - 120)) {
         create_dpbs();
     }
     switch (state_timer) {
-    case 0xA0:
+    case 160:
         spawn_particle_slot(8);
         spawn_particle_slot(9);
-        spawn_particle_slot(0xA);
+        spawn_particle_slot(10);
         break;
-    case 0x50:
+    case 80:
         destroy_part(8);
         destroy_part(9);
-        destroy_part(0xA);
+        destroy_part(10);
         break;
-    case 0x82:
-        spawn_particle_slot(0xB);
-        spawn_particle_slot(0xC);
+    case 130:
+        spawn_particle_slot(11);
+        spawn_particle_slot(12);
         break;
-    case 0x49:
-        destroy_part(0xB);
-        destroy_part(0xC);
+    case 73:
+        destroy_part(11);
+        destroy_part(12);
         break;
     }
-    if ((s32) state_timer == 0x36) {
+    if ((s32) state_timer == 54) {
         TCameraCtrl::set_shake_preset(1);
     }
     if (--state_timer < 0) {
         reset_attack_counter();
         if ((s32) berserk != 0) {
-            set_action_state(0x1B);
+            set_action_state(27);
             return;
         }
         set_action_state(0);
@@ -426,7 +427,7 @@ void TBoss6Type2::spawn_death_soul() {
     play_sound_effect(0x68A25, &position, 0, 1);
     spawn_particle_slot(6);
     call_mags_to_shoulders();
-    if (possess_target != 0xFFFF) {
+    if (possess_target != NO_ENTITY_ID) {
         create_flow_soul(this, &node_positions[11], possess_target, state_duration);
         TBoss6EffHyoui::create(possess_target, 0, state_duration);
     }
@@ -452,12 +453,12 @@ void TBoss6Type2::update_chg_to_bsk() {
             }
             player = get_player_by_client_id(possessed_client);
             if (player != NULL) {
-                spawn_particle_effect(&player->position, 0x36);
+                spawn_particle_effect(&player->position, 54);
             }
         }
         copy_anim_state();
         destroy_part(6);
-        set_action_state(0x1B);
+        set_action_state(27);
     }
 }
 
@@ -468,7 +469,7 @@ void TBoss6Type2::act_bsk_again() {
     state_timer = duration;
     play_sound_effect(0x68A25, &position, 0, 1);
     call_mags_to_shoulders();
-    if (possess_target != 0xFFFF) {
+    if (possess_target != NO_ENTITY_ID) {
         create_flow_soul(this, &node_positions[11], possess_target, state_duration);
         TBoss6EffHyoui::create(possess_target, 0, state_duration);
     }
@@ -485,10 +486,10 @@ void TBoss6Type2::update_attack_timer() {
             }
             player = get_player_by_client_id(possessed_client);
             if (player != NULL) {
-                spawn_particle_effect(&player->position, 0x36);
+                spawn_particle_effect(&player->position, 54);
             }
         }
-        set_action_state(0x1B);
+        set_action_state(27);
     }
 }
 
@@ -502,13 +503,13 @@ void TBoss6Type2::start_flow_soul_effect() {
     play_sound_effect(0x68A25, &position, 0, 1);
     spawn_particle_slot(7);
     call_mags_to_shoulders();
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         player = get_player_by_client_id(possessed_client);
         if (player != NULL) {
             VecCopy(&v, &player->position);
             v.y += 10.0f;
             spawn_flow_soul(this, &v, state_duration);
-            spawn_particle_effect(&player->position, 0x36);
+            spawn_particle_effect(&player->position, 54);
         }
         TBoss6EffHyoui::create(possessed_client, 1, state_duration);
         if (!is_target_valid()) {
@@ -551,26 +552,26 @@ void TBoss6Type2::select_next_state() {
     u16 client;
 
     if ((s32) state_timer == 0) {
-        if (get_phase() == 0xD) {
+        if (get_phase() == 13) {
             if (is_phase_complete()) {
-                send_action_packet(0x1A);
+                send_action_packet(26);
                 return;
             }
-            if (possessed_client == 0xFFFF) {
+            if (possessed_client == NO_ENTITY_ID) {
                 client = is_falz_ready();
-                if (client != 0xFFFF) {
+                if (client != NO_ENTITY_ID) {
                     possess_target = client;
-                    send_action_packet(0x19);
+                    send_action_packet(25);
                     return;
                 }
             }
         }
         if (should_back_jump()) {
-            send_action_packet(0xD);
+            send_action_packet(13);
             return;
         }
         if (should_use_dpb()) {
-            send_action_packet(0xE);
+            send_action_packet(14);
             return;
         }
         update_attack_target();
@@ -579,7 +580,7 @@ void TBoss6Type2::select_next_state() {
 
 void TBoss6Type2::tick_b_wait_timer() {
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
@@ -592,7 +593,7 @@ void TBoss6Type2::act_b_bj_wait() {
 
 void TBoss6Type2::update_rock_spawn_state() {
     s32 d = state_duration - state_timer;
-    if (state_timer >= 0x1E && d % 30 == 0) {
+    if (state_timer >= 30 && d % 30 == 0) {
         spawn_rocks_around_players();
         TCameraCtrl::set_shake_preset(1);
     }
@@ -600,15 +601,15 @@ void TBoss6Type2::update_rock_spawn_state() {
 }
 
 void TBoss6Type2::act_b_walk() {
-    state_duration = 0x4B;
-    state_timer = 0x4B;
+    state_duration = 75;
+    state_timer = 75;
     turn_done = 0;
     call_mags_to_shoulders();
 }
 
 void TBoss6Type2::idle_b_walk() {
     if (state_timer == 0) {
-        if ((s32) action_state == 0x1D) {
+        if ((s32) action_state == 29) {
             send_action_packet(choose_random_motion());
             return;
         }
@@ -622,17 +623,17 @@ void TBoss6Type2::update_zako_timer() {
     }
     update_zako();
     if (--state_timer < 0) {
-        set_action_state(0x22);
+        set_action_state(34);
     }
 }
 
 void TBoss6Type2::select_action() {
     if (actorFlags & 0x800) {
-        send_action_packet(0x23);
+        send_action_packet(35);
         return;
     }
     if ((s32) berserk != 0) {
-        send_action_packet(0x1B);
+        send_action_packet(27);
         return;
     }
     send_action_packet(0);

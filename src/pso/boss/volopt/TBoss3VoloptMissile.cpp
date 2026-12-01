@@ -30,6 +30,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 
 
 static CollisionBody volopt_missile_collision_body[1] = {
@@ -43,8 +44,8 @@ void TBoss3VoloptMissile::explode_and_destroy() {
     s32 i;
     TObjChara *target;
     attack.power = TBoss3VoloptP02::get_int_param(0);
-    if (TBoss3Volopt::is_v2_mode() && 3.0517578e-05f * (f32)rand() < 0.16666667f) {
-        attack.kind = 0x11;
+    if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
+        attack.kind = 17;
     }
     play_sound_effect(0x4003AD15, &position, 0, 0);
     play_sound_effect(0x4001C112, &position, 0, 0);
@@ -62,7 +63,7 @@ void TBoss3VoloptMissile::explode_and_destroy() {
             }
         }
     }
-    spawn_particle_effect(&position, 0xFB);
+    spawn_particle_effect(&position, 251);
     queue_destruction();
 }
 
@@ -95,7 +96,7 @@ void TBoss3VoloptMissile::run_task() {
         back.y = -back.y;
         back.z = -back.z;
         direction_to_rotation_yx(&back, &trail_rotation.y, &trail_rotation.z);
-        trail_rotation.z -= 0x4000;
+        trail_rotation.z -= ANGLE_DEGREES(90);
         trail->set_direction(&trail_rotation);
         vec_set_length(&back, 10.0f);
         vec3_add_to(&back, &position);
@@ -147,12 +148,12 @@ TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s
     rotate_matrix_x(0, rotation.x);
     matrix_mult_vec(0, &velocity, &velocity);
     pop_matrix();
-    model = boss3_volopt_resources->models[0x16].model;
-    textures = boss3_volopt_resources->models[0x16].texlist;
+    model = boss3_volopt_resources->models[22].model;
+    textures = boss3_volopt_resources->models[22].texlist;
     age = 0;
     trail_rotation.z = 0;
     trail_rotation.y = 0;
     trail_rotation.x = 0;
-    trail = spawn_particle_effect_with_rotation(&position, &trail_rotation, 0x112, 2);
-    volopt_missile_expire_tick = (s32)TBoss3VoloptP02::get_float_param(3) + 0xF0;
+    trail = spawn_particle_effect_with_rotation(&position, &trail_rotation, 274, 2);
+    volopt_missile_expire_tick = (s32)TBoss3VoloptP02::get_float_param(3) + 240;
 }

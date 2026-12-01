@@ -58,6 +58,10 @@
 #include "pso/technique/TechniqueRingwaveList.h"
 #include "pso/network/client_id.h"
 #include "pso/render/gjSystem.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.
@@ -92,36 +96,36 @@ BmlResourceDescriptor technique_resource_descriptor = {
     "bm_technic.bml", bm_technic_model_names, bm_technic_motion_names, 12, 5
 };
 // Per technique id (0-18): the base parameters calc_technique_parameters scales by level.
-TechniqueParams technique_param_table[19] = {
-    {110.0f, 3.0f, 100.0f, 0.0f, 5, 5, 40, 1, 5461, 7281, 15, 1, 130, 50, 10, 20, 30},
-    {260.0f, 8.0f, 50.0f, 0.0f, 20, 7, 100, 1, 65536, 0, 20, 10, 70, 26, 5, 25, 0},
-    {350.0f, 0.0f, 100.0f, 10.0f, 30, 13, 133, 1, 7281, 0, 25, 10, 25, 22, 10, 28, 40},
-    {50.0f, 3.0f, 90.0f, 0.0f, 4, 5, 35, 2, 9102, 0, 15, 1, 120, 50, 30, 25, 50},
-    {230.0f, 0.0f, 100.0f, 0.0f, 25, 7, 100, 2, 20024, 0, 40, 10, 50, 24, 10, 24, 120},
-    {400.0f, 0.0f, 40.0f, 0.0f, 35, 13, 106, 2, 65536, 0, 25, 10, 20, 19, 2, 30, 0},
-    {80.0f, 0.0f, 110.0f, 10.0f, 6, 5, 44, 3, 32768, 16384, 15, 1, 110, 50, 10, 24, 0},
-    {200.0f, 0.0f, 80.0f, 0.0f, 25, 7, 100, 3, 16384, 16384, 20, 10, 60, 22, 20, 25, 0},
-    {450.0f, 0.0f, 50.0f, 0.0f, 35, 13, 134, 3, 65536, 16384, 25, 10, 30, 16, 20, 30, 0},
-    {1180.0f, 0.0f, 150.0f, 10.0f, 45, 15, 160, 3, 32768, 16384, 35, 1, 110, 75, 30, 30, 0},
-    {0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, 10, 32768, 16384, 30, 10, 100, 1, 25, 17, 0},
-    {0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, 11, 32768, 16384, 15, 10, 50, 1, 4, 28, 0},
-    {0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, 12, 32768, 16384, 15, 10, 50, 1, 4, 28, 0},
-    {0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, 9, 32768, 16384, 30, 10, 100, 1, 25, 28, 0},
+TechniqueParams technique_param_table[TECHNIQUE_COUNT] = {
+    {110.0f, 3.0f, 100.0f, 0.0f, 5, 5, 40, 1, ANGLE_DEGREES(30), ANGLE_DEGREES(40), 15, 1, 130, 50, 10, 20, 30},
+    {260.0f, 8.0f, 50.0f, 0.0f, 20, 7, 100, 1, ANGLE_DEGREES(360), 0, 20, 10, 70, 26, 5, 25, 0},
+    {350.0f, 0.0f, 100.0f, 10.0f, 30, 13, 133, 1, ANGLE_DEGREES(40), 0, 25, 10, 25, 22, 10, 28, 40},
+    {50.0f, 3.0f, 90.0f, 0.0f, 4, 5, 35, 2, ANGLE_DEGREES(50), 0, 15, 1, 120, 50, 30, 25, 50},
+    {230.0f, 0.0f, 100.0f, 0.0f, 25, 7, 100, 2, ANGLE_DEGREES(110), 0, 40, 10, 50, 24, 10, 24, 120},
+    {400.0f, 0.0f, 40.0f, 0.0f, 35, 13, 106, 2, ANGLE_DEGREES(360), 0, 25, 10, 20, 19, 2, 30, 0},
+    {80.0f, 0.0f, 110.0f, 10.0f, 6, 5, 44, 3, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 1, 110, 50, 10, 24, 0},
+    {200.0f, 0.0f, 80.0f, 0.0f, 25, 7, 100, 3, ANGLE_DEGREES(90), ANGLE_DEGREES(90), 20, 10, 60, 22, 20, 25, 0},
+    {450.0f, 0.0f, 50.0f, 0.0f, 35, 13, 134, 3, ANGLE_DEGREES(360), ANGLE_DEGREES(90), 25, 10, 30, 16, 20, 30, 0},
+    {1180.0f, 0.0f, 150.0f, 10.0f, 45, 15, 160, 3, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 35, 1, 110, 75, 30, 30, 0},
+    {0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, 10, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 30, 10, 100, 1, 25, 17, 0},
+    {0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, 11, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 10, 50, 1, 4, 28, 0},
+    {0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, 12, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 10, 50, 1, 4, 28, 0},
+    {0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, 9, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 30, 10, 100, 1, 25, 28, 0},
     {0.0f, 0.0f, 10.0f, 0.0f, 10, 20, 150, 14, 0, 0, 20, 0, 50, 0, 0, 0, 0},
     {50.0f, 0.0f, 60.0f, 0.0f, 15, 7, 50, 6, 0, 0, 20, 10, 120, 5, 25, 30, 0},
     {0.0f, 0.0f, 60.0f, 0.0f, 10, 7, 85, 7, 0, 0, 20, 10, 50, 0, 25, 26, 0},
     {0.0f, 0.0f, 100.0f, 0.0f, 20, 10, 150, 8, 0, 0, 30, 1, 0, 0, 0, 0, 0},
-    {27.0f, 2.0f, 100.0f, 0.0f, 30, 15, 160, 5, 7281, 7281, 35, 1, 105, 3, 20, 28, 10},
+    {27.0f, 2.0f, 100.0f, 0.0f, 30, 15, 160, 5, ANGLE_DEGREES(40), ANGLE_DEGREES(40), 35, 1, 105, 3, 20, 28, 10},
 };
 const char *TTecCtrl::class_name = "TTecCtrl";
 
-TechniqueLinearPower tech_high_level_linear_power_table[19] = {
+TechniqueLinearPower tech_high_level_linear_power_table[TECHNIQUE_COUNT] = {
     {-85, 65}, {30, 42}, {370, 21}, {-125, 63}, {0, 40},
     {470, 15}, {5, 55}, {-30, 38}, {550, 9}, {1400, 60},
     {10, 1}, {10, 1}, {10, 1}, {10, 1}, {0, 0},
     {-20, 10}, {0, 0}, {0, 0}, {42, 2},
 };
-TechniqueCostScale technique_scale_table[19] = {
+TechniqueCostScale technique_scale_table[TECHNIQUE_COUNT] = {
     {0.8f, 3.0f}, {0.8f, 2.0f}, {0.6f, 2.0f}, {0.8f, 3.0f}, {0.6f, 2.0f},
     {0.4f, 2.0f}, {0.5f, 4.0f}, {0.4f, 2.0f}, {0.4f, 2.0f}, {0.1f, 2.0f},
     {1.0f, 5.0f}, {1.0f, 5.0f}, {1.0f, 5.0f}, {1.0f, 5.0f}, {1.0f, 1.0f},
@@ -133,7 +137,7 @@ BmlResource *technique_effect_bml;
 NJS_TEXLIST *technique_texture_list;
 
 #define ONE_SLOT()                                                                       \
-    if (c->target_records.get_record(0)->get_entity_id() != 0xFFFF) { \
+    if (c->target_records.get_record(0)->get_entity_id() != NO_ENTITY_ID) { \
         slots->set_target(0,                                                \
             c->target_records.get_record(0)->get_entity_id(),           \
             c->target_records.get_record(0)->get_part());           \
@@ -143,7 +147,7 @@ NJS_TEXLIST *technique_texture_list;
 #define COLLECT_TARGETS()                                              \
     list.count = 0;                                                     \
     for (i = 0; i < n; i++) {                                           \
-        if (targets == NULL || targets->entity_id == 0xFFFF) {                 \
+        if (targets == NULL || targets->entity_id == NO_ENTITY_ID) {                 \
             break;                                                      \
         }                                                               \
         list.records[i].id = targets->entity_id;                               \
@@ -152,7 +156,7 @@ NJS_TEXLIST *technique_texture_list;
     }                                                                   \
     list.count = n;
 #define AIM_AT_TARGET()                                                  \
-    if (targets->entity_id == 0xFFFF) {                                        \
+    if (targets->entity_id == NO_ENTITY_ID) {                                        \
         return;                                                         \
     }                                                                   \
     ent = find_entity_by_id(targets->entity_id);                               \
@@ -230,11 +234,11 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         level = 29;
     }
     calculated_technique_params.copy(&technique_param_table[technique]);
-    if (technique != 17 && technique != 14) {
+    if (technique != TECHNIQUE_REVERSER && technique != TECHNIQUE_RYUKER) {
         calculated_technique_params.tp_cost += level * (calculated_technique_params.tp_cost_percent / 100.0f);
     }
     switch (technique) {
-    case 0:
+    case TECHNIQUE_FOIE:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -242,9 +246,9 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
-    case 1:
+    case TECHNIQUE_GIFOIE:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -253,7 +257,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration = 40;
         break;
-    case 2:
+    case TECHNIQUE_RAFOIE:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -261,9 +265,9 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
-    case 3:
+    case TECHNIQUE_BARTA:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -271,10 +275,10 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
-    case 4:
+    case TECHNIQUE_GIBARTA:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -282,9 +286,9 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
-    case 5:
+    case TECHNIQUE_RABARTA:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -293,7 +297,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
-    case 6:
+    case TECHNIQUE_ZONDE:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -302,7 +306,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         break;
-    case 7:
+    case TECHNIQUE_GIZONDE:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -311,7 +315,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
-    case 8:
+    case TECHNIQUE_RAZONDE:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -320,7 +324,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
-    case 9:
+    case TECHNIQUE_GRANTS:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -329,7 +333,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
         break;
-    case 10:
+    case TECHNIQUE_DEBAND:
         calculated_technique_params.range = calculated_technique_params.range * (1.0f + calc_technique_boost(10, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -341,7 +345,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.pad_22 = 0;
         }
         break;
-    case 11:
+    case TECHNIQUE_JELLEN:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -350,7 +354,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         break;
-    case 12:
+    case TECHNIQUE_ZALURE:
         calculated_technique_params.range += calculated_technique_params.range_step * clamp_nonnegative_int(level - 4);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -359,7 +363,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 10) * 5;
         break;
-    case 13:
+    case TECHNIQUE_SHIFTA:
         calculated_technique_params.range = calculated_technique_params.range * (1.0f + calc_technique_boost(13, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -371,7 +375,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.pad_22 = 0;
         }
         break;
-    case 15:
+    case TECHNIQUE_RESTA:
         calculated_technique_params.range = calculated_technique_params.range * (1.0f + calc_technique_boost(15, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -383,7 +387,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.pad_22 = 0;
         }
         break;
-    case 16:
+    case TECHNIQUE_ANTI:
         calculated_technique_params.range = calculated_technique_params.range * (1.0f + calc_technique_boost(16, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -395,7 +399,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
             calculated_technique_params.pad_22 = 0;
         }
         break;
-    case 18:
+    case TECHNIQUE_MEGID:
         calculated_technique_params.range += calculated_technique_params.range_step * (level / 5);
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost = calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -403,7 +407,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         calculated_technique_params.charge_speed = lowered_charge_speed(level);
         calculated_technique_params.mental += calculated_technique_params.mental_per_level * level;
         calculated_technique_params.duration -= (capped / 5) * 5;
-        calculated_technique_params.angle = 182.04445f * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
+        calculated_technique_params.angle = DEGREES_TO_ANGLE * (calculated_technique_params.angle + calculated_technique_params.angle_step * (level / 5));
         break;
     }
     if (calculated_technique_params.duration <= 0) {
@@ -436,17 +440,17 @@ void launch_technique(s32 tech, s32 level, TObjPlayer *pl) {
     if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2 ||
         get_current_floor_area() == AREA_LOBBY) {
         switch (tech) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 18:
+        case TECHNIQUE_FOIE:
+        case TECHNIQUE_GIFOIE:
+        case TECHNIQUE_RAFOIE:
+        case TECHNIQUE_BARTA:
+        case TECHNIQUE_GIBARTA:
+        case TECHNIQUE_RABARTA:
+        case TECHNIQUE_ZONDE:
+        case TECHNIQUE_GIZONDE:
+        case TECHNIQUE_RAZONDE:
+        case TECHNIQUE_GRANTS:
+        case TECHNIQUE_MEGID:
             return;
         }
     }
@@ -465,111 +469,111 @@ void launch_technique(s32 tech, s32 level, TObjPlayer *pl) {
     ofs.z += pl->position.z;
     pl->get_hand_joint_position(&hand);
     switch (tech) {
-    case 0:
+    case TECHNIQUE_FOIE:
         if (n != 0) {
             AIM_AT_TARGET()
-            TTecFoie::create_ex(pl, &hand, &aim, td->get_cast_technique_level(0));
+            TTecFoie::create_ex(pl, &hand, &aim, td->get_cast_technique_level(TECHNIQUE_FOIE));
         } else {
-            TTecFoie::create(pl, &hand, pl->rotation.y, td->get_cast_technique_level(0));
+            TTecFoie::create(pl, &hand, pl->rotation.y, td->get_cast_technique_level(TECHNIQUE_FOIE));
         }
         break;
-    case 1:
-        TTecGiFoie::create(pl, &hand, td->get_cast_technique_level(1));
+    case TECHNIQUE_GIFOIE:
+        TTecGiFoie::create(pl, &hand, td->get_cast_technique_level(TECHNIQUE_GIFOIE));
         break;
-    case 2:
+    case TECHNIQUE_RAFOIE:
         COLLECT_TARGETS()
         if (n == 0) {
             return;
         }
-        TTecRaFoie::create_ex(pl, &hand, &list, td->get_cast_technique_level(2));
+        TTecRaFoie::create_ex(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_RAFOIE));
         break;
-    case 3:
+    case TECHNIQUE_BARTA:
         if (n != 0) {
             AIM_AT_TARGET()
-            TTecBarta::create(pl, &pl->position, &aim, td->get_cast_technique_level(3));
+            TTecBarta::create(pl, &pl->position, &aim, td->get_cast_technique_level(TECHNIQUE_BARTA));
         } else {
-            TTecBarta::create_ex(pl, &pl->position, pl->rotation.y, td->get_cast_technique_level(3));
+            TTecBarta::create_ex(pl, &pl->position, pl->rotation.y, td->get_cast_technique_level(TECHNIQUE_BARTA));
         }
         break;
-    case 4:
+    case TECHNIQUE_GIBARTA:
         if (n != 0) {
             AIM_AT_TARGET()
-            TTecGiBarta::create(pl, &hand, &aim, td->get_cast_technique_level(4));
+            TTecGiBarta::create(pl, &hand, &aim, td->get_cast_technique_level(TECHNIQUE_GIBARTA));
         } else {
-            TTecGiBarta::create_ex(pl, &hand, pl->rotation.y, td->get_cast_technique_level(4));
+            TTecGiBarta::create_ex(pl, &hand, pl->rotation.y, td->get_cast_technique_level(TECHNIQUE_GIBARTA));
         }
         break;
-    case 5:
-        TTecRaBarta::create(pl, &hand, td->get_cast_technique_level(5));
+    case TECHNIQUE_RABARTA:
+        TTecRaBarta::create(pl, &hand, td->get_cast_technique_level(TECHNIQUE_RABARTA));
         break;
-    case 6:
+    case TECHNIQUE_ZONDE:
         COLLECT_TARGETS()
         if (n == 0) {
             return;
         }
-        TTecZonde::create(pl, &hand, &list, td->get_cast_technique_level(6));
+        TTecZonde::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_ZONDE));
         break;
-    case 7:
+    case TECHNIQUE_GIZONDE:
         COLLECT_TARGETS()
         if (n == 0) {
             return;
         }
-        TTecGiZonde::create(pl, &hand, &list, td->get_cast_technique_level(7));
+        TTecGiZonde::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_GIZONDE));
         break;
-    case 8:
-        TTecRaZonde::create(pl, &hand, td->get_cast_technique_level(8));
+    case TECHNIQUE_RAZONDE:
+        TTecRaZonde::create(pl, &hand, td->get_cast_technique_level(TECHNIQUE_RAZONDE));
         break;
-    case 9:
+    case TECHNIQUE_GRANTS:
         COLLECT_TARGETS()
         if (n == 0) {
             return;
         }
-        TTecGrants::create(pl, &hand, &list, td->get_cast_technique_level(9));
+        TTecGrants::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_GRANTS));
         break;
-    case 10:
+    case TECHNIQUE_DEBAND:
         COLLECT_TARGETS()
-        TTecDeband::create(pl, &hand, &list, td->get_cast_technique_level(10));
+        TTecDeband::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_DEBAND));
         break;
-    case 11:
+    case TECHNIQUE_JELLEN:
         COLLECT_TARGETS()
-        TTecJelin::create(pl, &hand, &list, td->get_cast_technique_level(11));
+        TTecJelin::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_JELLEN));
         break;
-    case 12:
+    case TECHNIQUE_ZALURE:
         COLLECT_TARGETS()
-        TTecZarua::create_instance(pl, &hand, &list, td->get_cast_technique_level(12));
+        TTecZarua::create_instance(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_ZALURE));
         break;
-    case 13:
+    case TECHNIQUE_SHIFTA:
         COLLECT_TARGETS()
-        TTecSifta::create_instance(pl, &hand, &list, td->get_cast_technique_level(13));
+        TTecSifta::create_instance(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_SHIFTA));
         break;
-    case 14:
+    case TECHNIQUE_RYUKER:
         if (is_split_screen()) {
             TTecLuker::create(pl, &hand, &ofs, 0);
         } else if (local_client_id == pl->get_entity_id()) {
             TTecLuker::create(pl, &hand, &ofs, 0);
         }
         break;
-    case 15:
+    case TECHNIQUE_RESTA:
         COLLECT_TARGETS()
-        TTecResta::create(pl, &hand, &list, td->get_cast_technique_level(15));
+        TTecResta::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_RESTA));
         break;
-    case 16:
+    case TECHNIQUE_ANTI:
         COLLECT_TARGETS()
-        TTecAnti::create(pl, &hand, &list, td->get_cast_technique_level(16));
+        TTecAnti::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_ANTI));
         break;
-    case 17:
+    case TECHNIQUE_REVERSER:
         COLLECT_TARGETS()
         if (n == 0) {
             return;
         }
-        TTecReverser::create(pl, &hand, &list, td->get_cast_technique_level(17));
+        TTecReverser::create(pl, &hand, &list, td->get_cast_technique_level(TECHNIQUE_REVERSER));
         break;
-    case 18:
+    case TECHNIQUE_MEGID:
         if (n != 0) {
             AIM_AT_TARGET()
-            TTecMegid::create(pl, &hand, &aim, td->get_cast_technique_level(18));
+            TTecMegid::create(pl, &hand, &aim, td->get_cast_technique_level(TECHNIQUE_MEGID));
         } else {
-            TTecMegid::create_ex(pl, &hand, pl->rotation.y, td->get_cast_technique_level(18));
+            TTecMegid::create_ex(pl, &hand, pl->rotation.y, td->get_cast_technique_level(TECHNIQUE_MEGID));
         }
         break;
     }
@@ -594,26 +598,26 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         return;
     }
     switch (kind) {
-    case 0:
+    case TECHNIQUE_FOIE:
         ONE_SLOT();
         break;
-    case 2:
+    case TECHNIQUE_RAFOIE:
         ONE_SLOT();
         break;
-    case 3:
+    case TECHNIQUE_BARTA:
         ONE_SLOT();
         break;
-    case 4:
+    case TECHNIQUE_GIBARTA:
         ONE_SLOT();
         break;
-    case 6:
+    case TECHNIQUE_ZONDE:
         ONE_SLOT();
         break;
-    case 7: {
+    case TECHNIQUE_GIZONDE: {
         int n = 0;
         int i;
         for (i = 0; i < c->target_records.get_count(); i++) {
-            if (c->target_records.get_record(n)->get_entity_id() != 0xFFFF) {
+            if (c->target_records.get_record(n)->get_entity_id() != NO_ENTITY_ID) {
                 slots->set_target(n,
                     c->target_records.get_record(n)->get_entity_id(),
                     c->target_records.get_record(n)->get_part());
@@ -623,15 +627,15 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         slots->set_tech_level(n);
         break;
     }
-    case 9:
+    case TECHNIQUE_GRANTS:
         ONE_SLOT();
         break;
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 15:
-    case 16: {
+    case TECHNIQUE_DEBAND:
+    case TECHNIQUE_JELLEN:
+    case TECHNIQUE_ZALURE:
+    case TECHNIQUE_SHIFTA:
+    case TECHNIQUE_RESTA:
+    case TECHNIQUE_ANTI: {
         int i;
         int n = 0;
         for (i = 0; i < c->target_records.get_count(); i++) {
@@ -643,10 +647,10 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         slots->set_tech_level(n);
         break;
     }
-    case 17:
+    case TECHNIQUE_REVERSER:
         ONE_SLOT();
         break;
-    case 18:
+    case TECHNIQUE_MEGID:
         ONE_SLOT();
         break;
     }
@@ -668,41 +672,41 @@ void create_technique_charge_light(u32 kind, void *owner) {
     TechniqueParams *p = get_technique_base_params(kind);
     s32 base = p->charge_speed + p->duration + 50;
     switch (kind) {
-    case 1:
+    case TECHNIQUE_GIFOIE:
         CHARGE_LIGHT(1.0f, 1.0f, 0.5f, 0.0f, TTecFireCharge)
         break;
-    case 0:
-    case 2:
+    case TECHNIQUE_FOIE:
+    case TECHNIQUE_RAFOIE:
         CHARGE_LIGHT(1.0f, 1.0f, 0.5f, 0.0f, TTecFireCharge)
         break;
-    case 3:
-    case 4:
+    case TECHNIQUE_BARTA:
+    case TECHNIQUE_GIBARTA:
         CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 1.0f, TTecIceCharge)
         break;
-    case 5:
+    case TECHNIQUE_RABARTA:
         CHARGE_LIGHT(1.0f, 0.3f, 0.7f, 1.0f, TTecIceCharge)
         break;
-    case 6:
-    case 7:
-    case 8:
+    case TECHNIQUE_ZONDE:
+    case TECHNIQUE_GIZONDE:
+    case TECHNIQUE_RAZONDE:
         CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 0.3f, TTecThunderCharge)
         break;
-    case 9:
-    case 15:
-    case 16:
-    case 17:
+    case TECHNIQUE_GRANTS:
+    case TECHNIQUE_RESTA:
+    case TECHNIQUE_ANTI:
+    case TECHNIQUE_REVERSER:
         CHARGE_LIGHT(1.0f, 1.0f, 1.0f, 1.0f, TTecLightCharge)
         break;
-    case 10:
-    case 11:
-    case 12:
-    case 14:
+    case TECHNIQUE_DEBAND:
+    case TECHNIQUE_JELLEN:
+    case TECHNIQUE_ZALURE:
+    case TECHNIQUE_RYUKER:
         CHARGE_LIGHT(1.0f, 0.3f, 0.9f, 1.0f, TTecSupportCharge)
         break;
-    case 13:
+    case TECHNIQUE_SHIFTA:
         CHARGE_LIGHT(1.0f, 0.9f, 0.3f, 1.0f, TTecSupportCharge)
         break;
-    case 18:
+    case TECHNIQUE_MEGID:
         CHARGE_LIGHT(1.0f, 0.6f, 0.2f, 0.7f, TTecMegidCharge)
         break;
     }
@@ -740,7 +744,7 @@ f32 calc_technique_boost(s32 technique, u16 actor) {
     s32 i;
 
     sum = 0.0f;
-    if (actor >= 4) {
+    if (actor >= ARRAY_COUNT(technique_boost_tables)) {
         return sum;
     }
     for (i = 0; i < 6; i++) {
@@ -769,7 +773,7 @@ u32 get_technique_caster_flags(s32 technique, u16 actor) {
         if (player != NULL) {
             flags += player->get_battle_value(actor, technique);
             switch (technique) {
-            case 18:
+            case TECHNIQUE_MEGID:
                 if (player->get_battle_value(actor, technique) == 1.0f) {
                     flags |= 1;
                 }

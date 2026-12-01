@@ -16,6 +16,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/FileExtension.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 static const char gstream_class_name[] = "TGStream";
@@ -103,7 +104,7 @@ s32 TGStream::get_resource_file_size(const char *filename) {
 
 void load_area_gsl(void) {
     s32 current_floor_area_type = get_current_floor_area();
-    if (current_floor_area_type < 23) {
+    if (current_floor_area_type < ARRAY_COUNT(ultimate_area_gsl_filename_table)) {
         if (TObjEneDD::check_v2_mode()) {
             open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
         } else {
@@ -128,8 +129,8 @@ u8 *TGStream::load_file(const char *name) {
     if (size <= 0) {
         return 0;
     }
-    sectors = (size + 0x7FF) / 2048;
-    buf = (u8 *)alloc(sectors << 0xB);
+    sectors = (size + 0x7FF) / 0x800;
+    buf = (u8 *)alloc(sectors << 11);
     if (buf == 0) {
         return 0;
     }
@@ -146,14 +147,14 @@ s32 TGStream::read_whole_file(const char *name, u8 *dst) {
     if (size <= 0) {
         return -1;
     }
-    n = size / 2048;
+    n = size / 0x800;
     if (n > 0) {
         stream.read_sectors_sync(n, dst);
     }
-    rem = size % 2048;
+    rem = size % 0x800;
     if (rem > 0) {
         stream.read_sectors_sync(1, gstream_sector_buffer);
-        move_data(((dst + n * 2048)), ((const void *)gstream_sector_buffer), rem);
+        move_data(((dst + n * 0x800)), ((const void *)gstream_sector_buffer), rem);
     }
     return size;
 }
@@ -167,9 +168,9 @@ s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
     if (size <= 0) {
         return -1;
     }
-    sectors = (size + 0x7FF) / 2048;
+    sectors = (size + 0x7FF) / 0x800;
     if (stream.archive_entry != NULL && stream.archive_entry->decoded_size != 0) {
-        buf = (u8 *)alloc(((stream.archive_entry->decoded_size + 0x7FF) / 2048) << 11);
+        buf = (u8 *)alloc(((stream.archive_entry->decoded_size + 0x7FF) / 0x800) << 11);
         if (buf == 0) {
             file_debug_printf("TGStream::gsSctLoadFile Malloc Failed.");
         }
@@ -192,7 +193,7 @@ void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
         run_frame();
     }
     reset_read_state();
-    gstream_read_offset += sector_count << 0xB;
+    gstream_read_offset += sector_count << 11;
 }
 
 void TGStream::reset() { gstream_read_offset = 0; reset_gstream_buffer(); }
@@ -240,7 +241,7 @@ void close_gsl_archive(void) {
 void open_gsl_archive(char *name) {
     GslArchiveEntry *e;
     s32 i;
-    strncpy(gsl_archive_filename, name, 0x20);
+    strncpy(gsl_archive_filename, name, sizeof(gsl_archive_filename));
     if (gsl_archive_write_mode == 0) {
         gsl_adxf_handle = ADXF_Open(name, 0);
         if (gsl_adxf_handle != 0) {
@@ -280,7 +281,7 @@ void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
         run_frame();
     }
     reset_read_state();
-    gstream_read_offset += sector_count << 0xB;
+    gstream_read_offset += sector_count << 11;
 }
 
 void TGStream::align_read_offset(s32 alignment) {
@@ -313,7 +314,7 @@ s32 get_gstream_buffered_bytes(void) {
   unsigned long unread;
   unread = gstream_buffer_read_offset;
   unread = gstream_buffer_valid_size - unread;
-  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 0x1F);
+  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 31);
 }
 
 s32 refill_gstream_buffer(AdxfHandle *handle) {
@@ -330,7 +331,7 @@ s32 refill_gstream_buffer(AdxfHandle *handle) {
         if (chunk_size > 0) {
             gstream_buffer_valid_size = chunk_size;
             gstream_buffer_read_offset = 0;
-            read_data_sync(handle, (chunk_size + 0x7FF) / 2048, gstream_tmp_buffer);
+            read_data_sync(handle, (chunk_size + 0x7FF) / 0x800, gstream_tmp_buffer);
         }
     }
     return get_gstream_buffered_bytes();
@@ -356,13 +357,13 @@ TGStream::TGStream(const char *file, s32 direct_read_mode) {
         adxf_handle = gsl_adxf_handle;
         ADXF_Seek(adxf_handle, archive_entry->archive_offset, 0);
         gstream_file_size = archive_entry->file_size;
-        strncpy(name, archive_entry->name, 0x20);
+        strncpy(name, archive_entry->name, sizeof(name));
     } else {
         size = get_disc_file_size(file);
         gstream_file_size = size;
         if (size > 0) {
             adxf_handle = ADXF_Open(file, 0);
-            strncpy(name, file, 0x20);
+            strncpy(name, file, sizeof(name));
         } else {
             gstream_file_size = 0;
             name[0] = 0;

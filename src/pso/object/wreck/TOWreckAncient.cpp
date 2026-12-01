@@ -29,6 +29,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/system/ArrayCount.h"
 
 // The wreck family is one TU built with -inline off,deferred: its code runs Brakable05, Brakable, 07, 06, 05,
 // 04, 01, TOWreckAncient while its strings, name pointers and vtables run the other way, so the source is
@@ -125,7 +126,7 @@ extern const TObjChipParams wreck_ancient_brakable_debris_param_table = {
     { 0x400, 0x100, 0x400 },
     1, 30,
     0.0f, 0.6f,
-    0, 0, 30,
+    0, 0, 0x1E,
 };
 
 BmlResource *wreck_ancient_bml_resource;
@@ -277,11 +278,11 @@ void TOWreckAncientBrakable::run_task() {
         state = 0;
     case 0:
         id = switch_id;
-        if ((id >= 0) && (id < 0x100) && (is_current_floor_switch_set((u16) id) == 1)) {
+        if ((id >= 0) && (id < 256) && (is_current_floor_switch_set((u16) id) == 1)) {
             state = 1;
             play_sound_effect(0x43C11, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
-            spawn_particle_effect(&this->position, 0x45);
-            spawn_particle_effect(&this->position, 0x46);
+            spawn_particle_effect(&this->position, 69);
+            spawn_particle_effect(&this->position, 70);
             spawn_debris();
         }
         return;
@@ -301,7 +302,7 @@ void TOWreckAncientBrakable::spawn_debris() {
     p.pos.y = position.y;
     p.pos.z = position.z;
     p.floor_y = p.pos.y;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(arr.offsets); i++) {
         VecCopy(&tmp, &arr.offsets[i]);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, rotation.y);
@@ -326,7 +327,7 @@ TOWreckAncientBrakable05::TOWreckAncientBrakable05(ObjectSetData *set_data) : TO
     init_collision_body_parts(this, &TOWreckAncient::collision_body_templates[3], 1);
     register_object_by_id();
     switch_id = set_params[0];
-    if (switch_id < 0 || switch_id >= 0x100) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
 }

@@ -7,6 +7,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponMechgun::transform_model_node() {
     if ((s32) this->effectJoint == get_model_node_counter()) {
@@ -20,7 +21,7 @@ void TItemWeaponMechgun::emit_marker_effects() {
     } else {
         launch_shot(&muzzle[1], 0, 0, 1);
     }
-    advance_angle_wrap(&effectAngle, 0x2000);
+    advance_angle_wrap(&effectAngle, ANGLE_DEGREES(45));
     effectFrame = 1;
 }
 

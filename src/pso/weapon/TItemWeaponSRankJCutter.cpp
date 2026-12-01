@@ -9,6 +9,8 @@
 #include "pso/player/PlayerAttackController.h"
 #include "pso/weapon/TItemWeaponSRankPunch.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
@@ -57,7 +59,7 @@ void enlarge_s_rank_j_cutter_blade(TObjBase *object) {
 }
 
 void init_slicer_launch_state(SlicerLaunchState *s) {
-    s->player_id = 0xFFFF;
+    s->player_id = NO_ENTITY_ID;
     s->item_id = -1;
     s->texlist = 0;
     s->attack_kind = -1;
@@ -67,5 +69,5 @@ void init_slicer_launch_state(SlicerLaunchState *s) {
     s->color.g = 0.0f;
     s->color.r = 0.0f;
     s->color.a = 0.0f;
-    s->spin_velocity = -0x2AAA;
+    s->spin_velocity = -ANGLE_DEGREES(60);
 }

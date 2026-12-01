@@ -196,11 +196,11 @@ PppVjCompressionState *init_net_list(s16 count1, s16 count2) {
     s16 i;
     PppVjCompressionState *p = &vj_comp;
 
-    if (count1 > 0 && count1 <= 0x10) {
+    if (count1 > 0 && count1 <= 16) {
         p->rstate = vj_rstate;
         p->max = count1 - 1;
     }
-    if (count2 > 0 && count2 <= 0x10) {
+    if (count2 > 0 && count2 <= 16) {
         p->tstate = vj_tstate;
         p->max_tx = count2 - 1;
     }

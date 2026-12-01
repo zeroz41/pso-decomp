@@ -90,7 +90,7 @@ TSetEvtDestroy::TSetEvtDestroy(TObject* parent, SetDestroyEventRecord* event) : 
         m_event_context.cursor = event->action_offset;
         m_countdown = event->delay_ticks;
         m_phase = 0;
-        m_enemy_tasks = new TEnemyTaskList(this, 0x20);
+        m_enemy_tasks = new TEnemyTaskList(this, 32);
     } else {
         queue_destruction();
     }

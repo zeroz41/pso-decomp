@@ -17,6 +17,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 
@@ -41,14 +42,14 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
         mask |= 0x100000;
     }
     if (this->bodies->flags & mask) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             obj = TObjPlayer::get_battle_param(i);
             if (obj == 0) {
                 break;
             }
             if (obj_is_hit_receivable(obj) && obj != this->owner &&
                 is_target_eligible(obj->actorFlags) &&
-                !(fabs_float(pos.y - obj->body_center.y) > 3e+01f)) {
+                !(fabs_float(pos.y - obj->body_center.y) > 30.0f)) {
                 ok = 1;
                 if (history != 0 && attack_target_history_add(history, obj) == 0) {
                     ok = 0;
@@ -79,7 +80,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
     switch (state) {
     case 0:
         age++;
-        if ((f32)age >= 1.5e+02f) {
+        if ((f32)age >= 150.0f) {
             queue_destruction();
             return;
         }
@@ -105,7 +106,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         position.x = pos.x;
         position.z = pos.z;
         d = pos.y - position.y;
-        if (d > 2e+01f) {
+        if (d > 20.0f) {
             bodies->flags |= 4;
             bodies->flags &= ~2;
         } else {
@@ -116,7 +117,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         if (this->deliver_direct_no_history(&this->contact, &this->attack) != 0) {
             ((TObjEneBm9Mericarol *)(find_entity_by_id(owner_id)))->notify_bomb_hit();
             if (attack.kind == 0 && this->final_blast != 0) {
-                attack.kind = 0x12;
+                attack.kind = 18;
                 this->deliver_direct_no_history(&this->contact, &this->attack);
             }
             queue_destruction();
@@ -126,9 +127,9 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
     default:
         if (effect == NULL) {
             r1.x = 0;
-            r1.y = this->yaw + 0x4000;
+            r1.y = this->yaw + ANGLE_DEGREES(90);
             r1.z = 0;
-            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 0x207, 0x40);
+            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 519, 0x40);
             if (effect != NULL) {
                 effect->enable();
             }
@@ -137,7 +138,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         }
         if (phase_effect == NULL) {
             r2.x = 0;
-            r2.y = this->yaw + 0x4000;
+            r2.y = this->yaw + ANGLE_DEGREES(90);
             r2.z = 0;
             phase_effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id, 0x40);
             if (phase_effect != NULL) {
@@ -187,14 +188,14 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     this->attack.power = power;
     switch (owner->get_phase()) {
     case 1:
-        phase_effect_id = 0x20A;
+        phase_effect_id = 522;
         break;
     case 2:
-        phase_effect_id = 0x209;
+        phase_effect_id = 521;
         break;
     case 0:
     default:
-        phase_effect_id = 0x208;
+        phase_effect_id = 520;
         break;
     }
     bodies->radius = 2.0f;

@@ -19,6 +19,7 @@
 #include "pso/network/NetStackTypes.h"
 #include "pso/network/NetTcpState.h"
 #include "pso/network/NetApi.h"
+#include "pso/system/ArrayCount.h"
 
 /* This file's functions. */
 void clear_position(TcpTcb *tcb);
@@ -71,9 +72,9 @@ s16 NetTCPInit(void) {
     for (i = 0; i < (n = tcp_protocol_state.count); i++) {
         e->listener = -1;
         e->state = 0;
-        e->tag[0] = 0x54;
-        e->tag[1] = 0x43;
-        e->tag[2] = 0x42;
+        e->tag[0] = 'T';
+        e->tag[1] = 'C';
+        e->tag[2] = 'B';
         e->index = i;
         e++;
     }
@@ -81,9 +82,9 @@ s16 NetTCPInit(void) {
     tcp_protocol_state.port = 0;
     NetStoreTick((s32 *)&tcp_protocol_state.iss);
     tcp_protocol_state.port_max = 0x7FF;
-    tcp_protocol_state.port_min = 0x400;
+    tcp_protocol_state.port_min = 1024;
     tcp_protocol_state.keepidle = 0x3840;
-    tcp_protocol_state.keepintvl = 0x96;
+    tcp_protocol_state.keepintvl = 150;
     tcp_protocol_state.rexmtthresh = 3;
     tcp_protocol_state.sack_flags = 0;
     tcp_protocol_state.sack_flags |= 1;
@@ -103,15 +104,15 @@ s16 NetTCPInit(void) {
     tcp_protocol_state.backoff[1] = 2;
     tcp_protocol_state.backoff[2] = 4;
     tcp_protocol_state.backoff[3] = 8;
-    tcp_protocol_state.backoff[4] = 0x10;
-    tcp_protocol_state.backoff[5] = 0x20;
-    tcp_protocol_state.backoff[6] = 0x40;
-    tcp_protocol_state.backoff[7] = 0x40;
-    tcp_protocol_state.backoff[8] = 0x40;
-    tcp_protocol_state.backoff[9] = 0x40;
-    tcp_protocol_state.backoff[10] = 0x40;
-    tcp_protocol_state.backoff[11] = 0x40;
-    tcp_protocol_state.backoff[12] = 0x40;
+    tcp_protocol_state.backoff[4] = 16;
+    tcp_protocol_state.backoff[5] = 32;
+    tcp_protocol_state.backoff[6] = 64;
+    tcp_protocol_state.backoff[7] = 64;
+    tcp_protocol_state.backoff[8] = 64;
+    tcp_protocol_state.backoff[9] = 64;
+    tcp_protocol_state.backoff[10] = 64;
+    tcp_protocol_state.backoff[11] = 64;
+    tcp_protocol_state.backoff[12] = 64;
     NetRegisterTimer(500, (s16)(1), (NetTimerCallback)(tcp_slowtimo));
     NetRegisterTimer(100, (s16)(1), (NetTimerCallback)(tcp_fasttimo));
     return 0;
@@ -171,7 +172,7 @@ extern void tcp_slowtimo(void) {
     tcb = g->tcbs;
     for (i = 0; i < g->count; tcb++, i++) {
         if (tcb->state != 0 && tcb->state == 1) {
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(tcb->timers); j++) {
                 if (tcb->timers[j] > 0) {
                     tcb->timers[j]--;
                     if (tcb->timers[j] == 0) {
@@ -263,7 +264,7 @@ extern s32 tcp_timers(TcpTcb *tcb, s16 timer) {
             if (tcb->idle >= keep + ((g->maxidle < keep * 8) ? g->maxidle : keep * 8)) {
                 goto drop;
             }
-            tcp_respond(&tcb->remote, &tcb->local, tcb->hdr.sport, tcb->hdr.dport, tcb->snd_una - 1, tcb->rcv_nxt, 16);
+            tcp_respond(&tcb->remote, &tcb->local, tcb->hdr.sport, tcb->hdr.dport, tcb->snd_una - 1, tcb->rcv_nxt, 0x10);
             tcb->timers[2] = (g->keepintvl < tcb->keepidle) ? g->keepintvl : tcb->keepidle;
         } else if (keep != 0) {
             tcb->timers[2] = keep;
@@ -463,7 +464,7 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
             if (win < 0) {
                 win = -win;
             }
-            lim = ((tp->maxseg > 0x28) ? (tp->maxseg - 0x28) : 1) << 1;
+            lim = ((tp->maxseg > 40) ? (tp->maxseg - 40) : 1) << 1;
             if ((u32)win >= (u32)lim) {
                 goto send;
             }
@@ -477,10 +478,10 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
             tp->timers[1] = t * ts->backoff[tp->rxtshift];
             if (tp->timers[1] < 10) {
                 tp->timers[1] = 10;
-            } else if (tp->timers[1] > 0x78) {
-                tp->timers[1] = 0x78;
+            } else if (tp->timers[1] > 120) {
+                tp->timers[1] = 120;
             }
-            if (tp->rxtshift < 0xc) {
+            if (tp->rxtshift < 12) {
                 tp->rxtshift++;
             }
         }
@@ -522,7 +523,7 @@ send:
             sack_length = 2;
             i = 0;
             optlen += 2;
-            while (i < 5 && q->sack[0].start != q->sack[0].end && (s32)optlen + 8 <= 0x28) {
+            while (i < 5 && q->sack[0].start != q->sack[0].end && (s32)optlen + 8 <= 40) {
                 tmp4 = q->sack[0].start;
                 tmp4b = q->sack[0].end;
                 NetMemcpy(optp + optlen, &tmp4, 4);
@@ -666,7 +667,7 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     NetPacket *pkt;
     UdpSendOptions opts;
 
-    NetMemset(&opts, 0, 0x10);
+    NetMemset(&opts, 0, 16);
     if (!AT_IP_IsReachable(dst, src_addr)) {
         return -1;
     }
@@ -692,8 +693,8 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
         return -0x101;
     }
     pkt->fragment_count = 1;
-    pkt->total_bytes = 0x14;
-    pkt->fragments[0].length = 0x14;
+    pkt->total_bytes = 20;
+    pkt->fragments[0].length = 20;
     NetMemcpy(&hdr.sport, &src.sport, 2);
     NetMemcpy(&hdr.dport, p1, 2);
     NetMemcpy(&hdr.seq, p2, 4);
@@ -892,7 +893,7 @@ s16 tcp_input(NetPacket *pkt, NetworkAddress *remote, NetworkAddress *local) {
     } else {
         body = 0;
     }
-    if (len < 0x14) {
+    if (len < 20) {
         goto drop;
     }
     if ((u16)pkt->total_bytes < len) {
@@ -1010,7 +1011,7 @@ retry:
         ent_new->rcv_adv = ent_new->rcv_nxt = ent_new->irs + 1;
         ent_new->flags |= 1;
         ent_new->t_state = 3;
-        ent_new->timers[2] = 0x96;
+        ent_new->timers[2] = 150;
         switch (ent_new->initial_window) {
         case 1:
             ent_new->snd_cwnd = ent_new->maxseg;
@@ -1096,8 +1097,8 @@ retry:
                 found->rxtcur = (found->srtt >> 3) + found->rttvar;
                 if (found->rxtcur < 2) {
                     found->rxtcur = 2;
-                } else if (found->rxtcur > 0x80) {
-                    found->rxtcur = 0x80;
+                } else if (found->rxtcur > 128) {
+                    found->rxtcur = 128;
                 }
                 found->rtt = 0;
             }
@@ -1346,8 +1347,8 @@ retry:
             found->rxtcur = (found->srtt >> 3) + found->rttvar;
             if (found->rxtcur < 2) {
                 found->rxtcur = 2;
-            } else if (found->rxtcur > 0x80) {
-                found->rxtcur = 0x80;
+            } else if (found->rxtcur > 128) {
+                found->rxtcur = 128;
             }
         }
         if (hdr.ack == found->snd_max) {
@@ -1406,7 +1407,7 @@ retry:
                     tcp_free_rcv_buf(found);
                 }
                 clear_position(found);
-                found->timers[3] = 0x78;
+                found->timers[3] = 120;
             }
             break;
         case 8:
@@ -1417,7 +1418,7 @@ retry:
             }
             break;
         case 10:
-            found->timers[3] = 0x78;
+            found->timers[3] = 120;
             goto dropafterack;
         }
         break;
@@ -1504,10 +1505,10 @@ fin_check:
             tcp_free_rcv_buf(found);
         }
         clear_position(found);
-        found->timers[3] = 0x78;
+        found->timers[3] = 120;
         break;
     case 10:
-        found->timers[3] = 0x78;
+        found->timers[3] = 120;
         break;
     }
 send_pending:
@@ -1605,7 +1606,7 @@ s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
           {
             break;
           }
-          if ((sz > 0x22) || (sz < 0xa))
+          if ((sz > 34) || (sz < 10))
           {
             break;
           }
@@ -1654,11 +1655,11 @@ void insert_item_at(TcpTcb *tcb, s16 idx, s32 a, s32 b) {
     if (idx > n + 1) {
         return;
     }
-    if (idx > 0x1F) {
+    if (idx > ARRAY_COUNT(tcb->segs) - 1) {
         return;
     }
-    if (n >= 0x1F) {
-        tcb->seg_top = 0x1E;
+    if (n >= ARRAY_COUNT(tcb->segs) - 1) {
+        tcb->seg_top = ARRAY_COUNT(tcb->segs) - 2;
     }
     for (i = tcb->seg_top; i >= idx; i--) {
         tcb->segs[i + 1] = tcb->segs[i];
@@ -2276,7 +2277,7 @@ s16 AT_TCP_Connect(s16 handle, NetworkAddress *addr, s16 port) {
     }
     e->snd_cwnd = (u16)get_snd_space(e);
     e->t_state = 2;
-    e->timers[2] = 0x96;
+    e->timers[2] = 150;
     {
         u32 *t = &tcp_protocol_state.iss;
         u32 v = *t;
@@ -2438,8 +2439,8 @@ void tcp_init_tcb(s16 idx) {
     t->index = idx;
     t->state = 1;
     t->t_state = 0;
-    t->maxseg = 0x7FFF;
-    t->peer_mss = 0x218;
+    t->maxseg = 0x7FFF;  /* no MSS yet: the peer's MSS lowers it */
+    t->peer_mss = 536;
     t->flags = 0;
     t->shutdown = 0;
     t->srtt = 0;
@@ -2457,7 +2458,7 @@ void tcp_init_tcb(s16 idx) {
     NetMemset(&t->ip6_opts, 0, sizeof(t->ip6_opts));
     t->sack_flags = tcp_protocol_state.sack_flags;
     p = t->sack;
-    for (i = 0; i < 5; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(t->sack); i++, p++) {
         p->end = 0;
         p->start = 0;
     }

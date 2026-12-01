@@ -13,19 +13,19 @@ __declspec(section ".rodata") extern const DragonAttackParams enemy_dd_attack_pa
 
 // Per variant (0 normal, 1 rare, 2 the tower's), as Gibon's twins: the reset_hp blocks and the param block.
 __declspec(section ".rodata") extern const u32 re2_flower_base_stat_ids[3] ATTRIBUTE_ALIGN(4) = {
-    0x00000004, 0x00000005, 0x00000025,
+    4, 5, 37,
 };
 
 __declspec(section ".rodata") extern const u32 re2_flower_attack_stat_ids[3] ATTRIBUTE_ALIGN(4) = {
-    0x00000004, 0x00000005, 0x00000025,
+    4, 5, 37,
 };
 
 __declspec(section ".rodata") extern const u32 re2_flower_resist_stat_ids[3] ATTRIBUTE_ALIGN(4) = {
-    0x00000004, 0x00000005, 0x00000025,
+    4, 5, 37,
 };
 
 __declspec(section ".rodata") extern const u32 re2_flower_param_ids[3] ATTRIBUTE_ALIGN(4) = {
-    0x00000004, 0x00000005, 0x00000025,
+    4, 5, 37,
 };
 
 __declspec(section ".rodata") extern const char re2_flower_model_name_re2_b_flower_root_nj[] ATTRIBUTE_ALIGN(4) = "re2_b_flower_root.nj";

@@ -10,6 +10,7 @@
 #include "pso/ui/frontend/TAdLoadQuestPrtTxtGC.h"
 #include "pso/ui/frontend/TAdLdQuestPrtGC.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -17,7 +18,7 @@ TWindowCost *create_cost_window(s32 client) {
     if (TCameraCtrl::get_camera_id() <= 2) {
         return NULL;
     }
-    return new TWindowCost(get_window_layout_position(0x59), client, TWindowSubStatusDisp::get_message_10(0x109));
+    return new TWindowCost(get_window_layout_position(89), client, TWindowSubStatusDisp::get_message_10(265));
 }
 
 void TAdLoadQuestGC::render() {}
@@ -31,7 +32,7 @@ TAdLoadQuestGC::~TAdLoadQuestGC() {
         quest_display->queue_destruction();
         quest_display = NULL;
     }
-    for (u32 i = 0; i < 3; ++i) {
+    for (u32 i = 0; i < ARRAY_COUNT(arrows); ++i) {
         arrows[i] = TAdLoadQuestGC::get_text(2 - i);
         if (arrows[i] != NULL) arrows[i]->queue_destruction();
     }
@@ -39,7 +40,7 @@ TAdLoadQuestGC::~TAdLoadQuestGC() {
         lines[i] = TAdLoadQuestGC::get_line(1 - i);
         if (lines[i] != NULL) lines[i]->queue_destruction();
     }
-    for (u32 i = 0; i < 3; ++i) {
+    for (u32 i = 0; i < ARRAY_COUNT(cells); ++i) {
         cells[i] = TAdLoadQuestGC::get_cell(2 - i);
         if (cells[i] != NULL) cells[i]->queue_destruction();
     }

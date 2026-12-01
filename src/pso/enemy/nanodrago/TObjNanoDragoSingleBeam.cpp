@@ -26,6 +26,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/MatrixVector.h"
+#include "pso/math/AngleUnits.h"
 
 
 s32 TObjEneNanoDrago::get_int_parameter(s32 index) {
@@ -78,8 +79,8 @@ void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollid
             nano_drago->trigger_hit_camera_shake(target);
         }
     }
-    spawn_particle_effect(&target->body_center, 0xFB);
-    spawn_particle_effect(&target->body_center, 0xFC);
+    spawn_particle_effect(&target->body_center, 251);
+    spawn_particle_effect(&target->body_center, 252);
 }
 
 s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
@@ -157,13 +158,13 @@ TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s
     velocity.z *= s;
     owner_id = owner->get_entity_id();
     angle.x = 0;
-    angle.y = (s32)(10430.38043493439 * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + 0x4000;
-    angle.z = 0x4000 - (s32)(10430.38043493439 * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
-    effect = spawn_particle_effect_with_rotation(origin, &angle, 0xF5, 2);
+    angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
+    angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
+    effect = spawn_particle_effect_with_rotation(origin, &angle, 245, 2);
     if (this->trail != 0) {
         VecCopy(&trail_pos, &pos);
         snap_to_ground(&trail_pos);
-        trail_effect = spawn_continuous_particle_effect_with_flags(&trail_pos, 0xF9, 2);
+        trail_effect = spawn_continuous_particle_effect_with_flags(&trail_pos, 249, 2);
         trail_snap_timer = 0;
     } else {
         trail_effect = NULL;

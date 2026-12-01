@@ -48,6 +48,8 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 s16 TObjPlayer::get_atp() { return this->atp; }
@@ -159,15 +161,15 @@ void TObjEneDimedian::apply_subtype() {
     switch (subtype) {
     case 2:
         variant = 0;
-        set_param(0x2B);
+        set_param(43);
         return;
     case 1:
         variant = 1;
-        set_param(0x2A);
+        set_param(42);
         return;
     default:
         variant = 2;
-        set_param(0x29);
+        set_param(41);
         return;
     }
 }
@@ -205,13 +207,13 @@ void TObjEneDimedian::render() {
     Vec pos;
     if (actor_frame_tick != dimedian_last_draw_tick[variant]) {
         dimedian_last_draw_tick[variant] = actor_frame_tick;
-        scroll_chunk_plist_uvs((s16 *)dimedian_resource_handles[variant], 0xE, 0, 0);
+        scroll_chunk_plist_uvs((s16 *)dimedian_resource_handles[variant], 14, 0, 0);
     }
     camera = 0;
     if (is_split_screen()) {
         camera = TCameraCtrl::get_camera_mode();
     }
-    vis = classify_actor_view_detail(2e+02f, 4e+02f, 3e+01f);
+    vis = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
     if (vis == 0) {
         return;
     }
@@ -341,17 +343,17 @@ BmlResourceDescriptor dimedian_resource_descriptor = {
     dimedian_bml_filename, dimedian_model_name_table, dimedian_motion_name_table, 3, 12,
 };
 TObjMotionAction dimedian_action_table[11] = {
-    {1, 0, 9, 0.6f, 1},
-    {2, 0, 7, 0.6f, 0x20},
-    {1, 2, 0xB, 1.0f, 1},
-    {2, 0, 1, 1.0f, 4},
-    {2, 0, 2, 1.0f, 4},
-    {1, 0, 8, 1.0f, 1},
-    {2, 0, 3, 1.0f, 8},
-    {2, 0, 0xA, 0.8f, 0x20},
-    {3, 0, 5, 0.6f, 0x10},
-    {3, 0, 4, 0.6f, 0x10},
-    {2, 0, 6, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 2, 11, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4},
+    {MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20},
+    {MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20},
 };
 EnemyMoveParams dimedian_movement_params[3] = {
     {225.0f, 0.75f, 0x400, {0, 0x1E0000, 1, 0}},
@@ -424,27 +426,27 @@ void TObjEneDimedian::load_resources() {
     dimedian_attack_left_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     dimedian_attack_right_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     dimedian_attack_left_trail->sample_two_nodes(dimedian_resource_ptr->models->model, (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[3].motion].motion, 5, 8);
-    dimedian_attack_right_trail->sample_two_nodes(dimedian_resource_ptr->models->model, (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 0xA, 0xD);
+    dimedian_attack_right_trail->sample_two_nodes(dimedian_resource_ptr->models->model, (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 10, 13);
     dimedian_boss_object_buf = new player_stats *[3];
     dimedian_attack_stat_table = new AttackParams *[3];
     dimedian_boss_objects = new ActorParamBlock *[3];
     dimedian_buffer_ptr = new f32 *[3];
-    dimedian_boss_object_buf[0] = register_boss(0x53);
-    dimedian_boss_object_buf[1] = register_boss(0x54);
-    dimedian_boss_object_buf[2] = register_boss(0x55);
-    dimedian_attack_stat_table[0] = dispatch_shared_handler_b(0x5A);
-    dimedian_attack_stat_table[1] = dispatch_shared_handler_b(0x5B);
-    dimedian_attack_stat_table[2] = dispatch_shared_handler_b(0x5C);
-    dimedian_boss_objects[0] = register_object(0x52);
-    dimedian_boss_objects[1] = register_object(0x53);
-    dimedian_boss_objects[2] = register_object(0x54);
-    dimedian_buffer_ptr[0] = (f32 *)dispatch_shared_handler_a(0x52);
-    dimedian_buffer_ptr[1] = (f32 *)dispatch_shared_handler_a(0x53);
-    dimedian_buffer_ptr[2] = (f32 *)dispatch_shared_handler_a(0x54);
+    dimedian_boss_object_buf[0] = register_boss(83);
+    dimedian_boss_object_buf[1] = register_boss(84);
+    dimedian_boss_object_buf[2] = register_boss(85);
+    dimedian_attack_stat_table[0] = dispatch_shared_handler_b(90);
+    dimedian_attack_stat_table[1] = dispatch_shared_handler_b(91);
+    dimedian_attack_stat_table[2] = dispatch_shared_handler_b(92);
+    dimedian_boss_objects[0] = register_object(82);
+    dimedian_boss_objects[1] = register_object(83);
+    dimedian_boss_objects[2] = register_object(84);
+    dimedian_buffer_ptr[0] = (f32 *)dispatch_shared_handler_a(82);
+    dimedian_buffer_ptr[1] = (f32 *)dispatch_shared_handler_a(83);
+    dimedian_buffer_ptr[2] = (f32 *)dispatch_shared_handler_a(84);
     {
         s16 ids[3] = { 0x1B, 0x1C, 0x1D };
         NpcAnimationBinding anim = { dimedian_resource_ptr->motions, dimedian_action_table, 0, 2, 12 };
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(dimedian_collision_body_table); i++) {
             TObjNpcEnemy::register_animated_chunk(ids[i], dimedian_resource_ptr->models[i].model, dimedian_resource_ptr->models[i].texlist, &anim,
                 dimedian_collision_body_table[i].radius, 0.0f);
         }
@@ -490,8 +492,9 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     update_prev_position();
     copy_position();
     initialize_enemy_photon_effect(this);
-    move_timer = (s32)(182.04445f * (3.6e+02f * random_ratio()));
-    resetTimer = 0xF;
+    // Random start phase in 0..65535, written as a random angle.
+    move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+    resetTimer = 15;
     timer = resetTimer;
     phase = 0;
     retreat_timer = 0;
@@ -534,7 +537,7 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     far_anim_speed = dimedian_buffer_ptr[subtype][1];
     near_move_speed = dimedian_buffer_ptr[subtype][2];
     near_anim_speed = dimedian_buffer_ptr[subtype][3];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();

@@ -14,6 +14,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/ui/city/TShopItemListWindow.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -27,31 +28,31 @@ s32 classify_level_bracket_wide(s32 shop_weapon_stock_level) {
     if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 5)) {
         return 0;
     }
-    if ((shop_weapon_stock_level >= 6) && (shop_weapon_stock_level <= 0xA)) {
+    if ((shop_weapon_stock_level >= 6) && (shop_weapon_stock_level <= 10)) {
         return 1;
     }
-    if ((shop_weapon_stock_level >= 0xB) && (shop_weapon_stock_level <= 0x11)) {
+    if ((shop_weapon_stock_level >= 11) && (shop_weapon_stock_level <= 17)) {
         return 2;
     }
-    if ((shop_weapon_stock_level >= 0x12) && (shop_weapon_stock_level <= 0x19)) {
+    if ((shop_weapon_stock_level >= 18) && (shop_weapon_stock_level <= 25)) {
         return 3;
     }
-    if ((shop_weapon_stock_level >= 0x1A) && (shop_weapon_stock_level <= 0x23)) {
+    if ((shop_weapon_stock_level >= 26) && (shop_weapon_stock_level <= 35)) {
         return 4;
     }
-    if ((shop_weapon_stock_level >= 0x24) && (shop_weapon_stock_level <= 0x2D)) {
+    if ((shop_weapon_stock_level >= 36) && (shop_weapon_stock_level <= 45)) {
         return 5;
     }
-    if ((shop_weapon_stock_level >= 0x2E) && (shop_weapon_stock_level <= 0x3C)) {
+    if ((shop_weapon_stock_level >= 46) && (shop_weapon_stock_level <= 60)) {
         return 6;
     }
-    if ((shop_weapon_stock_level >= 0x3D) && (shop_weapon_stock_level <= 0x4B)) {
+    if ((shop_weapon_stock_level >= 61) && (shop_weapon_stock_level <= 75)) {
         return 7;
     }
-    if ((shop_weapon_stock_level >= 0x4C) && (shop_weapon_stock_level <= 0x64)) {
+    if ((shop_weapon_stock_level >= 76) && (shop_weapon_stock_level <= 100)) {
         return 8;
     }
-    if (shop_weapon_stock_level >= 0x65) {
+    if (shop_weapon_stock_level >= 101) {
         return 8;
     }
     return -1;
@@ -61,62 +62,62 @@ s32 get_level_bracket(s32 shop_weapon_stock_level) {
     if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 3)) {
         return 0;
     }
-    if ((shop_weapon_stock_level >= 4) && (shop_weapon_stock_level <= 0xA)) {
+    if ((shop_weapon_stock_level >= 4) && (shop_weapon_stock_level <= 10)) {
         return 1;
     }
-    if ((shop_weapon_stock_level >= 0xB) && (shop_weapon_stock_level <= 0x11)) {
+    if ((shop_weapon_stock_level >= 11) && (shop_weapon_stock_level <= 17)) {
         return 2;
     }
-    if ((shop_weapon_stock_level >= 0x12) && (shop_weapon_stock_level <= 0x19)) {
+    if ((shop_weapon_stock_level >= 18) && (shop_weapon_stock_level <= 25)) {
         return 3;
     }
-    if ((shop_weapon_stock_level >= 0x1A) && (shop_weapon_stock_level <= 0x23)) {
+    if ((shop_weapon_stock_level >= 26) && (shop_weapon_stock_level <= 35)) {
         return 4;
     }
-    if ((shop_weapon_stock_level >= 0x24) && (shop_weapon_stock_level <= 0x2D)) {
+    if ((shop_weapon_stock_level >= 36) && (shop_weapon_stock_level <= 45)) {
         return 5;
     }
-    if ((shop_weapon_stock_level >= 0x2E) && (shop_weapon_stock_level <= 0x3C)) {
+    if ((shop_weapon_stock_level >= 46) && (shop_weapon_stock_level <= 60)) {
         return 6;
     }
-    if ((shop_weapon_stock_level >= 0x3D) && (shop_weapon_stock_level <= 0x4B)) {
+    if ((shop_weapon_stock_level >= 61) && (shop_weapon_stock_level <= 75)) {
         return 7;
     }
-    if ((shop_weapon_stock_level >= 0x4C) && (shop_weapon_stock_level <= 0x64)) {
+    if ((shop_weapon_stock_level >= 76) && (shop_weapon_stock_level <= 100)) {
         return 8;
     }
-    if (shop_weapon_stock_level >= 0x65) {
+    if (shop_weapon_stock_level >= 101) {
         return 8;
     }
     return -1;
 }
 
 s32 get_special_level_bracket(s32 shop_weapon_stock_level) {
-    if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 0xA)) {
+    if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_weapon_stock_level >= 0xB) && (shop_weapon_stock_level <= 0x11)) {
+    if ((shop_weapon_stock_level >= 11) && (shop_weapon_stock_level <= 17)) {
         return 1;
     }
-    if ((shop_weapon_stock_level >= 0x12) && (shop_weapon_stock_level <= 0x19)) {
+    if ((shop_weapon_stock_level >= 18) && (shop_weapon_stock_level <= 25)) {
         return 2;
     }
-    if ((shop_weapon_stock_level >= 0x1A) && (shop_weapon_stock_level <= 0x23)) {
+    if ((shop_weapon_stock_level >= 26) && (shop_weapon_stock_level <= 35)) {
         return 3;
     }
-    if ((shop_weapon_stock_level >= 0x24) && (shop_weapon_stock_level <= 0x2D)) {
+    if ((shop_weapon_stock_level >= 36) && (shop_weapon_stock_level <= 45)) {
         return 4;
     }
-    if ((shop_weapon_stock_level >= 0x2E) && (shop_weapon_stock_level <= 0x3C)) {
+    if ((shop_weapon_stock_level >= 46) && (shop_weapon_stock_level <= 60)) {
         return 5;
     }
-    if ((shop_weapon_stock_level >= 0x3D) && (shop_weapon_stock_level <= 0x4B)) {
+    if ((shop_weapon_stock_level >= 61) && (shop_weapon_stock_level <= 75)) {
         return 6;
     }
-    if ((shop_weapon_stock_level >= 0x4C) && (shop_weapon_stock_level <= 0x64)) {
+    if ((shop_weapon_stock_level >= 76) && (shop_weapon_stock_level <= 100)) {
         return 7;
     }
-    if (shop_weapon_stock_level >= 0x65) {
+    if (shop_weapon_stock_level >= 101) {
         return 7;
     }
     return -1;
@@ -126,22 +127,22 @@ s32 classify_level_bracket_narrow(s32 shop_weapon_stock_level) {
     if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 3)) {
         return 0;
     }
-    if ((shop_weapon_stock_level >= 4) && (shop_weapon_stock_level <= 0xA)) {
+    if ((shop_weapon_stock_level >= 4) && (shop_weapon_stock_level <= 10)) {
         return 1;
     }
-    if ((shop_weapon_stock_level >= 0xB) && (shop_weapon_stock_level <= 0x19)) {
+    if ((shop_weapon_stock_level >= 11) && (shop_weapon_stock_level <= 25)) {
         return 2;
     }
-    if ((shop_weapon_stock_level >= 0x1A) && (shop_weapon_stock_level <= 0x28)) {
+    if ((shop_weapon_stock_level >= 26) && (shop_weapon_stock_level <= 40)) {
         return 3;
     }
-    if ((shop_weapon_stock_level >= 0x29) && (shop_weapon_stock_level <= 0x37)) {
+    if ((shop_weapon_stock_level >= 41) && (shop_weapon_stock_level <= 55)) {
         return 4;
     }
-    if ((shop_weapon_stock_level >= 0x38) && (shop_weapon_stock_level <= 0x64)) {
+    if ((shop_weapon_stock_level >= 56) && (shop_weapon_stock_level <= 100)) {
         return 5;
     }
-    if (shop_weapon_stock_level >= 0x65) {
+    if (shop_weapon_stock_level >= 101) {
         return 5;
     }
     return -1;
@@ -149,65 +150,65 @@ s32 classify_level_bracket_narrow(s32 shop_weapon_stock_level) {
 
 s32 get_level_tier(s32 level) {
     if ((s32) shop_difficulty_tier != 3) {
-        if ((level >= 1) && (level <= 0xA)) {
+        if ((level >= 1) && (level <= 10)) {
             return 0;
         }
-        if ((level >= 0xB) && (level <= 0x19)) {
+        if ((level >= 11) && (level <= 25)) {
             return 1;
         }
-        if ((level >= 0x1A) && (level <= 0x2A)) {
+        if ((level >= 26) && (level <= 42)) {
             return 2;
         }
-        if ((level >= 0x2B) && (level <= 0x3C)) {
+        if ((level >= 43) && (level <= 60)) {
             return 3;
         }
-        if ((level >= 0x3D) && (level <= 0x64)) {
+        if ((level >= 61) && (level <= 100)) {
             return 4;
         }
-        if (level >= 0x65) {
+        if (level >= 101) {
             return 4;
         }
         return -1;
     }
-    if ((level >= 1) && (level <= 0xA)) {
+    if ((level >= 1) && (level <= 10)) {
         return 0;
     }
-    if ((level >= 0xB) && (level <= 0x19)) {
+    if ((level >= 11) && (level <= 25)) {
         return 1;
     }
-    if ((level >= 0x1A) && (level <= 0x2A)) {
+    if ((level >= 26) && (level <= 42)) {
         return 2;
     }
-    if ((level >= 0x2B) && (level <= 0x3C)) {
+    if ((level >= 43) && (level <= 60)) {
         return 3;
     }
-    if ((level >= 0x3D) && (level <= 0x63)) {
+    if ((level >= 61) && (level <= 99)) {
         return 4;
     }
-    if ((level >= 0x64) && (level <= 0x96)) {
+    if ((level >= 100) && (level <= 150)) {
         return 5;
     }
-    if (level >= 0x97) {
+    if (level >= 151) {
         return 6;
     }
     return -1;
 }
 
 s32 level_to_reward(s32 shop_weapon_stock_level) {
-    if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 0xA)) {
-        return 0xA;
+    if ((shop_weapon_stock_level >= 1) && (shop_weapon_stock_level <= 10)) {
+        return 10;
     }
-    if ((shop_weapon_stock_level >= 0xB) && (shop_weapon_stock_level <= 0x19)) {
-        return 0xC;
+    if ((shop_weapon_stock_level >= 11) && (shop_weapon_stock_level <= 25)) {
+        return 12;
     }
-    if ((shop_weapon_stock_level >= 0x1A) && (shop_weapon_stock_level <= 0x2A)) {
-        return 0xC;
+    if ((shop_weapon_stock_level >= 26) && (shop_weapon_stock_level <= 42)) {
+        return 12;
     }
-    if ((shop_weapon_stock_level >= 0x2B) && (shop_weapon_stock_level <= 0x64)) {
-        return 0x10;
+    if ((shop_weapon_stock_level >= 43) && (shop_weapon_stock_level <= 100)) {
+        return 16;
     }
-    if (shop_weapon_stock_level >= 0x65) {
-        return 0x10;
+    if (shop_weapon_stock_level >= 101) {
+        return 16;
     }
     return 0;
 }
@@ -224,7 +225,7 @@ s32 is_duplicate_shop_weapon(TItemData *item, s32 tbl) {
     n = 0;
     p = shop_weapon_stock_buffers[tbl];
     for (i = 0; i < shop_weapon_stock_counts[tbl]; i++, p++) {
-        if (memcmp(item, p, 0x14) == 0) {
+        if (memcmp(item, p, sizeof(*item)) == 0) {
             return 0;
         }
         if (p->data1.data_u8[0] == item->data1.data_u8[0] && p->data1.data_u8[1] == item->data1.data_u8[1]) {
@@ -520,7 +521,7 @@ void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
 #pragma pop
 
 void clear_shop_weapon_flags(void) {
-    memset(shop_weapon_stock_generated_flags, 0, 0x10);
+    memset(shop_weapon_stock_generated_flags, 0, sizeof(shop_weapon_stock_generated_flags));
 }
 
 #pragma push
@@ -528,7 +529,7 @@ void clear_shop_weapon_flags(void) {
 
 void mark_shop_weapon_sold_out(s32 index, s32 slot) {
     TItemData *arr = shop_weapon_stock_buffers[slot];
-    if (index >= 0 && index <= 0xf) {
+    if (index >= 0 && index <= 15) {
         if (arr[index].data2.price != -1) {
             arr[index].data2.price = -1;
         }
@@ -540,7 +541,7 @@ void mark_shop_weapon_sold_out(s32 index, s32 slot) {
 #pragma optimization_level 1
 void free_weapon_random_tables(void) {
     s32 i;
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(shop_weapon_stock_buffers) - 1; i >= 0; i--) {
         if (shop_weapon_stock_buffers[i] != NULL) {
             delete[] shop_weapon_stock_buffers[i];
             shop_weapon_stock_buffers[i] = NULL;
@@ -576,11 +577,11 @@ void load_weapon_random_tables(void) {
         lobby_weapon_random_tables_ptr = (ShopWeaponRandomTables *)create_named_object("WeaponRandomNormal.rel");
         break;
     }
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(shop_weapon_stock_buffers); j++) {
         shop_weapon_stock_buffers[j] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(shop_weapon_stock_buffers); i++) {
             shop_weapon_stock_buffers[i] = new TItemData[16];
         }
     } else {

@@ -33,6 +33,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/player/LocalClientId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma push
@@ -252,8 +253,8 @@ TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data)
     apply_object_set_data(set_data);
     init_kind_params();
     kind = (s32)fabs_float((f32)set_params[0]);
-    if (kind > 3) {
-        kind = 3;
+    if (kind > ARRAY_COUNT(seabed_suiso_chip_collision_bodies) - 1) {
+        kind = ARRAY_COUNT(seabed_suiso_chip_collision_bodies) - 1;
     }
     init_collision_body_parts(this, &seabed_suiso_chip_collision_bodies[kind], 1);
     register_object_by_id();
@@ -268,8 +269,8 @@ void TObjSeabedSuiso_CH::init_kind_params() {
     u32 params;
 
     kind = (s32)fabs_float((f32)set_params[0]);
-    if (kind > 3) {
-        kind = 3;
+    if (kind > ARRAY_COUNT(seabed_suiso_kind_params) - 1) {
+        kind = ARRAY_COUNT(seabed_suiso_kind_params) - 1;
     }
     kind_model = TObjSeabedSuisoBrakable::get_model(seabed_suiso_kind_params[kind].model);
     if (seabed_suiso_kind_params[kind].motion != -1) {
@@ -289,7 +290,7 @@ void TObjSeabedSuiso_CH::init_kind_params() {
         switch_count = params >> 16;
         switch_count = (s32)switch_count < 0 ? 0 : (0xFF < (s32)switch_count ? 0xFF : (s32)switch_count);
         first_switch = params & 0xFFFF;
-        first_switch = first_switch < 0 ? 0 : (0x100 - (s32)switch_count < first_switch ? 0x100 - (s32)switch_count : first_switch);
+        first_switch = first_switch < 0 ? 0 : (256 - (s32)switch_count < first_switch ? 256 - (s32)switch_count : first_switch);
     } else {
         switch_count = 0;
         first_switch = 0;
@@ -417,12 +418,12 @@ TObjSeabedSuisoBrakable::TObjSeabedSuisoBrakable(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
     kind = (s32)fabs_float((f32)set_params[1]);
-    if (kind > 2) {
-        kind = 2;
+    if (kind > ARRAY_COUNT(seabed_suiso_brakable_collision_bodies) - 1) {
+        kind = ARRAY_COUNT(seabed_suiso_brakable_collision_bodies) - 1;
     }
     init_model();
     switch_id = set_params[0];
-    if ((s32)switch_id < 0 || (s32)switch_id >= 0x100) {
+    if ((s32)switch_id < 0 || (s32)switch_id >= 256) {
         switch_id = -1;
     }
     init_collision_body_parts(this, &seabed_suiso_brakable_collision_bodies[kind], 1);
@@ -461,7 +462,7 @@ void TObjSeabedSuisoBrakable::throw_debris() {
     params.scale = 1.0f;
     params.model = 0;
     params.textures = get_texlist(0);
-    params.flags = 17;
+    params.flags = 0x11;
     piece = seabed_suiso_break_sets[kind].chips;
     for (i = 0; i < 17; i++, piece++) {
         if (piece->model >= 0) {

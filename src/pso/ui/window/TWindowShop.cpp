@@ -66,7 +66,7 @@ TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
 
 
 TWindowShop *open_default(const char *title) {
-    return create_item_list_window(title, 0x40, local_client_id);
+    return create_item_list_window(title, 64, local_client_id);
 }
 
 #pragma push
@@ -106,6 +106,6 @@ TWindowShop::TWindowShop(u8 *parent, const char *title, u32 count, u8 *descripto
 }
 
 TWindowShop::TWindowShop(const char *title, u32 count, s32 client)
-    : TWindowMenuIconLine((u8 *)get_window_layout_position(0x26), count, client) {
+    : TWindowMenuIconLine((u8 *)get_window_layout_position(38), count, client) {
     init_list_window(title);
 }

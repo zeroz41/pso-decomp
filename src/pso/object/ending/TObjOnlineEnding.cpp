@@ -34,6 +34,8 @@
 #include "types.h"
 #include <string.h>
 #include "pso/ui/MenuText.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -191,9 +193,9 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     }
     scene_model = get_bml_model(online_ending_resource, 0);
     scene_textures = get_bml_texlist(online_ending_resource, 0);
-    scene_motion = get_bml_motion(online_ending_resource, 0x18);
+    scene_motion = get_bml_motion(online_ending_resource, 24);
     player_count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(players); i++) {
         players[i].active = 0;
         players[i].name[0] = 0;
     }
@@ -204,7 +206,7 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
             entry = &players[player_count];
             entry->active = 1;
             entry->id = i;
-            strncpy(entry->name, player->appearance.name, 0x10);
+            strncpy(entry->name, player->appearance.name, sizeof(player->appearance.name));
             class_type = player->appearance.classId;
             {
                 OnlineEndingPlayerPlacement *placement =
@@ -262,7 +264,7 @@ void TObjOnlineEnding::run_task() {
         CameraParams cam;
         VecCopy(&cam.position, &eye);
         VecCopy(&cam.target, &target);
-        cam.fov = 0x1999;
+        cam.fov = ANGLE_DEGREES(36);
         set_active_camera_pose_from_params(&cam);
         scene_state = 2;
         break;

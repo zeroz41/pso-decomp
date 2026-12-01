@@ -27,6 +27,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
 
 
 
@@ -79,11 +80,11 @@ void TObjVoloptCage::update_breakup() {
         break;
     case 1:
         if (timer & 1) {
-            angle = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
+            angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
             pos.x = 20.0f * cos_table_lookup(angle) + body_center.x;
-            pos.y = 20.0f * (3.0517578e-05f * (f32)rand()) + body_center.y;
+            pos.y = 20.0f * ((1.0f / 32768.0f) * (f32)rand()) + body_center.y;
             pos.z = 20.0f * sin_table_lookup(angle) + body_center.z;
-            spawn_particle_effect(&pos, 0xFB);
+            spawn_particle_effect(&pos, 251);
         }
         if ((timer -= 1) <= 0) {
             queue_destruction();
@@ -169,10 +170,10 @@ void TObjVoloptCage::destroy() {
 }
 
 void TObjVoloptCage::init_break_model() {
-    volopt_cage_model = boss3_volopt_resources->models[0x12].model;
+    volopt_cage_model = boss3_volopt_resources->models[18].model;
     volopt_cage_breakup_model = new TBreakUpMdlData(volopt_cage_model);
-    volopt_cage_combat_stats = register_boss(0x26);
-    volopt_cage_params = (VoloptCageParams *)dispatch_shared_handler_a(0x26);
+    volopt_cage_combat_stats = register_boss(38);
+    volopt_cage_params = (VoloptCageParams *)dispatch_shared_handler_a(38);
 }
 
 void TObjVoloptCage::render() {
@@ -260,14 +261,14 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     room = boss->room;
     set_group = boss->set_group;
     register_by_id();
-    set_param(0x2E);
+    set_param(46);
     position.y = -25.0f;
     recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
     actorFlags |= 0x40000 | 0x8000;
     actorFlags &= ~0xA00;
     next_action = 7;
     mode = 7;
-    volopt_cage_textures = volopt_p02_resources->models[0x12].texlist;
+    volopt_cage_textures = volopt_p02_resources->models[18].texlist;
     status = 0;
 }
 

@@ -43,6 +43,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/FileExtension.h"
 #include "pso/map/Episode.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;
@@ -107,7 +109,7 @@ void evict_lowest_key_floor_item(s32 n) {
 }
 
 s32 is_stat_over_limit(s32 floor) {
-    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32) floor_item_counts_by_floor[floor] < 0x32)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32) floor_item_counts_by_floor[floor] < 50)) {
         return 0;
     }
     return 1;
@@ -123,17 +125,17 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
     s32 n;
     reset_floor_items();
     bswap_sync_item_state_header(this);
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(next_drop_number_per_floor); i++) {
         floor_item_next_sort_keys[i] = next_drop_number_per_floor[i];
     }
-    for (b = 0; b != 0xC; b++) {
+    for (b = 0; b != CLIENT_SLOT_COUNT; b++) {
         set_boss_buf_entry(next_item_id_per_player[b], b);
     }
-    for (i = 0; i < 0xF; i++) {
+    for (i = 0; i < ARRAY_COUNT(floor_item_count_per_floor); i++) {
         floor_item_counts_by_floor[i] = floor_item_count_per_floor[i];
     }
     k = 0;
-    for (j = 0; j != 0xF; j++) {
+    for (j = 0; j != 15; j++) {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++) {
@@ -160,18 +162,18 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
     s32 count;
     FloorItem *p;
     s32 n;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(dst->next_drop_number_per_floor); i++) {
         dst->next_drop_number_per_floor[i] = floor_item_next_sort_keys[i];
     }
-    for (b = 0; b != 0xC; b++) {
+    for (b = 0; b != CLIENT_SLOT_COUNT; b++) {
         dst->next_item_id_per_player[b] = get_sync_counter(b);
     }
-    for (i = 0; i < 0xF; i++) {
+    for (i = 0; i < ARRAY_COUNT(dst->floor_item_count_per_floor); i++) {
         dst->floor_item_count_per_floor[i] = floor_item_counts_by_floor[i];
     }
     d = dst->items;
     k = 0;
-    for (j = 0; j != 0xF; j++) {
+    for (j = 0; j != 15; j++) {
         count = floor_item_counts_by_floor[j];
         p = floor_item_row_table[j];
         for (n = 0; n != count; n++, p++, k++) {
@@ -181,7 +183,7 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
             d++;
         }
     }
-    i = k * 0x24 + 0x8C;
+    i = k * 36 + 140;
     bswap_sync_item_state_header(dst);
     return i;
 }
@@ -194,11 +196,11 @@ u16 pop_free_entity_id() {
         floor_item_free_id_count = count;
         return floor_item_free_id_stack[count];
     }
-    return 0xFFFFU;
+    return NO_ENTITY_ID;
 }
 
 s32 push_free_entity_id(u16 id) {
-  if ((floor_item_free_id_count < 0x20) && (id != 0xFFFF))
+  if ((floor_item_free_id_count < 32) && (id != NO_ENTITY_ID))
   {
     floor_item_free_id_stack[floor_item_free_id_count] = id;
     floor_item_free_id_count += 1;
@@ -208,7 +210,7 @@ s32 push_free_entity_id(u16 id) {
 }
 
 s32 is_entry_valid(s32 floor) {
-    if (((s32) floor_item_counts_by_floor[floor] < 0xC0) && (floor < FLOOR_COUNT)) {
+    if (((s32) floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
@@ -254,7 +256,7 @@ s32 remove_item_condition(s32 floor, s32 item_id) {
             }
         }
         if (item_id == (s32)list[lo].item.id) {
-            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * 0x24);
+            memcpy(&list[lo], &list[lo + 1], (count - (lo + 1)) * 36);
             floor_item_counts_by_floor[floor]--;
             list[floor_item_counts_by_floor[floor]].clear();
             return 1;
@@ -358,7 +360,7 @@ void reset_floor_items() {
     s32 i;
     s32 j;
     s32 k;
-    for (i = 0; i != 0xD80; i++) {
+    for (i = 0; i != 3456; i++) {
         if (floor_item_entry_pool != NULL) {
             floor_item_entry_pool[i].clear();
         }
@@ -370,7 +372,7 @@ void reset_floor_items() {
     }
     for (k = 0; k < FLOOR_COUNT; k++) {
         if (floor_item_row_table != NULL && floor_item_entry_pool != NULL && floor_item_counts_by_floor != NULL) {
-            floor_item_row_table[k] = &floor_item_entry_pool[k * 0xC0];
+            floor_item_row_table[k] = &floor_item_entry_pool[k * 192];
             floor_item_counts_by_floor[k] = 0;
         }
     }
@@ -392,7 +394,7 @@ void free_boss_rocks() {
     floor_items_synced_flag.reset();
 }
 void alloc_objects() {
-    floor_item_entry_pool = new FloorItem[0xD80];
+    floor_item_entry_pool = new FloorItem[3456];
     floor_item_row_table = new FloorItem *[FLOOR_COUNT];
     floor_item_counts_by_floor = new s32[FLOOR_COUNT];
     floor_item_free_id_stack = new u16[32];
@@ -438,13 +440,13 @@ FloorItem *copy_floor_item_entry(FloorItem *dst, FloorItem *src) {
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
 LAYOUT_ASSERT(SyncItemHeaderFloorCounts, offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
-    for (s32 i = 0; i < 16; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
         bswap_16((&header->next_drop_number_per_floor[i]));
     }
-    for (s32 i = 0; i < 12; ++i) {
+    for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
         bswap_32((&header->next_item_id_per_player[i]));
     }
-    for (s32 i = 0; i < 15; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(header->floor_item_count_per_floor); ++i) {
         bswap_32((&header->floor_item_count_per_floor[i]));
     }
 }

@@ -59,6 +59,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 #pragma defer_codegen on
 
 
@@ -118,15 +120,15 @@ BmlResourceDescriptor mericarol_low_bml_descriptor = {
 };
 
 TObjMotionAction mericarol_motion_actions[9] = {
-    { 3, 0, 3, 0.6f, 0 },
-    { 1, 0, 5, 1.0f, 0 },
-    { 1, 0, 6, 0.5f, 0 },
-    { 1, 0, 5, 0.5f, 0 },
-    { 2, 3, 7, 0.7f, 0 },
-    { 3, 0, 1, 0.8f, 0 },
-    { 3, 0, 2, 0.5f, 0 },
-    { 1, 0, 4, 0.6f, 0 },
-    { 1, 0, 0, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 6, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 3, 7, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 0.7f, 0 },
 };
 
 static const NpcAnimationBinding mericarol_animation_binding = { NULL, mericarol_motion_actions, 3, 1, 9 };
@@ -167,7 +169,7 @@ void TObjEneBm9Mericarol::load_resources() {
     lbl_805D6878 = 0;
     create_mericarol_render_texture();
     init_alt_model();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(bm9_mericarol_phase_hp_table); i++) {
         bm9_mericarol_phase_hp_table[i] = register_boss(mericarol_phase_hp_ids[i]);
         bm9_mericarol_phase_attack_table[i] = dispatch_shared_handler_b(mericarol_phase_attack_ids[i]);
         bm9_mericarol_phase_resist_table[i] = register_object(mericarol_phase_resist_ids[i]);
@@ -176,8 +178,8 @@ void TObjEneBm9Mericarol::load_resources() {
     mericarol_trail0_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     mericarol_trail1_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     set_motion_packed_rotation();
-    mericarol_trail0_points->sample_two_nodes(mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion, 0x20, 0x21);
-    mericarol_trail1_points->sample_two_nodes(mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion, 0x2A, 0x2B);
+    mericarol_trail0_points->sample_two_nodes(mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion, 32, 33);
+    mericarol_trail1_points->sample_two_nodes(mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion, 42, 43);
     clear_motion_packed_rotation();
     {
         NpcAnimationBinding params = mericarol_animation_binding;
@@ -235,18 +237,18 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     movementParameters = &mericarol_movement_params;
     switch (get_phase()) {
     case 0:
-        initialize_enemy_state(0x38);
+        initialize_enemy_state(56);
         break;
     case 1:
-        initialize_enemy_state(0x39);
+        initialize_enemy_state(57);
         break;
     case 2:
-        initialize_enemy_state(0x3A);
+        initialize_enemy_state(58);
         break;
     }
     wall_reach = 5.0f;
-    enemy_init_acquire_period(0x1E);
-    enemy_init_validate_period(0x1E);
+    enemy_init_acquire_period(30);
+    enemy_init_validate_period(30);
     draw_offset_y = 0.0f;
     pad_44c = 0;
     retarget_counter = 0;
@@ -269,7 +271,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     mode = 0;
     dispatch_action(mode, 4);
     enable_motion_blend();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
 }
@@ -376,18 +378,18 @@ void TObjEneBm9Mericarol::refresh_target() {  }
 
 void TObjEneBm9Mericarol::run_death_reaction() {
     s16 state = mode;
-    if (state != 0xB && state != 0xC) {
-        transition_enemy_state(0xB);
+    if (state != 11 && state != 12) {
+        transition_enemy_state(11);
     }
 }
 
 void TObjEneBm9Mericarol::run_hit_reaction() {
-    if ((s16) this->mode != 0xA) {
+    if ((s16) this->mode != 10) {
         if (this->flags & 0x20) {
             clear_attack_receipts();
             return;
         }
-        transition_enemy_state(0xA);
+        transition_enemy_state(10);
     }
 }
 
@@ -558,7 +560,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
             break;
         }
         if (distance < 50.0f) {
-            if (angle_difference_abs(rotation.y, target_angle) < 0x4000) {
+            if (angle_difference_abs(rotation.y, target_angle) < ANGLE_DEGREES(90)) {
                 if (random_ratio() <= technique_chance) {
                     transition_enemy_state(9);
                     break;
@@ -573,16 +575,16 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
         break;
     case 0:
         advance_animation();
-        target = 0xFFFF;
-        if (tick_period_counter(this, &retarget_counter, 0x14) != 0) {
+        target = NO_ENTITY_ID;
+        if (tick_period_counter(this, &retarget_counter, 20) != 0) {
             if (destination_distance > 30.0f) {
                 if (is_confused()) {
                     target = enemy_nearest_visible_enemy(destination_distance - 30.0f);
                 }
-                if (target == 0xFFFF) {
+                if (target == NO_ENTITY_ID) {
                     target = enemy_find_nearest_player_in_range((f32)(destination_distance - 30.0f));
                 }
-                if (target != 0xFFFF) {
+                if (target != NO_ENTITY_ID) {
                     enemy_set_target_id(target);
                 }
             }
@@ -614,7 +616,7 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
         charge_effect = 0;
         break;
     case 3:
-        if (check_hit_flag() == 0 && get_flag_b4() != 0) {
+        if (check_hit_flag() == 0 && test_motion_held()) {
             transition_enemy_state(3);
         }
         break;
@@ -623,7 +625,7 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
     case 0:
         advance_animation();
         if (is_passing_frame(10.0f)) {
-            get_node_position(&shot_origin, 0x43);
+            get_node_position(&shot_origin, 67);
             new TObjEneBm9Mericarol_Bomb(this, &shot_origin, &current_target->position,
                 mericarol_phase_param_table[get_phase()]->bomb_power, mericarol_phase_param_table[get_phase()]->bomb_speed,
                 random_ratio() <= (f32)mericarol_phase_param_table[get_phase()]->final_blast_percent / 100.0f);
@@ -691,7 +693,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
                     clear_battle_param_slots();
                     attack_body->check_object_collisions();
                     if (attack_body->bodies->flags & 0x80000) {
-                        for (i = 0; i < 0x10; i++) {
+                        for (i = 0; i < 16; i++) {
                             p = TObjPlayer::get_battle_param(i);
                             if (p == NULL) {
                                 break;
@@ -759,7 +761,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
         flags &= ~0x28;
         state_step = 0;
         state_timer = 0;
-        rush_delay = 0xA;
+        rush_delay = 10;
         slide_speed = rush_speed;
         rush_distance = 0.0f;
         fill_value_array(attack_history);
@@ -828,7 +830,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
         case 2:
             state_timer = state_timer + 1;
             slide_speed *= 0.9f;
-            if (state_timer >= 0xA) {
+            if (state_timer >= 10) {
                 requested_action = 3;
                 state_step = 3;
             }
@@ -888,7 +890,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
         state_timer = 0;
         return;
     case 3:
-        if (state_step >= 0x1E) {
+        if (state_step >= 30) {
             transition_enemy_state(3);
         }
         return;
@@ -903,7 +905,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
                 state_timer = 1;
                 play_sound_effect(remap_sound_for_area(0x3A808), &position, 0, 0);
             }
-        } else if (count == 0x19 && state_timer != 0 && current_target->is_alive()) {
+        } else if (count == 25 && state_timer != 0 && current_target->is_alive()) {
             ((TObjPlayer *)current_target)->set_tp(0);
         }
         state_step++;
@@ -927,11 +929,11 @@ void TObjEneBm9Mericarol::state_damaged(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~0x28;
-        debug_effect_hook(0xF2);
+        debug_effect_hook(242);
         play_sound_effect(remap_sound_for_area(0x3AA0C), &position, 0, 0);
         return;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             max = hpmax;
             cur = hp;
             if (cur <= max / 2 && cur >= max / 5 && random_ratio() <= rush_chance) {
@@ -969,14 +971,14 @@ void TObjEneBm9Mericarol::state_die(s32 reason) {
         clear_child_flags();
         flags &= ~0x28;
         refresh_and_send_entity_flags();
-        debug_effect_hook(0xF2);
+        debug_effect_hook(242);
         state_step = 0;
         slide_speed = 0.0f;
         play_sound_effect(remap_sound_for_area(0x3AA0B), &position, 0, 0);
         return;
     case 3:
         if (state_step == 2) {
-            transition_enemy_state(0xC);
+            transition_enemy_state(12);
         }
     case 5:
         return;
@@ -984,15 +986,15 @@ void TObjEneBm9Mericarol::state_die(s32 reason) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 state_step = 1;
                 x = 10.0f * sin_table_lookup(rotation.y);
                 pos.y = 0.0f;
                 pos.x = x;
                 pos.z = 10.0f * cos_table_lookup(rotation.y);
                 vec3_add_to(&pos, &position);
-                spawn_dead_spot_kind1_scale25(&pos, 0x32);
-                spawn_ground_effect(&pos, 0x46);
+                spawn_dead_spot_kind1_scale25(&pos, 50);
+                spawn_ground_effect(&pos, 70);
             }
             update_ground_contact();
             return;
@@ -1096,12 +1098,12 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
             if (is_passing_frame(10.0f)) {
                 VecCopy(&pos, &position);
                 pos.y += 20.0f;
-                TTecKafun::create(this, &pos, 5, 0x20B, 0x20C,
+                TTecKafun::create(this, &pos, 5, 523, 524,
                     mericarol_phase_param_table[get_phase()]->technique_value, get_clamped_level(),
                     mericarol_phase_param_table[get_phase()]->technique_radius);
                 play_sound_effect(remap_sound_for_area(0x3A80A), &position, 0, 0);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 state_step = 3;
             }
             break;
@@ -1121,13 +1123,13 @@ s32 TObjEneBm9Mericarol::get_clamped_level() {
             return 0;
         }
         if (game_difficulty_selection == 3) {
-            if (v > 0x1D) {
-                v = 0x1D;
+            if (v > 29) {
+                v = 29;
             }
             return v;
         }
-        if (v > 0xE) {
-            v = 0xE;
+        if (v > 14) {
+            v = 14;
         }
     }
     return v;
@@ -1141,9 +1143,9 @@ void TObjEneBm9Mericarol::run_demo_task() {  }
 
 void TObjEneBm9Mericarol::update_particle_effect(NJS_OBJECT *) {
     switch (mericarol_node_counter) {
-    case 0x21:
-    case 0x2B:
-    case 0x64:
+    case 33:
+    case 43:
+    case 100:
         begin_effect_render();
         break;
     default:
@@ -1174,7 +1176,7 @@ void TObjEneBm9Mericarol::render() {
     fade = &camera_fades[cam];
     fade->update();
     vis = fade->updateFromCamera(&body_center);
-    if (this->mode == 0xC) {
+    if (this->mode == 12) {
         return;
     }
     if (is_online()) {
@@ -1191,7 +1193,7 @@ void TObjEneBm9Mericarol::render() {
     if (detail == 0) {
         return;
     }
-    if (this->mode != 0xB) {
+    if (this->mode != 11) {
         Vec v = mericarol_shadow_scale;
         draw_ground_shadow(&v, 0);
     }
@@ -1345,18 +1347,18 @@ void TObjEneBm9Mericarol::play_step_effect() {
         if (is_passing_frame(5.0f) || is_passing_frame(15.0f) ||
             is_passing_frame(25.0f)) {
             if (surface_mask != 0) {
-                TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 0x49);
+                TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 73);
                 if (spray != NULL) {
                     attach_particle_model(spray, TParticleCtrl::get_particle_model(2),
                                           TParticleCtrl::get_instance(), 0, 1, 1.0f);
                     spray->set_scale(5.0f, 1.0f);
                 }
-                TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 0xA4);
+                TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 164);
                 if (ripple != NULL) {
                     ripple->set_scale(5.0f, 1.5f);
                 }
             } else {
-                TParticleCtrl *dust = (TParticleCtrl *)spawn_particle_effect(&position, 0xF3);
+                TParticleCtrl *dust = (TParticleCtrl *)spawn_particle_effect(&position, 243);
                 if (dust != NULL) {
                     dust->set_scale(5.0f, 2.0f);
                 }

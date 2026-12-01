@@ -30,8 +30,8 @@ struct GuildCardEntry {
     void bswap();
 
     TPlyGuildCardTag tag;
-    char name[0x18];
-    char text[0x6C];
+    char name[24];
+    char text[108];
     s8 flags;
     s8 language;  // index of the Jpn./Eng./Ger./Fr./Span. label
     s8 section_id;
@@ -43,7 +43,7 @@ LAYOUT_ASSERT(GuildCardEntry_name_offset, offsetof(GuildCardEntry, name) == 8);
 LAYOUT_ASSERT(GuildCardEntry_flags_offset, offsetof(GuildCardEntry, flags) == 0x8C);
 
 struct GuildCardNote {
-    char text[0x6C];
+    char text[108];
 };
 
 // Inferred name: the base GuildCardSlot derives from. It adds nothing to GuildCardEntry, but it
@@ -51,7 +51,10 @@ struct GuildCardNote {
 struct GuildCardSlotBase : public GuildCardEntry {
 };
 
-// One card of the guild card file list (0xD2 of them): the card and the note written on it.
+// Number of cards in the guild card file list.
+enum guild_card_slot_count { GUILD_CARD_SLOT_COUNT = 210 };
+
+// One card of the guild card file list: the card and the note written on it.
 struct GuildCardSlot : public GuildCardSlotBase {
     u8 pad_90;
     u8 pad_91;

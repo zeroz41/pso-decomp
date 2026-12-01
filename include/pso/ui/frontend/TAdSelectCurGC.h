@@ -40,6 +40,7 @@ public:
     s32 navigation_locked;
     s32 confirmation_disabled;
     s32 wait_directions_released;
+    // Three banks, one quad per entry in each: bar bodies, left end caps, right end caps.
     SelectCursorQuad quads[48];
     s32 entry_alpha[16];
     s32 frame;

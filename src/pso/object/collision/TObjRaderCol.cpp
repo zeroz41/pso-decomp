@@ -172,13 +172,13 @@ void TObjRaderIcon::initialize_from_placement() {
         size = 0.0f;
     }
     color = (s32) this->set_params[2];
-    switch_count = (s32) (u16) ((s32) this->set_params[1] >> 0x10);
+    switch_count = (s32) (u16) ((s32) this->set_params[1] >> 16);
     first_switch = (s32) (u16) this->set_params[1];
     if (switch_count < 0) {
         switch_count = 0;
     }
-    if (switch_count > 0xC) {
-        switch_count = 0xC;
+    if (switch_count > 12) {
+        switch_count = 12;
     }
     if (first_switch < 0) {
         first_switch = 0;

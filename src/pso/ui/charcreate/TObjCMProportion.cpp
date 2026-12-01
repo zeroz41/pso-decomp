@@ -10,6 +10,8 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 PadSlot *get_creation_pad(void) {
     return controller_physical_port_bank.sources[TChCrEffCtrlPl::get_clamped_player_index()];
@@ -50,7 +52,7 @@ void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
     s32 ang;
     x = (f32)get_creation_pad()->stickX;
     y = (f32)get_creation_pad()->stickY;
-    ang = (s32)(10430.38043493439 * atan2_float(x, -y));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(x, -y));
     d = newton_sqrtf(x * x + y * y) / creation_stick_range;
     if (d > 1.0f) {
         d = 1.0f;
@@ -109,16 +111,16 @@ void TObjCMProportion::poll_pad_buttons() {
     old = creation_input_state.held_buttons;
     creation_input_state.held_buttons = get_creation_pad()->held;
     if (!(creation_input_state.held_buttons & 0xF0)) {
-        if (get_creation_pad()->stickX < -0x73) {
+        if (get_creation_pad()->stickX < -115) {
             creation_input_state.held_buttons |= 0x40;
-        } else if (get_creation_pad()->stickX > 0x73) {
+        } else if (get_creation_pad()->stickX > 115) {
             creation_input_state.held_buttons |= 0x80;
-        } else if (get_creation_pad()->stickY < -0x73) {
+        } else if (get_creation_pad()->stickY < -115) {
             creation_input_state.held_buttons |= 0x10;
-        } else if (get_creation_pad()->stickY > 0x73) {
+        } else if (get_creation_pad()->stickY > 115) {
             creation_input_state.held_buttons |= 0x20;
         } else {
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(cm_proportion_pad_button_masks); i++) {
                 if (test_previous_buttons_color(&controller_input_state.keyboard, cm_proportion_pad_button_masks[i])) {
                     creation_input_state.held_buttons |= cm_proportion_pad_button_masks[i];
                     break;

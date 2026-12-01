@@ -19,6 +19,7 @@
 #include <dolphin/os/OSRtc.h>
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
+#include "pso/system/ArrayCount.h"
 
 
 s8 sound_mode_value = 1;
@@ -69,12 +70,12 @@ void reset_global() { lobby_layout_offset_c = 0; set_cue_stream_user_gain(cue_st
 void close_option_window() { music_gain_adjust = 0; update_music_stream_gain(music_user_gain); }
 
 void init_layout_positions() {
-    music_gain_offset = -0x50;
-    lobby_layout_start_position = -0x5A;
+    music_gain_offset = -80;
+    lobby_layout_start_position = -90;
     if (init_sound_mode() == 1) {
-        music_gain_offset -= 0x32;
+        music_gain_offset -= 50;
     }
-    cue_gain_offset = -0xA;
+    cue_gain_offset = -10;
     close_option_window();
     reset_global();
 }
@@ -107,7 +108,7 @@ void update_music_stream_gain(s32 user) {
 void cleanup_city_area_stub(void) {  }
 
 void set_sound_pitch_request(s32 slot, s32 pitch, s32 duration) {
-    if ((sound_requests_enabled != 0) && (slot >= 0) && (slot < 0x28)) {
+    if ((sound_requests_enabled != 0) && (slot >= 0) && (slot < 40)) {
         set_sound_slot_pitch(slot, pitch, duration);
     }
 }
@@ -116,7 +117,7 @@ extern SetSoundPitchRequestSndEnt sound_pitch_requests[];
 const u32 sound_pitch_request_keep_mask = 1;
 
 void stop_sound_request(s32 idx) {
-    if (sound_requests_enabled != 0 && idx >= 0 && idx < 0x28) {
+    if (sound_requests_enabled != 0 && idx >= 0 && idx < 40) {
         release_sound_with_fade(idx);
         sound_pitch_requests[idx].flags &= sound_pitch_request_keep_mask;
         sound_pitch_requests[idx].timer = 0;
@@ -174,7 +175,7 @@ void reset_sound_pitch_requests(void) {
     if (sound_requests_enabled != 0) {
         fade_all_voice_channels();
     }
-    for (i = 0; i < 0x28; i++) {
+    for (i = 0; i < 40; i++) {
         sound_pitch_requests[i].flags &= sound_pitch_request_keep_mask;
         sound_pitch_requests[i].timer = 0;
         sound_pitch_requests[i].src = 0;
@@ -188,7 +189,7 @@ s32 check_sound_pitch_request_range(s32 slot, s32) {
     } else {
         r = check_sound_admission_range(sound_pitch_requests[slot].src);
     }
-    if (r == -0x100) {
+    if (r == -256) {
         sound_pitch_requests[slot].flags |= 0x100;
         return 0;
     }
@@ -197,7 +198,7 @@ s32 check_sound_pitch_request_range(s32 slot, s32) {
 }
 
 SetSoundPitchRequestSndEnt sound_pitch_requests[40];
-u8 lbl_80514C30[0x20];
+u8 lbl_80514C30[32];
 f32 sound_listener_position[4];
 
 s32 check_sound_admission(const Vec *position, s32 flags) {
@@ -208,7 +209,7 @@ s32 check_sound_admission(const Vec *position, s32 flags) {
     } else {
         range = check_sound_admission_range(position);
     }
-    if (range == -0x100) {
+    if (range == -256) {
         return 0;
     }
     return 1;
@@ -226,7 +227,7 @@ s32 play_persistent_sound(s32 id, const void *actor, const Vec *position, s32 vo
     if (id == 0xF0000) {
         return -1;
     }
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
         if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id) {
             idx = i;
             break;
@@ -280,8 +281,8 @@ s32 play_sound_effect(s32 id, const Vec *position, s32 volume, s32 flags) {
         return -1;
     }
     idx = -1;
-    for (i = 0; i < 40; i++) {
-        if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id && sound_pitch_requests[i].timer >= 0x94) {
+    for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
+        if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id && sound_pitch_requests[i].timer >= 148) {
             return -1;
         }
     }
@@ -299,7 +300,7 @@ s32 play_sound_effect(s32 id, const Vec *position, s32 volume, s32 flags) {
             sound_pitch_requests[idx].flags |= 0x2000;
         }
         sound_pitch_requests[idx].src = position;
-        sound_pitch_requests[idx].timer = 0x96;
+        sound_pitch_requests[idx].timer = 150;
         sound_pitch_requests[idx].volume = volume;
         sound_pitch_requests[idx].id = id;
         sound_pitch_requests[idx].actor = NULL;
@@ -333,7 +334,7 @@ s32 check_sound_admission_range(const Vec *pos) {
         f32 t = (newton_sqrtf(dist_sq) - 40.0f) / 260.0f;
         return (s32)-(127.0f * (t > 0.0f ? t : 0.0f));
     }
-    return -0x100;
+    return -256;
 }
 
 void update_sound_request_slots(void) {
@@ -354,7 +355,7 @@ void update_sound_request_slots(void) {
             sound_listener_position[0] = 0.0f;
         }
         if (sound_request_expiry_suspended == 0) {
-            for (i = 0; i < 0x28; i++) {
+            for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
                 r = get_sound_voice_state(i);
                 if (r == -1 || r == 1) {
                     e = &sound_pitch_requests[i];
@@ -411,7 +412,7 @@ s32 reset_sound_request_state(void) {
     cue_stream_scaled_gain = 0;
     cue_stream_user_gain = 0;
     init_layout_positions();
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
         sound_pitch_requests[i].flags = 1;
     }
     return 1;

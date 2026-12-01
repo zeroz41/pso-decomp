@@ -28,6 +28,9 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/effect/item/TItemEffCane.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 
@@ -56,12 +59,12 @@ void start_red_wall_card(s32 item_id, const Vec *position, Vec *velocity) {
 
 void start_guardianna_hit_card(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (hit != NULL && hit->target != NULL) {
-        new TItemWpnCardEffect(tl_05, hit, velocity, -0x100, item_id);
+        new TItemWpnCardEffect(tl_05, hit, velocity, 0xFFFFFF00, item_id);
     }
 }
 
 void start_guardianna_wall_card(s32 item_id, const Vec *position, Vec *velocity) {
-    new TItemWpnCardEffect(tl_05, position, velocity, -0x100, item_id);
+    new TItemWpnCardEffect(tl_05, position, velocity, 0xFFFFFF00, item_id);
 }
 
 TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id) : TObject(parent) {
@@ -70,7 +73,7 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *
     copy_actor_body_hit(&hit_target, hit);
     VecCopy(&this->direction, direction);
     VecCopy(&position, &hit->target->bodies[hit->body].center);
-    rotation.y = (65536.0 / (2.0 * 3.141592f)) * atan2_float(direction->x, direction->z);
+    rotation.y = RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z);
     this->tint = tint;
     init();
 }
@@ -78,11 +81,11 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *
 TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id) : TObject(parent) {
     hit_target.target = NULL;
     hit_target.body = 0;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     this->item_id = item_id;
     VecCopy(&this->direction, direction);
     VecCopy(&this->position, position);
-    rotation.y = (s32)((65536.0 / (2.0 * 3.141592f)) * atan2_float(direction->x, direction->z));
+    rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z));
     this->tint = tint;
     init();
 }
@@ -98,7 +101,7 @@ void TItemWpnCardEffect::init() {
     rotation.x = 0;
     rotation.z = 0;
     normalize_vector(&direction);
-    if (target_id != 0xFFFF) {
+    if (target_id != NO_ENTITY_ID) {
         radius = hit_target.target->bodies[hit_target.body].radius;
         anchor_offset.x = direction.x * radius;
         anchor_offset.y = direction.y * radius;
@@ -128,7 +131,7 @@ void TItemWpnCardEffect::run_task() {
         return;
     }
     anchor_card_effect();
-    for (i = 0; i != 3; i++) {
+    for (i = 0; i != ARRAY_COUNT(particles); i++) {
         if (particles[i] != NULL) {
             ((TParticleCtrl *)particles[i])->set_position(&position);
         }
@@ -148,29 +151,29 @@ void TItemWpnCardEffect::run_task() {
 #pragma push
 #pragma fp_contract on
 void TItemWpnCardEffect::start_card_effect_flash() {
-    particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 0x1B9, 0x104);
+    particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 441, 0x104);
     if (particles[0] != NULL) {
         ((TParticleCtrl *)particles[0])->set_scale(1.5f, 1.5f);
         if (tint != 0) {
             ((TParticleCtrl *)particles[0])->set_tint_color(tint);
         }
     }
-    spawn_particle_effect(&position, 0x30);
+    spawn_particle_effect(&position, 48);
 }
 #pragma pop
 #pragma push
 #pragma fp_contract on
 void TItemWpnCardEffect::start_card_effect_trail() {
-    particles[2] = create_particle_emitter(&position, 0x1B6);
+    particles[2] = create_particle_emitter(&position, 438);
     if (particles[2] != NULL) {
-        ((TParticleCtrl *)(particles[2]))->set_tint_color(-0x78);
+        ((TParticleCtrl *)(particles[2]))->set_tint_color(0xFFFFFF88);
     }
 }
 #pragma pop
 void TItemWpnCardEffect::update_fade() {  }
 void TItemWpnCardEffect::destroy_effect_objects() {
     s32 i;
-    for (i = 0; i != 3; i++) {
+    for (i = 0; i != ARRAY_COUNT(particles); i++) {
         if (particles[i] != 0) {
             ((TObject *)particles[i])->queue_destruction();
             particles[i] = 0;
@@ -179,7 +182,7 @@ void TItemWpnCardEffect::destroy_effect_objects() {
 }
 void TItemWpnCardEffect::anchor_card_effect() {
     CollisionBody *body;
-    if (target_id != 0xFFFF) {
+    if (target_id != NO_ENTITY_ID) {
         if (find_entity_by_id(target_id) != NULL) {
             body = &hit_target.target->bodies[hit_target.body];
             position.x = body->center.x - anchor_offset.x;
@@ -279,8 +282,8 @@ void TItemWeaponGuardianna::emit_marker_effects() {
     get_joint_position(4, &origin);
     if (owner->attack_state.get_validated_attack_stage() == 2) {
         fire_shot_at_target(&origin, item_model, 0);
-        fire_shot_at_target(&origin, item_model, 0x1555);
-        fire_shot_at_target(&origin, item_model, -0x1555);
+        fire_shot_at_target(&origin, item_model, ANGLE_DEGREES(30));
+        fire_shot_at_target(&origin, item_model, -ANGLE_DEGREES(30));
     } else {
         fire_shot_at_target(&origin, item_model, 0);
     }
@@ -289,7 +292,7 @@ void TItemWeaponGuardianna::emit_marker_effects() {
     }
 }
 void TItemWeaponGuardianna::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->particle = 0x176;
+    desc->particle = 374;
     desc->hit_effect = start_guardianna_hit_card;
     desc->wall_effect = start_guardianna_wall_card;
 }

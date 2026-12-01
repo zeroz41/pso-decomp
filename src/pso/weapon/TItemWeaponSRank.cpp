@@ -36,34 +36,34 @@ TItemWeaponSRank::TItemWeaponSRank(TObject *parent, u8 *item) : TItemWeapon(pare
     case 1:
     case 2:
         set_weapon_flags(0x400000);
-        set_special_selector(0x1A);
+        set_special_selector(26);
         break;
     case 5:
-        set_special_selector(0x1A);
+        set_special_selector(26);
         break;
     case 6:
-        set_special_selector(0x1E);
+        set_special_selector(30);
         break;
     case 7:
-        set_special_selector(0x12);
+        set_special_selector(18);
         break;
     case 8:
-        set_special_selector(0x16);
+        set_special_selector(22);
         break;
     case 9:
-        set_special_selector(0x26);
+        set_special_selector(38);
         break;
     case 10:
-        set_special_selector(0x22);
+        set_special_selector(34);
         break;
     case 11:
-        set_special_selector(0xD);
+        set_special_selector(13);
         break;
     case 12:
-        set_special_selector(0xE);
+        set_special_selector(14);
         break;
     case 13:
-        set_special_selector(0x28);
+        set_special_selector(40);
         break;
     case 14:
         set_special_selector(4);
@@ -72,7 +72,7 @@ TItemWeaponSRank::TItemWeaponSRank(TObject *parent, u8 *item) : TItemWeapon(pare
         set_special_selector(8);
         break;
     case 16:
-        set_special_selector(0xB);
+        set_special_selector(11);
         break;
     default:
         set_special_selector(0);
@@ -85,10 +85,10 @@ TItemWeaponSRank::~TItemWeaponSRank() {}
 void TItemWeaponSRank::on_equipped() {
     switch (kind) {
     case 3:
-        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
         return;
     case 4:
-        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 0x5A);
+        new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 90);
         break;
     }
 }
@@ -150,14 +150,14 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
     if (obj != NULL && (sender = owner) != NULL) {
         switch (kind) {
         case 1: {
-            t1.kind = 0xB;
+            t1.kind = 11;
             t1.power = 16.0f;
             DirectAttackPayload p = t1;
             obj->receive_direct_attack(sender, p, &obj->bodies[body], -1, -1);
             break;
         }
         case 2: {
-            t2.kind = 0xC;
+            t2.kind = 12;
             t2.power = 32.0f;
             DirectAttackPayload p = t2;
             obj->receive_direct_attack(sender, p, &obj->bodies[body], -1, -1);

@@ -8,6 +8,8 @@
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/boss/darkfalz/TBoss4Type3.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/map/FloorArea.h"
+#include "pso/object/base/EntityId.h"
 
 // Its own TU: the u32-to-float bias double and the 1/32768 scale are pooled again here, after
 // TObjDFJisin's copies of both.
@@ -15,7 +17,7 @@ s32 TBoss4Type2::pick_weighted_random(s32 n, f32 *w, s32 *values) {
     s32 i;
     f32 acc;
     f32 r;
-    r = 3.0517578e-05f * (f32)rand();
+    r = (1.0f / 32768.0f) * (f32)rand();
     acc = w[0];
     for (i = 0; i < n - 1; i++) {
         if (r < acc) {
@@ -42,7 +44,7 @@ void begin_alpha_blend(f32 alpha) {
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= alpha_blend_render_flags;
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
     color.a = alpha_blend_alpha_bias + alpha;
     color.r = color.g = color.b = 0.0f;
     set_constant_material(&color);
@@ -55,7 +57,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
     TObjPlayer *p;
     s32 hp;
     drained = damage;
-    if (client == 0xFFFF || (p = get_player_by_client_id(client)) == NULL ||
+    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL ||
         !is_player_in_boss_area(client)) {
         return 0;
     }
@@ -67,7 +69,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
         return drained;
     }
     hp -= drained;
-    send_6x2F_change_player_hp(0xFFFF, client, hp);
+    send_6x2F_change_player_hp(NO_ENTITY_ID, client, hp);
     p->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(p, drained));
     return drained;
 }
@@ -87,9 +89,9 @@ f32 compute_wave_offset(f32 wave) {
 
 s32 is_player_in_boss_area(u16 id) {
     TObjPlayer *p;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         p = get_player_by_client_id(id);
-        if (p != 0 && !(p->actorFlags & 0x2000800) && p->get_area() == 0xE) {
+        if (p != 0 && !(p->actorFlags & 0x2000800) && p->get_area() == AREA_DARK_FALZ) {
             return 1;
         }
     }

@@ -38,6 +38,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/CollisionActorLookup.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -157,7 +158,7 @@ s32 PlayerAttackController::get_first_target_position(Vec *out) {
     CapturedTarget *target = get_first_target();
     u16 uid = target->get_uid();
     TObjCollidable *actor;
-    if (uid == 0xFFFF) {
+    if (uid == NO_ENTITY_ID) {
         return 0;
     }
     actor = find_entity_by_id(uid);

@@ -19,6 +19,8 @@
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -111,9 +113,9 @@ void TWindowDuelResult::build_stats_page() {
     WindowTextEntry *c;
     init_window_layout_entries(&entry_list, duel_result_window_layout_table, client_index);
     a = (WindowTextEntry *)get_array_entry(0);
-    set_default_status(a, get_localized_text_entry(0x10, 0));
-    c = (WindowTextEntry *)get_array_entry(0xF);
-    set_default_status(c, get_localized_text_entry(0x10, 5));
+    set_default_status(a, get_localized_text_entry(16, 0));
+    c = (WindowTextEntry *)get_array_entry(15);
+    set_default_status(c, get_localized_text_entry(16, 5));
     pl = get_player_by_client_id(client_index);
     if (pl != 0) {
         set_text_entry_string((WindowTextEntry *)(get_array_entry(1)), pl->appearance.name, 0x20);
@@ -121,10 +123,10 @@ void TWindowDuelResult::build_stats_page() {
         vals[1] = pl->battle_score.deaths.get_total();
         vals[2] = pl->battle_score.damage_given.get_total();
         vals[3] = pl->battle_score.damage_taken.get_total();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(vals); i++) {
             a = (WindowTextEntry *)get_array_entry(i * 3 + 2);
             b = static_cast<TWindowLayoutNumber *>(get_array_entry(i * 3 + 4));
-            set_default_status(a, get_localized_text_entry(0x10, i + 1));
+            set_default_status(a, get_localized_text_entry(16, i + 1));
             b->value = vals[i];
         }
     }
@@ -143,13 +145,13 @@ void TWindowDuelResult::build_ranking_page() {
     WindowTextEntry *d;
     init_window_layout_entries(&entry_list, TWindowDuelResult::layout_entries, client_index);
     a = (WindowTextEntry *)get_array_entry(0);
-    set_default_status(a, get_localized_text_entry(0x10, 0));
-    b = (WindowTextEntry *)get_array_entry(0x12);
-    set_default_status(b, get_localized_text_entry(0x10, 5));
+    set_default_status(a, get_localized_text_entry(16, 0));
+    b = (WindowTextEntry *)get_array_entry(18);
+    set_default_status(b, get_localized_text_entry(16, 5));
     none = 1;
     e = get_battle_rankings();
     for (i = 0; i < 4; i++, e++) {
-        player = (e->client_id == 0xFFFF) ? NULL : get_player_by_client_id(e->client_id);
+        player = (e->client_id == NO_ENTITY_ID) ? NULL : get_player_by_client_id(e->client_id);
         if (player != NULL && e->place != 0) {
             none = 0;
         }
@@ -160,7 +162,7 @@ void TWindowDuelResult::build_ranking_page() {
         b = (WindowTextEntry *)get_array_entry(i * 4 + 2);
         c = (WindowTextEntry *)get_array_entry(i * 4 + 3);
         d = (WindowTextEntry *)get_array_entry(i * 4 + 4);
-        player = (e->client_id == 0xFFFF) ? NULL : get_player_by_client_id(e->client_id);
+        player = (e->client_id == NO_ENTITY_ID) ? NULL : get_player_by_client_id(e->client_id);
         if (player == NULL) {
             a->flags |= 2;
             b->flags |= 2;
@@ -168,23 +170,23 @@ void TWindowDuelResult::build_ranking_page() {
             d->flags |= 2;
         } else {
             if (none) {
-                set_default_status(a, get_localized_text_entry(0x10, 0xA));
+                set_default_status(a, get_localized_text_entry(16, 10));
             } else if (lobby_rule_settings.get_is_teams() == 1) {
                 if (e->place == 0) {
-                    set_default_status(a, get_localized_text_entry(0x10, 0xB));
+                    set_default_status(a, get_localized_text_entry(16, 11));
                 } else {
-                    set_default_status(a, get_localized_text_entry(0x10, 0xC));
+                    set_default_status(a, get_localized_text_entry(16, 12));
                 }
             } else {
-                set_default_status(a, get_localized_text_entry(0x10, e->place + 6));
+                set_default_status(a, get_localized_text_entry(16, e->place + 6));
             }
             set_text_entry_string(c, player->appearance.name, 0x20);
             text_builder_reset();
             text_builder_append_int(e->score);
-            text_builder_append(get_localized_text_entry(0x10, 0xD));
+            text_builder_append(get_localized_text_entry(16, 13));
             set_text_entry_string(d, get_shared_text_buffer(), 0x20);
             measure_message_text_width_default(d);
-            d->x = (372.0f) - d->width;
+            d->x = 372.0f - d->width;
         }
     }
 }
@@ -231,7 +233,7 @@ TWindowDuelResult::~TWindowDuelResult() {
 }
 
 TWindowDuelResult::TWindowDuelResult(s32 client)
-    : TWindowBase((u8 *)&window_duel_result_descriptor, (s16)client, (u8 *)get_window_layout_position(0x24)) {
+    : TWindowBase((u8 *)&window_duel_result_descriptor, (s16)client, (u8 *)get_window_layout_position(36)) {
     m_name = class_name;
     page_indicator = new PageIndicator(0, 2, client_index);
     if (TCameraCtrl::get_camera_id() > 2) {

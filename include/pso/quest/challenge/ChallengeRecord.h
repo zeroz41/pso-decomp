@@ -34,7 +34,7 @@ struct ChallengeRecord {
     TObjTombstoneRecord tombstone;       // where the character last died
     TObjTombstoneSpot tombstone_spot;    // the split-screen challenge's grave
     ChallengeStageRank ranks[3];         // EP1, EP2 and EP1 split-screen
-    char rank_title[0xC];                // obfuscated
+    char rank_title[12];                 // obfuscated
     ChallengeStageRank ep2_split_rank;
     s32 ep2_split_stage_times[5];
     void bswap();

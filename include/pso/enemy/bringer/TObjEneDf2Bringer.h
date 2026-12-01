@@ -13,7 +13,7 @@ class TObjEneDf2Bringer_Eff_TpAbsorb1;
 class TAttackTraceStrip;
 class TParticleCtrl;
 
-// The Bringer's tuning row (dispatch_shared_handler_a(0xD)).
+// The Bringer's tuning row (dispatch_shared_handler_a(13)).
 struct BringerParameters {
     f32 rush_speed;       // the charge's speed, decaying from here once it stops
     f32 walk_speed;       // the approach
@@ -77,7 +77,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     MaterialShadeFade body_fade;
     RenderFadeState renderFadeStates[4];
     Vec node_points[4];  // filled by bringer_render_node_callback: sparks [0]/[1], shot [2], TP drain [3]
-    s32 twist_angle;     // turns toward the target within +-0x2000; render rotates a node by it
+    s32 twist_angle;     // turns toward the target within +-45 degrees; render rotates a node by it
     s32 stagger_timer;   // stagger_frames after a charge hit, counted down
     s32 face_texture;    // texture copied into slot 1: 1, 5 or 6 by hit_count
     s32 combo_count;     // slashes in a row

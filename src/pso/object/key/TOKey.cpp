@@ -32,13 +32,13 @@ void CursorAction::set_use() { kind = CURSOR_ACTION_USE; }
 
 void init_6x04_packet(G_SwitchStateChanged_6x05 *cmd) {
     cmd->unused2 = 0;
-    cmd->header.subcommand = 4;
+    cmd->header.subcommand = 0x04;
     cmd->header.size = 2;
 }
 
 G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
     init_6x04_packet(this);
-    header.subcommand = 5;
+    header.subcommand = 0x05;
     header.size = 3;
     return this;
 }

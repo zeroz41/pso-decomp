@@ -45,7 +45,7 @@ void TAdMultiChgGameModeGC::run_task() {
     set_default_camera();
     selection = select_cursor->selection_index();
     if (prev_selection != selection) {
-        guide_text->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x21, selection)));
+        guide_text->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(33, selection)));
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
@@ -82,12 +82,12 @@ TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) 
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
     new TAdRayGC(this);
-    new TAdTitleGC(this, 0xF);
+    new TAdTitleGC(this, 15);
     {
         MultiChgGameModeTextLayouts txt = multi_chg_game_mode_text_layout;
-        new TAdSelectTxtGC(this, &txt.v[0], 0xC);
-        new TAdSelectTxtGC(this, &txt.v[1], 0xD);
-        new TAdSelectTxtGC(this, &txt.v[2], 0xE);
+        new TAdSelectTxtGC(this, &txt.v[0], 12);
+        new TAdSelectTxtGC(this, &txt.v[1], 13);
+        new TAdSelectTxtGC(this, &txt.v[2], 14);
         new TAdTitleTexGC(this);
         {
             NJS_POINT2 cur = multi_chg_game_mode_cursor_size;
@@ -100,5 +100,5 @@ TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) 
     }
     select_cursor->set_selection_index(selection);
     guide_text = new TAdGuideTxtGC(this);
-    create_draw_line_ctrl(this, 0xF, 0.0f);
+    create_draw_line_ctrl(this, 15, 0.0f);
 }

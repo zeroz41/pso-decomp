@@ -37,11 +37,11 @@ void TItemTexLoad::unload_texture() {
 }
 
 s32 TItemTexLoad::load_texture(s32 index) {
-    if ((index >= 0) && (index < 0x17B) && (m_archive_buffer != NULL)) {
+    if ((index >= 0) && (index < 379) && (m_archive_buffer != NULL)) {
         if (index == m_texture_index) return 1;
         unload_texture();
         m_texture_index = index;
-        m_archive_handle = ADXF_OpenAfs(0xB8, m_texture_index);
+        m_archive_handle = ADXF_OpenAfs(184, m_texture_index);
         if (m_archive_handle == NULL) {
             unload_texture();
             return 0;
@@ -70,12 +70,12 @@ s32 TItemTexLoad::load_item_icon(TItemData* item) {
             switch (item->data1.data_u8[0]) {
             case 0:
                 if (id >= 0x94 && id < 0x20E) return load_texture(id - 0x94);
-                return load_texture(0x17A);
+                return load_texture(378);
             case 1:
                 break;
             case 2:
-                if (item->data1.data_u8[1] < 0x42U) return load_texture(item->data1.data_u8[1] + 0x12E);
-                return load_texture(0x12E);
+                if (item->data1.data_u8[1] < 0x42U) return load_texture(item->data1.data_u8[1] + 302);
+                return load_texture(302);
             }
         }
     }
@@ -136,9 +136,9 @@ void TItemTexLoad::free_textures() {
 }
 
 void load_item_kt_afs(void) {
-    // The partition record of ItemKT.afs, an archive of 0x17B files.
-    item_texture_afs_work_buffer = ::operator new[](ADXF_CALC_PTINFO_SIZE(0x17B));
-    item_texture_filename_buffer = new char[0x1C];
-    strncpy(item_texture_filename_buffer, item_kt_archive_filename, 0x1C);
-    open_afs_file_wait_render(0xB8, item_kt_archive_filename, item_texture_afs_work_buffer, 0);
+    // The partition record of ItemKT.afs, an archive of 379 files.
+    item_texture_afs_work_buffer = ::operator new[](ADXF_CALC_PTINFO_SIZE(379));
+    item_texture_filename_buffer = new char[28];
+    strncpy(item_texture_filename_buffer, item_kt_archive_filename, 28);
+    open_afs_file_wait_render(184, item_kt_archive_filename, item_texture_afs_work_buffer, 0);
 }

@@ -15,6 +15,8 @@
 #include "pso/ui/frontend/TAdGameStartGC.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 NJS_TEXLIST *multiplay_texture_f512_handle;
 
@@ -61,11 +63,11 @@ EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLinePara
 TObjOnlineEndingHexMove::TObjOnlineEndingHexMove(TObject *parent) : TObject(parent) {
     s32 i;
     m_name = online_ending_hex_move_name;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(online_ending_hex_corner_offsets); i++) {
         TObjOnlineEndingHexLine::create(parent, &online_ending_hex_corner_offsets[i]);
     }
     copy_move_params(&online_ending_hex_line_state, &online_ending_hex_move_default_params);
-    timer = 0x1E;
+    timer = 30;
 }
 
 TObjOnlineEndingHexMove::~TObjOnlineEndingHexMove() {}
@@ -127,15 +129,15 @@ void TObjOnlineEndingHexMove::run_task() {
             case 2:
                 ang = TObjOnlineEndingHexLine::hex_line_params.angle;
                 if (test_previous_buttons_packed(pad, 0x10000)) {
-                    ang += 0x1999;
+                    ang += ANGLE_DEGREES(36);
                 } else {
-                    ang -= 0x1999;
+                    ang -= ANGLE_DEGREES(36);
                 }
                 pkt.value = (s32)(u16)ang;
                 break;
             }
             TAdGameStartGC::send_6x92(&pkt);
-            timer = 0x1E;
+            timer = 30;
         }
     }
     update_line_params();
@@ -212,9 +214,9 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     if (ending_hex_point->y & 1) {
         p.x = 30.0f * (0.5f + (f32) ending_hex_point->x);
     } else {
-        p.x = (f32) (ending_hex_point->x * 0x1E);
+        p.x = (f32) (ending_hex_point->x * 30);
     }
-    f32 y = (f32) (ending_hex_point->y * 0x19);
+    f32 y = (f32) (ending_hex_point->y * 25);
     NJS_POINT2 ctr = ending_hex_screen_center[0];
     ang = hex_line_params.angle;
     p.x = p.x - ctr.x;
@@ -289,20 +291,20 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
     EndingHexPoint pos = *start;
     if (pos.y & 1) {
         if (pos.x % 3 == 2) {
-            if (pos.x + 1 < 0x16) {
+            if (pos.x + 1 < 22) {
                 pos.x++;
             } else {
                 pos.x--;
             }
         }
     } else if (pos.x % 3 == 1) {
-        if (pos.x + 1 < 0x16) {
+        if (pos.x + 1 < 22) {
             pos.x++;
         } else {
             pos.x--;
         }
     }
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(points); i++) {
         copy_ending_hex_point(&points[i], &pos);
     }
     progress = 1.0f;
@@ -383,14 +385,14 @@ void TObjOnlineEndingHexLine::step_line() {
     dx = points[1].x - points[0].x;
     dy = points[1].y - points[0].y;
     progress = 0.0f;
-    for (i = 31; i >= 1; i--) {
+    for (i = ARRAY_COUNT(points) - 1; i >= 1; i--) {
         copy_ending_hex_point(&points[i], &points[i - 1]);
     }
     base = ((s16)(points[0].x % 3) + (s16)(points[0].y & 1) * 3) * 3;
     dirs = &online_ending_hex_direction_table[base];
     nbad = 0;
     last = -1;
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(same); j++) {
         EndingHexPoint t = dirs[j];
         if (t.x == dx && t.y == dy) {
             same[j] = 1;
@@ -399,7 +401,7 @@ void TObjOnlineEndingHexLine::step_line() {
         }
         t.x += points[0].x;
         t.y += points[0].y;
-        if (t.x < 0 || t.x >= 0x16 || t.y < 0 || t.y >= 0x14) {
+        if (t.x < 0 || t.x >= 22 || t.y < 0 || t.y >= 20) {
             bad[j] = 1;
             nbad++;
         } else {
@@ -412,7 +414,7 @@ void TObjOnlineEndingHexLine::step_line() {
         sel = last;
         break;
     case 1:
-        for (sel = 0; sel < 3; sel++) {
+        for (sel = 0; sel < ARRAY_COUNT(bad); sel++) {
             if (bad[sel] == 0 && same[sel] == 0) {
                 break;
             }
@@ -420,12 +422,12 @@ void TObjOnlineEndingHexLine::step_line() {
         break;
     case 0:
         sel = (s32)(2.99f * ((1.0f / 32768.0f) * (f32)rand()));
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(bad); i++) {
             if (bad[sel] == 0 && same[sel] == 0) {
                 break;
             }
             sel++;
-            if (sel >= 3) {
+            if (sel >= ARRAY_COUNT(bad)) {
                 sel = 0;
             }
         }

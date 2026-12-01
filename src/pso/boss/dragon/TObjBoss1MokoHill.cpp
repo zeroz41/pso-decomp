@@ -55,6 +55,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/boss/dragon/TObjBoss1Crater.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
+#include "pso/system/ArrayCount.h"
 
 
 ChunkStripGrid *dragon_trail_grid;
@@ -79,11 +80,11 @@ s16 dragon_trail_grid_v[11];
 #pragma push
 #pragma fp_contract on
 f32 rand_signed_unit(void) {
-    return 2.0f * ((3.0517578e-05f * (f32) rand()) - 0.5f);
+    return 2.0f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f);
 }
 
 f32 random_range(f32 lo, f32 hi) {
-    return ((hi - lo) * (3.0517578e-05f * (f32) rand())) + lo;
+    return ((hi - lo) * ((1.0f / 32768.0f) * (f32) rand())) + lo;
 }
 
 #pragma pop
@@ -135,7 +136,7 @@ ChunkStripGrid::ChunkStripGrid(s32 width, s32 strips, s32 materialWords, s16 *ma
     for (i = 0; i < this->materialWords; i++) {
         *p++ = *material++;
     }
-    *p++ = 0x242;
+    *p++ = 578;
     *p++ = this->stripWords * this->strips + 1;
     *p++ = this->strips;
     first = 0;
@@ -277,7 +278,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
         z -= 12.0f;
     }
     v = verts;
-    for (uv_index = 0; uv_index < 11; uv_index++, v++) {
+    for (uv_index = 0; uv_index < ARRAY_COUNT(dragon_trail_grid_u); uv_index++, v++) {
         dragon_trail_grid_u[uv_index] = (s16)(1024.0f * (0.0125f * v->pos.x));
         dragon_trail_grid_v[uv_index] = (s16)(1024.0f * (-0.0125f * v->pos.x));
     }
@@ -306,8 +307,8 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
     poly[7] = (poly[7] & 0xC000) | 5;
     poly[8] |= 0x900;
     poly = dragon_trail_small_grid->get_strips();
-    upper_v = 0x400;
-    lower_v = 0x300;
+    upper_v = 1024;
+    lower_v = 768;
     for (uv_row = 0; uv_row < 4; uv_row++) {
         u = 0;
         poly++;
@@ -317,10 +318,10 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
             poly[4] = u;
             poly[5] = lower_v;
             poly += 6;
-            u += 0x100;
+            u += 256;
         }
         upper_v = lower_v;
-        lower_v -= 0x100;
+        lower_v -= 256;
     }
 
     grid = new ChunkStripGrid(11, 1, 8, material);
@@ -373,7 +374,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
             e->dst = &vtx[1];
             e->base = vtx[1];
             e->ofs = -8.0f;
-            e->state = (s32)(70.0f * (3.0517578125e-05f * (f32)rand())) + 2;
+            e->state = (s32)(70.0f * ((1.0f / 32768.0f) * (f32)rand())) + 2;
             e++;
         }
     }
@@ -526,7 +527,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
             case 0:
                 if (p->ofs < -8.0f) {
                     p->ofs = -8.0f;
-                    p->state = (s32)(70.0f * (3.0517578125e-05f * (f32)rand())) + 2;
+                    p->state = (s32)(70.0f * ((1.0f / 32768.0f) * (f32)rand())) + 2;
                 } else {
                     p->ofs = p->ofs - 0.2f;
                 }
@@ -565,7 +566,7 @@ void TObjBoss1MokoHill_SoloM::render() {
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
             model_render_flags |= 0x800;
-            set_chunk_material_override_pair(0xFF00, 0x100);
+            set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
             draw_chunk_object(dragon_ground_resource->models[3].model);
             chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -584,7 +585,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     m_name = TObjBoss1MokoHill_Solo::name;
     VecCopy(&position, get_source_position());
     height = -32.0f;
-    peak_height = -(2.0f + 8.0f * (3.0517578e-05f * (f32)rand()));
+    peak_height = -(2.0f + 8.0f * ((1.0f / 32768.0f) * (f32)rand()));
     pad_3C = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = 0;

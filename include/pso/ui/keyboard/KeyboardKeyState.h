@@ -18,7 +18,7 @@ struct KeyboardKeyState {
     u8 pending_count;
     u8 raw_count;
     s8 reports;
-    u8 raw[0x80];
+    u8 raw[128];
     u8 pending[8];
     u8 pad_8d[3];
     u32 pressed[4];

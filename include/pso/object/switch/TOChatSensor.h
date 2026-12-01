@@ -15,7 +15,7 @@ struct TOChatSensor : public TObjBase {
     u32 match_mode;   // rotation_y: 0 needs the trigger text, 1 any chat message
     f32 range_squared;  // scale.x squared: how near the local player must stand
     s32 player_inside;  // 1 while the local player is in range
-    char trigger_text[0x20];  // the phrase (ChatSensor.prs text, first line)
+    char trigger_text[32];    // the phrase (ChatSensor.prs text, first line)
     TObject *script_thread;  // the quest script thread it started
     s32 state;            // 0 listening, 1 its script is running
     s32 text_index;       // set_params[1]: which ChatSensor.prs text (1-based), 0 none

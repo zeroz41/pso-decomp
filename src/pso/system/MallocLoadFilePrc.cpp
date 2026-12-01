@@ -47,6 +47,8 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/scene/OfflineGameScene.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const char *empty_string = "";
 
@@ -63,15 +65,15 @@ s32 *get_player_name_copy_buffer(void) {
     return (s32 *)player_name_copy_buffer;
 }
 void copy_name(char *name) {
-    strncpy(player_name_copy_buffer, name, 0x10);
-    if (strncmp(name, "..", 0x10) == 0) {
+    strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));
+    if (strncmp(name, "..", 16) == 0) {
         clear_player_name_copy_buffer();
     }
     change_disc_directory(name);
 }
 
 void clear_player_name_copy_buffer(void) {
-    memset(player_name_copy_buffer, 0, 0x10);
+    memset(player_name_copy_buffer, 0, sizeof(player_name_copy_buffer));
 }
 
 AdxfHandle **lobby_checked_read_ptr_table[4] = { 0, 0, 0, 0 };
@@ -871,7 +873,7 @@ void flush_pending() {
 void flush_checked_reads() {
     s32 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_checked_read_ptr_table); i++) {
         if (lobby_checked_read_ptr_table[i] != NULL && lobby_checked_read_sector_counts[i] != 0 && lobby_checked_read_buffers[i] != 0) {
             ADXF_ReadNw(*lobby_checked_read_ptr_table[i], lobby_checked_read_sector_counts[i], lobby_checked_read_buffers[i]);
         }
@@ -882,7 +884,7 @@ void reset_read_state() { (pending_file_read_handle_ref) = 0; pending_file_read_
 void clear_player_slot_tables(s32 n) {
     s32 i;
     if (n == -1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(lobby_checked_read_ptr_table); i++) {
             lobby_checked_read_ptr_table[i] = 0;
             lobby_checked_read_sector_counts[i] = 0;
             lobby_checked_read_buffers[i] = 0;
@@ -920,7 +922,7 @@ void draw_fullscreen_texture_quad(s32 texture) {
     set_texture_list(&er_mes_texlist);
     begin_screen_draw(0);
     set_draw_texture_and_color(texture, -1);
-    draw_textured_quad_at_depth(v, (0.5f));
+    draw_textured_quad_at_depth(v, 0.5f);
     end_screen_draw();
 }
 
@@ -991,20 +993,20 @@ s32 run_disk_error_check() {
     d.col = colors;
     d.tex = NULL;
     d.num = 4;
-    pd->p[0].x = (0.0f);
-    pd->p[0].y = (0.0f);
+    pd->p[0].x = 0.0f;
+    pd->p[0].y = 0.0f;
     pd->col[0].color = -1;
-    pd->p[1].x = (6.4e+02f);
-    pd->p[1].y = (0.0f);
+    pd->p[1].x = 640.0f;
+    pd->p[1].y = 0.0f;
     pd->col[1].color = -1;
-    pd->p[2].x = (6.4e+02f);
-    pd->p[2].y = (4.8e+02f);
+    pd->p[2].x = 640.0f;
+    pd->p[2].y = 480.0f;
     pd->col[2].color = -1;
-    pd->p[3].x = (0.0f);
-    pd->p[3].y = (4.8e+02f);
+    pd->p[3].x = 0.0f;
+    pd->p[3].y = 480.0f;
     pd->col[3].color = -1;
     set_depth_buffer_settings_1();
-    draw_polygon_2d(&d, 4, 0x12, (-0.9f));
+    draw_polygon_2d(&d, 4, 0x12, -0.9f);
     status = DVDGetDriveStatus();
     TCameraCtrl::restore_full_screen_view();
     if (DVDCheckDisk() == 0 && (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {
@@ -1013,7 +1015,7 @@ s32 run_disk_error_check() {
     switch (status) {
     case -1:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(0);
         } else {
@@ -1028,7 +1030,7 @@ s32 run_disk_error_check() {
         break;
     case 4:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(1);
@@ -1041,7 +1043,7 @@ s32 run_disk_error_check() {
         break;
     case 5:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(2);
@@ -1056,7 +1058,7 @@ s32 run_disk_error_check() {
         break;
     case 6:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         controller_stuff();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(3);
@@ -1071,7 +1073,7 @@ s32 run_disk_error_check() {
         break;
     case 11:
         begin_gx_frame();
-        set_perspective_projection_from_fov(0x3555, (1.1333334f), (1.0f), (2.1e+04f));
+        set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(4);
         } else {
@@ -1219,7 +1221,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
         tmp_buf_release(load_file_prc_buffer_tag);
     } else {
         TGStream st(name, 1);
-        buf = (QuestDownloadFile *)alloc(0x800);
+        buf = (QuestDownloadFile *)alloc(2048);
         st.read_sectors_sync(1, buf);
         archive_size = buf->decompressed_size;
         h = buf->seed;
@@ -1240,7 +1242,7 @@ void *load_encrypted_text_archive(char *name, s32 *out_size) {
 
 void **load_text_resource_pair(const char *name) {
     s32 size;
-    char path[0x40];
+    char path[64];
     u8 *data;
     RelFileTrailer *relocs;
     void **root;

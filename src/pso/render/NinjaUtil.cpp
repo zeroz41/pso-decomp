@@ -4,7 +4,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-static char texlist_null_name[0x20];
+static char texlist_null_name[32];
 
 void clear_texlist_names(NJS_TEXLIST *texlist) {
     u32 i;

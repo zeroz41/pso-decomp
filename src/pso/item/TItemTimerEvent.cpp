@@ -23,6 +23,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/scene/TScene.h"
+#include "pso/object/base/EntityId.h"
 
 const char TItemTimerEvent::class_name_string[] = "TItemTimerEvent";
 const char *TItemTimerEvent::class_name = TItemTimerEvent::class_name_string;
@@ -70,13 +71,13 @@ void TItemTimerEvent::check_battle_ctrl(int client) {
 }
 
 void TItemTimerEvent::start_event_by_index(u16 client_id) {
-    if ((item_timer_event_instance != NULL) && (client_id < 0xCU)) {
+    if ((item_timer_event_instance != NULL) && (client_id < (u32)CLIENT_SLOT_COUNT)) {
         item_timer_event_instance->lock(client_id);
     }
 }
 
 void TItemTimerEvent::clear_timer_slot(u16 client_id) {
-    if ((item_timer_event_instance != NULL) && (client_id < 0xCU)) {
+    if ((item_timer_event_instance != NULL) && (client_id < (u32)CLIENT_SLOT_COUNT)) {
         item_timer_event_instance->unlock(client_id);
     }
 }
@@ -176,7 +177,7 @@ void TItemTimerEventFreezeCurse::apply_effect() {
 
     if (!this->player->obj_isState2_324()) {
         if (!this->player->is_actor_dead()) {
-                        if ((is_item_area_enabled(this->player->get_area()) == 1) && ((3.0517578e-05f * (f32) rand()) < this->chance)) {
+                        if ((is_item_area_enabled(this->player->get_area()) == 1) && (((1.0f / 32768.0f) * (f32) rand()) < this->chance)) {
                 this->player->apply_movement_ailment(0);
                 this->player->sync_enemy_state(0);
             }
@@ -199,8 +200,8 @@ void TItemTimerEventArmorParticle::apply_effect() {
 
 void TItemTimerEventSlowCurse::apply_effect() {
     DirectAttackPayload attack;
-    if (is_item_area_enabled(player->get_area()) == 1 && 3.0517578e-05f * (f32)rand() < chance) {
-        attack.kind = 0x11;
+    if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
+        attack.kind = 17;
         attack.power = 0.0f;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }
@@ -208,8 +209,8 @@ void TItemTimerEventSlowCurse::apply_effect() {
 
 void TItemTimerEventConfusionCurse::apply_effect() {
     DirectAttackPayload attack;
-    if (is_item_area_enabled(player->get_area()) == 1 && 3.0517578e-05f * (f32)rand() < chance) {
-        attack.kind = 0x12;
+    if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
+        attack.kind = 18;
         attack.power = 0.0f;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }
@@ -217,8 +218,8 @@ void TItemTimerEventConfusionCurse::apply_effect() {
 
 void TItemTimerEventParalysisCurse::apply_effect() {
     DirectAttackPayload attack;
-    if (is_item_area_enabled(player->get_area()) == 1 && 3.0517578e-05f * (f32)rand() < chance) {
-        attack.kind = 0x10;
+    if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
+        attack.kind = 16;
         attack.power = 0.0f;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }

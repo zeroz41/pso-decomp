@@ -140,7 +140,7 @@ struct TBoss6Type1 : public TObjEnemy {
     // Installed while the corresponding model draws.
     ModelNodePositionCapture *draw_callback_lists[2];
     Boss6ScrollStrips scroll_strips_u; // scroll_strips_uv(8, 0) every frame
-    Boss6ScrollStrips scroll_strips_v; // scroll_strips_uv(0, 0x22) every frame
+    Boss6ScrollStrips scroll_strips_v; // scroll_strips_uv(0, 34) every frame
     TObject *map_csn;
     TBoss6Kakusan *create_kakusan(Vec *pos, Vec *dir, u16 target_client, f32 speed);
     void clear_slot_array();
@@ -293,7 +293,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void request_tail_attack_camera();
     void request_top_jittered_camera();
     void calc_grid_cell_position(Vec *out);
-    // SWORD_MV's target: radius 180 or 280 at y 100, turned 0x2000-0x6800 from rotation_y.
+    // SWORD_MV's target: radius 180 or 280 at y 100, turned 45 to 146.25 degrees from rotation_y.
     void pick_sword_move_target(Vec *out);
     void clamp_to_arena_radius(Vec *out);
     // APPEAR: eases position from the spawn to the base position over the last total updates.

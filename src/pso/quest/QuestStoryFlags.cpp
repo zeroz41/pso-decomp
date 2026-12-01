@@ -9,6 +9,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 u8 quest_story_flags_by_difficulty[4][128];
 
@@ -33,7 +34,7 @@ s32 get_story_flag_in_bank(s32 bank, s32 flag) {
     s32 shift;
 
     if (flag < 0 || flag > 0x3FF) return -1;
-    if (bank < 0 || bank >= 4) return -1;
+    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return -1;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -53,7 +54,7 @@ s32 get_story_flag(s32 flag) {
 
     if (flag < 0 || flag > 0x3FF) return -1;
     n = game_difficulty_selection;
-    if (n < 0 || n >= 4) return -1;
+    if (n < 0 || n >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return -1;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -69,7 +70,7 @@ void clear_story_flag_in_bank(s32 bank, s32 flag) {
     s32 bit;
     s32 byteIdx;
     if (flag < 0 || flag > 0x3FF) return;
-    if (bank < 0 || bank >= 4) return;
+    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -85,7 +86,7 @@ void clear_story_flag(s32 flag) {
     s32 bit;
     s32 byteIdx;
     if (flag < 0 || flag > 0x3FF) return;
-    if (game_difficulty_selection < 0 || game_difficulty_selection >= 4) return;
+    if (game_difficulty_selection < 0 || game_difficulty_selection >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -101,7 +102,7 @@ void set_story_flag_in_bank(s32 bank, s32 flag) {
     s32 bit;
     s32 byteIdx;
     if (flag < 0 || flag > 0x3FF) return;
-    if (bank < 0 || bank >= 4) return;
+    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -125,7 +126,7 @@ void set_story_flag(s32 flag) {
     s32 bit;
     s32 byteIdx;
     if (flag < 0 || flag > 0x3FF) return;
-    if (game_difficulty_selection < 0 || game_difficulty_selection >= 4) return;
+    if (game_difficulty_selection < 0 || game_difficulty_selection >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -176,5 +177,5 @@ void load_quest_story_flags(u16 client) {
 }
 
 void clear_all_story_flags(void) {
-    memset(quest_story_flags_by_difficulty, 0, 0x200);
+    memset(quest_story_flags_by_difficulty, 0, sizeof(quest_story_flags_by_difficulty));
 }

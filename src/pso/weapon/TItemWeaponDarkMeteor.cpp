@@ -8,6 +8,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen (its vtable comes before
 // transform_model_node's jump table in .data), which emits functions in reverse order of definition.
@@ -21,16 +22,16 @@ TItem *create_dark_meteor_weapon(u8 *item) {
 }
 
 TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
     rotation_z = 0;
     shot_callback = TItemShoot::spawn_shoot_particle;
 }
 
 TItemWeaponDarkMeteor::~TItemWeaponDarkMeteor() {}
 
-void TItemWeaponDarkMeteor::update_attack() { ::add_angle_clamped(&rotation_z, -3640, 0); }
+void TItemWeaponDarkMeteor::update_attack() { ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(20), 0); }
 
-void TItemWeaponDarkMeteor::update_idle() { ::add_angle_clamped(&rotation_z, 1820, 8192); }
+void TItemWeaponDarkMeteor::update_idle() { ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), ANGLE_DEGREES(45)); }
 
 void TItemWeaponDarkMeteor::transform_model_node() {
     u32 player_list;
@@ -62,9 +63,9 @@ void TItemWeaponDarkMeteor::emit_marker_effects() {
         get_joint_position(3, &info.joints[1]);
         get_joint_position(6, &info.joints[2]);
         get_joint_position(9, &info.joints[3]);
-        get_joint_position(0xA, &info.joints[4]);
+        get_joint_position(10, &info.joints[4]);
         info.rotation_y = owner->rotation.y;
-        info.hits = 0xA;
+        info.hits = 10;
         TItemEffOrgaFlowShot::create(tl_05, &info);
         restore_action_type();
         return;
@@ -72,18 +73,18 @@ void TItemWeaponDarkMeteor::emit_marker_effects() {
     get_joint_position(6, &origin);
     launch_shot(&origin, 0, 0, 1);
     get_joint_position(9, &origin);
-    launch_shot(&origin, 1, 0x11C7, 1);
+    launch_shot(&origin, 1, ANGLE_DEGREES(25), 1);
     get_joint_position(3, &origin);
-    launch_shot(&origin, 2, -0x11C7, 1);
-    get_joint_position(0xA, &origin);
-    launch_shot(&origin, 3, 0x2000, 1);
+    launch_shot(&origin, 2, -ANGLE_DEGREES(25), 1);
+    get_joint_position(10, &origin);
+    launch_shot(&origin, 3, ANGLE_DEGREES(45), 1);
     get_joint_position(4, &origin);
-    launch_shot(&origin, 4, -0x2000, 1);
+    launch_shot(&origin, 4, -ANGLE_DEGREES(45), 1);
 }
 
 void TItemWeaponDarkMeteor::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->flags |= 0x400;
-    desc->particle = 0x12;
+    desc->particle = 18;
 }
 
 OrgaFlowShotParams *OrgaFlowShotParams::reset_defaults() {

@@ -20,6 +20,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 
 extern "C" {
@@ -59,52 +60,52 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         frame = 349.0f;
     }
     scroll_strips.scroll_strips_uv(8, 0);
-    if (timer == 0x78) {
+    if (timer == 120) {
         play_sound_effect(0x4003A105, 0, 0, 0);
     }
     switch (timer) {
-    case 0x1B8:
-    case 0xFA:
+    case 440:
+    case 250:
         play_sound_effect(0x4003A811, 0, 0, 0);
         break;
-    case 0x154:
+    case 340:
         play_sound_effect(0x40031222, 0, 0, 0);
         break;
     }
     switch (timer) {
-    case 0x14:
-    case 0xC6:
-    case 0xFA:
-    case 0x13F:
-    case 0x1B8:
-        start_pad_rumble_all(0xC0, 0xF);
+    case 20:
+    case 198:
+    case 250:
+    case 319:
+    case 440:
+        start_pad_rumble_all(0xC0, 15);
         break;
     }
     origin = &effect_position;
     switch (timer) {
-    case 0x1:
-        emitter = create_particle_emitter(origin, 0x210);
+    case 1:
+        emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
             emitter->set_flags(0x40);
         }
         break;
-    case 0x1AC:
-    case 0x8E:
+    case 428:
+    case 142:
         if (emitter != NULL) {
             TParticleCtrl::release(emitter);
             emitter = NULL;
         }
-        emitter = create_particle_emitter(origin, 0x211);
+        emitter = create_particle_emitter(origin, 529);
         if (emitter != NULL) {
             emitter->set_flags(0x40);
         }
         break;
-    case 0x11D:
+    case 285:
         if (emitter != NULL) {
             TParticleCtrl::release(emitter);
             emitter = NULL;
         }
-        emitter = create_particle_emitter(origin, 0x210);
+        emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
             emitter->set_flags(0x40);
         }
@@ -114,7 +115,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         emitter->set_position(origin);
     }
     timer++;
-    if ((timer >= 0x1F4) || (plot->get_scene_state() != 1)) {
+    if ((timer >= 500) || (plot->get_scene_state() != 1)) {
         queue_destruction();
     }
 }
@@ -153,7 +154,7 @@ TBoss6Demo10_TYPE1_APPEAR::TBoss6Demo10_TYPE1_APPEAR(TBoss6PlotFalz *plot) : TOb
     scroll_strips.build_tables(boss6_type1_appear_model_node_descriptors, 2);
     activate_camera_mode(5);
     set_scripted_camera_origin(&boss6_type1_appear_origin, &boss6_type1_appear_origin, &boss6_type1_appear_camera_angles);
-    boss6_type1_appear_camera_script.play(0x416C);
+    boss6_type1_appear_camera_script.play(ANGLE_DEGREES(92));
     frame = 0.0f;
     timer = 0;
 }

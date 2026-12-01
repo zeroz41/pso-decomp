@@ -35,7 +35,7 @@ void TChCrLoadGmNjReq::update_model_load() {
         }
         loaded_bml = request;
         if (request != NULL) {
-            load_timer = 0x12C;
+            load_timer = 300;
         }
     } else if (is_bml_loaded(loaded_bml)) {
         bml_model = get_bml_model(loaded_bml, 0);
@@ -61,7 +61,7 @@ void TChCrLoadGmNjReq::start_character_load_task() {
         }
         loaded_bml = request;
         if (request != NULL) {
-            load_timer = 0x12C;
+            load_timer = 300;
             state = 1;
         }
     }
@@ -98,7 +98,7 @@ TChCrLoadGmNjReq::TChCrLoadGmNjReq(TObject *parent, TChCrLoadGmNjReqArgs *args) 
     completion_flags = args->completion_flags;
     model_out = args->model_out;
     completion_mask = args->completion_mask;
-    strncpy(name, args->name, 48);
+    strncpy(name, args->name, sizeof(name));
     model_ids[0] = name;
     model_ids[1] = NULL;
     loaded_bml = 0;

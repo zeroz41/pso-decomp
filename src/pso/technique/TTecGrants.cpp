@@ -37,6 +37,8 @@
 #include <stddef.h>
 #include "pso/technique/TTecLuker.h"
 #include "pso/player/TargetCursorList.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 
 // One-texture list that render() fills with a copy of the ring-wave frame and draws with; same shape as
@@ -107,7 +109,7 @@ void TTecGrants::run_task() {
         new TTecGrantsEffect(entity, level, tl_07);
     }
     frames = frames + 1;
-    if (frames > 0x1E) {
+    if (frames > 30) {
         if ((entity != NULL) && TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
             apply_to_target((TObjChara *)entity);
         }
@@ -121,9 +123,9 @@ void TTecGrants::create(TObjBase *source, Vec *origin, TargetCursorList *targets
 
 void TTecGrants::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0x4;
+    hit.kind = 4;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, this->contact, 0x9, -1);
+    target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_GRANTS, -1);
 }
 
 void TTecGrants::render() {  }
@@ -136,8 +138,8 @@ TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : 
     this->level = level;
     if (this->level < 0) {
         this->level = 0;
-    } else if (level >= 0x1E) {
-        this->level = 0x1E;
+    } else if (level >= 30) {
+        this->level = 30;
     }
     tier = get_technique_level_tier(this->level);
     emitters = new TParticleCtrl *[grants_effect_emitter_table[tier].count];
@@ -229,7 +231,7 @@ void TTecGrantsEffect::run_task() {
             dir = -0x100;
             break;
         }
-        new TTimedSoundEffect(&position, 0xF, 0x4002A60D, dir, tl_07);
+        new TTimedSoundEffect(&position, 15, 0x4002A60D, dir, tl_07);
         queue_destruction();
     }
 }
@@ -243,7 +245,7 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
     scale.y = 0.05f;
     scale.z = 0.05f;
     scale_rate = 0.05f;
-    if ((u16)owner_id == 0xffff && pos != NULL) {
+    if ((u16)owner_id == NO_ENTITY_ID && pos != NULL) {
         VecCopy(&position, pos);
         scale.x = start_scale;
         scale.y = start_scale;
@@ -298,7 +300,7 @@ void TTecGrantsFlash::render() {
     push_matrix();
     post_translate_matrix(&position.x);
     scale_matrix(0, scale.x, scale.y, scale.z);
-    translate_matrix(0, 0.0f, 1e+01f, 0.0f);
+    translate_matrix(0, 0.0f, 10.0f, 0.0f);
     set_texture_list(&grants_ring_texlist);
     draw_ginja_object(get_bml_model(technique_effect_bml, 10));
     pop_matrix();
@@ -309,15 +311,15 @@ void TTecGrantsFlash::render() {
 
 
 void TTecGrants::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(9, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GRANTS, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[9].base + tech_high_level_linear_power_table[9].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GRANTS].base + tech_high_level_linear_power_table[TECHNIQUE_GRANTS].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[9].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_GRANTS].power;
     }
 }
 

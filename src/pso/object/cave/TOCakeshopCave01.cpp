@@ -12,6 +12,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/system/ArrayCount.h"
 
 const char *bm_fs_obj_cakeya_model_names[] = {"fs_obj_cakeya.gj", NULL};
 const char *bm_fs_obj_cakeya_motion_names[] = {NULL};
@@ -71,7 +72,7 @@ void TOCakeshopCave01::render() {
         draw_ginja_model(node->model);
         node = node->child;
         begin_effect_render();
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < ARRAY_COUNT(blink_fade); i++) {
             if (blink_fade[i] < 0.0f) {
                 push_matrix();
                 post_translate_matrix(node->pos);
@@ -119,7 +120,7 @@ TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TObjMapObject(tl_0
     init_collision_body_parts(this, cakeshop_cave01_collision_body_part, 1);
     refresh_collision_body_centers();
     register_object_by_id();
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(blink_fade); i++) {
         blink_fade[i] = 0.0f;
         blink_state[i] = 0;
     }

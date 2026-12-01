@@ -14,7 +14,7 @@ inline s32 reset_connect_param(const char *name) {
         return -1;
     }
     memset(&shared_memory_block->connect_param, 0, sizeof(SharedMemoryConnectParam));
-    shared_memory_block->connect_param_size = 0x674;
+    shared_memory_block->connect_param_size = 1652;
     sprintf(shared_memory_connect_param->name, name);
     ntUtlExSetDialType(0);
     set_connect_param_13D(3);

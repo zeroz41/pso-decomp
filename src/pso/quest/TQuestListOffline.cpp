@@ -159,15 +159,15 @@ void TQuestListOffline::init_quest_list_window() {
     refresh_story_quest_availability(story_quest_list_resource);
     if (list_window == NULL) {
         const char *title = get_guild_text(0);
-        list_window = create_item_list_window(title, 0x40, player->get_entity_id());
+        list_window = create_item_list_window(title, 64, player->get_entity_id());
         if (are_all_story_quests_complete() == 1) {
             OfflineQuestEntry *quest = quests;
             s32 i = 0;
             while (quest->name_text != -1) {
                 if (quest->clear_flag == -1) {
-                    list_window->add_list_entry(0x2C, get_quest_list_text(0xE, quest->name_text), i);
+                    list_window->add_list_entry(44, get_quest_list_text(14, quest->name_text), i);
                 } else if (get_story_flag(quest->unlock_flag) != 0) {
-                    list_window->add_list_entry(0x16, get_quest_list_text(0xE, quest->name_text), i);
+                    list_window->add_list_entry(22, get_quest_list_text(14, quest->name_text), i);
                 }
                 i++;
                 quest++;
@@ -177,12 +177,12 @@ void TQuestListOffline::init_quest_list_window() {
             s32 i = 0;
             while (quest->name_text != -1) {
                 if (quest->clear_flag == -1) {
-                    list_window->add_list_entry(0x2C, get_quest_list_text(0xE, quest->name_text), i);
+                    list_window->add_list_entry(44, get_quest_list_text(14, quest->name_text), i);
                 } else if (get_story_flag(quest->unlock_flag) != 0) {
                     if (get_story_flag(quest->clear_flag) != 0) {
-                        list_window->add_list_entry(0x18, get_quest_list_text(0xE, quest->name_text), i);
+                        list_window->add_list_entry(24, get_quest_list_text(14, quest->name_text), i);
                     } else {
-                        list_window->add_list_entry(0x17, get_quest_list_text(0xE, quest->name_text), i);
+                        list_window->add_list_entry(23, get_quest_list_text(14, quest->name_text), i);
                     }
                 }
                 i++;
@@ -192,11 +192,11 @@ void TQuestListOffline::init_quest_list_window() {
         list_window->calc_content_extent();
         if (description_window == NULL) {
             f32 size[2] = {228.0f, 184.0f};
-            description_window = TWindowMessage::create(get_window_layout_position(0x2D), size, 1);
-            description_window->append_line(get_quest_list_text(0xE, quests->description_text), 0x80);
+            description_window = TWindowMessage::create(get_window_layout_position(45), size, 1);
+            description_window->append_line(get_quest_list_text(14, quests->description_text), 0x80);
             shown_index = 0;
         } else {
-            description_window->append_line(get_quest_list_text(0xE, quests->description_text), 0x80);
+            description_window->append_line(get_quest_list_text(14, quests->description_text), 0x80);
             shown_index = 0;
         }
     }
@@ -211,7 +211,7 @@ void TQuestListOffline::update_list_navigation() {
     if (list_window != NULL && description_window != NULL) {
         sel = list_window->get_cursor_value();
         if (sel != shown_index) {
-            const char *text = get_quest_list_text(0xE, quests[sel].description_text);
+            const char *text = get_quest_list_text(14, quests[sel].description_text);
             description_window->append_line(text, 0x80);
             shown_index = sel;
             if (confirm_window != NULL) {
@@ -232,8 +232,8 @@ void TQuestListOffline::update_list_navigation() {
         }
         if (confirm_window == NULL) {
             f32 size[2] = {332.0f, 210.0f};
-            confirm_window = TWindowMessage::create(get_window_layout_position(0x2E), size, 1, player->get_entity_id());
-            const char *text = get_quest_list_text(0xE, quests[sel].confirm_text);
+            confirm_window = TWindowMessage::create(get_window_layout_position(46), size, 1, player->get_entity_id());
+            const char *text = get_quest_list_text(14, quests[sel].confirm_text);
             confirm_window->append_line(text, 0x80);
             confirm_window->set_depth(-13000.0f);
             if (TCameraCtrl::get_camera_id() >= 2) {
@@ -241,7 +241,7 @@ void TQuestListOffline::update_list_navigation() {
             }
         }
         if (confirm_menu == NULL) {
-            confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+            confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
             confirm_menu->set_position_xy(get_scale(), get_scale());
             if (sequence != NULL) {
                 sequence->display_guild_message(5, 1);
@@ -264,7 +264,7 @@ void TQuestListOffline::handle_confirm_dialog() {
             if (choice == 1) {
                 close_sub_windows();
                 if (sequence != NULL) {
-                    sequence->display_guild_message(0x19, 1);
+                    sequence->display_guild_message(25, 1);
                 }
                 set_state(0);
                 return;
@@ -273,7 +273,7 @@ void TQuestListOffline::handle_confirm_dialog() {
         if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
             close_sub_windows();
             if (sequence != NULL) {
-                sequence->display_guild_message(0x19, 1);
+                sequence->display_guild_message(25, 1);
             }
             set_state(0);
         }

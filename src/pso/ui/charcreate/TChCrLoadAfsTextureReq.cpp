@@ -18,6 +18,7 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/render/GinjaTextureInput.h"
 #include <string.h>
+#include "pso/system/ArrayCount.h"
 
 typedef void (TChCrLoadAfsTextureReq::*TChCrLoadAfsTextureReqHandler)();
 
@@ -154,7 +155,7 @@ void TChCrLoadAfsTextureReq::run_task() {
         &TChCrLoadAfsTextureReq::start_read,
         &TChCrLoadAfsTextureReq::update_loading,
     };
-    if (state < 0 || state >= 3) {
+    if (state < 0 || state >= ARRAY_COUNT(tbl)) {
         queue_destruction();
         return;
     }
@@ -215,8 +216,8 @@ TChCrLoadAfsTextureReq::~TChCrLoadAfsTextureReq() {
 void TChCrLoadAfsTextureReq::init_texture_table() {
     s32 i;
     count = textures->nbTexture;
-    if (count <= 0 || count > 8) return;
-    for (i = 0; i < 8; i++) buffers[i] = 0;
+    if (count <= 0 || count > ARRAY_COUNT(buffers)) return;
+    for (i = 0; i < ARRAY_COUNT(buffers); i++) buffers[i] = 0;
     textures_loaded = 0;
     state = 0;
     index = 0;

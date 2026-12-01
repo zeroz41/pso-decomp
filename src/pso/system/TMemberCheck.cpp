@@ -16,6 +16,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/city/THunterGuildSeqOnline.h"
 #include "pso/render/NinjaUtil.h"
+#include "pso/map/FloorArea.h"
+#include "pso/system/ArrayCount.h"
 #pragma readonly_strings on
 
 __declspec(section ".data") f32 member_name_window_pos[2] = {219.0f, 100.0f};
@@ -42,7 +44,7 @@ s32 is_near_designated_player(void) {
         return 0;
     }
     area = player->get_area();
-    if ((area != 0x12) && ((area >= 0x12) || (area != 0))) {
+    if ((area != AREA_PIONEER2_EP2) && ((area >= AREA_PIONEER2_EP2) || (area != AREA_PIONEER2_EP1))) {
         return 0;
     }
     designated_player = get_player_by_client_id(designated_client_id);
@@ -69,8 +71,8 @@ s32 check_party_gathered() {
         TObjPlayer *q = get_player_by_client_id(i);
         if (q != 0) {
             switch (q->get_area()) {
-            case 0:
-            case 0x12:
+            case AREA_PIONEER2_EP1:
+            case AREA_PIONEER2_EP2:
                 break;
             default:
                 return 0;
@@ -123,11 +125,11 @@ void TMemberCheck::open_member_name_window() {
         ((TWindowBase *)member_window)->close();
         member_window = 0;
     }
-    member_window = create_check_box_window_for_local_client((const NJS_POINT2 *)get_window_layout_position(0xBD), member_name_window_pos);
+    member_window = create_check_box_window_for_local_client((const NJS_POINT2 *)get_window_layout_position(189), member_name_window_pos);
     if (member_window != 0) {
         member_window->disable_input();
         member_window->set_close_flag();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(names); i++) {
             TObjPlayer *p = get_player_by_client_id(i);
             if (p != 0) {
                 strcpy(names[i], p->appearance.name);
@@ -165,7 +167,7 @@ TMemberCheck::~TMemberCheck() {
 TMemberCheck::TMemberCheck(TObject* parent) : TObject(parent) {
     m_name = member_check_name_ptr;
     member_window = 0;
-    memset(names, 0, 0x60);
+    memset(names, 0, sizeof(names));
     TMemberCheck::previous_member_count = count_members();
     open_member_name_window();
 }

@@ -10,14 +10,14 @@ s32 MaterialColorFade::has_visible_opacity() {
 
 void MaterialColorFade::clear_flag_and_notify() {
     model_render_flags &= 0xFFFF77DF;
-    set_chunk_material_override_pair(0xFF00, 0);
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
 }
 
 void MaterialColorFade::set_flags_and_apply_damage_color() {
     model_render_flags |= 0x8820;
     set_constant_material(&color);
-    set_chunk_material_override_pair(0xFF00, 0x800);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
 }
 
 s32 MaterialColorFade::advance_toward_max() {

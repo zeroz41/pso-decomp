@@ -36,7 +36,7 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
                     record++;
                 }
                 i += 1;
-            } while (i != 0xA);
+            } while (i != 10);
             if (targets.count != 0) {
                 TTecGiZonde::create(owner, (Vec *)&cast_point, &targets, ((TItemWeapon *)this)->get_tp());
             }
@@ -57,8 +57,8 @@ void TItemWeaponTheSighOfAGod::on_equipped() {
 TItemWeaponTheSighOfAGod::~TItemWeaponTheSighOfAGod() {}
 
 TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(32);
-    set_weapon_flags(34);
+    effect_flags.set(0x20);
+    set_weapon_flags(0x22);
     set_technique_roll_range(5);
 }
 

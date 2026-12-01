@@ -31,7 +31,7 @@ void TItemWeaponProphetsOfMotav::emit_marker_effects() {
 TItemWeaponProphetsOfMotav::~TItemWeaponProphetsOfMotav() {}
 
 TItemWeaponProphetsOfMotav::TItemWeaponProphetsOfMotav(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
     set_technique_roll_range(2);
 }
 

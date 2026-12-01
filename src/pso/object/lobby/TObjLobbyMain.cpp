@@ -61,7 +61,7 @@ __declspec(section ".data") const char *bm_obj_lobby_main_motion_names[6] = {
     "lobby_obj_vday_main.njm",
     NULL,
 };
-BmlResourceDescriptor bm_obj_lobby_main_resource_descriptor = { "bm_obj_lobby_main.bml", bm_obj_lobby_main_model_names, bm_obj_lobby_main_motion_names, 0x12, 5 };
+BmlResourceDescriptor bm_obj_lobby_main_resource_descriptor = { "bm_obj_lobby_main.bml", bm_obj_lobby_main_model_names, bm_obj_lobby_main_motion_names, 18, 5 };
 CollisionBody lobby_main_collision_body = { { 0.0f, 0.0f, 0.0f }, 32.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 // The motion each model plays (5: none).
 extern const s32 lobby_main_model_motions[18] = { 5, 5, 5, 5, 5, 5, 5, 0, 1, 2, 5, 5, 5, 5, 5, 3, 4, 4 };
@@ -75,12 +75,12 @@ s32 TObjLobbyMain::computer_last_frame_tick;
 TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
     m_name = obj_lobby_main_class_name;
     apply_object_set_data(set_data);
-    emitter0 = create_particle_emitter(&position, 0x222);
+    emitter0 = create_particle_emitter(&position, 546);
     if (emitter0 != NULL) {
         emitter0->set_flags(0x40);
         emitter0->enable();
     }
-    emitter1 = create_particle_emitter(&position, 0x222);
+    emitter1 = create_particle_emitter(&position, 546);
     if (emitter1 != NULL) {
         emitter1->set_flags(0x40);
         emitter1->enable();
@@ -256,7 +256,7 @@ void TObjLobbyMain::update_emitter_positions() {
     case 3:
         if (emitter0 != NULL) {
             Vec pos = { 0.0f, 0.0f, 18.0f };
-            emitter0->set_param_ptr(0x222);
+            emitter0->set_param_ptr(546);
             push_matrix();
             set_matrix_identity(NULL);
             post_translate_matrix(&position.x);
@@ -267,7 +267,7 @@ void TObjLobbyMain::update_emitter_positions() {
         }
         if (emitter1 != NULL) {
             Vec pos = { 0.0f, 0.0f, -18.0f };
-            emitter1->set_param_ptr(0x222);
+            emitter1->set_param_ptr(546);
             push_matrix();
             set_matrix_identity(NULL);
             post_translate_matrix(&position.x);

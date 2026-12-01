@@ -103,7 +103,7 @@ void update_trade_proposal_state() {
             trade_proposal_state = 3;
         }
     } else if (!(trade_protocol_flags & 0x20)) {
-        if (trade_proposal_delay++ >= 0x1E) {
+        if (trade_proposal_delay++ >= 30) {
             TLobby::send_trade_proposal_result(3, 0);
             trade_protocol_flags |= 0x20;
             if (trade_main_window != NULL) {
@@ -123,7 +123,7 @@ void update_trade_proposal_state() {
             trade_proposal_state = 4;
         }
     } else if (!(trade_protocol_flags & 0x100)) {
-        if (trade_proposal_delay++ >= 0x1E) {
+        if (trade_proposal_delay++ >= 30) {
             TLobby::send_trade_proposal_result(4, 0);
             trade_protocol_flags |= 0x100;
             if (trade_main_window != NULL) {
@@ -140,7 +140,7 @@ void update_trade_proposal_state() {
 const char *build_trade_partner_status_text(void) {
     text_builder_reset();
     refresh_player_status(trade_partner_client_id);
-    text_builder_append(TWindowSubStatusDisp::get_message_10(0xF6));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(246));
     return get_shared_text_buffer();
 }
 #pragma pop
@@ -312,7 +312,7 @@ void apply_trade_items(u8) {
                 allowed = check_player_action_allowed();
                 p = list;
                 flag = 0;
-                for (i = 0; i < 0x1F; i++, p++) {
+                for (i = 0; i < 31; i++, p++) {
                     count = p->count;
                     id = p->id;
                     if (count > 0) {
@@ -340,10 +340,10 @@ void handle_reset_choice(s32 choice) {
     if ((s8) trade_proposal_state != 0) {
         switch (choice) {
         case 0:
-            reset_trade_session(TWindowSubStatusDisp::get_message_10(0xEC));
+            reset_trade_session(TWindowSubStatusDisp::get_message_10(236));
             return;
         case 1:
-            reset_trade_session(TWindowSubStatusDisp::get_message_10(0xEB));
+            reset_trade_session(TWindowSubStatusDisp::get_message_10(235));
             break;
         }
     }
@@ -419,11 +419,11 @@ void cancel_trade() {
 
 const char *format_trade_out_of_range_message(s32 client_id) {
     if ((s32) local_client_id == client_id) {
-        return TWindowSubStatusDisp::get_message_10(0xF0);
+        return TWindowSubStatusDisp::get_message_10(240);
     }
     text_builder_reset();
     refresh_player_status(client_id);
-    text_builder_append(TWindowSubStatusDisp::get_message_10(0xEF));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(239));
     return get_shared_text_buffer();
 }
 
@@ -435,11 +435,11 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
         return 0;
     case 1:
         if (client_id == (s32) local_client_id) {
-            return TWindowSubStatusDisp::get_message_10(0xF4);
+            return TWindowSubStatusDisp::get_message_10(244);
         }
         text_builder_reset();
         refresh_player_status(client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(0xEA));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(234));
         return get_shared_text_buffer();
     case 2:
         item = find_item_by_id(item_id);
@@ -448,24 +448,24 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
         }
         text_builder_reset();
         if (client_id == (s32) local_client_id) {
-            text_builder_append(TWindowSubStatusDisp::get_message_10(0xF3));
+            text_builder_append(TWindowSubStatusDisp::get_message_10(243));
         } else {
             refresh_player_status(client_id);
-            text_builder_append(TWindowSubStatusDisp::get_message_10(0xE8));
+            text_builder_append(TWindowSubStatusDisp::get_message_10(232));
         }
         text_builder_append(item->get_name());
-        text_builder_append(TWindowSubStatusDisp::get_message_10(0xE9));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(233));
         return get_shared_text_buffer();
     case 3:
         if (client_id == (s32) local_client_id) {
-            return TWindowSubStatusDisp::get_message_10(0xF2);
+            return TWindowSubStatusDisp::get_message_10(242);
         }
         text_builder_reset();
         refresh_player_status(client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(0xE7));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(231));
         return get_shared_text_buffer();
     case 4:
-        return TWindowSubStatusDisp::get_message_10(0xEE);
+        return TWindowSubStatusDisp::get_message_10(238);
     default:
         return 0;
     }
@@ -632,7 +632,7 @@ void handle_trade_partner_cancel(G_ModifyTradeProposal_6xA6 *proposal) {
     case 4:
         text_builder_reset();
         refresh_player_status(trade_partner_client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(0xED));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(237));
         reset_trade_session(get_shared_text_buffer());
         break;
     case 3:
@@ -738,7 +738,7 @@ void update_status_message(G_ModifyTradeProposal_6xA6 *proposal) {
     case 0:
         text_builder_reset();
         refresh_player_status(trade_partner_client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(0xF1));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(241));
         reset_trade_session(get_shared_text_buffer());
         break;
     case 1:
@@ -757,7 +757,7 @@ void handle_trade_request_reply(G_ModifyTradeProposal_6xA6 *proposal) {
     case 3:
         text_builder_reset();
         refresh_player_status(trade_partner_client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(0xD8));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(216));
         reset_trade_session(get_shared_text_buffer());
         return;
     case 0:

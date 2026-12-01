@@ -16,7 +16,7 @@ public:
     virtual void run_task();
 
     TWindowCheckBox *member_window;
-    char names[4][0x18];
+    char names[4][24];
 };
 
 #endif

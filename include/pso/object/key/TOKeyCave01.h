@@ -30,7 +30,7 @@ public:
 
     NJS_ARGB glow_color;  // the constant material while up
     s32 glow_rising;
-    s32 lid_angle;        // the jungle key's lid, 0 to 0x2000
+    s32 lid_angle;        // the jungle key's lid, 0 to 45 degrees
 };
 
 LAYOUT_ASSERT(TOKeyCave01_size, sizeof(TOKeyCave01) == 0x100);

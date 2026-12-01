@@ -109,7 +109,7 @@ TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
             VecCopy(&pos, &owner_object->position);
             pos.y += 30.0f;
         }
-        new TPhotonMagicSquare(this, 0, &pos, 0x78);
+        new TPhotonMagicSquare(this, 0, &pos, 120);
         spawn_photon_blast_attachment_effects(0);
         play_cue_stream_file("farla2.adx");
     } else {
@@ -133,16 +133,16 @@ void TPhotonFarlla::run_task() {
     s32 now;
     TObjCollidable *owner_object;
     frame = frame + 1;
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&square_pos, &owner_object->position);
             square_pos.y += 30.0f;
         }
-        new TPhotonMagicSquare(this, 0, &square_pos, 0x78);
+        new TPhotonMagicSquare(this, 0, &square_pos, 120);
     }
-    if ((frame == 0x64) && (requested_action == 1)) {
+    if ((frame == 100) && (requested_action == 1)) {
         begin_photon_summon_camera(1);
         frame = 0;
         set_requested_action(0);
@@ -152,7 +152,7 @@ void TPhotonFarlla::run_task() {
     update_state();
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     if (140.0f == (f32)frame) {
         collect_hit_targets();
@@ -163,9 +163,9 @@ void TPhotonFarlla::run_task() {
             VecCopy(&burst_pos, &owner_object->position);
         }
         burst_pos.y += 10.0f;
-        spawn_particle_effect(&burst_pos, 0x151);
+        spawn_particle_effect(&burst_pos, 337);
         burst_pos.y += 5.0f;
-        spawn_particle_effect(&burst_pos, 0x15F);
+        spawn_particle_effect(&burst_pos, 351);
     }
     now = frame;
     if ((133.0f == (f32)now) || (135.0f == (f32)now)) {
@@ -174,7 +174,7 @@ void TPhotonFarlla::run_task() {
             VecCopy(&flash_pos, &owner_object->position);
             flash_pos.y += 10.0f;
         }
-        spawn_particle_effect(&flash_pos, 0x151);
+        spawn_particle_effect(&flash_pos, 337);
     }
     if ((f32)frame > 138.0f) {
         alpha = material_color.a;
@@ -202,7 +202,7 @@ void TPhotonFarlla::render() {
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x200820;
         set_motion_packed_rotation();
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_constant_material(&material_color);
         draw();
         clear_motion_packed_rotation();

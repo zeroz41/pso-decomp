@@ -46,6 +46,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";
@@ -90,7 +92,7 @@ TWindowCtrlPlayer::TWindowCtrlPlayer(TObject *parent, s32 client_id) : TObject(p
     } else {
         main_menu = new TWindowMainMenu1P(this, this->client_id);
     }
-    message_information = create_message_information_window(get_window_layout_position(0x20), &message_information_window_extent, this->client_id);
+    message_information = create_message_information_window(get_window_layout_position(32), &message_information_window_extent, this->client_id);
     simple_status = create_status_window(this->client_id);
     simple_status->suspend_update();
     action_palette = new TWindowActionPalette(this->client_id);
@@ -171,7 +173,7 @@ void TWindowCtrlPlayer::update_target_info_window() {
         }
     } else {
         u16 id = TObjPlayer::get_battle_ctrl_id(client_id);
-        if (id != 0xFFFF) {
+        if (id != NO_ENTITY_ID) {
             TWindowLockOn *w = lock_on_window;
             if (w == NULL) {
                 lock_on_window = TWindowLockOn::create_for_target(client_id, id);
@@ -240,10 +242,10 @@ void TWindowCtrlPlayer::show_active_window() {
         }
         message_information->request_show();
         if (is_main_menu_open()) {
-            message_information->set_position((f32 *)get_window_layout_position(0x21));
+            message_information->set_position((f32 *)get_window_layout_position(33));
             return;
         }
-        message_information->set_position((f32 *)get_window_layout_position(0x20));
+        message_information->set_position((f32 *)get_window_layout_position(32));
     }
 }
 
@@ -264,7 +266,7 @@ void TWindowCtrlPlayer::update_short_list_request() {
             idx = is_player_input_active(client_id);
             id = TObjPlayer::get_current_target_id();
             if (is_main_menu_open() || is_suppressed() ||
-                (id != 0xFFFF && id != client_id) || is_main_menu_disabled() ||
+                (id != NO_ENTITY_ID && id != client_id) || is_main_menu_disabled() ||
                 TWindowCtrl::get_display_flag() != 0) {
                 if (short_list != NULL) {
                     short_list->queue_destruction();
@@ -288,39 +290,39 @@ void TWindowCtrlPlayer::update_countdown() {
 
 s16 get_function_key_menu(void *menu) {
     if (is_split_screen()) {
-        return 0x1F;
+        return 31;
     }
     if (is_keyboard_control_held()) {
-        return 0x1F;
+        return 31;
     }
     if (!is_keyboard_shift_held()) {
-        return 0x1F;
+        return 31;
     }
     if (keyboard_is_key_down(0x44)) {
-        return 0x13;
+        return 19;
     }
     if (keyboard_is_key_down(0x45)) {
-        return 0x15;
+        return 21;
     }
     if (keyboard_is_key_down(0x46)) {
-        return 0xE;
+        return 14;
     }
     if (keyboard_is_key_down(0x47)) {
-        return 0x1A;
+        return 26;
     }
     if (keyboard_is_key_down(0x48)) {
-        return 0x17;
+        return 23;
     }
     if (keyboard_is_key_down(0x49)) {
-        return 0xC;
+        return 12;
     }
     if (keyboard_is_key_down(0x4A)) {
-        return 0xB;
+        return 11;
     }
     if (keyboard_is_key_down(0x4B)) {
         return 0;
     }
-    return 0x1F;
+    return 31;
 }
 
 s32 TWindowCtrlPlayer::is_main_menu_open() {
@@ -383,7 +385,7 @@ void TWindowCtrlMain::reset_all(s32) {
     window_clip_out_instance = NULL;
     TWindowCtrlMain::instance = NULL;
     window_depth_order_cursor = -1.5999999f;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
         TWindowCtrlMain::viewport_states[i].init();
     }
 }
@@ -405,7 +407,7 @@ void TWindowCtrlMain::free_all_windows() {
         delete TWindowCtrlMain::screen_controller;
         TWindowCtrlMain::screen_controller = NULL;
     }
-    for (i = 5; i >= 0; i--) {
+    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
         TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
     if (TWindowCtrlMain::instance != NULL) {
@@ -429,7 +431,7 @@ TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
     if (TWindowCtrlMain::instance == NULL) {
         TWindowCtrlMain::instance = new TObject(TWindowCtrlMain::window_task_root);
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
         e = &TWindowCtrlMain::viewport_states[i];
         e->init();
         e->window_root = new TObject(TWindowCtrlMain::window_task_root);
@@ -462,7 +464,7 @@ TWindowCtrlMain::~TWindowCtrlMain() {
         delete TWindowCtrlMain::screen_controller;
         TWindowCtrlMain::screen_controller = NULL;
     }
-    for (i = 5; i >= 0; i--) {
+    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
         TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
     if (TWindowCtrlMain::instance != NULL) {
@@ -551,7 +553,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.0f;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = 480.0f - 0.5f * (480.0f - s->bottom);
@@ -561,7 +563,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f;
     verts[3].x = 0.5f * s->left;
     verts[3].y = 480.0f;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     colors[2] = 0;
     colors[3] = 0;
@@ -573,7 +575,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = 480.0f - 0.5f * (480.0f - s->bottom);
     verts[3].x = s->left;
     verts[3].y = 0.0f;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
     verts[0].y = 480.0f - 0.5f * (480.0f - s->bottom);
@@ -583,7 +585,7 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[2].y = s->bottom;
     verts[3].x = 0.5f * s->left;
     verts[3].y = s->bottom;
-    poly.draw_strip_swap_color(4, 22, -10.0f);
+    poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

@@ -5,6 +5,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemWeaponGAssassinsSabers::transform_model_node() {
     switch (get_model_node_counter()) {
@@ -18,23 +19,23 @@ void TItemWeaponGAssassinsSabers::transform_model_node() {
 }
 
 void TItemWeaponGAssassinsSabers::update_idle() {
-    ::add_angle_clamped(&pass1_angle, 0x71C, 0x4000);
-    if (pass1_angle == 0x4000) {
-        ::add_angle_clamped(&pass2_angle, 0x71C, 0x4000);
+    ::add_angle_clamped(&pass1_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(90));
+    if (pass1_angle == ANGLE_DEGREES(90)) {
+        ::add_angle_clamped(&pass2_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(90));
     }
 }
 
 void TItemWeaponGAssassinsSabers::update_attack() {
-    ::add_angle_clamped(&pass2_angle, -0xAAA, 0);
+    ::add_angle_clamped(&pass2_angle, -ANGLE_DEGREES(15), 0);
     if (pass2_angle == 0) {
-        ::add_angle_clamped(&pass1_angle, -0xAAA, 0);
+        ::add_angle_clamped(&pass1_angle, -ANGLE_DEGREES(15), 0);
     }
 }
 
 TItemWeaponGAssassinsSabers::~TItemWeaponGAssassinsSabers() {}
 
 TItemWeaponGAssassinsSabers::TItemWeaponGAssassinsSabers(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1536);
+    set_weapon_flags(0x600);
     pass1_angle = 0;
     pass2_angle = 0;
 }

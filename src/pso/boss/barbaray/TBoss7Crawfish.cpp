@@ -44,6 +44,9 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = {
@@ -55,12 +58,12 @@ BmlResourceDescriptor bm_boss7_crawfish_resource_descriptor = {
 };
 // The action table the ctor installs (name inferred).
 TObjMotionAction crawfish_action_table[6] = {
-    { 2, 3, 0, 0.6f, 0x0 },
-    { 3, 0, 1, 0.6f, 0x0 },
-    { 2, 5, 2, 0.7f, 0x0 },
-    { 1, 0, 3, 0.6f, 0x0 },
-    { 3, 0, 4, 0.6f, 0x0 },
-    { 1, 0, 5, 1.9f, 0x0 },
+    { MOTION_MODE_CHAIN, 3, 0, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_CHAIN, 5, 2, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
 };
 const char *TBoss7Crawfish::class_name = "TBoss7Crawfish";
 const CollisionBody crawfish_collision_body_desc = {{0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};
@@ -87,7 +90,7 @@ void TBoss7Crawfish::register_attack_hits() {
     set.facing = rotation.y;
     collect_player_body_contacts(&set);
     for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
-        if ((u32)hit_count < 4) {
+        if ((u32)hit_count < ARRAY_COUNT(hits)) {
             entry = TObjOnlineEnding::get_attack_entry(i);
             for (j = 0; j != hit_count; j++) {
                 if (hits[j].target == entry->target && hits[j].body == entry->body) {
@@ -136,8 +139,8 @@ void TBoss7Crawfish::spawn_ground_effects() {
     ground.x = position.x;
     ground.y = 0.0f;
     ground.z = position.z;
-    spawn_particle_effect(&ground, 0x20D);
-    spawn_particle_effect(&ground, 0x20E);
+    spawn_particle_effect(&ground, 525);
+    spawn_particle_effect(&ground, 526);
 }
 
 void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
@@ -152,13 +155,13 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
             }
         } else if (!target->obj_isState2_324()) {
             if (game_difficulty_selection == 3) {
-                if ((3.0517578125e-05f * (f32) rand()) <= 0.5f) {
-                    attack.kind = 0x10;
+                if (((1.0f / 32768.0f) * (f32) rand()) <= 0.5f) {
+                    attack.kind = 16;
                 } else {
-                    attack.kind = 0x10;
+                    attack.kind = 16;
                 }
             } else {
-                attack.kind = 0x12;
+                attack.kind = 18;
             }
             attack.power = 100.0f;
             target->receive_direct_attack(this, attack, &hit->target->bodies[hit->body], -1, -1);
@@ -232,7 +235,7 @@ void TBoss7Crawfish::update_motion_and_release() {
 void TBoss7Crawfish::aim_at_nearest_player() {
     u16 player = find_nearest_visible_player(this, &velocity, 400.0f);
     f32 speed = 1.0f + params->speed;
-    if (player != 0xFFFF) {
+    if (player != NO_ENTITY_ID) {
         normalize_vector(&velocity);
         velocity.x *= speed;
         velocity.y *= speed;
@@ -242,7 +245,7 @@ void TBoss7Crawfish::aim_at_nearest_player() {
         velocity.y = 0.0f;
         velocity.z = speed * cos_table_lookup(rotation.y);
     }
-    rotation.y = 10430.38043493439 * atan2_float(velocity.x, velocity.z);
+    rotation.y = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
     change_state(2);
 }
 
@@ -301,13 +304,13 @@ void TBoss7Crawfish::change_state(s32 state) {
         break;
     case 2:
         set_anim_timer(0);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(hits); i++) {
             hits[i].target = NULL;
             hits[i].body = 0;
         }
         hit_count = 0;
         free_child();
-        effect = create_particle_emitter(&position, 0x20B);
+        effect = create_particle_emitter(&position, 523);
         break;
     case 3:
         set_anim_timer(4);
@@ -349,7 +352,7 @@ void TBoss7Crawfish::run_task() {
     if (!(bodies->flags & 0x02000000)) {
         submit_cursor_candidate(this, -1);
     }
-    add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 2.0f);
+    add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
     advance_animation();
 }
 
@@ -373,12 +376,12 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     add_flags_2e4(2);
     apply_set_data(set);
     if (is_small_variant()) {
-        set_param(0x4A);
+        set_param(74);
         bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 0);
     } else {
-        set_param(0x4B);
+        set_param(75);
         bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 1);

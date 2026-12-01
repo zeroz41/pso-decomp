@@ -10,6 +10,8 @@
 #include "pso/system/memory.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/system/ArrayCount.h"
 
 
 // Per shop list (four in split screen): the stock array (18 items, allocated by
@@ -30,93 +32,93 @@ const ShopToolCode shop_tool_group_subtype_table[16] = {
     { 3, 0 }, { 4, 0 }, { 5, 0 }, { 7, 0 }, { 8, 0 }, { 9, 0 }, { 10, 0 }, { -1, -1 },
 };
 // The technique (item data1[4]) of each technique pool kind.
-const s32 shop_technique_pool_table[19] = {
+const s32 shop_technique_pool_table[TECHNIQUE_COUNT] = {
     0, 3, 6, 15, 16, 13, 10, 11, 12, 1, 4, 7, 14, 17, 2, 5, 8, 9, 18,
 };
 
 s32 get_shop_technique_pool_count(s32 shop_tool_stock_level) {
-    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 0xA)) {
+    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 10)) {
         return 4;
     }
-    if ((shop_tool_stock_level >= 0xB) && (shop_tool_stock_level <= 0x19)) {
+    if ((shop_tool_stock_level >= 11) && (shop_tool_stock_level <= 25)) {
         return 5;
     }
-    if ((shop_tool_stock_level >= 0x1A) && (shop_tool_stock_level <= 0x2A)) {
+    if ((shop_tool_stock_level >= 26) && (shop_tool_stock_level <= 42)) {
         return 5;
     }
-    if ((shop_tool_stock_level >= 0x2B) && (shop_tool_stock_level <= 0x3C)) {
+    if ((shop_tool_stock_level >= 43) && (shop_tool_stock_level <= 60)) {
         return 7;
     }
-    if ((shop_tool_stock_level >= 0x3D) && (shop_tool_stock_level <= 0x64)) {
+    if ((shop_tool_stock_level >= 61) && (shop_tool_stock_level <= 100)) {
         return 7;
     }
-    if (shop_tool_stock_level >= 0x65) {
+    if (shop_tool_stock_level >= 101) {
         return 7;
     }
     return -1;
 }
 
 s32 get_shop_rare_tool_pool_count(s32 shop_tool_stock_level) {
-    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 0xA)) {
+    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_tool_stock_level >= 0xB) && (shop_tool_stock_level <= 0x19)) {
+    if ((shop_tool_stock_level >= 11) && (shop_tool_stock_level <= 25)) {
         return 2;
     }
-    if ((shop_tool_stock_level >= 0x1A) && (shop_tool_stock_level <= 0x2A)) {
+    if ((shop_tool_stock_level >= 26) && (shop_tool_stock_level <= 42)) {
         return 2;
     }
-    if ((shop_tool_stock_level >= 0x2B) && (shop_tool_stock_level <= 0x3C)) {
+    if ((shop_tool_stock_level >= 43) && (shop_tool_stock_level <= 60)) {
         return 2;
     }
-    if ((shop_tool_stock_level >= 0x3D) && (shop_tool_stock_level <= 0x64)) {
+    if ((shop_tool_stock_level >= 61) && (shop_tool_stock_level <= 100)) {
         return 2;
     }
-    if (shop_tool_stock_level >= 0x65) {
+    if (shop_tool_stock_level >= 101) {
         return 2;
     }
     return -1;
 }
 
 s32 classify_tool_shop_level_bracket(s32 shop_tool_stock_level) {
-    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 0xA)) {
+    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_tool_stock_level >= 0xB) && (shop_tool_stock_level <= 0x19)) {
+    if ((shop_tool_stock_level >= 11) && (shop_tool_stock_level <= 25)) {
         return 1;
     }
-    if ((shop_tool_stock_level >= 0x1A) && (shop_tool_stock_level <= 0x2A)) {
+    if ((shop_tool_stock_level >= 26) && (shop_tool_stock_level <= 42)) {
         return 2;
     }
-    if ((shop_tool_stock_level >= 0x2B) && (shop_tool_stock_level <= 0x3C)) {
+    if ((shop_tool_stock_level >= 43) && (shop_tool_stock_level <= 60)) {
         return 3;
     }
-    if ((shop_tool_stock_level >= 0x3D) && (shop_tool_stock_level <= 0x63)) {
+    if ((shop_tool_stock_level >= 61) && (shop_tool_stock_level <= 99)) {
         return 4;
     }
-    if (shop_tool_stock_level >= 0x64) {
+    if (shop_tool_stock_level >= 100) {
         return 5;
     }
     return -1;
 }
 
 s32 get_tool_pool_table_row(s32 shop_tool_stock_level) {
-    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 0xA)) {
+    if ((shop_tool_stock_level >= 1) && (shop_tool_stock_level <= 10)) {
         return 0;
     }
-    if ((shop_tool_stock_level >= 0xB) && (shop_tool_stock_level <= 0x19)) {
+    if ((shop_tool_stock_level >= 11) && (shop_tool_stock_level <= 25)) {
         return 1;
     }
-    if ((shop_tool_stock_level >= 0x1A) && (shop_tool_stock_level <= 0x2A)) {
+    if ((shop_tool_stock_level >= 26) && (shop_tool_stock_level <= 42)) {
         return 2;
     }
-    if ((shop_tool_stock_level >= 0x2B) && (shop_tool_stock_level <= 0x3C)) {
+    if ((shop_tool_stock_level >= 43) && (shop_tool_stock_level <= 60)) {
         return 3;
     }
-    if ((shop_tool_stock_level >= 0x3D) && (shop_tool_stock_level <= 0x64)) {
+    if ((shop_tool_stock_level >= 61) && (shop_tool_stock_level <= 100)) {
         return 4;
     }
-    if (shop_tool_stock_level >= 0x65) {
+    if (shop_tool_stock_level >= 101) {
         return 4;
     }
     return -1;
@@ -272,7 +274,7 @@ void generate_shop_rare_tool_pool(s32 shop) {
             j = 0;
             while (n > j) {
                 b = pool.pop();
-                if (b == 0xF) {
+                if (b == 15) {
                     if (orig == n) {
                         n--;
                     }
@@ -305,7 +307,7 @@ void generate_shop_common_tool_pool(s32 shop) {
         row *= t->count;
         p = t->ids + row;
         for (i = 0; i < t->count; i++, p++) {
-            if (*p != 0xf) {
+            if (*p != 15) {
                 it.init();
                 it.data1.data_u8[0] = 3;
                 it.data1.data_u8[1] = shop_tool_group_subtype_table[*p].group;
@@ -317,7 +319,7 @@ void generate_shop_common_tool_pool(s32 shop) {
 }
 
 void clear_shop_tool_flags(void) {
-    memset(shop_tool_flags, 0, 0x10);
+    memset(shop_tool_flags, 0, sizeof(shop_tool_flags));
 }
 
 void get_shop_tool_stock_item(TItemData *dst, s32 index, s32 shop) {
@@ -326,7 +328,7 @@ void get_shop_tool_stock_item(TItemData *dst, s32 index, s32 shop) {
 
 void mark_shop_tool_sold_out(s32 index, s32 shop) {
     TItemData *arr = shop_tool_stock_buffers[shop];
-    if (index >= 0 && index <= 0x11) {
+    if (index >= 0 && index <= 17) {
         if (arr[index].data2.price != -1) {
             arr[index].data2.price = -1;
         }
@@ -375,11 +377,11 @@ void free_tool_random_rel(void) {
 void load_tool_random_rel(void) {
     s32 i;
     lobby_tool_random_rel = static_cast<ShopToolRandomTables *>(create_named_object("ToolRandom.rel"));
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(shop_tool_stock_buffers); i++) {
         shop_tool_stock_buffers[i] = NULL;
     }
     if (is_split_screen() == 1) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(shop_tool_stock_buffers); i++) {
             shop_tool_stock_buffers[i] = new TItemData[18];
         }
     } else {

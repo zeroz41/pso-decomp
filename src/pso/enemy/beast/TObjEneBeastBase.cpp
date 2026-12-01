@@ -35,6 +35,8 @@
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
@@ -48,7 +50,6 @@ extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
 #define BEAST_ATTACK_HIT_FRAME 7.0f
 #define BEAST_ATTACK_KNOCKBACK 3.0f
 #define BEAST_HOME_CHASE_FRAME_COUNT 60.0f
-#define BEAST_ANGLE_UNITS_PER_RADIAN 10430.38043493439
 #define BEAST_DEATH_SLIDE_FRAME_SCALE 0.5f
 #define BEAST_HORIZONTAL_SPEED_DAMPING 0.5f
 #define BEAST_ATTACK_CHOICE_THRESHOLD 0.5f
@@ -90,7 +91,7 @@ void TObjEneBeastBase::update_target_near_flag() {
         clear_actor_flags(0x100000);
         return;
     }
-    if (((TObjBase *)target)->get_entity_id() < 0x1000 && is_actor_cadence_frame(0x1E)) {
+    if (((TObjBase *)target)->get_entity_id() < FIRST_ENEMY_ID && is_actor_cadence_frame(30)) {
         player = (TObjPlayer *)target;
         dist = horizontal_distance_squared(&player->position, &position);
         switch (player->appearance.classFlags & CLASS_FLAG_TYPE_MASK) {
@@ -125,7 +126,7 @@ void TObjEneBeastBase::beast_update_dead() {
         play_death_sound();
     }
     if (is_passing_frame(BEAST_DEATH_EFFECT_FRAME)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
         spawn_death_effect();
     }
     if (frame < (BEAST_DEATH_SLIDE_FRAME_SCALE * (BEAST_DEATH_SLIDE_FRAME_COUNT * play_speed))) {
@@ -186,7 +187,7 @@ void TObjEneBeastBase::beast_update_hurt() {
         }
         referenceHp = hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 void TObjEneBeastBase::run_hit_reaction() {
     if (mode != 7) {
@@ -196,17 +197,17 @@ void TObjEneBeastBase::run_hit_reaction() {
     clear_actor_flags(0x240000);
 }
 void TObjEneBeastBase::vfunc_89() {  }
-void TObjEneBeastBase::run_miss_reaction() { clear_actor_flags(256); }
+void TObjEneBeastBase::run_miss_reaction() { clear_actor_flags(0x100); }
 
 void TObjEneBeastBase::beast_update_attack() {
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *player = get_player_by_client_id(targetId);
         if (player != NULL && player->get_floor() == get_current_floor()) {
             target = player;
         } else {
             target = NULL;
         }
-    } else if (targetId < 0x4000) {
+    } else if (targetId < FIRST_OBJECT_ID) {
         target = get_enemy_entity(targetId);
     } else {
         target = NULL;
@@ -227,7 +228,7 @@ void TObjEneBeastBase::beast_update_attack() {
         if (action_flags != 4) {
             phase = 2;
             requested_action = 0;
-            timer = 0xF;
+            timer = 15;
         }
         break;
     case 2:
@@ -242,7 +243,7 @@ void TObjEneBeastBase::beast_update_attack() {
     apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
     enemy_turn_toward_dest(movementParameters->turn_speed);
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneBeastBase::run_attack_action() {
@@ -334,7 +335,7 @@ void TObjEneBeastBase::beast_update_group_chase() {
         }
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneBeastBase::beast_update_approach() {
@@ -368,7 +369,7 @@ void TObjEneBeastBase::beast_update_approach() {
             select_move_speed();
             advance_animation();
             enemy_move_toward(this, movementParameters->turn_speed, dest, 0, move_speed);
-            if (targetId == 0xFFFF) {
+            if (targetId == NO_ENTITY_ID) {
                 if (horizontal_distance_squared(&move_destination, &position) < (r = move_speed + bodies->radius) * r ||
                     BEAST_DESTINATION_TIMEOUT_FRAMES < (f32)move_timer++) {
                     target = NULL;
@@ -379,7 +380,7 @@ void TObjEneBeastBase::beast_update_approach() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 
@@ -397,7 +398,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
         }
         break;
     case 1:
-        if (target != NULL && is_actor_cadence_frame(0x1E)) {
+        if (target != NULL && is_actor_cadence_frame(30)) {
             Vec d;
             VecCopy(&d, &target->body_center);
             subtract_vector(&d, &body_center);
@@ -413,11 +414,11 @@ void TObjEneBeastBase::update_turn_toward_target() {
         }
         break;
     case 2:
-        if (target != NULL && is_actor_cadence_frame(0x1E)) {
+        if (target != NULL && is_actor_cadence_frame(30)) {
             Vec d;
             VecCopy(&d, &target->body_center);
             subtract_vector(&d, &body_center);
-            ang = angle_difference_abs(rotation.y, (s32)(BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(d.x, d.z)));
+            ang = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
             if (d.x * d.x + d.z * d.z < BEAST_GROUP_APPROACH_DISTANCE_SQ || children == 0) {
                 mode = 3;
                 phase = 1;
@@ -431,7 +432,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
     }
     apply_actor_gravity(this, 0, BEAST_GROUND_HEIGHT_OFFSET);
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneBeastBase::run_move_action() {
@@ -446,7 +447,7 @@ void TObjEneBeastBase::run_move_action() {
             requested_action = 7;
         } else {
             mode = 2;
-            requested_action = 0xA;
+            requested_action = 10;
         }
         clear_actor_flags(0x04040000);
         clear_player_status_flag(0, 0x0A000000);
@@ -506,7 +507,7 @@ void TObjEneBeastBase::beast_idle_update() {
         VecCopy(&prev_position, &position);
         VecCopy(&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
-        angle = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(scratch_vec.x, scratch_vec.z);
+        angle = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z);
         scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
         scratch_vec2.z = move_speed;
         push_matrix_from(identity_matrix);
@@ -522,9 +523,9 @@ void TObjEneBeastBase::beast_idle_update() {
         }
         r = fabs_float(scratch_vec.z);
         if (fabs_float(scratch_vec.x) < r) {
-            angle = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
+            angle = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
         } else {
-            angle = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
+            angle = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
         }
         scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
         scratch_vec2.z = move_speed;
@@ -541,9 +542,9 @@ void TObjEneBeastBase::beast_idle_update() {
         }
         r = fabs_float(scratch_vec.z);
         if (fabs_float(scratch_vec.x) < r) {
-            angle2 = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
+            angle2 = RADIANS_TO_ANGLE * atan2_float(BEAST_ZERO_VECTOR_COMPONENT, scratch_vec.z);
         } else {
-            angle2 = BEAST_ANGLE_UNITS_PER_RADIAN * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
+            angle2 = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, BEAST_ZERO_VECTOR_COMPONENT);
         }
         scratch_vec2.x = scratch_vec2.y = BEAST_ZERO_VECTOR_COMPONENT;
         scratch_vec2.z = move_speed;
@@ -570,7 +571,7 @@ end:
         apply_actor_gravity(this, NULL, BEAST_GROUND_HEIGHT_OFFSET);
     }
     refresh_collision_body_centers();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, 0x0A000000);
 }
@@ -615,20 +616,20 @@ void TObjEneBeastBase::refresh_target() {
     f32 dist;
 
     if (appearing == 1) {
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         set_actor_flags(0x04040000);
     } else if (test_actor_flags(0x1000)) {
         if (--retreat_timer < 0) {
-            targetId = 0xFFFF;
+            targetId = NO_ENTITY_ID;
             retreat_timer = 0;
             set_actor_flags(0x1000);
         } else {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
     } else if (test_actor_flags(0x10)) {
-        if (is_actor_cadence_frame(0x1E)) {
+        if (is_actor_cadence_frame(30)) {
             s32 i = 0;
-            best = 0xFFFF;
+            best = NO_ENTITY_ID;
             Vec d = beast_zero_vector;
             best_dist = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -637,7 +638,7 @@ void TObjEneBeastBase::refresh_target() {
                     break;
                 }
                 id = player->get_entity_id();
-                if (id < 0x4000 && id != entity_id && !player->test_actor_flags(0x03000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id && !player->test_actor_flags(0x03000800)) {
                     VecCopy(&d, &player->body_center);
                     subtract_vector(&d, &body_center);
                     dist = d.x * d.x + d.z * d.z;
@@ -652,17 +653,17 @@ void TObjEneBeastBase::refresh_target() {
         }
     } else if (in_group != 0) {
         targetId = get_enemy_target_id(groupRoot());
-    } else if (is_actor_cadence_frame(0x1E)) {
+    } else if (is_actor_cadence_frame(30)) {
         targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
     }
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             target = p;
         } else {
             target = NULL;
         }
-    } else if (targetId < 0x4000) {
+    } else if (targetId < FIRST_OBJECT_ID) {
         target = get_enemy_entity(targetId);
     } else {
         target = NULL;

@@ -177,9 +177,9 @@ typedef struct TcpState {
     s16 keepidle;
     s16 maxidle;
     s16 ack_now; /* new TCBs' TcpTcb.ack_now */
-    u8 opts[0x28]; /* TCP options of the segment being built */
+    u8 opts[40];   /* TCP options of the segment being built */
     u8 sack_flags; /* new TCBs' TcpTcb.sack_flags */
-    u8 outflags[0xB]; /* header flags to send in each t_state (BSD tcp_outflags) */
+    u8 outflags[11];  /* header flags to send in each t_state (BSD tcp_outflags) */
     s16 backoff[13];
     u8 pad76[2];
     TcpSeqRange sack_opt[4]; /* SACK blocks parsed from the last segment's options */

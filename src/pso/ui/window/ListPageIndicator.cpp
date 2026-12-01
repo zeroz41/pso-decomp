@@ -64,9 +64,9 @@ s32 PageIndicator::turn_to(s8 new_page) {
         return 0;
     }
     if (new_page > page) {
-        arrow_offset = 1e+01f;
+        arrow_offset = 10.0f;
     } else {
-        arrow_offset = -1e+01f;
+        arrow_offset = -10.0f;
     }
     page = new_page;
     return 1;
@@ -82,14 +82,14 @@ void PageIndicator::draw(WindowDrawContext *context) {
     }
     pos.x = (context->x + context->w) - 79.0f;
     pos.y = (context->y + context->h) - 22.0f;
-    scale = (-1.0f) / (0.1495f + context->depth);
+    scale = -1.0f / (0.1495f + context->depth);
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(0, -1);
     draw_page_arrow_right(context, 40.0f + pos.x, 2.0f + pos.y, scale, arrow_offset);
     draw_page_arrow_left(context, pos.x - 69.0f, 2.0f + pos.y, scale, arrow_offset);
     end_screen_draw();
-    set_text_draw_params(context, 0, 1, scale, (f32)1e+05f);
+    set_text_draw_params(context, 0, 1, scale, 100000.0f);
     text_builder_reset();
     text_builder_append_int(page + 1);
     pos.x -= (f32)calc_text_width(reinterpret_cast<char *>(get_shared_text_buffer()));
@@ -97,7 +97,7 @@ void PageIndicator::draw(WindowDrawContext *context) {
     pos.x -= 0.5f * (f32)advance;
     text_builder_append("/");
     text_builder_append_int(count);
-    draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, (f32)1e+05f);
+    draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
 }
 #pragma pop
 #pragma push
@@ -135,9 +135,9 @@ s32 PageIndicator::handle_flip_input() {
     }
     page = cur;
     if (test_pressed_buttons_packed(pad, 0x10000)) {
-        arrow_offset = 1e+01f;
+        arrow_offset = 10.0f;
     } else {
-        arrow_offset = (-1e+01f);
+        arrow_offset = -10.0f;
     }
     return 1;
 }

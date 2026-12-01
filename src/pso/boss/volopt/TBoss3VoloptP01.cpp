@@ -41,6 +41,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
@@ -60,16 +62,16 @@ static NJS_OBJECT *volopt_p01_chunk_list;
 static u8 *volopt_p01_breakup_color_ptr;
 
 static TObjMotionAction volopt_p01_action_table[6] = {
-    { 1, 0, 0xF, 0.7f, 0x0 },
-    { 1, 0, 0xF, 1.0f, 0x1 },
-    { 2, 0, 0x0, 0.5f, 0x4 },
-    { 2, 0, 0x3, 1.4f, 0x8 },
-    { 1, 0, 0xF, 1.0f, 0x10 },
-    { 2, 2, 0xC, 1.0f, 0x0 },
+    { MOTION_MODE_LOOP, 0, 15, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 3, 1.4f, 0x8 },
+    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x10 },
+    { MOTION_MODE_CHAIN, 2, 12, 1.0f, 0 },
 };
 static EnemyMoveParams volopt_p01_movement = {150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 }};
 static CollisionBody volopt_p01_collision_parts = { {0.0f, 18.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f };
-static BreakUpParamRow volopt_p01_breakup_params = { 0x14, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
+static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 void TObjVoloptShutter::open() {
     state = 2;
     substate = 0;
@@ -90,7 +92,7 @@ s32 TBoss3VoloptP01::get_shared_value(s32 index) {
 }
 
 void TargetCursorRecord::init_cursor_record() {
-    id = 0xFFFF;
+    id = NO_ENTITY_ID;
     flag = 0;
     value = 0.0f;
 }
@@ -126,11 +128,11 @@ TBoss3VoloptP01::TBoss3VoloptP01(TBoss3Volopt *parent, s32 index, u16 id, s32 gr
     room = parent->room;
     set_group = parent->set_group;
     init_params();
-    angle = (s32)(182.04445f * (f32)(index * 60));
+    angle = (s32)(DEGREES_TO_ANGLE * (f32)(index * 60));
     position.x = 76.0f * cos_table_lookup(angle) + boss3_volopt_spawn_pos.x;
     position.z = 76.0f * sin_table_lookup(angle) + boss3_volopt_spawn_pos.z;
     position.y = 0.0f;
-    rotation.y = -0x4000 - angle;
+    rotation.y = -ANGLE_DEGREES(90) - angle;
     shutter = new TObjVoloptShutter(index);
 }
 #pragma pop
@@ -149,7 +151,7 @@ void TBoss3VoloptP01::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     update_prev_position();
     register_by_id();
     load_model(17);
@@ -173,11 +175,11 @@ void *TBoss3VoloptP01::create(EnemyPlacement *set_data) {
 void TBoss3VoloptP01::init_breakup_effect() {
     TBoss3VoloptP01::resource_bundle = boss3_volopt_resources;
     TBoss3VoloptP01::breakup_model = new TBreakUpMdlData(TBoss3VoloptP01::resource_bundle->models[17].model);
-    volopt_p01_chunk_list = find_model_node(TBoss3VoloptP01::resource_bundle->models[17].model, 0xD);
-    volopt_p01_boss_stat_handle_a = register_boss(0x22);
-    volopt_p01_shared_handler_b = dispatch_shared_handler_b(0x22);
-    volopt_p01_object_handle = register_object(0x22);
-    volopt_p01_shared_handler_handle = (TBoss3VoloptP01Params *)dispatch_shared_handler_a(0x22);
+    volopt_p01_chunk_list = find_model_node(TBoss3VoloptP01::resource_bundle->models[17].model, 13);
+    volopt_p01_boss_stat_handle_a = register_boss(34);
+    volopt_p01_shared_handler_b = dispatch_shared_handler_b(34);
+    volopt_p01_object_handle = register_object(34);
+    volopt_p01_shared_handler_handle = (TBoss3VoloptP01Params *)dispatch_shared_handler_a(34);
     volopt_p01_breakup_color_ptr = reinterpret_cast<u8 *>(volopt_p01_chunk_list->chunk_model->polygon_list);
 }
 
@@ -284,7 +286,7 @@ void TBoss3VoloptP01::update_state() {
         if (is_primary != 0) {
             volopt_breakup_flag = 1;
             TBoss3VoloptCore::link_photon(attacker_id, 0);
-            TBoss3VoloptCore::set_grabbed_state(0x12C);
+            TBoss3VoloptCore::set_grabbed_state(300);
         }
         if (TBoss3Volopt::is_v2_mode()) {
             flags = behavior_flags;
@@ -297,7 +299,7 @@ void TBoss3VoloptP01::update_state() {
                 behavior_flags = flags & ~1;
                 enter_state_machine();
             } else {
-                play_sound_effect(0x4003A810, &position, 0xA, 0);
+                play_sound_effect(0x4003A810, &position, 10, 0);
                 state = 2;
             }
         } else {
@@ -314,7 +316,7 @@ void TBoss3VoloptP01::update_state() {
                     behavior_flags = flags & ~1;
                     enter_state_machine();
                 } else {
-                    play_sound_effect(0x4003A810, &position, 0xA, 0);
+                    play_sound_effect(0x4003A810, &position, 10, 0);
                     state = 2;
                 }
             }
@@ -331,7 +333,7 @@ void TBoss3VoloptP01::update_state() {
         break;
     }
     submit_cursor_candidate(this, -1);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TBoss3VoloptP01::update_breakup() {
@@ -343,12 +345,12 @@ void TBoss3VoloptP01::update_breakup() {
         bodies->flags |= 0x1000;
         this->requested_action = 4;
         state = 1;
-        timer = 0x5A;
+        timer = 90;
         spawn_effect_f8(&body_center, timer);
         if (is_primary != 0) {
             volopt_breakup_flag = 1;
             TBoss3VoloptCore::link_photon(attacker_id, 0);
-            TBoss3VoloptCore::set_grabbed_state(0x12C);
+            TBoss3VoloptCore::set_grabbed_state(300);
         }
         state = 1;
     case 1:
@@ -402,7 +404,7 @@ void TBoss3VoloptP01::run_state_machine() {
         advance_animation();
         glow_effect = NULL;
         if (!(behavior_flags & 0x20000)) {
-            effect_timer = 0x96;
+            effect_timer = 150;
             behavior_flags |= 0x20000;
         }
         if (y_offset >= 0.0f) {
@@ -423,7 +425,7 @@ void TBoss3VoloptP01::run_state_machine() {
         break;
     case 2:
         if (glow_effect == NULL) {
-            glow_effect = create_particle_emitter(&body_center, 0x21);
+            glow_effect = create_particle_emitter(&body_center, 33);
             glow_effect->set_flags(0x40U);
         }
         state = 3;
@@ -456,7 +458,7 @@ void TBoss3VoloptP01::run_state_machine() {
         break;
     }
     submit_cursor_candidate(this, -1);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 
@@ -475,7 +477,7 @@ void TBoss3VoloptP01::update_attack() {
             case 5: {
                 Vec v;
                 get_node_position(5, &v);
-                charge_effect = (TObject *)create_particle_emitter(&v, 0x11A);
+                charge_effect = (TObject *)create_particle_emitter(&v, 282);
                 this->requested_action = 2;
                 break;
             }
@@ -492,7 +494,7 @@ void TBoss3VoloptP01::update_attack() {
             start_rise();
             behavior_flags |= 0x10000;
             shutter->open();
-            timer = 0x14;
+            timer = 20;
             resume_state = 1;
             state = 1;
             push_nearby_players();
@@ -508,7 +510,7 @@ void TBoss3VoloptP01::update_attack() {
     case 1:
         set_flags_30();
         if (--timer <= 0) {
-            play_sound_effect(0x4003A306, &position, 0xA, 0);
+            play_sound_effect(0x4003A306, &position, 10, 0);
             state = 2;
         }
         break;
@@ -526,18 +528,18 @@ void TBoss3VoloptP01::update_attack() {
                 resume_state = 4;
                 state = 4;
             } else {
-                resume_state = 0xC;
-                state = 0xC;
+                resume_state = 12;
+                state = 12;
                 behavior_flags &= ~0x10000;
-                attack_timer = 0xAF;
+                attack_timer = 175;
             }
         }
         break;
     case 4: {
         Vec v;
-        attack_timer = 0x19;
+        attack_timer = 25;
         get_node_position(5, &v);
-        charge_effect = (TObject *)create_particle_emitter(&v, 0x11A);
+        charge_effect = (TObject *)create_particle_emitter(&v, 282);
         resume_state = 5;
         state = 5;
     }
@@ -568,7 +570,7 @@ void TBoss3VoloptP01::update_attack() {
             cast_count++;
         }
         behavior_flags &= ~0x10000;
-        timer = 0x78;
+        timer = 120;
         state = 8;
     case 8:
         timer--;
@@ -580,7 +582,7 @@ void TBoss3VoloptP01::update_attack() {
         advance_animation();
         if (this->action_flags != 4) {
             if (cast_count >= 2) {
-                state = 0xA;
+                state = 10;
             } else {
                 state = 4;
             }
@@ -588,8 +590,8 @@ void TBoss3VoloptP01::update_attack() {
         break;
     case 10:
         set_flags_30();
-        play_sound_effect(0x4003A810, &position, 0xA, 0);
-        state = 0xB;
+        play_sound_effect(0x4003A810, &position, 10, 0);
+        state = 11;
     case 11:
         set_flags_30();
         if (update_sink() == 1) {
@@ -600,7 +602,7 @@ void TBoss3VoloptP01::update_attack() {
         break;
     case 12:
         if (--attack_timer <= 0) {
-            state = 0xA;
+            state = 10;
         }
         break;
     case -1:
@@ -611,7 +613,7 @@ void TBoss3VoloptP01::update_attack() {
         break;
     }
     submit_cursor_candidate(this, -1);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     if ((s32)state != -1) {
         last_state = state;
     }
@@ -691,7 +693,7 @@ void TBoss3VoloptP01::push_nearby_players() {
     radius_sq = 64.0f;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL || player->get_entity_id() >= 0x1000) {
+        if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
         {
@@ -733,7 +735,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
     n = 0;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL || player->get_entity_id() >= 0x1000) {
+        if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
         if (!(player->actorFlags & 0x02000800)) {
@@ -788,7 +790,7 @@ void TBoss3VoloptP01::cast_tech_on_players() {
         n = 0;
         for (i = 0; i < registered_player_count; i++) {
             player = TObjPlayer::get_player_data(i);
-            if (player != NULL && player->get_entity_id() < 0x1000 && !(player->actorFlags & 0x02000800)) {
+            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID && !(player->actorFlags & 0x02000800)) {
                 targets.records[n].id = player->get_entity_id();
                 targets.records[n].flag = 1;
                 n++;
@@ -796,22 +798,22 @@ void TBoss3VoloptP01::cast_tech_on_players() {
         }
         targets.count = n;
         if (n > 0) {
-            TTecGiZonde::create(this, &pos, &targets, 0x1D);
+            TTecGiZonde::create(this, &pos, &targets, 29);
         }
         break;
     case 1:
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
-            if (player != NULL && player->get_entity_id() < 0x1000 && !(player->actorFlags & 0x02000800)) {
-                TTecFoie::create_ex(this, &pos, &player->body_center, 0x1D);
+            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID && !(player->actorFlags & 0x02000800)) {
+                TTecFoie::create_ex(this, &pos, &player->body_center, 29);
             }
         }
         break;
     case 2:
         for (k = 0; k < registered_player_count; k++) {
             target = TObjPlayer::get_player_data(k);
-            if (target != NULL && target->get_entity_id() < 0x1000 && !(target->actorFlags & 0x02000800)) {
-                TTecGiBarta::create(this, &pos, &target->body_center, 0x1D);
+            if (target != NULL && target->get_entity_id() < FIRST_ENEMY_ID && !(target->actorFlags & 0x02000800)) {
+                TTecGiBarta::create(this, &pos, &target->body_center, 29);
             }
         }
         break;

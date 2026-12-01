@@ -35,7 +35,7 @@ s32 ModelNodePositionCapture::is_valid(const ModelNodePositionEntry *entries) {
         return 0;
     }
     for (count = 0; entry->node_index != -1; count++, entry++) {
-        if (count >= 0x40) {
+        if (count >= 64) {
             return 0;
         }
     }

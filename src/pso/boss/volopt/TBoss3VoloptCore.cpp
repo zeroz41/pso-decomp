@@ -34,6 +34,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 static const char *TBoss3VoloptCore_name = "TBoss3VoloptCore";
@@ -46,11 +48,11 @@ s32 boss3_volopt_core_active_flag;
 static s32 core_turn_angle_limit;
 
 static TObjMotionAction core_motions[5] = {
-    { 1, 0, 0xE, 0.7f, 0x0 },
-    { 1, 0, 0xE, 0.7f, 0x1 },
-    { 2, 0, 0xE, 0.7f, 0x4 },
-    { 2, 0, 0x2, 0.8f, 0x8 },
-    { 1, 0, 0x2, 0.8f, 0x10 },
+    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 14, 0.7f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
+    { MOTION_MODE_LOOP, 0, 2, 0.8f, 0x10 },
 };
 static EnemyMoveParams core_movement = {
     150.0f, 0.55555552f, 0x400, { 0x1E0000, 0, 1, 0 },
@@ -120,10 +122,10 @@ void TBoss3VoloptCore::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(0x2E);
+    set_param(46);
     update_prev_position();
     register_by_id();
-    load_entry_params_volopt(0x18);
+    load_entry_params_volopt(24);
     behavior_flags |= 0x10000;
     orbit_angle = 0;
     bodies->flags |= 0xC00;
@@ -150,10 +152,10 @@ void *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
 
 void TBoss3VoloptCore::load_resources() {
     core_resources = boss3_volopt_resources;
-    core_combat_stats_a = register_boss(0x21);
-    core_combat_stats_b = dispatch_shared_handler_b(0x21);
-    core_combat_stats_c = register_object(0x21);
-    core_orbit_speeds = (TBoss3VoloptOrbitSpeeds *)dispatch_shared_handler_a(0x21);
+    core_combat_stats_a = register_boss(33);
+    core_combat_stats_b = dispatch_shared_handler_b(33);
+    core_combat_stats_c = register_object(33);
+    core_orbit_speeds = (TBoss3VoloptOrbitSpeeds *)dispatch_shared_handler_a(33);
 }
 
 void TBoss3VoloptCore::release() {}
@@ -269,7 +271,7 @@ void TBoss3VoloptCore::update_charge_state() {
             VecCopy(&home_pos, &position);
             charge_step = 1;
             state = 1;
-            charge_timer = 0x1E;
+            charge_timer = 30;
         }
         break;
     case 1:
@@ -277,13 +279,13 @@ void TBoss3VoloptCore::update_charge_state() {
         subtract_vector(&velocity, &position);
         turn_toward_direction(0x800, &velocity);
         if (--charge_timer <= 0) {
-            charge_timer = 0x96;
+            charge_timer = 150;
             charge_step = 2;
             state = 2;
             angles[1] = facing_angle;
             angles[0] = 0;
-            angles[2] = 0x4000;
-            new TBoss3VoloptParticleSpray(&volopt_slot_positions[slot_index], 0x11B, 8, angles, 0.5f, 0.0f);
+            angles[2] = ANGLE_DEGREES(90);
+            new TBoss3VoloptParticleSpray(&volopt_slot_positions[slot_index], 283, 8, angles, 0.5f, 0.0f);
         }
         break;
     case 2:
@@ -315,13 +317,13 @@ void TBoss3VoloptCore::update_charge_state() {
         vec3_add_to(&position, &velocity);
         check_target_collision();
         if (distance < 10.0f) {
-            targetId = 0xFFFF;
+            targetId = NO_ENTITY_ID;
             run_move_action();
         }
         break;
     }
     advance_animation();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TBoss3VoloptCore::update_grabbed_state() {
@@ -336,16 +338,16 @@ void TBoss3VoloptCore::update_grabbed_state() {
         play_sound_effect(0x4003A81F, NULL, 0, 0);
         play_sound_effect(0x4003BC20, NULL, 0, 0);
         if (local_client_id == attacker_id) {
-            start_camera_shake(0x1E, 0.08f);
+            start_camera_shake(30, 0.08f);
         }
-        hit_cooldown = 0x14;
+        hit_cooldown = 20;
         state = 1;
     case 1:
         advance_animation();
         if (this->action_flags != 8) {
             behavior_flags &= ~1;
             if (behavior_flags & 0x40000) {
-                set_grabbed_state(0xF);
+                set_grabbed_state(15);
             } else {
                 this->update_if_active(previous_action);
             }
@@ -396,7 +398,7 @@ s32 TBoss3VoloptCore::check_target_collision() {
     clear_battle_param_slots();
     this->check_object_collisions();
     if (bodies->flags & 0x80000) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             object = TObjPlayer::get_battle_param(i);
             if (object == NULL) {
                 break;
@@ -420,16 +422,16 @@ void TBoss3VoloptCore::update_state_spin() {
     case 0:
         actorFlags |= 0x40000;
         behavior_flags |= 0x20000;
-        orbit_angle = 0x4000;
-        sweep_angle = -0x1555;
-        targetId = 0xFFFF;
+        orbit_angle = ANGLE_DEGREES(90);
+        sweep_angle = -ANGLE_DEGREES(30);
+        targetId = NO_ENTITY_ID;
         behavior_flags |= 0x10000;
         this->requested_action = 0;
         rotation.x = 0;
         update_orbit_position();
         facing_angle = calc_spin_value();
         rotation.y = facing_angle;
-        timer = 0x5A;
+        timer = 90;
         state = 1;
     case 1:
         advance_animation();
@@ -445,12 +447,12 @@ void TBoss3VoloptCore::update_state_spin() {
 }
 
 s32 TBoss3VoloptCore::calc_spin_value() {
-    return (s32)(182.04445f * (f32)((((s32)(u16)orbit_angle / 10922) * 0x3C) + 0x78));
+    return (s32)(DEGREES_TO_ANGLE * (f32)((((s32)(u16)orbit_angle / ANGLE_DEGREES(60)) * 60) + 120));
 }
 
 void TBoss3VoloptCore::update_orbit_position() {
     f32 radius;
-    s32 offset = ((u16)orbit_angle % 10922) - 0x1555;
+    s32 offset = ((u16)orbit_angle % ANGLE_DEGREES(60)) - ANGLE_DEGREES(30);
     if (behavior_flags & 0x20000) {
         orbit_radius = 134.0f / cos_table_lookup(offset);
         position.y = 50.0f;
@@ -478,22 +480,22 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     }
     angle = orbit_angle;
     zone = -1;
-    offset = (u16)angle % 0x2AAA - 0x1555;
+    offset = (u16)angle % ANGLE_DEGREES(60) - ANGLE_DEGREES(30);
     if (position.y >= 25.0f) {
-        if (__abs(offset) <= 0x8DC) {
+        if (__abs(offset) <= 2268) {
             zone = 0;
         }
-    } else if (offset <= 0xDB2) {
-        if (offset >= 0x510) {
+    } else if (offset <= 3506) {
+        if (offset >= 1296) {
             zone = 1;
-        } else if (offset >= -0x510) {
+        } else if (offset >= -1296) {
             zone = 2;
-        } else if (offset >= -0xDB2) {
+        } else if (offset >= -3506) {
             zone = 3;
         }
     }
     if (zone >= 0) {
-        zone += ((u16)(angle - 0x2AAA) / 0x2AAA) * 4;
+        zone += ((u16)(angle - ANGLE_DEGREES(60)) / ANGLE_DEGREES(60)) * 4;
         monitor = (TObjEnemyCustom *)find_entity_by_id(boss3_volopt_monitor_base_actor_id + zone);
         if (monitor == NULL || (monitor->actorFlags & 0x800)) {
             zone = -1;
@@ -529,9 +531,9 @@ void TBoss3VoloptCore::update_orbit_state() {
         sweep_angle -= get_orbit_speed(0);
         update_orbit_position();
         facing_angle = calc_spin_value();
-        rotation.y = facing_angle - 0x4000;
+        rotation.y = facing_angle - ANGLE_DEGREES(90);
         if (moves_left > 1) {
-            if (sweep_angle <= -0x238E) {
+            if (sweep_angle <= -ANGLE_DEGREES(50)) {
                 moves_left--;
                 if (--target_slot < 0) {
                     target_slot = 5;
@@ -541,7 +543,7 @@ void TBoss3VoloptCore::update_orbit_state() {
                 }
                 break;
             }
-        } else if (sweep_angle < -0x1555) {
+        } else if (sweep_angle < -ANGLE_DEGREES(30)) {
             drop_angle = orbit_angle;
             this->update_if_active(9);
         }
@@ -551,7 +553,7 @@ void TBoss3VoloptCore::update_orbit_state() {
         break;
     }
     if (vol_opt_active_hit_zone >= 0) {
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 
@@ -564,8 +566,8 @@ void TBoss3VoloptCore::update_orbit_end_state() {
         effect = NULL;
         state = 1;
     case 1:
-        rotation.y = approach_angle_limited(rotation.y, facing_angle - 0x8000, core_turn_angle_limit);
-        if (angle_difference_abs(rotation.y, facing_angle - 0x8000) <= core_turn_angle_limit) {
+        rotation.y = approach_angle_limited(rotation.y, facing_angle - ANGLE_DEGREES(180), core_turn_angle_limit);
+        if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(180)) <= core_turn_angle_limit) {
             timer = TBoss3Volopt::is_v2_mode() ? 5 : 0x1E;
             state = 2;
         }
@@ -574,7 +576,7 @@ void TBoss3VoloptCore::update_orbit_end_state() {
         if (--timer <= 0) {
             Vec pos = *&position;
             pos.y -= 20.0f;
-            effect = create_particle_emitter(&pos, 0x31);
+            effect = create_particle_emitter(&pos, 49);
             play_sound_effect(0x4003AD1E, reinterpret_cast<const Vec *>(&position.x), 0, 0);
             state = 3;
         }
@@ -594,7 +596,7 @@ void TBoss3VoloptCore::update_orbit_end_state() {
     }
     advance_animation();
     if (vol_opt_active_hit_zone >= 0) {
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 
@@ -613,8 +615,8 @@ s32 TBoss3VoloptCore::alloc_boss_target_slot() {
         run_idle_action();
         return 0;
     }
-    orbit_angle = (s32)(182.04445f * (f32)((target_slot + 2) * 60 - 10));
-    sweep_angle = -0x71C;
+    orbit_angle = (s32)(DEGREES_TO_ANGLE * (f32)((target_slot + 2) * 60 - 10));
+    sweep_angle = -ANGLE_DEGREES(10);
     return 1;
 }
 
@@ -636,7 +638,7 @@ void TBoss3VoloptCore::update_topple_state() {
     case 0:
         behavior_flags |= 0x10000;
         this->requested_action = 0;
-        if (angle_difference_abs(rotation.y, facing_angle - 0x4000) <= core_turn_angle_limit) {
+        if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(90)) <= core_turn_angle_limit) {
             state = 3;
         } else {
             state = 1;
@@ -648,8 +650,8 @@ void TBoss3VoloptCore::update_topple_state() {
         }
         break;
     case 2:
-        rotation.y = approach_angle_limited(rotation.y, facing_angle - 0x4000, core_turn_angle_limit);
-        if (angle_difference_abs(rotation.y, facing_angle - 0x4000) <= core_turn_angle_limit) {
+        rotation.y = approach_angle_limited(rotation.y, facing_angle - ANGLE_DEGREES(90), core_turn_angle_limit);
+        if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(90)) <= core_turn_angle_limit) {
             state = 3;
         }
         break;
@@ -660,14 +662,14 @@ void TBoss3VoloptCore::update_topple_state() {
         sweep_angle -= get_orbit_speed(0);
         update_orbit_position();
         facing_angle = calc_spin_value();
-        if (sweep_angle <= -0x238E) {
+        if (sweep_angle <= -ANGLE_DEGREES(50)) {
             run_idle_action();
         }
         break;
     }
     advance_animation();
     if (vol_opt_active_hit_zone >= 0) {
-        minimap_render_dot(&position, -0x5DB4, 1, 0);
+        minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }
 

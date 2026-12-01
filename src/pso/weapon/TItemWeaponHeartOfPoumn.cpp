@@ -9,12 +9,12 @@
 
 void TItemWeaponHeartOfPoumn::draw_held_model() {
     NJS_OBJECT *saved_model;
-    draw_weapon_at_joint(0x31);
+    draw_weapon_at_joint(49);
     update_trail_slot(0);
     update_trail_slot(1);
     saved_model = item_model;
     item_model = second_model;
-    draw_weapon_at_joint(0x24);
+    draw_weapon_at_joint(36);
     item_model = saved_model;
     update_trail_slot(2);
     update_trail_slot(3);
@@ -25,7 +25,7 @@ TItemWeaponHeartOfPoumn::~TItemWeaponHeartOfPoumn() {}
 TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 1, 2);
     set_weapon_trail_joints(this, 3, 3, 4);
-    set_weapon_flags(513);
+    set_weapon_flags(0x201);
 }
 
 TItem *TItemWeaponHeartOfPoumn::create(u8 *item) {

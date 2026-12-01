@@ -76,7 +76,7 @@ void TItemWeaponFist::emit_marker_effects() {
     index = stage;
     index += k;
     this->owner->get_anim_node_position(knuckle_marker_joint_table[index], &marker_pos);
-    spawn_particle_effect(&marker_pos, 0x1D0);
+    spawn_particle_effect(&marker_pos, 464);
   }
 }
 
@@ -92,12 +92,12 @@ void TItemWeaponFist::draw_held_model() {
         knuckle_second_hand_pass = 0;
         draw_weapon_model();
         knuckle_second_hand_pass = 1;
-        draw_weapon_at_joint(0x23);
+        draw_weapon_at_joint(35);
     }
 }
 
 TItemWeaponFist::TItemWeaponFist(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(577);
+    set_weapon_flags(0x241);
 }
 
 TItem *TItemWeaponFist::create(u8 *item) {

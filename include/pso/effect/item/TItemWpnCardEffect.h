@@ -26,7 +26,7 @@ public:
     void *particles[3];  // queued for destruction by destroy_effect_objects
     ActorBodyHit hit_target;
     s32 age;            // frames run: the flash starts at 0, the trail at 6, the effect ends at 12
-    u16 target_id;      // get_entity_id of hit_target's actor, 0xFFFF when placed at a position
+    u16 target_id;      // get_entity_id of hit_target's actor, NO_ENTITY_ID when placed at a position
     Vec direction;      // normalized by init
     Vec anchor_offset;  // direction times the hit body's radius: position is the body's center less this
     u32 tint;           // the particles' tint colour, 0 for none

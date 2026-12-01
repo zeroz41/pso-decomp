@@ -11,6 +11,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/object/base/EntityId.h"
 
 
 const char *mine_icon03_name = "TOMineIcon03";
@@ -18,8 +19,8 @@ const char *mine_icon03_name = "TOMineIcon03";
 void TOMineIcon03::vfunc_84() {  }
 
 void TOMineIcon03::spawn_blast_particle() {
-    spawn_particle_effect(&body_center, 0x8D);
-    spawn_particle_effect(&body_center, 0x8D);
+    spawn_particle_effect(&body_center, 141);
+    spawn_particle_effect(&body_center, 141);
 }
 
 void *TOMineIcon03::create(ObjectSetData *set_data) {
@@ -62,7 +63,7 @@ TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     detect_radius = 0.5f * scale.x + 30.0f;
     trigger_radius = 0.5f * scale.y + 60.0f;
     update_state();
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     actorFlags |= 0x60000000;
     init_collision_body_parts(this, mine_collision_body_parts, 1);
     refresh_collision_body_centers();

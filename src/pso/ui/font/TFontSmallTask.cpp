@@ -28,12 +28,13 @@
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/window/DeferredPackets.h"
+#include "pso/object/base/EntityId.h"
 const char *font_small_task_class_name = "TFontSmallTask";
 
 static const Vec font_small_forward_vec = {0.0f, 0.0f, -1.0f};
 
 void update_card_window_flags(s32 client_id, s32 card_status_bits) {
-    set_card_window_flags(client_id, (s32)(card_status_bits << 0xD), (s32)0xFFFF1FFF);
+    set_card_window_flags(client_id, (s32)(card_status_bits << 13), (s32)0xFFFF1FFF);
 }
 s32 get_player_status_color(TObjPlayer *player) { return player->appearance.nameColor; }
 
@@ -64,7 +65,7 @@ void TFontSmallTask::render() {
     if (active == 0) {
         return;
     }
-    if (view != 0xFFFF) {
+    if (view != NO_ENTITY_ID) {
         s32 cam = (u16)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         if (cam != view) {
             return;
@@ -178,23 +179,23 @@ TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 li
         text_builder_append("+");
     }
     text_builder_append_int(value);
-    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), 0xFFFF);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), NO_ENTITY_ID);
 }
 
 void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value) {
-    create_font_small_task(pos, color, life, 0, label, value, 0xFFFF);
+    create_font_small_task(pos, color, life, 0, label, value, NO_ENTITY_ID);
 }
 
 TFontSmallTask *TObjEneEpsilonGuard::create_damage_font(const Vec *pos, s32 color, s32 life, s32 damage) {
     text_builder_reset();
     text_builder_append_int(damage);
-    return new TFontSmallTask((Vec *)pos, color, life, 0, get_shared_text_buffer(), 0xFFFF);
+    return new TFontSmallTask((Vec *)pos, color, life, 0, get_shared_text_buffer(), NO_ENTITY_ID);
 }
 
 TFontSmallTask *TOCtrlDubchik::create_font(Vec *pos, s32 color, s32 life, const char *text) {
     text_builder_reset();
     text_builder_append(text);
-    return new TFontSmallTask(pos, color, life, 0, get_shared_text_buffer(), 0xFFFF);
+    return new TFontSmallTask(pos, color, life, 0, get_shared_text_buffer(), NO_ENTITY_ID);
 }
 
 TFontSmallTask::~TFontSmallTask() {}
@@ -217,11 +218,11 @@ TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const c
     active = 0;
     this->view = view;
     if (this->view >= 4) {
-        this->view = 0xFFFF;
+        this->view = NO_ENTITY_ID;
     }
     disallow_rendering();
-    strncpy(text, str, 0xF);
-    text[0xF] = 0;
+    strncpy(text, str, sizeof(text) - 1);
+    text[sizeof(text) - 1] = 0;
     text_width = calc_small_font_text_width(text);
     offset_x -= 0.5f * text_width * calc_font_scale();
 }

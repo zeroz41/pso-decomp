@@ -12,14 +12,14 @@ struct ShortMailPacketBuffer {
     u8 sender_tag[8];
     char sender_name[16];
     s32 target_card_id;
-    u8 body[0x208];
+    u8 body[520];
 };
 
 struct ShortMailEntry {
     s32 sender_card_id;
     u32 sequence_id;
-    char sender_name[0x18];
-    char body[0xAC];
+    char sender_name[24];
+    char body[172];
     s8 flags;
     u8 padding[3];
 

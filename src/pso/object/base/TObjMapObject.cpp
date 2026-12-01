@@ -12,6 +12,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 void TObjMapObject::update_anim_phase() {
     f32 frame;
@@ -44,7 +45,7 @@ s32 TObjMapObject::is_any_player_within_radius_xz(f32 radius_sq) {
     TObjPlayer *player;
     for (slot = 0; (s32)slot < registered_player_count; slot++) {
         player = TObjPlayer::get_player_data(slot);
-        if (player != NULL && player->get_entity_id() < 0x1000) {
+        if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID) {
             if (player->get_floor() == get_current_floor() &&
                 horizontal_distance_squared(&position, &player->position) < radius_sq) {
                 return 1;

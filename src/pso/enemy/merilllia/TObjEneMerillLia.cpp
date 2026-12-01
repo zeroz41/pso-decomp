@@ -67,6 +67,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -104,20 +106,20 @@ BmlResourceDescriptor bm_ene_re8_merill_lia_low_resource_descriptor = {
 };
 const char *merill_lia_class_name = "TObjEneMerillLia";
 TObjMotionAction merill_lia_action_table[14] = {
-    {1, 0, 5, 0.6f, 1},
-    {1, 1, 6, 0.8f, 1},
-    {1, 2, 8, 0.6f, 1},
-    {2, 0, 1, 0.8f, 4},
-    {2, 0, 2, 1.0f, 4},
-    {1, 0, 9, 1.0f, 1},
-    {2, 0, 3, 0.8f, 8},
-    {2, 0, 7, 0.8f, 0x20},
-    {3, 0, 4, 0.6f, 0x10},
-    {3, 0, 4, 0.6f, 0x10},
-    {2, 0, 5, 0.6f, 0x20},
-    {2, 0, 0, 0.5f, 0x20},
-    {2, 0, 0xA, 0.7f, 4},
-    {2, 1, 0xB, 0.6f, 0x20},
+    {MOTION_MODE_LOOP, 0, 5, 0.6f, 0x1},
+    {MOTION_MODE_LOOP, 1, 6, 0.8f, 0x1},
+    {MOTION_MODE_LOOP, 2, 8, 0.6f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4},
+    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 3, 0.8f, 0x8},
+    {MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x20},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
+    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
+    {MOTION_MODE_CHAIN, 0, 5, 0.6f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 10, 0.7f, 0x4},
+    {MOTION_MODE_CHAIN, 1, 11, 0.6f, 0x20},
 };
 EnemyMoveParams merill_lia_movement_params[3] = {
     {225.0f, 0.4f, 0x400, {0, 0x1E0000, 1, 0}},
@@ -158,8 +160,9 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     update_prev_position();
     copy_position();
     register_object_by_id();
-    move_timer = (s32)(182.04445f * (360.0f * random_ratio()));
-    resetTimer = 0xF;
+    // Random start phase in 0..65535, written as a random angle.
+    move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+    resetTimer = 15;
     timer = resetTimer;
     phase = 0;
     retreat_timer = 0;
@@ -176,7 +179,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     retreat_speed = merill_lia_behavior_params[subtype]->retreat_speed;
     react_hp_ratio = merill_lia_behavior_params[subtype]->react_hp_percent / 100.0f;
     appearing = 1;
-    mode = 0xD;
+    mode = 13;
     requested_action = 1;
     clear_lobby_object_state();
 }
@@ -360,7 +363,7 @@ void TObjEneMerillLia::render() {
             toggle_particle_effect();
             visible = 1;
             fading = 0;
-            if (mode == 0xD) {
+            if (mode == 13) {
                 fading = 1;
                 visible = fade.has_visible_opacity();
             }
@@ -389,7 +392,7 @@ void TObjEneMerillLia::render() {
         pop_matrix();
         restore_scene_lighting();
         state = mode;
-        if (state >= 0xA || state < 8) {
+        if (state >= 10 || state < 8) {
             scale.x = 1.5f;
             scale.y = 1.0f;
             scale.z = 2.0f;
@@ -427,7 +430,7 @@ void TObjEneMerillLia::beast_update_approach() {
             select_move_speed();
             advance_animation();
             enemy_move_toward(this, movementParameters->turn_speed, dest, 0, move_speed);
-            if (targetId == 0xFFFF) {
+            if (targetId == NO_ENTITY_ID) {
                 if (horizontal_distance_squared(&move_destination, &position) < (r = move_speed + bodies->radius) * r ||
                     150.0f < (f32)move_timer++) {
                     target = NULL;
@@ -439,7 +442,7 @@ void TObjEneMerillLia::beast_update_approach() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
 
@@ -451,7 +454,7 @@ void TObjEneMerillLia::beast_update_appear() {
             phase = 2;
         } else {
             phase = 1;
-            requested_action = 0xB;
+            requested_action = 11;
             set_indexed_flags(0, 0xA000000);
             set_actor_flags(0x4000000);
             play_hurt_sound();
@@ -528,10 +531,10 @@ void TObjEneMerillLia::beast_update_group_chase() {
             }
             break;
         }
-        if (is_actor_cadence_frame(0x1E)) {
+        if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
-        if (targetId < 0x1000) {
+        if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
             if (p != NULL && p->get_floor() == get_current_floor()) {
                 target = p;
@@ -546,16 +549,16 @@ void TObjEneMerillLia::beast_update_group_chase() {
         break;
     case 2:
         clear_actor_flags(0x1000);
-        if (is_actor_cadence_frame(0x1E)) {
+        if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
-        if (targetId < 0x1000) {
+        if (targetId < FIRST_ENEMY_ID) {
             TObjPlayer *p = get_player_by_client_id(targetId);
             if (p != NULL && p->get_floor() == get_current_floor() &&
                 xz_distance_squared(&p->position, &position) < 10000.0f) {
                 mode = 1;
                 phase = 0;
-                requested_action = 0xA;
+                requested_action = 10;
                 clear_actor_flags(0x4040000);
                 clear_player_status_flag(0, 0xA000000);
                 break;
@@ -568,7 +571,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
 
@@ -612,7 +615,7 @@ void TObjEneMerillLia::beast_idle_update() {
         VecCopy(&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
         d = &scratch_vec;
-        ang = (s32)(10430.38043493439 * atan2_float(d->x, d->z));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(d->x, d->z));
         v = &scratch_vec2;
         v->x = v->y = 0.0f;
         v->z = move_speed;
@@ -628,9 +631,9 @@ void TObjEneMerillLia::beast_idle_update() {
         } else {
             f32 rr = fabs_float(d->z);
             if (fabs_float(scratch_vec.x) < rr) {
-                ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
             } else {
-                ang = (s32)(10430.38043493439 * atan2_float(0.0f, d->z));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
             }
             v->y = 0.0f;
             scratch_vec2.x = 0.0f;
@@ -648,9 +651,9 @@ void TObjEneMerillLia::beast_idle_update() {
                 s32 ang2;
                 rr = fabs_float(d->z);
                 if (fabs_float(scratch_vec.x) < rr) {
-                    ang2 = (s32)(10430.38043493439 * atan2_float(0.0f, d->z));
+                    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                 } else {
-                    ang2 = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+                    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                 }
                 v->y = 0.0f;
                 scratch_vec2.x = 0.0f;
@@ -682,7 +685,7 @@ void TObjEneMerillLia::beast_idle_update() {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     refresh_collision_body_centers();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, 0x0A000000);
 }
@@ -724,7 +727,7 @@ void TObjEneMerillLia::beast_update_hurt() {
         }
         referenceHp = hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMerillLia::update_kafun_attack() {
@@ -734,7 +737,7 @@ void TObjEneMerillLia::update_kafun_attack() {
     default:
     case 0:
         phase = 1;
-        requested_action = 0xC;
+        requested_action = 12;
         set_actor_flags(0x200000);
         clear_actor_flags(0x04040000);
         clear_player_status_flag(0, 0x0A000000);
@@ -753,13 +756,13 @@ void TObjEneMerillLia::update_kafun_attack() {
                 matrix_mult_vec(0, &offset, &pos);
             }
             pop_matrix();
-            TTecKafun::create(this, &pos, 0xF, 0xD3, get_clamped_level(), merill_lia_behavior_params[subtype]->kafun_value, 20.0f);
+            TTecKafun::create(this, &pos, 15, 211, get_clamped_level(), merill_lia_behavior_params[subtype]->kafun_value, 20.0f);
             play_kafun_sound();
         }
         if (action_flags != 4) {
             phase = 2;
             requested_action = 0;
-            timer = 0xF;
+            timer = 15;
         }
         break;
     case 2:
@@ -780,7 +783,7 @@ void TObjEneMerillLia::update_kafun_attack() {
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMerillLia::update_burrow() {
@@ -792,7 +795,7 @@ void TObjEneMerillLia::update_burrow() {
             phase = 2;
         } else {
             phase = 1;
-            requested_action = 0xD;
+            requested_action = 13;
             set_indexed_flags(0, 0x0A000000);
             set_actor_flags(0x04000000);
             play_dig_sound();
@@ -808,20 +811,20 @@ void TObjEneMerillLia::update_burrow() {
         }
         break;
     case 2:
-        mode = 0xC;
+        mode = 12;
         requested_action = 1;
         break;
     }
     update_collisions();
     update_enemy_collision_flags();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneMerillLia::search_target() {
     TObjPlayer *p;
     s32 floor;
     targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
-    if (targetId < 0x1000) {
+    if (targetId < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(targetId);
         if (p != NULL) {
             s32 player_floor;
@@ -862,7 +865,7 @@ void TObjEneMerillLia::update_fade_in() {
 }
 
 void TObjEneMerillLia::start_kafun_attack() {
-    mode = 0xA;
+    mode = 10;
     phase = 0;
     set_actor_flags(0x200000);
     clear_actor_flags(0x04040000);
@@ -878,7 +881,7 @@ void TObjEneMerillLia::start_retreat() {
 }
 
 void TObjEneMerillLia::start_burrow() {
-    mode = 0xB;
+    mode = 11;
     phase = 0;
     target = NULL;
     clear_player_status_flag(0, 0x0A000000);
@@ -991,11 +994,11 @@ void TObjEneMerillLia::select_subtype() {
     switch (subtype) {
     case 1:
         variant = 1;
-        set_param(0x35);
+        set_param(53);
         break;
     default:
         variant = 0;
-        set_param(0x34);
+        set_param(52);
         break;
     }
 }
@@ -1008,11 +1011,11 @@ s32 TObjEneMerillLia::get_clamped_level() {
         if (v < 0) {
             v = 0;
         } else if (game_difficulty_selection == 3) {
-            if (v > 0x1d) {
-                v = 0x1d;
+            if (v > 29) {
+                v = 29;
             }
-        } else if (v > 0xe) {
-            v = 0xe;
+        } else if (v > 14) {
+            v = 14;
         }
     }
     return v;
@@ -1030,8 +1033,8 @@ void TObjEneMerillLia::spawn_death_effect() {
     rotate_vector_by_matrix(0, &stack, &stack);
     pop_matrix();
     vec3_add_to(&stack, &position);
-    ::spawn_ground_effect(&stack, 0x23);
-    spawn_dead_spot_kind1_scale7_5(&stack, 0xF);
+    ::spawn_ground_effect(&stack, 35);
+    spawn_dead_spot_kind1_scale7_5(&stack, 15);
 }
 
 void TObjEneMerillLia::play_dig_sound() {
@@ -1066,12 +1069,12 @@ void TObjEneMerillLia::spawn_ground_effect() {
     pos.y += 15.0f;
     hit = csnVectorUnder(&pos, ground_candidates.groups, 5);
     if ((hit != NULL) && (hit->hit_mask & 4)) {
-        if (((s32)((f32)actor_frame_tick * (3.0517578125e-05f * (f32)rand())) % 5) == 0) {
-            particle = spawn_particle_effect(&hit->contact[2].point, 0x49);
+        if (((s32)((f32)actor_frame_tick * ((1.0f / 32768.0f) * (f32)rand())) % 5) == 0) {
+            particle = spawn_particle_effect(&hit->contact[2].point, 73);
             if (particle != NULL) {
                 attach_particle_model(particle, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
             }
-            spawn_particle_effect(&hit->contact[2].point, 0xA4);
+            spawn_particle_effect(&hit->contact[2].point, 164);
         }
         if (is_passing_frame(7.0f) || is_passing_frame(22.0f)) {
             play_ground_landing_sound(&position);

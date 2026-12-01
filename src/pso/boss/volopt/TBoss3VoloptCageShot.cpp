@@ -24,6 +24,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/math/AngleUnits.h"
 
 static const Vec volopt_shot_forward = {0.0f, 0.0f, 0.0f};
 
@@ -71,7 +72,7 @@ void TBoss3VoloptCageShot::run_task() {
     VecCopy(&prev_position, &position);
     vec3_add_to(&position, &velocity);
     direction_to_rotation_yx(&velocity, &rotation.y, &rotation.z);
-    rotation.z -= 0x4000;
+    rotation.z -= ANGLE_DEGREES(90);
     if (trail != NULL) {
         trail->set_position(&position);
         trail->set_direction(&rotation);
@@ -113,8 +114,8 @@ TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 targe
     VecCopy(&position, pos);
     target_id = target;
     rotation.x = 0;
-    trail = spawn_particle_effect_with_rotation(&position, &rotation, 0x11C, 2);
-    glow = spawn_particle_effect_with_rotation(&position, &rotation, 0x11D, 2);
+    trail = spawn_particle_effect_with_rotation(&position, &rotation, 284, 2);
+    glow = spawn_particle_effect_with_rotation(&position, &rotation, 285, 2);
     push_matrix_from(identity_matrix);
     {
         Vec dir = volopt_shot_forward;

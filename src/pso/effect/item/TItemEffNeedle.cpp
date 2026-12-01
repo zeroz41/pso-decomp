@@ -16,6 +16,8 @@
 #include "pso/system/vector.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TItemEffNeedleBase::class_name = "TItemEffNeedleBase";
 const char *TItemEffNeedle::class_name = "TItemEffNeedle";
@@ -82,7 +84,7 @@ void TItemEffNeedleBase::render() {
 }
 
 void spawn_target_needle(TObject *parent, TItemEquipBase *weapon, u16 target_id, s32 body_index) {
-    if (target_id != 0xFFFF && weapon != NULL) {
+    if (target_id != NO_ENTITY_ID && weapon != NULL) {
         TItemEffNeedle *needle = new TItemEffNeedle(parent, weapon, target_id, body_index);
         if (needle != NULL) {
             needle->model = weapon->second_model;
@@ -98,9 +100,9 @@ void create_needle_effect(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (needle != NULL) {
         needle->model = item->get_item_model();
         needle->texlist = item->get_texlist();
-        needle->rotation[0] += 0x8000;
+        needle->rotation[0] += ANGLE_DEGREES(180);
     }
-    create_timed_particle_emitter(&hit->target->bodies[hit->body].center, 0x180, 0, 60);
+    create_timed_particle_emitter(&hit->target->bodies[hit->body].center, 384, 0, 60);
 }
 
 TItemEffNeedle::TItemEffNeedle(TObject *parent, TItem *item, u16 target_id, s32 body_index)
@@ -145,10 +147,10 @@ void create_needle_pos_effect(s32 item_id, const Vec *pos, Vec *dir) {
     if (needle != NULL) {
         needle->model = item->get_item_model();
         needle->texlist = item->get_texlist();
-        needle->rotation[0] += 0x8000;
+        needle->rotation[0] += ANGLE_DEGREES(180);
     }
     Vec at = *pos;
-    create_timed_particle_emitter(&at, 0x180, 0, 60);
+    create_timed_particle_emitter(&at, 384, 0, 60);
 }
 
 #pragma fp_contract on
@@ -159,9 +161,9 @@ TItemEffNeedlePos::TItemEffNeedlePos(TObject *parent, TItem *item, const Vec *po
     position.x += (1.0f / 32768.0f) * rand();
     position.y += (1.0f / 32768.0f) * rand();
     position.z += (1.0f / 32768.0f) * rand();
-    rotation[1] = 10430.38043493439 * atan2_float(dir->x, dir->z);
+    rotation[1] = RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z);
     if (0.0f != dir->y) {
-        rotation[0] = 10430.38043493439 * atan2_float(dir->y, newton_sqrtf(dir->x * dir->x + dir->z * dir->z));
+        rotation[0] = RADIANS_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->x * dir->x + dir->z * dir->z));
         rotation[2] = 0;
     } else {
         rotation[2] = 0;

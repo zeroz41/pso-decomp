@@ -29,6 +29,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/ChunkModelDraw.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/math/AngleUnits.h"
 
 void TObjEneGyaranzo::run_miss_reaction() {  }
 void TObjEneGyaranzo::run_move_action() {  }
@@ -77,7 +78,7 @@ void TObjEneGyaranzoMine::explode() {
     check_object_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & 0x180000) {
-        for (i = 0; i < 0x10; i++) {
+        for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {
                 break;
@@ -89,7 +90,7 @@ void TObjEneGyaranzoMine::explode() {
             }
         }
     }
-    spawn_particle_effect(&position, 0xFB);
+    spawn_particle_effect(&position, 251);
     play_sound_effect(remap_area_sound_id(0x4003A80C, 0x19), &position, 0, 0);
     queue_destruction();
 }
@@ -125,7 +126,7 @@ void TObjEneGyaranzoMine::run_task() {
             rotate_vector_by_matrix(0, &velocity, &velocity);
             pop_matrix();
             pitch = 0;
-            spawn_particle_effect(&position, 0xF3);
+            spawn_particle_effect(&position, 243);
             state = 1;
         }
         break;
@@ -161,7 +162,7 @@ void TObjEneGyaranzoMine::run_task() {
     }
     VecCopy(&probe_position, &position);
     probe_position.y += 5.0f;
-    if (timer >= 0x96) {
+    if (timer >= 150) {
         explode();
     }
 }
@@ -184,8 +185,8 @@ TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s
     room = owner->room;
     owner_id = owner->get_entity_id();
     pad_B8 = 0;
-    yaw = angle + 0x8000;
-    pitch = -0x4000;
+    yaw = angle + ANGLE_DEGREES(180);
+    pitch = -ANGLE_DEGREES(90);
     state = 0;
     timer = 0;
     push_matrix_from(identity_matrix);

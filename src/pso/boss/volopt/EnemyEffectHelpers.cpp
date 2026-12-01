@@ -116,7 +116,7 @@ void play_area_se_with_particle(Vec *position) {
     }
     VecCopy(&v, position);
     v.y += 30.0f;
-    spawn_particle_effect(&v, 0xE6);
+    spawn_particle_effect(&v, 230);
 }
 
 void play_appear_effects(Vec *position) {
@@ -174,21 +174,21 @@ void play_area_sound_effect(Vec *position) {
 void spawn_particles_at(Vec *position) {
     Vec pos;
     VecCopy(&pos, position);
-    create_timed_particle_emitter(position, 0xEA, 0xA, 0x1E);
+    create_timed_particle_emitter(position, 234, 10, 30);
     pos.y += 30.0f;
-    spawn_particle_effect(&pos, 0xE9);
+    spawn_particle_effect(&pos, 233);
 }
 
 void create_dead_spot(Vec *pos, s32 duration, f32 radius) {
-    new TDeadSpotEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, 0xF8, 0, duration), radius);
+    new TDeadSpotEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
 }
 
 void spawn_effect_f8(Vec *pos, s32 duration) {
-    create_timed_particle_emitter(pos, 0xF8, 0, duration);
+    create_timed_particle_emitter(pos, 248, 0, duration);
 }
 
 void create_dead_spot_e4(Vec *pos, s32 duration, f32 radius) {
-    create_dead_spot(pos, 0xE4, duration, radius);
+    create_dead_spot(pos, 228, duration, radius);
 }
 
 void create_dead_spot(Vec *pos, s32 particle, s32 duration, f32 radius) {
@@ -208,14 +208,14 @@ void spawn_ground_effect(const Vec *pos, s32 duration) {
     Vec ground;
 
     TObjBoss2Tunnel::adjust_to_ground(pos, &ground);
-    create_timed_particle_emitter(&ground, 0xE5, 0, duration);
+    create_timed_particle_emitter(&ground, 229, 0, duration);
 }
 
 void spawn_effect_at_ground(const Vec *pos, s32 duration) {
     Vec ground;
 
     TObjBoss2Tunnel::adjust_to_ground(pos, &ground);
-    create_timed_particle_emitter(&ground, 0xE4, 0, duration);
+    create_timed_particle_emitter(&ground, 228, 0, duration);
 }
 
 // Dead-stripped from the DOL: the selector-0 corner dead spots come in the same

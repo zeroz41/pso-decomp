@@ -20,6 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma readonly_strings on
 
@@ -45,7 +46,7 @@ TBoss7LaserImpact::~TBoss7LaserImpact() {
 
 void TBoss7LaserImpact::run_task() {
     s32 i;
-    hit_body.radius += 2e+01f;
+    hit_body.radius += 20.0f;
     reset_global_table();
     collect_player_body_contacts(&hit_set);
     for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
@@ -53,7 +54,7 @@ void TBoss7LaserImpact::run_task() {
         static_cast<TBoss7DeRolLeC *>(m_up)->emit_hit_effect(&hit->target->position);
     }
     reset_global_table();
-    if (6e+01f < hit_body.radius) {
+    if (60.0f < hit_body.radius) {
         queue_destruction();
     }
 }
@@ -62,14 +63,14 @@ void TBoss7LaserImpact::render() {  }
 
 TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TObject(parent) {
     m_name = TBoss7LaserPtcl::class_name;
-    travel_distance = (f32) 8e+01f;
+    travel_distance = 80.0f;
     yaw = 0;
     state = 0;
     VecCopy(&position, origin);
     VecCopy(&direction, target);
     update_position();
-    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 0x204, 0x40);
-    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 0x205, 0x40);
+    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 516, 0x40);
+    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 517, 0x40);
 }
 
 TBoss7LaserPtcl::~TBoss7LaserPtcl() {
@@ -94,7 +95,7 @@ void TBoss7LaserPtcl::run_task() {
         }
     }
     if (state == 1) {
-        travel_distance += 3e+01f;
+        travel_distance += 30.0f;
         update_position();
         VecCopy(&step, &displacement);
         VecCopy(&point, &position);
@@ -102,14 +103,14 @@ void TBoss7LaserPtcl::run_task() {
         step.x *= 8.0f;
         step.y *= 8.0f;
         step.z *= 8.0f;
-        angles.y = (s32)(10430.38043493439 * atan2_float(step.x, step.z));
+        angles.y = (s32)(RADIANS_TO_ANGLE * atan2_float(step.x, step.z));
         direction_to_rotation_xz((u8 *)&step, &angles.x, &angles.z);
         for (n = (s32)travel_distance / 8; n != 0; n--) {
-            create_oneshot_particle_emitter(&point, &angles, 0x206, 0x40);
-            create_oneshot_particle_emitter(&point, &angles, 0x207, 0x40);
+            create_oneshot_particle_emitter(&point, &angles, 518, 0x40);
+            create_oneshot_particle_emitter(&point, &angles, 519, 0x40);
             vec3_add_to(&point, &step);
         }
-        if (5e+02f <= travel_distance) {
+        if (500.0f <= travel_distance) {
             state = 2;
             destroy_particles();
         }
@@ -149,9 +150,9 @@ void TBoss7LaserPtcl::init_laser() {
     subtract_vector(&direction, &position);
     normalize_vector_xz(&direction);
     direction.y = 0.0f;
-    yaw = (s32)(10430.38043493439 * atan2_float(direction.x, direction.z));
-    spawn_particle_effect_with_flags(&position, 0x20A, 0x40);
-    particles[0] = spawn_continuous_particle_effect_with_flags(&position, 0x177, 0x40);
+    yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(direction.x, direction.z));
+    spawn_particle_effect_with_flags(&position, 522, 0x40);
+    particles[0] = spawn_continuous_particle_effect_with_flags(&position, 375, 0x40);
     state = 1;
 }
 

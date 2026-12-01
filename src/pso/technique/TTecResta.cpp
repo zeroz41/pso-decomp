@@ -20,6 +20,9 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -39,7 +42,7 @@ void TTecReverser::apply_to_target(TObjChara *target) {
     hit.kind = 8;
     hit.power = params.power;
     target->receive_direct_attack(source, hit, 0, -1, -1);
-    new TDelayedSoundEffect(&target->position, 0x2D, 0x4002AD13, tl_07);
+    new TDelayedSoundEffect(&target->position, 45, 0x4002AD13, tl_07);
 }
 
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
@@ -130,23 +133,23 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
     if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 6);
     }
-    player->receive_direct_attack(source, hit, 0, 0xF, -1);
+    player->receive_direct_attack(source, hit, 0, TECHNIQUE_RESTA, -1);
     if (source->get_entity_id() == player->get_entity_id()) {
         if (show_effects != 0) {
             new TTecRestaEff(&player->body_center, source, tl_07);
         }
     } else if (show_effects != 0) {
-        TParticleCtrl *e = spawn_particle_effect_with_flags(&player->body_center, 0x1F6, 0x10);
+        TParticleCtrl *e = spawn_particle_effect_with_flags(&player->body_center, 502, 0x10);
         if (e != NULL) {
             e->set_owner_id(player->get_entity_id());
         }
-        e = spawn_particle_effect_with_flags(&player->body_center, 0x1F7, 0x10);
+        e = spawn_particle_effect_with_flags(&player->body_center, 503, 0x10);
         if (e != NULL) {
             e->set_owner_id(player->get_entity_id());
         }
     }
     if (show_effects != 0) {
-        new TDelayedSoundEffect(&player->body_center, 0x14, 0x4002A80F, tl_07);
+        new TDelayedSoundEffect(&player->body_center, 20, 0x4002A80F, tl_07);
     }
 }
 #pragma pop
@@ -166,11 +169,11 @@ TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject
     s32 i;
     RecoveryEffectRow *row;
     m_timer = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_emitters); i++) {
         m_emitters[i] = 0;
     }
     m_owner = owner;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(resta_self_recovery_effect_table); i++) {
         VecCopy(&v, pos);
         row = &resta_self_recovery_effect_table[i];
         if (row->flags & 1) {
@@ -200,20 +203,20 @@ void TTecRestaEff::run_task() {
 
 void TTecResta::init_parameters() {
     TechniqueParams *res;
-    res = calc_technique_parameters(0xF, level, 0xFFFF);
+    res = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID);
     params.copy(res);
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power *= technique_scale_table[15].power;
+        params.power *= technique_scale_table[TECHNIQUE_RESTA].power;
     }
 }
 
 f32 TTecResta::calc_heal_amount(s32 level) {
     f32 amount;
-    amount = calc_technique_parameters(0xF, level, 0xFFFF)->power;
+    amount = calc_technique_parameters(TECHNIQUE_RESTA, level, NO_ENTITY_ID)->power;
     amount = amount + (f32)(level * 5);
     if (is_technique_ready()) {
-        amount *= technique_scale_table[15].power;
+        amount *= technique_scale_table[TECHNIQUE_RESTA].power;
     }
     return amount;
 }

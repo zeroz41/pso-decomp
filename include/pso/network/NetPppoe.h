@@ -5,8 +5,8 @@
 
 /* The names a PPPoE discovery asks for (AC-Name and Service-Name tags); empty strings accept any. */
 typedef struct PppoeNames {
-    u8 name[0x100];
-    u8 service[0x100];
+    u8 name[256];
+    u8 service[256];
 } PppoeNames;
 
 // --- C functions defined in NetPppoe.c (the PPPoE discovery client) ---

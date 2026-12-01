@@ -24,6 +24,7 @@
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/math/AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 
@@ -122,7 +123,7 @@ void TItemWeaponSBerillsHands::transform_model_node() {
     if (charge_ticks == 0) {
         player_list = get_model_node_counter();
         begin_particle_tev();
-        load_projection_tex(182.04445f * (f32)(sway_offset + player_list * 3));
+        load_projection_tex(DEGREES_TO_ANGLE * (f32)(sway_offset + player_list * 3));
     }
 }
 
@@ -135,7 +136,7 @@ void TItemWeaponSBerillsHands::update_weapon() {
             }
         }
     } else {
-        sway_angle += 0xB6;
+        sway_angle += ANGLE_DEGREES(1);
         sway_offset = 182.0f * sin_table_lookup(sway_angle);
     }
 }
@@ -144,7 +145,7 @@ void TItemWeaponSBerillsHands::draw_held_model() {
     NJS_OBJECT *model = item_model;
     draw_weapon_model();
     item_model = second_model;
-    draw_weapon_at_joint(0x23);
+    draw_weapon_at_joint(35);
     item_model = model;
 }
 

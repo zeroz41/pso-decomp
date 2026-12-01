@@ -47,6 +47,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_bigbeam.gj";
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_citybeam.gj";
@@ -268,7 +269,7 @@ void TObjCityDoor_Guild::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(get_city_common_model(0x15), get_city_common_motion(0xC), frame);
+        draw_ginja_model_with_motion(get_city_common_model(21), get_city_common_motion(12), frame);
         pop_matrix();
     }
 }
@@ -365,7 +366,7 @@ void TObjCityDoor_Med::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         translate_matrix(0, 0.0f, 0.0f, -80.0f);
-        draw_ginja_model_with_motion(get_city_common_model(0x14), get_city_common_motion(0xB), frame);
+        draw_ginja_model_with_motion(get_city_common_model(20), get_city_common_motion(11), frame);
         pop_matrix();
     }
 }
@@ -452,13 +453,13 @@ void TObjCityDoor_Lobby::build_door_collision_triangles() {
     zero = 0.0f;
     t = collision_faces;
     three = 3.0f;
-    for (m = 0; m < 8; m++, t++) {
+    for (m = 0; m < ARRAY_COUNT(collision_faces); m++, t++) {
         f32 dz;
         f32 dx;
         sum.x = zero;
         sum.y = zero;
         sum.z = zero;
-        for (k = 0; k < 3; k++) {
+        for (k = 0; k < ARRAY_COUNT(t->vertex); k++) {
             vec3_add_to(&sum, &collision_vertices[t->vertex[k]]);
         }
         sum.x /= three;
@@ -491,7 +492,7 @@ void TObjCityDoor_Lobby::draw_door() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_object(get_city_common_model(0xE));
+        draw_ginja_object(get_city_common_model(14));
         pop_matrix();
     }
 }

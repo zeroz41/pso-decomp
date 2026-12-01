@@ -47,7 +47,7 @@ typedef struct EthFrameSlot {
     s16 socket;                 /* 0x04: EthSocket index */
     s16 link;                   /* 0x06 */
     s16 len;                    /* 0x08 */
-    u8 frame[0x5EE];            /* 0x0A: the Ethernet header, then the payload */
+    u8 frame[1518];             /* 0x0A: the Ethernet header, then the payload */
 } EthFrameSlot;
 
 typedef struct EthernetState {

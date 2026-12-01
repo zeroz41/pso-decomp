@@ -7,13 +7,14 @@
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <stdlib.h>
+#include "pso/math/AngleUnits.h"
 
 void TBoss3VoloptParticleSpray::run_task() {
     pending += rate;
     while (pending >= 1.0f) {
-        s32 angle = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
+        s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         Vec at = pos;
-        f32 distance = spread * (3.0517578e-05f * (f32)rand());
+        f32 distance = spread * ((1.0f / 32768.0f) * (f32)rand());
         at.x += distance * cos_table_lookup(angle);
         at.z += distance * sin_table_lookup(angle);
         spawn_directional_particle(&at, &rotation, effect_id);

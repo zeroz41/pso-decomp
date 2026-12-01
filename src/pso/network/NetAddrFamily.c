@@ -178,20 +178,20 @@ s16 AT_IP_GetMssFromDstSrc(NetworkAddress *remote, NetworkAddress *local) {
             return -6;
         }
         mtu = get_ipv4_interface_mtu(rt4->iface);
-        if (mtu < 0x28) {
+        if (mtu < 40) {
             return -6;
         }
-        return mtu - 0x28;
+        return mtu - 40;
     case 6:
         rt = NetIPv6LookupRoute(remote->address, local->address);
         if (rt == NULL) {
             return -6;
         }
         mtu = get_iface_mtu(rt->iface);
-        if (mtu < 0x3C) {
+        if (mtu < 60) {
             return -6;
         }
-        return mtu - 0x3C;
+        return mtu - 60;
     case 0:
     default:
         return -2;

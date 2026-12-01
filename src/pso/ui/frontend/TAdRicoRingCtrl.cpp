@@ -16,6 +16,8 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/DebugFont.h"
 #include "pso/render/ProjectedStripDraw.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 BmlResource *TAdRicoRing::resource_bundle;
 f32 rico_ring_quad_x_min;
@@ -88,11 +90,11 @@ TAdRicoRing::TAdRicoRing(TObject *parent) : TObject(parent) {
     angles[1] = 0;
     angles[0] = 0;
     target_scale = 0.0f;
-    angular_velocity = 0x5B0;
+    angular_velocity = ANGLE_DEGREES(8);
     flags.set(4);
     switch (get_video_standard()) {
-    case 0: angular_acceleration = 0x12; break;
-    case 1: angular_acceleration = 0x15; break;
+    case 0: angular_acceleration = 18; break;
+    case 1: angular_acceleration = 21; break;
     }
 }
 
@@ -120,12 +122,12 @@ void TAdRicoRing::run_task() {
     angles[1] += angular_velocity;
     if (flags.test_flags_any(4)) {
         angular_velocity += angular_acceleration;
-        if (angular_velocity >= 0xCCC) {
+        if (angular_velocity >= ANGLE_DEGREES(18)) {
             flags.clear(4);
         }
     } else {
         angular_velocity -= angular_acceleration;
-        if (angular_velocity <= 0x5B0) {
+        if (angular_velocity <= ANGLE_DEGREES(8)) {
             flags.set(4);
         }
     }
@@ -297,7 +299,7 @@ void TAdRicoRingCtrl::render() {
         NJS_POINT2COL args = { rico_ring_fade_positions, rico_ring_fade_colors, NULL, 4 };
         u32 cnt = (u32)(255.0f * t);
         s32 i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(rico_ring_fade_colors); i++) {
             rico_ring_fade_colors[i].color = cnt;
         }
         draw_polygon_2d(&args, 4, 6, -2.0f);

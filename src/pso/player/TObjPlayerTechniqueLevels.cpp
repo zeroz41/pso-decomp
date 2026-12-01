@@ -3,6 +3,7 @@
 #include "pso/player/PhotonBlastGauge.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerClassTechniques.h"
+#include "pso/technique/TechniqueId.h"
 
 u8 PlayerTechniqueState::clamp_to_max(u8 level, u8 max) {
     u8 clamped;
@@ -36,14 +37,14 @@ s32 PlayerTechniqueState::is_valid_technique_id(s16 technique) {
     s32 valid;
 
     valid = 0;
-    if ((technique >= 0) && (technique < 0x13)) {
+    if ((technique >= 0) && (technique < TECHNIQUE_COUNT)) {
         valid = 1;
     }
     return (u8)((u8)valid);
 }
 
 s32 is_valid_technique_slot(u8 slot) {
-    return (u8)((u8)(slot <= 0xFU));
+    return (u8)((u8)(slot <= 15U));
 }
 
 s32 PlayerTechniqueState::check_technique_level(s16 technique, u8 level) {

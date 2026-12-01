@@ -18,7 +18,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/math/MatrixTransforms.h"
 
-static const s32 gryphon_shockwave_particle_ids[3] = {0x208, 0x20A, 0x20B};
+static const s32 gryphon_shockwave_particle_ids[3] = {520, 522, 523};
 const char *TBoss5GryphonShockWave::class_name = "TBoss5GryphonShockWave";
 
 extern "C" {

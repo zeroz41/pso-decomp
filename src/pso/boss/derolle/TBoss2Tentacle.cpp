@@ -24,6 +24,8 @@
 #include "pso/math/MatrixTransforms.h"
 #include "pso/render/DebugFont.h"
 #include "pso/boss/derolle/RandomAngle.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 static const int boss2_tentacle_rest_angles[] = {-2048, 2048, -4864, 4864};
 static const s32 boss2_tentacle_angle_limit_table[] = {4096, -4096, 6144, -6144};
@@ -117,7 +119,7 @@ void TBoss2Tentacle::run_task() {
         break;
     case 1:
         advance_motion_position();
-        pitch = approach_angle_limited(pitch, 0x4000, 0x280);
+        pitch = approach_angle_limited(pitch, ANGLE_DEGREES(90), 0x280);
         break;
     case 2:
         yaw = approach_angle_limited(yaw, 0, 0x80);
@@ -138,7 +140,7 @@ void TBoss2Tentacle::run_task() {
         VecCopy(&v, &target);
         subtract_vector(&v, &position);
         len = normalize_vector_xz(&v);
-        yaw = (s32)(10430.38043493439 * atan2_float(v.x, v.z)) + 0x8000;
+        yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180);
         VecCopy(&pos, &target);
         switch (attack_phase) {
         case 0: {
@@ -152,7 +154,7 @@ void TBoss2Tentacle::run_task() {
             for (i = 2; i < 12; i++) {
                 segment_pos[i].x = segment_scale * TBoss2Tentacle::segment_points[i].x;
             }
-            segment_ang[2] = 0x4000;
+            segment_ang[2] = ANGLE_DEGREES(90);
             break;
         }
         case 1:
@@ -256,7 +258,7 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         dy = y - py;
         px = x;
         py = y;
-        ang = (s32)(10430.38043493439 * atan2_float(dy, dx));
+        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dy, dx));
         segment_ang[j - 1] = ang - prev;
         prev = ang;
         segment_pos[j].x = newton_sqrtf(dy * dy + dx * dx);
@@ -294,7 +296,7 @@ s32 TBoss2Tentacle::is_turning_to_rest() { return state == 4; }
 
 void TBoss2Tentacle::enter_drop_back() {
     yaw = 0;
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
 }
 
 void TBoss2Tentacle::reset() {
@@ -310,13 +312,13 @@ void TBoss2Tentacle::reset() {
 
 void TBoss2Tentacle::init_motion_from_table() {
     yaw = boss2_tentacle_rest_angles[index];
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
     attack_phase = 0;
 }
 
 void TBoss2Tentacle::enter_turn_to_rest() {
     yaw = 0;
-    pitch = 0x4000;
+    pitch = ANGLE_DEGREES(90);
 }
 
 void TBoss2Tentacle::enter_raise() {
@@ -338,7 +340,7 @@ void TBoss2Tentacle::request_sway() { next_state = 0; }
 
 void TBoss2Tentacle::reset_segment_points() {
     s32 i;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
         segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
     }
@@ -352,8 +354,8 @@ void TBoss2Tentacle::speed_up_sway() {
 void TBoss2Tentacle::drop_back() { request_drop_back(); }
 
 void TBoss2Tentacle::start_attack_at_target(const Vec *target_pos, s32 hold_time) {
-    if ((hold_time <= 0) || (hold_time >= 0x258)) {
-        hold_time = 0x78;
+    if ((hold_time <= 0) || (hold_time >= 600)) {
+        hold_time = 120;
     }
     this->hold_time = hold_time;
     VecCopy(&target, target_pos);
@@ -372,20 +374,20 @@ TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     state = 0;
     next_state = 0;
     attack_phase = 0;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
         segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
     }
-    frame = (TBoss2Tentacle::motion_data->nbFrame - 1) * (3.0517578125e-05f * (f32)rand());
+    frame = (TBoss2Tentacle::motion_data->nbFrame - 1) * ((1.0f / 32768.0f) * (f32)rand());
     frame_speed = 0.8f;
     yaw = 0;
     pitch = 0;
-    sway_speed = 0x5EF;
+    sway_speed = 1519;
     sway_phase = random_angle();
     reach = 0.0f;
     bend = 0.0f;
     timer = 0;
-    hold_time = 0x78;
+    hold_time = 120;
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;
@@ -416,7 +418,7 @@ void TBoss2Tentacle::load_shared_model() {
     copy_model_node(dst, src);
     dst->sibling = dst + 1;
     copy_model_node(&dst[1], src->sibling);
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(tentacle_model_nodes); i++) {
         tentacle_model_nodes[i].evalflags &= ~3;
         TBoss2Tentacle::segment_points[i].x = (f64)tentacle_model_nodes[i].pos[0];
         TBoss2Tentacle::segment_points[i].y = tentacle_model_nodes[i].pos[1];

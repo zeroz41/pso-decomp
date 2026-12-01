@@ -62,6 +62,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma defer_codegen on
@@ -127,7 +128,7 @@ void load_boss_warp_resources() {
     s32 area;
     BmlResource *resource;
     area = get_current_floor_area();
-    if (area >= 8 && area <= 0xA) {
+    if (area >= AREA_RUINS1 && area <= AREA_RUINS3) {
         resource = new BmlResource(5, &bm_obj_warpboss_ancient_resource_descriptor, 0, 0, NULL);
         boss_warp_resource_bundle = resource;
         boss_warp_base_model = get_bml_model(resource, 0);
@@ -212,7 +213,7 @@ TObjWarpBoss::TObjWarpBoss(TObject *parent, ObjectSetData *set_data) : TObjAreaW
         field_collider->queue_destruction();
         field_collider = NULL;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         player_in_range[i] = 0;
     }
 }
@@ -244,7 +245,7 @@ void TObjWarpBoss::run_task() {
 }
 
 void TObjWarpBoss::render() {
-    if (dest_floor == 0xE) {
+    if (dest_floor == 14) {
         if (xz_distance_squared(&camera_ctrl_instance->pos, &position) > 160000.0f) {
             return;
         }
@@ -316,7 +317,7 @@ void TObjWarpBoss::update_warp_dialogs() {
       yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
       if (yes_no_window != 0)
       {
-        yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(0x41), get_window_layout_position(0x36), 368.0f);
+        yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65), get_window_layout_position(54), 368.0f);
         yes_no_window->set_menu_selected_index(1);
         yes_no_window->set_choice_menu_flag70_bit10();
         TWindowCtrl::begin_client_keyboard_hold(local_client_id);
@@ -328,11 +329,11 @@ void TObjWarpBoss::update_warp_dialogs() {
     case 1:
       if (yes_no_window == 0)
     {
-      i = 0x36;
+      i = 54;
       yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
       if (yes_no_window != 0)
       {
-        initialize_option_dialog(yes_no_window, TWindowSubStatusDisp::get_message_10(0x42), get_window_layout_position(i), 368.0f);
+        initialize_option_dialog(yes_no_window, TWindowSubStatusDisp::get_message_10(66), get_window_layout_position(i), 368.0f);
       }
     }
       break;
@@ -341,7 +342,7 @@ void TObjWarpBoss::update_warp_dialogs() {
   {
     pos[0] = 229.0f;
     pos[1] = 104.0f;
-    player_list_window = create_check_box_window_for_local_client(get_window_layout_position(0x34), pos);
+    player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
     if (player_list_window != 0)
     {
       player_list_window->disable_input();
@@ -399,7 +400,7 @@ void TObjWarpBoss::update_warp_occupants() {
             player_count++;
         }
     }
-    for (i = player_count; i < 4; i++) {
+    for (i = player_count; i < ARRAY_COUNT(player_names); i++) {
         player_names[i][0] = 0;
     }
     if (old != player_count && player_list_window != NULL) {
@@ -507,7 +508,7 @@ void TObjWarpBoss::update_warp_state() {
     case 2:
         break;
     case 0:
-        warp_countdown = 0x12C;
+        warp_countdown = 300;
         play_sound_effect(0x40003205, &position, 0, 0);
         state_step = 1;
         model = warp_boss_model;
@@ -545,7 +546,7 @@ void TObjWarpBoss::update_state() {
 
     switch (state_step) {
     case 0:
-        state_timer = 0x96;
+        state_timer = 150;
         state_step = 1;
         state_flags |= 1;
         model = warp_boss_model;
@@ -583,9 +584,9 @@ void TObjWarpBoss::warp_boss_handle_window() {
     case 1:
         if (find_local_boss_warp_player(this, warp_range) != NULL) {
             if (menu_window == NULL) {
-                menu_window = create_window_menu_default(get_window_layout_position(0x35), 7);
+                menu_window = create_window_menu_default(get_window_layout_position(53), 7);
                 if (menu_window != NULL) {
-                    menu_window->add_text_entry(TWindowSubStatusDisp::get_message_10(0x40), 0, 0, -1);
+                    menu_window->add_text_entry(TWindowSubStatusDisp::get_message_10(64), 0, 0, -1);
                     menu_window->disable_input();
                     menu_window->calc_window_size();
                     menu_window->align_menu_entry_positions();
@@ -642,7 +643,7 @@ void TObjWarpBoss::warp_player(s32 local_client_id) {
     if (player != NULL) {
         send_impose_hold(player, -1);
         obj_set_flag_20000(player);
-        warp_effect_timer = 0x12C;
+        warp_effect_timer = 300;
     }
 }
 
@@ -796,7 +797,7 @@ TObjWarpBossMulti::TObjWarpBossMulti(TObject *parent, ObjectSetData *set_data) :
         party_check = NULL;
     }
     warp_range = 19.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         player_in_range[i] = 0;
     }
 }
@@ -810,7 +811,7 @@ void TObjWarpBossMulti::run_task() {
     TObjPlayer *pl;
     f32 r;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_in_range); i++) {
         pl = player_slot_table[i];
         if (pl != NULL && pl->is_locally_controlled()) {
             if (pl->get_floor() == get_current_floor()) {
@@ -853,7 +854,7 @@ void TObjWarpBossMulti::run_task() {
 }
 
 void TObjWarpBossMulti::render() {
-    if ((s32) dest_floor == 0xE) {
+    if ((s32) dest_floor == 14) {
         if (xz_distance_squared(&camera_ctrl_instance->pos, &position) > 160000.0f) {
             return;
         }

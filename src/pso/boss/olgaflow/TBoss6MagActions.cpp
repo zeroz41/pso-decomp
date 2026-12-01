@@ -9,7 +9,7 @@ void TBoss6Mag::update_revival() {
         fade = 0.0f;
     }
     action_timer = (action_timer + 1);
-    if (action_timer >= 0x5A) {
+    if (action_timer >= 90) {
         revive();
         if (chase_target.on_shoulder != 0) {
             set_action(1);
@@ -19,7 +19,7 @@ void TBoss6Mag::update_revival() {
     }
 }
 
-void TBoss6Mag::act_revival() { action_timer = 0; play_sound_effect(438292, &position, 0, 0); destroy_part_object(0); }
+void TBoss6Mag::act_revival() { action_timer = 0; play_sound_effect(0x6B014, &position, 0, 0); destroy_part_object(0); }
 
 void TBoss6Mag::update_dead() {
     fade += 1.0f / 30.0f;
@@ -46,7 +46,7 @@ void TBoss6Mag::update_shoot() {
 }
 
 void TBoss6Mag::act_shoot() {
-    action_timer = 0x25;
+    action_timer = 37;
     switch (mines_spawned) {
     case 0:
         spawn_mag_mines();

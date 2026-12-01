@@ -32,6 +32,8 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/CameraCapture.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 
@@ -89,7 +91,7 @@ TObjLiveCameraCtrl::TObjLiveCameraCtrl(TObject *parent) : TObject(parent) {
     shot = SHOT_NONE;
     shot_frames = 0;
     enabled = 1;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     orbit_angle = 0;
     orbit_speed = 0;
     height_offset = 0.0f;
@@ -171,7 +173,7 @@ void TObjLiveCameraCtrl::update_live_camera() {
             target.x = -5.0f * sin_table_lookup(orbit_angle) + player->position.x;
             target.y = 19.8f + player->position.y;
             target.z = -5.0f * cos_table_lookup(orbit_angle) + player->position.z;
-            turn_orbit_toward(player->rotation.y - 0x8000);
+            turn_orbit_toward(player->rotation.y - ANGLE_DEGREES(180));
             return;
         }
         break;
@@ -184,7 +186,7 @@ void TObjLiveCameraCtrl::update_live_camera() {
             target.x = -120.0f * sin_table_lookup(orbit_angle) + enemy->position.x;
             target.y = 20.0f + enemy->position.y;
             target.z = -120.0f * cos_table_lookup(orbit_angle) + enemy->position.z;
-            turn_orbit_toward(enemy->rotation.y - 0x8000);
+            turn_orbit_toward(enemy->rotation.y - ANGLE_DEGREES(180));
             return;
         }
         break;
@@ -235,7 +237,7 @@ void TObjLiveCameraCtrl::choose_next_camera_shot() {
         target_id = get_player_target();
         subject = get_player_by_client_id(target_id);
         if (subject != NULL) {
-            orbit_angle = subject->rotation.y - 0x8000;
+            orbit_angle = subject->rotation.y - ANGLE_DEGREES(180);
         }
         break;
     case SHOT_BEHIND_BOSS:
@@ -243,7 +245,7 @@ void TObjLiveCameraCtrl::choose_next_camera_shot() {
         target_id = get_boss_target();
         subject = (TObjBase *)get_enemy_entity(target_id);
         if (subject != NULL) {
-            orbit_angle = subject->rotation.y - 0x8000;
+            orbit_angle = subject->rotation.y - ANGLE_DEGREES(180);
         }
         break;
     case SHOT_ARENA:
@@ -265,11 +267,11 @@ void TObjLiveCameraCtrl::turn_orbit_toward(int angle) {
     f32 diff = angle_diff_s16(orbit_angle, angle);
     s32 wanted = (diff *= 0.05f);
     s32 step;
-    if (wanted < -0x280) {
-        step = -0x280;
+    if (wanted < -640) {
+        step = -640;
     } else {
-        step = 0x280;
-        if (wanted < 0x280) {
+        step = 640;
+        if (wanted < 640) {
             step = wanted;
         }
     }
@@ -349,11 +351,11 @@ void TObjLiveMonitor::choose_next_screen() {
     if (this->screen_timer >= 0) {
         if (--this->screen_timer <= 0) {
             if (is_split_screen()) {
-                this->screen = (u32)(3.0f * (3.0517578e-05f * (f32)rand()) + 1.0f);
+                this->screen = (u32)(3.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f);
             } else {
-                this->screen = (u32)(5.0f * (3.0517578e-05f * (f32)rand()));
+                this->screen = (u32)(5.0f * ((1.0f / 32768.0f) * (f32)rand()));
             }
-            r = 3.0517578e-05f * (f32)rand();
+            r = (1.0f / 32768.0f) * (f32)rand();
             this->screen_timer = (s32)(300.0f * r + 300.0f);
         }
     }

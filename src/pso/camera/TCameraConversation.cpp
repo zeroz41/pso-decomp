@@ -18,6 +18,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 const NpcCameraDestination fixed_npc_camera_destination_table[20] = {
     {-158.0f, 15.0f, 269.0f, -165.0f, 19.0f, 287.0f},
@@ -76,7 +77,7 @@ void TCameraFixed::apply_camera_params(s32) {
         position.x = params->position.x;
         position.y = params->position.y;
         position.z = params->position.z;
-        fov = (s32)(182.04445f * (f32)params->fov);
+        fov = (s32)(DEGREES_TO_ANGLE * (f32)params->fov);
         eye_rate = params->eye_rate;
     }
 }

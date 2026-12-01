@@ -16,7 +16,7 @@
  * it (0x0E) and the payload (0x14). */
 typedef union PppoeFrame {
     EthernetFrameHeader ethernet;
-    u8 bytes[0x5EA];
+    u8 bytes[1514];
 } PppoeFrame;
 
 struct PppoeSlot {
@@ -40,7 +40,7 @@ struct PppoeSlot {
     PppoeNames names;
     PppoeFrame frame;
     u16 frame_len;
-    u8 rx_frame[0x5EA];
+    u8 rx_frame[1514];
     u16 rx_frame_len;
     u8 padE12[0xE14 - 0xE12];
 };
@@ -84,10 +84,10 @@ s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void 
   NetMemcpy(p + 2, &x, 2);
   l = len;
   NetMemcpy(p + 4, &l, 2);
-  r = ((u32) len) + 0x14;
-  if (r < 0x3C)
+  r = ((u32) len) + 20;
+  if (r < 60)
   {
-    r = 0x3C;
+    r = 60;
   }
   return r;
 }
@@ -228,7 +228,7 @@ s16 pppoe_send_discovery(PppoeSlot *e) {
             n = -1;
             goto out;
         }
-        p = e->frame.bytes + 0x14;
+        p = e->frame.bytes + 20;
         n = put_end_of_list3(&p);
         if (n >= 0) {
             src = e->ac_mac;
@@ -253,7 +253,7 @@ s16 pppoe_build_padr_tags(PppoeSlot *e) {
     u8 *p;
     s16 n;
     s16 total;
-    p = e->frame.bytes + 0x14;
+    p = e->frame.bytes + 20;
     n = put_service_name(&p, e);
     if (n < 0) {
         return -1;
@@ -286,7 +286,7 @@ s16 pppoe_build_padi_tags(PppoeSlot *self) {
     s16 n;
     s16 r;
 
-    p = self->frame.bytes + 0x14;
+    p = self->frame.bytes + 20;
     w[6] = 0x101;
     NetMemcpy(p, &w[6], 2);
     p += 2;
@@ -318,7 +318,7 @@ s16 pppoe_build_padi_tags(PppoeSlot *self) {
     p += 2;
     w[1] = 0;
     NetMemcpy(p, &w[1], 2);
-    return r + 0x10;
+    return r + 16;
 }
 #pragma pop
 
@@ -362,7 +362,7 @@ static inline s16 build_padt(PppoeSlot *e) {
     u8 *payload;
     u8 *p;
     s16 n;
-    payload = e->frame.bytes + 0x14;
+    payload = e->frame.bytes + 20;
     p = payload;
     n = write_empty_tlv_header(&p, e);
     if (n < 0) {
@@ -394,7 +394,7 @@ void pppoe_process_slot(PppoeSlot *self) {
             if (r >= 0) {
                 u16 h;
                 if (self->reused) {
-                    p = self->frame.bytes + 0x14;
+                    p = self->frame.bytes + 20;
                     q = 0xC021;
                     NetMemcpy(p, &q, 2);
                     p[2] = 5;
@@ -422,7 +422,7 @@ void pppoe_process_slot(PppoeSlot *self) {
                 post_send_message(self->frame.bytes, h);
                 self->state = 1;
                 get_time_ms(&self->last);
-                self->timeout = 0xbb8;
+                self->timeout = 3000;
                 self->retries = 2;
                 return;
             }
@@ -483,7 +483,7 @@ static inline void detach_unless_free(PppoeSlot *e) {
 // PPPoE discovery receive: PADO (7) / PADS (0x65) / PADT (0xA7) by the code byte of the header.
 s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
     s16 ret = -1;
-    u8 *base = frame + 0xe;
+    u8 *base = frame + 14;
     u8 *sub = base + 6;
     s32 pad[2];
     u8 cmd;
@@ -744,7 +744,7 @@ PppoeSlot *find_pppoe_slot_by_session_id(u8 *frame, u16 frame_len) {
     u16 id;
     PppoeSlot *ret;
     s16 i;
-    if (frame_len < 0x14U) {
+    if (frame_len < 20U) {
         return NULL;
     }
     NetMemcpy(&id, frame + 0x10, 2);
@@ -814,8 +814,8 @@ s16 pppoe_recv_packet(void *buf, u16 bufLen, u16 *outLen) {
         ret = handle_pppoe_discovery_frame(pkt, id);
     } else {
         ret = 0;
-        NetMemcpy(&len, pkt + 0x12, 2);
-        src = pkt + 0x14;
+        NetMemcpy(&len, pkt + 18, 2);
+        src = pkt + 20;
         if (buf != NULL && len <= bufLen) {
             e = find_pppoe_slot_by_session_id(pkt, id);
             if (e != NULL && e->state == 4) {
@@ -855,7 +855,7 @@ s16 pppoe_send_session_frame(s16 slot, u8 *frame, u16 len) {
     if (e->state != 4) {
         return -1;
     }
-    hdr = frame + 0xE;
+    hdr = frame + 14;
     version = 0x11;
     NetMemcpy(hdr, &version, 1);
     code = 0;
@@ -870,9 +870,9 @@ s16 pppoe_send_session_frame(s16 slot, u8 *frame, u16 len) {
     NetMemcpy(frame, dst, 6);
     NetMemcpy(frame + 6, src, 6);
     NetMemcpy(frame + 0xC, &type, 2);
-    e->frame_len = len + 0x14;
-    if (e->frame_len < 0x3C) {
-        e->frame_len = 0x3C;
+    e->frame_len = len + 20;
+    if (e->frame_len < 60) {
+        e->frame_len = 60;
     }
     frame_len = e->frame_len;
     return post_send_message(frame, frame_len);

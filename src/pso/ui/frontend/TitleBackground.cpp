@@ -4,6 +4,7 @@
 #include "pso/ui/window/ScreenQuadDraw.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/TextureState.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern TitleBackgroundTile title_background_tiles[8];
@@ -18,7 +19,7 @@ void draw_title_background_quads(NJS_TEXLIST *texture_list, s32 tex_base, s32 co
 
     begin_screen_draw(mode);
     set_texture_list(texture_list);
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(title_background_tiles); i++) {
         set_draw_texture_and_color(tex_base + title_background_tiles[i].tex, color);
         q[0] = s_offset_x0 + (f32)title_background_tiles[i].x;
         q[1] = s_offset_y0 + (f32)title_background_tiles[i].y;

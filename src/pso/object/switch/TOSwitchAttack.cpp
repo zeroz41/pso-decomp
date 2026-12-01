@@ -42,14 +42,14 @@ void TOSwitchAttack::run_task() {
         return;
     }
     ok = 1;
-    if (stop_switch <= 0x100 && is_current_floor_switch_set(stop_switch) == 1) {
+    if (stop_switch <= 256 && is_current_floor_switch_set(stop_switch) == 1) {
         ok = 0;
         trigger_state = 0;
     }
     if (ok != 1) {
         return;
     }
-    if (trigger_switch > 0x100) {
+    if (trigger_switch > 256) {
         return;
     }
     r = is_current_floor_switch_set(trigger_switch);
@@ -88,8 +88,8 @@ void TOSwitchAttack::run_task() {
         }
         switch (effect_type) {
         case 0:
-            spawn_particle_effect_with_flags(&position, 0x45, 0x40);
-            spawn_particle_effect_with_flags(&position, 0x189, 0x40);
+            spawn_particle_effect_with_flags(&position, 69, 0x40);
+            spawn_particle_effect_with_flags(&position, 393, 0x40);
             TCameraCtrl::set_shake_preset(2);
             play_sound_effect(0x4001C112, &position, 0, 0);
             break;
@@ -100,9 +100,9 @@ void TOSwitchAttack::run_task() {
             if (effect_timer == 0) {
                 Vec v = position;
                 v.y += 10.0f;
-                spawn_particle_effect_with_flags(&v, 0x1A6, 0x40);
-                spawn_particle_effect_with_flags(&v, 0x1A7, 0x40);
-                effect_timer = 0x3C;
+                spawn_particle_effect_with_flags(&v, 422, 0x40);
+                spawn_particle_effect_with_flags(&v, 423, 0x40);
+                effect_timer = 60;
             }
             break;
         case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:

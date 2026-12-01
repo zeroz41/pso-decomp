@@ -18,7 +18,7 @@ public:
     s32 age;          // frames since the goal was created
     s32 goal_frames;  // frames since the current goal was scored; times the celebration effects
     s32 lifetime;     // run_task destroys the goal when age reaches it
-    s32 flap_angle;   // opening angle of the two flaps, 0 to 0x4000
+    s32 flap_angle;   // opening angle of the two flaps, 0 to 90 degrees
     s32 active;       // set while the sync goal flags report a goal here
     s32 three_point;  // a three-point goal
 };

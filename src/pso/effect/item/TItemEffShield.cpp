@@ -13,6 +13,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 #include "types.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TItemEffShield::class_name = "TItemEffShield";
 // Per shield item index (0x53 on, every 8 indices): whether its particle is a
@@ -26,7 +28,7 @@ const s32 shield_particle_ids[8] = { -1, 446, 447, 145, 32, 416, 417, 177 };
 TItemEffShield::~TItemEffShield() {}
 
 void TItemProShield::create_shield_effect(TObject *parent, u16 client, ShieldEffectEntry *entry) {
-    if (parent != NULL && client != 0xFFFF && entry != NULL) {
+    if (parent != NULL && client != NO_ENTITY_ID && entry != NULL) {
         new TItemEffShield(parent, client, entry);
     }
 }
@@ -37,7 +39,7 @@ TItemEffShield::TItemEffShield(TObject *parent, u16 client_id, ShieldEffectEntry
     this->client_id = client_id;
     timer = 0;
     burst = 0;
-    node = 0x24;
+    node = 36;
     disallow_rendering();
 }
 
@@ -77,7 +79,7 @@ void TItemEffShield::run_task() {
 
 void TItemEffShield::spawn_recipe_particles() {
     s32 i;
-    for (i = 0; i != 8; i++) {
+    for (i = 0; i != ARRAY_COUNT(entry->particle_ids); i++) {
         s32 id = entry->particle_ids[i];
         if (id != -1) {
             create_oneshot_particle_emitter(&position, (Angle3 *)&rotation_x, id, 4);
@@ -111,12 +113,12 @@ void TItemEffShieldAura::run_task() {
     }
     player = get_player_by_client_id(client_id);
     if (player != NULL) {
-        player->get_anim_node_position(0x24, &position);
+        player->get_anim_node_position(36, &position);
         current_floor = get_current_floor();
         if (current_floor != floor) {
             floor = current_floor;
             if (is_current_area_item_enabled() && current_floor == player->get_floor()) {
-                particle = create_particle_emitter(&position, 0x101);
+                particle = create_particle_emitter(&position, 257);
             } else {
                 particle = NULL;
             }
@@ -124,7 +126,7 @@ void TItemEffShieldAura::run_task() {
         item = player->get_equipped_weapon();
         if (particle != NULL) {
             s32 hidden = 0;
-            if (item != NULL && item->get_item_group() == 0x1A) {
+            if (item != NULL && item->get_item_group() == 26) {
                 hidden = 1;
             }
             if (hidden != 0) {
@@ -141,8 +143,8 @@ void TItemEffShieldAura::run_task() {
 
 TItemEffShieldPulse::TItemEffShieldPulse(TObject *parent, u16 client_id, u8 item_index) : TObject(parent) {
     timer = 0;
-    particle_id = shield_particle_ids[(item_index - 0x53) % 8];
-    oneshot = shield_particle_oneshot[(item_index - 0x53) % 8];
+    particle_id = shield_particle_ids[(item_index - 83) % ARRAY_COUNT(shield_particle_ids)];
+    oneshot = shield_particle_oneshot[(item_index - 83) % ARRAY_COUNT(shield_particle_oneshot)];
     this->client_id = client_id;
     this->item_index = item_index;
     item_generation = get_item_system_generation();
@@ -168,7 +170,7 @@ void TItemEffShieldPulse::run_task() {
             if (player != NULL) {
                 if (is_item_area_enabled(player->get_area()) == 1) {
                     if (oneshot == 0) {
-                        create_timed_particle_emitter(&player->body_center, particle_id, 0, 0xA);
+                        create_timed_particle_emitter(&player->body_center, particle_id, 0, 10);
                     } else {
                         spawn_particle_effect(&player->body_center, particle_id);
                     }

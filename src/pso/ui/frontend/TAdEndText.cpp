@@ -59,7 +59,7 @@ void TAdEndText::draw_end_font_text(s32 col, char *str, f32 x, f32 y, f32 depth)
     f32 v_end;
     u8 u;
 
-    cur_row = 0xFE;
+    cur_row = 254;
     set_default_alpha_blend();
     begin_screen_draw(1);
     set_texlist(loaded_font_texture_list);
@@ -153,19 +153,19 @@ void TAdEndText::render() {
             col = ((u32)((alpha_max * (fade_bottom - y)) / fade_top) << 24) | 0xFF0000 | 0xFFFF;
         }
         switch ((s8)credit_script_lines[i][0]) {
-        case 0x23:
+        case '#':
             if (col != 0xFFFFFF) {
                 draw_end_font_text(col, credit_script_lines[i], m_line_pos[i].x, y, text_depth);
             }
             break;
-        case 0x21:
+        case '!':
             set_texture_list(loaded_font_texture_list);
             begin_screen_draw(1);
             set_draw_texture_and_color(3, -1);
             draw_textured_quad_at_depth(&m_adx_logo.x0, text_depth);
             end_screen_draw();
             break;
-        case 0x40:
+        case '@':
             set_texture_list(loaded_font_texture_list);
             begin_screen_draw(1);
             set_draw_texture_and_color(4, -1);
@@ -193,11 +193,11 @@ void TAdEndText::run_task() {
     m_line_pos[0].y = scroll_start_y - (one / (font_heights[m_size_index] / font_heights[0])) * ((m_height / scroll_height_scale) * (m_scroll / scroll_time_scale));
     for (i = 0; i < count; i++) {
         switch ((s8)credit_script_lines[i][0]) {
-        case 0x23:
+        case '#':
             m_line_pos[i].x = text_x;
             m_line_pos[i + 1].y = glyph_size + m_line_pos[i].y;
             break;
-        case 0x21:
+        case '!':
             m_line_pos[i].x = logo_x;
             m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
             m_adx_logo.x0 = m_line_pos[i].x;
@@ -205,7 +205,7 @@ void TAdEndText::run_task() {
             m_adx_logo.x1 = logo_size + m_adx_logo.x0;
             m_adx_logo.y1 = logo_size + m_adx_logo.y0;
             break;
-        case 0x40:
+        case '@':
             m_line_pos[i].x = logo_x;
             m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
             m_sofdec_logo.x0 = m_line_pos[i].x;
@@ -252,16 +252,16 @@ TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
     m_sofdec_logo.v1 = one;
     m_line_count = 0;
     m_height = zero;
-    while (((char)(c = ((u8 **)credit_script_lines)[m_line_count][0])) != 0x2A) {
+    while (((char)(c = ((u8 **)credit_script_lines)[m_line_count][0])) != '*') {
         switch ((s8)c) {
-        case 0x23:
+        case '#':
         case 0:
             m_height = m_height + glyph_size;
             break;
-        case 0x21:
+        case '!':
             m_height = m_height + logo_size;
             break;
-        case 0x40:
+        case '@':
             m_height = m_height + logo_size;
             break;
         default:

@@ -100,9 +100,9 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
     r = create_window_menu_default(&pos.p[menu], n);
     for (i = 0; i < n; i++) {
         if (is_mode_entry_enabled(menu, i)) {
-            r->add_text_entry(get_localized_text_entry(0x18, i + b.v[menu]), 6, i + a.v[menu]);
+            r->add_text_entry(get_localized_text_entry(24, i + b.v[menu]), 6, i + a.v[menu]);
         } else {
-            add_gray_text_entry(r, (const char *)(get_localized_text_entry(0x18, i + b.v[menu])), 6, i + a.v[menu]);
+            add_gray_text_entry(r, (const char *)(get_localized_text_entry(24, i + b.v[menu])), 6, i + a.v[menu]);
         }
         r->update_layout_height(206.0f);
         r->set_selected_index(a.v[menu]);
@@ -195,7 +195,7 @@ void TAdMultiSelGameModeGC::run_state_2() {
 void TAdMultiSelGameModeGC::run_state_1() {
     selection = cursor->selection_index();
     if (prev_selection != selection) {
-        guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x18, selection)));
+        guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(24, selection)));
     }
     if (menu != NULL) {
         menu->queue_destruction();
@@ -285,12 +285,12 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
     new TAdRayGC(this);
-    new TAdTitleGC(this, 0xE);
+    new TAdTitleGC(this, 14);
     new TAdTitleTexGC(this);
-    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[0], 0x10);
-    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[1], 0x11);
-    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[2], 0x8);
-    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[3], 0xF);
+    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[0], 16);
+    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[1], 17);
+    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[2], 8);
+    new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[3], 15);
     {
         s32 max = get_max_difficulty_for_party_level();
         game_difficulty_selection = (game_difficulty_selection <= max) ? game_difficulty_selection : 0;
@@ -312,7 +312,7 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     }
     cursor->set_selection_index(selection);
     guide = new TAdGuideTxtGC(this);
-    create_draw_line_ctrl(this, 0x10, 0.0f);
+    create_draw_line_ctrl(this, 16, 0.0f);
 }
 #pragma pool_data reset
 

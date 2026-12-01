@@ -42,6 +42,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 BmlResource *trap_ancient01_bml_resource;
@@ -105,13 +107,13 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     }
     payload.kind = set_params[1];
     dist = 15.0f;
-    player = 0xFFFF;
+    player = NO_ENTITY_ID;
     init_collision_body_parts(this, trap_ancient01_collision_body, 1);
     refresh_collision_body_centers();
     actorFlags |= 0x60040000;
     get_or_assign_entity_id(0);
     this->register_object_by_id();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
 }
@@ -166,9 +168,9 @@ void TOTrapAncient01::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         if (check_demo_mode() != 1 && scale.y <= 0.0f) {
-            v.x = 0.1f * (3.0517578125e-05f * (f32)rand()) - 0.05f;
+            v.x = 0.1f * ((1.0f / 32768.0f) * (f32)rand()) - 0.05f;
             v.y = 0.0f;
-            v.z = 0.1f * (3.0517578125e-05f * (f32)rand()) - 0.05f;
+            v.z = 0.1f * ((1.0f / 32768.0f) * (f32)rand()) - 0.05f;
             post_translate_matrix(&v.x);
         }
         set_texture_list(texlist);
@@ -230,10 +232,10 @@ void TOTrapAncient01::update_springing() {
         clear_player_status_flag(0, 0x08001F04);
         set_indexed_flags(0, 0x8003);
         clear_actor_flags(0x40000);
-        spawn_particle_effect(&position, 0x8F);
-        spawn_particle_effect(&position, 0x8F);
+        spawn_particle_effect(&position, 143);
+        spawn_particle_effect(&position, 143);
         this->player = find_nearest_visible_player(this, NULL, range);
-        if (this->player != 0xFFFF) {
+        if (this->player != NO_ENTITY_ID) {
             player = get_player_by_client_id(this->player);
             target = player;
             if (target != NULL) {
@@ -245,7 +247,7 @@ void TOTrapAncient01::update_springing() {
                         obj_set_flag_20000(player);
                     }
                 } else {
-                    this->player = 0xFFFF;
+                    this->player = NO_ENTITY_ID;
                     target = NULL;
                 }
             }
@@ -344,22 +346,22 @@ void TOTrapAncient01::play_sounds() {
     const TObjChipParams chip0 = {
         0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
         {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 0), get_bml_texlist(trap_ancient01_bml_resource, 0), 22,
+        get_bml_model(trap_ancient01_bml_resource, 0), get_bml_texlist(trap_ancient01_bml_resource, 0), 0x16,
     };
     const TObjChipParams chip1 = {
         0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
         {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 1), get_bml_texlist(trap_ancient01_bml_resource, 1), 22,
+        get_bml_model(trap_ancient01_bml_resource, 1), get_bml_texlist(trap_ancient01_bml_resource, 1), 0x16,
     };
     const TObjChipParams chip2 = {
         0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
         {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 2), get_bml_texlist(trap_ancient01_bml_resource, 2), 22,
+        get_bml_model(trap_ancient01_bml_resource, 2), get_bml_texlist(trap_ancient01_bml_resource, 2), 0x16,
     };
     new TObjChip(tl_06, &chip0);
     new TObjChip(tl_06, &chip1);
     new TObjChip(tl_06, &chip2);
-    TParticleCtrl *particle = spawn_particle_effect(&position, 0x8B);
+    TParticleCtrl *particle = spawn_particle_effect(&position, 139);
     if (particle != NULL) {
         particle->set_scale(1.25f, 1.25f);
     }

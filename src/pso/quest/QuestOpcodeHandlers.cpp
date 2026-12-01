@@ -163,6 +163,9 @@
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoorBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01, 0x52802, 0x53703, 0x53704, 0x53705,
@@ -1082,7 +1085,7 @@ void parse_message_tag() {
     u32 i;
     s32 idx;
     s8 c;
-    for (i = 0; i < 0x40 && !is_message_source_exhausted(); i++) {
+    for (i = 0; i < ARRAY_COUNT(buf) && !is_message_source_exhausted(); i++) {
         c = TLobby::read_byte_advance();
         switch (c) {
         case 0x3E:
@@ -1099,7 +1102,7 @@ void parse_message_tag() {
                 TLobby::append_color_code(idx);
                 return;
             }
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < ARRAY_COUNT(tbl.e); i++) {
                 if (strcmp(tbl.e[i].name, buf) == 0) {
                     tbl.e[i].fn();
                 }
@@ -1175,7 +1178,7 @@ s32 parse_f_index(const char *a0) {
 
     index = -1;
     sscanf(a0, "f%d", &index);
-    if ((index < 0x100) && (index >= 0)) {
+    if ((index < 256) && (index >= 0)) {
         return index;
     }
     return -1;
@@ -1187,7 +1190,7 @@ s32 parse_r_index(const char *text) {
 
     index = -1;
     sscanf(text, "r%d", &index);
-    if ((index < 0x100) && (index >= 0)) {
+    if ((index < 256) && (index >= 0)) {
         return index;
     }
     return -1;
@@ -1196,13 +1199,13 @@ s32 parse_r_index(const char *text) {
 s8 *quest_script_read_ptr;
 
 void append_challenge_title(void) {
-    char buf[0x40];
+    char buf[64];
     if (is_split_screen() == 1) {
         sprintf(buf, "%s", get_active_challenge_title());
     } else {
         sprintf(buf, "%s", decode_active_challenge_title());
     }
-    buf[0x3F] = 0;
+    buf[63] = 0;
     append_string(buf);
 }
 
@@ -1419,8 +1422,8 @@ void qst_op_scroll_text() {
     }
     pos.x = x;
     pos.y = y;
-    size.x = 8.0f + (f32)(cols * 0x12);
-    size.y = (20.0f + (f32)(rows * 0x14)) - 2.0f;
+    size.x = 8.0f + (f32)(cols * 18);
+    size.y = (20.0f + (f32)(rows * 20)) - 2.0f;
     win = open_message_scroll_window(&pos, &size, &qst_registers[msg].i);
     win->set_frame_mode(frame_mode);
     dispatch_message_window_text(win, text, 0x13);
@@ -1483,7 +1486,7 @@ void qst_op_chat_bubble(void) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL) {
             win = player->get_entity_id();
-            if (win < 0x4000) {
+            if (win < FIRST_OBJECT_ID) {
                 v = get_npc_object_number(static_cast<TObjNpcBase *>(player));
             } else {
                 v = get_field_d4(player);
@@ -1512,8 +1515,8 @@ void qst_op_chat_box() {
     }
     pos.x = x;
     pos.y = y;
-    size.x = 8.0f + (f32)(cols * 0x12);
-    size.y = (20.0f + (f32)(rows * 0x14)) - 2.0f;
+    size.x = 8.0f + (f32)(cols * 18);
+    size.y = (20.0f + (f32)(rows * 20)) - 2.0f;
     qst_message_window = create_quest_message_window_at(&pos, &size);
     qst_message_window->set_frame_mode(frame_mode);
     dispatch_message_window_text(qst_message_window, text, 3);
@@ -1589,7 +1592,7 @@ void qst_op_write_counter() {
     s32 idx = qst_args[0].i;
     s32 val = qst_args[1].i;
     CharacterSaveRecord *record = get_character_save_record(0xFFFFU);
-    if (record != NULL && idx >= 0 && idx < 0x10) {
+    if (record != NULL && idx >= 0 && idx < ARRAY_COUNT(record->quest_counters)) {
         record->quest_counters[idx] = val;
     }
 }
@@ -1599,7 +1602,7 @@ void qst_op_read_counter(void) {
     u8 dest_reg = (u8)qst_args[1].i;
     CharacterSaveRecord *record = get_character_save_record(0xFFFFU);
     if (record != NULL) {
-        if (counter_index >= 0 && counter_index < 0x10) {
+        if (counter_index >= 0 && counter_index < ARRAY_COUNT(record->quest_counters)) {
             qst_registers[dest_reg].i = record->quest_counters[counter_index];
         }
     } else {
@@ -1889,7 +1892,7 @@ void qst_op_get_total_deaths() {
 void qst_op_atan2_int(void) {
     u8 dest_reg;
     dest_reg = (u8) qst_args[0].i;
-    qst_registers[dest_reg].i = (s32) (10430.38043493439 * atan2_float(qst_args[1].f, qst_args[2].f));
+    qst_registers[dest_reg].i = (s32) (RADIANS_TO_ANGLE * atan2_float(qst_args[1].f, qst_args[2].f));
 }
 
 void qst_op_tan() {
@@ -2239,7 +2242,7 @@ void qst_op_close_chat_bubble(s32 reg) {
 
 void qst_op_set_screen_bw() { set_screen_bw(); }
 
-void qst_op_set_motion_blur() { set_camera_capture_overlay_alpha(143); }
+void qst_op_set_motion_blur() { set_camera_capture_overlay_alpha(0x8F); }
 
 void qst_op_restore_tp(s32 reg) {
     apply_player_slot_status(qst_registers[(u8)reg].i, 0xB);
@@ -2357,7 +2360,7 @@ void qst_op_start_or_update_gba_joyboot(s32 idx) {
     *(StartOrUpdateGbaJoybootTable *)tbl = lobby_index_identity_table_a;
     update_gba_joyboot_transfer();
     n = get_gba_download_state();
-    if (n >= 0 && n < 5) {
+    if (n >= 0 && n < ARRAY_COUNT(tbl)) {
         qst_registers[(u8)idx].i = tbl[n];
     } else {
         qst_registers[(u8)idx].i = 2;
@@ -2443,7 +2446,7 @@ void qst_op_check_for_hacking(u8 out) {
     TObjPlayer *player;
     qst_registers[out].i = 0;
     p = (u32 *)0x8C007220;
-    for (i = 0; i < 0xC0U; i++) {
+    for (i = 0; i < 192U; i++) {
         if (*p++ != 0) {
             qst_registers[out].i |= 1;
         }
@@ -2530,7 +2533,7 @@ void qst_op_is_there_grave_message(s32 reg) {
     CharacterSaveRecord *record;
     record = get_character_save_record(0xFFFFU);
     if (record != NULL) {
-        if (strncmp(record->challenge.tombstone.unit_name, "", 0x20) == 0) {
+        if (strncmp(record->challenge.tombstone.unit_name, "", sizeof(record->challenge.tombstone.unit_name)) == 0) {
             qst_registers[(u8)reg].i = 0;
             return;
         }
@@ -2549,7 +2552,7 @@ void qst_op_vol_opt_is_dead(s32 reg) {
 }
 
 void qst_op_ba_death_tech_level_up(void) {
-    if ((u32)qst_args[0].i <= 0x1DU) {
+    if ((u32)qst_args[0].i <= 29U) {
         battle_rules.death_tech_level_up = (s16) (u32)qst_args[0].i;
     }
 }
@@ -2599,7 +2602,7 @@ void qst_op_set_chat_callback_no_filter(u8 i) {
 void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && idx >= 0 && idx < 0xFD) {
+    if (w != NULL && idx >= 0 && idx < 253) {  // room for the 4-byte access in event_flags[256]
         move_data(((&w->event_flags[idx])), (&qst_flag_buf), 4);
     }
 }
@@ -2714,7 +2717,7 @@ void qst_op_get_random(s32 regs, s32 dst) {
   s32 span;
   min_value = qst_registers[(u8)regs].i;
   span = qst_registers[(u8)(regs + 1)].i;
-  value = (s32) (((f32) span) * (3.0517578125e-05f * ((f32) rand())));
+  value = (s32) (((f32) span) * ((1.0f / 32768.0f) * ((f32) rand())));
   if (value < min_value)
   {
     value = min_value;
@@ -2736,7 +2739,7 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
-        if (i >= 0 && i < 0xFD) {
+        if (i >= 0 && i < 253) {  // room for the 4-byte access in event_flags[256]
             memcpy(&v, &w->event_flags[i], 4);
             qst_registers[a1].i = v;
         }
@@ -2889,20 +2892,20 @@ void qst_op_send_mail(void) {
     u8 i = (u32)qst_args[0].i;
     char *src = qst_args[1].str;
     TChatMessage mail;
-    char buf[0x400];
+    char buf[1024];
     TTokenList *fields;
     fields = new TTokenList(NULL, 0, 0);
-    strncpy(buf, src, 0x3FF);
+    strncpy(buf, src, sizeof(buf) - 1);
     trim_whitespace(buf);
     fields->tokenize_args(buf);
     if (fields->count > 2) {
         delete fields;
     } else {
         mail.tag.m_guildcard_number = qst_registers[i].i;
-        strncpy(mail.name, fields->tokens[0], 0xF);
-        mail.name[0xF] = 0;
-        strncpy(mail.text, fields->tokens[1], 0x1FF);
-        mail.text[0x1FF] = 0;
+        strncpy(mail.name, fields->tokens[0], sizeof(mail.name) - 1);
+        mail.name[sizeof(mail.name) - 1] = 0;
+        strncpy(mail.text, fields->tokens[1], sizeof(mail.text) - 1);
+        mail.text[sizeof(mail.text) - 1] = 0;
         receive_short_mail(mail);
         delete fields;
     }
@@ -2922,7 +2925,7 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             qst_registers[(u8)dst].i = 2;
             return;
         }
-        if (player->test_flag_16()) {
+        if (player->test_action_10()) {
             qst_registers[(u8)dst].i = 3;
             return;
         }
@@ -2942,7 +2945,7 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             qst_registers[(u8)dst].i = 7;
             return;
         }
-        if (player->check_flag_24576()) {
+        if (player->test_action_6000()) {
             qst_registers[(u8)dst].i = 8;
             return;
         }
@@ -2951,15 +2954,15 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             return;
         }
         if (test_player_action_10000(player)) {
-            qst_registers[(u8)dst].i = 0xA;
+            qst_registers[(u8)dst].i = 10;
             return;
         }
         if (player->test_action_40000()) {
-            qst_registers[(u8)dst].i = 0xB;
+            qst_registers[(u8)dst].i = 11;
             return;
         }
         if (player->test_action_80000()) {
-            qst_registers[(u8)dst].i = 0xC;
+            qst_registers[(u8)dst].i = 12;
             return;
         }
         qst_registers[(u8)dst].i = 0;
@@ -2986,7 +2989,7 @@ void qst_op_set_eventflag32() {
     u32 i = (u32)qst_args[0].i;
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && i < 0xFD) {
+    if (w != NULL && i < 253) {  // room for the 4-byte access in event_flags[256]
         move_data(((&w->event_flags[i])), (&v), 4);
     }
 }
@@ -3029,8 +3032,8 @@ void qst_op_get_pl_job(s32 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer, (const char *)(get_class_type_name((int) (player->appearance.classFlags))), 0xF);
-        quest_player_class_name_buffer[0xF] = 0;
+        strncpy(quest_player_class_name_buffer, (const char *)(get_class_type_name((int) (player->appearance.classFlags))), sizeof(quest_player_class_name_buffer) - 1);
+        quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[(u8)reg].i = 1;
         return;
     }
@@ -3041,8 +3044,8 @@ void qst_op_get_pl_name(s32 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)reg].i);
     if (player != NULL) {
-        strncpy(quest_player_name_buffer, player->get_name(), 0xF);
-        quest_player_name_buffer[0xF] = 0;
+        strncpy(quest_player_name_buffer, player->get_name(), sizeof(quest_player_name_buffer) - 1);
+        quest_player_name_buffer[sizeof(quest_player_name_buffer) - 1] = 0;
         qst_registers[(u8)reg].i = 1;
         return;
     }
@@ -3062,7 +3065,7 @@ void qst_op_get_eventflag(s32 index_reg, s32 dst) {
     if (flags != NULL) {
         regs = qst_registers;
         index = regs[(u8)index_reg].i;
-        if (index >= 0 && index < 0x100) {
+        if (index >= 0 && index < ARRAY_COUNT(flags->event_flags)) {
             regs[(u8)dst].i = flags->event_flags[index];
         }
     }
@@ -3183,12 +3186,12 @@ void qst_op_enable_stealth_suit_effect(s32 slot_reg) {
 }
 
 void qst_op_set_cmode_rank_override(void) {
-    char buf[0x200];
+    char buf[512];
     TTokenList *fields;
     s32 arg = (u32)qst_args[0].i;
     char *src = qst_args[1].str;
     fields = new TTokenList(NULL, 0, 0);
-    strncpy(buf, src, 0x1FF);
+    strncpy(buf, src, sizeof(buf) - 1);
     trim_whitespace(buf);
     fields->tokenize_args(buf);
     if (fields->count == 2) {
@@ -3290,7 +3293,7 @@ void qst_op_get_player_proximity(u8 regs, u8 dst) {
     self = get_player_by_client_id(idx);
     if (self != NULL) {
         field = self->get_floor();
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             if (i != idx) {
                 other = get_player_by_client_id(i);
                 if (other != NULL && field == other->get_floor() &&
@@ -3387,7 +3390,7 @@ void qst_op_give_s_rank_weapon() {
 void qst_op_set_score_announce() {
     s32 i;
     s32 v = qst_args[0].i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_event_second_table); i++) {
         if (battle_event_second_table[i] == 0) {
             battle_event_second_table[i] = v;
             return;
@@ -3397,7 +3400,7 @@ void qst_op_set_score_announce() {
 
 void qst_op_clear_score_announce() {
     s32 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_event_second_table); i++) {
         battle_event_second_table[i] = 0;
     }
 }
@@ -3407,7 +3410,7 @@ void qst_op_ba_sonar_count(void) {
 }
 
 void qst_op_ba_enable_sonar() {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.enable_sonar = (s8) enable_sonar_values[(u32)qst_args[0].i];
     }
 }
@@ -3499,7 +3502,7 @@ void qst_op_ba_set_char_level(void) {
 void qst_op_ba_set_max_tech_level() {
     u32 max_level;
     max_level = (u32)qst_args[0].i;
-    if ((max_level != 0xFFU) && (max_level > 0x1DU)) {
+    if ((max_level != 0xFFU) && (max_level > 29U)) {
         max_level = 0U;
     }
     battle_rules.max_tech_level = max_level;
@@ -3508,7 +3511,7 @@ void qst_op_ba_set_max_tech_level() {
 void qst_op_ba_set_lives(void) {
     u32 lives;
     lives = (u32)qst_args[0].i;
-    if (lives > 0x63U) {
+    if (lives > 99U) {
         lives = 0U;
     }
     battle_rules.lives = lives;
@@ -3523,7 +3526,7 @@ void qst_op_ba_hide_target_reticle(void) {
 void qst_op_ba_set_trap_count(s32 reg) {
     s32 slot = qst_registers[(u8)reg++].i;
     s32 value = qst_registers[(u8)reg].i;
-    if (slot >= 0 && slot <= 3) {
+    if (slot >= 0 && slot <= ARRAY_COUNT(trap_count_slots) - 1) {
         battle_rules.trap_counts[trap_count_slots[slot]] = value;
     }
 }
@@ -3671,7 +3674,7 @@ void qst_op_clear_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.unused1 = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3684,7 +3687,7 @@ void qst_op_set_switch_flag_sync() {
     s32 x = qst_args[0].i;
     s32 y = qst_args[1].i;
     pkt.init();
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.unused1 = 0;
     pkt.switch_id = y;
     pkt.floor = x;
@@ -3838,7 +3841,7 @@ void qst_op_ba_start(void) {
 }
 
 void qst_op_ba_teams() {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.is_teams = (s8) teams_values[(u32)qst_args[0].i];
         return;
     }
@@ -3846,7 +3849,7 @@ void qst_op_ba_teams() {
 }
 
 void qst_op_ba_dropwep() {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.drop_weapon = (s8) drop_weapon_values[(u32)qst_args[0].i];
         return;
     }
@@ -3854,7 +3857,7 @@ void qst_op_ba_dropwep() {
 }
 
 void qst_op_ba_set_replace_char() {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.replace_char = (s8) replace_char_values[(u32)qst_args[0].i];
         return;
     }
@@ -3870,7 +3873,7 @@ void qst_op_ba_set_respawn(void) {
 }
 
 void qst_op_ba_set_unused_F817(void) {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.unused_F817 = (s8) unused_F817_values[(u32)qst_args[0].i];
         return;
     }
@@ -3878,7 +3881,7 @@ void qst_op_ba_set_unused_F817(void) {
 }
 
 void qst_op_ba_set_trap_mode(void) {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.trap_mode = (s8) trap_mode_values[(u32)qst_args[0].i];
         return;
     }
@@ -3894,7 +3897,7 @@ void qst_op_ba_set_tool_mode(void) {
 }
 
 void qst_op_ba_set_forbid_mags() {
-    if ((u32)qst_args[0].i <= 0x1U) {
+    if ((u32)qst_args[0].i <= 1U) {
         battle_rules.mag_mode = (s8) mag_mode_values[(u32)qst_args[0].i];
         return;
     }
@@ -3992,7 +3995,7 @@ void qst_op_update_switch_flag(s32 regs) {
     G_SwitchStateChanged_6x05 pkt;
     pkt.init();
     pkt.unused1 = 0;
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.switch_id = qst_registers[(u8)regs++].i;
     pkt.floor = qst_registers[(u8)regs++].i;
     pkt.flags = qst_registers[(u8)regs].i;
@@ -4089,7 +4092,7 @@ void qst_op_set_eventflag2(void) {
     u32 x = (u32)qst_args[0].i;
     u32 y = (u32)qst_args[1].i;
     SystemSaveData *s = TAdSinglePlyChrSelectGC::get_global_state();
-    if (s != 0 && x < 0x100) {
+    if (s != 0 && x < ARRAY_COUNT(s->event_flags)) {
         s->event_flags[x] = y;
     }
 }
@@ -4098,7 +4101,7 @@ void qst_op_set_eventflag(void) {
     u32 x = (u32)qst_args[0].i;
     u32 y = (u32)qst_args[1].i;
     SystemSaveData *s = TAdSinglePlyChrSelectGC::get_global_state();
-    if (s != 0 && x < 0x100) {
+    if (s != 0 && x < ARRAY_COUNT(s->event_flags)) {
         s->event_flags[x] = y;
     }
 }
@@ -4168,10 +4171,10 @@ void qst_op_set_quest_board_handler(void) {
     s32 i = qst_args[0].i;
     s32 v = qst_args[1].i;
     const char *title = qst_args[2].str;
-    if (i <= 5) {
+    if (i <= ARRAY_COUNT(quest_board_handlers) - 1) {
         QuestBoardHandler *e = &quest_board_handlers[i];
         e->label = v;
-        strncpy(e->title, title, 0x20);
+        strncpy(e->title, title, sizeof(e->title));
     }
 }
 
@@ -4258,7 +4261,7 @@ void qst_op_item_delete2(u32 src, u32 dst) {
     TObjPlayer *player;
     TItemList *slot;
     TItem *owner;
-    if ((u8)dst > 0xF4) {
+    if ((u8)dst > 244) {  // dst..dst+11 must be registers
         return;
     }
     player = get_player_by_client_id(local_client_id);
@@ -4301,7 +4304,7 @@ void qst_op_item_delete(u32 src, u32 dst) {
     TObjPlayer *player;
     TItemList *slot;
     TItem *owner;
-    if ((u8)dst > 0xF4) {
+    if ((u8)dst > 244) {  // dst..dst+11 must be registers
         return;
     }
     player = get_player_by_client_id(local_client_id);
@@ -4448,7 +4451,7 @@ void qst_op_pcam_param(u8 regs) {
     b.x = qst_registers[i++].i;
     b.y = qst_registers[i++].i;
     b.z = qst_registers[i].i;
-    request_follow_camera_offsets(&a, &b, 0xFFFF);
+    request_follow_camera_offsets(&a, &b, CAMERA_ALL_VIEWS);
 }
 
 void qst_op_clear_mainwarp_all() { clear_enabled_main_warps(); }
@@ -4493,7 +4496,7 @@ void qst_op_npc_talk_pl(u8 regs) {
     set.position.y = qst_registers[i++].i;
     set.position.z = qst_registers[i++].i;
     set.scale.x = qst_registers[i++].i;
-    set.rotation[1] = 182.04445f * qst_registers[i++].i;
+    set.rotation[1] = DEGREES_TO_ANGLE * qst_registers[i++].i;
     set.set_params[0] = qst_registers[i++].i;
     set.set_params[1] = qst_registers[i++].i;
     set.set_params[2] = qst_registers[i].i;
@@ -4525,12 +4528,12 @@ void qst_op_npc_text() {
 }
 
 void qst_op_nop_A0_debug(void) {
-    char buf[0x200];
+    char buf[512];
     TTokenList *fields;
     const char *s = qst_args[1].str;
     fields = new TTokenList(NULL, 0, 0);
     buf[0x1FF] = 0;
-    strncpy(buf, s, 0x1FF);
+    strncpy(buf, s, sizeof(buf) - 1);
     trim_whitespace(buf);
     fields->parse_csv_line(buf);
     if (fields->count != 2) {
@@ -4722,7 +4725,7 @@ void qst_op_p_setpos(void) {
     pos.x = qst_registers[i++].i;
     pos.y = qst_registers[i++].i;
     pos.z = qst_registers[i++].i;
-    send_6x24_teleport_player(player, &pos, 182.04445f * qst_registers[i].i);
+    send_6x24_teleport_player(player, &pos, DEGREES_TO_ANGLE * qst_registers[i].i);
     obj = get_player_by_client_id(player);
     if (obj != NULL && player == local_client_id) {
         reset_cameras_to_actor(obj, 0);
@@ -4797,7 +4800,7 @@ void qst_op_p_move(u8 regs) {
     pos.x = (f32) qst_registers[i++].i;
     pos.y = (f32) qst_registers[i++].i;
     pos.z = (f32) qst_registers[i++].i;
-    yaw = (s32) (182.04445f * (f32) qst_registers[i++].i);
+    yaw = (s32) (DEGREES_TO_ANGLE * (f32) qst_registers[i++].i);
     id = qst_registers[i++].i;
     send_stop_at_position(id, &pos, yaw);
 }
@@ -5006,7 +5009,7 @@ void qst_op_npc_crp_id(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     leader = qst_registers[i++].i;
     slot = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
@@ -5025,7 +5028,7 @@ void qst_op_npc_crp(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     leader = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     TLobby::free_luker_object();
@@ -5045,7 +5048,7 @@ void qst_op_npc_crptalk_id(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     slot = qst_registers[i++].i;
@@ -5075,7 +5078,7 @@ void qst_op_npc_crptalk(u8 first) {
     pos.x = (f32)qst_registers[i++].i;
     pos.y = (f32)qst_registers[i++].i;
     pos.z = (f32)qst_registers[i++].i;
-    heading = (int)(182.04445f * (f32)qst_registers[i++].i);
+    heading = (int)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     injured = qst_registers[i++].i;
     appearance = qst_registers[i++].i;
     TLobby::free_luker_object();
@@ -5105,7 +5108,7 @@ void qst_op_npc_crppk(u8 regs) {
     v.x = qst_registers[i++].i;
     v.y = qst_registers[i++].i;
     v.z = qst_registers[i++].i;
-    angle = 182.04445f * qst_registers[i++].i;
+    angle = DEGREES_TO_ANGLE * qst_registers[i++].i;
     a = qst_registers[i++].i;
     b = qst_registers[i++].i;
     c = qst_registers[i].i;
@@ -5224,7 +5227,7 @@ void qst_op_mesend(void) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL) {
             f = p->get_entity_id();
-            if (f < 0x4000) {
+            if (f < FIRST_OBJECT_ID) {
                 v = get_npc_object_number(static_cast<TObjNpcBase *>(p));
             } else {
                 v = get_field_d4(p);
@@ -5268,7 +5271,7 @@ void qst_op_disp_msg_qb(void) {
         qst_message_window_qb->close();
         qst_message_window_qb = 0;
     }
-    qst_message_window_qb = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(0x71), &size);
+    qst_message_window_qb = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(113), &size);
     qst_message_window_qb->append_line(text, 3);
     ((TWindowBase *)qst_message_window_qb)->set_depth(50030.0f);
     qst_suspend_reason = QST_WAIT_MESSAGE_QB;
@@ -5308,14 +5311,14 @@ void qst_op_list(void) {
     TTokenList *list;
     u8 idx;
     s32 i;
-    char buf[0x200];
+    char buf[512];
     idx = (u32)qst_args[0].i;
     text = qst_args[1].str;
     list = new TTokenList(NULL, 0, 0);
-    strncpy(buf, text, 0x1FF);
+    strncpy(buf, text, sizeof(buf) - 1);
     trim_whitespace(buf);
     list->tokenize_args(buf);
-    qst_list_window = create_window_menu_default(get_window_layout_position(0x37), list->count);
+    qst_list_window = create_window_menu_default(get_window_layout_position(55), list->count);
     for (i = 0; i < list->count; i++) {
         qst_list_window->add_text_entry(list->tokens[i], 7, i);
     }
@@ -5355,7 +5358,7 @@ void qst_op_message(void) {
             if (actor != NULL) {
                 s32 identity = actor->get_entity_id();
                 s32 entity;
-                if (identity < 0x4000) {
+                if (identity < FIRST_OBJECT_ID) {
                     entity = get_npc_object_number(static_cast<TObjNpcBase *>(actor));
                 } else {
                     entity = get_field_d4(actor);
@@ -5855,7 +5858,7 @@ s32 qst_call_stack[64];
 char quest_player_name_buffer[16];
 char quest_player_class_name_buffer[16];
 BattleRules battle_rules;
-char qst_cstring_buffer[0x404];
+char qst_cstring_buffer[1028];
 
 
 unsigned char read_u8() { return qst_code[qst_pc++]; }
@@ -6058,12 +6061,12 @@ int test_player_action_10000(TObjPlayer *p) {
 s32 TObjPlayer::test_action_8000() {
     return test_action_mask(0x8000);
 }
-int TObjPlayer::check_flag_24576() { return test_action_mask(24576); }
-int test_player_action_400(TObjPlayer *p) { return p->test_action_mask(1024); }
-int test_player_action_200(TObjPlayer *p) { return p->test_action_mask(512); }
-int test_player_action_100(TObjPlayer *p) { return p->test_action_mask(256); }
-int test_player_action_E0(TObjPlayer *p) { return p->test_action_mask(224); }
-int TObjPlayer::test_flag_16() { return test_action_mask(16); }
+int TObjPlayer::test_action_6000() { return test_action_mask(0x6000); }
+int test_player_action_400(TObjPlayer *p) { return p->test_action_mask(0x400); }
+int test_player_action_200(TObjPlayer *p) { return p->test_action_mask(0x200); }
+int test_player_action_100(TObjPlayer *p) { return p->test_action_mask(0x100); }
+int test_player_action_E0(TObjPlayer *p) { return p->test_action_mask(0xE0); }
+int TObjPlayer::test_action_10() { return test_action_mask(0x10); }
 s32 TObjPlayer::test_action_4() { return test_action_mask(4); }
 
 int test_player_action_2(TObjPlayer *p) { return p->test_action_mask(2); }
@@ -6077,7 +6080,7 @@ void TObject::toggle_pause() { m_flags ^= PAUSE_UPDATE; }
 
 void TObjPlayer::set_kill_count(s16 count) { kill_count = count; }
 
-void gba_set_identifiers(int a0, int a1) { gba_identifier_value = a1; gba_identifier_slot_plus_1 = (a0 + 0x1); }
+void gba_set_identifiers(int a0, int a1) { gba_identifier_value = a1; gba_identifier_slot_plus_1 = (a0 + 1); }
 
 int get_gba_download_state(void) {  return gba_download_state; }
 
@@ -6122,7 +6125,7 @@ Vec *copy_position(Vec *dst, const Vec *src) { return VecCopy(dst, src); }
 #pragma fp_contract on
 void BattleMovementParams::bswap() {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(words.integers); i++) {
         bswap_32(&words.floats[i]);
         bswap_32(&words.integers[i]);
     }

@@ -12,6 +12,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -34,7 +35,7 @@ void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
         begin_screen_draw(1);
         bind_title_texture_list();
         c = (s32)(255.0f * (1.0f + -1.0f * t));
-        set_draw_texture_and_color(0xC, 0xFF000000 | (c << 16) | (c << 8) | c);
+        set_draw_texture_and_color(12, 0xFF000000 | (c << 16) | (c << 8) | c);
         q.x0 = 320.0f - 0.5f * (128.0f * (4.2f * t));
         q.y0 = 200.0f - 0.5f * (128.0f * (4.2f * t));
         q.x1 = 320.0f + 0.5f * (128.0f * (4.2f * t));
@@ -111,7 +112,7 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     q.v = 0.0f;
     q.uw = 0.203125f;
     q.vh = 0.203125f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(ring_offsets); i++) {
         pos[0] = ring_center[0] - ring_offsets[i][0] * cos_table_lookup(angle) + ring_offsets[i][1] * sin_table_lookup(angle);
         pos[1] = ring_center[1] + ring_offsets[i][0] * sin_table_lookup(angle) + ring_offsets[i][1] * cos_table_lookup(angle);
         q.z = -1.0f / (2.0f + depth);
@@ -127,7 +128,7 @@ void TTitleBackground::render() {
     if (TMainTask::get_render_pass() != 0) {
         begin_effect_render();
         TCameraCtrl::restore_full_screen_view();
-        render_logo_with_default(get_title_texture_list(), 0xD, -1, -150.0f);
+        render_logo_with_default(get_title_texture_list(), 13, -1, -150.0f);
         draw_title_background_pulse(-140.0f, frame);
         draw_title_background_layer(get_title_texture_list(), 3, -1, -130.0f);
         draw_title_rings(-120.0f, frame);

@@ -10,6 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/HitEligibility.h"
+#include "pso/math/AngleUnits.h"
 
 #pragma push
 #pragma fp_contract on
@@ -28,7 +29,7 @@ void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescrip
         desc->hit_effect = frozen_shooter_freeze_hit;
     }
     desc->hits = hits;
-    desc->spin[0] = 0x4000;
+    desc->spin[0] = ANGLE_DEGREES(90);
     desc->scale = 2.0f;
     desc->particle = particle;
 }
@@ -52,7 +53,7 @@ void TItemWeaponFrozenShooter::emit_marker_effects() {
 // Starts the freeze curse timer on the equip effect objects.
 void TItemWeaponFrozenShooter::on_equipped() {
     if (effect_objects != NULL) {
-        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 0xE10, 0.25f);
+        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 3600, 0.25f);
     }
 }
 
@@ -63,10 +64,10 @@ TItemWeaponFrozenShooter::TItemWeaponFrozenShooter(TObject *parent, u8 *item) : 
     set_weapon_flags(0x22);
     if (get_item_index() == 1) {
         hits = 10;
-        particle = 0x1F5;
+        particle = 501;
     } else {
         hits = 1;
-        particle = 0x95;
+        particle = 149;
     }
     skip_freeze = 0;
 }

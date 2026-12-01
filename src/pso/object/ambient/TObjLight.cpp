@@ -29,6 +29,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 
@@ -76,7 +77,7 @@ void TObjLight::run_task() {
         oscillation = 70.0f * sin_table_lookup(phase);
     }
     push_matrix_from(identity_matrix);
-    rotate_matrix_z(NULL, set_params[2] + (s32)(182.04445f * (f32)oscillation));
+    rotate_matrix_z(NULL, set_params[2] + (s32)(DEGREES_TO_ANGLE * (f32)oscillation));
     rotate_matrix_y(NULL, set_params[1]);
     matrix_mult_vec(NULL, &fwd, &direction);
     pop_matrices(1);
@@ -99,10 +100,10 @@ void TObjLight::run_task() {
                 f32 r2 = radius * radius;
                 if (r2 >= d) {
                     f32 t;
-                    d = (1.0f) - d / r2;
+                    d = 1.0f - d / r2;
                     t = d * strength;
-                    if (t > (1.0f)) {
-                        t = (1.0f);
+                    if (t > 1.0f) {
+                        t = 1.0f;
                     }
                     actor_color.r = t * (color.x - scene_color.r) + scene_color.r;
                     actor_color.g = t * (color.y - scene_color.g) + scene_color.g;
@@ -121,10 +122,10 @@ void TObjLight::run_task() {
                 f32 r2 = radius * radius;
                 if (r2 >= d) {
                     f32 t;
-                    d = (1.0f) - d / r2;
+                    d = 1.0f - d / r2;
                     t = d * strength;
-                    if (t > (1.0f)) {
-                        t = (1.0f);
+                    if (t > 1.0f) {
+                        t = 1.0f;
                     }
                     actor_color.r = t * (color.x - scene_color.r) + scene_color.r;
                     actor_color.g = t * (color.y - scene_color.g) + scene_color.g;

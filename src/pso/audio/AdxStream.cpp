@@ -14,6 +14,7 @@
 #include "types.h"
 #include "pso/audio/CriSvm.h"
 #include "pso/system/CvFs.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 s32 adx_stream_request_base;
@@ -22,9 +23,9 @@ s32 adx_stream_null_sj_count;
 }
 
 extern "C" {
-s32 adx_stream_request_count_ex = 0x10;
-s32 adx_stream_request_base_index = 0x10;
-s32 adx_stream_fname_slot_count = 0x18;
+s32 adx_stream_request_count_ex = 16;
+s32 adx_stream_request_base_index = 16;
+s32 adx_stream_fname_slot_count = 24;
 static const char adxstm_open_fname_range_ex_rt_error[] = "E00041205 ADXSTM_OpenFnameRangeExRt: can't open ";
 static const char adxstm_open_fname_ex_error[] = "E00041205 ADXSTM_OpenFnameEx: can't open ";
 static const char adxstm_open_fname_rang_error[] = "E0041206 ADXSTM_OpenFnameRang: can't open ";
@@ -95,7 +96,7 @@ void update_active_stream_reads(void) {
             update_adx_stream_read(&requests[index]);
         }
         index++;
-    } while (index < 40);
+    } while (index < ARRAY_COUNT(adx_stream_read_requests));
 }
 extern "C" {
 
@@ -119,7 +120,7 @@ void update_adx_stream_read(AdxStreamFile *file) {
             }
             file->bytes_read += n;
             file->read_pending = 0;
-            if (get_stream_position(file) >= (file->size + 0x7FF) / 2048) {
+            if (get_stream_position(file) >= (file->size + 0x7FF) / 0x800) {
                 file->stat = 3;
             }
             file->retry = 0;
@@ -145,7 +146,7 @@ void update_adx_stream_read(AdxStreamFile *file) {
             s32 c;
             stream->interface->get_chunk(stream, 0, file->read_chunk_size, &file->pending_read);
             e = file->sectors;
-            n = file->pending_read.size / 2048;
+            n = file->pending_read.size / 0x800;
             m = e - get_stream_position(file);
             if (n < m) {
                 m = n;
@@ -180,7 +181,7 @@ void set_adx_stream_end_sector(AdxStreamFile *file, s32 sector) {
         file->sectors = sector;
         return;
     }
-    file->sectors = (file->size + 0x7FF) / 2048;
+    file->sectors = (file->size + 0x7FF) / 0x800;
 }
 
 void set_adx_stream_completion(AdxStreamFile *file, AdxStreamCompletion callback, void *context) {
@@ -273,8 +274,8 @@ inline AdxStreamFile *adxstm_alloc_ex_file(SjRingBuffer *sj, CvFsHandle *h, s32 
     p->start_position = 0;
     p->base_offset = base_offset;
     p->size = size;
-    p->max_read_sectors = 0x200;
-    p->sectors = (p->size + 0x7FF) / 2048;
+    p->max_read_sectors = 512;
+    p->sectors = (p->size + 0x7FF) / 0x800;
     p->used = 1;
     return p;
 }
@@ -315,8 +316,8 @@ inline AdxStreamFile *adxstm_alloc_file(SjRingBuffer *sj, CvFsHandle *h, s32 bas
     p->start_position = 0;
     p->base_offset = base_offset;
     p->size = size;
-    p->max_read_sectors = 0x200;
-    p->sectors = (p->size + 0x7FF) / 2048;
+    p->max_read_sectors = 512;
+    p->sectors = (p->size + 0x7FF) / 0x800;
     p->used = 1;
     return p;
 }

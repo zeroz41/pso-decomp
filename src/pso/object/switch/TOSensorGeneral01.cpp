@@ -14,6 +14,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 const char *bm_fs_obj_sensor_model_names[] = {"fs_obj_sensor.gj", NULL};
 const char *bm_fs_obj_sensor_motion_names[] = {NULL};
@@ -35,7 +36,7 @@ void TOSensorGeneral01::update_switch_on() {
     if (lamp_timer < 0) {
         lamp_timer = 0;
         lamps_dark = 0;
-        rotation.y = rotation.y + 0xCCC;
+        rotation.y = rotation.y + ANGLE_DEGREES(18);
         position.y += 1.0f;
         return;
     }

@@ -42,6 +42,7 @@
 #include "pso/item/item_create.h"
 #include "pso/ui/font/TFontSmallLobby.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/system/ArrayCount.h"
 
 const char *item_mag_class_name = "TItemMag";
 
@@ -145,13 +146,13 @@ s32 MagStats::get_photon_blast(s32 slot) {
         break;
     case 2:
         if (photon_blast_flags & photon_blast_slots[2]) {
-            memset(used, 0, 6);
+            memset(used, 0, sizeof(used));
             packed = photon_blasts;
             u8 blasts = packed;
             used[(u8)(blasts & photon_blast_masks[0])] = 1;
             used[(u8)((blasts & photon_blast_masks[1]) >> 3)] = 1;
             rank = (blasts & photon_blast_masks[2]) >> 6;
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < ARRAY_COUNT(used); i++) {
                 if (used[i] != 1) {
                     if (rank == 0) {
                         return i;
@@ -427,7 +428,7 @@ void TItemMag::load_data_files() {
         bswap_32((u32 *)&motion->drift_velocity[1]);
         bswap_32((u32 *)&motion->drift_velocity[2]);
         axis = motion->translation;
-        for (j = 0; j < 3; j++, axis++) {
+        for (j = 0; j < ARRAY_COUNT(motion->translation); j++, axis++) {
             bswap_32((u32 *)&axis->amplitude);
             bswap_32((u32 *)&axis->pad_04);
             bswap_32((u32 *)&axis->phase_offset);
@@ -747,7 +748,7 @@ void TItemMag::update_invincibility_action() {
         request_action(MAG_ACTION_IDLE);
     }
     if (action_frames % 60 == 0) {
-        apply_switch_attack(0x6C);
+        apply_switch_attack(108);
     }
 }
 
@@ -917,7 +918,7 @@ s32 TItemMag::feed(TItemData *food) {
     if (!is_hidden()) {
         for (i = 0; i != 2; i++) {
             if (children[i] != NULL && children[i]->get_world_position(&pos) != 0) {
-                spawn_particle_effect(&pos, 0x9B);
+                spawn_particle_effect(&pos, 155);
             }
         }
         play_sound_effect(0x5B211, &owner->position, 0, 0);
@@ -1122,7 +1123,7 @@ void TItemMag::evolve_second_form() {
             evolve_into(4);
         }
         break;
-    case 13:
+    case 0xD:
         if (dominant & 0x110) {
             evolve_into(2);
             return;
@@ -1136,7 +1137,7 @@ void TItemMag::evolve_second_form() {
             return;
         }
         break;
-    case 25:
+    case 0x19:
         if (dominant & 0x120) {
             evolve_into(0x1A);
             return;
@@ -1653,8 +1654,8 @@ void TItemMag::evolve_special_form(u8 kind) {
 }
 
 void TItemMag::set_triggers(const u8 *actions, const u8 *modes) {
-    memcpy(trigger_actions, actions, 4);
-    memcpy(trigger_modes, modes, 4);
+    memcpy(trigger_actions, actions, sizeof(trigger_actions));
+    memcpy(trigger_modes, modes, sizeof(trigger_modes));
 }
 
 s32 TItemMag::roll_trigger(s32 trigger) {
@@ -1703,7 +1704,7 @@ s32 TItemMag::roll_trigger(s32 trigger) {
             }
             break;
         }
-        if ((u8)(s32)(100.0f * (3.05175781e-05f * (f32)rand())) < rate) {
+        if ((u8)(s32)(100.0f * ((1.0f / 32768.0f) * (f32)rand())) < rate) {
             return 1;
         }
     }
@@ -1869,9 +1870,9 @@ void TItemMag::resolve_color() {
     }
     color = color % 9;
     if (color >= 7) {
-        color = 9.0f * (3.05175781e-05f * (f32)rand());
+        color = 9.0f * ((1.0f / 32768.0f) * (f32)rand());
     }
-    if (3.05175781e-05f * (f32)rand() < 0.5f) {
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         color += 9;
     }
     stats.color = color;

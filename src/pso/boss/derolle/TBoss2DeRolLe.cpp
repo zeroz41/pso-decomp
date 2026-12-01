@@ -5,6 +5,8 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/animation/MotionContext.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 struct NJS_OBJECT;
 
@@ -128,7 +130,6 @@ struct NJS_OBJECT;
 
 #include "pso/render/TextureState.h"
 
-#include "pso/math/AngleUnits.h"
 
 #include "pso/system/BmlResourceDescriptor.h"
 
@@ -136,8 +137,8 @@ struct NJS_OBJECT;
 
 // The model nodes whose positions derolle_capture_node_points records into node_positions, -1 ended.
 const s32 derolle_position_node_ids[21] = {
-    0x18, 0x1A, 0x1C, 0x1D, 0x1E, 0x1F, 0x22, 0x45, 0x4A, 0x5F, 0x60,
-    0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, -1,
+    24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96,
+    97, 98, 99, 100, 101, 102, 103, 104, 105, -1,
 };
 
 const Vec TBoss2DeRolLe::position_point_table[4] = {
@@ -161,13 +162,13 @@ const Vec derolle_mine_offsets[5] = {
 // inferred: the effect handle_laser_attack_state spawns where the laser hits
 const DragonAttackParams derolle_laser_hit_effect_params = {0, 120.0f, 16.0f, {20.0f, 1}};
 
-s32 de_rol_le_base_param_ids[1] = {0xF};
+s32 de_rol_le_base_param_ids[1] = {15};
 
-s32 de_rol_le_resistance_param_ids[1] = {0xF};
+s32 de_rol_le_resistance_param_ids[1] = {15};
 
 // inferred: the ids load_resources passes to dispatch_shared_handler_a, the
 // counterpart of TBoss2DeRolLe::shared_handler_id_table (dispatch_shared_handler_b)
-s32 de_rol_le_shared_handler_a_ids[1] = {0xF};
+s32 de_rol_le_shared_handler_a_ids[1] = {15};
 
 // The four points matrix_mult_vec_array places along a breakup piece (derolle_capture_node_points).
 Vec derolle_part_transform_template[4] = {
@@ -178,21 +179,21 @@ Vec derolle_part_transform_template[4] = {
 };
 
 s32 derolle_action_mode_sequence_table[44] = {
-    0x1, 0x3, 0x18, 0x6, 0x11, 0x9, 0xC, 0x12, 0x14, 0x16, 0x3,
-    0x6, 0x11, 0x9, 0xD, 0x19, 0x8, 0x10, 0x4, 0x13, 0x15, 0x17,
-    0x9, 0xF, 0x21, 0x22, 0x1A, 0x1B, 0x1B, 0x1B, 0x1B, 0x1C, 0x23,
-    0x24, 0x25, 0x21, 0x22, 0x1A, 0x1B, 0x1B, 0x1B, 0x1B, 0x1D, 0x2C,
+    1, 3, 24, 6, 17, 9, 12, 18, 20, 22, 3,
+    6, 17, 9, 13, 25, 8, 16, 4, 19, 21, 23,
+    9, 15, 33, 34, 26, 27, 27, 27, 27, 28, 35,
+    36, 37, 33, 34, 26, 27, 27, 27, 27, 29, 44,
 };
 
 s32 derolle_action_sequence_table[50] = {
-    0x1, 0x28, 0x29, 0x2A, 0x2B, 0x22, 0xD, 0x25, 0x21, 0x28,
-    0x27, 0x29, 0x2A, 0x2B, 0x27, 0x22, 0xF, 0x21, 0x28, 0x27,
-    0x28, 0x27, 0x28, 0x22, 0x1A, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B,
-    0x1C, 0xD, 0x25, 0x21, 0x28, 0x29, 0x2A, 0x2B, 0x28, 0x22,
-    0x1A, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x1D, 0x2C,
+    1, 40, 41, 42, 43, 34, 13, 37, 33, 40,
+    39, 41, 42, 43, 39, 34, 15, 33, 40, 39,
+    40, 39, 40, 34, 26, 27, 27, 27, 27, 27,
+    28, 13, 37, 33, 40, 41, 42, 43, 40, 34,
+    26, 27, 27, 27, 27, 27, 27, 27, 29, 44,
 };
 
-s32 TBoss2DeRolLe::shared_handler_id_table[3] = {0xF, 0x10, 0x11};
+s32 TBoss2DeRolLe::shared_handler_id_table[3] = {15, 16, 17};
 
 EnemyMoveParams boss2_derolle_movement = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
 
@@ -240,23 +241,23 @@ BmlResourceDescriptor boss2_derolle_bml_descriptor = {
 };
 
 TObjMotionAction boss2_derolle_action_table[17] = {
-    {3, 0, 8, 0.8f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT},
-    {1, 0, 11, 0.6f, 0x0},
-    {1, 0, 9, 1.0f, 0x0},
-    {3, 0, 0, 0.4f, 0x0},
-    {2, 1, 10, 0.3f, 0x0},
-    {2, 1, 14, 0.5f, 0x0},
-    {2, 1, 12, 0.5f, 0x0},
-    {2, 9, 15, 0.28f, 0x0},
-    {2, 10, 13, 0.28f, 0x0},
-    {1, 0, 6, 2.0f, 0x0},
-    {1, 0, 5, 2.0f, 0x0},
-    {3, 0, 16, 0.6f, 0x0},
-    {2, 15, 2, 0.4f, 0x0},
-    {3, 0, 3, 0.3f, 0x0},
-    {2, 1, 4, 0.4f, 0x0},
-    {1, 0, 1, 0.5f, 0x0},
-    {3, 0, 7, 0.7f, 0x0},
+    {MOTION_MODE_ONCE, 0, 8, 0.8f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT},
+    {MOTION_MODE_LOOP, 0, 11, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.4f, 0},
+    {MOTION_MODE_CHAIN, 1, 10, 0.3f, 0},
+    {MOTION_MODE_CHAIN, 1, 14, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 1, 12, 0.5f, 0},
+    {MOTION_MODE_CHAIN, 9, 15, 0.28f, 0},
+    {MOTION_MODE_CHAIN, 10, 13, 0.28f, 0},
+    {MOTION_MODE_LOOP, 0, 6, 2.0f, 0},
+    {MOTION_MODE_LOOP, 0, 5, 2.0f, 0},
+    {MOTION_MODE_ONCE, 0, 16, 0.6f, 0},
+    {MOTION_MODE_CHAIN, 15, 2, 0.4f, 0},
+    {MOTION_MODE_ONCE, 0, 3, 0.3f, 0},
+    {MOTION_MODE_CHAIN, 1, 4, 0.4f, 0},
+    {MOTION_MODE_LOOP, 0, 1, 0.5f, 0},
+    {MOTION_MODE_ONCE, 0, 7, 0.7f, 0},
 };
 
 s32 boss2_derolle_particle_node_indices[3] = {0, 5, 9};
@@ -285,7 +286,7 @@ Vec *derolle_capture_part_points;
 GC_Mtx *derolle_capture_tentacle_matrices;
 GC_Mtx *derolle_capture_node_matrices;
 TBoss2DeRolLe *TBoss2DeRolLe::instance;
-NJS_OBJECT *derolle_breakup_node;        // body node 0x4D; its children are swapped while broken up
+NJS_OBJECT *derolle_breakup_node;        // body node 77; its children are swapped while broken up
 NJS_OBJECT *derolle_breakup_node_child;  // the node's own first child
 
 
@@ -473,7 +474,7 @@ void TBoss2DeRolLe::load_resources() {
     for (i = 0; i < 1; i++) {
         TBoss2DeRolLe::base_params[i] = register_boss(de_rol_le_base_param_ids[i]);
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss2DeRolLe::attack_params_table); i++) {
         TBoss2DeRolLe::attack_params_table[i] = dispatch_shared_handler_b(TBoss2DeRolLe::shared_handler_id_table[i]);
     }
     for (i = 0; i < 1; i++) {
@@ -485,14 +486,14 @@ void TBoss2DeRolLe::load_resources() {
     TBoss2DeRolLe::instance = 0;
     TBoss2Tentacle::load_shared_model();
     TBoss2Mine::load_resources();
-    for (k = 0; k < 5; k++) {
+    for (k = 0; k < ARRAY_COUNT(derolle_mine_offsets); k++) {
         TObjBoss2Tunnel::adjust_to_ground(&derolle_mine_offsets[k], &TBoss2DeRolLe::mine_ground_targets[k]);
     }
     TBoss2Fin::init_effect_table();
     res = boss2_derolle_resource;
     // The shell segments' material colour words (just past each chunk list's first 8 bytes).
     n = res->models[2].model->child;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(derolle_segment_joint_node_offsets); i++) {
         derolle_segment_joint_node_offsets[i] = (TBoss2JointMaterial *)(n->chunk_model->polygon_list + 4);
         boss2_derolle_segment_color_targets[i] = (TBoss2JointMaterial *)(n->child->chunk_model->polygon_list + 4);
         n = n->sibling;
@@ -501,9 +502,9 @@ void TBoss2DeRolLe::load_resources() {
     m = n->sibling;
     boss2_derolle_primary_color_targets[1] = (u32 *)(m->chunk_model->polygon_list + 4);
     boss2_derolle_primary_color_targets[2] = (u32 *)(m->sibling->chunk_model->polygon_list + 4);
-    derolle_breakup_node = find_model_node(res->models[2].model, 0x4D);
+    derolle_breakup_node = find_model_node(res->models[2].model, 77);
     derolle_breakup_node_child = derolle_breakup_node->child;
-    for (m2 = 0; m2 < 11; m2++) {
+    for (m2 = 0; m2 < ARRAY_COUNT(derolle_breakup_stub_nodes); m2++) {
         p = &derolle_breakup_stub_nodes[m2];
         p->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE;
         p->model = 0;
@@ -519,10 +520,10 @@ void TBoss2DeRolLe::load_resources() {
         p->child = 0;
         p->sibling = 0;
     }
-    for (m3 = 0; m3 < 10; m3++) {
+    for (m3 = 0; m3 < ARRAY_COUNT(derolle_breakup_stub_nodes) - 1; m3++) {
         derolle_breakup_stub_nodes[m3].child = &derolle_breakup_stub_nodes[m3 + 1];
     }
-    p = &derolle_breakup_stub_nodes[10];
+    p = &derolle_breakup_stub_nodes[ARRAY_COUNT(derolle_breakup_stub_nodes) - 1];
     p->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE | NJD_EVAL_BREAK;
     p->child = 0;
     TBoss2JointBreakUp::create_model();
@@ -588,40 +589,40 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     reset_hp(TBoss2DeRolLe::base_params[0], TBoss2DeRolLe::attack_params_table[0], TBoss2DeRolLe::resistance_params[0]);
     set_state_flag_2();
     movementParameters = &boss2_derolle_movement;
-    initialize_enemy_state(0x2D);
+    initialize_enemy_state(45);
     wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     stat_phase = 0;
     pad_3D0 = 0;
     action_index = 0;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < ARRAY_COUNT(node_positions); i++) {
         node_positions[i].x = 0.0f;
         node_positions[i].y = 0.0f;
         node_positions[i].z = 0.0f;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(part_points); i++) {
         part_points[i].x = 0.0f;
         part_points[i].y = 0.0f;
         part_points[i].z = 0.0f;
     }
     tentacle_matrices = new GC_Mtx[4];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
         set_matrix_identity((u8 *)tentacle_matrices[i]);
         tentacles[i] = new TBoss2Tentacle(&part_group, tentacle_matrices[i], i);
     }
     Vec v = {10000.0f, 10000.0f, 10000.0f};
     id = entity_id + 1;
     set = set_index + 1;
-    for (j = 0; j < 10; j++) {
+    for (j = 0; j < ARRAY_COUNT(joint_positions); j++) {
         VecCopy(&joint_positions[j], &v);
         pad_5B8[j] = -1;
         joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j], boss2_derolle_segment_color_targets[j]);
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(mines); i++) {
         mines[i] = new TBoss2FloorMine(&part_group, id++, set++);
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(target_mines); i++) {
         target_mines[i] = new TBoss2TargetMine(&part_group, id++, set++);
     }
     fin = new TBoss2Fin(&part_group, &node_positions[1], &node_positions[10]);
@@ -646,7 +647,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     hit_trail_long = NULL;
     pulse_phase = 1.0f;
     pulse_speed = 0.1f;
-    for (k = 0; k < 3; k++) {
+    for (k = 0; k < ARRAY_COUNT(sound_origins); k++) {
         VecCopy(&sound_origins[k], &position);
     }
     loop_sound_frames = 0;
@@ -658,7 +659,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     for (i = 0; i < 12; i++) {
         set_matrix_identity((u8 *)node_matrices[i]);
     }
-    for (m = 0; m < 6; m++) {
+    for (m = 0; m < ARRAY_COUNT(splash_ctrls); m++) {
         splash_ctrls[m] = NULL;
     }
     splash_joint = 0;
@@ -713,7 +714,7 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
         state_emitter->queue_destruction();
         state_emitter = NULL;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] != NULL) {
             splash_ctrls[i]->queue_destruction();
             splash_ctrls[i] = NULL;
@@ -741,19 +742,19 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
         fin->queue_destruction();
         fin = NULL;
     }
-    for (i = 2; i >= 0; i--) {
+    for (i = ARRAY_COUNT(target_mines) - 1; i >= 0; i--) {
         target_mines[i]->queue_destruction();
         target_mines[i] = NULL;
     }
-    for (i = 4; i >= 0; i--) {
+    for (i = ARRAY_COUNT(mines) - 1; i >= 0; i--) {
         mines[i]->queue_destruction();
         mines[i] = NULL;
     }
-    for (i = 9; i >= 0; i--) {
+    for (i = ARRAY_COUNT(joints) - 1; i >= 0; i--) {
         joints[i]->queue_destruction();
         joints[i] = NULL;
     }
-    for (i = 3; i >= 0; i--) {
+    for (i = ARRAY_COUNT(tentacles) - 1; i >= 0; i--) {
         tentacles[i]->queue_destruction();
         tentacles[i] = NULL;
     }
@@ -819,7 +820,7 @@ void TBoss2DeRolLe::run_task() {
   update_defense_stat_status();
   if (teammate_state == 0)
   {
-    if (mode == 0x1F || mode == 0x20 || mode == 0x1E)
+    if (mode == 31 || mode == 32 || mode == 30)
     {
       actorFlags |= 0x800;
     }
@@ -866,7 +867,7 @@ void TBoss2DeRolLe::run_task() {
   update_body_colliders();
   backup_pos();
   submit_default_cursor_candidate();
-  add_radar_scaled_marker(&position, -0x5DB4, 1, 1, 2.0f);
+  add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
   update_particle_ctrls();
   if (teammate_state == 0)
   {
@@ -938,7 +939,7 @@ void TBoss2DeRolLe::set_state_and_send(s32 state) {
     DeRolLeActionTargetPacket target_packet;
     DeRolLeActionPacket packet;
     dispatch_action(state, 6);
-    if (state == 0x19 || (state - 0x14) <= 1U || state == 0x1B) {
+    if (state == 25 || (state - 20) <= 1U || state == 27) {
         init_6x14(&target_packet);
         target_packet.header.client_id = entity_id;
         target_packet.state = state;
@@ -1296,7 +1297,7 @@ void TBoss2DeRolLe::pick_random_target() {
 void TBoss2DeRolLe::set_all_intangible() {
     s32 i;
     set_intangible();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->set_intangible();
     }
 }
@@ -1304,7 +1305,7 @@ void TBoss2DeRolLe::set_all_intangible() {
 void TBoss2DeRolLe::clear_all_intangible() {
     s32 i;
     clear_intangible();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->clear_intangible();
     }
 }
@@ -1348,13 +1349,13 @@ s32 TBoss2DeRolLe::is_ready() {
 
 void TBoss2DeRolLe::start_death_sequence() {
     s16 st = mode;
-    if (st != 0x1f && st != 0x20) {
-        if (st == 0x14 || st == 0x15) {
+    if (st != 31 && st != 32) {
+        if (st == 20 || st == 21) {
             advance_action_sequence();
-        } else if (st == 0x16 || st == 0x17) {
-            set_state_and_send(0x1f);
+        } else if (st == 22 || st == 23) {
+            set_state_and_send(31);
         } else {
-            set_state_and_send(0x1e);
+            set_state_and_send(30);
         }
     }
 }
@@ -1425,58 +1426,58 @@ void TBoss2DeRolLe::advance_action_sequence() {
             break;
         case 35:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 0xC;
+                mode = 12;
             } else {
-                mode = 0xE;
+                mode = 14;
             }
             break;
         case 36:
             if (next_position_index == 0) {
                 mode = 3;
             } else {
-                mode = 0xB;
+                mode = 11;
             }
             break;
         case 37:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 0x18;
+                mode = 24;
             } else {
-                mode = 0x19;
+                mode = 25;
             }
             break;
         case 39:
             if (next_position_index == 0) {
                 mode = 4;
             } else {
-                mode = 0xA;
+                mode = 10;
             }
             break;
         case 40:
             if (next_position_index == 0) {
-                mode = 0x10;
+                mode = 16;
             } else {
-                mode = 0x11;
+                mode = 17;
             }
             break;
         case 41:
             if (next_position_index == 0) {
-                mode = 0x12;
+                mode = 18;
             } else {
-                mode = 0x13;
+                mode = 19;
             }
             break;
         case 42:
             if (next_position_index == 0) {
-                mode = 0x14;
+                mode = 20;
             } else {
-                mode = 0x15;
+                mode = 21;
             }
             break;
         case 43:
             if (next_position_index == 0) {
-                mode = 0x16;
+                mode = 22;
             } else {
-                mode = 0x17;
+                mode = 23;
             }
             break;
         case 44:
@@ -1502,12 +1503,12 @@ void TBoss2DeRolLe::update_particle_ctrls() {
     s32 m;
     s32 n;
     ok = 1;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         if (splash_ctrls[i] == NULL) {
             ang.z = 0;
             ang.y = 0;
             ang.x = 0;
-            p = create_particle_controller_with_angles(joint_positions, &ang, 0x120, 1, 0x40);
+            p = create_particle_controller_with_angles(joint_positions, &ang, 288, 1, 0x40);
             if (p != NULL) {
                 splash_ctrls[i] = p;
                 splash_ctrls[i]->set_flags(2);
@@ -1523,7 +1524,7 @@ void TBoss2DeRolLe::update_particle_ctrls() {
     }
     if (ok != 0) {
         if (splash_joint == 0) {
-            for (k = 0; k < 3; k++) {
+            for (k = 0; k < ARRAY_COUNT(boss2_derolle_particle_node_indices); k++) {
                 Vec *v = &joint_positions[boss2_derolle_particle_node_indices[k]];
                 f32 r = fabs_float(v->y - -10.0f);
                 f32 lim = boss2_derolle_particle_limits[k];
@@ -1547,12 +1548,12 @@ void TBoss2DeRolLe::update_particle_ctrls() {
             splash_ctrls[0]->set_position(&t);
             t.x -= 40.0f;
             splash_ctrls[1]->set_position(&t);
-            for (m = 2; m < 6; m++) {
+            for (m = 2; m < ARRAY_COUNT(splash_ctrls); m++) {
                 splash_ctrls[m]->enable();
             }
             splash_joint = 0;
         }
-        for (n = 0; n < 6; n++) {
+        for (n = 0; n < ARRAY_COUNT(splash_ctrls); n++) {
             release_splash_particles(splash_ctrls[n]);
         }
     }
@@ -1565,7 +1566,7 @@ void TBoss2DeRolLe::release_splash_particles(TParticleCtrl *ctrl) {
 }
 
 void TBoss2DeRolLe::spawn_ceil_junk(Vec *pos) {
-    TObjBoss2CeilJunk::create_particle(pos, 0x121);
+    TObjBoss2CeilJunk::create_particle(pos, 289);
 }
 
 #pragma push
@@ -1577,7 +1578,7 @@ void TBoss2DeRolLe::spawn_offset_particle(Vec *position, f32 height, f32 distanc
     pos.x = -((ninja_camera.vx * distance) - pos.x);
     pos.y -= (ninja_camera.vy * distance) - height;
     pos.z = -((ninja_camera.vz * distance) - pos.z);
-    spawn_particle_effect_with_flags(&pos, 0x127, 0x40);
+    spawn_particle_effect_with_flags(&pos, 295, 0x40);
 }
 
 #pragma pop
@@ -1596,7 +1597,7 @@ void TBoss2DeRolLe::update_projectile_spawns() {
     if ((state_flags & 0x100) && (is_passing_frame(3.0f) || is_passing_frame(20.0f))) {
         loop_sound_frames = 0;
     }
-    if (loop_sound_frames <= 0x10) {
+    if (loop_sound_frames <= 16) {
         play_persistent_sound(0x4003AD00, this, &sound_origins[2], 0, 0);
         loop_sound_frames = loop_sound_frames + 1;
     }
@@ -1748,10 +1749,10 @@ void TBoss2DeRolLe::dispatch_action(u32 state, s32 reason) {
         handle_ceiling_pass_state(reason);
         return;
     case 24:
-        state_launch_mines(reason, 0x18);
+        state_launch_mines(reason, 24);
         return;
     case 25:
-        state_launch_mines(reason, 0x19);
+        state_launch_mines(reason, 25);
         return;
     case 26:
         state_ceiling_attack(reason);
@@ -1829,7 +1830,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             cam.frame = 0.0f;
             cam.frame_step = 0.8f;
             activate_camera_mode(5);
-            cam.play(0x1C71);
+            cam.play(ANGLE_DEGREES(40));
         } else {
             cam2.index = 0;
             cam2.bank = 1;
@@ -1837,7 +1838,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             cam2.frame = 0.0f;
             cam2.frame_step = 0.8f;
             activate_camera_mode(5);
-            cam2.play(0x1C71);
+            cam2.play(ANGLE_DEGREES(40));
         }
         TWindowCtrl::suppress_all_slots();
         get_target_state_b();
@@ -1865,7 +1866,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
         switch (state_step) {
         case 0:
             state_ints[1]++;
-            if (state_ints[1] >= 0x37) {
+            if (state_ints[1] >= 55) {
                 state_ints[1] = 0;
                 state_step = 1;
                 position.x = 0.0f;
@@ -1918,7 +1919,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             } else if (frame >= 18.0f) {
                 position.x -= 5.0f;
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 state_step = 2;
                 state_flags |= 0x100;
             }
@@ -1978,9 +1979,9 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             } else if (b & 0x20) {
                 set_state_and_send(5);
             } else if (b & 0x400) {
-                set_state_and_send(0x12);
+                set_state_and_send(18);
             } else if (b & 4) {
-                set_state_and_send(0x10);
+                set_state_and_send(16);
             } else if (b & 2) {
                 position.z = -210.0f;
                 set_state_and_send(1);
@@ -1994,11 +1995,11 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             } else if (b & 0x80) {
                 set_state_and_send(8);
             } else if (b & 0x400) {
-                set_state_and_send(0x18);
+                set_state_and_send(24);
             } else if (b & 4) {
-                set_state_and_send(0x19);
+                set_state_and_send(25);
             } else if (b & 2) {
-                set_state_and_send(0x1E);
+                set_state_and_send(30);
             }
             break;
         case 2:
@@ -2006,29 +2007,29 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             if (b & 0x20) {
                 set_state_and_send(9);
             } else if (b & 0x80) {
-                set_state_and_send(0xA);
+                set_state_and_send(10);
             } else if (b & 0x10) {
-                set_state_and_send(0xB);
+                set_state_and_send(11);
             } else if (b & 0x400) {
-                set_state_and_send(0x13);
+                set_state_and_send(19);
             } else if (b & 4) {
-                set_state_and_send(0x11);
+                set_state_and_send(17);
             } else if (b & 2) {
-                set_state_and_send(0x1E);
+                set_state_and_send(30);
             }
             break;
         case 3:
             b = debug_pad->pressed_buttons;
             if (b & 0x80) {
-                set_state_and_send(0xC);
+                set_state_and_send(12);
             } else if (b & 0x10) {
-                set_state_and_send(0xD);
+                set_state_and_send(13);
             } else if (b & 0x40) {
-                set_state_and_send(0xE);
+                set_state_and_send(14);
             } else if (b & 0x400) {
-                set_state_and_send(0xF);
+                set_state_and_send(15);
             } else if (b & 4) {
-                set_state_and_send(0x1A);
+                set_state_and_send(26);
             } else if (b & 0x200) {
                 if (TObjBoss2Tunnel::is_active()) {
                     TObjBoss2Tunnel::set_global_flag_800();
@@ -2036,14 +2037,14 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
                     TObjBoss2Tunnel::set_global_flag_400();
                 }
             } else if (b & 2) {
-                set_state_and_send(0x1F);
+                set_state_and_send(31);
             }
             break;
         }
         break;
     case 0:
         advance_animation();
-        if (!(motion_flags & 4)) {
+        if (!(motion_flags & MOTION_BLENDING)) {
             play_speed -= 0.03f;
             if (play_speed < 0.6f) {
                 play_speed = 0.6f;
@@ -2238,7 +2239,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
         switch (state_step) {
         case 0:
             advance_animation();
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 state_step = 1;
             }
             break;
@@ -2304,7 +2305,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
                         s32 i;
                         state_ints[2] = 0;
                         VecCopy(&v, &position);
-                        for (i = 0; i < 10; i++) {
+                        for (i = 0; i < ARRAY_COUNT(joint_positions); i++) {
                             if (v.y * joint_positions[i].y < 0.0f) {
                                 break;
                             }
@@ -2417,7 +2418,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
         switch (state_step) {
         case 0:
             state_ints[1]++;
-            if (state_ints[1] > 0x14) {
+            if (state_ints[1] > 20) {
                 requested_action = 4;
                 state_step = 1;
             }
@@ -2428,7 +2429,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
             position.z += state_floats[2];
             break;
         case 1:
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 state_step = 2;
             }
             break;
@@ -2570,21 +2571,21 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         u32 buttons = debug_pad->pressed_buttons;
         if (buttons & 0x400) {
             if (position_index == 0) {
-                set_state_and_send(0x14);
+                set_state_and_send(20);
             } else {
-                set_state_and_send(0x15);
+                set_state_and_send(21);
             }
         } else if (buttons & 4) {
             if (position_index == 0) {
-                set_state_and_send(0x16);
+                set_state_and_send(22);
             } else {
-                set_state_and_send(0x17);
+                set_state_and_send(23);
             }
         }
         break;
     }
     case 9:
-        if (requested_action == 0xA || requested_action == 9) {
+        if (requested_action == 10 || requested_action == 9) {
             advance_action_sequence();
         }
         break;
@@ -2593,7 +2594,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] > 0xA) {
+            if (state_ints[0] > 10) {
                 state_ints[0] = 0;
                 state_step = 1;
                 if (position_index == 0) {
@@ -2606,7 +2607,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
             }
             break;
         case 1:
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 state_step = 2;
             }
             break;
@@ -2652,7 +2653,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                     TObjBoss2Tunnel::start_sway_positive_x();
                 }
                 play_sound(0x4003A507, &sound_origins[0]);
-                for (i = 0; i < 4; i++) {
+                for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                     tentacles[i]->raise();
                 }
             }
@@ -2677,7 +2678,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 play_sound(0x4003AD11, &sound_origins[0]);
             }
             if (state_emitter == 0) {
-                state_emitter = create_particle_emitter(&position, 0x161);
+                state_emitter = create_particle_emitter(&position, 353);
                 if (state_emitter != 0) {
                     state_emitter->enable();
                 }
@@ -2779,16 +2780,16 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
             state_ints[2] = derolle_params[0]->volley_interval;
             state_ints[3] = derolle_params[0]->volley_hold_time;
         } else {
-            state_ints[2] = 0xB4;
-            state_ints[3] = 0x78;
+            state_ints[2] = 180;
+            state_ints[3] = 120;
         }
         break;
     case 2:
         if (state_step == 3) {
             if (position_index == 0) {
-                set_state_and_send(0x16);
+                set_state_and_send(22);
             } else {
-                set_state_and_send(0x17);
+                set_state_and_send(23);
             }
         }
         break;
@@ -2802,7 +2803,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] > 0x28) {
+            if (state_ints[0] > 40) {
                 state_step = 1;
                 state_ints[0] = 0;
                 state_ints[1] = 0;
@@ -2824,7 +2825,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
                 }
                 tentacles[state_ints[1]]->start_attack_at_target(&v, state_ints[3]);
                 state_ints[1]++;
-                if (state_ints[1] >= 4) {
+                if (state_ints[1] >= ARRAY_COUNT(tentacles)) {
                     state_ints[0] = 0;
                     state_step = 2;
                 }
@@ -2833,13 +2834,13 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
         case 2:
             ok = 1;
             state_ints[0]++;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
                 if (!tentacles[i]->is_turning_to_rest()) {
                     ok = 0;
                     break;
                 }
             }
-            if (ok != 0 || state_ints[0] > 0x258) {
+            if (ok != 0 || state_ints[0] > 600) {
                 state_step = 3;
             }
             break;
@@ -2851,7 +2852,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     case 5:
         {
             s32 j;
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(tentacles); j++) {
                 tentacles[j]->drop_back();
             }
         }
@@ -2882,7 +2883,7 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
         state_floats[0] = 0.0f;
         state_floats[3] = -1.0f;
         state_floats[2] = 0.0f;
-        state_ints[4] = 0x500;
+        state_ints[4] = 1280;
         TObjBoss2Tunnel::clear_global_flag_3000();
         break;
     case 2:
@@ -2957,7 +2958,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
         set_position_index(3);
         state_step = 0;
         state_ints[0] = 0;
-        state_ints[1] = 0x1E;
+        state_ints[1] = 30;
         state_floats[0] = 0.0f;
         state_floats[1] = 3.0f;
         return;
@@ -2987,17 +2988,17 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
             break;
         case 1:
             state_ints[0] += 1;
-            if (state_ints[0] >= 0x2D) {
+            if (state_ints[0] >= 45) {
                 state_step = 2;
                 requested_action = 2;
                 position.z = -1200.0f;
-                rotation.z = 0x8000;
+                rotation.z = ANGLE_DEGREES(180);
                 height_offset = 93.0f;
             }
             break;
         case 2:
             state_ints[1] += 1;
-            if (state_ints[1] >= 0x1E) {
+            if (state_ints[1] >= 30) {
                 state_ints[1] = 0;
             }
             spawn_trap(0x40039E02, this, &sound_origins[0]);
@@ -3034,7 +3035,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
             break;
         case 4:
             state_ints[0] += 1;
-            if (state_ints[0] >= 0x2D) {
+            if (state_ints[0] >= 45) {
                 state_step = 5;
                 requested_action = 1;
                 position_index = 1;
@@ -3080,13 +3081,13 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
         }
         return;
     case 2:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             set_state_and_send(2);
             return;
         }
         break;
     case 9:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             advance_action_sequence();
             return;
         }
@@ -3095,7 +3096,7 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
         advance_animation();
         switch (state_ints[0]) {
         case 0:
-            if (!(motion_flags & 4)) {
+            if (!(motion_flags & MOTION_BLENDING)) {
                 spawn_photon_pad(state_step, photon_pad_level);
                 state_ints[0] = 1;
                 return;
@@ -3126,17 +3127,17 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
     case 4:
         state_flags &= ~4;
         state_flags |= 0x100;
-        requested_action = 0xB;
+        requested_action = 11;
         position_index = 1;
         set_position_index(position_index);
         break;
     case 2:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             set_state_and_send(2);
         }
         break;
     case 9:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             advance_action_sequence();
         }
         break;
@@ -3144,12 +3145,12 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         advance_animation();
         if (is_passing_frame(18.0f)) {
             pos = &node_positions[18];
-            if (state == 0x18) {
-                for (i = 0; i < 5; i++) {
+            if (state == 24) {
+                for (i = 0; i < ARRAY_COUNT(mines); i++) {
                     mines[i]->set_launch_position_velocity(pos, &TBoss2DeRolLe::mine_ground_targets[i]);
                 }
             } else if (enemy_has_live_target() != 0) {
-                for (j = 0; j < 3; j++) {
+                for (j = 0; j < ARRAY_COUNT(target_mines); j++) {
                     target_mines[j]->init_launch(pos, current_target, j);
                 }
             }
@@ -3157,7 +3158,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         }
         break;
     case 6:
-        if (state == 0x19) {
+        if (state == 25) {
             pick_random_target();
         }
         break;
@@ -3176,19 +3177,19 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
         state_flags = state_flags & ~4;
         state_flags = state_flags | 0x100;
         clear_all_intangible();
-        requested_action = 0xC;
+        requested_action = 12;
         position_index = 3;
         set_position_index(position_index);
         state_step = 0;
         laser_shot_count = 0;
         return;
     case 2:
-        if (requested_action == 0xF) {
-            set_state_and_send(0x1B);
+        if (requested_action == 15) {
+            set_state_and_send(27);
         }
         return;
     case 9:
-        if (requested_action == 0xF) {
+        if (requested_action == 15) {
             advance_action_sequence();
             return;
         }
@@ -3223,7 +3224,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
         state_flags &= ~4;
         state_flags |= 0x100;
         clear_all_intangible();
-        requested_action = 0xF;
+        requested_action = 15;
         position_index = 3;
         set_position_index(position_index);
         fill_value_array(attack_history);
@@ -3241,9 +3242,9 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
     case 2:
         if (state_step == 4) {
             if (laser_shot_count >= 4) {
-                set_state_and_send(0x1C);
+                set_state_and_send(28);
             } else {
-                set_state_and_send(0x1B);
+                set_state_and_send(27);
             }
         }
         break;
@@ -3258,11 +3259,11 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] >= 0x14) {
+            if (state_ints[0] >= 20) {
                 state_ints[0] = 0;
                 state_step = 1;
                 fill_value_array(attack_history);
-                requested_action = 0xD;
+                requested_action = 13;
                 if (enemy_check_target_valid() != 0) {
                     VecCopy(vel, &current_target->position);
                 } else {
@@ -3281,7 +3282,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             }
             if (frame <= 12.0f) {
                 if (state_emitter == NULL) {
-                    state_emitter = spawn_continuous_particle_effect_with_flags(&part_points[0], 0x122, 0x40);
+                    state_emitter = spawn_continuous_particle_effect_with_flags(&part_points[0], 290, 0x40);
                     if (state_emitter != NULL) {
                         state_emitter->enable();
                     }
@@ -3306,7 +3307,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 vel->y = 0.0f;
                 state_ints[4] = RADIANS_TO_ANGLE * atan2_float(vel->x, vel->z);
                 state_floats[0] = 80.0f;
-                spawn_particle_effect_with_flags(&part_points[0], 0x126, 0x40);
+                spawn_particle_effect_with_flags(&part_points[0], 294, 0x40);
             }
             break;
         case 2: {
@@ -3317,7 +3318,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             frame = 13.0f;
             state_floats[0] += 30.0f;
             if (state_emitter == NULL) {
-                state_emitter = spawn_continuous_particle_effect_with_flags(&part_points[0], 0x177, 0x40);
+                state_emitter = spawn_continuous_particle_effect_with_flags(&part_points[0], 375, 0x40);
                 if (state_emitter != NULL) {
                     state_emitter->enable();
                 }
@@ -3367,19 +3368,19 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 d.y *= k;
                 d.z *= k;
                 for (; dist > s; s += k) {
-                    spawn_particle_effect_with_flags(&p, 0x176, 0x40);
+                    spawn_particle_effect_with_flags(&p, 374, 0x40);
                     vec3_add_to(&p, &d);
                 }
                 col = csnVector(&c, hit, 0x16EF);
                 if (col != NULL) {
                     VecCopy(hit, &col->contact->point);
                     if (hit_trail == NULL) {
-                        hit_trail = new TBoss2DeRolLeLaserTrail(this, 6, 0x124);
+                        hit_trail = new TBoss2DeRolLeLaserTrail(this, 6, 292);
                     } else {
                         hit_trail->push_ring_point(hit);
                     }
                     if (hit_trail_long == NULL) {
-                        hit_trail_long = new TBoss2DeRolLeLaserTrail(this, 0xF, 0x125);
+                        hit_trail_long = new TBoss2DeRolLeLaserTrail(this, 15, 293);
                     } else {
                         hit_trail_long->push_ring_point(hit);
                     }
@@ -3405,7 +3406,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             if (TObjEneDD::check_v2_mode()) {
                 state_step = 4;
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 state_step = 4;
             }
             break;
@@ -3440,7 +3441,7 @@ void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
     case 4:
         state_flags &= ~4;
         state_flags |= 0x100;
-        requested_action = 0xE;
+        requested_action = 14;
         clear_all_intangible();
         position_index = 3;
         set_position_index(position_index);
@@ -3480,7 +3481,7 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
         break;
     case 8:
         if (height_offset < -200.0f) {
-            set_state_and_send(0x1F);
+            set_state_and_send(31);
             return;
         }
         break;
@@ -3517,7 +3518,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         state_flags &= ~0x100;
         state_flags |= 4;
         set_all_intangible();
-        requested_action = 0x10;
+        requested_action = 16;
         position_index = 3;
         set_position_index(position_index);
         rotation.x = 0;
@@ -3526,7 +3527,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         state_ints[0] = 0;
         state_ints[4] = 0;
         body_hp = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
             tentacles[i]->speed_up_sway();
         }
         TWindowCtrl::suppress_all_slots();
@@ -3536,7 +3537,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         cam.frame = 0.0f;
         cam.frame_step = 0.7f;
         activate_camera_mode(5);
-        cam.play(0x2AAA);
+        cam.play(ANGLE_DEGREES(60));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
     case 2:
@@ -3548,7 +3549,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         break;
     case 9:
         if (state_step == 3) {
-            set_state_and_send(0x20);
+            set_state_and_send(32);
         }
         break;
     case 0:
@@ -3561,7 +3562,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
                 play_sound_effect(0x4003AD11, 0, 0, 0);
             } else if (is_passing_frame(99.0f)) {
                 play_sound_effect(0x4003AD12, 0, 0, 0);
-                start_pad_rumble_all(0xC0, 0xF);
+                start_pad_rumble_all(0xC0, 15);
             }
             state_ints[0]++;
             t = frame;
@@ -3569,7 +3570,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
                 if ((f32)state_ints[0] >= 2.0f) {
                     state_ints[0] = 0;
                     VecCopy(&v, &position);
-                    for (i = 0; i < 10; i++) {
+                    for (i = 0; i < ARRAY_COUNT(joint_positions); i++) {
                         if (v.y * joint_positions[i].y < 0.0f) {
                             break;
                         }
@@ -3596,7 +3597,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
             }
             break;
         case 1:
-            state_ints[4] += 0x400;
+            state_ints[4] += 1024;
             height_offset = 0.5f * (6.0f * (cos_table_lookup(state_ints[4]) - 1.0f));
             break;
         case 2:
@@ -3619,7 +3620,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         position.y = 2.0f;
         position.z = 60.29f;
         update_prev_position();
-        for (i = 0; i != 10; i++) {
+        for (i = 0; i != ARRAY_COUNT(joints); i++) {
             assign_slots_from_list(joints[i]);
         }
         refresh_and_send_entity_flags();
@@ -3645,7 +3646,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
 void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
     switch (reason) {
     case 4:
-        requested_action = 0x10;
+        requested_action = 16;
         set_all_intangible();
         state_flags = state_flags | 4;
         state_flags = state_flags & 0xFFFFFEFF;
@@ -3684,21 +3685,21 @@ void derolle_capture_node_points(NJS_OBJECT *) {
         derolle_capture_position_index += 1;
         derolle_capture_positions++;
     }
-    if (derolle_capture_node_index == 0x33) {
+    if (derolle_capture_node_index == 51) {
         push_matrix();
         forward_split_screen_view_matrix();
         matrix_mult_vec_array(0, derolle_part_transform_template, derolle_capture_part_points, 4);
         pop_matrix();
         subtract_vector(&derolle_capture_part_points[1], &derolle_capture_part_points[0]);
     }
-    if ((derolle_capture_flags & 0x80) && derolle_capture_node_index >= 0x4D && derolle_capture_node_index <= 0x58) {
+    if ((derolle_capture_flags & 0x80) && derolle_capture_node_index >= 77 && derolle_capture_node_index <= 88) {
         push_matrix();
         forward_split_screen_view_matrix();
         get_current_matrix(derolle_capture_node_matrices);
         pop_matrix();
         derolle_capture_node_matrices++;
     }
-    if (derolle_capture_node_index >= 0x1D && derolle_capture_node_index <= 0x20) {
+    if (derolle_capture_node_index >= 29 && derolle_capture_node_index <= 32) {
         push_matrix();
         forward_split_screen_view_matrix();
         get_current_matrix(derolle_capture_tentacle_matrices);
@@ -3752,7 +3753,7 @@ void TBoss2DeRolLe::render() {
         scale_current_matrix(&sc.x);
     }
     update_pulsing_colors();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->apply_flash_color();
     }
     if (state_flags & 0x40) {
@@ -3835,14 +3836,14 @@ void TBoss2DeRolLe::render_body() {
     Vec scale = {2.0f, 2.0f, 2.0f};
     TObjEneDD::check_v2_mode();
     scale_current_matrix(&scale.x);
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < ARRAY_COUNT(joints); i++) {
         joints[i]->apply_flash_color();
     }
     idx = parameters[0];
     if (idx < 0) {
         idx = 0;
-    } else if (idx >= 0x11) {
-        idx = 0x10;
+    } else if (idx >= 17) {
+        idx = 16;
     }
     motion = motion_list[action_table[idx].motion].motion;
     if (test_previous_buttons_packed(&controller_input_state.controllers[2], 4)) {

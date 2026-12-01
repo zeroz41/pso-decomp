@@ -61,8 +61,8 @@ struct TAdEnterSerialAccessGC : public TAdEnterBaseGC {
     static TKeyBoardControl *create_keyboard_control(TObject *parent, s32 field);
 
     static const NJS_POINT2 selection_positions[2];
-    static char raw_serial_buffer[0xC];
-    static char access_key_input_buffer[0x10];
+    static char raw_serial_buffer[12];
+    static char access_key_input_buffer[16];
     static TKeyBoardControl *keyboard_control;
     static s32 input_state;
 };

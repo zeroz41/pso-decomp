@@ -33,6 +33,7 @@
 #include "pso/network/client_id.h"
 #include <stdlib.h>
 #include "pso/render/TextureState.h"
+#include "pso/math/AngleUnits.h"
 
 
 BmlResource *fish_area_bml_resource;
@@ -44,7 +45,7 @@ s32 TObjFish::update_state() {
         case 0:
             if (!is_lobby_event_active()) {
                 school_state = 2;
-                this->state_timer = 0x28;
+                this->state_timer = 40;
             }
             goto Lend;
         case 2:
@@ -135,9 +136,9 @@ void TObjFish::render() {
             pa = &a;
             *pa = (s16)f->yaw - f->angle;
             if (*pa > 0) {
-                *pa -= 0x4000;
+                *pa -= ANGLE_DEGREES(90);
             } else {
-                *pa += 0x4000;
+                *pa += ANGLE_DEGREES(90);
             }
             r = 0.2f * a;
             {
@@ -304,13 +305,13 @@ void TObjFish::run_task() {
             }
         }
         if (fabs_float(f->velocity.z) > 0.0f && (k & 3) == 0) {
-            f->target_angle = 10430.38043493439 * atan2_float(f->velocity.x, f->velocity.z);
+            f->target_angle = RADIANS_TO_ANGLE * atan2_float(f->velocity.x, f->velocity.z);
         }
         f32 turn = (s16)(f->target_angle - f->angle);
         turn *= 0.12f;
         f->angle += (s32)turn;
         if ((k & 3) == 0) {
-            turn = (s16)((s16)((s32)(10430.38043493439 * atan2_float(f->target.x - f->pos.x, f->target.z - f->pos.z)) - rotation.y) - f->yaw);
+            turn = (s16)((s16)((s32)(RADIANS_TO_ANGLE * atan2_float(f->target.x - f->pos.x, f->target.z - f->pos.z)) - rotation.y) - f->yaw);
             turn *= 0.8f;
             f->yaw += (s32)turn;
         }

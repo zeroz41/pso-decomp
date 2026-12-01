@@ -27,7 +27,7 @@ struct AudioStreamInputState {
     void *notify_context;
     void (*output_callback)(void *, s32, u8 *, s32);
     void *output_context;
-    u8 header[0x40];
+    u8 header[64];
     s32 header_size;
 
     s32 get_loop_start_byte();

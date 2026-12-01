@@ -54,6 +54,8 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 const char *TObjNpcBase::class_name = "TObjNpcBase";
 
@@ -119,8 +121,8 @@ void TObjNpcBase::interact(u16 client) {
                 move_timer = 0;
             }
         } else {
-            interactor = 0xFFFFU;
-            targetId = 0xFFFFU;
+            interactor = NO_ENTITY_ID;
+            targetId = NO_ENTITY_ID;
         }
     }
 }
@@ -173,7 +175,7 @@ void TObjNpcBase::update_conversation() {
     case 0:
         VecCopy(&d, &target->position);
         subtract_vector(&d, &position);
-        ang = 10430.38043493439 * atan2_float(d.x, d.z);
+        ang = RADIANS_TO_ANGLE * atan2_float(d.x, d.z);
         switch (object_number) {
         case 0x3E9:
         case 0x3EA:
@@ -186,7 +188,7 @@ void TObjNpcBase::update_conversation() {
             pkt1.init();
             pkt1.header.client_id = target->get_entity_id();
             VecCopy(&pkt1.pos, &target->position);
-            pkt1.angle = ang + 0x8000;
+            pkt1.angle = ang + ANGLE_DEGREES(180);
             pkt1.send();
             break;
         default:
@@ -197,7 +199,7 @@ void TObjNpcBase::update_conversation() {
                 pkt2.init();
                 pkt2.header.client_id = target->get_entity_id();
                 VecCopy(&pkt2.pos, &target->position);
-                pkt2.angle = rotation.y + 0x8000;
+                pkt2.angle = rotation.y + ANGLE_DEGREES(180);
                 pkt2.send();
             } else {
                 rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
@@ -222,15 +224,15 @@ void TObjNpcBase::update_conversation() {
                 deactivate_local_player_collision();
                 break;
             case 0x41A:
-                conversation_camera = create_conversation_camera(0x11);
+                conversation_camera = create_conversation_camera(17);
                 deactivate_local_player_collision();
                 break;
             case 0x41B:
-                conversation_camera = create_conversation_camera(0x12);
+                conversation_camera = create_conversation_camera(18);
                 deactivate_local_player_collision();
                 break;
             case 0x41F:
-                conversation_camera = create_conversation_camera(0x13);
+                conversation_camera = create_conversation_camera(19);
                 deactivate_local_player_collision();
                 break;
             default:
@@ -276,8 +278,8 @@ void TObjNpcBase::update_conversation() {
     case 3:
         mode = 0;
         phase = 0;
-        targetId = 0xFFFF;
-        interactor = 0xFFFF;
+        targetId = NO_ENTITY_ID;
+        interactor = NO_ENTITY_ID;
         target = 0;
         quest_thread = 0;
         break;
@@ -294,7 +296,7 @@ void TObjNpcBase::update_wandering() {
         v.y = 0.0f;
         v.x = 0.0f;
         v.z = 1.0f;
-        angle = (s32)(182.04445f * (360.0f * this->random_ratio()));
+        angle = (s32)(DEGREES_TO_ANGLE * (360.0f * this->random_ratio()));
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, angle);
         rotate_vector_by_matrix(0, &v, &v);
@@ -396,7 +398,7 @@ void TObjNpcBase::refresh_target() {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             {
                 u32 id = targetId;
-                if (id != 0xFFFF) {
+                if (id != NO_ENTITY_ID) {
                     target = get_player_by_client_id(id);
                 } else {
                     target = 0;

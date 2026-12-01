@@ -78,9 +78,9 @@ TItemShoot *create_shoot_model_with_particles(TItemWeapon *owner, const Vec *pos
     TItemShoot *model = TItemShootModel::create_shoot_model(owner, pos, dir, life);
     TItemShootParticle *particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (model != NULL && particle != NULL) {
-        ((TItemShootModel *)model)->ang = 0x4000;
-        particle->spawn_slot_emitter(0x1BB, 0);
-        particle->spawn_slot_emitter(0x1BC, 1);
+        ((TItemShootModel *)model)->ang = ANGLE_DEGREES(90);
+        particle->spawn_slot_emitter(443, 0);
+        particle->spawn_slot_emitter(444, 1);
         particle->set_parent(model);
     }
     return model;
@@ -90,7 +90,7 @@ TItemShoot *TItemShoot::spawn_shoot_particle_attached(TItemWeapon *owner, const 
     TItemShoot *model = TItemShootModel::create_shoot_model(owner, pos, dir, life);
     TItemShootParticle *particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (model != NULL && particle != NULL) {
-        particle->spawn_slot_emitter(0x1BD, 0);
+        particle->spawn_slot_emitter(445, 0);
         particle->set_parent(model);
     }
     return model;
@@ -99,7 +99,7 @@ TItemShoot *TItemShoot::spawn_shoot_particle_attached(TItemWeapon *owner, const 
 TItemShoot *TItemShoot::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     TItemShootParticle *particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
     if (particle != NULL) {
-        particle->spawn_slot_emitter(0x12, 0);
+        particle->spawn_slot_emitter(18, 0);
     }
     return particle;
 }
@@ -257,7 +257,7 @@ TItemShoot *create_gun_shot(TItemWeapon *owner, const Vec *pos, const Vec *endpo
 TItemShoot *TItemShootGun::create(TItemWeapon *owner, const Vec *pos, const Vec *endpoint, f32 life) {
     TItemShootGun *result;
 
-    spawn_particle_effect(pos, 0x1BF);
+    spawn_particle_effect(pos, 447);
     result = new TItemShootGun(owner, pos, endpoint, life);
     if (result != 0) {
         result->set_texture_id(4);
@@ -285,7 +285,7 @@ TItemShootGun::TItemShootGun(void *owner, const Vec *pos, const Vec *endpoint, f
 }
 
 void TItemShootGun::hook() {
-    spin += 0x1999;
+    spin += ANGLE_DEGREES(36);
 }
 
 void TItemShootGun::render() {
@@ -318,7 +318,7 @@ TItemShootModelRotZ::TItemShootModelRotZ(TItemWeapon *owner, const Vec *pos, con
 }
 
 void TItemShootModelRotZ::hook() {
-    rot.z += 0xCCC;
+    rot.z += ANGLE_DEGREES(18);
 }
 
 void TItemShootModelRotZ::render() {

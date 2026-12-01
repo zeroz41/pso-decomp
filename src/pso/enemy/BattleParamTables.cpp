@@ -25,6 +25,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -82,7 +83,7 @@ void load_battle_param_entry(void) {
     {
       player_stats *p = dst->stats;
       s32 i;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(dst->stats); i++)
       {
         p->bswap();
         p++;
@@ -93,7 +94,7 @@ void load_battle_param_entry(void) {
     {
       AttackParams *p = bank->attacks;
       s32 i;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(bank->attacks); i++)
       {
         p->byteswap_packet();
         p++;
@@ -104,7 +105,7 @@ void load_battle_param_entry(void) {
     {
       s32 i;
       ActorParamBlock *p = bank->resistances;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(bank->resistances); i++)
       {
         p->swap_endian();
         p++;
@@ -115,10 +116,10 @@ void load_battle_param_entry(void) {
     {
       s32 i;
       BattleMovementParams *p = bank->movement;
-      for (i = 0; i < 0x60; i++)
+      for (i = 0; i < ARRAY_COUNT(bank->movement); i++)
       {
         s32 j;
-        for (j = 0; j < 6; j++)
+        for (j = 0; j < ARRAY_COUNT(p->words.integers); j++)
         {
           bswap_32(&p->words.floats[j]);
           bswap_32(&p->words.integers[j]);
@@ -250,7 +251,7 @@ s32 is_valid_battle_param_index(s32 index) {
     u8 valid;
 
     valid = 0;
-    if ((index >= 0) && (index < 0x60)) {
+    if ((index >= 0) && (index < 96)) {
         valid = 1;
     }
     return valid;
@@ -412,9 +413,9 @@ s32 calc_time_from_hms(char *time) {
     s32 hours;
     s32 minutes;
     s32 seconds;
-    hours = parse_two_digit_number(time + 0xC);
-    minutes = hours * 60 + parse_two_digit_number(time + 0xF);
-    seconds = minutes * 60 + parse_two_digit_number(time + 0x12);
+    hours = parse_two_digit_number(time + 12);
+    minutes = hours * 60 + parse_two_digit_number(time + 15);
+    seconds = minutes * 60 + parse_two_digit_number(time + 18);
     return (s32)(30.0f * (f32)seconds);
 }
 s32 parse_two_digit_number(const char *text) {
@@ -423,7 +424,7 @@ s32 parse_two_digit_number(const char *text) {
     return v;
 }
 s32 calc_alpha_shifted(f32 alpha) {
-    return (u32)(255.0f * alpha) << 0x18;
+    return (u32)(255.0f * alpha) << 24;
 }
 
 
@@ -587,7 +588,7 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         verts[0].y = bar_y;
         verts[1].y = bar_y;
         verts[2].y = bar_y;
-        draw_color_lines(&lines, 3, 20, size);
+        draw_color_lines(&lines, 3, 0x14, size);
     }
 }
 #pragma fp_contract reset

@@ -57,6 +57,9 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 extern "C" {
 BmlResource * illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -85,16 +88,16 @@ BmlResourceDescriptor illGillResourceDescriptor = {
     TObjEneIllGill_motion_name_table, 1, 10
 };
 TObjMotionAction illGillActions[10] = {
-    {1, 0, 0, 0.6f, 1},
-    {1, 1, 1, 0.8f, 1},
-    {2, 0, 4, 1.0f, 4},
-    {2, 0, 5, 1.0f, 4},
-    {2, 0, 8, 1.0f, 4},
-    {2, 0, 6, 1.0f, 8},
-    {3, 5, 9, 1.0f, 0x10},
-    {2, 8, 7, 1.0f, 0x20},
-    {3, 9, 2, 1.0f, 0x20},
-    {2, 0, 3, 1.0f, 0x20},
+    {MOTION_MODE_LOOP, 0, 0, 0.6f, 0x1},
+    {MOTION_MODE_LOOP, 1, 1, 0.8f, 0x1},
+    {MOTION_MODE_CHAIN, 0, 4, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 5, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 8, 1.0f, 0x4},
+    {MOTION_MODE_CHAIN, 0, 6, 1.0f, 0x8},
+    {MOTION_MODE_ONCE, 5, 9, 1.0f, 0x10},
+    {MOTION_MODE_CHAIN, 8, 7, 1.0f, 0x20},
+    {MOTION_MODE_ONCE, 9, 2, 1.0f, 0x20},
+    {MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x20},
 };
 EnemyMoveParams illGillMovement = {
     400.0f, 0.9f, 0x400, {0x1e0000, 0, 1, 0}
@@ -116,13 +119,13 @@ void TObjEneIllGill::load_shared_resources() {
     Vec *q;
 
     illGillResource = new BmlResource(1, &illGillResourceDescriptor, 0, 0, NULL);
-    ill_gill_boss_registration_id = register_boss(0x26);
-    ill_gill_combat_parameter_variants[0] = dispatch_shared_handler_b(0x26);
-    ill_gill_combat_parameter_variants[1] = dispatch_shared_handler_b(0x27);
-    ill_gill_combat_parameter_variants[2] = dispatch_shared_handler_b(0x28);
-    ill_gill_combat_parameter_variants[3] = dispatch_shared_handler_b(0x29);
-    ill_gill_resistance_params = register_object(0x26);
-    illGillAttackBehavior = (IllGillAttackBehavior *)dispatch_shared_handler_a(0x26);
+    ill_gill_boss_registration_id = register_boss(38);
+    ill_gill_combat_parameter_variants[0] = dispatch_shared_handler_b(38);
+    ill_gill_combat_parameter_variants[1] = dispatch_shared_handler_b(39);
+    ill_gill_combat_parameter_variants[2] = dispatch_shared_handler_b(40);
+    ill_gill_combat_parameter_variants[3] = dispatch_shared_handler_b(41);
+    ill_gill_resistance_params = register_object(38);
+    illGillAttackBehavior = (IllGillAttackBehavior *)dispatch_shared_handler_a(38);
     illGillModelNodeIndex = 0;
     q = &illGillWeaponEffectPosition;
     q->x = q->y = q->z = 0.0f;
@@ -147,7 +150,7 @@ void TObjEneIllGill::free_effect() {
 
 TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = TObjEneIllGill_class_name;
-    this->set_param(0x52);
+    this->set_param(82);
     this->apply_set_data(setData);
     this->clear_lobby_object_state();
     init_position_vectors();
@@ -201,7 +204,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     if (0.0f != parameters[0]) {
         actorFlags |= 0x2000;
         target = 0;
-        targetId = 0xFFFF;
+        targetId = NO_ENTITY_ID;
         VecCopy(&move_origin, &body_center);
         VecCopy(&move_destination, &body_center);
         chargeDistance = 0.0f;
@@ -313,15 +316,15 @@ void TObjEneIllGill::refresh_target() {
     f32 d;
     u16 t;
     TObjPlayer *ent;
-    if (is_actor_cadence_frame(0x1E)) {
+    if (is_actor_cadence_frame(30)) {
         if (fadingIn != 0) {
-            targetId = 0xFFFF;
+            targetId = NO_ENTITY_ID;
             target = 0;
             return;
         }
         if (test_actor_flags(0x10)) {
             i = 0;
-            best = 0xFFFF;
+            best = NO_ENTITY_ID;
             Vec v = ill_gill_target_zero_vec;
             bestDist = movementParameters->search_range * movementParameters->search_range;
             for (; i < registered_player_count + registered_enemy_count; i++) {
@@ -329,7 +332,7 @@ void TObjEneIllGill::refresh_target() {
                 if (pl == NULL) break;
                 if (!obj_is_hit_receivable(pl)) continue;
                 id = pl->get_entity_id();
-                if (id >= 0x4000) continue;
+                if (id >= FIRST_OBJECT_ID) continue;
                 if (id == entity_id) continue;
                 if (pl->actorFlags & 0x02000800) continue;
                 VecCopy(&v, &pl->body_center);
@@ -345,7 +348,7 @@ void TObjEneIllGill::refresh_target() {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
         t = targetId;
-        if (t < 0x1000) {
+        if (t < FIRST_ENEMY_ID) {
             ent = get_player_by_client_id(t);
             if (ent != 0) {
                 if (ent->get_floor() == get_current_floor()) {
@@ -358,7 +361,7 @@ void TObjEneIllGill::refresh_target() {
             set_actor_flags(0x04040000);
             return;
         }
-        if (t < 0x4000) {
+        if (t < FIRST_OBJECT_ID) {
             target = get_enemy_entity(t);
             clear_actor_flags(0x04040000);
         }
@@ -439,7 +442,7 @@ s32 TObjEneIllGill::project_step_to_ground(s32 angle) {
 }
 
 void TObjEneIllGill::clear_charge_hits() {
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(chargeHits); i++) {
         chargeHits[i] = NULL;
     }
 }
@@ -451,16 +454,16 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
     VecCopy((Vec *)&this->prev_position, (const Vec *)&this->position);
     VecCopy((Vec *)&scratch_vec, (const Vec *)&this->home_position);
     subtract_vector(&scratch_vec, &this->position);
-    ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, scratch_vec.z));
+    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z));
     if (this->project_step_to_ground(ang) == 1) {
         this->requested_action = 1;
         VecCopy((Vec *)&this->position, (const Vec *)&scratch_vec2);
         this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
     } else {
         if (fabs_float(scratch_vec.x) < fabs_float(scratch_vec.z)) {
-            ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+            ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
         } else {
-            ang = (s32)(10430.38043493439 * atan2_float(0.0f, scratch_vec.z));
+            ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, scratch_vec.z));
         }
         if (this->project_step_to_ground(ang) == 1) {
             this->requested_action = 1;
@@ -468,9 +471,9 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
             this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
         } else {
             if (fabs_float(scratch_vec.x) < fabs_float(scratch_vec.z)) {
-                ang = (s32)(10430.38043493439 * atan2_float(0.0f, scratch_vec.z));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, scratch_vec.z));
             } else {
-                ang = (s32)(10430.38043493439 * atan2_float(scratch_vec.x, 0.0f));
+                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
             }
             if (this->project_step_to_ground(ang) == 1) {
                 this->requested_action = 1;
@@ -525,7 +528,7 @@ void TObjEneIllGill::update_idle() {
         }
         break;
     }
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
     this->clear_actor_flags(0x200000);
 }
 
@@ -555,7 +558,7 @@ void TObjEneIllGill::update_forward_movement() {
         this->target = 0;
     }
     apply_actor_gravity(this, (s32 *)(0), 0.0f);
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_move_action() {
@@ -590,7 +593,7 @@ void TObjEneIllGill::update_chase_target() {
             VecCopy(&dir, (const Vec *)((u8 *)&target->body_center));
             subtract_vector(&dir, &body_center);
             a = angle_difference_abs(this->rotation.y,
-                                     (s32)(10430.38043493439 * atan2_float(dir.x, dir.z)));
+                                     (s32)(RADIANS_TO_ANGLE * atan2_float(dir.x, dir.z)));
             if (a < this->attack_params->get_attack_angle()) {
                 this->phase = 2;
             }
@@ -602,7 +605,7 @@ void TObjEneIllGill::update_chase_target() {
             d = horizontal_distance_squared(&move_destination, &body_center);
             t = r + this->bodies->radius;
             if (d < t * t) {
-                if (this->targetId == 0xFFFF) {
+                if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
                     this->phase = 0;
@@ -623,7 +626,7 @@ void TObjEneIllGill::update_chase_target() {
         }
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 s32 TObjEneIllGill::is_target_in_attack_range() {
@@ -641,7 +644,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             return 1;
         }
         dist = calc_xz_distance_sq(this, this->target, &v);
-        ang = angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(v.x, v.z)));
+        ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
         pl = this->target;
         if (pl->bodies != NULL) {
             rad = pl->bodies->radius - 1.0;
@@ -649,7 +652,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             rad = 10.0f;
         }
         id = pl->get_entity_id();
-        if (id < 0x1000) {
+        if (id < FIRST_ENEMY_ID) {
             s32 i;
             pl = this->target;
             if (((TObjPlayer *)pl)->check_player_flag1() == 1 || (enable_v2_features == 1 && pl->test_actor_flags(0x20))) {
@@ -662,7 +665,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
                 }
                 return 0;
             }
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(ill_gill_combat_parameter_variants); i++) {
                 f32 r2;
                 s32 m;
                 this->attack_params = ill_gill_combat_parameter_variants[i];
@@ -674,7 +677,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
                     return 1;
                 }
             }
-        } else if (id < 0x4000) {
+        } else if (id < FIRST_OBJECT_ID) {
             this->attack_params = ill_gill_combat_parameter_variants[0];
             if (dist <= (rad + this->attack_params->get_attack_range()) * (rad + this->attack_params->get_attack_range()) &&
                 ang <= this->attack_params->get_attack_angle()) {
@@ -736,7 +739,7 @@ void TObjEneIllGill::update_weapon_attack() {
     } else if (target_id < 0x4000U) {
         this->target = get_enemy_entity(target_id);
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x04040000);
@@ -777,24 +780,24 @@ void TObjEneIllGill::update_weapon_attack() {
                 case 1:
                     this->requested_action = 2;
                     if (this->primaryEffect == 0U) {
-                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1E);
+                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 30);
                     }
                     if (this->secondaryEffect == 0U) {
-                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1F);
+                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 31);
                     }
-                    this->hitFrame = 0x1E;
+                    this->hitFrame = 30;
                     this->tertiaryEffect = NULL;
                     play_sound_effect(0x4003A352, &position, 0, 0);
                     break;
                 case 2:
                     this->requested_action = 2;
                     if (this->primaryEffect == 0U) {
-                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 0xA1);
+                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 161);
                     }
                     if (this->secondaryEffect == 0U) {
-                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 0x188);
+                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 392);
                     }
-                    this->hitFrame = 0x1E;
+                    this->hitFrame = 30;
                     this->tertiaryEffect = NULL;
                     play_sound_effect(0x4003A352, &position, 0, 0);
                     break;
@@ -802,15 +805,15 @@ void TObjEneIllGill::update_weapon_attack() {
                 default:
                     this->requested_action = 3;
                     if (this->primaryEffect == 0U) {
-                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1C4);
+                        this->primaryEffect = create_particle_emitter((&weaponEffectPosition), 452);
                     }
                     if (this->secondaryEffect == 0U) {
-                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1C5);
+                        this->secondaryEffect = create_particle_emitter((&weaponEffectPosition), 453);
                     }
                     if (this->tertiaryEffect == 0U) {
-                        this->tertiaryEffect = create_particle_emitter((&weaponEffectPosition), 0x1C8);
+                        this->tertiaryEffect = create_particle_emitter((&weaponEffectPosition), 456);
                     }
-                    this->hitFrame = 0x23;
+                    this->hitFrame = 35;
                     play_sound_effect(0x4003A352, &position, 0, 0);
                     break;
                 }
@@ -870,7 +873,7 @@ void TObjEneIllGill::update_weapon_attack() {
         if ((u32) this->action_flags != 4U) {
             this->phase = 3;
             this->requested_action = 0;
-            this->actionTimer = 0x1E;
+            this->actionTimer = 30;
             this->free_resources();
         }
         break;
@@ -884,7 +887,7 @@ void TObjEneIllGill::update_weapon_attack() {
         break;
     }
     update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::free_resources() {
@@ -902,13 +905,13 @@ void TObjEneIllGill::free_resources() {
     }
 }
 
-void TObjEneIllGill::run_miss_reaction() { clear_actor_flags(256); }
+void TObjEneIllGill::run_miss_reaction() { clear_actor_flags(0x100); }
 
 void TObjEneIllGill::update_state_6() {
     this->clear_actor_flags((int)(0x04040000U));
     this->advance_animation();
     if (!(this->actorFlags & 0x800000)) {
-        apply_actor_gravity(this, (s32 *)(0), (f32) (0.0f));
+        apply_actor_gravity(this, (s32 *)(0), 0.0f);
     }
     update_collisions();
     if (actionTimer-- < 0) {
@@ -916,7 +919,7 @@ void TObjEneIllGill::update_state_6() {
         this->actionTimer = (s32) this->resetTimer;
         this->referenceHp = (s16) this->hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_hit_reaction() {
@@ -952,14 +955,14 @@ void TObjEneIllGill::update_damage_recovery() {
         if ((f32)this->hp < 0.25f * (f32)this->hpmax) {
             this->actorFlags |= 0x2000;
             this->target = 0;
-            this->targetId = 0xFFFF;
+            this->targetId = NO_ENTITY_ID;
             VecCopy(&this->move_origin, (const Vec *)(&body_center));
             VecCopy(&move_destination, (const Vec *)(&body_center));
             this->chargeDistance = 0.0f;
         }
         this->referenceHp = this->hp;
     }
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_death_reaction() {
@@ -969,7 +972,7 @@ void TObjEneIllGill::run_death_reaction() {
         this->requested_action = 6;
         bodies->flags = (s32) (bodies->flags & 0xFFFF7FFE);
         this->free_resources();
-        spawn_particle_effect(&body_center, 0xF2);
+        spawn_particle_effect(&body_center, 242);
         refresh_lobby_state();
         this->send_entity_set_flags();
     }
@@ -984,7 +987,7 @@ void TObjEneIllGill::update_death_fall() {
       this->phase = 0;
     case 0:
       apply_actor_gravity(this, (s32 *)(0), 0.0f);
-      if (this->is_passing_frame((f32)(10.0f)))
+      if (this->is_passing_frame(10.0f))
     {
       play_sound_effect(0x4003A351, &position, 0, 0);
       this->phase = 2;
@@ -996,21 +999,21 @@ void TObjEneIllGill::update_death_fall() {
       move_with_wall_slide(this);
       velocity.x *= 0.5f;
       this->velocity.z *= 0.5f;
-      if (this->is_passing_frame((f32)(30.0f)))
+      if (this->is_passing_frame(30.0f))
     {
       this->phase = 3;
-      spawn_particle_effect(&position, 0xF0);
+      spawn_particle_effect(&position, 240);
       return;
     }
       break;
     case 3:
-      if (this->is_passing_frame((f32)(52.0f)))
+      if (this->is_passing_frame(52.0f))
     {
       play_sound_effect(0x4003A358, &position, 0, 0);
-      spawn_dead_spot_kind0_scale15(&position, 0xA);
+      spawn_dead_spot_kind0_scale15(&position, 10);
       create_particle_emitter_pair(&position);
       this->phase = 4;
-      this->deathTimer = 0xA;
+      this->deathTimer = 10;
       return;
     }
       break;
@@ -1069,7 +1072,7 @@ void TObjEneIllGill::update_shadow_attack() {
             this->target = NULL;
         }
     } else {
-        this->targetId = 0xFFFFU;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x04040000);
@@ -1101,13 +1104,13 @@ void TObjEneIllGill::update_shadow_attack() {
                 Vec d = *(Vec *)((u8 *)&target->body_center);
                 Angle3 ang;
                 subtract_vector(&d, &shadowEffectPosition);
-                ang.x = (s32)(10430.38043493439 * atan2_float(d.z, newton_sqrtf(d.x * d.x + d.y * d.y)));
+                ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(d.z, newton_sqrtf(d.x * d.x + d.y * d.y)));
                 ang.y = 0;
-                ang.z = -(s32)(10430.38043493439 * atan2_float(d.x, d.y));
+                ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.y));
                 if (this->primaryEffect == 0U) {
-                    this->primaryEffect = (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 0x224);
+                    this->primaryEffect = (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 548);
                 }
-                spawn_directional_particle(&shadowEffectPosition, &ang, 0x223);
+                spawn_directional_particle(&shadowEffectPosition, &ang, 547);
             }
         }
         break;
@@ -1118,7 +1121,7 @@ void TObjEneIllGill::update_shadow_attack() {
             Vec w;
             VecCopy(&w, (const Vec *)((u8 *)&target->body_center));
             subtract_vector(&w, &body_center);
-            a = angle_difference_abs(this->rotation.y, (s32)(10430.38043493439 * atan2_float(w.x, w.z)));
+            a = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(w.x, w.z)));
             if (a < ((AttackParams *)(ill_gill_combat_parameter_variants[2]))->get_attack_angle()) {
                 VecCopy(&w, (const Vec *)((u8 *)&target->position));
                 subtract_vector(&w, &shadowEffectPosition);
@@ -1150,13 +1153,13 @@ void TObjEneIllGill::update_shadow_attack() {
         break;
     }
     this->update_collisions();
-    minimap_render_dot(&position, -0x5DB4, 1, 0);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma push
 #pragma opt_common_subs off
 void TObjEneIllGill::update_charge_attack() {
-    if (this->targetId < 0x1000) {
+    if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
             this->target = p;
@@ -1164,12 +1167,12 @@ void TObjEneIllGill::update_charge_attack() {
             this->target = NULL;
         }
     } else {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
     this->clear_actor_flags(0x40000);
     if (this->target == NULL) {
-        this->targetId = 0xFFFF;
+        this->targetId = NO_ENTITY_ID;
         this->clear_actor_flags(0x4202000);
         this->actionTimer = 0;
         return;
@@ -1191,7 +1194,7 @@ void TObjEneIllGill::update_charge_attack() {
             subtract_vector(&v, &this->body_center);
             d = this->turn_toward_direction((s32)(2.0f * (f32)this->movementParameters->turn_speed), &v);
             if (d < this->attack_params->get_attack_angle()) {
-                s32 ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+                s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
                 this->chargeDistance = 30.0f + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
                 if (this->chargeDistance < 100.0f) {
                     this->chargeDistance = 100.0f;
@@ -1213,7 +1216,7 @@ void TObjEneIllGill::update_charge_attack() {
                     this->actionTimer = 10;
                     play_sound_effect(0x4003A34E, &this->position, 0, 0);
                 } else {
-                    if (this->targetId == 0xFFFF) {
+                    if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
                         this->phase = 4;
@@ -1234,7 +1237,7 @@ void TObjEneIllGill::update_charge_attack() {
             subtract_vector(&v, &this->body_center);
             d = this->turn_toward_direction((s32)(2.0f * (f32)this->movementParameters->turn_speed), &v);
             if (d < this->attack_params->get_attack_angle()) {
-                s32 ang = (s32)(10430.38043493439 * atan2_float(v.x, v.z));
+                s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
                 this->chargeDistance = 30.0f + (newton_sqrtf(TObjPlayer::calc_distance_to_client(this, this->targetId, NULL)) + this->get_collision_body_radius(0));
                 if (this->chargeDistance < 100.0f) {
                     this->chargeDistance = 100.0f;
@@ -1248,7 +1251,7 @@ void TObjEneIllGill::update_charge_attack() {
                 pop_matrices(1);
                 vec3_add_to(&v, &this->body_center);
                 if (select_enemy_destination(this, v, 1) == 0 && select_enemy_destination(this, this->target->body_center, 1) == 0) {
-                    if (this->targetId == 0xFFFF) {
+                    if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
                         this->phase = 4;
@@ -1268,10 +1271,10 @@ void TObjEneIllGill::update_charge_attack() {
             this->clear_actor_flags(0x4000000);
             this->clear_player_status_flag(0, 0x80);
             if (this->primaryEffect == 0) {
-                this->primaryEffect = create_particle_emitter(&this->chargeEffectPosition1, 0x222);
+                this->primaryEffect = create_particle_emitter(&this->chargeEffectPosition1, 546);
             }
             if (this->secondaryEffect == 0) {
-                this->secondaryEffect = create_particle_emitter(&this->chargeEffectPosition2, 0x222);
+                this->secondaryEffect = create_particle_emitter(&this->chargeEffectPosition2, 546);
             }
         }
         break;
@@ -1286,7 +1289,7 @@ void TObjEneIllGill::update_charge_attack() {
             this->play_speed = this->action_table[this->requested_action].speed;
         }
         this->advance_animation();
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->chargeHits); i++) {
 
             hit = &this->chargeHits[i];
             if (*hit == NULL) {
@@ -1294,7 +1297,7 @@ void TObjEneIllGill::update_charge_attack() {
                 if (p == NULL) {
                     break;
                 }
-                if (p->get_entity_id() >= 0x1000) {
+                if (p->get_entity_id() >= FIRST_ENEMY_ID) {
                     break;
                 }
                 if (this->find_actor_body_contact(p, 10000.0f) != 0 &&
@@ -1324,7 +1327,7 @@ void TObjEneIllGill::update_charge_attack() {
             d2 = horizontal_distance_squared(&this->move_destination, &this->body_center);
             t = spd + this->bodies->radius;
             if (d2 < t * t || this->movementParameters->search_range * this->movementParameters->search_range < d2 || 120.0f < (f32)(c = this->chargeFrames)) {
-                if (this->targetId == 0xFFFF) {
+                if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
                     this->phase = 4;
@@ -1359,13 +1362,13 @@ void TObjEneIllGill::update_charge_attack() {
         if (this->actionTimer < 0) {
             this->clear_actor_flags(0x200000);
             this->actionTimer = 0;
-            this->targetId = 0xFFFF;
+            this->targetId = NO_ENTITY_ID;
             this->target = NULL;
         }
         break;
     }
     this->refresh_collision_body_centers();
-    minimap_render_dot(&this->position, -0x5DB4, 1, 0);
+    minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 #pragma pop
@@ -1374,10 +1377,10 @@ TObjIllGillKage::TObjIllGillKage(TObject *parent, TObjBase *target) : TObjBase(p
     if (target != NULL) {
         VecCopy(&position, &target->position);
         this->target_id = target->get_entity_id();
-        this->timer = 0xB4;
+        this->timer = 180;
         this->state = 0;
     } else {
-        this->target_id = 0xFFFFU;
+        this->target_id = NO_ENTITY_ID;
         ((TObject *)this)->queue_destruction();
     }
 }

@@ -22,7 +22,7 @@ NJS_TEXLIST *game_start_player_instance;
 void TAdGameStartSubGC::draw_background() {
     begin_screen_draw(1);
     set_texture_list(game_start_player_instance);
-    set_draw_texture_and_color(0, ((m_alpha << 0x18) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
     draw_textured_quad_at_depth(&m_quad.x0, 0.01f * (f32)m_cell + 0.8f);
     end_screen_draw();
 }
@@ -38,12 +38,12 @@ void TAdGameStartSubGC::run_task() {
     m_frame = (m_frame + 1);
     frame = m_frame;
     if (frame < 4) {
-        m_scale_x = (f32) ((3.0f) - ((0.6666667f) * (f32) frame));
-        m_scale_y = (f32) ((3.0f) - ((0.6666667f) * (f32) m_frame));
-    } else if (frame > 0x1C) {
-        m_scale_x = (f32) ((1.0f) - ((-0.6666667f) * (frame - 0x1D)));
-        m_scale_y = (f32) ((1.0f) - ((-0.6666667f) * (m_frame - 0x1D)));
-        if ((s32) m_frame > 0x1D) {
+        m_scale_x = (f32) (3.0f - (0.6666667f * (f32) frame));
+        m_scale_y = (f32) (3.0f - (0.6666667f * (f32) m_frame));
+    } else if (frame > 28) {
+        m_scale_x = (f32) (1.0f - (-0.6666667f * (frame - 29)));
+        m_scale_y = (f32) (1.0f - (-0.6666667f * (m_frame - 29)));
+        if ((s32) m_frame > 29) {
             m_alpha = (m_alpha - 0x55);
         }
         alpha = m_alpha;
@@ -74,20 +74,20 @@ TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *lay
     color = layout->color;
     m_color = color;
     m_frame = -1;
-    m_scale_x = (3.0f);
-    m_scale_y = (3.0f);
+    m_scale_x = 3.0f;
+    m_scale_y = 3.0f;
     m_alpha = 0xFF;
     game_start_player_instance = get_multiplay_texture_list();
-    m_rest.x0 = (64.0f) * (f32)m_cell + m_origin.x;
+    m_rest.x0 = 64.0f * (f32)m_cell + m_origin.x;
     m_rest.y0 = m_origin.y;
-    m_rest.x1 = (64.0f) * (m_cell + 1) + m_origin.x;
-    m_rest.y1 = (128.0f) + m_origin.y;
-    m_center_x = (0.5f) * (m_rest.x1 - m_rest.x0) + m_rest.x0;
-    m_center_y = (0.5f) * (m_rest.y1 - m_rest.y0) + m_rest.y0;
-    m_quad.u0 = (64.0f) * (f32)m_cell / 512.0f;
-    m_quad.v0 = (0.0f);
-    m_quad.u1 = ((64.0f) * (m_cell + 1) - (1.0f)) / 512.0f;
-    m_quad.v1 = (0.25f);
+    m_rest.x1 = 64.0f * (m_cell + 1) + m_origin.x;
+    m_rest.y1 = 128.0f + m_origin.y;
+    m_center_x = 0.5f * (m_rest.x1 - m_rest.x0) + m_rest.x0;
+    m_center_y = 0.5f * (m_rest.y1 - m_rest.y0) + m_rest.y0;
+    m_quad.u0 = 64.0f * (f32)m_cell / 512.0f;
+    m_quad.v0 = 0.0f;
+    m_quad.u1 = (64.0f * (m_cell + 1) - 1.0f) / 512.0f;
+    m_quad.v1 = 0.25f;
 }
 #pragma pop
 

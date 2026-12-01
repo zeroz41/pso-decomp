@@ -207,6 +207,8 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/map/Episode.h"
+#include "pso/item/Meseta.h"
+#include "pso/system/ArrayCount.h"
 
 // ---- TLobby_80104374.cpp
 
@@ -437,7 +439,7 @@ int get_drop_flag() {  return lobby_drop_flag; }
 
 ItemCreateFunction get_tool_factory_for_item(u8 *item) {
     u8 i = item[1];
-    if (i < 0x18) {
+    if (i < ARRAY_COUNT(item_tool_factory_table)) {
         return item_tool_factory_table[i];
     }
     return TItemObject::create;
@@ -445,7 +447,7 @@ ItemCreateFunction get_tool_factory_for_item(u8 *item) {
 
 ItemCreateFunction get_weapon_factory_for_item(u8 *item) {
     u8 i = item[1];
-    if (i < 0xAA) {
+    if (i < ARRAY_COUNT(weapon_factory_table)) {
         return weapon_factory_table[i];
     }
     return create_common_weapon;
@@ -468,8 +470,8 @@ void normalize_drop_area(s32 *p) {
     s32 v;
     if (is_quest_active() && p != NULL) {
         switch (*p) {
-        case 0x10:
-        case 0x11:
+        case AREA_BATTLE1:
+        case AREA_BATTLE2:
             *p = TItemDropSub::get_box_drop_area();
             return;
         }
@@ -477,30 +479,49 @@ void normalize_drop_area(s32 *p) {
     if (get_episode() == EPISODE_1) {
         if (p != NULL) {
             v = *p;
-            if (v > 10) {
+            if (v > AREA_RUINS3) {
                 switch (v) {
-                case 11:
-                    *p = 3;
+                case AREA_DRAGON:
+                    *p = AREA_CAVE1;
                     break;
-                case 12:
-                    *p = 6;
+                case AREA_DE_ROL_LE:
+                    *p = AREA_MINE1;
                     break;
-                case 13:
-                    *p = 8;
+                case AREA_VOL_OPT:
+                    *p = AREA_RUINS1;
                     break;
                 default:
-                    *p = 10;
+                    *p = AREA_RUINS3;
                     break;
                 }
-            } else if (v < 1) {
-                *p = 1;
+            } else if (v < AREA_FOREST1) {
+                *p = AREA_FOREST1;
             }
         }
     } else if (p != NULL) {
         v = *p;
-        if (v >= 0x13 && v < 0x24) {
-            s32 remap[17] = { 1, 2, 3, 4, 8, 5, 6, 7, 8, 9, 10, 9, 10, 3, 5, 8, 10 };
-            *p = remap[(u32)(v - 0x13)];
+        if (v >= AREA_VR_TEMPLE_ALPHA && v < AREA_COUNT) {
+            // The Episode 1 area whose drops each Episode 2 area uses.
+            s32 remap[AREA_COUNT - AREA_VR_TEMPLE_ALPHA] = {
+                AREA_FOREST1, // VR Temple Alpha
+                AREA_FOREST2, // VR Temple Beta
+                AREA_CAVE1,   // VR Spaceship Alpha
+                AREA_CAVE2,   // VR Spaceship Beta
+                AREA_RUINS1,  // Central Control Area
+                AREA_CAVE3,   // Jungle North
+                AREA_MINE1,   // Jungle East
+                AREA_MINE2,   // Mountain
+                AREA_RUINS1,  // Seaside
+                AREA_RUINS2,  // Seabed Upper
+                AREA_RUINS3,  // Seabed Lower
+                AREA_RUINS2,  // Gal Gryphon
+                AREA_RUINS3,  // Olga Flow
+                AREA_CAVE1,   // Barba Ray
+                AREA_CAVE3,   // Gol Dragon
+                AREA_RUINS1,  // Seaside Night
+                AREA_RUINS3,  // Tower
+            };
+            *p = remap[(u32)(v - AREA_VR_TEMPLE_ALPHA)];
         }
     }
 }
@@ -1016,11 +1037,11 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
 
           case 5:
 
-          case 0x10:
+          case 16:
 
-          case 0x12:
+          case 18:
 
-          case 0x15:
+          case 21:
             flags |= 1;
             break;
 
@@ -1079,7 +1100,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
       break;
 
     case 4:
-      meseta_limit = 0xf423f;
+      meseta_limit = MESETA_MAX;
       if (meseta_limit < item->data2.price)
     {
       flags |= 0x20;
@@ -1218,7 +1239,7 @@ void TObjChara::request_box_item_drop(const Vec *, s32 random_item) {
                     G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
                     packet.init();
                     drop.floor = get_current_floor();
-                    drop.rt_index = 0x30;
+                    drop.rt_index = RT_INDEX_BOX;
                     drop.pos.x = position.x;
                     drop.pos.z = position.z;
                     drop.room = room;
@@ -1352,7 +1373,7 @@ G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init()
     __base_G_StandardDropItemRequest_PC_V3_BB_6x60.init();
     G_UnusedHeader &header = __base_G_StandardDropItemRequest_PC_V3_BB_6x60.__base_G_StandardDropItemRequest_DC_6x60.header;
     header.subcommand = 0xA2;
-    header.size = 0x0A;
+    header.size = 10;
     return this;
 }
 

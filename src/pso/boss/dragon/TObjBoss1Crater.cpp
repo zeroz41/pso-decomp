@@ -25,6 +25,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"
+#include "pso/system/ArrayCount.h"
 
 
 BmlResource *dragon_ground_resource;
@@ -79,7 +80,7 @@ void TObjBoss1Crater::run_task() {
         if (call_vt13_with_default(&boss1_crater_attack_params.contact, &params.attack, attack_history) != 0) {
             s32 m = attack_target_list_count(attack_history);
             for (s32 j = n; j < m; j++) {
-                hit_timers[j] = 0x3C;
+                hit_timers[j] = 60;
             }
         }
     }
@@ -109,12 +110,12 @@ void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, 
         if (body->flags & 0x04000000) {
             DirectAttackPayload payload = *attack;
             chara->receive_direct_attack(owner, payload, body, -1, -1);
-            if (attack_kind == 0x13 && !(chara->actorFlags & 0x20)) {
+            if (attack_kind == 19 && !(chara->actorFlags & 0x20)) {
                 apply_dragon_hit_ailment(chara);
             }
             return;
         }
-        off += 0x2C;
+        off += sizeof(CollisionBody);
     }
 }
 
@@ -132,12 +133,12 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     bodies->radius = r;
     VecCopy(&position, pos);
     rotation.y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    emitter = create_particle_emitter(&position, 0x40);
+    emitter = create_particle_emitter(&position, 64);
     attack_history = new AreaAttackHistory(4);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(hit_timers); i++) {
         hit_timers[i] = 0;
     }
-    if (TObjBoss1Crater::instance_count < 0x14) {
+    if (TObjBoss1Crater::instance_count < ARRAY_COUNT(TObjBoss1Crater::instance_list)) {
         TObjBoss1Crater::instance_list[TObjBoss1Crater::instance_count++] = this;
     }
     switch (TBoss1Dragon::isV2Mode()) {
@@ -145,13 +146,13 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
         attack_kind = 1;
         break;
     case 1:
-        attack_kind = 0x13;
+        attack_kind = 19;
         break;
     }
 }
 
 s32 TObjBoss1Crater::is_count_below_limit() {
-    return TObjBoss1Crater::instance_count < 0x14;
+    return TObjBoss1Crater::instance_count < 20;
 }
 
 TObjBoss1Crater *TObjBoss1Crater::create(TObject *parent, Vec *pos) {
@@ -200,7 +201,7 @@ void TObjBoss1Crater::free_resources() {  }
 void clear_boss1_crater_instances(void) {
     s32 i;
     TObjBoss1Crater::instance_count = 0;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < ARRAY_COUNT(TObjBoss1Crater::instance_list); i++) {
         TObjBoss1Crater::instance_list[i] = 0;
     }
 }

@@ -10,11 +10,12 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
+#include "pso/math/AngleUnits.h"
 
 // Slides the barrel back by barrel_offset (the name s_rank_bazooka_slide_barrel was inferred).
 void TItemWeaponSRankBazooka::transform_model_node() {
     if (get_model_node_counter() == 1) {
-        translate_matrix(0, 0.0f, (-1.0f) * barrel_offset, 0.0f);
+        translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }
 }
 
@@ -25,14 +26,14 @@ void TItemWeaponSRankBazooka::update_weapon() {
     Vec v;
     s32 a[3];
     if (recoil_state == 1) {
-        ::approach_value(&barrel_offset, (-0.5f), (-2.0f));
-        if ((-2.0f) == barrel_offset) {
+        ::approach_value(&barrel_offset, -0.5f, -2.0f);
+        if (-2.0f == barrel_offset) {
             recoil_state = 2;
-            ang = owner->rotation.y + 0x4000;
+            ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
             v.y = 0.0f;
             v.z = cos_table_lookup(ang);
-            a[0] = 0x4000;
+            a[0] = ANGLE_DEGREES(90);
             a[1] = owner->rotation.y;
             a[2] = 0;
             launch_weapon_casing(tl_05, this, 3, &v, a);

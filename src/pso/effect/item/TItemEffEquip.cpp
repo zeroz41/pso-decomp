@@ -10,6 +10,7 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "types.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 // The anchor's collision body: a sphere of radius 3.
 extern const CollisionBody equip_anchor_body = {
@@ -23,7 +24,7 @@ TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 nod
     this->client_id = client_id;
     this->node = node;
     copy_collision_body(&body, &equip_anchor_body);
-    if (this->get_entity_id() == 0xFFFF) {
+    if (this->get_entity_id() == NO_ENTITY_ID) {
         set_entity_id(pop_free_entity_id());
     }
     set_collision_body(&body);
@@ -36,7 +37,7 @@ TItemEffEquipAnchor::~TItemEffEquipAnchor() {
         unregister_object_by_id();
         clear_collision_bodies();
         push_free_entity_id(this->get_entity_id());
-        set_entity_id(0xFFFF);
+        set_entity_id(NO_ENTITY_ID);
     }
 }
 

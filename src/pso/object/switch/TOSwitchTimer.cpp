@@ -12,6 +12,7 @@
 #include "pso/object/switch/TOChatSensor.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
+#include "pso/system/ArrayCount.h"
 #pragma readonly_strings on
 
 void handle_6x93_set_switch_flag_from_timer(G_SetSwitchFlagFromTimer_6x93 *command) {
@@ -32,7 +33,7 @@ void TOSwitchTimer::send_switch_states() {
     u16 *switch_id;
     s32 i;
     if ((u32) this->mode == 0U) {
-        if ((u16) this->trigger_switch < 0x100U) {
+        if ((u16) this->trigger_switch < 256U) {
             clear_packet.init();
             clear_packet.switch_flag_floor = this->floor;
             clear_packet.switch_flag_num = this->trigger_switch;
@@ -44,7 +45,7 @@ void TOSwitchTimer::send_switch_states() {
         switch_id = target_switches;
         i = 0;
         do {
-            if ((u16) *switch_id < 0x100U) {
+            if ((u16) *switch_id < 256U) {
                 set_packet.init();
                 set_packet.switch_flag_floor = this->floor;
                 set_packet.switch_flag_num = *switch_id;
@@ -53,7 +54,7 @@ void TOSwitchTimer::send_switch_states() {
             }
             i += 1;
             switch_id++;
-        } while (i != 3);
+        } while (i != ARRAY_COUNT(target_switches));
     }
 }
 #pragma pop
@@ -80,16 +81,16 @@ void TOSwitchTimer::init_from_set_data() {
     }
     this->steady_after = (s32)this->duration * 3 / 4;
     this->trigger_switch = this->set_params[0];
-    if (this->trigger_switch < 0x100) {
+    if (this->trigger_switch < 256) {
         this->trigger_state = is_current_floor_switch_set(this->trigger_switch);
     } else {
         this->trigger_switch = 0xFFFF;
         this->trigger_state = 0;
     }
     ids = target_switches;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         *ids = (u32)set_params[i] >> 16;
-        if (*ids >= 0x100) {
+        if (*ids >= 256) {
             *ids = 0xFFFF;
         }
         ids++;

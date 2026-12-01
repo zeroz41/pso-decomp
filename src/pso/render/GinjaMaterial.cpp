@@ -19,6 +19,7 @@
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/GinjaView.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma scheduling off
 typedef void (*GinjaPreCallback)(s32 first);
@@ -505,7 +506,7 @@ void prepare_ginja_model(void) {
         disable_scene_fog();
         apply_scene_fog();
     }
-    for (s32 i = 0; i < 11; ++i) {
+    for (s32 i = 0; i < ARRAY_COUNT(ginja_material_cache.dirty); ++i) {
         ginja_material_cache.parameters[i] = 0;
         ginja_material_cache.dirty[i] = -1;
     }

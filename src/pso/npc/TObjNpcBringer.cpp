@@ -19,8 +19,8 @@
 
 const char *TObjNpcBringer::name = "TObjNpcBringer";
 TObjMotionAction npc_bringer_animation_table[2] = {
-    {1, 0, 9, 0.8f, 1},
-    {1, 0, 10, 1.0f, 1},
+    {MOTION_MODE_LOOP, 0, 9, 0.8f, 0x1},
+    {MOTION_MODE_LOOP, 0, 10, 1.0f, 0x1},
 };
 CollisionBody TObjNpcBringer::collision_body_parts[2] = {
     {{0.0f, 20.0f, 5.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f},

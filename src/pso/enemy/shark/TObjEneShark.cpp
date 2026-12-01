@@ -47,6 +47,8 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 extern player_stats **shark_resource_node;
 extern AttackParams **shark_resource_buf;
@@ -90,8 +92,8 @@ void TObjEneShark::spawn_death_effect() {
     rotate_vector_by_matrix(0, &stack, &stack);
     pop_matrix();
     vec3_add_to(&stack, &position);
-    spawn_ground_effect(&stack, 0x23);
-    spawn_dead_spot_kind1_scale7_5(&stack, 0xF);
+    spawn_ground_effect(&stack, 35);
+    spawn_dead_spot_kind1_scale7_5(&stack, 15);
 }
 
 void TObjEneShark::update_attack_trail() {
@@ -142,15 +144,15 @@ void TObjEneShark::apply_clamped_mode_param() {
     switch ((s32)subtype) {
     case 2:
         variant = 1;
-        set_param(0x12);
+        set_param(18);
         return;
     case 1:
         variant = 0;
-        set_param(0x11);
+        set_param(17);
         return;
     default:
         variant = 2;
-        set_param(0x10);
+        set_param(16);
         return;
     }
 }
@@ -183,9 +185,9 @@ void TObjEneShark::beast_update_appear() {
 
 void update_particle_by_phase(NJS_OBJECT *) {
     switch (shark_render_node_index) {
-    case 0x10:
-    case 0x1A:
-    case 0x20:
+    case 16:
+    case 26:
+    case 32:
         begin_effect_render();
         break;
     default:
@@ -257,7 +259,7 @@ void TObjEneShark::render() {
       s16 *p = model->child->sibling->sibling->chunk_model->polygon_list;
       a = p[2];
       b = p[3];
-      p[2] = -0xB4;
+      p[2] = -180;
       v26 = a;
       v27 = b;
       model->child->sibling->sibling->chunk_model->polygon_list[3] = -1;
@@ -388,17 +390,17 @@ BmlResourceDescriptor bm_ene_bm1_shark_resource_descriptor = {
     bm_ene_bm1_shark_bml_filename, bm_ene_bm1_shark_model_names, bm_ene_bm1_shark_motion_names, 3, 12,
 };
 TObjMotionAction shark_action_table[11] = {
-    { 1, 0, 9, 0.6f, 0x1 },
-    { 2, 0, 7, 0.6f, 0x20 },
-    { 1, 2, 11, 1.0f, 0x1 },
-    { 2, 0, 1, 1.0f, 0x4 },
-    { 2, 0, 2, 1.0f, 0x4 },
-    { 1, 0, 8, 1.0f, 0x1 },
-    { 2, 0, 3, 1.0f, 0x8 },
-    { 2, 0, 10, 0.8f, 0x20 },
-    { 3, 0, 5, 0.6f, 0x10 },
-    { 3, 0, 4, 0.6f, 0x10 },
-    { 2, 0, 6, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 2, 11, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4 },
+    { MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x8 },
+    { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20 },
 };
 // Per-subtype movement parameters the ctor points movementParameters at.
 EnemyMoveParams shark_movement_params[3] = {
@@ -459,28 +461,28 @@ void TObjEneShark::load_resources() {
     shark_attack_motion_3_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     shark_attack4_trail_buffer = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     shark_attack_motion_3_trail->sample_two_nodes(shark_bml_resource->models->model, (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[3].motion].motion, 5, 8);
-    shark_attack4_trail_buffer->sample_two_nodes(shark_bml_resource->models->model, (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[4].motion].motion, 0xA, 0xD);
+    shark_attack4_trail_buffer->sample_two_nodes(shark_bml_resource->models->model, (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[4].motion].motion, 10, 13);
     shark_resource_node = new player_stats *[3];
     shark_resource_buf = new AttackParams *[3];
     shark_resource_data = new ActorParamBlock *[3];
     shark_resource_buffer = new BattleMovementParams *[3];
-    shark_resource_node[0] = register_boss(0x4F);
-    shark_resource_node[1] = register_boss(0x50);
-    shark_resource_node[2] = register_boss(0x51);
-    shark_resource_buf[0] = dispatch_shared_handler_b(0x54);
-    shark_resource_buf[1] = dispatch_shared_handler_b(0x55);
-    shark_resource_buf[2] = dispatch_shared_handler_b(0x56);
-    shark_resource_data[0] = register_object(0x4E);
-    shark_resource_data[1] = register_object(0x4F);
-    shark_resource_data[2] = register_object(0x50);
-    shark_resource_buffer[0] = dispatch_shared_handler_a(0x4E);
-    shark_resource_buffer[1] = dispatch_shared_handler_a(0x4F);
-    shark_resource_buffer[2] = dispatch_shared_handler_a(0x50);
+    shark_resource_node[0] = register_boss(79);
+    shark_resource_node[1] = register_boss(80);
+    shark_resource_node[2] = register_boss(81);
+    shark_resource_buf[0] = dispatch_shared_handler_b(84);
+    shark_resource_buf[1] = dispatch_shared_handler_b(85);
+    shark_resource_buf[2] = dispatch_shared_handler_b(86);
+    shark_resource_data[0] = register_object(78);
+    shark_resource_data[1] = register_object(79);
+    shark_resource_data[2] = register_object(80);
+    shark_resource_buffer[0] = dispatch_shared_handler_a(78);
+    shark_resource_buffer[1] = dispatch_shared_handler_a(79);
+    shark_resource_buffer[2] = dispatch_shared_handler_a(80);
     shark_render_node_index = 0;
     {
         s16 ids[3] = { 0x2F, 0x30, 0x31 };
         NpcAnimationBinding anim = { shark_bml_resource->motions, shark_action_table, 0, 2, 12 };
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(ids); i++) {
             TObjNpcEnemy::register_animated_chunk(ids[i], shark_bml_resource->models[i].model, shark_bml_resource->models[i].texlist, &anim,
                 7.5f, 0.0f);
         }
@@ -514,13 +516,13 @@ s32 TObjEneMoja::calc_technique_level() {
             return 0;
         }
         if (game_difficulty_selection == 3) {
-            if (v > 0x1D) {
-                v = 0x1D;
+            if (v > 29) {
+                v = 29;
             }
             return v;
         }
-        if (v > 0xE) {
-            v = 0xE;
+        if (v > 14) {
+            v = 14;
         }
     }
     return v;
@@ -558,8 +560,9 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     update_prev_position();
     copy_position();
     initialize_enemy_photon_effect(this);
-    move_timer = (s32)(182.04445f * (360.0f * random_ratio()));
-    resetTimer = 0xF;
+    // Random start phase in 0..65535, written as a random angle.
+    move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+    resetTimer = 15;
     timer = resetTimer;
     phase = 0;
     retreat_timer = 0;
@@ -602,7 +605,7 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     far_anim_speed = shark_resource_buffer[subtype]->values.floats[1];
     near_move_speed = shark_resource_buffer[subtype]->values.floats[2];
     near_anim_speed = shark_resource_buffer[subtype]->values.floats[3];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }
     clear_lobby_object_state();

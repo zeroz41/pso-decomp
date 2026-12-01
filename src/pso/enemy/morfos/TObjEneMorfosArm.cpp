@@ -50,7 +50,7 @@ void TObjEneMorfosArm::run_task() {
     }
     VecCopy(&position, morfos->get_arm_point());
     rotation.y = morfos->get_rotation_y();
-    if (motion_flags & 0x10) {
+    if (motion_flags & MOTION_HELD) {
         queue_destruction();
     }
 }

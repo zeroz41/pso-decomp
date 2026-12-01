@@ -15,6 +15,8 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/vector.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 
@@ -35,18 +37,18 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     m_name = multi_confirm_name;
     state = 0;
     guide = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(players); i++) {
         players[i] = 0;
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    new TAdTitleGC(this, 0x10);
+    new TAdTitleGC(this, 16);
     new TAdTitleTexGC(this);
     count = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         ids[i] = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(players); i++) {
         if (is_multiplayer_character_slot_selected(i)) {
             ids[count] = i;
             count++;
@@ -62,7 +64,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     ok = new TAdMultiOkGC(this, &arg);
     p = new TAdGuideTxtGC(this);
     guide = p;
-    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(0x25, 0))));
+    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(37, 0))));
     guide->set_line(1, multi_confirm_empty_line);
     set_preview_camera();
 }
@@ -80,7 +82,7 @@ void TAdMultiConfirmGC::run_task() {
         this->state = 1;
         break;
     case 1:
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(players); i++) {
             if (players[i] != NULL) {
                 players[i]->request_state(2);
             }
@@ -121,7 +123,7 @@ void TAdMultiConfirmGC::set_preview_camera() {
     Vec a = {0.0f, 0.0f, -100.0f};
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
-    cam.fov = 0x1999;
+    cam.fov = ANGLE_DEGREES(36);
     activate_camera_mode(9);
     set_active_camera_pose_from_params(&cam);
 }
@@ -131,7 +133,7 @@ void TAdMultiConfirmGC::restore_default_camera() {
     Vec a = {0.0f, 0.0f, -100.0f};
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
-    cam.fov = 0x36C1;
+    cam.fov = ANGLE_DEGREES(77);
     activate_camera_mode(9);
     set_active_camera_pose_from_params(&cam);
 }

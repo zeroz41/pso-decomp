@@ -5,7 +5,7 @@
 
 
 void TItemToolTelepipe::apply_use_effect() {
-    launch_technique(0xE, 0, this->owner);
+    launch_technique(14, 0, this->owner);
 }
 
 TItemToolTelepipe::~TItemToolTelepipe() {}

@@ -22,7 +22,7 @@ public:
     // Copies the groups up to the first one without a model.
     void set_groups(CsnGroup *source);
 
-    CsnGroup *groups[0x200];
+    CsnGroup *groups[512];
 };
 LAYOUT_ASSERT(TMapCsnCtrlExtent, sizeof(TMapCsnCtrl) == 0x81C);
 

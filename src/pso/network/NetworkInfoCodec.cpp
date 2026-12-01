@@ -1,8 +1,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "pso/network/NetworkInfoCodec.h"
+#include "pso/system/ArrayCount.h"
 char network_info_file_header[19] = "GAMECUBE_NETINFO\r\n";
-extern char network_info_unparsed_config_lines[0x400];
+extern char network_info_unparsed_config_lines[1024];
 extern char network_info_config_key_iver[5];
 extern char network_info_config_key_cnum[5];
 extern char network_info_config_key_mnum[5];
@@ -107,9 +108,9 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
     } else if (strncmp(s, network_info_config_key_bnum, 4) == 0) {
         q->bnum = parse_network_info_config_decimal(s, n);
     }
-    if (network_info_config_field_handled == 0 && i < 6) {
+    if (network_info_config_field_handled == 0 && i < ARRAY_COUNT(q->a)) {
         if (strncmp(s, network_info_config_key_nam, 3) == 0) {
-            copy_network_info_config_string(q->a[i].name, s, n, 0x20);
+            copy_network_info_config_string(q->a[i].name, s, n, sizeof(q->a[i].name));
         } else if (strncmp(s, network_info_config_key_pan, 3) == 0) {
             q->a[i].pan = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_man, 3) == 0) {
@@ -120,13 +121,13 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
             q->a[i].urn = parse_network_info_config_decimal(s, n);
         }
     }
-    if (network_info_config_field_handled == 0 && i < 6) {
+    if (network_info_config_field_handled == 0 && i < ARRAY_COUNT(q->b)) {
         if (strncmp(s, network_info_config_key_pn, 3) == 0) {
-            copy_network_info_config_string(q->b[i].provider_name, s, n, 0x20);
+            copy_network_info_config_string(q->b[i].provider_name, s, n, sizeof(q->b[i].provider_name));
         } else if (strncmp(s, network_info_config_key_li, 3) == 0) {
-            copy_network_info_config_string(q->b[i].login_user, s, n, 0x80);
+            copy_network_info_config_string(q->b[i].login_user, s, n, sizeof(q->b[i].login_user));
         } else if (strncmp(s, network_info_config_key_lp, 3) == 0) {
-            copy_network_info_config_string(q->b[i].login_password, s, n, 0x20);
+            copy_network_info_config_string(q->b[i].login_password, s, n, sizeof(q->b[i].login_password));
         } else if (strncmp(s, network_info_config_key_d1, 3) == 0) {
             q->b[i].dns_server1 = parse_network_info_config_hex(s, n);
         } else if (strncmp(s, network_info_config_key_d2, 3) == 0) {
@@ -134,7 +135,7 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
         } else if (strncmp(s, network_info_config_key_it, 3) == 0) {
             q->b[i].it = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_pxs, 3) == 0) {
-            copy_network_info_config_string(q->b[i].proxy_server, s, n, 0x40);
+            copy_network_info_config_string(q->b[i].proxy_server, s, n, sizeof(q->b[i].proxy_server));
         } else if (strncmp(s, network_info_config_key_pxp, 3) == 0) {
             q->b[i].proxy_port = parse_network_info_config_hex(s, n);
         } else if (strncmp(s, network_info_config_key_at, 3) == 0) {
@@ -144,21 +145,21 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
         } else if (strncmp(s, network_info_config_key_pa, 3) == 0) {
             q->b[i].pa = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_ol, 3) == 0) {
-            copy_network_info_config_string(q->b[i].outside_line_number, s, n, 0x10);
+            copy_network_info_config_string(q->b[i].outside_line_number, s, n, sizeof(q->b[i].outside_line_number));
         } else if (strncmp(s, network_info_config_key_od, 3) == 0) {
-            copy_network_info_config_string(q->b[i].od, s, n, 0x10);
+            copy_network_info_config_string(q->b[i].od, s, n, sizeof(q->b[i].od));
         } else if (strncmp(s, network_info_config_key_t1, 3) == 0) {
-            copy_network_info_config_string(q->b[i].phone_numbers[0], s, n, 0x20);
+            copy_network_info_config_string(q->b[i].phone_numbers[0], s, n, sizeof(q->b[i].phone_numbers[0]));
         } else if (strncmp(s, network_info_config_key_t2, 3) == 0) {
-            copy_network_info_config_string(q->b[i].phone_numbers[1], s, n, 0x20);
+            copy_network_info_config_string(q->b[i].phone_numbers[1], s, n, sizeof(q->b[i].phone_numbers[1]));
         } else if (strncmp(s, network_info_config_key_t3, 3) == 0) {
-            copy_network_info_config_string(q->b[i].phone_numbers[2], s, n, 0x20);
+            copy_network_info_config_string(q->b[i].phone_numbers[2], s, n, sizeof(q->b[i].phone_numbers[2]));
         } else if (strncmp(s, network_info_config_key_rc, 3) == 0) {
             q->b[i].rc = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_ri, 3) == 0) {
             q->b[i].ri = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_mi, 3) == 0) {
-            copy_network_info_config_string(q->b[i].modem_command, s, n, 0x20);
+            copy_network_info_config_string(q->b[i].modem_command, s, n, sizeof(q->b[i].modem_command));
         } else if (strncmp(s, network_info_config_key_dy, 3) == 0) {
             q->b[i].ip_set_type = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_py, 3) == 0) {
@@ -170,14 +171,14 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
         } else if (strncmp(s, network_info_config_key_g1, 3) == 0) {
             q->b[i].default_gateway = parse_network_info_config_hex(s, n);
         } else if (strncmp(s, network_info_config_key_hn, 3) == 0) {
-            copy_network_info_config_string(q->b[i].pc_name, s, n, 0x40);
+            copy_network_info_config_string(q->b[i].pc_name, s, n, sizeof(q->b[i].pc_name));
         } else if (strncmp(s, network_info_config_key_mt, 3) == 0) {
             q->b[i].mt = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_mr, 3) == 0) {
             q->b[i].mr = parse_network_info_config_decimal(s, n);
         }
     }
-    if (network_info_config_field_handled == 0 && i < 6) {
+    if (network_info_config_field_handled == 0 && i < ARRAY_COUNT(q->c)) {
         if (strncmp(s, network_info_config_key_sa, 3) == 0) {
             q->c[i].sa = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_sd, 3) == 0) {
@@ -185,40 +186,40 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
         } else if (strncmp(s, network_info_config_key_iv, 3) == 0) {
             q->c[i].iv = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_ma, 3) == 0) {
-            copy_network_info_config_string(q->c[i].mail_address, s, n, 0x40);
+            copy_network_info_config_string(q->c[i].mail_address, s, n, sizeof(q->c[i].mail_address));
         } else if (strncmp(s, network_info_config_key_ms, 3) == 0) {
-            copy_network_info_config_string(q->c[i].mail_server, s, n, 0x40);
+            copy_network_info_config_string(q->c[i].mail_server, s, n, sizeof(q->c[i].mail_server));
         } else if (strncmp(s, network_info_config_key_ps, 3) == 0) {
-            copy_network_info_config_string(q->c[i].pop_server, s, n, 0x40);
+            copy_network_info_config_string(q->c[i].pop_server, s, n, sizeof(q->c[i].pop_server));
         } else if (strncmp(s, network_info_config_key_pi, 3) == 0) {
-            copy_network_info_config_string(q->c[i].pop_id, s, n, 0x20);
+            copy_network_info_config_string(q->c[i].pop_id, s, n, sizeof(q->c[i].pop_id));
         } else if (strncmp(s, network_info_config_key_pp, 3) == 0) {
-            copy_network_info_config_string(q->c[i].pop_password, s, n, 0x20);
+            copy_network_info_config_string(q->c[i].pop_password, s, n, sizeof(q->c[i].pop_password));
         } else if (strncmp(s, network_info_config_key_mn, 3) == 0) {
-            copy_network_info_config_string(q->c[i].mail_name, s, n, 0x20);
+            copy_network_info_config_string(q->c[i].mail_name, s, n, sizeof(q->c[i].mail_name));
         }
     }
     if (network_info_config_field_handled == 0 && i < 1) {
         if (strncmp(s, network_info_config_key_nm, 3) == 0) {
             q->d[i].nm = parse_network_info_config_decimal(s, n);
         } else if (strncmp(s, network_info_config_key_cni, 3) == 0) {
-            copy_network_info_config_string(q->d[i].cni, s, n, 0x20);
+            copy_network_info_config_string(q->d[i].cni, s, n, sizeof(q->d[i].cni));
         } else if (strncmp(s, network_info_config_key_cnp, 3) == 0) {
-            copy_network_info_config_string(q->d[i].cnp, s, n, 0x20);
+            copy_network_info_config_string(q->d[i].cnp, s, n, sizeof(q->d[i].cnp));
         } else if (strncmp(s, network_info_config_key_cmi, 3) == 0) {
-            copy_network_info_config_string(q->d[i].cmi, s, n, 0x20);
+            copy_network_info_config_string(q->d[i].cmi, s, n, sizeof(q->d[i].cmi));
         } else if (strncmp(s, network_info_config_key_cmp, 3) == 0) {
-            copy_network_info_config_string(q->d[i].cmp, s, n, 0x20);
+            copy_network_info_config_string(q->d[i].cmp, s, n, sizeof(q->d[i].cmp));
         }
     }
-    if (network_info_config_field_handled == 0 && network_info_unparsed_config_length + n < 0x400) {
+    if (network_info_config_field_handled == 0 && network_info_unparsed_config_length + n < sizeof(network_info_unparsed_config_lines)) {
         if (strncmp(s, network_info_config_key_sg, 3) == 0) {
-            copy_network_info_config_string(q->e[i].s, s, n, 0x190);
+            copy_network_info_config_string(q->e[i].s, s, n, sizeof(q->e[i].s));
         } else if (strncmp(s, network_info_config_key_url, 3) == 0) {
-            copy_network_info_config_string(q->f[i].s, s, n, 0x100);
+            copy_network_info_config_string(q->f[i].s, s, n, sizeof(q->f[i].s));
         }
     }
-    if (network_info_config_field_handled == 0 && network_info_unparsed_config_length + n < 0x400) {
+    if (network_info_config_field_handled == 0 && network_info_unparsed_config_length + n < sizeof(network_info_unparsed_config_lines)) {
         strncpy(network_info_unparsed_config_lines + network_info_unparsed_config_length, s, n + 2);
         network_info_unparsed_config_length += n + 2;
         network_info_unparsed_config_lines[network_info_unparsed_config_length] = 0;
@@ -231,9 +232,9 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
 #pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_decimal(char *s, u32 n) {
-    char buf[0x20];
+    char buf[32];
     s32 r;
-    if (n > 0x20) {
+    if (n > 32) {
         return 0;
     }
     strncpy(buf, s, n);
@@ -248,9 +249,9 @@ s32 parse_network_info_config_decimal(char *s, u32 n) {
 #pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_hex(char *s, u32 n) {
-    char buf[0x20];
+    char buf[32];
     s32 r;
-    if (n > 0x20) {
+    if (n > 32) {
         return 0;
     }
     strncpy(buf, s, n);
@@ -301,13 +302,13 @@ s32 parse_hex_string(char *s) {
     while ((c = s[i]) >= '0' && c <= 'f') {
         if (c >= '0' && c <= '9') {
             v = c + (v << 4);
-            v -= 0x30;
+            v -= '0';
         } else if (c >= 'a' && c <= 'f') {
             v = c + (v << 4);
-            v -= 0x57;
+            v -= 'a' - 10;
         } else if (c >= 'A' && c <= 'F') {
             v = c + (v << 4);
-            v -= 0x37;
+            v -= 'A' - 10;
         }
         i++;
     }
@@ -324,8 +325,8 @@ s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfo
     s32 r;
     bind_network_info_cipher_pool((u32 *)&network_info_cipher_workspace, 1);
     key = allocate_network_info_cipher_key(key_data);
-    for (i = 0; i < size; i += 0x10) {
-        if (decrypt_network_info_cipher_blocks(key, payload + i, 0x10, payload + i) != 0) {
+    for (i = 0; i < size; i += 16) {
+        if (decrypt_network_info_cipher_blocks(key, payload + i, 16, payload + i) != 0) {
             return -1;
         }
     }
@@ -467,7 +468,7 @@ void release_network_info_cipher_key(u32 *mask) {
 #pragma pop
 
 NetworkInfoCipherWorkspace network_info_cipher_workspace;
-char network_info_unparsed_config_lines[0x400];
+char network_info_unparsed_config_lines[1024];
 s32 network_info_config_field_handled;
 u32 network_info_unparsed_config_length;
 NetworkInfoCipherPoolBinding network_info_cipher_pool_binding;

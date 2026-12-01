@@ -34,12 +34,12 @@ void TItemWeaponCane::update_attack() {
             break;
         case 4:
             if (get_attack_stage() == 0) {
-                TItemEffCane::create(tl_05, this, 1, 0x1AE);
+                TItemEffCane::create(tl_05, this, 1, 430);
             }
             break;
         case 6:
             if (get_attack_stage() == 0) {
-                TItemEffCane::create(tl_05, this, 2, 0x101);
+                TItemEffCane::create(tl_05, this, 2, 257);
             }
             break;
         }

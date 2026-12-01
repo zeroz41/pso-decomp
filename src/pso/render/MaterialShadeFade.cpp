@@ -8,7 +8,7 @@ s32 MaterialShadeFade::has_visible_opacity() {
     return phase > 0.0f;
 }
 
-void MaterialShadeFade::set_flags_and_apply_damage_color() { MaterialColorFade::set_flags_and_apply_damage_color(); set_chunk_blend(7424); }
+void MaterialShadeFade::set_flags_and_apply_damage_color() { MaterialColorFade::set_flags_and_apply_damage_color(); set_chunk_blend(0x1D00); }
 s32 MaterialShadeFade::advance_toward_max() {
     f32 current;
     current = phase;
@@ -49,7 +49,7 @@ void MaterialShadeFade::calc_recoil_offsets() {
     this->color.a = -1.0f;
     shade = phase - 1.0f;
     if (shade < (-1.0f)) {
-        shade = (-1.0f);
+        shade = -1.0f;
     }
     this->color.r = shade;
     this->color.g = shade;
@@ -58,7 +58,7 @@ void MaterialShadeFade::calc_recoil_offsets() {
 
     
     
-void MaterialShadeFade::reset_obstruction_fade() { phase = 0.0f; this->color.a = (-1.0f); this->color.r = (-1.0f); this->color.g = (-1.0f); this->color.b = (-1.0f); }
+void MaterialShadeFade::reset_obstruction_fade() { phase = 0.0f; this->color.a = -1.0f; this->color.r = -1.0f; this->color.g = -1.0f; this->color.b = -1.0f; }
 
     
 void MaterialShadeFade::reset_color() { phase = 2.0f; this->color.a = 0.0f; this->color.r = 0.0f; this->color.g = 0.0f; this->color.b = 0.0f; }
@@ -70,7 +70,7 @@ void MaterialShadeFade::set_rate_from_divisor(s32 divisor) {
 #pragma fp_contract on
 void MaterialShadeFade::start_fade_out() {
     set_rate_from_divisor(10);
-    phase = 1e+01f * rate + 2.0f;
+    phase = 10.0f * rate + 2.0f;
     color.a = 1.0f;
     color.r = 1.0f;
     color.g = 1.0f;
@@ -80,7 +80,7 @@ void MaterialShadeFade::start_fade_out() {
 
 void MaterialShadeFade::start_fade_in() {
     set_rate_from_divisor(10);
-    phase = -(2e+01f * rate);
+    phase = -(20.0f * rate);
     color.a = 0.0f;
     color.r = 0.0f;
     color.g = 0.0f;

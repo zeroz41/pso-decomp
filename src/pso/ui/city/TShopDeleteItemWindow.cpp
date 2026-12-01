@@ -103,14 +103,14 @@ void TShopDeleteItemWindow::open_item_list() {
     base = get_split_screen_slot();
     room_table_entry = TCheckRoomSequence::get_room_table_entry(base);
     if (room_table_entry == 0) {
-        display_shop_message(0x3E, 1);
+        display_shop_message(62, 1);
         set_state(6);
         if (item_list != NULL) {
             item_list->reset_list();
         }
         return;
     }
-    display_shop_message(0x4C, 1);
+    display_shop_message(76, 1);
     if (item_list == NULL) {
         TItemData item;
         s32 count;
@@ -149,7 +149,7 @@ void TShopDeleteItemWindow::open_item_list() {
     }
     if (help_window == NULL) {
         if (TCheckRoomSequence::copy_item_record(cursor, &displayed_item_colored, base) != 0) {
-            help_window = new TWindowHelpItem(get_window_layout_position(0x27), player->get_entity_id());
+            help_window = new TWindowHelpItem(get_window_layout_position(39), player->get_entity_id());
             if (help_window != NULL && get_active_view_count() > 2) {
                 help_window->set_scale(0.75f, 0.75f);
             }
@@ -186,18 +186,18 @@ void TShopDeleteItemWindow::update_item_select() {
     } else if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, base) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
-                number_input = new TWindowInputNumber(get_window_layout_position(0x2B), 1, count, 1, get_player_entity_id());
+                number_input = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }
                 set_state(2);
             } else {
-                confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+                confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 confirm_menu->set_ready_flag();
                 confirm_menu->set_selected_index(1);
                 confirm_menu->set_position_xy(get_scale(), get_scale());
                 set_state(3);
-                display_shop_message(0x4D, 1);
+                display_shop_message(77, 1);
             }
         }
     }
@@ -209,7 +209,7 @@ void TShopDeleteItemWindow::handle_number_input() {
     if (number_input != NULL && number_input->is_confirmed()) {
         if (confirm_menu == NULL) {
             u32 id = player->get_entity_id();
-            confirm_menu = create_yes_no_window(get_window_layout_position(0x2B), id, NULL, NULL);
+            confirm_menu = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
             confirm_menu->set_ready_flag();
             confirm_menu->set_selected_index(1);
             confirm_menu->set_position_xy(get_scale(), get_scale());
@@ -218,7 +218,7 @@ void TShopDeleteItemWindow::handle_number_input() {
         number_input->close();
         number_input = NULL;
         set_state(3);
-        display_shop_message(0x4D, 1);
+        display_shop_message(77, 1);
         return;
     }
     if (number_input != NULL && number_input->is_cancelled()) {
@@ -271,7 +271,7 @@ void TShopDeleteItemWindow::destroy() {
         item_list->clear_decided();
     }
     set_state(1);
-    display_shop_message(0x4C, 1);
+    display_shop_message(76, 1);
 }
 
 void TShopDeleteItemWindow::display_shop_message(s32 id, s32 flags) {

@@ -6,6 +6,7 @@
 #include "pso/player/TPlyInventory.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/ArrayCount.h"
 
 TPlyCharData::~TPlyCharData() {}
 
@@ -37,7 +38,7 @@ TPlyCharData::TPlyCharData() { init_inventory_items(); }
 
 void TPlyCharData::init_inventory_items() {
     int i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_inventory.m_items); i++) {
         m_inventory.m_items[i].init();
     }
 }

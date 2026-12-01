@@ -40,6 +40,7 @@ struct NJS_TEXLIST;
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/model_render_state.h"
 #include "pso/render/DebugFont.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -86,7 +87,7 @@ u8 *lazer_fence_switch_scroll_node;
 void TLazerFenceSw::draw_laser_beam() {
     s32 i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(lazer_fence_beam_node_table); i++) {
         set_ginja_model_texture_slot(lazer_fence_beam_node_table[i], color_slot);
     }
     set_texture_list(lazer_fence_sw_texture_list);
@@ -124,7 +125,7 @@ void TLazerFenceSw::draw_laser_beam() {
     }
 }
 void TLazerFenceSw::render() {
-    if (this->update_object_view_visibility(4e+02f, 2e+01f) != 0) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         if (TMainTask::get_render_pass() != 1) {
             set_draw_list_mask(3);
             set_material_alpha_compare_reference(0x80);
@@ -150,7 +151,7 @@ void TLazerFenceSw::debug_draw_key_id() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    color_slot = lazer_fence_sw_color_slots[set_params[2] % 4];
+    color_slot = lazer_fence_sw_color_slots[set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130022, debug_select_color_label);
     set_debug_text_color(0xF0F0F0FF);
@@ -186,7 +187,7 @@ void TLazerFenceSw::update_switch_on() {
 void TLazerFenceSw::update_switch_off() {
     this->animation_frame = (f32) (this->animation_frame + this->animation_step);
     if (this->animation_frame > (f32) (lazer_fence_beam_motions[0]->nbFrame - 1)) {
-        this->animation_frame = (f32) 0.0f;
+        this->animation_frame = 0.0f;
     }
     this->submit_cursor_target();
 }
@@ -238,7 +239,7 @@ void TLazerFenceSw::load_resources() {
     lazer_fence_sw_ginja_model_table[1] = get_bml_model(lazer_fence_switch_bml_resource, 1);
     lazer_fence_beam_motions[0] = get_bml_motion(lazer_fence_switch_bml_resource, 0);
     lazer_fence_beam_motions[1] = get_bml_motion(lazer_fence_switch_bml_resource, 1);
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < ARRAY_COUNT(lazer_fence_beam_node_table); j++) {
         lazer_fence_beam_node_table[j] = NULL;
     }
     i = 0;
@@ -247,7 +248,7 @@ void TLazerFenceSw::load_resources() {
         lazer_fence_beam_node_table[i] = n->ginja_model;
         i++;
         n = n->sibling;
-        while (n != NULL && i < 3) {
+        while (n != NULL && i < ARRAY_COUNT(lazer_fence_beam_node_table)) {
             lazer_fence_beam_node_table[i] = n->ginja_model;
             i++;
             n = n->sibling;
@@ -274,14 +275,14 @@ TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(
     if (this->set_params[2] < 0) {
         this->set_params[2] = 0;
     }
-    color_slot = lazer_fence_sw_color_slots[this->set_params[2] % 4];
+    color_slot = lazer_fence_sw_color_slots[this->set_params[2] % ARRAY_COUNT(lazer_fence_sw_color_slots)];
     this->animation_step = 2.0f;
     switch_frame = 0.0f;
     init_collision_body_parts(this, lazer_fence_sw_collision_body_part, 1);
     actorFlags |= 0x40000000;
     this->register_object_by_id();
     distance_fade.reset();
-    distance_fade.set_fade_distance(2.9e+02f);
+    distance_fade.set_fade_distance(290.0f);
     uv_scroll = 0.0f;
     last_scroll_tick = 0;
 }

@@ -10,7 +10,7 @@ TWindowMessageInfomation *create_message_information_window(const NJS_POINT2 *po
   TWindowMessageInfomation *window;
   settings = get_message_window_settings();
   settings->flags |= 0x20;
-  set_message_window_size(extent, 0x10);
+  set_message_window_size(extent, 16);
   window = new TWindowMessageInfomation(position, client);
   settings->flags &= ~0x20;
   return window;

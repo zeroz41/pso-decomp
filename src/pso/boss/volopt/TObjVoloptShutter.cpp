@@ -11,6 +11,7 @@
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 
 static const char *TObjVoloptShutter_name = "TObjVoloptShutter";
@@ -91,7 +92,7 @@ TObjVoloptShutter::~TObjVoloptShutter() {}
 TObjVoloptShutter::TObjVoloptShutter(s32 index) : TObject(tl_04) {
     m_name = TObjVoloptShutter_name;
     this->index = index;
-    rotation_y = (s32)(182.04445f * (f32)(-90 - index * 60));
+    rotation_y = (s32)(DEGREES_TO_ANGLE * (f32)(-90 - index * 60));
     offset_y = 0.0f;
     offset_z = 0.0f;
 }

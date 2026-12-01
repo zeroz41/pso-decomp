@@ -166,7 +166,7 @@ TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRo
         matrix_mult_vec(NULL, &this->model->m_records[i].pos, &piece->pos);
         rotate_vector_by_matrix(0, &this->model->m_records[i].vel, &piece->velocity);
         normalize_vector_xz(&piece->velocity);
-        piece->velocity.y = scale * (3.0517578e-05f * (f32)rand()) + base;
+        piece->velocity.y = scale * ((1.0f / 32768.0f) * (f32)rand()) + base;
         piece->angle[0] = 0;
         piece->angle[1] = rotation_y;
         piece->angle[2] = 0;
@@ -221,7 +221,7 @@ void TBreakUpMdl::render() {
     if (alpha < 1.0f) {
         NJS_ARGB color = breakup_default_color;
         model_render_flags |= 0x810;
-        set_chunk_material_override_pair(0xFF00, 0x800);
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
         color.a = alpha;
         set_constant_material(&color);
     }
@@ -237,6 +237,6 @@ void TBreakUpMdl::render() {
         }
         pop_matrix();
     }
-    set_chunk_material_override_pair(0xFF00, 0);
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
     model_render_flags = saved_model_render_flags;
 }

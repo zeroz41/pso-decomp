@@ -40,6 +40,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/network/LobbyName.h"
 #include "pso/ui/city/THunterGuildWarning.h"
+#include "pso/system/ArrayCount.h"
 
 static const char challenge_label_N[] = "N";
 static const char challenge_label_C[] = "C";
@@ -95,7 +96,7 @@ s32 challenge_set_max_time(s32 slot) {
 }
 
 s32 challenge_set_min_time(s32 slot) {
-    return challenge_set_stage_count(slot) * 0x12C;
+    return challenge_set_stage_count(slot) * 300;
 }
 
 
@@ -115,7 +116,7 @@ s32 challenge_set_stage_count(s32 slot) {
 
 s32 *challenge_set_stage_times(ChallengeRecord *record, s32 slot) {
     s32 idx = resolve_challenge_record_set(slot);
-    if (idx < 3) {
+    if (idx < ARRAY_COUNT(challenge_record_time_offsets)) {
         return &record->stage_times[challenge_record_time_offsets[idx]];
     }
     return record->ep2_split_stage_times;
@@ -123,7 +124,7 @@ s32 *challenge_set_stage_times(ChallengeRecord *record, s32 slot) {
 
 ChallengeStageRank *challenge_set_rank(ChallengeRecord *record, s32 slot) {
     s32 idx = resolve_challenge_record_set(slot);
-    if (idx < 3) {
+    if (idx < ARRAY_COUNT(challenge_record_rank_slots)) {
         return &record->ranks[challenge_record_rank_slots[idx]];
     }
     return &record->ep2_split_rank;
@@ -186,7 +187,7 @@ void confirm_challenge_retry() {
     }
 }
 
-char area_title[0x20];
+char area_title[32];
 
 s32 is_challenge_time_invalid(s32 clear_time) {
     if ((clear_time < challenge_min_clear_time()) || (clear_time > 35999)) {
@@ -220,7 +221,7 @@ s32 challenge_rank_for_total(s32 total) {
     }
     record = &get_character_save_record(0xFFFF)->challenge;
     rank = challenge_set_rank(record, RECORD_SET_CURRENT);
-    for (i = 2, threshold = &challenge_mode_state.rank_thresholds[2]; i >= 0; i--, threshold--) {
+    for (i = ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1, threshold = &challenge_mode_state.rank_thresholds[ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1]; i >= 0; i--, threshold--) {
         if (threshold->time != 0 && threshold->time >= total) {
             if (threshold->time < min_total || threshold->time > max_total) {
                 return -4;
@@ -251,20 +252,20 @@ void apply_challenge_rank_title() {
         return;
     }
     if (challenge_mode_state.rank_override_count > 0) {
-        decode_obfuscated_string(title, record->challenge.rank_title, 12);
+        decode_obfuscated_string(title, record->challenge.rank_title, sizeof(record->challenge.rank_title));
         for (i = 0; i < challenge_mode_state.rank_override_count; i++) {
             entry = &challenge_mode_state.rank_overrides[i];
-            decode_obfuscated_string(match, entry->match, 12);
-            if (strncmp(match, title, 12) == 0) {
-                strncpy(record->challenge.rank_title, entry->title, 11);
-                record->challenge.rank_title[11] = 0;
+            decode_obfuscated_string(match, entry->match, sizeof(entry->match));
+            if (strncmp(match, title, sizeof(match)) == 0) {
+                strncpy(record->challenge.rank_title, entry->title, sizeof(record->challenge.rank_title) - 1);
+                record->challenge.rank_title[sizeof(record->challenge.rank_title) - 1] = 0;
                 record->challenge.title_color = argb_to_rgb555(entry->color);
                 return;
             }
         }
     }
-    strncpy(record->challenge.rank_title, challenge_mode_state.rank_result_title, 11);
-    record->challenge.rank_title[11] = 0;
+    strncpy(record->challenge.rank_title, challenge_mode_state.rank_result_title, sizeof(record->challenge.rank_title) - 1);
+    record->challenge.rank_title[sizeof(record->challenge.rank_title) - 1] = 0;
     record->challenge.title_color = argb_to_rgb555(challenge_mode_state.rank_result_color);
 }
 
@@ -338,12 +339,12 @@ s32 show_challenge_result(s32 clear_time) {
     best_time = &challenge_set_stage_times(client, RECORD_SET_CURRENT)[challenge_mode_state.stage];
     stage_rank = challenge_set_rank(client, RECORD_SET_CURRENT);
     rec.previous.time = decode_challenge_time(*best_time);
-    decode_obfuscated_string(rec.previous.award_name, client->rank_title, 12);
+    decode_obfuscated_string(rec.previous.award_name, client->rank_title, sizeof(client->rank_title));
     rec.previous.rank = decode_challenge_count(stage_rank->rank);
     saved = &get_character_save_record(0xFFFF)->challenge;
     stage_rank = challenge_set_rank(saved, RECORD_SET_CURRENT);
     rec.current.time = clear_time;
-    decode_obfuscated_string(rec.current.award_name, saved->rank_title, 12);
+    decode_obfuscated_string(rec.current.award_name, saved->rank_title, sizeof(saved->rank_title));
     rec.current.rank = decode_challenge_count(stage_rank->rank);
     TObjResultWin::create(&rec);
     result = rank;
@@ -354,8 +355,8 @@ s32 show_challenge_result(s32 clear_time) {
 }
 
 void set_area_title(const char *title) {
-    strncpy(area_title, title, 0x1F);
-    area_title[0x1F] = 0;
+    strncpy(area_title, title, sizeof(area_title) - 1);
+    area_title[sizeof(area_title) - 1] = 0;
 }
 
 void decode_obfuscated_string(char *dst, const void *src, int length) {
@@ -366,8 +367,8 @@ void decode_obfuscated_string(char *dst, const void *src, int length) {
     s32 i;
     if (n < 1) {
         n = 1;
-    } else if (n > 0x20) {
-        n = 0x20;
+    } else if (n > 32) {
+        n = 32;
     }
     for (i = 0; i < n - 1; i++, in++, out++) {
         c = *in;
@@ -389,8 +390,8 @@ void encode_obfuscated_string(char *dst, const char *src, s32 length) {
     s32 i;
     if (length < 1) {
         length = 1;
-    } else if (length > 0x20) {
-        length = 0x20;
+    } else if (length > 32) {
+        length = 32;
     }
     for (i = 0; i < length - 1; i++, src++, dst++) {
         c = *src;
@@ -459,7 +460,7 @@ s32 random_challenge_key() {
 
     tries = 0;
     do {
-        key = (s32)(65535.0f * (3.0517578e-05f * (f32)rand())) & 0xFFFF;
+        key = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand())) & 0xFFFF;
         bits = count_set_bits(key);
         if ((bits >= 4) && (bits <= 12)) {
             break;
@@ -499,8 +500,8 @@ void split_challenge_time(s32 time, s32 *hours, s32 *minutes, s32 *seconds) {
 }
 
 void TChallenge::update_card_save_info() {
-    char line[0x60];
-    char name[0x20];
+    char line[96];
+    char name[32];
     DateStamp date;
     CharacterSaveRecord *record;
     TObjPlayer *player;
@@ -550,23 +551,23 @@ void TChallenge::update_card_save_info() {
     stamp <<= 8;
     stamp |= date.minute;
     record->challenge.tombstone.date = stamp;
-    strncpy(record->challenge.tombstone.display_name, get_lobby_name(), 0x13);
-    record->challenge.tombstone.display_name[0x13] = 0;
+    strncpy(record->challenge.tombstone.display_name, get_lobby_name(), sizeof(record->challenge.tombstone.display_name) - 1);
+    record->challenge.tombstone.display_name[sizeof(record->challenge.tombstone.display_name) - 1] = 0;
     unit_name = record->challenge.tombstone.unit_name;
     record->challenge.tombstone.unit_name[0] = 0;
     chat = get_chat_last_line();
     if (chat != NULL) {
-        strncpy(line, chat, 0x5F);
-        line[0x5F] = 0;
+        strncpy(line, chat, sizeof(line) - 1);
+        line[sizeof(line) - 1] = 0;
         year = strlen(line);
         if (year != 0) {
-            if (year <= 0x1F) {
-                strncpy(name, line, 0x1F);
+            if (year <= (s32)sizeof(name) - 1) {
+                strncpy(name, line, sizeof(name) - 1);
             } else {
                 strncpy(name, ellipsis, 4);
-                copy_clipped_text(name + 4, line, 0x1B);
+                copy_clipped_text(name + 4, line, 27);
             }
-            name[0x1F] = 0;
+            name[sizeof(name) - 1] = 0;
             strcpy(unit_name, name);
         }
     }
@@ -586,7 +587,7 @@ void spawn_challenge_tombstones() {
     ChallengeClientRecords *rec;
     TObjTombstoneRecord *info;
     reset_tombstone_values();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         rec = &challenge_mode_state.client_records[i];
         if (rec->present != 0 && get_player_by_client_id(i) != NULL) {
             info = &rec->records.tombstone;
@@ -763,7 +764,7 @@ void TChallenge::restore_challenge_from_save() {
 
 void TChallenge::clear_four_slots() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         challenge_mode_state.client_records[i].present = 0;
     }
 }
@@ -773,7 +774,7 @@ void TChallenge::request_missing_challenge_records() {
     s32 i;
     s32 *p;
     found = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         if (i != local_client_id) {
             p = &challenge_mode_state.client_records[i].present;
             if (get_player_by_client_id(i) == NULL) {
@@ -788,7 +789,7 @@ void TChallenge::request_missing_challenge_records() {
     if (found != 0) {
         missing_records_timer++;
         if (missing_records_timer % 30 == 0) {
-            send_6x7c_reset();
+            send_6x7c_request_all_records();
         }
     } else {
         missing_records_timer = 0;
@@ -865,7 +866,7 @@ void TChallenge::update_quest_challenge_state() {
 }
 
 void TChallenge::set_challenge_record_page(s32 mode) {
-    if (mode < 0 || mode >= 0x11) {
+    if (mode < 0 || mode >= 17) {
         return;
     }
     if (challenge_mode_state.record_window_mode != mode) {

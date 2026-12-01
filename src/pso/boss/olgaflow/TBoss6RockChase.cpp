@@ -45,7 +45,7 @@ void TBoss6RockChase::damage_players_in_range() {
     f32 range;
     count = TLobby::get_game_mode();
     range = boss6_rock_chase_model_radius_table[size_kind].radius;
-    damage = dispatch_shared_handler_a(0x2C)->values.floats[3];
+    damage = dispatch_shared_handler_a(44)->values.floats[3];
     if (damage < 1) {
         damage = 20;
     }
@@ -98,8 +98,8 @@ void TBoss6RockChase::run_task() {
             fall_speed = 0.0f;
             damage_players_in_range();
             play_sound_effect(0x4006B51E, &position, 0, 0);
-            spawn_particle_effect(&position, 0x220);
-            spawn_particle_effect(&position, 0x222);
+            spawn_particle_effect(&position, 544);
+            spawn_particle_effect(&position, 546);
             TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
             TBoss6Rock::spawn_crush_rocks(&position, size_kind);
             play_sound_effect(0x4006AB1F, &position, 0, 0);
@@ -120,11 +120,11 @@ TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_
     m_name = TBoss6RockChase::name;
     owner = parent;
     this->size_kind = size_kind;
-    delay = (s32)(15.0f * (3.0517578e-05f * (f32)rand()));
-    rotation.x = (s32)(2048.0f * ((3.0517578e-05f * (f32)rand()) - 0.5f));
-    rotation.y = (s32)(65535.0f * (3.0517578e-05f * (f32)rand()));
-    rotation.z = (s32)(2048.0f * ((3.0517578e-05f * (f32)rand()) - 0.5f));
-    spin_speed = (s32)(8192.0f * ((3.0517578e-05f * (f32)rand()) - 0.5f));
+    delay = (s32)(15.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    rotation.x = (s32)(2048.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f));
+    rotation.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    rotation.z = (s32)(2048.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f));
+    spin_speed = (s32)(8192.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f));
     fall_speed = 0.0f;
     VecCopy(&this->position, position);
     model = get_bml_model(TBoss6Rock::get_resource(), boss6_rock_chase_model_radius_table[size_kind].model);
@@ -138,7 +138,7 @@ TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
     VecCopy(&point, position);
     variant = 0;
     point.y = 450.0f;
-    if ((3.0517578e-05f * (f32) rand()) < 0.5f) {
+    if (((1.0f / 32768.0f) * (f32) rand()) < 0.5f) {
         variant = 1;
     }
     return new TBoss6RockChase(parent, &point, variant);

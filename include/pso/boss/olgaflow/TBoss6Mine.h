@@ -39,8 +39,8 @@ struct TBoss6Mine : public TObjEnemy {
     s32 seed; // state of next_random_float's sequence
     s32 state_frames;
     s32 yaw;   // turned towards its flight direction
-    s32 pitch; // tilted to the climb of its flight, at most 0x2000
-    s32 spin;  // spins 0x888 per frame while it flies
+    s32 pitch; // tilted to the climb of its flight, at most 45 degrees
+    s32 spin;  // spins 12 degrees per frame while it flies
     f32 anim_frame;
     u32 rise_delay;
     u32 spread_frames;

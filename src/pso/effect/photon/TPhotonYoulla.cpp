@@ -58,7 +58,7 @@ void TPhotonYoulla::render() {
         model_render_flags |= 0x200820;
         set_motion_packed_rotation();
         set_material_alpha_compare_reference(0);
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_constant_material(&material_color);
         set_photon_blast_joint_callback();
         draw();
@@ -77,7 +77,7 @@ void TPhotonYoulla::render() {
 void TPhotonYoulla::run_task() {
     f32 alpha;
 
-    if ((frame == 0x32) && (visible == 0)) {
+    if ((frame == 50) && (visible == 0)) {
         visible = 1;
     }
     if ((100.0f == (f32)frame) && (requested_action == 1)) {
@@ -88,7 +88,7 @@ void TPhotonYoulla::run_task() {
     last_action = requested_action;
     advance_animation();
     update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 0xF;
+    uv_scroll = uv_scroll + 15;
     uv_scroll = (u8)uv_scroll;
     frame = frame + 1;
     if ((f32)frame > 116.0f) {

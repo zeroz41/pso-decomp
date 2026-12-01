@@ -31,7 +31,7 @@ s32 validate_photon_blast_parameters(G_ExecutePhotonBlastParams_6x49 *params) {
         return 0;
     }
     target_count = params->target_count;
-    if ((target_count < 0) || (target_count > 0xA)) {
+    if ((target_count < 0) || (target_count > 10)) {
         return 0;
     }
     if (params->pb_meter_value < 0) {

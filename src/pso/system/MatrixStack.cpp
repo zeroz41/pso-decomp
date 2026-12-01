@@ -13,6 +13,8 @@
 #include "pso/render/GinjaTextureAlloc.h"
 #include "pso/render/GinjaMaterialState.h"
 #include <dolphin/mtx.h>
+#include "pso/math/AngleUnits.h"
+#include "pso/system/FourCC.h"
 
 
 
@@ -28,7 +30,7 @@ void rotate_matrix_x(MtxP matrix, s32 angle) {
     if (angle != 0) {
         if (matrix == NULL) selected = *current_matrix;
         else selected = matrix;
-        PSMTXRotRad(rotation, 'x', (f32)((9.587378008291125e-05) * (f64)angle));
+        PSMTXRotRad(rotation, 'x', (f32)(ANGLE_TO_RADIANS * (f64)angle));
         PSMTXConcat(selected, rotation, selected);
     }
 }
@@ -70,7 +72,7 @@ s32 push_matrix_from(void *src) {
     if (next > matrix_stack_limit) {
         return 0;
     }
-    move_data(next, (src == NULL) ? current_matrix : src, 0x30);
+    move_data(next, (src == NULL) ? current_matrix : src, 48);
     current_matrix = next;
     return 1;
 }
@@ -165,10 +167,10 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
         tag = *p;
         swap_gvrt_word(&tag);
         switch (tag) {
-        case 0x54525647:
+        case FOURCC_LE('G', 'V', 'R', 'T'):
             move_data(desc, p + 2, 8);
             return p + 4;
-        case 0x58494247: {
+        case FOURCC_LE('G', 'B', 'I', 'X'): {
             u32 len;
             p++;
             len = *p++;
@@ -183,7 +185,7 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
             texture_error.code = 4;
             return NULL;
         }
-    } while (tag != 0x54525647);
+    } while (tag != FOURCC_LE('G', 'V', 'R', 'T'));
     return p;
 }
 
@@ -217,7 +219,7 @@ s32 resolve_texlist_entry(NJS_TEXLIST *texlist, u32 idx, s32 *out_surface, u32 *
     entry = &table[idx];
     flags = entry->attr;
     if (((u32) (flags & 0x10000) != 0) && (idx != 0)) {
-        *out_tlut = (entry->global_index & 0xFC000000) >> 0x1AU;
+        *out_tlut = (entry->global_index & 0xFC000000) >> 26U;
         j = idx - 1;
         prev_entry = (GinjaTextureState *)((ResolveTexlistEntryTable *)table)->arr[j].p;
         *out_surface = prev_entry->surface->id;
@@ -250,10 +252,10 @@ s32 resolve_texlist_entry(NJS_TEXLIST *texlist, u32 idx, s32 *out_surface, u32 *
         *out_tlut = -1U;
     } else if ((u32) (flags & 0x01000000) != 0) {
         *out_surface = entry->global_index & 0x03FFFFFF;
-        *out_tlut = (entry->global_index & 0xFC000000) >> 0x1AU;
+        *out_tlut = (entry->global_index & 0xFC000000) >> 26U;
     } else {
         *out_surface = -1;
-        *out_tlut = (entry->global_index & 0xFC000000) >> 0x1AU;
+        *out_tlut = (entry->global_index & 0xFC000000) >> 26U;
     }
     return 0;
 }

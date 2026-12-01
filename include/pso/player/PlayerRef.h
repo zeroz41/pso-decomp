@@ -5,7 +5,7 @@
 struct TObjPlayer;
 
 // A player looked up by client id, embedded at +0x1C in TForceOperate and the lock-on cursor tasks. The
-// ctor sets both ids to 0xFFFF and clears the player; the owners' ctors then store the client id with
+// ctor sets both ids to NO_ENTITY_ID and clears the player; the owners' ctors then store the client id with
 // set_client_id. resolve looks the player with that client id up, keeps it in `player` and returns
 // whether it exists.
 class PlayerRef {

@@ -26,8 +26,8 @@ LAYOUT_ASSERT(ParticleDefinition_size, sizeof(ParticleDefinition) == 0x28);
 LAYOUT_ASSERT(ParticleDefinition_uv_count_offset, offsetof(ParticleDefinition, uv_count) == 0xC);
 
 extern "C" {
-extern ParticleDefinition particle_definitions[0x6C];
-extern TQuadSprite *particle_sprites[0x6C];
+extern ParticleDefinition particle_definitions[108];
+extern TQuadSprite *particle_sprites[108];
 }
 
 // Fills the 4x4 sprite sheet UV rects and points every definition at its texture list.

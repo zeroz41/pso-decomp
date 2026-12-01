@@ -31,7 +31,7 @@ struct TObjTombstone : public TObjCollidable {
     f32 outline_fade;    // the label outline's own fade (off-screen it fades fast)
     f32 text_fade;       // the label text's own fade (off-screen it fades slowly)
     TObjTombstoneRecord record;
-    char labels[6][0x30];  // the lines draw_name_labels draws
+    char labels[6][48];    // the lines draw_name_labels draws
     u32 age;             // frames since it was made
     s32 items_dropped;   // 1 once its recovery items are dropped or the drop is another client's
     virtual void render();

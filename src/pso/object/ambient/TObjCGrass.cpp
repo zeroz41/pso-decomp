@@ -28,6 +28,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/render/ChunkModelDraw.h"
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 BmlResource *TObjCGrass_bml_resource;
@@ -38,7 +39,7 @@ const char *bm_ene_cgrass_motion_names[2] = {"re1c_b_cgrass_base.njm", NULL};
 BmlResourceDescriptor bm_ene_cgrass_resource_descriptor = {
     "bm_ene_cgrass.bml", bm_ene_cgrass_model_names, bm_ene_cgrass_motion_names, 1, 1,
 };
-TObjMotionAction cgrass_action_desc[1] = {{1, 0, 0, 4.0f, 1}};
+TObjMotionAction cgrass_action_desc[1] = {{MOTION_MODE_LOOP, 0, 0, 4.0f, 0x1}};
 // inferred: the class name pointer the TObjCGrass constructor stores in the object's name field
 const char *c_grass_name = "TObjCGrass";
 const NpcAnimationBinding cgrass_anim_binding = {NULL, cgrass_action_desc, 0, 0, 1};
@@ -160,9 +161,9 @@ TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) 
         Vec v;
         VecCopy(&fragments[i].position, &position);
         v.x = 0.0f;
-        v.y = 3.0517578e-05f * (f32)rand();
-        v.z = 3.0517578e-05f * (f32)rand() + 1.0f;
-        a = (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
+        v.y = (1.0f / 32768.0f) * (f32)rand();
+        v.z = (1.0f / 32768.0f) * (f32)rand() + 1.0f;
+        a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         fragments[i].yaw = a;
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, a);

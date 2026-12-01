@@ -171,7 +171,7 @@ void TShopArmorListWindow::refresh_item_list() {
         item_list->clamp_selection_to_valid_entry();
     }
     if (help_window == NULL) {
-        help_window = new TWindowHelpItem(get_window_layout_position(0x27), player->get_entity_id());
+        help_window = new TWindowHelpItem(get_window_layout_position(39), player->get_entity_id());
         if (help_window != NULL && get_active_view_count() > 2) {
             help_window->set_scale(0.75f, 0.75f);
         }
@@ -183,7 +183,7 @@ void TShopArmorListWindow::refresh_item_list() {
             c->set_cost(stock[0].data2.price);
         }
     }
-    display_shop_message(0xB, 1);
+    display_shop_message(11, 1);
 }
 #pragma pop
 
@@ -235,19 +235,19 @@ void TShopArmorListWindow::handle_selection() {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
         case 0:
-            display_shop_message(0xF, 1);
+            display_shop_message(15, 1);
             set_state(5);
             break;
         case 1:
-            display_shop_message(0x19, 1);
+            display_shop_message(25, 1);
             set_state(6);
             break;
         case 2:
-            display_shop_message(0x12, 1);
+            display_shop_message(18, 1);
             set_state(7);
             break;
         case 3:
-            display_shop_message(0x11, 1);
+            display_shop_message(17, 1);
             set_state(7);
             break;
         case 4:
@@ -259,7 +259,7 @@ void TShopArmorListWindow::handle_selection() {
 
 void TShopArmorListWindow::handle_select() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(0xB, 1);
+        display_shop_message(11, 1);
         item_list->clear_decided();
         set_state(1);
     }
@@ -267,7 +267,7 @@ void TShopArmorListWindow::handle_select() {
 
 void TShopArmorListWindow::update() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(0xB, 1);
+        display_shop_message(11, 1);
         item_list->clear_decided();
         set_state(1);
     }
@@ -281,7 +281,7 @@ void TShopArmorListWindow::open_menu_window() {
 
     if (this->choice_menu == NULL) {
         entity_id = this->player->get_entity_id();
-        this->choice_menu = create_window_menu(get_window_layout_position(0x2B), 2, entity_id);
+        this->choice_menu = create_window_menu(get_window_layout_position(43), 2, entity_id);
         this->choice_menu->add_text_entry(get_shop_text(4), 6, 0);
         this->choice_menu->add_text_entry(get_shop_text(5), 6, 1);
         choice_menu->calc_window_size();
@@ -364,9 +364,9 @@ void TShopArmorListWindow::handle_equip_offer() {
         r = choice_menu->get_selected_value();
         if (r == 0 && item_list != NULL) {
             if (can_equip != 0) {
-                display_shop_message(0x18, 1);
+                display_shop_message(24, 1);
                 choice_menu->close();
-                choice_menu = create_yes_no_window(get_window_layout_position(0x2B), player->get_entity_id(), NULL, NULL);
+                choice_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 sc = get_scale();
                 choice_menu->set_position_xy(get_scale(), sc);
                 set_state(9);

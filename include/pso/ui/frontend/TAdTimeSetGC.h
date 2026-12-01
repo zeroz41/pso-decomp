@@ -112,7 +112,7 @@ public:
     s32 skip_apply_options;                  // 0x5C: 1 when a menu asked to leave without applying the saved options
     s32 timer;                       // 0x60: set to 7 when a window closes, counted down by run_task
     s32 message_frames;                      // 0x64: frames a message stays up; the state handlers set it to 30
-    char text[0x400];                // 0x68: message text built by the state handlers
+    char text[1024];                 // 0x68: message text built by the state handlers
 };
 
 LAYOUT_ASSERT(TAdTimeSetGC_size, sizeof(TAdTimeSetGC) == 0x468);

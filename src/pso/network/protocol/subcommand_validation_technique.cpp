@@ -13,7 +13,7 @@ s32 validate_technique_parameters(G_CastTechniqueParams_6x47 *params) {
         return 0;
     }
     target_count = params->target_count;
-    if ((target_count < 0) || (target_count > 0xA)) {
+    if ((target_count < 0) || (target_count > 10)) {
         return 0;
     }
     return 1;

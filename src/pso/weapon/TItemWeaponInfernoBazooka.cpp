@@ -21,6 +21,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/system/MatrixOps.h"
+#include "pso/math/AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 
@@ -53,14 +54,14 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     Vec v;
     s32 rotation[3];
     if (this->recoil_state == 1) {
-        ::approach_value(&barrel_offset, (-0.5f), (-2.0f));
-        if ((-2.0f) == barrel_offset) {
+        ::approach_value(&barrel_offset, -0.5f, -2.0f);
+        if (-2.0f == barrel_offset) {
             this->recoil_state = 2;
-            ang = owner->rotation.y + 0x4000;
+            ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
             v.y = 0.0f;
             v.z = cos_table_lookup(ang);
-            rotation[0] = 0x4000;
+            rotation[0] = ANGLE_DEGREES(90);
             rotation[1] = owner->rotation.y;
             rotation[2] = 0;
             launch_weapon_casing(tl_05, this, 3, &v, rotation);
@@ -76,7 +77,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
 
 void TItemWeaponInfernoBazooka::transform_model_node() {
     if (get_model_node_counter() == 1) {
-        translate_matrix(0, 0.0f, (-1.0f) * barrel_offset, 0.0f);
+        translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }
 }
 
@@ -88,9 +89,9 @@ TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *v
     VecCopy(&this->position, position);
     copy_xyz(&rotation_x, rotation);
     VecCopy(&this->velocity, velocity);
-    this->velocity.x *= 0.5f * (3.0517578e-05f * (f32)rand()) + 0.5f;
-    this->velocity.y *= 0.5f * (3.0517578e-05f * (f32)rand()) + 0.5f;
-    this->velocity.z *= 0.5f * (3.0517578e-05f * (f32)rand()) + 0.5f;
+    this->velocity.x *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
+    this->velocity.y *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
+    this->velocity.z *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
 }
 #pragma pop
 
@@ -130,7 +131,7 @@ void launch_weapon_casing(TObject *parent, TItemWeapon *item, s32 joint, Vec *ve
     TObject *object;
     if ((parent != NULL) && (item != NULL) && (velocity != NULL) && (angle != NULL) && (item->get_joint_position(joint, &joint_pos) != 0)) {
         object = new TWeaponCasing(parent, item, &joint_pos, velocity, angle);
-        TItemAttacker::spawn_item_timer(object, (ItemTimerCallback)expire_weapon_casing, 0xF);
+        TItemAttacker::spawn_item_timer(object, (ItemTimerCallback)expire_weapon_casing, 15);
     }
 }
 
@@ -138,7 +139,7 @@ void spawn_weapon_casing(TObject *parent, TItem *item, Vec *pos, Vec *velocity, 
     TObject *p;
     if ((parent != NULL) && (item != NULL) && (pos != NULL) && (velocity != NULL) && (angle != NULL)) {
         p = new TWeaponCasing(parent, item, pos, velocity, angle);
-        TItemAttacker::spawn_item_timer(p, (ItemTimerCallback)expire_weapon_casing, 0xF);
+        TItemAttacker::spawn_item_timer(p, (ItemTimerCallback)expire_weapon_casing, 15);
     }
 }
 

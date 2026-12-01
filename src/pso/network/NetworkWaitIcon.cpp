@@ -10,6 +10,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 s32 network_wait_icon_frame;
 
@@ -53,19 +55,19 @@ void draw_network_wait_icon(void) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(5, -1);
-    pos[0] = (545.0f);
-    pos[1] = (3.9e+02f);
+    pos[0] = 545.0f;
+    pos[1] = 390.0f;
     scale[1] = scale[0] = 1.0f;
     draw_wait_icon_quad(pos, scale, 0, uv_angle);
     scale[0] = 1.0f;
-    scale[1] = (0.5f);
+    scale[1] = 0.5f;
     draw_wait_icon_quad(pos, scale, 0, uv_angle);
     scale[0] = 1.0f;
-    scale[1] = (0.5f);
-    draw_wait_icon_quad(pos, scale, 0x2000, uv_angle);
+    scale[1] = 0.5f;
+    draw_wait_icon_quad(pos, scale, ANGLE_DEGREES(45), uv_angle);
     scale[0] = 1.0f;
-    scale[1] = (0.5f);
-    draw_wait_icon_quad(pos, scale, -0x2000, uv_angle);
+    scale[1] = 0.5f;
+    draw_wait_icon_quad(pos, scale, -ANGLE_DEGREES(45), uv_angle);
     end_screen_draw();
     set_default_alpha_blend();
 }
@@ -75,18 +77,18 @@ void advance_network_wait_icon(void) {
 
     frame = network_wait_icon_frame + 1;
     network_wait_icon_frame = frame;
-    if (frame >= 0x1E) {
-        network_wait_icon_frame = frame - 0x1E;
+    if (frame >= 30) {
+        network_wait_icon_frame = frame - 30;
     }
 }
 
 void SymbolChatPayload::clear() {
     s32 i;
     appearance = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(facial_parts); i++) {
         facial_parts[i] = 0xFF;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         parts[i].id = -1;
         parts[i].x = 0;
         parts[i].y = 0;

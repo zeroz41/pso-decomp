@@ -3,7 +3,7 @@
 #include "pso/ui/charcreate/CharCreationTagSelect.h"
 
 void select_char_creation_tag_info(TObject *o, s32 index) {
-    if (index == char_creation_tag_info_selected_index || index < -1 || index >= 0xF) {
+    if (index == char_creation_tag_info_selected_index || index < -1 || index >= 15) {
         return;
     }
     char_creation_tag_info_selected_index = index;

@@ -404,7 +404,7 @@ inline s32 is_seen_text(u8 *key, s32 len) {
     return 0;
 }
 inline void add_seen_text(u8 *key, s32 len) {
-    if (quest_download_text_write_ptr + len + 1 <= quest_download_text_buffer.bytes + 0x400) {
+    if (quest_download_text_write_ptr + len + 1 <= quest_download_text_buffer.bytes + 1024) {
         *quest_download_text_write_ptr++ = len;
         strncpy((char *)quest_download_text_write_ptr, (const char *)key, len);
         quest_download_text_write_ptr += len;
@@ -749,7 +749,7 @@ void seek_quest_text_page(s32 pos, s32 mode) {
     }
     p = quest_download_slot_chain_table[quest_text_cursor_pos].chain;
     if (quest_download_state > 0) {
-        quest_page_text_limit = 0x50;
+        quest_page_text_limit = 80;
     } else {
         quest_page_text_limit = get_buffer_size();
     }
@@ -2498,7 +2498,7 @@ inline s32 is_digit_string(u8 *s) {
     return 1;
 }
 s32 store_learned_name(QuestDownloadRequest *req, s32 *ids, s32 n) {
-    char buf[0x50];
+    char buf[80];
     s32 v;
     if (ask_learning_enabled == 0) {
         return 3;
@@ -2523,7 +2523,7 @@ s32 store_learned_name(QuestDownloadRequest *req, s32 *ids, s32 n) {
 #pragma pop
 
 s32 store_name_entry(QuestDownloadRequest *req) {
-    char buf[0x50];
+    char buf[80];
     if (ask_learning_enabled == 0) {
         return 3;
     }
@@ -2573,7 +2573,7 @@ s32 remove_record_entry(u8 *rec, QuestDownloadRequest *msg) {
     u8 *text;
     s32 d;
     s32 n;
-    u8 buf[0x80];
+    u8 buf[128];
     copy_sjis_string(msg->text, buf);
     len = calc_sjis_string_width(msg->text);
     buf[len] = 0;
@@ -2650,7 +2650,7 @@ s32 delete_name_entry(QuestDownloadRequest *msg) {
     u8 n;
     s32 c;
     s32 size;
-    char buf[0x50];
+    char buf[80];
     if (quest_download_file_handle == -1) {
         return -3;
     }
@@ -2700,7 +2700,7 @@ s32 register_name_entry(QuestDownloadRequest *msg) {
     s32 c;
     s32 len;
     s32 size;
-    char buf[0x50];
+    char buf[80];
     if (quest_download_file_handle == -1) {
         return -3;
     }
@@ -3038,7 +3038,7 @@ s32 find_symbol_entry(const char *name, s16 len, QuestSymbolLookupResult *out) {
 }
 
 s32 query_exact_matches(const char *name, s16 len, QuestDownloadQueryResult *out) {
-    char buf[0x50];
+    char buf[80];
     QuestSymbolLookupResult i1;
     QuestNameLookupResult i2;
     s32 max;
@@ -3206,7 +3206,7 @@ s32 lookup_dictionary_prefix(u8 *name, s16 len, QuestNameLookupResult *out) {
 }
 
 s32 query_prefix_matches(const char *name, s16 len, QuestDownloadQueryResult *out) {
-    char buf[0x50];
+    char buf[80];
     QuestNameLookupResult o1;
     QuestNameLookupResult o2;
     s32 max;
@@ -3301,9 +3301,9 @@ s32 open_ask_dictionary(s8 *quest_vm_down_load_server) {
     return 3;
 }
 
-u16 quest_text_u8_buffer[0x4C];
-u16 quest_text_page_buffer[0x98];
-u8 quest_download_scratch_storage[0x28] ATTRIBUTE_ALIGN(4);
+u16 quest_text_u8_buffer[76];
+u16 quest_text_page_buffer[152];
+u8 quest_download_scratch_storage[40] ATTRIBUTE_ALIGN(4);
 QuestDownloadInputEntry quest_download_entry_table[39];
-u16 quest_download_buffer_storage[0x64] ATTRIBUTE_ALIGN(4);
+u16 quest_download_buffer_storage[100] ATTRIBUTE_ALIGN(4);
 QuestDownloadRequestStorage learned_name_request;

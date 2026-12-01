@@ -8,6 +8,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life) {
     TItemShoot *model_shot;
@@ -20,9 +21,9 @@ TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, con
         model = player->second_model;
         if (model != NULL) {
             model->evalflags &= ~NJD_EVAL_UNIT_ANG;
-            model->ang[0] = 0x4000;
+            model->ang[0] = ANGLE_DEGREES(90);
         }
-        particle_shot->spawn_slot_emitter(0x1BB, 0);
+        particle_shot->spawn_slot_emitter(443, 0);
         particle_shot->set_parent(model_shot);
     }
     return model_shot;
@@ -34,24 +35,24 @@ void TItemWeaponBaranzLauncher::transform_model_node() { if (get_model_node_coun
 
 void TItemWeaponBaranzLauncher::emit_marker_effects() {
     Vec pos;
-    spin_speed += 0x2AAA;
+    spin_speed += ANGLE_DEGREES(60);
     if (is_model_shown()) {
         get_joint_position(2, &pos);
-        launch_shot(&pos, 0, 0x4FA, 1);
+        launch_shot(&pos, 0, ANGLE_DEGREES(7), 1);
         get_joint_position(3, &pos);
-        launch_shot(&pos, 1, 0xE38, 1);
+        launch_shot(&pos, 1, ANGLE_DEGREES(20), 1);
         get_joint_position(4, &pos);
-        launch_shot(&pos, 2, -0x4FA, 1);
+        launch_shot(&pos, 2, -ANGLE_DEGREES(7), 1);
         get_joint_position(5, &pos);
-        launch_shot(&pos, 3, -0xE38, 1);
+        launch_shot(&pos, 3, -ANGLE_DEGREES(20), 1);
     }
 }
 
 
 void TItemWeaponBaranzLauncher::update_weapon() {
     if (spin_speed > 0) {
-        spin_speed -= 0x888;
-        rotation_y -= 0x888;
+        spin_speed -= ANGLE_DEGREES(12);
+        rotation_y -= ANGLE_DEGREES(12);
     }
 }
 

@@ -6,6 +6,7 @@
 #include "pso/ui/MenuText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/task/TObject.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TChCrTagInformationStr::class_name = "TChCrTagInformationStr";
 s32 char_creation_tag_info_selected_index = -1;
@@ -41,7 +42,7 @@ void TChCrTagInformationStr::render() {
                 for (ring = 1; ring < 5; ring++) {
                     f32 radius = ring * radius_step;
                     s32 angle;
-                    for (angle = 0; angle < 0x10000; angle += 0x10000 / (ring * 4)) {
+                    for (angle = 0; angle < ANGLE_DEGREES(360); angle += ANGLE_DEGREES(360) / (ring * 4)) {
                         f32 dx = radius * sin_table_lookup(angle);
                         f32 dy = radius * cos_table_lookup(angle);
                         draw_menu_text(pos.x + dx, pos.y + dy, text, glow_color);
@@ -103,10 +104,10 @@ TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) :
     m_name = class_name;
     this->tag_index = tag_index;
     if (this->tag_index <= 2) {
-        text_group = 0x11;
+        text_group = 17;
         first_text_entry = this->tag_index * 7;
     } else {
-        text_group = 0x12;
+        text_group = 18;
         first_text_entry = (this->tag_index - 3) * 7;
     }
     frame = 0;

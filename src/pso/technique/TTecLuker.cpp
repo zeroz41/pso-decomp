@@ -50,6 +50,9 @@
 #include "pso/object/TObjLuker.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -91,7 +94,7 @@ static const Vec telepipe_town_position_table_b[4] = {
     { 330.0f, -30.0f, -215.0f },
     { 360.0f, -30.0f, -185.0f },
 };
-static const s32 telepipe_town_heading_table[4] = { 16384, 16384, 16384, 16384 };
+static const s32 telepipe_town_heading_table[4] = { ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
 s32 PlacementSlot::is_placed() { return (u8)(state == 2); }
 
 s32 PlacementQueue::is_first_slot_placed() { return slots[0].is_placed(); }
@@ -131,21 +134,21 @@ void CursorAction::set_telepipe() { kind = CURSOR_ACTION_TELEPIPE; }
 
 void TTecLuker::reset_visit_counts_on_floor_load() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
         TTecLuker::visit_counts[i] = 0;
     }
 }
 
 void reset_telepipe_visit_counts(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
         TTecLuker::visit_counts[i] = 0;
     }
 }
 
 void TTecLuker::reset_visit_counts_on_floor_free() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
         TTecLuker::visit_counts[i] = 0;
     }
 }
@@ -222,8 +225,9 @@ void TTecLuker::run_task() {
     switch (phase) {
     case 0:
         entity_id = owner->get_entity_id();
-        if (entity_id != 0xFFFFU) {
-            if (entity_id > 0xCU) {
+        if (entity_id != NO_ENTITY_ID) {
+            // Off by one: an entity id of CLIENT_SLOT_COUNT still counts as a player here.
+            if (entity_id > (u32)CLIENT_SLOT_COUNT) {
                 phase = 4;
                 return;
             }
@@ -258,10 +262,10 @@ void TTecLuker::run_task() {
         }
         if ((get_player_by_client_id(traveller) != NULL) && (field->get_interacted() != 0) && (are_players_gathered_near(&pipe_pos, 0, 10.0f) != 0)) {
             offset_point_toward_camera(&pipe_pos, (Vec *)&position, 10.0f);
-            spawn_particle_effect((const Vec *)&position, 0xB3);
+            spawn_particle_effect((const Vec *)&position, 179);
             player = get_player_by_client_id(traveller);
             if (player != NULL) {
-                send_impose_hold(player, 0xA);
+                send_impose_hold(player, 10);
                 play_sound_effect(0x40022D1A, &player->position, 0, 0);
             }
             TWindowCtrl::suppress_all_slots();
@@ -271,7 +275,7 @@ void TTecLuker::run_task() {
         break;
     case 2:
         warp_frames = warp_frames + 1;
-        if (warp_frames > 0xA) {
+        if (warp_frames > 10) {
             phase = 3;
             return;
         }
@@ -360,7 +364,7 @@ void TTecLuker::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
 
 void TTecLuker::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 0xE;
+    hit.kind = 14;
     hit.power = 10.0f;
     target->receive_direct_attack(source, hit, 0, -1, -1);
 }
@@ -386,7 +390,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
   row = telepipe_visual_template_table[id];
   off = id * 4;
   pt = (const u8 *) telepipe_owner_tint_table;
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(particles); i++)
   {
     switch (i)
     {
@@ -423,7 +427,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
 
 TTelepipeEffect::~TTelepipeEffect() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
         if (TObject::is_parents_unqueued(particles[i])) {
             particles[i]->queue_destruction();
             particles[i] = NULL;
@@ -445,7 +449,7 @@ void TTelepipeEffect::run_task() {
   nearest_sq = 10000.0f;
   j = get_current_floor_area();
   area = j;
-  if ((area == 0) || (area == 0x12))
+  if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2))
   {
     return;
   }
@@ -465,7 +469,7 @@ void TTelepipeEffect::run_task() {
     }
     if (nearest_sq >= 102400.0f)
     {
-      for (i = 0; i < 3; i++)
+      for (i = 0; i < ARRAY_COUNT(particles); i++)
       {
         if (TObject::is_parents_unqueued(particles[i]))
         {
@@ -478,7 +482,7 @@ void TTelepipeEffect::run_task() {
       }
       return;
     }
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < ARRAY_COUNT(particles); i++)
     {
       if (TObject::is_parents_unqueued(particles[i]))
       {
@@ -493,7 +497,7 @@ void TTelepipeEffect::run_task() {
   }
   if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f)
   {
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < ARRAY_COUNT(particles); i++)
     {
       if (TObject::is_parents_unqueued(particles[i]))
       {
@@ -506,7 +510,7 @@ void TTelepipeEffect::run_task() {
     }
     return;
   }
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(particles); i++)
   {
     if (TObject::is_parents_unqueued(particles[i]))
     {
@@ -525,7 +529,7 @@ void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
     TObjPlayer *other;
     TObjPlayer *local;
     command->bswap();
-    if (command->state.owner_client_id == 0xffff) {
+    if (command->state.owner_client_id == NO_ENTITY_ID) {
         return;
     }
     player = (TObjPlayer *)find_entity_by_id(command->state.owner_client_id);
@@ -583,7 +587,7 @@ void TelepipeState::init_fields(u16 owner) {
 }
 
 void TelepipeState::reset() {
-    owner_client_id = 0xffff;
+    owner_client_id = NO_ENTITY_ID;
     room_id = 0;
     floor = 0;
     pos.x = 0.0f;
@@ -637,7 +641,7 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
     p = get_player_by_client_id(slot);
     if (p != 0) {
         owner = p->telepipe.flags.get_bits();
-        if (owner == 0xffff) {
+        if (owner == NO_ENTITY_ID) {
             return 0;
         }
         p->telepipe.flags.set_bits(0xffff);
@@ -670,7 +674,7 @@ void create_quest_telepipe_for_client(u16 client) {
 void TTecLuker::create_for_player(int client, Vec *pos) {
     TObjPlayer *player = get_player_by_client_id((s32)((u16)client));
     if (player != NULL) {
-        TTecLuker::create(player, pos, pos, 0xA);
+        TTecLuker::create(player, pos, pos, 10);
     }
 }
 

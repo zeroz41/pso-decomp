@@ -52,13 +52,13 @@ TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 sl
     m_name = TAdMultiPlayerNoGC::name;
     switch (player_count) {
     case 2:
-        x = slot * 0x130 + 0x68;
+        x = slot * 304 + 104;
         break;
     case 3:
-        x = slot * 0xCB + 0x35;
+        x = slot * 203 + 53;
         break;
     case 4:
-        x = slot * 0x98 + 0x1C;
+        x = slot * 152 + 28;
         break;
     default:
         queue_destruction();

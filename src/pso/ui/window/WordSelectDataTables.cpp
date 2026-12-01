@@ -1,12 +1,13 @@
 #include "types.h"
 #include "pso/ui/window/TWindowDD.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma pool_data off
 
 extern "C" void push_recent_id(s16 id) {
     s32 i;
     if (id != ws_recent_state.ids[0]) {
-        for (i = 15; i > 0; i--) {
+        for (i = ARRAY_COUNT(ws_recent_state.ids) - 1; i > 0; i--) {
             ws_recent_state.ids[i] = ws_recent_state.ids[i - 1];
         }
         ws_recent_state.ids[0] = id;
@@ -42,7 +43,7 @@ void init_ws_data_tables() {
     if (a == NULL || (b = TWindowDD::ws_data_table) == NULL) {
         return;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(ws_recent_state.ids); i++) {
         ws_recent_state.ids[i] = -1;
     }
     ws_recent_state.data_base = a;
@@ -76,7 +77,7 @@ s32 lookup_item_category(s32 item) {
     ItemCategoryIds *e;
     const s32 *list;
     r = 5;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(categories); i++) {
         e = &categories[i];
         list = e->ids;
         for (j = 0; j < e->count; j++) {

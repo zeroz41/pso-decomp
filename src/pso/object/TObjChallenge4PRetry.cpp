@@ -55,7 +55,7 @@ s32 init_jungle_area(void) {
     TLobby::create_tasks();
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (((s32)get_current_floor_area())) {
-        case 0x17:
+        case AREA_CENTRAL_CONTROL_AREA:
             set_story_flag_or_send_quest_flag(0x51);
             break;
         }
@@ -134,10 +134,10 @@ void TObjChallenge4PRetry::open_message_window() {
         this->message = NULL;
     }
     this->message = TWindowMessage::create(
-        get_window_layout_position(0x39),
+        get_window_layout_position(57),
         message_window_position, 1);
     if (this->message != NULL) {
-        this->message->append_line(get_message_text(0x5E), 1);
+        this->message->append_line(get_message_text(94), 1);
     }
 }
 
@@ -154,10 +154,10 @@ void TObjChallenge4PRetry::open_giveup_window() {
         temp->close();
         this->menu = NULL;
     }
-    this->menu = reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(0x3A), 3));
+    this->menu = reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
-        this->menu->add_text_entry(get_message_text(0x5B), 5, 0);
-        this->menu->add_text_entry(get_message_text(0x5C), 5, 1);
+        this->menu->add_text_entry(get_message_text(91), 5, 0);
+        this->menu->add_text_entry(get_message_text(92), 5, 1);
         this->menu->calc_window_size();
         this->menu->set_loss_flag();
         this->menu->set_selected_index(0);
@@ -239,7 +239,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         play_all_players_effect();
         close_message_window();
         close_window();
-        countdown = 0x1E;
+        countdown = 30;
         state = 4;
         return;
     default:

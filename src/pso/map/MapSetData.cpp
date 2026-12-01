@@ -31,6 +31,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/ByteBlocks.h"
 #include "pso/map/FloorArea.h"
+#include "pso/object/base/EntityId.h"
 
 
 EventShuffleTable *destroy_event_shuffle_table(EventShuffleTable *table, s16 delete_storage) {
@@ -485,14 +486,14 @@ static inline FloorObjectSetRow *object_set_rows() {
 
 void init_item_drop_rng(void) {
     static const f32 seed_scale = 4294967296.0f;
-    static const f32 rand_reciprocal = 3.0517578e-05f;
+    static const f32 rand_reciprocal = (1.0f / 32768.0f);
     if (is_split_screen_active() == 1) {
         item_drop_server_seed = (u32)(seed_scale * (rand_reciprocal * (f32)rand()));
     }
     item_drop_rng = new SubtractiveRng(item_drop_server_seed);
     EventShuffleTable *table = static_cast<EventShuffleTable *>(::operator new(sizeof(EventShuffleTable)));
     if (table != NULL) {
-        table = construct_event_shuffle_table(table, 0x20);
+        table = construct_event_shuffle_table(table, 32);
     }
     challenge_event_shuffle = table;
 }
@@ -710,7 +711,7 @@ void reserve_enemy_set_actor_ids(u8 *source, s32 count, s32 floor) {
     s32 n;
     for (i = 0; i < count; i++) {
         r = &records[i];
-        r->placement.id = map_set_enemy_id_counter++ + 0x1000;
+        r->placement.id = map_set_enemy_id_counter++ + FIRST_ENEMY_ID;
         r->placement.enemy_index = next_enemy_set_actor_id++;
         if (r->placement.child_count > 0) {
             next_enemy_set_actor_id += r->placement.child_count;
@@ -730,7 +731,7 @@ void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
     s32 i;
     s32 r;
     for (i = 0; i < count; i++) {
-        rows[i].placement.entity_id = map_object_id_counter++ + 0x4000;
+        rows[i].placement.entity_id = map_object_id_counter++ + FIRST_OBJECT_ID;
         rows[i].placement.set_index = map_set_object_id_counter++;
         r = find_floor_object_factory(area, &rows[i].type);
         if (r >= 0) {
@@ -743,7 +744,7 @@ void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
 int TLobby::rebuild_entry() { return clear_record_flags_a(); }
 
 s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
-    char buf[0x28];
+    char buf[40];
     const char *filename;
     s32 size;
     EnemySetRecord *p;
@@ -762,7 +763,7 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
         return 0;
     }
     filename = t3[entities].enemy_set_name;
-    if (area == 0 || area == 0x12) {
+    if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         switch (get_game_play_mode()) {
         case 0:
             replace_file_extension(buf, (char *)filename, "e.dat");
@@ -802,7 +803,7 @@ int TLobby::init_sub_state() { return clear_record_flags_b(); }
 
 
 s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
-    char name[0x20];
+    char name[32];
     MapSetVariant *subs;
     MapSetEntry *items;
     const char *filename;
@@ -919,7 +920,7 @@ void clear_map_set_data(void) {
     map_set_enemy_id_counter = 0;
     map_set_file_buffer_size = 0;
     const char *name = (const char *)get_player_name_copy_buffer();
-    if (strncmp(name, "SET", 0x10) == 0) {
+    if (strncmp(name, "SET", 16) == 0) {
         copy_name("..");
     }
 }

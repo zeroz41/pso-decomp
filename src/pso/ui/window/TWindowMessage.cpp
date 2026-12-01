@@ -82,7 +82,7 @@ void TWindowMessage::update_line_timers() {
     m = &lines[idx];
     while (e->get_text() != 0 && m->timer <= 0 && (m->flags & 4)) {
         m->flags &= ~4;
-        h = (1.0f) + (e->y + e->height);
+        h = 1.0f + (e->y + e->height);
         if (target_scroll_y < h) {
             target_scroll_y = h;
         }
@@ -132,9 +132,9 @@ void TWindowMessage::update_scroll() {
     f32 step;
     target = target_scroll_y;
     distance = target - scroll_offset[1];
-    step = (0.15f) * distance;
-    if (step < (15.0f)) {
-        step = (15.0f);
+    step = 0.15f * distance;
+    if (step < 15.0f) {
+        step = 15.0f;
     }
     if (distance < step) {
         scroll_offset[1] = target;
@@ -162,9 +162,9 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     e = (WindowTextEntry *)get_array_entry(next_line);
     r = append_line_colored(get_shared_text_buffer(), flags | 2, -1);
     if (r != 0) {
-        x = (0.5f) * (target_size[0] - 8.0f);
+        x = 0.5f * (target_size[0] - 8.0f);
         x -= (f32)calc_text_width((char *)label);
-        x -= (0.5f) * (f32)calc_text_width((char *)sep);
+        x -= 0.5f * (f32)calc_text_width((char *)sep);
         e->x = x;
     }
     return r;
@@ -192,7 +192,7 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
         next_line_y = scroll_offset[1];
     }
     if (flags & 0x10) {
-        lim = (scroll_offset[1] + frame_size[1]) - 2e+01f;
+        lim = (scroll_offset[1] + frame_size[1]) - 20.0f;
         if (next_line_y < lim) {
             next_line_y = lim;
         }
@@ -241,8 +241,8 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     next_line_y += 2.0f + e->height;
     if (flags & 1) {
         target_scroll_y = (next_line_y - e->height) - 2.0f;
-    } else if (next_line_y > (scroll_offset[1] + frame_size[1]) - 2e+01f) {
-        lim = next_line_y - (frame_size[1] - 2e+01f);
+    } else if (next_line_y > (scroll_offset[1] + frame_size[1]) - 20.0f) {
+        lim = next_line_y - (frame_size[1] - 20.0f);
         if (target_scroll_y < lim) {
             target_scroll_y = lim;
         }
@@ -285,7 +285,7 @@ TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, s
 }
 
 TWindowMessage *create_message_window_for_size(NJS_POINT2 *pos, NJS_POINT2 *size) {
-    return TWindowMessage::create(pos, (const f32 *)size, (s32)((s32)((s32) round_away_from_zero((size->y - 2e+01f) / 2e+01f) + 2)));
+    return TWindowMessage::create(pos, (const f32 *)size, (s32)((s32)((s32) round_away_from_zero((size->y - 20.0f) / 20.0f) + 2)));
 }
 
 void set_message_window_size(const void *extent, u32 rows) {
@@ -328,7 +328,7 @@ TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
     reveal_line = 0;
     next_line = 0;
     line_count = rows;
-    line_display_ticks = 0xB4;
+    line_display_ticks = 180;
     target_scroll_y = 0.0f;
     next_line_y = 0.0f;
     lines = new TWindowMessageLine[rows];

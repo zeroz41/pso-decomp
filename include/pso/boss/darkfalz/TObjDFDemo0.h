@@ -19,7 +19,7 @@ struct DFDemo0Emitter {
 
 // Dark Falz's first demo scene: six body models from boss4_type1_model_ids
 // play their motions around df_demo0_center while timed particle effects,
-// sounds and pad rumble run; it fades in and removes itself after 0x118 frames.
+// sounds and pad rumble run; it fades in and removes itself after 280 frames.
 class TObjDFDemo0 : public TObjBase {
 public:
     TObjDFDemo0(TObject *parent);

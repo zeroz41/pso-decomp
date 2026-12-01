@@ -6,6 +6,7 @@
 #include <dolphin/mtx.h>
 #include "pso/system/MatrixOps.h"
 #include "pso/math/MatrixReflect.h"
+#include "pso/math/AngleUnits.h"
 
 extern "C" {
 
@@ -14,7 +15,7 @@ extern "C" {
 #pragma inline_depth(4)
 // A copy of MSL math.h's inline sqrtf: three Newton steps from __frsqrte.
 static inline f32 msl_sqrtf(f32 x) {
-    if (x > (0.0f)) {
+    if (x > 0.0f) {
         f64 guess = __frsqrte((f64)x);
         guess = (0.5) * guess * ((3.0) - guess * guess * x);
         guess = (0.5) * guess * ((3.0) - guess * guess * x);
@@ -35,17 +36,17 @@ void reflect_matrix_in_plane(MtxP matrix, const ReflectionPlane *plane)
     f32 len = msl_sqrtf(plane->normal.y * plane->normal.y + xz * xz);
     s32 rx;
     s32 ry;
-    if (plane->normal.y >= (0.0f)) {
-        rx = -(s32)((10430.38043493439) * acosf_inline(xz / len));
+    if (plane->normal.y >= 0.0f) {
+        rx = -(s32)(RADIANS_TO_ANGLE * acosf_inline(xz / len));
     }
-    if (plane->normal.y < (0.0f)) {
-        rx = (s32)((10430.38043493439) * acosf_inline(xz / len));
+    if (plane->normal.y < 0.0f) {
+        rx = (s32)(RADIANS_TO_ANGLE * acosf_inline(xz / len));
     }
-    if (plane->normal.x >= (0.0f)) {
-        ry = (s32)((10430.38043493439) * acosf_inline(plane->normal.z / xz));
+    if (plane->normal.x >= 0.0f) {
+        ry = (s32)(RADIANS_TO_ANGLE * acosf_inline(plane->normal.z / xz));
     }
-    if (plane->normal.x < (0.0f)) {
-        ry = -(s32)((10430.38043493439) * acosf_inline(plane->normal.z / xz));
+    if (plane->normal.x < 0.0f) {
+        ry = -(s32)(RADIANS_TO_ANGLE * acosf_inline(plane->normal.z / xz));
     }
     translate_matrix(matrix, plane->point.x, plane->point.y, plane->point.z);
     rotate_matrix_y(matrix, ry);
@@ -63,7 +64,7 @@ void rotate_matrix_y(MtxP matrix, s32 angle) {
     if (angle != 0) {
         if (matrix == NULL) selected = *current_matrix;
         else selected = matrix;
-        PSMTXRotRad(rotation, 'y', (f32)((9.587378008291125e-05) * (f64)angle));
+        PSMTXRotRad(rotation, 'y', (f32)(ANGLE_TO_RADIANS * (f64)angle));
         PSMTXConcat(selected, rotation, selected);
     }
 }

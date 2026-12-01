@@ -11,8 +11,8 @@ public:
     virtual void update_weapon();
     TItemWeaponStrikerOfChao(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    s32 swing_angle;  // BAMS, stepped 0x38E between 0 and 0x1555 by update_weapon, added to model node +0x18
-    s32 swing_rising; // 1 while swing_angle counts up
+    s32 swing_angle;  // BAMS, added to model node +0x18: rises 5 degrees per update from 0 to 30 once, then falls from 30 to 0 and restarts at 30
+    s32 swing_rising; // 1 during the first rise; afterwards set for one update after each restart at 30
 };
 
 #endif

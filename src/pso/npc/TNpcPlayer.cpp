@@ -52,6 +52,9 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -86,70 +89,70 @@ __declspec(section ".ctors") static void *const npc_player_global_initializer = 
 
 int get_registered_object_count(void);
 TNpcPlayer::AiParams npc_player_ai_templates[64] = {
-    {0x0, 0x4, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 13.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0xf, 0x0, 50.0f},
-    {0x1, 0xc, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 35.0f, 25.0f, 100.0f, 0x0, 0x9, 0x19, 0x5a, 50.0f},
-    {0x2, 0x14, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 0x2, 0x9, 0x1e, 0x50, 50.0f},
-    {0x3, 0x12, TECHNIQUE_FLAGS_FOIE_GIFOIE, 120.0f, 10.0f, 18.0f, 40.0f, 30.0f, 100.0f, 0x0, 0x9, 0x3c, 0x28, 50.0f},
-    {0x4, 0xe, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 120.0f, 0x0, 0x9, 0x14, 0x0, 50.0f},
-    {0x5, 0x18, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0x3c, 0x0, 50.0f},
-    {0x6, 0x19, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0x0, 0x9, 0x50, 0x28, 50.0f},
-    {0x7, 0xb, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 13.0f, 40.0f, 30.0f, 100.0f, 0x0, 0x9, 0x14, 0x0, 50.0f},
-    {0x8, 0x11, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 0x6, 0x9, 0x1e, 0x46, 50.0f},
-    {0x9, 0x1b, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x0, 0x9, 0x37, 0x0, 50.0f},
-    {0xa, 0x12, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x0, 0x9, 0x3c, 0x0, 50.0f},
-    {0xb, 0x11, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0x4, 0x9, 0x2d, 0x37, 50.0f},
-    {0xc, 0x23, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x0, 0x0, 0x2d, 0x0, 50.0f},
-    {0xd, 0xf, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0x0, 0x9, 0x37, 0x14, 50.0f},
-    {0xe, 0x22, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0x0, 0x9, 0x32, 0x0, 50.0f},
-    {0xf, 0xb, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 0x0, 0x9, 0x28, 0x0, 50.0f},
-    {0x10, 0x9, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 80.0f, 0x2, 0x9, 0xa, 0x50, 50.0f},
-    {0x11, 0x2a, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 150.0f, 10.0f, 15.0f, 45.0f, 30.0f, 120.0f, 0xb, 0xb, 0x32, 0x46, 50.0f},
-    {0x12, 0x20, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 15.0f, 30.0f, 30.0f, 120.0f, 0x9, 0x9, 0x32, 0x5a, 50.0f},
-    {0x13, 0x7, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0xb, 0xa, 0x50, 50.0f},
-    {0x14, 0x17, TECHNIQUE_FLAGS_FOIE_GIFOIE, 300.0f, 10.0f, 30.0f, 40.0f, 25.0f, 25.0f, 0x2, 0x0, 0x1e, 0x28, 50.0f},
-    {0x15, 0x18, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 80.0f, 60.0f, 40.0f, 35.0f, 0x0, 0x0, 0x32, 0x0, 50.0f},
-    {0x16, 0x14, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 300.0f, 10.0f, 30.0f, 30.0f, 20.0f, 60.0f, 0x4, 0x0, 0x32, 0x4b, 45.0f},
-    {0x17, 0xb, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 300.0f, 10.0f, 50.0f, 50.0f, 20.0f, 100.0f, 0x0, 0x9, 0xf, 0x0, 70.0f},
-    {0x18, 0xc, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0x0, 0x9, 0x2d, 0x0, 60.0f},
-    {0x19, 0x13, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0x0, 0x9, 0x37, 0x0, 60.0f},
-    {0x1a, 0x11, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x4, 0x9, 0x32, 0x0, 50.0f},
-    {0x1b, 0xd, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 50.0f, 30.0f, 80.0f, 0x0, 0x9, 0x1e, 0x0, 50.0f},
-    {0x1c, 0x14, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 70.0f, 10.0f, 15.0f, 20.0f, 30.0f, 50.0f, 0x0, 0x9, 0x32, 0x32, 50.0f},
-    {0x1d, 0xd, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 50.0f, 30.0f, 80.0f, 0x0, 0x9, 0x1e, 0x0, 50.0f},
-    {0x1e, 0x18, TECHNIQUE_FLAGS_BARTA_GIBARTA, 80.0f, 10.0f, 15.0f, 50.0f, 30.0f, 60.0f, 0x6, 0x9, 0x32, 0x1e, 50.0f},
-    {0x1f, 0x1e, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 300.0f, 10.0f, 40.0f, 40.0f, 20.0f, 100.0f, 0x8, 0x9, 0x23, 0x50, 45.0f},
-    {0x20, 0xa, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x0, 0x9, 0x32, 0x0, 50.0f},
-    {0x21, 0xf, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x0, 0x9, 0x32, 0x0, 50.0f},
-    {0x22, 0x2a, TECHNIQUE_FLAGS_FOIE_GIFOIE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x0, 0x9, 0x3c, 0x1e, 50.0f},
-    {0x23, 0x21, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0x6, 0x9, 0x3c, 0x32, 50.0f},
-    {0x24, 0xb, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 50.0f, 0x0, 0x9, 0x64, 0x32, 50.0f},
-    {0x25, 0x1a, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 0x0, 0x9, 0x3c, 0x0, 50.0f},
-    {0x26, 0x23, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 15.0f, 60.0f, 30.0f, 30.0f, 0x0, 0x0, 0x3c, 0x0, 50.0f},
-    {0x27, 0x1c, TECHNIQUE_FLAGS_FOIE_GIFOIE, 120.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0x7, 0x9, 0x3c, 0x1e, 50.0f},
-    {0x28, 0x14, TECHNIQUE_FLAGS_BARTA_GIBARTA, 200.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0x4, 0x9, 0x3c, 0x1e, 50.0f},
-    {0x29, 0x1b, TECHNIQUE_FLAGS_FOIE_GIFOIE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0x4, 0x9, 0x3c, 0x32, 50.0f},
-    {0x2a, 0x1d, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 0x9, 0x9, 0x64, 0x32, 50.0f},
-    {0x2b, 0x22, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0x3c, 0x0, 50.0f},
-    {0x2c, 0x9, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0x9, 0x9, 0x64, 0x32, 50.0f},
-    {0x2d, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE_NO_BACKOFF, 300.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0x32, 0x1e, 50.0f},
-    {0x2e, 0x9, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 15.0f, 60.0f, 30.0f, 30.0f, 0x0, 0x9, 0x46, 0x0, 50.0f},
-    {0x2f, 0x9, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0x0, 0x9, 0x32, 0x0, 50.0f},
-    {0x30, 0x9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0x37, 0x0, 50.0f},
-    {0x31, 0x9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0x46, 0x0, 50.0f},
-    {0x32, 0x9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0x0, 0x9, 0x41, 0x0, 50.0f},
-    {0x33, 0x9, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 200.0f, 10.0f, 20.0f, 20.0f, 30.0f, 80.0f, 0x0, 0x9, 0x19, 0x0, 30.0f},
-    {0x34, 0x9, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0x0, 0x9, 0x23, 0x0, 70.0f},
-    {0x35, 0x9, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 200.0f, 10.0f, 15.0f, 60.0f, 30.0f, 30.0f, 0x4, 0x9, 0x3c, 0x1e, 50.0f},
-    {0x36, 0x9, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0x0, 0x9, 0x3c, 0x0, 50.0f},
-    {0x37, 0x9, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 150.0f, 10.0f, 25.0f, 45.0f, 30.0f, 120.0f, 0x6, 0x9, 0x32, 0x50, 50.0f},
-    {0x38, 0x23, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 300.0f, 10.0f, 40.0f, 40.0f, 20.0f, 150.0f, 0xc, 0xc, 0x3c, 0x46, 50.0f},
-    {0x39, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 25.0f, 45.0f, 30.0f, 80.0f, 0x0, 0x9, 0x32, 0x50, 50.0f},
-    {0x3a, 0x9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0x0, 0x9, 0x1e, 0x0, 50.0f},
-    {0x3b, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 50.0f, 0x0, 0x9, 0x64, 0x32, 50.0f},
-    {0x3c, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 13.0f, 45.0f, 30.0f, 50.0f, 0x0, 0x9, 0x64, 0x32, 50.0f},
-    {0x3d, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 15.0f, 45.0f, 30.0f, 30.0f, 0x0, 0x9, 0x64, 0x32, 50.0f},
-    {0x3e, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 0x9, 0x9, 0x32, 0x50, 50.0f},
-    {0x3f, 0x9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 0x1, 0x9, 0x1e, 0x32, 50.0f},
+    {0, 4, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 13.0f, 30.0f, 30.0f, 100.0f, 0, 9, 15, 0, 50.0f},
+    {1, 12, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 35.0f, 25.0f, 100.0f, 0, 9, 25, 90, 50.0f},
+    {2, 20, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 2, 9, 30, 80, 50.0f},
+    {3, 18, TECHNIQUE_FLAGS_FOIE_GIFOIE, 120.0f, 10.0f, 18.0f, 40.0f, 30.0f, 100.0f, 0, 9, 60, 40, 50.0f},
+    {4, 14, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 120.0f, 0, 9, 20, 0, 50.0f},
+    {5, 24, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 9, 60, 0, 50.0f},
+    {6, 25, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0, 9, 80, 40, 50.0f},
+    {7, 11, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 13.0f, 40.0f, 30.0f, 100.0f, 0, 9, 20, 0, 50.0f},
+    {8, 17, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 6, 9, 30, 70, 50.0f},
+    {9, 27, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0, 9, 55, 0, 50.0f},
+    {10, 18, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0, 9, 60, 0, 50.0f},
+    {11, 17, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 4, 9, 45, 55, 50.0f},
+    {12, 35, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0, 0, 45, 0, 50.0f},
+    {13, 15, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0, 9, 55, 20, 50.0f},
+    {14, 34, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0, 9, 50, 0, 50.0f},
+    {15, 11, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 0, 9, 40, 0, 50.0f},
+    {16, 9, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 80.0f, 2, 9, 10, 80, 50.0f},
+    {17, 42, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 150.0f, 10.0f, 15.0f, 45.0f, 30.0f, 120.0f, 11, 11, 50, 70, 50.0f},
+    {18, 32, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 15.0f, 30.0f, 30.0f, 120.0f, 9, 9, 50, 90, 50.0f},
+    {19, 7, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 11, 10, 80, 50.0f},
+    {20, 23, TECHNIQUE_FLAGS_FOIE_GIFOIE, 300.0f, 10.0f, 30.0f, 40.0f, 25.0f, 25.0f, 2, 0, 30, 40, 50.0f},
+    {21, 24, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 80.0f, 60.0f, 40.0f, 35.0f, 0, 0, 50, 0, 50.0f},
+    {22, 20, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 300.0f, 10.0f, 30.0f, 30.0f, 20.0f, 60.0f, 4, 0, 50, 75, 45.0f},
+    {23, 11, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 300.0f, 10.0f, 50.0f, 50.0f, 20.0f, 100.0f, 0, 9, 15, 0, 70.0f},
+    {24, 12, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0, 9, 45, 0, 60.0f},
+    {25, 19, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0, 9, 55, 0, 60.0f},
+    {26, 17, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 4, 9, 50, 0, 50.0f},
+    {27, 13, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 50.0f, 30.0f, 80.0f, 0, 9, 30, 0, 50.0f},
+    {28, 20, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 70.0f, 10.0f, 15.0f, 20.0f, 30.0f, 50.0f, 0, 9, 50, 50, 50.0f},
+    {29, 13, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 50.0f, 30.0f, 80.0f, 0, 9, 30, 0, 50.0f},
+    {30, 24, TECHNIQUE_FLAGS_BARTA_GIBARTA, 80.0f, 10.0f, 15.0f, 50.0f, 30.0f, 60.0f, 6, 9, 50, 30, 50.0f},
+    {31, 30, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 300.0f, 10.0f, 40.0f, 40.0f, 20.0f, 100.0f, 8, 9, 35, 80, 45.0f},
+    {32, 10, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0, 9, 50, 0, 50.0f},
+    {33, 15, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0, 9, 50, 0, 50.0f},
+    {34, 42, TECHNIQUE_FLAGS_FOIE_GIFOIE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 0, 9, 60, 30, 50.0f},
+    {35, 33, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 80.0f, 10.0f, 18.0f, 70.0f, 30.0f, 30.0f, 6, 9, 60, 50, 50.0f},
+    {36, 11, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 50.0f, 0, 9, 100, 50, 50.0f},
+    {37, 26, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 0, 9, 60, 0, 50.0f},
+    {38, 35, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 15.0f, 60.0f, 30.0f, 30.0f, 0, 0, 60, 0, 50.0f},
+    {39, 28, TECHNIQUE_FLAGS_FOIE_GIFOIE, 120.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 7, 9, 60, 30, 50.0f},
+    {40, 20, TECHNIQUE_FLAGS_BARTA_GIBARTA, 200.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 4, 9, 60, 30, 50.0f},
+    {41, 27, TECHNIQUE_FLAGS_FOIE_GIFOIE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 4, 9, 60, 50, 50.0f},
+    {42, 29, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 9, 9, 100, 50, 50.0f},
+    {43, 34, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 9, 60, 0, 50.0f},
+    {44, 9, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 9, 9, 100, 50, 50.0f},
+    {45, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE_NO_BACKOFF, 300.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 9, 50, 30, 50.0f},
+    {46, 9, TECHNIQUE_FLAGS_NONE, 200.0f, 10.0f, 15.0f, 60.0f, 30.0f, 30.0f, 0, 9, 70, 0, 50.0f},
+    {47, 9, TECHNIQUE_FLAGS_NONE, 80.0f, 10.0f, 18.0f, 60.0f, 30.0f, 30.0f, 0, 9, 50, 0, 50.0f},
+    {48, 9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 9, 55, 0, 50.0f},
+    {49, 9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 9, 70, 0, 50.0f},
+    {50, 9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 50.0f, 30.0f, 100.0f, 0, 9, 65, 0, 50.0f},
+    {51, 9, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 200.0f, 10.0f, 20.0f, 20.0f, 30.0f, 80.0f, 0, 9, 25, 0, 30.0f},
+    {52, 9, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0, 9, 35, 0, 70.0f},
+    {53, 9, TECHNIQUE_FLAGS_ZONDE_RAZONDE, 200.0f, 10.0f, 15.0f, 60.0f, 30.0f, 30.0f, 4, 9, 60, 30, 50.0f},
+    {54, 9, TECHNIQUE_FLAGS_NONE_NO_BACKOFF, 200.0f, 10.0f, 40.0f, 40.0f, 30.0f, 80.0f, 0, 9, 60, 0, 50.0f},
+    {55, 9, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 150.0f, 10.0f, 25.0f, 45.0f, 30.0f, 120.0f, 6, 9, 50, 80, 50.0f},
+    {56, 35, TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF, 300.0f, 10.0f, 40.0f, 40.0f, 20.0f, 150.0f, 12, 12, 60, 70, 50.0f},
+    {57, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 100.0f, 10.0f, 25.0f, 45.0f, 30.0f, 80.0f, 0, 9, 50, 80, 50.0f},
+    {58, 9, TECHNIQUE_FLAGS_NONE, 120.0f, 10.0f, 15.0f, 30.0f, 30.0f, 100.0f, 0, 9, 30, 0, 50.0f},
+    {59, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 50.0f, 0, 9, 100, 50, 50.0f},
+    {60, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 13.0f, 45.0f, 30.0f, 50.0f, 0, 9, 100, 50, 50.0f},
+    {61, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 15.0f, 45.0f, 30.0f, 30.0f, 0, 9, 100, 50, 50.0f},
+    {62, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 9, 9, 50, 80, 50.0f},
+    {63, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 1, 9, 30, 50, 50.0f},
 };
 TPlyInventoryItem npc_normal_set_00[5] = {
     { { 1, 0, 0, 0 }, 8, { { { 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }, 0xffffffff, { { 0, 0, 0, 0 } } } },
@@ -791,7 +794,7 @@ u16 TObjPlayer::get_npc_controller() { return npc_control.controller_client_id; 
 int get_registered_object_count(void) {  return registered_object_count; }
 
 void PhotonBlastTarget::reset() {
-    entity_id = 0xFFFF;
+    entity_id = NO_ENTITY_ID;
     index = 0;
 }
 
@@ -934,7 +937,7 @@ void G_Attack_6x45::send() {
 
 void PartnerCounters::clear() {
     s32 i;
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < ARRAY_COUNT(count); i++) {
         count[i] = 0;
     }
 }
@@ -1121,7 +1124,7 @@ TPlyCharData *load_npc_player_template(s32 index) {
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, TObject *parent) : TObject(parent) {
     m_name = TNpcPlayer::name;
-    chatter_id = 0x19;
+    chatter_id = 25;
     in_combat = 0;
     zeroed_word = 0;
     move_target.x = 0.0f;
@@ -1173,7 +1176,7 @@ void TNpcPlayer::AiParams::copy(AiParams *src) {
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, TObject *parent) : TObject(parent) {
     m_name = TNpcPlayer::name;
-    chatter_id = 0x19;
+    chatter_id = 25;
     in_combat = 0;
     zeroed_word = 0;
     move_target.x = 0.0f;
@@ -1240,11 +1243,11 @@ void TNpcPlayer::run_task() {
         queue_destruction();
         return;
     }
-    if (self_view->player->is_inactive() && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != 0xFFFF))) {
+    if (self_view->player->is_inactive() && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
         if (!(leader_view->player->actorFlags & 0x800)) {
             if (self_view->player->actorFlags & 0x800) {
-                if (partner_counters.clamp(3, 0x400) != 0) {
+                if (partner_counters.clamp(3, 1024) != 0) {
                     request_chatter(5);
                 } else if (partner_counters.is_reached(3, 0)) {
                     request_chatter(4);
@@ -1282,7 +1285,7 @@ void TNpcPlayer::decide_action() {
         ai_flags = ai_flags & ~NPC_AI_RETURNING_TO_LEADER;
         if (select_recovery_action(1) != 0) {
             if (ai_flags & NPC_AI_SELF_NEEDS_RECOVERY) {
-                request_chatter(0x13);
+                request_chatter(19);
                 change_ai_state(8);
                 return;
             }
@@ -1305,7 +1308,7 @@ void TNpcPlayer::decide_action() {
             aggression = 2.0f;
         }
         if (self_view->player->can_perform_physical_action() && (attack_delay == 0)) {
-            roll = fabs_float(10.0f * (3.0517578125e-05f * (f32) rand()));
+            roll = fabs_float(10.0f * ((1.0f / 32768.0f) * (f32) rand()));
             threshold = 0.1f * (f32) ai_params.attack_probability;
             threshold *= aggression;
             if (roll < threshold) {
@@ -1320,7 +1323,7 @@ void TNpcPlayer::decide_action() {
         }
         if ((check_return_to_leader() != 0) && (escort_leader == 0)) {
             if (select_recovery_action(0) != 0) {
-                request_chatter(0x13);
+                request_chatter(19);
                 change_ai_state(8);
                 ai_flags = ai_flags & ~NPC_AI_ATTACK_BLOCKER;
             } else {
@@ -1337,7 +1340,7 @@ void TNpcPlayer::decide_action() {
         } else if (select_recovery_action(1) != 0) {
             partner_counters.reset(8);
             if (ai_flags & NPC_AI_SELF_NEEDS_RECOVERY) {
-                request_chatter(0x13);
+                request_chatter(19);
                 change_ai_state(8);
             } else if (ai_flags & NPC_AI_ATTACK_BLOCKER) {
                 ai_flags &= ~(NPC_AI_SELF_NEEDS_RECOVERY | NPC_AI_ATTACK_BLOCKER);
@@ -1524,7 +1527,7 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
     tgt = self_view->target_list();
     if (check_leader != 0 && tgt->target_count != 0 && (flags & 2)) {
         partner_counters.increment(5);
-        if (partner_counters.reset_if_reached(5, 0x1E) != 0) {
+        if (partner_counters.reset_if_reached(5, 30) != 0) {
             ent = (TObjBase *)find_active_entity_by_id(tgt->targets[0].entity_id);
             ai_flags &= ~NPC_AI_DOUBLE_AGGRESSION;
             if (ent != NULL) {
@@ -1561,10 +1564,10 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
                 }
             } else {
                 if (partner_counters.get(8) == 0) {
-                    request_chatter(0x14);
+                    request_chatter(20);
                 }
                 partner_counters.increment(8);
-                partner_counters.reset_if_reached(8, 0x5DC);
+                partner_counters.reset_if_reached(8, 1500);
             }
         } else if (self_view->get_condition() & NPC_CONDITION_TP_LOW) {
             if (self_view->can_recover(1, 1) != 0) {
@@ -1630,10 +1633,10 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
                 }
             } else {
                 if (partner_counters.get(8) == 0) {
-                    request_chatter(0x14);
+                    request_chatter(20);
                 }
                 partner_counters.increment(8);
-                partner_counters.reset_if_reached(8, 0x5DC);
+                partner_counters.reset_if_reached(8, 1500);
             }
         } else if (self_view->get_condition() & NPC_CONDITION_TP_LOW) {
             if (self_view->can_recover(1, 1) != 0) {
@@ -1749,7 +1752,7 @@ void TNpcPlayer::update_combat_action() {
     f32 diff;
     f32 mx;
 
-    if (self_view->get_prev_target_id() == 0xFFFF) {
+    if (self_view->get_prev_target_id() == NO_ENTITY_ID) {
         return;
     }
     if (!self_view->player->can_perform_physical_action()) {
@@ -1772,14 +1775,14 @@ void TNpcPlayer::update_combat_action() {
             alt = 0;
         }
         if (alt == 0) {
-            if (fabs_float(10.0f * (3.0517578125e-05f * (f32)rand())) >
+            if (fabs_float(10.0f * ((1.0f / 32768.0f) * (f32)rand())) >
                 0.1f * (f32)ai_params.attack_technique_probability) {
                 partner_request_physical_attack();
                 return;
             }
         }
         id = npc_player_combat_action_table[tier][alt];
-        tec = calc_technique_parameters(id, *(s8 *)&ai_params.attack_technique_level, 0xFFFF);
+        tec = calc_technique_parameters(id, *(s8 *)&ai_params.attack_technique_level, NO_ENTITY_ID);
         diff = (f32)(self_view->player->get_actor_tp() - tec->tp_cost);
         mx = (f32)self_view->player->get_tpmax();
         if (diff / mx <= 0.2f && 0.0f != mx) {
@@ -1800,9 +1803,9 @@ void TNpcPlayer::request_technique_cast(s32 kind) {
 
     player = self_view->player;
     if (kind == TECHNIQUE_RESTA || kind == TECHNIQUE_ANTI) {
-        request_chatter(0x16);
+        request_chatter(22);
     } else if (kind == TECHNIQUE_FOIE || kind == TECHNIQUE_BARTA || kind == TECHNIQUE_ZONDE) {
-        request_chatter(0x17);
+        request_chatter(23);
     } else {
         request_chatter(2);
     }
@@ -1842,20 +1845,20 @@ void TNpcPlayer::update_condition_flags() {
     leader_view->check_moved();
     leader_view->update_conditions();
     if (leader_view->get_condition() & NPC_CONDITION_STATUS_AILMENT) {
-        if (partner_counters.get(0xA) == 0) {
+        if (partner_counters.get(10) == 0) {
             request_chatter(9);
         }
-        partner_counters.increment(0xA);
+        partner_counters.increment(10);
     } else {
-        partner_counters.reset(0xA);
+        partner_counters.reset(10);
     }
     if (leader_view->scan_targets(30.0f) != 0) {
         if (leader_view->get_condition() & NPC_CONDITION_HP_LOW) {
             if (partner_counters.get(9) == 0) {
-                request_chatter(0xC);
+                request_chatter(12);
             }
             partner_counters.increment(8);
-            partner_counters.reset_if_reached(9, 0x2BC);
+            partner_counters.reset_if_reached(9, 700);
             return;
         }
         partner_counters.reset(9);
@@ -1879,23 +1882,23 @@ void TNpcPlayer::partner_observe_surroundings() {
     self_view->update_conditions();
     x = goal.x;
     self_player = self_view->player;
-    self_view->goal_angle = (s32)(10430.38043493439 * atan2_float(x - self_player->position.x, goal.z - self_player->position.z));
+    self_view->goal_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(x - self_player->position.x, goal.z - self_player->position.z));
     self_view->probe_obstacles();
     if (self_view->update_hp_change() != 0) {
         if (self_view->get_condition() & NPC_CONDITION_BIG_DAMAGE) {
-            request_chatter(0xE);
+            request_chatter(14);
         } else if (self_view->get_condition() & NPC_CONDITION_MEDIUM_DAMAGE) {
-            request_chatter(0xF);
+            request_chatter(15);
         } else if (self_view->get_condition() & NPC_CONDITION_HEALED) {
             if (ai_state != 8U) {
                 if (ai_flags & NPC_AI_CAST_RESTA) {
                     ai_flags &= ~NPC_AI_CAST_RESTA;
                 } else {
-                    request_chatter(0x11);
+                    request_chatter(17);
                 }
             }
         } else {
-            request_chatter(0x10);
+            request_chatter(16);
         }
     }
     if (self_view->check_moved() == 0) {
@@ -1906,8 +1909,8 @@ void TNpcPlayer::partner_observe_surroundings() {
                 return;
             }
             still_frames = (s8)(still_frames + 1);
-            if (still_frames > 0x1E) {
-                still_frames = 0x1E;
+            if (still_frames > 30) {
+                still_frames = 30;
             }
             stuck_frames = (s8)(stuck_frames + 1);
         }
@@ -2098,19 +2101,19 @@ s32 TNpcPlayer::check_movement_progress() {
         return 0;
     }
     stuck = stuck_frames;
-    if (stuck > 0x1E) {
-        stuck_frames = 0x1EU;
+    if (stuck > 30) {
+        stuck_frames = 30U;
         ai_flags = ai_flags | NPC_AI_STUCK;
         if (partner_counters.get(7) == 0) {
             request_chatter(7);
         }
         partner_counters.increment(7);
-        partner_counters.reset_if_reached(7, 0x12C);
+        partner_counters.reset_if_reached(7, 300);
         return 0;
     }
     if ((stuck == 0) && (ai_flags & NPC_AI_STUCK)) {
         partner_counters.reset(7);
-        request_chatter(0x18);
+        request_chatter(24);
         ai_flags = ai_flags & ~NPC_AI_STUCK;
     }
     return 1;
@@ -2282,8 +2285,8 @@ NpcPlayerView::NpcPlayerView(s32 id) {
     last_hp = -1;
     target_collider = 0;
     target_count = 0;
-    for (i = 0; i < 10; i++) {
-        targets[i].entity_id = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(targets); i++) {
+        targets[i].entity_id = NO_ENTITY_ID;
         targets[i].distance_sq = 0.0f;
     }
     obstacle_angle = 0;
@@ -2298,8 +2301,8 @@ NpcPlayerView::NpcPlayerView(s32 id) {
     if (probe != 0) {
         init_collision_body_parts(probe, &probe_body, 1);
     }
-    target_id = 0xFFFF;
-    prev_target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
+    prev_target_id = NO_ENTITY_ID;
 }
 
 #pragma push
@@ -2344,8 +2347,8 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     ((TObjBase *)(player))->get_room();
     VecCopy(&origin, pos);
     target_count = 0;
-    for (j = 0; j < 10; j++) {
-        targets[j].entity_id = 0xFFFF;
+    for (j = 0; j < ARRAY_COUNT(targets); j++) {
+        targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
     i = TLobby::get_game_mode();
@@ -2368,7 +2371,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
                 targets[target_count].entity_id = actor->get_entity_id();
                 targets[target_count].distance_sq = d;
                 targets[target_count].collider = c;
-                if (target_count >= 9) {
+                if (target_count >= ARRAY_COUNT(targets) - 1) {
                     break;
                 }
                 target_count++;
@@ -2388,8 +2391,8 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
 
     target_count = 0;
     found = 0;
-    for (j = 0; j < 10; j++) {
-        targets[j].entity_id = 0xFFFF;
+    for (j = 0; j < ARRAY_COUNT(targets); j++) {
+        targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
     actor = find_entity_by_id(id);
@@ -2405,7 +2408,7 @@ s32 NpcPlayerView::find_parts_in_range(Vec *pos, u16 id, f32 range) {
                 targets[target_count].entity_id = actor->get_entity_id();
                 targets[target_count].distance_sq = d;
                 targets[target_count].collider = i;
-                if (target_count >= 9) {
+                if (target_count >= ARRAY_COUNT(targets) - 1) {
                     break;
                 }
                 target_count++;
@@ -2574,11 +2577,11 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     }
     VecCopy(&save, &dir);
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, 0x4000);
+    rotate_matrix_y(0, ANGLE_DEGREES(90));
     matrix_mult_vec(0, &dir, &a);
     pop_matrices(1);
     push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, -0x4000);
+    rotate_matrix_y(0, -ANGLE_DEGREES(90));
     matrix_mult_vec(0, &dir, &b);
     pop_matrices(1);
     diff.x = to->x - from->x;
@@ -2592,7 +2595,7 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     } else {
         VecCopy(&dir, &a);
     }
-    if (stuck_frames >= 0x14) {
+    if (stuck_frames >= 20) {
         out->x = -((20.0f * dir.x) - from->x);
         out->y = from->y;
         out->z = -((20.0f * dir.z) - from->z);
@@ -2669,7 +2672,7 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         a.x *= info.radius;
         b.z *= info.half_width;
         push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, self_view->obstacle_angle + 0x4000);
+        rotate_matrix_y(0, self_view->obstacle_angle + ANGLE_DEGREES(90));
         matrix_mult_vec(0, &a, &a);
         matrix_mult_vec(0, &b, &b);
         pop_matrices(1);
@@ -2841,16 +2844,16 @@ void TNpcPlayer::request_chatter(u32 id) {
 void TNpcPlayer::deliver_partner_chatter() {
     u32 id;
     char *text;
-    if (chatter_id >= 0x19) {
+    if (chatter_id >= 25) {
         ai_flags &= ~NPC_AI_CHATTER_PENDING;
-        chatter_id = 0x19;
+        chatter_id = 25;
         return;
     }
     if (is_any_teammate_in_state()) {
         return;
     }
     id = self_view->player->get_entity_id();
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         text = (char *)get_partner_custom_text(chatter_id, id);
         if (text != 0) {
             TWindowCtrl::open(id, text, 0x1B);
@@ -2862,8 +2865,8 @@ void TNpcPlayer::deliver_partner_chatter() {
         }
     }
     ai_flags &= ~NPC_AI_CHATTER_PENDING;
-    if (partner_counters.reset_if_reached(0, 0x190) != 0) {
-        chatter_id = 0x19;
+    if (partner_counters.reset_if_reached(0, 400) != 0) {
+        chatter_id = 25;
     }
 }
 
@@ -2930,7 +2933,7 @@ void TNpcPlayer::dispatch_action(s32 action) {
             request_technique_cast(TECHNIQUE_RESTA);
         }
         if (ai_flags & NPC_AI_SELF_NEEDS_RECOVERY) {
-            request_chatter(0x13);
+            request_chatter(19);
         }
         return;
     case 1:
@@ -3026,7 +3029,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
                 player->attack_state.get_lockon_targets()->entries[0].set_collider_index(self_view->get_target_collider());
                 cmd45.send();
                 partner_counters.reset(1);
-                request_chatter(0xD);
+                request_chatter(13);
             }
         }
         break;
@@ -3044,23 +3047,23 @@ void TNpcPlayer::init_equipment() {
     flags = this->ai_params.technique_flags;
     player = this->self_view->player;
     if (flags & TECHNIQUE_FLAGS_FOIE_GIFOIE) {
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 0);
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 1);
-        player->technique_state.set_technique_level(0, this->ai_params.attack_technique_level);
-        player->technique_state.set_technique_level(1, this->ai_params.attack_technique_level);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_FOIE);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_GIFOIE);
+        player->technique_state.set_technique_level(TECHNIQUE_FOIE, this->ai_params.attack_technique_level);
+        player->technique_state.set_technique_level(TECHNIQUE_GIFOIE, this->ai_params.attack_technique_level);
     } else if (flags & TECHNIQUE_FLAGS_BARTA_GIBARTA) {
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 3);
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 4);
-        player->technique_state.set_technique_level(3, this->ai_params.attack_technique_level);
-        player->technique_state.set_technique_level(4, this->ai_params.attack_technique_level);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_BARTA);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_GIBARTA);
+        player->technique_state.set_technique_level(TECHNIQUE_BARTA, this->ai_params.attack_technique_level);
+        player->technique_state.set_technique_level(TECHNIQUE_GIBARTA, this->ai_params.attack_technique_level);
     } else if (flags & TECHNIQUE_FLAGS_ZONDE_RAZONDE) {
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 6);
-        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, 8);
-        player->technique_state.set_technique_level(6, this->ai_params.attack_technique_level);
-        player->technique_state.set_technique_level(8, this->ai_params.attack_technique_level);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_ZONDE);
+        TObjPlayer::set_technique_level_clamped(player, this->ai_params.attack_technique_level, TECHNIQUE_RAZONDE);
+        player->technique_state.set_technique_level(TECHNIQUE_ZONDE, this->ai_params.attack_technique_level);
+        player->technique_state.set_technique_level(TECHNIQUE_RAZONDE, this->ai_params.attack_technique_level);
     }
-    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, 0xF);
-    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, 0x10);
-    player->technique_state.set_technique_level(0xF, this->ai_params.support_technique_level);
-    player->technique_state.set_technique_level(0x10, this->ai_params.support_technique_level);
+    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, TECHNIQUE_RESTA);
+    TObjPlayer::set_technique_level_clamped(player, this->ai_params.support_technique_level, TECHNIQUE_ANTI);
+    player->technique_state.set_technique_level(TECHNIQUE_RESTA, this->ai_params.support_technique_level);
+    player->technique_state.set_technique_level(TECHNIQUE_ANTI, this->ai_params.support_technique_level);
 }

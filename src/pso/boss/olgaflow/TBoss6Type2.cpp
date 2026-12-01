@@ -65,13 +65,16 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ByteBlocks.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.
 const Vec boss6_arena_center = { -10000.0f, 0.0f, 0.0f };
 // Inferred names: the constructor copies these into position and rotation_x..z.
 const Vec TBoss6Type2::initial_position = { -10000.0f, 0.0f, 0.0f };
-const s32 TBoss6Type2::initial_rotation[3] = { 0x8000, 0, 0 };
+const s32 TBoss6Type2::initial_rotation[3] = { ANGLE_DEGREES(180), 0, 0 };
 const TBoss6Type2DefaultParams TBoss6Type2::default_battle_parameters = {
     { 20, 20, 200, 200, 200, 60, 25, 10, 60 },
     { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -79,13 +82,13 @@ const TBoss6Type2DefaultParams TBoss6Type2::default_battle_parameters = {
 };
 const s32 TBoss6Type2::initial_actor_flag_masks[4] = { 0x41, 0x42, 0x44, 0x48 };
 const ParticleAttachment TBoss6Type2::particle_attachment_table[14] = {
-    { 0x22D, 8 }, { 0x22D, 9 }, { 0x22D, 10 }, { 0x22D, 3 }, { 0x22D, 4 }, { 0x22D, 5 }, { 0x228, -1 },
-    { 0x22A, -1 }, { 0x137, 16 }, { 0x138, 16 }, { 0x139, 16 }, { 0x13A, 16 }, { 0x13B, 16 }, { 0x22C, 13 },
+    { 557, 8 }, { 557, 9 }, { 557, 10 }, { 557, 3 }, { 557, 4 }, { 557, 5 }, { 552, -1 },
+    { 554, -1 }, { 311, 16 }, { 312, 16 }, { 313, 16 }, { 314, 16 }, { 315, 16 }, { 556, 13 },
 };
 const ModelNodePositionEntry boss6_type2_effect_desc_table[20] = {
-    { 0x01 }, { 0x13 }, { 0x14 }, { 0x16 }, { 0x17, { 0.0f, -5.0f, 0.0f } }, { 0x18 }, { 0x1B }, { 0x1C },
-    { 0x1E }, { 0x1F, { 0.0f, -5.0f, 0.0f } }, { 0x20 }, { 0x24 }, { 0x30 }, { 0x3A }, { 0x48 }, { 0x4B },
-    { 0x50 }, { 0x51 }, { 0x51, { 0.0f, 1.0f, 0.0f } }, { -1 },
+    { 1 }, { 19 }, { 20 }, { 22 }, { 23, { 0.0f, -5.0f, 0.0f } }, { 24 }, { 27 }, { 28 },
+    { 30 }, { 31, { 0.0f, -5.0f, 0.0f } }, { 32 }, { 36 }, { 48 }, { 58 }, { 72 }, { 75 },
+    { 80 }, { 81 }, { 81, { 0.0f, 1.0f, 0.0f } }, { -1 },
 };
 const s32 boss6_type2_variant_id_table[4] = { 1, 2, 3, 4 };
 const s32 boss6_type2_body_model_indices[2] = { 4, 5 };
@@ -221,10 +224,10 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x2C), dispatch_shared_handler_b(0x2C), register_object(0x2C));
+    bind_enemy_combat_stats(register_boss(44), dispatch_shared_handler_b(44), register_object(44));
     referenceHp = prev_hp = hp;
     register_by_id();
-    set_param(0x4E);
+    set_param(78);
     id = static_cast<s8>(params->variant) % 4;
     add_flags_2e4(TBoss6Type2::initial_actor_flag_masks[id]);
     target_mode = id;
@@ -242,24 +245,24 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     init_motion_entries();
     node_capture[0] = ModelNodePositionCapture::create(boss6_type2_effect_desc_table, node_positions);
     scroll_strips.build_tables(boss6_type2_plot_falz_entry_table, 2);
-    trail_effect = TBoss6Zanzo::create(this, 7, 0xF);
+    trail_effect = TBoss6Zanzo::create(this, 7, 15);
     random_factor = 0;
-    next_motion = 0x11;
+    next_motion = 17;
     copy_move_target((s32 *)&move_target, (s32 *)boss6_type2_zero_vec);
     move_target.heading = rotation.y;
     VecCopy(&move_target.position, &position);
     action_flags = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(action_history); i++) {
         action_history[i] = 0;
     }
     berserk = 0;
     state_progress = 0.0f;
     berserk_wait_count = 0;
     low_hp = 0;
-    possess_target = 0xFFFF;
+    possess_target = NO_ENTITY_ID;
     target_client = pick_target_client();
-    first_action_client = 0xFFFF;
-    second_action_client = 0xFFFF;
+    first_action_client = NO_ENTITY_ID;
+    second_action_client = NO_ENTITY_ID;
     last_walk_def = -1;
     iai_count = 0;
     load_battle_params();
@@ -314,7 +317,7 @@ void TBoss6Type2::build_state_packet(OlgaFlowType2ActionMsg *message) {
     u16 first;
     u16 second;
     message->header.client_id = entity_id;
-    message->random_factor = static_cast<u8>(127.0f * (3.0517578e-05f * static_cast<f32>(rand())));
+    message->random_factor = static_cast<u8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
     message->next_motion = choose_random_motion();
     message->target_mode = static_cast<s8>(target_mode);
     message->target_state = static_cast<s8>(target_state);
@@ -334,16 +337,16 @@ void TBoss6Type2::parse_action_packet(OlgaFlowType2ActionMsg *packet) {
     first_action_client = packet->first_action_client;
     second_action_client = packet->second_action_client;
     if (possess_target >= 4) {
-        possess_target = 0xFFFF;
+        possess_target = NO_ENTITY_ID;
     }
     if (target_client >= 4) {
-        target_client = 0xFFFF;
+        target_client = NO_ENTITY_ID;
     }
     if (first_action_client >= 4) {
-        first_action_client = 0xFFFF;
+        first_action_client = NO_ENTITY_ID;
     }
     if (second_action_client >= 4) {
-        second_action_client = 0xFFFF;
+        second_action_client = NO_ENTITY_ID;
     }
     mags[0]->set_chase_target_client(first_action_client);
     mags[1]->set_chase_target_client(second_action_client);
@@ -393,12 +396,12 @@ void TBoss6Type2::send_state_action_packet() {
     if (low_hp != 0) {
         action = 7;
         if (last_walk_def == 0) {
-            action = 0xA;
+            action = 10;
         }
     } else {
         action = 8;
         if (last_walk_def == 0) {
-            action = 0xB;
+            action = 11;
         }
     }
     switch (action_state) {
@@ -424,24 +427,24 @@ void TBoss6Type2::update_attack_target() {
     u16 previous_target;
     u16 target;
 
-    action = low_hp != 0 ? 0x1F : 0x21;
+    action = low_hp != 0 ? 31 : 33;
     switch (action_state) {
-    case 0x1D:
+    case 29:
         return;
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x21:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
         previous_target = target_client;
         target = pick_target_client();
-        if (target == 0xFFFF) {
+        if (target == NO_ENTITY_ID) {
             if (TBoss6PlotFalz::is_active(get_player_by_client_id(previous_target))) {
                 target = previous_target;
             }
         }
         target_client = target;
         if (TBoss6PlotFalz::get_phase() == 0 && (action_state & 1)) {
-            target_client = 0xFFFF;
+            target_client = NO_ENTITY_ID;
         }
         action = action_state - 1;
         break;
@@ -465,13 +468,13 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
     if (player != NULL) {
         VecCopy(&target, &player->position);
     } else {
-        target_client = 0xFFFFU;
-        angle = (s32) ((6144.0f * -((3.0517578e-05f * (f32) rand()) - 0.5f)) + (f32) (s32) rotation.y);
+        target_client = NO_ENTITY_ID;
+        angle = (s32) ((6144.0f * -(((1.0f / 32768.0f) * (f32) rand()) - 0.5f)) + (f32) (s32) rotation.y);
         VecCopy(&target, &position);
         target.x += 150.0f * sin_table_lookup(angle);
         target.z += 150.0f * cos_table_lookup(angle);
         if (xyz_distance(&position, &boss6_arena_center) > 390.0f) {
-            angle2 = (s32) (65535.0f * (3.0517578e-05f * (f32) rand()));
+            angle2 = (s32) (65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
             VecCopy(&target, &boss6_arena_center);
             target.x += 150.0f * sin_table_lookup(angle2);
             target.z += 150.0f * cos_table_lookup(angle2);
@@ -529,7 +532,7 @@ s32 TBoss6Type2::find_index_in_table(u32 v) {
 
 s32 TBoss6Type2::pick_random_other_index() {
     s32 t = TBoss6Type2::find_index_in_table(this->target_attribute_mask);
-    s32 r = t + (s32)(2.99f * (3.0517578e-05f * (f32)rand())) + 1;
+    s32 r = t + (s32)(2.99f * ((1.0f / 32768.0f) * (f32)rand())) + 1;
     if (r >= 4) {
         r -= 4;
     }
@@ -537,7 +540,7 @@ s32 TBoss6Type2::pick_random_other_index() {
 }
 
 s32 TBoss6Type2::choose_next_index() {
-    s32 k = (s32)(2.99f * (3.0517578e-05f * (f32)rand())) + 1;
+    s32 k = (s32)(2.99f * ((1.0f / 32768.0f) * (f32)rand())) + 1;
     s32 r = variant + k;
     if (r > 4) {
         r -= 4;
@@ -568,8 +571,8 @@ void TBoss6Type2::set_target_state(s32 mode, s32 new_variant) {
 s32 TBoss6Type2::count_matching_values(s32 action, s32 depth) {
     s32 i;
     s32 cnt;
-    if (depth > 0x20) {
-        depth = 0x20;
+    if (depth > 32) {
+        depth = 32;
     }
     cnt = 0;
     for (i = 0; i < depth; i++) {
@@ -637,7 +640,7 @@ f32 TBoss6Type2::receive_physical_attack(TObjChara *att, f32 scale) {
 
 f32 TBoss6Type2::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *collision, s32 tech, s32 flags) {
     while ((s32)berserk != 0) {
-        if (msg.kind == 0x14) {
+        if (msg.kind == 20) {
             break;
         }
         if (TObjEneDD::query_teammate_state() != 0) {
@@ -665,7 +668,7 @@ void TBoss6Type2::get_phase_values(u16 *a, u16 *b, u16 *out) {
 s32 TBoss6Type2::get_rotation_timer() { return this->berserk; }
 
 void TBoss6Type2::get_shoulder_point(s32 index, Vec *pos, s32 *rotation_y) {
-    VecCopy(pos, &node_positions[index + 0xE]);
+    VecCopy(pos, &node_positions[index + 14]);
     *rotation_y = rotation.y;
 }
 
@@ -711,7 +714,7 @@ void TBoss6Type2::run_task() {
     update_parts_flags();
     update_collisions();
     submit_cursor_candidate(this, -1);
-    add_radar_scaled_marker(&this->position, -0x5DB4, 1, 1, 4.0f);
+    add_radar_scaled_marker(&this->position, RADAR_ENEMY_COLOR, 1, 1, 4.0f);
     apply_rock_hits_to_players();
     update_camera();
     decay_glow_and_calc_hp_ratio();
@@ -737,7 +740,7 @@ void TBoss6Type2::set_action_state(s32 action) {
     const TBoss6Type2BattleAction *entry;
     TBoss6Type2BattleHandler handler;
     action_state = action;
-    for (i = 31; i > 0; i--) {
+    for (i = ARRAY_COUNT(action_history) - 1; i > 0; i--) {
         action_history[i] = action_history[i - 1];
     }
     action_history[0] = action_state;
@@ -907,7 +910,7 @@ void TBoss6Type2::load_battle_params() {
     const BattleMovementParams *rec;
     s32 first;
     s32 second;
-    rec = dispatch_shared_handler_a(0x2C);
+    rec = dispatch_shared_handler_a(44);
     rock_damage = (s32)rec->values.floats[1];
     if ((f32)rock_damage <= 0.0f) {
         rock_damage = TBoss6Type2::default_battle_parameters.int_params[0];
@@ -943,7 +946,7 @@ void TBoss6Type2::load_battle_params() {
         iai_x2_percent = TBoss6Type2::default_battle_parameters.int_params[6];
         iai_x3_percent = TBoss6Type2::default_battle_parameters.int_params[7];
     }
-    rec = dispatch_shared_handler_a(0x2F);
+    rec = dispatch_shared_handler_a(47);
     base_walk_speed = rec->values.floats[0];
     if (base_walk_speed <= 0.0f) {
         base_walk_speed = TBoss6Type2::default_battle_parameters.float_params[0];
@@ -960,7 +963,7 @@ void TBoss6Type2::load_battle_params() {
     if ((f32)info_stat_duration <= 0.0f) {
         info_stat_duration = TBoss6Type2::default_battle_parameters.last_param;
     }
-    rec = dispatch_shared_handler_a(0x2E);
+    rec = dispatch_shared_handler_a(46);
     low_hp_walk_speed = rec->values.floats[2];
     if (low_hp_walk_speed <= 0.0f) {
         low_hp_walk_speed = TBoss6Type2::default_battle_parameters.float_params[2];
@@ -1021,13 +1024,13 @@ void TBoss6Type2::reset_indices() {
 }
 
 void TBoss6Type2::start_countdown_sound_state() {
-    switch_timer = 0x34;
+    switch_timer = 52;
     switch_pending = 0;
     play_sound_if_no_target();
 }
 
 void TBoss6Type2::start_attribute_switch() {
-    switch_timer = 0x34;
+    switch_timer = 52;
     switch_pending = 1;
     play_sound_if_no_target();
 }
@@ -1051,10 +1054,10 @@ void TBoss6Type2::update_countdown() {
     if (switch_timer < 0) {
         switch_pending = 0;
         switch_timer--;
-        if (switch_timer < -0x12C) {
-            switch_timer = -0x12C;
+        if (switch_timer < -300) {
+            switch_timer = -300;
         }
-        if (berserk != 0 && switch_timer == -0x12C) {
+        if (berserk != 0 && switch_timer == -300) {
             player = get_player_by_client_id(possessed_client);
             if (TBoss6PlotFalz::is_active(player) && (player->mode == 1)) {
                 start_countdown_sound_state();
@@ -1102,7 +1105,7 @@ void TBoss6Type2::play_phase_sound() {
 
 void TBoss6Type2::update_attack_switch() {
     if ((switch_timer % 24) == 0) {
-        spawn_particle_effect_with_flags(&position, 0x224, 0x2040);
+        spawn_particle_effect_with_flags(&position, 548, 0x2040);
     }
 }
 
@@ -1110,7 +1113,7 @@ s32 TBoss6Type2::is_target_valid() {
     if ((s32) this->berserk == 0) {
         return 0;
     }
-    if (possessed_client == 0xFFFF) {
+    if (possessed_client == NO_ENTITY_ID) {
         return 1;
     }
     if (is_split_screen()) {
@@ -1129,12 +1132,12 @@ s32 TBoss6Type2::choose_random_motion() {
     r = (1.0f / 32768.0f) * (f32)rand();
     if (berserk == 0) {
         if (r < 0.2f) {
-            return 0x11;
+            return 17;
         }
         return m;
     }
     if (r < 0.6f) {
-        m = 0x11;
+        m = 17;
     }
     r = (1.0f / 32768.0f) * (f32)rand();
     a = (f32)iai_x3_percent / 100.0f;
@@ -1152,18 +1155,18 @@ s32 TBoss6Type2::choose_turn_motion() {
     TObjPlayer *player;
     s32 heading;
 
-    motion = 0xF;
+    motion = 15;
     player = get_player_by_client_id(target_client);
     if (random_factor & 1) {
-        motion = 0x10;
+        motion = 16;
     }
     if (player == NULL) {
         return motion;
     }
-    heading = (s32)(10430.38043493439 * atan2_float(player->position.x - position.x, player->position.z - position.z));
-    motion = 0xF;
+    heading = (s32)(RADIANS_TO_ANGLE * atan2_float(player->position.x - position.x, player->position.z - position.z));
+    motion = 15;
     if (angle_diff_s16(rotation.y, heading) < 0) {
-        motion = 0x10;
+        motion = 16;
     }
     return motion;
 }
@@ -1249,7 +1252,7 @@ void TBoss6Type2::update_collision_bodies() {
     Vec *base;
     CollisionBody *e;
     if (this->bodies != NULL) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ARRAY_COUNT(boss6_type2_collision_body_nodes); i++) {
             const CollisionBodyNode *t;
             e = &this->bodies[i];
             t = &boss6_type2_collision_body_nodes[i];
@@ -1352,7 +1355,7 @@ void TBoss6Type2::apply_rock_hits_to_players() {
     TObjChara *p;
     s32 v;
     range = 10.0f;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(TBoss6Type2::player_hit_rock_indices); i++) {
         rock = &this->node_positions[TBoss6Type2::player_hit_rock_indices[i]];
         TBoss6Rock::break_rocks_in_radius(rock, 10.0f);
         if (!(rock->y - this->position.y > range)) {
@@ -1396,7 +1399,7 @@ s32 TBoss6Type2::push_players_away(const Vec *target, f32 range) {
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (!TBoss6PlotFalz::is_state_1f(pl)) {
+        if (!TBoss6PlotFalz::is_in_olga_flow_area(pl)) {
             continue;
         }
         VecCopy(&dir, &pl->position);
@@ -1475,7 +1478,7 @@ void TBoss6Type2::call_mags_to_shoulders() {
 #pragma optimization_level 2
 u16 TBoss6Type2::pick_target_client() {
     s32 count = TBoss6PlotFalz::sort_active_players();
-    u16 id = 0xFFFF;
+    u16 id = NO_ENTITY_ID;
     s32 i;
     if (count < 1) {
         return id;
@@ -1488,7 +1491,7 @@ u16 TBoss6Type2::pick_target_client() {
             }
         }
         if (i == count) {
-            id = 0xFFFF;
+            id = NO_ENTITY_ID;
         }
     } else {
         for (i = count - 1; i >= 0; i--) {
@@ -1498,7 +1501,7 @@ u16 TBoss6Type2::pick_target_client() {
             }
         }
         if (i < 0) {
-            id = 0xFFFF;
+            id = NO_ENTITY_ID;
         }
     }
     return id;
@@ -1507,8 +1510,8 @@ u16 TBoss6Type2::pick_target_client() {
 
 void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
     s32 count = TBoss6PlotFalz::sort_active_players();
-    *first = 0xFFFF;
-    *second = 0xFFFF;
+    *first = NO_ENTITY_ID;
+    *second = NO_ENTITY_ID;
     if (count < 1) {
         return;
     }
@@ -1526,9 +1529,9 @@ void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
             s8 flags = random_factor;
             if (flags & 2) {
                 if (flags & 4) {
-                    *first = 0xFFFF;
+                    *first = NO_ENTITY_ID;
                 } else {
-                    *second = 0xFFFF;
+                    *second = NO_ENTITY_ID;
                 }
             }
         }
@@ -1541,7 +1544,7 @@ void TBoss6Type2::update_head_aim() {
     switch ((s32)action_state) {
     case 3:
     case 6: case 7: case 8: case 9: case 10: case 11:
-    case 0x1B: case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21:
+    case 27: case 28: case 29: case 30: case 31: case 32: case 33:
         this->update_target();
         break;
     default:
@@ -1563,8 +1566,8 @@ void TBoss6Type2::clear_head_aim() { aim_toward_point(NULL); }
 
 void TBoss6Type2::update_camera() {
     switch ((s32)action_state) {
-    case 0xE:
-    case 0x1C:
+    case 14:
+    case 28:
         TBoss6Type2::request_default_follow_camera();
         break;
     default:
@@ -1653,7 +1656,7 @@ void TBoss6Type2::init_range() {
 }
 
 void TBoss6Type2::request_default_follow_camera() {
-    request_follow_camera_offsets(&boss6_type2_follow_camera_position, &boss6_type2_follow_camera_target, 0xFFFFU);
+    request_follow_camera_offsets(&boss6_type2_follow_camera_position, &boss6_type2_follow_camera_target, CAMERA_ALL_VIEWS);
 }
 
 void TBoss6Type2::drop_random_rocks(s32 force) {
@@ -1680,7 +1683,7 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
         return;
     }
     avail = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(avail_tbl); i++) {
         avail_tbl[i] = 0;
         if (!TBoss6Rock::is_rock_state_2(i)) {
             avail_tbl[i] = 1;
@@ -1694,16 +1697,16 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
         cnt = avail;
     }
     buf = new s32[cnt];
-    step = (s32)(31.0f * (3.0517578e-05f * (f32)rand()));
+    step = (s32)(31.0f * ((1.0f / 32768.0f) * (f32)rand()));
     j = 0;
     for (k = 0; k < cnt; k++) {
         j += step;
-        if (j >= 32) {
+        if (j >= ARRAY_COUNT(avail_tbl)) {
             j = 0;
         }
         while (avail_tbl[j] == 0) {
             j++;
-            if (j >= 32) {
+            if (j >= ARRAY_COUNT(avail_tbl)) {
                 j = 0;
             }
         }
@@ -1727,8 +1730,8 @@ void TBoss6Type2::spawn_rocks_around_players() {
     for (i = 0; i < cnt; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(pl)) {
-            f32 r = 40.0f * (3.0517578e-05f * (f32)rand()) + 10.0f;
-            s32 ang = (s32)(65535.0f * (3.0517578e-05f * (f32)rand()));
+            f32 r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+            s32 ang = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             VecCopy(&p, &pl->position);
             p.x += r * sin_table_lookup(ang);
             p.y = 0.0f;
@@ -1738,8 +1741,8 @@ void TBoss6Type2::spawn_rocks_around_players() {
         }
     }
     while (n < 10) {
-        f32 dx = 283.68796f * (2.0f * (3.0517578e-05f * (f32)rand()) - 1.0f);
-        f32 dz = 283.68796f * (2.0f * (3.0517578e-05f * (f32)rand()) - 1.0f);
+        f32 dx = 283.68796f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f);
+        f32 dz = 283.68796f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f);
         VecCopy(&q, &boss6_arena_center);
         q.x += dx;
         q.z += dz;
@@ -1803,12 +1806,12 @@ s32 TBoss6Type2::turn_toward_target_position() {
         return 0;
     }
     if (dist > 25.0f) {
-        turn_step = 0x1B4;
+        turn_step = 436;
         if (berserk != 0) {
-            turn_step = 0x369;
+            turn_step = 873;
         }
         old_rotation = rotation.y;
-        rotation.y = approach_angle_limited(rotation.y, (s32)(10430.38043493439 * atan2_float(to_target.x, to_target.z)), turn_step);
+        rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(to_target.x, to_target.z)), turn_step);
         if (turn_step == angle_difference_abs(old_rotation, rotation.y)) {
             if (turn_sound_played == 0) {
                 play_sound_effect(0x4006A602, &position, 0, 0);
@@ -1837,7 +1840,7 @@ s32 TBoss6Type2::should_back_jump() {
 
 s32 TBoss6Type2::should_use_dpb() {
     s32 i;
-    if (count_matching_values(0xE, 3) != 0) {
+    if (count_matching_values(14, 3) != 0) {
         return 0;
     }
     i = 0;
@@ -1846,7 +1849,7 @@ s32 TBoss6Type2::should_use_dpb() {
             return 0;
         }
         i++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(boss6_type2_hit_check_value_table));
     return dpb_damage_threshold <= get_hit_count() ? 1 : 0;
 }
 
@@ -1888,7 +1891,7 @@ void TBoss6Type2::update_leg_ground_effects() {
             spawn_particle_slot(e->particle_slot);
         }
         i++;
-    } while (i < 6);
+    } while (i < ARRAY_COUNT(boss6_type2_leg_effect_table));
 }
 
 void TBoss6Type2::reset_lower_contact() { lower_contact_index = -1; }
@@ -1947,14 +1950,14 @@ void TBoss6Type2::move_to_arena_center(s32 timer, s32 duration) {
 
 void TBoss6Type2::cache_fish_params() {
     reset_fish_fields();
-    grab_texlists[0] = get_bml_texlist(archive, 0xB);
-    grab_texlists[1] = get_bml_texlist(archive, 0xA);
-    grab_models[0] = get_bml_model(archive, 0xB);
-    grab_models[1] = get_bml_model(archive, 0xA);
+    grab_texlists[0] = get_bml_texlist(archive, 11);
+    grab_texlists[1] = get_bml_texlist(archive, 10);
+    grab_models[0] = get_bml_model(archive, 11);
+    grab_models[1] = get_bml_model(archive, 10);
 }
 
 void TBoss6Type2::reset_counters() {
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         restore_target_player_state();
     }
     reset_fish_fields();
@@ -1970,7 +1973,7 @@ void TBoss6Type2::update_possess_target() {
     s32 done;
     u16 id;
     id = possessed_client;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         done = 0;
         pl = get_player_by_client_id(id);
         if (pl == NULL) {
@@ -1978,24 +1981,24 @@ void TBoss6Type2::update_possess_target() {
         } else if (!TBoss6PlotFalz::is_active(pl)) {
             VecCopy(&v, &pl->position);
             v.y += 10.0f;
-            spawn_flow_soul(this, &v, 0x1E);
-            TBoss6EffHyoui::create(possessed_client, 1, 0x1E);
+            spawn_flow_soul(this, &v, 30);
+            TBoss6EffHyoui::create(possessed_client, 1, 30);
             if (!this->is_target_valid()) {
                 play_sound_effect(0x40069E13, &position, 0, 1);
             }
-            spawn_particle_effect(&pl->position, 0x36);
+            spawn_particle_effect(&pl->position, 54);
             done = 1;
         }
         if (done != 0) {
             restore_target_player_state();
-            this->possess_target = 0xFFFF;
+            this->possess_target = NO_ENTITY_ID;
             this->target_mode = this->pick_random_other_index();
             this->target_state = this->choose_next_index();
         }
         switch (this->action_state) {
-        case 0x1A:
+        case 26:
             restore_target_player_state();
-            this->possess_target = 0xFFFF;
+            this->possess_target = NO_ENTITY_ID;
             break;
         }
     }
@@ -2004,14 +2007,14 @@ void TBoss6Type2::update_possess_target() {
 u16 TBoss6Type2::is_falz_ready() { return TBoss6PlotFalz::pick_random_active_player(); }
 
 s32 TBoss6Type2::check_target() {
-    if (this->possess_target == 0xFFFF) {
+    if (this->possess_target == NO_ENTITY_ID) {
         return 0;
     }
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         restore_target_player_state();
     }
     if (grab_player(this->possess_target) == 0) {
-        this->possess_target = 0xFFFFU;
+        this->possess_target = NO_ENTITY_ID;
         return 0;
     }
     return 1;
@@ -2019,7 +2022,7 @@ s32 TBoss6Type2::check_target() {
 
 s32 TBoss6Type2::grab_player(u16 client_id) {
     TObjPlayer *player;
-    if ((client_id == 0xFFFF) || (possessed_client != 0xFFFF)) {
+    if ((client_id == NO_ENTITY_ID) || (possessed_client != NO_ENTITY_ID)) {
         return 0;
     }
     player = get_player_by_client_id(client_id);
@@ -2052,7 +2055,7 @@ void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src) { *dst = *src; }
 void TBoss6Type2::restore_target_player_state() {
     TObjPlayer *player;
     u32 id = possessed_client;
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
         if (player == NULL) {
             reset_fish_fields();
@@ -2069,7 +2072,7 @@ void TBoss6Type2::restore_target_player_state() {
 }
 
 void TBoss6Type2::reset_fish_fields() {
-    possessed_client = 0xFFFF;
+    possessed_client = NO_ENTITY_ID;
     grab_appearance = NULL;
     saved_look.model = NULL;
     saved_look.head_model = NULL;
@@ -2081,17 +2084,17 @@ void TBoss6Type2::reset_fish_fields() {
 #pragma opt_common_subs off
 void TBoss6Type2::damage_possessed_player() {
     TObjPlayer *p;
-    if (possessed_client != 0xFFFF) {
+    if (possessed_client != NO_ENTITY_ID) {
         p = get_player_by_client_id(possessed_client);
         if (TBoss6PlotFalz::is_active(p)) {
             s32 r = TBoss6PlotFalz::rand_vary_count(possessed_damage, 0.1f);
             TBoss6PlotFalz::damage_player_hp(possessed_client, r);
             p->actorFlags |= 0x200;
-            spawn_particle_effect_with_flags(&p->position, 0x212, 0x40);
+            spawn_particle_effect_with_flags(&p->position, 530, 0x40);
             {
                 Vec v = p->position;
                 v.y += 10.0f;
-                spawn_particle_effect_with_flags(&v, 0x223, 0x40);
+                spawn_particle_effect_with_flags(&v, 547, 0x40);
             }
             if (!this->is_target_valid()) {
                 play_sound_effect(0x4000AD13, 0, 0, 0);
@@ -2104,7 +2107,7 @@ void TBoss6Type2::damage_possessed_player() {
 void TBoss6Type2::init_collected_entries() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        this->aim_joints[i].node_angle = &find_model_node(this->body_models[i].model, 0x28)->ang[1];
+        this->aim_joints[i].node_angle = &find_model_node(this->body_models[i].model, 40)->ang[1];
         this->aim_joints[i].rest_angle = *this->aim_joints[i].node_angle;
         this->aim_joints[i].aim_angle = 0;
     }
@@ -2119,7 +2122,7 @@ void TBoss6Type2::aim_toward_point(const Vec *point) {
     } else {
         VecCopy(&v, point);
         subtract_vector(&v, &position);
-        ang = (s16)((s32)(10430.38043493439 * atan2_float(v.x, v.z)) - rotation.y);
+        ang = (s16)((s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) - rotation.y);
     }
     if (ang < -0x2800 || ang > 0x2800) {
         ang = 0;
@@ -2166,11 +2169,11 @@ void TBoss6Type2::update_footstep_effects() {
             if (foot->y < footstep_height_threshold) {
                 foot_grounded[i] = 1;
                 play_sound_effect(0x4006A300, foot, 0, 0);
-                spawn_particle_effect_with_flags(foot, 0x220, 0x40);
+                spawn_particle_effect_with_flags(foot, 544, 0x40);
                 if ((s32)berserk == 0) {
-                    spawn_particle_effect(foot, 0x222);
+                    spawn_particle_effect(foot, 546);
                 } else {
-                    spawn_particle_effect_with_flags(foot, 0x229, 0x2000);
+                    spawn_particle_effect_with_flags(foot, 553, 0x2000);
                 }
                 TBoss6PlotFalz::apply_radial_effect_to_players(foot, (s16)0xC0, (s16)0xF, 200.0f);
             }
@@ -2182,7 +2185,7 @@ void TBoss6Type2::update_footstep_effects() {
 
 void TBoss6Type2::clear_particle_emitters() {
     s32 i;
-    for (i = 0; i < 14; i++) particle_emitters[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) particle_emitters[i] = 0;
 }
 
 void TBoss6Type2::init_parts() {
@@ -2190,7 +2193,7 @@ void TBoss6Type2::init_parts() {
     do {
         destroy_part(i);
         i++;
-    } while (i < 14);
+    } while (i < ARRAY_COUNT(particle_emitters));
 }
 
 void TBoss6Type2::update_part_positions() {
@@ -2206,7 +2209,7 @@ void TBoss6Type2::update_part_positions() {
             particle_emitters[i]->set_position(&v);
         }
         i++;
-    } while (i < 14);
+    } while (i < ARRAY_COUNT(TBoss6Type2::particle_attachment_table));
 }
 
 void TBoss6Type2::spawn_particle_slot(s32 slot) {
@@ -2235,13 +2238,13 @@ void TBoss6Type2::spawn_hit_effects() {
         e = t;
         for (i = 0; i < 3; i++, e++) {
             if (e->flags & 0x04000000) {
-                spawn_particle_effect(&this->node_positions[boss6_type2_hit_effect_node_table[i]], 0x223);
+                spawn_particle_effect(&this->node_positions[boss6_type2_hit_effect_node_table[i]], 547);
                 found = 1;
             }
         }
     }
     if (found == 0) {
-        spawn_particle_effect(&body_center, 0x223);
+        spawn_particle_effect(&body_center, 547);
     }
 }
 
@@ -2268,7 +2271,7 @@ s32 TBoss6Type2::is_player_in_rock_area(u16 client_id) {
             }
         }
         i++;
-    } while (i < 0x20);
+    } while (i < 32);
     return 0;
 }
 
@@ -2321,7 +2324,7 @@ void TBoss6Type2::render_body_effects() {
 }
 
 void TBoss6Type2::draw() {
-    if (this->possessed_client != 65535) {
+    if (this->possessed_client != NO_ENTITY_ID) {
         push_matrix();
         post_translate_matrix((const f32 *)&this->node_positions[11]);
         rotate_matrix_y(NULL, this->rotation.y);

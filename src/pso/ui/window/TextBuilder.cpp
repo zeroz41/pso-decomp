@@ -7,7 +7,7 @@
 #include "pso/ui/window/BoundedStrlen.h"
 
 char * text_builder_write_cursor;
-char text_builder_buffer[0x100];
+char text_builder_buffer[256];
 
 void TWindowSubStatusDisp::append_play_time(u32 time) {
     u32 h = time / 3600U;
@@ -27,13 +27,13 @@ void TWindowSubStatusDisp::append_play_time(u32 time) {
 
 void append_comma() {
     if (text_builder_write_cursor != text_builder_buffer) {
-        *text_builder_write_cursor++ = 0x2c;
+        *text_builder_write_cursor++ = ',';
         *text_builder_write_cursor = 0;
     }
 }
 void append_text_space(void) {
     if (text_builder_write_cursor != text_builder_buffer) {
-        *text_builder_write_cursor++ = 0x20;
+        *text_builder_write_cursor++ = ' ';
         *text_builder_write_cursor = 0;
     }
 }
@@ -143,7 +143,7 @@ s8 *copy_message_page_text(const s8 *text) {
 
 void text_builder_append(const char *str) {
   s32 num;
-  num = bounded_strlen(str, (u32)0xFFU);
+  num = bounded_strlen(str, (u32)255);
   strncpy(text_builder_write_cursor, str, num);
   text_builder_write_cursor[num] = 0;
   text_builder_write_cursor += num;

@@ -8,6 +8,7 @@
 #include "pso/system/RefCountedWorkBuffer.h"
 #include "pso/audio/GcrnaBufferQuery.h"
 #include "musyx/runtime/musyx_internal.h"
+#include "pso/system/ArrayCount.h"
 
 void gcrna_interrupt_lock_leave(void) {
     middleware_interrupt_lock_leave();
@@ -149,7 +150,7 @@ inline void gcrna_transfer_input(GcrnaStream *stream) {
 
 void update_active_streams(void) {
     u32 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(gcrna_stream_pool); i++) {
         if ((s32)gcrna_stream_pool[i].in_use == 1) {
             update_stream_buffers(&gcrna_stream_pool[i]);
         }

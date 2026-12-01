@@ -11,6 +11,8 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/math/AngleUnits.h"
 #pragma readonly_strings on
 
 #include <stddef.h>
@@ -32,6 +34,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma fp_contract on
 
@@ -54,15 +57,15 @@ void TTecRaZonde::spawn_effects(Vec *) {
 }
 
 void TTecRaZonde::calc_damage() {
-    TechniqueParams *scaled = calc_technique_parameters(8, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[8].base + tech_high_level_linear_power_table[8].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[8].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
     }
 
 }
@@ -70,7 +73,7 @@ void TTecRaZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 3;
     hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, 0, 8, -1);
+    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_RAZONDE, -1);
 }
 
 void TTecRaZonde::create(TObjBase *source, Vec *origin, s32 level) {
@@ -102,7 +105,7 @@ void TTecRaZonde::run_task() {
         return;
     }
     for (i = 0; i < razonde_band_emitter_table[this->band].count; i++) {
-        if (this->sourceId < 12) {
+        if (this->sourceId < CLIENT_SLOT_COUNT) {
             if (i == 1) {
                 create_timed_particle_emitter(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
             } else {
@@ -128,21 +131,21 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
     m_name = TTecRaZonde_class_name;
     calc_damage();
     if (collidable != NULL) {
-        collidable->bodies->radius = (5.0f) + params.range;
+        collidable->bodies->radius = 5.0f + params.range;
     }
     spawn_effects(0);
-    r = (0.0f);
+    r = 0.0f;
     ang = 0;
     for (i = 0; i < 8; i++) {
         s16 lv = this->level;
-        f32 step = (5.4f);
+        f32 step = 5.4f;
         if (lv >= 15 && lv < 25) {
-            step = (8.1f);
+            step = 8.1f;
         } else if (lv >= 25 && lv < 30) {
-            step = (10.8f);
+            step = 10.8f;
         }
         r += step;
-        ang += 0x2AAA;
+        ang += ANGLE_DEGREES(60);
         bolt_points[i].x = r * cos_table_lookup(ang) + position.x;
         bolt_points[i].y = position.y;
         bolt_points[i].z = r * sin_table_lookup(ang) + position.z;
@@ -154,7 +157,7 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         b.y = b.y - a.y;
         b.z = b.z - a.z;
         len = vector_length(&b);
-        if ((0.0f) != len) {
+        if (0.0f != len) {
             normalize_vector(&b);
         }
         new TTecZondeEff(tl_07, &a, &b, 0x14000000, 6, len, 5.0f);

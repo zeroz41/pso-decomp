@@ -22,6 +22,7 @@
 #include "pso/render/gjSystem.h"
 #include "pso/network/TTcpSocketTypes.h"
 #include "libc/ctype.h"
+#include "pso/system/ArrayCount.h"
 
 // Game code; structure adapted from pso-gc-reference, verified against PsoV3.dol.
 
@@ -307,14 +308,14 @@ int TSocket::resolve_domain(const char *domain) {
     char *start;
     s16 count;
     s16 handle;
-    char buf[0x20];
+    char buf[32];
     NetworkAddress addr;
     s16 addr_count;
     s16 cname_length;
 
     start = buf;
-    memset(start, 0, 0x20);
-    strncpy(start, domain, 0x1F);
+    memset(start, 0, sizeof(buf));
+    strncpy(start, domain, sizeof(buf) - 1);
     if (is_alpha(buf[0])) {
         handle = dns_open_addr(start, (s8)NetStringLength(start), 4);
         if (handle >= 0) {
@@ -376,7 +377,7 @@ int TSocket::resolve_domain(const char *domain) {
     }
     i = 0;
     n = 0;
-    while (n < 4) {
+    while (n < ARRAY_COUNT(m_dst_addr.addr_bytes)) {
         if (buf[i] == '.' || buf[i] == 0) {
             buf[i] = 0;
             m_dst_addr.addr_bytes[n] = atoi(start);

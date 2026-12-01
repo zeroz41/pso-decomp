@@ -25,6 +25,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 #pragma readonly_strings on
 
 // Per band: the particle bursts of the explosion. Flag 0x10 bursts at the explosion's position
@@ -45,7 +47,7 @@ void TFireExplosion::spawn_rafoie_explosion_bursts() {
     Vec higher;
     u32 i;
     VecCopy(&higher, &position);
-    higher.y = (8.0f) + position.y;
+    higher.y = 8.0f + position.y;
     for (i = 0; i < rafoie_burst_table[band].count; i++) {
         const TechniqueEmitter *row = &rafoie_burst_table[band].emitters[i];
         u16 mode = 0;
@@ -103,23 +105,23 @@ void TTecRaFoie::spawn_effects(Vec *) {
     TObjChara *chara;
     if (bursts_in_place == 1) {
         if (is_split_screen()) {
-            spawn_particle_effect(&target, 0x39);
+            spawn_particle_effect(&target, 57);
         } else {
-            emitter = spawn_particle_effect(&target, 0x1A);
+            emitter = spawn_particle_effect(&target, 26);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
             }
         }
-        spawn_particle_effect(&target, 0x3A);
-        spawn_particle_effect(&target, 0x3B);
+        spawn_particle_effect(&target, 58);
+        spawn_particle_effect(&target, 59);
         return;
     }
     if (m_targets.count != 0) {
         chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
         if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
             Vec point = chara->body_center;
-            spawn_particle_effect(&point, 0x39);
-            emitter = spawn_particle_effect(&point, 0x1A);
+            spawn_particle_effect(&point, 57);
+            emitter = spawn_particle_effect(&point, 26);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
             }
@@ -143,15 +145,15 @@ void TTecRaFoie::spawn_effects(Vec *) {
 #pragma opt_common_subs off
 
 void TTecRaFoie::calc_area_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(2, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAFOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[2].base + tech_high_level_linear_power_table[2].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[2].power;
+        params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
 }
 
@@ -177,14 +179,14 @@ void TFireExplosion::render() {
     x = scale.x;
     y = scale.y;
     z = scale.z;
-    if (lv >= 0xF && lv < 0x19) {
-        x = (1.3f) * x;
-        y = (1.3f) * y;
-        z = (1.3f) * z;
-    } else if (lv >= 0x19 && lv < 0x1E) {
-        x = (1.8f) * x;
-        y = (1.8f) * y;
-        z = (1.8f) * z;
+    if (lv >= 15 && lv < 25) {
+        x = 1.3f * x;
+        y = 1.3f * y;
+        z = 1.3f * z;
+    } else if (lv >= 25 && lv < 30) {
+        x = 1.8f * x;
+        y = 1.8f * y;
+        z = 1.8f * z;
     }
     push_matrix();
     post_translate_matrix((const f32 *)&position);
@@ -193,7 +195,7 @@ void TFireExplosion::render() {
     set_texture_list(reinterpret_cast<NJS_TEXLIST *>(technique_texture_list));
     set_cull_back();
     set_draw_list_mask(3);
-    draw_ginja_object(get_bml_model(technique_effect_bml, 0xB));
+    draw_ginja_object(get_bml_model(technique_effect_bml, 11));
     restore_draw_list_mask();
     set_cull_none();
     pop_matrix();
@@ -288,7 +290,7 @@ void TTecRaFoie::apply_to_target(TObjChara *target) {
     DirectAttackPayload attack;
     attack.kind = 1;
     attack.power = params.power;
-    target->receive_direct_attack(source, attack, contact, 2, -1);
+    target->receive_direct_attack(source, attack, contact, TECHNIQUE_RAFOIE, -1);
 }
 
 void TTecRaFoie::render() {  }

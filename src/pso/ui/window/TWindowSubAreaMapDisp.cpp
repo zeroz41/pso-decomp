@@ -64,7 +64,7 @@ void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {
     s32 color;
     f32 scale;
 
-    scale = (-1.0f) / (0.1794f + context->depth);
+    scale = -1.0f / (0.1794f + context->depth);
     if (context->open_tick < 6) {
         color = ((s32)(0.16666667f * (f32)(context->open_tick * 0xFF)) << 24) | 0xFFFFFF;
     } else {
@@ -102,7 +102,7 @@ void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {
     context->transform_quad(&r);
     draw_textured_quad_at_depth(&r.x0, scale);
     r.x0 = 249.0f;
-    r.y0 = 4.2e+02f;
+    r.y0 = 420.0f;
     r.x1 = 14.0f + r.x0;
     r.y1 = 12.0f + r.y0;
     r.v0 = 0.109375f;
@@ -117,18 +117,18 @@ void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
     s32 color;
     f32 scale;
 
-    scale = (-1.0f) / (0.1794f + context->depth);
+    scale = -1.0f / (0.1794f + context->depth);
     if (context->open_tick < 6) {
         color = ((s32)(0.16666667f * (f32)(context->open_tick * 0xFF)) << 24) | 0xFFFFFF;
     } else {
         color = -1;
     }
-    set_text_draw_params(context, 0, 0, scale, (f32)1e+05f);
+    set_text_draw_params(context, 0, 0, scale, 100000.0f);
     pos.x = 487.0f + context->clip_x0;
     pos.y = 41.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(0x11B)), color, 0, (f32)1e+06f);
+    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(283)), color, 0, 1000000.0f);
     pos.y = 97.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(0x11C)), color, 0, (f32)1e+06f);
+    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(284)), color, 0, 1000000.0f);
 }
 
 void TWindowSubAreaMapDisp::render() {
@@ -160,7 +160,7 @@ TWindowSubAreaMapDisp::~TWindowSubAreaMapDisp() {
     }
     delete heading;
 }
-TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(0x59))) {
+TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(89))) {
     s32 title_len;
     WindowHeading *display;
     u8 *str;
@@ -168,7 +168,7 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAr
     this->m_name = TWindowSubAreaMapDisp::class_name;
     if (get_game_play_mode() == 1) {
         text_builder_reset();
-        text_builder_append((const char *)(get_message_text(0x67)));
+        text_builder_append((const char *)(get_message_text(103)));
         append_text_space();
         append_padded_number((get_window_count_ratio_value()), (2U));
         str = (u8 *)get_shared_text_buffer();

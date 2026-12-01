@@ -38,7 +38,7 @@ struct extended_game_command_header {
     };
 };
 
-// One 0x5B4-byte piece of a long subcommand; TProtocol::send_pso_data_long2 sends 6D in pieces of this size.
+// One 1460-byte piece of a long subcommand; TProtocol::send_pso_data_long2 sends 6D in pieces of this size.
 struct long_game_command {
     game_command_header header;
     u8 data[1460-sizeof(game_command_header)];
@@ -49,7 +49,7 @@ struct long_game_command {
 };
 LAYOUT_ASSERT(long_game_commandSize, sizeof(long_game_command) == 0x5B4);
 
-// One 0x5B4-byte piece of an extended long subcommand.
+// One 1460-byte piece of an extended long subcommand.
 struct extended_long_game_command {
     extended_game_command_header header;
     u8 data[1460-sizeof(extended_game_command_header)];
@@ -59,7 +59,7 @@ struct extended_long_game_command {
     };
 };
 
-// A game subcommand of up to 0x400 bytes as TProtocol::send_pso_data (60) and send_pso_data2 (62) send it.
+// A game subcommand of up to 1024 bytes as TProtocol::send_pso_data (60) and send_pso_data2 (62) send it.
 struct game_command {
     game_command_header header;
     u8 data[1024-sizeof(game_command_header)];
@@ -73,7 +73,7 @@ struct game_command {
     void send();
 };
 
-// An extended game subcommand of up to 0x400 bytes.
+// An extended game subcommand of up to 1024 bytes.
 struct extended_game_command {
     extended_game_command_header header;
     u8 data[1024-sizeof(extended_game_command_header)];

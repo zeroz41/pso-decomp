@@ -7,6 +7,7 @@
 #include "pso/weapon/TItemWeaponSRank.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/math/AngleUnits.h"
 
 // Turns the blade by blade_angle (the name s_rank_windmill_turn_blade was inferred).
 void TItemWeaponSRankWindmill::transform_model_node() {
@@ -35,8 +36,8 @@ void TItemWeaponSRankWindmill::update_idle() {
     s32 speed;
 
     speed = blade_speed;
-    if (speed > 0xCCC) {
-        blade_speed = speed - 0xB6;
+    if (speed > ANGLE_DEGREES(18)) {
+        blade_speed = speed - ANGLE_DEGREES(1);
     }
 }
 
@@ -46,8 +47,8 @@ void TItemWeaponSRankWindmill::update_attack() {
     attack_frames++;
     if (!(attack_frames & 3)) {
         speed = blade_speed;
-        if (speed < 0x3333) {
-            blade_speed = speed + 0xB6;
+        if (speed < ANGLE_DEGREES(72)) {
+            blade_speed = speed + ANGLE_DEGREES(1);
         }
     }
 }
@@ -59,9 +60,9 @@ void TItemWeaponSRankWindmill::update_weapon() {
 TItemWeaponSRankWindmill::~TItemWeaponSRankWindmill() {}
 
 TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(35);
+    set_weapon_flags(0x23);
     blade_angle = 0;
-    blade_speed = 3276;
+    blade_speed = ANGLE_DEGREES(18);
     attack_frames = 0;
     blend_off = 1;
 }

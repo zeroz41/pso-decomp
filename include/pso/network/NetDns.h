@@ -33,9 +33,9 @@ typedef struct DnsAddr {
 /* A host name and the addresses found for it. */
 typedef struct DnsHost {
     s16 state;                  /* 1 = in use */
-    u8 name[0x100];             /* 0x002 */
+    u8 name[256];               /* 0x002 */
     s16 name_len;               /* 0x102 */
-    u8 cname[0x100];            /* 0x104: from a CNAME answer */
+    u8 cname[256];              /* 0x104: from a CNAME answer */
     s16 naddrs;                 /* 0x204 */
     u8 pad206[2];
     DnsAddr *addrs;             /* 0x208 */
@@ -46,7 +46,7 @@ typedef struct DnsPtr {
     s16 state;                  /* 1 = in use */
     u8 pad2[0x16];
     s32 ttl;                    /* 0x18: seconds; at 0 its queries are reset (reset_connection_requests) */
-    u8 name[0x100];             /* 0x1C: wire format */
+    u8 name[256];               /* 0x1C: wire format */
 } DnsPtr;
 
 /* The fixed part of a resource record of an answer (copied out of the message). */

@@ -9,6 +9,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ArrayCount.h"
 
 
 static const char balclaw_body_model[] = "re6_b_bal_body.nj";
@@ -71,7 +72,7 @@ void TObjEneBalClaw::scroll_part_uvs() {
     s32 i;
     if (balclaw_last_shared_update_frame != actor_frame_tick) {
         balclaw_last_shared_update_frame = actor_frame_tick;
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < ARRAY_COUNT(balclaw_parts); i++) {
             BalClawPartEntry *e = &balclaw_parts[i];
             scroll_chunk_plist_uvs(e->plist, e->uv_scroll_u, e->uv_scroll_v, e->texture_id);
         }
@@ -153,7 +154,7 @@ void TObjEneBalClaw::load_resources() {
     p = new BmlResource(1, &balclaw_resource_descriptor, 0, 0, NULL);
     balclaw_bml_resource = p;
     model = p->models[1].model;
-    for (k = 0; k < 4; k++) {
+    for (k = 0; k < ARRAY_COUNT(balclaw_part_base); k++) {
         base = balclaw_part_base[k];
         count = 0;
         for (j = 0; j < 10; j++) {
@@ -165,7 +166,7 @@ void TObjEneBalClaw::load_resources() {
         }
         balclaw_arm_part_models[k][count] = NULL;
     }
-    for (m = 0; m < 7; m++) {
+    for (m = 0; m < ARRAY_COUNT(balclaw_parts); m++) {
         e = &balclaw_parts[m];
         e->plist = find_model_node(get_bml_model(balclaw_bml_resource, e->model_index), e->part_index)->chunk_model->polygon_list;
     }

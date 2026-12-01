@@ -123,7 +123,7 @@ void TWindowBreakIn::render() {
 void TWindowBreakIn::run_task() { update_entry_visibility(); update_window(); update_window_entry_list(&entry_list); }
 
 TWindowBreakIn::~TWindowBreakIn() {}
-TWindowBreakIn::TWindowBreakIn() : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(0xAA))) {
+TWindowBreakIn::TWindowBreakIn() : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
     m_name = TWindowBreakIn::class_name;
 }
 

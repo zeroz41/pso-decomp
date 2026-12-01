@@ -10,6 +10,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/quest/challenge/TChallenge4PResult.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/math/AngleUnits.h"
 
 
 const char *floor_load_cam_class_name = "TAdFloorLoadCamGC";
@@ -20,7 +21,7 @@ void clear_player_hold_flag(TObjPlayer *player) { player->state_flags &= ~0x4000
 void set_player_hold_flag(TObjPlayer *player) { player->state_flags |= 0x40000000; }
 void TAdFloorLoadCamGC::render() {  }
 
-extern const f32 floor_load_cam_angle_units_per_degree = 182.04445f;
+extern const f32 floor_load_cam_angle_units_per_degree = DEGREES_TO_ANGLE;
 extern const f32 floor_load_cam_stick_scale = -0.1f;
 extern const f32 floor_load_cam_x_scale = 1.2f;
 extern const f32 floor_load_cam_radius = 100.0f;

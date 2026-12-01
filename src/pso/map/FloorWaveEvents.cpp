@@ -29,6 +29,7 @@
 #include "pso/network/client_id.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/map/TSetManager.h"
+#include "pso/object/base/EntityId.h"
 
 
 extern "C" {
@@ -99,7 +100,7 @@ s32 TLobby::is_scene_ready() {
         return 0;
     }
     status = TScene::get_status();
-    if ((status >= 0xD) && (status < 0xF)) {
+    if ((status >= 13) && (status < 15)) {
         return 1;
     }
     return 0;
@@ -130,7 +131,7 @@ s32 init_object_set_data(ObjectSetData *set) {
     set->set_index = -1;
     r = get_current_floor();
     set->floor = r;
-    set->entity_id = 0xFFFF;
+    set->entity_id = NO_ENTITY_ID;
     return r;
 }
 void run_floor_cleanup_callbacks(int area) {
@@ -319,7 +320,7 @@ void send_6x67_wave_trigger_event(s32 event_id) {
     wave_event_trigger_count++;
     set_destroy_event_id(1);
     pkt.init();
-    pkt.header.client_id = 0xFFFF;
+    pkt.header.client_id = NO_ENTITY_ID;
     pkt.floor = get_current_floor();
     pkt.event_id = event_id;
     pkt.sender_client_id = local_client_id;

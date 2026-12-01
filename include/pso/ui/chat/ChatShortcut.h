@@ -13,7 +13,7 @@ struct ChatShortcutKind {
 
 // What a chat shortcut sends, by its kind.
 union ChatShortcutBody {
-    char text[0x50];            // 1: chat text
+    char text[80];              // 1: chat text
     WordSelectMessage message;  // 2: word select message
     s32 symbol_chat_preset;     // 3: index of the symbol chat preset
 };

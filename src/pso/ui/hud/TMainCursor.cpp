@@ -53,11 +53,15 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/math/ScratchVectors.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/math/AngleUnits.h"
 #define PSO_SDK_COMPACT_MATH
 #include "pso/effect/TEffect.h"
 #include "pso/item/item_pmt.h"
 #include "pso/render/DebugFont.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 
 #ifdef __MWERKS__
@@ -249,7 +253,7 @@ void TLockOnCursor::reset_and_spawn_cursors() {
     TLOC_ListClear *list_clear;
     s32 i;
     flags.reset();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(action_slots); i++) {
         action_slots[i].reset_state();
     }
     selection.reset_state();
@@ -308,7 +312,7 @@ void TLockOnCursor::render() {
             for (p = c->target_records.get_record(0), j = 0; j < n; j++, p++) {
                 if (!p->is_primary() &&
                     !p->is_excluded() &&
-                    p->get_entity_id() != 0xFFFF) {
+                    p->get_entity_id() != NO_ENTITY_ID) {
                     o = find_entity_by_id(p->id);
                     if (o != NULL) {
                         body = &o->bodies[p->flag];
@@ -372,7 +376,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
     item = sub->target_list.get_record(0);
     n = sub->target_list.get_count();
     for (i = 0; i < n; i++, item++) {
-        if (item->id == 0xFFFF) {
+        if (item->id == NO_ENTITY_ID) {
             continue;
         }
         ent = find_entity_by_id(item->id);
@@ -387,9 +391,9 @@ void TLockOnCursor::publish_target_list(s32 slot) {
             break;
         }
         mode = 0;
-        if (target_part.actor_id != 0xFFFF) {
+        if (target_part.actor_id != NO_ENTITY_ID) {
             if (target_part.actor_id == item->id && target_part.collider == item->flag) {
-                if (selection.target.get_entity_id() == 0xFFFF) {
+                if (selection.target.get_entity_id() == NO_ENTITY_ID) {
                     mode = 2;
                 } else {
                     mode = 1;
@@ -397,7 +401,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
             } else if (sub->get_max_targets() > 1) {
                 mode = 1;
             }
-        } else if (selection.target.get_entity_id() == 0xFFFF) {
+        } else if (selection.target.get_entity_id() == NO_ENTITY_ID) {
             mode = 2;
         } else {
             mode = 1;
@@ -442,7 +446,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
         count++;
     }
     sub->target_records.set_count(count);
-    sub->target_records.get_record(count)->set_id(0xFFFF);
+    sub->target_records.get_record(count)->set_id(NO_ENTITY_ID);
 }
 
 void TLockOnCursor::sort_list(s32 index) {
@@ -481,8 +485,8 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
             VecCopy(&cur->origin, &player->body_center);
             cur->cone_apex_offset = cursor_float_zero;
             cur->lock_range = 15.0f;
-            cur->horizontal_cone_angle = 0x8000;
-            cur->vertical_cone_angle = 0x8000;
+            cur->horizontal_cone_angle = ANGLE_DEGREES(180);
+            cur->vertical_cone_angle = ANGLE_DEGREES(180);
             cur->horizontal_cone_cos = cos_table_lookup(cur->horizontal_cone_angle);
             cur->vertical_cone_cos = cos_table_lookup(cur->vertical_cone_angle);
         }
@@ -490,7 +494,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
     case 4:
         switch (id) {
         case 10:
-            tech = (TechniqueCursorParams *)calc_technique_parameters(0xF, 0xE, player->get_entity_id());
+            tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_RESTA, 14, player->get_entity_id());
             activate_action_channel(cur);
             APPLY_TECH_RANGE(tech)
             cur->set_max_targets(tech->cursor_type);
@@ -498,7 +502,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
             set_display_flags(player, cur);
             break;
         case 9:
-            tech = (TechniqueCursorParams *)calc_technique_parameters(0x11, 0xE, player->get_entity_id());
+            tech = (TechniqueCursorParams *)calc_technique_parameters(TECHNIQUE_REVERSER, 14, player->get_entity_id());
             activate_action_channel(cur);
             APPLY_TECH_RANGE(tech)
             cur->set_max_targets(tech->cursor_type);
@@ -606,7 +610,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         case 4:
         case 5:
             VecCopy(&cur->origin, &player->body_center);
-            cur->set_max_targets(0xA);
+            cur->set_max_targets(10);
             break;
         }
         break;
@@ -670,7 +674,7 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
         break;
     case 4:
         if (TObjPlayer::is_effect_channel_active(player, index) && is_current_area_item_enabled() && player->test_action_mask(0x43001E) && (sub == 0xA || sub == 9)) {
-            return 0xF;
+            return 15;
         }
         break;
     case 5:
@@ -753,7 +757,7 @@ LockOnActionSlot *TLockOnCursor::find_by_pos(s16 mode, s16 kind) {
         }
         i += 1;
         slot += 1;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(action_slots));
     return NULL;
 }
 
@@ -775,7 +779,7 @@ void TLockOnCursor::reset_slots() {
         slot->target_records.clear();
         i += 1;
         slot++;
-    } while (i < 4);
+    } while (i < ARRAY_COUNT(action_slots));
 }
 
 void LockOnActionSlot::quick_sort(TargetCursorRecord *records, s32 lo, s32 hi) {
@@ -823,9 +827,9 @@ void LockOnActionSlot::reset_target_list() {
     max_candidate_dist = cursor_float_zero;
     do {
         target_list.get_record(i)->set_value(cursor_float_zero);
-        target_list.get_record(i)->set_id(0xFFFF);
+        target_list.get_record(i)->set_id(NO_ENTITY_ID);
         i += 1;
-    } while (i < 0xA);
+    } while (i < 10);
 }
 
 s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner, LockOnNearestTarget *best) {
@@ -952,8 +956,8 @@ s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist) {
                 return 0;
             }
         } else {
-            x = dist * sin_table_lookup(yaw + 0x8000) + p->x;
-            z = dist * cos_table_lookup(yaw + 0x8000) + p->z;
+            x = dist * sin_table_lookup(yaw + ANGLE_DEGREES(180)) + p->x;
+            z = dist * cos_table_lookup(yaw + ANGLE_DEGREES(180)) + p->z;
             b.x = q->x - x;
             b.y = cursor_float_zero;
             b.z = q->z - z;
@@ -993,9 +997,9 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist) {
                 return 0;
             }
         } else {
-            x = dist * sin_table_lookup(yaw + 0x8000) + p->x;
+            x = dist * sin_table_lookup(yaw + ANGLE_DEGREES(180)) + p->x;
             y = p->y;
-            z = dist * cos_table_lookup(yaw + 0x8000) + p->z;
+            z = dist * cos_table_lookup(yaw + ANGLE_DEGREES(180)) + p->z;
             a.x = q->x - x;
             a.y = cursor_float_zero;
             a.z = q->z - z;
@@ -1171,7 +1175,7 @@ void TMainCursor::validate_target() {
     if (get_target_palette_mode(&target.palette_tag) != 1) {
         if (TMainCursor::check_visible(&t->action_palettes.m_smth, t, get_target_palette_mode(&target.palette_tag),
                                             get_target_palette_slot(&target.palette_tag)) == -1) {
-            t->lock_on_cursor->selection.target.set_entity_id(0xFFFF);
+            t->lock_on_cursor->selection.target.set_entity_id(NO_ENTITY_ID);
             this->mark_target_invalid();
             return;
         }
@@ -1261,7 +1265,7 @@ void render_marker(TMainCursor *main_cursor) {
     translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();
-    rotate_matrix_z(0, 0x2AAA);
+    rotate_matrix_z(0, ANGLE_DEGREES(60));
     translate_matrix(0, cursor_float_zero, y, cursor_float_zero);
     main_cursor->update_photon_chair();
     main_cursor->update_chair();
@@ -1389,11 +1393,11 @@ void TLOC_Start::run_task() {
     }
     cur->nearest_target.reset();
     cur->selection.update_cursor_pos();
-    cur->selection.target.set_entity_id(0xFFFF);
+    cur->selection.target.set_entity_id(NO_ENTITY_ID);
     cur->init_slots();
     cur->bind_action_channels();
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             TObjPlayer *p = player_slot_table[i];
             if (p != NULL && !p->is_body_collision_inactive()) {
                 submit_cursor_candidate(p, -1);
@@ -1454,7 +1458,7 @@ PlayerRef::~PlayerRef() {}
 void PlayerRef::set_client_id(u16 id) { client_id = id; }
 
 PlayerRef::PlayerRef() {
-    client_id = reserved = 0xffff;
+    client_id = reserved = NO_ENTITY_ID;
     player = 0;
 }
 
@@ -1501,8 +1505,8 @@ CursorTarget *CursorTarget::copy_from(CursorTarget *src) {
 
 void LockOnNearestTarget::reset() {
     candidate_part_index = 0;
-    published_target_id = 0xffff;
-    candidate_target_id = 0xffff;
+    published_target_id = NO_ENTITY_ID;
+    candidate_target_id = NO_ENTITY_ID;
     published_target_dist = cursor_float_zero;
     candidate_target_dist = lock_on_max_target_dist;
 }
@@ -1619,12 +1623,12 @@ CursorTarget::CursorTarget() {
 
 void CursorTarget::reset_target() {
     palette_tag.init();
-    set_entity_id(0xFFFF);
+    set_entity_id(NO_ENTITY_ID);
     set_target_id(0);
 }
 
 CursorOwner::CursorOwner() {
-    client_id = 0xffff;
+    client_id = NO_ENTITY_ID;
 }
 
 s32 LockOnActionSlot::get_body_exclude_mask() { return body_exclude_mask; }
@@ -1732,7 +1736,7 @@ TObject *TLockOnCursor::get_start_task() { return tasks.get_start_task(); }
 TObject *LockOnTasks::get_start_task() { return start_task; }
 
 void reset_target_part_entry(LockOnTargetPart *entry) {
-    entry->actor_id = 0xffff;
+    entry->actor_id = NO_ENTITY_ID;
     entry->collider = 0;
     entry->unk_4 = 0;
 }

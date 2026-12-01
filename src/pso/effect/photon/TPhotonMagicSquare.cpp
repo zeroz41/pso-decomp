@@ -164,7 +164,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, u16 o
     pos.y += 2.0f;
     age = 0;
     state = 0;
-    duration = 0x37;
+    duration = 55;
     fade_rate = 0.1f;
     flash_period = 2;
     play_sound_effect(0x4002AD2E, 0, 0, 0);
@@ -175,4 +175,4 @@ void destroy_magic_square_photon_blast_model(void) {}
 
 void create_magic_square_photon_blast_model(void) {}
 
-int TObjPlayer::is_technique_charging() { return check_flag(128); }
+int TObjPlayer::is_technique_charging() { return check_flag(0x80); }

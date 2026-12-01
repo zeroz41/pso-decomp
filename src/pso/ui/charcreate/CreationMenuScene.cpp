@@ -30,7 +30,7 @@
 
 
 CharacterCreationEffects character_creation_effects;
-char character_creation_name_buffer[0x18];
+char character_creation_name_buffer[24];
 CharacterAppearanceFields character_creation_visual_record;
 BmlResource *creation_menu_main_obj;
 int creation_dressing_room_mode_flag;
@@ -62,13 +62,13 @@ void init_creation_menu_scene(void) {
             clear_creation_name_buffer();
             invalidate_creation_visual_record();
             TChCrCharSelect::init_and_create(tl_03);
-            create_fade_effect(0xF, 1);
+            create_fade_effect(15, 1);
         } else {
             enable_dressing_room_mode();
             select_char_menu();
             invalidate_creation_visual_record();
             TCharaMaking::create(tl_03, &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
-            create_fade_effect(0xF, 1);
+            create_fade_effect(15, 1);
         }
     }
 }

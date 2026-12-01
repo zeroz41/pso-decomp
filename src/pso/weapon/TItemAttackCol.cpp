@@ -33,6 +33,8 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/item/item_pmt.h"
 #include "pso/render/render_util.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 // The collider render() is drawing, and how many of its model's nodes have been drawn.
 TItemAttackCol *attack_collider_render_owner;
@@ -46,7 +48,7 @@ extern "C" void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node
 const char *TItemAttackCol::name = "TItemAttackCol";
 
 // The particle's direction before the collider's heading is added.
-static Angle3 particle_direction = {0x4000, 0, 0x4000};
+static Angle3 particle_direction = {ANGLE_DEGREES(90), 0, ANGLE_DEGREES(90)};
 TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params) : TObject(parent) {
     TObjPlayer *player;
     body.offset.x = 0.0f;
@@ -213,7 +215,7 @@ void reset_attack_params(AttackColParams *params) {
     params->position.z = 0.0f;
     params->radius = 5.0f;
     params->hits = 1;
-    params->client_id = 0xFFFF;
+    params->client_id = NO_ENTITY_ID;
     params->room = -1;
     params->item_id = -1;
     params->accuracy = 0.0f;
@@ -252,8 +254,8 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     if (params->flags & 1) {
         VecCopy(&velocity, &params->direction);
         normalize_vector(&velocity);
-        rotation[0] = -(s32)(10430.38043493439 * atan2_float(velocity.y, newton_sqrtf(velocity.x * velocity.x + velocity.z * velocity.z)));
-        rotation[1] = (s32)(10430.38043493439 * atan2_float(velocity.x, velocity.z));
+        rotation[0] = -(s32)(RADIANS_TO_ANGLE * atan2_float(velocity.y, newton_sqrtf(velocity.x * velocity.x + velocity.z * velocity.z)));
+        rotation[1] = (s32)(RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z));
         rotation[2] = 0;
     } else {
         velocity.x = sin_table_lookup(params->rotation_y);
@@ -325,7 +327,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
             trail_particle = NULL;
         }
         if (params->flags & 0x10) {
-            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 0x19E, 0x2000);
+            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 414, 0x2000);
         } else {
             continuous_particle = NULL;
         }
@@ -361,7 +363,7 @@ void TItemAttackCol::run_task() {
         shift_collision_bounds();
     }
     if (flags & 0x20) {
-        spin[1] += 0x888;
+        spin[1] += ANGLE_DEGREES(12);
     }
     this->move_by_velocity();
     if (star_light != NULL) {
@@ -454,11 +456,11 @@ void TItemAttackCol::on_hit(ActorBodyHit *hit) {
 }
 
 void TItemAttackCol::shift_collision_bounds() {
-    spin[2] += 0xCCC;
-    extra_rotation[2] -= 0xCCC;
+    spin[2] += ANGLE_DEGREES(18);
+    extra_rotation[2] -= ANGLE_DEGREES(18);
 }
 
-void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) { apply_extra_node_transform(attack_collider_render_owner, node); attack_collider_active_count = (attack_collider_active_count + 0x1); }
+void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) { apply_extra_node_transform(attack_collider_render_owner, node); attack_collider_active_count = (attack_collider_active_count + 1); }
 
 // Called for each node of the model before add_to_active_list counts it:
 // with flag 8 the second node drawn gets the collider's extra rotation and scale.

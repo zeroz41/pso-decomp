@@ -38,6 +38,8 @@
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
@@ -58,8 +60,8 @@ void invalidate_creation_visual_record(void) {
 }
 
 void copy_char_name(const char *name) {
-    strncpy(character_creation_name_buffer, name, 0xC);
-    character_creation_name_buffer[0xC] = 0;
+    strncpy(character_creation_name_buffer, name, 12);
+    character_creation_name_buffer[12] = 0;
 }
 
 void select_char_menu() {
@@ -72,8 +74,8 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
     s32 found;
     s8 *p;
     s8 *q;
-    strncpy((char *)buf, (const char *)name, 0xC);
-    buf[12] = 0;
+    strncpy((char *)buf, (const char *)name, sizeof(buf) - 1);
+    buf[sizeof(buf) - 1] = 0;
     found = 0;
     p = buf;
     while (*p != 0) {
@@ -263,7 +265,7 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *
     saved_chunk_polygon_flags_or_mask = second;
     model_render_flags = flags_masked | hair_render_flags[0];
     if (alpha < 1.0f) {
-        set_chunk_material_override_pair(-1, 0x800);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
     }
     if (specialColor != 0) {
         set_shadow_material_state();
@@ -288,7 +290,7 @@ void TCharaMaking::setup_from_data(NJS_OBJECT *model, CharacterAppearanceFields 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id) {
     s32 index;
     index = class_id;
-    if ((index < 0) || (index >= 0xD)) {
+    if ((index < 0) || (index >= ARRAY_COUNT(class_appearance_preset_table))) {
         index = 0;
     }
     return &class_appearance_preset_table[index];
@@ -343,7 +345,7 @@ s32 validate_player_visual_record(void *record) {
         char *p;
         char *end;
         s32 found;
-        end = d->name + 0xD;
+        end = d->name + 13;
         found = 0;
         for (p = d->name; p < end; p++) {
             if (*p == 0) {
@@ -358,7 +360,7 @@ s32 validate_player_visual_record(void *record) {
     if (bad == 0) {
         char *q;
         for (q = d->name; *q != 0; q++) {
-            if (*q < 0x20 || *q >= 0x7F) {
+            if (*q < ' ' || *q >= 0x7F) {
                 bad = 1;
                 break;
             }
@@ -367,7 +369,7 @@ s32 validate_player_visual_record(void *record) {
     if (bad == 0) {
         char *q;
         q = d->name;
-        while (*q == 0x20) {
+        while (*q == ' ') {
             q++;
         }
         if (*q == 0) {
@@ -390,7 +392,7 @@ s32 validate_player_visual_record(void *record) {
         ok = 0;
         d->section %= 10;
     }
-    if (d->classId < 0 || d->classId >= 12) {
+    if (d->classId < 0 || d->classId >= ARRAY_COUNT(player_class_trait_table)) {
         flags |= 2;
         d->classId = 0;
         ok = 0;
@@ -427,7 +429,7 @@ s32 validate_player_visual_record(void *record) {
 
 void TCharaMaking::clear_flag_bit0() { restore_alpha_ref(); model_render_flags = (model_render_flags & 0xfffffffe); }
 
-void TCharaMaking::enable_making() { model_render_flags = (model_render_flags | 0x1); set_alpha_ref_override((u8)31); }
+void TCharaMaking::enable_making() { model_render_flags = (model_render_flags | 0x1); set_alpha_ref_override((u8)0x1F); }
 void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head, CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance) {
   CharacterClassAppearance *definition;
   CharacterTextureList **hairTextures;
@@ -491,7 +493,7 @@ s32 character_display_index(CharacterAppearanceFields *appearance) {
         return appearance->classId;
     }
     if (TCharaMaking::is_end()) {
-        return 0x12 - (s8)appearance->extraModel;
+        return 18 - (s8)appearance->extraModel;
     }
     return appearance->classId;
 }
@@ -548,7 +550,7 @@ void request_chara_making_archives(void) {
     if (is_ready() != 0) {
         return;
     }
-    for (i = 0; i < 0x13; i++) {
+    for (i = 0; i < ARRAY_COUNT(player_class_texture_archive_table); i++) {
         if (is_ready() != 0) {
             return;
         }
@@ -562,7 +564,7 @@ void request_chara_making_archives(void) {
     if (is_ready() != 0) {
         return;
     }
-    if (open_afs_file_wait_render(0xDB, "PLZSMPNJ.AFS", chara_making_load_buffer, 0x17A) != 0) {
+    if (open_afs_file_wait_render(219, "PLZSMPNJ.AFS", chara_making_load_buffer, 378) != 0) {
         if (is_ready() == 0) {
             return;
         }
@@ -621,7 +623,7 @@ TCharaMaking::TCharaMaking(TObject *parent) : TObject(parent) {
     m_name = TCharaMaking::name;
     new TCMCharacter(this);
     creation_main_menu_obj = TObjCMMainMenu::create(this);
-    light_pitch = 0x1555;
+    light_pitch = ANGLE_DEGREES(30);
     light_yaw = 0x9000;
     update_light_direction();
 }

@@ -22,13 +22,13 @@ NetMutexHandle network_packet_mutex;
 #pragma inline_depth(4)
 static inline NetworkPacketBufferDescriptor *find_packet_descriptor(u8 *packet) {
     s32 i;
-    for (i = 0; i < 0x20; i++) {
+    for (i = 0; i < 32; i++) {
         if (network_packet_buffer_descriptors[i].in_use != 0 && network_packet_buffer_descriptors[i].data <= packet &&
             packet < network_packet_buffer_descriptors[i].data + 0x600) {
             break;
         }
     }
-    if (i >= 0x20) {
+    if (i >= 32) {
         return NULL;
     }
     return &network_packet_buffer_descriptors[i];
@@ -131,7 +131,7 @@ s16 initialize_network_packet_pool(void) {
     if (create_mutex(&network_packet_mutex) < 0) {
         return -1;
     } else {
-    for (i = 0; (0x20) > (i); i++) {
+    for (i = 0; (32) > (i); i++) {
         network_packet_buffer_descriptors[i].in_use = 0;
         network_packet_buffer_descriptors[i].queued_length = 0;
         network_packet_buffer_descriptors[i].data = network_packet_buffers[i];

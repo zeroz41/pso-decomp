@@ -25,6 +25,8 @@
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/item/item_create.h"
 #include "pso/item/item_pmt.h"
+#include "pso/map/TSetManager.h"
+#include "pso/object/base/EntityId.h"
 
 
 
@@ -159,7 +161,7 @@ void drop_item_from_source(s16 source, int client, s16 room, int slot, f32 x, f3
     }
 }
 
-void process_enemy_drop_request(s32 area, s16 source, int client, s16 room, int slot, f32 x, f32 z) {
+void process_enemy_drop_request(s32 rt_index, s16 source, int client, s16 room, int slot, f32 x, f32 z) {
     u32 id;
     if (source != -1) {
         TItemData item;
@@ -169,7 +171,7 @@ void process_enemy_drop_request(s32 area, s16 source, int client, s16 room, int 
             row.drop_id = 0xFFFF;
             TObjEnemy::apply_by_index(source, &row);
             item.init();
-            drop_item_from_slot(area, slot, &item);
+            drop_item_from_slot(rt_index, slot, &item);
             item.id = id;
             if (item.isValidGroundDrop()) {
                 item.encode_for_network();
@@ -194,10 +196,10 @@ void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_
     const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended =
         request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
     const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
-    s8 area;
+    s8 rt_index;
     request->bswap();
-    area = static_cast<s8>(drop.rt_index);
-    if (area == 0x30) {
+    rt_index = static_cast<s8>(drop.rt_index);
+    if (rt_index == RT_INDEX_BOX) {
         if (drop.ignore_def != 0) {
             drop_item_from_source(drop.entity_index, drop.floor, drop.room, extended.effective_area,
                                          drop.pos.x, drop.pos.z);
@@ -206,7 +208,7 @@ void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_
         handle_box_drop_directive(request);
         return;
     }
-    process_enemy_drop_request(area, drop.entity_index, drop.floor, drop.room, extended.effective_area,
+    process_enemy_drop_request(rt_index, drop.entity_index, drop.floor, drop.room, extended.effective_area,
                                drop.pos.x, drop.pos.z);
 }
 #pragma pop
@@ -215,17 +217,17 @@ void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6
     const G_StandardDropItemRequest_DC_6x60 &drop = req->__base_G_StandardDropItemRequest_DC_6x60;
     s32 client;
     s32 slot;
-    s8 area;
+    s8 rt_index;
     req->__base_G_StandardDropItemRequest_DC_6x60.bswap();
-    if ((u32)(drop.header.size * 4) == 0x14) {
+    if ((u32)(drop.header.size * 4) == sizeof(G_StandardDropItemRequest_DC_6x60)) {
         client = drop.floor;
         slot = get_floor_area(client);
     } else {
         client = drop.floor;
         slot = req->effective_area;
     }
-    area = (s8)drop.rt_index;
-    if (area == 0x30) {
+    rt_index = (s8)drop.rt_index;
+    if (rt_index == RT_INDEX_BOX) {
         if (drop.ignore_def != 0) {
             drop_item_from_source(drop.entity_index, client, drop.room, slot, drop.pos.x, drop.pos.z);
             return;
@@ -233,12 +235,12 @@ void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6
         drop_item_from_source(drop.entity_index, client, drop.room, slot, drop.pos.x, drop.pos.z);
         return;
     }
-    process_enemy_drop_request(area, drop.entity_index, client, drop.room, slot, drop.pos.x, drop.pos.z);
+    process_enemy_drop_request(rt_index, drop.entity_index, client, drop.room, slot, drop.pos.x, drop.pos.z);
 }
 
 void handle_6x5F_drop_item(G_DropItem_DC_6x5F *pkt) {
     bswap_item_packet(pkt);
-    if ((u32)pkt->header.size * 4 == 0x28) {
+    if ((u32)pkt->header.size * 4 == sizeof(G_DropItem_DC_6x5F)) {
         pkt->item.item.convert_from_version(0);
     } else {
         pkt->item.item.convert_from_version(2);
@@ -280,7 +282,7 @@ void reset_item_id_counters() {
     if (item_sync_counter_table == NULL || item_id_counter_table == NULL) {
         return;
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         item_sync_counter_table[i] = (i << 21) + 0x10000;
         item_id_counter_table[i] = (i << 21) + 0x10010000;
     }
@@ -315,11 +317,11 @@ G_DropItem_PC_V3_BB_6x5F::G_DropItem_PC_V3_BB_6x5F() {
     version[1] = 0;
     version[2] = 0;
     version[3] = 0;
-    __base_G_DropItem_DC_6x5F.header.size = 0xB;
+    __base_G_DropItem_DC_6x5F.header.size = 11;
 }
 G_DropItem_DC_6x5F::G_DropItem_DC_6x5F() {
     header.subcommand = 0x5F;
-    header.size = 0xA;
+    header.size = 10;
 }
 void G_DestroyFloorItem_6x5C::bswap() {
     header.bswap();
@@ -327,7 +329,7 @@ void G_DestroyFloorItem_6x5C::bswap() {
     bswap_32(&item_id);
 }
 s32 set_quest_object_entry(s16 index, QuestObjectEntry *entry) {
-    if (index > 0xB9F) {
+    if (index > SET_OBJECT_ROW_COUNT - 1) {
         return 0;
     }
     quest_object_entries[index].copy_from(entry);

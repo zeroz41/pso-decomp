@@ -4,6 +4,7 @@
 #include "pso/audio/LscInit.h"
 #include "pso/network/TLobby.h"
 #include <string.h>
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 
@@ -16,7 +17,7 @@ void lsc_shutdown(void) {
     s32 i;
     lsc_interrupt_lock_enter(lock);
     if (--lsc_init_count == 0) {
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(lsc_slot_table); i++) {
             if ((s32)lsc_slot_table[i].in_use == 1) {
                 lsc_destroy(&lsc_slot_table[i]);
             }

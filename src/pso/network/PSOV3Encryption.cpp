@@ -2,6 +2,7 @@
 #include <string.h>
 #include "pso/macros.h"
 #include "pso/network/PSOV3Encryption.h"
+#include "pso/system/ArrayCount.h"
 
 u32 PSOV3Encryption::next() {
 	if (++m_buffer_start == m_buffer_end) {
@@ -26,7 +27,7 @@ void PSOV3Encryption::update_stream() {
 }
 
 void PSOV3Encryption::init(u32 seed) {
-	const size_t size = (sizeof(m_buffer)/sizeof(*m_buffer))-1;
+	const size_t size = ARRAY_COUNT(m_buffer) - 1;
 	m_buffer_end = &m_buffer[size];
 	m_buffer_start = m_buffer;
 	u32 value = 0;
@@ -40,7 +41,7 @@ void PSOV3Encryption::init(u32 seed) {
 
 	--m_buffer_start;
 
-	*m_buffer_start = (*m_buffer_start << 23) ^ (m_buffer[0] >> 9) ^ m_buffer[0xf];
+	*m_buffer_start = (*m_buffer_start << 23) ^ (m_buffer[0] >> 9) ^ m_buffer[15];
 
 	for (u32 *buf_val = &m_buffer[0], *next_buf_val = &m_buffer[1], *buf = m_buffer_start++; m_buffer_start != m_buffer_end;) {
 		*m_buffer_start++ = (*buf_val++ << 23) ^ (*next_buf_val++ >> 9) ^ *buf++;

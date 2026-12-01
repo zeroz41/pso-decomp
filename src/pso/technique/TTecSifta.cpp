@@ -15,6 +15,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on
 
@@ -55,7 +57,7 @@ void TTecSifta::play_sifta_cast_sound() {
 
 void TTecSifta::update_effect_params() {
     TechniqueParams *res;
-    res = calc_technique_parameters(0xD, this->level, 0xFFFF);
+    res = calc_technique_parameters(TECHNIQUE_SHIFTA, this->level, NO_ENTITY_ID);
     params.copy(res);
     this->params.power = (f32) (this->params.power_per_level * this->level);
 }
@@ -76,7 +78,7 @@ void TTecSifta::apply_to_player(TObjPlayer *player) {
         if (!is_split_screen()) {
             TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 9);
         }
-        player->receive_direct_attack(source, hit, 0, 0xD, -1);
+        player->receive_direct_attack(source, hit, 0, TECHNIQUE_SHIFTA, -1);
     }
 }
 

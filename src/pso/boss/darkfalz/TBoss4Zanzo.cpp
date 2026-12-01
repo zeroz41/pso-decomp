@@ -1,5 +1,6 @@
 #include "pso/player/PlayerStats.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/math/AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -76,6 +77,8 @@
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *boss4_type2_class_name = "TBoss4Type2";
@@ -107,9 +110,9 @@ TBoss4Type2Motion TBoss4Type2::attack_pattern_table[10] = {
     {2, 0, 0x3f, 0x3e}, {2, 0, 0x3, 0x2}, {2, 0, 0x7, 0x6}, {2, 9, 0x52, 0x44}, {2, 0, 0x52, 0x3e},
 };
 ModelNodePositionEntry boss4_type2_node_capture_entries[4] = {
-    {0xF, {0.0f, 0.0f, 0.0f}},
-    {0x55, {0.0f, 0.0f, 0.0f}},
-    {0x6B, {0.0f, 0.0f, 0.0f}},
+    {15, {0.0f, 0.0f, 0.0f}},
+    {85, {0.0f, 0.0f, 0.0f}},
+    {107, {0.0f, 0.0f, 0.0f}},
     {-1, {0.0f, 0.0f, 0.0f}},
 };
 static Vec boss4_type2_start_position = {0.0f, -50.0f, -300.0f};
@@ -120,9 +123,9 @@ static s32 boss4_type2_next_actions_b[3] = {5, 6, 7};
 BishiSpawnOffset bishi_spawn_offset_table[3] = {{0.0f, -12.5f}, {-10.75f, 6.25f}, {10.75f, 6.25f}};
 __declspec(section ".data") s32 boss4_type2_attack_pattern_table[2] = {6, 7};
 
-static const s32 boss4_type2_emitter_ids[2] = {0x144, 0x145};
+static const s32 boss4_type2_emitter_ids[2] = {324, 325};
 static const ModelNodeSpec boss4_type2_model_node_table[6] = {
-    {0xB, 3, 0}, {0xA, 5, 0}, {0xA, 0x60, 0}, {0xA, 0x63, 0}, {0xA, 0x65, 0}, {0xA, 0x68, 0},
+    {11, 3, 0}, {10, 5, 0}, {10, 96, 0}, {10, 99, 0}, {10, 101, 0}, {10, 104, 0},
 };
 static const Vec boss4_type2_follow_camera_offset_a = {0.0f, 19.8f, -5.0f};
 static const Vec boss4_type2_follow_camera_offset_b = {0.0f, 15.43f, 55.42f};
@@ -152,10 +155,10 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x37), dispatch_shared_handler_b(0x37), register_object(0x37));
+    bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
     referenceHp = hp;
     register_by_id();
-    set_param(0x2F);
+    set_param(47);
     pad_3cc = 0;
     anim = 0;
     anim_looped = 0;
@@ -165,25 +168,25 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     for (i = 0; i < 2; i++) {
         parts[i] = create_particle_emitter(&position, boss4_type2_emitter_ids[i]);
     }
-    for (; i < 8; i++) {
+    for (; i < ARRAY_COUNT(parts); i++) {
         parts[i] = 0;
     }
     node_tables.init(boss4_type2_model_node_table, 6);
     angle = 0;
     move_count = 0;
-    target_player = 0xFFFF;
-    move_frames = floor_to_float(dispatch_shared_handler_a(0x37)->values.floats[0]);
+    target_player = NO_ENTITY_ID;
+    move_frames = floor_to_float(dispatch_shared_handler_a(55)->values.floats[0]);
     if (move_frames < 1 || move_frames > 25) {
         move_frames = 4;
     }
     move_frames *= 75;
     move_turn_frames = move_frames - 7;
-    v = dispatch_shared_handler_a(0x37)->values.integers[0];
+    v = dispatch_shared_handler_a(55)->values.integers[0];
     if (v < 1 || v > 4) {
         v = 1;
     }
     stop_action = v + 8;
-    resta_level = dispatch_shared_handler_a(0x37)->values.integers[1];
+    resta_level = dispatch_shared_handler_a(55)->values.integers[1];
     if (resta_level < 0 || resta_level > 14) {
         resta_level = 0;
     }
@@ -199,7 +202,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
 TBoss4Type2::~TBoss4Type2() {
     s32 i;
     node_tables.destroy();
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         if (parts[i] != 0) {
             TParticleCtrl::release(parts[i]);
             parts[i] = 0;
@@ -246,7 +249,7 @@ void TBoss4Type2::run_task() {
     } else {
         collision_body_parts->flags &= ~1;
     }
-    add_radar_scaled_marker(&body_center, 0xFFFFA24C, 1, 1, 5.0f);
+    add_radar_scaled_marker(&body_center, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
     if (action != 2) {
         Vec pos = position;
         Vec dir = position;
@@ -267,7 +270,7 @@ void TBoss4Type2::run_task() {
     {
         Vec a = boss4_type2_follow_camera_offset_a;
         Vec b = boss4_type2_follow_camera_offset_b;
-        request_follow_camera_offsets(&a, &b, 0xFFFF);
+        request_follow_camera_offsets(&a, &b, CAMERA_ALL_VIEWS);
     }
     if ((texture_scroll += 0.022222223f) >= 1.0f) {
         texture_scroll -= 1.0f;
@@ -370,7 +373,7 @@ void TBoss4Type2::draw_hanger() {
 }
 
 s32 TBoss4Type2::pick_random_angle() {
-    return (s32)(49152.0f * random_ratio()) + 0x2000 + angle;
+    return (s32)(49152.0f * random_ratio()) + ANGLE_DEGREES(45) + angle;
 }
 
 #pragma push
@@ -399,7 +402,7 @@ void TBoss4Type2::change_action(s32 next_action) {
     void (TBoss4Type2::*enter)();
 
     action = next_action;
-    for (i = 2; i < 8; i++) {
+    for (i = 2; i < ARRAY_COUNT(parts); i++) {
         TParticleCtrl **part = &parts[i];
         if (*part != NULL) {
             TParticleCtrl::release(*part);
@@ -445,7 +448,7 @@ void TBoss4Type2::apply_packed_state(u32 code) {
     target_bits = code >> 20;
     target_player = target_bits & 0xF;
     if (((code >> 20) & 0xF) == 0xF) {
-        target_player = 0xFFFF;
+        target_player = NO_ENTITY_ID;
     }
     calc_grid_target_position();
     next_action = code & 0xF;
@@ -512,10 +515,10 @@ void TBoss4Type2::find_target_pos(Vec *out) {
         return;
     }
     s = 200.625f * random_ratio();
-    a1 = (s32)((10430.38043493439) * atan2_float(-position.x, -position.z));
+    a1 = (s32)(RADIANS_TO_ANGLE * atan2_float(-position.x, -position.z));
     b = (s32)(49152.0f * random_ratio());
     ang = b + a1;
-    ang -= 0x6000;
+    ang -= ANGLE_DEGREES(135);
     out->x = s * sin_table_lookup(ang);
     out->y = 0.0f;
     out->z = s * cos_table_lookup(ang);
@@ -554,7 +557,7 @@ void TBoss4Type2::choose_next_action() {
     s32 r;
     u16 id;
     id = TBoss4Type3::pick_random_target_player();
-    if (hp <= half_hp && id != 0xFFFF) {
+    if (hp <= half_hp && id != NO_ENTITY_ID) {
         r = pick_weighted_random(4, boss4_type2_next_action_weights_a, boss4_type2_next_actions_a);
     } else {
         r = pick_weighted_random(3, boss4_type2_next_action_weights_b, boss4_type2_next_actions_b);
@@ -594,8 +597,8 @@ void TBoss4Type2::choose_action_after_move() {
         if (lo < 9) {
             lo = 9;
         }
-        if (hi > 0xC) {
-            hi = 0xC;
+        if (hi > 12) {
+            hi = 12;
         }
         send_random_action(lo, hi);
         return;
@@ -606,7 +609,7 @@ void TBoss4Type2::choose_action_after_move() {
 void TBoss4Type2::apply_resta_heal() {
     s16 power = stat_block->stats.mst;
     drain_player_hp(target_player, (power / 5) + (s32)TTecResta::calc_heal_amount(
-        dispatch_shared_handler_a(0x37)->values.integers[1]));
+        dispatch_shared_handler_a(55)->values.integers[1]));
 }
 
 void TBoss4Type2::spawn_bishi_around_players() {
@@ -620,7 +623,7 @@ void TBoss4Type2::spawn_bishi_around_players() {
     for (i = 0; i < registered_player_count; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (pl != 0 && is_player_in_boss_area(pl->get_entity_id())) {
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < ARRAY_COUNT(bishi_spawn_offset_table); j++) {
                 if (owner->alloc_child_ids(&b.entry.enemy_index, &b.entry.id) != 0) {
                     VecCopy(&b.entry.position, &pl->position);
                     b.entry.position.x += bishi_spawn_offset_table[j].x;
@@ -651,7 +654,7 @@ void TBoss4Type2::spawn_afterimages() {
 
 void TBoss4Type2::appear_enter() {
     beam_ratio = 0.0f;
-    action_timer = 0x3C;
+    action_timer = 60;
 }
 
 void TBoss4Type2::appear_idle() {
@@ -714,7 +717,7 @@ void TBoss4Type2::move_update() {
         diff = angle_diff_s16(base_angle, target_angle);
         if (!(action_timer & 3)) {
             ratio = turn_ratio;
-            if (ratio > 0.05f && ratio < 0.95f && (diff <= -0x4000 || diff >= 0x4000)) {
+            if (ratio > 0.05f && ratio < 0.95f && (diff <= -ANGLE_DEGREES(90) || diff >= ANGLE_DEGREES(90))) {
                 spawn_afterimages();
             }
         }
@@ -726,17 +729,17 @@ void TBoss4Type2::move_update() {
 
 void TBoss4Type2::jisin_enter() {
     beam_ratio = 0.0f;
-    action_timer = 0x4B;
+    action_timer = 75;
 }
 
 void TBoss4Type2::jisin_idle() {  }
 
 void TBoss4Type2::jisin_update() {
-    if (action_timer == 0x1E) {
+    if (action_timer == 30) {
         TCameraCtrl::set_shake_preset(1);
         create_jisin(this, angle);
     }
-    if (action_timer <= 0x1E) {
+    if (action_timer <= 30) {
         play_persistent_sound(0x4003AD16, this, &position, 0, 1);
     }
     if (--action_timer < 0) {
@@ -758,12 +761,12 @@ void TBoss4Type2::beam_enter() {
     } else {
         normalize_vector(&beam_dir);
     }
-    side = (s32)((10430.38043493439) * atan2_float(beam_dir.x, beam_dir.z));
+    side = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_dir.x, beam_dir.z));
     heading = side;
     if (action - 6 == 0) {
-        side = heading + 0x4000;
+        side = heading + ANGLE_DEGREES(90);
     } else {
-        side = 0x4000;
+        side = ANGLE_DEGREES(90);
         side = heading - side;
     }
     beam_side.x = sin_table_lookup(side);
@@ -774,7 +777,7 @@ void TBoss4Type2::beam_enter() {
     normalize_vector(&beam_pos);
     beam_pos.x *= 280.0f;
     beam_pos.z *= 280.0f;
-    action_timer = 0x96;
+    action_timer = 150;
 }
 
 void TBoss4Type2::beam_idle() {  }
@@ -789,7 +792,7 @@ void TBoss4Type2::beam_update() {
     s32 b;
     TParticleCtrl *effect;
     f32 t;
-    if (action_timer == 0x4B) {
+    if (action_timer == 75) {
         set_attack_pattern_by_index(boss4_type2_attack_pattern_table[idx]);
     }
     if (anim == 6 || anim == 7) {
@@ -800,7 +803,7 @@ void TBoss4Type2::beam_update() {
                 parts[2] = 0;
             }
         } else if (t >= 8.0f && parts[2] == 0) {
-            if ((parts[2] = create_particle_emitter(&v, 0xF7)) != 0) {
+            if ((parts[2] = create_particle_emitter(&v, 247)) != 0) {
                 parts[2]->set_flags(0x40);
             }
         }
@@ -808,33 +811,33 @@ void TBoss4Type2::beam_update() {
             play_persistent_sound(0x4003B512, this, &position, 0, 1);
         }
     }
-    if (action_timer == 0x26) {
-        effect = spawn_particle_effect(&v, 0xFD);
+    if (action_timer == 38) {
+        effect = spawn_particle_effect(&v, 253);
         if (effect != 0) {
             effect->set_flags(0x40);
         }
         play_sound_effect(0x4003A813, &position, 0, 1);
-        start_pad_rumble_all(0xC0, 0xF);
+        start_pad_rumble_all(0xC0, 15);
     }
-    if (action_timer <= 0x26 && action_timer >= 4 && !(action_timer & 1)) {
+    if (action_timer <= 38 && action_timer >= 4 && !(action_timer & 1)) {
         VecCopy(&p, &beam_pos);
         p.x += 20.0f * beam_side.x;
         p.z += 20.0f * beam_side.z;
         if (idx == 0) {
-            TTecRaBarta::create(this, &p, &p, ((TBoss4Type2Params *)dispatch_shared_handler_a(0x36))->rabarta_level);
+            TTecRaBarta::create(this, &p, &p, ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rabarta_level);
         } else {
-            const TBoss4Type2Params *params = reinterpret_cast<const TBoss4Type2Params *>(dispatch_shared_handler_a(0x36));
+            const TBoss4Type2Params *params = reinterpret_cast<const TBoss4Type2Params *>(dispatch_shared_handler_a(54));
             TTecRaFoie::create(this, &p, &p, params->rafoie_level);
         }
-        add_radar_scaled_marker(&p, -0x5DB4, 1, 1, 2.5f);
+        add_radar_scaled_marker(&p, RADAR_ENEMY_COLOR, 1, 1, 2.5f);
         beam_side.x *= -1.0f;
         beam_side.z *= -1.0f;
         if (vector_length(&beam_pos) > 280.0f) {
             normalize_vector(&beam_pos);
             beam_pos.x *= 280.0f;
             beam_pos.z *= 280.0f;
-            a = (s32)((10430.38043493439) * atan2_float(beam_pos.x, beam_pos.z));
-            b = (s32)((10430.38043493439) * atan2_float(beam_dir.x, beam_dir.z));
+            a = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_pos.x, beam_pos.z));
+            b = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_dir.x, beam_dir.z));
             b += angle_diff_s16(b, a);
             beam_dir.x = -sin_table_lookup(b);
             beam_dir.z = -cos_table_lookup(b);
@@ -842,9 +845,9 @@ void TBoss4Type2::beam_update() {
         beam_pos.x = 50.0f * beam_dir.x + beam_pos.x;
         beam_pos.z = 50.0f * beam_dir.z + beam_pos.z;
     }
-    if (action_timer > 0x87) {
-        beam_ratio = (f32)(0x96 - action_timer) / 15.0f;
-    } else if (action_timer >= 0x11) {
+    if (action_timer > 135) {
+        beam_ratio = (f32)(150 - action_timer) / 15.0f;
+    } else if (action_timer >= 17) {
         beam_ratio = 1.0f;
     } else if (action_timer > 2) {
         beam_ratio = (f32)(action_timer - 2) / 15.0f;
@@ -864,7 +867,7 @@ void TBoss4Type2::beam_update() {
 void TBoss4Type2::tenchu_enter() {
     beam_ratio = 0.0f;
     pick_tenchu_furu_spots();
-    action_timer = 0x96;
+    action_timer = 150;
 }
 
 void TBoss4Type2::tenchu_idle() {  }
@@ -892,12 +895,12 @@ void TBoss4Type2::tenchu_update() {
             }
         } else if (frame >= 15.0f) {
             if (parts[3] == 0) {
-                if ((parts[3] = create_particle_emitter(&left, 0x142)) != 0) {
+                if ((parts[3] = create_particle_emitter(&left, 322)) != 0) {
                     parts[3]->set_flags(0x40);
                 }
             }
             if (parts[5] == 0) {
-                if ((parts[5] = create_particle_emitter(&right, 0x142)) != 0) {
+                if ((parts[5] = create_particle_emitter(&right, 322)) != 0) {
                     parts[5]->set_flags(0x40);
                 }
             }
@@ -930,23 +933,23 @@ void TBoss4Type2::tenchu_update() {
             }
         } else if (frame >= 2.0f) {
             if (parts[3] == 0) {
-                if ((parts[3] = create_particle_emitter(&left, 0x13A)) != 0) {
+                if ((parts[3] = create_particle_emitter(&left, 314)) != 0) {
                     parts[3]->set_flags(0x40);
                 }
                 play_sound_effect(0x40039717, &position, 0, 1);
             }
             if (parts[4] == 0) {
-                if ((parts[4] = create_particle_emitter(&left, 0x13B)) != 0) {
+                if ((parts[4] = create_particle_emitter(&left, 315)) != 0) {
                     parts[4]->set_flags(0x40);
                 }
             }
             if (parts[5] == 0) {
-                if ((parts[5] = create_particle_emitter(&right, 0x13A)) != 0) {
+                if ((parts[5] = create_particle_emitter(&right, 314)) != 0) {
                     parts[5]->set_flags(0x40);
                 }
             }
             if (parts[6] == 0) {
-                if ((parts[6] = create_particle_emitter(&right, 0x13B)) != 0) {
+                if ((parts[6] = create_particle_emitter(&right, 315)) != 0) {
                     parts[6]->set_flags(0x40);
                 }
             }
@@ -974,22 +977,22 @@ void TBoss4Type2::tenchu_update() {
 
 void TBoss4Type2::md_stop1_enter() {
     beam_ratio = 0.0f;
-    action_timer = 0x4B;
+    action_timer = 75;
 }
 
 void TBoss4Type2::md_stop2_enter() {
     beam_ratio = 0.0f;
-    action_timer = 0x96;
+    action_timer = 150;
 }
 
 void TBoss4Type2::md_stop3_enter() {
     beam_ratio = 0.0f;
-    action_timer = 0xE1;
+    action_timer = 225;
 }
 
 void TBoss4Type2::md_stop4_enter() {
     beam_ratio = 0.0f;
-    action_timer = 0x12C;
+    action_timer = 300;
 }
 
 void TBoss4Type2::md_stop_idle() {
@@ -1011,7 +1014,7 @@ void TBoss4Type2::md_stop_update() {
 void TBoss4Type2::md_recover_enter() {
     beam_ratio = 0.0f;
     play_sound_effect(0x40039E21, &position, 0, 1);
-    action_timer = 0x96;
+    action_timer = 150;
 }
 
 void TBoss4Type2::md_recover_idle() {  }
@@ -1027,21 +1030,21 @@ void TBoss4Type2::md_recover_update() {
             parts[7] = 0;
         }
     } else if (parts[7] == 0) {
-        if ((parts[7] = create_particle_emitter(&node_positions[2], 0x143)) != 0) {
+        if ((parts[7] = create_particle_emitter(&node_positions[2], 323)) != 0) {
             parts[7]->set_flags(0x40);
         }
     }
-    if (action_timer == 0x46) {
-        effect = spawn_particle_effect(&node_positions[2], 0x13E);
+    if (action_timer == 70) {
+        effect = spawn_particle_effect(&node_positions[2], 318);
         if (effect != 0) {
             effect->set_flags(0x40);
         }
-        if (target_player != 0xFFFF) {
+        if (target_player != NO_ENTITY_ID) {
             player = get_player_by_client_id(target_player);
             if (player != 0) {
                 VecCopy(&pos, player->get_position_ptr());
                 pos.y += 10.0f;
-                effect = spawn_particle_effect(&pos, 0x38);
+                effect = spawn_particle_effect(&pos, 56);
                 if (effect != 0) {
                     effect->set_flags(0x40);
                 }

@@ -20,7 +20,7 @@ void TItemWeaponSambaMaracas::draw_held_model() {
 TItemWeaponSambaMaracas::~TItemWeaponSambaMaracas() {}
 
 TItemWeaponSambaMaracas::TItemWeaponSambaMaracas(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(515);
+    set_weapon_flags(0x203);
     shot_callback = spawn_shoot_particle_9f;
     shot_speed = 11.0f;
 }

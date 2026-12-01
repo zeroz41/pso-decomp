@@ -56,6 +56,8 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma defer_codegen on
 extern "C" {
@@ -122,14 +124,14 @@ BmlResourceDescriptor ene_berura_bml_descriptor = {
 const char *re7_berura_name = "TObjEneRe7Berura";
 
 TObjMotionAction re7_berura_animation_definitions[8] = {
-    {1, 0, 6, 0.8f, 0},
-    {1, 0, 7, 0.8f, 0},
-    {3, 0, 0, 0.8f, 0},
-    {2, 0, 3, 0.8f, 0},
-    {2, 0, 5, 0.8f, 0},
-    {1, 0, 4, 0.8f, 0},
-    {3, 0, 1, 0.8f, 0},
-    {3, 0, 2, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 6, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 7, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.8f, 0},
+    {MOTION_MODE_CHAIN, 0, 3, 0.8f, 0},
+    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0},
+    {MOTION_MODE_LOOP, 0, 4, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 1, 0.8f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 0.8f, 0},
 };
 
 const NpcAnimationBinding ene_re7_berura_attack_def = { NULL, re7_berura_animation_definitions, 0, 1, 9 };
@@ -175,14 +177,14 @@ void TObjEneRe7Berura::load_static_resources() {
     re7_berura_demo_flag = 0;
     re7_berura_demo_target = 0;
     m = r->models->model;
-    buf = new u8[0x660];
+    buf = new u8[1632];
     re7_berura_static_buffer = buf;
     re7_berura_detached_part_states[0].node_matrices = reinterpret_cast<GC_Mtx *>(buf);
     re7_berura_detached_part_states[1].node_matrices = reinterpret_cast<GC_Mtx *>(buf) + 17;
-    re7_berura_detached_part_states[0].first_node = 0x21;
-    re7_berura_detached_part_states[0].last_node = 0x31;
-    re7_berura_detached_part_states[1].first_node = 0x38;
-    re7_berura_detached_part_states[1].last_node = 0x48;
+    re7_berura_detached_part_states[0].first_node = 33;
+    re7_berura_detached_part_states[0].last_node = 49;
+    re7_berura_detached_part_states[1].first_node = 56;
+    re7_berura_detached_part_states[1].last_node = 72;
     re7_berura_detached_part_states[0].action = 3;
     re7_berura_detached_part_states[0].emit_end_frame = 20.0f;
     re7_berura_detached_part_states[0].launch_frame = 30.0f;
@@ -217,11 +219,11 @@ void TObjEneRe7Berura::load_static_resources() {
     belra_uv_animation_buffer = new StripBufferPair(re7_berura_shared_resource->models->model, 2);
     SampledMotionPoints *sampled = new SampledMotionPoints(4, 14.0f, 17.0f, 0.8f);
     belra_trail_buffer = sampled;
-    pair[0] = 0x2E;
-    pair[1] = 0x2E;
-    pair[2] = 0x45;
-    pair[3] = 0x45;
-    for (i = 0; i < 4; i++) {
+    pair[0] = 46;
+    pair[1] = 46;
+    pair[2] = 69;
+    pair[3] = 69;
+    for (i = 0; i < ARRAY_COUNT(vecs); i++) {
         vecs[i].x = 0.0f;
         vecs[i].y = 0.0f;
         vecs[i].z = 0.0f;
@@ -295,10 +297,10 @@ void TObjEneRe7Berura::init_enemy() {
         re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
     set_state_8();
     movementParameters = &berura_init_params;
-    initialize_enemy_state(0x25);
+    initialize_enemy_state(37);
     wall_reach = 10.0f;
-    enemy_init_acquire_period(0x3C);
-    enemy_init_validate_period(0x3C);
+    enemy_init_acquire_period(60);
+    enemy_init_validate_period(60);
     status_flags = 0;
     node2_color = -1;
     node1_color = 0xFF000000;
@@ -310,7 +312,7 @@ void TObjEneRe7Berura::init_enemy() {
     punch = spawn_punch();
     arm_fade.reset_color();
     if (TObjEneDD::check_v2_mode()) {
-        arm_fade.set_rate_from_divisor(0xA);
+        arm_fade.set_rate_from_divisor(10);
     }
     for (i = 0; i < 2; i++) {
         arm_flags[i] = 0;
@@ -319,7 +321,7 @@ void TObjEneRe7Berura::init_enemy() {
     }
     attack_trails[0] = TAttackTraceStrip::create(0xFF00FF00, 0xA0703030);
     attack_trails[1] = TAttackTraceStrip::create(0xFF00FF00, 0xA0703030);
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < ARRAY_COUNT(camera_fades); j++) {
         camera_fades[j].activate_and_dispatch();
     }
     turn_limit = 0;
@@ -382,8 +384,8 @@ void TObjEneRe7Berura::run_hit_reaction() {
         clear_attack_receipts();
         return;
     }
-    if ((s16) mode != 0xA) {
-        transition_enemy_state(0xA);
+    if ((s16) mode != 10) {
+        transition_enemy_state(10);
     }
 }
 
@@ -415,8 +417,8 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     f32 d;
     f32 best;
     best = 0.0f;
-    id = 0xFFFF;
-    limit = cos_table_lookup(0xAAA);
+    id = NO_ENTITY_ID;
+    limit = cos_table_lookup(ANGLE_DEGREES(15));
     s = sin_table_lookup(rotation.y);
     c = cos_table_lookup(rotation.y);
     n = TLobby::get_game_mode();
@@ -435,7 +437,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
             }
         }
     }
-    if (id != 0xFFFF) {
+    if (id != NO_ENTITY_ID) {
         enemy_set_target_id(id);
         return 1;
     }
@@ -526,7 +528,7 @@ void TObjEneRe7Berura::draw_arm(s32 arm) {
 }
 
 s32 TObjEneRe7Berura::get_turn_limit() {
-    return this->dizzy_level << 0xF;
+    return this->dizzy_level << 15;
 }
 
 void TObjEneRe7Berura::reset_turn_total() {
@@ -580,7 +582,7 @@ s32 TObjEneRe7Berura::is_over_limit() {
 }
 
 s32 TObjEneRe7Berura::get_dizzy_duration() {
-    return dizzy_level * 0x96;
+    return dizzy_level * 150;
 }
 
 void TObjEneRe7Berura::clear_arm_flying() {
@@ -736,7 +738,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
         case 1:
             fade_bits = counter;
             if (!(fade_bits & 1)) {
-                alpha = node2_color >> 0x18U;
+                alpha = node2_color >> 24U;
                 alpha += 0x20;
                 if (alpha >= 0xFF) {
                     counter = fade_bits | 1;
@@ -747,20 +749,20 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
             if (!(counter & 2)) {
                 accum += 0.5f;
                 texture_scroll_speed = floor_to_float(accum);
-                if (texture_scroll_speed >= 0xC) {
+                if (texture_scroll_speed >= 12) {
                     counter = counter | 2;
-                    texture_scroll_speed = 0xC;
+                    texture_scroll_speed = 12;
                 }
             }
             fade_bits_2 = counter;
             if (!(fade_bits_2 & 4)) {
                 grey = node1_color & 0xFF;
-                grey += 0x20;
+                grey += 32;
                 if (grey >= 0xFF) {
                     counter = fade_bits_2 | 4;
                     grey = 0xFF;
                 }
-                node1_color = grey | ((grey << 0x10) | 0xFF000000 | (grey << 8));
+                node1_color = grey | ((grey << 16) | 0xFF000000 | (grey << 8));
             }
             play_persistent_sound(remap_sound_for_area(0x4003C61E), this, &position, 0, 0);
             play_effect_if_v2(-0x100);
@@ -771,7 +773,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
         break;
     case 5:
         node2_color = -1;
-        texture_scroll_speed = 0xC;
+        texture_scroll_speed = 12;
         clear_intangible();
         break;
     }
@@ -836,7 +838,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
                 step = 2;
             } else {
                 counter = counter + 1;
-                if (counter > 0x3C) {
+                if (counter > 60) {
                     counter = 0;
                     step = 1;
                     body_fade.reset_color();
@@ -987,7 +989,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
             ok = 1;
             for (s32 i = 0; i < 2; i++) {
                 if (hand_emitters[i] == 0) {
-                    hand_emitters[i] = create_particle_emitter(&body_center, 0xDC);
+                    hand_emitters[i] = create_particle_emitter(&body_center, 220);
                     if (hand_emitters[i] != 0) {
                         hand_emitters[i]->enable();
                     } else {
@@ -1131,7 +1133,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
                 attack_trails[0]->add_segment(&trail_points[0], &trail_points[1]);
                 attack_trails[1]->add_segment(&trail_points[2], &trail_points[3]);
             }
-            if (get_flag_b4() != 0) {
+            if (test_motion_held()) {
                 step = 2;
                 counter = 0;
                 requested_action = 0;
@@ -1139,7 +1141,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             break;
         case 2:
             counter = counter + 1;
-            if (counter >= 0x32) {
+            if (counter >= 50) {
                 step = 0;
                 requested_action = 1;
             }
@@ -1200,7 +1202,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         status_flags &= ~4;
         dizzy_level = dizzy_level + 1;
         node1_color = -1;
-        texture_scroll_speed = 0xC;
+        texture_scroll_speed = 12;
         reset_turn_total();
         break;
     }
@@ -1252,7 +1254,7 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
         set_active();
         break;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             transition_enemy_state(next_mode);
         }
         break;
@@ -1311,34 +1313,34 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
 
 void TObjEneRe7Berura::demo_frame_callback(NJS_OBJECT *) {
     switch (re7_berura_demo_state) {
-    case 0x2:
+    case 2:
         berura_node_saved_render_flags = model_render_flags;
         model_render_flags &= 0xFFFF7FFF;
         break;
-    case 0x3:
+    case 3:
         model_render_flags = berura_node_saved_render_flags;
         break;
-    case 0x4C:
-    case 0x50:
+    case 76:
+    case 80:
         forward_transform_to_view(re7_berura_demo_camera_ptr, re7_berura_demo_camera_ptr);
         re7_berura_demo_camera_ptr++;
         break;
-    case 0x21:
+    case 33:
         if (berura_demo_flag != 0) {
             re7_berura_demo_target->set_flags_and_apply_damage_color();
         }
         break;
-    case 0x38:
+    case 56:
         if (re7_berura_demo_flag != 0) {
             re7_berura_demo_target->set_flags_and_apply_damage_color();
         }
         break;
-    case 0x32:
+    case 50:
         if (berura_demo_flag != 0) {
             re7_berura_demo_target->clear_flag_and_notify();
         }
         break;
-    case 0x49:
+    case 73:
         if (re7_berura_demo_flag != 0) {
             re7_berura_demo_target->clear_flag_and_notify();
         }
@@ -1387,7 +1389,7 @@ void TObjEneRe7Berura::render() {
         visible = 0;
     }
     if (visible != 0) {
-        if (mode != 0xB) {
+        if (mode != 11) {
             Vec v = berura_shadow_scale;
             draw_ground_shadow(&v, 0);
         }
@@ -1504,7 +1506,7 @@ void TObjEneRe7Berura::render_demo() {
 
     get_target_info();
     if (update_object_view_visibility(400.0f, 15.0f) != 0) {
-        if (mode != 0xB) {
+        if (mode != 11) {
             Vec v = { 2.0f, 1.0f, 2.0f };
             draw_ground_shadow(&v, 0);
         }

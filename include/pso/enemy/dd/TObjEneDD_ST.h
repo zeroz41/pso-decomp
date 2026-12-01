@@ -40,7 +40,7 @@ public:
     CsnHit *enemy_turn_and_move_xz_slide(s32 max_step, f32 distance);
     CsnHit *enemy_turn_and_move_xz_clamped(s32 max_step, f32 distance);
 
-    u16 target_id;                // 0xFFFF: no target
+    u16 target_id;                // NO_ENTITY_ID: no target
     u8 pad_38E[0x2];
     TObjChara *current_target;    // the entity target_id names
     Vec destination;              // set_target_destination's point

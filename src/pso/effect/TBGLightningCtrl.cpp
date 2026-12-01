@@ -19,6 +19,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TBGLightning::class_name = "TBGLightning";
 const char *TBGLightningCtrl::class_name = "TBGLightningCtrl";
@@ -27,7 +28,7 @@ NJS_TEXLIST *bg_lightning_texture_handle;
 
 TBGLightning::TBGLightning(TObject *parent, Vec *pos, f32 size) : TObject(parent) {
     m_name = class_name;
-    bolt_set = (s8)(2.0f * (3.0517578e-05f * (f32)rand()));
+    bolt_set = (s8)(2.0f * ((1.0f / 32768.0f) * (f32)rand()));
     frame = 0;
     VecCopy(&position, pos);
     this->size = size;
@@ -49,7 +50,7 @@ void TBGLightning::render() {
     Vec dir;
     s32 angle;
     if (TMainTask::get_render_pass() != 0) {
-        angle = camera_ctrl_instance->yaw + 0x4000;
+        angle = camera_ctrl_instance->yaw + ANGLE_DEGREES(90);
         dir.x = sin_table_lookup(angle);
         dir.y = -1.0f;
         dir.z = cos_table_lookup(angle);
@@ -181,8 +182,8 @@ TBGLightningCtrl::~TBGLightningCtrl() {}
 
 void TBGLightningCtrl::run_task() {
     if (strike_timer-- <= 0) {
-        spawn_lightning_at_angle((s32)(65536.0f * (3.0517578e-05f * (f32)rand())));
-        strike_timer = (s32)((f32)set_params[1] * (3.0517578e-05f * (f32)rand()) + (f32)set_params[0]);
+        spawn_lightning_at_angle((s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        strike_timer = (s32)((f32)set_params[1] * ((1.0f / 32768.0f) * (f32)rand()) + (f32)set_params[0]);
     }
 }
 
@@ -194,7 +195,7 @@ void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     pos.x = scale.x * sin_table_lookup(angle);
     pos.y = scale.y;
     pos.z = scale.x * cos_table_lookup(angle);
-    TBGLightning::create(this, &pos, scale.z * (0.3f * (3.0517578e-05f * (f32)rand()) + 1.0f));
+    TBGLightning::create(this, &pos, scale.z * (0.3f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f));
 }
 
 void bind_lightning_texture(void) { set_texture_list(bg_lightning_texture_handle); }

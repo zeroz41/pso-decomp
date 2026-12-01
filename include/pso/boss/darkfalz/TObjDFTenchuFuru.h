@@ -16,7 +16,7 @@ class TObjDFTenchuFuru : public TObject {
 public:
     Vec pos;               // starts 300 above the spawn point, falls 60 a frame
     s32 timer;             // frames left before it destroys itself
-    TParticleCtrl *effect; // create_particle_emitter(&pos, 0x134)
+    TParticleCtrl *effect; // create_particle_emitter(&pos, 308)
 public:
     TObjDFTenchuFuru(TObject *parent, const Vec *position);
     virtual ~TObjDFTenchuFuru();

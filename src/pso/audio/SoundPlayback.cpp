@@ -15,7 +15,7 @@
 
 int get_music_base_gain(void) {  return music_stream_base_gain; }
 void update_voice_stream_mix(AdxtPlayer *tracks) {
-    sound_control_state.set_stream_mix(tracks, get_sound_voice_volume_adjustment() + 0x55, 0x40, 0x40, 0);
+    sound_control_state.set_stream_mix(tracks, get_sound_voice_volume_adjustment() + 85, 64, 64, 0);
 }
 
 
@@ -34,7 +34,7 @@ void set_sound_request_position(s32 slot, const Vec *position) { set_sound_voice
 s32 is_special_sound_id(u32 x) {
     s32 lo = x & 0xffff;
     s32 hi = x >> 16;
-    if (hi == 2 && (lo == 0x27 || lo == 0x2f)) {
+    if (hi == 2 && (lo == 39 || lo == 47)) {
         return 1;
     }
     return 0;
@@ -122,7 +122,7 @@ s32 normalize_sound_request(u32 id, const void *actor, const Vec *position, s32 
     } else {
         r = v < 0 ? v : 0;
     }
-    if (!((id >> 0xFU) & 1)) {
+    if (!((id >> 15U) & 1)) {
         flags |= 8;
     }
     if (!(id & 0x40000000)) {
@@ -166,7 +166,7 @@ s32 play_packed_sound_once(u32 id, const Vec *position, s32 offset, s32 options)
     } else {
         r = v < 0 ? v : 0;
     }
-    if (!((id >> 0xFU) & 1)) {
+    if (!((id >> 15U) & 1)) {
         flags |= 8;
     }
     if (!(id & 0x40000000)) {

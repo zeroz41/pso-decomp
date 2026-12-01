@@ -2,6 +2,7 @@
 #include "pso/item/TItemReverseTech.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/system/ControllerInput.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -26,7 +27,7 @@ void TItemReverseTechCtrl::run_task() {
     if (letter != -1) {
         progress = key_progress;
         code = reverse_tech_codes;
-        for (i = 0; i != 3; i++, progress++, code++) {
+        for (i = 0; i != ARRAY_COUNT(reverse_tech_codes); i++, progress++, code++) {
             if (letter == code->keys[*progress]) {
                 *progress = *progress + 1;
             } else {

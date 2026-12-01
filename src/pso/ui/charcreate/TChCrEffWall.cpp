@@ -8,6 +8,7 @@
 #include "pso/math/TMath.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/ScreenSpriteDraw.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TChCrEffWall::name = "TChCrEffWall";
 extern const vec2f creation_effwall_sprite_position_table[6] = {
@@ -33,7 +34,7 @@ void TChCrEffWall::render() {
     ColorLineList args;
     s32 i;
     set_depth_buffer_settings_1();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(creation_effwall_sprite_position_table); i++) {
         draw_default_sprite(i + 10, &creation_effwall_sprite_position_table[i], -9935.0f);
     }
     for (i = 0; i < 2; i++) {

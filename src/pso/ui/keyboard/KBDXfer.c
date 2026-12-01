@@ -8,6 +8,7 @@
 #include <dolphin/os/OSTime.h>
 #include <dolphin/si.h>
 #include "pso/ui/keyboard/KeyboardDeviceDriver.h"
+#include "pso/system/ArrayCount.h"
 
 KeyboardChannelState keyboard_pad_state_table[4];
 s32 keyboard_polling_disabled;
@@ -18,15 +19,15 @@ static OSResetFunctionInfo keyboard_reset_func_info = {
 
 void init_pad_states(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_pad_state_table); i++) {
         KeyboardChannelState *state = &keyboard_pad_state_table[i];
         state->delay_words.lo = 0;
         state->delay_words.hi = 0;
         state->type = 0;
         state->layout = 0;
         state->err = 0;
-        memset(state->cur, 0, 4);
-        memset(state->prev, 0, 4);
+        memset(state->cur, 0, sizeof(state->cur));
+        memset(state->prev, 0, sizeof(state->prev));
         OSInitThreadQueue(&state->queue);
     }
     SIRefreshSamplingRate();
@@ -217,7 +218,7 @@ s32 start_get_type_async(s32 chan, s32 out_bytes, s32 in_bytes, KeyboardTypeCall
 
 void update_pressed_keys(KeyboardChannelState *state) {
     s32 n;
-    memcpy(state->prev, state->cur, 4);
+    memcpy(state->prev, state->cur, sizeof(state->prev));
     if (state->in[4] == 1 || state->in[4] == 2) {
         return;
     }
@@ -232,7 +233,7 @@ void update_pressed_keys(KeyboardChannelState *state) {
     if (state->in[6] != 0) {
         ((u8 *)state)[n++ + offsetof(KeyboardChannelState, cur)] = state->in[6];
     }
-    for (; n < 4; n++) {
+    for (; n < ARRAY_COUNT(state->cur); n++) {
         state->cur[n] = 0;
     }
 }
@@ -241,7 +242,7 @@ void update_pressed_keys(KeyboardChannelState *state) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 static inline s32 push_key_to_queue(KeyboardChannelState *state, u8 key) {
-    if (state->count < 32) {
+    if (state->count < ARRAY_COUNT(state->key_queue)) {
         state->key_queue[(state->head + state->count) & 31] = key;
         state->count++;
         return 1;
@@ -259,8 +260,8 @@ void update_key_events(s32 chan) {
     s32 i2;
     state = &keyboard_pad_state_table[chan];
     if (state->err == -1) {
-        memset(state->prev, 0, 4);
-        memset(state->cur, 0, 4);
+        memset(state->prev, 0, sizeof(state->prev));
+        memset(state->cur, 0, sizeof(state->cur));
     }
     if (state->err != 0) {
         return;
@@ -273,15 +274,15 @@ void update_key_events(s32 chan) {
     default:
         return;
     }
-    for (i = 0; i < 4 && state->count < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(state->prev) && state->count < ARRAY_COUNT(state->key_queue); i++) {
         key = state->prev[i];
         if (key != 0) {
-            for (j = 0; j < 4; j++) {
+            for (j = 0; j < ARRAY_COUNT(state->cur); j++) {
                 if (key == state->cur[j]) {
                     break;
                 }
             }
-            if (j == 4) {
+            if (j == ARRAY_COUNT(state->cur)) {
                 if (!push_key_to_queue(state, key | 0x80)) {
                     state->err = -4;
                     return;
@@ -289,15 +290,15 @@ void update_key_events(s32 chan) {
             }
         }
     }
-    for (i2 = 0; i2 < 4; i2++) {
+    for (i2 = 0; i2 < ARRAY_COUNT(state->cur); i2++) {
         key2 = state->cur[i2];
         if (key2 != 0) {
-            for (j2 = 0; j2 < 4; j2++) {
+            for (j2 = 0; j2 < ARRAY_COUNT(state->prev); j2++) {
                 if (key2 == state->prev[j2]) {
                     break;
                 }
             }
-            if (j2 == 4) {
+            if (j2 == ARRAY_COUNT(state->prev)) {
                 if (!push_key_to_queue(state, key2)) {
                     state->err = -4;
                     return;

@@ -17,6 +17,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXLighting.h>
 #undef PSO_SDK_COMPACT_MATH
+#include "pso/system/ArrayCount.h"
 
 // Defined at the end of the unit.
 extern PADStatus pad_status[4];
@@ -50,7 +51,7 @@ void read_pads() {
   u16 prev;
   memmove(prev_pad_status, pad_status, sizeof(prev_pad_status));
   PADRead(pad_status);
-  for (i = 0; i < 4; i++)
+  for (i = 0; i < ARRAY_COUNT(pad_status); i++)
   {
     pad = &pad_status[i];
     old = &prev_pad_status[i];
@@ -133,15 +134,15 @@ s16 scale_axis_value(s16 x) {
 }
 
 void clamp_pad_axes(PADStatus *pad) {
-    if (pad->stickX > 0x59) {
-        pad->stickX = 0x59;
-    } else if (pad->stickX < -0x59) {
-        pad->stickX = -0x59;
+    if (pad->stickX > 89) {
+        pad->stickX = 89;
+    } else if (pad->stickX < -89) {
+        pad->stickX = -89;
     }
-    if (pad->stickY > 0x59) {
-        pad->stickY = 0x59;
-    } else if (pad->stickY < -0x59) {
-        pad->stickY = -0x59;
+    if (pad->stickY > 89) {
+        pad->stickY = 89;
+    } else if (pad->stickY < -89) {
+        pad->stickY = -89;
     }
 }
 
@@ -152,7 +153,7 @@ void init_matrix_stack(void *buffer, s32 depth) {
     current_matrix = stack;
     matrix_stack_limit = stack + (depth - 1);
     PSMTXIdentity(identity_matrix == 0 ? *stack : identity_matrix);
-    move_data(matrix_stack_base, identity_matrix, 0x30);
+    move_data(matrix_stack_base, identity_matrix, 48);
 }
 
 void init_light_globals(s32, s32) {
@@ -176,9 +177,9 @@ void set_model_render_flags(u32 flags) {
 #pragma inline_depth(1)
 #pragma dont_inline off
 
-void set_chunk_material_override_pair(s32 first, s32 second) {
-    chunk_polygon_flags_and_mask = first;
-    chunk_polygon_flags_or_mask = second;
+void set_chunk_material_override_pair(s32 strip_flags_and_mask, s32 strip_flags_or_mask) {
+    chunk_polygon_flags_and_mask = strip_flags_and_mask;
+    chunk_polygon_flags_or_mask = strip_flags_or_mask;
 }
 
 inline f32 clampMaterialChannel(f32 value, f32 lower, f32 upper) {
@@ -188,10 +189,10 @@ inline f32 clampMaterialChannel(f32 value, f32 lower, f32 upper) {
 }
 
 void set_constant_material(const NJS_ARGB *color) {
-    model_material_color.a = clampMaterialChannel(color->a, (-1.0f), 1.0f);
-    model_material_color.r = clampMaterialChannel(color->r, (-1.0f), 1.0f);
-    model_material_color.g = clampMaterialChannel(color->g, (-1.0f), 1.0f);
-    model_material_color.b = clampMaterialChannel(color->b, (-1.0f), 1.0f);
+    model_material_color.a = clampMaterialChannel(color->a, -1.0f, 1.0f);
+    model_material_color.r = clampMaterialChannel(color->r, -1.0f, 1.0f);
+    model_material_color.g = clampMaterialChannel(color->g, -1.0f, 1.0f);
+    model_material_color.b = clampMaterialChannel(color->b, -1.0f, 1.0f);
 }
 
 PADStatus pad_status[4];

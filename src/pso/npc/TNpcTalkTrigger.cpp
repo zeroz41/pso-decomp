@@ -15,6 +15,7 @@
 #include "pso/player/TObjPlayerActions.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/AsyncFileRead.h"
+#include "pso/object/base/EntityId.h"
 
 CollisionBody npc_player_collision_body_part = {{0.0f, 5.0f, 0.0f}, 7.0f, 50.0f, 0, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f};
 
@@ -54,7 +55,7 @@ TNpcTalkTrigger::TNpcTalkTrigger(TObject *parent, ObjectSetData *set_data) : TOb
 TNpcTalkTrigger::~TNpcTalkTrigger() {
     unregister_object_by_id();
     free_collision_body_parts(this);
-    if (npc_slot != 0xFFFF) {
+    if (npc_slot != NO_ENTITY_ID) {
         TObjPlayer *player = get_player_by_client_id(npc_slot);
         if (player != NULL) {
             delete player;

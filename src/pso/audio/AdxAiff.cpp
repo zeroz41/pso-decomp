@@ -10,6 +10,9 @@
 #include "pso/system/RefCountedWorkBuffer.h"
 #include <string.h>
 #include "pso/audio/AiffHeader.h"
+#include "pso/system/FourCC.h"
+#include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 // The RIFF chunk ids parse_wav_header_info scans a WAVE header for.
 const char *wav_fmt_chunk_id = "fmt ";
@@ -83,7 +86,7 @@ s32 audio_stream_get_output_samples(AudioStreamInputState *st) {
 
 void process_audio_stream_inputs(void) {
     s32 i;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(audio_stream_input_pool); i++) {
         if ((s32)audio_stream_input_pool[i].in_use == 1) {
             process_audio_stream_input(&audio_stream_input_pool[i]);
         }
@@ -99,7 +102,7 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
     s = st->source;
     h = st->decoder;
     s->interface->get_chunk(s, 1, 0x1000, &b);
-    if (b.size < 0x10) {
+    if (b.size < 16) {
         s->interface->unget_chunk(s, 1, &b);
         return;
     }
@@ -113,7 +116,7 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
         st->stop_when_drained = 1;
     }
     if (h->get_format() == 2) {
-        memcpy(st->header, b.data, b.size < 0x40 ? b.size : 0x40);
+        memcpy(st->header, b.data, b.size < 64 ? b.size : 64);
     }
     if (h->get_format() == 10) {
         s->interface->unget_chunk(s, 1, &b);
@@ -140,7 +143,7 @@ inline void feed_audio_stream_decoder(AudioStreamInputState *st) {
         st->state = 3;
         return;
     }
-    s->interface->get_chunk(s, 1, 0x7FFFFFFF, &st->src_chunk);
+    s->interface->get_chunk(s, 1, S32_MAX, &st->src_chunk);
     // An ADX footer ends the stream before the next block is submitted.
     if (h->get_format() == 0 && st->src_chunk.size >= 2 && (u16)*(s16 *)st->src_chunk.data == 0x8001) {
         st->state = 3;
@@ -263,7 +266,7 @@ void audio_stream_start(AudioStreamInputState *st) {
     st->output_samples = 0;
     st->consumed_bytes = 0;
     st->decoded_samples = 0;
-    st->max_samples = 0x7FFFFFFF;
+    st->max_samples = S32_MAX;
     st->notify_samples = -1;
     st->notify_count = 0;
     st->notify_bytes = 0;
@@ -299,12 +302,12 @@ AudioStreamInputState *alloc_audio_stream_state(SjRingBuffer *source, s32 channe
     u8 *buffer;
     SjRingBuffer *ring = rings[0];
     s32 size;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(audio_stream_input_pool); i++) {
         if (audio_stream_input_pool[i].in_use == 0) {
             break;
         }
     }
-    if (i == 0x10) {
+    if (i == ARRAY_COUNT(audio_stream_input_pool)) {
         return NULL;
     }
     st = &audio_stream_input_pool[i];
@@ -325,7 +328,7 @@ AudioStreamInputState *alloc_audio_stream_state(SjRingBuffer *source, s32 channe
     st->output_samples = 0;
     st->consumed_bytes = 0;
     st->decoded_samples = 0;
-    st->max_samples = 0x7FFFFFFF;
+    st->max_samples = S32_MAX;
     st->notify_samples = -1;
     st->notify_count = 0;
     st->notify_bytes = 0;
@@ -508,7 +511,7 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 1;
-    memset(adxb->start_pos, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return n;
 }
 
@@ -762,7 +765,7 @@ s32 adxb_decode_header_aiff(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     } else {
         adxb->encoding = 0;
     }
-    memset(adxb->start_pos, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return len;
 }
 
@@ -803,10 +806,10 @@ u8 *adx_aiff_parse_header(u8 *hdr, s32 *rate, s32 *channels, s32 *bits, s32 *fra
     size = READ_LE32(hdr + 4);
     size = SWAP32(size);
     type = READ_LE32(hdr + 8);
-    if (id != 0x4D524F46) {
+    if (id != FOURCC_LE('F', 'O', 'R', 'M')) {
         return NULL;
     }
-    if (type != 0x46464941) {
+    if (type != FOURCC_LE('A', 'I', 'F', 'F')) {
         return NULL;
     }
     end = p + size - 4;
@@ -816,7 +819,7 @@ u8 *adx_aiff_parse_header(u8 *hdr, s32 *rate, s32 *channels, s32 *bits, s32 *fra
         size = SWAP32(size);
         p += 8;
         switch (id) {
-        case 0x4D4D4F43:
+        case FOURCC_LE('C', 'O', 'M', 'M'):
             if (have_comm != 0) {
                 break;
             }
@@ -840,7 +843,7 @@ u8 *adx_aiff_parse_header(u8 *hdr, s32 *rate, s32 *channels, s32 *bits, s32 *fra
                 return data;
             }
             break;
-        case 0x444E5353:
+        case FOURCC_LE('S', 'S', 'N', 'D'):
             if (have_ssnd != 0) {
                 break;
             }

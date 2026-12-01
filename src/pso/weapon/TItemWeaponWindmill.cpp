@@ -20,6 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/MatrixStack.h"
+#include "pso/math/AngleUnits.h"
 
 void TItemShootWindmill::render() {
     if (TItemShootModel::is_owner_alive() && ((uaddr) this->model != 0U) && ((uaddr) this->texture_list != 0U)) {
@@ -34,7 +35,7 @@ void TItemShootWindmill::render() {
 }
 
 void TItemShootWindmill::hook() {
-    this->rot.x = (this->rot.x + 0xCCC);
+    this->rot.x = (this->rot.x + ANGLE_DEGREES(18));
 }
 
 TItemShootWindmill::TItemShootWindmill(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
@@ -62,9 +63,9 @@ void TItemWeaponWindmill::activate_effect(s32) {
 void TItemWeaponWindmill::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         get_gun_point(&gun_point);
-        if (spin_speed > 0x1999) {
+        if (spin_speed > ANGLE_DEGREES(36)) {
             send_activate_effect(0);
-            TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)charge_ready_timer, 0x1E);
+            TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)charge_ready_timer, 30);
             charge_ready = 0;
             return;
         }
@@ -100,8 +101,8 @@ void TItemWeaponWindmill::update_idle() {
     s32 speed;
 
     speed = spin_speed;
-    if (speed > 0xCCC) {
-        spin_speed = speed - 0xB6;
+    if (speed > ANGLE_DEGREES(18)) {
+        spin_speed = speed - ANGLE_DEGREES(1);
     }
 }
 
@@ -111,8 +112,8 @@ void TItemWeaponWindmill::update_attack() {
     attack_frames++;
     if (!(attack_frames & 3)) {
         speed = spin_speed;
-        if (speed < 0x3333) {
-            spin_speed = speed + 0xB6;
+        if (speed < ANGLE_DEGREES(72)) {
+            spin_speed = speed + ANGLE_DEGREES(1);
         }
     }
 }
@@ -124,10 +125,10 @@ void TItemWeaponWindmill::update_weapon() {
 TItemWeaponWindmill::~TItemWeaponWindmill() {}
 
 TItemWeaponWindmill::TItemWeaponWindmill(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(35);
+    set_weapon_flags(0x23);
     shot_callback = create_shoot_model;
     rotation = 0;
-    spin_speed = 3276;
+    spin_speed = ANGLE_DEGREES(18);
     attack_frames = 0;
     charge_ready = 1;
 }

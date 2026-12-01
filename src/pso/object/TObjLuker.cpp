@@ -37,6 +37,8 @@
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 #pragma readonly_strings on
@@ -67,11 +69,11 @@ void TObjLuker::show_part(u16 part_index) {
 void TObjLuker::update_floor_name_windows() {
     s32 target = get_player_by_client_id(this->owner_id)->telepipe.state.floor;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0 && target > 0) {
             if (this->current_floor != target) {
                 s32 j;
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(windows); j++) {
                     ((TWindowMenu *)(windows[j]))->reset_entries();
                 }
                 this->current_floor = target;
@@ -85,7 +87,7 @@ void TObjLuker::update_floor_name_windows() {
 
 void TObjLuker::close_windows() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
             if (!(windows[i]->m_flags & 4)) {
                 play_sound_effect(0x53704, NULL, 0, 0);
@@ -99,12 +101,12 @@ void TObjLuker::close_windows() {
 void TObjLuker::open_destination_windows() {
     s32 target = get_player_by_client_id(this->owner_id)->telepipe.state.floor;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] == 0 && target > 0) {
             if (is_split_screen()) {
-                windows[i] = (TObject *)create_window_menu(get_window_layout_position(0x33), 1, i);
+                windows[i] = (TObject *)create_window_menu(get_window_layout_position(51), 1, i);
             } else {
-                windows[i] = (TObject *)create_window_menu_default(get_window_layout_position(0x33), 1);
+                windows[i] = (TObject *)create_window_menu_default(get_window_layout_position(51), 1);
             }
             if (windows[i] != 0) {
                 this->current_floor = target;
@@ -312,7 +314,7 @@ void TObjLuker::run_task() {
         close_windows();
         return;
     }
-    if (this->owner_id != 0xFFFF && p != NULL) {
+    if (this->owner_id != NO_ENTITY_ID && p != NULL) {
         if (p->telepipe.is_placed()) {
             this->warp_active = 1;
             if (this->effect_pending != 0 && this->effect == NULL) {
@@ -340,10 +342,10 @@ void TObjLuker::run_task() {
                     if (flag != 0) {
                         this->state = 1;
                         offset_point_toward_camera(&this->position, &effect_position, 10.0f);
-                        spawn_particle_effect(&effect_position, 0xB3);
+                        spawn_particle_effect(&effect_position, 179);
                         p = get_player_by_client_id(local_client_id);
                         if (p != NULL) {
-                            send_impose_hold(p, 0xA);
+                            send_impose_hold(p, 10);
                             play_sound_effect(0x40022D1A, &this->position, 0, 0);
                         }
                         TWindowCtrl::suppress_all_slots();
@@ -380,7 +382,7 @@ void TObjLuker::run_task() {
 
 TObjLuker::~TObjLuker() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
             ((TWindowBase *)windows[i])->close();
             windows[i] = 0;
@@ -393,12 +395,12 @@ TObjLuker::TObjLuker(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     m_name = luker_name;
     apply_object_set_data(set_data);
     state = 0;
-    partner_id = 0xFFFF;
+    partner_id = NO_ENTITY_ID;
     owner_id = set_params[0];
     if (owner_id > 4) {
-        owner_id = 0xFFFF;
+        owner_id = NO_ENTITY_ID;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(windows); i++) {
         windows[i] = 0;
     }
     effect_pending = 1;

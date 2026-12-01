@@ -53,6 +53,6 @@ TObjItemLight::TObjItemLight(TObject *parent, ObjectSetData *set_data) : TObjBas
     if (m_radius < 0.0f) {
         m_radius = 30.0f;
     }
-    m_particle = spawn_particle_effect_with_rotation(&position, &rotation, 0x1CA, 0x40);
+    m_particle = spawn_particle_effect_with_rotation(&position, &rotation, 458, 0x40);
 }
 

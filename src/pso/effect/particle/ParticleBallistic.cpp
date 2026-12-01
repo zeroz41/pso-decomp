@@ -42,6 +42,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixVector.h"
 #include "pso/render/model_render_state.h"
+#include "pso/math/AngleUnits.h"
 
 static const Vec ballistic_camera_yaw_axis = { 0.0f, 0.0f, -1.0f };
 static const Vec ballistic_camera_pitch_axis = { 0.0f, 0.0f, -1.0f };
@@ -115,7 +116,7 @@ void TParticleBallistic::run_task() {
     }
     p = param;
     if ((p->flags & 2) && origin.y > sprite.pos.y) {
-        step.y = p->bounce * (p->rise_range * (3.0517578e-05f * rand()) + p->rise_min);
+        step.y = p->bounce * (p->rise_range * ((1.0f / 32768.0f) * rand()) + p->rise_min);
     }
     step.x *= param->speed_decay;
     step.z *= param->speed_decay;
@@ -167,16 +168,16 @@ void TParticleBallistic::run_task() {
     sprite.color = col.color;
     p = param;
     if (0.0f == p->gravity && 0.0f == p->rise_min && 0.0f == p->speed_min) {
-        sprite.angle += (s32)(182.04445f * p->bounce);
+        sprite.angle += (s32)(DEGREES_TO_ANGLE * p->bounce);
     } else if (!(p->flags & 4)) {
         tilt = step.y * (p->tilt * step.x);
         if (fabs_float(tilt) > 20.0f) {
             tilt = 20.0f;
         }
         if (speed < 0.0f) {
-            sprite.angle += (s32)(182.04445f * tilt);
+            sprite.angle += (s32)(DEGREES_TO_ANGLE * tilt);
         } else {
-            sprite.angle -= (s32)(182.04445f * tilt);
+            sprite.angle -= (s32)(DEGREES_TO_ANGLE * tilt);
         }
     }
     frames = particle_sprites[sprite_index]->definition->uv_count;
@@ -243,7 +244,7 @@ void TParticleBallistic::render() {
         project_world_to_screen(NULL, &end, &end_screen.x);
         end_screen.x -= start_screen.x;
         end_screen.y -= start_screen.y;
-        sprite.angle = 10430.38043493439 * atan2_float(end_screen.y, end_screen.x);
+        sprite.angle = RADIANS_TO_ANGLE * atan2_float(end_screen.y, end_screen.x);
         sprite.scale_x = param->tilt * len;
         sprite.scale_y = param->ballistic_streak_height * len;
     } else if (param->flags & 0x40) {
@@ -388,12 +389,12 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angl
     rot_x = direction->x;
     rot_y = direction->y;
     rot_z = direction->z;
-    sprite.pos.x = (entry->spawn_spread.x * ((3.0517578e-05f * (f32)rand()) - 0.5f)) + position->x;
-    sprite.pos.z = (entry->spawn_spread.z * ((3.0517578e-05f * (f32)rand()) - 0.5f)) + position->z;
+    sprite.pos.x = (entry->spawn_spread.x * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f)) + position->x;
+    sprite.pos.z = (entry->spawn_spread.z * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f)) + position->z;
     if (entry->flags & 2) {
         sprite.pos.y = position->y + entry->spawn_spread.y;
     } else {
-        sprite.pos.y = (entry->spawn_spread.y * ((3.0517578e-05f * (f32)rand()) - 0.5f)) + position->y;
+        sprite.pos.y = (entry->spawn_spread.y * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f)) + position->y;
     }
     origin.x = position->x;
     origin.z = position->z;
@@ -402,24 +403,24 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angl
     } else {
         origin.y = position->y;
     }
-    size_x = (entry->size_range * (3.0517578e-05f * (f32)rand())) + entry->size_min;
+    size_x = (entry->size_range * ((1.0f / 32768.0f) * (f32)rand())) + entry->size_min;
     size_y = size_x;
-    life = (s32)(((f32)entry->life_range * (3.0517578e-05f * (f32)rand())) + (f32)entry->life_min);
+    life = (s32)(((f32)entry->life_range * ((1.0f / 32768.0f) * (f32)rand())) + (f32)entry->life_min);
     if (entry->flags & 1) {
         age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
         age_rate = 1.0f / (f32)life;
     }
-    step.x = (entry->speed_range * (3.0517578e-05f * (f32)rand())) + entry->speed_min;
-    step.y = (entry->rise_range * (3.0517578e-05f * (f32)rand())) + entry->rise_min;
+    step.x = (entry->speed_range * ((1.0f / 32768.0f) * (f32)rand())) + entry->speed_min;
+    step.y = (entry->rise_range * ((1.0f / 32768.0f) * (f32)rand())) + entry->rise_min;
     step.z = 0.0f;
-    rotate_vec_xz(&step, &step, (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand()))));
+    rotate_vec_xz(&step, &step, (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()))));
     if (0.0f == entry->gravity && 0.0f == entry->rise_min && 0.0f == entry->speed_min) {
         sprite.angle = 0;
         speed = 0.0f;
     } else {
-        sprite.angle = (s16)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
-        speed = (3.0517578e-05f * (f32)rand()) - 0.5f;
+        sprite.angle = (s16)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        speed = ((1.0f / 32768.0f) * (f32)rand()) - 0.5f;
     }
     if (flags & 0x2000) {
         request_indirect_effect(0x1F);
@@ -437,12 +438,12 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObj
     velocity.x = 0.0f;
     velocity.y = 0.0f;
     velocity.z = 0.0f;
-    sprite.pos.x = (src->spawn_spread.x * ((3.0517578e-05f * (f32)rand()) - 0.5f)) + at->x;
-    sprite.pos.z = (src->spawn_spread.z * ((3.0517578e-05f * (f32)rand()) - 0.5f)) + at->z;
+    sprite.pos.x = (src->spawn_spread.x * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f)) + at->x;
+    sprite.pos.z = (src->spawn_spread.z * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f)) + at->z;
     if (src->flags & 2) {
         sprite.pos.y = at->y + src->spawn_spread.y;
     } else {
-        sprite.pos.y = (src->spawn_spread.y * ((3.0517578e-05f * (f32)rand()) - 0.5f)) + at->y;
+        sprite.pos.y = (src->spawn_spread.y * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f)) + at->y;
     }
     origin.x = at->x;
     origin.z = at->z;
@@ -451,24 +452,24 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObj
     } else {
         origin.y = at->y;
     }
-    size_x = (src->size_range * (3.0517578e-05f * (f32)rand())) + src->size_min;
+    size_x = (src->size_range * ((1.0f / 32768.0f) * (f32)rand())) + src->size_min;
     size_y = size_x;
-    life = (s32)(((f32)src->life_range * (3.0517578e-05f * (f32)rand())) + (f32)src->life_min);
+    life = (s32)(((f32)src->life_range * ((1.0f / 32768.0f) * (f32)rand())) + (f32)src->life_min);
     if (src->flags & 1) {
         age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
         age_rate = 1.0f / (f32)life;
     }
-    step.x = (src->speed_range * (3.0517578e-05f * (f32)rand())) + src->speed_min;
-    step.y = (src->rise_range * (3.0517578e-05f * (f32)rand())) + src->rise_min;
+    step.x = (src->speed_range * ((1.0f / 32768.0f) * (f32)rand())) + src->speed_min;
+    step.y = (src->rise_range * ((1.0f / 32768.0f) * (f32)rand())) + src->rise_min;
     step.z = 0.0f;
-    rotate_vec_xz(&step, &step, (s32)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand()))));
+    rotate_vec_xz(&step, &step, (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()))));
     if (0.0f == src->gravity && 0.0f == src->rise_min && 0.0f == src->speed_min) {
         sprite.angle = 0;
         speed = 0.0f;
     } else {
-        sprite.angle = (s16)(182.04445f * (360.0f * (3.0517578e-05f * (f32)rand())));
-        speed = (3.0517578e-05f * (f32)rand()) - 0.5f;
+        sprite.angle = (s16)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        speed = ((1.0f / 32768.0f) * (f32)rand()) - 0.5f;
     }
     if (flags & 0x2000) {
         request_indirect_effect(0x1F);

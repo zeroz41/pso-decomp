@@ -31,7 +31,7 @@ void TAdStorySelectGC::render() {  }
 void TAdStorySelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (story_select_cursor != cursor->selection_index()) {
-        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(0x14, cursor->selection_index() + 1)));
+        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, cursor->selection_index() + 1)));
     }
     story_select_cursor = cursor->selection_index();
     switch (cursor->confirmation_result()) {
@@ -96,8 +96,8 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
         }
     }
     guide = new TAdGuideTxtGC(this);
-    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(0x14, 0)));
-    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(0x14, 1)));
-    create_draw_line_ctrl(this, 0xA, 0.0f);
+    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(20, 0)));
+    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, 1)));
+    create_draw_line_ctrl(this, 10, 0.0f);
 }
 

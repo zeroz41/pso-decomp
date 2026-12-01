@@ -29,6 +29,7 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/system/FileExtension.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -69,7 +70,7 @@ s32 music_fade_frames_remaining;
 s32 bgm_stream_active;
 s16 music_current_slot;
 
-extern char music_slot_entries[2][0x20];
+extern char music_slot_entries[2][32];
 u8 *get_current_slot_entry() {
     if (music_state == 1) {
         return (u8 *)music_slot_entries[music_fade_slot_index];
@@ -83,8 +84,8 @@ void send_neg30() { set_and_notify(-30); }
 void set_cue_stream_gain(s32 gain) {
     s32 value;
     value = gain;
-    if (value <= -0x140) {
-        value = -0x3E7;
+    if (value <= -320) {
+        value = -999;
     }
     if (adxt_players[2] != NULL) {
         adxt_set_output_vol(adxt_players[2], value);
@@ -94,8 +95,8 @@ void set_cue_stream_gain(s32 gain) {
 void set_music_streams_volume(s32 total) {
     s32 value;
     value = total;
-    if (value <= -0x140) {
-        value = -0x3E7;
+    if (value <= -320) {
+        value = -999;
     }
     if (bgm_stream_active == 0) {
         adxt_set_output_vol(adxt_players[0], value);
@@ -109,7 +110,7 @@ void release_bgm_resource() {
         init_layout_positions();
     }
 }
-void *bgm_stream_buffers[0x20];
+void *bgm_stream_buffers[32];
 extern const char *bgm_stream_files[];
 
 void start_bgm_stream(s32 index) {
@@ -132,8 +133,8 @@ __declspec(section ".data") s32 music_slot_cues[2];
 __declspec(section ".data") s32 music_slot_progress[2];
 __declspec(section ".data") s32 music_slot_sample_counts[2];
 __declspec(section ".data") f32 music_fade_volumes[2];
-__declspec(section ".data") char music_slot_entries[2][0x20];
-u8 music_afs_work_buffer[0x218];
+__declspec(section ".data") char music_slot_entries[2][32];
+u8 music_afs_work_buffer[536];
 
 extern TLoadCtrlProgram *music_programs[];
 
@@ -168,8 +169,8 @@ void init_music_sequencer(s32 program) {
     ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[1]);
     adxt_start_seamless(adxt_players[0]);
     close_option_window();
-    strncpy(music_slot_entries[0], music_program->archive, 32);
-    strncpy(music_slot_entries[1], music_program->archive, 32);
+    strncpy(music_slot_entries[0], music_program->archive, sizeof(music_slot_entries[0]));
+    strncpy(music_slot_entries[1], music_program->archive, sizeof(music_slot_entries[1]));
 }
 void update_music_sequencer(void) {
     UpdateMusicSequencerPassage *passage;
@@ -501,7 +502,7 @@ void play_area_music(char *name) {
     close_option_window();
     music_active = 0;
     music_state = 1;
-    strncpy(music_slot_entries[music_fade_slot_index], name, 0x20);
+    strncpy(music_slot_entries[music_fade_slot_index], name, sizeof(music_slot_entries[music_fade_slot_index]));
 }
 
 void update_music_fade(void) {
@@ -543,7 +544,7 @@ void set_pre_retrace_callback() {
 }
 void shutdown_buffers() {
     s32 i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(adxt_players); i++) {
         adx_destroy_stream_player(adxt_players[i]);
     }
     if (adx_rna_work_buffer != NULL) {

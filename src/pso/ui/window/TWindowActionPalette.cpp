@@ -28,6 +28,8 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // Built with deferred code generation: data come first, functions come out
 // in reverse source order (so they are written last to first).
@@ -106,7 +108,7 @@ WindowDescriptor twindow_action_palette_layout = {
     {150.0f, 107.0f}, 50000.0f, &action_palette_layout_entries, 0xB28,
 };
 
-TWindowActionPalette::TWindowActionPalette(s32 slot) : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(0x1F))) {
+TWindowActionPalette::TWindowActionPalette(s32 slot) : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
     u32 i;
 
     this->m_name = TWindowActionPalette::class_name;
@@ -175,7 +177,7 @@ void TWindowActionPalette::run_task() {
     v = palette->get_current_tag_slot(3);
     update_slot_sprites(2, palette->get_current_tag_mode(3), v);
     target = TObjPlayer::get_current_target_id();
-    if (target == 0xFFFF || target == client_index || player->get_photon_blast_charge() <= 0) {
+    if (target == NO_ENTITY_ID || target == client_index || player->get_photon_blast_charge() <= 0) {
         if (player->action_palettes.is_primary_first_bank()) {
             if (is_split_screen()) {
                 set_bank_panel_art(3);
@@ -212,7 +214,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     f32 scale;
     f32 depth;
     scale = get_transition_progress();
-    depth = (-1.0f) / this->draw_depth;
+    depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, ctx->color);
@@ -420,12 +422,12 @@ void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePar
         label->hide();
         return;
     }
-    if (index >= 0xD) {
+    if (index >= 13) {
         p = get_player_by_client_id(client_id);
         if (p == NULL) {
             v = 0;
         } else {
-            v = p->trap_counts.get_count(index - 0xD);
+            v = p->trap_counts.get_count(index - 13);
         }
     } else {
         v = get_palette_item_amount(index, client_id);
@@ -448,8 +450,8 @@ s32 get_palette_consumable_count(u16 slot, s32 client_id) {
     if (player == NULL) {
         return -1;
     }
-    if (slot >= 13) {
-        if (player->trap_counts.get_count(slot - 13) > 0) {
+    if (slot >= ARRAY_COUNT(action_palette_item_kinds)) {
+        if (player->trap_counts.get_count(slot - ARRAY_COUNT(action_palette_item_kinds)) > 0) {
             return slot;
         }
         return -1;

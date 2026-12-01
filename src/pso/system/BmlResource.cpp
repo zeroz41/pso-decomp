@@ -21,6 +21,8 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/TextureLoad.h"
 #include "pso/system/FileExtension.h"
+#include "pso/system/FourCC.h"
+#include "pso/system/ArrayCount.h"
 
 
 LAYOUT_ASSERT(BmlModelLoadRequestSize, sizeof(BmlModelLoadRequest) == 0x18);
@@ -34,7 +36,7 @@ LAYOUT_ASSERT(BmlModelLoadRequestSizeOffset, offsetof(BmlModelLoadRequest, size)
 
 
 extern "C" {
-char tmp_buf_name[0x20];
+char tmp_buf_name[32];
 u8 bml_load_state;
 u8 *lobby_download_buffer;
 s32 lbl_805D4AD0;
@@ -98,7 +100,7 @@ s32 tmp_buf_is_free() {
 u8 *tmp_buf_use_req(const char *name) {
     if (tmp_buf_free_flag != 0) {
         tmp_buf_free_flag = 0;
-        strncpy(tmp_buf_name, name, 0x20);
+        strncpy(tmp_buf_name, name, sizeof(tmp_buf_name));
         return lobby_download_buffer;
     }
     file_debug_printf("TmpBufUseReq(%s) can't use");
@@ -124,7 +126,7 @@ void *BmlResource::allocate_bml_chunk(u8 *file, u32 *offset, u32 *tag) {
 }
 
 void BmlResource::LoadTextureSub(const char *filename, s32 index) {
-    char buf[0x20];
+    char buf[32];
     s32 size;
     change_file_extension(buf, const_cast<char *>(filename), "gvm");
     size = TGStream::gsSctLoadFile(buf, lobby_download_buffer);
@@ -163,10 +165,10 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
         lobby_bml_file_handle = ADXF_Open(name, 0);
         if (lobby_bml_file_handle == 0) {
             file_debug_printf("LoadBmlExec: %s cannot open.", name);
-            bml->load_state = 0xB;
+            bml->load_state = 11;
             return -1;
         }
-        n = ((bml->model_count + bml->motion_count + 1) * 64 + 0x7FF) / 2048;
+        n = ((bml->model_count + bml->motion_count + 1) * 64 + 0x7FF) / 0x800;
         if (n > 0x4000) {
             debug_printf_nop("TOO LARGE BMLHEAD SIZE(%08x)", n);
         }
@@ -199,7 +201,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             ADXF_Close(lobby_bml_file_handle);
             bml->load_state = 9;
         } else if (bml->loaded_models < bml->model_count) {
-            n = (bml_header_record_ptr->size + 0x7FF) / 2048;
+            n = (bml_header_record_ptr->size + 0x7FF) / 0x800;
             switch ((s8) bml_load_state) {
             case 0:
             case 1:
@@ -248,7 +250,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             ADXF_Close(lobby_bml_file_handle);
             bml->load_state = 9;
         } else if (bml->loaded_motions < bml->motion_count) {
-            n = (bml_header_record_ptr->size + 0x7FF) / 2048;
+            n = (bml_header_record_ptr->size + 0x7FF) / 0x800;
             switch ((s8) bml_load_state) {
             case 0:
             case 1:
@@ -308,7 +310,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             lobby_bml_file_handle = ADXF_Open(bml_header_record_ptr->name, 0);
             if (lobby_bml_file_handle != 0) {
                 n = ADXF_GetFsizeSct(lobby_bml_file_handle);
-                if (n > 0x80) {
+                if (n > 128) {
                     file_debug_printf("LoadBmlExec: %s Too Large(%08x)", bml_header_record_ptr->name, n << 11);
                     bml_load_entry_index++;
                     bml_header_record_ptr++;
@@ -328,7 +330,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             bml->load_state = 7;
         } else {
             bml->set_flag_and_notify();
-            bml->load_state = 0xA;
+            bml->load_state = 10;
         }
         break;
     case 7:
@@ -347,7 +349,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
         }
         break;
     case 9:
-        bml->load_state = 0xA;
+        bml->load_state = 10;
     case 10:
         tmp_buf_release("LoadBmlExec");
         bml_archive_header = NULL;
@@ -413,7 +415,7 @@ void LoadBinMotionCallBack(BmlMotionLoadRequest *request) {
 
 
 void LoadBinModelCallBack(BmlModelLoadRequest *request) {
-    char name[0x20];
+    char name[32];
     BmlTextureLoadRequest params;
     u32 i;
     u32 tag;
@@ -425,7 +427,7 @@ void LoadBinModelCallBack(BmlModelLoadRequest *request) {
     while (i < request->size) {
         data = request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &i, &tag);
         switch (tag) {
-        case 0x4E4A544C:
+        case FOURCC('N', 'J', 'T', 'L'):
             slot = request->texture;
             *slot = (NJS_TEXLIST *)data;
             params.resource = request->resource;
@@ -439,7 +441,7 @@ void LoadBinModelCallBack(BmlModelLoadRequest *request) {
                 file_debug_printf("LoadBinModelCallBack: %s ERROR(%+2d)", name, r);
             }
             break;
-        case 0x4E4A434D:
+        case FOURCC('N', 'J', 'C', 'M'):
             *request->model = (NJS_OBJECT *)data;
             request->resource->loaded_models++;
             break;
@@ -476,10 +478,10 @@ s32 LoadBinModelSub(BmlResource *resource, u32 size, s32 index, u8 *bytes) {
     while (offset < size) {
         data = resource->allocate_bml_chunk(bytes, &offset, &tag);
         switch (tag) {
-        case 0x4E4A434D:
+        case FOURCC('N', 'J', 'C', 'M'):
             resource->models[index].model = static_cast<NJS_OBJECT *>(data);
             break;
-        case 0x4E4A544C:
+        case FOURCC('N', 'J', 'T', 'L'):
             resource->models[index].texlist = static_cast<NJS_TEXLIST *>(data);
             break;
         default:
@@ -577,7 +579,7 @@ void BmlResource::reset() {
     lbl_805D4AD0 = 0;
 }
 BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCallback on_loaded, void *on_loaded_arg, void *load_buffer) {
-    char name[0x20];
+    char name[32];
     BmlArchiveHeader *hdr;
     s32 blk;
     s32 i;
@@ -620,7 +622,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
                 model_count = motion_count = 0;
                 return;
             }
-            sectors = (((model_count + motion_count + 1) << 6) + 0x7FF) / 2048;
+            sectors = (((model_count + motion_count + 1) << 6) + 0x7FF) / 0x800;
             if (sectors > 0x4000) {
                 debug_printf_nop("TOO LARGE BMLHEAD SIZE(%08x)", sectors);
             }
@@ -637,7 +639,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             }
             blk = 0x800;
             if (hdr->small != 0) {
-                blk = 0x20;
+                blk = 32;
                 this->flags |= 0x800;
             }
             rec = first;
@@ -720,7 +722,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
             rec = hdr->recs;
             for (s32 i = 0; i < model_count; i++, rec++) {
                 if (models[i].texlist != NULL) {
-                    strncpy(name, rec->name, 0x20);
+                    strncpy(name, rec->name, sizeof(name));
                     LoadTextureSub(name, i);
                 }
             }
@@ -768,7 +770,7 @@ static inline void request_motions(BmlResource *resource, const char **list) {
     }
 }
 
-// TBinModel constructor (inferred: strings "TBinModel_NORMAL" / "TBinModel_REQ", operator new(0x440) at each caller).
+// TBinModel constructor (inferred: strings "TBinModel_NORMAL" / "TBinModel_REQ", operator new(1088) at each caller).
 BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
     const char **models, const char **motions,
     BmlLoadCallback on_loaded, void *context, void *arena) {
@@ -778,7 +780,7 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
     s32 i;
     resource->reset();
     resource->flags = kind;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < ARRAY_COUNT(resource->handles); i++) {
         resource->handles[i] = 0;
     }
     resource->callback = on_loaded;
@@ -812,7 +814,7 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
         resource->set_flag_and_notify();
     } else if (resource->flags & 2) {
         tmp_buf_use_req("TBinModel_REQ");
-        if (resource->model_count * 2 + resource->motion_count >= 0x100) {
+        if (resource->model_count * 2 + resource->motion_count >= 256) {
             file_debug_printf("TBinModel:Too Many Files.");
         }
         for (p = models, i = 0; *p != 0; p++, i++) {

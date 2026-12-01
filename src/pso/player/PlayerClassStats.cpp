@@ -1,4 +1,5 @@
 #include "pso/player/PlayerClassStats.h"
+#include "pso/math/AngleUnits.h"
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3] = {
     { 2.0f, 1.0f },
@@ -55,18 +56,18 @@ LAYOUT_ASSERT(ProfessionFactorsSize, sizeof(PlayerProfessionStatFactors)==8);
 
 extern const ActorParamBlock class_defense_template_table[12] = { 0 };
 extern const AttackParams class_attack_template_table[12] = {
-    { 5, 10, 650, 0, 30.0f, 0x2000, 10.0f },
-    { 5, 10, 610, 0, 20.0f, 0x2000, 10.0f },
-    { 5, 10, 610, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 760, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 710, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 730, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 620, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 600, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 600, 0, 20.0f, 0x2000, 10.0f },
-    { 5, 10, 680, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 3, 620, 0, 20.0f, 0x2000, 10.0f },
-    { 1, 5, 680, 0, 20.0f, 0x2000, 10.0f },
+    { 5, 10, 650, 0, 30.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 760, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 710, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 730, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
 };
 extern const f32 attack_marker_table[19][3] = {
     { 17.0f, 19.0f, 19.0f },
@@ -231,46 +232,46 @@ extern const s32 footstep_floor_table_racast[AREA_COUNT][5] = {
     { 0x40003b08, 0x3c07, 0x40004419, 0x40004e1f, 0x40003b08 },
 };
 extern const TObjMotionAction player_clamped_motion_actions_0[12] = {
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 1, 0.0001f, 0x20000000 },
-    { 1, 0, 2, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 3, 0.0001f, 0x20000000 },
-    { 1, 0, 4, 0.0001f, 0x20000000 },
-    { 1, 0, 5, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 6, 0.0001f, 0x20000000 },
-    { 1, 0, 7, 0.0001f, 0x20000000 },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 1, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 2, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 3, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 4, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 5, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 6, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 7, 0.0001f, ACTION_INTERPOLATE },
 };
 extern const TObjMotionAction player_clamped_motion_actions_1[12] = {
-    { 1, 0, 8, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 9, 0.0001f, 0x20000000 },
-    { 1, 0, 10, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 11, 0.0001f, 0x20000000 },
-    { 1, 0, 12, 0.0001f, 0x20000000 },
-    { 1, 0, 13, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 14, 0.0001f, 0x20000000 },
-    { 1, 0, 15, 0.0001f, 0x20000000 },
+    { MOTION_MODE_LOOP, 0, 8, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 9, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 10, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 11, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 12, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 13, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 14, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 15, 0.0001f, ACTION_INTERPOLATE },
 };
 extern const TObjMotionAction player_clamped_motion_actions_2[12] = {
-    { 1, 0, 16, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 17, 0.0001f, 0x20000000 },
-    { 1, 0, 18, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 19, 0.0001f, 0x20000000 },
-    { 1, 0, 20, 0.0001f, 0x20000000 },
-    { 1, 0, 21, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 0, 0.0001f, 0x20000000 },
-    { 1, 0, 22, 0.0001f, 0x20000000 },
-    { 1, 0, 23, 0.0001f, 0x20000000 },
+    { MOTION_MODE_LOOP, 0, 16, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 17, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 18, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 19, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 20, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 21, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 22, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 23, 0.0001f, ACTION_INTERPOLATE },
 };
 extern const PlayerAnimTableEntry player_anim_table_0[12] = {
     { 1, 0 }, { 14, 0 }, { 1, 0 }, { 3, 0 }, { 14, 0 }, { 3, 1 },
@@ -465,7 +466,7 @@ extern const Vec hospital_positions_ep2[4] = {
     { 23.0f, 0.0f, -197.0f },
 };
 extern const s32 hospital_yaw_by_episode[EPISODE_COUNT] = {
-    0x8000, 0xb000,
+    ANGLE_DEGREES(180), 0xB000,  // 0xB000 = 247.5 degrees
 };
 extern const Vec guild_return_positions_ep1[4] = {
     { 190.0f, 0.0f, 330.0f },
@@ -480,14 +481,14 @@ extern const Vec guild_return_positions_ep2[4] = {
     { 10.0f, 0.0f, 218.0f },
 };
 extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT] = {
-    0xe400, 0xc000,
+    0xE400, ANGLE_DEGREES(270),  // 0xE400 = 320.625 degrees
 };
 extern const Vec offline_city_arrival_positions[EPISODE_COUNT] = {
     { 0.0f, 0.0f, -2015.0f },
     { -9998.0f, 30.0f, -198.0f },
 };
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
-    0x8000, 0x8000,
+    ANGLE_DEGREES(180), ANGLE_DEGREES(180),
 };
 extern const s32 hurt_protection_ticks_offline[4] = {
     60, 60, 60, 60,

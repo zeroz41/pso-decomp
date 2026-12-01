@@ -5,7 +5,7 @@
 #include <stddef.h>
 
 struct GslArchiveEntry {
-    char name[0x20];
+    char name[32];
     s32 archive_offset;
     s32 file_size;
     s32 decoded_size;

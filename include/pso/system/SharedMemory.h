@@ -3,8 +3,9 @@
 
 #include "types.h"
 #include <stddef.h>
+#include "pso/system/FourCC.h"
 
-#define SHARED_MEMORY_MAGIC 0x53454741 // 'SEGA'
+#define SHARED_MEMORY_MAGIC FOURCC('S', 'E', 'G', 'A')
 
 // SharedMemory::flags
 #define SHARED_MEMORY_DATA_SET 0x1
@@ -16,7 +17,7 @@
 // Block named "Shared Memory Connect Parameter" by the string at its start.
 struct SharedMemoryConnectParam {
     u8 pad_000[4];
-    char name[0xF0];
+    char name[240];
     s32 check_param;
     u8 pad_0F8[0x44];
     s8 dial_type;
@@ -38,7 +39,7 @@ struct SharedMemoryDiscMessages {
     // Which memory card slots the network settings are looked up in: 0 both, 1 slot A, 2 slot B.
     u8 card_slot_select;
     u8 pad_001[0x8B];
-    char message[5][0x100];
+    char message[5][256];
 };
 
 // The 0x8000 bytes kept across the reset into the next DOL while the magic is set.
@@ -93,7 +94,7 @@ LAYOUT_ASSERT(DolHeader_size, sizeof(DolHeader) == 0x100);
 // Argument of LaunchDol: the DOL to start, its loaded image, and the bytes after
 // this header to keep across the reset.
 struct LaunchDolContext {
-    char dol_name[0x100];
+    char dol_name[256];
     s32 dol_size;
     DolHeader *dol_image;
     s32 keep_size;

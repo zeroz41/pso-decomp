@@ -71,6 +71,8 @@
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/player/PlayerCharDataEntry.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 void PlayerSubObjectSlots::set_score(s32 v) { score = v; }
 
@@ -122,7 +124,7 @@ s32 battle_team_table[4];
 s16 battle_event_second_table[8];
 u16 battle_mode_data_table[4];
 s32 battle_intro_value_table[4];
-char battle_intro_message_buffer[0x100];
+char battle_intro_message_buffer[256];
 
 TPlayerBattleCtrl::TPlayerBattleCtrl(TObject *parent) : TObject(parent) {
     TObjPlayer *player;
@@ -211,14 +213,14 @@ void TPlayerBattleCtrl::update_battle_intro() {
     case 0:
         if (window_4c == NULL) {
             BattleIntroWindowSize p = {328.0f, 166.0f};
-            window_4c = TWindowMessage::create(get_window_layout_position(0x52), (const f32 *)(&p), 1);
+            window_4c = TWindowMessage::create(get_window_layout_position(82), (const f32 *)(&p), 1);
         }
         lbl_805D5DA4 = 0;
         state_20 = 1;
         break;
     case 1:
         window_4c->append_line(intro_text, 0x80);
-        timer = 0xF0;
+        timer = 240;
         state_20 = 2;
         break;
     case 2:
@@ -234,22 +236,22 @@ void TPlayerBattleCtrl::update_battle_intro() {
         BattleTeamTotals cnt = {0, 0};
         UpdateBattleIntroName names[4];
         s32 i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(names); i++) {
             names[i].s[0] = 0;
         }
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(battle_intro_value_table); i++) {
             TObjPlayer *pl = get_player_by_client_id(i);
             if (pl != NULL) {
                 s32 team = battle_intro_value_table[i] != 1 ? 1 : 0;
                 if (cnt.team[team] < 2) {
-                    strncpy(names[team * 2 + cnt.team[team]].s, pl->get_name(), 0x10);
+                    strncpy(names[team * 2 + cnt.team[team]].s, pl->get_name(), sizeof(names[0].s));
                     cnt.team[team]++;
                 }
             }
         }
         sprintf(battle_intro_message_buffer, text[6], names[0].s, names[1].s, names[2].s, names[3].s);
         ((TWindowMessage *)(window_4c))->append_line(battle_intro_message_buffer, 0x80);
-        timer = 0xF0;
+        timer = 240;
         state_20 = 4;
         break;
     }
@@ -259,7 +261,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
         }
         break;
     case 5:
-        timeout = 0x384;
+        timeout = 900;
         state_20 = 6;
     case 6:
         timeout--;
@@ -267,7 +269,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
             window_4c->close();
             window_4c = NULL;
             send_player_ready();
-            timeout = 0x1C2;
+            timeout = 450;
             state_20 = 7;
         }
         break;
@@ -275,7 +277,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
         timeout--;
         if (check_all_players_ready() || timeout <= 0) {
             new TDuelEffectCtrl(this, 0);
-            timer = 0x96;
+            timer = 150;
             state_20 = 8;
         }
         break;
@@ -344,7 +346,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         lbl_805D5DA8 = 0;
         battle_scores_received = 0;
         new TDuelEffectCtrl((TObject *)this, 1);
-        timer = 0x78;
+        timer = 120;
         TWindowCtrl::close_timer_window();
         TWindowCtrl::suppress_slot(local_client_id);
         state_20 = 1;
@@ -360,7 +362,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         }
         if (--timer <= 0) {
             send_battle_mode_state();
-            timer = 0x5A;
+            timer = 90;
             state_20 = 2;
         }
         break;
@@ -370,7 +372,7 @@ void TPlayerBattleCtrl::update_duel_result() {
             p->release_attached_resource();
         }
         if (--timer <= 0) {
-            timeout = 0x1C2;
+            timeout = 450;
             state_20 = 3;
         }
         break;
@@ -384,9 +386,9 @@ void TPlayerBattleCtrl::update_duel_result() {
             calc_player_rankings();
             record_local_battle_placement(this);
             if (duel_result_table[0].client_id == local_client_id) {
-                play_duel_result_stream("win.adx", 0x96);
+                play_duel_result_stream("win.adx", 150);
             } else {
-                play_duel_result_stream("lose.adx", 0x96);
+                play_duel_result_stream("lose.adx", 150);
             }
             state_20 = 4;
         }
@@ -425,13 +427,13 @@ void TPlayerBattleCtrl::update_duel_result() {
             if (local_client_id == designated_client_id && !TWindowCtrl::has_player_active_menu(local_client_id)) {
                 if (window_4c == NULL) {
                     static const BattleIntroWindowSize size = {216.0f, 84.0f};
-                    window_4c = TWindowMessage::create(get_window_layout_position(0x53), (const f32 *)(&size), 1);
+                    window_4c = TWindowMessage::create(get_window_layout_position(83), (const f32 *)(&size), 1);
                     if (window_4c != NULL) {
                         window_4c->append_line(text[0], 0x80);
                     }
                 }
                 if (window_50 == NULL) {
-                    window_50 = create_window_menu_default(get_window_layout_position(0x54), 3);
+                    window_50 = create_window_menu_default(get_window_layout_position(84), 3);
                     window_50->add_text_entry(text[1], 6, 1);
                     window_50->add_text_entry(text[2], 6, 2);
                     window_50->add_text_entry(text[3], 6, 3);
@@ -548,7 +550,7 @@ void TPlayerBattleCtrl::end_battle_mode_cleanup() {
 }
 
 s32 get_battle_time_limit_frames(void) {
-    return battle_config_ptr->time_limit * 0x3C;
+    return battle_config_ptr->time_limit * 60;
 }
 
 void TLobby::close_and_play_effect(int client, s32 local) {
@@ -591,7 +593,7 @@ void TPlayerBattleCtrl::apply_game_settings(s32 use_config) {
         lobby_rule_settings.set_hide_target_reticle(battle_config_ptr->hide_target_reticle);
         lobby_rule_settings.set_meseta_mode(battle_config_ptr->meseta_mode);
         lobby_rule_settings.set_death_level_up(battle_config_ptr->death_level_up);
-        for (s32 i = 0; i < 4; i++) {
+        for (s32 i = 0; i < ARRAY_COUNT(battle_config_ptr->trap_counts); i++) {
             lobby_rule_settings.set_rule_slot_clamped(battle_config_ptr->trap_counts[i], i);
         }
         lobby_rule_settings.set_enable_sonar(battle_config_ptr->enable_sonar);
@@ -605,7 +607,7 @@ void TPlayerBattleCtrl::apply_game_settings(s32 use_config) {
         flag = 0;
         if ((s32) battle_config_ptr->is_teams == 1 && TLobby::get_game_mode() == 4) {
             s32 toggle = 1;
-            for (s32 i = 0; i < 4; i++) {
+            for (s32 i = 0; i < ARRAY_COUNT(battle_intro_value_table); i++) {
                 TObjPlayer *p = get_player_by_client_id(i);
                 if (p != NULL) {
                     toggle = 1 - toggle;
@@ -699,7 +701,7 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
             set_active_disconnect_count((u16)(s > 0 ? s : 0));
         }
         BattleIntroWindowSize p = {238.0f, 188.0f};
-        window_4c = TWindowMessage::create(get_window_layout_position(0xB3), (const f32 *)(&p), 1);
+        window_4c = TWindowMessage::create(get_window_layout_position(179), (const f32 *)(&p), 1);
         if (window_4c != NULL) {
             window_4c->append_line(text[idx], 0x80);
         }
@@ -718,8 +720,8 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
 
 void init_char_slots(void) {
     battle_mode_data_ptr = 0;
-    battle_frame_rate = get_video_standard() == 1 ? 0x19 : 0x1E;
-    lobby_char_slot_array = new PlayerCharDataEntry[12];
+    battle_frame_rate = get_video_standard() == 1 ? 25 : 30;
+    lobby_char_slot_array = new PlayerCharDataEntry[CLIENT_SLOT_COUNT];
     TBattleProximitySound::clear_battle_proximity_sound();
     clear_battle_player_ready_flags();
     battle_ctrl_default_value = 1;
@@ -738,7 +740,7 @@ void init_battle_ctrl(BattleRules *config, const char *src) {
         battle_mode_data_ptr = new TPlayerBattleCtrl(tl_00);
     }
     if (battle_mode_data_ptr != NULL) {
-        strncpy(battle_mode_data_ptr->intro_text, src, 0x200);
+        strncpy(battle_mode_data_ptr->intro_text, src, sizeof(battle_mode_data_ptr->intro_text));
         battle_config_ptr = config;
     }
 }
@@ -751,7 +753,7 @@ void update_battle_exit_sequence(TPlayerBattleCtrl *ctrl) {
         if (player != NULL) {
             send_impose_hold(player, -1);
         }
-        ctrl->timer = 0xF;
+        ctrl->timer = 15;
         ctrl->state_20 = 1;
     case 1:
         if (--ctrl->timer <= 0) {
@@ -823,7 +825,7 @@ void handle_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *pkt) {
     case 6:
         if (battle_mode_data_ptr != NULL) {
             battle_mode_data_ptr->state_24 = 6;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < ARRAY_COUNT(battle_mode_data_table); i++) {
                 battle_mode_data_table[i] = pkt->params[i];
             }
         }
@@ -853,8 +855,8 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
     s32 rank;
     s32 m;
     s32 k;
-    for (k = 0; k < 4; k++) {
-        duel_result_table[k].client_id = 0xFFFF;
+    for (k = 0; k < ARRAY_COUNT(duel_result_table); k++) {
+        duel_result_table[k].client_id = NO_ENTITY_ID;
         duel_result_table[k].place = 0;
         duel_result_table[k].score = 0;
     }
@@ -890,9 +892,9 @@ s32 TPlayerBattleCtrl::calc_player_rankings() {
         }
     }
     for (i = 0; i < n - 1; i++) {
-        if (duel_result_table[i].client_id != 0xFFFF) {
+        if (duel_result_table[i].client_id != NO_ENTITY_ID) {
             for (j = i + 1; j < n; j++) {
-                if (duel_result_table[j].client_id != 0xFFFF && duel_result_table[i].score < duel_result_table[j].score) {
+                if (duel_result_table[j].client_id != NO_ENTITY_ID && duel_result_table[i].score < duel_result_table[j].score) {
                     BattleRanking tmp = duel_result_table[i];
                     copy_battle_ranking(&duel_result_table[i], &duel_result_table[j]);
                     copy_battle_ranking(&duel_result_table[j], &tmp);
@@ -919,7 +921,7 @@ void record_local_battle_placement(void *battle_ctrl) {
     TObjPlayer *pl;
 
     slot = -1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         pl = get_player_by_client_id(duel_result_table[i].client_id);
         if (pl != NULL && local_client_id == (u16)pl->get_entity_id()) {
             slot = duel_result_table[i].place;
@@ -987,7 +989,7 @@ s32 TLobby::assign_player_id(void *) {
 
 TDelayedAreaMusic::TDelayedAreaMusic(TObject *parent, const char *name, s32 delay) : TObject(parent) {
     delay_frames = delay;
-    strncpy(music_name, name, 32);
+    strncpy(music_name, name, sizeof(music_name));
 }
 
 TDelayedAreaMusic::~TDelayedAreaMusic() {}
@@ -1030,9 +1032,9 @@ void TPlayerBattleCtrl::init_battle_round() {
     player->battle_score.meseta.reset();
     player->battle_score.slots.set_score(0);
   }
-  state_send_wait = 0x5A;
+  state_send_wait = 90;
   calc_player_rankings();
-  for (i = 0; i < 4; i++)
+  for (i = 0; i < ARRAY_COUNT(battle_team_table); i++)
   {
     battle_team_table[i] = 1;
   }
@@ -1053,8 +1055,8 @@ void TPlayerBattleCtrl::start_duel_battle() {
     reset_score_counters();
     area = get_current_floor_area();
     name = (area == AREA_BATTLE1) ? "duel1.adx" : "duel2.adx";
-    new TDelayedAreaMusic(this, name, 0x2D);
-    for (i = 0; i < 8; i++) {
+    new TDelayedAreaMusic(this, name, 45);
+    for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
         timed_event_flags[i] = 1;
         if (battle_event_second_table[i] == 0) {
             timed_event_flags[i] = 0;
@@ -1072,7 +1074,7 @@ void TPlayerBattleCtrl::init() {
     player = get_local_player();
     if (player != NULL) {
         obj_set_flag_20000(player);
-        player->protection.set_frames(0xE10);
+        player->protection.set_frames(3600);
     }
     TOMineTrap::destroy_matching_traps();
     queue_destroy_event_descendants(tl_01);
@@ -1099,12 +1101,12 @@ void send_6x7D_set_battle_mode_data(void *) {
     s32 t;
     build_6x7D_set_battle_mode_data(&msg);
     msg.what = 6;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(msg.params); i++) {
         msg.params[i] = i;
     }
-    for (i = 0; i < 0x1E; i++) {
-        a = (s32) (4.0f * (3.0517578125e-05f * (f32) rand()));
-        b = (s32) (4.0f * (3.0517578125e-05f * (f32) rand()));
+    for (i = 0; i < 30; i++) {
+        a = (s32) (4.0f * ((1.0f / 32768.0f) * (f32) rand()));
+        b = (s32) (4.0f * ((1.0f / 32768.0f) * (f32) rand()));
         if (a != b) {
             t = msg.params[a];
             msg.params[a] = msg.params[b];
@@ -1140,7 +1142,7 @@ void TLobby::destroy_matching_children() {
 
 void clear_battle_player_ready_flags(void) {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_player_ready_flags); i++) {
         battle_player_ready_flags[i] = 0;
     }
 }
@@ -1160,7 +1162,7 @@ s32 TPlayerBattleCtrl::check_all_players_ready() {
 
     ready_flag = battle_player_ready_flags;
     all_ready = 1;
-    for (client = 0; client < 4; client++, ready_flag++) {
+    for (client = 0; client < ARRAY_COUNT(battle_player_ready_flags); client++, ready_flag++) {
         if ((get_player_by_client_id(client) != NULL) && ((s8) *ready_flag == 0)) {
             all_ready = 0;
             break;
@@ -1170,14 +1172,14 @@ s32 TPlayerBattleCtrl::check_all_players_ready() {
 }
 
 void TPlayerBattleCtrl::show_score_results() {
-    char buf[0x48];
+    char buf[72];
     BattleRanking *e;
     s32 i;
     TObjPlayer *p;
     reset_score_counters();
     calc_player_rankings();
     TWindowCtrl::append_message_all("SCORE");
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         e = &duel_result_table[i];
         p = get_player_by_client_id(e->client_id);
         if (p != NULL) {
@@ -1185,7 +1187,7 @@ void TPlayerBattleCtrl::show_score_results() {
             TWindowCtrl::append_message_all(buf);
         }
     }
-    play_duel_result_stream("start.adx", 0x3C);
+    play_duel_result_stream("start.adx", 60);
 }
 
 void TPlayerBattleCtrl::request_timed_event() {
@@ -1242,7 +1244,7 @@ void TPlayerBattleCtrl::update_battle_sync(s32 t) {
     switch (timed_event_state) {
     case 0:
         if (local_client_id == designated_client_id) {
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
                 if (timed_event_flags[i] != 0 && t / 60 == battle_event_second_table[i]) {
                     timed_event_flags[i] = 0;
                     TLobby::send_battle_mode_data(this);
@@ -1267,7 +1269,7 @@ s32 TPlayerBattleCtrl::check_battle_end() {
     s32 idx;
     s32 seen[2] = {0, 0};
     cnt = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_team_table); i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             ok = 1;
@@ -1302,7 +1304,7 @@ s32 is_duel_ranking_empty(void) {
     BattleRanking *e;
     s32 result = 1;
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(duel_result_table); i++) {
         e = &duel_result_table[i];
         if (get_player_by_client_id(e->client_id) != NULL && e->place != 0) {
             result = 0;

@@ -279,8 +279,8 @@ u8 soft_keyboard_key_class[7 * 16] = {
 };
 
 s32 contains_profanity(char *text) {
-    char name[0x11];
-    char masked[0x11];
+    char name[17];
+    char masked[17];
 
     memset(name, 0, sizeof(name));
     memset(masked, 0, sizeof(masked));
@@ -292,7 +292,7 @@ s32 contains_profanity(char *text) {
 }
 
 void mask_profanity_words(char *src, char *dst) {
-    char buf[0x108];
+    char buf[264];
     const char *mask = profanity_word_mask;
     s32 i;
     s32 j;

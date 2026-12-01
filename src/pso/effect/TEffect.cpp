@@ -6,6 +6,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/system/ArrayCount.h"
 
 static const EffectTextureFile effect_texture_file = {&shared_effect_texture_list, "effect_nt.gvm"};
 const char *TEffect::class_name = "TEffect";
@@ -63,7 +64,7 @@ void approach_rgb_clamped(NJS_ARGB *current, const NJS_ARGB *target, f32 step) {
 s32 find_particle_texture_index(s32 id) {
     s32 index = 0;
     s32 i;
-    for (i = 0; i < 54; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_texture_id_table); i++) {
         if (id == particle_texture_id_table[i]) {
             index = i;
             break;
@@ -94,7 +95,7 @@ void load_effect_resources() {
     s32 i;
     effect_rel = static_cast<NJS_OBJECT **>(create_named_object("EFFECT_NT.REL"));
     bind_gvm_texture_list(effect_texture_file.filename, effect_texture_file.texlist);
-    for (i = 0; i < 54; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_texture_id_table); i++) {
         particle_texture_id_table[i] = shared_effect_texture_list.textures[i].texture->surface->id;
     }
 }

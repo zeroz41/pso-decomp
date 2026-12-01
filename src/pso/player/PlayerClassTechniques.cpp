@@ -1,25 +1,26 @@
 #include "types.h"
 #include "pso/player/PlayerClassTechniques.h"
 #include "pso/player/PlayerTechniqueState.h"
+#include "pso/technique/TechniqueId.h"
 
 // Technique power boost per class (19 techniques).
-static const f32 no_technique_boosts[19] = {
+static const f32 no_technique_boosts[TECHNIQUE_COUNT] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
-static const f32 fomarl_technique_boosts[19] = {
+static const f32 fomarl_technique_boosts[TECHNIQUE_COUNT] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f,
     1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f,
 };
-static const f32 fonewm_technique_boosts[19] = {
+static const f32 fonewm_technique_boosts[TECHNIQUE_COUNT] = {
     0.0f, 0.3f, 0.3f, 0.0f, 0.3f, 0.3f, 0.0f, 0.3f, 0.3f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
-static const f32 fonewearl_technique_boosts[19] = {
+static const f32 fonewearl_technique_boosts[TECHNIQUE_COUNT] = {
     0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f,
 };
-static const f32 fomar_technique_boosts[19] = {
+static const f32 fomar_technique_boosts[TECHNIQUE_COUNT] = {
     0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.3f,
     1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };

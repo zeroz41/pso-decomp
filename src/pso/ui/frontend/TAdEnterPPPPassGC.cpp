@@ -129,7 +129,7 @@ void TAdEnterPPPPassGC::open_keyboard_window(void *arg) {
     password_entry_dispatch_state = 1;
 }
 
-char ppp_password_buffer[0x20] = "";
+char ppp_password_buffer[32] = "";
 
 void TAdEnterPPPPassGC::run_task() {
     this->get_title_position(password_screen_status_line_position);
@@ -152,8 +152,8 @@ void TAdEnterPPPPassGC::set_password(const char *password) {
         set_ppp_password(password);
         return;
     }
-    memset(ppp_password_buffer, 0, 0x20);
-    strncpy(ppp_password_buffer, password, 0x1F);
+    memset(ppp_password_buffer, 0, sizeof(ppp_password_buffer));
+    strncpy(ppp_password_buffer, password, sizeof(ppp_password_buffer) - 1);
 }
 
 TAdEnterPPPPassGC::~TAdEnterPPPPassGC() {}

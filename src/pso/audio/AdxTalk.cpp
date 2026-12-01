@@ -24,6 +24,8 @@
 #include "pso/audio/GcrnaStream.h"
 #include "pso/audio/CriSvm.h"
 #include "pso/audio/AdxManager.h"
+#include "pso/math/IntLimits.h"
+#include "pso/system/ArrayCount.h"
 
 extern "C" {
 
@@ -44,7 +46,7 @@ s32 adxt_insert_silence(AdxtPlayer *player, s32 channels, s32 samples) {
     if (p == NULL) {
         return 0;
     }
-    blk = channels * 0x12;
+    blk = channels * 18;
     total = (samples / 32) * blk;
     sj->interface->get_chunk(sj, 0, total, &a);
     n1 = blk * (a.size / blk);
@@ -122,7 +124,7 @@ inline void adxt_run_server(void) {
         adxt_server_stage = 1;
         process_audio_stream_inputs();
         adxt_server_stage = 2;
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
             if (adx_stream_player_pool[i].used == 1) {
                 adxt_exec_handle(&adx_stream_player_pool[i]);
             }
@@ -197,7 +199,7 @@ void adxt_exec_server(void) {
         adxt_server_stage = 1;
         process_audio_stream_inputs();
         adxt_server_stage = 2;
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
             if (adx_stream_player_pool[i].used == 1) {
                 adxt_exec_handle(&adx_stream_player_pool[i]);
             }
@@ -460,7 +462,7 @@ void configure_audio_stream_output(AdxtPlayer *player) {
     player->stat = 1;
     player->reserved_4C = 0;
     player->started_playback = 0;
-    player->total_pages = 0x7FFFFFFF;
+    player->total_pages = S32_MAX;
     player->loop_end_sample = -1;
     player->base_time = 0;
     player->played_samples = 0;
@@ -479,7 +481,7 @@ void start_stream_playback(AdxtPlayer *player, SjRingBuffer *sj) {
     player->stat = 1;
     player->reserved_4C = 0;
     player->started_playback = 0;
-    player->total_pages = 0x7FFFFFFF;
+    player->total_pages = S32_MAX;
     player->loop_end_sample = -1;
     player->base_time = 0;
     player->played_samples = 0;
@@ -565,12 +567,12 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     s32 rem = size - (s32)(aligned - (uaddr)work);
     s32 i;
     s32 t;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < ARRAY_COUNT(adx_stream_player_pool); i++) {
         if (adx_stream_player_pool[i].used == 0) {
             break;
         }
     }
-    if (i == 16) {
+    if (i == ARRAY_COUNT(adx_stream_player_pool)) {
         return NULL;
     }
     c = &adx_stream_player_pool[i];
@@ -578,8 +580,8 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
     c->max_channels = n;
     t = (n * 0x2060) << 1;
     c->input_buf = (u8 *)aligned + t;
-    c->input_buf_size = (rem - t - 0x24) / 2048 * 2048;
-    c->input_extra_size = 0x24;
+    c->input_buf_size = (rem - t - 36) / 0x800 * 0x800;
+    c->input_extra_size = 36;
     c->output_buf = (u8 *)aligned;
     c->output_buf_size = 0x2000;
     c->output_stride = 0x2060;
@@ -608,12 +610,12 @@ AdxtPlayer *adx_create_stream_player(s32 n, void *work, s32 size) {
         adx_destroy_stream_player(c);
         return NULL;
     }
-    c->server_freq = 0x3C;
-    c->total_sectors = c->input_buf_size / 2048;
+    c->server_freq = 60;
+    c->total_sectors = c->input_buf_size / 0x800;
     c->min_sectors = 0.85 * c->total_sectors;
     c->output_vol = 0;
     for (i = 0; i < n; i++) {
-        c->out_pan[i] = -0x80;
+        c->out_pan[i] = -128;
     }
     c->loop_flag = 1;
     c->reserved_54 = 0;

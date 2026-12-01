@@ -41,7 +41,7 @@ static const DefaultQuestMessageExtent default_quest_message_extent = {{384.0f, 
 
 
 TWindowMessageQuest *create_quest_message_window() {
-    return create_quest_message_window_at(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(0xAD)), &default_quest_message_extent.size);
+    return create_quest_message_window_at(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(173)), &default_quest_message_extent.size);
 }
 void TWindowMessageQuest::render() {
     WindowDrawContext *c;

@@ -19,6 +19,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ArrayCount.h"
 
 s32 TShopEquipmentSequence::slot_active_flags[4];
 extern const char *shop_equipment_sequence_class_name;
@@ -30,14 +31,14 @@ s32 shop_equipment_pending_state;
 const char *shop_equipment_sequence_class_name = "TShopEquipmentSequence";
 void TShopEquipmentSequence::init_slot_active_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopEquipmentSequence::slot_active_flags); i++) {
         TShopEquipmentSequence::slot_active_flags[i] = 0;
     }
 }
 
 void TShopEquipmentSequence::release_slot_active_flags() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(TShopEquipmentSequence::slot_active_flags); i++) {
         TShopEquipmentSequence::slot_active_flags[i] = 0;
     }
 }
@@ -114,8 +115,8 @@ void TShopEquipmentSequence::open_greeting() {
     NJS_POINT2 pos;
     pos.x = 332.0f;
     pos.y = 80.0f;
-    create_message_window(get_window_layout_position(0x2C), &pos);
-    display_shop_message(0x27, 1);
+    create_message_window(get_window_layout_position(44), &pos);
+    display_shop_message(39, 1);
     meseta_window = (TWindowBase *)create_meseta_window((s32)(unsigned short)get_player_entity_id());
     set_state(2);
     counter_camera = set_service_counter_camera(this, 3);
@@ -125,7 +126,7 @@ void TShopEquipmentSequence::update_buy_sell_choice() {
     s32 r;
     if (choice_menu == NULL) {
         s32 id = player->get_entity_id();
-        choice_menu = create_window_menu(get_window_layout_position(0x2B), 2, id);
+        choice_menu = create_window_menu(get_window_layout_position(43), 2, id);
         choice_menu->add_text_entry(get_shop_text(4), 6, 0);
         choice_menu->add_text_entry(get_shop_text(6), 6, 1);
         choice_menu->calc_window_size();
@@ -149,7 +150,7 @@ void TShopEquipmentSequence::update_buy_sell_choice() {
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
-        this->display_shop_message(0x2C, 1);
+        this->display_shop_message(44, 1);
         set_state(9);
         choice_menu->close();
         choice_menu = NULL;
@@ -190,16 +191,16 @@ void TShopEquipmentSequence::handle_confirm() {
 
 void TShopEquipmentSequence::exit(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(0x1A, 1);
+        window->display_shop_message(26, 1);
         window->set_state(2);
     }
 }
 
 void TShopEquipmentSequence::init_window(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(0x1B, 1);
+        window->display_shop_message(27, 1);
         window->set_state(8);
-        shop_equipment_pending_message = 0x1A;
+        shop_equipment_pending_message = 26;
         shop_equipment_pending_state = 2;
     }
 }

@@ -9,6 +9,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern const char TObjWarnChime_class_name[] = "TObjWarnChime";
@@ -54,7 +55,7 @@ void TObjWarnChime::update_player_hp_ratios() {
     f32 cur;
     min = 1.0f;
     changed = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_player_hp_ratios); i++) {
         player = get_player_by_client_id(i);
         if (player == NULL || player->find_revival_item() != 0) {
             m_player_hp_ratios[i] = 1.0f;
@@ -82,7 +83,7 @@ void TObjWarnChime::update_player_hp_ratios() {
     if (changed == 0 || min >= 1.0f) {
         return;
     }
-    m_countdown = 0x5A;
+    m_countdown = 90;
     m_chime_interval = (s32)(12.0f * min) + 3;
 }
 void TObjWarnChime::update_when_camera_active() {
@@ -112,7 +113,7 @@ TObjWarnChime::TObjWarnChime(TObject* parent) : TObject(parent) {
     m_name = TObjWarnChime_name;
     m_countdown = -1;
     m_chime_interval = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(m_player_hp_ratios); i++) {
         m_player_hp_ratios[i] = 1.0f;
     }
     m_state = 0;

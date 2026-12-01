@@ -28,8 +28,8 @@ struct TObjTombstoneRecord {
     u32 date;      // year-2000 << 28 | month << 24 | day << 16 | hour << 8 | minute
     s32 rt_index;  // passed to enemy_name_for_rt_index
     Vec position;
-    char display_name[0x14];
-    char unit_name[0x20];
+    char display_name[20];
+    char unit_name[32];
     void bswap();
 };
 

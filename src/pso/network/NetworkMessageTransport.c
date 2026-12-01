@@ -13,6 +13,7 @@
 #include "pso/network/EthernetReceiveFilter.h"
 #include "pso/network/eth.h"
 #include "pso/network/NetEthernet.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -251,13 +252,13 @@ s16 add_receive_protocol(EthernetReceiveFilter *o, u16 kind, u16 ether_type) {
 void apply_receive_filter(EthernetReceiveFilter *o) {
     s32 i;
     s32 n = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(o->protocols); i++) {
         if (o->protocols[i].delivery_mode != 0) {
             o->filter_types[n] = o->protocols[i].ether_type;
             n++;
         }
     }
-    for (i = n; i < 5; i++) {
+    for (i = n; i < ARRAY_COUNT(o->protocols); i++) {
         o->filter_types[n] = 0;
     }
     if (n > 0) {
@@ -291,7 +292,7 @@ s16 open_bba_receive_filter(EthernetReceiveFilter *config) {
             }
             i += 1;
             entry++;
-        } while (i < 6);
+        } while (i < ARRAY_COUNT(config->multicast));
         apply_receive_filter(config);
         status = 0;
     }
@@ -310,7 +311,7 @@ s16 open_bba_receive_filter(EthernetReceiveFilter *config) {
     lobby_exi_prev_status = 0;
     lobby_exi_stable_count = 1;
     lobby_exi_stable_target = 1;
-    NetRegisterTimer(0x64, 0, update_exi_status);
+    NetRegisterTimer(100, 0, update_exi_status);
     return 0;
 }
 
@@ -406,11 +407,11 @@ s32 queue_timeout_message(s16 dev, u8 *packet, s16 timeout) {
     s32 clamped;
     NetworkPacketBufferDescriptor *msg;
     u8 pad[8];
-    if ((timeout <= 0) || (timeout > 0x5EA)) {
+    if ((timeout <= 0) || (timeout > 1514)) {
         return -0x113;
     }
-    if (timeout < 0x3C) {
-        clamped = 0x3C;
+    if (timeout < 60) {
+        clamped = 60;
     } else {
         clamped = timeout;
     }
@@ -449,7 +450,7 @@ s32 consume_item_count_by_id(s16 dev, void *id) {
         return -0x113;
     }
     e = lobby_net_channel_table.filter.multicast;
-    for (i = 0; i < 6; i++, e++) {
+    for (i = 0; i < ARRAY_COUNT(lobby_net_channel_table.filter.multicast); i++, e++) {
         if (e->references > 0 && NetMemcmp(e->address, id, 6) == 0) {
             e->references--;
             return 0;
@@ -532,7 +533,7 @@ u8 *alloc_receive_frame(u16 key, s32 len, u8 status) {
     u8 *ret = NULL;
     EthernetFrameHeader hdr;
 
-    if (len <= 0 || len > 0x5EE) {
+    if (len <= 0 || len > 1518) {
         return NULL;
     }
     for (i = 0; i < o->protocol_count; i++) {

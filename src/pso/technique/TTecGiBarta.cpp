@@ -1,6 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlAccessors.h"
+#include "pso/technique/TechniqueId.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/technique/TechniqueBandSound.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -28,6 +29,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/technique/TechniqueEmitterTable.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma push
 #pragma dont_inline off
@@ -73,33 +76,33 @@ void TTecGiBarta::update_technique_by_phase() {
 #pragma dont_inline off
 
 static const TechniqueEmitterSourceRow giBarta_band0_emitters[3] = {
-    {0x180, 0x4, 0.0f},
-    {0x181, 0x42, 1.0f},
-    {0x182, 0x20022, 0.0f},
+    {384, 4, 0.0f},
+    {385, 0x42, 1.0f},
+    {386, 0x20022, 0.0f},
 };
 static const TechniqueEmitterSourceRow giBarta_band1_emitters[3] = {
-    {0x180, 0x4, 0.0f},
-    {0x181, 0x42, 1.2f},
-    {0x183, 0x20062, 1.4f},
+    {384, 4, 0.0f},
+    {385, 0x42, 1.2f},
+    {387, 0x20062, 1.4f},
 };
 static const TechniqueEmitterSourceRow giBarta_band2_emitters[3] = {
-    {0x180, 0x4, 0.0f},
-    {0x181, 0x42, 1.4f},
-    {0x184, 0x20062, 1.4f},
+    {384, 4, 0.0f},
+    {385, 0x42, 1.4f},
+    {388, 0x20062, 1.4f},
 };
 static const TechniqueEmitterSourceRow giBarta_band3_emitters[3] = {
-    {0x180, 0x4, 0.0f},
-    {0x181, 0x42, 1.6f},
-    {0x185, 0x30062, 1.6f},
+    {384, 4, 0.0f},
+    {385, 0x42, 1.6f},
+    {389, 0x30062, 1.6f},
 };
 static const TechniqueEmitterSourceRow giBarta_band4_emitters[3] = {
-    {0x180, 0x4, 0.0f},
-    {0x181, 0x42, 1.8f},
-    {0x186, 0x30062, 1.8f},
+    {384, 4, 0.0f},
+    {385, 0x42, 1.8f},
+    {390, 0x30062, 1.8f},
 };
 static const TechniqueEmitterSourceRow giBarta_band5_emitters[2] = {
-    {0x181, 0x42, 2.2f},
-    {0x18E, 0x30062, 2.2f},
+    {385, 0x42, 2.2f},
+    {398, 0x30062, 2.2f},
 };
 static const TechniqueEmitterSourceTable gibarta_emitter_bands[6] = {
     {giBarta_band0_emitters, 3}, {giBarta_band1_emitters, 3}, {giBarta_band2_emitters, 3},
@@ -166,23 +169,23 @@ void TTecGiBarta::create_particles() {
     if (band == 5) {
         VecCopy(&v, &position);
         v.y -= 15.0f;
-        spawn_particle_effect(&v, 0x1E0);
-        spawn_particle_effect(&v, 0x1E1);
+        spawn_particle_effect(&v, 480);
+        spawn_particle_effect(&v, 481);
         src = find_entity_by_id(sourceId);
         if (src != NULL) {
-            emitter = spawn_particle_effect(&src->position, 0x18B);
+            emitter = spawn_particle_effect(&src->position, 395);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 6), technique_texture_list, get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
             }
-            emitter = create_timed_particle_emitter(&src->position, 0x18B, 5, 1);
+            emitter = create_timed_particle_emitter(&src->position, 395, 5, 1);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 7), technique_texture_list, get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
             }
-            emitter = create_timed_particle_emitter(&src->position, 0x18B, 10, 1);
+            emitter = create_timed_particle_emitter(&src->position, 395, 10, 1);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 8), technique_texture_list, get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
             }
-            emitter = create_timed_particle_emitter(&src->position, 0x18F, 20, 1);
+            emitter = create_timed_particle_emitter(&src->position, 399, 20, 1);
             if (emitter != NULL) {
                 attach_particle_model(emitter, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
             }
@@ -192,14 +195,14 @@ void TTecGiBarta::create_particles() {
 #pragma auto_inline off
 
 void TTecGiBarta::calc_params() {
-    TechniqueParams *scaled = calc_technique_parameters(4, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIBARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[4].base + tech_high_level_linear_power_table[4].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base + tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[4].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_GIBARTA].power;
         }
     }
     range = params.range;
@@ -208,7 +211,7 @@ void TTecGiBarta::calc_params() {
 void TTecGiBarta::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -216,13 +219,13 @@ void TTecGiBarta::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 2;
         hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, 4, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIBARTA, -1);
     }
 }
 
@@ -260,8 +263,8 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
     m_name = TTecGiBarta::class_name;
     calc_params();
     halfWidth = 12.0f;
-    for (i = 0; i < 32; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     if (this->source) {
@@ -276,8 +279,8 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
     s32 i;
     m_name = TTecGiBarta::class_name;
     calc_params();
-    for (i = 0; i < 0x20; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     if (this->source != NULL) {

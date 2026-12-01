@@ -26,6 +26,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/object/base/EntityId.h"
 
 const char *bm_fe_obj_kaifuku_moto_model_names[2] = { "fe_obj_kaifuku_moto.nj", NULL };
 const char *bm_fe_obj_kaifuku_moto_motion_names[1] = { NULL };
@@ -72,7 +73,7 @@ void TOHealGeneral::update_closing() {
             if (player != NULL) {
                 hp = ((TObjChara *)player)->get_actor_hp();
                 if (hp > 0) {
-                    send_6x2F_change_player_hp(0xFFFF, heal_target, hp);
+                    send_6x2F_change_player_hp(NO_ENTITY_ID, heal_target, hp);
                 }
             }
         }
@@ -94,7 +95,7 @@ void TOHealGeneral::update_opening() {
 void TOHealGeneral::apply_heal_to_target() {
     TObjPlayer *player;
     u32 id = heal_target;
-    if (id != 0xFFFF && id < 0x1000) {
+    if (id != NO_ENTITY_ID && id < FIRST_ENEMY_ID) {
         player = get_player_by_client_id(id);
         if (player != NULL && !player->test_actor_flags(0x800) &&
             horizontal_distance_squared(&player->position, &position) < 225.0f) {
@@ -112,14 +113,14 @@ void TOHealGeneral::find_heal_target() {
     u16 id;
     f32 r;
     rotor_angle += 0x147;
-    heal_target = 0xFFFF;
+    heal_target = NO_ENTITY_ID;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
         id = player->get_entity_id();
         if (player == NULL) {
             continue;
         }
-        if (id >= 0x1000) {
+        if (id >= FIRST_ENEMY_ID) {
             continue;
         }
         r = 10.0f - ((TObjCollidable *)player)->get_collision_body_radius(0);
@@ -134,17 +135,17 @@ void TOHealGeneral::find_heal_target() {
             TParticleCtrl *effect;
             object_state = 1;
             if (is_local_player(heal_target)) {
-                send_6x2C_impose_hold(player, &position, 0x3C, 0, r);
+                send_6x2C_impose_hold(player, &position, 60, 0, r);
                 player->clear_harmful_statuses();
             }
             if (player->is_alive_and_ready()) {
                 player->refill_traps();
             }
-            effect = spawn_particle_effect_with_flags(&player->body_center, 0x1F6, 0x10);
+            effect = spawn_particle_effect_with_flags(&player->body_center, 502, 0x10);
             if (effect != NULL) {
                 effect->set_owner_id(heal_target);
             }
-            effect = spawn_particle_effect_with_flags(&player->body_center, 0x1F7, 0x10);
+            effect = spawn_particle_effect_with_flags(&player->body_center, 503, 0x10);
             if (effect != NULL) {
                 effect->set_owner_id(heal_target);
             }
@@ -219,10 +220,10 @@ void TOHealGeneral::load_resources() {
     BmlResource *resource;
     switch (get_current_floor_area()) {
     case AREA_CENTRAL_CONTROL_AREA:
-    case 0x18:
-    case 0x19:
-    case 0x1A:
-    case 0x1B:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
     case AREA_SEABED_UPPER:
     case AREA_SEABED_LOWER:
     case AREA_SEASIDE_NIGHT:
@@ -264,17 +265,17 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     }
     effect_pos[0].y += 26.100002f;
     effect_pos[1].y += 22.3f;
-    effects[0] = create_particle_emitter(&effect_pos[0], 0x63);
+    effects[0] = create_particle_emitter(&effect_pos[0], 99);
     if (effects[0] != NULL && !effects[0]->all_parents_unqueued_for_destruction()) {
         effects[0] = NULL;
     }
-    effects[1] = spawn_continuous_particle_effect_with_flags(&effect_pos[1], 0x63, 0x10);
+    effects[1] = spawn_continuous_particle_effect_with_flags(&effect_pos[1], 99, 0x10);
     if (effects[1] != NULL && effects[1]->all_parents_unqueued_for_destruction()) {
         effects[1]->set_owner_id(entity_id);
     } else {
         effects[1] = NULL;
     }
-    heal_target = 0xFFFF;
+    heal_target = NO_ENTITY_ID;
 }
 
 Vec *TOHealGeneral::get_center() { return &effect_pos[1]; }

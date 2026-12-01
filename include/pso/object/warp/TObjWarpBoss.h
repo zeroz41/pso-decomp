@@ -42,7 +42,7 @@ struct TObjWarpBoss : public TObjAreaWarp {
     s16 state;
     s16 state_step;   // step inside state: update runs once with -1 to leave it, then from 0 (run_task)
     s16 state_flags;  // bit 0: run_task does not switch state to next_state while it is set
-    char player_names[4][0x18];
+    char player_names[4][24];
     s32 player_in_range[4];
     s32 player_count;
     s32 players_in_range;

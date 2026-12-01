@@ -5,9 +5,9 @@
 #include <stddef.h>
 
 struct CardSaveDescriptor {
-    char filename[0x12];
-    char title[0x22];
-    u8 key[0x10];
+    char filename[18];
+    char title[34];
+    u8 key[16];
     const void *banner;
     const void *icon;
     s16 pad_4c;
@@ -24,26 +24,26 @@ LAYOUT_ASSERT(CardSaveDescriptor_size, sizeof(CardSaveDescriptor) == 0x60);
 
 // The memory card file holding the guild card list, and where downloaded cards go.
 struct GuildCardFile {
-    char filename[0x20];
-    char comment[0x20];
+    char filename[32];
+    char comment[32];
     u32 flags;
-    char download_name[0x10];
-    char download_dir[0x20];
+    char download_name[16];
+    char download_dir[32];
     u32 download_flags;
 };
 
 struct CharacterCardMetadata {
-    char filename[0x20];
-    char comment[0x20];
+    char filename[32];
+    char comment[32];
     u32 flags;
-    u8 icon[0x10];
+    u8 icon[16];
 };
 
 struct EpisodeCardMetadata {
-    char game_name[0x14];
-    char comment[0x20];
+    char game_name[20];
+    char comment[32];
     u32 flags;
-    u8 icon[0x10];
+    u8 icon[16];
 };
 
 LAYOUT_ASSERT(CharacterCardMetadata_size, sizeof(CharacterCardMetadata) == 0x54);
@@ -53,7 +53,7 @@ extern "C" CharacterCardMetadata pso_character_card_filename;
 extern "C" EpisodeCardMetadata episode_i_and_ii_card_filename;
 extern GuildCardFile pso_guildcard_card_filename;
 // The memory card file name of the system save, "PSO_SYSTEM".
-extern "C" char pso_system_card_filename[0x20];
+extern "C" char pso_system_card_filename[32];
 
 void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index);
 s32 verify_card_save_header(CardSaveDescriptor *file, void *image);

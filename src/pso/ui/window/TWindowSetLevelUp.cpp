@@ -46,7 +46,7 @@ void TWindowSetLevelUp::update_stat_messages() {
     TObjPlayer *player;
 
     text_builder_reset();
-    text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x46)));
+    text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(70)));
     switch (state) {
     case 0:
     case 1:
@@ -76,7 +76,7 @@ void TWindowSetLevelUp::update_stat_messages() {
         }
     case 4:
         if (stat_gains.atp > 0) {
-            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x83)));
+            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(131)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.atp);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
@@ -85,7 +85,7 @@ void TWindowSetLevelUp::update_stat_messages() {
         }
     case 5:
         if (stat_gains.dfp > 0) {
-            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x84)));
+            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(132)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.dfp);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
@@ -94,7 +94,7 @@ void TWindowSetLevelUp::update_stat_messages() {
         }
     case 6:
         if (stat_gains.mst > 0) {
-            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x85)));
+            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(133)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.mst);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
@@ -103,7 +103,7 @@ void TWindowSetLevelUp::update_stat_messages() {
         }
     case 7:
         if (stat_gains.ata > 0) {
-            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x86)));
+            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(134)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.ata);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
@@ -112,7 +112,7 @@ void TWindowSetLevelUp::update_stat_messages() {
         }
     case 8:
         if (stat_gains.evp > 0) {
-            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(0x87)));
+            text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(135)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.evp);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
@@ -123,5 +123,5 @@ void TWindowSetLevelUp::update_stat_messages() {
         queue_destruction();
         break;
     }
-    timer = 0x16;
+    timer = 22;
 }

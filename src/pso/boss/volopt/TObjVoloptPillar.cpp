@@ -27,6 +27,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/render/DebugFont.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/math/AngleUnits.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
 const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};
@@ -81,7 +82,7 @@ void TObjVoloptPillar::render() {
         push_matrix();
         translate_matrix(0, position.x, 0.3f, position.z);
         rotate_matrix_y(0, rotation.y);
-        rotate_matrix_x(0, -0x4000);
+        rotate_matrix_x(0, -ANGLE_DEGREES(90));
         scale_matrix(0, scale, scale, scale);
         draw_blob_shadow(0);
         pop_matrix();
@@ -125,7 +126,7 @@ void TObjVoloptPillar::run_task() {
                             {
                                 Vec away = *&target->position;
                                 subtract_vector(&away, &boss3_volopt_spawn_pos);
-                                angle = 10430.38043493439 * atan2_float(away.x, away.z);
+                                angle = RADIANS_TO_ANGLE * atan2_float(away.x, away.z);
                                 {
                                     Vec push = volopt_pillar_push;
                                     push.x = TBoss3VoloptP02::get_float_param(2);
@@ -142,7 +143,7 @@ void TObjVoloptPillar::run_task() {
             {
                 Vec pos = *&position;
                 pos.y = 5.0f;
-                new TBoss3VoloptParticleSpray(&pos, 0x11E, 0xF, NULL, 0.25f, 40.0f);
+                new TBoss3VoloptParticleSpray(&pos, 286, 15, NULL, 0.25f, 40.0f);
             }
             TCameraCtrl::set_shake_preset(1);
             play_sound_effect(0x4003AD09, &position, 0, 0);
@@ -163,10 +164,10 @@ void TObjVoloptPillar::run_task() {
 }
 
 void TObjVoloptPillar::cache_target_values() {
-    volopt_pillar_model = boss3_volopt_resources->models[0x17].model;
-    volopt_pillar_textures = boss3_volopt_resources->models[0x17].texlist;
-    volopt_pillar_base_model = boss3_volopt_resources->models[0x15].model;
-    volopt_pillar_base_textures = boss3_volopt_resources->models[0x15].texlist;
+    volopt_pillar_model = boss3_volopt_resources->models[23].model;
+    volopt_pillar_textures = boss3_volopt_resources->models[23].texlist;
+    volopt_pillar_base_model = boss3_volopt_resources->models[21].model;
+    volopt_pillar_base_textures = boss3_volopt_resources->models[21].texlist;
 }
 
 TObjVoloptPillar::~TObjVoloptPillar() {

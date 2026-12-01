@@ -11,6 +11,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
+#include "pso/math/AngleUnits.h"
 
 s32 approach_camera_scalar(f32 *current, f32 *target, f32 rate) {
     f32 distance = fabs_float(*current - *target);
@@ -38,9 +39,9 @@ void step_camera_scalar(const f32 *current, const f32 *target, f32 *output, f32 
 }
 
 void direction_to_pitch_yaw(Vec *direction, s32 *pitch, s32 *yaw) {
-    *yaw = (s32)(10430.38043493439 * atan2_float(-direction->x, -direction->z));
+    *yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(-direction->x, -direction->z));
     f32 horizontal = newton_sqrtf(direction->x * direction->x + direction->z * direction->z);
-    *pitch = (s32)(10430.38043493439 * atan2_float(direction->y, horizontal));
+    *pitch = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->y, horizontal));
 }
 
 BOOL approach_camera_vector(Vec *current, Vec *target, f32 rate) {

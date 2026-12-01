@@ -23,26 +23,29 @@
 #include "pso/render/DebugFont.h"
 #include "pso/system/MatrixOps.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/technique/TechniqueId.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 // The per-band emitter lists of megid_emitter_bands, named after their band (technique level tier)
 static const TechniqueEmitterSourceRow megid_band0_emitters[2] = {
-    {0x1C5, 0, 0.0f}, {0x1C8, 0, 0.0f},
+    {453, 0, 0.0f}, {456, 0, 0.0f},
 };
 static const TechniqueEmitterSourceRow megid_band1_emitters[2] = {
-    {0x1C5, 0x40, 1.4f}, {0x1C8, 0x40, 1.4f},
+    {453, 0x40, 1.4f}, {456, 0x40, 1.4f},
 };
 static const TechniqueEmitterSourceRow megid_band2_emitters[2] = {
-    {0x1C5, 0x40, 1.8f}, {0x1C8, 0x40, 1.8f},
+    {453, 0x40, 1.8f}, {456, 0x40, 1.8f},
 };
 static const TechniqueEmitterSourceRow megid_band3_emitters[3] = {
-    {0x1C4, 2, 1.0f}, {0x1C5, 0x40, 2.2f}, {0x1C8, 0x40, 2.2f},
+    {452, 2, 1.0f}, {453, 0x40, 2.2f}, {456, 0x40, 2.2f},
 };
 static const TechniqueEmitterSourceRow megid_band4_emitters[3] = {
-    {0x1C4, 2, 1.0f}, {0x1C5, 0x40, 2.6f}, {0x1C8, 0x40, 2.6f},
+    {452, 2, 1.0f}, {453, 0x40, 2.6f}, {456, 0x40, 2.6f},
 };
 static const TechniqueEmitterSourceRow megid_band5_emitters[5] = {
-    {0x1C4, 2, 1.0f}, {0x1C5, 0x40, 3.0f}, {0x1C8, 0x40, 3.0f}, {0x1C7, 0, 1.0f}, {0x1CF, 0x1002, 1.0f},
+    {452, 2, 1.0f}, {453, 0x40, 3.0f}, {456, 0x40, 3.0f}, {455, 0, 1.0f}, {463, 0x1002, 1.0f},
 };
 static const TechniqueEmitterSourceTable megid_emitter_bands[6] = {
     {megid_band0_emitters, 2}, {megid_band1_emitters, 2}, {megid_band2_emitters, 2},
@@ -138,14 +141,14 @@ void TTecMegid::spawn_particle_emitters() {
 }
 
 void TTecMegid::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(18, level, 0xFFFF);
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_MEGID, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[18].base + tech_high_level_linear_power_table[18].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_MEGID].base + tech_high_level_linear_power_table[TECHNIQUE_MEGID].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[18].power;
+            params.power = params.power * technique_scale_table[TECHNIQUE_MEGID].power;
         }
     }
     speed = params.speed + (f32)((level / 5) * 2);
@@ -155,7 +158,7 @@ void TTecMegid::init_parameters() {
 void TTecMegid::apply_to_target(TObjChara *target) {
     s32 found = 0;
     s32 i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         if (hitIds[i] == target->get_entity_id()) {
             found = 1;
         }
@@ -163,8 +166,8 @@ void TTecMegid::apply_to_target(TObjChara *target) {
     if (found == 0) {
         hitIds[hitCursor] = target->get_entity_id();
         hitCursor += 1;
-        if (hitCursor >= 32) {
-            hitCursor = 31;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
         hit.kind = 5;
@@ -172,10 +175,10 @@ void TTecMegid::apply_to_target(TObjChara *target) {
         if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
             return;
         }
-        target->receive_direct_attack(source, hit, contact, 0x12, -1);
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_MEGID, -1);
         play_sound_effect(0x4002AD29, &target->position, 0, 0);
-        if (sourceId < 12) {
-            if ((get_technique_caster_flags(0x12, sourceId) & 1) == 0) {
+        if (sourceId < CLIENT_SLOT_COUNT) {
+            if ((get_technique_caster_flags(TECHNIQUE_MEGID, sourceId) & 1) == 0) {
                 queue_destruction();
             }
         }
@@ -233,8 +236,8 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecS
     m_name = TTecMegid::class_name;
     init_parameters();
     pad_178 = 0.0f;
-    for (i = 0; i < 0x20; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     spawn_particle_emitters();
@@ -250,8 +253,8 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
     m_name = TTecMegid::class_name;
     init_parameters();
     pad_178 = 0.0f;
-    for (i = 0; i < 0x20; i++) {
-        hitIds[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
     spawn_particle_emitters();

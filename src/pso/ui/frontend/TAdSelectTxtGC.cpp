@@ -13,6 +13,7 @@
 #include "pso/player/PlayerGuildCardTag.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/ArrayCount.h"
 
 // The select screen's text textures, English set then Japanese set. inferred: names from the f256_selectgamen_*
 // texture files they list; load_select_gamen_texture picks a set by current_language (0 = Japanese).
@@ -31,15 +32,15 @@ const char *TAdSelectTxtGC::class_name = "TAdSelectTxtGC";
 
 void disp_data_part2::clear() {
     s32 i;
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < ARRAY_COUNT(name); i++) {
         name[i] = 0;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(smth); i++) {
         smth[i] = 0;
     }
     extra_model = 0;
     name_colour = 0;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < ARRAY_COUNT(padding); i++) {
         padding[i] = 0;
     }
     v1_flags = 0;
@@ -48,7 +49,7 @@ void disp_data_part2::clear() {
     char_class = 0;
     section_id = 0;
     name_colour_checksum = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
         appearance_data[i] = 0;
     }
     proportions.y = 0.0f;
@@ -102,7 +103,7 @@ TAdSelectTxtGC::~TAdSelectTxtGC() {}
 void TAdSelectTxtGC::init_slot_entries(TAdSelectTxtLayout *layout, s32 value) {
     s32 i;
     spawn_count = -1;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(entries); i++) {
         entries[i].value = value;
         entries[i].index = i;
         copy_vec2(entries[i].position, layout->position);

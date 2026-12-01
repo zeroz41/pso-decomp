@@ -104,7 +104,7 @@ s16 TWindowDD_WS_Word::get_selected_id() const {
     if (token_ids != NULL) {
         return token_ids[selected_token_index];
     }
-    return 0x685;
+    return 1669;
 }
 
 s16 TWindowDD_WS_Word::get_element_list_id() const {
@@ -318,7 +318,7 @@ s32 TWindowDD_WS_Word::can_scroll(s32 direction) {
     if (row >= half) {
         return 0;
     }
-    return ((u32) (this->selected_token_index - (row + 1)) >> 0x1FU) ^ 1;
+    return ((u32) (this->selected_token_index - (row + 1)) >> 31U) ^ 1;
 }
 
 void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {

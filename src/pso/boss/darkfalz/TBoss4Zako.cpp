@@ -29,6 +29,8 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on
 
@@ -89,12 +91,12 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     TObjChara::velocity.y = 0.0f;
     TObjChara::velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(0x35), dispatch_shared_handler_b(0x35), register_object(0x35));
+    bind_enemy_combat_stats(register_boss(53), dispatch_shared_handler_b(53), register_object(53));
     referenceHp = hp;
     register_by_id();
     set_param(0);
     target_id = 0;
-    if ((emitter = create_particle_emitter(&position, 0x103)) != 0) {
+    if ((emitter = create_particle_emitter(&position, 259)) != 0) {
         emitter->set_flags(0x40);
     }
     speed = 0.0f;
@@ -110,11 +112,11 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     spin_ratio = 0.0f;
     bob_angle = 65536.0f * random_ratio();
     bob_angle_step = 2184.0f * random_ratio() + 1092.0f;
-    max_speed = dispatch_shared_handler_a(0x35)->values.floats[0];
+    max_speed = dispatch_shared_handler_a(53)->values.floats[0];
     if (max_speed <= one_third || max_speed > 5.833333f) {
         max_speed = 0.5833333f;
     }
-    max_speed_alt = dispatch_shared_handler_a(0x39)->values.floats[0];
+    max_speed_alt = dispatch_shared_handler_a(57)->values.floats[0];
     if (max_speed_alt <= one_third || max_speed_alt > 10.208332f) {
         max_speed_alt = 1.0208333f;
     }
@@ -197,7 +199,7 @@ void TBoss4Zako::run_task() {
                 collision->flags |= 1;
                 update_collisions();
                 submit_cursor_candidate(this, -1);
-                minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+                minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
             } else {
                 collision->flags &= ~1;
                 add_radar_scaled_marker(&body_center, 0xFF7F5126, 1, 1, 1.0f);
@@ -240,11 +242,11 @@ void TBoss4Zako::update_move_to_target_state() {
         if (--state_timer < 0) {
             id = find_nearest_visible_player(this, 0, 150.0f);
             target_id = id;
-            if (id == 0xFFFF) {
-                state_timer = 0x3C;
+            if (id == NO_ENTITY_ID) {
+                state_timer = 60;
                 return;
             }
-            state_timer = 0xB4;
+            state_timer = 180;
             state = 2;
         }
         return;
@@ -276,12 +278,12 @@ void TBoss4Zako::update_surround_player_state() {
     s32 ang;
     pl = get_player_by_client_id(target_id);
     if (pl == NULL) {
-        state_timer = 0x3C;
+        state_timer = 60;
         state = 1;
         return;
     }
     Vec t = pl->position;
-    ang = entity_id << 0xD;
+    ang = entity_id << 13;
     t.x = 8.0f * sin_table_lookup(ang) + t.x;
     t.z = 8.0f * cos_table_lookup(ang) + t.z;
     if (position.x < t.x) {
@@ -303,7 +305,7 @@ void TBoss4Zako::update_surround_player_state() {
     }
     vec3_add_to(&position, &velocity);
     if (--state_timer < 0) {
-        state_timer = 0x3C;
+        state_timer = 60;
         state = 1;
     }
 }
@@ -314,7 +316,7 @@ void TBoss4Zako::update_sink_state() {
     position.y += -0.33333334f;
     y = position.y;
     if ((y < 0.0f) && (y >= -0.33333334f)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
     }
     rotation.x = (rotation.x + 0x111);
     if (position.y < -13.0f) {
@@ -350,7 +352,7 @@ void TBoss4Zako::apply_contact_damage() {
         return;
     }
     id = find_nearest_visible_player(this, 0, 8.0f);
-    if (id == 0xFFFF || (p = get_player_by_client_id(id)) == 0) {
+    if (id == NO_ENTITY_ID || (p = get_player_by_client_id(id)) == 0) {
         return;
     }
     hit.kind = 0;
@@ -378,7 +380,7 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     speed = 0.41666666f * random_ratio() + 1.6666666f;
     velocity.x = velocity.x * speed;
     velocity.z = velocity.z * speed;
-    target_id = 0xFFFF;
+    target_id = NO_ENTITY_ID;
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;
     orbit_center.z = 0.0f;
@@ -460,7 +462,7 @@ void TBoss4Uro::run_task() {
         }
         emitter->set_position(&v);
         if (is_not_sinking()) {
-            rotation.y += 0x1111;
+            rotation.y += ANGLE_DEGREES(24);
         }
         queue_entry(&position, rotation.x, rotation.y);
         apply_contact_damage();
@@ -468,7 +470,7 @@ void TBoss4Uro::run_task() {
         if (is_not_sinking()) {
             update_collisions();
             submit_cursor_candidate(this, -1);
-            minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+            minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
         frame_count++;
     }
@@ -493,11 +495,11 @@ void TBoss4Uro::update_target_position() {
     s32 angle;
     TBoss4Type1 *instance;
     if (!(frame_count & 0x7F)) {
-        if (target_id == 0xFFFF) {
+        if (target_id == NO_ENTITY_ID) {
             target_id = find_nearest_visible_player(this, 0, 287.5f);
             return;
         }
-        target_id = 0xFFFF;
+        target_id = NO_ENTITY_ID;
         if (owner != 0) {
             instance = TBoss4DarkFalz::get_instance();
             if (instance != NULL) {
@@ -520,13 +522,13 @@ void TBoss4Uro::update_orbit_velocity() {
     f32 tz;
     s32 ang;
     TObjPlayer *pl;
-    if (target_id != 0xFFFF) {
+    if (target_id != NO_ENTITY_ID) {
         pl = get_player_by_client_id(target_id);
         if (pl != 0) {
             VecCopy(&orbit_center, &pl->position);
         }
     }
-    ang = entity_id << 0xD;
+    ang = entity_id << 13;
     tx = 16.0f * sin_table_lookup(ang) + orbit_center.x;
     tz = 16.0f * cos_table_lookup(ang) + orbit_center.z;
     velocity.y = 0.0f;
@@ -556,7 +558,7 @@ void TBoss4Uro::update_sink_state() {
     position.y += -0.33333334f;
     y = position.y;
     if ((y < 0.0f) && (y >= -0.33333334f)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
     }
     rotation.x = (rotation.x + 0x111);
     if (position.y < -13.0f) {
@@ -585,7 +587,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     s32 id;
     TObjPlayer *pl;
     m_name = TBoss4Bishi::name;
-    if ((id = find_nearest_visible_player(this, 0, 100.0f)) == 0xFFFF ||
+    if ((id = find_nearest_visible_player(this, 0, 100.0f)) == NO_ENTITY_ID ||
         (pl = get_player_by_client_id(id)) == 0) {
         velocity.x = velocity.z = 0.0f;
     } else {
@@ -606,7 +608,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     velocity.x *= speed;
     velocity.z *= speed;
     position.y = -13.0f;
-    charge_timer = 0x96;
+    charge_timer = 150;
     state = 0;
     collision->flags |= 1;
 }
@@ -657,7 +659,7 @@ void TBoss4Bishi::run_task() {
         }
         emitter->set_position(&v);
         if (is_not_sinking()) {
-            rotation.y += 0x1111;
+            rotation.y += ANGLE_DEGREES(24);
         }
         queue_entry(&position, rotation.x, rotation.y);
         apply_contact_damage();
@@ -665,7 +667,7 @@ void TBoss4Bishi::run_task() {
         if (is_not_sinking()) {
             update_collisions();
             submit_cursor_candidate(this, -1);
-            minimap_render_dot(&body_center, -0x5DB4, 1, 0);
+            minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
         frame_count++;
     }
@@ -697,7 +699,7 @@ void TBoss4Bishi::update_sink_state() {
     position.y += -0.33333334f;
     y = position.y;
     if ((y < 0.0f) && (y >= -0.33333334f)) {
-        spawn_particle_effect(&position, 0xF3);
+        spawn_particle_effect(&position, 243);
     }
     rotation.x = (rotation.x + 0x111);
     if (position.y < -13.0f) {

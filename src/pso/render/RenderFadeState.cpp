@@ -71,7 +71,7 @@ void RenderFadeState::activate_and_dispatch() {
 
 void RenderFadeState::set_flags_and_apply_damage_color() {
     MaterialColorFade::set_flags_and_apply_damage_color();
-    set_chunk_blend(9472);
+    set_chunk_blend(0x2500);
 }
 
 RenderFadeState::~RenderFadeState() {}

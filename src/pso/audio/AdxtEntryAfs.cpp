@@ -17,8 +17,8 @@
 #pragma readonly_strings on
 
 extern "C" {
-u8 adx_stream_ring_buffer_storage[0x40];
-u8 adx_stream_ring_buffer[0x400];
+u8 adx_stream_ring_buffer_storage[64];
+u8 adx_stream_ring_buffer[1024];
 
 void adxt_encode_into_input(AdxtPlayer *player, s32 channels, s32 sample_rate, s32 total_samples) {
     SjRingBuffer *arr[2];
@@ -28,15 +28,16 @@ void adxt_encode_into_input(AdxtPlayer *player, s32 channels, s32 sample_rate, s
     SjRingBuffer *dst;
     AdxEncoder *enc;
     adx_encoder_pool_init();
-    src = sj_ring_buffer_create(adx_stream_ring_buffer, 0x400, 0);
-    arr[0] = sj_ring_buffer_create(adx_stream_ring_buffer_storage, 0x400, 0);
-    arr[1] = sj_ring_buffer_create(adx_stream_ring_buffer_storage + 0x20, 0x400, 0);
+    src = sj_ring_buffer_create(adx_stream_ring_buffer, sizeof(adx_stream_ring_buffer), 0);
+    // The game declares each 32-byte half of the storage as a 1024-byte ring.
+    arr[0] = sj_ring_buffer_create(adx_stream_ring_buffer_storage, 1024, 0);
+    arr[1] = sj_ring_buffer_create(adx_stream_ring_buffer_storage + 32, 1024, 0);
     dst = player->input_sj;
     enc = adx_encoder_create(2, arr, src);
     adx_encoder_set_input_info(enc, channels, sample_rate, total_samples);
     adx_encoder_start(enc);
     adx_encoder_exec_server();
-    src->interface->get_chunk(src, 1, 0x400, &b1);
+    src->interface->get_chunk(src, 1, sizeof(adx_stream_ring_buffer), &b1);
     if (b1.size == 0) {
         for (;;) {
         }
@@ -71,7 +72,7 @@ void adxt_start_seamless(AdxtPlayer *player) {
     start_stream_playback(player, player->input_ring);
     player->input_sj->interface->reset(player->input_sj);
     player->source_type = 4;
-    lsc_set_min_buffer_bytes(lsc, player->min_sectors << 0xB);
+    lsc_set_min_buffer_bytes(lsc, player->min_sectors << 11);
     lsc_start(lsc);
     player->sync_mode_flag = 1;
     adx_unlock();
@@ -104,4 +105,4 @@ void adxt_entry_count_increment(void) {
 }
 
 
-char music_stream_afs_filename_buffer[0x120];
+char music_stream_afs_filename_buffer[288];

@@ -279,7 +279,7 @@ s16 NetApplyConnectionConfig(NetConnectCfg *cfg) {
     g->cb = cfg->callback;
     NetMemcpy(g->transport_settings, cfg->transport_settings, sizeof(g->transport_settings));
     NetMemcpy(&g->req, &cfg->modem, sizeof(ModemRequest));
-    NetMemcpy(&g->auth_mode, &cfg->auth_mode, 0x10);
+    NetMemcpy(&g->auth_mode, &cfg->auth_mode, 16);
     if (g->mtu == 0)
     {
       g->mtu = lobby_net_buffer_desc_b.size;
@@ -392,7 +392,7 @@ s32 ppp_open_sub(void) {
             LOBBY_ABORT(1, 8);
         }
         if (g->flags & 2) {
-            lobby_modem_connect_state = 0xa;
+            lobby_modem_connect_state = 10;
             goto await_link;
         }
         if (g->modem.dial != 0) {
@@ -437,8 +437,8 @@ s32 ppp_open_sub(void) {
     }
 await_link:
     if (g->flags & 2) {
-        lobby_modem_connect_state = 0xa;
-        while (lobby_modem_connect_state == 0xa) {
+        lobby_modem_connect_state = 10;
+        while (lobby_modem_connect_state == 10) {
             unlock_mutex(net_thread_state.mutex);
             net_sleep_ms(100);
             process_expired_timers();
@@ -464,7 +464,7 @@ await_link:
     if (g->flags & 4) {
         pkt.lcp.accm = -1;
         pkt.lcp.no_acfc = 1;
-        pkt.lcp.mru = 0x5AE;
+        pkt.lcp.mru = 1454;
         mode = 1;
         pkt.lcp.no_pfc = 1;
     } else {
@@ -522,7 +522,7 @@ await_link:
                     ok = 1;
                     break;
                 }
-                if (rc != -18) {
+                if (rc != -0x12) {
                     LOBBY_NOTIFY();
                     return 0;
                 }
@@ -532,7 +532,7 @@ await_link:
                     ok = 1;
                     break;
                 }
-                if (rc != -18) {
+                if (rc != -0x12) {
                     LOBBY_NOTIFY();
                     return 0;
                 }

@@ -40,7 +40,7 @@ public:
     u8 pad_10[0x4];
     s32 loaded;                   // 0x14 set once start_capture has read the file
     s32 error;                    // 0x18 set_mode: 1 no size, 2 read failed, 3 no file, 4 no memory, 7 no header
-    char name[0x20];              // 0x1C the file name, cut to 31 characters
+    char name[32];                // 0x1C the file name, cut to 31 characters
 
     RlcArchive();
     virtual ~RlcArchive();

@@ -5,7 +5,7 @@
 #include <stddef.h>
 
 struct OnlineQuestDownloadState {
-    char name[0x34];
+    char name[52];
     s32 size;
     u8 *buffer;
 };

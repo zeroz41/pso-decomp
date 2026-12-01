@@ -36,6 +36,8 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 
 const char *fog_collision_name = "TObjFogCollision";
@@ -72,8 +74,8 @@ void TObjFogCollision::init_params() {
         this->set_params[0] = 0;
         return;
     }
-    if (level >= 0x80) {
-        this->set_params[0] = 0x7F;
+    if (level >= 128) {
+        this->set_params[0] = 127;
     }
 }
 
@@ -91,8 +93,8 @@ s32 TObjFogCollision::check_collision(u16 client) {
         if (radius_sq > distance_sq) {
             return 1;
         }
-        if ((2.5e+03f + radius_sq) < distance_sq) {
-            this->far_timer = 0x3C;
+        if ((2500.0f + radius_sq) < distance_sq) {
+            this->far_timer = 60;
         }
     }
     return 0;
@@ -130,7 +132,7 @@ void TObjFogCollision::render() {
 
 void TObjFogCollision::draw_volume() {
     f32 s;
-    if (this->update_object_view_visibility(1.5e+02f, this->scale.x) != 0) {
+    if (this->update_object_view_visibility(150.0f, this->scale.x) != 0) {
         NJS_ARGB c0 = {0.7f, 0.5f, 0.5f, 0.5f};
         NJS_ARGB c3 = {0.2f, 0.5f, 0.5f, 0.5f};
         NJS_ARGB cd = {0.5f, 0.5f, 1.0f, 1.0f};
@@ -139,7 +141,7 @@ void TObjFogCollision::draw_volume() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x810;
-        set_chunk_material_override_pair(0xFF00, 0x800);
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
         switch (this->debug_state) {
         case 0:
             set_constant_material(&c0);
@@ -335,7 +337,7 @@ void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
         if (v < 0) {
             v = 0;
         }
-        send_6x2F_change_player_hp(0xFFFF, p->get_entity_id(), v);
+        send_6x2F_change_player_hp(NO_ENTITY_ID, p->get_entity_id(), v);
     }
 }
 
@@ -353,7 +355,7 @@ void TObjFogCollisionPoison::draw_debug_text() {
 
 void TObjFogCollisionPoison::clear_state_array() {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ARRAY_COUNT(fog_collision_poison_instances); i++) {
         fog_collision_poison_instances[i] = 0;
     }
 }
@@ -397,7 +399,7 @@ void TObjFogCollision_Manager::record_hit(s32 level, s32 link) {
 
 void record_fog_collision_hit(s32 index, s32 level, s32 link) {
     TObjFogCollision_Manager *manager;
-    if ((index >= 0) && (index < 0xC)) {
+    if ((index >= 0) && (index < ARRAY_COUNT(fog_collision_poison_instances))) {
         manager = fog_collision_poison_instances[index];
         if (manager != 0) {
             manager->record_hit(level, link);
@@ -417,8 +419,8 @@ void TObjFogCollision_Manager::run_task() {
                 }
                 if (level < 0) {
                     level = 0;
-                } else if (level >= 0x80) {
-                    level = 0x7F;
+                } else if (level >= 128) {
+                    level = 127;
                 }
                 if (fog_link != 0) {
                     TFogCtrl::select_fog_for_viewport(this->player, level, 0);
@@ -450,7 +452,7 @@ void TObjFogCollision_Manager::run_task() {
 // per client; callers pass the client as u16).
 TObjFogCollisionPoison_Ticker::TObjFogCollisionPoison_Ticker(TObject *parent, u16 client) : TObject(parent) {
     this->client = client;
-    damage_interval = 0x96;
+    damage_interval = 150;
     damage_timer = 0;
     contact_ticks = 0;
 }
@@ -470,18 +472,18 @@ void TObjFogCollisionPoison_Ticker::run_task() {
             if (damage_timer >= damage_interval) {
                 poison->apply_poison_damage(client);
                 damage_timer = 0;
-                damage_interval = 0x1E;
+                damage_interval = 30;
             }
             contact_ticks++;
         } else {
-            damage_interval = 0x96;
+            damage_interval = 150;
             contact_ticks = 0;
         }
         if (contact_ticks == 1) {
             poison->play_poison_sound();
             return;
         }
-        if (contact_ticks > 0x3C) {
+        if (contact_ticks > 60) {
             poison->play_poison_persistent_sound();
         }
     }

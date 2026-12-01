@@ -55,7 +55,7 @@ void TObjBoss5Pillar::run_task() {
         if (this->smoke != NULL) {
             park_pillar_smoke_particles(this->smoke);
         }
-        if (this->timer++ > 0x1E) {
+        if (this->timer++ > 30) {
             if (this->smoke != NULL) {
                 this->smoke->queue_destruction();
                 this->smoke = NULL;

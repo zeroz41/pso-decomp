@@ -19,6 +19,8 @@
 #include "pso/render/GinjaDrawUtil.h"
 #include "pso/render/TextureLoad.h"
 #include <dolphin/gx/GXBump.h>
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 typedef void (TEffIndirectCtrl::*IndirectTask)();
 
@@ -35,7 +37,7 @@ u16 *indirect_effect_tile_buffer;
 // Built -inline off,deferred: functions come out in reverse source order.
 
 TEffIndirectRecipe *get_indirect_recipe(s32 index) {
-    if (index >= 0x40) return 0;
+    if (index >= 64) return 0;
     return &indirect_recipe_buffer[index];
 }
 
@@ -48,19 +50,19 @@ void TEffIndirectCtrl::resume_indirect_effect() { paused = 0; }
 void load_indirect_info() {
     s32 i;
     s32 j;
-    indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(0x200);
-    memset(indirect_recipe_buffer, 0, 0x200);
+    indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(512);
+    memset(indirect_recipe_buffer, 0, 512);
     indirect_effect_tile_buffer = (u16 *)xmalloc(0x2000);
     if (indirect_effect_tile_buffer != NULL) {
         i = 0;
         do {
             j = 0;
             do {
-                indirect_effect_tile_buffer[i * 0x40 + j] = calc_i8_tiled_texel_offset(j, i, 0x40);
+                indirect_effect_tile_buffer[i * 64 + j] = calc_i8_tiled_texel_offset(j, i, 64);
                 j++;
-            } while (j < 0x40);
+            } while (j < 64);
             i++;
-        } while (i < 0x40);
+        } while (i < 64);
     }
     read_disc_file(indinfo_dat_filename, indirect_recipe_buffer);
 }
@@ -91,17 +93,17 @@ void load_indirect_dat() {
     u8 *p;
     s32 k;
     fail = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); i++) {
         TEffIndirectCtrl::source_buffers[i] = NULL;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); i++) {
         TEffIndirectCtrl::source_buffers[i] = (TEffIndirectSource *)xmalloc(sizeof(TEffIndirectSource));
         if (TEffIndirectCtrl::source_buffers[i] == NULL) {
             fail = 1;
         }
     }
     if (fail != 0) {
-        for (j = 0; j < 8; j++) {
+        for (j = 0; j < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); j++) {
             if (TEffIndirectCtrl::source_buffers[j] != NULL) {
                 xfree(TEffIndirectCtrl::source_buffers[j]);
                 TEffIndirectCtrl::source_buffers[j] = NULL;
@@ -112,7 +114,7 @@ void load_indirect_dat() {
     if (p != NULL) {
         buf = p;
         if (read_disc_file(indirect_dat_filename, p) == 0x8100) {
-            for (k = 0; k < 8; k++) {
+            for (k = 0; k < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); k++) {
                 memcpy(TEffIndirectCtrl::source_buffers[k], p, sizeof(TEffIndirectSource));
                 p += sizeof(TEffIndirectSource);
             }
@@ -130,7 +132,7 @@ void TEffIndirectCtrl::free_all() {
 
     clear_indirect_effect_ctrl_table();
     free_buffers();
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(source_buffers); i++) {
         if (source_buffers[i] != NULL) {
             xfree(source_buffers[i]);
             source_buffers[i] = NULL;
@@ -180,7 +182,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
   u32 w;
   flags = 0;
   count = 0;
-  offset = (s32) (((f32) (u8) amplitude) * sin_table_lookup((s32) (182.04445f * ((f32) phase))));
+  offset = (s32) (((f32) (u8) amplitude) * sin_table_lookup((s32) (DEGREES_TO_ANGLE * ((f32) phase))));
   if (scroll_x != 0)
   {
     flags |= 1;
@@ -203,7 +205,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
           v += offset;
           if (((s16) v) >= 0xFF)
           {
-            v = 0xFE;
+            v = 254;
           }
           if (((s16) v) <= 0)
           {
@@ -227,7 +229,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
       off16++;
       off16--;
       at = start;
-      for (k = 0; k < 64; k++)
+      for (k = 0; k < ARRAY_COUNT(buf); k++)
       {
         if (first)
         {
@@ -243,7 +245,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
           w += off16;
           if (w >= 0xFF)
           {
-            w = 0xFE;
+            w = 254;
           }
           if (w <= 0)
           {
@@ -253,12 +255,12 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
         buf[k].val = w;
         buf[at].idx = idx;
         at++;
-        if (at >= 64)
+        if (at >= ARRAY_COUNT(buf))
         {
-          at -= 64;
+          at -= ARRAY_COUNT(buf);
         }
       }
-      for (k = 0; k < 64; k++)
+      for (k = 0; k < ARRAY_COUNT(buf); k++)
       {
         p[buf[k].idx] = buf[k].val;
       }
@@ -284,14 +286,14 @@ void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
     s16 row;
     s32 y;
     for (y = 0; y < 64; y++) {
-        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_y + y * phase_step))));
+        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_y + y * phase_step))));
         for (x = 0; x < 64; x++) {
-            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
-            i = get_indirect_tile_coord(x, y, 0x40);
+            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
+            i = get_indirect_tile_coord(x, y, 64);
             v = pixels[i];
             v += off;
             if ((s16)v >= 0xFF) {
-                v = 0xFE;
+                v = 254;
             }
             if ((s16)v <= 0) {
                 v = 0;
@@ -311,14 +313,14 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
     s16 row;
     s32 x;
     for (y = 0; y < 64; y++) {
-        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_y + y * phase_step))));
+        row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_y + y * phase_step))));
         for (x = 0; x < 64; x++) {
-            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(182.04445f * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
+            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
             v = *pixels;
             if ((s16)v != 0xFF) {
                 v = v + off;
                 if ((s16)v >= 0xFF) {
-                    v = 0xFE;
+                    v = 254;
                 }
                 if ((s16)v <= 0) {
                     v = 0;
@@ -358,7 +360,7 @@ TEffIndirectCtrl::TEffIndirectCtrl(s32 kind, TObject *parent) : TObject(parent) 
     global_index += k * 1000;
     texture_list->textures = &texture_entry;
     texture_list->nbTexture = 1;
-    texture_info->set_render_rect(NULL, 1, 0x40, 0x40);
+    texture_info->set_render_rect(NULL, 1, 64, 64);
     set_texture_name(&texture_entry, texture_info, global_index, 0x8800000);
     load_texture_list(texture_list);
     pixels = (u8 *)texture_list->textures->texture->surface->header.pixels;
@@ -392,7 +394,7 @@ void TEffIndirectCtrl::run_task() {
             &TEffIndirectCtrl::update_eff_indirect,
         };
         if ((actor_frame_tick & 0x1F) == 0) {
-            jitter = recipe->variation * (3.0517578e-05f * rand());
+            jitter = recipe->variation * ((1.0f / 32768.0f) * rand());
         }
         if (recipe->mode < 3) {
             (this->*modes[recipe->mode])();
@@ -484,12 +486,12 @@ void setup_indirect_tev_ordinary(TEffIndirectCtrl *ctrl, s32 sampler, s32 scale,
 void reset_indirect_effect_ctrl_table() {
     s32 i;
     indirect_effect_ctrl_count = 0;
-    for (i = 0; i < 6; i++) indirect_effect_ctrl_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(indirect_effect_ctrl_table); i++) indirect_effect_ctrl_table[i] = 0;
 }
 
 void clear_indirect_effect_ctrl_table() {
     s32 i;
-    for (i = 0; i < 6; i++) indirect_effect_ctrl_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(indirect_effect_ctrl_table); i++) indirect_effect_ctrl_table[i] = 0;
 }
 
 void play_particle_at_active_slot(s32 kind, s32 sampler, s32 scale, s32 alternate, s32 unused, s32 second) {
@@ -522,7 +524,7 @@ s8 find_indirect_effect_ctrl(s32 kind) {
 }
 
 void register_indirect_effect_ctrl(s32 kind) {
-    if (find_indirect_effect_ctrl(kind) < 0 && indirect_effect_ctrl_count < 6) {
+    if (find_indirect_effect_ctrl(kind) < 0 && indirect_effect_ctrl_count < ARRAY_COUNT(indirect_effect_ctrl_table)) {
         indirect_effect_ctrl_table[indirect_effect_ctrl_count] = new TEffIndirectCtrl(kind, tl_01);
         indirect_effect_ctrl_count++;
     }

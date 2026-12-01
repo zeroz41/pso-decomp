@@ -27,11 +27,11 @@ void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
     s32 elapsed;
 
     timer = this->timer;
-    if (timer <= 0x96) {
+    if (timer <= 150) {
         fade0 = 1.0f;
         fade1 = (15.0f - (f32) timer) / 15.0f;
     } else {
-        elapsed = timer - 0x96;
+        elapsed = timer - 150;
         fade1 = 1.0f;
         fade0 = (15.0f - (f32) elapsed) / 15.0f;
     }

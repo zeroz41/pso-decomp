@@ -31,6 +31,7 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/system/ArrayCount.h"
 
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 
@@ -67,13 +68,13 @@ void TObjBoss1Floor::run_task() {
     s32 i;
     TObjPlayer *player;
     if (TObjEneDD::check_v2_mode()) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(this->player_emitters); i++) {
             player = get_player_by_client_id(i);
             if (player != NULL) {
                 Vec pos = player->position;
                 pos.y -= 4.0f;
                 if (this->player_emitters[i] == NULL) {
-                    this->player_emitters[i] = create_particle_emitter(&pos, 0x144);
+                    this->player_emitters[i] = create_particle_emitter(&pos, 324);
                 } else {
                     this->player_emitters[i]->set_position(&pos);
                 }
@@ -87,7 +88,7 @@ void TObjBoss1Floor::run_task() {
 
 TObjBoss1Floor::~TObjBoss1Floor() {
     s32 i;
-    for (i = 0; i * 0x10 != 0; i++) {
+    for (i = 0; i * 16 != 0; i++) {
         if (this->player_emitters[i] != NULL) {
             this->player_emitters[i]->queue_destruction();
             this->player_emitters[i] = NULL;
@@ -100,7 +101,7 @@ TObjBoss1Floor::TObjBoss1Floor(TObject *parent) : TObject(parent) {
     this->position.x = 0.0f;
     this->position.y = 0.0f;
     this->position.z = 0.0f;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->player_emitters); i++) {
         this->player_emitters[i] = NULL;
     }
 }
@@ -125,7 +126,7 @@ void TObjBoss1MokoHill_Solo::render() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         model_render_flags |= 0x800;
-        set_chunk_material_override_pair(0xFF00, 0x100);
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
         draw_chunk_object(dragon_ground_resource->models[3].model);
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
         chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;

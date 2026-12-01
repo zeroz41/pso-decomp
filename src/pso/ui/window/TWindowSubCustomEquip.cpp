@@ -27,6 +27,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 
@@ -96,11 +98,11 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
         return;
     }
     t = &custom_equip_cursor_frame_uv_table[frame & 0xF];
-    scale = (-1.0f) / (0.299f * depth_scale + context->depth);
+    scale = -1.0f / (0.299f * depth_scale + context->depth);
     set_additive_blend();
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
-    set_draw_texture_and_color(0xC, -1);
+    set_draw_texture_and_color(12, -1);
     r.x0 = position->x + context->inner_x;
     r.y0 = position->y + context->inner_y;
     r.x1 = 72.32f + r.x0;
@@ -255,16 +257,16 @@ void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
     WindowSpritePart *c;
     WindowSpritePart *d;
     if (this->front_bank == 0) {
-        a = static_cast<WindowSpritePart *>(get_array_entry(0x11));
-        b = static_cast<WindowSpritePart *>(get_array_entry(0x10));
+        a = static_cast<WindowSpritePart *>(get_array_entry(17));
+        b = static_cast<WindowSpritePart *>(get_array_entry(16));
         c = static_cast<WindowSpritePart *>(get_array_entry(8));
         d = static_cast<WindowSpritePart *>(get_array_entry(7));
         p = static_cast<WindowSpritePart *>(get_array_entry(9));
     } else {
         a = static_cast<WindowSpritePart *>(get_array_entry(8));
         b = static_cast<WindowSpritePart *>(get_array_entry(7));
-        c = static_cast<WindowSpritePart *>(get_array_entry(0x11));
-        d = static_cast<WindowSpritePart *>(get_array_entry(0x10));
+        c = static_cast<WindowSpritePart *>(get_array_entry(17));
+        d = static_cast<WindowSpritePart *>(get_array_entry(16));
         p = static_cast<WindowSpritePart *>(get_array_entry(0));
     }
     pos.x = 45.0f + p->x;
@@ -289,7 +291,7 @@ void TWindowSubCustomEquip::layout_entry_group(s32 index) {
   s32 idx;
   s32 v;
   base = static_cast<WindowSpritePart *>(get_array_entry(index));
-  for (i = 0; i < 3; i++)
+  for (i = 0; i < ARRAY_COUNT(custom_equip_entry_offset_table); i++)
   {
     idx = index + i;
     e1 = static_cast<WindowSpritePart *>(get_array_entry(idx + 1));
@@ -346,7 +348,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
         shade = (0.5f * cos_table_lookup(angle + 0xFFFF4E00)) + 1.0f;
         part->depth = 0.1f;
         brightness = (s32) (255.0f * shade);
-        part->color = (s32) ((u8) brightness | (((brightness << 0x10) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
+        part->color = (s32) ((u8) brightness | (((brightness << 16) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
         return;
     }
     part->depth = 0.6f;
@@ -374,12 +376,12 @@ void TWindowSubCustomEquip::update_rotate_anim() {
         this->front_bank = 0;
         this->back_bank = 1;
         place_bank_slot_on_ring(this->angle, 9);
-        place_bank_slot_on_ring(this->angle + 0x8000, 0);
+        place_bank_slot_on_ring(this->angle + ANGLE_DEGREES(180), 0);
         return;
     }
     this->front_bank = 1;
     this->back_bank = 0;
-    place_bank_slot_on_ring(this->angle + 0x8000, 9);
+    place_bank_slot_on_ring(this->angle + ANGLE_DEGREES(180), 9);
     place_bank_slot_on_ring(this->angle, 0);
 }
 
@@ -401,19 +403,19 @@ void TWindowSubCustomEquip::handle_cursor_input() {
     u8 slot_now;
     u8 slot_wrapped;
     u8 timer;
-    WindowSpritePart *entry_10;
+    WindowSpritePart *entry_16;
     ControllerInputContext *window_choice_setting;
     WindowSpritePart *array_entry;
     controller_index = is_player_input_active((this->client_index));
-    entry_10 = static_cast<WindowSpritePart *>(get_array_entry(0x10));
+    entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
     array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
     timer = this->bank_swap_timer;
     if ((s8) timer > 0) {
         this->bank_swap_timer = (timer - 1);
-        entry_10->color = -1;
+        entry_16->color = -1;
         array_entry->color = -1;
     } else {
-        entry_10->color = 0xFF666666;
+        entry_16->color = 0xFF666666;
         array_entry->color = 0xFF666666;
     }
     window_choice_setting = &controller_input_state.controllers[controller_index];
@@ -483,7 +485,7 @@ TWindowSubCustomEquip::~TWindowSubCustomEquip() {
     delete status_disp;
 }
 
-TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(0xF)) {
+TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(15)) {
     WindowHeading *heading;
     this->m_name = TWindowSubCustomEquip::class_name;
     this->client_index = slot;
@@ -495,7 +497,7 @@ TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&cust
     this->back_bank = 1;
     this->cursor_frame = 0;
     this->angle = 0xB200;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(0x23), this->client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(35), this->client_index);
     status_disp = heading;
     this->refresh_palette_slots();
 }

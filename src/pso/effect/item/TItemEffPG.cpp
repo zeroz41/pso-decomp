@@ -29,6 +29,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/math/AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first, so
 // the vtables come out in the original's order.
@@ -142,7 +143,7 @@ TItemEffPGModel::TItemEffPGModel(TItemEffPG *parent, ItemEffPGParams *params) : 
     color.r = 0.0f;
     color.g = 0.0f;
     color.b = 0.0f;
-    particle = create_particle_emitter(&position, 0x83);
+    particle = create_particle_emitter(&position, 131);
     fading = 0;
 }
 
@@ -154,8 +155,8 @@ TItemEffPGModel::~TItemEffPGModel() {
 }
 
 void TItemEffPGModel::run_task() {
-    rotation_y += 0x71C;
-    child_rotation_y -= 0xE38;
+    rotation_y += ANGLE_DEGREES(10);
+    child_rotation_y -= ANGLE_DEGREES(20);
     if (fading == 0) {
         f32 current_scale = scale.z;
         if (current_scale < max_scale) {

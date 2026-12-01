@@ -3,6 +3,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/math/AngleLookup.h"
+#include "pso/math/AngleUnits.h"
 
 
 const char *TObjTailsTailsMove_name = "TObjTailsTailsMove";
@@ -69,7 +70,7 @@ void TObjTailsTailsMove::transform_vertex_list() {
 
 void TObjTailsTailsMove::advance_phase() {
     transform_vertex_list();
-    m_phase += 0x444;
+    m_phase += ANGLE_DEGREES(6);
 }
 
 void TObjTailsTailsMove::find_vertex_list() {

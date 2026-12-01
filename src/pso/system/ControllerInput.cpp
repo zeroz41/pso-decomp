@@ -12,6 +12,8 @@
 #include "pso/system/data/pso_date.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 const u32 input_button_mask_table[14] = {
     0x10, 0x20, 0x40, 0x80, 0x100000, 0x200000, 0x400000, 0x800000,
@@ -44,7 +46,7 @@ void clear_controller_reset_request() { controller_reset_requested = 0; }
 
 s32 any_pad_input_active() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.sources); i++) {
         PadSlot *slot = controller_input_state.sources[i];
         if (slot->pressed != 0 || slot->trigR >= 10 || slot->trigL >= 10 || slot->stickX >= 10 || slot->stickX <= -10 || slot->stickY >= 10 || slot->stickY <= -10) {
             return 1;
@@ -167,47 +169,47 @@ s32 keyboard_get_ascii_key() {
   switch (key)
   {
     case 0x33:
-      return 0x30;
+      return '0';
     case 0x61:
-      return 0xD;
+      return '\r';
     case 0x4C:
       return 0x1B;
     case 0x50:
-      return 8;
+      return '\b';
     case 0x51:
-      return (float) 9;
+      return (float) '\t';
     case 0x3C:
-      result = 0x2C;
+      result = ',';
       if (shift_held != 0)
     {
-      return 0x3C;
+      return '<';
     }
       return result;
     case 0x3D:
-      result = 0x2E;
+      result = '.';
       if (shift_held != 0)
     {
-      return 0x3E;
+      return '>';
     }
       return result;
     case 0x39:
-      result = 0x3B;
+      result = ';';
       if (shift_held != 0)
     {
-      return 0x2B;
+      return '+';
     }
       return result;
     case 0x3A:
-      result = 0x3A;
+      result = ':';
       if (shift_held != 0)
     {
-      return 0x2A;
+      return '*';
     }
       return result;
     case 0x52:
       if (shift_held != 0)
     {
-      return 0x5F;
+      return '_';
     }
     default:
       result = 0;
@@ -219,22 +221,22 @@ void update_pad_recalibration(void) {
     s32 i;
     s32 j;
     u32 channels[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
         if ((controller_input_state.controllers[i].buttons & 0x40A) == 0x40A) {
             pad_recalibration_hold_frames[i]++;
             if (15.0 == (f64)pad_recalibration_hold_frames[i]) {
                 controller_reset_requested = 1;
-                for (j = 0; j < 4; j++) {
+                for (j = 0; j < ARRAY_COUNT(channels); j++) {
                     PADRecalibrate(channels[j]);
                 }
             } else if ((f64)pad_recalibration_hold_frames[i] > 15.0) {
-                pad_recalibration_hold_frames[i] = 0x10;
+                pad_recalibration_hold_frames[i] = 16;
             }
         } else {
             pad_recalibration_hold_frames[i] = 0;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
         if ((controller_input_state.controllers[i].buttons & 0x608) == 0x608) {
             pad_recalibration_counters[i]++;
             if ((f32)pad_recalibration_counters[i] >= 9.0e1f) {
@@ -247,7 +249,7 @@ void update_pad_recalibration(void) {
     }
     if (check_reset_button() != 0) {
         controller_reset_requested = 1;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < ARRAY_COUNT(channels); j++) {
             PADRecalibrate(channels[j]);
         }
     }
@@ -302,7 +304,7 @@ void controller_stuff(void) {
                 sources = controller_physical_port_bank.sources;
                 state = &controller_physical_port_bank;
             }
-            for (i = 0; i < 4; pad++, i++) {
+            for (i = 0; i < ARRAY_COUNT(state->source_status); pad++, i++) {
                 slot = *sources++;
                 if (state->source_status[i] == 1) {
                     previous = pad->buttons;
@@ -320,19 +322,19 @@ void controller_stuff(void) {
                     pad->cstick_x = cstick_x;
                     cstick_y = -slot->substickY;
                     pad->cstick_y = cstick_y;
-                    if ((-31.0f) < stick_x && stick_x <= 31.0f) {
+                    if (-31.0f < stick_x && stick_x <= 31.0f) {
                         stick_x = 0.0f;
                         pad->stick_x = 0;
                     }
-                    if ((-31.0f) < stick_y && stick_y <= 31.0f) {
+                    if (-31.0f < stick_y && stick_y <= 31.0f) {
                         stick_y = 0.0f;
                         pad->stick_y = 0;
                     }
-                    if ((-31.0f) < cstick_x && cstick_x <= 31.0f) {
+                    if (-31.0f < cstick_x && cstick_x <= 31.0f) {
                         cstick_x = 0.0f;
                         pad->cstick_x = 0;
                     }
-                    if ((-31.0f) < cstick_y && cstick_y <= 31.0f) {
+                    if (-31.0f < cstick_y && cstick_y <= 31.0f) {
                         cstick_y = 0.0f;
                         pad->cstick_y = 0;
                     }
@@ -385,15 +387,15 @@ void controller_stuff(void) {
                     map_c_stick_to_buttons(pad, pad->cstick_x, pad->cstick_y, previous);
                     if (camera_ctrl_instance != NULL) {
                         if (is_split_screen()) {
-                            stick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
-                            cstick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
+                            stick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(RADIANS_TO_ANGLE * atan2_float(stick_x, stick_y));
+                            cstick_angle = camera_ctrl_instance->view_yaw[i] + (s32)(RADIANS_TO_ANGLE * atan2_float(cstick_x, cstick_y));
                         } else {
-                            stick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
-                            cstick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
+                            stick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(RADIANS_TO_ANGLE * atan2_float(stick_x, stick_y));
+                            cstick_angle = camera_ctrl_instance->view_yaw[0] + (s32)(RADIANS_TO_ANGLE * atan2_float(cstick_x, cstick_y));
                         }
                     } else {
-                        stick_angle = (s32)(10430.38043493439 * atan2_float(stick_x, stick_y));
-                        cstick_angle = (s32)(10430.38043493439 * atan2_float(cstick_x, cstick_y));
+                        stick_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(stick_x, stick_y));
+                        cstick_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(cstick_x, cstick_y));
                     }
                     pad->stick_angle = (u16)stick_angle;
                     pad->cstick_angle = (u16)cstick_angle;
@@ -411,7 +413,7 @@ void controller_stuff(void) {
                     pad->cstick_y = controller_default_pad_state.substickY;
                     pad->stick_angle = 0;
                     pad->stick_magnitude = 0.0f;
-                    for (j = 0; j < 14; j++) {
+                    for (j = 0; j < ARRAY_COUNT(pad->hold_frames); j++) {
                         pad->hold_frames[j] = 0;
                     }
                     pad->held_with_sticks = 0;
@@ -442,7 +444,7 @@ void bind_controller_devices(void) {
     status = controller_input_state.source_status;
     devices = controller_device_id_table;
     bank_status = controller_physical_port_bank.source_status;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_physical_port_bank.source_status); i++) {
         slot = get_pad_slot(*devices++);
         if (*slot->conn & 1) {
             *bank_sources++ = slot;
@@ -454,7 +456,7 @@ void bind_controller_devices(void) {
     }
     devices = controller_device_id_table;
     if (is_split_screen()) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(controller_device_id_table); i++) {
             slot = get_pad_slot(*devices++);
             if (*slot->conn & 1) {
                 *sources++ = slot;
@@ -466,7 +468,7 @@ void bind_controller_devices(void) {
         }
     } else {
         count = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(controller_device_id_table); i++) {
             slot = get_pad_slot(*devices++);
             if (slot != NULL && (*slot->conn & 1)) {
                 *sources = slot;
@@ -475,7 +477,7 @@ void bind_controller_devices(void) {
                 *status++ = 1;
             }
         }
-        for (; count < 4; count++) {
+        for (; count < ARRAY_COUNT(controller_input_state.sources); count++) {
             *sources++ = &controller_default_pad_state;
             *status++ = 0;
         }
@@ -488,7 +490,7 @@ void reset_controller_input_state(void) {
     ControllerInputContext *pad;
 
     pad = controller_input_state.controllers;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
         pad->buttons = controller_default_pad_state.held;
         pad->not_held = controller_default_pad_state.notHeld;
         pad->pressed_buttons = controller_default_pad_state.pressed;
@@ -501,7 +503,7 @@ void reset_controller_input_state(void) {
         pad->cstick_y = controller_default_pad_state.substickY;
         pad->stick_angle = 0;
         pad->stick_magnitude = 0.0f;
-        for (j = 0; j < 14; j++) {
+        for (j = 0; j < ARRAY_COUNT(pad->hold_frames); j++) {
             pad->hold_frames[j] = 0;
         }
         pad->held_with_sticks = 0;
@@ -544,7 +546,7 @@ void copy_controller_input(ControllerInputContext *destination, ControllerInputC
 
 void init_pad_state() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_recalibration_counters); i++) {
         pad_recalibration_counters[i] = 0;
     }
     controller_input_state.sources[0] = get_pad_slot(0);
@@ -554,7 +556,7 @@ void init_pad_state() {
     lbl_805D5D08 = 0;
     controller_reset_requested = 0;
     keyboard_reset_button_pressed = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_recalibration_hold_frames); i++) {
         pad_recalibration_hold_frames[i] = 0;
     }
     controller_polling_enabled = 1;
@@ -565,7 +567,7 @@ s32 ControllerInputContext::poll_key_state() {
     s32 j;
     buttons = 0;
     pressed_buttons = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_poll_key_codes); i++) {
         if (keyboard_read_input((u8)keyboard_poll_key_codes[i]) != 0) {
             buttons |= TKeyBoardControl_key_bit_table[i];
         }
@@ -583,7 +585,7 @@ s32 ControllerInputContext::poll_key_state() {
 
 void accumulate_key_bits(s32 key, u32 *buttons) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(keyboard_poll_key_codes); i++) {
         if (key == (s32)keyboard_poll_key_codes[i]) {
             *buttons |= TKeyBoardControl_key_bit_table[i];
         }
@@ -601,31 +603,31 @@ void set_stick_button_bits(ControllerInputContext *pad, u32 mask, u32 previous) 
 }
 
 void map_c_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous) {
-    if (y > 0x30) {
+    if (y > 48) {
         set_stick_button_bits(pad, 0x08000000, previous);
-    } else if (y < -0x30) {
+    } else if (y < -48) {
         set_stick_button_bits(pad, 0x04000000, previous);
     }
-    if (x > 0x30) {
+    if (x > 48) {
         set_stick_button_bits(pad, 0x20000000, previous);
         return;
     }
-    if (x < -0x30) {
+    if (x < -48) {
         set_stick_button_bits(pad, 0x10000000, previous);
     }
 }
 
 void map_main_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous) {
-    if (y > 0x30) {
+    if (y > 48) {
         set_stick_button_bits(pad, 0x200000, previous);
-    } else if (y < -0x30) {
+    } else if (y < -48) {
         set_stick_button_bits(pad, 0x100000, previous);
     }
-    if (x > 0x30) {
+    if (x > 48) {
         set_stick_button_bits(pad, 0x800000, previous);
         return;
     }
-    if (x < -0x30) {
+    if (x < -48) {
         set_stick_button_bits(pad, 0x400000, previous);
     }
 }
@@ -658,16 +660,16 @@ void update_button_hold_counters(ControllerInputContext *pad) {
 }
 
 s32 all_direction_mask(ControllerInputContext *pad, s32 mask) {
-    s32 bits = mask | ((mask << 0x10) & 0xF00000);
-    return bits | ((bits << 0x16) & 0x3C000000);
+    s32 bits = mask | ((mask << 16) & 0xF00000);
+    return bits | ((bits << 22) & 0x3C000000);
 }
 
 s32 cstick_direction_mask(ControllerInputContext *pad, s32 mask) {
-    return (mask & 0xFFFFFF0F) | ((mask << 0x16) & 0x3C000000);
+    return (mask & 0xFFFFFF0F) | ((mask << 22) & 0x3C000000);
 }
 
 s32 pack_button_mask(ControllerInputContext *pad, s32 mask) {
-    return (mask & 0xFF0FFFFF) | ((mask << 0x16) & 0x3C000000);
+    return (mask & 0xFF0FFFFF) | ((mask << 22) & 0x3C000000);
 }
 
 s32 test_flags_04_packed(ControllerInputContext *pad, s32 mask) {
@@ -715,7 +717,7 @@ s32 check_packed_flag_match(ControllerInputContext *pad, u32 mask, s32 delay, s3
         return 0;
     }
     result = 0;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ARRAY_COUNT(input_button_mask_table); i++) {
         if (mask & input_button_mask_table[i]) {
             elapsed = pad->hold_frames[i] - (delay + 1);
             if (elapsed >= 0 && elapsed % period == 0) {
@@ -730,7 +732,7 @@ s32 input_press_or_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 
     if (!mask) return 0;
     if (pad->pressed_with_sticks & mask) return 1;
     s32 result = 0;
-    for (int i = 0; i < 14; ++i) {
+    for (int i = 0; i < ARRAY_COUNT(input_button_mask_table); ++i) {
         if (mask & input_button_mask_table[i]) {
             const s32 elapsed = pad->hold_frames[i] - (delay + 1);
             if (elapsed >= 0 && elapsed % period == 0) result |= 1;

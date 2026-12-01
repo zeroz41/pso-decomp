@@ -10,15 +10,15 @@ extern const char file_extension_dot = '.';
 void file_debug_printf(const char *format, ...) {}
 
 s32 replace_file_extension(char *dest, char *filename, const char *suffix) {
-    char buf[0x20];
+    char buf[32];
     char *p;
     s32 n;
-    memset(buf, 0, 0x20);
+    memset(buf, 0, sizeof(buf));
     if (dest == 0) {
         dest = filename;
     }
     p = buf;
-    for (n = 0x20; n != 0; n--) {
+    for (n = sizeof(buf); n != 0; n--) {
         if (*filename == '.' || *filename == 0) {
             break;
         }
@@ -26,24 +26,24 @@ s32 replace_file_extension(char *dest, char *filename, const char *suffix) {
         p++;
         filename++;
     }
-    if (p > &buf[27]) {
+    if (p > &buf[sizeof(buf) - 5]) {
         return -1;
     }
     p[1] = 0;
     strcat(buf, suffix);
-    strncpy(dest, buf, 0x20);
+    strncpy(dest, buf, sizeof(buf));
     return 0;
 }
 
 s32 change_file_extension(char *dest, char *filename, const char *ext) {
-    char buf[0x20];
+    char buf[32];
     char *p;
     s32 n;
     if (dest == 0) {
         dest = filename;
     }
     p = buf;
-    for (n = 0x20; n != 0; n--) {
+    for (n = sizeof(buf); n != 0; n--) {
         *p = *filename;
         if (*p == '.' || *p == 0) {
             break;
@@ -51,13 +51,13 @@ s32 change_file_extension(char *dest, char *filename, const char *ext) {
         p++;
         filename++;
     }
-    if (p > &buf[27]) {
+    if (p > &buf[sizeof(buf) - 5]) {
         return -1;
     }
     *p = 0;
     strcat(buf, &file_extension_dot);
     strcat(buf, ext);
-    strncpy(dest, buf, 0x20);
+    strncpy(dest, buf, sizeof(buf));
     return 0;
 }
 

@@ -51,6 +51,7 @@
 #include "pso/ui/hud/TLockOnCursor.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/render/TextureState.h"
+#include "pso/object/base/EntityId.h"
 
 
 #undef get_player_by_client_id
@@ -218,7 +219,7 @@ void TPlayerLobbyMarker::render() {
 }
 
 u8 TPlayerLobbyMarker::get_material_index() {
-    if (material_index >= 0xD) material_index = 0;
+    if (material_index >= 13) material_index = 0;
     return material_index;
 }
 
@@ -286,7 +287,7 @@ void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
 void PlayerScaleState::update_camera() {
   camera.position.set(0.0f, 0.6f * (25.43f * get_scalar()), 45.42f * get_scalar());
   camera.target.set(0.0f, 19.8f * get_scalar(), -5.0f);
-  request_follow_camera_offsets(camera.target.get(), camera.position.get(), 0xFFFF);
+  request_follow_camera_offsets(camera.target.get(), camera.position.get(), CAMERA_ALL_VIEWS);
 }
 
 
@@ -330,7 +331,7 @@ TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
 
 
 TPlayerParticleOwner::TPlayerParticleOwner(TObject* parent) : TObject(parent) {
-    player_id = 0xFFFF;
+    player_id = NO_ENTITY_ID;
     particle = 0;
 }
 
@@ -364,7 +365,7 @@ TPlayerSoul::TPlayerSoul(TObject* parent, u16 id) : TPlayerParticleOwner(parent)
     set_player_id(id);
     TObjPlayer* player = get_player();
     if (player != 0) {
-        TParticleCtrl* value = create_particle_emitter(&player->body_center, 0xAF);
+        TParticleCtrl* value = create_particle_emitter(&player->body_center, 175);
         if (value != 0) {
             set_particle(value);
         } else {
@@ -405,7 +406,7 @@ TPlayerLevelFeedback::TPlayerLevelFeedback(TObject* parent, u16 id) : TObject(pa
     timer = 10;
     player = get_player_by_client_id(player_id);
     if (player != NULL) {
-        effect = spawn_particle_effect_with_flags(&player->body_center, 0x23, 0x10);
+        effect = spawn_particle_effect_with_flags(&player->body_center, 35, 0x10);
         if (effect != NULL) effect->set_owner_id(player_id);
     }
 }
@@ -421,7 +422,7 @@ void TPlayerLevelFeedback::run_task() {
     if (remaining < 0) {
         player = get_player_by_client_id(player_id);
         if (player != NULL) {
-            emitter = spawn_particle_effect_with_flags(&player->body_center, 0x20, 0x10);
+            emitter = spawn_particle_effect_with_flags(&player->body_center, 32, 0x10);
             if (emitter != NULL) emitter->set_owner_id(player_id);
         }
         queue_destruction();
@@ -645,7 +646,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_04000000() && player->is_on_current_floor()) {
+            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_400000() && player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {
                         player->render_material_state.fade_color.a = 1.0f;
@@ -740,7 +741,7 @@ TPlyOnCountOver::~TPlyOnCountOver() {}
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
 
 void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
-s32 TObjPlayer::check_flag_04000000() { return check_flag((saddr)((void*)4194304)); }
+s32 TObjPlayer::check_flag_400000() { return check_flag((saddr)((void*)0x400000)); }
 void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
 s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
 PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {

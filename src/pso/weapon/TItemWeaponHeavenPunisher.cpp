@@ -9,6 +9,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 
 void TItemWeaponHeavenPunisher::activate_effect(s32 effect_variant) {
@@ -71,7 +72,7 @@ u32 *copy_attack_targets(u32 *dst, u32 *src) {
     u32 a;
     s32 i;
     *dst = *src;
-    for (i = 0; i < 0x5; i++) {
+    for (i = 0; i < 5; i++) {
         a = src[1];
         b = *(src += 2);
         d[1] = a;
@@ -81,7 +82,7 @@ u32 *copy_attack_targets(u32 *dst, u32 *src) {
 }
 
 TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 TItem *create_heaven_punisher(u8 *item) {
     if (item != NULL) {
@@ -102,6 +103,6 @@ CapturedTarget::CapturedTarget() {
 }
 
 void CapturedTarget::clear() {
-    uid = 0xffff;
+    uid = NO_ENTITY_ID;
     collider_index = 0;
 }

@@ -20,6 +20,7 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/EntityId.h"
 
 // Stored in the object name field by the constructor.
 const char *TObjEnePanarmsAtkColli_class_name = "TObjEnePanarmsAtkColli";
@@ -52,7 +53,7 @@ void TObjEnePanarmsAtkColli::hit_enemy_near(Vec *point) {
     s32 id;
     TObjChara *enemy;
     VecCopy(&position, point);
-    if ((id = find_nearest_hittable_enemy(this, NULL, radius)) != 0xFFFF) {
+    if ((id = find_nearest_hittable_enemy(this, NULL, radius)) != NO_ENTITY_ID) {
         if ((enemy = get_enemy_entity(id)) != NULL && enemy != m_up) {
             hit_enemy(enemy);
         }
@@ -182,8 +183,8 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
     this->type = type;
     last_hit_player = NULL;
     last_hit_enemy = NULL;
-    set_param(0x15);
-    attack_power = ((f32 *)dispatch_shared_handler_a(0x31))[panarms_atk_colli_type_index_table[this->type]];
+    set_param(21);
+    attack_power = ((f32 *)dispatch_shared_handler_a(49))[panarms_atk_colli_type_index_table[this->type]];
     if (attack_power < 0.0f) {
         attack_power = 0.0f;
     }

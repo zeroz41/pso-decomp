@@ -101,15 +101,15 @@ u8 calc_day_of_week(u16 year, u8 month, u8 day) {
 void DateToSeconds(DateStamp *ds, int *out) {
     s32 tbl[12];
     *(MonthStartDays *)tbl = *date_month_start_days;
-    s32 y = ds->year - 0x7D0;
+    s32 y = ds->year - 2000;
     u32 t = y + 2;
-    s32 d = (t >> 2) + y * 0x16D;
+    s32 d = (t >> 2) + y * 365;
     if ((t & 3) == 0 && ds->month <= 2) {
         d -= 1;
     }
     d += tbl[ds->month - 1];
     d += ds->day - 1;
-    *out = ds->second + ((ds->minute + ((ds->hour + d * 0x18) * 0x3C))) * 0x3C;
+    *out = ds->second + ((ds->minute + ((ds->hour + d * 24) * 60))) * 60;
 }
 #pragma pop
 

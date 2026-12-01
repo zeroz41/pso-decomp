@@ -8,13 +8,13 @@
 struct TBoss6Type2;
 class TParticleCtrl;
 
-// A soul that flies from where it spawns to a player (or, for player 0xFFFF, back to the
+// A soul that flies from where it spawns to a player (or, for player NO_ENTITY_ID, back to the
 // Type2 body) over duration frames, carrying particle effect 0x225.
 class TBoss6EffFlowSoul : public TObject {
 public:
     TBoss6Type2 *owner;  // the parent; spawn_flow_soul / create_flow_soul pass the Type2 body
     TParticleCtrl *emitter;
-    u16 player;  // client id to fly to; 0xFFFF flies to the owner
+    u16 player;  // client id to fly to; NO_ENTITY_ID flies to the owner
     Vec position;
     s32 duration;
     s32 age;

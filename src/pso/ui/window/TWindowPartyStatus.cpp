@@ -45,7 +45,7 @@ void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
-    set_draw_texture_and_color(0xB, context->color);
+    set_draw_texture_and_color(11, context->color);
     quad.x0 = context->inner_x;
     quad.y0 = context->inner_y;
     quad.x1 = 114.0f + quad.x0;
@@ -58,9 +58,9 @@ void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     draw_textured_quad_at_depth(&quad.x0, depth);
     end_screen_draw();
     if (scanline_crosses_window(context, &context->inner_x, &context->inner_w)) {
-        begin_window_sweep_draw(0xB);
+        begin_window_sweep_draw(11);
         draw_window_sweep_strip(&quad, context);
-        end_window_sweep_draw(0xB);
+        end_window_sweep_draw(11);
     }
 }
 
@@ -75,7 +75,7 @@ void TWindowPartyStatus::run_task() {
     update_lockon_window(this);
     draw();
     update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(0xAC)));
+    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(172)));
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);
@@ -86,7 +86,7 @@ TWindowPartyStatus::~TWindowPartyStatus() {
 }
 
 TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
-    : TWindowSimpleStatus(get_window_layout_position(0xAB), local_client_id, descriptor) {
+    : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {
     m_name = TWindowPartyStatus::class_name;
     client_index = (s16)slot;
 }

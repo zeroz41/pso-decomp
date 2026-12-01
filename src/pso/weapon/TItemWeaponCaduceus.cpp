@@ -12,7 +12,7 @@ void TItemWeaponCaduceus::emit_marker_effects() {
     TObjPlayer *owner;
 
     get_joint_position(2, &origin);
-    spawn_particle_effect(&origin, 0x1BF);
+    spawn_particle_effect(&origin, 447);
     if (is_mode_two_and_ready()) {
         owner = this->owner;
         TTecFoie::create(owner, &origin, owner->rotation.y, 3);
@@ -22,7 +22,7 @@ void TItemWeaponCaduceus::emit_marker_effects() {
 }
 
 TItemWeaponCaduceus::TItemWeaponCaduceus(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(34);
+    set_weapon_flags(0x22);
 }
 
 TItem *TItemWeaponCaduceus::create(u8 *item) {

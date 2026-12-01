@@ -21,6 +21,7 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on
 
@@ -47,7 +48,7 @@ void G_UseStarAtomizer_6x66::bswap() {
     ((G_ClientIDHeader *)&header)->bswap();
     {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < ARRAY_COUNT(target_client_ids); i++) {
             bswap_16((u16 *)&target_client_ids[i]);
         }
     }
@@ -115,7 +116,7 @@ void TItemObject::use() {
         skip_use_feedback = 0;
         apply_use_effect();
         if (skip_use_feedback == 0) {
-            apply_switch_attack(0x1AF);
+            apply_switch_attack(431);
             notify_owner(0x5B211);
         }
         if (get_item_flags() & ITEM_FLAG_CONSUMABLE) {
@@ -154,11 +155,11 @@ void send_star_atomizer_targets(TObjPlayer *player) {
     LockOnActionSlot *slot;
     s32 i;
     if (player != NULL && player->is_local_or_split_screen() && player->lock_on_cursor != NULL) {
-        slot = player->lock_on_cursor->find_by_pos(4, 0xA);
+        slot = player->lock_on_cursor->find_by_pos(4, 10);
         if (slot != NULL) {
             cmd.init_header();
             cmd.target_client_ids[0] = player->get_entity_id();
-            for (i = 0; i != 3; i++) {
+            for (i = 0; i != ARRAY_COUNT(cmd.target_client_ids) - 1; i++) {
                 cmd.target_client_ids[i + 1] = slot->target_records.get_record(i)->get_entity_id();
             }
             cmd.send();
@@ -205,14 +206,14 @@ void handle_6x66_use_star_atomizer(G_UseStarAtomizer_6x66 *packet) {
                     target->set_hp_clamped(target->get_hpmax());
                     if (is_current_area_item_enabled()) {
                         if (i == 0) {
-                            spawn_particle_effect(&target->body_center, 0x19);
+                            spawn_particle_effect(&target->body_center, 25);
                         }
-                        spawn_particle_effect(&target->body_center, 0xC2);
+                        spawn_particle_effect(&target->body_center, 194);
                     }
                 }
             }
             i += 1;
-        } while (i != 4);
+        } while (i != ARRAY_COUNT(packet->target_client_ids));
     }
 }
 

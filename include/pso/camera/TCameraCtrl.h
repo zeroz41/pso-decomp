@@ -89,7 +89,7 @@ public:
     Vec pos;
     Vec tgt;
     // View angles fed to rotate_matrix_x/y/z, and the field of view given to
-    // set_perspective_projection_from_fov (0x3555 = 75 degrees at reset).
+    // set_perspective_projection_from_fov (ANGLE_DEGREES(75) at reset).
     s32 pitch;
     s32 yaw;
     s32 roll;

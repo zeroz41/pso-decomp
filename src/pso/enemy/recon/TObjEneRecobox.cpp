@@ -89,6 +89,9 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/object/base/EntityId.h"
+#include "pso/system/ArrayCount.h"
 
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
 
@@ -137,10 +140,10 @@ BmlResourceDescriptor recobox_low_bml_descriptor = {
 const char *TObjEneRecobox_name_ref = "TObjEneRecobox";
 
 TObjMotionAction recobox_animation_entries[4] = {
-    {1, 0, 1, 0.1f, 0},
-    {3, 0, 2, 0.6f, 0},
-    {1, 0, 3, 0.1f, 0},
-    {3, 0, 0, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 1, 0.1f, 0},
+    {MOTION_MODE_ONCE, 0, 2, 0.6f, 0},
+    {MOTION_MODE_LOOP, 0, 3, 0.1f, 0},
+    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0},
 };
 
 
@@ -171,10 +174,10 @@ void TObjEneRecobox::load_resources() {
         }
         recobox_static_instance = res;
     }
-    recobox_boss_register_id = register_boss(0x41);
-    recobox_attack_params = dispatch_shared_handler_b(0x41);
-    recobox_shared_object_handle = register_object(0x41);
-    recobox_behavior_params = dispatch_shared_handler_a(0x41);
+    recobox_boss_register_id = register_boss(65);
+    recobox_attack_params = dispatch_shared_handler_b(65);
+    recobox_shared_object_handle = register_object(65);
+    recobox_behavior_params = dispatch_shared_handler_a(65);
     TObjEneRecon::load_resources();
     {
         NpcAnimationBinding binding = recobox_resource_binding_desc;
@@ -204,10 +207,10 @@ u32 TObjEneRecobox::remap_area_sound_id(u32 id) {
     }
     ret = get_current_floor_area();
     switch (ret) {
-    case 0x22:
+    case 34:
         ret = id - 0x40010000 + 0x4E19;
         break;
-    case 0x23:
+    case 35:
         ret = id - 0x40010000 + 0x4E28;
         break;
     default:
@@ -236,7 +239,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     reset_hp(recobox_boss_register_id, recobox_attack_params, recobox_shared_object_handle);
     set_state_flag_4();
     movementParameters = &movement;
-    initialize_enemy_state(0x43);
+    initialize_enemy_state(67);
     wall_reach = 10.0f;
     apply_set_parameters();
     n = set_data->child_count;
@@ -248,7 +251,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     if (recon_max > recon_total) {
         recon_max = recon_total;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(pad_3FC); i++) {
         pad_3FC[i] = 0;
     }
     status_flags = 0;
@@ -256,13 +259,13 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     fade.start_fade_in();
     live_recons = 0;
     spawned_recons = 0;
-    for (i = 0; i < 30; i++) {
-        recon_id_slots[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(recon_id_slots); i++) {
+        recon_id_slots[i] = NO_ENTITY_ID;
     }
-    for (i = 0; i < 6; i++) {
-        live_recon_ids[i] = 0xFFFF;
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
+        live_recon_ids[i] = NO_ENTITY_ID;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
     spawn_timer = 0;
@@ -409,7 +412,7 @@ void TObjEneRecobox::update_child_spawn() {
     id = alloc_child_id();
     set_index = this->set_index + (id - entity_id);
     VecCopy(&pos, get_position_ptr());
-    if (id == 0xFFFF) {
+    if (id == NO_ENTITY_ID) {
         spawned_recons = recon_total;
         return;
     }
@@ -518,7 +521,7 @@ void TObjEneRecobox::update_state(s32 reason) {
         set_next_mode(3);
         return;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             spawn_timer = 0;
             spawn_interval = 30;
             transition_enemy_state(4);
@@ -561,7 +564,7 @@ void TObjEneRecobox::state_close(s32 reason) {
         set_next_mode(5);
         break;
     case 3:
-        if (get_flag_b4() != 0) {
+        if (test_motion_held()) {
             transition_enemy_state(2);
         }
         break;
@@ -600,20 +603,20 @@ void TObjEneRecobox::spawn_debris_chips() {
     const TObjChipParams chip0 = {
         0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
         {5.0f, 5.0f, 5.0f}, {0x400, 0x100, 0x400}, 5, 50, this->position.y, 0.6f,
-        recobox_static_instance->models[3].model, recobox_static_instance->models[3].texlist, 20,
+        recobox_static_instance->models[3].model, recobox_static_instance->models[3].texlist, 0x14,
     };
     const TObjChipParams chip1 = {
         0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
         {4.0f, 4.5f, 4.0f}, {0x200, 0x100, 0x200}, 6, 50, this->position.y, 0.5f,
-        recobox_static_instance->models[4].model, recobox_static_instance->models[3].texlist, 20,
+        recobox_static_instance->models[4].model, recobox_static_instance->models[3].texlist, 0x14,
     };
     const TObjChipParams chip2 = {
         0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
         {4.0f, 4.5f, 4.0f}, {0x200, 0x100, 0x200}, 6, 50, this->position.y, 0.5f,
-        recobox_static_instance->models[5].model, recobox_static_instance->models[3].texlist, 20,
+        recobox_static_instance->models[5].model, recobox_static_instance->models[3].texlist, 0x14,
     };
-    spawn_particle_effect_with_flags(&this->position, 0x45, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 0x46, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 69, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 70, 0x40);
     new TObjChip(tl_05, (TObjChipParams *)&chip0);
     new TObjChip(tl_05, (TObjChipParams *)&chip1);
     new TObjChip(tl_05, (TObjChipParams *)&chip2);
@@ -640,7 +643,7 @@ s32 TObjEneRecobox::has_child_in_anim_5() {
     if (live_recons <= 0) {
         return 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         TObjEneRecon *child = (TObjEneRecon *)find_entity_by_id(live_recon_ids[i]);
         if (child != NULL && child->is_anim_5() == 1) {
             return 1;
@@ -651,12 +654,12 @@ s32 TObjEneRecobox::has_child_in_anim_5() {
 
 void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {
             remove_tracked_id(live_recon_ids[i]);
             live_recons--;
             live_recon_ids[i] = live_recon_ids[live_recons];
-            live_recon_ids[live_recons] = 0xFFFF;
+            live_recon_ids[live_recons] = NO_ENTITY_ID;
             spawned_recons--;
             if (spawned_recons < 0) {
                 spawned_recons = 0;
@@ -668,11 +671,11 @@ void TObjEneRecobox::remove_tracked_target(TObjEneRecon *child) {
 
 void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         if (find_entity_by_id(live_recon_ids[i]) == child) {
             live_recons--;
             live_recon_ids[i] = live_recon_ids[live_recons];
-            live_recon_ids[live_recons] = 0xFFFF;
+            live_recon_ids[live_recons] = NO_ENTITY_ID;
             return;
         }
     }
@@ -708,7 +711,7 @@ s32 TObjEneRecobox::alloc_child_id() {
     s32 i;
     s32 v;
     for (i = 0; i < recon_total; i++) {
-        if (recon_id_slots[i] == 0xFFFF) {
+        if (recon_id_slots[i] == NO_ENTITY_ID) {
             v = (0, entity_id + i);
             slot = i;
             recon_id_slots[slot] = v + 1;
@@ -721,9 +724,9 @@ s32 TObjEneRecobox::alloc_child_id() {
 
 void TObjEneRecobox::remove_tracked_id(s32 id) {
     s32 i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < ARRAY_COUNT(recon_id_slots); i++) {
         if (recon_id_slots[i] == id) {
-            recon_id_slots[i] = 0xFFFF;
+            recon_id_slots[i] = NO_ENTITY_ID;
             return;
         }
     }
@@ -798,10 +801,10 @@ void TObjEneRecobox::render() {
             rotate_matrix_y(0, rotation.y);
             switch (mount_type) {
             case 1:
-                rotate_matrix_x(0, 0x8000);
+                rotate_matrix_x(0, ANGLE_DEGREES(180));
                 break;
             case 2:
-                rotate_matrix_x(0, 0x4000);
+                rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
             TObjEneDD::clear_global_flag_400();
@@ -843,7 +846,7 @@ void TObjEneRecobox::draw_with_debug_info() {
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : SIDE");
             break;
         }
-        debug_printf_at(pack_debug_text_position(0, 0xA), "RECON TOTAL + 1");
+        debug_printf_at(pack_debug_text_position(0, 10), "RECON TOTAL + 1");
         debug_printf_at(pack_debug_text_position(0, 2), "RECON OFFSET MAX(+45.f)");
         debug_printf_at(pack_debug_text_position(0, 3), "RECON ROTATE RAD(+50.f)");
         debug_printf_at(pack_debug_text_position(0, 5), "RECON MAX(Min:0 Max:6)");
@@ -855,10 +858,10 @@ void TObjEneRecobox::draw_with_debug_info() {
         rotate_matrix_y(0, this->rotation.y);
         switch (this->mount_type) {
         case 1:
-            rotate_matrix_x(0, 0x8000);
+            rotate_matrix_x(0, ANGLE_DEGREES(180));
             break;
         case 2:
-            rotate_matrix_x(0, 0x4000);
+            rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }
         TObjEneDD::clear_global_flag_400();

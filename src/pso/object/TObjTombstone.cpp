@@ -41,6 +41,8 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/math/AngleUnits.h"
+#include "pso/system/ArrayCount.h"
 
 
 extern "C" {
@@ -146,7 +148,7 @@ void TObjTombstone::setup(s32 client, const TObjTombstoneRecord *src) {
     this->client_id = client;
     this->record = *src;
     VecCopy(&this->position, &this->record.position);
-    this->rotation.y = this->client_id << 0xD;
+    this->rotation.y = this->client_id << 13;
     this->local_distance = 0.0f;
     this->label_fade = 0.0f;
     this->outline_fade = 0.0f;
@@ -228,7 +230,7 @@ void TObjTombstone::drop_recovery_items() {
 
     items_dropped = 1;
     count = 0;
-    roll = 0.000030517578f * rand();
+    roll = (1.0f / 32768.0f) * rand();
     rate = tombstone_base_matrix.count;
     sum = *rate;
     for (i = 1; i < 5; i++) {
@@ -249,7 +251,7 @@ void TObjTombstone::drop_recovery_items() {
             count = players;
         }
         kind = -1;
-        roll = 0.000030517578f * rand();
+        roll = (1.0f / 32768.0f) * rand();
         rate = tombstone_base_matrix.kind;
         sum = rate[0];
         for (j = 0; j < 6; j++, rate++) {
@@ -260,11 +262,11 @@ void TObjTombstone::drop_recovery_items() {
             sum += rate[1];
         }
         if (kind != -1) {
-            s32 angle = rotation.y - ((count - 1) * 0x2000) / 2;
+            s32 angle = rotation.y - ((count - 1) * ANGLE_DEGREES(45)) / 2;
             TItemData item = tombstone_recovery_item_templates[kind];
             s32 dropped = 0;
             s32 step;
-            for (step = 0; step < 0x10000; step += 0x2000) {
+            for (step = 0; step < ANGLE_DEGREES(360); step += ANGLE_DEGREES(45)) {
                 Vec pos = position;
                 pos.x += 7.5f * cos_table_lookup(angle);
                 pos.z += 7.5f * sin_table_lookup(angle);
@@ -277,7 +279,7 @@ void TObjTombstone::drop_recovery_items() {
                         return;
                     }
                 }
-                angle += 0x2000;
+                angle += ANGLE_DEGREES(45);
             }
         }
     }
@@ -294,33 +296,33 @@ void TObjTombstone::init_parts() {
 
 void TObjTombstone::reset_entries_and_format_name() {
     s32 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(this->labels); i++) {
         this->labels[i][0] = 0;
     }
     format_player_name();
 }
 
 void TObjTombstone::format_player_name() {
-    char buf[0x30];
+    char buf[48];
     char *p;
     TObjPlayer *player;
     char *dst = this->labels[0];
     player = get_player_by_client_id(this->client_id);
     dst[0] = 0;
     if (player != NULL) {
-        strncpy(buf, player->appearance.name, 0x2F);
-        buf[0x2F] = 0;
+        strncpy(buf, player->appearance.name, sizeof(buf) - 1);
+        buf[sizeof(buf) - 1] = 0;
         for (p = buf + strlen(buf) - 1; p > buf && *p == ' '; p--) {
             *p = 0;
         }
         sprintf(dst, "< %s >", buf);
     }
-    dst[0x2F] = 0;
+    dst[47] = 0;
 }
 
 void TObjTombstone::format_label() {
-    sprintf(this->labels[1], "%s%d", get_message_text(0x4D), this->record.deaths);
-    this->labels[1][0x2F] = 0;
+    sprintf(this->labels[1], "%s%d", get_message_text(77), this->record.deaths);
+    this->labels[1][47] = 0;
 }
 
 void TObjTombstone::build_name_text() {
@@ -328,25 +330,25 @@ void TObjTombstone::build_name_text() {
     if (this->record.display_name[0] == 0 || contains_profanity(this->record.display_name) != 0) {
         buf[0] = 0;
     } else {
-        sprintf(buf, "%s%s", get_message_text(0x4C), this->record.display_name);
+        sprintf(buf, "%s%s", get_message_text(76), this->record.display_name);
     }
-    buf[0x2F] = 0;
+    buf[47] = 0;
 }
 
 void TObjTombstone::format_enemy_text() {
-    char fmt[0x30];
+    char fmt[48];
     char *text = this->labels[3];
     const char *name;
     text[0] = 0;
     if (this->record.rt_index > 0) {
         name = enemy_name_for_rt_index(this->record.rt_index);
         if (name != 0) {
-            strncpy(fmt, get_message_text(0x4E), 0x2F);
-            fmt[0x2F] = 0;
+            strncpy(fmt, get_message_text(78), sizeof(fmt) - 1);
+            fmt[sizeof(fmt) - 1] = 0;
             sprintf(text, fmt, name);
         }
     }
-    text[0x2F] = 0;
+    text[47] = 0;
 }
 
 void TObjTombstone::format_quoted_name() {
@@ -356,7 +358,7 @@ void TObjTombstone::format_quoted_name() {
     } else {
         sprintf(buf, "\"%s\"", this->record.unit_name);
     }
-    buf[0x2F] = 0;
+    buf[47] = 0;
 }
 
 void TObjTombstone::format_date_text() {
@@ -483,7 +485,7 @@ void TObjTombstone::draw_name_labels() {
     pos.y += 14.0f;
     if (project_to_screen(&screen, &pos) == 0) return;
     m = 0.0f;
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(this->labels); i++) {
         f32 w = calc_text_width(this->labels[i]);
         if (m < w) m = w;
     }
@@ -500,7 +502,7 @@ void TObjTombstone::draw_name_labels() {
     alpha = (s32)(40.0f * sin_table_lookup(this->age << 8)) + 200;
     c1 = (u32)(alpha * a) << 24;
     c2 = ((u32)(alpha * b) << 24) | 0xFFFFFF;
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(this->labels); i++) {
         char *name;
         NJS_POINT2 p = screen;
         name = this->labels[i];
@@ -508,7 +510,7 @@ void TObjTombstone::draw_name_labels() {
             p.x -= 0.5f * TWindowSubStatusDisp::calc_text_width(name);
             if (a > 0.0f) {
                 s32 j;
-                for (j = 0; j < 8; j++) {
+                for (j = 0; j < ARRAY_COUNT(tombstone_name_label_offset_table); j++) {
                     LabelOffset o = tombstone_name_label_offset_table[j];
                     draw_menu_font_string(name, c1, 1, p.x + o.x, p.y + o.y, 0.5f);
                 }
@@ -576,7 +578,7 @@ s32 TObjTombstone::is_other_tombstone_closer() {
         return 0;
     }
     ppos = &player->position;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tombstone_position_table); i++) {
         if (i != this->client_id && -10000.0f != tombstone_position_table[i].y) {
             Vec v = tombstone_position_table[i];
             subtract_vector(&v, ppos);
@@ -659,14 +661,14 @@ void set_tombstone_drop_rates(TObjTombstoneDropRates *rates) {
 
 void reset_tombstone_values() {
     s32 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(tombstone_position_table); i++) {
         tombstone_position_table[i].y = -10000.0f;
     }
 }
 
 extern "C" {
 void set_tombstone_position(s32 i, Vec *pos) {
-    if (i < 0 || i >= 4) {
+    if (i < 0 || i >= ARRAY_COUNT(tombstone_position_table)) {
         return;
     }
     VecCopy(&tombstone_position_table[i], pos);
