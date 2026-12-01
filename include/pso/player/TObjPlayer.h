@@ -388,11 +388,11 @@ struct TObjPlayer : public TObjChara {
     void queue_destruction();
     s32 test_action_mask(s32 bits);
     s32 is_walking();
-    s32 test_action_8000();
-    int test_action_6000();
+    s32 is_in_death_state();
+    int is_hurt_or_knocked_down();
     int is_running();
-    s32 test_action_40000();
-    s32 test_action_80000();
+    s32 is_reviving();
+    s32 is_in_freeze_state();
     int is_inactive();
     s16 get_atp();
     s16 get_atp_range();
@@ -804,7 +804,8 @@ struct TObjPlayer : public TObjChara {
     int is_pk_enabled();
     // Draws a head, cap or attachment part model (a chunk model) at the current matrix.
     static void draw_part_model(NJS_OBJECT *model);
-    int check_flag_40000();
+    // Hidden by 6x22 or by a 6x21 floor change, shown again by 6x23.
+    int is_invisible();
     s32 is_in_tl03_state();
     void sync_status_effect_flags();
     void cancel_status_effects();
@@ -922,7 +923,7 @@ struct TObjPlayer : public TObjChara {
     // saved material state.
     void draw_body_overlay();
     s32 is_in_lobby();
-    s32 check_flag_800000();
+    s32 is_stealth_suit_active();
     void draw(f32 at_frame);
     void restore_hp_and_tp();
     s32 get_regen_interval(s32 timer);

@@ -11,7 +11,7 @@ struct TObjPlayer;
 struct TObjNpcBase;
 
 int test_player_action_10000(TObjPlayer *p);
-int is_player_using_item(TObjPlayer *p);
+int is_player_guarding(TObjPlayer *p);
 int is_player_using_photon_blast(TObjPlayer *p);
 int is_player_casting_technique(TObjPlayer *p);
 int is_player_attacking(TObjPlayer *p);

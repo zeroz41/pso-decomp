@@ -646,7 +646,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_400000() && player->is_on_current_floor()) {
+            if (player->is_inactive() && !player->is_invisible() && player->check_flag_400000() && player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {
                         player->render_material_state.fade_color.a = 1.0f;

@@ -2941,15 +2941,15 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             qst_registers[(u8)dst].i = 6;
             return;
         }
-        if (is_player_using_item(player)) {
+        if (is_player_guarding(player)) {
             qst_registers[(u8)dst].i = 7;
             return;
         }
-        if (player->test_action_6000()) {
+        if (player->is_hurt_or_knocked_down()) {
             qst_registers[(u8)dst].i = 8;
             return;
         }
-        if (player->test_action_8000()) {
+        if (player->is_in_death_state()) {
             qst_registers[(u8)dst].i = 9;
             return;
         }
@@ -2957,11 +2957,11 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
             qst_registers[(u8)dst].i = 10;
             return;
         }
-        if (player->test_action_40000()) {
+        if (player->is_reviving()) {
             qst_registers[(u8)dst].i = 11;
             return;
         }
-        if (player->test_action_80000()) {
+        if (player->is_in_freeze_state()) {
             qst_registers[(u8)dst].i = 12;
             return;
         }
@@ -6049,20 +6049,20 @@ void TLobby::free_luker_object() {
     }
 }
 
-s32 TObjPlayer::test_action_80000() {
+s32 TObjPlayer::is_in_freeze_state() {
     return test_action_mask(0x80000);
 }
-s32 TObjPlayer::test_action_40000() {
+s32 TObjPlayer::is_reviving() {
     return test_action_mask(0x40000);
 }
 int test_player_action_10000(TObjPlayer *p) {
     return p->test_action_mask(0x10000);
 }
-s32 TObjPlayer::test_action_8000() {
+s32 TObjPlayer::is_in_death_state() {
     return test_action_mask(0x8000);
 }
-int TObjPlayer::test_action_6000() { return test_action_mask(0x6000); }
-int is_player_using_item(TObjPlayer *p) { return p->test_action_mask(0x400); }
+int TObjPlayer::is_hurt_or_knocked_down() { return test_action_mask(0x6000); }
+int is_player_guarding(TObjPlayer *p) { return p->test_action_mask(0x400); }
 int is_player_using_photon_blast(TObjPlayer *p) { return p->test_action_mask(0x200); }
 int is_player_casting_technique(TObjPlayer *p) { return p->test_action_mask(0x100); }
 int is_player_attacking(TObjPlayer *p) { return p->test_action_mask(0xE0); }

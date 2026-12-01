@@ -1066,7 +1066,7 @@ void TObjPlayer::restore_state_on_area_entry() {
   obj_clear_flag30_20000(this);
   if (this->is_locally_controlled())
   {
-    if (check_flag_800000())
+    if (is_stealth_suit_active())
     {
       send_disable_stealth_suit_effect();
     }
@@ -1267,7 +1267,7 @@ void TObjPlayer::render_body_pass(f32 f) {
     clear_actor_flags((u32)0x08000000);
     end_effect_render();
     select_actor_lighting(this);
-    if (check_flag_800000() && obj_isState2_324()) {
+    if (is_stealth_suit_active() && obj_isState2_324()) {
         draw(get_frame());
     } else if (!(m_flags & 0x400)) {
         model_render_flags |= 1;
@@ -1298,7 +1298,7 @@ void TObjPlayer::render() {
                 clear_actor_flags((u32)0x08000000);
                 end_effect_render();
                 select_actor_lighting(this);
-                if (check_flag_800000() && obj_isState2_324()) {
+                if (is_stealth_suit_active() && obj_isState2_324()) {
                     draw(get_frame());
                 } else if (!(m_flags & 0x400)) {
                     model_render_flags |= 1;
@@ -5130,7 +5130,7 @@ void handle_6x23_set_player_visible(G_SetPlayerVisible_6x23 *command) {
     }
 }
 
-int TObjPlayer::check_flag_40000() {
+int TObjPlayer::is_invisible() {
     return check_flag(0x40000);
 }
 
@@ -5349,7 +5349,7 @@ void TObjPlayer::start_fall_rumble() {
 }
 
 void TObjPlayer::send_field_state() {
-    if (!this->is_body_collision_inactive() && !check_flag_800000()) {
+    if (!this->is_body_collision_inactive() && !is_stealth_suit_active()) {
         follow_particles.check_hit_by_id_431();
     }
     this->play_sound_if_on_floor(0x42D08);
@@ -5441,7 +5441,7 @@ void TObjPlayer::clear_stealth_suit_flags() {
     this->clear_player_status_flag(0, 0x08000000);
 }
 
-s32 TObjPlayer::check_flag_800000() {
+s32 TObjPlayer::is_stealth_suit_active() {
     return check_flag(0x800000);
 }
 
@@ -6277,7 +6277,7 @@ int TObjPlayer::get_max_level() { return 199; }
 void TObjPlayer::update_movement_effects() {
     if (is_technique_ready() && get_battle_place() == 0 && update_movement_by_screen() != 0 &&
         !test_action_mask(0x408000) && !is_body_collision_inactive() &&
-        !check_flag_800000()) {
+        !is_stealth_suit_active()) {
         follow_particles.emit_movement_effect();
     }
     if (!is_body_collision_inactive() && test_action_mask(2) && contact_surface.has_water_ground_flag()) {
@@ -6286,21 +6286,21 @@ void TObjPlayer::update_movement_effects() {
 }
 
 void TObjPlayer::apply_switch_attack() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_shifta_support();
 }
 
 void TObjPlayer::enemy_spawn_jellen_effect() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_jellen_support_effect_default();
 }
 
 void TObjPlayer::trigger_switch_attack() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_deband_support();
@@ -6308,7 +6308,7 @@ void TObjPlayer::trigger_switch_attack() {
 
 // The support-technique effects: none while the body is inactive or flag 0x800000 is set.
 void TObjPlayer::enemy_spawn_zalure_effect() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_zalure_support();
