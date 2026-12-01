@@ -42,7 +42,7 @@ struct PppAuthState;
 struct PppPapState;
 struct PppBuffers;
 void init_net_buffer_table(struct PppAuthState *auth);
-void init_net_block_620_params(struct PppPapState *pap);
+void init_pap_config(struct PppPapState *pap);
 void init_net_buffer_desc(struct PppBuffers *bufs);
 void stop_network_thread(void);
 void queue_thread_main(void);

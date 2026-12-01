@@ -47,7 +47,7 @@ typedef struct PppAuthState {
 } PppAuthState;
 LAYOUT_ASSERT(PppAuthState_size_check, sizeof(PppAuthState) == 0x40);
 
-/* pap_state: the PAP buffers and settings (Ppp.c), set by init_net_block_620_params. */
+/* pap_state: the PAP buffers and settings (Ppp.c), set by init_pap_config. */
 typedef struct PppPapState {
     u8 *peer_id;                /* the peer id received */
     u8 *password;               /* 0x04: the password received */

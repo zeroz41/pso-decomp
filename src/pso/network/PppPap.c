@@ -16,12 +16,12 @@
 #include "pso/system/ArrayCount.h"
 
 
-void init_net_block_620(void) {
+void term_pap_state(void) {
     term_pap_config(&pap_state);
 }
 
-s32 init_net_block_620_secondary(void) {
-    init_net_block_620_params(&pap_state);
+s32 init_pap_state(void) {
+    init_pap_config(&pap_state);
     return 0;
 }
 
