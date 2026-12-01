@@ -128,7 +128,7 @@ void TObjPlayer::update_state_group() {
 
     clear_velocity();
     clear_state_flag();
-    clear_anim_flag();
+    clear_opposite_gender_motions();
     clear_chair_seated();
     leave_chair_seat();
     set_motion_list(action_provider->get_current_motion_list());
@@ -160,8 +160,8 @@ void TObjPlayer::start_action_18() {
         sit_action = action_provider->get_chair_sit_action();
     }
     set_chair_seat_animation(sit_action);
-    if (get_action_flag() != 0) {
-        update_facing_from_lock();
+    if (uses_opposite_gender_motions() != 0) {
+        apply_opposite_gender_motion_list();
     }
     set_chair_seated();
     this->phase = 0;
@@ -186,8 +186,8 @@ void handle_6xAB(G_CreateLobbyChair_6xAB *command) {
             } else {
                 p->set_action_flag_28();
             }
-            if (m.has_keyboard()) {
-                p->set_anim_flag();
+            if (m.uses_opposite_gender_motions()) {
+                p->set_opposite_gender_motions();
             }
             p->run_action_state_phase(24, 0);
         }
@@ -203,7 +203,7 @@ void TObjPlayer::send_state_sync() {
             pkt.set_alt_chair();
         }
         if (is_keyboard_shift_held()) {
-            pkt.set_keyboard();
+            pkt.set_opposite_gender_motions();
         }
         pkt.send();
     }
@@ -452,7 +452,7 @@ void handle_6xB1(void) {  }
 void TObjPlayer::update_dispatch_v76() {
 
     clear_velocity();
-    clear_anim_flag();
+    clear_opposite_gender_motions();
     clear_lobby_pose_hold();
     set_motion_list(action_provider->get_current_motion_list());
 }
@@ -462,8 +462,8 @@ void TObjPlayer::lobby_animation_phase1_nop() {  }
 void TObjPlayer::do_action() {
     this->action_state = 23;
     run_action_state_phase(this->mode, 6);
-    if (get_action_flag() != 0) {
-        update_facing_from_lock();
+    if (uses_opposite_gender_motions() != 0) {
+        apply_opposite_gender_motion_list();
     }
     if (obj_isState2_324()) {
         this->current_action = (s16)get_no_action();
@@ -484,8 +484,8 @@ void handle_6x58_lobby_animation(G_LobbyAnimation_6x58 *command) {
         p = get_player_by_client_id(m.header.client_id);
         if ((p != NULL) && p->is_in_tl03_state()) {
             p->lobby_animation = m.animation_number;
-            if (m.has_keyboard()) {
-                p->set_anim_flag();
+            if (m.uses_opposite_gender_motions()) {
+                p->set_opposite_gender_motions();
             }
             p->run_action_state_phase(23, 0);
         }
@@ -498,7 +498,7 @@ void TObjPlayer::send_6x58_lobby_animation() {
         pkt.header.client_id = get_entity_id();
         pkt.animation_number = lobby_animation;
         if (is_keyboard_shift_held()) {
-            pkt.set_keyboard();
+            pkt.set_opposite_gender_motions();
         }
         pkt.send();
     }
@@ -4471,7 +4471,7 @@ void TObjPlayer::leave_chair_seat() { this->chair_seat.update(); }
 
 void TObjPlayer::clear_chair_seated() { this->state_flags &= 0xfbffffff; }
 
-void TObjPlayer::clear_anim_flag() { this->state_flags &= 0xf7ffffff; }
+void TObjPlayer::clear_opposite_gender_motions() { this->state_flags &= 0xf7ffffff; }
 
 void TObjPlayer::clear_state_flag() { this->state_flags &= 0xefffffff; }
 
@@ -4483,13 +4483,13 @@ int TObjPlayer::create_photon_chair() { return this->chair_seat.create_chair(); 
 
 void TObjPlayer::set_chair_seated() { this->state_flags |= 0x4000000; }
 
-int TObjPlayer::get_action_flag() { return (this->state_flags >> 27) & 0x1; }
+int TObjPlayer::uses_opposite_gender_motions() { return (this->state_flags >> 27) & 0x1; }
 
 void TObjPlayer::set_chair_seat_animation(s16 value) { chair_seat.set_animation(value); }
 
 int TObjPlayer::is_action_flag_28() { return (this->state_flags >> 28) & 0x1; }
 
-void TObjPlayer::set_anim_flag() { this->state_flags |= 0x8000000; }
+void TObjPlayer::set_opposite_gender_motions() { this->state_flags |= 0x8000000; }
 
 void TObjPlayer::set_action_flag_28() { this->state_flags |= 0x10000000; }
 
@@ -4603,7 +4603,7 @@ void G_TurnLobbyChair_6xAF::init() {
     header.size = 2;
 }
 
-s32 G_CreateLobbyChair_6xAB::has_keyboard() { return flags & 1; }
+s32 G_CreateLobbyChair_6xAB::uses_opposite_gender_motions() { return flags & 1; }
 
 s32 G_CreateLobbyChair_6xAB::uses_alt_chair() { return (flags >> 1) & 1; }
 
@@ -4632,7 +4632,7 @@ void G_CreateLobbyChair_6xAB::send() {
     send_subcommand(this);
 }
 
-void G_CreateLobbyChair_6xAB::set_keyboard() { flags |= 1; }
+void G_CreateLobbyChair_6xAB::set_opposite_gender_motions() { flags |= 1; }
 
 void G_CreateLobbyChair_6xAB::set_alt_chair() { flags |= 2; }
 
@@ -4646,7 +4646,7 @@ void G_MoveLobbyChair_6xB0::send() {
     send_subcommand(this);
 }
 
-s32 G_LobbyAnimation_6x58::has_keyboard() { return flags & 1; }
+s32 G_LobbyAnimation_6x58::uses_opposite_gender_motions() { return flags & 1; }
 
 void G_LobbyAnimation_6x58::bswap() {
     header.bswap();
@@ -4673,7 +4673,7 @@ void G_LobbyAnimation_6x58::send() {
     broadcast_subcommand(this);
 }
 
-void G_LobbyAnimation_6x58::set_keyboard() { flags |= 1; }
+void G_LobbyAnimation_6x58::set_opposite_gender_motions() { flags |= 1; }
 
 G_EnterOffFloorState_6x57 &G_EnterOffFloorState_6x57::operator=(const G_EnterOffFloorState_6x57 &src) {
     copy_subcommand_header(this, &src);

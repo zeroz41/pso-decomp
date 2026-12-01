@@ -671,10 +671,10 @@ struct TObjPlayer : public TObjChara {
     void clear_state_flag();
     short start_action18_sub();
     s32 get_chair_target_angle();
-    int get_action_flag();
+    int uses_opposite_gender_motions();
     void set_chair_seat_animation(s16 value);
     int is_action_flag_28();
-    void set_anim_flag();
+    void set_opposite_gender_motions();
     void set_action_flag_28();
     void clear_flag_200();
     void set_flag_200();
@@ -760,7 +760,7 @@ struct TObjPlayer : public TObjChara {
     void init_local_pad_binding();
     void stop_force_if_alive();
     void update_battle_control_if_unlocked();
-    void update_facing_from_lock();
+    void apply_opposite_gender_motion_list();
     f32 get_battle_value(u16 client, s16 technique);
     TPlayerLobbyMarker *set_lobby_marker(u8 material);
     s32 are_traps_full();
@@ -1129,7 +1129,7 @@ struct TObjPlayer : public TObjChara {
     void idle_phase8_nop();
     void leave_chair_seat();
     void clear_chair_seated();
-    void clear_anim_flag();
+    void clear_opposite_gender_motions();
     int create_photon_chair();
     void set_chair_seated();
     // The chair-seated bit set_chair_seated sets.

@@ -6234,7 +6234,7 @@ void TObjPlayer::load_action_motions(u16 entity_id) {
     }
 }
 
-void TObjPlayer::update_facing_from_lock() {
+void TObjPlayer::apply_opposite_gender_motion_list() {
     if (action_provider->is_male()) {
         set_motion_list(action_provider->get_motion_list(1));
         return;

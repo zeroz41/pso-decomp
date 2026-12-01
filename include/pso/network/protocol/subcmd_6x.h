@@ -318,14 +318,14 @@ LAYOUT_ASSERT(G_CreateInventoryItem_PC_V3_BB_6x2BSize, sizeof(G_CreateInventoryI
 struct G_CreateLobbyChair_6xAB {
  struct G_ClientIDHeader header;
  s16 animation_number;
- u16 flags; // bit 0: the sender has a keyboard; bit 1: the alternate chair animation
+ u16 flags; // bit 0: Shift was held, so the player uses the opposite gender's lobby motions; bit 1: the alternate chair animation
  void init();
  void bswap();
  void send();
  G_CreateLobbyChair_6xAB &operator=(G_CreateLobbyChair_6xAB &src);
- s32 has_keyboard();
+ s32 uses_opposite_gender_motions();
  s32 uses_alt_chair();
- void set_keyboard();
+ void set_opposite_gender_motions();
  void set_alt_chair();
 };
 LAYOUT_ASSERT(G_CreateLobbyChair_6xABSize, sizeof(G_CreateLobbyChair_6xAB) == 0x8);
@@ -844,13 +844,13 @@ LAYOUT_ASSERT(G_LevelUpAllTechniques_6x9BSize, sizeof(G_LevelUpAllTechniques_6x9
 struct G_LobbyAnimation_6x58 {
  struct G_ClientIDHeader header;
  s16 animation_number;
- u16 flags; // bit 0: the sender has a keyboard
+ u16 flags; // bit 0: Shift was held, so the player uses the opposite gender's lobby motions
  void init();
  void bswap();
  void send();
  G_LobbyAnimation_6x58 &operator=(G_LobbyAnimation_6x58 &src);
- s32 has_keyboard();
- void set_keyboard();
+ s32 uses_opposite_gender_motions();
+ void set_opposite_gender_motions();
 };
 LAYOUT_ASSERT(G_LobbyAnimation_6x58Size, sizeof(G_LobbyAnimation_6x58) == 0x8);
 
