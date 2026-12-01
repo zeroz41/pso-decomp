@@ -1,3 +1,4 @@
+#define TOBJENEPANARMS_CPP
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -136,77 +137,23 @@ extern const s32 panarms_beam_up_charge_points[2] = { 1, 2 };
 extern const s32 panarms_beam_down_charge_effects[2] = { 266, 263 };
 extern const s32 panarms_beam_down_charge_points[3] = { 3, 4, 0 };
 
-/* State table of TObjEnePanarms: {enter, update} per state, indexed by state; filled by the TU's __sinit. */
-extern PanarmsState panarms_state_table[14];
-// The unit's static initializer comes before the weak copies of the inline accessors it emits.
-static void __sinit_TObjEnePanarms_cpp();
-__declspec(section ".ctors") static void *const panarms_body_global_initializer = (void *)__sinit_TObjEnePanarms_cpp;
-
-
-
-// Out-of-line copies of inline accessors; defined first because the unit is emitted backwards.
-int TObjEnePanarms::get_state_flag() { return (this->actorFlags >> 4) & 0x1; }
-
-s32 TObjEnePanBARA::is_dead() {
-    return (u8)(state == 8);
-}
-
-s32 TObjEnePanBARA::is_attacking() {
-    return (u8)(state == 11);
-}
-
-int TObjEnePanBARA::is_slide_in_done() {
-    u8 result = 0;
-    if (state == 4 && action_timer < 0) {
-        result = 1;
-    }
-    return result;
-}
-
-int TObjEnePanBARA::get_state_flag() { return (this->actorFlags >> 4) & 0x1; }
-
-s32 TObjEnePanBARA::is_dying() {
-    return state == 7 || state == 8;
-}
-
-void TObjMotion::init(s16 action) {
-    disable_motion_blend();
-    change_action(action);
-    enable_motion_blend();
-}
-
-static void __sinit_TObjEnePanarms_cpp() {
-    panarms_state_table[0].enter = &TObjEnePanarms::enter_idle;
-    panarms_state_table[0].update = &TObjEnePanarms::try_activate;
-    panarms_state_table[1].enter = &TObjEnePanarms::enter_wait_hidden;
-    panarms_state_table[1].update = &TObjEnePanarms::update_wait_hidden;
-    panarms_state_table[2].enter = &TObjEnePanarms::enter_rise;
-    panarms_state_table[2].update = &TObjEnePanarms::update_rise;
-    panarms_state_table[3].enter = &TObjEnePanarms::enter_move;
-    panarms_state_table[3].update = &TObjEnePanarms::update_move;
-    panarms_state_table[4].enter = &TObjEnePanarms::enter_dead;
-    panarms_state_table[4].update = &TObjEnePanarms::update_dead;
-    panarms_state_table[5].enter = &TObjEnePanarms::enter_charge_beam_up;
-    panarms_state_table[5].update = &TObjEnePanarms::update_charge_beam_up;
-    panarms_state_table[6].enter = &TObjEnePanarms::enter_beam_up;
-    panarms_state_table[6].update = &TObjEnePanarms::update_beam_up;
-    panarms_state_table[7].enter = &TObjEnePanarms::enter_charge_beam_down;
-    panarms_state_table[7].update = &TObjEnePanarms::update_charge_beam_down;
-    panarms_state_table[8].enter = &TObjEnePanarms::enter_beam_down;
-    panarms_state_table[8].update = &TObjEnePanarms::update_beam_down;
-    panarms_state_table[9].enter = &TObjEnePanarms::enter_split;
-    panarms_state_table[9].update = &TObjEnePanarms::update_split;
-    panarms_state_table[10].enter = &TObjEnePanarms::enter_separated;
-    panarms_state_table[10].update = &TObjEnePanarms::update_separated;
-    panarms_state_table[11].enter = &TObjEnePanarms::enter_merge;
-    panarms_state_table[11].update = &TObjEnePanarms::update_merge;
-    panarms_state_table[12].enter = &TObjEnePanarms::enter_rejoin;
-    panarms_state_table[12].update = &TObjEnePanarms::update_rejoin;
-    panarms_state_table[13].enter = &TObjEnePanarms::enter_spin;
-    panarms_state_table[13].update = &TObjEnePanarms::update_spin;
-}
-
-PanarmsState panarms_state_table[14] = {};
+/* State table of TObjEnePanarms: {enter, update} per state, indexed by state. */
+PanarmsState panarms_state_table[14] = {
+    { &TObjEnePanarms::enter_idle, &TObjEnePanarms::try_activate },
+    { &TObjEnePanarms::enter_wait_hidden, &TObjEnePanarms::update_wait_hidden },
+    { &TObjEnePanarms::enter_rise, &TObjEnePanarms::update_rise },
+    { &TObjEnePanarms::enter_move, &TObjEnePanarms::update_move },
+    { &TObjEnePanarms::enter_dead, &TObjEnePanarms::update_dead },
+    { &TObjEnePanarms::enter_charge_beam_up, &TObjEnePanarms::update_charge_beam_up },
+    { &TObjEnePanarms::enter_beam_up, &TObjEnePanarms::update_beam_up },
+    { &TObjEnePanarms::enter_charge_beam_down, &TObjEnePanarms::update_charge_beam_down },
+    { &TObjEnePanarms::enter_beam_down, &TObjEnePanarms::update_beam_down },
+    { &TObjEnePanarms::enter_split, &TObjEnePanarms::update_split },
+    { &TObjEnePanarms::enter_separated, &TObjEnePanarms::update_separated },
+    { &TObjEnePanarms::enter_merge, &TObjEnePanarms::update_merge },
+    { &TObjEnePanarms::enter_rejoin, &TObjEnePanarms::update_rejoin },
+    { &TObjEnePanarms::enter_spin, &TObjEnePanarms::update_spin },
+};
 /* Model nodes the constructor hands to ModelNodePositionCapture::create. */
 ModelNodePositionEntry panarms_model_node_desc[6] = {
     { 53 }, { 34 }, { 56 }, { 70 }, { 59 }, { -1 },
@@ -215,6 +162,8 @@ ModelNodePositionEntry panarms_model_node_desc[6] = {
 void *TObjEnePanarms::create(EnemyPlacement *setData) {
     return new TObjEnePanarms(new TObjControl(tl_04), setData);
 }
+
+#include "pso/enemy/panarms/TObjEnePanarmsHelpers.h"
 
 void TObjEnePanarms::load_and_spawn_npc() {
     BmlResource *resource = new BmlResource(1, &bm7_s_paa_body_resource_descriptor, 0, 0, NULL);
