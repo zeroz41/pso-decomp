@@ -373,5 +373,5 @@ gc_tag *TPlyDispConfigSmth::get_current_row() {
     return m_tags1;
 }
 
-void gc_tag::bswap_disp_config_field() { bswap_16(&tag2); }
+void gc_tag::bswap_disp_config_field() { bswap_16((u16 *)&tag2); }
 s32 LockOnPaletteOverride::is_active() { return active; }

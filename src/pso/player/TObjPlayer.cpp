@@ -1001,7 +1001,7 @@ void TObjPlayer::init_action_palette_defaults() {
 }
 
 void TObjPlayer::init_player_substructs(u8 *data) {
-    copy_disp_config(&action_palettes, (TPlyDispConfig *)data);
+    action_palettes = *(TPlyDispConfig *)data;
     init_action_palette_defaults();
 }
 

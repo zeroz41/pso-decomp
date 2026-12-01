@@ -1804,7 +1804,7 @@ void TLobby::add_lobby_members(TPlyJoinLobbyEntry *src, int n, int client_id, in
     deferred_player_setup_state = 2;
     pending_local_client_id = client_id;
     for (i = pending_member_count; i < pending_member_count + n; i++) {
-        TLobby::copy_member_record(&lobby_join_entries[i], &src[i]);
+        lobby_join_entries[i] = src[i];
     }
     pending_member_count += n;
     designated_client_id = leader;
@@ -2348,7 +2348,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
         }
     } else {
         game_join_pending_clients[e.client_id] = 1;
-        TLobby::copy_member_record(&lobby_join_entries[e.client_id], (TPlyJoinLobbyEntry *)&e);
+        lobby_join_entries[e.client_id] = *(TPlyJoinLobbyEntry *)&e;
     }
     if (local_client_id == designated_client_id) {
         init_6x72_resume_packet(&pkt);
@@ -2737,13 +2737,13 @@ void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
     packet->header.subcommand = 0x72;
     packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
 }
-TPlyJoinLobbyEntry *TLobby::copy_member_record(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src) {
-    __memcpy(&dst->tag, &src->tag, sizeof(dst->tag));
-    dst->ip_addr = src->ip_addr;
-    dst->client_id = src->client_id;
-    __memcpy(dst->name, src->name, sizeof(dst->name));
-    dst->char_data = src->char_data;
-    return dst;
+TPlyJoinLobbyEntry &TPlyJoinLobbyEntry::operator=(TPlyJoinLobbyEntry &src) {
+    __memcpy(&tag, &src.tag, sizeof(tag));
+    ip_addr = src.ip_addr;
+    client_id = src.client_id;
+    __memcpy(name, src.name, sizeof(name));
+    char_data = src.char_data;
+    return *this;
 }
 
 TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
@@ -2754,33 +2754,9 @@ TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
     __memcpy(m_inventory.m_items, src.m_inventory.m_items, sizeof(m_inventory.m_items));
     __memcpy(&m_stats, &src.m_stats, sizeof(m_stats));
     __memcpy(&m_disp_part2, &src.m_disp_part2, sizeof(m_disp_part2));
-    copy_disp_config(&m_config, &src.m_config);
+    m_config = src.m_config;
     __memcpy(m_tech_levels, src.m_tech_levels, sizeof(m_tech_levels));
     return *this;
-}
-
-TPlyDispConfig *copy_disp_config(TPlyDispConfig *dst, TPlyDispConfig *src) {
-    copy_disp_config_palette(&dst->m_primary_palette, &src->m_primary_palette);
-    copy_disp_config_palette(&dst->m_secondary_palette, &src->m_secondary_palette);
-    return dst;
-}
-
-TPlyDispConfigSmth *copy_disp_config_palette(TPlyDispConfigSmth *dst, TPlyDispConfigSmth *src) {
-    dst->bank = src->bank;
-    copy_gc_tag(&dst->m_tags[0], &src->m_tags[0]);
-    copy_gc_tag(&dst->m_tags[1], &src->m_tags[1]);
-    copy_gc_tag(&dst->m_tags[2], &src->m_tags[2]);
-    copy_gc_tag(&dst->m_tags[3], &src->m_tags[3]);
-    copy_gc_tag(&dst->m_tags1[0], &src->m_tags1[0]);
-    copy_gc_tag(&dst->m_tags1[1], &src->m_tags1[1]);
-    copy_gc_tag(&dst->m_tags1[2], &src->m_tags1[2]);
-    copy_gc_tag(&dst->m_tags1[3], &src->m_tags1[3]);
-    return dst;
-}
-void copy_gc_tag(gc_tag *dst, gc_tag *src) {
-    dst->tag0 = src->tag0;
-    dst->tag1 = src->tag1;
-    dst->tag2 = *(s16 *)&src->tag2;
 }
 
 #pragma pop
@@ -2788,7 +2764,6 @@ void copy_gc_tag(gc_tag *dst, gc_tag *src) {
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
-#pragma dont_inline off
 
 
 void TPlyInventoryItem::bswap() {

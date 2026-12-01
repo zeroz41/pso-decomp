@@ -34,9 +34,6 @@ void lobby_init_hook(void);
 void render_idle_timeout(void);
 void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
 void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
-TPlyDispConfig *copy_disp_config(TPlyDispConfig *dst, TPlyDispConfig *src);
-TPlyDispConfigSmth *copy_disp_config_palette(TPlyDispConfigSmth *dst, TPlyDispConfigSmth *src);
-void copy_gc_tag(gc_tag *dst, gc_tag *src);
 
 void show_dialog_value_line(const char *text);
 // The join records' constructors and destructor, for CodeWarrior's hand-written static initializer in TLobby.cpp.

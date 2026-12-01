@@ -172,6 +172,7 @@ class TPlyJoinLobbyEntry {
 public:
     TPlyJoinLobbyEntry();
     ~TPlyJoinLobbyEntry();
+    TPlyJoinLobbyEntry &operator=(TPlyJoinLobbyEntry &src);
 
     TPlyGuildCardTag tag;
     u32 ip_addr;

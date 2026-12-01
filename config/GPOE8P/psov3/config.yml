@@ -1398,7 +1398,7 @@ force_active:
   - __ct__21TItemWeaponPArmsBladeFP7TObjectPUc
   - __ct__21TItemShootRocketPunchFP22TItemWeaponRocketPunchPC3VecPC3Vecf
   - __ct__23TItemWeaponSealedJSwordFP7TObjectPUc
-  - copy_disp_config_palette__FP18TPlyDispConfigSmthP18TPlyDispConfigSmth
+  - __as__18TPlyDispConfigSmthFRC18TPlyDispConfigSmth
   - collect_body_contacts__FP16CollisionBodySetll
   - set_battle_param_slot__FiP14TObjCollidable
   - copy_collision_box__FP12CollisionBoxPC12CollisionBox
@@ -5070,7 +5070,7 @@ force_active:
   - pop_fade_color__23TEquippedWeaponDrawTaskFv
   - copy_from__18TextureUvAnimationFP18TextureUvAnimation
   - copy_matrix__22TObjTombstoneDropRatesFPC22TObjTombstoneDropRates
-  - copy_member_record__6TLobbyFP18TPlyJoinLobbyEntryP18TPlyJoinLobbyEntry
+  - __as__18TPlyJoinLobbyEntryFR18TPlyJoinLobbyEntry
   - __as__14BmlMotionEntryFR14BmlMotionEntry
   - copy_move_params__23TObjOnlineEndingHexMoveFP19EndingHexLineParamsPC19EndingHexLineParams
   - copy_network_info_cipher_block__FPUlPUl

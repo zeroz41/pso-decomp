@@ -209,7 +209,6 @@ struct TLobby : public TObject {
     static void close_com_card_window();
     static void close_menu_windows();
     static void copy_all_data(int, int);
-    static TPlyJoinLobbyEntry *copy_member_record(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src);
     static SymbolChatPayload *copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src);
     static void create_warp_menu();
     static void destroy_all_objects();
