@@ -1,7 +1,7 @@
 #include "types.h"
-#include "pso/network/NetworkConfig.h"
-#include "pso/network/NetworkInfoLoader.h"
-#include "pso/network/NetworkInfoCodec.h"
+#include <ntinf/NetworkConfig.h>
+#include <ntinf/NetworkInfoLoader.h>
+#include <ntinf/NetworkInfoCodec.h>
 #include <dolphin/os/OSAlloc.h>
 
 // First function of the ntInf library: it publishes the library's version

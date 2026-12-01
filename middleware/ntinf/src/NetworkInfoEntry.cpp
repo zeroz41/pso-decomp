@@ -1,8 +1,8 @@
 #include "types.h"
 #include <string.h>
-#include "pso/network/NetworkInfoLoader.h"
-#include "pso/network/NetworkInfoCodec.h"
-#include "pso/network/NetworkInfoEntry.h"
+#include <ntinf/NetworkInfoLoader.h>
+#include <ntinf/NetworkInfoCodec.h>
+#include <ntinf/NetworkInfoEntry.h>
 #include "pso/network/TLobby.h"
 #include "pso/system/ArrayCount.h"
 

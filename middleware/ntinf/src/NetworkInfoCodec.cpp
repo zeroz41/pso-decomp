@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
-#include "pso/network/NetworkInfoCodec.h"
+#include <ntinf/NetworkInfoCodec.h>
 #include "pso/system/ArrayCount.h"
 char network_info_file_header[19] = "GAMECUBE_NETINFO\r\n";
 extern char network_info_unparsed_config_lines[1024];

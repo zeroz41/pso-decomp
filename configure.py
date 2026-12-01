@@ -305,6 +305,7 @@ cflags_pso = [
     "-i middleware/cri/include",
     "-i middleware/ginja/include",
     "-i middleware/mcfs/include",
+    "-i middleware/ntinf/include",
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
@@ -1615,7 +1616,7 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their
     # frames; 1.3 honours aligned(32) on pointers, 1.3.2-2.7 drop it, and the rest of the code is the same.
     ("ntinf", 0x803F3BF8, "GC/1.3", cflags_middleware, {
-        "pso/network/NetworkInfoEntry.cpp": {"cflags": _switch(cflags_middleware, "-O2", "-use_lmw_stmw off")},
+        "NetworkInfoEntry.cpp": {"cflags": _switch(cflags_middleware, "-O2", "-use_lmw_stmw off")},
     }),
     # ACCESS AVE-TCP ("avetcp.a Ver.1.16.1 Oct 23 2002"); its PPP files were
     # built without common subexpression elimination.

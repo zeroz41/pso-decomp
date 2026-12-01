@@ -8,11 +8,11 @@
 
 #pragma scheduling off
 
-#include "pso/network/NetworkInfoLoader.h"
-#include "pso/network/NetworkInfoCodec.h"
+#include <ntinf/NetworkInfoLoader.h>
+#include <ntinf/NetworkInfoCodec.h>
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include <mcfs/McFsGc.h>
-#include "pso/network/NetworkConfig.h"
+#include <ntinf/NetworkConfig.h>
 #include "pso/system/ArrayCount.h"
 
 extern char default_provider_name_0[];

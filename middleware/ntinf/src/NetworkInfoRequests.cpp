@@ -1,5 +1,5 @@
-#include "pso/network/NetworkInfoLoader.h"
-#include "pso/network/NetworkInfoRequests.h"
+#include <ntinf/NetworkInfoLoader.h>
+#include <ntinf/NetworkInfoRequests.h>
 
 // The original has a 32-byte-aligned frame with no live stack locals. MWCC's
 // parameter alignment reproduces that frame without changing the register ABI.

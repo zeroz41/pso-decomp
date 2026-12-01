@@ -14,9 +14,9 @@
 #include "pso/network/NetArp.h"
 #include "pso/network/NetDns.h"
 #include "pso/network/NetIpv6Route.h"
-#include "pso/network/NetworkInfoLoader.h"
+#include <ntinf/NetworkInfoLoader.h>
 #include "pso/network/ModemSession.h"
-#include "pso/network/NetworkInfoEntry.h"
+#include <ntinf/NetworkInfoEntry.h>
 #include <string.h>
 #include <string.h>
 #include "pso/system/memory.h"

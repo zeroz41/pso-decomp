@@ -10321,26 +10321,26 @@ McFsGc.cpp:
 McFsGcRequests.cpp:
 	.text       start:0x803F339C end:0x803F3BF8
 
-pso/network/NetworkConfig.cpp:
+NetworkConfig.cpp:
 	.text       start:0x803F3BF8 end:0x803F3DD4
 	.data       start:0x804FCE38 end:0x804FCE68
 	.sbss       start:0x805D7980 end:0x805D7988 align:32
 	.sdata2     start:0x805E10F8 end:0x805E1100
 
-pso/network/NetworkInfoRequests.cpp:
+NetworkInfoRequests.cpp:
 	.text       start:0x803F3DD4 end:0x803F3F64
 
-pso/network/NetworkInfoLoader.cpp:
+NetworkInfoLoader.cpp:
 	.text       start:0x803F3F64 end:0x803F4D84
 	.data       start:0x804FCE68 end:0x804FD334
 	.bss        start:0x805A5F00 end:0x805A8AE8
 	.sdata      start:0x805D4708 end:0x805D4710
 	.sbss       start:0x805D79A0 end:0x805D79E8 align:32
 
-pso/network/NetworkInfoEntry.cpp:
+NetworkInfoEntry.cpp:
 	.text       start:0x803F4D84 end:0x803F632C
 
-pso/network/NetworkInfoCodec.cpp:
+NetworkInfoCodec.cpp:
 	.text       start:0x803F632C end:0x803F7678
 	.data       start:0x804FD338 end:0x804FD350
 	.bss        start:0x805A8AE8 end:0x805A9008

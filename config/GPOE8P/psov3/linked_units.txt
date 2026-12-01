@@ -1157,8 +1157,8 @@ pso/system/data/pso_const_ids4.cpp
 pso/system/data/pso_date.cpp
 pso/network/mdm.c
 pso/network/NetDhcp.c
-pso/network/NetworkInfoCodec.cpp
-pso/network/NetworkInfoLoader.cpp
+NetworkInfoCodec.cpp
+NetworkInfoLoader.cpp
 pso/network/NetworkMessageTransport.c
 pso/network/NetworkPacketRuntime.c
 pso/network/NetAuthSecrets.c
@@ -1653,7 +1653,7 @@ ChunkModelDraw.cpp
 ChunkMotionDraw.cpp
 ChunkVertexColorCache.cpp
 SiPolling.cpp
-pso/network/NetworkInfoEntry.cpp
+NetworkInfoEntry.cpp
 pso/network/NetApi.c
 pso/system/LaunchDol.cpp
 si/SIBios.c
@@ -1732,8 +1732,8 @@ pso/technique/TTecIceCharge.cpp
 pso/technique/TTecLightCharge.cpp
 pso/weapon/TItemAttackCol.cpp
 pso/player/PlayerActionProvider.cpp
-pso/network/NetworkInfoRequests.cpp
-pso/network/NetworkConfig.cpp
+NetworkInfoRequests.cpp
+NetworkConfig.cpp
 adx/AdxBsc.cpp
 GinjaMaterial.cpp
 pso/system/movie/MovieFramePack.cpp
