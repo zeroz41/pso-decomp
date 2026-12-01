@@ -658,20 +658,20 @@ void TObjWarpBoss::release_player(s32 client) {
 }
 
 void TObjWarpBoss::send_cmd_6A(u16 value) {
-    G_SetBossWarpFlags_6x6A pkt;
+    G_SetBossWarpState_6x6A pkt;
     pkt.init();
     pkt.header.entity_id = entity_id;
-    pkt.flags = value;
+    pkt.state = value;
     pkt.send();
 }
 
-void handle_6x6A_set_boss_warp_flags(G_SetBossWarpFlags_6x6A *packet) {
+void handle_6x6A_set_boss_warp_state(G_SetBossWarpState_6x6A *packet) {
     TObjCollidable *entity;
 
     packet->bswap();
     entity = find_entity_by_id(packet->header.entity_id);
     if (entity != NULL) {
-        ((TObjWarpBoss *)entity)->next_state = packet->flags;
+        ((TObjWarpBoss *)entity)->next_state = packet->state;
     }
 }
 

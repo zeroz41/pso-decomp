@@ -20,7 +20,7 @@ struct TObjCityMainWarpChallenge : public TObjAreaWarp {
     void update_challenge_state();
     void update_warp_sequence();
     void trigger_warp_effect(s32);
-    void send_6x6A_set_boss_warp_flags(u16);
+    void send_6x6A_set_boss_warp_state(u16);
     void release_warp_effect(s32 client);  // undoes trigger_warp_effect's hold on the player
     void update_floor_switch_state();      // state 4: waits for the key_id floor switch
     void update_warp_window();             // state 3: the menu window while a player stands on the warp

@@ -206,7 +206,7 @@ PsoCommandHandler pso_command_dispatch_table[] = {
     {0x67, 0x0007, handle_6x67_trigger_set_event},
     {0x68, 0x0006, (PsoCommandFn)handle_6x68_set_telepipe_state},
     {0x69, 0x0007, (PsoCommandFn)handle_6x69_npc_control},
-    {0x6A, 0x0007, (PsoCommandFn)handle_6x6A_set_boss_warp_flags},
+    {0x6A, 0x0007, (PsoCommandFn)handle_6x6A_set_boss_warp_state},
     {0x6B, 0x0007, (PsoCommandFn)handle_6x6B_sync_game_state},
     {0x6C, 0x0007, (PsoCommandFn)handle_6x6C_sync_game_state},
     {0x6D, 0x0007, (PsoCommandFn)handle_6x6D_sync_game_state},

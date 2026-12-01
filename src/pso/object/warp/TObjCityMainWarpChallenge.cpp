@@ -65,18 +65,18 @@ void TWindowMenuIconLine::set_close_flag() { state_flags |= 0x80; }
 
 int TWindowSubTradeMain::get_warp_state() { return quest_warp_enabled; }
 
-void G_SetBossWarpFlags_6x6A::init() {
+void G_SetBossWarpState_6x6A::init() {
     header.subcommand = 0x6A;
     header.size = 2;
 }
 
-void G_SetBossWarpFlags_6x6A::bswap() {
+void G_SetBossWarpState_6x6A::bswap() {
     ((G_ClientIDHeader *)&header)->bswap();
-    bswap_16((u16 *)&flags);
+    bswap_16((u16 *)&state);
     bswap_16(&unused);
 }
 
-void G_SetBossWarpFlags_6x6A::send() {
+void G_SetBossWarpState_6x6A::send() {
     bswap();
     send_subcommand(this);
 }
@@ -343,7 +343,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
                 if (r == 0) {
                     trigger_warp_effect(local_client_id);
                     warp_triggered = 1;
-                    send_6x6A_set_boss_warp_flags(1);
+                    send_6x6A_set_boss_warp_state(1);
                     state_step = 5;
                 } else if (r == 1) {
                     state_step = 3;
@@ -352,7 +352,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() && are_all_players_in_range()) {
-            send_6x6A_set_boss_warp_flags(2);
+            send_6x6A_set_boss_warp_state(2);
             state_step = 5;
         }
         if (state_step != 2) {
@@ -370,7 +370,7 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() && are_all_players_in_range()) {
-            send_6x6A_set_boss_warp_flags(2);
+            send_6x6A_set_boss_warp_state(2);
             state_step = 5;
         }
         break;
@@ -409,7 +409,7 @@ void TObjCityMainWarpChallenge::update_warp_sequence() {
                     r = this->are_all_players_in_range();
                 }
                 if (r != 0) {
-                    this->send_6x6A_set_boss_warp_flags(2);
+                    this->send_6x6A_set_boss_warp_state(2);
                     this->state_step = 2;
                 }
             }
@@ -540,11 +540,11 @@ void TObjCityMainWarpChallenge::release_warp_effect(s32 client) {
     }
 }
 
-void TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_flags(u16 value) {
-    G_SetBossWarpFlags_6x6A pkt;
+void TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_state(u16 value) {
+    G_SetBossWarpState_6x6A pkt;
     pkt.init();
     pkt.header.entity_id = entity_id;
-    pkt.flags = value;
+    pkt.state = value;
     pkt.send();
 }
 

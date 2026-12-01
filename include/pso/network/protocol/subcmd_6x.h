@@ -1134,18 +1134,19 @@ struct G_BattleScores_6x7F {
 };
 LAYOUT_ASSERT(G_BattleScores_6x7FSize, sizeof(G_BattleScores_6x7F) == 0x24);
 
-// 6x6A: The boss warp flags. Sent by TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_flags and
-// TObjWarpBoss::send_cmd_6A; received by handle_6x6A_set_boss_warp_flags. Size checked:
-// G_SetBossWarpFlags_6x6A::init sets the header size to 2 words.
-struct G_SetBossWarpFlags_6x6A {
+// 6x6A: The boss warp's next state (1 or 2 from the senders). Sent by
+// TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_state and TObjWarpBoss::send_cmd_6A; received
+// by handle_6x6A_set_boss_warp_state. Size checked:
+// G_SetBossWarpState_6x6A::init sets the header size to 2 words.
+struct G_SetBossWarpState_6x6A {
  struct G_EntityIDHeader header;
- s16 flags;  // signed on the client: handle_6x6A_set_boss_warp_flags reads it with lha into TObjWarpBoss::next_state
+ s16 state;  // signed on the client: handle_6x6A_set_boss_warp_state reads it with lha into TObjWarpBoss::next_state
  u16 unused;
  void send();
  void bswap();
  void init();
 };
-LAYOUT_ASSERT(G_SetBossWarpFlags_6x6ASize, sizeof(G_SetBossWarpFlags_6x6A) == 0x8);
+LAYOUT_ASSERT(G_SetBossWarpState_6x6ASize, sizeof(G_SetBossWarpState_6x6A) == 0x8);
 
 // 6x95: The challenge mode stage time. Sent by send_challenge_time; received by
 // handle_6x95_set_challenge_time. Size checked: build_6x95_packet sets the header size to 5 words.
