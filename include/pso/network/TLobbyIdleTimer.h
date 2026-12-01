@@ -3,9 +3,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-// The lobby idle timer: TLobby::update_idle_timeout warns when the idle limit is near and ends the session at it.
-// On CodeWarrior TLobby.cpp's hand-built vtable holds TLobby::update_idle_timeout and render_idle_timeout in
-// the run_task and render slots.
+// The lobby idle timer: run_task warns when the idle limit is near and ends the session at it.
 class TLobbyIdleTimer : public TObject {
 public:
     // state: WARNING once the "(No.121) Your controller was inactive" window is shown, 30 seconds before
@@ -15,8 +13,7 @@ public:
         STATE_WARNING = 1,
     };
 
-    TLobbyIdleTimer(TObject *parent) : TObject(parent) {}
-
+    TLobbyIdleTimer(TObject *parent);
     virtual ~TLobbyIdleTimer();
     virtual void run_task();
     virtual void render();
@@ -33,10 +30,13 @@ LAYOUT_ASSERT(TLobbyIdleTimer_size, sizeof(TLobbyIdleTimer) == 0x2C);
 // The idle time allowed for the client, from its character's idle timeout setting.
 s32 get_idle_timeout_limit(u32 client_id);
 
-// TLobbyIdleTimer::~TLobbyIdleTimer(), for CodeWarrior's hand-built idle timer vtable in TLobby.cpp.
+// CodeWarrior: TLobby.cpp lays out the vtable and the destructor by hand, so the class's methods are
+// also declared by their linker names for the table.
 #ifdef __MWERKS__
 extern "C" {
 void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags);
+void run_task__15TLobbyIdleTimerFv();
+void render__15TLobbyIdleTimerFv();
 }
 #endif
 

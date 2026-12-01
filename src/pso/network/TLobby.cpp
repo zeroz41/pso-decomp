@@ -30,10 +30,6 @@
 #include <stddef.h>
 #include <string.h>
 #include "pso/system/ControllerInputState.h"
-// Placement new, for the idle timer off CodeWarrior.
-#ifndef __MWERKS__
-#include <new>
-#endif
 #include "pso/network/TPacket.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/network/TLobby.h"
@@ -140,10 +136,6 @@ void lobby_debug_printf_stub(const char *fmt, ...);
 extern "C" {
 extern const NJS_POINT2 card_list_message_window_size[1];
 extern NJS_POINT2 idle_timeout_window_size[1];
-// TObject::render_shadows(), for CodeWarrior's hand-built idle timer vtable below.
-#ifdef __MWERKS__
-void render_shadows__7TObjectFv();
-#endif
 }
 
 LAYOUT_ASSERT(ProtocolGameEntriesOffset, offsetof(TProtocol, m_game_entries) == 0x1DA8);
@@ -217,19 +209,19 @@ char player_joined_message[128];
 char lobby_idle_timeout_text_buffer[256];
 char lobby_scroll_text_buffer[0x1000];
 
-// CodeWarrior: the original's idle timer vtable is built by hand, ahead of this file's jump tables.
+// CodeWarrior: the idle timer's vtable and destructor are laid out by hand.
 #ifdef __MWERKS__
-void *lobby_idle_timer_vtable[6] = { 0,
+void *__vt__15TLobbyIdleTimer[6] = { 0,
                                      0,
                                      (void *)__dt__15TLobbyIdleTimerFv,
-                                     (void *)TLobby::update_idle_timeout,
-                                     (void *)render_idle_timeout,
+                                     (void *)run_task__15TLobbyIdleTimerFv,
+                                     (void *)render__15TLobbyIdleTimerFv,
                                      (void *)render_shadows__7TObjectFv };
 
 extern "C" {
 void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags) {
     if (object != NULL) {
-        *(s32 **)((s8 *)object + 0x18) = (s32 *)lobby_idle_timer_vtable;
+        *(void ***)((s8 *)object + 0x18) = __vt__15TLobbyIdleTimer;
         __dt__7TObjectFv(object, 0);
         if (dtor_flags > 0) {
             TObject::operator delete(object);
@@ -240,14 +232,6 @@ void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags) {
 }
 #else
 TLobbyIdleTimer::~TLobbyIdleTimer() {}
-
-void TLobbyIdleTimer::run_task() {
-    TLobby::update_idle_timeout(this);
-}
-
-void TLobbyIdleTimer::render() {
-    render_idle_timeout();
-}
 #endif
 
 TQuestThread *create_quest_stats_thread(s32 label) {
@@ -404,33 +388,33 @@ void TLobby::send_game_character() {
                                                  choice_search_config, blocked_senders, auto_reply, c);
 }
 
-void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
+void TLobbyIdleTimer::run_task() {
     NJS_POINT2 tmp = idle_timeout_window_size[0];
     DateStamp ds;
-    u32 limit;
+    u32 allowed;
     u32 elapsed;
     getDateStamp(&ds);
-    DateToSeconds(&ds, &t->now);
+    DateToSeconds(&ds, &now);
     if (!has_window_task_root()) {
         lobby_idle_timeout_window = 0;
     }
     if (hardware_keyboard_state.has_any_key_pressed() || any_pad_input_active()) {
-        t->start = t->now;
-        t->state = TLobbyIdleTimer::STATE_COUNTING;
+        start = now;
+        state = STATE_COUNTING;
         if (lobby_idle_timeout_window != 0) {
             delete lobby_idle_timeout_window;
             lobby_idle_timeout_window = 0;
         }
     }
-    t->limit = get_idle_timeout_limit(local_client_id);
-    elapsed = t->now - t->start;
-    switch (t->state) {
-    case TLobbyIdleTimer::STATE_COUNTING:
-        if (t->limit != 0 && elapsed + 30 > t->limit) {
-            t->state = TLobbyIdleTimer::STATE_WARNING;
+    limit = get_idle_timeout_limit(local_client_id);
+    elapsed = now - start;
+    switch (state) {
+    case STATE_COUNTING:
+        if (limit != 0 && elapsed + 30 > limit) {
+            state = STATE_WARNING;
             if (lobby_idle_timeout_window == 0 && has_window_task_root()) {
                 sprintf(lobby_idle_timeout_text_buffer,
-                        get_online_message(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN), t->limit - elapsed);
+                        TLobby::get_online_message(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN), limit - elapsed);
                 lobby_idle_timeout_window =
                     TWindowMessage::create(get_window_layout_position(202), (const f32 *)(&tmp), 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, 0x80);
@@ -439,38 +423,29 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             }
         }
         break;
-    case TLobbyIdleTimer::STATE_WARNING:
-        limit = t->limit;
-        if (elapsed > limit) {
+    case STATE_WARNING:
+        allowed = limit;
+        if (elapsed > allowed) {
             delete lobby_idle_timeout_window;
             lobby_idle_timeout_window = 0;
-            idle_timeout_active = 1;
-            t->queue_destruction();
+            TLobby::idle_timeout_active = 1;
+            queue_destruction();
         } else {
-            sprintf(lobby_idle_timeout_text_buffer, get_online_message(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN),
-                    limit - elapsed);
+            sprintf(lobby_idle_timeout_text_buffer,
+                    TLobby::get_online_message(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN), allowed - elapsed);
         }
         break;
     }
 }
 
-u8 *init_idle_timeout_timer(u8 *timer, TObject *parent) {
-    TLobbyIdleTimer *t = (TLobbyIdleTimer *)timer;
+TLobbyIdleTimer::TLobbyIdleTimer(TObject *parent) : TObject(parent) {
     DateStamp date;
-    // CodeWarrior: the base constructor by its linker name, then the hand-built vtable.
-#ifdef __MWERKS__
-    __ct__7TObjectFP7TObject(timer, parent);
-    *(void ***)((s8 *)timer + 0x18) = lobby_idle_timer_vtable;
-#else
-    ::new (timer) TLobbyIdleTimer(parent);
-#endif
     getDateStamp(&date);
-    DateToSeconds(&date, &t->now);
-    t->start = t->now;
-    t->limit = get_idle_timeout_limit(local_client_id);
-    t->state = TLobbyIdleTimer::STATE_COUNTING;
+    DateToSeconds(&date, &now);
+    start = now;
+    limit = get_idle_timeout_limit(local_client_id);
+    state = STATE_COUNTING;
     lobby_idle_timeout_window = 0;
-    return timer;
 }
 
 void TLobby::open_udp_socket_for_player(s32 client) {
@@ -2616,7 +2591,6 @@ void TLobby::send_logout() {
 
 void TLobby::run_join_lobby_connect(TObject *parent) {
     DateStamp date;
-    void *p;
     TAdDialingMessageWindow *win;
     server_connect_result res;
 
@@ -2624,10 +2598,7 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
         reset_controller_input_state();
         getDateStamp(&date);
         DateToSeconds(&date, &date_seconds);
-        p = TObject::operator new(sizeof(TLobbyIdleTimer));
-        if (p != NULL) {
-            init_idle_timeout_timer((u8 *)p, parent);
-        }
+        new TLobbyIdleTimer(parent);
         join_state_flag = 1;
         win = create_dialing_message_window(get_connection_message_text(TEXT_CONNECTION_MESSAGES_CONNECTING_TO_DNS), 1);
         switch (lobby_server_choice_stub()) {
