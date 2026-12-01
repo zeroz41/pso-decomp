@@ -6604,7 +6604,7 @@ force_active:
   - indirect_recipe_buffer
   - info_icon_texture
   - init_6x04_packet__FP25G_SwitchStateChanged_6x05
-  - init_6x72_resume_packet__FP26G_DoneLoadingIntoGame_6x72
+  - init_6x72_resume_packet__FP17G_ResumeGame_6x72
   - __ct__15PartnerCountersFv
   - init__12TQuestListVMFv
   - __ct__13TObjEneMe1GeeFP7TObjectP14EnemyPlacementl

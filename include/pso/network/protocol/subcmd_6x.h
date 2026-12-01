@@ -455,13 +455,14 @@ struct G_DonateToPhotonBlast_6x38 {
 };
 LAYOUT_ASSERT(G_DonateToPhotonBlast_6x38Size, sizeof(G_DonateToPhotonBlast_6x38) == 0x8);
 
-// 6x72: A joining player has finished loading into the game. Sent by TLobby::on_game_player_add and
-// init_6x72_resume_packet; received by handle_6x72_done_loading_into_game. Size checked:
+// 6x72: Resume the game after a player joins. The leader sends it from TLobby::on_game_player_add
+// right after the join burst; the other clients paused when the player joined, and
+// handle_6x72_resume_game closes the "joined" dialog and resumes them. Size checked:
 // init_6x72_resume_packet sets the header size to 1 word.
-struct G_DoneLoadingIntoGame_6x72 {
+struct G_ResumeGame_6x72 {
  struct G_UnusedHeader header;
 };
-LAYOUT_ASSERT(G_DoneLoadingIntoGame_6x72Size, sizeof(G_DoneLoadingIntoGame_6x72) == 0x4);
+LAYOUT_ASSERT(G_ResumeGame_6x72Size, sizeof(G_ResumeGame_6x72) == 0x4);
 
 // 6x10/6x11: The Dragon's action state and target. Received by handle_6x10_dragon_boss_actions and
 // handle_6x11_dragon_boss_actions. Used by our code; size not checked against a sender yet.
@@ -918,9 +919,10 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 // 6xA3, 6xA4 and 6xA5 (Olga Flow's actions) are OlgaFlowPlotActionMsg, OlgaFlowActionMsg and
 // OlgaFlowType2ActionMsg in pso/boss/olgaflow/OlgaFlowActions.h.
 
-// 6xAD: The actions of Olga Flow's subordinate parts. Received by
-// handle_6xAD_olga_flow_subordinate_boss_actions. Used by our code; size not checked against a
-// sender yet.
+// 6xAD: The actions of Olga Flow's subordinate parts. Sent by
+// send_6xAD_olga_flow_subordinate_boss_actions; received by
+// handle_6xAD_olga_flow_subordinate_boss_actions. Size checked:
+// build_6xAD_olga_flow_subordinate_boss_actions sets the header size to 17 words.
 struct G_OlgaFlowSubordinateBossActions_6xAD {
  struct G_UnusedHeader header;
  s8 actions[64];
@@ -1529,7 +1531,7 @@ LAYOUT_ASSERT(G_SymbolChat_6x07Size, sizeof(G_SymbolChat_6x07) == 0x44);
 // the whole packet's size in bytes; the compressed data follows it. Sent by TLobby::send_cmd_6B,
 // TLobby::send_compressed_packet_6c, TLobby::send_6x6D_item_state and TLobby::send_6x6E_sync_game_state;
 // received by handle_6x6B_sync_game_state through handle_6x6E_sync_game_state. Used by our code; the data
-// starts at offset 8 (the handlers decode total_size - 8 bytes from there).
+// starts at offset 8, and Lzss::decode takes its length from the LZSS header there, not from total_size.
 struct CompressedSyncPacket {
  G_UnusedHeader header;
  s32 total_size;
@@ -1568,7 +1570,8 @@ struct G_SyncQuestRegister_6x77 {
 LAYOUT_ASSERT(G_SyncQuestRegister_6x77Size, sizeof(G_SyncQuestRegister_6x77) == 0xC);
 
 // 6x6E: The set flag state sent to a joining player, after decompression. Received by
-// handle_6x6E_sync_game_state. Layout from newserv, not used by our code yet.
+// handle_6x6E_sync_game_state, which reads it as the size block of GameStateSyncScratch
+// (pso/map/FloorPopulation.h).
 struct G_SyncSetFlagState_6x6E_Decompressed {
  u16 total_size;
  u16 entity_set_flags_size;

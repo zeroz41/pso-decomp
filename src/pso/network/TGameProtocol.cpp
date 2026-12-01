@@ -214,7 +214,7 @@ PsoCommandHandler pso_command_dispatch_table[] = {
     {0x6F, 0x0007, (PsoCommandFn)handle_6x6F_set_quest_flags_v2},
     {0x70, 0x0007, (PsoCommandFn)handle_6x70_sync_player_disp_and_inventory},
     {0x71, 0x0007, (PsoCommandFn)handle_6x71_unblock_game_join},
-    {0x72, 0x0007, (PsoCommandFn)handle_6x72_done_loading_into_game},
+    {0x72, 0x0007, (PsoCommandFn)handle_6x72_resume_game},
     {0x06, 0x0007, (PsoCommandFn)handle_6x06_send_guild_card},
     {0x74, 0x0007, (PsoCommandFn)handle_6x74_word_select},
     {0x41, 0x0007, (PsoCommandFn)handle_6x41_move_to_position},
