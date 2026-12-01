@@ -2964,7 +2964,7 @@ def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
 def misowned_members(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
                      counted: Container[str]) -> dict[str, list[Finding]]:
     """misowned_member findings by file (tools/misowned.py), for the files in `counted`: texts are every C/C++ file
-    of the revision (src/, include/ and libs/), pairs its (symbols.txt, splits.txt) texts."""
+    of the revision (src/, include/, middleware/ and libs/), pairs its (symbols.txt, splits.txt) texts."""
     return {rel: [Finding(key, text, line) for line, key, text in found]
             for rel, found in misowned.misowned_members(texts, pairs, counted).items()}
 

@@ -1664,21 +1664,41 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
 MIDDLEWARE_END = 0x8042F13C
 
 
+# The folder under middleware/ that holds each MIDDLEWARE lib's source (middleware/<folder>/src)
+# and headers (middleware/<folder>/include/<folder>/).
+MIDDLEWARE_DIRS: Dict[str, str] = {"musyx": "musyx", "musyx_hw": "musyx", "cri": "cri", "ginja": "ginja",
+                                   "mcfs": "mcfs", "ntinf": "ntinf", "avetcp": "avetcp", "modem": "modem",
+                                   "ntutl": "ntutl"}
+
+
+def _middleware_src_dir(unit: str) -> str:
+    """The middleware/<folder>/src that holds `unit`, or "" if none does."""
+    for folder in dict.fromkeys(MIDDLEWARE_DIRS.values()):
+        if (Path("middleware") / folder / "src" / unit).is_file():
+            return f"middleware/{folder}/src"
+    return ""
+
+
 def _game_and_middleware_libs() -> List[Dict[str, Any]]:
-    """The pso/ and musyx/ units of splits.txt, sorted into the game lib and
-    the MIDDLEWARE libs by link address."""
+    """The game's units (src/pso/) and the middleware's (middleware/<folder>/src/) in
+    splits.txt, sorted into the game lib and the MIDDLEWARE libs by link address."""
     game: List[Object] = []
-    libs = [{"lib": name, "mw_version": mw, "cflags": flags, "progress_category": "game",
-             "src_dir": "src", "objects": []} for name, _, mw, flags, _ in MIDDLEWARE]
+    libs = [{"lib": name, "mw_version": mw, "cflags": flags, "progress_category": "middleware",
+             "src_dir": f"middleware/{MIDDLEWARE_DIRS[name]}/src", "objects": []} for name, _, mw, flags, _ in MIDDLEWARE]
     starts = [start for _, start, _, _, _ in MIDDLEWARE]
     for unit, addr in _units_from_splits(""):
-        if not unit.startswith(("pso/", "musyx/")):
+        src_dir = _middleware_src_dir(unit)
+        if not src_dir and not unit.startswith(("pso/", "musyx/")):
             continue
         i = bisect.bisect_right(starts, addr) - 1
         if i < 0 or addr >= MIDDLEWARE_END:
+            if src_dir:
+                sys.exit(f"{src_dir}/{unit} is linked at 0x{addr:08X}, outside the middleware")
             game.append(Unit(unit, **GAME_EXCEPTIONS.get(unit, {})))
         else:
-            libs[i]["objects"].append(Unit(unit, **MIDDLEWARE[i][4].get(unit, {})))
+            if src_dir and src_dir != libs[i]["src_dir"]:
+                sys.exit(f"{src_dir}/{unit} is linked at 0x{addr:08X}, in {MIDDLEWARE[i][0]}: move it to {libs[i]['src_dir']}")
+            libs[i]["objects"].append(Unit(unit, src_dir=src_dir or "src", **MIDDLEWARE[i][4].get(unit, {})))
     return [{"lib": "psov3_main", "mw_version": GAME_COMPILER, "cflags": cflags_pso,
              "progress_category": "game", "src_dir": "src", "objects": game}, *libs]
 
@@ -2064,6 +2084,7 @@ else:
 # ===================================================================
 config.progress_categories = [
     ProgressCategory("game", "PSO Game Code"),
+    ProgressCategory("middleware", "Middleware"),
     ProgressCategory("sdk", "Dolphin SDK"),
     ProgressCategory("runtime", "Runtime"),
 ]
@@ -2093,7 +2114,7 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
     splits = Path("config") / config.version / "psov3" / "splits.txt"
     units = set(re.findall(r"^(\S+)\.(?:c|cp|cpp|s):$", splits.read_text(encoding="utf-8"), re.M))
     outputs: List[Path] = []
-    for root in (Path("libs"), Path("src")):
+    for root in (Path("libs"), Path("middleware"), Path("src")):
         for path in sorted(root.rglob("*")):
             if path.suffix in (".c", ".cp", ".cpp") and path.is_file():
                 text = path.read_text(encoding="utf-8", errors="replace")
