@@ -9,7 +9,6 @@ struct NJS_OBJECT;
 #include "pso/render/RenderFadeState.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/system/CxxRuntime.h"
 
 struct TObjPlayer;
 struct TObjEneBm5GibonU;

@@ -9,7 +9,6 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/BmlResource.h"
 #include "pso/enemy/deldepth/DelDepthData.h"
-#include "pso/system/CxxRuntime.h"
 
 struct TObjEneBm5Wolf;
 
