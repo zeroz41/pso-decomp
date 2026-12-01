@@ -898,7 +898,7 @@ s32 TItemMag::feed(TItemData *food) {
     if (food->data1.data_u8[0] == 3) {
         record = (s32 *)lookup_item_pmt_record(food->data1.data_u8);
         if (record != NULL) {
-            table = (s8 *)get_mag_feed_result(feed_table, *record);
+            table = get_mag_feed_result(feed_table, *record);
             if (table != NULL) {
                 change.def = table[0];
                 change.pow = table[1];

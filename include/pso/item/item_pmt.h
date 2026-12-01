@@ -51,7 +51,7 @@ struct ItemStatBoost {
 };
 
 ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 group, s32 index);
-saddr get_mag_feed_result(s32 feed_table, s32 food_id);
+s8 *get_mag_feed_result(s32 feed_table, s32 food_id);
 u8 get_technique_learn_limit(u8 char_class, u8 technique);
 void get_weapon_special_type_amount(u8 x, s16 *a, s16 *b);
 s32 is_unsealable_item(u8 *id);
@@ -326,7 +326,7 @@ struct ItemPmt {
     WeaponRangeTable *weapon_ranges;
     f32 *weapon_price_coefficients;     // per weapon group
     f32 *price_coefficients;            // armor, shield, unit, mag
-    char **mag_feed_tables;             // 8 tables of 8-byte results
+    s8 **mag_feed_tables;               // 8 tables of 8-byte results
     u8 *star_counts;                    // from item id 0x94
     WeaponSpecialParam *weapon_specials;
     WeaponSoundSet *weapon_sounds;      // per weapon group

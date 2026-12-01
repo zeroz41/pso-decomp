@@ -679,13 +679,13 @@ void TItemWeapon::update_trails() {
 }
 
 void TItemWeapon::render_equipped_deferred() {
-    if (((uaddr) this->owner != 0U) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
+    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
         this->draw_held_model();
         update_trails();
     }
 }
 void TItemWeapon::render_equipped_shadow() {
-    if (((uaddr) this->owner != 0U) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U) && (test_weapon_flags(0x1000U) == 0U)) {
+    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U) && (test_weapon_flags(0x1000U) == 0U)) {
         this->draw_held_model();
         if (test_weapon_flags(0x400U) != 0U) {
             draw_weapon_at_joint(48);
@@ -699,7 +699,7 @@ void TItemWeapon::render_equipped_shadow() {
 }
 void TItemWeapon::render_equipped() {
     s32 count;
-    if (((uaddr) this->owner != 0U) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
+    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
         if (test_weapon_flags(0x800U) != 0U) {
             TEquippedWeaponDrawTask::queue_weapon(get_item_id());
             return;
@@ -1061,7 +1061,7 @@ void TItemWeapon::draw_weapon_at_joint(s8 joint) {
     draw_weapon_model();
     set_attach_joint(saved_joint);
 }
-void TItemWeapon::release_model() { memset(trails, 0, sizeof(trails)); clear_weapon_flags((uaddr)((void*)0xC)); TItemEquipBase::release_model(); }
+void TItemWeapon::release_model() { memset(trails, 0, sizeof(trails)); clear_weapon_flags(0xCU); TItemEquipBase::release_model(); }
 
 
 void TItemWeapon::request_equipped_model() {

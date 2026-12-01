@@ -976,7 +976,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
   {
     case 0: {
       WeaponParams *weapon;
-      if ((saddr) (weapon = (WeaponParams *) lookup_item_pmt_record((u8 *) item)) != 0)
+      if ((weapon = (WeaponParams *) lookup_item_pmt_record((u8 *) item)) != NULL)
     {
       if (!check_class_equip_permission((TObjPlayer *) player, (s16) weapon->class_flags))
       {
@@ -1008,7 +1008,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
       if (item->data1.data_u8[1] != 3)
     {
       ArmorPmtEntry *armor;
-      if ((saddr) (armor = (ArmorPmtEntry *) lookup_item_pmt_record((u8 *) item)) != 0)
+      if ((armor = (ArmorPmtEntry *) lookup_item_pmt_record((u8 *) item)) != NULL)
       {
         if (check_class_equip_permission(player_alias, (s16) armor->class_flags) == ((0, 0)))
         {

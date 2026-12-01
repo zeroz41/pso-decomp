@@ -41,7 +41,7 @@ void TItemShootDrillLauncher::render() {
 
     if (TItemShootModel::is_owner_alive()) {
         object = (NJS_OBJECT *) (this->model);
-        if ((object != NULL) && ((uaddr) this->texture_list != 0U)) {
+        if ((object != NULL) && (this->texture_list != NULL)) {
             render_node = object->child->sibling;
             render_node->evalflags = (u32) (render_node->evalflags & 0xFFFFFFFB);
             render_node->scl[0] = 10.0f;

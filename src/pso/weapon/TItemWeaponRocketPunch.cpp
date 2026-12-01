@@ -43,7 +43,7 @@ void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec 
 }
 
 void TItemShootRocketPunch::render() {
-    if (TItemShootModel::is_owner_alive() && ((uaddr) this->model != 0U) && ((uaddr) this->texture_list != 0U)) {
+    if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
         push_matrix();
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);

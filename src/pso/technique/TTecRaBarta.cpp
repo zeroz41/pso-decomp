@@ -190,7 +190,7 @@ TTecRaBarta::~TTecRaBarta() {
 void TTecRaBarta::render() {  }
 
 void TTecRaBarta::run_task() {
-    if ((uaddr) this->collidable == 0U) {
+    if (this->collidable == NULL) {
         queue_destruction();
         return;
     }
