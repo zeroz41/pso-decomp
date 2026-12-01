@@ -5,7 +5,7 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MemoryMove.h>
 #include <ginja/RenderSbssGlobals.h>
-#include "pso/render/GinjaTexture.h"
+#include <ginja/GinjaTexture.h>
 #include <ginja/TextureState.h>
 #include <ginja/GinjaTextureAlloc.h>
 #include <ginja/GinjaMaterialState.h>

@@ -7,7 +7,7 @@
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/MemoryMove.h>
 #include <ginja/RenderSbssGlobals.h>
-#include "pso/render/model_render_state.h"
+#include <ginja/ModelRenderState.h>
 #include <ginja/TextureLoad.h>
 #include <ginja/MatrixOps.h>
 #define PSO_SDK_COMPACT_MATH

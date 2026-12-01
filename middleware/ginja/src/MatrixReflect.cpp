@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/RenderSbssGlobals.h>
 #include <dolphin/mtx.h>

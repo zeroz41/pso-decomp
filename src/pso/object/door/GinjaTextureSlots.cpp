@@ -1,5 +1,5 @@
 #include "pso/render/GinjaMaterialTextureSlot.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include <ginja/GinjaMaterialState.h>
 #include "types.h"
 #include <string.h>

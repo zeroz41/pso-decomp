@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/AngleLookup.h>
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"

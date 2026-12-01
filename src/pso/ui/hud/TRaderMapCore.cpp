@@ -6,7 +6,7 @@
 #include "pso/system/BmlAccessors.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/RgbaColor.h"
 #include <ginja/GinjaView.h>

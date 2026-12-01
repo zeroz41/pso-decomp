@@ -16,7 +16,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/GinjaMaterial.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>

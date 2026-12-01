@@ -2,7 +2,7 @@
 #include <string.h>
 #include <dolphin/os/OSAlloc.h>
 #include <ginja/AllocatorCallbacks.h>
-#include "pso/system/memory.h"
+#include <ginja/memory.h>
 #include <ginja/MemoryMove.h>
 
 const AllocatorCallbacks *global_allocator;

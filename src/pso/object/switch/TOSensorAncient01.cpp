@@ -11,7 +11,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include <ginja/GinjaMaterial.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>

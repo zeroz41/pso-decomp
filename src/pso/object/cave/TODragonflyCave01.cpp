@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/ModelDrawContext.h>
 #include <ginja/AngleLookup.h>

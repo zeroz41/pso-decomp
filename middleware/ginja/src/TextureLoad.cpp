@@ -4,7 +4,7 @@
 #undef PSO_SDK_COMPACT_MATH
 #include <ginja/GinjaMaterialState.h>
 #include <ginja/TextureNameExtension.h>
-#include "pso/render/GinjaTexture.h"
+#include <ginja/GinjaTexture.h>
 #include <ginja/GinjaTextureInput.h>
 #include <ginja/GvmTextureArchive.h>
 #include <ginja/RenderSbssGlobals.h>
@@ -14,7 +14,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/TextureState.h>
 #include <ginja/TextureLoad.h>
-#include "pso/system/memory.h"
+#include <ginja/memory.h>
 #include <ginja/MemoryMove.h>
 #include "pso/system/FourCC.h"
 

@@ -12,11 +12,11 @@
 #include <ginja/ModelDrawContext.h>
 #include <ginja/GinjaParameterHandler.h>
 #include <ginja/GinjaModelQueue.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "types.h"
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/GinjaTextureMatrices.h>
-#include "pso/render/model_render_state.h"
+#include <ginja/ModelRenderState.h>
 #include <ginja/GinjaView.h>
 #include "pso/system/ArrayCount.h"
 

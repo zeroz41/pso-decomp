@@ -8,7 +8,7 @@
 #include "pso/object/mine/TOLightMachine01.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/GinjaMaterial.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixStack.h>
 

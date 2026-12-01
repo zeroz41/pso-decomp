@@ -10,10 +10,10 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/TextureLoad.h>
 #include <ginja/ChunkModelDraw.h>
-#include "pso/system/memory.h"
+#include <ginja/memory.h>
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/RenderSbssGlobals.h>
-#include "pso/render/model_render_state.h"
+#include <ginja/ModelRenderState.h>
 #include <ginja/MaterialAlphaCompare.h>
 #include <ginja/MatrixOps.h>
 #include <dolphin/mtx.h>

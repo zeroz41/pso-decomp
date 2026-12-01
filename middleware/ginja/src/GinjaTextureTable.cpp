@@ -1,6 +1,6 @@
 #include "types.h"
 #include <ginja/GinjaMaterialState.h>
-#include "pso/render/GinjaTexture.h"
+#include <ginja/GinjaTexture.h>
 #include <ginja/GinjaTextureInput.h>
 #include <ginja/RenderSbssGlobals.h>
 

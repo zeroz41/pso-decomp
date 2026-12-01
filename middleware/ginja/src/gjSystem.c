@@ -4,9 +4,9 @@
 #include <ginja/gjSystem.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/GinjaMaterialState.h>
-#include "pso/render/GinjaTexture.h"
+#include <ginja/GinjaTexture.h>
 #include <ginja/RenderSbssGlobals.h>
-#include "pso/render/model_render_state.h"
+#include <ginja/ModelRenderState.h>
 #include <ginja/AngleLookup.h>
 #include <math.h>
 #include <dolphin/os.h>

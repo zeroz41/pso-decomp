@@ -5,7 +5,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/AngleLookup.h>

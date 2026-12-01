@@ -23,7 +23,7 @@
 #include "pso/object/TOVS2Wreck02.h"
 #include "pso/object/TOVS2Wreck01.h"
 #include <ginja/GinjaMaterial.h>
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixStack.h>

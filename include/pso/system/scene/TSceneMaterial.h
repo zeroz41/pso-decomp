@@ -1,7 +1,7 @@
 #ifndef PSO_SYSTEM_SCENE_TSCENEMATERIAL_H
 #define PSO_SYSTEM_SCENE_TSCENEMATERIAL_H
 #include "types.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/system/NinjaTypes.h"
 // A scene model: a Ginja model followed by its bounding sphere. Several map objects built on a .gj model
 // take its bounds centre's x (center[0]) as their radius.

@@ -2,7 +2,7 @@
 #include "pso/ui/UISprite.h"
 #include "types.h"
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include <ginja/GinjaMaterialState.h>
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/player/TObjPlayer.h"
