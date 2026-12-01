@@ -321,6 +321,10 @@ cflags_pso = [
     # consts (lfs @sda21, everywhere in target game code) small-data while
     # pushing 8-byte pool literals to .rodata like the original.
     "-sdata2 4",
+    # Built with debug info: functions defined in headers (inline or not, and
+    # the compiler-generated functions they use) are emitted into extra .text
+    # sections after the file's own code and its __sinit.
+    "-sym on",
 ]
 
 # Dolphin SDK library flags
@@ -1540,12 +1544,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf
 # function: C++ with exceptions on reproduces them and leaves .text alone.
-cflags_musyx = _switch(cflags_pso, "-O4,p", "-sdata2 8", "-Cpp_exceptions on") + ["-lang=c++"]
+cflags_musyx = _switch(cflags_pso, "-O4,p", "-sdata2 8", "-Cpp_exceptions on", drop=("-sym",)) + ["-lang=c++"]
 
 # Prebuilt middleware after MusyX, in link order: (name, first .text address,
 # compiler, flags, per-file exceptions). Each library runs to the next one's
 # address; the version strings in their data name them.
-cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2",))
+cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 cflags_cri = _switch(cflags_middleware, "-inline auto")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [

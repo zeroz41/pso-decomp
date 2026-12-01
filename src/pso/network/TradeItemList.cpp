@@ -184,6 +184,11 @@ s32 TradeItemList::get_item_count(u32 id) {
     return 0;
 }
 
+inline void TradeItemEntry::copy_from(TradeItemEntry *src) {
+    id = src->id;
+    count = src->count;
+}
+
 void TradeItemList::remove_trade_entry(u32 id) {
     TradeItemEntry *p;
     s32 i;

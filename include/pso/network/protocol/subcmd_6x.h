@@ -1325,10 +1325,7 @@ struct G_SetPlayerVisible_6x23 {
  struct G_ClientIDHeader header;
  void init();
  void send();
- G_SetPlayerVisible_6x23 &operator=(const G_SetPlayerVisible_6x23 &src) {
-  copy_subcommand_header(this, &src);
-  return *this;
- }
+ G_SetPlayerVisible_6x23 &operator=(const G_SetPlayerVisible_6x23 &src);
 };
 LAYOUT_ASSERT(G_SetPlayerVisible_6x23Size, sizeof(G_SetPlayerVisible_6x23) == 0x4);
 

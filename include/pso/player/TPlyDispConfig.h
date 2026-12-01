@@ -10,7 +10,7 @@ class TObjPlayer;
 // rows of slots.
 class TPlyDispConfigSmth {
 public:
-    TPlyDispConfigSmth() { bank = 0; };
+    TPlyDispConfigSmth();
     // Shows bank 0 and clears every tag.
     void init();
     void bswap();

@@ -96,7 +96,7 @@ TMenuListEntry(GameListEntry,
 );
 
 TMenuListEntry(LobbyListEntry,
-    LobbyListEntry() {}
+    LobbyListEntry();
     LobbyListEntry(const LobbyListEntry &other);
     LobbyListEntry &operator=(const LobbyListEntry &other);
 
@@ -104,7 +104,7 @@ TMenuListEntry(LobbyListEntry,
 );
 
 TMenuListEntry(QuestListEntry,
-    QuestListEntry() {}
+    QuestListEntry();
     QuestListEntry(const QuestListEntry &other);
 
     char name[32];

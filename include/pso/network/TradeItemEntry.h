@@ -7,10 +7,7 @@ struct TradeItemEntry {
     u32 id;
     s32 count;
 
-    void copy_from(TradeItemEntry *src) {
-        id = src->id;
-        count = src->count;
-    }
+    void copy_from(TradeItemEntry *src);
 };
 
 // Thirty item slots and the meseta slot (entries[30]).

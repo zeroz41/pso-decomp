@@ -15,13 +15,9 @@
 class TObjPlayer;
 
 struct gc_tag {
-    gc_tag() { init(); };
-    ~gc_tag() {};
-    void init() {
-        tag0 = 0;
-        tag1 = 0;
-        tag2 = 0;
-    };
+    gc_tag();
+    ~gc_tag();
+    void init();
     void bswap() {
         bswap_16((u16 *)&tag2);
     };

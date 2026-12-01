@@ -1776,6 +1776,9 @@ TProtocol::~TProtocol() {
 #define fill_with(name, value) memset(&m_##name, value, sizeof(m_##name))
 #define copy(name) strncpy(m_##name, name, sizeof(m_##name))
 
+inline QuestListEntry::QuestListEntry() {}
+inline LobbyListEntry::LobbyListEntry() {}
+
 TProtocol::TProtocol(TObject *parent, u16 sub_version, int language, char *serial_number, char *access_key, char *password) : TTcpSocket(parent) {
 	u8 hardware_id[6];
 	m_name = TProtocol_name;
