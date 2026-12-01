@@ -1035,7 +1035,7 @@ void TObjEneBm3FlyNest::render() {
                     set_chunk_model_node_callback(TObjEneBm3FlyNest::capture_attachment);
                 }
                 rotate_matrix_y(0, rotation.y);
-                TObjEneDD::clear_global_flag_400();
+                TObjEneDD::enable_model_depth_write();
                 toggle_particle_effect();
                 if (res == 1) {
                     draw();
@@ -1101,7 +1101,7 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
         post_translate_matrix(&this->position.x);
         translate_matrix(0, 0.0f, -5.0f, 0.0f);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         set_motion_packed_rotation();
         draw_model_motion(this->model, motion, motion_frame);

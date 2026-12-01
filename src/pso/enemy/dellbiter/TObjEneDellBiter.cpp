@@ -1481,7 +1481,7 @@ void TObjEneDellBiter::render() {
         dell_biter_demo_rotate_x_angle = part_rotation_x;
         dell_biter_demo_script_cursor = part_positions;
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         draw = 1;
         camera_fade = &camera_fades[cam];

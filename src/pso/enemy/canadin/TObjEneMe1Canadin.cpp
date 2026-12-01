@@ -1791,7 +1791,7 @@ void TObjEneMe1Canadin::render() {
         update_secondary_light();
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         apply_model_color();
         push_matrix();
@@ -1867,7 +1867,7 @@ void TObjEneMe1Canadin::render_demo() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         draw_chunk_object(model);
         pop_matrix();
         end_effect_render();

@@ -3606,7 +3606,7 @@ void TBoss5Gryphon::render_model() {
 void TBoss5Gryphon::render_with_fade(s32 fade_index) {
     RenderFadeState *fade;
     set_texture_list(this->texlist);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     saved_model_render_flags = model_render_flags;
     set_material_alpha_compare_reference(0);
     if (blocks_camera_view() != 0) {

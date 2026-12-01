@@ -394,7 +394,7 @@ void TObjEneBm5GibonU::render() {
             bm5_gibon_u_render_node_index = 0;
             bm5_gibon_u_render_joint_y_rotation = -(turn_offset / 2);
             set_chunk_model_node_callback(TObjEneBm5GibonU::advance_anim_frame);
-            TObjEneDD::clear_global_flag_400();
+            TObjEneDD::enable_model_depth_write();
             toggle_particle_effect();
             if (fade != 0) {
                 if (defer_render() == 0) {

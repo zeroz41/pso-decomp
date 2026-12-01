@@ -1224,7 +1224,7 @@ void TObjEneMorfos::render() {
         }
         this->update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         model_render_flags &= ~0x810;
         if (morfos_flags & 0x10) {
             this->draw_body();

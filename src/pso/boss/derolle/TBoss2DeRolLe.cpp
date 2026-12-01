@@ -3740,7 +3740,7 @@ void TBoss2DeRolLe::render() {
     saved_model_render_flags = model_render_flags;
     saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     begin_effect_render();
     push_matrix();
     post_translate_matrix(&position.x);
@@ -3827,7 +3827,7 @@ void TBoss2DeRolLe::render_body() {
     f32 max;
     this->update_object_view_visibility(1000.0f, 1000.0f);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, this->rotation.y);

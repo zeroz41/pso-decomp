@@ -1884,7 +1884,7 @@ void TObjEneBm5Wolf::render() {
             bm5_wolf_render_node_index = 0;
             bm5_wolf_render_joint_y_rotation = -(this->turn_offset / 2);
             set_chunk_model_node_callback(TObjEneBm5Wolf::advance_spawn_timer);
-            TObjEneDD::clear_global_flag_400();
+            TObjEneDD::enable_model_depth_write();
             toggle_particle_effect();
             if (detail == 1) {
                 this->draw();

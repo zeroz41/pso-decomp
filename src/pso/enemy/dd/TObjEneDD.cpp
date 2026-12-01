@@ -954,7 +954,7 @@ void TObjEneDD::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
     TObjEnemy::draw_ground_shadow(scale, forceDraw);
 }
 
-void TObjEneDD::clear_global_flag_400() { model_render_flags = (model_render_flags & 0xfffffbff); }
+void TObjEneDD::enable_model_depth_write() { model_render_flags = (model_render_flags & 0xfffffbff); }
 
 void TObjEneDD::render_minimap_dot() {
     if (!(this->actorFlags & 0x40800)) {

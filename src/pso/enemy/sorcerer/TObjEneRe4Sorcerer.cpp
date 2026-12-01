@@ -1335,7 +1335,7 @@ void TObjEneRe4Sorcerer::render() {
         update_secondary_light();
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         re4_sorcerer_uv_scroll_buffer->scroll_uvs(strip_scroll, 0);
         model_render_flags |= 0x20000;
         set_texture_scroll(0.0f, texture_scroll);

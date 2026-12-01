@@ -3637,7 +3637,7 @@ void TBoss7DeRolLeC::render() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         copy_argb(&saved_model_draw_color, &model_material_color);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         begin_effect_render();
         push_matrix();
         if (this->node_recorder != 0) {

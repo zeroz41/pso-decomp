@@ -57,7 +57,8 @@ struct TObjEneDD : public TObjEnemy {
     void get_target_state_b();
     static int query_teammate_state();
     int is_local_floor_leader();
-    static void clear_global_flag_400();
+    // Clears model_render_flags 0x400, which makes model draws leave the depth buffer unwritten.
+    static void enable_model_depth_write();
     void draw_ground_shadow(const Vec *scale, s32 forceDraw);
     static void draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale);
     void update_primary_light();

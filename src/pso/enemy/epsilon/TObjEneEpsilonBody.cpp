@@ -1007,7 +1007,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     post_translate_matrix(&position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     if (flags & 2) {
         set_chunk_model_node_callback(TObjEneEpsilonBody::record_camera_angle_samples);
     }

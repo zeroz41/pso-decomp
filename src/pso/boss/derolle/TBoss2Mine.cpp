@@ -367,7 +367,7 @@ void TBoss2Mine::render() {
     }
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     toggle_particle_effect();
     set_node_offsets();
     push_matrix();

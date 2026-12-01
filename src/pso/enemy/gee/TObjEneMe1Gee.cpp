@@ -1766,7 +1766,7 @@ void TObjEneMe1Gee::render() {
         this->update_secondary_light();
         set_texture_list(this->texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         this->apply_model_color();
         push_matrix();
@@ -1850,7 +1850,7 @@ void TObjEneMe1Gee::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         draw_chunk_object(this->model);
         pop_matrix();
         end_effect_render();

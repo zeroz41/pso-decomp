@@ -105,7 +105,7 @@ void TObjEneRecon::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(this->model);
         end_effect_render();
@@ -172,7 +172,7 @@ void TObjEneRecon::render() {
                     push_matrix();
                     translate_matrix(0, (f32) (position.x), (f32) (hover_height), (f32) (position.z));
                     rotate_matrix_y(0, (int) (rotation.y));
-                    TObjEneDD::clear_global_flag_400();
+                    TObjEneDD::enable_model_depth_write();
                     recon_intro_stage = 0;
                     recon_model_matrix_ptr = &root_node_position;
                     root_node_position.x = 0.0f;

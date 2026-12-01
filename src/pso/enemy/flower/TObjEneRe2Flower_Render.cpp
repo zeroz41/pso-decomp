@@ -58,7 +58,7 @@ void TObjEneRe2Flower::render_demo() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     toggle_particle_effect();
     set_alpha_ref_override(0);
     draw_chunk_object(model);
@@ -111,7 +111,7 @@ void TObjEneRe2Flower::render() {
         rotate_matrix_y(0, base_yaw);
         saved_model_render_flags = model_render_flags;
         set_alpha_ref_override(0);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         translate_matrix(0, re2_flower_zero, draw_offset_y, re2_flower_zero);
         re2_flower_node_yaw = rotation.y - base_yaw;
         re2_flower_node_points = &node_points[0];

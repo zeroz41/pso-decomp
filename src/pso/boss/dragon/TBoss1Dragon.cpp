@@ -5080,7 +5080,7 @@ void TBoss1Dragon::render() {
             pop_matrix();
         }
         set_texture_list(this->texlist);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         saved_model_render_flags = model_render_flags;
         set_material_alpha_compare_reference(0);
         state = this->mode;

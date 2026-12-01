@@ -197,7 +197,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     post_translate_matrix(&this->position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, this->rotation.y);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     epsilon_guard_camera_step = 0;
     epsilon_guard_camera_ctrl_ptr = &this->effect_anchor;
     this->effect_anchor.x = 0.0f;

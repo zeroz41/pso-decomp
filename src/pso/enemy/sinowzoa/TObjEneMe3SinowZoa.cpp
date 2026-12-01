@@ -1707,7 +1707,7 @@ void TObjEneMe3SinowZoa::render() {
         copy_argb(&saved_model_draw_color, &model_material_color);
         if (!(this->floor_flags & 0x4000)) {
             this->update_player_state_default();
-            TObjEneDD::clear_global_flag_400();
+            TObjEneDD::enable_model_depth_write();
         }
         toggle_particle_effect();
         set_texture_list(this->texlist);

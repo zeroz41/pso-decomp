@@ -1328,7 +1328,7 @@ void TObjEneDf2Bringer::render() {
         df2_bringer_render_rotation_x = twist_angle;
         df2_bringer_render_point_cursor = node_points;
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         fade = &renderFadeStates[view];
         show = 1;

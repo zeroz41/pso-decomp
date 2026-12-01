@@ -1109,7 +1109,7 @@ void TObjEneBm3Fly::render() {
         push_matrix();
         translate_matrix(0, this->position.x, this->flightY, this->position.z);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         set_alpha_ref_override(0x8F);
         if (kind == 1) {
@@ -1131,7 +1131,7 @@ void TObjEneBm3Fly::render_demo() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(model);
         end_effect_render();
