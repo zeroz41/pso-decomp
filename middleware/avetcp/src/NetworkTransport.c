@@ -1,5 +1,5 @@
 /* The network stack's transport (a C library, built with GC/1.2.5n): the modem/PPPoE send path with its ring buffer
- * and queue thread, the start-up parameters, and the functions that fill the stack's configuration records with
+ * and queue thread, and the functions that fill the stack's configuration records with
  * this file's static buffers. */
 #include <avetcp/NetworkRuntimeSlots.h>
 #include <avetcp/NetworkTransport.h>
@@ -54,7 +54,6 @@ LAYOUT_ASSERT(NetSendChunkSize, sizeof(NetSendChunk) == 8);
 void subtract_network_queue_timeout(s32 elapsed_ms);
 void set_lobby_map_state_code(s32 code);
 NetSendChunk *get_next_send_chunk(void);
-s32 AT_SetWorkArea(u8 *data, s32 size);
 u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit);
 
 /* CodeWarrior emits these .sbss globals in reverse order of definition. */
@@ -622,92 +621,3 @@ u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit) {
     return end;
 }
 #pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-s32 AT_SetWorkArea(u8 *data, s32 size) {
-    NetTransportParams params;
-    u8 *end;
-    u8 *cur;
-    s32 header_size;
-    u8 *after_tables;
-    end = data + size;
-    header_size = AT_GetInitParam(&params);
-    if (size < 0) {
-        return -1;
-    }
-    if (size < header_size) {
-        return -1;
-    }
-    net_udp_socket_storage = (struct UdpControlBlock *)data;
-    cur = data + params.udp_socket_count * 68;
-    if (cur > end) {
-        return -1;
-    }
-    net_tcp_socket_storage = (struct TcpTcb *)cur;
-    cur += params.tcp_socket_count * 1348;
-    if (cur > end) {
-        return -1;
-    }
-    after_tables = layout_buffers(&params, cur, end);
-    if (after_tables == NULL) {
-        return -1;
-    }
-    if (params.with_ppp != 0 && compute_range_end(&params, after_tables, end) == NULL) {
-        return -1;
-    }
-    return 0;
-}
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-s32 AT_SetInitParam(NetTransportParams *params) {
-    s32 e;
-    if ((u16) params->udp_socket_count > 512U) {
-        return -1;
-    }
-    if ((u16) params->tcp_socket_count > 1024U) {
-        return -1;
-    }
-    e = params->tcp_buffer_size;
-    if ((e < 1024) || (e > 0xFFFF)) {
-        return -1;
-    }
-    net_param_with_ethernet = params->with_ethernet;
-    net_param_with_ppp = params->with_ppp;
-    net_param_udp_socket_count = params->udp_socket_count;
-    net_param_tcp_socket_count = params->tcp_socket_count;
-    net_param_tcp_buffer_size = params->tcp_buffer_size;
-    net_param_thread_stack_size = params->thread_stack_size;
-    net_param_ring_buffer_size = params->ring_buffer_size;
-    net_param_buffer_pool_size = params->buffer_pool_size;
-    net_param_modem_ring_size = params->modem_ring_size;
-    return AT_GetInitParam(NULL);
-}
-#pragma pop
-
-s32 AT_GetInitParam(NetTransportParams *out) {
-    NetTransportParams local;
-    s32 tcp_sockets_size;
-    s32 udp_sockets_size;
-    s32 total;
-    if (out == NULL) {
-        out = &local;
-    }
-    out->with_ethernet = net_param_with_ethernet;
-    out->with_ppp = net_param_with_ppp;
-    out->udp_socket_count = net_param_udp_socket_count;
-    udp_sockets_size = net_param_udp_socket_count * 68;
-    out->tcp_socket_count = net_param_tcp_socket_count;
-    tcp_sockets_size = net_param_tcp_socket_count * 1348;
-    out->ring_buffer_size = net_param_ring_buffer_size;
-    total = udp_sockets_size + tcp_sockets_size;
-    total += net_param_ring_buffer_size;
-    out->tcp_buffer_size = net_param_tcp_buffer_size;
-    out->thread_stack_size = net_param_thread_stack_size;
-    out->buffer_pool_size = net_param_buffer_pool_size;
-    out->modem_ring_size = net_param_modem_ring_size;
-    total += calc_work_area_size(out);
-    return total;
-}

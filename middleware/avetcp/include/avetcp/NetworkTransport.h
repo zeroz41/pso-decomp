@@ -3,7 +3,7 @@
 #include "types.h"
 
 /* The network stack's transport (NetworkTransport.c, C): the modem/PPPoE send path with its ring buffer and queue
- * thread, and the start-up parameters. */
+ * thread; and the start-up parameters, whose functions are in NetConfig.c. */
 
 /* The start-up parameters (AT_SetInitParam) and the sizes derived from them. */
 typedef struct NetTransportParams {
@@ -51,6 +51,8 @@ s16 map_state_to_mode_id(void);
 s32 map_state_to_code(const char *number, s16 mode);
 s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, s32 count, char *commands);
 s32 send_atx_command_mode(s32 mode);
+u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit);
+/* NetConfig.c: the start-up parameters and the work area. */
 s32 AT_GetInitParam(NetTransportParams* out);
 s32 AT_SetWorkArea(u8* data, s32 size);
 s32 AT_SetInitParam(NetTransportParams* params);

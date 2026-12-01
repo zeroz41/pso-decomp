@@ -10354,7 +10354,7 @@ NetAuthSecrets.c:
 	.sdata2     start:0x805E1100 end:0x805E1108
 
 NetworkTransport.c:
-	.text       start:0x803F76F0 end:0x803F86BC
+	.text       start:0x803F76F0 end:0x803F8470
 	.rodata     start:0x8047FD38 end:0x8047FDE0
 	.data       start:0x804FD360 end:0x804FD380
 	.bss        start:0x805A9008 end:0x805AEEB0
@@ -10363,7 +10363,7 @@ NetworkTransport.c:
 	.sdata2     start:0x805E1108 end:0x805E1150
 
 NetConfig.c:
-	.text       start:0x803F86BC end:0x803F8E08
+	.text       start:0x803F8470 end:0x803F8E08
 	.bss        start:0x805AEEB0 end:0x805BE070
 	.sdata      start:0x805D47F8 end:0x805D4818
 	.sbss       start:0x805D7A40 end:0x805D7A70
