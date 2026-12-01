@@ -8325,7 +8325,6 @@ force_active:
   - npc_hosa_resource_descriptor
   - npc_lappy_animation_table
   - npc_player_collision_body_part
-  - npc_player_char_data_dtor_chain
   - npc_normal_set_34
   - number_format_digit_buffer
   - obj_camera_class_name
