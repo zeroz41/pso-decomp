@@ -1506,10 +1506,10 @@ void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message 
     }
 }
 
-void TBoss3VoloptP02::apply_hit_reaction(f32 delay) {
+void TBoss3VoloptP02::start_ring_attack(f32 extra_radius) {
     if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 12)) {
         check_and_notify();
-        ring_radius = 55.0f + delay;
+        ring_radius = 55.0f + extra_radius;
         behavior_flags &= ~1;
         this->update_if_active(12);
     }

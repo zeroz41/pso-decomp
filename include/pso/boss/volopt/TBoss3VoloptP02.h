@@ -51,7 +51,7 @@ public:
     void destroy_sub_objects();
     void spawn_sub_objects();
     void update_ring_attack();
-    void apply_hit_reaction(f32 delay);
+    void start_ring_attack(f32 extra_radius);  // ring_radius = 55 + extra_radius
     static void copy_phase2_positions_to_global(const VoloptPhase2Message *message);
     static void send_random_params();
     s32 count_dead_parts();

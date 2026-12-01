@@ -1384,7 +1384,7 @@ void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet) {
     case 7: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
-            p02->apply_hit_reaction(packet->param);
+            p02->start_ring_attack(packet->param);
         }
         break;
     }
