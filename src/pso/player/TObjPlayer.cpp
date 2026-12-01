@@ -1151,7 +1151,7 @@ void TObjPlayer::reset_motion_fields() {
             break;
         case 0:
             TObjPlayer::set_camera_mode(2);
-            this->send_field_state();
+            this->play_heal_effect();
             this->set_meseta(0);
             new TMedicalCenterMes(tl_05, this);
             break;
@@ -5348,9 +5348,9 @@ void TObjPlayer::start_fall_rumble() {
     }
 }
 
-void TObjPlayer::send_field_state() {
+void TObjPlayer::play_heal_effect() {
     if (!this->is_body_collision_inactive() && !is_stealth_suit_active()) {
-        follow_particles.check_hit_by_id_431();
+        follow_particles.emit_heal_effect();
     }
     this->play_sound_if_on_floor(0x42D08);
 }

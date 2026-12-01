@@ -5648,8 +5648,8 @@ void PlayerFollowParticles::request_heavy_attack_particles() { hands.emit_heavy_
 #pragma auto_inline off
 #pragma dont_inline off
 void PlayerHandParticles::emit_heavy_attack_particles(u16 target_id) {
-    check_hit_by_id(target_id, 187);
-    check_hit_by_id(target_id, 439);
+    emit_effect_on_entity(target_id, 187);
+    emit_effect_on_entity(target_id, 439);
 }
 
 f32 attack_damage_scale_table[3] = { 0.9f, 1.7f, 0.5f };

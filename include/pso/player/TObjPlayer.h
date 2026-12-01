@@ -786,7 +786,7 @@ struct TObjPlayer : public TObjChara {
     void set_stealth_suit_flags();
     void activate_body_collision();
     void deactivate_body_collision();
-    void send_field_state();
+    void play_heal_effect();
     void play_photon_blast_feedback();
     void start_fall_rumble();
     void draw();

@@ -527,9 +527,9 @@ void PlayerFollowParticles::set_grass_contact_point(const Vec *point) { VecCopy(
 void PlayerFollowParticles::set_surface_contact_point(const Vec *point) { VecCopy(&contact_points[2], point); }
 
 void PlayerHandParticles::emit_photon_blast_feedback(u16 target_id) {
-    check_hit_by_id(target_id, 5);
-    check_hit_by_id(target_id, 44);
-    check_hit_by_id(target_id, 59);
+    emit_effect_on_entity(target_id, 5);
+    emit_effect_on_entity(target_id, 44);
+    emit_effect_on_entity(target_id, 59);
 }
 
 void PlayerFollowParticles::emit_photon_blast_feedback() { hands.emit_photon_blast_feedback(owner_id); }
@@ -550,9 +550,9 @@ void emit_sand_footstep_effect(PlayerFollowParticles *particles) {
     emit_sand_step_particles(&particles->hands, particles->get_surface_contact_point());
 }
 
-void PlayerFollowParticles::check_hit_by_id_431() { hands.check_hit_by_id_431(owner_id); }
+void PlayerFollowParticles::emit_heal_effect() { hands.emit_heal_effect(owner_id); }
 
-TParticleCtrl *PlayerHandParticles::emit_movement_effect(u16 target_id) { return check_hit_by_id(target_id, 276); }
+TParticleCtrl *PlayerHandParticles::emit_movement_effect(u16 target_id) { return emit_effect_on_entity(target_id, 276); }
 
 TParticleCtrl *PlayerFollowParticles::emit_movement_effect() { return hands.emit_movement_effect(owner_id); }
 
@@ -566,10 +566,10 @@ void PlayerFollowParticles::emit_idle_water_effect() {
 #pragma fp_contract on
 void PlayerHandParticles::emit_shifta_support_effect() {
     if (left_hand != NULL) {
-        check_hit_by_id(left_hand->get_entity_id(), 28);
+        emit_effect_on_entity(left_hand->get_entity_id(), 28);
     }
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 28);
+        emit_effect_on_entity(right_hand->get_entity_id(), 28);
     }
 }
 #pragma pop
@@ -590,7 +590,7 @@ void PlayerHandParticles::emit_jellen_support_effect() {
 
 void PlayerFollowParticles::emit_jellen_support_effect_default() { hands.emit_jellen_support_effect(); }
 
-TParticleCtrl *PlayerHandParticles::emit_deband_support_effect(u16 target_id) { return check_hit_by_id(target_id, 508); }
+TParticleCtrl *PlayerHandParticles::emit_deband_support_effect(u16 target_id) { return emit_effect_on_entity(target_id, 508); }
 
 TParticleCtrl *PlayerFollowParticles::emit_deband_support() { return hands.emit_deband_support_effect(owner_id); }
 
@@ -602,8 +602,8 @@ TParticleCtrl *PlayerFollowParticles::emit_zalure_support() { return hands.emit_
 #pragma fp_contract on
 void PlayerHandParticles::prepare_heavy_attack_particles() {
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 17);
-        check_hit_by_id(right_hand->get_entity_id(), 18);
+        emit_effect_on_entity(right_hand->get_entity_id(), 17);
+        emit_effect_on_entity(right_hand->get_entity_id(), 18);
     }
 }
 #pragma pop
