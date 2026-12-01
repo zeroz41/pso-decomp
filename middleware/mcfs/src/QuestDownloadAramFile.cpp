@@ -1,11 +1,11 @@
 #include <dolphin/ar.h>
-#include "pso/quest/QuestDownloadAramFile.h"
+#include <mcfs/QuestDownloadAramFile.h>
 #include "types.h"
-#include "pso/quest/AskDicFile.h"
+#include <mcfs/AskDicFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include "pso/quest/QuestDownloadServer.h"
+#include <mcfs/QuestDownloadServer.h>
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
-#include "pso/quest/QuestDownloadRequests.h"
+#include <mcfs/QuestDownloadRequests.h>
 
 LAYOUT_ASSERT(QuestDownloadAramFileSize, sizeof(QuestDownloadAramFile) == 8);
 LAYOUT_ASSERT(QuestDownloadAramFilePosition, offsetof(QuestDownloadAramFile, pos) == 4);

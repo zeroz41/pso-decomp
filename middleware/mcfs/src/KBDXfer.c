@@ -7,7 +7,7 @@
 #include <dolphin/os/OSThread.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/si.h>
-#include "pso/ui/keyboard/KeyboardDeviceDriver.h"
+#include <mcfs/KeyboardDeviceDriver.h>
 #include "pso/system/ArrayCount.h"
 
 KeyboardChannelState keyboard_pad_state_table[4];

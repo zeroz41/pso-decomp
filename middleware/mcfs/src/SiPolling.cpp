@@ -2,7 +2,7 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSSerial.h>
-#include "pso/system/SiPolling.h"
+#include <mcfs/SiPolling.h>
 
 extern "C" {
 SiPollingCallback si_polling_callback;

@@ -2,7 +2,7 @@
 #define PSO_QUEST_QUESTDOWNLOADWORKSPACE_H
 
 #include "types.h"
-#include "pso/quest/QuestDownloadRecords.h"
+#include <mcfs/QuestDownloadRecords.h>
 #include <stddef.h>
 
 struct QuestDownloadItemNode;

@@ -3,7 +3,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
-#include "pso/ui/keyboard/KeyboardDeviceDriver.h"
+#include <mcfs/KeyboardDeviceDriver.h>
 #include "pso/ui/keyboard/KeyboardKeyState.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
@@ -14,7 +14,7 @@
 #include "pso/ui/window/TWindowMakeTeam.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
-#include "pso/system/SiPolling.h"
+#include <mcfs/SiPolling.h>
 #include "pso/system/ArrayCount.h"
 
 KeyboardKeyState hardware_keyboard_state;

@@ -1,4 +1,4 @@
-#include "pso/quest/QuestDownloadCharTables.h"
+#include <mcfs/QuestDownloadCharTables.h>
 
 // Character-code tables of the quest text converter. Interim data-only unit: their only users are in the quest
 // download VM server's TU, but that TU's own .rodata statics (glyph_bits first) are addressed from their own base

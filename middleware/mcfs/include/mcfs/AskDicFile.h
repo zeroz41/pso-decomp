@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct QuestDownloadEntryNode;
-#include "pso/quest/QuestDownloadText.h"
+#include <mcfs/QuestDownloadText.h>
 
 extern "C" {
 s32 render_input_entries_text(s32 start, s32 count, u16 *buf, s32 flag);

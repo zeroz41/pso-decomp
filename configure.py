@@ -304,6 +304,7 @@ cflags_pso = [
     "-i middleware/musyx/include",
     "-i middleware/cri/include",
     "-i middleware/ginja/include",
+    "-i middleware/mcfs/include",
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
@@ -1596,19 +1597,19 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002") with ACCESS's file transfer.
     ("mcfs", 0x803E5668, "GC/1.2.5", cflags_middleware, {
         # Epilogue order (mtlr before the restores) only 1.2.5n produces.
-        "pso/ui/keyboard/KBDXfer.c": {"mw_version": "GC/1.2.5n"},
-        "pso/system/SiPolling.cpp": {"mw_version": "GC/1.2.5n"},
+        "KBDXfer.c": {"mw_version": "GC/1.2.5n"},
+        "SiPolling.cpp": {"mw_version": "GC/1.2.5n"},
         # Its loops keep base + index offsets instead of walking pointers
         # (0x803F2F1C, 0x803F31D8); the rest of the file is the same either way.
         # -str reuse,readonly: the version banner and sprintf format strings sit in .rodata.
-        "pso/system/save/McFsGc.cpp": {"cflags": _switch(cflags_middleware, "-opt nostrength", "-str reuse,readonly")},
+        "McFsGc.cpp": {"cflags": _switch(cflags_middleware, "-opt nostrength", "-str reuse,readonly")},
         # -pool off: find_longest_match_entry (0x803E9DE0) and sub_803E9A74 load the string, entry and index
         # tables of the TU's own .rodata each with its own lis/addi.
-        "pso/quest/AskDicLookup.cpp": {"cflags": _switch(cflags_middleware, "-pool off")},
+        "AskDicLookup.cpp": {"cflags": _switch(cflags_middleware, "-pool off")},
         # -str reuse,readonly: its string literal " " sits in .sdata2 0x805E10D0 (padded to the next TU at 0x805E10D8).
-        "pso/quest/AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
+        "AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
         # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (sub_803F09A4).
-        "pso/quest/QuestDownloadAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
+        "QuestDownloadAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
     }),
     # ntInf ("Ver 1.17.00 Build:Jul 9 2002"). GC/1.3: its buffer pointers sit on 32-byte boundaries
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their

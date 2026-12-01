@@ -10252,17 +10252,17 @@ ShapeMotionDraw.cpp:
 	.sbss       start:0x805D7818 end:0x805D781C
 	.sdata2     start:0x805E10B8 end:0x805E10BC
 
-pso/quest/QuestDownloadRequests.cpp:
+QuestDownloadRequests.cpp:
 	.text       start:0x803E5668 end:0x803E6970
 	.rodata     start:0x8047E570 end:0x8047E698
 	.bss        start:0x8058DC48 end:0x8058DE08
 	.sbss       start:0x805D7820 end:0x805D784C
 	.sdata2     start:0x805E10C0 end:0x805E10C8
 
-pso/quest/QuestDownloadCharTables.c:
+QuestDownloadCharTables.c:
 	.rodata     start:0x8047E698 end:0x8047EA28
 
-pso/quest/AskDicFile.cpp:
+AskDicFile.cpp:
 	.text       start:0x803E6970 end:0x803E8918
 	.rodata     start:0x8047EA28 end:0x8047F0F8
 	.data       start:0x804FC858 end:0x804FC8F8
@@ -10270,21 +10270,21 @@ pso/quest/AskDicFile.cpp:
 	.sbss       start:0x805D7850 end:0x805D7864
 	.sdata2     start:0x805E10C8 end:0x805E10D0
 
-pso/quest/QuestDownloadNameCache.cpp:
+QuestDownloadNameCache.cpp:
 	.text       start:0x803E8918 end:0x803E9A24
 	.bss        start:0x80591EC8 end:0x80595008
 	.sbss       start:0x805D7868 end:0x805D787C
 
-pso/quest/QuestDownloadBuffers.cpp:
+QuestDownloadBuffers.cpp:
 	.bss        start:0x80595008 end:0x80596668
 	.sbss       start:0x805D7880 end:0x805D7890
 
-pso/quest/AskDicLookup.cpp:
+AskDicLookup.cpp:
 	.text       start:0x803E9A24 end:0x803EB0D8
 	.rodata     start:0x8047F0F8 end:0x8047F9B8
 	.data       start:0x804FC8F8 end:0x804FCD0C
 
-pso/quest/AskDicConvert.cpp:
+AskDicConvert.cpp:
 	.text       start:0x803EB0D8 end:0x803F09A4
 	.rodata     start:0x8047F9B8 end:0x8047FCB8
 	.data       start:0x804FCD10 end:0x804FCD34
@@ -10292,24 +10292,24 @@ pso/quest/AskDicConvert.cpp:
 	.sbss       start:0x805D7890 end:0x805D7908
 	.sdata2     start:0x805E10D0 end:0x805E10D8
 
-pso/quest/QuestDownloadAramFile.cpp:
+QuestDownloadAramFile.cpp:
 	.text       start:0x803F09A4 end:0x803F0C50
 	.rodata     start:0x8047FCB8 end:0x8047FCD8
 	.bss        start:0x805A06C0 end:0x805A2720
 	.sbss       start:0x805D7908 end:0x805D7930
 	.sdata2     start:0x805E10D8 end:0x805E10E8
 
-pso/ui/keyboard/KBDXfer.c:
+KBDXfer.c:
 	.text       start:0x803F0C50 end:0x803F1804
 	.data       start:0x804FCD38 end:0x804FCD48
 	.bss        start:0x805A2720 end:0x805A28C0
 	.sbss       start:0x805D7930 end:0x805D7934
 
-pso/system/SiPolling.cpp:
+SiPolling.cpp:
 	.text       start:0x803F1804 end:0x803F18B8
 	.sbss       start:0x805D7938 end:0x805D7940
 
-pso/system/save/McFsGc.cpp:
+McFsGc.cpp:
 	.text       start:0x803F18B8 end:0x803F339C
 	.rodata     start:0x8047FCD8 end:0x8047FD28
 	.data       start:0x804FCD48 end:0x804FCE38
@@ -10318,7 +10318,7 @@ pso/system/save/McFsGc.cpp:
 	.sbss       start:0x805D7940 end:0x805D7964
 	.sdata2     start:0x805E10E8 end:0x805E10F8
 
-pso/system/save/McFsGcRequests.cpp:
+McFsGcRequests.cpp:
 	.text       start:0x803F339C end:0x803F3BF8
 
 pso/network/NetworkConfig.cpp:

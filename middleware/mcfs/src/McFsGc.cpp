@@ -2,11 +2,11 @@
 #include "types.h"
 #include <string.h>
 #include <stdio.h>
-#include "pso/system/save/McFsGc.h"
+#include <mcfs/McFsGc.h>
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "dolphin/os.h"
 #include "dolphin/card.h"
-#include "pso/system/save/CardFileEntry.h"
+#include <mcfs/CardFileEntry.h>
 #include "pso/system/ArrayCount.h"
 
 // memory-card library version banner

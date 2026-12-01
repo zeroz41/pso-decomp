@@ -1,7 +1,7 @@
 #include <dolphin/ar.h>
 #include "pso/ui/font/TNECFontEORFunction.h"
 #include "pso/player/LocalClientId.h"
-#include "pso/quest/QuestDownloadAramFile.h"
+#include <mcfs/QuestDownloadAramFile.h>
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/ResourceFile.h"
@@ -13,10 +13,10 @@
 #include <stddef.h>
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/ui/window/TWindowKeyBoardHard.h"
-#include "pso/quest/QuestDownloadRequests.h"
+#include <mcfs/QuestDownloadRequests.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
-#include "pso/quest/AskDicFile.h"
+#include <mcfs/AskDicFile.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowDD.h"

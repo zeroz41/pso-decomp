@@ -4,14 +4,14 @@
 #include <dolphin/os/OSAlloc.h>
 #include <dolphin/os/OSThread.h>
 #include <dolphin/card.h>
-#include "pso/system/save/McFsGcRequests.h"
+#include <mcfs/McFsGcRequests.h>
 
 #pragma scheduling off
 
 #include "pso/network/NetworkInfoLoader.h"
 #include "pso/network/NetworkInfoCodec.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
-#include "pso/system/save/McFsGc.h"
+#include <mcfs/McFsGc.h>
 #include "pso/network/NetworkConfig.h"
 #include "pso/system/ArrayCount.h"
 
