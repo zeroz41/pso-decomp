@@ -55,8 +55,8 @@ public:
     ~TPlyDispConfig();
     void bswap();
 public:
-    TPlyDispConfigSmth m_smth;
-    TPlyDispConfigSmth m_smth1;
+    TPlyDispConfigSmth m_primary_palette;
+    TPlyDispConfigSmth m_secondary_palette;
 public:
     TPlyDispConfig *copy_full(TPlyDispConfig *src);
     // Initialises both palettes.

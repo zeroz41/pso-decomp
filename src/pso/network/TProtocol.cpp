@@ -275,7 +275,7 @@ s32 TProtocol::send_login_9e_extended(const char *player_name, int udp_disabled)
     pkt.header.flags = m_udp_disabled;
     pkt.header.size = sizeof(pkt);
     pkt.tag = m_guildcard_tag;
-    pkt.hardware_id = m_smth;
+    pkt.hardware_id = m_hardware_id;
     pkt.sub_version = m_sub_version;
     pkt.language = m_language;
     pkt.client_config = m_client_config;
@@ -311,7 +311,7 @@ void TProtocol::handle_cmd_02(packet &pkt) {
         tmp2.header.command = 0x9E;
         tmp2.header.flags = m_udp_disabled;
         tmp2.tag = m_guildcard_tag;
-        tmp2.hardware_id = m_smth;
+        tmp2.hardware_id = m_hardware_id;
         tmp2.sub_version = m_sub_version;
         tmp2.language = m_language;
         strncpy(tmp2.serial_number_v1, m_serial_number_v1, sizeof(tmp2.serial_number_v1));
@@ -363,7 +363,7 @@ void TProtocol::handle_cmd_9B(packet &pkt) {
         strncpy(tmp2.access_key_v1, m_access_key_v1, sizeof(tmp2.access_key_v1));
         strncpy(tmp2.serial_number, m_serial_number2, sizeof(tmp2.serial_number));
         strncpy(tmp2.access_key, m_access_key2, sizeof(tmp2.access_key));
-        tmp2.hardware_id = m_smth;
+        tmp2.hardware_id = m_hardware_id;
         tmp2.sub_version = m_sub_version;
         strncpy(tmp2.serial_number2, m_serial_number, sizeof(tmp2.serial_number2));
         strncpy(tmp2.access_key2, m_access_key, sizeof(tmp2.access_key2));
@@ -667,7 +667,7 @@ void TProtocol::send_register_9c() {
     memset(&pkt, 0, sizeof(pkt));
     pkt.header.command = 0x9C;
     pkt.header.size = sizeof(pkt);
-    pkt.smth = m_smth;
+    pkt.hardware_id = m_hardware_id;
     pkt.sub_version = m_sub_version;
     pkt.language = m_language;
     strncpy(pkt.serial_number, m_serial_number, sizeof(pkt.serial_number));
@@ -1159,7 +1159,7 @@ int TProtocol::send_login2(int disable_udp) {
 	tmp.header.command = 0x04;
 	tmp.header.flags = m_udp_disabled;
 	tmp.header.size = sizeof(tmp);
-	tmp.smth = m_smth;
+	tmp.hardware_id = m_hardware_id;
 	tmp.sub_version = m_sub_version;
 	tmp.language = m_language;
 	strncpy(tmp.serial_number, m_serial_number, sizeof(tmp.serial_number));
@@ -1176,7 +1176,7 @@ void TProtocol::send_regist() {
 	memset(&tmp, 0, sizeof(tmp));
 	tmp.header.command = 0x03;
 	tmp.header.size = sizeof(tmp);
-	tmp.smth = m_smth;
+	tmp.hardware_id = m_hardware_id;
 	tmp.sub_version = m_sub_version;
 	tmp.language = m_language;
 	strncpy(tmp.serial_number, m_serial_number, sizeof(tmp.serial_number));
@@ -1793,21 +1793,21 @@ TProtocol::~TProtocol() {
 #define copy(name) strncpy(m_##name, name, sizeof(m_##name))
 
 TProtocol::TProtocol(TObject *parent, u16 sub_version, int language, char *serial_number, char *access_key, char *password) : TTcpSocket(parent) {
-	u8 thing[6];
+	u8 hardware_id[6];
 	m_name = TProtocol_name;
-	memset(thing, 0, sizeof(thing));
+	memset(hardware_id, 0, sizeof(hardware_id));
 	{
 		int i = 0;
 		int j = 0;
-		m_smth.m_smth[i++] = 0;
-		m_smth.m_smth[i++] = 0;
-		m_smth.m_smth[i++] = thing[j++];
-		m_smth.m_smth[i++] = thing[j++];
+		m_hardware_id.m_high[i++] = 0;
+		m_hardware_id.m_high[i++] = 0;
+		m_hardware_id.m_high[i++] = hardware_id[j++];
+		m_hardware_id.m_high[i++] = hardware_id[j++];
 		i = 0;
-		m_smth.m_smth1[i++] = thing[j++];
-		m_smth.m_smth1[i++] = thing[j++];
-		m_smth.m_smth1[i++] = thing[j++];
-		m_smth.m_smth1[i++] = thing[j++];
+		m_hardware_id.m_low[i++] = hardware_id[j++];
+		m_hardware_id.m_low[i++] = hardware_id[j++];
+		m_hardware_id.m_low[i++] = hardware_id[j++];
+		m_hardware_id.m_low[i++] = hardware_id[j++];
 	}
 	m_guildcard_tag = TPlyGuildCardTag(-1, -1);
 	m_regist_state = 0;
@@ -2133,7 +2133,7 @@ LAYOUT_ASSERT(RegistConnectPacketSize, sizeof(TSendPsoRegistConnect) == 0x28);
 
 void TSendPsoRegist::bswap() {
     header.bswap();
-    smth.bswap();
+    hardware_id.bswap();
     bswap_32(&sub_version);
 }
 

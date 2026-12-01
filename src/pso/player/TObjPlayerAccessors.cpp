@@ -1488,7 +1488,7 @@ TPlyInventoryItem *copy_inventory_item(TPlyInventoryItem *dst, const TPlyInvento
     return dst;
 }
 
-int TPlyDispConfig::is_primary_first_bank() { return m_smth.is_first_bank(); }
+int TPlyDispConfig::is_primary_first_bank() { return m_primary_palette.is_first_bank(); }
 
 int TPlyDispConfigSmth::is_first_bank() { return bank == 0; }
 
@@ -1537,23 +1537,23 @@ u16 TPlyDispConfigSmth::get_current_tag_mode(s32 index) {
     return get_tag_mode(bank, index);
 }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_primary_palette() { return &m_smth; }
+TPlyDispConfigSmth *TPlyDispConfig::ref_primary_palette() { return &m_primary_palette; }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_secondary_palette() { return &m_smth1; }
+TPlyDispConfigSmth *TPlyDispConfig::ref_secondary_palette() { return &m_secondary_palette; }
 
-int TPlyDispConfig::test_photon_blast_modifier() { return m_smth1.is_first_bank(); }
+int TPlyDispConfig::test_photon_blast_modifier() { return m_secondary_palette.is_first_bank(); }
 
-void TPlyDispConfig::clear_secondary_bank() { m_smth1.clear_bank(); }
+void TPlyDispConfig::clear_secondary_bank() { m_secondary_palette.clear_bank(); }
 
 void TPlyDispConfigSmth::clear_bank() { bank = 0; }
 
-void TPlyDispConfig::clear_primary_bank() { m_smth.clear_bank(); }
+void TPlyDispConfig::clear_primary_bank() { m_primary_palette.clear_bank(); }
 
-void TPlyDispConfig::set_secondary_bank() { m_smth1.set_bank(); }
+void TPlyDispConfig::set_secondary_bank() { m_secondary_palette.set_bank(); }
 
 void TPlyDispConfigSmth::set_bank() { bank = 1; }
 
-void TPlyDispConfig::set_primary_bank() { m_smth.set_bank(); }
+void TPlyDispConfig::set_primary_bank() { m_primary_palette.set_bank(); }
 
 void PhotonBlastGauge::set_blast(s16 v) { blast = v; }
 

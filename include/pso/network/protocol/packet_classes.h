@@ -348,7 +348,7 @@ public:
 	TRegister();
 
 	packet_header header;
-	TPlySmth smth;
+	TPlySmth hardware_id;
 	u32 sub_version;
 	u8 is_extended;
 	u8 language;
@@ -368,7 +368,7 @@ public:
 	TSendPsoRegist();
 
 	packet_header header;
-	TPlySmth smth;
+	TPlySmth hardware_id;
 	u32 sub_version;
 	u8 is_extended;
 	u8 language;

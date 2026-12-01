@@ -5543,7 +5543,7 @@ f32 PhotonBlastGauge::get_dist() { return complete_threshold; }
 
 PhotonBlastRequest *PhotonBlastRegistry::get_element(s32 index) { return &slots[index]; }
 
-int TPlyDispConfig::is_secondary_bank_empty(s32 bank) { return m_smth1.is_bank_empty(bank); }
+int TPlyDispConfig::is_secondary_bank_empty(s32 bank) { return m_secondary_palette.is_bank_empty(bank); }
 
 void CapturedTargetList::bswap_received() {
     s32 i;

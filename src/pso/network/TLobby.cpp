@@ -2760,8 +2760,8 @@ TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
 }
 
 TPlyDispConfig *copy_disp_config(TPlyDispConfig *dst, TPlyDispConfig *src) {
-    copy_disp_config_palette(&dst->m_smth, &src->m_smth);
-    copy_disp_config_palette(&dst->m_smth1, &src->m_smth1);
+    copy_disp_config_palette(&dst->m_primary_palette, &src->m_primary_palette);
+    copy_disp_config_palette(&dst->m_secondary_palette, &src->m_secondary_palette);
     return dst;
 }
 
@@ -2870,8 +2870,8 @@ TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
 
 
 TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
-    m_smth.copy(&src->m_smth);
-    m_smth1.copy(&src->m_smth1);
+    m_primary_palette.copy(&src->m_primary_palette);
+    m_secondary_palette.copy(&src->m_secondary_palette);
     return this;
 }
 TPlyDispConfigSmth *TPlyDispConfigSmth::copy(TPlyDispConfigSmth *src) {

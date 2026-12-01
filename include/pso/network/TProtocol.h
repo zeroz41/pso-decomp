@@ -350,7 +350,7 @@ struct command_handler_entry {
 
 class TProtocol : public TTcpSocket {
 public:
-    TPlySmth m_smth;
+    TPlySmth m_hardware_id;
     TPlyGuildCardTag m_guildcard_tag;
     u16 m_sub_version;
     int m_regist_state;
