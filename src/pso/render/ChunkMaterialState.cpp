@@ -153,7 +153,7 @@ void init_matrix_stack(void *buffer, s32 depth) {
     current_matrix = stack;
     matrix_stack_limit = stack + (depth - 1);
     PSMTXIdentity(identity_matrix == 0 ? *stack : identity_matrix);
-    move_data(matrix_stack_base, identity_matrix, 48);
+    move_data(matrix_stack_base, identity_matrix, sizeof(identity_matrix));
 }
 
 void init_light_globals(s32, s32) {

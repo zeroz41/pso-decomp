@@ -338,9 +338,9 @@ void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination
 
     pos = 0;
     p = (u8 *)(file + *offset);
-    move_data(((&tag)), (p), 4);
+    move_data(&tag, p, sizeof(tag));
     bswap_u32_in_place((u32 *)&tag);
-    move_data(((&size)), (p + 4), 4);
+    move_data(&size, p + sizeof(tag), sizeof(size));
     bswap_u32_in_place(&size);
     p += 8;
     *offset += 8;
@@ -403,12 +403,12 @@ bad:
     *type = FOURCC('*', '*', '*', '*');
     return 0;
 next:
-    move_data(((&tag)), (p), 4);
+    move_data(&tag, p, sizeof(tag));
     bswap_u32_in_place((u32 *)&tag);
     *offset += 4;
     tag = bswap32_value(tag);
     if (tag == FOURCC('P', 'O', 'F', '0')) {
-        move_data(((&size)), (p + 4), 4);
+        move_data(&size, p + sizeof(tag), sizeof(size));
         bswap_u32_in_place(&size);
         p += 8;
         *offset += 4;

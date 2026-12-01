@@ -82,8 +82,8 @@ s32 bind_gvm_texture_list(const char *name, NJS_TEXLIST *texlist) {
     if (name == NULL || texlist == NULL) {
         return 0;
     }
-    memset(temporary_texture_entries, 0, 0x1800);
-    bind_texture_name_table(&temporary_texture_list, temporary_texture_entries, temporary_texture_names, 512);
+    memset(temporary_texture_entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
+    bind_texture_name_table(&temporary_texture_list, temporary_texture_entries, temporary_texture_names, TEMPORARY_TEXTURE_COUNT);
     if (psoLoadTexturePvmFile(name, &temporary_texture_list) == -1) {
         return 0;
     }
@@ -113,9 +113,9 @@ s32 load_texture_if_valid(NJS_TEXLIST *texlist) {
 }
 
 void init_buffers(void) {
-    NJS_TEXNAME *entries = static_cast<NJS_TEXNAME *>(xmalloc(0x1800));
+    NJS_TEXNAME *entries = static_cast<NJS_TEXNAME *>(xmalloc(TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME)));
     temporary_texture_entries = entries;
-    memset(entries, 0, 0x1800);
-    temporary_texture_names = (saddr)xmalloc(0x3800);
+    memset(entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
+    temporary_texture_names = (saddr)xmalloc(TEMPORARY_TEXTURE_COUNT * 28);
 }
 

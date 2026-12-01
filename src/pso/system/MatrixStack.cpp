@@ -72,7 +72,7 @@ s32 push_matrix_from(void *src) {
     if (next > matrix_stack_limit) {
         return 0;
     }
-    move_data(next, (src == NULL) ? current_matrix : src, 48);
+    move_data(next, (src == NULL) ? current_matrix : src, sizeof(*next));
     current_matrix = next;
     return 1;
 }
@@ -168,7 +168,7 @@ u32 *find_gvrt_texture_chunk(GvrTextureDesc *desc, u32 *out_id, u32 *data) {
         swap_gvrt_word(&tag);
         switch (tag) {
         case FOURCC_LE('G', 'V', 'R', 'T'):
-            move_data(desc, p + 2, 8);
+            move_data(desc, p + 2, sizeof(*desc));
             return p + 4;
         case FOURCC_LE('G', 'B', 'I', 'X'): {
             u32 len;

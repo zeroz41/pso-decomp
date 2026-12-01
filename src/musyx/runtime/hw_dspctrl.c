@@ -90,11 +90,11 @@ u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
                         dspStudio[i].auxB[0] = dspStudio[i].auxA[2] + 0x1e0;
                         dspStudio[i].auxB[1] = dspStudio[i].auxB[0] + 0x1e0;
                         dspStudio[i].auxB[2] = dspStudio[i].auxB[1] + 0x1e0;
-                        memset(dspStudio[i].spb, 0, 0x36);
+                        memset(dspStudio[i].spb, 0, sizeof(_SPB));
                         dspStudio[i].hostDPopSum.l = dspStudio[i].hostDPopSum.r = dspStudio[i].hostDPopSum.s = 0;
                         dspStudio[i].hostDPopSum.lA = dspStudio[i].hostDPopSum.rA = dspStudio[i].hostDPopSum.sA = 0;
                         dspStudio[i].hostDPopSum.lB = dspStudio[i].hostDPopSum.rB = dspStudio[i].hostDPopSum.sB = 0;
-                        DCFlushRangeNoSync(dspStudio[i].spb, 0x36);
+                        DCFlushRangeNoSync(dspStudio[i].spb, sizeof(_SPB));
                     }
                     salActivateStudio(0, 1, defaultStudioDPL2 ? SND_STUDIO_TYPE_DPL2 : SND_STUDIO_TYPE_STD);
                     if (!(dspHrtfHistoryBuffer = salMalloc(0x100))) {
@@ -125,14 +125,14 @@ void salInitHRTFBuffer(void) {
 void salActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     memset(dspStudio[studio].main[0], 0, 0x3c00);
     DCFlushRangeNoSync(dspStudio[studio].main[0], 0x3c00);
-    memset(dspStudio[studio].spb, 0, 0x36);
+    memset(dspStudio[studio].spb, 0, sizeof(_SPB));
     dspStudio[studio].hostDPopSum.l = dspStudio[studio].hostDPopSum.r =
         dspStudio[studio].hostDPopSum.s = 0;
     dspStudio[studio].hostDPopSum.lA = dspStudio[studio].hostDPopSum.rA =
         dspStudio[studio].hostDPopSum.sA = 0;
     dspStudio[studio].hostDPopSum.lB = dspStudio[studio].hostDPopSum.rB =
         dspStudio[studio].hostDPopSum.sB = 0;
-    DCFlushRangeNoSync(dspStudio[studio].spb, 0x36);
+    DCFlushRangeNoSync(dspStudio[studio].spb, sizeof(_SPB));
     memset(dspStudio[studio].auxA[0], 0, 0x780);
     DCFlushRangeNoSync(dspStudio[studio].auxA[0], 0x780);
     memset(dspStudio[studio].auxB[0], 0, 0x780);

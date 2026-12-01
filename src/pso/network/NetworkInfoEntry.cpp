@@ -95,7 +95,7 @@ s32 get_network_config_dns_server1(void *dst) {
     if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
-    memcpy(dst, &cfg->b[i].dns_server1, 4);
+    memcpy(dst, &cfg->b[i].dns_server1, sizeof(cfg->b[i].dns_server1));
     return 0;
 }
 #pragma pop
@@ -121,7 +121,7 @@ s32 get_network_config_dns_server2(void *dst) {
     if (i < 0 || i >= ARRAY_COUNT(cfg->b)) {
         return -3;
     }
-    memcpy(dst, &cfg->b[i].dns_server2, 4);
+    memcpy(dst, &cfg->b[i].dns_server2, sizeof(cfg->b[i].dns_server2));
     return 0;
 }
 #pragma pop
@@ -313,7 +313,7 @@ s32 get_network_config_ip_address(void *dst) {
     if (cfg->b[i].device_type != 4) {
         return -3;
     }
-    memcpy(dst, &cfg->b[i].ip_address, 4);
+    memcpy(dst, &cfg->b[i].ip_address, sizeof(cfg->b[i].ip_address));
     return 0;
 }
 #pragma pop
@@ -330,7 +330,7 @@ s32 get_network_config_subnet_mask(void *dst) {
     i = s->a[i].pan;
     if (i < 0 || i >= ARRAY_COUNT(s->b)) return -3;
     if (s->b[i].device_type != 4) return -3;
-    memcpy(dst, &s->b[i].subnet_mask, 4);
+    memcpy(dst, &s->b[i].subnet_mask, sizeof(s->b[i].subnet_mask));
     return 0;
 }
 #pragma pop
@@ -359,7 +359,7 @@ s32 get_network_config_default_gateway(void *dst) {
     if (s->b[i].device_type != 4) {
         return -3;
     }
-    memcpy(dst, &s->b[i].default_gateway, 4);
+    memcpy(dst, &s->b[i].default_gateway, sizeof(s->b[i].default_gateway));
     return 0;
 }
 #pragma pop

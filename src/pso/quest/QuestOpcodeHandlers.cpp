@@ -2603,7 +2603,7 @@ void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && idx >= 0 && idx < 253) {  // room for the 4-byte access in event_flags[256]
-        move_data(((&w->event_flags[idx])), (&qst_flag_buf), 4);
+        move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
     }
 }
 
@@ -2740,7 +2740,7 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
         if (i >= 0 && i < 253) {  // room for the 4-byte access in event_flags[256]
-            memcpy(&v, &w->event_flags[i], 4);
+            memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
     }
@@ -2753,7 +2753,7 @@ void qst_op_get_eventflag16(u8 a0, u8 a1) {
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
         if (i >= 0 && i < 0xFF) {
-            memcpy(&v, &w->event_flags[i], 2);
+            memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
     }
@@ -2990,7 +2990,7 @@ void qst_op_set_eventflag32() {
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && i < 253) {  // room for the 4-byte access in event_flags[256]
-        move_data(((&w->event_flags[i])), (&v), 4);
+        move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
 
@@ -3024,7 +3024,7 @@ void qst_op_set_eventflag16() {
     s16 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL && i < 0xFF) {
-        move_data(((&w->event_flags[i])), (&v), 2);
+        move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
 
@@ -5838,8 +5838,8 @@ void append_string_to_buffer(char *dest) {
 s32 stream_read_be32(void) {
     u32 value;
 
-    memcpy(&value, qst_code + qst_pc, 4);
-    qst_pc += 4;
+    memcpy(&value, qst_code + qst_pc, sizeof(value));
+    qst_pc += sizeof(value);
     bswap_32(&value);
     return value;
 }
@@ -5847,8 +5847,8 @@ s32 stream_read_be32(void) {
 u16 read_be_u16(void) {
     u16 value;
 
-    memcpy(&value, qst_code + qst_pc, 2);
-    qst_pc += 2;
+    memcpy(&value, qst_code + qst_pc, sizeof(value));
+    qst_pc += sizeof(value);
     bswap_16(&value);
     return value;
 }

@@ -671,7 +671,7 @@ check:
         goto busy;
     }
     for (i = 0; i < 127; i++) {
-        if (CARDGetStatus(chan, i, &st) == 0 && strncmp(st.fileName, name, 32) == 0) {
+        if (CARDGetStatus(chan, i, &st) == 0 && strncmp(st.fileName, name, sizeof(st.fileName)) == 0) {
             if (st.iconAddr == 0xFFFFFFFF) {
                 card_result_code = -0xBF;
                 return -0xBF;

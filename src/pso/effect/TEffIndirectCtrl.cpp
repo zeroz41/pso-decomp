@@ -37,7 +37,7 @@ u16 *indirect_effect_tile_buffer;
 // Built -inline off,deferred: functions come out in reverse source order.
 
 TEffIndirectRecipe *get_indirect_recipe(s32 index) {
-    if (index >= 64) return 0;
+    if (index >= INDIRECT_RECIPE_COUNT) return 0;
     return &indirect_recipe_buffer[index];
 }
 
@@ -50,8 +50,9 @@ void TEffIndirectCtrl::resume_indirect_effect() { paused = 0; }
 void load_indirect_info() {
     s32 i;
     s32 j;
-    indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(512);
-    memset(indirect_recipe_buffer, 0, 512);
+    indirect_recipe_buffer = (TEffIndirectRecipe *)xmalloc(INDIRECT_RECIPE_COUNT * sizeof(TEffIndirectRecipe));
+    memset(indirect_recipe_buffer, 0, INDIRECT_RECIPE_COUNT * sizeof(TEffIndirectRecipe));
+
     indirect_effect_tile_buffer = (u16 *)xmalloc(0x2000);
     if (indirect_effect_tile_buffer != NULL) {
         i = 0;

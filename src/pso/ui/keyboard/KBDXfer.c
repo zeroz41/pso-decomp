@@ -399,7 +399,7 @@ s32 poll_keyboard_port(s32 chan, u8 *out) {
     }
     update_key_events(chan);
     if (out != NULL) {
-        memmove(out, state->cur, 4);
+        memmove(out, state->cur, sizeof(state->cur));
     }
     ret = state->err;
     OSRestoreInterrupts(enabled);

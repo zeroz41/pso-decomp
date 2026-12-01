@@ -47,7 +47,7 @@ void TLobby::drain_deferred_packets() {
     deferred_packet_buffer_used = 0;
     deferred_packet_buffer_state = 2;
     s32 i;
-    while ((i = deferred_packet_buffer_used) < 0x10000) {
+    while ((i = deferred_packet_buffer_used) < DEFERRED_PACKET_BUFFER_SIZE) {
         packet *p;
         u16 n;
         p = (packet *)(deferred_packet_buffer + i);
@@ -63,7 +63,7 @@ void copy_packet(packet *pkt) {
     s32 len;
 
     len = (u16) to_be_uint16_t(pkt->pkt.header.size);
-    if (deferred_packet_buffer_used + len <= 0x10000) {
+    if (deferred_packet_buffer_used + len <= DEFERRED_PACKET_BUFFER_SIZE) {
         memcpy(deferred_packet_buffer + deferred_packet_buffer_used, pkt, len);
         deferred_packet_buffer_used += len;
     }
@@ -72,7 +72,7 @@ void copy_packet(packet *pkt) {
 void buffer_reset(void) {
     deferred_packet_buffer_used = 0;
     lbl_805D5D00 = 0;
-    memset(deferred_packet_buffer, 0, 0x10000);
+    memset(deferred_packet_buffer, 0, DEFERRED_PACKET_BUFFER_SIZE);
     deferred_packet_buffer_state = 1;
 }
 
@@ -84,8 +84,8 @@ void alloc_work_buffer(void) {
     deferred_packet_buffer_used = 0;
     lbl_805D5D00 = 0;
     deferred_packet_buffer_state = 0;
-    deferred_packet_buffer = new u8[0x10000];
-    memset(deferred_packet_buffer, 0, 0x10000);
+    deferred_packet_buffer = new u8[DEFERRED_PACKET_BUFFER_SIZE];
+    memset(deferred_packet_buffer, 0, DEFERRED_PACKET_BUFFER_SIZE);
 }
 
 // Sends what the packet's send buffer holds, padded to a multiple of 4 bytes

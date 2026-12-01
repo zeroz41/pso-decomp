@@ -117,8 +117,8 @@ void append_swapped_u32(s32 *value) {
     if (challenge_action_buffer != NULL) {
         src = *value;
         bswap_32((u32 *)&src);
-        move_data((challenge_action_buffer + challenge_action_size), &src, 4);
-        challenge_action_size += 4;
+        move_data(challenge_action_buffer + challenge_action_size, &src, sizeof(src));
+        challenge_action_size += sizeof(src);
     }
 }
 

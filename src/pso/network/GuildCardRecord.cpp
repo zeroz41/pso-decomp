@@ -152,7 +152,7 @@ char *build_text_from_comma_list(char *list) {
 void jump_to_guild_card_owner(GuildCardRecord *entry) {
     if (TLobby::protocol_instance != NULL) {
         // The copy is bounded by the card's ship_name field, not by lobby_ship_name (40 bytes).
-        memset(lobby_ship_name, 0, 17);
+        memset(lobby_ship_name, 0, sizeof(entry->ship_name));
         strncpy(lobby_ship_name, entry->ship_name, sizeof(entry->ship_name) - 1);
         lobby_ship_name[sizeof(entry->ship_name) - 1] = 0;
         TLobby::protocol_instance->seq_jump(entry->recv_port, entry->ext);
