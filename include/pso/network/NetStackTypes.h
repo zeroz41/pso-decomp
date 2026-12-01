@@ -57,7 +57,7 @@ typedef struct PppPapState {
     s16 message_size;           /* 0x10 */
     u8 max_request_attempts;                     /* 0x12 .. 0x14: as PppAuthState.max_request_attempts .. timeout_secs */
     u8 max_peer_attempts;
-    s16 timeout_secs;
+    u16 timeout_secs;
     u8 pad16[2];
 } PppPapState;
 LAYOUT_ASSERT(PppPapState_size_check, sizeof(PppPapState) == 0x18);

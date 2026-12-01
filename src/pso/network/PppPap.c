@@ -78,9 +78,9 @@ void PP_pap_init(PppProtoBlocks *blocks) {
         p->tx_counter_index = 1;
         p->max_terminate_attempts = 0;
         /* The settings follow the options and name buffers in BSS. */
-        p->max_request_attempts = *(u8 *)((uaddr)g + (sizeof(*g) + offsetof(PppPapState, max_request_attempts)));
-        p->max_peer_attempts = *(u8 *)((uaddr)g + (sizeof(*g) + offsetof(PppPapState, max_peer_attempts)));
-        p->timeout = *(u16 *)((uaddr)g + (sizeof(*g) + offsetof(PppPapState, timeout_secs))) * 1000;
+        p->max_request_attempts = ((PppPapState *)(g + 1))->max_request_attempts;
+        p->max_peer_attempts = ((PppPapState *)(g + 1))->max_peer_attempts;
+        p->timeout = ((PppPapState *)(g + 1))->timeout_secs * 1000;
         p->release_resources = fsm_noop_action;
         p->reset_options = fsm_noop_action;
         p->start_negotiation = fsm_noop_action;

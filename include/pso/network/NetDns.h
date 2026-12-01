@@ -77,6 +77,8 @@ typedef void (*DnsLookupCallback)(s16 id, NetworkAddress *addrs, s16 naddrs, u8 
 typedef void (*DnsPtrCallback)(s16 id, u8 *name, s16 len);
 /* The lookup callback that asks for no call: the caller polls dns_get_addr until the query is done. */
 #define DNS_LOOKUP_POLL ((DnsLookupCallback)-1)
+/* The PTR callback that asks for no call. */
+#define DNS_NO_PTR_CALLBACK ((DnsPtrCallback)-1)
 
 /* Request of a query of kind 1 (A): look a host name up. */
 typedef struct DnsLookupRequest {
@@ -87,7 +89,7 @@ typedef struct DnsLookupRequest {
     u8 *cname;                  /* 0x0C: the canonical name is copied here */
     s16 cname_len;              /* 0x10: room in cname; then its length */
     u8 pad12[2];
-    DnsLookupCallback cb;       /* 0x14: NULL = the caller waits, -1 = nobody */
+    DnsLookupCallback cb;       /* 0x14: NULL = the caller waits, DNS_LOOKUP_POLL = the caller polls */
     DnsHost *host;              /* 0x18 */
 } DnsLookupRequest;
 
@@ -96,7 +98,7 @@ typedef struct DnsPtrRequest {
     u8 *name;                   /* 0x00: the answer's name is copied here; NULL = only its length */
     s16 len;                    /* 0x04: room in name; then the length, or the error */
     u8 pad6[2];
-    DnsPtrCallback cb;          /* 0x08: NULL = the caller waits, -1 = nobody */
+    DnsPtrCallback cb;          /* 0x08: NULL = the caller waits, DNS_NO_PTR_CALLBACK = nobody */
     DnsPtr *entry;              /* 0x0C */
 } DnsPtrRequest;
 

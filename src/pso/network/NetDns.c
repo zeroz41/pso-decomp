@@ -1491,7 +1491,7 @@ void dispatch_request_callback(DnsQuery *connection, s16 status) {
         break;
     case 12:
         b = &connection->req.ptr;
-        if ((uaddr)b->cb == 0xFFFFFFFFU) {
+        if (b->cb == DNS_NO_PTR_CALLBACK) {
             return;
         }
         if (b->cb == NULL) {
