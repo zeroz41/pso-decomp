@@ -238,7 +238,7 @@ int TTcpSocket::open() {
 		} else {
 			for (;;) {
 				begin_gx_frame();
-				controller_stuff();
+				update_controller_input();
 				if (short status = stat()) {
 					log(get_sock_status_name(status));
 					return -2;
@@ -330,7 +330,7 @@ int TSocket::resolve_domain(const char *domain) {
                     break;
                 }
                 begin_gx_frame();
-                controller_stuff();
+                update_controller_input();
                 if (static_cast<s8>(poll_reset_request()) != 0) {
                     break;
                 }

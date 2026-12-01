@@ -29,7 +29,7 @@ extern "C" {
 void run_main_frame(void) {
     s32 *task;
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     task = (s32 *)&main_task;
     task = (s32 *)&main_task;

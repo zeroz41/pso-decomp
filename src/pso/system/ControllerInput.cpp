@@ -276,7 +276,7 @@ void update_keyboard_input_frame() {
 }
 #pragma push
 #pragma fp_contract on
-void controller_stuff(void) {
+void update_controller_input(void) {
     s32 i;
     PadSlot **sources;
     ControllerInputState *state;

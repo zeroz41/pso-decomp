@@ -283,7 +283,7 @@ void blocking_vsync() {
         ::debug_print("BlockingVsync");
         render_tick();
     } else {
-        controller_stuff();
+        update_controller_input();
         update_keyboard_input_frame();
         main_task.begin_frame();
         main_task.run_task();
@@ -527,7 +527,7 @@ void cleanup_online_lobby_scene(void) {
 void run_lobby_frame() {
     s32 frame_count;
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     main_task.begin_frame();
     main_task.run_task();
@@ -576,7 +576,7 @@ void run_lobby_frame() {
 void run_main_frame() {
     s32 frame_count;
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     main_task.begin_frame();
     main_task.run_task();
@@ -669,7 +669,7 @@ void run_online_lobby_scene(void) {
     TLoadCtrl::set_poll_input(0);
     while (TAdDialingGC::get_instance() != 0) {
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         update_keyboard_input_frame();
         main_task.begin_frame();
         main_task.run_task();

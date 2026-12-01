@@ -66,7 +66,7 @@ void TLoadCtrl::run_task() {
             }
         }
         if (m_poll_input != 0) {
-            controller_stuff();
+            update_controller_input();
             update_keyboard_input_frame();
         }
         update_sound_request_slots();

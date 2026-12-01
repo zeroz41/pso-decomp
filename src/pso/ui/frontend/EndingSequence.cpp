@@ -47,7 +47,7 @@ void start_ending_sequence(void) {
 
 void update_ending_sequence() {
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     main_task.begin_frame();
     main_task.run_task();

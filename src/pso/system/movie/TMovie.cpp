@@ -306,7 +306,7 @@ void TMovie::run_task() {
             break;
         }
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         update_keyboard_input_frame();
         this->player->decode_frame();
         if (movie_mode != 0) {

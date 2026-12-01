@@ -934,7 +934,7 @@ s32 take_snapshot(void) {
                         t = limit;
                     }
                     begin_gx_frame();
-                    controller_stuff();
+                    update_controller_input();
                     main_task.run_tl_camera_tasks();
                     pos[0] = 192.0f;
                     pos[1] = 144.0f;
@@ -1240,7 +1240,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
     for (;;) {
         frames++;
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         if (camera_ctrl_instance != NULL) {
             camera_ctrl_instance->setup_default_view(0);
         }
@@ -1294,7 +1294,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     for (;;) {
         frames++;
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         if (camera_ctrl_instance != NULL) {
             camera_ctrl_instance->setup_default_view(0);
         }

@@ -724,7 +724,7 @@ void TAdSinglePlyChrSelectGC::render_frame() {
             TCameraCtrl::set_mode(100);
             TCameraCtrl::set_fullscreen_viewport();
         } else {
-            controller_stuff();
+            update_controller_input();
             main_task.run_tl_camera_tasks();
             main_task.render();
         }
@@ -1652,7 +1652,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
             if (check->is_card_ready()) {
                 break;
             }
-            controller_stuff();
+            update_controller_input();
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 8)) {
@@ -1683,7 +1683,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
         w->complete_reveal();
         while (1) {
             begin_gx_frame();
-            controller_stuff();
+            update_controller_input();
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0) {
@@ -1706,7 +1706,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     card_load_sequence_state = 6;
     while (1) {
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         TAdSinglePlyChrSelectGC::run_save_load_sequence();
         TAdSinglePlyChrSelectGC::render_frame();
         if (TAdPlayerLoadGC::probe_card_slot(character_save_card_slot) != 1) {
@@ -1737,7 +1737,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     if (result == 0) {
         while (1) {
             begin_gx_frame();
-            controller_stuff();
+            update_controller_input();
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x60E)) {

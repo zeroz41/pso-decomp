@@ -97,7 +97,7 @@ void TLogo::run_frame() {
     Vec b = {0.0f, 0.0f, -100.0f};
     activate_camera_mode(9);
     set_active_camera_pose(&a, &b);
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     main_task.begin_frame();
     main_task.run_task();

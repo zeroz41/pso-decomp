@@ -507,7 +507,7 @@ void run_game_mode_select_frame(void) {
         break;
     }
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     main_task.begin_frame();
     main_task.run_task();

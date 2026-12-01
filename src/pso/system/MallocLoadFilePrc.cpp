@@ -1023,7 +1023,7 @@ s32 run_disk_error_check() {
         }
         break;
     case 1:
-        controller_stuff();
+        update_controller_input();
         if (pending_file_read_flush_requested != 0 && (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {
             system_reset();
         }
@@ -1031,7 +1031,7 @@ s32 run_disk_error_check() {
     case 4:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
-        controller_stuff();
+        update_controller_input();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(1);
         } else {
@@ -1044,7 +1044,7 @@ s32 run_disk_error_check() {
     case 5:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
-        controller_stuff();
+        update_controller_input();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(2);
         } else if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -1059,7 +1059,7 @@ s32 run_disk_error_check() {
     case 6:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
-        controller_stuff();
+        update_controller_input();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(3);
         } else {

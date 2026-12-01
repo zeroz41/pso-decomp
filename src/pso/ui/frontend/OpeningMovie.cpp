@@ -108,7 +108,7 @@ void exit_movie_phase(void) {
 }
 
 void update_movie_phase(void) {
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     main_task.begin_frame();
     main_task.run_task();
