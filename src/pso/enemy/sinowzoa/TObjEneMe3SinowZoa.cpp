@@ -274,7 +274,7 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     set_animation((this->requested_action));
     kind = this->kind_index;
     reset_hp(me3_sinow_zoa_base_params_by_variant[kind], me3_sinow_zoa_attack_params_by_variant[kind], me3_sinow_zoa_resistance_params_by_variant[kind]);
-    this->set_state_flag_4();
+    this->add_machine_attribute();
     movementParameters = &TObjEneMe3SinowZoa_init_params;
     this->wall_reach = 10.0f;
     enemy_init_acquire_period(30);

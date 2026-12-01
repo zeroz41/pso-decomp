@@ -256,7 +256,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
-    set_state_8();
+    add_dark_attribute();
     movementParameters = &re4_sorcerer_init_params;
     initialize_enemy_state(31);
     wall_reach = 15.0f;

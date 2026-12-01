@@ -501,7 +501,7 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     actorFlags |= 0x40000;
     corpse_sink_limit = -4.0f;
     if (TObjEneDD::check_v2_mode()) {

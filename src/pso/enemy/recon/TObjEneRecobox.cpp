@@ -237,7 +237,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(recobox_boss_register_id, recobox_attack_params, recobox_shared_object_handle);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &movement;
     initialize_enemy_state(67);
     wall_reach = 10.0f;

@@ -228,7 +228,7 @@ void TObjEneMe1Gee::init_state() {
     set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     this->reset_hp(gee_boss_stat_handle_table[this->kind], gee_shared_handler_b_table[this->kind], gee_object_handle_table[this->kind]);
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &me1_gee_init_params;
     this->initialize_enemy_state(54);
     this->wall_reach = 10.0f;

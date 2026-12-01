@@ -241,7 +241,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     s32 i;
 
     m_name = TBoss6Type1::name;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     plot_falz = params->owner;
     apply_set_data(&params->set_entry);
     if (exchange_object_state(&record, 1) != 0) {

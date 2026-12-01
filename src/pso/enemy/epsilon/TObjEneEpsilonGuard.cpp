@@ -695,7 +695,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     set_requested_action(requested_action);
     reset_hp(epsilon_guard_boss_stat_handle, epsilon_guard_shared_handler_b, epsilon_guard_registered_object_handle);
     set_indexed_flags(0, 0x80020);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &epsilon_guard_params;
     initialize_enemy_state(87);
     VecCopy(&effect_anchor, &position);

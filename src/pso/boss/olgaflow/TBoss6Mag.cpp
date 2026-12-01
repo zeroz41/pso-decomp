@@ -122,7 +122,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
         param_index = 86;
     }
     set_param(param_index);
-    add_flags_2e4(params->flags);
+    add_target_attributes(params->flags);
     segment_variant = params->variant;
     init_segment_angle_range();
     init_motion_state();

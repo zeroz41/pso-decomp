@@ -2035,7 +2035,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->set_requested_action(this->requested_action);
     b = this->is_leader ? 1 : 0;
     this->reset_hp(bm5_gibon_u_stat_params[b], gibon_stat_handle_a_table[b], gibon_stat_handle_b_table[b]);
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &bm5_gibon_u_movement_parameters;
     if (this->is_leader != 0) {
         this->initialize_enemy_state(60);

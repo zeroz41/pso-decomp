@@ -289,7 +289,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     initialize_enemy_photon_effect(this);
     variant = 0;
     set_param(34);
-    add_flags_2e4(8);
+    add_target_attributes(8);
     state36C = set_data->state;
     resetTimer = 15;
     timer = resetTimer;

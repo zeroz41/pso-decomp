@@ -824,13 +824,13 @@ void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
-void TObjEneDD::set_state_flag_1() { add_flags_2e4(1); }
+void TObjEneDD::add_native_attribute() { add_target_attributes(1); }
 
-void TObjEneDD::set_state_flag_2() { add_flags_2e4(2); }
+void TObjEneDD::add_altered_beast_attribute() { add_target_attributes(2); }
 
-void TObjEneDD::set_state_flag_4() { add_flags_2e4(4); }
+void TObjEneDD::add_machine_attribute() { add_target_attributes(4); }
 
-void TObjEneDD::set_state_8() { add_flags_2e4(8); }
+void TObjEneDD::add_dark_attribute() { add_target_attributes(8); }
 
 void TObjEneDD::set_invulnerable() {
     s32 i;

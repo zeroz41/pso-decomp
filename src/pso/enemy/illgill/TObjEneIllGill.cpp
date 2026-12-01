@@ -167,7 +167,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     scale.x = 1.2f;
     scale.y = 1.2f;
     scale.z = 1.2f;
-    this->add_flags_2e4(8);
+    this->add_target_attributes(8);
     init_collision_body_parts(this, &illGillCollisionBody, 1);
     this->update_prev_position();
     copy_position();

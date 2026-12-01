@@ -198,7 +198,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     unused_37C = 0;
     attackSequence = -1;
     roar = 1;
-    add_flags_2e4(1);
+    add_target_attributes(1);
     actorFlags |= 0x40000;
     sinkOffset = 0.0f;
     attack_trace = TAttackTraceStrip::create(0xFF303030, 0x0A303030);

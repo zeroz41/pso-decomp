@@ -236,7 +236,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     s32 i;
 
     m_name = pan_bara_name;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     apply_set_data(setData);
     // The statements of TObjEnemy::clear_lobby_object_state, expanded here.
     EnemyStateRecord objectState;

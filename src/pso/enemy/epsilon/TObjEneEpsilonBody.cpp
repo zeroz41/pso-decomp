@@ -117,7 +117,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(epsilon_body_boss_stat_handle, epsilon_body_shared_handler_b, epsilon_body_registered_object_handle);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &epsilon_body_movement_params;
     wall_reach = 10.0f;
     enemy_init_acquire_period(30);

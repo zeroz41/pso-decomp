@@ -214,7 +214,7 @@ void TBoss3VoloptP02::init_params() {
     volopt_p02_id = entity_id;
     heal_emitter = NULL;
     emitter = NULL;
-    add_flags_2e4(4);
+    add_target_attributes(4);
     if (part_params[6] > 0) {
         for (i = 0; i < ARRAY_COUNT(part_hp); i++) {
             part_hp[i] = part_params[6 + i];

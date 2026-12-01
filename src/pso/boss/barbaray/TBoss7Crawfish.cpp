@@ -373,7 +373,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     set_anim_timer(2);
     set_animation(requested_action);
     set_requested_action(requested_action);
-    add_flags_2e4(2);
+    add_target_attributes(2);
     apply_set_data(set);
     if (is_small_variant()) {
         set_param(74);

@@ -3674,12 +3674,12 @@ s32 TObjPlayer::get_clamped_index() {
 void TObjPlayer::init_trait_flags() {
     this->target_attribute_mask = 0;
     if (get_class_flags() & CLASS_FLAG_ANDROID) {
-        this->add_flags_2e4(4);
+        this->add_target_attributes(4);
     } else {
-        this->add_flags_2e4(1);
+        this->add_target_attributes(1);
     }
     if (get_class_flags() & CLASS_FLAG_RANGER) {
-        this->add_flags_2e4(0x20);
+        this->add_target_attributes(0x20);
     }
 }
 

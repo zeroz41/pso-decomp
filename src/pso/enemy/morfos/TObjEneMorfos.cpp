@@ -205,7 +205,7 @@ void TObjEneMorfos::init_instance() {
     set_requested_action(this->requested_action);
     reset_hp(morfos_base_params[morfos_base_params_index[0]], morfos_attack_params[morfos_attack_params_index[0]], morfos_resistance_params[morfos_resistance_params_index[0]]);
     load_params();
-    set_state_8();
+    add_dark_attribute();
     this->movementParameters = &morfos_movement_params;
     initialize_enemy_state(66);
     this->wall_reach = 10.0f;

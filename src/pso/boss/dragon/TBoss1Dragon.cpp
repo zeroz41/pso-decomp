@@ -681,7 +681,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     this->reset_hp(boss1_dragon_base_params[boss1_dragon_base_stat_indices[0]], boss1_dragon_part_hp_stats[boss1_dragon_attack_stat_indices[0]], boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[0]]);
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &boss1_dragon_init_params;
     this->initialize_enemy_state(44);
     this->wall_reach = 20.0f;

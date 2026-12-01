@@ -540,7 +540,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     this->reset_hp(boss5_gryphon_base_params[boss5_gryphon_base_stat_indices[0]], boss5_gryphon_attack_params[boss5_gryphon_attack_stat_indices[0]], boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[0]]);
-    this->set_state_flag_2();
+    this->add_altered_beast_attribute();
     this->movementParameters = &boss5_gryphon_movement_params;
     this->initialize_enemy_state(77);
     this->wall_reach = 20.0f;

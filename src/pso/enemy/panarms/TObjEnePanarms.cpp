@@ -239,7 +239,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     s32 i;
 
     m_name = panarms_name;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     apply_set_data(setData);
     clear_lobby_object_state();
     texlist = get_bml_texlist(panarms_entry_params_resource, 0);

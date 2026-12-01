@@ -163,9 +163,9 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
              register_object(re2_flower_resist_stat_ids[variant]));
     re2_flower_movement_params = dispatch_shared_handler_a(re2_flower_param_ids[variant]);
     if (is_tower_variant()) {
-        set_state_8();
+        add_dark_attribute();
     } else {
-        set_state_flag_2();
+        add_altered_beast_attribute();
     }
     movementParameters = &re2_flower_setup_data;
     if (is_tower_variant()) {

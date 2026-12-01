@@ -130,7 +130,7 @@ void TBoss3VoloptCore::init_params() {
     orbit_angle = 0;
     bodies->flags |= 0xC00;
     run_idle_action();
-    add_flags_2e4(4);
+    add_target_attributes(4);
     hit_cooldown = 0;
     set_actor_flags(0x8000);
     if (TBoss3Volopt::is_v2_mode()) {

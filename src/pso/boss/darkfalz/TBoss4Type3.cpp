@@ -223,7 +223,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     NJS_OBJECT *body;
 
     m_name = TBoss4Type3_name;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     archive = TBoss4DarkFalz::get_dat_resource();

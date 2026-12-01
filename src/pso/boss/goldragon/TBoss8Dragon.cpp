@@ -477,7 +477,7 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     reset_hp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[0]], register_object(18));
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &boss8_dragon_movement_params;
     initialize_enemy_state(76);
     this->wall_reach = 20.0f;

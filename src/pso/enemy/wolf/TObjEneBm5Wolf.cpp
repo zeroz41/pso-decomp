@@ -297,7 +297,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     set_requested_action(requested_action);
     n = is_leader;
     reset_hp(bm5_wolf_stat_params[n != 0], wolf_stat_handle_a_table[n != 0], wolf_stat_handle_b_table[n != 0]);
-    set_state_flag_1();
+    add_native_attribute();
     movementParameters = &bm5_wolf_decision_row;
     if (is_leader != 0) {
         initialize_enemy_state(8);

@@ -288,7 +288,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(bm3_fly_nest_base_stats, bm3_fly_nest_attack_stats, bm3_fly_nest_resist_stats);
-    set_state_flag_1();
+    add_native_attribute();
     movementParameters = &bm3_fly_nest_params;
     initialize_enemy_state(4);
     wall_reach = 10.0f;

@@ -108,7 +108,7 @@ void TObjEneRe4Bit::init() {
     init_model(&re4_bit_model_node_desc, 1);
     i = enabled == 1 ? 0 : 1;
     reset_hp(TObjEneRe4Bit_boss_handles[i], TObjEneRe4Bit_attack_handles[i], TObjEneRe4Bit_resistance_handles[i]);
-    set_state_8();
+    add_dark_attribute();
     movementParameters = &re4_bit_init_params;
     if (enabled == 1) {
         initialize_enemy_state(32);

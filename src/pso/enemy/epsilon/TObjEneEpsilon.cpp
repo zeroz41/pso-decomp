@@ -53,7 +53,7 @@ const char *epsilon_class_name = "TObjEneEpsilon";
 
 TObjEneEpsilon::TObjEneEpsilon(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = epsilon_class_name;
-    set_state_flag_4();
+    add_machine_attribute();
 }
 
 TObjEneEpsilon::~TObjEneEpsilon() {}

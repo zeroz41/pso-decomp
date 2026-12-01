@@ -181,7 +181,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     VecCopy(&move_origin, (const Vec *)(VecCopy(&move_destination, (const Vec *)(&position))));
     motion_list = nano_drago_entry_params_resource->motions;
     variant = 0;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     state36C = setData->state;
     load_entry_params_nanodrago(variant);
     action_table = nanodrago_action_table;

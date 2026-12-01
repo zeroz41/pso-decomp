@@ -229,7 +229,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     register_by_id();
     set_param(78);
     id = static_cast<s8>(params->variant) % 4;
-    add_flags_2e4(TBoss6Type2::initial_actor_flag_masks[id]);
+    add_target_attributes(TBoss6Type2::initial_actor_flag_masks[id]);
     target_mode = id;
     variant = target_state = boss6_type2_variant_id_table[(static_cast<s8>(params->variant) >> 2) % 4];
     init_segment_range();

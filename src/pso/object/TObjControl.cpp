@@ -148,7 +148,7 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
         bound_stats_for_hp = stat_block;
         this->hpmax = (s16) (bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
         this->hp = (s16) this->hpmax;
-        if (obj_testFlag_2E4(4U)) {
+        if (has_target_attribute(4U)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {

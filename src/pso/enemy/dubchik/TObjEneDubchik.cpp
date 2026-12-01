@@ -236,7 +236,7 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     update_prev_position();
     initialize_enemy_photon_effect(this);
-    add_flags_2e4(4);
+    add_target_attributes(4);
     attack_count = 0;
     chase_distance = 0.0f;
     if (variant != 0) {

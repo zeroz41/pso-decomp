@@ -587,7 +587,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(TBoss2DeRolLe::base_params[0], TBoss2DeRolLe::attack_params_table[0], TBoss2DeRolLe::resistance_params[0]);
-    set_state_flag_2();
+    add_altered_beast_attribute();
     movementParameters = &boss2_derolle_movement;
     initialize_enemy_state(45);
     wall_reach = 20.0f;

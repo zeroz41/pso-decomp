@@ -307,7 +307,7 @@ void TObjEneMe3Shinowa::init_enemy() {
     set_requested_action(requested_action);
     reset_hp(TObjEneMe3ShinowaMirage::base_params_by_variant[kind_index], TObjEneMe3ShinowaMirage::attack_params_by_variant[kind_index],
              TObjEneMe3ShinowaMirage::resistance_params_by_variant[kind_index]);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &TObjEneMe3ShinowaMirage::init_params;
     wall_reach = 10.0f;
     enemy_init_acquire_period(30);

@@ -1156,7 +1156,7 @@ void TObjEneRecon::init_state() {
     set_animation((this->requested_action));
     set_requested_action((int) (this->requested_action));
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &recon_ai_parameters;
     initialize_enemy_state(68);
     wall_reach = 5.0f;

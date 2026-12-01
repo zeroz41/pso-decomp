@@ -283,7 +283,7 @@ void TObjCollidable::interact(u16 client) { this->interactor = client; }
 
 StatusEffect::StatusEffect() { clear(); }
 
-void TObjChara::add_flags_2e4(u32 v) { (this->target_attribute_mask) |= v; }
+void TObjChara::add_target_attributes(u32 v) { (this->target_attribute_mask) |= v; }
 
 void TObjChara::clear_immunity_flags() { this->immunity_flags = 0; }
 
@@ -355,7 +355,7 @@ s16 TObjChara::get_special_power() {
     return this->special_power;
 }
 
-s32 TObjChara::obj_testFlag_2E4(u32 mask) {
+s32 TObjChara::has_target_attribute(u32 mask) {
     return (u8)((this->target_attribute_mask & mask) != 0);
 }
 
@@ -498,7 +498,7 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     this->element_resist[0] = 0;
     this->rng.set_seed(this->entity_id);
     this->target_attribute_mask = 0;
-    this->add_flags_2e4(0);
+    this->add_target_attributes(0);
     this->control_state = 0;
     this->owner_entity_id = NO_ENTITY_ID;
     for (i = 0; i < ARRAY_COUNT(attack_attributes); i++) {
@@ -590,7 +590,7 @@ s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attac
         this->stat_block = base_stats;
         this->hpmax = (s16)(xscale * (f32)(this->stat_block->stats.hp + this->stat_block->level) + (f32)this->hp_bonus);
         this->hp = this->hpmax;
-        if (this->obj_testFlag_2E4(4)) {
+        if (this->has_target_attribute(4)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -599,7 +599,7 @@ s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attac
         }
     } else if (this->stat_block != NULL) {
         this->hpmax = (s16)(xscale * (f32)(this->stat_block->stats.hp + this->stat_block->level) + (f32)this->hp_bonus);
-        if (this->obj_testFlag_2E4(4)) {
+        if (this->has_target_attribute(4)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -1446,7 +1446,7 @@ int TObjChara::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody
     if (attacker && body && !(this->actorFlags & 0x04000000)) {
         float chance = 0.01f * (multiplier * (float)((TObjPlayer *)attacker)->get_ata() - 0.2f * (float)this->evp);
         VecCopy(&delta, &body->center);
-        if (!attacker->obj_testFlag_2E4(0x20)) {
+        if (!attacker->has_target_attribute(0x20)) {
             if (origin) {
                 subtract_vector(&delta, origin);
             } else {
@@ -1518,7 +1518,7 @@ void TObjPlayer::spawn_recovery_effect() {
 void TObjChara::apply_poison_status() {
     f32 evp_scale;
 
-    if (!this->obj_testFlag_2E4(4) && ((u16) this->entity_id < 0x1000U) && !this->test_immunity_flags(1)) {
+    if (!this->has_target_attribute(4) && ((u16) this->entity_id < 0x1000U) && !this->test_immunity_flags(1)) {
         this->spawn_poison_effect(0);
         if (this->get_status_effect_type(0) == 16) {
             f32 base_evp;
@@ -1535,7 +1535,7 @@ void TObjChara::apply_poison_status() {
 }
 
 void TObjChara::apply_paralysis() {
-    if (!this->obj_testFlag_2E4(4U) && !this->test_actor_flags(0x01000000U) && !this->test_immunity_flags(2)) {
+    if (!this->has_target_attribute(4U) && !this->test_actor_flags(0x01000000U) && !this->test_immunity_flags(2)) {
         this->spawn_paralysis_feedback_effect(0);
         if (this->get_status_effect_type(0) == 16) {
             adjust_evp((s32) ((f32) this->get_base_evp() * -this->get_status_effect_amount(0)));
@@ -1573,7 +1573,7 @@ void TObjChara::apply_slow_status() {
 
 void TObjChara::apply_confusion_status() {
 
-    if (!this->obj_testFlag_2E4(0x10) && !this->test_immunity_flags(0x10)) {
+    if (!this->has_target_attribute(0x10) && !this->test_immunity_flags(0x10)) {
         this->spawn_confusion_feedback_effect(0);
         switch (this->get_status_effect_type(1)) {
         case 2:
@@ -1615,7 +1615,7 @@ void TObjChara::apply_shock_status() {
 
     ok = 0;
     if (this->get_entity_id() >= FIRST_ENEMY_ID && this->get_entity_id() < FIRST_OBJECT_ID &&
-        this->obj_testFlag_2E4(4) && !this->test_actor_flags(0x01000000) &&
+        this->has_target_attribute(4) && !this->test_actor_flags(0x01000000) &&
         !this->test_immunity_flags(4)) {
         ok = 1;
     }
@@ -2387,7 +2387,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     } else {
         immune = 0;
     }
-    if (game_difficulty_selection == 3 && attacker_id < FIRST_ENEMY_ID && att->obj_testFlag_2E4(4) &&
+    if (game_difficulty_selection == 3 && attacker_id < FIRST_ENEMY_ID && att->has_target_attribute(4) &&
         kind != 11 && kind != 9 && kind != 10) {
         power += 30;
     }
@@ -2469,7 +2469,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         break;
     case 2:
-        if (att->obj_testFlag_2E4(4)) {
+        if (att->has_target_attribute(4)) {
             dmg = 0.0f;
             if (coll != NULL) {
                 coll->flags &= ~0x04000000;

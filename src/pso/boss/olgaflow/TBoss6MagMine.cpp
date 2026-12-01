@@ -275,7 +275,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     m_name = TBoss6MagMine::class_name;
     VecCopy(&position, &set_data->origin);
     VecCopy(&destination, &set_data->destination);
-    add_flags_2e4(8);
+    add_target_attributes(8);
     apply_set_data(&set_data->placement);
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;

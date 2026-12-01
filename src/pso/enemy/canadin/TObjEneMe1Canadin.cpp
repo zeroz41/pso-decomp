@@ -242,7 +242,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(canadin_boss_stat_handle_table[kind], canadin_shared_handler_b_table[kind], canadin_object_handle_table[kind]);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &canadin_setup_param_block;
     initialize_enemy_state(28);
     wall_reach = 10.0f;

@@ -190,7 +190,7 @@ void TObjEneDelDepth::free_shared_data() {
 
 TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = del_depth_name;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     apply_set_data(setData);
     update_target_depth();
     init();

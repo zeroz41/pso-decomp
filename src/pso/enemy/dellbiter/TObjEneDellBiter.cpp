@@ -215,7 +215,7 @@ void TObjEneDellBiter::init_params() {
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
     reset_hp(dellbiter_boss_stat_handle, dell_biter_shared_handler_param, dellbiter_object_stat_handle);
-    set_state_8();
+    add_dark_attribute();
     movementParameters = &TObjEneDellBiter::param_table;
     initialize_enemy_state(72);
     wall_reach = 20.0f;

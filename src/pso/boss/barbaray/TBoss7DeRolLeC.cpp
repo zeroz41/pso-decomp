@@ -574,7 +574,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    set_state_flag_2();
+    add_altered_beast_attribute();
     movementParameters = &boss7_derolle_c_movement;
     initialize_enemy_state(73);
     wall_reach = 20.0f;

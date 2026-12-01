@@ -319,7 +319,7 @@ void TObjEneMe3StelthReal::init_common() {
     set_animation(requested_action);
     v = variant_index;
     reset_hp(me3_stelth_base_params_by_variant[v], me3_stelth_attack_params_by_variant[v], me3_stelth_resistance_params_by_variant[v]);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &me3_stelth_shared_params;
     wall_reach = 10.0f;
     enemy_init_acquire_period(30);
