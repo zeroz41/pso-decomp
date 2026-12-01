@@ -24,8 +24,8 @@ extern s32 text_draw_mode;
 extern "C" {
 u8 get_small_font_glyph_width(s32);
 s32 get_small_font_glyph_id(s32);
-void calc_plain_glyph_quad(s32, void *);
-void build_small_font_glyph_quad(s32, void *);
+void calc_plain_glyph_quad(s32, TexturedQuad *);
+void build_small_font_glyph_quad(s32, TexturedQuad *);
 void TWindowKeyBoardBase::set_input_mode(s32 mode) { m_input_mode = mode; }
 }
 s32 draw_small_font_string_clipped(f32 *pos, const char *s, u32 color, f32 width) {

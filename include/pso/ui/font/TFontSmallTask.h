@@ -27,11 +27,6 @@ public:
     u16 view;
 };
 
-// The screen-space corner/UV box build_small_font_glyph_quad fills for one glyph.
-struct GlyphQuad {
-    f32 x, y, right, bottom, u, v, u2, v2;
-};
-
 // One .ctors reverse-walk entry: a labelled function the lobby area tear-down calls.
 struct LobbyFrameEntry {
     u32 id;
@@ -44,9 +39,6 @@ struct LoadFrameEntry {
     u32 id;
 };
 
-extern "C" {
-void build_small_font_glyph_quad(u8 c, GlyphQuad *q);
-}
 void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value);
 TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view);
 TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value);

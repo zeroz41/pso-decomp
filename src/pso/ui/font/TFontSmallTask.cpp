@@ -4,6 +4,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/ui/font/TFontSmallTask.h"
+#include "pso/ui/window/WindowDrawContext.h"
 #include "pso/enemy/epsilon/TObjEneEpsilonGuard.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/dubchik/TOCtrlDubchik.h"
@@ -53,7 +54,7 @@ void TFontSmallTask::render() {
     Vec forward = font_small_forward_vec;
     Vec diff;
     f32 screen[2];
-    GlyphQuad q;
+    TexturedQuad q;
     f32 depth;
     f32 y;
     f32 x;
@@ -130,11 +131,11 @@ void TFontSmallTask::render() {
         }
         alpha = (f32)alpha * fade;
         set_draw_texture_and_color(0, (alpha << 24) | rgb);
-        q.x = x;
-        q.y = y;
+        q.x0 = x;
+        q.y0 = y;
         build_small_font_glyph_quad(c, &q);
-        q.right = scale * (q.right - x) + x;
-        q.bottom = scale * (q.bottom - y) + y;
+        q.x1 = scale * (q.x1 - x) + x;
+        q.y1 = scale * (q.y1 - y) + y;
         draw_textured_quad_at_depth((f32 *)&q, depth);
         adv = get_small_font_glyph_width(c);
         x = adv * scale + x;

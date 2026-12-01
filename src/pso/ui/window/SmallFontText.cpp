@@ -16,11 +16,6 @@
 #include "pso/render/render_util.h"
 #include "pso/effect/sprite/TQuadSprite.h"
 
-extern "C" {
-
-void build_small_font_glyph_quad(u8 c, TexturedQuad *q);
-}
-
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off

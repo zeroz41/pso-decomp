@@ -11,7 +11,7 @@
 extern "C" {
 u8 get_small_font_glyph_width(s32);
 s32 get_small_font_glyph_id(s32);
-s32 build_small_font_glyph_quad(s32, TexturedQuad *);
+void build_small_font_glyph_quad(s32, TexturedQuad *);
 }
 
 void TWindowLayoutNumber::calc_size() {
