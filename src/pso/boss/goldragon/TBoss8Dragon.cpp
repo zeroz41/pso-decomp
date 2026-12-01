@@ -1306,7 +1306,7 @@ f32 TBoss8Dragon::calc_step_value() {
 
 #pragma pop
 void TBoss8Dragon::start_rumble() {
-    start_pad_rumble_at(&this->position, 0xE0, (uaddr)this);
+    start_pad_rumble_at(&this->position, 0xE0, this);
 }
 
 void TBoss8Dragon::apply_foot_step_attack(int side) {

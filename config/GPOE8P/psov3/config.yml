@@ -6143,7 +6143,7 @@ force_active:
   - fill_range__16Boss6WaveArcMaskFll
   - filter_input_flags__12TBoss1DragonFll
   - send_6xB2_play_sound__FP16G_PlaySound_6xB2
-  - find_active_pad_rumble_effect_by_id__FUl
+  - find_active_pad_rumble_effect_by_id__FPCv
   - find_archive_entry__FP7SjChunkPCcPCcP7SjChunk
   - find_area_technique_contact__10TTecCircleFP14TObjCollidableP13CollisionBodyP8TObjBase
   - find_attack_target__13TObjEneMe1GeeFPff
