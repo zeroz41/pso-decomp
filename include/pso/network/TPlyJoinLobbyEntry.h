@@ -31,20 +31,8 @@ void handle_server_message(const char *text, u8 unused);
 void handle_error(const char *text);
 void update_state_with_location(void);
 void lobby_init_hook(void);
-void render_idle_timeout(void);
-void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
-void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
 
 void show_dialog_value_line(const char *text);
-// The join records' constructors and destructor, for CodeWarrior's hand-written static initializer in TLobby.cpp.
-#ifdef __MWERKS__
-extern "C" {
-void *__ct__17TPlyJoinLobbyDataFv(void *object);
-void *__ct__18TPlyJoinLobbyEntryFv(void *object);
-void __dt__18TPlyJoinLobbyEntryFv(void *object, s16 flags);
-}
-#endif
-void bswap_and_send_extended_subcommand(void *p, u32 size);
 void bswap_extended_subcommand_header(extended_game_command_header *header);
 void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt);
 void handle_6x71_unblock_game_join(void);

@@ -1,3 +1,4 @@
+#define TLOBBY_CPP
 #include "pso/system/TLanguage.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/network/protocol/packet_classes.h"
@@ -10,7 +11,6 @@
 #include "pso/network/TProtocol.h"
 #include "pso/ui/city/TShopJudgmentItemWindow.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/CxxRuntime.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/network/TLobbyIdleTimer.h"
@@ -111,6 +111,7 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "pso/network/TLobbyHelperDecls.h"
 
 
 #pragma readonly_strings on
@@ -126,7 +127,6 @@ extern NJS_POINT2 idle_timeout_window_size[1];
 void render_shadows__7TObjectFv();
 #endif
 }
-void set_area_random_seed(int a0);
 
 
 LAYOUT_ASSERT(ProtocolGameEntriesOffset, offsetof(TProtocol, m_game_entries) == 0x1DA8);
@@ -178,27 +178,17 @@ LobbyServerAddress join_lobby_server_table[2] = { { join_lobby_game04_server_hos
 LobbyServerAddress join_lobby_ss702_server_table[2] = { { join_lobby_ss702_server_host, 0x238C }, { join_lobby_ss702_server_host, 0x238C } };
 LobbyServerAddress join_lobby_ddplanet_server_table[2] = { { join_lobby_ddplanet_server_host, 0x2329 }, { join_lobby_ddplanet_server_host, 0x2329 } };
 
-// On CodeWarrior lobby_join_entries and game_join_player_records are built by __sinit_TLobby_cpp, spelled out
-// below because the original's static initializer precedes this file's inline copies; other compilers build them.
-// CodeWarrior: the record that links lobby_join_entries' destructor into the global destructor chain.
-#ifdef __MWERKS__
-DestructorChain lobby_join_entries_dtor_chain;
-#endif
-#pragma push
-#pragma suppress_init_code on
-#pragma no_static_dtors on
+inline TPlyJoinLobbyEntry::TPlyJoinLobbyEntry() {}
 TPlyJoinLobbyEntry lobby_join_entries[CLIENT_SLOT_COUNT];
-#pragma pop
 char lobby_room_title[32];
 TPlyChallenge lobby_player_status_records[CLIENT_SLOT_COUNT];
 char lobby_ship_name[40];
 char selected_game_name[20];
 LobbyPlayerName lobby_player_names[CLIENT_SLOT_COUNT];
 s32 game_join_pending_clients[4];
-#pragma push
-#pragma suppress_init_code on
+// Inline: OnlineLobbyScene uses this weak copy, which sits after __sinit.
+inline TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 TPlyJoinLobbyData game_join_player_records[4];
-#pragma pop
 u32 lobby_join_message_buffer[64];
 char player_joined_message[128];
 char lobby_idle_timeout_text_buffer[256];
@@ -512,7 +502,7 @@ void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt) {
         }
     }
 }
-void TLobby::send_6x70_player_data(int size) {
+void TLobby::send_6x70_player_data(int client_id) {
     PlayerSyncRecord record;
     PlayerSyncPacket *packet;
     packet = (PlayerSyncPacket *)::operator new[](sizeof(PlayerSyncPacket));
@@ -522,7 +512,7 @@ void TLobby::send_6x70_player_data(int size) {
         packet->header.size = 0;
         packet->header.client_id = local_client_id;
         packet->total_size = sizeof(PlayerSyncPacket);
-        bswap_and_send_extended_subcommand(packet, size);
+        bswap_and_send_extended_subcommand(packet, client_id);
         ::operator delete[](packet);
     }
 }
@@ -640,7 +630,7 @@ void send_6x6F_quest_flags(s32 client_id) {
     memcpy(packet.quest_flags, quest_story_flags_by_difficulty, sizeof(packet.quest_flags));
     TLobby::bswap_and_handle_packet(&packet, client_id);
 }
-void TLobby::send_6x6E_sync_game_state(int size) {
+void TLobby::send_6x6E_sync_game_state(int client_id) {
     s32 n;
     s32 len;
     CompressedSyncPacket *buf;
@@ -671,7 +661,7 @@ void TLobby::send_6x6E_sync_game_state(int size) {
         buf->header.size = 0;
         buf->header.unused = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
-        bswap_and_send_extended_subcommand(buf, size);
+        bswap_and_send_extended_subcommand(buf, client_id);
         delete[] buf;
     }
 }
@@ -2633,294 +2623,10 @@ TLobby::TLobby(TObject *parent) : TObject(parent) {
     lobby_challenge_mode = 0;
 }
 const char *TLobby::get_seq_phase(int id) { return get_online_message_text(id); }
+#include "pso/network/TLobbyHelpers.h"
+
 void lobby_init_hook(void) {  }
 void lobby_debug_printf_stub(const char *fmt, ...) {}
-// CodeWarrior: the original's static initializer precedes this file's inline copies.
-#ifdef __MWERKS__
-// Destroys lobby_join_entries at exit (the global destructor chain passes no object).
-void destroy_lobby_join_entries(void *, s16);
-
-void __sinit_TLobby_cpp() {
-    __construct_array(lobby_join_entries, __ct__18TPlyJoinLobbyEntryFv, __dt__18TPlyJoinLobbyEntryFv,
-        sizeof(TPlyJoinLobbyEntry), CLIENT_SLOT_COUNT);
-    __register_global_object(NULL, destroy_lobby_join_entries, &lobby_join_entries_dtor_chain);
-    __construct_array(game_join_player_records, __ct__17TPlyJoinLobbyDataFv, NULL, sizeof(TPlyJoinLobbyData), 4);
-}
-#endif
-
-
-
-TPlyJoinLobbyData::TPlyJoinLobbyData() {}
-// CodeWarrior: the exit-time destructor of lobby_join_entries that __sinit_TLobby_cpp registers.
-#ifdef __MWERKS__
-void destroy_lobby_join_entries(void *, s16) {
-    __destroy_arr(lobby_join_entries, __dt__18TPlyJoinLobbyEntryFv, sizeof(TPlyJoinLobbyEntry), CLIENT_SLOT_COUNT);
-}
-#endif
-
-
-TPlyJoinLobbyEntry::TPlyJoinLobbyEntry() {}
-void render_idle_timeout(void) {  }
-void GameStateSyncScratch::bswap() {
-    bswap_16(&total_size);
-    bswap_16(&floor_flags_size);
-    bswap_16(&sync_records_size);
-    bswap_16(&switch_table_size);
-}
-s32 TLobby::open_hard_keyboard(s32 client_id) { return test_card_flag(client_id, 0x40000); }
-void TLobby::bswap_player_data(PlayerSyncRecord *record) {
-    s32 i;
-    bswap_16(&record->client_id);
-    bswap_16((u16 *)&record->room_id);
-    bswap_32(&record->game_flags);
-    bswap_32((u32 *)&record->position.x);
-    bswap_32((u32 *)&record->position.y);
-    bswap_32((u32 *)&record->position.z);
-    bswap_32((u32 *)&record->angle[0]);
-    bswap_32((u32 *)&record->angle[1]);
-    bswap_32((u32 *)&record->angle[2]);
-    bswap_16((u16 *)&record->phase);
-    bswap_16((u16 *)&record->current_hp);
-    bswap_16((u16 *)&record->hp_material_bonus);
-    bswap_16((u16 *)&record->tp_material_bonus);
-    for (i = 0; i < ARRAY_COUNT(record->status_effects); i++) {
-        record->status_effects[i].bswap();
-    }
-    bswap_32(&record->language);
-    record->guild_card_tag.bswap();
-    record->pk_state.bswap();
-    record->telepipe.bswap();
-    bswap_32((u32 *)&record->death_flags);
-    bswap_32(&record->area);
-    bswap_32(&record->floor);
-    bswap_32(&record->player_flags);
-    record->visual.bswap();
-    record->stats.bswap();
-    record->inventory.bswap();
-}
-void InventoryItemList::bswap() {
-    s32 i;
-    bswap_32((u32 *)&count);
-    for (i = 0; i < ARRAY_COUNT(items); i++) {
-        items[i].bswap();
-    }
-}
-void TLobby::set_player_count(int a0) { lobby_player_count = a0; }
-
-
-#pragma push
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
-    bswap_extended_subcommand_header((extended_game_command_header *)p);
-    ((long_game_command_union *)p)->send_to_client(client_id);
-}
-
-void bswap_extended_subcommand_header(extended_game_command_header *header) { TLobby::bswap_header_fields(header); }
-void TLobby::bswap_header_fields(extended_game_command_header *header) { header->bswap(); }
-void TLobby::bswap_and_handle_packet(void *packet, int client_id) {
-    bswap_client_id_header((G_ClientIDHeader *)packet);
-    ((game_command *)packet)->send_to_client(client_id);
-}
-void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
-    packet->header.subcommand = 0x6F;
-    packet->header.size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
-}
-void TLobby::send_packet_60(void *packet) {
-    bswap_client_id_header((G_ClientIDHeader *)packet);
-    send_subcommand(packet);
-}
-void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
-    packet->header.subcommand = 0x72;
-    packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
-}
-TPlyJoinLobbyEntry &TPlyJoinLobbyEntry::operator=(TPlyJoinLobbyEntry &src) {
-    __memcpy(&tag, &src.tag, sizeof(tag));
-    ip_addr = src.ip_addr;
-    client_id = src.client_id;
-    __memcpy(name, src.name, sizeof(name));
-    char_data = src.char_data;
-    return *this;
-}
-
-TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
-    m_inventory.m_num_items = src.m_inventory.m_num_items;
-    m_inventory.m_hp_materials_used = src.m_inventory.m_hp_materials_used;
-    m_inventory.m_tp_materials_used = src.m_inventory.m_tp_materials_used;
-    m_inventory.m_language = src.m_inventory.m_language;
-    __memcpy(m_inventory.m_items, src.m_inventory.m_items, sizeof(m_inventory.m_items));
-    __memcpy(&m_stats, &src.m_stats, sizeof(m_stats));
-    __memcpy(&m_disp_part2, &src.m_disp_part2, sizeof(m_disp_part2));
-    m_config = src.m_config;
-    __memcpy(m_tech_levels, src.m_tech_levels, sizeof(m_tech_levels));
-    return *this;
-}
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-
-
-void TPlyInventoryItem::bswap() {
-    bswap_32(&m_flags);
-    m_data.bswap();
-}
-
-extern "C" {
-
-void PlayerGuildCardTag::bswap() { bswap_16(&tag2); bswap_32(&guildcard_number); }
-
-void StatusEffect::bswap() { bswap_32((u32 *)&type); bswap_32((u32 *)&amount); bswap_32((u32 *)&timer); }
-
-void disp_data_part2::bswap() {
-    s32 i;
-
-    bswap_32(&name_colour);
-    bswap_32(&name_colour_checksum);
-    bswap_32(&v1_flags);
-    for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
-        bswap_16(&appearance_data[i]);
-    }
-    bswap_32((u32 *)&proportions.x);
-    bswap_32((u32 *)&proportions.y);
-}
-}
-
-void PlayerTelepipe::bswap() {
-    bswap_16(&state.owner_client_id);
-    bswap_16((u16 *)&state.floor);
-    bswap_32(&state.room_id);
-    bswap_32((u32 *)&state.pos.x);
-    bswap_32((u32 *)&state.pos.y);
-    bswap_32((u32 *)&state.pos.z);
-    bswap_32(&state.angle_y);
-    bswap_32((u32 *)&travel_owner.bits);
-}
-
-void PlayerPkState::bswap() {
-    bswap_32((u32 *)&enabled);
-    bswap_32((u32 *)&team);
-}
-
-void QuestObjectEntry::bswap() {
-    bswap_16((u16 *)&flags);
-    bswap_16(&drop_id_base);
-}
-
-void EnemyStateRecord::bswap() {
-    bswap_32(reinterpret_cast<u32 *>(&flags));
-    bswap_16(&drop_id);
-    bswap_16(reinterpret_cast<u16 *>(&damage));
-}
-u8 *copy_join_lobby_entry(u8 *to, u8 *from) {
-    TPlyJoinLobbyEntry *dst = (TPlyJoinLobbyEntry *)to;
-    TPlyJoinLobbyEntry *src = (TPlyJoinLobbyEntry *)from;
-    __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&dst->tag, &src->tag);
-    dst->ip_addr = src->ip_addr;
-    dst->client_id = src->client_id;
-    __memcpy(dst->name, src->name, sizeof(dst->name));
-    copy_char_data(&dst->char_data, &src->char_data);
-    return to;
-}
-
-TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
-    dst->m_inventory.m_num_items = src->m_inventory.m_num_items;
-    dst->m_inventory.m_hp_materials_used = src->m_inventory.m_hp_materials_used;
-    dst->m_inventory.m_tp_materials_used = src->m_inventory.m_tp_materials_used;
-    dst->m_inventory.m_language = src->m_inventory.m_language;
-    __memcpy(dst->m_inventory.m_items, src->m_inventory.m_items, sizeof(dst->m_inventory.m_items));
-    __memcpy(&dst->m_stats, &src->m_stats, sizeof(dst->m_stats));
-    __memcpy(&dst->m_disp_part2, &src->m_disp_part2, sizeof(dst->m_disp_part2));
-    dst->m_config.copy_full(&src->m_config);
-    __memcpy(dst->m_tech_levels, src->m_tech_levels, sizeof(dst->m_tech_levels));
-    return dst;
-}
-
-#pragma pop
-
-
-TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
-    m_primary_palette.copy(&src->m_primary_palette);
-    m_secondary_palette.copy(&src->m_secondary_palette);
-    return this;
-}
-TPlyDispConfigSmth *TPlyDispConfigSmth::copy(TPlyDispConfigSmth *src) {
-    bank = src->bank;
-    copy_guild_card_tag_triplet(&m_tags[0], &src->m_tags[0]);
-    copy_guild_card_tag_triplet(&m_tags[1], &src->m_tags[1]);
-    copy_guild_card_tag_triplet(&m_tags[2], &src->m_tags[2]);
-    copy_guild_card_tag_triplet(&m_tags[3], &src->m_tags[3]);
-    copy_guild_card_tag_triplet(&m_tags1[0], &src->m_tags1[0]);
-    copy_guild_card_tag_triplet(&m_tags1[1], &src->m_tags1[1]);
-    copy_guild_card_tag_triplet(&m_tags1[2], &src->m_tags1[2]);
-    copy_guild_card_tag_triplet(&m_tags1[3], &src->m_tags1[3]);
-    return this;
-}
-void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src) {
-    dst->tag0 = src->tag0;
-    dst->tag1 = src->tag1;
-    dst->tag2 = *(s16 *)&src->tag2;
-}
-void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from) {
-    TPlyGuildCardTag *dst = (TPlyGuildCardTag *)to;
-    TPlyGuildCardTag *src = (TPlyGuildCardTag *)from;
-    dst->m_tag0 = src->m_tag0;
-    dst->m_tag1 = src->m_tag1;
-    dst->m_tag2 = src->m_tag2;
-    dst->m_guildcard_number = src->m_guildcard_number;
-}
-void set_item_drop_server_seed(u32 seed) { item_drop_server_seed = seed; }
-void set_area_random_seed(int a0) { area_random_seed = a0; }
-
-void set_quest_list_online_state(s32 state) {
-    if (quest_list_online_instance != NULL) {
-        quest_list_online_instance->set_state(state);
-    }
-}
-
-void TWindowMenu::set_ready_flag() { menu_flags |= 0x1; }
-
-
-int TWindowMenuIconLine::is_decided() { return (this->state_flags >> 1) & 0x1; }
-int TWindowMenuIconLine::is_cancelled() { return (this->state_flags >> 2) & 0x1; }
-int TWindowMakeTeam::test_flag_1d_bit1() { return (flags >> 1) & 1; }
-s32 TWindowMakeTeam::get_kind() { return kind; }
-u8 TWindowMakeTeam::get_mode() { return mode; }
-u8 TWindowMakeTeam::read_mode() { return mode; }
-int TWindowMakeTeam::test_flag_1d_bit0() { return flags & 1; }
-u8 *get_access_key_input_buffer(void) {
-    return (u8 *)TAdEnterSerialAccessGC::access_key_input_buffer;
-}
-
-char *TLobby::init_serial_access() { return TAdEnterSerialAccessGC::hex_to_decimal_string((const char *)get_raw_serial_input_buffer()); }
-
-u8 *get_raw_serial_input_buffer(void) {
-    return (u8 *)TAdEnterSerialAccessGC::raw_serial_buffer;
-}
-
-const char *get_connection_message_text(s32 id) {
-    return text_language_group_table[12][id];
-}
-
-const char *get_online_message_text(s32 id) {
-    return text_language_group_table[14][id];
-}
-
-u8 *get_password_input_buffer(void) {
-    return ((u8 *)&TAdEnterPasswordGC::input_buffer);
-}
-
-void *TProtocol::operator new(size_t size) { return obj_heap->heap_alloc(size); }
-
-// CodeWarrior: the .ctors entry of the hand-written static initializer above.
-#ifdef __MWERKS__
-__declspec(section ".ctors") static void *const lobby_global_initializer = (void *)__sinit_TLobby_cpp;
-#endif
 
 // Window positions copied by the message/menu openers above, and the lobby log and
 // menu strings; defined after their users so each is addressed on its own.

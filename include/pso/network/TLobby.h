@@ -369,7 +369,6 @@ void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt);
 
 class TObject;
 
-const char *get_online_message_text(s32 id);
 u8 *init_idle_timeout_timer(u8 *timer, TObject *parent);
 void queue_join_entry_exit_on_input(TObject *task);
 // A5: the quest info text, shown in the card list window.
@@ -387,10 +386,6 @@ struct LobbyPlayerEntry {
 };
 void construct_lobby_players(LobbyPlayerEntry *records, s32 count, int self_id, s32 unused);
 
-class TPlyCharData;
-
-TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src);
-
 u8 *get_password_input_buffer(void);
 
 extern TPlyChallenge lobby_player_status_records[];
@@ -401,7 +396,6 @@ const char *get_connection_message_text(s32 id);
 u8 *get_access_key_input_buffer(void);
 u8 *get_raw_serial_input_buffer(void);
 void set_quest_list_online_state(s32 state);
-void set_item_drop_server_seed(u32 seed);
 
 extern TObject *lobby_player_construction_window;
 

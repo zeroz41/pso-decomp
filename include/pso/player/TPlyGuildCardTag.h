@@ -62,8 +62,6 @@ public:
     static void bswap_lobby_entry(void *entry);
 };
 
-void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src);
-
 extern "C" {
 void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from);
 }
