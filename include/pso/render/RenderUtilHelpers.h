@@ -1,0 +1,65 @@
+#ifndef PSO_RENDER_RENDERUTILHELPERS_H
+#define PSO_RENDER_RENDERUTILHELPERS_H
+
+#ifndef RENDER_UTIL_CPP
+#error "RenderUtilHelpers.h holds definitions of render_util.cpp; include it only there"
+#endif
+
+#include "pso/render/model_render_state.h"
+#include "pso/render/render_util.h"
+
+// MSL's double sqrt and the draw-state save and restore helpers, defined here and compiled only by
+// render_util.cpp, which includes this after set_tev_swap_channels.
+
+// MSL float.c; NAN and INFINITY read them as floats.
+extern unsigned int __float_nan[];
+extern unsigned int __float_huge[];
+
+#pragma push
+#pragma pool_data off
+f64 sqrt_double(f64 x) {
+    if (x > 0.0) {
+        f64 guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        return x * guess;
+    }
+    if (0.0 == x) {
+        return 0.0;
+    }
+    if (x) {
+        return *(f32 *)__float_nan;
+    }
+    return *(f32 *)__float_huge;
+}
+#pragma pop
+
+void set_global_draw_flag_bits(void *owner, u32 bits) {
+    model_render_flags |= bits;
+}
+
+void restore_model_render_flags(void *owner) { model_render_flags = color_draw_saved_render_flags; }
+
+void restore_model_material_color(void *owner) {
+    copy_argb(&model_material_color, &color_draw_saved_color);
+}
+
+void restore_chunk_polygon_masks(void *owner) {
+    chunk_polygon_flags_and_mask = color_draw_saved_and_mask;
+    chunk_polygon_flags_or_mask = color_draw_saved_or_mask;
+}
+
+void save_chunk_polygon_masks(void *owner) {
+    color_draw_saved_and_mask = chunk_polygon_flags_and_mask;
+    color_draw_saved_or_mask = chunk_polygon_flags_or_mask;
+}
+
+void save_model_material_color(void *owner) {
+    copy_argb(&color_draw_saved_color, &model_material_color);
+}
+
+void save_model_render_flags(void *owner) { color_draw_saved_render_flags = model_render_flags; }
+
+#endif

@@ -1399,9 +1399,7 @@ pso/quest/TQuestListVM.cpp
 pso/ui/window/TObjNewFloorWin.cpp
 pso/quest/GlobalNewDelete.cpp
 pso/quest/TQuestThread.cpp
-pso/render/RenderUtilData.cpp
 pso/render/render_util.cpp
-pso/render/render_util_head.cpp
 pso/render/ChunkMaterialState.cpp
 pso/render/ChunkTextureStripCollector.cpp
 pso/object/city/TObjCityAirCar_Car.cpp
