@@ -113,6 +113,13 @@ LAYOUT_ASSERT(NetworkInfoConfigCredentialOffset, offsetof(NetworkInfoConfig, d) 
 LAYOUT_ASSERT(NetworkInfoConfigText400Offset, offsetof(NetworkInfoConfig, e) == 0x14B4);
 LAYOUT_ASSERT(NetworkInfoConfigText256Offset, offsetof(NetworkInfoConfig, f) == 0x17D4);
 
+// A config line is a key, '=' and the value. Every key is four characters; a slot key is a
+// three-character name (padded with '_') followed by the slot digit.
+enum network_info_config_key_length {
+    NETWORK_INFO_CONFIG_NAME_LENGTH = 3,
+    NETWORK_INFO_CONFIG_KEY_LENGTH = 4,
+};
+
 s32 parse_netinfo(char *text, u32 size, NetworkInfoConfig *config);
 s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q);
 s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfoConfig *config);
