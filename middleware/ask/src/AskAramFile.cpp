@@ -2,9 +2,7 @@
 #include <ask/AskAramFile.h>
 #include "types.h"
 #include <ask/AskDicFile.h>
-#include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ask/AskServer.h>
-#include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include <ask/AskRequests.h>
 
 LAYOUT_ASSERT(QuestDownloadAramFileSize, sizeof(QuestDownloadAramFile) == 8);

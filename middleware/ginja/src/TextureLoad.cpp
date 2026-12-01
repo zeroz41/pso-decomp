@@ -15,8 +15,6 @@
 #include <ginja/TextureState.h>
 #include <ginja/TextureLoad.h>
 #include "pso/system/memory.h"
-#include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/player/TObjPlayer.h"
 #include <ginja/MemoryMove.h>
 #include "pso/system/FourCC.h"
 

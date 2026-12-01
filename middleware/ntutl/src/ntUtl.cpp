@@ -1,7 +1,6 @@
 #include "types.h"
 #include <ntutl/SharedMemory.h>
 #include <ntutl/ResetConnectParam.h>
-#include "pso/ui/frontend/TAdTrialModemChkGC.h"
 #include <avetcp/eth.h>
 #include <stdio.h>
 #include <dolphin/exi.h>

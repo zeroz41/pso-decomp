@@ -1,7 +1,6 @@
 // CRI adx_dcd5.c: the 4-bit ADX block decoders (mono, stereo, stereo as mono).
 #include "types.h"
 #include <cri/adx/AdxDecode4.h>
-#include "pso/network/TLobby.h"
 #include "pso/math/IntLimits.h"
 
 // Sign-extend the low four bits in the same way as the high nibble.

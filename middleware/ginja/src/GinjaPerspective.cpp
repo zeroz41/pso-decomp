@@ -8,8 +8,6 @@
 #include <dolphin/mtx.h>
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/gx/GXStruct.h>
-#include "pso/camera/TCameraCtrl.h"
-#include "pso/player/TObjPlayer.h"
 #include <ginja/AngleLookup.h>
 #include "pso/math/AngleUnits.h"
 

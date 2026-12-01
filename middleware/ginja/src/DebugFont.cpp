@@ -12,8 +12,6 @@
 #undef GXSetVtxDesc
 #include <dolphin/mtx.h>
 #include <string.h>
-#include "pso/player/TObjPlayer.h"
-#include "pso/enemy/gee/TObjEneMe1Gee.h"
 #include <stdio.h>
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixOps.h>

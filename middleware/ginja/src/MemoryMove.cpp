@@ -1,7 +1,5 @@
-#include "pso/system/memory.h"
 #include "types.h"
 #include <string.h>
-#include "pso/network/TLobby.h"
 #include <ginja/MemoryMove.h>
 
 

@@ -5,7 +5,6 @@
 #include <cri/adx/AudioStreamInput.h>
 #include <stddef.h>
 #include <cri/sj/SjRingBuffer.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxAiff.h>
 #include <cri/RefCountedWorkBuffer.h>
 #include <string.h>

@@ -4,8 +4,6 @@
 #include <cri/adx/Adxf.h>
 #include <cri/adx/AdxCacheControl.h>
 #include <dolphin/os/OSCache.h>
-#include "pso/network/TLobby.h"
-
  extern const char adxf_version_banner[46] = "\nADXF/GC Ver.6.24 Build:Jun 13 2002 19:00:56\n";
 s32 adxf_init_count;
 s32 lobby_adxf_current_file_id;

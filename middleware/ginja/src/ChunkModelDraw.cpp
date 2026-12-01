@@ -12,7 +12,6 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/system/memory.h"
 #include <ginja/ChunkMaterialState.h>
-#include "pso/player/TObjPlayer.h"
 #include <ginja/RenderSbssGlobals.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/MaterialAlphaCompare.h>

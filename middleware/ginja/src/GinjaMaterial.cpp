@@ -14,7 +14,6 @@
 #include <ginja/GinjaModelQueue.h>
 #include "pso/render/GinjaModel.h"
 #include "types.h"
-#include "pso/player/TObjPlayer.h"
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/model_render_state.h"

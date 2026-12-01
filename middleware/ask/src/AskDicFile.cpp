@@ -2,7 +2,6 @@
 #include <ask/AskDicFile.h>
 #include <ask/AskDicConvert.h>
 #include <ask/AskAramFile.h>
-#include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ask/AskServer.h>
 #include "pso/system/ArrayCount.h"
 

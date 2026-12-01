@@ -5,9 +5,7 @@
 #include <ask/AskText.h>
 #include <ask/AskWorkspace.h>
 #include <ask/AskRequests.h>
-#include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ask/AskServer.h>
-#include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include <stddef.h>
 #include <ask/AskDicFile.h>
 #include "pso/system/ArrayCount.h"

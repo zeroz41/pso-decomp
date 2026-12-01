@@ -2,7 +2,6 @@
 #include "types.h"
 #include <cri/adx/AdxError.h>
 #include <string.h>
-#include "pso/network/TLobby.h"
 #include <cri/svm/CriSvm.h>
 
 extern "C" {

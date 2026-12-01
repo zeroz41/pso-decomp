@@ -3,7 +3,6 @@
 #include <cri/lsc/LscLog.h>
 #include <cri/adx/AdxStream.h>
 #include <cri/adx/AdxStreamRuntime.h>
-#include "pso/network/TLobby.h"
 #include <string.h>
 #include "pso/system/ArrayCount.h"
 

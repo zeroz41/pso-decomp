@@ -1,7 +1,6 @@
 #include "types.h"
 #include "pso/math/InverseTrig.h"
 #include <ginja/MatrixTransforms.h>
-#include "pso/player/TObjPlayer.h"
 #include <ginja/RenderSbssGlobals.h>
 #include <dolphin/mtx.h>
 #include <ginja/MatrixOps.h>

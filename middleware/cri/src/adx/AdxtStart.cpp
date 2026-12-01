@@ -2,7 +2,6 @@
 #include <cri/adx/AdxError.h>
 #include <cri/adx/AdxLock.h>
 #include <cri/sj/SjMemoryBuffer.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/adx/AdxmThreadStorage.h>
 #include <cri/adx/AdxtInternal.h>

@@ -2,7 +2,6 @@
 #include <cri/lsc/LscStream.h>
 #include <cri/lsc/LscLog.h>
 #include <cri/lsc/LscInit.h>
-#include "pso/network/TLobby.h"
 #include <string.h>
 #include "pso/system/ArrayCount.h"
 

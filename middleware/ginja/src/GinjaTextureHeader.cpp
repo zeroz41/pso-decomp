@@ -7,7 +7,6 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/TextureState.h>
 #include <ginja/GinjaTextureHeader.h>
-#include "pso/network/TLobby.h"
 #include <ginja/MemoryMove.h>
 #include "pso/system/FourCC.h"
 

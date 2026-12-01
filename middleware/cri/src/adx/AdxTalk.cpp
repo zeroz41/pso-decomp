@@ -14,7 +14,6 @@
 #include <cri/gcrna/GcrnaBridge.h>
 #include <cri/gcrna/GcrnaBridgeReady.h>
 #include <cri/gcrna/GcrnaBridgeTeardown.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/adx/AdxmThreadStorage.h>
 #include <cri/lsc/LscStream.h>

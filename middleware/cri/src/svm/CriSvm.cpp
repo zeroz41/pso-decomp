@@ -3,8 +3,6 @@
 #include <cri/svm/CriSvm.h>
 #include <stdarg.h>
 #include <stdio.h>
-#include "pso/network/TLobby.h"
-
 s32 lobby_callback_tables_refcount;
 
 void svm_finish(void) {

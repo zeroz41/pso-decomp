@@ -2,7 +2,6 @@
 #include <cri/gcrna/GcrnaBridgeSampleBits.h>
 #include <cri/gcrna/GcrnaStatusBridge.h>
 #include <cri/gcrna/GcrnaBridge.h>
-#include "pso/network/TLobby.h"
 #include <cri/gcrna/GcrnaStream.h>
 #include <cri/gcrna/GcrnaBufferQuery.h>
 #include <cri/gcrna/GcrnaChannelBridge.h>

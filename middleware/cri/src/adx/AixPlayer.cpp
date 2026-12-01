@@ -1,6 +1,5 @@
 #include <cri/adx/AdxStreamFile.h>
 #include "types.h"
-#include "pso/network/TLobby.h"
 #include <cri/adx/AixPlayer.h>
 #include <cri/adx/AdxTalk.h>
 #include <cri/adx/AdxtInternal.h>

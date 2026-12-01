@@ -2,7 +2,6 @@
 #include <ask/AskDicLookup.h>
 #include <stddef.h>
 #include <ask/AskDicFile.h>
-#include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ask/AskServer.h>
 #include <ask/AskDicConvert.h>
 

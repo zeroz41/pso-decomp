@@ -3,8 +3,6 @@
 #include <cri/adx/AdxLock.h>
 #include <string.h>
 #include <cri/adx/AdxAmp.h>
-#include "pso/network/TLobby.h"
-
 extern "C" {
 
 void AdxAmp::set_packet_flags(s32 sfreq) {

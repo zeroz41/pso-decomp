@@ -4,11 +4,7 @@
 #include <dolphin/os/OSCache.h>
 #include <ginja/GinjaDrawUtil.h>
 #include <ginja/SceneFog.h>
-#include "pso/ui/keyboard/TKeyBoardControl.h"
-#include "pso/player/TObjPlayer.h"
-#include "pso/network/TLobby.h"
 #include <ginja/ChunkMaterialState.h>
-#include "pso/render/MaterialColorFade.h"
 #include <ginja/MemoryMove.h>
 #include <ginja/RenderSbssGlobals.h>
 #include "pso/render/model_render_state.h"

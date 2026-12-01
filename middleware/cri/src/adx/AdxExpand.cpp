@@ -3,7 +3,6 @@
 #include <cri/adx/AdxDecode4.h>
 #include <cri/adx/AdxExpand.h>
 #include <cri/adx/AdxHeader.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/adx/AdxmThreadStorage.h>
 #include <cri/lsc/LscStream.h>

@@ -5,7 +5,6 @@
 #include <cri/adx/AdxTalk.h>
 #include <cri/mfci/Mfci.h>
 #include <dolphin/os/OSInterrupt.h>
-#include "pso/network/TLobby.h"
 #include <cri/cvfs/CvFsStreamHandle.h>
 #include <cri/cvfs/CvFs.h>
 #include <cri/adx/AdxStreamRuntime.h>

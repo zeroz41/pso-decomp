@@ -4,7 +4,6 @@
 #include <string.h>
 #include <cri/adx/AudioStreamInput.h>
 #include <cri/adx/AdxStreamRuntime.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
 #include <cri/adx/AdxHeader.h>

@@ -5,7 +5,6 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 #include <cri/cvfs/CvFsStreamHandle.h>
-#include "pso/network/TLobby.h"
 #include <cri/cvfs/GcciRequests.h>
 #include <cri/cvfs/Gcci.h>
 #include <cri/cvfs/CvFsErrorBridge.h>

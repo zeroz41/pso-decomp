@@ -1,10 +1,7 @@
-#include "pso/system/memory.h"
 #include "types.h"
 #include <ginja/GinjaModelQueue.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
-#include "pso/camera/TCameraCtrl.h"
-#include "pso/player/TObjPlayer.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/MemoryMove.h>
 #include <ginja/RenderSbssGlobals.h>

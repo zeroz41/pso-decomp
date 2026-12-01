@@ -5,7 +5,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/ModelDrawCallback.h>
-#include "pso/player/TObjPlayer.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
 

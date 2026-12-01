@@ -2,7 +2,6 @@
 #include <cri/lsc/LscLog.h>
 #include <stdarg.h>
 #include <stdio.h>
-#include "pso/network/TLobby.h"
 #include <cri/MiddlewareInterruptLock.h>
 
 LscLogCallback log_printf_callback;

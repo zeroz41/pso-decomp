@@ -1,7 +1,6 @@
 #include "types.h"
 
 #include <stddef.h>
-#include "pso/player/TObjPlayer.h"
 #include "pso/render/GinjaTexture.h"
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MemoryMove.h>

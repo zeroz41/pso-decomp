@@ -2,8 +2,6 @@
 #include <string.h>
 #include <cri/RefCountedWorkBuffer.h>
 #include <cri/sj/SjRingBuffer.h>
-#include "pso/system/ByteBlocks.h"
-
 u8 ref_counted_load_buffer[3072];
 s32 lobby_buffer_refcount;
 

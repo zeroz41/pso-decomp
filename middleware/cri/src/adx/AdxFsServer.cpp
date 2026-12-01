@@ -3,7 +3,6 @@
 #include <cri/adx/AdxLock.h>
 #include <cri/adx/AdxFsServer.h>
 #include <cri/svm/CriSvm.h>
-#include "pso/network/TLobby.h"
 #include <cri/lsc/LscStream.h>
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/adx/AdxEncoder.h>

@@ -1,7 +1,6 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSThread.h>
 #include <cri/adx/AdxLock.h>
-#include "pso/network/TLobby.h"
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/math/IntLimits.h"
 #include <string.h>

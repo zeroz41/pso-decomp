@@ -1,6 +1,5 @@
 #include "types.h"
 #include <ginja/RenderSbssGlobals.h>
-#include "pso/render/GinjaTexture.h"
 #include <ginja/AngleLookup.h>
 
 // Data-only unit holding the shared render/geometry small statics.

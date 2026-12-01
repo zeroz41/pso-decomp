@@ -2,7 +2,6 @@
 #include <cri/adx/AdxError.h>
 #include <dolphin/os/OSThread.h>
 #include <cri/RefCountedWorkBuffer.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/adx/AdxtInternal.h>
 #include <cri/adx/AdxtServer.h>

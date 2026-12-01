@@ -1,7 +1,6 @@
 // CRI adx_bau.c: the Sun/NeXT .snd (AU) decoder (ADXB_ExecOneAu: mu-law, 8 and 16 bit).
 #include "types.h"
 #include <string.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
 #include "pso/system/FourCC.h"

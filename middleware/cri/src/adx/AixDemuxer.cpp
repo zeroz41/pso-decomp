@@ -3,7 +3,6 @@
 #include <cri/adx/AixPlayer.h>
 #include <cri/MiddlewareInterruptLock.h>
 #include "types.h"
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxStreamLock.h>
 #include "pso/system/FourCC.h"
 #include "pso/math/IntLimits.h"

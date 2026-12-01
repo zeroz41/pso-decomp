@@ -4,7 +4,6 @@
 #include <cri/cvfs/CvFsStreamHandle.h>
 #include <cri/cvfs/CvFs.h>
 #include <cri/cvfs/CvFsErrorBridge.h>
-#include "pso/network/TLobby.h"
 #include "pso/system/ArrayCount.h"
 
 

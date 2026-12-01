@@ -1,6 +1,5 @@
 #include "types.h"
 #include <ask/AskDicFile.h>
-#include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ask/AskServer.h>
 
 #pragma dont_inline off

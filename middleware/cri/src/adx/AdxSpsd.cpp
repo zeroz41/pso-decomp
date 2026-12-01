@@ -1,7 +1,6 @@
 // CRI adx_bsps.c: the SPSD decoder (ADXB_CheckSpsd, ADXB_ExecOneSpsd, header decode and info).
 #include "types.h"
 #include <string.h>
-#include "pso/network/TLobby.h"
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
 

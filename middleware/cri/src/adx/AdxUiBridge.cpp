@@ -4,8 +4,6 @@
 #include <cri/adx/AdxUiBridge.h>
 #include <cri/adx/AdxtInternal.h>
 #include <cri/gcrna/GcrnaBridgeLoop.h>
-#include "pso/network/TLobby.h"
-
 void flush_input() {
     svm_exec_group4();
 }

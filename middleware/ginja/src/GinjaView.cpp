@@ -3,8 +3,6 @@
 #include "pso/system/NinjaTypes.h"
 
 #include <stddef.h>
-#include "pso/camera/TCameraCtrl.h"
-#include "pso/player/TObjPlayer.h"
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>

@@ -10,7 +10,6 @@
 
 #include <ntinf/NetworkInfoLoader.h>
 #include <ntinf/NetworkInfoCodec.h>
-#include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include <mcfs/McFsGc.h>
 #include <ntinf/NetworkConfig.h>
 #include "pso/system/ArrayCount.h"

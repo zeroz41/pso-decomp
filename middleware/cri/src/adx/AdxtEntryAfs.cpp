@@ -4,7 +4,6 @@
 #include <cri/adx/Adxf.h>
 #include <cri/adx/AdxLock.h>
 #include <cri/adx/AdxtEntryAfs.h>
-#include "pso/network/TLobby.h"
 #undef PSO_SDK_COMPACT_MATH
 #include <string.h>
 #include <cri/adx/AdxEncoder.h>

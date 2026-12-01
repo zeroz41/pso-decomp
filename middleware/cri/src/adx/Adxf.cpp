@@ -8,7 +8,6 @@
 #include "types.h"
 #include <cri/adx/AdxfInternal.h>
 #include <cri/adx/AdxStreamRuntime.h>
-#include "pso/network/TLobby.h"
 #include <cri/sj/SjRingBuffer.h>
 #include "pso/system/ArrayCount.h"
 

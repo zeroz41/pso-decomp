@@ -4,7 +4,6 @@
 #include <cri/lsc/LscStream.h>
 #include <cri/sj/SjRingBuffer.h>
 #include <cri/adx/AdxStreamRuntime.h>
-#include "pso/network/TLobby.h"
 #include "pso/math/IntLimits.h"
 #include "pso/system/ArrayCount.h"
 

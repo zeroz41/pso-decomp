@@ -5,7 +5,6 @@
 #include <string.h>
 #include <cri/svm/CriSvm.h>
 #include <cri/adx/AixPlayer.h>
-#include "pso/network/TLobby.h"
 #include <cri/lsc/LscStream.h>
 #include <cri/lsc/LscInit.h>
 #include <cri/adx/AdxFsServer.h>

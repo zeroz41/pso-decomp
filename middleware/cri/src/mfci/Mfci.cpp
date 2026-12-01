@@ -8,7 +8,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <cri/svm/CriSvm.h>
-#include "pso/network/TLobby.h"
 #include <cri/mfci/Mfci.h>
 #include "pso/system/ArrayCount.h"
 

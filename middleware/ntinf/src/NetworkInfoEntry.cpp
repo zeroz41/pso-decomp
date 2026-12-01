@@ -3,7 +3,6 @@
 #include <ntinf/NetworkInfoLoader.h>
 #include <ntinf/NetworkInfoCodec.h>
 #include <ntinf/NetworkInfoEntry.h>
-#include "pso/network/TLobby.h"
 #include "pso/system/ArrayCount.h"
 
 

@@ -2,7 +2,6 @@
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/GinjaDrawUtil.h>
 #include <ginja/ScreenPrimitiveDraw.h>
-#include "pso/player/TObjPlayer.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #include <dolphin/os/OSTime.h>
