@@ -415,7 +415,7 @@ void TPlayerBattleCtrl::update_duel_result() {
             state_20 = 6;
             p = get_local_player();
             if (p != NULL && (p->actorFlags & 0x800)) {
-                p->reset_pose();
+                p->resurrect();
             }
         }
         break;

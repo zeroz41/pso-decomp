@@ -251,7 +251,7 @@ void handle_6x87_shrink_player(const PlayerShrinkPacket* input) {
     packet.byte_swap();
     if (validate_6x87_shrink_player(&packet)) {
         TObjPlayer* player = get_player_by_client_id(packet.header.client_id);
-        if (player && TObjPlayer::check_camera_mode())
+        if (player && TObjPlayer::is_in_quest())
             player->scale_state.shrink(packet.scalar);
     }
 }
@@ -278,7 +278,7 @@ void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
     bswap_g_client_id_header(&packet.header);
     if (validate_6x88_restore_shrunken_player(&packet.header)) {
         TObjPlayer* player = get_player_by_client_id(packet.header.client_id);
-        if (player && TObjPlayer::check_camera_mode())
+        if (player && TObjPlayer::is_in_quest())
             player->scale_state.clear_shrink_flag();
     }
 }

@@ -1813,7 +1813,7 @@ void TObjChara::run_hit_reaction() {  }
 
 void TObjChara::run_death_reaction() {  }
 
-void TObjChara::reset_pose() { clear_actor_flags(0x800); this->hp = this->hpmax; this->tp = this->tpmax; }
+void TObjChara::resurrect() { clear_actor_flags(0x800); this->hp = this->hpmax; this->tp = this->tpmax; }
 
 void TObjChara::get_anim_node_position(s32, Vec *) {  }
 
@@ -2277,7 +2277,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case 8:
         dmg = 0.0f;
-        this->reset_pose();
+        this->resurrect();
         break;
     case 21:
         if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {

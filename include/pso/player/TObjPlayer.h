@@ -174,7 +174,7 @@ struct TObjPlayer : public TObjChara {
     virtual s32 update_defense_stat_status();
     virtual s32 is_actor_cadence_frame(s32);
     virtual s32 add_actor_exp(s32);
-    virtual void reset_pose();
+    virtual void resurrect();
     s8 get_class_index();
     s32 can_use_more_materials_for_class();
     virtual void get_pos(Vec *out);
@@ -213,7 +213,8 @@ struct TObjPlayer : public TObjChara {
     void select_contextual_pickup_action();
     void init_trait_flags();
     void update_facing_vector();
-    void update_rotation();
+    // Refills HP and TP after a revive; some field revives give half HP and leave TP.
+    void restore_hp_tp();
     void load_action_motions(u16 entity_id);
     s16 get_ata();
     s16 get_dfp();
@@ -454,7 +455,7 @@ struct TObjPlayer : public TObjChara {
     void free_chara_making();
     static TObjPlayer *create(u32 slot, PlayerCharDataEntry *entry);
     static void free_shared_data();
-    static s32 check_camera_mode();
+    static s32 is_in_quest();
     int is_android();
     int is_newman();
     void mark_meseta_clamped();

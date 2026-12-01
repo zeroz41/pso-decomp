@@ -80,7 +80,7 @@ void TObjPlayer::spend_photon_blast_charge(f32 charge) { photon_blast_gauge.subt
 void TObjPlayer::gain_photon_blast_chain_charge(f32 amount) { add_photon_blast_chain_charge(&photon_blast_gauge, amount); }
 
 s32 TObjPlayer::vfunc_79() { return 0; }
-s32 TObjPlayer::check_camera_mode() {
+s32 TObjPlayer::is_in_quest() {
     return (u8)((u8) (is_quest_active() == 1));
 }
 void TObjPlayer::set_regen_timer(s32 v) { this->regen_timer = v; }

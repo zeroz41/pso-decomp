@@ -737,10 +737,10 @@ void TObjPlayer::release_area_placement() {  }
 
 s32 TObjPlayer::has_active_camera_event() {
     if (get_episode() == EPISODE_1) {
-        if (!TObjPlayer::check_camera_mode() && (get_story_flag_in_bank(0, 0xB) == 0) && (get_story_flag_in_bank(1, 0xB) == 0) && (get_story_flag_in_bank(2, 0xB) == 0) && (get_story_flag_in_bank(3, 0xB) == 0)) {
+        if (!TObjPlayer::is_in_quest() && (get_story_flag_in_bank(0, 0xB) == 0) && (get_story_flag_in_bank(1, 0xB) == 0) && (get_story_flag_in_bank(2, 0xB) == 0) && (get_story_flag_in_bank(3, 0xB) == 0)) {
             return 0;
         }
-    } else if ((get_episode() == EPISODE_2) && !TObjPlayer::check_camera_mode() && (get_story_flag_in_bank(0, 0x5B) == 0) && (get_story_flag_in_bank(1, 0x5B) == 0) && (get_story_flag_in_bank(2, 0x5B) == 0) && (get_story_flag_in_bank(3, 0x5B) == 0)) {
+    } else if ((get_episode() == EPISODE_2) && !TObjPlayer::is_in_quest() && (get_story_flag_in_bank(0, 0x5B) == 0) && (get_story_flag_in_bank(1, 0x5B) == 0) && (get_story_flag_in_bank(2, 0x5B) == 0) && (get_story_flag_in_bank(3, 0x5B) == 0)) {
         return 0;
     }
     return 1;
@@ -1016,7 +1016,7 @@ void init_from_sync_record_stub(TObjPlayer *player, PlayerSyncRecord *record) {}
 void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
     this->hp = (s16) this->hpmax;
     this->tp = (s16) this->tpmax;
-    if (this->obj_isState2_324() && !TFontSmallLobby::is_current_area_lobby() && !TObjPlayer::check_camera_mode()) {
+    if (this->obj_isState2_324() && !TFontSmallLobby::is_current_area_lobby() && !TObjPlayer::is_in_quest()) {
         deactivate_body_collision();
     }
     if (this->is_android()) {
@@ -1124,7 +1124,7 @@ void TObjPlayer::reset_motion_fields() {
     reset_pending_action();
     if (this->is_locally_controlled() && TObjPlayer::is_in_city() && !this->check_flag(0x800) && (this->test_actor_flags(0x800) || (this->get_actor_hp() <= 0))) {
         this->clear_actor_flags((u32)(0x800));
-        if (TObjPlayer::check_camera_mode()) {
+        if (TObjPlayer::is_in_quest()) {
             send_use_medical_center();
         } else {
             if (!is_multi_view()) {
@@ -4124,14 +4124,14 @@ void handle_6xA1_revive_player_v3(G_RevivePlayer_V3_BB_6xA1 *command) {
 
 
 void TObjPlayer::revive() {
-    update_rotation();
+    restore_hp_tp();
     clear_all_status_effects();
     clear_actor_flags((u32)0xE00);
     clear_state_flags(1);
 }
 
-void TObjPlayer::update_rotation() {
-    if (!TObjPlayer::check_camera_mode() && this->is_item_area_enabled_here() && !is_technique_ready() && !obj_isState3_324()) {
+void TObjPlayer::restore_hp_tp() {
+    if (!TObjPlayer::is_in_quest() && this->is_item_area_enabled_here() && !is_technique_ready() && !obj_isState3_324()) {
         set_hp_clamped((s16) ((s16) this->hpmax / 2));
         return;
     }
@@ -4530,7 +4530,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         if ((lvl = (u8)lobby_rule_settings.get_death_tech_level_up()) != 0 && (attacker_kind == FIRST_PLAYER_ID || attacker_kind == FIRST_ENEMY_ID)) {
             p->send_level_up_all_techniques(lvl);
         }
-        p->reset_pose();
+        p->resurrect();
         return;
     }
     if (TObjPlayer::is_camera_mode_active()) {
@@ -4538,7 +4538,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         return;
     }
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        if (TObjPlayer::check_camera_mode()) {
+        if (TObjPlayer::is_in_quest()) {
             if (p->get_return_destination() == 1) {
                 p->prepare_guild_return(0);
                 return;
@@ -6189,7 +6189,7 @@ TPlayerLobbyMarker *TObjPlayer::set_lobby_marker(u8 material) {
     return lobby_marker;
 }
 
-void TObjPlayer::reset_pose() { this->clear_actor_flags(0x800); update_rotation(); }
+void TObjPlayer::resurrect() { this->clear_actor_flags(0x800); restore_hp_tp(); }
 
 void TObjPlayer::restore_hp_and_tp() {
     set_hp_clamped(hpmax);
@@ -6357,7 +6357,7 @@ s32 TObjPlayer::is_camera_mode_active() {
     int result;
 
     result = 0;
-    if (TObjPlayer::check_camera_mode() && (get_game_play_mode() == 1)) {
+    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == 1)) {
         result = 1;
     }
     return (u8)((u8)result);
@@ -6367,7 +6367,7 @@ s32 TObjPlayer::is_camera_ready() {
     int result;
 
     result = 0;
-    if (TObjPlayer::check_camera_mode() && (get_game_play_mode() == 2)) {
+    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == 2)) {
         result = 1;
     }
     return (u8)((u8)result);
