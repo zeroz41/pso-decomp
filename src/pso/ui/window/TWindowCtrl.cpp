@@ -280,7 +280,7 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
         players[local_client_id] = new TWindowCtrlPlayer(this, local_client_id);
         for (i = 0; i < ARRAY_COUNT(simple_status); i++) {
             if (get_current_floor_area() != AREA_LOBBY && !is_split_screen()) {
-                simple_status[i] = (TWindowSimpleStatus *)create_party_status_window(i);
+                simple_status[i] = create_party_status_window(i);
                 simple_status[i]->suspend_update();
             }
         }
