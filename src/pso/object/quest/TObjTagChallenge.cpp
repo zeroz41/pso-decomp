@@ -8,7 +8,7 @@ void TObjTagChallenge::run_task() {
     if (has_window_task_root()) {
         TWindowCtrl::close_active_window();
         close_current_window();
-        TWindowCtrl::open_status_111();
+        TWindowCtrl::open_challenge_area_window();
         queue_destruction();
     }
 }

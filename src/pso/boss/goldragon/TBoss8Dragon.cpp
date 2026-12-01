@@ -477,7 +477,7 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     reset_hp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[0]], register_object(18));
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &boss8_dragon_movement_params;
     initialize_enemy_state(76);
     this->wall_reach = 20.0f;
@@ -642,7 +642,7 @@ void TBoss8Dragon::run_task() {
         }
         if (this->player_controlled != 0) {
             if (this->target_client_id == local_client_id) {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     if ((s16) this->hp < this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
                     }
@@ -656,7 +656,7 @@ void TBoss8Dragon::run_task() {
                 this->dispatch_action(this->mode, 8);
                 this->dispatch_action(this->mode, 0);
             } else {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     if ((s16) this->hp < this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
                     }
@@ -673,7 +673,7 @@ void TBoss8Dragon::run_task() {
                 if (state == 2) {
                     this->dispatch_action(this->mode, 2);
                 } else {
-                    if (this->test_flag30_512() && this->is_primary_sequence()) {
+                    if (this->was_hit() && this->is_primary_sequence()) {
                         if ((s16) this->hp < this->finalHpThreshold) {
                             this->hp = this->finalHpThreshold;
                         }
@@ -684,7 +684,7 @@ void TBoss8Dragon::run_task() {
                 this->dispatch_action(this->mode, 8);
                 this->dispatch_action(this->mode, 0);
             } else {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     if ((s16) this->hp < this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
                     }
@@ -1306,7 +1306,7 @@ f32 TBoss8Dragon::calc_step_value() {
 
 #pragma pop
 void TBoss8Dragon::start_rumble() {
-    start_pad_rumble_at(&this->position, 0xE0, (uaddr)this);
+    start_pad_rumble_at(&this->position, 0xE0, this);
 }
 
 void TBoss8Dragon::apply_foot_step_attack(int side) {
@@ -4658,7 +4658,7 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
     RenderFadeState *fade;
     if (!(this->position.y <= -400.0f)) {
         set_texture_list(this->texlist);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         saved_model_render_flags = model_render_flags;
         set_material_alpha_compare_reference(0);
         if (this->is_hiding_camera_target() != 0) {

@@ -31,9 +31,9 @@ u32 keyboard_pad_button_count = 12;
 
 void init_pad_slots_and_read(s32, s32, s32) {
     keyboard_control_pad_slots[0].conn = pad_slot_state_buffer;
-    keyboard_control_pad_slots[1].conn = &pad_slot_state_buffer[0x1E];
-    keyboard_control_pad_slots[2].conn = &pad_slot_state_buffer[0x3C];
-    keyboard_control_pad_slots[3].conn = &pad_slot_state_buffer[0x5A];
+    keyboard_control_pad_slots[1].conn = &pad_slot_state_buffer[30];
+    keyboard_control_pad_slots[2].conn = &pad_slot_state_buffer[60];
+    keyboard_control_pad_slots[3].conn = &pad_slot_state_buffer[90];
     PADRead(pad_status);
 }
 
@@ -153,7 +153,7 @@ void init_matrix_stack(void *buffer, s32 depth) {
     current_matrix = stack;
     matrix_stack_limit = stack + (depth - 1);
     PSMTXIdentity(identity_matrix == 0 ? *stack : identity_matrix);
-    move_data(matrix_stack_base, identity_matrix, 48);
+    move_data(matrix_stack_base, identity_matrix, sizeof(identity_matrix));
 }
 
 void init_light_globals(s32, s32) {

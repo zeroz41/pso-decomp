@@ -837,7 +837,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
       }
         break;
       case 7:
-        if (!player->is_flag_clear())
+        if (!player->is_warp_enabled())
       {
         result |= 1;
       }

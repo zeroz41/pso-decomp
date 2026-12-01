@@ -56,7 +56,7 @@ void release_entry(NetPacket *pkt);
 s32 call_entry_callback(s16 i, s16 arg);
 s16 call_handler_by_index(s16 idx, s32 handle, s32 mode, void *addr, void *pkt);
 s32 clear_table_entry_locked(s16 idx);
-void init_net_block_18A0(void);
+void term_net_thread_state(void);
 s16 invoke_socket_callback(s16 i, s32 arg);
 s16 link_does_dad(s16 i);
 s16 link_needs_resolution(s16 i);

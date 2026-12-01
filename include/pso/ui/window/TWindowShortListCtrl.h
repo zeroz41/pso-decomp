@@ -12,7 +12,7 @@ struct TWindowShortListCtrl : public TObject {
     TWindowShortListCtrl(TObject *parent, s32 client_id);
     virtual ~TWindowShortListCtrl();
     static const char *class_name;
-    void refresh_technique_rows(saddr tech_window, const NJS_POINT2 *position);
+    void refresh_technique_rows(TWindowMenu *tech_window, const NJS_POINT2 *position);
     void cycle_list_page();
     void enter_page_first_state();
     virtual void run_task();

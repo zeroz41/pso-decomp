@@ -83,7 +83,7 @@ TWindowFukidasi::~TWindowFukidasi() {
         this->clear_visible_flag();
         TWindowCtrl::release_slot((s8 *)&this->slot);
     }
-    if ((uaddr)this->name != 0U) {
+    if (this->name != NULL) {
         delete[] this->name;
         this->name = 0;
     }

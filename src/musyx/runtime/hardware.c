@@ -35,7 +35,7 @@ void snd_handle_irq(void) {
     }
     streamCorrectLoops();
     hwIRQEnterCritical();
-    salCtrlDsp((saddr)salAiGetDest());
+    salCtrlDsp((s16 *)salAiGetDest());
     hwIRQLeaveCritical();
     hwIRQEnterCritical();
     salHandleAuxProcessing();
@@ -176,8 +176,8 @@ void hwSetADSR(s32 v, void *_adsr, u8 mode) {
     dspVoice[v].changed[0] |= 0x10;
 }
 
-void hwSetVirtualSampleLoopBuffer(s32 voice, uaddr addr, u32 len) {
-    dspVoice[voice].vSampleInfo.loopBufferAddr = (void *)addr;
+void hwSetVirtualSampleLoopBuffer(s32 voice, u32 addr, u32 len) {
+    dspVoice[voice].vSampleInfo.loopBufferAddr = addr;
     dspVoice[voice].vSampleInfo.loopBufferLength = len;
 }
 
@@ -325,17 +325,17 @@ u32 hwGetPos(s32 v) {
     case 1:
     case 4:
     case 5:
-        pos = ((dspVoice[v].currentAddr - (u32)(uaddr)dspVoice[v].smp_info.addr * 2) >> 4) * 14;
+        pos = ((dspVoice[v].currentAddr - dspVoice[v].smp_info.addr * 2) >> 4) * 14;
         off = dspVoice[v].currentAddr & 0xF;
         if (off >= 2) {
             pos = pos + (off - 2);
         }
         break;
     case 3:
-        pos = dspVoice[v].currentAddr - (u32)(uaddr)dspVoice[v].smp_info.addr;
+        pos = dspVoice[v].currentAddr - dspVoice[v].smp_info.addr;
         break;
     case 2:
-        pos = dspVoice[v].currentAddr - ((u32)(uaddr)dspVoice[v].smp_info.addr >> 1);
+        pos = dspVoice[v].currentAddr - (dspVoice[v].smp_info.addr >> 1);
         break;
     }
     return pos;
@@ -362,7 +362,7 @@ void hwExitStream(u8 id) {
     aramFreeStreamBuffer(id);
 }
 
-uaddr hwGetStreamPlayBuffer(u8 hwStreamHandle) {
+u32 hwGetStreamPlayBuffer(u8 hwStreamHandle) {
     return aramGetStreamBufferAddress(hwStreamHandle, NULL);
 }
 

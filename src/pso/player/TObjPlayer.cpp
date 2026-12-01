@@ -332,7 +332,7 @@ TObjPlayer::TObjPlayer(TObject *parent, s32 slot, s32 role, TPlyCharData *record
     assign_owner_ids();
     this->setup_fresh_player_state(record);
     this->load_pending_actions(record);
-    TObjPlayer::set_com_card_window((saddr)((this->get_entity_id())));
+    TObjPlayer::set_com_card_window(this->get_entity_id());
 }
 
 TObjPlayer::TObjPlayer(TObject *parent, PlayerSyncRecord *record) : TObjChara(parent) {
@@ -441,7 +441,7 @@ void TObjPlayer::apply_motion_entry() {
 
 void TObjPlayer::update_action_animation() {
     if (!this->obj_isState2_324()) {
-        this->update_position_from_target();
+        this->send_current_position();
         return;
     }
     if (is_on_current_floor()) {
@@ -737,10 +737,10 @@ void TObjPlayer::release_area_placement() {  }
 
 s32 TObjPlayer::has_active_camera_event() {
     if (get_episode() == EPISODE_1) {
-        if (!TObjPlayer::check_camera_mode() && (get_story_flag_in_bank(0, 0xB) == 0) && (get_story_flag_in_bank(1, 0xB) == 0) && (get_story_flag_in_bank(2, 0xB) == 0) && (get_story_flag_in_bank(3, 0xB) == 0)) {
+        if (!TObjPlayer::is_in_quest() && (get_story_flag_in_bank(0, 0xB) == 0) && (get_story_flag_in_bank(1, 0xB) == 0) && (get_story_flag_in_bank(2, 0xB) == 0) && (get_story_flag_in_bank(3, 0xB) == 0)) {
             return 0;
         }
-    } else if ((get_episode() == EPISODE_2) && !TObjPlayer::check_camera_mode() && (get_story_flag_in_bank(0, 0x5B) == 0) && (get_story_flag_in_bank(1, 0x5B) == 0) && (get_story_flag_in_bank(2, 0x5B) == 0) && (get_story_flag_in_bank(3, 0x5B) == 0)) {
+    } else if ((get_episode() == EPISODE_2) && !TObjPlayer::is_in_quest() && (get_story_flag_in_bank(0, 0x5B) == 0) && (get_story_flag_in_bank(1, 0x5B) == 0) && (get_story_flag_in_bank(2, 0x5B) == 0) && (get_story_flag_in_bank(3, 0x5B) == 0)) {
         return 0;
     }
     return 1;
@@ -864,7 +864,7 @@ void TObjPlayer::update_position(PlayerSyncRecord *record) {
 
 void TObjPlayer::send_selected_spawn_position(u16 id) {
     G_SetPosition_6x3F m;
-    saddr found;
+    s32 found;
     TObjPlayerSet *o;
     found = 0;
     for (o = (TObjPlayerSet *)tl_06->m_down; o != NULL; o = (TObjPlayerSet *)o->m_next) {
@@ -1016,7 +1016,7 @@ void init_from_sync_record_stub(TObjPlayer *player, PlayerSyncRecord *record) {}
 void TObjPlayer::setup_fresh_player_state(TPlyCharData *char_data) {
     this->hp = (s16) this->hpmax;
     this->tp = (s16) this->tpmax;
-    if (this->obj_isState2_324() && !TFontSmallLobby::is_current_area_lobby() && !TObjPlayer::check_camera_mode()) {
+    if (this->obj_isState2_324() && !TFontSmallLobby::is_current_area_lobby() && !TObjPlayer::is_in_quest()) {
         deactivate_body_collision();
     }
     if (this->is_android()) {
@@ -1066,7 +1066,7 @@ void TObjPlayer::restore_state_on_area_entry() {
   obj_clear_flag30_20000(this);
   if (this->is_locally_controlled())
   {
-    if (check_flag_800000())
+    if (is_stealth_suit_active())
     {
       send_disable_stealth_suit_effect();
     }
@@ -1124,7 +1124,7 @@ void TObjPlayer::reset_motion_fields() {
     reset_pending_action();
     if (this->is_locally_controlled() && TObjPlayer::is_in_city() && !this->check_flag(0x800) && (this->test_actor_flags(0x800) || (this->get_actor_hp() <= 0))) {
         this->clear_actor_flags((u32)(0x800));
-        if (TObjPlayer::check_camera_mode()) {
+        if (TObjPlayer::is_in_quest()) {
             send_use_medical_center();
         } else {
             if (!is_multi_view()) {
@@ -1139,7 +1139,7 @@ void TObjPlayer::reset_motion_fields() {
         this->clear_state_flags(0x800);
         TWindowCtrl::enable_client_main_menu(this->get_entity_id());
         send_impose_hold(this, 15);
-        this->update_position_from_target();
+        this->send_current_position();
         send_use_medical_center();
         send_medical_center_revive_all_players();
         if (this->is_alive_and_ready()) {
@@ -1151,7 +1151,7 @@ void TObjPlayer::reset_motion_fields() {
             break;
         case 0:
             TObjPlayer::set_camera_mode(2);
-            this->send_field_state();
+            this->play_heal_effect();
             this->set_meseta(0);
             new TMedicalCenterMes(tl_05, this);
             break;
@@ -1267,7 +1267,7 @@ void TObjPlayer::render_body_pass(f32 f) {
     clear_actor_flags((u32)0x08000000);
     end_effect_render();
     select_actor_lighting(this);
-    if (check_flag_800000() && obj_isState2_324()) {
+    if (is_stealth_suit_active() && obj_isState2_324()) {
         draw(get_frame());
     } else if (!(m_flags & 0x400)) {
         model_render_flags |= 1;
@@ -1298,7 +1298,7 @@ void TObjPlayer::render() {
                 clear_actor_flags((u32)0x08000000);
                 end_effect_render();
                 select_actor_lighting(this);
-                if (check_flag_800000() && obj_isState2_324()) {
+                if (is_stealth_suit_active() && obj_isState2_324()) {
                     draw(get_frame());
                 } else if (!(m_flags & 0x400)) {
                     model_render_flags |= 1;
@@ -1952,7 +1952,7 @@ void TObjPlayer::send_unequip_held_item() {
     }
 }
 
-void TObjPlayer::use_current_item() {
+void TObjPlayer::perform_guard() {
     Vec position;
     TItem *item;
 
@@ -3674,12 +3674,12 @@ s32 TObjPlayer::get_clamped_index() {
 void TObjPlayer::init_trait_flags() {
     this->target_attribute_mask = 0;
     if (get_class_flags() & CLASS_FLAG_ANDROID) {
-        this->add_flags_2e4(4);
+        this->add_target_attributes(4);
     } else {
-        this->add_flags_2e4(1);
+        this->add_target_attributes(1);
     }
     if (get_class_flags() & CLASS_FLAG_RANGER) {
-        this->add_flags_2e4(0x20);
+        this->add_target_attributes(0x20);
     }
 }
 
@@ -3992,7 +3992,7 @@ void TObjPlayer::update_target() {
     }
     this->photon_blast_gauge.decrement_donation_state();
     if (this->can_use_action()) {
-        this->photon_blast_gauge.draw_party_label(this, current_target_id);
+        this->photon_blast_gauge.donate_to_photon_blast(this, current_target_id);
     }
 }
 
@@ -4124,14 +4124,14 @@ void handle_6xA1_revive_player_v3(G_RevivePlayer_V3_BB_6xA1 *command) {
 
 
 void TObjPlayer::revive() {
-    update_rotation();
+    restore_hp_tp();
     clear_all_status_effects();
     clear_actor_flags((u32)0xE00);
     clear_state_flags(1);
 }
 
-void TObjPlayer::update_rotation() {
-    if (!TObjPlayer::check_camera_mode() && this->is_item_area_enabled_here() && !is_technique_ready() && !obj_isState3_324()) {
+void TObjPlayer::restore_hp_tp() {
+    if (!TObjPlayer::is_in_quest() && this->is_item_area_enabled_here() && !is_technique_ready() && !obj_isState3_324()) {
         set_hp_clamped((s16) ((s16) this->hpmax / 2));
         return;
     }
@@ -4409,7 +4409,7 @@ s32 TObjPlayer::can_use_item(TItem *item) {
             }
             break;
         case 7:
-            if (!is_flag_clear()) {
+            if (!is_warp_enabled()) {
                 return 0;
             }
             break;
@@ -4483,11 +4483,11 @@ void TObjPlayer::enable_action_input() { clear_state_flags(0x400); enable_all_pa
 
 s32 TObjPlayer::is_action_input_disabled() { return check_flag(0x400); }
 
-void TObjPlayer::set_flag_4096() { this->set_state_flags(4096); }
+void TObjPlayer::disable_warp() { this->set_state_flags(4096); }
 
-void TObjPlayer::clear_flag_4096() { this->clear_state_flags(4096); }
+void TObjPlayer::enable_warp() { this->clear_state_flags(4096); }
 
-int TObjPlayer::is_flag_clear() { return check_flag(4096) == 0; }
+int TObjPlayer::is_warp_enabled() { return check_flag(4096) == 0; }
 
 s32 TObjPlayer::create_return_city_window() {
     if (this->is_locally_controlled() && (this->return_city_window == NULL) && (this->death_fade != NULL)) {
@@ -4530,7 +4530,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         if ((lvl = (u8)lobby_rule_settings.get_death_tech_level_up()) != 0 && (attacker_kind == FIRST_PLAYER_ID || attacker_kind == FIRST_ENEMY_ID)) {
             p->send_level_up_all_techniques(lvl);
         }
-        p->reset_pose();
+        p->resurrect();
         return;
     }
     if (TObjPlayer::is_camera_mode_active()) {
@@ -4538,7 +4538,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         return;
     }
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        if (TObjPlayer::check_camera_mode()) {
+        if (TObjPlayer::is_in_quest()) {
             if (p->get_return_destination() == 1) {
                 p->prepare_guild_return(0);
                 return;
@@ -4701,7 +4701,7 @@ void TObjPlayer::send_status_effect_remove(StatStatusReceipt effect) {
         pkt.send();
     }
 }
-void handle_6x0D_add_or_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command) {
+void handle_6x0D_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command) {
     G_RemoveStatusEffect_6x0D pkt;
     pkt.init();
     pkt = *(G_RemoveStatusEffect_6x0D *)command;
@@ -5130,7 +5130,7 @@ void handle_6x23_set_player_visible(G_SetPlayerVisible_6x23 *command) {
     }
 }
 
-int TObjPlayer::check_flag_40000() {
+int TObjPlayer::is_invisible() {
     return check_flag(0x40000);
 }
 
@@ -5348,9 +5348,9 @@ void TObjPlayer::start_fall_rumble() {
     }
 }
 
-void TObjPlayer::send_field_state() {
-    if (!this->is_body_collision_inactive() && !check_flag_800000()) {
-        follow_particles.check_hit_by_id_431();
+void TObjPlayer::play_heal_effect() {
+    if (!this->is_body_collision_inactive() && !is_stealth_suit_active()) {
+        follow_particles.emit_heal_effect();
     }
     this->play_sound_if_on_floor(0x42D08);
 }
@@ -5441,7 +5441,7 @@ void TObjPlayer::clear_stealth_suit_flags() {
     this->clear_player_status_flag(0, 0x08000000);
 }
 
-s32 TObjPlayer::check_flag_800000() {
+s32 TObjPlayer::is_stealth_suit_active() {
     return check_flag(0x800000);
 }
 
@@ -5582,7 +5582,7 @@ void apply_battle_rules_to_players() {
         if (q->get_forbid_scape_dolls() == 1) {
             p->inventory_objects->reduce_items_of_kind(p, 3, 9);
         }
-        p->set_flag_4096();
+        p->disable_warp();
         p->recover_full();
         p->cancel_status_effects();
         lobby_char_slot_array[i].copy_from_player(p);
@@ -5807,7 +5807,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
     if (is_technique_ready()) {
         source = attacker;
         if (source->check_value_equals(TOMineTrap::class_name) &&
-            (owner = static_cast<TOMineTrap *>(source)->get_trap_type()) != 0xFFFF) {
+            (owner = static_cast<TOMineTrap *>(source)->get_owner_entity_id()) != 0xFFFF) {
             source = find_entity_by_id(owner);
         }
         if (!static_cast<TObjCollidable *>(source)->test_actor_flags(0x10000000)) {
@@ -5934,7 +5934,7 @@ s32 TObjPlayer::check_technique_castable() {
     s32 area;
 
     if (is_technique_ready() || TObjPlayer::is_camera_mode_active() || is_boss_area()) {
-        set_flag_4096();
+        disable_warp();
         return 0;
     }
     area = get_current_floor_area();
@@ -5942,10 +5942,10 @@ s32 TObjPlayer::check_technique_castable() {
     case AREA_PIONEER2_EP1:
     case AREA_LOBBY:
     case AREA_PIONEER2_EP2:
-        set_flag_4096();
+        disable_warp();
         return 0;
     default:
-        clear_flag_4096();
+        enable_warp();
         return 1;
     }
 }
@@ -6189,7 +6189,7 @@ TPlayerLobbyMarker *TObjPlayer::set_lobby_marker(u8 material) {
     return lobby_marker;
 }
 
-void TObjPlayer::reset_pose() { this->clear_actor_flags((uaddr)((void*)0x800)); update_rotation(); }
+void TObjPlayer::resurrect() { this->clear_actor_flags(0x800); restore_hp_tp(); }
 
 void TObjPlayer::restore_hp_and_tp() {
     set_hp_clamped(hpmax);
@@ -6234,7 +6234,7 @@ void TObjPlayer::load_action_motions(u16 entity_id) {
     }
 }
 
-void TObjPlayer::update_facing_from_lock() {
+void TObjPlayer::apply_opposite_gender_motion_list() {
     if (action_provider->is_male()) {
         set_motion_list(action_provider->get_motion_list(1));
         return;
@@ -6277,7 +6277,7 @@ int TObjPlayer::get_max_level() { return 199; }
 void TObjPlayer::update_movement_effects() {
     if (is_technique_ready() && get_battle_place() == 0 && update_movement_by_screen() != 0 &&
         !test_action_mask(0x408000) && !is_body_collision_inactive() &&
-        !check_flag_800000()) {
+        !is_stealth_suit_active()) {
         follow_particles.emit_movement_effect();
     }
     if (!is_body_collision_inactive() && test_action_mask(2) && contact_surface.has_water_ground_flag()) {
@@ -6286,21 +6286,21 @@ void TObjPlayer::update_movement_effects() {
 }
 
 void TObjPlayer::apply_switch_attack() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_shifta_support();
 }
 
 void TObjPlayer::enemy_spawn_jellen_effect() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_jellen_support_effect_default();
 }
 
 void TObjPlayer::trigger_switch_attack() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_deband_support();
@@ -6308,7 +6308,7 @@ void TObjPlayer::trigger_switch_attack() {
 
 // The support-technique effects: none while the body is inactive or flag 0x800000 is set.
 void TObjPlayer::enemy_spawn_zalure_effect() {
-    if (is_body_collision_inactive() || check_flag_800000()) {
+    if (is_body_collision_inactive() || is_stealth_suit_active()) {
         return;
     }
     follow_particles.emit_zalure_support();
@@ -6357,7 +6357,7 @@ s32 TObjPlayer::is_camera_mode_active() {
     int result;
 
     result = 0;
-    if (TObjPlayer::check_camera_mode() && (get_game_play_mode() == 1)) {
+    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == 1)) {
         result = 1;
     }
     return (u8)((u8)result);
@@ -6367,7 +6367,7 @@ s32 TObjPlayer::is_camera_ready() {
     int result;
 
     result = 0;
-    if (TObjPlayer::check_camera_mode() && (get_game_play_mode() == 2)) {
+    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == 2)) {
         result = 1;
     }
     return (u8)((u8)result);

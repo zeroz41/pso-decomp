@@ -117,8 +117,8 @@ void append_swapped_u32(s32 *value) {
     if (challenge_action_buffer != NULL) {
         src = *value;
         bswap_32((u32 *)&src);
-        move_data((challenge_action_buffer + challenge_action_size), &src, 4);
-        challenge_action_size += 4;
+        move_data(challenge_action_buffer + challenge_action_size, &src, sizeof(src));
+        challenge_action_size += sizeof(src);
     }
 }
 
@@ -698,7 +698,7 @@ void load_map_set_data(s32 idx, const char *filename) {
         object_condition_count = map_set_object_id_counter;
         advance_enemy_id_counter((u16) map_set_enemy_id_counter);
         enemy_condition_count = next_enemy_set_actor_id;
-        free_data_60F0();
+        free_map_set_file();
         floor_set_flags |= 1;
     }
     copy_name("..");
@@ -893,7 +893,7 @@ s32 load_all_floor_object_sets() {
 }
 
 
-void free_data_60F0() {
+void free_map_set_file() {
     if (map_set_file_buffer != NULL) {
         safe_free(map_set_file_buffer);
         map_set_file_buffer = NULL;
@@ -919,7 +919,7 @@ void clear_map_set_data(void) {
     map_object_id_counter = 0;
     map_set_enemy_id_counter = 0;
     map_set_file_buffer_size = 0;
-    const char *name = (const char *)get_player_name_copy_buffer();
+    const char *name = get_player_name_copy_buffer();
     if (strncmp(name, "SET", 16) == 0) {
         copy_name("..");
     }
@@ -939,7 +939,7 @@ void load_set_gsl_files() {
         open_gsl_archive("gsl_set_object.gsl");
         if (load_all_floor_object_sets() == 0) {
             close_gsl_archive();
-            free_data_60F0();
+            free_map_set_file();
             floor_set_flags |= 1;
             return;
         }
@@ -947,12 +947,12 @@ void load_set_gsl_files() {
         open_gsl_archive("gsl_set_enemy.gsl");
         if (load_all_floor_enemy_sets() == 0) {
             close_gsl_archive();
-            free_data_60F0();
+            free_map_set_file();
             floor_set_flags |= 1;
             return;
         }
         close_gsl_archive();
-        free_data_60F0();
+        free_map_set_file();
         floor_set_flags |= 1;
     }
 }

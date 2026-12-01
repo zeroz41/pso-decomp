@@ -49,7 +49,7 @@ s16 AT_InitializeRTOS(void)
   s32 cnt;
   NetworkMutexSlot *first_mutex;
   s32 zero;
-  uaddr message_queue_base;
+  u8 *message_queue_base;
   NetworkAlarmSlot *alarm;
   NetworkMutexSlot *mutex;
   NetworkMutexSlot *third_mutex;
@@ -63,7 +63,7 @@ s16 AT_InitializeRTOS(void)
   };
   alarm_base = lobby_alarm_slot_table;
   /* These three tables occupy consecutive BSS ranges. Retail addresses them from the alarm table base. */
-  message_queue_base = (uaddr)alarm_base;
+  message_queue_base = (u8 *)alarm_base;
   message_queue_base = message_queue_base + MESSAGE_QUEUE_SLOTS_OFFSET;
   if ((lobby_thread_pool_base == 0) || (lobby_buffer_slots == 0))
   {
@@ -87,33 +87,33 @@ s16 AT_InitializeRTOS(void)
   /* Keep the first table address assignment in the store to preserve register allocation. */
   (first_mutex = network_mutex_slot_table)->active = 0;
   network_mutex_slot_table[0].handle = &mutex->mutex;
-  mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + sizeof(NetworkMutexSlot)));
+  mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + sizeof(NetworkMutexSlot)));
   mutex->active = 0;
-  third_mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + 2 * sizeof(NetworkMutexSlot)));
+  third_mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + 2 * sizeof(NetworkMutexSlot)));
   mutex->handle = &mutex->mutex;
   mutex = third_mutex;
-  fourth_mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + 3 * sizeof(NetworkMutexSlot)));
+  fourth_mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + 3 * sizeof(NetworkMutexSlot)));
   mutex->active = 0;
   mutex->handle = &mutex->mutex;
   mutex = fourth_mutex;
   mutex->active = 0;
   mutex->handle = &mutex->mutex;
-  mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + 4 * sizeof(NetworkMutexSlot)));
+  mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + 4 * sizeof(NetworkMutexSlot)));
   mutex->active = 0;
   mutex->handle = &mutex->mutex;
-  mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + 5 * sizeof(NetworkMutexSlot)));
+  mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + 5 * sizeof(NetworkMutexSlot)));
   mutex->active = 0;
   mutex->handle = &mutex->mutex;
-  mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + 6 * sizeof(NetworkMutexSlot)));
+  mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + 6 * sizeof(NetworkMutexSlot)));
   mutex->active = 0;
   mutex->handle = &mutex->mutex;
-  mutex = (NetworkMutexSlot *)((uaddr)alarm_base + (MUTEX_SLOTS_OFFSET + 7 * sizeof(NetworkMutexSlot)));
+  mutex = (NetworkMutexSlot *)((u8 *)alarm_base + (MUTEX_SLOTS_OFFSET + 7 * sizeof(NetworkMutexSlot)));
   mutex->active = 0;
   mutex->handle = &mutex->mutex;
   message_queue = (NetworkMessageQueueSlot *)message_queue_base;
   message_queue->active = 0;
   message_queue->handle = &message_queue->queue;
-  message_queue = (NetworkMessageQueueSlot *)((uaddr)alarm_base + (MESSAGE_QUEUE_SLOTS_OFFSET + sizeof(NetworkMessageQueueSlot)));
+  message_queue = (NetworkMessageQueueSlot *)((u8 *)alarm_base + (MESSAGE_QUEUE_SLOTS_OFFSET + sizeof(NetworkMessageQueueSlot)));
   message_queue->active = 0;
   message_queue->handle = &message_queue->queue;
   for (i = 0; i < lobby_buffer_slot_count; i++)

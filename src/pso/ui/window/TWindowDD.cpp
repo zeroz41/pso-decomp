@@ -385,7 +385,7 @@ void TWindowDD::copy_chat_entry(WordSelectMessage *body, WordSelectMessage *src)
     b = ((u32 *)src->ids)[0]; a = ((u32 *)src->ids)[1]; ((u32 *)body->ids)[0] = b; ((u32 *)body->ids)[1] = a;
     b = ((u32 *)src->ids)[2]; a = ((u32 *)src->ids)[3]; ((u32 *)body->ids)[2] = b; ((u32 *)body->ids)[3] = a;
     body->numeric_parameter = src->numeric_parameter;
-    body->unknown_a4 = src->unknown_a4;
+    body->reserved = src->reserved;
 }
 
 #pragma pop

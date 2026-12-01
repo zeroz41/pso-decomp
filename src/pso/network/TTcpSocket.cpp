@@ -238,7 +238,7 @@ int TTcpSocket::open() {
 		} else {
 			for (;;) {
 				begin_gx_frame();
-				controller_stuff();
+				update_controller_input();
 				if (short status = stat()) {
 					log(get_sock_status_name(status));
 					return -2;
@@ -324,13 +324,13 @@ int TSocket::resolve_domain(const char *domain) {
             addr_count = 1;
             cname_length = 0;
             do {
-                result = dns_get_addr(handle, &addr, &addr_count, nullptr, &cname_length, -1);
+                result = dns_get_addr(handle, &addr, &addr_count, nullptr, &cname_length, DNS_LOOKUP_POLL);
                 count++;
                 if (count > 0x1518) {
                     break;
                 }
                 begin_gx_frame();
-                controller_stuff();
+                update_controller_input();
                 if (static_cast<s8>(poll_reset_request()) != 0) {
                     break;
                 }

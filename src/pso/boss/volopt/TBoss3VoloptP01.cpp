@@ -159,7 +159,7 @@ void TBoss3VoloptP01::init_params() {
     bodies->flags &= ~1;
     charge_effect = NULL;
     glow_effect = NULL;
-    add_flags_2e4(4);
+    add_target_attributes(4);
     set_actor_flags(0x8000);
     clear_lobby_object_state();
 }
@@ -198,7 +198,7 @@ void TBoss3VoloptP01::run_task() {
     }
     if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512() && !(actorFlags & 0x04000000)) {
+    } else if (was_hit() && !(actorFlags & 0x04000000)) {
         run_hit_reaction();
     }
     if (test_actor_flags(0x4000)) {

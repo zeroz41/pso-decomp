@@ -274,7 +274,7 @@ void TWindowShortListCtrl::run_task() {
     case 10:
         player->update_cursor((s16)tech_window->get_selected_value());
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, client_id) != 0) {
-            refresh_technique_rows((saddr)tech_window, &short_list_window_pos);
+            refresh_technique_rows(tech_window, &short_list_window_pos);
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400)) {
             if (tech_window->get_selected_index() == -1) {
@@ -282,7 +282,7 @@ void TWindowShortListCtrl::run_task() {
             } else {
                 swap_card_entries(tech_window->get_selected_index(), tech_window->get_cursor_pos());
                 tech_window->reset_selection();
-                refresh_technique_rows((saddr)tech_window, &short_list_window_pos);
+                refresh_technique_rows(tech_window, &short_list_window_pos);
             }
         }
         if (tech_window->is_cancelled()) {
@@ -306,7 +306,7 @@ void TWindowShortListCtrl::run_task() {
             return;
         }
         if (TWindowSubTechnique::is_technique_available((s16)tech_window->get_selected_value(), client_id) == 0) {
-            refresh_technique_rows((saddr)tech_window, &short_list_window_pos);
+            refresh_technique_rows(tech_window, &short_list_window_pos);
             state = 9;
             return;
         }
@@ -327,23 +327,23 @@ TWindowMenu *TWindowShortListCtrl::create_window(const NJS_POINT2 *position, con
     window_menu->set_flag70_bit10();
     ((TWindowSubComCardList *)window_menu)->open_tick = 0x01000000;
     window_menu->set_flag70_bit100();
-    refresh_technique_rows((saddr)window_menu, list_position);
+    refresh_technique_rows(window_menu, list_position);
     return window_menu;
 }
 
-void TWindowShortListCtrl::refresh_technique_rows(saddr tech_window, const NJS_POINT2 *position) {
+void TWindowShortListCtrl::refresh_technique_rows(TWindowMenu *tech_window, const NJS_POINT2 *position) {
     const NJS_POINT2 *pos = position;
     s32 i;
     s16 cur;
     s16 *order = get_character_save_record(client_id)->short_list_order;
-    cur = ((TWindowMenu *)tech_window)->get_cursor_pos();
-    ((TWindowMenu *)tech_window)->reset_entries();
+    cur = tech_window->get_cursor_pos();
+    tech_window->reset_entries();
     for (i = 0; i < 19; i++) {
         TWindowSubTechnique::draw_technique_row(order[i], client_id, tech_window);
     }
-    ((TWindowMenu *)tech_window)->set_scroll_target(pos->x, pos->y);
-    (reinterpret_cast<TWindowMenu *>(tech_window))->align_menu_entry_positions();
-    ((TWindowMenu *)tech_window)->set_selected_index(cur);
+    tech_window->set_scroll_target(pos->x, pos->y);
+    tech_window->align_menu_entry_positions();
+    tech_window->set_selected_index(cur);
 }
 
 void TWindowShortListCtrl::cycle_list_page() {

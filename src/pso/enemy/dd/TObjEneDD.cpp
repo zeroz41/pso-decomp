@@ -166,7 +166,7 @@ s32 TObjEneDD::update_status_effects() {
     if (this->update_immobilizing_statuses() != 0) {
         return 4;
     }
-    if (this->test_flag30_512()) {
+    if (this->was_hit()) {
         this->run_hit_reaction();
         return 2;
     }
@@ -824,13 +824,13 @@ void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
-void TObjEneDD::set_state_flag_1() { add_flags_2e4(1); }
+void TObjEneDD::add_native_attribute() { add_target_attributes(1); }
 
-void TObjEneDD::set_state_flag_2() { add_flags_2e4(2); }
+void TObjEneDD::add_altered_beast_attribute() { add_target_attributes(2); }
 
-void TObjEneDD::set_state_flag_4() { add_flags_2e4(4); }
+void TObjEneDD::add_machine_attribute() { add_target_attributes(4); }
 
-void TObjEneDD::set_state_8() { add_flags_2e4(8); }
+void TObjEneDD::add_dark_attribute() { add_target_attributes(8); }
 
 void TObjEneDD::set_invulnerable() {
     s32 i;
@@ -954,7 +954,7 @@ void TObjEneDD::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
     TObjEnemy::draw_ground_shadow(scale, forceDraw);
 }
 
-void TObjEneDD::clear_global_flag_400() { model_render_flags = (model_render_flags & 0xfffffbff); }
+void TObjEneDD::enable_model_depth_write() { model_render_flags = (model_render_flags & 0xfffffbff); }
 
 void TObjEneDD::render_minimap_dot() {
     if (!(this->actorFlags & 0x40800)) {

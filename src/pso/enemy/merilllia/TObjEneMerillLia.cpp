@@ -169,7 +169,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     set_actor_flags(0x40000);
     corpse_offset_y = 0.0f;
     far_move_speed = merill_lia_behavior_params[subtype]->far_move_speed;

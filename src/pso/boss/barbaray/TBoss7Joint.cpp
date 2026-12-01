@@ -113,7 +113,7 @@ void TBoss7Joint::run_hit_reaction() {
         }
     }
     hp = (s16)hpmax;
-    static_cast<TBoss7DeRolLeC *>(m_up)->set_flag_800();
+    static_cast<TBoss7DeRolLeC *>(m_up)->mark_hit_received();
     clear_attack_receipts();
 }
 
@@ -145,7 +145,7 @@ s32 TBoss7Joint::init_params() {
     reset_hp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
     hp = 20000;
     hpmax = 20000;
-    set_state_flag_2();
+    add_altered_beast_attribute();
     movementParameters = &boss7_joint_params;
     referenceHp = hpmax;
     wall_reach = 3.0f;

@@ -43,7 +43,7 @@ struct BmlResource;
 extern BmlResource *dimedian_resource_ptr;                  // the Dimedian BML (TLobby::load_dimedian_resources)
 extern SampledMotionPoints *dimedian_attack_left_trail;  // left attack trail samples
 extern SampledMotionPoints *dimedian_attack_right_trail; // right attack trail samples
-extern saddr dimedian_resource_handles[];
+extern s16 *dimedian_resource_handles[];  // each variant's chunk polygon list, scrolled for its UV animation
 extern s32 dimedian_last_draw_tick[];
 
 // Copies position into object's TObjBase position.

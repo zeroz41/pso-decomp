@@ -53,7 +53,7 @@ public:
     void set_flag_start_effect();
     void clear_state7_flag();
     void set_invuln_flags();
-    void clear_flag_04000000();
+    void clear_invuln_flags();
     s32 undo_large_move(); // back to prev_position after an xz step over 50
     f32 get_float_parameter(s32);
     s32 get_int_parameter(s32);

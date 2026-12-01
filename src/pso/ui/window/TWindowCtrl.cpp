@@ -280,13 +280,13 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
         players[local_client_id] = new TWindowCtrlPlayer(this, local_client_id);
         for (i = 0; i < ARRAY_COUNT(simple_status); i++) {
             if (get_current_floor_area() != AREA_LOBBY && !is_split_screen()) {
-                simple_status[i] = (TWindowSimpleStatus *)create_party_status_window(i);
+                simple_status[i] = create_party_status_window(i);
                 simple_status[i]->suspend_update();
             }
         }
     }
     if (TObjPlayer::get_player_count() == 1) {
-        TWindowCtrl::open_status_112();
+        TWindowCtrl::open_battle_area_window();
     }
 }
 
@@ -1177,7 +1177,7 @@ void TWindowCtrl::close_active_window() {
 
 
 
-void TWindowCtrl::open_status_112() {
+void TWindowCtrl::open_battle_area_window() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
         instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(274));
     }
@@ -1185,7 +1185,7 @@ void TWindowCtrl::open_status_112() {
 
 
 
-void TWindowCtrl::open_status_111() {
+void TWindowCtrl::open_challenge_area_window() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
         instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(273));
     }

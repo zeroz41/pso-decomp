@@ -171,7 +171,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     phase = 0;
     particle_timer = 0;
     clear_hit_targets();
-    add_flags_2e4(2);
+    add_target_attributes(2);
     set_actor_flags(0x04040000);
     fade.reset_obstruction_fade();
     fading_in = 1;

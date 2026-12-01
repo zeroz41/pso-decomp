@@ -672,7 +672,7 @@ s32 dataGetSample(s16 sid, SAMPLE_INFO *newsmp) {
             if (result->ref_cnt != 0xFFFF) {
                 sheader = &result->header;
                 newsmp->info = sheader->info;
-                newsmp->addr = (void *)result->addr;
+                newsmp->addr = result->addr;
                 newsmp->offset = 0;
                 newsmp->loop = sheader->loopOffset;
                 newsmp->length = sheader->length & 0xffffff;
@@ -696,16 +696,16 @@ s32 curvecmp(void *key, void *entry) {
     return ((SynthDataTab *)key)->id - ((SynthDataTab *)entry)->id;
 }
 
-saddr dataGetCurve(s16 cid) {
+void *dataGetCurve(s16 cid) {
     static SynthDataTab key;
     static SynthDataTab *result;
 
     key.id = cid;
     if ((result = (SynthDataTab *)sndBSearch(&key, dataCurveTab, dataCurveNum, sizeof(SynthDataTab), curvecmp)) !=
         NULL) {
-        return (saddr)result->data;
+        return result->data;
     }
-    return 0;
+    return NULL;
 }
 
 SynthKeymap *dataGetKeymap(u16 cid) {
@@ -779,7 +779,7 @@ void dataInit(u32 smpBase, u32 smpLength) {
     dataLayerNum = 0;
     dataFXGroupNum = 0;
     dataMacTotal = 0;
-    for (i = 0; i < 0x200; i++) {
+    for (i = 0; i < 512; i++) {
         dataMacMainTab[i].num = 0;
         dataMacMainTab[i].subTabIndex = 0;
     }

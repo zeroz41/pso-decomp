@@ -44,7 +44,7 @@ void TObjEneRe7BeruraPunch::render() {
 
     if (this->state != 0) {
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         if (this->state == 2) {
             this->fade.set_flags_and_apply_damage_color();
             if (this->defer_render() != 0) {

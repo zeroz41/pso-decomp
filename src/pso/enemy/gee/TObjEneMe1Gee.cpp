@@ -228,7 +228,7 @@ void TObjEneMe1Gee::init_state() {
     set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     this->reset_hp(gee_boss_stat_handle_table[this->kind], gee_shared_handler_b_table[this->kind], gee_object_handle_table[this->kind]);
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &me1_gee_init_params;
     this->initialize_enemy_state(54);
     this->wall_reach = 10.0f;
@@ -1766,7 +1766,7 @@ void TObjEneMe1Gee::render() {
         this->update_secondary_light();
         set_texture_list(this->texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         this->apply_model_color();
         push_matrix();
@@ -1850,7 +1850,7 @@ void TObjEneMe1Gee::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         draw_chunk_object(this->model);
         pop_matrix();
         end_effect_render();

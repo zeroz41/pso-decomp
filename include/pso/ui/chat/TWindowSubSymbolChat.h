@@ -45,7 +45,7 @@ struct TWindowSubSymbolChat : public TObject {
     TWindowCallBack *close_callback;
     static s32 compute_total_height();
     static s32 calc_remaining_slots();
-    static unsigned char get_global_4e54();
+    static unsigned char get_pending_symbol_chat_count();
     static s32 count_instance_empty_slots();
     static s32 update_layout();
     static void update_symbol_chat_result(s32 index);

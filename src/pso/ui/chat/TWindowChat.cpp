@@ -275,7 +275,7 @@ void TWindowChat::handle_chat_input() {
   u8 mode;
   ControllerInputContext *context;
   TObjPlayer *player;
-  player = get_player_by_client_id((saddr)local_client_id);
+  player = get_player_by_client_id(local_client_id);
   if (player != 0)
   {
     if (flags & 2)

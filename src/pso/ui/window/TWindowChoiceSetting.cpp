@@ -27,7 +27,7 @@ const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 #pragma fp_contract on
 void TWindowChoiceSetting::update_scroll_tween() {
     f32 target;
-    uaddr steps;
+    u32 steps;
     TWindowLayoutRect *row;
 
     if (this->choice_flags & 1) {

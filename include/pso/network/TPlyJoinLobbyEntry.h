@@ -33,7 +33,7 @@ void update_state_with_location(void);
 void lobby_init_hook(void);
 void render_idle_timeout(void);
 void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet);
-void init_6x72_resume_packet(G_DoneLoadingIntoGame_6x72 *packet);
+void init_6x72_resume_packet(G_ResumeGame_6x72 *packet);
 TPlyDispConfig *copy_disp_config(TPlyDispConfig *dst, TPlyDispConfig *src);
 TPlyDispConfigSmth *copy_disp_config_palette(TPlyDispConfigSmth *dst, TPlyDispConfigSmth *src);
 void copy_gc_tag(gc_tag *dst, gc_tag *src);
@@ -51,7 +51,7 @@ void bswap_and_send_extended_subcommand(void *p, u32 size);
 void bswap_extended_subcommand_header(extended_game_command_header *header);
 void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt);
 void handle_6x71_unblock_game_join(void);
-void handle_6x72_done_loading_into_game(void);
+void handle_6x72_resume_game(void);
 void send_6x6F_quest_flags(s32 client_id);
 
 extern char lobby_ship_name[40];

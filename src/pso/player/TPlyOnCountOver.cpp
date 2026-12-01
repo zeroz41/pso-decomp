@@ -251,7 +251,7 @@ void handle_6x87_shrink_player(const PlayerShrinkPacket* input) {
     packet.byte_swap();
     if (validate_6x87_shrink_player(&packet)) {
         TObjPlayer* player = get_player_by_client_id(packet.header.client_id);
-        if (player && TObjPlayer::check_camera_mode())
+        if (player && TObjPlayer::is_in_quest())
             player->scale_state.shrink(packet.scalar);
     }
 }
@@ -278,7 +278,7 @@ void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
     bswap_g_client_id_header(&packet.header);
     if (validate_6x88_restore_shrunken_player(&packet.header)) {
         TObjPlayer* player = get_player_by_client_id(packet.header.client_id);
-        if (player && TObjPlayer::check_camera_mode())
+        if (player && TObjPlayer::is_in_quest())
             player->scale_state.clear_shrink_flag();
     }
 }
@@ -646,7 +646,7 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->check_flag_40000() && player->check_flag_400000() && player->is_on_current_floor()) {
+            if (player->is_inactive() && !player->is_invisible() && player->check_flag_400000() && player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {
                         player->render_material_state.fade_color.a = 1.0f;
@@ -741,7 +741,7 @@ TPlyOnCountOver::~TPlyOnCountOver() {}
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
 
 void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
-s32 TObjPlayer::check_flag_400000() { return check_flag((saddr)((void*)0x400000)); }
+s32 TObjPlayer::check_flag_400000() { return check_flag(0x400000); }
 void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
 s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
 PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {

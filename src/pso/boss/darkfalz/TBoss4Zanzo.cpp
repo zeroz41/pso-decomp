@@ -141,7 +141,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     s32 v;
 
     m_name = boss4_type2_class_name;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     clear_lobby_object_state();

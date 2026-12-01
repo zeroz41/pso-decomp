@@ -143,7 +143,7 @@ void update_card_find(s32 card_channel) {
                     OSTicksToCalendarTime(stat.time * (__OSBusClock / 4), &ct);
                     sprintf(date, "%4d/%02d/%02d %02d:%02d:%02d", ct.year, ct.mon + 1, ct.mday, ct.hour, ct.min, ct.sec);
                     if (strcmp(stat.fileName, load_request_slots[card_channel].name) == 0 &&
-                        memcmp(stat.gameName, game_name, 4) == 0 && memcmp(stat.company, company, 2) == 0) {
+                        memcmp(stat.gameName, game_name, sizeof(stat.gameName)) == 0 && memcmp(stat.company, company, sizeof(stat.company)) == 0) {
                         found = 1;
                         break;
                     }

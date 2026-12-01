@@ -28,8 +28,8 @@ struct PlayerHandParticles : PlayerHandParticlesBase {
     void emit_photon_blast_feedback(u16 target_id);
     void emit_heavy_attack_particles(u16 target_id);
     // Spawns effect id on the entity target_id; returns the particle (0 if none).
-    TParticleCtrl *check_hit_by_id(u16 target_id, s32 id);
-    TParticleCtrl *check_hit_by_id_431(u16 target_id);
+    TParticleCtrl *emit_effect_on_entity(u16 target_id, s32 id);
+    TParticleCtrl *emit_heal_effect(u16 target_id);
     TParticleCtrl *emit_deband_support_effect(u16 target_id);
     TParticleCtrl *emit_zalure_support_effect(u16 target_id);
     TParticleCtrl *emit_grass_footstep_particle(const Vec *position);
@@ -56,7 +56,7 @@ struct PlayerFollowParticles {
     TParticleCtrl *emit_movement_effect();
     void emit_idle_water_effect();
     void emit_photon_blast_feedback();
-    void check_hit_by_id_431();
+    void emit_heal_effect();
     void request_heavy_attack_particles();
     TParticleCtrl *emit_deband_support();
     TParticleCtrl *emit_zalure_support();

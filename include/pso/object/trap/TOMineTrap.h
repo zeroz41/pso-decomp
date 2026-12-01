@@ -18,14 +18,14 @@ struct TOMineTrap : public TOMine {
     virtual void spawn_disp_objects();
     virtual void set_armed();
     virtual void spawn_blast_particle();
-    // The client id of the player that placed it (NO_ENTITY_ID for none); get_trap_type reads it.
-    void set_trap_type(u16 type);
+    // The entity id of the player that placed it: a client id, or NO_ENTITY_ID for none.
+    void set_owner_entity_id(u16 owner_id);
     virtual const char *get_name();
     virtual void run_task();
     u8 _pad37C[0x2];
     u16 trap_number;
     s32 owner_message_state;
-    u16 get_trap_type();
+    u16 get_owner_entity_id();
     // Names inferred: the mode, the trap number 6x80 packets match, the instance flag set_instance writes.
     s16 get_mode();
     u16 get_trap_number();

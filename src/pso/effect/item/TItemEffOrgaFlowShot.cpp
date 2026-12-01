@@ -77,7 +77,7 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossAct
             TBoss6Type2::grid_to_world_pos(p[0], p[1], &v[i]);
             n++;
         }
-        TBoss6Mag::set_path_points_by_index(boss, v, n);
+        TBoss6Mag::set_mine_targets_by_index(boss, v, n);
     }
     for (j = 0; j < ARRAY_COUNT(command->actions); j++) {
         if (command->actions[j] >= 0 && j >= 7 && j <= 38) {

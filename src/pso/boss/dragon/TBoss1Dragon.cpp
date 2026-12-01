@@ -681,7 +681,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     this->reset_hp(boss1_dragon_base_params[boss1_dragon_base_stat_indices[0]], boss1_dragon_part_hp_stats[boss1_dragon_attack_stat_indices[0]], boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[0]]);
-    this->set_state_flag_1();
+    this->add_native_attribute();
     this->movementParameters = &boss1_dragon_init_params;
     this->initialize_enemy_state(44);
     this->wall_reach = 20.0f;
@@ -869,7 +869,7 @@ void TBoss1Dragon::run_task() {
         }
         if ((s32) this->player_controlled != 0) {
             if ((s32) this->target_client_id == (s32) local_client_id) {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     ;
                     if ((s16) this->hp < (s16) this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
@@ -884,7 +884,7 @@ void TBoss1Dragon::run_task() {
                 this->dispatch_action(this->mode, 8);
                 this->dispatch_action(this->mode, 0);
             } else {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     ;
                     if ((s16) this->hp < (s16) this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
@@ -902,7 +902,7 @@ void TBoss1Dragon::run_task() {
                 if (state == 2) {
                     this->dispatch_action(this->mode, 2);
                 } else {
-                    if (this->test_flag30_512() && this->is_primary_sequence()) {
+                    if (this->was_hit() && this->is_primary_sequence()) {
                         ;
                         if ((s16) this->hp < (s16) this->finalHpThreshold) {
                             this->hp = this->finalHpThreshold;
@@ -914,7 +914,7 @@ void TBoss1Dragon::run_task() {
                 this->dispatch_action(this->mode, 8);
                 this->dispatch_action(this->mode, 0);
             } else {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     ;
                     if ((s16) this->hp < (s16) this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
@@ -1608,7 +1608,7 @@ void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
 
 #pragma pop
 void TBoss1Dragon::start_rumble() {
-    start_pad_rumble_at(&this->position, 0xE0, (uaddr)this);
+    start_pad_rumble_at(&this->position, 0xE0, this);
 }
 
 void TBoss1Dragon::apply_foot_step_attack(int side) {
@@ -5080,7 +5080,7 @@ void TBoss1Dragon::render() {
             pop_matrix();
         }
         set_texture_list(this->texlist);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         saved_model_render_flags = model_render_flags;
         set_material_alpha_compare_reference(0);
         state = this->mode;

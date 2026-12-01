@@ -183,7 +183,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     mine_chase_count = 0;
     fragment_cooldown = 0;
     set_param(25);
-    add_flags_2e4(4);
+    add_target_attributes(4);
     update_prev_position();
     initialize_enemy_photon_effect(this);
     actorFlags |= 0x40000;
@@ -373,7 +373,7 @@ void TObjEneGyaranzo::render() {
     RenderFadeState *fade;
     s32 draw_shadow;
     if (!(actorFlags & 0x02000000)) {
-        saddr camera = 0;
+        s32 camera = 0;
         if (is_split_screen()) {
             camera = TCameraCtrl::get_camera_mode();
         }

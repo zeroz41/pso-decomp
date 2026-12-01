@@ -223,7 +223,7 @@ u32 sndAuxCallbackPrepareChorus(SND_AUX_CHORUS *chorus) {
         lastLeft = chorus->work.lastLeft[0];
         lastRight = chorus->work.lastRight[0];
         lastSur = chorus->work.lastSur[0];
-        for (i = 0; i < 0x140; i += 1) {
+        for (i = 0; i < 320; i += 1) {
             *lastLeft++ = 0;
             *lastRight++ = 0;
             *lastSur++ = 0;

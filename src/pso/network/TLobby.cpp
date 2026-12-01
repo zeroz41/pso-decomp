@@ -2279,7 +2279,7 @@ void construct_lobby_players(LobbyPlayerEntry *records, s32 count, int self_id, 
 }
 void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp) {
     LobbyPlayerEntry e;
-    G_DoneLoadingIntoGame_6x72 pkt;
+    G_ResumeGame_6x72 pkt;
     TObjPlayer *p;
     TPacket *n;
     TObjPlayer *plr;
@@ -2357,7 +2357,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
 }
 
-void handle_6x72_done_loading_into_game(void) {
+void handle_6x72_resume_game(void) {
     if (TLobby::current_dialog_window != NULL) {
         TLobby::current_dialog_window->close();
         TLobby::current_dialog_window = NULL;
@@ -2733,9 +2733,9 @@ void TLobby::send_packet_60(void *packet) {
     bswap_client_id_header((G_ClientIDHeader *)packet);
     send_subcommand(packet);
 }
-void init_6x72_resume_packet(G_DoneLoadingIntoGame_6x72 *packet) {
+void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
     packet->header.subcommand = 0x72;
-    packet->header.size = sizeof(G_DoneLoadingIntoGame_6x72) / 4;
+    packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
 }
 TPlyJoinLobbyEntry *TLobby::copy_member_record(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src) {
     __memcpy(&dst->tag, &src->tag, sizeof(dst->tag));
@@ -2760,8 +2760,8 @@ TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
 }
 
 TPlyDispConfig *copy_disp_config(TPlyDispConfig *dst, TPlyDispConfig *src) {
-    copy_disp_config_palette(&dst->m_smth, &src->m_smth);
-    copy_disp_config_palette(&dst->m_smth1, &src->m_smth1);
+    copy_disp_config_palette(&dst->m_primary_palette, &src->m_primary_palette);
+    copy_disp_config_palette(&dst->m_secondary_palette, &src->m_secondary_palette);
     return dst;
 }
 
@@ -2824,7 +2824,7 @@ void PlayerTelepipe::bswap() {
     bswap_32((u32 *)&state.pos.y);
     bswap_32((u32 *)&state.pos.z);
     bswap_32(&state.angle_y);
-    bswap_32((u32 *)&flags.bits);
+    bswap_32((u32 *)&travel_owner.bits);
 }
 
 void PlayerPkState::bswap() {
@@ -2870,8 +2870,8 @@ TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
 
 
 TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
-    m_smth.copy(&src->m_smth);
-    m_smth1.copy(&src->m_smth1);
+    m_primary_palette.copy(&src->m_primary_palette);
+    m_secondary_palette.copy(&src->m_secondary_palette);
     return this;
 }
 TPlyDispConfigSmth *TPlyDispConfigSmth::copy(TPlyDispConfigSmth *src) {

@@ -20,6 +20,9 @@ public:
 LAYOUT_ASSERT(TEffIndirect_size, sizeof(TEffIndirect) == 0x20);
 
 // One row of indinfo.dat: how a kind warps its indirect texture every frame.
+// indinfo.dat holds this many recipes.
+enum indirect_recipe_count { INDIRECT_RECIPE_COUNT = 64 };
+
 struct TEffIndirectRecipe {
     u8 mode;  // 0 scroll, 1 wave, 2 wave that keeps the 0xFF texels
     s8 horizontal_amplitude;

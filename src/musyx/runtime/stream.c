@@ -89,7 +89,7 @@ void streamHandle(void) {
         switch (si->state) {
         case 1:
             newsmp.info = si->frq | 0x40000000;
-            newsmp.addr = (void *)hwGetStreamPlayBuffer(si->hwStreamHandle);
+            newsmp.addr = hwGetStreamPlayBuffer(si->hwStreamHandle);
             newsmp.offset = 0;
             newsmp.length = si->size;
             newsmp.loop = 0;

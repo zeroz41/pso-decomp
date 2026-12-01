@@ -100,7 +100,7 @@ void TBoss2Mine::init(s32 variant) {
     this->reset_hp(register_boss(boss2_mine_params[variant]),
                    dispatch_shared_handler_b(boss2_mine_attack_params[variant]),
                    register_object(boss2_mine_resist_params[variant]));
-    this->set_state_flag_2();
+    this->add_altered_beast_attribute();
     this->movementParameters = &boss2_mine_movement[variant];
     this->wall_reach = 3.0f;
     this->set_intangible();
@@ -367,7 +367,7 @@ void TBoss2Mine::render() {
     }
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     toggle_particle_effect();
     set_node_offsets();
     push_matrix();

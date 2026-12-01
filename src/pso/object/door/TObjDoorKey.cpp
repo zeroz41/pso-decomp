@@ -256,8 +256,7 @@ void TObjDoorKey::free_key() {
 }
 
 void TObjDoorKey::load_resources() {
-    saddr r = (saddr)new BmlResource(5, &door_key_resource_descriptor, 0, 0, NULL);
-    door_key_resource_handle = (BmlResource *)r;
+    door_key_resource_handle = new BmlResource(5, &door_key_resource_descriptor, 0, 0, NULL);
     door_key_texture_handle = LoadPvmFileTls("fe_obj_switch.gvm");
     door_key_ginja_model_table[0] = get_bml_model(door_key_resource_handle, 1);
     door_key_ginja_model_table[1] = get_bml_model(door_key_resource_handle, 2);

@@ -189,7 +189,6 @@ NJS_ARGB *MaterialColorFade::get_color() {
 }
 
 void TObjEneRe4Sorcerer::load_resources() {
-    uaddr r;
     re4_sorcerer_zero_vector.x = 0.0f;
     re4_sorcerer_zero_vector.y = 0.0f;
     re4_sorcerer_zero_vector.z = 0.0f;
@@ -257,7 +256,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
-    set_state_8();
+    add_dark_attribute();
     movementParameters = &re4_sorcerer_init_params;
     initialize_enemy_state(31);
     wall_reach = 15.0f;
@@ -1336,7 +1335,7 @@ void TObjEneRe4Sorcerer::render() {
         update_secondary_light();
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         re4_sorcerer_uv_scroll_buffer->scroll_uvs(strip_scroll, 0);
         model_render_flags |= 0x20000;
         set_texture_scroll(0.0f, texture_scroll);

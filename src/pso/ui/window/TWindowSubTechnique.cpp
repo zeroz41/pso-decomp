@@ -104,20 +104,21 @@ s32 TWindowSubTechnique::lookup_technique(s32 technique, s32 client) {
     return player->can_use_palette_action(3, technique);
 }
 // The technique id reaches the name lookup and the three menu entries as a short (CodeWarrior: the original
-// declares those callees with a short id).
+// declares those callees with a short id). The gray entry's short-id view takes the window as an address so it
+// stays apart from the int-id add_gray_text_entry in TWindowSubComCard.h.
 #ifdef __MWERKS__
 extern "C" {
-s32 add_text_entry__11TWindowMenuFPCclll(saddr, const char *, s32, s16, s32);
-s32 add_text_entry__11TWindowMenuFPCcll(saddr, const char *, s32, s16);
+s32 add_text_entry__11TWindowMenuFPCclll(TWindowMenu *, const char *, s32, s16, s32);
+s32 add_text_entry__11TWindowMenuFPCcll(TWindowMenu *, const char *, s32, s16);
 const char *get_technique_name(s16);
 
-void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
+void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, TWindowMenu *list) {
     const char *technique_name;
     void add_gray_text_entry(saddr, const char *, s32, s16);
 
     technique_name = get_technique_name(id);
     if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
-        add_gray_text_entry(list, technique_name, 6, id);
+        add_gray_text_entry((saddr)list, technique_name, 6, id);
         return;
     }
     if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
@@ -128,38 +129,37 @@ void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
 }
 }
 #else
-void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, saddr list) {
-    TWindowMenu *menu = (TWindowMenu *)list;
+void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, TWindowMenu *list) {
     s16 technique = id;
     const char *technique_name;
 
     technique_name = get_technique_name(technique);
     if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
-        add_gray_text_entry(menu, technique_name, 6, technique);
+        add_gray_text_entry(list, technique_name, 6, technique);
         return;
     }
     if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
-        menu->add_text_entry(technique_name, 0x16, technique, 0xFFFD3901);
+        list->add_text_entry(technique_name, 0x16, technique, 0xFFFD3901);
         return;
     }
-    menu->add_text_entry(technique_name, 6, technique);
+    list->add_text_entry(technique_name, 6, technique);
 }
 #endif
 #pragma fp_contract on
 
-void TWindowSubTechnique::rebuildTechniqueList(saddr list, s32 category) {
+void TWindowSubTechnique::rebuildTechniqueList(TWindowMenu *list, s32 category) {
     s16 selected;
     const s16 *entry;
     entry = technique_menu_category_lists[category];
-    selected = ((TWindowMenu *)list)->get_cursor_pos();
-    ((TWindowMenu *)list)->reset_entries();
+    selected = list->get_cursor_pos();
+    list->reset_entries();
     while (*entry != TECHNIQUE_NONE) {
         TWindowSubTechnique::draw_technique_row(*entry, playerIndex, list);
         ++entry;
     }
-    ((TWindowMenu *)list)->update_layout_height(179.0f);
-    (reinterpret_cast<TWindowMenu *>(list))->align_menu_entry_positions();
-    ((TWindowMenu *)list)->set_selected_index(selected);
+    list->update_layout_height(179.0f);
+    list->align_menu_entry_positions();
+    list->set_selected_index(selected);
 }
 
 TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
@@ -250,7 +250,7 @@ void TWindowSubTechnique::run_task() {
     case 2: {
         s32 r = category_changed();
         if (r == 1 || TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
-            rebuildTechniqueList((saddr)technique_menu, (s32)(category_menu->get_selected_value()));
+            rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
             if (r != 0) {
                 technique_menu->set_selected_index(0);
             }
@@ -275,7 +275,7 @@ void TWindowSubTechnique::run_task() {
     case 4:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
-            rebuildTechniqueList((saddr)technique_menu, (s32)(category_menu->get_selected_value()));
+            rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
         }
         update_selected_help((s16)technique_menu->get_selected_value());
         if (technique_menu->is_cancelled()) {
@@ -291,7 +291,7 @@ void TWindowSubTechnique::run_task() {
             test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            rebuildTechniqueList((saddr)technique_menu, (s32)(category_menu->get_selected_value()));
+            rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
             state = 1;
         } else if (player->try_equip_item((s16)technique_menu->get_selected_value()) != 0) {
             state = 1;

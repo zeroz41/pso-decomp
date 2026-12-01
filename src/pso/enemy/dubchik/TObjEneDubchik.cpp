@@ -185,7 +185,7 @@ void TObjEneDubchik::set_invuln_flags() {
     set_actor_flags(0x04000000U);
 }
 
-void TObjEneDubchik::clear_flag_04000000() {
+void TObjEneDubchik::clear_invuln_flags() {
     bodies->flags &= 0xF5FFFFFF;
     clear_actor_flags(0x04000000U);
 }
@@ -236,7 +236,7 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     update_prev_position();
     initialize_enemy_photon_effect(this);
-    add_flags_2e4(4);
+    add_target_attributes(4);
     attack_count = 0;
     chase_distance = 0.0f;
     if (variant != 0) {
@@ -641,7 +641,7 @@ void TObjEneDubchik::update_knockback() {
     case 3:
         advance_animation();
         if (frame >= 25.0f) {
-            clear_flag_04000000();
+            clear_invuln_flags();
         }
         if (action_flags != 8) {
             state = -1;
@@ -654,7 +654,7 @@ void TObjEneDubchik::update_knockback() {
         }
         break;
     case -1:
-        clear_flag_04000000();
+        clear_invuln_flags();
         clear_actor_flags(0x200);
         behavior_flags &= ~1;
         referenceHp = hp;
@@ -769,7 +769,7 @@ void TObjEneDubchik::update_fall_apart() {
     case 4:
         advance_animation();
         if (!test_actor_flags(0x800) && frame >= 25.0f) {
-            clear_flag_04000000();
+            clear_invuln_flags();
         }
         if (action_flags != 8) {
             clear_actor_flags(0xA00);
@@ -777,7 +777,7 @@ void TObjEneDubchik::update_fall_apart() {
             clear_harmful_statuses();
             behavior_flags &= ~1;
             update_if_active(1);
-            clear_flag_04000000();
+            clear_invuln_flags();
         }
         break;
     case -1:

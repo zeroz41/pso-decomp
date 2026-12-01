@@ -96,7 +96,7 @@ void begin_window_sweep_draw(s32 texture);
 void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context);
 void end_window_sweep_draw(s32 texture);
 void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context);
-bool is_balloon_overlapping(u8 *balloon, u8 *position, u8 *size);
+s32 is_balloon_overlapping(const TWindowFukidasi *balloon, const f32 *position, const f32 *size);
 void update_window_scanline(void);
 void update_com_card();
 

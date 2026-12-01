@@ -75,13 +75,13 @@ void mark_unequippable_items(TWindowSubEquipKind *window) {
     s16 i;
     u8 *item;
     ItemListRow *e;
-    uaddr t;
+    TItem *t;
     item = (u8 *)get_player_by_client_id(window->client_index);
     if (item != NULL) {
         for (i = 0; i < window->entry_capacity; i++) {
             e = static_cast<ItemListRow *>(window->get_array_entry(i));
             if (e != NULL && e->is_flag_4_set() && !e->is_flag80_set()) {
-                if ((t = (uaddr)find_item_by_id(e->get_item())) != 0 && ((TItem *)t)->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
+                if ((t = find_item_by_id(e->get_item())) != NULL && t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
                     e->flags |= 0x80;
                 }
             }

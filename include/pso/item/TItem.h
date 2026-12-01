@@ -211,6 +211,7 @@ extern NJS_ARGB item_box_primary_colors[6];
 extern NJS_ARGB item_box_secondary_colors[6];
 
 // The item registry: every live item, sorted by id.
+enum item_registry_capacity { ITEM_REGISTRY_CAPACITY = 1024 };
 extern int item_registry_count;
 extern TItem **item_registry_sorted_entries;
 

@@ -130,11 +130,11 @@ void *TObjBoss2Tunnel::create() {
 
 void TObjBoss2Tunnel::free_state() {}
 
-void TObjBoss2Tunnel::set_global_flag_400() {
+void TObjBoss2Tunnel::request_fog_on() {
     TObjBoss2Tunnel::global_flags |= 0x400;
 }
 
-void TObjBoss2Tunnel::set_global_flag_800() {
+void TObjBoss2Tunnel::request_fog_restore() {
     TObjBoss2Tunnel::global_flags |= 0x800;
 }
 
@@ -148,7 +148,7 @@ void TObjBoss2Tunnel::start_sway_positive_x() {
     TObjBoss2Tunnel::global_flags &= ~0x1000;
 }
 
-void TObjBoss2Tunnel::clear_global_flag_3000() {
+void TObjBoss2Tunnel::stop_sway() {
     TObjBoss2Tunnel::global_flags &= 0xFFFFCFFF;
 }
 
@@ -156,11 +156,11 @@ s32 TObjBoss2Tunnel::is_active() {
     return TObjBoss2Tunnel::global_flags & 1;
 }
 
-void TObjBoss2Tunnel::set_global_flag_100() {
+void TObjBoss2Tunnel::request_scroll_start() {
     TObjBoss2Tunnel::global_flags |= 0x100;
 }
 
-void TObjBoss2Tunnel::set_global_flag_200() {
+void TObjBoss2Tunnel::request_brake() {
     TObjBoss2Tunnel::global_flags |= 0x200;
 }
 
@@ -265,11 +265,11 @@ s32 TObjBoss2Tunnel::is_swaying() {
     s32 right;
     s32 left;
     right = is_swaying_positive_x();
-    left = is_flag_set();
+    left = is_swaying_negative_x();
     return left | right;
 }
 
-s32 TObjBoss2Tunnel::is_flag_set() {
+s32 TObjBoss2Tunnel::is_swaying_negative_x() {
     return (TObjBoss2Tunnel::global_flags >> 12U) & 1;
 }
 
@@ -323,7 +323,7 @@ void TObjBoss2Tunnel::run_task() {
     switch (sway_state) {
     case 0:
         if (is_swaying()) {
-            if (is_flag_set()) {
+            if (is_swaying_negative_x()) {
                 sway_dir = -1.0f;
             } else {
                 sway_dir = 1.0f;
@@ -362,7 +362,7 @@ void TObjBoss2Tunnel::run_task() {
     }
     switch (state) {
     case 0:
-        TObjBoss2Tunnel::set_global_flag_100();
+        TObjBoss2Tunnel::request_scroll_start();
         if (TObjBoss2Tunnel::global_flags & 0x100) {
             TObjBoss2Tunnel::global_flags &= ~0x100;
             state = 1;

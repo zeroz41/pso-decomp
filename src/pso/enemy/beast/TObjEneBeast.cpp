@@ -189,7 +189,7 @@ void TObjEneBeast::beast_update_appear() {
 }
 void TObjEneBeast::render() {
     s32 drawMode;
-    saddr fade;
+    s32 fade;
     s32 cam;
     s32 doDraw;
 
@@ -434,7 +434,7 @@ TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneB
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_flags_2e4(1);
+    add_target_attributes(1);
     set_actor_flags(0x40000);
     corpse_offset_y = 0.0f;
     attack_trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);

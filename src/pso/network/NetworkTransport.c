@@ -15,7 +15,7 @@
 #include "pso/network/NetworkRuntime.h"
 #include "pso/network/NetStack.h"
 
-/* The CHAP and PAP buffers init_net_buffer_table and init_net_block_620_params hand out (PppAuthState, PppPapState). */
+/* The CHAP and PAP buffers init_net_buffer_table and init_pap_config hand out (PppAuthState, PppPapState). */
 typedef struct PppAuthBuffers {
     u8 chap_message[256];
     u8 chap_response[256];
@@ -138,7 +138,7 @@ void term_pap_config(void *cfg) {
 
 }
 
-void init_net_block_620_params(PppPapState *pap) {
+void init_pap_config(PppPapState *pap) {
     pap->peer_id = ppp_auth_buffers.pap_peer_id;
     pap->password = ppp_auth_buffers.pap_password;
     pap->message = ppp_auth_buffers.pap_message;

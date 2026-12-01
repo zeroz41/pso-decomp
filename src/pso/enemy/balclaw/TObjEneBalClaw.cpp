@@ -190,7 +190,7 @@ TObjEneBalClaw::~TObjEneBalClaw() {
 
 TObjEneBalClaw::TObjEneBalClaw(TObject *parent) : TObjEnemyCustom(parent) {
     m_name = balclaw_class_name;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     actorFlags |= 0x40000;
     wobble_angle = 0;
     wobble_offset = 0.0f;

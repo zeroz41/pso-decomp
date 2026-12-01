@@ -214,7 +214,7 @@ void TBoss3VoloptP02::init_params() {
     volopt_p02_id = entity_id;
     heal_emitter = NULL;
     emitter = NULL;
-    add_flags_2e4(4);
+    add_target_attributes(4);
     if (part_params[6] > 0) {
         for (i = 0; i < ARRAY_COUNT(part_hp); i++) {
             part_hp[i] = part_params[6 + i];
@@ -328,7 +328,7 @@ void TBoss3VoloptP02::run_task() {
     if (check_demo_mode() != 1) {
         if (is_actor_dead()) {
             run_death_reaction();
-        } else if (test_flag30_512()) {
+        } else if (was_hit()) {
             if (TBoss3Volopt::is_v2_mode()) {
                 distribute_part_damage();
                 actorFlags &= ~0x200;
@@ -1506,10 +1506,10 @@ void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message 
     }
 }
 
-void TBoss3VoloptP02::apply_hit_reaction(f32 delay) {
+void TBoss3VoloptP02::start_ring_attack(f32 extra_radius) {
     if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 12)) {
         check_and_notify();
-        ring_radius = 55.0f + delay;
+        ring_radius = 55.0f + extra_radius;
         behavior_flags &= ~1;
         this->update_if_active(12);
     }
@@ -1726,10 +1726,10 @@ void TBoss3VoloptP02::distribute_part_damage() {
     referenceHp = hp;
 }
 
-void TBoss3VoloptP02::set_flag_08000000() {
+void TBoss3VoloptP02::exclude_from_lock_on() {
     set_indexed_flags(0, 0x08000000);
 }
 
-void TBoss3VoloptP02::clear_flag_08000000() {
+void TBoss3VoloptP02::include_in_lock_on() {
     clear_player_status_flag(0, 0x08000000);
 }

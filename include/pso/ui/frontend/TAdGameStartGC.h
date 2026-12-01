@@ -5,7 +5,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdGameStartSubGC.h"
 
-struct G_Unknown_6x92;
+struct G_SetEndingHexLineParam_6x92;
 class TAdGameStartShadowGC;
 class TAdGameStartBackGC;
 class TAdGameStartLineGC;
@@ -25,9 +25,9 @@ public:
     void create_effects();
     s32 is_active();
 
-    static void bswap_6x92(G_Unknown_6x92 *cmd);
-    static void send_6x92(G_Unknown_6x92 *cmd);
-    static void init_6x92(G_Unknown_6x92 *p);
+    static void bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd);
+    static void send_6x92(G_SetEndingHexLineParam_6x92 *cmd);
+    static void init_6x92(G_SetEndingHexLineParam_6x92 *p);
 
     GameStartLetterLayout m_letters[8];
     s32 m_frame;

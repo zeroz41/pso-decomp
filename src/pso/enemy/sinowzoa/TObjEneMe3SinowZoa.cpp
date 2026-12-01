@@ -274,7 +274,7 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     set_animation((this->requested_action));
     kind = this->kind_index;
     reset_hp(me3_sinow_zoa_base_params_by_variant[kind], me3_sinow_zoa_attack_params_by_variant[kind], me3_sinow_zoa_resistance_params_by_variant[kind]);
-    this->set_state_flag_4();
+    this->add_machine_attribute();
     movementParameters = &TObjEneMe3SinowZoa_init_params;
     this->wall_reach = 10.0f;
     enemy_init_acquire_period(30);
@@ -1707,7 +1707,7 @@ void TObjEneMe3SinowZoa::render() {
         copy_argb(&saved_model_draw_color, &model_material_color);
         if (!(this->floor_flags & 0x4000)) {
             this->update_player_state_default();
-            TObjEneDD::clear_global_flag_400();
+            TObjEneDD::enable_model_depth_write();
         }
         toggle_particle_effect();
         set_texture_list(this->texlist);
@@ -1780,7 +1780,7 @@ s32 TObjEneMe3SinowZoa::render_model_if_visible() {
 }
 
 void TObjEneMe3SinowZoa::render_demo() {
-    uaddr save[3];
+    GinjaTextureState *save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;
@@ -1813,10 +1813,10 @@ void TObjEneMe3SinowZoa::render_demo() {
             NJS_TEXNAME *parts = texlist->textures;
             s32 i;
             for (i = 0; i < 3; i++) {
-                save[i] = parts[i].texaddr;
+                save[i] = parts[i].texture;
             }
             for (i = 0; i < 3; i++) {
-                parts[i].texaddr = parts[i + 3].texaddr;
+                parts[i].texture = parts[i + 3].texture;
             }
         }
         push_matrix();
@@ -1860,7 +1860,7 @@ void TObjEneMe3SinowZoa::render_demo() {
             s32 i;
             NJS_TEXNAME *parts = texlist->textures;
             for (i = 0; i < 3; i++) {
-                parts[i].texaddr = save[i];
+                parts[i].texture = save[i];
             }
         }
         end_effect_render();

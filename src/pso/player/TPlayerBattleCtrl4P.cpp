@@ -974,7 +974,7 @@ void TPlayerBattleCtrl4P::update_players() {
     do {
         player = get_player_by_client_id(i);
         if ((player != NULL) && (player->actorFlags & 0x800)) {
-            player->reset_pose();
+            player->resurrect();
         }
         i += 1;
     } while (i < 4);

@@ -59,11 +59,11 @@ static BmlResource *volopt_hiraisin_resources;
 static NJS_OBJECT *volopt_hiraisin_spin_node;
 static TBreakUpMdlData *volopt_hiraisin_breakup_model;
 
-void TBoss3VoloptHiraisin::clear_flag_08000000() {
+void TBoss3VoloptHiraisin::include_in_lock_on() {
     clear_player_status_flag(0, 0x08000000);
 }
 
-void TBoss3VoloptHiraisin::set_flag_08000000() {
+void TBoss3VoloptHiraisin::exclude_from_lock_on() {
     set_indexed_flags(0, 0x08000000);
 }
 
@@ -246,7 +246,7 @@ void TBoss3VoloptHiraisin::run_task() {
         if (mode != 5) {
             if (is_actor_dead()) {
                 run_death_reaction();
-            } else if (test_flag30_512()) {
+            } else if (was_hit()) {
                 run_hit_reaction();
             }
         }
@@ -318,7 +318,7 @@ void TBoss3VoloptHiraisin::init_params() {
     register_by_id();
     load_params_from_table(16);
     start_appear();
-    add_flags_2e4(4);
+    add_target_attributes(4);
     set_actor_flags(0x8000);
     clear_lobby_object_state();
 }

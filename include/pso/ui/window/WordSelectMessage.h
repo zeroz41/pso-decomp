@@ -10,7 +10,7 @@ struct WordSelectMessage {
     s16 type;
     s16 ids[8];
     s32 numeric_parameter;
-    s32 unknown_a4;
+    s32 reserved; // zeroed by init, copied and byte-swapped, never read
 
     void init();
     void reset_numeric_parameter();
@@ -32,7 +32,7 @@ LAYOUT_ASSERT(WordSelectMessage_size, sizeof(WordSelectMessage) == 0x1C);
 struct G_WordSelect_6x74 {
     u8 subcommand;
     u8 size;
-    u16 client_id;
+    u16 client_id; // bswap_message swaps only the message, so this travels big-endian
     WordSelectMessage message;
 
     void init_header();

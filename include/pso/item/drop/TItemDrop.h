@@ -118,7 +118,7 @@ struct TItemDrop : public TObject {
     void apply_item_data(TItemData *item);
     void apply_drop_restrictions(TItemData *item);
     void clear_item_if_player_picked_up(TItemData *item);
-    s8 get_bool_from_1d6ddc();
+    s8 get_max_tech_level();
 
     // create_load_unload_set(item_drop_load_unload_table).
     LoadUnloadSet *load_unload_set;

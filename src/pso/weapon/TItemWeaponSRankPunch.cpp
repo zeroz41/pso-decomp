@@ -44,7 +44,7 @@ void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start,
 }
 
 void TItemShootSRankPunch::render() {
-    if (is_owner_alive() && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
+    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
         push_matrix();
         set_texlist(texture_list);
         post_translate_matrix(&m_pos.x);

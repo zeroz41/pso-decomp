@@ -6,6 +6,10 @@
 
 struct CharacterSlotQuad { f32 left, top, right, bottom, u0, v0, u1, v1; };
 struct CharacterSlotPosition { f32 x, y; };
+struct NJS_TEXLIST;
+// The slot texture's file name and texture list, one entry per language.
+struct ChrSelSlotNames { const char *v[5]; };
+struct ChrSelSlotTexlists { NJS_TEXLIST *v[5]; };
 class TAdChrSelSlotGC : public TObject {
 public:
     static const char *name;

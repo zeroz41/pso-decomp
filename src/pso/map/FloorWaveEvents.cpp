@@ -402,8 +402,8 @@ void invoke_command(u8 opcode) {
 s32 read_be_u32(void) {
     u32 value;
 
-    memcpy(&value, (wave_event_stream_base + wave_event_stream_cursor), 4);
-    wave_event_stream_cursor += 4;
+    memcpy(&value, wave_event_stream_base + wave_event_stream_cursor, sizeof(value));
+    wave_event_stream_cursor += sizeof(value);
     bswap_32(&value);
     return value;
 }
@@ -411,8 +411,8 @@ s32 read_be_u32(void) {
 u16 read_stream_u16(void) {
     u16 value;
 
-    memcpy(&value, wave_event_stream_base + wave_event_stream_cursor, 2);
-    wave_event_stream_cursor += 2;
+    memcpy(&value, wave_event_stream_base + wave_event_stream_cursor, sizeof(value));
+    wave_event_stream_cursor += sizeof(value);
     bswap_16(&value);
     return value;
 }

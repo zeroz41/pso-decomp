@@ -233,7 +233,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     reset_hp(bm9_mericarol_phase_hp_table[ph], bm9_mericarol_phase_attack_table[ph], bm9_mericarol_phase_resist_table[ph]);
     trails[0] = TAttackTraceStrip::create(0xA0303030, mericarol_phase_effect_colors[ph]);
     trails[1] = TAttackTraceStrip::create(0xA0303030, mericarol_phase_effect_colors[ph]);
-    add_flags_2e4(0x12);
+    add_target_attributes(0x12);
     movementParameters = &mericarol_movement_params;
     switch (get_phase()) {
     case 0:
@@ -1222,7 +1222,7 @@ void TObjEneBm9Mericarol::render() {
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     set_alpha_ref_override(0);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     translate_matrix(0, 0.0f, draw_offset_y, 0.0f);
     mericarol_node_counter = 0;
     toggle_particle_effect();
@@ -1300,7 +1300,7 @@ void TObjEneBm9Mericarol::draw_color_variant() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         set_alpha_ref_override(0);
         draw_chunk_object(model);

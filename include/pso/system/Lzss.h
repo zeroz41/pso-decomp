@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-// The big-endian header in front of an LZSS-coded stream: the decoded and the coded size.
+// The little-endian header in front of an LZSS-coded stream: the decoded and the coded size.
+// encode byte-swaps it after writing it and decode byte-swaps it before reading it.
 struct LzssHeader {
     u32 size;
     u32 coded_size;

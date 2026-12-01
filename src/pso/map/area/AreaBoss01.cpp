@@ -67,7 +67,7 @@ s32 init_dragon_area_scene(void) {
     }
     init_map_lights(&l);
     TLobby::create_tasks();
-    forward_floor_2CB44();
+    create_boss1_floor();
     play_area_music("dragon.adx");
     return 1;
 }

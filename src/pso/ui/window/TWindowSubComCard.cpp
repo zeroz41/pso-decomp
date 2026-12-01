@@ -332,7 +332,7 @@ void TWindowSubComCard::run_task() {
             this->shown_message = -1;
         }
         if (this->card_list == NULL) {
-            this->card_list = TWindowSubComCard::send_cmd_133();
+            this->card_list = TWindowSubComCard::open_all_cards_list();
         }
         if (this->com_card_window == NULL) {
             this->selected_card = this->card_list->get_selected_value();
@@ -486,7 +486,7 @@ void TWindowSubComCard::run_task() {
             this->com_card_menu = 0U;
         }
         if (this->card_list == NULL) {
-            this->card_list = TWindowSubComCard::send_cmd_133();
+            this->card_list = TWindowSubComCard::open_all_cards_list();
         }
         if (this->com_card_window == NULL) {
             this->selected_card = this->card_list->get_selected_value();
@@ -920,7 +920,7 @@ void TWindowSubComCard::run_task() {
             this->com_card_menu = 0U;
         }
         if (this->card_list == NULL) {
-            this->card_list = TWindowSubComCard::send_cmd_133();
+            this->card_list = TWindowSubComCard::open_all_cards_list();
         }
         if (this->com_card_window == NULL) {
             this->selected_card = this->card_list->get_selected_value();
@@ -1573,7 +1573,7 @@ void TWindowSubComCard::send_find_user_for_selected_card() {
     const GuildCardSlot *slot = TWindowSubComCard::get_card_entry(card_list->get_selected_value());
     TLobby::send_find_user_self_tag(slot->get_card_id());
 }
-TWindowSubComCardList *TWindowSubComCard::send_cmd_133() { return create_all_cards_list(get_window_layout_position(133)); }
+TWindowSubComCardList *TWindowSubComCard::open_all_cards_list() { return create_all_cards_list(get_window_layout_position(133)); }
 TWindowSubComCardList *TWindowSubComCard::init_layout() {
     GuildCardEntry *cards;
 

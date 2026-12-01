@@ -82,7 +82,7 @@ void TObjCollidable::set_shadow_flag() { this->m_flags |= 0x400; }
 
 void TObjCollidable::clear_shadow_flag() { this->m_flags &= 0xfffffbff; }
 
-int TObjEnemy::apply_player_54a00() { return unregister_object_by_id(); }
+int TObjEnemy::unregister_object() { return unregister_object_by_id(); }
 
 s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
     if (index > ENEMY_STATE_RECORD_COUNT - 1) {
@@ -116,7 +116,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
 
 TObjEnemy::~TObjEnemy() {
     u16 entity_id;
-    this->apply_player_54a00();
+    this->unregister_object();
     if (this->set_entry != NULL) {
         entity_id = this->entity_id;
         if ((entity_id >= 0x1000U) && (entity_id < 0x4000U)) {
@@ -148,7 +148,7 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
         bound_stats_for_hp = stat_block;
         this->hpmax = (s16) (bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
         this->hp = (s16) this->hpmax;
-        if (obj_testFlag_2E4(4U)) {
+        if (has_target_attribute(4U)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -204,7 +204,7 @@ TObjEnemy* TObjEnemy::groupRoot() {
 }
 
 s32 TObjEnemy::has_group() {
-    return reinterpret_cast<saddr>(groupRoot()) ? 1 : 0;
+    return groupRoot() != NULL ? 1 : 0;
 }
 
 s32 TObjEneBeastBase::countChildren() {
@@ -790,7 +790,7 @@ void TObjControl::run_task() {
             }
             enemy->resume_update();
         }
-        if (enemy->test_flag30_512()) {
+        if (enemy->was_hit()) {
             enemy->run_hit_reaction();
             return;
         }

@@ -64,7 +64,7 @@ s32 has_broadband_adapter(void);
 
 struct LoadNetworkInfoIds { s32 v[2]; };
 
-struct LoadNetworkInfoBuf { s32 hdr; char name[0xA0]; s8 x[0x270 - 0xA4]; };
+struct LoadNetworkInfoBuf { s32 hdr; char name[160]; s8 x[0x270 - 0xA4]; };
 
 s32 is_tone_dialing();
 

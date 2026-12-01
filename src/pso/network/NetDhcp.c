@@ -771,7 +771,7 @@ s32 find_dhcp_option(u8 *p, u8 tag, u8 **out) {
     u8 t;
     u8 len;
     p += 4;
-    while ((s32)((uaddr)base - (uaddr)p) < 1236) {
+    while (base - p < 1236) {
         t = *p++;
         if (t == 0) {
             continue;

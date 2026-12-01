@@ -209,9 +209,9 @@ void inpResetMidiCtrl(u8 midi, u8 midiSet, u32 coldReset) {
         dst = fx_ctrl[midi];
     }
     if (coldReset != 0) {
-        memcpy(dst, src, 0x86);
+        memcpy(dst, src, sizeof(fx_ctrl[0]));
     } else {
-        for (i = 0; i < 0x86; i++) {
+        for (i = 0; i < 134; i++) {
             if (src[i] != 0xFF) {
                 dst[i] = src[i];
             }

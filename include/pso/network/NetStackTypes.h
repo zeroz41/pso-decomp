@@ -47,7 +47,7 @@ typedef struct PppAuthState {
 } PppAuthState;
 LAYOUT_ASSERT(PppAuthState_size_check, sizeof(PppAuthState) == 0x40);
 
-/* pap_state: the PAP buffers and settings (Ppp.c), set by init_net_block_620_params. */
+/* pap_state: the PAP buffers and settings (Ppp.c), set by init_pap_config. */
 typedef struct PppPapState {
     u8 *peer_id;                /* the peer id received */
     u8 *password;               /* 0x04: the password received */
@@ -57,7 +57,7 @@ typedef struct PppPapState {
     s16 message_size;           /* 0x10 */
     u8 max_request_attempts;                     /* 0x12 .. 0x14: as PppAuthState.max_request_attempts .. timeout_secs */
     u8 max_peer_attempts;
-    s16 timeout_secs;
+    u16 timeout_secs;
     u8 pad16[2];
 } PppPapState;
 LAYOUT_ASSERT(PppPapState_size_check, sizeof(PppPapState) == 0x18);

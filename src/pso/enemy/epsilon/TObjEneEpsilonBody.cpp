@@ -117,7 +117,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(epsilon_body_boss_stat_handle, epsilon_body_shared_handler_b, epsilon_body_registered_object_handle);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &epsilon_body_movement_params;
     wall_reach = 10.0f;
     enemy_init_acquire_period(30);
@@ -1007,7 +1007,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     post_translate_matrix(&position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     if (flags & 2) {
         set_chunk_model_node_callback(TObjEneEpsilonBody::record_camera_angle_samples);
     }
@@ -1291,7 +1291,7 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
 s32 TObjEneEpsilonBody::is_orbit_paused() { return 0; }
 s32 TObjEneEpsilonBody::test_flag_20() { return ((u32)flags >> 5) & 1; }
 
-s32 TObjEneEpsilonBody::test_flag_800() { return ((u32)flags >> 11) & 1; }
+s32 TObjEneEpsilonBody::is_being_destroyed() { return ((u32)flags >> 11) & 1; }
 
 s16 TObjEneEpsilonBody::get_table_value_by_index() {
     s16 i = this->color_index;

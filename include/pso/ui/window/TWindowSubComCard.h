@@ -127,7 +127,7 @@ struct TWindowSubComCard : public TObject {
     TWindowMessage *create();
     // Asks the server where the selected card's owner is.
     void send_find_user_for_selected_card();
-    static TWindowSubComCardList *send_cmd_133();
+    static TWindowSubComCardList *open_all_cards_list();
     static TWindowSubComCardList *init_layout();
     const char *get_message_10(s32 index);
 };

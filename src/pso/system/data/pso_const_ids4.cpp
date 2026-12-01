@@ -10,8 +10,8 @@ void assign_photon_blast_palette_slot(TPlyDispConfig *palettes, s32 slot) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(ids); i++) {
         id = ids[i];
-        if (palettes->m_smth1.get_tag_mode(1, id) == 0) {
-            palettes->m_smth1.set_tag(1, id, 5, slot);
+        if (palettes->m_secondary_palette.get_tag_mode(1, id) == 0) {
+            palettes->m_secondary_palette.set_tag(1, id, 5, slot);
             return;
         }
     }
@@ -22,7 +22,7 @@ void assign_default_photon_blast_palette_slots(TPlyDispConfig *palettes) {
     s32 i;
     i = 0;
     do {
-        palettes->m_smth1.set_tag_mode(1, tbl[i], 0);
+        palettes->m_secondary_palette.set_tag_mode(1, tbl[i], 0);
         i++;
     } while (i < ARRAY_COUNT(tbl));
 }

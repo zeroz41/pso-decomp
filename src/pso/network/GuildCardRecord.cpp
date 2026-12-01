@@ -63,11 +63,11 @@ void load_selected_guild_card_record(ChoiceSearchResult *src) {
   cursor = parse_csv_token(cursor, selected_guild_card_record.block_name);
   cursor = parse_csv_token(cursor, selected_guild_card_record.block_name);
   parse_csv_token(cursor, selected_guild_card_record.team_name);
-  copy_guild_card_f4c(&selected_guild_card_record.recv_port, &src->reconnect);
+  copy_recv_port(&selected_guild_card_record.recv_port, &src->reconnect);
   selected_guild_card_record.ext = src->extension;
 }
 
-void copy_guild_card_f4c(void *dst, void *src) {
+void copy_recv_port(void *dst, void *src) {
     *(s32 *)((s8 *)dst + 0) = (s32) *(s32 *)((s8 *)src + 0);
     *(s32 *)((s8 *)dst + 4) = (s32) *(s32 *)((s8 *)src + 4);
     *(s16 *)((s8 *)dst + 8) = (s16) *(s16 *)((s8 *)src + 8);
@@ -152,7 +152,7 @@ char *build_text_from_comma_list(char *list) {
 void jump_to_guild_card_owner(GuildCardRecord *entry) {
     if (TLobby::protocol_instance != NULL) {
         // The copy is bounded by the card's ship_name field, not by lobby_ship_name (40 bytes).
-        memset(lobby_ship_name, 0, 17);
+        memset(lobby_ship_name, 0, sizeof(entry->ship_name));
         strncpy(lobby_ship_name, entry->ship_name, sizeof(entry->ship_name) - 1);
         lobby_ship_name[sizeof(entry->ship_name) - 1] = 0;
         TLobby::protocol_instance->seq_jump(entry->recv_port, entry->ext);
@@ -168,7 +168,7 @@ void init_player_entry(GuildCardRecord *entry, TUserAns *response) {
     serial_no = guild_card_next_serial;
     guild_card_next_serial = serial_no + 1;
     entry->serial = serial_no;
-    copy_guild_card_f4c(&entry->recv_port, &response->recv_port);
+    copy_recv_port(&entry->recv_port, &response->recv_port);
     entry->ext = response->extension;
     GuildCardSlot *card = TWindowSubComCard::find_card_by_id(entry->get_id());
     if (card == NULL) {

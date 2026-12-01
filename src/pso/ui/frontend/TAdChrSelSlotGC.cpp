@@ -174,13 +174,11 @@ void free_chr_sel_slot_texture() {
         chr_sel_slot_texlist_current = NULL;
     }
 }
-struct ByteBlock_14 { saddr v[5]; };
-
 void load_chr_sel_slot_texture() {
     update_menu_cursor();
-    ByteBlock_14 a = *(const ByteBlock_14 *)chr_sel_slot_resource_name_table;
-    ByteBlock_14 b = *(const ByteBlock_14 *)chr_sel_slot_texlist_table;
-    NJS_TEXLIST *list = (NJS_TEXLIST *)b.v[current_language];
+    ChrSelSlotNames names = *(const ChrSelSlotNames *)chr_sel_slot_resource_name_table;
+    ChrSelSlotTexlists lists = *(const ChrSelSlotTexlists *)chr_sel_slot_texlist_table;
+    NJS_TEXLIST *list = lists.v[current_language];
     chr_sel_slot_texlist_current = list;
-    load_streamed_prs_texture((const char *)a.v[current_language], list);
+    load_streamed_prs_texture(names.v[current_language], list);
 }

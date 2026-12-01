@@ -260,7 +260,7 @@ void TObjLuker::transfer_to_town() {
       }
       if (flag != 0)
       {
-        p->telepipe.flags.set_bits(owner_id);
+        p->telepipe.travel_owner.set_bits(owner_id);
         send_6x21_inter_level_warp(p, floor_transition_state.get_next_floor());
         p->set_room((s16) self->telepipe.state.room_id);
       }
@@ -268,7 +268,7 @@ void TObjLuker::transfer_to_town() {
   }
   if (local != 0)
   {
-    local->telepipe.flags.set_bits(owner_id);
+    local->telepipe.travel_owner.set_bits(owner_id);
     if (get_player_by_client_id(owner_id) != 0)
     {
       local->set_room((s16) self->telepipe.state.room_id);

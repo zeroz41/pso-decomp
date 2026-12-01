@@ -335,7 +335,7 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 act
     if (is_inactive()) {
         player = get_player_by_client_id(get_target_id());
         if (player != NULL) {
-            color_index = TMainCursor::check_visible(&player->action_palettes.m_smth, player, type, action);
+            color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, type, action);
             if (color_index != -1) {
                 set_texture_list(&shared_effect_texture_list);
                 y = body->radius;
@@ -1051,7 +1051,7 @@ void TMainCursor::refresh_target_marker() {
         queue_destruction();
         return;
     }
-    color_index = TMainCursor::check_visible(&player->action_palettes.m_smth, player, get_palette_mode(), (u8) this->get_palette_slot());
+    color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(), (u8) this->get_palette_slot());
     if (color_index == -1) {
         queue_destruction();
         return;
@@ -1173,7 +1173,7 @@ void TMainCursor::validate_target() {
         return;
     }
     if (get_target_palette_mode(&target.palette_tag) != 1) {
-        if (TMainCursor::check_visible(&t->action_palettes.m_smth, t, get_target_palette_mode(&target.palette_tag),
+        if (TMainCursor::check_visible(&t->action_palettes.m_primary_palette, t, get_target_palette_mode(&target.palette_tag),
                                             get_target_palette_slot(&target.palette_tag)) == -1) {
             t->lock_on_cursor->selection.target.set_entity_id(NO_ENTITY_ID);
             this->mark_target_invalid();
@@ -1243,11 +1243,11 @@ void TMainCursor::validate_target() {
 #pragma pop
 
 s32 TMainCursor::is_unpickable_item_target() {
-    saddr entity;
+    TObjCollidable *entity;
     TObjPlayer *player;
 
-    entity = (saddr)find_entity_by_id(target.get_entity_id());
-    if ((entity != 0) && ((u32) (((TObjCollidable *)entity)->test_actor_flags(0x80000000) + 0x80000000) == 0U) && ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
+    entity = find_entity_by_id(target.get_entity_id());
+    if ((entity != NULL) && ((u32) (entity->test_actor_flags(0x80000000) + 0x80000000) == 0U) && ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }
     return 0;

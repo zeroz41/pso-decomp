@@ -86,11 +86,11 @@ s16 ppp_set_dial_string(NetSession *cfg) {
 s32 ppp_term(void) {
     stop_network_thread();
     init_net_state_a();
-    init_net_block_620();
+    term_pap_state();
     ppp_term_hook();
     reset_boot_state();
     ppp_link_term();
-    init_net_block_18A0();
+    term_net_thread_state();
     init_net_state_c();
     return 0;
 }
@@ -108,7 +108,7 @@ s16 ppp_init(void) {
     }
     init_modem_session_config();
     ppp_init_hook();
-    init_net_block_620_secondary();
+    init_pap_state();
     init_net_state_b();
     NetMemset(&net_session, 0, sizeof(net_session));
     p = &net_session;

@@ -180,7 +180,7 @@ void TMedicalCenterSequence::exec_heal() {
     if (player->is_alive_and_ready()) {
         player->refill_traps();
     }
-    player->send_field_state();
+    player->play_heal_effect();
     player->try_spend_actor_meseta(10);
     display_shop_message(34, 1);
     set_state(10);

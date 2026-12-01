@@ -229,7 +229,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     register_by_id();
     set_param(78);
     id = static_cast<s8>(params->variant) % 4;
-    add_flags_2e4(TBoss6Type2::initial_actor_flag_masks[id]);
+    add_target_attributes(TBoss6Type2::initial_actor_flag_masks[id]);
     target_mode = id;
     variant = target_state = boss6_type2_variant_id_table[(static_cast<s8>(params->variant) >> 2) % 4];
     init_segment_range();
@@ -280,7 +280,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     capture_boss6_player_snapshots();
     cache_fish_params();
     init_collected_entries();
-    set_fields_554();
+    set_feet_grounded();
     clear_particle_emitters();
     spawn_particle_slot(0);
     spawn_particle_slot(1);
@@ -689,7 +689,7 @@ void TBoss6Type2::get_push_points(Vec *first, Vec *second) {
     VecCopy(second, &node_positions[3]);
 }
 
-void TBoss6Type2::copy_pos_620(Vec *out) {
+void TBoss6Type2::get_flow_soul_origin(Vec *out) {
     VecCopy(out, &node_positions[11]);
 }
 
@@ -2146,7 +2146,7 @@ void TBoss6Type2::restore_effect_values() {
     }
 }
 
-void TBoss6Type2::set_fields_554() { foot_grounded[0] = 1; foot_grounded[1] = 1; }
+void TBoss6Type2::set_feet_grounded() { foot_grounded[0] = 1; foot_grounded[1] = 1; }
 
 #pragma push
 #pragma opt_common_subs off

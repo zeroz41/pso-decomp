@@ -12,6 +12,7 @@
 #include "pso/ui/Language.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/WindowDrawContext.h"
+#include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <string.h>
@@ -19,8 +20,6 @@
 #pragma readonly_strings on
 
 extern "C" {
-u8 get_small_font_glyph_width(u8);
-s32 get_small_font_glyph_id(u8);
 
 void WindowTextEntry::reveal_all() {
     reveal_pos = 900000.0f;
@@ -106,7 +105,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
                 p++;
             }
             if (small) {
-                w = get_small_font_glyph_width(get_small_font_glyph_id(c));
+                w = get_small_font_glyph_width(get_small_font_glyph_id((u8)c));
             } else {
                 w = get_font_char_advance(((u16 (*)(s32))map_char_to_font_code)(c));
             }
@@ -138,7 +137,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
 #pragma push
 #pragma opt_common_subs off
 void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
-    saddr num;
+    s32 num;
     u16 old_flags;
     if (entry->text != NULL) {
         old_flags = entry->flags;
@@ -147,7 +146,7 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
             delete[] entry->text;
         }
     }
-    if ((str != 0U) && (flags & 0x20)) {
+    if ((str != NULL) && (flags & 0x20)) {
         num = bounded_strlen(str, 1024);
         entry->text = new char[num + 1];
         strncpy(entry->text, str, num);

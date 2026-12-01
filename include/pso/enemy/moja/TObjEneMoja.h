@@ -12,7 +12,7 @@ extern BmlResource *moja_bml_resource;
 struct TObjEneMoja : public TObjEnemy {
     TObjEneMoja(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneMoja();
-    void clamp_stat_354();
+    void set_appearance_from_param();
     static void load_resources();
     virtual s32 update_action_hold_status();
     virtual s32 update_movement_status();

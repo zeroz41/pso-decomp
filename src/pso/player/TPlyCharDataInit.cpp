@@ -26,6 +26,6 @@ void TPlyCharData::clear_technique_levels() {
     }
 }
 
-void TPlyDispConfig::init() { m_smth.init(); m_smth1.init(); }
+void TPlyDispConfig::init() { m_primary_palette.init(); m_secondary_palette.init(); }
 
 }

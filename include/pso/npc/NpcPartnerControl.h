@@ -65,7 +65,7 @@ void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 n
 void create_default_companion(u16 leader, s32 appearance, Vec *pos, s32 heading);
 void create_companion(u16 leader, u16 slot, s32 appearance, Vec *pos, s32 heading);
 void send_npc_control_create(u16 controller_id, u16 npc_client_id, s32 npc_type, Vec *pos, s32 heading);
-void send_npc_stop_6x69(s32 controller_id);
+void send_npc_stop_6x69(s32 npc_client_id);
 void send_npc_control_6x69(s32 controller_id);
 
 void apply_to_battle_player_slot(u16 client, s16 photon_blast);

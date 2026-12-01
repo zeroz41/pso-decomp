@@ -319,7 +319,7 @@ void TObjEneMe3StelthReal::init_common() {
     set_animation(requested_action);
     v = variant_index;
     reset_hp(me3_stelth_base_params_by_variant[v], me3_stelth_attack_params_by_variant[v], me3_stelth_resistance_params_by_variant[v]);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &me3_stelth_shared_params;
     wall_reach = 10.0f;
     enemy_init_acquire_period(30);
@@ -1595,7 +1595,7 @@ void TObjEneMe3Stelth::render() {
         update_player_state_default();
         update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -1719,7 +1719,7 @@ void TObjEneMe3Stelth::setup_move() {
     }
 }
 void TObjEneMe3Stelth::draw_with_debug_info() {
-    uaddr save[3];
+    GinjaTextureState *save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;
@@ -1752,10 +1752,10 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             NJS_TEXNAME *textures = texlist->textures;
             s32 i;
             for (i = 0; i < 3; i++) {
-                save[i] = textures[i].texaddr;
+                save[i] = textures[i].texture;
             }
             for (i = 0; i < 3; i++) {
-                textures[i].texaddr = textures[i + 3].texaddr;
+                textures[i].texture = textures[i + 3].texture;
             }
         }
         push_matrix();
@@ -1801,7 +1801,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             s32 i;
             NJS_TEXNAME *textures = texlist->textures;
             for (i = 0; i < 3; i++) {
-                textures[i].texaddr = save[i];
+                textures[i].texture = save[i];
             }
         }
         end_effect_render();

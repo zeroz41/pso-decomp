@@ -11,7 +11,10 @@ It runs, in order:
   2. report_delta.py --check against build/GPOE8P/baseline.json: no match, linked
      function or data range may be lost, compared by original address.
   3. link_units.py check: every unit in linked_units.txt still links from source.
-  4. link_units.py scan: lists units that now match completely but are not linked
+  4. sym_sync.py: symbols.txt names and sizes each data object the way the source
+     does, and every force_active entry names a symbol. Fix it with
+     `sym_sync.py --write`.
+  5. link_units.py scan: lists units that now match completely but are not linked
      yet. That is not a failure; link them with `link_units.py scan --write`.
 
 With --json PATH it also writes the result of each check and the report delta to PATH,
@@ -68,7 +71,8 @@ def main() -> int:
             reason = "the build failed or PsoV3.dol does not match the original"
             print(f"FAIL: {reason}")
             write_json(args.json, [check("build", False, "\n".join(lines[-15:]), reason),
-                                   check("report_delta", None), check("link_units", None)], None)
+                                   check("report_delta", None), check("link_units", None),
+                                   check("sym_sync", None)], None)
             return 1
         checks.append(check("build", True, "\n".join(l for l in lines if l.endswith(": OK"))))
 
@@ -93,6 +97,14 @@ def main() -> int:
     if not ok:
         failed.append(f"link_units.py check: {reason}")
     checks.append(check("link_units", ok, out, "" if ok else reason))
+
+    ok, out = run("sym_sync.py", [python, "tools/sym_sync.py"])
+    print(out.rstrip())
+    reason = ("symbols.txt names or sizes a data object differently from the source, or a force_active entry "
+              "names nothing; run `tools/sym_sync.py --write`")
+    if not ok:
+        failed.append(f"sym_sync.py: {reason}")
+    checks.append(check("sym_sync", ok, out, "" if ok else reason))
 
     _, out = run("link_units.py scan", [python, "tools/link_units.py", "scan"])
     print(out.rstrip())

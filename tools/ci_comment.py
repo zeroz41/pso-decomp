@@ -24,6 +24,7 @@ CHECKS = {
     "build": "Build + DOL SHA-1",
     "report_delta": "No regressions (`report_delta --check`)",
     "link_units": "Linked units still link",
+    "sym_sync": "`symbols.txt` follows the source",
 }
 METRICS = [
     ("metrics", "matched_data", "Matched data (bytes)"),
@@ -180,6 +181,11 @@ def render_quality(quality: dict | None, repo: str) -> list[str]:
             lines.append(f"| {text(names.get(key) or key, 60)} | {code(found, 80)} | {' '.join(places)}{more} |")
         if len(spots) > QUALITY_ROWS:
             lines.append(f"| … {len(spots) - QUALITY_ROWS:,} more in the run log | | |")
+        fixes = {r.get("key"): r.get("fix") for r in rows if isinstance(r.get("fix"), str)}
+        hints = [key for key in dict.fromkeys(key for key, _ in spots) if fixes.get(key)]
+        if hints:   # what to write instead, for each check this pull request adds findings to
+            lines += ["", "How to fix:"] + [f"- **{text(names.get(key) or key, 60)}**: {text(fixes[key])}"
+                                            for key in hints]
         lines.append("</details>")
 
     renames = listed(quality, "renames")

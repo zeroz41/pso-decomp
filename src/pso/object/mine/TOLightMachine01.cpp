@@ -1,4 +1,5 @@
 #include "pso/system/BmlResource.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 
@@ -95,7 +96,7 @@ TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     model = get_bml_model(light_machine01_shared_bml_archive, 1);
     texlist = get_bml_texlist(light_machine01_shared_bml_archive, 1);
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     actorFlags = (s32) (actorFlags | 0x40000000);
     bob_speed = (f32) ((0.1f * (f32) set_params[0]) + 1.0f);
     bob_angle_step = (s32) (DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_speed)));

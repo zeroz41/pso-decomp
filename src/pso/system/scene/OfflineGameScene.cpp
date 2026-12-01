@@ -447,7 +447,7 @@ void teardown_scene() {
 
 void run_offline_game_frame(void) {
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     debug_printf("Condition E%d", enemy_condition_count * 12);
     debug_printf("Condition O%d", object_condition_count * 4);
@@ -479,7 +479,7 @@ void run_offline_game_frame(void) {
 
 void run_offline_transfer_frame(void) {
     begin_gx_frame();
-    controller_stuff();
+    update_controller_input();
     update_keyboard_input_frame();
     debug_printf("Condition E%d", enemy_condition_count * 12);
     debug_printf("Condition O%d", object_condition_count * 4);

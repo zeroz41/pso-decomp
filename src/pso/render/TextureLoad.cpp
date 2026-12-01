@@ -489,9 +489,9 @@ void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out) {
     u32 v;
     pos = 0;
     src = base + *off;
-    move_data(((&magic)), (src), 4);
+    move_data(&magic, src, sizeof(magic));
     bswap_u32(&magic);
-    move_data(((&size)), (src + 4), 4);
+    move_data(&size, src + sizeof(magic), sizeof(size));
     bswap_u32(&size);
     src += 8;
     *off += 8;
@@ -547,12 +547,12 @@ unknown:
     *out = FOURCC('*', '*', '*', '*');
     return NULL;
 relocate:
-    move_data(((&magic)), (src), 4);
+    move_data(&magic, src, sizeof(magic));
     bswap_u32(&magic);
     *off += 4;
     magic = bswap32_value(magic);
     if (magic == FOURCC('P', 'O', 'F', '0')) {
-        move_data(((&size)), (src + 4), 4);
+        move_data(&size, src + sizeof(magic), sizeof(size));
         bswap_u32(&size);
         src += 8;
         *off += 4;

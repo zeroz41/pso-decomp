@@ -61,8 +61,8 @@ extern "C" {
 const char *disc_read_filename = empty_string;
 }
 
-s32 *get_player_name_copy_buffer(void) {
-    return (s32 *)player_name_copy_buffer;
+const char *get_player_name_copy_buffer(void) {
+    return player_name_copy_buffer;
 }
 void copy_name(char *name) {
     strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));
@@ -101,7 +101,7 @@ DiskErrorMsg disk_error_msg_table[5] = {
 // Shown instead of the cover-open message while online (MAIN_PHASE_ONLINE).
 DiskErrorMsg disk_error_msg_last = { "Ths Disc Cover is open,\nconnection has been lost.", 130.0f, 240.0f };
 // The font archive (PRS-compressed GVM), decompressed by load_font_texture.
-u8 lobby_font_texture_prs_data[0x2B40] ATTRIBUTE_ALIGN(32) = {
+u8 lobby_font_texture_prs_data[11072] ATTRIBUTE_ALIGN(32) = {
     0x3F, 0x47, 0x56, 0x4D, 0x48, 0xC8, 0x00, 0x1E, 0xFF, 0x0F, 0x00, 0x05, 0xFE, 0xFB, 0x65, 0x72,
     0x5F, 0x6D, 0x65, 0x73, 0x30, 0xFB, 0x31, 0x00, 0xF8, 0xFF, 0x13, 0x0E, 0x00, 0x66, 0x00, 0x07,
     0x01, 0xB2, 0x74, 0xFC, 0x7B, 0xD5, 0xFE, 0x32, 0xD0, 0xFE, 0x1A, 0x75, 0x00, 0x02, 0x7B, 0xD5,
@@ -1023,7 +1023,7 @@ s32 run_disk_error_check() {
         }
         break;
     case 1:
-        controller_stuff();
+        update_controller_input();
         if (pending_file_read_flush_requested != 0 && (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {
             system_reset();
         }
@@ -1031,7 +1031,7 @@ s32 run_disk_error_check() {
     case 4:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
-        controller_stuff();
+        update_controller_input();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(1);
         } else {
@@ -1044,7 +1044,7 @@ s32 run_disk_error_check() {
     case 5:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
-        controller_stuff();
+        update_controller_input();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(2);
         } else if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -1059,7 +1059,7 @@ s32 run_disk_error_check() {
     case 6:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
-        controller_stuff();
+        update_controller_input();
         if (lobby_font_texture_loaded != 0) {
             draw_fullscreen_texture_quad(3);
         } else {

@@ -237,7 +237,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(recobox_boss_register_id, recobox_attack_params, recobox_shared_object_handle);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &movement;
     initialize_enemy_state(67);
     wall_reach = 10.0f;
@@ -807,7 +807,7 @@ void TObjEneRecobox::render() {
                 rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
-            TObjEneDD::clear_global_flag_400();
+            TObjEneDD::enable_model_depth_write();
             toggle_particle_effect();
             if (view_detail == 1) {
                 draw();
@@ -864,7 +864,7 @@ void TObjEneRecobox::draw_with_debug_info() {
             rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(this->model);
         end_effect_render();

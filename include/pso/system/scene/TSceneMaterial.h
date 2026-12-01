@@ -3,7 +3,8 @@
 #include "types.h"
 #include "pso/render/GinjaModel.h"
 #include "pso/system/NinjaTypes.h"
-// A scene model: a Ginja model followed by its bounding sphere.
+// A scene model: a Ginja model followed by its bounding sphere. Several map objects built on a .gj model
+// take its bounds centre's x (center[0]) as their radius.
 struct SceneModel {GinjaModel model;f32 center[3];f32 radius;};
 class TEffIndirect;
 class UvScrollBuffer;

@@ -187,7 +187,7 @@ void TBoss4DarkFalz::update_demo_warp3() {
 }
 #pragma pop
 
-void TBoss4DarkFalz::enter_state_126() { state_timer = 126; dark_falz_form_index = 2; place_players_on_ring(); push_players_out_of_zone(2); }
+void TBoss4DarkFalz::enter_demo_warp3() { state_timer = 126; dark_falz_form_index = 2; place_players_on_ring(); push_players_out_of_zone(2); }
 
 void TBoss4DarkFalz::update_countdown_shrink() {
     f32 ratio;
@@ -233,7 +233,7 @@ void TBoss4DarkFalz::update_get_ring() {
 }
 
 void TBoss4DarkFalz::update_leader_get_ring() {  }
-void TBoss4DarkFalz::enter_state_142() {
+void TBoss4DarkFalz::enter_get_ring() {
     freeze_all_players();
     TObjDFDemo3::create(this, &cinematic_position, cinematic_angle);
     state_timer = 142;
@@ -500,9 +500,9 @@ TBoss4DarkFalzState dark_falz_state_table[16] = {
     { dark_falz_state_name_app_type2, &TBoss4DarkFalz::start_demo1, 0, &TBoss4DarkFalz::update_leader_app_type2, &TBoss4DarkFalz::update_spawn_type2_countdown },
     { dark_falz_state_name_type2, &TBoss4DarkFalz::update_parts, 0, &TBoss4DarkFalz::request_action_9, &TBoss4DarkFalz::update_type2 },
     { dark_falz_state_name_die_type2, &TBoss4DarkFalz::enter_demo2_phase, 0, &TBoss4DarkFalz::update_leader_die_type2, &TBoss4DarkFalz::update_timer },
-    { dark_falz_state_name_get_ring, &TBoss4DarkFalz::enter_state_142, 0, &TBoss4DarkFalz::update_leader_get_ring, &TBoss4DarkFalz::update_get_ring },
+    { dark_falz_state_name_get_ring, &TBoss4DarkFalz::enter_get_ring, 0, &TBoss4DarkFalz::update_leader_get_ring, &TBoss4DarkFalz::update_get_ring },
     { dark_falz_state_name_demo_warp2, &TBoss4DarkFalz::init_state, 0, 0, &TBoss4DarkFalz::update_countdown_shrink },
-    { dark_falz_state_name_demo_warp3, &TBoss4DarkFalz::enter_state_126, 0, 0, &TBoss4DarkFalz::update_demo_warp3 },
+    { dark_falz_state_name_demo_warp3, &TBoss4DarkFalz::enter_demo_warp3, 0, 0, &TBoss4DarkFalz::update_demo_warp3 },
     { dark_falz_state_name_type3, &TBoss4DarkFalz::start_phase, 0, &TBoss4DarkFalz::request_action_e, &TBoss4DarkFalz::update_type3 },
     { dark_falz_state_name_die_type3, &TBoss4DarkFalz::begin_defeat_sequence, 0, 0, &TBoss4DarkFalz::update_fade_countdown },
     { dark_falz_state_name_ol_ending, &TBoss4DarkFalz::set_state, 0, 0, &TBoss4DarkFalz::update_ol_ending },

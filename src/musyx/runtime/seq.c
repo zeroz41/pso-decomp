@@ -1374,14 +1374,14 @@ void InitTrackEvents(void) {
     SynthSeqEvent *n;
 
     if (seqCurrent->trackSectionTab == NULL) {
-        for (i = 0; i < 0x40; i++) {
+        for (i = 0; i < 64; i++) {
             n = GenerateNextTrackEvent(i);
             if (n != NULL) {
                 InsertGlobalEvent(&seqCurrent->section[0], n);
             }
         }
     } else {
-        for (i = 0; i < 0x40; i++) {
+        for (i = 0; i < 64; i++) {
             n = GenerateNextTrackEvent(i);
             if (n != NULL) {
                 InsertGlobalEvent(&seqCurrent->section[seqCurrent->trackSectionTab[i]], n);
@@ -1395,14 +1395,14 @@ void InitTrackEventsSection(u8 ch) {
     SynthSeqEvent *n;
 
     if (seqCurrent->trackSectionTab == NULL) {
-        for (i = 0; i < 0x40; i++) {
+        for (i = 0; i < 64; i++) {
             n = GenerateNextTrackEvent(i);
             if (n != NULL) {
                 InsertGlobalEvent(&seqCurrent->section[0], n);
             }
         }
     } else {
-        for (i = 0; i < 0x40; i++) {
+        for (i = 0; i < 64; i++) {
             if (ch == seqCurrent->trackSectionTab[i]) {
                 n = GenerateNextTrackEvent(i);
                 if (n != NULL) {
@@ -1648,7 +1648,7 @@ void seqInit(void) {
         }
         seqInstance[i].index = i;
         seqInstance[i].state = 0;
-        for (j = 0; j < 0x10; ++j) {
+        for (j = 0; j < 16; ++j) {
             seqMIDIPriority[i][j] = 0xffff;
         }
     }

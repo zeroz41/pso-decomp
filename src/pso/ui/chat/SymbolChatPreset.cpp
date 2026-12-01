@@ -220,7 +220,7 @@ void CharacterSaveRecord::load_symbol_chat_data() {
     SymbolChatPreset *e;
     e = symbol_chat_presets;
     data = load_disc_file("symbolchat.dat");
-    move_data(e, data, 1056);
+    move_data(e, data, sizeof(symbol_chat_presets));
     safe_free(data);
     for (i = 0; i < 6; i++) {
         e[i].bswap_entry();

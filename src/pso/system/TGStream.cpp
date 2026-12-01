@@ -257,7 +257,7 @@ void open_gsl_archive(char *name) {
             reset_read_state();
             gsl_entry_count = 0;
             e = gsl_archive_entries;
-            for (i = 0; i < 0xFF; i++, e++) {
+            for (i = 0; i < 255; i++, e++) {
                 if ((s8)e->name[0] == 0) {
                     gsl_entry_count = i;
                     return;

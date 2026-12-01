@@ -58,7 +58,7 @@ public:
     // move_destination = position, then move_origin and prev_position follow it.
     void init_position_vectors();
     void copy_position();
-    void add_flags_2e4(u32);
+    void add_target_attributes(u32);
     // Alive and nothing blocks the line from `from` to its body centre (csnLookAt).
     s32 is_target_unobstructed(const Vec *from);
     s16 get_stats_atp_max();
@@ -76,7 +76,7 @@ public:
     s32 get_status_effect_timer(s32 i);
     s32 add_status_effect_timer(s32 i, s32 frames);
     s16 get_actor_attack_params_atp_min();
-    s32 obj_testFlag_2E4(u32);
+    s32 has_target_attribute(u32);
     int obj_getPtr2B0_1C();
     // The character's stat block (ATP, MST, EVP, HP, DFP, ATA, LCK first).
     player_stats *get_stats();
@@ -148,7 +148,7 @@ public:
     virtual int has_no_target();
     virtual s32 is_target_in_attack_range();
     virtual int test_flag_256();
-    virtual int test_flag30_512();
+    virtual int was_hit();
     virtual int is_actor_dead(); // actor flag 0x800, set just before run_death_reaction
     virtual int test_flag_1000();
     virtual s32 update_poison_status();
@@ -182,7 +182,8 @@ public:
     virtual void run_miss_reaction();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    virtual void reset_pose();
+    // Clears the dead flag (0x800) and refills HP and TP.
+    virtual void resurrect();
     virtual void get_anim_node_position(s32 node, Vec *out);
     virtual u32 vfunc_66(s32 attach_slot);
     virtual int deliver_attack_hits(f32 damage_scale);

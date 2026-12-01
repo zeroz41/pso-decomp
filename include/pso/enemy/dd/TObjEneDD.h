@@ -57,7 +57,8 @@ struct TObjEneDD : public TObjEnemy {
     void get_target_state_b();
     static int query_teammate_state();
     int is_local_floor_leader();
-    static void clear_global_flag_400();
+    // Clears model_render_flags 0x400, which makes model draws leave the depth buffer unwritten.
+    static void enable_model_depth_write();
     void draw_ground_shadow(const Vec *scale, s32 forceDraw);
     static void draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale);
     void update_primary_light();
@@ -67,10 +68,11 @@ struct TObjEneDD : public TObjEnemy {
     void initialize_enemy_state(s32 parameter);
     s32 get_random_scaled();
     f32 rand_range(f32 low, f32 high);
-    void set_state_8();
-    void set_state_flag_4();
-    void set_state_flag_2();
-    void set_state_flag_1();
+    // target_attribute_mask bits 8, 4, 2 and 1 (what a weapon's attribute bonus targets).
+    void add_dark_attribute();
+    void add_machine_attribute();
+    void add_altered_beast_attribute();
+    void add_native_attribute();
     static void inflict_slow(TObjChara *attacker, TObjChara *target);  // direct attack kind 17
     static void inflict_paralysis(TObjChara *attacker, TObjChara *target);  // kind 16
     static void inflict_confusion(TObjChara *attacker, TObjChara *target);  // kind 18

@@ -410,13 +410,13 @@ void TObjWarpBoss::update_warp_occupants() {
     pl2 = get_player_by_client_id(local_client_id);
     if (pl2 != NULL && pl2->get_floor() == get_current_floor()) {
         if (xz_distance_squared(&pl2->position, &position) <= (25.0f + warp_range) * (25.0f + warp_range)) {
-            if (pl2->is_flag_clear()) {
+            if (pl2->is_warp_enabled()) {
                 local_player_in_range = 1;
-                pl2->set_flag_4096();
+                pl2->disable_warp();
             }
-        } else if (!pl2->is_flag_clear() && local_player_in_range != 0) {
+        } else if (!pl2->is_warp_enabled() && local_player_in_range != 0) {
             local_player_in_range = 0;
-            pl2->clear_flag_4096();
+            pl2->enable_warp();
         }
     }
 }
@@ -658,20 +658,20 @@ void TObjWarpBoss::release_player(s32 client) {
 }
 
 void TObjWarpBoss::send_cmd_6A(u16 value) {
-    G_SetBossWarpFlags_6x6A pkt;
+    G_SetBossWarpState_6x6A pkt;
     pkt.init();
     pkt.header.entity_id = entity_id;
-    pkt.flags = value;
+    pkt.state = value;
     pkt.send();
 }
 
-void handle_6x6A_set_boss_warp_flags(G_SetBossWarpFlags_6x6A *packet) {
+void handle_6x6A_set_boss_warp_state(G_SetBossWarpState_6x6A *packet) {
     TObjCollidable *entity;
 
     packet->bswap();
     entity = find_entity_by_id(packet->header.entity_id);
     if (entity != NULL) {
-        ((TObjWarpBoss *)entity)->next_state = packet->flags;
+        ((TObjWarpBoss *)entity)->next_state = packet->state;
     }
 }
 
@@ -816,14 +816,14 @@ void TObjWarpBossMulti::run_task() {
         if (pl != NULL && pl->is_locally_controlled()) {
             if (pl->get_floor() == get_current_floor()) {
                 if (xz_distance_squared(&pl->position, &position) <= (r = 25.0f + warp_range) * r) {
-                    if (pl->is_flag_clear()) {
+                    if (pl->is_warp_enabled()) {
                         player_in_range[i] = 1;
-                        pl->set_flag_4096();
+                        pl->disable_warp();
                     }
-                } else if (!pl->is_flag_clear()) {
+                } else if (!pl->is_warp_enabled()) {
                     if (player_in_range[i] != 0) {
                         player_in_range[i] = 0;
-                        pl->clear_flag_4096();
+                        pl->enable_warp();
                     }
                 }
             }

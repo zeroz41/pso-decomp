@@ -295,7 +295,7 @@ void TTecLuker::run_task() {
                 warp_frames = 0;
                 return;
             }
-            traveller_player->telepipe.flags.set_bits(owner_id);
+            traveller_player->telepipe.travel_owner.set_bits(owner_id);
             if (get_episode() == EPISODE_2) {
                 send_6x21_inter_level_warp(traveller_player, 0);
             } else {
@@ -310,14 +310,14 @@ void TTecLuker::run_task() {
             p = get_player_by_client_id(i);
             if (p != NULL) {
                 if (is_split_screen()) {
-                    p->telepipe.flags.set_bits(owner_id);
+                    p->telepipe.travel_owner.set_bits(owner_id);
                     if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
                     } else {
                         send_6x21_inter_level_warp(p, 0);
                     }
                 } else if (p->obj_isState3_324()) {
-                    p->telepipe.flags.set_bits(owner_id);
+                    p->telepipe.travel_owner.set_bits(owner_id);
                     if (get_episode() == EPISODE_2) {
                         send_6x21_inter_level_warp(p, 0);
                     } else {
@@ -640,11 +640,11 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
     }
     p = get_player_by_client_id(slot);
     if (p != 0) {
-        owner = p->telepipe.flags.get_bits();
+        owner = p->telepipe.travel_owner.get_bits();
         if (owner == NO_ENTITY_ID) {
             return 0;
         }
-        p->telepipe.flags.set_bits(0xffff);
+        p->telepipe.travel_owner.set_bits(0xffff);
         if (get_current_floor_area() == AREA_PIONEER2_EP1) {
             *heading = telepipe_town_heading_table[slot];
             return &telepipe_town_position_table[slot];

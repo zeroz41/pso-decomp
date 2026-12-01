@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
@@ -63,7 +64,7 @@ void TOKeyAncient03::send_switch_changed(s32 flags) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
     cmd.header.client_id = entity_id;
-    cmd.unused1 = local_client_id;
+    cmd.client_id = local_client_id;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();
     cmd.flags = flags;
@@ -196,7 +197,7 @@ TOKeyAncient03::TOKeyAncient03(TObject *parent, ObjectSetData *set_data) : TOKey
     texlist = key_ancient03_texture_variants[0];
     model = key_ancient03_model_archive->models[0].model;
     view_range = 400.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     activate_range = 10.0f;
     if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 1) {
         if (mode != KEY_MODE_NONE && set_params[1] < 0) {

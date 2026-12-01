@@ -81,7 +81,7 @@ public:
     s32 assign_guard_targets();
     static s32 is_orbit_paused();  // always 0; the guards stop orbiting while it returns 1
     s32 test_flag_20();
-    s32 test_flag_800();
+    s32 is_being_destroyed();
     void clear_guard_state_flag(s32 slot);
     TParticleCtrl *warp_emitter;  // particle emitter 0x220, created and moved by handle_warp_state
     TParticleCtrl *emitter;       // particle emitter 0x225 (TParticleCtrl enable/set_position)

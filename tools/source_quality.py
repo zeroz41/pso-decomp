@@ -61,12 +61,19 @@ class Pattern:
     group: str
     sources_only: bool = False   # counted in .c/.cpp files only
     needle: re.Pattern | None = None   # text every match contains: files without it are skipped (speed only)
+    fix: str = ""                      # how to fix a finding, one line (CONTRIBUTING.md has the long form)
 
 
 def _p(key: str, name: str, example: str, regex: str, group: str, flags: int = 0,
-       sources_only: bool = False, needle: str | None = None) -> Pattern:
+       sources_only: bool = False, needle: str | None = None, fix: str = "") -> Pattern:
     return Pattern(key, name, example, re.compile(regex, flags), group, sources_only,
-                   re.compile(needle) if needle else None)
+                   re.compile(needle) if needle else None, fix)
+
+
+# how-to-fix lines shared by several checks
+_FIX_TYPE = ("use the type the evidence proves (data format, loader, definition, SDK signature) and put one comment "
+             "at the declaration stating the game fact that pins it")
+_FIX_NAME = "name by evidence; a name the code proves wrong is renamed even if it's old"
 
 
 GROUPS = {"linkage": "Linkage", "layout": "Layout", "types": "Types", "decompiler": "Decompiler output",
@@ -96,6 +103,9 @@ CATALOG: tuple[Pattern, ...] = (
        _NEVER, "linkage"),
     _p("local_decl", "Prototypes and externs in source files", "void heap_free(void *);",
        _NEVER, "linkage", sources_only=True),
+    _p("decl_mismatch", "Declarations that disagree with their definition",
+       "s32 draw_sprite(s32 id); defined as void draw_sprite(u8 id)", _NEVER, "linkage",
+       fix="include the owner's header in place of the local declaration; if the two disagree, " + _FIX_TYPE),
     _p("self_param", "self receivers in C++", "void widget_draw(TWidget *self)", _NEVER, "linkage"),
     # a definition under extern "C" whose symbol is mangled: CodeWarrior keeps the C++ linkage of an earlier
     # prototype, so the build matches while the source says C
@@ -124,10 +134,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("punned_deref", "Type-punned dereferences", "*(f32 *)&x, *(s32 *)(p + 0x18)",
        r"\*\s*(?:\(\s*)?\(\s*(?:(?:const|volatile)\s+)*[A-Za-z_][\w:]*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*(?:const\s*)?\)\s*"
        r"(?:\(\s*)?(?:&|\(\s*[^()]*?\+\s*(?:0x[0-9A-Fa-f]+|\d+)\s*\))", "layout"),
-    _p("offset_member", "Offset-named fields", "unk_30, m_c, field_96, set_field_378, ->x7A, ->b9",
-       r"\b(?:m_|unk_?|unknown_?|field_?|mbr_)" + _HEX_OFFSET +
+    _p("offset_member", "Offset-named fields", "unk_30, m_c, field_96, unresolved_20, set_field_378, ->x7A, ->b9",
+       r"\b(?:m_|unk_?|unknown_?|unresolved_|field_?|mbr_)" + _HEX_OFFSET +
        r"|\b[A-Za-z]\w*?_(?:field|unk|unknown)_?" + _HEX_OFFSET +
-       r"|(?:->|\.)\s*f(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{2,4}\b|\b[a-z]\w*Field_?(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{1,4}\b"
+       r"|(?:->|\.)\s*(?!f(?:32|64)\b)f(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{2,4}\b|\b[a-z]\w*Field_?(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{1,4}\b"
        r"|(?:->|\.)\s*(?!f[0-9A-Fa-f]{2,4}\b)(?![usf](?:8|16|32|64)\b)(?!m[0-3][0-3]\b)(?!ip\d+\b)(?!sp[0-9A-F])"
        r"[a-z]{1,2}(?=[0-9A-F])(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{2,4}\b"
        r"|(?:->|\.)\s*[bfhw][0-9A-F]\b", "layout"),   # one hex digit: byte, field, half or word at 0-F
@@ -135,6 +145,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("offsetof_access", "offsetof as an address", "bytes[offsetof(TWidget, pos)], p + offsetof(TWidget, pos)",
        r"(?:[\w)\]]\s*\+\s*\(?\s*|\[\s*)offsetof\s*\([^()\n]*\)", "layout", needle=r"offsetof"),
     _p("scalar_view", "Objects indexed as scalars", "((s16 *)this)[9], ((u32 *)widget)[i]", _NEVER, "layout"),
+    _p("byte_view", "Values read a byte at a time", "((u8 *)&value)[3]", _NEVER, "layout",
+       fix="read the field the bytes belong to, or shift and mask the value; " + _FIX_TYPE),
+    _p("byte_count", "Byte counts written as numbers", "memcpy(dst, src, 0x30), sys_alloc(0x1C)", _NEVER, "layout",
+       fix="sizeof the object, type or field the bytes belong to (or count * sizeof one element)"),
     _p("size_assert", "Hand-written size asserts", "typedef char check[sizeof(T) == 8 ? 1 : -1];", _NEVER,
        "layout"),
     _p("blob_type", "Size-named blob types", "ByteBlock_28", r"\bByteBlock_?(?:0x)?[0-9A-Fa-f]{1,4}\b", "layout",
@@ -143,7 +157,8 @@ CATALOG: tuple[Pattern, ...] = (
        "layout"),
     # types
     _p("fp_cast", "Function-pointer casts", "((void (*)(T *))p)(x)",
-       r"\(\s*[A-Za-z_][\w:\s\*&<>,]*\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*[\w(*&]", "types"),
+       r"\(\s*[A-Za-z_][\w:\s\*&<>,]*\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*(?!\(\s*" + _INT_TYPE + r"\s*\))[\w(*&]",
+       "types"),
     _p("string_cast", "Strings cast to integers or void *", '(saddr)"file.gvm"',
        r"\(\s*(?:" + _INT_TYPE + r"|(?:const\s+)?void\s*\*)\s*\)\s*\"", "types"),
     _p("ghidra_type", "Ghidra types", "undefined4", r"\bundefined[1248]?\b", "types"),
@@ -180,12 +195,18 @@ CATALOG: tuple[Pattern, ...] = (
     _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types"),
     _p("pointer_as_int", "Pointers and addresses cast to integers", "f((saddr)&pos), (u32)widget", _NEVER,
        "types"),
+    _p("address_int", "Address-sized integers", "uaddr handler; (saddr)value", _NEVER, "types",
+       fix="a pointer to what the address holds; " + _FIX_TYPE),
+    _p("fn_cast", "Functions cast to another function type", "(PsoCommandFn)handle_6x48", _NEVER, "types",
+       fix="give the function, or the table or parameter holding it, the signature it is called with; "
+           + _FIX_TYPE),
     _p("cross_cast", "Pointers cast to an unrelated class", "TPlayer *p; ((TWidget *)p)->f()", _NEVER, "types"),
     _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void"),
     _p("void_function", "Functions kept as void *", "params->on_hit = (void *)spawn_hit_effect;", _NEVER,
        "types"),
     _p("void_table", "Tables of void pointers", "void *handlers[] = {",
-       r"\bvoid\s*\*\s*(?:const\s+)?(?!(?i:\w*(?:vt|vtable|vtbl)))\w+\s*\[[^\]\n]*\]\s*(?:\[[^\]\n]*\]\s*)*=\s*\{",
+       r"\bvoid\s*\*\s*(?:const\s+)?(?!(?i:\w*(?:vt|vtable|vtbl)))\w+\s*\[[^\]\n]*\]\s*(?:\[[^\]\n]*\]\s*)*=\s*\{"
+       r"(?!(?:\s|,|0\b|NULL\b)*\})",   # all zero is no initializer: buffers to fill, not a table
        "types", needle=r"void"),
     _p("byte_new", "Allocations by byte count", "operator new(0x1C)",
        r"\boperator\s+new\s*\(\s*(?:0x[0-9A-Fa-f]+|\d+)[uUlL]*\s*\)", "types", needle=r"operator"),
@@ -226,6 +247,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("address_ident", "Other address-named identifiers", "Thing_80123456", _NEVER, "names"),
     _p("param_name_split", "Placeholder parameters named on the other side",
        "f(int arg0); / f(int count) {", _NEVER, "names"),
+    _p("number_name", "Names built on a constant", "set_flag_400, run_step_4430", _NEVER, "names",
+       fix="name what the constant means; " + _FIX_NAME),
+    _p("vague_name", "Names that say nothing", "controller_stuff, m_smth, G_Unknown_6x57", _NEVER, "names",
+       fix=_FIX_NAME),
     # vtables
     _p("vtable_symbol", "Vtable symbols in source", "__vt__6TEnemy", r"\b__vt__\d+\w+|\b_ZTV\w+|\b\w+__vtable\b",
        "vtables"),
@@ -235,7 +260,7 @@ CATALOG: tuple[Pattern, ...] = (
        r"CAT\s*\(\s*\w+\s*,\s*__LINE__\s*\)|\bvirtual\s+\w[\w\s\*&]*\b(?:reserved|virtual|slot|dummy|pad)_?\d+\s*\(",
        "vtables"),
     _p("slot_name", "Slot-numbered names", "vfunc_67, TEnemy__vt82, ->m4()",
-       r"\bvfunc_?\d+(?!\d)|\bvf\d+\b|\b[A-Za-z_]\w*?__vt\d+(?!\d)"
+       r"\bvfunc_?\d+(?!\d)|\bvf(?!(?:32|64)\b)\d+\b|\b[A-Za-z_]\w*?__vt\d+(?!\d)"
        r"|(?:->|\.)\s*(?:(?![bfhw]\d\b)[a-z]{1,2}\d|m[0-3][0-3])\s*\(", "vtables"),
     _p("local_virtual", "Virtuals in source files", "virtual void draw();",
        r"(?m)^\s*virtual\b[^;{]*[;{]", "vtables", sources_only=True),
@@ -252,8 +277,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("misplaced_unit", "Units filed in the wrong folder", "unk/TWidgetTimer.cpp, enemy/wolf/TWidget.cpp", _NEVER,
        "placement"),
     # assembly
+    # an asm function whose body only includes its orig_asm/ listing is the rule's form, not inline assembly
     _p("inline_asm", "Inline assembly", "asm { ... }",
-       r"\basm\s*\{|\b__asm__\b|\basm\s+[\w\s\*&:~<>,]+?\w+\s*\([^;]*\)\s*\{", "asm"),
+       r"\basm\s*\{|\b__asm__\b|\basm\s+[\w\s\*&:~<>,]+?\w+\s*\([^;{}]*\)\s*\{(?!\s*#\s*include\s*\"\"\s*\})",
+       "asm"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
@@ -1033,9 +1060,18 @@ _BYTE_POINTEE = {"void", "u8", "s8", "char", "uint8_t", "int8_t", "byte"}
 def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of one name or member chain to one pointer type that a function body makes more
     than once: the value is declared as one type and used as another. Casts of this (this_cast), to byte and void
-    pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out."""
+    pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out. Casts in two
+    arms of one #if are alternatives, one of which compiles, not a repeat."""
     code = blanked()
     out = []
+    arms = None
+
+    def together(a: int, b: int) -> bool:
+        nonlocal arms
+        arms = arms or _conditional_arms(blanked.kept())
+        apart = [(x, y) for x, y in zip(arms[blanked.line(a) - 1], arms[blanked.line(b) - 1]) if x != y]
+        return not apart or apart[0][0][0] != apart[0][1][0]
+
     for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
         seen = collections.defaultdict(list)
         for match in _CAST_OF.finditer(code, start, stop):
@@ -1043,7 +1079,8 @@ def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
             value = re.sub(r"\s+", "", match[4])
             if pointee not in _BYTE_POINTEE and not re.match(r"(?:this|NULL|nullptr)\b", value):
                 seen[f"({pointee} {match[2]}){value}"].append(match.start())
-        out += [(blanked.line(at), cast) for cast, offsets in seen.items() if len(offsets) > 1 for at in offsets]
+        out += [(blanked.line(at), cast) for cast, offsets in seen.items() if len(offsets) > 1 for at in offsets
+                if any(other != at and together(at, other) for other in offsets)]
     return sorted(out)
 
 
@@ -1059,9 +1096,10 @@ _VAR_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:(?:const|volatile)\s+)*(?:(?:struct
                        + r")\s*((?:\*\s*(?:const\b\s*)?)*)\)\s*(\()?\s*(&\s*)?(this|[A-Za-z_]\w*)"
                        r"((?:\s*(?:->|\.)\s*[A-Za-z_]\w*|\s*\[[^\[\]]*\])*)\s*(?(3)\))"
                        r"(?!\s*(?:\(|\[|->|\.(?!\.)|::|\+\+|--))")
-# a binary + - * / % & | ^ << >> next to an operand (not -> -- ++ && || or a unary & * after an operator)
+# a binary + - * / % & | ^ << >> next to an operand (not -> -- ++ && || or a unary & * after an operator), or
+# the right side of its compound assignment (`slot += (u32)base`)
 _ARITH_AFTER = re.compile(r"\s*(?:[+*/%^]|-(?![->])|&(?!&)|\|(?!\|)|<<|>>)(?!=)")
-_ARITH_BEFORE = re.compile(r"(?:[\w)\]]\s*(?:[+*/%^]|-|&|\|)|<<|>>)\s*\(?\s*$")
+_ARITH_BEFORE = re.compile(r"(?:[\w)\]]\s*(?:[+*/%^]|-|&|\|)|<<|>>)=?\s*\(?\s*$")
 _INDEXED = re.compile(r"\s*\)\s*\[")
 _SCALAR_NAME = None   # set below from _SCALAR
 _INT_NAMES = {"saddr", "uaddr", "u32", "s32", "uintptr_t", "intptr_t", "int", "long", "unsigned", "unsigned int",
@@ -1082,7 +1120,7 @@ class TypedCast:
     declared_at: int   # offset of the variable's declaration (-1 when unknown)
     text: str
     array: bool = False   # the variable is an array of declared_depth pointers
-    arithmetic: bool = False   # the cast is an operand of + - * / % & | ^ << >>
+    arithmetic: bool = False   # the cast is an operand of + - * / % & | ^ << >> (or their compound assignment)
     indexed: bool = False      # ((T *)x)[i]
 
 
@@ -1170,8 +1208,13 @@ def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
 def redundant_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of a variable, or of its address, to the type it already has: `(T *)&t` for `T t`,
     `(T)t` for `T t`. A cast that changes nothing is left from a decompiler or from a retyping."""
+    return [(blanked.line(c.offset), c.text) for c in _redundant(blanked)]
+
+
+def _redundant(blanked: "_Blanked") -> list[TypedCast]:
+    """The casts redundant_casts() counts."""
     code = blanked()
-    return [(blanked.line(c.offset), c.text) for c in typed_casts(blanked)
+    return [c for c in typed_casts(blanked)
             if c.declared and not c.member and c.name != "this" and c.cast == c.declared
             and (c.depth == c.declared_depth + c.address or (c.array and c.depth == c.declared_depth + 1))
             and not (c.depth and _pointee_qualifiers(code[_declaration_start(code, c.declared_at):c.declared_at])
@@ -1199,7 +1242,7 @@ _CONST_VOID = re.compile(r"\bconst\s+void\s*\*\s*(?:const\s+)?$")   # a read-onl
 def void_values(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, declaration) of each `void *` parameter or local, once, that its function casts to a pointer to some
     other type (not a byte or void pointer): the variable has that type. `const void *` stays, a read-only buffer of
-    any type."""
+    any type, and so does an operator delete's, whose parameter C++ fixes as void *."""
     seen, code, callbacks = {}, blanked(), None
     for c in typed_casts(blanked):
         if c.declared == "void" and c.declared_depth == 1 and not c.address and not c.member and c.depth \
@@ -1207,7 +1250,8 @@ def void_values(blanked: "_Blanked") -> list[tuple[int, str]]:
                 and not _CONST_VOID.search(code, max(0, c.declared_at - 40), c.declared_at):
             if callbacks is None:
                 values = _values(code)
-                callbacks = [d.params for d in blanked.defs() if d.end > d.open and _passed_as_value(d.name, values)]
+                callbacks = [d.params for d in blanked.defs() if d.end > d.open and (
+                    _passed_as_value(d.name, values) or d.name.split("::")[-1].startswith("operatordelete"))]
             if not any(start < c.declared_at < stop for start, stop in callbacks):
                 seen[c.declared_at] = f"void *{c.name}"
     return [(blanked.line(at), text) for at, text in sorted(seen.items())]
@@ -1236,11 +1280,28 @@ def _passed_as_value(name: str, values: set[str]) -> bool:
     return not (bare.startswith(("~", "operator")) or len(parts) > 1 and parts[-2] == bare) and bare in values
 
 
-def pointers_as_int(blanked: "_Blanked") -> list[tuple[int, str]]:
-    """(line, cast) of each address, pointer variable or this cast to an integer: `(saddr)&pos`, `(u32)widget`."""
-    return [(blanked.line(c.offset), c.text) for c in typed_casts(blanked)
-            if not c.depth and c.cast in _INT_NAMES and not c.arithmetic
+# Dolphin SDK calls whose address parameters are u32 in the SDK's prototypes (ar.h, ai.h)
+_SDK_ADDRESS_CALL = re.compile(r"\b(?:ARQPostRequest|ARStartDMA|ARStartDMARead|ARStartDMAWrite|AIInitDMA)\s*\(")
+
+
+def _sdk_arguments(code: str):
+    """offset -> whether it is inside the arguments of an SDK call that takes addresses as u32."""
+    return _inside(_outermost((m.end() - 1, _parenthesis(code, m.end() - 1) or m.end())
+                              for m in _SDK_ADDRESS_CALL.finditer(code)))
+
+
+def _pointer_ints(blanked: "_Blanked") -> list[TypedCast]:
+    """The casts pointers_as_int() counts."""
+    sdk = _sdk_arguments(blanked())
+    return [c for c in typed_casts(blanked)
+            if not c.depth and c.cast in _INT_NAMES and not c.arithmetic and not sdk(c.offset)
             and (c.address or ((c.name == "this" or c.declared_depth or c.array) and not c.member))]
+
+
+def pointers_as_int(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each address, pointer variable or this cast to an integer: `(saddr)&pos`, `(u32)widget`,
+    other than an argument of an SDK call that takes addresses as u32."""
+    return [(blanked.line(c.offset), c.text) for c in _pointer_ints(blanked)]
 
 
 def scalar_views(blanked: "_Blanked") -> list[tuple[int, str]]:
@@ -1250,6 +1311,230 @@ def scalar_views(blanked: "_Blanked") -> list[tuple[int, str]]:
             if c.indexed and c.depth == 1 and _SCALAR_NAME.match(c.cast) and not c.member and not c.address
             and (c.name == "this" or (c.declared_depth == 1 and not c.array and c.declared
                                       and not _SCALAR_NAME.match(c.declared)))]
+
+
+# --- address integers, byte counts, byte views, names -----------------------------------------------------------
+
+_ADDRESS_INT = re.compile(r"\b[su]addr\b")
+# checks that count the integer cast they spell already: casts between pointers and integers, of strings and of
+# functions, punned dereferences, re-typing and object macros
+_ADDRESS_INT_COUNTED = ("ptr_int_roundtrip", "string_cast", "fp_cast", "punned_deref", "offset_cast",
+                        "retype_macro", "alias_macro")
+
+
+def _ordinals(text: str, regex: re.Pattern, line) -> dict[int, tuple[int, int]]:
+    """offset -> (line, how many matches of regex precede it on that line) of each match in text."""
+    out, last, n = {}, 0, 0
+    for match in regex.finditer(text):
+        at = line(match.start())
+        n = n + 1 if at == last else 0
+        last = at
+        out[match.start()] = (at, n)
+    return out
+
+
+def address_ints(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, spelling) of each saddr or uaddr outside types.h, which defines them, other than in a cast another
+    check counts (pointer_as_int, redundant_cast, the patterns in _ADDRESS_INT_COUNTED) or an argument of an SDK
+    call that takes addresses as u32: an integer that holds an address is a pointer or a function pointer of some
+    type, and one that does not is a plain count or id."""
+    kept = blanked.kept()
+    if rel == "include/types.h" or "addr" not in kept:
+        return []
+    line = _line_index(kept)
+    found = _ordinals(kept, _ADDRESS_INT, line)
+    if not found:
+        return []
+    spans = sorted(m.span() for key in _ADDRESS_INT_COUNTED for m in blanked.matches(BY_KEY[key]))
+    ends = list(itertools.accumulate((b for _, b in spans), max))
+    starts = [a for a, _ in spans]
+    code = blanked()
+    counted = set()   # (line, n-th on the line) of tokens in code that kept's tokens map to
+    if _ADDRESS_INT.search(code):
+        tokens = _ordinals(code, _ADDRESS_INT, blanked.line)
+        offsets = sorted(tokens)
+        sdk = _sdk_arguments(code)
+        casts = {c.offset: code.find(")", c.offset) for c in _pointer_ints(blanked) + _redundant(blanked)}
+        casts.update((c.offset, code.find(")", c.offset)) for c in typed_casts(blanked) if sdk(c.offset))
+        # a callback's parameters are fixed by the caller (ARQCallback's u32)
+        values = _values(code)
+        casts.update(d.params for d in blanked.defs() + blanked.prototypes() if _passed_as_value(d.name, values))
+        for at, close in casts.items():
+            for index in range(bisect.bisect_left(offsets, at), bisect.bisect_left(offsets, close)):
+                counted.add(tokens[offsets[index]])
+    out = []
+    for at, place in found.items():
+        index = bisect.bisect_right(starts, at) - 1   # spans starting at or before the token
+        if index >= 0 and ends[index] > at or place in counted:
+            continue
+        cast = _ADDRESS_CAST.match(kept, _skip_back(kept, at))
+        if cast:
+            end = _operand_end(kept, cast.end())
+            if _ADDRESS_MATH_AFTER.match(kept, end) or _ADDRESS_MATH_BEFORE.search(kept, 0, cast.start()):
+                continue   # an address in arithmetic, or narrowed to its halves: what the integer type is for
+            out.append((place[0], _normal(kept[cast.start():end])))
+            continue
+        stop = re.compile(r"[;{}=,\n]").search(kept, at)
+        out.append((place[0], _normal(kept[at:stop.start() if stop else len(kept)])))
+    return out
+
+
+# (saddr) or (uaddr *): a cast to an address integer or a pointer to one
+_ADDRESS_CAST = re.compile(r"\(\s*(?:const\s+)?[su]addr\s*\**\s*\)\s*")
+_INTEGER_CAST = r"\(\s*(?:unsigned\s+|signed\s+)?(?:[us](?:8|16|32)|char|short|int|long|[su]addr)\s*\)"
+# a binary + - * / % & | ^ << >> after an operand, or its compound assignment
+_ADDRESS_MATH_AFTER = re.compile(r"\s*(?:[+*/%^]|-(?![->])|&(?!&)|\|(?!\|)|<<|>>)(?![+])")
+_ADDRESS_MATH_BEFORE = re.compile(r"(?:(?:[\w)\]]\s*(?:[+*/%^]|-|&|\|)|<<|>>)=?|" + _INTEGER_CAST + r")\s*\(?\s*$")
+
+
+def _skip_back(text: str, at: int) -> int:
+    """The offset of the ( before the type at `at` (spaces between), or `at` when there is none."""
+    index = at - 1
+    while index >= 0 and text[index] in " \t":
+        index -= 1
+    return index if index >= 0 and text[index] == "(" else at
+
+
+def _operand_end(text: str, at: int) -> int:
+    """The end of the operand a cast at `at` applies to: casts, unary operators, a name or a parenthesized
+    expression, and what follows it (calls, subscripts, members)."""
+    while True:
+        prefix = re.compile(r"\s*(?:[&*!~-](?![=&])|" + r"\(\s*(?:const\s+)?(?:(?:struct|class|union)\s+)?"
+                            r"[A-Za-z_][\w:]*\s*\**\s*\))").match(text, at)
+        if not prefix or prefix.end() == at:
+            break
+        at = prefix.end()
+    word = re.compile(r"\s*[A-Za-z_]\w*|\s*\d\w*").match(text, at)
+    if word:
+        at = word.end()
+    elif re.compile(r"\s*\(").match(text, at):
+        at = (_parenthesis(text, text.index("(", at)) or at) + 1
+    while True:
+        more = re.compile(r"\s*(?:->|\.(?!\.)|::)\s*~?[A-Za-z_]\w*|\s*[(\[]").match(text, at)
+        if not more:
+            return at
+        if more[0].endswith("("):
+            at = (_parenthesis(text, more.end() - 1) or more.end() - 1) + 1
+        elif more[0].endswith("["):
+            close = _matching_bracket(text, more.end() - 1)
+            at = close + 1 if close else more.end()
+        else:
+            at = more.end()
+
+
+def _matching_bracket(text: str, at: int) -> int | None:
+    depth = 0
+    for index in range(at, min(len(text), at + 400)):
+        depth += text[index] == "["
+        depth -= text[index] == "]"
+        if not depth:
+            return index
+    return None
+
+
+# memory and cache calls by their byte count (the last argument), the allocators by their only argument
+_BYTE_COUNT_CALL = re.compile(r"(?<![\w.>:])(memcpy|memset|memmove|bzero|strncpy|DCFlushRange|DCInvalidateRange|"
+                              r"DCStoreRange|fill_memory|move_data|alloc|alloc_from_heap|sys_alloc|xmalloc|malloc)"
+                              r"\s*\(")
+_ALLOCATORS = {"alloc", "alloc_from_heap", "sys_alloc", "xmalloc", "malloc"}
+_LITERAL_COUNT = re.compile(r"\s*(?:\(\s*(?:u32|s32|int|size_t|unsigned(?:\s+int)?)\s*\)\s*)?"
+                            r"(0x[0-9A-Fa-f]+|\d+)[uUlL]*\s*")
+
+
+def byte_counts(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, call) of each memory copy, fill or cache call, or allocation, given its byte count as a number other
+    than 0 or 1: the size of what it copies or allocates is sizeof or offsetof of a type, or a named constant."""
+    code = blanked()
+    out = []
+    for match in _BYTE_COUNT_CALL.finditer(code):
+        close = _parenthesis(code, match.end() - 1)
+        if close is None:
+            continue
+        args = code[match.end():close]
+        commas = _top_level(args, ",")
+        if bool(commas) == (match[1] in _ALLOCATORS):
+            continue
+        count = _LITERAL_COUNT.fullmatch(args[commas[-1] + 1:] if commas else args)
+        if count and int(count[1], 0) > 1:
+            out.append((blanked.line(match.start()), _normal(f"{match[1]}({args})")))
+    return out
+
+
+def byte_views(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each value read a byte at a time through its address, `((u8 *)&x)[i]`, other than a byte
+    variable or array's own. `*((u8 *)&x + n)` is punned_deref's and raw_offset's."""
+    return [(blanked.line(c.offset), c.text) for c in typed_casts(blanked)
+            if c.indexed and c.depth == 1 and c.address and c.cast in _BYTE_TYPES - {"void"}
+            and not (not c.member and c.declared in _BYTE_TYPES and not c.declared_depth)]
+
+
+# a name ending in a number: decimal digits, or after a _ a hex number that starts with a digit or is upper case
+# (`bit2000`, `flag_3cc`, `step_4430`; `pict05a` and `float2dec` end in words)
+_NUMBER_TAIL = re.compile(r"(?<=[a-z])\d{3,}$|_(?:\d{3,}|(?=[0-9A-F]*\d)(?:\d[0-9a-f]{2,}|[0-9A-F]{3,}))$")
+# numbers that are the thing named: a pixel format (`argb_to_rgb555`), a quest opcode whose community name is its
+# number (`qst_op_nop_F821`, after newserv's nop_F821)
+_NAMED_NUMBER = re.compile(r"(?i:a?rgba?|bgra?)\d+$|^qst_op_\w*_F[89A-F][0-9A-F]{2}$")
+# names other checks count: address and offset names, decompiler names, padding
+_NUMBERED_ELSEWHERE = ("data_label", "function_placeholder", "address_in_name", "offset_member", "hex_name",
+                       "hash_type", "decomp_temp", "stack_local", "arg_name", "ghidra_temp", "slot_name",
+                       "blob_type")
+_PAD_NAME = re.compile(r"(?:m_)?pad_?[0-9A-Fa-f]+$")
+
+
+def number_names(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, name) of each function, member function or file-scope variable declared or defined with a name
+    ending in a number (`set_flag_400`, `run_step_4430`) that no other name check counts: the number is a flag,
+    an offset or a step the name should say in words."""
+    code = blanked()
+    if not re.search(r"\d{3}|[0-9A-Fa-f]{3}\b", code):
+        return []
+    found = {}
+    for d in [*blanked.defs(), *blanked.prototypes()]:
+        found.setdefault(d.params[0], d.name.rsplit("::", 1)[-1])
+    for name, (_, _, at, _) in _global_decls(code).items():
+        found.setdefault(at, name)
+    out = []
+    for at, name in sorted(found.items()):
+        if _NUMBER_TAIL.search(name) and not _PAD_NAME.match(name) and not _ADDRESS_IDENT.search(name) \
+                and not _NAMED_NUMBER.search(name) \
+                and not any(BY_KEY[key].regex.search(name) for key in _NUMBERED_ELSEWHERE):
+            out.append((blanked.line(at), name))
+    return out
+
+
+_LABEL_USE = re.compile(r"\bgoto\s+$")
+_LABEL_DEF = re.compile(r"\s*:(?!:)")
+_LABEL_START = re.compile(r"(?:^|[;{}])\s*$")
+_VAGUE_WORDS = {"unknown", "unk", "stuff", "thing", "something", "smth", "whatever", "mystery", "placeholder"}
+_VAGUE_HINT = re.compile(r"(?i)unk|stuff|thing|smth|whatever|mystery|placeholder")
+_WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+")
+
+
+def vague_names(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, identifier) of each identifier holding a word that says nothing (unknown, unk, stuff, thing,
+    something, smth, whatever, mystery, placeholder), its words split at _ and case changes. Names offset_member and
+    address_type count (`unk_30`, `TUnk_804C88A8`) and names holding an address are theirs; a goto label names a case
+    of the code (`goto unknown;` for an unrecognized format), not a thing nobody has read."""
+    kept = blanked.kept()
+    if not _VAGUE_HINT.search(kept):
+        return []
+    spans = sorted(m.span() for key in ("offset_member", "address_type") for m in blanked.matches(BY_KEY[key]))
+    ends = list(itertools.accumulate((b for _, b in spans), max))
+    starts = [a for a, _ in spans]
+    line = _line_index(kept)
+    out = []
+    for match in _IDENTIFIER.finditer(kept):
+        name = match[0]
+        if not _VAGUE_HINT.search(name) or not any(w.lower() in _VAGUE_WORDS for part in name.split("_")
+                                                   for w in _WORD.findall(part)):
+            continue
+        index = bisect.bisect_left(starts, match.end()) - 1   # spans starting before the name ends
+        if index >= 0 and ends[index] > match.start() or _ADDRESS_IDENT.search(name) \
+                or _LABEL_USE.search(kept, 0, match.start()) or _LABEL_DEF.match(kept, match.end()) \
+                and _LABEL_START.search(kept, 0, match.start()):
+            continue
+        out.append((line(match.start()), name))
+    return out
 
 
 _VOID_CAST = re.compile(r"\(\s*(?:const\s+)?void\s*\*\s*\)\s*(?!\s|0\b|NULL\b|\)|,)")
@@ -1390,6 +1675,8 @@ def register_names(text: str, blanked: "_Blanked") -> list[tuple[int, str]]:
 
 _SIZE_ASSERT = re.compile(r"\btypedef\s+(?:char|int|u8|s8)\s+\w+\s*\[\s*\(?\s*[^;\]]*?\?\s*1\s*:\s*-\s*1\s*\)?\s*\]")
 _SELF_ASSIGNED = re.compile(r"=\s*([A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*|\[\s*\w+\s*\])*)\s*;")
+# a volatile variable's declaration: `x = x;` on it is a load and a store, not a no-op
+_VOLATILE = r"\b(?:volatile|v[us](?:8|16|32|64)|vf(?:32|64))\b"
 _CONSTANT_TEST = re.compile(r"if\s*\(\s*(?:0|1|true|false|TRUE|FALSE)\s*\)|while\s*\(\s*(?:0|false|FALSE)\s*\)")
 
 
@@ -1407,7 +1694,8 @@ def no_ops(blanked: "_Blanked") -> list[tuple[int, str]]:
             end -= 1
         start = end - len(m[1])
         if start >= 0 and code[start:end] == m[1] and \
-                not (start and (_word(code[start - 1]) or code[start - 1] in ".>*")):
+                not (start and (_word(code[start - 1]) or code[start - 1] in ".>*")) and \
+                not re.search(_VOLATILE + r"[^;{}()*]*\b" + re.escape(m[1]) + r"\s*[;=,\[]", code):
             out.append((start, _normal(code[start:m.end()])))
     for m in _CONSTANT_TEST.finditer(code):
         if not (m.start() and _word(code[m.start() - 1])):
@@ -1735,7 +2023,8 @@ def param_names(files: Iterable[tuple[str, list]], counted: Container[str]) -> d
                     continue
                 site, line, good, other, other_line = (rel, dl, fn, def_rel, fl) if weak[0] == dn else \
                     (def_rel, fl, dn, rel, dl)
-                if site not in counted or (site, line, weak[0], good) in seen:
+                if site not in counted or (site, line, weak[0], good) in seen or \
+                        len(weak[0]) == 1 and Path(site).name in _STANDARD_HEADERS:   # ISO C's names: memcmp(s1, s2, n)
                     continue
                 seen.add((site, line, weak[0], good))
                 where = f"{other.rsplit('/', 1)[-1]}:{other_line}"
@@ -1787,11 +2076,459 @@ PARSED = {
     "cast_macro": lambda rel, text, blanked: cast_macros(blanked) if "define" in text else [],
     "static_this": lambda rel, text, blanked: static_this_calls(blanked) if "this" in text and "::" in text else [],
     "static_init": lambda rel, text, blanked: static_inits(text, blanked) if ".ctors" in text else [],
+    "address_int": lambda rel, text, blanked: address_ints(rel, blanked) if "addr" in text else [],
+    "byte_count": lambda rel, text, blanked: byte_counts(blanked) if "(" in text else [],
+    "byte_view": lambda rel, text, blanked: byte_views(blanked) if "*)" in text or "_cast" in text else [],
+    "number_name": lambda rel, text, blanked: number_names(blanked),
+    "vague_name": lambda rel, text, blanked: vague_names(blanked),
 }
 # Checks judged over the whole tree (see relations()): they depend on more than one file, or on the config. A
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
-               "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx"}
+               "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
+               "decl_mismatch", "fn_cast"}
+
+
+# --- declarations and function casts, judged over the whole tree ---------------------------------------------------
+# A file's typing facts (typing_facts()) are the type names it declares, its free functions and variables as
+# declared and defined, its class members' signatures and its casts to a function type; typing_relations() judges
+# them over the tree: decl_mismatch and fn_cast.
+
+# typedef R (*Name)(...); and typedef R (Class::*Name)(...);
+_FN_TYPEDEF = re.compile(r"\btypedef\s+([^;{}()]*?)\(\s*(?:([A-Za-z_]\w*)\s*::\s*)?\*\s*([A-Za-z_]\w*)\s*\)\s*\(")
+# the type a spelled cast names: R (*)(...) and R (Class::*)(...)
+_SPELLED_FN = re.compile(r"\(\s*([^()]*?)\(\s*(?:[A-Za-z_]\w*\s*::\s*)?\*\s*\)\s*\(")
+_NAME_CAST = re.compile(r"\(\s*([A-Za-z_]\w*)\s*\)\s*(?=[&\w(\-+~!])|\breinterpret_cast\s*<\s*([A-Za-z_]\w*)\s*>\s*\(")
+# a cast spelled as a function pointer type: (void (*)(s32))handler
+_SPELLED_FN_CAST = re.compile(r"\(\s*(?:const\s+)?[A-Za-z_][\w\s]*?[\s*&]*\(\s*(?:[A-Za-z_]\w*\s*::\s*)?\*\s*\)\s*"
+                              r"\((?:[^()]|\([^()]*\))*\)\s*\)\s*(?=[&\w(])")
+_CAST_OPERAND = re.compile(r"\s*(&\s*)?([A-Za-z_][\w:]*|-?\s*(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*)")
+_NULL_OPERAND = {"0", "NULL", "nullptr"}
+_CALL_WORDS = _C_KEYWORDS | {"if", "while", "for", "switch", "return", "sizeof", "catch", "defined", "operator",
+                             "alignof", "decltype", "typeof", "__typeof__", "case", "do", "else", "goto", "new",
+                             "delete", "throw", "asm", "__asm__", "__attribute__", "__declspec"}
+_CAST_LEAD = {"return", "case", "else", "do"}   # words a cast may follow
+_ALL_CAPS_CALL = re.compile(r"\b[A-Z_][A-Z0-9_]*\s*\((?:[^()]|\([^()]*\))*\)")
+_TYPE_DROP = re.compile(r"\b(?:struct|class|union|enum|register|typename|inline|__inline|extern|static|virtual|"
+                        r"explicit|friend|asm|__asm|__asm__|auto)\b")
+_BUILTIN = {"unsigned", "signed", "short", "long", "int", "char", "float", "double", "void", "bool", "wchar_t",
+            "const", "volatile"}
+_KR_AFTER = re.compile(r"\s*(?!(?:const|volatile|throw|noexcept|override|final|__attribute__|asm|__asm__)\b)"
+                       r"[A-Za-z_]")
+_CONDITION = re.compile(r"\s*#\s*(?:(ifdef|ifndef)\s+([A-Za-z_]\w*)|(if)\s+(!?)\s*(?:defined\s*\(?\s*)?"
+                        r"([A-Za-z_]\w*|0|1)\s*\)?\s*$|(elif|else|endif)\b)")
+
+
+def _conditions(kept: str) -> list[frozenset]:
+    """Per line (index line - 1), the (macro, defined) pairs the enclosing #if arms assume: #ifdef X and #if X or
+    defined(X) assume X, #ifndef X and the #else of #ifdef X assume it is not; any other condition assumes
+    nothing. #if 0 arms assume ("0", True), which no compiler takes."""
+    out, stack = [], []
+    for text in kept.split("\n"):
+        match = _CONDITION.match(text)
+        if match and match[1]:
+            stack.append([(match[2], match[1] == "ifdef")])
+        elif match and match[3]:
+            name = match[5]
+            stack.append([("0", True)] if name == "0" and not match[4] else [] if name in ("0", "1")
+                         else [(name, not match[4])])
+        elif match and match[6] == "endif":
+            if stack:
+                stack.pop()
+        elif match and match[6]:
+            if stack:
+                stack[-1] = [(name, not defined) for name, defined in stack[-1]] if match[6] == "else" \
+                    and len(stack[-1]) == 1 else []
+        elif re.match(r"\s*#\s*(?:if|elif)\b", text):
+            stack.append([]) if re.match(r"\s*#\s*if\b", text) else (stack and stack.__setitem__(-1, []))
+        out.append(frozenset(pair for arm in stack for pair in arm))
+    return out
+
+
+def _compatible(a: frozenset, b: frozenset) -> bool:
+    """Two places a compiler can see in one build: no macro assumed defined at one and undefined at the other."""
+    return not any((name, not defined) in b for name, defined in a)
+
+
+_POINTER_TO_FUNCTION = re.compile(r"\(\s*(?:[A-Za-z_]\w*\s*::\s*)?\*\s*\)\s*\(")
+
+
+def _type_text(text: str) -> str:
+    """A type as written, keywords that do not change it dropped and spacing made canonical; a pointer to
+    function's parameters lose their names."""
+    text = _ALL_CAPS_CALL.sub(" ", _drop_attributes(text))
+    text = _TYPE_DROP.sub(" ", text)
+    found = _POINTER_TO_FUNCTION.search(text)
+    if found:
+        close = _parenthesis(text, found.end() - 1)
+        if close is not None:
+            inner = text[found.end():close]
+            kinds = [] if inner.strip() in ("", "void") else \
+                [p.strip() if p.strip() == "..." else (_without_name(p) or ("", _type_text(p)))[1]
+                 for p in _declarators(inner)]
+            text = text[:found.end()] + ",".join(kinds) + text[close:]
+    return re.sub(r"\s*([*&,()\[\]])\s*", r"\1", " ".join(text.split()))
+
+
+_TRAILING_MACRO = re.compile(r"(?<=[\w\])])(?:\s+[A-Z_][A-Z0-9_]+)+\s*$")   # s32 channel FRAME_ALIGN
+
+
+def _without_name(piece: str) -> tuple[str, str] | None:
+    """(name, type) of one declarator with its specifiers: the type is the text without the name. A macro word
+    after the name (an alignment) is not part of it."""
+    equals = _top_level(piece, "=")
+    piece = piece[:equals[0]] if equals else piece
+    trailing = _TRAILING_MACRO.search(piece)
+    if trailing and len([n for n in _IDENTIFIER.findall(piece[:trailing.start()]) if n not in _C_KEYWORDS]) > 1:
+        piece = piece[:trailing.start()]
+    found = _declared(piece)
+    if not found or found[0] in _NOT_A_NAME:
+        return None
+    at = piece.rfind(found[0])
+    return found[0], _type_text(piece[:at] + " " + piece[at + len(found[0]):])
+
+
+def _params(code: str, span: tuple[int, int]) -> tuple[str, ...]:
+    inner = _ALL_CAPS_CALL.sub(" ", _drop_attributes(code[span[0] + 1:span[1]]))
+    if inner.strip() in ("", "void"):
+        return ()
+    out = []
+    for piece in _declarators(inner):
+        if piece.strip() == "...":
+            out.append("...")
+            continue
+        found = _without_name(piece)
+        out.append(found[1] if found and found[1] else _type_text(piece))
+    return tuple(out)
+
+
+def _return_type(code: str, d: Definition) -> str:
+    start = max(code.rfind(c, 0, d.params[0]) for c in ";{}") + 1
+    head = _drop_attributes(code[start:d.params[0]])
+    at = head.rfind(d.name.split("::")[-1])
+    head = head[:at] if at >= 0 else head
+    head = re.sub(r"\b(?:public|private|protected)\s*:", " ", head)
+    return _type_text(head)
+
+
+def typing_facts(rel: str, blanked: "_Blanked") -> dict:
+    """The facts typing_relations() reads from one file (see the section comment)."""
+    text, code = blanked.text, blanked()
+    facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "variables": [], "casts": [],
+                   "spelled": [], "members": []}
+    conditions = None
+    c_file = Path(rel).suffix.lower() == ".c"
+    if "typedef" in text:
+        for match in _FN_TYPEDEF.finditer(code):
+            close = _parenthesis(code, match.end() - 1)
+            if close:
+                facts["fn_types"].append((match[3], _type_text(match[1]), _params(code, (match.end() - 1, close))))
+    items: list[tuple[int, int, bool, bool]] = []
+    _file_scope(text, code, 0, len(code), False, items)
+    for begin, end, body, _ in items:
+        if body:
+            continue
+        head = _ALL_CAPS_CALL.sub(lambda m: " " * len(m[0]), _drop_attributes(_unbraced(code[begin:end])))
+        if not head.strip():
+            continue
+        typedef = re.match(r"\s*typedef\b", head)
+        if not typedef and (re.match(r"\s*(?:template|using|namespace|static_assert|friend)\b", head)
+                            or re.fullmatch(r"\s*(?:struct|class|union|enum)\s+\w+\s*", head)):
+            continue
+        rest = head[typedef.end():] if typedef else head
+        pieces = _declarators(rest)
+        first = _without_name(pieces[0])
+        if first is None:
+            continue
+        lead = re.match(r"[^*&(\[]*", pieces[0])[0]
+        lead = lead[:lead.rfind(first[0])] if first[0] in lead else lead
+        declared = [first]
+        for piece in pieces[1:]:
+            found = _without_name(lead + " " + piece)
+            if found:
+                declared.append(found)
+        if typedef:
+            member = re.search(r"\(\s*[A-Za-z_]\w*\s*::\s*\*\s*([A-Za-z_]\w*)\s*\)", rest)
+            if member:   # R (Class::*Name)(...): the name is inside
+                declared = [(member[1], _type_text(rest[:member.start(1)] + rest[member.end(1):]))]
+            facts["typedefs"] += [(name, kind) for name, kind in declared if kind and kind != name]
+            continue
+        if any(kind.endswith(")") and "(*)" not in kind and "(" in kind for _, kind in declared):
+            continue   # a function's prototype: definitions() reads those
+        extern = bool(re.match(r"\s*extern\b", rest)) and not _top_level(rest, "=")
+        static = bool(re.search(r"\bstatic\b", lead))
+        if conditions is None:
+            conditions = _conditions(blanked.kept())
+        line = blanked.line(begin + len(head) - len(head.lstrip()))
+        if ("0", True) in conditions[line - 1]:
+            continue
+        for name, kind in declared:
+            facts["variables"].append((name, not extern, static, kind, line, conditions[line - 1]))
+    for is_def, found in ((True, blanked.defs()), (False, blanked.prototypes())):
+        for d in found:
+            if (d.in_class or d.scope or "::" in d.name) and "operator" not in d.name and d.owner \
+                    and "(" in text:
+                name = d.name.split("::")[-1]
+                if name != d.owner and not name.startswith("~"):
+                    ret = re.sub(r"(?:\s*[A-Za-z_]\w*\s*(?:<[^<>]*>\s*)?::\s*)+$", "", _return_type(code, d))
+                    facts["members"].append((d.owner, name, ret, _params(code, d.params)))
+            if d.in_class or d.scope or "::" in d.name or "operator" in d.name or _MACRO_NAME.fullmatch(d.name):
+                continue
+            start = max(code.rfind(c, 0, d.params[0]) for c in ";{}") + 1
+            head = code[start:d.params[0]]
+            if re.search(r"\b(?:typedef|template|using|friend)\b", head) \
+                    or not is_def and _KR_AFTER.match(code, d.params[1] + 1, d.open):
+                continue   # not a function, or an old-style definition's head
+            if conditions is None:
+                conditions = _conditions(blanked.kept())
+            line = blanked.line(d.params[0])
+            if ("0", True) in conditions[line - 1]:
+                continue
+            empty = not code[d.params[0] + 1:d.params[1]].strip()
+            facts["functions"].append((d.name, is_def, bool(re.search(r"\bstatic\b", head)), _return_type(code, d),
+                                       _params(code, d.params), line, conditions[line - 1], empty, c_file))
+    if "(" in text:
+        for match in _NAME_CAST.finditer(code):
+            name = match[1] or match[2]
+            if name in _BUILTIN or name in _CALL_WORDS:
+                continue
+            if match[1]:
+                before = code[:match.start()].rstrip()
+                word = re.search(r"[A-Za-z_]\w*$", before)
+                if before.endswith((")", "]")) or word and word[0] not in _CAST_LEAD:
+                    continue
+                operand = _CAST_OPERAND.match(code, match.end())
+            else:
+                close = _parenthesis(code, match.end() - 1) or match.end()
+                operand = _CAST_OPERAND.match(code[:close], match.end())
+            what = (operand[1] or "").replace(" ", "") + operand[2].replace(" ", "") if operand else "(...)"
+            if what in _NULL_OPERAND:
+                continue
+            facts["casts"].append((name, f"({name}){what}", blanked.line(match.start()),
+                                   operand[2] if operand and not operand[2][:1].isdigit() else ""))
+        for match in _SPELLED_FN_CAST.finditer(code):
+            operand = _CAST_OPERAND.match(code, match.end())
+            what = (operand[1] or "").replace(" ", "") + operand[2].replace(" ", "") if operand else "(...)"
+            if what not in _NULL_OPERAND:
+                kind = _SPELLED_FN.match(match[0])
+                close = _parenthesis(match[0], kind.end() - 1) if kind else None
+                signature = (_type_text(kind[1]), _params(match[0], (kind.end() - 1, close))) if close else None
+                facts["spelled"].append((f"{_type_text(match[0])}{what}", blanked.line(match.start()), signature,
+                                         operand[2] if operand and not operand[2][:1].isdigit() else ""))
+    return facts
+
+
+def _builtin(words: list[str]) -> str:
+    """One canonical spelling of a run of type keywords: unsigned int for unsigned, long for signed long int."""
+    cv = sorted({w for w in words if w in ("const", "volatile")})
+    base = [w for w in words if w not in ("const", "volatile")]
+    if base:
+        longs = base.count("long")
+        unsigned = "unsigned" in base
+        rest = {w for w in base if w not in ("unsigned", "signed", "long", "int", "short")}
+        if rest == {"char"}:
+            base = ["unsigned char"] if unsigned else ["signed char"] if "signed" in base else ["char"]
+        elif rest:
+            base = [("long " if longs else "") + " ".join(sorted(rest))]
+        else:
+            size = "short" if "short" in base else "long long" if longs > 1 else "long" if longs else "int"
+            base = [("unsigned " if unsigned else "") + size]
+    return " ".join(cv + base)
+
+
+class _Types:
+    """Types read the same however a unit spells them: each typedef name replaced by what it names (when the tree
+    gives it one meaning), struct tags and builtin keywords made canonical."""
+
+    def __init__(self, typedefs: Iterable[tuple[str, str]]):
+        named = collections.defaultdict(set)
+        for name, kind in typedefs:
+            if not re.fullmatch(r"__\w+__", kind):   # a compiler's own (__SIZE_TYPE__) names nothing here
+                named[name].add(kind)
+        self.typedefs = {name: next(iter(kinds)) for name, kinds in named.items() if len(kinds) == 1}
+        self.memo: dict[str, str] = {}
+        for _ in range(2):   # a name typedef'd twice the same way (short int, signed short) has that meaning
+            for name, kinds in named.items():
+                if name not in self.typedefs and len({self.canon(kind) for kind in kinds}) == 1:
+                    self.typedefs[name] = self.canon(next(iter(kinds)))
+            self.memo = {}
+
+    def canon(self, kind: str) -> str:
+        if kind in self.memo:
+            return self.memo[kind]
+        out = kind
+        for _ in range(8):
+            new = _IDENTIFIER.sub(lambda m: self._expand(m[0], out, m.start(), m.end()), out)
+            if new == out:
+                break
+            out = new
+        tokens = re.findall(r"[A-Za-z_]\w*|\[[^\]]*\]|\.\.\.|[^\sA-Za-z_]", out)
+        words, parts = [], []
+        for token in tokens + [""]:
+            if token in _BUILTIN:
+                words.append(token)
+                continue
+            if words:
+                parts.append(_builtin(words))
+                words = []
+            if token.startswith("["):
+                size = token[1:-1].strip()
+                try:
+                    size = str(int(size.rstrip("uUlL"), 0))
+                except ValueError:
+                    size = "?" if size else ""
+                token = f"[{size}]"
+            if token:
+                parts.append(token)
+        out = " ".join(parts)
+        out = re.sub(r"\s*([*&,()\[\]])\s*", r"\1", out)
+        self.memo[kind] = out
+        return out
+
+    def _expand(self, word: str, text: str, start: int, end: int) -> str:
+        target = self.typedefs.get(word)
+        if target is None or target == word:
+            return word
+        if re.search(r"[\[(*&]", target):
+            # an array, function or pointer type only stands alone (or after const): Mtx, const Mtx
+            alone = re.fullmatch(r"\s*(?:(?:const|volatile)\s+)*", text[:start]) and not text[end:].strip()
+            return target if alone else word
+        return target
+
+    def param(self, kind: str) -> str:
+        """A parameter's type as the function's type has it: arrays and functions become pointers, a top-level
+        const or volatile is dropped."""
+        out = self.canon(kind)
+        array = re.match(r"([^\[]*?)\[[^\]]*\](.*)$", out)
+        if array and "(" not in array[1]:
+            out = f"{array[1]}*" if not array[2] else f"{array[1]}(*){array[2]}"
+        if not re.search(r"[*&\[(]", out):
+            out = re.sub(r"\b(?:const|volatile)\s*", "", out).strip()
+        out = re.sub(r"\*(?:const|volatile)$", "*", out)
+        return out
+
+    def value(self, kind: str) -> str:
+        return self.param(kind) if not re.search(r"[*&\[(]", self.canon(kind)) else self.canon(kind)
+
+
+def _known(kind: str) -> bool:
+    """A type reads as one: no two names side by side (a macro word left in front of it, OBJECT_NAMES u32)."""
+    return not re.search(r"(?<![\w])(?!(?:const|volatile|unsigned|signed|short|long|int|char|float|double|void|bool)"
+                         r"\b)[A-Za-z_]\w* (?!(?:const|volatile)\b)[A-Za-z_]\w*", kind) \
+        or bool(re.fullmatch(r"[\w ]*", kind) and all(w in _BUILTIN for w in kind.split()))
+
+
+def _same_array(a: str, b: str) -> bool:
+    """A variable's types agree; a dimension left out or named by a constant matches any size."""
+    if a == b:
+        return True
+    if re.sub(r"\[[^\]]*\]", "[]", a) != re.sub(r"\[[^\]]*\]", "[]", b):
+        return False
+    return all(x == y or x in ("", "?") or y in ("", "?")
+               for x, y in zip(re.findall(r"\[([^\]]*)\]", a), re.findall(r"\[([^\]]*)\]", b)))
+
+
+def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[str, list[Finding]]:
+    """decl_mismatch and fn_cast by file, for the files in counted (facts: typing_facts() of every
+    file of the revision, library files included)."""
+    out = collections.defaultdict(list)
+    types = _Types(pair for f in facts.values() for pair in f["typedefs"])
+
+    # fn_cast: a cast to a function type, unless what it casts is a function of that type already
+    def signature(ret: str, params: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
+        return types.value(ret), tuple(types.param(p) for p in params)
+
+    fn_types = collections.defaultdict(set)   # typedef name -> its signatures, over the tree
+    local_types = {}                          # (file, typedef name) -> the signature it has there
+    for rel, f in facts.items():
+        for name, ret, params in f["fn_types"]:
+            fn_types[name].add(signature(ret, params))
+            local_types[(rel, name)] = signature(ret, params)
+    free, free_defined = collections.defaultdict(set), collections.defaultdict(set)
+    for rel, f in facts.items():
+        for name, is_def, _, ret, params, *_ in f["functions"]:
+            (free_defined if is_def else free)[name].add(signature(ret, params))
+    for name, defined in free_defined.items():
+        free[name] = defined   # what the function is, whatever a prototype says
+    members = collections.defaultdict(set)
+    for rel, f in facts.items():
+        for owner, name, ret, params in f["members"]:
+            members[(owner, name)].add(signature(ret, params))
+
+    def same(targets: set, operand: str) -> bool:
+        parts = operand.split("::")
+        found = members.get((parts[-2], parts[-1])) if len(parts) > 1 else free.get(operand)
+        return bool(found) and len(found) == 1 and next(iter(found)) in targets
+
+    for rel, f in facts.items():
+        if rel not in counted:
+            continue
+        for name, text, line, operand in f["casts"]:
+            if name in fn_types:
+                targets = {local_types[(rel, name)]} if (rel, name) in local_types else fn_types[name]
+                if not same(targets, operand):
+                    out[rel].append(Finding("fn_cast", text, line))
+        for text, line, kind, operand in f["spelled"]:
+            if not kind or not same({signature(*kind)}, operand):
+                out[rel].append(Finding("fn_cast", text, line))
+
+    # decl_mismatch
+    functions = collections.defaultdict(list)
+    for rel, f in facts.items():
+        for name, is_def, static, ret, params, line, cond, empty, c_file in f["functions"]:
+            functions[name].append((rel, is_def, static, ret, params, line, cond, empty, c_file))
+    standard = {name for rel, f in facts.items() if Path(rel).name in _STANDARD_HEADERS
+                for name, *_ in f["functions"]}
+    for name, places in functions.items():
+        if name in standard:
+            continue
+        shared = [p for p in places if p[1] and not p[2]]
+        for rel, is_def, static, ret, params, line, cond, empty, c_file in places:
+            if is_def or rel not in counted:
+                continue
+            own = [p for p in places if p[0] == rel and p[1] and p[2]]
+            if own or static:
+                defs = own
+            else:
+                defs = shared
+            defs = [d for d in defs if _compatible(cond, d[6])]
+            if len(defs) != 1:
+                continue
+            drel, _, _, dret, dparams, _, _, dempty, dc_file = defs[0]
+            why = []
+            if ret and dret and _known(types.value(ret)) and _known(types.value(dret)) \
+                    and types.value(ret) != types.value(dret):
+                why.append(f"returns {ret}, defined {dret}")
+            if (empty or dempty) and (c_file or dc_file):
+                pass   # C: () declares no parameter types
+            elif len(params) != len(dparams):
+                why.append(f"{len(params)} parameters, defined {len(dparams)}")
+            else:
+                why += [f"parameter {i + 1} {a}, defined {b}" for i, (a, b) in enumerate(zip(params, dparams))
+                        if types.param(a) != types.param(b) and _known(types.param(a)) and _known(types.param(b))]
+            if why:
+                where = "this file" if drel == rel else Path(drel).name
+                out[rel].append(Finding("decl_mismatch", f"{name}: {'; '.join(why)} (defined in {where})", line))
+    variables = collections.defaultdict(list)
+    for rel, f in facts.items():
+        for name, is_def, static, kind, line, cond in f["variables"]:
+            variables[name].append((rel, is_def, static, kind, line, cond))
+    for name, places in variables.items():
+        shared = [p for p in places if p[1] and not p[2] and Path(p[0]).suffix.lower() not in HEADER_SUFFIXES]
+        for rel, is_def, static, kind, line, cond in places:
+            if is_def or rel not in counted:
+                continue
+            defs = [d for d in shared if _compatible(cond, d[5])]
+            if len(defs) != 1:
+                continue
+            drel, _, _, dkind, _, _ = defs[0]
+            a, b = types.canon(kind), types.canon(dkind)
+            if _known(a) and _known(b) and not _same_array(a, b):
+                where = "this file" if drel == rel else Path(drel).name
+                out[rel].append(Finding("decl_mismatch", f"{name}: declared {kind}, defined {dkind} "
+                                                         f"(defined in {where})", line))
+
+    return dict(out)
 
 
 # --- per-file scan ----------------------------------------------------------------------------------------------
@@ -1842,6 +2579,7 @@ class FileScan:
     typed_fields: set = dataclasses.field(default_factory=set)   # fields declared with another type
     prototypes: list = dataclasses.field(default_factory=list)   # header: see free_prototypes()
     c_definitions: list = dataclasses.field(default_factory=list)   # C++ source: see extern_c_defined()
+    typing: dict = dataclasses.field(default_factory=dict)          # see typing_facts()
 
 
 class _Blanked:
@@ -1979,7 +2717,7 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                     void_fields=void_fields, typed_fields=typed_fields,
                     prototypes=free_prototypes(blanked) if header else [],
                     c_definitions=extern_c_defined(text, blanked) if suffix in CPP_SUFFIXES and "extern" in text
-                    else [])
+                    else [], typing=typing_facts(rel, blanked))
 
 
 class ClassMap:
@@ -2154,7 +2892,7 @@ def void_functions(scans: dict[str, FileScan], library: dict[str, tuple[list, li
     every class declaring it declares void *. A name is a function when some file declares or defines one by it
     and no class has it (a constructor's name is its class's)."""
     functions = {name.rsplit("::", 1)[-1] for sigs in [*(s.signatures for s in scans.values()),
-                                                      *(sigs for sigs, _ in library.values())]
+                                                      *(sigs for sigs, *_ in library.values())]
                  for _, name, _ in sigs}
     functions -= set(classes.bases) | set(classes.aliases)
     void = set().union(*(s.void_fields for s in scans.values()))
@@ -2168,7 +2906,7 @@ def void_functions(scans: dict[str, FileScan], library: dict[str, tuple[list, li
 
 
 def relations(scans: dict[str, FileScan], config: "Config | None" = None,
-              library: dict[str, tuple[list, list]] | None = None,
+              library: dict[str, tuple[list, list, dict]] | None = None,
               members: dict[str, list[Finding]] | None = None) -> dict[str, list[Finding]]:
     """Findings that depend on more than one file, by the file they are in: classes declared twice,
     extern "C" in headers on functions a C++ unit defines, parameters named differently in a prototype and its
@@ -2181,15 +2919,18 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
         out[rel] += found
     library = library or {}
     for rel, found in param_names([*sorted((rel, s.signatures) for rel, s in scans.items()),
-                                   *sorted((rel, sigs) for rel, (sigs, _) in library.items())], scans).items():
+                                   *sorted((rel, sigs) for rel, (sigs, *_) in library.items())], scans).items():
         out[rel] += found
     for rel, found in repeated_prototypes({rel: s.prototypes for rel, s in scans.items() if s.prototypes},
-                                          {rel: protos for rel, (_, protos) in library.items() if protos},
+                                          {rel: protos for rel, (_, protos, _) in library.items() if protos},
                                           config).items():
         out[rel] += found
     for rel, found in void_functions(scans, library, classes).items():
         out[rel] += found
     for rel, found in misplaced_units(scans).items():
+        out[rel] += found
+    for rel, found in typing_relations({**{rel: facts for rel, (*_, facts) in library.items()},
+                                        **{rel: s.typing for rel, s in scans.items()}}, scans).items():
         out[rel] += found
     units = {Path(rel).stem for rel in scans if Path(rel).suffix.lower() not in HEADER_SUFFIXES}
     for rel, scan in scans.items():
@@ -2197,8 +2938,9 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
         found += [Finding("cross_cast", text, line) for declared, cast, text, line in scan.var_casts
                   if classes.unrelated(declared, cast)]
         if config is not None:
-            found += [Finding("header_extern_c", f'extern "C" {name}', line)
-                      for line, name in scan.c_functions if config.cxx_linkage(name)]
+            found += [Finding("header_extern_c", f'extern "C" {name}', line)   # a C standard header's are C's own
+                      for line, name in scan.c_functions
+                      if config.cxx_linkage(name) and Path(rel).name not in _STANDARD_HEADERS]
             found += [Finding("extern_c_cxx", f'extern "C" {name}', line)
                       for line, name in scan.c_definitions if config.mangled_only(name)]
         if Path(rel).suffix.lower() in HEADER_SUFFIXES and Path(rel).stem not in units:
@@ -2564,17 +3306,18 @@ def _row(key: str) -> dict:
         return {"key": key, "name": OWNERSHIP[key][0], "example": OWNERSHIP[key][1], "group": "ownership",
                 "category": OWNERSHIP_TITLE}
     p = BY_KEY[key]
-    return {"key": key, "name": p.name, "example": p.example, "group": p.group, "category": GROUPS[p.group]}
+    return {"key": key, "name": p.name, "example": p.example, "group": p.group, "category": GROUPS[p.group],
+            **({"fix": p.fix} if p.fix else {})}
 
 
-def library(texts: Iterable[tuple[str, str]]) -> dict[str, tuple[list, list]]:
-    """(signatures(), free_prototypes() of a public header) of library files (LIBRARY_ROOTS)."""
+def library(texts: Iterable[tuple[str, str]]) -> dict[str, tuple[list, list, dict]]:
+    """(signatures(), free_prototypes() of a public header, typing_facts()) of library files (LIBRARY_ROOTS)."""
     out = {}
     for rel, text in texts:
         if source_file(rel):
             blanked = _Blanked(text)
             header = Path(rel).suffix.lower() in HEADER_SUFFIXES and _public(rel)
-            out[rel] = (signatures(blanked), free_prototypes(blanked) if header else [])
+            out[rel] = (signatures(blanked), free_prototypes(blanked) if header else [], typing_facts(rel, blanked))
     return out
 
 

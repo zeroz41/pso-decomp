@@ -190,7 +190,7 @@ void TBoss2Joint::init_params() {
              register_object(resistance_stats[0]));
     hp = 20000;
     hpmax = 20000;
-    set_state_flag_2();
+    add_altered_beast_attribute();
     movementParameters = &TBoss2Joint::movement;
     referenceHp = hpmax;
     wall_reach = 3.0f;

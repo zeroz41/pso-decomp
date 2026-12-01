@@ -68,7 +68,7 @@ struct TObjEnemy : public TObjChara {
     u32 state36C;
     s32 rt_index;  // the enemy type: enemy_name_for_rt_index and remap_area_sound_id take it, set_param stores it
     static s32 apply_by_index(s16 index, const EnemyStateRecord *record);
-    int apply_player_54a00();
+    int unregister_object();
     s32 mask_sub_flags(s32 mask);
 };
 LAYOUT_ASSERT(EnemyMoveParamsSize, sizeof(EnemyMoveParams) == 0x1C);

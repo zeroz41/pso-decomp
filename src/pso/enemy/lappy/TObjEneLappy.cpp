@@ -1115,7 +1115,7 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     register_object_by_id();
     scale = 6.0f * (1.0f + random_ratio());
     idle_timer = 30.0f * scale;
-    add_flags_2e4(1);
+    add_target_attributes(1);
     actorFlags |= 0x40000;
     action_table = lappy_motion_actions;
     set_action_table(action_table);

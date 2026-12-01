@@ -89,12 +89,12 @@ struct G_RemoveStatusEffect_6x0D {
 LAYOUT_ASSERT(G_RemoveStatusEffect_6x0DSize, sizeof(G_RemoveStatusEffect_6x0D) == 0xC);
 
 // 6x0C/6x0D: The layout the receive handlers read. Received by
-// handle_6x0C_add_or_remove_status_effect and handle_6x0D_add_or_remove_status_effect. Size
+// handle_6x0C_add_or_remove_status_effect and handle_6x0D_remove_status_effect. Size
 // checked: G_AddStatusEffect_6x0C::init and G_RemoveStatusEffect_6x0D::init set the header size to
 // 3 words.
 struct G_AddOrRemoveStatusEffect_6x0C_6x0D {
  struct G_ClientIDHeader header;
- u32 effect_type;
+ u32 kind; // 6x0C: the effect kind; 6x0D: the status slot (0-3) to clear
  f32 amount;
 };
 LAYOUT_ASSERT(G_AddOrRemoveStatusEffect_6x0C_6x0DSize, sizeof(G_AddOrRemoveStatusEffect_6x0C_6x0D) == 0xC);
@@ -318,14 +318,14 @@ LAYOUT_ASSERT(G_CreateInventoryItem_PC_V3_BB_6x2BSize, sizeof(G_CreateInventoryI
 struct G_CreateLobbyChair_6xAB {
  struct G_ClientIDHeader header;
  s16 animation_number;
- u16 flags; // bit 0: the sender has a keyboard; bit 1: the alternate chair animation
+ u16 flags; // bit 0: Shift was held, so the player uses the opposite gender's lobby motions; bit 1: the alternate chair animation
  void init();
  void bswap();
  void send();
  G_CreateLobbyChair_6xAB &operator=(G_CreateLobbyChair_6xAB &src);
- s32 has_keyboard();
+ s32 uses_opposite_gender_motions();
  s32 uses_alt_chair();
- void set_keyboard();
+ void set_opposite_gender_motions();
  void set_alt_chair();
 };
 LAYOUT_ASSERT(G_CreateLobbyChair_6xABSize, sizeof(G_CreateLobbyChair_6xAB) == 0x8);
@@ -442,7 +442,7 @@ struct G_DisableStealthSuitEffect_6x7B {
 LAYOUT_ASSERT(G_DisableStealthSuitEffect_6x7BSize, sizeof(G_DisableStealthSuitEffect_6x7B) == 0x4);
 
 // 6x38: A player donates to another player's photon blast gauge. Sent by
-// PhotonBlastGauge::draw_party_label; received by handle_6x38_donate_to_photon_blast. Size
+// PhotonBlastGauge::donate_to_photon_blast; received by handle_6x38_donate_to_photon_blast. Size
 // checked: G_DonateToPhotonBlast_6x38::init_subcommand_6x38 sets the header size to 2 words.
 struct G_DonateToPhotonBlast_6x38 {
  struct G_ClientIDHeader header;
@@ -455,13 +455,14 @@ struct G_DonateToPhotonBlast_6x38 {
 };
 LAYOUT_ASSERT(G_DonateToPhotonBlast_6x38Size, sizeof(G_DonateToPhotonBlast_6x38) == 0x8);
 
-// 6x72: A joining player has finished loading into the game. Sent by TLobby::on_game_player_add and
-// init_6x72_resume_packet; received by handle_6x72_done_loading_into_game. Size checked:
+// 6x72: Resume the game after a player joins. The leader sends it from TLobby::on_game_player_add
+// right after the join burst; the other clients paused when the player joined, and
+// handle_6x72_resume_game closes the "joined" dialog and resumes them. Size checked:
 // init_6x72_resume_packet sets the header size to 1 word.
-struct G_DoneLoadingIntoGame_6x72 {
+struct G_ResumeGame_6x72 {
  struct G_UnusedHeader header;
 };
-LAYOUT_ASSERT(G_DoneLoadingIntoGame_6x72Size, sizeof(G_DoneLoadingIntoGame_6x72) == 0x4);
+LAYOUT_ASSERT(G_ResumeGame_6x72Size, sizeof(G_ResumeGame_6x72) == 0x4);
 
 // 6x10/6x11: The Dragon's action state and target. Received by handle_6x10_dragon_boss_actions and
 // handle_6x11_dragon_boss_actions. Used by our code; size not checked against a sender yet.
@@ -844,13 +845,13 @@ LAYOUT_ASSERT(G_LevelUpAllTechniques_6x9BSize, sizeof(G_LevelUpAllTechniques_6x9
 struct G_LobbyAnimation_6x58 {
  struct G_ClientIDHeader header;
  s16 animation_number;
- u16 flags; // bit 0: the sender has a keyboard
+ u16 flags; // bit 0: Shift was held, so the player uses the opposite gender's lobby motions
  void init();
  void bswap();
  void send();
  G_LobbyAnimation_6x58 &operator=(G_LobbyAnimation_6x58 &src);
- s32 has_keyboard();
- void set_keyboard();
+ s32 uses_opposite_gender_motions();
+ void set_opposite_gender_motions();
 };
 LAYOUT_ASSERT(G_LobbyAnimation_6x58Size, sizeof(G_LobbyAnimation_6x58) == 0x8);
 
@@ -873,7 +874,7 @@ struct G_ModifyTradeProposal_6xA6 {
  struct G_ClientIDHeader header;
  u8 what;
  u8 result;
- // what 7: the member who left trade range.
+ // what 7: the member who left trade range. bswap leaves it alone, so it travels big-endian.
  s16 out_of_range_client_id;
  u32 item_id;
  u32 amount;
@@ -905,7 +906,7 @@ LAYOUT_ASSERT(G_MoveToPosition_6x41_6x42Size, sizeof(G_MoveToPosition_6x41_6x42)
 // G_NPCControl_6x69::init sets the header size to 3 words.
 struct G_NPCControl_6x69 {
  G_ClientIDHeader header;
- u16 controller_id;  // client that runs the NPC
+ u16 controller_id;  // 0/3: client that runs the new NPC; 1: the NPC player to release; 2: the new controller of every NPC
  u16 npc_client_id;  // player slot of the NPC
  s16 command;        // 0/3 create, 1 release, 2 take over all NPCs
  s16 npc_type;       // load_npc_player_template index
@@ -918,9 +919,10 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 // 6xA3, 6xA4 and 6xA5 (Olga Flow's actions) are OlgaFlowPlotActionMsg, OlgaFlowActionMsg and
 // OlgaFlowType2ActionMsg in pso/boss/olgaflow/OlgaFlowActions.h.
 
-// 6xAD: The actions of Olga Flow's subordinate parts. Received by
-// handle_6xAD_olga_flow_subordinate_boss_actions. Used by our code; size not checked against a
-// sender yet.
+// 6xAD: The actions of Olga Flow's subordinate parts. Sent by
+// send_6xAD_olga_flow_subordinate_boss_actions; received by
+// handle_6xAD_olga_flow_subordinate_boss_actions. Size checked:
+// build_6xAD_olga_flow_subordinate_boss_actions sets the header size to 17 words.
 struct G_OlgaFlowSubordinateBossActions_6xAD {
  struct G_UnusedHeader header;
  s8 actions[64];
@@ -1134,18 +1136,19 @@ struct G_BattleScores_6x7F {
 };
 LAYOUT_ASSERT(G_BattleScores_6x7FSize, sizeof(G_BattleScores_6x7F) == 0x24);
 
-// 6x6A: The boss warp flags. Sent by TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_flags and
-// TObjWarpBoss::send_cmd_6A; received by handle_6x6A_set_boss_warp_flags. Size checked:
-// G_SetBossWarpFlags_6x6A::init sets the header size to 2 words.
-struct G_SetBossWarpFlags_6x6A {
+// 6x6A: The boss warp's next state (1 or 2 from the senders). Sent by
+// TObjCityMainWarpChallenge::send_6x6A_set_boss_warp_state and TObjWarpBoss::send_cmd_6A; received
+// by handle_6x6A_set_boss_warp_state. Size checked:
+// G_SetBossWarpState_6x6A::init sets the header size to 2 words.
+struct G_SetBossWarpState_6x6A {
  struct G_EntityIDHeader header;
- s16 flags;  // signed on the client: handle_6x6A_set_boss_warp_flags reads it with lha into TObjWarpBoss::next_state
+ s16 state;  // signed on the client: handle_6x6A_set_boss_warp_state reads it with lha into TObjWarpBoss::next_state
  u16 unused;
  void send();
  void bswap();
  void init();
 };
-LAYOUT_ASSERT(G_SetBossWarpFlags_6x6ASize, sizeof(G_SetBossWarpFlags_6x6A) == 0x8);
+LAYOUT_ASSERT(G_SetBossWarpState_6x6ASize, sizeof(G_SetBossWarpState_6x6A) == 0x8);
 
 // 6x95: The challenge mode stage time. Sent by send_challenge_time; received by
 // handle_6x95_set_challenge_time. Size checked: build_6x95_packet sets the header size to 5 words.
@@ -1154,7 +1157,7 @@ struct G_SetChallengeTime_6x95 {
  struct G_ClientIDHeader header;
  s32 client_id;
  s32 time;
- // Sent and byte-swapped (G_SetChallengeTime_6x95::bswap) but never set; newserv's 6x95 ends at time.
+ // Sent and byte-swapped (G_SetChallengeTime_6x95::bswap) but never set.
  u32 unused[2];
  void bswap();
  void send();
@@ -1410,9 +1413,10 @@ struct G_SetTelepipeState_6x68 {
 };
 LAYOUT_ASSERT(G_SetTelepipeState_6x68Size, sizeof(G_SetTelepipeState_6x68) == 0x1C);
 
-// 6x4A: A player's shield blocks an attack. Sent by TObjPlayer::send_object_id_packet; received by
-// handle_6x4A_shield_attack. Size checked: G_ShieldAttack_6x4A::init sets the header size to 1
-// word.
+// 6x4A: A player guards against an attack that missed them (action state 10: the shield's guard, or
+// TEffGuard without a shield). Sent by TObjPlayer::send_6x4A_shield_attack; handle_6x4A_shield_attack
+// starts the guard reaction on the other clients. Size checked: G_ShieldAttack_6x4A::init sets the
+// header size to 1 word.
 struct G_ShieldAttack_6x4A {
  struct G_ClientIDHeader header;
  void init();
@@ -1527,7 +1531,7 @@ LAYOUT_ASSERT(G_SymbolChat_6x07Size, sizeof(G_SymbolChat_6x07) == 0x44);
 // the whole packet's size in bytes; the compressed data follows it. Sent by TLobby::send_cmd_6B,
 // TLobby::send_compressed_packet_6c, TLobby::send_6x6D_item_state and TLobby::send_6x6E_sync_game_state;
 // received by handle_6x6B_sync_game_state through handle_6x6E_sync_game_state. Used by our code; the data
-// starts at offset 8 (the handlers decode total_size - 8 bytes from there).
+// starts at offset 8, and Lzss::decode takes its length from the LZSS header there, not from total_size.
 struct CompressedSyncPacket {
  G_UnusedHeader header;
  s32 total_size;
@@ -1566,7 +1570,8 @@ struct G_SyncQuestRegister_6x77 {
 LAYOUT_ASSERT(G_SyncQuestRegister_6x77Size, sizeof(G_SyncQuestRegister_6x77) == 0xC);
 
 // 6x6E: The set flag state sent to a joining player, after decompression. Received by
-// handle_6x6E_sync_game_state. Layout from newserv, not used by our code yet.
+// handle_6x6E_sync_game_state, which reads it as the size block of GameStateSyncScratch
+// (pso/map/FloorPopulation.h).
 struct G_SyncSetFlagState_6x6E_Decompressed {
  u16 total_size;
  u16 entity_set_flags_size;
@@ -1670,31 +1675,32 @@ struct G_Unknown_6x36 {
  struct G_ParameterHeader header;
 };
 
-// 6x53: Runs action phase 0x13 on a player in the tl_03 state. Sent by
-// TObjPlayer::send_name_and_state; received by handle_6x53. Size checked: G_Unknown_6x53::init
-// sets the header size to 1 word.
-struct G_Unknown_6x53 {
+// 6x53: Puts a player into the freeze state (action state 19) on the other clients. Sent by
+// TObjPlayer::send_name_and_state; handle_6x53 enters the state if the player is in the tl_03 state.
+// Size checked: G_EnterFreezeState_6x53::init sets the header size to 1 word.
+struct G_EnterFreezeState_6x53 {
  struct G_ClientIDHeader header;
  void init();
  void send();
- G_Unknown_6x53 &operator=(const G_Unknown_6x53 &src);
+ G_EnterFreezeState_6x53 &operator=(const G_EnterFreezeState_6x53 &src);
 };
-LAYOUT_ASSERT(G_Unknown_6x53Size, sizeof(G_Unknown_6x53) == 0x4);
+LAYOUT_ASSERT(G_EnterFreezeState_6x53Size, sizeof(G_EnterFreezeState_6x53) == 0x4);
 
 // 6x54: Ignored: handle_6x54 is empty. Layout from newserv, not used by our code yet.
 struct G_Unknown_6x54 {
  struct G_ClientIDHeader header;
 };
 
-// 6x57: Runs action phase 0x16 on a player. Sent by TObjPlayer::send_6x57; received by
-// handle_6x57. Size checked: G_Unknown_6x57::init sets the header size to 1 word.
-struct G_Unknown_6x57 {
+// 6x57: Puts a player into the off-floor state (action state 22) on the other clients. Sent by
+// TObjPlayer::send_6x57; received by handle_6x57. Size checked: G_EnterOffFloorState_6x57::init
+// sets the header size to 1 word.
+struct G_EnterOffFloorState_6x57 {
  struct G_ClientIDHeader header;
  void init();
  void send();
- G_Unknown_6x57 &operator=(const G_Unknown_6x57 &src);
+ G_EnterOffFloorState_6x57 &operator=(const G_EnterOffFloorState_6x57 &src);
 };
-LAYOUT_ASSERT(G_Unknown_6x57Size, sizeof(G_Unknown_6x57) == 0x4);
+LAYOUT_ASSERT(G_EnterOffFloorState_6x57Size, sizeof(G_EnterOffFloorState_6x57) == 0x4);
 
 // 6x78: Toggles the TObjHashi entry of a client. Received by handle_6x78. Used by our code; size
 // not checked against a sender yet. The header is byte-swapped as a G_ClientIDHeader.
@@ -1709,12 +1715,12 @@ struct G_Unknown_6x78 {
 // 6x92: Sets one parameter of the online ending hex lines; the client id modulo 4 picks which.
 // Sent by TObjOnlineEndingHexMove::run_task and TAdGameStartGC::init_6x92; received by
 // handle_6x92. Size checked: TAdGameStartGC::init_6x92 sets the header size to 3 words.
-struct G_Unknown_6x92 {
+struct G_SetEndingHexLineParam_6x92 {
  struct G_UnusedHeader header;
  u32 client_id;
  f32 value;
 };
-LAYOUT_ASSERT(G_Unknown_6x92Size, sizeof(G_Unknown_6x92) == 0xC);
+LAYOUT_ASSERT(G_SetEndingHexLineParam_6x92Size, sizeof(G_SetEndingHexLineParam_6x92) == 0xC);
 
 // 6x91: The state of an attackable wall or object. Sent by TOAttackableCol::send_state_change and
 // init_6x91_subcommand; received by handle_6x91_update_attackable_col_state. Size checked:

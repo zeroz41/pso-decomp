@@ -160,7 +160,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             }
             break;
         case TECHNIQUE_RYUKER:
-            if (!is_flag_clear()) {
+            if (!is_warp_enabled()) {
                 return 0;
             }
             if (is_technique_ready() || get_game_play_mode() == 1) {
@@ -182,7 +182,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         case 10:
             break;
         case 11:
-            if (!is_flag_clear()) {
+            if (!is_warp_enabled()) {
                 return 0;
             }
             if (is_technique_ready()) {

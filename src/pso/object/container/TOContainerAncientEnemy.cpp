@@ -162,14 +162,12 @@ extern BmlResource *ancient_container_resource_bundle;
 void load_ancient_container_resources(void) {
     // The archive bundles occupy three consecutive linker records in base, VS2,
     // and Episode II order. Use the record layout to reach their descriptors.
-    const uaddr table = reinterpret_cast<uaddr>(&bm_o_container_ancient_resource_bundle);
-    const size_t stride = sizeof(AncientContainerBml);
-    const size_t descriptor_offset = offsetof(AncientContainerBml, descriptor);
+    AncientContainerBml *table = &bm_o_container_ancient_resource_bundle;
     s32 area = get_current_floor_area();
     BmlResource *p;
     if (enable_v2_features == 1 &&
         (area == AREA_BATTLE1 || area == AREA_VR_SPACESHIP_ALPHA || area == AREA_VR_SPACESHIP_BETA || area == AREA_GOL_DRAGON)) {
-        p = new BmlResource(1, reinterpret_cast<BmlResourceDescriptor *>(table + 2 * stride + descriptor_offset), 0, 0, NULL);
+        p = new BmlResource(1, &table[2].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_ex_box2_texture);
@@ -177,14 +175,14 @@ void load_ancient_container_resources(void) {
         ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_ex_box2_hahen02_texture);
     } else if (enable_v2_features == 1 &&
                (area == AREA_BATTLE2 || area == AREA_VR_TEMPLE_ALPHA || area == AREA_VR_TEMPLE_BETA || area == AREA_BARBA_RAY)) {
-        p = new BmlResource(1, reinterpret_cast<BmlResourceDescriptor *>(table + stride + descriptor_offset), 0, 0, NULL);
+        p = new BmlResource(1, &table[1].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_o_vs2container_r_texture);
         ancient_container_fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen1_r_texture);
         ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen2_r_texture);
     } else {
-        p = new BmlResource(1, reinterpret_cast<BmlResourceDescriptor *>(table + descriptor_offset), 0, 0, NULL);
+        p = new BmlResource(1, &table[0].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fe_obj_o_container_r_texture);

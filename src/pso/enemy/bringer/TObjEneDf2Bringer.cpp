@@ -309,7 +309,7 @@ void TObjEneDf2Bringer::init_enemy() {
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
     reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
-    set_state_8();
+    add_dark_attribute();
     this->movementParameters = &bringer_init_params;
     initialize_enemy_state(36);
     this->wall_reach = 20.0f;
@@ -1328,7 +1328,7 @@ void TObjEneDf2Bringer::render() {
         df2_bringer_render_rotation_x = twist_angle;
         df2_bringer_render_point_cursor = node_points;
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         fade = &renderFadeStates[view];
         show = 1;

@@ -169,7 +169,7 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     VecCopy(&floor_point, &position);
     in_group = 0;
     child_count = 0;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     actorFlags |= 0x40000;
     switch (variant) {
     default:

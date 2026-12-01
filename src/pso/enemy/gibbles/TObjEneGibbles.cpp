@@ -179,7 +179,7 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjE
     status_flags = 1;
     guarded_player = NULL;
     head_angle = 0;
-    add_flags_2e4(0x11);
+    add_target_attributes(0x11);
     actorFlags |= 0x06040000;
     armor_state = 0x101;
     reported_armor_state = 0x101;

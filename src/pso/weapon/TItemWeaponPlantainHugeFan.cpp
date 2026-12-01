@@ -11,7 +11,7 @@
 #include "pso/math/AngleUnits.h"
 
 void TItemShootPlantainHugeFan::render() {
-    if (is_owner_alive() && ((uaddr)model != 0U) && ((uaddr)texture_list != 0U)) {
+    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
         push_matrix();
         begin_effect_render();
         set_texlist(texture_list);

@@ -80,7 +80,7 @@ void TObjPlayer::spend_photon_blast_charge(f32 charge) { photon_blast_gauge.subt
 void TObjPlayer::gain_photon_blast_chain_charge(f32 amount) { add_photon_blast_chain_charge(&photon_blast_gauge, amount); }
 
 s32 TObjPlayer::vfunc_79() { return 0; }
-s32 TObjPlayer::check_camera_mode() {
+s32 TObjPlayer::is_in_quest() {
     return (u8)((u8) (is_quest_active() == 1));
 }
 void TObjPlayer::set_regen_timer(s32 v) { this->regen_timer = v; }
@@ -527,9 +527,9 @@ void PlayerFollowParticles::set_grass_contact_point(const Vec *point) { VecCopy(
 void PlayerFollowParticles::set_surface_contact_point(const Vec *point) { VecCopy(&contact_points[2], point); }
 
 void PlayerHandParticles::emit_photon_blast_feedback(u16 target_id) {
-    check_hit_by_id(target_id, 5);
-    check_hit_by_id(target_id, 44);
-    check_hit_by_id(target_id, 59);
+    emit_effect_on_entity(target_id, 5);
+    emit_effect_on_entity(target_id, 44);
+    emit_effect_on_entity(target_id, 59);
 }
 
 void PlayerFollowParticles::emit_photon_blast_feedback() { hands.emit_photon_blast_feedback(owner_id); }
@@ -550,9 +550,9 @@ void emit_sand_footstep_effect(PlayerFollowParticles *particles) {
     emit_sand_step_particles(&particles->hands, particles->get_surface_contact_point());
 }
 
-void PlayerFollowParticles::check_hit_by_id_431() { hands.check_hit_by_id_431(owner_id); }
+void PlayerFollowParticles::emit_heal_effect() { hands.emit_heal_effect(owner_id); }
 
-TParticleCtrl *PlayerHandParticles::emit_movement_effect(u16 target_id) { return check_hit_by_id(target_id, 276); }
+TParticleCtrl *PlayerHandParticles::emit_movement_effect(u16 target_id) { return emit_effect_on_entity(target_id, 276); }
 
 TParticleCtrl *PlayerFollowParticles::emit_movement_effect() { return hands.emit_movement_effect(owner_id); }
 
@@ -566,10 +566,10 @@ void PlayerFollowParticles::emit_idle_water_effect() {
 #pragma fp_contract on
 void PlayerHandParticles::emit_shifta_support_effect() {
     if (left_hand != NULL) {
-        check_hit_by_id(left_hand->get_entity_id(), 28);
+        emit_effect_on_entity(left_hand->get_entity_id(), 28);
     }
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 28);
+        emit_effect_on_entity(right_hand->get_entity_id(), 28);
     }
 }
 #pragma pop
@@ -590,7 +590,7 @@ void PlayerHandParticles::emit_jellen_support_effect() {
 
 void PlayerFollowParticles::emit_jellen_support_effect_default() { hands.emit_jellen_support_effect(); }
 
-TParticleCtrl *PlayerHandParticles::emit_deband_support_effect(u16 target_id) { return check_hit_by_id(target_id, 508); }
+TParticleCtrl *PlayerHandParticles::emit_deband_support_effect(u16 target_id) { return emit_effect_on_entity(target_id, 508); }
 
 TParticleCtrl *PlayerFollowParticles::emit_deband_support() { return hands.emit_deband_support_effect(owner_id); }
 
@@ -602,8 +602,8 @@ TParticleCtrl *PlayerFollowParticles::emit_zalure_support() { return hands.emit_
 #pragma fp_contract on
 void PlayerHandParticles::prepare_heavy_attack_particles() {
     if (right_hand != NULL) {
-        check_hit_by_id(right_hand->get_entity_id(), 17);
-        check_hit_by_id(right_hand->get_entity_id(), 18);
+        emit_effect_on_entity(right_hand->get_entity_id(), 17);
+        emit_effect_on_entity(right_hand->get_entity_id(), 18);
     }
 }
 #pragma pop
@@ -631,7 +631,7 @@ PlayerTelepipe &PlayerTelepipe::operator=(PlayerTelepipe &src) {
     state.room_id = src.state.room_id;
     __memcpy(&state.pos, &src.state.pos, sizeof(Vec));
     state.angle_y = src.state.angle_y;
-    flags.bits = src.flags.bits;
+    travel_owner.bits = src.travel_owner.bits;
     return *this;
 }
 
@@ -1488,7 +1488,7 @@ TPlyInventoryItem *copy_inventory_item(TPlyInventoryItem *dst, const TPlyInvento
     return dst;
 }
 
-int TPlyDispConfig::is_primary_first_bank() { return m_smth.is_first_bank(); }
+int TPlyDispConfig::is_primary_first_bank() { return m_primary_palette.is_first_bank(); }
 
 int TPlyDispConfigSmth::is_first_bank() { return bank == 0; }
 
@@ -1537,23 +1537,23 @@ u16 TPlyDispConfigSmth::get_current_tag_mode(s32 index) {
     return get_tag_mode(bank, index);
 }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_primary_palette() { return &m_smth; }
+TPlyDispConfigSmth *TPlyDispConfig::ref_primary_palette() { return &m_primary_palette; }
 
-TPlyDispConfigSmth *TPlyDispConfig::ref_secondary_palette() { return &m_smth1; }
+TPlyDispConfigSmth *TPlyDispConfig::ref_secondary_palette() { return &m_secondary_palette; }
 
-int TPlyDispConfig::test_photon_blast_modifier() { return m_smth1.is_first_bank(); }
+int TPlyDispConfig::test_photon_blast_modifier() { return m_secondary_palette.is_first_bank(); }
 
-void TPlyDispConfig::clear_secondary_bank() { m_smth1.clear_bank(); }
+void TPlyDispConfig::clear_secondary_bank() { m_secondary_palette.clear_bank(); }
 
 void TPlyDispConfigSmth::clear_bank() { bank = 0; }
 
-void TPlyDispConfig::clear_primary_bank() { m_smth.clear_bank(); }
+void TPlyDispConfig::clear_primary_bank() { m_primary_palette.clear_bank(); }
 
-void TPlyDispConfig::set_secondary_bank() { m_smth1.set_bank(); }
+void TPlyDispConfig::set_secondary_bank() { m_secondary_palette.set_bank(); }
 
 void TPlyDispConfigSmth::set_bank() { bank = 1; }
 
-void TPlyDispConfig::set_primary_bank() { m_smth.set_bank(); }
+void TPlyDispConfig::set_primary_bank() { m_primary_palette.set_bank(); }
 
 void PhotonBlastGauge::set_blast(s16 v) { blast = v; }
 
@@ -1595,7 +1595,7 @@ PlayerTelepipe::PlayerTelepipe() {
     state.pos.z = player_zero;
     state.angle_y = 0;
     state.floor = 0;
-    flags.set_bits(0xFFFF);
+    travel_owner.set_bits(0xFFFF);
 }
 
 void PlayerMotionKey::set_body_type(s32 body_type) { this->body_type = body_type; }

@@ -51,7 +51,7 @@ s32 ppp_link_input(u8 *, int, int);
 void set_net_poll_interval(s16 poll_ms) {
     net_thread_state.poll_ms = poll_ms;
 }
-void init_net_block_18A0(void) {
+void term_net_thread_state(void) {
     term_net_thread_config(&net_thread_state);
 }
 s32 run_net_init_step(void) {

@@ -105,7 +105,7 @@ void TObjEneRecon::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(this->model);
         end_effect_render();
@@ -172,7 +172,7 @@ void TObjEneRecon::render() {
                     push_matrix();
                     translate_matrix(0, (f32) (position.x), (f32) (hover_height), (f32) (position.z));
                     rotate_matrix_y(0, (int) (rotation.y));
-                    TObjEneDD::clear_global_flag_400();
+                    TObjEneDD::enable_model_depth_write();
                     recon_intro_stage = 0;
                     recon_model_matrix_ptr = &root_node_position;
                     root_node_position.x = 0.0f;
@@ -1156,7 +1156,7 @@ void TObjEneRecon::init_state() {
     set_animation((this->requested_action));
     set_requested_action((int) (this->requested_action));
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &recon_ai_parameters;
     initialize_enemy_state(68);
     wall_reach = 5.0f;

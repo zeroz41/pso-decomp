@@ -44,7 +44,8 @@ TObject *get_load_fade_task(void);
 void apply_phase_keyboard_mode();
 s32 is_area_transfer_pending();
 
-s32 *get_player_name_copy_buffer(void);
+// The name copy_name last stored: a string of up to 16 characters.
+const char *get_player_name_copy_buffer(void);
 
 void copy_name(char *name);
 

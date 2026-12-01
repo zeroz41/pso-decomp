@@ -144,7 +144,7 @@ void TWindowSubShortMail::run_task() {
     case 3:
         if (action_menu != NULL) { action_menu->close(); action_menu = NULL; }
         if (card_list == NULL) {
-            card_list = TWindowSubComCard::send_cmd_133();
+            card_list = TWindowSubComCard::open_all_cards_list();
         }
         if (card_window == NULL) {
             card_index = card_list->get_selected_value();

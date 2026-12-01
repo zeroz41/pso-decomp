@@ -157,7 +157,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     VecCopy(&move_origin, VecCopy(&move_destination, &position));
     motion_list = gigue_resource->motions;
     variant = 0;
-    add_flags_2e4(0x11);
+    add_target_attributes(0x11);
     state36C = set_data->state;
     load_params_from_table(variant);
     action_table = gigue_enemy_param_table;

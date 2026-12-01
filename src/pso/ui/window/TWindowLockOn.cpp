@@ -255,15 +255,15 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     if (!is_split_screen()) {
         target_size[1] += 29.0f;
     }
-    if (enemy->obj_testFlag_2E4(0x40)) {
+    if (enemy->has_target_attribute(0x40)) {
         kind = 4;
-    } else if (enemy->obj_testFlag_2E4(1)) {
+    } else if (enemy->has_target_attribute(1)) {
         kind = 0;
-    } else if (enemy->obj_testFlag_2E4(2)) {
+    } else if (enemy->has_target_attribute(2)) {
         kind = 1;
-    } else if (enemy->obj_testFlag_2E4(4)) {
+    } else if (enemy->has_target_attribute(4)) {
         kind = 2;
-    } else if (enemy->obj_testFlag_2E4(8)) {
+    } else if (enemy->has_target_attribute(8)) {
         kind = 3;
     } else {
         kind = 4;

@@ -94,7 +94,7 @@ TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
 
 #pragma push
 #pragma opt_propagation off
-void *create_party_status_window(s32 slot_offset) {
+TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
     s32 n = slot_offset + 1;
     s32 g = local_client_id;
     u32 slot = (u32)(g + n) & 3;

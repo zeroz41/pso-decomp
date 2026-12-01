@@ -71,9 +71,10 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
 extern "C" {
-f32 enemy_pursue_point(void *, s32, Vec *, void *, f32, f32);
-s32 select_enemy_destination(void *, Vec *, int);
-s32 copy_position_if_valid(saddr chara, saddr pos);
+// The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
+f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
+s32 select_enemy_destination(TObjChara *chara, Vec dest, s32 flags);
+s32 copy_position_if_valid(TObjChara *chara, Vec pos);
 }
 void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
 
@@ -174,7 +175,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     } else if (1.0f < jumpChance) {
         jumpChance = 1.0f;
     }
-    clamp_stat_354();
+    set_appearance_from_param();
     select_rare_variant();
     subtype = 1;
     action_table = moja_motion_actions;
@@ -197,7 +198,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     unused_37C = 0;
     attackSequence = -1;
     roar = 1;
-    add_flags_2e4(1);
+    add_target_attributes(1);
     actorFlags |= 0x40000;
     sinkOffset = 0.0f;
     attack_trace = TAttackTraceStrip::create(0xFF303030, 0x0A303030);
@@ -575,10 +576,8 @@ void TObjEneMoja::update_idle_state() {
     switch (phase) {
     case 0:
     default: {
-        Vec dest = home_position;
-        if (select_enemy_destination(this, &dest, 7) != 0) {
-            Vec cur = body_center;
-            copy_position_if_valid((saddr)this, (saddr)&cur);
+        if (select_enemy_destination(this, home_position, 7) != 0) {
+            copy_position_if_valid(this, body_center);
         }
         switch (appearance) {
         case 0:
@@ -785,7 +784,6 @@ void TObjEneMoja::run_move_action() {
 }
 
 void TObjEneMoja::update_approach_state() {
-    BattleMovementParams *params;
     TObjChara *t;
     switch (phase) {
     case 0:
@@ -797,12 +795,8 @@ void TObjEneMoja::update_approach_state() {
         if (action_flags != 0x20U) {
             set_override_speed(moja_behavior_params[variant]->values.floats[3]);
             requested_action = 2;
-            {
-            Vec v = target->body_center;
-            if (select_enemy_destination(this, &v, 1) != 0) {
-                Vec v2 = body_center;
-                copy_position_if_valid((saddr)this, (saddr)&v2);
-            }
+            if (select_enemy_destination(this, target->body_center, 1) != 0) {
+                copy_position_if_valid(this, body_center);
             }
             phase = 1;
             roar = 0;
@@ -813,9 +807,7 @@ void TObjEneMoja::update_approach_state() {
     default:
         t = target;
         if (t != NULL) {
-            Vec v3 = t->body_center;
-            params = moja_behavior_params[variant];
-            if (movementParameters->search_range * movementParameters->search_range < enemy_pursue_point(this, movementParameters->turn_speed, &v3, params, params->values.floats[2], 30.0f)) {
+            if (movementParameters->search_range * movementParameters->search_range < enemy_pursue_point(this, movementParameters->turn_speed, t->body_center, moja_behavior_params[variant], moja_behavior_params[variant]->values.floats[2], 30.0f)) {
                 target = NULL;
             }
             if (horizontal_distance_squared(&move_destination, &position) < (movementParameters->move_speed + bodies->radius) * (movementParameters->move_speed + bodies->radius)
@@ -873,14 +865,8 @@ s32 TObjEneMoja::is_target_in_attack_range() {
                             return 1;
                         }
                         this->attackSequence = -1;
-                        {
-                            Vec v = body_center;
-                            select_enemy_destination(this, &v, 1);
-                        }
-                        {
-                            Vec v2 = body_center;
-                            ((s32 (*)(TObjEneMoja *, Vec *))copy_position_if_valid)(this, &v2);
-                        }
+                        select_enemy_destination(this, body_center, 1);
+                        copy_position_if_valid(this, body_center);
                     }
                     break;
                 case 2:
@@ -889,14 +875,8 @@ s32 TObjEneMoja::is_target_in_attack_range() {
                             return 1;
                         }
                         this->attackSequence = -1;
-                        {
-                            Vec v = body_center;
-                            select_enemy_destination(this, &v, 1);
-                        }
-                        {
-                            Vec v2 = body_center;
-                            ((s32 (*)(TObjEneMoja *, Vec *))copy_position_if_valid)(this, &v2);
-                        }
+                        select_enemy_destination(this, body_center, 1);
+                        copy_position_if_valid(this, body_center);
                     }
                     break;
                 }
@@ -1058,10 +1038,8 @@ void TObjEneMoja::update_technique_state() {
             attackSequence = -1;
             actorFlags &= 0xFFDFFFFF;
         } else {
-            Vec dest = target->body_center;
-            if (select_enemy_destination(this, &dest, 1) != 0) {
-                Vec cur = body_center;
-                copy_position_if_valid((saddr)this, (saddr)&cur);
+            if (select_enemy_destination(this, target->body_center, 1) != 0) {
+                copy_position_if_valid(this, body_center);
                 a = enemy_turn_toward_dest(movementParameters->turn_speed);
                 enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
                 move_with_wall_slide(this);
@@ -1201,10 +1179,8 @@ void TObjEneMoja::update_attack_jump() {
         apply_actor_gravity(this, 0, 0.0f);
         if (is_passing_frame(8.0f)) {
             if (target != NULL) {
-                Vec dest = target->body_center;
-                if (select_enemy_destination(this, &dest, 1) != 0) {
-                    Vec pos = body_center;
-                    copy_position_if_valid((saddr)this, (saddr)&pos);
+                if (select_enemy_destination(this, target->body_center, 1) != 0) {
+                    copy_position_if_valid(this, body_center);
                     VecCopy(&delta, &move_destination);
                     subtract_vector(&delta, &body_center);
                     jumpSpeed = -20.0f + newton_sqrtf(delta.x * delta.x + delta.z * delta.z);
@@ -1405,7 +1381,7 @@ void TObjEneMoja::select_rare_variant() {
     }
 }
 
-void TObjEneMoja::clamp_stat_354() {
+void TObjEneMoja::set_appearance_from_param() {
     f32 lo = 0.0f;
     if (parameters[0] < lo) {
         parameters[0] = lo;

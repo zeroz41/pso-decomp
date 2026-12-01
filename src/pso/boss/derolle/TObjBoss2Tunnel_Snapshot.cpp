@@ -915,7 +915,7 @@ s32 take_snapshot(void) {
         TAdPlayerLoadGC::build_save_file_image(frame->save_image, &card);
         release_card_banner_and_icon(&card);
         init_6xB2_play_sound(&cmd);
-        cmd.floor = get_current_floor_area();
+        cmd.area = get_current_floor_area();
         cmd.unused = 0;
         cmd.client_id = local_client_id;
         cmd.sound_id = 0x52B20;
@@ -934,7 +934,7 @@ s32 take_snapshot(void) {
                         t = limit;
                     }
                     begin_gx_frame();
-                    controller_stuff();
+                    update_controller_input();
                     main_task.run_tl_camera_tasks();
                     pos[0] = 192.0f;
                     pos[1] = 144.0f;
@@ -1240,7 +1240,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
     for (;;) {
         frames++;
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         if (camera_ctrl_instance != NULL) {
             camera_ctrl_instance->setup_default_view(0);
         }
@@ -1294,7 +1294,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     for (;;) {
         frames++;
         begin_gx_frame();
-        controller_stuff();
+        update_controller_input();
         if (camera_ctrl_instance != NULL) {
             camera_ctrl_instance->setup_default_view(0);
         }

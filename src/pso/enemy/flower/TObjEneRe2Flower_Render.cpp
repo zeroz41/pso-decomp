@@ -1,4 +1,5 @@
 #include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
+#include "pso/enemy/BattleParameters.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/render/GinjaMaterialState.h"
 #include "types.h"
@@ -36,28 +37,28 @@ struct NJS_OBJECT;
 extern const f32 re2_flower_node_point0_y;
 extern const f32 re2_flower_node_point1_y;
 extern const f32 re2_flower_draw_scale;
-
-extern f32 *const re2_flower_movement_params;
+// The flower's movement parameters (TObjEneRe2Flower.cpp); its draw functions never reassign the pointer.
+extern BattleMovementParams *const re2_flower_movement_params;
 
 void TObjEneRe2Flower::render_demo() {
-    uaddr save8;
-    uaddr save14;
+    GinjaTextureState *save8;
+    GinjaTextureState *save14;
     if (update_object_view_visibility(400.0f, 25.0f) == 0) {
         return;
     }
     Vec v = re2_flower_demo_shadow_scale[0];
     draw_ground_shadow(&v, 0);
     if (!is_tower_variant() && is_rare_variant()) {
-        save8 = texlist->textures[0].texaddr;
-        save14 = texlist->textures[1].texaddr;
-        texlist->textures[0].texaddr = texlist->textures[2].texaddr;
-        texlist->textures[1].texaddr = texlist->textures[3].texaddr;
+        save8 = texlist->textures[0].texture;
+        save14 = texlist->textures[1].texture;
+        texlist->textures[0].texture = texlist->textures[2].texture;
+        texlist->textures[1].texture = texlist->textures[3].texture;
     }
     set_texture_list(texlist);
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     toggle_particle_effect();
     set_alpha_ref_override(0);
     draw_chunk_object(model);
@@ -65,15 +66,15 @@ void TObjEneRe2Flower::render_demo() {
     end_effect_render();
     pop_matrix();
     if (!is_tower_variant() && is_rare_variant()) {
-        texlist->textures[0].texaddr = save8;
-        texlist->textures[1].texaddr = save14;
+        texlist->textures[0].texture = save8;
+        texlist->textures[1].texture = save14;
     }
 }
 
 void TObjEneRe2Flower::render() {
     s32 visible;
-    uaddr save8;
-    uaddr save14;
+    GinjaTextureState *save8;
+    GinjaTextureState *save14;
     if (check_demo_mode()) {
         render_demo();
         return;
@@ -99,10 +100,10 @@ void TObjEneRe2Flower::render() {
         }
         update_secondary_light();
         if (!is_tower_variant() && is_rare_variant()) {
-            save8 = texlist->textures[0].texaddr;
-            save14 = texlist->textures[1].texaddr;
-            texlist->textures[0].texaddr = texlist->textures[2].texaddr;
-            texlist->textures[1].texaddr = texlist->textures[3].texaddr;
+            save8 = texlist->textures[0].texture;
+            save14 = texlist->textures[1].texture;
+            texlist->textures[0].texture = texlist->textures[2].texture;
+            texlist->textures[1].texture = texlist->textures[3].texture;
         }
         set_texture_list(texlist);
         push_matrix();
@@ -110,7 +111,7 @@ void TObjEneRe2Flower::render() {
         rotate_matrix_y(0, base_yaw);
         saved_model_render_flags = model_render_flags;
         set_alpha_ref_override(0);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         translate_matrix(0, re2_flower_zero, draw_offset_y, re2_flower_zero);
         re2_flower_node_yaw = rotation.y - base_yaw;
         re2_flower_node_points = &node_points[0];
@@ -152,8 +153,8 @@ void TObjEneRe2Flower::render() {
         pop_matrix();
         update_primary_light();
         if (!is_tower_variant() && is_rare_variant()) {
-            texlist->textures[0].texaddr = save8;
-            texlist->textures[1].texaddr = save14;
+            texlist->textures[0].texture = save8;
+            texlist->textures[1].texture = save14;
         }
         return;
     }
@@ -215,7 +216,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
             spawn_particle_effect_with_flags(&v, 211, 0x40);
             {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
-                prm.contact.recoil = prm.attack.power = *re2_flower_movement_params;
+                prm.contact.recoil = prm.attack.power = re2_flower_movement_params->values.floats[0];
                 if (is_tower_variant()) {
                     setup_attack_at_owner(this, &prm);
                 } else {

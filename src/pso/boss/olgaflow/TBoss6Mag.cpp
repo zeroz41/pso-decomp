@@ -61,7 +61,7 @@ extern const ModelNodePositionEntry boss6_mag_capture_nodes[2] = {{3}, {-1}};
 extern const TBoss6MagTarget boss6_mag_initial_target = { NO_ENTITY_ID, 1 };
 extern const TBoss6MagMotion boss6_type2_zero_vec3_block = { 0 };
 extern const TBoss6MagMotionTrack boss6_type2_initial_state = { NULL, 0.0f, 0.0f, 0.0f, 0.06666667f, NULL, 0.0f };
-extern const s32 boss6_mag_rock_spread_angles[3] = { -ANGLE_DEGREES(45), 0, ANGLE_DEGREES(45) };
+extern const s32 boss6_mag_mine_spread_angles[3] = { -ANGLE_DEGREES(45), 0, ANGLE_DEGREES(45) };
 extern const TBoss6MagRamp boss6_mag_zero_ramp = { 0.0f, 0.0f };
 CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -122,7 +122,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
         param_index = 86;
     }
     set_param(param_index);
-    add_flags_2e4(params->flags);
+    add_target_attributes(params->flags);
     segment_variant = params->variant;
     init_segment_angle_range();
     init_motion_state();
@@ -652,14 +652,14 @@ void TBoss6Mag::revive() {
 
 #pragma push
 #pragma fp_contract on
-void TBoss6Mag::spawn_falling_rocks() {
+void TBoss6Mag::send_mine_targets() {
     Vec pts[3];
     Vec *p;
     s32 i;
     s32 ang;
     f32 r;
-    for (i = 0; i < ARRAY_COUNT(boss6_mag_rock_spread_angles); i++) {
-        ang = rotation.y + boss6_mag_rock_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
+    for (i = 0; i < ARRAY_COUNT(boss6_mag_mine_spread_angles); i++) {
+        ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
         r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 80.0f;
         p = &pts[i];
         VecCopy(p, &node_positions[0]);
@@ -672,14 +672,14 @@ void TBoss6Mag::spawn_falling_rocks() {
 }
 #pragma pop
 
-void TBoss6Mag::set_path_points_by_index(s32 index, Vec *points, s32 count) {
+void TBoss6Mag::set_mine_targets_by_index(s32 index, Vec *points, s32 count) {
     TBoss6Mag *mag = TBoss6Mag::instance_slots[index];
     if (mag != NULL) {
-        mag->set_path_points(points, count);
+        mag->set_mine_targets(points, count);
     }
 }
 
-void TBoss6Mag::set_path_points(Vec *points, s32 count) {
+void TBoss6Mag::set_mine_targets(Vec *points, s32 count) {
     s32 i;
     s32 n = count;
     mines_spawned = 0;
@@ -726,7 +726,7 @@ void TBoss6Mag::update_rotation_ramp() {
             if (is_local_client_floor_leader()) {
                 if (owner != NULL) {
                     if (owner->get_rotation_timer() == 0) {
-                        spawn_falling_rocks();
+                        send_mine_targets();
                     }
                 }
             }

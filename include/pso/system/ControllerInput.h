@@ -12,7 +12,7 @@ void init_stick_escape_detector(StickEscapeDetector *detector, const ControllerI
 void accumulate_key_bits(s32 key, u32 *buttons);
 void update_button_hold_counter(ControllerInputContext *pad, s16 *counter, s32 mask, s32 held);
 
-void controller_stuff();
+void update_controller_input();
 
 void bind_controller_devices(void);
 void reset_controller_input_state(void);

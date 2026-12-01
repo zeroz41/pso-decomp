@@ -42,8 +42,8 @@ void TObjVoloptPillar::spawn_debris_chips() {
         {0x400, 0x100, 0x400},
         4, 60,
         0.0f, 1.0f,
-        boss3_volopt_resources->models[0xE].model,
-        boss3_volopt_resources->models[0xE].texlist,
+        boss3_volopt_resources->models[14].model,
+        boss3_volopt_resources->models[14].texlist,
         2,
     };
     new TObjChip(tl_05, (TObjChipParams *)&params);

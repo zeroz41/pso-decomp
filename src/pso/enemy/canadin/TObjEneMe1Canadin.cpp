@@ -242,7 +242,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(canadin_boss_stat_handle_table[kind], canadin_shared_handler_b_table[kind], canadin_object_handle_table[kind]);
-    set_state_flag_4();
+    add_machine_attribute();
     movementParameters = &canadin_setup_param_block;
     initialize_enemy_state(28);
     wall_reach = 10.0f;
@@ -1791,7 +1791,7 @@ void TObjEneMe1Canadin::render() {
         update_secondary_light();
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         toggle_particle_effect();
         apply_model_color();
         push_matrix();
@@ -1867,7 +1867,7 @@ void TObjEneMe1Canadin::render_demo() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         draw_chunk_object(model);
         pop_matrix();
         end_effect_render();

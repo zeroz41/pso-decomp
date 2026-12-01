@@ -98,7 +98,7 @@ struct TBoss6Type1 : public TObjEnemy {
     u8 pad_41D[0x3];
     Boss6Point target_position;  // OlgaFlowActionMsg's decoded target
     Boss6Point pad_42C;  // set to boss6_type1_origin by the constructor
-    s32 attack_mode;   // OlgaFlowActionMsg::attack_mode
+    s32 is_upside_down;   // 1: the body is pitched 180 degrees (OlgaFlowActionMsg::is_upside_down)
     Boss6Type1MotionState motion_state;
     s32 beam_damage;   // base damage of update_beam_attack's hit
     s32 sweep_damage;  // base damage of the swept-arm hit test
@@ -156,7 +156,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void request_jittered_camera(const Vec *eye, const Vec *target, u16 client_id);
     void request_default_jittered_camera();
     s32 is_timer_expired();
-    void reset_fields_4e0();
+    void reset_timer();
     s32 has_enough_free_child_ids();
     int is_delta_threshold_reached();
     s32 is_scream_threshold_reached();
@@ -189,18 +189,18 @@ struct TBoss6Type1 : public TObjEnemy {
     void load_params(const OlgaFlowActionMsg *message);
     void set_sync_data(OlgaFlowActionMsg *message);
     static TBoss6Type1 *create(Boss6BodySpawnParams *params);
-    void enter_flag800_state();
+    void idle_waitnext();
     void update_attack_countdown();
     void update_countdown_state();
     void update_if_ready();
-    void set_phase_555();
+    void act_put_mine();
     void update_countdown();
     void update_state();
     void update_attack_timer();
     void tick_attack_sequence();
     void update_if_idle();
     void enter_release_state();
-    void tick_state_410_timer();
+    void update_bomb_centop();
     void init_move_attack();
     void update_attack_state();
     void advance_plot_to_state2();
@@ -347,6 +347,6 @@ LAYOUT_ASSERT(TBoss6Type1_target_position_offset, offsetof(TBoss6Type1, target_p
 LAYOUT_ASSERT(TBoss6Type1_node_points_offset, offsetof(TBoss6Type1, node_points) == 0x578);
 LAYOUT_ASSERT(TBoss6Type1_arm_node_positions_offset, offsetof(TBoss6Type1, arm_node_positions) == 0x5FC);
 // The two motions and frames draw_model_blend_motion blends.
-struct ByteBlock_C_boss6_1 { u8 bytes[0xc]; };
+struct ByteBlock_C_boss6_1 { u8 bytes[12]; };
 
 #endif

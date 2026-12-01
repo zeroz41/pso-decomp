@@ -152,7 +152,7 @@ s32 TObjPlayer::begin_action_state(TPlyCharData *character) {
     copy_entries(5, get_class_starting_inventory(class_index), character->m_inventory.get_items());
     character->set_mag_level(1);
     init_new_character_stats(character);
-    setup_effect_slots(character->m_disp_part2.v1_flags, &character->m_config.m_smth);
+    setup_effect_slots(character->m_disp_part2.v1_flags, &character->m_config.m_primary_palette);
     init_technique_levels(character->m_disp_part2.v1_flags, character->get_technique_levels());
     character->m_inventory.m_language = current_language;
     return 1;
@@ -442,9 +442,9 @@ u8 *TPlyCharData::technique_level_overflow(s32 tech) {
 
 void TPlyCharData::mark_game_files_modified() { m_inventory.m_items[0].m_present[3] |= 0x40; }
 
-void init_character_action_config(TPlyDispConfig *config) { config->m_smth1.init(); }
+void init_character_action_config(TPlyDispConfig *config) { config->m_secondary_palette.init(); }
 
 void TPlyDispConfigSmth::init_tag(s32 row, s32 index, s32 mode, u16 slot) { set_tag(row, index, mode, slot); }
 
-void TObjPlayer::clear_flag_80000() { clear_state_flags((saddr)((void*)0x80000)); }
-void TObjPlayer::set_flag_80000() { set_state_flags((uaddr)((void*)0x80000)); }
+void TObjPlayer::clear_flag_80000() { clear_state_flags(0x80000); }
+void TObjPlayer::set_flag_80000() { set_state_flags(0x80000); }

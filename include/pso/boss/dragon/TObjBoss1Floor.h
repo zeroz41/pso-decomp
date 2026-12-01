@@ -22,7 +22,7 @@ public:
 };
 LAYOUT_ASSERT(TObjBoss1Floor_size, sizeof(TObjBoss1Floor) == 0x38);
 void update_boss1_objects();
-void forward_floor_2CB44();
+void create_boss1_floor();
 void init_bosses();
 
 #endif

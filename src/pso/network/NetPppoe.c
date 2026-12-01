@@ -924,7 +924,7 @@ s16 pppoe_open(PppoeNames *names) {
     PppoeSlot *p;
     PppoeSlot *e;
     s32 now;
-    saddr stamp;
+    PppoeSlot *stamp;
     s16 i;
     s16 slot;
     s16 set;
@@ -953,7 +953,7 @@ s16 pppoe_open(PppoeNames *names) {
     }
     e->names = *names;
     e->reused = set;
-    stamp = (saddr)e;
+    stamp = e;
     get_time_ms(&now);
     NetMemcpy(e->host_uniq, &stamp, 4);
     NetMemcpy(e->host_uniq + 4, &now, 4);

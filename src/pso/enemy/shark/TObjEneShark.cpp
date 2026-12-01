@@ -569,7 +569,7 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     actorFlags |= 0x40000;
     if (TObjEneDD::check_v2_mode()) {
         switch ((s32)subtype) {

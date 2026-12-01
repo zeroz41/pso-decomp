@@ -672,7 +672,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     last_attacker = NULL;
     VecCopy(&particle_position, &body_center);
     facing_angle = 0;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     actorFlags |= 0x06040000;
     particle_type = 0x101;
     particle_type_b = 0x101;

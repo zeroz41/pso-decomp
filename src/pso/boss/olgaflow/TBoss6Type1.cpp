@@ -241,7 +241,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     s32 i;
 
     m_name = TBoss6Type1::name;
-    add_flags_2e4(8);
+    add_target_attributes(8);
     plot_falz = params->owner;
     apply_set_data(&params->set_entry);
     if (exchange_object_state(&record, 1) != 0) {
@@ -277,7 +277,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     copy_boss6_type1_vec((saddr)&target_position, (saddr)&boss6_type1_origin);
     VecCopy(&target_position.v, &position);
     copy_boss6_type1_vec((saddr)&pad_42C, (saddr)&boss6_type1_origin);
-    attack_mode = 1;
+    is_upside_down = 1;
     active_parts = 0;
     for (i = 0; i < ARRAY_COUNT(action_history); i++) {
         action_history[i] = 0;
@@ -292,7 +292,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     cenbtm_count = 0;
     hit_flash = 0.0f;
     hp_ratio = 1.0f;
-    reset_fields_4e0();
+    reset_timer();
     reset_param();
     reset_sway();
     frame_counter = 0;
@@ -322,7 +322,7 @@ TBoss6Type1::~TBoss6Type1() {
 
 void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
     message->header.client_id = entity_id;
-    message->attack_mode = static_cast<s8>(attack_mode);
+    message->is_upside_down = static_cast<s8>(is_upside_down);
     message->target_mode = static_cast<s8>(target_mode);
     message->random_factor = static_cast<s8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
 }
@@ -330,7 +330,7 @@ void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
 #pragma push
 #pragma scheduling off
 void TBoss6Type1::load_params(const OlgaFlowActionMsg *message) {
-    attack_mode = message->attack_mode;
+    is_upside_down = message->is_upside_down;
     target_mode = message->target_mode;
     random_factor = message->random_factor;
 }
@@ -417,7 +417,7 @@ void TBoss6Type1::do_attack() {
     } else {
         randomize_attack(&atk);
     }
-    this->attack_mode = 1;
+    this->is_upside_down = 1;
     send_6xA4_action(2, &atk);
 }
 
@@ -427,7 +427,7 @@ void TBoss6Type1::send_ret_rnd() {
     init_attack_params(&s);
     s.radius = 28;
     action = 33;
-    attack_mode = 1;
+    is_upside_down = 1;
     if (position.y < -20.0f) {
         action = 38;
     }
@@ -521,7 +521,7 @@ void TBoss6Type1::send_chal_ud() {
         v = -5;
     }
     atk.height = v;
-    attack_mode = 1;
+    is_upside_down = 1;
     send_6xA4_action(24, &atk);
 }
 #pragma pop
@@ -821,7 +821,7 @@ void TBoss6Type1::update_turn_to_center() {
     s32 heading;
     s32 pitch;
     pitch = 0;
-    if (attack_mode != 0) {
+    if (is_upside_down != 0) {
         pitch = ANGLE_DEGREES(180);
     }
     if (angle_difference_abs(rotation.x, pitch) < ANGLE_DEGREES(9)) {
@@ -834,7 +834,7 @@ void TBoss6Type1::update_turn_to_center() {
     to_center.y = 0.0f;
     if (!(vector_length(&to_center) <= 0.00001f)) {
         heading = (s32)(RADIANS_TO_ANGLE * atan2_float(to_center.x, to_center.z));
-        if (attack_mode != 0) {
+        if (is_upside_down != 0) {
             heading += ANGLE_DEGREES(180);
         }
         rotation.y = approach_angle_limited(rotation.y, heading, target_mode == 0 ? 0x1B4 : ANGLE_DEGREES(30));
@@ -886,7 +886,7 @@ void TBoss6Type1::update_sway() {
 
 void TBoss6Type1::update_position() {
     VecCopy(&body_center, &this->position);
-    if ((s32) this->attack_mode != 0) {
+    if ((s32) this->is_upside_down != 0) {
         body_center.y = (f32) (body_center.y - 75.0f);
         return;
     }
@@ -1385,7 +1385,7 @@ void TBoss6Type1::spawn_grav_ball() {
 void TBoss6Type1::spawn_mines() {
     s32 seed = random_factor;
     TBoss6MineSetData set;
-    reset_fields_4e0();
+    reset_timer();
     copy_set_entry(&set.placement, plot_falz->get_set_entry());
     set.owner = this;
     VecCopy(&set.origin, &node_points[0]);
@@ -1628,7 +1628,7 @@ s32 TBoss6Type1::has_enough_free_child_ids() {
     return this->plot_falz->count_free_child_ids() > 32;
 }
 
-void TBoss6Type1::reset_fields_4e0() { this->timer_limit = 0; this->timer_elapsed = 0; }
+void TBoss6Type1::reset_timer() { this->timer_limit = 0; this->timer_elapsed = 0; }
 
 void TBoss6Type1::tick_timer() {
     if (timer_limit <= 0 || timer_elapsed < 0) return;
@@ -1715,7 +1715,7 @@ void TBoss6Type1::fire_at_all_players(f32 dy) {
 
     n = TLobby::get_game_mode();
     VecCopy(&me, &position);
-    if (attack_mode != 0) {
+    if (is_upside_down != 0) {
         me.y -= dy;
     } else {
         me.y += dy;

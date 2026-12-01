@@ -459,7 +459,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     : TObjEnemy(parent) {
     EnemyStateRecord state;
     m_name = TObjEneSlimeOne_class_name;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     apply_set_data(set_data);
     if (exchange_object_state(&state, 1) != 0) {
         state.flags = 0;
@@ -480,7 +480,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     : TObjEnemy(parent) {
     EnemyStateRecord state;
     m_name = TObjEneSlimeOne_class_name;
-    add_flags_2e4(2);
+    add_target_attributes(2);
     apply_set_data(set_data);
     if (exchange_object_state(&state, 1) != 0) {
         state.flags = 0;

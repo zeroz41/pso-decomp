@@ -101,9 +101,9 @@ s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
         break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[0xF].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[0x10].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -189,9 +189,9 @@ s32 TWindowDD::get_entry_value_german(u32 mode, s32 entry_id, s32 value_index) {
         break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[0xF].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[0x10].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -277,9 +277,9 @@ s32 TWindowDD::get_entry_value_spanish(u32 mode, s32 entry_id, s32 value_index) 
         break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[0xF].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[0x10].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -1261,9 +1261,9 @@ s32 TWindowDD::get_entry_value_english(u32 mode, s32 entry_id, s32 value_index) 
         break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[0xF].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[0x10].values[this->selected_word - 0x37];
+            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -1397,12 +1397,12 @@ void TWindowDD::build_item_list() {
     a = word_select_lists[0].values;
     b = word_select_lists[1].values;
     if (sel != NULL) {
-        for (i = 0; i < sel->count && n < 0x20; n++, i++) {
+        for (i = 0; i < sel->count && n < 32; n++, i++) {
             a[n] = b[n] = sel->values[i];
         }
     }
     word_select_lists[1].count = n;
-    for (j = 0; j < extra->count && n < 0x20; j++, n++) {
+    for (j = 0; j < extra->count && n < 32; j++, n++) {
         a[n] = extra->values[j];
     }
     word_select_lists[0].count = n;
@@ -1446,15 +1446,15 @@ TWindowDDValueList *TWindowDD::get_element_ptr(s32 index) {
     if (index == -0x32) {
         switch ((s32) TWindowDD::window_mode) {
         case 0:
-            return &TWindowDD::ws_data_base[0x118];
+            return &TWindowDD::ws_data_base[280];
         default:
-            return &TWindowDD::ws_data_base[0x124];
+            return &TWindowDD::ws_data_base[292];
         case 4:
-            return &TWindowDD::ws_data_base[0x124];
+            return &TWindowDD::ws_data_base[292];
         case 2:
-            return &TWindowDD::ws_data_base[0x124];
+            return &TWindowDD::ws_data_base[292];
         case 3:
-            return &TWindowDD::ws_data_base[0x125];
+            return &TWindowDD::ws_data_base[293];
         }
     } else {
         if ((index >= 0) && (index < window_dd_element_count)) {
@@ -2646,7 +2646,7 @@ void WordSelectMessage::bswap() {
         bswap_16((u16 *)&ids[i]);
     }
     bswap_32((u32 *)&numeric_parameter);
-    bswap_32((u32 *)&unknown_a4);
+    bswap_32((u32 *)&reserved);
 }
 
 void WordSelectMessage::reset_numeric_parameter() { numeric_parameter = 0; }
@@ -2679,6 +2679,6 @@ void WordSelectMessage::init() {
         ids[i] = -1;
     }
     numeric_parameter = 0;
-    unknown_a4 = 0;
+    reserved = 0;
 }
 

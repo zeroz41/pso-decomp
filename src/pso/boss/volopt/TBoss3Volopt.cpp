@@ -944,7 +944,7 @@ void TBoss3Volopt::update_intro_cutscene() {
         {
             TBoss3VoloptHiraisin *hiraisin = (TBoss3VoloptHiraisin *)find_entity_by_id(volopt_hiraisin_id);
             if (hiraisin != NULL) {
-                hiraisin->set_flag_08000000();
+                hiraisin->exclude_from_lock_on();
             }
         }
         state_timer = 210;
@@ -991,7 +991,7 @@ void TBoss3Volopt::update_intro_cutscene() {
         {
             TBoss3VoloptHiraisin *hiraisin = (TBoss3VoloptHiraisin *)find_entity_by_id(volopt_hiraisin_id);
             if (hiraisin != NULL) {
-                hiraisin->clear_flag_08000000();
+                hiraisin->include_in_lock_on();
             }
         }
         TWindowCtrl::unsuppress_all_slots();
@@ -1081,7 +1081,7 @@ void TBoss3Volopt::update_phase2_intro() {
         {
             TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
             if (p02 != NULL) {
-                p02->set_flag_08000000();
+                p02->exclude_from_lock_on();
             }
         }
         state = 1;
@@ -1121,7 +1121,7 @@ void TBoss3Volopt::update_phase2_intro() {
         {
             TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
             if (p02 != NULL) {
-                p02->clear_flag_08000000();
+                p02->include_in_lock_on();
             }
         }
         TWindowCtrl::unsuppress_all_slots();
@@ -1384,7 +1384,7 @@ void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet) {
     case 7: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
-            p02->apply_hit_reaction(packet->param);
+            p02->start_ring_attack(packet->param);
         }
         break;
     }

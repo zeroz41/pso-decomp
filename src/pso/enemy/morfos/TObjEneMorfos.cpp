@@ -205,7 +205,7 @@ void TObjEneMorfos::init_instance() {
     set_requested_action(this->requested_action);
     reset_hp(morfos_base_params[morfos_base_params_index[0]], morfos_attack_params[morfos_attack_params_index[0]], morfos_resistance_params[morfos_resistance_params_index[0]]);
     load_params();
-    set_state_8();
+    add_dark_attribute();
     this->movementParameters = &morfos_movement_params;
     initialize_enemy_state(66);
     this->wall_reach = 10.0f;
@@ -1224,7 +1224,7 @@ void TObjEneMorfos::render() {
         }
         this->update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::clear_global_flag_400();
+        TObjEneDD::enable_model_depth_write();
         model_render_flags &= ~0x810;
         if (morfos_flags & 0x10) {
             this->draw_body();

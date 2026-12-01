@@ -10,7 +10,7 @@
 #include <string.h>
 
 void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
-    saddr len;
+    s32 len;
     if (locked != 0) {
         this->icon = 24;
     } else {
@@ -19,7 +19,7 @@ void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_pl
     len = measure_string_len(name);
     this->text = new char[len + 1];
     strncpy(this->text, name, len);
-    *((s8 *)len + (saddr)this->text) = 0;
+    *(char *)(len + (uaddr)this->text) = 0;
     this->episode = episode;
     this->mode = mode;
     this->difficulty = difficulty;

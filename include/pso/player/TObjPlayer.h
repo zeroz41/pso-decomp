@@ -158,7 +158,7 @@ struct TObjPlayer : public TObjChara {
     CsnHit *apply_wall_response();
     void apply_battle_level_reset(s32 level);
     void set_action_provider_variant(s16);
-    void update_position_from_target();
+    void send_current_position();
     s16 get_idle_animation();
     s16 get_mode_animation(u32 mode);
     s16 get_current_mode_animation();
@@ -174,7 +174,7 @@ struct TObjPlayer : public TObjChara {
     virtual s32 update_defense_stat_status();
     virtual s32 is_actor_cadence_frame(s32);
     virtual s32 add_actor_exp(s32);
-    virtual void reset_pose();
+    virtual void resurrect();
     s8 get_class_index();
     s32 can_use_more_materials_for_class();
     virtual void get_pos(Vec *out);
@@ -213,7 +213,8 @@ struct TObjPlayer : public TObjChara {
     void select_contextual_pickup_action();
     void init_trait_flags();
     void update_facing_vector();
-    void update_rotation();
+    // Refills HP and TP after a revive; some field revives give half HP and leave TP.
+    void restore_hp_tp();
     void load_action_motions(u16 entity_id);
     s16 get_ata();
     s16 get_dfp();
@@ -387,12 +388,12 @@ struct TObjPlayer : public TObjChara {
     static TObjPlayer *get_player_data(int index);
     void queue_destruction();
     s32 test_action_mask(s32 bits);
-    s32 test_action_4();
-    s32 test_action_8000();
-    int test_action_6000();
-    int test_action_10();
-    s32 test_action_40000();
-    s32 test_action_80000();
+    s32 is_walking();
+    s32 is_in_death_state();
+    int is_hurt_or_knocked_down();
+    int is_running();
+    s32 is_reviving();
+    s32 is_in_freeze_state();
     int is_inactive();
     s16 get_atp();
     s16 get_atp_range();
@@ -454,7 +455,7 @@ struct TObjPlayer : public TObjChara {
     void free_chara_making();
     static TObjPlayer *create(u32 slot, PlayerCharDataEntry *entry);
     static void free_shared_data();
-    static s32 check_camera_mode();
+    static s32 is_in_quest();
     int is_android();
     int is_newman();
     void mark_meseta_clamped();
@@ -566,7 +567,7 @@ struct TObjPlayer : public TObjChara {
     void complete_hurt_reaction();
     void do_action_19_5_if_flag30();
     void begin_action11();
-    void follow_target_if_motion_held();
+    void send_action11_position();
     int try_apply_status_action();
     s32 try_status_action();
     s32 check_flag30_bit20();
@@ -598,7 +599,7 @@ struct TObjPlayer : public TObjChara {
     void apply_velocity_if_ready();
     void start_action_c();
     void send_6x50_switch_interaction();
-    void update_if_flag_set();
+    void send_switch_interaction_position();
     void stop_and_set_lock_on_flag();
     void apply_damped_velocity_if_free();
     void apply_velocity_if_free();
@@ -671,10 +672,10 @@ struct TObjPlayer : public TObjChara {
     void clear_state_flag();
     short start_action18_sub();
     s32 get_chair_target_angle();
-    int get_action_flag();
+    int uses_opposite_gender_motions();
     void set_chair_seat_animation(s16 value);
     int is_action_flag_28();
-    void set_anim_flag();
+    void set_opposite_gender_motions();
     void set_action_flag_28();
     void clear_flag_200();
     void set_flag_200();
@@ -760,7 +761,7 @@ struct TObjPlayer : public TObjChara {
     void init_local_pad_binding();
     void stop_force_if_alive();
     void update_battle_control_if_unlocked();
-    void update_facing_from_lock();
+    void apply_opposite_gender_motion_list();
     f32 get_battle_value(u16 client, s16 technique);
     TPlayerLobbyMarker *set_lobby_marker(u8 material);
     s32 are_traps_full();
@@ -786,7 +787,7 @@ struct TObjPlayer : public TObjChara {
     void set_stealth_suit_flags();
     void activate_body_collision();
     void deactivate_body_collision();
-    void send_field_state();
+    void play_heal_effect();
     void play_photon_blast_feedback();
     void start_fall_rumble();
     void draw();
@@ -804,7 +805,8 @@ struct TObjPlayer : public TObjChara {
     int is_pk_enabled();
     // Draws a head, cap or attachment part model (a chunk model) at the current matrix.
     static void draw_part_model(NJS_OBJECT *model);
-    int check_flag_40000();
+    // Hidden by 6x22 or by a 6x21 floor change, shown again by 6x23.
+    int is_invisible();
     s32 is_in_tl03_state();
     void sync_status_effect_flags();
     void cancel_status_effects();
@@ -812,9 +814,9 @@ struct TObjPlayer : public TObjChara {
     void prepare_hospital_return();
     void stop_battle();
     s32 create_return_city_window();
-    void clear_flag_4096();
-    void set_flag_4096();
-    int is_flag_clear();
+    void enable_warp();
+    void disable_warp();
+    int is_warp_enabled();
     void disable_primary_action_input();
     void disable_action_input();
     void enable_action_input();
@@ -900,7 +902,8 @@ struct TObjPlayer : public TObjChara {
     void dispatch_action(s32 key, s32 amount);
     s32 can_inventory_accept_item(TItemData *item);
     s32 update_target_lock();
-    void use_current_item();
+    // Runs the equipped shield's guard action, or the plain TEffGuard effect without a shield.
+    void perform_guard();
     void unequip_all_units();
     void equip_item_to_slot(TItem *item, s32 slot);
     static void bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventoryItem *records, int count);
@@ -922,7 +925,7 @@ struct TObjPlayer : public TObjChara {
     // saved material state.
     void draw_body_overlay();
     s32 is_in_lobby();
-    s32 check_flag_800000();
+    s32 is_stealth_suit_active();
     void draw(f32 at_frame);
     void restore_hp_and_tp();
     s32 get_regen_interval(s32 timer);
@@ -999,7 +1002,6 @@ struct TObjPlayer : public TObjChara {
     void update_walk_movement();
     void check_idle_movement_request();
     void push_to_list(s32 id);
-    static saddr run_and_return_arg(saddr queue);
     u8 get_mag_level();
     const Vec *get_guild_return_position();
     static void heap_alloc(void* a0);
@@ -1017,7 +1019,7 @@ struct TObjPlayer : public TObjChara {
     static void for_each_player_slot(void (*callback)(TObjPlayer *));
     // Restores the player to full health and clears its status effects.
     static void recover_player_full(TObjPlayer *player);
-    void send_object_id_packet();
+    void send_6x4A_shield_attack();
     void update_action_state();
     s32 is_item_area_enabled_here();
     s32 is_flag30_8_set();
@@ -1109,7 +1111,7 @@ struct TObjPlayer : public TObjChara {
     void enter_attack_stage3();
     void start_action_0e();
     void end_freeze_action();
-    void start_use_item_action();
+    void start_guard_reaction();
     s32 try_equip_item(s16 tech);
     s32 can_start_technique(s32 tech);
     void check_attack_stage2_input();
@@ -1128,7 +1130,7 @@ struct TObjPlayer : public TObjChara {
     void idle_phase8_nop();
     void leave_chair_seat();
     void clear_chair_seated();
-    void clear_anim_flag();
+    void clear_opposite_gender_motions();
     int create_photon_chair();
     void set_chair_seated();
     // The chair-seated bit set_chair_seated sets.

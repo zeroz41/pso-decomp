@@ -128,7 +128,7 @@ void TObjPlayer::update_state_group() {
 
     clear_velocity();
     clear_state_flag();
-    clear_anim_flag();
+    clear_opposite_gender_motions();
     clear_chair_seated();
     leave_chair_seat();
     set_motion_list(action_provider->get_current_motion_list());
@@ -160,8 +160,8 @@ void TObjPlayer::start_action_18() {
         sit_action = action_provider->get_chair_sit_action();
     }
     set_chair_seat_animation(sit_action);
-    if (get_action_flag() != 0) {
-        update_facing_from_lock();
+    if (uses_opposite_gender_motions() != 0) {
+        apply_opposite_gender_motion_list();
     }
     set_chair_seated();
     this->phase = 0;
@@ -186,8 +186,8 @@ void handle_6xAB(G_CreateLobbyChair_6xAB *command) {
             } else {
                 p->set_action_flag_28();
             }
-            if (m.has_keyboard()) {
-                p->set_anim_flag();
+            if (m.uses_opposite_gender_motions()) {
+                p->set_opposite_gender_motions();
             }
             p->run_action_state_phase(24, 0);
         }
@@ -203,7 +203,7 @@ void TObjPlayer::send_state_sync() {
             pkt.set_alt_chair();
         }
         if (is_keyboard_shift_held()) {
-            pkt.set_keyboard();
+            pkt.set_opposite_gender_motions();
         }
         pkt.send();
     }
@@ -452,7 +452,7 @@ void handle_6xB1(void) {  }
 void TObjPlayer::update_dispatch_v76() {
 
     clear_velocity();
-    clear_anim_flag();
+    clear_opposite_gender_motions();
     clear_lobby_pose_hold();
     set_motion_list(action_provider->get_current_motion_list());
 }
@@ -462,8 +462,8 @@ void TObjPlayer::lobby_animation_phase1_nop() {  }
 void TObjPlayer::do_action() {
     this->action_state = 23;
     run_action_state_phase(this->mode, 6);
-    if (get_action_flag() != 0) {
-        update_facing_from_lock();
+    if (uses_opposite_gender_motions() != 0) {
+        apply_opposite_gender_motion_list();
     }
     if (obj_isState2_324()) {
         this->current_action = (s16)get_no_action();
@@ -484,8 +484,8 @@ void handle_6x58_lobby_animation(G_LobbyAnimation_6x58 *command) {
         p = get_player_by_client_id(m.header.client_id);
         if ((p != NULL) && p->is_in_tl03_state()) {
             p->lobby_animation = m.animation_number;
-            if (m.has_keyboard()) {
-                p->set_anim_flag();
+            if (m.uses_opposite_gender_motions()) {
+                p->set_opposite_gender_motions();
             }
             p->run_action_state_phase(23, 0);
         }
@@ -498,7 +498,7 @@ void TObjPlayer::send_6x58_lobby_animation() {
         pkt.header.client_id = get_entity_id();
         pkt.animation_number = lobby_animation;
         if (is_keyboard_shift_held()) {
-            pkt.set_keyboard();
+            pkt.set_opposite_gender_motions();
         }
         pkt.send();
     }
@@ -508,7 +508,7 @@ void TObjPlayer::lobby_animation_phase8_nop() {  }
 
 void TObjPlayer::update_if_flagged() {
     if ((get_flag() == 0) && (this->motion_flags & MOTION_HELD)) {
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -569,8 +569,8 @@ void TObjPlayer::enter_off_floor_state() {
 }
 
 
-void handle_6x57(G_Unknown_6x57 *command) {
-    G_Unknown_6x57 m;
+void handle_6x57(G_EnterOffFloorState_6x57 *command) {
+    G_EnterOffFloorState_6x57 m;
     TObjPlayer *p;
 
     m.init();
@@ -585,7 +585,7 @@ void handle_6x57(G_Unknown_6x57 *command) {
 }
 
 void TObjPlayer::send_6x57() {
-    G_Unknown_6x57 pkt;
+    G_EnterOffFloorState_6x57 pkt;
 
     if ((this == NULL) || !obj_isState2_324()) {
         pkt.init();
@@ -784,7 +784,7 @@ void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
     }
 }
 
-void TObjPlayer::init_flags_vec4() { set_indexed_flags((saddr)((void*)0), (saddr)((void*)1)); render_material_state.reset_fade_color(); }
+void TObjPlayer::init_flags_vec4() { set_indexed_flags(0, 1); render_material_state.reset_fade_color(); }
 
 void TObjPlayer::update_warp_relocation() {
     Vec pos;
@@ -887,7 +887,7 @@ void TObjPlayer::send_warp_position() {
 
 void TObjPlayer::warp_phase8_nop() {  }
 
-void TObjPlayer::check_state_dead() { if (this->phase == 4) { update_position_from_target(); } }
+void TObjPlayer::check_state_dead() { if (this->phase == 4) { send_current_position(); } }
 
 void TObjPlayer::warp_phase2_nop() {  }
 
@@ -954,8 +954,8 @@ void TObjPlayer::enter_freeze_action() {
     }
     this->set_action_state(19, (s16)get_no_action());
 }
-void handle_6x53(G_Unknown_6x53 *command) {
-    G_Unknown_6x53 m;
+void handle_6x53(G_EnterFreezeState_6x53 *command) {
+    G_EnterFreezeState_6x53 m;
     TObjPlayer *p;
 
     m.init();
@@ -970,13 +970,13 @@ void handle_6x53(G_Unknown_6x53 *command) {
 }
 extern "C" {
 
-G_Unknown_6x53 &G_Unknown_6x53::operator=(const G_Unknown_6x53 &src) {
+G_EnterFreezeState_6x53 &G_EnterFreezeState_6x53::operator=(const G_EnterFreezeState_6x53 &src) {
     copy_subcommand_header(this, &src);
     return *this;
 }
 
 void TObjPlayer::send_name_and_state() {
-    G_Unknown_6x53 a;
+    G_EnterFreezeState_6x53 a;
     G_ChangePlayerHP_6x2F b;
     if (!this->is_frozen()) {
         init_stick_escape_detector(&stick_escape_detector, pad_binding.get_controller());
@@ -1015,7 +1015,7 @@ void TObjPlayer::update_gated_action() {
             return;
         }
         if (can_guard()) {
-            use_current_item();
+            perform_guard();
         }
     }
 }
@@ -1036,13 +1036,13 @@ void TObjPlayer::update_frozen_release() {
     case 0:
       if (!check_flag30_bit20())
     {
-      this->update_position_from_target();
+      this->send_current_position();
     }
       return;
     case 1:
       if (!this->is_frozen())
     {
-      this->update_position_from_target();
+      this->send_current_position();
     }
       break;
   }
@@ -1085,7 +1085,7 @@ s32 TObjPlayer::try_change_action() {
         if (anim_state.get_action_id() == 16) {
             run_action_state_phase(16, 5);
         } else {
-            this->clear_actor_flags((uaddr)((void*)(0x10000)));
+            this->clear_actor_flags(0x10000);
             run_action_state_phase(anim_state.get_action_id(), 5);
             anim_state.set_action_id(0);
         }
@@ -1094,7 +1094,7 @@ s32 TObjPlayer::try_change_action() {
     return 0;
 }
 
-void TObjPlayer::clear_flag() { clear_actor_flags((uaddr)((void*)((void*)0x10000))); clear_velocity(); }
+void TObjPlayer::clear_flag() { clear_actor_flags(0x10000); clear_velocity(); }
 
 void TObjPlayer::apply_velocity_if_free() {
     if (resolve_move_collision() == 0) {
@@ -1146,7 +1146,7 @@ void TObjPlayer::service_hold_phase8_nop() {  }
 void TObjPlayer::update_service_hold() {
     if (!(this->actorFlags & 0x10000)) {
         if (anim_state.get_action_id() == 0) {
-            update_position_from_target();
+            send_current_position();
             return;
         }
         run_action_state_phase(anim_state.get_action_id(), 5);
@@ -1321,8 +1321,8 @@ void TObjPlayer::update_timer_action() {
         this->frame_timer = timer;
         if (timer < 0.0f) {
             this->resume_motion();
-            this->protection.set_frames((saddr)this->get_getup_protection_ticks());
-            this->update_position_from_target();
+            this->protection.set_frames(this->get_getup_protection_ticks());
+            this->send_current_position();
         }
         break;
     }
@@ -1528,7 +1528,7 @@ void TObjPlayer::enter_death_state() {
             }
             if (!entity->check_value_equals(TOMineTrap::class_name)) {
                 record_death(entity, 1);
-            } else if ((killer = ((TOMineTrap *)entity)->get_trap_type()) == 0xffffU) {
+            } else if ((killer = ((TOMineTrap *)entity)->get_owner_entity_id()) == 0xffffU) {
                 record_death(entity, 1);
             } else {
                 culprit = find_entity_by_id(killer);
@@ -1623,7 +1623,7 @@ void TObjPlayer::check_reopen_return_city_window() {
   {
     this->return_city_window = NULL;
   }
-  if ((((pad_binding.is_button_pressed(4) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) && (!TObjPlayer::check_camera_mode() || (TObjPlayer::check_camera_mode() && (get_main_phase() == MAIN_PHASE_ONLINE)))) && !is_controls_locked())
+  if ((((pad_binding.is_button_pressed(4) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) && (!TObjPlayer::is_in_quest() || (TObjPlayer::is_in_quest() && (get_main_phase() == MAIN_PHASE_ONLINE)))) && !is_controls_locked())
   {
     this->create_return_city_window();
   }
@@ -1780,8 +1780,8 @@ void TObjPlayer::complete_fall_reaction() {
         break;
     case 2:
         if (this->motion_flags & MOTION_HELD) {
-            this->protection.set_frames((saddr)get_getup_protection_ticks());
-            update_position_from_target();
+            this->protection.set_frames(get_getup_protection_ticks());
+            send_current_position();
         }
         break;
     }
@@ -1896,7 +1896,7 @@ void TObjPlayer::complete_hurt_reaction() {
             run_action_state_phase(15, 5);
             return;
         }
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -1965,9 +1965,9 @@ void TObjPlayer::send_6x51_set_player_angle() {
 
 void TObjPlayer::action11_phase8_nop() {  }
 
-void TObjPlayer::follow_target_if_motion_held() {
+void TObjPlayer::send_action11_position() {
     if (this->motion_flags & MOTION_HELD) {
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -1986,7 +1986,7 @@ void TObjPlayer::run_action11_phase(s16 phase) {
         action11_phase2_nop();
         return;
       case 3:
-        this->follow_target_if_motion_held();
+        this->send_action11_position();
         return;
       case 8:
         action11_phase8_nop();
@@ -2052,9 +2052,9 @@ void TObjPlayer::send_6x50_switch_interaction() {
 
 void TObjPlayer::switch_interaction_phase8_nop() {  }
 
-void TObjPlayer::update_if_flag_set() {
+void TObjPlayer::send_switch_interaction_position() {
     if (this->motion_flags & MOTION_HELD) {
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -2073,7 +2073,7 @@ void TObjPlayer::run_switch_interaction_phase(s16 phase) {
         switch_interaction_phase2_nop();
         return;
       case 3:
-        this->update_if_flag_set();
+        this->send_switch_interaction_position();
         return;
       case 8:
         switch_interaction_phase8_nop();
@@ -2110,7 +2110,7 @@ void TObjPlayer::apply_damped_velocity_if_free() {
     }
 }
 
-void TObjPlayer::start_use_item_action() {
+void TObjPlayer::start_guard_reaction() {
     Vec saved_velocity;
 
     VecCopy(&saved_velocity, &this->velocity);
@@ -2118,7 +2118,7 @@ void TObjPlayer::start_use_item_action() {
     this->run_action_state_phase(this->mode, 6);
     VecCopy(&this->velocity, &saved_velocity);
     this->clear_actor_flags(0x10000);
-    this->use_current_item();
+    this->perform_guard();
     if (this->obj_isState2_324()) {
         this->current_action = (s16)get_no_action();
     }
@@ -2148,7 +2148,7 @@ G_ShieldAttack_6x4A &G_ShieldAttack_6x4A::operator=(const G_ShieldAttack_6x4A &s
     return *this;
 }
 
-void TObjPlayer::send_object_id_packet() {
+void TObjPlayer::send_6x4A_shield_attack() {
     G_ShieldAttack_6x4A msg;
 
     if ((this == NULL) || !this->obj_isState2_324()) {
@@ -2167,7 +2167,7 @@ void TObjPlayer::complete_guard_reaction() {
             run_action_state_phase(15, 5);
             return;
         }
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -2204,10 +2204,10 @@ void TObjPlayer::run_guard_reaction_phase(s16 phase) {
         guard_reaction_phase8_nop();
         return;
       case 5:
-        this->send_object_id_packet();
+        this->send_6x4A_shield_attack();
         return;
       case 0:
-        this->start_use_item_action();
+        this->start_guard_reaction();
         return;
       case 1:
         apply_damped_velocity_if_free();
@@ -2558,7 +2558,7 @@ void TObjPlayer::update_band_state() {
 
 void TObjPlayer::update_target_approach() {
     if (this->motion_flags & MOTION_HELD) {
-        update_position_from_target();
+        send_current_position();
         return;
     }
     if ((s16) this->phase == 2) {
@@ -2782,7 +2782,7 @@ s32 TObjPlayer::can_start_technique(s32 tech) {
         this->test_actor_flags(0x20006) ||
         this->test_actor_flags(0x2000000) ||
         !this->test_action_mask(0x11E) ||
-        (tech == TECHNIQUE_RYUKER && !is_flag_clear()) ||
+        (tech == TECHNIQUE_RYUKER && !is_warp_enabled()) ||
         (tech == TECHNIQUE_REVERSER && TObjPlayer::is_camera_mode_active()) ||
         TObjPlayer::validate_and_clear_slot(&this->technique_state, tech) != 0 ||
         !this->is_item_area_enabled_here()) {
@@ -3771,7 +3771,7 @@ s32 TObjPlayer::update_aim_target() {
     return 0;
 }
 
-void TObjPlayer::clear_override_speed_and_velocity() { clear_motion_flags((saddr)((void*)MOTION_OVERRIDE_SPEED)); clear_velocity(); }
+void TObjPlayer::clear_override_speed_and_velocity() { clear_motion_flags(MOTION_OVERRIDE_SPEED); clear_velocity(); }
 
 void TObjPlayer::update_run_movement() {
     s32 ang;
@@ -4025,7 +4025,7 @@ void TObjPlayer::calc_movement_target(s32 angle, f32 *out_x, f32 *out_z) {
 }
 #pragma pop
 
-void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags((saddr)((void*)MOTION_OVERRIDE_SPEED)); }
+void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags(MOTION_OVERRIDE_SPEED); }
 
 void TObjPlayer::update_walk_movement() {
     s32 ang;
@@ -4196,7 +4196,7 @@ s16 TObjPlayer::get_idle_animation() {
     return action_provider->get_idle_action();
 }
 
-void TObjPlayer::cleanup_idle_entry() { clear_actor_flags((uaddr)((void*)0xF00)); clear_state_flags((s32)(0x80)); move_speed.set_run_counter(0); this->resume_motion(); clear_velocity(); death_sink.reset(); }
+void TObjPlayer::cleanup_idle_entry() { clear_actor_flags(0xF00); clear_state_flags(0x80); move_speed.set_run_counter(0); this->resume_motion(); clear_velocity(); death_sink.reset(); }
 
 void TObjPlayer::exit_idle_state() {  }
 
@@ -4292,7 +4292,7 @@ void handle_6x3E_stop_at_position(G_StopAtPosition_6x3E *command) {
 }
 extern "C" {
 
-void TObjPlayer::update_position_from_target() { send_6x3F_set_position(&position, rotation.y); }
+void TObjPlayer::send_current_position() { send_6x3F_set_position(&position, rotation.y); }
 
 void TObjPlayer::send_6x3F_set_position(const Vec *pos, s32 angle) {
     G_SetPosition_6x3F m;
@@ -4471,7 +4471,7 @@ void TObjPlayer::leave_chair_seat() { this->chair_seat.update(); }
 
 void TObjPlayer::clear_chair_seated() { this->state_flags &= 0xfbffffff; }
 
-void TObjPlayer::clear_anim_flag() { this->state_flags &= 0xf7ffffff; }
+void TObjPlayer::clear_opposite_gender_motions() { this->state_flags &= 0xf7ffffff; }
 
 void TObjPlayer::clear_state_flag() { this->state_flags &= 0xefffffff; }
 
@@ -4483,13 +4483,13 @@ int TObjPlayer::create_photon_chair() { return this->chair_seat.create_chair(); 
 
 void TObjPlayer::set_chair_seated() { this->state_flags |= 0x4000000; }
 
-int TObjPlayer::get_action_flag() { return (this->state_flags >> 27) & 0x1; }
+int TObjPlayer::uses_opposite_gender_motions() { return (this->state_flags >> 27) & 0x1; }
 
 void TObjPlayer::set_chair_seat_animation(s16 value) { chair_seat.set_animation(value); }
 
 int TObjPlayer::is_action_flag_28() { return (this->state_flags >> 28) & 0x1; }
 
-void TObjPlayer::set_anim_flag() { this->state_flags |= 0x8000000; }
+void TObjPlayer::set_opposite_gender_motions() { this->state_flags |= 0x8000000; }
 
 void TObjPlayer::set_action_flag_28() { this->state_flags |= 0x10000000; }
 
@@ -4603,7 +4603,7 @@ void G_TurnLobbyChair_6xAF::init() {
     header.size = 2;
 }
 
-s32 G_CreateLobbyChair_6xAB::has_keyboard() { return flags & 1; }
+s32 G_CreateLobbyChair_6xAB::uses_opposite_gender_motions() { return flags & 1; }
 
 s32 G_CreateLobbyChair_6xAB::uses_alt_chair() { return (flags >> 1) & 1; }
 
@@ -4632,7 +4632,7 @@ void G_CreateLobbyChair_6xAB::send() {
     send_subcommand(this);
 }
 
-void G_CreateLobbyChair_6xAB::set_keyboard() { flags |= 1; }
+void G_CreateLobbyChair_6xAB::set_opposite_gender_motions() { flags |= 1; }
 
 void G_CreateLobbyChair_6xAB::set_alt_chair() { flags |= 2; }
 
@@ -4646,7 +4646,7 @@ void G_MoveLobbyChair_6xB0::send() {
     send_subcommand(this);
 }
 
-s32 G_LobbyAnimation_6x58::has_keyboard() { return flags & 1; }
+s32 G_LobbyAnimation_6x58::uses_opposite_gender_motions() { return flags & 1; }
 
 void G_LobbyAnimation_6x58::bswap() {
     header.bswap();
@@ -4673,19 +4673,19 @@ void G_LobbyAnimation_6x58::send() {
     broadcast_subcommand(this);
 }
 
-void G_LobbyAnimation_6x58::set_keyboard() { flags |= 1; }
+void G_LobbyAnimation_6x58::set_opposite_gender_motions() { flags |= 1; }
 
-G_Unknown_6x57 &G_Unknown_6x57::operator=(const G_Unknown_6x57 &src) {
+G_EnterOffFloorState_6x57 &G_EnterOffFloorState_6x57::operator=(const G_EnterOffFloorState_6x57 &src) {
     copy_subcommand_header(this, &src);
     return *this;
 }
 
-void G_Unknown_6x57::init() {
+void G_EnterOffFloorState_6x57::init() {
     header.subcommand = 0x57;
     header.size = 1;
 }
 
-void G_Unknown_6x57::send() {
+void G_EnterOffFloorState_6x57::send() {
     bswap_g_client_id_header(&header);
     send_subcommand(this);
 }
@@ -4748,12 +4748,12 @@ void G_IntraMapWarp_6x55::init() {
     header.size = 8;
 }
 
-void G_Unknown_6x53::init() {
+void G_EnterFreezeState_6x53::init() {
     header.subcommand = 0x53;
     header.size = 1;
 }
 
-void G_Unknown_6x53::send() {
+void G_EnterFreezeState_6x53::send() {
     bswap_g_client_id_header(&header);
     send_subcommand(this);
 }
@@ -5543,7 +5543,7 @@ f32 PhotonBlastGauge::get_dist() { return complete_threshold; }
 
 PhotonBlastRequest *PhotonBlastRegistry::get_element(s32 index) { return &slots[index]; }
 
-int TPlyDispConfig::is_secondary_bank_empty(s32 bank) { return m_smth1.is_bank_empty(bank); }
+int TPlyDispConfig::is_secondary_bank_empty(s32 bank) { return m_secondary_palette.is_bank_empty(bank); }
 
 void CapturedTargetList::bswap_received() {
     s32 i;
@@ -5648,8 +5648,8 @@ void PlayerFollowParticles::request_heavy_attack_particles() { hands.emit_heavy_
 #pragma auto_inline off
 #pragma dont_inline off
 void PlayerHandParticles::emit_heavy_attack_particles(u16 target_id) {
-    check_hit_by_id(target_id, 187);
-    check_hit_by_id(target_id, 439);
+    emit_effect_on_entity(target_id, 187);
+    emit_effect_on_entity(target_id, 439);
 }
 
 f32 attack_damage_scale_table[3] = { 0.9f, 1.7f, 0.5f };

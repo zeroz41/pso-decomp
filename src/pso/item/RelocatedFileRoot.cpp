@@ -5,7 +5,7 @@
 #pragma dont_inline off
 struct DrawLineEnd { s32 w[4]; };
 
-struct DrawLineRecord { s32 f0; DrawLineEnd a; DrawLineEnd b; f32 f24; f32 f28; };
+struct DrawLineRecord { s32 key; DrawLineEnd start; DrawLineEnd end; f32 speed; f32 width; };
 
 extern "C" {
 void copy_draw_line_record(DrawLineRecord *d, DrawLineRecord *s);
@@ -14,9 +14,9 @@ void copy_draw_line_record(DrawLineRecord *d, DrawLineRecord *s);
 void *RelocatedFile::get_root() { return root; }
 
 void copy_draw_line_record(DrawLineRecord *d, DrawLineRecord *s) {
-    d->f0 = s->f0;
-    d->a = s->a;
-    d->b = s->b;
-    d->f24 = s->f24;
-    d->f28 = s->f28;
+    d->key = s->key;
+    d->start = s->start;
+    d->end = s->end;
+    d->speed = s->speed;
+    d->width = s->width;
 }

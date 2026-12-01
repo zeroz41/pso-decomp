@@ -50,9 +50,9 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void update_fade_countdown();
     void request_action_e();
     void start_phase();
-    void enter_state_126();
+    void enter_demo_warp3();
     void init_state();
-    void enter_state_142();
+    void enter_get_ring();
     void update_timer();
     void request_action_9();
     void update_parts();

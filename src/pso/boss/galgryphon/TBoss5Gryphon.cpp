@@ -540,7 +540,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     this->reset_hp(boss5_gryphon_base_params[boss5_gryphon_base_stat_indices[0]], boss5_gryphon_attack_params[boss5_gryphon_attack_stat_indices[0]], boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[0]]);
-    this->set_state_flag_2();
+    this->add_altered_beast_attribute();
     this->movementParameters = &boss5_gryphon_movement_params;
     this->initialize_enemy_state(77);
     this->wall_reach = 20.0f;
@@ -677,7 +677,7 @@ void TBoss5Gryphon::run_task() {
             this->actorFlags = (s32) (this->actorFlags & 0xFFFFF7FF);
         }
         if (this->run_mode != 1) {
-            if (test_flag30_512()) {
+            if (was_hit()) {
                 clear_attack_receipts();
             }
             update_state_or_dispatch_tick();
@@ -685,7 +685,7 @@ void TBoss5Gryphon::run_task() {
             dispatch_action(this->mode, 8);
             dispatch_action(this->mode, 0);
         } else {
-            if (test_flag30_512()) {
+            if (was_hit()) {
                 clear_attack_receipts();
             }
             dispatch_action(this->mode, 0);
@@ -3606,7 +3606,7 @@ void TBoss5Gryphon::render_model() {
 void TBoss5Gryphon::render_with_fade(s32 fade_index) {
     RenderFadeState *fade;
     set_texture_list(this->texlist);
-    TObjEneDD::clear_global_flag_400();
+    TObjEneDD::enable_model_depth_write();
     saved_model_render_flags = model_render_flags;
     set_material_alpha_compare_reference(0);
     if (blocks_camera_view() != 0) {

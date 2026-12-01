@@ -329,11 +329,11 @@ s32 get_item_star_count(s32 id) {
     return 0;
 }
 
-saddr get_mag_feed_result(s32 feed_table, s32 food_id) {
+s8 *get_mag_feed_result(s32 feed_table, s32 food_id) {
     if ((feed_table >= 0) && (feed_table < 8)) {
-        return (saddr)&item_pmt_tbl->mag_feed_tables[feed_table][food_id * 8];
+        return &item_pmt_tbl->mag_feed_tables[feed_table][food_id * 8];
     }
-    return 0;
+    return NULL;
 }
 
 u8 roll_weapon_special_for_stars(u8 stars) {

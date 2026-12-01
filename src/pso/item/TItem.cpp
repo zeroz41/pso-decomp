@@ -316,8 +316,8 @@ void __sinit_TItem_cpp() {
 
 void init_item_system() {
     item_registry_count = 0;
-    item_registry_sorted_entries = new TItem *[1024];
-    memset(item_registry_sorted_entries, 0, 0x1000);
+    item_registry_sorted_entries = new TItem *[ITEM_REGISTRY_CAPACITY];
+    memset(item_registry_sorted_entries, 0, ITEM_REGISTRY_CAPACITY * sizeof(TItem *));
     item_id_counters = new TItemIdCounters;
     TEquippedWeaponDrawTask::create_queue();
     TEquippedItemDrawTask::create_queue();

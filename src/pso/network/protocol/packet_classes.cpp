@@ -29,7 +29,7 @@ TPlyJoinLobbyData *__ct__17TPlyJoinLobbyDataFRC17TPlyJoinLobbyData(TPlyJoinLobby
 
 void TRegister::bswap() {
     header.bswap();
-    smth.bswap();
+    hardware_id.bswap();
     bswap_32(&sub_version);
 }
 
@@ -316,8 +316,8 @@ void set_lobby_count_value() {
 }
 
 void TPlySmth::bswap() {
-    bswap_32((u32 *)m_smth);
-    bswap_32((u32 *)m_smth1);
+    bswap_32((u32 *)m_high);
+    bswap_32((u32 *)m_low);
 }
 
 TPlySmth &TPlySmth::operator=(const TPlySmth &other) {
@@ -346,8 +346,8 @@ void TPlyCharData::bswap() {
 }
 
 void TPlyDispConfig::bswap() {
-    m_smth.bswap();
-    m_smth1.bswap();
+    m_primary_palette.bswap();
+    m_secondary_palette.bswap();
 }
 
 extern "C" TPlyJoinLobby *__ct__13TPlyJoinLobbyFRC13TPlyJoinLobby(TPlyJoinLobby *dst, const TPlyJoinLobby *src) {

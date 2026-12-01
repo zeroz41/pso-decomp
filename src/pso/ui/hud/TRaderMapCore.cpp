@@ -343,7 +343,7 @@ void TRaderMapCore::run_task() {
     TObjPlayer *player;
     s32 delay;
     s32 i;
-    if ((uaddr) TRaderMapCore::floor_map_resource != 0U) {
+    if (TRaderMapCore::floor_map_resource != NULL) {
         delay = countdown;
         if (delay > 0) {
             countdown = (delay - 1);
