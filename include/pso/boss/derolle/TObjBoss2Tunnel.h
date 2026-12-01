@@ -57,7 +57,7 @@ struct TObjBoss2Tunnel : public TObject {
     s32 current_texture_index();
     s32 is_swaying();
     // Global flags 0x1000 (sway to -x) and 0x2000 (sway to +x); is_swaying is either.
-    s32 is_flag_set();
+    s32 is_swaying_negative_x();
     s32 is_swaying_positive_x();
     void update_particles();
 
@@ -91,10 +91,12 @@ struct TObjBoss2Tunnel : public TObject {
     TParticleCtrl *particles[4];
     s32 dust_timer;
 
-    static void set_global_flag_200();
-    static void clear_global_flag_3000();
-    static void set_global_flag_800();
-    static void set_global_flag_400();
+    // Requests run_task takes up: 0x200 brakes the scroll to a stop (spawning the slide), 0x400 flickers
+    // the tunnel fog on and 0x800 back to the saved fog; stop_sway clears 0x1000 and 0x2000.
+    static void request_brake();
+    static void stop_sway();
+    static void request_fog_restore();
+    static void request_fog_on();
     static void *create();
     static s32 is_active();
     static void clear_target_flags();
@@ -127,7 +129,8 @@ struct TObjBoss2Tunnel : public TObject {
     // Set global flag 0x1000 and clear 0x2000, and the reverse.
     static void start_sway_negative_x();
     static void start_sway_positive_x();
-    static void set_global_flag_100();
+    // Bit 0x100: state 0 starts the scroll.
+    static void request_scroll_start();
     static const Vec raft_splash_offset_table[2];
     static const char *name;
     static u32 global_flags;

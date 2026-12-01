@@ -2032,9 +2032,9 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
                 set_state_and_send(26);
             } else if (b & 0x200) {
                 if (TObjBoss2Tunnel::is_active()) {
-                    TObjBoss2Tunnel::set_global_flag_800();
+                    TObjBoss2Tunnel::request_fog_restore();
                 } else {
-                    TObjBoss2Tunnel::set_global_flag_400();
+                    TObjBoss2Tunnel::request_fog_on();
                 }
             } else if (b & 2) {
                 set_state_and_send(31);
@@ -2884,7 +2884,7 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
         state_floats[3] = -1.0f;
         state_floats[2] = 0.0f;
         state_ints[4] = 1280;
-        TObjBoss2Tunnel::clear_global_flag_3000();
+        TObjBoss2Tunnel::stop_sway();
         break;
     case 2:
         if (state_step == 2) {
@@ -3042,7 +3042,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
                 set_position_index(position_index);
                 rotation.z = 0;
                 height_offset = -137.0f;
-                TObjBoss2Tunnel::set_global_flag_400();
+                TObjBoss2Tunnel::request_fog_on();
             }
             break;
         case 5:
@@ -3446,7 +3446,7 @@ void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
         position_index = 3;
         set_position_index(position_index);
         if (set_tunnel_flag != 0) {
-            TObjBoss2Tunnel::set_global_flag_800();
+            TObjBoss2Tunnel::request_fog_restore();
         }
         break;
     case 2:
@@ -3650,9 +3650,9 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
         set_all_intangible();
         state_flags = state_flags | 4;
         state_flags = state_flags & 0xFFFFFEFF;
-        TObjBoss2Tunnel::set_global_flag_200();
+        TObjBoss2Tunnel::request_brake();
         if (TObjBoss2Tunnel::is_active()) {
-            TObjBoss2Tunnel::set_global_flag_800();
+            TObjBoss2Tunnel::request_fog_restore();
         }
         break;
     case 0:
