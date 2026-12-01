@@ -7714,8 +7714,6 @@ force_active:
   - gibon_stat_handle_b_table
   - gibon_param_table
   - bm5_gibon_u_zero_vector
-  - bm5_gibon_u_pack_member_list_dtor_chain
-  - bm5_gibon_u_instance_list_dtor_chain
   - slime_tail_node_capture
   - TObjEneRe4Bit_attack_handles
   - TObjEneRe4Bit_resistance_handles
@@ -13196,7 +13194,6 @@ force_active:
   - refresh_target_marker__11TMainCursorFv
   - refresh_target_periodically__13TBoss5GryphonFv
   - __sinit_TObjEneBm5Wolf_cpp__Fv
-  - __sinit_TObjEneBm5GibonU_cpp__Fv
   - register_in_world__5TItemFl
   - register_photon_blasts__8TItemMagFv
   - release__11TOVS2Wall01Fv

@@ -39,15 +39,6 @@ struct TObjEneBm5GibonUList {
     TObjEneBm5GibonUNode *tail;
 };
 
-#ifdef __MWERKS__
-// The list's constructor and destructor by symbol, for CodeWarrior's hand-written static initializer that builds
-// and registers the global lists (C++ cannot take a constructor's or destructor's address).
-extern "C" {
-TObjEneBm5GibonUList *__ct__20TObjEneBm5GibonUListFv(void *object);
-void __dt__20TObjEneBm5GibonUListFv(void *object, s16 flags);
-}
-#endif
-
 struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5GibonU();
@@ -162,8 +153,8 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     void spawn_recoil_dust(Vec *dir);
     f32 calc_xz_direction_to(Vec *target, Vec *dir);
     void calc_rotated_vector(s32 angle, Vec *out, s32 *rotation);
-    s32 get_group_id();
-    Vec *get_spawn_position();
+    s32 get_group_id() { return this->group_id; }
+    Vec *get_spawn_position() { return &this->spawn_position; }
 };
 
 // Stat ids of the normal and the leader variant (GibonData); load_resources registers them with TLobby.

@@ -137,15 +137,8 @@ __declspec(section ".data") u8 *gibon_param_table[2];
 __declspec(section ".data") f32 bm5_gibon_u_zero_vector[3];  // zeroed by the resource loader, never read
 }
 
-// On CodeWarrior the hand-written __sinit below constructs the lists and registers their destructors.
-#pragma suppress_init_code on
-#pragma no_static_dtors on
-__declspec(section ".data") DestructorChain bm5_gibon_u_pack_member_list_dtor_chain;
 __declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
-__declspec(section ".data") DestructorChain bm5_gibon_u_instance_list_dtor_chain;
 __declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_instance_list;
-#pragma no_static_dtors reset
-#pragma suppress_init_code reset
 
 #pragma pop
 #pragma push
@@ -1869,23 +1862,6 @@ void TObjEneBm5GibonU::handle_state(s32 msg) {
 
 #pragma defer_codegen on
 
-Vec *TObjEneBm5GibonU::get_spawn_position() { return &this->spawn_position; }
-
-s32 TObjEneBm5GibonU::get_group_id() { return this->group_id; }
-
-#pragma push
-#pragma opt_propagation off
-// CodeWarrior: the original's static initializer precedes this file's inline copies, so it is spelled out.
-#ifdef __MWERKS__
-void __sinit_TObjEneBm5GibonU_cpp() {
-    __register_global_object(__ct__20TObjEneBm5GibonUListFv(&bm5_gibon_u_pack_member_list),
-        __dt__20TObjEneBm5GibonUListFv, &bm5_gibon_u_pack_member_list_dtor_chain);
-    __register_global_object(__ct__20TObjEneBm5GibonUListFv(&bm5_gibon_u_instance_list),
-        __dt__20TObjEneBm5GibonUListFv, &bm5_gibon_u_instance_list_dtor_chain);
-}
-#endif
-#pragma pop
-
 TObjEneBm5GibonUNode::TObjEneBm5GibonUNode() {
     prev = NULL;
     next = NULL;
@@ -2470,7 +2446,3 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
         break;
     }
 }
-
-#ifdef __MWERKS__
-__declspec(section ".ctors") static void *const bm5_gibon_u_global_initializer = (void *)__sinit_TObjEneBm5GibonU_cpp;
-#endif
