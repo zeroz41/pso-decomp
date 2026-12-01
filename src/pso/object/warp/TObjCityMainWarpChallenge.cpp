@@ -294,11 +294,11 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
     pl2 = get_player_by_client_id(local_client_id);
     if (pl2 != NULL && pl2->get_floor() == get_current_floor()) {
         if (xz_distance_squared(&pl2->position, &position) <= (25.0f + warp_range) * (25.0f + warp_range)) {
-            if (pl2->is_flag_clear()) {
-                pl2->set_flag_4096();
+            if (pl2->is_warp_enabled()) {
+                pl2->disable_warp();
             }
-        } else if (!pl2->is_flag_clear()) {
-            pl2->clear_flag_4096();
+        } else if (!pl2->is_warp_enabled()) {
+            pl2->enable_warp();
         }
     }
 }

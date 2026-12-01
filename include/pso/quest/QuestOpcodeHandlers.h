@@ -11,11 +11,11 @@ struct TObjPlayer;
 struct TObjNpcBase;
 
 int test_player_action_10000(TObjPlayer *p);
-int test_player_action_400(TObjPlayer *p);
-int test_player_action_200(TObjPlayer *p);
-int test_player_action_100(TObjPlayer *p);
-int test_player_action_E0(TObjPlayer *p);
-int test_player_action_2(TObjPlayer *p);
+int is_player_using_item(TObjPlayer *p);
+int is_player_using_photon_blast(TObjPlayer *p);
+int is_player_casting_technique(TObjPlayer *p);
+int is_player_attacking(TObjPlayer *p);
+int is_player_idle(TObjPlayer *p);
 void gba_set_identifiers(int a0, int a1);
 int get_gba_download_state(void);
 void set_screen_bw(void);
@@ -34,8 +34,8 @@ char *get_entered_item_name(void);
 quest_suspend_reason dispatch_quest_opcode(void);
 // Closes every window and item-name entry the running quest script opened.
 void close_windows();
-void clear_player_flag_4096(TObjPlayer *p);
-void set_player_flag_4096(TObjPlayer *p);
+void enable_player_warp(TObjPlayer *p);
+void disable_player_warp(TObjPlayer *p);
 s32 get_npc_object_number(TObjNpcBase *npc);
 s32 get_field_d4(void *p);
 

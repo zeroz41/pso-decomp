@@ -2917,31 +2917,31 @@ void qst_op_get_player_state(s32 slot_reg, s32 dst) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)slot_reg].i);
     if (player != NULL) {
-        if (test_player_action_2(player)) {
+        if (is_player_idle(player)) {
             qst_registers[(u8)dst].i = 1;
             return;
         }
-        if (player->test_action_4()) {
+        if (player->is_walking()) {
             qst_registers[(u8)dst].i = 2;
             return;
         }
-        if (player->test_action_10()) {
+        if (player->is_running()) {
             qst_registers[(u8)dst].i = 3;
             return;
         }
-        if (test_player_action_E0(player)) {
+        if (is_player_attacking(player)) {
             qst_registers[(u8)dst].i = 4;
             return;
         }
-        if (test_player_action_100(player)) {
+        if (is_player_casting_technique(player)) {
             qst_registers[(u8)dst].i = 5;
             return;
         }
-        if (test_player_action_200(player)) {
+        if (is_player_using_photon_blast(player)) {
             qst_registers[(u8)dst].i = 6;
             return;
         }
-        if (test_player_action_400(player)) {
+        if (is_player_using_item(player)) {
             qst_registers[(u8)dst].i = 7;
             return;
         }
@@ -4733,12 +4733,12 @@ void qst_op_p_setpos(void) {
 }
 
 void qst_op_p_enablewarp(void) {
-    TObjPlayer::foreach_player(clear_player_flag_4096);
+    TObjPlayer::foreach_player(enable_player_warp);
 }
 
 void qst_op_p_disablewarp(void) {
     TTecLuker::apply_all_players();
-    TObjPlayer::foreach_player(set_player_flag_4096);
+    TObjPlayer::foreach_player(disable_player_warp);
 }
 
 void qst_op_p_dead(void) {
@@ -6062,17 +6062,17 @@ s32 TObjPlayer::test_action_8000() {
     return test_action_mask(0x8000);
 }
 int TObjPlayer::test_action_6000() { return test_action_mask(0x6000); }
-int test_player_action_400(TObjPlayer *p) { return p->test_action_mask(0x400); }
-int test_player_action_200(TObjPlayer *p) { return p->test_action_mask(0x200); }
-int test_player_action_100(TObjPlayer *p) { return p->test_action_mask(0x100); }
-int test_player_action_E0(TObjPlayer *p) { return p->test_action_mask(0xE0); }
-int TObjPlayer::test_action_10() { return test_action_mask(0x10); }
-s32 TObjPlayer::test_action_4() { return test_action_mask(4); }
+int is_player_using_item(TObjPlayer *p) { return p->test_action_mask(0x400); }
+int is_player_using_photon_blast(TObjPlayer *p) { return p->test_action_mask(0x200); }
+int is_player_casting_technique(TObjPlayer *p) { return p->test_action_mask(0x100); }
+int is_player_attacking(TObjPlayer *p) { return p->test_action_mask(0xE0); }
+int TObjPlayer::is_running() { return test_action_mask(0x10); }
+s32 TObjPlayer::is_walking() { return test_action_mask(4); }
 
-int test_player_action_2(TObjPlayer *p) { return p->test_action_mask(2); }
+int is_player_idle(TObjPlayer *p) { return p->test_action_mask(2); }
 
-void clear_player_flag_4096(TObjPlayer *p) { p->clear_flag_4096(); }
-void set_player_flag_4096(TObjPlayer *p) { p->set_flag_4096(); }
+void enable_player_warp(TObjPlayer *p) { p->enable_warp(); }
+void disable_player_warp(TObjPlayer *p) { p->disable_warp(); }
 s32 get_field_d4(void* p) { return *(s32*)((char*)p + 0xd4); }
 s32 get_npc_object_number(TObjNpcBase *npc) { return npc->object_number; }
 

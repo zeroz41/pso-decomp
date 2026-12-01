@@ -387,10 +387,10 @@ struct TObjPlayer : public TObjChara {
     static TObjPlayer *get_player_data(int index);
     void queue_destruction();
     s32 test_action_mask(s32 bits);
-    s32 test_action_4();
+    s32 is_walking();
     s32 test_action_8000();
     int test_action_6000();
-    int test_action_10();
+    int is_running();
     s32 test_action_40000();
     s32 test_action_80000();
     int is_inactive();
@@ -812,9 +812,9 @@ struct TObjPlayer : public TObjChara {
     void prepare_hospital_return();
     void stop_battle();
     s32 create_return_city_window();
-    void clear_flag_4096();
-    void set_flag_4096();
-    int is_flag_clear();
+    void enable_warp();
+    void disable_warp();
+    int is_warp_enabled();
     void disable_primary_action_input();
     void disable_action_input();
     void enable_action_input();

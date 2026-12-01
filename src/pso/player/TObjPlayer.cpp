@@ -4409,7 +4409,7 @@ s32 TObjPlayer::can_use_item(TItem *item) {
             }
             break;
         case 7:
-            if (!is_flag_clear()) {
+            if (!is_warp_enabled()) {
                 return 0;
             }
             break;
@@ -4483,11 +4483,11 @@ void TObjPlayer::enable_action_input() { clear_state_flags(0x400); enable_all_pa
 
 s32 TObjPlayer::is_action_input_disabled() { return check_flag(0x400); }
 
-void TObjPlayer::set_flag_4096() { this->set_state_flags(4096); }
+void TObjPlayer::disable_warp() { this->set_state_flags(4096); }
 
-void TObjPlayer::clear_flag_4096() { this->clear_state_flags(4096); }
+void TObjPlayer::enable_warp() { this->clear_state_flags(4096); }
 
-int TObjPlayer::is_flag_clear() { return check_flag(4096) == 0; }
+int TObjPlayer::is_warp_enabled() { return check_flag(4096) == 0; }
 
 s32 TObjPlayer::create_return_city_window() {
     if (this->is_locally_controlled() && (this->return_city_window == NULL) && (this->death_fade != NULL)) {
@@ -5582,7 +5582,7 @@ void apply_battle_rules_to_players() {
         if (q->get_forbid_scape_dolls() == 1) {
             p->inventory_objects->reduce_items_of_kind(p, 3, 9);
         }
-        p->set_flag_4096();
+        p->disable_warp();
         p->recover_full();
         p->cancel_status_effects();
         lobby_char_slot_array[i].copy_from_player(p);
@@ -5934,7 +5934,7 @@ s32 TObjPlayer::check_technique_castable() {
     s32 area;
 
     if (is_technique_ready() || TObjPlayer::is_camera_mode_active() || is_boss_area()) {
-        set_flag_4096();
+        disable_warp();
         return 0;
     }
     area = get_current_floor_area();
@@ -5942,10 +5942,10 @@ s32 TObjPlayer::check_technique_castable() {
     case AREA_PIONEER2_EP1:
     case AREA_LOBBY:
     case AREA_PIONEER2_EP2:
-        set_flag_4096();
+        disable_warp();
         return 0;
     default:
-        clear_flag_4096();
+        enable_warp();
         return 1;
     }
 }
