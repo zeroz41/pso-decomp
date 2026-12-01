@@ -5670,7 +5670,6 @@ force_active:
   - enable_particles__13TBoss5GryphonFv
   - encrypt_download_data__22TQuestVmDownLoadServerFPUll
   - end_invincibility__8TItemMagFv
-  - end_of_render_root_dtor_chain
   - ending_ab_class_name
   - ending_player
   - ending_player_class_type
@@ -7019,7 +7018,6 @@ force_active:
   - pad_status
   - keyboard_poll_key_codes
   - keyboard_repeat_key_codes
-  - keyboard_task_object_dtor_chain
   - class_name__9TKomorebi
   - komorebi_last_uv_update_frame
   - labo_design_entry_table
@@ -8138,7 +8136,6 @@ force_active:
   - maccmp
   - mag_accumulate_drift__FPfPlPfPlPSc
   - mag_sub_transition_frames
-  - main_task_dtor_chain
   - make_players__6TLobbyFv
   - map_pad_buttons__FUs
   - mark_done__12TBoss4ThanksFv

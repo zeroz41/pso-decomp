@@ -1,11 +1,6 @@
-// Implements both TObject and TMainTask; they were one source file. The
-// out-of-line copy of the TObject.h inline allow_rendering_shadows(), whose
-// only callers are in TMainTask::render_shadows, follows this file's static
-// initializer together with the copies TObject::defer_render needs. A
-// separate TMainTask.cpp would have emitted it at its own end.
+// Implements both TObject and TMainTask; they were one source file.
 #pragma readonly_strings on
 #define TOBJECT_CPP
-#define TOBJECT_OUT_OF_LINE_HELPERS
 
 #include "pso/system/THeap.h"
 #include "pso/system/task/TMainTask.h"
@@ -17,27 +12,15 @@
 #include "pso/render/render_util.h"
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/render/GinjaTextureMatrices.h"
-#include "pso/system/CxxRuntime.h"
 
 
 // 0 while the scene tree is drawn for geometry, particles and UI; 1 during
 // the effects traversal and the deferred-object pass (see TMainTask::render).
 u32 render_pass = 1;
 
-// On CodeWarrior the original's static initializer sits before the weak
-// copies of the TObject inlines this unit emits, which no compiler-generated
-// __sinit reproduces, so the destructor chain and __sinit are spelled out;
-// other compilers construct and destroy these globals themselves.
-#pragma suppress_init_code on
-#pragma no_static_dtors on
-DestructorChain main_task_dtor_chain;
 TMainTask main_task;
-DestructorChain end_of_render_root_dtor_chain;
 TObject end_of_render_root;
-DestructorChain keyboard_task_object_dtor_chain;
 TObject keyboard_task_object;
-#pragma no_static_dtors reset
-#pragma suppress_init_code reset
 
 #define o(name) OBJECT_NAME(name)
 OBJECT_NAMES
@@ -58,30 +41,7 @@ u32 old_render_flags;
 u32 render_shadow_flags;
 u32 old_render_shadow_flags;
 
-#ifdef __MWERKS__
-void __sinit_TObject_cpp();
-__declspec(section ".ctors") static void *const object_global_initializer = (void *)__sinit_TObject_cpp;
-#endif
-
 #pragma defer_codegen on
-u32 TObject::is_render_deferred() { return m_flags & DEFER_RENDER; }
-
-void TObject::set_render_deferred() { m_flags |= DEFER_RENDER; }
-
-void TObject::clear_render_deferred() { m_flags &= ~DEFER_RENDER; }
-
-void TObject::allow_rendering_shadows() { m_flags &= ~DISALLOW_RENDER_SHADOWS; }
-
-#ifdef __MWERKS__
-void __sinit_TObject_cpp() {
-    __register_global_object(__ct__9TMainTaskFv(&main_task),
-        __dt__9TMainTaskFv, &main_task_dtor_chain);
-    __register_global_object(__ct__7TObjectFP7TObject(&end_of_render_root, NULL),
-        __dt__7TObjectFv, &end_of_render_root_dtor_chain);
-    __register_global_object(__ct__7TObjectFP7TObject(&keyboard_task_object, NULL),
-        __dt__7TObjectFv, &keyboard_task_object_dtor_chain);
-}
-#endif
 
 TObject::TObject(TObject *parent) {
     m_flags = NONE;
