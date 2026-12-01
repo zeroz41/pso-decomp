@@ -1,0 +1,713 @@
+/* The network stack's transport (a C library, built with GC/1.2.5n): the modem/PPPoE send path with its ring buffer
+ * and queue thread, the start-up parameters, and the functions that fill the stack's configuration records with
+ * this file's static buffers. */
+#include <avetcp/NetworkRuntimeSlots.h>
+#include <avetcp/NetworkTransport.h>
+#include "pso/network/ModemRuntime.h"
+#include "dolphin/os/OSThread.h"
+#include <avetcp/NetPppLink.h>
+#include <avetcp/NetStackTypes.h>
+#include <avetcp/netcfg.h>
+#include <avetcp/NetPppoe.h>
+#include <avetcp/ModemSession.h>
+
+#include "types.h"
+#include <avetcp/NetworkRuntime.h>
+#include <avetcp/NetStack.h>
+
+/* The CHAP and PAP buffers init_net_buffer_table and init_pap_config hand out (PppAuthState, PppPapState). */
+typedef struct PppAuthBuffers {
+    u8 chap_message[256];
+    u8 chap_response[256];
+    u8 chap_hash_input[388];           /* 385 used */
+    u8 chap_response_input[388];           /* 385 used */
+    u8 chap_rx_value[256];
+    u8 chap_rx_challenge[256];
+    u8 chap_tx_challenge[128];
+    u8 chap_rx_name[128];
+    u8 chap_rx_challenge_name[128];
+    u8 pap_message[256];
+    u8 pap_password[128];
+    u8 pap_peer_id[128];
+} PppAuthBuffers;
+LAYOUT_ASSERT(PppAuthBuffers_size, sizeof(PppAuthBuffers) == 0xA88);
+
+typedef struct NetworkPacketBufferStorage {
+    u8 packet_slots[4][1500];
+    u32 workspace_70_a[70];
+    u32 workspace_550_a[550];
+    u32 workspace_550_b[550];
+    u32 workspace_1030[1030];
+    u32 workspace_70_b[70];
+    u32 workspace_550_pair[2][550];
+} NetworkPacketBufferStorage;
+LAYOUT_ASSERT(NetworkPacketBufferStorage_size, sizeof(NetworkPacketBufferStorage) == 0x4C18);
+
+
+
+typedef struct NetSendChunk {
+    u8 *data;
+    s32 length;
+} NetSendChunk;
+LAYOUT_ASSERT(NetSendChunkSize, sizeof(NetSendChunk) == 8);
+
+void subtract_network_queue_timeout(s32 elapsed_ms);
+void set_lobby_map_state_code(s32 code);
+NetSendChunk *get_next_send_chunk(void);
+s32 AT_SetWorkArea(u8 *data, s32 size);
+u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit);
+
+/* CodeWarrior emits these .sbss globals in reverse order of definition. */
+s16 net_slot_id = -1;
+s32 lobby_send_chunk_size;
+s16 network_pppoe_transport_enabled;
+s32 queue_timeout_remaining;
+s32 lobby_map_state_code;
+NetSendChunk next_send_chunk;
+s32 lobby_send_ring_pending_bytes;
+s32 lobby_send_ring_read_pos;
+s32 lobby_ring_buffer_write_pos;
+s32 lobby_ring_buffer_size;
+u8 *send_ring_buffer_base;
+NetMutexHandle send_ring_mutex;
+NetThreadHandle queue_thread_handle;
+/* inferred: PppLink.used for the 4 packet slots init_buffer_desc_b hands out */
+s16 packet_buffer_used[4];
+/* the modem script's integer variables (ModemSessionState.ints) */
+s16 modem_script_ints[4];
+
+__declspec(section ".sdata2") const char modem_tone_dial_command[] = "ATDT";
+__declspec(section ".sdata2") const char modem_pulse_dial_command[] = "ATDP";
+__declspec(section ".sdata2") const char modem_answer_command[] = "ATA";
+__declspec(section ".sdata2") const char modem_ok_response[] = "OK";
+__declspec(section ".sdata2") const char modem_connect_response[] = "CONNECT";
+__declspec(section ".sdata2") const char modem_busy_response[] = "BUSY";
+__declspec(section ".sdata2") const char modem_error_response[] = "ERROR";
+__declspec(section ".sdata2") const char modem_delayed_response[] = "DELAYED";
+__declspec(section ".sdata2") const char modem_ring_response[] = "RING";
+__declspec(section ".sdata2") const char modem_default_connect_argument[] = "00";
+
+static PppAuthBuffers ppp_auth_buffers;
+static ModemConfig modem_default_config;
+static u8 modem_rx_buf[128];
+static u8 modem_window_buf[128];
+static u8 modem_expect_buf[128];
+static u8 modem_out_buf[128];
+static u8 modem_cmd_buf[128];
+static u8 modem_token_buf[128];
+static u8 modem_line_buf[128];
+static ModemFieldSlot modem_script_fields[4];
+static char modem_script_strings[4][128];
+static const char *modem_script_subst[6];
+static NetworkPacketBufferStorage network_packet_buffer_storage;
+static PppoeNames pppoe_discovery_name_storage;
+static const char modem_no_carrier_response[] = "NO CARRIER";
+static const char modem_no_dialtone_response[] = "NO DIALTONE";
+static const char modem_initialization_script[] = "send \"AT&FE0\\r\"\nwait \"OK\\r\\n\",3\nsend \"ATS0=1\\r\"\nwait \"OK\\r\\n\",3\nsend \"ATW2\\r\"\nwait \"OK\\r\\n\",3\nsend \"ATX3&C1&D2\\r\"\nwait \"OK\\r\\n\",3\n";
+static const char modem_dial_script[] = "dial \"%t\"\n";
+
+void term_ppp_auth_config(void *cfg) {
+
+}
+
+void init_net_buffer_table(PppAuthState *auth) {
+    auth->rx_challenge_name = ppp_auth_buffers.chap_rx_challenge_name;
+    auth->rx_name = ppp_auth_buffers.chap_rx_name;
+    auth->tx_challenge = ppp_auth_buffers.chap_tx_challenge;
+    auth->rx_challenge = ppp_auth_buffers.chap_rx_challenge;
+    auth->rx_value = ppp_auth_buffers.chap_rx_value;
+    auth->response_input = ppp_auth_buffers.chap_response_input;
+    auth->hash_input = ppp_auth_buffers.chap_hash_input;
+    auth->response = ppp_auth_buffers.chap_response;
+    auth->message = (char *)ppp_auth_buffers.chap_message;
+    auth->rx_challenge_name_size = 128;
+    auth->rx_name_size = 128;
+    auth->tx_challenge_size = 128;
+    auth->rx_challenge_size = 256;
+    auth->rx_value_size = 256;
+    auth->response_input_size = 385;
+    auth->hash_input_size = 385;
+    auth->response_size = 256;
+    auth->message_size = 256;
+    auth->max_request_attempts = 10;
+    auth->max_peer_attempts = 5;
+    auth->timeout_secs = 3;
+}
+
+void term_pap_config(void *cfg) {
+
+}
+
+void init_pap_config(PppPapState *pap) {
+    pap->peer_id = ppp_auth_buffers.pap_peer_id;
+    pap->password = ppp_auth_buffers.pap_password;
+    pap->message = ppp_auth_buffers.pap_message;
+    pap->peer_id_size = 128;
+    pap->password_size = 128;
+    pap->message_size = 256;
+    pap->max_request_attempts = 10;
+    pap->max_peer_attempts = 5;
+    pap->timeout_secs = 3;
+}
+
+void term_modem_session_config(void *cfg) {
+
+}
+
+void init_modem_buffer_config(ModemSessionState *state) {
+    state->subst = modem_script_subst;
+    state->subst_count = 6;
+    state->strbuf = modem_script_strings[0];
+    state->strbuf_count = 4;
+    state->strstride = 128;
+    state->fields = modem_script_fields;
+    state->field_count = 4;
+    state->ints = modem_script_ints;
+    state->int_count = 4;
+    state->line = modem_line_buf;
+    state->token = modem_token_buf;
+    state->cmd = modem_cmd_buf;
+    state->out = modem_out_buf;
+    state->expect = modem_expect_buf;
+    state->window = modem_window_buf;
+    state->rxbuf = modem_rx_buf;
+    state->line_len = 128;
+    state->token_len = 128;
+    state->cmd_len = 128;
+    state->out_len = 128;
+    state->expect_len = 128;
+    state->window_len = 128;
+    state->rxlen = 128;
+    state->config = &modem_default_config;
+    state->config->send_init = 1;
+    state->config->dial = 1;
+    state->config->wait_connect = 1;
+    state->config->hangup = 0;
+    state->config->numeric_result = 1;
+    state->config->tone_dial_command = modem_tone_dial_command;
+    state->config->pulse_dial_command = modem_pulse_dial_command;
+    state->config->answer_command = modem_answer_command;
+    state->config->ok_response = modem_ok_response;
+    state->config->connect_response = modem_connect_response;
+    state->config->busy_response = modem_busy_response;
+    state->config->error_response = modem_error_response;
+    state->config->delayed_response = modem_delayed_response;
+    state->config->no_carrier_response = modem_no_carrier_response;
+    state->config->no_dialtone_response = modem_no_dialtone_response;
+    state->config->ring_response = modem_ring_response;
+    state->config->terminator = '\r';
+    state->config->init_script = modem_initialization_script;
+    state->config->dial_script = modem_dial_script;
+    state->config->hangup_script = 0;
+}
+
+void term_ppp_link_config(void *cfg) {
+
+}
+
+void init_buffer_desc_b(PppLink *link) {
+    link->used = packet_buffer_used;
+    link->buffers = network_packet_buffer_storage.packet_slots[0];
+    link->count = 4;
+    link->size = 1500;
+}
+
+void term_net_thread_config(void *cfg) {
+
+}
+
+void init_thread_poll_config(NetThreadState *t) {
+    t->poll_ms = 40;
+}
+
+void term_ppp_buffers_config(void *cfg) {
+
+}
+
+void init_net_buffer_desc(PppBuffers *bufs) {
+    bufs->pool = (u8 *)network_packet_buffer_storage.workspace_550_pair;
+    bufs->npool = 2;
+    bufs->pool_words = 550;
+    bufs->packet = (PppFrame *)network_packet_buffer_storage.workspace_70_b;
+    bufs->frame_out = (PppFrame *)network_packet_buffer_storage.workspace_1030;
+    bufs->ip_out = (PppFrame *)network_packet_buffer_storage.workspace_550_b;
+    bufs->frame_in = (PppFrame *)network_packet_buffer_storage.workspace_550_a;
+    bufs->reply = (PppFrame *)network_packet_buffer_storage.workspace_70_a;
+    bufs->headroom = 24;
+    bufs->packet_words = 70;
+    bufs->frame_out_words = 1030;
+    bufs->ip_out_words = 550;
+    bufs->frame_in_words = 550;
+    bufs->reply_words = 70;
+}
+
+void stop_network_thread(void) {
+    lock_mutex(net_thread_state.mutex);
+    AT_TerminateTask(net_thread_state.thread);
+    AT_DeleteTask(net_thread_state.thread);
+    unlock_mutex(net_thread_state.mutex);
+    NetReleaseMutex(net_thread_state.mutex);
+}
+
+void start_network_thread(void) {
+    if (create_mutex(&net_thread_state.mutex) < 0 || AT_CreateTask(run_net_thread_loop, &net_thread_state.thread) < 0) {
+        return;
+    }
+    AT_StartTask(net_thread_state.thread);
+}
+
+/* Send thread: takes chunks from the send ring and hands them to the modem, waiting for each to drain. */
+void queue_thread_main(void) {
+    NetSendChunk *p;
+    for (;;) {
+        p = get_next_send_chunk();
+        if (p == NULL) {
+            NetSuspendCurrentThread();
+            continue;
+        }
+        queue_timeout_remaining = p->length;
+        for (;;) {
+            if (ModemCanSend() == 0) {
+                if (ModemSend(p->data, p->length, subtract_network_queue_timeout) == 1) {
+                    break;
+                }
+            }
+            NetYieldThread();
+        }
+        for (;;) {
+            if (queue_timeout_remaining <= 0) {
+                break;
+            }
+            NetYieldThread();
+        }
+        NetYieldThread();
+    }
+}
+
+/* Consumes the previous chunk and returns the next contiguous run (at most 0x200 bytes) of the send ring, or NULL. */
+NetSendChunk *get_next_send_chunk(void) {
+    s32 pos;
+    lock_mutex(send_ring_mutex);
+    lobby_send_ring_pending_bytes -= lobby_send_chunk_size;
+    if (lobby_send_ring_pending_bytes <= 0) {
+        lobby_send_ring_pending_bytes = 0;
+        lobby_send_chunk_size = 0;
+        unlock_mutex(send_ring_mutex);
+        return NULL;
+    }
+    pos = lobby_send_ring_read_pos;
+    if (pos + lobby_send_ring_pending_bytes >= lobby_ring_buffer_size) {
+        lobby_send_chunk_size = lobby_ring_buffer_size - pos;
+    } else {
+        lobby_send_chunk_size = lobby_send_ring_pending_bytes;
+    }
+    if (lobby_send_chunk_size > 512) {
+        lobby_send_chunk_size = 512;
+    }
+    lobby_send_ring_read_pos += lobby_send_chunk_size;
+    if (lobby_send_ring_read_pos >= lobby_ring_buffer_size) {
+        lobby_send_ring_read_pos = 0;
+    }
+    next_send_chunk.data = send_ring_buffer_base + pos;
+    next_send_chunk.length = lobby_send_chunk_size;
+    unlock_mutex(send_ring_mutex);
+    return &next_send_chunk;
+}
+
+/* Appends len bytes to the send ring (wrapping) and wakes the send thread; returns 0 if there is no room. */
+s32 write_ring_buffer(u8 *src, s32 len) {
+    s32 first;
+    s32 over;
+    s32 end;
+    NetThreadHandle thread;
+    u8 pad[8];
+    thread = queue_thread_handle;
+    lock_mutex(send_ring_mutex);
+    if (lobby_ring_buffer_size - lobby_send_ring_pending_bytes < len) {
+        unlock_mutex(send_ring_mutex);
+        if (OSIsThreadSuspended(thread) == 1) {
+            resume_thread(queue_thread_handle);
+        }
+        return 0;
+    }
+    end = lobby_ring_buffer_write_pos + len;
+    if (end >= lobby_ring_buffer_size) {
+        over = end - lobby_ring_buffer_size;
+        first = len - over;
+        NetMemcpy(send_ring_buffer_base + lobby_ring_buffer_write_pos, src, first);
+        NetMemcpy(send_ring_buffer_base, src + first, over);
+        lobby_ring_buffer_write_pos = over;
+    } else {
+        NetMemcpy(send_ring_buffer_base + lobby_ring_buffer_write_pos, src, len);
+        lobby_ring_buffer_write_pos += len;
+    }
+    lobby_send_ring_pending_bytes += len;
+    unlock_mutex(send_ring_mutex);
+    if (OSIsThreadSuspended(thread) == 1) {
+        resume_thread(queue_thread_handle);
+    }
+    return 1;
+}
+
+void set_lobby_map_state_code(s32 code) {
+    lobby_map_state_code = code;
+}
+
+void subtract_network_queue_timeout(s32 elapsed_ms) {
+    queue_timeout_remaining -= elapsed_ms;
+}
+
+/* Maps lobby_map_state_code to a mode id (-1 for state 4). */
+s16 map_state_to_mode_id(void) {
+    switch ((u32)lobby_map_state_code) {
+    case 3:
+        return 0;
+    case 2:
+        return 2;
+    case 0:
+        return 3;
+    case 4:
+        return -1;
+    case 1:
+        return 8;
+    case 5:
+        return 9;
+    case 6:
+        return 10;
+    case 7:
+        return 11;
+    default:
+        return 1;
+    }
+}
+
+s32 map_state_to_code(const char *number, s16 kind) {
+    s32 mode;
+    switch (kind) {
+    case 0:
+        mode = 1;
+        break;
+    case 1:
+        mode = 2;
+        break;
+    default:
+        return -1;
+    }
+    lobby_map_state_code = 4;
+    if (MDMDial(number, mode, set_lobby_map_state_code) != 1) {
+        return -1;
+    }
+    return 0;
+}
+
+s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, s32 count, char *cmd) {
+    s32 value;
+    s32 valid;
+    u32 cmd_len;
+    s32 result;
+    valid = 1;
+    switch (ms_mode) {
+    case 1: value = 1; break;
+    case 2: value = 2; break;
+    case 3: value = 3; break;
+    case 4: value = 4; break;
+    case 5: value = 5; break;
+    case 0: value = 2; break;
+    default: valid = 0; break;
+    }
+    if (valid != 0 && MDMConnectMode(value) != 1) {
+        return -1;
+    }
+    valid = 1;
+    switch (error_correction) {
+    case 1: value = 1; break;
+    case 2: value = 2; break;
+    case 3: value = 3; break;
+    case 0:
+    default: valid = 0; break;
+    }
+    if (valid != 0 && MDMErrorCorrectMode(value) != 1) {
+        return -1;
+    }
+    valid = 1;
+    switch (compression) {
+    case 1: value = 1; break;
+    case 2: value = 2; break;
+    case 3: value = 3; break;
+    case 4: value = 4; break;
+    case 0:
+    default: valid = 0; break;
+    }
+    if (valid != 0 && MDMCompressMode(value) != 1) {
+        return -1;
+    }
+    while (count != 0) {
+        cmd_len = NetStringLength(cmd);
+        if (cmd_len > 63U) {
+            return -1;
+        }
+        result = MDMATCommand(cmd);
+        if (result != 1 && result != -8) {
+            return -1;
+        }
+        cmd = (char *)(cmd_len + (uaddr)cmd);
+        cmd++;
+        count--;
+    }
+    return 0;
+}
+
+s32 send_atx_command_mode(s32 extended) {
+    s32 mode;
+    if (extended == 0) {
+        mode = 1;
+    } else {
+        mode = 2;
+    }
+    if (MDMWaitToneMode(mode) == 1) {
+        return 0;
+    }
+    return -1;
+}
+
+void lcp_connect_hook(void) {
+
+}
+
+u16 is_transport_connected(void) {
+    ModemConnectionInfo info;
+    if (network_pppoe_transport_enabled != 0) {
+        if (net_slot_id < 0) {
+            return 0;
+        }
+        pppoe_recv_packet(NULL, 0, NULL);
+        if (get_pppoe_session_id(net_slot_id) == 4) {
+            return 1;
+        }
+        return 0;
+    }
+    if (copy_default_and_get_state(&info) == 3) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 get_transport_input_count(s16 *out) {
+    *out = 0;
+    return 0;
+}
+
+s32 recv_network_frame(u16 max_len, u8 *buf, u16 *out_len) {
+    if (network_pppoe_transport_enabled != 0) {
+        if (net_slot_id < 0) {
+            return 6;
+        }
+        {
+            s16 slot = pppoe_recv_packet(buf, max_len, out_len);
+            if (slot != net_slot_id) {
+                return 6;
+            }
+        }
+    } else {
+        s32 result = ModemRecv(buf);
+        if (result < 0) {
+            *out_len = 0;
+        } else {
+            *out_len = result;
+        }
+    }
+    return 0;
+}
+
+/* Sends a frame over PPPoE or the modem send ring; returns 5 on failure. */
+s32 send_network_frame(u16 len, u8 *src) {
+    if (network_pppoe_transport_enabled != 0) {
+        if (net_slot_id < 0) {
+            return 5;
+        }
+        if (pppoe_send_session_frame(net_slot_id, src, len) < 0) {
+            return 5;
+        }
+    } else if (((u16)write_ring_buffer(src, (s32) len)) == 0) {
+        return 5;
+    }
+    return 0;
+}
+
+void close_network_transport(void) {
+    s32 tries;
+    if (network_pppoe_transport_enabled != 0) {
+        if (net_slot_id >= 0) {
+            pppoe_close(net_slot_id);
+            tries = 0;
+retry_close:
+            net_sleep_ms(10);
+            if ((pppoe_recv_packet(NULL, 0U, NULL) >= 0) && (get_pppoe_session_id(net_slot_id) != -1)) {
+                tries += 1;
+                if (tries < 300) {
+                    goto retry_close;
+                }
+            }
+            if (get_pppoe_session_id(net_slot_id) != -1) {
+                pppoe_close(net_slot_id);
+            }
+            net_slot_id = -1;
+            goto after_close;
+        }
+    } else {
+        AT_TerminateTask(queue_thread_handle);
+        AT_DeleteTask(queue_thread_handle);
+        NetReleaseMutex(send_ring_mutex);
+after_close:
+        if ((u32) (copy_default_and_get_state(NULL) - 2) <= 1U) {
+            MDMHangUp();
+        }
+    }
+}
+
+s32 open_network_transport(NetTransportOpenCfg *cfg) {
+    PppoeNames *names = &pppoe_discovery_name_storage;
+    char *name;
+    s32 ret;
+    if (send_ring_buffer_base == NULL) {
+        return 2;
+    }
+    if (cfg->use_pppoe != 0) {
+        network_pppoe_transport_enabled = 1;
+        names->name[0] = 0;
+        names->service[0] = 0;
+        net_slot_id = pppoe_open(names);
+        if (net_slot_id < 0) {
+            return 2;
+        }
+    } else {
+        network_pppoe_transport_enabled = 0;
+        if (cfg->modem_name != NULL) {
+            name = cfg->modem_name;
+        } else {
+            name = (char *)modem_default_connect_argument;
+        }
+        unlock_mutex(net_thread_state.mutex);
+        ret = MDMInit(name);
+        lock_mutex(net_thread_state.mutex);
+        if (ret == 1) {
+            ModemSetFwt(5);
+            if (create_mutex(&send_ring_mutex) < 0) {
+                return 2;
+            }
+            if (AT_CreateTask(queue_thread_main, &queue_thread_handle) < 0) {
+                return 2;
+            }
+            AT_StartTask(queue_thread_handle);
+        } else {
+            return 2;
+        }
+    }
+    return 0;
+}
+
+#pragma push
+#pragma opt_common_subs off
+/* Places the send ring at base; returns its end, or 0 (and clears the ring) if it passes limit. */
+u8 *compute_range_end(NetTransportParams *params, u8 *base, u8 *limit) {
+    u8 *end;
+    send_ring_buffer_base = base;
+    lobby_ring_buffer_size = params->ring_buffer_size;
+    end = base + lobby_ring_buffer_size;
+    if (end > limit) {
+        send_ring_buffer_base = NULL;
+        lobby_ring_buffer_size = 0;
+        return NULL;
+    }
+    return end;
+}
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+s32 AT_SetWorkArea(u8 *data, s32 size) {
+    NetTransportParams params;
+    u8 *end;
+    u8 *cur;
+    s32 header_size;
+    u8 *after_tables;
+    end = data + size;
+    header_size = AT_GetInitParam(&params);
+    if (size < 0) {
+        return -1;
+    }
+    if (size < header_size) {
+        return -1;
+    }
+    net_udp_socket_storage = (struct UdpControlBlock *)data;
+    cur = data + params.udp_socket_count * 68;
+    if (cur > end) {
+        return -1;
+    }
+    net_tcp_socket_storage = (struct TcpTcb *)cur;
+    cur += params.tcp_socket_count * 1348;
+    if (cur > end) {
+        return -1;
+    }
+    after_tables = layout_buffers(&params, cur, end);
+    if (after_tables == NULL) {
+        return -1;
+    }
+    if (params.with_ppp != 0 && compute_range_end(&params, after_tables, end) == NULL) {
+        return -1;
+    }
+    return 0;
+}
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+s32 AT_SetInitParam(NetTransportParams *params) {
+    s32 e;
+    if ((u16) params->udp_socket_count > 512U) {
+        return -1;
+    }
+    if ((u16) params->tcp_socket_count > 1024U) {
+        return -1;
+    }
+    e = params->tcp_buffer_size;
+    if ((e < 1024) || (e > 0xFFFF)) {
+        return -1;
+    }
+    net_param_with_ethernet = params->with_ethernet;
+    net_param_with_ppp = params->with_ppp;
+    net_param_udp_socket_count = params->udp_socket_count;
+    net_param_tcp_socket_count = params->tcp_socket_count;
+    net_param_tcp_buffer_size = params->tcp_buffer_size;
+    net_param_thread_stack_size = params->thread_stack_size;
+    net_param_ring_buffer_size = params->ring_buffer_size;
+    net_param_buffer_pool_size = params->buffer_pool_size;
+    net_param_modem_ring_size = params->modem_ring_size;
+    return AT_GetInitParam(NULL);
+}
+#pragma pop
+
+s32 AT_GetInitParam(NetTransportParams *out) {
+    NetTransportParams local;
+    s32 tcp_sockets_size;
+    s32 udp_sockets_size;
+    s32 total;
+    if (out == NULL) {
+        out = &local;
+    }
+    out->with_ethernet = net_param_with_ethernet;
+    out->with_ppp = net_param_with_ppp;
+    out->udp_socket_count = net_param_udp_socket_count;
+    udp_sockets_size = net_param_udp_socket_count * 68;
+    out->tcp_socket_count = net_param_tcp_socket_count;
+    tcp_sockets_size = net_param_tcp_socket_count * 1348;
+    out->ring_buffer_size = net_param_ring_buffer_size;
+    total = udp_sockets_size + tcp_sockets_size;
+    total += net_param_ring_buffer_size;
+    out->tcp_buffer_size = net_param_tcp_buffer_size;
+    out->thread_stack_size = net_param_thread_stack_size;
+    out->buffer_pool_size = net_param_buffer_pool_size;
+    out->modem_ring_size = net_param_modem_ring_size;
+    total += calc_work_area_size(out);
+    return total;
+}

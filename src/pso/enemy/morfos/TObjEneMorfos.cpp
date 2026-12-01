@@ -47,7 +47,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/network/IPv6.h"
+#include <avetcp/IPv6.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixStack.h>

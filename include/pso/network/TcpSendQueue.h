@@ -1,7 +1,7 @@
 #ifndef PSO_NETWORK_TCPSENDQUEUE_H
 #define PSO_NETWORK_TCPSENDQUEUE_H
 
-#include "pso/network/BufferRef.h"
+#include <avetcp/BufferRef.h>
 
 typedef void (*TcpCompletion)(s16 status, s16 handle);
 typedef void (*TcpSendCallback)(s16 status, s16 handle, u8 *data);

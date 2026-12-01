@@ -1,0 +1,773 @@
+#include <avetcp/UdpRuntime.h>
+#include <avetcp/SocketEvents.h>
+#include <avetcp/NetworkDispatch.h>
+#include <avetcp/NetworkRuntime.h>
+#include <avetcp/PppVj.h>
+#include <avetcp/NetStack.h>
+#include <avetcp/PppChap.h>
+#include <avetcp/NetworkPacketPool.h>
+#include <avetcp/netcfg.h>
+#include <avetcp/BufferRef.h>
+#include <avetcp/IPv6.h>
+
+#include "types.h"
+#include <avetcp/NetworkTransport.h>
+#include <avetcp/PppApi.h>
+#include <avetcp/Ppp.h>
+#include <avetcp/NetIpv6Route.h>
+#include <avetcp/NetApi.h>
+NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface);
+ArpEntry *find_free_peer_entry(void);
+ArpEntry *find_oldest_peer_entry(s16 state);
+ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state);
+
+#include <stddef.h>
+
+
+#include <avetcp/IPv6Send.h>
+#include <avetcp/NetStackTypes.h>
+
+s32 arp_init(void);
+void arp_start(void);
+s32 arp_remove_alias(s16, u8 *);
+s32 arp_add_alias(s16, u8 *);
+s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr);
+
+/* Inline the helpers below; this applies to the rest of the file. */
+#pragma dont_inline off
+#pragma inline_depth(4)
+
+void age_arp_cache(void);
+s32 arp_term(void) {
+    ArpState *g = &arp_state;
+    s32 tmp[2];
+    release_slot_by_id(0x806);
+    NetUnregisterTimer(age_arp_cache);
+    term_arp_config(g);
+    g->nentries = 0;
+    g->nifaces = 0;
+    g->nholds = 0;
+    g->naliases = 0;
+    return 0;
+}
+
+void arp_start(void) {
+    arp_init();
+}
+
+s32 dispatch_slot_a(s16 id, u8 *key) {
+    return arp_remove_alias(id, key);
+}
+
+s32 dispatch_slot_b(s16 id, u8 *pkey) {
+    return arp_add_alias(id, pkey);
+}
+
+s32 unregister_arp_interface(s16 id) {
+    ArpState *t = &arp_state;
+    ArpIface *e;
+    s16 ok;
+    s32 tmp[2];
+
+    e = t->ifaces;
+    if (id >= 0 && id < t->nifaces) {
+        ok = 1;
+    } else {
+        ok = -1;
+    }
+    if (ok >= 0) {
+        e = &e[id];
+    } else {
+        e = NULL;
+    }
+    if (e == NULL) {
+        return -2;
+    }
+    if (e->used == 0) {
+        return -2;
+    }
+    call_entry_callback(e->handler, e->arp_socket);
+    arp_free_interface(id);
+    return 0;
+}
+
+s16 forward_net_op(s16 idx, u8 *name, NetPacket *pkt) {
+    return arp_resolve_and_send(idx, name, pkt);
+}
+
+s16 forward_net_op_5args(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr) {
+    return register_arp_interface(handler, socket, htype, ptype, hlen, haddr, plen, paddr);
+}
+
+s32 arp_handle_packet(void *pkt, s16 a, s16 b, s32 c);
+s32 arp_init(void)
+{
+    ArpState *tbl = &arp_state;
+    s16 *step;
+    ArpEntry *p;
+    s16 j;
+    ArpIface *p2;
+    s16 i;
+    ArpHold *q;
+    s16 k;
+    ArpAlias *p4;
+    u8 *buf;
+
+    init_net_buffer_config(&arp_state);
+    i = tbl->nentries;
+    p = tbl->entries;
+    for (; i > 0; i--) {
+        NetMemset(p, 0, sizeof(ArpEntry));
+        p->state = 0;
+        p->hold = NULL;
+        p++;
+    }
+    j = tbl->nifaces;
+    p2 = tbl->ifaces;
+    for (; j > 0; j--) {
+        NetMemset(p2, 0, sizeof(ArpIface));
+        p2++;
+    }
+    k = tbl->nholds;
+    step = &tbl->hold_size;
+    q = tbl->holds;
+    buf = tbl->hold_buffers;
+    for (; k > 0; k--) {
+        NetMemset(q, 0, sizeof(ArpHold));
+        q->cap = *step;
+        q->data = buf;
+        q++;
+        buf += *step;
+    }
+    j = tbl->naliases;
+    p4 = tbl->aliases;
+    for (; j > 0; j--) {
+        NetMemset(p4, 0, sizeof(ArpAlias));
+        p4++;
+    }
+    register_protocol_handler(0x806, (NetProtocolHandler)arp_handle_packet);
+    NetRegisterTimer(60000, 1, age_arp_cache);
+    return 0;
+}
+
+s16 arp_match_own_address(ArpIface *iface, ArpFields *f, void *haddr);
+static inline ArpIface *find_arp_iface(ArpState *t, s16 b, s16 c) {
+    ArpIface *hit;
+    s16 i;
+    s16 n;
+    if (b < 0) {
+        return NULL;
+    }
+    hit = t->ifaces;
+    n = t->nifaces;
+    for (i = 0; i < n; i++, hit++) {
+        if (hit->used == 1 && hit->handler == b && hit->arp_socket == c) {
+            return hit;
+        }
+    }
+    return NULL;
+}
+
+static inline s16 arp_header_valid(ArpHeader *pkt, ArpIface *hit) {
+    if (NetMemcmp(pkt, &hit->htype, 6) == 0) {
+        if (pkt->op == 1 || pkt->op == 2) {
+            return 1;
+        }
+    }
+    return -1;
+}
+
+static inline ArpEntry *scan_arp_entries(ArpEntry *peer, s16 n, u8 ff, u8 *p2) {
+    for (; n > 0; n--, peer++) {
+        if (peer->plen == ff && peer->state != 0 && NetMemcmp(peer->paddr, p2, peer->plen) == 0) {
+            return peer;
+        }
+    }
+    return 0;
+}
+s32 arp_handle_packet(void *pkt, s16 a, s16 b, s32 c)
+{
+  ArpState *t = &arp_state;
+  ArpHeader *pp;
+  ArpIface *hit;
+  ArpEntry *peer;
+  u8 *p2;
+  ArpFields in;
+  u8 buf[8];
+  ArpFields out;
+  NetPacket *r;
+  if (a < 8) {
+    return -1;
+  }
+  if (b < 0) {
+    return -1;
+  }
+  hit = find_arp_iface(t, b, c);
+  if (hit == NULL) {
+    return -1;
+  }
+  pp = (ArpHeader *) pkt;
+  if (arp_header_valid(pp, hit) < 0) {
+    return -1;
+  }
+  in.hdr = pp;
+  p2 = (u8 *)pp + sizeof(ArpHeader);
+  in.sha = p2;
+  p2 += hit->hlen;
+  in.spa = p2;
+  p2 += hit->plen;
+  in.tha = p2;
+  p2 += hit->hlen;
+  in.tpa = p2;
+  peer = scan_arp_entries(t->entries, t->nentries, hit->plen, in.spa);
+  if (peer != NULL) {
+    find_or_add_peer_entry(hit->handler, hit->socket, hit->plen, in.spa, hit->hlen, in.sha, 2);
+  }
+  if (pp->op == 1) {
+    if (arp_match_own_address(hit, &in, buf) > 0) {
+      r = alloc_packet_with_header(&out, hit);
+      if (r != NULL) {
+        out.hdr->op = 2;
+        NetMemcpy(out.sha, buf, hit->hlen);
+        NetMemcpy(out.tha, in.sha, hit->hlen);
+        NetMemcpy(out.spa, in.tpa, hit->plen);
+        NetMemcpy(out.tpa, in.spa, hit->plen);
+        call_handler_by_index(hit->handler, c, 0, in.sha, r);
+        if (r != NULL) {
+          release_entry(r);
+        }
+      }
+    }
+  }
+  return 0;
+}
+void age_arp_cache(void) {
+    ArpEntry* p;
+    s16 n;
+    n = arp_state.nentries;
+    p = arp_state.entries;
+    for (; n > 0; n--, p++) {
+        if (p->state != 0) {
+            if (p->timer != 0) {
+                p->timer--;
+            }
+            if (p->timer == 0 && p->state != 4 && p->state != 8) {
+                if (p->hold != NULL) {
+                    if (p->hold != NULL) {
+                        p->hold->entry = NULL;
+                        p->hold->len = 0;
+                        p->hold->used = 0;
+                    }
+                    p->hold = NULL;
+                }
+                p->state = 0;
+                p->timer = 0;
+                NetMemset(p->haddr, 0, sizeof(p->haddr));
+                NetMemset(p->paddr, 0, sizeof(p->paddr));
+            }
+        }
+    }
+}
+
+void arp_hold_packet(ArpEntry *entry, NetPacket *pkt);
+
+static inline ArpIface *arp_iface_at(ArpState *t, s16 idx) {
+    ArpIface *list = t->ifaces;
+    s16 ok;
+    if (idx >= 0 && idx < t->nifaces) {
+        ok = 1;
+    } else {
+        ok = -1;
+    }
+    if (ok >= 0) {
+        return &list[idx];
+    }
+    return NULL;
+}
+
+static inline ArpEntry *find_arp_entry(ArpState *t, u8 k, void *name) {
+    s16 n = t->nentries;
+    ArpEntry *p = t->entries;
+    for (; n > 0; n--, p++) {
+        if (p->plen == k && p->state != 0 && NetMemcmp(p->paddr, name, p->plen) == 0) {
+            return p;
+        }
+    }
+    return NULL;
+}
+
+static inline void release_hold(ArpEntry *p) {
+    if (p->hold != NULL) {
+        p->hold->entry = NULL;
+        p->hold->len = 0;
+        p->hold->used = 0;
+    }
+}
+
+static inline void send_arp_request(ArpIface *e, void *name) {
+    ArpFields o;
+    NetPacket *r = alloc_packet_with_header(&o, e);
+    if (r != NULL) {
+        o.hdr->op = 1;
+        NetMemcpy(o.sha, e->haddr, e->hlen);
+        NetMemcpy(o.spa, e->paddr, e->plen);
+        NetMemset(o.tha, 0, e->hlen);
+        NetMemcpy(o.tpa, name, e->plen);
+        call_handler_by_index(e->handler, e->arp_socket, 1, 0, r);
+        if (r != NULL) {
+            release_entry(r);
+        }
+    }
+}
+
+s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
+    ArpState *t = &arp_state;
+    ArpIface *e;
+    ArpEntry *p;
+    s16 ret;
+    ArpEntry *np;
+
+    e = arp_iface_at(t, idx);
+    if (e == NULL) {
+        return -2;
+    }
+    ret = 0;
+    p = find_arp_entry(t, e->plen, name);
+    if (p != NULL) {
+        p->timer = t->timeout;
+        if (p->state != 1) {
+            ret = call_handler_by_index(e->handler, e->socket, 0, p->haddr, pkt);
+        } else {
+            if (p->hold != NULL) {
+                release_hold(p);
+                p->hold = NULL;
+            }
+            arp_hold_packet(p, pkt);
+            send_arp_request(e, name);
+            p->timer = t->retry;
+        }
+    } else {
+        u8 buf[6];
+        NetMemset(buf, 0, 6);
+        np = find_or_add_peer_entry(e->handler, e->socket, e->plen, name, e->hlen, buf, 1);
+        arp_hold_packet(np, pkt);
+        send_arp_request(e, name);
+        np->timer = t->retry;
+    }
+    return ret;
+}
+
+s32 arp_remove_alias(s16 id, u8 *key) {
+    ArpState *tbl = &arp_state;
+    ArpIface *base = tbl->ifaces;
+    s16 ok;
+    ArpIface *e;
+    ArpAlias *p;
+    ArpAlias *prev;
+    s16 i;
+    u8 pad[8];
+    if (id >= 0 && id < tbl->nifaces) {
+        ok = 1;
+    } else {
+        ok = -1;
+    }
+    if (ok >= 0) {
+        e = base + id;
+    } else {
+        e = NULL;
+    }
+    if (e == NULL) {
+        return -1;
+    }
+    if (e->used == 0) {
+        return -1;
+    }
+    if (e->aliases == NULL) {
+        return -1;
+    }
+    p = e->aliases;
+    i = 0;
+    while (p->next != NULL) {
+        i++;
+        if (tbl->naliases <= i) {
+            return -1;
+        }
+        if (NetMemcmp(p->addr, key, 4) == 0) {
+            if (e->aliases == p) {
+                e->aliases = p->next;
+            } else {
+                prev->next = p->next;
+            }
+            p->next = NULL;
+            p->used = 0;
+            return 0;
+        }
+        prev = p;
+        p = p->next;
+    }
+    return -1;
+}
+
+static inline ArpAlias *alloc_arp_alias(ArpState *t, s16 *count) {
+    ArpAlias *p = t->aliases;
+    s16 n = *count;
+    for (; n > 0; n--, p++) {
+        if (p->used == 0) {
+            p->used = 1;
+            p->next = NULL;
+            NetMemset(p->addr, 0, 4);
+            return p;
+        }
+    }
+    return NULL;
+}
+s32 arp_add_alias(s16 id, u8 *pkey) {
+    s16 lim;
+    ArpAlias *next;
+    ArpAlias *p;
+    ArpIface *e;
+    ArpAlias *node;
+    s16 *max;
+    ArpState *t = &arp_state;
+    s16 k;
+
+    e = arp_iface_at(t, id);
+    if (e == NULL) {
+        return -1;
+    }
+    if (e->used == 0) {
+        return -1;
+    }
+    node = alloc_arp_alias(t, max = &t->naliases);
+    if (node == NULL) {
+        return -1;
+    }
+    NetMemcpy(node->addr, pkey, 4);
+    node->used = 1;
+    node->next = NULL;
+    if (e->aliases == NULL) {
+        e->aliases = node;
+    } else {
+        lim = *max;
+        p = e->aliases;
+        k = 0;
+        while ((next = p->next) != NULL) {
+            k++;
+            if (lim <= k) {
+                return -1;
+            }
+            p = next;
+        }
+        p->next = node;
+    }
+    return 0;
+}
+
+static inline ArpIface *find_free_arp_iface(ArpIface *base) {
+    ArpIface *p;
+    s16 i;
+    p = base;
+    for (i = 0; i < arp_state.nifaces; i++, p++) {
+        if (p->used == 0) {
+            return p;
+        }
+    }
+    return NULL;
+}
+
+s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr)
+{
+    ArpIface *base;
+    ArpIface *slot;
+    s16 res;
+    s16 idx;
+
+    if (handler < 0) {
+        return -1;
+    }
+    res = link_attach_protocol(handler, 0x806, plen, (u32 *)paddr);
+    if (res < 0) {
+        return res;
+    }
+    base = arp_state.ifaces;
+    slot = find_free_arp_iface(base);
+    if (slot == NULL) {
+        call_entry_callback(handler, res);
+        return -0x10d;
+    }
+    slot->used = 1;
+    idx = (s16)(slot - base);
+    slot->handler = handler;
+    slot->socket = socket;
+    slot->arp_socket = res;
+    slot->index = idx;
+    slot->htype = htype;
+    slot->ptype = ptype;
+    slot->hlen = hlen;
+    slot->plen = plen;
+    slot->op = 0;
+    NetMemcpy(slot->haddr, haddr, hlen);
+    NetMemcpy(slot->paddr, paddr, plen);
+    slot->aliases = NULL;
+    return idx;
+}
+extern void arp_hold_packet(ArpEntry *entry, NetPacket *pkt) {
+NetBufferRef tmp;
+ArpHold *found;
+s16 sum = 0;
+ArpHold *best = NULL;
+ArpHold *e = arp_state.holds;
+s16 n = arp_state.nholds;
+found = NULL;
+while (n > 0)
+{
+if (e->used == 0)
+{
+found = e;
+break;
+}
+if (best == NULL)
+{
+best = e;
+}
+else
+if (e->entry->timer < best->entry->timer)
+{
+best = e;
+}
+e++;
+n--;
+}
+if (found == NULL)
+{
+ArpEntry *o_m = best->entry;
+if (o_m->hold != NULL)
+{
+o_m->hold->entry = NULL;
+o_m->hold->len = 0;
+o_m->hold->used = 0;
+}
+o_m->hold = NULL;
+found = best;
+}
+if (found->cap < ((s16) pkt->total_bytes))
+{
+return;
+}
+{
+NetPacketFragment *p;
+s16 k;
+u8 *src;
+found->used = 1;
+k = (s16) pkt->fragment_count;
+src = found->data;
+p = pkt->fragments + k - 1;
+while (k > 0)
+{
+set_value_and_enable(&tmp, src);
+netbuf_copy_by_ref(&tmp, &pkt->fragments[k - 1].buffer, (s32)p->length);
+src += p->length;
+sum += p->length;
+p--;
+k--;
+}
+}
+found->len = sum;
+found->entry = entry;
+entry->hold = found;
+}
+
+NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface) {
+    s16 len;
+    NetPacket *pkt;
+    u8 *buf;
+    u16 t;
+    u8 *q;
+    t = iface->hlen * 2 + 8;
+    t += iface->plen * 2;
+    len = t;
+    if ((u32)len > 28U) {
+        return NULL;
+    }
+    pkt = alloc_free_entry();
+    if (pkt == NULL) {
+        return NULL;
+    }
+    pkt->fragment_count = 1;
+    pkt->total_bytes = len;
+    buf = (u8 *)&arp_state.packet;
+    pkt->fragments[0].length = t;
+    set_value_and_enable(&pkt->fragments[0].buffer, *(u8 **)buf);
+    buf = *(u8 **)buf;
+    NetMemset(buf, 0, len);
+    NetMemcpy(buf, &iface->htype, 6);
+    f->hdr = (ArpHeader *)buf;
+    q = buf + sizeof(ArpHeader);
+    f->sha = q;
+    q += iface->hlen;
+    f->spa = q;
+    q += iface->plen;
+    f->tha = q;
+    q += iface->hlen;
+    f->tpa = q;
+    return pkt;
+}
+
+s16 arp_match_own_address(ArpIface *iface, ArpFields *f, void *haddr) {
+    s16 i;
+    ArpAlias *p;
+
+    if (NetMemcmp(iface->paddr, f->tpa, iface->plen) == 0) {
+        NetMemcpy(haddr, iface->haddr, iface->hlen);
+        return 1;
+    }
+    if (iface->aliases != NULL) {
+        p = iface->aliases;
+        i = 0;
+        while (p != NULL) {
+            i++;
+            if (arp_state.naliases <= i) {
+                return -1;
+            }
+            if (NetMemcmp(p->addr, f->tpa, iface->plen) == 0) {
+                NetMemcpy(haddr, iface->haddr, iface->hlen);
+                return 1;
+            }
+            p = p->next;
+        }
+    }
+    return -1;
+}
+
+s32 arp_free_interface(s16 id) {
+    ArpState *t = &arp_state;
+    ArpIface *e;
+    ArpAlias *n;
+    ArpAlias *next;
+    s16 ok;
+
+    e = t->ifaces;
+    if (id >= 0 && id < t->nifaces) {
+        ok = 1;
+    } else {
+        ok = -1;
+    }
+    if (ok >= 0) {
+        e = &e[id];
+        for (n = e->aliases; n != NULL; n = next) {
+            next = n->next;
+            n->next = NULL;
+            n->used = 0;
+        }
+        NetMemset(e, 0, sizeof(ArpIface));
+        return 1;
+    }
+    return -1;
+}
+
+static inline void detach_hold(ArpEntry *e) {
+    if (e->hold != NULL) {
+        e->hold->entry = NULL;
+        e->hold->len = 0;
+        e->hold->used = 0;
+    }
+    e->hold = NULL;
+}
+
+ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, u8 hlen, void *haddr, s16 state) {
+    ArpState *t = &arp_state;
+    ArpEntry *e;
+    NetPacket *p;
+
+    e = find_arp_entry(t, plen, paddr);
+    if (e != NULL) {
+        e->timer = t->timeout;
+        if (haddr == NULL) {
+            return e;
+        }
+        if (e->state != 1) {
+            int n2 = hlen;
+            if (NetMemcmp(e->haddr, haddr, n2) != 0) {
+                NetMemcpy(e->haddr, haddr, n2);
+                e->state = state;
+            }
+            return e;
+        }
+        NetMemcpy(e->haddr, haddr, hlen);
+        e->state = state;
+        if (e->hold != NULL) {
+            p = alloc_free_entry();
+            if (p != NULL) {
+                p->fragment_count = 1;
+                p->total_bytes = e->hold->len;
+                p->fragments[0].length = e->hold->len;
+                set_value_and_enable(&p->fragments[0].buffer, e->hold->data);
+                call_handler_by_index(handler, socket, 0, e->haddr, p);
+                release_entry(p);
+            }
+        }
+        detach_hold(e);
+        return e;
+    }
+    if (haddr == NULL) {
+        return NULL;
+    }
+    e = find_free_peer_entry();
+    if (e == NULL) {
+        e = find_oldest_peer_entry(4);
+        if (e == NULL) {
+            e = find_oldest_peer_entry(0);
+        }
+        if (e->hold != NULL) {
+            detach_hold(e);
+        }
+        e->state = 0;
+        e->timer = 0;
+        NetMemset(e->haddr, 0, sizeof(e->haddr));
+        NetMemset(e->paddr, 0, sizeof(e->paddr));
+    }
+    if (haddr != NULL) {
+        NetMemcpy(e->haddr, haddr, hlen);
+    }
+    NetMemcpy(e->paddr, paddr, plen);
+    e->hlen = hlen;
+    e->plen = plen;
+    e->state = state;
+    e->timer = t->timeout;
+    e->hold = NULL;
+    return e;
+}
+
+ArpEntry *find_oldest_peer_entry(s16 state) {
+    ArpEntry *best = 0;
+    ArpEntry *p;
+    s16 n = arp_state.nentries;
+    s32 v;
+    p = arp_state.entries;
+    for (; n > 0; n--, p++) {
+        v = p->state;
+        if ((s16)v != 0 && v != state) {
+            if (best == 0) {
+                best = p;
+            } else if (best->timer > p->timer) {
+                best = p;
+            }
+        }
+    }
+    return best;
+}
+
+ArpEntry *find_free_peer_entry(void) {
+    s16 n = arp_state.nentries;
+    ArpEntry *e = arp_state.entries;
+    while (n > 0) {
+        if (e->state == 0) {
+            return e;
+        }
+        n--;
+        e++;
+    }
+    return NULL;
+}
+
+ArpState arp_state;

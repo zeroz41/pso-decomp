@@ -2,7 +2,7 @@
 #include "pso/system/SharedMemory.h"
 #include "pso/ui/frontend/ResetConnectParam.h"
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
-#include "pso/network/eth.h"
+#include <avetcp/eth.h>
 #include <stdio.h>
 #include <dolphin/exi.h>
 #include <string.h>
