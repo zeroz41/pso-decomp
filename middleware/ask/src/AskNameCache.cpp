@@ -1,17 +1,17 @@
 #include "types.h"
 #include <ask/AskDicFile.h>
-#include <ask/AskServer.h>
+#include <ask/AskShared.h>
 
 #pragma dont_inline off
 #pragma inline_depth(2)
 
-QuestDownloadNameCacheImage name_cache_image;
-QuestDownloadCachedNameIndex name_cache_index;
+AskNameCacheImage name_cache_image;
+AskCachedNameIndex name_cache_index;
 u8 name_cache_dirty;
 u8 *name_cache_pool_end;
 u8 *name_cache_pool_cursor;
 s32 name_cache_page_index;
-QuestDownloadCachedNameNode *name_cache_node_list;
+AskCachedNameNode *name_cache_node_list;
 void mark_name_cache_dirty(void) {
     name_cache_dirty = 1;
 }
@@ -34,9 +34,9 @@ inline s32 IsSjisLead(u8 c) {
     return 0;
 }
 
-inline QuestDownloadCachedNameNode *find_cached_name(char *buf, s16 len, QuestDownloadCachedNameNode ***plink) {
-    QuestDownloadCachedNameNode *n;
-    QuestDownloadCachedNameNode *prev = NULL;
+inline AskCachedNameNode *find_cached_name(char *buf, s16 len, AskCachedNameNode ***plink) {
+    AskCachedNameNode *n;
+    AskCachedNameNode *prev = NULL;
     s32 h;
     h = hash_name(buf);
     for (n = name_cache_index.heads[h]; n != NULL; n = n->next) {
@@ -65,7 +65,7 @@ void relocate_name_record(s32 id) {
     s16 len;
     u8 *dst;
     s16 elen;
-    QuestDownloadCachedNameNode *n;
+    AskCachedNameNode *n;
     s32 size;
     s32 h;
     s32 r;
@@ -126,13 +126,13 @@ void relocate_name_record(s32 id) {
 }
 
 // Id of a name-cache record: its 1024-byte page in bits 12 and up, its offset in the page below.
-inline s32 get_name_record_id(QuestDownloadNameCacheImage *cache, void *rec) {
+inline s32 get_name_record_id(AskNameCacheImage *cache, void *rec) {
     s32 off = (u8 *)rec - (u8 *)cache;
     return ((off / NAME_CACHE_PAGE_SIZE) << 12) | (off % NAME_CACHE_PAGE_SIZE);
 }
 
-s32 lookup_name_entry(char *name, s16 name_len, QuestNameLookupResult *out) {
-    QuestDownloadCachedNameNode *n;
+s32 lookup_name_entry(char *name, s16 name_len, AskNameLookupResult *out) {
+    AskCachedNameNode *n;
     s32 r;
     u8 len;
     u8 *e;
@@ -159,8 +159,8 @@ s32 lookup_name_entry(char *name, s16 name_len, QuestNameLookupResult *out) {
     return 1;
 }
 
-s32 lookup_name_prefix(char *name, s16 name_len, QuestNameLookupResult *out) {
-    QuestDownloadCachedNameNode *n;
+s32 lookup_name_prefix(char *name, s16 name_len, AskNameLookupResult *out) {
+    AskCachedNameNode *n;
     u8 *e;
     s16 len;
     u8 *found;
@@ -205,7 +205,7 @@ s32 lookup_name_prefix(char *name, s16 name_len, QuestNameLookupResult *out) {
     return 1;
 }
 
-inline s32 calc_record_size(QuestDownloadRequest *req) {
+inline s32 calc_record_size(AskRequest *req) {
     s32 extra;
     if (req->x8 != 0 || req->x7 >= 0x2D) {
         extra = 3;
@@ -214,7 +214,7 @@ inline s32 calc_record_size(QuestDownloadRequest *req) {
     }
     return 3 + req->len + extra + calc_sjis_string_width(req->text);
 }
-inline void write_record(u8 *p, s32 size, QuestDownloadRequest *req, u8 attr) {
+inline void write_record(u8 *p, s32 size, AskRequest *req, u8 attr) {
     *p++ = size % 256;
     *p++ = size / 256;
     *p++ = req->len;
@@ -238,11 +238,11 @@ inline u8 *alloc_name_record(s32 size) {
     name_cache_pool_cursor[1] = 0;
     return p;
 }
-s32 store_name_record(char *name, QuestDownloadRequest *req, s32 attr) {
-    QuestDownloadNameCacheImage *cache;
-    QuestDownloadCachedNameNode *n;
-    QuestDownloadCachedNameNode *node;
-    QuestDownloadCachedNameNode **link;
+s32 store_name_record(char *name, AskRequest *req, s32 attr) {
+    AskNameCacheImage *cache;
+    AskCachedNameNode *n;
+    AskCachedNameNode *node;
+    AskCachedNameNode **link;
     u8 *e;
     s32 size;
     u8 *rec;
@@ -272,7 +272,7 @@ s32 store_name_record(char *name, QuestDownloadRequest *req, s32 attr) {
     return 0;
 }
 
-void append_message_text(u8 *record, s32 size, QuestDownloadRequest *msg, u8 attr) {
+void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr) {
     u16 cur;
     s32 v;
     u8 *p;
@@ -309,7 +309,7 @@ inline void copy_record_text(u8 *s, u8 *p) {
         *p++ = *s++;
     }
 }
-void build_message_packet(u8 *record, s32 size, QuestDownloadRequest *msg, u8 attr) {
+void build_message_packet(u8 *record, s32 size, AskRequest *msg, u8 attr) {
     u8 unused[8];
     *record++ = size % 256;
     *record++ = size / 256;
@@ -324,8 +324,8 @@ void build_message_packet(u8 *record, s32 size, QuestDownloadRequest *msg, u8 at
     copy_record_text(msg->text, record);
 }
 
-s32 QuestDownloadRequest::calc_text_length() const {
-    const QuestDownloadRequest *msg = this;
+s32 AskRequest::calc_text_length() const {
+    const AskRequest *msg = this;
     s32 n;
     u8 *p;
     s32 extra;
@@ -347,8 +347,8 @@ s32 QuestDownloadRequest::calc_text_length() const {
     return extra + n;
 }
 
-s32 QuestDownloadRequest::calc_message_length() const {
-    const QuestDownloadRequest *msg = this;
+s32 AskRequest::calc_message_length() const {
+    const AskRequest *msg = this;
     s32 n;
     u8 *p;
     s32 extra;
@@ -374,9 +374,9 @@ s32 QuestDownloadRequest::calc_message_length() const {
 
 // The original code addresses the name index relative to the eight page images.
 #ifdef __MWERKS__
-#define QUEST_DOWNLOAD_CACHE_INDEX(base) reinterpret_cast<QuestDownloadCachedNameIndex *>((base) + sizeof(name_cache_image))
+#define ASK_CACHE_INDEX(base) reinterpret_cast<AskCachedNameIndex *>((base) + sizeof(name_cache_image))
 #else
-#define QUEST_DOWNLOAD_CACHE_INDEX(base) (&name_cache_index)
+#define ASK_CACHE_INDEX(base) (&name_cache_index)
 #endif
 
 #pragma push
@@ -386,12 +386,12 @@ s32 QuestDownloadRequest::calc_message_length() const {
 #pragma inline_depth(1)
 // The caller supplies the copied, terminated name. The stopping node and its
 // predecessor link are both needed by insertion and page rotation.
-inline QuestDownloadCachedNameNode *find_cached_name_link(
-        char *name, size_t cacheAddress, u8 inputLength, QuestDownloadCachedNameNode **&link) {
+inline AskCachedNameNode *find_cached_name_link(
+        char *name, size_t cacheAddress, u8 inputLength, AskCachedNameNode **&link) {
     s16 wanted;
     s32 bucket;
-    QuestDownloadCachedNameNode *node;
-    QuestDownloadCachedNameNode *previous;
+    AskCachedNameNode *node;
+    AskCachedNameNode *previous;
     u8 recordLength;
     previous = NULL;
     u8 first = (u8)name[0];
@@ -400,7 +400,7 @@ inline QuestDownloadCachedNameNode *find_cached_name_link(
     } else {
         bucket = 0;
     }
-    node = QUEST_DOWNLOAD_CACHE_INDEX(cacheAddress)->heads[bucket];
+    node = ASK_CACHE_INDEX(cacheAddress)->heads[bucket];
     wanted = (s16)inputLength;
     for (; node != NULL; node = node->next) {
         u8 *indexed = node->encodedRecord;
@@ -416,7 +416,7 @@ inline QuestDownloadCachedNameNode *find_cached_name_link(
         previous = node;
     }
     if (previous == NULL) {
-        link = &QUEST_DOWNLOAD_CACHE_INDEX(cacheAddress)->heads[bucket];
+        link = &ASK_CACHE_INDEX(cacheAddress)->heads[bucket];
     } else {
         link = &previous->next;
     }
@@ -453,15 +453,15 @@ s32 load_name_cache_image(void) {
     u8 *record;
     s32 page;
     u8 len;
-    QuestDownloadCachedNameNode *node;
-    QuestDownloadCachedNameNode **link;
+    AskCachedNameNode *node;
+    AskCachedNameNode **link;
 
     size_t cacheAddress = (size_t)&name_cache_image;
     if (seek_or_reopen(0x1400) == -1) {
         return -1;
     }
     s32 readCount = (s32)read_cached_name_image(
-            quest_download_file_handle, reinterpret_cast<u8 *>(&name_cache_image));
+            ask_file_handle, reinterpret_cast<u8 *>(&name_cache_image));
     if (readCount != NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE) {
         return -1;
     }
@@ -478,7 +478,7 @@ s32 load_name_cache_image(void) {
                 if (name_cache_node_list == NULL) {
                     rotate_cache_page();
                 }
-                QuestDownloadCachedNameNode *allocated = name_cache_node_list;
+                AskCachedNameNode *allocated = name_cache_node_list;
                 name_cache_node_list = allocated->next;
                 allocated->encodedRecord = record;
                 allocated->next = node;
@@ -511,8 +511,8 @@ void rotate_cache_page(void) {
     u8 *cacheBytes = reinterpret_cast<u8 *>(cacheAddress);
     u8 *record;
     u8 len;
-    QuestDownloadCachedNameNode *node;
-    QuestDownloadCachedNameNode **link;
+    AskCachedNameNode *node;
+    AskCachedNameNode **link;
 
     *name_cache_pool_cursor++ = 0;
     *name_cache_pool_cursor++ = 0;
@@ -543,7 +543,7 @@ void rotate_cache_page(void) {
 void save_name_cache(void) {
     if (name_cache_dirty != 0) {
         if (seek_or_reopen(0x1400) != -1) {
-            aram_write_stub(quest_download_file_handle, name_cache_image.pages, sizeof(name_cache_image.pages));
+            aram_write_stub(ask_file_handle, name_cache_image.pages, sizeof(name_cache_image.pages));
         }
     }
 }
@@ -551,17 +551,17 @@ void save_name_cache(void) {
 #pragma push
 #pragma opt_common_subs off
 
-void __VIRetraceHandler(void) {
+void init_name_cache(void) {
     size_t cacheAddress = (size_t)&name_cache_image;
-    QuestDownloadCachedNameNode *node = QUEST_DOWNLOAD_CACHE_INDEX(cacheAddress)->nodes;
-    QuestDownloadCachedNameNode *end = node + 511;
+    AskCachedNameNode *node = ASK_CACHE_INDEX(cacheAddress)->nodes;
+    AskCachedNameNode *end = node + 511;
     for (; node < end; node++) {
         node->next = node + 1;
     }
     node->next = NULL;
-    name_cache_node_list = QUEST_DOWNLOAD_CACHE_INDEX(cacheAddress)->nodes;
+    name_cache_node_list = ASK_CACHE_INDEX(cacheAddress)->nodes;
     for (u32 i = 0; i < 80; i++) {
-        QUEST_DOWNLOAD_CACHE_INDEX(cacheAddress)->heads[i] = NULL;
+        ASK_CACHE_INDEX(cacheAddress)->heads[i] = NULL;
     }
     if (load_name_cache_image() == -1) {
         u8 *bytes = reinterpret_cast<u8 *>(cacheAddress);

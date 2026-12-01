@@ -1,9 +1,9 @@
 #include <ask/AskCharTables.h>
 
-// Character-code tables of the quest text converter. Interim data-only unit: their only users are in the quest
-// download VM server's TU, but that TU's own .rodata statics (glyph_bits first) are addressed from their own base
-// (the glyph renderer indexes glyph_rows/glyph_col off glyph_bits), so the TU's .rodata starts there and these
-// external tables (.rodata, so C) belong to a C file linked before it. Fold once that file is known.
+// Character-code tables of the ASK text converter. Interim data-only unit: their users are AskDicFile.cpp (and
+// AskDicConvert.cpp for key_symbol_jis), but AskDicFile's own .rodata statics (glyph_bits first) are addressed from
+// their own base (the glyph renderer indexes glyph_rows/glyph_col off glyph_bits), so that TU's .rodata starts there
+// and these external tables (.rodata, so C) belong to a C file linked before it. Fold once that file is known.
 
 // JIS X 0208 code for each single-byte character (0x2223 where none).
 const u16 single_byte_to_jis_table[256] = {
@@ -48,7 +48,7 @@ const u16 key_symbol_jis[8] = {
 };
 
 // Single-byte codes 0x98-0xF6: base kana byte, 0x8000 = dakuten, 0x4000 = handakuten.
-const u16 quest_download_char_code_table[95] = {
+const u16 ask_char_code_table[95] = {
     0x00A1, 0x00A2, 0x00A3, 0x00A4, 0x00A5, 0x00B0, 0x00DE, 0x00DF,
     0x0020, 0x00A7, 0x20B1, 0x00A8, 0x20B2, 0x00A9, 0x20B3, 0x00AA,
     0x20B4, 0x00AB, 0x20B5, 0x00B6, 0x80B6, 0x00B7, 0x80B7, 0x00B8,

@@ -1,5 +1,5 @@
-#ifndef PSO_QUEST_QUESTDOWNLOADARAMFILE_H
-#define PSO_QUEST_QUESTDOWNLOADARAMFILE_H
+#ifndef ASK_ARAM_FILE_H
+#define ASK_ARAM_FILE_H
 
 #include "types.h"
 #include <dolphin/ar.h>
@@ -10,12 +10,12 @@ s32 start_askdic(void);
 
 // The ARAM back end of the keyboard's ASKDIC dictionary ("ASKDIC:ARAM DMA Timeout!!"): TWindowKeyBoardBase sets the
 // ARAM image up with aram_dma_setup, then start_askdic starts the dictionary.
-struct QuestDownloadAramFile {
+struct AskAramFile {
     s32 remain;
     s32 pos;
 };
 
-struct QuestDownloadAramDmaBuffer {
+struct AskAramDmaBuffer {
     u8 reserved[0x40];
     u8 bytes[0x2000];
     ARQRequest request;

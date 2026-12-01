@@ -1,26 +1,26 @@
-#ifndef PSO_QUEST_QUESTDOWNLOADTEXT_H
-#define PSO_QUEST_QUESTDOWNLOADTEXT_H
+#ifndef ASK_TEXT_H
+#define ASK_TEXT_H
 
 #include "types.h"
 #include <stddef.h>
 
-struct QuestDownloadInputEntry {
+struct AskInputEntry {
     u16 ch;
     u16 reserved;
     s32 len;
 };
 
 // Header shared by decoded dictionary entries and generated numeric text.
-struct QuestDownloadTextRecord {
+struct AskTextRecord {
     u16 key;
     u16 attribute;
     u8 extra;
     u8 text[1];
 };
-LAYOUT_ASSERT(QuestDownloadTextRecordAttribute, offsetof(QuestDownloadTextRecord, attribute) == 2);
-LAYOUT_ASSERT(QuestDownloadTextRecordPayload, offsetof(QuestDownloadTextRecord, text) == 5);
+LAYOUT_ASSERT(AskTextRecordAttribute, offsetof(AskTextRecord, attribute) == 2);
+LAYOUT_ASSERT(AskTextRecordPayload, offsetof(AskTextRecord, text) == 5);
 
-struct QuestDownloadRequest {
+struct AskRequest {
     char *name;
     s16 len;
     u8 pad6;
@@ -32,21 +32,21 @@ struct QuestDownloadRequest {
     s32 calc_message_length() const;
 };
 
-LAYOUT_ASSERT(QuestDownloadInputEntrySize, sizeof(QuestDownloadInputEntry) == 8);
-LAYOUT_ASSERT(QuestDownloadInputEntryLength, offsetof(QuestDownloadInputEntry, len) == 4);
-LAYOUT_ASSERT(QuestDownloadRequestSize, sizeof(QuestDownloadRequest) == 0x10);
-LAYOUT_ASSERT(QuestDownloadRequestLength, offsetof(QuestDownloadRequest, len) == 4);
-LAYOUT_ASSERT(QuestDownloadRequestPad6, offsetof(QuestDownloadRequest, pad6) == 6);
-LAYOUT_ASSERT(QuestDownloadRequestKind, offsetof(QuestDownloadRequest, x7) == 7);
-LAYOUT_ASSERT(QuestDownloadRequestExtra, offsetof(QuestDownloadRequest, x8) == 8);
-LAYOUT_ASSERT(QuestDownloadRequestText, offsetof(QuestDownloadRequest, text) == 0xC);
+LAYOUT_ASSERT(AskInputEntrySize, sizeof(AskInputEntry) == 8);
+LAYOUT_ASSERT(AskInputEntryLength, offsetof(AskInputEntry, len) == 4);
+LAYOUT_ASSERT(AskRequestSize, sizeof(AskRequest) == 0x10);
+LAYOUT_ASSERT(AskRequestLength, offsetof(AskRequest, len) == 4);
+LAYOUT_ASSERT(AskRequestPad6, offsetof(AskRequest, pad6) == 6);
+LAYOUT_ASSERT(AskRequestKind, offsetof(AskRequest, x7) == 7);
+LAYOUT_ASSERT(AskRequestExtra, offsetof(AskRequest, x8) == 8);
+LAYOUT_ASSERT(AskRequestText, offsetof(AskRequest, text) == 0xC);
 
-extern QuestDownloadInputEntry quest_download_entry_table[39];
+extern AskInputEntry ask_entry_table[39];
 extern "C" {
-LAYOUT_ASSERT(QuestDownloadInputTableSize, sizeof(quest_download_entry_table) == 0x138);
+LAYOUT_ASSERT(AskInputTableSize, sizeof(ask_entry_table) == 0x138);
 }
-extern QuestDownloadInputEntry *input_entry_end;
-extern QuestDownloadInputEntry *input_entry_cursor;
+extern AskInputEntry *input_entry_end;
+extern AskInputEntry *input_entry_cursor;
 
 // Native character codes are halfwords; the single-byte conversion returns a byte.
 s32 kana_takes_handakuten(u16 code);
@@ -57,7 +57,7 @@ extern "C" {
 u16 sjis_to_jis(u16 code);
 }
 
-s32 delete_name_entry(QuestDownloadRequest *request);
-s32 register_name_entry(QuestDownloadRequest *request);
+s32 delete_name_entry(AskRequest *request);
+s32 register_name_entry(AskRequest *request);
 
 #endif

@@ -186,10 +186,10 @@ force_active:
   - tcp_alloc_rcv_buf
   - tcp_alloc_snd_buf
   - find_segments_at__FllUcUc
-  - expand_item_entries__FllPC21QuestDownloadItemNode
+  - expand_item_entries__FllPC11AskItemNode
   - build_slot_entries__Fll
   - build_slot_items__Fll
-  - reset_slot__FP17QuestDownloadSlotl
+  - reset_slot__FP7AskSlotl
   - __ct__15TAdPlyPltAnimGCFP7TObjectl
   - is_shown__14TAdPlyStatusGC
   - ply_status_portrait_quad
@@ -238,8 +238,8 @@ force_active:
   - handle_state__17TObjEneBm3FlyNestFl
   - init__17TObjEneBm3FlyNestFv
   - insert_item_at
-  - insert_quest_download_entry__FP22QuestDownloadEntryNodeP22QuestDownloadEntryNode
-  - is_download_cmd_allowed__FUc
+  - insert_ask_entry__FP12AskEntryNodeP12AskEntryNode
+  - is_non_initial_kana_code__FUc
   - reset_slot_index
   - state_dying__17TObjEneBm3FlyNestFl
   - state_spawn__17TObjEneBm3FlyNestFl
@@ -7752,7 +7752,7 @@ force_active:
   - seqInstance
   - aix_demuxer_pool
   - aix_player_pool
-  - quest_convert_string
+  - ask_convert_string
   - vj_comp
   - vj_rstate
   - vj_tstate
@@ -16845,7 +16845,7 @@ block_relocations:
   - source: 0x80475A50
   # The same bytes inside TPlayerBattleCtrl's Japanese team-battle string (lbl_80478294+0x1C).
   - source: 0x804782B0
-  # Entry bytes of quest_download_lz_match_entry_table (TQuestVmDownLoadServer_803E9A24) read as pointers into .text.
+  # Entry bytes of ask_lz_match_entry_table read as pointers into .text.
   - source: 0x8047F20C
   - source: 0x8047F298
   - source: 0x8047F2D8

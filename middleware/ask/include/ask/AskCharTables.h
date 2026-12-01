@@ -1,5 +1,5 @@
-#ifndef PSO_QUEST_QUESTDOWNLOADCHARTABLES_H
-#define PSO_QUEST_QUESTDOWNLOADCHARTABLES_H
+#ifndef ASK_CHAR_TABLES_H
+#define ASK_CHAR_TABLES_H
 
 #include "types.h"
 
@@ -14,7 +14,7 @@ typedef struct JisSymbolEntry {
 extern const u16 single_byte_to_jis_table[256];
 extern const u8 key_symbol_chars[9];
 extern const u16 key_symbol_jis[8];
-extern const u16 quest_download_char_code_table[95];
+extern const u16 ask_char_code_table[95];
 extern const JisSymbolEntry jis_to_single_byte_symbol_table[45];
 
 #endif

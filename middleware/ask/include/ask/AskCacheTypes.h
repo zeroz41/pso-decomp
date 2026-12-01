@@ -1,10 +1,10 @@
-#ifndef PSO_QUEST_DOWNLOAD_CACHE_TYPES_H
-#define PSO_QUEST_DOWNLOAD_CACHE_TYPES_H
+#ifndef ASK_CACHE_TYPES_H
+#define ASK_CACHE_TYPES_H
 
 #include "types.h"
 #include <stddef.h>
 
-struct QuestDownloadCacheEntry {
+struct AskCacheEntry {
     u8 referenceCount;
     u8 value;
     u16 pageIndex;
@@ -12,45 +12,45 @@ struct QuestDownloadCacheEntry {
     s16 cachedId;
 };
 
-struct QuestDownloadCachePage {
+struct AskCachePage {
     s32 pageIndex;
     s32 state;
-    QuestDownloadCachePage *next;
+    AskCachePage *next;
     u8 bytes[1024];
 };
 
-// The 128 slot records precede the ten file pages in quest_download_slot_table.
-struct QuestDownloadFileCache {
-    QuestDownloadCacheEntry entries[128];
-    QuestDownloadCachePage pages[10];
+// The 128 slot records precede the ten file pages in ask_slot_table.
+struct AskFileCache {
+    AskCacheEntry entries[128];
+    AskCachePage pages[10];
 };
 
-struct QuestDownloadCachedNameNode {
+struct AskCachedNameNode {
     // Two little-endian size bytes and a name-length byte precede the name.
     u8 *encodedRecord;
-    QuestDownloadCachedNameNode *next;
+    AskCachedNameNode *next;
 };
 
 // Each bucket points into the shared pool of 512 nodes.
-struct QuestDownloadCachedNameIndex {
-    QuestDownloadCachedNameNode *heads[80];
-    QuestDownloadCachedNameNode nodes[512];
+struct AskCachedNameIndex {
+    AskCachedNameNode *heads[80];
+    AskCachedNameNode nodes[512];
 };
 
-LAYOUT_ASSERT(QuestCacheEntry_extent, sizeof(QuestDownloadCacheEntry) == 8);
-LAYOUT_ASSERT(QuestCacheEntry_value, offsetof(QuestDownloadCacheEntry, value) == 1);
-LAYOUT_ASSERT(QuestCacheEntry_page, offsetof(QuestDownloadCacheEntry, pageIndex) == 2);
-LAYOUT_ASSERT(QuestCacheEntry_file, offsetof(QuestDownloadCacheEntry, fileOffset) == 4);
-LAYOUT_ASSERT(QuestCacheEntry_cached, offsetof(QuestDownloadCacheEntry, cachedId) == 6);
-LAYOUT_ASSERT(QuestCachePage_extent, sizeof(QuestDownloadCachePage) == 0x40C);
-LAYOUT_ASSERT(QuestCachePage_state, offsetof(QuestDownloadCachePage, state) == 4);
-LAYOUT_ASSERT(QuestCachePage_next, offsetof(QuestDownloadCachePage, next) == 8);
-LAYOUT_ASSERT(QuestCachePage_bytes, offsetof(QuestDownloadCachePage, bytes) == 0xC);
-LAYOUT_ASSERT(QuestFileCache_pages, offsetof(QuestDownloadFileCache, pages) == 0x400);
-LAYOUT_ASSERT(QuestFileCache_extent, sizeof(QuestDownloadFileCache) == 0x2C78);
-LAYOUT_ASSERT(QuestCachedNameNode_extent, sizeof(QuestDownloadCachedNameNode) == 8);
-LAYOUT_ASSERT(QuestCachedNameNode_next, offsetof(QuestDownloadCachedNameNode, next) == 4);
-LAYOUT_ASSERT(QuestCachedNameIndex_nodes, offsetof(QuestDownloadCachedNameIndex, nodes) == 0x140);
-LAYOUT_ASSERT(QuestCachedNameIndex_extent, sizeof(QuestDownloadCachedNameIndex) == 0x1140);
+LAYOUT_ASSERT(AskCacheEntry_extent, sizeof(AskCacheEntry) == 8);
+LAYOUT_ASSERT(AskCacheEntry_value, offsetof(AskCacheEntry, value) == 1);
+LAYOUT_ASSERT(AskCacheEntry_page, offsetof(AskCacheEntry, pageIndex) == 2);
+LAYOUT_ASSERT(AskCacheEntry_file, offsetof(AskCacheEntry, fileOffset) == 4);
+LAYOUT_ASSERT(AskCacheEntry_cached, offsetof(AskCacheEntry, cachedId) == 6);
+LAYOUT_ASSERT(AskCachePage_extent, sizeof(AskCachePage) == 0x40C);
+LAYOUT_ASSERT(AskCachePage_state, offsetof(AskCachePage, state) == 4);
+LAYOUT_ASSERT(AskCachePage_next, offsetof(AskCachePage, next) == 8);
+LAYOUT_ASSERT(AskCachePage_bytes, offsetof(AskCachePage, bytes) == 0xC);
+LAYOUT_ASSERT(AskFileCache_pages, offsetof(AskFileCache, pages) == 0x400);
+LAYOUT_ASSERT(AskFileCache_extent, sizeof(AskFileCache) == 0x2C78);
+LAYOUT_ASSERT(AskCachedNameNode_extent, sizeof(AskCachedNameNode) == 8);
+LAYOUT_ASSERT(AskCachedNameNode_next, offsetof(AskCachedNameNode, next) == 4);
+LAYOUT_ASSERT(AskCachedNameIndex_nodes, offsetof(AskCachedNameIndex, nodes) == 0x140);
+LAYOUT_ASSERT(AskCachedNameIndex_extent, sizeof(AskCachedNameIndex) == 0x1140);
 
 #endif

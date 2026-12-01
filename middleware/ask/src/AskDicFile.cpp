@@ -2,34 +2,34 @@
 #include <ask/AskDicFile.h>
 #include <ask/AskDicConvert.h>
 #include <ask/AskAramFile.h>
-#include <ask/AskServer.h>
+#include <ask/AskShared.h>
 #include "ArrayCount.h"
 
-char quest_vm_download_server_file_info[68] ATTRIBUTE_ALIGN(4);
-QuestDownloadFileCache quest_download_slot_table;
-u8 quest_name_index_table[1024][4] ATTRIBUTE_ALIGN(4);
+char ask_dictionary_file_info[68] ATTRIBUTE_ALIGN(4);
+AskFileCache ask_slot_table;
+u8 ask_name_index_table[1024][4] ATTRIBUTE_ALIGN(4);
 u8 ask_header_buffer[1028];
-s32 quest_download_ask_header_size;
-s32 quest_download_header_name_index_hi_count;
-QuestDownloadCachePage *file_page_cache_head;
-s32 quest_download_name_search_lo;
-s32 quest_download_name_search_hi;
+s32 ask_header_size;
+s32 ask_header_name_index_hi_count;
+AskCachePage *file_page_cache_head;
+s32 ask_name_search_lo;
+s32 ask_name_search_hi;
 
 s32 render_input_entries_text(s32 start, s32 count, u16 *buf, s32 flag) {
-    QuestDownloadInputEntry *e;
+    AskInputEntry *e;
     u16 *dst;
-    QuestDownloadInputEntry *end;
+    AskInputEntry *end;
     u16 *q;
     s32 hit;
     u16 c;
     s32 n;
-    e = quest_download_entry_table + start;
-    end = quest_download_entry_table + (start + count);
+    e = ask_entry_table + start;
+    end = ask_entry_table + (start + count);
     dst = buf;
     hit = 0;
     while (e < end) {
         if (e == input_entry_cursor) {
-            for (q = quest_download_buffer_start; q < quest_vm_download_buffer_end; q++) {
+            for (q = ask_buffer_start; q < ask_buffer_end; q++) {
                 c = *q;
                 if (c & 0x4000) {
                     c = single_byte_to_kana_jis_code(c);
@@ -66,29 +66,29 @@ s32 render_input_entries_text(s32 start, s32 count, u16 *buf, s32 flag) {
 }
 
 void reset_text_input_state(s32 mode) {
-    quest_download_server_state = get_download_state();
+    ask_learning_active = is_learning_enabled();
     init_block_free_list();
     init_entries();
-    quest_download_buffer_ptr = quest_download_buffer_storage;
-    input_buffer_cursor = quest_download_buffer_storage;
-    quest_download_buffer_start = quest_download_buffer_storage;
-    quest_vm_download_buffer_end = quest_download_buffer_storage;
-    input_entry_end = quest_download_entry_table;
-    input_entry_cursor = quest_download_entry_table;
-    input_code_end = quest_download_scratch_storage;
-    input_code_cursor = quest_download_scratch_storage;
-    quest_text_end = 0;
+    ask_buffer_ptr = ask_buffer_storage;
+    input_buffer_cursor = ask_buffer_storage;
+    ask_buffer_start = ask_buffer_storage;
+    ask_buffer_end = ask_buffer_storage;
+    input_entry_end = ask_entry_table;
+    input_entry_cursor = ask_entry_table;
+    input_code_end = ask_scratch_storage;
+    input_code_cursor = ask_scratch_storage;
+    ask_text_end = 0;
     reset_slot_range(0, 80, 0);
     reset_entry_text_accumulator();
     if (mode == 1) {
-        quest_download_match_length_limit = 35;
+        ask_match_length_limit = 35;
         text_input_mode = 1;
     }
 }
 
 void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
-    QuestDownloadInputEntry *e;
-    QuestDownloadInputEntry *end;
+    AskInputEntry *e;
+    AskInputEntry *end;
     u16 c;
     u16 prev;
     s32 i;
@@ -97,7 +97,7 @@ void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
 
     if (mode >= 5) {
         s32 j;
-        e = quest_download_entry_table;
+        e = ask_entry_table;
         i = 0;
         j = 0;
         while (j < start) {
@@ -112,7 +112,7 @@ void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
             j++;
             e++;
         }
-        p = quest_download_buffer_storage + i;
+        p = ask_buffer_storage + i;
         for (; i < last; i++) {
             if (mode == 5) {
                 u16 k = jis_to_sjis(single_byte_to_kana_jis_code(*p++ | 0x100));
@@ -126,7 +126,7 @@ void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
         *dst = 0;
         return;
     }
-    e = quest_download_entry_table + start;
+    e = ask_entry_table + start;
     end = e + count;
     prev = 0;
     for (; e < end; e++) {
@@ -191,15 +191,15 @@ void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
 #pragma push
 #pragma opt_common_subs off
 void init_buffer_pointers() {
-    quest_download_buffer_ptr = quest_download_buffer_storage;
-    input_buffer_cursor = quest_download_buffer_storage;
-    quest_download_buffer_start = quest_download_buffer_storage;
-    quest_vm_download_buffer_end = quest_download_buffer_storage;
-    input_entry_end = quest_download_entry_table;
-    input_entry_cursor = quest_download_entry_table;
-    input_code_end = quest_download_scratch_storage;
-    input_code_cursor = quest_download_scratch_storage;
-    quest_text_end = 0;
+    ask_buffer_ptr = ask_buffer_storage;
+    input_buffer_cursor = ask_buffer_storage;
+    ask_buffer_start = ask_buffer_storage;
+    ask_buffer_end = ask_buffer_storage;
+    input_entry_end = ask_entry_table;
+    input_entry_cursor = ask_entry_table;
+    input_code_end = ask_scratch_storage;
+    input_code_cursor = ask_scratch_storage;
+    ask_text_end = 0;
     reset_slot_range(0, 80, 0);
     reset_entry_text_accumulator();
 }
@@ -272,7 +272,7 @@ s32 jis_to_halfwidth_kana(u8 *output, u16 code) {
             *output = c;
             return 1;
         }
-        code = quest_download_char_code_table[c - 0x98];
+        code = ask_char_code_table[c - 0x98];
         *output++ = code;
         if (code & 0x8000) {
             *output = 0xDE;
@@ -527,28 +527,28 @@ s32 can_connect_word_class(u8 a, u8 b, u8 c) {
 
 void invalidate_entries_by_id(s32 id) {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(quest_download_slot_table.entries); i++) {
-        if (id == quest_download_slot_table.entries[i].cachedId) {
-            quest_download_slot_table.entries[i].cachedId = -1;
+    for (i = 0; i < ARRAY_COUNT(ask_slot_table.entries); i++) {
+        if (id == ask_slot_table.entries[i].cachedId) {
+            ask_slot_table.entries[i].cachedId = -1;
         }
     }
 }
 
 void clear_entries_by_id(s32 id) {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(quest_download_slot_table.entries); i++) {
-        if (id == (s16)(quest_download_slot_table.entries[i].cachedId >> 12)) {
-            quest_download_slot_table.entries[i].cachedId = -1;
+    for (i = 0; i < ARRAY_COUNT(ask_slot_table.entries); i++) {
+        if (id == (s16)(ask_slot_table.entries[i].cachedId >> 12)) {
+            ask_slot_table.entries[i].cachedId = -1;
         }
     }
 }
 
 s32 release_ref_slot(u32 index) {
-    QuestDownloadCacheEntry *r;
+    AskCacheEntry *r;
     if (index >= 0x80U) {
         return -1;
     }
-    r = &quest_download_slot_table.entries[index];
+    r = &ask_slot_table.entries[index];
     if (r->referenceCount == 0) {
         return -1;
     }
@@ -560,8 +560,8 @@ s32 set_slot_values_for_indices(s32 *ids, s32 count, u32 value) {
     s32 i;
     for (i = 0; i < count; i++, ids++) {
         s32 idx = *ids;
-        if (idx >= 0 && idx < 128 && quest_download_slot_table.entries[idx].referenceCount != 0) {
-            quest_download_slot_table.entries[idx].value = (u8)value;
+        if (idx >= 0 && idx < 128 && ask_slot_table.entries[idx].referenceCount != 0) {
+            ask_slot_table.entries[idx].value = (u8)value;
         }
     }
     return 0;
@@ -572,8 +572,8 @@ s32 get_max_size_of_indices(s32 *ids, s32 count) {
     s32 max = 0;
     for (i = 0; i < count; i++) {
         s32 idx = ids[i];
-        if (idx >= 0 && idx < ARRAY_COUNT(quest_download_slot_table.entries)) {
-            QuestDownloadCacheEntry *r = &quest_download_slot_table.entries[idx];
+        if (idx >= 0 && idx < ARRAY_COUNT(ask_slot_table.entries)) {
+            AskCacheEntry *r = &ask_slot_table.entries[idx];
             if (r->referenceCount != 0) {
                 if (max < r->value) {
                     max = r->value;
@@ -585,11 +585,11 @@ s32 get_max_size_of_indices(s32 *ids, s32 count) {
 }
 
 s32 get_slot_entry_info(u32 id, s32 *file_offset, s32 *cached_id, s32 *value) {
-    QuestDownloadCacheEntry *r;
+    AskCacheEntry *r;
     if (id >= 0x80U) {
         return -1;
     }
-    r = &quest_download_slot_table.entries[id];
+    r = &ask_slot_table.entries[id];
     if (r->referenceCount == 0) {
         return -1;
     }
@@ -601,9 +601,9 @@ s32 get_slot_entry_info(u32 id, s32 *file_offset, s32 *cached_id, s32 *value) {
 
 u32 acquire_slot_entry(s32 page_index, s32 file_offset, s32 cached_id, s32 value) {
     s32 i;
-    QuestDownloadCacheEntry *r;
+    AskCacheEntry *r;
     s32 free_idx;
-    r = quest_download_slot_table.entries;
+    r = ask_slot_table.entries;
     free_idx = -1;
     for (i = 0; i < 128; i++, r++) {
         if (r->referenceCount == 0) {
@@ -618,7 +618,7 @@ u32 acquire_slot_entry(s32 page_index, s32 file_offset, s32 cached_id, s32 value
     if (free_idx == -1) {
         return -1;
     }
-    r = &quest_download_slot_table.entries[free_idx];
+    r = &ask_slot_table.entries[free_idx];
     r->referenceCount = 1;
     r->pageIndex = page_index;
     r->fileOffset = file_offset;
@@ -629,8 +629,8 @@ u32 acquire_slot_entry(s32 page_index, s32 file_offset, s32 cached_id, s32 value
 
 void clear_entry_reference_counts(void) {
     int i;
-    for (i = 0; i < ARRAY_COUNT(quest_download_slot_table.entries); i++) {
-        quest_download_slot_table.entries[i].referenceCount = 0;
+    for (i = 0; i < ARRAY_COUNT(ask_slot_table.entries); i++) {
+        ask_slot_table.entries[i].referenceCount = 0;
     }
 }
 
@@ -639,20 +639,20 @@ void clear_entry_reference_counts(void) {
 #pragma dont_inline off
 #pragma inline_depth(2)
 inline s32 reopen_dictionary(void) {
-    s32 h = aram_open(quest_vm_download_server_file_info, ask_dictionary_open_mode);
+    s32 h = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
     if (h == -1) {
-        quest_download_file_handle = -1;
+        ask_file_handle = -1;
         return -1;
     }
-    quest_download_file_handle = h;
+    ask_file_handle = h;
     return 0;
 }
 inline s32 seek_dictionary(s32 pos) {
-    if (aram_seek(quest_download_file_handle, pos, 0) == -1) {
+    if (aram_seek(ask_file_handle, pos, 0) == -1) {
         if (reopen_dictionary() != 0) {
             return -1;
         }
-        if (aram_seek(quest_download_file_handle, pos, 0) == -1) {
+        if (aram_seek(ask_file_handle, pos, 0) == -1) {
             return -1;
         }
     }
@@ -670,27 +670,27 @@ inline s32 seek_file(s32 handle, s32 pos, s32 whence) {
 }
 inline s32 reopen_dictionary_mode(void) {
     s32 mode = ask_dictionary_open_mode;
-    s32 h = aram_open(quest_vm_download_server_file_info, mode);
+    s32 h = aram_open(ask_dictionary_file_info, mode);
     if (h == -1) {
-        quest_download_file_handle = -1;
+        ask_file_handle = -1;
         return -1;
     }
-    quest_download_file_handle = h;
+    ask_file_handle = h;
     return 0;
 }
 inline s32 seek_file_retry(s32 pos) {
-    if (seek_file(quest_download_file_handle, pos, 0) == -1) {
+    if (seek_file(ask_file_handle, pos, 0) == -1) {
         if (reopen_dictionary_mode() != 0) {
             return -1;
         }
-        if (seek_file(quest_download_file_handle, pos, 0) == -1) {
+        if (seek_file(ask_file_handle, pos, 0) == -1) {
             return -1;
         }
     }
     return 0;
 }
 void retry_seek_active_entries() {
-    QuestDownloadCachePage *e;
+    AskCachePage *e;
     u8 unused[24];
     for (e = file_page_cache_head; e != NULL; e = e->next) {
         if (e->state == 1) {
@@ -706,8 +706,8 @@ void set_active() {
 
 u8 *get_cached_page(s32 page) {
     u8 unused[56];
-    QuestDownloadCachePage *prev = NULL;
-    QuestDownloadCachePage *p = file_page_cache_head;
+    AskCachePage *prev = NULL;
+    AskCachePage *p = file_page_cache_head;
 
     for (;;) {
         if (p->pageIndex == page) {
@@ -735,14 +735,14 @@ u8 *get_cached_page(s32 page) {
     p->pageIndex = page;
     p->state = 0;
     if (seek_dictionary(p->pageIndex * 0x400 + 0x3400) != -1) {
-        aram_dma_read(quest_download_file_handle, p->bytes, 1024);
+        aram_dma_read(ask_file_handle, p->bytes, 1024);
     }
     return p->bytes;
 }
 #pragma pop
 
-LAYOUT_ASSERT(QuestDownloadFileNameSize, sizeof(quest_vm_download_server_file_info) == 0x44);
-LAYOUT_ASSERT(QuestDownloadNameIndexSize, sizeof(quest_name_index_table) == 0x1000);
+LAYOUT_ASSERT(AskFileNameSize, sizeof(ask_dictionary_file_info) == 0x44);
+LAYOUT_ASSERT(AskNameIndexSize, sizeof(ask_name_index_table) == 0x1000);
 
 s32 match_prefix_length(const u8 *a, const u8 *b, s32 n) {
     s32 i;
@@ -780,7 +780,7 @@ s32 count_matching_name_prefix(s32 idx, u8 *name) {
     u8 *q;
     s32 i;
     q = name;
-    p = quest_name_index_table[idx];
+    p = ask_name_index_table[idx];
     for (i = 0; i < 4; i++, p++, q++) {
         u8 c = *p;
         if (c != *q || c == 0) {
@@ -795,7 +795,7 @@ s32 count_matching_name_prefix(s32 idx, u8 *name) {
 #pragma pop
 
 s32 has_name_mismatch(s32 row, u8 *key) {
-    s32 i = match_prefix4(quest_name_index_table[row + 1], key);
+    s32 i = match_prefix4(ask_name_index_table[row + 1], key);
     if (key[i] == 0) {
         return 0;
     }
@@ -808,11 +808,11 @@ s32 find_name_index(const char *key) {
     s32 hi;
     s32 lo;
     int r;
-    hi = quest_download_name_search_hi;
-    lo = quest_download_name_search_lo;
+    hi = ask_name_search_hi;
+    lo = ask_name_search_lo;
     while (lo + 1 < hi) {
         mid = (hi + lo) / 2;
-        r = strncmp(key, reinterpret_cast<const char *>(quest_name_index_table[mid]), 4);
+        r = strncmp(key, reinterpret_cast<const char *>(ask_name_index_table[mid]), 4);
         if (r == 0) {
             return mid;
         }
@@ -822,7 +822,7 @@ s32 find_name_index(const char *key) {
             hi = mid;
         }
     }
-    if (strncmp(key, reinterpret_cast<const char *>(quest_name_index_table[lo]), 4) < 0) {
+    if (strncmp(key, reinterpret_cast<const char *>(ask_name_index_table[lo]), 4) < 0) {
         return lo - 1;
     }
     return lo;
@@ -893,7 +893,7 @@ s32 read_name_index_table(void) {
     if (seek_dictionary(1024) == -1) {
         return -1;
     }
-    if (aram_dma_read(quest_download_file_handle, quest_name_index_table, 0x1000) != 0x1000) {
+    if (aram_dma_read(ask_file_handle, ask_name_index_table, 0x1000) != 0x1000) {
         return -1;
     }
     return 0;
@@ -909,7 +909,7 @@ s32 read_name_index_table(void) {
 #pragma inline_depth(2)
 s32 write_ask_header(void) {
     u8 *p = ask_header_buffer + 0x30;
-    if (name_cache_page_index == quest_download_ask_header_size && number_format_mode == quest_download_header_name_index_hi_count && ask_header_dirty == 0) {
+    if (name_cache_page_index == ask_header_size && number_format_mode == ask_header_name_index_hi_count && ask_header_dirty == 0) {
         return 0;
     }
     p[0] = name_cache_page_index % 256;
@@ -932,18 +932,18 @@ inline s32 open_dictionary_file(const char *filename) {
     s32 mode = ask_dictionary_open_mode;
     s32 h = aram_open(filename, mode);
     if (h == -1) {
-        quest_download_file_handle = -1;
+        ask_file_handle = -1;
         return -1;
     }
-    quest_download_file_handle = h;
+    ask_file_handle = h;
     return 0;
 }
 inline s32 seek_dictionary_file(const char *filename, s32 pos) {
-    if (aram_seek(quest_download_file_handle, pos, 0) == -1) {
+    if (aram_seek(ask_file_handle, pos, 0) == -1) {
         if (open_dictionary_file(filename) != 0) {
             return -1;
         }
-        if (aram_seek(quest_download_file_handle, pos, 0) == -1) {
+        if (aram_seek(ask_file_handle, pos, 0) == -1) {
             return -1;
         }
     }
@@ -952,31 +952,31 @@ inline s32 seek_dictionary_file(const char *filename, s32 pos) {
 s32 read_ask_header() {
     u8 *h;
     u8 unused[24];
-    if (seek_dictionary_file(quest_vm_download_server_file_info, 0) == -1) {
+    if (seek_dictionary_file(ask_dictionary_file_info, 0) == -1) {
         return -1;
     }
-    if (aram_dma_read(quest_download_file_handle, ask_header_buffer, 1024) != 1024) {
+    if (aram_dma_read(ask_file_handle, ask_header_buffer, 1024) != 1024) {
         return -1;
     }
     h = ask_header_buffer;
     if (strncmp((char *)h, ask_header_signature, strlen(ask_header_signature)) != 0) {
         return -1;
     }
-    quest_download_name_search_lo = 0;
-    quest_download_name_search_hi = h[0x2E] + (h[0x2F] << 8);
-    quest_download_ask_header_size = name_cache_page_index = h[0x30] + (h[0x31] << 8);
-    quest_download_header_name_index_hi_count = number_format_mode = h[0x34] + (h[0x35] << 8);
+    ask_name_search_lo = 0;
+    ask_name_search_hi = h[0x2E] + (h[0x2F] << 8);
+    ask_header_size = name_cache_page_index = h[0x30] + (h[0x31] << 8);
+    ask_header_name_index_hi_count = number_format_mode = h[0x34] + (h[0x35] << 8);
     ask_header_dirty = 0;
     return 0;
 }
 #pragma pop
 
 void init_page_cache() {
-    QuestDownloadCachePage *p;
-    QuestDownloadCacheEntry *e;
+    AskCachePage *p;
+    AskCacheEntry *e;
     u32 i;
-    file_page_cache_head = p = quest_download_slot_table.pages;
-    for (; p < &quest_download_slot_table.pages[9]; p++) {
+    file_page_cache_head = p = ask_slot_table.pages;
+    for (; p < &ask_slot_table.pages[9]; p++) {
         p->pageIndex = -1;
         p->state = 0;
         p->next = p + 1;
@@ -984,7 +984,7 @@ void init_page_cache() {
     p->pageIndex = -1;
     p->state = 0;
     p->next = NULL;
-    e = quest_download_slot_table.entries;
+    e = ask_slot_table.entries;
     for (i = 0; i < 128; i++) {
         e[i].referenceCount = 0;
     }
@@ -992,11 +992,11 @@ void init_page_cache() {
 
 s32 seek_or_reopen(int pos) {
     u8 unused[8];
-    if (seek_file(quest_download_file_handle, pos, 0) == -1) {
+    if (seek_file(ask_file_handle, pos, 0) == -1) {
         if (reopen_dictionary() != 0) {
             return -1;
         }
-        if (seek_file(quest_download_file_handle, pos, 0) == -1) {
+        if (seek_file(ask_file_handle, pos, 0) == -1) {
             return -1;
         }
     }
@@ -1004,23 +1004,23 @@ s32 seek_or_reopen(int pos) {
 }
 #pragma pop
 
-s32 close_download_file(void) {
-    if (aram_close(quest_download_file_handle) == -1) {
-        quest_download_file_handle = -1;
+s32 close_ask_dictionary(void) {
+    if (aram_close(ask_file_handle) == -1) {
+        ask_file_handle = -1;
         return -1;
     }
-    quest_download_file_handle = -1;
+    ask_file_handle = -1;
     return 0;
 }
 
 s32 find_file_info_index() {
     s32 handle;
-    handle = aram_open(quest_vm_download_server_file_info, ask_dictionary_open_mode);
+    handle = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
     if (handle == -1) {
-        quest_download_file_handle = -1;
+        ask_file_handle = -1;
         return -1;
     }
-    quest_download_file_handle = handle;
+    ask_file_handle = handle;
     return 0;
 }
 
@@ -1028,7 +1028,7 @@ s32 find_file_info_index() {
 #pragma push
 #pragma opt_common_subs off
 void set_file_info_name(const char *filename) {
-    strcpy(quest_vm_download_server_file_info, filename);
+    strcpy(ask_dictionary_file_info, filename);
 }
 #pragma pop
 

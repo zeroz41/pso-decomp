@@ -1600,12 +1600,12 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     }),
     # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!").
     ("ask", 0x803E5668, "GC/1.2.5", cflags_middleware, {
-        # -pool off: find_longest_match_entry (0x803E9DE0) and sub_803E9A74 load the string, entry and index
+        # -pool off: find_longest_match_entry (0x803E9DE0) and find_segments_at load the string, entry and index
         # tables of the TU's own .rodata each with its own lis/addi.
         "AskDicLookup.cpp": {"cflags": _switch(cflags_middleware, "-pool off")},
         # -str reuse,readonly: its string literal " " sits in .sdata2 0x805E10D0 (padded to the next TU at 0x805E10D8).
         "AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
-        # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (sub_803F09A4).
+        # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (start_askdic).
         "AskAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
     }),
     # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc

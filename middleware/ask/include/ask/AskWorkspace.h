@@ -1,14 +1,14 @@
-#ifndef PSO_QUEST_QUESTDOWNLOADWORKSPACE_H
-#define PSO_QUEST_QUESTDOWNLOADWORKSPACE_H
+#ifndef ASK_WORKSPACE_H
+#define ASK_WORKSPACE_H
 
 #include "types.h"
 #include <ask/AskRecords.h>
 #include <stddef.h>
 
-struct QuestDownloadItemNode;
-struct QuestDownloadMatchToken;
+struct AskItemNode;
+struct AskMatchToken;
 
-struct QuestDownloadQueryEntry {
+struct AskQueryEntry {
     u8 a;
     u8 b;
     u8 c;
@@ -17,41 +17,41 @@ struct QuestDownloadQueryEntry {
 };
 
 // The original query appends six-byte entries and stops at 32.
-struct QuestDownloadQueryResult {
+struct AskQueryResult {
     s16 len;
     u32 x4;
     s16 len2;
     s16 xa;
     s16 count;
-    QuestDownloadQueryEntry entries[32];
+    AskQueryEntry entries[32];
 };
 
-struct QuestDownloadWorkspace {
+struct AskWorkspace {
     u8 reserved[0x8C0];
-    QuestDownloadQueryResult result;
+    AskQueryResult result;
 };
 
-struct QuestDownloadDisplayPrefix { u8 text[12]; };
+struct AskDisplayPrefix { u8 text[12]; };
 
 // Text scratch used synchronously as bytes, character codes, or item IDs.
-union QuestDownloadTextBuffer {
+union AskTextBuffer {
     u8 bytes[1028];
     u16 words[514];
     s32 ids[257];
 };
 
 extern "C" {
-extern QuestDownloadWorkspace conversion_workspace;
-extern QuestDownloadDisplayPrefix quest_download_display_prefix;
-extern QuestDownloadTextBuffer quest_download_text_buffer;
+extern AskWorkspace conversion_workspace;
+extern AskDisplayPrefix ask_display_prefix;
+extern AskTextBuffer ask_text_buffer;
 }
 
-LAYOUT_ASSERT(QuestDownloadQueryEntrySize, sizeof(QuestDownloadQueryEntry) == 6);
-LAYOUT_ASSERT(QuestDownloadQueryEntriesOffset, offsetof(QuestDownloadQueryResult, entries) == 14);
-LAYOUT_ASSERT(QuestDownloadQueryResultSize, sizeof(QuestDownloadQueryResult) == 0xD0);
-LAYOUT_ASSERT(QuestDownloadWorkspaceResultOffset, offsetof(QuestDownloadWorkspace, result) == 0x8C0);
-LAYOUT_ASSERT(QuestDownloadWorkspaceSize, sizeof(QuestDownloadWorkspace) == 0x990);
-LAYOUT_ASSERT(QuestDownloadDisplayPrefixSize, sizeof(QuestDownloadDisplayPrefix) == 0xC);
-LAYOUT_ASSERT(QuestDownloadTextBufferSize, sizeof(QuestDownloadTextBuffer) == 0x404);
+LAYOUT_ASSERT(AskQueryEntrySize, sizeof(AskQueryEntry) == 6);
+LAYOUT_ASSERT(AskQueryEntriesOffset, offsetof(AskQueryResult, entries) == 14);
+LAYOUT_ASSERT(AskQueryResultSize, sizeof(AskQueryResult) == 0xD0);
+LAYOUT_ASSERT(AskWorkspaceResultOffset, offsetof(AskWorkspace, result) == 0x8C0);
+LAYOUT_ASSERT(AskWorkspaceSize, sizeof(AskWorkspace) == 0x990);
+LAYOUT_ASSERT(AskDisplayPrefixSize, sizeof(AskDisplayPrefix) == 0xC);
+LAYOUT_ASSERT(AskTextBufferSize, sizeof(AskTextBuffer) == 0x404);
 
 #endif

@@ -1,15 +1,15 @@
-#ifndef PSO_QUEST_ASKDICLOOKUP_H
-#define PSO_QUEST_ASKDICLOOKUP_H
+#ifndef ASK_DIC_LOOKUP_H
+#define ASK_DIC_LOOKUP_H
 
 #include "types.h"
 
-struct QuestDownloadEntryNode;
+struct AskEntryNode;
 
-QuestDownloadEntryNode *insert_quest_download_entry(QuestDownloadEntryNode *head, QuestDownloadEntryNode *entry);
+AskEntryNode *insert_ask_entry(AskEntryNode *head, AskEntryNode *entry);
 
-struct QuestDownloadWorkspaceAddress {
+struct AskWorkspaceAddress {
     size_t address;
-    QuestDownloadWorkspaceAddress(size_t base) : address(base) {}
+    AskWorkspaceAddress(size_t base) : address(base) {}
 };
 
 #endif

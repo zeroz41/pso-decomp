@@ -1,18 +1,18 @@
-#ifndef PSO_QUEST_ASKDIC_H
-#define PSO_QUEST_ASKDIC_H
+#ifndef ASK_DIC_H
+#define ASK_DIC_H
 
 #include "types.h"
 
 // The kana-kanji conversion dictionary engine behind the software keyboard: the ACCESS ASK
 // dictionary ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!").
-struct QuestDownloadItemNode;
-struct QuestDownloadMatchToken;
-struct QuestDownloadQueryResult;
-struct QuestDownloadRequest;
-struct QuestDownloadTextNode;
-struct QuestDownloadTextRecord;
-struct QuestNameLookupResult;
-struct QuestSymbolLookupResult;
+struct AskItemNode;
+struct AskMatchToken;
+struct AskQueryResult;
+struct AskRequest;
+struct AskTextNode;
+struct AskTextRecord;
+struct AskNameLookupResult;
+struct AskSymbolLookupResult;
 
 void init_buffer_pointers();
 s32 get_buffer_size();
@@ -43,24 +43,24 @@ void unescape_copy_string(u8 *dst, u8 *src, u8 *end);
 s32 count_entries_until_terminator(const u8 *p, const u8 *end);
 void copy_sjis_string(u8 *src, u8 *dst);
 s32 calc_sjis_string_width(u8 *text);
-s32 lookup_name_entry(char *name, s16 name_len, QuestNameLookupResult *out);
-void append_message_text(u8 *record, s32 size, QuestDownloadRequest *msg, u8 attr);
-void build_message_packet(u8 *record, s32 size, QuestDownloadRequest *msg, u8 attr);
+s32 lookup_name_entry(char *name, s16 name_len, AskNameLookupResult *out);
+void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr);
+void build_message_packet(u8 *record, s32 size, AskRequest *msg, u8 attr);
 u8 *get_buffer_ptr(s32 id);
-s32 is_download_cmd_allowed(u8 cmd);
-const QuestDownloadMatchToken *find_longest_match_entry(u8 *text, s32 remaining, s32 *length);
+s32 is_non_initial_kana_code(u8 cmd);
+const AskMatchToken *find_longest_match_entry(u8 *text, s32 remaining, s32 *length);
 void latch_slot_value(s32 index);
-QuestDownloadItemNode *build_item_list(s32 start, QuestDownloadQueryResult *query);
+AskItemNode *build_item_list(s32 start, AskQueryResult *query);
 s32 count_leading_entries(s32 i, s32 end);
 void init_entries();
-s32 count_fitting_entries(QuestDownloadTextNode *head);
-QuestDownloadTextNode *build_text_node_chain(QuestDownloadTextRecord *record, const QuestDownloadItemNode *source, s32 length, QuestDownloadTextNode **head, QuestDownloadTextNode **tail);
+s32 count_fitting_entries(AskTextNode *head);
+AskTextNode *build_text_node_chain(AskTextRecord *record, const AskItemNode *source, s32 length, AskTextNode **head, AskTextNode **tail);
 u16 jis_to_sjis(u16 jis);
 s32 is_valid_sjis_code(u16 ch);
-s32 is_download_command(u16 ch, s32 allow_long_vowel_mark);
+s32 is_katakana_code(u16 ch, s32 allow_long_vowel_mark);
 s32 encode_char_with_attr(u16 *out, u16 ch, s32 attr);
 s32 is_sjis_lead_byte(u8 c);
-void push_download_entry(void *storage);
+void release_ask_pool_cell(void *storage);
 void init_block_free_list();
 s32 aram_dma_read(s32 handle, void *dst, s32 size);
 s32 calc_item_cost_bonus(u8 kind, u8 v, u8 w, s32 base, s32 add);
@@ -70,10 +70,10 @@ void reset_slot_chain_timers(s32 pos);
 s32 select_best_slot_entry(s32 idx, s32 max, s32 want);
 s32 sum_entry_sizes(s32 start, s32 n);
 const u8 *find_keyword_entry(u16 *start, u16 *end);
-QuestDownloadTextRecord *format_number_text(const u8 *input, s32 length, QuestDownloadTextRecord *out, s32 mode);
-s32 get_download_state();
-QuestDownloadTextRecord *find_insert_position(u8 *buffer, s32 key, s32 n, s32 len);
-s32 read_quest_chunk(u32 id, u8 key, u8 sub_key, u8 *buf, s32 *out);
-s32 find_symbol_entry(const char *name, s16 len, QuestSymbolLookupResult *out);
+AskTextRecord *format_number_text(const u8 *input, s32 length, AskTextRecord *out, s32 mode);
+s32 is_learning_enabled();
+AskTextRecord *find_insert_position(u8 *buffer, s32 key, s32 n, s32 len);
+s32 read_ask_chunk(u32 id, u8 key, u8 sub_key, u8 *buf, s32 *out);
+s32 find_symbol_entry(const char *name, s16 len, AskSymbolLookupResult *out);
 
 #endif

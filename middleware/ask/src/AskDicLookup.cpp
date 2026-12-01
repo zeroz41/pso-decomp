@@ -2,12 +2,12 @@
 #include <ask/AskDicLookup.h>
 #include <stddef.h>
 #include <ask/AskDicFile.h>
-#include <ask/AskServer.h>
+#include <ask/AskShared.h>
 #include <ask/AskDicConvert.h>
 
 // inferred: length-prefixed byte strings (the length counts itself), indexed by the off field of
 // the match entries below.
-const u8 quest_download_lz_match_strings[] = {
+const u8 ask_lz_match_strings[] = {
     0x00,
     0x01,
     0x02, 0xC3,
@@ -100,7 +100,7 @@ const u8 quest_download_lz_match_strings[] = {
     0x03, 0xEC, 0xED,
 };
 
-const QuestDownloadMatchToken quest_download_lz_match_entry_table[] = {
+const AskMatchToken ask_lz_match_entry_table[] = {
     { 0xA6, 0x05, 0x02, 0x00 },
     { 0xA6, 0x01, 0x04, 0x00 },
     { 0xA6, 0x04, 0x06, 0x00 },
@@ -487,7 +487,7 @@ const QuestDownloadMatchToken quest_download_lz_match_entry_table[] = {
 };
 
 // First match entry per lead byte (lead - 0xA0); a lead byte's entries end where the next one's begin.
-const s16 quest_download_lz_match_index_table[] = {
+const s16 ask_lz_match_index_table[] = {
     1, 1, 1, 8, 8, 28, 28, 32, 32, 34, 34, 43, 49, 59, 62, 63,
     69, 72, 78, 81, 86, 87, 107, 108, 115, 118, 132, 137, 148, 151, 164, 165,
     182, 194, 195, 195, 205, 208, 208, 212, 221, 227, 227, 261, 265, 269, 274, 280,
@@ -497,15 +497,15 @@ const s16 quest_download_lz_match_index_table[] = {
 };
 
 // The default item prefix is followed by the original all-ones marker.
-const QuestDownloadItemNode quest_download_lz_default_tokens = {
+const AskItemNode ask_lz_default_tokens = {
     0, 0x19, 0, -1, 0, {0, 0}, NULL,
 };
 
-// Character class of each byte for the romaji/kana converters (TQuestVmDownLoadServer_803EB0D8, _803E6970).
+// Character class of each byte for the romaji/kana converters (AskDicConvert, AskDicFile).
 // Low nibble = kind: a i u e o = 1..5, n = 0xC, y = 0xF, other letters 0xD, half-width kana taking
 // dakuten 0xA / handakuten 0xB, the two voicing marks 6/7, punctuation 9, rest 8. Flags: 0x80 digit,
 // 0x40 letter, 0x20 closing mark, 0x10 hex letter. It closes this TU's .rodata (no pad after
-// quest_download_lz_default_tokens): convert_romaji_to_kana loads it with its own lis/addi next to
+// ask_lz_default_tokens): convert_romaji_to_kana loads it with its own lis/addi next to
 // romaji_kana_rows, so it was not in that pooling TU. GC/1.2.5 C++ puts an external const in .data,
 // hence the section.
 __declspec(section ".rodata") extern const u8 romaji_kana_char_class_table[256] = {
@@ -527,7 +527,9 @@ __declspec(section ".rodata") extern const u8 romaji_kana_char_class_table[256] 
     0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
 };
 
-s32 is_download_cmd_allowed(u8 cmd) {
+// The small kana and iteration marks, which can't start a syllable. The same test as the inline
+// is_non_initial_kana below: set_non_initial_kana_run calls this copy.
+s32 is_non_initial_kana_code(u8 cmd) {
     if ((ask_convert_mode - 1) <= 1U) {
         return 0;
     }
@@ -599,27 +601,27 @@ inline s32 is_name_break_char(u8 c) {
         return 0;
     }
 }
-QuestDownloadSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
+AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     s32 n;
-    const QuestDownloadSlot *slot;
-    const QuestDownloadMatchToken *sub;
-    const QuestDownloadMatchToken *e;
-    QuestDownloadSegment *head;
+    const AskSlot *slot;
+    const AskMatchToken *sub;
+    const AskMatchToken *e;
+    AskSegment *head;
     head = NULL;
     if (pos >= end) {
         if (ask_convert_mode < 3) {
             return NULL;
         }
-        return (QuestDownloadSegment *)-1;
+        return (AskSegment *)-1;
     }
-    slot = &quest_download_slot_chain_table[pos];
+    slot = &ask_slot_chain_table[pos];
     e = slot->tokens;
-    if (e == (const QuestDownloadMatchToken *)-1) {
-        return (QuestDownloadSegment *)-1;
+    if (e == (const AskMatchToken *)-1) {
+        return (AskSegment *)-1;
     }
-    if (e == NULL && is_name_break_char(quest_download_scratch_storage[pos])) {
+    if (e == NULL && is_name_break_char(ask_scratch_storage[pos])) {
         if (a == 0 || is_valid_item_for_slot(a, b)) {
-            QuestDownloadSegment *s = alloc_quest_segment();
+            AskSegment *s = alloc_ask_segment();
             if (s != NULL) {
                 s->off = 1;
                 s->a = 0xFF;
@@ -635,10 +637,10 @@ QuestDownloadSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     for (; e != NULL; e -= (s8)e->d) {
         if (is_valid_item_for_slot(e->a, e->b)) {
             if (a == 0 || can_connect_word_class(a, b, e->a)) {
-                u8 *text = quest_download_scratch_storage + pos;
-                n = quest_download_lz_match_strings[e->off];
+                u8 *text = ask_scratch_storage + pos;
+                n = ask_lz_match_strings[e->off];
                 if (pos + n >= end || !is_non_initial_kana(text[n])) {
-                    QuestDownloadSegment *s = alloc_quest_segment();
+                    AskSegment *s = alloc_ask_segment();
                     if (s != NULL) {
                         s->off = n;
                         s->reserved_2[0] = s->a = e->a;
@@ -656,15 +658,15 @@ QuestDownloadSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     // Entries continued by the segments that follow them.
     for (sub = slot->tokens; sub != NULL; sub -= (s8)sub->d) {
         if (a == 0 || can_connect_word_class(a, b, sub->a)) {
-            QuestDownloadSegment *r;
-            n = quest_download_lz_match_strings[sub->off];
+            AskSegment *r;
+            n = ask_lz_match_strings[sub->off];
             r = find_segments_at(pos + n, end, sub->a, sub->b);
-            if (r == (QuestDownloadSegment *)-1) {
-                free_quest_segment_chain(head);
-                return (QuestDownloadSegment *)-1;
+            if (r == (AskSegment *)-1) {
+                free_ask_segment_chain(head);
+                return (AskSegment *)-1;
             }
             if (r != NULL) {
-                QuestDownloadSegment *s;
+                AskSegment *s;
                 for (s = r;; s = s->next) {
                     s->off += n;
                     s->reserved_2[0] = sub->a;
@@ -685,12 +687,12 @@ QuestDownloadSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
 }
 #pragma pop
 
-const QuestDownloadMatchToken *find_longest_match_entry(u8 *text, s32 remaining, s32 *length) {
+const AskMatchToken *find_longest_match_entry(u8 *text, s32 remaining, s32 *length) {
     const u8 *s;
     u8 *a;
     s32 k;
     s32 rem;
-    const QuestDownloadMatchToken *p;
+    const AskMatchToken *p;
     s32 m;
     s32 best = 1;
     u8 c = text[0];
@@ -699,10 +701,10 @@ const QuestDownloadMatchToken *find_longest_match_entry(u8 *text, s32 remaining,
         return NULL;
     }
     c -= 0xA0;
-    for (p = &quest_download_lz_match_entry_table[quest_download_lz_match_index_table[c + 1]] - 1; p >= &quest_download_lz_match_entry_table[quest_download_lz_match_index_table[c]]; p--) {
+    for (p = &ask_lz_match_entry_table[ask_lz_match_index_table[c + 1]] - 1; p >= &ask_lz_match_entry_table[ask_lz_match_index_table[c]]; p--) {
         a = text + 1;
         rem = remaining - 1;
-        s = &quest_download_lz_match_strings[p->off];
+        s = &ask_lz_match_strings[p->off];
         m = 1;
         k = *s++ - 1;
         while (1) {
@@ -715,7 +717,7 @@ const QuestDownloadMatchToken *find_longest_match_entry(u8 *text, s32 remaining,
             }
             if (rem == 0) {
                 if (ask_convert_mode >= 3) {
-                    return (const QuestDownloadMatchToken *)-1;
+                    return (const AskMatchToken *)-1;
                 }
                 break;
             }
@@ -737,27 +739,27 @@ const QuestDownloadMatchToken *find_longest_match_entry(u8 *text, s32 remaining,
 }
 
 void latch_slot_value(s32 index) {
-    QuestDownloadSlot *slot = &quest_download_slot_chain_table[index];
+    AskSlot *slot = &ask_slot_chain_table[index];
     if (slot->latched_length == 0 && slot->fixed != 0) {
         slot->latched_length = slot->length;
     }
 }
 
 s32 get_slot_entry_length(s32 slot_index) {
-    QuestDownloadSlot *r;
-    if (slot_index >= quest_text_end) {
+    AskSlot *r;
+    if (slot_index >= ask_text_end) {
         return 0;
     }
-    r = &quest_download_slot_chain_table[slot_index];
+    r = &ask_slot_chain_table[slot_index];
     if (text_input_mode == 2 && r->fixed == 0) {
         return 0;
     }
     return r->length;
 }
 
-QuestDownloadEntryNode *insert_quest_download_entry(QuestDownloadEntryNode *head, QuestDownloadEntryNode *entry) {
-    QuestDownloadEntryNode *cur;
-    QuestDownloadEntryNode *prev;
+AskEntryNode *insert_ask_entry(AskEntryNode *head, AskEntryNode *entry) {
+    AskEntryNode *cur;
+    AskEntryNode *prev;
     s16 k = entry->prefix.off;
     if (head == NULL || head->prefix.off < k) {
         entry->next = head;
@@ -780,24 +782,24 @@ QuestDownloadEntryNode *insert_quest_download_entry(QuestDownloadEntryNode *head
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-QuestDownloadEntryNode *expand_item_entries(s32 start, s32 end, const QuestDownloadItemNode *t) {
+AskEntryNode *expand_item_entries(s32 start, s32 end, const AskItemNode *t) {
     s32 off;
-    QuestDownloadEntryNode *head;
-    QuestDownloadEntryNode *tail;
+    AskEntryNode *head;
+    AskEntryNode *tail;
     s32 pos;
-    QuestDownloadSegment *s;
-    QuestDownloadSegment *first;
-    QuestDownloadEntryNode *o;
+    AskSegment *s;
+    AskSegment *first;
+    AskEntryNode *o;
     off = t->off;
     head = NULL;
     tail = NULL;
     pos = start + off;
     s = find_segments_at(pos, end, t->a, t->b);
-    if (s == (QuestDownloadSegment *)-1) {
-        return (QuestDownloadEntryNode *)-1;
+    if (s == (AskSegment *)-1) {
+        return (AskEntryNode *)-1;
     }
     for (first = s; s != NULL; s = s->next) {
-        o = alloc_quest_entry_node();
+        o = alloc_ask_entry_node();
         if (o == NULL) {
             break;
         }
@@ -816,10 +818,10 @@ QuestDownloadEntryNode *expand_item_entries(s32 start, s32 end, const QuestDownl
         }
         tail = o;
     }
-    free_quest_segment_chain(first);
+    free_ask_segment_chain(first);
     if (off > 0 && is_valid_item_for_slot(t->a, t->b)) {
-        if (pos >= end || !is_non_initial_kana(quest_download_scratch_storage[pos])) {
-            o = alloc_quest_entry_node();
+        if (pos >= end || !is_non_initial_kana(ask_scratch_storage[pos])) {
+            o = alloc_ask_entry_node();
             if (o != NULL) {
                 if (head == NULL) {
                     head = o;
@@ -844,37 +846,37 @@ QuestDownloadEntryNode *expand_item_entries(s32 start, s32 end, const QuestDownl
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(1)
-inline QuestDownloadEntryNode *merge_sorted_nodes(QuestDownloadEntryNode *head, QuestDownloadEntryNode *list) {
-    QuestDownloadEntryNode *n;
-    QuestDownloadEntryNode *next;
+inline AskEntryNode *merge_sorted_nodes(AskEntryNode *head, AskEntryNode *list) {
+    AskEntryNode *n;
+    AskEntryNode *next;
     for (n = list; n != NULL; n = next) {
         next = n->next;
-        head = insert_quest_download_entry(head, n);
+        head = insert_ask_entry(head, n);
     }
     return head;
 }
-// inferred: stores the length of the run of download-allowed commands after start
-inline void set_allowed_cmd_run(QuestDownloadEntryNode *o, s32 start, s32 end) {
+// inferred: stores the length of the run of non-initial kana after start
+inline void set_non_initial_kana_run(AskEntryNode *o, s32 start, s32 end) {
     s32 i;
     for (i = start + 1; i < end; i++) {
-        if (!is_download_cmd_allowed(quest_download_scratch_storage[i])) {
+        if (!is_non_initial_kana_code(ask_scratch_storage[i])) {
             break;
         }
     }
     o->prefix.off = i - start;
 }
 s32 build_slot_entries(s32 start, s32 end) {
-    QuestDownloadSlot *e;
-    QuestDownloadItemNode *tok;
-    QuestDownloadEntryNode *list;
-    QuestDownloadEntryNode *o;
-    e = &quest_download_slot_chain_table[start];
-    if (e->items != (QuestDownloadItemNode *)-1) {
+    AskSlot *e;
+    AskItemNode *tok;
+    AskEntryNode *list;
+    AskEntryNode *o;
+    e = &ask_slot_chain_table[start];
+    if (e->items != (AskItemNode *)-1) {
         for (tok = e->items; tok != NULL; tok = tok->next) {
             list = expand_item_entries(start, end, tok);
-            if (list == (QuestDownloadEntryNode *)-1) {
+            if (list == (AskEntryNode *)-1) {
                 if (e->head != NULL) {
-                    free_quest_entry_chain(e->head);
+                    free_ask_entry_chain(e->head);
                     e->head = NULL;
                 }
                 return 0;
@@ -884,23 +886,23 @@ s32 build_slot_entries(s32 start, s32 end) {
             }
         }
     }
-    list = expand_item_entries(start, end, &quest_download_lz_default_tokens);
-    if (list == (QuestDownloadEntryNode *)-1) {
+    list = expand_item_entries(start, end, &ask_lz_default_tokens);
+    if (list == (AskEntryNode *)-1) {
         if (e->head != NULL) {
-            free_quest_entry_chain(e->head);
+            free_ask_entry_chain(e->head);
             e->head = NULL;
         }
         return 0;
     }
     if (list != NULL) {
-        quest_download_slot_chain_table[start].head = merge_sorted_nodes(quest_download_slot_chain_table[start].head, list);
+        ask_slot_chain_table[start].head = merge_sorted_nodes(ask_slot_chain_table[start].head, list);
     }
     if (e->head == NULL) {
-        o = alloc_quest_entry_node();
+        o = alloc_ask_entry_node();
         if (o == NULL) {
             return -1;
         }
-        set_allowed_cmd_run(o, start, end);
+        set_non_initial_kana_run(o, start, end);
         o->prefix.a = 0x28;
         o->prefix.b = 0;
         o->prefix.source = NULL;
@@ -914,14 +916,14 @@ s32 build_slot_entries(s32 start, s32 end) {
 }
 #pragma pop
 
-QuestDownloadItemNode *build_item_list(s32 start, QuestDownloadQueryResult *query) {
+AskItemNode *build_item_list(s32 start, AskQueryResult *query) {
     s16 id;
     s32 x4;
     s32 n;
-    QuestDownloadQueryEntry *it;
-    QuestDownloadItemNode *head;
-    QuestDownloadItemNode *prev;
-    QuestDownloadItemNode *node;
+    AskQueryEntry *it;
+    AskItemNode *head;
+    AskItemNode *prev;
+    AskItemNode *node;
     u8 unused[8];
     it = query->entries;
     head = NULL;
@@ -930,7 +932,7 @@ QuestDownloadItemNode *build_item_list(s32 start, QuestDownloadQueryResult *quer
     x4 = query->x4;
     n = query->count;
     while (n-- != 0) {
-        node = alloc_quest_item_node();
+        node = alloc_ask_item_node();
         if (node == NULL) {
             break;
         }
@@ -957,18 +959,18 @@ QuestDownloadItemNode *build_item_list(s32 start, QuestDownloadQueryResult *quer
 #pragma dont_inline off
 #pragma inline_depth(2)
 #pragma opt_propagation off
-inline void append_candidate_items(QuestDownloadItemNode *item, QuestDownloadItemNode **tail) {
+inline void append_candidate_items(AskItemNode *item, AskItemNode **tail) {
     while (*tail != NULL) {
         tail = &(*tail)->next;
     }
     *tail = item;
 }
-inline void set_candidate_span(QuestDownloadSlot *slot, s32 maximum) {
+inline void set_candidate_span(AskSlot *slot, s32 maximum) {
     slot->width = maximum;
 }
 #pragma pop
 
-#define QUEST_WORKSPACE_MATCH(address) reinterpret_cast<QuestDownloadQueryResult *>((address) + offsetof(QuestDownloadWorkspace, result))
+#define ASK_WORKSPACE_MATCH(address) reinterpret_cast<AskQueryResult *>((address) + offsetof(AskWorkspace, result))
 
 #pragma push
 #pragma dont_inline off
@@ -977,48 +979,48 @@ inline void set_candidate_span(QuestDownloadSlot *slot, s32 maximum) {
 #pragma opt_propagation off
 s32 build_slot_items(s32 start, s32 end) {
     size_t position;
-    QuestDownloadSlot *slot;
+    AskSlot *slot;
     s32 stop;
     u32 candidateLength;
     u8 *text;
-    QuestDownloadInputEntry *last;
+    AskInputEntry *last;
     u8 runKind;
     u32 length;
     u8 kind;
 
-    QuestDownloadWorkspaceAddress workspace(reinterpret_cast<size_t>(&conversion_workspace));
+    AskWorkspaceAddress workspace(reinterpret_cast<size_t>(&conversion_workspace));
     length = end - start;
     if (length == 0) {
         return 0;
     }
-    text = quest_download_scratch_storage + start;
+    text = ask_scratch_storage + start;
     // position holds the slot displacement on the run paths and an input address in the text scans.
-    position = start * sizeof(QuestDownloadSlot);
-    slot = reinterpret_cast<QuestDownloadSlot *>(workspace.address + sizeof(QuestDownloadWorkspace) + position);
+    position = start * sizeof(AskSlot);
+    slot = reinterpret_cast<AskSlot *>(workspace.address + sizeof(AskWorkspace) + position);
     kind = 0;
-    if (quest_char_is_digit(*text)) {
+    if (ask_char_is_digit(*text)) {
         position = reinterpret_cast<size_t>(text + 1);
         kind = 0x1F;
         for (end = 1; end < length; end++, position++) {
-            if (!quest_char_is_digit(*reinterpret_cast<u8 *>(position))) {
+            if (!ask_char_is_digit(*reinterpret_cast<u8 *>(position))) {
                 break;
             }
         }
         if (ask_convert_mode >= 3 && end >= length) {
             return 0;
         }
-    } else if (quest_char_is_letter(*text)) {
+    } else if (ask_char_is_letter(*text)) {
         position = reinterpret_cast<size_t>(text + 1);
         kind = 0x19;
         for (end = 1; end < length; end++, position++) {
-            if (!quest_char_is_alnum(*reinterpret_cast<u8 *>(position))) {
+            if (!ask_char_is_alnum(*reinterpret_cast<u8 *>(position))) {
                 break;
             }
         }
         if (ask_convert_mode >= 3 && end >= length) {
             return 0;
         }
-    } else if (quest_char_is_closing_mark(*text)) {
+    } else if (ask_char_is_closing_mark(*text)) {
         if (ask_convert_mode >= 3 && length <= 1) {
             return 0;
         }
@@ -1034,17 +1036,17 @@ s32 build_slot_items(s32 start, s32 end) {
         end = 1;
         kind = 0x29;
         goto candidates;
-    } else if ((s8)*text == 0 && ((quest_download_entry_table)[start].ch & 0xFF00) == 0) {
+    } else if ((s8)*text == 0 && ((ask_entry_table)[start].ch & 0xFF00) == 0) {
         for (stop = start + 1; stop < end; stop++) {
-            if (((quest_download_entry_table)[stop].ch & 0xFF00) != 0) {
+            if (((ask_entry_table)[stop].ch & 0xFF00) != 0) {
                 break;
             }
         }
         runKind = 0x19;
         goto emit_run;
-    } else if ((s8)*text == 0 && is_download_command((quest_download_entry_table)[start].ch, 0)) {
+    } else if ((s8)*text == 0 && is_katakana_code((ask_entry_table)[start].ch, 0)) {
         for (stop = start + 1; stop < end; stop++) {
-            if (!is_download_command((quest_download_entry_table)[stop].ch, 1)) {
+            if (!is_katakana_code((ask_entry_table)[stop].ch, 1)) {
                 break;
             }
         }
@@ -1053,7 +1055,7 @@ s32 build_slot_items(s32 start, s32 end) {
         if (ask_convert_mode >= 3 && stop == end) {
             return 0;
         }
-        QuestDownloadItemNode *item = alloc_quest_item_node();
+        AskItemNode *item = alloc_ask_item_node();
         if (item != NULL) {
             item->off = stop - start;
             item->a = runKind;
@@ -1061,7 +1063,7 @@ s32 build_slot_items(s32 start, s32 end) {
             item->x4 = -1;
             item->c = 0;
             item->next = NULL;
-            reinterpret_cast<s8 *>(workspace.address + sizeof(QuestDownloadWorkspace) + offsetof(QuestDownloadSlot, width))[position] = stop - start + 1;
+            reinterpret_cast<s8 *>(workspace.address + sizeof(AskWorkspace) + offsetof(AskSlot, width))[position] = stop - start + 1;
             append_candidate_items(item, &slot->items);
         }
         return 1;
@@ -1071,7 +1073,7 @@ s32 build_slot_items(s32 start, s32 end) {
                 break;
             }
         }
-        QuestDownloadInputEntry *table = quest_download_entry_table;
+        AskInputEntry *table = ask_entry_table;
         last = table + stop;
         if (is_jis_kanji_code((--last)->ch)) {
             runKind = 0x28;
@@ -1094,22 +1096,22 @@ s32 build_slot_items(s32 start, s32 end) {
                 break;
             }
         }
-        switch (query_prefix_matches((const char *)text, (s16)candidateLength, (QuestDownloadQueryResult *)(QUEST_WORKSPACE_MATCH(workspace.address)))) {
+        switch (query_prefix_matches((const char *)text, (s16)candidateLength, (AskQueryResult *)(ASK_WORKSPACE_MATCH(workspace.address)))) {
         case 2:
             if (ask_convert_mode >= 3) {
                 return 0;
             }
             break;
         case 1:
-            if (kind != 0 && QUEST_WORKSPACE_MATCH(workspace.address)->len <= end) {
-                release_slot_entry(QUEST_WORKSPACE_MATCH(workspace.address)->x4);
+            if (kind != 0 && ASK_WORKSPACE_MATCH(workspace.address)->len <= end) {
+                release_slot_entry(ASK_WORKSPACE_MATCH(workspace.address)->x4);
                 candidateLength = end;
-                slot->width = QUEST_WORKSPACE_MATCH(workspace.address)->len2;
+                slot->width = ASK_WORKSPACE_MATCH(workspace.address)->len2;
             } else {
-                QuestDownloadItemNode *item = build_item_list(start, QUEST_WORKSPACE_MATCH(workspace.address));
+                AskItemNode *item = build_item_list(start, ASK_WORKSPACE_MATCH(workspace.address));
                 append_candidate_items(item, &slot->items);
-                slot->width = QUEST_WORKSPACE_MATCH(workspace.address)->len2;
-                candidateLength = QUEST_WORKSPACE_MATCH(workspace.address)->len - 1;
+                slot->width = ASK_WORKSPACE_MATCH(workspace.address)->len2;
+                candidateLength = ASK_WORKSPACE_MATCH(workspace.address)->len - 1;
             }
             break;
         case 0:
@@ -1117,16 +1119,16 @@ s32 build_slot_items(s32 start, s32 end) {
             if (kind != 0) {
                 candidateLength = end;
             } else {
-                slot->items = (QuestDownloadItemNode *)-1;
+                slot->items = (AskItemNode *)-1;
                 return -1;
             }
         }
     }
 candidates:
-    QuestDownloadItemNode **items = &slot->items;
+    AskItemNode **items = &slot->items;
     for (; candidateLength >= end; candidateLength--) {
         if (kind != 0 && candidateLength == end) {
-            QuestDownloadItemNode *item = alloc_quest_item_node();
+            AskItemNode *item = alloc_ask_item_node();
             if (item != NULL) {
                 s8 maximum = end + 1;
                 item->off = end;
@@ -1139,11 +1141,11 @@ candidates:
                 append_candidate_items(item, items);
             }
         }
-        if (query_exact_matches((const char *)text, (s16)candidateLength, (QuestDownloadQueryResult *)(QUEST_WORKSPACE_MATCH(workspace.address))) == 1) {
+        if (query_exact_matches((const char *)text, (s16)candidateLength, (AskQueryResult *)(ASK_WORKSPACE_MATCH(workspace.address))) == 1) {
             if (slot->width == -1) {
-                slot->width = QUEST_WORKSPACE_MATCH(workspace.address)->len2;
+                slot->width = ASK_WORKSPACE_MATCH(workspace.address)->len2;
             }
-            QuestDownloadItemNode *item = build_item_list(start, QUEST_WORKSPACE_MATCH(workspace.address));
+            AskItemNode *item = build_item_list(start, ASK_WORKSPACE_MATCH(workspace.address));
             append_candidate_items(item, items);
         }
     }
@@ -1152,7 +1154,7 @@ candidates:
 #pragma pop
 
 s32 count_leading_entries(s32 i, s32 end) {
-    QuestDownloadSlot *e = &quest_download_slot_chain_table[i];
+    AskSlot *e = &ask_slot_chain_table[i];
     s32 n;
     s32 total = 0;
     while (i < end) {
@@ -1160,7 +1162,7 @@ s32 count_leading_entries(s32 i, s32 end) {
         if (n == 0) {
             return -1;
         }
-        if (e->head != NULL && e->head != (QuestDownloadEntryNode *)-1 && e->head->prefix.a != 0x28) {
+        if (e->head != NULL && e->head != (AskEntryNode *)-1 && e->head->prefix.a != 0x28) {
             break;
         }
         total += n;
@@ -1180,7 +1182,7 @@ s32 count_leading_entries(s32 i, s32 end) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-inline size_t selection_workspace_address(const QuestDownloadWorkspace &workspace) {
+inline size_t selection_workspace_address(const AskWorkspace &workspace) {
     return reinterpret_cast<size_t>(&workspace);
 }
 inline size_t borrow_selection_address(const size_t &address) {
@@ -1189,14 +1191,14 @@ inline size_t borrow_selection_address(const size_t &address) {
 inline s32 borrow_selection_limit(const s32 &limit) {
     return limit;
 }
-inline s32 select_download_length(s32 start, s32 end) {
+inline s32 select_ask_length(s32 start, s32 end) {
     s32 length = select_best_slot_entry(start, end, -1);
     return length;
 }
 #pragma pop
 
-#define QUEST_WORKSPACE_SLOT(address, index) \
-    reinterpret_cast<QuestDownloadSlot *>((address) + sizeof(QuestDownloadWorkspace) + (index) * sizeof(QuestDownloadSlot))
+#define ASK_WORKSPACE_SLOT(address, index) \
+    reinterpret_cast<AskSlot *>((address) + sizeof(AskWorkspace) + (index) * sizeof(AskSlot))
 
 #pragma push
 #pragma dont_inline off
@@ -1206,36 +1208,36 @@ inline s32 select_download_length(s32 start, s32 end) {
 void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) {
     s32 selectedEnd;
     u8 *text;
-    QuestDownloadSlot *first;
+    AskSlot *first;
     s32 groupPos;
     s32 entryEnd;
     s32 remaining;
-    QuestDownloadSlot *following;
-    QuestDownloadSlot *slot;
+    AskSlot *following;
+    AskSlot *slot;
     s32 pos;
-    QuestDownloadEntryNode **link;
+    AskEntryNode **link;
     s32 groupLength;
     size_t workspaceAddress;
-    QuestDownloadSlot *walk;
+    AskSlot *walk;
     s32 next;
-    const QuestDownloadMatchToken *tokens;
+    const AskMatchToken *tokens;
     s32 length;
-    QuestDownloadEntryNode *entry;
-    QuestDownloadEntryNode *prunedEntry;
+    AskEntryNode *entry;
+    AskEntryNode *prunedEntry;
     s32 covered;
     s32 limit = borrow_selection_limit(inputEnd);
-    QuestDownloadEntryNode *allocated;
+    AskEntryNode *allocated;
     s32 tokenLength;
 
-    first = QUEST_WORKSPACE_SLOT(borrow_selection_address(workspaceAddress = selection_workspace_address(conversion_workspace)), start);
-    text = quest_download_scratch_storage + start;
+    first = ASK_WORKSPACE_SLOT(borrow_selection_address(workspaceAddress = selection_workspace_address(conversion_workspace)), start);
+    text = ask_scratch_storage + start;
     ask_convert_mode = mode;
     slot = first;
     remaining = limit - start;
     while (remaining > 0) {
-        if (slot->tokens == (const QuestDownloadMatchToken *)0xFFFFFFFF) {
+        if (slot->tokens == (const AskMatchToken *)0xFFFFFFFF) {
             tokens = find_longest_match_entry(text, remaining, &tokenLength);
-            if (tokens == (const QuestDownloadMatchToken *)0xFFFFFFFF) {
+            if (tokens == (const AskMatchToken *)0xFFFFFFFF) {
                 break;
             }
             slot->token_length = tokenLength;
@@ -1251,7 +1253,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
     pos = start;
     selectedEnd = start + selectedLength;
     while (pos < limit) {
-        slot = QUEST_WORKSPACE_SLOT(workspaceAddress, pos);
+        slot = ASK_WORKSPACE_SLOT(workspaceAddress, pos);
         if (slot->length > 0) {
             pos += slot->length;
             continue;
@@ -1274,7 +1276,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
                     ask_convert_mode = 0;
                 }
             } else {
-                following = QUEST_WORKSPACE_SLOT(workspaceAddress, next);
+                following = ASK_WORKSPACE_SLOT(workspaceAddress, next);
                 if (following->items == NULL && build_slot_items(next, limit) == 0) {
                     break;
                 }
@@ -1299,7 +1301,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
         } else if (pos == selectedEnd && ask_convert_mode == 2) {
             reset_slot_chain_timers(pos);
         }
-        length = select_download_length(pos, limit);
+        length = select_ask_length(pos, limit);
         if (length == -1) {
             break;
         }
@@ -1311,7 +1313,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
                 link = &prunedEntry->next;
             } else {
                 *link = prunedEntry->next;
-                push_download_entry(prunedEntry);
+                release_ask_pool_cell(prunedEntry);
             }
             prunedEntry = *link;
         }
@@ -1320,7 +1322,7 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
         pos += length;
     }
     for (groupPos = start; groupPos < limit;) {
-        slot = QUEST_WORKSPACE_SLOT(workspaceAddress, groupPos);
+        slot = ASK_WORKSPACE_SLOT(workspaceAddress, groupPos);
         walk = slot;
         covered = walk->length;
 
@@ -1338,24 +1340,24 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
                 walk->fixed = 1;
             } else {
                 while (covered < groupLength) {
-                    if (walk->head != (QuestDownloadEntryNode *)-1) {
-                        free_quest_entry_chain(walk->head);
+                    if (walk->head != (AskEntryNode *)-1) {
+                        free_ask_entry_chain(walk->head);
                     }
                     walk->head = NULL;
                     walk->length = 0;
-                    free_quest_text_chain(walk->chain);
+                    free_ask_text_chain(walk->chain);
                     walk->chain = NULL;
-                    covered += (walk = QUEST_WORKSPACE_SLOT(workspaceAddress, groupPos + covered))->length;
+                    covered += (walk = ASK_WORKSPACE_SLOT(workspaceAddress, groupPos + covered))->length;
                 }
-                if (walk->head != (QuestDownloadEntryNode *)-1) {
-                    free_quest_entry_chain(walk->head);
+                if (walk->head != (AskEntryNode *)-1) {
+                    free_ask_entry_chain(walk->head);
                 }
                 walk->head = NULL;
                 walk->length = 0;
-                free_quest_text_chain(walk->chain);
+                free_ask_text_chain(walk->chain);
                 walk->chain = NULL;
                 slot->length = groupLength;
-                allocated = alloc_quest_entry_node();
+                allocated = alloc_ask_entry_node();
                 if (allocated != NULL) {
                     allocated->prefix.off = groupLength;
                     allocated->prefix.a = 0x28;
@@ -1375,11 +1377,11 @@ void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) 
 }
 #pragma pop
 
-void reset_slot(QuestDownloadSlot *slot, s32 mode) {
+void reset_slot(AskSlot *slot, s32 mode) {
     if (mode == 0) {
-        slot->tokens = reinterpret_cast<const QuestDownloadMatchToken *>(0xFFFFFFFFU);
+        slot->tokens = reinterpret_cast<const AskMatchToken *>(0xFFFFFFFFU);
         slot->token_length = -1;
-        if (slot->items != (QuestDownloadItemNode *)-1) {
+        if (slot->items != (AskItemNode *)-1) {
             release_node_chain(slot->items);
         }
         slot->items = NULL;
@@ -1387,12 +1389,12 @@ void reset_slot(QuestDownloadSlot *slot, s32 mode) {
         slot->x19 = -1;
         slot->latched_length = 0;
     }
-    if (slot->head != NULL && slot->head != (QuestDownloadEntryNode *)-1) {
-        free_quest_entry_chain(slot->head);
+    if (slot->head != NULL && slot->head != (AskEntryNode *)-1) {
+        free_ask_entry_chain(slot->head);
     }
     slot->head = NULL;
     if (slot->chain != NULL) {
-        free_quest_text_chain(slot->chain);
+        free_ask_text_chain(slot->chain);
     }
     slot->chain = NULL;
     slot->timer = 0;
@@ -1401,19 +1403,19 @@ void reset_slot(QuestDownloadSlot *slot, s32 mode) {
 }
 
 void reset_slot_range(s32 begin, s32 end, s32 mode) {
-    QuestDownloadSlot *slot;
-    QuestDownloadSlot *limit;
-    limit = &quest_download_slot_chain_table[end];
-    slot = &quest_download_slot_chain_table[begin];
+    AskSlot *slot;
+    AskSlot *limit;
+    limit = &ask_slot_chain_table[end];
+    slot = &ask_slot_chain_table[begin];
     for (; slot < limit; slot++) {
         reset_slot(slot, mode);
     }
 }
 
 void init_entries() {
-    QuestDownloadSlot *slot;
-    for (slot = quest_download_slot_chain_table; slot < quest_download_slot_chain_table + 80; slot++) {
-        slot->tokens = reinterpret_cast<const QuestDownloadMatchToken *>(0xFFFFFFFFU);
+    AskSlot *slot;
+    for (slot = ask_slot_chain_table; slot < ask_slot_chain_table + 80; slot++) {
+        slot->tokens = reinterpret_cast<const AskMatchToken *>(0xFFFFFFFFU);
         slot->items = NULL;
         slot->head = NULL;
         slot->chain = NULL;
