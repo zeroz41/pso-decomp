@@ -6,14 +6,14 @@
 
 struct game_command_header;
 
-// 6xB2: Plays a sound effect on a floor at the local player's position. Sent by take_snapshot
-// (send_6xB2_play_sound); received by handle_6xB2_play_sound_from_player, which ignores it on
-// another floor. The handler means to play it without a position when client_id is NO_ENTITY_ID,
+// 6xB2: Plays a sound effect in an area at the local player's position. Sent by take_snapshot
+// (send_6xB2_play_sound); received by handle_6xB2_play_sound_from_player, which ignores it in
+// another area. The handler means to play it without a position when client_id is NO_ENTITY_ID,
 // but it reads client_id as an s16 and compares it with 0xFFFF, which is never equal.
 // Size checked: init_6xB2_play_sound sets the header size to 3 words.
 struct G_PlaySound_6xB2 {
     G_ClientIDHeader header;
-    s8 floor;
+    s8 area;  // the sender's get_current_floor_area()
     u8 unused;
     u16 client_id;
     u32 sound_id;

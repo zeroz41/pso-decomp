@@ -48,7 +48,7 @@ void set_sound_reverb_level(f32 level) {
 void handle_6xB2_play_sound_from_player(game_command_header *header) {
     G_PlaySound_6xB2 *command = reinterpret_cast<G_PlaySound_6xB2 *>(header);
     bswap_6xB2_play_sound(command);
-    if (command->floor == get_current_floor_area()) {
+    if (command->area == get_current_floor_area()) {
         if (reinterpret_cast<const s16 &>(command->client_id) == 0xFFFF) {
             play_sound_effect(command->sound_id, 0, 0, 0);
             return;

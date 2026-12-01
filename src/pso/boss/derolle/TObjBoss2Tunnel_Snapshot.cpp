@@ -915,7 +915,7 @@ s32 take_snapshot(void) {
         TAdPlayerLoadGC::build_save_file_image(frame->save_image, &card);
         release_card_banner_and_icon(&card);
         init_6xB2_play_sound(&cmd);
-        cmd.floor = get_current_floor_area();
+        cmd.area = get_current_floor_area();
         cmd.unused = 0;
         cmd.client_id = local_client_id;
         cmd.sound_id = 0x52B20;
