@@ -3720,7 +3720,7 @@ force_active:
   - apply_paralysis__14TBoss7CrawfishFv
   - apply_photon_blast_effects__12TPhotonPillaFv
   - apply_placement_matrix__11TItemMagSubFv
-  - apply_player_54a00__9TObjEnemyFv
+  - unregister_object__9TObjEnemyFv
   - apply_poison_status__12TBoss1DragonFv
   - apply_poison_status__13TObjEneRe4BitFv
   - apply_poison_status__14TBoss7CrawfishFv
@@ -5729,7 +5729,7 @@ force_active:
   - enter_dark_magic__11TBoss4Type3Fv
   - enter_dead__11TBoss4Type3Fv
   - enter_fall_to_ground__15TObjEneDelDepthFv
-  - enter_flag800_state__11TBoss6Type1Fv
+  - idle_waitnext__11TBoss6Type1Fv
   - enter_game_mode_change__11TTitleSceneFv
   - enter_go_down__11TBoss4Type3Fv
   - enter_go_up__11TBoss4Type3Fv
@@ -6849,8 +6849,8 @@ force_active:
   - interpolate_along_curve__18TObjTailsTailsMoveFPf
   - interpolate_motion_quaternion_keys__FPCvUlfPv
   - invoke_callback_16C_and_destroy__23TShopJudgmentItemWindowFv
-  - invoke_callback_170_and_destroy__23TShopJudgmentItemWindowFv
-  - invoke_callback_174_and_destroy__23TShopJudgmentItemWindowFv
+  - invoke_on_cancel_and_destroy__23TShopJudgmentItemWindowFv
+  - invoke_on_close_and_destroy__23TShopJudgmentItemWindowFv
   - invoke__18TItemTimerCallbackFv
   - invoke_callback_and_destroy__19TQuestListChallengeFv
   - invoke_callback_and_queue_destruction__12TQuestListVMFv
@@ -6893,7 +6893,7 @@ force_active:
   - is_far_from_origin__10TBoss6MineFv
   - is_field88_zero__15TObjCityMapWarpFv
   - is_field88_zero__15TObjLaboMapWarpFv
-  - is_flag_set__15TObjBoss2TunnelFv
+  - is_swaying_negative_x__15TObjBoss2TunnelFv
   - is_active__14ShortMailEntryFv
   - buttons_enabled__16PlayerPadBindingFv
   - is_growth_inactive__11TItemMagSubFv
@@ -14569,7 +14569,7 @@ force_active:
   - set_cursor__18TWindowSubItemListFs
   - set_motion__12TMotionModelFP10NJS_MOTION
   - load_model_and_texlist__17TObjEneDarkGunnerFl
-  - set_fields_554__11TBoss6Type2Fv
+  - set_feet_grounded__11TBoss6Type2Fv
   - set_flag3c8_bit20__17TObjEneMe1CanadinFv
   - start_formation__13TObjEneMe1GeeFv
   - set_flag3c8_bit40__13TObjEneMe1GeeFv
@@ -14592,7 +14592,7 @@ force_active:
   - set_flags_and_apply_damage_color__15RenderFadeStateFv
   - set_flags_and_apply_damage_color__18CameraDistanceFadeFv
   - set_flight_height__13TBoss5GryphonFv
-  - set_global_flag_100__15TObjBoss2TunnelFv
+  - request_scroll_start__15TObjBoss2TunnelFv
   - set_grid_pos__11TBoss4Type2FP3Vec
   - set_ground_height__13TBoss5GryphonFv
   - set_growth_flag__11TItemMagSubFv
@@ -14643,7 +14643,7 @@ force_active:
   - set_password__18TAdEnterPasswordGCFPCc
   - set_path_points__9TBoss6MagFP3Vecl
   - set_percentage_rows__15TWindowHelpItemFP15WeaponAttributeM22HelpItemStatCompareRowFPCvPvl_v
-  - set_phase_555__11TBoss6Type1Fv
+  - act_put_mine__11TBoss6Type1Fv
   - set_phase_90__11TBoss6Type1Fv
   - set_phase_timer_3E__11TBoss6Type1Fv
   - set_photon_state__18TObjEneRe4SorcererFv
@@ -15577,7 +15577,7 @@ force_active:
   - tick_material_fmt1__6TSceneFv
   - tick_material_fmt2__6TSceneFv
   - tick_persistent_sound__15TObjIllGillKageFv
-  - tick_state_410_timer__11TBoss6Type1Fv
+  - update_bomb_centop__11TBoss6Type1Fv
   - tick_timeout__14TBoss6PlotFalzFv
   - tick_timer__15TObjEneSlimeOneFv
   - tick_trap_countdown__11TBoss6Type1Fv
