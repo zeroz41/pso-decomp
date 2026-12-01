@@ -302,6 +302,7 @@ cflags_pso = [
     # The middleware's headers (middleware/<library>/include/<library>/): the game calls
     # into these libraries, and they call each other.
     "-i middleware/musyx/include",
+    "-i middleware/cri/include",
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
@@ -1561,24 +1562,24 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # CRI ADX, LSC, SJ, MFCI and GCRNA ("Build:Jun 13 2002").
     ("cri", 0x803BFE50, "GC/2.6", cflags_cri, {
         # These files pool their string literals (-str reuse,readonly).
-        "pso/audio/Adxf.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/system/CvFs.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/system/movie/Gcci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/CriSvm.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/Adxf.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "cvfs/CvFs.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "cvfs/Gcci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "svm/CriSvm.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
         # -str reuse,readonly: the TU's 17 string literals sit in .rodata 0x8047DF90-0x8047E220.
-        "pso/system/movie/Mfci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/LscInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "mfci/Mfci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "lsc/LscInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
         # Their strings (chunk tags, error messages, the build string) are read-only data: .sdata2 and .rodata.
-        "pso/audio/AdxAiff.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxAu.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxBsc.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxSpsd.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxtInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxEncoder.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxTalk.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxtStart.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxtServer.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxAiff.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxAu.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxBsc.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxSpsd.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxtInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxEncoder.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxTalk.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxtStart.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxtServer.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
     }),
     # Sega's Ginja model library.
     ("ginja", 0x803D6538, "GC/2.6", _switch(cflags_middleware, "-O3,p", "-opt nopeephole"), {

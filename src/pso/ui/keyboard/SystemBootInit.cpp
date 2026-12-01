@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/audio/AdxUiBridge.h"
+#include <cri/adx/AdxUiBridge.h>
 #include "pso/render/gjSystem.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os.h>

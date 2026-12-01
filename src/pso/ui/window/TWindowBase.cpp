@@ -1,5 +1,5 @@
 #include "pso/render/GinjaTexture.h"
-#include "pso/math/FloatRound.h"
+#include <cri/FloatRound.h>
 #include "pso/render/GinjaTextureHeader.h"
 #include "pso/render/ColorLineList.h"
 #include <stdlib.h>

@@ -1,4 +1,4 @@
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/ResourceFile.h"

@@ -9746,54 +9746,54 @@ runtime/Chorus/chorus_fx.c:
 	.data       start:0x804F9380 end:0x804F9B80
 	.sdata2     start:0x805E0C98 end:0x805E0CA0
 
-pso/audio/AdxAiff.cpp:
+adx/AdxAiff.cpp:
 	.text       start:0x803BFE50 end:0x803C25F8
 	.bss        start:0x80570AC0 end:0x80571480
 	.sdata      start:0x805D4650 end:0x805D4658
 	.sbss       start:0x805D7510 end:0x805D7518
 	.sdata2     start:0x805E0CA0 end:0x805E0CD0
 
-pso/audio/AdxAu.cpp:
+adx/AdxAu.cpp:
 	.text       start:0x803C25F8 end:0x803C34F4
 	.data       start:0x804F9B80 end:0x804F9D80
 	.sdata2     start:0x805E0CD0 end:0x805E0CE0
 
-pso/audio/AdxBsc.cpp:
+adx/AdxBsc.cpp:
 	.text       start:0x803C34F4 end:0x803C40A0
 	.rodata     start:0x8047C520 end:0x8047C568
 	.bss        start:0x80571480 end:0x80572000
 
-pso/audio/AdxSpsd.cpp:
+adx/AdxSpsd.cpp:
 	.text       start:0x803C40A0 end:0x803C45E4
 	.sdata2     start:0x805E0CE0 end:0x805E0CE8
 
-pso/audio/AdxAmp.cpp:
+adx/AdxAmp.cpp:
 	.text       start:0x803C45E4 end:0x803C4630
 
-pso/audio/AdxLock.cpp:
+adx/AdxLock.cpp:
 	.text       start:0x803C4630 end:0x803C46A4
 	.sbss       start:0x805D7518 end:0x805D7520
 
-pso/audio/AdxHeader.cpp:
+adx/AdxHeader.cpp:
 	.text       start:0x803C46A4 end:0x803C4C3C
 	.sdata2     start:0x805E0CE8 end:0x805E0D28
 
-pso/audio/AdxDecode4.cpp:
+adx/AdxDecode4.cpp:
 	.text       start:0x803C4C3C end:0x803C526C
 	.rodata     start:0x8047C568 end:0x8047C5A8
 	.sbss       start:0x805D7520 end:0x805D7528
 
-pso/audio/AdxError.cpp:
+adx/AdxError.cpp:
 	.text       start:0x803C526C end:0x803C58C8
 	.bss        start:0x80572000 end:0x80572120
 	.sbss       start:0x805D7528 end:0x805D7530
 	.sdata2     start:0x805E0D28 end:0x805E0D30
 
-pso/audio/AdxFsServer.cpp:
+adx/AdxFsServer.cpp:
 	.text       start:0x803C58C8 end:0x803C5930
 	.sbss       start:0x805D7530 end:0x805D7538
 
-pso/audio/AdxtInit.cpp:
+adx/AdxtInit.cpp:
 	.text       start:0x803C5930 end:0x803C5B50
 	.rodata     start:0x8047C5A8 end:0x8047C5D8
 	.bss        start:0x80572120 end:0x80572BA0
@@ -9801,47 +9801,47 @@ pso/audio/AdxtInit.cpp:
 	.sbss       start:0x805D7538 end:0x805D7548
 	.sdata2     start:0x805E0D30 end:0x805E0D38
 
-pso/audio/AdxtEntryAfs.cpp:
+adx/AdxtEntryAfs.cpp:
 	.text       start:0x803C5B50 end:0x803C5E78
 	.rodata     start:0x8047C5D8 end:0x8047C600
 	.bss        start:0x80572BA0 end:0x80573100
 	.sbss       start:0x805D7548 end:0x805D7550
 
-pso/audio/AdxEncoder.cpp:
+adx/AdxEncoder.cpp:
 	.text       start:0x803C5E78 end:0x803C84D0
 	.bss        start:0x80573100 end:0x80575140
 	.sdata      start:0x805D4660 end:0x805D4668
 	.sdata2     start:0x805E0D38 end:0x805E0D50
 
-pso/audio/AdxStream.cpp:
+adx/AdxStream.cpp:
 	.text       start:0x803C84D0 end:0x803C90E4
 	.rodata     start:0x8047C600 end:0x8047C690
 	.bss        start:0x80575140 end:0x80575B40
 	.sdata      start:0x805D4668 end:0x805D4678
 	.sbss       start:0x805D7550 end:0x805D7560
 
-pso/audio/AdxTalk.cpp:
+adx/AdxTalk.cpp:
 	.text       start:0x803C90E4 end:0x803CA774
 	.rodata     start:0x8047C690 end:0x8047C6C0
 	.sdata      start:0x805D4678 end:0x805D4680
 	.sbss       start:0x805D7560 end:0x805D7578
 	.sdata2     start:0x805E0D50 end:0x805E0D70
 
-pso/audio/AdxtStart.cpp:
+adx/AdxtStart.cpp:
 	.text       start:0x803CA774 end:0x803CA8B4
 	.rodata     start:0x8047C6C0 end:0x8047C718
 
-pso/audio/AdxtServer.cpp:
+adx/AdxtServer.cpp:
 	.text       start:0x803CA8B4 end:0x803CB384
 	.rodata     start:0x8047C718 end:0x8047C788
 	.sbss       start:0x805D7578 end:0x805D7588
 
-pso/audio/AdxExpand.cpp:
+adx/AdxExpand.cpp:
 	.text       start:0x803CB384 end:0x803CB74C
 	.bss        start:0x80575B40 end:0x80575E80
 	.sbss       start:0x805D7588 end:0x805D7590
 
-pso/audio/AdxManager.cpp:
+adx/AdxManager.cpp:
 	.text       start:0x803CB74C end:0x803CBDE0
 	.rodata     start:0x8047C788 end:0x8047C7E8
 	.data       start:0x804F9D80 end:0x804F9D98
@@ -9850,66 +9850,66 @@ pso/audio/AdxManager.cpp:
 	.sbss       start:0x805D7590 end:0x805D75D0
 	.sdata2     start:0x805E0D70 end:0x805E0D80
 
-pso/audio/AdxUiBridge.cpp:
+adx/AdxUiBridge.cpp:
 	.text       start:0x803CBDE0 end:0x803CBE88
 
-pso/audio/AdxRnaInitBuffer.cpp:
+adx/AdxRnaInitBuffer.cpp:
 	.text       start:0x803CBE88 end:0x803CBEA8
 
-pso/audio/GcrnaBridgeLoop.cpp:
+gcrna/GcrnaBridgeLoop.cpp:
 	.text       start:0x803CBEA8 end:0x803CBEC8
 
-pso/audio/AdxRnaStreamId.cpp:
+adx/AdxRnaStreamId.cpp:
 	.text       start:0x803CBEC8 end:0x803CBEE8
 
-pso/audio/GcrnaBridgeStatus.cpp:
+gcrna/GcrnaBridgeStatus.cpp:
 	.text       start:0x803CBEE8 end:0x803CBF0C
 
-pso/audio/GcrnaBridgePanId.cpp:
+gcrna/GcrnaBridgePanId.cpp:
 	.text       start:0x803CBF0C end:0x803CBF10
 
-pso/audio/GcrnaBridgeReady.cpp:
+gcrna/GcrnaBridgeReady.cpp:
 	.text       start:0x803CBF10 end:0x803CBF30
 
-pso/audio/GcrnaBridge.cpp:
+gcrna/GcrnaBridge.cpp:
 	.text       start:0x803CBF30 end:0x803CC134
 
-pso/audio/AdxfInit.cpp:
+adx/AdxfInit.cpp:
 	.text       start:0x803CC134 end:0x803CC294
 	.rodata     start:0x8047C7E8 end:0x8047C818
 	.bss        start:0x8057B7B0 end:0x8057DF50
 	.sbss       start:0x805D75D0 end:0x805D75E8
 	.sdata2     start:0x805E0D80 end:0x805E0D84
 
-pso/audio/Adxf.cpp:
+adx/Adxf.cpp:
 	.text       start:0x803CC294 end:0x803CD99C
 	.rodata     start:0x8047C818 end:0x8047CF30
 	.bss        start:0x8057DF50 end:0x8057FFD0
 	.sbss       start:0x805D75E8 end:0x805D75F8
 	.sdata2     start:0x805E0D88 end:0x805E0D8C
 
-pso/audio/AixDemuxer.cpp:
+adx/AixDemuxer.cpp:
 	.text       start:0x803CD99C end:0x803CE240
 	.bss        start:0x8057FFD0 end:0x80581330
 	.sdata      start:0x805D4688 end:0x805D4690
 	.sdata2     start:0x805E0D90 end:0x805E0DA0
 
-pso/audio/AixPlayer.cpp:
+adx/AixPlayer.cpp:
 	.text       start:0x803CE240 end:0x803CE568
 	.bss        start:0x80581330 end:0x80581A30
 	.sbss       start:0x805D75F8 end:0x805D7600
 
-pso/system/CvFs.cpp:
+cvfs/CvFs.cpp:
 	.text       start:0x803CE568 end:0x803CFE68
 	.rodata     start:0x8047CF30 end:0x8047DAB8
 	.bss        start:0x80581A30 end:0x80581EA8
 	.sbss       start:0x805D7600 end:0x805D7608
 	.sdata2     start:0x805E0DA0 end:0x805E0DB0
 
-pso/system/movie/CvFsErrorBridge.cpp:
+cvfs/CvFsErrorBridge.cpp:
 	.text       start:0x803CFE68 end:0x803CFEA0
 
-pso/system/movie/Gcci.cpp:
+cvfs/Gcci.cpp:
 	.text       start:0x803CFEA0 end:0x803D0DEC
 	.rodata     start:0x8047DAB8 end:0x8047DCF0
 	.data       start:0x804F9D98 end:0x804F9E00
@@ -9917,40 +9917,40 @@ pso/system/movie/Gcci.cpp:
 	.sdata      start:0x805D4690 end:0x805D4694
 	.sbss       start:0x805D7608 end:0x805D7614
 
-pso/audio/LscLog.cpp:
+lsc/LscLog.cpp:
 	.text       start:0x803D0DEC end:0x803D0F1C
 	.bss        start:0x80582F58 end:0x80583058
 	.sbss       start:0x805D7618 end:0x805D7620
 
-pso/audio/LscStream.cpp:
+lsc/LscStream.cpp:
 	.text       start:0x803D0F1C end:0x803D1C24
 	.rodata     start:0x8047DCF0 end:0x8047DE10
 	.sbss       start:0x805D7620 end:0x805D762C
 
-pso/audio/LscInit.cpp:
+lsc/LscInit.cpp:
 	.text       start:0x803D1C24 end:0x803D1D28
 	.rodata     start:0x8047DE10 end:0x8047DE40
 	.bss        start:0x80583058 end:0x805873D8
 	.sbss       start:0x805D7630 end:0x805D7634
 	.sdata2     start:0x805E0DB0 end:0x805E0DB4
 
-pso/audio/LscServer.cpp:
+lsc/LscServer.cpp:
 	.text       start:0x803D1D28 end:0x803D1FD4
 	.rodata     start:0x8047DE40 end:0x8047DEA0
 	.bss        start:0x805873D8 end:0x80587400
 
-pso/system/MiddlewareInterruptLock.cpp:
+MiddlewareInterruptLock.cpp:
 	.text       start:0x803D1FD4 end:0x803D204C
 	.sbss       start:0x805D7638 end:0x805D7640
 
-pso/audio/SjMemoryBuffer.cpp:
+sj/SjMemoryBuffer.cpp:
 	.text       start:0x803D204C end:0x803D2628
 	.rodata     start:0x8047DEA0 end:0x8047DEB0
 	.data       start:0x804F9E00 end:0x804F9E30
 	.bss        start:0x80587400 end:0x80587880
 	.sbss       start:0x805D7640 end:0x805D7648
 
-pso/audio/SjRingBuffer.cpp:
+sj/SjRingBuffer.cpp:
 	.text       start:0x803D2628 end:0x803D2E94
 	.rodata     start:0x8047DEB0 end:0x8047DEF0
 	.data       start:0x804F9E30 end:0x804F9E60
@@ -9958,19 +9958,19 @@ pso/audio/SjRingBuffer.cpp:
 	.sbss       start:0x805D7648 end:0x805D7650
 	.sdata2     start:0x805E0DB8 end:0x805E0DC0
 
-pso/system/RefCountedWorkBuffer.cpp:
+RefCountedWorkBuffer.cpp:
 	.text       start:0x803D2E94 end:0x803D3194
 	.data       start:0x804F9E60 end:0x804FA020
 	.bss        start:0x8058A880 end:0x8058B480
 	.sbss       start:0x805D7650 end:0x805D7658
 
-pso/audio/CriSvm.cpp:
+svm/CriSvm.cpp:
 	.text       start:0x803D3194 end:0x803D39F8
 	.rodata     start:0x8047DEF0 end:0x8047DF90
 	.bss        start:0x8058B480 end:0x8058B6F0
 	.sbss       start:0x805D7658 end:0x805D7678
 
-pso/system/movie/Mfci.cpp:
+mfci/Mfci.cpp:
 	.text       start:0x803D39F8 end:0x803D43C8
 	.rodata     start:0x8047DF90 end:0x8047E220
 	.data       start:0x804FA020 end:0x804FA088
@@ -9978,10 +9978,10 @@ pso/system/movie/Mfci.cpp:
 	.sbss       start:0x805D7678 end:0x805D7680
 	.sdata2     start:0x805E0DC0 end:0x805E0DC8
 
-pso/audio/GcrnaStreamControl.cpp:
+gcrna/GcrnaStreamControl.cpp:
 	.text       start:0x803D43C8 end:0x803D4CA0
 
-pso/audio/GcrnaStream.cpp:
+gcrna/GcrnaStream.cpp:
 	.text       start:0x803D4CA0 end:0x803D6140
 	.rodata     start:0x8047E220 end:0x8047E3C8
 	.data       start:0x804FA088 end:0x804FA4F0
@@ -9989,25 +9989,25 @@ pso/audio/GcrnaStream.cpp:
 	.sbss       start:0x805D7680 end:0x805D76A0
 	.sdata2     start:0x805E0DC8 end:0x805E0DCC
 
-pso/audio/GcrnaError.cpp:
+gcrna/GcrnaError.cpp:
 	.text       start:0x803D6140 end:0x803D6214
 	.bss        start:0x8058C960 end:0x8058CA60
 	.sbss       start:0x805D76A0 end:0x805D76A8
 
-pso/math/BinomialCoefficient.cpp:
+BinomialCoefficient.cpp:
 	.text       start:0x803D6214 end:0x803D6438
 	.sbss       start:0x805D76A8 end:0x805D76AC
 	.sdata2     start:0x805E0DD0 end:0x805E0DE0
 
-pso/ui/window/TruncFloat.cpp:
+TruncFloat.cpp:
 	.text       start:0x803D6438 end:0x803D647C
 	.sdata2     start:0x805E0DE0 end:0x805E0DE4
 
-pso/math/SinCosTable.cpp:
+SinCosTable.cpp:
 	.text       start:0x803D647C end:0x803D64F8
 	.sdata2     start:0x805E0DE8 end:0x805E0DEC
 
-pso/render/NinjaCameraInit.cpp:
+NinjaCameraInit.cpp:
 	.text       start:0x803D64F8 end:0x803D6538
 	.sdata2     start:0x805E0DF0 end:0x805E0DFC
 

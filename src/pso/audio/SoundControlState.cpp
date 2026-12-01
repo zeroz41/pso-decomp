@@ -1,6 +1,6 @@
-#include "pso/audio/Adxf.h"
-#include "pso/audio/AdxTalk.h"
-#include "pso/audio/AdxUiBridge.h"
+#include <cri/adx/Adxf.h>
+#include <cri/adx/AdxTalk.h>
+#include <cri/adx/AdxUiBridge.h>
 #include "musyx/musyx.h"
 #include "pso/audio/SoundBankTables.h"
 #include "pso/network/TLobby.h"

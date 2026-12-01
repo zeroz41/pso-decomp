@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"

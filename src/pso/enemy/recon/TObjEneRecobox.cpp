@@ -2,7 +2,7 @@
 
 #include "pso/enemy/EnemyPlacement.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/math/FloatRound.h"
+#include <cri/FloatRound.h>
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"

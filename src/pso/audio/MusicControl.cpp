@@ -1,9 +1,9 @@
 #include <string.h>
-#include "pso/audio/AdxtInit.h"
+#include <cri/adx/AdxtInit.h>
 #include "pso/system/ResourceFile.h"
-#include "pso/audio/AdxtInternal.h"
-#include "pso/audio/AdxTalk.h"
-#include "pso/audio/AdxtEntryAfs.h"
+#include <cri/adx/AdxtInternal.h>
+#include <cri/adx/AdxTalk.h>
+#include <cri/adx/AdxtEntryAfs.h>
 #include "types.h"
 #include "musyx/musyx.h"
 #include <dolphin/ar.h>
@@ -21,8 +21,8 @@
 #include "pso/audio/SoundPlayback.h"
 #include "pso/audio/MusicUnlockFlags.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/audio/AdxManager.h"
-#include "pso/audio/AdxUiBridge.h"
+#include <cri/adx/AdxManager.h>
+#include <cri/adx/AdxUiBridge.h>
 #include "pso/ui/keyboard/SystemBootInitInternal.h"
 #include "dolphin/ar.h"
 #include "dolphin/ai.h"
