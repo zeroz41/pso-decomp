@@ -4,7 +4,7 @@
 #include "types.h"
 #include <stdio.h>
 #include <string.h>
-#include "pso/system/SharedMemory.h"
+#include <ntutl/SharedMemory.h>
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
 
 

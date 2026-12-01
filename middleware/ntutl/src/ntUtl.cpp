@@ -1,6 +1,6 @@
 #include "types.h"
-#include "pso/system/SharedMemory.h"
-#include "pso/ui/frontend/ResetConnectParam.h"
+#include <ntutl/SharedMemory.h>
+#include <ntutl/ResetConnectParam.h>
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
 #include <avetcp/eth.h>
 #include <stdio.h>
@@ -42,7 +42,7 @@ extern "C" {
 #pragma push
 #pragma force_active on
 static asm void pad_03_8042E9FC_text(void) {
-#include "orig_asm/pso/ui/frontend/ntUtl/pad_03_8042E9FC_text.inc"
+#include "orig_asm/ntUtl/pad_03_8042E9FC_text.inc"
 }
 #pragma pop
 #endif

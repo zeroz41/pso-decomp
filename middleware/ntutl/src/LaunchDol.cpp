@@ -1,6 +1,6 @@
 #include "types.h"
 #include <string.h>
-#include "pso/system/SharedMemory.h"
+#include <ntutl/SharedMemory.h>
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSError.h>
@@ -26,7 +26,7 @@ s32 shared_memory_ready;
 extern "C" {
 
 asm void LaunchDol(register LaunchDolContext *context) {
-#include "orig_asm/pso/system/LaunchDol/LaunchDol.inc"
+#include "orig_asm/LaunchDol/LaunchDol.inc"
 }
 
 }

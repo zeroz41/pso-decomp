@@ -1511,7 +1511,7 @@ pso/ui/frontend/TAdTitleGC.cpp
 pso/ui/frontend/TAdTrialAgreementGC.cpp
 pso/ui/TTitleMenu.cpp
 pso/ui/frontend/TAdTrialModemChkGC.cpp
-pso/ui/frontend/ntUtl.cpp
+ntUtl.cpp
 pso/ui/frontend/TAdVIConfigGC.cpp
 pso/ui/frontend/TAdVIConfigGC_DefaultChoice.cpp
 pso/ui/frontend/TAdWarningBaseGC.cpp
@@ -1655,7 +1655,7 @@ ChunkVertexColorCache.cpp
 SiPolling.cpp
 NetworkInfoEntry.cpp
 NetApi.c
-pso/system/LaunchDol.cpp
+LaunchDol.cpp
 si/SIBios.c
 si/SISamplingRate.c
 vi/vi.c

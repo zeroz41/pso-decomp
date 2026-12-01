@@ -10582,11 +10582,11 @@ mdm.c:
 	.sdata      start:0x805D4840 end:0x805D498C
 	.sbss       start:0x805D7C90 end:0x805D7CA8
 
-pso/system/LaunchDol.cpp:
+LaunchDol.cpp:
 	.text       start:0x8042E8C4 end:0x8042E9FC
 	.sbss       start:0x805D7CA8 end:0x805D7CB0
 
-pso/ui/frontend/ntUtl.cpp:
+ntUtl.cpp:
 	.text       start:0x8042E9FC end:0x8042F13C
 	.rodata     start:0x80480240 end:0x804805C8
 	.sbss       start:0x805D7CB0 end:0x805D7CCC

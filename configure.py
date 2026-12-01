@@ -308,6 +308,7 @@ cflags_pso = [
     "-i middleware/ntinf/include",
     "-i middleware/avetcp/include",
     "-i middleware/modem/include",
+    "-i middleware/ntutl/include",
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
