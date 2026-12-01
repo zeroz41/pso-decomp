@@ -3,7 +3,7 @@
  * this file's static buffers. */
 #include <avetcp/NetworkRuntimeSlots.h>
 #include <avetcp/NetworkTransport.h>
-#include "pso/network/ModemRuntime.h"
+#include <modem/ModemRuntime.h>
 #include "dolphin/os/OSThread.h"
 #include <avetcp/NetPppLink.h>
 #include <avetcp/NetStackTypes.h>

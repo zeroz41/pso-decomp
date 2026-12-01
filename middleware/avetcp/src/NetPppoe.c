@@ -1,6 +1,6 @@
 #include <avetcp/NetworkTransport.h>
 #include <avetcp/NetPppoe.h>
-#include "pso/network/ModemRuntime.h"
+#include <modem/ModemRuntime.h>
 #include <avetcp/NetworkMessageTransport.h>
 #include <avetcp/NetworkRuntime.h>
 #include "types.h"

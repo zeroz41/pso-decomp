@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "pso/network/ModemRuntime.h"
+#include <modem/ModemRuntime.h>
 
 #include "types.h"
 #include <stddef.h>

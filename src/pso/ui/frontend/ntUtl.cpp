@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <dolphin/exi.h>
 #include <string.h>
-#include "pso/network/ModemRuntime.h"
+#include <modem/ModemRuntime.h>
 #include "pso/system/ArrayCount.h"
 #include <dolphin/exi.h>
 

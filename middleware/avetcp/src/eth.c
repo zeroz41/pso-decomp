@@ -3,7 +3,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <avetcp/NetworkTransport.h>
 #include <avetcp/eth.h>
-#include "pso/network/ModemRuntime.h"
+#include <modem/ModemRuntime.h>
 #include <avetcp/NetworkMessageTransport.h>
 
 #include "types.h"

@@ -3,7 +3,7 @@
 #include <avetcp/NetworkRuntimeSlots.h>
 #include <avetcp/NetworkTransport.h>
 #include <avetcp/ModemSession.h>
-#include "pso/network/ModemRuntime.h"
+#include <modem/ModemRuntime.h>
 #include <avetcp/NetworkMessageTransport.h>
 
 #include "types.h"

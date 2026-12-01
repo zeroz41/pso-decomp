@@ -1155,7 +1155,7 @@ pso/effect/enemy/TeneFakeTecThunderEff.cpp
 pso/item/item_pmt.cpp
 pso/system/data/pso_const_ids4.cpp
 pso/system/data/pso_date.cpp
-pso/network/mdm.c
+mdm.c
 NetDhcp.c
 NetworkInfoCodec.cpp
 NetworkInfoLoader.cpp
