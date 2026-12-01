@@ -24,6 +24,7 @@ CHECKS = {
     "build": "Build + DOL SHA-1",
     "report_delta": "No regressions (`report_delta --check`)",
     "link_units": "Linked units still link",
+    "sym_sync": "`symbols.txt` follows the source",
 }
 METRICS = [
     ("metrics", "matched_data", "Matched data (bytes)"),

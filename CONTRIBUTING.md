@@ -53,6 +53,9 @@ It must end in `PASS`. It runs these checks, which you can also run one at a tim
 - `python tools/link_units.py check` checks that every unit in `linked_units.txt` still links from source. objdiff
   can score a unit 100% while its object won't link. One example is a constant or string turned into a literal
   that `symbols.txt` still exports as a global.
+- `python tools/sym_sync.py` checks that `symbols.txt` names and sizes each data object the way the source does,
+  and that every `force_active` entry in `config.yml` still names a symbol. After you rename a table, split one
+  into several or rename a function, run `python tools/sym_sync.py --write`.
 
 When `link_units.py` reports a problem, run `python tools/link_units.py scan`. It writes every reason for each unit
 to `config/GPOE8P/psov3/linked_units_blocked.json`:
