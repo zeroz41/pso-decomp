@@ -10,7 +10,7 @@ struct WordSelectMessage {
     s16 type;
     s16 ids[8];
     s32 numeric_parameter;
-    s32 unknown_a4;
+    s32 reserved; // zeroed by init, copied and byte-swapped, never read
 
     void init();
     void reset_numeric_parameter();

@@ -2646,7 +2646,7 @@ void WordSelectMessage::bswap() {
         bswap_16((u16 *)&ids[i]);
     }
     bswap_32((u32 *)&numeric_parameter);
-    bswap_32((u32 *)&unknown_a4);
+    bswap_32((u32 *)&reserved);
 }
 
 void WordSelectMessage::reset_numeric_parameter() { numeric_parameter = 0; }
@@ -2679,6 +2679,6 @@ void WordSelectMessage::init() {
         ids[i] = -1;
     }
     numeric_parameter = 0;
-    unknown_a4 = 0;
+    reserved = 0;
 }
 
