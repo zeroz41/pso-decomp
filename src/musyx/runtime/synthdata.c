@@ -779,7 +779,7 @@ void dataInit(u32 smpBase, u32 smpLength) {
     dataLayerNum = 0;
     dataFXGroupNum = 0;
     dataMacTotal = 0;
-    for (i = 0; i < 0x200; i++) {
+    for (i = 0; i < 512; i++) {
         dataMacMainTab[i].num = 0;
         dataMacMainTab[i].subTabIndex = 0;
     }
