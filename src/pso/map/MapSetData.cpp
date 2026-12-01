@@ -919,7 +919,7 @@ void clear_map_set_data(void) {
     map_object_id_counter = 0;
     map_set_enemy_id_counter = 0;
     map_set_file_buffer_size = 0;
-    const char *name = (const char *)get_player_name_copy_buffer();
+    const char *name = get_player_name_copy_buffer();
     if (strncmp(name, "SET", 16) == 0) {
         copy_name("..");
     }

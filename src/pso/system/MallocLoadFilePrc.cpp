@@ -61,8 +61,8 @@ extern "C" {
 const char *disc_read_filename = empty_string;
 }
 
-s32 *get_player_name_copy_buffer(void) {
-    return (s32 *)player_name_copy_buffer;
+const char *get_player_name_copy_buffer(void) {
+    return player_name_copy_buffer;
 }
 void copy_name(char *name) {
     strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));

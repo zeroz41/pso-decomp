@@ -722,7 +722,7 @@ void TScene::free_scene_resources() {
     }
     scene_collision_data = NULL;
     scene_material_root = NULL;
-    if (strncmp((const char *)get_player_name_copy_buffer(), current_floor_name, 16) == 0) {
+    if (strncmp(get_player_name_copy_buffer(), current_floor_name, 16) == 0) {
         copy_name("..");
     }
 }
