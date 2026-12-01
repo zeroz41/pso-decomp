@@ -7707,8 +7707,6 @@ force_active:
   - fly_nest_vertex_list
   - wolf_param_table
   - bm5_wolf_zero_vector
-  - bm5_wolf_pack_member_list_dtor_chain
-  - bm5_wolf_instance_list_dtor_chain
   - player_render_texlist
   - gibon_stat_handle_a_table
   - gibon_stat_handle_b_table
@@ -13193,7 +13191,6 @@ force_active:
   - refresh_submenu__15TWindowMainMenuFP20TWindowMainMenuEntry
   - refresh_target_marker__11TMainCursorFv
   - refresh_target_periodically__13TBoss5GryphonFv
-  - __sinit_TObjEneBm5Wolf_cpp__Fv
   - register_in_world__5TItemFl
   - register_photon_blasts__8TItemMagFv
   - release__11TOVS2Wall01Fv

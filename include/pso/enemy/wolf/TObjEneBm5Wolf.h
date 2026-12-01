@@ -37,15 +37,6 @@ struct TObjEneBm5WolfList {
     void remove(TObjEneBm5WolfNode *node);
 };
 
-#ifdef __MWERKS__
-// The list's constructor and destructor by symbol, for CodeWarrior's hand-written static initializer that builds
-// and registers the global lists (C++ cannot take a constructor's or destructor's address).
-extern "C" {
-TObjEneBm5WolfList *__ct__18TObjEneBm5WolfListFv(void *object);
-void __dt__18TObjEneBm5WolfListFv(void *object, s16 flags);
-}
-#endif
-
 struct TObjEneBm5Wolf : public TObjEneDD_ST {
     TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5Wolf();
@@ -126,7 +117,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void anchor_state(s32 event);
     void remove_from_instance_list();
     void add_to_instance_list();
-    s32 get_group_id();
+    s32 get_group_id() { return this->group_id; }
     // &spawn_position: the pack leader's, copied into each member's group_anchor.
     Vec *get_spawn_position();
     static TObjEneBm5Wolf *find_pack_leader(s32 id);

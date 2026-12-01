@@ -1,3 +1,4 @@
+#define TOBJENEBM5WOLF_CPP
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -16,6 +17,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
+#include "pso/enemy/wolf/TObjEneBm5WolfHelpers.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/math/MatrixTransforms.h"
 #include "pso/math/AngleLookup.h"
@@ -121,36 +123,8 @@ extern "C" {
 Vec bm5_wolf_zero_vector;  // zeroed by the resource loader, never read
 }
 
-// On CodeWarrior the hand-written __sinit below constructs the lists and registers their destructors.
-#pragma suppress_init_code on
-#pragma no_static_dtors on
-__declspec(section ".data") DestructorChain bm5_wolf_pack_member_list_dtor_chain;
 __declspec(section ".data") TObjEneBm5WolfList bm5_wolf_pack_member_list;
-__declspec(section ".data") DestructorChain bm5_wolf_instance_list_dtor_chain;
 __declspec(section ".data") TObjEneBm5WolfList bm5_wolf_instance_list;
-#pragma no_static_dtors reset
-#pragma suppress_init_code reset
-
-#ifdef __MWERKS__
-void __sinit_TObjEneBm5Wolf_cpp();
-__declspec(section ".ctors") static void *const bm5_wolf_global_initializer = (void *)__sinit_TObjEneBm5Wolf_cpp;
-#endif
-
-s32 TObjEneBm5Wolf::get_group_id() { return this->group_id; }
-
-s32 actor_rand_int(TObjChara *actor, s32 range) {
-    return (s32) ((f32) range * actor->random_ratio());
-}
-
-// CodeWarrior: the original's static initializer precedes this file's inline copies, so it is spelled out.
-#ifdef __MWERKS__
-void __sinit_TObjEneBm5Wolf_cpp() {
-    __register_global_object(__ct__18TObjEneBm5WolfListFv(&bm5_wolf_pack_member_list), __dt__18TObjEneBm5WolfListFv,
-        &bm5_wolf_pack_member_list_dtor_chain);
-    __register_global_object(__ct__18TObjEneBm5WolfListFv(&bm5_wolf_instance_list), __dt__18TObjEneBm5WolfListFv,
-        &bm5_wolf_instance_list_dtor_chain);
-}
-#endif
 
 TObjEneBm5WolfNode::TObjEneBm5WolfNode() {
     prev = NULL;
