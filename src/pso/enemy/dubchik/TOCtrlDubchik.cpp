@@ -1,4 +1,5 @@
 #include "pso/system/BmlResource.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
@@ -88,7 +89,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     hp = 300;
     hpmax = 300;
     view_range = 400.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     hover_height = 60.0f;
     bob_phase = 0;
     part_spread = 0.0f;

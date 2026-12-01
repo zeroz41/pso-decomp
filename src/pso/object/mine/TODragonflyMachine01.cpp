@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/enemy/berura/ChunkModelNodeCallback.h"
 #include "pso/object/mine/TODragonflyMachine01.h"
 #include "pso/system/BmlResource.h"
@@ -181,7 +182,7 @@ TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.0f;
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include <stdlib.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -76,7 +77,7 @@ TORevlightCave01::TORevlightCave01(TObject *parent, ObjectSetData *set_data) : T
     animation_step = 0.8f;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     spin_angle = 0;
     spin_speed = (s32)(DEGREES_TO_ANGLE * scale.x);
 }

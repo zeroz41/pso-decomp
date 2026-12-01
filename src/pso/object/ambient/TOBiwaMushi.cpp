@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/system/scene/TSceneMaterial.h"
 #include "types.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -48,7 +49,7 @@ TOMekaFish00::TOMekaFish00(ObjectSetData *set_data) {
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.1f;
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
@@ -84,7 +85,7 @@ TOMekaFish01::TOMekaFish01(ObjectSetData *set_data) {
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.1f;
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
@@ -120,7 +121,7 @@ TOBiwaMushi::TOBiwaMushi(ObjectSetData *set_data) {
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.1f;
     view_range = 500.0f;
-    model_radius = model->chunk_model->r;
+    model_radius = static_cast<SceneModel *>(model->model)->center[0];
     object_state = 0;
     bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
