@@ -2824,7 +2824,7 @@ void PlayerTelepipe::bswap() {
     bswap_32((u32 *)&state.pos.y);
     bswap_32((u32 *)&state.pos.z);
     bswap_32(&state.angle_y);
-    bswap_32((u32 *)&flags.bits);
+    bswap_32((u32 *)&travel_owner.bits);
 }
 
 void PlayerPkState::bswap() {
