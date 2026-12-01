@@ -175,7 +175,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     } else if (1.0f < jumpChance) {
         jumpChance = 1.0f;
     }
-    clamp_stat_354();
+    set_appearance_from_param();
     select_rare_variant();
     subtype = 1;
     action_table = moja_motion_actions;
@@ -1381,7 +1381,7 @@ void TObjEneMoja::select_rare_variant() {
     }
 }
 
-void TObjEneMoja::clamp_stat_354() {
+void TObjEneMoja::set_appearance_from_param() {
     f32 lo = 0.0f;
     if (parameters[0] < lo) {
         parameters[0] = lo;

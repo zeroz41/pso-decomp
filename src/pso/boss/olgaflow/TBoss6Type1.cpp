@@ -292,7 +292,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     cenbtm_count = 0;
     hit_flash = 0.0f;
     hp_ratio = 1.0f;
-    reset_fields_4e0();
+    reset_timer();
     reset_param();
     reset_sway();
     frame_counter = 0;
@@ -1385,7 +1385,7 @@ void TBoss6Type1::spawn_grav_ball() {
 void TBoss6Type1::spawn_mines() {
     s32 seed = random_factor;
     TBoss6MineSetData set;
-    reset_fields_4e0();
+    reset_timer();
     copy_set_entry(&set.placement, plot_falz->get_set_entry());
     set.owner = this;
     VecCopy(&set.origin, &node_points[0]);
@@ -1628,7 +1628,7 @@ s32 TBoss6Type1::has_enough_free_child_ids() {
     return this->plot_falz->count_free_child_ids() > 32;
 }
 
-void TBoss6Type1::reset_fields_4e0() { this->timer_limit = 0; this->timer_elapsed = 0; }
+void TBoss6Type1::reset_timer() { this->timer_limit = 0; this->timer_elapsed = 0; }
 
 void TBoss6Type1::tick_timer() {
     if (timer_limit <= 0 || timer_elapsed < 0) return;

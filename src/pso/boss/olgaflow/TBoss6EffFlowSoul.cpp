@@ -31,7 +31,7 @@ void TBoss6EffFlowSoul::run_task() {
         return;
     }
     if (player == NO_ENTITY_ID) {
-        owner->copy_pos_620(&target);
+        owner->get_flow_soul_origin(&target);
     } else {
         p = get_player_by_client_id(player);
         if (p != NULL && TBoss6PlotFalz::is_in_olga_flow_area(p)) {

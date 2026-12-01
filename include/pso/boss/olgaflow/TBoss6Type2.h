@@ -207,7 +207,7 @@ struct TBoss6Type2 : public TObjEnemy
     void spawn_particle_slot(s32 slot);
     void update_part_positions();
     void update_footstep_effects();
-    void set_fields_554();
+    void set_feet_grounded();
     void restore_effect_values();
     void sum_offsets();
     void init_collected_entries();
@@ -253,7 +253,8 @@ struct TBoss6Type2 : public TObjEnemy
     void update_motion_tracks();
     void init_motion_entries();
     void set_action_state(s32 action);
-    void copy_pos_620(Vec *out);
+    // Node 11: where create_flow_soul spawns the flow souls and where they drift back to without a player.
+    void get_flow_soul_origin(Vec *out);
     void get_push_points(Vec *first, Vec *second);
     void copy_pos_59c(Vec *out);
     void apply_damage(s32 diff);

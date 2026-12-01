@@ -82,7 +82,7 @@ void TObjCollidable::set_shadow_flag() { this->m_flags |= 0x400; }
 
 void TObjCollidable::clear_shadow_flag() { this->m_flags &= 0xfffffbff; }
 
-int TObjEnemy::apply_player_54a00() { return unregister_object_by_id(); }
+int TObjEnemy::unregister_object() { return unregister_object_by_id(); }
 
 s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
     if (index > ENEMY_STATE_RECORD_COUNT - 1) {
@@ -116,7 +116,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
 
 TObjEnemy::~TObjEnemy() {
     u16 entity_id;
-    this->apply_player_54a00();
+    this->unregister_object();
     if (this->set_entry != NULL) {
         entity_id = this->entity_id;
         if ((entity_id >= 0x1000U) && (entity_id < 0x4000U)) {

@@ -156,7 +156,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void request_jittered_camera(const Vec *eye, const Vec *target, u16 client_id);
     void request_default_jittered_camera();
     s32 is_timer_expired();
-    void reset_fields_4e0();
+    void reset_timer();
     s32 has_enough_free_child_ids();
     int is_delta_threshold_reached();
     s32 is_scream_threshold_reached();
