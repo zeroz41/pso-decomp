@@ -569,8 +569,8 @@ void TObjPlayer::enter_off_floor_state() {
 }
 
 
-void handle_6x57(G_Unknown_6x57 *command) {
-    G_Unknown_6x57 m;
+void handle_6x57(G_EnterOffFloorState_6x57 *command) {
+    G_EnterOffFloorState_6x57 m;
     TObjPlayer *p;
 
     m.init();
@@ -585,7 +585,7 @@ void handle_6x57(G_Unknown_6x57 *command) {
 }
 
 void TObjPlayer::send_6x57() {
-    G_Unknown_6x57 pkt;
+    G_EnterOffFloorState_6x57 pkt;
 
     if ((this == NULL) || !obj_isState2_324()) {
         pkt.init();
@@ -954,8 +954,8 @@ void TObjPlayer::enter_freeze_action() {
     }
     this->set_action_state(19, (s16)get_no_action());
 }
-void handle_6x53(G_Unknown_6x53 *command) {
-    G_Unknown_6x53 m;
+void handle_6x53(G_EnterFreezeState_6x53 *command) {
+    G_EnterFreezeState_6x53 m;
     TObjPlayer *p;
 
     m.init();
@@ -970,13 +970,13 @@ void handle_6x53(G_Unknown_6x53 *command) {
 }
 extern "C" {
 
-G_Unknown_6x53 &G_Unknown_6x53::operator=(const G_Unknown_6x53 &src) {
+G_EnterFreezeState_6x53 &G_EnterFreezeState_6x53::operator=(const G_EnterFreezeState_6x53 &src) {
     copy_subcommand_header(this, &src);
     return *this;
 }
 
 void TObjPlayer::send_name_and_state() {
-    G_Unknown_6x53 a;
+    G_EnterFreezeState_6x53 a;
     G_ChangePlayerHP_6x2F b;
     if (!this->is_frozen()) {
         init_stick_escape_detector(&stick_escape_detector, pad_binding.get_controller());
@@ -4675,17 +4675,17 @@ void G_LobbyAnimation_6x58::send() {
 
 void G_LobbyAnimation_6x58::set_keyboard() { flags |= 1; }
 
-G_Unknown_6x57 &G_Unknown_6x57::operator=(const G_Unknown_6x57 &src) {
+G_EnterOffFloorState_6x57 &G_EnterOffFloorState_6x57::operator=(const G_EnterOffFloorState_6x57 &src) {
     copy_subcommand_header(this, &src);
     return *this;
 }
 
-void G_Unknown_6x57::init() {
+void G_EnterOffFloorState_6x57::init() {
     header.subcommand = 0x57;
     header.size = 1;
 }
 
-void G_Unknown_6x57::send() {
+void G_EnterOffFloorState_6x57::send() {
     bswap_g_client_id_header(&header);
     send_subcommand(this);
 }
@@ -4748,12 +4748,12 @@ void G_IntraMapWarp_6x55::init() {
     header.size = 8;
 }
 
-void G_Unknown_6x53::init() {
+void G_EnterFreezeState_6x53::init() {
     header.subcommand = 0x53;
     header.size = 1;
 }
 
-void G_Unknown_6x53::send() {
+void G_EnterFreezeState_6x53::send() {
     bswap_g_client_id_header(&header);
     send_subcommand(this);
 }

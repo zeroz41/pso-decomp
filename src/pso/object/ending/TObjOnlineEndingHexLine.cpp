@@ -73,7 +73,7 @@ TObjOnlineEndingHexMove::TObjOnlineEndingHexMove(TObject *parent) : TObject(pare
 TObjOnlineEndingHexMove::~TObjOnlineEndingHexMove() {}
 
 void TObjOnlineEndingHexMove::run_task() {
-    G_Unknown_6x92 pkt;
+    G_SetEndingHexLineParam_6x92 pkt;
     ControllerInputContext *pad;
     f32 v;
     f32 step;
@@ -238,12 +238,12 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
 #pragma pop
 
 void handle_6x92(u8 *packet) {
-    G_Unknown_6x92 *cmd;
+    G_SetEndingHexLineParam_6x92 *cmd;
     f32 v;
     f32 d;
     s32 idx;
 
-    cmd = reinterpret_cast<G_Unknown_6x92 *>(packet);
+    cmd = reinterpret_cast<G_SetEndingHexLineParam_6x92 *>(packet);
     TAdGameStartGC::bswap_6x92(cmd);
     idx = static_cast<s32>(cmd->client_id);
     v = cmd->value;

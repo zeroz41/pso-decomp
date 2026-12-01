@@ -1670,31 +1670,32 @@ struct G_Unknown_6x36 {
  struct G_ParameterHeader header;
 };
 
-// 6x53: Runs action phase 0x13 on a player in the tl_03 state. Sent by
-// TObjPlayer::send_name_and_state; received by handle_6x53. Size checked: G_Unknown_6x53::init
-// sets the header size to 1 word.
-struct G_Unknown_6x53 {
+// 6x53: Puts a player into the freeze state (action state 19) on the other clients. Sent by
+// TObjPlayer::send_name_and_state; handle_6x53 enters the state if the player is in the tl_03 state.
+// Size checked: G_EnterFreezeState_6x53::init sets the header size to 1 word.
+struct G_EnterFreezeState_6x53 {
  struct G_ClientIDHeader header;
  void init();
  void send();
- G_Unknown_6x53 &operator=(const G_Unknown_6x53 &src);
+ G_EnterFreezeState_6x53 &operator=(const G_EnterFreezeState_6x53 &src);
 };
-LAYOUT_ASSERT(G_Unknown_6x53Size, sizeof(G_Unknown_6x53) == 0x4);
+LAYOUT_ASSERT(G_EnterFreezeState_6x53Size, sizeof(G_EnterFreezeState_6x53) == 0x4);
 
 // 6x54: Ignored: handle_6x54 is empty. Layout from newserv, not used by our code yet.
 struct G_Unknown_6x54 {
  struct G_ClientIDHeader header;
 };
 
-// 6x57: Runs action phase 0x16 on a player. Sent by TObjPlayer::send_6x57; received by
-// handle_6x57. Size checked: G_Unknown_6x57::init sets the header size to 1 word.
-struct G_Unknown_6x57 {
+// 6x57: Puts a player into the off-floor state (action state 22) on the other clients. Sent by
+// TObjPlayer::send_6x57; received by handle_6x57. Size checked: G_EnterOffFloorState_6x57::init
+// sets the header size to 1 word.
+struct G_EnterOffFloorState_6x57 {
  struct G_ClientIDHeader header;
  void init();
  void send();
- G_Unknown_6x57 &operator=(const G_Unknown_6x57 &src);
+ G_EnterOffFloorState_6x57 &operator=(const G_EnterOffFloorState_6x57 &src);
 };
-LAYOUT_ASSERT(G_Unknown_6x57Size, sizeof(G_Unknown_6x57) == 0x4);
+LAYOUT_ASSERT(G_EnterOffFloorState_6x57Size, sizeof(G_EnterOffFloorState_6x57) == 0x4);
 
 // 6x78: Toggles the TObjHashi entry of a client. Received by handle_6x78. Used by our code; size
 // not checked against a sender yet. The header is byte-swapped as a G_ClientIDHeader.
@@ -1709,12 +1710,12 @@ struct G_Unknown_6x78 {
 // 6x92: Sets one parameter of the online ending hex lines; the client id modulo 4 picks which.
 // Sent by TObjOnlineEndingHexMove::run_task and TAdGameStartGC::init_6x92; received by
 // handle_6x92. Size checked: TAdGameStartGC::init_6x92 sets the header size to 3 words.
-struct G_Unknown_6x92 {
+struct G_SetEndingHexLineParam_6x92 {
  struct G_UnusedHeader header;
  u32 client_id;
  f32 value;
 };
-LAYOUT_ASSERT(G_Unknown_6x92Size, sizeof(G_Unknown_6x92) == 0xC);
+LAYOUT_ASSERT(G_SetEndingHexLineParam_6x92Size, sizeof(G_SetEndingHexLineParam_6x92) == 0xC);
 
 // 6x91: The state of an attackable wall or object. Sent by TOAttackableCol::send_state_change and
 // init_6x91_subcommand; received by handle_6x91_update_attackable_col_state. Size checked:
