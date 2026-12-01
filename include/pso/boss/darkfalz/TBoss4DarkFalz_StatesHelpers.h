@@ -1,13 +1,18 @@
+#ifndef PSO_BOSS_DARKFALZ_TBOSS4DARKFALZ_STATESHELPERS_H
+#define PSO_BOSS_DARKFALZ_TBOSS4DARKFALZ_STATESHELPERS_H
+
+#ifndef TBOSS4DARKFALZ_STATES_CPP
+#error "TBoss4DarkFalz_StatesHelpers.h holds definitions of TBoss4DarkFalz_States.cpp; include it only there"
+#endif
+
 #include "types.h"
-#include "pso/boss/darkfalz/TBoss4Type3.h"
-#include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
+#include "pso/boss/darkfalz/TBoss4Type2.h"
+#include "pso/boss/darkfalz/TBoss4Type3.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
 
-/* Own TU: these four follow __sinit_TBoss4DarkFalz_States_cpp in .text, and CodeWarrior emits a
- * TU's static initializer after every function of that TU (weak inline copies follow their first
- * caller under -inline off and -inline off,deferred alike). */
-
+// Accessors of Dark Falz and its forms, defined here and compiled only by TBoss4DarkFalz_States.cpp, which
+// includes this before its last function.
 
 void TBoss4Type3::get_defeat_params(u16 *a, u16 *b, u16 *out) {
     s32 i;
@@ -32,3 +37,5 @@ s32 TBoss4DarkFalz::get_live_minion_count() {
 }
 
 void TObjDFUsoTower::set_fade_state(s32 state) { fade_state = state; }
+
+#endif

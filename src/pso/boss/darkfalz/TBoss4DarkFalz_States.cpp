@@ -1,3 +1,4 @@
+#define TBOSS4DARKFALZ_STATES_CPP
 #include "pso/camera/CameraHelpers.h"
 #include "pso/system/vector.h"
 #include "pso/network/protocol/protocol_types.h"
@@ -486,6 +487,8 @@ void TBoss4DarkFalz::check_players_near_center() {
     }
 }
 
+#include "pso/boss/darkfalz/TBoss4DarkFalz_StatesHelpers.h"
+
 void TBoss4DarkFalz::update_leader_editor() { if (!check_demo_mode()) { change_state(1); } }
 
 
@@ -514,5 +517,3 @@ extern "C" {
 Vec dark_falz_demo1_position = {0.0f, 0.0f, 0.0f};
 Vec dark_falz_demo5_position = {0.0f, 0.0f, 0.0f};
 }
-
-
