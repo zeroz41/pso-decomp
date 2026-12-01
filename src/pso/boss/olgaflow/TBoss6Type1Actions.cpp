@@ -79,7 +79,7 @@ void TBoss6Type1::update_attack_countdown() {
     if (action_timer == motion_frame) {
         set_motion_set(6);
     } else if (action_timer == attack_frame) {
-        attack_mode = 1;
+        is_upside_down = 1;
     }
     if (--action_timer < 0) {
         latch_hp();
@@ -175,7 +175,7 @@ void TBoss6Type1::update_attack_timer() {
     if (action_timer == motion_frame) {
         set_motion_set(6);
     } else if (action_timer == attack_frame) {
-        attack_mode = 0;
+        is_upside_down = 0;
     }
     if (--action_timer < 0) {
         set_action_state(35);
@@ -197,7 +197,7 @@ void TBoss6Type1::tick_attack_sequence() {
     if (action_timer == 35) {
         set_motion_set(6);
     } else if (action_timer == 25) {
-        attack_mode = 1;
+        is_upside_down = 1;
     }
     if (--action_timer < 0) {
         latch_hp();
@@ -304,7 +304,7 @@ void TBoss6Type1::update_down_centop() {
 
     interpolate_pos_to_target(action_timer, action_duration);
     if ((s32)action_timer == (s32)((f32)action_duration - 10.0f)) {
-        attack_mode = 0;
+        is_upside_down = 0;
     }
     height = position.y;
     if ((height <= 230.0f) && (height > 228.0f)) {

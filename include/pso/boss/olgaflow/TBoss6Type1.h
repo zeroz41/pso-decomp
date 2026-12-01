@@ -98,7 +98,7 @@ struct TBoss6Type1 : public TObjEnemy {
     u8 pad_41D[0x3];
     Boss6Point target_position;  // OlgaFlowActionMsg's decoded target
     Boss6Point pad_42C;  // set to boss6_type1_origin by the constructor
-    s32 attack_mode;   // OlgaFlowActionMsg::attack_mode
+    s32 is_upside_down;   // 1: the body is pitched 180 degrees (OlgaFlowActionMsg::is_upside_down)
     Boss6Type1MotionState motion_state;
     s32 beam_damage;   // base damage of update_beam_attack's hit
     s32 sweep_damage;  // base damage of the swept-arm hit test

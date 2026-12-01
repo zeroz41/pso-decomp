@@ -94,9 +94,9 @@ struct TBoss6Mag : public TObjEnemy {
     void update_rotation_ramp();
     void init_with_global_table();
     void spawn_mag_mines();
-    void set_path_points(Vec *points, s32 count);
-    static void set_path_points_by_index(s32 index, Vec *points, s32 count);
-    void spawn_falling_rocks();
+    void set_mine_targets(Vec *points, s32 count);
+    static void set_mine_targets_by_index(s32 index, Vec *points, s32 count);
+    void send_mine_targets();
     void revive();
     void apply_random_drift();
     void turn_toward_target();

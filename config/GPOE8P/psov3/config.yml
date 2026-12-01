@@ -7278,7 +7278,7 @@ force_active:
   - dolmolm_radians_to_angle
   - boss6_mag_capture_nodes
   - boss6_mag_initial_target
-  - boss6_mag_rock_spread_angles
+  - boss6_mag_mine_spread_angles
   - boss6_mag_zero_ramp
   - boss6_type1_appear_origin
   - boss6_type1_appear_camera_angles
@@ -14641,7 +14641,7 @@ force_active:
   - set_tint_color__9TParticleFP8NJS_ARGB
   - set_password__17TAdEnterPPPPassGCFPCc
   - set_password__18TAdEnterPasswordGCFPCc
-  - set_path_points__9TBoss6MagFP3Vecl
+  - set_mine_targets__9TBoss6MagFP3Vecl
   - set_percentage_rows__15TWindowHelpItemFP15WeaponAttributeM22HelpItemStatCompareRowFPCvPvl_v
   - act_put_mine__11TBoss6Type1Fv
   - set_phase_90__11TBoss6Type1Fv
@@ -15041,7 +15041,7 @@ force_active:
   - spawn_debris__22TOWreckAncientBrakableFv
   - spawn_decorations_in_range__FP11TSetManager
   - spawn_effects__19TBoss3VoloptMonitorFv
-  - spawn_falling_rocks__9TBoss6MagFv
+  - send_mine_targets__9TBoss6MagFv
   - spawn_faust_explosion__FP11TItemWeaponRC3Vec
   - spawn_faust_hit_explosion__FlP12ActorBodyHitP3Vec
   - spawn_faust_wall_explosion__FlPC3VecP3Vec

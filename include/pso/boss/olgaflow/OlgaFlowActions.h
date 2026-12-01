@@ -47,7 +47,7 @@ struct Boss6Type2FlowAction {
 struct OlgaFlowActionMsg {
     G_ClientIDHeader header;
     Boss6FlowAction flow;
-    s8 attack_mode;
+    s8 is_upside_down;
     s8 target_mode;
     u8 random_factor;
     u8 reserved_0b[9];
@@ -80,7 +80,7 @@ struct OlgaFlowType2ActionMsg {
 
 LAYOUT_ASSERT(OlgaFlowActionMsg_size, sizeof(OlgaFlowActionMsg) == 0x14);
 LAYOUT_ASSERT(OlgaFlowActionMsg_flow_offset, offsetof(OlgaFlowActionMsg, flow) == 4);
-LAYOUT_ASSERT(OlgaFlowActionMsg_sync_offset, offsetof(OlgaFlowActionMsg, attack_mode) == 8);
+LAYOUT_ASSERT(OlgaFlowActionMsg_sync_offset, offsetof(OlgaFlowActionMsg, is_upside_down) == 8);
 LAYOUT_ASSERT(OlgaFlowType2ActionMsg_size, sizeof(OlgaFlowType2ActionMsg) == 0x14);
 LAYOUT_ASSERT(OlgaFlowType2ActionMsg_action_offset, offsetof(OlgaFlowType2ActionMsg, flow) == 4);
 LAYOUT_ASSERT(OlgaFlowType2ActionMsg_sync_offset, offsetof(OlgaFlowType2ActionMsg, random_factor) == 8);
