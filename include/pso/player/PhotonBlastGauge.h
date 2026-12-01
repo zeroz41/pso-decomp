@@ -23,7 +23,7 @@ struct PhotonBlastTarget {
 
 void copy_tech_params(PhotonBlastTarget *dst, PhotonBlastTarget *src);
 
-// The photon blast donation state at PhotonBlastGauge + 0x4C. draw_party_label
+// The photon blast donation state at PhotonBlastGauge + 0x4C. donate_to_photon_blast
 // (the 6x38 donate path) sets state to 8 and adds one to count; is_ready needs
 // count below 3.
 struct PhotonBlastDonation {
@@ -69,7 +69,7 @@ struct PhotonBlastGauge {
     void send_6x39_photon_blast_ready();
     s32 is_ready();
     void reset_targets();
-    void draw_party_label(TObjChara *target, u16 effect);
+    void donate_to_photon_blast(TObjChara *donor, u16 target_id);
     s32 subtract_photon_blast_charge(f32 amount);
     void add_photon_blast_charge(f32 amount);
     void send_photon_blast_ready();

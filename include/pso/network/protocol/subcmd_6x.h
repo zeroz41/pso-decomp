@@ -442,7 +442,7 @@ struct G_DisableStealthSuitEffect_6x7B {
 LAYOUT_ASSERT(G_DisableStealthSuitEffect_6x7BSize, sizeof(G_DisableStealthSuitEffect_6x7B) == 0x4);
 
 // 6x38: A player donates to another player's photon blast gauge. Sent by
-// PhotonBlastGauge::draw_party_label; received by handle_6x38_donate_to_photon_blast. Size
+// PhotonBlastGauge::donate_to_photon_blast; received by handle_6x38_donate_to_photon_blast. Size
 // checked: G_DonateToPhotonBlast_6x38::init_subcommand_6x38 sets the header size to 2 words.
 struct G_DonateToPhotonBlast_6x38 {
  struct G_ClientIDHeader header;

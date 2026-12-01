@@ -154,18 +154,18 @@ void handle_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *src) {
     }
 }
 
-void PhotonBlastGauge::draw_party_label(TObjChara *target, u16 effect) {
+void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
     G_DonateToPhotonBlast_6x38 pkt;
 
     set_donated();
     subtract_photon_blast_charge(10.0f);
     donation.set_target_index(8);
     donation.add_count(1);
-    TWindowCtrl::create_party_effect(target->get_entity_id(), effect);
-    if ((target == NULL) || !target->obj_isState2_324()) {
+    TWindowCtrl::create_party_effect(donor->get_entity_id(), target_id);
+    if ((donor == NULL) || !donor->obj_isState2_324()) {
         pkt.init_subcommand_6x38();
-        pkt.header.client_id = target->get_entity_id();
-        pkt.target_client_id = effect;
+        pkt.header.client_id = donor->get_entity_id();
+        pkt.target_client_id = target_id;
         pkt.send_state();
     }
 }

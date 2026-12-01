@@ -3992,7 +3992,7 @@ void TObjPlayer::update_target() {
     }
     this->photon_blast_gauge.decrement_donation_state();
     if (this->can_use_action()) {
-        this->photon_blast_gauge.draw_party_label(this, current_target_id);
+        this->photon_blast_gauge.donate_to_photon_blast(this, current_target_id);
     }
 }
 
