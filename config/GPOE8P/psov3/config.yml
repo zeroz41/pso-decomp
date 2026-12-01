@@ -2770,7 +2770,6 @@ force_active:
   - __restore_gpr
   - __save_fpr
   - __save_gpr
-  - __sinit_TItem_cpp__Fv
   - __start
   - __str2dec
   - __timesdec
