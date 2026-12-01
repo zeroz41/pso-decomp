@@ -1,4 +1,5 @@
 #include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
+#include "pso/enemy/BattleParameters.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/render/GinjaMaterialState.h"
 #include "types.h"
@@ -36,8 +37,8 @@ struct NJS_OBJECT;
 extern const f32 re2_flower_node_point0_y;
 extern const f32 re2_flower_node_point1_y;
 extern const f32 re2_flower_draw_scale;
-
-extern f32 *const re2_flower_movement_params;
+// The flower's movement parameters (TObjEneRe2Flower.cpp); its draw functions never reassign the pointer.
+extern BattleMovementParams *const re2_flower_movement_params;
 
 void TObjEneRe2Flower::render_demo() {
     uaddr save8;
@@ -215,7 +216,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
             spawn_particle_effect_with_flags(&v, 211, 0x40);
             {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
-                prm.contact.recoil = prm.attack.power = *re2_flower_movement_params;
+                prm.contact.recoil = prm.attack.power = re2_flower_movement_params->values.floats[0];
                 if (is_tower_variant()) {
                     setup_attack_at_owner(this, &prm);
                 } else {
