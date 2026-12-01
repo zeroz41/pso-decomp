@@ -1780,7 +1780,7 @@ s32 TObjEneMe3SinowZoa::render_model_if_visible() {
 }
 
 void TObjEneMe3SinowZoa::render_demo() {
-    uaddr save[3];
+    GinjaTextureState *save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;
@@ -1813,10 +1813,10 @@ void TObjEneMe3SinowZoa::render_demo() {
             NJS_TEXNAME *parts = texlist->textures;
             s32 i;
             for (i = 0; i < 3; i++) {
-                save[i] = parts[i].texaddr;
+                save[i] = parts[i].texture;
             }
             for (i = 0; i < 3; i++) {
-                parts[i].texaddr = parts[i + 3].texaddr;
+                parts[i].texture = parts[i + 3].texture;
             }
         }
         push_matrix();
@@ -1860,7 +1860,7 @@ void TObjEneMe3SinowZoa::render_demo() {
             s32 i;
             NJS_TEXNAME *parts = texlist->textures;
             for (i = 0; i < 3; i++) {
-                parts[i].texaddr = save[i];
+                parts[i].texture = save[i];
             }
         }
         end_effect_render();

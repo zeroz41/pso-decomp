@@ -373,7 +373,7 @@ void TObjEneGyaranzo::render() {
     RenderFadeState *fade;
     s32 draw_shadow;
     if (!(actorFlags & 0x02000000)) {
-        saddr camera = 0;
+        s32 camera = 0;
         if (is_split_screen()) {
             camera = TCameraCtrl::get_camera_mode();
         }

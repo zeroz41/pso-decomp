@@ -90,7 +90,7 @@ BmlResource *dell_biter_shared_model_resource;
 s32 dell_biter_demo_script_step;
 s32 dell_biter_demo_rotate_x_angle;
 Vec *dell_biter_demo_script_cursor;
-saddr dell_biter_scrolling_uv_polygon_list;
+s16 *dell_biter_scrolling_uv_polygon_list;
 s32 dell_biter_last_uv_scroll_tick;
 
 Vec dellbiter_demo_camera_vec;
@@ -169,7 +169,7 @@ void TObjEneDellBiter::load_resources() {
     {
         BmlResource *resource = dell_biter_shared_model_resource;
         NJS_OBJECT *object = resource->models->model;
-        dell_biter_scrolling_uv_polygon_list = (saddr)object->child->chunk_model->polygon_list;
+        dell_biter_scrolling_uv_polygon_list = object->child->chunk_model->polygon_list;
         dell_biter_last_uv_scroll_tick = 0;
         NpcAnimationBinding attack = { resource->motions, dell_biter_param_table, 0, 1, 10 };
         TObjNpcEnemy::register_animated_chunk((s16)0x46, resource->models->model, resource->models->texlist,
@@ -301,7 +301,7 @@ void TObjEneDellBiter::run_task() {
         this->update_action_state();
         if (dell_biter_last_uv_scroll_tick != (s32) actor_frame_tick) {
             dell_biter_last_uv_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs((s16 *)dell_biter_scrolling_uv_polygon_list, 12, 0, 0);
+            scroll_chunk_plist_uvs(dell_biter_scrolling_uv_polygon_list, 12, 0, 0);
         }
     }
     this->update_particle_emitters();
@@ -925,7 +925,7 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
         state_timer = 0;
         return;
     case 3:
-        if ((uaddr) current_target == 0U) {
+        if (current_target == NULL) {
             transition_enemy_state(4);
         } else if ((destination_distance >= dell_biter_movement_params->rush_start_distance) && ((s32) rush_count < 2)) {
             transition_enemy_state(6);

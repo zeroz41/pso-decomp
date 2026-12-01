@@ -511,7 +511,7 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
 
 void TObjEneRe4Bit::render() {
     f32 range;
-    uaddr saved;
+    GinjaTextureState *saved;
     s32 draw;
     NJS_TEXNAME *textures;
     if (check_demo_mode()) {
@@ -535,8 +535,8 @@ void TObjEneRe4Bit::render() {
     }
     update_secondary_light();
     textures = texlist->textures;
-    saved = textures[3].texaddr;
-    textures[3].texaddr = textures[texture_index].texaddr;
+    saved = textures[3].texture;
+    textures[3].texture = textures[texture_index].texture;
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
     TObjEneDD::clear_global_flag_400();
@@ -561,5 +561,5 @@ void TObjEneRe4Bit::render() {
     model_render_flags = saved_model_render_flags;
     end_effect_render();
     update_primary_light();
-    texlist->textures[3].texaddr = saved;
+    texlist->textures[3].texture = saved;
 }

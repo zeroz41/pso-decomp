@@ -207,7 +207,7 @@ void TObjEneDimedian::render() {
     Vec pos;
     if (actor_frame_tick != dimedian_last_draw_tick[variant]) {
         dimedian_last_draw_tick[variant] = actor_frame_tick;
-        scroll_chunk_plist_uvs((s16 *)dimedian_resource_handles[variant], 14, 0, 0);
+        scroll_chunk_plist_uvs(dimedian_resource_handles[variant], 14, 0, 0);
     }
     camera = 0;
     if (is_split_screen()) {
@@ -417,9 +417,9 @@ void TObjEneDimedian::load_resources() {
         dimedian_resource_ptr = new BmlResource(1, &dimedian_resource_descriptor, 0, 0, NULL);
     }
     models = dimedian_resource_ptr->models;
-    dimedian_resource_handles[0] = (saddr)models[0].model->child->sibling->sibling->chunk_model->polygon_list;
-    dimedian_resource_handles[1] = (saddr)models[1].model->child->sibling->sibling->chunk_model->polygon_list;
-    dimedian_resource_handles[2] = (saddr)models[2].model->child->sibling->sibling->chunk_model->polygon_list;
+    dimedian_resource_handles[0] = models[0].model->child->sibling->sibling->chunk_model->polygon_list;
+    dimedian_resource_handles[1] = models[1].model->child->sibling->sibling->chunk_model->polygon_list;
+    dimedian_resource_handles[2] = models[2].model->child->sibling->sibling->chunk_model->polygon_list;
     dimedian_last_draw_tick[0] = 0;
     dimedian_last_draw_tick[1] = 0;
     dimedian_last_draw_tick[2] = 0;
@@ -455,7 +455,7 @@ void TObjEneDimedian::load_resources() {
 extern "C" __declspec(section ".rodata") const char dimedian_a_bml_filename[26] = "bm_ene_df3_dimedian_a.bml";
 }
 
-saddr dimedian_resource_handles[3];
+s16 *dimedian_resource_handles[3];
 s32 dimedian_last_draw_tick[3];
 
 const char *TObjEneDimedian_name_ref = dimedian_class_name;

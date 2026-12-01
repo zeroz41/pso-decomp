@@ -1719,7 +1719,7 @@ void TObjEneMe3Stelth::setup_move() {
     }
 }
 void TObjEneMe3Stelth::draw_with_debug_info() {
-    uaddr save[3];
+    GinjaTextureState *save[3];
     s32 flag;
     NJS_MOTION *motion;
     f32 frame;
@@ -1752,10 +1752,10 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             NJS_TEXNAME *textures = texlist->textures;
             s32 i;
             for (i = 0; i < 3; i++) {
-                save[i] = textures[i].texaddr;
+                save[i] = textures[i].texture;
             }
             for (i = 0; i < 3; i++) {
-                textures[i].texaddr = textures[i + 3].texaddr;
+                textures[i].texture = textures[i + 3].texture;
             }
         }
         push_matrix();
@@ -1801,7 +1801,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
             s32 i;
             NJS_TEXNAME *textures = texlist->textures;
             for (i = 0; i < 3; i++) {
-                textures[i].texaddr = save[i];
+                textures[i].texture = save[i];
             }
         }
         end_effect_render();

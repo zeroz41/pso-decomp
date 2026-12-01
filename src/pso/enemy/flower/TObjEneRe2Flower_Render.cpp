@@ -41,18 +41,18 @@ extern const f32 re2_flower_draw_scale;
 extern BattleMovementParams *const re2_flower_movement_params;
 
 void TObjEneRe2Flower::render_demo() {
-    uaddr save8;
-    uaddr save14;
+    GinjaTextureState *save8;
+    GinjaTextureState *save14;
     if (update_object_view_visibility(400.0f, 25.0f) == 0) {
         return;
     }
     Vec v = re2_flower_demo_shadow_scale[0];
     draw_ground_shadow(&v, 0);
     if (!is_tower_variant() && is_rare_variant()) {
-        save8 = texlist->textures[0].texaddr;
-        save14 = texlist->textures[1].texaddr;
-        texlist->textures[0].texaddr = texlist->textures[2].texaddr;
-        texlist->textures[1].texaddr = texlist->textures[3].texaddr;
+        save8 = texlist->textures[0].texture;
+        save14 = texlist->textures[1].texture;
+        texlist->textures[0].texture = texlist->textures[2].texture;
+        texlist->textures[1].texture = texlist->textures[3].texture;
     }
     set_texture_list(texlist);
     push_matrix();
@@ -66,15 +66,15 @@ void TObjEneRe2Flower::render_demo() {
     end_effect_render();
     pop_matrix();
     if (!is_tower_variant() && is_rare_variant()) {
-        texlist->textures[0].texaddr = save8;
-        texlist->textures[1].texaddr = save14;
+        texlist->textures[0].texture = save8;
+        texlist->textures[1].texture = save14;
     }
 }
 
 void TObjEneRe2Flower::render() {
     s32 visible;
-    uaddr save8;
-    uaddr save14;
+    GinjaTextureState *save8;
+    GinjaTextureState *save14;
     if (check_demo_mode()) {
         render_demo();
         return;
@@ -100,10 +100,10 @@ void TObjEneRe2Flower::render() {
         }
         update_secondary_light();
         if (!is_tower_variant() && is_rare_variant()) {
-            save8 = texlist->textures[0].texaddr;
-            save14 = texlist->textures[1].texaddr;
-            texlist->textures[0].texaddr = texlist->textures[2].texaddr;
-            texlist->textures[1].texaddr = texlist->textures[3].texaddr;
+            save8 = texlist->textures[0].texture;
+            save14 = texlist->textures[1].texture;
+            texlist->textures[0].texture = texlist->textures[2].texture;
+            texlist->textures[1].texture = texlist->textures[3].texture;
         }
         set_texture_list(texlist);
         push_matrix();
@@ -153,8 +153,8 @@ void TObjEneRe2Flower::render() {
         pop_matrix();
         update_primary_light();
         if (!is_tower_variant() && is_rare_variant()) {
-            texlist->textures[0].texaddr = save8;
-            texlist->textures[1].texaddr = save14;
+            texlist->textures[0].texture = save8;
+            texlist->textures[1].texture = save14;
         }
         return;
     }

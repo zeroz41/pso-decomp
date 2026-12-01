@@ -563,7 +563,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
     case 3:
     case 2:
     case 1:
-        if ((uaddr) target == 0U) {
+        if (target == NULL) {
             state = 4;
             return;
         }

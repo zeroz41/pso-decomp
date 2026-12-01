@@ -189,7 +189,6 @@ NJS_ARGB *MaterialColorFade::get_color() {
 }
 
 void TObjEneRe4Sorcerer::load_resources() {
-    uaddr r;
     re4_sorcerer_zero_vector.x = 0.0f;
     re4_sorcerer_zero_vector.y = 0.0f;
     re4_sorcerer_zero_vector.z = 0.0f;

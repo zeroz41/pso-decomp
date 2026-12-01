@@ -189,7 +189,7 @@ void TObjEneBeast::beast_update_appear() {
 }
 void TObjEneBeast::render() {
     s32 drawMode;
-    saddr fade;
+    s32 fade;
     s32 cam;
     s32 doDraw;
 
