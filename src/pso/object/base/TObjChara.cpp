@@ -3580,7 +3580,7 @@ int TObjChara::has_no_target() {
 
 int TObjChara::test_flag_256() { return this->test_actor_flags(256); }
 
-int TObjChara::test_flag30_512() { return this->test_actor_flags(512); }
+int TObjChara::was_hit() { return this->test_actor_flags(512); }
 
 int TObjChara::is_actor_dead() { return this->test_actor_flags(0x800); }
 

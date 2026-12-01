@@ -213,7 +213,7 @@ void TObjVoloptCage::run_task() {
     if (mode != 7) {
         if (is_actor_dead()) {
             run_death_reaction();
-        } else if (test_flag30_512()) {
+        } else if (was_hit()) {
             run_hit_reaction();
         }
     }

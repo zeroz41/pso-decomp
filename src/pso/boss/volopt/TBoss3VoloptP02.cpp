@@ -328,7 +328,7 @@ void TBoss3VoloptP02::run_task() {
     if (check_demo_mode() != 1) {
         if (is_actor_dead()) {
             run_death_reaction();
-        } else if (test_flag30_512()) {
+        } else if (was_hit()) {
             if (TBoss3Volopt::is_v2_mode()) {
                 distribute_part_damage();
                 actorFlags &= ~0x200;

@@ -869,7 +869,7 @@ void TBoss1Dragon::run_task() {
         }
         if ((s32) this->player_controlled != 0) {
             if ((s32) this->target_client_id == (s32) local_client_id) {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     ;
                     if ((s16) this->hp < (s16) this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
@@ -884,7 +884,7 @@ void TBoss1Dragon::run_task() {
                 this->dispatch_action(this->mode, 8);
                 this->dispatch_action(this->mode, 0);
             } else {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     ;
                     if ((s16) this->hp < (s16) this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;
@@ -902,7 +902,7 @@ void TBoss1Dragon::run_task() {
                 if (state == 2) {
                     this->dispatch_action(this->mode, 2);
                 } else {
-                    if (this->test_flag30_512() && this->is_primary_sequence()) {
+                    if (this->was_hit() && this->is_primary_sequence()) {
                         ;
                         if ((s16) this->hp < (s16) this->finalHpThreshold) {
                             this->hp = this->finalHpThreshold;
@@ -914,7 +914,7 @@ void TBoss1Dragon::run_task() {
                 this->dispatch_action(this->mode, 8);
                 this->dispatch_action(this->mode, 0);
             } else {
-                if (this->test_flag30_512() && this->is_primary_sequence()) {
+                if (this->was_hit() && this->is_primary_sequence()) {
                     ;
                     if ((s16) this->hp < (s16) this->finalHpThreshold) {
                         this->hp = this->finalHpThreshold;

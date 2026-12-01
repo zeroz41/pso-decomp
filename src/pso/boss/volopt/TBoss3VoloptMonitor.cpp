@@ -228,7 +228,7 @@ void TBoss3VoloptMonitor::run_task() {
     }
     if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512()) {
+    } else if (was_hit()) {
         run_hit_reaction();
     }
     if (mode != next_action) {

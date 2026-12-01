@@ -797,13 +797,13 @@ void TBoss7DeRolLeC::run_task() {
             } else {
                 this->update_or_dispatch();
             }
-            if (this->test_flag30_512()) {
+            if (this->was_hit()) {
                 this->run_hit_reaction();
             }
             dispatch_action(this->mode, 8);
             dispatch_action(this->mode, 0);
         } else {
-            if (this->test_flag30_512()) {
+            if (this->was_hit()) {
                 this->run_hit_reaction();
             }
             dispatch_action(this->mode, 0);

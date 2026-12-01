@@ -845,7 +845,7 @@ void TBoss2DeRolLe::run_task() {
       {
         update_or_dispatch();
       }
-      if (test_flag30_512())
+      if (was_hit())
       {
         run_hit_reaction();
       }
@@ -854,7 +854,7 @@ void TBoss2DeRolLe::run_task() {
     }
     else
     {
-      if (test_flag30_512())
+      if (was_hit())
       {
         run_hit_reaction();
       }

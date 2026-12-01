@@ -172,7 +172,7 @@ void TBoss3VoloptCore::run_task() {
     }
     if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512()) {
+    } else if (was_hit()) {
         if (hit_cooldown > 0) {
             clear_actor_flags(0x200);
         } else {

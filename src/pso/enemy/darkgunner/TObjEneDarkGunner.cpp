@@ -405,7 +405,7 @@ void TObjEneDarkGunner::run_task() {
     update_flag30_timer();
     if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512()) {
+    } else if (was_hit()) {
         run_hit_reaction();
     } else if (test_actor_flags(0x100)) {
         run_miss_reaction();

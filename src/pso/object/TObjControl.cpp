@@ -790,7 +790,7 @@ void TObjControl::run_task() {
             }
             enemy->resume_update();
         }
-        if (enemy->test_flag30_512()) {
+        if (enemy->was_hit()) {
             enemy->run_hit_reaction();
             return;
         }

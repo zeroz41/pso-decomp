@@ -677,7 +677,7 @@ void TBoss5Gryphon::run_task() {
             this->actorFlags = (s32) (this->actorFlags & 0xFFFFF7FF);
         }
         if (this->run_mode != 1) {
-            if (test_flag30_512()) {
+            if (was_hit()) {
                 clear_attack_receipts();
             }
             update_state_or_dispatch_tick();
@@ -685,7 +685,7 @@ void TBoss5Gryphon::run_task() {
             dispatch_action(this->mode, 8);
             dispatch_action(this->mode, 0);
         } else {
-            if (test_flag30_512()) {
+            if (was_hit()) {
                 clear_attack_receipts();
             }
             dispatch_action(this->mode, 0);

@@ -198,7 +198,7 @@ void TBoss3VoloptP01::run_task() {
     }
     if (is_actor_dead()) {
         run_death_reaction();
-    } else if (test_flag30_512() && !(actorFlags & 0x04000000)) {
+    } else if (was_hit() && !(actorFlags & 0x04000000)) {
         run_hit_reaction();
     }
     if (test_actor_flags(0x4000)) {

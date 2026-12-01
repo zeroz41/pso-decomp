@@ -166,7 +166,7 @@ s32 TObjEneDD::update_status_effects() {
     if (this->update_immobilizing_statuses() != 0) {
         return 4;
     }
-    if (this->test_flag30_512()) {
+    if (this->was_hit()) {
         this->run_hit_reaction();
         return 2;
     }
