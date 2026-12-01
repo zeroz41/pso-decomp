@@ -137,7 +137,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
 #pragma push
 #pragma opt_common_subs off
 void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
-    saddr num;
+    s32 num;
     u16 old_flags;
     if (entry->text != NULL) {
         old_flags = entry->flags;
@@ -146,7 +146,7 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
             delete[] entry->text;
         }
     }
-    if ((str != 0U) && (flags & 0x20)) {
+    if ((str != NULL) && (flags & 0x20)) {
         num = bounded_strlen(str, 1024);
         entry->text = new char[num + 1];
         strncpy(entry->text, str, num);
