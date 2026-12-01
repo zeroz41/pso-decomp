@@ -1,7 +1,7 @@
 #include <ginja/MotionContext.h>
 #include "types.h"
 #include <ginja/QuaternionBlend.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 
 #pragma push

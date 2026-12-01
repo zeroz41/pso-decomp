@@ -5,7 +5,7 @@
 #include <ginja/ScreenPrimitiveDraw.h>
 #include <ginja/ModelDrawContext.h>
 #include <ginja/RenderSbssGlobals.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 GXTexObj context_texture_obj;
 

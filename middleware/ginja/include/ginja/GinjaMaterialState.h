@@ -3,7 +3,7 @@
 #ifndef TYPES_H
 #include "types.h"
 #endif
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 typedef struct GinjaParameter {
   u8 kind;
   u8 reserved[3];

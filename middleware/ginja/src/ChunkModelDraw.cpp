@@ -20,7 +20,7 @@
 #include <ginja/MotionContext.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixStack.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/os.h>
 #include <dolphin/gx/GXTransform.h>

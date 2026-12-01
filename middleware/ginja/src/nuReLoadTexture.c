@@ -3,7 +3,7 @@
 #include <dolphin/os.h>
 #include "types.h"
 #include <ginja/nuReLoadTexture.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 #include <ginja/TextureState.h>
 
 void reload_texture_num(s32 n, const void *texaddr, u32 attr, u32 lod) {

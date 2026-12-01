@@ -1,6 +1,6 @@
 #include <ginja/GinjaView.h>
 #include "types.h"
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 #include <stddef.h>
 #include <ginja/RenderSbssGlobals.h>

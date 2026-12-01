@@ -8,7 +8,7 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/BoxCollision.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 GXPosNrmMtx gx_pos_mtx_index_table[10] = {
     GX_PNMTX0, GX_PNMTX1, GX_PNMTX2, GX_PNMTX3, GX_PNMTX4, GX_PNMTX5, GX_PNMTX6, GX_PNMTX7, GX_PNMTX8, GX_PNMTX9,

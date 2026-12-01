@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 #include <ginja/GinjaView.h>
 #include "pso/math/AngleUnits.h"
 

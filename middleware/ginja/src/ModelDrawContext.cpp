@@ -1,5 +1,5 @@
 #include <ginja/GinjaMaterial.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 #include <ginja/ModelDrawCallback.h>
 #include <ginja/MotionContext.h>
 #include "types.h"

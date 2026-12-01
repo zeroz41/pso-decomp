@@ -1,7 +1,7 @@
 #ifndef PSO_RENDER_CHUNKMATERIALSTATE_H
 #define PSO_RENDER_CHUNKMATERIALSTATE_H
 #include "types.h"
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 extern "C" {
 void set_chunk_material_override_pair(s32 strip_flags_and_mask, s32 strip_flags_or_mask);
 // Sets up the matrix stack of depth entries in the locked cache, its first entry the identity.

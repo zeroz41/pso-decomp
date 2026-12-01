@@ -2,7 +2,7 @@
 #define GINJA_MODELRENDERSTATE_H
 
 #include "types.h"
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 // Global state the chunk-model draw reads: render flags, the polygon flag masks
 // and the material colour.

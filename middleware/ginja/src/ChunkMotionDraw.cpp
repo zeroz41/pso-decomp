@@ -1,7 +1,7 @@
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ModelDrawCallback.h>
 #include <ginja/MotionContext.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 #include "types.h"
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/ProjectedStripDraw.h>

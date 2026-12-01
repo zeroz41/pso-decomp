@@ -9,7 +9,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixStack.h>
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 ShapeMotionContext *current_shape_motion_context;
 

@@ -2,7 +2,7 @@
 #define PSO_RENDER_MODELDRAWCONTEXT_H
 
 #include "types.h"
-#include "pso/system/NinjaTypes.h"
+#include <ginja/NinjaTypes.h>
 
 #ifdef __cplusplus
 extern "C" {
