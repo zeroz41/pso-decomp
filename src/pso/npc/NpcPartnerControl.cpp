@@ -185,10 +185,10 @@ void send_npc_control_create(u16 controller_id, u16 npc_client_id, s32 npc_type,
     cmd.send();
 }
 
-void send_npc_stop_6x69(s32 controller_id) {
+void send_npc_stop_6x69(s32 npc_client_id) {
     G_NPCControl_6x69 cmd;
     cmd.init();
-    cmd.controller_id = controller_id;
+    cmd.controller_id = npc_client_id;
     cmd.command = 1;
     cmd.send();
 }

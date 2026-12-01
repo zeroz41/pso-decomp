@@ -873,7 +873,7 @@ struct G_ModifyTradeProposal_6xA6 {
  struct G_ClientIDHeader header;
  u8 what;
  u8 result;
- // what 7: the member who left trade range.
+ // what 7: the member who left trade range. bswap leaves it alone, so it travels big-endian.
  s16 out_of_range_client_id;
  u32 item_id;
  u32 amount;
@@ -905,7 +905,7 @@ LAYOUT_ASSERT(G_MoveToPosition_6x41_6x42Size, sizeof(G_MoveToPosition_6x41_6x42)
 // G_NPCControl_6x69::init sets the header size to 3 words.
 struct G_NPCControl_6x69 {
  G_ClientIDHeader header;
- u16 controller_id;  // client that runs the NPC
+ u16 controller_id;  // 0/3: client that runs the new NPC; 1: the NPC player to release; 2: the new controller of every NPC
  u16 npc_client_id;  // player slot of the NPC
  s16 command;        // 0/3 create, 1 release, 2 take over all NPCs
  s16 npc_type;       // load_npc_player_template index
@@ -1155,7 +1155,7 @@ struct G_SetChallengeTime_6x95 {
  struct G_ClientIDHeader header;
  s32 client_id;
  s32 time;
- // Sent and byte-swapped (G_SetChallengeTime_6x95::bswap) but never set; newserv's 6x95 ends at time.
+ // Sent and byte-swapped (G_SetChallengeTime_6x95::bswap) but never set.
  u32 unused[2];
  void bswap();
  void send();
