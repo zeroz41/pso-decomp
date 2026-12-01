@@ -2,8 +2,8 @@
 #define PSO_QUEST_ASKDICCONVERT_H
 
 #include "types.h"
-#include <ask/QuestDownloadRecords.h>
-#include <ask/QuestDownloadText.h>
+#include <ask/AskRecords.h>
+#include <ask/AskText.h>
 
 struct QuestDownloadItemNode;
 struct QuestDownloadQueueNode;

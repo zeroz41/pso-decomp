@@ -1,12 +1,12 @@
 #include "types.h"
 #include <ask/AskDicConvert.h>
 #include <string.h>
-#include <ask/QuestDownloadRecords.h>
-#include <ask/QuestDownloadText.h>
-#include <ask/QuestDownloadWorkspace.h>
-#include <ask/QuestDownloadRequests.h>
+#include <ask/AskRecords.h>
+#include <ask/AskText.h>
+#include <ask/AskWorkspace.h>
+#include <ask/AskRequests.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <ask/QuestDownloadServer.h>
+#include <ask/AskServer.h>
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include <stddef.h>
 #include <ask/AskDicFile.h>

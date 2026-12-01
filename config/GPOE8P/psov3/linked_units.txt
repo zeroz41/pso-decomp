@@ -599,9 +599,9 @@ pso/ui/charcreate/CreationMotion.cpp
 pso/system/scene/EndingSceneTables.cpp
 pso/system/GbaDownloadRuntime.cpp
 pso/ui/keyboard/KeyboardCharacterMaps.cpp
-QuestDownloadAramFile.cpp
-QuestDownloadBuffers.cpp
-QuestDownloadCharTables.c
+AskAramFile.cpp
+AskBuffers.cpp
+AskCharTables.c
 pso/render/RenderFadeState.cpp
 pso/item/shop/ShopArmorStock.cpp
 pso/item/shop/ShopToolStock.cpp
@@ -950,9 +950,9 @@ pso/quest/TQuestThreadBoard.cpp
 pso/quest/TQuestVmDownLoadServer.cpp
 pso/quest/ObjectUpdateSuspension.cpp
 pso/quest/TQuestVmDownLoadServer_Reset.cpp
-QuestDownloadRequests.cpp
+AskRequests.cpp
 AskDicFile.cpp
-QuestDownloadNameCache.cpp
+AskNameCache.cpp
 AskDicConvert.cpp
 pso/ui/hud/TRaderMapCore.cpp
 pso/ui/hud/SplitScreenQuery.cpp

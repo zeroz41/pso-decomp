@@ -3,8 +3,7 @@
 
 #include "types.h"
 
-// Character-code tables of the quest text converter, defined by QuestDownloadCharTables.c (interim
-// data-only unit). Read by the quest download VM server.
+// Character-code tables of ASK's text converter, defined by AskCharTables.c.
 
 // JIS symbol code and the single-byte code it maps to.
 typedef struct JisSymbolEntry {

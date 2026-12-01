@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <ask/AskDicFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <ask/QuestDownloadServer.h>
+#include <ask/AskServer.h>
 #include <ask/AskDicConvert.h>
 
 // inferred: length-prefixed byte strings (the length counts itself), indexed by the off field of

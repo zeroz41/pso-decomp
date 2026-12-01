@@ -10252,14 +10252,14 @@ ShapeMotionDraw.cpp:
 	.sbss       start:0x805D7818 end:0x805D781C
 	.sdata2     start:0x805E10B8 end:0x805E10BC
 
-QuestDownloadRequests.cpp:
+AskRequests.cpp:
 	.text       start:0x803E5668 end:0x803E6970
 	.rodata     start:0x8047E570 end:0x8047E698
 	.bss        start:0x8058DC48 end:0x8058DE08
 	.sbss       start:0x805D7820 end:0x805D784C
 	.sdata2     start:0x805E10C0 end:0x805E10C8
 
-QuestDownloadCharTables.c:
+AskCharTables.c:
 	.rodata     start:0x8047E698 end:0x8047EA28
 
 AskDicFile.cpp:
@@ -10270,12 +10270,12 @@ AskDicFile.cpp:
 	.sbss       start:0x805D7850 end:0x805D7864
 	.sdata2     start:0x805E10C8 end:0x805E10D0
 
-QuestDownloadNameCache.cpp:
+AskNameCache.cpp:
 	.text       start:0x803E8918 end:0x803E9A24
 	.bss        start:0x80591EC8 end:0x80595008
 	.sbss       start:0x805D7868 end:0x805D787C
 
-QuestDownloadBuffers.cpp:
+AskBuffers.cpp:
 	.bss        start:0x80595008 end:0x80596668
 	.sbss       start:0x805D7880 end:0x805D7890
 
@@ -10292,7 +10292,7 @@ AskDicConvert.cpp:
 	.sbss       start:0x805D7890 end:0x805D7908
 	.sdata2     start:0x805E10D0 end:0x805E10D8
 
-QuestDownloadAramFile.cpp:
+AskAramFile.cpp:
 	.text       start:0x803F09A4 end:0x803F0C50
 	.rodata     start:0x8047FCB8 end:0x8047FCD8
 	.bss        start:0x805A06C0 end:0x805A2720

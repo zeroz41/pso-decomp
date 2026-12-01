@@ -1610,7 +1610,7 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         # -str reuse,readonly: its string literal " " sits in .sdata2 0x805E10D0 (padded to the next TU at 0x805E10D8).
         "AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
         # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (sub_803F09A4).
-        "QuestDownloadAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
+        "AskAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
     }),
     # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc
     # on either side.
