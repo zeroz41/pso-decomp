@@ -47,7 +47,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     void render();
     void run_task();
     u32 flags;
-    u32 flags_3c4;
+    u32 ground_flags;  // collision flags of the ground below it; with 0x4000 it draws a reflection instead of a shadow
     Vec reflection_position;
     MaterialShadeFade fade;
     RenderFadeState camera_fades[4];

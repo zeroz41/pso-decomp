@@ -222,7 +222,7 @@ void TObjEneDellBiter::init_params() {
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     flags = 0;
-    flags_3c4 = 0;
+    ground_flags = 0;
     VecCopy(&reflection_position, &position);
     flags |= 1;
     fade.reset_obstruction_fade();
@@ -305,7 +305,7 @@ void TObjEneDellBiter::run_task() {
         }
     }
     this->update_particle_emitters();
-    if (flags_3c4 & 0x4000) {
+    if (ground_flags & 0x4000) {
         request_reflection_render();
     }
     this->set_effect_pos_above_self();
@@ -490,8 +490,8 @@ s32 TObjEneDellBiter::spawn_ground_splash(const Vec *origin) {
     pos.y += 15.0f;
     hit = csnVectorUnder(&pos, ground_candidates.groups, 0x4007);
     if (hit != NULL) {
-        flags_3c4 = hit->contact[0].flags;
-        if (flags_3c4 & 0x4000) {
+        ground_flags = hit->contact[0].flags;
+        if (ground_flags & 0x4000) {
             VecCopy(&reflection_position, &hit->contact[0].point);
         } else {
             VecCopy(&reflection_position, &position);
@@ -1472,7 +1472,7 @@ void TObjEneDellBiter::render() {
         if (render_model_if_visible() != 0) {
             return;
         }
-        if (!(flags_3c4 & 0x4000)) {
+        if (!(ground_flags & 0x4000)) {
             Vec v = { 2.0f, 1.0f, 5.0f };
             TObjEneDD::draw_ground_shadow(&v, 0);
         }
