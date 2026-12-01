@@ -158,7 +158,7 @@ struct TObjPlayer : public TObjChara {
     CsnHit *apply_wall_response();
     void apply_battle_level_reset(s32 level);
     void set_action_provider_variant(s16);
-    void update_position_from_target();
+    void send_current_position();
     s16 get_idle_animation();
     s16 get_mode_animation(u32 mode);
     s16 get_current_mode_animation();
@@ -566,7 +566,7 @@ struct TObjPlayer : public TObjChara {
     void complete_hurt_reaction();
     void do_action_19_5_if_flag30();
     void begin_action11();
-    void follow_target_if_motion_held();
+    void send_action11_position();
     int try_apply_status_action();
     s32 try_status_action();
     s32 check_flag30_bit20();
@@ -598,7 +598,7 @@ struct TObjPlayer : public TObjChara {
     void apply_velocity_if_ready();
     void start_action_c();
     void send_6x50_switch_interaction();
-    void update_if_flag_set();
+    void send_switch_interaction_position();
     void stop_and_set_lock_on_flag();
     void apply_damped_velocity_if_free();
     void apply_velocity_if_free();

@@ -508,7 +508,7 @@ void TObjPlayer::lobby_animation_phase8_nop() {  }
 
 void TObjPlayer::update_if_flagged() {
     if ((get_flag() == 0) && (this->motion_flags & MOTION_HELD)) {
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -887,7 +887,7 @@ void TObjPlayer::send_warp_position() {
 
 void TObjPlayer::warp_phase8_nop() {  }
 
-void TObjPlayer::check_state_dead() { if (this->phase == 4) { update_position_from_target(); } }
+void TObjPlayer::check_state_dead() { if (this->phase == 4) { send_current_position(); } }
 
 void TObjPlayer::warp_phase2_nop() {  }
 
@@ -1036,13 +1036,13 @@ void TObjPlayer::update_frozen_release() {
     case 0:
       if (!check_flag30_bit20())
     {
-      this->update_position_from_target();
+      this->send_current_position();
     }
       return;
     case 1:
       if (!this->is_frozen())
     {
-      this->update_position_from_target();
+      this->send_current_position();
     }
       break;
   }
@@ -1146,7 +1146,7 @@ void TObjPlayer::service_hold_phase8_nop() {  }
 void TObjPlayer::update_service_hold() {
     if (!(this->actorFlags & 0x10000)) {
         if (anim_state.get_action_id() == 0) {
-            update_position_from_target();
+            send_current_position();
             return;
         }
         run_action_state_phase(anim_state.get_action_id(), 5);
@@ -1322,7 +1322,7 @@ void TObjPlayer::update_timer_action() {
         if (timer < 0.0f) {
             this->resume_motion();
             this->protection.set_frames((saddr)this->get_getup_protection_ticks());
-            this->update_position_from_target();
+            this->send_current_position();
         }
         break;
     }
@@ -1781,7 +1781,7 @@ void TObjPlayer::complete_fall_reaction() {
     case 2:
         if (this->motion_flags & MOTION_HELD) {
             this->protection.set_frames((saddr)get_getup_protection_ticks());
-            update_position_from_target();
+            send_current_position();
         }
         break;
     }
@@ -1896,7 +1896,7 @@ void TObjPlayer::complete_hurt_reaction() {
             run_action_state_phase(15, 5);
             return;
         }
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -1965,9 +1965,9 @@ void TObjPlayer::send_6x51_set_player_angle() {
 
 void TObjPlayer::action11_phase8_nop() {  }
 
-void TObjPlayer::follow_target_if_motion_held() {
+void TObjPlayer::send_action11_position() {
     if (this->motion_flags & MOTION_HELD) {
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -1986,7 +1986,7 @@ void TObjPlayer::run_action11_phase(s16 phase) {
         action11_phase2_nop();
         return;
       case 3:
-        this->follow_target_if_motion_held();
+        this->send_action11_position();
         return;
       case 8:
         action11_phase8_nop();
@@ -2052,9 +2052,9 @@ void TObjPlayer::send_6x50_switch_interaction() {
 
 void TObjPlayer::switch_interaction_phase8_nop() {  }
 
-void TObjPlayer::update_if_flag_set() {
+void TObjPlayer::send_switch_interaction_position() {
     if (this->motion_flags & MOTION_HELD) {
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -2073,7 +2073,7 @@ void TObjPlayer::run_switch_interaction_phase(s16 phase) {
         switch_interaction_phase2_nop();
         return;
       case 3:
-        this->update_if_flag_set();
+        this->send_switch_interaction_position();
         return;
       case 8:
         switch_interaction_phase8_nop();
@@ -2167,7 +2167,7 @@ void TObjPlayer::complete_guard_reaction() {
             run_action_state_phase(15, 5);
             return;
         }
-        update_position_from_target();
+        send_current_position();
     }
 }
 
@@ -2558,7 +2558,7 @@ void TObjPlayer::update_band_state() {
 
 void TObjPlayer::update_target_approach() {
     if (this->motion_flags & MOTION_HELD) {
-        update_position_from_target();
+        send_current_position();
         return;
     }
     if ((s16) this->phase == 2) {
@@ -4292,7 +4292,7 @@ void handle_6x3E_stop_at_position(G_StopAtPosition_6x3E *command) {
 }
 extern "C" {
 
-void TObjPlayer::update_position_from_target() { send_6x3F_set_position(&position, rotation.y); }
+void TObjPlayer::send_current_position() { send_6x3F_set_position(&position, rotation.y); }
 
 void TObjPlayer::send_6x3F_set_position(const Vec *pos, s32 angle) {
     G_SetPosition_6x3F m;

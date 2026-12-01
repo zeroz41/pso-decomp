@@ -441,7 +441,7 @@ void TObjPlayer::apply_motion_entry() {
 
 void TObjPlayer::update_action_animation() {
     if (!this->obj_isState2_324()) {
-        this->update_position_from_target();
+        this->send_current_position();
         return;
     }
     if (is_on_current_floor()) {
@@ -1139,7 +1139,7 @@ void TObjPlayer::reset_motion_fields() {
         this->clear_state_flags(0x800);
         TWindowCtrl::enable_client_main_menu(this->get_entity_id());
         send_impose_hold(this, 15);
-        this->update_position_from_target();
+        this->send_current_position();
         send_use_medical_center();
         send_medical_center_revive_all_players();
         if (this->is_alive_and_ready()) {
