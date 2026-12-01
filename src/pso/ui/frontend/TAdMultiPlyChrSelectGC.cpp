@@ -869,7 +869,7 @@ void TAdMultiPlyChrSelectGC::init_windows() {
         this->choice_menu = NULL;
     }
     player_plate->set_cursor_fields(2, 2);
-    player_plate->set_cursor_column((saddr)((void*)(2)));
+    player_plate->set_cursor_column(2);
     player_plate->set_selection(1);
     player_preview->request_state(1);
     this->move_requested = 1;

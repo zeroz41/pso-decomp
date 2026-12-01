@@ -57,7 +57,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
         *second_flag_out = ((u8) part->flags >> 1U) & 1;
         do {
             part_flags = get_parts_entry(this, i);
-            second_entry = get_parts_entry((saddr)i);
+            second_entry = get_parts_entry(i);
             third_entry = get_shortcut_icon_entry(this, i);
             i += 1;
             part_flags->flags |= 2;
@@ -120,7 +120,7 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
   do
   {
     parts_entry = TWindowSubSymbolChatPartsSet::get_parts_entry(this, sel);
-    second_entry = this->get_parts_entry((saddr)sel);
+    second_entry = this->get_parts_entry(sel);
     third_entry = get_shortcut_icon_entry(this, sel);
     sel += 1;
     parts_entry->flags |= 2;
@@ -197,12 +197,12 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
         break;
     case 3:
         a3 = get_parts_entry(this, (u32)second_part_index);
-        b3 = get_parts_entry((saddr)(u32)second_part_index);
+        b3 = get_parts_entry(second_part_index);
         c = get_shortcut_icon_entry(this, second_part_index);
         setup_part_sprites(a3, b3, c, 0xFF, 0, 0, 0, 0);
     case 1:
         a1 = get_parts_entry(this, first_part_index);
-        b1 = get_parts_entry((saddr)first_part_index);
+        b1 = get_parts_entry(first_part_index);
         c = get_shortcut_icon_entry(this, first_part_index);
         setup_part_sprites(a1, b1, c, part_id, *selection_out, *first_flag_out, *second_flag_out, first_part_index);
         break;

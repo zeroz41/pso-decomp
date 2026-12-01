@@ -94,5 +94,5 @@ TWindowQuantity::TWindowQuantity(s32 client) : TWindowBase((u8 *)&quantity_windo
 }
 
 TWindowQuantity *create_window_quantity(s32 client) {
-    return new TWindowQuantity((saddr)client);
+    return new TWindowQuantity(client);
 }

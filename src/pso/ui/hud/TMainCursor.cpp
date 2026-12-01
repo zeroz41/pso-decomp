@@ -1243,11 +1243,11 @@ void TMainCursor::validate_target() {
 #pragma pop
 
 s32 TMainCursor::is_unpickable_item_target() {
-    saddr entity;
+    TObjCollidable *entity;
     TObjPlayer *player;
 
-    entity = (saddr)find_entity_by_id(target.get_entity_id());
-    if ((entity != 0) && ((u32) (((TObjCollidable *)entity)->test_actor_flags(0x80000000) + 0x80000000) == 0U) && ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
+    entity = find_entity_by_id(target.get_entity_id());
+    if ((entity != NULL) && ((u32) (entity->test_actor_flags(0x80000000) + 0x80000000) == 0U) && ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }
     return 0;
