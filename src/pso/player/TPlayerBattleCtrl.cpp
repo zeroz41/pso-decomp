@@ -120,7 +120,7 @@ void update_battle_exit_sequence(TPlayerBattleCtrl *ctrl);
 
 
 BattleRanking duel_result_table[4];
-s32 battle_team_table[4];
+s32 battle_alive_table[4];
 s16 battle_event_second_table[8];
 u16 battle_mode_data_table[4];
 s32 battle_intro_value_table[4];
@@ -810,7 +810,7 @@ void handle_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *pkt) {
             if (pkt->params[0] != local_client_id) {
                 p->battle_score.slots.set_score(pkt->params[1]);
             }
-            battle_team_table[pkt->params[0]] = pkt->is_alive;
+            battle_alive_table[pkt->params[0]] = pkt->is_alive;
         }
         battle_team_report_count++;
         break;
@@ -974,7 +974,7 @@ void play_duel_result_stream(const char *file, s32 duration) {
     show_duel_result_window(-50, duration);
 }
 
-s32 TLobby::assign_player_id(void *) {
+s32 TLobby::calc_local_battle_score(void *) {
     s32 score;
     TObjPlayer *player;
 
@@ -1034,9 +1034,9 @@ void TPlayerBattleCtrl::init_battle_round() {
   }
   state_send_wait = 90;
   calc_player_rankings();
-  for (i = 0; i < ARRAY_COUNT(battle_team_table); i++)
+  for (i = 0; i < ARRAY_COUNT(battle_alive_table); i++)
   {
-    battle_team_table[i] = 1;
+    battle_alive_table[i] = 1;
   }
 }
 
@@ -1198,15 +1198,15 @@ void TPlayerBattleCtrl::request_timed_event() {
 void TPlayerBattleCtrl::send_battle_mode_state() {
     G_SetBattleModeData_6x7D m;
     TObjPlayer *p;
-    s32 id;
+    s32 score;
     s32 on;
     p = get_local_player();
     if (p != NULL) {
-        id = TLobby::assign_player_id(this);
+        score = TLobby::calc_local_battle_score(this);
         build_6x7D_set_battle_mode_data(&m);
         m.what = 3;
         m.params[0] = p->get_entity_id();
-        m.params[1] = id;
+        m.params[1] = score;
         on = 1;
         if (p->actorFlags & 0x800) {
             if (lobby_rule_settings.get_respawn_mode() == 1) {
@@ -1217,7 +1217,7 @@ void TPlayerBattleCtrl::send_battle_mode_state() {
             }
         }
         m.is_alive = on;
-        battle_team_table[local_client_id] = on;
+        battle_alive_table[local_client_id] = on;
         m.send();
     }
 }
@@ -1269,11 +1269,11 @@ s32 TPlayerBattleCtrl::check_battle_end() {
     s32 idx;
     s32 seen[2] = {0, 0};
     cnt = 0;
-    for (i = 0; i < ARRAY_COUNT(battle_team_table); i++) {
+    for (i = 0; i < ARRAY_COUNT(battle_alive_table); i++) {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             ok = 1;
-            if (battle_team_table[i] == 0) {
+            if (battle_alive_table[i] == 0) {
                 ok = 0;
             } else if (p->actorFlags & 0x800) {
                 if (lobby_rule_settings.get_respawn_mode() == 1) {

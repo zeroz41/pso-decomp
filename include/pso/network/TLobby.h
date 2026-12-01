@@ -191,7 +191,8 @@ struct TLobby : public TObject {
     static GuildCardRecord *get_com_card_entry(int a0);
     // Empties the com card list and clears its flag.
     static void reset_com_card_list();
-    static s32 assign_player_id(void *);
+    // Stores the local player's battle score in its score slot and returns it (0 with no player).
+    static s32 calc_local_battle_score(void *);
     static void handle_battle_result(int client, s32 local);
     static void close_and_play_effect(int client, s32 local);
     // Members other code calls by their mangled names.

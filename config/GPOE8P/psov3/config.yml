@@ -560,7 +560,7 @@ force_active:
   - class_name__9TLanguage
   - class_name__13TLazerFenceSw
   - language_read_cursor
-  - battle_team_table
+  - battle_alive_table
   - card_list_selected_index__6TLobby
   - card_list_window__6TLobby
   - current_dialog_window__6TLobby
