@@ -3498,7 +3498,7 @@ KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
             "src/pso/ui/city/TCheckRoomSequence.cpp": "890",
             "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "403 612 1260 1286",
             "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
-            "src/pso/ui/hud/TMainCursor.cpp": "678",
+            "src/pso/ui/hud/TMainCursor.cpp": "587",
             "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1923",
             "src/pso/ui/window/TWindowHelpItem.cpp": "1298",
             "src/pso/ui/window/TWindowMenuMainMenu.cpp": "330",
