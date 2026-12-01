@@ -39,15 +39,15 @@ TBoss6Type1Action boss6_type1_action_table[41] = {
     { "CENTOP_U", 0, 0, &TBoss6Type1::act_centop_u, &TBoss6Type1::trigger_falz_phase, &TBoss6Type1::update_phase },
     { "DOWN_CENTOP", 5, 0, &TBoss6Type1::init_params, 0, &TBoss6Type1::update_down_centop },
     { "LAND_CENTOP", 8, 2, &TBoss6Type1::advance_plot_to_state2, &TBoss6Type1::update_attack_state, &TBoss6Type1::update_hit_timer },
-    { "BOMB_CENTOP", 8, 2, &TBoss6Type1::init_move_attack, 0, &TBoss6Type1::tick_state_410_timer },
+    { "BOMB_CENTOP", 8, 2, &TBoss6Type1::init_move_attack, 0, &TBoss6Type1::update_bomb_centop },
     { "TKOF_CENTOP", 9, 0, &TBoss6Type1::enter_release_state, &TBoss6Type1::update_if_idle, &TBoss6Type1::update_tkof_centop },
     { "RET_RND_UD", 2, 0, &TBoss6Type1::init_charge, 0, &TBoss6Type1::tick_attack_sequence },
     { "GOTO_CENBTM", 2, 0, &TBoss6Type1::init_work, 0, &TBoss6Type1::update_attack_timer },
     { "CENBTM_D", 2, 0, &TBoss6Type1::act_cenbtm_d, 0, &TBoss6Type1::update_cenbtm_d },
     { "CENBTM_U", 2, 0, &TBoss6Type1::reset_effects, &TBoss6Type1::update_state, &TBoss6Type1::update_countdown },
-    { "PUT_MINE", 2, 0, &TBoss6Type1::set_phase_555, &TBoss6Type1::update_if_ready, &TBoss6Type1::update_countdown_state },
+    { "PUT_MINE", 2, 0, &TBoss6Type1::act_put_mine, &TBoss6Type1::update_if_ready, &TBoss6Type1::update_countdown_state },
     { "RET_RND_DU", 2, 0, &TBoss6Type1::init_charge_attack, 0, &TBoss6Type1::update_attack_countdown },
-    { "WAITNEXT", -1, 0, 0, &TBoss6Type1::enter_flag800_state, 0 },
+    { "WAITNEXT", -1, 0, 0, &TBoss6Type1::idle_waitnext, 0 },
     { "DEAD", -1, 0, 0, 0, 0 },
 };
 
@@ -60,7 +60,7 @@ static const Vec cenbtm_down_pos = {0.0f, -180.0f, 0.0f};
 static Vec tkof_centop_low_pos = {0.0f, 114.0f, 0.0f};
 static Vec tkof_centop_high_pos = {0.0f, 264.0f, 0.0f};
 
-void TBoss6Type1::enter_flag800_state() {
+void TBoss6Type1::idle_waitnext() {
     if (actorFlags & 0x800) {
         send_flow_action_if_idle(this, 40);
         return;
@@ -111,7 +111,7 @@ void TBoss6Type1::update_if_ready() {
     }
 }
 
-void TBoss6Type1::set_phase_555() {
+void TBoss6Type1::act_put_mine() {
     action_duration = 555;
     action_timer = 555;
     spawn_mines();
@@ -252,7 +252,7 @@ void TBoss6Type1::enter_release_state() {
     }
 }
 
-void TBoss6Type1::tick_state_410_timer() {
+void TBoss6Type1::update_bomb_centop() {
     if (--action_timer < 0) {
         set_action_state(32);
     }

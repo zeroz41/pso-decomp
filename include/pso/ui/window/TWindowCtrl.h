@@ -72,8 +72,8 @@ struct TWindowCtrl : public TObject {
     // Flag 0x20 is held while the return-to-city prompt is open.
     static void set_return_city_open();
     static void clear_return_city_open();
-    static void open_status_111();
-    static void open_status_112();
+    static void open_challenge_area_window();
+    static void open_battle_area_window();
     static void close_active_window();
     static void ensure_initialized();
     static void create_timer();
