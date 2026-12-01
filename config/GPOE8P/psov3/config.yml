@@ -13868,7 +13868,7 @@ force_active:
   - read_stream_u8__Fv
   - read_u16_le__9TLanguageFv
   - read_u32_le__9TLanguageFv
-  - rebuildTechniqueList__19TWindowSubTechniqueFll
+  - rebuildTechniqueList__19TWindowSubTechniqueFP11TWindowMenul
   - rebuild_all__6TLobbyFPUc
   - rebuild_area_keep_players__Fv
   - rebuild_item_list__18TShopGetItemWindowFv

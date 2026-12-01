@@ -29,7 +29,7 @@ struct TWindowSubTechnique : public TObject {
 
     static const char *class_name;
 
-    void rebuildTechniqueList(saddr list, s32 category);
+    void rebuildTechniqueList(TWindowMenu *list, s32 category);
     TWindowMenu *open_menu();
     void update_selected_help(s16 technique);
     virtual void render();
@@ -40,7 +40,7 @@ struct TWindowSubTechnique : public TObject {
     static s32 lookup_technique(s32 technique, s32 client);
     TWindowMenu *create_title_window(s32 category);
     static s32 is_technique_available(s32 sub, s32 client);
-    static void draw_technique_row(s32 id, s32 client, saddr list);
+    static void draw_technique_row(s32 id, s32 client, TWindowMenu *list);
 };
 
 LAYOUT_ASSERT(TWindowSubTechnique_size, sizeof(TWindowSubTechnique) == 0x40);
