@@ -47,7 +47,6 @@ void sj_memory_buffer_unget_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, Sj
   else
     if (side == 1)
   {
- dummy_label_788039: ;
     len = sj_chunk->size;
     d = sj_memory_buffer->read_position;
     if (((!sj_chunk) && (!sj_chunk)) && (!sj_chunk))
