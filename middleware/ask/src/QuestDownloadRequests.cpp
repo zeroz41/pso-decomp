@@ -1,15 +1,15 @@
 #include "types.h"
-#include <mcfs/AskDicConvert.h>
+#include <ask/AskDicConvert.h>
 #include <string.h>
-#include <mcfs/QuestDownloadRecords.h>
-#include <mcfs/QuestDownloadText.h>
-#include <mcfs/QuestDownloadWorkspace.h>
-#include <mcfs/QuestDownloadRequests.h>
+#include <ask/QuestDownloadRecords.h>
+#include <ask/QuestDownloadText.h>
+#include <ask/QuestDownloadWorkspace.h>
+#include <ask/QuestDownloadRequests.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <mcfs/QuestDownloadServer.h>
+#include <ask/QuestDownloadServer.h>
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include <stddef.h>
-#include <mcfs/AskDicFile.h>
+#include <ask/AskDicFile.h>
 #include "pso/system/ArrayCount.h"
 
 #pragma readonly_strings on

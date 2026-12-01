@@ -90,11 +90,12 @@ alignment. Many are still provisional and move as units are folded together or s
   header's comment names, after defining `<UNIT>_CPP` (`TLOBBY_CPP`); the header stops with `#error` otherwise.
   `TObjCharaHelpers.h`, `CameraHelpers.h` and `EnemyEffectHelpers.h` are ordinary shared headers.
 - `middleware/<library>/` holds the prebuilt middleware, one folder per library of `MIDDLEWARE` in configure.py: `musyx`
-  (Factor 5 MusyX), `cri` (CRI ADX, LSC, SJ, MFCI and GCRNA), `ginja` (Sega's Ginja model library), `mcfs`
-  (mcFsGc and ACCESS's file transfer), `ntinf` (ntInf), `avetcp` (ACCESS AVE-TCP), `modem` (the modem driver)
-  and `ntutl` (ntUtl). Its units are in `src/`, named after their path there like the SDK's, and its headers in
-  `include/<library>/` (`#include <cri/adx/Adxf.h>`). Which library a unit belongs to follows from its link
-  address.
+  (Factor 5 MusyX), `cri` (CRI ADX, LSC, SJ, MFCI and GCRNA), `ginja` (Sega's Ginja model library), `ask`
+  (ACCESS's kana-kanji conversion), `keyboard` (the keyboard driver), `mcfs` (mcFsGc), `ntinf` (ntInf), `avetcp`
+  (ACCESS AVE-TCP), `modem` (the modem driver) and `ntutl` (ntUtl). Its units are in `src/`, named after their
+  path there like the SDK's, and its headers in `include/<library>/` (`#include <cri/adx/Adxf.h>`). Which library
+  a unit belongs to follows from its link address. The progress report counts the middleware as its own category,
+  `middleware`, apart from `game`.
 - `libs/` holds the Dolphin SDK, MSL and the PowerPC runtime, and MetroTRK, adapted from other GameCube
   decompilations to the versions this game links. [third_party/](../third_party/) lists their origins.
 

@@ -1,9 +1,9 @@
 #include "types.h"
-#include <mcfs/AskDicFile.h>
-#include <mcfs/AskDicConvert.h>
-#include <mcfs/QuestDownloadAramFile.h>
+#include <ask/AskDicFile.h>
+#include <ask/AskDicConvert.h>
+#include <ask/QuestDownloadAramFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <mcfs/QuestDownloadServer.h>
+#include <ask/QuestDownloadServer.h>
 #include "pso/system/ArrayCount.h"
 
 char quest_vm_download_server_file_info[68] ATTRIBUTE_ALIGN(4);

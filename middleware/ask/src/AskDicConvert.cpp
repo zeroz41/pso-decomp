@@ -1,8 +1,8 @@
 #include "types.h"
-#include <mcfs/AskDicConvert.h>
-#include <mcfs/AskDicFile.h>
+#include <ask/AskDicConvert.h>
+#include <ask/AskDicFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <mcfs/QuestDownloadServer.h>
+#include <ask/QuestDownloadServer.h>
 
 LAYOUT_ASSERT(QuestDownloadPoolCellSize, sizeof(QuestDownloadPoolCell) == 0x14);
 

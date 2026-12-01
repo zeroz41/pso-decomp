@@ -1,10 +1,10 @@
 #include "types.h"
-#include <mcfs/AskDicLookup.h>
+#include <ask/AskDicLookup.h>
 #include <stddef.h>
-#include <mcfs/AskDicFile.h>
+#include <ask/AskDicFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <mcfs/QuestDownloadServer.h>
-#include <mcfs/AskDicConvert.h>
+#include <ask/QuestDownloadServer.h>
+#include <ask/AskDicConvert.h>
 
 // inferred: length-prefixed byte strings (the length counts itself), indexed by the off field of
 // the match entries below.

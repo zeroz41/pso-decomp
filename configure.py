@@ -304,6 +304,8 @@ cflags_pso = [
     "-i middleware/musyx/include",
     "-i middleware/cri/include",
     "-i middleware/ginja/include",
+    "-i middleware/ask/include",
+    "-i middleware/keyboard/include",
     "-i middleware/mcfs/include",
     "-i middleware/ntinf/include",
     "-i middleware/avetcp/include",
@@ -1600,15 +1602,8 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "ProjectedStripDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
         "ChunkModelDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
     }),
-    # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002") with ACCESS's file transfer.
-    ("mcfs", 0x803E5668, "GC/1.2.5", cflags_middleware, {
-        # Epilogue order (mtlr before the restores) only 1.2.5n produces.
-        "KBDXfer.c": {"mw_version": "GC/1.2.5n"},
-        "SiPolling.cpp": {"mw_version": "GC/1.2.5n"},
-        # Its loops keep base + index offsets instead of walking pointers
-        # (0x803F2F1C, 0x803F31D8); the rest of the file is the same either way.
-        # -str reuse,readonly: the version banner and sprintf format strings sit in .rodata.
-        "McFsGc.cpp": {"cflags": _switch(cflags_middleware, "-opt nostrength", "-str reuse,readonly")},
+    # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!").
+    ("ask", 0x803E5668, "GC/1.2.5", cflags_middleware, {
         # -pool off: find_longest_match_entry (0x803E9DE0) and sub_803E9A74 load the string, entry and index
         # tables of the TU's own .rodata each with its own lis/addi.
         "AskDicLookup.cpp": {"cflags": _switch(cflags_middleware, "-pool off")},
@@ -1616,6 +1611,16 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
         # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (sub_803F09A4).
         "QuestDownloadAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
+    }),
+    # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc
+    # on either side.
+    ("keyboard", 0x803F0C50, "GC/1.2.5n", cflags_middleware, {}),
+    # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002").
+    ("mcfs", 0x803F18B8, "GC/1.2.5", cflags_middleware, {
+        # Its loops keep base + index offsets instead of walking pointers
+        # (0x803F2F1C, 0x803F31D8); the rest of the file is the same either way.
+        # -str reuse,readonly: the version banner and sprintf format strings sit in .rodata.
+        "McFsGc.cpp": {"cflags": _switch(cflags_middleware, "-opt nostrength", "-str reuse,readonly")},
     }),
     # ntInf ("Ver 1.17.00 Build:Jul 9 2002"). GC/1.3: its buffer pointers sit on 32-byte boundaries
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their
@@ -1679,8 +1684,8 @@ MIDDLEWARE_END = 0x8042F13C
 # The folder under middleware/ that holds each MIDDLEWARE lib's source (middleware/<folder>/src)
 # and headers (middleware/<folder>/include/<folder>/).
 MIDDLEWARE_DIRS: Dict[str, str] = {"musyx": "musyx", "musyx_hw": "musyx", "cri": "cri", "ginja": "ginja",
-                                   "mcfs": "mcfs", "ntinf": "ntinf", "avetcp": "avetcp", "modem": "modem",
-                                   "ntutl": "ntutl"}
+                                   "ask": "ask", "keyboard": "keyboard", "mcfs": "mcfs", "ntinf": "ntinf",
+                                   "avetcp": "avetcp", "modem": "modem", "ntutl": "ntutl"}
 
 
 def _middleware_src_dir(unit: str) -> str:

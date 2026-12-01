@@ -7,14 +7,14 @@
 #include <string.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
-#include <mcfs/QuestDownloadRecords.h>
-#include <mcfs/QuestDownloadText.h>
-#include <mcfs/QuestDownloadWorkspace.h>
+#include <ask/QuestDownloadRecords.h>
+#include <ask/QuestDownloadText.h>
+#include <ask/QuestDownloadWorkspace.h>
 #include "pso/quest/QuestDownloadCacheTypes.h"
-#include <mcfs/AskDicFile.h>
+#include <ask/AskDicFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <mcfs/QuestDownloadCharTables.h>
-#include <mcfs/AskDic.h>
+#include <ask/QuestDownloadCharTables.h>
+#include <ask/AskDic.h>
 
 struct QuestSymbolLookupResult {
     s16 page_index;

@@ -1,7 +1,7 @@
 #include "types.h"
-#include <mcfs/AskDicFile.h>
+#include <ask/AskDicFile.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include <mcfs/QuestDownloadServer.h>
+#include <ask/QuestDownloadServer.h>
 
 #pragma dont_inline off
 #pragma inline_depth(2)
