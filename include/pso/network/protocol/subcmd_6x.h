@@ -89,12 +89,12 @@ struct G_RemoveStatusEffect_6x0D {
 LAYOUT_ASSERT(G_RemoveStatusEffect_6x0DSize, sizeof(G_RemoveStatusEffect_6x0D) == 0xC);
 
 // 6x0C/6x0D: The layout the receive handlers read. Received by
-// handle_6x0C_add_or_remove_status_effect and handle_6x0D_add_or_remove_status_effect. Size
+// handle_6x0C_add_or_remove_status_effect and handle_6x0D_remove_status_effect. Size
 // checked: G_AddStatusEffect_6x0C::init and G_RemoveStatusEffect_6x0D::init set the header size to
 // 3 words.
 struct G_AddOrRemoveStatusEffect_6x0C_6x0D {
  struct G_ClientIDHeader header;
- u32 effect_type;
+ u32 kind; // 6x0C: the effect kind; 6x0D: the status slot (0-3) to clear
  f32 amount;
 };
 LAYOUT_ASSERT(G_AddOrRemoveStatusEffect_6x0C_6x0DSize, sizeof(G_AddOrRemoveStatusEffect_6x0C_6x0D) == 0xC);

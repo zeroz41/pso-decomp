@@ -68,7 +68,7 @@ struct G_UseMedicalCenter_6x31;
 struct G_WalkToPosition_6x40;
 
 void handle_6x0C_add_or_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command);
-void handle_6x0D_add_or_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command);
+void handle_6x0D_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command);
 void handle_6x0E_clear_negative_status_effects(G_ClearNegativeStatusEffects_6x0E *command);
 void handle_6x1B_enable_pk_mode_for_player(G_EnablePKModeForPlayer_6x1B *command);
 void handle_6x1C_disable_pk_mode_for_player(G_DisablePKModeForPlayer_6x1C *command);

@@ -4701,7 +4701,7 @@ void TObjPlayer::send_status_effect_remove(StatStatusReceipt effect) {
         pkt.send();
     }
 }
-void handle_6x0D_add_or_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command) {
+void handle_6x0D_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command) {
     G_RemoveStatusEffect_6x0D pkt;
     pkt.init();
     pkt = *(G_RemoveStatusEffect_6x0D *)command;

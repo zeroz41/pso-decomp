@@ -175,7 +175,7 @@ PsoCommandHandler pso_command_dispatch_table[] = {
     {0x3A, 0x0006, (PsoCommandFn)handle_6x3A_clear_photon_blast_ready_flag},
     {0x3B, 0x0007, (PsoCommandFn)handle_6x3B_clear_temporary_photon_blast_state_flags},
     {0x0C, 0x0006, (PsoCommandFn)handle_6x0C_add_or_remove_status_effect},
-    {0x0D, 0x0007, (PsoCommandFn)handle_6x0D_add_or_remove_status_effect},
+    {0x0D, 0x0007, (PsoCommandFn)handle_6x0D_remove_status_effect},
     {0x0E, 0x0006, (PsoCommandFn)handle_6x0E_clear_negative_status_effects},
     {0x7A, 0x0006, (PsoCommandFn)handle_6x7A_enable_stealth_suit_effect},
     {0x7B, 0x0007, (PsoCommandFn)handle_6x7B_disable_stealth_suit_effect},
