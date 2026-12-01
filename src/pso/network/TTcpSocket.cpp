@@ -324,7 +324,7 @@ int TSocket::resolve_domain(const char *domain) {
             addr_count = 1;
             cname_length = 0;
             do {
-                result = dns_get_addr(handle, &addr, &addr_count, nullptr, &cname_length, -1);
+                result = dns_get_addr(handle, &addr, &addr_count, nullptr, &cname_length, DNS_LOOKUP_POLL);
                 count++;
                 if (count > 0x1518) {
                     break;

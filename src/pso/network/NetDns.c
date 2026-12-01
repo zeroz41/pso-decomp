@@ -174,7 +174,7 @@ s32 dns_close(s16 i) {
 extern void dns_copy_lookup_result(DnsLookupRequest *self);
 #pragma push
 #pragma opt_propagation off
-extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *len2, uaddr mode) {
+extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *len2, DnsLookupCallback callback) {
     DnsResolverState *g = &dns_resolver_state;
     DnsQuery *f;
     DnsQuery *e;
@@ -210,8 +210,8 @@ extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *l
     } else {
         req->cname_len = 0;
     }
-    req->cb = (DnsLookupCallback)mode;
-    if (mode == 0) {
+    req->cb = callback;
+    if (callback == NULL) {
         lock_at_sem();
         if (e->status > 0 || e->outstanding > 0) {
             if (e->waiter != DNS_NO_WAITER) {
@@ -228,7 +228,7 @@ extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *l
         if (st < 0) {
             return st;
         }
-    } else if (mode == 0xFFFFFFFF) {
+    } else if (callback == DNS_LOOKUP_POLL) {
         st = e->status;
         if (st > 0 || e->outstanding > 0) {
             return -1;
@@ -1461,7 +1461,7 @@ void dispatch_request_callback(DnsQuery *connection, s16 status) {
     switch (connection->kind) {
     case 1:
         a = &connection->req.lookup;
-        if ((uaddr)a->cb == 0xFFFFFFFFU) {
+        if (a->cb == DNS_LOOKUP_POLL) {
             return;
         }
         if (a->cb == NULL) {
