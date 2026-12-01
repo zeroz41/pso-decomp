@@ -5807,7 +5807,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
     if (is_technique_ready()) {
         source = attacker;
         if (source->check_value_equals(TOMineTrap::class_name) &&
-            (owner = static_cast<TOMineTrap *>(source)->get_trap_type()) != 0xFFFF) {
+            (owner = static_cast<TOMineTrap *>(source)->get_owner_entity_id()) != 0xFFFF) {
             source = find_entity_by_id(owner);
         }
         if (!static_cast<TObjCollidable *>(source)->test_actor_flags(0x10000000)) {

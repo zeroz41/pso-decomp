@@ -149,9 +149,9 @@ void set_mine_trap_damage(f32 power) {
 int TOMineTrap::get_trap_count() {  return mine_trap_count; }
 u16 TOMineTrap::get_trap_number() { return trap_number; }
 int TOMineTrap::get_instance() { return mine_trap_instance_id; }
-void TOMineTrap::set_trap_type(u16 type) { this->owner_entity_id = type; }
+void TOMineTrap::set_owner_entity_id(u16 owner_id) { this->owner_entity_id = owner_id; }
 s16 TOMineTrap::get_mode() { return mode; }
-u16 TOMineTrap::get_trap_type() { return this->owner_entity_id; }
+u16 TOMineTrap::get_owner_entity_id() { return this->owner_entity_id; }
 s32 can_see_traps(TObjPlayer *player) { return player->check_flag(0x10000); }
 TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     m_name = mine_name;
@@ -571,13 +571,13 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
     m_name = TOMineTrap::class_name;
     owner_message_state = 0;
     if (owner != NULL) {
-        set_trap_type(owner->get_entity_id());
+        set_owner_entity_id(owner->get_entity_id());
     } else {
         owner_entity_id = NO_ENTITY_ID;
     }
     player = NULL;
-    if (get_trap_type() != 0xFFFF && get_trap_type() < 0x1000) {
-        player = get_player_by_client_id(get_trap_type());
+    if (get_owner_entity_id() != 0xFFFF && get_owner_entity_id() < 0x1000) {
+        player = get_player_by_client_id(get_owner_entity_id());
     }
     get_current_floor_area();
     floor = get_current_floor();
@@ -612,7 +612,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             attack.power = 0.0f;
             break;
         }
-        trap_number = slot + kind * 20 + get_trap_type() * 80u;
+        trap_number = slot + kind * 20 + get_owner_entity_id() * 80u;
         VecCopy(&float_position, VecCopy(&home_position, VecCopy(&position, &owner->position)));
         init_position_vectors();
         calc_attach_pos();
@@ -722,7 +722,7 @@ void TOMineTrap::run_task() {
         submit_cursor_candidate(this, -1);
         break;
     case 4:
-        attacker = get_player_by_client_id(get_trap_type());
+        attacker = get_player_by_client_id(get_owner_entity_id());
         if (attacker == NULL) {
             attacker = this;
         }
@@ -738,7 +738,7 @@ void TOMineTrap::run_task() {
             if (id == NO_ENTITY_ID) {
                 continue;
             }
-            if (id == get_trap_type() && TOMineTrap::get_trap_count() != 1) {
+            if (id == get_owner_entity_id() && TOMineTrap::get_trap_count() != 1) {
                 continue;
             }
             if (id < FIRST_ENEMY_ID) {
@@ -755,7 +755,7 @@ void TOMineTrap::run_task() {
                             target->receive_direct_attack(this, attack, 0, -1, -1);
                             break;
                         }
-                        target->record_attack_source(get_trap_type());
+                        target->record_attack_source(get_owner_entity_id());
                     }
                     if (owner_message_state != 1) {
                         owner_message_state = show_owner_message(chara);
@@ -773,7 +773,7 @@ void TOMineTrap::run_task() {
                         target->receive_direct_attack(attacker, attack, 0, -1, -1);
                         break;
                     }
-                    target->record_attack_source(get_trap_type());
+                    target->record_attack_source(get_owner_entity_id());
                 }
             } else if (p->check_value_equals(TOMineTrap::class_name)) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
@@ -819,7 +819,7 @@ s32 TOMineTrap::find_target_in_range() {
         if (id == NO_ENTITY_ID) {
             continue;
         }
-        if (id == get_trap_type() && TOMineTrap::get_trap_count() != 1 &&
+        if (id == get_owner_entity_id() && TOMineTrap::get_trap_count() != 1 &&
             lobby_rule_settings.get_rules_active() != 0) {
             continue;
         }
@@ -955,7 +955,7 @@ const char *TOMineTrap::get_name() {
     TObjPlayer *player;
 
     name = NULL;
-    player = get_player_by_client_id(get_trap_type());
+    player = get_player_by_client_id(get_owner_entity_id());
     if (player != NULL) {
         name = player->get_name();
     }
@@ -966,7 +966,7 @@ s32 TOMineTrap::show_owner_message(TObjChara *player) {
     const char *name;
     TObjPlayer *p;
     if (player != NULL && is_technique_ready()) {
-        p = get_player_by_client_id(get_trap_type());
+        p = get_player_by_client_id(get_owner_entity_id());
         if (p != NULL) {
             name = p->get_name();
             if (name != NULL) {
@@ -987,14 +987,14 @@ void TOMineTrap::spawn_disp_objects() {
     u16 i;
 
     if (!is_split_screen()) {
-        disp = new TOMineTrapDisp(this, local_client_id, get_trap_type());
+        disp = new TOMineTrapDisp(this, local_client_id, get_owner_entity_id());
         if (disp != NULL) {
             VecCopy(&disp->home_position, &home_position);
             VecCopy(&disp->position, &position);
         }
     } else {
         for (i = 0; i != 4; i++) {
-            disp = new TOMineTrapDisp(this, i, get_trap_type());
+            disp = new TOMineTrapDisp(this, i, get_owner_entity_id());
             if (disp != NULL) {
                 VecCopy(&disp->home_position, &home_position);
                 VecCopy(&disp->position, &position);

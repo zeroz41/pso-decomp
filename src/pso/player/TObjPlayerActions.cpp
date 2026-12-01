@@ -1528,7 +1528,7 @@ void TObjPlayer::enter_death_state() {
             }
             if (!entity->check_value_equals(TOMineTrap::class_name)) {
                 record_death(entity, 1);
-            } else if ((killer = ((TOMineTrap *)entity)->get_trap_type()) == 0xffffU) {
+            } else if ((killer = ((TOMineTrap *)entity)->get_owner_entity_id()) == 0xffffU) {
                 record_death(entity, 1);
             } else {
                 culprit = find_entity_by_id(killer);
