@@ -124,10 +124,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("punned_deref", "Type-punned dereferences", "*(f32 *)&x, *(s32 *)(p + 0x18)",
        r"\*\s*(?:\(\s*)?\(\s*(?:(?:const|volatile)\s+)*[A-Za-z_][\w:]*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*(?:const\s*)?\)\s*"
        r"(?:\(\s*)?(?:&|\(\s*[^()]*?\+\s*(?:0x[0-9A-Fa-f]+|\d+)\s*\))", "layout"),
-    _p("offset_member", "Offset-named fields", "unk_30, m_c, field_96, set_field_378, ->x7A, ->b9",
-       r"\b(?:m_|unk_?|unknown_?|field_?|mbr_)" + _HEX_OFFSET +
+    _p("offset_member", "Offset-named fields", "unk_30, m_c, field_96, unresolved_20, set_field_378, ->x7A, ->b9",
+       r"\b(?:m_|unk_?|unknown_?|unresolved_|field_?|mbr_)" + _HEX_OFFSET +
        r"|\b[A-Za-z]\w*?_(?:field|unk|unknown)_?" + _HEX_OFFSET +
-       r"|(?:->|\.)\s*f(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{2,4}\b|\b[a-z]\w*Field_?(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{1,4}\b"
+       r"|(?:->|\.)\s*(?!f(?:32|64)\b)f(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{2,4}\b|\b[a-z]\w*Field_?(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{1,4}\b"
        r"|(?:->|\.)\s*(?!f[0-9A-Fa-f]{2,4}\b)(?![usf](?:8|16|32|64)\b)(?!m[0-3][0-3]\b)(?!ip\d+\b)(?!sp[0-9A-F])"
        r"[a-z]{1,2}(?=[0-9A-F])(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{2,4}\b"
        r"|(?:->|\.)\s*[bfhw][0-9A-F]\b", "layout"),   # one hex digit: byte, field, half or word at 0-F
@@ -143,7 +143,8 @@ CATALOG: tuple[Pattern, ...] = (
        "layout"),
     # types
     _p("fp_cast", "Function-pointer casts", "((void (*)(T *))p)(x)",
-       r"\(\s*[A-Za-z_][\w:\s\*&<>,]*\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*[\w(*&]", "types"),
+       r"\(\s*[A-Za-z_][\w:\s\*&<>,]*\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*(?!\(\s*" + _INT_TYPE + r"\s*\))[\w(*&]",
+       "types"),
     _p("string_cast", "Strings cast to integers or void *", '(saddr)"file.gvm"',
        r"\(\s*(?:" + _INT_TYPE + r"|(?:const\s+)?void\s*\*)\s*\)\s*\"", "types"),
     _p("ghidra_type", "Ghidra types", "undefined4", r"\bundefined[1248]?\b", "types"),
@@ -185,7 +186,8 @@ CATALOG: tuple[Pattern, ...] = (
     _p("void_function", "Functions kept as void *", "params->on_hit = (void *)spawn_hit_effect;", _NEVER,
        "types"),
     _p("void_table", "Tables of void pointers", "void *handlers[] = {",
-       r"\bvoid\s*\*\s*(?:const\s+)?(?!(?i:\w*(?:vt|vtable|vtbl)))\w+\s*\[[^\]\n]*\]\s*(?:\[[^\]\n]*\]\s*)*=\s*\{",
+       r"\bvoid\s*\*\s*(?:const\s+)?(?!(?i:\w*(?:vt|vtable|vtbl)))\w+\s*\[[^\]\n]*\]\s*(?:\[[^\]\n]*\]\s*)*=\s*\{"
+       r"(?!(?:\s|,|0\b|NULL\b)*\})",   # all zero is no initializer: buffers to fill, not a table
        "types", needle=r"void"),
     _p("byte_new", "Allocations by byte count", "operator new(0x1C)",
        r"\boperator\s+new\s*\(\s*(?:0x[0-9A-Fa-f]+|\d+)[uUlL]*\s*\)", "types", needle=r"operator"),
@@ -235,7 +237,7 @@ CATALOG: tuple[Pattern, ...] = (
        r"CAT\s*\(\s*\w+\s*,\s*__LINE__\s*\)|\bvirtual\s+\w[\w\s\*&]*\b(?:reserved|virtual|slot|dummy|pad)_?\d+\s*\(",
        "vtables"),
     _p("slot_name", "Slot-numbered names", "vfunc_67, TEnemy__vt82, ->m4()",
-       r"\bvfunc_?\d+(?!\d)|\bvf\d+\b|\b[A-Za-z_]\w*?__vt\d+(?!\d)"
+       r"\bvfunc_?\d+(?!\d)|\bvf(?!(?:32|64)\b)\d+\b|\b[A-Za-z_]\w*?__vt\d+(?!\d)"
        r"|(?:->|\.)\s*(?:(?![bfhw]\d\b)[a-z]{1,2}\d|m[0-3][0-3])\s*\(", "vtables"),
     _p("local_virtual", "Virtuals in source files", "virtual void draw();",
        r"(?m)^\s*virtual\b[^;{]*[;{]", "vtables", sources_only=True),
@@ -252,8 +254,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("misplaced_unit", "Units filed in the wrong folder", "unk/TWidgetTimer.cpp, enemy/wolf/TWidget.cpp", _NEVER,
        "placement"),
     # assembly
+    # an asm function whose body only includes its orig_asm/ listing is the rule's form, not inline assembly
     _p("inline_asm", "Inline assembly", "asm { ... }",
-       r"\basm\s*\{|\b__asm__\b|\basm\s+[\w\s\*&:~<>,]+?\w+\s*\([^;]*\)\s*\{", "asm"),
+       r"\basm\s*\{|\b__asm__\b|\basm\s+[\w\s\*&:~<>,]+?\w+\s*\([^;{}]*\)\s*\{(?!\s*#\s*include\s*\"\"\s*\})",
+       "asm"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
@@ -1033,9 +1037,18 @@ _BYTE_POINTEE = {"void", "u8", "s8", "char", "uint8_t", "int8_t", "byte"}
 def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of one name or member chain to one pointer type that a function body makes more
     than once: the value is declared as one type and used as another. Casts of this (this_cast), to byte and void
-    pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out."""
+    pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out. Casts in two
+    arms of one #if are alternatives, one of which compiles, not a repeat."""
     code = blanked()
     out = []
+    arms = None
+
+    def together(a: int, b: int) -> bool:
+        nonlocal arms
+        arms = arms or _conditional_arms(blanked.kept())
+        apart = [(x, y) for x, y in zip(arms[blanked.line(a) - 1], arms[blanked.line(b) - 1]) if x != y]
+        return not apart or apart[0][0][0] != apart[0][1][0]
+
     for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
         seen = collections.defaultdict(list)
         for match in _CAST_OF.finditer(code, start, stop):
@@ -1043,7 +1056,8 @@ def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
             value = re.sub(r"\s+", "", match[4])
             if pointee not in _BYTE_POINTEE and not re.match(r"(?:this|NULL|nullptr)\b", value):
                 seen[f"({pointee} {match[2]}){value}"].append(match.start())
-        out += [(blanked.line(at), cast) for cast, offsets in seen.items() if len(offsets) > 1 for at in offsets]
+        out += [(blanked.line(at), cast) for cast, offsets in seen.items() if len(offsets) > 1 for at in offsets
+                if any(other != at and together(at, other) for other in offsets)]
     return sorted(out)
 
 
@@ -1059,9 +1073,10 @@ _VAR_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:(?:const|volatile)\s+)*(?:(?:struct
                        + r")\s*((?:\*\s*(?:const\b\s*)?)*)\)\s*(\()?\s*(&\s*)?(this|[A-Za-z_]\w*)"
                        r"((?:\s*(?:->|\.)\s*[A-Za-z_]\w*|\s*\[[^\[\]]*\])*)\s*(?(3)\))"
                        r"(?!\s*(?:\(|\[|->|\.(?!\.)|::|\+\+|--))")
-# a binary + - * / % & | ^ << >> next to an operand (not -> -- ++ && || or a unary & * after an operator)
+# a binary + - * / % & | ^ << >> next to an operand (not -> -- ++ && || or a unary & * after an operator), or
+# the right side of its compound assignment (`slot += (u32)base`)
 _ARITH_AFTER = re.compile(r"\s*(?:[+*/%^]|-(?![->])|&(?!&)|\|(?!\|)|<<|>>)(?!=)")
-_ARITH_BEFORE = re.compile(r"(?:[\w)\]]\s*(?:[+*/%^]|-|&|\|)|<<|>>)\s*\(?\s*$")
+_ARITH_BEFORE = re.compile(r"(?:[\w)\]]\s*(?:[+*/%^]|-|&|\|)|<<|>>)=?\s*\(?\s*$")
 _INDEXED = re.compile(r"\s*\)\s*\[")
 _SCALAR_NAME = None   # set below from _SCALAR
 _INT_NAMES = {"saddr", "uaddr", "u32", "s32", "uintptr_t", "intptr_t", "int", "long", "unsigned", "unsigned int",
@@ -1082,7 +1097,7 @@ class TypedCast:
     declared_at: int   # offset of the variable's declaration (-1 when unknown)
     text: str
     array: bool = False   # the variable is an array of declared_depth pointers
-    arithmetic: bool = False   # the cast is an operand of + - * / % & | ^ << >>
+    arithmetic: bool = False   # the cast is an operand of + - * / % & | ^ << >> (or their compound assignment)
     indexed: bool = False      # ((T *)x)[i]
 
 
@@ -1199,7 +1214,7 @@ _CONST_VOID = re.compile(r"\bconst\s+void\s*\*\s*(?:const\s+)?$")   # a read-onl
 def void_values(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, declaration) of each `void *` parameter or local, once, that its function casts to a pointer to some
     other type (not a byte or void pointer): the variable has that type. `const void *` stays, a read-only buffer of
-    any type."""
+    any type, and so does an operator delete's, whose parameter C++ fixes as void *."""
     seen, code, callbacks = {}, blanked(), None
     for c in typed_casts(blanked):
         if c.declared == "void" and c.declared_depth == 1 and not c.address and not c.member and c.depth \
@@ -1207,7 +1222,8 @@ def void_values(blanked: "_Blanked") -> list[tuple[int, str]]:
                 and not _CONST_VOID.search(code, max(0, c.declared_at - 40), c.declared_at):
             if callbacks is None:
                 values = _values(code)
-                callbacks = [d.params for d in blanked.defs() if d.end > d.open and _passed_as_value(d.name, values)]
+                callbacks = [d.params for d in blanked.defs() if d.end > d.open and (
+                    _passed_as_value(d.name, values) or d.name.split("::")[-1].startswith("operatordelete"))]
             if not any(start < c.declared_at < stop for start, stop in callbacks):
                 seen[c.declared_at] = f"void *{c.name}"
     return [(blanked.line(at), text) for at, text in sorted(seen.items())]
@@ -1236,10 +1252,18 @@ def _passed_as_value(name: str, values: set[str]) -> bool:
     return not (bare.startswith(("~", "operator")) or len(parts) > 1 and parts[-2] == bare) and bare in values
 
 
+# Dolphin SDK calls whose address parameters are u32 in the SDK's prototypes (ar.h, ai.h)
+_SDK_ADDRESS_CALL = re.compile(r"\b(?:ARQPostRequest|ARStartDMA|ARStartDMARead|ARStartDMAWrite|AIInitDMA)\s*\(")
+
+
 def pointers_as_int(blanked: "_Blanked") -> list[tuple[int, str]]:
-    """(line, cast) of each address, pointer variable or this cast to an integer: `(saddr)&pos`, `(u32)widget`."""
+    """(line, cast) of each address, pointer variable or this cast to an integer: `(saddr)&pos`, `(u32)widget`,
+    other than an argument of an SDK call that takes addresses as u32."""
+    code = blanked()
+    sdk = _inside(_outermost((m.end() - 1, _parenthesis(code, m.end() - 1) or m.end())
+                             for m in _SDK_ADDRESS_CALL.finditer(code)))
     return [(blanked.line(c.offset), c.text) for c in typed_casts(blanked)
-            if not c.depth and c.cast in _INT_NAMES and not c.arithmetic
+            if not c.depth and c.cast in _INT_NAMES and not c.arithmetic and not sdk(c.offset)
             and (c.address or ((c.name == "this" or c.declared_depth or c.array) and not c.member))]
 
 
@@ -1390,6 +1414,8 @@ def register_names(text: str, blanked: "_Blanked") -> list[tuple[int, str]]:
 
 _SIZE_ASSERT = re.compile(r"\btypedef\s+(?:char|int|u8|s8)\s+\w+\s*\[\s*\(?\s*[^;\]]*?\?\s*1\s*:\s*-\s*1\s*\)?\s*\]")
 _SELF_ASSIGNED = re.compile(r"=\s*([A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*|\[\s*\w+\s*\])*)\s*;")
+# a volatile variable's declaration: `x = x;` on it is a load and a store, not a no-op
+_VOLATILE = r"\b(?:volatile|v[us](?:8|16|32|64)|vf(?:32|64))\b"
 _CONSTANT_TEST = re.compile(r"if\s*\(\s*(?:0|1|true|false|TRUE|FALSE)\s*\)|while\s*\(\s*(?:0|false|FALSE)\s*\)")
 
 
@@ -1407,7 +1433,8 @@ def no_ops(blanked: "_Blanked") -> list[tuple[int, str]]:
             end -= 1
         start = end - len(m[1])
         if start >= 0 and code[start:end] == m[1] and \
-                not (start and (_word(code[start - 1]) or code[start - 1] in ".>*")):
+                not (start and (_word(code[start - 1]) or code[start - 1] in ".>*")) and \
+                not re.search(_VOLATILE + r"[^;{}()*]*\b" + re.escape(m[1]) + r"\s*[;=,\[]", code):
             out.append((start, _normal(code[start:m.end()])))
     for m in _CONSTANT_TEST.finditer(code):
         if not (m.start() and _word(code[m.start() - 1])):
@@ -1735,7 +1762,8 @@ def param_names(files: Iterable[tuple[str, list]], counted: Container[str]) -> d
                     continue
                 site, line, good, other, other_line = (rel, dl, fn, def_rel, fl) if weak[0] == dn else \
                     (def_rel, fl, dn, rel, dl)
-                if site not in counted or (site, line, weak[0], good) in seen:
+                if site not in counted or (site, line, weak[0], good) in seen or \
+                        len(weak[0]) == 1 and Path(site).name in _STANDARD_HEADERS:   # ISO C's names: memcmp(s1, s2, n)
                     continue
                 seen.add((site, line, weak[0], good))
                 where = f"{other.rsplit('/', 1)[-1]}:{other_line}"
@@ -2197,8 +2225,9 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
         found += [Finding("cross_cast", text, line) for declared, cast, text, line in scan.var_casts
                   if classes.unrelated(declared, cast)]
         if config is not None:
-            found += [Finding("header_extern_c", f'extern "C" {name}', line)
-                      for line, name in scan.c_functions if config.cxx_linkage(name)]
+            found += [Finding("header_extern_c", f'extern "C" {name}', line)   # a C standard header's are C's own
+                      for line, name in scan.c_functions
+                      if config.cxx_linkage(name) and Path(rel).name not in _STANDARD_HEADERS]
             found += [Finding("extern_c_cxx", f'extern "C" {name}', line)
                       for line, name in scan.c_definitions if config.mangled_only(name)]
         if Path(rel).suffix.lower() in HEADER_SUFFIXES and Path(rel).stem not in units:

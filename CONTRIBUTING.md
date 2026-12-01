@@ -106,7 +106,7 @@ elsewhere.
 | `mangled_member`, `mangled_free`, `mangled_itanium` | hand-mangled names in source: `update__6TEnemyFv(p)` | the member: `p->update()` |
 | `flat_name` | members spelled as C names: `TEnemy__update(void *self)`, `TEnemy__instance` | a member or static member of the class |
 | `raw_offset`, `offset_cast`, `punned_deref` | `(u8 *)p + 0x30`, `(Vec *)(p + 0x178)`, `*(f32 *)(p + 0x18)`, `*(s32 *)&x` | a field of the right type |
-| `offset_member` | fields named after their offset: `unk_30`, `m_30c`, `field_96`, `set_field_378`, `p->x7A`, `s.f3A`, `p->b9` | a name from evidence, or `pad_<offset>` for bytes nothing uses |
+| `offset_member` | fields named after their offset: `unk_30`, `m_30c`, `field_96`, `unresolved_20`, `set_field_378`, `p->x7A`, `s.f3A`, `p->b9` | a name from evidence, or `pad_<offset>` for bytes nothing uses |
 | `pad_access` | `pad_<offset>` fields the code reads or writes: `p->pad_3E = 0` | a named field: bytes the code uses are not padding |
 | `offsetof_access`, `scalar_view` | `offsetof` used as an address, `p + offsetof(TWidget, pos)`, `bytes[offsetof(TWidget, pos)]`, and an object read as an array of scalars, `((s16 *)this)[9]`, `((u32 *)widget)[i]` where `widget` points to a class or struct | the field: `p->pos` |
 | `size_assert`, `blob_type` | hand-written `typedef char check[sizeof(T) == 8 ? 1 : -1];`, size-named copy types `struct ByteBlock_28 { u8 b[0x28]; };`, and a struct of bytes of the same size that a change adds in place of one it removes (the blob renamed) | `LAYOUT_ASSERT` from `types.h`; the real type being copied |
