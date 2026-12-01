@@ -55,7 +55,7 @@ void remove_com_card_entry(s32 index);
 char *build_text_from_comma_list(char *list);
 char *parse_csv_token(char *src, char *dst);
 char *skip_to_comma_field(char *s, s32 a, s32 b);
-void copy_guild_card_f4c(void *dst, void *src);
+void copy_recv_port(void *dst, void *src);
 
 void set_short_mail_flag_bit2(void);
 

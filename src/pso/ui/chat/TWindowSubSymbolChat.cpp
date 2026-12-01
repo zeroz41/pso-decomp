@@ -153,7 +153,7 @@ TWindowSubSymbolChat *TWindowSubSymbolChat::commit(s32 *src) {
 void TWindowSubSymbolChat::set_flag_bit1(s32 *flags) {
     *flags |= 1;
 }
-unsigned char TWindowSubSymbolChat::get_global_4e54() {  return pending_symbol_chat_count; }
+unsigned char TWindowSubSymbolChat::get_pending_symbol_chat_count() {  return pending_symbol_chat_count; }
 char *SymbolChatPreset::get_name() { return name; }
 s32 TWindowSubSymbolChat::calc_remaining_slots() {
     return 12 - TWindowSubSymbolChat::count_instance_empty_slots();
@@ -815,7 +815,7 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(180), 6, 30);
     }
-    if ((s8)TWindowSubSymbolChat::get_global_4e54() > 0) {
+    if ((s8)TWindowSubSymbolChat::get_pending_symbol_chat_count() > 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(181), 6, 32);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(181), 6, 32);

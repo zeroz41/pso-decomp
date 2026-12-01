@@ -189,7 +189,7 @@ void populate_quest_floor_sets(void) {
     }
     TLobby::init_sub_state();
     TLobby::rebuild_entry();
-    free_data_60F0();
+    free_map_set_file();
 }
 
 bool load_quest_encounter_section(s32 floor) {

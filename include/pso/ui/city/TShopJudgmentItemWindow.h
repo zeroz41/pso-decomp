@@ -44,9 +44,9 @@ struct TShopJudgmentItemWindow : public TShopWindowBase {
     void (*m_16c)(TShopWindowBase *sequence);
     void (*on_cancel)(TShopWindowBase *sequence); // state 10: the player backed out of the list
     void (*on_close)(TShopWindowBase *sequence);  // state 11: nothing to judge, no meseta, or done
-    void invoke_callback_174_and_destroy();
+    void invoke_on_close_and_destroy();
     void invoke_callback_16C_and_destroy();
-    void invoke_callback_170_and_destroy();
+    void invoke_on_cancel_and_destroy();
     void update();
     void handle_equip_prompt();
     void create_result_windows();

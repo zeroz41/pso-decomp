@@ -98,13 +98,13 @@ void TShopJudgmentItemWindow::update_state() {
         handle_equip_prompt();
         return;
     case 10:
-        invoke_callback_170_and_destroy();
+        invoke_on_cancel_and_destroy();
         return;
     case 8:
         invoke_callback_16C_and_destroy();
         return;
     case 11:
-        invoke_callback_174_and_destroy();
+        invoke_on_close_and_destroy();
     default:
         return;
     }
@@ -465,7 +465,7 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
     }
 }
 
-void TShopJudgmentItemWindow::invoke_callback_170_and_destroy() {
+void TShopJudgmentItemWindow::invoke_on_cancel_and_destroy() {
     void (*callback)(TShopWindowBase *);
 
     callback = this->on_cancel;
@@ -485,7 +485,7 @@ void TShopJudgmentItemWindow::invoke_callback_16C_and_destroy() {
     }
 }
 
-void TShopJudgmentItemWindow::invoke_callback_174_and_destroy() {
+void TShopJudgmentItemWindow::invoke_on_close_and_destroy() {
     void (*callback)(TShopWindowBase *);
 
     callback = this->on_close;
