@@ -56,7 +56,7 @@ typedef struct ADSR_VARS {
 } ADSR_VARS;
 typedef struct SAMPLE_INFO {
   u32 info;
-  u32 addr;
+  u32 addr;  // the sample's ARAM address, not a CPU pointer
   void* extraData;
   u32 offset;
   u32 length;
@@ -169,7 +169,7 @@ typedef struct _PB {
   u16 streamLoopCnt;
 } _PB;
 typedef struct VSampleInfo {
-  u32 loopBufferAddr;
+  u32 loopBufferAddr;  // ARAM address of the stream buffer, not a CPU pointer
   u32 loopBufferLength;
   u8 inLoopBuffer;
 } VSampleInfo;
