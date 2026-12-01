@@ -1015,7 +1015,7 @@ void TObjPlayer::update_gated_action() {
             return;
         }
         if (can_guard()) {
-            use_current_item();
+            perform_guard();
         }
     }
 }
@@ -2110,7 +2110,7 @@ void TObjPlayer::apply_damped_velocity_if_free() {
     }
 }
 
-void TObjPlayer::start_use_item_action() {
+void TObjPlayer::start_guard_reaction() {
     Vec saved_velocity;
 
     VecCopy(&saved_velocity, &this->velocity);
@@ -2118,7 +2118,7 @@ void TObjPlayer::start_use_item_action() {
     this->run_action_state_phase(this->mode, 6);
     VecCopy(&this->velocity, &saved_velocity);
     this->clear_actor_flags(0x10000);
-    this->use_current_item();
+    this->perform_guard();
     if (this->obj_isState2_324()) {
         this->current_action = (s16)get_no_action();
     }
@@ -2148,7 +2148,7 @@ G_ShieldAttack_6x4A &G_ShieldAttack_6x4A::operator=(const G_ShieldAttack_6x4A &s
     return *this;
 }
 
-void TObjPlayer::send_object_id_packet() {
+void TObjPlayer::send_6x4A_shield_attack() {
     G_ShieldAttack_6x4A msg;
 
     if ((this == NULL) || !this->obj_isState2_324()) {
@@ -2204,10 +2204,10 @@ void TObjPlayer::run_guard_reaction_phase(s16 phase) {
         guard_reaction_phase8_nop();
         return;
       case 5:
-        this->send_object_id_packet();
+        this->send_6x4A_shield_attack();
         return;
       case 0:
-        this->start_use_item_action();
+        this->start_guard_reaction();
         return;
       case 1:
         apply_damped_velocity_if_free();

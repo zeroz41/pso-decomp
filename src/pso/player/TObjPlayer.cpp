@@ -1952,7 +1952,7 @@ void TObjPlayer::send_unequip_held_item() {
     }
 }
 
-void TObjPlayer::use_current_item() {
+void TObjPlayer::perform_guard() {
     Vec position;
     TItem *item;
 

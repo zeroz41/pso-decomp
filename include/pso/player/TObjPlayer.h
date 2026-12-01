@@ -901,7 +901,8 @@ struct TObjPlayer : public TObjChara {
     void dispatch_action(s32 key, s32 amount);
     s32 can_inventory_accept_item(TItemData *item);
     s32 update_target_lock();
-    void use_current_item();
+    // Runs the equipped shield's guard action, or the plain TEffGuard effect without a shield.
+    void perform_guard();
     void unequip_all_units();
     void equip_item_to_slot(TItem *item, s32 slot);
     static void bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventoryItem *records, int count);
@@ -1018,7 +1019,7 @@ struct TObjPlayer : public TObjChara {
     static void for_each_player_slot(void (*callback)(TObjPlayer *));
     // Restores the player to full health and clears its status effects.
     static void recover_player_full(TObjPlayer *player);
-    void send_object_id_packet();
+    void send_6x4A_shield_attack();
     void update_action_state();
     s32 is_item_area_enabled_here();
     s32 is_flag30_8_set();
@@ -1110,7 +1111,7 @@ struct TObjPlayer : public TObjChara {
     void enter_attack_stage3();
     void start_action_0e();
     void end_freeze_action();
-    void start_use_item_action();
+    void start_guard_reaction();
     s32 try_equip_item(s16 tech);
     s32 can_start_technique(s32 tech);
     void check_attack_stage2_input();

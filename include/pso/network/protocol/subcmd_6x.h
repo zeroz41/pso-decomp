@@ -1410,9 +1410,10 @@ struct G_SetTelepipeState_6x68 {
 };
 LAYOUT_ASSERT(G_SetTelepipeState_6x68Size, sizeof(G_SetTelepipeState_6x68) == 0x1C);
 
-// 6x4A: A player's shield blocks an attack. Sent by TObjPlayer::send_object_id_packet; received by
-// handle_6x4A_shield_attack. Size checked: G_ShieldAttack_6x4A::init sets the header size to 1
-// word.
+// 6x4A: A player guards against an attack that missed them (action state 10: the shield's guard, or
+// TEffGuard without a shield). Sent by TObjPlayer::send_6x4A_shield_attack; handle_6x4A_shield_attack
+// starts the guard reaction on the other clients. Size checked: G_ShieldAttack_6x4A::init sets the
+// header size to 1 word.
 struct G_ShieldAttack_6x4A {
  struct G_ClientIDHeader header;
  void init();
