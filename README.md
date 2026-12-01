@@ -82,6 +82,7 @@ in assembly: `tools/orig_asm.py` rebuilds their bodies from your disc before any
 Built with [decomp-toolkit](https://github.com/encounter/decomp-toolkit), [objdiff](https://github.com/encounter/objdiff)
 and [dtk-template](https://github.com/encounter/dtk-template). The Dolphin SDK and runtime sources are adapted from
 other GameCube decompilations; [third_party/](third_party/README.md) lists them.
+----disclaimer. DTK was custom patched by this project this failed on Epilogue. Splits had to be manually fixed.
 
 ## Legal
 
