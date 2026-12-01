@@ -1,13 +1,9 @@
 #include "types.h"
-#include <cri/BinomialCoefficient.h>
+#include <ginja/BinomialCoefficient.h>
 
 // Where fractional_part leaves the whole part it drops.
 f32 fractional_part_whole;
 
-#pragma push
-#pragma optimize_for_size off
-#pragma scheduling off
-#pragma peephole off
 s32 calc_binomial_coefficient(s32 n, s32 k) {
     s32 d = 1;
     s32 r = 1;
@@ -18,7 +14,6 @@ s32 calc_binomial_coefficient(s32 n, s32 k) {
     }
     return r / d;
 }
-#pragma pop
 
 // MSL math.h's inline float classification and split.
 inline int __fpclassifyf(float __value) {
@@ -60,10 +55,6 @@ inline float modff(float x, float *iptr) {
     *iptr = (float) i;
     return frac;
 }
-#pragma push
-#pragma peephole off
-#pragma scheduling off
 f32 fractional_part(f32 x) {
     return modff(x, &fractional_part_whole);
 }
-#pragma pop

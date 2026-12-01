@@ -1588,7 +1588,9 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "adx/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
     }),
     # Sega's Ginja model library.
-    ("ginja", 0x803D6538, "GC/2.6", _switch(cflags_middleware, "-O3,p", "-opt nopeephole"), {
+    ("ginja", 0x803D6214, "GC/2.6", _switch(cflags_middleware, "-O3,p", "-opt nopeephole"), {
+        # -inline on: fractional_part inlines math.h's modff.
+        "BinomialCoefficient.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")},
         # -inline off,deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
         # sit before the function's int->double conversion constants (0x805E0E40); only deferred compilation emits that order.
         "GinjaPerspective.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline off,deferred")},

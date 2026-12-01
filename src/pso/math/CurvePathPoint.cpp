@@ -1,5 +1,5 @@
 #include "types.h"
-#include <cri/BinomialCoefficient.h>
+#include <ginja/BinomialCoefficient.h>
 #include "pso/system/vector.h"
 #include <ginja/MatrixStack.h>
 #include "pso/effect/TDuelEffectString.h"

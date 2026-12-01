@@ -13,7 +13,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/ui/window/WindowDrawContext.h"
-#include <cri/BinomialCoefficient.h>
+#include <ginja/BinomialCoefficient.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 const char *TWindowDD_WS_Word::class_name = "TWindowDD_WS_Word";

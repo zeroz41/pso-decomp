@@ -3,7 +3,7 @@
 #include "pso/ui/window/KeyboardTextBuffer.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/ui/Language.h"
-#include <cri/FloatRound.h>
+#include <ginja/FloatRound.h>
 #include "pso/system/memory.h"
 #include "pso/system/ArrayCount.h"
 

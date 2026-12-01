@@ -3,8 +3,6 @@
 #include <ginja/GinjaView.h>
 #include "pso/math/AngleUnits.h"
 
-#pragma push
-#pragma scheduling off
 void init_ninja_camera(NJS_CAMERA *camera) {
     camera->px = 0.0f;
     camera->py = 0.0f;
@@ -17,4 +15,3 @@ void init_ninja_camera(NJS_CAMERA *camera) {
     camera->n_clip = -1.0f;
     camera->f_clip = -60000.0f;
 }
-#pragma pop
