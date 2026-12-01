@@ -3675,7 +3675,7 @@ void qst_op_clear_switch_flag_sync() {
     s32 y = qst_args[1].i;
     pkt.init();
     pkt.header.client_id = NO_ENTITY_ID;
-    pkt.unused1 = 0;
+    pkt.client_id = 0;
     pkt.switch_id = y;
     pkt.floor = x;
     pkt.flags = 0;
@@ -3688,7 +3688,7 @@ void qst_op_set_switch_flag_sync() {
     s32 y = qst_args[1].i;
     pkt.init();
     pkt.header.client_id = NO_ENTITY_ID;
-    pkt.unused1 = 0;
+    pkt.client_id = 0;
     pkt.switch_id = y;
     pkt.floor = x;
     pkt.flags = 1;
@@ -3994,7 +3994,7 @@ void qst_op_create_bgmctrl() {
 void qst_op_update_switch_flag(s32 regs) {
     G_SwitchStateChanged_6x05 pkt;
     pkt.init();
-    pkt.unused1 = 0;
+    pkt.client_id = 0;
     pkt.header.client_id = NO_ENTITY_ID;
     pkt.switch_id = qst_registers[(u8)regs++].i;
     pkt.floor = qst_registers[(u8)regs++].i;

@@ -55,7 +55,7 @@ void *copy_subcommand_header(void *dst, const void *src);
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).
 struct G_SwitchStateChanged_6x05 {
  G_ClientIDHeader header;  // client_id: the object that changed it
- u16 unused1;
+ u16 client_id;  // the sender's client id, or 0; never read, and bswap leaves it big-endian
  u16 unused2;
  u16 switch_id;
  s8 floor;

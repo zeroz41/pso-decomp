@@ -130,7 +130,7 @@ void TOSwitchItem::send_switch_on() {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
     cmd.header.client_id = this->get_entity_id();
-    cmd.unused1 = 0;
+    cmd.client_id = 0;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();
     cmd.flags = items_present != 0;

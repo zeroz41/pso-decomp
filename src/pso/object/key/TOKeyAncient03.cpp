@@ -64,7 +64,7 @@ void TOKeyAncient03::send_switch_changed(s32 flags) {
     G_SwitchStateChanged_6x05 cmd;
     cmd.init();
     cmd.header.client_id = entity_id;
-    cmd.unused1 = local_client_id;
+    cmd.client_id = local_client_id;
     cmd.switch_id = switch_id;
     cmd.floor = get_current_floor();
     cmd.flags = flags;

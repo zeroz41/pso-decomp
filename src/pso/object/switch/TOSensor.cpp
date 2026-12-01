@@ -63,7 +63,7 @@ void TOSensor::update_armed_switch() {
             trigger_activate_sound();
             cmd.init();
             cmd.header.client_id = entity_id;
-            cmd.unused1 = local_client_id;
+            cmd.client_id = local_client_id;
             cmd.switch_id = switch_id;
             cmd.floor = get_current_floor();
             cmd.flags = 1;
