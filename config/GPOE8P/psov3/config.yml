@@ -6009,7 +6009,6 @@ force_active:
   - state_action_noop__13TBoss5GryphonFv
   - set_tombstone_position
   - __as__22ChoiceSearchResultListFRC22ChoiceSearchResultList
-  - __sinit_CsnQuery_cpp__Fv
   - copy_graph_sample__FP14TDLGraphSampleP14TDLGraphSample
   - draw_digit_quad__17TDuelEffectNumberFP14QuadSpriteRectPffff
   - canadin_capture_node_points__FP10NJS_OBJECT

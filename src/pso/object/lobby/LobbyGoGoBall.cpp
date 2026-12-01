@@ -498,7 +498,8 @@ void TObjGoGoBall::draw_shadow_on_ground() {
     hit = csnVectorUnder(&position, ground_candidates.groups, 0x15);
     if (hit != 0) {
         CsnContact *src = hit->contact;
-        CsnContact ground;
+        // The ground plane under the ball: the contact's point and normal.
+        ReflectionPlane ground;
         ground.point.x = src->point.x;
         ground.point.y = src->point.y;
         ground.point.z = src->point.z;

@@ -25,7 +25,7 @@ struct WallRayResult {
     s32 index;  // the ray that went deepest
     f32 depth;
 
-    WallRayResult *init();
+    WallRayResult();
 };
 
 LAYOUT_ASSERT(WallRayResultSize, sizeof(WallRayResult) == 0x10);
@@ -67,7 +67,6 @@ s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit);
 struct CsnContact;
 struct CsnHit;
 
-CsnContact *init_csn_contact(CsnContact *contact);
 void init_csn_hit(CsnHit *hit);
 
 // A wall polygon prepare_wall_query_polygons copies into the scene buffer,

@@ -24,6 +24,7 @@ struct CsnContact {
     Vec normal;
     u32 flags;
 
+    CsnContact();
     void reset();
 };
 
@@ -31,7 +32,7 @@ struct CsnHit {
     u32 hit_mask;
     CsnContact *contact;
 
-    CsnHit *init_and_return();
+    CsnHit();
 };
 
 LAYOUT_ASSERT(CsnContactSize, sizeof(CsnContact) == 0x1C);
