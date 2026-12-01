@@ -327,7 +327,7 @@ void TObjCityDoor_Warp::render() {
 }
 
 s32 TObjCityDoor_Warp::is_rader_map_active() {
-    saddr stage;
+    s32 stage;
 
     if (is_split_screen_active() == 1) {
         if (get_game_play_mode() == 1) {

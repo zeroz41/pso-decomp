@@ -228,9 +228,7 @@ void TODoorJungleMain::render() {
 }
 
 void TODoorJungleMain::load_resources() {
-    saddr created;
-    created = (saddr)new BmlResource(0x1, &bm_o_jungle_doormain_resource_descriptor, 0, 0, NULL);
-    TODoorJungleMain::bml_resource = (BmlResource *)created;
+    TODoorJungleMain::bml_resource = new BmlResource(0x1, &bm_o_jungle_doormain_resource_descriptor, 0, 0, NULL);
     door_jungle_main_gvm_texture = LoadPvmFileTls("o_jungle_doormain.gvm");
 }
 

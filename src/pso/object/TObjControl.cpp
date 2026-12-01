@@ -204,7 +204,7 @@ TObjEnemy* TObjEnemy::groupRoot() {
 }
 
 s32 TObjEnemy::has_group() {
-    return reinterpret_cast<saddr>(groupRoot()) ? 1 : 0;
+    return groupRoot() != NULL ? 1 : 0;
 }
 
 s32 TObjEneBeastBase::countChildren() {

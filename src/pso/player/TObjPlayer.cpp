@@ -332,7 +332,7 @@ TObjPlayer::TObjPlayer(TObject *parent, s32 slot, s32 role, TPlyCharData *record
     assign_owner_ids();
     this->setup_fresh_player_state(record);
     this->load_pending_actions(record);
-    TObjPlayer::set_com_card_window((saddr)((this->get_entity_id())));
+    TObjPlayer::set_com_card_window(this->get_entity_id());
 }
 
 TObjPlayer::TObjPlayer(TObject *parent, PlayerSyncRecord *record) : TObjChara(parent) {
@@ -864,7 +864,7 @@ void TObjPlayer::update_position(PlayerSyncRecord *record) {
 
 void TObjPlayer::send_selected_spawn_position(u16 id) {
     G_SetPosition_6x3F m;
-    saddr found;
+    s32 found;
     TObjPlayerSet *o;
     found = 0;
     for (o = (TObjPlayerSet *)tl_06->m_down; o != NULL; o = (TObjPlayerSet *)o->m_next) {
@@ -6189,7 +6189,7 @@ TPlayerLobbyMarker *TObjPlayer::set_lobby_marker(u8 material) {
     return lobby_marker;
 }
 
-void TObjPlayer::reset_pose() { this->clear_actor_flags((uaddr)((void*)0x800)); update_rotation(); }
+void TObjPlayer::reset_pose() { this->clear_actor_flags(0x800); update_rotation(); }
 
 void TObjPlayer::restore_hp_and_tp() {
     set_hp_clamped(hpmax);

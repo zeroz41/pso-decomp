@@ -170,7 +170,7 @@ void TODoorFourLightBase::render_lights() {
 }
 
 void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
-    saddr eval_flags;
+    u32 eval_flags;
     NJS_OBJECT *child;
     NJS_OBJECT *cur;
     cur = (NJS_OBJECT *)node_data;

@@ -291,7 +291,7 @@ f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
 
     if ((u16) this->entity_id >= 0x1000U) {
         reset_state();
-        if (((uaddr) this->set_entry != 0U) && (access_object_saved_state(&saved_state, 1) != 0)) {
+        if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = 1;
             access_object_saved_state(&saved_state, 0);
             send_object_state_update(&saved_state);
@@ -570,7 +570,7 @@ f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
     if ((u16) this->entity_id >= 0x1000U) {
         this->hit_count = (this->hit_count + 1);
-        if (((uaddr) this->set_entry != 0U) && (access_object_saved_state(&saved_state, 1) != 0)) {
+        if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = this->hit_count;
             access_object_saved_state(&saved_state, 0);
             send_object_state_update(&saved_state);

@@ -1001,7 +1001,6 @@ struct TObjPlayer : public TObjChara {
     void update_walk_movement();
     void check_idle_movement_request();
     void push_to_list(s32 id);
-    static saddr run_and_return_arg(saddr queue);
     u8 get_mag_level();
     const Vec *get_guild_return_position();
     static void heap_alloc(void* a0);

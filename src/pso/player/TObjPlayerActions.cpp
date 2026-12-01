@@ -784,7 +784,7 @@ void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
     }
 }
 
-void TObjPlayer::init_flags_vec4() { set_indexed_flags((saddr)((void*)0), (saddr)((void*)1)); render_material_state.reset_fade_color(); }
+void TObjPlayer::init_flags_vec4() { set_indexed_flags(0, 1); render_material_state.reset_fade_color(); }
 
 void TObjPlayer::update_warp_relocation() {
     Vec pos;
@@ -1085,7 +1085,7 @@ s32 TObjPlayer::try_change_action() {
         if (anim_state.get_action_id() == 16) {
             run_action_state_phase(16, 5);
         } else {
-            this->clear_actor_flags((uaddr)((void*)(0x10000)));
+            this->clear_actor_flags(0x10000);
             run_action_state_phase(anim_state.get_action_id(), 5);
             anim_state.set_action_id(0);
         }
@@ -1094,7 +1094,7 @@ s32 TObjPlayer::try_change_action() {
     return 0;
 }
 
-void TObjPlayer::clear_flag() { clear_actor_flags((uaddr)((void*)((void*)0x10000))); clear_velocity(); }
+void TObjPlayer::clear_flag() { clear_actor_flags(0x10000); clear_velocity(); }
 
 void TObjPlayer::apply_velocity_if_free() {
     if (resolve_move_collision() == 0) {
@@ -1321,7 +1321,7 @@ void TObjPlayer::update_timer_action() {
         this->frame_timer = timer;
         if (timer < 0.0f) {
             this->resume_motion();
-            this->protection.set_frames((saddr)this->get_getup_protection_ticks());
+            this->protection.set_frames(this->get_getup_protection_ticks());
             this->send_current_position();
         }
         break;
@@ -1780,7 +1780,7 @@ void TObjPlayer::complete_fall_reaction() {
         break;
     case 2:
         if (this->motion_flags & MOTION_HELD) {
-            this->protection.set_frames((saddr)get_getup_protection_ticks());
+            this->protection.set_frames(get_getup_protection_ticks());
             send_current_position();
         }
         break;
@@ -3771,7 +3771,7 @@ s32 TObjPlayer::update_aim_target() {
     return 0;
 }
 
-void TObjPlayer::clear_override_speed_and_velocity() { clear_motion_flags((saddr)((void*)MOTION_OVERRIDE_SPEED)); clear_velocity(); }
+void TObjPlayer::clear_override_speed_and_velocity() { clear_motion_flags(MOTION_OVERRIDE_SPEED); clear_velocity(); }
 
 void TObjPlayer::update_run_movement() {
     s32 ang;
@@ -4025,7 +4025,7 @@ void TObjPlayer::calc_movement_target(s32 angle, f32 *out_x, f32 *out_z) {
 }
 #pragma pop
 
-void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags((saddr)((void*)MOTION_OVERRIDE_SPEED)); }
+void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags(MOTION_OVERRIDE_SPEED); }
 
 void TObjPlayer::update_walk_movement() {
     s32 ang;
@@ -4196,7 +4196,7 @@ s16 TObjPlayer::get_idle_animation() {
     return action_provider->get_idle_action();
 }
 
-void TObjPlayer::cleanup_idle_entry() { clear_actor_flags((uaddr)((void*)0xF00)); clear_state_flags((s32)(0x80)); move_speed.set_run_counter(0); this->resume_motion(); clear_velocity(); death_sink.reset(); }
+void TObjPlayer::cleanup_idle_entry() { clear_actor_flags(0xF00); clear_state_flags(0x80); move_speed.set_run_counter(0); this->resume_motion(); clear_velocity(); death_sink.reset(); }
 
 void TObjPlayer::exit_idle_state() {  }
 

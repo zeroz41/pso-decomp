@@ -446,5 +446,5 @@ void init_character_action_config(TPlyDispConfig *config) { config->m_secondary_
 
 void TPlyDispConfigSmth::init_tag(s32 row, s32 index, s32 mode, u16 slot) { set_tag(row, index, mode, slot); }
 
-void TObjPlayer::clear_flag_80000() { clear_state_flags((saddr)((void*)0x80000)); }
-void TObjPlayer::set_flag_80000() { set_state_flags((uaddr)((void*)0x80000)); }
+void TObjPlayer::clear_flag_80000() { clear_state_flags(0x80000); }
+void TObjPlayer::set_flag_80000() { set_state_flags(0x80000); }

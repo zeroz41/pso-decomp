@@ -1042,15 +1042,15 @@ void TPlayerBattleCtrl::init_battle_round() {
 
 void TPlayerBattleCtrl::start_duel_battle() {
     const char *name;
-    uaddr p;
+    TObjPlayer *p;
     s32 area;
     s32 i;
     start_duel_stub_a(4);
     start_duel_stub_b();
     start_time = OSGetTime();
     TLobby::handle_battle_result((u16)local_client_id, 1);
-    if ((p = (saddr)get_local_player()) != 0) {
-        obj_clear_flag30_20000((TObjBase *)p);
+    if ((p = get_local_player()) != NULL) {
+        obj_clear_flag30_20000(p);
     }
     reset_score_counters();
     area = get_current_floor_area();

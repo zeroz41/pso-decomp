@@ -65,12 +65,10 @@ void TObjDoorJung::free_buffers() {
 
 
 void load_door_jung_resources(void) {
-    saddr handle;
     NJS_OBJECT *model;
     NJS_OBJECT *node;
 
-    handle = (saddr)new BmlResource(5, &bm_obj_beamdoa_resource_descriptor, 0, 0, NULL);
-    door_jung_resource_handle = (BmlResource *)handle;
+    door_jung_resource_handle = new BmlResource(5, &bm_obj_beamdoa_resource_descriptor, 0, 0, NULL);
     door_jung_texlist = get_bml_texlist(door_jung_resource_handle, 0);
     model = get_bml_model(door_jung_resource_handle, 1);
     node = model->child;

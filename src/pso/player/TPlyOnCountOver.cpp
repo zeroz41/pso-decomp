@@ -741,7 +741,7 @@ TPlyOnCountOver::~TPlyOnCountOver() {}
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
 
 void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
-s32 TObjPlayer::check_flag_400000() { return check_flag((saddr)((void*)0x400000)); }
+s32 TObjPlayer::check_flag_400000() { return check_flag(0x400000); }
 void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
 s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
 PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
