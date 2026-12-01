@@ -111,9 +111,9 @@ u32 salInitDsp(u32 flags) {
 }
 
 
-void salCtrlDsp(saddr dest) {
+void salCtrlDsp(s16 *dest) {
     u16 *mail;
-    salBuildCommandList((s16 *)dest, salGetStartDelay());
+    salBuildCommandList(dest, salGetStartDelay());
     mail = dspCmdList;
     salDspIsDone = 0;
     PPCSync();

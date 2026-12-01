@@ -516,7 +516,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
                 pb->adpcm.a[i][0] = adpcmInfo->coefTab[i][0];
                 pb->adpcm.a[i][1] = adpcmInfo->coefTab[i][1];
               }
-              addr = (base = (u32)(uaddr)dsp_vptr->smp_info.addr * 2) + 2;
+              addr = (base = dsp_vptr->smp_info.addr * 2) + 2;
               dsp_vptr->playInfo.posHi = dsp_vptr->playInfo.posLo = 0;
               if ((dsp_vptr->smp_info.compType == 4) ||
                   (dsp_vptr->smp_info.compType == 5)) {
@@ -545,7 +545,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
                 pb->adpcm.a[i][0] = adpcmInfo->coefTab[i][0];
                 pb->adpcm.a[i][1] = adpcmInfo->coefTab[i][1];
               }
-              addr = (base = (u32)(uaddr)dsp_vptr->smp_info.addr * 2) + offset * 16 + 2;
+              addr = (base = dsp_vptr->smp_info.addr * 2) + offset * 16 + 2;
               dsp_vptr->playInfo.posHi = offset * 0xE;
               dsp_vptr->playInfo.posLo = 0;
             } break;
@@ -557,7 +557,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
                 pb->adpcm.a[i][0] = 0;
                 pb->adpcm.a[i][1] = 0;
               }
-              addr = (u32)dsp_vptr->smp_info.offset + (base = (u32)(uaddr)dsp_vptr->smp_info.addr);
+              addr = (u32)dsp_vptr->smp_info.offset + (base = dsp_vptr->smp_info.addr);
               dsp_vptr->playInfo.posHi = dsp_vptr->smp_info.offset;
               dsp_vptr->playInfo.posLo = 0;
             } break;
@@ -570,7 +570,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
                 pb->adpcm.a[i][0] = 0;
                 pb->adpcm.a[i][1] = 0;
               }
-              addr = dsp_vptr->smp_info.offset + (base = (u32)(uaddr)dsp_vptr->smp_info.addr >> 1);
+              addr = dsp_vptr->smp_info.offset + (base = dsp_vptr->smp_info.addr >> 1);
               dsp_vptr->playInfo.posHi = dsp_vptr->smp_info.offset;
               dsp_vptr->playInfo.posLo = 0;
             } break;
@@ -600,7 +600,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               case 5: {
                 u32 bn;
                 u32 bo;
-                loopAddr = ((u32)(uaddr)dsp_vptr->vSampleInfo.loopBufferAddr * 2) + 2;
+                loopAddr = (dsp_vptr->vSampleInfo.loopBufferAddr * 2) + 2;
                 endAddr = dsp_vptr->smp_info.loop + dsp_vptr->smp_info.loopLength - 1;
                 bn = endAddr / 14;
                 bo = endAddr - (bn * 0xE);
@@ -692,7 +692,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
                 u32 bo;
                 bn = (dsp_vptr->vSampleInfo.loopBufferLength - 1) / 14;
                 bo = (dsp_vptr->vSampleInfo.loopBufferLength - 1) - (bn * 14);
-                tmp_addr = ((u32)(uaddr)dsp_vptr->vSampleInfo.loopBufferAddr * 2) + bn * 16 + 2 + bo;
+                tmp_addr = (dsp_vptr->vSampleInfo.loopBufferAddr * 2) + bn * 16 + 2 + bo;
                 dsp_vptr->smp_info.addr = dsp_vptr->vSampleInfo.loopBufferAddr;
                 pb->addr.endAddressHi = tmp_addr >> 0x10;
                 pb->addr.endAddressLo = tmp_addr;
@@ -868,7 +868,7 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
             pb->update.updNum[s] = 0;
           }
           pptr = (u16 *)dsp_vptr->patchData;
-          pend = (u16 *)((uaddr)dsp_vptr->patchData + 0x80);
+          pend = pptr + 0x40;
           if (mix_start != 0) {
             ;
             pptr[0] = 7;

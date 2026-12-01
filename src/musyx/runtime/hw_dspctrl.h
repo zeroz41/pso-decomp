@@ -56,7 +56,7 @@ typedef struct ADSR_VARS {
 } ADSR_VARS;
 typedef struct SAMPLE_INFO {
   u32 info;
-  void* addr;
+  u32 addr;
   void* extraData;
   u32 offset;
   u32 length;
@@ -169,7 +169,7 @@ typedef struct _PB {
   u16 streamLoopCnt;
 } _PB;
 typedef struct VSampleInfo {
-  void* loopBufferAddr;
+  u32 loopBufferAddr;
   u32 loopBufferLength;
   u8 inLoopBuffer;
 } VSampleInfo;
