@@ -920,8 +920,6 @@ void TBoss2DeRolLe::backup_pos() {
     VecCopy(&center, &body_center);
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::update_body_colliders() {
     Vec offsets[3];
@@ -931,7 +929,6 @@ void TBoss2DeRolLe::update_body_colliders() {
     update_local_colliders_from_world(offsets);
 }
 
-#pragma pop
 
 }
 
@@ -1238,17 +1235,14 @@ void TBoss2DeRolLe::spawn_photon_pad(s32 joint, s32 level) {
     joints[joint]->start_pad_flash();
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::calc_offset_position() {
     VecCopy(&laser_light_pos, &part_points[0]);
-    laser_light_pos.x = 30.0f * part_points[1].x + laser_light_pos.x;
-    laser_light_pos.y = 30.0f * part_points[1].y + laser_light_pos.y;
-    laser_light_pos.z = 30.0f * part_points[1].z + laser_light_pos.z;
+    laser_light_pos.x = __fmadds(30.0f, part_points[1].x, laser_light_pos.x);
+    laser_light_pos.y = __fmadds(30.0f, part_points[1].y, laser_light_pos.y);
+    laser_light_pos.z = __fmadds(30.0f, part_points[1].z, laser_light_pos.z);
 }
 
-#pragma pop
 
 void TBoss2DeRolLe::activate_laser_light() {
     if (laser_light != NULL) {
@@ -1489,8 +1483,6 @@ void TBoss2DeRolLe::advance_action_sequence() {
     set_state_and_send(mode);
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::update_particle_ctrls() {
     Vec t;
@@ -1534,7 +1526,7 @@ void TBoss2DeRolLe::update_particle_ctrls() {
                     t.y = -5.0f;
                     t.x += lim;
                     splash_ctrls[k * 2]->set_position(&t);
-                    t.x -= 2.0f * lim;
+                    t.x = __fnmsubs(2.0f, lim, t.x);
                     splash_ctrls[k * 2 + 1]->set_position(&t);
                 } else {
                     splash_ctrls[k * 2]->enable();
@@ -1559,7 +1551,6 @@ void TBoss2DeRolLe::update_particle_ctrls() {
     }
 }
 
-#pragma pop
 
 void TBoss2DeRolLe::release_splash_particles(TParticleCtrl *ctrl) {
     TObjBoss2RaftSplash::release_splash_children(ctrl);
@@ -1569,19 +1560,16 @@ void TBoss2DeRolLe::spawn_ceil_junk(Vec *pos) {
     TObjBoss2CeilJunk::create_particle(pos, 289);
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::spawn_offset_particle(Vec *position, f32 height, f32 distance) {
     Vec pos;
     VecCopy(&pos, position);
-    pos.x = -((ninja_camera.vx * distance) - pos.x);
-    pos.y -= (ninja_camera.vy * distance) - height;
-    pos.z = -((ninja_camera.vz * distance) - pos.z);
+    pos.x = __fnmsubs(ninja_camera.vx, distance, pos.x);
+    pos.y -= __fmsubs(ninja_camera.vy, distance, height);
+    pos.z = __fnmsubs(ninja_camera.vz, distance, pos.z);
     spawn_particle_effect_with_flags(&pos, 295, 0x40);
 }
 
-#pragma pop
 
 void TBoss2DeRolLe::update_projectile_spawns() {
     Vec *mid;
@@ -1627,8 +1615,6 @@ void TBoss2DeRolLe::advance_phase_wrap() {
 
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 
 #define SWAP_COLOR_HALVES(x) ((((x) & 0xFF00) << 16) | ((x) >> 16) | (((x) & 0xFF) << 16))
 
@@ -1644,7 +1630,7 @@ void TBoss2DeRolLe::update_pulsing_colors() {
     if (t > 1.0f) {
         t = 2.0f - t;
     }
-    v = __cvt_fp2unsigned(255.0f * (0.9f * t + 0.1f));
+    v = __cvt_fp2unsigned(255.0f * __fmadds(0.9f, t, 0.1f));
     c = 0xFF000000;
     c |= v << 16;
     c |= v >> 2;
@@ -1663,7 +1649,7 @@ void TBoss2DeRolLe::update_pulsing_colors() {
         if (ph > 1.0f) {
             t = 2.0f - ph;
         }
-        v = __cvt_fp2unsigned(255.0f * (0.9f * t + 0.1f));
+        v = __cvt_fp2unsigned(255.0f * __fmadds(0.9f, t, 0.1f));
         c = 0xFF000000;
         c |= v << 16;
         c |= v << 8;
@@ -1671,7 +1657,6 @@ void TBoss2DeRolLe::update_pulsing_colors() {
     }
 }
 
-#pragma pop
 
 #undef SWAP_COLOR_HALVES
 
@@ -1796,8 +1781,6 @@ void TBoss2DeRolLe::handle_opening_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
     Vec *p = &state_vectors[0];
@@ -1885,7 +1868,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
                     state_ints[0] = 0;
                     VecCopy(&v1, &position);
                     vec3_add_to(&v1, p);
-                    v1.x += 30.0f * calc_elapsed_scaled();
+                    v1.x = __fmadds(30.0f, calc_elapsed_scaled(), v1.x);
                     v1.y = -5.0f;
                     v1.z += 70.0f;
                     spawn_ceil_junk(&v1);
@@ -1895,7 +1878,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
                     state_ints[0] = 0;
                     VecCopy(&v2, &position);
                     vec3_add_to(&v2, p);
-                    v2.x += 40.0f * calc_elapsed_scaled();
+                    v2.x = __fmadds(40.0f, calc_elapsed_scaled(), v2.x);
                     v2.y = -5.0f;
                     v2.z += 40.0f;
                     spawn_ceil_junk(&v2);
@@ -1904,7 +1887,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
                 state_ints[0] = 0;
                 VecCopy(&v3, &position);
                 vec3_add_to(&v3, p);
-                v3.x += 30.0f * calc_elapsed_scaled();
+                v3.x = __fmadds(30.0f, calc_elapsed_scaled(), v3.x);
                 v3.y = -5.0f;
                 v3.z += 70.0f;
                 spawn_ceil_junk(&v3);
@@ -1927,8 +1910,8 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
         case 2:
             break;
         case 3:
-            position.x = 3.0f * destination_direction.x + position.x;
-            position.z = 3.0f * destination_direction.z + position.z;
+            position.x = __fmadds(3.0f, destination_direction.x, position.x);
+            position.z = __fmadds(3.0f, destination_direction.z, position.z);
             state_floats[0] += 3.0f;
             if (state_floats[0] >= destination_distance) {
                 state_step = 4;
@@ -1950,7 +1933,6 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
     }
 }
 
-#pragma pop
 
 
 void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
@@ -2063,8 +2045,6 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
 
 extern "C" {
 
-#pragma push
-#pragma fp_contract on
 
 
 }
@@ -2190,8 +2170,8 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
         if (r != 0) {
             state_step = 1;
         }
-        position.x = motion_x.travelled * state_floats[2] + state_floats[0];
-        position.z = motion_z.travelled * state_floats[3] + state_floats[1];
+        position.x = __fmadds(motion_x.travelled, state_floats[2], state_floats[0]);
+        position.z = __fmadds(motion_z.travelled, state_floats[3], state_floats[1]);
         break;
     case 5:
         position_index = next_position_index;
@@ -2199,6 +2179,7 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
     }
 }
 
+#pragma fp_contract on
 void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
     switch (reason) {
     case 4:
@@ -2380,8 +2361,10 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
         break;
     }
 }
+#pragma fp_contract reset
 
 
+#pragma fp_contract on
 void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
     Vec va;
     Vec vb;
@@ -2542,6 +2525,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
         break;
     }
 }
+#pragma fp_contract reset
 
 
 void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
@@ -2616,7 +2600,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 state_step = 3;
                 state_floats[3] = 0.0f;
                 state_floats[1] = position.x;
-                state_floats[2] = (100.0f * state_floats[0] - state_floats[1]) / 7.0f;
+                state_floats[2] = __fmsubs(100.0f, state_floats[0], state_floats[1]) / 7.0f;
                 state_floats[4] = -(state_floats[5] / 7.0f);
                 state_floats[6] = position.z;
                 state_floats[5] = 0.0f;
@@ -2627,7 +2611,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 state_step = 4;
                 state_floats[3] = 0.0f;
                 state_floats[1] = 100.0f * state_floats[0];
-                state_floats[2] = (135.0f * state_floats[0] - state_floats[1]) / 7.0f;
+                state_floats[2] = __fmsubs(135.0f, state_floats[0], state_floats[1]) / 7.0f;
                 state_floats[6] = position.z;
                 state_floats[4] = (2.0f * (10.0f - position.z)) / 144.0f;
                 state_floats[5] = 0.0f;
@@ -2638,7 +2622,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 state_step = 5;
                 state_floats[3] = 0.0f;
                 state_floats[1] = 135.0f * state_floats[0];
-                state_floats[2] = (100.0f * state_floats[0] - state_floats[1]) / 5.0f;
+                state_floats[2] = __fmsubs(100.0f, state_floats[0], state_floats[1]) / 5.0f;
                 state_floats[7] = (1280.0f * -state_floats[0]) / 5.0f;
             }
             break;
@@ -2669,7 +2653,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 state_ints[1] = 0;
                 VecCopy(&v, &part_points[0]);
                 s = 50.0f * random_ratio();
-                v.x = v.x - state_floats[0] * s;
+                v.x = __fnmsubs(state_floats[0], s, v.x);
                 v.y = -5.0f;
                 v.z += 40.0f;
                 spawn_ceil_junk(&v);
@@ -2707,9 +2691,9 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
             break;
         case 3: {
             f32 t = frame - 6.0f;
-            position.x = state_floats[2] * t + state_floats[1];
+            position.x = __fmadds(state_floats[2], t, state_floats[1]);
             f32 h = 0.5f * state_floats[4];
-            position.z = t * (h * t + -7.0f) + state_floats[6];
+            position.z = __fmadds(t, __fmadds(h, t, -7.0f), state_floats[6]);
             if (is_passing_frame(8.5f)) {
                 play_sound(0x4003AD12, &sound_origins[0]);
             }
@@ -2717,9 +2701,9 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         }
         case 4: {
             f32 t = frame - 13.0f;
-            position.x = state_floats[2] * t + state_floats[1];
+            position.x = __fmadds(state_floats[2], t, state_floats[1]);
             f32 h = 0.5f * state_floats[4];
-            position.z = t * (h * t) + state_floats[6];
+            position.z = __fmadds(t, h * t, state_floats[6]);
             height_offset = 28.0f * t;
             if (height_offset > 4.0f) {
                 height_offset = 4.0f;
@@ -2729,7 +2713,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         case 5: {
             f32 t = frame - 20.0f;
             f32 u;
-            position.x = state_floats[2] * t + state_floats[1];
+            position.x = __fmadds(state_floats[2], t, state_floats[1]);
             u = frame - 13.0f;
             {
                 f32 h = 0.5f * state_floats[4];
@@ -2753,7 +2737,6 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
     }
 }
 
-#pragma pop
 
 
 void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
@@ -2860,8 +2843,6 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
     switch (reason) {
@@ -2903,7 +2884,7 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
             state_floats[2] += 0.2f;
             position.z -= state_floats[2];
             state_floats[0] += 0.08f;
-            position.x += state_floats[0] * state_floats[1];
+            position.x = __fmadds(state_floats[0], state_floats[1], position.x);
             state_floats[3] += 0.1f;
             height_offset -= state_floats[3];
             state_ints[4] += 256.0f;
@@ -2946,6 +2927,7 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
     }
 }
 
+#pragma fp_contract on
 void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
     Vec v;
 
@@ -3058,8 +3040,8 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
         break;
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 
 void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
     s32 i;
@@ -3165,8 +3147,6 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
     Vec v;
@@ -3201,7 +3181,7 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
         if (frame_now >= 10.0f && frame_now <= 14.0f && (f32)state_step >= 3.0f) {
             state_step = 0;
             VecCopy(&v, &position);
-            v.x = 30.0f * calc_elapsed_scaled() + v.x;
+            v.x = __fmadds(30.0f, calc_elapsed_scaled(), v.x);
             v.y = -5.0f;
             v.z += 80.0f;
             spawn_ceil_junk(&v);
@@ -3215,6 +3195,7 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
     }
 }
 
+#pragma fp_contract on
 void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
     Vec *vel;
     Vec *hit;
@@ -3433,8 +3414,8 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
         break;
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 
 void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
     switch (reason) {
@@ -3503,9 +3484,8 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 
+#pragma fp_contract on
 void TBoss2DeRolLe::handle_death_state(u32 reason) {
     CameraPlayback cam;
     Vec v;
@@ -3640,8 +3620,8 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         break;
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 
 void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
     switch (reason) {

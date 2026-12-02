@@ -246,7 +246,6 @@ void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_l
 }
 #pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TObjBoss7Tunnel::update_dust_spawn() {
     Vec v;
@@ -259,7 +258,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
         dust_timer = 30;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjBoss7Tunnel::init_effect() {
     advance_effect_timer();

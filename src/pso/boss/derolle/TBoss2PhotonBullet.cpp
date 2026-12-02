@@ -99,8 +99,6 @@ TBoss2PhotonBullet::~TBoss2PhotonBullet() {
     if (effect != NULL) { effect->queue_destruction(); effect = NULL; }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss2PhotonBullet::run_task() {
     if (travel.y > 8.7f) {
         fall += 0.05f;
@@ -108,12 +106,12 @@ void TBoss2PhotonBullet::run_task() {
             fall = 3.0f;
         }
         travel.y = travel.y - fall;
-        travel.x = 2.0f * aim.x + travel.x;
-        travel.z = 2.0f * aim.z + travel.z;
+        travel.x = __fmadds(2.0f, aim.x, travel.x);
+        travel.z = __fmadds(2.0f, aim.z, travel.z);
     } else {
         travel.y = 8.7f;
-        travel.x = aim.x * speed + travel.x;
-        travel.z = aim.z * speed + travel.z;
+        travel.x = __fmadds(aim.x, speed, travel.x);
+        travel.z = __fmadds(aim.z, speed, travel.z);
     }
     position.x = travel.x;
     position.z = travel.z;
@@ -143,7 +141,6 @@ void TBoss2PhotonBullet::run_task() {
     }
 }
 
-#pragma pop
 void TBoss2PhotonBullet::render() {
     if (grounded & 1) {
         Vec scale = { 1.0f, 1.0f, 1.0f };

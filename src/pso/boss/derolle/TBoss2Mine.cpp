@@ -426,8 +426,6 @@ void TBoss2Mine::set_launch_position_velocity(const Vec *start, const Vec *targe
     actorFlags &= ~0xA00;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss2FloorMine::state_launch(s32 reason) {
     f32 fall_time;
     f32 y;
@@ -459,8 +457,8 @@ void TBoss2FloorMine::state_launch(s32 reason) {
     case 5:
         break;
     case 0:
-        body_center.x = throw_dir.x * throw_speed + body_center.x;
-        body_center.z = throw_dir.z * throw_speed + body_center.z;
+        body_center.x = __fmadds(throw_dir.x, throw_speed, body_center.x);
+        body_center.z = __fmadds(throw_dir.z, throw_speed, body_center.z);
         throw_distance_left = throw_distance_left - throw_speed;
         if (throw_distance_left < drop_distance) {
             fall_speed = fall_speed - 0.2f;
@@ -478,10 +476,7 @@ void TBoss2FloorMine::state_launch(s32 reason) {
         break;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TBoss2FloorMine::state_armed(s32 reason) {
     u32 flags;
     s32 extra;
@@ -532,7 +527,6 @@ void TBoss2FloorMine::state_armed(s32 reason) {
         break;
     }
 }
-#pragma pop
 
 TBoss2TargetMine::TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index)
     : TBoss2Mine(parent, entity_id, set_index, 1) {
@@ -593,8 +587,6 @@ void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     this->actorFlags &= ~0xA00;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss2TargetMine::state_launch(s32 reason) {
     Vec to_target;
     f32 t;
@@ -623,8 +615,8 @@ void TBoss2TargetMine::state_launch(s32 reason) {
                 step = 1;
                 play_sound_effect(0x4003A804, &body_center, 0, 0);
             }
-            body_center.x = direction.x * launch_speed + body_center.x;
-            body_center.z = direction.z * launch_speed + body_center.z;
+            body_center.x = __fmadds(direction.x, launch_speed, body_center.x);
+            body_center.z = __fmadds(direction.z, launch_speed, body_center.z);
             break;
         case 1:
             spike_angle += 0x400;
@@ -632,8 +624,8 @@ void TBoss2TargetMine::state_launch(s32 reason) {
                 spike_angle = ANGLE_DEGREES(80);
                 step = 2;
             }
-            body_center.x = direction.x * launch_speed + body_center.x;
-            body_center.z = direction.z * launch_speed + body_center.z;
+            body_center.x = __fmadds(direction.x, launch_speed, body_center.x);
+            body_center.z = __fmadds(direction.z, launch_speed, body_center.z);
             break;
         case 2:
             rotation.x -= 0x600;
@@ -656,13 +648,13 @@ void TBoss2TargetMine::state_launch(s32 reason) {
                 homing_weight = 3.0f;
             }
             t = homing_weight / launch_speed;
-            direction.x = to_target.x * t + direction.x;
-            direction.y = to_target.y * t + direction.y;
-            direction.z = to_target.z * t + direction.z;
+            direction.x = __fmadds(to_target.x, t, direction.x);
+            direction.y = __fmadds(to_target.y, t, direction.y);
+            direction.z = __fmadds(to_target.z, t, direction.z);
             normalize_vector_safe(&direction);
-            body_center.x = direction.x * launch_speed + body_center.x;
-            body_center.y = direction.y * launch_speed + body_center.y;
-            body_center.z = direction.z * launch_speed + body_center.z;
+            body_center.x = __fmadds(direction.x, launch_speed, body_center.x);
+            body_center.y = __fmadds(direction.y, launch_speed, body_center.y);
+            body_center.z = __fmadds(direction.z, launch_speed, body_center.z);
             break;
         }
         update_move_flag();
@@ -671,10 +663,7 @@ void TBoss2TargetMine::state_launch(s32 reason) {
         break;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TBoss2TargetMine::state_armed(s32 reason) {
     Vec to_target;
     f32 s;
@@ -715,9 +704,9 @@ void TBoss2TargetMine::state_armed(s32 reason) {
             if (s > 4.0f) {
                 s = 4.0f;
             }
-            body_center.x = to_target.x * s + body_center.x;
+            body_center.x = __fmadds(to_target.x, s, body_center.x);
             body_center.y = target_pos.y;
-            body_center.z = to_target.z * s + body_center.z;
+            body_center.z = __fmadds(to_target.z, s, body_center.z);
         }
         set_state_by_distance(timer);
         update_pulse_state();
@@ -732,4 +721,3 @@ void TBoss2TargetMine::state_armed(s32 reason) {
         break;
     }
 }
-#pragma pop

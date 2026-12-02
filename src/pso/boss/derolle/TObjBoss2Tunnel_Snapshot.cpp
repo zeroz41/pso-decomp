@@ -243,8 +243,6 @@ f32 normalize_vector_safe(Vec *vector) {
     return length;
 }
 
-#pragma push
-#pragma fp_contract on
 f32 normalize_vector_xz(Vec *vector) {
     f32 x;
     f32 z;
@@ -253,7 +251,7 @@ f32 normalize_vector_xz(Vec *vector) {
 
     z = vector->z;
     x = vector->x;
-    length_sq = (x * x) + (z * z);
+    length_sq = __fmadds(x, x, z * z);
     if (0.0f != length_sq) {
         inv_length = 1.0f / newton_sqrtf(length_sq);
         if (is_float_nonfinite(inv_length)) {
@@ -270,7 +268,6 @@ f32 normalize_vector_xz(Vec *vector) {
     return 0.0f;
 }
 
-#pragma pop
 
 void store_inverse_current_matrix(NJS_CAMERA *camera, CameraMatrix *view) {
     push_matrix();
@@ -279,8 +276,6 @@ void store_inverse_current_matrix(NJS_CAMERA *camera, CameraMatrix *view) {
     pop_matrix();
 }
 
-#pragma push
-#pragma fp_contract on
 void transform_vec_by_camera(NJS_CAMERA *camera, const Vec *in, Vec *out) {
     push_matrix();
     premultiply_matrix(NULL, TCameraCtrl::get_view_matrix());
@@ -289,7 +284,7 @@ void transform_vec_by_camera(NJS_CAMERA *camera, const Vec *in, Vec *out) {
 }
 
 s32 is_vec_xz_cross_negative(const Vec *a, const Vec *b) {
-    if (a->z * b->x - a->x * b->z >= 0.0f) {
+    if (__fmsubs(a->z, b->x, a->x * b->z) >= 0.0f) {
         return 0;
     }
     return 1;
@@ -304,8 +299,8 @@ void rotate_xz_pair_by_angle(f32 *x, f32 *z, s32 angle) {
     sin_a = sin_table_lookup(angle);
     x0 = *x;
     z0 = *z;
-    *z = (cos_a * z0) - (sin_a * x0);
-    *x = (sin_a * z0) + (cos_a * x0);
+    *z = __fmsubs(cos_a, z0, sin_a * x0);
+    *x = __fmadds(sin_a, z0, cos_a * x0);
 }
 
 void rotate_vec_xz(const Vec *in, Vec *out, s32 angle) {
@@ -317,11 +312,10 @@ void rotate_vec_xz(const Vec *in, Vec *out, s32 angle) {
     sin_a = sin_table_lookup(angle);
     x0 = in->x;
     z0 = in->z;
-    out->z = (cos_a * z0) - (sin_a * x0);
-    out->x = (sin_a * z0) + (cos_a * x0);
+    out->z = __fmsubs(cos_a, z0, sin_a * x0);
+    out->x = __fmadds(sin_a, z0, cos_a * x0);
 }
 
-#pragma pop
 f32 TObjBoss2Tunnel::calc_scaled_value(s32 angle, f32 length) {
     return (0.5f * length) / sin_table_lookup(angle / 2);
 }
@@ -485,8 +479,6 @@ int AccelerationCurve::check_param_threshold(f32 t) {
     return t >= this->end;
 }
 
-#pragma push
-#pragma fp_contract on
 f32 AccelerationCurve::sample(f32 t) {
     if (t < 0.0f) {
         return 0.0f;
@@ -500,20 +492,19 @@ f32 AccelerationCurve::sample(f32 t) {
     }
     if (t < this->decelStart) {
         t -= this->accelEnd;
-        return t * this->peak + this->accelDist;
+        return __fmadds(t, this->peak, this->accelDist);
     }
     if (t < this->end) {
         t = this->end - t;
         {
         f32 k = 0.5f * this->decel;
         k *= t;
-        return t * k + this->dist;
+        return __fmadds(t, k, this->dist);
         }
     }
     return this->dist;
 }
 
-#pragma pop
 PiecewiseCurve::PiecewiseCurve() {
     reset_floats();
 }
@@ -571,8 +562,6 @@ void PiecewiseCurve::init(f32 accel, f32 decel, f32 dist, f32 v0, f32 peak) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 f32 PiecewiseCurve::speed_at(f32 time) {
     f32 t;
     f32 r = 0.0f;
@@ -580,46 +569,42 @@ f32 PiecewiseCurve::speed_at(f32 time) {
         r = r;
     } else {
         if (time < this->accelEnd) {
-            r = this->accel * time + this->v0;
+            r = __fmadds(this->accel, time, this->v0);
         } else {
             t = this->decelStart;
             if (time < t) {
                 r = this->peak;
             } else if (time < this->end) {
                 t = time - t;
-                r = this->decel * t + this->peak;
+                r = __fmadds(this->decel, t, this->peak);
             }
         }
     }
     return r;
 }
 
-#pragma pop
 f32 PiecewiseCurve::current_speed() {
     return speed_at(t);
 }
 
-#pragma push
-#pragma fp_contract on
 s32 PiecewiseCurve::sample(f32 *out, f32 t) {
     s32 done = 0;
     if (t < 0.0f) {
         *out = 0.0f;
     } else if (t < this->accelEnd) {
-        *out = t * (0.5f * this->accel * t + this->v0);
+        *out = t * __fmadds(0.5f * this->accel, t, this->v0);
     } else if (t < this->decelStart) {
         t -= this->accelEnd;
-        *out = t * this->peak + this->accelDist;
+        *out = __fmadds(t, this->peak, this->accelDist);
     } else if (t < this->end) {
         t = this->end - t;
-        *out = t * (0.5f * this->decel * t) + this->dist;
+        *out = __fmadds(t, 0.5f * this->decel * t, this->dist);
     } else {
         done = 1;
         *out = this->dist;
     }
     return done;
 }
-#pragma pop
 s32 PiecewiseCurve::advance(f32 *out) {
     s32 done = this->sample(out, this->t);
     this->t += 1.0f;

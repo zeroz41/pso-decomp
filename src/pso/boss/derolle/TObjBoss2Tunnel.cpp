@@ -300,7 +300,6 @@ void TObjBoss2Tunnel::update_particles() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjBoss2Tunnel::run_task() {
     f32 tmp;
@@ -546,8 +545,8 @@ void TObjBoss2Tunnel::run_task() {
         set_scene_light_color(boss2_tunnel_color.r, boss2_tunnel_color.g, boss2_tunnel_color.b);
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 void TObjBoss2Tunnel::render() {
     GinjaTextureState *saved;
     s32 i;

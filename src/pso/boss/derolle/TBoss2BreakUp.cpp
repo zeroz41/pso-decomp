@@ -44,7 +44,6 @@ f32 boss2_breakup_water_level = boss2_water_level;
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
     f32 vel_y;
     f32 pos_y;
@@ -90,7 +89,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
         piece->ang_z = (piece->ang_z + (spin * 2));
         break;
     case 1:
-        piece->pos.y = ((breakup_gravity * piece->vel.y) + piece->pos.y);
+        piece->pos.y = __fmadds(breakup_gravity, piece->vel.y, piece->pos.y);
         piece->pos.z = (piece->pos.z + piece->vel.z);
         break;
     }

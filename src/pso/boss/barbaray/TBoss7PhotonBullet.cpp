@@ -10,7 +10,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/vector.h"
 
-#pragma fp_contract on
 // The original emits code in reverse definition order, including the bullet and pad vtables.
 #pragma defer_codegen on
 
@@ -96,12 +95,12 @@ void TBoss7PhotonBullet::run_task() {
             fall = 3.0f;
         }
         travel.y -= fall;
-        travel.x = 2.0f * aim.x + travel.x;
-        travel.z = 2.0f * aim.z + travel.z;
+        travel.x = __fmadds(2.0f, aim.x, travel.x);
+        travel.z = __fmadds(2.0f, aim.z, travel.z);
     } else {
         travel.y = 18.7f;
-        travel.x = aim.x * speed + travel.x;
-        travel.z = aim.z * speed + travel.z;
+        travel.x = __fmadds(aim.x, speed, travel.x);
+        travel.z = __fmadds(aim.z, speed, travel.z);
     }
     position.x = travel.x;
     position.z = travel.z;
