@@ -388,7 +388,6 @@ TWindowMessage *TWindowSubMag::create() {
     return object;
 }
 
-#pragma push
 #pragma fp_contract on
 TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     MagStats stats;
@@ -424,7 +423,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     win->set_position_xy(scale, scale);
     return win;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowSubMag::set_mag_mode(s32 mag_mode) {
     switch (mag_mode) {

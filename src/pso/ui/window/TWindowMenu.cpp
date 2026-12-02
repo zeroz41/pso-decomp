@@ -226,7 +226,6 @@ void TWindowMenu::move_cursor_prev() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowMenu::update_target_y() {
     f32 v;
@@ -242,7 +241,7 @@ void TWindowMenu::update_target_y() {
         this->scroll_offset[1] = t + (v - t);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowMenu::clamp_menu_choice_scroll() {
     NJS_POINT2 scroll_range;
@@ -298,6 +297,7 @@ void TWindowMenu::update_scroll_value() {
     v += 0.5f * (target_size[1] - frame_size[1]);
     scroll_offset[1] += (v - scroll_offset[1]) / (f32)n;
 }
+#pragma fp_contract reset
 
 s32 TWindowMenu::get_selected_value() {
     return rows[selected_row].value;
@@ -309,11 +309,9 @@ void TWindowMenu::set_selected_index(s16 index) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowMenu::align_menu_entry_positions() {
     f32 left = this->target_size[0] - 8.0f;
-    f32 right = 0.5f * this->target_size[0] - 4.0f;
+    f32 right = __fmsubs(0.5f, this->target_size[0], 4.0f);
     u32 i;
     for (i = 0; i < this->row_count; i++) {
         WindowTextEntry *e = static_cast<WindowTextEntry *>(this->get_array_entry(i));
@@ -322,12 +320,11 @@ void TWindowMenu::align_menu_entry_positions() {
             if (e->height > 18.0f) {
                 e->x = 0.0f;
             } else {
-                e->x = right - 0.5f * e->width;
+                e->x = __fnmsubs(0.5f, e->width, right);
             }
         }
     }
 }
-#pragma pop
 
 void TWindowMenu::calc_layout_height(f32 width) {
     f32 h;

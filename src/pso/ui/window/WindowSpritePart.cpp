@@ -45,9 +45,7 @@ void WindowSpritePart::set_sprite_dimensions(f32 width, f32 height) {
     this->h = height;
 }
 
-#pragma push
 #pragma fp_contract on
-
 void WindowSpritePart::render(WindowDrawContext *context) {
     TexturedQuad q;
     f32 x;
@@ -103,7 +101,7 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     end_screen_draw();
     set_default_alpha_blend();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void WindowSpritePart::update() {}
 

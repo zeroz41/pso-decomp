@@ -40,7 +40,6 @@ void TWindowLayoutNumber::calc_size() {
     }
 }
 
-#pragma fp_contract on
 void TWindowLayoutNumber::render(WindowDrawContext *context) {
   f32 t;
   TexturedQuad pos;
@@ -67,7 +66,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
   n = this->value;
   x = (context->inner_x) + w;
   y = (context->inner_y) + h;
-  scale = -1.0f / ((0.299f * this->depth) + (context->depth));
+  scale = -1.0f / __fmadds(0.299f, this->depth, context->depth);
   switch (mode)
   {
     case 0:

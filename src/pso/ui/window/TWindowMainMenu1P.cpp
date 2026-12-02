@@ -162,6 +162,7 @@ void TWindowMainMenu1P::update_backdrop_transition() {
     backdrop.apply_if_overridden();
   }
 }
+#pragma fp_contract reset
 
 void TWindowMainMenu1P::render() {  }
 void TWindowMainMenu1P::run_task() { handle_menu_selection(); toggle_help_window(); update_backdrop_transition(); }

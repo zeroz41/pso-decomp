@@ -116,8 +116,6 @@ void TWindowStatusGaugeFeedback::calc_bar_width() {
     shown = (s16)target;
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
     NJS_POINT2 pos;
     f32 scale;
@@ -160,7 +158,7 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
         pos.x = context->inner_x + this->x;
         pos.y = context->inner_y + this->y;
         sz = this->depth;
-        scale = -1.0f / (0.299f * sz + context->depth);
+        scale = -1.0f / __fmadds(0.299f, sz, context->depth);
         begin_screen_draw(1);
         set_texture_list(hud_texlist);
         set_draw_texture_and_color(11, -1);
@@ -176,7 +174,6 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
         end_screen_draw();
     }
 }
-#pragma pop
 
 void TWindowStatusGaugeFeedback::update() {
     if (flags & 0x40) {

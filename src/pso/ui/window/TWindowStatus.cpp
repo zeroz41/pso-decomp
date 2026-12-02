@@ -149,6 +149,7 @@ void TWindowStatus::render() {
     draw_background(ctx);
     draw_visible_window_entries(this, &entry_list, ctx);
 }
+#pragma fp_contract reset
 
 void TWindowStatus::run_task() {
     update_hp_tp_values();

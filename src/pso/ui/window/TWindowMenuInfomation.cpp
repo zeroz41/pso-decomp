@@ -108,9 +108,7 @@ static void get_scroll_clip(TWindowMenuInfomation *window, f32 *clip) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
-
 void TWindowMenuInfomation::update_scroll_offset() {
     f32 v;
     if (scroll_bar != 0 && tween_ticks == 0) {
@@ -119,7 +117,7 @@ void TWindowMenuInfomation::update_scroll_offset() {
         scroll_offset[1] += v - scroll_offset[1];
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowMenuInfomation::clamp_scroll() {
     NJS_POINT2 range;

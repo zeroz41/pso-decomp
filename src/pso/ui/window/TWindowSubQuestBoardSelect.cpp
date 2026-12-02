@@ -264,7 +264,6 @@ TWindowSubQuestBoardSelect::~TWindowSubQuestBoardSelect() {
 }
 
 }
-#pragma push
 #pragma fp_contract on
 TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), (u8 *)(get_window_layout_position(112))) {
     f32 title_width;
@@ -282,5 +281,4 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TW
     update_slot_display_flags();
     this->select_next();
 }
-
-#pragma pop
+#pragma fp_contract reset

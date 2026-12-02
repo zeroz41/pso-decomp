@@ -32,7 +32,6 @@ WindowDescriptor window_timer_layout = {
 
 const char *TWindowTimer::class_name = "TWindowTimer";
 
-#pragma push
 #pragma fp_contract on
 void TWindowTimer::init_timer_window_layout() {
     f32 width;
@@ -42,27 +41,23 @@ void TWindowTimer::init_timer_window_layout() {
     entry = (WindowTextEntry *)this->get_array_entry(0);
     entry->x = 48.0f - 0.5f * width;
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 void TWindowTimer::init_timer_window_layout_alt() {
     f32 width;
     WindowTextEntry *entry;
     this->flags &= ~1;
     width = (f32)calc_text_width("0'00\"00");
     entry = (WindowTextEntry *)this->get_array_entry(0);
-    entry->x = 48.0f - 0.5f * width;
+    entry->x = __fnmsubs(0.5f, width, 48.0f);
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TWindowTimer::ease_window_timer_position() {
     frame_position[0] += 0.21f * (target_position[0] - frame_position[0]);
     frame_position[1] += 0.21f * (target_position[1] - frame_position[1]);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowTimer::update_chat_parts() {
     const NJS_POINT2 *window_layout_position;

@@ -174,8 +174,6 @@ void TWindowLockOn::update_for_target(TObjCollidable *actor) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowLockOn::update_for_other_player(TObjCollidable *player) {
     WindowTextEntry *name;
     u16 id;
@@ -189,13 +187,10 @@ void TWindowLockOn::update_for_other_player(TObjCollidable *player) {
     target_size[0] = 34.0f + name->width;
     target_size[1] = 49.0f;
     target_size[0] += 28.0f;
-    target_position[1] = get_window_layout_y(30) - target_size[1] * height_scale;
+    target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
     tween_ticks = 0;
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TWindowLockOn::update_for_item(TItem *item) {
     ItemListRow *e;
     HelpItemRarityStarRow *e2;
@@ -224,13 +219,11 @@ void TWindowLockOn::update_for_item(TItem *item) {
         e2->flags |= 2;
     }
     target_size[0] += 28.0f;
-    target_position[1] = get_window_layout_y(30) - target_size[1] * height_scale;
+    target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
     tween_ticks = 0;
 }
-#pragma pop
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_propagation off
 void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     static const char *type_names[5] = {"Native", "A.Beast", "Machine", "Dark", "\tCG???"};
@@ -279,7 +272,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
         target_size[0] = (f32)w2;
     }
     target_size[0] += 28.0f;
-    target_position[1] = get_window_layout_y(30) - target_size[1] * height_scale;
+    target_position[1] = __fnmsubs(target_size[1], height_scale, get_window_layout_y(30));
     tween_ticks = 0;
     p = (TWindowStatusGaugeFeedback *)get_array_entry(7);
     p->length = target_size[0] - 28.0f;

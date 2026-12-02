@@ -145,9 +145,9 @@ void TWindowMessage::update_scroll() {
 #pragma pop
 
 #pragma push
-#pragma fp_contract on
 
 #pragma readonly_strings on
+#pragma fp_contract on
 s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u32 flags) {
     const char *sep;
     f32 x;
@@ -169,6 +169,7 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     }
     return r;
 }
+#pragma fp_contract reset
 #pragma readonly_strings reset
 #pragma pop
 

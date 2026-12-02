@@ -65,6 +65,7 @@ void TWindowSubCustomSelect::update_list_scroll() {
   range.y = ((this->frame_size[1]) - 10.0f) - 16.0f;
   scroll_bar->clamp_offset(scroll_offset, &range);
 }
+#pragma fp_contract reset
 
 void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 column_now;
@@ -108,7 +109,6 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
     NJS_POINT2 position;
@@ -116,7 +116,7 @@ void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
     position.y = (51.0f * (f32) (s8) this->row) + (-5.0f);
     TWindowSubCustomEquip::draw_cursor_sprite(0.4f, context, &position, cursor_frame);
 }
-#pragma pop
+#pragma fp_contract reset
 
 #pragma push
 #pragma opt_loop_invariants off
@@ -237,9 +237,6 @@ const PaletteAction custom_select_android_action_table[20] = {
     {8, 0x0}, {0, 0x0},
 };
 
-#pragma push
-#pragma fp_contract on
-#pragma fp_contract on
 TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     : TWindowAddition((u8 *)&TWindowSubCustomSelect::window_settings,
                       static_cast<s16>(client), (u8 *)get_window_layout_position(16)) {
@@ -276,8 +273,6 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     o = new WindowHeading(TWindowSubStatusDisp::get_message_10(34), client_index);
     status_display = o;
     pos.x = 196.0f;
-    pos.y = 51.0f * (f32)(s8)row_count + 18.0f;
+    pos.y = __fmadds(51.0f, (f32)(s8)row_count, 18.0f);
     scroll_bar = new WindowScrollBar(&pos);
 }
-#pragma pop
-

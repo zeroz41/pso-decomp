@@ -164,7 +164,6 @@ void TWindowSoundBalance::run_task() {
 }
 
 TWindowSoundBalance::~TWindowSoundBalance() {}
-#pragma push
 #pragma fp_contract on
 TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     : TWindowBase((u8 *)&window_sound_balance_settings, 4, (u8 *)position) {
@@ -193,6 +192,4 @@ TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
         this->set_sound_effect_gain(st->cue_stream_gain);
     }
 }
-
-#pragma pop
-
+#pragma fp_contract reset
