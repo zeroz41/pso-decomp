@@ -180,7 +180,6 @@ TBreakUpMdl::~TBreakUpMdl() {
     pieces = NULL;
 }
 
-
 void TBreakUpMdl::init_alpha(s32 frames, f32 fade) {
     alpha = __fmadds(fade, (f32)frames, 1.0f);
 }

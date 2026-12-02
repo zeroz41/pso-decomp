@@ -1167,7 +1167,6 @@ void TBoss7DeRolLeC::spawn_photon_pad(s32 joint, s32 shot_level) {
     play_sound_effect(0x39D11, &joint_positions[joint], 0, 1);
 }
 
-
 void TBoss7DeRolLeC::calc_offset_position() {
     VecCopy(&laser_light_pos, &part_points[0]);
     laser_light_pos.x = __fmadds(30.0f, part_points[1].x, laser_light_pos.x);

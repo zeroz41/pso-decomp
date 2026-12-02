@@ -921,7 +921,6 @@ void TBoss2DeRolLe::backup_pos() {
     VecCopy(&center, &body_center);
 }
 
-
 void TBoss2DeRolLe::update_body_colliders() {
     Vec offsets[3];
     VecCopy(&offsets[0], &node_positions[6]);
@@ -929,7 +928,6 @@ void TBoss2DeRolLe::update_body_colliders() {
     VecCopy(&offsets[2], &part_points[3]);
     update_local_colliders_from_world(offsets);
 }
-
 
 }
 
@@ -1236,14 +1234,12 @@ void TBoss2DeRolLe::spawn_photon_pad(s32 joint, s32 level) {
     joints[joint]->start_pad_flash();
 }
 
-
 void TBoss2DeRolLe::calc_offset_position() {
     VecCopy(&laser_light_pos, &part_points[0]);
     laser_light_pos.x = __fmadds(30.0f, part_points[1].x, laser_light_pos.x);
     laser_light_pos.y = __fmadds(30.0f, part_points[1].y, laser_light_pos.y);
     laser_light_pos.z = __fmadds(30.0f, part_points[1].z, laser_light_pos.z);
 }
-
 
 void TBoss2DeRolLe::activate_laser_light() {
     if (laser_light != NULL) {
@@ -1484,7 +1480,6 @@ void TBoss2DeRolLe::advance_action_sequence() {
     set_state_and_send(mode);
 }
 
-
 void TBoss2DeRolLe::update_particle_ctrls() {
     Vec t;
     Angle3 ang;
@@ -1552,7 +1547,6 @@ void TBoss2DeRolLe::update_particle_ctrls() {
     }
 }
 
-
 void TBoss2DeRolLe::release_splash_particles(TParticleCtrl *ctrl) {
     TObjBoss2RaftSplash::release_splash_children(ctrl);
 }
@@ -1560,7 +1554,6 @@ void TBoss2DeRolLe::release_splash_particles(TParticleCtrl *ctrl) {
 void TBoss2DeRolLe::spawn_ceil_junk(Vec *pos) {
     TObjBoss2CeilJunk::create_particle(pos, 289);
 }
-
 
 void TBoss2DeRolLe::spawn_offset_particle(Vec *position, f32 height, f32 distance) {
     Vec pos;
@@ -1570,7 +1563,6 @@ void TBoss2DeRolLe::spawn_offset_particle(Vec *position, f32 height, f32 distanc
     pos.z = __fnmsubs(ninja_camera.vz, distance, pos.z);
     spawn_particle_effect_with_flags(&pos, 295, 0x40);
 }
-
 
 void TBoss2DeRolLe::update_projectile_spawns() {
     Vec *mid;
@@ -1616,7 +1608,6 @@ void TBoss2DeRolLe::advance_phase_wrap() {
 
 #pragma pop
 
-
 #define SWAP_COLOR_HALVES(x) ((((x) & 0xFF00) << 16) | ((x) >> 16) | (((x) & 0xFF) << 16))
 
 // SWAP_COLOR_HALVES swaps the two halfwords of a packed colour (0xAARRGGBB -> 0xGGBBAARR)
@@ -1657,7 +1648,6 @@ void TBoss2DeRolLe::update_pulsing_colors() {
         boss2_derolle_segment_color_targets[i]->diffuse = SWAP_COLOR_HALVES(c);
     }
 }
-
 
 #undef SWAP_COLOR_HALVES
 
@@ -1781,7 +1771,6 @@ void TBoss2DeRolLe::handle_opening_state(u32 reason) {
     case 9: return;
     }
 }
-
 
 void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
     Vec *p = &state_vectors[0];
@@ -1934,8 +1923,6 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
     }
 }
 
-
-
 void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
     u32 b;
 
@@ -2042,12 +2029,6 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
     case 8: return;
     case 9: return;
     }
-}
-
-extern "C" {
-
-
-
 }
 
 void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
@@ -2738,8 +2719,6 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
     }
 }
 
-
-
 void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     Vec v;
     s32 a;
@@ -2843,7 +2822,6 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
         break;
     }
 }
-
 
 void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
     switch (reason) {
@@ -3041,7 +3019,6 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
     }
 }
 
-
 void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
     s32 i;
 
@@ -3145,7 +3122,6 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         break;
     }
 }
-
 
 void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
     Vec v;
@@ -3413,7 +3389,6 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
     }
 }
 
-
 void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
     switch (reason) {
     case 4:
@@ -3480,7 +3455,6 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
         return;
     }
 }
-
 
 void TBoss2DeRolLe::handle_death_state(u32 reason) {
     CameraPlayback cam;
@@ -3616,7 +3590,6 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         break;
     }
 }
-
 
 void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
     switch (reason) {

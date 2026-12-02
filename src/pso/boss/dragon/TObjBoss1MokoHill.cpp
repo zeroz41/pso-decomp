@@ -72,7 +72,6 @@ s32 *dragon_trail_heading_source;
 const char *TObjBoss1MokoHill_SoloM::name = "TObjBoss1MokoHill_SoloM";
 const char *TObjBoss1MokoHill_Solo::name = "TObjBoss1MokoHill_Solo";
 
-
 s16 dragon_trail_grid_u[11];
 
 s16 dragon_trail_grid_v[11];

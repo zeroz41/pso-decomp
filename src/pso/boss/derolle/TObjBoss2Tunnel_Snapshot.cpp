@@ -268,7 +268,6 @@ f32 normalize_vector_xz(Vec *vector) {
     return 0.0f;
 }
 
-
 void store_inverse_current_matrix(NJS_CAMERA *camera, CameraMatrix *view) {
     push_matrix();
     invert_matrix_in_place(0);

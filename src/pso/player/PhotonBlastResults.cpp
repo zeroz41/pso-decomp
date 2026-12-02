@@ -92,7 +92,6 @@ BmlResourceDescriptor photon_blast_resource_descriptor = { "pm_mdl.bml", pm_mdl_
 
 const PhotonBlastChainCounts photon_blast_result_counts_init = { 0, 0, 0, 0 };
 
-
 f32 TPhotonBlastSequence::calc_photon_blast_power(s32 kind, f32 base_power) {
     f32 power;
     TItemMag *mag;

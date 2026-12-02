@@ -36,9 +36,6 @@
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};
 static const Angle3 inward_orbit_particle_dir = {0, 0, ANGLE_DEGREES(90)};
 
-
-
-
 void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
     WeaponSpecialStrike strikes[14];
     WeaponSpecialStrike *s;
@@ -100,7 +97,6 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         break;
     }
 }
-
 
 void TMirrorPairParticle::update_inward_orbit_point() {
     point.x = __fmadds(radius, sin_table_lookup(angle), center.x);

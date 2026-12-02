@@ -672,12 +672,9 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
 }
 #pragma pop
 
-
-
 // back to the unit's -inline off defaults after TObjDFHorming's inline pragmas
 #pragma dont_inline on
 #pragma auto_inline off
-
 
 void TBoss4DarkFalz::render() {  }
 
