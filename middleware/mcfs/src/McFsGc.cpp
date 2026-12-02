@@ -56,9 +56,6 @@ s32 get_load_state() {
 // 32-byte boundaries.
 void *card_work_area __attribute__((aligned(32)));
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 // inferred: fills the game name and company that card files are matched against
 // (CARDStat.gameName/company below): the card's disk id, or the fixed card_game_name/
 // card_company codes when the channel flag says the disk id is overridden.
@@ -165,7 +162,6 @@ void update_card_find(s32 card_channel) {
         return;
     }
 }
-#pragma pop
 
 void step_set_attributes(s32 card_channel) {
 

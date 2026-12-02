@@ -1559,6 +1559,7 @@ cflags_musyx = _switch(cflags_pso, "-O4,p", "-sdata2 8", "-Cpp_exceptions on", d
 cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 cflags_cri = _switch(cflags_middleware, "-inline auto")
+cflags_mcfs = _switch(cflags_middleware, "-inline on")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # MusyX's synthesizer core, then its service, hardware and effect files.
     ("musyx", 0x803A3858, "GC/1.2.5n", _switch(cflags_musyx, "-opt nocse"), {}),
@@ -1612,12 +1613,12 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # on either side, and with -inline on (KBDXfer's helpers are declared inline). The disc's debug browser DOL
     # (iwanagaD.dol) names KBDXfer.c in an SDK-style assertion ("!(type & SI_ERROR_BUSY)").
     ("keyboard", 0x803F0C50, "GC/1.2.5n", _switch(cflags_middleware, "-inline on"), {}),
-    # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002").
-    ("mcfs", 0x803F18B8, "GC/1.2.5", cflags_middleware, {
+    # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002"), built with -inline on.
+    ("mcfs", 0x803F18B8, "GC/1.2.5", cflags_mcfs, {
         # Its loops keep base + index offsets instead of walking pointers
         # (0x803F2F1C, 0x803F31D8); the rest of the file is the same either way.
         # -str reuse,readonly: the version banner and sprintf format strings sit in .rodata.
-        "McFsGc.cpp": {"cflags": _switch(cflags_middleware, "-opt nostrength", "-str reuse,readonly")},
+        "McFsGc.cpp": {"cflags": _switch(cflags_mcfs, "-opt nostrength", "-str reuse,readonly")},
     }),
     # ntInf ("Ver 1.17.00 Build:Jul 9 2002"). GC/1.3: its buffer pointers sit on 32-byte boundaries
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their
