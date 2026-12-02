@@ -14,7 +14,9 @@ It runs, in order:
   4. sym_sync.py: symbols.txt names and sizes each data object the way the source
      does, and every force_active entry names a symbol. Fix it with
      `sym_sync.py --write`.
-  5. link_units.py scan: lists units that now match completely but are not linked
+  5. fused_marks.py: every fused multiply-add in the built objects is written in its
+     source, as an intrinsic or a FUSED_ macro (include/fused.h).
+  6. link_units.py scan: lists units that now match completely but are not linked
      yet. That is not a failure; link them with `link_units.py scan --write`.
 
 With --json PATH it also writes the result of each check and the report delta to PATH,
@@ -72,7 +74,7 @@ def main() -> int:
             print(f"FAIL: {reason}")
             write_json(args.json, [check("build", False, "\n".join(lines[-15:]), reason),
                                    check("report_delta", None), check("link_units", None),
-                                   check("sym_sync", None)], None)
+                                   check("sym_sync", None), check("fused_marks", None)], None)
             return 1
         checks.append(check("build", True, "\n".join(l for l in lines if l.endswith(": OK"))))
 
@@ -105,6 +107,14 @@ def main() -> int:
     if not ok:
         failed.append(f"sym_sync.py: {reason}")
     checks.append(check("sym_sync", ok, out, "" if ok else reason))
+
+    ok, out = run("fused_marks.py", [python, "tools/fused_marks.py"])
+    print(out.rstrip())
+    reason = ("a fused multiply-add is not written in its source; spell it with an intrinsic or a FUSED_ macro "
+              "(include/fused.h)")
+    if not ok:
+        failed.append(f"fused_marks.py: {reason}")
+    checks.append(check("fused_marks", ok, out, "" if ok else reason))
 
     _, out = run("link_units.py scan", [python, "tools/link_units.py", "scan"])
     print(out.rstrip())

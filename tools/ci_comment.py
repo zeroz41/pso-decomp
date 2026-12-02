@@ -25,6 +25,7 @@ CHECKS = {
     "report_delta": "No regressions (`report_delta --check`)",
     "link_units": "Linked units still link",
     "sym_sync": "`symbols.txt` follows the source",
+    "fused_marks": "Every fused multiply-add is written in the source",
 }
 METRICS = [
     ("metrics", "matched_data", "Matched data (bytes)"),
