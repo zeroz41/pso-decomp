@@ -34,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build/GPOE8P"
 OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
+READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
 SOURCE_ROOTS = [ROOT / "src", ROOT / "include", ROOT / "libs"]
 FUSED = re.compile(r"\bf(n?m(?:add|sub))s?\.?\s")
 MARK = re.compile(r"\b__fn?m(?:add|sub)s?\s*\(|\bFUSED_\w+\s*\(")
@@ -56,7 +57,17 @@ def source_lines(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8", errors="replace").splitlines()
 
 
-def functions(objdump: str) -> dict[tuple[str, str | None], list[int]]:
+def text_symbols(obj: Path) -> dict[int, set[str]]:
+    """{n: names of the symbols defined in the object's n-th .text section (1-based)}, from `readelf -sSW`."""
+    out = subprocess.run([str(READELF), "-sSW", str(obj)], capture_output=True, text=True).stdout
+    texts = [int(m[1]) for m in re.finditer(r"^\s*\[\s*(\d+)\]\s+\.text\s", out, re.M)]
+    by_index: dict[int, set[str]] = {}
+    for m in re.finditer(r"^\s*\d+:\s+[0-9a-f]+\s+\d+\s+\w+\s+\w+\s+\w+\s+(\d+)\s+(\S+)$", out, re.M):
+        by_index.setdefault(int(m[1]), set()).add(m[2])
+    return {n: by_index.get(index, set()) for n, index in enumerate(texts, 1)}
+
+
+def functions(objdump: str, symbols: dict[int, set[str]]) -> dict[tuple[str, str | None], list[int]]:
     """{(function, source file): [fused instructions, first line, last line]} from `objdump -dl`."""
     funcs: dict[tuple[str, str | None], list[int]] = {}
     fn, where, texts = None, None, 0
@@ -66,7 +77,10 @@ def functions(objdump: str) -> dict[tuple[str, str | None], list[int]]:
             continue
         m = re.match(r"^[0-9a-f]+ <(.+)>:$", line)
         if m:
-            fn, where = m[1], None
+            # objdump labels an address with any .text section's symbol at that offset; one from another
+            # section does not start a function here (the code goes on with the function before it)
+            if m[1] in symbols.get(texts, ()) or not any(m[1] in names for names in symbols.values()):
+                fn, where = m[1], None
             continue
         m = re.match(r"^(/?\S+?):(\d+)( \(discriminator \d+\))?$", line)
         if m and texts > 1:
@@ -171,7 +185,7 @@ def body_end(path: Path, start: int, last: int) -> int:
 def check_object(obj: Path) -> tuple[str, list[str]]:
     """(summary line, SHORT lines) for one object."""
     dump = subprocess.run([str(OBJDUMP), "-dl", "--no-show-raw-insn", str(obj)], capture_output=True, text=True)
-    funcs = functions(dump.stdout)
+    funcs = functions(dump.stdout, text_symbols(obj))
     # A function's span runs from just after the previous function in the same file (line info can start a line
     # or more into the body) to its closing brace (line info can stop before the last statements).
     ends: dict[Path, int] = {}

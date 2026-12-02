@@ -2093,15 +2093,18 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
 
 def refuse_fp_contract(config: ProjectConfig) -> None:
     # A fused multiply-add rounds once. The source writes each one as __fmadds,
-    # __fmsubs, __fnmadds, __fnmsubs (or the double forms), so every compiler
-    # computes what the original does. -fp_contract on lets CodeWarrior fuse
-    # where the source does not say so, and no other compiler would follow.
+    # __fmsubs, __fnmadds, __fnmsubs (or the double forms), or, inside a
+    # #pragma fp_contract on region, as a FUSED_ macro from include/fused.h, so
+    # every compiler computes what the original does (tools/fused_marks.py
+    # checks the objects). -fp_contract on lets CodeWarrior fuse where the
+    # source does not say so, and no other compiler would follow.
     for lib in config.libs or []:
         for obj in lib["objects"]:
             flags = [*(obj.options["cflags"] or lib.get("cflags") or []), *obj.options["extra_cflags"]]
             if "-fp_contract on" in flags:
                 sys.exit(f"configure.py: {obj.name} is built with -fp_contract on; write its fused "
-                         "multiply-adds as __fmadds/__fmsubs/__fnmadds/__fnmsubs and drop the flag")
+                         "multiply-adds as __fmadds/__fmsubs/__fnmadds/__fnmsubs (or FUSED_ macros "
+                         "under #pragma fp_contract on) and drop the flag")
 
 
 # ===================================================================
