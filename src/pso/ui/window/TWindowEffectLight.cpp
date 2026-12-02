@@ -18,6 +18,7 @@
 #include "pso/system/vector.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/ScreenQuadDraw.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -162,6 +163,6 @@ u32 TWindowEffectLight::calc_alpha() {
 #pragma fp_contract on
 f32 TWindowEffectLight::calc_scale() {
     s16 frame = this->age;
-    return 0.5f * (f32)frame / 8.0f + 1.0f;
+    return FUSED_DIV_ADD(0.5f * (f32)frame, 8.0f, 1.0f);
 }
 #pragma fp_contract reset
