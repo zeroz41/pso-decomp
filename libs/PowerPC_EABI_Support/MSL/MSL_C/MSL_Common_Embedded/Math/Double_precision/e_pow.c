@@ -19,10 +19,10 @@
 extern inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = __frsqrte(x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
         return x * guess;
     } else if (x == 0.0f) {
         return 0.0;
@@ -175,9 +175,9 @@ double __ieee754_pow(double x, double y)
     if (ix > 0x3ff00000)
       return (hy > 0) ? big * big : tiny * tiny;
     t = x - 1;
-    w = (t * t) * (0.5 - t * (0.3333333333333333333333 - t * 0.25));
+    w = (t * t) * (FUSED_SUB_MUL_D(0.5, t, (FUSED_SUB_MUL_D(0.3333333333333333333333, t, 0.25))));
     u = ivln2_h * t;
-    v = t * ivln2_l - w * ivln2;
+    v = FUSED_MUL_SUB_D(t, ivln2_l, w * ivln2);
     t1 = u + v;
     __LO(t1) = 0;
     t2 = v - (t1 - u);
@@ -211,21 +211,21 @@ double __ieee754_pow(double x, double y)
     t_h = zero;
     __HI(t_h) = ((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18);
     t_l = ax - (t_h - bp[k]);
-    s_l = v * ((u - s_h * t_h) - s_h * t_l);
+    s_l = v * (FUSED_SUB_MUL_D((FUSED_SUB_MUL_D(u, s_h, t_h)), s_h, t_l));
     s2 = s * s;
-    r = s2 * s2 * (L1 + s2 * (L2 + s2 * (L3 + s2 * (L4 + s2 * (L5 + s2 * L6)))));
-    r += s_l * (s_h + s);
+    r = s2 * s2 * (FUSED_ADD_MUL_D(L1, s2, (FUSED_ADD_MUL_D(L2, s2, (FUSED_ADD_MUL_D(L3, s2, (FUSED_ADD_MUL_D(L4, s2, (FUSED_ADD_MUL_D(L5, s2, L6))))))))));
+    FUSED_ADD_TO_D(r, s_l, (s_h + s));
     s2 = s_h * s_h;
     t_h = 3.0 + s2 + r;
     __LO(t_h) = 0;
     t_l = r - ((t_h - 3.0) - s2);
     u = s_h * t_h;
-    v = s_l * t_h + t_l * s;
+    v = FUSED_MUL_ADD_D(s_l, t_h, t_l * s);
     p_h = u + v;
     __LO(p_h) = 0;
     p_l = v - (p_h - u);
     z_h = cp_h * p_h;
-    z_l = cp_l * p_h + p_l * cp + dp_l[k];
+    z_l = FUSED_MUL_ADD_D(cp_l, p_h, p_l * cp) + dp_l[k];
     t = (double)n;
     t1 = (((z_h + z_l) + dp_h[k]) + t);
     __LO(t1) = 0;
@@ -238,7 +238,7 @@ double __ieee754_pow(double x, double y)
 
   y1 = y;
   __LO(y1) = 0;
-  p_l = (y - y1) * t1 + y * t2;
+  p_l = FUSED_MUL_ADD_D((y - y1), t1, y * t2);
   p_h = y1 * t1;
   z = p_l + p_h;
   j = __HI(z);
@@ -274,12 +274,12 @@ double __ieee754_pow(double x, double y)
   t = p_l + p_h;
   __LO(t) = 0;
   u = t * lg2_h;
-  v = (p_l - (t - p_h)) * lg2 + t * lg2_l;
+  v = FUSED_MUL_ADD_D((p_l - (t - p_h)), lg2, t * lg2_l);
   z = u + v;
   w = v - (z - u);
   t = z * z;
-  t1 = z - t * (P1 + t * (P2 + t * (P3 + t * (P4 + t * P5))));
-  r = (z * t1) / (t1 - two) - (w + z * w);
+  t1 = z - t * (FUSED_ADD_MUL_D(P1, t, (FUSED_ADD_MUL_D(P2, t, (FUSED_ADD_MUL_D(P3, t, (FUSED_ADD_MUL_D(P4, t, P5))))))));
+  r = (z * t1) / (t1 - two) - (FUSED_ADD_MUL_D(w, z, w));
   z = one - (r - z);
   j = __HI(z);
   j += (n << 20);

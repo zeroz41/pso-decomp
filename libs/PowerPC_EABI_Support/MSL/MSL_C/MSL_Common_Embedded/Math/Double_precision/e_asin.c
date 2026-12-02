@@ -14,10 +14,10 @@
 extern inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = __frsqrte(x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
         return x * guess;
     } else if (x == 0.0f) {
         return 0.0;
@@ -52,7 +52,7 @@ double __ieee754_asin(double x)
   ix = hx & 0x7fffffff;
   if (ix >= 0x3ff00000) {
     if (((ix - 0x3ff00000) | __LO(x)) == 0)
-      return x * pio2_hi + x * pio2_lo;
+      return FUSED_MUL_ADD_D(x, pio2_hi, x * pio2_lo);
     return NAN;
   } else if (ix < 0x3fe00000) {
     if (ix < 0x3e400000) {
@@ -60,26 +60,26 @@ double __ieee754_asin(double x)
         return x;
     } else
       t = x * x;
-    p = t * (pS0 + t * (pS1 + t * (pS2 + t * (pS3 + t * (pS4 + t * pS5)))));
-    q = one + t * (qS1 + t * (qS2 + t * (qS3 + t * qS4)));
+    p = t * (FUSED_ADD_MUL_D(pS0, t, (FUSED_ADD_MUL_D(pS1, t, (FUSED_ADD_MUL_D(pS2, t, (FUSED_ADD_MUL_D(pS3, t, (FUSED_ADD_MUL_D(pS4, t, pS5))))))))));
+    q = FUSED_ADD_MUL_D(one, t, (FUSED_ADD_MUL_D(qS1, t, (FUSED_ADD_MUL_D(qS2, t, (FUSED_ADD_MUL_D(qS3, t, qS4)))))));
     w = p / q;
-    return x + x * w;
+    return FUSED_ADD_MUL_D(x, x, w);
   }
   w = one - fabs(x);
   t = w * 0.5;
-  p = t * (pS0 + t * (pS1 + t * (pS2 + t * (pS3 + t * (pS4 + t * pS5)))));
-  q = one + t * (qS1 + t * (qS2 + t * (qS3 + t * qS4)));
+  p = t * (FUSED_ADD_MUL_D(pS0, t, (FUSED_ADD_MUL_D(pS1, t, (FUSED_ADD_MUL_D(pS2, t, (FUSED_ADD_MUL_D(pS3, t, (FUSED_ADD_MUL_D(pS4, t, pS5))))))))));
+  q = FUSED_ADD_MUL_D(one, t, (FUSED_ADD_MUL_D(qS1, t, (FUSED_ADD_MUL_D(qS2, t, (FUSED_ADD_MUL_D(qS3, t, qS4)))))));
   s = sqrt(t);
   if (ix >= 0x3FEF3333) {
     w = p / q;
-    t = pio2_hi - (2.0 * (s + s * w) - pio2_lo);
+    t = pio2_hi - (FUSED_MUL_SUB_D(2.0, (FUSED_ADD_MUL_D(s, s, w)), pio2_lo));
   } else {
     w = s;
     __LO(w) = 0;
-    c = (t - w * w) / (s + w);
+    c = (FUSED_SUB_MUL_D(t, w, w)) / (s + w);
     r = p / q;
-    p = 2.0 * s * r - (pio2_lo - 2.0 * c);
-    q = pio4_hi - 2.0 * w;
+    p = FUSED_MUL_SUB_D(2.0 * s, r, (FUSED_SUB_MUL_D(pio2_lo, 2.0, c)));
+    q = FUSED_SUB_MUL_D(pio4_hi, 2.0, w);
     t = pio4_hi - (p - q);
   }
   if (hx > 0)

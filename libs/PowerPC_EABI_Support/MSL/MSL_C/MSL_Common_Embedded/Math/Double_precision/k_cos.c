@@ -31,9 +31,9 @@ double __kernel_cos(double x, double y)
             return one;
     }
     z = x * x;
-    r = z * (C1 + z * (C2 + z * (C3 + z * (C4 + z * (C5 + z * C6)))));
+    r = z * (FUSED_ADD_MUL_D(C1, z, (FUSED_ADD_MUL_D(C2, z, (FUSED_ADD_MUL_D(C3, z, (FUSED_ADD_MUL_D(C4, z, (FUSED_ADD_MUL_D(C5, z, C6))))))))));
     if (ix < 0x3FD33333)
-        return one - (0.5 * z - (z * r - x * y));
+        return one - (FUSED_MUL_SUB_D(0.5, z, (FUSED_MUL_SUB_D(z, r, x * y))));
     else {
         if (ix > 0x3fe90000) {
             qx = 0.28125;
@@ -41,9 +41,9 @@ double __kernel_cos(double x, double y)
             __HI(qx) = ix - 0x00200000;
             __LO(qx) = 0;
         }
-        hz = 0.5 * z - qx;
+        hz = FUSED_MUL_SUB_D(0.5, z, qx);
         a = one - qx;
-        return a - (hz - (z * r - x * y));
+        return a - (hz - (FUSED_MUL_SUB_D(z, r, x * y)));
     }
 }
 #pragma fp_contract reset

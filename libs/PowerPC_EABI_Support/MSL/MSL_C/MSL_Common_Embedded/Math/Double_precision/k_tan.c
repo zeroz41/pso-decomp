@@ -59,15 +59,15 @@ double __kernel_tan(double x, double y, int iy)
   }
   z = x * x;
   w = z * z;
-  r = T[1] + w * (T[3] + w * (T[5] + w * (T[7] + w * (T[9] + w * T[11]))));
-  v = z * (T[2] + w * (T[4] + w * (T[6] + w * (T[8] + w * (T[10] + w * T[12])))));
+  r = FUSED_ADD_MUL_D(T[1], w, (FUSED_ADD_MUL_D(T[3], w, (FUSED_ADD_MUL_D(T[5], w, (FUSED_ADD_MUL_D(T[7], w, (FUSED_ADD_MUL_D(T[9], w, T[11])))))))));
+  v = z * (FUSED_ADD_MUL_D(T[2], w, (FUSED_ADD_MUL_D(T[4], w, (FUSED_ADD_MUL_D(T[6], w, (FUSED_ADD_MUL_D(T[8], w, (FUSED_ADD_MUL_D(T[10], w, T[12]))))))))));
   s = z * x;
-  r = y + z * (s * (r + v) + y);
-  r += T[0] * s;
+  r = FUSED_ADD_MUL_D(y, z, (FUSED_MUL_ADD_D(s, (r + v), y)));
+  FUSED_ADD_TO_D(r, T[0], s);
   w = x + r;
   if (ix >= 0x3FE59428) {
     v = (double)iy;
-    return (double)(1 - ((hx >> 30) & 2)) * (v - 2.0 * (x - (w * w / (w + v) - r)));
+    return (double)(1 - ((hx >> 30) & 2)) * (FUSED_SUB_MUL_D(v, 2.0, (x - (w * w / (w + v) - r))));
   }
   if (iy == 1)
     return w;
@@ -78,8 +78,8 @@ double __kernel_tan(double x, double y, int iy)
     v = r - (z - x);
     t = a = -1.0 / w;
     __LO(t) = 0;
-    s = 1.0 + t * z;
-    return t + a * (s + t * v);
+    s = FUSED_ADD_MUL_D(1.0, t, z);
+    return FUSED_ADD_MUL_D(t, a, (FUSED_ADD_MUL_D(s, t, v)));
   }
 }
 #pragma fp_contract reset

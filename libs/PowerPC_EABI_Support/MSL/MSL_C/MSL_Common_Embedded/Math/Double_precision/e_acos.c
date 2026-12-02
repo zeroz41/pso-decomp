@@ -14,10 +14,10 @@
 extern inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = __frsqrte(x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
-        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
+        guess = .5 * guess * FUSED_SUB_MUL_D(3.0, guess * guess, x);
         return x * guess;
     } else if (x == 0.0f) {
         return 0.0;
@@ -63,28 +63,28 @@ double __ieee754_acos(double x)
         if (ix <= 0x3c600000)
             return pio2_hi + pio2_lo;
         z = x * x;
-        p = z * (pS0 + z * (pS1 + z * (pS2 + z * (pS3 + z * (pS4 + z * pS5)))));
-        q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));
+        p = z * (FUSED_ADD_MUL_D(pS0, z, (FUSED_ADD_MUL_D(pS1, z, (FUSED_ADD_MUL_D(pS2, z, (FUSED_ADD_MUL_D(pS3, z, (FUSED_ADD_MUL_D(pS4, z, pS5))))))))));
+        q = FUSED_ADD_MUL_D(one, z, (FUSED_ADD_MUL_D(qS1, z, (FUSED_ADD_MUL_D(qS2, z, (FUSED_ADD_MUL_D(qS3, z, qS4)))))));
         r = p / q;
-        return pio2_hi - (x - (pio2_lo - x * r));
+        return pio2_hi - (x - (FUSED_SUB_MUL_D(pio2_lo, x, r)));
     } else if (hx < 0) {
         z = (one + x) * 0.5;
-        p = z * (pS0 + z * (pS1 + z * (pS2 + z * (pS3 + z * (pS4 + z * pS5)))));
-        q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));
+        p = z * (FUSED_ADD_MUL_D(pS0, z, (FUSED_ADD_MUL_D(pS1, z, (FUSED_ADD_MUL_D(pS2, z, (FUSED_ADD_MUL_D(pS3, z, (FUSED_ADD_MUL_D(pS4, z, pS5))))))))));
+        q = FUSED_ADD_MUL_D(one, z, (FUSED_ADD_MUL_D(qS1, z, (FUSED_ADD_MUL_D(qS2, z, (FUSED_ADD_MUL_D(qS3, z, qS4)))))));
         s = sqrt(z);
         r = p / q;
-        w = r * s - pio2_lo;
-        return pi - 2.0 * (s + w);
+        w = FUSED_MUL_SUB_D(r, s, pio2_lo);
+        return FUSED_SUB_MUL_D(pi, 2.0, (s + w));
     } else {
         z = (one - x) * 0.5;
         s = sqrt(z);
         df = s;
         __LO(df) = 0;
-        c = (z - df * df) / (s + df);
-        p = z * (pS0 + z * (pS1 + z * (pS2 + z * (pS3 + z * (pS4 + z * pS5)))));
-        q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));
+        c = (FUSED_SUB_MUL_D(z, df, df)) / (s + df);
+        p = z * (FUSED_ADD_MUL_D(pS0, z, (FUSED_ADD_MUL_D(pS1, z, (FUSED_ADD_MUL_D(pS2, z, (FUSED_ADD_MUL_D(pS3, z, (FUSED_ADD_MUL_D(pS4, z, pS5))))))))));
+        q = FUSED_ADD_MUL_D(one, z, (FUSED_ADD_MUL_D(qS1, z, (FUSED_ADD_MUL_D(qS2, z, (FUSED_ADD_MUL_D(qS3, z, qS4)))))));
         r = p / q;
-        w = r * s + c;
+        w = FUSED_MUL_ADD_D(r, s, c);
         return 2.0 * (df + w);
     }
 }

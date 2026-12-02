@@ -68,14 +68,14 @@ double __ieee754_log(double x)
         return zero;
       else {
         dk = (double)k;
-        return dk * ln2_hi + dk * ln2_lo;
+        return FUSED_MUL_ADD_D(dk, ln2_hi, dk * ln2_lo);
       }
-    R = f * f * (0.5 - 0.33333333333333333 * f);
+    R = f * f * (FUSED_SUB_MUL_D(0.5, 0.33333333333333333, f));
     if (k == 0)
       return f - R;
     else {
       dk = (double)k;
-      return dk * ln2_hi - ((R - dk * ln2_lo) - f);
+      return FUSED_MUL_SUB_D(dk, ln2_hi, ((FUSED_SUB_MUL_D(R, dk, ln2_lo)) - f));
     }
   }
   s = f / (2.0 + f);
@@ -84,21 +84,21 @@ double __ieee754_log(double x)
   i = hx - 0x6147a;
   w = z * z;
   j = 0x6b851 - hx;
-  t1 = w * (Lg2 + w * (Lg4 + w * Lg6));
-  t2 = z * (Lg1 + w * (Lg3 + w * (Lg5 + w * Lg7)));
+  t1 = w * (FUSED_ADD_MUL_D(Lg2, w, (FUSED_ADD_MUL_D(Lg4, w, Lg6))));
+  t2 = z * (FUSED_ADD_MUL_D(Lg1, w, (FUSED_ADD_MUL_D(Lg3, w, (FUSED_ADD_MUL_D(Lg5, w, Lg7))))));
   i |= j;
   R = t2 + t1;
   if (i > 0) {
     hfsq = 0.5 * f * f;
     if (k == 0)
-      return f - (hfsq - s * (hfsq + R));
+      return f - (FUSED_SUB_MUL_D(hfsq, s, (hfsq + R)));
     else
-      return dk * ln2_hi - ((hfsq - (s * (hfsq + R) + dk * ln2_lo)) - f);
+      return FUSED_MUL_SUB_D(dk, ln2_hi, ((hfsq - (FUSED_MUL_ADD_D(s, (hfsq + R), dk * ln2_lo))) - f));
   } else {
     if (k == 0)
-      return f - s * (f - R);
+      return FUSED_SUB_MUL_D(f, s, (f - R));
     else
-      return dk * ln2_hi - ((s * (f - R) - dk * ln2_lo) - f);
+      return FUSED_MUL_SUB_D(dk, ln2_hi, ((FUSED_MUL_SUB_D(s, (f - R), dk * ln2_lo)) - f));
   }
 }
 #pragma fp_contract reset

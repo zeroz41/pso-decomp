@@ -82,9 +82,9 @@ int __ieee754_rem_pio2(double x, double* y)
     }
     if (ix <= 0x413921fb) {
         t = fabs(x);
-        n = (int)(t * invpio2 + half);
+        n = (int)(FUSED_MUL_ADD_D(t, invpio2, half));
         fn = (double)n;
-        r = t - fn * pio2_1;
+        r = FUSED_SUB_MUL_D(t, fn, pio2_1);
         w = fn * pio2_1t;
         if (n < 32 && ix != npio2_hw[n - 1]) {
             y[0] = r - w;
@@ -96,14 +96,14 @@ int __ieee754_rem_pio2(double x, double* y)
                 t = r;
                 w = fn * pio2_2;
                 r = t - w;
-                w = fn * pio2_2t - ((t - r) - w);
+                w = FUSED_MUL_SUB_D(fn, pio2_2t, ((t - r) - w));
                 y[0] = r - w;
                 i = j - (((__HI(y[0])) >> 20) & 0x7ff);
                 if (i > 49) {
                     t = r;
                     w = fn * pio2_3;
                     r = t - w;
-                    w = fn * pio2_3t - ((t - r) - w);
+                    w = FUSED_MUL_SUB_D(fn, pio2_3t, ((t - r) - w));
                     y[0] = r - w;
                 }
             }
