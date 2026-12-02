@@ -345,6 +345,7 @@ void TObjEneMe1GiGue::dispatch_state() {
     }
 }
 
+#pragma fp_contract on
 void TObjEneMe1GiGue::render() {
     s32 vis;
     s32 ok;
@@ -419,6 +420,7 @@ void TObjEneMe1GiGue::render() {
     cameraFade.clear_flag_and_notify();
     model_render_flags = saved_model_render_flags;
 }
+#pragma fp_contract reset
 
 void TObjEneMe1GiGue::run_demo_task() {  }
 
@@ -998,8 +1000,8 @@ void TObjEneMe1GiGue::move_around_center(const Vec *center, f32 radius) {
     if (xz_distance_squared(&this->position, &this->moveDestination) < 400.0f) {
         s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * this->random_ratio()));
         f32 d = 0.4f * (radius * (1.0f + this->random_ratio()));
-        this->moveDestination.x = d * cos_table_lookup(angle) + center->x;
-        this->moveDestination.z = d * sin_table_lookup(angle) + center->z;
+        this->moveDestination.x = __fmadds(d, cos_table_lookup(angle), center->x);
+        this->moveDestination.z = __fmadds(d, sin_table_lookup(angle), center->z);
     }
     VecCopy(&this->move_destination, &this->moveDestination);
     enemy_turn_toward_dest(this->movementParameters->turn_speed);

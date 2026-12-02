@@ -91,7 +91,6 @@ TObjEneDellBiter_Eff_TpAbsorb1::~TObjEneDellBiter_Eff_TpAbsorb1() {
     }
 }
 
-#pragma fp_contract on
 void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
     Vec destination;
     Vec sample;
@@ -101,7 +100,7 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
         VecCopy(&destination, &position);
         destination.x = __fmadds(5.0f, direction.x, destination.x);
         step = 16.0f;
-        destination.z += 5.0f * direction.z;
+        destination.z = __fmadds(5.0f, direction.z, destination.z);
         distance += 5.0f;
         while (distance > sample_distance) {
             VecCopy(&sample, &position);
@@ -133,6 +132,5 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
     }
     queue_destruction();
 }
-#pragma fp_contract reset
 
 void TObjEneDellBiter_Eff_TpAbsorb1::render() {}

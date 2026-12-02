@@ -421,8 +421,6 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     rotation.y = a;
     return res;
 }
-#pragma push
-#pragma fp_contract on
 s32 TObjEneMe3Shinowa::check_in_range(f32) {
     f32 facing;
 
@@ -430,13 +428,12 @@ s32 TObjEneMe3Shinowa::check_in_range(f32) {
         return 0;
     }
     facing = destination_direction.z * cos_table_lookup(rotation.y);
-    facing += destination_direction.x * sin_table_lookup(rotation.y);
+    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), facing);
     if (facing < cos_table_lookup(0x1E00)) {
         return 0;
     }
     return 1;
 }
-#pragma pop
 void TObjEneMe3Shinowa::apply_sword_hits() {
     s32 late_hit;
     late_hit = is_passing_frame(19.0f);
@@ -833,8 +830,6 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
     switch (mode) {
     case 4:
@@ -867,7 +862,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
         if (update_linked_position(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
-            state_value = (f32) ((destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y)));
+            state_value = (f32) __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
             if (state_value < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(1280);
                 update_ground_contact();
@@ -946,9 +941,9 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
                 } else {
                     d = this->destination_distance - 20.0f;
                     VecCopy(&v, &this->position);
-                    v.x += this->destination_direction.x * d;
+                    v.x = __fmadds(this->destination_direction.x, d, v.x);
                     v.y += 20.0f;
-                    v.z += this->destination_direction.z * d;
+                    v.z = __fmadds(this->destination_direction.z, d, v.z);
                     if (csnVecterUnder(&v, 0x15) != 0U) {
                         this->state_step = 3;
                         this->state_value = (this->destination_distance - 20.0f) / 12.857143f;
@@ -1010,7 +1005,6 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
         break;
     }
 }
-#pragma pop
 void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
     s32 angle;
     TObjEneMe3ShinowaParams *info;
@@ -1427,8 +1421,6 @@ void TObjEneMe3Shinowa::state_damage(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
     Vec effect_pos;
     Vec pos;
@@ -1468,8 +1460,8 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
                 create_breakup_mdl(TObjEneMe3ShinowaMirage::breakup_model, &shinowa_mirage_breakup_params,
                                    texlist, &position, rotation.y);
                 VecCopy(&pos, &position);
-                pos.x += 20.0f * sin_table_lookup(rotation.y);
-                pos.z += 20.0f * cos_table_lookup(rotation.y);
+                pos.x = __fmadds(20.0f, sin_table_lookup(rotation.y), pos.x);
+                pos.z = __fmadds(20.0f, cos_table_lookup(rotation.y), pos.z);
                 trigger_dell_biter_events(&pos);
                 play_sound_effect(remap_sound_for_area(0x4003AD16), &position, 0, 0);
             }
@@ -1482,7 +1474,6 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
         break;
     }
 }
-#pragma pop
 void TObjEneMe3Shinowa::state_split_mirages(s32) {  }
 
 void TObjEneMe3Shinowa::state_fade_out(s32) {  }
@@ -1708,8 +1699,6 @@ void TObjEneMe3ShinowaReal::spawn_mirages() {
         get_or_create_mirage(i)->init_mirage();
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
     s32 i;
     s32 n;
@@ -1761,9 +1750,9 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
                 }
             } else {
                 VecCopy(&pos, &position);
-                pos.x = 15.0f * sin_table_lookup(rotation.y) + pos.x;
+                pos.x = __fmadds(15.0f, sin_table_lookup(rotation.y), pos.x);
                 pos.y += 17.0f;
-                pos.z = 15.0f * cos_table_lookup(rotation.y) + pos.z;
+                pos.z = __fmadds(15.0f, cos_table_lookup(rotation.y), pos.z);
                 particle_emitters[0]->set_position(&pos);
             }
         }
@@ -1823,9 +1812,9 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
                     }
                 } else {
                     VecCopy(&pos, &position);
-                    pos.x += 15.0f * sin_table_lookup(rotation.y);
+                    pos.x = __fmadds(15.0f, sin_table_lookup(rotation.y), pos.x);
                     pos.y += 17.0f;
-                    pos.z += 15.0f * cos_table_lookup(rotation.y);
+                    pos.z = __fmadds(15.0f, cos_table_lookup(rotation.y), pos.z);
                     particle_emitters[0]->set_position(&pos);
                 }
             }
@@ -1854,7 +1843,6 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
         break;
     }
 }
-#pragma pop
 TObjEneMe3ShinowaMirage *TObjEneMe3ShinowaMirage::create(TObjEneMe3ShinowaReal *owner, s32 entity_id, s32 set_index) {
     return new TObjEneMe3ShinowaMirage(tl_04, owner, entity_id, set_index);
 }

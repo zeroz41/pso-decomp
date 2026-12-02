@@ -1047,15 +1047,12 @@ void TObjEneRecon::update_flag2_from_ground_contact() {
     recon_flags &= ~2;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneRecon::set_orbit_destination(s32 angle) {
     enemy_copy_target_destination();
-    destination.x = rotate_rad * sin_table_lookup(angle) + destination.x;
+    destination.x = __fmadds(rotate_rad, sin_table_lookup(angle), destination.x);
     destination.y = offset_max;
-    destination.z = rotate_rad * cos_table_lookup(angle) + destination.z;
+    destination.z = __fmadds(rotate_rad, cos_table_lookup(angle), destination.z);
 }
-#pragma pop
 
 void TObjEneRecon::aim_above_target() {
     enemy_copy_target_destination();
@@ -1143,7 +1140,6 @@ TObjEneRecon::TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 i
 extern "C" {
 
 
-#pragma push
 #pragma fp_contract on
 void TObjEneRecon::init_state() {
     init_position_vectors();
@@ -1172,8 +1168,8 @@ void TObjEneRecon::init_state() {
     pad_458 = 0.0f;
     pad_45C = 0;
     offset_max = (f32) ((2.0f * calc_elapsed_scaled()) + 45.0f);
-    strike_height = (f32) ((2.0f * calc_elapsed_scaled()) + 15.0f);
-    rotate_rad = (f32) ((5.0f * calc_elapsed_scaled()) + 50.0f);
+    strike_height = (f32) __fmadds(2.0f, calc_elapsed_scaled(), 15.0f);
+    rotate_rad = (f32) __fmadds(5.0f, calc_elapsed_scaled(), 50.0f);
     attacking = 0;
     emitter = NULL;
     emitter_side = 0;
@@ -1205,9 +1201,9 @@ void TObjEneRecon::init_state() {
     this->mode = 0;
     this->dispatch_action(this->mode, 4);
 }
+#pragma fp_contract reset
 
 }
-#pragma pop
 TObjEneRecon::~TObjEneRecon() {
     this->send_entity_set_flags();
     free_collision_body_parts(this);

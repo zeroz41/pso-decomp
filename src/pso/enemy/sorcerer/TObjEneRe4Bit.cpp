@@ -196,8 +196,6 @@ void TObjEneRe4Bit::update_position_flag() {
     behavior_flags |= 0x800;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneRe4Bit::update_homing_velocity() {
     Vec dir;
     f32 s;
@@ -205,14 +203,13 @@ void TObjEneRe4Bit::update_homing_velocity() {
     dir.y = dir.y + lift_height;
     subtract_vector(&dir, &body_center);
     s = 0.01f * normalize_vector_safe(&dir);
-    homing_velocity.x = 0.9f * (dir.x * s + homing_velocity.x);
-    homing_velocity.y = 0.9f * (dir.y * s + homing_velocity.y);
-    homing_velocity.z = 0.9f * (dir.z * s + homing_velocity.z);
+    homing_velocity.x = 0.9f * __fmadds(dir.x, s, homing_velocity.x);
+    homing_velocity.y = 0.9f * __fmadds(dir.y, s, homing_velocity.y);
+    homing_velocity.z = 0.9f * __fmadds(dir.z, s, homing_velocity.z);
     vec3_add_to(&body_center, &homing_velocity);
     position.x = body_center.x;
     position.z = body_center.z;
 }
-#pragma pop
 
 s32 TObjEneRe4Bit::can_cast() {
     s16 m;
@@ -471,8 +468,6 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneRe4Bit::update_death_state(s32 reason) {
     u32 flags;
     switch (reason) {
@@ -507,7 +502,6 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
         break;
     }
 }
-#pragma pop
 
 void TObjEneRe4Bit::render() {
     f32 range;

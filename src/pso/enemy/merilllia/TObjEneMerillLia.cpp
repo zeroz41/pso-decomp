@@ -481,8 +481,6 @@ void TObjEneMerillLia::beast_update_appear() {
     advance_animation();
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneMerillLia::beast_update_group_chase() {
     Vec save;
     Vec to;
@@ -522,9 +520,9 @@ void TObjEneMerillLia::beast_update_group_chase() {
             d.y = position.y - save.y;
             d.z = position.z - save.z;
             normalize_vector(&d);
-            to.x = 30.0f * d.x + position.x;
-            to.y = 30.0f * d.y + position.y;
-            to.z = 30.0f * d.z + position.z;
+            to.x = __fmadds(30.0f, d.x, position.x);
+            to.y = __fmadds(30.0f, d.y, position.y);
+            to.z = __fmadds(30.0f, d.z, position.z);
             if (csnVector(&save, &to, 0x88E0) != NULL) {
                 phase = 2;
                 retreat_timer = 0;
@@ -573,7 +571,6 @@ void TObjEneMerillLia::beast_update_group_chase() {
     update_enemy_collision_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off

@@ -27,8 +27,6 @@ void * player_render_texture_buffer;
 
 extern const char re2_flower_eff_curse3_class_name_string[28] = "TObjEneRe2Flower_EffCurse3";
 const char *TObjEneRe2Flower_EffCurse3::class_name = re2_flower_eff_curse3_class_name_string;
-#pragma push
-#pragma fp_contract on
 void TObjEneRe2Flower_EffCurse3::run_task() {
     Vec a;
     Vec b;
@@ -43,13 +41,12 @@ void TObjEneRe2Flower_EffCurse3::run_task() {
         VecCopy(&b, &camera_ctrl_instance->pos);
         subtract_vector(&b, &a);
         normalize_vector_safe(&b);
-        a.x = 20.0f * b.x + a.x;
-        a.y = 20.0f * b.y + a.y;
-        a.z = 20.0f * b.z + a.z;
+        a.x = __fmadds(20.0f, b.x, a.x);
+        a.y = __fmadds(20.0f, b.y, a.y);
+        a.z = __fmadds(20.0f, b.z, a.z);
         effect->set_position(&a);
     }
 }
-#pragma pop
 
 TObjEneRe2Flower_EffCurse3::~TObjEneRe2Flower_EffCurse3() {
     if (effect != NULL) {

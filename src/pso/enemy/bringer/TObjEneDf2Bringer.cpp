@@ -788,7 +788,6 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
 
 // The approach: walks toward the target, charges when it is farther than rush_distance and
 // slashes once it is within attack_distance and facing it.
-#pragma fp_contract on
 void TObjEneDf2Bringer::update_walk_state(s32 reason) {
     f32 t;
     s32 ang;
@@ -824,7 +823,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         prm = df2_bringer_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
-            t = (destination_direction.x * sin_table_lookup(rotation.y)) + t;
+            t = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), t);
             if (t >= cos_table_lookup(0x1800)) {
                 step = 1;
             }
@@ -837,7 +836,6 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         break;
     }
 }
-#pragma fp_contract reset
 
 // The charge: runs at rush_speed until it hits a wall, a player or passes its target, then
 // staggers for stagger_frames while the speed decays.

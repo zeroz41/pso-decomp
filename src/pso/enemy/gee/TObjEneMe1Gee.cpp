@@ -215,7 +215,6 @@ TObjEneMe1Gee::TObjEneMe1Gee(TObject *parent, TObjEneMe1Gee *leader, Vec *pos, u
     init_state();
 }
 #pragma push
-#pragma fp_contract on
 #pragma opt_loop_invariants off
 void TObjEneMe1Gee::init_state() {
     s32 i;
@@ -240,7 +239,7 @@ void TObjEneMe1Gee::init_state() {
     this->fade.reset_color();
     this->upper_hover_height = 45.0f;
     this->hover_height = 15.0f;
-    this->random_hover_height = ((5.0f * ((1.0f / 32768.0f) * (f32) rand())) + 15.0f);
+    this->random_hover_height = __fmadds(5.0f, (1.0f / 32768.0f) * (f32) rand(), 15.0f);
     this->hover_offset = this->hover_height;
     this->hover_y = this->position.y + this->hover_offset;
     this->attack_delay = 0;
@@ -368,17 +367,14 @@ void TObjEneMe1Gee::select_model() {
     this->model = me1_gee_resource_bundle->models->model;
     this->texlist = me1_gee_resource_bundle->models->texlist;
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Gee::calc_position(Vec *out) {
     s32 angle = get_random_scaled();
-    f32 radius = 30.0f * this->random_ratio() + 10.0f;
+    f32 radius = __fmadds(30.0f, this->random_ratio(), 10.0f);
     out->x = radius * sin_table_lookup(angle);
     out->y = 0.0f;
     out->z = radius * cos_table_lookup(angle);
     vec3_add_to(out, &this->position);
 }
-#pragma pop
 CsnHit *TObjEneMe1Gee::move_xz_on_ground(const Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
     if (ground == NULL) {
@@ -1072,7 +1068,6 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
     }
 }
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 #pragma pool_data off
 void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
@@ -1134,9 +1129,9 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
             if (normalize_vector_xz(&d) < 0.6f) {
                 VecCopy(dir, &this->destination);
             } else {
-                dir->x = 0.6f * d.x + dir->x;
-                dir->y = 0.6f * d.y + dir->y;
-                dir->z = 0.6f * d.z + dir->z;
+                dir->x = __fmadds(0.6f, d.x, dir->x);
+                dir->y = __fmadds(0.6f, d.y, dir->y);
+                dir->z = __fmadds(0.6f, d.z, dir->z);
             }
             this->stage_timer++;
             if (this->stage_timer > this->kind_params->aim_time) {
@@ -1213,8 +1208,6 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     f32 dist;
 
@@ -1298,8 +1291,8 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
                     this->stage_counter = 1;
                 }
                 x = this->destination_direction.x;
-                z = this->destination_direction.z * c - x * s;
-                this->destination_direction.x = x * c + this->destination_direction.z * s;
+                z = __fmsubs(this->destination_direction.z, c, x * s);
+                this->destination_direction.x = __fmadds(x, c, this->destination_direction.z * s);
                 this->destination_direction.z = z;
                 this->work_speed = 0.25f * k;
                 this->orbit_radius = 0.25f * (this->hover_height - this->hover_offset);
@@ -1385,9 +1378,6 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     }
 }
 #pragma pop
-#pragma pop
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Gee::state_orbit(s32 mode) {
     Vec *dir = &this->work_point;
     switch (mode) {
@@ -1450,8 +1440,8 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
                     Vec v;
                     f32 c;
                     this->orbit_radius += this->orbit_radius_step;
-                    v.x = dir->x * this->orbit_radius + this->destination.x;
-                    v.z = dir->z * this->orbit_radius + this->destination.z;
+                    v.x = __fmadds(dir->x, this->orbit_radius, this->destination.x);
+                    v.z = __fmadds(dir->z, this->orbit_radius, this->destination.z);
                     subtract_vector(&v, &this->position);
                     c = normalize_vector_xz(&v);
                     this->move_to_wall_clamped_destination(v.x, v.z, c);
@@ -1479,7 +1469,6 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
         break;
     }
 }
-#pragma pop
 void TObjEneMe1Gee::state_regroup(s32 mode) {
     switch (mode) {
     case 4:

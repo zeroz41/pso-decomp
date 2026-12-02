@@ -342,8 +342,8 @@ void TObjEnePanarms::draw() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
+#pragma fp_contract on
 void TObjEnePanarms::draw_shadow() {
     Vec v;
     s32 angle_x;
@@ -354,7 +354,7 @@ void TObjEnePanarms::draw_shadow() {
 
     if (!(this->ground_y > 19.800001f + this->position.y)) {
         push_matrix();
-        translate_matrix(0, 0.25f * this->position.x + 0.75f * draw_positions[0].x, 0.2f + this->ground_y, 0.25f * this->position.z + 0.75f * draw_positions[0].z);
+        translate_matrix(0, __fmadds(0.25f, this->position.x, 0.75f * draw_positions[0].x), 0.2f + this->ground_y, __fmadds(0.25f, this->position.z, 0.75f * draw_positions[0].z));
         direction_to_rotation_xz((u8 *)&ground_normal, &angle_x, &angle_z);
         rotate_matrix_z(0, angle_z);
         rotate_matrix_y(NULL, rotation.y);
@@ -375,6 +375,7 @@ void TObjEnePanarms::draw_shadow() {
         pop_matrix();
     }
 }
+#pragma fp_contract reset
 
 #pragma pop
 
@@ -398,8 +399,6 @@ void TObjEnePanarms::snap_to_ground() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjEnePanarms::try_warp_to_position(Vec *pos) {
     s32 ok;
     s32 i;
@@ -435,16 +434,15 @@ s32 TObjEnePanarms::try_warp_to_position(Vec *pos) {
                 c = sin_table_lookup(ang);
                 s = cos_table_lookup(ang);
                 i++;
-                x = s * d.x - c * d.z;
+                x = __fmsubs(s, d.x, c * d.z);
                 d.x = x;
-                d.z = c * x + s * d.z;
+                d.z = __fmadds(c, x, s * d.z);
             } while (i < 16);
         }
     }
     update_collisions();
     return ok;
 }
-#pragma pop
 
 u16 TObjEnePanarms::turn_to_nearest_player(s32 max_step, s32 mode) {
     Vec sp;
@@ -546,8 +544,6 @@ s32 TObjEnePanarms::check_ground_along_path(Vec *from, Vec *to, f32 step, f32 ri
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjEnePanarms::has_ground_around(Vec *pos) {
     Vec v;
     f32 r;
@@ -562,9 +558,9 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
         step = (s32)(655360.0f / (6.28f * r));
         for (a = 0; a < ANGLE_DEGREES(360); a += step) {
             VecCopy(&v, pos);
-            v.x += r * sin_table_lookup(a);
+            v.x = __fmadds(r, sin_table_lookup(a), v.x);
             v.y += 10.0f;
-            v.z += r * cos_table_lookup(a);
+            v.z = __fmadds(r, cos_table_lookup(a), v.z);
             if (project_actor_to_ground(this, &v, 0) == 0) {
                 return 0;
             }
@@ -572,7 +568,6 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
     }
     return 1;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_loop_invariants off
@@ -724,8 +719,6 @@ void TObjEnePanarms::enter_move() {
     set_requested_action((s16)action);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanarms::update_move() {
     f32 s;
     if (this->frame >= 0.0f && this->frame <= 12.0f) {
@@ -750,8 +743,8 @@ void TObjEnePanarms::update_move() {
         if (this->step_right == 1) {
             r *= -1.0f;
         }
-        pos.x += r * cos_table_lookup(this->rotation.y);
-        pos.z += -r * sin_table_lookup(this->rotation.y);
+        pos.x = __fmadds(r, cos_table_lookup(this->rotation.y), pos.x);
+        pos.z = __fmadds(-r, sin_table_lookup(this->rotation.y), pos.z);
         try_warp_to_position(&pos);
     }
     if (get_state_flag() == 0) {
@@ -785,10 +778,7 @@ void TObjEnePanarms::update_move() {
         break;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanarms::enter_dead() {
     s16 st;
     Vec v;
@@ -797,7 +787,7 @@ void TObjEnePanarms::enter_dead() {
     this->send_entity_set_flags();
     st = 5;
     if (find_nearest_visible_player(this, &v, 200.0f) != NO_ENTITY_ID) {
-        if (v.x * sin_table_lookup(this->rotation.y) + v.z * cos_table_lookup(this->rotation.y) < 0.0f) {
+        if (__fmadds(v.x, sin_table_lookup(this->rotation.y), v.z * cos_table_lookup(this->rotation.y)) < 0.0f) {
             st = 4;
         }
     }
@@ -820,12 +810,10 @@ void TObjEnePanarms::enter_dead() {
         }
     }
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma fp_contract on
 void TObjEnePanarms::update_dead() {
     Vec dust;
     Vec spot;
@@ -843,9 +831,9 @@ void TObjEnePanarms::update_dead() {
     timer = this->state_timer;
     if (timer <= 120) {
         if (timer == 120) {
-            spot.x = (0.5f * this->position.x) + (0.5f * draw_positions[0].x);
+            spot.x = __fmadds(0.5f, this->position.x, 0.5f * draw_positions[0].x);
             spot.y = this->position.y;
-            spot.z = (0.5f * this->position.z) + (0.5f * draw_positions[0].z);
+            spot.z = __fmadds(0.5f, this->position.z, 0.5f * draw_positions[0].z);
             spawn_ground_effect(&spot, 120);
             spawn_dead_spot_kind1_scale15(&spot, 6);
         }

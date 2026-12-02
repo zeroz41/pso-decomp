@@ -117,7 +117,6 @@ s32 bm5_wolf_render_joint_y_rotation;
 
 #pragma defer_codegen on
 #pragma push
-#pragma fp_contract on
 
 extern "C" {
 Vec bm5_wolf_zero_vector;  // zeroed by the resource loader, never read
@@ -463,15 +462,15 @@ void TObjEneBm5Wolf::choose_roaming_destination() {
     normalize_vector_xz(&dir);
     rotate_xz_pair_by_angle(&dir.x, &dir.z, (s32) (32768.0f * this->random_ratio()) + ANGLE_DEGREES(90));
     radius = 120.0f * this->rand_range(0.3f, 1.0f);
-    this->destination.x = (f32) ((dir.x * radius) + this->group_anchor.x);
-    this->destination.z = (f32) ((dir.z * radius) + this->group_anchor.z);
+    this->destination.x = (f32) __fmadds(dir.x, radius, this->group_anchor.x);
+    this->destination.z = (f32) __fmadds(dir.z, radius, this->group_anchor.z);
     hit = csnVector(&this->body_center, &this->destination, 0x88E0U);
     if (hit != NULL) {
         dir.x = hit->contact->point.x - this->position.x;
         dir.z = hit->contact->point.z - this->position.z;
         wall_distance = normalize_vector_xz(&dir) - 25.0f;
-        this->destination.x = (f32) ((dir.x * wall_distance) + this->position.x);
-        this->destination.z = (f32) ((dir.z * wall_distance) + this->position.z);
+        this->destination.x = (f32) __fmadds(dir.x, wall_distance, this->position.x);
+        this->destination.z = (f32) __fmadds(dir.z, wall_distance, this->position.z);
     }
 }
 
@@ -502,8 +501,8 @@ void TObjEneBm5Wolf::calc_rotated_vector(s32 angle, Vec *out, s32 *heading) {
 
     s = sin_table_lookup(angle);
     c = cos_table_lookup(angle);
-    out->z = (f32) ((c * destination_direction.z) - (s * destination_direction.x));
-    out->x = (f32) ((s * destination_direction.z) + (c * destination_direction.x));
+    out->z = (f32) __fmsubs(c, destination_direction.z, s * destination_direction.x);
+    out->x = (f32) __fmadds(s, destination_direction.z, c * destination_direction.x);
     *heading = (s32) (RADIANS_TO_ANGLE * atan2_float(out->x, out->z));
 }
 #pragma pop
@@ -522,21 +521,18 @@ void TObjEneBm5Wolf::set_anim_state() {
     }
     this->transition_enemy_state(5);
 }
-#pragma push
-#pragma fp_contract on
 f32 TObjEneBm5Wolf::calc_circle_offset(Vec *target, Vec *out) {
     f32 dx;
     f32 dz;
     dx = position.x - target->x;
     dz = position.z - target->z;
-    f32 distSq = dx * dx + dz * dz;
+    f32 distSq = __fmadds(dx, dx, dz * dz);
     f32 inv = 1.0f / newton_sqrtf(distSq);
     out->x = dx * inv;
     out->y = 0.0f;
     out->z = dz * inv;
     return distSq * inv;
 }
-#pragma pop
 s32 TObjEneBm5Wolf::select_death_direction(s32 *heading) {
     Vec v;
     Vec side;
@@ -577,16 +573,13 @@ s32 TObjEneBm5Wolf::play_variant_sound() {
     }
     return this->update_linked_position(250.0f);
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5Wolf::spawn_recoil_dust(Vec *dir) {
     Vec pos;
     VecCopy(&pos, &position);
-    pos.x += 5.0f * dir->x;
-    pos.z += 5.0f * dir->z;
+    pos.x = __fmadds(5.0f, dir->x, pos.x);
+    pos.z = __fmadds(5.0f, dir->z, pos.z);
     spawn_particle_effect(&pos, 243);
 }
-#pragma pop
 void TObjEneBm5Wolf::play_footsteps() {
     if (this->is_passing_frame(7.0f) || this->is_passing_frame(24.0f)) {
         play_sound_effect(this->remap_sound_for_area(0x3C618), &this->position, 0, 0);
@@ -606,8 +599,6 @@ f32 TObjEneBm5Wolf::calc_death_slide_speed(f32 speed) {
 }
 
 int TObjEneBm5Wolf::get_flag_bit0() { return this->entity_id & 0x1; }
-#pragma push
-#pragma fp_contract on
 s32 TObjEneBm5Wolf::calc_lunge_aim() {
     f32 dir_x;
     f32 dir_z;
@@ -622,8 +613,8 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
         }
         dir_z = this->destination_direction.z;
         dir_x = this->destination_direction.x;
-        this->destination.x = (f32) (this->destination.x + ((2.0f * dir_x) + (dir_z * side_offset)));
-        this->destination.z = (f32) (this->destination.z + ((2.0f * dir_z) - (dir_x * side_offset)));
+        this->destination.x = (f32) (this->destination.x + __fmadds(2.0f, dir_x, dir_z * side_offset));
+        this->destination.z = (f32) (this->destination.z + __fmsubs(2.0f, dir_z, dir_x * side_offset));
         this->update_velocity();
         return (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
     }
@@ -631,12 +622,11 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
     this->destination_direction.y = 0.0f;
     this->destination_direction.z = cos_table_lookup(this->rotation.y);
     VecCopy(&this->destination, &this->position);
-    this->destination.x = (f32) ((30.0f * this->destination_direction.x) + this->destination.x);
-    this->destination.z = (f32) ((30.0f * this->destination_direction.z) + this->destination.z);
+    this->destination.x = (f32) __fmadds(30.0f, this->destination_direction.x, this->destination.x);
+    this->destination.z = (f32) __fmadds(30.0f, this->destination_direction.z, this->destination.z);
     this->destination_distance = 30.0f;
     return this->rotation.y;
 }
-#pragma pop
 void TObjEneBm5Wolf::schedule_pack_reaction(s32 delay, u16 attacker_id) {
     this->reaction_delay = delay;
     this->reaction_attacker_id = attacker_id;
@@ -751,8 +741,6 @@ void TObjEneBm5Wolf::anchor_state(s32 event) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5Wolf::appearing_state(s32 event) {
     Vec *home = &this->work_point;
     f32 t;
@@ -767,8 +755,8 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
         this->enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
-        this->position.x -= 100.0f * sin_table_lookup(this->rotation.y);
-        this->position.z -= 100.0f * cos_table_lookup(this->rotation.y);
+        this->position.x = __fnmsubs(100.0f, sin_table_lookup(this->rotation.y), this->position.x);
+        this->position.z = __fnmsubs(100.0f, cos_table_lookup(this->rotation.y), this->position.z);
         this->stopping_distance = 3.3333333f;
         this->jump_height = 0.0f;
         this->circle_radius = this->position.y;
@@ -798,12 +786,12 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
             }
             if (this->frame <= 30.0f) {
                 t = this->frame - 15.0f;
-                this->jump_height = (this->circle_radius + (-0.08888889f * (t * t) + 20.0f)) - this->position.y;
+                this->jump_height = (this->circle_radius + __fmadds(-0.08888889f, t * t, 20.0f)) - this->position.y;
             } else {
                 this->stopping_distance *= 0.8f;
             }
-            this->position.x += this->stopping_distance * sin_table_lookup(this->rotation.y);
-            this->position.z += this->stopping_distance * cos_table_lookup(this->rotation.y);
+            this->position.x = __fmadds(this->stopping_distance, sin_table_lookup(this->rotation.y), this->position.x);
+            this->position.z = __fmadds(this->stopping_distance, cos_table_lookup(this->rotation.y), this->position.z);
         }
         this->update_ground_contact();
         this->update_body_colliders();
@@ -813,7 +801,6 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
         break;
     }
 }
-#pragma pop
 void TObjEneBm5Wolf::sleeping_state(s32 event) {
   TObjEneBm5Wolf *entity;
   switch (event)
@@ -972,7 +959,6 @@ void TObjEneBm5Wolf::howling_state(s32 event) {
 }
 
 void TObjEneBm5Wolf::empty_state(s32 event) {}
-#pragma push
 #pragma fp_contract on
 void TObjEneBm5Wolf::roaming_state(int event) {
     f32 dz;
@@ -994,9 +980,9 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         this->near_target = 0;
         angle = (s32) (65536.0f * this->random_ratio());
         radius = 120.0f * this->random_ratio();
-        this->destination.x = (f32) ((radius * sin_table_lookup(angle)) + this->group_anchor.x);
-        this->destination.z = (f32) ((radius * cos_table_lookup(angle)) + this->group_anchor.z);
-        this->desired_speed = (f32) ((0.7f * this->random_ratio()) + 0.3f);
+        this->destination.x = (f32) __fmadds(radius, sin_table_lookup(angle), this->group_anchor.x);
+        this->destination.z = (f32) __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
+        this->desired_speed = (f32) __fmadds(0.7f, this->random_ratio(), 0.3f);
         this->current_speed = 0.0f;
         this->stopping_distance = (f32) (2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
         this->update_velocity();
@@ -1072,7 +1058,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 void TObjEneBm5Wolf::chasing_state(s32 event) {
     f32 slowed_speed;
     f32 speed;
@@ -1194,8 +1180,6 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5Wolf::circling_state(s32 event) {
     Vec *b;
     Vec *a;
@@ -1237,7 +1221,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
         } else if (this->substate > 45) {
             f32 dz = this->position.z - this->current_target->position.z;
             f32 dx = this->position.x - this->current_target->position.x;
-            f32 d = dx * dx + dz * dz;
+            f32 d = __fmadds(dx, dx, dz * dz);
             if (d >= 10000.0f) {
                 set_state_by_timer();
             } else if (d < 900.0f) {
@@ -1246,7 +1230,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
                 f32 c;
                 vx = sin_table_lookup(this->current_target->rotation.y);
                 c = cos_table_lookup(this->current_target->rotation.y);
-                vz = vx * b->x + c * b->z;
+                vz = __fmadds(vx, b->x, c * b->z);
                 if (vz < cos_table_lookup(ANGLE_DEGREES(150))) {
                     this->transition_enemy_state(11);
                 }
@@ -1442,7 +1426,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
             if (this->frame <= 30.0f) {
                 this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
                 t = this->frame - 15.0f;
-                this->jump_height = (f32) ((this->stopping_distance + ((this->circle_radius * (t * t)) + 20.0f)) - this->position.y);
+                this->jump_height = (f32) ((this->stopping_distance + __fmadds(this->circle_radius, t * t, 20.0f)) - this->position.y);
             } else {
                 if (this->near_target == 0) {
                     this->current_speed *= 0.8f;
@@ -1521,8 +1505,8 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         if (validate_target() != 0) {
             play_footsteps();
             this->target_heading = approach_angle_limited(this->target_heading, this->base_heading, 0x100);
-            this->destination.x = 90.0f * sin_table_lookup(this->target_heading) + home->x;
-            this->destination.z = 90.0f * cos_table_lookup(this->target_heading) + home->z;
+            this->destination.x = __fmadds(90.0f, sin_table_lookup(this->target_heading), home->x);
+            this->destination.z = __fmadds(90.0f, cos_table_lookup(this->target_heading), home->z);
             this->update_velocity();
             approach_target(0.2f);
             this->play_speed = 1.1f * this->current_speed;
@@ -1533,7 +1517,6 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         break;
     }
 }
-#pragma pop
 void TObjEneBm5Wolf::repositioning_state(s32 event) {
     switch (event) {
     case 4:

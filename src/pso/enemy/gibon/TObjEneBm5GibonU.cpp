@@ -223,14 +223,11 @@ void TObjEneBm5GibonU::spawn_landing_effect(Vec *pos) {
     play_sound_effect(remap_sound_for_area(0x3BC21), &position, 0, 0);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::play_jump_footsteps() {
     if (this->is_passing_frame(7.0f) || this->is_passing_frame(28.0f)) {
         this->spawn_landing_effect(&this->position);
     }
 }
-#pragma pop
 
 void TObjEneBm5GibonU::play_run_footstep() {
     if (this->is_passing_frame(10.0f)) {
@@ -933,8 +930,6 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::returning_state(s32 msg) {
     Vec dir;
     Vec diff;
@@ -985,8 +980,8 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
         if (validate_target() != 0) {
             play_walk_footsteps();
             this->target_heading = approach_angle_limited(this->target_heading, this->base_heading, 0x100);
-            this->destination.x = 90.0f * sin_table_lookup(this->target_heading) + home->x;
-            this->destination.z = 90.0f * cos_table_lookup(this->target_heading) + home->z;
+            this->destination.x = __fmadds(90.0f, sin_table_lookup(this->target_heading), home->x);
+            this->destination.z = __fmadds(90.0f, cos_table_lookup(this->target_heading), home->z);
             this->update_velocity();
             this->approach_target(0.2f);
             this->play_speed = 1.05f * this->current_speed;
@@ -998,7 +993,6 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
         break;
     }
 }
-#pragma pop
 
 void TObjEneBm5GibonU::update_lunge(s32 msg) {
     f32 speed;
@@ -1081,8 +1075,6 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
     }
 }
 extern "C" {
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::run_idle_state(s32 msg) {
   s32 ang;
   Vec *a = &((TObjEneBm5GibonU *)this)->work_point;
@@ -1138,7 +1130,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
     {
       f32 dz = position.z - current_target->position.z;
       f32 dx = position.x - current_target->position.x;
-      f32 d = (dx * dx) + (dz * dz);
+      f32 d = __fmadds(dx, dx, dz * dz);
       if (d >= 10000.0f)
       {
         select_attack_by_range();
@@ -1159,7 +1151,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
       {
         fx = sin_table_lookup(current_target->rotation.y);
         fz = cos_table_lookup(current_target->rotation.y);
-        fz = (fx * b->x) + (fz * b->z);
+        fz = __fmadds(fx, b->x, fz * b->z);
         if (fz < cos_table_lookup(ANGLE_DEGREES(150)))
         {
           if (random_ratio() < backjump_chance)
@@ -1323,7 +1315,6 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
   }
 
 }
-#pragma pop
 }
 void TObjEneBm5GibonU::flanking_state(s32 msg) {
     s32 *rot = &this->target_heading;
@@ -1472,7 +1463,6 @@ void TObjEneBm5GibonU::chasing_state(s32 msg) {
 }
 extern "C" {
 
-#pragma push
 #pragma fp_contract on
 void TObjEneBm5GibonU::roaming_state(s32 msg) {
     s32 angle;
@@ -1492,9 +1482,9 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         this->near_target = 0;
         angle = (s32)(65536.0f * this->random_ratio());
         radius = 120.0f * this->random_ratio();
-        this->destination.x = radius * sin_table_lookup(angle) + this->group_anchor.x;
-        this->destination.z = radius * cos_table_lookup(angle) + this->group_anchor.z;
-        this->desired_speed = 0.7f * this->random_ratio() + 0.3f;
+        this->destination.x = __fmadds(radius, sin_table_lookup(angle), this->group_anchor.x);
+        this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
+        this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
         this->current_speed = 0.0f;
         this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
         this->update_velocity();
@@ -1571,7 +1561,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjEneBm5GibonU::empty_state(s32) {  }
 
@@ -1764,8 +1754,6 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::appearing_state(s32 msg) {
     Vec *home = &this->work_point;
     switch (msg) {
@@ -1777,8 +1765,8 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         ((TObjEneDD_ST *)(this))->enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
-        this->position.x -= 100.0f * sin_table_lookup(this->rotation.y);
-        this->position.z -= 100.0f * cos_table_lookup(this->rotation.y);
+        this->position.x = __fnmsubs(100.0f, sin_table_lookup(this->rotation.y), this->position.x);
+        this->position.z = __fnmsubs(100.0f, cos_table_lookup(this->rotation.y), this->position.z);
         this->stopping_distance = 3.5714285f;
         break;
     case 3:
@@ -1805,15 +1793,14 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
             if (this->frame > 28.0f) {
                 this->stopping_distance *= 0.8f;
             }
-            this->position.x += this->stopping_distance * sin_table_lookup(this->rotation.y);
-            this->position.z += this->stopping_distance * cos_table_lookup(this->rotation.y);
+            this->position.x = __fmadds(this->stopping_distance, sin_table_lookup(this->rotation.y), this->position.x);
+            this->position.z = __fmadds(this->stopping_distance, cos_table_lookup(this->rotation.y), this->position.z);
         }
         this->update_ground_contact();
         this->update_body_colliders();
         break;
     }
 }
-#pragma pop
 
 void TObjEneBm5GibonU::handle_state(s32 msg) {
   TObjEneBm5GibonU *other;
@@ -2196,8 +2183,6 @@ void TObjEneBm5GibonU::face_target() {
     turn_toward_angle((s32)(RADIANS_TO_ANGLE * atan2_float(q.x, q.z)));
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::pick_wander_destination() {
     Vec v;
     f32 d;
@@ -2208,18 +2193,17 @@ void TObjEneBm5GibonU::pick_wander_destination() {
     normalize_vector_xz(&v);
     rotate_xz_pair_by_angle(&v.x, &v.z, (s32)(32768.0f * this->random_ratio()) + ANGLE_DEGREES(90));
     d = 120.0f * this->rand_range(0.3f, 1.0f);
-    this->destination.x = v.x * d + this->group_anchor.x;
-    this->destination.z = v.z * d + this->group_anchor.z;
+    this->destination.x = __fmadds(v.x, d, this->group_anchor.x);
+    this->destination.z = __fmadds(v.z, d, this->group_anchor.z);
     hit = csnVector(&this->body_center, &this->destination, 0x88E0);
     if (hit != NULL) {
         v.x = hit->contact->point.x - this->position.x;
         v.z = hit->contact->point.z - this->position.z;
         d = normalize_vector_xz(&v) - 25.0f;
-        this->destination.x = v.x * d + this->position.x;
-        this->destination.z = v.z * d + this->position.z;
+        this->destination.x = __fmadds(v.x, d, this->position.x);
+        this->destination.z = __fmadds(v.z, d, this->position.z);
     }
 }
-#pragma pop
 
 void TObjEneBm5GibonU::approach_target(f32 step) {
     f32 target;
@@ -2242,19 +2226,16 @@ void TObjEneBm5GibonU::approach_target(f32 step) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::calc_rotated_vector(s32 angle, Vec *out, s32 *rotation) {
     f32 c;
     f32 s;
 
     s = sin_table_lookup(angle);
     c = cos_table_lookup(angle);
-    out->z = c * this->destination_direction.z - s * this->destination_direction.x;
-    out->x = s * this->destination_direction.z + c * this->destination_direction.x;
+    out->z = __fmsubs(c, this->destination_direction.z, s * this->destination_direction.x);
+    out->x = __fmadds(s, this->destination_direction.z, c * this->destination_direction.x);
     *rotation = (s32)(RADIANS_TO_ANGLE * atan2_float(out->x, out->z));
 }
-#pragma pop
 
 void TObjEneBm5GibonU::select_attack_by_range() {
     run_distance = 0.0f;
@@ -2273,21 +2254,18 @@ void TObjEneBm5GibonU::set_anim_by_state() {
     transition_enemy_state(6);
 }
 
-#pragma push
-#pragma fp_contract on
 f32 TObjEneBm5GibonU::calc_xz_direction_to(Vec *target, Vec *dir) {
     f32 dx;
     f32 dz;
     dx = this->position.x - target->x;
     dz = this->position.z - target->z;
-    f32 d = dx * dx + dz * dz;
+    f32 d = __fmadds(dx, dx, dz * dz);
     f32 inv = 1.0f / newton_sqrtf(d);
     dir->x = dx * inv;
     dir->y = 0.0f;
     dir->z = dz * inv;
     return d * inv;
 }
-#pragma pop
 
 void TObjEneBm5GibonU::set_flag() { status_flags |= 0x1; }
 
@@ -2305,16 +2283,13 @@ s32 TObjEneBm5GibonU::play_sound_variant() {
     return this->update_linked_position(250.0f);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm5GibonU::spawn_recoil_dust(Vec *dir) {
     Vec v;
     VecCopy(&v, &this->position);
-    v.x = 5.0f * dir->x + v.x;
-    v.z = 5.0f * dir->z + v.z;
+    v.x = __fmadds(5.0f, dir->x, v.x);
+    v.z = __fmadds(5.0f, dir->z, v.z);
     this->spawn_landing_effect(&v);
 }
-#pragma pop
 
 f32 TObjEneBm5GibonU::calc_anim_speed(f32 speed) {
     return 28.0f / ((this->motion_list[this->action_table[7].motion].motion->nbFrame - 1) / speed);
@@ -2322,8 +2297,6 @@ f32 TObjEneBm5GibonU::calc_anim_speed(f32 speed) {
 
 int TObjEneBm5GibonU::is_active() { return this->entity_id & 0x1; }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjEneBm5GibonU::calc_lunge_aim(int) {
     f32 dir_x;
     f32 dir_z;
@@ -2338,8 +2311,8 @@ s32 TObjEneBm5GibonU::calc_lunge_aim(int) {
         }
         dir_z = this->destination_direction.z;
         dir_x = this->destination_direction.x;
-        this->destination.x = (f32) (this->destination.x + ((2.0f * dir_x) + (dir_z * side)));
-        this->destination.z = (f32) (this->destination.z + ((2.0f * dir_z) - (dir_x * side)));
+        this->destination.x = (f32) (this->destination.x + __fmadds(2.0f, dir_x, dir_z * side));
+        this->destination.z = (f32) (this->destination.z + __fmsubs(2.0f, dir_z, dir_x * side));
         this->update_velocity();
         return (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
     }
@@ -2347,12 +2320,11 @@ s32 TObjEneBm5GibonU::calc_lunge_aim(int) {
     this->destination_direction.y = 0.0f;
     this->destination_direction.z = cos_table_lookup(this->rotation.y);
     VecCopy(&this->destination, &this->position);
-    this->destination.x = (f32) ((30.0f * this->destination_direction.x) + this->destination.x);
-    this->destination.z = (f32) ((30.0f * this->destination_direction.z) + this->destination.z);
+    this->destination.x = (f32) __fmadds(30.0f, this->destination_direction.x, this->destination.x);
+    this->destination.z = (f32) __fmadds(30.0f, this->destination_direction.z, this->destination.z);
     this->destination_distance = 30.0f;
     return this->rotation.y;
 }
-#pragma pop
 
 void TObjEneBm5GibonU::schedule_pack_reaction(s32 timer, u16 id) {
     this->reaction_delay = timer;

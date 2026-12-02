@@ -145,7 +145,6 @@ TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *ori
 
 TObjEneBm3FlyNest_CarryFly::~TObjEneBm3FlyNest_CarryFly() {}
 
-#pragma push
 #pragma fp_contract on
 void TObjEneBm3FlyNest_CarryFly::run_task() {
     f32 lim;
@@ -199,7 +198,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
             queue_destruction();
             break;
         }
-        offset.y = arc * (v * v) + height;
+        offset.y = __fmadds(arc, v * v, height);
         velocity.y = v;
         v += 0.5f * distance;
         offset.x = velocity.x * v;
@@ -209,7 +208,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjEneBm3FlyNest_CarryFly::render() {
     set_texture_list(bm3_fly_nest_bml->models[0].texlist);
@@ -336,8 +335,6 @@ TObjEneBm3FlyNest::~TObjEneBm3FlyNest() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm3FlyNest::run_task() {
     if (check_demo_mode()) {
         init();
@@ -353,7 +350,6 @@ void TObjEneBm3FlyNest::run_task() {
     this->submit_default_cursor_candidate();
     this->render_minimap_dot();
 }
-#pragma pop
 
 void TObjEneBm3FlyNest::dispatch_action(u32 state, s32 reason) {
     switch (state) {
@@ -507,7 +503,6 @@ void TObjEneBm3FlyNest::init_params() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjEneBm3FlyNest::handle_appear(s32 reason) {
     s32 *cnt = &carry_release;
@@ -570,7 +565,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
     switch (reason) {
@@ -694,7 +689,6 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 void TObjEneBm3FlyNest::update_down_state(s32 reason) {
     Vec pos;
     s32 angle;
@@ -722,8 +716,8 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         } else if (is_passing_frame(27.0f)) {
             angle = rotation.y - ANGLE_DEGREES(90);
             VecCopy(&pos, &position);
-            pos.x += 16.0f * sin_table_lookup(angle);
-            pos.z += 16.0f * cos_table_lookup(angle);
+            pos.x = __fmadds(16.0f, sin_table_lookup(angle), pos.x);
+            pos.z = __fmadds(16.0f, cos_table_lookup(angle), pos.z);
             spawn_particle_effect(&pos, 240);
         }
         height_offset += 0.1f;
@@ -834,8 +828,6 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm3FlyNest::state_dying(s32 reason) {
     Vec v;
     Vec p;
@@ -879,9 +871,9 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
                     r = rand_range(5.0f, 10.0f);
                     a = get_random_scaled();
                     VecCopy(&p, &body_center);
-                    p.x = r * sin_table_lookup(a) + p.x;
+                    p.x = __fmadds(r, sin_table_lookup(a), p.x);
                     p.y += 5.0f;
-                    p.z = r * cos_table_lookup(a) + p.z;
+                    p.z = __fmadds(r, cos_table_lookup(a), p.z);
                     spawn_particle_effect(&p, 241);
                     counter = 0;
                 }
@@ -901,7 +893,6 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
         break;
     }
 }
-#pragma pop
 
 void TObjEneBm3FlyNest::handle_state(s32 reason) {
     switch (reason) {

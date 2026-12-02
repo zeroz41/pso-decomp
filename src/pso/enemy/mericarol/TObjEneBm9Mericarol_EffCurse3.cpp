@@ -8,8 +8,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
 
-#pragma push
-#pragma fp_contract on
 void TObjEneBm9Mericarol_EffCurse3::run_task() {
     Vec a;
     Vec b;
@@ -24,13 +22,12 @@ void TObjEneBm9Mericarol_EffCurse3::run_task() {
         VecCopy(&b, (const Vec *)&camera_ctrl_instance->pos.x);
         subtract_vector(&b, &a);
         normalize_vector_safe(&b);
-        a.x = 20.0f * b.x + a.x;
-        a.y = 20.0f * b.y + a.y;
-        a.z = 20.0f * b.z + a.z;
+        a.x = __fmadds(20.0f, b.x, a.x);
+        a.y = __fmadds(20.0f, b.y, a.y);
+        a.z = __fmadds(20.0f, b.z, a.z);
         effect->set_position(&a);
     }
 }
-#pragma pop
 
 TObjEneBm9Mericarol_EffCurse3::~TObjEneBm9Mericarol_EffCurse3() {
     if (effect != NULL) {
