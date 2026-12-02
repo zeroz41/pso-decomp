@@ -21,7 +21,6 @@ int lobby_global_flags;
 static const f32 ring_offsets[3][2] = {{-137.0f, -79.0f}, {137.0f, -79.0f}, {0.0f, 156.0f}};
 static const f32 ring_center[2] = {320.0f, 220.0f};
 
-#pragma push
 #pragma fp_contract on
 void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
     TitlePulseQuad q;
@@ -49,10 +48,8 @@ void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
         set_default_alpha_blend();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius) {
     TitleQuad *q = (TitleQuad *)quad;
     const f32 *c = (const f32 *)center;
@@ -60,17 +57,14 @@ void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 an
     f32 cos_r;
     sin_r = radius * sin_table_lookup(angle);
     cos_r = radius * cos_table_lookup(angle);
-    q->x = (0.5f * (sin_r - cos_r)) + c[0];
-    q->y = -((0.5f * (sin_r + cos_r)) - c[1]);
+    q->x = __fmadds(0.5f, sin_r - cos_r, c[0]);
+    q->y = __fnmsubs(0.5f, sin_r + cos_r, c[1]);
     q->bx = cos_r;
     q->by = sin_r;
     q->cx = -sin_r;
     q->cy = cos_r;
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     TitleQuad q;
     f32 pos[2];
@@ -113,8 +107,8 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     q.uw = 0.203125f;
     q.vh = 0.203125f;
     for (i = 0; i < ARRAY_COUNT(ring_offsets); i++) {
-        pos[0] = ring_center[0] - ring_offsets[i][0] * cos_table_lookup(angle) + ring_offsets[i][1] * sin_table_lookup(angle);
-        pos[1] = ring_center[1] + ring_offsets[i][0] * sin_table_lookup(angle) + ring_offsets[i][1] * cos_table_lookup(angle);
+        pos[0] = __fmadds(ring_offsets[i][1], sin_table_lookup(angle), __fnmsubs(ring_offsets[i][0], cos_table_lookup(angle), ring_center[0]));
+        pos[1] = __fmadds(ring_offsets[i][1], cos_table_lookup(angle), __fmadds(ring_offsets[i][0], sin_table_lookup(angle), ring_center[1]));
         q.z = -1.0f / (2.0f + depth);
         rotate_title_background_quad((u8 *)&q, (u8 *)pos, -angle * 2, 104.0f);
         draw_rotated_quad((f32 *)&q);
@@ -122,7 +116,6 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     end_screen_draw();
     set_default_alpha_blend();
 }
-#pragma pop
 
 void TTitleBackground::render() {
     if (TMainTask::get_render_pass() != 0) {

@@ -55,9 +55,8 @@ TAdLoadQuestPrtTxtGC::~TAdLoadQuestPrtTxtGC() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 // Lays the loading-text particles out for this slot: a column (0), two rows (1) or a 4x8 grid (2).
+#pragma fp_contract on
 TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(parent) {
     s32 i;
     s32 j;
@@ -115,8 +114,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
         break;
     }
 }
-
-#pragma pop
+#pragma fp_contract reset
 
 TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
     if (quest_load_prt_txt_by_slot[slot] == NULL) {

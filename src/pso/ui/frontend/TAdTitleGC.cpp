@@ -101,13 +101,10 @@ void TAdTitleGC::update_title_rects() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
     pos[0] = (f32) (620.0f - (f32) calc_text_width((char *)text));
     pos[1] = 86.0f;
 }
-#pragma pop
 
 void TAdTitleGC::render() {
     if (render_direct == 1) {

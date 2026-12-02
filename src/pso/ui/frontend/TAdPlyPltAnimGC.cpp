@@ -24,7 +24,6 @@ static const PlyPltAnimVec2 plate_size[1] = { { 180.0f, 38.0f } };
 const char *TAdPlyPltAnimGC::class_name = "TAdPlyPltAnimGC";
 NJS_TEXLIST *player_prate_texture_list_ptr;
 
-#pragma push
 #pragma fp_contract on
 void TAdPlyPltAnimGC::render() {
     if (state != 0 && TMainTask::get_render_pass() != 1) {
@@ -37,7 +36,7 @@ void TAdPlyPltAnimGC::render() {
         set_default_alpha_blend();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdPlyPltAnimGC::set_anim_state(s32 new_state) {
     if (new_state == 0) {
@@ -50,41 +49,35 @@ void TAdPlyPltAnimGC::reset_to_idle() {
     set_anim_state(0);
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdPlyPltAnimGC::start_anim_rect(PlyPltAnimVec2 *pos) {
     target.x0 = pos->x;
     target.y0 = pos->y;
     target.x1 = pos->x + plate_size[0].x;
     target.y1 = pos->y + plate_size[0].y;
-    center_x = 0.5f * (target.x1 - target.x0) + target.x0;
-    center_y = 0.5f * (target.y1 - target.y0) + target.y0;
+    center_x = __fmadds(0.5f, target.x1 - target.x0, target.x0);
+    center_y = __fmadds(0.5f, target.y1 - target.y0, target.y0);
     set_anim_state(1);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TAdPlyPltAnimGC::run_task() {
     if (state != 0) {
         frame++;
         if (frame < ply_plt_anim_duration_table[index] + 1) {
             f32 dx = (ply_plt_anim_target_position_table[index].x - 1.0f) / (f32)ply_plt_anim_duration_table[index];
             f32 dy = (ply_plt_anim_target_position_table[index].y - 1.0f) / (f32)ply_plt_anim_duration_table[index];
-            scale_x = ply_plt_anim_target_position_table[index].x - dx * (f32)frame;
-            scale_y = ply_plt_anim_target_position_table[index].y - dy * (f32)frame;
+            scale_x = __fnmsubs(dx, (f32)frame, ply_plt_anim_target_position_table[index].x);
+            scale_y = __fnmsubs(dy, (f32)frame, ply_plt_anim_target_position_table[index].y);
             f32 r = 1.0f / (f32)ply_plt_anim_duration_table[index];
-            alpha = 255.0f * (1.0f - r * (f32)frame);
+            alpha = 255.0f * __fnmsubs(r, (f32)frame, 1.0f);
         } else {
             alpha = 0;
         }
-        quad.x0 = scale_x * (target.x0 - center_x) + center_x;
-        quad.y0 = scale_y * (target.y0 - center_y) + center_y;
-        quad.x1 = scale_x * (target.x1 - center_x) + center_x;
-        quad.y1 = scale_y * (target.y1 - center_y) + center_y;
+        quad.x0 = __fmadds(scale_x, target.x0 - center_x, center_x);
+        quad.y0 = __fmadds(scale_y, target.y0 - center_y, center_y);
+        quad.x1 = __fmadds(scale_x, target.x1 - center_x, center_x);
+        quad.y1 = __fmadds(scale_y, target.y1 - center_y, center_y);
     }
 }
-#pragma pop
 
 TAdPlyPltAnimGC::~TAdPlyPltAnimGC() {
     s32 i;
@@ -95,8 +88,6 @@ TAdPlyPltAnimGC::~TAdPlyPltAnimGC() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 TAdPlyPltAnimGC::TAdPlyPltAnimGC(TObject *parent, s32 plate) : TObject(parent) {
     m_name = TAdPlyPltAnimGC::class_name;
     frame = -1;
@@ -104,11 +95,10 @@ TAdPlyPltAnimGC::TAdPlyPltAnimGC(TObject *parent, s32 plate) : TObject(parent) {
     quad.u0 = 0.0f;
     quad.v0 = (f32)plate * plate_size[0].y / 256.0f;
     quad.u1 = plate_size[0].x / 256.0f;
-    quad.v1 = ((f32)plate * plate_size[0].y + plate_size[0].y) / 256.0f;
+    quad.v1 = __fmadds((f32)plate, plate_size[0].y, plate_size[0].y) / 256.0f;
     alpha = 0xFF;
     index = plate;
 }
-#pragma pop
 
 TAdPlyPltAnimGC *TAdPlyPltAnimGC::get_or_create(TObject *parent, s32 index) {
     if (TAdPlyPltAnimGC::instances[index] == NULL) {

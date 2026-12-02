@@ -25,7 +25,6 @@ void TAdSelectTxtSubGC::render_status() {
 
 void TAdSelectTxtSubGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); render_status(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
 
-#pragma push
 #pragma fp_contract on
 void TAdSelectTxtSubGC::run_task() {
     f32 center;
@@ -45,10 +44,8 @@ void TAdSelectTxtSubGC::run_task() {
     center = m_center_y;
     m_quad.y1 = (m_scale_y * (m_rest.y1 - center)) + center;
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 TAdSelectTxtSubGC::~TAdSelectTxtSubGC() {}
 TAdSelectTxtSubGC::TAdSelectTxtSubGC(TObject *parent, TAdSelectTxtEntry *entry) : TObject(parent) {
     TAdSelectTxtSubGC *self = this;
@@ -63,18 +60,17 @@ TAdSelectTxtSubGC::TAdSelectTxtSubGC(TObject *parent, TAdSelectTxtEntry *entry) 
     status_disp_texture_handle = get_select_text_texture_handle();
     self->m_texture = self->m_row > 8;
     self->m_row -= (self->m_row > 8) ? 9 : 0;
-    self->m_rest.x0 = 32.0f * (f32)self->m_column + self->m_origin.x;
+    self->m_rest.x0 = __fmadds(32.0f, (f32)self->m_column, self->m_origin.x);
     self->m_rest.y0 = self->m_origin.y;
-    self->m_rest.x1 = 32.0f * (self->m_column + 1) + self->m_origin.x;
+    self->m_rest.x1 = __fmadds(32.0f, self->m_column + 1, self->m_origin.x);
     self->m_rest.y1 = 27.0f + self->m_origin.y;
-    self->m_center_x = 0.5f * (self->m_rest.x1 - self->m_rest.x0) + self->m_rest.x0;
-    self->m_center_y = 0.5f * (self->m_rest.y1 - self->m_rest.y0) + self->m_rest.y0;
+    self->m_center_x = __fmadds(0.5f, self->m_rest.x1 - self->m_rest.x0, self->m_rest.x0);
+    self->m_center_y = __fmadds(0.5f, self->m_rest.y1 - self->m_rest.y0, self->m_rest.y0);
     self->m_quad.u0 = (32.0f * (f32)self->m_column) / 256.0f;
     self->m_quad.v0 = (28.0f * (f32)self->m_row) / 256.0f;
-    self->m_quad.u1 = (32.0f * (self->m_column + 1) - 1.0f) / 256.0f;
-    self->m_quad.v1 = (28.0f * (self->m_row + 1) - 1.0f) / 256.0f;
+    self->m_quad.u1 = __fmsubs(32.0f, self->m_column + 1, 1.0f) / 256.0f;
+    self->m_quad.v1 = __fmsubs(28.0f, self->m_row + 1, 1.0f) / 256.0f;
 }
-#pragma pop
 
 NJS_TEXLIST *get_select_text_texture_handle(void) {  return ad_select_text_texture_handle; }
 

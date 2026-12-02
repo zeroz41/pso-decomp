@@ -1044,7 +1044,7 @@ void T_ATS_DrawCalendar::render() {
     if (visible != 0) {
         T_ATS_DrawCalendarPos p = pos;
         s = get_localized_text_entry(28, 12);
-        draw_menu_font_string_white(s, -(0.5f * (f32)calc_text_width(s) - p.x), p.y);
+        draw_menu_font_string_white(s, __fnmsubs(0.5f, (f32)calc_text_width(s), p.x), p.y);
         p.y += 30.0f;
         getDateStamp(&date);
         wd = date.weekday + 13;
@@ -1063,7 +1063,7 @@ void T_ATS_DrawCalendar::render() {
         draw_menu_font_string_white(s, p.x + w, p.y);
         p.y += 22.0f;
         sprintf(buf, "%02d:%02d:%02d", date.hour, date.minute, date.second);
-        draw_menu_font_string_white(buf, -(0.5f * (f32)calc_text_width(buf) - p.x), p.y);
+        draw_menu_font_string_white(buf, __fnmsubs(0.5f, (f32)calc_text_width(buf), p.x), p.y);
     }
 }
 
@@ -1076,3 +1076,6 @@ void T_ATS_DrawCalendar::enable_calendar_draw() {
 void T_ATS_DrawCalendar::disable_calendar_draw() {
     visible = 0;
 }
+
+// The static initialisers are compiled here, at the end of the file.
+#pragma fp_contract on

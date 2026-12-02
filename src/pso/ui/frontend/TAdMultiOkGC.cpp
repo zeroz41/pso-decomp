@@ -29,9 +29,7 @@ void free_multi_confirm_textures(void) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
-
 TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(parent) {
     TAdMultiOkRow rows[11] = { 136.0f, 332.0f, 304.0f, 85.0f, 332.0f, 203.0f, 60.0f, 332.0f, 152.0f };
     u32 colors[12] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
@@ -83,7 +81,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdMultiOkGC::~TAdMultiOkGC() {}
 
@@ -117,7 +115,6 @@ void TAdMultiOkGC::handle_player_buttons(int i) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdMultiOkGC::update_entry_animation(int index) {
     s32 i;
@@ -149,7 +146,7 @@ void TAdMultiOkGC::update_entry_animation(int index) {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdMultiOkGC::render() {
     s32 i;
@@ -162,7 +159,6 @@ void TAdMultiOkGC::render() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdMultiOkGC::draw_entry(int index) {
     s32 i;
@@ -181,7 +177,7 @@ void TAdMultiOkGC::draw_entry(int index) {
         end_screen_draw();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 TAdMultiOkGC::are_all_entries_finished() {
     s32 i;

@@ -47,8 +47,6 @@ s32 WarpPartyCheck::find_active_player() {
 
 // Ticks the names of the players on this floor within the radius init() set (in the
 // window open_player_names_window made) and records which of them are in range.
-#pragma push
-#pragma fp_contract on
 void update_players_in_range(WarpPartyCheck *check) {
     TObjPlayer *player;
     s32 i;
@@ -79,8 +77,6 @@ void update_players_in_range(WarpPartyCheck *check) {
         check->confirmed_mask = check->in_range_mask;
     }
 }
-#pragma pop
-
 
 #pragma readonly_strings on
 

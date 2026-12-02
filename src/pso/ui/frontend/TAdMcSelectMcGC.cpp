@@ -44,7 +44,6 @@ void TAdMcSelectMcGC::render() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdMcSelectMcGC::run_task() {
     s32 i;
@@ -88,7 +87,7 @@ void TAdMcSelectMcGC::run_task() {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdMcSelectMcGC::~TAdMcSelectMcGC() {}
 

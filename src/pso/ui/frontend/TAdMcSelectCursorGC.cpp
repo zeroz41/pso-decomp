@@ -103,6 +103,7 @@ void TAdMcSelectCursorGC::run_task() {
     }
     previous_slot = selected_slot;
 }
+#pragma fp_contract reset
 
 TAdMcSelectCursorGC::~TAdMcSelectCursorGC() {
     if (TAdMcSelectCursorGC::instance != NULL) {

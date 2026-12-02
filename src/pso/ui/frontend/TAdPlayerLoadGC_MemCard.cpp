@@ -76,8 +76,6 @@ s32 TAdPlayerLoadGC::check_card_result_code(s32 channel) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     s32 memSize;
     s32 sectorSize;
@@ -153,7 +151,6 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     card_result_code = -0xDF;
     return 0;
 }
-#pragma pop
 
 s32 get_memcard_free_files(s32 chan) {
     s32 freeBytes;

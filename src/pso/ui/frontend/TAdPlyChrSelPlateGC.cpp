@@ -14,7 +14,6 @@
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
-#pragma push
 #pragma fp_contract on
 void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
     NJS_POINT2COL fan;
@@ -47,7 +46,7 @@ void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR
     copy4(&fan.col[3], &color);
     draw_polygon_2d(&fan, 4, 7, 0.001f * (f32)depth + (-30.0f));
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdPlyChrSelPlateGC::render() {
     u32 i;
@@ -95,8 +94,8 @@ void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *posit
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_propagation off
+#pragma fp_contract on
 void TAdPlyChrSelPlateGC::run_task() {
     s32 half;
     s32 m;
@@ -137,6 +136,7 @@ void TAdPlyChrSelPlateGC::run_task() {
         }
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 TAdPlyChrSelPlateGC::~TAdPlyChrSelPlateGC() {}

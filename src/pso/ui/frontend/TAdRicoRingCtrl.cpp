@@ -333,8 +333,6 @@ void TAdRicoRingCtrl::start_rings_anim(f32 duration) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdRicoRingCtrl::set_position(const Vec *point) {
     if (point != NULL) {
         TAdRicoRing *ring = rings[0];
@@ -345,8 +343,7 @@ void TAdRicoRingCtrl::set_position(const Vec *point) {
         if (ring != NULL) {
             VecCopy(&ring->position, point);
             ring = rings[1];
-            ring->position.y = -(2.0f * ((NJS_CNK_MODEL *)ring->model->model)->r - ring->position.y);
+            ring->position.y = __fnmsubs(2.0f, ((NJS_CNK_MODEL *)ring->model->model)->r, ring->position.y);
         }
     }
 }
-#pragma pop

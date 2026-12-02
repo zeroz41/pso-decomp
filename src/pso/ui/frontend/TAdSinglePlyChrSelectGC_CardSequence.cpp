@@ -2115,8 +2115,6 @@ GuildCardList::GuildCardList() {}
 #pragma dont_inline off
 
 
-#pragma push
-#pragma fp_contract on
 s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     u32 stored_sum;
     u32 actual_sum;
@@ -2132,8 +2130,6 @@ s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     }
     return 1;
 }
-#pragma pop
-
 
 void TAdSinglePlyChrSelectGC::verify_save_checksum(void) {
     u32 sum;
