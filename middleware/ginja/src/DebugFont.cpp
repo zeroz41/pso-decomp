@@ -255,7 +255,6 @@ asm f32 vec3_cross(const Vec *a, const Vec *b, Vec *out) {
 
 #pragma push
 #pragma scheduling off
-#pragma optimize_for_size off
 void rotate_matrix_zyx(MtxP m, s32 x, s32 y, s32 z) {
     if (z != 0) {
         rotate_matrix_z(m, z);

@@ -298,7 +298,6 @@ void compose_motion_node_matrix(NJS_OBJECT *node) {
 }
 
 #pragma push
-#pragma optimize_for_size off
 #pragma optimization_level 3
 #pragma peephole off
 #pragma scheduling off

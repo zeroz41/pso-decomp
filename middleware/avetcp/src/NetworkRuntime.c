@@ -223,7 +223,6 @@ void clear_slot_for_handle(NetQueueHandle handle) {
 NetworkMessageQueueSlot network_message_queue_slot_table[2];
 
 #pragma push
-#pragma optimize_for_size off
 #pragma use_lmw_stmw off
 s16 create_message_queue(NetQueueHandle *out) {
     NetworkMessageQueueSlot *s;

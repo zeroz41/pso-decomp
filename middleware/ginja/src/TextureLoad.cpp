@@ -64,7 +64,6 @@ s32 load_texture_entry(NJS_TEXLIST *list, s32 index) {
 u8 *gvm_stream_base;
 
 #pragma push
-#pragma optimize_for_size off
 #pragma use_lmw_stmw off
 s32 read_gvrt_file_header(NJS_TEXLIST *list, s32 index) {
     s32 global_index;

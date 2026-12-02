@@ -3,7 +3,6 @@
 #include <cri/sj/SjRingBuffer.h>
 #include "ArrayCount.h"
 
-#pragma optimize_for_size off
 
 extern "C" {
 s32 sj_ring_buffer_get_extra_buffer_size(SjRingBuffer* buffer) { return buffer->extra_buffer_size; }

@@ -75,8 +75,6 @@ void get_isao_trial_params(const char **number, const char **domain, const char 
     pages[11] = "file:/isao/case11/menu.htm";
 }
 
-#pragma push
-#pragma optimize_for_size off
 s32 set_shared_memory_data(u8 *src, u32 size) {
     u8 *dst;
     u32 i;
@@ -94,10 +92,7 @@ s32 set_shared_memory_data(u8 *src, u32 size) {
     shared_memory_block->flags |= SHARED_MEMORY_DATA_SET;
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma optimize_for_size off
 void launch_iwanaga_dol(DolHeader *dol_image, s32 param) {
     strcpy(launch_dol_context->dol_name, "iwanaga.dol");
     launch_dol_context->dol_size = param;
@@ -105,10 +100,7 @@ void launch_iwanaga_dol(DolHeader *dol_image, s32 param) {
     launch_dol_context->keep_size = sizeof(SharedMemory);
     LaunchDol(launch_dol_context);
 }
-#pragma pop
 
-#pragma push
-#pragma optimize_for_size off
 void init_shared_memory(void) {
     SharedMemory *p;
     shared_memory_version = ntutl_version;
@@ -148,10 +140,7 @@ void init_shared_memory(void) {
                        "\x96{\x91\xCC\x82\xCC\x8E\xE6\x88\xB5\x90\xE0\x96\xBE\x8F\x91\x82\xCC\x8Ew\x8E\xA6\x82\xC9\x8F]\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2");
     }
 }
-#pragma pop
 
-#pragma push
-#pragma optimize_for_size off
 s32 set_disc_error_message(s32 index, const char *message) {
     s32 ret = 0;
     if (shared_memory_ready == 0) {
@@ -167,7 +156,6 @@ s32 set_disc_error_message(s32 index, const char *message) {
     }
     return ret;
 }
-#pragma pop
 u32 cached_adapter_type;
 
 s32 get_network_adapter_type(s32 *out_type) {

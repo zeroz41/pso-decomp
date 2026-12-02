@@ -14,7 +14,6 @@ void GinjaTextureInput::set_render_rect(void *pixels, s32 input_format, s32 inpu
 #pragma push
 #pragma scheduling off
 #pragma peephole off
-#pragma optimize_for_size off
 void set_texture_name(NJS_TEXNAME *entry, GinjaTextureInput *input, u32 index, u32 attributes) {
     if (attributes & NJD_TEXATTR_TYPE_MEMORY) {
         entry->filename = reinterpret_cast<char *>(input);
@@ -28,8 +27,6 @@ void set_texture_name(NJS_TEXNAME *entry, GinjaTextureInput *input, u32 index, u
 }
 #pragma pop
 
-#pragma push
-#pragma optimize_for_size off
 void init_texture_states(GinjaTextureState *states, s32 count) {
     s32 i;
     texture_states = states;
@@ -44,10 +41,7 @@ void init_texture_states(GinjaTextureState *states, s32 count) {
         states++;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma optimize_for_size off
 void init_texture_surfaces(GinjaSurfaceState *surfaces, s32 count) {
     s32 i;
     texture_surfaces = surfaces;
@@ -66,7 +60,6 @@ void init_texture_surfaces(GinjaSurfaceState *surfaces, s32 count) {
         surfaces++;
     }
 }
-#pragma pop
 
 s32 find_texture_by_surface_id(u32 id) {
     GinjaTextureState *texture;

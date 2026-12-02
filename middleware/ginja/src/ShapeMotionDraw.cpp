@@ -65,7 +65,6 @@ void draw_shape_motion_node_tree(NJS_OBJECT *node) {
 }
 
 #pragma push
-#pragma optimize_for_size off
 #pragma opt_common_subs on
 // Stores in *dst the vertex list src blended by the current row's vertex and
 // normal keys, or src itself when the row has neither.

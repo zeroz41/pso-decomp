@@ -94,7 +94,6 @@ s32 take_card_open_result(s32 channel, s32 *card_detail) {
 
 #pragma push
 #pragma opt_dead_assignments off
-#pragma optimize_for_size off
 s32 begin_card_file_request(s32 chan, const char *name) {
     s32 i;
     s32 *pc;

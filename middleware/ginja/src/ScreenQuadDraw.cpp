@@ -32,7 +32,6 @@ void end_screen_draw() {
 #pragma scheduling off
 #pragma peephole off
 #pragma opt_common_subs off
-#pragma optimize_for_size off
 void draw_textured_quad_at_depth(f32 *q, f32 depth) {
     u32 color = (u32)constant_material_color;
     f32 z = -1.0f / depth;
@@ -142,7 +141,6 @@ s32 calc_delta(s32 start, s32 end) {
 #pragma push
 #pragma scheduling off
 #pragma peephole off
-#pragma optimize_for_size off
 // The OS timer runs at 40.5 MHz, so a get_coarse_time difference (ticks / 64) times 512 / 324 is microseconds.
 u32 coarse_time_to_usec(u32 x) {
     return ((u32)(x << 6) * 8) / 324;
