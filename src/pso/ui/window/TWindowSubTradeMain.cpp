@@ -50,7 +50,6 @@ static const NJS_POINT2 trade_list_window_pos = {326.0f, 104.0f};
 
 // Built with deferred code generation (the vtable precedes run_task's jump
 // table in .data), so the functions are written from the last one back.
-#pragma fp_contract on
 
 // Child-window flag helpers; their only callers are TWindowSubTradeMain's
 // set_child_windows_enabled and run_task, and they follow its dtor/ctor here.
@@ -563,8 +562,6 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_yes_no() {
     window->set_menu_selected_index(1);
     return window;
 }
-
-#pragma fp_contract off
 
 TWindowMessageYesNo *TWindowSubTradeMain::update_from_lobby() {
     return open_option_dialog(build_trade_partner_status_text());

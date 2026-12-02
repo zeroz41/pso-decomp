@@ -9,8 +9,6 @@ const char *TWindowAddition::class_name = "TWindowAddition";
 
 void TWindowAddition::set_position_xy(f32 a, f32 b) { this->content_scale[0] = a; this->content_scale[1] = b; }
 
-#pragma push
-#pragma fp_contract on
 void TWindowAddition::step_window_tween() {
     f32 d;
     u32 n = tween_ticks;
@@ -25,9 +23,8 @@ void TWindowAddition::step_window_tween() {
         frame_size[1] += d;
         tween_ticks--;
     }
-    scroll_offset[1] -= 0.5f * d;
+    scroll_offset[1] = __fnmsubs(0.5f, d, scroll_offset[1]);
 }
-#pragma pop
 
 WindowDrawContext *TWindowAddition::get_draw_context() {
     WindowDrawContext *context = setup_window_draw_context(content_scale);

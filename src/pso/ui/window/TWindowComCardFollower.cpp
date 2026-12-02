@@ -43,8 +43,6 @@ void TWindowTradeRequest::close_request_window() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 TWindowComCardFollower::TWindowComCardFollower(TWindowBase *parent, NJS_POINT2 *ofs, s32 col, s32 mode, s32 client)
     : TWindowBase((u8 *)&com_card_follower_window_descriptor, (s16)client, (u8 *)get_zero_vec2()) {
     parent_window = parent;
@@ -52,12 +50,11 @@ TWindowComCardFollower::TWindowComCardFollower(TWindowBase *parent, NJS_POINT2 *
     offset.y = ofs->y;
     card_column = col;
     help_mode = mode;
-    target_position[0] = 16.0f * (f32)card_column + (parent_window->frame_position[0] + offset.x);
+    target_position[0] = __fmadds(16.0f, (f32)card_column, parent_window->frame_position[0] + offset.x);
     target_position[1] = parent_window->frame_position[1] + offset.y;
     save_position();
     static_cast<WindowSpritePart *>(get_array_entry(0))->set_help_mode(mode);
 }
-#pragma pop
 
 TWindowComCardFollower::~TWindowComCardFollower() {}
 
@@ -74,16 +71,13 @@ void TWindowComCardFollower::render() {
     draw_visible_window_entries(this, &entry_list, context);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowComCardFollower::set_column(s32 column) {
     if (card_column != column) {
         card_column = column;
-        target_position[0] = 16.0f * (f32)card_column + (parent_window->frame_position[0] + offset.x);
+        target_position[0] = __fmadds(16.0f, (f32)card_column, parent_window->frame_position[0] + offset.x);
         tween_ticks = 15;
     }
 }
-#pragma pop
 
 void TWindowComCardFollower::set_selected_index(s32 value) {
     if (help_mode != value) {

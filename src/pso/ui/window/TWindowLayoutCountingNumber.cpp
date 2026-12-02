@@ -7,8 +7,6 @@
 #include "pso/system/SoundEffect.h"
 
 
-#pragma fp_contract on
-
 void TWindowLayoutCountingNumber::set_all_values(s32 value) {
     this->target = (f32) value;
     this->current = (f32) value;
@@ -60,9 +58,6 @@ void TWindowLayoutCountingNumber::set_status_entry_target(s32 value) {
   }
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TWindowLayoutCountingNumber::update() {
     f32 target;
     f32 distance;
@@ -80,7 +75,6 @@ void TWindowLayoutCountingNumber::update() {
         this->value = (s32)this->current;
     }
 }
-#pragma pop
 
 TWindowLayoutCountingNumber::~TWindowLayoutCountingNumber() {}
 

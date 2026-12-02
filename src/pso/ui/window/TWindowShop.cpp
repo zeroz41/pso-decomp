@@ -69,8 +69,6 @@ TWindowShop *open_default(const char *title) {
     return create_item_list_window(title, 64, local_client_id);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowShop::render() {
     WindowDrawContext *context;
     s32 n;
@@ -94,7 +92,6 @@ void TWindowShop::render() {
         draw_window_scrollbar(scroll_bar, context, scroll_offset);
     }
 }
-#pragma pop
 
 void TWindowShop::run_task() { TWindowMenuIconLine::run_task(); }
 

@@ -33,8 +33,6 @@ TWindowSubItemList *create_sub_item_list_window(const NJS_POINT2 *anchor, const 
 }
 
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubItemList::render() {
     WindowDrawContext *context = get_draw_context();
     draw_window_frame(context);
@@ -49,7 +47,6 @@ void TWindowSubItemList::render() {
         draw_window_scrollbar(scroll_bar, context, scroll_offset);
     }
 }
-#pragma pop
 
 void TWindowSubItemList::run_task() { TWindowMenuIconLine::run_task(); }
 

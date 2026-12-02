@@ -627,7 +627,6 @@ void draw_item_list_icon(WindowDrawContext *win, ItemListPosition *pos, s32 icon
 }
 
 typedef struct ItemListPosition ItemListPosition;
-#pragma fp_contract on
 void ItemListRow::render(WindowDrawContext *context) {
   WindowDrawContext *win = context;
   ItemListPosition pos;
@@ -678,8 +677,8 @@ void ItemListRow::render(WindowDrawContext *context) {
       }
       if (this->flags & 0x400)
       {
-        pos.x = (0.5f * win->inner_w) + win->inner_x;
-        pos.x = -((0.5f * ((f32) calc_text_width(this->label))) - pos.x);
+        pos.x = __fmadds(0.5f, win->inner_w, win->inner_x);
+        pos.x = __fnmsubs(0.5f, (f32) calc_text_width(this->label), pos.x);
       }
       if (this->flags & 0x800)
       {

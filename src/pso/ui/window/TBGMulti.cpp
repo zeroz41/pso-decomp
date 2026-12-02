@@ -85,7 +85,6 @@ void draw_tiled_background() {
     end_screen_draw();
 }
 
-#pragma push
 #pragma fp_contract on
 void draw_scanline_sweep() {
     s32 i;
@@ -114,7 +113,7 @@ void draw_scanline_sweep() {
         set_default_alpha_blend();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void draw_bottom_bar() {
   s32 i;

@@ -145,7 +145,6 @@ void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, TWindowMenu *li
     list->add_text_entry(technique_name, 6, technique);
 }
 #endif
-#pragma fp_contract on
 
 void TWindowSubTechnique::rebuildTechniqueList(TWindowMenu *list, s32 category) {
     s16 selected;

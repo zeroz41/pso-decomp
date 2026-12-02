@@ -865,7 +865,6 @@ void TWindowHelpItem::update_stat_disp() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowHelpItem::show_mag_growth() {
     MagStats mag;
@@ -926,7 +925,7 @@ void TWindowHelpItem::show_mag_growth() {
     c->target = (f32) mag.get_mind_progress();
     c->calc_bar_width();
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 TWindowHelpItem::update_mag_status_gauges() {
     MagStats mag;

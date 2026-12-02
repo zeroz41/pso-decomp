@@ -23,7 +23,6 @@
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 #pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TWindowChoiceSetting::update_scroll_tween() {
     f32 target;
@@ -44,7 +43,7 @@ void TWindowChoiceSetting::update_scroll_tween() {
     target += 0.5f * (this->target_size[1] - this->frame_size[1]);
     scroll_offset[1] += (target - scroll_offset[1]) / (f32)steps;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowChoiceSetting::begin_scroll(f32 height) {
     u16 flags = choice_flags;
