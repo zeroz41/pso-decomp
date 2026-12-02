@@ -281,11 +281,14 @@ CATALOG: tuple[Pattern, ...] = (
     _p("inline_asm", "Inline assembly", "asm { ... }",
        r"\basm\s*\{|\b__asm__\b|\basm\s+[\w\s\*&:~<>,]+?\w+\s*\([^;{}]*\)\s*\{(?!\s*#\s*include\s*\"\"\s*\})",
        "asm"),
-    # a fused multiply-add rounds once; only the intrinsic says where, so every compiler does the same
-    _p("fp_contract", "Contracted float math", "#pragma fp_contract on",
-       r"^[ \t]*#[ \t]*pragma[ \t]+fp_contract\b", "asm", re.M,
-       fix="write each fused multiply-add as __fmadds/__fmsubs/__fnmadds/__fnmsubs (__fmadd etc. in double) "
-           "and drop the pragma; configure.py refuses -fp_contract on"),
+    # a fused multiply-add rounds once; only the intrinsic or a FUSED_ macro says where, so every compiler does the
+    # same. A region kept for CW's literal order spells its fused operations with fused.h's macros (tools/fused_marks.py
+    # proves each object's fused instructions are all spelled); a region that spells none is the debt.
+    _p("fp_contract", "Contracted float math", "#pragma fp_contract on with no FUSED_ macro",
+       _NEVER, "asm",
+       fix="write each fused multiply-add as __fmadds/__fmsubs/__fnmadds/__fnmsubs (__fmadd etc. in double) and drop "
+           "the pragma; where only contraction matches (literal order), keep the pragma and spell each fused "
+           "operation with a FUSED_ macro from fused.h; configure.py refuses -fp_contract on"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
@@ -871,6 +874,40 @@ def address_comments(text: str) -> list[tuple[int, str]]:
             at = min(m.start() for m in (address, placeholder) if m)
             out.append((line(match.start() + at), " ".join(match[0].split())[:80]))
     return out
+
+
+_FP_CONTRACT = re.compile(r"^[ \t]*#[ \t]*pragma[ \t]+fp_contract\b[ \t]*(\w*)", re.M)
+_FUSED_INLINE = re.compile(r"\b(\w+)\s*\([^();{}]*\)\s*(?:const\s*)?\{[^{}]*\bFUSED_\w+\s*\(")
+
+
+def fp_contract_regions(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, pragma) of each `#pragma fp_contract on` whose region (to the next fp_contract pragma or the end of the
+    file) spells no fused operation: no FUSED_ macro and no call to an inline that a directly included header spells
+    with one. A region with no code after it covers the static initialisers (CW compiles them at the end of the
+    file), so the whole file's FUSED_ macros count for it."""
+    kept = blanked.kept()
+    if "fp_contract" not in kept:
+        return []
+    pragmas = list(_FP_CONTRACT.finditer(kept))
+    inlines = _fused_inlines(rel, blanked.text)   # kept() blanks the include paths
+    spelled = re.compile(r"\bFUSED_\w+\s*\(" + "".join(r"|\b%s\s*\(" % n for n in inlines))
+    line, out = _line_index(kept), []
+    for i, m in enumerate(pragmas):
+        end = pragmas[i + 1].start() if i + 1 < len(pragmas) else len(kept)
+        start = 0 if not kept[m.end():end].strip() else m.end()
+        if m[1] not in ("off", "reset") and not spelled.search(kept, start, end):
+            out.append((line(m.start()), _normal(m[0])))
+    return out
+
+
+def _fused_inlines(rel: str, text: str) -> list[str]:
+    """Names of the functions that the file's directly included "..." headers define with a FUSED_ macro."""
+    names = set()
+    for inc in re.findall(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"', text, re.M):
+        header = next((d / inc for d in ((ROOT / rel).parent, ROOT / "include") if (d / inc).is_file()), None)
+        body = header.read_text(encoding="utf-8", errors="replace") if header else ""
+        names.update(m[1] for m in _FUSED_INLINE.finditer(body))
+    return sorted(names)
 
 
 def string_casts(text: str) -> list[tuple[int, str]]:
@@ -2068,6 +2105,7 @@ PARSED = {
     "address_comment": lambda rel, text, blanked: address_comments(text),
     "register_name": lambda rel, text, blanked: register_names(text, blanked),
     "no_op": lambda rel, text, blanked: no_ops(blanked),
+    "fp_contract": lambda rel, text, blanked: fp_contract_regions(rel, blanked),
     "address_ident": lambda rel, text, blanked: address_idents(blanked),
     "address_unit": lambda rel, text, blanked: [] if Path(rel).suffix.lower() in HEADER_SUFFIXES else
     address_unit(rel),

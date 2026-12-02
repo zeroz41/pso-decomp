@@ -56,6 +56,9 @@ It must end in `PASS`. It runs these checks, which you can also run one at a tim
 - `python tools/sym_sync.py` checks that `symbols.txt` names and sizes each data object the way the source does,
   and that every `force_active` entry in `config.yml` still names a symbol. After you rename a table, split one
   into several or rename a function, run `python tools/sym_sync.py --write`.
+- `python tools/fused_marks.py` checks that every fused multiply-add (`fmadds` and the rest) in the built objects is
+  written in its source, as an intrinsic or a `FUSED_` macro, so every compiler rounds it once. See the
+  `fp_contract` row below.
 
 When `link_units.py` reports a problem, run `python tools/link_units.py scan`. It writes every reason for each unit
 to `config/GPOE8P/psov3/linked_units_blocked.json`:
@@ -136,7 +139,7 @@ elsewhere.
 | `misplaced_unit` | units filed in the wrong folder: a unit under `unk/`, a unit whose header is in another folder, a family's part (`TWidget_Timer.cpp`) away from its family's unit; `src/` and `include/` mirror each other | move the unit and its header to the folder of the system it belongs to |
 | `misowned_member` | member functions that belong to another class, read from the bodies, `symbols.txt` and `splits.txt`: the body touches no field of its class or of the classes it derives from or that derive from it, and few of its callers are in that hierarchy, such as `TWidget::set_sound_volume(int)` writing only the sound driver's data. Not flagged: units named after the class or holding its name or vtable, small functions placed after their only callers, and bodies that pass `this` on or call the class's members | move the function to the class whose data it uses; make it static, or a free function, when it uses no `this` |
 | `retype_macro`, `inline_asm` | `#define` re-typings of globals, assembly in source | real declarations; see the assembly rule below |
-| `fp_contract` | `#pragma fp_contract on` (configure.py refuses `-fp_contract on`): CodeWarrior fuses `a * b + c` into one instruction that rounds once, and nothing in the source says where, so other compilers round twice | write each fused multiply-add as `__fmadds(a, c, b)` (a*c + b), `__fmsubs` (a*c - b), `__fnmadds` (-(a*c + b)) or `__fnmsubs` (b - a*c), in the operand order of `fmadds D, A, C, B`; `__fmadd` etc. in double |
+| `fp_contract` | `#pragma fp_contract on` whose region spells no fused operation (configure.py refuses `-fp_contract on`): CodeWarrior fuses `a * b + c` into one instruction that rounds once, and nothing in the source says where, so other compilers round twice | write each fused multiply-add as `__fmadds(a, c, b)` (a*c + b), `__fmsubs` (a*c - b), `__fnmadds` (-(a*c + b)) or `__fnmsubs` (b - a*c), in the operand order of `fmadds D, A, C, B` (`__fmadd` etc. in double), and drop the pragma. Where only contraction gives the original's literal order, keep the pragma and wrap each fused expression in the `FUSED_` macro from `include/fused.h` named after it as written (`FUSED_ADD_MUL(b, a, c)` for `b + a * c`). `tools/fused_marks.py` checks the objects |
 
 C files may keep a struct that only that file uses, so `local_class` counts C++ source files, and a name declared
 only in C files is not a duplicate.
