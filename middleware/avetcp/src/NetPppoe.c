@@ -8,10 +8,6 @@
 #include <avetcp/NetStackTypes.h>
 #include <avetcp/EthernetReceiveFilter.h>
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 /* A PPPoE frame as sent: the Ethernet header, then the PPPoE header build_ethernet_frame_header writes after
  * it (0x0E) and the payload (0x14). */
 typedef union PppoeFrame {
@@ -773,8 +769,6 @@ s16 get_pppoe_session_id(s16 slot) {
     return lobby_pppoe_slot_table.slots[slot].state;
 }
 
-#pragma push
-#pragma inline_depth(4)
 static inline void check_pppoe_timeouts(void) {
     s32 now;
     PppoeSlot *p;
@@ -835,7 +829,6 @@ s16 pppoe_recv_packet(void *buf, u16 bufLen, u16 *outLen) {
     }
     return ret;
 }
-#pragma pop
 
 s16 pppoe_send_session_frame(s16 slot, u8 *frame, u16 len) {
     PppoeSlot *e;

@@ -289,9 +289,6 @@ static inline u32 ppp_option_bit(u16 bit) {
     }
     return (bit >= 0x80 && bit < 0x90) ? bit - 0x78 : 0;
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s16 recv_ipcp_config_reject(PppFsm *self, PppHeader *item, PppFrame *arg) {
     IpcpConfig *bits = self->ipcp_config;
     s32 count = item->len;
@@ -326,10 +323,7 @@ s16 recv_ipcp_config_reject(PppFsm *self, PppHeader *item, PppFrame *arg) {
     }
     return 0;
 }
-#pragma pop
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 #pragma opt_common_subs on
 s16 recv_ipcp_config_nak(PppFsm *self, PppHeader *item, PppFrame *arg) {
     IpcpConfig *bits;
@@ -373,9 +367,6 @@ s16 recv_ipcp_config_nak(PppFsm *self, PppHeader *item, PppFrame *arg) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_dead_assignments off
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline PppFrame *build_requested_options(IpcpConfig *opts) {
     PppFrame *t;
     PppFrame *v = NULL;
@@ -421,7 +412,6 @@ s16 verify_ipcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
     fsm->ack_count++;
     return 0;
 }
-#pragma pop
 #pragma pop
 
 s16 recv_ipcp_config_request(PppFsm *self, PppHeader *src, PppFrame *bits) {
@@ -479,9 +469,6 @@ s16 recv_ipcp_config_request(PppFsm *self, PppHeader *src, PppFrame *bits) {
     ppp_fsm_send_packet(self, k, src->id, buf);
     return (s16)(2 != k);
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side, u8 *hdr, s16 c) {
     s16 len;
     s16 res;
@@ -658,7 +645,6 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
     }
     return res;
 }
-#pragma pop
 
 PppFrame *build_ipcp_config_request(PppFsm *self) {
     PppFrame *blk;
@@ -701,9 +687,6 @@ static inline s32 ppp_option_type(s32 bit) {
     }
     return 0;
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void append_masked_ipcp_options(PppFrame **self, IpcpOptions *opt, s32 mask) {
     s16 option_mask;
     s16 i;
@@ -721,7 +704,6 @@ void append_masked_ipcp_options(PppFrame **self, IpcpOptions *opt, s32 mask) {
         }
     }
 }
-#pragma pop
 void append_ipcp_option(PppFrame **pbuf, IpcpOptions *opt, s32 type, s32 len, PppFrame **src) {
     PppFrame *buf;
     s16 n;

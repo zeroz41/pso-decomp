@@ -22,10 +22,6 @@ s32 dix_detach_protocol(s16 idx);
 s16 dix_attach_protocol(s16 a, u16 b, s16 c, u8 *k);
 s32 dix_get_interface_id(s16 idx, u8 *dst);
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void dix_term(void) {
     dix_clear_links();
 }

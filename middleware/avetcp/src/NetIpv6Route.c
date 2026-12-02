@@ -27,10 +27,6 @@ s16 NetIPv6IsSolicitedNodeAddress(void *self, s16 id);
 
 
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 
 void NetIPv6TickAddresses(void);
 s32 NetIPv6ShutdownRouting(void) {

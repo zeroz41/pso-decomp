@@ -206,8 +206,6 @@ s32 ppp_start(NetConnectCfg *cfg) {
 
 #pragma push
 #pragma cplusplus off
-#pragma dont_inline off
-#pragma dont_inline off
 s16 ppp_get_link_status(NetLinkStatus *status)
 {
   u8 *base;

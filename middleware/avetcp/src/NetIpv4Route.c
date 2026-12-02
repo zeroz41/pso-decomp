@@ -33,10 +33,6 @@ s16 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 fla
 #include <avetcp/NetIpv4.h>
 
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s32 shutdown_ipv4_routing(void) {
     term_ipv4_routing_config(&ipv4_address_routing_state);
     ipv4_address_routing_state.nroutes = 0;

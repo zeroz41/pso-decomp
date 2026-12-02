@@ -49,10 +49,6 @@ void tcp_sack_doack(TcpTcb *tcb, TcpHdr *th, TcpSeqRange *blocks, s16 n);
 TcpState tcp_protocol_state;
 
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s32 tcp_term(void) {
     NetUnregisterTimer(tcp_slowtimo);
     NetUnregisterTimer(tcp_fasttimo);

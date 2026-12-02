@@ -27,10 +27,6 @@ extern LobbyHandlerTable lobby_handler_table_desc; /* defined at the end of the 
 
 s16 insert_link_handler(NetLinkDriverFn *fns, s16 kind);
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void link_input(u8 *msg, s16 len, s16 idx, s16 second, u16 type) {
     if (idx < 0 || idx >= lobby_handler_table_desc.count) {
         return;

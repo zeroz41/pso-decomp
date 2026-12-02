@@ -376,9 +376,6 @@ void ipv6cp_reset_options(PppFsm *o) {
     q->peer.flags = q->peer.flags | q->peer.current.mask;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s16 recv_ipv6cp_config_reject(PppFsm *self, PppHeader *src, PppFrame *h) {
     Ipv6cpConfig *m = self->ipv6cp_config;
     s32 cnt = src->len;
@@ -413,12 +410,9 @@ s16 recv_ipv6cp_config_reject(PppFsm *self, PppHeader *src, PppFrame *h) {
     }
     return 0;
 }
-#pragma pop
 
 s16 NetIPv6CPParseConfigureOption(PppFrame **self, Ipv6cpConfig *out, Ipv6cpOptions *src, u8 *c, s16 flag);
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 #pragma opt_common_subs on
 s16 recv_ipv6cp_config_nak(PppFsm *self, PppHeader *src, PppFrame *h) {
     Ipv6cpConfig *bits;
@@ -462,8 +456,6 @@ s16 recv_ipv6cp_config_nak(PppFsm *self, PppHeader *src, PppFrame *h) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_dead_assignments off
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline PppFrame *build_requested_options(Ipv6cpOptions *opts) {
     PppFrame *t;
     PppFrame *v = NULL;
@@ -514,9 +506,6 @@ s16 verify_message_sequence(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s16 recv_ipv6cp_config_request(PppFsm *self, PppHeader *src, PppFrame *h)
 {
   u32 sh;
@@ -586,7 +575,6 @@ s16 recv_ipv6cp_config_request(PppFsm *self, PppHeader *src, PppFrame *h)
   ppp_fsm_send_packet(self, state, src->id, blk);
   return (s16) (2 != state);
 }
-#pragma pop
 s16 NetIPv6CPParseConfigureOption(PppFrame **self, Ipv6cpConfig *out, Ipv6cpOptions *src, u8 *c, s16 flag) {
     s16 rem;
     s16 r = 2;
@@ -698,9 +686,6 @@ static inline s32 ppp_option_type(s32 bit) {
     }
     return 0;
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void append_masked_ipv6cp_options(PppFrame **self, Ipv6cpOptionSet *opts, s32 mask)
 {
   s16 option_mask;
@@ -724,7 +709,6 @@ void append_masked_ipv6cp_options(PppFrame **self, Ipv6cpOptionSet *opts, s32 ma
   }
 
 }
-#pragma pop
 void append_ipv6cp_option(PppFrame **pbuf, Ipv6cpOptionSet *opts, s32 type, s32 total_len, PppFrame **src) {
     u8 *p;
     PppFrame *b;

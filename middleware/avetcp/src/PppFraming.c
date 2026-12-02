@@ -466,9 +466,6 @@ s32 ppp_poll_input(void)
   return 0;
 }
 #pragma pop
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 frame_valid(PppFrame **s) {
     s32 r = 0;
     if (s != NULL && *s != NULL) {

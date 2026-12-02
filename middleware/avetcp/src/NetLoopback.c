@@ -8,10 +8,6 @@ s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
 s32 forward_loopback_packet(s16 id, s32 unused, NetPacket *arr);
 s32 release_loopback_slot(s16 id, u8 *addr);
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s32 loopback_shutdown(void) {
     u8 unused[8];
     clear_table_entry_locked(network_loopback_state.handler);

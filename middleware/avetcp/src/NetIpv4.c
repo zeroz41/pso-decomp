@@ -29,10 +29,6 @@ u16 calc_pseudo_header_checksum(s32 src, s32 dst, s8 proto, NetPacket *pkt, s16 
 
 extern Ipv4ProtocolState ipv4_protocol_state;
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 
 s32 ipv4_term(void) {
     release_slot_by_id(0x800);

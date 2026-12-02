@@ -45,9 +45,6 @@ s16 vj_remember_uncompressed(PppVjCompressionState *state, PppFrame **spp) {
     return (s16)(s64)ppp_frame_length(*spp);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 vj_buffer_valid(PppFrame **src) {
     s32 valid = 0;
     if (src != NULL && *src != NULL) {
@@ -196,5 +193,4 @@ bad:
     comp->flags |= 1;
     return 0;
 }
-#pragma pop
 

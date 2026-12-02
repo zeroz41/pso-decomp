@@ -57,9 +57,6 @@ s32 udp_ctlinput(u16 src_port, u8 code) {
     }
     return 0;
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void append_fragment(NetPacket *pkt, void *data, s32 len) {
     s32 n = pkt->fragment_count;
     s32 off = pkt->total_bytes;
@@ -165,7 +162,6 @@ s16 AT_UDP_Send(s16 id, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst
     e->checksum = calc_transport_checksum(src, dst, 17, pkt, 1);
     return dispatch_by_addr_family(pkt, dst, src, opt->ipv4, &opt->ipv6, 17);
 }
-#pragma pop
 
 s32 NetUdpClose(s16 id) {
     UdpControlBlock* entry;
@@ -255,9 +251,6 @@ s16 NetUdpCreate(void) {
 
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s16 IsUdpPortInUse(u16 port) {
     s16 index = 0;
     UdpControlBlock* entry = udp_runtime_state.entries;
@@ -287,4 +280,3 @@ u16 NetUdpAllocateEphemeralPort(void) {
     }
     return udp_runtime_state.ephemeralPort;
 }
-#pragma pop

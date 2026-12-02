@@ -23,10 +23,6 @@
 #include <avetcp/IPv6Send.h>
 #include <avetcp/NetStackTypes.h>
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
 {
   NetPacketFragment *p;

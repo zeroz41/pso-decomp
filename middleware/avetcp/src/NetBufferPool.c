@@ -7,10 +7,6 @@
 #include <avetcp/NetIpv6Route.h>
 #include "ArrayCount.h"
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s32 reset_net_value(void) {
     term_buffer_pool_config(&network_buffer_pool_state);
     network_buffer_pool_state.count = 0;

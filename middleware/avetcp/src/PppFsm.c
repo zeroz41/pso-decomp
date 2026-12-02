@@ -219,8 +219,6 @@ static inline s16 read_packet_header(PppHeader *dst, PppFrame **src, s32 with_ex
 
 #pragma push
 #pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 void fsm_input(PppFsm *fsm, PppFrame *payload)
 {
     PppHeader hdr;
@@ -521,8 +519,6 @@ static inline PppFrame *ppp_frame_clear_length(PppFrame *frame) {
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-#pragma dont_inline off
-#pragma inline_depth(4)
 #pragma opt_common_subs off
 #pragma opt_propagation on
 s16 ppp_fsm_send_packet(PppFsm *self, u8 code, int reply_identifier, PppFrame *payload) {

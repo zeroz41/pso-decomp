@@ -33,10 +33,6 @@ s32 arp_remove_alias(s16, u8 *);
 s32 arp_add_alias(s16, u8 *);
 s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr);
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void age_arp_cache(void);
 s32 arp_term(void) {
     ArpState *g = &arp_state;

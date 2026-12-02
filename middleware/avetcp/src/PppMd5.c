@@ -103,9 +103,6 @@ void init_md5_state(MD5Context *ctx) {
 #define GG(a, b, c, d, x, s, ac) { (a) += G((b), (c), (d)) + (x) + ac; (a) = ROTATE_LEFT((a), (s)); (a) += (b); }
 #define HH(a, b, c, d, x, s, ac) { (a) += H((b), (c), (d)) + (x) + ac; (a) = ROTATE_LEFT((a), (s)); (a) += (b); }
 #define II(a, b, c, d, x, s, ac) { (a) += I((b), (c), (d)) + (x) + ac; (a) = ROTATE_LEFT((a), (s)); (a) += (b); }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void Decode(u32 *output, const u8 *input, u32 len) {
     u32 i, j;
     for (i = 0, j = 0; j < len; i++, j += 4) {
@@ -185,4 +182,3 @@ void MD5Transform(u32 *state, const u8 *block) {
     state[3] += d;
     NetMemset(x, 0, sizeof(x));
 }
-#pragma pop

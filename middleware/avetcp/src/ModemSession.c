@@ -19,10 +19,6 @@
 #pragma readonly_strings on
 
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 ModemSessionState lobby_net_session_state;
 /* The session's small state and the two modem buffers layout_buffers carves from the work area: the buffer pool
  * (two halves of lobby_buffer_pool_size bytes) and the modem ring. This compiler lays .sbss out in reverse
@@ -419,10 +415,6 @@ s16 go_dial(ModemRequest *request) {
 
 #pragma push
 #pragma cplusplus off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma dont_inline off
 void modem_script_store_field(s16 type, s16 index, u8 *src, s16 *nstr, s16 *nint) {
     s32 n;
     char *dst;

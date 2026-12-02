@@ -14,8 +14,6 @@
 #include <dolphin/os.h>
 #undef PSO_SDK_COMPACT_MATH
 
-#pragma dont_inline off
-
 /* Adapter state: the receive message queue and the interrupt statistics, one counter per cause of the NIC's
  * interrupt register (0x09) as bba_exi_interrupt services them. */
 typedef struct BbaState {
@@ -95,8 +93,6 @@ void exi_write(s32 reg, void *data, s32 len) {
     EXIDeselect(0);
 }
 
-#pragma push
-#pragma inline_depth(4)
 static inline u8 bba_cmd_in8(u32 reg) {
     u16 cmd;
     u8 val;
@@ -688,8 +684,6 @@ void bba_set_receive_callbacks(EthReceiveAllocCallback alloc_callback, EthReceiv
     }
     EXIUnlock(0);
 }
-
-#pragma pop
 
 s32 poll_exi_status(s32 *status) {
     u8 buf[2];

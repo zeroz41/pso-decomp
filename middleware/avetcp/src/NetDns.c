@@ -55,10 +55,6 @@ s32 dns_compare_addr(DnsAddr *node, DnsAddr *rec);
 
 s32 dns_encode_name(u8 *dst, char *src, s32 max);
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s32 dns_term(void) {
     s32 ret;
     s16 i;

@@ -16,9 +16,6 @@ u8 vj_new_seq[16];
 #pragma pop
 
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline u8 *vj_encode(u8 *cp, u32 n) {
     if ((u16)n >= 256 || (u16)n == 0) {
         *cp++ = 0;
@@ -183,7 +180,6 @@ uncompressed:
     *frame = NetIPv4WriteHeader(&a, *frame, 1);
     return 0x70;
 }
-#pragma pop
 
 void vj_release_state(PppVjCompressionState *state) {
     if (state == NULL) {

@@ -26,10 +26,6 @@
 #include <avetcp/NetStackTypes.h>
 
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 
 s32 NetIPv6Shutdown(void) {
     release_slot_by_id(0x86DD);

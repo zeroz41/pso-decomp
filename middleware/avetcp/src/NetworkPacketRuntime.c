@@ -9,17 +9,10 @@
 #include "types.h"
 #include <avetcp/NetApi.h>
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 NetworkPacketBufferDescriptor network_packet_buffer_descriptors[NETWORK_PACKET_BUFFER_COUNT];
 u8 network_packet_buffers[NETWORK_PACKET_BUFFER_COUNT][NETWORK_PACKET_BUFFER_BYTES];
 NetMutexHandle network_packet_mutex;
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline NetworkPacketBufferDescriptor *find_packet_descriptor(u8 *packet) {
     s32 i;
     for (i = 0; i < 32; i++) {
@@ -107,7 +100,6 @@ NetworkPacketBufferDescriptor *find_packet_buffer_locked(u8 *packet) {
     unlock_mutex(network_packet_mutex);
     return e;
 }
-#pragma pop
 
 NetworkPacketBufferDescriptor *find_entry_by_address(u8 *packet) {
     s32 i;

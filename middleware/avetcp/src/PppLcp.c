@@ -349,9 +349,6 @@ static inline s32 read_option_byte(PppFrame **p) {
     }
     return (s16)lobby_read_byte_buffer[0];
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline PppFrame *build_requested_options(PppFsm *fsm) {
     LcpOpts *o = fsm->lcp_opts;
     PppFrame *t = 0;
@@ -389,11 +386,6 @@ s16 verify_lcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
     }
     return 0;
 }
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 
 s16 recv_lcp_config_request(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     LcpOpts *opts;
@@ -454,7 +446,6 @@ s16 recv_lcp_config_request(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     ppp_fsm_send_packet(fsm, status, msg->id, reply);
     return status != 2;
 }
-#pragma pop
 
 /* Read an option value from the frame: -1 (0 for 32 bits) when the frame is too short. */
 #define READ_OPTION_U16(src) (ppp_buffer_read(src, lcp_read_value_buffer, 2) != 2 ? -1 : read_network_u16_be(lcp_read_value_buffer))
@@ -577,9 +568,6 @@ s16 parse_lcp_option(PppFrame **src, LcpOpts *opts, LcpSide *side, u8 *hdr, s16 
     return res;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 PppFrame *build_lcp_config_request(PppFsm *c) {
     PppFrame *obj;
     LcpOpts *s;
@@ -592,7 +580,6 @@ PppFrame *build_lcp_config_request(PppFsm *c) {
     add_lcp_options(&obj, &s->local.got, s->local.got.mask);
     return obj;
 }
-#pragma pop
 
 void append_lcp_option(PppFrame **pbuf, LcpVals *vals, u8 type, u8 len, PppFrame **src) {
     PppFrame *p;

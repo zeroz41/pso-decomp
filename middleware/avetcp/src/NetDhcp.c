@@ -16,10 +16,6 @@
 #include <avetcp/BufferRef.h>
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 /* The IPv4 head of an if_config request (IfConfigRequest without the IPv6 part). */
 typedef struct Ipv4IfConfig {
     s32 family; /* 4 */
@@ -1033,7 +1029,6 @@ s32 ensure_dhcp_reply_socket(void) {
     return 0;
 }
 
-#pragma dont_inline on
 #pragma use_lmw_stmw off
 s32 dhcp_set_interface_mode(s32 mode) {
     u8 hw_addr[6];
@@ -1077,7 +1072,6 @@ s32 dhcp_set_interface_mode(s32 mode) {
     return r;
 }
 #pragma use_lmw_stmw reset
-#pragma dont_inline off
 
 s32 dhcp_get_option(s16 id, void *out) {
     DhcpOption *tbl = dhcp_options;

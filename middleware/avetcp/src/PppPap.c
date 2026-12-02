@@ -127,8 +127,6 @@ void PP_pap_local(PppProtoBlocks *blocks) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-#pragma dont_inline off
-#pragma inline_depth(4)
 u8 pap_read_byte_buffer[8];
 static inline PapOptions *pap_options(PppFsm *connection) {
     return connection->pap;
@@ -274,9 +272,6 @@ void handle_request_timeout(PppFsm *self) {
     fsm->abort = 1;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 frame_valid(PppFrame **s) {
     s32 r = 0;
     if (s != NULL && *s != NULL) {
@@ -372,7 +367,6 @@ zero:
     }
     return st != 2;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs on

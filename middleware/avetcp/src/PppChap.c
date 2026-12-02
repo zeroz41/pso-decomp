@@ -241,8 +241,6 @@ void chap_request_timeout(PppFsm *c) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 chap_read_byte_slow(PppFrame **src) {
     if (ppp_buffer_read(src, &chap_read_byte_buffer, 1) != 1) {
         return -1;
@@ -356,8 +354,6 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
 #pragma pop
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 #pragma opt_common_subs on
 #pragma opt_propagation off
 #pragma opt_lifetimes off

@@ -22,10 +22,6 @@
 
 
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 
 
 void NetIPv6ShutdownNeighborDiscovery(void) {

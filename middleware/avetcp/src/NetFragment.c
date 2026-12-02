@@ -15,10 +15,6 @@ s16 fragment_send_time_exceeded(NetFragPacket *pkt);
 s32 fragment_flush(void);
 NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len, u16 frag_off, u16 frag_len, u8 more, s16 iface);
 
-/* Inline the helpers below; this applies to the rest of the file. */
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 s32 fragment_term(void) {
     NetFragPool *g = &packet_fragment_pool_state;
     NetUnregisterTimer(update_timeout_entries);

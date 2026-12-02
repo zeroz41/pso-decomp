@@ -1561,6 +1561,7 @@ cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2", "-sym"))
 cflags_cri = _switch(cflags_middleware, "-inline auto")
 cflags_mcfs = _switch(cflags_middleware, "-inline on")
 cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
+cflags_avetcp = _switch(cflags_middleware, "-inline on,level=3")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # MusyX's synthesizer core, then its service, hardware and effect files.
     ("musyx", 0x803A3858, "GC/1.2.5n", _switch(cflags_musyx, "-opt nocse"), {}),
@@ -1625,48 +1626,49 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "NetworkInfoEntry.cpp": {"cflags": _switch(cflags_middleware, "-O2", "-use_lmw_stmw off")},
     }),
     # ACCESS AVE-TCP ("avetcp.a Ver.1.16.1 Oct 23 2002"); its PPP files were
-    # built without common subexpression elimination.
-    ("avetcp", 0x803F7678, "GC/1.2.5n", cflags_middleware, {
+    # built without common subexpression elimination. -inline on,level=3: plain -inline on leaves nested inline helpers
+    # in NetIpv6Route.c out of line. NetworkMessageTransport.c and SocketProtocolRuntime.c keep their inlining pragmas.
+    ("avetcp", 0x803F7678, "GC/1.2.5n", cflags_avetcp, {
         # -str reuse,readonly: the test account's literals sit in .sdata2 ("test", 805E1100) and .rodata ("hogehoge", 8047FD28).
-        "NetAuthSecrets.c": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
-        "NetConfig.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetworkRuntime.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetAuthSecrets.c": {"cflags": _switch(cflags_avetcp, "-str reuse,readonly")},
+        "NetConfig.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetworkRuntime.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # -str reuse,readonly: its one string literal, the IPv6CP protocol name "IPv6cp", sits in .sdata2 (805E1150).
-        "NetworkThreadRuntime.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "PppApi.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetworkThreadRuntime.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppApi.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # -str reuse,readonly: CHAP's messages "Request timeout", "Request retry exceeded" and "Wellcome!!" sit in .rodata (8047FDE0).
-        "PppChap.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "Ppp.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetPppLink.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "PppFsm.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "PppIpcp.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "PppLcp.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "PppBuffer.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "PppChap.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "Ppp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetPppLink.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppFsm.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppIpcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppLcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppBuffer.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # PppMd5.c was built with CSE: MD5Transform matches only with it and MD5Update as RFC 1321 writes it.
-        "NetByteOrder.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "PppPap.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "PppControl.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "PppVj.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetByteOrder.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppPap.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppControl.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppVj.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # PppVjCompress.c was built with CSE: its VJ compressor matches only with it, init_net_list as BSD writes it.
-        "PppFraming.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "PppFraming.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # NetArp.c was built with CSE: every function matches with it, arp_handle_packet only with it.
-        "NetEthernet.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetHandlerTable.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetDns.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetIcmp.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetIcmp6.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetAddrFamily.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetIpv4.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetIpv4Route.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetIpv6.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetEthernet.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetHandlerTable.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetDns.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIcmp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIcmp6.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetAddrFamily.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIpv4.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIpv4Route.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIpv6.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # NetIpv6Route.c was built with CSE: every function matches with it, NetIPv6GetAddressScopeClass only in
         # its inline-helper form, and seven functions needed opt_common_subs pragma scopes under -opt nocse.
         # NetLoopback.c was built with CSE: every function matches with it, send_loopback_frame only with it.
         # NetBufferPool.c was built with CSE: its free (0x8041579C) and alloc (0x80415954) only match with it.
-        "NetIPv6NeighborDiscovery.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "NetFragment.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetIPv6NeighborDiscovery.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetFragment.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # NetDispatcher.c was built with CSE: three functions match only with it, the protocol loop as typed C.
-        "NetTcp.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetTcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
     }),
     # The modem driver (AT command strings), built with -inline on.
     ("modem", 0x8042BF48, "GC/1.2.5", _switch(cflags_middleware, "-inline on"), {}),
