@@ -10,11 +10,10 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/ArrayCount.h"
 
-// These packet classes were built by an older compiler than TProtocol.cpp. Their copy
-// constructors are the implicit ones, but the game links them as strong definitions from
-// this object, ahead of TProtocol's weak copies. The copies of classes whose members are
-// arrays of classes are defined here and copy their elements one by one: a written copy
-// constructor would default-construct those array members first.
+// The packet classes' copy constructors look like the implicit ones, but the game links them as
+// strong definitions from this object, ahead of TProtocol's weak copies. The copies of classes
+// whose members are arrays of classes are defined here and copy their elements one by one: a
+// written copy constructor would default-construct those array members first.
 // CodeWarrior: the element copies are called by their linker names, as placement new adds a null check.
 #ifdef __MWERKS__
 extern "C" {

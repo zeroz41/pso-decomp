@@ -56,7 +56,9 @@ public:
     void bswap();
 
 public:
-    u8 m_tag0;
+    // At least one field was mutable, as in gc_tag: the copy constructors of the packets holding this tag
+    // copy it field by field. Which field changes no code; m_tag0 is a guess.
+    mutable u8 m_tag0;
     u8 m_tag1;
     u16 m_tag2;
     u32 m_guildcard_number;

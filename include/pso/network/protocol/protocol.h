@@ -12,7 +12,9 @@
 // The header of every lobby server command: the command, a flags byte whose meaning depends on the
 // command, and the size in bytes with the header.
 struct packet_header {
-    u8 command;
+    // At least one field was mutable, as in gc_tag (see TPlyGuildCardTag.h): the packets' copy constructors
+    // copy the header field by field. Which field changes no code; command is a guess.
+    mutable u8 command;
     u8 flags;
     u16 size;
     void bswap();
