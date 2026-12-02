@@ -99,6 +99,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {
@@ -478,7 +479,7 @@ void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) 
     v.x = n->contact->normal.z;
     v.z = -n->contact->normal.x;
     normalize_vector_xz((&v));
-    if (dx * v.x + dz * v.z >= 0.0f) {
+    if (FUSED_MUL_ADD(dx, v.x, dz * v.z) >= 0.0f) {
         dx = v.x;
         dz = v.z;
     } else {

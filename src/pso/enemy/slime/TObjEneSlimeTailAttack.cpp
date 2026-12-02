@@ -223,6 +223,7 @@ const char *slime_tail_attack_name = slime_tail_attack_class_name_string;
 #include "pso/render/BlobShadow.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 
 void push_material_color_override(f32 alpha, f32 r, f32 g, f32 b) {
@@ -616,7 +617,7 @@ s32 TObjEneSlimeOne::project_to_ground() {
     Vec sp = position;
     sp.y += 5.0f;
     if (project_actor_to_ground(this, &sp, 0) != 0) {
-        position.y += 0.5f * (sp.y - position.y);
+        FUSED_ADD_TO(position.y, 0.5f, (sp.y - position.y));
         return 1;
     }
     return 0;
@@ -1450,7 +1451,7 @@ void TObjEneSlimeTailAttack::run_task() {
             active = 0;
         }
     } else {
-        this->frame += 0.1f * (7.0f - this->frame);
+        FUSED_ADD_TO(this->frame, 0.1f, (7.0f - this->frame));
         fade += -0.033333335f;
         position.y += -0.016666668f;
         stretch_scale.x += 0.06666667f;
@@ -1596,7 +1597,7 @@ void TObjEneSlimeTailAttack::draw_stretched_segment(Vec *from, Vec *to, f32 t) {
         scale_matrix(0, 1.0f, 0.5f, r * len / 10.0f);
     }
     set_texture_list(this->texlist);
-    push_material_fade(0.10000001f * t + 0.05f);
+    push_material_fade(FUSED_MUL_ADD(0.10000001f, t, 0.05f));
     saved = this->frame;
     this->frame = 7.0f;
     this->draw();

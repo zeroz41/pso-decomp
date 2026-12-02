@@ -19,6 +19,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 const char *TBGLightning::class_name = "TBGLightning";
 const char *TBGLightningCtrl::class_name = "TBGLightningCtrl";
@@ -195,7 +196,7 @@ void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     pos.x = scale.x * sin_table_lookup(angle);
     pos.y = scale.y;
     pos.z = scale.x * cos_table_lookup(angle);
-    TBGLightning::create(this, &pos, scale.z * (0.3f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f));
+    TBGLightning::create(this, &pos, scale.z * FUSED_MUL_ADD(0.3f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f));
 }
 #pragma fp_contract reset
 

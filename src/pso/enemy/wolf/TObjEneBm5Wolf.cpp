@@ -114,6 +114,7 @@ s32 bm5_wolf_render_joint_y_rotation;
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
+#include "fused.h"
 
 #pragma defer_codegen on
 #pragma push
@@ -1000,7 +1001,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
             dx = target->position.x - this->position.x;
             dz = target->position.z - this->position.z;
             square = dx * dx;
-            square = (dz * dz) + square;
+            square = FUSED_MUL_ADD(dz, dz, square);
             if (square < 22500.0f) {
                 this->near_target = 1;
             }

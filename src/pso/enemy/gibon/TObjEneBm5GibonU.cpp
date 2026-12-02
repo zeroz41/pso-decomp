@@ -76,6 +76,7 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 extern "C" {
 BmlResource * bm5_gibon_u_model_archive;
@@ -1504,7 +1505,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
             dx = target->position.x - this->position.x;
             dz = target->position.z - this->position.z;
             dist = dx * dx;
-            dist += dz * dz;
+            FUSED_ADD_TO(dist, dz, dz);
             if (dist < 22500.0f) {
                 this->near_target = 1;
             }

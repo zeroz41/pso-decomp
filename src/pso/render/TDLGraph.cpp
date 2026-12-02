@@ -12,6 +12,7 @@
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 const char *TDLGraph::class_name = "TDLGraph";
 TDLGraph *TDLGraph::graph_object;
@@ -87,7 +88,7 @@ void TDLGraph::reset_bar_colors() {
 // Pulses the bar colours: the fill's alpha and red, the empty part's alpha, red and green.
 #pragma fp_contract on
 void TDLGraph::update_bar_colors() {
-    u32 fill = 32.0f * fabs_float(sin_table_lookup(m_pulse << 11)) + 64.0f;
+    u32 fill = FUSED_MUL_ADD(32.0f, fabs_float(sin_table_lookup(m_pulse << 11)), 64.0f);
     u32 empty;
 
     m_fill_color = (fill << 24) | ((fill & 0xFF) << 16) | 0xFFFF;

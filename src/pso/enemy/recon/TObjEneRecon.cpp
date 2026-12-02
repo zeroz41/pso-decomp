@@ -57,6 +57,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -1167,7 +1168,7 @@ void TObjEneRecon::init_state() {
     velocity.z = 0.0f;
     pad_458 = 0.0f;
     pad_45C = 0;
-    offset_max = (f32) ((2.0f * calc_elapsed_scaled()) + 45.0f);
+    offset_max = (f32) FUSED_MUL_ADD(2.0f, calc_elapsed_scaled(), 45.0f);
     strike_height = (f32) __fmadds(2.0f, calc_elapsed_scaled(), 15.0f);
     rotate_rad = (f32) __fmadds(5.0f, calc_elapsed_scaled(), 50.0f);
     attacking = 0;

@@ -62,6 +62,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 player_stats *ene_me1_gigue_boss_id;
 AttackParams *gigue_attack_params;
@@ -414,7 +415,7 @@ void TObjEneMe1GiGue::render() {
     end_effect_render();
     if (!(actorFlags & 0x800) && ok != 0) {
         Vec v;
-        v.x = v.y = v.z = (1.0f - 0.01f * flightHeight) * (5.0f * scale.x);
+        v.x = v.y = v.z = FUSED_SUB_MUL(1.0f, 0.01f, flightHeight) * (5.0f * scale.x);
         draw_ground_shadow(&v, 0);
     }
     cameraFade.clear_flag_and_notify();

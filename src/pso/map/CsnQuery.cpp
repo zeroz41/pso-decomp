@@ -14,6 +14,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/math/ScratchVectors.h"
 #include "pso/render/DebugFont.h"
+#include "fused.h"
 
 #pragma inline_depth(1)
 #pragma dont_inline off
@@ -153,7 +154,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
       dx = poly->center.x - ox;
       t = poly->radius * poly->radius;
       dz = (0, poly->center.z - oz);
-      if (((dx * dx) + (dz * dz)) > t)
+      if (FUSED_MUL_ADD(dx, dx, (dz * dz)) > t)
       {
         continue;
       }
@@ -172,17 +173,17 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
       az = a->z - oz;
       bx = b->x - ox;
       bz = b->z - oz;
-      if (((az * bx) - (ax * bz)) < GT_EPS_EDGE)
+      if (FUSED_MUL_SUB(az, bx, (ax * bz)) < GT_EPS_EDGE)
       {
         continue;
       }
       cx = c->x - ox;
       cz = c->z - oz;
-      if (((bz * cx) - (bx * cz)) < GT_EPS_EDGE)
+      if (FUSED_MUL_SUB(bz, cx, (bx * cz)) < GT_EPS_EDGE)
       {
         continue;
       }
-      if (((cz * ax) - (cx * az)) < GT_EPS_EDGE)
+      if (FUSED_MUL_SUB(cz, ax, (cx * az)) < GT_EPS_EDGE)
       {
         continue;
       }
@@ -191,7 +192,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
       nz = poly->normal.z;
       k = GT_DOWN;
       ay = a->y - oy;
-      t = (-(((ax * poly->normal.x) + (ay * ny)) + (az * poly->normal.z))) / (k * ny);
+      t = FUSED_NEG_ADD_MUL(FUSED_MUL_ADD(ax, poly->normal.x, (ay * ny)), az, poly->normal.z) / (k * ny);
       t = -t;
       if (m10 && (poly->flags & 0x10))
       {

@@ -11,6 +11,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 s32 has_texture_scroll_entry(const GinjaDrawRecord *record, u16 id) {
     s32 found = 0;
@@ -178,14 +179,14 @@ void draw_compass_sprite(const NJS_SPRITE *sprite, s32 idx, s32 color, s32 flags
     if (flags & 1) {
         sn = sin_table_lookup(sprite->ang);
         cs = cos_table_lookup(sprite->ang);
-        v[0].x = (cs * l + x) + sn * t;
-        v[1].x = (cs * l + x) + sn * b;
-        v[2].x = (cs * r + x) + sn * t;
-        v[3].x = (cs * r + x) + sn * b;
-        v[0].y = (cs * t + y) - sn * l;
-        v[1].y = (cs * b + y) - sn * l;
-        v[2].y = (cs * t + y) - sn * r;
-        v[3].y = (cs * b + y) - sn * r;
+        v[0].x = FUSED_MUL_ADD(cs, l, x) + sn * t;
+        v[1].x = FUSED_MUL_ADD(cs, l, x) + sn * b;
+        v[2].x = FUSED_MUL_ADD(cs, r, x) + sn * t;
+        v[3].x = FUSED_MUL_ADD(cs, r, x) + sn * b;
+        v[0].y = FUSED_MUL_ADD(cs, t, y) - sn * l;
+        v[1].y = FUSED_MUL_ADD(cs, b, y) - sn * l;
+        v[2].y = FUSED_MUL_ADD(cs, t, y) - sn * r;
+        v[3].y = FUSED_MUL_ADD(cs, b, y) - sn * r;
     } else {
         v[0].x = x + l;
         v[0].y = y + t;

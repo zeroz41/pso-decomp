@@ -10,6 +10,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
+#include "fused.h"
 
 const char *TDuelEffectNumber::class_name = "TDuelEffectNumber";
 
@@ -37,8 +38,8 @@ void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
     if (timer >= 5 && timer < 20) {
         depth = -1.0f / TWindowCtrlMain::get_scale(TCameraCtrl::get_camera_no());
         half = 0.5f;
-        scale = half * ((timer - 5) / 15.0f) + 1.0f;
-        draw_digit_quad(quad, pos, depth, scale, timer < 10 ? half : half - half * ((timer - 10) / 10.0f));
+        scale = FUSED_MUL_ADD(half, ((timer - 5) / 15.0f), 1.0f);
+        draw_digit_quad(quad, pos, depth, scale, timer < 10 ? half : FUSED_SUB_MUL(half, half, ((timer - 10) / 10.0f)));
     }
 }
 #pragma fp_contract reset

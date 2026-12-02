@@ -11,6 +11,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/sprite/TQuadSprite.h"
+#include "fused.h"
 
 const char *TDuelEffectString::class_name = "TDuelEffectString";
 
@@ -54,9 +55,9 @@ void TDuelEffectString::render_start_banner(f32 scale) {
 #pragma fp_contract on
 void TDuelEffectString::calc_scale_and_alpha(f32 *scale, f32 *alpha, s32 time) {
     if (time < 10) {
-        *scale = 2.5f - 1.5f * ((f32)time / 10.0f);
+        *scale = FUSED_SUB_MUL(2.5f, 1.5f, ((f32)time / 10.0f));
     } else {
-        *scale = 1.0f + 0.2f * ((time - 10) / 20.0f);
+        *scale = FUSED_ADD_MUL(1.0f, 0.2f, ((time - 10) / 20.0f));
     }
     if (time < 5) {
         *alpha = (f32)(time / 5);

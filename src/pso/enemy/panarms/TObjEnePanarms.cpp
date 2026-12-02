@@ -164,6 +164,7 @@ void *TObjEnePanarms::create(EnemyPlacement *setData) {
 }
 
 #include "pso/enemy/panarms/TObjEnePanarmsHelpers.h"
+#include "fused.h"
 
 void TObjEnePanarms::load_and_spawn_npc() {
     BmlResource *resource = new BmlResource(1, &bm7_s_paa_body_resource_descriptor, 0, 0, NULL);
@@ -366,7 +367,7 @@ void TObjEnePanarms::draw_shadow() {
             d = 0.0f;
         }
         t = 1.0f - d / 40.0f;
-        k = 0.65f * t + 0.1f;
+        k = FUSED_MUL_ADD(0.65f, t, 0.1f);
         v.z = 1.0f;
         v.x = 5.0f * k;
         v.y = 2.0f * k;

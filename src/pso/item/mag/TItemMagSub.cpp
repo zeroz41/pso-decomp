@@ -27,6 +27,7 @@
 #include "pso/system/MatrixStack.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 // The mag data files TItemMag::load_data_files reads.
 extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
@@ -92,7 +93,7 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
         node_ids[i] = -1;
     }
     if (0.5 < player->appearance.height) {
-        owner_height_scale = 1.1f - 0.2f * player->appearance.height;
+        owner_height_scale = FUSED_SUB_MUL(1.1f, 0.2f, player->appearance.height);
     } else {
         owner_height_scale = 1.0f;
     }
@@ -359,9 +360,9 @@ void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s
 
 #pragma fp_contract on
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t) {
-    anchor->x += *t * (target->x - anchor->x);
-    anchor->y += *t * (target->y - anchor->y);
-    anchor->z += *t * (target->z - anchor->z);
+    FUSED_ADD_TO(anchor->x, *t, (target->x - anchor->x));
+    FUSED_ADD_TO(anchor->y, *t, (target->y - anchor->y));
+    FUSED_ADD_TO(anchor->z, *t, (target->z - anchor->z));
 }
 #pragma fp_contract reset
 

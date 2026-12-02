@@ -112,6 +112,7 @@ inline f32 xz_length_squared(Vec *v) { return v->x * v->x + v->z * v->z; }
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 
 
@@ -401,7 +402,7 @@ void TObjEneNanoDrago::render() {
         restore_scene_lighting();
         end_effect_render();
         if (!(actorFlags & 0x800) && (rendered != 0)) {
-            shadowRadius = -(0.01f * flightHeight - 1.0f) * (5.0f * scale.x);
+            shadowRadius = -FUSED_MUL_SUB(0.01f, flightHeight, 1.0f) * (5.0f * scale.x);
             shadowScale.z = shadowRadius;
             shadowScale.y = shadowRadius;
             shadowScale.x = shadowRadius;

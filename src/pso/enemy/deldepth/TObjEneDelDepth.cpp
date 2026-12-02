@@ -59,6 +59,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/math/IntLimits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
@@ -339,7 +340,7 @@ s32 TObjEneDelDepth::adjust_height_to_ground() {
     v.y += 5.0f;
     v.x = __fmadds(15.0f, sin_table_lookup(this->rotation.y), v.x);
     if (project_actor_to_ground(this, &v, 0) != 0) {
-        this->position.y += 0.5f * (v.y - this->position.y);
+        FUSED_ADD_TO(this->position.y, 0.5f, (v.y - this->position.y));
         return 1;
     }
     return 0;
@@ -507,7 +508,7 @@ void TObjEneDelDepth::start_move_toward_player() {
         return;
     }
     normalize_vector(&this->direction);
-    this->progress = ((30.0f * random_ratio()) + 70.0f);
+    this->progress = FUSED_MUL_ADD(30.0f, random_ratio(), 70.0f);
     this->opacity = 1.0f;
     this->motionController->set_motion(7);
     this->set_draw_mode(3);
@@ -575,7 +576,7 @@ void TObjEneDelDepth::update_movement() {
                 w.x = hit->contact->normal.z;
                 w.z = -hit->contact->normal.x;
                 normalize_vector_xz((&w));
-                if (n.x * w.x + n.z * w.z >= 0.0f) {
+                if (FUSED_MUL_ADD(n.x, w.x, n.z * w.z) >= 0.0f) {
                     n.x = w.x;
                     n.z = w.z;
                 } else {

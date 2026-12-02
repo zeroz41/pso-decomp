@@ -154,6 +154,7 @@ TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *setData, s32 index) 
 }
 
 #include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
+#include "fused.h"
 
 TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index) : TObjEnemy(parent) {
     s32 i;
@@ -872,7 +873,7 @@ void TObjEnePanBARA::update_slide_in() {
         step.y *= fraction;
         step.z *= fraction;
         vec3_add_to(&position, &step);
-        this->rotation.y = (s32) ((fraction * (f32) angle_diff_s16(this->rotation.y, this->rejoin_rotation)) + (f32) this->rotation.y);
+        this->rotation.y = (s32) FUSED_MUL_ADD(fraction, (f32) angle_diff_s16(this->rotation.y, this->rejoin_rotation), (f32) this->rotation.y);
     } else if (frames_left == 0) {
         set_requested_action(0);
     }

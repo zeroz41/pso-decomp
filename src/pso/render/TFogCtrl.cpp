@@ -31,6 +31,7 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";
@@ -338,7 +339,7 @@ void TFogCtrl::apply_slot_params(s32 idx) {
         start += t;
     }
     if (FOG_ZERO != row->waves[6]) {
-        width = (f32)row->wave_phases[6] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0]))) + row->waves[6];
+        width = FUSED_MUL_ADD((f32)row->wave_phases[6], sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0]))), row->waves[6]);
     }
     dirty |= 1;
 }

@@ -66,6 +66,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 extern "C" {
@@ -1237,8 +1238,8 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                 }
                 {
                     f32 nx, nz;
-                    nx = this->destination_direction.x * c + this->destination_direction.z * s;
-                    nz = this->destination_direction.z * c - this->destination_direction.x * s;
+                    nx = FUSED_MUL_ADD(this->destination_direction.x, c, this->destination_direction.z * s);
+                    nz = FUSED_MUL_SUB(this->destination_direction.z, c, this->destination_direction.x * s);
                     this->destination_direction.x = nx;
                     this->destination_direction.z = nz;
                 }

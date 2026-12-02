@@ -15,6 +15,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/render/DebugFont.h"
 #include "types.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -269,7 +270,7 @@ void TeneFakeTecThunderEff::run_task() {
         build_beam_points();
         fake_tec_texture = fake_tec_texlist.textures[texture].texture->surface->id;
         for (i = 0; i < point_count; i++) {
-            jitter[i] = 4.0f * (0.1f * sin_table_lookup(timer * 0x1800) + 0.2f);
+            jitter[i] = 4.0f * FUSED_MUL_ADD(0.1f, sin_table_lookup(timer * 0x1800), 0.2f);
         }
         for (i = 0; i < point_count; i++) {
             f32 s = jitter[i];

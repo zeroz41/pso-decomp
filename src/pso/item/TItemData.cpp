@@ -45,6 +45,7 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -353,8 +354,8 @@ void TItemData::add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack
     if (attack != 0)
     {
       s16 grind = ((u8) (hi = data1.data_s8[3])) * 2;
-      s32 lo = (mult * ((f32) (parm->atp_min + grind))) + add;
-      hi = (mult * ((f32) (parm->atp_max + grind))) + add;
+      s32 lo = FUSED_MUL_ADD(mult, ((f32) (parm->atp_min + grind)), add);
+      hi = FUSED_MUL_ADD(mult, ((f32) (parm->atp_max + grind)), add);
       attack->add_atp_min(lo);
       attack->add_atp_max(hi);
       attack->add_ata(parm->ata * 10);
@@ -1311,7 +1312,7 @@ s32 TItemData::calc_price() {
         }
 
         stars = (f32) (u8)get_weapon_special_star_count(data1.data_u8[4]);
-        price = (s32) (((power * ((f32) bonus)) / 100.0f) + (1000.0f * (stars * stars)));
+        price = (s32) FUSED_ADD_MUL(((power * ((f32) bonus)) / 100.0f), 1000.0f, (stars * stars));
       }
     }
       break;

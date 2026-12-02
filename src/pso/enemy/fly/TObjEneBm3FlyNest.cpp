@@ -56,6 +56,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -190,7 +191,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
     case 2:
         spd = distance;
         v = velocity.y;
-        v = v - 0.05f * spd;
+        v = FUSED_SUB_MUL(v, 0.05f, spd);
         if (v < 0.5f * -spd) {
             spawn_particle_effect(target, 200);
             play_sound_effect(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003AB27), target, 0, 0);
@@ -200,7 +201,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         }
         offset.y = __fmadds(arc, v * v, height);
         velocity.y = v;
-        v += 0.5f * distance;
+        FUSED_ADD_TO(v, 0.5f, distance);
         offset.x = velocity.x * v;
         offset.z = velocity.z * v;
         play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, target, 0, 0);
@@ -534,7 +535,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
                     new TObjEneBm3FlyNest_CarryFly(this, &carry_origins[i], &attachment_points[1], &position, cnt, i + 1);
                 }
             }
-            height_offset = height_offset - ((0.3f * (1.0f + sin_table_lookup(descent_wave))) + 0.2f);
+            height_offset = height_offset - FUSED_MUL_ADD(0.3f, (1.0f + sin_table_lookup(descent_wave)), 0.2f);
             descent_wave += 1792;
             if (height_offset < 18.0f && requested_action != 9) {
                 requested_action = 9;
