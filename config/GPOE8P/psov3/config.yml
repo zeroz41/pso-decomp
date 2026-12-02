@@ -6031,10 +6031,10 @@ force_active:
   - set_bank__18TPlyDispConfigSmthFv
   - decrement_state__19PhotonBlastDonationFv
   - initialize_battle__17TPlayerBattleCtrlFv
-  - copy_arrow_color_entry__FP16TArrowColorEntryP16TArrowColorEntry
+  - __ct__16TArrowColorEntryFRC16TArrowColorEntry
   - bswap__18ChoiceSearchResultFv
   - bswap__21ChoiceSearchReconnectFv
-  - copy_choice_search_result__FP18ChoiceSearchResultP18ChoiceSearchResult
+  - __ct__18ChoiceSearchResultFRC18ChoiceSearchResult
   - bswap__Q222TPlyChoiceSearchConfig5EntryFv
   - bswap__18ChoiceSearchOptionFv
   - bswap__14QuestListEntryFv

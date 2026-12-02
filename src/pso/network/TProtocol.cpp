@@ -19,6 +19,7 @@
 #include "pso/system/memory.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/system/ArrayCount.h"
+#include "pso/network/TProtocolPacketHelpers.h"
 #include "pso/network/TProtocolHelpers.h"
 
 LAYOUT_ASSERT(TradeResultCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D4_trade_result_packet) == 0xBC9C);
@@ -428,24 +429,22 @@ void TProtocol::send_lobby_arrow(int arrow) {
 }
 
 void TProtocol::handle_cmd_88(packet &pkt) {
-    char list[sizeof(TArrowColorList)];
+    TArrowColorList list = as(TArrowColorList &, pkt);
     recv_packet_handler_handle_88_player_arrow_color_list_packet handler;
 
-    copy_arrow_color_list((TArrowColorList *)list, (TArrowColorList *)&pkt);
-    ((TArrowColorList *)list)->bswap();
+    list.bswap();
     handler = m_recv_handlers.handle_88_player_arrow_color_list_packet;
     if (handler != NULL) {
-        handler((TArrowColorList *)list);
+        handler(&list);
     }
 }
 
 void TProtocol::handle_cmd_C4(packet &pkt) {
-    char results[sizeof(ChoiceSearchResultList)];
+    ChoiceSearchResultList results = as(ChoiceSearchResultList &, pkt);
 
-    copy_choice_search_result_list((ChoiceSearchResultList *)results, (ChoiceSearchResultList *)&pkt);
-    ((ChoiceSearchResultList *)results)->bswap();
+    results.bswap();
     if (m_recv_handlers.handle_C4_choice_search_reply_packet != NULL) {
-        m_recv_handlers.handle_C4_choice_search_reply_packet((ChoiceSearchResultList *)results);
+        m_recv_handlers.handle_C4_choice_search_reply_packet(&results);
     }
 }
 
@@ -456,7 +455,7 @@ void TProtocol::send_choice_search(TPlyChoiceSearchConfig &parameters) {
         packet.header.command = 0xC3;
         packet.header.flags = 0;
         packet.header.size = sizeof(packet);
-        copy_choice_search_parameters(&packet.parameters, &parameters);
+        packet.parameters = parameters;
         packet.bswap();
         send((u8*)&packet, sizeof(packet));
     }
@@ -469,7 +468,7 @@ void TProtocol::send_choice_search_parameters(TPlyChoiceSearchConfig &parameters
         packet.header.command = 0xC2;
         packet.header.flags = 0;
         packet.header.size = sizeof(packet);
-        copy_choice_search_parameters(&packet.parameters, &parameters);
+        packet.parameters = parameters;
         packet.bswap();
         send((u8*)&packet, sizeof(packet));
     }
@@ -825,6 +824,12 @@ void TProtocol::send_room_change(int idx) {
 	}
 }
 
+// The linker removed a function here that nothing calls; it used TRecvGenerateID::bswap, which is
+// why that bswap is generated at this point. Its name and the rest of its body are unknown.
+void bswap_generate_id_packet(TRecvGenerateID &pkt) {
+	pkt.bswap();
+}
+
 void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t size) {
 	const int header_size = sizeof(packet_header);
 	const int command_size = sizeof(long_game_command);
@@ -908,7 +913,7 @@ void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge
         tmp.header.size = sizeof(tmp);
         tmp.char_data = m_character_data;
         tmp.challenge = challenge;
-        copy_choice_search_parameters(&tmp.choice_search_config, &choice_search_config);
+        tmp.choice_search_config = choice_search_config;
         strncpy(tmp.info_board, info_board, sizeof(tmp.info_board));
         for (int i = 0; i < blocked_senders.header.flags; ++i) {
             tmp.blocked_senders[i] = blocked_senders.blocked_senders[i];
@@ -935,7 +940,7 @@ void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &chall
         tmp.header.size = sizeof(tmp);
         tmp.char_data = m_character_data;
         tmp.challenge = challenge;
-        copy_choice_search_parameters(&tmp.choice_search_config, &choice_search_config);
+        tmp.choice_search_config = choice_search_config;
         strncpy(tmp.info_board, info_board, sizeof(tmp.info_board));
         for (int i = 0; i < blocked_senders.header.flags; ++i) {
             tmp.blocked_senders[i] = blocked_senders.blocked_senders[i];
@@ -1873,397 +1878,8 @@ TProtocol::TProtocol(TObject *parent, u16 sub_version, int language, char *seria
 #undef fill_with
 #undef copy
 
-void packet_header::bswap() {
-    bswap_16(&size);
-}
-
-
-void TRecvQuestStats::bswap() {
-    header.bswap();
-    bswap_16(&value);
-}
-
-void TSendQuestStatistic::bswap() {
-    int i;
-
-    header.bswap();
-    bswap_16(&id);
-    bswap_16(&unused);
-    bswap_16(&first_label);
-    bswap_16(&second_label);
-    for (i = 0; i < ARRAY_COUNT(values); i++) {
-        bswap_32(&values[i]);
-    }
-}
-
-void TSendClientConfig::bswap() {
-    header.bswap();
-}
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-TPlyClientConfig& TPlyClientConfig::operator=(const TPlyClientConfig& other) {
-    __memcpy(this, &other, sizeof(*this));
-    return *this;
-}
-
-void TSendDownloadHead::bswap() {
-    header.bswap();
-}
-
-void TTradeList::bswap() {
-    header.bswap();
-    bswap_16(&target_client_id);
-    bswap_16(&item_count);
-    for (int i = 0; i < ARRAY_COUNT(items); i++) {
-        items[i].bswap();
-    }
-}
-template <> void TPlyText<172>::bswap() { header.bswap(); }
-void TRecvInfoBoard::bswap() { header.bswap(); }
-template <> void TPlyText<512>::bswap() { header.bswap(); }
-void TBlockedSenders::bswap() {
-    header.bswap();
-    for (int i = 0; i < ARRAY_COUNT(blocked_senders); ++i) {
-        bswap_32(&blocked_senders[i]);
-    }
-}
-void TRecvChallengeData::bswap() {
-    header.bswap();
-    for (int i = 0; i < ARRAY_COUNT(records); i++) {
-        records[i].bswap();
-    }
-}
-void TPlyChallenge::bswap() {
-    bswap_32(&client_id);
-    challenge.bswap();
-    bswap_16(&battle_place_count_1);
-    bswap_16(&battle_place_count_2);
-    bswap_16(&battle_place_count_3);
-    bswap_16(&battle_place_count_4);
-    bswap_16(&battle_disconnect_count);
-    bswap_16(&battle_reserved_count_1);
-    bswap_16(&battle_reserved_count_2);
-    bswap_16(&battle_reserved_count_3);
-    bswap_32(&battle_reserved_value_1);
-    bswap_32(&battle_reserved_value_2);
-}
-void TSendLogin::bswap() {
-    header.bswap();
-    tag.bswap();
-    hardware_id.bswap();
-    bswap_32(&sub_version);
-    extension.bswap();
-}
-
-void TPlyMeetUserExtension::bswap() {
-    for (int i = 0; i < ARRAY_COUNT(tags); ++i) {
-        tags[i].bswap();
-    }
-    bswap_32(&unknown);
-}
-
-void TRecvPsoRegistConnect::bswap() {
-    header.bswap();
-    bswap_32(&server_key);
-    bswap_32(&client_key);
-}
-
-void TSendVerifyLicense::bswap() {
-    header.bswap();
-    hardware_id.bswap();
-    bswap_32(&sub_version);
-}
-
-TSendVerifyLicense::TSendVerifyLicense() {}
-void TRecvLobbyName::bswap() { header.bswap(); }
-
-void TArrowColorList::bswap() {
-    header.bswap();
-    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
-        entries[i].bswap();
-    }
-}
-
-void TArrowColorEntry::bswap() {
-    tag.bswap();
-    bswap_32(&color);
-}
-
-TArrowColorList *copy_arrow_color_list(TArrowColorList *dst, TArrowColorList *src) {
-    TArrowColorEntry *d = dst->entries;
-    TArrowColorEntry *s = src->entries;
-    __memcpy(&dst->header, &src->header, sizeof(packet_header));
-    do {
-        copy_arrow_color_entry(d, s);
-        d++;
-        s++;
-    } while (d < dst->entries + 16);
-    return dst;
-}
-
-TArrowColorEntry *copy_arrow_color_entry(TArrowColorEntry *dst, TArrowColorEntry *src) {
-    __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&dst->tag, &src->tag);
-    dst->color = src->color;
-    return dst;
-}
-
-void ChoiceSearchResultList::bswap() {
-    header.bswap();
-    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
-        entries[i].bswap();
-    }
-}
-
-void ChoiceSearchResult::bswap() {
-    bswap_32(&guildcard_number);
-    reconnect.bswap();
-    extension.bswap();
-}
-
-void ChoiceSearchReconnect::bswap() {
-    header.bswap();
-    bswap_32(&address);
-    bswap_16(&port);
-    bswap_16(&unused);
-}
-
-ChoiceSearchResultList *copy_choice_search_result_list(ChoiceSearchResultList *dst, ChoiceSearchResultList *src) {
-    ChoiceSearchResult *d = dst->entries;
-    ChoiceSearchResult *s = src->entries;
-    __memcpy(&dst->header, &src->header, sizeof(packet_header));
-    do {
-        copy_choice_search_result(d, s);
-        d++;
-        s++;
-    } while (d < dst->entries + 32);
-    return dst;
-}
-
-extern "C" TPlyMeetUserExtension *__ct__21TPlyMeetUserExtensionFRC21TPlyMeetUserExtension(TPlyMeetUserExtension *dst, TPlyMeetUserExtension *src);
-
-ChoiceSearchResult *copy_choice_search_result(ChoiceSearchResult *dst, ChoiceSearchResult *src) {
-    dst->guildcard_number = src->guildcard_number;
-    __memcpy(dst->name, src->name, sizeof(dst->name));
-    __memcpy(dst->info, src->info, sizeof(dst->info));
-    __memcpy(dst->location, src->location, sizeof(dst->location));
-    __memcpy(&dst->reconnect, &src->reconnect, sizeof(dst->reconnect));
-    __ct__21TPlyMeetUserExtensionFRC21TPlyMeetUserExtension(&dst->extension, &src->extension);
-    return dst;
-}
-
-extern "C" TPlyMeetUserExtension *__ct__21TPlyMeetUserExtensionFRC21TPlyMeetUserExtension(TPlyMeetUserExtension *dst, TPlyMeetUserExtension *src) {
-    TPlyGuildCardTag *d = dst->tags;
-    TPlyGuildCardTag *s = src->tags;
-    do {
-        __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(d, s);
-        d++;
-        s++;
-    } while (d < dst->tags + 8);
-    dst->unknown = src->unknown;
-    __memcpy(dst->player_name, src->player_name, sizeof(dst->player_name));
-    __memcpy(dst->player_name2, src->player_name2, sizeof(dst->player_name2));
-    return dst;
-}
-
-void ChoiceSearchPacket::bswap() {
-    header.bswap();
-    parameters.bswap();
-}
-void TPlyChoiceSearchConfig::bswap() {
-    bswap_32(&disabled);
-    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
-        entries[i].bswap();
-    }
-}
-
-void TPlyChoiceSearchConfig::Entry::bswap() {
-    bswap_16(&parent_choice_id);
-    bswap_16(&choice_id);
-}
-
-TPlyChoiceSearchConfig *copy_choice_search_parameters(TPlyChoiceSearchConfig *dst, const TPlyChoiceSearchConfig *src) {
-    *dst = *src;
-    return dst;
-}
-
-void TRecvChoiceSearchOptions::bswap() {
-    header.bswap();
-    for (int i = 0; i < ARRAY_COUNT(entries); i++) {
-        entries[i].bswap();
-    }
-}
-
-void ChoiceSearchOption::bswap() { choice.bswap(); }
-
-void TRecvServerTime::bswap() { header.bswap(); }
-
-void CharacterSaveInfoPacket::bswap() {
-    header.bswap();
-    bswap_32(&creation_timestamp);
-    bswap_32(&event_counter);
-}
-
-void ChangeShipOrBlockPacket::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-ChangeShipOrBlockPacket::ChangeShipOrBlockPacket() {}
-
-void TChatMessage::bswap() {
-    header.bswap();
-    tag.bswap();
-    bswap_32(&to_guildcard_number);
-}
-
-LAYOUT_ASSERT(RegistConnectHeaderOffset, offsetof(TSendPsoRegistConnect, header) == 0);
-LAYOUT_ASSERT(RegistConnectPacketSize, sizeof(TSendPsoRegistConnect) == 0x28);
-
-void TSendPsoRegist::bswap() {
-    header.bswap();
-    hardware_id.bswap();
-    bswap_32(&sub_version);
-}
-
-TSendPsoRegist::TSendPsoRegist() {}
-
-void TSendPsoRegistConnect::bswap() {
-    header.bswap();
-}
-
-template<> void TRecvExit<true>::bswap() {
-    header.bswap();
-}
-
-void TPlyJoinLobby::bswap() {
-    header.bswap();
-    for (int i = 0; i < ARRAY_COUNT(entries); ++i) {
-        entries[i].bswap();
-    }
-}
-
-void TPlyJoinLobbyEntry::bswap() {
-    tag.bswap();
-    bswap_32(&ip_addr);
-    bswap_32(&client_id);
-    char_data.bswap();
-}
-
-LAYOUT_ASSERT(LobbyExitSize, sizeof(TRecvExit<true>) == 8);
-LAYOUT_ASSERT(GameExitSize, sizeof(TRecvExit<false>) == 8);
-LAYOUT_ASSERT(GameExitClientOffset, offsetof(TRecvExit<false>, client_id) == 4);
-LAYOUT_ASSERT(GameExitLeaderOffset, offsetof(TRecvExit<false>, leader_id) == 5);
-LAYOUT_ASSERT(GameExitUdpOffset, offsetof(TRecvExit<false>, disable_udp) == 6);
-
-template<> void TRecvExit<false>::bswap() {
-    header.bswap();
-}
-
-void TCreateGame::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-void TFindUser::bswap() {
-    header.bswap();
-    tag.bswap();
-    bswap_32(&target_gc);
-}
-
-TFindUser::TFindUser() {}
-
-void TRoomChange::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-TRoomChange::TRoomChange() {}
-
-void TRecvGenerateID::bswap() {
-    header.bswap();
-    bswap_32(&client_id);
-    tag.bswap();
-}
-
-void TGenGuildCardTag::bswap() {
-    bswap_16(&tag2);
-    bswap_32(&guildcard_number);
-}
-
-void TRecvPsoDataLong::bswap() {
-    header.bswap();
-}
-
-void TRecvPsoData::bswap() {
-    header.bswap();
-}
-
-void TPlyJoinData::bswap() {
-    header.bswap();
-    char_data.bswap();
-    challenge.bswap();
-    choice_search_config.bswap();
-    for (int i = 0; i < ARRAY_COUNT(blocked_senders); i++) {
-        bswap_32(&blocked_senders[i]);
-    }
-    bswap_32(&auto_reply_enabled);
-}
-
-LAYOUT_ASSERT(SendActionSize, sizeof(TSendAction<0>) == 12);
-LAYOUT_ASSERT(SendActionTagOffset, offsetof(TSendAction<0>, tag) == 4);
-LAYOUT_ASSERT(NamedActionSize, sizeof(TSendAction<1>) == 0x1C);
-LAYOUT_ASSERT(PasswordActionSize, sizeof(TSendAction<2>) == 0x1C);
-LAYOUT_ASSERT(NamedPasswordActionSize, sizeof(TSendAction<3>) == 0x2C);
-LAYOUT_ASSERT(NamedActionNameOffset, offsetof(TSendAction<1>, name) == 0xC);
-LAYOUT_ASSERT(PasswordActionPasswordOffset, offsetof(TSendAction<2>, password) == 0xC);
-LAYOUT_ASSERT(NamedPasswordActionNameOffset, offsetof(TSendAction<3>, name) == 0xC);
-LAYOUT_ASSERT(NamedPasswordActionPasswordOffset, offsetof(TSendAction<3>, password) == 0x1C);
-LAYOUT_ASSERT(TPlyJoinDataSize, sizeof(TPlyJoinData) == 0x87C);
-LAYOUT_ASSERT(TPlyJoinDataAutoReplyOffset, offsetof(TPlyJoinData, auto_reply) == 0x67C);
-
-TPlyJoinData::~TPlyJoinData() {}
-
-TPlyJoinData::TPlyJoinData() {}
-
-template<> void TSendAction<0>::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-template<> TSendAction<0>::TSendAction() {}
-
-void TSendAction<3>::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-TSendAction<3>::TSendAction() {}
-
-void TSendAction<2>::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-TSendAction<2>::TSendAction() {}
-
-void TSendAction<1>::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
-TSendAction<1>::TSendAction() {}
-
-void TMessageBox::bswap() {
-    header.bswap();
-    tag.bswap();
-}
-
 TPlyMeetUserExtension meet_user_settings;
 u32 game_variations[16][2];
 
-TMessageBox::TMessageBox() {}
 
 #include "pso/network/TProtocolLateHelpers.h"

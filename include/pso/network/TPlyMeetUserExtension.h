@@ -8,7 +8,6 @@
 class TPlyMeetUserExtension {
 public:
     TPlyMeetUserExtension();
-    TPlyMeetUserExtension(const TPlyMeetUserExtension &other);
 
     TPlyGuildCardTag tags[8];
     u32 unknown;

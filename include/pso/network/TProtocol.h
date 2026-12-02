@@ -163,9 +163,6 @@ struct TArrowColorList {
 };
 LAYOUT_ASSERT(TArrowColorListSize, sizeof(TArrowColorList) == 0xC4);
 
-TArrowColorList *copy_arrow_color_list(TArrowColorList *dst, TArrowColorList *src);
-TArrowColorEntry *copy_arrow_color_entry(TArrowColorEntry *dst, TArrowColorEntry *src);
-
 // B1: the server's current time as text, the answer to TProtocol::send_server_time_request. The three
 // bytes after it carry the lobby state flags (lobby_state_flags). TProtocol::handle_cmd_B1 passes the text
 // to TLobby::reset_lobby_state.

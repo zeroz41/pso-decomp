@@ -16,7 +16,6 @@ struct ChoiceSearchPacket {
     void bswap();
 };
 
-TPlyChoiceSearchConfig *copy_choice_search_parameters(TPlyChoiceSearchConfig *dst, const TPlyChoiceSearchConfig *src);
 
 // C0: one choice the server offers; a parent_choice_id of 0 marks a category.
 struct ChoiceSearchOption {
@@ -70,9 +69,6 @@ struct ChoiceSearchResultList {
 
     void bswap();
 };
-
-ChoiceSearchResultList *copy_choice_search_result_list(ChoiceSearchResultList *dst, ChoiceSearchResultList *src);
-ChoiceSearchResult *copy_choice_search_result(ChoiceSearchResult *dst, ChoiceSearchResult *src);
 
 // The last C0 options and C4 results the server sent (allocated on first receipt).
 extern TRecvChoiceSearchOptions *choice_search_options;
