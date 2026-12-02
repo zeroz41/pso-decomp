@@ -2,8 +2,8 @@
 #define MUSYX_RUNTIME_MUSYX_INTERNAL_H
 
 #include "types.h"
-#include "musyx/musyx.h"
-#include "musyx/runtime/hw_dspctrl.h"
+#include <musyx/musyx.h>
+#include <musyx/runtime/hw_dspctrl.h>
 
 #ifdef __cplusplus
 extern "C" {

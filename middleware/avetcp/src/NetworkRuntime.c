@@ -6,11 +6,11 @@
 #include <avetcp/Ppp.h>
 #include <avetcp/NetStack.h>
 #include <avetcp/PppChap.h>
-#include "string.h"
-#include "dolphin/os/OSThread.h"
-#include "dolphin/os/OSAlarm.h"
-#include "dolphin/os/OSTime.h"
-#include "dolphin/os/OSInterrupt.h"
+#include <string.h>
+#include <dolphin/os/OSThread.h>
+#include <dolphin/os/OSAlarm.h>
+#include <dolphin/os/OSTime.h>
+#include <dolphin/os/OSInterrupt.h>
 #include <avetcp/NetworkRuntime.h>
 #include <avetcp/NetworkRuntimeSlots.h>
 #include <avetcp/NetworkPacketPool.h>

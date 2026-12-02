@@ -3,7 +3,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixTranslate.h>
-#include "dolphin/mtx.h"
+#include <dolphin/mtx.h>
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixOps.h>
 

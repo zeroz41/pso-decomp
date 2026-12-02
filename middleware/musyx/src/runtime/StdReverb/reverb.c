@@ -1,6 +1,6 @@
 #include <math.h>
 #include <string.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 #include <musyx/SoundReverb.h>
 
 extern "C" {

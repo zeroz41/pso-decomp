@@ -2,7 +2,7 @@
 #include <dolphin/ar.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSInterrupt.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 
 extern "C" {
 

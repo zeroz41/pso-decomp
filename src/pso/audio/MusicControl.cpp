@@ -5,7 +5,7 @@
 #include <cri/adx/AdxTalk.h>
 #include <cri/adx/AdxtEntryAfs.h>
 #include "types.h"
-#include "musyx/musyx.h"
+#include <musyx/musyx.h>
 #include <dolphin/ar.h>
 #include <dolphin/ai.h>
 #define PSO_SDK_COMPACT_MATH

@@ -1,4 +1,4 @@
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 
 extern "C" {
 

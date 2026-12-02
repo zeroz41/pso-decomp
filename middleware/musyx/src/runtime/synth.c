@@ -1,6 +1,6 @@
 #include <string.h>
-#include "musyx/musyx.h"
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/musyx.h>
+#include <musyx/runtime/musyx_internal.h>
 
 extern "C" {
 

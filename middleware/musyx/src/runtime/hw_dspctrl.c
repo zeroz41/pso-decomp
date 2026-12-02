@@ -1,7 +1,7 @@
 #include <string.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 
 extern "C" {
 

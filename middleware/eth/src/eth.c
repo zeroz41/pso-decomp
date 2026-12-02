@@ -4,7 +4,7 @@
 #include <eth/eth.h>
 
 #include "types.h"
-#include "dolphin/hw_regs.h"
+#include <dolphin/hw_regs.h>
 #include <string.h>
 #include <dolphin/exi.h>
 #include <dolphin/os.h>

@@ -7,7 +7,7 @@
 #include <string.h>
 #include <cri/RefCountedWorkBuffer.h>
 #include <cri/gcrna/GcrnaBufferQuery.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/musyx.h>
 #include "ArrayCount.h"
 
 void gcrna_interrupt_lock_leave(void) {

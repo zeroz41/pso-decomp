@@ -1,5 +1,5 @@
 #include <dolphin/os/OSCache.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 #pragma bool off
 
 extern "C" {

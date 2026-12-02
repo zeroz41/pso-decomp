@@ -8,7 +8,7 @@
 #include "pso/audio/SoundRequestVoice.h"
 #include "pso/network/GuildCardRecord.h"
 #include "pso/network/TLobby.h"
-#include "musyx/musyx.h"
+#include <musyx/musyx.h>
 #include "pso/network/GbaJoybootState.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/audio/SoundControlState.h"

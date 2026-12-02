@@ -3,8 +3,8 @@
 #include <string.h>
 #include <stdio.h>
 #include <mcfs/McFsGc.h>
-#include "dolphin/os.h"
-#include "dolphin/card.h"
+#include <dolphin/os.h>
+#include <dolphin/card.h>
 #include <mcfs/CardFileEntry.h>
 #include "ArrayCount.h"
 

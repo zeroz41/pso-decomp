@@ -2,7 +2,7 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 #include <cri/gcrna/GcrnaStream.h>
-#include "musyx/musyx.h"
+#include <musyx/musyx.h>
 #include <cri/gcrna/GcrnaError.h>
 #include <dolphin/os/OSAlloc.h>
 #include <cri/gcrna/GcrnaControlBridge.h>

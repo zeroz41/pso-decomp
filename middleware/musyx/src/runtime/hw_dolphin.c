@@ -5,7 +5,7 @@
 #include <dolphin/ai.h>
 #include <dolphin/dsp.h>
 #include <dolphin/base/PPCArch.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 
 extern "C" {
 

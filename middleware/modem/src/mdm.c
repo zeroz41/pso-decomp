@@ -6,9 +6,9 @@
 
 #include "types.h"
 #include <stddef.h>
-#include "dolphin/exi.h"
-#include "dolphin/os.h"
-#include "dolphin/os/OSReset.h"
+#include <dolphin/exi.h>
+#include <dolphin/os.h>
+#include <dolphin/os/OSReset.h>
 #undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 

@@ -1,5 +1,5 @@
-#include "musyx/musyx.h"
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/musyx.h>
+#include <musyx/runtime/musyx_internal.h>
 
 typedef struct SynthVoiceList {
     u8 prev;

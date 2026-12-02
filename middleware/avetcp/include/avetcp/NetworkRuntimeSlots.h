@@ -3,8 +3,8 @@
 #include "types.h"
 #include <stddef.h>
 #include <avetcp/NetworkRuntime.h>
-#include "dolphin/os/OSThread.h"
-#include "dolphin/os/OSMessage.h"
+#include <dolphin/os/OSThread.h>
+#include <dolphin/os/OSMessage.h>
 
 struct NetworkThreadSlot {
     s32 active;
@@ -20,8 +20,8 @@ LAYOUT_ASSERT(NetworkThreadSlot_size, sizeof(NetworkThreadSlot) == 0x328);
 LAYOUT_ASSERT(NetworkThreadSlot_thread_offset, offsetof(NetworkThreadSlot, thread) == 0x08);
 LAYOUT_ASSERT(NetworkThreadSlot_entry_offset, offsetof(NetworkThreadSlot, entry) == 0x318);
 LAYOUT_ASSERT(NetworkThreadSlot_stack_offset, offsetof(NetworkThreadSlot, stack) == 0x320);
-#include "dolphin/os/OSMutex.h"
-#include "dolphin/os/OSAlarm.h"
+#include <dolphin/os/OSMutex.h>
+#include <dolphin/os/OSAlarm.h>
 
 typedef struct NetworkAlarmSlot {
     s32 active;

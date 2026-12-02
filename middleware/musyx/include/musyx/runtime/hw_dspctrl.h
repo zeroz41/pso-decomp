@@ -2,7 +2,7 @@
 #define MUSYX_RUNTIME_HW_DSPCTRL_H
 
 #include "types.h"
-#include "musyx/musyx.h"
+#include <musyx/musyx.h>
 
 #ifdef __cplusplus
 extern "C" {

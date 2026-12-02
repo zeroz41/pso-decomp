@@ -1,4 +1,4 @@
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 
 typedef struct SAL_PANINFO {
     u32 pan_i;

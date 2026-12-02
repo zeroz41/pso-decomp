@@ -1,5 +1,5 @@
 #include <ginja/ChunkVertexJob.h>
-#include "dolphin/mtx.h"
+#include <dolphin/mtx.h>
 #include <ginja/DebugFont.h>
 
 void cache_chunk_vertex_colors(ChunkVertexJob *job, GC_Mtx *matrix) {

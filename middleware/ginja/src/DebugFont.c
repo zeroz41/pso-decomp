@@ -5,7 +5,7 @@
 
 #include "types.h"
 
-#include "stdarg.h"
+#include <stdarg.h>
 // The game links the SDK's GXInitTexObj and GXSetVtxDesc under these names.
 #include <dolphin/gx.h>
 #undef GXInitTexObj

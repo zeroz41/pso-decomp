@@ -1,5 +1,5 @@
 #include <string.h>
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/runtime/musyx_internal.h>
 #pragma dont_inline on
 
 extern "C" {

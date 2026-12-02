@@ -2,8 +2,8 @@
 #define MCFS_CARDFILEENTRY_H
 
 #include "types.h"
-#include "dolphin/os/OSThread.h"
-#include "dolphin/card.h"
+#include <dolphin/os/OSThread.h>
+#include <dolphin/card.h>
 
 // One entry of the open-file table: in use, the card slot it is on (2 = none) and its CARD handles.
 struct CardFileEntry {

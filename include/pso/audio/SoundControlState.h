@@ -6,7 +6,7 @@ struct AdxtPlayer;
 struct Vec;
 
 #include "types.h"
-#include "musyx/musyx.h"
+#include <musyx/musyx.h>
 #include <musyx/SoundReverb.h>
 #include <stddef.h>
 

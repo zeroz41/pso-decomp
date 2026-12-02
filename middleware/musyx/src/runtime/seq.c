@@ -1,6 +1,6 @@
 #define MUSYX_SEQ_IMPL
-#include "musyx/musyx.h"
-#include "musyx/runtime/musyx_internal.h"
+#include <musyx/musyx.h>
+#include <musyx/runtime/musyx_internal.h>
 
 #define ARR_PTR(arr, offset) ((void *)((offset) + (uaddr)(arr)))
 

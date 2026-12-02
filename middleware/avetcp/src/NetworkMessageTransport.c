@@ -1,5 +1,5 @@
 #include <avetcp/NetworkTimer.h>
-#include "dolphin/os/OSMessage.h"
+#include <dolphin/os/OSMessage.h>
 #include <stddef.h>
 /* The network stack's message transport (a C library, built with GC/1.2.5n): the message thread and its queues
  * between the Ethernet/PPPoE receive path and the stack, the receive filter (local address, multicast addresses,
