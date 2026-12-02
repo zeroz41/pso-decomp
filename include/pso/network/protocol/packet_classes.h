@@ -85,7 +85,6 @@ struct extended_game_command {
 
 TMenuListEntry(GameListEntry,
     GameListEntry();
-    GameListEntry(const GameListEntry &other);
     GameListEntry &operator=(const GameListEntry &other);
 
     s8 difficulty_tag; // the difficulty + 0x22
@@ -97,7 +96,6 @@ TMenuListEntry(GameListEntry,
 
 TMenuListEntry(LobbyListEntry,
     LobbyListEntry();
-    LobbyListEntry(const LobbyListEntry &other);
     LobbyListEntry &operator=(const LobbyListEntry &other);
 
     u32 smth;
@@ -105,7 +103,6 @@ TMenuListEntry(LobbyListEntry,
 
 TMenuListEntry(QuestListEntry,
     QuestListEntry();
-    QuestListEntry(const QuestListEntry &other);
 
     char name[32];
     char short_description[112];
@@ -156,7 +153,6 @@ LAYOUT_ASSERT(TPlyText4096Size, sizeof(TPlyText<0x1000>) == 0x1004);
 class TPlyJoinLobbyData {
 public:
     TPlyJoinLobbyData();
-    TPlyJoinLobbyData(const TPlyJoinLobbyData &other);
 
     TPlyGuildCardTag tag;
     u32 ip_addr;
@@ -312,6 +308,7 @@ public:
     char unused[4];
     TPlyJoinLobbyEntry entries[12];
 public:
+    TPlyJoinLobby(const TPlyJoinLobby &other);
     ~TPlyJoinLobby();
     void bswap();
 };
@@ -580,8 +577,6 @@ LAYOUT_ASSERT(TSendDownloadHeadSize, sizeof(TSendDownloadHead) == 0x14);
 // A command header and a guild card tag.
 class TPlyGuildCardTagPacket {
 public:
-	TPlyGuildCardTagPacket(const TPlyGuildCardTagPacket &other);
-
 	packet_header header;
 	TPlyGuildCardTag tag;
 };
@@ -591,8 +586,6 @@ LAYOUT_ASSERT(TPlyGuildCardTagPacketSize, sizeof(TPlyGuildCardTagPacket) == 0xC)
 // keeps the guild card tag and client config. TLobby::handle_login_result gets the code.
 class TPlyRecvLogin : public TPlyGuildCardTagPacket {
 public:
-	TPlyRecvLogin(const TPlyRecvLogin &other);
-
 	TPlyClientConfig client_config;
 public:
 	void bswap();
@@ -605,7 +598,10 @@ public:
 	packet_header header;
 	TPlyJoinLobbyData lobby_data[4];
 	TPlyMeetUserExtension extension;
-	u8 unused[4];
+	u8 unused0;
+	u8 unused1;
+	u8 unused2;
+	u8 unused3;
 public:
 	void bswap();
 };

@@ -4644,16 +4644,13 @@ pso/player/PlayerTechniqueState.cpp:
 	.sdata2     start:0x805DC408 end:0x805DC410
 
 pso/network/TProtocol.cpp:
-	.text       start:0x801D9E50 end:0x801DFF38
+	.text       start:0x801D9E50 end:0x801E0C30
+	.ctors      start:0x80433F94 end:0x80433F98
 	.rodata     start:0x80449568 end:0x80449640
 	.data       start:0x804C4A50 end:0x804C5238
+	.bss        start:0x80511DE8 end:0x80511ED0
 	.sdata      start:0x805D3570 end:0x805D3580
 	.sbss       start:0x805D5E18 end:0x805D5E30
-
-pso/network/protocol/packet_classes.cpp:
-	.text       start:0x801DFF38 end:0x801E0C30
-	.ctors      start:0x80433F94 end:0x80433F98
-	.bss        start:0x80511DE8 end:0x80511ED0
 
 pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp:
 	.text       start:0x801E0C30 end:0x801E283C

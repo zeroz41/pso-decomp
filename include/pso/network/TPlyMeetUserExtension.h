@@ -8,6 +8,7 @@
 class TPlyMeetUserExtension {
 public:
     TPlyMeetUserExtension();
+    TPlyMeetUserExtension(const TPlyMeetUserExtension &other);
 
     TPlyGuildCardTag tags[8];
     u32 unknown;
@@ -16,7 +17,6 @@ public:
 public:
     void bswap();
 };
-TPlyMeetUserExtension *copy_ply_meet_user_extension(TPlyMeetUserExtension *dst, TPlyMeetUserExtension *src);
 
 LAYOUT_ASSERT(TPlyMeetUserExtensionSize, sizeof(TPlyMeetUserExtension) == 0x64);
 

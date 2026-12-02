@@ -43,11 +43,7 @@ public:
 
     TPlyGuildCardTag(u16 tag2, u32 guildcard_number);
 
-    int operator==(TPlyGuildCardTag &other) {
-        return (m_tag1 == other.m_tag1) &&
-               (m_tag2 == other.m_tag2) &&
-               (m_guildcard_number == other.m_guildcard_number);
-    };
+    int operator==(TPlyGuildCardTag &other);
 
     void bswap();
 

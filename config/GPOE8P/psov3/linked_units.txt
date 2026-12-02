@@ -1165,7 +1165,6 @@ pso/network/NetAuthSecrets.c
 pso/network/NetworkTransport.c
 pso/network/TGameProtocol.cpp
 pso/network/TProtocol.cpp
-pso/network/protocol/packet_classes.cpp
 pso/network/TTcpSocket.cpp
 pso/npc/TObjNpcAHM01.cpp
 pso/npc/TObjNpcARM00.cpp

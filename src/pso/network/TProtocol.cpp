@@ -1,3 +1,4 @@
+#define TPROTOCOL_CPP
 #include "types.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -18,6 +19,7 @@
 #include "pso/system/memory.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/system/ArrayCount.h"
+#include "pso/network/TProtocolHelpers.h"
 
 LAYOUT_ASSERT(TradeResultCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D4_trade_result_packet) == 0xBC9C);
 LAYOUT_ASSERT(TradeAdvanceCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D1_advance_trade_state_packet) == 0xBCA0);
@@ -2040,17 +2042,19 @@ ChoiceSearchResultList *copy_choice_search_result_list(ChoiceSearchResultList *d
     return dst;
 }
 
+extern "C" TPlyMeetUserExtension *__ct__21TPlyMeetUserExtensionFRC21TPlyMeetUserExtension(TPlyMeetUserExtension *dst, TPlyMeetUserExtension *src);
+
 ChoiceSearchResult *copy_choice_search_result(ChoiceSearchResult *dst, ChoiceSearchResult *src) {
     dst->guildcard_number = src->guildcard_number;
     __memcpy(dst->name, src->name, sizeof(dst->name));
     __memcpy(dst->info, src->info, sizeof(dst->info));
     __memcpy(dst->location, src->location, sizeof(dst->location));
     __memcpy(&dst->reconnect, &src->reconnect, sizeof(dst->reconnect));
-    copy_ply_meet_user_extension(&dst->extension, &src->extension);
+    __ct__21TPlyMeetUserExtensionFRC21TPlyMeetUserExtension(&dst->extension, &src->extension);
     return dst;
 }
 
-TPlyMeetUserExtension *copy_ply_meet_user_extension(TPlyMeetUserExtension *dst, TPlyMeetUserExtension *src) {
+extern "C" TPlyMeetUserExtension *__ct__21TPlyMeetUserExtensionFRC21TPlyMeetUserExtension(TPlyMeetUserExtension *dst, TPlyMeetUserExtension *src) {
     TPlyGuildCardTag *d = dst->tags;
     TPlyGuildCardTag *s = src->tags;
     do {
@@ -2257,4 +2261,9 @@ void TMessageBox::bswap() {
     tag.bswap();
 }
 
+TPlyMeetUserExtension meet_user_settings;
+u32 game_variations[16][2];
+
 TMessageBox::TMessageBox() {}
+
+#include "pso/network/TProtocolLateHelpers.h"
