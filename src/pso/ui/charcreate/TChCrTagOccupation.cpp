@@ -33,8 +33,8 @@ void TChCrTagOccupation::draw_occupation() {
     } else {
         depth = 0.3125f * s + -3.6875f;
     }
-    pos.x = 25.0f * (1.0f - t) + pos.x;
-    pos.y = 108.0f * (f32)m_index + pos.y;
+    pos.x = __fmadds(25.0f, 1.0f - t, pos.x);
+    pos.y = __fmadds(108.0f, (f32)m_index, pos.y);
     draw_ui_sprite_shaded(id, &pos, &scale, depth, 1.0f, 0.75f * (s * s) + 0.25f);
 }
 #pragma fp_contract reset

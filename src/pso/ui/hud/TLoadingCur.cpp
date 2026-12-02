@@ -140,8 +140,8 @@ void TLoadingCur::run_task() {
     if (test_previous_buttons_color(p, 0x40)) {
         x -= 1.0f;
     }
-    velocity.x += 0.51f * x;
-    velocity.y += 0.51f * y;
+    velocity.x = __fmadds(0.51f, x, velocity.x);
+    velocity.y = __fmadds(0.51f, y, velocity.y);
     velocity.z += (z = 0.0f);
     offset.x += velocity.x;
     offset.y += velocity.y;

@@ -1176,8 +1176,8 @@ void TObjCMAssignMenu::render_assign_slots() {
             pos.y = -20.0f * t + 168.0f;
         } else if (d > zero) {
             t = 1.0f + d;
-            pos.x = -22.0f * t + 124.0f;
-            pos.y = 20.0f * t + 148.0f;
+            pos.x = __fmadds(-22.0f, t, 124.0f);
+            pos.y = __fmadds(20.0f, t, 148.0f);
         }
         step = 17.0f;
         for (j = 0; j < n; j++) {
@@ -1383,7 +1383,7 @@ void TObjCMHairMenu::render() {
     f32 scale;
 
     hair = appearance->hair;
-    pulse = 0.25f * sin_table_lookup(ticks << 10) + 1.0f;
+    pulse = __fmadds(0.25f, sin_table_lookup(ticks << 10), 1.0f);
     if (pulse > 1.0f) {
         pulse = 1.0f;
     }
@@ -1407,12 +1407,12 @@ void TObjCMHairMenu::render() {
             if (i == 0) {
                 w = r * (base - 75.0f) + 75.0f;
             } else {
-                w = r * (hair_bar_widths[i] - 75.0f) + 75.0f;
+                w = __fmadds(r, hair_bar_widths[i] - 75.0f, 75.0f);
             }
             pos.x = 75.0f;
             if (i == selection) {
                 sprite = 2;
-                pos.x = 9.0f * sin_table_lookup(ticks << 10) + pos.x;
+                pos.x = __fmadds(9.0f, sin_table_lookup(ticks << 10), pos.x);
             }
             scl.x = (w - pos.x) / 48.0f;
             draw_ui_sprite_opaque(sprite + 6, &pos, &scl, -2.75f);
@@ -1453,7 +1453,7 @@ void TObjCMHairMenu::render() {
             if (i == hair) {
                 sprite = 32;
                 if (creation_resource_ready_state != 2) {
-                    s *= 0.2f * fabs_float(sin_table_lookup(ticks << 12)) + 0.2f;
+                    s *= __fmadds(0.2f, fabs_float(sin_table_lookup(ticks << 12)), 0.2f);
                 } else if (selection == 0) {
                     s *= pulse;
                 }
@@ -1496,11 +1496,11 @@ void TObjCMHairMenu::render() {
         list.col = cols;
         list.tex = NULL;
         pts[0].x = 0.1f * (hair_bar_corners[1].x - hair_bar_corners[0].x) + hair_bar_corners[0].x;
-        pts[1].x = 1.1f * (hair_bar_corners[1].x - hair_bar_corners[0].x) + hair_bar_corners[0].x;
+        pts[1].x = __fmadds(1.1f, hair_bar_corners[1].x - hair_bar_corners[0].x, hair_bar_corners[0].x);
         pts[2].x = 1.1f * (hair_bar_corners[2].x - hair_bar_corners[3].x) + hair_bar_corners[3].x;
-        pts[3].x = 0.1f * (hair_bar_corners[2].x - hair_bar_corners[3].x) + hair_bar_corners[3].x;
+        pts[3].x = __fmadds(0.1f, hair_bar_corners[2].x - hair_bar_corners[3].x, hair_bar_corners[3].x);
         pts[0].y = pts[3].y = 0.1f * (hair_bar_corners[1].y - hair_bar_corners[0].y) + hair_bar_corners[0].y;
-        pts[1].y = pts[2].y = 1.1f * (hair_bar_corners[1].y - hair_bar_corners[0].y) + hair_bar_corners[0].y;
+        pts[1].y = pts[2].y = __fmadds(1.1f, hair_bar_corners[1].y - hair_bar_corners[0].y, hair_bar_corners[0].y);
         HairBarColor color = hair_bar_colors[3];
         pts[0].y *= scale;
         pts[1].y *= scale;
@@ -1521,10 +1521,10 @@ void TObjCMHairMenu::render() {
             if (v != 0.0f) {
                 pts[0].x = hair_bar_corners[0].x;
                 pts[1].x = hair_bar_corners[1].x;
-                pts[2].x = v * (hair_bar_corners[2].x - hair_bar_corners[1].x) + hair_bar_corners[1].x;
-                pts[3].x = v * (hair_bar_corners[3].x - hair_bar_corners[0].x) + hair_bar_corners[0].x;
+                pts[2].x = __fmadds(v, hair_bar_corners[2].x - hair_bar_corners[1].x, hair_bar_corners[1].x);
+                pts[3].x = __fmadds(v, hair_bar_corners[3].x - hair_bar_corners[0].x, hair_bar_corners[0].x);
                 for (s32 j = 0; j < ARRAY_COUNT(hair_bar_corners); j++) {
-                    pts[j].y = scale * hair_bar_corners[j].y + i * step;
+                    pts[j].y = __fmadds(scale, hair_bar_corners[j].y, i * step);
                 }
                 HairBarColor bar_color = hair_bar_colors[i];
                 bar_color.c.a = 255.0f * t;
@@ -1558,7 +1558,6 @@ TObjCMAutoMkData *TObjCMAutoMkData::create(TObject *parent) {
     return new TObjCMAutoMkData(parent);
 }
 
-#pragma fp_contract on
 void TObjCMAutoMkData::run_task() {
   f32 x;
   f32 t;
@@ -1647,14 +1646,14 @@ void TObjCMAutoMkData::run_task() {
         *sel = v;
       }
     }
-      red = (u8) ((s32) ((128.0f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + (red + 64)));
-      green = (u8) ((s32) ((128.0f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + (green + 64)));
-      blue = (u8) ((s32) ((128.0f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + (blue + 64)));
-      if ((width += (0.5f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + 0.25f) >= 1.0f)
+      red = (u8) ((s32) (__fmadds(128.0f, (1.0f / 32768.0f) * ((f32) ((int)rand())), red + 64)));
+      green = (u8) ((s32) (__fmadds(128.0f, (1.0f / 32768.0f) * ((f32) ((int)rand())), green + 64)));
+      blue = (u8) ((s32) (__fmadds(128.0f, (1.0f / 32768.0f) * ((f32) ((int)rand())), blue + 64)));
+      if ((width += __fmadds(0.5f, (1.0f / 32768.0f) * ((f32) ((int)rand())), 0.25f)) >= 1.0f)
     {
       width -= 1.0f;
     }
-      if ((height += (0.5f * ((1.0f / 32768.0f) * ((f32) ((int)rand())))) + 0.25f) >= 1.0f)
+      if ((height += __fmadds(0.5f, (1.0f / 32768.0f) * ((f32) ((int)rand())), 0.25f)) >= 1.0f)
     {
       height -= 1.0f;
     }
@@ -1667,11 +1666,11 @@ void TObjCMAutoMkData::run_task() {
     case 3:
       ticks++;
       t = ((f32) ticks) / 30.0f;
-      (*appearance_slot)->red = (s32) (((f32) appearance->red) + (t * ((f32) (red - (*appearance_slot)->red))));
-      appearance->green = (s32) (((f32) (*appearance_slot)->green) + (t * ((f32) (green - appearance->green))));
-      appearance->blue = (s32) (((f32) appearance->blue) + (t * ((f32) (blue - (*appearance_slot)->blue))));
-      (*appearance_slot)->width = (t * (width - appearance->width)) + appearance->width;
-      appearance->height = (t * (height - (*appearance_slot)->height)) + appearance->height;
+      (*appearance_slot)->red = (s32) (__fmadds(t, (f32) (red - (*appearance_slot)->red), (f32) appearance->red));
+      appearance->green = (s32) (__fmadds(t, (f32) (green - appearance->green), (f32) (*appearance_slot)->green));
+      appearance->blue = (s32) (__fmadds(t, (f32) (blue - (*appearance_slot)->blue), (f32) appearance->blue));
+      (*appearance_slot)->width = __fmadds(t, width - appearance->width, appearance->width);
+      appearance->height = __fmadds(t, height - (*appearance_slot)->height, appearance->height);
       if (ticks >= 30)
     {
       if (creation_resource_ready_state == 2)
@@ -1688,7 +1687,6 @@ void TObjCMAutoMkData::run_task() {
       break;
   }
 }
-#pragma fp_contract reset
 
 void TObjCMAutoMkData::render() {
     draw_creation_ruler_lines(fade);
@@ -1813,7 +1811,7 @@ void TObjCMProportion::render() {
     proportion_marker_colors[1].color = color;
     proportion_marker_colors[0].color = color;
     x = 75.0f * (2.0f * (appearance->width - 0.5f)) + 320.0f;
-    y = 75.0f * (2.0f * (appearance->height - 0.5f)) + 240.0f;
+    y = __fmadds(75.0f, 2.0f * (appearance->height - 0.5f), 240.0f);
     proportion_marker_points[1].y = 150.0f;
     proportion_marker_points[0].y = 150.0f;
     proportion_marker_points[3].y = 330.0f;
@@ -1930,7 +1928,7 @@ void TObjCMName::render()
     right_edge = 115.0f + (232.0f * amount);
     position.x = 115.0f;
     f32 right = right_edge;
-    f32 left = (9.0f * sin_table_lookup(this->ticks << 10)) + position.x;
+    f32 left = __fmadds(9.0f, sin_table_lookup(this->ticks << 10), position.x);
     f32 width = right - left;
     position.x = left;
     scale.x = width / 48.0f;

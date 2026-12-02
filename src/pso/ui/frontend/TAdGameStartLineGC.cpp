@@ -32,7 +32,7 @@ void TAdGameStartLineGC::run_task() {
     m_frame++;
     if (m_frame < 10) {
         m_scale_x = 3.0f - 0.2f * (f32)m_frame;
-        m_scale_y = 3.0f - 0.2f * (f32)m_frame;
+        m_scale_y = __fnmsubs(0.2f, (f32)m_frame, 3.0f);
     } else if (m_frame > 28) {
         m_left_x -= 64.0f;
         m_right_x += 64.0f;
@@ -45,14 +45,14 @@ void TAdGameStartLineGC::run_task() {
         m_rest[3].x0 = m_right_x - 384.0f;
         m_rest[3].x1 = m_right_x - 640.0f;
         for (i = 0; i < ARRAY_COUNT(m_centers); i++) {
-            m_centers[i].x = 0.5f * (m_rest[i].x1 - m_rest[i].x0) + m_rest[i].x0;
+            m_centers[i].x = __fmadds(0.5f, m_rest[i].x1 - m_rest[i].x0, m_rest[i].x0);
         }
     }
     for (i = 0; i < ARRAY_COUNT(m_rest); i++) {
-        m_quads[i].x0 = m_scale_x * (m_rest[i].x0 - m_centers[i].x) + m_centers[i].x;
-        m_quads[i].y0 = m_scale_y * (m_rest[i].y0 - m_centers[i].y) + m_centers[i].y;
-        m_quads[i].x1 = m_scale_x * (m_rest[i].x1 - m_centers[i].x) + m_centers[i].x;
-        m_quads[i].y1 = m_scale_y * (m_rest[i].y1 - m_centers[i].y) + m_centers[i].y;
+        m_quads[i].x0 = __fmadds(m_scale_x, m_rest[i].x0 - m_centers[i].x, m_centers[i].x);
+        m_quads[i].y0 = __fmadds(m_scale_y, m_rest[i].y0 - m_centers[i].y, m_centers[i].y);
+        m_quads[i].x1 = __fmadds(m_scale_x, m_rest[i].x1 - m_centers[i].x, m_centers[i].x);
+        m_quads[i].y1 = __fmadds(m_scale_y, m_rest[i].y1 - m_centers[i].y, m_centers[i].y);
     }
 }
 #pragma fp_contract reset

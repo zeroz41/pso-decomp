@@ -32,7 +32,7 @@ void TAdGameStartBackGC::run_task() {
     frame = m_frame;
     if (frame < 10) {
         m_scale_x = 5.0f - 0.4f * (f32)frame;
-        m_scale_y = 5.0f - 0.4f * (f32)m_frame;
+        m_scale_y = __fnmsubs(0.4f, (f32)m_frame, 5.0f);
     } else if (frame > 28) {
         m_alpha = m_alpha - 0x19;
         alpha = m_alpha;
@@ -42,13 +42,13 @@ void TAdGameStartBackGC::run_task() {
         m_alpha = alpha;
     }
     center = m_center_x;
-    m_quad.x0 = (m_scale_x * (m_rest.x0 - center)) + center;
+    m_quad.x0 = __fmadds(m_scale_x, m_rest.x0 - center, center);
     center = m_center_y;
-    m_quad.y0 = (m_scale_y * (m_rest.y0 - center)) + center;
+    m_quad.y0 = __fmadds(m_scale_y, m_rest.y0 - center, center);
     center = m_center_x;
-    m_quad.x1 = (m_scale_x * (m_rest.x1 - center)) + center;
+    m_quad.x1 = __fmadds(m_scale_x, m_rest.x1 - center, center);
     center = m_center_y;
-    m_quad.y1 = (m_scale_y * (m_rest.y1 - center)) + center;
+    m_quad.y1 = __fmadds(m_scale_y, m_rest.y1 - center, center);
 }
 #pragma fp_contract reset
 

@@ -59,7 +59,7 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     } else {
         set_constant_material_color(0xFF808080);
     }
-    q.x0 = 12.0f * (f32)*color_selection + (112.0f + context->inner_x);
+    q.x0 = __fmadds(12.0f, (f32)*color_selection, 112.0f + context->inner_x);
     q.y0 = 50.0f + context->inner_y;
     q.x1 = 14.0f + q.x0;
     q.y1 = 14.0f + q.y0;

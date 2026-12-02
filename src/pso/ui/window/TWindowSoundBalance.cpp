@@ -181,7 +181,7 @@ TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     measure_message_text_width_default(e);
     e = static_cast<WindowTextEntry *>(get_array_entry(1));
     label = e->get_text();
-    e->x = 231.0f - 0.5f * calc_text_width(label);
+    e->x = __fnmsubs(0.5f, calc_text_width(label), 231.0f);
     measure_message_text_width_default(e);
     st = TAdSinglePlyChrSelectGC::get_global_state();
     if (st == 0) {

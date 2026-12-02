@@ -50,7 +50,7 @@ void TChCrTagName::draw_tag_sprites() {
     alpha = t2;
     id = this->m_index + 0x4B;
     if (is_selected()) {
-        alpha = 0.25f * sin_table_lookup(this->m_frame << 9) + t2;
+        alpha = __fmadds(0.25f, sin_table_lookup(this->m_frame << 9), t2);
         if (alpha < 0.0f) {
             alpha = 0.0f;
         } else if (alpha > 1.0f) {

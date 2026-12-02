@@ -1296,7 +1296,7 @@ void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
         w = 32.0f * (rect->x1 - rect->x0);
         h = 32.0f * (rect->y1 - rect->y0);
         y = 240.0f - 0.5f * h;
-        GXSetScissor((u32)(320.0f - 0.5f * w), y, w, h);
+        GXSetScissor((u32)__fnmsubs(0.5f, w, 320.0f), y, w, h);
     } else {
         GXSetScissor(0, 0, 640, 480);
     }

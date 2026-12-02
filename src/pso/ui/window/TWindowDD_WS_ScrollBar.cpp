@@ -132,28 +132,28 @@ void TWindowDD_WS_ScrollBar::render() {
     quad[7] = scroll_arrow_v1;
     quad[4] = scroll_up_arrow_u0;
     quad[6] = scroll_up_arrow_u1;
-    quad[1] = scroll_arrow_margin * s + lo;
-    quad[3] = s * (scroll_arrow_margin + scroll_arrow_size) + lo;
+    quad[1] = __fmadds(scroll_arrow_margin, s, lo);
+    quad[3] = __fmadds(s, scroll_arrow_margin + scroll_arrow_size, lo);
     draw_textured_quad_at_depth(quad, z);
 
     quad[4] = scroll_down_arrow_u0;
     quad[6] = scroll_down_arrow_u1;
-    quad[1] = hi - s * (scroll_arrow_margin + scroll_arrow_size);
-    quad[3] = hi - scroll_arrow_margin * s;
+    quad[1] = __fnmsubs(s, scroll_arrow_margin + scroll_arrow_size, hi);
+    quad[3] = __fnmsubs(scroll_arrow_margin, s, hi);
     draw_textured_quad_at_depth(quad, z);
 
     quad[4] = scroll_track_u0;
     quad[6] = scroll_track_u1;
     quad[5] = scroll_track_top_v0;
     quad[7] = scroll_track_top_v1;
-    quad[1] = scroll_track_cap_offset * s + lo;
-    quad[3] = s * (14.0f + scroll_track_cap_offset) + lo;
+    quad[1] = __fmadds(scroll_track_cap_offset, s, lo);
+    quad[3] = __fmadds(s, 14.0f + scroll_track_cap_offset, lo);
     draw_textured_quad_at_depth(quad, z);
 
     quad[5] = scroll_track_bottom_v0;
     quad[7] = scroll_track_bottom_v1;
     quad[1] = hi - s * (14.0f + scroll_track_cap_offset);
-    quad[3] = hi - scroll_track_cap_offset * s;
+    quad[3] = __fnmsubs(scroll_track_cap_offset, s, hi);
     draw_textured_quad_at_depth(quad, z);
 
     top = lo + scroll_track_inset * s;
@@ -169,7 +169,7 @@ void TWindowDD_WS_ScrollBar::render() {
         if (len < 2.0f) {
             len = 2.0f;
         }
-        quad[1] = range * first_index + top;
+        quad[1] = __fmadds(range, first_index, top);
         quad[3] = quad[1] + len;
     }
     draw_textured_quad_at_depth(quad, z);

@@ -371,7 +371,7 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
         return;
     }
     z = -1.0f / context->depth;
-    t = ((5.0f * window_scanline_timer - 100.0f) - context->x) / context->w;
+    t = (__fmsubs(5.0f, window_scanline_timer, 100.0f) - context->x) / context->w;
     mx = t * (quad->x1 - quad->x0) + quad->x0;
     mu = t * (quad->u1 - quad->u0) + quad->u0;
     if (t > 0.5f) {
@@ -462,15 +462,15 @@ void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *
     quad->x1 = context->x + w;
     quad->u0 = 0.3828125f;
     quad->u1 = 0.5078125f;
-    quad->x0 = context->scale[0] * (quad->x0 - context->pivot[0]) + context->pivot[0];
-    quad->x1 = context->scale[0] * (quad->x1 - context->pivot[0]) + context->pivot[0];
+    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
     draw_textured_quad_at_depth(&quad->x0, z);
     quad->x0 = (context->x + this->frame_size[0]) - w;
     quad->x1 = context->x + this->frame_size[0];
     quad->u0 = 0.6328125f;
     quad->u1 = 0.7578125f;
-    quad->x0 = context->scale[0] * (quad->x0 - context->pivot[0]) + context->pivot[0];
-    quad->x1 = context->scale[0] * (quad->x1 - context->pivot[0]) + context->pivot[0];
+    quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+    quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
     draw_textured_quad_at_depth(&quad->x0, z);
     quad->x0 = 32.0f + context->x;
     quad->u0 = 0.5078125f;
@@ -634,15 +634,15 @@ void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext
   quad->x1 = context->x + w;
   quad->u0 = 0.0f;
   quad->u1 = w / 256.0f;
-  quad->x0 = (context->scale[0] * (quad->x0 - context->pivot[0])) + context->pivot[0];
-  quad->x1 = (context->scale[0] * (quad->x1 - context->pivot[0])) + context->pivot[0];
+  quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+  quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
   draw_textured_quad_at_depth(&quad->x0, z);
   quad->x0 = (context->x + frame_size[0]) - w;
   quad->x1 = context->x + frame_size[0];
   quad->u0 = (96.0f - w) / 256.0f;
   quad->u1 = 0.375f;
-  quad->x0 = (context->scale[0] * (quad->x0 - context->pivot[0])) + context->pivot[0];
-  quad->x1 = (context->scale[0] * (quad->x1 - context->pivot[0])) + context->pivot[0];
+  quad->x0 = __fmadds(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
+  quad->x1 = __fmadds(context->scale[0], quad->x1 - context->pivot[0], context->pivot[0]);
   draw_textured_quad_at_depth(&quad->x0, z);
   quad->x0 = 32.0f + context->x;
   quad->u0 = 0.125f;

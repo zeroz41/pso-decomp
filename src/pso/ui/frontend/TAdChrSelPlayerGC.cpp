@@ -107,7 +107,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = DEGREES_TO_ANGLE * (9.8f - 9.8f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * __fnmsubs(9.8f, formation_index, 9.8f);
         rotation.z = 0;
         break;
     case 5: {

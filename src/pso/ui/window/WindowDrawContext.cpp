@@ -37,11 +37,11 @@ void WindowDrawContext::scale_point_about_pivot(f32 *q) {
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
     if (1.0f != scale[0]) {
         quad->x0 = scale[0] * (quad->x0 - pivot[0]) + pivot[0];
-        quad->x1 = scale[0] * (quad->x1 - pivot[0]) + pivot[0];
+        quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
     }
     if (1.0f != scale[1]) {
         quad->y0 = scale[1] * (quad->y0 - pivot[1]) + pivot[1];
-        quad->y1 = scale[1] * (quad->y1 - pivot[1]) + pivot[1];
+        quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
     }
 }
 #pragma fp_contract reset

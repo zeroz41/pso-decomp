@@ -113,7 +113,7 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
 void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
     NJS_POINT2 position;
     position.x = (58.0f * (f32) (s8) this->column) + 1.0f;
-    position.y = (51.0f * (f32) (s8) this->row) + (-5.0f);
+    position.y = __fmadds(51.0f, (f32) (s8) this->row, -5.0f);
     TWindowSubCustomEquip::draw_cursor_sprite(0.4f, context, &position, cursor_frame);
 }
 #pragma fp_contract reset

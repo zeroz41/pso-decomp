@@ -129,19 +129,19 @@ void TAdMultiOkGC::update_entry_animation(int index) {
                     m_entries[index].flags |= 4;
                 } else if (d >= 0) {
                     f = 3.0f - 0.2f * (f32)d;
-                    m_entries[index].quads[i].x0 = -32.0f * f + m_entries[index].x;
-                    m_entries[index].quads[i].y0 = -16.0f * f + m_entries[index].y;
-                    m_entries[index].quads[i].x1 = 32.0f * f + m_entries[index].x;
-                    m_entries[index].quads[i].y1 = 16.0f * f + m_entries[index].y;
+                    m_entries[index].quads[i].x0 = __fmadds(-32.0f, f, m_entries[index].x);
+                    m_entries[index].quads[i].y0 = __fmadds(-16.0f, f, m_entries[index].y);
+                    m_entries[index].quads[i].x1 = __fmadds(32.0f, f, m_entries[index].x);
+                    m_entries[index].quads[i].y1 = __fmadds(16.0f, f, m_entries[index].y);
                 }
             } else if (d > 5) {
                 m_entries[index].flags &= ~2;
             } else if (d >= 0) {
-                f = 1.0f - 0.2f * (f32)d;
-                m_entries[index].quads[i].x0 = -32.0f * f + m_entries[index].x;
-                m_entries[index].quads[i].y0 = -16.0f * f + m_entries[index].y;
-                m_entries[index].quads[i].x1 = 32.0f * f + m_entries[index].x;
-                m_entries[index].quads[i].y1 = 16.0f * f + m_entries[index].y;
+                f = __fnmsubs(0.2f, (f32)d, 1.0f);
+                m_entries[index].quads[i].x0 = __fmadds(-32.0f, f, m_entries[index].x);
+                m_entries[index].quads[i].y0 = __fmadds(-16.0f, f, m_entries[index].y);
+                m_entries[index].quads[i].x1 = __fmadds(32.0f, f, m_entries[index].x);
+                m_entries[index].quads[i].y1 = __fmadds(16.0f, f, m_entries[index].y);
             }
         }
     }

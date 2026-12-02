@@ -84,10 +84,10 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     w = this->w;
     lo = 0.5f - len;
     hi = 0.5f + len;
-    q.x0 = w * lo + x;
-    q.y0 = this->h * lo + y;
-    q.x1 = w * hi + x;
-    q.y1 = this->h * hi + y;
+    q.x0 = __fmadds(w, lo, x);
+    q.y0 = __fmadds(this->h, lo, y);
+    q.x1 = __fmadds(w, hi, x);
+    q.y1 = __fmadds(this->h, hi, y);
     q.u0 = this->u0;
     q.v0 = this->v0;
     q.u1 = this->u1;

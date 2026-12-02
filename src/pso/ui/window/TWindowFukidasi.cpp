@@ -855,28 +855,28 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     s32 angle;
     project_anchor(&world, NULL);
     reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &world);
-    dx = (0.5f * frame_size[0] + rect[0]) - head_position[0];
-    dy = (0.5f * frame_size[1] + rect[1]) - head_position[1];
-    dist = newton_sqrtf(dx * dx + dy * dy);
+    dx = __fmadds(0.5f, frame_size[0], rect[0]) - head_position[0];
+    dy = __fmadds(0.5f, frame_size[1], rect[1]) - head_position[1];
+    dist = newton_sqrtf(__fmadds(dx, dx, dy * dy));
     if (dist < 3.0f) {
         angle = 0xD400;
     } else {
         a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
-        edge[0] = dx - reach * cos_table_lookup(a);
-        edge[1] = dy - reach * sin_table_lookup(a);
+        edge[0] = __fnmsubs(reach, cos_table_lookup(a), dx);
+        edge[1] = __fnmsubs(reach, sin_table_lookup(a), dy);
         edge[0] /= 14.0f + frame_size[0];
         edge[1] /= 10.0f + frame_size[1];
         angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     }
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
-    edge[0] += reach * cos_table_lookup(a);
-    edge[1] += reach * sin_table_lookup(a);
+    edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
+    edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
     if (fabs_float(dist - newton_sqrtf(edge[0] * edge[0] + edge[1] * edge[1])) < 10.0f) {
         return 0;
     }
-    o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
-    o->y = (head_position[1] + edge[1]) - 0.5f * target_size[1];
+    o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
+    o->y = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (clamp_position(&o->x, 1.0f) != 0) {
         return 0;
     }
@@ -886,18 +886,18 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     t = (1.0f / 32768.0f) * (f32) rand();
     edge[0] += t * (dx - edge[0]);
     edge[1] += t * (dy - edge[1]);
-    o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
-    o->y = (head_position[1] + edge[1]) - 0.5f * target_size[1];
+    o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
+    o->y = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + (32768.0f * ((1.0f / 32768.0f) * (f32) rand()) - 16384.0f));
+    angle = (s32) ((f32) a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32) rand(), 16384.0f));
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
-    edge[0] += reach * cos_table_lookup(a);
-    edge[1] += reach * sin_table_lookup(a);
-    o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
-    o->y = (head_position[1] + edge[1]) - 0.5f * target_size[1];
+    edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
+    edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
+    o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
+    o->y = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (clamp_position(&o->x, 1.0f) != 0) {
         return 0;
     }
@@ -907,10 +907,10 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
-    edge[0] += reach * cos_table_lookup(a);
-    edge[1] += reach * sin_table_lookup(a);
-    o->x = (head_position[0] + edge[0]) - 0.5f * target_size[0];
-    o->y = (head_position[1] + edge[1]) - 0.5f * target_size[1];
+    edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
+    edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
+    o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
+    o->y = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (clamp_position(&o->x, 1.0f) != 0) {
         return 0;
     }
