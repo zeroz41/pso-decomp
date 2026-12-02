@@ -18,8 +18,6 @@ const s32 *dragon_fireball_particle_ids;
 
 void TBoss1DragonEffBullet::render() {}
 
-#pragma push
-#pragma fp_contract on
 void TBoss1DragonEffBullet::run_task() {
     switch (state) {
     case 0: {
@@ -32,9 +30,9 @@ void TBoss1DragonEffBullet::run_task() {
             step = target - (distance - step);
             state = 1;
         }
-        position.x += direction.x * step;
-        position.y += direction.y * step;
-        position.z += direction.z * step;
+        position.x = __fmadds(direction.x, step, position.x);
+        position.y = __fmadds(direction.y, step, position.y);
+        position.z = __fmadds(direction.z, step, position.z);
         if (trail == NULL) {
             trail = spawn_continuous_particle_effect_with_flags(&position, dragon_fireball_particle_ids[0], 0x40);
         }
@@ -75,7 +73,6 @@ void TBoss1DragonEffBullet::run_task() {
         break;
     }
 }
-#pragma pop
 
 TBoss1DragonEffBullet::~TBoss1DragonEffBullet() {
     if (secondary_emitter != NULL) {

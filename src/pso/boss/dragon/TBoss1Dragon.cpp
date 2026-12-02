@@ -457,8 +457,6 @@ void get_dragon_follow_camera_offsets(Vec *target_offset, Vec *eye_offset) {
     boss1_dragon_main_instance->calc_follow_camera_offsets(target_offset, eye_offset);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::calc_follow_camera_offsets(Vec *target_offset, Vec *eye_offset) {
     s32 phase;
     Vec *limit;
@@ -490,7 +488,7 @@ void TBoss1Dragon::calc_follow_camera_offsets(Vec *target_offset, Vec *eye_offse
         if (this->mode == 15) {
             VecCopy(target_offset, boss1_dragon_held_camera_target_offsets + 3);
             limit = boss1_dragon_held_camera_eye_offsets + 3;
-            target_offset->y += 0.5f * this->height;
+            target_offset->y = __fmadds(0.5f, this->height, target_offset->y);
             VecCopy(eye_offset, limit);
             eye_offset->x = 0.0f;
             eye_offset->y += this->height;
@@ -508,7 +506,6 @@ void TBoss1Dragon::calc_follow_camera_offsets(Vec *target_offset, Vec *eye_offse
     }
 }
 
-#pragma pop
 #pragma push
 #pragma opt_propagation off
 void TBoss1Dragon::load_resources() {
@@ -827,8 +824,6 @@ TBoss1Dragon::~TBoss1Dragon() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::run_task() {
     s16 mode;
     s32 state;
@@ -937,7 +932,6 @@ void TBoss1Dragon::run_task() {
     project_sound_origin_from_camera(&this->position, &this->sound_origin, 0.4f);
 }
 
-#pragma pop
 void TBoss1Dragon::choose_next_action() {
     if (this->is_primary_sequence()) {
         if (!(this->flags & 0x400)) {
@@ -1061,14 +1055,11 @@ void TBoss1Dragon::calc_target_vector() {
     this->target_distance = normalize_vector_xz(&this->target_vector);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::calc_forward_point(f32 *x, f32 *z) {
-    *x = (185.0f * sin_table_lookup(this->rotation.y)) + this->position.x;
-    *z = (185.0f * cos_table_lookup(this->rotation.y)) + this->position.z;
+    *x = __fmadds(185.0f, sin_table_lookup(this->rotation.y), this->position.x);
+    *z = __fmadds(185.0f, cos_table_lookup(this->rotation.y), this->position.z);
 }
 
-#pragma pop
 s32 TBoss1Dragon::is_destination_ahead() {
     Vec pt;
     Vec diff;
@@ -1323,8 +1314,6 @@ void TBoss1Dragon::set_air_turn_direction(s32 angle, s32 target_angle) {
     this->airTurnDirection = -1;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::init_air_turn(s32 targetAngle) {
     f32 target;
     f32 difference;
@@ -1336,14 +1325,13 @@ void TBoss1Dragon::init_air_turn(s32 targetAngle) {
     f32 duration = 35.0f;
     f32 endTime = 25.0f;
     half = 0.5f;
-    airTurnFinalAcceleration = -((difference - (target * 0.5f) * duration) *
-        2.0f) / 1500.0f;
-    airTurnAcceleration = -(airTurnFinalAcceleration * endTime + target) / duration;
+    airTurnFinalAcceleration = -(__fnmsubs(target * 0.5f, duration, difference) * 2.0f) / 1500.0f;
+    airTurnAcceleration = __fnmadds(airTurnFinalAcceleration, endTime, target) / duration;
     airTurnTime = 0.0f;
     airTurnInitialVelocity = target;
     airTurnFinalVelocity = -(airTurnFinalAcceleration * endTime);
     work = half * airTurnAcceleration;
-    work = work * duration + target;
+    work = __fmadds(work, duration, target);
     airTurnMidpointAngle = duration * work;
     airTurnStartAngle = rotation.y;
 }
@@ -1353,18 +1341,17 @@ s32 TBoss1Dragon::advance_air_turn() {
     airTurnTime += 1.0f;
     t = airTurnTime;
     if (t <= 35.0f) {
-        rotation.y = airTurnStartAngle + (s32)(t * ((0.5f * airTurnAcceleration) * t + airTurnInitialVelocity));
+        rotation.y = airTurnStartAngle + (s32)(t * __fmadds(0.5f * airTurnAcceleration, t, airTurnInitialVelocity));
         return 0;
     }
     if (t <= 60.0f) {
         t -= 35.0f;
-        rotation.y = airTurnStartAngle + (s32)(t * ((0.5f * airTurnFinalAcceleration) * t + airTurnFinalVelocity) + airTurnMidpointAngle);
+        rotation.y = airTurnStartAngle + (s32)__fmadds(t, __fmadds(0.5f * airTurnFinalAcceleration, t, airTurnFinalVelocity), airTurnMidpointAngle);
         return 0;
     }
     return 1;
 }
 
-#pragma pop
 void TBoss1Dragon::reload_difficulty_stats() {
     this->reload_stats_keep_hp_tp(boss1_dragon_base_params[boss1_dragon_base_stat_indices[0]], boss1_dragon_part_hp_stats[boss1_dragon_attack_stat_indices[0]], boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[0]]);
 }
@@ -1586,12 +1573,11 @@ s32 TBoss1Dragon::check_phase_advance() {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 f32 TBoss1Dragon::calc_burrow_speed() {
-    return (4.0f * (f32) this->burrow_run_count) + 4.0f;
+    return __fmadds(4.0f, (f32) this->burrow_run_count, 4.0f);
 }
 
+#pragma fp_contract on
 void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
     Vec position;
     s32 count;
@@ -1605,8 +1591,8 @@ void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
     spawn_particle_effect_with_flags(&position, this->effectResource->particle_ids[0], 0x840);
     TCameraCtrl::set_shake_preset(1);
 }
+#pragma fp_contract reset
 
-#pragma pop
 void TBoss1Dragon::start_rumble() {
     start_pad_rumble_at(&this->position, 0xE0, this);
 }
@@ -1676,8 +1662,6 @@ void TBoss1Dragon::apply_head_fall_attack() {
     reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     f32 factor;
     Vec pos;
@@ -1692,13 +1676,13 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     s0 = sin_table_lookup(this->rotation.y);
     s1 = cos_table_lookup(this->rotation.y);
     VecCopy(&base, &this->position);
-    base.x = -4.0f * s1 + base.x;
+    base.x = __fmadds(-4.0f, s1, base.x);
     base.y = 0.0f;
-    base.z = base.z - (-4.0f) * s0;
+    base.z = __fnmsubs(-4.0f, s0, base.z);
     d = 0.5f * (b + c);
     VecCopy(&pos, &base);
-    pos.x += s0 * d;
-    pos.z += s1 * d;
+    pos.x = __fmadds(s0, d, pos.x);
+    pos.z = __fmadds(s1, d, pos.z);
     spawn_particle_effect_with_flags(&pos, this->effectResource->particle_ids[3], 0x40);
     this->reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
     c = c - a;
@@ -1708,8 +1692,8 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     b = 0.5f * (0.5f * a);
     while (d > c) {
         VecCopy(&pos, &base);
-        pos.x += s0 * d;
-        pos.z += s1 * d;
+        pos.x = __fmadds(s0, d, pos.x);
+        pos.z = __fmadds(s1, d, pos.z);
         switch (TBoss1Dragon::isV2Mode()) {
         case 0:
             TObjEneDD::emit_enemy_effect(this, &pos, &fx, this->attack_history);
@@ -1728,7 +1712,6 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     this->reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
 }
 
-#pragma pop
 void TBoss1Dragon::sweep_head_fall_spheres_early() {
     sweep_body_attack_spheres(10.0f, -60.0f, -140.0f);
 }
@@ -1890,8 +1873,6 @@ void TBoss1Dragon::update_flap_effect() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 u16 TBoss1Dragon::find_player_on_floor() {
     TObjPlayer *p;
     u16 idx;
@@ -1914,7 +1895,6 @@ u16 TBoss1Dragon::find_player_on_floor() {
     return idx;
 }
 
-#pragma pop
 void TBoss1Dragon::init_control_mode() {
     u16 id;
 
@@ -1945,8 +1925,6 @@ void TBoss1Dragon::init_control_mode() {
     this->target_client_id = id;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::hold_captured_player() {
     s32 current_floor;
     s32 player_floor;
@@ -1968,7 +1946,6 @@ void TBoss1Dragon::hold_captured_player() {
     TBoss1Dragon::clearControlOverride();
 }
 
-#pragma pop
 void TBoss1Dragon::release_held_player() {
     s32 pick_next_action;
     u16 client_id;
@@ -2066,20 +2043,17 @@ void TBoss1Dragon::release_held_player() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 f32 TBoss1Dragon::clamp_step_in_radius(f32 dir_x, f32 dir_z, f32 step) {
     Vec v;
-    v.x = dir_x * step + this->position.x;
+    v.x = __fmadds(dir_x, step, this->position.x);
     v.y = 0.0f;
-    v.z = dir_z * step + this->position.z;
+    v.z = __fmadds(dir_z, step, this->position.z);
     if (vec3_dot(&v, &v) > 28900.0f) {
         step = 0.0f;
     }
     return step;
 }
 
-#pragma pop
 s32 TBoss1Dragon::check_attack_ready() {
     u8 ready;
 
@@ -2381,7 +2355,6 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss1Dragon::update_breath_attack_state(u32 reason) {
     Angle3 rotation;
@@ -2419,9 +2392,9 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
         if (enemy_validate_retained_target() != 0) {
             this->enemy_copy_target_destination();
         } else {
-            this->destination.x = (f32) ((115.0f * sin_table_lookup(this->rotation.y)) + this->breath_origin.x);
+            this->destination.x = (f32) __fmadds(115.0f, sin_table_lookup(this->rotation.y), this->breath_origin.x);
             this->destination.y = (f32) this->position.y;
-            this->destination.z = (f32) ((115.0f * cos_table_lookup(this->rotation.y)) + this->breath_origin.z);
+            this->destination.z = (f32) __fmadds(115.0f, cos_table_lookup(this->rotation.y), this->breath_origin.z);
         }
         this->saveTargetDestination();
         return;
@@ -2638,8 +2611,6 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::update_flight_state(u32 reason) {
     Vec *base;
     s32 var;
@@ -2712,7 +2683,7 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
         case 0:
             this->fallVelocity += 1.0f;
             t = this->curve1.sample(this->fallVelocity);
-            this->rotation.y = (s32)((f32)this->airTurnDirection * t + (f32)this->action_angle);
+            this->rotation.y = (s32)__fmadds((f32)this->airTurnDirection, t, (f32)this->action_angle);
             if (this->curve1.check_param_threshold(this->fallVelocity)) {
                 this->fallVelocity = 0.0f;
                 this->stateStep = 1;
@@ -2721,8 +2692,8 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
         case 1:
             this->fallVelocity += 1.0f;
             t = this->curve0.sample(this->fallVelocity);
-            this->position.x = this->destination_direction.x * t + base->x;
-            this->position.z = this->destination_direction.z * t + base->z;
+            this->position.x = __fmadds(this->destination_direction.x, t, base->x);
+            this->position.z = __fmadds(this->destination_direction.z, t, base->z);
             if (this->curve0.check_param_threshold(this->fallVelocity)) {
                 this->stateStep = 2;
             }
@@ -2783,9 +2754,9 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
             if (this->player_controlled != 0) {
                 this->action_angle = (s16)this->rotation.y;
                 VecCopy(tgt, &this->position);
-                tgt->x = 125.0f * sin_table_lookup(this->action_angle) + tgt->x;
+                tgt->x = __fmadds(125.0f, sin_table_lookup(this->action_angle), tgt->x);
                 tgt->y = 0.0f;
-                tgt->z = 125.0f * cos_table_lookup(this->action_angle) + tgt->z;
+                tgt->z = __fmadds(125.0f, cos_table_lookup(this->action_angle), tgt->z);
                 this->stateStep = 2;
                 this->airTurnVelocity = 0;
                 this->rotation.y = this->action_angle;
@@ -2835,15 +2806,15 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
                 new TBoss1DragonEffBullet(&this->sub_tasks, &this->breath_origin, &dest);
                 rotate_vec_xz(&d, &out, 0x1000);
                 VecCopy(&dest, &this->position);
-                dest.x = out.x * dist + dest.x;
+                dest.x = __fmadds(out.x, dist, dest.x);
                 dest.y = boss1_dragon_arena_center.y;
-                dest.z = out.z * dist + dest.z;
+                dest.z = __fmadds(out.z, dist, dest.z);
                 new TBoss1DragonEffBullet(&this->sub_tasks, &this->breath_origin, &dest);
                 rotate_vec_xz(&d, &out, -0x1000);
                 VecCopy(&dest, &this->position);
-                dest.x = out.x * dist + dest.x;
+                dest.x = __fmadds(out.x, dist, dest.x);
                 dest.y = boss1_dragon_arena_center.y;
-                dest.z = out.z * dist + dest.z;
+                dest.z = __fmadds(out.z, dist, dest.z);
                 new TBoss1DragonEffBullet(&this->sub_tasks, &this->breath_origin, &dest);
                 spawn_particle_effect_with_flags(&this->breath_origin, this->effectResource->particle_ids[7], 0x40);
                 this->stateStep = 3;
@@ -2873,9 +2844,7 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
     }
 }
 
-#pragma pop
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
 
@@ -2961,10 +2930,8 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
                     TObjPlayer *player = get_player_by_client_id((u16)((this->action_frames >> 1) % 4));
                     if (((TObjBase *)player)->is_alive()) {
                         VecCopy(&position, &player->position);
-                        position.x += 100.0f *
-                            (this->randomState.next_ratio() - 0.5f);
-                        position.z += 100.0f *
-                            (this->randomState.next_ratio() - 0.5f);
+                        position.x = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, position.x);
+                        position.z = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, position.z);
                         found = 1;
                     }
                 }
@@ -3331,8 +3298,6 @@ void TBoss1Dragon::update_roar_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss1Dragon::update_dive_state(u32 reason) {
     f32 factor;
     Vec pos;
@@ -3373,7 +3338,7 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
         } else {
             q = 50.0f / t;
             this->action_speed = q;
-            c = (2.0f * (q * k - (this->destination_distance - 50.0f))) / k;
+            c = (2.0f * __fmsubs(q, k, this->destination_distance - 50.0f)) / k;
             this->root_height_speed = c / k;
             this->rootHeight = q - c;
         }
@@ -3476,9 +3441,9 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
             r = get_random_scaled();
             sn = sin_table_lookup(r);
             cs = cos_table_lookup(r);
-            pos.x = 20.0f * sn + this->destination.x;
+            pos.x = __fmadds(20.0f, sn, this->destination.x);
             pos.y = this->destination.y;
-            pos.z = 20.0f * cs + this->destination.z;
+            pos.z = __fmadds(20.0f, cs, this->destination.z);
             s = rand_range(2.0f, 0.5f);
             vel.x = sn * s;
             vel.y = rand_range(10.0f, 4.0f);
@@ -3571,8 +3536,8 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
             if (this->fallVelocity > this->rootHeight) {
                 this->fallVelocity = this->rootHeight;
             }
-            this->position.x = (f32) ((this->destination_direction.x * this->fallVelocity) + this->position.x);
-            this->position.z = (f32) ((this->destination_direction.z * this->fallVelocity) + this->position.z);
+            this->position.x = (f32) __fmadds(this->destination_direction.x, this->fallVelocity, this->position.x);
+            this->position.z = (f32) __fmadds(this->destination_direction.z, this->fallVelocity, this->position.z);
             this->apply_trail_attack();
             this->impactAge = (this->impactAge + 1);
             if ((s32) this->impactAge > 10) {
@@ -3642,8 +3607,8 @@ void TBoss1Dragon::update_burrow_outward_run(u32 reason) {
     case ENEMY_STATE_UPDATE:
         this->update_velocity();
         this->rotation.y = approach_angle_limited(this->rotation.y, (boss1_dragon_angle_units_per_radian * atan2_float(this->destination_direction.x, this->destination_direction.z)), 0x600);
-        this->position.x += this->rootHeight * sin_table_lookup(this->rotation.y);
-        this->position.z += this->rootHeight * cos_table_lookup(this->rotation.y);
+        this->position.x = __fmadds(this->rootHeight, sin_table_lookup(this->rotation.y), this->position.x);
+        this->position.z = __fmadds(this->rootHeight, cos_table_lookup(this->rotation.y), this->position.z);
         this->apply_trail_attack();
         this->impactAge += 1;
         if (this->impactAge > 10) {
@@ -3721,7 +3686,7 @@ void TBoss1Dragon::handle_spiral_state(u32 reason) {
             this->action_angle += turn;
             this->position.x = this->action_speed * sin_table_lookup(this->action_angle);
             this->position.z = this->action_speed * cos_table_lookup(this->action_angle);
-            this->action_speed -= 0.001068115234375f * (f32) turn;
+            this->action_speed = __fnmsubs(0.001068115234375f, (f32) turn, this->action_speed);
             if (this->action_speed < 5.0f) {
                 this->stateStep = 2;
             }
@@ -3808,8 +3773,8 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
                 v->x *= this->fallVelocity;
                 v->z *= this->fallVelocity;
                 factor = -11.333333015441895f;
-                this->position.x = v->x * factor + this->position.x;
-                this->position.z = v->z * factor + this->position.z;
+                this->position.x = __fmadds(v->x, factor, this->position.x);
+                this->position.z = __fmadds(v->z, factor, this->position.z);
                 this->height = -170.0f;
                 this->heightOffset = this->defaultHeightOffset + (this->height - this->position.y);
             }
@@ -3896,7 +3861,6 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
     }
 }
 
-#pragma pop
 #pragma push
 #pragma pool_data off
 void TBoss1Dragon::update_death_state(u32 reason) {
@@ -4468,7 +4432,6 @@ void TBoss1Dragon::handle_state(u32 reason) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss1Dragon::handle_walk_state(u32 reason) {
     f32 factor;
@@ -4531,8 +4494,8 @@ void TBoss1Dragon::handle_walk_state(u32 reason) {
         dx = sin_table_lookup(this->rotation.y);
         dz = cos_table_lookup(this->rotation.y);
         factor = 4.0f;
-        this->position.x = dx * factor + this->position.x;
-        this->position.z = dz * factor + this->position.z;
+        this->position.x = __fmadds(dx, factor, this->position.x);
+        this->position.z = __fmadds(dz, factor, this->position.z);
         dx = newton_sqrtf(horizontal_distance_squared(&this->position, home));
         VecCopy(home, &this->position);
         this->fallVelocity = this->fallVelocity + dx;
@@ -4598,7 +4561,6 @@ void TBoss1Dragon::state_circle_flight(u32 reason) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss1Dragon::handle_fall_state(u32 reason) {
     switch (reason) {
@@ -4637,8 +4599,8 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
             this->fallVelocity = 12.0f;
         }
         this->rootHeight = this->rootHeight + this->fallVelocity;
-        this->position.x = this->destination_direction.x * this->fallVelocity + this->position.x;
-        this->position.z = this->destination_direction.z * this->fallVelocity + this->position.z;
+        this->position.x = __fmadds(this->destination_direction.x, this->fallVelocity, this->position.x);
+        this->position.z = __fmadds(this->destination_direction.z, this->fallVelocity, this->position.z);
         this->apply_trail_attack();
         return;
     case ENEMY_STATE_LEAVE:
@@ -4954,8 +4916,6 @@ void TBoss1Dragon::wait_for_players(s32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss1Dragon::is_sphere_visible(Vec *center, f32 radius) {
     Vec delta;
     f32 distance;
@@ -4964,14 +4924,13 @@ s32 TBoss1Dragon::is_sphere_visible(Vec *center, f32 radius) {
     subtract_vector(&delta, &boss1_dragon_reference_pos_vec);
     distance = normalize_vector_xz(&delta);
     if ((distance + radius) < boss1_dragon_visibility_distance) {
-        if (vec3_dot(&delta, &boss1_dragon_forward_reference_vec) >= (distance * (1.0f / newton_sqrtf((f32) ((distance * distance) + (radius * radius)))))) {
+        if (vec3_dot(&delta, &boss1_dragon_forward_reference_vec) >= (distance * (1.0f / newton_sqrtf((f32) __fmadds(distance, distance, radius * radius))))) {
             return 1;
         }
     }
     return 0;
 }
 
-#pragma pop
 s32 TBoss1Dragon::check_parts_visible(TObjCollidable *parts) {
     s32 n;
     s32 i;
@@ -5031,7 +4990,6 @@ void TBoss1Dragon::draw() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss1Dragon::render() {
     s32 view;
@@ -5119,9 +5077,9 @@ void TBoss1Dragon::render() {
                     }
                     if (this->mode == 9) {
                         if (hit == 0) {
-                            probe.x = this->position.x - 25.0f * sin_table_lookup(this->rotation.y);
+                            probe.x = __fnmsubs(25.0f, sin_table_lookup(this->rotation.y), this->position.x);
                             probe.y = 0.0f;
-                            probe.z = this->position.z - 25.0f * cos_table_lookup(this->rotation.y);
+                            probe.z = __fnmsubs(25.0f, cos_table_lookup(this->rotation.y), this->position.z);
                             hit = this->is_sphere_visible(&probe, 20.0f);
                         }
                         if (hit == 0) {

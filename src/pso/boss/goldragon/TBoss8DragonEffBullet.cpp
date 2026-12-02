@@ -17,8 +17,6 @@ const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_stri
 
 void TBoss8DragonEffBullet::render() {}
 
-#pragma push
-#pragma fp_contract on
 void TBoss8DragonEffBullet::run_task() {
     switch (state) {
     case 0: {
@@ -31,9 +29,9 @@ void TBoss8DragonEffBullet::run_task() {
             step = target - (current_distance - step);
             state = 1;
         }
-        position.x += direction.x * step;
-        position.y += direction.y * step;
-        position.z += direction.z * step;
+        position.x = __fmadds(direction.x, step, position.x);
+        position.y = __fmadds(direction.y, step, position.y);
+        position.z = __fmadds(direction.z, step, position.z);
         if (trail == NULL) {
             trail = spawn_continuous_particle_effect_with_flags(&position, particles->trail, 0x40);
         }
@@ -77,7 +75,6 @@ void TBoss8DragonEffBullet::run_task() {
         break;
     }
 }
-#pragma pop
 
 TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
     if (secondary_emitter != NULL) {

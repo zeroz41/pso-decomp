@@ -38,7 +38,6 @@ TObjBoss8PillerCtrl::~TObjBoss8PillerCtrl() {
     }
 }
 
-#pragma fp_contract on
 void TObjBoss8PillerCtrl::run_task() {
     Vec v;
     switch (frame) {
@@ -48,8 +47,8 @@ void TObjBoss8PillerCtrl::run_task() {
     case 15:
         while (step->y != 0xFFFF) {
             VecCopy(&v, &position);
-            v.x = 37.5f * step->y + v.x;
-            v.z = 43.3f * step->x + v.z;
+            v.x = __fmadds(37.5f, step->y, v.x);
+            v.z = __fmadds(43.3f, step->x, v.z);
             if (step->y & 1) {
                 v.z += -21.65f;
             }

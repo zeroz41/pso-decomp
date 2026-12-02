@@ -167,7 +167,6 @@ TObjBoss1Crater *TObjBoss1Crater::create(TObject *parent, Vec *pos) {
     return new TObjBoss1Crater(parent, dragon, pos);
 }
 
-#pragma push
 #pragma fp_contract on
 f32 calc_nearest_crater_distance(Vec *position) {
     f32 best;
@@ -194,7 +193,7 @@ f32 calc_nearest_crater_distance(Vec *position) {
     }
     return newton_sqrtf(best);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjBoss1Crater::free_resources() {  }
 

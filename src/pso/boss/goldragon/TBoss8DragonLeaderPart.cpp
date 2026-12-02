@@ -167,8 +167,6 @@ s32 TBoss8Dragon::is_closest_part() {
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss8Dragon::push_apart_from_parts() {
     Vec v;
     f32 d;
@@ -186,8 +184,8 @@ s32 TBoss8Dragon::push_apart_from_parts() {
                 v.z = part->position.z - this->position.z;
                 d = normalize_vector_xz(&v) - 120.0f;
                 if (!(d >= 0.0f)) {
-                    this->position.x = v.x * d + this->position.x;
-                    this->position.z = v.z * d + this->position.z;
+                    this->position.x = __fmadds(v.x, d, this->position.x);
+                    this->position.z = __fmadds(v.z, d, this->position.z);
                     return 1;
                 }
             }
@@ -195,7 +193,6 @@ s32 TBoss8Dragon::push_apart_from_parts() {
     }
     return 0;
 }
-#pragma pop
 
 s32 TBoss8Dragon::is_near_other_part() {
     Vec v;
