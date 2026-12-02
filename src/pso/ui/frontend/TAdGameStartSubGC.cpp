@@ -61,7 +61,6 @@ void TAdGameStartSubGC::run_task() {
 #pragma fp_contract reset
 
 TAdGameStartSubGC::~TAdGameStartSubGC() {}
-#pragma fp_contract on
 TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *layout) : TObject(parent) {
     s32 color;
     m_name = game_start_sub_class_name[0];
@@ -74,17 +73,16 @@ TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *lay
     m_scale_y = 3.0f;
     m_alpha = 0xFF;
     game_start_player_instance = get_multiplay_texture_list();
-    m_rest.x0 = 64.0f * (f32)m_cell + m_origin.x;
+    m_rest.x0 = __fmadds(64.0f, (f32)m_cell, m_origin.x);
     m_rest.y0 = m_origin.y;
-    m_rest.x1 = 64.0f * (m_cell + 1) + m_origin.x;
+    m_rest.x1 = __fmadds(64.0f, m_cell + 1, m_origin.x);
     m_rest.y1 = 128.0f + m_origin.y;
-    m_center_x = 0.5f * (m_rest.x1 - m_rest.x0) + m_rest.x0;
-    m_center_y = 0.5f * (m_rest.y1 - m_rest.y0) + m_rest.y0;
+    m_center_x = __fmadds(0.5f, m_rest.x1 - m_rest.x0, m_rest.x0);
+    m_center_y = __fmadds(0.5f, m_rest.y1 - m_rest.y0, m_rest.y0);
     m_quad.u0 = 64.0f * (f32)m_cell / 512.0f;
     m_quad.v0 = 0.0f;
-    m_quad.u1 = (64.0f * (m_cell + 1) - 1.0f) / 512.0f;
+    m_quad.u1 = __fmsubs(64.0f, m_cell + 1, 1.0f) / 512.0f;
     m_quad.v1 = 0.25f;
 }
-#pragma fp_contract reset
 
 const char *game_start_sub_class_name[2] = {TAdGameStartSubGC_class_name_string, 0};

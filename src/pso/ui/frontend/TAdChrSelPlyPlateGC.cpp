@@ -657,7 +657,6 @@ void TAdChrSelPlyPlateGC::init_slot_position(const NJS_POINT2 *position, s32 row
     cursor_alpha[row][column] = 0;
 }
 
-#pragma fp_contract on
 void TAdChrSelPlyPlateGC::select_slot_at_cursor() {
     u32 cell[2];
     f32 top;
@@ -680,7 +679,7 @@ void TAdChrSelPlyPlateGC::select_slot_at_cursor() {
     top = multi_ply_chr_select_active_player * multi_ply_chr_select_tag_size[1];
     quad[multi_ply_chr_select_active_player + 4][0].v0 = top / 256.0f;
     quad[multi_ply_chr_select_active_player + 4][0].u1 = multi_ply_chr_select_tag_size[0] / 256.0f;
-    bottom = multi_ply_chr_select_active_player * multi_ply_chr_select_tag_size[1] + multi_ply_chr_select_tag_size[1];
+    bottom = __fmadds(multi_ply_chr_select_active_player, multi_ply_chr_select_tag_size[1], multi_ply_chr_select_tag_size[1]);
     quad[multi_ply_chr_select_active_player + 4][0].v1 = bottom / 256.0f;
     cursor_alpha[sel[multi_ply_chr_select_active_player][cursor_col]][cursor_col] = 0;
     add_selected_slot();
@@ -689,7 +688,6 @@ void TAdChrSelPlyPlateGC::select_slot_at_cursor() {
     cursor_col = cell[1] - 1;
     sel[multi_ply_chr_select_active_player][cursor_col] = cell[0] - 1;
 }
-#pragma fp_contract reset
 
 void TAdChrSelPlyPlateGC::start_selected_slot_anim() {
     NJS_POINT2 pos;

@@ -46,7 +46,6 @@ void free_global_object() {
     }
 }
 
-#pragma fp_contract on
 TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 slot, u32 player_no)
     : TObject(parent) {
     m_name = TAdMultiPlayerNoGC::name;
@@ -73,9 +72,8 @@ TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 sl
     quad[4] = 0.0f;
     quad[5] = 22.0f * this->player_no / 128.0f;
     quad[6] = 1.0f;
-    quad[7] = (22.0f * this->player_no + 22.0f) / 128.0f;
+    quad[7] = __fmadds(22.0f, this->player_no, 22.0f) / 128.0f;
 }
-#pragma fp_contract reset
 
 TAdMultiPlayerNoGC::~TAdMultiPlayerNoGC() {}
 

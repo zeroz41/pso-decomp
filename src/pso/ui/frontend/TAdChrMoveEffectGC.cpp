@@ -120,7 +120,6 @@ void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest,
 }
 #pragma pop
 
-#pragma fp_contract on
 void TAdChrMoveEffectGC::run_task() {
     s32 i;
     f32 dx;
@@ -145,8 +144,8 @@ void TAdChrMoveEffectGC::run_task() {
             if (this->entries[i].frame < 30) {
                 dx = (this->entries[i].end.x - this->entries[i].start.x) / 14.4f;
                 dy = (this->entries[i].end.y - this->entries[i].start.y) / 14.4f;
-                vx = -dx / 30.0f * (f32)this->entries[i].frame + dx;
-                vy = -dy / 30.0f * (f32)this->entries[i].frame + dy;
+                vx = __fmadds(-dx / 30.0f, (f32)this->entries[i].frame, dx);
+                vy = __fmadds(-dy / 30.0f, (f32)this->entries[i].frame, dy);
                 if (this->entries[i].frame == 0) {
                     copy_vec2((&this->entries[i].current), &this->entries[i].start);
                     copy4(&this->entries[i].current_color, &this->entries[i].start_color);
@@ -173,7 +172,6 @@ void TAdChrMoveEffectGC::run_task() {
         }
     }
 }
-#pragma fp_contract reset
 
 TAdChrMoveEffectGC::~TAdChrMoveEffectGC() {
     if (chr_move_effect_instance != NULL) {
