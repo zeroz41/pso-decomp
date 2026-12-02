@@ -207,7 +207,7 @@ void init_capture_texture(s32 wide) {
         width = 640;
         height = 480;
     }
-    input.set_render_rect(NULL, format, width, height);
+    set_render_rect(&input, NULL, format, width, height);
     set_texture_name(shared_capture_texture_list.textures, &input, 0x2EE0, 0x08800000);
     load_texture_list(&shared_capture_texture_list);
 }
@@ -391,7 +391,7 @@ int is_shadow_pass_requested() { return shadow_pass_requested; }
 
 void init_shadow_map_texture() {
     GinjaTextureInput input;
-    input.set_render_rect(NULL, GX_TF_IA4, 256, 256);
+    set_render_rect(&input, NULL, GX_TF_IA4, 256, 256);
     set_texture_name(shadow_map_texture_list.textures, &input, 0x2EE1, 0x08800000);
     load_texture_list(&shadow_map_texture_list);
     shadow_pass_requested = 0;

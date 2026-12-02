@@ -107,7 +107,7 @@ void TChCrLoadAfsTextureReq::update_loading() {
         return;
     }
     for (i = 0; i < count; i++) {
-        texture_inputs[i].set_render_rect(buffers[i], 0, 0, 0);
+        set_render_rect(&texture_inputs[i], buffers[i], 0, 0, 0);
         set_texture_name(&textures->textures[i], &texture_inputs[i], 0, 0x40000000);
     }
     if (load_texture_list(textures) != -1) {

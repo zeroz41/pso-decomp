@@ -531,7 +531,7 @@ void load_menu_font(void) {
     menu_font_glyph_data = load_disc_file("S18all04.fon");
     release_menu_font();
     for (i = 0; i < 2; i++) {
-        menu_font_render_rects[i].set_render_rect(NULL, 0x208, 256, 256);
+        set_render_rect(&menu_font_render_rects[i], NULL, 0x208, 256, 256);
         set_texture_name(menu_font_texnames + i, menu_font_render_rects + i, i + 0xDCF28, 0x08800000);
     }
     load_texture_list(menu_font_texture_list);

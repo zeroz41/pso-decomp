@@ -4,11 +4,11 @@
 #include <ginja/GinjaTextureInput.h>
 #include <ginja/RenderSbssGlobals.h>
 
-void GinjaTextureInput::set_render_rect(void *pixels, s32 input_format, s32 input_width, s32 input_height) {
-    data = pixels;
-    width = input_width;
-    height = input_height;
-    format = input_format;
+void set_render_rect(GinjaTextureInput *input, void *pixels, s32 format, s32 width, s32 height) {
+    input->data = pixels;
+    input->width = width;
+    input->height = height;
+    input->format = format;
 }
 
 #pragma push

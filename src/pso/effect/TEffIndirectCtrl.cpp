@@ -361,7 +361,7 @@ TEffIndirectCtrl::TEffIndirectCtrl(s32 kind, TObject *parent) : TObject(parent) 
     global_index += k * 1000;
     texture_list->textures = &texture_entry;
     texture_list->nbTexture = 1;
-    texture_info->set_render_rect(NULL, 1, 64, 64);
+    set_render_rect(texture_info, NULL, 1, 64, 64);
     set_texture_name(&texture_entry, texture_info, global_index, 0x8800000);
     load_texture_list(texture_list);
     pixels = (u8 *)texture_list->textures->texture->surface->header.pixels;
