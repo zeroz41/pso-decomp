@@ -1,16 +1,16 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjMapObject.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 

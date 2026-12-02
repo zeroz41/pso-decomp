@@ -3,7 +3,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/object/base/EntityId.h"
 
 s32 check_player_door_proximity(TObjDoor *door, s32 expect_clear, f32 radius) {

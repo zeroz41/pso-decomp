@@ -14,7 +14,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/ui/city/TShopItemListWindow.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off

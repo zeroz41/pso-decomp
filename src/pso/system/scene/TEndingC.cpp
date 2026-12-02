@@ -6,14 +6,14 @@
 #include "pso/system/scene/TEndingC.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/NinjaTypes.h"
 
 #include "pso/system/scene/TEnding.h"
 #include "pso/system/scene/TEndingPic.h"
 #include "pso/system/scene/TEndingAB.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/player/PrsTextureLoad.h"
 

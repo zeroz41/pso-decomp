@@ -1,4 +1,4 @@
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "types.h"
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"
@@ -40,7 +40,7 @@ void TTextureWave::init_image_buffer(u8 *image, u8 *displacement_map) {
     this->output = (GvrTexture *)alloc((this->height * (this->width * 2)) + 32);
     this->texture_list->textures = &this->texture_name;
     this->texture_list->nbTexture = 1;
-    this->texture_input.set_render_rect(this->output->texels, 5, (int)this->width, (int)this->height);
+    set_render_rect(&this->texture_input, this->output->texels, 5, (int)this->width, (int)this->height);
     set_texture_name(&this->texture_name, &this->texture_input, this->texture_id, 0x40800000);
     psoLoadTexture(this->texture_list);
 }

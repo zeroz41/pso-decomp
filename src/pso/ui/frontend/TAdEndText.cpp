@@ -1,5 +1,5 @@
 #include "pso/ui/frontend/TAdEndText.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/render/render_util.h"
 #include "pso/render/GinjaTexture.h"
@@ -11,7 +11,7 @@
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/EndingSequence.h"
 #include "pso/system/scene/TEnding.h"
 

@@ -1,6 +1,6 @@
 #ifndef PSO_PLAYER_TPLAYERFOOTSTAMP_H
 #define PSO_PLAYER_TPLAYERFOOTSTAMP_H
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/system/task/TObject.h"
 #include "types.h"
 #include <dolphin/mtx.h>

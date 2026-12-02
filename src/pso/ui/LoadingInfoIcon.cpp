@@ -1,17 +1,17 @@
 #include "pso/system/memory.h"
-#include "pso/render/ProjectedColorDraw.h"
+#include <ginja/ProjectedColorDraw.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/UISprite.h"
-#include "pso/render/GvmTextureArchive.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GvmTextureArchive.h>
+#include <ginja/GinjaMaterialState.h>
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/system/prs.h"
 #include "pso/render/render_util.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/TextureState.h>
+#include <ginja/ProjectedStripDraw.h>
 
 #include "pso/network/TLobby.h"
 #include "pso/system/NinjaTypes.h"
@@ -19,16 +19,16 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/render/psoLoadTexture.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 #include "fused.h"
 
 

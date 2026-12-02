@@ -9,7 +9,7 @@
 #include "pso/player/PlayerAttackController.h"
 #include "pso/weapon/TItemWeaponSRankPunch.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"

@@ -8,17 +8,17 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjBase.h"
 
 // The model node of each of the three parts in the dubchik's model.

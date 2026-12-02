@@ -10,7 +10,7 @@
 #include "pso/ui/frontend/TAdLoadQuestPrtTxtGC.h"
 #include "pso/ui/frontend/TAdLdQuestPrtGC.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

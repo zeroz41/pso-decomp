@@ -9,19 +9,19 @@
 #include "pso/boss/olgaflow/TBoss6Tube.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include <stdlib.h>
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "fused.h"
 
 const char *boss06_tube_dat_model_names[4] = { "boss06_light01.gj", "boss06_light02.gj", "boss06_tube01.gj", NULL };

@@ -2,14 +2,14 @@
 #include "pso/system/scene/TEndingC.h"
 #include "types.h"
 #include "clib/fp_convert.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/system/main_loop.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/scene/TEnding.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"

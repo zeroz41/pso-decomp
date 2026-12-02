@@ -1,4 +1,4 @@
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/ResourceFile.h"
@@ -7,12 +7,12 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/map/MapCollisionSetup.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/BmlResourceLoad.h"
-#include "pso/render/TextureState.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/TextureState.h>
+#include <ginja/MatrixStack.h>
 #include "pso/network/TLobby.h"
 #include "pso/system/scene/TSceneSora.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -21,11 +21,11 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorArea.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 

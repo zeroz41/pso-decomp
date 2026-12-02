@@ -5,16 +5,16 @@
 #include "pso/item/TItem.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/system/memory.h"
 
 #include "pso/item/TItemLoad.h"
 #include "pso/item/EquippedItemDrawQueue.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 

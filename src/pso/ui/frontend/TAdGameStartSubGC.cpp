@@ -3,13 +3,13 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/system/vector.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/ScreenQuadDraw.h>
 #include "fused.h"
 
 __declspec(section ".rodata") extern const char TAdGameStartSubGC_class_name_string[] = "TAdGameStartSubGC";

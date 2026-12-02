@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/vector.h"
@@ -20,12 +20,12 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/window/DeferredPackets.h"

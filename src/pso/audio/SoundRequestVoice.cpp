@@ -8,7 +8,7 @@
 #include "pso/audio/SoundRequestVoice.h"
 #include "pso/network/GuildCardRecord.h"
 #include "pso/network/TLobby.h"
-#include "musyx/musyx.h"
+#include <musyx/musyx.h>
 #include "pso/network/GbaJoybootState.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/audio/SoundControlState.h"
@@ -16,7 +16,7 @@
 #include "dolphin/mtx.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/network/client_id.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -26,7 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <dolphin/os/OSInterrupt.h>
 #include "pso/audio/SoundPlayback.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 

@@ -3,11 +3,11 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowDD_WS_ScrollBar.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "types.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowDD_WS_String.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/TWindowDD_WordSelect.h"

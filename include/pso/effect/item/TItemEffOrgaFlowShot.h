@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/item/TItemAttackColBase.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 
 // The spawn parameters TItemWeaponDarkMeteor::emit_marker_effects fills after
 // reset_defaults and hands to create.

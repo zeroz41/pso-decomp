@@ -19,14 +19,14 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 static const f32 actor_light_one[1] = {1.0f};

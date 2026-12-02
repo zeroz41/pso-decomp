@@ -4,7 +4,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static char no_rank_title[4] = "";
 

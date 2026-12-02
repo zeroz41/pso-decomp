@@ -6,7 +6,7 @@
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The particles the lightning technique charge spawns every 10 frames.
 u32 lightning_charge_particle_ids[3] = {160, 161, 163};

@@ -13,16 +13,16 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/map/CsnQuery.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
+#include "AngleUnits.h"
 #include "pso/network/client_id.h"
 #include "pso/npc/TargetPlayerLookup.h"
 

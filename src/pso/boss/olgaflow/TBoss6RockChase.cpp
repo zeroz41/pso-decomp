@@ -3,9 +3,9 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "types.h"
 #include "pso/boss/olgaflow/TBoss6RockChase.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/system/BmlResource.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/object/base/TObjMotion.h"
@@ -19,13 +19,13 @@
 
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/enemy/BattleParamTables.h"
 
 __declspec(section ".rodata") char TBoss6RockChase::class_name_string[] = "TBoss6RockChase";

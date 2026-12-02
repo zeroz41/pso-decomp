@@ -9,7 +9,7 @@
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Accessors of the NPC partner, its player view and counters, defined here and compiled only by TNpcPlayer.cpp,
 // which includes this after TNpcPlayer::ensure_rock_singleton.

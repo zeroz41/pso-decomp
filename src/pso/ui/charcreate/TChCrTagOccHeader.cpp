@@ -5,7 +5,7 @@
 #include "pso/ui/charcreate/TChCrTag.h"
 #include "pso/ui/charcreate/TChCrTagOccHeader.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
 
 const char *chcr_tag_occ_header_class_name = "TChCrTagOccHeader";

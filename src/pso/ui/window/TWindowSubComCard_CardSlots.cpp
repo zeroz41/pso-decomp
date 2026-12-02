@@ -23,7 +23,7 @@
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TWindowGetComCard.h"
 #include "pso/player/TPlyCharData.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 void TWindowSubComCard::set_card_text(s32 index, const char *text) {

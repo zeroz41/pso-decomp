@@ -1,26 +1,26 @@
 #pragma defer_codegen on
 
 #include "pso/system/task/TObject.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/TDeadSpot.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/TextureState.h>
 #include "pso/system/vector.h"
 #include "types.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include <stddef.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/CsnGroundQuery.h"
-#include "pso/math/QuaternionBlend.h"
+#include <ginja/QuaternionBlend.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/render/model_render_state.h"

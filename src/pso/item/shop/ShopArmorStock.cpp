@@ -10,7 +10,7 @@
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 #pragma inline_depth(1)

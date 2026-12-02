@@ -5,7 +5,7 @@
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/render/render_util.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PrsTextureLoad.h"

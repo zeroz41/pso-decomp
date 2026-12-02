@@ -7,7 +7,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include "pso/system/ControllerInput.h"
@@ -15,8 +15,8 @@
 #include "pso/ui/frontend/TAdGameStartGC.h"
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 NJS_TEXLIST *multiplay_texture_f512_handle;
 

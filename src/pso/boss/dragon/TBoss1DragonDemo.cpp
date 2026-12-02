@@ -7,7 +7,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/CameraHelpers.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

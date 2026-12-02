@@ -4,11 +4,11 @@
 
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/TextureState.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PhotonBlastResults.h"
 
 #pragma readonly_strings on

@@ -3,9 +3,9 @@
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/window/WindowTextDraw.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 

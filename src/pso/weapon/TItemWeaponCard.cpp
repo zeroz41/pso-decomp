@@ -8,12 +8,12 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/item/TItem.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -24,9 +24,9 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 struct VecWords { s32 a; s32 b; s32 c; };
 

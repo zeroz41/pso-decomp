@@ -18,7 +18,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 PhotonBlastGauge::get_target_count() {
     if ((target_count < 0) || (target_count > 10)) {

@@ -16,17 +16,17 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/GinjaModel.h>
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/task/TObject.h"
 #include "pso/object/warp/TObjWarpBase.h"
 #include <dolphin/base/PPCArch.h>
@@ -36,7 +36,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *bm_obj_warp_jung_model_names[3] = { "fe_obj_warp_dodai.gj", "fe_obj_warp_jogo_light.gj", NULL };
 __declspec(section ".data") const char *bm_obj_warp_jung_motion_names[2] = { "fe_obj_warp_jogo_light.njm", NULL };

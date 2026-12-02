@@ -1,7 +1,7 @@
 #include "types.h"
-#include "pso/math/BinomialCoefficient.h"
+#include <ginja/BinomialCoefficient.h>
 #include "pso/system/vector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/effect/TDuelEffectString.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/math/CurvePathPoint.h"

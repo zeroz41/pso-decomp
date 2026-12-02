@@ -5,8 +5,8 @@
 #include "pso/ui/frontend/TAdGameStartGC.h"
 #include "pso/system/byteswap.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/ModelDrawContext.h>
+#include <ginja/GinjaMaterialState.h>
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/render/GinjaTexture.h"
@@ -23,8 +23,8 @@
 #include "pso/ui/frontend/TAdGameStartBackGC.h"
 #include "pso/ui/frontend/TAdGameStartLineGC.h"
 #include "pso/ui/frontend/TAdGameStartShineGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/ScreenQuadDraw.h>
+#include "ArrayCount.h"
 
 extern const char *ad_game_start_name_ptr[2];
 

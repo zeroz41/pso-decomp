@@ -2,7 +2,7 @@
 #define PSO_UI_KEYBOARD_SYSTEMBOOTINITINTERNAL_H
 
 #include "types.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 
 
 void init_adx_audio_system(void);

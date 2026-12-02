@@ -1,17 +1,17 @@
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/weapon/TItemWeaponSRankCard.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include <stddef.h>
 #include "pso/item/TItem.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponSRankCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     NJS_ARGB color;

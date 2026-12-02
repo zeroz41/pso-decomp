@@ -33,7 +33,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Online quest download state, read by TQuestListOnline (THunterGuildSeqOnlineTask.cpp).
 OnlineQuestDownloadState quest_list_online_dat_download_state;

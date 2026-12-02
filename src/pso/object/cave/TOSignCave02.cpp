@@ -3,14 +3,14 @@
 #include <stdlib.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/cave/TOSignCave02.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 const char *bm_fs_obj_dokanban02_model_names[] = {"fs_obj_dokanban02.gj", NULL};
 const char *bm_fs_obj_dokanban02_motion_names[] = {NULL};

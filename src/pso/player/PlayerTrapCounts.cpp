@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/player/PlayerTrapCounts.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 PlayerSonarStock::consume(s32 amount) {
     count -= amount;

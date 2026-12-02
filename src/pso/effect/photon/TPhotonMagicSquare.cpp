@@ -2,20 +2,20 @@
 #include "pso/effect/photon/TPhotonMagicSquare.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
 #include "pso/system/BmlResource.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 #pragma readonly_strings on
 

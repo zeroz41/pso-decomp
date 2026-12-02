@@ -2,29 +2,29 @@
 #include "pso/system/memory.h"
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/weapon/TItemWeaponSBerillsHands.h"
 #include "pso/effect/TIndirectEffectDrawTask.h"
 #include "pso/render/render_util.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/render/GinjaTextureMatrices.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/MaterialAlphaCompare.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/GinjaTextureMatrices.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MaterialAlphaCompare.h>
+#include <ginja/MatrixStack.h>
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/TEffIndirectSampler.h"
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXGeometry.h>
 #undef PSO_SDK_COMPACT_MATH
 #include <dolphin/mtx.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Defined at the end of the file, where the original places it after the unit's other functions.
 static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx);

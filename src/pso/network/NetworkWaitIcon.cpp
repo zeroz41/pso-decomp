@@ -2,16 +2,16 @@
 #include "types.h"
 #include "pso/network/NetworkWaitIcon.h"
 #include "pso/ui/chat/SymbolChatPayload.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/AngleLookup.h>
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 s32 network_wait_icon_frame;
 

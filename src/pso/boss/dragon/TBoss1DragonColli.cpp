@@ -13,7 +13,7 @@
 
 #include "pso/boss/dragon/TBoss1DragonColli.h"
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 #include "types.h"
 
@@ -31,12 +31,12 @@ const char *TBoss1DragonColli::name = "TBoss1DragonColli";
 #include "pso/boss/dragon/TBoss1DragonDemo.h"
 
 #include "pso/network/TLobby.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma inline_depth(1)
 

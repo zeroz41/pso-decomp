@@ -1,4 +1,4 @@
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"

@@ -21,11 +21,11 @@
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

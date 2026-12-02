@@ -5,8 +5,8 @@
 #include "pso/object/TDeadSpotEmitter.h"
 #include "pso/object/TDeadSpotGroundEmitter.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/AngleLookup.h>
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/particle/TParticleCtrl.h"

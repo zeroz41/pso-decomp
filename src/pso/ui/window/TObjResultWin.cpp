@@ -18,7 +18,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #pragma defer_codegen off
 #pragma inline_depth(1)
 #pragma auto_inline off

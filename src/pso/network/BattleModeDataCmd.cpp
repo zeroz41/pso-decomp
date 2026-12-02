@@ -6,7 +6,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/PlayerBattleScore.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void DamageStatSlot::reset() {
     set_total(0.0f);

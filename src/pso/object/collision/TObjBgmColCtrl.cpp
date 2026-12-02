@@ -19,7 +19,7 @@
 #include "pso/quest/TQuestBgmCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma defer_codegen on

@@ -1,6 +1,6 @@
 #include "types.h"
-#include "pso/audio/AdxUiBridge.h"
-#include "pso/render/gjSystem.h"
+#include <cri/adx/AdxUiBridge.h>
+#include <ginja/gjSystem.h>
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlloc.h>
@@ -32,7 +32,7 @@
 #include "pso/boss/derolle/DisplayCopyFilter.h"
 #include "pso/item/TItemReverseTech.h"
 #include "pso/map/TSetManager.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/PlayerLevelTable.h"
@@ -66,10 +66,10 @@
 #include "pso/ui/font/TNECFontEORFunction.h"
 #include "pso/system/MainFrame.h"
 #include "pso/ui/frontend/OpeningMovie.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/GslArchiveStubs.h"

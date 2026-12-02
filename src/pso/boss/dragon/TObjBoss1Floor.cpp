@@ -1,12 +1,12 @@
 #include "types.h"
 #include "pso/boss/dragon/TObjBoss1Floor.h"
 #include "pso/boss/dragon/TObjBoss1Crater.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/boss/dragon/TObjBoss1Rock.h"
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/network/TLobby.h"
@@ -15,23 +15,23 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/scene/TScene.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/dragon/TObjBoss1MokoHill_Solo.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill_SoloM.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/BmlResource.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 

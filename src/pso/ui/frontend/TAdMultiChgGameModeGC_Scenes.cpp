@@ -14,7 +14,7 @@
 #include "pso/system/main_loop.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/network/TLobby.h"
@@ -22,7 +22,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
 #include "pso/system/AsyncFileRead.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/ui/window/TWindowMessageLog.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
@@ -73,13 +73,13 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/TTitleScene.h"
 #include "pso/map/area/AreaScene.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TAdMultiPlayerNoGC.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // The mode the scene machine shows (create_mode_scene picks the scene object by it) and the one

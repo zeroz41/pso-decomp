@@ -11,13 +11,13 @@
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/map/CsnQuery.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 

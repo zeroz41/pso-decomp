@@ -4,7 +4,7 @@
 #include "pso/boss/galgryphon/TBoss5GryphonLightningEff.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/technique/TTecZondeEff.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
 #include "types.h"
@@ -18,7 +18,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 
 extern "C" {
 const char *gryphon_lightning_eff_name = "TBoss5GryphonLightningEff";

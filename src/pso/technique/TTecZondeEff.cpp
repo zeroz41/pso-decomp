@@ -1,8 +1,8 @@
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/technique/TTecZondeEff.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/render/MaterialColorFade.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
@@ -10,7 +10,7 @@
 #include "pso/map/FloorArea.h"
 
 #include "types.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/effect/TEffect.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -20,7 +20,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/technique/TechniqueRingwaveList.h"
 
 

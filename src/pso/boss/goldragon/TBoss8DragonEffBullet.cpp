@@ -1,7 +1,7 @@
 #include "pso/boss/goldragon/TBoss8DragonEffBullet.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/TObjControl.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"

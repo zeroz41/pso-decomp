@@ -1,9 +1,9 @@
 #include "pso/player/TEquippedWeaponDrawTask.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/object/TActorLight.h"
 #include "pso/item/item_pmt.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 #include <string.h>
@@ -36,7 +36,7 @@ struct NJS_OBJECT;
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/effect/item/TItemEffEquip.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/camera/TCameraCtrl.h"
 #include <stdlib.h>
 
@@ -50,20 +50,20 @@ struct NJS_OBJECT;
 #include "pso/system/data/FlagWord.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/CapturedTargetList.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/render_util.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/item/ItemCreateFunction.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/weapon/shoot/TItemShoot.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/render/GinjaTextureMatrices.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/GinjaTextureMatrices.h>
+#include <ginja/GinjaDrawUtil.h>
 #include "fused.h"
 
 

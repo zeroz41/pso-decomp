@@ -1,12 +1,12 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/render/render_util.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ModelDrawContext.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/boss/TObjBoss7TunnelNode.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
 #include "pso/effect/particle/TParticle.h"

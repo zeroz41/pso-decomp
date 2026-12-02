@@ -40,7 +40,7 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/network/LobbyName.h"
 #include "pso/ui/city/THunterGuildWarning.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static const char challenge_label_N[] = "N";
 static const char challenge_label_C[] = "C";

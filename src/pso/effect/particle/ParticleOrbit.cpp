@@ -4,12 +4,12 @@
 #include "pso/effect/sprite/TQuadSprite.h"
 #include "pso/effect/particle/ParticleOrbit.h"
 #include "pso/render/render_util.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -31,14 +31,14 @@
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 TParticle *create_orbit_particle(ParticleParam *entry, Vec *position, Angle3 *direction,

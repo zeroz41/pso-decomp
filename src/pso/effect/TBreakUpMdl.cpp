@@ -1,33 +1,33 @@
 #pragma defer_codegen on
 
-#include "pso/animation/MotionContext.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MotionContext.h>
+#include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
 #include "types.h"
 #include <stdlib.h>
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
-#include "pso/render/GinjaView.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/GinjaView.h>
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/system/memory.h"
 #include "pso/enemy/bringer/TObjEneDf2Bringer.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/render/model_render_state.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/system/NinjaTypes.h"
 
 static const BreakUpParamRow breakup_default_param_row = { 12, 0.07f, 1.5f, 0.9f, 0.12f, 0.5f, 0.5f };

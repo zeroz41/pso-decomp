@@ -11,19 +11,19 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/switch/TSwitch.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/collision/TObjInfoCol.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/NinjaUtil.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include "ArrayCount.h"
 
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no

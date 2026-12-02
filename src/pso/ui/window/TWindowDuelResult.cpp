@@ -20,7 +20,7 @@
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma readonly_strings on

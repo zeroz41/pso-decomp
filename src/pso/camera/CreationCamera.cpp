@@ -1,7 +1,7 @@
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/camera/CreationCamera.h"
 #include "pso/camera/CameraViewParams.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/charcreate/CreationInput.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterCreationModels.h"
@@ -11,7 +11,7 @@
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "fused.h"
 
 static char active_challenge_title[12];

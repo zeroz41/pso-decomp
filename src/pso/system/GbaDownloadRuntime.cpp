@@ -16,7 +16,7 @@
 #include "pso/ui/Language.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/memory.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 u8 *gba_download_data_buffer;
 TDLGraph *gba_download_graph;

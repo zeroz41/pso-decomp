@@ -1,27 +1,27 @@
 #include "pso/system/memory.h"
-#include "pso/render/GvmTextureArchive.h"
-#include "pso/audio/Adxf.h"
+#include <ginja/GvmTextureArchive.h>
+#include <cri/adx/Adxf.h>
 #include "pso/system/ResourceFile.h"
 #include "pso/ui/MenuText.h"
 #include "types.h"
 #include "pso/render/Draw2D.h"
 #include "pso/system/prs.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/data/pso_date.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/render/render_util.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 
 #include "pso/system/main_loop.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
-#include "pso/system/DiscDirectory.h"
+#include <ginja/TextureState.h>
+#include <ginja/DiscDirectory.h>
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -47,8 +47,8 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/scene/OfflineGameScene.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 const char *empty_string = "";
 

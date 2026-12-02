@@ -3,18 +3,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/render/psoLoadTexture.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 const char *fs_obj_o_vs2door01l_model_names[] = {"fs_obj_o_vs2door01l.gj", NULL};
 const char *fs_obj_o_vs2door01l_motion_names[] = {NULL};

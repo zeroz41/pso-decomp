@@ -47,7 +47,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/MenuText.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/TObjLuker.h"
 #include "pso/object/warp/TObjWarpJung.h"
 #include "pso/ui/frontend/TAdChrSelASlotGC.h"
@@ -56,7 +56,7 @@
 #include "pso/technique/TTecLuker.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/render/render_util.h"
@@ -65,18 +65,18 @@
 #include <dolphin/base/PPCArch.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/GinjaMaterial.h>
 
 #include "pso/object/base/TObjChara.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/object/warp/ForestWarpResources.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/ControllerInputState.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/byteswap.h"
@@ -93,7 +93,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The original TU was built with deferred codegen: functions below are in reverse
 // address order, and the pool (three {3, 2} initializers, then the float literals

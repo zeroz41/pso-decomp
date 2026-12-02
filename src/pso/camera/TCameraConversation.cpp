@@ -7,18 +7,18 @@
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/TCameraFollow.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/render/render_util.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
 
 const NpcCameraDestination fixed_npc_camera_destination_table[20] = {
     {-158.0f, 15.0f, 269.0f, -165.0f, 19.0f, 287.0f},

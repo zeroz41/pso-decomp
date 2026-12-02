@@ -5,18 +5,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/item/TItemEquipBase.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const char *TItemEffNeedleBase::class_name = "TItemEffNeedleBase";

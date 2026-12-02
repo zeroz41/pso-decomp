@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "pso/render/Draw2D.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include <stddef.h>
 
 // The screen a view projects onto and the size of its viewport in pixels.

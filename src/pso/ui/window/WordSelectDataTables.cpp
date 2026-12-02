@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/ui/window/TWindowDD.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma pool_data off
 

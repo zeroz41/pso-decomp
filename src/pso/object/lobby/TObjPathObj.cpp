@@ -4,18 +4,18 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/animation/MotionContext.h"
+#include <ginja/MotionContext.h>
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/object/lobby/LobbyPigeonPath.h"
 
 #include "types.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/lobby/TObjPathObj.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -24,17 +24,17 @@
 #include "pso/object/TObjJungleBird.h"
 #include "pso/object/TObjJungleKamome.h"
 #include "pso/object/TObjLobbyPigeon.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/DebugFont.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include <stdlib.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // Resource descriptors of the path-following objects: seabed dolphin, jungle ebi, jungle bird,
@@ -109,13 +109,13 @@ extern const f64 path_angle_units_per_radian[1] = {RADIANS_TO_ANGLE};
 
 
 #include "pso/map/CsnGroundQuery.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/render/render_util.h"
 
 
 #include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "fused.h"
 
 

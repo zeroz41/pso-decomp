@@ -4,8 +4,8 @@
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/effect/photon/TPhotonMylla.h"
@@ -13,7 +13,7 @@
 #include "pso/render/MaterialColorFade.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorArea.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 
 
@@ -21,10 +21,10 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/MaterialAlphaCompare.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MaterialAlphaCompare.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/photon/TPhotonYoulla.h"
 #include "pso/audio/SoundRequests.h"
@@ -32,7 +32,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/model_render_state.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjBase.h"
 
 

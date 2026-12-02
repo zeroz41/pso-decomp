@@ -4,29 +4,29 @@
 #include "pso/boss/volopt/TObjVoloptCage.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/BmlResource.h"
-#include "pso/render/GinjaTextureMatrices.h"
+#include <ginja/GinjaTextureMatrices.h>
 #include "pso/system/vector.h"
 #include "pso/boss/volopt/TBoss3VoloptP02.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include <stdlib.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 

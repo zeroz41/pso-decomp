@@ -42,6 +42,7 @@ import argparse
 import functools
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -88,7 +89,12 @@ def unit_name(report_unit: dict) -> str:
         name = name[len(UNIT_PREFIX):]
     meta = report_unit.get("metadata") or {}
     src = meta.get("source_path")
-    for prefix in ("libs/dolphin/src/", "libs/", "src/", "build/GPOE8P/orig_asm/"):
+    if src:
+        # libs/<library>/src/ (the Dolphin SDK), middleware/<library>/src/, then libs/ (the runtime and MetroTRK)
+        m = re.match(r"(?:libs|middleware)/[^/]+/src/", src)
+        if m:
+            return src[m.end():]
+    for prefix in ("libs/", "src/", "build/GPOE8P/orig_asm/"):
         if src and src.startswith(prefix):
             return src[len(prefix):]
     return name
@@ -788,7 +794,7 @@ def scan(write: bool) -> int:
         if meta.get("module_name") not in (None, "psov3"):
             continue
         source = meta.get("source_path") or ""
-        if not source.startswith(("src/pso/", "src/musyx/", "libs/", "build/GPOE8P/orig_asm/")):
+        if not source.startswith(("src/pso/", "libs/", "middleware/", "build/GPOE8P/orig_asm/")):
             continue
         n = unit_name(u)
         exact[n] = unit_is_exact(u) or (n in linked and _proven_by_dol(u))

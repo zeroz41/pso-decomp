@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/render/GinjaUvScroll.h"
 #include "pso/render/ScrolledStripCount.h"
 #include "pso/system/NinjaTypes.h"

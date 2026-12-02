@@ -12,23 +12,23 @@
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/TextureState.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/network/client_id.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/effect/sprite/TQuadSprite.h"
 
 #pragma defer_codegen on

@@ -1,10 +1,10 @@
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include <string.h>
 #include "pso/ui/frontend/TAdEndText.h"
 #include "pso/item/TItemReverseTechBG.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItemReverseTechPart2.h"
@@ -31,7 +31,7 @@
 #include "pso/system/TScreenFadeIn.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/prs.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/AsyncFileRead.h"
@@ -39,7 +39,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TTitleBackground.h"
 #include "pso/ui/TCharSaveSequence.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

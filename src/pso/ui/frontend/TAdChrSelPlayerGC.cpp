@@ -1,5 +1,5 @@
 #pragma defer_codegen on
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/ui/frontend/TAdChrSelPlayerGC.h"
 #include "pso/ui/frontend/TAdPlyStatusGC.h"
@@ -7,10 +7,10 @@
 #include "pso/system/BmlResource.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/player/TPlyCharData.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MatrixStack.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/MaterialColorFade.h"
 #include "pso/ui/charcreate/CharacterPreview.h"
 #include "pso/object/base/TObjMotion.h"
@@ -18,10 +18,10 @@
 #include "pso/ui/frontend/TAdMultiConfirmGC.h"
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/render/GinjaTextureMatrices.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaTextureMatrices.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "fused.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";

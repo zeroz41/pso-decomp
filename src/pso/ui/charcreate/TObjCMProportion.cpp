@@ -5,13 +5,13 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/ui/frontend/MultiChrSelectSlot.h"
 #include "pso/ui/charcreate/TObjCMProportion.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 PadSlot *get_creation_pad(void) {
     return controller_physical_port_bank.sources[TChCrEffCtrlPl::get_clamped_player_index()];

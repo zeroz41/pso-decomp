@@ -7,23 +7,23 @@
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The model node each joint index breaks off.
 static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };

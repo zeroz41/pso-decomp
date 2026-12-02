@@ -6,10 +6,10 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/player/LocalClientId.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 static const char balclaw_body_model[] = "re6_b_bal_body.nj";

@@ -2,7 +2,7 @@
 #define PSO_PLAYER_PRSTEXTURELOAD_H
 
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 
 s32 bind_gvm_texture_list(const char *name, NJS_TEXLIST *texlist);
 s32 load_streamed_prs_texture(const char *name, NJS_TEXLIST *texlist);

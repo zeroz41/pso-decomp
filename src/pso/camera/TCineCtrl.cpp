@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/render/Draw2D.h"
 #include "pso/camera/TCineCtrl.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
 

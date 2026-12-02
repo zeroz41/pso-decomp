@@ -5,8 +5,8 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/effect/particle/ParticleBallistic.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/camera/CameraHelpers.h"
 #include "pso/object/TActorLight.h"
 #include "pso/object/base/TObjMotion.h"
@@ -31,18 +31,18 @@
 
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyMachine01.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static const Vec ballistic_camera_yaw_axis = { 0.0f, 0.0f, -1.0f };
 static const Vec ballistic_camera_pitch_axis = { 0.0f, 0.0f, -1.0f };

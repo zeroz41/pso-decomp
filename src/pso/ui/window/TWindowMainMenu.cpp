@@ -61,7 +61,7 @@ extern const f32 main_menu_help_message_size[2] = {206.0f, 140.0f};
 #include "pso/ui/window/TWindowSubShortCut.h"
 #include "pso/ui/window/TWindowSubInformationBoard.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 int test_keyboard_card_flag4(s32 client_id) { return test_card_flag(client_id, 4); }

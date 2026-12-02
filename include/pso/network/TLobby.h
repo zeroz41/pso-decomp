@@ -33,8 +33,8 @@ struct ObjectSetData;
 struct TObjQuestColApcINW;
 struct ActorParamBlock;
 union BattleMovementParams;
-#include "pso/audio/AdxCallbacks.h"
-#include "pso/audio/GcrnaError.h"
+#include <cri/adx/AdxCallbacks.h>
+#include <cri/gcrna/GcrnaError.h>
 #include "pso/system/task/TObject.h"
 #include "pso/item/TItemData.h"
 

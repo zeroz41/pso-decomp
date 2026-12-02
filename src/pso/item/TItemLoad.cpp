@@ -1,9 +1,9 @@
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/item/TItemLoad.h"
 #include "pso/system/NinjaChunk.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/item/TItemData.h"
 #include "pso/item/TRelDataFile.h"
 #include "pso/system/BmlResource.h"
@@ -16,10 +16,10 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/prs.h"
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The loaders are written from their last function back: the unit is built
 // with deferred code generation, which emits functions in reverse order.

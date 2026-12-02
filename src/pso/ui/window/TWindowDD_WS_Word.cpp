@@ -1,7 +1,7 @@
 // Emit the native Word Select methods in their original order.
 #pragma defer_codegen on
 
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"
@@ -13,7 +13,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/ui/window/WindowDrawContext.h"
-#include "pso/math/BinomialCoefficient.h"
+#include <ginja/BinomialCoefficient.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 const char *TWindowDD_WS_Word::class_name = "TWindowDD_WS_Word";

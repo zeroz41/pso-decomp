@@ -15,8 +15,8 @@
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/system/FourCC.h"
-#include "pso/system/ArrayCount.h"
+#include "FourCC.h"
+#include "ArrayCount.h"
 
 // Built with -inline off,deferred: .text comes out last function first, so the functions are
 // written in reverse address order; the data (the node range statics, the load slot count, run_task's

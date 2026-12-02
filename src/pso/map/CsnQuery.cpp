@@ -11,9 +11,9 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/math/ScratchVectors.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "fused.h"
 
 #pragma inline_depth(1)

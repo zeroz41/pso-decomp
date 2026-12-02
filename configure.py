@@ -294,11 +294,19 @@ cflags_pso_base = [
     if f not in ("-O4,p", "-inline auto")
 ]
 
+# The middleware's folders under middleware/, in link order: each holds one library's
+# source (middleware/<folder>/src) and headers (middleware/<folder>/include/<folder>/).
+# libs/ keeps the Dolphin SDK, the runtime and MetroTRK.
+MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "eth", "modem", "ntutl")
+
 cflags_pso = [
     *cflags_pso_base,
     "-i include",
     "-i include/clib",  # the C library's headers, as the game's code sees them
     "-i src",
+    # The middleware's headers (middleware/<library>/include/<library>/): the game calls
+    # into these libraries, and they call each other.
+    *(f"-i middleware/{folder}/include" for folder in MIDDLEWARE_FOLDERS),
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
@@ -1522,6 +1530,10 @@ cflags_musyx = _switch(cflags_pso, "-O4,p", "-sdata2 8", "-Cpp_exceptions on", d
 cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 cflags_cri = _switch(cflags_middleware, "-inline auto")
+cflags_ginja = _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")
+cflags_mcfs = _switch(cflags_middleware, "-inline on")
+cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
+cflags_avetcp = _switch(cflags_middleware, "-inline on,level=3")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # MusyX's synthesizer core, then its service, hardware and effect files.
     ("musyx", 0x803A3858, "GC/1.2.5n", _switch(cflags_musyx, "-opt nocse"), {}),
@@ -1529,127 +1541,156 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # CRI ADX, LSC, SJ, MFCI and GCRNA ("Build:Jun 13 2002").
     ("cri", 0x803BFE50, "GC/2.6", cflags_cri, {
         # These files pool their string literals (-str reuse,readonly).
-        "pso/audio/Adxf.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/system/CvFs.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/system/movie/Gcci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/CriSvm.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/Adxf.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "cvfs/CvFs.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "cvfs/Gcci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "svm/CriSvm.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
         # -str reuse,readonly: the TU's 17 string literals sit in .rodata 0x8047DF90-0x8047E220.
-        "pso/system/movie/Mfci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/LscInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "mfci/Mfci.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "lsc/LscInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
         # Their strings (chunk tags, error messages, the build string) are read-only data: .sdata2 and .rodata.
-        "pso/audio/AdxAiff.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxAu.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxBsc.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxSpsd.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxtInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxEncoder.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxTalk.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxtStart.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxtServer.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
-        "pso/audio/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxAiff.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxAu.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxBsc.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxSpsd.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxtInit.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxEncoder.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxTalk.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxtStart.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxtServer.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
+        "adx/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
     }),
-    # Sega's Ginja model library.
-    ("ginja", 0x803D6538, "GC/2.6", _switch(cflags_middleware, "-O3,p", "-opt nopeephole"), {
-        # -inline off,deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
+    # Sega's Ginja model library, built with -inline on.
+    ("ginja", 0x803D6214, "GC/2.6", cflags_ginja, {
+        # deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
         # sit before the function's int->double conversion constants (0x805E0E40); only deferred compilation emits that order.
-        "pso/render/GinjaPerspective.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline off,deferred")},
+        "GinjaPerspective.c": {"cflags": _switch(cflags_ginja, "-inline on,deferred")},
         # -sdata 4: its last .bss object (0x8058D520) is 8 bytes.
-        "pso/render/gjSystem.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-sdata 4")},
+        "gjSystem.c": {"cflags": _switch(cflags_ginja, "-sdata 4")},
         # Saves registers through _savegpr_N everywhere (no stmw in the unit).
-        "pso/render/ProjectedStripDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
-        "pso/render/ChunkModelDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
+        "ProjectedStripDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
+        "ChunkModelDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
     }),
-    # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002") with ACCESS's file transfer.
-    ("mcfs", 0x803E5668, "GC/1.2.5", cflags_middleware, {
-        # Epilogue order (mtlr before the restores) only 1.2.5n produces.
-        "pso/ui/keyboard/KBDXfer.c": {"mw_version": "GC/1.2.5n"},
-        "pso/system/SiPolling.cpp": {"mw_version": "GC/1.2.5n"},
+    # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
+    # -inline on. -str reuse,readonly: its string literals sit in .sdata2 and .rodata.
+    ("ask", 0x803E5668, "GC/1.2.5", cflags_ask, {
+        # -pool off: find_longest_match_entry (0x803E9DE0) and find_segments_at load the string, entry and index
+        # tables of the TU's own .rodata each with its own lis/addi.
+        "AskDicLookup.cpp": {"cflags": _switch(cflags_ask, "-pool off")},
+    }),
+    # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc
+    # on either side, and with -inline on (KBDXfer's helpers are declared inline). The disc's debug browser DOL
+    # (iwanagaD.dol) names KBDXfer.c in an SDK-style assertion ("!(type & SI_ERROR_BUSY)").
+    ("keyboard", 0x803F0C50, "GC/1.2.5n", _switch(cflags_middleware, "-inline on"), {}),
+    # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002"), built with -inline on.
+    ("mcfs", 0x803F18B8, "GC/1.2.5", cflags_mcfs, {
         # Its loops keep base + index offsets instead of walking pointers
         # (0x803F2F1C, 0x803F31D8); the rest of the file is the same either way.
         # -str reuse,readonly: the version banner and sprintf format strings sit in .rodata.
-        "pso/system/save/McFsGc.cpp": {"cflags": _switch(cflags_middleware, "-opt nostrength", "-str reuse,readonly")},
-        # -pool off: find_longest_match_entry (0x803E9DE0) and sub_803E9A74 load the string, entry and index
-        # tables of the TU's own .rodata each with its own lis/addi.
-        "pso/quest/AskDicLookup.cpp": {"cflags": _switch(cflags_middleware, "-pool off")},
-        # -str reuse,readonly: its string literal " " sits in .sdata2 0x805E10D0 (padded to the next TU at 0x805E10D8).
-        "pso/quest/AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
-        # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (sub_803F09A4).
-        "pso/quest/QuestDownloadAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
+        "McFsGc.cpp": {"cflags": _switch(cflags_mcfs, "-opt nostrength", "-str reuse,readonly")},
     }),
     # ntInf ("Ver 1.17.00 Build:Jul 9 2002"). GC/1.3: its buffer pointers sit on 32-byte boundaries
     # (.sbss 0x805D79C0, 0x805D79E0) and the two entry points taking the caller's buffer 32-align their
     # frames; 1.3 honours aligned(32) on pointers, 1.3.2-2.7 drop it, and the rest of the code is the same.
     ("ntinf", 0x803F3BF8, "GC/1.3", cflags_middleware, {
-        "pso/network/NetworkInfoEntry.cpp": {"cflags": _switch(cflags_middleware, "-O2", "-use_lmw_stmw off")},
+        "NetworkInfoEntry.cpp": {"cflags": _switch(cflags_middleware, "-O2", "-use_lmw_stmw off")},
     }),
     # ACCESS AVE-TCP ("avetcp.a Ver.1.16.1 Oct 23 2002"); its PPP files were
-    # built without common subexpression elimination.
-    ("avetcp", 0x803F7678, "GC/1.2.5n", cflags_middleware, {
+    # built without common subexpression elimination. -inline on,level=3: plain -inline on leaves nested inline helpers
+    # in NetIpv6Route.c out of line. NetworkMessageTransport.c and SocketProtocolRuntime.c keep their inlining pragmas.
+    ("avetcp", 0x803F7678, "GC/1.2.5n", cflags_avetcp, {
         # -str reuse,readonly: the test account's literals sit in .sdata2 ("test", 805E1100) and .rodata ("hogehoge", 8047FD28).
-        "pso/network/NetAuthSecrets.c": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
-        "pso/network/NetConfig.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetworkRuntime.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetAuthSecrets.c": {"cflags": _switch(cflags_avetcp, "-str reuse,readonly")},
+        "NetConfig.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetworkRuntime.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # -str reuse,readonly: its one string literal, the IPv6CP protocol name "IPv6cp", sits in .sdata2 (805E1150).
-        "pso/network/NetworkThreadRuntime.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "pso/network/PppApi.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetworkThreadRuntime.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppApi.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # -str reuse,readonly: CHAP's messages "Request timeout", "Request retry exceeded" and "Wellcome!!" sit in .rodata (8047FDE0).
-        "pso/network/PppChap.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "pso/network/Ppp.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetPppLink.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/PppFsm.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/PppIpcp.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "pso/network/PppLcp.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "pso/network/PppBuffer.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "PppChap.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "Ppp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetPppLink.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppFsm.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppIpcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppLcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppBuffer.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # PppMd5.c was built with CSE: MD5Transform matches only with it and MD5Update as RFC 1321 writes it.
-        "pso/network/NetByteOrder.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/PppPap.c": {"cflags": _switch(cflags_middleware, "-opt nocse", "-str reuse,readonly")},
-        "pso/network/PppControl.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/PppVj.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetByteOrder.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppPap.c": {"cflags": _switch(cflags_avetcp, "-opt nocse", "-str reuse,readonly")},
+        "PppControl.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "PppVj.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # PppVjCompress.c was built with CSE: its VJ compressor matches only with it, init_net_list as BSD writes it.
-        "pso/network/PppFraming.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "PppFraming.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # NetArp.c was built with CSE: every function matches with it, arp_handle_packet only with it.
-        "pso/network/NetEthernet.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetHandlerTable.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetDns.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetIcmp.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetIcmp6.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetAddrFamily.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetIpv4.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetIpv4Route.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetIpv6.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetEthernet.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetHandlerTable.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetDns.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIcmp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIcmp6.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetAddrFamily.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIpv4.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIpv4Route.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetIpv6.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # NetIpv6Route.c was built with CSE: every function matches with it, NetIPv6GetAddressScopeClass only in
         # its inline-helper form, and seven functions needed opt_common_subs pragma scopes under -opt nocse.
         # NetLoopback.c was built with CSE: every function matches with it, send_loopback_frame only with it.
         # NetBufferPool.c was built with CSE: its free (0x8041579C) and alloc (0x80415954) only match with it.
-        "pso/network/NetIPv6NeighborDiscovery.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
-        "pso/network/NetFragment.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetIPv6NeighborDiscovery.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
+        "NetFragment.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
         # NetDispatcher.c was built with CSE: three functions match only with it, the protocol loop as typed C.
-        "pso/network/NetTcp.c": {"cflags": _switch(cflags_middleware, "-opt nocse")},
+        "NetTcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
     }),
-    # The modem driver (AT command strings).
-    ("modem", 0x8042BF48, "GC/1.2.5", cflags_middleware, {}),
+    # ETHLIB, the Broadband Adapter's Ethernet driver, built with -inline on. Not part of AVE-TCP: it calls only the
+    # SDK, and the disc's debug browser DOL (iwanagaD.dol) names it in its messages ("ETHLIB: hash func error") and
+    # its assertions ("eth.c"), with its code next to the keyboard driver's, away from AVE-TCP's.
+    ("eth", 0x80429598, "GC/1.2.5n", _switch(cflags_middleware, "-inline on"), {}),
+    # The modem driver (AT command strings), built with -inline on.
+    ("modem", 0x8042BF48, "GC/1.2.5", _switch(cflags_middleware, "-inline on"), {}),
     # ntUtl ("Ver 1.16.00 Build:Jul 8 2002"); the SDK's EXI library follows.
-    # -str reuse,readonly: its version and message strings sit in .rodata 0x80480240-0x804805C8.
-    ("ntutl", 0x8042E8C4, "GC/2.6", _switch(cflags_middleware, "-str reuse,readonly"), {}),
+    # -str reuse,readonly: its version and message strings sit in .rodata 0x80480240-0x804805C8. -inline on: its
+    # helpers are declared inline.
+    ("ntutl", 0x8042E8C4, "GC/2.6", _switch(cflags_middleware, "-str reuse,readonly", "-inline on"), {}),
 ]
 MIDDLEWARE_END = 0x8042F13C
 
 
+# The folder of MIDDLEWARE_FOLDERS that holds each MIDDLEWARE lib (MusyX is two libs).
+MIDDLEWARE_DIRS: Dict[str, str] = {"musyx_hw": "musyx", **{folder: folder for folder in MIDDLEWARE_FOLDERS}}
+assert set(MIDDLEWARE_DIRS) == {name for name, *_ in MIDDLEWARE}, "every MIDDLEWARE lib needs its folder"
+
+
+def _middleware_src_dir(unit: str) -> str:
+    """The middleware/<folder>/src that holds `unit`, or "" if none does."""
+    for folder in MIDDLEWARE_FOLDERS:
+        if (Path(__file__).resolve().parent / "middleware" / folder / "src" / unit).is_file():
+            return f"middleware/{folder}/src"
+    return ""
+
+
 def _game_and_middleware_libs() -> List[Dict[str, Any]]:
-    """The pso/ and musyx/ units of splits.txt, sorted into the game lib and
-    the MIDDLEWARE libs by link address."""
+    """The game's units (src/pso/) and the middleware's (middleware/<folder>/src/) in
+    splits.txt, sorted into the game lib and the MIDDLEWARE libs by link address."""
     game: List[Object] = []
-    libs = [{"lib": name, "mw_version": mw, "cflags": flags, "progress_category": "game",
-             "src_dir": "src", "objects": []} for name, _, mw, flags, _ in MIDDLEWARE]
+    libs = [{"lib": name, "mw_version": mw, "cflags": flags, "progress_category": "middleware",
+             "src_dir": f"middleware/{MIDDLEWARE_DIRS[name]}/src", "objects": []} for name, _, mw, flags, _ in MIDDLEWARE]
     starts = [start for _, start, _, _, _ in MIDDLEWARE]
     for unit, addr in _units_from_splits(""):
-        if not unit.startswith(("pso/", "musyx/")):
-            continue
+        src_dir = _middleware_src_dir(unit)
         i = bisect.bisect_right(starts, addr) - 1
         if i < 0 or addr >= MIDDLEWARE_END:
-            game.append(Unit(unit, **GAME_EXCEPTIONS.get(unit, {})))
-        else:
-            libs[i]["objects"].append(Unit(unit, **MIDDLEWARE[i][4].get(unit, {})))
+            if src_dir:
+                sys.exit(f"{src_dir}/{unit} is linked at 0x{addr:08X}, outside the middleware")
+            if unit.startswith("pso/"):
+                game.append(Unit(unit, **GAME_EXCEPTIONS.get(unit, {})))
+            continue
+        in_src = unit.startswith("pso/") or (Path(__file__).resolve().parent / "src" / unit).is_file()
+        if (in_src and not src_dir) or src_dir not in ("", libs[i]["src_dir"]):
+            sys.exit(f"{src_dir or 'src'}/{unit} is linked at 0x{addr:08X}, in {MIDDLEWARE[i][0]}: move it to {libs[i]['src_dir']}")
+        # A middleware unit whose source is not written yet joins the library its address is in (built from the
+        # original until then).
+        if not src_dir:
+            print(f"configure.py: no source for {unit} (in {MIDDLEWARE[i][0]}) yet", file=sys.stderr)
+        libs[i]["objects"].append(Unit(unit, **MIDDLEWARE[i][4].get(unit, {})))
     return [{"lib": "psov3_main", "mw_version": GAME_COMPILER, "cflags": cflags_pso,
              "progress_category": "game", "src_dir": "src", "objects": game}, *libs]
 
@@ -1713,9 +1754,9 @@ def TRKLib(lib_name: str, objects: list) -> dict:
 # ===================================================================
 # Library / Object Definitions
 # ===================================================================
-# PsoV3.dol's pso/ and musyx/ units are read from splits.txt: adding a unit
-# there is all it takes. The SDK and runtime units are listed by hand so
-# each one's compiler settings sit next to it.
+# PsoV3.dol's game units (src/pso/) and middleware units (middleware/<library>/src/)
+# are read from splits.txt: adding a unit there is all it takes. The SDK and
+# runtime units are listed by hand so each one's compiler settings sit next to it.
 # ===================================================================
 
 if args.target == "psov3":
@@ -2034,6 +2075,7 @@ else:
 # ===================================================================
 config.progress_categories = [
     ProgressCategory("game", "PSO Game Code"),
+    ProgressCategory("middleware", "Middleware"),
     ProgressCategory("sdk", "Dolphin SDK"),
     ProgressCategory("runtime", "Runtime"),
 ]
@@ -2063,7 +2105,7 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
     splits = Path("config") / config.version / "psov3" / "splits.txt"
     units = set(re.findall(r"^(\S+)\.(?:c|cp|cpp|s):$", splits.read_text(encoding="utf-8"), re.M))
     outputs: List[Path] = []
-    for root in (Path("libs"), Path("src")):
+    for root in (Path("libs"), Path("middleware"), Path("src")):
         for path in sorted(root.rglob("*")):
             if path.suffix in (".c", ".cp", ".cpp") and path.is_file():
                 text = path.read_text(encoding="utf-8", errors="replace")

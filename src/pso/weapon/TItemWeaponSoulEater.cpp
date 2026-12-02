@@ -6,10 +6,10 @@
 #include "pso/item/TItemTimerEventHpDrain.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/technique/TTecMegid.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponSoulEater::update_idle() {
     rotation_z = 0;

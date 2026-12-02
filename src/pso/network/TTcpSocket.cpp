@@ -1,8 +1,8 @@
 #include "pso/system/ControllerInput.h"
-#include "pso/network/NetworkRuntime.h"
-#include "pso/network/NetApi.h"
+#include <avetcp/NetworkRuntime.h>
+#include <avetcp/NetApi.h>
 #include "pso/network/NetworkConnect.h"
-#include "pso/network/NetStack.h"
+#include <avetcp/NetStack.h>
 #pragma readonly_strings on
 #include "types.h"
 #include "pso/system/byteswap.h"
@@ -19,10 +19,10 @@
 #include "pso/network/NetworkWaitIcon.h"
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/network/TTcpSocketTypes.h"
 #include "libc/ctype.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Game code; structure adapted from pso-gc-reference, verified against PsoV3.dol.
 

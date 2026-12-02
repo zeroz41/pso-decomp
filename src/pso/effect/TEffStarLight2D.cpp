@@ -5,12 +5,12 @@
 #include "pso/effect/TEffStarLight2D.h"
 #include "pso/effect/TEffStarLightChild.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
 
 extern const char TEffStarLightChild_class_name[] = "TEffStarLightChild";
 extern const char TEffStarLight2D_class_name[] = "TEffStarLight2D";

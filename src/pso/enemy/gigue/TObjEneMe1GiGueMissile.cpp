@@ -1,21 +1,21 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/technique/TFireExplosion.h"
 #include "types.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/gigue/TObjEneMe1GiGueMissile.h"
 #include "pso/enemy/gigue/TObjEneMe1GiGue.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/TNeedleShoot.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlResource.h"
 #include "pso/render/render_util.h"

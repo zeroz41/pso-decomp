@@ -4,13 +4,13 @@
 
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/system/ControllerInputState.h"
 #include "pso/quest/challenge/TChallenge4PResult.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 const char *floor_load_cam_class_name = "TAdFloorLoadCamGC";

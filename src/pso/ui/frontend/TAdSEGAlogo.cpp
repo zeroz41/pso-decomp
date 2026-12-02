@@ -1,5 +1,5 @@
 #include "pso/system/TScreenFadeOut.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/system/TScreenFadeIn.h"
 #include "pso/ui/frontend/TAdSEGAlogo.h"
 #include "types.h"

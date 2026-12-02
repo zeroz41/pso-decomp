@@ -20,6 +20,7 @@ void GXLoadPosMtxImm(f32 mtx[3][4], u32 id);
 void GXLoadNrmMtxImm(f32 mtx[3][4], u32 id);
 void GXLoadTexMtxImm(f32 mtx[][4], u32 id, GXTexMtxType type);
 #endif
+void GXProject(f32 x, f32 y, f32 z, f32 mtx[3][4], f32* pm, f32* vp, f32* sx, f32* sy, f32* sz);
 void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
 void GXSetCurrentMtx(u32 id);
 void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field);

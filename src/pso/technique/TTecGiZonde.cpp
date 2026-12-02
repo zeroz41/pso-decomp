@@ -11,11 +11,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecShot.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/technique/TTecZondeHitEffect.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"

@@ -1,8 +1,8 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/AltModel.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
 

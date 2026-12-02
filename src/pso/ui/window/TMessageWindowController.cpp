@@ -17,7 +17,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #pragma readonly_strings on
 __declspec(section ".rodata") extern const char message_tag_error[];
 

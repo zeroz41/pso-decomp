@@ -24,21 +24,21 @@
 #include "pso/camera/TCameraCtrl.h"
 
 #include "pso/enemy/TObjEnemyColorFade.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/enemy/nanodrago/TObjNanoDragoTargetedBeam.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
+#include "AngleUnits.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/player/PlayerCommands.h"
@@ -51,7 +51,7 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);
@@ -105,7 +105,7 @@ inline f32 xz_length_squared(Vec *v) { return v->x * v->x + v->z * v->z; }
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/render/RenderFadeState.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"

@@ -1,6 +1,6 @@
 #include "pso/render/GinjaMaterialTextureSlot.h"
-#include "pso/render/GinjaModel.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaModel.h>
+#include <ginja/GinjaMaterialState.h>
 #include "types.h"
 #include <string.h>
 #include "pso/render/GinjaTexture.h"

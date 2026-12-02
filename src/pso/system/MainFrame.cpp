@@ -1,7 +1,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TMainTask.h"
 #include "types.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/system/MainFrame.h"
 #include "pso/system/main_loop.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"

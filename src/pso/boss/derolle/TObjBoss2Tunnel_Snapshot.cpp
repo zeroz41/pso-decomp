@@ -1,8 +1,8 @@
-#include "pso/render/ProjectedColorDraw.h"
+#include <ginja/ProjectedColorDraw.h>
 #include "pso/system/save/CardSaveFile.h"
 #include "pso/system/ResourceFile.h"
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include <string.h>
 #include <dolphin/os/OSCache.h>
 #include "pso/ui/window/TWindowBase.h"
@@ -10,9 +10,9 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/render/CameraCapture.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/system/main_loop.h"
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowMessage.h"
@@ -28,7 +28,7 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/TQuestListVM.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -38,31 +38,31 @@
 #include "pso/boss/derolle/DisplayCopyFilter.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/quest/GlobalNewDelete.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static s16 debug_chunk_a_strips[59] = {
     0x2517, 0x0006, 0xB2B2, 0xFFB2, 0x7F7F, 0xFF7F, 0xFFFF, 0x0BFF, 0x0040, 0x0030, 0x0006, 0xFFFA,

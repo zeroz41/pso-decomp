@@ -1,7 +1,7 @@
 #ifndef PSO_TEFFECT_H
 #define PSO_TEFFECT_H
 #include "pso/system/task/TObject.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/system/NinjaTypes.h"
 #include <dolphin/mtx.h>
 

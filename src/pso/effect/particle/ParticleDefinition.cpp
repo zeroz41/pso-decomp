@@ -9,7 +9,7 @@
 #include "pso/effect/sprite/TQuadSpriteSclCol.h"
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 NJS_TEXLIST *particle_texture_lists[2] = { &shared_effect_texture_list, 0 };
 

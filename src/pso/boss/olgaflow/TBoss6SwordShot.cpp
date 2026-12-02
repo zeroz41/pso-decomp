@@ -14,17 +14,17 @@
 #include <stddef.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixOps.h>
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";

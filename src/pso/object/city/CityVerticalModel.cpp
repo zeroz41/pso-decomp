@@ -1,15 +1,15 @@
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/city/CityVerticalModel.h"
 #include "pso/object/city/CityTraffic.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/TObjCityVerticalModel.h"
-#include "pso/render/TextureState.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/TextureState.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/task/TMainTask.h"
 
 void TObjCityVerticalModel::vfunc_13(s32) {

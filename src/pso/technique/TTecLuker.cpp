@@ -4,7 +4,7 @@
 #include "pso/system/data/FlagWord.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/LocalClientId.h"
 #include "pso/network/protocol/protocol_types.h"
 
@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/technique/TTecLuker.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/technique/TTelepipeEffect.h"
 #include "pso/technique/TTecLightCharge.h"
 #include "pso/system/byteswap.h"
@@ -36,23 +36,23 @@
 #include "pso/map/FloorMapSelection.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/network/client_id.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/particle/TTelepipeMarker.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/object/TObjLuker.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 
 

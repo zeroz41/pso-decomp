@@ -27,7 +27,7 @@
 #include "pso/player/TPlayerBattleCtrl4P.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static const ChrSelPlateLayout chr_sel_b_slot_plate_layout = { 180.0f, 38.0f, { 0xBC, 0x98, 0x36, 0x00 }, 0 };
 // Plate positions of the four entries

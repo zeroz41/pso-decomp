@@ -2,7 +2,7 @@
 #include <string.h>
 #include "pso/macros.h"
 #include "pso/network/PSOV3Encryption.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 u32 PSOV3Encryption::next() {
 	if (++m_buffer_start == m_buffer_end) {

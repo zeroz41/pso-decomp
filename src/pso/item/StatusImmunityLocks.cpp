@@ -8,7 +8,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The lock-counted item effects (TItemLockCountCtrl objects), one per effect.
 TItemLockCountCtrl *item_effect_object_table[7];

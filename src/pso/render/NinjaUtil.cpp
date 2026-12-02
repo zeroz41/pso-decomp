@@ -1,7 +1,7 @@
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/render/NinjaUtil.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 
 static char texlist_null_name[32];

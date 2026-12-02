@@ -14,13 +14,13 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/render/TextureState.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/MatrixStack.h>
+#include "ArrayCount.h"
 
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 

@@ -8,15 +8,15 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/dellbiter/TObjEneDellBiter.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/enemy/AttackTargetHistory.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/TObjChara.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #pragma readonly_strings on
 

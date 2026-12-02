@@ -10,7 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/HitEligibility.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     TObjChara *target;

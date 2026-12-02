@@ -9,7 +9,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 u8 quest_story_flags_by_difficulty[4][128];
 

@@ -19,7 +19,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern const char *medical_center_mes_class_name;

@@ -34,11 +34,11 @@
 #include "pso/ui/window/TWindowInputNumber.h"
 #include "pso/item/TItemData.h"
 #include "pso/item/shop/ShopItemSort.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

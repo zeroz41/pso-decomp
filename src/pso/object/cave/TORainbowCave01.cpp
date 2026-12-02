@@ -4,7 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/cave/TORainbowCave01.h"
 #include "pso/network/client_id.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
@@ -12,12 +12,12 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/render/ChunkMaterialColor.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "fused.h"
 
 const char *abeniji_fe_obj001_niji_model_names[] = {"abeniji_fe_obj001_niji.gj", NULL};

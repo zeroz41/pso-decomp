@@ -5,12 +5,12 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
 
 // Eye offsets from the followed player; update_follow_settings uses the first.

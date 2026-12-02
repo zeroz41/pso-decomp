@@ -3,9 +3,9 @@
 #include "pso/item/TItem.h"
 #include "pso/item/TItemMenuCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponStingTip::transform_model_node() {
     switch (get_model_node_counter()) {

@@ -3,7 +3,7 @@
 #include "pso/map/TObjMapCsn.h"
 #include "types.h"
 #include "pso/map/MapCollisionSetup.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void TMapCsnCtrl::remove_object(TObjMapCsn *object) {
     remove_group(get_map_collision_group(object));

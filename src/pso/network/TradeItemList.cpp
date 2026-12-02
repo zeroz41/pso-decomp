@@ -9,7 +9,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/Meseta.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {

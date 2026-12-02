@@ -6,8 +6,8 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include <stdlib.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 // ARGB tints the button cycles through.
 const u32 particle_tint_colors[6] = {

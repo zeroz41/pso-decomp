@@ -1,7 +1,7 @@
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/ui/hud/TLoadingCur.h"
 #include <stddef.h>
@@ -13,11 +13,11 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
 
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/gjSystem.h>
 #include "fused.h"
 
 #pragma push

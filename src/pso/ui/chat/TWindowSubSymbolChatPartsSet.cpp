@@ -17,7 +17,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

@@ -6,23 +6,23 @@
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/mine/TOLightMachine01.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/GinjaModel.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/GinjaModel.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixReflect.h>
+#include "AngleUnits.h"
 #include "fused.h"
 
 #pragma readonly_strings on

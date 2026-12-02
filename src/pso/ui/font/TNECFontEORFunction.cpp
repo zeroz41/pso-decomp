@@ -1,24 +1,24 @@
 #include "pso/ui/font/TNECFontEORFunction.h"
-#include "pso/render/GinjaTextureHeader.h"
+#include <ginja/GinjaTextureHeader.h>
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/Language.h"
 #include "pso/render/render_util.h"
 #include <dolphin/os/OSCache.h>
 #include "pso/ui/frontend/TAdSubPlyItemGC.h"
 #include "pso/system/memory.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "pso/system/ResourceFile.h"
 #include "pso/ui/MenuText.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/TextureLoad.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/TLanguage.h"
@@ -528,7 +528,7 @@ void load_menu_font(void) {
     menu_font_glyph_data = load_disc_file("S18all04.fon");
     release_menu_font();
     for (i = 0; i < 2; i++) {
-        menu_font_render_rects[i].set_render_rect(NULL, 0x208, 256, 256);
+        set_render_rect(&menu_font_render_rects[i], NULL, 0x208, 256, 256);
         set_texture_name(menu_font_texnames + i, menu_font_render_rects + i, i + 0xDCF28, 0x08800000);
     }
     load_texture_list(menu_font_texture_list);

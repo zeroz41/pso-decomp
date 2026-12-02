@@ -26,7 +26,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/ShopToolStock.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TShopItemTecSequence::slot_table[4];
 extern "C" {

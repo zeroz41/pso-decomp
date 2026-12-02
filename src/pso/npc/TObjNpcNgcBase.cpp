@@ -5,7 +5,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Per-NPC body BML descriptors: one model (<name>.nj), no motions.
 static const char *npc_delta_w_body_motion_names[1] = { NULL };

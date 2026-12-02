@@ -8,19 +8,19 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/TEffIndirectCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/render/TextureState.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/TextureState.h>
+#include <ginja/AngleLookup.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "pso/system/memory.h"
 #include <dolphin/os/OSCache.h>
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/TextureLoad.h>
 #include <dolphin/gx/GXBump.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 typedef void (TEffIndirectCtrl::*IndirectTask)();
 
@@ -355,7 +355,7 @@ TEffIndirectCtrl::TEffIndirectCtrl(s32 kind, TObject *parent) : TObject(parent) 
     global_index += k * 1000;
     texture_list->textures = &texture_entry;
     texture_list->nbTexture = 1;
-    texture_info->set_render_rect(NULL, 1, 64, 64);
+    set_render_rect(texture_info, NULL, 1, 64, 64);
     set_texture_name(&texture_entry, texture_info, global_index, 0x8800000);
     load_texture_list(texture_list);
     pixels = (u8 *)texture_list->textures->texture->surface->header.pixels;

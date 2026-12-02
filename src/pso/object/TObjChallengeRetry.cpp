@@ -28,7 +28,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma readonly_strings on

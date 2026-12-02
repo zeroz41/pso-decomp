@@ -2,7 +2,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
@@ -14,7 +14,7 @@
 #include "pso/object/TObjChip.h"
 #include "pso/object/seabed/TObjSuisoChip.h"
 #include "pso/object/door/TObjDoorJung.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -26,19 +26,19 @@
 #include "pso/render/TDeferredRenderQueue.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/network/client_id.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/render/render_util.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/NinjaTypes.h"
@@ -49,7 +49,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *seabed_trap_model_filenames[] = {

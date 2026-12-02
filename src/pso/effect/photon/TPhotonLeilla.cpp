@@ -5,15 +5,15 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/photon/TPhotonLeilla.h"
 #include "pso/effect/photon/PhotonBlastSummon.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/TObjBase.h"
 
 const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ChunkMaterialState.h>
 #include "types.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/MaterialColorFade.h"
@@ -24,15 +24,15 @@ const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TLobby.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 
 void release_photon_laser_resources(void) {}

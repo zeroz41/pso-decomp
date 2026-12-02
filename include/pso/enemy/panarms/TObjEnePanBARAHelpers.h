@@ -6,7 +6,7 @@
 #endif
 
 #include "pso/enemy/EnemyTargeting.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/enemy/panarms/TObjEnePanBARA.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/ModelNodePositionCapture.h"

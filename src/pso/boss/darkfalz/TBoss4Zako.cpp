@@ -11,9 +11,9 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/TObjControl.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
@@ -21,15 +21,15 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/TLobby.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 

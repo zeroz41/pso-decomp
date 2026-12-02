@@ -4,11 +4,11 @@
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TAdDrawLineTask.h"
 #include "pso/render/render_util.h"
-#include "pso/render/ScreenPrimitiveDraw.h"
+#include <ginja/ScreenPrimitiveDraw.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 void copy_draw_line_record(DrawLineRecord *, const DrawLineRecord *);

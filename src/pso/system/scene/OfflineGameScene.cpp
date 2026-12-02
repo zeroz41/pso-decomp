@@ -80,7 +80,7 @@
 #include "pso/map/FloorTransition.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/quest/GlobalNewDelete.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/map/area/AreaScene.h"
 #include "pso/quest/QuestFlagCommand.h"
 #include "pso/system/MallocLoadFilePrc.h"

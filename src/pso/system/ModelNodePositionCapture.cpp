@@ -1,5 +1,5 @@
 #include "pso/system/ModelNodePositionCapture.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/camera/TCameraCtrl.h"
 
 

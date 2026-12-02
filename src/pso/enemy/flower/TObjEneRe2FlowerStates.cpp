@@ -9,8 +9,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixOps.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/flower/TObjEneRe2Flower_EffCurse3.h"

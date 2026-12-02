@@ -6,8 +6,8 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/enemy/fly/TObjEneBm3FlyNest_CarryFly.h"
@@ -18,12 +18,12 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/fly/TObjEneBm3FlyNest.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include <stddef.h>
@@ -37,7 +37,7 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/render/RenderFadeState.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -46,16 +46,16 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "fused.h"
 
 #pragma readonly_strings on

@@ -1,5 +1,5 @@
 #include <string.h>
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/system/ResourceFile.h"
 #include "pso/system/TGStream.h"
 #include "pso/system/MallocLoadFilePrc.h"
@@ -12,11 +12,11 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/FileExtension.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 static const char gstream_class_name[] = "TGStream";

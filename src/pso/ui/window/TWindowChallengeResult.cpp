@@ -12,7 +12,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma push
 #pragma readonly_strings on

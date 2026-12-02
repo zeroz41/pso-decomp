@@ -5,13 +5,13 @@
 #include "pso/system/THeap.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/system/debug_print.h"
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/render/GinjaTextureMatrices.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/GinjaTextureMatrices.h>
 
 
 // 0 while the scene tree is drawn for geometry, particles and UI; 1 during

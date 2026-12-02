@@ -4,7 +4,7 @@
 #include "pso/player/PlayerLevelTable.h"
 #include "pso/item/InventoryEntryCopy.h"
 #include "types.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/item/TItem.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/TObjEndingPlayer.h"

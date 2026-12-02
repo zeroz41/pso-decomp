@@ -6,7 +6,7 @@
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "fused.h"
 
 void TObjCMIcon::set_screen_position(const vec2f *pos) {

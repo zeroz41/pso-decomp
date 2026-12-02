@@ -8,17 +8,17 @@
 #include <stddef.h>
 #include "pso/system/scene/TScene.h"
 #include "pso/player/LocalClientId.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/map/area/Delo2Scene.h"
 #include "pso/map/area/Dragon2Scene.h"
 

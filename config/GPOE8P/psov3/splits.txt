@@ -9560,7 +9560,7 @@ odemuexi2/DebuggerDriver.c:
 	.sdata      start:0x805D4628 end:0x805D4629
 	.sbss       start:0x805D7348 end:0x805D7360
 
-musyx/runtime/seq.c:
+runtime/seq.c:
 	extab       start:0x8000E568 end:0x8000E5D8
 	extabindex  start:0x8000EC9C end:0x8000ED44
 	.text       start:0x803A3858 end:0x803A6ED0
@@ -9569,7 +9569,7 @@ musyx/runtime/seq.c:
 	.sbss       start:0x805D7360 end:0x805D7380
 	.sdata2     start:0x805E0AE0 end:0x805E0AF8
 
-musyx/runtime/synth.c:
+runtime/synth.c:
 	extab       start:0x8000E5D8 end:0x8000E680
 	extabindex  start:0x8000ED44 end:0x8000EE40
 	.text       start:0x803A6ED0 end:0x803A9F80
@@ -9577,17 +9577,17 @@ musyx/runtime/synth.c:
 	.sbss       start:0x805D7380 end:0x805D73C8
 	.sdata2     start:0x805E0AF8 end:0x805E0B38
 
-musyx/runtime/seq_api.c:
+runtime/seq_api.c:
 	extab       start:0x8000E680 end:0x8000E6A0
 	extabindex  start:0x8000EE40 end:0x8000EE70
 	.text       start:0x803A9F80 end:0x803AA0E0
 
-musyx/runtime/snd_synthapi.c:
+runtime/snd_synthapi.c:
 	extab       start:0x8000E6A0 end:0x8000E700
 	extabindex  start:0x8000EE70 end:0x8000EF00
 	.text       start:0x803AA0E0 end:0x803AA79C
 
-musyx/runtime/stream.c:
+runtime/stream.c:
 	extab       start:0x8000E700 end:0x8000E758
 	extabindex  start:0x8000EF00 end:0x8000EF84
 	.text       start:0x803AA79C end:0x803ACB50
@@ -9595,14 +9595,14 @@ musyx/runtime/stream.c:
 	.sbss       start:0x805D73C8 end:0x805D73D0
 	.sdata2     start:0x805E0B38 end:0x805E0B50
 
-musyx/runtime/synthdata.c:
+runtime/synthdata.c:
 	extab       start:0x8000E758 end:0x8000E800
 	extabindex  start:0x8000EF84 end:0x8000F080
 	.text       start:0x803ACB50 end:0x803AE8F8
 	.bss        start:0x80559E70 end:0x805644A8
 	.sbss       start:0x805D73D0 end:0x805D7418
 
-musyx/runtime/synthmacros.c:
+runtime/synthmacros.c:
 	extab       start:0x8000E800 end:0x8000E8D8
 	extabindex  start:0x8000F080 end:0x8000F1C4
 	.text       start:0x803AE8F8 end:0x803B24A0
@@ -9611,43 +9611,43 @@ musyx/runtime/synthmacros.c:
 	.sbss       start:0x805D7418 end:0x805D7438
 	.sdata2     start:0x805E0B50 end:0x805E0B78
 
-musyx/runtime/synthvoice.c:
+runtime/synthvoice.c:
 	extab       start:0x8000E8D8 end:0x8000E918
 	extabindex  start:0x8000F1C4 end:0x8000F224
 	.text       start:0x803B24A0 end:0x803B3DAC
 	.bss        start:0x805644C8 end:0x80565488
 	.sbss       start:0x805D7438 end:0x805D7450
 
-musyx/runtime/synth_ac.c:
+runtime/synth_ac.c:
 	extab       start:0x8000E918 end:0x8000E920
 	extabindex  start:0x8000F224 end:0x8000F230
 	.text       start:0x803B3DAC end:0x803B3ED8
 	.data       start:0x804F6358 end:0x804F6758
 	.sdata2     start:0x805E0B78 end:0x805E0B90
 
-musyx/runtime/synth_dbtab.c:
+runtime/synth_dbtab.c:
 	.data       start:0x804F6758 end:0x804F6EE0
 
-musyx/runtime/synth_adsr.c:
+runtime/synth_adsr.c:
 	extab       start:0x8000E920 end:0x8000E950
 	extabindex  start:0x8000F230 end:0x8000F278
 	.text       start:0x803B3ED8 end:0x803B4584
 	.sdata2     start:0x805E0B90 end:0x805E0BB8
 
-musyx/runtime/synth_vsamples.c:
+runtime/synth_vsamples.c:
 	extab       start:0x8000E950 end:0x8000E970
 	extabindex  start:0x8000F278 end:0x8000F2A8
 	.text       start:0x803B4584 end:0x803B4CEC
 	.bss        start:0x80565488 end:0x80565DD8
 
-musyx/runtime/s_data.c:
+runtime/s_data.c:
 	extab       start:0x8000E970 end:0x8000E9A8
 	extabindex  start:0x8000F2A8 end:0x8000F2FC
 	.text       start:0x803B4CEC end:0x803B5500
 	.bss        start:0x80565DD8 end:0x805663D8
 	.sbss       start:0x805D7450 end:0x805D7458
 
-musyx/runtime/hw_dspctrl.c:
+runtime/hw_dspctrl.c:
 	extab       start:0x8000E9A8 end:0x8000E9E8
 	extabindex  start:0x8000F2FC end:0x8000F35C
 	.text       start:0x803B5500 end:0x803B8CA0
@@ -9656,14 +9656,14 @@ musyx/runtime/hw_dspctrl.c:
 	.bss        start:0x805663D8 end:0x80566AB8
 	.sbss       start:0x805D7458 end:0x805D7498
 
-musyx/runtime/hw_volconv.c:
+runtime/hw_volconv.c:
 	extab       start:0x8000E9E8 end:0x8000E9F0
 	extabindex  start:0x8000F35C end:0x8000F368
 	.text       start:0x803B8CA0 end:0x803B9438
 	.data       start:0x804F6EF8 end:0x804F7120
 	.sdata2     start:0x805E0BB8 end:0x805E0BE0
 
-musyx/runtime/snd3d.c:
+runtime/snd3d.c:
 	extab       start:0x8000E9F0 end:0x8000EA30
 	extabindex  start:0x8000F368 end:0x8000F3C8
 	.text       start:0x803B9438 end:0x803BAB54
@@ -9671,16 +9671,16 @@ musyx/runtime/snd3d.c:
 	.sbss       start:0x805D7498 end:0x805D74B8
 	.sdata2     start:0x805E0BE0 end:0x805E0C28
 
-musyx/runtime/snd_init.c:
+runtime/snd_init.c:
 	extab       start:0x8000EA30 end:0x8000EA38
 	extabindex  start:0x8000F3C8 end:0x8000F3D4
 	.text       start:0x803BAB54 end:0x803BAC70
 
-musyx/runtime/snd_math.c:
+runtime/snd_math.c:
 	.text       start:0x803BAC70 end:0x803BADD0
 	.sdata2     start:0x805E0C28 end:0x805E0C40
 
-musyx/runtime/snd_midictrl.c:
+runtime/snd_midictrl.c:
 	extab       start:0x8000EA38 end:0x8000EAE0
 	extabindex  start:0x8000F3D4 end:0x8000F4D0
 	.text       start:0x803BADD0 end:0x803BC91C
@@ -9688,14 +9688,14 @@ musyx/runtime/snd_midictrl.c:
 	.data       start:0x804F7120 end:0x804F7168
 	.bss        start:0x80567958 end:0x8056E158
 
-musyx/runtime/snd_service.c:
+runtime/snd_service.c:
 	extab       start:0x8000EAE0 end:0x8000EAF0
 	extabindex  start:0x8000F4D0 end:0x8000F4E8
 	.text       start:0x803BC91C end:0x803BCAA0
 	.data       start:0x804F7168 end:0x804F7968
 	.sdata      start:0x805D4630 end:0x805D4638
 
-musyx/runtime/hardware.c:
+runtime/hardware.c:
 	extab       start:0x8000EAF0 end:0x8000EB90
 	extabindex  start:0x8000F4E8 end:0x8000F5D8
 	.text       start:0x803BCAA0 end:0x803BDA4C
@@ -9704,96 +9704,96 @@ musyx/runtime/hardware.c:
 	.sbss       start:0x805D74B8 end:0x805D74C8
 	.sdata2     start:0x805E0C40 end:0x805E0C58
 
-musyx/runtime/dsp_import.c:
+runtime/dsp_import.c:
 	.data       start:0x804F7980 end:0x804F9360
 	.sdata      start:0x805D4648 end:0x805D4650
 
-musyx/runtime/hw_aramdma.c:
+runtime/hw_aramdma.c:
 	extab       start:0x8000EB90 end:0x8000EBB8
 	extabindex  start:0x8000F5D8 end:0x8000F614
 	.text       start:0x803BDA4C end:0x803BE320
 	.bss        start:0x8056E158 end:0x8056EA60
 	.sbss       start:0x805D74C8 end:0x805D74E8
 
-musyx/runtime/hw_dolphin.c:
+runtime/hw_dolphin.c:
 	extab       start:0x8000EBB8 end:0x8000EC18
 	extabindex  start:0x8000F614 end:0x8000F6A4
 	.text       start:0x803BE320 end:0x803BE7B0
 	.bss        start:0x8056EA60 end:0x80570AC0
 	.sbss       start:0x805D74E8 end:0x805D7510
 
-musyx/runtime/hw_memory.c:
+runtime/hw_memory.c:
 	extab       start:0x8000EC18 end:0x8000EC28
 	extabindex  start:0x8000F6A4 end:0x8000F6BC
 	.text       start:0x803BE7B0 end:0x803BE804
 
-musyx/runtime/StdReverb/reverb_fx.c:
+runtime/StdReverb/reverb_fx.c:
 	extab       start:0x8000EC28 end:0x8000EC38
 	extabindex  start:0x8000F6BC end:0x8000F6D4
 	.text       start:0x803BE804 end:0x803BE8A0
 
-musyx/runtime/StdReverb/reverb.c:
+runtime/StdReverb/reverb.c:
 	extab       start:0x8000EC38 end:0x8000EC48
 	extabindex  start:0x8000F6D4 end:0x8000F6EC
 	.text       start:0x803BE8A0 end:0x803BF500
 	.data       start:0x804F9360 end:0x804F9380
 	.sdata2     start:0x805E0C58 end:0x805E0C94
 
-musyx/runtime/Chorus/chorus_fx.c:
+runtime/Chorus/chorus_fx.c:
 	extab       start:0x8000EC48 end:0x8000EC58
 	extabindex  start:0x8000F6EC end:0x8000F704
 	.text       start:0x803BF500 end:0x803BFE50
 	.data       start:0x804F9380 end:0x804F9B80
 	.sdata2     start:0x805E0C98 end:0x805E0CA0
 
-pso/audio/AdxAiff.cpp:
+adx/AdxAiff.cpp:
 	.text       start:0x803BFE50 end:0x803C25F8
 	.bss        start:0x80570AC0 end:0x80571480
 	.sdata      start:0x805D4650 end:0x805D4658
 	.sbss       start:0x805D7510 end:0x805D7518
 	.sdata2     start:0x805E0CA0 end:0x805E0CD0
 
-pso/audio/AdxAu.cpp:
+adx/AdxAu.cpp:
 	.text       start:0x803C25F8 end:0x803C34F4
 	.data       start:0x804F9B80 end:0x804F9D80
 	.sdata2     start:0x805E0CD0 end:0x805E0CE0
 
-pso/audio/AdxBsc.cpp:
+adx/AdxBsc.cpp:
 	.text       start:0x803C34F4 end:0x803C40A0
 	.rodata     start:0x8047C520 end:0x8047C568
 	.bss        start:0x80571480 end:0x80572000
 
-pso/audio/AdxSpsd.cpp:
+adx/AdxSpsd.cpp:
 	.text       start:0x803C40A0 end:0x803C45E4
 	.sdata2     start:0x805E0CE0 end:0x805E0CE8
 
-pso/audio/AdxAmp.cpp:
+adx/AdxAmp.cpp:
 	.text       start:0x803C45E4 end:0x803C4630
 
-pso/audio/AdxLock.cpp:
+adx/AdxLock.cpp:
 	.text       start:0x803C4630 end:0x803C46A4
 	.sbss       start:0x805D7518 end:0x805D7520
 
-pso/audio/AdxHeader.cpp:
+adx/AdxHeader.cpp:
 	.text       start:0x803C46A4 end:0x803C4C3C
 	.sdata2     start:0x805E0CE8 end:0x805E0D28
 
-pso/audio/AdxDecode4.cpp:
+adx/AdxDecode4.cpp:
 	.text       start:0x803C4C3C end:0x803C526C
 	.rodata     start:0x8047C568 end:0x8047C5A8
 	.sbss       start:0x805D7520 end:0x805D7528
 
-pso/audio/AdxError.cpp:
+adx/AdxError.cpp:
 	.text       start:0x803C526C end:0x803C58C8
 	.bss        start:0x80572000 end:0x80572120
 	.sbss       start:0x805D7528 end:0x805D7530
 	.sdata2     start:0x805E0D28 end:0x805E0D30
 
-pso/audio/AdxFsServer.cpp:
+adx/AdxFsServer.cpp:
 	.text       start:0x803C58C8 end:0x803C5930
 	.sbss       start:0x805D7530 end:0x805D7538
 
-pso/audio/AdxtInit.cpp:
+adx/AdxtInit.cpp:
 	.text       start:0x803C5930 end:0x803C5B50
 	.rodata     start:0x8047C5A8 end:0x8047C5D8
 	.bss        start:0x80572120 end:0x80572BA0
@@ -9801,47 +9801,47 @@ pso/audio/AdxtInit.cpp:
 	.sbss       start:0x805D7538 end:0x805D7548
 	.sdata2     start:0x805E0D30 end:0x805E0D38
 
-pso/audio/AdxtEntryAfs.cpp:
+adx/AdxtEntryAfs.cpp:
 	.text       start:0x803C5B50 end:0x803C5E78
 	.rodata     start:0x8047C5D8 end:0x8047C600
 	.bss        start:0x80572BA0 end:0x80573100
 	.sbss       start:0x805D7548 end:0x805D7550
 
-pso/audio/AdxEncoder.cpp:
+adx/AdxEncoder.cpp:
 	.text       start:0x803C5E78 end:0x803C84D0
 	.bss        start:0x80573100 end:0x80575140
 	.sdata      start:0x805D4660 end:0x805D4668
 	.sdata2     start:0x805E0D38 end:0x805E0D50
 
-pso/audio/AdxStream.cpp:
+adx/AdxStream.cpp:
 	.text       start:0x803C84D0 end:0x803C90E4
 	.rodata     start:0x8047C600 end:0x8047C690
 	.bss        start:0x80575140 end:0x80575B40
 	.sdata      start:0x805D4668 end:0x805D4678
 	.sbss       start:0x805D7550 end:0x805D7560
 
-pso/audio/AdxTalk.cpp:
+adx/AdxTalk.cpp:
 	.text       start:0x803C90E4 end:0x803CA774
 	.rodata     start:0x8047C690 end:0x8047C6C0
 	.sdata      start:0x805D4678 end:0x805D4680
 	.sbss       start:0x805D7560 end:0x805D7578
 	.sdata2     start:0x805E0D50 end:0x805E0D70
 
-pso/audio/AdxtStart.cpp:
+adx/AdxtStart.cpp:
 	.text       start:0x803CA774 end:0x803CA8B4
 	.rodata     start:0x8047C6C0 end:0x8047C718
 
-pso/audio/AdxtServer.cpp:
+adx/AdxtServer.cpp:
 	.text       start:0x803CA8B4 end:0x803CB384
 	.rodata     start:0x8047C718 end:0x8047C788
 	.sbss       start:0x805D7578 end:0x805D7588
 
-pso/audio/AdxExpand.cpp:
+adx/AdxExpand.cpp:
 	.text       start:0x803CB384 end:0x803CB74C
 	.bss        start:0x80575B40 end:0x80575E80
 	.sbss       start:0x805D7588 end:0x805D7590
 
-pso/audio/AdxManager.cpp:
+adx/AdxManager.cpp:
 	.text       start:0x803CB74C end:0x803CBDE0
 	.rodata     start:0x8047C788 end:0x8047C7E8
 	.data       start:0x804F9D80 end:0x804F9D98
@@ -9850,66 +9850,66 @@ pso/audio/AdxManager.cpp:
 	.sbss       start:0x805D7590 end:0x805D75D0
 	.sdata2     start:0x805E0D70 end:0x805E0D80
 
-pso/audio/AdxUiBridge.cpp:
+adx/AdxUiBridge.cpp:
 	.text       start:0x803CBDE0 end:0x803CBE88
 
-pso/audio/AdxRnaInitBuffer.cpp:
+adx/AdxRnaInitBuffer.cpp:
 	.text       start:0x803CBE88 end:0x803CBEA8
 
-pso/audio/GcrnaBridgeLoop.cpp:
+gcrna/GcrnaBridgeLoop.cpp:
 	.text       start:0x803CBEA8 end:0x803CBEC8
 
-pso/audio/AdxRnaStreamId.cpp:
+adx/AdxRnaStreamId.cpp:
 	.text       start:0x803CBEC8 end:0x803CBEE8
 
-pso/audio/GcrnaBridgeStatus.cpp:
+gcrna/GcrnaBridgeStatus.cpp:
 	.text       start:0x803CBEE8 end:0x803CBF0C
 
-pso/audio/GcrnaBridgePanId.cpp:
+gcrna/GcrnaBridgePanId.cpp:
 	.text       start:0x803CBF0C end:0x803CBF10
 
-pso/audio/GcrnaBridgeReady.cpp:
+gcrna/GcrnaBridgeReady.cpp:
 	.text       start:0x803CBF10 end:0x803CBF30
 
-pso/audio/GcrnaBridge.cpp:
+gcrna/GcrnaBridge.cpp:
 	.text       start:0x803CBF30 end:0x803CC134
 
-pso/audio/AdxfInit.cpp:
+adx/AdxfInit.cpp:
 	.text       start:0x803CC134 end:0x803CC294
 	.rodata     start:0x8047C7E8 end:0x8047C818
 	.bss        start:0x8057B7B0 end:0x8057DF50
 	.sbss       start:0x805D75D0 end:0x805D75E8
 	.sdata2     start:0x805E0D80 end:0x805E0D84
 
-pso/audio/Adxf.cpp:
+adx/Adxf.cpp:
 	.text       start:0x803CC294 end:0x803CD99C
 	.rodata     start:0x8047C818 end:0x8047CF30
 	.bss        start:0x8057DF50 end:0x8057FFD0
 	.sbss       start:0x805D75E8 end:0x805D75F8
 	.sdata2     start:0x805E0D88 end:0x805E0D8C
 
-pso/audio/AixDemuxer.cpp:
+adx/AixDemuxer.cpp:
 	.text       start:0x803CD99C end:0x803CE240
 	.bss        start:0x8057FFD0 end:0x80581330
 	.sdata      start:0x805D4688 end:0x805D4690
 	.sdata2     start:0x805E0D90 end:0x805E0DA0
 
-pso/audio/AixPlayer.cpp:
+adx/AixPlayer.cpp:
 	.text       start:0x803CE240 end:0x803CE568
 	.bss        start:0x80581330 end:0x80581A30
 	.sbss       start:0x805D75F8 end:0x805D7600
 
-pso/system/CvFs.cpp:
+cvfs/CvFs.cpp:
 	.text       start:0x803CE568 end:0x803CFE68
 	.rodata     start:0x8047CF30 end:0x8047DAB8
 	.bss        start:0x80581A30 end:0x80581EA8
 	.sbss       start:0x805D7600 end:0x805D7608
 	.sdata2     start:0x805E0DA0 end:0x805E0DB0
 
-pso/system/movie/CvFsErrorBridge.cpp:
+cvfs/CvFsErrorBridge.cpp:
 	.text       start:0x803CFE68 end:0x803CFEA0
 
-pso/system/movie/Gcci.cpp:
+cvfs/Gcci.cpp:
 	.text       start:0x803CFEA0 end:0x803D0DEC
 	.rodata     start:0x8047DAB8 end:0x8047DCF0
 	.data       start:0x804F9D98 end:0x804F9E00
@@ -9917,40 +9917,40 @@ pso/system/movie/Gcci.cpp:
 	.sdata      start:0x805D4690 end:0x805D4694
 	.sbss       start:0x805D7608 end:0x805D7614
 
-pso/audio/LscLog.cpp:
+lsc/LscLog.cpp:
 	.text       start:0x803D0DEC end:0x803D0F1C
 	.bss        start:0x80582F58 end:0x80583058
 	.sbss       start:0x805D7618 end:0x805D7620
 
-pso/audio/LscStream.cpp:
+lsc/LscStream.cpp:
 	.text       start:0x803D0F1C end:0x803D1C24
 	.rodata     start:0x8047DCF0 end:0x8047DE10
 	.sbss       start:0x805D7620 end:0x805D762C
 
-pso/audio/LscInit.cpp:
+lsc/LscInit.cpp:
 	.text       start:0x803D1C24 end:0x803D1D28
 	.rodata     start:0x8047DE10 end:0x8047DE40
 	.bss        start:0x80583058 end:0x805873D8
 	.sbss       start:0x805D7630 end:0x805D7634
 	.sdata2     start:0x805E0DB0 end:0x805E0DB4
 
-pso/audio/LscServer.cpp:
+lsc/LscServer.cpp:
 	.text       start:0x803D1D28 end:0x803D1FD4
 	.rodata     start:0x8047DE40 end:0x8047DEA0
 	.bss        start:0x805873D8 end:0x80587400
 
-pso/system/MiddlewareInterruptLock.cpp:
+MiddlewareInterruptLock.cpp:
 	.text       start:0x803D1FD4 end:0x803D204C
 	.sbss       start:0x805D7638 end:0x805D7640
 
-pso/audio/SjMemoryBuffer.cpp:
+sj/SjMemoryBuffer.cpp:
 	.text       start:0x803D204C end:0x803D2628
 	.rodata     start:0x8047DEA0 end:0x8047DEB0
 	.data       start:0x804F9E00 end:0x804F9E30
 	.bss        start:0x80587400 end:0x80587880
 	.sbss       start:0x805D7640 end:0x805D7648
 
-pso/audio/SjRingBuffer.cpp:
+sj/SjRingBuffer.cpp:
 	.text       start:0x803D2628 end:0x803D2E94
 	.rodata     start:0x8047DEB0 end:0x8047DEF0
 	.data       start:0x804F9E30 end:0x804F9E60
@@ -9958,19 +9958,19 @@ pso/audio/SjRingBuffer.cpp:
 	.sbss       start:0x805D7648 end:0x805D7650
 	.sdata2     start:0x805E0DB8 end:0x805E0DC0
 
-pso/system/RefCountedWorkBuffer.cpp:
+RefCountedWorkBuffer.cpp:
 	.text       start:0x803D2E94 end:0x803D3194
 	.data       start:0x804F9E60 end:0x804FA020
 	.bss        start:0x8058A880 end:0x8058B480
 	.sbss       start:0x805D7650 end:0x805D7658
 
-pso/audio/CriSvm.cpp:
+svm/CriSvm.cpp:
 	.text       start:0x803D3194 end:0x803D39F8
 	.rodata     start:0x8047DEF0 end:0x8047DF90
 	.bss        start:0x8058B480 end:0x8058B6F0
 	.sbss       start:0x805D7658 end:0x805D7678
 
-pso/system/movie/Mfci.cpp:
+mfci/Mfci.cpp:
 	.text       start:0x803D39F8 end:0x803D43C8
 	.rodata     start:0x8047DF90 end:0x8047E220
 	.data       start:0x804FA020 end:0x804FA088
@@ -9978,10 +9978,10 @@ pso/system/movie/Mfci.cpp:
 	.sbss       start:0x805D7678 end:0x805D7680
 	.sdata2     start:0x805E0DC0 end:0x805E0DC8
 
-pso/audio/GcrnaStreamControl.cpp:
+gcrna/GcrnaStreamControl.cpp:
 	.text       start:0x803D43C8 end:0x803D4CA0
 
-pso/audio/GcrnaStream.cpp:
+gcrna/GcrnaStream.cpp:
 	.text       start:0x803D4CA0 end:0x803D6140
 	.rodata     start:0x8047E220 end:0x8047E3C8
 	.data       start:0x804FA088 end:0x804FA4F0
@@ -9989,47 +9989,47 @@ pso/audio/GcrnaStream.cpp:
 	.sbss       start:0x805D7680 end:0x805D76A0
 	.sdata2     start:0x805E0DC8 end:0x805E0DCC
 
-pso/audio/GcrnaError.cpp:
+gcrna/GcrnaError.cpp:
 	.text       start:0x803D6140 end:0x803D6214
 	.bss        start:0x8058C960 end:0x8058CA60
 	.sbss       start:0x805D76A0 end:0x805D76A8
 
-pso/math/BinomialCoefficient.cpp:
+BinomialCoefficient.c:
 	.text       start:0x803D6214 end:0x803D6438
 	.sbss       start:0x805D76A8 end:0x805D76AC
 	.sdata2     start:0x805E0DD0 end:0x805E0DE0
 
-pso/ui/window/TruncFloat.cpp:
+TruncFloat.c:
 	.text       start:0x803D6438 end:0x803D647C
 	.sdata2     start:0x805E0DE0 end:0x805E0DE4
 
-pso/math/SinCosTable.cpp:
+SinCosTable.c:
 	.text       start:0x803D647C end:0x803D64F8
 	.sdata2     start:0x805E0DE8 end:0x805E0DEC
 
-pso/render/NinjaCameraInit.cpp:
+NinjaCameraInit.c:
 	.text       start:0x803D64F8 end:0x803D6538
 	.sdata2     start:0x805E0DF0 end:0x805E0DFC
 
-pso/render/GinjaView.cpp:
+GinjaView.c:
 	.text       start:0x803D6538 end:0x803D66DC
 	.data       start:0x804FA4F0 end:0x804FA500
 	.sdata2     start:0x805E0E00 end:0x805E0E0C
 
-pso/render/GinjaScreen.cpp:
+GinjaScreen.c:
 	.text       start:0x803D66DC end:0x803D676C
 	.sdata2     start:0x805E0E10 end:0x805E0E18
 
-pso/render/GinjaPerspective.cpp:
+GinjaPerspective.c:
 	.text       start:0x803D676C end:0x803D6960
 	.bss        start:0x8058CA60 end:0x8058CAB8
 	.sdata2     start:0x805E0E18 end:0x805E0E50
 
-pso/animation/MotionSampling.cpp:
+MotionSampling.c:
 	.text       start:0x803D6960 end:0x803D749C
 	.sdata2     start:0x805E0E50 end:0x805E0E88
 
-pso/animation/MotionContext.cpp:
+MotionContext.c:
 	.text       start:0x803D749C end:0x803D8030
 	.rodata     start:0x8047E3C8 end:0x8047E3D4
 	.data       start:0x804FA500 end:0x804FA540
@@ -10038,10 +10038,10 @@ pso/animation/MotionContext.cpp:
 	.sbss       start:0x805D76B0 end:0x805D76B8
 	.sdata2     start:0x805E0E88 end:0x805E0EA0
 
-pso/render/MotionDrawState.cpp:
+MotionDrawState.c:
 	.sbss       start:0x805D76B8 end:0x805D76C0
 
-pso/render/DebugFont.cpp:
+DebugFont.c:
 	.text       start:0x803D8030 end:0x803D8BAC
 	.data       start:0x804FA540 end:0x804FC540
 	.bss        start:0x8058CB48 end:0x8058CB68
@@ -10049,59 +10049,59 @@ pso/render/DebugFont.cpp:
 	.sbss       start:0x805D76C0 end:0x805D76E0
 	.sdata2     start:0x805E0EA0 end:0x805E0ED8
 
-pso/math/MatrixVector.cpp:
+MatrixVector.c:
 	.text       start:0x803D8BAC end:0x803D8DE0
 	.sdata      start:0x805D46A8 end:0x805D46B0
 	.sdata2     start:0x805E0ED8 end:0x805E0EE8
 
-pso/math/QuaternionBlend.cpp:
+QuaternionBlend.c:
 	.text       start:0x803D8DE0 end:0x803D8F74
 	.sdata2     start:0x805E0EE8 end:0x805E0F00
 
-pso/math/MatrixReflect.cpp:
+MatrixReflect.c:
 	.text       start:0x803D8F74 end:0x803D929C
 	.sdata2     start:0x805E0F00 end:0x805E0F38
 
-pso/math/MatrixTransforms.cpp:
+MatrixTransforms.c:
 	.text       start:0x803D929C end:0x803D9650
 	.sdata2     start:0x805E0F38 end:0x805E0F48
 
-pso/math/MatrixTranslate.cpp:
+MatrixTranslate.c:
 	.text       start:0x803D9650 end:0x803D96A8
 	.sdata      start:0x805D46B0 end:0x805D46B8
 
-pso/system/MatrixStack.cpp:
+MatrixStack.c:
 	.text       start:0x803D96A8 end:0x803D9FF0
 	.sdata      start:0x805D46B8 end:0x805D46C0
 	.sdata2     start:0x805E0F48 end:0x805E0F58
 
-pso/system/StringCharTable.cpp:
+StringCharTable.c:
 	.text       start:0x803D9FF0 end:0x803DA038
 
-pso/ui/frontend/TextureNameExtension.cpp:
+TextureNameExtension.c:
 	.text       start:0x803DA038 end:0x803DA12C
 
-pso/render/GinjaTextureAlloc.cpp:
+GinjaTextureAlloc.c:
 	.text       start:0x803DA12C end:0x803DA16C
 
-pso/render/TextureListRelease.cpp:
+TextureListRelease.c:
 	.text       start:0x803DA16C end:0x803DA204
 
-pso/render/GinjaTextureTable.cpp:
+GinjaTextureTable.c:
 	.text       start:0x803DA204 end:0x803DA798
 
-pso/render/TextureState.cpp:
+TextureState.c:
 	.text       start:0x803DA798 end:0x803DAF30
 
-pso/render/GinjaTextureHeader.cpp:
+GinjaTextureHeader.c:
 	.text       start:0x803DAF30 end:0x803DB23C
 
-pso/render/GinjaModelQueue.cpp:
+GinjaModelQueue.c:
 	.text       start:0x803DB23C end:0x803DB470
 	.bss        start:0x8058CB68 end:0x8058CD7C
 	.sdata2     start:0x805E0F58 end:0x805E0F68
 
-pso/render/GinjaMaterial.cpp:
+GinjaMaterial.c:
 	.text       start:0x803DB470 end:0x803DC88C
 	.data       start:0x804FC540 end:0x804FC668
 	.bss        start:0x8058CD80 end:0x8058CE10
@@ -10109,16 +10109,16 @@ pso/render/GinjaMaterial.cpp:
 	.sbss       start:0x805D76E0 end:0x805D7710
 	.sdata2     start:0x805E0F68 end:0x805E0F80
 
-pso/render/ModelDrawContext.cpp:
+ModelDrawContext.c:
 	.text       start:0x803DC88C end:0x803DCDA8
 	.rodata     start:0x8047E3D8 end:0x8047E428
 	.bss        start:0x8058CE10 end:0x8058CE40
 	.sbss       start:0x805D7710 end:0x805D7718
 
-pso/render/MaterialAlphaCompare.cpp:
+MaterialAlphaCompare.c:
 	.text       start:0x803DCDA8 end:0x803DCDB0
 
-pso/render/gjSystem.c:
+gjSystem.c:
 	.text       start:0x803DCDB0 end:0x803DD5E0
 	.data       start:0x804FC668 end:0x804FC688
 	.bss        start:0x8058CE40 end:0x8058D528
@@ -10126,143 +10126,143 @@ pso/render/gjSystem.c:
 	.sbss       start:0x805D7718 end:0x805D7748
 	.sdata2     start:0x805E0F80 end:0x805E0FB0
 
-pso/render/RenderSbssGlobals.cpp:
+RenderSbssGlobals.c:
 	.sbss       start:0x805D7748 end:0x805D77A0
 
-pso/render/RenderUtilSdata.cpp:
+RenderUtilSdata.c:
 	.sdata      start:0x805D46D0 end:0x805D46D8
 
-pso/render/TextureLoad.cpp:
+TextureLoad.c:
 	.text       start:0x803DD5E0 end:0x803DE778
 	.data       start:0x804FC688 end:0x804FC698
 	.bss        start:0x8058D528 end:0x8058D880
 	.sdata      start:0x805D46D8 end:0x805D46E0
 	.sbss       start:0x805D77A0 end:0x805D77A8
 
-pso/system/MemoryMove.cpp:
+MemoryMove.c:
 	.text       start:0x803DE778 end:0x803DE7E0
 
-pso/system/memory.cpp:
+memory.c:
 	.text       start:0x803DE7E0 end:0x803DE9C4
 	.rodata     start:0x8047E428 end:0x8047E438
 	.sbss       start:0x805D77A8 end:0x805D77B0
 
-pso/render/ChunkMaterialState.cpp:
+ChunkMaterialState.c:
 	.text       start:0x803DE9C4 end:0x803DEE48
 	.data       start:0x804FC698 end:0x804FC744
 	.bss        start:0x8058D880 end:0x8058DB90
 	.sdata      start:0x805D46E0 end:0x805D46E8
 	.sdata2     start:0x805E0FB0 end:0x805E0FC4
 
-pso/system/DiscDirectory.cpp:
+DiscDirectory.c:
 	.text       start:0x803DEE48 end:0x803DEE6C
 
-pso/ui/window/ScreenQuadDraw.cpp:
+ScreenQuadDraw.c:
 	.text       start:0x803DEE6C end:0x803DF220
 	.sbss       start:0x805D77B0 end:0x805D77B4
 	.sdata2     start:0x805E0FC8 end:0x805E0FCC
 
-pso/render/gjLight.c:
+gjLight.c:
 	.text       start:0x803DF220 end:0x803DF578
 	.data       start:0x804FC748 end:0x804FC780
 	.sdata2     start:0x805E0FD0 end:0x805E0FD8
 
-pso/system/TrailStrip.cpp:
+TrailStrip.c:
 	.text       start:0x803DF578 end:0x803DF7A8
 
-pso/math/BoxOverlap.cpp:
+BoxOverlap.c:
 	.text       start:0x803DF7A8 end:0x803E112C
 	.rodata     start:0x8047E438 end:0x8047E498
 	.sdata2     start:0x805E0FD8 end:0x805E1000
 
-pso/math/BoxSphereContact.cpp:
+BoxSphereContact.c:
 	.text       start:0x803E112C end:0x803E18C0
 	.rodata     start:0x8047E498 end:0x8047E570
 	.sdata2     start:0x805E1000 end:0x805E1020
 
-pso/math/PointLineDistance.cpp:
+PointLineDistance.c:
 	.text       start:0x803E18C0 end:0x803E1A58
 	.sdata2     start:0x805E1020 end:0x805E1038
 
-pso/render/GinjaDrawUtil.cpp:
+GinjaDrawUtil.c:
 	.text       start:0x803E1A58 end:0x803E1EE8
 	.data       start:0x804FC780 end:0x804FC7F8
 	.bss        start:0x8058DB90 end:0x8058DBB0
 	.sdata      start:0x805D46E8 end:0x805D46F0
 	.sdata2     start:0x805E1038 end:0x805E1050
 
-pso/render/nuReLoadTexture.c:
+nuReLoadTexture.c:
 	.text       start:0x803E1EE8 end:0x803E1F60
 	.data       start:0x804FC7F8 end:0x804FC810
 	.sdata      start:0x805D46F0 end:0x805D46F8
 
-pso/render/SceneFog.cpp:
+SceneFog.c:
 	.text       start:0x803E1F60 end:0x803E20B0
 	.sdata      start:0x805D46F8 end:0x805D4700
 	.sbss       start:0x805D77B8 end:0x805D77D0
 	.sdata2     start:0x805E1050 end:0x805E1058
 
-pso/render/ScreenSpaceMatrix.cpp:
+ScreenSpaceMatrix.c:
 	.text       start:0x803E20B0 end:0x803E21B8
 	.sdata2     start:0x805E1058 end:0x805E1070
 
-pso/render/ScreenPrimitiveDraw.cpp:
+ScreenPrimitiveDraw.c:
 	.text       start:0x803E21B8 end:0x803E2810
 	.bss        start:0x8058DBB0 end:0x8058DBD0
 	.sdata2     start:0x805E1070 end:0x805E1074
 
-pso/render/TexturedVertexDraw.cpp:
+TexturedVertexDraw.c:
 	.text       start:0x803E2810 end:0x803E29B0
 	.sdata2     start:0x805E1078 end:0x805E107C
 
-pso/effect/particle/ParticleStrip.cpp:
+ParticleStrip.c:
 	.text       start:0x803E29B0 end:0x803E2BAC
 
-pso/render/ProjectedColorDraw.cpp:
+ProjectedColorDraw.c:
 	.text       start:0x803E2BAC end:0x803E2D50
 	.sdata2     start:0x805E1080 end:0x805E1084
 
-pso/render/ProjectedStripDraw.cpp:
+ProjectedStripDraw.c:
 	.text       start:0x803E2D50 end:0x803E2F28
 	.sdata2     start:0x805E1088 end:0x805E1090
 
-pso/render/ChunkModelDraw.cpp:
+ChunkModelDraw.c:
 	.text       start:0x803E2F28 end:0x803E4954
 	.data       start:0x804FC810 end:0x804FC828
 	.bss        start:0x8058DBD0 end:0x8058DC00
 	.sbss       start:0x805D77D0 end:0x805D7808
 	.sdata2     start:0x805E1090 end:0x805E10B0
 
-pso/render/ChunkMotionDraw.cpp:
+ChunkMotionDraw.c:
 	.text       start:0x803E4954 end:0x803E4CE0
 	.sbss       start:0x805D7808 end:0x805D7810
 
-pso/enemy/berura/ChunkModelNodeCallback.cpp:
+ChunkModelNodeCallback.c:
 	.text       start:0x803E4CE0 end:0x803E4CE8
 	.sbss       start:0x805D7810 end:0x805D7818
 
-pso/render/ChunkVertexColorCache.cpp:
+ChunkVertexColorCache.c:
 	.text       start:0x803E4CE8 end:0x803E4D8C
 	.sdata2     start:0x805E10B0 end:0x805E10B8
 
-pso/render/ShapeMotionDraw.cpp:
+ShapeMotionDraw.c:
 	.text       start:0x803E4D8C end:0x803E5668
 	.data       start:0x804FC828 end:0x804FC854
 	.bss        start:0x8058DC00 end:0x8058DC48
 	.sbss       start:0x805D7818 end:0x805D781C
 	.sdata2     start:0x805E10B8 end:0x805E10BC
 
-pso/quest/QuestDownloadRequests.cpp:
+AskRequests.cpp:
 	.text       start:0x803E5668 end:0x803E6970
 	.rodata     start:0x8047E570 end:0x8047E698
 	.bss        start:0x8058DC48 end:0x8058DE08
 	.sbss       start:0x805D7820 end:0x805D784C
 	.sdata2     start:0x805E10C0 end:0x805E10C8
 
-pso/quest/QuestDownloadCharTables.c:
+AskCharTables.c:
 	.rodata     start:0x8047E698 end:0x8047EA28
 
-pso/quest/AskDicFile.cpp:
+AskDicFile.cpp:
 	.text       start:0x803E6970 end:0x803E8918
 	.rodata     start:0x8047EA28 end:0x8047F0F8
 	.data       start:0x804FC858 end:0x804FC8F8
@@ -10270,21 +10270,21 @@ pso/quest/AskDicFile.cpp:
 	.sbss       start:0x805D7850 end:0x805D7864
 	.sdata2     start:0x805E10C8 end:0x805E10D0
 
-pso/quest/QuestDownloadNameCache.cpp:
+AskNameCache.cpp:
 	.text       start:0x803E8918 end:0x803E9A24
 	.bss        start:0x80591EC8 end:0x80595008
 	.sbss       start:0x805D7868 end:0x805D787C
 
-pso/quest/QuestDownloadBuffers.cpp:
+AskBuffers.cpp:
 	.bss        start:0x80595008 end:0x80596668
 	.sbss       start:0x805D7880 end:0x805D7890
 
-pso/quest/AskDicLookup.cpp:
+AskDicLookup.cpp:
 	.text       start:0x803E9A24 end:0x803EB0D8
 	.rodata     start:0x8047F0F8 end:0x8047F9B8
 	.data       start:0x804FC8F8 end:0x804FCD0C
 
-pso/quest/AskDicConvert.cpp:
+AskDicConvert.cpp:
 	.text       start:0x803EB0D8 end:0x803F09A4
 	.rodata     start:0x8047F9B8 end:0x8047FCB8
 	.data       start:0x804FCD10 end:0x804FCD34
@@ -10292,24 +10292,24 @@ pso/quest/AskDicConvert.cpp:
 	.sbss       start:0x805D7890 end:0x805D7908
 	.sdata2     start:0x805E10D0 end:0x805E10D8
 
-pso/quest/QuestDownloadAramFile.cpp:
+AskAramFile.cpp:
 	.text       start:0x803F09A4 end:0x803F0C50
 	.rodata     start:0x8047FCB8 end:0x8047FCD8
 	.bss        start:0x805A06C0 end:0x805A2720
 	.sbss       start:0x805D7908 end:0x805D7930
 	.sdata2     start:0x805E10D8 end:0x805E10E8
 
-pso/ui/keyboard/KBDXfer.c:
+KBDXfer.c:
 	.text       start:0x803F0C50 end:0x803F1804
 	.data       start:0x804FCD38 end:0x804FCD48
 	.bss        start:0x805A2720 end:0x805A28C0
 	.sbss       start:0x805D7930 end:0x805D7934
 
-pso/system/SiPolling.cpp:
+SiPolling.cpp:
 	.text       start:0x803F1804 end:0x803F18B8
 	.sbss       start:0x805D7938 end:0x805D7940
 
-pso/system/save/McFsGc.cpp:
+McFsGc.cpp:
 	.text       start:0x803F18B8 end:0x803F339C
 	.rodata     start:0x8047FCD8 end:0x8047FD28
 	.data       start:0x804FCD48 end:0x804FCE38
@@ -10318,43 +10318,43 @@ pso/system/save/McFsGc.cpp:
 	.sbss       start:0x805D7940 end:0x805D7964
 	.sdata2     start:0x805E10E8 end:0x805E10F8
 
-pso/system/save/McFsGcRequests.cpp:
+McFsGcRequests.cpp:
 	.text       start:0x803F339C end:0x803F3BF8
 
-pso/network/NetworkConfig.cpp:
+NetworkConfig.cpp:
 	.text       start:0x803F3BF8 end:0x803F3DD4
 	.data       start:0x804FCE38 end:0x804FCE68
 	.sbss       start:0x805D7980 end:0x805D7988 align:32
 	.sdata2     start:0x805E10F8 end:0x805E1100
 
-pso/network/NetworkInfoRequests.cpp:
+NetworkInfoRequests.cpp:
 	.text       start:0x803F3DD4 end:0x803F3F64
 
-pso/network/NetworkInfoLoader.cpp:
+NetworkInfoLoader.cpp:
 	.text       start:0x803F3F64 end:0x803F4D84
 	.data       start:0x804FCE68 end:0x804FD334
 	.bss        start:0x805A5F00 end:0x805A8AE8
 	.sdata      start:0x805D4708 end:0x805D4710
 	.sbss       start:0x805D79A0 end:0x805D79E8 align:32
 
-pso/network/NetworkInfoEntry.cpp:
+NetworkInfoEntry.cpp:
 	.text       start:0x803F4D84 end:0x803F632C
 
-pso/network/NetworkInfoCodec.cpp:
+NetworkInfoCodec.cpp:
 	.text       start:0x803F632C end:0x803F7678
 	.data       start:0x804FD338 end:0x804FD350
 	.bss        start:0x805A8AE8 end:0x805A9008
 	.sdata      start:0x805D4710 end:0x805D47F0
 	.sbss       start:0x805D79E8 end:0x805D79F8
 
-pso/network/NetAuthSecrets.c:
+NetAuthSecrets.c:
 	.text       start:0x803F7678 end:0x803F76F0
 	.rodata     start:0x8047FD28 end:0x8047FD38
 	.data       start:0x804FD350 end:0x804FD360
 	.sdata2     start:0x805E1100 end:0x805E1108
 
-pso/network/NetworkTransport.c:
-	.text       start:0x803F76F0 end:0x803F86BC
+NetworkTransport.c:
+	.text       start:0x803F76F0 end:0x803F8470
 	.rodata     start:0x8047FD38 end:0x8047FDE0
 	.data       start:0x804FD360 end:0x804FD380
 	.bss        start:0x805A9008 end:0x805AEEB0
@@ -10362,17 +10362,17 @@ pso/network/NetworkTransport.c:
 	.sbss       start:0x805D79F8 end:0x805D7A40
 	.sdata2     start:0x805E1108 end:0x805E1150
 
-pso/network/NetConfig.c:
-	.text       start:0x803F86BC end:0x803F8E08
+NetConfig.c:
+	.text       start:0x803F8470 end:0x803F8E08
 	.bss        start:0x805AEEB0 end:0x805BE070
 	.sdata      start:0x805D47F8 end:0x805D4818
 	.sbss       start:0x805D7A40 end:0x805D7A70
 
-pso/network/NetworkRuntime.c:
+NetworkRuntime.c:
 	.text       start:0x803F8E08 end:0x803F97B8
 	.bss        start:0x805BE070 end:0x805BFEC0
 
-pso/network/NetworkThreadRuntime.c:
+NetworkThreadRuntime.c:
 	.text       start:0x803F97B8 end:0x803FAEA0
 	.data       start:0x804FD380 end:0x804FD3A8
 	.bss        start:0x805BFEC0 end:0x805BFF68
@@ -10380,38 +10380,38 @@ pso/network/NetworkThreadRuntime.c:
 	.sbss       start:0x805D7A70 end:0x805D7A78
 	.sdata2     start:0x805E1150 end:0x805E1158
 
-pso/network/PppApi.c:
+PppApi.c:
 	.text       start:0x803FAEA0 end:0x803FC178
 	.bss        start:0x805BFF68 end:0x805C0180
 	.sbss       start:0x805D7A78 end:0x805D7A98
 
-pso/network/PppChap.c:
+PppChap.c:
 	.text       start:0x803FC178 end:0x803FCF44
 	.rodata     start:0x8047FDE0 end:0x8047FE18
 	.bss        start:0x805C0180 end:0x805C0310
 	.sbss       start:0x805D7A98 end:0x805D7AA0
 
-pso/network/Ppp.c:
+Ppp.c:
 	.text       start:0x803FCF44 end:0x803FD0C0
 	.sdata2     start:0x805E1158 end:0x805E1170
 
-pso/network/NetPppLink.c:
+NetPppLink.c:
 	.text       start:0x803FD0C0 end:0x803FD694
 	.bss        start:0x805C0310 end:0x805C0328
 
-pso/network/PppFsm.c:
+PppFsm.c:
 	.text       start:0x803FD694 end:0x803FED78
 	.data       start:0x804FD3A8 end:0x804FD628
 	.sbss       start:0x805D7AA0 end:0x805D7AA8
 
-pso/network/PppIpcp.c:
+PppIpcp.c:
 	.text       start:0x803FED78 end:0x804004DC
 	.rodata     start:0x8047FE18 end:0x8047FE50
 	.bss        start:0x805C0328 end:0x805C0400
 	.sbss       start:0x805D7AA8 end:0x805D7AB0
 	.sdata2     start:0x805E1170 end:0x805E1178
 
-pso/network/PppLcp.c:
+PppLcp.c:
 	.text       start:0x804004DC end:0x80401A68
 	.rodata     start:0x8047FE50 end:0x8047FE78
 	.data       start:0x804FD628 end:0x804FD650
@@ -10419,162 +10419,162 @@ pso/network/PppLcp.c:
 	.sbss       start:0x805D7AB0 end:0x805D7AB8
 	.sdata2     start:0x805E1178 end:0x805E1180
 
-pso/network/PppBuffer.c:
+PppBuffer.c:
 	.text       start:0x80401A68 end:0x80401D2C
 	.bss        start:0x805C04A8 end:0x805C04D8
 
-pso/network/PppMd5.c:
+PppMd5.c:
 	.text       start:0x80401D2C end:0x80402ADC
 	.rodata     start:0x8047FE78 end:0x8047FEB8
 
-pso/network/NetByteOrder.c:
+NetByteOrder.c:
 	.text       start:0x80402ADC end:0x80402B60
 
-pso/network/PppPap.c:
+PppPap.c:
 	.text       start:0x80402B60 end:0x804036FC
 	.rodata     start:0x8047FEB8 end:0x8047FF10
 	.bss        start:0x805C04D8 end:0x805C0638
 	.sbss       start:0x805D7AB8 end:0x805D7AC0
 	.sdata2     start:0x805E1180 end:0x805E1188
 
-pso/network/PppControl.c:
+PppControl.c:
 	.text       start:0x804036FC end:0x80403F4C
 	.bss        start:0x805C0638 end:0x805C06D8
 
-pso/network/PppVj.c:
+PppVj.c:
 	.text       start:0x80403F4C end:0x804048E8
 	.sbss       start:0x805D7AC0 end:0x805D7AC8
 
-pso/network/PppVjCompress.c:
+PppVjCompress.c:
 	.text       start:0x804048E8 end:0x804050DC
 	.data       start:0x804FD650 end:0x804FD690
 	.bss        start:0x805C06D8 end:0x805C18B0
 
-pso/network/PppFraming.c:
+PppFraming.c:
 	.text       start:0x804050DC end:0x80407358
 	.bss        start:0x805C18B0 end:0x805C1AB0
 	.sbss       start:0x805D7AC8 end:0x805D7AF8
 
-pso/network/NetArp.c:
+NetArp.c:
 	.text       start:0x80407358 end:0x8040874C
 	.bss        start:0x805C1AB0 end:0x805C1AD8
 
-pso/network/NetEthernet.c:
+NetEthernet.c:
 	.text       start:0x8040874C end:0x80409818
 	.bss        start:0x805C1AD8 end:0x805C1AF0
 
-pso/network/NetHandlerTable.c:
+NetHandlerTable.c:
 	.text       start:0x80409818 end:0x8040A3C0
 	.sbss       start:0x805D7AF8 end:0x805D7B00
 
-pso/network/NetDns.c:
+NetDns.c:
 	.text       start:0x8040A3C0 end:0x8040CB44
 	.bss        start:0x805C1AF0 end:0x805C1B38
 
-pso/network/NetIcmp.c:
+NetIcmp.c:
 	.text       start:0x8040CB44 end:0x8040D120
 	.data       start:0x804FD690 end:0x804FD6E0
 
-pso/network/NetIcmp6.c:
+NetIcmp6.c:
 	.text       start:0x8040D120 end:0x8040D86C
 
-pso/network/NetAddrFamily.c:
+NetAddrFamily.c:
 	.text       start:0x8040D86C end:0x8040DD68
 
-pso/network/NetIpv4.c:
+NetIpv4.c:
 	.text       start:0x8040DD68 end:0x8040ED28
 	.bss        start:0x805C1B38 end:0x805C1B60
 
-pso/network/NetIpv4Route.c:
+NetIpv4Route.c:
 	.text       start:0x8040ED28 end:0x8040FF0C
 	.bss        start:0x805C1B60 end:0x805C1B78
 
-pso/network/NetIpv6.c:
+NetIpv6.c:
 	.text       start:0x8040FF0C end:0x8041112C
 	.data       start:0x804FD6E0 end:0x804FD7D8
 	.bss        start:0x805C1B78 end:0x805C1BB8
 
-pso/network/NetIpv6Route.c:
+NetIpv6Route.c:
 	.text       start:0x8041112C end:0x8041509C
 	.data       start:0x804FD7D8 end:0x804FD890
 	.bss        start:0x805C1BB8 end:0x805C1BE0
 
-pso/network/NetLoopback.c:
+NetLoopback.c:
 	.text       start:0x8041509C end:0x80415650
 	.bss        start:0x805C1BE0 end:0x805C1BF8
 
-pso/network/NetBufferPool.c:
+NetBufferPool.c:
 	.text       start:0x80415650 end:0x80415AEC
 	.bss        start:0x805C1BF8 end:0x805C1C08
 
-pso/network/NetIPv6NeighborDiscovery.c:
+NetIPv6NeighborDiscovery.c:
 	.text       start:0x80415AEC end:0x80418A7C
 	.bss        start:0x805C1C08 end:0x805C1C38
 
-pso/network/NetFragment.c:
+NetFragment.c:
 	.text       start:0x80418A7C end:0x80419A00
 	.bss        start:0x805C1C38 end:0x805C1C50
 
-pso/network/NetDispatcher.c:
+NetDispatcher.c:
 	.text       start:0x80419A00 end:0x8041A1D8
 	.bss        start:0x805C1C50 end:0x805C1D48
 
-pso/network/NetTcp.c:
+NetTcp.c:
 	.text       start:0x8041A1D8 end:0x8041ED8C
 	.bss        start:0x805C1D48 end:0x805C1DF0
 
-pso/network/SocketProtocolRuntime.c:
+SocketProtocolRuntime.c:
 	.text       start:0x8041ED8C end:0x80420C5C
 	.data       start:0x804FD890 end:0x804FD948
 
-pso/network/NetUdp.c:
+NetUdp.c:
 	.text       start:0x80420C5C end:0x80421620
 	.bss        start:0x805C1DF0 end:0x805C1E00
 
-pso/network/NetApi.c:
+NetApi.c:
 	.text       start:0x80421620 end:0x80423298
 	.rodata     start:0x8047FF10 end:0x80480138
 	.sbss       start:0x805D7B00 end:0x805D7B08
 	.sdata2     start:0x805E1188 end:0x805E1190
 
-pso/network/NetDhcp.c:
+NetDhcp.c:
 	.text       start:0x80423298 end:0x804253A0
 	.data       start:0x804FD948 end:0x804FD9D8
 	.bss        start:0x805C1E00 end:0x805C30C0
 	.sdata      start:0x805D4820 end:0x805D4828
 	.sbss       start:0x805D7B08 end:0x805D7BA8
 
-pso/network/NetworkPacketRuntime.c:
+NetworkPacketRuntime.c:
 	.text       start:0x804253A0 end:0x80425B70
 	.bss        start:0x805C30C0 end:0x805CF240
 	.sbss       start:0x805D7BA8 end:0x805D7BB0
 
-pso/network/NetworkMessageTransport.c:
+NetworkMessageTransport.c:
 	.text       start:0x80425B70 end:0x80426CAC
 	.bss        start:0x805CF240 end:0x805CFC20
 	.sdata      start:0x805D4828 end:0x805D4830
 	.sbss       start:0x805D7BB0 end:0x805D7BD0
 	.sdata2     start:0x805E1190 end:0x805E1198
 
-pso/network/NetPppoe.c:
+NetPppoe.c:
 	.text       start:0x80426CAC end:0x80428374
 	.bss        start:0x805CFC20 end:0x805D0A40
 
-pso/network/ModemSession.c:
+ModemSession.c:
 	.text       start:0x80428374 end:0x80429598
 	.rodata     start:0x80480138 end:0x804801F8
 	.bss        start:0x805D0A40 end:0x805D0AA0
 	.sbss       start:0x805D7BD0 end:0x805D7C2C
 	.sdata2     start:0x805E1198 end:0x805E11F0
 
-pso/network/eth.c:
+eth.c:
 	.text       start:0x80429598 end:0x8042BF48
 	.data       start:0x804FD9D8 end:0x804FDA20
 	.bss        start:0x805D0AA0 end:0x805D1D20
 	.sdata      start:0x805D4830 end:0x805D4840
 	.sbss       start:0x805D7C30 end:0x805D7C90
 
-pso/network/mdm.c:
+mdm.c:
 	.text       start:0x8042BF48 end:0x8042E8C4
 	.rodata     start:0x804801F8 end:0x80480240
 	.data       start:0x804FDA20 end:0x804FDAD0
@@ -10582,11 +10582,11 @@ pso/network/mdm.c:
 	.sdata      start:0x805D4840 end:0x805D498C
 	.sbss       start:0x805D7C90 end:0x805D7CA8
 
-pso/system/LaunchDol.cpp:
+LaunchDol.cpp:
 	.text       start:0x8042E8C4 end:0x8042E9FC
 	.sbss       start:0x805D7CA8 end:0x805D7CB0
 
-pso/ui/frontend/ntUtl.cpp:
+ntUtl.cpp:
 	.text       start:0x8042E9FC end:0x8042F13C
 	.rodata     start:0x80480240 end:0x804805C8
 	.sbss       start:0x805D7CB0 end:0x805D7CCC

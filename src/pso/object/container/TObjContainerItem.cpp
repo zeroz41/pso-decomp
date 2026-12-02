@@ -1,6 +1,6 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/object/container/ContainerResources.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/object/container/ContainerBreakEffects.h"
@@ -17,11 +17,11 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/key/TOKeyAncient01.h"
 #include "pso/npc/TObjNpcEnemy.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/TObjChip.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/container/TObjContainerItem.h"
@@ -37,19 +37,19 @@
 #include "pso/object/cave/TOAirconCave01.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/TMotorcycle.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/object/seabed/TObjSeabedSuisoBrakable.h"
 #include "pso/object/container/TContainerAncient01.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixOps.h>
 
 
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/object/base/TObjCollidable.h"

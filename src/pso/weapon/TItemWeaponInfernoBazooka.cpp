@@ -3,25 +3,25 @@
 #include "pso/item/TItemEquipBase.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemAttacker.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/weapon/TWeaponCasing.h"
 #include "pso/system/vector.h"
 #include "pso/item/TItem.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/weapon/TItemWeapon.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/effect/item/TItemEffFlame.h"
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include "AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 

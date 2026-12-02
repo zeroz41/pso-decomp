@@ -14,22 +14,22 @@
 #include "pso/render/MaterialColorFade.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
 #include "pso/effect/item/TItemEffPG.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/item/TItemAttackColBase.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first, so
 // the vtables come out in the original's order.

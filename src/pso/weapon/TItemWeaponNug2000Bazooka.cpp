@@ -6,7 +6,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/technique/TFireExplosion.h"
 #include "pso/weapon/TExplosionCollider.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void spawn_nug2000_wall_explosion(s32 item_id, const Vec *pos, Vec *velocity) {
     TItemWeapon *weapon = static_cast<TItemWeapon *>(find_item_by_id(item_id));

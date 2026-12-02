@@ -1,7 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 // Compiled -inline off,deferred: the functions are written from the last
 // (load_resources) back to the first, so CodeWarrior
 // emits them in address order and the TBoss6RockMarker vtable before TBoss6Rock's.
@@ -14,28 +14,28 @@
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/boss/TBoss6RockMarker.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/psoLoadTexture.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/map/TObjMapCsn.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
 #include "pso/enemy/BattleParameters.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *boss06_rock_dat_model_names[8] = {
     "b_iwa_p_ori.gj",      "b_iwa_p_p01.gj",      "b_iwa_p_p02.gj",       "b_iwa_p_p03.gj",

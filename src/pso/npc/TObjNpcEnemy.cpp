@@ -1,31 +1,31 @@
 #include "types.h"
 #include <string.h>
 #include "pso/npc/TObjNpcEnemy.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/stelth/TObjEneMe3Stelth.h"
 #include "pso/network/TLobby.h"
 #include "pso/npc/TObjNpcBase.h"
 #include "pso/object/TObjControl.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/GinjaTextureMatrices.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/GinjaTextureMatrices.h>
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

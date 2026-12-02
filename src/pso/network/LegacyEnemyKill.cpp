@@ -5,7 +5,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static s32 camera_override_active;
 static f32 unused_param_0;

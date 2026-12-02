@@ -6,7 +6,7 @@
 #include "pso/system/THeap.h"
 #include "pso/ui/Language.h"
 #include "pso/ui/window/TWindowMessageLog.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 THeap *scroll_win_chat_log_heap;
 char *chat_last_line_buffer;

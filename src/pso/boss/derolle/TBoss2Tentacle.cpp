@@ -1,31 +1,31 @@
 #include "pso/system/vector.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/derolle/TBoss2Tentacle.h"
 
 #include "types.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/BmlResource.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 static const int boss2_tentacle_rest_angles[] = {-2048, 2048, -4864, 4864};
 static const s32 boss2_tentacle_angle_limit_table[] = {4096, -4096, 6144, -6144};

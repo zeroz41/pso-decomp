@@ -1,15 +1,15 @@
 #include "pso/system/BmlResource.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/ChunkModelDraw.h>
 #include "types.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/city/CityTraffic.h"
 #include "pso/object/city/CityTrafficTables.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/object/city/TObjCityAirCar_Car.h"
 #include "pso/object/city/TObjCityAirCar_Ctrl.h"
@@ -19,23 +19,23 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
-#include "pso/animation/MotionContext.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/TextureState.h>
+#include <ginja/MotionContext.h>
+#include <ginja/GinjaView.h>
 #include "pso/object/city/CitySeasonResources.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 
 // Deferred TU: code is generated last-defined-first, so the functions are written in

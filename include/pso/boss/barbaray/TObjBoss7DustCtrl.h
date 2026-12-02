@@ -3,7 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include <dolphin/mtx.h>
 
 class TObjBoss7DustCtrl : public TObject {

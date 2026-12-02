@@ -12,8 +12,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/boss/goldragon/BossAssetVariant.h"
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

@@ -9,14 +9,14 @@
 
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/MaterialAlphaCompare.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MaterialAlphaCompare.h>
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/camera/CameraDistanceFade.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/fence/TLazerFenceSw.h"
@@ -26,13 +26,13 @@
 #include "pso/object/key/TOKey.h"
 #include "pso/object/key/TOKeyMachine01.h"
 #include "pso/npc/TObjNpcEnemy.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/object/switch/TSwitch.h"
 #include "pso/system/BmlResource.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma readonly_strings on

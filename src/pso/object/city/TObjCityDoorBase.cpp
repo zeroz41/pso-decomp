@@ -7,7 +7,7 @@
 #include "pso/object/city/CityTraffic.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaTexture.h"
 #include "types.h"
 #include "pso/object/city/CityDoors.h"
@@ -18,7 +18,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/TChallenge.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/TObjCityVerticalModel.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/object/city/TObjCityDoorBase.h"
@@ -28,26 +28,26 @@
 #include "pso/object/warp/TObjCityDoor_Warp.h"
 #include "pso/object/city/TObjCityDoor_Med.h"
 #include "pso/object/lobby/TObjCityDoor_Lobby.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/map/TObjMapCsn.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/GameModeQueries.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_bigbeam.gj";
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_citybeam.gj";

@@ -1,25 +1,25 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/system/task/TObject.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include <stdlib.h>
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/object/TObjChip.h"
 #include "pso/system/ByteBlocks.h"
 

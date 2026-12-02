@@ -1,9 +1,9 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/vector.h"
 #include "types.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/DebugFont.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/DebugFont.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/barbaray/TBoss7Tentacle.h"
 #include "pso/boss/barbaray/TBoss7DeRolLeC.h"
 #include "pso/boss/barbaray/TBoss7TentacleNeedle.h"
@@ -13,25 +13,25 @@
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
 // The striking tentacle's draw scale (TBoss7Tentacle::render, state 3).

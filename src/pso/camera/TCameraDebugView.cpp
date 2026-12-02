@@ -4,11 +4,11 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/GlobalNewDelete.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/vector.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/DebugFont.h>
+#include "AngleUnits.h"
 #include "fused.h"
 
 static const Vec default_target_position = {0.0f, 0.0f, 0.0f};

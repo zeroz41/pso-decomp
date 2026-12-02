@@ -24,7 +24,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/system/TGStream.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include <stdlib.h>
 #include "pso/map/TSetEvtDestroy.h"
 #include "pso/system/FileExtension.h"

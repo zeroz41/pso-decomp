@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 
 s32 TObjEnemyColorFade::has_partial_opacity() {
     return value > 0.0f && value < 2.0f;

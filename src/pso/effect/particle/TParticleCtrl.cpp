@@ -5,7 +5,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticle.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/ParticleBallistic.h"
 #include "pso/effect/particle/ParticleOrbit.h"
@@ -15,7 +15,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/TLoadCtrl.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 ParticleParam *particle_global_entry_table;
 ParticleParam *particle_area_entry_table;

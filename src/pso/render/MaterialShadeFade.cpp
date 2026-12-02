@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/render/MaterialShadeFade.h"
 #include "pso/player/TObjPlayer.h"
 

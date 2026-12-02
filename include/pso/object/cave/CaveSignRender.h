@@ -1,13 +1,13 @@
 #ifndef PSO_OBJECT_CAVE_CAVE_SIGN_RENDER_H
 #define PSO_OBJECT_CAVE_CAVE_SIGN_RENDER_H
 #include "pso/object/base/TObjMapObject.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 // Both sign models use this branch order and the same nested effect passes.
 inline void render_cave_sign(TObjMapObject *sign) {

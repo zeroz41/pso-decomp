@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "pso/system/memory.h"
 #include "pso/render/MericarolTexture.h"
 #include "pso/render/psoLoadTexture.h"
@@ -24,7 +24,7 @@ void release_mericarol_render_texture(void) {
 }
 
 void create_mericarol_render_texture(void) {
-    mericarol_render_target.set_render_rect(mericarol_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
+    set_render_rect(&mericarol_render_target, mericarol_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
     set_texture_name(&mericarol_render_texture_name, &mericarol_render_target, 0x18696, 0x40800000);
     mericarol_render_texlist[0].textures = &mericarol_render_texture_name;
     mericarol_render_texlist[0].nbTexture = 1;

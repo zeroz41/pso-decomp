@@ -2,15 +2,15 @@
 #include "pso/ui/UISprite.h"
 #include "types.h"
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/render/GinjaModel.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/GinjaModel.h>
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "fused.h"
 
 s32 has_texture_scroll_entry(const GinjaDrawRecord *record, u16 id) {

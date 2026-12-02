@@ -6,10 +6,10 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/render_util.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/TLevelSelect.h"
 

@@ -5,10 +5,10 @@
 #include "pso/weapon/TItemWeaponSRankPunch.h"
 #include "pso/weapon/TItemWeaponSRankShot.h"
 #include "pso/weapon/shoot/TItemShoot.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // The spread of the five shots (launch_shot angles).
 s32 s_rank_shot_marker_offsets[5] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25)};

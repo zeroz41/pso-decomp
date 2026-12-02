@@ -4,16 +4,16 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/key/TOKeyAncient01.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixReflect.h>
 
 const char *bm_fd_obj_n_switch_model_names[] = {"fd_obj_n_switch.gj", NULL};
 const char *bm_fd_obj_n_switch_motion_names[] = {"fd_obj_n_switch.njm", NULL};

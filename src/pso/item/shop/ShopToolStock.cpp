@@ -11,7 +11,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
 #include "pso/technique/TechniqueId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 // Per shop list (four in split screen): the stock array (18 items, allocated by

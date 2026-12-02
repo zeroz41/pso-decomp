@@ -7,20 +7,20 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/weapon/TItemWeaponDragonsClaw.h"
 #include "pso/technique/TTecFoie.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/effect/item/TItemEffLavis.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerAttackController.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void TItemWeaponDoubleCannon::fire_special_shots() {

@@ -1,6 +1,6 @@
 #include "pso/player/TargetCursorList.h"
 #include "pso/technique/TTecZondeEff.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "types.h"
 #include "pso/enemy/beast/TObjEneBeastBase.h"
 #include <stdlib.h>
@@ -47,14 +47,14 @@ void TTecZonde::apply_to_target(TObjChara *target) {
 }
 
 #include "pso/technique/TTecLuker.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/technique/TTecZondeHitEffect.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 TTecZonde::~TTecZonde() {

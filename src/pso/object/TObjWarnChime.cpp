@@ -9,7 +9,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/client_id.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern const char TObjWarnChime_class_name[] = "TObjWarnChime";

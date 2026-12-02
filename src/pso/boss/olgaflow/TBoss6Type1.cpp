@@ -5,7 +5,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/boss/olgaflow/OlgaFlowActions.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/network/TGameProtocol.h"
 #include "pso/boss/olgaflow/TBoss6SwordShot.h"
 #include "types.h"
@@ -29,14 +29,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/TObjMapCsn.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixReflect.h>
 #include <stdlib.h>
 #include "pso/render/render_util.h"
 
@@ -47,15 +47,15 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/BoxCollision.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/BoxCollision.h>
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraFollow.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 
@@ -135,11 +135,11 @@ inline const s32 &main_anim_index() { return boss6_type1_main_anim_index; }
 
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/enemy/lappy/TObjEneLappy.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/TObjControl.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "fused.h"
 
 

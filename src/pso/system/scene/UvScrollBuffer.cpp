@@ -3,7 +3,7 @@
 #include "pso/render/MatchingModelVisit.h"
 #include "pso/render/ScrolledStripCount.h"
 #include "pso/system/memory.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaModel.h>
 #include "pso/system/scene/UvScrollBuffer.h"
 
 void UvScrollBuffer::offset_position(s32 du, s32 dv) {

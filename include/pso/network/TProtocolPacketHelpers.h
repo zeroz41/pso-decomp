@@ -11,7 +11,7 @@
 #include "pso/network/TProtocol.h"
 #include "pso/player/TPlyGuildCardTag.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/network/protocol/choice_search.h"
 #include "pso/ui/TMenuList.h"

@@ -11,7 +11,7 @@
 #include <stddef.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TChCrEffFade::class_name = "TChCrEffFade";
 

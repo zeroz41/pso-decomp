@@ -1,10 +1,10 @@
 #include "types.h"
 #include "pso/ui/frontend/TAdMultiPlayerNoGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/network/TLobby.h"

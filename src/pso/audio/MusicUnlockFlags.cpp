@@ -5,7 +5,7 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/save/CharacterFile.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

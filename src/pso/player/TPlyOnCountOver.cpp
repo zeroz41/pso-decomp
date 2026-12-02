@@ -1,4 +1,4 @@
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/player/PlayerRequirementStats.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -6,7 +6,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PlayerScaleState.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/player/TPlyOnCountOver.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -21,18 +21,18 @@
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/network/client_id.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
 #include "pso/effect/TEffect.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 
 #include "pso/player/TPlayerParticleOwner.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -46,11 +46,11 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/MovementHistory.h"
 #include "pso/player/PlayerState.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/ui/hud/TMainCursor.h"
 #include "pso/ui/hud/TLockOnCursor.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/EntityId.h"
 
 
@@ -71,9 +71,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerTaskEffects.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/effect/TEffect.h"
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjCharaHelpers.h"

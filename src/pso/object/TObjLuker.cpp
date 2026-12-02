@@ -38,7 +38,7 @@
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma readonly_strings on

@@ -2,14 +2,14 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/weapon/TItemWeaponShot.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixOps.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponShot::transform_model_node() {
     s32 node;

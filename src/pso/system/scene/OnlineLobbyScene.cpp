@@ -9,7 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "types.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/system/scene/OnlineLobbyScene.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/map/FloorTransition.h"

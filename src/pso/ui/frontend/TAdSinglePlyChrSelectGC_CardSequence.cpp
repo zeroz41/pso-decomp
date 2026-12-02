@@ -16,7 +16,7 @@
 #include "pso/player/TPlyCharData.h"
 #include "types.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/ui/window/DeferredPackets.h"
 #include "pso/ui/window/TWindowShortListCtrl.h"
 #include "pso/quest/QuestStoryFlags.h"
@@ -58,15 +58,15 @@
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/SubtractiveRng.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/ui/window/TWindowKeyBoardHard.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 is_card_flag_set(s32 client_id) { return test_card_flag(client_id, 1); }
 void draw_ginja_box_tree(NJS_OBJECT *node) {

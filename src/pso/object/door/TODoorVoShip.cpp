@@ -5,18 +5,18 @@
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/render/ChunkMaterialColor.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MatrixStack.h>
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
 
 const char *fe_obj_fuuin_model_names[] = {"fe_obj_fuuin_singo_moto.nj", "fe_obj_fuuin_doa.nj", NULL};
 const char *fe_obj_fuuin_motion_names[] = {"fe_obj_fuuin_doa.njm", "fe_obj_fuuin_doa.njs", NULL};

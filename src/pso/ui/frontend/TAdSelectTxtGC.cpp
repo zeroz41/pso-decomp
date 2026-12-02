@@ -13,7 +13,7 @@
 #include "pso/player/PlayerGuildCardTag.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The select screen's text textures, English set then Japanese set. inferred: names from the f256_selectgamen_*
 // texture files they list; load_select_gamen_texture picks a set by current_language (0 = Japanese).

@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol_EffCurse3.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"

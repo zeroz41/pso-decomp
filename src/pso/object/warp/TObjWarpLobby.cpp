@@ -1,6 +1,6 @@
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/ModelDrawContext.h>
+#include <ginja/GinjaMaterialState.h>
 #include "pso/system/BmlResourceLoad.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/system/BmlResource.h"
@@ -9,24 +9,24 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
 #include "pso/network/client_id.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/ui/window/TWindowComCardFollower.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

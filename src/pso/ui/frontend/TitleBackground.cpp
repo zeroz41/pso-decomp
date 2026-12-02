@@ -1,10 +1,10 @@
 #include "types.h"
 #include "pso/ui/frontend/TitleBackground.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/TextureState.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/TextureState.h>
+#include "ArrayCount.h"
 
 
 extern TitleBackgroundTile title_background_tiles[8];

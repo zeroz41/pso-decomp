@@ -1,12 +1,12 @@
 #include "pso/ui/frontend/TAdTitleGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/frontend/TitleMenuText.h"
 #include "pso/render/render_util.h"
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/OpeningMovie.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/network/TLobby.h"
@@ -15,7 +15,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The title banner textures: English (title_midashi_texnames_eng/78) and Japanese (title_midashi_texnames/98) name lists and texlists.
 NJS_TEXNAME title_midashi_texnames_eng[2] = { { "f512_midashi_eng", 0, 0 }, { "f512_midashi_eng_b", 0, 0 } };
