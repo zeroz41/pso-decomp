@@ -21,6 +21,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/math/BoxCollision.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -136,7 +137,7 @@ void TBoss5GryphonLightningHorn::rebuild_lightning_segments() {
         VecCopy(&segments[i].pos, &p);
         vec3_add_to(&p, &d);
     }
-    r = 25.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+    r = FUSED_MUL_ADD(25.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
     for (i = 1; i < segment_count - 1; i++) {
         segments[i].pos.y += r;
     }

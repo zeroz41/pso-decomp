@@ -272,6 +272,7 @@ const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 #include "pso/object/TSceneAmbientLight.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 player_stats *TBoss2DeRolLe::base_params[1];
 ActorParamBlock *TBoss2DeRolLe::resistance_params[1];
@@ -2237,7 +2238,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
                 if (frame >= 20.0f) {
                     state_ints[1] = 2;
                     state_floats[4] = -5.625f * state_floats[0];
-                    state_floats[5] = (270.0f - position.z + 72.666664f * -state_floats[3]) / 1034.6666f;
+                    state_floats[5] = FUSED_ADD_MUL(270.0f - position.z, 72.666664f, -state_floats[3]) / 1034.6666f;
                 }
                 break;
             case 2:
@@ -2421,7 +2422,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
             case 0:
                 if (frame >= 10.5f) {
                     state_ints[0] = 1;
-                    state_floats[3] = (300.0f - position.z + 49.102562f * -state_floats[2]) / 732.1581f;
+                    state_floats[3] = FUSED_ADD_MUL(300.0f - position.z, 49.102562f, -state_floats[2]) / 732.1581f;
                     state_ints[2] = 0;
                 }
                 break;

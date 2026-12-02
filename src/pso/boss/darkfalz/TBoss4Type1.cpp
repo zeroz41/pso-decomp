@@ -63,6 +63,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -948,10 +949,10 @@ void TBoss4Type1::update_follow_camera_offsets() {
         }
         t = best / 40.42f;
         if (t > 0.0f) {
-            a.y = -6.869999f * t + 19.8f;
+            a.y = FUSED_MUL_ADD(-6.869999f, t, 19.8f);
             a.z = -5.0f;
             b.y = 12.93f;
-            b.z = -40.42f * t + 55.42f;
+            b.z = FUSED_MUL_ADD(-40.42f, t, 55.42f);
         }
         cn = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         request_follow_camera_offsets(&a, &b, cn);

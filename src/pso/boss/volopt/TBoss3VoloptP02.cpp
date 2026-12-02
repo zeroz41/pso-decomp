@@ -65,6 +65,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/map/FloorArea.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -1106,10 +1107,10 @@ void TBoss3VoloptP02::spawn_ambient_particles() {
     f32 radius;
     s32 angle;
     if (actor_frame_tick & 1) {
-        radius = (10.0f * ((1.0f / 32768.0f) * (f32)rand())) + 35.0f;
+        radius = FUSED_MUL_ADD(10.0f, (1.0f / 32768.0f) * (f32)rand(), 35.0f);
         angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         pos.x = __fmadds(radius, cos_table_lookup(angle), position.x);
-        pos.y = (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
+        pos.y = FUSED_MUL_ADD(30.0f, (1.0f / 32768.0f) * (f32)rand(), 20.0f);
         pos.z = __fmadds(radius, sin_table_lookup(angle), position.z);
         spawn_particle_effect(&pos, 251);
     }
@@ -1571,7 +1572,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         ring_timer -= 0x180;
         if (wave_index == 0) {
             ring_phase += 1024;
-            ring_radius = 25.0f * sin_table_lookup(ring_phase) + 75.0f;
+            ring_radius = FUSED_MUL_ADD(25.0f, sin_table_lookup(ring_phase), 75.0f);
         }
         push_matrix_from(identity_matrix);
         Vec v = {0.0f, 0.0f, 0.0f};

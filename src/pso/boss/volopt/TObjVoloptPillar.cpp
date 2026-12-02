@@ -27,6 +27,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
 const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};
@@ -78,7 +79,7 @@ void TObjVoloptPillar::render() {
         pop_matrix();
         restore_scene_lighting();
         end_effect_render();
-        scale = 0.011111111f * (90.0f - position.y) + 1.0f;
+        scale = FUSED_MUL_ADD(0.011111111f, 90.0f - position.y, 1.0f);
         push_matrix();
         translate_matrix(0, position.x, 0.3f, position.z);
         rotate_matrix_y(0, rotation.y);

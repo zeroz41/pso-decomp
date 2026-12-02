@@ -856,8 +856,8 @@ void TBoss6Type1::update_sway() {
     f32 target;
     s32 v;
     if (--sway_delay < 0) {
-        sway_speed = (f32)sway_target_range() * ((1.0f / 32768.0f) * (f32)rand()) + (f32)sway_target_min();
-        sway_delay = (f32)sway_delay_range() * ((1.0f / 32768.0f) * (f32)rand()) + (f32)sway_delay_min();
+        sway_speed = FUSED_MUL_ADD((f32)sway_target_range(), (1.0f / 32768.0f) * (f32)rand(), (f32)sway_target_min());
+        sway_delay = FUSED_MUL_ADD((f32)sway_delay_range(), (1.0f / 32768.0f) * (f32)rand(), (f32)sway_delay_min());
     }
     target = 0.0f;
     switch ((s32)action_state) {

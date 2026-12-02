@@ -9,6 +9,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/map/FloorPopulation.h"
 #include "pso/system/task/TMainTask.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -26,7 +27,7 @@ void TObjBoss5Ctrl::play_pillar_sound() {
 void TObjBoss5Ctrl::run_task() {
     if (sound_countdown-- <= 0) {
         play_sound_effect(0x40033215, NULL, 0, 0);
-        sound_countdown = (s16)(60.0f * ((1.0f / 32768.0f) * (f32)rand()) + 90.0f);
+        sound_countdown = (s16)FUSED_MUL_ADD(60.0f, (1.0f / 32768.0f) * (f32)rand(), 90.0f);
     }
 }
 #pragma fp_contract reset

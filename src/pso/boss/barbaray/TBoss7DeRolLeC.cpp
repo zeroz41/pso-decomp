@@ -2341,7 +2341,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
             case 0:
                 if (frame >= 10.5f) {
                     state_ints[0] = 1;
-                    state_floats[3] = ((300.0f - position.z) + 49.102562f * -state_floats[2]) / 732.1581f;
+                    state_floats[3] = FUSED_ADD_MUL(300.0f - position.z, 49.102562f, -state_floats[2]) / 732.1581f;
                     state_ints[2] = 0;
                 }
                 break;

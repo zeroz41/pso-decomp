@@ -78,6 +78,7 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "pso/ui/TLevelSelect.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 
 
@@ -710,7 +711,7 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
         set_chunk_material_override_pair(0, NJD_FST_UA);
         set_chunk_blend(0x2500);
         color.a = 1.0f;
-        color.r = 1.0f - TBoss6PlotFalz::fade_amount * (1.0f - r);
+        color.r = FUSED_SUB_MUL(1.0f, TBoss6PlotFalz::fade_amount, 1.0f - r);
         color.g = __fnmsubs(TBoss6PlotFalz::fade_amount, 1.0f - g, 1.0f);
         color.b = __fnmsubs(TBoss6PlotFalz::fade_amount, 1.0f - b, 1.0f);
         set_constant_material(&color);

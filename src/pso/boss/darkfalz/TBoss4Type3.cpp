@@ -95,6 +95,7 @@ typedef TBoss4Type3Handler Type3Handler;
 #include "pso/technique/TTecMegid.h"
 #include "pso/render/DebugFont.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 #pragma defer_codegen on
 
@@ -1250,7 +1251,7 @@ void TBoss4Type3::update_dark_magic() {
                 } else {
                     normalize_vector(&v);
                 }
-                s = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 35.0f;
+                s = FUSED_MUL_ADD(40.0f, (1.0f / 32768.0f) * (f32)rand(), 35.0f);
                 v.x *= s;
                 v.y *= s;
                 v.z *= s;

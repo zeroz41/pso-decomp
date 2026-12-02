@@ -86,6 +86,7 @@ Mtx34 df_captured_matrix_pair[2];
 #include "pso/ui/TLevelSelect.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 
 // Written last to first: the unit is generated deferred (see configure.py).
@@ -663,7 +664,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     if (homing_rate < 0.0f || homing_rate > 1.0f) {
         homing_rate = 0.5f;
     }
-    lock_distance = -50.0f * homing_rate + 60.0f;
+    lock_distance = FUSED_MUL_ADD(-50.0f, homing_rate, 60.0f);
     for (i = 0; i < 2; i++) {
         if ((effects[i] = create_particle_emitter(&body_center, particle_emitter_id_table[i])) != NULL) {
             effects[i]->set_flags(0x40);
@@ -777,7 +778,7 @@ void TObjDFHorming::steer_homing_direction() {
     }
     normalize_vector(&d);
     normalize_vector(&velocity);
-    k = -0.3f * homing_rate + 0.8f;
+    k = FUSED_MUL_ADD(-0.3f, homing_rate, 0.8f);
     Vec prev = velocity;
     inv = 1.0f - k;
     velocity.x = __fmadds(k, velocity.x, inv * d.x);

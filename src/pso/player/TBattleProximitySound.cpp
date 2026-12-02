@@ -14,6 +14,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
 #undef PSO_SDK_COMPACT_MATH
+#include "fused.h"
 
 TBattleProximitySound *TBattleProximitySound::instance;
 
@@ -74,7 +75,7 @@ void TBattleProximitySound::run_task() {
             }
             f = newton_sqrtf(min) > 200.0f ? newton_sqrtf(min) : 200.0f;
             f -= 200.0f;
-            min = 1.0f - 0.00076923077f * f;
+            min = FUSED_SUB_MUL(1.0f, 0.00076923077f, f);
             set_sound_pitch_request(play_sound_effect(0x23230, NULL, 0, 0), (256.0f * min), 0);
             timer = (s32)(-53.0f * min) + 60;
         }

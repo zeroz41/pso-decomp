@@ -46,6 +46,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -363,9 +364,9 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     referenceHp = hp;
     register_by_id();
     set_param(0);
-    rise_delay = (s32)(136.0f * next_random_float(&seed) + 7.0f);
+    rise_delay = (s32)FUSED_MUL_ADD(136.0f, next_random_float(&seed), 7.0f);
     spread_frames = 150 - rise_delay;
-    arm_delay = (s32)(57.0f * next_random_float(&seed) + 3.0f);
+    arm_delay = (s32)FUSED_MUL_ADD(57.0f, next_random_float(&seed), 3.0f);
     travel_distance = __fmadds(80.0f, next_random_float(&seed), 120.0f);
     f = dispatch_shared_handler_a(45)->values.floats[0];
     damage = f;

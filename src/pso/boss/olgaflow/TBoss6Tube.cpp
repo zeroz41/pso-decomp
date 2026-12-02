@@ -22,6 +22,7 @@
 #include "pso/render/GinjaMaterial.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 const char *boss06_tube_dat_model_names[4] = { "boss06_light01.gj", "boss06_light02.gj", "boss06_tube01.gj", NULL };
 const char *boss06_tube_dat_motion_names[1] = { NULL };
@@ -138,7 +139,7 @@ void TBoss6Tube::accelerate_scroll() {
 
 #pragma fp_contract on
 void TBoss6Tube::update_wobble() {
-    scroll_speed = (s32)(scroll_speed + (s32)((-464.0f * ((1.0f / 32768.0f) * (f32)rand())) + (-116.0f)));
+    scroll_speed = (s32)(scroll_speed + (s32)FUSED_MUL_ADD(-464.0f, (1.0f / 32768.0f) * (f32)rand(), -116.0f));
     if ((f32)scroll_speed <= 0.0f) {
         scroll_speed = 0;
         scroll_phase = (s32)((f32)scroll_phase + __fmsubs(13107.0f, (1.0f / 32768.0f) * (f32)rand(), 6553.0f));

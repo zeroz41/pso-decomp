@@ -31,6 +31,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 #pragma defer_codegen on
 
@@ -110,7 +111,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     surface_timer = (entity_id % 6 + 1) * 450;
     spin_ratio = 0.0f;
     bob_angle = 65536.0f * random_ratio();
-    bob_angle_step = 2184.0f * random_ratio() + 1092.0f;
+    bob_angle_step = FUSED_MUL_ADD(2184.0f, random_ratio(), 1092.0f);
     max_speed = dispatch_shared_handler_a(53)->values.floats[0];
     if (max_speed <= one_third || max_speed > 5.833333f) {
         max_speed = 0.5833333f;
@@ -371,7 +372,7 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
         velocity.z = 0.0f;
     }
     normalize_vector(&velocity);
-    speed = 0.41666666f * random_ratio() + 1.6666666f;
+    speed = FUSED_MUL_ADD(0.41666666f, random_ratio(), 1.6666666f);
     velocity.x = velocity.x * speed;
     velocity.z = velocity.z * speed;
     target_id = NO_ENTITY_ID;

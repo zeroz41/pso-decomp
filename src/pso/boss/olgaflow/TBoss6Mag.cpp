@@ -48,6 +48,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 #pragma defer_codegen on
 #pragma inline_depth(1)
@@ -602,7 +603,7 @@ void TBoss6Mag::turn_toward_target() {
             VecCopy(&v, &home_position);
         } else {
             s32 ang;
-            ang = (s32)(12288.0f * apply_direction_sign(1.0f) + (f32)owner->rotation.y);
+            ang = (s32)FUSED_MUL_ADD(12288.0f, apply_direction_sign(1.0f), (f32)owner->rotation.y);
             VecCopy(&v, &owner->position);
             v.x = __fmadds(50.0f, sin_table_lookup(ang), v.x);
             v.z = __fmadds(50.0f, cos_table_lookup(ang), v.z);
@@ -654,7 +655,7 @@ void TBoss6Mag::send_mine_targets() {
     s32 ang;
     f32 r;
     for (i = 0; i < ARRAY_COUNT(boss6_mag_mine_spread_angles); i++) {
-        ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
+        ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * FUSED_SUB_MUL(0.5f, 1.0f / 32768.0f, (f32)rand()));
         r = __fmadds(40.0f, (1.0f / 32768.0f) * (f32)rand(), 80.0f);
         p = &pts[i];
         VecCopy(p, &node_positions[0]);

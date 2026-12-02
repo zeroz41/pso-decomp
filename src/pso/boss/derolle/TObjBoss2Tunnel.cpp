@@ -27,6 +27,7 @@
 #include "pso/ui/frontend/TAdLoadQuestPrtTxtGC.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 #pragma defer_codegen on
 
 u32 TObjBoss2Tunnel::global_flags;
@@ -313,7 +314,7 @@ void TObjBoss2Tunnel::run_task() {
     bob_angle = (s32)((f32)bob_angle + step);
     roll_phase = (s32)((f32)roll_phase + step);
     roll_angle = (s32)(546.0f * sin_table_lookup(roll_phase));
-    bob_height = 3.0f * sin_table_lookup(bob_angle) + 2.0f;
+    bob_height = FUSED_MUL_ADD(3.0f, sin_table_lookup(bob_angle), 2.0f);
     if (is_swaying()) {
         inner_roll_angle = (roll_angle * 2) / 3;
     } else {
@@ -415,7 +416,7 @@ void TObjBoss2Tunnel::run_task() {
         if (dust_timer <= 0) {
             Vec v;
             v.x = 200.0f * rand_signed_unit();
-            v.y = 90.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+            v.y = FUSED_MUL_ADD(90.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
             v.z = 600.0f;
             new TObjBoss2Dust(tl_05, &v);
             dust_timer = 10;

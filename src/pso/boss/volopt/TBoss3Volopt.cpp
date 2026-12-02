@@ -60,6 +60,7 @@
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 #pragma readonly_strings on
 
 
@@ -1168,7 +1169,7 @@ void TBoss3Volopt::spawn_parts() {
         }
         boss3_volopt_monitor_base_actor_id = get_part_id(7);
         for (j = 0; j < 24; j++) {
-            timer = (s32)(30.0f * (5.0f * ((1.0f / 32768.0f) * (f32)rand())) + 90.0f);
+            timer = (s32)FUSED_MUL_ADD(30.0f, 5.0f * ((1.0f / 32768.0f) * (f32)rand()), 90.0f);
             new TBoss3VoloptMonitor(this, boss3_volopt_monitor_base_actor_id + j, get_part_group(j + 7), j, timer);
         }
         volopt_core_id = get_part_id(34);
