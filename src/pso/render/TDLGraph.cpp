@@ -21,7 +21,6 @@ static const NJS_POINT2 bar_size = {142.0f, 8.0f};
 
 // Built with -inline off,deferred: the functions are emitted last to first, so they are written here in
 // reverse address order.
-#pragma fp_contract on
 
 TDLGraph *TDLGraph::create() {
     return new TDLGraph(tl_clipout);
@@ -86,15 +85,17 @@ void TDLGraph::reset_bar_colors() {
 }
 
 // Pulses the bar colours: the fill's alpha and red, the empty part's alpha, red and green.
+#pragma fp_contract on
 void TDLGraph::update_bar_colors() {
     u32 fill = 32.0f * fabs_float(sin_table_lookup(m_pulse << 11)) + 64.0f;
     u32 empty;
 
     m_fill_color = (fill << 24) | ((fill & 0xFF) << 16) | 0xFFFF;
-    empty = 128.0f * (1.0f - fabs_float(sin_table_lookup(m_pulse << 7))) + 64.0f;
+    empty = __fmadds(128.0f, 1.0f - fabs_float(sin_table_lookup(m_pulse << 7)), 64.0f);
     m_empty_color = (empty << 24) | ((empty & 0xFF) << 16) | ((empty & 0xFF) << 8) | 0xFF;
     m_pulse++;
 }
+#pragma fp_contract reset
 
 void TDLGraph::init_dl_graph_entries() {
     s32 i;
@@ -167,7 +168,7 @@ void TDLGraph::draw_progress_bar(const NJS_POINT2 &pos, const NJS_POINT2 &size) 
 
     col[0].color = col[1].color = col[2].color = col[3].color = m_fill_color;
     p[0].x = p[3].x = pos.x;
-    p[1].x = p[2].x = size.x * m_progress + pos.x;
+    p[1].x = p[2].x = __fmadds(size.x, m_progress, pos.x);
     p[0].y = p[1].y = pos.y;
     p[2].y = p[3].y = size.y + pos.y;
     draw_polygon_2d(&poly, 4, 2, -1.0f);
@@ -266,7 +267,7 @@ void TDLGraph::set_progress(s32 done, s32 total) {
     if (m_eta_state != 0 && push_sample(m_frame, m_progress)) {
         eta = estimate_remaining_frames(m_progress);
         if (eta >= 0) {
-            eta += (s32)(30.0f * (eta / 1800.0f) + 30.0f);
+            eta += (s32)__fmadds(30.0f, eta / 1800.0f, 30.0f);
             if (eta > 17999) {
                 eta = 17999;
             }

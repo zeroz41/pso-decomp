@@ -1403,14 +1403,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/key/TOKeyGenericSw.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-str reuse,readonly")},
     # The character creation camera: deferred with nothing inlined.
     "pso/camera/CreationCamera.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # The Ninja helper code contracts multiply-adds into fmadds/fnmsubs.
-    "pso/render/NinjaUtil.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
     # Its vtable sits after TFogCtrl_EOR's: deferred generation of the last-to-first source. Inlining stays
     # on so copy_fog_entry's block copies fold in instead of becoming out-of-line ByteBlock assignments.
     "pso/render/TFogCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-str reuse,readonly")},
     # The render helpers (0x801412D0-0x80142770): GC/1.3.2, one .sdata2 pool. Only
     # 1.3.2 keeps approach_vector_fixed_distance's early-out copy unscheduled.
-    "pso/render/render_util.cpp": {"mw_version": "GC/1.3.2", "cflags": [*_switch(cflags_pso, "-fp_contract on"), "-DPSO_SDK_COMPACT_MATH"]},
+    "pso/render/render_util.cpp": {"mw_version": "GC/1.3.2", "cflags": [*cflags_pso, "-DPSO_SDK_COMPACT_MATH"]},
     "pso/quest/QuestOpcodeHandlers.cpp": {"cflags": _switch(cflags_pso, "-inline on", "-str reuse,readonly")},
     # TObjItemOKWindow's vtable sits ahead of the run_task jump tables and the other
     # vtables follow in class order: deferred generation of the last-to-first source.

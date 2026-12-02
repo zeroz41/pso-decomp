@@ -190,8 +190,6 @@ TFogCtrl::~TFogCtrl() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TFogCtrl::run_task() {
     u32 c0;
     u32 c1;
@@ -258,15 +256,15 @@ void TFogCtrl::run_task() {
             b = (f32)(c1 & 0xFF) * amount;
             color |= (u8)(u32)(a + b);
             mixed->params.color = color;
-            mixed->params.end = from->params.end * inv + to->params.end * amount;
-            mixed->params.start = from->params.start * inv + to->params.start * amount;
+            mixed->params.end = __fmadds(from->params.end, inv, to->params.end * amount);
+            mixed->params.start = __fmadds(from->params.start, inv, to->params.start * amount);
             mixed->params.waves[0] = to->params.waves[0];
-            mixed->params.waves[2] = from->params.waves[2] * inv + to->params.waves[2] * amount;
-            mixed->params.waves[4] = from->params.waves[4] * inv + to->params.waves[4] * amount;
-            mixed->params.waves[6] = from->params.waves[6] * inv + to->params.waves[6] * amount;
-            mixed->params.wave_phases[2] = from->params.wave_phases[2] * inv + to->params.wave_phases[2] * amount;
-            mixed->params.wave_phases[4] = from->params.wave_phases[4] * inv + to->params.wave_phases[4] * amount;
-            mixed->params.wave_phases[6] = from->params.wave_phases[6] * inv + to->params.wave_phases[6] * amount;
+            mixed->params.waves[2] = __fmadds(from->params.waves[2], inv, to->params.waves[2] * amount);
+            mixed->params.waves[4] = __fmadds(from->params.waves[4], inv, to->params.waves[4] * amount);
+            mixed->params.waves[6] = __fmadds(from->params.waves[6], inv, to->params.waves[6] * amount);
+            mixed->params.wave_phases[2] = __fmadds(from->params.wave_phases[2], inv, to->params.wave_phases[2] * amount);
+            mixed->params.wave_phases[4] = __fmadds(from->params.wave_phases[4], inv, to->params.wave_phases[4] * amount);
+            mixed->params.wave_phases[6] = __fmadds(from->params.wave_phases[6], inv, to->params.wave_phases[6] * amount);
             blend_amount += blend_rate;
         }
         update = 1;
@@ -276,7 +274,6 @@ void TFogCtrl::run_task() {
         apply_slot_params(selected);
     }
 }
-#pragma pop
 
 void TFogCtrl::render() {  }
 
@@ -324,7 +321,6 @@ s32 TFogCtrl::is_controller_animated(s32 idx) {
     return 0;
 }
 
-#pragma push
 #pragma fp_contract on
 void TFogCtrl::apply_slot_params(s32 idx) {
     FogEntry *row = &slots[idx]->params;
@@ -334,11 +330,11 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     start = row->start;
     width = FOG_MAX;
     if (FOG_ZERO != row->waves[2]) {
-        t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0] + (f32)row->wave_phases[2])));
+        t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0], (f32)row->wave_phases[2])));
         end += t;
     }
     if (FOG_ZERO != row->waves[4]) {
-        t = row->waves[4] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0] + (f32)row->wave_phases[4])));
+        t = row->waves[4] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0], (f32)row->wave_phases[4])));
         start += t;
     }
     if (FOG_ZERO != row->waves[6]) {
@@ -346,7 +342,7 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     }
     dirty |= 1;
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 TFogCtrl::get_param() { return locked; }
 
