@@ -3,11 +3,12 @@
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include <ginja/GinjaTypedefs.h>
 
-struct NJS_MOTION;
-struct NJS_MOTION_LINK;
-struct NJS_OBJECT;
-struct NJS_ARGB;
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct _GXColor;
 
 // Interpolates `count` keys of one channel at `frame` into `out`; the key and
@@ -20,7 +21,7 @@ typedef s32 (*MotionChannelSampler)(void *out);
 // The state a motion is sampled with: the current node's row of
 // NJS_MOTION::mdata (key pointers followed by key counts, one per channel),
 // the frame and the samplers bound for the motion's type and interpolation.
-struct MotionContext {
+typedef struct MotionContext {
     u8 *row;
     s32 key_list_size;  // bytes of the row's key pointers
     s32 row_size;       // bytes of a whole row
@@ -37,7 +38,7 @@ struct MotionContext {
     MotionChannelSampler sample_rotation;  // NULL when the motion rotates by quaternion
     MotionChannelSampler sample_scale;
     MotionChannelSampler sample_quaternion;
-};
+} MotionContext;
 
 LAYOUT_ASSERT(MotionContext_size, sizeof(MotionContext) == 0x40);
 
@@ -52,20 +53,20 @@ extern MotionKeySampler motion_key_sampler_table[3];
 
 // The camera sample_camera_motion falls back to for channels its motion has
 // no keys for.
-struct CameraMotionPose {
+typedef struct CameraMotionPose {
     Vec pos;
     Vec vector;
     s32 roll;
     s32 angle;
-};
+} CameraMotionPose;
 
 // Where sample_camera_motion writes each camera channel.
-struct CameraMotionTargets {
+typedef struct CameraMotionTargets {
     Vec *pos;
     Vec *vector;
     s32 *roll;
     s32 *angle;
-};
+} CameraMotionTargets;
 
 // MotionSampling.cpp
 void sample_camera_motion(const CameraMotionPose *base, NJS_MOTION *motion, const CameraMotionTargets *out, f32 frame);
@@ -103,11 +104,13 @@ void compose_motion_node_matrix(NJS_OBJECT *node);
 s32 sample_motion_node_transform(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl, f32 *quat);
 s32 sample_absent_vector_channel(void *out);
 s32 sample_absent_angle_channel(void *out);
-extern "C" {
 // Float colour (alpha first, 0..255 scale) to a GX byte colour and back,
 // through the paired-single quantizers (hand-written assembly).
 void convert_color_f32_to_u8(const NJS_ARGB *src, struct _GXColor *dst);
 void convert_color_u8_to_f32(const struct _GXColor *src, NJS_ARGB *dst);
+
+#ifdef __cplusplus
 }
+#endif
 
 #endif

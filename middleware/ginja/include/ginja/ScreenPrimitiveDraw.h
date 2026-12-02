@@ -3,23 +3,27 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Vertices given in screen space with w: they are drawn at (x, y, 1) / -w
 // through the matrix load_screen_space_matrix loads. color is 0xAARRGGBB.
-struct ScreenColorVertex {
+typedef struct ScreenColorVertex {
     f32 x;
     f32 y;
     f32 w;
     u32 color;
-};
+} ScreenColorVertex;
 
-struct ScreenTexturedVertex {
+typedef struct ScreenTexturedVertex {
     f32 x;
     f32 y;
     f32 w;
     f32 s;
     f32 t;
     u32 color;
-};
+} ScreenTexturedVertex;
 
 // ScreenSpaceMatrix.cpp
 void load_screen_space_matrix();
@@ -50,5 +54,9 @@ void draw_screen_color_strip(ScreenColorVertex *vertices, s32 count, s32 blended
 
 // TexturedVertexDraw.cpp: the same with the current render context's texture.
 void draw_screen_textured_strip(ScreenTexturedVertex *vertices, s32 count, s32 blended);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

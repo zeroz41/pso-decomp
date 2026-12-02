@@ -4,14 +4,18 @@
 #include "types.h"
 #include <ginja/gjSystem.h>
 #include <ginja/MotionContext.h>
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // Takes view's distance and centre into screen_projection, rebuilding its
 // scales, and makes the clip bounds relative to the new centre.
 void update_projection_params(const ScreenProjection *view);
 
-
 // The perspective GX projects with, and what it was built from.
-struct SceneProjectionState {
+typedef struct SceneProjectionState {
     f32 matrix[4][4];
     s32 type;  // 0: perspective
     f32 near_z;
@@ -19,7 +23,7 @@ struct SceneProjectionState {
     f32 aspect;
     f32 screen_scale;  // half the EFB height times matrix[1][1]
     f32 inv_screen_scale;
-};
+} SceneProjectionState;
 
 LAYOUT_ASSERT(SceneProjectionState_size, sizeof(SceneProjectionState) == 0x58);
 
@@ -50,9 +54,13 @@ void translate_view_negated(f32 x, f32 y, f32 z);
 void set_clip_planes(f32 near_z, f32 far_z);
 // Resets camera to the origin, looking down -z with a 60-degree view angle
 // and clip planes at -1 and -60000 (the Ninja SDK's njInitCamera).
-void init_ninja_camera(struct NJS_CAMERA *camera);
+void init_ninja_camera(NJS_CAMERA *camera);
 void set_screen_size(f32 width, f32 height);
 // fov is a horizontal angle (0x10000 a turn) at aspect; GX gets the vertical one.
 void set_perspective_projection_from_fov(s32 fov, f32 aspect, f32 near_z, f32 far_z);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

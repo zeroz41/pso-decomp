@@ -4,21 +4,26 @@
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include <stddef.h>
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // One row per box face: its four corner indices, or (the adjacent-face table) the face across each of its edges.
-struct BoxFaces { s32 v[6][4]; };
+typedef struct BoxFaces { s32 v[6][4]; } BoxFaces;
 
 // The four corner indices of each face of a box.
 extern const BoxFaces box_face_corner_index_table;
 
 // The four edges of a face: corner slots 0-1, 1-2, 2-3, 3-0.
-struct FaceEdgeLoop { s32 v[5]; };
+typedef struct FaceEdgeLoop { s32 v[5]; } FaceEdgeLoop;
 
 // A quad corner projected onto the XY, XZ or YZ plane.
-struct ProjectedPoint { f32 u, v; };
+typedef struct ProjectedPoint { f32 u, v; } ProjectedPoint;
 
 // A collision body of shape 1: the eight world-space corners built by build_collision_box_corners.
-struct CollisionBox { Vec corners[8]; };
+typedef struct CollisionBox { Vec corners[8]; } CollisionBox;
 
 // Any other collision body: a sphere (the body's centre on the y = 0 plane and its radius).
 struct CollisionSphere { Vec center; f32 radius; };
@@ -26,7 +31,7 @@ struct CollisionSphere { Vec center; f32 radius; };
 LAYOUT_ASSERT(CollisionSphereSize, sizeof(CollisionSphere) == 0x10);
 LAYOUT_ASSERT(CollisionSphereRadiusOffset, offsetof(CollisionSphere, radius) == 0xC);
 
-struct Line { Vec origin; Vec direction; };
+typedef struct Line { Vec origin; Vec direction; } Line;
 
 // BoxOverlap.cpp
 // 1 if the boxes minA..maxA and minB..maxB (axis-aligned) overlap.
@@ -51,5 +56,9 @@ s32 spheres_overlap(CollisionSphere *a, CollisionSphere *b);
 // PointLineDistance.cpp
 // The distance from p to the line l; the closest point on l goes to out when it is not NULL.
 f32 project_point_onto_line(Vec *p, Line *l, Vec *out);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

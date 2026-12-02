@@ -2,10 +2,13 @@
 #define GINJA_GINJADRAWUTIL_H
 
 #include "types.h"
-struct Vec;
-struct CollisionSphere;
+#include <dolphin/mtx/GeoTypes.h>
+#include <ginja/GinjaTypedefs.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
+
 // The straight-line distance between a and b.
 f32 xyz_distance(const Vec *a, const Vec *b);
 // The paired-single matrix-stack helpers (hand-written assembly).
@@ -17,7 +20,6 @@ void reorder_current_matrix_ps(void);
 // Entry inside reorder_current_matrix_ps after it loads the matrix pointer; push_reordered_matrix_ps branches here.
 void reorder_matrix_ps_entry(void);
 void push_reordered_matrix_ps(void);
-}
 
 // The smallest and largest corner of the eight corners of a box.
 void calc_box_bounds(Vec *corners, Vec *min, Vec *max);
@@ -30,5 +32,9 @@ void load_current_pos_matrix(s32 index);
 void load_current_tex_matrix(s32 index);
 // Loads texture index of the current render context's texture list into GX texture map map.
 void load_list_texture(s32 index, s32 wrap_s, s32 wrap_t, s32 map);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -2,23 +2,24 @@
 #define GINJA_CHUNKMATERIALSTATE_H
 #include "types.h"
 #include <ginja/NinjaTypes.h>
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
 extern "C" {
+#endif
 void set_chunk_material_override_pair(s32 strip_flags_and_mask, s32 strip_flags_or_mask);
 // Sets up the matrix stack of depth entries in the locked cache, its first entry the identity.
 void init_matrix_stack(void *buffer, s32 depth);
-}
 // Sets the material colour the constant-material draw uses, each channel
 // clamped to [-1, 1] (njSetConstantMaterial).
 void set_constant_material(const NJS_ARGB *color);
 void init_light_globals(s32, s32);
 void set_model_render_flags(u32 flags);
-extern "C" {
 f32 clampMaterialChannel(f32 value, f32 lower, f32 upper);
-}
 
 // One controller's state in keyboard_control_pad_slots (0x34 bytes, four of them),
 // filled by read_pads and returned by get_pad_slot.
-struct PadSlot {
+typedef struct PadSlot {
     s32 f0;
     s32 f4;
     u32 held;
@@ -33,15 +34,15 @@ struct PadSlot {
     s16 substickY;
     u8 reserved[0xC];
     s32 *conn;
-};
+} PadSlot;
 
 extern PadSlot keyboard_control_pad_slots[4];
 
 // One pad button and the game button map_pad_buttons reports for it.
-struct PadButtonMapping {
+typedef struct PadButtonMapping {
     u32 pad_mask;
     u32 button;
-};
+} PadButtonMapping;
 
 extern PadButtonMapping pad_button_map_table[12];
 
@@ -58,6 +59,10 @@ s32 map_pad_buttons(u16 button_bits);
 // Scales a stick value from the pad's +-89 range to +-128.
 s16 scale_axis_value(s16 x);
 // Clamps the main stick of one pad status to +-89 on both axes.
-void clamp_pad_axes(PADStatus *pad);
+void clamp_pad_axes(struct PADStatus *pad);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -4,6 +4,11 @@
 #include "types.h"
 #include <ginja/ModelDrawCallback.h>
 #include <dolphin/mtx/GeoTypes.h>
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // One vertex of the chunk vertex cache: transformed position and normal, then
 // the vertex colour and a pad word to 32 bytes.
@@ -16,58 +21,53 @@ struct ChunkCachedVertex {
 LAYOUT_ASSERT(ChunkCachedVertex_size, sizeof(ChunkCachedVertex) == 0x20);
 
 // One recorded chunk vertex cache: the transformed vertices of one model draw.
-struct ChunkCacheBuffer {
+typedef struct ChunkCacheBuffer {
     void *vertices;
     s32 bytes;
-};
-struct ChunkCacheRecording {
+} ChunkCacheBuffer;
+typedef struct ChunkCacheRecording {
     ChunkCacheBuffer buffers[32];
     s32 index;
-};
+} ChunkCacheRecording;
 
 // The current 3x4 matrix as the weighted-vertex transform stores it, in
 // paired-single order.
-struct ChunkPairedMatrix {
+typedef struct ChunkPairedMatrix {
     f32 m00, m10;
     f32 m20, m01;
     f32 m11, m21;
     f32 m02, m12;
     f32 m22, m03;
     f32 m13, m23;
-};
+} ChunkPairedMatrix;
 LAYOUT_ASSERT(ChunkPairedMatrix_size, sizeof(ChunkPairedMatrix) == 0x30);
 
 // A chunk vertex stream entry: position then normal, untransformed.
-struct ChunkVertexPosNormal {
+typedef struct ChunkVertexPosNormal {
     Vec pos;
     Vec normal;
-};
+} ChunkVertexPosNormal;
 LAYOUT_ASSERT(ChunkVertexPosNormal_size, sizeof(ChunkVertexPosNormal) == 0x18);
 
-struct WeightedChunkVertex {
+typedef struct WeightedChunkVertex {
     ChunkVertexPosNormal vertex;
     s16 weight;
     u16 index;
-};
+} WeightedChunkVertex;
 LAYOUT_ASSERT(WeightedChunkVertex_size, sizeof(WeightedChunkVertex) == 0x1C);
 
 // NJD_CV_VN_D8 records: position, normal and a diffuse colour.
-struct ChunkVertexNormalColor {
+typedef struct ChunkVertexNormalColor {
     Vec pos;
     Vec normal;
     f32 color;
-};
+} ChunkVertexNormalColor;
 
-struct NJS_OBJECT;
-struct NJS_MOTION;
-struct NJS_MOTION_LINK;
 
 void init_chunk_draw(ChunkCachedVertex *vertex_buffer, s32 vertex_buffer_size);
 void apply_chunk_texture_command(s32 header, s32 texture_word);
 void draw_chunk_model(void *model);
-extern "C" {
 void draw_chunk_object(NJS_OBJECT *child);
-}
 void set_chunk_alpha_compare_ref(u8 ref);
 void set_chunk_blend(u32 x);
 void set_chunk_blend_depth_mode(s32 header, s32 textured);
@@ -96,9 +96,7 @@ void draw_chunk_model_with_shape_motion(NJS_OBJECT *model, NJS_MOTION *motion, N
 void draw_blend_motion_tree(NJS_OBJECT *model, NJS_MOTION_LINK *motion, f32 blend_factor, ModelDrawCallback draw_model);
 void draw_shape_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, NJS_MOTION *shape, f32 frame, ModelDrawCallback draw_model);
 void draw_model_blend_motion(NJS_OBJECT *model, NJS_MOTION_LINK *motion, f32 blend_factor);
-extern "C" {
 void draw_model_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame);
-}
 void draw_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame, ModelDrawCallback draw_model);
 void draw_object_tree_recursive(NJS_OBJECT *node);
 // Motions sample packed (16-bit) rotation keys while set.
@@ -111,7 +109,7 @@ void traverse_animated_node_tree(NJS_OBJECT *node);
 // The state a shape motion is sampled with: the first part of a
 // MotionContext, without the samplers. Each node's row of NJS_MOTION::mdata
 // holds vertex and normal shape keys (NJS_MKEY_P) and their counts.
-struct ShapeMotionContext {
+typedef struct ShapeMotionContext {
     u8 *row;
     s32 key_list_size;  // bytes of the row's key pointers
     s32 row_size;       // bytes of a whole row
@@ -121,7 +119,7 @@ struct ShapeMotionContext {
     u32 frame_count;  // NJS_MOTION::nbFrame
     s32 channel;      // the row's next channel
     u32 type;         // NJS_MOTION::type (NJD_MTYPE_*)
-};
+} ShapeMotionContext;
 
 LAYOUT_ASSERT(ShapeMotionContext_size, sizeof(ShapeMotionContext) == 0x24);
 
@@ -143,5 +141,9 @@ void select_shape_motion_context(s32 index);
 void set_shape_vertex_buffer(u32 *buffer);
 // sample_shape_vertices, then moves to the next node's row.
 void sample_shape_node_vertices(void **src, void **dst);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

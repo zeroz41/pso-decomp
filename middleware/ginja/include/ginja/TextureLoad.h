@@ -4,8 +4,12 @@
 #include "types.h"
 #include <ginja/ChunkPolygonList.h>
 #include <ginja/TextureState.h>
+#include <ginja/GinjaTypedefs.h>
 
-struct NJS_TEXLIST;
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Named by its struct tag: the SDK headers clash with the game's C library headers.
 struct _GXLightObj;
 
@@ -24,9 +28,6 @@ typedef struct GvrTextureChunk {
     GvrTextureDesc desc;
 } GvrTextureChunk;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 s32 load_texture_entry(struct NJS_TEXLIST *list, s32 index);
 s32 read_gvrt_file_header(struct NJS_TEXLIST *list, s32 index);
 s32 load_texture_from_memory(struct NJS_TEXLIST *list, s32 index);
@@ -46,18 +47,17 @@ u32 bswap32_value(u32 v);
 void copy_4word_struct(void *dst, void *src);
 // Skips the chunks before the GVRT chunk in the GVM stream.
 void seek_gvrt_chunk(void);
-#ifdef __cplusplus
-}
 s32 calc_gvm_entry_stride(u16 flags);
-#endif
 
 // The five GX light objects (0x40 bytes each), one per light slot: 0 is the scene light, 2..4 the point lights.
 extern struct _GXLightObj gx_light_objects[];
 
 // read_gvrt_file_header reads the first 32 bytes of a GVR file here.
 extern u8 gvrt_header_read_buffer[32];
-#ifdef __cplusplus
 void set_ginja_draw_flags(s32 flags);
+
+#ifdef __cplusplus
+}
 #endif
 
 #endif

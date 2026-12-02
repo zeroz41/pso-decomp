@@ -4,14 +4,14 @@
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The SDK headers clash with the game's C library headers, so the GX types are
 // named by their struct tags here.
 struct _GXRenderModeObj;
 struct _GXTlutRegion;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // What init_video_and_gx sets the video system up from: the render mode (NULL: the console's TV format), the
 // retraces per frame, the two external frame buffers, the GX command FIFO and the heap texture pixels are allocated from.

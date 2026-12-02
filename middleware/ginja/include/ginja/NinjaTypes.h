@@ -5,19 +5,21 @@
 #include "types.h"
 #include "ByteOrder.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // Ninja texture list: `nbTexture` names, each naming one texture
 // (NJS_TEXNAME is defined with Ginja's loaded-texture fields in GinjaMaterialState.h).
-typedef struct NJS_TEXNAME NJS_TEXNAME;
 
-typedef struct NJS_TEXLIST NJS_TEXLIST;
 struct NJS_TEXLIST {
     NJS_TEXNAME *textures;
     u32 nbTexture;
 };
 
 // One sprite cell of a texture: size, centre, uv rectangle and texture index.
-typedef struct NJS_TEXANIM NJS_TEXANIM;
 struct NJS_TEXANIM {
     s16 sx, sy;
     s16 cx, cy;
@@ -28,7 +30,6 @@ struct NJS_TEXANIM {
 typedef Vec NJS_POINT3;
 
 // Ninja x/y/z rotation angles (0x10000 = full turn).
-typedef struct Angle3 Angle3;
 struct Angle3 {
     s32 x;
     s32 y;
@@ -37,7 +38,6 @@ struct Angle3 {
 
 // A Ninja camera: eye position, view direction, roll, view angle (0x10000 a
 // turn) and the near and far clip planes (negative view-space z).
-typedef struct NJS_CAMERA NJS_CAMERA;
 struct NJS_CAMERA {
     f32 px, py, pz;
     f32 vx, vy, vz;
@@ -49,7 +49,6 @@ struct NJS_CAMERA {
 
 // A 2D sprite: position, scale and angle, drawn from cells of `tanim`
 // (texture ids into `tlist`).
-typedef struct NJS_SPRITE NJS_SPRITE;
 struct NJS_SPRITE {
     NJS_POINT3 p;
     f32 sx, sy;
@@ -58,18 +57,15 @@ struct NJS_SPRITE {
     NJS_TEXANIM *tanim;
 };
 
-typedef struct NJS_POINT2 NJS_POINT2;
 struct NJS_POINT2 {
     f32 x, y;
 };
 
-typedef struct NJS_TEX NJS_TEX;
 struct NJS_TEX {
     s16 u, v;
 };
 
 // `num` points with one colour each and optional texture coordinates.
-typedef struct NJS_POINT3COL NJS_POINT3COL;
 struct NJS_POINT3COL {
     NJS_POINT3 *p;
     u32 *col;
@@ -78,7 +74,6 @@ struct NJS_POINT3COL {
 };
 
 // A Ninja colour with float channels, alpha first.
-typedef struct NJS_ARGB NJS_ARGB;
 
 struct NJS_ARGB {
     f32 a;
@@ -147,7 +142,6 @@ struct NJS_ARGB {
 #define NJD_TEXATTR_TYPE_MEMORY 0x40000000
 
 // Chunk model streams referenced by an NJS_OBJECT.
-typedef struct NJS_CNK_MODEL NJS_CNK_MODEL;
 struct NJS_CNK_MODEL {
     void *vertex_list;
     s16 *polygon_list;
@@ -155,10 +149,8 @@ struct NJS_CNK_MODEL {
     f32 r;  // bounding radius around center
 };
 
-struct GinjaModel;
 
 // Ninja model hierarchy node.
-typedef struct NJS_OBJECT NJS_OBJECT;
 struct NJS_OBJECT {
     u32 evalflags;
     union {
@@ -180,10 +172,8 @@ struct NJS_OBJECT {
 LAYOUT_ASSERT(NJS_OBJECT_size, sizeof(NJS_OBJECT) == 0x38);
 LAYOUT_ASSERT(NJS_OBJECT_child_offset, offsetof(NJS_OBJECT, child) == 0x2C);
 
-
 // The bytes of a Ninja ARGB colour word, alpha in its top byte. In memory they are a, r, g, b on a big-endian CPU
 // and b, g, r, a (Ninja's BGRA) on a little-endian one.
-typedef struct NJS_BGRA NJS_BGRA;
 struct NJS_BGRA {
 #if PSO_LITTLE_ENDIAN
     u8 b;
@@ -206,7 +196,6 @@ union NJS_COLOR {
 };
 
 // `num` 2D points with one colour each and optional texture coordinates.
-typedef struct NJS_POINT2COL NJS_POINT2COL;
 struct NJS_POINT2COL {
     NJS_POINT2 *p;
     NJS_COLOR *col;
@@ -215,7 +204,6 @@ struct NJS_POINT2COL {
 };
 
 // Ninja motion: per-node key data played over nbFrame frames.
-typedef struct NJS_MOTION NJS_MOTION;
 struct NJS_MOTION {
     void *mdata;
     u32 nbFrame;
@@ -236,21 +224,18 @@ struct NJS_MOTION {
 #define NJD_MTYPE_QUAT_1 0x2000
 
 // Two motions blended: motion[0] at frame[0] into motion[1] at frame[1].
-typedef struct NJS_MOTION_LINK NJS_MOTION_LINK;
 struct NJS_MOTION_LINK {
     NJS_MOTION *motion[2];
     f32 frame[2];
 };
 
 // NJS_MOTION::mdata for a motion with position and angle keys per node.
-typedef struct NJS_MDATA2 NJS_MDATA2;
 struct NJS_MDATA2 {
     void *p[2];  // position keys, angle keys
     u32 nb[2];   // their counts
 };
 
 // A float key: three values at a frame.
-typedef struct NJS_MKEY_F NJS_MKEY_F;
 struct NJS_MKEY_F {
     u32 keyframe;
     f32 key[3];
@@ -258,40 +243,38 @@ struct NJS_MKEY_F {
 
 LAYOUT_ASSERT(NinjaFloatKeySize, sizeof(NJS_MKEY_F) == 0x10);
 
-
 // An angle key: three angles at a frame.
-typedef struct NJS_MKEY_A NJS_MKEY_A;
 struct NJS_MKEY_A {
     u32 keyframe;
     s32 key[3];
 };
 
 // A short angle key: three 16-bit angles at a 16-bit frame.
-typedef struct NJS_MKEY_SA NJS_MKEY_SA;
 struct NJS_MKEY_SA {
     u16 keyframe;
     s16 key[3];
 };
 
 // One angle at a frame.
-typedef struct NJS_MKEY_A1 NJS_MKEY_A1;
 struct NJS_MKEY_A1 {
     u32 keyframe;
     s32 key;
 };
 
 // A shape key: a whole vertex (or normal) array at a frame.
-typedef struct NJS_MKEY_P NJS_MKEY_P;
 struct NJS_MKEY_P {
     u32 keyframe;
     f32 *key;
 };
 
 // A rotation quaternion at a frame, real part first.
-typedef struct NJS_MKEY_QUAT NJS_MKEY_QUAT;
 struct NJS_MKEY_QUAT {
     u32 keyframe;
     f32 key[4];
 };
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

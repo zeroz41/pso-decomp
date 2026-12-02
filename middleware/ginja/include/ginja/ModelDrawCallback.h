@@ -2,19 +2,25 @@
 #define GINJA_MODELDRAWCALLBACK_H
 
 #include "types.h"
+#include <ginja/GinjaTypedefs.h>
 
-struct NJS_OBJECT;
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 
 typedef s32 (*ModelDrawCallback)(void *);
-struct ModelDrawContext {
+typedef struct ModelDrawContext {
     u8 reserved[0xC];
     ModelDrawCallback draw;
-};
+} ModelDrawContext;
 
 extern ModelDrawContext *const model_draw_context;
 s32 draw_ginja_model_lists(void *model);
-extern "C" {
 void draw_motion_node_tree_with_context(NJS_OBJECT *model);
+
+#ifdef __cplusplus
 }
+#endif
 
 #endif

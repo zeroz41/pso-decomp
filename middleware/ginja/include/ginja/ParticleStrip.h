@@ -3,12 +3,16 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // One vertex of a particle strip as emit_particle_strip_vertices sends it (colour is ARGB).
-struct ParticleStripVertex {
+typedef struct ParticleStripVertex {
     f32 x, y, z;
     f32 u, v;
     u32 color;
-};
+} ParticleStripVertex;
 
 // Loads the camera view matrix, the textured vertex state (alpha blended when blended is set) and the
 // render context's texture for a particle strip.
@@ -19,5 +23,9 @@ void end_particle_draw();
 void emit_particle_strip_vertices(ParticleStripVertex *vertices, s32 count);
 // Draws count vertices as one textured triangle strip, alpha blended when blended is set.
 void draw_particle_strip(ParticleStripVertex *vertices, s32 count, s32 blended);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

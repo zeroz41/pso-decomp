@@ -3,9 +3,14 @@
 
 #include <ginja/GinjaMaterialState.h>
 #include <stddef.h>
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // A texture entry references this record until the loader binds its texture.
-struct GinjaTextureInput {
+typedef struct GinjaTextureInput {
     void *data;
     s32 format;
     u8 pad_08[8];
@@ -14,12 +19,16 @@ struct GinjaTextureInput {
     u8 pad_18[0xC];
 
     void set_render_rect(void *pixels, s32 format, s32 width, s32 height);
-};
+} GinjaTextureInput;
 
 LAYOUT_ASSERT(GinjaTextureInput_size, sizeof(GinjaTextureInput) == 0x24);
 LAYOUT_ASSERT(GinjaTextureInput_width_offset, offsetof(GinjaTextureInput, width) == 0x10);
 LAYOUT_ASSERT(GinjaTextureInput_height_offset, offsetof(GinjaTextureInput, height) == 0x14);
 
 void set_texture_name(NJS_TEXNAME *entry, GinjaTextureInput *input, u32 index, u32 attributes);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

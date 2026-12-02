@@ -4,6 +4,10 @@
 #include "types.h"
 #include <dolphin/gx/GXStruct.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The material parameters the Ginja draw last sent to GX, so that each draw
 // record only reloads what changed (update_ginja_cached_parameter).
 typedef struct GinjaMaterialCache {
@@ -35,5 +39,9 @@ typedef struct GinjaMaterialCache {
   u32 texture;
 } GinjaMaterialCache;
 LAYOUT_ASSERT(GinjaMaterialCacheSize, sizeof(GinjaMaterialCache) == 0x8c);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

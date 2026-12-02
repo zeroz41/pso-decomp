@@ -4,13 +4,18 @@
 #include "types.h"
 #endif
 #include <ginja/NinjaTypes.h>
-typedef struct GinjaParameter {
+#include <ginja/GinjaTypedefs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct GinjaParameter {
   u8 kind;
   u8 reserved[3];
   u32 value;
-} GinjaParameter;
+};
 // A texture's GX image: init_ginja_texture_header fills it from the format word of the texture's source.
-typedef struct GinjaTextureHeader {
+struct GinjaTextureHeader {
   u32 format;
   u32 reserved04;
   u32 reserved08;
@@ -19,20 +24,20 @@ typedef struct GinjaTextureHeader {
   u32 size; /* GXGetTexBufferSize of the image */
   u32 flags; /* 0x80000000 mipmapped, 0x8000 colour-indexed */
   u32 *pixels; /* texel buffer, allocated from the locked cache heap */
-} GinjaTextureHeader;
+};
 typedef struct GinjaSurfaceState {
   u32 id;
   GinjaTextureHeader header;
   s32 ref_count; /* textures sharing this surface; freed at 0 */
 } GinjaSurfaceState;
-typedef struct GinjaTextureState {
+struct GinjaTextureState {
   u32 reserved00;
   u32 reserved04;
   u32 tlut_name; /* palette bank for GXInitTexObjCI */
   GinjaSurfaceState *surface;
   s32 ref_count; /* decremented on release, entry cleared at 0 */
   u32 reserved14;
-} GinjaTextureState;
+};
 // One texture of an NJS_TEXLIST: its name and, once loaded, its texture (or a global index).
 struct NJS_TEXNAME {
   char *filename;
@@ -61,12 +66,10 @@ typedef struct GinjaSceneState {
 // The six render contexts (gjSystem.c).
 extern GinjaSceneState render_contexts[6];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 // Resets a render context to the default blend mode, no texture and no palette.
 void init_render_context(GinjaSceneState *context);
 #ifdef __cplusplus
 }
 #endif
+
 #endif

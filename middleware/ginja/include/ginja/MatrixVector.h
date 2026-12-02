@@ -4,7 +4,10 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 
+#ifdef __cplusplus
 extern "C" {
+#endif
+
 void rotate_matrix_about_axis(u8 *matrix, const Vec *axis, s32 angle);
 void rotate_vector_by_matrix(MtxP matrix, const Vec *src, Vec *dst);
 void scale_matrix_vec3(u8 *matrix, u8 *vec);
@@ -15,6 +18,9 @@ f32 vec_squared_length(const Vec *v);
 f32 vector_length(const Vec *v);
 // Sets m to the identity (hand-written assembly).
 void matrix_identity(MtxP m);
+
+#ifdef __cplusplus
 }
+#endif
 
 #endif
