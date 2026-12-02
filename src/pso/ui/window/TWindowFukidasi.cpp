@@ -47,6 +47,7 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 
 extern "C" {
@@ -722,7 +723,7 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     xx = d.x * d.x;
     yy = d.y * d.y;
     zz = d.z * d.z;
-    if (zz + (xx + yy) > 40.0f * m + 14400.0f) {
+    if (zz + (xx + yy) > FUSED_MUL_ADD(40.0f, m, 14400.0f)) {
         return 1;
     }
     this->set_balloon_visible();
@@ -884,8 +885,8 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
         return 1;
     }
     t = (1.0f / 32768.0f) * (f32) rand();
-    edge[0] += t * (dx - edge[0]);
-    edge[1] += t * (dy - edge[1]);
+    FUSED_ADD_TO(edge[0], t, dx - edge[0]);
+    FUSED_ADD_TO(edge[1], t, dy - edge[1]);
     o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
     o->y = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
@@ -1083,7 +1084,7 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     switch (content_kind) {
     case 0:
         n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
-        hide_ticks = (s16) ((3.3f * (f32) n) + 55.5f);
+        hide_ticks = (s16) FUSED_MUL_ADD(3.3f, (f32) n, 55.5f);
         break;
     case 1:
         hide_ticks = 90;

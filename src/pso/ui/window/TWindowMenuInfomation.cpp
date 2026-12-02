@@ -23,6 +23,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+#include "fused.h"
 
 const char *TWindowMenuInfomation::class_name = "TWindowMenuInfomation";
 static const NJS_POINT2 choice_setting_popup_extent = {425.0f, 188.0f};
@@ -113,7 +114,7 @@ void TWindowMenuInfomation::update_scroll_offset() {
     f32 v;
     if (scroll_bar != 0 && tween_ticks == 0) {
         v = 9.0f + (f32)(index * 20);
-        v -= 0.5f * ((frame_size[1] - 16.0f) - 10.0f);
+        FUSED_SUB_FROM(v, 0.5f, (frame_size[1] - 16.0f) - 10.0f);
         scroll_offset[1] += v - scroll_offset[1];
     }
 }

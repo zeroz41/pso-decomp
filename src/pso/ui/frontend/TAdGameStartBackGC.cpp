@@ -7,6 +7,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/render/render_util.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -31,7 +32,7 @@ void TAdGameStartBackGC::run_task() {
     m_frame = m_frame + 1;
     frame = m_frame;
     if (frame < 10) {
-        m_scale_x = 5.0f - 0.4f * (f32)frame;
+        m_scale_x = FUSED_SUB_MUL(5.0f, 0.4f, (f32)frame);
         m_scale_y = __fnmsubs(0.4f, (f32)m_frame, 5.0f);
     } else if (frame > 28) {
         m_alpha = m_alpha - 0x19;

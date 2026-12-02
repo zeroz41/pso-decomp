@@ -46,6 +46,7 @@
 #include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "fused.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -894,7 +895,7 @@ void TWindowHelpItem::show_mag_growth() {
     sy->set_value(mag.get_synchro());
     iq->set_value(mag.get_iq());
     measure_message_text_width_default(up);
-    up->x = 110.0f - 0.5f * up->width;
+    up->x = FUSED_SUB_MUL(110.0f, 0.5f, up->width);
     up->hide();
     a = (WindowTextEntry *)get_array_entry(3);
     b = (TWindowLayoutNumber *)get_array_entry(4);

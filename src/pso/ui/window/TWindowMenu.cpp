@@ -33,6 +33,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -233,7 +234,7 @@ void TWindowMenu::update_target_y() {
     f32 base;
     if (scroll_bar != 0 && this->tween_ticks == 0) {
         v = 9.0f + (f32)(this->selected_row * 20);
-        v -= 0.5f * (this->frame_size[1] - 20.0f);
+        FUSED_SUB_FROM(v, 0.5f, this->frame_size[1] - 20.0f);
         if (heading != NULL) {
             v -= 3.0f;
         }
@@ -294,7 +295,7 @@ void TWindowMenu::update_scroll_value() {
         scroll_offset[1] = v;
         return;
     }
-    v += 0.5f * (target_size[1] - frame_size[1]);
+    FUSED_ADD_TO(v, 0.5f, target_size[1] - frame_size[1]);
     scroll_offset[1] += (v - scroll_offset[1]) / (f32)n;
 }
 #pragma fp_contract reset

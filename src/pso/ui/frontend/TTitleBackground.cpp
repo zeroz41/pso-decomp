@@ -13,6 +13,7 @@
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/math/AngleLookup.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -33,7 +34,7 @@ void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
         set_additive_blend();
         begin_screen_draw(1);
         bind_title_texture_list();
-        c = (s32)(255.0f * (1.0f + -1.0f * t));
+        c = (s32)(255.0f * FUSED_ADD_MUL(1.0f, -1.0f, t));
         set_draw_texture_and_color(12, 0xFF000000 | (c << 16) | (c << 8) | c);
         q.x0 = 320.0f - 0.5f * (128.0f * (4.2f * t));
         q.y0 = 200.0f - 0.5f * (128.0f * (4.2f * t));

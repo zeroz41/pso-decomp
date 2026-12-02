@@ -36,6 +36,7 @@
 #include "pso/ui/charcreate/CharacterPreview.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "fused.h"
 
 #pragma push
 #pragma defer_codegen off
@@ -89,7 +90,7 @@ static const NJS_POINT2 time_set_menu_pos = {
 };
 static const f32 time_set_menu_width = time_set_message_size[0] - 40.0f;
 static f32 time_set_calendar_pos[2] = {
-    time_set_message_pos[0] + 0.5f * time_set_message_size[0],
+    FUSED_ADD_MUL(time_set_message_pos[0], 0.5f, time_set_message_size[0]),
     (time_set_message_pos[1] + time_set_message_size[1]) - 85.0f,
 };
 static TAdTimeSetGCState time_set_state_table[25] = {

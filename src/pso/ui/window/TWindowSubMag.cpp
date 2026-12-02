@@ -47,6 +47,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowSubEquipKind.h"
 #include "pso/ui/window/TextBuilder.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -414,7 +415,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
         scale = 1.0f;
     }
     copy_vec2((&pos), (void*)(get_window_layout_position(14)));
-    pos.x -= (0.5f * n + 4.0f) * scale;
+    FUSED_SUB_FROM(pos.x, FUSED_MUL_ADD(0.5f, n, 4.0f), scale);
     size.x = 8.0f + n;
     size.y = 40.0f;
     win = TWindowMessage::create(&pos, &size.x, 1, this->client_id);

@@ -11,6 +11,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
+#include "fused.h"
 
 const char *ad_select_txt_sub_gc_class_name = "TAdSelectTxtSubGC";
 NJS_TEXLIST *status_disp_texture_handle;
@@ -33,7 +34,7 @@ void TAdSelectTxtSubGC::run_task() {
     if (frame < 5) {
         m_frame = frame + 1;
     }
-    m_scale_x = 2.0f - 0.2f * (f32)m_frame;
+    m_scale_x = FUSED_SUB_MUL(2.0f, 0.2f, (f32)m_frame);
     m_scale_y = __fnmsubs(0.2f, (f32)m_frame, 2.0f);
     center = m_center_x;
     m_quad.x0 = __fmadds(m_scale_x, m_rest.x0 - center, center);

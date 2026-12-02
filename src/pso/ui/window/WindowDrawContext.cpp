@@ -9,6 +9,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/Vec2Constants.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 WindowDrawContext *shared_window_draw_context;
 // Window offsets per player viewport for two, three and four split-screen views (camera ids 2-4).
@@ -27,20 +28,20 @@ extern const NJS_POINT2 window_viewport_offset_table_4p[4] = {
 #pragma fp_contract on
 void WindowDrawContext::scale_point_about_pivot(f32 *q) {
     if (1.0f != scale[0]) {
-        q[0] = scale[0] * (q[0] - pivot[0]) + pivot[0];
+        q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
     }
     if (1.0f != scale[1]) {
-        q[1] = scale[1] * (q[1] - pivot[1]) + pivot[1];
+        q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
     }
 }
 
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
     if (1.0f != scale[0]) {
-        quad->x0 = scale[0] * (quad->x0 - pivot[0]) + pivot[0];
+        quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
         quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
     }
     if (1.0f != scale[1]) {
-        quad->y0 = scale[1] * (quad->y0 - pivot[1]) + pivot[1];
+        quad->y0 = FUSED_MUL_ADD(scale[1], quad->y0 - pivot[1], pivot[1]);
         quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
     }
 }

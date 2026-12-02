@@ -36,6 +36,7 @@
 #include "pso/render/ColorLineList.h"
 #include "pso/system/TLanguage.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 WindowDescriptor soft_keyboard_window_and_action_data = { {307.0f, 161.0f}, 50040.0f, NULL, 0x803 };
@@ -765,7 +766,7 @@ void TWindowKeyBoardSoft::draw_key_frames(WindowDrawContext *ctx) {
             } else {
                 frame = 0;
             }
-            draw_key_frame(ctx, 19.0f * (f32)i + 1.0f, 19.0f * (f32)j + 26.0f, w, depth, color, frame);
+            draw_key_frame(ctx, FUSED_MUL_ADD(19.0f, (f32)i, 1.0f), FUSED_MUL_ADD(19.0f, (f32)j, 26.0f), w, depth, color, frame);
         }
     }
 
@@ -822,7 +823,7 @@ void TWindowKeyBoardSoft::run_task() {
         }
         update_window();
         this->update_fade();
-        this->page_slide -= 0.15f * this->page_slide;
+        FUSED_SUB_FROM(this->page_slide, 0.15f, this->page_slide);
     }
 }
 #pragma fp_contract reset

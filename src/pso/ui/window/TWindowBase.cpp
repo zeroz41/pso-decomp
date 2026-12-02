@@ -39,6 +39,7 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/ui/window/WindowTextEntry.h"
+#include "fused.h"
 
 
 const char *TWindowBase::class_name = "TWindowBase";
@@ -372,8 +373,8 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
     }
     z = -1.0f / context->depth;
     t = (__fmsubs(5.0f, window_scanline_timer, 100.0f) - context->x) / context->w;
-    mx = t * (quad->x1 - quad->x0) + quad->x0;
-    mu = t * (quad->u1 - quad->u0) + quad->u0;
+    mx = FUSED_MUL_ADD(t, quad->x1 - quad->x0, quad->x0);
+    mu = FUSED_MUL_ADD(t, quad->u1 - quad->u0, quad->u0);
     if (t > 0.5f) {
         alpha = 2.0f * (160.0f * (1.0f - t));
     } else {
@@ -476,7 +477,7 @@ void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *
     quad->u0 = 0.5078125f;
     quad->u1 = 0.6328125f;
     rem = context->scale[0] * (this->frame_size[0] - 64.0f);
-    quad->x0 = context->scale[0] * (quad->x0 - context->pivot[0]) + context->pivot[0];
+    quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
     while (rem >= 0.0f) {
         if (rem < 32.0f) {
             quad->x1 = quad->x0 + rem;
@@ -648,7 +649,7 @@ void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext
   quad->u0 = 0.125f;
   quad->u1 = 0.25f;
   rem = context->scale[0] * (frame_size[0] - 64.0f);
-  quad->x0 = (context->scale[0] * (quad->x0 - context->pivot[0])) + context->pivot[0];
+  quad->x0 = FUSED_MUL_ADD(context->scale[0], quad->x0 - context->pivot[0], context->pivot[0]);
   while (rem >= 0.0f)
   {
     if (rem < 32.0f)

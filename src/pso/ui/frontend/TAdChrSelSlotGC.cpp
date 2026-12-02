@@ -32,6 +32,7 @@ NJS_TEXLIST *const chr_sel_slot_texlist_table[6] = { &chr_sel_slot_texlist, &chr
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 NJS_TEXLIST *chr_sel_slot_texlist_current;
 f32 char_select_slot_quad_width, char_select_slot_quad_height;
@@ -159,9 +160,9 @@ TAdChrSelSlotGC::TAdChrSelSlotGC(TObject*object) : TObject((object)) {
     for (k = 0; k < 3; k++) {
         visible[k + 2] = 0;
         quads[k + 2].u0 = 0.0f;
-        quads[k + 2].v0 = (24.0f * (f32)k + 64.0f) / 256.0f;
+        quads[k + 2].v0 = FUSED_MUL_ADD(24.0f, (f32)k, 64.0f) / 256.0f;
         quads[k + 2].u1 = 174.0f / 256.0f;
-        quads[k + 2].v1 = (24.0f * (k + 1) + 64.0f) / 256.0f;
+        quads[k + 2].v1 = FUSED_MUL_ADD(24.0f, k + 1, 64.0f) / 256.0f;
     }
 }
 #pragma fp_contract reset

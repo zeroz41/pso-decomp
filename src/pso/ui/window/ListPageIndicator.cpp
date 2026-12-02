@@ -14,6 +14,7 @@
 #include "pso/ui/window/PageIndicator.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TextBuilder.h"
+#include "fused.h"
 
 void draw_page_arrow_left(WindowDrawContext *context, f32 x, f32 y, f32 depth, f32 arrow_offset) {
   TexturedQuad quad;
@@ -101,7 +102,7 @@ void PageIndicator::draw(WindowDrawContext *context) {
 #pragma pop
 #pragma fp_contract on
 void PageIndicator::decay_arrow_offset() {
-    arrow_offset -= 0.15f * arrow_offset;
+    FUSED_SUB_FROM(arrow_offset, 0.15f, arrow_offset);
 }
 #pragma fp_contract reset
 

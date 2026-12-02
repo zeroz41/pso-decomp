@@ -11,6 +11,7 @@
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 const f32 chr_move_effect_pos_table[7][2] = {
     { 28.0f, 182.0f }, { 28.0f, 225.0f }, { 28.0f, 268.0f },
@@ -56,7 +57,7 @@ void TAdChrMoveEffectGC::draw_entries() {
                 desc.p[3].y = this->entries[i].current.y;
                 copy4(&desc.col[3].color, src);
                 reinterpret_cast<RgbaColor *>(&desc.col[3])->rgba.a = this->entries[i].alpha;
-                draw_polygon_2d(&desc, 4, 7, 1e-05f * (f32)i + (-1.01f));
+                draw_polygon_2d(&desc, 4, 7, FUSED_MUL_ADD(1e-05f, (f32)i, -1.01f));
             }
         }
     }

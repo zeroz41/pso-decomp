@@ -47,6 +47,7 @@
 #include "pso/ui/charcreate/TCMCharacter.h"
 #include "pso/ui/charcreate/FigureRotationReset.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();
@@ -359,7 +360,7 @@ void TObjCMMainMenu::update_menu_reveal(s32 ticks) {
     default:
         reveal += 0.008333334f;
         if (is_char_select_active()) {
-            reveal += 0.25f * (1.0f - reveal);
+            FUSED_ADD_TO(reveal, 0.25f, 1.0f - reveal);
         }
         if (reveal > 1.0f) {
             reveal = 1.0f;
@@ -1172,8 +1173,8 @@ void TObjCMAssignMenu::render_assign_slots() {
         if (zero == d) continue;
         if (d < zero) {
             t = 1.0f - d;
-            pos.x = 22.0f * t + 84.0f;
-            pos.y = -20.0f * t + 168.0f;
+            pos.x = FUSED_MUL_ADD(22.0f, t, 84.0f);
+            pos.y = FUSED_MUL_ADD(-20.0f, t, 168.0f);
         } else if (d > zero) {
             t = 1.0f + d;
             pos.x = __fmadds(-22.0f, t, 124.0f);
@@ -1405,7 +1406,7 @@ void TObjCMHairMenu::render() {
         for (s32 i = 0; i < ARRAY_COUNT(hair_bar_widths); i++) {
             s32 sprite = 0;
             if (i == 0) {
-                w = r * (base - 75.0f) + 75.0f;
+                w = FUSED_MUL_ADD(r, base - 75.0f, 75.0f);
             } else {
                 w = __fmadds(r, hair_bar_widths[i] - 75.0f, 75.0f);
             }
@@ -1495,11 +1496,11 @@ void TObjCMHairMenu::render() {
         list.p = pts;
         list.col = cols;
         list.tex = NULL;
-        pts[0].x = 0.1f * (hair_bar_corners[1].x - hair_bar_corners[0].x) + hair_bar_corners[0].x;
+        pts[0].x = FUSED_MUL_ADD(0.1f, hair_bar_corners[1].x - hair_bar_corners[0].x, hair_bar_corners[0].x);
         pts[1].x = __fmadds(1.1f, hair_bar_corners[1].x - hair_bar_corners[0].x, hair_bar_corners[0].x);
-        pts[2].x = 1.1f * (hair_bar_corners[2].x - hair_bar_corners[3].x) + hair_bar_corners[3].x;
+        pts[2].x = FUSED_MUL_ADD(1.1f, hair_bar_corners[2].x - hair_bar_corners[3].x, hair_bar_corners[3].x);
         pts[3].x = __fmadds(0.1f, hair_bar_corners[2].x - hair_bar_corners[3].x, hair_bar_corners[3].x);
-        pts[0].y = pts[3].y = 0.1f * (hair_bar_corners[1].y - hair_bar_corners[0].y) + hair_bar_corners[0].y;
+        pts[0].y = pts[3].y = FUSED_MUL_ADD(0.1f, hair_bar_corners[1].y - hair_bar_corners[0].y, hair_bar_corners[0].y);
         pts[1].y = pts[2].y = __fmadds(1.1f, hair_bar_corners[1].y - hair_bar_corners[0].y, hair_bar_corners[0].y);
         HairBarColor color = hair_bar_colors[3];
         pts[0].y *= scale;
@@ -1810,7 +1811,7 @@ void TObjCMProportion::render() {
     proportion_marker_colors[2].color = color;
     proportion_marker_colors[1].color = color;
     proportion_marker_colors[0].color = color;
-    x = 75.0f * (2.0f * (appearance->width - 0.5f)) + 320.0f;
+    x = FUSED_MUL_ADD(75.0f, 2.0f * (appearance->width - 0.5f), 320.0f);
     y = __fmadds(75.0f, 2.0f * (appearance->height - 0.5f), 240.0f);
     proportion_marker_points[1].y = 150.0f;
     proportion_marker_points[0].y = 150.0f;
@@ -1925,7 +1926,7 @@ void TObjCMName::render()
     f32 amount = (this->fade >= 0.66f) ? 1.0f : ((this->fade - 0.33f) / 0.33f);
     scale.y = 1.0f;
     position.y = 124.0f;
-    right_edge = 115.0f + (232.0f * amount);
+    right_edge = FUSED_ADD_MUL(115.0f, 232.0f, amount);
     position.x = 115.0f;
     f32 right = right_edge;
     f32 left = __fmadds(9.0f, sin_table_lookup(this->ticks << 10), position.x);

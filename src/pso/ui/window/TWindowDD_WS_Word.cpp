@@ -25,6 +25,7 @@ const char *TWindowDD_WS_Word::class_name = "TWindowDD_WS_Word";
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "fused.h"
 
 
 TWindowDD_WS_WordLayout word_select_page_layout = {
@@ -355,7 +356,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     top = -(0.5f * frame_size[1]);
     y0 = __fmadds(top, s, c);
     bottom = top + window_dd_row_height;
-    y1 = bottom * s + c;
+    y1 = FUSED_MUL_ADD(bottom, s, c);
     if (strip_point_index == 0) {
         v0 = word_row_strip_v;
         v1 = v0 + window_dd_row_height;
@@ -425,7 +426,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
         set_frame_column_vertices_x(rect, verts);
         f32 row = (f32)selected_row;
         f32 first_y = -(0.5f * frame_size[1]);
-        y0 = row * window_dd_row_height + first_y;
+        y0 = FUSED_MUL_ADD(row, window_dd_row_height, first_y);
         s = rect->scale[1];
         bottom = y0 + window_dd_row_height;
         y0 = __fmadds(y0, s, c);

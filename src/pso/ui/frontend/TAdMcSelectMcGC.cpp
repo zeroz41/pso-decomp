@@ -11,6 +11,7 @@
 #include "pso/render/TextureState.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 NJS_TEXNAME mc_select_memorycard_texname = { "f256_memorycard", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST mc_select_memorycard_texture_list = { &mc_select_memorycard_texname, 1 };
@@ -50,7 +51,7 @@ void TAdMcSelectMcGC::run_task() {
     TAdMcCheckGC *slot_cursor;
     TAdMcSelectCursorGC *cursor;
     for (i = 0; i < ARRAY_COUNT(quads); i++) {
-        quads[i].x0 = 286.0f * (f32)slot + 51.0f;
+        quads[i].x0 = FUSED_MUL_ADD(286.0f, (f32)slot, 51.0f);
         quads[i].y0 = 116.0f;
         quads[i].x1 = 256.0f + quads[i].x0;
         quads[i].y1 = 256.0f + quads[i].y0;

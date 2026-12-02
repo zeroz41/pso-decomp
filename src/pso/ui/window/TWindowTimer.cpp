@@ -18,6 +18,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -39,7 +40,7 @@ void TWindowTimer::init_timer_window_layout() {
     this->flags |= 1;
     width = (f32)calc_text_width("000:000");
     entry = (WindowTextEntry *)this->get_array_entry(0);
-    entry->x = 48.0f - 0.5f * width;
+    entry->x = FUSED_SUB_MUL(48.0f, 0.5f, width);
 }
 #pragma fp_contract reset
 
@@ -54,8 +55,8 @@ void TWindowTimer::init_timer_window_layout_alt() {
 
 #pragma fp_contract on
 void TWindowTimer::ease_window_timer_position() {
-    frame_position[0] += 0.21f * (target_position[0] - frame_position[0]);
-    frame_position[1] += 0.21f * (target_position[1] - frame_position[1]);
+    FUSED_ADD_TO(frame_position[0], 0.21f, target_position[0] - frame_position[0]);
+    FUSED_ADD_TO(frame_position[1], 0.21f, target_position[1] - frame_position[1]);
 }
 #pragma fp_contract reset
 

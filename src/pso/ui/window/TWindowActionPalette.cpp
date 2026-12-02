@@ -30,6 +30,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 // Built with deferred code generation: data come first, functions come out
 // in reverse source order (so they are written last to first).
@@ -218,8 +219,8 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, ctx->color);
     if (!is_split_screen()) {
-        corner.x0 = 640.0f - 71.0f * scale;
-        corner.y0 = 480.0f - 76.0f * scale;
+        corner.x0 = FUSED_SUB_MUL(640.0f, 71.0f, scale);
+        corner.y0 = FUSED_SUB_MUL(480.0f, 76.0f, scale);
         corner.x1 = 71.0f + corner.x0;
         corner.y1 = 83.0f + corner.y0;
         corner.u0 = 0.0f;
@@ -435,7 +436,7 @@ void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePar
     label->color = icon->color;
     label->value = v;
     label->calc_size();
-    label->x = (icon->x - -25.0f) + 0.5f * label->width;
+    label->x = FUSED_ADD_MUL(icon->x - -25.0f, 0.5f, label->width);
     label->y = icon->y - -28.0f;
 }
 #pragma fp_contract reset

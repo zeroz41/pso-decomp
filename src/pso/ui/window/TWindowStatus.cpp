@@ -20,6 +20,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
+#include "fused.h"
 
 
 const char *TWindowStatus::class_name = "TWindowStatus";
@@ -144,7 +145,7 @@ void TWindowStatus::render() {
     TWindowLayoutNumber *entry = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
     WindowDrawContext *ctx;
     entry->calc_size();
-    entry->x = 0.5f * entry->width + 68.0f;
+    entry->x = FUSED_MUL_ADD(0.5f, entry->width, 68.0f);
     ctx = draw_default_entry();
     draw_background(ctx);
     draw_visible_window_entries(this, &entry_list, ctx);

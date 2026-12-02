@@ -12,6 +12,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
+#include "fused.h"
 
 
 void WindowSpritePart::swap_sprite_v_edges() {
@@ -59,7 +60,7 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     f32 w;
     x = context->inner_x + this->x;
     y = context->inner_y + this->y;
-    scale = -1.0f / (0.299f * this->depth + context->depth);
+    scale = -1.0f / FUSED_MUL_ADD(0.299f, this->depth, context->depth);
     a = this->y / 21.0f;
     t = a + this->x / context->inner_w;
     t *= 7.5f;

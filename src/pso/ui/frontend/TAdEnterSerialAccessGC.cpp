@@ -28,6 +28,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/MenuText.h"
+#include "fused.h"
 
 
 char serial_hex_buffer[64];
@@ -430,7 +431,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
             break;
         case 4:
             for (i = 0; i < 3; i++) {
-                pos.x = 59.0f * (f32)i + 234.0f;
+                pos.x = FUSED_MUL_ADD(59.0f, (f32)i, 234.0f);
                 draw_selection_plate(&wide_plate, &pos, color, 0);
             }
             draw_serial_separators();

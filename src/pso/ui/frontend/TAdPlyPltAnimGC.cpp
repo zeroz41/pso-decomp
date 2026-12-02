@@ -11,6 +11,7 @@
 #include "pso/render/render_util.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 NJS_TEXNAME player_prate_texname = { "f256_player_prate", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST player_prate_texture_list = { &player_prate_texname, 1 };
@@ -31,7 +32,7 @@ void TAdPlyPltAnimGC::render() {
         begin_screen_draw(1);
         set_texture_list(player_prate_texture_list_ptr);
         set_draw_texture_and_color(0, (alpha << 24) | 0xFF0000 | 0xFFFF);
-        draw_textured_quad_at_depth(&quad.x0, (0.001f * (f32)index) + 0.99f);
+        draw_textured_quad_at_depth(&quad.x0, FUSED_MUL_ADD(0.001f, (f32)index, 0.99f));
         end_screen_draw();
         set_default_alpha_blend();
     }

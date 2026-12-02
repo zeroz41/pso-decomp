@@ -16,6 +16,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 extern s32 multi_ply_chr_select_slot_table[][5];
@@ -816,7 +817,7 @@ void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
         if (multi_ply_chr_select_tag_shown[i] == 1) {
             begin_screen_draw(1);
             set_texture_list(chr_sel_plate_texlist);
-            set_draw_texture_and_color(0, ((s32)(255.0f * multi_ply_chr_select_tag_alpha[i] + 0.5f) << 24) | 0xFFFFFF);
+            set_draw_texture_and_color(0, ((s32)FUSED_MUL_ADD(255.0f, multi_ply_chr_select_tag_alpha[i], 0.5f) << 24) | 0xFFFFFF);
             q.u0 = quad[i + 4][0].u0;
             q.u1 = quad[i + 4][0].u1;
             q.v0 = quad[i + 4][0].v0;

@@ -17,6 +17,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 NJS_TEXNAME mc_select_cursor_texname = { "f256_memorycard_select", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST mc_select_cursor_texture_list = { &mc_select_cursor_texname, 1 };
@@ -92,7 +93,7 @@ void TAdMcSelectCursorGC::run_task() {
         cursor_alpha = cursor_alpha > 0xFF ? 0xFF : cursor_alpha;
     }
     for (i = 0; i < ARRAY_COUNT(quads); i++) {
-        quads[i].x0 = 286.0f * selected_slot + 51.0f;
+        quads[i].x0 = FUSED_MUL_ADD(286.0f, selected_slot, 51.0f);
         quads[i].y0 = 116.0f;
         quads[i].x1 = 256.0f + quads[i].x0;
         quads[i].y1 = 372.0f;

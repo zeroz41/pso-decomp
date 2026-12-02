@@ -11,6 +11,7 @@
 #include "pso/ui/window/TWindowDD_WS_String.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/TWindowDD_WordSelect.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -152,7 +153,7 @@ void TWindowDD_WS_ScrollBar::render() {
 
     quad[5] = scroll_track_bottom_v0;
     quad[7] = scroll_track_bottom_v1;
-    quad[1] = hi - s * (14.0f + scroll_track_cap_offset);
+    quad[1] = FUSED_SUB_MUL(hi, s, 14.0f + scroll_track_cap_offset);
     quad[3] = __fnmsubs(scroll_track_cap_offset, s, hi);
     draw_textured_quad_at_depth(quad, z);
 

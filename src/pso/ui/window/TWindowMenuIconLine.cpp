@@ -47,6 +47,7 @@
 #include "pso/ui/window/TWindowMenuInfomation.h"
 #include "pso/ui/window/LabelValueRow.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+#include "fused.h"
 
 const char *TWindowMenuIconLine::class_name = "TWindowMenuIconLine";
 
@@ -524,7 +525,7 @@ void TWindowMenuIconLine::center_list_selection() {
     if ((this->scroll_bar != 0U) && (this->tween_ticks == 0U)) {
         f32 t = (this->frame_size[1] - 16.0f) - 10.0f;
         target = 9.0f + (f32) (this->cursor * 20);
-        target -= 0.5f * t;
+        FUSED_SUB_FROM(target, 0.5f, t);
         scroll_offset[1] += target - scroll_offset[1];
     }
 }
@@ -563,7 +564,7 @@ void TWindowMenuIconLine::update_scroll_offset() {
   }
   else
   {
-    target_y += 0.5f * ((this->target_size[1]) - (this->frame_size[1]));
+    FUSED_ADD_TO(target_y, 0.5f, (this->target_size[1]) - (this->frame_size[1]));
     this->scroll_offset[1] += (target_y - (this->scroll_offset[1])) / ((f32) n);
   }
 }

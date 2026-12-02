@@ -19,6 +19,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/MenuText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "fused.h"
 
 static const NJS_POINT2 agreement_item_rect_table[2] = {{89.0f, 394.0f}, {89.0f, 414.0f}};
 static const NJS_POINT2 agreement_cursor_size = {462.0f, 18.0f};
@@ -39,7 +40,7 @@ void TAdAgreementBaseGC::draw_agreement_text(void *window, void *frame_context) 
     ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
     for (i = 0; i < 2; i++) {
         pos[i].x = 320.0f - (f32) (calc_text_width((char *)(get_localized_text_entry(27, i))) >> 1);
-        pos[i].y = 20.0f * (f32) i + 394.0f;
+        pos[i].y = FUSED_MUL_ADD(20.0f, (f32) i, 394.0f);
         draw_menu_text_scaled(pos[i].x, pos[i].y, 0.8f, get_localized_text_entry(27, i), -1);
     }
 }

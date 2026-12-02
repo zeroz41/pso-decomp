@@ -11,6 +11,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "fused.h"
 
 
 
@@ -47,7 +48,7 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
             t = get_chat_help_color(i);
         }
         set_constant_material_color(t);
-        q.x0 = (112.0f + context->inner_x) + 12.0f * (f32)i;
+        q.x0 = FUSED_ADD_MUL(112.0f + context->inner_x, 12.0f, (f32)i);
         q.y0 = 50.0f + context->inner_y;
         q.x1 = 14.0f + q.x0;
         q.y1 = 14.0f + q.y0;

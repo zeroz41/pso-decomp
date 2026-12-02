@@ -22,6 +22,7 @@
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/model_render_state.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
@@ -95,15 +96,15 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         spin_model = 1;
         break;
     case 3:
-        position.x = 28.0f * formation_index + -14.0f;
+        position.x = FUSED_MUL_ADD(28.0f, formation_index, -14.0f);
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = DEGREES_TO_ANGLE * (7.25f - 14.5f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * FUSED_SUB_MUL(7.25f, 14.5f, formation_index);
         rotation.z = 0;
         break;
     case 4:
-        position.x = 19.0f * formation_index + -19.0f;
+        position.x = FUSED_MUL_ADD(19.0f, formation_index, -19.0f);
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;

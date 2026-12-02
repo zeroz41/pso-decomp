@@ -73,6 +73,7 @@
 #include "pso/map/Episode.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
@@ -383,7 +384,7 @@ void TRaderMapCore::run_task() {
 #pragma fp_contract on
 void TRaderMapCore::advance_scroll() {
     this->angle = (this->angle + ANGLE_DEGREES(12));
-    this->pulse_alpha = 127.0f + 64.0f * (1.0f + sin_table_lookup(this->angle));
+    this->pulse_alpha = FUSED_ADD_MUL(127.0f, 64.0f, 1.0f + sin_table_lookup(this->angle));
 }
 #pragma fp_contract reset
 
@@ -1295,7 +1296,7 @@ void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
     if (mode == 2) {
         w = 32.0f * (rect->x1 - rect->x0);
         h = 32.0f * (rect->y1 - rect->y0);
-        y = 240.0f - 0.5f * h;
+        y = FUSED_SUB_MUL(240.0f, 0.5f, h);
         GXSetScissor((u32)__fnmsubs(0.5f, w, 320.0f), y, w, h);
     } else {
         GXSetScissor(0, 0, 640, 480);

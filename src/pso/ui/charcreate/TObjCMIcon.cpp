@@ -7,6 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 void TObjCMIcon::set_screen_position(const vec2f *pos) {
     copy_vec2(&cm_icon_screen_position, (void *)pos);
@@ -145,7 +146,7 @@ void TObjCMIcon::run_task() {
             }
         } else {
             s32 j;
-            p->x += 0.05f * (x - p->x);
+            FUSED_ADD_TO(p->x, 0.05f, x - p->x);
             for (j = 0; j < g->count; j++) {
                 x += (f32)(TObjCMMainMenu::get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
             }
@@ -153,7 +154,7 @@ void TObjCMIcon::run_task() {
         }
     }
     }
-    horizontal_scroll_offset += 0.15f * (x - horizontal_scroll_offset);
+    FUSED_ADD_TO(horizontal_scroll_offset, 0.15f, x - horizontal_scroll_offset);
 }
 #pragma fp_contract reset
 

@@ -8,6 +8,7 @@
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/render/render_util.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 const char *TAdGameStartLineGC::name = "TAdGameStartLineGC";
 
 NJS_TEXLIST *TAdGameStartLineGC::texture_list;
@@ -18,7 +19,7 @@ void TAdGameStartLineGC::draw_lines() {
     set_texture_list(texture_list);
     set_draw_texture_and_color(0, m_color);
     for (u32 i = 0; i < ARRAY_COUNT(m_quads); i++) {
-        draw_textured_quad_at_depth(&m_quads[i].x0, 0.0001f * i + 0.795f);
+        draw_textured_quad_at_depth(&m_quads[i].x0, FUSED_MUL_ADD(0.0001f, i, 0.795f));
     }
     end_screen_draw();
 }
@@ -31,7 +32,7 @@ void TAdGameStartLineGC::run_task() {
     s32 i;
     m_frame++;
     if (m_frame < 10) {
-        m_scale_x = 3.0f - 0.2f * (f32)m_frame;
+        m_scale_x = FUSED_SUB_MUL(3.0f, 0.2f, (f32)m_frame);
         m_scale_y = __fnmsubs(0.2f, (f32)m_frame, 3.0f);
     } else if (m_frame > 28) {
         m_left_x -= 64.0f;

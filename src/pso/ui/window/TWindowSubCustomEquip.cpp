@@ -29,6 +29,7 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -341,7 +342,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     part->x = (f32) __fmadds(TWindowSubCustomEquip::ring_scale, cos_value, 27.0f);
     part->y = (f32) __fmadds(ring_y_scale, sin_value, 34.0f);
     if ((angle - 0x7200) & 0x8000) {
-        shade = (0.5f * cos_table_lookup(angle + 0xFFFF4E00)) + 1.0f;
+        shade = FUSED_MUL_ADD(0.5f, cos_table_lookup(angle + 0xFFFF4E00), 1.0f);
         part->depth = 0.1f;
         brightness = (s32) (255.0f * shade);
         part->color = (s32) ((u8) brightness | (((brightness << 16) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));

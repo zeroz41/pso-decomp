@@ -9,6 +9,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/math/AngleLookup.h"
 #include "pso/system/vector.h"
+#include "fused.h"
 
 __declspec(section ".rodata") extern const char TChCrTagName_class_name_string[] = "TChCrTagName";
 const char *TChCrTagName::class_name = TChCrTagName_class_name_string;
@@ -40,9 +41,9 @@ void TChCrTagName::draw_tag_sprites() {
     if (is_selected()) {
         depth = -1.8125f;
     } else {
-        depth = 0.3125f * s + (-2.125f);
+        depth = FUSED_MUL_ADD(0.3125f, s, -2.125f);
     }
-    bright = 0.75f * (s * s) + 0.25f;
+    bright = FUSED_MUL_ADD(0.75f, s * s, 0.25f);
     t2 = t * t;
     copy_vec2((&pos), &this->pos);
     pos.x += 5.0f;
@@ -168,7 +169,7 @@ f32 TChCrTagName::calc_highlight_scale() {
     if (r != 0) {
         return this->m_highlight;
     }
-    return 0.4f * this->m_highlight + 0.6f;
+    return FUSED_MUL_ADD(0.4f, this->m_highlight, 0.6f);
 }
 
 void TChCrTagName::update_slide_in() {
@@ -178,7 +179,7 @@ void TChCrTagName::update_slide_in() {
     f32 start;
     slide = 1.0f;
     this->pos.x = 58.0f;
-    this->pos.y = 27.0f * (f32)this->m_index + 100.0f;
+    this->pos.y = FUSED_MUL_ADD(27.0f, (f32)this->m_index, 100.0f);
     fade = this->m_fade;
     progress = this->m_slide_end;
     if (fade < progress) {
@@ -186,7 +187,7 @@ void TChCrTagName::update_slide_in() {
         progress = (fade - start) / (progress - start);
         slide = 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * progress)));
     }
-    this->pos.x = this->pos.x + (300.0f * slide + (-300.0f));
+    this->pos.x = this->pos.x + FUSED_MUL_ADD(300.0f, slide, -300.0f);
 }
 #pragma fp_contract reset
 
@@ -223,7 +224,7 @@ TChCrTagName::TChCrTagName(TObject *parent, s32 index) : TChCrTag(parent, index)
     m_highlight_in_step = 0.6666667f;
     m_highlight_out_step = -0.06666667f;
     m_slide_start = 0.0f;
-    m_slide_end = 0.8f - 0.053333335f * (f32)(12 - m_index);
+    m_slide_end = FUSED_SUB_MUL(0.8f, 0.053333335f, (f32)(12 - m_index));
     update_slide_in();
     m_frame = 0;
 }

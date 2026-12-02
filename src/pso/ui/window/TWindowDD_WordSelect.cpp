@@ -34,6 +34,7 @@
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
@@ -2492,7 +2493,7 @@ void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices
     step = window_dd_row_height * sc;
     hs = half * sc;
     v = t0 - hs;
-    v += step * (f32)row;
+    FUSED_ADD_TO(v, step, (f32)row);
     for (i = 0; i < 4; i++) {
         vertices[0].y = v;
         vertices[1].y = v + step;

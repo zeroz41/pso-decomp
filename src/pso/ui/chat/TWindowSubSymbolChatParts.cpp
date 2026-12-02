@@ -26,6 +26,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 #pragma push
 #pragma readonly_strings on
@@ -53,7 +54,7 @@ void TWindowSubSymbolChatParts::update_row_count() {
     NJS_POINT2 extent;
     row_count = (s8) round_away_from_zero((f32) item_count / 4.0f);
     extent.x = 170.0f;
-    extent.y = (40.0f * (f32) row_count) + 18.0f;
+    extent.y = FUSED_MUL_ADD(40.0f, (f32) row_count, 18.0f);
     scrollbar->set_extent(&extent);
 }
 #pragma fp_contract reset

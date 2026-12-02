@@ -8,6 +8,7 @@
 #include "pso/math/AngleLookup.h"
 #include "pso/system/vector.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -37,7 +38,7 @@ void TChCrEffCtrlPl::run_task() {
     f32 x;
     f32 y;
     blink_angle += ANGLE_DEGREES(16);
-    pos.x += 0.05f * (target_pos.x - pos.x);
+    FUSED_ADD_TO(pos.x, 0.05f, target_pos.x - pos.x);
     pos.y = __fmadds(0.05f, target_pos.y - pos.y, pos.y);
     fade += 0.011111111f;
     if (fade > 1.0f) {

@@ -18,6 +18,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/render/gjSystem.h"
+#include "fused.h"
 
 #pragma push
 #pragma readonly_strings on
@@ -110,10 +111,10 @@ void TLoadingCur::run_task() {
     f32 z;
     x = 0.0f;
     y = x;
-    x += 0.0078125f * (f32)controller_input_state.controllers[0].stick_x;
-    y -= 0.0078125f * (f32)controller_input_state.controllers[0].stick_y;
-    x += 0.0078125f * (f32)controller_input_state.controllers[0].cstick_x;
-    y -= 0.0078125f * (f32)controller_input_state.controllers[0].cstick_y;
+    FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].stick_x);
+    FUSED_SUB_FROM(y, 0.0078125f, (f32)controller_input_state.controllers[0].stick_y);
+    FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].cstick_x);
+    FUSED_SUB_FROM(y, 0.0078125f, (f32)controller_input_state.controllers[0].cstick_y);
     flags = controller_input_state.controllers[0].buttons;
     if (flags & 0x10) {
         y += 1.0f;

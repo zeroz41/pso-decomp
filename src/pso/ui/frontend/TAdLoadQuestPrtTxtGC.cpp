@@ -5,6 +5,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 void TAdLoadQuestPrtTxtGC::render() {  }
 
@@ -71,7 +72,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
         particle_count = 22;
         for (i = 0; i < particle_count; i++) {
             particle_pos[i].x = 8.0f;
-            particle_pos[i].y = 16.0f * i + 72.0f;
+            particle_pos[i].y = FUSED_MUL_ADD(16.0f, i, 72.0f);
             particle_pos[i].z = 0.002020202f;
             particles[i] = (TParticleCtrl *)create_particle_controller(&particle_pos[i], 15, 1);
             if (particles[i] != NULL) {
@@ -98,7 +99,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
     case 2:
         particle_count = 32;
         for (i = 0; i < 8; i++) {
-            f32 y = 40.0f * i + 99.0f;
+            f32 y = FUSED_MUL_ADD(40.0f, i, 99.0f);
             for (j = 0; j < 4; j++) {
                 s32 n = i * 4 + j;
                 particle_pos[n].x = __fmadds(16.0f, j, 555.0f);

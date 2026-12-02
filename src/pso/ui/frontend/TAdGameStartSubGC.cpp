@@ -10,6 +10,7 @@
 #include "pso/render/GinjaMaterialState.h"
 #include "pso/render/ModelDrawContext.h"
 #include "pso/ui/window/ScreenQuadDraw.h"
+#include "fused.h"
 
 __declspec(section ".rodata") extern const char TAdGameStartSubGC_class_name_string[] = "TAdGameStartSubGC";
 extern const char *game_start_sub_class_name[2];
@@ -21,7 +22,7 @@ void TAdGameStartSubGC::draw_background() {
     begin_screen_draw(1);
     set_texture_list(game_start_player_instance);
     set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
-    draw_textured_quad_at_depth(&m_quad.x0, 0.01f * (f32)m_cell + 0.8f);
+    draw_textured_quad_at_depth(&m_quad.x0, FUSED_MUL_ADD(0.01f, (f32)m_cell, 0.8f));
     end_screen_draw();
 }
 #pragma fp_contract reset
@@ -35,10 +36,10 @@ void TAdGameStartSubGC::run_task() {
     m_frame = (m_frame + 1);
     frame = m_frame;
     if (frame < 4) {
-        m_scale_x = (f32) (3.0f - (0.6666667f * (f32) frame));
+        m_scale_x = (f32) FUSED_SUB_MUL(3.0f, 0.6666667f, (f32) frame);
         m_scale_y = (f32) __fnmsubs(0.6666667f, (f32) m_frame, 3.0f);
     } else if (frame > 28) {
-        m_scale_x = (f32) (1.0f - (-0.6666667f * (frame - 29)));
+        m_scale_x = (f32) FUSED_SUB_MUL(1.0f, -0.6666667f, frame - 29);
         m_scale_y = (f32) __fnmsubs(-0.6666667f, m_frame - 29, 1.0f);
         if ((s32) m_frame > 29) {
             m_alpha = (m_alpha - 0x55);

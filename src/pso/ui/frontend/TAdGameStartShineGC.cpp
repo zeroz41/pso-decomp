@@ -11,6 +11,7 @@
 
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -53,7 +54,7 @@ void TAdGameStartShineGC::run_task() {
             alpha = 0;
         }
         m_alpha = alpha;
-        m_scale_x = 1.0f - -0.011111114f * (m_frame - 11);
+        m_scale_x = FUSED_SUB_MUL(1.0f, -0.011111114f, m_frame - 11);
         m_scale_y = 1.0f;
         center = m_center_x;
         m_quad.x0 = (f32) __fmadds(m_scale_x, m_rest_x0 - center, center);
