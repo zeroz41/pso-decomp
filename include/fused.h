@@ -8,6 +8,8 @@
  *     __fnmadds(a, c, b)  -(a * c + b)
  *     __fnmsubs(a, c, b)  b - a * c
  * (__fmadd, __fmsub, __fnmadd and __fnmsub in double), so every compiler computes what the original does.
+ * Another compiler maps these to fmaf/fma and must build with contraction off (-ffp-contract=off): a
+ * multiply-add the source does not spell this way rounds twice in the original too.
  *
  * A contracted a * c + b evaluates its addend first and the intrinsic evaluates it last, so in a few
  * functions the intrinsic pools literals or allocates registers differently. Those functions keep
