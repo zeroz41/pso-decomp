@@ -204,7 +204,6 @@ void TWindowActionPalette::render() {
     draw_frame(context);
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     TexturedQuad corner;
@@ -265,7 +264,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
         end_window_sweep_draw(2);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
     TObjPlayer *player;
@@ -313,8 +312,6 @@ void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
     sprite->set_sprite_uv_from_pixels(TWindowActionPalette::bank_panel_uv_origins[state][0], TWindowActionPalette::bank_panel_uv_origins[state][1]);
 }
 
-#pragma push
-#pragma fp_contract on
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     NJS_POINT2 pt;
     s16 kind;
@@ -346,17 +343,16 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     if (is_split_screen()) {
         hw = 0.5f * palette->frame_size[0];
         s = palette->scale.x;
-        pt.x = s * ((0.5f * e->w + e->x) - hw) + (hw * s + palette->frame_position[0]);
+        pt.x = __fmadds(s, __fmadds(0.5f, e->w, e->x) - hw, __fmadds(hw, s, palette->frame_position[0]));
         hw2 = 0.5f * palette->frame_size[1];
         s2 = palette->scale.y;
-        pt.y = s2 * ((0.5f * e->h + e->y) - hw2) + (hw2 * s2 + palette->frame_position[1]);
+        pt.y = __fmadds(s2, __fmadds(0.5f, e->h, e->y) - hw2, __fmadds(hw2, s2, palette->frame_position[1]));
     } else {
-        pt.x = 0.5f * e->w + (palette->frame_position[0] + e->x);
-        pt.y = 0.5f * e->h + (palette->frame_position[1] + e->y);
+        pt.x = __fmadds(0.5f, e->w, palette->frame_position[0] + e->x);
+        pt.y = __fmadds(0.5f, e->h, palette->frame_position[1] + e->y);
     }
     TWindowEffectLight::create(&pt, kind, palette->client_index);
 }
-#pragma pop
 
 void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
     PaletteIconUV *row;
@@ -413,7 +409,6 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
     icon->v1 = icon->v1 / 256.0f;
 }
 
-#pragma push
 #pragma fp_contract on
 void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 group, u16 index, s32 client_id) {
     s32 v;
@@ -443,7 +438,7 @@ void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePar
     label->x = (icon->x - -25.0f) + 0.5f * label->width;
     label->y = icon->y - -28.0f;
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 get_palette_consumable_count(u16 slot, s32 client_id) {
     TObjPlayer *player = get_player_by_client_id(client_id);

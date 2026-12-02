@@ -66,7 +66,7 @@ void TWindowDD_WS_String::fit_width_to_text() {
     entry = (WindowTextEntry *)get_array_entry(0);
     if (entry != NULL) {
         measure_message_text_width_default(entry);
-        target_size[0] = (2.0f * window_dd_frame_margin) + entry->width;
+        target_size[0] = __fmadds(2.0f, window_dd_frame_margin, entry->width);
     }
 }
 

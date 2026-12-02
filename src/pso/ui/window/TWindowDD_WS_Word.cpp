@@ -83,7 +83,7 @@ s32 TWindowDD_WS_Word::get_selected_token_index() { return selected_token_index;
 
 void TWindowDD_WS_Word::get_cursor_pos(NJS_POINT2 *position) {
     position->x = frame_position[0];
-    position->y = (f32)selected_row * window_dd_row_height + frame_position[1];
+    position->y = __fmadds((f32)selected_row, window_dd_row_height, frame_position[1]);
 }
 
 char *TWindowDD_WS_Word::get_selected_row_text() {
@@ -245,7 +245,7 @@ void TWindowDD_WS_Word::run_task() {
                     add_scroll_offset((int)((token_count - 1) - selected_token_index));
                 } else {
                     add_scroll_offset(steps);
-                    scroll_offset = (f32) (((f32) steps * window_dd_row_height) + scroll_offset);
+                    scroll_offset = (f32) __fmadds((f32) steps, window_dd_row_height, scroll_offset);
                 }
             } else {
                 selected_row = (s32) (token_count - 1);
@@ -263,7 +263,7 @@ void TWindowDD_WS_Word::run_task() {
                     add_scroll_offset((int)(-selected_token_index));
                 } else {
                     add_scroll_offset((int)(-steps_up));
-                    scroll_offset = (f32) -(((f32) steps_up * window_dd_row_height) - scroll_offset);
+                    scroll_offset = (f32) __fnmsubs((f32) steps_up, window_dd_row_height, scroll_offset);
                 }
             } else {
                 selected_row = 0;
@@ -321,6 +321,7 @@ s32 TWindowDD_WS_Word::can_scroll(s32 direction) {
     return ((u32) (this->selected_token_index - (row + 1)) >> 31U) ^ 1;
 }
 
+#pragma fp_contract on
 void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     WindowVertex verts[8];
     WindowVertex *v;
@@ -437,6 +438,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
         draw_window_vertices(verts, 8, tex, 1);
     }
 }
+#pragma fp_contract reset
 
 void TWindowDD_WS_Word::render() {
     WindowDrawContext *entry;

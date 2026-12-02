@@ -25,9 +25,6 @@ extern const NJS_POINT2 window_viewport_offset_table_4p[4] = {
 
 
 #pragma fp_contract on
-
-#pragma push
-#pragma fp_contract on
 void WindowDrawContext::scale_point_about_pivot(f32 *q) {
     if (1.0f != scale[0]) {
         q[0] = scale[0] * (q[0] - pivot[0]) + pivot[0];
@@ -36,10 +33,7 @@ void WindowDrawContext::scale_point_about_pivot(f32 *q) {
         q[1] = scale[1] * (q[1] - pivot[1]) + pivot[1];
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
     if (1.0f != scale[0]) {
         quad->x0 = scale[0] * (quad->x0 - pivot[0]) + pivot[0];
@@ -50,13 +44,13 @@ void WindowDrawContext::transform_quad(TexturedQuad *quad) {
         quad->y1 = scale[1] * (quad->y1 - pivot[1]) + pivot[1];
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void WindowDrawContext::apply_closing_stretch(int ticks) {
     f32 step;
     if (ticks != 0) {
         step = 0.22222222f;
-        scale[0] = scale[0] * ((2.3f * (step * (f32)ticks)) + 1.0f);
+        scale[0] = scale[0] * __fmadds(2.3f, step * (f32)ticks, 1.0f);
         scale[1] = scale[1] * (1.0f - (step * (f32)ticks));
     }
 }
@@ -97,8 +91,6 @@ s32 WindowDrawContext::is_point_in_bounds(TexturedQuad *quad) {
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 WindowDrawContext::clip_textured_quad(TexturedQuad *quad) {
     f32 sx;
     f32 sy;
@@ -111,26 +103,25 @@ s32 WindowDrawContext::clip_textured_quad(TexturedQuad *quad) {
     d = clip_x0 - quad->x0;
     if (d > 0.0f) {
         quad->x0 = clip_x0;
-        quad->u0 = d * sx + quad->u0;
+        quad->u0 = __fmadds(d, sx, quad->u0);
     }
     d = clip_y0 - quad->y0;
     if (d > 0.0f) {
         quad->y0 = clip_y0;
-        quad->v0 = d * sy + quad->v0;
+        quad->v0 = __fmadds(d, sy, quad->v0);
     }
     d = quad->x1 - clip_x1;
     if (d > 0.0f) {
         quad->x1 = clip_x1;
-        quad->u1 = -(d * sx - quad->u1);
+        quad->u1 = __fnmsubs(d, sx, quad->u1);
     }
     d = quad->y1 - clip_y1;
     if (d > 0.0f) {
         quad->y1 = clip_y1;
-        quad->v1 = -(d * sy - quad->v1);
+        quad->v1 = __fnmsubs(d, sy, quad->v1);
     }
     return 1;
 }
-#pragma pop
 
 s32 WindowDrawContext::clip_and_transform_quad(TexturedQuad *quad) {
     if (clip_textured_quad(quad) == 0) {
@@ -140,8 +131,6 @@ s32 WindowDrawContext::clip_and_transform_quad(TexturedQuad *quad) {
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth) {
     f32 mx;
     f32 my;
@@ -159,13 +148,13 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
     this->scale[0] = scale[0];
     this->scale[1] = scale[1];
     if (flags & 0x4000) {
-        this->pivot[0] = 0.5f * this->w + pos[0];
-        this->pivot[1] = 0.5f * this->h + pos[1];
+        this->pivot[0] = __fmadds(0.5f, this->w, pos[0]);
+        this->pivot[1] = __fmadds(0.5f, this->h, pos[1]);
     } else {
         t = 0.5f * this->w;
-        this->pivot[0] = t * this->scale[0] + pos[0];
+        this->pivot[0] = __fmadds(t, this->scale[0], pos[0]);
         t = 0.5f * this->h;
-        this->pivot[1] = t * this->scale[1] + pos[1];
+        this->pivot[1] = __fmadds(t, this->scale[1], pos[1]);
     }
     this->open_tick = 0;
     this->color = -1;
@@ -178,19 +167,18 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
             this->scale[1] = this->scale[1] / TCameraCtrl::get_fov();
         }
     }
-    this->x = this->pivot[0] - 0.5f * this->w;
-    this->y = this->pivot[1] - 0.5f * this->h;
+    this->x = __fnmsubs(0.5f, this->w, this->pivot[0]);
+    this->y = __fnmsubs(0.5f, this->h, this->pivot[1]);
     this->inner_x = this->x + mx;
     this->inner_y = this->y + my;
-    this->inner_w = this->w - 2.0f * mx;
-    this->inner_h = this->h - 2.0f * my;
+    this->inner_w = __fnmsubs(2.0f, mx, this->w);
+    this->inner_h = __fnmsubs(2.0f, my, this->h);
     this->clip_x0 = this->x + mx;
     this->clip_y0 = this->y + my;
     this->clip_x1 = (this->x + this->w) - mx;
     this->clip_y1 = (this->y + this->h) - my;
     return shared_window_draw_context;
 }
-#pragma pop
 
 void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
     const NJS_POINT2 *p;

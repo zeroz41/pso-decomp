@@ -158,8 +158,6 @@ void TWindowFukidasi::run_task() {
   }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowFukidasi::render() {
     f32 off[2];
     WindowDrawContext *v;
@@ -167,8 +165,8 @@ void TWindowFukidasi::render() {
     case 0:
         project_anchor(NULL, head_position);
         this->place_rect_at_head_or_slot();
-        balloon_center[0] = 0.5f * target_size[0] + target_position[0];
-        balloon_center[1] = 0.5f * target_size[1] + target_position[1];
+        balloon_center[0] = __fmadds(0.5f, target_size[0], target_position[0]);
+        balloon_center[1] = __fmadds(0.5f, target_size[1], target_position[1]);
         state = 1;
         break;
     case 2:
@@ -214,7 +212,7 @@ void TWindowFukidasi::draw_body(WindowDrawContext *context, u32 argb, f32 *offse
     f32 mid;
     f32 d;
     f32 t;
-    width = frame_size[0] + 0.342f * frame_size[1];
+    width = __fmadds(0.342f, frame_size[1], frame_size[0]);
     s.edge_a_y = 0.0f;
     s.edge_a_v = 0.0f;
     s.edge_b_u = 0.0f;
@@ -231,11 +229,11 @@ void TWindowFukidasi::draw_body(WindowDrawContext *context, u32 argb, f32 *offse
     s.edge_b_y = capY;
     s.v = 0.0f;
     s.edge_b_v = capY / 256.0f;
-    s.y = context->pivot[1] + context->scale[1] * (s.y - context->pivot[1]);
+    s.y = __fmadds(context->scale[1], s.y - context->pivot[1], context->pivot[1]);
     s.edge_b_y *= context->scale[1];
     draw_body_row(&s, context, offset[0], 0.0f, width, capY);
     s.y = (frame_size[1] + (frame_position[1] + offset[1])) - capY;
-    s.y = context->pivot[1] + context->scale[1] * (s.y - context->pivot[1]);
+    s.y = __fmadds(context->scale[1], s.y - context->pivot[1], context->pivot[1]);
     t = 96.0f - capY;
     s.v = t / 256.0f;
     draw_body_row(&s, context, offset[0], frame_size[1] - capY, width, capY);
@@ -244,7 +242,7 @@ void TWindowFukidasi::draw_body(WindowDrawContext *context, u32 argb, f32 *offse
     if (mid >= 0.0f) {
         f32 y = 32.0f + frame_position[1];
         s.y = y + offset[1];
-        s.y = context->pivot[1] + context->scale[1] * (s.y - context->pivot[1]);
+        s.y = __fmadds(context->scale[1], s.y - context->pivot[1], context->pivot[1]);
         s.v = 0.125f;
         s.edge_b_y = mid;
         draw_body_row(&s, context, offset[0], 32.0f, width, d);
@@ -262,25 +260,25 @@ void TWindowFukidasi::draw_body_row(RotatedQuadSpriteRect *slice, WindowDrawCont
     } else {
         cap = 32.0f;
     }
-    left = offsetX + (frame_position[0] - 0.342f * rowTop);
+    left = offsetX + __fnmsubs(0.342f, rowTop, frame_position[0]);
 
     slice->x = left;
     slice->edge_a_x = cap;
     slice->edge_b_x = 0.342f * -rowHeight;
     slice->u = 0.3828125f;
     slice->edge_a_u = cap / 256.0f;
-    slice->x = context->pivot[0] + context->scale[0] * (slice->x - context->pivot[0]);
+    slice->x = __fmadds(context->scale[0], slice->x - context->pivot[0], context->pivot[0]);
     slice->edge_a_x *= context->scale[0];
     slice->edge_b_x *= context->scale[0];
     draw_rotated_quad(&slice->x);
     slice->x = left + fullWidth - cap;
-    slice->x = context->pivot[0] + context->scale[0] * (slice->x - context->pivot[0]);
+    slice->x = __fmadds(context->scale[0], slice->x - context->pivot[0], context->pivot[0]);
     slice->u = (194.0f - cap) / 256.0f;
     draw_rotated_quad(&slice->x);
     w = (fullWidth - 64.0f) * context->scale[0];
     if (w >= 0.0f) {
         slice->x = 32.0f + left;
-        slice->x = context->pivot[0] + context->scale[0] * (slice->x - context->pivot[0]);
+        slice->x = __fmadds(context->scale[0], slice->x - context->pivot[0], context->pivot[0]);
         slice->edge_a_x = w;
         slice->u = 0.5078125f;
         draw_rotated_quad(&slice->x);
@@ -305,8 +303,8 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
         cy = balloon_center[1];
         angle = RADIANS_TO_ANGLE * atan2_float(cy - scr[1], cx - scr[0]);
         s = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &pos);
-        x0 = s * cos_table_lookup(angle) + scr[0];
-        y0 = s * sin_table_lookup(angle) + scr[1];
+        x0 = __fmadds(s, cos_table_lookup(angle), scr[0]);
+        y0 = __fmadds(s, sin_table_lookup(angle), scr[1]);
         prim.p = verts;
         prim.tex = NULL;
         prim.col = colors;
@@ -314,17 +312,15 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
         colors[2].color = colors[1].color = colors[0].color = (color << 8) | (color >> 24);
         verts[0].x = x0;
         verts[0].y = y0;
-        verts[1].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle + ANGLE_DEGREES(90))) + cx);
-        verts[1].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle + ANGLE_DEGREES(90))) + cy);
-        verts[2].x = off[0] + (tail_scale * (12.0f * cos_table_lookup(angle - ANGLE_DEGREES(90))) + cx);
-        verts[2].y = off[1] + (tail_scale * (12.0f * sin_table_lookup(angle - ANGLE_DEGREES(90))) + cy);
+        verts[1].x = off[0] + __fmadds(tail_scale, 12.0f * cos_table_lookup(angle + ANGLE_DEGREES(90)), cx);
+        verts[1].y = off[1] + __fmadds(tail_scale, 12.0f * sin_table_lookup(angle + ANGLE_DEGREES(90)), cy);
+        verts[2].x = off[0] + __fmadds(tail_scale, 12.0f * cos_table_lookup(angle - ANGLE_DEGREES(90)), cx);
+        verts[2].y = off[1] + __fmadds(tail_scale, 12.0f * sin_table_lookup(angle - ANGLE_DEGREES(90)), cy);
         draw_polygon_2d(&prim, 3, 2, 0.04485f + draw_depth);
     }
 }
 
-#pragma pop
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
   f32 pos[2];
@@ -404,7 +400,7 @@ void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
     pos[0] += 6.0f;
     if (textW < 20.0f)
     {
-      pos[0] = (0.5f * (20.0f - textW)) + pos[0];
+      pos[0] = __fmadds(0.5f, 20.0f - textW, pos[0]);
     }
     pos[1] += 3.0f;
     set_text_draw_params(context, 0, 1, -1.0f / (0.07475f + context->depth), 100000.0f);
@@ -469,8 +465,6 @@ void TWindowFukidasi::measure_text_unbounded(WindowTextEntry *entry) {
     entry->measure_text(1000000.0f);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowFukidasi::set_text(const char *str, s32 flags) {
   u32 length;
   WindowTextEntry *entry;
@@ -510,7 +504,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
   }
   entry->color = 0xFF000000;
   length = bounded_strlen(str, (u32)256);
-  hide_ticks = (s16) ((3.3f * ((f32) length)) + 55.5f);
+  hide_ticks = (s16) __fmadds(3.3f, (f32) length, 55.5f);
   if (TWindowSubStatusDisp::get_card_window_scale((int) ((s32) client_index)) > 0.0f)
   {
     open_tick = 0;
@@ -522,7 +516,6 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
   }
 }
 
-#pragma pop
 void TWindowFukidasi::open(u32 *symbol, s32 flags) {
     s32 restart;
     u8 current;
@@ -554,8 +547,6 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
     hide_ticks = 90;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
     f32 min_x;
     f32 max_x;
@@ -569,7 +560,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
         pos[0] = min_x;
         clamped = 1;
     }
-    max_x = (TWindowCtrlMain::get_right(this->client_index) - 20.0f) - (this->frame_size[0] * scale_factor);
+    max_x = __fnmsubs(this->frame_size[0], scale_factor, TWindowCtrlMain::get_right(this->client_index) - 20.0f);
     if (pos[0] > max_x) {
         pos[0] = max_x;
         clamped = 1;
@@ -579,7 +570,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
         pos[1] = min_y;
         clamped = 1;
     }
-    max_y = (TWindowCtrlMain::get_bottom(this->client_index) - 40.0f) - (this->frame_size[1] * scale_factor);
+    max_y = __fnmsubs(this->frame_size[1], scale_factor, TWindowCtrlMain::get_bottom(this->client_index) - 40.0f);
     if (pos[1] > max_y) {
         pos[1] = max_y;
         clamped = 1;
@@ -587,7 +578,6 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
     return clamped;
 }
 
-#pragma pop
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
@@ -596,16 +586,14 @@ void TWindowFukidasi::set_color(u16 color) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
     f32 ax;
     f32 ay;
     f32 kx;
     f32 ky;
     s32 neg;
-    ax = 0.5f * (0.5f * target_size[0] + 14.0f);
-    ay = 0.5f * (0.5f * target_size[1] + 10.0f);
+    ax = 0.5f * __fmadds(0.5f, target_size[0], 14.0f);
+    ay = 0.5f * __fmadds(0.5f, target_size[1], 10.0f);
     out[0] = ax * cos_table_lookup(angle);
     out[1] = ay * sin_table_lookup(angle);
     if ((angle + ANGLE_DEGREES(45)) & 0x4000) {
@@ -630,11 +618,10 @@ void TWindowFukidasi::get_boundary_offset(s32 angle, f32 *out) {
             ky = -ky;
         }
     }
-    out[0] += ax * kx;
-    out[1] += ay * ky;
+    out[0] = __fmadds(ax, kx, out[0]);
+    out[1] = __fmadds(ay, ky, out[1]);
 }
 
-#pragma pop
 void TWindowFukidasi::update_reveal_timer() {
     u32 flags;
 
@@ -648,16 +635,14 @@ void TWindowFukidasi::update_reveal_timer() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowFukidasi::follow_anchor() {
     f32 cx;
     f32 cy;
     f32 dx;
     f32 dy;
 
-    cx = 0.5f * target_size[0] + target_position[0];
-    cy = 0.5f * target_size[1] + target_position[1];
+    cx = __fmadds(0.5f, target_size[0], target_position[0]);
+    cy = __fmadds(0.5f, target_size[1], target_position[1]);
     if (balloon_flags & 0x40) {
         balloon_center[0] = cx;
         balloon_center[1] = cy;
@@ -683,14 +668,15 @@ void TWindowFukidasi::follow_anchor() {
         frame_size[1] += (target_size[1] - frame_size[1]) / (f32)tween_ticks;
         tween_ticks--;
     }
-    frame_position[0] = balloon_center[0] - 0.5f * frame_size[0];
-    frame_position[1] = balloon_center[1] - 0.5f * frame_size[1];
+    frame_position[0] = __fnmsubs(0.5f, frame_size[0], balloon_center[0]);
+    frame_position[1] = __fnmsubs(0.5f, frame_size[1], balloon_center[1]);
     clamp_position(frame_position, tail_scale);
-    balloon_center[0] = 0.5f * frame_size[0] + frame_position[0];
-    balloon_center[1] = 0.5f * frame_size[1] + frame_position[1];
+    balloon_center[0] = __fmadds(0.5f, frame_size[0], frame_position[0]);
+    balloon_center[1] = __fmadds(0.5f, frame_size[1], frame_position[1]);
     project_anchor(NULL, head_position);
 }
 
+#pragma fp_contract on
 s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     Vec pos;
     f32 scr[2];
@@ -742,8 +728,8 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     this->set_balloon_visible();
     return this->get_flag_bit1() != 0 ? 1 : 0;
 }
+#pragma fp_contract reset
 
-#pragma pop
 s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
     TObjCollidable *e;
     Vec tmp;
@@ -789,8 +775,6 @@ void TWindowFukidasi::clear_width() {
     frame_size[0] = 0.0f;
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowFukidasi::refresh_rect_placement() {
     if (is_speaker_far_or_offscreen() != 0) {
         const NJS_POINT2 *m;
@@ -800,8 +784,8 @@ void TWindowFukidasi::refresh_rect_placement() {
             slot = alloc_nearest_free_slot();
         }
         m = TWindowCtrl::get_message_by_type(slot, client_index);
-        target_position[0] = m->x - 0.5f * target_size[0];
-        target_position[1] = m->y - 0.5f * target_size[1];
+        target_position[0] = __fnmsubs(0.5f, target_size[0], m->x);
+        target_position[1] = __fnmsubs(0.5f, target_size[1], m->y);
         clamp_position(target_position, 1.0f);
     } else {
         f32 a[2];
@@ -844,7 +828,6 @@ void TWindowFukidasi::refresh_rect_placement() {
     }
 }
 
-#pragma pop
 s32 TWindowFukidasi::shift_rect_with_head(f32 *rect, f32 *out) {
     f32 x = head_position[0];
     f32 y = head_position[1];
@@ -858,7 +841,6 @@ s32 TWindowFukidasi::shift_rect_with_head(f32 *rect, f32 *out) {
     return 0;
 }
 
-#pragma push
 #pragma fp_contract on
 s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     NJS_POINT2 *o = (NJS_POINT2 *)out;
@@ -934,9 +916,8 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     }
     return (u32) __cntlzw((uaddr) draw_resolved_window(&o->x, target_size, 4)) >> 5;
 }
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     Vec world;
     f32 edge[2];
@@ -947,40 +928,39 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     s32 angle;
     project_anchor(&world, NULL);
     reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &world);
-    dx = (0.5f * frame_size[0] + rect[0]) - head_position[0];
-    dy = (0.5f * frame_size[1] + rect[1]) - head_position[1];
+    dx = __fmadds(0.5f, frame_size[0], rect[0]) - head_position[0];
+    dy = __fmadds(0.5f, frame_size[1], rect[1]) - head_position[1];
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
-    edge[0] = dx - reach * cos_table_lookup(a);
-    edge[1] = dy - reach * sin_table_lookup(a);
+    edge[0] = __fnmsubs(reach, cos_table_lookup(a), dx);
+    edge[1] = __fnmsubs(reach, sin_table_lookup(a), dy);
     edge[0] /= 14.0f + frame_size[0];
     edge[1] /= 10.0f + frame_size[1];
     angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     get_boundary_offset(angle + ANGLE_DEGREES(180), edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
-    edge[0] += reach * cos_table_lookup(a);
-    edge[1] += reach * sin_table_lookup(a);
-    o[0] = (head_position[0] + edge[0]) - 0.5f * target_size[0];
-    o[1] = (head_position[1] + edge[1]) - 0.5f * target_size[1];
+    edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
+    edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
+    o[0] = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
+    o[1] = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
     if (draw_resolved_window(o, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + (32768.0f * ((1.0f / 32768.0f) * (f32) rand()) - 16384.0f));
+    angle = (s32) ((f32) a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32) rand(), 16384.0f));
     get_boundary_offset(angle, edge);
     a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
-    edge[0] += reach * cos_table_lookup(a);
-    edge[1] += reach * sin_table_lookup(a);
-    o[0] = (head_position[0] + edge[0]) - 0.5f * target_size[0];
-    o[1] = (head_position[1] + edge[1]) - 0.5f * target_size[1];
+    edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
+    edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
+    o[0] = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
+    o[1] = __fnmsubs(0.5f, target_size[1], head_position[1] + edge[1]);
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
     return (u32) __cntlzw((uaddr) draw_resolved_window(o, target_size, 4)) >> 5;
 }
 
-#pragma pop
 s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     f32 x = TWindowCtrlMain::get_left(client_index);
     f32 w = (TWindowCtrlMain::get_right(client_index) - TWindowCtrlMain::get_left(client_index)) - target_size[0];
@@ -988,11 +968,11 @@ s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     f32 h;
     f32 t;
     t = (1.0f / 32768.0f) * (f32) rand();
-    out[0] = t * w + x;
+    out[0] = __fmadds(t, w, x);
     y = TWindowCtrlMain::get_top(client_index);
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size[1];
     t = (1.0f / 32768.0f) * (f32) rand();
-    out[1] = t * h + y;
+    out[1] = __fmadds(t, h, y);
     return (u32) __cntlzw((uaddr) draw_resolved_window(out, target_size, 4)) >> 5;
 }
 
@@ -1005,8 +985,8 @@ void TWindowFukidasi::place_rect_at_head_or_slot() {
             slot = alloc_nearest_free_slot();
         }
         m = TWindowCtrl::get_message_by_type(slot, client_index);
-        target_position[0] = m->x - 0.5f * target_size[0];
-        target_position[1] = m->y - 0.5f * target_size[1];
+        target_position[0] = __fnmsubs(0.5f, target_size[0], m->x);
+        target_position[1] = __fnmsubs(0.5f, target_size[1], m->y);
         clamp_position(target_position, 1.0f);
     } else {
         f32 p[2];
@@ -1016,12 +996,11 @@ void TWindowFukidasi::place_rect_at_head_or_slot() {
             TWindowCtrl::release_slot(&slot);
         }
         project_anchor(NULL, p);
-        target_position[0] = p[0] - 0.5f * target_size[0];
-        target_position[1] = p[1] - 0.5f * target_size[1];
+        target_position[0] = __fnmsubs(0.5f, target_size[0], p[0]);
+        target_position[1] = __fnmsubs(0.5f, target_size[1], p[1]);
     }
 }
 
-#pragma pop
 // Dead-stripped from the DOL: no code of it survives, only its literals (1000, 0.5,
 // 19 and 10430.38), pooled between
 // approach's 0.011 and find_random_free_position's 2^-15. It aims from the
@@ -1093,7 +1072,6 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
     return (u32) __cntlzw(strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text)) >> 5;
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowFukidasi::rearm_balloon(s32 flags) {
     u32 n;
@@ -1114,8 +1092,8 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
         break;
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 s32 TWindowFukidasi::is_speech_balloon_ready() {
     s32 t = content_kind;
     switch (t) {

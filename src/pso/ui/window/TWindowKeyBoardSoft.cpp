@@ -107,16 +107,11 @@ void TWindowKeyBoardSoft::calc_cursor_step(s32 *first_page, s32 *last_page) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TWindowKeyBoardSoft::get_cursor_key() {
     s32 idx = calc_key_index(cursor_column, cursor_row);
     return idx + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[idx]];
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
   f32 key_width;
   s32 count;
@@ -126,31 +121,21 @@ f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
   first_col = col + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[key]];
   get_key_style((int) key, &count, NULL);
   key_width = calc_key_coord(count);
-  return 1.0f + ((19.0f * ((f32) first_col)) + (0.5f * key_width));
+  return 1.0f + __fmadds(19.0f, (f32) first_col, 0.5f * key_width);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 s32 TWindowKeyBoardSoft::calc_key_index(s32 col, s32 row) {
     return col + (row * 16);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 f32 TWindowKeyBoardSoft::get_tab_bar_x() {
     SoftKeyboardLayout *layout = (SoftKeyboardLayout *)soft_keyboard_layouts;
-    return -((0.5f * (f32) (layout->page_count * layout->tab_width)) - 153.0f);
+    return __fnmsubs(0.5f, (f32) (layout->page_count * layout->tab_width), 153.0f);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 f32 TWindowKeyBoardSoft::calc_key_coord(s32 count) {
-    return (19.0f * (f32) count) + 1.0f;
+    return __fmadds(19.0f, (f32) count, 1.0f);
 }
-#pragma pop
 
 void TWindowKeyBoardSoft::get_key_style(s32 key, s32 *count, u32 *color) {
     s32 n;
@@ -198,8 +183,6 @@ void TWindowKeyBoardSoft::get_key_style(s32 key, s32 *count, u32 *color) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) && (m_control != NULL)) {
         this->state_flags = (s32) (this->state_flags & 0xFFFFFFEF);
@@ -207,7 +190,6 @@ void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
         m_control->handle_backspace();
     }
 }
-#pragma pop
 
 void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) {
     TWindowKeyBoardBase *control;
@@ -375,8 +357,6 @@ void TWindowKeyBoardSoft::reset_layout_page() {
     update_focus_flags();
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowKeyBoardSoft::update_focus_flags() {
     if (current_language != LANGUAGE_JAPANESE) {
         if ((s32) current_language < 0) {
@@ -392,10 +372,7 @@ void TWindowKeyBoardSoft::update_focus_flags() {
     m_control->composition_flags &= 0xFFFFFFFE;
     m_control->composition_flags |= 0x40;
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
     s32 first_page;
     s32 last_page;
@@ -421,7 +398,6 @@ void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
         this->update_focus_flags();
     }
 }
-#pragma pop
 
 void TWindowKeyBoardSoft::set_mode3() {
     TWindowKeyBoardBase *control;
@@ -493,8 +469,6 @@ f32 TWindowKeyBoardSoft::get_key_reveal_ratio(WindowDrawContext *context, f32 x,
     return v;
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
     s32 type;
     NJS_POINT2 pos;
@@ -502,7 +476,7 @@ void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
 
     get_key_style(calc_key_index(col, row), &type, 0);
     pos.x = this->frame_position[0] + calc_key_x(col, row);
-    pos.y = 26.0f + (10.0f + (19.0f * (f32)row + this->frame_position[1]));
+    pos.y = 26.0f + (10.0f + __fmadds(19.0f, (f32)row, this->frame_position[1]));
     switch (type) {
     case 1:
         kind = 3;
@@ -519,11 +493,8 @@ void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
     }
     TWindowEffectLight::create(&pos, kind, local_client_id);
 }
-#pragma pop
-
 
 #pragma push
-#pragma fp_contract on
 #pragma pool_data off
 void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
     u32 tab_color;
@@ -567,10 +538,10 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
                 code = map_char_to_font_code(code);
                 key = calc_key_index(col, row);
                 color = key == cursor ? 0xFF000000 : 0xFF999999;
-                q.x0 = 1.0f + (1.0f + (19.0f * (f32)col + ctx->x));
+                q.x0 = 1.0f + (1.0f + __fmadds(19.0f, (f32)col, ctx->x));
                 q.y0 = 1.0f + (26.0f + (ctx->y + 19.0f * (f32)row));
                 width = bind_menu_font_glyph(code, &q, color);
-                q.x0 = 0.5f * (f32)(18 - width) + q.x0;
+                q.x0 = __fmadds(0.5f, (f32)(18 - width), q.x0);
                 set_glyph_quad_extents(width, &q);
                 if (hit_test_relative(ctx, &q)) {
                     ctx->transform_quad(&q);
@@ -586,7 +557,7 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
 
     key = calc_key_index(2, 0);
     for (i = 0; i < 12; i++, key++) {
-        q.x0 = 1.0f + (1.0f + (19.0f * (i + 2) + ctx->x));
+        q.x0 = 1.0f + (1.0f + __fmadds(19.0f, i + 2, ctx->x));
         q.y0 = 1.0f + (26.0f + ctx->y);
         q.x1 = 18.0f + q.x0;
         q.y1 = 18.0f + q.y0;
@@ -636,8 +607,8 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
         key = calc_key_index((s32)soft_keyboard_button_cells[i].x, (s32)soft_keyboard_button_cells[i].y);
         color = key == cursor ? 0xFF000000 : 0xFF999999;
         x = ctx->x + calc_key_x((s32)soft_keyboard_button_cells[i].x, (s32)soft_keyboard_button_cells[i].y);
-        q.x0 = x - 0.5f * soft_keyboard_button_sizes[i].x;
-        q.y0 = 1.0f + (26.0f + (19.0f * soft_keyboard_button_cells[i].y + ctx->y));
+        q.x0 = __fnmsubs(0.5f, soft_keyboard_button_sizes[i].x, x);
+        q.y0 = 1.0f + (26.0f + __fmadds(19.0f, soft_keyboard_button_cells[i].y, ctx->y));
         q.x1 = q.x0 + soft_keyboard_button_sizes[i].x;
         q.y1 = q.y0 + soft_keyboard_button_sizes[i].y;
         q.u0 = soft_keyboard_button_uvs[i].u / 128.0f;
@@ -763,9 +734,8 @@ void TWindowKeyBoardSoft::draw_key_frame(WindowDrawContext *context, f32 x0, f32
     draw_textured_quad_at_depth(&q.x0, scale);
 }
 
-#pragma push
-#pragma fp_contract on
 /* Key frames of the character grid and the page tabs, then the tab bar ends. */
+#pragma fp_contract on
 void TWindowKeyBoardSoft::draw_key_frames(WindowDrawContext *ctx) {
     s32 cursor;
     SoftKeyboardLayout *layout = (SoftKeyboardLayout *)soft_keyboard_layouts;
@@ -827,7 +797,7 @@ void TWindowKeyBoardSoft::draw_key_frames(WindowDrawContext *ctx) {
                 3.0f + (-1.0f + ctx->y), depth, page_slide);
     end_screen_draw();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowKeyBoardSoft::render() {
     WindowDrawContext *ctx;
@@ -837,10 +807,7 @@ void TWindowKeyBoardSoft::render() {
     draw_key_labels(ctx);
 }
 
-#pragma push
 #pragma fp_contract on
-
-
 void TWindowKeyBoardSoft::run_task() {
     s32 port;
 
@@ -858,9 +825,7 @@ void TWindowKeyBoardSoft::run_task() {
         this->page_slide -= 0.15f * this->page_slide;
     }
 }
-
-
-#pragma pop
+#pragma fp_contract reset
 
 TWindowKeyBoardSoft::~TWindowKeyBoardSoft() {}
 

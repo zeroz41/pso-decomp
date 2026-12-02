@@ -2043,9 +2043,6 @@ TWindowDD_WS_Word *TWindowDD::get_or_create_word_select_child(s32 offset, s32 id
     return win;
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TWindowDD::update_selection_state() {
     s16 v;
     v = word_windows[depth]->get_selected_id();
@@ -2100,7 +2097,7 @@ void TWindowDD::refresh_word_select_message(WordSelectMessage *message) {
             } else {
                 e->x = 0.0f;
             }
-            s->target_size[0] = 2.0f * window_dd_frame_margin + x;
+            s->target_size[0] = __fmadds(2.0f, window_dd_frame_margin, x);
             if (x <= 0.0f) {
                 s->update_position(window_dd_tween_ticks);
             } else {
@@ -2162,9 +2159,6 @@ s16 TWindowDD::get_current_child_index() {
     }
     return -1;
 }
-#pragma pop
-
-
 
 TWindowDDStateEntry *TWindowDD::get_state_entry(s32 state) { return &word_select_state_table[state]; }
 
@@ -2483,7 +2477,6 @@ void TWindowDD_WS_String::draw(WindowDrawContext *ctx, s32 idx, f32 offset) {
     draw_window_vertices(vertices, 8, draw_count, 1);
 }
 
-#pragma push
 #pragma fp_contract on
 void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices, s32 row) {
     s32 i;
@@ -2506,7 +2499,7 @@ void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices
         vertices += 2;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *vertices) {
     f32 center_x;
@@ -2551,20 +2544,15 @@ void copy_window_point_table(WindowVertex *vertices, s32 idx) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 f32 word_select_inverse_depth(f32 draw_depth, f32 offset) {
-    return -1.0f / ((0.299f * offset) + draw_depth);
+    return -1.0f / __fmadds(0.299f, offset, draw_depth);
 }
-#pragma pop
 
 s32 get_draw_count(const NJS_TEXLIST *textures) {
     return textures->textures[2].texture->surface->id;
 }
 
 
-#pragma push
-#pragma fp_contract on
 void TWindowBase::calc_inner_rect(WindowDrawContext *context) {
     f32 y0;
     f32 ky;
@@ -2582,16 +2570,15 @@ void TWindowBase::calc_inner_rect(WindowDrawContext *context) {
     y0 = y + ky;
     context->inner_x = x0;
     context->inner_y = y0;
-    context->inner_w = w - 2.0f * window_dd_frame_margin;
-    context->inner_h = h - 2.0f * ky;
+    context->inner_w = __fnmsubs(2.0f, window_dd_frame_margin, w);
+    context->inner_h = __fnmsubs(2.0f, ky, h);
     context->clip_x0 = x0;
     context->clip_y0 = y0;
     context->clip_x1 = (x + w) - window_dd_frame_margin;
     context->clip_y1 = (y + h) - ky;
-    context->pivot[0] = 0.5f * w + x;
-    context->pivot[1] = 0.5f * h + y;
+    context->pivot[0] = __fmadds(0.5f, w, x);
+    context->pivot[1] = __fmadds(0.5f, h, y);
 }
-#pragma pop
 
 const char *get_word_select_token_text(s16 id) {
     char **names = TWindowDD::player_name_buffers;

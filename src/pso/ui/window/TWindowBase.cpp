@@ -110,15 +110,12 @@ void TWindowBase::snap_to(f32 *pos) {
     copy_vec2(frame_position, target_position);
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TWindowBase::is_open_and_unblocked() {
     if (this->is_closed()) {
         return 0;
     }
     return (s32) ((u32) __cntlzw(this->window_flags & 4) >> 5);
 }
-#pragma pop
 void hide_window(TWindowBase *window) {
     window->window_flags = (s32) (window->window_flags & 0xFFFFFFF8);
     window->closing_tick = 0;
@@ -359,7 +356,6 @@ void end_window_sweep_draw(s32 texture) {
 }
 
 
-#pragma push
 #pragma fp_contract on
 void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
     ProjectedStripVertex v[6];
@@ -422,7 +418,7 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
     v[5].color = 0xFFFFFF;
     draw_projected_textured_strip(v, 6);
 }
-#pragma pop
+#pragma fp_contract reset
 void begin_window_sweep_draw(s32 texture) {
     switch (window_ui_theme_index) {
     case 0:
@@ -435,14 +431,12 @@ void begin_window_sweep_draw(s32 texture) {
     set_texture_num(texture);
     begin_screen_textured_draw(1);
 }
-#pragma push
-#pragma fp_contract on
 BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size) {
     f32 limit_x;
     f32 start_x;
 
     start_x = *position;
-    limit_x = (5.0f * (f32) window_scanline_timer) - 100.0f;
+    limit_x = __fmsubs(5.0f, (f32) window_scanline_timer, 100.0f);
     if (limit_x <= start_x) {
         return FALSE;
     }
@@ -451,9 +445,7 @@ BOOL scanline_crosses_window(void *ctx, f32 *position, f32 *size) {
     }
     return TRUE;
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *context) {
     f32 rem;
@@ -498,9 +490,8 @@ void TWindowBase::draw_message_frame_row(TexturedQuad *quad, WindowDrawContext *
         quad->x0 += 32.0f;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma fp_contract on
 void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
   TexturedQuad q;
   f32 step;
@@ -521,22 +512,22 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
   q.y1 = context->y + half;
   q.v0 = 0.0f;
   q.v1 = 0.125f;
-  q.y0 = (context->scale[1] * (q.y0 - context->pivot[1])) + context->pivot[1];
-  q.y1 = (context->scale[1] * (q.y1 - context->pivot[1])) + context->pivot[1];
+  q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+  q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
   draw_message_frame_row(&q, context);
   q.y1 = context->y + frame_size[1];
   q.y0 = q.y1 - half;
   q.v0 = 0.25f;
   q.v1 = 0.375f;
-  q.y0 = (context->scale[1] * (q.y0 - context->pivot[1])) + context->pivot[1];
-  q.y1 = (context->scale[1] * (q.y1 - context->pivot[1])) + context->pivot[1];
+  q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+  q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
   draw_message_frame_row(&q, context);
   q.y0 = 32.0f + context->y;
   q.v0 = 0.125f;
   q.v1 = 0.25f;
   step = 32.0f * context->scale[1];
   rem = frame_size[1] - 64.0f;
-  q.y0 = (context->scale[1] * (q.y0 - context->pivot[1])) + context->pivot[1];
+  q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
   step = 32.0f * context->scale[1];
   while (rem >= 0.0f)
   {
@@ -553,8 +544,6 @@ void TWindowBase::draw_quest_message_frame(WindowDrawContext *context) {
   end_screen_draw();
 }
 
-#pragma push
-#pragma fp_contract on
 void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f32 len) {
     ColorLineList lines;
     u32 colors[3];
@@ -588,7 +577,7 @@ void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f3
     pts[0].x = 12.0f + r->x;
     pts[2].x = (r->x + r->w) - 12.0f;
     pts[1].x = pts[0].x + len;
-    y = 4.0f * (f32)row + (12.0f + r->y);
+    y = __fmadds(4.0f, (f32)row, 12.0f + r->y);
     pts[0].y = y;
     pts[1].y = y;
     pts[2].y = y;
@@ -597,10 +586,7 @@ void draw_window_scanline(TWindowBase *window, s32 row, WindowDrawContext *r, f3
     r->scale_point_about_pivot(&pts[2].x);
     draw_color_lines(&lines, 3, 0x14, depth);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
     s32 n1;
     s32 i;
@@ -614,7 +600,7 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
     }
     n1 = trunc_float((12.0f + window->frame_position[1]) / 4.0f);
     n2 = trunc_float((window->frame_size[1] - 24.0f) / 4.0f);
-    y = ((5.0f * ((f32)window_scanline_timer - 0.2f * (f32)n1) - 100.0f) - 12.0f) - window->frame_position[0];
+    y = (__fmsubs(5.0f, __fnmsubs(0.2f, (f32)n1, (f32)window_scanline_timer), 100.0f) - 12.0f) - window->frame_position[0];
     if (y <= 0.0f) {
         return;
     }
@@ -631,11 +617,8 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
     set_default_alpha_blend();
     reset_line_width();
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
-
 void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext *context) {
   f32 rem;
   f32 t;
@@ -684,9 +667,8 @@ void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext
   }
 
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma fp_contract on
 void TWindowBase::draw_window_frame(WindowDrawContext *context) {
   TexturedQuad q;
   s32 n;
@@ -710,21 +692,21 @@ void TWindowBase::draw_window_frame(WindowDrawContext *context) {
   q.y1 = context->y + h;
   q.v0 = 0.0f;
   q.v1 = h / 256.0f;
-  q.y0 = (context->scale[1] * (q.y0 - context->pivot[1])) + context->pivot[1];
-  q.y1 = (context->scale[1] * (q.y1 - context->pivot[1])) + context->pivot[1];
+  q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+  q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
   draw_window_frame_strips(&q, context);
   q.y0 = (context->y + n) - h;
   q.y1 = context->y + n;
   q.v0 = (96.0f - h) / 256.0f;
   q.v1 = 0.375f;
-  q.y0 = (context->scale[1] * (q.y0 - context->pivot[1])) + context->pivot[1];
-  q.y1 = (context->scale[1] * (q.y1 - context->pivot[1])) + context->pivot[1];
+  q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
+  q.y1 = __fmadds(context->scale[1], q.y1 - context->pivot[1], context->pivot[1]);
   draw_window_frame_strips(&q, context);
   q.y0 = 32.0f + context->y;
   q.v0 = 0.125f;
   q.v1 = 0.25f;
   rem = n - 64.0f;
-  q.y0 = (context->scale[1] * (q.y0 - context->pivot[1])) + context->pivot[1];
+  q.y0 = __fmadds(context->scale[1], q.y0 - context->pivot[1], context->pivot[1]);
   dy = 32.0f * context->scale[1];
   while (rem >= 0.0f)
   {
@@ -760,7 +742,7 @@ void TWindowBase::update_fade() {
 void update_window_scanline(void) {
     switch (window_ui_theme_index) {
     case 0:
-        window_scanline_timer = 60.0f * ((1.0f / 32768.0f) * rand()) + 60.0f;
+        window_scanline_timer = __fmadds(60.0f, (1.0f / 32768.0f) * rand(), 60.0f);
         window_ui_theme_index = 1;
     case 1:
         if (window_scanline_timer-- < 0) {
@@ -770,7 +752,7 @@ void update_window_scanline(void) {
         break;
     case 2:
         window_scanline_timer++;
-        if (5.0f * ((f32)window_scanline_timer - 0.2f * trunc_float(120.0f)) >= 840.0f) {
+        if (5.0f * __fnmsubs(0.2f, trunc_float(120.0f), (f32)window_scanline_timer) >= 840.0f) {
             window_ui_theme_index = 0;
         }
         break;

@@ -631,18 +631,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -fp_contract on: the lens flare render 0x800812D0 fuses its element placement into fmadds/fnmsubs;
     # the unit's other functions are the same either way.
     "pso/effect/TEF_LensFlare.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
-    # -fp_contract on: 0x80257024 fuses its depth math (0.299f * depth + parent depth) into fmadds; the
-    # unit's other functions are the same either way (its twin draw_gauge in _8025737C needs it too).
-    "pso/ui/window/TWindowStatusGauge.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
-    # -fp_contract on: the scroll bar render 0x80340A78 fuses its cap and thumb math into fmadds/fnmsubs;
-    # init, set_value_f32 and set_scale are the same either way.
-    "pso/ui/window/TWindowDD_WS_ScrollBar.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
-    # -fp_contract on: handle_scroll_input, get_cursor_pos and the strip draw 0x80341674 fuse into fmadds
-    # (they were the unit's fp_contract pragma regions); the other functions are the same either way.
-    # -fp_contract on: 0x803412A0 fuses its width math into fmadds (it was the unit's fp_contract pragma region);
-    # the other ten functions of this file are the same either way.
-    "pso/ui/window/TWindowDD_WS_String.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
-    "pso/ui/window/TWindowDD_WS_Word.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly", "-fp_contract on")},
+    "pso/ui/window/TWindowDD_WS_Word.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly")},
     # -str readonly: every string of these units is read-only data ("SELECT"/"NEXT" of the constructor in .rodata,
     # the Spanish "\xBF"/"\xA1" marks of 0x80345608 in .sdata2, each pooled once).
     "pso/ui/window/TWindowDD.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly", "-inline off,deferred")},

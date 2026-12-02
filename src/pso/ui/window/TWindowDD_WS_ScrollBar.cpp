@@ -55,6 +55,7 @@ WindowDescriptor scroll_bar_descriptor = {{scroll_bar_width, scroll_bar_height},
 // an inline helper, whose return value schedules differently from a plain `c - t`.
 static inline f32 span_start(f32 center, f32 half_extent) { return center - half_extent; }
 static inline f32 span_end(f32 center, f32 half_extent) { return center + half_extent; }
+#pragma fp_contract on
 void TWindowDD_WS_ScrollBar::render() {
     WindowDrawContext *rect = draw_default_entry();
     WindowVertex verts[8];
@@ -174,6 +175,7 @@ void TWindowDD_WS_ScrollBar::render() {
     draw_textured_quad_at_depth(quad, z);
     end_screen_draw();
 }
+#pragma fp_contract reset
 #pragma pop
 
 // Defer the remaining functions to preserve the original vtable and constructor layout.

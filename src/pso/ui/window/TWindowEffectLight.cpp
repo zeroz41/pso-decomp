@@ -165,4 +165,3 @@ f32 TWindowEffectLight::calc_scale() {
     return 0.5f * (f32)frame / 8.0f + 1.0f;
 }
 #pragma fp_contract reset
-
