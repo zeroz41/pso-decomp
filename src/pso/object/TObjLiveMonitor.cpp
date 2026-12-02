@@ -145,8 +145,6 @@ void TObjLiveCameraCtrl::update_toggle_state() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjLiveCameraCtrl::update_live_camera() {
     TBoss8Dragon *boss;
     TObjPlayer *player;
@@ -155,9 +153,9 @@ void TObjLiveCameraCtrl::update_live_camera() {
     case SHOT_PLAYER_ORBIT:
         player = get_player_by_client_id(target_id);
         if (player != NULL) {
-            eye.x = 30.0f * sin_table_lookup(orbit_angle) + player->position.x;
+            eye.x = __fmadds(30.0f, sin_table_lookup(orbit_angle), player->position.x);
             eye.y = player->position.y + height_offset;
-            eye.z = 30.0f * cos_table_lookup(orbit_angle) + player->position.z;
+            eye.z = __fmadds(30.0f, cos_table_lookup(orbit_angle), player->position.z);
             target.x = player->position.x;
             target.y = player->position.y + height_offset;
             target.z = player->position.z;
@@ -167,12 +165,12 @@ void TObjLiveCameraCtrl::update_live_camera() {
     case SHOT_BEHIND_PLAYER:
         player = get_player_by_client_id(target_id);
         if (player != NULL) {
-            eye.x = 45.42f * sin_table_lookup(orbit_angle) + player->position.x;
+            eye.x = __fmadds(45.42f, sin_table_lookup(orbit_angle), player->position.x);
             eye.y = 25.43f + player->position.y;
-            eye.z = 45.42f * cos_table_lookup(orbit_angle) + player->position.z;
-            target.x = -5.0f * sin_table_lookup(orbit_angle) + player->position.x;
+            eye.z = __fmadds(45.42f, cos_table_lookup(orbit_angle), player->position.z);
+            target.x = __fmadds(-5.0f, sin_table_lookup(orbit_angle), player->position.x);
             target.y = 19.8f + player->position.y;
-            target.z = -5.0f * cos_table_lookup(orbit_angle) + player->position.z;
+            target.z = __fmadds(-5.0f, cos_table_lookup(orbit_angle), player->position.z);
             turn_orbit_toward(player->rotation.y - ANGLE_DEGREES(180));
             return;
         }
@@ -180,12 +178,12 @@ void TObjLiveCameraCtrl::update_live_camera() {
     case SHOT_BEHIND_BOSS:
         enemy = (TObjBase *)get_enemy_entity(target_id);
         if (enemy != NULL && enemy->position.y >= 0.0f) {
-            eye.x = 50.0f * sin_table_lookup(orbit_angle) + enemy->position.x;
+            eye.x = __fmadds(50.0f, sin_table_lookup(orbit_angle), enemy->position.x);
             eye.y = 120.0f + enemy->position.y;
-            eye.z = 50.0f * cos_table_lookup(orbit_angle) + enemy->position.z;
-            target.x = -120.0f * sin_table_lookup(orbit_angle) + enemy->position.x;
+            eye.z = __fmadds(50.0f, cos_table_lookup(orbit_angle), enemy->position.z);
+            target.x = __fmadds(-120.0f, sin_table_lookup(orbit_angle), enemy->position.x);
             target.y = 20.0f + enemy->position.y;
-            target.z = -120.0f * cos_table_lookup(orbit_angle) + enemy->position.z;
+            target.z = __fmadds(-120.0f, cos_table_lookup(orbit_angle), enemy->position.z);
             turn_orbit_toward(enemy->rotation.y - ANGLE_DEGREES(180));
             return;
         }
@@ -199,10 +197,6 @@ void TObjLiveCameraCtrl::update_live_camera() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma fp_contract on
 void TObjLiveCameraCtrl::choose_next_camera_shot() {
     f32 r;
     TObjBase *subject;
@@ -226,14 +220,14 @@ void TObjLiveCameraCtrl::choose_next_camera_shot() {
     case SHOT_NONE:
         break;
     case SHOT_PLAYER_ORBIT:
-        shot_frames = 180.0f * rng.next_ratio() + 180.0f;
+        shot_frames = __fmadds(180.0f, rng.next_ratio(), 180.0f);
         target_id = get_player_target();
         orbit_angle = 65535.0f * rng.next_ratio();
         orbit_speed = 2.0f * (80.0f * (rng.next_ratio() - 0.5f));
-        height_offset = 15.0f * rng.next_ratio() + 5.0f;
+        height_offset = __fmadds(15.0f, rng.next_ratio(), 5.0f);
         break;
     case SHOT_BEHIND_PLAYER:
-        shot_frames = 180.0f * rng.next_ratio() + 180.0f;
+        shot_frames = __fmadds(180.0f, rng.next_ratio(), 180.0f);
         target_id = get_player_target();
         subject = get_player_by_client_id(target_id);
         if (subject != NULL) {
@@ -241,7 +235,7 @@ void TObjLiveCameraCtrl::choose_next_camera_shot() {
         }
         break;
     case SHOT_BEHIND_BOSS:
-        shot_frames = 150.0f * rng.next_ratio() + 150.0f;
+        shot_frames = __fmadds(150.0f, rng.next_ratio(), 150.0f);
         target_id = get_boss_target();
         subject = (TObjBase *)get_enemy_entity(target_id);
         if (subject != NULL) {
@@ -249,7 +243,7 @@ void TObjLiveCameraCtrl::choose_next_camera_shot() {
         }
         break;
     case SHOT_ARENA:
-        shot_frames = 120.0f * rng.next_ratio() + 120.0f;
+        shot_frames = __fmadds(120.0f, rng.next_ratio(), 120.0f);
         orbit_angle = 65535.0f * rng.next_ratio();
         eye.x = 360.0f * sin_table_lookup(orbit_angle);
         eye.y = 250.0f;
@@ -260,8 +254,6 @@ void TObjLiveCameraCtrl::choose_next_camera_shot() {
         break;
     }
 }
-
-#pragma pop
 
 void TObjLiveCameraCtrl::turn_orbit_toward(int angle) {
     f32 diff = angle_diff_s16(orbit_angle, angle);
@@ -344,7 +336,6 @@ void TObjLiveMonitor::render() {
     pop_matrix();
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjLiveMonitor::choose_next_screen() {
     f32 r;
@@ -356,12 +347,11 @@ void TObjLiveMonitor::choose_next_screen() {
                 this->screen = (u32)(5.0f * ((1.0f / 32768.0f) * (f32)rand()));
             }
             r = (1.0f / 32768.0f) * (f32)rand();
-            this->screen_timer = (s32)(300.0f * r + 300.0f);
+            this->screen_timer = (s32)__fmadds(300.0f, r, 300.0f);
         }
     }
 }
-
-#pragma pop
+#pragma fp_contract reset
 
 int TObjLiveMonitor::render_live_monitor_screen() {
     TObjLiveCameraCtrl *camera;

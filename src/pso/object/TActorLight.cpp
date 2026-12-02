@@ -33,8 +33,6 @@ static const f32 actor_light_one[1] = {1.0f};
 static const f32 actor_light_zero[1] = {0.0f};
 
 
-#pragma push
-#pragma fp_contract on
 void TActorLight::run_task() {
     Vec baseDir;
     NJS_ARGB baseColor;
@@ -51,8 +49,8 @@ void TActorLight::run_task() {
         f32 amb1;
         f32 inten1;
         frac = (f32) age / mid;
-        amb1 = frac * (peak - scene_light_state.ambient) + scene_light_state.ambient;
-        inten1 = frac * (intensity - scene_light_state.intensity) + scene_light_state.intensity;
+        amb1 = __fmadds(frac, peak - scene_light_state.ambient, scene_light_state.ambient);
+        inten1 = __fmadds(frac, intensity - scene_light_state.intensity, scene_light_state.intensity);
         publish_actor_light_scalars((u16) source->get_entity_id(), inten1, amb1);
         copy_argb(&unused, &baseColor);
         approach_vector_fixed_distance(&direction, &desired, &direction, step);
@@ -61,8 +59,8 @@ void TActorLight::run_task() {
         f32 amb2;
         f32 inten2;
         frac = ((f32) age - mid) / mid;
-        amb2 = frac * (scene_light_state.ambient - peak) + peak;
-        inten2 = frac * (scene_light_state.intensity - intensity) + intensity;
+        amb2 = __fmadds(frac, scene_light_state.ambient - peak, peak);
+        inten2 = __fmadds(frac, scene_light_state.intensity - intensity, intensity);
         publish_actor_light_scalars((u16) source->get_entity_id(), inten2, amb2);
         approach_vector_fixed_distance(&direction, &baseDir, &direction, step);
         approach_rgb_clamped(&color, &baseColor, 0.1f);
@@ -73,7 +71,6 @@ void TActorLight::run_task() {
         queue_destruction();
     }
 }
-#pragma pop
 
 TActorLight::~TActorLight() {
 
@@ -111,8 +108,6 @@ TActorLight::TActorLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, 
     TObjLight::find_light_params(&direction, &scene_color, actor);
 }
 
-#pragma push
-#pragma fp_contract on
 void offset_point_toward_camera(Vec *center, Vec *out, f32 distance) {
     Vec dir;
     if (camera_ctrl_instance != NULL) {
@@ -122,12 +117,11 @@ void offset_point_toward_camera(Vec *center, Vec *out, f32 distance) {
         if (actor_light_zero[0] != vec_squared_length(&dir)) {
             normalize_vector(&dir);
         }
-        out->x = dir.x * distance + center->x;
-        out->y = dir.y * distance + center->y;
-        out->z = dir.z * distance + center->z;
+        out->x = __fmadds(dir.x, distance, center->x);
+        out->y = __fmadds(dir.y, distance, center->y);
+        out->z = __fmadds(dir.z, distance, center->z);
     }
 }
-#pragma pop
 
 
 s32 TObject::is_parents_unqueued(TObject *object) {

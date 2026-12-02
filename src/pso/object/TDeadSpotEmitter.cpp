@@ -11,8 +11,6 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
-#pragma push
-#pragma fp_contract on
 TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TObject(parent) {
     VecCopy(&this->position, position);
     this->radius = radius;
@@ -20,7 +18,6 @@ TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl
     interval = 2;
     this->emitter = emitter;
 }
-#pragma pop
 TDeadSpotEmitter::~TDeadSpotEmitter() {}
 
 void TDeadSpotEmitter::place_emitter() {

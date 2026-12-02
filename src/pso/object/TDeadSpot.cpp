@@ -33,9 +33,9 @@ const char *dead_spot_class_name = "TDeadSpot";
 
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 
+#pragma fp_contract on
 TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale) : TObject(parent) {
     Vec basis[2];
     Vec probe;
@@ -102,36 +102,36 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
     b1z = basis[1].z;
     first = random_range(0.35f, 1.55f);
     second = random_range(0.35f, 1.55f);
-    corners[0].x = b1x * second + b0x * first;
-    corners[0].y = b1y * second + b0y * first;
-    corners[0].z = b1z * second + b0z * first;
+    corners[0].x = __fmadds(b1x, second, b0x * first);
+    corners[0].y = __fmadds(b1y, second, b0y * first);
+    corners[0].z = __fmadds(b1z, second, b0z * first);
     first = random_range(0.35f, 1.55f);
     second = random_range(0.35f, 1.55f);
-    corners[1].x = b1x * second - b0x * first;
-    corners[1].y = b1y * second - b0y * first;
-    corners[1].z = b1z * second - b0z * first;
+    corners[1].x = __fmsubs(b1x, second, b0x * first);
+    corners[1].y = __fmsubs(b1y, second, b0y * first);
+    corners[1].z = __fmsubs(b1z, second, b0z * first);
     first = random_range(0.35f, 1.55f);
     second = random_range(0.35f, 1.55f);
     n1x = -b1x;
     n1y = -b1y;
     n1z = -b1z;
-    corners[2].x = n1x * second + b0x * first;
-    corners[2].y = n1y * second + b0y * first;
-    corners[2].z = n1z * second + b0z * first;
+    corners[2].x = __fmadds(n1x, second, b0x * first);
+    corners[2].y = __fmadds(n1y, second, b0y * first);
+    corners[2].z = __fmadds(n1z, second, b0z * first);
     first = random_range(0.35f, 1.55f);
     second = random_range(0.35f, 1.55f);
-    corners[3].x = n1x * second - b0x * first;
-    corners[3].y = n1y * second - b0y * first;
-    corners[3].z = n1z * second - b0z * first;
+    corners[3].x = __fmsubs(n1x, second, b0x * first);
+    corners[3].y = __fmsubs(n1y, second, b0y * first);
+    corners[3].z = __fmsubs(n1z, second, b0z * first);
     scale = max_scale;
     if (scale > 5.0f) {
         for (i = 0; i < 4; i++) {
             VecCopy(&tmp, &center);
             // Row i of the corners, reached from this + 12 * i as the original does.
             CornerRow *c = (CornerRow *)((u8 *)this + i * 12);
-            tmp.x += c->corners[0].x * scale;
-            tmp.y += c->corners[0].y * scale;
-            tmp.z += corners[i].z * scale;
+            tmp.x = __fmadds(c->corners[0].x, scale, tmp.x);
+            tmp.y = __fmadds(c->corners[0].y, scale, tmp.y);
+            tmp.z = __fmadds(corners[i].z, scale, tmp.z);
             bad = 0;
             ground = csnVecterUnder(&tmp, 0x16EF);
             if (ground != NULL) {
@@ -149,11 +149,10 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
         }
     }
 }
+#pragma fp_contract reset
 
 TDeadSpot::~TDeadSpot() {}
 #pragma pop
-#pragma push
-#pragma fp_contract on
 void TDeadSpot::run_task() {
     ParticleStripVertex *p;
     s32 i;
@@ -168,14 +167,13 @@ void TDeadSpot::run_task() {
         by = center.y;
         bz = center.z;
         for (i = 0; i < 4; i++) {
-            p->x = corners[i].x * scale + bx;
-            p->y = corners[i].y * scale + by;
-            p->z = corners[i].z * scale + bz;
+            p->x = __fmadds(corners[i].x, scale, bx);
+            p->y = __fmadds(corners[i].y, scale, by);
+            p->z = __fmadds(corners[i].z, scale, bz);
             p++;
         }
     }
 }
-#pragma pop
 void TDeadSpot::render() {
     if ((TMainTask::get_render_pass() != 1) && (scale > 0.0f) && (horizontal_distance_squared(&center, &camera_ctrl_instance->pos) < 22500.0f)) {
         saved_model_render_flags = model_render_flags;
@@ -188,7 +186,6 @@ void TDeadSpot::render() {
         model_render_flags = saved_model_render_flags;
     }
 }
-#pragma push
 #pragma fp_contract on
 TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale) : TDeadSpot(parent, point, texture, selector, delay, maxScale) {
     ParticleStripVertex *p;
@@ -208,7 +205,7 @@ TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *tex
         p++;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 TDeadSpotFade::~TDeadSpotFade() {}
 
 void TDeadSpotFade::run_task() {

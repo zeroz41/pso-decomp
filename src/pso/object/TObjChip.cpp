@@ -101,8 +101,6 @@ s32 TObjChip::is_finished() {
     return alive == 0;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjChip::is_in_view(Vec *center, f32 max_depth, f32 radius) {
     Vec v;
     NJS_POINT2 o1;
@@ -115,17 +113,17 @@ s32 TObjChip::is_in_view(Vec *center, f32 max_depth, f32 radius) {
         return 0;
     }
     if (v.x < 0.0f) {
-        v.x = center->x - camera_right.x * radius;
-        v.y = center->y + camera_right.y * radius;
-        v.z = center->z + camera_right.z * radius;
+        v.x = __fnmsubs(camera_right.x, radius, center->x);
+        v.y = __fmadds(camera_right.y, radius, center->y);
+        v.z = __fmadds(camera_right.z, radius, center->z);
         project_world_to_screen(0, &v, &o1.x);
         if (o1.x < 0.0f) {
             return 0;
         }
     } else {
-        v.x = center->x + camera_right.x * radius;
-        v.y = center->y - camera_right.y * radius;
-        v.z = center->z - camera_right.z * radius;
+        v.x = __fmadds(camera_right.x, radius, center->x);
+        v.y = __fnmsubs(camera_right.y, radius, center->y);
+        v.z = __fnmsubs(camera_right.z, radius, center->z);
         project_world_to_screen(0, &v, &o2.x);
         if (o2.x > 640.0f) {
             return 0;
@@ -133,9 +131,6 @@ s32 TObjChip::is_in_view(Vec *center, f32 max_depth, f32 radius) {
     }
     return 1;
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 s32 TObjChip::init_chips() {
     TObjChipPiece *c;
     s32 i;
@@ -147,10 +142,10 @@ s32 TObjChip::init_chips() {
     for (i = 0; i < params.count; i++, c++) {
         VecCopy(&c->pos, &params.pos);
         v = params.velocity_range.x;
-        c->velocity.x = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
+        c->velocity.x = __fmsubs(v, (1.0f / 32768.0f) * (f32)rand(), 0.5f * v);
         c->velocity.y = params.velocity_range.y * ((1.0f / 32768.0f) * (f32)rand());
         v = params.velocity_range.z;
-        c->velocity.z = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
+        c->velocity.z = __fmsubs(v, (1.0f / 32768.0f) * (f32)rand(), 0.5f * v);
         c->rotation[2] = c->rotation[1] = c->rotation[0] = 0;
         c->angular_velocity[0] = (s32)((f32)params.spin_range[0] * ((1.0f / 32768.0f) * (f32)rand()));
         c->angular_velocity[1] = (s32)((f32)params.spin_range[1] * ((1.0f / 32768.0f) * (f32)rand()));
@@ -160,9 +155,6 @@ s32 TObjChip::init_chips() {
     }
     return 1;
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 s32 TObjChip::spawn_chips(s32 *rotation) {
     TObjChipPiece *c;
     s32 i;
@@ -174,10 +166,10 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
     for (i = 0; i < params.count; i++, c++) {
         VecCopy(&c->pos, &params.pos);
         v = params.velocity_range.x;
-        c->velocity.x = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
+        c->velocity.x = __fmsubs(v, (1.0f / 32768.0f) * (f32)rand(), 0.5f * v);
         c->velocity.y = params.velocity_range.y * ((1.0f / 32768.0f) * (f32)rand());
         v = params.velocity_range.z;
-        c->velocity.z = v * ((1.0f / 32768.0f) * (f32)rand()) - 0.5f * v;
+        c->velocity.z = __fmsubs(v, (1.0f / 32768.0f) * (f32)rand(), 0.5f * v);
         c->rotation[0] = rotation[0];
         c->rotation[1] = rotation[1];
         c->rotation[2] = rotation[2];
@@ -189,8 +181,6 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
     }
     return 1;
 }
-#pragma pop
-#pragma push
 #pragma fp_contract on
 void TObjChip::tick_chips() {
     s32 active;
@@ -211,9 +201,9 @@ void TObjChip::tick_chips() {
             c->life--;
             active++;
         }
-        c->velocity.x = -c->velocity.x * params.drag + c->velocity.x;
+        c->velocity.x = __fmadds(-c->velocity.x, params.drag, c->velocity.x);
         c->velocity.y = c->velocity.y + (0.1f * -c->velocity.y - params.gravity);
-        c->velocity.z = -c->velocity.z * params.drag + c->velocity.z;
+        c->velocity.z = __fmadds(-c->velocity.z, params.drag, c->velocity.z);
         c->pos.x += c->velocity.x;
         c->pos.y += c->velocity.y;
         c->pos.z += c->velocity.z;
@@ -234,7 +224,7 @@ void TObjChip::tick_chips() {
         alive = 0;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 void TObjChip::render_chips() {
     set_texture_list(params.textures);
     if (params.flags & 0x10) {

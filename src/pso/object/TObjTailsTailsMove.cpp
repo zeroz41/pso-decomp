@@ -8,8 +8,6 @@
 
 const char *TObjTailsTailsMove_name = "TObjTailsTailsMove";
 
-#pragma push
-#pragma fp_contract on
 s32 TObjTailsTailsMove::interpolate_along_curve(f32 *vertex) {
     f32 z;
     f32 distance;
@@ -20,10 +18,9 @@ s32 TObjTailsTailsMove::interpolate_along_curve(f32 *vertex) {
     }
     distance = z - -1.0f;
     fraction = distance / -7.0f;
-    vertex[0] = (0.25f * fraction) * sin_table_lookup(m_phase + (s32) (-16384.0f * fraction)) + vertex[0];
+    vertex[0] = __fmadds(0.25f * fraction, sin_table_lookup(m_phase + (s32) (-16384.0f * fraction)), vertex[0]);
     return 1;
 }
-#pragma pop
 
 void TObjTailsTailsMove::transform_vertex_list() {
     f32 v[3];

@@ -38,8 +38,6 @@ s32 TObjRoomId::is_player_in_range(u16 id, f32 range_squared) {
 
 // The trigger sphere is scale.x * 10 around the object; normal is the facing
 // run_task turns by the yaw (set param 5).
-#pragma push
-#pragma fp_contract on
 void TObjRoomId::render() {
     if (check_demo_mode()) {
         NJS_ARGB c1 = { 0.5f, 1.0f, 1.0f, 0.0f };
@@ -47,9 +45,9 @@ void TObjRoomId::render() {
         Vec end;
         debug_draw_sphere(&position, &c2, 2.0f * (10.0f * scale.x));
         debug_draw_uniform_scaled(&position, &c1, 10.0f * scale.x);
-        end.x = 10.0f * normal.x + position.x;
-        end.y = 10.0f * normal.y + position.y;
-        end.z = 10.0f * normal.z + position.z;
+        end.x = __fmadds(10.0f, normal.x, position.x);
+        end.y = __fmadds(10.0f, normal.y, position.y);
+        end.z = __fmadds(10.0f, normal.z, position.z);
         debug_draw_line(&position, &end, 0xFFFF0000, 0xFFFF0000);
         debug_draw_sphere(&end, &c2, 2.0f);
         draw_debug_line(19, 28, "<- SCL_TAMA");
@@ -59,10 +57,7 @@ void TObjRoomId::render() {
     }
 }
 void set_player_room_control_flag(TObjPlayer *player);
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TObjRoomId::run_task() {
     Vec v = room_id_base_normal;
     Vec d;
@@ -73,7 +68,7 @@ void TObjRoomId::run_task() {
     if (!check_demo_mode()) {
         for (s32 i = 0; i < 4; i++) {
             if (get_player_by_client_id(i) != NULL) {
-                r = 10.0f * this->scale.x + 30.0f;
+                r = __fmadds(10.0f, this->scale.x, 30.0f);
                 if (this->is_player_in_range(i, r * r) != 0) {
                     absent = 0;
                 }
@@ -116,7 +111,6 @@ void TObjRoomId::run_task() {
         }
     }
 }
-#pragma pop
 
 TObjRoomId::~TObjRoomId() {}
 
