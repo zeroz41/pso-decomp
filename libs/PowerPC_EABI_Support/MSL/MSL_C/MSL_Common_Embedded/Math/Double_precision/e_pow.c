@@ -71,6 +71,7 @@ static const double
     ivln2_h = 1.44269502162933349609e+00,
     ivln2_l = 1.92596299112661746887e-08;
 
+#pragma fp_contract on
 double __ieee754_pow(double x, double y)
 {
   double z, ax, z_h, z_l, p_h, p_l;
@@ -288,3 +289,4 @@ double __ieee754_pow(double x, double y)
     __HI(z) += (n << 20);
   return s * z;
 }
+#pragma fp_contract reset

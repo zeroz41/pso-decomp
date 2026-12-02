@@ -43,6 +43,7 @@ static const double
     qS3 = -6.88283971605453293030e-01,
     qS4 = 7.70381505559019352791e-02;
 
+#pragma fp_contract on
 double __ieee754_acos(double x)
 {
     double z, p, q, r, w, s, c, df;
@@ -87,3 +88,4 @@ double __ieee754_acos(double x)
         return 2.0 * (df + w);
     }
 }
+#pragma fp_contract reset

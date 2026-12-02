@@ -31,6 +31,7 @@ static const double
         2.59073051863633712884e-05,
 };
 
+#pragma fp_contract on
 double __kernel_tan(double x, double y, int iy)
 {
   double z, r, v, w, s;
@@ -81,3 +82,4 @@ double __kernel_tan(double x, double y, int iy)
     return t + a * (s + t * v);
   }
 }
+#pragma fp_contract reset

@@ -43,6 +43,7 @@ static const double
     qS3 = -6.88283971605453293030e-01,
     qS4 = 7.70381505559019352791e-02;
 
+#pragma fp_contract on
 double __ieee754_asin(double x)
 {
   double t, w, p, q, c, r, s;
@@ -86,3 +87,4 @@ double __ieee754_asin(double x)
   else
     return -t;
 }
+#pragma fp_contract reset

@@ -1688,7 +1688,7 @@ def DolphinLib(lib_name: str, objects: list) -> dict:
 
 _msl_math = {
     "mw_version": "GC/1.3",
-    "cflags": [f for f in cflags_runtime if f != "-fp_contract off"] + ["-fp_contract on"],
+    "cflags": cflags_runtime,
 }
 
 
@@ -2021,8 +2021,7 @@ if args.target == "psov3":
             ],
         ),
         # fdlibm + math_ppc (0x8039F7FC-0x803A2DA0): built like ac's MSL math,
-        # GC/1.3 with -fp_contract on (e_acos needs fmadd; s_atan only matches
-        # under 1.3).
+        # GC/1.3 (s_atan only matches under 1.3).
         RuntimeLib(
             "MSL_C.PPCEABI.bare.H.math",
             [

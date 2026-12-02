@@ -40,6 +40,7 @@ static const double
     pio2_3 = 2.02226624871116645580e-21,
     pio2_3t = 8.47842766036889956997e-32;
 
+#pragma fp_contract on
 int __ieee754_rem_pio2(double x, double* y)
 {
     double z, w, t, r, fn;
@@ -138,3 +139,4 @@ int __ieee754_rem_pio2(double x, double* y)
     }
     return n;
 }
+#pragma fp_contract reset

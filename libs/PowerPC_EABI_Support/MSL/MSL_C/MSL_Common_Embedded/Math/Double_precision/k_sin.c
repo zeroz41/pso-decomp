@@ -20,6 +20,7 @@ static const double
     S5 = -2.50507602534068634195e-08,
     S6 = 1.58969099521155010221e-10;
 
+#pragma fp_contract on
 double __kernel_sin(double x, double y, int iy)
 {
     double z, r, v;
@@ -38,3 +39,4 @@ double __kernel_sin(double x, double y, int iy)
     else
         return x - ((z * (half * y - v * r) - y) - v * S1);
 }
+#pragma fp_contract reset

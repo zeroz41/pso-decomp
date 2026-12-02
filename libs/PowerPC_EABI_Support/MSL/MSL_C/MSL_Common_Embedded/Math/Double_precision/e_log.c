@@ -30,6 +30,7 @@ static const double
 
 static double zero = 0.0;
 
+#pragma fp_contract on
 double __ieee754_log(double x)
 {
   double hfsq, f, s, z, R, w, t1, t2, dk;
@@ -100,3 +101,4 @@ double __ieee754_log(double x)
       return dk * ln2_hi - ((s * (f - R) - dk * ln2_lo) - f);
   }
 }
+#pragma fp_contract reset

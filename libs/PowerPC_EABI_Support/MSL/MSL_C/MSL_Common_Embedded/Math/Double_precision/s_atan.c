@@ -44,6 +44,7 @@ static const double
     one = 1.0,
     huge = 1.0e300;
 
+#pragma fp_contract on
 double atan(double x)
 {
     double w, s1, s2, z;
@@ -96,3 +97,4 @@ double atan(double x)
         return (hx < 0) ? -z : z;
     }
 }
+#pragma fp_contract reset
