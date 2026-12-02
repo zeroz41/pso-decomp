@@ -2,7 +2,7 @@
 #include "types.h"
 #include "pso/boss/galgryphon/TObjBoss5PillarDemo.h"
 #include "pso/boss/galgryphon/TObjBoss5Pillar.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"

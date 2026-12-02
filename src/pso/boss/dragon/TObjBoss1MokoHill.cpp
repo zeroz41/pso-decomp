@@ -6,19 +6,19 @@
 
 #include "pso/system/NinjaTypes.h"
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 
 #include <stdlib.h>
 
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "types.h"
@@ -44,18 +44,18 @@
 
 #include "pso/enemy/dd/TObjEneDD.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/AngleLookup.h>
 #include "pso/boss/dragon/TObjBoss1Crater.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 ChunkStripGrid *dragon_trail_grid;

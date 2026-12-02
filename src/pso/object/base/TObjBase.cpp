@@ -12,10 +12,10 @@
 #include "pso/system/vector.h"
 #include <stddef.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/render/CameraCapture.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 u16 next_player_id;

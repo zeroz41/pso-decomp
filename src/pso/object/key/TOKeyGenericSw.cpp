@@ -7,15 +7,15 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/key/TOKeyGenericSw.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 
 const char *fs_obj_hanyousu_body1_model_names[] = {"fs_obj_hanyousu_body1.gj", NULL};

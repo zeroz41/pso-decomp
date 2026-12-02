@@ -5,13 +5,13 @@
 #include "pso/boss/goldragon/TBoss8DragonPart.h"
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/object/TObjControl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 TBoss8DragonLeaderPart *boss8_dragon_leader_part;

@@ -5,16 +5,16 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen, which emits the

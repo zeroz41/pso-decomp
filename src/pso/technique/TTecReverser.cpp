@@ -14,13 +14,13 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/technique/TechniqueContact.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

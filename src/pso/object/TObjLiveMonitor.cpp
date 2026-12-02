@@ -1,7 +1,7 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "pso/object/TObjLiveMonitorSmall.h"
@@ -13,16 +13,16 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/camera/TObjLiveCameraCtrl.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/TObjControl.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TLiveCameraView.h"
@@ -32,7 +32,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma defer_codegen on

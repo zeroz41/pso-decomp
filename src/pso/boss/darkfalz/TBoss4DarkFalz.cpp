@@ -7,7 +7,7 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/object/ending/TObjOnlineEnding.h"
 #include "pso/system/vector.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/base/TObjMotion.h"
@@ -26,7 +26,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 
 
@@ -34,15 +34,15 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/darkfalz/TBoss4Thanks.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/TObjControl.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/darkfalz/TBoss4ZakoDrawCreate.h"
 #include "pso/network/protocol/subcmd_6x.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
 #include "pso/network/client_id.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -53,9 +53,9 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/map/FloorArea.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

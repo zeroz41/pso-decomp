@@ -5,7 +5,7 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/weapon/TItemWeaponPhotonLauncher.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"

@@ -1,22 +1,22 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/object/ambient/TButterfly.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
 #include "pso/system/BmlResource.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include <stdlib.h>
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 __declspec(section ".data") const char *bm_o_abe_butterfly_model_names[2] = { "abecyou_fe_obj001_cyou.gj", NULL };
 __declspec(section ".data") const char *bm_o_abe_butterfly_motion_names[2] = { "abecyou2_fe_obj001_cyou.njm", NULL };

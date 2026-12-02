@@ -1,10 +1,10 @@
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #pragma defer_codegen on
 
 #pragma readonly_strings on
 
 #include "types.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/math/InverseTrig.h"
 #include <dolphin/mtx.h>
 #include <dolphin/gx/GXFrameBuffer.h>
@@ -20,18 +20,18 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/render/ScreenPrimitiveDraw.h"
+#include <ginja/ScreenPrimitiveDraw.h>
 #include "pso/effect/TEffect.h"
 #include "pso/render/render_util.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include <stddef.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/effect/sprite/TQuadSprite.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static NJS_TEXNAME effect_textures[54] = {
     {"f008_white_npr01", 0, NULL},
@@ -104,10 +104,10 @@ Vec shadow_light_position = {0.0f, 0.0f, 0.0f};
 #include "pso/system/task/TMainTask.h"
 #include "pso/camera/TLiveCameraView.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/TextureLoad.h>
 #include "pso/camera/CameraViewParams.h"
 #include "pso/camera/CameraHelpers.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/memory.h"
 #include "pso/player/TCameraCapturePass.h"
@@ -115,22 +115,22 @@ Vec shadow_light_position = {0.0f, 0.0f, 0.0f};
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/map/FloorArea.h"
 #include "pso/network/TLobby.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/trap/TOTrapAncient02.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/system/main_loop.h"
-#include "pso/render/RenderSbssGlobals.h"
+#include <ginja/RenderSbssGlobals.h>
 #include "pso/render/model_render_state.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/render/SceneFog.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/gjLight.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/SceneFog.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/gjLight.h>
 #include "pso/boss/derolle/DisplayCopyFilter.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/ui/window/TWindowBase.h"
 
 u8 camera_capture_overlay_alpha = 0x8F;
@@ -207,7 +207,7 @@ void init_capture_texture(s32 wide) {
         width = 640;
         height = 480;
     }
-    input.set_render_rect(NULL, format, width, height);
+    set_render_rect(&input, NULL, format, width, height);
     set_texture_name(shared_capture_texture_list.textures, &input, 0x2EE0, 0x08800000);
     load_texture_list(&shared_capture_texture_list);
 }
@@ -391,7 +391,7 @@ int is_shadow_pass_requested() { return shadow_pass_requested; }
 
 void init_shadow_map_texture() {
     GinjaTextureInput input;
-    input.set_render_rect(NULL, GX_TF_IA4, 256, 256);
+    set_render_rect(&input, NULL, GX_TF_IA4, 256, 256);
     set_texture_name(shadow_map_texture_list.textures, &input, 0x2EE1, 0x08800000);
     load_texture_list(&shadow_map_texture_list);
     shadow_pass_requested = 0;

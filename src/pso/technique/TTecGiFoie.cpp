@@ -7,20 +7,20 @@
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/technique/TTecCircle.h"
 #include "pso/technique/TTecBarta.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
@@ -28,10 +28,10 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueEmitterTable.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TTecGiFoie::name = "TTecGiFoie";
 

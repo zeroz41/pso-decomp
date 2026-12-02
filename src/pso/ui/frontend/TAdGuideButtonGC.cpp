@@ -1,12 +1,12 @@
 #include "pso/ui/frontend/TAdGuideButtonGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/vector.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The label call passes the label size as a fourth float, which the white-text helper ignores.
 extern "C" s32 draw_menu_font_string_white(const char *, f32, f32, f32);

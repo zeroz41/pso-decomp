@@ -30,7 +30,7 @@
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/render_util.h"
@@ -38,7 +38,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicUnlockFlags.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern const char dark_falz_state_name_editor[] = "EDITOR";
 extern const char dark_falz_state_name_wait_casket[] = "WAIT_CASKET";

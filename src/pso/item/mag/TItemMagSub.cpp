@@ -1,5 +1,5 @@
 #include "pso/system/NinjaTypes.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/mag/TItemMagSub.h"
 #include <string.h>
@@ -9,24 +9,24 @@
 #include "pso/item/TItem.h"
 #include "pso/item/mag/TItemMag.h"
 #include "pso/item/mag/TItemMagGrowEff.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 // The mag data files TItemMag::load_data_files reads.
 extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";

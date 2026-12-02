@@ -2,7 +2,7 @@
 #define PSO_UNK_TEF_PVRWAVE_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 
 class TTextureWave;
 struct SceneMaterialRoot;

@@ -6,7 +6,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 int city_season_flags[6];
 const s32 lobby_event_theme_id_table[6] = {4, 3, 1, 5, 2, 6};

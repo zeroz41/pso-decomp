@@ -4,13 +4,13 @@
 #include "pso/object/fence/TObjLazerFenceNorm.h"
 #include "types.h"
 #include "pso/effect/TKomorebi.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/object/fence/TObjLazerFenceExtra.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -18,14 +18,14 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

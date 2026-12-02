@@ -2,7 +2,7 @@
 #define PSO_BOSS_GALGRYPHON_TBOSS5GRYPHONLIGHTNINGEFF_H
 
 #include "pso/technique/TTecZondeEff.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/boss/galgryphon/TBoss5GryphonLightning.h"
 #include "types.h"
 

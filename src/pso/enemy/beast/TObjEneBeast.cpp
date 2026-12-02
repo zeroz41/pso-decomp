@@ -16,7 +16,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/TObjControl.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #include "pso/effect/TAttackTrace.h"
 #include "types.h"
@@ -24,13 +24,13 @@
 #include "pso/player/TObjPlayer.h"
 
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 
 #include "pso/render/RenderFadeState.h"
@@ -45,24 +45,24 @@
 #include "pso/system/BmlResourceDescriptor.h"
 
 #include <stddef.h>
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/effect/TAttackTrace.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 extern SampledMotionPoints *beast_claw_trail_instance;
 extern SampledMotionPoints *boss4_type3_instance;

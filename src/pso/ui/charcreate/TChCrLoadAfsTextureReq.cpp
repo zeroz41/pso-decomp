@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/ui/charcreate/CharacterLoadBuffer.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
@@ -11,14 +11,14 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/BmlResource.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/TextureLoad.h>
 #include "pso/ui/charcreate/TChCrLoadAfs.h"
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include <string.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 typedef void (TChCrLoadAfsTextureReq::*TChCrLoadAfsTextureReqHandler)();
 
@@ -107,7 +107,7 @@ void TChCrLoadAfsTextureReq::update_loading() {
         return;
     }
     for (i = 0; i < count; i++) {
-        texture_inputs[i].set_render_rect(buffers[i], 0, 0, 0);
+        set_render_rect(&texture_inputs[i], buffers[i], 0, 0, 0);
         set_texture_name(&textures->textures[i], &texture_inputs[i], 0, 0x40000000);
     }
     if (load_texture_list(textures) != -1) {

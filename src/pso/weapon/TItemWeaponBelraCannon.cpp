@@ -9,7 +9,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponBelraCannon::emit_marker_effects() {
     Vec v;

@@ -1,7 +1,7 @@
 #ifndef PSO_EFFECT_ITEM_TITEMEFFECTWEAPON_H
 #define PSO_EFFECT_ITEM_TITEMEFFECTWEAPON_H
 
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include "pso/item/TItemHeapObject.h"
 
 class TItemEffectWeapon : public TItemHeapObject {

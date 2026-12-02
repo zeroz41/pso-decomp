@@ -19,7 +19,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

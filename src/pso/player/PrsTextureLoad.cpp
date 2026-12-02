@@ -1,18 +1,18 @@
-#include "pso/render/GvmTextureArchive.h"
+#include <ginja/GvmTextureArchive.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include <string.h>
 #include <stdio.h>
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/prs.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/TextureLoad.h>
 #include "pso/system/memory.h"
 #include "pso/render/psoLoadTexture.h"
 

@@ -12,7 +12,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TObject.h"
 #include <stddef.h>
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/warp/TObjWarpBoss.h"
 #include "pso/object/warp/TObjWarpBossMulti.h"
 #include "pso/network/protocol/subcmd_6x.h"
@@ -22,15 +22,15 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/object/switch/TSwitch.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/boss/volopt/TObjVoloptCage.h"
 #include <string.h>
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -51,8 +51,8 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/GinjaMaterial.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 #include "pso/ui/window/TWindowCheckBox.h"
@@ -62,7 +62,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma defer_codegen on

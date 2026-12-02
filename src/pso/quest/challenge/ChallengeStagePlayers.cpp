@@ -12,7 +12,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/network/client_id.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 client_cleared_stages(s32 client, s32 slot) {

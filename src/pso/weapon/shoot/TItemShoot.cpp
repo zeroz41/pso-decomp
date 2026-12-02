@@ -24,17 +24,17 @@
 #include "pso/effect/TEffStarLight2D.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/door/TObjDoorJung.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
+#include "AngleUnits.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 // The task layers (TMainTask.h), tl_07 read-only: the gun shot's constructor

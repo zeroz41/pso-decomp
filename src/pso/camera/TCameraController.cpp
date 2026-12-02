@@ -9,18 +9,18 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/camera/CameraViewParams.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include "AngleUnits.h"
 
 
 static const Vec camera_forward_axis = {0.0f, 0.0f, -1.0f};

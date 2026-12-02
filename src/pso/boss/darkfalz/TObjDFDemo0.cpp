@@ -7,8 +7,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
@@ -16,16 +16,16 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/darkfalz/TObjDFDemo0.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include "AngleUnits.h"
 
 
 #pragma defer_codegen on

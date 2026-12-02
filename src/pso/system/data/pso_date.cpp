@@ -1,8 +1,8 @@
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/ModelDrawCallback.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/ModelDrawCallback.h>
 #include "types.h"
 #include "pso/system/data/pso_date.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/system/date.h"
 #include "dolphin/os/OSReset.h"
 #include "dolphin/os/OSTime.h"

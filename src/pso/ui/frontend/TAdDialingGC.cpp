@@ -9,7 +9,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/ui/frontend/TAdDrawLineCtrl.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/network/PppApi.h"
+#include <avetcp/PppApi.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/system/task/TObject.h"

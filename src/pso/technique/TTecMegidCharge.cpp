@@ -9,7 +9,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/technique/TTecDeband.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void TechniqueBoostTable::set(s32 index, TechniqueBoost *boost) {
     if (index < ARRAY_COUNT(boosts)) {

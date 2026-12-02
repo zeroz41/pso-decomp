@@ -12,8 +12,8 @@
 #include "pso/math/FloatRounding.h"
 #include "pso/boss/goldragon/TBoss8DragonEffBullet.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/render/RenderFadeState.h"
 #include "types.h"
@@ -32,15 +32,15 @@
 #include "pso/boss/goldragon/TBoss8DragonColli.h"
 #include "pso/boss/goldragon/TBoss8DragonEffBreath.h"
 #include "pso/boss/goldragon/TObjBoss8PillerCtrl.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerCommands.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/network/client_id.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include <stdlib.h>
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/PlayerStats.h"
@@ -67,9 +67,9 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/MaterialAlphaCompare.h"
+#include <ginja/TextureState.h>
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MaterialAlphaCompare.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/object/TObjControl.h"
@@ -80,10 +80,10 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/system/SubtractiveRng.h"
@@ -96,7 +96,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];

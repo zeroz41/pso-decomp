@@ -1,9 +1,9 @@
 #include "pso/system/scene/EndingWallTextures.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/scene/TEndingPic.h"
 #include "pso/system/scene/TEndingAB.h"
 #include "pso/system/scene/TEndingPicStage.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 
 #include "types.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"

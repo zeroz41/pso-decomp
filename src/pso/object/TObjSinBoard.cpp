@@ -1,7 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/system/save/CardFileInfo.h"
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "pso/system/save/CardSaveFile.h"
 #include "pso/render/TriangleFan3D.h"
 #include "types.h"
@@ -9,7 +9,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/network/TLobby.h"
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/object/TObjSinBoard.h"
@@ -17,16 +17,16 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/render_util.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/save/CardFileChannel.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/CardFileAccess.h"
 
@@ -117,7 +117,7 @@ void load_sin_board_image(const void *image, u32 size) {
         move_data(buffer, image, size);
         signboard_texture_list.textures = &sin_board_texture_name;
         signboard_texture_list.nbTexture = 1;
-        sin_board_texture_surface.set_render_rect(sin_board_texture_buffer, 0, 0, 0);
+        set_render_rect(&sin_board_texture_surface, sin_board_texture_buffer, 0, 0, 0);
         set_texture_name(&sin_board_texture_name, &sin_board_texture_surface, 0, 0x40000000);
         load_texture_if_valid(&signboard_texture_list);
     }

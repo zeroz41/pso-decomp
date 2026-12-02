@@ -3,10 +3,10 @@
 #include "pso/render/StripBufferPair.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/effect/photon/TPhotonEstlla.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ChunkMaterialState.h>
 #include "types.h"
 
 #include "pso/player/TObjPlayer.h"
@@ -18,23 +18,23 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/system/vector.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
 #include "pso/effect/photon/TPhotonLine.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/render/model_render_state.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 
 void TPhotonEstlla::reset_color(u8 summon_count) {
     color.a = 0.0f;

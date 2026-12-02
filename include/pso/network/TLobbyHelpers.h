@@ -24,7 +24,7 @@
 #include "pso/map/MapSetData.h"
 #include "pso/object/TObjControl.h"
 #include "pso/ui/window/DeferredPackets.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "pso/network/TLobbyHelperDecls.h"
 
 // Helpers of the lobby code: packet byte swaps, record copies and small accessors, defined here and compiled only

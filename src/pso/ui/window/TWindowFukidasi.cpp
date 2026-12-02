@@ -2,7 +2,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjChara.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "types.h"
 #include "pso/render/Draw2D.h"
@@ -19,14 +19,14 @@
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/window/WindowTextDraw.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
@@ -34,18 +34,18 @@
 #include "pso/ui/chat/TWindowChatSymbol.h"
 #include <stdlib.h>
 #include "pso/object/base/CollisionActorLookup.h"
-#include "pso/render/DebugFont.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/DebugFont.h>
+#include <ginja/GinjaDrawUtil.h>
 #define PSO_SDK_COMPACT_MATH
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
 #include "pso/ui/window/WindowTextEntry.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 

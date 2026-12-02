@@ -1,7 +1,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/technique/TTecCircle.h"
@@ -11,13 +11,13 @@
 #include "pso/technique/TechniqueEmitter.h"
 #include "pso/player/TargetCursorList.h"
 #include "pso/technique/TFireExplosion.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/render_util.h"
 #include "pso/effect/TEffClitical.h"
 #include "pso/effect/TEffIndirectCtrl.h"
 
 #include "pso/system/vector.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/ActorCollision.h"
@@ -133,12 +133,12 @@ void TTecRaFoie::spawn_effects(Vec *) {
 #include "pso/technique/TTecAnti.h"
 
 #include "pso/technique/TechniqueParams.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 
 
 #pragma push

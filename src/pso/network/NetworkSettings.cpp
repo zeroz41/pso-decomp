@@ -1,11 +1,11 @@
 #include "types.h"
-#include "pso/network/NetworkInfoEntry.h"
+#include <ntinf/NetworkInfoEntry.h>
 #include <string.h>
-#include "pso/network/NetworkConfig.h"
-#include "pso/network/NetworkInfoLoader.h"
-#include "pso/network/NetworkInfoRequests.h"
-#include "pso/system/save/McFsGc.h"
-#include "pso/system/save/McFsGcRequests.h"
+#include <ntinf/NetworkConfig.h>
+#include <ntinf/NetworkInfoLoader.h>
+#include <ntinf/NetworkInfoRequests.h>
+#include <mcfs/McFsGc.h>
+#include <mcfs/McFsGcRequests.h>
 #include "pso/network/NetworkSettings.h"
 #include "pso/ui/frontend/TAdTrialModemChkGC.h"
 #include "pso/system/main_loop.h"

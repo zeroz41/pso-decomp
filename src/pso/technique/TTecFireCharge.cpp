@@ -6,7 +6,7 @@
 #include "pso/system/vector.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The particles the fire technique charge spawns every 10 frames.
 u32 fire_technique_charge_effect_ids[3] = {60, 61, 62};

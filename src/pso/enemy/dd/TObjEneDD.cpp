@@ -5,17 +5,17 @@
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/system/BmlResource.h"
 #include "types.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/render/render_util.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
@@ -25,7 +25,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
@@ -48,7 +48,7 @@ extern const f32 view_detail_near_depth = 155.0f;
 
 
 #include "pso/render/BlobShadow.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -68,12 +68,12 @@ TAttackCollider *obj_ene_dd_instance;
 
 
 
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 
 
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 
 #include <dolphin/mtx.h>
@@ -99,7 +99,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {

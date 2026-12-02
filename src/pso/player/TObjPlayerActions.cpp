@@ -54,7 +54,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/weapon/WeaponSpecialSelection.h"
@@ -79,7 +79,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/ByteBlocks.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 

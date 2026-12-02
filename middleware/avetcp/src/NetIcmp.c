@@ -1,0 +1,211 @@
+#include <avetcp/UdpRuntime.h>
+#include <avetcp/SocketEvents.h>
+#include <avetcp/NetworkDispatch.h>
+#include <avetcp/NetworkRuntime.h>
+#include <avetcp/PppVj.h>
+#include <avetcp/NetStack.h>
+#include <avetcp/PppChap.h>
+#include <avetcp/NetworkPacketPool.h>
+#include <avetcp/netcfg.h>
+#include <avetcp/BufferRef.h>
+#include <avetcp/IPv6.h>
+
+#include "types.h"
+#include <avetcp/NetworkTransport.h>
+#include <avetcp/PppApi.h>
+#include <avetcp/Ppp.h>
+#include <avetcp/NetIpv6Route.h>
+#include <avetcp/NetApi.h>
+
+#include <stddef.h>
+
+
+#include <avetcp/IPv6Send.h>
+#include <avetcp/NetStackTypes.h>
+
+s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
+{
+  NetPacketFragment *p;
+  NetBufferRef stream;
+  u8 hdr[8];
+  u8 ip[24];
+  u8 udp[8];
+  u32 addr;
+  u8 pad[12];
+  NetPacketFragment *q;
+  s16 r;
+  u32 i;
+  NetPacketFragment *rec;
+  NetPacket *out;
+  unsigned int a;
+  u32 net;
+  u32 mask;
+  rec = &pkt->fragments[1];
+  set_value_and_enable(&stream, hdr);
+  netbuf_copy_by_ref(&stream, &rec->buffer, 8);
+  if (calc_ip_checksum(pkt, 0) != 0)
+  {
+    return -1;
+  }
+  switch (hdr[0])
+  {
+    case 0:
+
+    case 4:
+
+    case 11:
+
+    case 12:
+
+    case 13:
+
+    case 14:
+
+    case 17:
+
+    case 18:
+      break;
+
+    case 8:
+      out = alloc_free_entry();
+      if (out == ((void *) 0))
+    {
+      return -0x101;
+    }
+      out->fragment_count = pkt->fragment_count - 1;
+      out->total_bytes = pkt->total_bytes - pkt->fragments[0].length;
+      p = (pkt->fragments - 1) + pkt->fragment_count;
+      for (i = 0, q = out->fragments - 1; i < out->fragment_count; i++)
+    {
+      q[1].length = p->length;
+      NetMemcpy(&q[1].buffer, &(--p)[1].buffer, sizeof(NetBufferRef));
+      q++;
+    }
+
+      r = icmp_send(0, 0, dst, src, out);
+      if (r < 0)
+    {
+      release_entry(out);
+      return r;
+    }
+      release_entry(out);
+      return 0;
+
+    case 3:
+      netbuf_ref_advance(&rec->buffer, 8);
+      set_value_and_enable(&stream, ip);
+      netbuf_copy_by_ref(&stream, &rec->buffer, 20);
+      netbuf_ref_advance(&rec->buffer, (ip[0] & 0xf) << 2);
+      switch (ip[9])
+    {
+      case 6:
+        break;
+
+      case 17:
+        set_value_and_enable(&stream, udp);
+        netbuf_copy_by_ref(&stream, &rec->buffer, 8);
+        udp_ctlinput(*((u16 *) udp), hdr[1]);
+        break;
+
+    }
+
+      return 0;
+
+    case 5:
+      netbuf_ref_advance(&rec->buffer, 8);
+      set_value_and_enable(&stream, ip);
+      netbuf_copy_by_ref(&stream, &rec->buffer, 20);
+      switch (hdr[1])
+    {
+      case 0:
+
+      case 2:
+        NetMemcpy(&addr, hdr + 4, 4);
+        a = *((u32 *)(ip + 16));
+        net = ((a & 0x80000000) == 0) ? (a & 0xFF000000) : (((a & 0xC0000000) == 0x80000000) ? (a & 0xFFFF0000) : (((a & 0xE0000000) == 0xC0000000) ? (a & 0xFFFFFF00) : (0)));
+        mask = ((a & 0x80000000) == 0) ? (0xFF000000) : (((a & 0xC0000000) == 0x80000000) ? (0xFFFF0000) : (((a & 0xE0000000) == 0xC0000000) ? (0xFFFFFF00) : (0)));
+        route4_redirect(net, addr, mask, 2, src);
+        break;
+
+      case 1:
+
+      case 3:
+        NetMemcpy(&addr, hdr + 4, 4);
+        route4_redirect(*((u32 *)(ip + 16)), addr, -1, 6, src);
+        break;
+
+    }
+
+      return 0;
+
+    default:
+      return -1;
+
+  }
+
+  return 0;
+}
+
+s16 icmp_send_error(Icmp4Header *icmp, IPv4Header *ip, s16 len, s16 iface)
+{
+  NetPacket *pkt;
+  s32 lim;
+  s16 r;
+  if ((NetIPv4IsUnspecified(ip->src) || NetIPv4IsLoopback(ip->src)) || NetIPv4IsBroadcast(ip->src, iface))
+  {
+    return -1;
+  }
+  if (NetIPv4IsBroadcast(ip->dst, iface))
+  {
+    return -1;
+  }
+  pkt = alloc_free_entry();
+  if (pkt == ((void *) 0))
+  {
+    return -1;
+  }
+  lim = (s16) ((ip->ver_ihl << 2) & 0x3C);
+  lim = lim + 8;
+  len = (len < lim) ? (len) : (lim);
+  pkt->fragment_count = 0;
+  pkt->total_bytes = len;
+  pkt->fragments[pkt->fragment_count].length = len;
+  set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, ip);
+  pkt->fragment_count += 1;
+  pkt->total_bytes += 8;
+  pkt->fragments[pkt->fragment_count].length = 8;
+  set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, icmp);
+  pkt->fragment_count += 1;
+  icmp->checksum = 0;
+  icmp->checksum = calc_ip_checksum(pkt, 1);
+  r = AT_IP4_Send(pkt, ip->src, ip->dst, 0, 0, 0, 1);
+  release_entry(pkt);
+  return r;
+}
+
+s16 icmp_send(u8 type, u8 code, u32 src, u32 dst, NetPacket *pkt) {
+    NetBufferRef ref;
+    Icmp4Header hdr;
+
+    switch (type) {
+    case 0:
+        set_value_and_enable((&ref), &hdr);
+        netbuf_copy_by_ref(&ref, &pkt->fragments[pkt->fragment_count - 1].buffer, sizeof(hdr));
+        netbuf_ref_advance(&pkt->fragments[pkt->fragment_count - 1].buffer, sizeof(hdr));
+        pkt->fragments[pkt->fragment_count - 1].length -= sizeof(hdr);
+        pkt->fragments[pkt->fragment_count].length = sizeof(hdr);
+        set_value_and_enable((&pkt->fragments[pkt->fragment_count].buffer), &hdr);
+        pkt->fragment_count++;
+        break;
+    default:
+        return -1;
+    }
+    hdr.type = type;
+    hdr.code = code;
+    hdr.checksum = 0;
+    hdr.checksum = calc_ip_checksum((pkt), 1);
+    if (AT_IP4_Send(pkt, dst, src, 0, 0, 0, 1)) {
+        return -1;
+    }
+    return 0;
+}

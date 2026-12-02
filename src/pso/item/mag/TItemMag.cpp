@@ -36,13 +36,13 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/TargetCursorList.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/byteswap.h"
 #include "pso/item/item_create.h"
 #include "pso/ui/font/TFontSmallLobby.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *item_mag_class_name = "TItemMag";
 

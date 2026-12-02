@@ -3,18 +3,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/BmlResource.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaUvScroll.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/MatrixReflect.h>
+#include "ArrayCount.h"
 
 const char *bm_fs_obj_kenkyu_com_model_names[2] = { "fs_obj_kenkyu_com.gj", NULL };
 const char *bm_fs_obj_kenkyu_com_motion_names[1] = { NULL };

@@ -17,7 +17,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 

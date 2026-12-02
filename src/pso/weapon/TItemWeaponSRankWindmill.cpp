@@ -5,9 +5,9 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 #include "pso/weapon/TItemWeaponSRank.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Turns the blade by blade_angle (the name s_rank_windmill_turn_blade was inferred).
 void TItemWeaponSRankWindmill::transform_model_node() {

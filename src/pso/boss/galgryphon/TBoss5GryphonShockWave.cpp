@@ -15,8 +15,8 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 
 static const s32 gryphon_shockwave_particle_ids[3] = {520, 522, 523};
 const char *TBoss5GryphonShockWave::class_name = "TBoss5GryphonShockWave";

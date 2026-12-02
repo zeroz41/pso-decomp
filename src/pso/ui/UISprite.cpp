@@ -6,13 +6,13 @@
 // ccconsole_pvm_file_name_table are used by no other unit, and the .sdata2 pool {24.0f, 64.0f,
 // 0.0f, 1.0f} runs in first-use order from draw_creation_ruler_lines to the last helper without a duplicate.
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/UISprite.h"
 #include "pso/ui/Language.h"
 #include "pso/ui/charcreate/TChCrEffWall.h"
 #include "pso/ui/charcreate/TObjCMIcon.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TMainTask.h"
@@ -22,7 +22,7 @@
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/system/vector.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma const_strings off
 NJS_TEXNAME creation_chara_sprite_entries[20] = {

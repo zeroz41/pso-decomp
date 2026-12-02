@@ -1,27 +1,27 @@
 #include "types.h"
 #include "pso/system/scene/TSceneMaterial.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/object/mine/TODragonflyMachine01.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaModel.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/GinjaModel.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/key/TODummyKeyCave01Sound.h"
 #include "pso/map/FloorArea.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/SoundEffect.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_fs_obj_mekatombo_model_names[2] = { "fs_obj_mekatombo.gj", NULL };
 const char *bm_fs_obj_mekatombo_motion_names[2] = { "fs_obj_mekatombo.njm", NULL };

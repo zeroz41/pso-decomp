@@ -9,7 +9,7 @@
 #include "pso/ui/city/TShopJudgmentItemWindow.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TJudgmentSequence::slot_flags[4];
 TJudgmentSequence *judgment_sequence_instance;

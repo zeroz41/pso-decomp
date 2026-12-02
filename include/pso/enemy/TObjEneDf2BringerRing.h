@@ -2,7 +2,7 @@
 #define PSO_ENEMY_TOBJENEDF2BRINGERRING_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include <dolphin/mtx/GeoTypes.h>
 
 // The Bringer's expanding ring: radius grows from 10 to max_radius, then the ring fades out.

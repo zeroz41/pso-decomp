@@ -1,4 +1,4 @@
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include "types.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/vector.h"
@@ -12,7 +12,7 @@
 #include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
 #include "pso/technique/TTecZondeEff.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/render/ScreenSpriteDraw.h"

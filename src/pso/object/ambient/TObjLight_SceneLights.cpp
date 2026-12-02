@@ -8,7 +8,7 @@
 #include "pso/object/TSceneAmbientLight.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/render/gjLight.h"
+#include <ginja/gjLight.h>
 #include "pso/system/memory.h"
 #include "pso/system/byteswap.h"
 #include "pso/system/vector.h"
@@ -21,14 +21,14 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/render/TextureLoad.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/TextureLoad.h>
 #include "pso/system/GameModeQueries.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off

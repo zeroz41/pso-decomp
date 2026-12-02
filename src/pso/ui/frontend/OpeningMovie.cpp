@@ -24,7 +24,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 opening_movie_selector = 1;

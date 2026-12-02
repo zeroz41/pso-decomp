@@ -8,7 +8,7 @@
 #include "pso/math/TMath.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TChCrEffWall::name = "TChCrEffWall";
 extern const vec2f creation_effwall_sprite_position_table[6] = {

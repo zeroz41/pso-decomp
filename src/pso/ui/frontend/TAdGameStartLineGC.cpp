@@ -1,13 +1,13 @@
 #include "types.h"
 #include "pso/ui/frontend/TAdGameStartLineGC.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/render/render_util.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 const char *TAdGameStartLineGC::name = "TAdGameStartLineGC";
 
 NJS_TEXLIST *TAdGameStartLineGC::texture_list;

@@ -13,8 +13,8 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";

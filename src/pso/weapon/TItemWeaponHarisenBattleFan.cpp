@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponHarisenBattleFan.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponHarisenBattleFan::transform_model_node() {

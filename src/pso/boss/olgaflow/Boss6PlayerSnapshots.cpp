@@ -6,7 +6,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 Boss6PlayerSnapshot boss6_type2_player_snapshot_table[4] = { 0 };

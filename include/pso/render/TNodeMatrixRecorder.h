@@ -1,6 +1,6 @@
 #ifndef PSO_RENDER_TNODEMATRIXRECORDER_H
 #define PSO_RENDER_TNODEMATRIXRECORDER_H
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/task/TObject.h"

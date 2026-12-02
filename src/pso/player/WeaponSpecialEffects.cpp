@@ -4,7 +4,7 @@
 #include "types.h"
 #include <stdlib.h>
 #include "pso/system/vector.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/technique/TTecZonde.h"
 #include "pso/technique/TTecZondeEff.h"
 #include "pso/player/TObjPlayer.h"
@@ -13,7 +13,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 
 #include <stddef.h>
 #include "pso/ui/hud/TNowLoading.h"
@@ -23,14 +23,14 @@
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/system/BmlResource.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/WeaponSpecialEffectsTypes.h"
 #include "pso/player/WeaponSpecialEffects.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};

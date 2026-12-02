@@ -2,8 +2,8 @@
 #include "pso/object/TObjTailsTailsMove.h"
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/AngleLookup.h>
+#include "AngleUnits.h"
 
 
 const char *TObjTailsTailsMove_name = "TObjTailsTailsMove";

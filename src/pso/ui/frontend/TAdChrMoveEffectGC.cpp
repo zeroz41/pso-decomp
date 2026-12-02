@@ -5,14 +5,14 @@
 #include "pso/render/Draw2D.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const f32 chr_move_effect_pos_table[7][2] = {
     { 28.0f, 182.0f }, { 28.0f, 225.0f }, { 28.0f, 268.0f },

@@ -1,25 +1,25 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/photon/TPhotonYoulla.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "types.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/effect/photon/PhotonBlastSummon.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/MaterialAlphaCompare.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MaterialAlphaCompare.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 
 #pragma readonly_strings on
@@ -30,7 +30,7 @@ void *youlla_photon_blast_buffer_pair;
 
 
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 TObjMotionAction photon_blast_youlla_params[2] = {
     {MOTION_MODE_ONCE, 0, 7, 1.0f, 0},

@@ -1,7 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/system/BmlResourceLoad.h"
 #include "types.h"
 #include "pso/render/psoLoadTexture.h"
@@ -10,13 +10,13 @@
 #include "pso/object/jungle/TOGrassJungle.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 extern "C" {
 BmlResource *grass_jungle_bml_resource;

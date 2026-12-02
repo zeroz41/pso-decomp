@@ -22,7 +22,7 @@
 
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/chat/SymbolChatPayload.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 SymbolChatSpriteLayout symbol_chat_layout_sprite_records = {
     25, 1,

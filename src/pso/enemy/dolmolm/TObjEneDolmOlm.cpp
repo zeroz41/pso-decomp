@@ -9,10 +9,10 @@
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/enemy/dolmolm/TObjEneDolmOlm.h"
 #include "pso/render/reflection.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/IntLimits.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/DebugFont.h>
+#include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
@@ -24,9 +24,9 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 
 #include "pso/system/vector.h"
 #include "pso/enemy/recon/TObjEneRecon.h"
@@ -45,19 +45,19 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/effect/TAttackTrace.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/object/TObjControl.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/player/PlayerCommands.h"
@@ -71,7 +71,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern const f64 dolmolm_radians_to_angle[];
 

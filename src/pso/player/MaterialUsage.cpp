@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/player/MaterialUsage.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 MaterialUsage::try_add_item_count(s8 class_index, s32 index, u8 amount) {
     u8 total_materials_used;

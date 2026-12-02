@@ -5,24 +5,24 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/TEffStarLight2D.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/client_id.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/TextureState.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/TextureState.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

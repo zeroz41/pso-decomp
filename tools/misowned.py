@@ -1881,7 +1881,7 @@ def _misowned(rows: list[dict], bases: dict[str, set[str]], symbols_text: str,
             continue
         q = f"{cls}::{base}"
         if len(every.get(q, ())) > 1:   # overloads: judge the body in the function's own unit (kept for later lookups)
-            own = [r for r in every[q] if r["file"] == "src/" + unit]
+            own = [r for r in every[q] if r["file"] == "src/" + unit or r["file"].endswith("/src/" + unit)]
             if own:
                 body[q] = own[-1]
         r = body.get(q)

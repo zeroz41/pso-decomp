@@ -1,4 +1,4 @@
-#include "pso/math/FloatRound.h"
+#include <ginja/FloatRound.h>
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "types.h"
 #include "pso/ui/window/WindowScrollBar.h"
@@ -25,7 +25,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma push
 #pragma readonly_strings on

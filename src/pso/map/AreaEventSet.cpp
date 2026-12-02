@@ -23,7 +23,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/map/TSetEvtDestroy.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/system/GslArchive.h"
 #include "pso/system/TGStream.h"

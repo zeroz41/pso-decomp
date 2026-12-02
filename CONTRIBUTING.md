@@ -25,7 +25,7 @@ it: `orig/` and `build/` are ignored.
 ## Recovering a function
 
 1. Find the unit that owns its address in `config/GPOE8P/psov3/splits.txt`; its source file has the same path
-   under `src/`.
+   under `src/` (under `libs/<library>/src/` for the SDK, `middleware/<library>/src/` for the middleware).
 2. Write the function as a member of its class, using the class's header in `include/` and the declarations of what
    it calls. If the class has no header yet, add one: fields, the virtual functions in slot order, the methods.
 3. Open the repository in objdiff, select the unit and compare. objdiff rebuilds the unit when you save.
@@ -78,8 +78,8 @@ When your change makes a whole unit match, run `python tools/link_units.py scan 
 ## Source quality
 
 A byte match proves the code compiles to the original. It says nothing about whether the source reads as the
-program's own C++. `tools/source_quality.py` counts what is still decompiler output in `src/` and `include/` and
-compares your change with the commit it branched from on `master`:
+program's own C++. `tools/source_quality.py` counts what is still decompiler output in `src/`, `include/` and the
+middleware's `middleware/<library>/` and compares your change with the commit it branched from on `master`:
 
     python tools/source_quality.py                         # working tree against master
     python tools/source_quality.py --base master --head my-branch
@@ -133,7 +133,7 @@ elsewhere.
 | `address_unit` | units and headers named after an address: `TEnemy_80123456.cpp`, `TEnemy_80123456.h` (a header only when no unit has its name), a piece of code not yet in the unit that owns it | fold it into its unit, or name the unit from evidence |
 | `local_class`, `duplicate_class` | classes declared in a C++ source file, and classes declared in more than one file: stand-in views such as `struct EnemyView { u8 pad_0[0x30]; f32 speed; };` | one declaration per class, in its header; a view's fields belong in the class it views |
 | `duplicate_decl` | a free function's prototype in more than one header. The copy that stays is a public library header's, else the C library's, else the one in the header named after the defining unit, else the nearest in that unit's component | delete the other copies and include the header that keeps it. Including an SDK header can change a unit's object (`dolphin/os.h` and `dolphin/vi.h` bring the inline `sqrtf`'s statics into `.sdata2`); there keep the local prototype |
-| `misplaced_unit` | units filed in the wrong folder: a unit under `unk/`, a unit whose header is in another folder, a family's part (`TWidget_Timer.cpp`) away from its family's unit; `src/` and `include/` mirror each other | move the unit and its header to the folder of the system it belongs to |
+| `misplaced_unit` | units filed in the wrong folder: a unit under `unk/`, a unit whose header is in another folder, a family's part (`TWidget_Timer.cpp`) away from its family's unit; `src/` and `include/` mirror each other, as do `middleware/<library>/src/` and `middleware/<library>/include/<library>/` | move the unit and its header to the folder of the system it belongs to |
 | `misowned_member` | member functions that belong to another class, read from the bodies, `symbols.txt` and `splits.txt`: the body touches no field of its class or of the classes it derives from or that derive from it, and few of its callers are in that hierarchy, such as `TWidget::set_sound_volume(int)` writing only the sound driver's data. Not flagged: units named after the class or holding its name or vtable, small functions placed after their only callers, and bodies that pass `this` on or call the class's members | move the function to the class whose data it uses; make it static, or a free function, when it uses no `this` |
 | `retype_macro`, `inline_asm` | `#define` re-typings of globals, assembly in source | real declarations; see the assembly rule below |
 

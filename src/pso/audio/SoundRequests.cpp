@@ -19,7 +19,7 @@
 #include <dolphin/os/OSRtc.h>
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s8 sound_mode_value = 1;

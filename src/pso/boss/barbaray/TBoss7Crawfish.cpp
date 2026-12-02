@@ -3,9 +3,9 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include <dolphin/mtx.h>
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/system/vector.h"
 #include "types.h"
 #include <stddef.h>
@@ -14,10 +14,10 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PrsTextureLoad.h"
 #include <stdlib.h>
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/network/TLobby.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/dragon/TBoss1DragonColli.h"
@@ -30,7 +30,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/render/render_util.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/CollisionBodySet.h"
@@ -44,9 +44,9 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = {

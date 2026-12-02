@@ -7,29 +7,29 @@
 #include <dolphin/mtx.h>
 #include <stddef.h>
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/AreaSoundRemap.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
 
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TObjEneGyaranzo::run_miss_reaction() {  }
 void TObjEneGyaranzo::run_move_action() {  }

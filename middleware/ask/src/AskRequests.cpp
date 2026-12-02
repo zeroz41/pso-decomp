@@ -1,0 +1,703 @@
+#include "types.h"
+#include <ask/AskDicConvert.h>
+#include <string.h>
+#include <ask/AskRecords.h>
+#include <ask/AskText.h>
+#include <ask/AskWorkspace.h>
+#include <ask/AskRequests.h>
+#include <ask/AskShared.h>
+#include <stddef.h>
+#include <ask/AskDicFile.h>
+#include "ArrayCount.h"
+
+s32 ask_header_dirty;
+u8 *allowed_char_bitmap;
+s32 lbl_805D7828;
+s32 ask_initialized;
+s32 lbl_805D7830;
+s32 ask_state;
+s32 lbl_805D7838;
+s32 lbl_805D783C;
+s32 lbl_805D7840;
+s32 lbl_805D7844;
+s32 text_input_mode;
+extern u8 candidate_number_label[];
+
+// Handlers by request id (1..63); unassigned ids return -1.
+typedef s32 (*KeyBoardSoftHandler)(ImeRequestWord *args);
+static const KeyBoardSoftHandler keyboard_soft_dispatch_fn_table[63] = {
+    ask_request_unassigned, // 0x01
+    ask_request_unassigned, // 0x02
+    ask_request_unassigned, // 0x03
+    ask_request_unassigned, // 0x04
+    ask_request_unassigned, // 0x05
+    ask_request_unassigned, // 0x06
+    ask_request_unassigned, // 0x07
+    ask_request_unassigned, // 0x08
+    ask_request_unassigned, // 0x09
+    ask_request_unassigned, // 0x0A
+    ask_request_unassigned, // 0x0B
+    ask_request_unassigned, // 0x0C
+    ask_request_unassigned, // 0x0D
+    ask_request_unassigned, // 0x0E
+    convert_jis_to_sjis_string, // 0x0F
+    convert_jis_to_sjis_string, // 0x10
+    ask_request_unassigned, // 0x11
+    ask_request_unassigned, // 0x12
+    ask_request_convert, // 0x13
+    handle_list_scroll, // 0x14
+    handle_list_scroll, // 0x15
+    ask_request_turn_page, // 0x16
+    ask_request_turn_page, // 0x17
+    ask_request_convert_all, // 0x18
+    ask_request_select_candidate, // 0x19
+    ask_request_unassigned, // 0x1A
+    ask_request_unassigned, // 0x1B
+    ask_request_open_dictionary, // 0x1C
+    ask_request_close, // 0x1D
+    ask_request_edit_word, // 0x1E
+    ask_request_edit_word, // 0x1F
+    ask_request_open, // 0x20
+    ask_request_extend_segment, // 0x21
+    ask_request_shrink_segment, // 0x22
+    ask_request_prev_segment, // 0x23
+    ask_request_next_segment, // 0x24
+    ask_request_convert_as, // 0x25
+    ask_request_convert_as, // 0x26
+    ask_request_convert_as, // 0x27
+    ask_request_convert_as, // 0x28
+    ask_request_convert_as, // 0x29
+    ask_request_convert_as, // 0x2A
+    ask_request_convert_as, // 0x2B
+    ask_request_convert_as, // 0x2C
+    ask_request_unassigned, // 0x2D
+    ask_request_unassigned, // 0x2E
+    ask_request_unassigned, // 0x2F
+    ask_request_unassigned, // 0x30
+    ask_request_unassigned, // 0x31
+    ask_request_unassigned, // 0x32
+    ask_request_unassigned, // 0x33
+    ask_request_unassigned, // 0x34
+    ask_request_unassigned, // 0x35
+    ask_request_unassigned, // 0x36
+    ask_request_unassigned, // 0x37
+    ask_request_unassigned, // 0x38
+    ask_request_unassigned, // 0x39
+    ask_request_unassigned, // 0x3A
+    ask_request_unassigned, // 0x3B
+    ask_request_unassigned, // 0x3C
+    ask_request_unassigned, // 0x3D
+    ask_request_unassigned, // 0x3E
+    ask_request_unassigned, // 0x3F
+};
+
+// Request kind (1..30) to ASK text code.
+static const u8 ask_code_remap_table[30] = {
+    0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A,
+    0x0C, 0x0D, 0x0E, 0x13, 0x14, 0x16, 0x18, 0x28, 0x1B, 0x1C,
+    0x1A, 0x1D, 0x1E, 0x1F, 0x1F, 0x32, 0x20, 0x21, 0x22, 0x26,
+};
+
+s32 ask_request_unassigned(ImeRequestWord *) {
+    return -1;
+}
+
+s32 ask_request_convert_as(ImeRequestWord *args) {
+    char *segment;
+    char *rest;
+    s32 k;
+    if (ask_state != 3) {
+        return -1;
+    }
+    segment = args[0].text;
+    rest = args[1].text;
+    switch (args[-1].value) {
+    case 37:
+        k = 2;
+        break;
+    case 38:
+        k = 1;
+        break;
+    case 39:
+        k = 3;
+        break;
+    case 40:
+        k = 4;
+        break;
+    }
+    rebuild_current_slot_text_chain(k);
+    if (ask_slot_chain_table[ask_text_cursor_pos].chain == NULL) {
+        return -1;
+    }
+    seek_ask_text_page(0, 1);
+    strcpy(segment, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    strcpy(rest, (const char *)get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len)));
+    return 0;
+}
+
+s32 ask_request_next_segment(ImeRequestWord *args) {
+    char *segment;
+    char *rest;
+
+    if (ask_state != 3) {
+        return -1;
+    }
+    segment = args[0].text;
+    rest = args[1].text;
+    if ((s32) (ask_text_cursor_pos + ask_text_entry_len) >= (s32) ask_text_end) {
+        return 0;
+    }
+    free_slot_node_chain(ask_text_cursor_pos, 0);
+    ask_text_cursor_pos += ask_text_entry_len;
+    ask_text_entry_len = get_slot_entry_length(ask_text_cursor_pos);
+    seek_ask_text_page(0, 1);
+    strcpy(segment, (const char *)(get_entry_text(ask_text_cursor_pos, ask_text_entry_len)));
+    strcpy(rest, (const char *)(get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len))));
+    return count_ask_text_entries(ask_slot_chain_table[ask_text_cursor_pos].chain);
+}
+s32 ask_request_prev_segment(ImeRequestWord *args) {
+    char *segment;
+    char *rest;
+    s32 i;
+    s32 n;
+
+    if (ask_state != 3) {
+        return -1;
+    }
+    segment = args[0].text;
+    rest = args[1].text;
+    if (ask_text_cursor_pos == 0) {
+        return 0;
+    }
+    free_slot_node_chain(ask_text_cursor_pos, 0);
+    for (i = 0; i < ask_text_cursor_pos; i += n) {
+        n = get_slot_entry_length(i);
+        if (i + n >= ask_text_cursor_pos) {
+            break;
+        }
+    }
+    ask_text_cursor_pos = i;
+    ask_text_entry_len = n;
+    seek_ask_text_page(0, 1);
+    strcpy(segment, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    strcpy(rest, (const char *)get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len)));
+    return count_ask_text_entries(ask_slot_chain_table[ask_text_cursor_pos].chain);
+}
+s32 ask_request_shrink_segment(ImeRequestWord *args) {
+    char *segment;
+    char *rest;
+
+    if (ask_state != 3) {
+        return -1;
+    }
+    segment = args[0].text;
+    rest = args[1].text;
+    if ((s32) ask_text_entry_len <= 1) {
+        return 0;
+    }
+    latch_slot_value(ask_text_cursor_pos);
+    reset_slot_range(ask_text_cursor_pos, ask_text_end, 1);
+    ask_text_entry_len -= 1;
+    convert_input_range(ask_text_cursor_pos, ask_text_end, 1, ask_text_entry_len);
+    seek_ask_text_page(0, 1);
+    strcpy(segment, (const char *)(get_entry_text(ask_text_cursor_pos, ask_text_entry_len)));
+    strcpy(rest, (const char *)(get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len))));
+    return count_ask_text_entries(ask_slot_chain_table[ask_text_cursor_pos].chain);
+}
+s32 ask_request_extend_segment(ImeRequestWord *args) {
+    char *segment;
+    char *rest;
+
+    if (ask_state != 3) {
+        return -1;
+    }
+    segment = args[0].text;
+    rest = args[1].text;
+    if ((s32) (ask_text_cursor_pos + ask_text_entry_len) >= (s32) ask_text_end) {
+        return 0;
+    }
+    latch_slot_value(ask_text_cursor_pos);
+    reset_slot_range(ask_text_cursor_pos, ask_text_end, 1);
+    ask_text_entry_len += 1;
+    convert_input_range(ask_text_cursor_pos, ask_text_end, 1, ask_text_entry_len);
+    seek_ask_text_page(0, 1);
+    strcpy(segment, (const char *)(get_entry_text(ask_text_cursor_pos, ask_text_entry_len)));
+    strcpy(rest, (const char *)(get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len))));
+    return count_ask_text_entries(ask_slot_chain_table[ask_text_cursor_pos].chain);
+}
+
+s32 ask_request_open(ImeRequestWord *args) {
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(name_entry_name_buffer); i++) {
+        name_entry_name_buffer[i] = 0;
+        name_entry_text_buffer[i] = 0;
+    }
+    {
+        const char *src = args[0].text;
+        strcpy(ask_convert_string.value, src);
+    }
+    ask_state = 0;
+    lbl_805D7830 = 0;
+    ask_initialized = 1;
+    lbl_805D7828 = 0;
+    allowed_char_bitmap = ask_header_buffer + 0x4E;
+    ask_file_handle = -1;
+    ask_header_dirty = 0;
+    ask_learning_enabled = 0;
+    number_format_mode = 0;
+    ask_dictionary_open_mode = 0x8002;
+    ask_convert_mode = 0;
+    lbl_805D7884 = 1;
+    ask_tokens_only = 0;
+    japanese_punctuation_enabled = 1;
+    lbl_805D78E0 = 0x4000;
+    text_input_mode = 0;
+    ask_match_length_limit = 36;
+    strcpy((char *)candidate_number_label, (const char *)"  1.");
+    strcpy((char *)ask_display_prefix.text, (const char *)"  \x8E\x63      "); // "  残      " (remaining)
+    ask_learning_active = 0;
+    lbl_805D7844 = 0;
+    lbl_805D7840 = 0;
+    lbl_805D783C = 0;
+    lbl_805D7838 = 0;
+    ask_free_list_ready_flag = 1;
+    return 0;
+}
+
+s32 ask_request_edit_word(ImeRequestWord *args) {
+  s32 kind;
+  u8 *text;
+  s32 code;
+  u8 *src;
+  int index_base;
+  u16 ch;
+  u8 *dst;
+  s32 n;
+  s32 idx;
+  s32 mode;
+  u8 r;
+  s32 ret;
+  AskRequest req;
+  if ((text_input_mode >= 2) || (ask_state >= 2))
+  {
+    return 4;
+  }
+  mode = args[0].value;
+  kind = args[-1].value;
+  if ((mode != 1) && (mode != 0))
+  {
+    return 1;
+  }
+  index_base = 1;
+  idx = args[3].value;
+  src = args[1].bytes;
+  text = args[2].bytes;
+  if (((idx - 1) < 0) || ((idx - 1) >= 30))
+  {
+    code = -1;
+  }
+  else
+  {
+    code = (idx - index_base)[ask_code_remap_table];
+  }
+  if (code < 0)
+  {
+    return 2;
+  }
+  dst = ask_request_text_buffer;
+  n = 0;
+  while ((*src) != 0)
+  {
+    ch = (src[0] << 8) | src[1];
+    if (!is_sjis_double_byte(ch))
+    {
+      return 3;
+    }
+    ch = sjis_to_jis(ch);
+    r = jis_to_single_byte(ch);
+    if (r == 0)
+    {
+      return 3;
+    }
+    *(dst++) = r;
+    n++;
+    src += 2;
+  }
+  *dst = 0;
+  req.name = (char *)ask_request_text_buffer;
+  req.len = (s16) n;
+  req.pad6 = 0;
+  req.x7 = code;
+  req.x8 = 0;
+  req.text = text;
+  if (kind == 30)
+  {
+    if (register_name_entry(&req) == 3)
+    {
+      return 0;
+    }
+  }
+  else
+    if (kind == 31)
+  {
+    ret = delete_name_entry(&req);
+    if (ret == 3)
+    {
+      return 0;
+    }
+    if (ret == 0)
+    {
+      return -1;
+    }
+  }
+  return 4;
+}
+
+s32 ask_request_close(ImeRequestWord *) {
+    if (ask_initialized == 0) {
+        return -1;
+    }
+    init_buffer_pointers();
+    save_and_close_ask_dictionary();
+    ask_state = 0;
+    return 0;
+}
+s32 ask_request_open_dictionary(ImeRequestWord *) {
+    if (ask_initialized == 0) {
+        return -1;
+    }
+    if (open_ask_dictionary(reinterpret_cast<s8 *>(ask_convert_string.value)) == -7) {
+        return 1;
+    }
+    reset_text_input_state(0);
+    ask_state = 1;
+    return 0;
+}
+s32 ask_request_select_candidate(ImeRequestWord *args) {
+    s32 n;
+    char *b;
+    char *c;
+    s16 *d;
+    char *a;
+    s32 ret;
+
+    if (ask_state != 3) {
+        return -1;
+    }
+    n = args[0].value;
+    if (n <= 0 || n > ask_page_node_count) {
+        return 0;
+    }
+    b = args[1].text;
+    a = args[2].text;
+    c = args[3].text;
+    d = args[4].count;
+    ask_page_node_index = n - 1;
+    strcpy(b, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    free_slot_node_chain(ask_text_cursor_pos, 1);
+    ret = sum_entry_sizes(ask_text_cursor_pos, ask_text_entry_len);
+    ask_text_cursor_pos += ask_text_entry_len;
+    if (ask_text_cursor_pos >= ask_text_end) {
+        *a = 0;
+        *c = 0;
+        *d = 0;
+        return ret;
+    }
+    ask_text_entry_len = get_slot_entry_length(ask_text_cursor_pos);
+    seek_ask_text_page(0, 1);
+    strcpy(a, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    strcpy(c, (const char *)get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len)));
+    *d = (s16)count_ask_text_entries(ask_slot_chain_table[ask_text_cursor_pos].chain);
+    return ret;
+}
+s32 ask_request_convert_all(ImeRequestWord *args) {
+    char *out;
+    if (ask_state != 3) {
+        return -1;
+    }
+    out = args[0].text;
+    process_entry_text_range(0, ask_text_end);
+    strcpy(out, (const char *)convert_all_entry_text());
+    init_buffer_pointers();
+    ask_state = 1;
+    return 0;
+}
+s32 ask_request_turn_page(ImeRequestWord *args) {
+    s32 err;
+    char *a;
+    char *b;
+    err = 0;
+    if (ask_state != 3) {
+        return 0;
+    }
+    a = args[0].text;
+    b = args[1].text;
+    switch (args[-1].value) {
+    case 22:
+        if (ask_text_prev_page(0, 0) == 0) {
+            err = 1;
+        }
+        break;
+    case 23:
+        if (ask_text_next_page(0, 0) == 0) {
+            err = 1;
+        }
+        break;
+    }
+    strcpy(a, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    strcpy(b, (const char *)get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len)));
+    if (err != 0) {
+        return 0;
+    }
+    return ask_page_node_count;
+}
+s32 handle_list_scroll(ImeRequestWord *args) {
+    char *b;
+    char *a;
+    s32 n;
+    u8 unused[8];
+    if (ask_state != 3) {
+        return 0;
+    }
+    a = args[0].text;
+    b = args[1].text;
+    switch (args[-1].value) {
+    case 20:
+        if (ask_page_node_index > 0) {
+            ask_page_node_index--;
+        } else if (ask_text_prev_page(0, 0) == 0) {
+            seek_ask_text_page(0, 1);
+            n = ask_page_node_count;
+            while (ask_text_next_page(0, 0) != 0) {
+                n += ask_page_node_count;
+            }
+            seek_ask_text_page(n - 1, 1);
+        } else {
+            ask_page_node_index = ask_page_node_count - 1;
+        }
+        break;
+    case 21:
+        if (ask_page_node_index < ask_page_node_count - 1) {
+            ask_page_node_index++;
+        } else if (ask_text_next_page(0, 0) == 0) {
+            seek_ask_text_page(0, 1);
+        }
+        break;
+    }
+    strcpy(a, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    strcpy(b, (const char *)get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len)));
+    return ask_page_node_index + 1;
+}
+s32 ask_request_convert(ImeRequestWord *args) {
+    const u8 *input;
+    char *a;
+    char *b;
+    if (ask_state == 0) {
+        return -1;
+    }
+    input = args[0].bytes;
+    a = args[1].text;
+    b = args[2].text;
+    if (input != NULL) {
+        if (ask_state >= 2) {
+            init_buffer_pointers();
+        }
+        if (set_input_text(input) < 0) {
+            return -1;
+        }
+    }
+    if (ask_text_end <= 0) {
+        *a = 0;
+        *b = 0;
+        return 0;
+    }
+    convert_input_range(0, ask_text_end, 0, -1);
+    ask_text_cursor_pos = 0;
+    ask_text_entry_len = get_slot_entry_length(0);
+    seek_ask_text_page(0, 1);
+    strcpy(a, (const char *)get_entry_text(ask_text_cursor_pos, ask_text_entry_len));
+    strcpy(b, (const char *)get_entry_text((ask_text_cursor_pos + ask_text_entry_len), ((ask_text_end - ask_text_cursor_pos) - ask_text_entry_len)));
+    ask_state = 3;
+    return count_ask_text_entries(ask_slot_chain_table[0].chain);
+}
+s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
+    u16 buf[4];
+    s32 cnt;
+    u8 *src;
+    u8 *dst;
+    u16 flag;
+    u16 *p;
+    s32 n;
+    s32 r;
+    u16 *q;
+    u16 c;
+    src = args[0].bytes;
+    dst = args[1].bytes;
+    if (args[-1].value == 0xF) {
+        flag = 0x4100;
+    } else {
+        flag = 0x4000;
+    }
+    p = ask_text_buffer.words;
+    n = 0;
+    while (*src != 0 && p < ask_text_buffer.words + 512) {
+        *p++ = *src++ | flag;
+        n++;
+    }
+    p = ask_text_buffer.words;
+    while (n > 0) {
+        r = convert_romaji_to_kana(p, n, buf, &cnt);
+        if (r <= 0) {
+            if (r != -1) {
+                return (p - ask_text_buffer.words) + 1;
+            }
+            r = 1;
+        }
+        p += r;
+        n -= r;
+        q = buf;
+        while (cnt-- != 0) {
+            c = jis_to_sjis(*q++);
+            if (c == 0x82F2) {
+                c = 0x8394;
+            }
+            dst[0] = c >> 8;
+            dst[1] = c;
+            dst += 2;
+        }
+    }
+    *dst = 0;
+    return 0;
+}
+
+u8 name_entry_text_buffer[80];
+u8 name_entry_name_buffer[80];
+u8 learned_name_text_buffer[80];
+u8 ask_request_text_buffer[80];
+AskConvertString ask_convert_string;
+
+s32 ime_dispatch_request(ImeRequest *request) {
+    s32 i = request->id.value;
+    ImeRequestWord *args = (ImeRequestWord *)(request + 1);
+    if (i <= 0 || (u32)i > 63) {
+        return -1;
+    }
+    return keyboard_soft_dispatch_fn_table[i - 1](args);
+}
+
+s32 ime_request_convert_to_fullwidth(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x28;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_convert_to_halfwidth_kana(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x27;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_convert_to_hiragana(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x26;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_convert_to_katakana(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x25;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_next_segment(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x24;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_prev_segment(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x23;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_shrink_segment(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x22;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_extend_segment(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x21;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_open(const char *a, const char *b) {
+    ImeOpenRequest req;
+    req.id.value = 0x20;
+    req.a = a;
+    req.b = b;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_open_dictionary() {
+    ImeRequest req;
+    req.id.value = 0x1C;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_next_candidate(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x15;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_prev_candidate(char *text, char *rest) {
+    ImeTextRequest req;
+    req.id.value = 0x14;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+
+s32 ime_request_convert(const u8 *reading, char *text, char *rest) {
+    ImeConvertRequest req;
+    req.id.value = 0x13;
+    req.reading = reading;
+    req.text = text;
+    req.rest = rest;
+    return ime_dispatch_request(&req);
+}
+s32 ime_request_romaji_to_hiragana(const char *romaji, char *kana) {
+    ImeRomajiRequest req;
+    req.id.value = 0x10;
+    req.romaji = romaji;
+    req.kana = kana;
+    return ime_dispatch_request(&req);
+}
+s32 ime_request_romaji_to_katakana(const char *romaji, char *kana) {
+    ImeRomajiRequest req;
+    req.id.value = 0xf;
+    req.romaji = romaji;
+    req.kana = kana;
+    return ime_dispatch_request(&req);
+}

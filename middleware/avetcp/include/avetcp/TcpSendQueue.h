@@ -1,0 +1,18 @@
+#ifndef AVETCP_TCPSENDQUEUE_H
+#define AVETCP_TCPSENDQUEUE_H
+
+#include <avetcp/BufferRef.h>
+
+typedef void (*TcpCompletion)(s16 status, s16 handle);
+typedef void (*TcpSendCallback)(s16 status, s16 handle, u8 *data);
+
+/* Entry in the TCP send ring while it holds queued user buffers. */
+typedef struct TcpSendRequest {
+    NetBufferRef buffer;
+    s16 length;
+    s16 offset;
+    TcpSendCallback callback;
+} TcpSendRequest;
+LAYOUT_ASSERT(TcpSendRequest_size_check, sizeof(TcpSendRequest) == 0x10);
+
+#endif

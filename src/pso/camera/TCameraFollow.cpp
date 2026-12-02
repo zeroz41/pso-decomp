@@ -10,19 +10,19 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/map/FloorArea.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/network/client_id.h"
 #include "pso/render/render_util.h"
 #include "pso/system/ControllerInputState.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // Eye offsets behind the actor that init_pose and reset_to_actor turn by its facing.
@@ -36,14 +36,14 @@ __declspec(section ".rodata") Vec follow_camera_reset_eye_offset = { 0.0f, 0.0f,
 
 #include <stddef.h>
 #include "pso/ui/window/TWindowCtrl.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
 #include "pso/ui/window/TWindowKeyBoardHard.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/render/Draw2D.h"
 #include "pso/ui/hud/TLockOnCursor.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 u8 camera_override_flags;
 

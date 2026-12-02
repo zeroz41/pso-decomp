@@ -7,19 +7,19 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/TBGLightningCtrl.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/render/render_util.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/render/TextureState.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/TextureState.h>
+#include <ginja/ParticleStrip.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TBGLightning::class_name = "TBGLightning";
 const char *TBGLightningCtrl::class_name = "TBGLightningCtrl";

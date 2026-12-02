@@ -59,7 +59,7 @@
 #include "pso/network/TProtocol.h"
 #include "pso/map/TSetManager.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/prs.h"
@@ -67,7 +67,7 @@
 #include "pso/system/TColorOverlayFade.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/object/switch/TSwitch.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/quest/QuestOpcodeTables.h"
 #include "types.h"
@@ -121,7 +121,7 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/ui/Language.h"
-#include "pso/system/MemoryMove.h"
+#include <ginja/MemoryMove.h>
 #include "pso/player/TPlyPhotonChair.h"
 #include "pso/player/TPlyItem.h"
 #include "pso/item/TItemList.h"
@@ -163,9 +163,9 @@
 #include "pso/map/MapSetData.h"
 #include "pso/object/door/TODoorBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01, 0x52802, 0x53703, 0x53704, 0x53705,

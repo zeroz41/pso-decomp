@@ -208,7 +208,7 @@
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/map/Episode.h"
 #include "pso/item/Meseta.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // ---- TLobby_80104374.cpp
 

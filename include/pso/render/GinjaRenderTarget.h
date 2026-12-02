@@ -1,7 +1,7 @@
 #ifndef PSO_RENDER_GINJARENDERTARGET_H
 #define PSO_RENDER_GINJARENDERTARGET_H
 
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include <stddef.h>
 
 struct GinjaRenderTarget {

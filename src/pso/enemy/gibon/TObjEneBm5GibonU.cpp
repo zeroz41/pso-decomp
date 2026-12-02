@@ -1,4 +1,4 @@
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -10,7 +10,7 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -20,8 +20,8 @@ struct NJS_OBJECT;
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/player/PlayerAttackParams.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "types.h"
@@ -36,9 +36,9 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/gibon/TObjEneBm5GibonU.h"
 #include "pso/enemy/gyaranzo/TObjEneGyaranzo.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/technique/TTecZondeEff.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -52,19 +52,19 @@ struct NJS_OBJECT;
 #include "pso/technique/TTecGiBarta.h"
 #include "pso/technique/TTecGiZonde.h"
 #include "pso/technique/TTecMegid.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/enemy/TObjEnemyColorFade.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/player/TPlyDispData.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/render/BlobShadow.h"
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/map/CsnQuery.h"
@@ -72,7 +72,7 @@ struct NJS_OBJECT;
 #include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"

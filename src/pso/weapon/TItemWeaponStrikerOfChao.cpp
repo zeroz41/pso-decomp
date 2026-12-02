@@ -1,17 +1,17 @@
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include "types.h"
 #include "pso/item/TItem.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/weapon/TItemWeaponStrikerOfChao.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponStrikerOfChao::draw_held_model() {
     Vec pos;

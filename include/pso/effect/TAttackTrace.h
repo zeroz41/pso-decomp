@@ -3,7 +3,7 @@
 
 #include <dolphin/mtx.h>
 #include "pso/system/task/TObject.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include "types.h"
 
 class TAttackTrace : public TObject {

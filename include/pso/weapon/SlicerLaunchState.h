@@ -3,7 +3,7 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 struct QuestObjectEntry;

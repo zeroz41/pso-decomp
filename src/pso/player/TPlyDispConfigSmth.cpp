@@ -22,7 +22,7 @@
 #include "pso/ui/hud/LockOnPaletteOverride.h"
 #include "pso/item/TItemIdCounters.h"
 #include "pso/system/GameModeQueries.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled) {
     return find_action_slot(player, type, enabled, get_bank());

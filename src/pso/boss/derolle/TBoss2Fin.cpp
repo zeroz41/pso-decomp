@@ -3,21 +3,21 @@
 #include "pso/system/vector.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/TObjEZRopeBase.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "types.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/InverseTrig.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TBoss2Fin::name = "TBoss2Fin";
 // The pull run_task() hands to the rope update every frame.

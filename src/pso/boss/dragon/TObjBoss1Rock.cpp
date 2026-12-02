@@ -3,14 +3,14 @@
 
 #include "types.h"
 #include <stdlib.h>
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/BmlResource.h"
 

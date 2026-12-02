@@ -16,7 +16,7 @@
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/network/TLobby.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 inline void TProtocol::operator delete(void *ptr) {
     obj_heap->heap_free(ptr);

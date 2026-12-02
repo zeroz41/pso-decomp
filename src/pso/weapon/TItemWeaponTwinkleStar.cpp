@@ -1,10 +1,10 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponTwinkleStar.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponTwinkleStar::transform_model_node() {
     switch (get_model_node_counter()) {

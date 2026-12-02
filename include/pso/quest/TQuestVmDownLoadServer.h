@@ -8,14 +8,6 @@
 class TMCFormatSequence;
 class TRecvDownload;
 class TRecvDownloadHead;
-struct QuestDownloadQueryResult;
-struct QuestSymbolLookupResult;
-struct QuestDownloadItemNode;
-struct QuestDownloadMatchToken;
-struct QuestDownloadTextNode;
-struct QuestDownloadTextRecord;
-struct QuestNameLookupResult;
-struct QuestDownloadRequest;
 
 class TWindowBase;
 class TQuestVmDownLoadServer : public TObject, public TMessageWindowController {

@@ -3,7 +3,7 @@
 #include "pso/render/Draw2D.h"
 #include "pso/render/TDLGraph.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
@@ -11,7 +11,7 @@
 #include "pso/ui/MenuText.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TDLGraph::class_name = "TDLGraph";
 TDLGraph *TDLGraph::graph_object;

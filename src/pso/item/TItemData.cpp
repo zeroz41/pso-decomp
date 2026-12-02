@@ -44,7 +44,7 @@
 #include "pso/system/TLanguage.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

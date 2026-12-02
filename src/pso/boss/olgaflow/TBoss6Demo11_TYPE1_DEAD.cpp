@@ -5,18 +5,18 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/PadRumble.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/olgaflow/TBoss6Demo11_TYPE1_DEAD.h"
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 
 // One node of the list ModelNodePositionCapture::create reads (node -1 ends it).
 

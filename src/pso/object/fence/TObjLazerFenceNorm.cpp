@@ -3,14 +3,14 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "types.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/door/TObjDoorJung.h"
 #include "pso/object/fence/TObjLazerFenceExtra.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/fence/TObjLazerFenceNorm.h"
@@ -20,11 +20,11 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/object/switch/TSwitch.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct NJS_MOTION;
 

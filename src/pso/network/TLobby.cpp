@@ -42,7 +42,7 @@
 #include "pso/network/LegacyEnemyKill.h"
 #include "pso/ui/city/TCheckRoomSequence.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/ui/keyboard/KeyboardKeyState.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -110,7 +110,7 @@
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "pso/network/TLobbyHelperDecls.h"
 
 

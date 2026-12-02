@@ -19,8 +19,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "libc/ctype.h"
 #include "pso/network/LobbyName.h"
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

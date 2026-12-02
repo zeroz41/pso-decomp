@@ -4,9 +4,9 @@
 #include "pso/weapon/TItemWeaponHildebearsCane.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/technique/TTecFoie.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponHildebearsCane::emit_marker_effects() {
     Vec pos;

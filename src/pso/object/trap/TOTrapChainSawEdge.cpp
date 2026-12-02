@@ -15,7 +15,7 @@
 #include "pso/system/task/TObject.h"
 
 #include "pso/object/trap/TOTrapChainSawEdge.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 
 #include "pso/player/TObjPlayer.h"
 
@@ -28,16 +28,16 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 
 #include "pso/map/FloorArea.h"
 
 #include "pso/player/PlayerCommands.h"
 
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 
 #include "pso/object/base/TObjMapObject.h"
@@ -52,14 +52,14 @@
 
 #include "pso/npc/TObjNpcEnemy.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/network/client_id.h"
 #include "pso/object/switch/TSwitch.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

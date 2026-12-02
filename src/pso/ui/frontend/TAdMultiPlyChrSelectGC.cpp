@@ -41,7 +41,7 @@
 #include "pso/ui/frontend/TAdChrSelBSlotGC.h"
 #include "pso/ui/frontend/TAdChrSelPlayerGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TAdSinglePlyChrSelectGC::check_slot_flags(s32 slot, u32 mask) {
     u32 flags;

@@ -1,10 +1,10 @@
 #include "pso/network/protocol/GameplaySoundPacket.h"
-#include "pso/audio/AdxTalk.h"
+#include <cri/adx/AdxTalk.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
 #include "types.h"
-#include "pso/audio/AdxManager.h"
+#include <cri/adx/AdxManager.h>
 #include "pso/audio/SoundPlayback.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/network/TLobby.h"

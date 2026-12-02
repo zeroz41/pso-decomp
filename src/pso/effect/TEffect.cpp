@@ -6,7 +6,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static const EffectTextureFile effect_texture_file = {&shared_effect_texture_list, "effect_nt.gvm"};
 const char *TEffect::class_name = "TEffect";

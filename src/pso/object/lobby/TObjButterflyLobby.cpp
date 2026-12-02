@@ -1,28 +1,28 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/BmlResource.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "types.h"
 #include "pso/object/lobby/TObjButterflyLobby.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
 
 const char *bm_butterfly_lobby_model_names[3] = {"lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL};
 const char *bm_butterfly_lobby_motion_names[2] = {"lobby_chou00_bule.njm", NULL};

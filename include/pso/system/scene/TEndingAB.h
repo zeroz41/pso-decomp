@@ -3,7 +3,7 @@
 
 #include "pso/system/task/TObject.h"
 #include <stddef.h>
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 
 // Same eight-float rectangle consumed by draw_textured_quad_at_depth.
 struct EndingWallQuad {

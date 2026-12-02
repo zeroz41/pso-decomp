@@ -3,10 +3,10 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 s32 CameraDistanceFade::update_visibility(const Vec *pos) {

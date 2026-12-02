@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include <string.h>
 #include "pso/effect/item/TItemEffectWeapon.h"
 #include "pso/render/render_util.h"
@@ -10,10 +10,10 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/item/TItemMenuCtrl.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 
 
 #pragma readonly_strings on

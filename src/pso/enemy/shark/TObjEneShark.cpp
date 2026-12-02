@@ -11,7 +11,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/TAttackTrace.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "types.h"
 #include "pso/enemy/BattleParameters.h"
@@ -24,18 +24,18 @@
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/shark/TObjEneShark.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/DebugFont.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/TextureState.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/network/TLobby.h"
@@ -47,8 +47,8 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 extern player_stats **shark_resource_node;
 extern AttackParams **shark_resource_buf;

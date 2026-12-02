@@ -15,7 +15,7 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "pso/quest/challenge/ChallengeCommands.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // 6x7C client_id asking every client to send its challenge records.
 enum challenge_records_request { CHALLENGE_RECORDS_REQUEST_ALL = 0xFFFF };

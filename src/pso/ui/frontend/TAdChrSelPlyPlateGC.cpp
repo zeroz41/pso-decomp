@@ -1,13 +1,13 @@
 #include "pso/system/SoundEffect.h"
 #include "types.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/ui/frontend/MultiChrSelectSlot.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/TAdPlyPltAnimCtrlGC.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "pso/ui/frontend/TAdSelectCurGC.h"
@@ -15,7 +15,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern s32 multi_ply_chr_select_slot_table[][5];

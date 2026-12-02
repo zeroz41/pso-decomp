@@ -2,7 +2,7 @@
 #define PSO_RENDER_CAMERACAPTURE_H
 
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/render/GinjaRenderTarget.h"
 
 struct Vec;

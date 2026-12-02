@@ -7,29 +7,29 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/AngleLookup.h>
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/render_util.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern "C" {
 

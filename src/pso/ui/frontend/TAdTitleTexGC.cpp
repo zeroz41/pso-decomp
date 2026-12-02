@@ -1,11 +1,11 @@
 #include "pso/ui/frontend/TAdTitleTexGC.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/MenuText.h"
 #include "pso/object/warp/TObjWarpString.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/NinjaTypes.h"
@@ -14,7 +14,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/Language.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Built with -inline off,deferred: .text comes out last function first, so the functions are written
 // in reverse address order; the data below stays in source order.

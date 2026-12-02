@@ -1,12 +1,12 @@
 #include "types.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/galgryphon/TObjBoss5FloorStone.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/scene/TScene.h"
-#include "pso/render/TextureState.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/TextureState.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/ShadowedObjectDraw.h"
 

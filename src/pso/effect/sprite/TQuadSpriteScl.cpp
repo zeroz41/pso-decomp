@@ -1,16 +1,16 @@
 #include "types.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/GinjaView.h>
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/effect/sprite/TQuadSpriteScl.h"
 #include "pso/system/vector.h"
 #include "pso/effect/sprite/TQuadSprite.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/MatrixStack.h>
 
 #pragma push
 #pragma fp_contract on

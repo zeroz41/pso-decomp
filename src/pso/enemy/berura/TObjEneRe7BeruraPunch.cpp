@@ -1,23 +1,23 @@
 #include "types.h"
 #include "pso/enemy/berura/TObjEneRe7BeruraPunch.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/map/CsnQuery.h"
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

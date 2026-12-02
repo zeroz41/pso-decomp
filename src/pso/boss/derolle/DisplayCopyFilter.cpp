@@ -4,7 +4,7 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "pso/boss/derolle/DisplayCopyFilter.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 
 
 s32 display_copy_filter_enabled = 1;

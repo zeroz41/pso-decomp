@@ -5,12 +5,12 @@
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/TextureState.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/task/TObject.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/ScreenQuadDraw.h>
+#include "ArrayCount.h"
 
 extern f32 TAdRayGC_ray_quad_table[4][8];
 NJS_TEXLIST *TAdRayGC::ray_texture_list;

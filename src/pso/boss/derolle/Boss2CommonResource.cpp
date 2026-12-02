@@ -6,7 +6,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
 
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *bm_obj_boss2_common_model_names[] = {
     "fe_boss02iwa1.gj",

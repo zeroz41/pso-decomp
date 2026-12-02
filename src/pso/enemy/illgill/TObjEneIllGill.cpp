@@ -3,7 +3,7 @@
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "types.h"
 #include "pso/system/AreaSound.h"
@@ -14,15 +14,15 @@
 #include "pso/enemy/illgill/TObjIllGillKage.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/illgill/TObjEneIllGill.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/network/TLobby.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -34,13 +34,13 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
@@ -51,15 +51,15 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/network/TProtocol.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 extern "C" {
 BmlResource * illGillResource;
 player_stats *ill_gill_boss_registration_id;

@@ -1,6 +1,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/frontend/TAdMultiOkGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/render/render_util.h"
 #include "pso/system/ControllerInput.h"
@@ -12,9 +12,9 @@ __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { mul
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 NJS_TEXLIST *multi_confirm_texture_list;
 
 const char *TAdMultiOkGC::name = "TAdMultiOkGC";

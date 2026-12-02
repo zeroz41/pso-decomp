@@ -5,7 +5,7 @@
 #include "pso/weapon/TItemWeaponDagger.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 
 void TItemWeaponDagger::transform_model_node() {
     if (get_item_index() == 5) {

@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "pso/weapon/TItemWeaponPartisanOfLightning.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 
 void TItemWeaponPartisanOfLightning::transform_model_node() {

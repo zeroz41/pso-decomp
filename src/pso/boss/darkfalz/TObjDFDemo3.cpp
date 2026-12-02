@@ -8,9 +8,9 @@
 #include "pso/camera/CameraHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/system/vector.h"
 #include "pso/boss/darkfalz/TObjDFDemo3.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
@@ -19,18 +19,18 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TObjDFDemo5.h"
 
 #pragma readonly_strings on
 
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include "AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
 extern "C" {

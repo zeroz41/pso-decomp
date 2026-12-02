@@ -1,7 +1,7 @@
 #ifndef PSO_RENDER_RGBACOLOR_H
 #define PSO_RENDER_RGBACOLOR_H
 #include "types.h"
-#include "pso/system/ByteOrder.h"
+#include "ByteOrder.h"
 
 // The bytes of an RGBA colour word as GX takes it, red in the top byte and alpha in the bottom one. In memory they
 // are r, g, b, a on a big-endian CPU and a, b, g, r on a little-endian one.

@@ -9,7 +9,7 @@
 #include "pso/system/vector.h"
 #include "pso/render/render_util.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/flower/TObjEneRe2Flower.h"

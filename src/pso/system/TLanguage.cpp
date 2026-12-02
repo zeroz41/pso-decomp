@@ -1,5 +1,5 @@
 #include "pso/system/memory.h"
-#include "pso/render/GinjaTextureHeader.h"
+#include <ginja/GinjaTextureHeader.h>
 #include "types.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/TLanguage.h"
@@ -8,7 +8,7 @@
 #include "pso/ui/Language.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/BmlResource.h"
 

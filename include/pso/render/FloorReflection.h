@@ -3,7 +3,7 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 #include "pso/system/task/TObject.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 
 struct GinjaRenderTarget;
 class TEffIndirectSampler;

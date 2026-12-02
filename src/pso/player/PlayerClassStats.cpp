@@ -1,5 +1,5 @@
 #include "pso/player/PlayerClassStats.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3] = {
     { 2.0f, 1.0f },

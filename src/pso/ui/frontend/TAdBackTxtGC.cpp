@@ -1,10 +1,10 @@
 #include "types.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
-#include "pso/render/TextureState.h"
+#include <ginja/ScreenQuadDraw.h>
+#include <ginja/TextureState.h>
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"

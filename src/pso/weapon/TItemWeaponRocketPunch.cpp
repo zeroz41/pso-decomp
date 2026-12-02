@@ -2,8 +2,8 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponRocketPunch.h"
 #include "pso/weapon/shoot/TItemShootRocketPunch.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/MatrixStack.h>
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/shoot/TItemShootModel.h"
@@ -16,14 +16,14 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCollidable.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
     TObjCollidable *o;

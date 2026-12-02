@@ -1,9 +1,9 @@
 #include "pso/system/BmlResource.h"
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/boss/goldragon/TObjBoss8Piller.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -13,9 +13,9 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/TObjControl.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PhotonBlastResults.h"
 

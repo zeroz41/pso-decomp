@@ -3,15 +3,15 @@
 #include "pso/boss/volopt/TObjVoloptShutter.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/render/GinjaTextureMatrices.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/GinjaTextureMatrices.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
 
 
 static const char *TObjVoloptShutter_name = "TObjVoloptShutter";

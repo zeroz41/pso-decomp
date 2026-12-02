@@ -4,7 +4,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/player/PlayerCharDataEntry.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 

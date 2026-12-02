@@ -1,13 +1,13 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/save/CardFileInfo.h"
 #include "types.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixOps.h>
 #include "pso/item/shop/TShopGenerator.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TObject.h"
 
 #include <stddef.h>
@@ -15,7 +15,7 @@
 #include "pso/ui/city/TMedicalCenterMes.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/ControllerInput.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/city/THunterGuildWarning.h"
@@ -28,13 +28,13 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/network/client_id.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixVector.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 ShopService TShopGenerator::service_dispatch_table[7] = {
     {"WEAPON STORE", TShopEquipmentSequence::init_slot_active_flags, TShopEquipmentSequence::release_slot_active_flags,

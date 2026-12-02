@@ -1,19 +1,19 @@
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include "pso/effect/enemy/TeneFakeTecThunderEff.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/ChunkMaterialColor.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/render/GinjaView.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/GinjaView.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/TWindowDD.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "types.h"
 
 #pragma readonly_strings on

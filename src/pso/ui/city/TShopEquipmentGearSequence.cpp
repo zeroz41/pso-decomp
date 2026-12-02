@@ -20,7 +20,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 shop_gear_pending_message;

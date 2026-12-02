@@ -6,23 +6,23 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/volopt/TBoss3VoloptParticleSpray.h"
 #include "pso/enemy/TObjEnemyCustom.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -34,7 +34,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 #pragma readonly_strings on

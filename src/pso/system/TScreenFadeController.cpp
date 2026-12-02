@@ -16,7 +16,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/object/TObjLuker.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/network/client_id.h"
 #include "pso/system/prs.h"
 

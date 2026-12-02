@@ -9,7 +9,7 @@ struct TBoss6Zanzo;
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/boss/olgaflow/Boss6Type2Data.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 
 class ModelNodePositionCapture;
 struct OlgaFlowType2ActionMsg;

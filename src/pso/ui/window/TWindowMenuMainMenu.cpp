@@ -1,4 +1,4 @@
-#include "pso/render/GinjaTextureHeader.h"
+#include <ginja/GinjaTextureHeader.h>
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include "pso/ui/window/WindowDrawContext.h"
@@ -9,7 +9,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/math/Vec2Constants.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowMenuMainMenu.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowMainMenu.h"
@@ -17,9 +17,9 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/TLanguage.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/vector.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TWindowMenuMainMenu::class_name = "TWindowMenuMainMenu";
 

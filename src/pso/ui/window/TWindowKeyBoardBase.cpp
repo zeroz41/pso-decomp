@@ -1,7 +1,7 @@
 #include <dolphin/ar.h>
 #include "pso/ui/font/TNECFontEORFunction.h"
 #include "pso/player/LocalClientId.h"
-#include "pso/quest/QuestDownloadAramFile.h"
+#include <ask/AskAramFile.h>
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/ResourceFile.h"
@@ -13,10 +13,10 @@
 #include <stddef.h>
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/ui/window/TWindowKeyBoardHard.h"
-#include "pso/quest/QuestDownloadRequests.h"
+#include <ask/AskRequests.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
-#include "pso/quest/AskDicFile.h"
+#include <ask/AskDicFile.h>
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowDD.h"
@@ -27,7 +27,7 @@
 #include "pso/system/AramPool.h"
 #include <string.h>
 #include "pso/ui/window/WindowLayout.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/chat/ChatShortcuts.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TextBuilder.h"

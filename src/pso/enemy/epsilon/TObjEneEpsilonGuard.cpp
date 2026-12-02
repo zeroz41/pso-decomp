@@ -1,8 +1,8 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/TBreakUpMdl.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
@@ -10,16 +10,16 @@ struct NJS_OBJECT;
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/enemy/epsilon/TObjEneEpsilonGuard.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/epsilon/TObjEneEpsilonBody.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/AngleLookup.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
@@ -29,9 +29,9 @@ struct NJS_OBJECT;
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/volopt/TBoss3VoloptP01.h"
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"

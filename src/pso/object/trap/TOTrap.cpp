@@ -12,7 +12,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/ui/TLevelSelect.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/EntityId.h"
@@ -175,13 +175,13 @@ void TOTrap::run_task() {
 }
 
 
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
 
 
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/PlayerSlots.h"
 
 

@@ -2,7 +2,7 @@
 #define PSO_ENEMY_CANADIN_TOBJENEME1CANADIN_EFFLIGHT_H
 #include "types.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/TrailStrip.h"
+#include <ginja/TrailStrip.h>
 #include <dolphin/mtx.h>
 
 // One point of the light trail: the strip is drawn width either side of pos, along the camera's up vector.

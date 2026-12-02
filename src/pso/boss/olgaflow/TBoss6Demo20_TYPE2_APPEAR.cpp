@@ -8,20 +8,20 @@
 #include "pso/system/PadRumble.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/olgaflow/TBoss6Demo20_TYPE2_APPEAR.h"
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 
 
 extern const Vec boss6_type2_appear_origin;

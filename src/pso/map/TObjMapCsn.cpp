@@ -1,16 +1,16 @@
 #include "types.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/TObjMapCsn.h"
 #include "pso/map/TMapCsnCtrl.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/DebugFont.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include "ArrayCount.h"
 
 const char *TMapCsnCtrl::class_name = "TMapCsnCtrl";
 

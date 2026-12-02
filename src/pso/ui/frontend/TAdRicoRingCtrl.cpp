@@ -3,21 +3,21 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/TriangleFan3D.h"
 #include "pso/render/Draw2D.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceLoad.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 #include "pso/ui/frontend/TAdRicoRing.h"
 #include "pso/ui/frontend/TAdRicoRingCtrl.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/render/DebugFont.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include <ginja/DebugFont.h>
+#include <ginja/ProjectedStripDraw.h>
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 BmlResource *TAdRicoRing::resource_bundle;
 f32 rico_ring_quad_x_min;

@@ -8,12 +8,12 @@
 #include "pso/ui/frontend/TAdScrollWinGC.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/network/NetworkSettings.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInputState.h"
 

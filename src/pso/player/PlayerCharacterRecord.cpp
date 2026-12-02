@@ -24,7 +24,7 @@
 #include "pso/ui/frontend/TAdSelectGameModeGC.h"
 #include "pso/network/TPlyOnCreated.h"
 #include "pso/network/client_id.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 int init_new_character_data(TPlyCharData *record) {
     record->m_inventory.m_num_items = 0;

@@ -1,8 +1,8 @@
 #include "types.h"
 #include "pso/render/MaterialColorFade.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/model_render_state.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 
 s32 MaterialColorFade::has_visible_opacity() {
     return color.a > -1.0f;

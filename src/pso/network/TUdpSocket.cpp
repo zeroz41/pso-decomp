@@ -1,8 +1,8 @@
-#include "pso/network/NetworkRuntime.h"
-#include "pso/network/UdpRuntime.h"
-#include "pso/network/NetApi.h"
+#include <avetcp/NetworkRuntime.h>
+#include <avetcp/UdpRuntime.h>
+#include <avetcp/NetApi.h>
 #include "pso/network/NetworkConnect.h"
-#include "pso/network/NetStack.h"
+#include <avetcp/NetStack.h>
 #include "types.h"
 #include "pso/system/byteswap.h"
 #include <string.h>

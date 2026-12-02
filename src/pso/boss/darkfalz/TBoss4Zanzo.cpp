@@ -1,12 +1,12 @@
 #include "pso/player/PlayerStats.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/math/FloatRounding.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/enemy/BattleParameters.h"
@@ -19,12 +19,12 @@
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
-#include "pso/render/ChunkModelDraw.h"
+#include <ginja/ChunkModelDraw.h>
 #include "pso/system/PadRumble.h"
 #include "pso/boss/darkfalz/DarkFalzUtil.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 
 #include <stddef.h>
@@ -51,12 +51,12 @@
 #include "pso/technique/TTecResta.h"
 
 
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/render/render_util.h"
 #include "pso/object/TObjControl.h"
 #include "pso/object/base/ActorCollision.h"
@@ -64,11 +64,11 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/render/GinjaDrawUtil.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/GinjaDrawUtil.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/camera/TCameraFollow.h"
@@ -78,7 +78,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *boss4_type2_class_name = "TBoss4Type2";

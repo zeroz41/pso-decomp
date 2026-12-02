@@ -2,7 +2,7 @@
 #define PSO_UI_FRONTEND_TITLE_SCENE_TABLES_H
 
 #include "pso/system/NinjaTypes.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 
 struct TitleTextureFilenameTable {
     const char *archive[5];

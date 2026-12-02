@@ -4,9 +4,9 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/technique/TTecGiBarta.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include <stdlib.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponHildebluesCane::emit_marker_effects() {
     Vec muzzle;

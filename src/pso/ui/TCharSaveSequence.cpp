@@ -19,7 +19,7 @@
 
 #include "types.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
-#include "pso/render/gjSystem.h"
+#include <ginja/gjSystem.h>
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/system/PadRumble.h"

@@ -1,25 +1,25 @@
-#include "pso/system/TrailStrip.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/TrailStrip.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/barbaray/TObjBoss7Dust.h"
 #include "pso/boss/barbaray/TObjBoss7DustCtrl.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
 #include "pso/boss/barbaray/Boss7CommonResource.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixStack.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/player/TObjPlayer.h"
 
 #include "types.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/DebugFont.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 // TObjBoss7DustCtrl and TObjBoss7Dust share one TU, built deferred and written from the unit's last
 // function back: Dust's code comes first in .text, yet DustCtrl's class name precedes Dust's in .sdata

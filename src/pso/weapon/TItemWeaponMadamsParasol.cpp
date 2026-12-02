@@ -3,7 +3,7 @@
 #include "pso/item/TItemHeapObject.h"
 #include "pso/item/TItemTimerEventHpRegen.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 

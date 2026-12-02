@@ -2,7 +2,7 @@
 #include "pso/weapon/TItemWeaponMonkeyKingBar.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/weapon/TItemWeapon.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItem.h"
 

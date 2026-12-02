@@ -10,14 +10,14 @@
 #include "pso/ui/frontend/TAdEndText.h"
 #include "pso/render/MaterialColorFade.h"
 #include "pso/render/render_util.h"
-#include "pso/render/ProjectedStripDraw.h"
+#include <ginja/ProjectedStripDraw.h>
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/ui/charcreate/CharacterAppearanceTables.h"
 #include "pso/ui/charcreate/CharacterCreationTextureCache.h"
 #include "pso/ui/charcreate/CharacterCreationModels.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/ui/charcreate/TCharaMaking.h"
-#include "pso/audio/Adxf.h"
+#include <cri/adx/Adxf.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
 #include "pso/ui/charcreate/TChCrLoadReq.h"
@@ -28,18 +28,18 @@
 #include "pso/camera/CreationCamera.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/system/save/TSaveChCr.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include <dolphin/mtx.h>
 #include <stddef.h>
 #include "pso/system/task/TObject.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/render/GinjaTextureMatrices.h"
+#include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 

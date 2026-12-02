@@ -2,7 +2,7 @@
 #include "pso/system/scene/TSceneMaterial.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/fence/TOBarrierEnergy01.h"
@@ -14,7 +14,7 @@
 #include "pso/object/fence/TOVS2WallResources.h"
 
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/TOVS2Wreck06.h"
 #include "pso/object/TOVS2Wreck05.h"
@@ -22,11 +22,11 @@
 #include "pso/object/TOVS2Wreck03.h"
 #include "pso/object/TOVS2Wreck02.h"
 #include "pso/object/TOVS2Wreck01.h"
-#include "pso/render/GinjaMaterial.h"
-#include "pso/render/GinjaModel.h"
+#include <ginja/GinjaMaterial.h>
+#include <ginja/GinjaModel.h>
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixStack.h>
 #include "pso/object/TOVS2.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"

@@ -6,7 +6,7 @@
 #include "pso/ui/MenuText.h"
 #include "pso/ui/charcreate/CreationInput.h"
 #include "types.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/ui/UISprite.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
@@ -46,7 +46,7 @@
 #include "pso/ui/charcreate/TObjCMHexTile.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
 #include "pso/ui/charcreate/FigureRotationReset.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();

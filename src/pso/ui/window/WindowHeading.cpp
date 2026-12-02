@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/GinjaMaterialState.h"
+#include <ginja/GinjaMaterialState.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowSubComCard.h"

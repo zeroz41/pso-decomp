@@ -7,7 +7,7 @@
 #include "pso/math/TMath.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 
 __declspec(section ".rodata") extern const char TChCrTagName_class_name_string[] = "TChCrTagName";

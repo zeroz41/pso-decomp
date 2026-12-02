@@ -1,5 +1,5 @@
 #include "types.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/object/TObjRoomId.h"
 #include "pso/npc/TObjNpcEnemy.h"
 

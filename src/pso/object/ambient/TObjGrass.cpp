@@ -12,7 +12,7 @@
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerAttackParams.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "types.h"
 #include "pso/object/ambient/TObjCGrass.h"
 #include "pso/system/AreaSound.h"
@@ -25,7 +25,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 
 #include "pso/object/ambient/TObjGrass.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
@@ -38,16 +38,16 @@
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/TLobby.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixVector.h>
 #include "pso/network/TProtocol.h"
 #include "pso/math/ScratchVectors.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -56,10 +56,10 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixOps.h>
 #include "pso/enemy/EnemyTargeting.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
 #include "pso/network/client_id.h"
 #include "pso/render/model_render_state.h"
@@ -71,7 +71,7 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 player_stats *grass_base_stats;

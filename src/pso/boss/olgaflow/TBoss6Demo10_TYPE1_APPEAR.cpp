@@ -5,8 +5,8 @@
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/CameraPlayback.h"
 #include "pso/system/PadRumble.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/MatrixStack.h>
 #include "pso/boss/olgaflow/TBoss6Demo10_TYPE1_APPEAR.h"
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -14,13 +14,13 @@
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/MatrixStack.h>
+#include "AngleUnits.h"
 
 
 extern "C" {

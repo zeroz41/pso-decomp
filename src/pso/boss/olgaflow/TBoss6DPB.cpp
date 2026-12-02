@@ -17,8 +17,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixVector.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/enemy/BattleParamTables.h"
 

@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/render/TDeferredRenderQueue.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Own TU: the .data vtable starts 8-aligned after TAdEnterPasswordGC's vtable and its 4-byte pad,
 // the .sbss instance pointer starts 8-aligned after TAdEnterPasswordGC's PMF guard, and every function of this unit

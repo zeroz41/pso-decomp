@@ -29,7 +29,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/city/TShopEquipmentSellWindow.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 TWindowDDStateEntry word_select_state_table[21] = {
     { 0x04, 0x687 },

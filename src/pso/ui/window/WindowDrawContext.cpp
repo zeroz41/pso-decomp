@@ -8,7 +8,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/Vec2Constants.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 WindowDrawContext *shared_window_draw_context;
 // Window offsets per player viewport for two, three and four split-screen views (camera ids 2-4).

@@ -4,7 +4,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Hits the owner with a direct attack of the given kind (15-18 by the use
 // effects below) and no power.

@@ -3,10 +3,10 @@
 
 A byte match proves the code compiles to the original; it says nothing about whether
 the source reads as the program's own C/C++. This counts what is left to clean in
-src/ and include/ (placeholder names, hand-mangled and flat C spellings of members, raw
-offsets, casts, decompiler temporaries, units and classes not in their real home, members
-written in the wrong class) and compares two revisions, so a change is measured on the
-tree instead of described.
+src/, include/ and middleware/ (placeholder names, hand-mangled and
+flat C spellings of members, raw offsets, casts, decompiler temporaries, units and classes
+not in their real home, members written in the wrong class) and compares two revisions, so
+a change is measured on the tree instead of described.
 
 Check your change before opening a pull request (working tree against where it
 branched from master):
@@ -41,7 +41,11 @@ from typing import Container, Iterable, Iterator
 import misowned   # tools/misowned.py, next to this file
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_ROOTS = ("src", "include")
+# The game, and the middleware the project wrote (MIDDLEWARE_FOLDERS in configure.py: keep the two in step). libs/
+# (the SDK, the runtime, MetroTRK) was adapted from other decompilations and is not counted.
+MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "eth", "modem", "ntutl")
+MIDDLEWARE_ROOTS = tuple(f"middleware/{folder}/{part}" for folder in MIDDLEWARE_FOLDERS for part in ("src", "include"))
+SOURCE_ROOTS = ("src", "include", *MIDDLEWARE_ROOTS)
 SOURCE_SUFFIXES = {".c", ".cc", ".cp", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl"}
 HEADER_SUFFIXES = {".h", ".hh", ".hpp", ".hxx", ".inc", ".inl"}
 CPP_SUFFIXES = {".cc", ".cp", ".cpp", ".cxx"}           # C++ source files
@@ -902,9 +906,14 @@ def misplaced_units(paths: Iterable[str]) -> dict[str, list[Finding]]:
     named after, a unit whose header (the one header with its name) is in another folder, and a unit named as a
     part of a family (Family_Part, or FamilyPart where the family name has two words or more) whose family unit is
     in another folder that is not a parent of this one. Folders are compared under src/ and include/, which mirror
-    each other."""
+    each other, as do a middleware library's middleware/<library>/src/ and middleware/<library>/include/<library>/."""
     paths = list(paths)
-    folder = lambda rel: "/".join(Path(rel).parent.parts[1:])
+
+    def folder(rel: str) -> str:
+        parts = Path(rel).parent.parts
+        if parts[0] == "middleware" and len(parts) >= 3:
+            return "/".join(parts[1:2] + parts[3:]) if parts[2] == "src" else "/".join(parts[3:])
+        return "/".join(parts[1:])
     units = [rel for rel in paths if Path(rel).suffix.lower() in _UNIT_SUFFIXES]
     headers = collections.defaultdict(list)
     for rel in paths:
@@ -1913,6 +1922,20 @@ def _public(rel: str) -> bool:
     return "include" in Path(rel).parts[:-1]
 
 
+def _unit_folder(rel: str) -> tuple[str, ...]:
+    """The folder of a file as units are named: under src/ or include/ for the game, under middleware/<library>/src/ or
+    middleware/<library>/include/<library>/ for the middleware."""
+    parts = Path(rel).parent.parts
+    if parts[0] == "middleware" and len(parts) >= 3:
+        return parts[3:] if parts[2] == "src" else parts[4:]
+    return parts[1:]
+
+
+def _middleware_header(rel: str) -> bool:
+    """A middleware library's public header (middleware/<library>/include/): the copy of a prototype that stays."""
+    return any(rel.startswith(f"middleware/{folder}/include/") for folder in MIDDLEWARE_FOLDERS)
+
+
 def repeated_prototypes(files: dict[str, list[tuple[str, int, tuple[str, ...]]]],
                         library: dict[str, list[tuple[str, int, tuple[str, ...]]]],
                         config: "Config | None") -> dict[str, list[Finding]]:
@@ -1937,10 +1960,11 @@ def repeated_prototypes(files: dict[str, list[tuple[str, int, tuple[str, ...]]]]
 
         def rank(copy):
             rel, line, _, counted = copy
-            folder = Path(rel).parent.parts[1:]   # under src/ or include/, as units are named
+            folder = _unit_folder(rel)
             near = max((len(list(itertools.takewhile(lambda pair: pair[0] == pair[1], zip(folder, home))))
                         for home in homes), default=0)
-            return (counted, Path(rel).name not in _STANDARD_HEADERS, Path(rel).stem not in stems,
+            return (counted, not _middleware_header(rel), Path(rel).name not in _STANDARD_HEADERS,
+                    Path(rel).stem not in stems,
                     near == 0, not rel.startswith("include/"), -near, rel, line)
 
         sets = [sorted(copies, key=rank)] if len(symbols) == 1 else \
@@ -1965,7 +1989,7 @@ def _by_types(copies: list) -> dict[tuple[str, ...], list]:
 # A prototype pairs with the one definition of the same qualified name and parameter count. A parameter named by a
 # placeholder on one side and a real name on the other is debt (param_name_split).
 
-LIBRARY_ROOTS = ("libs",)   # read to pair a prototype with its definition, never counted
+LIBRARY_ROOTS = ("libs",)   # read to pair a prototype with its definition; only MIDDLEWARE_ROOTS are counted
 _PARAM_PLACEHOLDER = re.compile(
     r"^_*(?:[a-z]?arg_?\d+|a\d+|param_?\d+|p\d+|var_?[rf]?\d+\w*|temp_\w+|tmp_?\d*|sp[0-9A-Fa-f]+"
     r"|pad_?\w*|unk\w*|lbl_\w*|field_?[0-9A-Fa-f]+\w*|m_[0-9A-Fa-f]+|local_(?:res)?[0-9A-Fa-f]+|r\d+|f\d+|v\d+"
@@ -2964,7 +2988,7 @@ def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
 def misowned_members(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
                      counted: Container[str]) -> dict[str, list[Finding]]:
     """misowned_member findings by file (tools/misowned.py), for the files in `counted`: texts are every C/C++ file
-    of the revision (src/, include/ and libs/), pairs its (symbols.txt, splits.txt) texts."""
+    of the revision (src/, include/, middleware/ and libs/), pairs its (symbols.txt, splits.txt) texts."""
     return {rel: [Finding(key, text, line) for line, key, text in found]
             for rel, found in misowned.misowned_members(texts, pairs, counted).items()}
 
@@ -3323,7 +3347,7 @@ def library(texts: Iterable[tuple[str, str]]) -> dict[str, tuple[list, list, dic
 
 def counted(rel: str) -> bool:
     """True for files under SOURCE_ROOTS (the ones counted), False for library files."""
-    return rel.split("/", 1)[0] in SOURCE_ROOTS
+    return any(rel.startswith(root + "/") for root in SOURCE_ROOTS)
 
 
 def tree_report(repo: Repo, rev: str, top: int) -> dict:
@@ -3380,7 +3404,8 @@ def compare(repo: Repo, base: str, head: str) -> dict:
     base_scans = {rel: s for rel, s in head_scans.items() if rel not in head_text}
     base_scans.update(base_changed)
     library_changed = set(repo.diff(base, head, LIBRARY_ROOTS)[0])
-    library_text = {rel: t for rel, t in repo.read(base, sorted(library_changed)).items() if source_file(rel)}
+    library_text = {rel: t for rel, t in repo.read(base, sorted(library_changed)).items()
+                    if source_file(rel) and not counted(rel)}
     head_library = library((rel, t) for rel, t in head_files.items() if not counted(rel))
     base_library = {rel: s for rel, s in head_library.items() if rel not in library_changed}
     base_library.update(library(library_text.items()))

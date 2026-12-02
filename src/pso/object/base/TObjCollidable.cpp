@@ -12,34 +12,34 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/BoxCollision.h"
+#include <ginja/BoxCollision.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TAttackCollider.h"
 #include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/object/base/TObjMotion.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/math/ScratchVectors.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/vector.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/render/render_util.h"
 #include "pso/network/TProtocol.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/system/task/TObject.h"
 #include "pso/network/TLobby.h"
 #include "pso/network/UpdateObjectStateCmd.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/FloorPopulation.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/TSetManager.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

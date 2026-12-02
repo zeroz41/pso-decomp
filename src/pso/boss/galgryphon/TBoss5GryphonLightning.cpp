@@ -7,7 +7,7 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void TBoss5GryphonLightning::get_end_position(Vec *out) {
     VecCopy(out, &this->end);

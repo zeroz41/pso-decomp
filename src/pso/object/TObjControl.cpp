@@ -48,14 +48,14 @@
 #include "pso/enemy/EnemyStateSync.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/font/TFontSmallTask.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/render_util.h"
 #include "pso/enemy/AreaSoundRemap.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/item/item_create.h"
 #include "pso/map/TSetManager.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 area_random_seed;

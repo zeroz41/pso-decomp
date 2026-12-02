@@ -4,7 +4,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/quest/TQuestThread.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 PalettexState palettex_states[4];
 

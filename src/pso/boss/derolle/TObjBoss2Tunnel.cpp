@@ -8,11 +8,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
 #include "pso/render/TFogCtrl.h"
-#include "pso/render/GinjaMaterialState.h"
-#include "pso/render/TextureState.h"
+#include <ginja/GinjaMaterialState.h>
+#include <ginja/TextureState.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/boss/TObjBoss2TunnelSlide.h"
@@ -20,13 +20,13 @@
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/AngleLookup.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/AngleLookup.h>
 #include <stdlib.h>
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/ui/frontend/TAdLoadQuestPrtTxtGC.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #pragma defer_codegen on
 
 u32 TObjBoss2Tunnel::global_flags;

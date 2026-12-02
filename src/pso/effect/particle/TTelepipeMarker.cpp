@@ -8,21 +8,21 @@
 
 #include "pso/effect/TEffIndirectCtrl.h"
 #include "pso/render/CameraCapture.h"
-#include "pso/render/GinjaMaterial.h"
+#include <ginja/GinjaMaterial.h>
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/TextureState.h>
 
 #include "pso/system/vector.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/effect/particle/ParticleStrip.h"
+#include <ginja/ParticleStrip.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
 #pragma defer_codegen on
 

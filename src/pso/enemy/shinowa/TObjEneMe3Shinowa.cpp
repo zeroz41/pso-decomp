@@ -2,7 +2,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/animation/MotionContext.h"
+#include <ginja/MotionContext.h>
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/enemy/shinowa/TObjEneMe3Shinowa.h"
@@ -10,17 +10,17 @@
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/enemy/TObjEnemy.h"
-#include "pso/enemy/berura/ChunkModelNodeCallback.h"
+#include <ginja/ChunkModelNodeCallback.h>
 #include "pso/effect/TAttackTrace.h"
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/BmlResource.h"
-#include "pso/render/ChunkModelDraw.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/render/DebugFont.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/ChunkModelDraw.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/DebugFont.h>
+#include <ginja/MatrixOps.h>
 #include "pso/object/base/TObjChara.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/GameModeQueries.h"
@@ -37,16 +37,16 @@
 #include "pso/enemy/shinowa/TObjEneMe3ShinowaReal.h"
 #include "pso/technique/TTecResta.h"
 #include "pso/technique/TTecSifta.h"
-#include "pso/render/TextureState.h"
-#include "pso/math/MatrixReflect.h"
+#include <ginja/TextureState.h>
+#include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleLookup.h"
-#include "pso/math/AngleUnits.h"
+#include <ginja/AngleLookup.h>
+#include "AngleUnits.h"
 #include "pso/render/render_util.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixVector.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixVector.h>
 #include "pso/render/MaterialColorFade.h"
-#include "pso/render/ChunkMaterialState.h"
+#include <ginja/ChunkMaterialState.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TMainTask.h"
@@ -59,13 +59,13 @@
 #include "pso/technique/TTecDeband.h"
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixTransforms.h>
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 BmlResource * TObjEneMe3ShinowaMirage::bml_resource;

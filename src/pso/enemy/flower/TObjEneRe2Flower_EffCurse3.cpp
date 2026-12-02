@@ -1,4 +1,4 @@
-#include "pso/render/GinjaTextureInput.h"
+#include <ginja/GinjaTextureInput.h>
 #include "types.h"
 #include "pso/network/TLobby.h"
 #include "pso/enemy/flower/TObjEneRe2Flower_EffCurse3.h"
@@ -17,7 +17,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/math/MatrixTransforms.h"
+#include <ginja/MatrixTransforms.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
@@ -83,7 +83,7 @@ void free_curse_resources(void) {
 }
 
 void create_render_texture() {
-    player_render_target.set_render_rect(player_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
+    set_render_rect(&player_render_target, player_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
     set_texture_name(&player_render_texture_name, &player_render_target, 0x18696, 0x40800000);
     player_render_texlist.textures = &player_render_texture_name;
     player_render_texlist.nbTexture = 1;

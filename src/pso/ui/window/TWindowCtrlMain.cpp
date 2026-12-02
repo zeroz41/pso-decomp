@@ -20,9 +20,9 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/ChatBalloonOverlap.h"
 #include "pso/ui/window/WindowControlState.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
@@ -47,7 +47,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";

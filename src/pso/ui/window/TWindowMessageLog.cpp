@@ -25,7 +25,7 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/network/client_id.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 char *chat_log_lines[30];
 

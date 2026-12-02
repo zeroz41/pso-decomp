@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponRabbitWand.h"
 #include "pso/item/TItem.h"
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 

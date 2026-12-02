@@ -2,11 +2,11 @@
 #include "pso/object/TObjControl.h"
 #include "pso/ui/frontend/TAdSelectTxtSubGC.h"
 #include "pso/ui/frontend/TAdSelectTxtGC.h"
-#include "pso/ui/window/ScreenQuadDraw.h"
+#include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
-#include "pso/render/TextureState.h"
+#include <ginja/TextureState.h>
 #include "pso/npc/TObjNpcHosa.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ModelDrawContext.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/system/task/TObject.h"

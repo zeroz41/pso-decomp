@@ -6,9 +6,9 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/map/CsnQuery.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
-#include "pso/math/MatrixTransforms.h"
-#include "pso/math/MatrixVector.h"
-#include "pso/render/TextureState.h"
+#include <ginja/MatrixTransforms.h>
+#include <ginja/MatrixVector.h>
+#include <ginja/TextureState.h>
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -16,23 +16,23 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/render/GinjaTextureMatrices.h"
+#include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/render/ProjectedStripDraw.h"
-#include "pso/system/MatrixStack.h"
-#include "pso/system/MatrixOps.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/ProjectedStripDraw.h>
+#include <ginja/MatrixStack.h>
+#include <ginja/MatrixOps.h>
 #include <stdlib.h>
-#include "pso/render/DebugFont.h"
+#include <ginja/DebugFont.h>
 #include "pso/network/client_id.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/TargetPlayerLookup.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The whole unit is built with deferred inlining, so the compiler emits the
 // functions in reverse order: the last function here sits first in the DOL.

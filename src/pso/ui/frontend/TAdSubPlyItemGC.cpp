@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include "pso/system/vector.h"
 #include "pso/ui/MenuText.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TAdSubPlyItemGC::name = "TAdSubPlyItemGC";
 

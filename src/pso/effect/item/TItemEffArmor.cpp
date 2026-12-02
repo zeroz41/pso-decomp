@@ -11,20 +11,20 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/render/GinjaDrawUtil.h"
+#include <ginja/GinjaDrawUtil.h>
 #include "pso/player/TPlyDispData.h"
-#include "pso/render/ChunkMaterialState.h"
-#include "pso/render/ModelDrawContext.h"
+#include <ginja/ChunkMaterialState.h>
+#include <ginja/ModelDrawContext.h>
 #include "pso/render/model_render_state.h"
-#include "pso/system/MatrixOps.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixOps.h>
+#include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
-#include "pso/math/MatrixReflect.h"
-#include "pso/system/MatrixStack.h"
+#include <ginja/MatrixReflect.h>
+#include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/object/base/TObjBase.h"
 
