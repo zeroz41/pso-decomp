@@ -43,7 +43,7 @@ import misowned   # tools/misowned.py, next to this file
 ROOT = Path(__file__).resolve().parent.parent
 # The game, and the middleware the project wrote (MIDDLEWARE_FOLDERS in configure.py: keep the two in step). libs/
 # (the SDK, the runtime, MetroTRK) was adapted from other decompilations and is not counted.
-MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "modem", "ntutl")
+MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "eth", "modem", "ntutl")
 MIDDLEWARE_ROOTS = tuple(f"middleware/{folder}/{part}" for folder in MIDDLEWARE_FOLDERS for part in ("src", "include"))
 SOURCE_ROOTS = ("src", "include", *MIDDLEWARE_ROOTS)
 SOURCE_SUFFIXES = {".c", ".cc", ".cp", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl"}

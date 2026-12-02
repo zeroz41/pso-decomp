@@ -1,7 +1,7 @@
 #include "types.h"
 #include <ntutl/SharedMemory.h>
 #include <ntutl/ResetConnectParam.h>
-#include <avetcp/eth.h>
+#include <eth/eth.h>
 #include <stdio.h>
 #include <dolphin/exi.h>
 #include <string.h>

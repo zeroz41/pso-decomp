@@ -11,7 +11,7 @@
 
 #include "types.h"
 #include <avetcp/EthernetReceiveFilter.h>
-#include <avetcp/eth.h>
+#include <eth/eth.h>
 #include <avetcp/NetEthernet.h>
 #include "ArrayCount.h"
 

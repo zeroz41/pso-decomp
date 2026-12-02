@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_ETH_H
-#define PSO_NETWORK_ETH_H
+#ifndef ETH_ETH_H
+#define ETH_ETH_H
 
 #include "types.h"
 

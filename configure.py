@@ -297,7 +297,7 @@ cflags_pso_base = [
 # The middleware's folders under middleware/, in link order: each holds one library's
 # source (middleware/<folder>/src) and headers (middleware/<folder>/include/<folder>/).
 # libs/ keeps the Dolphin SDK, the runtime and MetroTRK.
-MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "modem", "ntutl")
+MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "eth", "modem", "ntutl")
 
 cflags_pso = [
     *cflags_pso_base,
@@ -1670,6 +1670,10 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         # NetDispatcher.c was built with CSE: three functions match only with it, the protocol loop as typed C.
         "NetTcp.c": {"cflags": _switch(cflags_avetcp, "-opt nocse")},
     }),
+    # ETHLIB, the Broadband Adapter's Ethernet driver, built with -inline on. Not part of AVE-TCP: it calls only the
+    # SDK, and the disc's debug browser DOL (iwanagaD.dol) names it in its messages ("ETHLIB: hash func error") and
+    # its assertions ("eth.c"), with its code next to the keyboard driver's, away from AVE-TCP's.
+    ("eth", 0x80429598, "GC/1.2.5n", _switch(cflags_middleware, "-inline on"), {}),
     # The modem driver (AT command strings), built with -inline on.
     ("modem", 0x8042BF48, "GC/1.2.5", _switch(cflags_middleware, "-inline on"), {}),
     # ntUtl ("Ver 1.16.00 Build:Jul 8 2002"); the SDK's EXI library follows.
