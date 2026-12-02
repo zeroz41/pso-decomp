@@ -62,7 +62,7 @@ void TButterfly::render() {
 void TButterfly::run_task() {
     f32 target;
     f32 lift;
-    target = 3.2f * sin_table_lookup(this->angle) + this->home_position.y;
+    target = __fmadds(3.2f, sin_table_lookup(this->angle), this->home_position.y);
     if (this->alt_mode == 0) {
         this->lift = 5.0f * (target - this->position.y);
         lift = this->lift;
@@ -72,7 +72,7 @@ void TButterfly::run_task() {
             this->lift = 4.0f;
         }
         this->phase_speed = 2.0f * (0.01f * this->lift) + 0.3f;
-        this->velocity.y = 0.1f * (0.027f * this->lift) + this->velocity.y;
+        this->velocity.y = __fmadds(0.1f, 0.027f * this->lift, this->velocity.y);
         this->velocity.y = this->velocity.y - 0.027f;
         this->motion_frame = this->motion_frame + this->phase_speed;
         if (this->motion_frame > 5.0f) {
@@ -86,8 +86,8 @@ void TButterfly::run_task() {
         } else if (lift > 4.0f) {
             this->lift = 4.0f;
         }
-        this->phase_speed = 2.0f * (0.1f * this->lift) + 0.32f;
-        this->velocity.y = this->velocity.y - 0.5f * (0.027f * this->lift);
+        this->phase_speed = __fmadds(2.0f, 0.1f * this->lift, 0.32f);
+        this->velocity.y = __fnmsubs(0.5f, 0.027f * this->lift, this->velocity.y);
         this->velocity.y = this->velocity.y - 0.027f;
         this->motion_frame = this->motion_frame + this->phase_speed;
         if (this->motion_frame > 5.0f) {
@@ -104,9 +104,9 @@ void TButterfly::run_task() {
         if (this->alt_mode == 0) {
             Vec dir;
             Vec out;
-            dir.x = 2.0f * (0.0015f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f));
+            dir.x = 2.0f * (0.0015f * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f));
             dir.y = 0.0f;
-            dir.z = 2.0f * (0.0015f * ((1.0f / 32768.0f) * (f32)rand())) + 0.05f;
+            dir.z = __fmadds(2.0f, 0.0015f * ((1.0f / 32768.0f) * (f32)rand()), 0.05f);
             push_matrix_from(identity_matrix);
             rotate_matrix_y(NULL, this->rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
@@ -122,16 +122,16 @@ void TButterfly::run_task() {
         break;
     case 2:
         if (this->turn_dir == 0) {
-            this->rotation.y = (f32)this->rotation.y + (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
+            this->rotation.y = (f32)this->rotation.y + __fmadds(200.0f, (1.0f / 32768.0f) * (f32)rand(), 200.0f);
         } else {
-            this->rotation.y = (f32)this->rotation.y - (200.0f * ((1.0f / 32768.0f) * (f32)rand()) + 200.0f);
+            this->rotation.y = (f32)this->rotation.y - __fmadds(200.0f, (1.0f / 32768.0f) * (f32)rand(), 200.0f);
         }
         if (this->alt_mode == 0) {
             Vec dir;
             Vec out;
-            dir.x = 2.0f * (0.025f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f));
+            dir.x = 2.0f * (0.025f * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f));
             dir.y = 0.0f;
-            dir.z = 2.0f * (0.025f * ((1.0f / 32768.0f) * (f32)rand())) + 0.05f;
+            dir.z = __fmadds(2.0f, 0.025f * ((1.0f / 32768.0f) * (f32)rand()), 0.05f);
             push_matrix_from(identity_matrix);
             rotate_matrix_y(NULL, this->rotation.y);
             rotate_vector_by_matrix(NULL, &dir, &out);
@@ -158,12 +158,12 @@ void TButterfly::run_task() {
         switch (this->state) {
         case 0:
             this->state = 1;
-            this->timer = 2.0f * (20.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
+            this->timer = __fmadds(2.0f, 20.0f * ((1.0f / 32768.0f) * (f32)rand()), 20.0f);
             break;
         case 1:
             if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                 this->state = 2;
-                this->timer = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 50.0f;
+                this->timer = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 50.0f);
                 if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     this->turn_dir = 0;
                 } else {
@@ -171,13 +171,13 @@ void TButterfly::run_task() {
                 }
             } else {
                 this->state = 0;
-                this->timer = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) + 30.0f;
+                this->timer = __fmadds(30.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
             }
             break;
         case 2:
             if ((1.0f / 32768.0f) * (f32)rand() < 0.4f) {
                 this->state = 2;
-                this->timer = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 50.0f;
+                this->timer = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 50.0f);
                 if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     this->turn_dir = 0;
                 } else {
@@ -185,7 +185,7 @@ void TButterfly::run_task() {
                 }
             } else {
                 this->state = 1;
-                this->timer = 2.0f * (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 30.0f;
+                this->timer = __fmadds(2.0f, 30.0f * ((1.0f / 32768.0f) * (f32)rand()), 30.0f);
             }
             break;
         }
