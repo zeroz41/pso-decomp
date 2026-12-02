@@ -1,3 +1,4 @@
+#define CSNQUERY_CPP
 #include "pso/system/memory.h"
 #include "libc/ctype.h"
 #include "types.h"
@@ -13,7 +14,6 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/math/ScratchVectors.h"
 #include "pso/render/DebugFont.h"
-#include "pso/system/CxxRuntime.h"
 
 #pragma inline_depth(1)
 #pragma dont_inline off
@@ -802,6 +802,8 @@ CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask) {
     return hit;
 }
 
+#include "pso/map/CsnQueryHelpers.h"
+
 void free_wall_query_buffer(void) {
     if (wall_query_scene_buffer != NULL) {
         delete[] wall_query_scene_buffer;
@@ -810,52 +812,3 @@ void free_wall_query_buffer(void) {
 }
 
 void alloc_wall_query_buffer(void) { wall_query_scene_buffer = new WallPolygon[512]; }
-
-// Builds the query buffers, spelled out because the original's static initializer precedes this file's inline
-// copies.
-void __sinit_CsnQuery_cpp() {
-    __construct_array(csn_query_contacts, (ObjectConstructor)init_csn_contact, NULL, sizeof(CsnContact), 32);
-    csn_hit_storage.init_and_return();
-    csn_query_map_object.init();
-}
-
-__declspec(section ".ctors") static void *const csn_query_global_initializer = (void *)__sinit_CsnQuery_cpp;
-
-
-CsnGroup **TMapCsnCtrl::get_collision_groups() { return groups; }
-
-
-TMapCsnCtrl *TObjMapCsn::get_collision_controller() {
-    return map_csn_ctrl_instance;
-}
-WallRayResult *WallRayResult::init() {
-    header.init_and_return();
-    index = -1;
-    depth = -1.0f;
-    return this;
-}
-
-CsnHit *CsnHit::init_and_return() {
-    init_csn_hit(this);
-    return this;
-}
-
-void init_csn_hit(CsnHit *hit) {
-    hit->hit_mask = 0;
-    hit->contact = csn_query_contacts;
-}
-
-CsnContact *init_csn_contact(CsnContact *contact) {
-    contact->reset();
-    return contact;
-}
-
-void CsnContact::reset() {
-    point.z = 0.0f;
-    point.y = 0.0f;
-    point.x = 0.0f;
-    normal.z = 0.0f;
-    normal.y = 0.0f;
-    normal.x = 0.0f;
-    flags = 0;
-}

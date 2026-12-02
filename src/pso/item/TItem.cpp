@@ -1,3 +1,4 @@
+#define TITEM_CPP
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include "pso/player/TEquippedItemDrawTask.h"
 #include "pso/system/memory.h"
@@ -97,12 +98,7 @@ NJS_ARGB item_box_secondary_colors[6] = {
 // Counts the model nodes drawn this frame.
 s32 model_node_counter;
 // What the item model draw has switched on and must undo (ITEM_RENDER_*).
-// On CodeWarrior its constructor runs from __sinit_TItem_cpp, spelled out below because the
-// original's static initializer precedes this file's inline copies; other compilers construct it.
-#pragma push
-#pragma suppress_init_code on
 FlagWord item_render_state;
-#pragma pop
 int item_registry_count;
 TItem **item_registry_sorted_entries;
 void (*model_node_draw_callback)(void *model);
@@ -119,201 +115,6 @@ const u8 item_type_drop_models[5] = {0, 1, 1, 2, 3};
 
 int item_system_generation;
 
-
-#ifdef __MWERKS__
-void __sinit_TItem_cpp();
-__declspec(section ".ctors") static void *const item_global_initializer = (void *)__sinit_TItem_cpp;
-#endif
-
-void CursorAction::set_pick_up() { kind = CURSOR_ACTION_PICK_UP; }
-
-
-s32 TObjCollidable::has_interactor() { return interactor != NO_ENTITY_ID; }
-
-void FloorItem::clear() {
-    source_type = 0;
-    floor = -1;
-    entity_index = -1;
-    x = 0.0f;
-    z = 0.0f;
-    room_id = -1;
-    drop_number = 0;
-    item.init();
-}
-
-FloorItem::FloorItem() { clear(); }
-
-void TObjBase::set_entity_id(u16 id) { entity_id = id; }
-
-G_PickUpItemRequest_6x5A::G_PickUpItemRequest_6x5A() {
-    item_id = -1;
-    floor = 0;
-    unused = 0;
-    header.subcommand = 0x5A;
-    header.size = 3;
-}
-
-void G_PickUpItemRequest_6x5A::bswap() {
-    header.bswap();
-    bswap_32(&item_id);
-    bswap_16((u16 *)&floor);
-    bswap_16(&unused);
-}
-
-void G_PickUpItemRequest_6x5A::send() {
-    bswap();
-    send_subcommand_to_leader(this);
-}
-
-G_PickUpItem_6x59::G_PickUpItem_6x59() {
-    client_id2 = NO_ENTITY_ID;
-    floor = 0;
-    item_id = -1;
-    header.subcommand = 0x59;
-    header.size = 3;
-}
-
-void G_PickUpItem_6x59::send() {
-    bswap();
-    send_subcommand((u8 *)this);
-}
-
-void G_PickUpItem_6x59::bswap() {
-    header.bswap();
-    bswap_16((u16 *)&client_id2);
-    bswap_16((u16 *)&floor);
-    bswap_32(&item_id);
-}
-
-G_DropStackedItem_DC_6x5D::G_DropStackedItem_DC_6x5D() {
-    floor = 0;
-    room_id = 0;
-    pos.z = 0.0f;
-    pos.x = 0.0f;
-    header.subcommand = 0x5D;
-    header.size = 9;
-}
-
-G_DropStackedItem_PC_V3_BB_6x5D::G_DropStackedItem_PC_V3_BB_6x5D() {
-    item_version = 2;
-    unused3[0] = 0;
-    unused3[1] = 0;
-    unused3[2] = 0;
-    header.size = 10;
-}
-
-void G_DropStackedItem_PC_V3_BB_6x5D::send() {
-    bswap();
-    send_subcommand((u8 *)this);
-}
-
-void G_DropStackedItem_PC_V3_BB_6x5D::bswap() {
-    header.bswap();
-    bswap_16((u16 *)&floor);
-    bswap_16((u16 *)&room_id);
-    pos.bswap();
-    item_data.bswap();
-}
-
-G_BuyShopItem_6x5E::G_BuyShopItem_6x5E() {
-    header.subcommand = 0x5E;
-    header.size = 6;
-}
-
-void TItemData::copy_from(TItemData *src) {
-    data1.data_u8[0] = src->data1.data_u8[0];
-    data1.data_u8[1] = src->data1.data_u8[1];
-    data1.data_u8[2] = src->data1.data_u8[2];
-    data1.data_u8[3] = src->data1.data_u8[3];
-    data1.data_u8[4] = src->data1.data_u8[4];
-    data1.data_u8[5] = src->data1.data_u8[5];
-    __memcpy(&data1.data_u8[6], &src->data1.data_u8[6], 6);
-    id = src->id;
-    data2.data_u32 = src->data2.data_u32;
-}
-
-void G_BuyShopItem_6x5E::send() {
-    bswap();
-    send_subcommand((u8 *)this);
-}
-
-void G_BuyShopItem_6x5E::bswap() {
-    header.bswap();
-    item_data.bswap();
-}
-
-s32 G_ClientIDHeader::is_local(u16 client) {
-    return dispatching_own_subcommand == 0 && client == local_client_id;
-}
-
-s32 G_ClientIDHeader::is_remote() { return !is_local(client_id); }
-
-G_ActivateMagEffect_6x61::G_ActivateMagEffect_6x61() {
-    mag_item_id = -1;
-    header.subcommand = 0x61;
-    effect_number = 0;
-    header.size = 3;
-}
-
-void G_ActivateMagEffect_6x61::bswap() {
-    header.bswap();
-    bswap_32(&mag_item_id);
-    bswap_32(&effect_number);
-}
-
-void G_ActivateMagEffect_6x61::send() {
-    bswap();
-    send_subcommand((u8 *)this);
-}
-
-void VectorXZF::bswap() {
-    bswap_32((u32 *)&x);
-    bswap_32((u32 *)&z);
-}
-
-f32 RenderMaterialState::get_alpha() { return fade_color.a; }
-
-s32 TObjPlayer::is_flag_20000_set() { return check_flag(0x20000); }
-
-TItem *TObjPlayer::get_equipped_item(s32 slot) { return get_slot_value(equipped_items.items, slot); }
-
-s32 TObjPlayer::get_hp_bonus() { return hp_bonus; }
-
-s32 TObjPlayer::get_tp_bonus() { return tp_bonus; }
-
-void TObjPlayer::set_tp(s16 value) { tp = value; }
-
-void TItem::show() { item_flags &= ~ITEM_FLAG_HIDDEN; }
-
-void TItem::hide() { item_flags |= ITEM_FLAG_HIDDEN; }
-
-int TItem::is_hidden() { return item_flags & ITEM_FLAG_HIDDEN; }
-
-u8 TItem::get_item_type() { return item_type; }
-
-u16 TItem::get_owner_client() { return owner_client_id; }
-
-s8 TItem::get_mode() { return mode; }
-
-int TItem::is_at_tekker() { return test_item_flags(0x80); }
-
-void TItem::add_item_flags(u32 mask) { item_flags |= mask; }
-
-void TItem::clear_item_flags(u32 mask) { item_flags &= ~mask; }
-
-u32 TItem::test_item_flags(u32 mask) { return item_flags & mask; }
-
-u8 TItem::get_motion_type() { return 0; }
-
-// The copies of header inlines this file emits, in the original's order.
-s8 TItem::get_attach_slot() { return 0; }
-
-#ifdef __MWERKS__
-void __sinit_TItem_cpp() {
-    __ct__8FlagWordFv(&item_render_state);
-}
-#endif
-
 void init_item_system() {
     item_registry_count = 0;
     item_registry_sorted_entries = new TItem *[ITEM_REGISTRY_CAPACITY];
@@ -324,6 +125,8 @@ void init_item_system() {
     init_game_resources();
     advance_item_system_generation();
 }
+
+#include "pso/item/TItemHelpers.h"
 
 void free_item_system() {
     free_item_globals();

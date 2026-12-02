@@ -574,7 +574,6 @@ force_active:
   - disk_error_msg_last
   - disk_error_msg_table
   - download_list_window__6TLobby
-  - lobby_join_entries_dtor_chain
   - join_entry_window_obj__6TLobby
   - join_lobby_controller__6TLobby
   - join_lobby_idle_timer__6TLobby
@@ -1398,7 +1397,7 @@ force_active:
   - __ct__21TItemWeaponPArmsBladeFP7TObjectPUc
   - __ct__21TItemShootRocketPunchFP22TItemWeaponRocketPunchPC3VecPC3Vecf
   - __ct__23TItemWeaponSealedJSwordFP7TObjectPUc
-  - copy_disp_config_palette__FP18TPlyDispConfigSmthP18TPlyDispConfigSmth
+  - __as__18TPlyDispConfigSmthFRC18TPlyDispConfigSmth
   - collect_body_contacts__FP16CollisionBodySetll
   - set_battle_param_slot__FiP14TObjCollidable
   - copy_collision_box__FP12CollisionBoxPC12CollisionBox
@@ -2770,7 +2769,6 @@ force_active:
   - __restore_gpr
   - __save_fpr
   - __save_gpr
-  - __sinit_TItem_cpp__Fv
   - __start
   - __str2dec
   - __timesdec
@@ -5007,7 +5005,6 @@ force_active:
   - __ct__12TPlyJoinGameFv
   - __ct__11TTecGiBartaFP8TObjBaseP3Vecll
   - __ct__9TTecMegidFP8TObjBaseP3Vecll
-  - __sinit_TLobby_cpp__Fv
   - __ct__15TTecGrantsFlashFlP7TObjectP3Vecf
   - __ct__18TItemWeaponHandgunFP7TObjectPUc
   - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
@@ -5070,7 +5067,7 @@ force_active:
   - pop_fade_color__23TEquippedWeaponDrawTaskFv
   - copy_from__18TextureUvAnimationFP18TextureUvAnimation
   - copy_matrix__22TObjTombstoneDropRatesFPC22TObjTombstoneDropRates
-  - copy_member_record__6TLobbyFP18TPlyJoinLobbyEntryP18TPlyJoinLobbyEntry
+  - __as__18TPlyJoinLobbyEntryFR18TPlyJoinLobbyEntry
   - __as__14BmlMotionEntryFR14BmlMotionEntry
   - copy_move_params__23TObjOnlineEndingHexMoveFP19EndingHexLineParamsPC19EndingHexLineParams
   - copy_network_info_cipher_block__FPUlPUl
@@ -5348,7 +5345,6 @@ force_active:
   - __dt__13LabelValueRowFv
   - destroy_if_keyboard_idle__9TSaveChCrFv
   - __dt__17TItemFollowEffectFv
-  - destroy_lobby_join_entries__FPvs
   - destroy_lobby_ui__6TLobbyFv
   - destroy_dead_spots__19TPlayerBattleCtrl4PFP7TObject
   - destroy_matching_children__6TLobbyFv
@@ -5670,7 +5666,6 @@ force_active:
   - enable_particles__13TBoss5GryphonFv
   - encrypt_download_data__22TQuestVmDownLoadServerFPUll
   - end_invincibility__8TItemMagFv
-  - end_of_render_root_dtor_chain
   - ending_ab_class_name
   - ending_player
   - ending_player_class_type
@@ -6010,7 +6005,6 @@ force_active:
   - state_action_noop__13TBoss5GryphonFv
   - set_tombstone_position
   - __as__22ChoiceSearchResultListFRC22ChoiceSearchResultList
-  - __sinit_CsnQuery_cpp__Fv
   - copy_graph_sample__FP14TDLGraphSampleP14TDLGraphSample
   - draw_digit_quad__17TDuelEffectNumberFP14QuadSpriteRectPffff
   - canadin_capture_node_points__FP10NJS_OBJECT
@@ -6037,10 +6031,10 @@ force_active:
   - set_bank__18TPlyDispConfigSmthFv
   - decrement_state__19PhotonBlastDonationFv
   - initialize_battle__17TPlayerBattleCtrlFv
-  - copy_arrow_color_entry__FP16TArrowColorEntryP16TArrowColorEntry
+  - __ct__16TArrowColorEntryFRC16TArrowColorEntry
   - bswap__18ChoiceSearchResultFv
   - bswap__21ChoiceSearchReconnectFv
-  - copy_choice_search_result__FP18ChoiceSearchResultP18ChoiceSearchResult
+  - __ct__18ChoiceSearchResultFRC18ChoiceSearchResult
   - bswap__Q222TPlyChoiceSearchConfig5EntryFv
   - bswap__18ChoiceSearchOptionFv
   - bswap__14QuestListEntryFv
@@ -7019,7 +7013,6 @@ force_active:
   - pad_status
   - keyboard_poll_key_codes
   - keyboard_repeat_key_codes
-  - keyboard_task_object_dtor_chain
   - class_name__9TKomorebi
   - komorebi_last_uv_update_frame
   - labo_design_entry_table
@@ -7709,15 +7702,11 @@ force_active:
   - fly_nest_vertex_list
   - wolf_param_table
   - bm5_wolf_zero_vector
-  - bm5_wolf_pack_member_list_dtor_chain
-  - bm5_wolf_instance_list_dtor_chain
   - player_render_texlist
   - gibon_stat_handle_a_table
   - gibon_stat_handle_b_table
   - gibon_param_table
   - bm5_gibon_u_zero_vector
-  - bm5_gibon_u_pack_member_list_dtor_chain
-  - bm5_gibon_u_instance_list_dtor_chain
   - slime_tail_node_capture
   - TObjEneRe4Bit_attack_handles
   - TObjEneRe4Bit_resistance_handles
@@ -8138,7 +8127,6 @@ force_active:
   - maccmp
   - mag_accumulate_drift__FPfPlPfPlPSc
   - mag_sub_transition_frames
-  - main_task_dtor_chain
   - make_players__6TLobbyFv
   - map_pad_buttons__FUs
   - mark_done__12TBoss4ThanksFv
@@ -8334,7 +8322,6 @@ force_active:
   - npc_hosa_resource_descriptor
   - npc_lappy_animation_table
   - npc_player_collision_body_part
-  - npc_player_char_data_dtor_chain
   - npc_normal_set_34
   - number_format_digit_buffer
   - obj_camera_class_name
@@ -13198,8 +13185,6 @@ force_active:
   - refresh_submenu__15TWindowMainMenuFP20TWindowMainMenuEntry
   - refresh_target_marker__11TMainCursorFv
   - refresh_target_periodically__13TBoss5GryphonFv
-  - __sinit_TObjEneBm5Wolf_cpp__Fv
-  - __sinit_TObjEneBm5GibonU_cpp__Fv
   - register_in_world__5TItemFl
   - register_photon_blasts__8TItemMagFv
   - release__11TOVS2Wall01Fv

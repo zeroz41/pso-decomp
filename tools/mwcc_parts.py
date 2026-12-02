@@ -57,14 +57,20 @@ def inspect_mwcat_orphans(path):
         need(len(matches) == 1, reason)
         return matches[0]
 
-    text_idx = unique(lambda s: s["name"] == ".text", "missing/duplicate .text")
-    cat_idx = unique(lambda s: s["name"] == ".mwcats.text", "missing/duplicate catalog")
+    text_idxs = [i for i, sec in enumerate(sections) if sec["name"] == ".text"]
+    cat_idxs = [i for i, sec in enumerate(sections) if sec["name"] == ".mwcats.text"]
+    need(text_idxs, "missing .text")
     sym_idx = unique(lambda s: s["type"] == 2, "missing/ambiguous symbol table")
-    text, cat, symsec = sections[text_idx], sections[cat_idx], sections[sym_idx]
-    need(text["type"] == 1 and text["flags"] & 6 == 6, "not allocated code")
-    need(cat["type"] == 0xCA2A82C2 and cat["link"] == text_idx,
-         "catalog does not identify this .text")
-    need(cat["size"] > 0 and cat["size"] % 8 == 0, "partial catalog record")
+    symsec = sections[sym_idx]
+    # With -sym on an object holds several .text sections, each with its own
+    # catalog linked to it through sh_link.
+    cat_for_text = {}
+    for cat_idx in cat_idxs:
+        link = sections[cat_idx]["link"]
+        need(link in text_idxs and link not in cat_for_text,
+             "catalog does not identify one .text")
+        cat_for_text[link] = cat_idx
+    need(set(cat_for_text) == set(text_idxs), "missing/duplicate catalog")
     need(symsec["entsize"] == 16 and symsec["size"] % 16 == 0,
          "unknown symbol layout")
     need(0 <= symsec["link"] < shnum, "bad symbol strings")
@@ -76,11 +82,13 @@ def inspect_mwcat_orphans(path):
         symbols.append(dict(name=string(strtab, nameoff), value=value, size=size,
                             bind=info >> 4, type=info & 15, section=shndx))
 
-    # Read every relocation, not just catalog entries: a section-symbol plus
-    # addend can otherwise expose a supposedly superseded part to live code.
+    # Read every relocation of allocated sections and catalogs, not just catalog
+    # entries: a section-symbol plus addend can otherwise expose a supposedly
+    # superseded part to live code. Debug relocations are skipped: mwld drops
+    # what they point at along with the part.
     relocs = []
-    cat_relocs = {}
-    text_reloc_offsets = set()
+    cat_relocs = {cat_idx: {} for cat_idx in cat_idxs}
+    text_reloc_offsets = {text_idx: set() for text_idx in text_idxs}
     for sec in sections:
         need(sec["type"] != 9, "REL addends are not supported")
         if sec["type"] != 4:
@@ -89,6 +97,9 @@ def inspect_mwcat_orphans(path):
              "relocation uses another/invalid table")
         need(sec["entsize"] == 12 and sec["size"] % 12 == 0,
              "unknown relocation layout")
+        source = sections[sec["info"]]
+        if not source["flags"] & 2 and sec["info"] not in cat_relocs:
+            continue  # debug info (-sym on) may point at a superseded part; mwld drops it
         data = payload(sec)
         for off in range(0, len(data), 12):
             offset, info, addend = struct.unpack_from(">IIi", data, off)
@@ -98,11 +109,37 @@ def inspect_mwcat_orphans(path):
                  "out-of-bounds relocation")
             rel = (source_idx, offset, target_idx, kind, addend)
             relocs.append(rel)
-            if source_idx == text_idx:
-                text_reloc_offsets.add(offset)
-            if source_idx == cat_idx:
-                need(offset not in cat_relocs, "duplicate catalog relocation")
-                cat_relocs[offset] = rel
+            if source_idx in text_reloc_offsets:
+                text_reloc_offsets[source_idx].add(offset)
+            if source_idx in cat_relocs:
+                need(offset not in cat_relocs[source_idx], "duplicate catalog relocation")
+                cat_relocs[source_idx][offset] = rel
+
+    total_text = 0
+    total_rows = 0
+    total_canonical = 0
+    discarded_all = []
+    for text_idx in text_idxs:
+        text, cat = sections[text_idx], sections[cat_for_text[text_idx]]
+        rows, canonical, discarded = _inspect_text_section(
+            need, payload, symbols, relocs, text_idx, text, cat,
+            cat_relocs[cat_for_text[text_idx]], text_reloc_offsets[text_idx],
+            {i for i in text_idxs if i > text_idx})
+        total_text += text["size"]
+        total_rows += len(rows)
+        total_canonical += len(canonical)
+        discarded_all.extend(discarded)
+
+    return dict(text_size=total_text, records=total_rows, canonical_records=total_canonical,
+                discarded_bytes=sum(row["size"] for row in discarded_all),
+                discarded=discarded_all)
+
+
+def _inspect_text_section(need, payload, symbols, relocs, text_idx, text, cat,
+                          cat_relocs, text_reloc_offsets, later_text_idxs):
+    need(text["type"] == 1 and text["flags"] & 6 == 6, "not allocated code")
+    need(cat["type"] == 0xCA2A82C2, "unknown catalog type")
+    need(cat["size"] > 0 and cat["size"] % 8 == 0, "partial catalog record")
 
     catdata = payload(cat)
     rows = []
@@ -116,10 +153,11 @@ def inspect_mwcat_orphans(path):
         _, _, target_idx, kind, addend = cat_relocs[off + 4]
         need(kind == 1 and addend == 0, "function-part relocation is not plain ADDR32")
         sym = symbols[target_idx]
-        need(sym["type"] == 2 and sym["section"] == text_idx and sym["size"] > 0,
+        need(sym["type"] == 2 and sym["size"] > 0
+             and (sym["section"] == text_idx or sym["section"] in later_text_idxs),
              "function part does not target a defined text function")
         need(cursor + size <= text["size"], "function parts exceed text")
-        rows.append(dict(start=cursor, end=cursor + size, size=size,
+        rows.append(dict(section=text_idx, start=cursor, end=cursor + size, size=size,
                          target=target_idx, name=sym["name"], record=off))
         cursor += size
     need(cursor == text["size"] and len(cat_relocs) == len(rows),
@@ -128,7 +166,8 @@ def inspect_mwcat_orphans(path):
     canonical = {}
     for row in rows:
         sym = symbols[row["target"]]
-        if row["start"] == sym["value"] and row["size"] == sym["size"]:
+        if (sym["section"] == text_idx and row["start"] == sym["value"]
+                and row["size"] == sym["size"]):
             need(row["target"] not in canonical, "ambiguous canonical record")
             canonical[row["target"]] = row
     text_functions = {i for i, sym in enumerate(symbols)
@@ -137,12 +176,16 @@ def inspect_mwcat_orphans(path):
 
     discarded = []
     for row in rows:
-        if canonical[row["target"]] is row:
+        if canonical.get(row["target"]) is row:
             continue
         sym = symbols[row["target"]]
         # Narrowly recognize an earlier stale descriptor whose symbol was
-        # replaced by a later strong definition in this same object.
-        need(sym["bind"] == 1 and sym["value"] >= row["end"],
+        # replaced by a later strong definition in this same object: later in
+        # this section, or in a .text section that links after it (-sym on).
+        # A stale part whose definition links before it is not recognized
+        # (the object is refused) because no build has shown which copy mwld keeps.
+        later = sym["section"] != text_idx or sym["value"] >= row["end"]
+        need(sym["bind"] == 1 and later,
              "duplicate part lacks a later GLOBAL canonical definition")
         discarded.append(row)
 
@@ -182,8 +225,7 @@ def inspect_mwcat_orphans(path):
         target = disp if word & 2 else off + disp
         need(not overlaps(target, target + 1), "live direct branch targets discarded text")
 
-    return dict(text_size=len(code), records=len(rows), canonical_records=len(canonical),
-                discarded_bytes=sum(row["size"] for row in discarded), discarded=discarded)
+    return rows, canonical, discarded
 
 
 def mwcat_discarded_text_bytes(path):

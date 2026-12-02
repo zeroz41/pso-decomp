@@ -1001,7 +1001,7 @@ void TObjPlayer::init_action_palette_defaults() {
 }
 
 void TObjPlayer::init_player_substructs(u8 *data) {
-    copy_disp_config(&action_palettes, (TPlyDispConfig *)data);
+    action_palettes = *(TPlyDispConfig *)data;
     init_action_palette_defaults();
 }
 
@@ -3161,6 +3161,11 @@ void apply_class_level_growth(s8 cls, s32 level, stats *st) {
     }
 }
 
+inline EquippedItemSlot::EquippedItemSlot() {
+    slot = 0;
+    item = NULL;
+}
+
 // Battle rule "level": rebuilds the stats as the class base plus the growth of every level row up to
 // `level`, then puts back the equipment the new stats still allow (units last, and only over an armor).
 void TObjPlayer::apply_battle_level_reset(s32 level) {
@@ -5115,6 +5120,11 @@ void TObjPlayer::send_local_player_visible() {
         cmd.header.client_id = p->get_entity_id();
         cmd.send();
     }
+}
+
+inline G_SetPlayerVisible_6x23 &G_SetPlayerVisible_6x23::operator=(const G_SetPlayerVisible_6x23 &src) {
+    copy_subcommand_header(this, &src);
+    return *this;
 }
 
 void handle_6x23_set_player_visible(G_SetPlayerVisible_6x23 *command) {

@@ -95,10 +95,6 @@ void begin_constant_color_draw_self(NJS_ARGB *color);
 void restore_model_draw_state(void *owner);
 void save_model_draw_state(void *owner);
 f64 sqrt_double(f64 x);
-// sqrt_double's constants 0.0, 0.5 and 3.0 (RenderUtilData.cpp).
-extern const f64 sqrt_double_zero[];
-extern const f64 sqrt_double_half[];
-extern const f64 sqrt_double_three[];
 void restore_model_render_flags(void *owner);
 void restore_model_material_color(void *owner);
 void restore_chunk_polygon_masks(void *owner);

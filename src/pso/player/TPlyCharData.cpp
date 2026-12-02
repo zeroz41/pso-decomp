@@ -10,12 +10,21 @@
 
 TPlyCharData::~TPlyCharData() {}
 
-// Built with -inline off: each in-class inline the display config's constructor
-// and destructor call comes out right after its first caller (~TPlyDispConfigSmth
-// and ~gc_tag after the destructor; TPlyDispConfigSmth(), gc_tag() and gc_tag::init()
-// after the constructor).
 TPlyDispConfig::~TPlyDispConfig() {}
+
+gc_tag::~gc_tag() {}
+
 TPlyDispConfig::TPlyDispConfig() {}
+
+TPlyDispConfigSmth::TPlyDispConfigSmth() { bank = 0; }
+
+gc_tag::gc_tag() { init(); }
+
+void gc_tag::init() {
+    tag0 = 0;
+    tag1 = 0;
+    tag2 = 0;
+}
 
 void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
     tag0 = src->tag0;

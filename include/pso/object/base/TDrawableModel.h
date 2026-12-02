@@ -8,7 +8,7 @@ struct NJS_OBJECT;
 class TDrawableModel {
 public:
     NJS_OBJECT *model;
-    virtual ~TDrawableModel() {}
+    virtual ~TDrawableModel();
     virtual void draw_model();
     NJS_OBJECT *get_model();
     TDrawableModel();

@@ -1,3 +1,4 @@
+#define OFFLINEGAMESCENE_CPP
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/quest/TQuestManager.h"
 #include "types.h"
@@ -97,7 +98,6 @@
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/system/CxxRuntime.h"
 #include "pso/map/MapCollisionSetup.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
@@ -653,44 +653,8 @@ void reset_view_count(void) { split_screen_view_count = 1; }
 
 void clear_ult_map() { ult_map_flag = 0; }
 
+#include "pso/system/scene/OfflineGameSceneHelpers.h"
+
 void TScene::set_scene(int scene) { scene_resource_index = scene; }
 
-
-// The global character record. On CodeWarrior the original's static initializer precedes this
-// file's inline copies, which a compiler-generated one never does, so the
-// initializer is spelled out; other compilers construct the record themselves.
-#ifdef __MWERKS__
-static void __sinit_OfflineGameScene_cpp();
-#endif
-#pragma push
-#pragma suppress_init_code on
-#pragma no_static_dtors on
-static DestructorChain global_character_data_dtor_chain;
 TPlyCharData global_character_data;
-#pragma pop
-#ifdef __MWERKS__
-__declspec(section ".ctors") static void *const offline_game_scene_initializer = (void *)__sinit_OfflineGameScene_cpp;
-
-static void __sinit_OfflineGameScene_cpp() {
-    __register_global_object(__ct__12TPlyCharDataFv(&global_character_data),
-        __dt__12TPlyCharDataFv, &global_character_data_dtor_chain);
-}
-#endif
-
-void TLobby::reset_quest_counter() { lobby_quest_progress_flag = 0; }
-
-void TLobby::set_cleanup_flag() { quest_warp_enabled = 1; }
-
-void TObjDoor::reset_instance() {
-    door_masterkey_on = 0;
-}
-
-void TLobby::reset_door_state() { switch_doors_force_closed = 0; }
-
-inline void TCameraCtrl::reset_mode() { camera_mode = 0; }
-
-inline void TCameraCtrl::set_camera_id(int id) { camera_id = id; }
-
-inline void TCameraCtrl::set_mode(int mode) { camera_mode = mode; }
-
-inline s8 TCameraCtrl::get_view_state() { return active_view; }

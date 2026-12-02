@@ -99,8 +99,10 @@ SHF_ALLOC = 0x2
 
 
 def elf_alloc_section_layout(path: Path) -> dict[str, tuple[int, int]]:
-    """{section name: (size, alignment)} for each allocated section of a
-    big-endian ELF32 object (mwcc .o). Pure-python: no objdump needed."""
+    """{section name: (size, alignment)} for each allocated section name of a
+    big-endian ELF32 object (mwcc .o). Sections of one name (-sym on) are
+    combined in index order: size includes the padding between them and
+    alignment is the strictest of them. Pure-python: no objdump needed."""
     b = path.read_bytes()
     if b[:4] != b"\x7fELF":
         return {}
@@ -117,7 +119,19 @@ def elf_alloc_section_layout(path: Path) -> dict[str, tuple[int, int]]:
         if not (flags & SHF_ALLOC) or size == 0 or typ == 0:
             continue
         end = strtab.index(b"\0", name_off)
-        out[strtab[name_off:end].decode()] = (size, alignment)
+        name = strtab[name_off:end].decode()
+        if name in out:
+            # -sym on: more sections of one name, linked one after another. The
+            # first one's alignment places the unit and the size includes the
+            # padding before each later one. A later section aligned more
+            # strictly than the first is padded by the absolute address, so
+            # require the unit start to meet its alignment too: then the
+            # padding counted here is the padding mwld adds.
+            prev, start_alignment = out[name]
+            pad = -prev % max(alignment, 1)
+            out[name] = (prev + pad + size, max(start_alignment, alignment))
+        else:
+            out[name] = (size, alignment)
     return out
 
 
@@ -554,7 +568,12 @@ def unreferenced_weak_object_bytes(path: Path) -> dict[str, int]:
              be(shoff + i * shentsize + 16), be(shoff + i * shentsize + 20),
              be(shoff + i * shentsize + 24)) for i in range(shnum)]  # name, type, off, size, link
     shstr = b[hdrs[shstrndx][2]:hdrs[shstrndx][2] + hdrs[shstrndx][3]]
-    referenced = {be(o + 4) >> 8 for _, typ, off, size, _ in hdrs if typ == 4  # SHT_RELA
+    flags = [be(shoff + i * shentsize + 8) for i in range(shnum)]
+    rela_targets = [be(shoff + i * shentsize + 28) for i in range(shnum)]  # sh_info
+    # Only relocations of allocated sections keep an object: -sym on debug info
+    # names every static, used or not.
+    referenced = {be(o + 4) >> 8 for i, (_, typ, off, size, _) in enumerate(hdrs)
+                  if typ == 4 and flags[rela_targets[i]] & SHF_ALLOC  # SHT_RELA
                   for o in range(off, off + size, 12)}
     dol = _dol_symbol_names()
     out: dict[str, int] = {}
@@ -636,10 +655,13 @@ def section_alignment_mismatch(u: dict) -> list[str]:
 
 
 def elf_function_order_by_section(path: Path) -> dict[str, list[str]]:
-    """Defined functions in address order within each allocated ELF section.
+    """Defined functions in link order within each allocated ELF section name.
 
-    ELF section indices are object-local: .init can precede .text in a split
-    object and follow it in the compiler's object without changing link order.
+    Sections of one name (-sym on puts header code in extra .text sections)
+    are taken in section index order, which is the order the linker lays them
+    out. ELF section indices are otherwise object-local: .init can precede
+    .text in a split object and follow it in the compiler's object without
+    changing link order.
     """
     b = path.read_bytes()
     if b[:4] != b"\x7fELF":
@@ -664,15 +686,15 @@ def elf_function_order_by_section(path: Path) -> dict[str, list[str]]:
                 continue
             section = shstr[section_name:shstr.index(b"\0", section_name)].decode()
             name = strtab[name_off:strtab.index(b"\0", name_off)].decode()
-            rows.append((section, val, name))
+            rows.append((section, shndx, val, name))
     order: dict[str, list[str]] = {}
-    for section, _, name in sorted(rows):
+    for section, _, _, name in sorted(rows):
         order.setdefault(section, []).append(name)
     return order
 
 
 def elf_function_order(path: Path) -> list[str]:
-    """Functions ordered by section name, then address within that section."""
+    """Functions ordered by section name, then link order (section index, then address)."""
     return [name for names in elf_function_order_by_section(path).values() for name in names]
 
 

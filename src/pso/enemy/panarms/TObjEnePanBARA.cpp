@@ -1,3 +1,4 @@
+#define TOBJENEPANBARA_CPP
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/EnemyPlacement.h"
@@ -118,106 +119,26 @@ const f32 panbara_max_move_speed[2] = {0.6f, 0.3f};
 
 const s32 panbara_retreat_angle_offset[2] = {0x800, -0x800};
 
-// spawn_npc_pair's NPC descriptors (local initialisers; their templates end the TU's .rodata). spawn_npc_pair fills
-// in the bml's motion table before TLobby::spawn_npc_enemy.
-
-// The unit's static initializer fills panarms_state_fn_table; spelled out because it precedes the functions after it.
-void __sinit_TObjEnePanBARA_cpp();
-__declspec(section ".ctors") static void *const panarms_global_initializer = (void *)__sinit_TObjEnePanBARA_cpp;
 // Indexed by the half's state: set_state runs enter, run_task runs update.
-extern PanBARAState panarms_state_fn_table[17];
-
-void ModelNodePositionCapture::clear() { set_chunk_model_node_callback(0); }
-
-s32 TObjEnePanBARA::is_chasing_or_attacking() {
-    return state == 9 || state == 11;
-}
-
-int TObjEnePanBARA::find_nearest_enemy_with_flag_alt_target(Vec *direction, f32 range) {
-    s32 target_id;
-    this->actorFlags = (s32) (this->actorFlags | 0x02000000);
-    target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32) (this->actorFlags & 0xFDFFFFFF);
-    return static_cast<u16>(target_id);
-}
-
-#pragma push
-#pragma fp_contract on
-void TObjEnePanBARA::set_random_action_timer(int minimum, int range) {
-    action_timer = (s32)((f32)range * random_ratio() + (f32)minimum);
-}
-#pragma pop
-
-s32 TObjEnePanBARA::is_below_half_hp() {
-    u8 result = 0;
-    if (half_index == 0 && !partner->is_dying() && heal_called == 0 && hp <= split_hp / 2) {
-        result = 1;
-    }
-    return result;
-}
-
-s32 TObjEnePanBARA::has_reached_partner() {
-    return (u8)(state == 14);
-}
-
-s32 TObjEnePanBARA::is_moving_to_partner() {
-    return (u8)(state == 13);
-}
-
-s32 TObjEnePanBARA::check_can_attack() {
-    u8 result = 0;
-    if (partner_death_seen == 0 && partner->is_dying()) {
-        result = 1;
-    }
-    return result;
-}
-
-s32 TObjEnePanBARA::is_phase_12() {
-    return (u8)(state == 12);
-}
-
-void TObjMotion::clear_motion_flags(s32 flags) {
-    motion_flags &= ~flags;
-}
-
-void __sinit_TObjEnePanBARA_cpp() {
-    panarms_state_fn_table[0].enter = &TObjEnePanBARA::reset_state;
-    panarms_state_fn_table[0].update = &TObjEnePanBARA::snap_to_parent_position;
-    panarms_state_fn_table[1].enter = &TObjEnePanBARA::init_split;
-    panarms_state_fn_table[1].update = &TObjEnePanBARA::handle_split_flag;
-    panarms_state_fn_table[2].enter = &TObjEnePanBARA::start_action;
-    panarms_state_fn_table[2].update = &TObjEnePanBARA::update_wait;
-    panarms_state_fn_table[3].enter = &TObjEnePanBARA::init_state_1;
-    panarms_state_fn_table[3].update = &TObjEnePanBARA::update_move_to_target;
-    panarms_state_fn_table[4].enter = &TObjEnePanBARA::init_state_16;
-    panarms_state_fn_table[4].update = &TObjEnePanBARA::update_slide_in;
-    panarms_state_fn_table[5].enter = &TObjEnePanBARA::restore_from_linked_object;
-    panarms_state_fn_table[5].update = &TObjEnePanBARA::update_hit_state;
-    panarms_state_fn_table[6].enter = &TObjEnePanBARA::enter_damage;
-    panarms_state_fn_table[6].update = &TObjEnePanBARA::apply_effect_if_flagged;
-    panarms_state_fn_table[7].enter = &TObjEnePanBARA::enter_dead;
-    panarms_state_fn_table[7].update = &TObjEnePanBARA::update_dead;
-    panarms_state_fn_table[8].enter = &TObjEnePanBARA::enter_vanished;
-    panarms_state_fn_table[8].update = &TObjEnePanBARA::update_vanished;
-    panarms_state_fn_table[9].enter = &TObjEnePanBARA::init_state_2;
-    panarms_state_fn_table[9].update = &TObjEnePanBARA::update_chase_target;
-    panarms_state_fn_table[10].enter = &TObjEnePanBARA::init_action;
-    panarms_state_fn_table[10].update = &TObjEnePanBARA::update_retreat;
-    panarms_state_fn_table[11].enter = &TObjEnePanBARA::init_attack_state2;
-    panarms_state_fn_table[11].update = &TObjEnePanBARA::update_attack;
-    panarms_state_fn_table[12].enter = &TObjEnePanBARA::enter_call_partner;
-    panarms_state_fn_table[12].update = &TObjEnePanBARA::update_call_partner;
-    panarms_state_fn_table[13].enter = &TObjEnePanBARA::start_phase2_timer150;
-    panarms_state_fn_table[13].update = &TObjEnePanBARA::update_move_to_partner;
-    panarms_state_fn_table[14].enter = &TObjEnePanBARA::start_phase3_timer12;
-    panarms_state_fn_table[14].update = &TObjEnePanBARA::update_move_timer;
-    panarms_state_fn_table[15].enter = &TObjEnePanBARA::init_open_state;
-    panarms_state_fn_table[15].update = &TObjEnePanBARA::update_heal;
-    panarms_state_fn_table[16].enter = &TObjEnePanBARA::init_attack_state;
-    panarms_state_fn_table[16].update = &TObjEnePanBARA::update_action_timer;
-}
-
-PanBARAState panarms_state_fn_table[17] = {};
+PanBARAState panarms_state_fn_table[17] = {
+    { &TObjEnePanBARA::reset_state, &TObjEnePanBARA::snap_to_parent_position },
+    { &TObjEnePanBARA::init_split, &TObjEnePanBARA::handle_split_flag },
+    { &TObjEnePanBARA::start_action, &TObjEnePanBARA::update_wait },
+    { &TObjEnePanBARA::init_state_1, &TObjEnePanBARA::update_move_to_target },
+    { &TObjEnePanBARA::init_state_16, &TObjEnePanBARA::update_slide_in },
+    { &TObjEnePanBARA::restore_from_linked_object, &TObjEnePanBARA::update_hit_state },
+    { &TObjEnePanBARA::enter_damage, &TObjEnePanBARA::apply_effect_if_flagged },
+    { &TObjEnePanBARA::enter_dead, &TObjEnePanBARA::update_dead },
+    { &TObjEnePanBARA::enter_vanished, &TObjEnePanBARA::update_vanished },
+    { &TObjEnePanBARA::init_state_2, &TObjEnePanBARA::update_chase_target },
+    { &TObjEnePanBARA::init_action, &TObjEnePanBARA::update_retreat },
+    { &TObjEnePanBARA::init_attack_state2, &TObjEnePanBARA::update_attack },
+    { &TObjEnePanBARA::enter_call_partner, &TObjEnePanBARA::update_call_partner },
+    { &TObjEnePanBARA::start_phase2_timer150, &TObjEnePanBARA::update_move_to_partner },
+    { &TObjEnePanBARA::start_phase3_timer12, &TObjEnePanBARA::update_move_timer },
+    { &TObjEnePanBARA::init_open_state, &TObjEnePanBARA::update_heal },
+    { &TObjEnePanBARA::init_attack_state, &TObjEnePanBARA::update_action_timer },
+};
 
 ModelNodePositionEntry panbara_capture_nodes[2] = {
     { 3 },
@@ -231,6 +152,8 @@ s32 panarms_turn_delta_table[2] = { ANGLE_DEGREES(90), -ANGLE_DEGREES(90) };
 TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *setData, s32 index) {
     return new TObjEnePanBARA(new TObjControl(tl_04), setData, index);
 }
+
+#include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
 
 TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index) : TObjEnemy(parent) {
     s32 i;
@@ -1349,6 +1272,7 @@ void TObjEnePanBARA::update_action_timer() {
     }
 }
 
+// Fills in the bml's motion table of each NPC descriptor before TObjNpcEnemy::register_animated_chunk.
 void TObjEnePanarms::spawn_npc_pair() {
     NpcAnimationBinding binding_a = { NULL, panbara_pal_motion_params, 0, 1, 10 };
     BmlMotionEntry *motions = panarms_entry_params_resource->motions;

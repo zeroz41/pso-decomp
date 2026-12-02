@@ -1,3 +1,4 @@
+#define GUILDCARDRECORD_CPP
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/player/GuildCardEntry.h"
@@ -24,18 +25,12 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/PlayerSlots.h"
 #include <dolphin/os/OSInterrupt.h>
-#include "pso/system/CxxRuntime.h"
 #include "pso/enemy/BattleParamTables.h"
 
 
-// On CodeWarrior their constructors run from __sinit_GuildCardRecord_cpp, spelled out below because the
-// original's static initializer precedes this file's inline copies; other compilers construct them.
-#pragma push
-#pragma suppress_init_code on
 GuildCardRecord selected_guild_card_record;
 // inferred: the com-card list; init_player_entry fills it, com_card_entry_count records are live
 GuildCardRecord com_card_entries[8];
-#pragma pop
 
 s32 guild_card_next_serial;
 int com_card_entry_count;
@@ -223,36 +218,7 @@ s32 remove_com_card_by_id(u32 id) {
 void TLobby::reset_com_card_list() { com_card_entry_count = 0; TLobby::clear_flag_bit2(); }
 
 void TLobby::reset_state() { TLobby::reset_com_card_list(); }
+
+#include "pso/network/GuildCardRecordHelpers.h"
+
 void reset_com_card_list_callback(void) { TLobby::reset_com_card_list(); }
-
-
-// CodeWarrior: the original's static initializer precedes this file's inline copies.
-#ifdef __MWERKS__
-static void __sinit_GuildCardRecord_cpp();
-__declspec(section ".ctors") static void *const com_card_global_initializer = (void *)__sinit_GuildCardRecord_cpp;
-
-static void __sinit_GuildCardRecord_cpp() {
-    __ct__15GuildCardRecordFv(&selected_guild_card_record);
-    __construct_array(com_card_entries, __ct__15GuildCardRecordFv, NULL, sizeof(GuildCardRecord), 8);
-}
-#endif
-
-GuildCardRecord::GuildCardRecord() {}
-
-s32 GuildCardRecord::get_serial() const { return serial; }
-
-int TLobby::get_com_card_data() { return com_card_entry_count; }
-
-char *GuildCardRecord::get_sub_disp_ptr() { return ext.player_name; }
-
-s32 GuildCardRecord::get_id() { return id; }
-
-
-
-void set_short_mail_flag_bit2(void) {
-    short_mail_flags |= 4;
-}
-
-void TLobby::clear_flag_bit2() {
-    short_mail_flags &= 0xFFFFFFFB;
-}

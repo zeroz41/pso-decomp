@@ -234,7 +234,6 @@ pso/animation/SampledMotionPoints.cpp
 pso/boss/darkfalz/ModelNodeTables.cpp
 pso/boss/darkfalz/TBoss4CheckEmpty.cpp
 pso/boss/darkfalz/TBoss4DarkFalz_States.cpp
-pso/boss/darkfalz/DarkFalzAccessors.cpp
 pso/boss/darkfalz/TBoss4Fade.cpp
 pso/boss/darkfalz/TBoss4Thanks.cpp
 pso/boss/darkfalz/TBoss4Type1.cpp
@@ -1166,7 +1165,6 @@ pso/network/NetAuthSecrets.c
 pso/network/NetworkTransport.c
 pso/network/TGameProtocol.cpp
 pso/network/TProtocol.cpp
-pso/network/protocol/packet_classes.cpp
 pso/network/TTcpSocket.cpp
 pso/npc/TObjNpcAHM01.cpp
 pso/npc/TObjNpcARM00.cpp
@@ -1400,9 +1398,7 @@ pso/quest/TQuestListVM.cpp
 pso/ui/window/TObjNewFloorWin.cpp
 pso/quest/GlobalNewDelete.cpp
 pso/quest/TQuestThread.cpp
-pso/render/RenderUtilData.cpp
 pso/render/render_util.cpp
-pso/render/render_util_head.cpp
 pso/render/ChunkMaterialState.cpp
 pso/render/ChunkTextureStripCollector.cpp
 pso/object/city/TObjCityAirCar_Car.cpp

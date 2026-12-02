@@ -1419,7 +1419,7 @@ TLOC_End::~TLOC_End() {
 #pragma defer_codegen off
 
 
-void set_action_channel_inactive(gc_tag *tag) { *(s16 *)&tag->tag2 |= 1; }
+void set_action_channel_inactive(gc_tag *tag) { tag->tag2 |= 1; }
 
 
 s32 is_channel_active(const gc_tag *tag) {
@@ -1448,7 +1448,7 @@ int matches_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
 }
 
 
-void set_action_channel_active(gc_tag *tag) { *(s16 *)&tag->tag2 &= ~1; }
+void set_action_channel_active(gc_tag *tag) { tag->tag2 &= ~1; }
 
 
 TObjPlayer *PlayerRef::get_player() { return player; }
@@ -1497,7 +1497,7 @@ void CursorTarget::set_entity_id(u16 id) { entity_id = id; }
 void LockOnSelection::update_cursor_pos() { cursor_target.copy_from(&target); }
 
 CursorTarget *CursorTarget::copy_from(CursorTarget *src) {
-    copy_gc_tag(&palette_tag, &src->palette_tag);
+    palette_tag = src->palette_tag;
     entity_id = src->entity_id;
     target_id = src->target_id;
     return this;
