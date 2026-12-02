@@ -469,15 +469,15 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
         VecCopy(&target, &player->position);
     } else {
         target_client = NO_ENTITY_ID;
-        angle = (s32) ((6144.0f * -(((1.0f / 32768.0f) * (f32) rand()) - 0.5f)) + (f32) (s32) rotation.y);
+        angle = (s32) __fmadds(6144.0f, __fnmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f), (f32) (s32) rotation.y);
         VecCopy(&target, &position);
-        target.x += 150.0f * sin_table_lookup(angle);
-        target.z += 150.0f * cos_table_lookup(angle);
+        target.x = __fmadds(150.0f, sin_table_lookup(angle), target.x);
+        target.z = __fmadds(150.0f, cos_table_lookup(angle), target.z);
         if (xyz_distance(&position, &boss6_arena_center) > 390.0f) {
             angle2 = (s32) (65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
             VecCopy(&target, &boss6_arena_center);
-            target.x += 150.0f * sin_table_lookup(angle2);
-            target.z += 150.0f * cos_table_lookup(angle2);
+            target.x = __fmadds(150.0f, sin_table_lookup(angle2), target.x);
+            target.z = __fmadds(150.0f, cos_table_lookup(angle2), target.z);
         }
     }
     target.y = 0.0f;
@@ -1630,7 +1630,7 @@ void TBoss6Type2::request_player_camera_offsets(f32 a, f32 b) {
                     if (cam.z < 47.92f) {
                         sum = 47.92f + dist;
                         cam.z = 47.92f;
-                        dy = 47.92f * dy - k;
+                        dy = __fmsubs(47.92f, dy, k);
                         if (fabs_float(sum) > 1e-05f) {
                             adj = dy / sum;
                             if (adj > 2.5f) {
@@ -1730,19 +1730,19 @@ void TBoss6Type2::spawn_rocks_around_players() {
     for (i = 0; i < cnt; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(pl)) {
-            f32 r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+            f32 r = __fmadds(40.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
             s32 ang = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             VecCopy(&p, &pl->position);
-            p.x += r * sin_table_lookup(ang);
+            p.x = __fmadds(r, sin_table_lookup(ang), p.x);
             p.y = 0.0f;
-            p.z += r * cos_table_lookup(ang);
+            p.z = __fmadds(r, cos_table_lookup(ang), p.z);
             TBoss6RockChase::spawn(this, &p);
             n++;
         }
     }
     while (n < 10) {
-        f32 dx = 283.68796f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f);
-        f32 dz = 283.68796f * (2.0f * ((1.0f / 32768.0f) * (f32)rand()) - 1.0f);
+        f32 dx = 283.68796f * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f);
+        f32 dz = 283.68796f * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f);
         VecCopy(&q, &boss6_arena_center);
         q.x += dx;
         q.z += dz;
@@ -1780,7 +1780,7 @@ s32 TBoss6Type2::snap_to_ground() {
         Vec d = p;
         normalize_vector(&d);
         for (; t > 0.0f; t += -2.0f) {
-            p.x = t * d.x + -10000.0f;
+            p.x = __fmadds(t, d.x, -10000.0f);
             p.y = 10.0f + this->position.y;
             p.z = t * d.z;
             if (project_actor_to_ground(this, &p, 0) != 0) {
@@ -2283,9 +2283,9 @@ void Boss6GridBytes::decode_grid_position(Boss6Type2MoveTarget *target) {
 void Boss6Type2FlowAction::decode_target(Boss6Type2MoveTarget *target) { position.decode_grid_position(target); }
 
 void TBoss6Type2::grid_to_world_pos(s8 grid_x, s8 grid_z, Vec *pos) {
-    pos->x = (f32)((7.874016f * (f32)grid_x) + -10500.0f);
+    pos->x = (f32)__fmadds(7.874016f, (f32)grid_x, -10500.0f);
     pos->y = 0.0f;
-    pos->z = (f32)((7.874016f * (f32)grid_z) + -500.0f);
+    pos->z = (f32)__fmadds(7.874016f, (f32)grid_z, -500.0f);
 }
 
 void TBoss6Type2::world_to_grid_pos(Vec *pos, s8 *grid_x, s8 *grid_z) {

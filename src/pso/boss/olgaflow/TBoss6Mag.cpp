@@ -504,8 +504,6 @@ s32 TBoss6Mag::snap_to_shoulder() {
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss6Mag::fly_toward_target() {
     Vec tgt;
     Vec d;
@@ -546,8 +544,8 @@ s32 TBoss6Mag::fly_toward_target() {
         rotation.y = step_angle_toward(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)), ANGLE_DEGREES(8));
         rotation.x = approach_angle_limited(rotation.x, 0, ANGLE_DEGREES(8));
         VecCopy(&a, &position);
-        a.x += 4.4444447f * sin_table_lookup(rotation.y);
-        a.z += 4.4444447f * cos_table_lookup(rotation.y);
+        a.x = __fmadds(4.4444447f, sin_table_lookup(rotation.y), a.x);
+        a.z = __fmadds(4.4444447f, cos_table_lookup(rotation.y), a.z);
         if (project_actor_to_ground(this, &a, 0) == 0) {
             position.x = a.x;
             position.z = a.z;
@@ -585,9 +583,7 @@ s32 TBoss6Mag::fly_toward_target() {
     vec3_add_to(&position, &r);
     return 0;
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TBoss6Mag::turn_toward_target() {
     Vec v;
@@ -628,7 +624,7 @@ void TBoss6Mag::turn_toward_target() {
     rotation.y = step_angle_toward(rotation.y, yaw, turn);
     rotation.x = approach_angle_limited(rotation.x, pitch, 0x1B4);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss6Mag::apply_random_drift() {
     Vec v;
@@ -650,7 +646,6 @@ void TBoss6Mag::revive() {
     sync_hp();
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss6Mag::send_mine_targets() {
     Vec pts[3];
@@ -670,7 +665,7 @@ void TBoss6Mag::send_mine_targets() {
     }
     send_6xAD_grid_positions(index, pts, 3);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss6Mag::set_mine_targets_by_index(s32 index, Vec *points, s32 count) {
     TBoss6Mag *mag = TBoss6Mag::instance_slots[index];
@@ -749,7 +744,6 @@ s32 TBoss6Mag::is_action_ready() {
     return 0;
 }
 
-#pragma push
 #pragma fp_contract on
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
@@ -778,7 +772,7 @@ s32 TBoss6Mag::is_target_in_front_range() {
     }
     return 0;
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 TBoss6Mag::calc_dir_angles(s32 *yaw, s32 *pitch, Vec *dir) {
     Vec v;

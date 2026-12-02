@@ -224,7 +224,6 @@ const Vec boss6_plot_falz_type2_default_target = { -10000.0f, 0.0f, 0.0f };
 extern "C" {
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss6PlotFalz::update_random_shake() {
     if (shake_active != 0) {
@@ -232,7 +231,7 @@ void TBoss6PlotFalz::update_random_shake() {
         shake_timer = n;
         if (n < 0) {
             TCameraCtrl::set_shake_preset(shake_preset);
-            shake_timer = (s32)(60.0f * ((1.0f / 32768.0f) * (f32)rand()) + 60.0f);
+            shake_timer = (s32)__fmadds(60.0f, (1.0f / 32768.0f) * (f32)rand(), 60.0f);
         }
     }
 }
@@ -440,16 +439,13 @@ void TBoss6PlotFalz::apply_fade_alpha(s32 color, f32 alpha) {
         fade->set_fade(color, alpha);
     }
 }
-#pragma push
-#pragma fp_contract on
 s32 TBoss6PlotFalz::rand_vary_count(s32 base, f32 spread) {
-    s32 v = (s32)((f32)base * (spread * sin_table_lookup((s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand())))) + (f32)base);
+    s32 v = (s32)__fmadds((f32)base, spread * sin_table_lookup((s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()))), (f32)base);
     if (v < 1) {
         v = 1;
     }
     return v;
 }
-#pragma pop
 f32 TBoss6PlotFalz::arena_center_distance(const Vec *pos) {
     Vec d;
     VecCopy(&d, pos);
@@ -691,18 +687,14 @@ void TBoss6PlotFalz::update_camera_target() {
     }
     TBoss6PlotFalz::fade_amount = -1.0f;
 }
-#pragma push
-#pragma fp_contract on
 void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio) {
     f32 tint = 0.25f * hp_ratio;
-    TBoss6PlotFalz::apply_fade_material_color(fade, (-0.75f * hp_ratio) + 1.0f, tint, tint);
+    TBoss6PlotFalz::apply_fade_material_color(fade, __fmadds(-0.75f, hp_ratio, 1.0f), tint, tint);
 }
-#pragma pop
 
 __declspec(section ".sdata2") const s32 plot_falz_tint_render_flags[1] = { 0x8810 };
-#pragma push
-#pragma fp_contract on
 // Tints the material toward (r, g, b) by fade; the render state is saved for restore_fade_material_color.
+#pragma fp_contract on
 void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
     NJS_ARGB color;
     if ((-1.0f != TBoss6PlotFalz::fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) || (g < 0.0f) || (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
@@ -724,7 +716,7 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
         set_constant_material(&color);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 is_normal_difficulty(void) {
     if (game_difficulty_selection == 0) {
@@ -829,8 +821,6 @@ void TBoss6PlotFalz::refresh_players_equipment() {
 }
 }
 
-#pragma push
-#pragma fp_contract on
 void place_players_in_warp_circle(void) {
     s32 step;
     s32 ang = 0;
@@ -844,8 +834,8 @@ void place_players_in_warp_circle(void) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
         if (p != NULL && p->get_area() == AREA_OLGA_FLOW) {
             Vec pos = boss6_plot_falz_warp_circle_center;
-            pos.x += 350.0f * sin_table_lookup(ang);
-            pos.z += 350.0f * cos_table_lookup(ang);
+            pos.x = __fmadds(350.0f, sin_table_lookup(ang), pos.x);
+            pos.z = __fmadds(350.0f, cos_table_lookup(ang), pos.z);
             p->set_position_from(&pos);
             p->save_previous_position();
             p->get_rotation()->y = ang + ANGLE_DEGREES(180);
@@ -857,7 +847,6 @@ void place_players_in_warp_circle(void) {
         }
     }
 }
-#pragma pop
 void place_players_in_warp_circle(void);
 extern "C" {
 

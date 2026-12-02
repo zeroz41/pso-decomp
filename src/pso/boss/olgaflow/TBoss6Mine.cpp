@@ -253,8 +253,6 @@ void TBoss6Mine::state_1() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss6Mine::state_0() {
     f32 step;
     f32 height;
@@ -269,9 +267,9 @@ void TBoss6Mine::state_0() {
             this->start_pos.y = (f32)(height + ((-50.0f - height) / (f32)left));
         }
     }
-    this->position.x = (f32)((step * sin_table_lookup(this->heading)) + this->position.x);
-    this->position.z = (f32)((step * cos_table_lookup(this->heading)) + this->position.z);
-    this->position.y = (f32)((-100.0f * sin_table_lookup((s32)(this->state_frames << 15) / 30)) + this->start_pos.y);
+    this->position.x = (f32)__fmadds(step, sin_table_lookup(this->heading), this->position.x);
+    this->position.z = (f32)__fmadds(step, cos_table_lookup(this->heading), this->position.z);
+    this->position.y = (f32)__fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
     frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > 30) {
@@ -279,7 +277,6 @@ void TBoss6Mine::state_0() {
         this->state = 1;
     }
 }
-#pragma pop
 
 
 void TBoss6Mine::run_task() {
@@ -335,7 +332,6 @@ TBoss6Mine::~TBoss6Mine() {
 
 
 
-#pragma push
 #pragma fp_contract on
 TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
@@ -389,7 +385,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
         emitter->set_flags(0x40);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TBoss6Mine *TBoss6Mine::create(TBoss6MineSetData *set_data) {
     return new TBoss6Mine(new TObjControl((TObject *)tl_04), set_data);
