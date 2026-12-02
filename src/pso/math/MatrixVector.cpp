@@ -60,17 +60,14 @@ void set_matrix_identity(u8 *matrix) {
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 f32 vec_squared_length(const Vec *v) {
     f32 x = v->x;
     f32 y = v->y;
     f32 sum = x * x;
     f32 z = v->z;
-    sum = (y * y) + sum;
-    return (z * z) + sum;
+    sum = __fmadds(y, y, sum);
+    return __fmadds(z, z, sum);
 }
-#pragma pop
 
 void project_world_to_screen(u8 *mtx, const Vec *pos, f32 *out) {
     f32 proj[7];

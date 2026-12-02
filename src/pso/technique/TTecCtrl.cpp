@@ -222,6 +222,7 @@ inline s32 lowered_charge_speed(s32 level) {
     return clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
 }
 
+#pragma fp_contract on
 TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client) {
     s32 capped = 15;
     if (level < 15) {
@@ -418,6 +419,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
     }
     return &calculated_technique_params;
 }
+#pragma fp_contract reset
 
 void TTecCtrl::render() {  }
 

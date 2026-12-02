@@ -27,7 +27,6 @@ s32 test_aabb_overlap(Vec *minA, Vec *maxA, Vec *minB, Vec *maxB) {
 }
 
 #pragma push
-#pragma fp_contract off
 #pragma use_lmw_stmw off
 
 #pragma push

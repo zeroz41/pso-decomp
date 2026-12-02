@@ -943,11 +943,9 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/technique/TTecFoie.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly")},
     # Its class-name strings "TTecSlicer"/"TSlicerHistory" sit in .rodata (8044DC68), not .data.
     "pso/technique/TTecSlicer.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly")},
-    # -fp_contract on: TUnk_804CC800::run_task fuses its three orbit sums (radius * cos + centre) into
-    # fmadds; the unit's other functions are the same either way.
     # TTecGiFoie.cpp keeps its class name string in .rodata (-str readonly) and reaches each .rodata
     # object with its own lis/addi: -pool off.
-    "pso/technique/TTecGiFoie.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on", "-str reuse,readonly", "-pool off")},
+    "pso/technique/TTecGiFoie.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly", "-pool off")},
     # -sdata 4: the 8-byte gogo_ball_team_scores this unit owns for LobbyGoGoBall sits in
     # .bss, not .sbss; its own 4-byte small data is unaffected.
     "pso/object/TObjSinBoard.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-str reuse,readonly")},
@@ -1035,8 +1033,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # {50, 50, 50} template, then the range-effect tables of the lower-addressed functions, then the codegen
     # literal (only deferred code generation orders parse-time objects ahead of the earlier functions' code).
     "pso/technique/TTecPlayerInfluence.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-str reuse,readonly")},
-    # -fp_contract on: calc_technique_parameters fuses tp_cost += level * (percent / 100.0f) into fmadds;
-    # the unit's other functions compile the same either way. -inline on: its 17 per-level pad_12
+    # -inline on: its 17 per-level pad_12
     # updates read the global after the inner clamp only through the inlined lowered_pad_12 (auto
     # would also inline calc_technique_boost into it). deferred: the original .data holds
     # __vt__8TTecCtrl before the four switch jump tables (0x804CC5F4 < 0x804CC60C), which only
@@ -1044,7 +1041,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # class name sit in .rodata. -pool off: create_technique_charge_light loads each case's colour and
     # direction templates by their own lis/addi; pooled data would share one .rodata base instead.
     # -sdata 4: the 8-byte technique_ringwave_texture_list is addressed with lis/addi, not r13.
-    "pso/technique/TTecCtrl.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on", "-inline on,deferred", "-str reuse,readonly", "-pool off", "-sdata 4")},
+    "pso/technique/TTecCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-str reuse,readonly", "-pool off", "-sdata 4")},
     # deferred: the original .data holds __vt__16TPlayerFootStamp
     # (0x804DE4F8) before the ctor's switch jump table (0x804DE510), which only deferred code
     # generation emits. readonly: the class name string sits in .rodata (0x804708E8).

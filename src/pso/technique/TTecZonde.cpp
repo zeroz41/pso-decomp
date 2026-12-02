@@ -62,9 +62,6 @@ TTecZonde::~TTecZonde() {
 
 void TTecZonde::render() {  }
 
-#pragma push
-#pragma fp_contract on
-
 void TTecZonde::run_task() {
     ZondeBolt segs[14];
     ZondeBolt *s;
@@ -93,8 +90,8 @@ void TTecZonde::run_task() {
             if (band == 5 && i == 0) {
                 s->start.y = 500.0f + t->position.y;
             }
-            s->start.x = 13.0f * ((f32)i * ((1.0f / 32768.0f) * (f32)rand())) + t->position.x;
-            s->start.z = 13.0f * ((f32)i * ((1.0f / 32768.0f) * (f32)rand())) + t->position.z;
+            s->start.x = __fmadds(13.0f, (f32)i * ((1.0f / 32768.0f) * (f32)rand()), t->position.x);
+            s->start.z = __fmadds(13.0f, (f32)i * ((1.0f / 32768.0f) * (f32)rand()), t->position.z);
             s->dir.x = t->position.x - s->start.x;
             s->dir.y = t->position.y - s->start.y;
             pb = &s->dir;
@@ -181,7 +178,6 @@ void TTecZonde::run_task() {
     queue_destruction();
 }
 
-#pragma pop
 TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level) : TTecShot(source, origin, 0, level) {
     m_name = TTecZonde_class_name;
     init_parameters();
