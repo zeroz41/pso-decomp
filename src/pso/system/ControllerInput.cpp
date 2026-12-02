@@ -274,8 +274,6 @@ void update_keyboard_input_frame() {
         update_button_hold_counters(keyboard);
     }
 }
-#pragma push
-#pragma fp_contract on
 void update_controller_input(void) {
     s32 i;
     PadSlot **sources;
@@ -338,7 +336,7 @@ void update_controller_input(void) {
                         cstick_y = 0.0f;
                         pad->cstick_y = 0;
                     }
-                    magnitude = newton_sqrtf(stick_x * stick_x + stick_y * stick_y);
+                    magnitude = newton_sqrtf(__fmadds(stick_x, stick_x, stick_y * stick_y));
                     if (0.0f != magnitude) {
                         magnitude *= 0.0078125f;
                     }
@@ -346,7 +344,7 @@ void update_controller_input(void) {
                         magnitude = 1.0f;
                     }
                     pad->stick_magnitude = magnitude;
-                    magnitude = newton_sqrtf(cstick_x * cstick_x + cstick_y * cstick_y);
+                    magnitude = newton_sqrtf(__fmadds(cstick_x, cstick_x, cstick_y * cstick_y));
                     if (0.0f != magnitude) {
                         magnitude *= 0.0078125f;
                     }
@@ -425,7 +423,6 @@ void update_controller_input(void) {
     }
 }
 
-#pragma pop
 
 #pragma push
 

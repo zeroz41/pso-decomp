@@ -12,8 +12,6 @@
 #include "pso/object/base/HitEligibility.h"
 #include "pso/math/AngleUnits.h"
 
-#pragma push
-#pragma fp_contract on
 void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     TObjChara *target;
     if (hit != NULL && obj_is_hit_receivable(hit->target)) {
@@ -22,7 +20,6 @@ void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
         target->sync_enemy_state(0);
     }
 }
-#pragma pop
 
 void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     if (skip_freeze == 0) {

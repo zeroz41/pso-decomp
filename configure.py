@@ -1423,8 +1423,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # The character creation camera: deferred with nothing inlined, and its
     # multiply-adds contracted into fmadds.
     "pso/camera/CreationCamera.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-fp_contract on")},
-    # The pad rumble and Ninja helper code contract multiply-adds into fmadds/fnmsubs.
-    "pso/system/PadRumble.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
+    # The Ninja helper code contracts multiply-adds into fmadds/fnmsubs.
     "pso/render/NinjaUtil.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on")},
     # Its vtable sits after TFogCtrl_EOR's: deferred generation of the last-to-first source. Inlining stays
     # on so copy_fog_entry's block copies fold in instead of becoming out-of-line ByteBlock assignments.

@@ -824,7 +824,6 @@ void TItemWeapon::advance_weapon_photon_phase() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 NJS_ARGB TItemWeapon::get_weapon_color() {
     NJS_ARGB first, second;
@@ -854,7 +853,7 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
         return fallback;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TItemWeapon::write_item_data(TItemData *data) {
     s32 off;

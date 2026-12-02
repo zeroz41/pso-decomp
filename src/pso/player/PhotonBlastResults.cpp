@@ -92,8 +92,6 @@ BmlResourceDescriptor photon_blast_resource_descriptor = { "pm_mdl.bml", pm_mdl_
 
 const PhotonBlastChainCounts photon_blast_result_counts_init = { 0, 0, 0, 0 };
 
-#pragma push
-#pragma fp_contract on
 
 f32 TPhotonBlastSequence::calc_photon_blast_power(s32 kind, f32 base_power) {
     f32 power;
@@ -104,19 +102,19 @@ f32 TPhotonBlastSequence::calc_photon_blast_power(s32 kind, f32 base_power) {
         if (mag != 0) {
             switch (kind) {
             case 0:
-                power = base_power + ((2.5f * (f32)mag->get_iq()) + 0.025f * (f32)(mag->get_synchro() * (owner->get_atp() + owner->get_actor_attack_params_atp_min())));
+                power = base_power + __fmadds(2.5f, (f32)mag->get_iq(), 0.025f * (f32)(mag->get_synchro() * (owner->get_atp() + owner->get_actor_attack_params_atp_min())));
                 break;
             case 1:
-                power = base_power + ((15.0f * (f32)mag->get_iq()) + 0.15f * (f32)(owner->get_evp() * mag->get_synchro()));
+                power = base_power + __fmadds(15.0f, (f32)mag->get_iq(), 0.15f * (f32)(owner->get_evp() * mag->get_synchro()));
                 break;
             case 2:
-                power = base_power + ((7.5f * (f32)mag->get_iq()) + 0.075f * (f32)(mag->get_synchro() * (owner->get_atp() + owner->get_actor_attack_params_atp_min())));
+                power = base_power + __fmadds(7.5f, (f32)mag->get_iq(), 0.075f * (f32)(mag->get_synchro() * (owner->get_atp() + owner->get_actor_attack_params_atp_min())));
                 break;
             case 3:
-                power = base_power + ((7.5f * (f32)mag->get_iq()) + 0.075f * (f32)(owner->get_ata() * mag->get_synchro()));
+                power = base_power + __fmadds(7.5f, (f32)mag->get_iq(), 0.075f * (f32)(owner->get_ata() * mag->get_synchro()));
                 break;
             case 4:
-                power = (0.5f * (f32)mag->get_iq()) + base_power;
+                power = __fmadds(0.5f, (f32)mag->get_iq(), base_power);
                 break;
             case 5:
                 power = 0.1f * (f32)mag->get_iq();
@@ -129,7 +127,6 @@ f32 TPhotonBlastSequence::calc_photon_blast_power(s32 kind, f32 base_power) {
     }
     return power;
 }
-#pragma pop
 
 s32 is_any_teammate_in_state() {
     PhotonBlastChainCopy chain;

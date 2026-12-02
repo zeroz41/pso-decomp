@@ -51,7 +51,6 @@ s32 TBattleProximitySound::create() {
     return 1;
 }
 
-#pragma push
 #pragma fp_contract on
 void TBattleProximitySound::run_task() {
     s32 i;
@@ -81,7 +80,7 @@ void TBattleProximitySound::run_task() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TBattleProximitySound::~TBattleProximitySound() {
     instance = NULL;

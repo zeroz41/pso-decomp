@@ -39,8 +39,6 @@ static const Angle3 inward_orbit_particle_dir = {0, 0, ANGLE_DEGREES(90)};
 
 
 
-#pragma push
-#pragma fp_contract on
 void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
     WeaponSpecialStrike strikes[14];
     WeaponSpecialStrike *s;
@@ -56,8 +54,8 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         if (pattern == 5 && i == 0) {
             s->pos.y = 500.0f + origin->y;
         }
-        s->pos.x = 13.0f * ((f32) i * ((1.0f / 32768.0f) * (f32) rand())) + origin->x;
-        s->pos.z = 13.0f * ((f32) i * ((1.0f / 32768.0f) * (f32) rand())) + origin->z;
+        s->pos.x = __fmadds(13.0f, (f32) i * ((1.0f / 32768.0f) * (f32) rand()), origin->x);
+        s->pos.z = __fmadds(13.0f, (f32) i * ((1.0f / 32768.0f) * (f32) rand()), origin->z);
         d = &s->dir;
         s->dir.x = origin->x - s->pos.x;
         s->dir.y = origin->y - s->pos.y;
@@ -102,17 +100,13 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         break;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 
 void TMirrorPairParticle::update_inward_orbit_point() {
-    point.x = radius * sin_table_lookup(angle) + center.x;
+    point.x = __fmadds(radius, sin_table_lookup(angle), center.x);
     point.y = center.y;
-    point.z = radius * cos_table_lookup(angle) + center.z;
+    point.z = __fmadds(radius, cos_table_lookup(angle), center.z);
 }
-#pragma pop
 
 void TMirrorPairParticle::render() {  }
 
@@ -136,13 +130,11 @@ TMirrorPairParticle::~TMirrorPairParticle() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 TMirrorPairParticle::TMirrorPairParticle(TObject *parent, Vec *pos, s32 start_angle) : TObject(parent) {
     VecCopy(&origin, pos);
-    center.x = 5.0f * sin_table_lookup(start_angle) + pos->x;
+    center.x = __fmadds(5.0f, sin_table_lookup(start_angle), pos->x);
     center.y = pos->y;
-    center.z = 5.0f * cos_table_lookup(start_angle) + pos->z;
+    center.z = __fmadds(5.0f, cos_table_lookup(start_angle), pos->z);
     radius = 40.0f;
     angle = start_angle - ANGLE_DEGREES(90);
     frames_left = 10;
@@ -150,7 +142,6 @@ TMirrorPairParticle::TMirrorPairParticle(TObject *parent, Vec *pos, s32 start_an
     Angle3 dir = inward_orbit_particle_dir;
     particle = (TParticleCtrl *)spawn_continuous_particle_with_direction(&point, &dir, 10);
 }
-#pragma pop
 
 void update_battle_control_on_unlock(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase) {
     if (phase == 0) {

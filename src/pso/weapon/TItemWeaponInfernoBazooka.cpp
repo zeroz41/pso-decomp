@@ -83,15 +83,14 @@ void TItemWeaponInfernoBazooka::transform_model_node() {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation) : TObject(parent) {
     item_id = item->get_item_id();
     VecCopy(&this->position, position);
     copy_xyz(&rotation_x, rotation);
     VecCopy(&this->velocity, velocity);
-    this->velocity.x *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
-    this->velocity.y *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
-    this->velocity.z *= 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.5f;
+    this->velocity.x *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
+    this->velocity.y *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
+    this->velocity.z *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
 }
 #pragma pop
 

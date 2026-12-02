@@ -147,8 +147,6 @@ void TItemWeaponCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc
     desc->wall_effect = wall_effect;
 }
 
-#pragma push
-#pragma fp_contract on
 
 void get_hit_surface_point(const ActorBodyHit *hit, Vec *out, Vec *direction) {
     s32 *wsrc;
@@ -168,12 +166,11 @@ void get_hit_surface_point(const ActorBodyHit *hit, Vec *out, Vec *direction) {
     normalize_vector((Vec *)&w);
     const CollisionBody *body = &hit->target->bodies[hit->body];
     const f32 radius = body->radius;
-    out->x = body->center.x - (*(f32 *)&w.a) * radius;
-    out->y = body->center.y - (*(f32 *)&w.b) * radius;
-    out->z = body->center.z - (*(f32 *)&w.c) * radius;
+    out->x = __fnmsubs(*(f32 *)&w.a, radius, body->center.x);
+    out->y = __fnmsubs(*(f32 *)&w.b, radius, body->center.y);
+    out->z = __fnmsubs(*(f32 *)&w.c, radius, body->center.z);
 }
 
-#pragma pop
 
 void spawn_hitogata_particle(Vec *pos) {
     NJS_OBJECT *model;

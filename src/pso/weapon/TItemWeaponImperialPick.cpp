@@ -21,8 +21,6 @@ void TItemWeaponImperialPick::update_idle() {
 }
 
 
-#pragma push
-#pragma fp_contract on
 void TItemWeaponImperialPick::update_attack() {
     s32 flag;
     s32 ok;
@@ -58,7 +56,7 @@ void TItemWeaponImperialPick::update_attack() {
                 if (speed < flo) {
                     rotation_z = lo;
                 } else if (flo <= speed && speed <= fhi) {
-                    rotation_z = (s32)((speed - flo) * ((f32)(hi - lo) / (fhi - flo)) + (f32)lo);
+                    rotation_z = (s32)__fmadds(speed - flo, (f32)(hi - lo) / (fhi - flo), (f32)lo);
                 } else {
                     rotation_z = hi;
                 }
@@ -68,7 +66,6 @@ void TItemWeaponImperialPick::update_attack() {
         }
     }
 }
-#pragma pop
 
 
 TItemWeaponImperialPick::~TItemWeaponImperialPick() {}

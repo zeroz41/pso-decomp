@@ -13,8 +13,6 @@ void TItemWeaponSRankScythe::update_idle() { rotation = 0; }
 void TItemWeaponSRankScythe::transform_model_node() { if (get_model_node_counter() == 0) { rotate_matrix_z(NULL, rotation); } }
 
 
-#pragma push
-#pragma fp_contract on
 void TItemWeaponSRankScythe::update_attack() {
     s32 flag;
     s32 ok;
@@ -50,7 +48,7 @@ void TItemWeaponSRankScythe::update_attack() {
                 if (speed < flo) {
                     rotation = lo;
                 } else if (flo <= speed && speed <= fhi) {
-                    rotation = (s32)((speed - flo) * ((f32)(hi - lo) / (fhi - flo)) + (f32)lo);
+                    rotation = (s32)__fmadds(speed - flo, (f32)(hi - lo) / (fhi - flo), (f32)lo);
                 } else {
                     rotation = hi;
                 }
@@ -60,7 +58,6 @@ void TItemWeaponSRankScythe::update_attack() {
         }
     }
 }
-#pragma pop
 
 
 TItemWeaponSRankScythe::TItemWeaponSRankScythe(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {

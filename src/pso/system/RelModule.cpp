@@ -90,8 +90,6 @@ RelModuleBuffer *destroy_rel_module(RelModuleBuffer *module, s16 should_delete) 
     return module;
 }
 
-#pragma push
-#pragma fp_contract on
 RelModuleBuffer *load_rel_module(RelModuleBuffer *module, const char *filename) {
     module->bss = NULL;
     module->image = NULL;
@@ -117,7 +115,6 @@ RelModuleBuffer *load_rel_module(RelModuleBuffer *module, const char *filename) 
     }
     return module;
 }
-#pragma pop
 
 OSModuleHeader *get_rel_module_image(RelModuleBuffer *module) {
     return module->image;

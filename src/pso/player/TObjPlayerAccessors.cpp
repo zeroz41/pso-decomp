@@ -562,8 +562,6 @@ void PlayerFollowParticles::emit_idle_water_effect() {
     emit_idle_water_splash(&hands, get_surface_contact_point());
 }
 
-#pragma push
-#pragma fp_contract on
 void PlayerHandParticles::emit_shifta_support_effect() {
     if (left_hand != NULL) {
         emit_effect_on_entity(left_hand->get_entity_id(), 28);
@@ -572,12 +570,9 @@ void PlayerHandParticles::emit_shifta_support_effect() {
         emit_effect_on_entity(right_hand->get_entity_id(), 28);
     }
 }
-#pragma pop
 
 void PlayerFollowParticles::emit_shifta_support() { hands.emit_shifta_support_effect(); }
 
-#pragma push
-#pragma fp_contract on
 void PlayerHandParticles::emit_jellen_support_effect() {
     if (left_hand != NULL) {
         create_attached_oneshot_emitter(this, left_hand->get_entity_id(), 28);
@@ -586,7 +581,6 @@ void PlayerHandParticles::emit_jellen_support_effect() {
         create_attached_oneshot_emitter(this, right_hand->get_entity_id(), 28);
     }
 }
-#pragma pop
 
 void PlayerFollowParticles::emit_jellen_support_effect_default() { hands.emit_jellen_support_effect(); }
 
@@ -598,15 +592,12 @@ TParticleCtrl *PlayerHandParticles::emit_zalure_support_effect(u16 target_id) { 
 
 TParticleCtrl *PlayerFollowParticles::emit_zalure_support() { return hands.emit_zalure_support_effect(owner_id); }
 
-#pragma push
-#pragma fp_contract on
 void PlayerHandParticles::prepare_heavy_attack_particles() {
     if (right_hand != NULL) {
         emit_effect_on_entity(right_hand->get_entity_id(), 17);
         emit_effect_on_entity(right_hand->get_entity_id(), 18);
     }
 }
-#pragma pop
 
 void PlayerFollowParticles::prepare_heavy_attack_particles_default() { hands.prepare_heavy_attack_particles(); }
 

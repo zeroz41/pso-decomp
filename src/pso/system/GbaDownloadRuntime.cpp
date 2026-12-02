@@ -140,8 +140,6 @@ u8 gba_download_update_graph() {
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 GbaJoybootState gba_joyboot_states[1];
 
-#pragma push
-#pragma fp_contract on
 void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
     u32 secs;
     u32 stamp[3];
@@ -155,7 +153,7 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
         if (stamp_enabled != 0) {
             getDateStamp(&ds);
             DateToSeconds(&ds, (int *)&secs);
-            secs = 100.0f * ((1.0f / 32768.0f) * rand()) + secs;
+            secs = __fmadds(100.0f, (1.0f / 32768.0f) * rand(), secs);
             memmove(&stamp[0], &st->serial_seed, sizeof(st->serial_seed));
             memmove(&stamp[1], &secs, sizeof(secs));
             memmove(obj + 0x2C0, stamp, 8);
@@ -163,7 +161,6 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
         memset(obj + 0xCC, (u8) current_language, 1);
     }
 }
-#pragma pop
 
 void gba_calc_joyboot_checksum() {
     u8 *q;
