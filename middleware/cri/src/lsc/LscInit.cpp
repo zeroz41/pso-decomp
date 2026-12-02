@@ -3,7 +3,7 @@
 #include <cri/lsc/LscLog.h>
 #include <cri/lsc/LscInit.h>
 #include <string.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 

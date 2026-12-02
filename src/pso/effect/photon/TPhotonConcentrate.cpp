@@ -13,7 +13,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TPhotonConcentrate::class_name = "TPhotonConcentrate";
 

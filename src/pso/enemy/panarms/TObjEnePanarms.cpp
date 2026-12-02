@@ -56,9 +56,9 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";

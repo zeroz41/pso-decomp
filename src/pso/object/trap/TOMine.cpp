@@ -2,7 +2,7 @@
 #include "pso/object/trap/TOMine.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 struct game_command_header;
 

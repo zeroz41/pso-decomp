@@ -23,7 +23,7 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/npc/TargetPlayerLookup.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern const Vec nano_drago_beam_forward = {0.0f, 0.0f, 0.0f};
 

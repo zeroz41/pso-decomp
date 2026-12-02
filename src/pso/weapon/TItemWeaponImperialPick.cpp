@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void TItemWeaponImperialPick::transform_model_node() {

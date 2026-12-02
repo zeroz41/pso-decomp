@@ -29,9 +29,9 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
 // The striking tentacle's draw scale (TBoss7Tentacle::render, state 3).

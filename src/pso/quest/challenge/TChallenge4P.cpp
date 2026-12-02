@@ -31,8 +31,8 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 ChallengeModeState challenge_default_settings = {
     -1, 1.0f, -1, 0, 0x39383814, -10, -1, 0, 0, -1,

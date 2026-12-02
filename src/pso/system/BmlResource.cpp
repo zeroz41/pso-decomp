@@ -21,8 +21,8 @@
 #include "pso/render/GinjaTexture.h"
 #include <ginja/TextureLoad.h>
 #include "pso/system/FileExtension.h"
-#include "pso/system/FourCC.h"
-#include "pso/system/ArrayCount.h"
+#include "FourCC.h"
+#include "ArrayCount.h"
 
 
 LAYOUT_ASSERT(BmlModelLoadRequestSize, sizeof(BmlModelLoadRequest) == 0x18);

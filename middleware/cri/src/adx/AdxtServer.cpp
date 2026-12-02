@@ -19,7 +19,7 @@
 #include <cri/gcrna/GcrnaBridge.h>
 #include <cri/svm/CriSvm.h>
 #include <cri/adx/AdxManager.h>
-#include "pso/math/IntLimits.h"
+#include "IntLimits.h"
 
 void adxt_trap_entry_update(void *context);
 

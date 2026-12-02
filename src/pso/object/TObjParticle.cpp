@@ -6,7 +6,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 extern const char particle_class_name_string[] = "TObjParticle";

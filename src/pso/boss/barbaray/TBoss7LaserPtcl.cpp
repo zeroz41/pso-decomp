@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

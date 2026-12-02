@@ -20,7 +20,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/audio/SoundRequests.h"
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemShootWindmill::render() {
     if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {

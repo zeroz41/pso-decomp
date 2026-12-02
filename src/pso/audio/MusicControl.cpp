@@ -29,7 +29,7 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/system/FileExtension.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

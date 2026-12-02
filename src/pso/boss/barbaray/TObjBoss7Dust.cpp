@@ -18,8 +18,8 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/DebugFont.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 // TObjBoss7DustCtrl and TObjBoss7Dust share one TU, built deferred and written from the unit's last
 // function back: Dust's code comes first in .text, yet DustCtrl's class name precedes Dust's in .sdata

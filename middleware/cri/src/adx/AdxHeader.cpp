@@ -4,7 +4,7 @@
 #include <cri/adx/AdxHeader.h>
 
 #include <math.h>
-#include "pso/math/IntLimits.h"
+#include "IntLimits.h"
 
 
 

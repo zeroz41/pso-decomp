@@ -33,7 +33,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/player/LocalClientId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma push

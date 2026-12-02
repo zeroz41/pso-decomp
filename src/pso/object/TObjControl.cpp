@@ -55,7 +55,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/item/item_create.h"
 #include "pso/map/TSetManager.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 area_random_seed;

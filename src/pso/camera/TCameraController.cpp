@@ -20,7 +20,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 static const Vec camera_forward_axis = {0.0f, 0.0f, -1.0f};

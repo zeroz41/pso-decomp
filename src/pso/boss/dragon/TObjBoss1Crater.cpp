@@ -25,7 +25,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 BmlResource *dragon_ground_resource;

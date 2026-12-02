@@ -16,7 +16,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

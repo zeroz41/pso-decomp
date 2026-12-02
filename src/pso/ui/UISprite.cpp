@@ -22,7 +22,7 @@
 #include "pso/ui/charcreate/TObjCMMainMenu.h"
 #include "pso/system/vector.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma const_strings off
 NJS_TEXNAME creation_chara_sprite_entries[20] = {

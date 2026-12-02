@@ -36,7 +36,7 @@
 #include "pso/player/PlayerCommands.h"
 #include <ginja/AngleLookup.h>
 #include "pso/network/client_id.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include <stdlib.h>
 #include <ginja/ProjectedStripDraw.h>
@@ -96,7 +96,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];

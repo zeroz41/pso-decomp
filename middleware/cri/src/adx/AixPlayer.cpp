@@ -6,7 +6,7 @@
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/adx/AdxStreamLock.h>
 #include <cri/cvfs/CvFs.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 void update_file_stream_range(void *context);

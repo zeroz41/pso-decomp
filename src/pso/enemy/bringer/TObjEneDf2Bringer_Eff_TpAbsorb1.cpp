@@ -22,8 +22,8 @@
 #include <stdlib.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 // Written last-to-first: the unit is built with -inline off,deferred, which emits the functions
 // (and pools their constants) in reverse order.

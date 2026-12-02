@@ -23,7 +23,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ChunkModelDraw.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The model node each joint index breaks off.
 static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };

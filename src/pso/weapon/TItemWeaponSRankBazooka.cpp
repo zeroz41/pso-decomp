@@ -10,7 +10,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Slides the barrel back by barrel_offset (the name s_rank_bazooka_slide_barrel was inferred).
 void TItemWeaponSRankBazooka::transform_model_node() {

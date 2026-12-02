@@ -34,8 +34,8 @@
 #include "types.h"
 #include <string.h>
 #include "pso/ui/MenuText.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

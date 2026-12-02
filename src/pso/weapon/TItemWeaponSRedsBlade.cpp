@@ -8,7 +8,7 @@
 #include "pso/technique/TTecSifta.h"
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponSRedsBlade::emit_marker_effects() {
     if (is_mode_two_and_ready()) {

@@ -6,7 +6,7 @@
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // The spread of the five needles (launch_shot angles).

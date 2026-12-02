@@ -15,8 +15,8 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/vector.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 

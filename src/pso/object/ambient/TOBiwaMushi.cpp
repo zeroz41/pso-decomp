@@ -11,7 +11,7 @@
 #include "pso/object/TOMekaFish00.h"
 #include "pso/object/TOMekaFish01.h"
 #include <stdlib.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // The source is written from the last function back: the unit is built
 // -inline off,deferred, which emits it in reverse.

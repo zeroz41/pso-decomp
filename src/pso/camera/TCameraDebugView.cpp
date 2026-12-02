@@ -8,7 +8,7 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/vector.h"
 #include <ginja/DebugFont.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static const Vec default_target_position = {0.0f, 0.0f, 0.0f};
 

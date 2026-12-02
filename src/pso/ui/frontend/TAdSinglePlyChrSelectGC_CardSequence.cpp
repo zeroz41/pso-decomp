@@ -66,7 +66,7 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 is_card_flag_set(s32 client_id) { return test_card_flag(client_id, 1); }
 void draw_ginja_box_tree(NJS_OBJECT *node) {

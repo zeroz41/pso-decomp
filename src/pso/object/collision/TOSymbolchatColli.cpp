@@ -20,7 +20,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {
     if (state < ARRAY_COUNT(balloon_chats)) {

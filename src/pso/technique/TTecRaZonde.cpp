@@ -12,7 +12,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/technique/TTecCtrl.h"
 #include "pso/technique/TechniqueId.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #pragma readonly_strings on
 
 #include <stddef.h>

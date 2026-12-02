@@ -1,7 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -47,7 +47,7 @@
 #include "pso/object/TObjControl.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 #pragma inline_depth(1)

@@ -9,8 +9,8 @@
 #include <cri/cvfs/Gcci.h>
 #include <cri/cvfs/CvFsErrorBridge.h>
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 extern const char gcci_version_string[] = "\nGCCI Ver.1.07 Build:Jun 13 2002 19:00:24\n";
 

@@ -2,7 +2,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaTexture.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
@@ -49,7 +49,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *seabed_trap_model_filenames[] = {

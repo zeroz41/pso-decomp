@@ -11,7 +11,7 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 static const char *TObjVoloptShutter_name = "TObjVoloptShutter";

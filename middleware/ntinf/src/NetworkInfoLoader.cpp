@@ -12,7 +12,7 @@
 #include <ntinf/NetworkInfoCodec.h>
 #include <mcfs/McFsGc.h>
 #include <ntinf/NetworkConfig.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern char default_provider_name_0[];
 extern char default_provider_name_1[];

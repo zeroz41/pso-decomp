@@ -15,7 +15,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TItemEffBringer::class_name = "TItemEffBringer";
 

@@ -18,7 +18,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off

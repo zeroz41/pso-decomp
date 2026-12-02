@@ -10,7 +10,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TMapCsnCtrl::class_name = "TMapCsnCtrl";
 

@@ -14,7 +14,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TPhotonLine::class_name = "TPhotonLine";
 

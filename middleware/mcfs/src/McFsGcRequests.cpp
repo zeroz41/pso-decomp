@@ -5,7 +5,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <mcfs/CardFileEntry.h>
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 take_card_read_result(s32 channel, s32 *card_detail) {

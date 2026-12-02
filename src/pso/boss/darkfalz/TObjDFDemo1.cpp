@@ -31,8 +31,8 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/boss/darkfalz/TBoss4Type1.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 // Defined after the constructor: it follows the constructor's angle template in .rodata.
 extern const ModelNodeSpec df_demo1_strip_specs[6];
 

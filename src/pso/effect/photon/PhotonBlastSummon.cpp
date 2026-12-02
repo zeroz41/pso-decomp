@@ -34,8 +34,8 @@
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 extern Vec attachment_up;
 extern Vec joint_local_origin;

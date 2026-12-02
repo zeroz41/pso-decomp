@@ -52,9 +52,9 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;

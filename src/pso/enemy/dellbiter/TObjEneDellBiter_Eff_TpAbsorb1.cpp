@@ -12,7 +12,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TObjEneDellBiter_Eff_Rush::class_name = "TObjEneDellBiter_Eff_Rush";
 const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_TpAbsorb1";

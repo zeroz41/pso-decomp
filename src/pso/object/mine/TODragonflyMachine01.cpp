@@ -21,7 +21,7 @@
 #include "pso/system/SoundEffect.h"
 #include <stdlib.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_fs_obj_mekatombo_model_names[2] = { "fs_obj_mekatombo.gj", NULL };
 const char *bm_fs_obj_mekatombo_motion_names[2] = { "fs_obj_mekatombo.njm", NULL };

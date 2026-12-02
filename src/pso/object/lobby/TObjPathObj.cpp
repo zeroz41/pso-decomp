@@ -34,7 +34,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include "pso/system/BmlResourceDescriptor.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // Resource descriptors of the path-following objects: seabed dolphin, jungle ebi, jungle bird,

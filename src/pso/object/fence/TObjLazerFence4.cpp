@@ -32,7 +32,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma readonly_strings on

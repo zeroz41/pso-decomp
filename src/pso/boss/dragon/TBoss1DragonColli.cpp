@@ -36,7 +36,7 @@ const char *TBoss1DragonColli::name = "TBoss1DragonColli";
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma inline_depth(1)
 

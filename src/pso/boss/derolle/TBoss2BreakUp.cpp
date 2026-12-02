@@ -24,7 +24,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
 #include <ginja/DebugFont.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern const f32 breakup_unit;
 extern const f32 breakup_zero;

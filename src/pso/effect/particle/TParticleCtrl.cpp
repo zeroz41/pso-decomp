@@ -15,7 +15,7 @@
 #include "pso/render/render_util.h"
 #include "pso/system/TLoadCtrl.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 ParticleParam *particle_global_entry_table;
 ParticleParam *particle_area_entry_table;

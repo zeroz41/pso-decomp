@@ -17,7 +17,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponPsychoWand::activate_effect(s32 effect) {
     if (owner != NULL && is_current_area_item_enabled()) {

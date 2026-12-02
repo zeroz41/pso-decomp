@@ -19,7 +19,7 @@
 #include <avetcp/NetStackTypes.h>
 #include <avetcp/NetTcpState.h>
 #include <avetcp/NetApi.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 /* This file's functions. */
 void clear_position(TcpTcb *tcb);

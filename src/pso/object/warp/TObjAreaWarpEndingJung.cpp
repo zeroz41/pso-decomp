@@ -93,7 +93,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The original TU was built with deferred codegen: functions below are in reverse
 // address order, and the pool (three {3, 2} initializers, then the float literals

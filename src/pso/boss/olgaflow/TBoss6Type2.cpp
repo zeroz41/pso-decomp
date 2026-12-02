@@ -65,9 +65,9 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ByteBlocks.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.

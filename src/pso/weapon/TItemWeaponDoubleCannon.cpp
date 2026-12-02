@@ -20,7 +20,7 @@
 #include "pso/map/CsnQuery.h"
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerAttackController.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void TItemWeaponDoubleCannon::fire_special_shots() {

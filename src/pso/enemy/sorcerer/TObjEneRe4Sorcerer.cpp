@@ -56,7 +56,7 @@
 
 #include "pso/system/BmlResourceDescriptor.h"
 
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
 
@@ -104,7 +104,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 extern "C" {
 
 

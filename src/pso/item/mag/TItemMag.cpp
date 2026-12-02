@@ -42,7 +42,7 @@
 #include "pso/item/item_create.h"
 #include "pso/ui/font/TFontSmallLobby.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *item_mag_class_name = "TItemMag";
 

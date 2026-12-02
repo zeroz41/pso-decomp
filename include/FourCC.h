@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_FOURCC_H
-#define PSO_SYSTEM_FOURCC_H
+#ifndef FOURCC_H
+#define FOURCC_H
 
 // A four-character chunk or file tag as a big-endian word: FOURCC('N', 'J', 'T', 'L') == 0x4E4A544C.
 #define FOURCC(a, b, c, d) (((a) << 24) | ((b) << 16) | ((c) << 8) | (d))

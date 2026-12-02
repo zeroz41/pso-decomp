@@ -29,7 +29,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first, so
 // the vtables come out in the original's order.

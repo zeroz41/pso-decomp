@@ -16,7 +16,7 @@
 #include <ginja/TextureLoad.h>
 #include <ginja/memory.h>
 #include <ginja/MemoryMove.h>
-#include "pso/system/FourCC.h"
+#include "FourCC.h"
 
 u8 *gvm_stream_cursor;
 

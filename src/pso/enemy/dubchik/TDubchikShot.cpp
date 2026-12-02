@@ -14,7 +14,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen, which emits the

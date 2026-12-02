@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_ANGLE_UNITS_H
-#define PSO_MATH_ANGLE_UNITS_H
+#ifndef ANGLEUNITS_H
+#define ANGLEUNITS_H
 
 // Angles are integers with 0x10000 units per turn.
 #define ANGLE_DEGREES(degrees) ((degrees) * 0x10000 / 360)

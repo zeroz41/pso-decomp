@@ -43,7 +43,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 BmlResource *trap_ancient01_bml_resource;

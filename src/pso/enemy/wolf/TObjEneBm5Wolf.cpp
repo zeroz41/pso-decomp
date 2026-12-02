@@ -21,7 +21,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/AngleLookup.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixStack.h>
 

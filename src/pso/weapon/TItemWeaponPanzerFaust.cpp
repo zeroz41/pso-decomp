@@ -12,7 +12,7 @@
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 

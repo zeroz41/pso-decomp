@@ -10,7 +10,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 has_texture_scroll_entry(const GinjaDrawRecord *record, u16 id) {
     s32 found = 0;

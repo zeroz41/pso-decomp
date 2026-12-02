@@ -5,7 +5,7 @@
 #include "pso/item/TItem.h"
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // launch_shot angles of the five shots (straight, then two pairs fanned out).
 const s32 five_joint_shot_angle_table[5] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25)};

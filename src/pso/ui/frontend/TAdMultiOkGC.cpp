@@ -14,7 +14,7 @@ __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { mul
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 NJS_TEXLIST *multi_confirm_texture_list;
 
 const char *TAdMultiOkGC::name = "TAdMultiOkGC";

@@ -3,7 +3,7 @@
 #include <ginja/GinjaDrawUtil.h>
 #include <dolphin/mtx/GeoTypes.h>
 #include <math.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const BoxFaces box_face_corner_index_table = {
     {{0, 1, 2, 3}, {4, 5, 6, 7}, {0, 3, 7, 4}, {2, 1, 5, 6}, {0, 4, 5, 1}, {3, 2, 6, 7}}};

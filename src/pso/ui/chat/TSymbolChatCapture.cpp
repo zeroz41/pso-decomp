@@ -4,7 +4,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 TSymbolChatCapture *slot_entity_dispatcher_instance;
 

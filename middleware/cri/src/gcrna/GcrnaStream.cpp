@@ -6,7 +6,7 @@
 #include <cri/gcrna/GcrnaError.h>
 #include <dolphin/os/OSAlloc.h>
 #include <cri/gcrna/GcrnaControlBridge.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

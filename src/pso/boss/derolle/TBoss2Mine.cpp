@@ -24,7 +24,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // The mine's attack template: state_explode copies it, sets the power from the boss and
 // hands it to setup_attack_at_owner, whose setup_instance installs the collision radius.

@@ -79,7 +79,7 @@
 #include "pso/ui/frontend/TAdMultiPlayerNoGC.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // The mode the scene machine shows (create_mode_scene picks the scene object by it) and the one

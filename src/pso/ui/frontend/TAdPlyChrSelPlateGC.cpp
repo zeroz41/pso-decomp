@@ -10,7 +10,7 @@
 #include "pso/ui/frontend/TAdChrMoveEffectGC.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/system/vector.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 

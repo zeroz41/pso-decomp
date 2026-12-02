@@ -24,8 +24,8 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 static const int boss2_tentacle_rest_angles[] = {-2048, 2048, -4864, 4864};
 static const s32 boss2_tentacle_angle_limit_table[] = {4096, -4096, 6144, -6144};

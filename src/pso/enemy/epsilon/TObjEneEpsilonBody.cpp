@@ -4,8 +4,8 @@
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TFireExplosion.h"
 #include <ginja/ChunkModelNodeCallback.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD.h"

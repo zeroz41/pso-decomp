@@ -4,7 +4,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/object/base/TObjMotion.h"
 #include <ginja/TextureState.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern TitleBackgroundTile title_background_tiles[8];

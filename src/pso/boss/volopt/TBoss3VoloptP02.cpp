@@ -62,9 +62,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/map/FloorArea.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

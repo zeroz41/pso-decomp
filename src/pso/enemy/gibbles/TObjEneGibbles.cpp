@@ -7,9 +7,9 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/effect/GroundContactSound.h"
 #include "pso/player/PlayerAttackParams.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/RenderFadeState.h"

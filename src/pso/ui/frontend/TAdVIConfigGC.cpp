@@ -26,7 +26,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/player/PlayerCommands.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The entity id of the first player whose bit is clear in confirmed_mask & in_range_mask, or 0.
 s32 WarpPartyCheck::find_active_player() {

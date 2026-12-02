@@ -9,7 +9,7 @@
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/gx/GXStruct.h>
 #include <ginja/AngleLookup.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 SceneProjectionState scene_projection_state;
 

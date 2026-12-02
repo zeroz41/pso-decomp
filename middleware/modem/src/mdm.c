@@ -10,7 +10,7 @@
 #include "dolphin/os.h"
 #include "dolphin/os/OSReset.h"
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off

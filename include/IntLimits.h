@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_INT_LIMITS_H
-#define PSO_MATH_INT_LIMITS_H
+#ifndef INTLIMITS_H
+#define INTLIMITS_H
 
 // Ranges of the signed integer types, for clamps and "no limit" values.
 #define S16_MIN (-0x8000)

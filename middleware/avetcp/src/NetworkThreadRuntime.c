@@ -22,7 +22,7 @@
 
 
 #include <avetcp/PppBuffer.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 /* The scratch bytes the configure-option readers below read a 16/32-bit or 8-bit field into. */
 u8 ppp_option_byte_buf[1];

@@ -40,7 +40,7 @@ struct NJS_TEXLIST;
 #include "pso/ui/TLevelSelect.h"
 #include "pso/render/model_render_state.h"
 #include <ginja/DebugFont.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

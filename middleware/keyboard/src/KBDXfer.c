@@ -8,7 +8,7 @@
 #include <dolphin/os/OSTime.h>
 #include <dolphin/si.h>
 #include <keyboard/KeyboardDeviceDriver.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 KeyboardChannelState keyboard_pad_state_table[4];
 s32 keyboard_polling_disabled;

@@ -10,8 +10,8 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 s32 scripted_camera_saved_fov;
 s32 scripted_camera_fov;

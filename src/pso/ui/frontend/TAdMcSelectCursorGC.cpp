@@ -16,7 +16,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/task/TObject.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 NJS_TEXNAME mc_select_cursor_texname = { "f256_memorycard_select", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST mc_select_cursor_texture_list = { &mc_select_cursor_texname, 1 };

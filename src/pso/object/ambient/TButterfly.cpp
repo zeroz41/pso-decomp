@@ -16,7 +16,7 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/ObjectSetData.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 __declspec(section ".data") const char *bm_o_abe_butterfly_model_names[2] = { "abecyou_fe_obj001_cyou.gj", NULL };
 __declspec(section ".data") const char *bm_o_abe_butterfly_motion_names[2] = { "abecyou2_fe_obj001_cyou.njm", NULL };

@@ -5,8 +5,8 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/MotionContext.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 

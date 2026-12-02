@@ -36,7 +36,7 @@
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 #pragma push

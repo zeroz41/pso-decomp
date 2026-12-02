@@ -26,7 +26,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/window/TWindowCallBack.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

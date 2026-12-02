@@ -31,7 +31,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks,state)==0x1c);

@@ -59,9 +59,9 @@
 
 #include "pso/object/base/TAttackCollider.h"
 #include "pso/render/MaterialShadeFade.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};

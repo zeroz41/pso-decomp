@@ -13,7 +13,7 @@
 #include <ginja/ModelDrawContext.h>
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 struct TevChannelTable {
     GXTevColorChan chan[4];

@@ -55,7 +55,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/boss/dragon/TObjBoss1Crater.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 ChunkStripGrid *dragon_trail_grid;

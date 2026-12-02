@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/object/TActorLight.h"
 #include "pso/item/item_pmt.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 #include <string.h>

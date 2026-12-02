@@ -37,7 +37,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

@@ -25,7 +25,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/GinjaMaterial.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 struct TItemEquipBase;
 #include "pso/weapon/shoot/TItemShootParticle.h"

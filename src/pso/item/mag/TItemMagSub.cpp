@@ -25,8 +25,8 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 // The mag data files TItemMag::load_data_files reads.
 extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";

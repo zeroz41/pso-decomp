@@ -11,7 +11,7 @@
 #include "pso/ui/charcreate/TChCrEffTag.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TChCrLoadAfs::is_load_complete() {
     return load_state == 2;

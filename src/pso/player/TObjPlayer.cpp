@@ -14,7 +14,7 @@
 #include "pso/player/PlayerHoldPacket.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 // Built with -inline off,deferred (configure.py): CodeWarrior emits deferred functions
 // last to first, so they are defined here from the highest address down.
 #include "pso/ui/window/TWindowReturnCity.h"
@@ -164,7 +164,7 @@
 #include "pso/player/CountdownTimer.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);

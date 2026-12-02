@@ -29,7 +29,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TObjEneGyaranzo::run_miss_reaction() {  }
 void TObjEneGyaranzo::run_move_action() {  }

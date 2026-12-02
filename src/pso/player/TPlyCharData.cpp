@@ -6,7 +6,7 @@
 #include "pso/player/TPlyInventory.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/TLobby.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 TPlyCharData::~TPlyCharData() {}
 

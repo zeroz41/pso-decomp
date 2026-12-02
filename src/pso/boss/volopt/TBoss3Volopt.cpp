@@ -57,9 +57,9 @@
 #include "pso/object/door/TODoorVoShip.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #pragma readonly_strings on
 
 

@@ -13,7 +13,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/weapon/SlicerLaunchState.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void TItemWeaponSlicer::transform_model_node() {

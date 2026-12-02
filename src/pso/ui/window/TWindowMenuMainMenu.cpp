@@ -19,7 +19,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
 #include "pso/system/vector.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TWindowMenuMainMenu::class_name = "TWindowMenuMainMenu";
 

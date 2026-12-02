@@ -24,7 +24,7 @@
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 

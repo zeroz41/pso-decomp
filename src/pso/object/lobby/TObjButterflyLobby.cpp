@@ -22,7 +22,7 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_butterfly_lobby_model_names[3] = {"lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL};
 const char *bm_butterfly_lobby_motion_names[2] = {"lobby_chou00_bule.njm", NULL};

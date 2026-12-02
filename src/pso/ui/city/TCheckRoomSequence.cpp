@@ -38,7 +38,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

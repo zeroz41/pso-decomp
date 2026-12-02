@@ -30,7 +30,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixVector.h>
 #include "pso/effect/particle/ParticleFactory.h"

@@ -4,9 +4,9 @@
 #include <cri/MiddlewareInterruptLock.h>
 #include "types.h"
 #include <cri/adx/AdxStreamLock.h>
-#include "pso/system/FourCC.h"
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "FourCC.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

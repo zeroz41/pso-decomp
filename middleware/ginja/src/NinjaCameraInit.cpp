@@ -1,7 +1,7 @@
 #include "types.h"
 #include <ginja/NinjaTypes.h>
 #include <ginja/GinjaView.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void init_ninja_camera(NJS_CAMERA *camera) {
     camera->px = 0.0f;

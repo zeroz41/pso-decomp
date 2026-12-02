@@ -34,8 +34,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 
 

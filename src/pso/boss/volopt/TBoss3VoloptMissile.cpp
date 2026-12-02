@@ -30,7 +30,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 static CollisionBody volopt_missile_collision_body[1] = {

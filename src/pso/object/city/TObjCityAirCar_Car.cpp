@@ -34,8 +34,8 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 
 // Deferred TU: code is generated last-defined-first, so the functions are written in

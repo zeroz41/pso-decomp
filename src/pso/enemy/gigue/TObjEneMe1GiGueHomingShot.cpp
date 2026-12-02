@@ -22,7 +22,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/DebugFont.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/network/client_id.h"
 #include "pso/npc/TargetPlayerLookup.h"
 

@@ -19,8 +19,8 @@
 #include <ginja/GinjaDrawUtil.h>
 #include <ginja/TextureLoad.h>
 #include <dolphin/gx/GXBump.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 typedef void (TEffIndirectCtrl::*IndirectTask)();
 

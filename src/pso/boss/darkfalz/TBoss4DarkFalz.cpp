@@ -53,9 +53,9 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/map/FloorArea.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

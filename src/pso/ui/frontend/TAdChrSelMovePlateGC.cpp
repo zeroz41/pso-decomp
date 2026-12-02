@@ -7,7 +7,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TAdChrSelMovePlateGC_class_name = "TAdChrSelMovePlateGC";
 NJS_TEXLIST *chr_sel_move_plate_texture;

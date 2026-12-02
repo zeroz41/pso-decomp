@@ -23,7 +23,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include <stdlib.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // The source is written from the last function back: the unit is built
 // -inline off,deferred, which emits it in reverse.

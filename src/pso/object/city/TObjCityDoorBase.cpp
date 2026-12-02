@@ -47,7 +47,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_bigbeam.gj";
 __declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_citybeam.gj";

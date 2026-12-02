@@ -8,7 +8,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life) {
     TItemShoot *model_shot;

@@ -10,7 +10,7 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/TextureState.h>
 #include "pso/player/PrsTextureLoad.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 NJS_TEXNAME mc_select_memorycard_texname = { "f256_memorycard", 0, NULL };
 __declspec(section ".data") NJS_TEXLIST mc_select_memorycard_texture_list = { &mc_select_memorycard_texname, 1 };

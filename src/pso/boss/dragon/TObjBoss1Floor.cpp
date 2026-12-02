@@ -31,7 +31,7 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 

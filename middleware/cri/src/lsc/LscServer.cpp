@@ -4,7 +4,7 @@
 #include <cri/adx/AdxStream.h>
 #include <cri/adx/AdxStreamRuntime.h>
 #include <string.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 static char lsc_repeat_filename[40];
 

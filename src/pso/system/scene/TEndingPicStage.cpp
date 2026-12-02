@@ -11,7 +11,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/TLevelSelect.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 TObjEndingPlayer *ending_player;
 s8 player_light_index;

@@ -4,7 +4,7 @@
 #undef PSO_SDK_COMPACT_MATH
 #include <ginja/BoxCollision.h>
 #include <ginja/GinjaDrawUtil.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma push
 #pragma fp_contract off

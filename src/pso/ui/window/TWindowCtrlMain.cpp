@@ -47,7 +47,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";

@@ -7,7 +7,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponMechgun::transform_model_node() {
     if ((s32) this->effectJoint == get_model_node_counter()) {

@@ -9,7 +9,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/AngleLookup.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixStack.h>
 #include "pso/map/CsnQuery.h"

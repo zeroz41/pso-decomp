@@ -22,7 +22,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

@@ -19,7 +19,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TShopEquipmentSequence::slot_active_flags[4];
 extern const char *shop_equipment_sequence_class_name;

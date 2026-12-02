@@ -29,7 +29,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The wreck family is one TU built with -inline off,deferred: its code runs Brakable05, Brakable, 07, 06, 05,
 // 04, 01, TOWreckAncient while its strings, name pointers and vtables run the other way, so the source is

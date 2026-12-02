@@ -2,7 +2,7 @@
 #include "types.h"
 #include <string.h>
 #include "pso/system/byteswap.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 u8 save_block_shuffle_permutation[256];

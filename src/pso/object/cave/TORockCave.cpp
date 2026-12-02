@@ -40,7 +40,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The source is written from the last function back: the unit is built
 // -inline off,deferred, which emits it in reverse (the class-name and

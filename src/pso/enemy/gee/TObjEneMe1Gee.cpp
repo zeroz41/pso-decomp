@@ -45,7 +45,7 @@
 #include "pso/effect/TBreakUpMdl.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/AngleLookup.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
@@ -61,7 +61,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 extern "C" {

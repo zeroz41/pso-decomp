@@ -5,7 +5,7 @@
 #include <avetcp/NetStackTypes.h>
 #include <avetcp/netcfg.h>
 #include <avetcp/NetIpv6Route.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 /* Inline the helpers below; this applies to the rest of the file. */
 #pragma dont_inline off

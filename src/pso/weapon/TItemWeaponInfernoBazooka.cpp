@@ -21,7 +21,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Built with -inline off,deferred: functions are written last to first.
 

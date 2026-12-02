@@ -79,7 +79,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/ByteBlocks.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 

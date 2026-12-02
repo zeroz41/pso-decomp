@@ -23,7 +23,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/item_pmt.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The item file helpers (MallocLoadFilePrc.cpp).
 // The class name and the effect table's file name.

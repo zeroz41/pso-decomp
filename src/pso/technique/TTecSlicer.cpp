@@ -33,9 +33,9 @@
 #include "pso/player/PlayerSlots.h"
 #include <ginja/MatrixVector.h>
 #include "pso/player/CapturedTargetList.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 // The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.

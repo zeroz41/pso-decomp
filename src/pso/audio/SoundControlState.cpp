@@ -506,7 +506,7 @@ u16 sound_bank_group_ids[38] = {
 #include "types.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 SoundRequestVoice sound_request_voices[40];

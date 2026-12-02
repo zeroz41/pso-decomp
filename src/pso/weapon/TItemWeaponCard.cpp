@@ -25,8 +25,8 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 struct VecWords { s32 a; s32 b; s32 c; };
 

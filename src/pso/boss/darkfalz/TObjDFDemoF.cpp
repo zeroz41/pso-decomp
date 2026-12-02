@@ -20,7 +20,7 @@
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include <ginja/MatrixStack.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 

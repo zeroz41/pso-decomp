@@ -2,13 +2,13 @@
 #include <dolphin/os/OSThread.h>
 #include <cri/adx/AdxLock.h>
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/math/IntLimits.h"
+#include "IntLimits.h"
 #include <string.h>
 #include <cri/adx/AdxEncoder.h>
 #include <cri/adx/AdxHeader.h>
 
 #include "types.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #define ADXENC_MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define ADXENC_MIN(a, b) (((a) < (b)) ? (a) : (b))

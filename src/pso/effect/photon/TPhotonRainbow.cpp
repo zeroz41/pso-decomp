@@ -12,7 +12,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/ChunkModelDraw.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TPhotonRainbow::render() {
     if (camera_ctrl_instance != NULL) {

@@ -6,7 +6,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatHelp.h"
 #include "pso/ui/chat/TWindowSubSymbolChatFaceType.h"
 #include "pso/ui/chat/TWindowSubSymbolChatParts.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 TWindowSubSymbolChatFaceType::get_face_index() {

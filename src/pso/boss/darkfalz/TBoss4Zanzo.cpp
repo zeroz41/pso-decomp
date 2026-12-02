@@ -1,6 +1,6 @@
 #include "pso/player/PlayerStats.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -78,7 +78,7 @@
 #include "pso/player/TPlyDispData.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *boss4_type2_class_name = "TBoss4Type2";

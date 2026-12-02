@@ -25,7 +25,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
@@ -99,7 +99,7 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {

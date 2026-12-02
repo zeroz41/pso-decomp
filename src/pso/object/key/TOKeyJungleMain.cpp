@@ -20,7 +20,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

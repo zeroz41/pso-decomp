@@ -28,7 +28,7 @@ struct NJS_TEXLIST;
 #include <ginja/MatrixStack.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *bm_obj_beamdoa_model_names[3] = {"fe_obj_beamdoa.gj", "fe_obj_beamdoa_singo.gj", NULL};

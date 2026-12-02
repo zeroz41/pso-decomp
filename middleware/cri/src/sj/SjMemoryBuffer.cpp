@@ -1,7 +1,7 @@
 #include <string.h>
 #include <cri/MiddlewareInterruptLock.h>
 #include <cri/sj/SjMemoryBuffer.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 extern "C" {
 extern SjMemoryBuffer sj_memory_buffer_pool[32];
 extern s32 sj_memory_buffer_init_count;

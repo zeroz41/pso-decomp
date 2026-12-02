@@ -15,8 +15,8 @@
 #include "pso/boss/olgaflow/TBoss6PlotFalz.h"
 #include <ginja/TextureState.h>
 #include "pso/effect/particle/TParticleCtrl.h"
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 
 // One node of the list ModelNodePositionCapture::create reads (node -1 ends it).
 

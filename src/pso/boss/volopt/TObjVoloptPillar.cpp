@@ -27,7 +27,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
 const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};

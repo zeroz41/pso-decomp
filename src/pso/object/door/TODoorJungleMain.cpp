@@ -10,7 +10,7 @@
 #include <ginja/TextureState.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/NinjaUtil.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;

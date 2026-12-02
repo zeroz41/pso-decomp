@@ -22,7 +22,7 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/model_render_state.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

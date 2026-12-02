@@ -7,7 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <stdlib.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TBoss3VoloptParticleSpray::run_task() {
     pending += rate;

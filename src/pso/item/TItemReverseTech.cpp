@@ -39,7 +39,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/frontend/TTitleBackground.h"
 #include "pso/ui/TCharSaveSequence.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

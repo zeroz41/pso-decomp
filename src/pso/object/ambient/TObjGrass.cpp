@@ -71,7 +71,7 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 player_stats *grass_base_stats;

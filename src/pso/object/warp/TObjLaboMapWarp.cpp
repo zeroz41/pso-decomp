@@ -80,7 +80,7 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 city_main_warp_enabled_destinations;

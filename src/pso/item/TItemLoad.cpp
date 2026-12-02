@@ -19,7 +19,7 @@
 #include <cri/adx/Adxf.h>
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/render/ScreenSpriteDraw.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The loaders are written from their last function back: the unit is built
 // with deferred code generation, which emits functions in reverse order.

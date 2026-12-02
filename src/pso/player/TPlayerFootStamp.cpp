@@ -24,7 +24,7 @@
 #include <ginja/TextureState.h>
 #include <ginja/ParticleStrip.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Per player class (in the order of the switch below): the footprint's
 // length, width and offset along the facing, before the height scaling.

@@ -28,9 +28,9 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/WeaponSpecialEffectsTypes.h"
 #include "pso/player/WeaponSpecialEffects.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};

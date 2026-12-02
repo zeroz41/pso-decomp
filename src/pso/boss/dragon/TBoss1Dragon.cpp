@@ -13,9 +13,9 @@
 #include <ginja/MotionContext.h>
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/window/DeferredPackets.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/map/TSetManager.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"

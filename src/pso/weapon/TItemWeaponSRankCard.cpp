@@ -11,7 +11,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/effect/item/TItemWpnCardEffect.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponSRankCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     NJS_ARGB color;

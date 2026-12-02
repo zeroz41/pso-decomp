@@ -7,7 +7,7 @@
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
 #include <cri/adx/AdxHeader.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 AdxbDecoder adx_channel_record_pool[16];

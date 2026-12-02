@@ -23,8 +23,8 @@
 #include <cri/gcrna/GcrnaStream.h>
 #include <cri/svm/CriSvm.h>
 #include <cri/adx/AdxManager.h>
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 extern "C" {
 

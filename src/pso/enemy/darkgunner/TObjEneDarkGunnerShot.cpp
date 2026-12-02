@@ -4,7 +4,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/darkgunner/TObjEneDarkGunner.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjChara.h"

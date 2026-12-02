@@ -23,8 +23,8 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixOps.h>
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";

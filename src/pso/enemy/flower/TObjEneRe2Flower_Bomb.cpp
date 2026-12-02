@@ -24,7 +24,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/AngleLookup.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 extern const DragonAttackParams flower_bomb_attack = { 0xF, 2.0f, 2.0f, { 0.0f, 1 } };

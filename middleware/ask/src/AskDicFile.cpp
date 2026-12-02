@@ -3,7 +3,7 @@
 #include <ask/AskDicConvert.h>
 #include <ask/AskAramFile.h>
 #include <ask/AskServer.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 char quest_vm_download_server_file_info[68] ATTRIBUTE_ALIGN(4);
 QuestDownloadFileCache quest_download_slot_table;

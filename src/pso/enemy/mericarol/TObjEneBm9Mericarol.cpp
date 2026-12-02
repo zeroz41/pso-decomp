@@ -32,7 +32,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/animation/SampledMotionPoints.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol_EffCurse3.h"
 #include "pso/enemy/mericarol/TObjEneBm9Mericarol_Bomb.h"
@@ -60,7 +60,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #pragma defer_codegen on
 
 

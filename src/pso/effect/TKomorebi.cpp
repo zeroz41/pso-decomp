@@ -25,7 +25,7 @@
 #include "pso/object/base/ObjectSetData.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

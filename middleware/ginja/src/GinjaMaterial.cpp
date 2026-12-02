@@ -18,7 +18,7 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/ModelRenderState.h>
 #include <ginja/GinjaView.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma scheduling off
 typedef void (*GinjaPreCallback)(s32 first);

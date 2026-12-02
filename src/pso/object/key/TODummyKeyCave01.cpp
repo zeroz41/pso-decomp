@@ -24,7 +24,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *dummy_key_cave01_class_name = "TODummyKeyCave01";
 const char *dummy_key_cave01_sound_class_name = "TODummyKeyCave01Sound";

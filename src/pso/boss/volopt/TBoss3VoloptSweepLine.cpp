@@ -15,7 +15,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <stdlib.h>
 #include <ginja/DebugFont.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 __declspec(section ".data") static RgbaColor volopt_sweep_line_colors[2] = {
     {0x80FF4040},

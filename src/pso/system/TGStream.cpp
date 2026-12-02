@@ -16,7 +16,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/AsyncFileRead.h"
 #include "pso/system/FileExtension.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 static const char gstream_class_name[] = "TGStream";

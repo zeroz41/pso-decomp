@@ -26,7 +26,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 static const f32 actor_light_one[1] = {1.0f};

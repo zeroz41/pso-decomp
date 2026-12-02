@@ -25,7 +25,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

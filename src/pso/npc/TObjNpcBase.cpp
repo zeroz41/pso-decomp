@@ -54,7 +54,7 @@
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/object/CursorAction.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 const char *TObjNpcBase::class_name = "TObjNpcBase";

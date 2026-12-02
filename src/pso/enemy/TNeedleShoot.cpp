@@ -8,7 +8,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/CsnQuery.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/render_util.h"
@@ -18,7 +18,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

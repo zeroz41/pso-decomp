@@ -29,8 +29,8 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/map/FloorArea.h"
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 extern "C" {
 static const char fog_entry_file_name[] = "fogentry.dat";

@@ -14,7 +14,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/Language.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Built with -inline off,deferred: .text comes out last function first, so the functions are written
 // in reverse address order; the data below stays in source order.

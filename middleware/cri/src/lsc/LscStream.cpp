@@ -4,8 +4,8 @@
 #include <cri/lsc/LscStream.h>
 #include <cri/sj/SjRingBuffer.h>
 #include <cri/adx/AdxStreamRuntime.h>
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 void (*lsc_queue_empty_callback)(void *, void *);
 void *lsc_queue_empty_object;

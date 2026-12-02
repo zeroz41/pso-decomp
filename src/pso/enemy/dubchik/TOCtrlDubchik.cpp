@@ -32,7 +32,7 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/GinjaModel.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static const char *bm_fs_obj_zombie_con_model_names[2] = { "fs_obj_zombie_con.gj", NULL };
 static const char *bm_fs_obj_zombie_con_motion_names[1] = { NULL };

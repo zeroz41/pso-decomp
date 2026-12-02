@@ -4,7 +4,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern "C" {
 void GXGetProjectionv(f32 *p);

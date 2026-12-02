@@ -56,8 +56,8 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/render/model_render_state.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/math/IntLimits.h"
+#include "AngleUnits.h"
+#include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 
 

@@ -54,7 +54,7 @@ void TTecZonde::apply_to_target(TObjChara *target) {
 #include "pso/object/base/CollisionActorLookup.h"
 #include <ginja/MatrixVector.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 TTecZonde::~TTecZonde() {

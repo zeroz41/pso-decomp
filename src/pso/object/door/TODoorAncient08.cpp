@@ -26,7 +26,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Written from the last function back: the unit is compiled with deferred
 // code generation (its vtable precedes its switch tables).

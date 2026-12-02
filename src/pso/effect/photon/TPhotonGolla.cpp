@@ -28,7 +28,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // The original emits code in reverse definition order.
 #pragma defer_codegen on

@@ -4,7 +4,7 @@
 #include <cri/cvfs/CvFsStreamHandle.h>
 #include <cri/cvfs/CvFs.h>
 #include <cri/cvfs/CvFsErrorBridge.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern s8 fs_default_device_name[];

@@ -15,7 +15,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/system/NinjaTypes.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 

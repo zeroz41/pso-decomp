@@ -25,7 +25,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

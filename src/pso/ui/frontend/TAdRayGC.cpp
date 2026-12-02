@@ -10,7 +10,7 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/ScreenQuadDraw.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern f32 TAdRayGC_ray_quad_table[4][8];
 NJS_TEXLIST *TAdRayGC::ray_texture_list;

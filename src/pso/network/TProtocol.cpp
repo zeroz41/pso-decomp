@@ -18,7 +18,7 @@
 #include "pso/network/TPlyMeetUserExtension.h"
 #include "pso/system/memory.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include "pso/network/TProtocolPacketHelpers.h"
 #include "pso/network/TProtocolHelpers.h"
 

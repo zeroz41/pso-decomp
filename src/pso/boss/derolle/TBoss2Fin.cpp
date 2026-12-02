@@ -17,7 +17,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/ambient/TObjLight.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TBoss2Fin::name = "TBoss2Fin";
 // The pull run_task() hands to the rope update every frame.

@@ -22,7 +22,7 @@
 #include <ginja/gjSystem.h>
 #include "pso/network/TTcpSocketTypes.h"
 #include "libc/ctype.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Game code; structure adapted from pso-gc-reference, verified against PsoV3.dol.
 

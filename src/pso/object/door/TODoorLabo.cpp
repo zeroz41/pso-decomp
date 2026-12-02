@@ -33,7 +33,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;

@@ -24,7 +24,7 @@
 #include "pso/object/switch/TSwitch.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct NJS_MOTION;
 

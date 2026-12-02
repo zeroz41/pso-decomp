@@ -32,7 +32,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/ui/TitleTextures.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TTitleMenu::draw_record_with_camera(s32 record, s32 camera) {
     draw_with_camera(get_record(record), camera, 0x20, -10.0f);

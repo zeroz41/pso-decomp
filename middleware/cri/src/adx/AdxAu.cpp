@@ -3,7 +3,7 @@
 #include <string.h>
 #include <cri/adx/AdxbDecoder.h>
 #include <cri/adx/AdxExpand.h>
-#include "pso/system/FourCC.h"
+#include "FourCC.h"
 
 extern "C" {
 /* mu-law sample expansion table (8-bit code -> s16 PCM) */

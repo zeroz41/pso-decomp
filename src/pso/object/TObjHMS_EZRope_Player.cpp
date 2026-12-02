@@ -22,7 +22,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma push
 #pragma readonly_strings on

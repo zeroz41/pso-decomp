@@ -15,7 +15,7 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include <keyboard/SiPolling.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 KeyboardKeyState hardware_keyboard_state;
 

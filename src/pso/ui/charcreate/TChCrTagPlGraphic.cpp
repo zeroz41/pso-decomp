@@ -5,7 +5,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/charcreate/TChCrTagPlGraphic.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma push
 #pragma opt_common_subs off

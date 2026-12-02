@@ -12,7 +12,7 @@
 #include <ginja/ChunkModelNodeCallback.h>
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/DebugFont.h>
-#include "pso/math/IntLimits.h"
+#include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #pragma defer_codegen on
 
@@ -71,7 +71,7 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern const f64 dolmolm_radians_to_angle[];
 

@@ -21,7 +21,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void debug_weapon_attack_hook(void) {  }

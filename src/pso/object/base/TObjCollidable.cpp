@@ -36,10 +36,10 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/map/FloorPopulation.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/map/TSetManager.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

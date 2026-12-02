@@ -31,7 +31,7 @@ NJS_TEXLIST *const chr_sel_slot_texlist_table[6] = { &chr_sel_slot_texlist, &chr
 #include "pso/system/vector.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 NJS_TEXLIST *chr_sel_slot_texlist_current;
 f32 char_select_slot_quad_width, char_select_slot_quad_height;

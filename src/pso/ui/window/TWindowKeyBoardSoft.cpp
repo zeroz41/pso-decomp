@@ -35,7 +35,7 @@
 #include "pso/network/client_id.h"
 #include "pso/render/ColorLineList.h"
 #include "pso/system/TLanguage.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 WindowDescriptor soft_keyboard_window_and_action_data = { {307.0f, 161.0f}, 50040.0f, NULL, 0x803 };

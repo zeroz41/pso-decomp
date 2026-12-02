@@ -10,8 +10,8 @@
 #include <ginja/GinjaTextureAlloc.h>
 #include <ginja/GinjaMaterialState.h>
 #include <dolphin/mtx.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/FourCC.h"
+#include "AngleUnits.h"
+#include "FourCC.h"
 
 
 

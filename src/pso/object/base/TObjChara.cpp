@@ -125,10 +125,10 @@
 #include "pso/player/LocalClientId.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/DebugFont.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/item/Meseta.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 class TObjPlayer;

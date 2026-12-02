@@ -27,7 +27,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/player/LocalClientId.h"
 #include <ginja/ChunkModelDraw.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern "C" {
 BmlResource *TObjCGrass_bml_resource;

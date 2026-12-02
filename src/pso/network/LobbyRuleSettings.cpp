@@ -3,7 +3,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/item/drop/TItemDrop.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 LobbyRuleSettings::get_sonar_count() {
     s32 count = sonar_count;

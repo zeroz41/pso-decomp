@@ -13,7 +13,7 @@
 
 #include <avetcp/PppBuffer.h>
 #include <avetcp/PppFsm.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 void term_pap_state(void) {

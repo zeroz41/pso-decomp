@@ -17,7 +17,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_fs_obj_o_doorswitch01_model_names[] = {"ds_obj_o_doorswitch01_glass.gj", "fs_obj_o_doorswitch01.gj", NULL};
 const char *bm_fs_obj_o_doorswitch01_motion_names[] = {NULL};

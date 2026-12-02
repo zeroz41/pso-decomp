@@ -44,7 +44,7 @@
 #include "pso/system/FileExtension.h"
 #include "pso/map/Episode.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 FloorItem *floor_item_entry_pool;

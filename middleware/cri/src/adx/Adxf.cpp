@@ -9,7 +9,7 @@
 #include <cri/adx/AdxfInternal.h>
 #include <cri/adx/AdxStreamRuntime.h>
 #include <cri/sj/SjRingBuffer.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 lbl_805D75E8;

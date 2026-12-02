@@ -21,7 +21,7 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;

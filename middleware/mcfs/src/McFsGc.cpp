@@ -6,7 +6,7 @@
 #include "dolphin/os.h"
 #include "dolphin/card.h"
 #include <mcfs/CardFileEntry.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // memory-card library version banner
 static const char *const mcfs_version = "\nmcFsGc Ver 1.10.00 Build:Sep 17 2002 20:22:41\n";

@@ -17,7 +17,7 @@
 #include <avetcp/ModemSession.h>
 #include <avetcp/NetPppoe.h>
 #include <avetcp/PppApi.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 NetworkAlarmSlot lobby_alarm_slot_table[64];
 NetworkMutexSlot network_mutex_slot_table[8];

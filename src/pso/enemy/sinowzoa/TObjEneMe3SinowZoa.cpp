@@ -60,7 +60,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/render_util.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include <ginja/GinjaView.h>
 

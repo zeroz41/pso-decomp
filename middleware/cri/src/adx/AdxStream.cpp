@@ -13,7 +13,7 @@
 #include "types.h"
 #include <cri/svm/CriSvm.h>
 #include <cri/cvfs/CvFs.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 s32 adx_stream_request_base;

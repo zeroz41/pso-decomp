@@ -5,7 +5,7 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/GinjaModelQueue.h>
 #include <stddef.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 LAYOUT_ASSERT(queue_models_offset, offsetof(GinjaModelQueue, models) == 0);
 LAYOUT_ASSERT(queue_count_offset, offsetof(GinjaModelQueue, count) == 4);
 LAYOUT_ASSERT(queue_draw_offset, offsetof(GinjaModelQueue, draw) == 8);

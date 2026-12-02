@@ -1,7 +1,7 @@
 #include <string.h>
 #include <cri/MiddlewareInterruptLock.h>
 #include <cri/sj/SjRingBuffer.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma optimize_for_size off
 

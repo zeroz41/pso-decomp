@@ -55,7 +55,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraFollow.h"
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 
@@ -139,7 +139,7 @@ inline const s32 &main_anim_index() { return boss6_type1_main_anim_index; }
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/TObjControl.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

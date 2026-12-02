@@ -38,7 +38,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixVector.h>
 #include "pso/render/model_render_state.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 TParticle *create_orbit_particle(ParticleParam *entry, Vec *position, Angle3 *direction,

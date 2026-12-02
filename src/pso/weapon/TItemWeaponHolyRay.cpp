@@ -8,7 +8,7 @@
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixOps.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void TItemWeaponHolyRay::update_idle() { ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(5), -ANGLE_DEGREES(40)); ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(5), -ANGLE_DEGREES(50)); }

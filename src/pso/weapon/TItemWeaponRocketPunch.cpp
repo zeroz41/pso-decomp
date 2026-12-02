@@ -23,7 +23,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjCollidable.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
     TObjCollidable *o;

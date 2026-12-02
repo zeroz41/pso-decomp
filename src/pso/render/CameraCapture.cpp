@@ -31,7 +31,7 @@
 #include <ginja/TextureState.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/effect/sprite/TQuadSprite.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static NJS_TEXNAME effect_textures[54] = {
     {"f008_white_npr01", 0, NULL},

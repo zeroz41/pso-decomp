@@ -32,7 +32,7 @@
 #include "pso/item/TItemDisconnectCtrl.h"
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProUnit.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 void *TItemDrop::relocatable_load_buffer;

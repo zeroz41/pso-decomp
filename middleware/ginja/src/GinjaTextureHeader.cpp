@@ -8,7 +8,7 @@
 #include <ginja/TextureState.h>
 #include <ginja/GinjaTextureHeader.h>
 #include <ginja/MemoryMove.h>
-#include "pso/system/FourCC.h"
+#include "FourCC.h"
 
 #pragma push
 #pragma scheduling off

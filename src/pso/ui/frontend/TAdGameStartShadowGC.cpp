@@ -7,7 +7,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TAdGameStartShadowGC::name = "TAdGameStartShadowGC";
 NJS_TEXLIST *TAdGameStartShadowGC::texture_list;

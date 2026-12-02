@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <cri/svm/CriSvm.h>
 #include <cri/mfci/Mfci.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 // inferred: named after gcrna_version_pointer, the same banner pointer in GCRNA.

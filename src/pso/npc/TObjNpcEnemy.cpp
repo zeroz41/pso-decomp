@@ -25,7 +25,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include <ginja/MatrixTransforms.h>
 #include <ginja/GinjaTextureMatrices.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

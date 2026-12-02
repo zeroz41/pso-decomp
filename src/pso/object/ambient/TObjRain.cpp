@@ -14,7 +14,7 @@
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
 #include "pso/render/NinjaUtil.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
  extern const char rain_class_name_string[9] = "TObjRain";
 NJS_POINT3 rain_streak_points[2] = {

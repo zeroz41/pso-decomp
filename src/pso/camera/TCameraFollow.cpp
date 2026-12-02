@@ -22,7 +22,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // Eye offsets behind the actor that init_pose and reset_to_actor turn by its facing.
@@ -43,7 +43,7 @@ __declspec(section ".rodata") Vec follow_camera_reset_eye_offset = { 0.0f, 0.0f,
 #include <ginja/MatrixReflect.h>
 #include "pso/render/Draw2D.h"
 #include "pso/ui/hud/TLockOnCursor.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 u8 camera_override_flags;
 

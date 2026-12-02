@@ -44,7 +44,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/MenuText.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 // show_message_window: position and size of the message window it opens.

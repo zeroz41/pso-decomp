@@ -13,7 +13,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXLighting.h>
 #undef PSO_SDK_COMPACT_MATH
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // Defined at the end of the unit.
 extern PADStatus pad_status[4];

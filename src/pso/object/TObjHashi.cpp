@@ -23,7 +23,7 @@
 #include "pso/render/NinjaUtil.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no

@@ -7,7 +7,7 @@
 #include "pso/ui/Language.h"
 
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *chat_sensor_name = "TOChatSensor";
 

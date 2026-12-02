@@ -16,7 +16,7 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *item_pro_armor_particle_class_name = "TItemProArmorParticle";

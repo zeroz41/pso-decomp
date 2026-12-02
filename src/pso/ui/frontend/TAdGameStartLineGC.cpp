@@ -7,7 +7,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/ending/TObjOnlineEndingHexLine.h"
 #include "pso/render/render_util.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 const char *TAdGameStartLineGC::name = "TAdGameStartLineGC";
 
 NJS_TEXLIST *TAdGameStartLineGC::texture_list;

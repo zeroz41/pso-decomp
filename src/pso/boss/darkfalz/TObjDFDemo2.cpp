@@ -26,7 +26,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

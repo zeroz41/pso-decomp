@@ -10,7 +10,7 @@
 
 #include "types.h"
 #include <cri/svm/CriSvm.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 s32 adx_expand_odd_result_flag;

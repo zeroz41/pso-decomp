@@ -36,7 +36,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MemoryMove.h>
 #include "pso/system/vector.h"
-#include "pso/system/FourCC.h"
+#include "FourCC.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #include <ginja/TextureLoad.h>

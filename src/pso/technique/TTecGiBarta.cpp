@@ -30,7 +30,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/technique/TechniqueEmitterTable.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma push
 #pragma dont_inline off

@@ -33,7 +33,7 @@
 #include "pso/network/client_id.h"
 #include <stdlib.h>
 #include <ginja/TextureState.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 BmlResource *fish_area_bml_resource;

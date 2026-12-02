@@ -28,7 +28,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixOps.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Gi Gue bazooka (TItemWeaponGiGueBazooka), TItemWeaponNeisClaw and the fire-explosion spawners: its own
 // TU, since its 10.0f literal sits between two 4-byte pads.

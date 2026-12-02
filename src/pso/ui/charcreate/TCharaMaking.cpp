@@ -38,8 +38,8 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 

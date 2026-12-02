@@ -8,7 +8,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponYasminkov9000M::draw_held_model() {
     draw_weapon_model();

@@ -12,7 +12,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_fs_obj_hanger_moto_model_names[] = {"fs_obj_hanger_moto.gj", NULL};
 const char *bm_fs_obj_hanger_moto_motion_names[] = {NULL};

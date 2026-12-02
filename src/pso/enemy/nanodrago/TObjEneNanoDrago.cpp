@@ -33,7 +33,7 @@
 #include "pso/enemy/nanodrago/TObjNanoDragoTargetedBeam.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -51,7 +51,7 @@
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);

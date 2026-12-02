@@ -24,7 +24,7 @@
 #include "pso/ui/frontend/TAdGameStartLineGC.h"
 #include "pso/ui/frontend/TAdGameStartShineGC.h"
 #include <ginja/ScreenQuadDraw.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern const char *ad_game_start_name_ptr[2];
 

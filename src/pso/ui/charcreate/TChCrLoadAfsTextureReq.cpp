@@ -18,7 +18,7 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include <ginja/GinjaTextureInput.h>
 #include <string.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 typedef void (TChCrLoadAfsTextureReq::*TChCrLoadAfsTextureReqHandler)();
 

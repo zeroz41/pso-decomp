@@ -33,7 +33,7 @@
 #include "pso/system/ToUpperLatin1.h"
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {

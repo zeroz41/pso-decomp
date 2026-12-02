@@ -26,7 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include <dolphin/os/OSInterrupt.h>
 #include "pso/audio/SoundPlayback.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 

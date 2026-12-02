@@ -5,7 +5,7 @@
 #include <dolphin/mtx.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 extern "C" {
 

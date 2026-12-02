@@ -1,7 +1,7 @@
 #include "types.h"
 #include "pso/system/data/pso_const_ids4.h"
 #include "pso/player/TPlyDispConfig.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 void assign_photon_blast_palette_slot(TPlyDispConfig *palettes, s32 slot) {

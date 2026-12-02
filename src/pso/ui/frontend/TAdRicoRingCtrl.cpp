@@ -16,8 +16,8 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include <ginja/DebugFont.h>
 #include <ginja/ProjectedStripDraw.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 BmlResource *TAdRicoRing::resource_bundle;
 f32 rico_ring_quad_x_min;

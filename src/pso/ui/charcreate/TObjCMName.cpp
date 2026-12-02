@@ -46,7 +46,7 @@
 #include "pso/ui/charcreate/TObjCMHexTile.h"
 #include "pso/ui/charcreate/TCMCharacter.h"
 #include "pso/ui/charcreate/FigureRotationReset.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();

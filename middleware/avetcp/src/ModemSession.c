@@ -13,7 +13,7 @@
 #include <avetcp/NetStackTypes.h>
 #include <avetcp/NetworkRuntime.h>
 #include <avetcp/NetStack.h>
-#include "pso/math/IntLimits.h"
+#include "IntLimits.h"
 
 /* The script strings are read-only: the short ones are in .sdata2. */
 #pragma readonly_strings on

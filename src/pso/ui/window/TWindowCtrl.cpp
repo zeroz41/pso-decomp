@@ -53,7 +53,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/TradeProposalCmd.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 TWindowCtrl *TWindowCtrl::instance;
 u16 short_mail_flags;

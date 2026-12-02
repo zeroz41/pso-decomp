@@ -38,7 +38,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicUnlockFlags.h"
 #include "pso/quest/QuestStoryFlags.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern const char dark_falz_state_name_editor[] = "EDITOR";
 extern const char dark_falz_state_name_wait_casket[] = "WAIT_CASKET";

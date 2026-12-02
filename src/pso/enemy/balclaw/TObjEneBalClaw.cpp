@@ -9,7 +9,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/player/LocalClientId.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 static const char balclaw_body_model[] = "re6_b_bal_body.nj";

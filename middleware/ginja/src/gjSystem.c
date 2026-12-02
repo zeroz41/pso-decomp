@@ -13,7 +13,7 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/vi.h>
 #include <dolphin/gx.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 u8 video_black_pending = 1;
 

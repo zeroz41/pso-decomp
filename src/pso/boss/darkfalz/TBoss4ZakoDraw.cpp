@@ -26,7 +26,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/render/model_render_state.h"
 #include <ginja/GinjaDrawUtil.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 void draw_boss4_zako_entries();

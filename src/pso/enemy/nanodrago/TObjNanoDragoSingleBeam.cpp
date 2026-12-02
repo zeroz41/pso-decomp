@@ -26,7 +26,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include <ginja/MatrixVector.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 s32 TObjEneNanoDrago::get_int_parameter(s32 index) {

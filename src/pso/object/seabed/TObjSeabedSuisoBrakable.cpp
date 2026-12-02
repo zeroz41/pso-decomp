@@ -28,7 +28,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 s32 TObjSeabedSuisoBrakable::texture_entries[5];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model12_nodes[3];

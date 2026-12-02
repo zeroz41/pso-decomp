@@ -34,7 +34,7 @@
 
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // Rappy's fan (TItemWeaponRappysFan) and the TItemWeaponRikasClaw weapon: its own TU, since its

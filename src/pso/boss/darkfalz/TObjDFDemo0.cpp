@@ -25,7 +25,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 #pragma defer_codegen on

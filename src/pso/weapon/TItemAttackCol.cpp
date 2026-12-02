@@ -33,7 +33,7 @@
 #include "pso/map/CsnQuery.h"
 #include "pso/item/item_pmt.h"
 #include "pso/render/render_util.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
 // The collider render() is drawing, and how many of its model's nodes have been drawn.

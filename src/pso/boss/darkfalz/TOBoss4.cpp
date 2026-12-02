@@ -25,7 +25,7 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_o_boss4_model_names[7] = {
     "df_obj_bird.gj", "df_obj_iwa_l.gj", "df_obj_iwa_m.gj", "df_obj_iwa_s1.gj",

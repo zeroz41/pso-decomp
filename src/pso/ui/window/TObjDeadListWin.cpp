@@ -14,7 +14,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 extern const char TObjDeadListWin_class_name[] = "TObjDeadListWin";
 const char *TObjDeadListWin::class_name = TObjDeadListWin_class_name;
 __declspec(section ".data") f32 dead_list_window_position[2] = {210.0f, 100.0f};

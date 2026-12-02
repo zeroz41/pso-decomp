@@ -26,8 +26,8 @@
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 
 const char TBoss6Demo21_TYPE2_DEAD::class_name_string[] = "TBoss6Demo21_TYPE2_DEAD";
 extern "C" const Vec boss6_type2_dead_origin = {-10000.0f, 0.0f, 0.0f};

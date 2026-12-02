@@ -8,7 +8,7 @@
 #include <ask/AskServer.h>
 #include <stddef.h>
 #include <ask/AskDicFile.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma readonly_strings on
 

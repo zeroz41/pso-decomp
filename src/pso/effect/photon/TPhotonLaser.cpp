@@ -16,7 +16,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

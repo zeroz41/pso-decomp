@@ -38,7 +38,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/DeferredPackets.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void TWindowCtrl::clear_flag_8() {
     if (instance != NULL) {

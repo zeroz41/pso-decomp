@@ -29,8 +29,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/effect/item/TItemEffCane.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 

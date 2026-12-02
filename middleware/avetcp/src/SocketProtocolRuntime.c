@@ -7,7 +7,7 @@
 #include <avetcp/BufferRef.h>
 #include <avetcp/NetTcpState.h>
 #include <avetcp/NetApi.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 void tcp_reass_advance(TcpTcb *o);
 

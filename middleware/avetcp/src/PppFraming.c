@@ -19,7 +19,7 @@
 #include <avetcp/PppBuffer.h>
 #include <avetcp/NetApi.h>
 #include <avetcp/PppFsm.h>
-#include "pso/math/IntLimits.h"
+#include "IntLimits.h"
 
 u8 ppp_rx_buffer[512];
 NetPacketPool lobby_udp_socket_table;

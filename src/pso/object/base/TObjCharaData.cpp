@@ -1,6 +1,6 @@
 #include "types.h"
 #include "pso/object/base/TObjCharaData.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // TObjChara's constants (doubles, MESETA/MISS, angle scale).
 

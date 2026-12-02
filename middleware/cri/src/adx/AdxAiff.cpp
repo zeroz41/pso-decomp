@@ -9,9 +9,9 @@
 #include <cri/RefCountedWorkBuffer.h>
 #include <string.h>
 #include <cri/adx/AiffHeader.h>
-#include "pso/system/FourCC.h"
-#include "pso/math/IntLimits.h"
-#include "pso/system/ArrayCount.h"
+#include "FourCC.h"
+#include "IntLimits.h"
+#include "ArrayCount.h"
 
 // The RIFF chunk ids parse_wav_header_info scans a WAVE header for.
 const char *wav_fmt_chunk_id = "fmt ";

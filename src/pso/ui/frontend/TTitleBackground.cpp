@@ -12,7 +12,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include <ginja/AngleLookup.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

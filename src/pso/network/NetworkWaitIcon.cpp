@@ -10,8 +10,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include <ginja/AngleLookup.h>
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 s32 network_wait_icon_frame;
 

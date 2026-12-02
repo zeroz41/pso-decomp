@@ -1,4 +1,4 @@
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/system/EnemyBmlResource.h"
@@ -10,7 +10,7 @@
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"

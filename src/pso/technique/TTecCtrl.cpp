@@ -60,8 +60,8 @@
 #include <ginja/gjSystem.h>
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.

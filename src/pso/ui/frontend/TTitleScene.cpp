@@ -33,7 +33,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
     extern int lobby_game_mode_state;

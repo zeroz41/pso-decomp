@@ -26,7 +26,7 @@
 #include <ginja/GinjaMaterial.h>
 #include "pso/ui/frontend/TAdLoadQuestPrtTxtGC.h"
 #include "pso/player/PhotonBlastResults.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #pragma defer_codegen on
 
 u32 TObjBoss2Tunnel::global_flags;

@@ -6,7 +6,7 @@
 #include <dolphin/exi.h>
 #include <string.h>
 #include <modem/ModemRuntime.h>
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 #include <dolphin/exi.h>
 
 // ntUtl library banner; init_shared_memory publishes it in shared_memory_version.

@@ -17,7 +17,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 #pragma readonly_strings on
 

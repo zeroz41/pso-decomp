@@ -30,7 +30,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
 extern "C" {

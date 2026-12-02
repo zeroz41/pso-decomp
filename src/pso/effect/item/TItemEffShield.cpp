@@ -14,7 +14,7 @@
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TItemEffShield::class_name = "TItemEffShield";
 // Per shield item index (0x53 on, every 8 indices): whether its particle is a

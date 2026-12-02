@@ -14,7 +14,7 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 

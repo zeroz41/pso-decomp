@@ -8,7 +8,7 @@
 #include <ginja/MatrixOps.h>
 #include "pso/effect/item/TItemEffOrgaFlowShot.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 // Written last-to-first: the TU was compiled with deferred codegen (its vtable comes before
 // transform_model_node's jump table in .data), which emits functions in reverse order of definition.

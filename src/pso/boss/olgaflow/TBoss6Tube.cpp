@@ -21,7 +21,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/GinjaMaterial.h>
 #include "pso/render/GinjaTexture.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *boss06_tube_dat_model_names[4] = { "boss06_light01.gj", "boss06_light02.gj", "boss06_tube01.gj", NULL };
 const char *boss06_tube_dat_motion_names[1] = { NULL };

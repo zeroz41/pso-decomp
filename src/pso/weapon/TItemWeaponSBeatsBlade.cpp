@@ -5,7 +5,7 @@
 #include "pso/item/TItem.h"
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponSBeatsBlade::update_idle() { ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60)); }
 

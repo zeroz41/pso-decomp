@@ -18,8 +18,8 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/DebugFont.h>
 #include "pso/boss/derolle/RandomAngle.h"
-#include "pso/math/AngleUnits.h"
-#include "pso/system/ArrayCount.h"
+#include "AngleUnits.h"
+#include "ArrayCount.h"
 
 Vec boss2_dust_points[6];
 s32 boss2_dust_rotation_table[20];

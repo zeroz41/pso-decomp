@@ -18,7 +18,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off

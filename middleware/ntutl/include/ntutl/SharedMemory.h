@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
-#include "pso/system/FourCC.h"
+#include "FourCC.h"
 
 #define SHARED_MEMORY_MAGIC FOURCC('S', 'E', 'G', 'A')
 

@@ -6,7 +6,7 @@
 
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 void TItemWeaponSRankScythe::update_idle() { rotation = 0; }

@@ -16,7 +16,7 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/vector.h"
 #include "pso/enemy/stelth/TObjEneMe3Stelth.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"

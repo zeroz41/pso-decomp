@@ -42,7 +42,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/object/base/TObjBase.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 extern "C" const char rappy_variant_na_name[3] = "NA";
 
@@ -897,7 +897,7 @@ void *TObjEneLappy::create(EnemyPlacement *set) {
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 extern "C" {
 __declspec(section ".data") player_stats *lappy_boss_stats_handles[2];

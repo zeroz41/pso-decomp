@@ -15,7 +15,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *bm_fs_obj_sensor_model_names[] = {"fs_obj_sensor.gj", NULL};
 const char *bm_fs_obj_sensor_motion_names[] = {NULL};

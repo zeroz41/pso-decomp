@@ -20,8 +20,8 @@
 #include "pso/boss/olgaflow/TBoss6Type1.h"
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
-#include "pso/system/ArrayCount.h"
-#include "pso/math/AngleUnits.h"
+#include "ArrayCount.h"
+#include "AngleUnits.h"
 
 
 extern const Vec boss6_type2_appear_origin;

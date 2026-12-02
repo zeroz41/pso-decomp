@@ -24,7 +24,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static const Vec volopt_shot_forward = {0.0f, 0.0f, 0.0f};
 

@@ -37,7 +37,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char *fog_collision_name = "TObjFogCollision";

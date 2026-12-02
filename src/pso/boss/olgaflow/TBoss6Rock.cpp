@@ -1,7 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/BmlAccessors.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 // Compiled -inline off,deferred: the functions are written from the last
 // (load_resources) back to the first, so CodeWarrior
 // emits them in address order and the TBoss6RockMarker vtable before TBoss6Rock's.
@@ -35,7 +35,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *boss06_rock_dat_model_names[8] = {
     "b_iwa_p_ori.gj",      "b_iwa_p_p01.gj",      "b_iwa_p_p02.gj",       "b_iwa_p_p03.gj",

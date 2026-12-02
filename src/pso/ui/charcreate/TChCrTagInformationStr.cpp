@@ -6,7 +6,7 @@
 #include "pso/ui/MenuText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/task/TObject.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 const char *TChCrTagInformationStr::class_name = "TChCrTagInformationStr";
 s32 char_creation_tag_info_selected_index = -1;

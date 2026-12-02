@@ -1,4 +1,4 @@
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/math/FloatRounding.h"
 #include "pso/npc/TObjNpcEnemy.h"
@@ -65,7 +65,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 extern "C" {

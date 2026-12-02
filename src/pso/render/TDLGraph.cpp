@@ -11,7 +11,7 @@
 #include "pso/ui/MenuText.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 const char *TDLGraph::class_name = "TDLGraph";
 TDLGraph *TDLGraph::graph_object;

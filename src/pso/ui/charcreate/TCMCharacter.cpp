@@ -32,7 +32,7 @@
 #include <ginja/MatrixVector.h>
 #include "pso/ui/charcreate/TChCrLoadAfsTextureReq.h"
 #include "pso/ui/charcreate/CreationMotion.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 

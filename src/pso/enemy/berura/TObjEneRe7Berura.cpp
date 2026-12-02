@@ -15,7 +15,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -57,7 +57,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 #pragma defer_codegen on
 extern "C" {

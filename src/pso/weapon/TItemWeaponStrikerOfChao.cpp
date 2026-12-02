@@ -11,7 +11,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/effect/item/TItemEffCane.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemWeaponStrikerOfChao::draw_held_model() {
     Vec pos;

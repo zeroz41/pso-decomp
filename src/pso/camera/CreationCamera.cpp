@@ -11,7 +11,7 @@
 #include "pso/ui/charcreate/TObjCMProportion.h"
 #include "pso/render/render_util.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static char active_challenge_title[12];
 

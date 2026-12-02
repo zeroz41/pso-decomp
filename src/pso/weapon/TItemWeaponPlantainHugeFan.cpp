@@ -8,7 +8,7 @@
 #include <ginja/MatrixStack.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/task/TMainTask.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 void TItemShootPlantainHugeFan::render() {
     if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {

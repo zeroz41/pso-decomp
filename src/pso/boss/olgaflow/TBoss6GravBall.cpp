@@ -26,7 +26,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 const char TBoss6GravBall::class_name_string[] = "TBoss6GravBall";

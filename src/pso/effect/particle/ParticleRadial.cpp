@@ -40,7 +40,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 static const Angle3 radial_particle_zero_angles = { 0, 0, 0 };
 

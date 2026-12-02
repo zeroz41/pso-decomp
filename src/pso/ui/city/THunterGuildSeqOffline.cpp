@@ -30,7 +30,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/OtherPlayersHold.h"
 #include "pso/quest/QuestActiveFlag.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 // The quest-list callbacks before the guild sequence proper are built in source order;
 // the rest of the file uses deferred code generation (reverse order in .text).

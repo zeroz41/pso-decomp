@@ -11,7 +11,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/AngleLookup.h>
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
-#include "pso/math/AngleUnits.h"
+#include "AngleUnits.h"
 
 
 // Yasminkov 7000V (inferred)

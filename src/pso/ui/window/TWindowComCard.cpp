@@ -23,7 +23,7 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/object/DisplayNames.h"
 #include "pso/network/client_id.h"
-#include "pso/system/ArrayCount.h"
+#include "ArrayCount.h"
 
 
 ComCardLayout com_card_layout_entries = {
