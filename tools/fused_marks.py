@@ -17,9 +17,11 @@ calls) in the source lines from the end of the previous function in that file to
 function's closing brace. A call to a function-like macro of that file counts the marks in
 the macro's body, and a call to an inline defined in a directly included "..." header
 counts that inline's marks. A function in a later .text section (a weak inline copy) is
-found by name. A static initialiser counts the lines no function owns. A function with
-fewer marks than fused instructions is SHORT: spell its fused operations (see
-include/fused.h). Objects without line info (the C library's math) are listed, not checked.
+found by name, and so is a function of an object built without line info (the C library's
+math): there a mark inside a counted loop counts as many times as CW can unroll the loop. A static
+initialiser counts the lines no function owns. Asm functions (the original's instructions)
+are counted apart. A function with fewer marks than fused instructions is SHORT: spell its
+fused operations (see include/fused.h).
 """
 from __future__ import annotations
 
@@ -39,6 +41,8 @@ SOURCE_ROOTS = [ROOT / "src", ROOT / "include", ROOT / "libs"]
 FUSED = re.compile(r"\bf(n?m(?:add|sub))s?\.?\s")
 MARK = re.compile(r"\b__fn?m(?:add|sub)s?\s*\(|\bFUSED_\w+\s*\(")
 BY_NAME = "<by name>"
+ASM = "<asm>"
+UNROLL = 9   # CW unrolls a counted loop up to 8 times and keeps a copy for the remainder
 
 
 @functools.cache
@@ -117,33 +121,118 @@ def macros(path: Path) -> tuple[dict[str, int], frozenset[int]]:
 
 
 @functools.cache
-def definitions(path: Path) -> dict[str, int]:
-    """{name: marks} for the marked function bodies defined in a source or header file."""
-    out, text = {}, "\n".join(source_lines(path))
+def bodies(path: Path) -> dict[str, list[str]]:
+    """{name: [body text of each definition]} for the function bodies defined in a source or header file; an asm
+    function's body is ASM (its instructions are the original's, written out)."""
+    out: dict[str, list[str]] = {}
+    text = "\n".join(source_lines(path))
     for d in re.finditer(r"\b(\w+)\s*\([^();{}]*\)\s*(?:const\s*)?\{", text):
+        if d[1] in ("if", "while", "for", "switch"):
+            continue
         depth, i = 0, d.end() - 1
         while i < len(text):
             depth += {"{": 1, "}": -1}.get(text[i], 0)
             if depth == 0:
                 break
             i += 1
-        marks = len(MARK.findall(text[d.end():i]))
-        if marks and d[1] not in ("if", "while", "for", "switch"):
-            out[d[1]] = max(out.get(d[1], 0), marks)
+        head = text[text.rfind("\n", 0, d.start()) + 1:d.start()]
+        out.setdefault(d[1], []).append(ASM if re.search(r"\basm\b", head) else text[d.end():i])
     return out
 
 
 @functools.cache
-def header_inlines(src: Path) -> dict[str, int]:
-    """{name: marks} for the marked functions defined in the headers src includes directly ("..." includes)."""
-    out: dict[str, int] = {}
+def definitions(path: Path) -> dict[str, int]:
+    """{name: marks} for the marked function bodies defined in a source or header file."""
+    out = {}
+    for name, texts in bodies(path).items():
+        marks = max(len(MARK.findall(t)) for t in texts)
+        if marks:
+            out[name] = marks
+    return out
+
+
+@functools.cache
+def included_headers(src: Path) -> tuple[Path, ...]:
+    """The headers src includes directly ("..." includes)."""
+    out = []
     for line in source_lines(src):
         m = re.match(r'^\s*#\s*include\s+"([^"]+)"', line)
         header = m and next((d / m[1] for d in (src.parent, ROOT / "include") if (d / m[1]).exists()), None)
         if header:
-            for name, marks in definitions(header).items():
-                out[name] = max(out.get(name, 0), marks)
+            out.append(header)
+    return tuple(out)
+
+
+@functools.cache
+def header_inlines(src: Path) -> dict[str, int]:
+    """{name: marks} for the marked functions defined in the headers src includes directly."""
+    out: dict[str, int] = {}
+    for header in included_headers(src):
+        for name, marks in definitions(header).items():
+            out[name] = max(out.get(name, 0), marks)
     return out
+
+
+def find_unit(obj: Path) -> Path | None:
+    """The source file an object under build/GPOE8P/src was compiled from: src/X, libs/X or libs/*/src/X."""
+    rel = obj.relative_to(BUILD / "src") if obj.is_relative_to(BUILD / "src") else Path(obj.name)
+    for suffix in (".cpp", ".c"):
+        name = rel.with_suffix(suffix).as_posix()
+        for path in (ROOT / "src" / name, ROOT / "libs" / name, *ROOT.glob(f"libs/*/src/{name}")):
+            if path.exists():
+                return path
+    return None
+
+
+def loop_bodies(text: str) -> list[tuple[int, int]]:
+    """(start, end) offsets of the bodies of the counted for loops in a function body (one comparison in the
+    condition; the loops CW unrolls): a brace block, or one statement up to its semicolon."""
+    spans = []
+    for m in re.finditer(r"\bfor\s*\(", text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += {"(": 1, ")": -1}.get(text[i], 0)
+            i += 1
+        parts = text[m.end():i - 1].split(";")
+        if len(parts) != 3 or re.search(r"&&|\|\|", parts[1]):
+            continue
+        while i < len(text) and text[i].isspace():
+            i += 1
+        if i < len(text) and text[i] == "{":
+            depth, j = 0, i
+            while j < len(text):
+                depth += {"{": 1, "}": -1}.get(text[j], 0)
+                if depth == 0:
+                    break
+                j += 1
+        else:
+            j = text.find(";", i)
+        if j > i:
+            spans.append((i, j))
+    return spans
+
+
+def named_marks(unit: Path, fn: str) -> int | None:
+    """Marks for a function found by name in its unit or a directly included header: its body's marks plus, for
+    each call in it to a marked function of the unit or its directly included headers (inlined), that function's
+    marks. A mark inside a
+    counted loop counts UNROLL times, because CW unrolls those (k_rem_pio2.c's 6 marks are 24 fused instructions);
+    that makes the count an upper bound, so a missing mark beside a marked loop can go unseen.
+    None for an asm function, whose instructions are the original's."""
+    texts = [t for path in (unit, *included_headers(unit)) for t in bodies(path).get(base_name(fn), [])]
+    if ASM in texts:
+        return None
+    callees = {**header_inlines(unit), **definitions(unit), **macros(unit)[0]}
+    calls = [(re.compile(r"\b%s\s*\(" % name), inner) for name, inner in callees.items() if inner]
+    best = 0
+    for text in texts:
+        loops = loop_bodies(text)
+        marks = 0
+        for pattern, inner in [(MARK, 1), *calls]:
+            for m in pattern.finditer(text):
+                marks += inner * (UNROLL if any(a <= m.start() < b for a, b in loops) else 1)
+        best = max(best, marks)
+    return best
 
 
 def base_name(mangled: str) -> str:
@@ -201,25 +290,25 @@ def check_object(obj: Path) -> tuple[str, list[str]]:
         if not fn.startswith("__sinit_"):
             own.setdefault(src, []).append((lo, hi))
     rel = obj.relative_to(BUILD) if obj.is_relative_to(BUILD) else obj
-    unit = next((p for p in ((ROOT / rel).with_suffix(".cpp"), (ROOT / rel).with_suffix(".c")) if p.exists()), None)
-    total = unknown = 0
+    unit = find_unit(obj)
+    total = unknown = asm = 0
     short = []
     for (fn, name), (fused, lo, hi) in sorted(funcs.items(), key=lambda kv: (kv[1][1], kv[0][0])):
         if not fused:
             continue
         total += fused
-        if name == BY_NAME:
+        src = find_source(name) if name and name != BY_NAME else None
+        if src is None or not lo:
+            # no line info (a weak copy in a later .text section, or a unit built without it): find it by name
             if unit is None:
                 unknown += fused
                 continue
             src, lo, hi = unit, 0, 0
-            key = base_name(fn)
-            marks = max(definitions(unit).get(key, 0), header_inlines(unit).get(key, 0))
-        else:
-            src = find_source(name) if name else None
-            if src is None or not lo:
-                unknown += fused
+            marks = named_marks(unit, fn)
+            if marks is None:
+                asm += fused
                 continue
+        else:
             inlines = header_inlines(src) if src.suffix != ".h" else {}
             if fn.startswith("__sinit_"):
                 # static initialisers sit between functions: count every line no other function spans
@@ -234,7 +323,8 @@ def check_object(obj: Path) -> tuple[str, list[str]]:
                          f"{fused} fused, {marks} marked")
     summary = (f"{'SHORT' if short else 'OK'} {rel}: {total} fused"
                + (f", {len(short)} function(s) with fewer marks than fused ops" if short else "")
-               + (f", {unknown} without line info" if unknown else ""))
+               + (f", {asm} in asm functions" if asm else "")
+               + (f", {unknown} not found in source" if unknown else ""))
     return summary, short
 
 
@@ -250,7 +340,7 @@ def main() -> int:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
     with ThreadPoolExecutor() as pool:
         results = list(pool.map(check_object, objects))
-    fused = unchecked = short = 0
+    fused = in_asm = unchecked = short = 0
     for summary, lines in results:
         if args.verbose or lines:
             print(summary)
@@ -258,10 +348,12 @@ def main() -> int:
             print("  " + line)
         short += len(lines)
         fused += int(re.search(r": (\d+) fused", summary)[1])
-        m = re.search(r"(\d+) without line info", summary)
+        m = re.search(r"(\d+) in asm functions", summary)
+        in_asm += int(m[1]) if m else 0
+        m = re.search(r"(\d+) not found in source", summary)
         unchecked += int(m[1]) if m else 0
-    print(f"{len(objects)} objects, {fused} fused instructions, {unchecked} in objects without line info, "
-          f"{short} function(s) short")
+    print(f"{len(objects)} objects, {fused} fused instructions, {in_asm} in asm functions, {unchecked} not found in "
+          f"source, {short} function(s) short")
     if short:
         print("Spell each fused multiply-add in the source: an intrinsic (__fmadds ...) where it matches, else keep "
               "#pragma fp_contract on and wrap the expression in a FUSED_ macro (include/fused.h).")
