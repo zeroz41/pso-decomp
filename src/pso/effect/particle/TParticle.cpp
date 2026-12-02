@@ -216,7 +216,6 @@ s32 TParticle::is_particle_sprite_additive(s32) {
     return particle_sprites[sprite_index]->definition->flags & 1;
 }
 
-#pragma fp_contract on
 void TParticleBallistic::draw_sprite_quad(s32 kind) {
     Vec view;
     Vec world;
@@ -277,7 +276,7 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
             b = sy * z;
             sx = a;
             sy = b;
-            x = view.x * a + x;
+            x = __fmadds(view.x, a, x);
             y = __fmadds(view.y, b, cy);
         } else {
             sx = 1.0f;
@@ -307,4 +306,3 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
     end_effect_render();
     set_default_alpha_blend();
 }
-#pragma fp_contract reset

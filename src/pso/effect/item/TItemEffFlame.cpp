@@ -19,7 +19,6 @@ void spawn_flame_wall_impact(TObject *parent, TItemEquipBase *weapon, const Vec 
     play_sound_effect(0x4001C112, NULL, 0, 0);
 }
 
-#pragma fp_contract on
 void TItemEffFlame::run_task() {
     if (emitter == NULL) {
         return;
@@ -30,12 +29,11 @@ void TItemEffFlame::run_task() {
     }
     CollisionBody *body = &target->bodies[body_index];
     Vec pos = body->center;
-    pos.x += 5.0f * ((1.0f / 32768.0f) * rand());
-    pos.y += 5.0f * ((1.0f / 32768.0f) * rand());
-    pos.z += 5.0f * ((1.0f / 32768.0f) * rand());
+    pos.x = __fmadds(5.0f, (1.0f / 32768.0f) * rand(), pos.x);
+    pos.y = __fmadds(5.0f, (1.0f / 32768.0f) * rand(), pos.y);
+    pos.z = __fmadds(5.0f, (1.0f / 32768.0f) * rand(), pos.z);
     emitter->set_position(&pos);
 }
-#pragma fp_contract reset
 
 TItemEffFlame::~TItemEffFlame() {
     TParticleCtrl::release(emitter);
