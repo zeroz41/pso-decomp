@@ -1057,11 +1057,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # direction templates by their own lis/addi; pooled data would share one .rodata base instead.
     # -sdata 4: the 8-byte technique_ringwave_texture_list is addressed with lis/addi, not r13.
     "pso/technique/TTecCtrl.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on", "-inline on,deferred", "-str reuse,readonly", "-pool off", "-sdata 4")},
-    # -fp_contract on: the ctor fuses its scale and corner math into fmadds; the unit's other
-    # functions have no float math. deferred: the original .data holds __vt__16TPlayerFootStamp
+    # deferred: the original .data holds __vt__16TPlayerFootStamp
     # (0x804DE4F8) before the ctor's switch jump table (0x804DE510), which only deferred code
     # generation emits. readonly: the class name string sits in .rodata (0x804708E8).
-    "pso/player/TPlayerFootStamp.cpp": {"cflags": _switch(cflags_pso, "-fp_contract on", "-inline off,deferred", "-str reuse,readonly")},
+    "pso/player/TPlayerFootStamp.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-str reuse,readonly")},
     "pso/technique/TTecResta.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-str reuse,readonly")},
     # TTecReverser.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/technique/TTecReverser.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-str reuse,readonly", "-pool off")},

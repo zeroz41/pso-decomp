@@ -104,77 +104,77 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
         switch (static_cast<s8>(player->get_class_index())) {
         case 1:
             select_texture(0);
-            scale = footstamp_class_height_scales[1].rate * (player->base_stats.proportions - footstamp_class_height_scales[1].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[1].rate, player->base_stats.proportions - footstamp_class_height_scales[1].base, 1.0f);
             length = footstamp_class_sizes[1].x * scale;
             width = footstamp_class_sizes[1].y * scale;
             offset = footstamp_class_sizes[1].z * scale;
             break;
         case 2:
             select_texture(1);
-            scale = footstamp_class_height_scales[2].rate * (player->base_stats.proportions - footstamp_class_height_scales[2].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[2].rate, player->base_stats.proportions - footstamp_class_height_scales[2].base, 1.0f);
             length = footstamp_class_sizes[2].x * scale;
             width = footstamp_class_sizes[2].y * scale;
             offset = footstamp_class_sizes[2].z * scale;
             break;
         case 9:
             select_texture(1);
-            scale = footstamp_class_height_scales[3].rate * (player->base_stats.proportions - footstamp_class_height_scales[3].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[3].rate, player->base_stats.proportions - footstamp_class_height_scales[3].base, 1.0f);
             length = footstamp_class_sizes[3].x * scale;
             width = footstamp_class_sizes[3].y * scale;
             offset = footstamp_class_sizes[3].z * scale;
             break;
         case 3:
             select_texture(0);
-            scale = footstamp_class_height_scales[4].rate * (player->base_stats.proportions - footstamp_class_height_scales[4].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[4].rate, player->base_stats.proportions - footstamp_class_height_scales[4].base, 1.0f);
             length = footstamp_class_sizes[4].x * scale;
             width = footstamp_class_sizes[4].y * scale;
             offset = footstamp_class_sizes[4].z * scale;
             break;
         case 11:
             select_texture(0);
-            scale = footstamp_class_height_scales[5].rate * (player->base_stats.proportions - footstamp_class_height_scales[5].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[5].rate, player->base_stats.proportions - footstamp_class_height_scales[5].base, 1.0f);
             length = footstamp_class_sizes[5].x * scale;
             width = footstamp_class_sizes[5].y * scale;
             offset = footstamp_class_sizes[5].z * scale;
             break;
         case 4:
             select_texture(1);
-            scale = footstamp_class_height_scales[6].rate * (player->base_stats.proportions - footstamp_class_height_scales[6].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[6].rate, player->base_stats.proportions - footstamp_class_height_scales[6].base, 1.0f);
             length = footstamp_class_sizes[6].x * scale;
             width = footstamp_class_sizes[6].y * scale;
             offset = footstamp_class_sizes[6].z * scale;
             break;
         case 5:
             select_texture(1);
-            scale = footstamp_class_height_scales[7].rate * (player->base_stats.proportions - footstamp_class_height_scales[7].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[7].rate, player->base_stats.proportions - footstamp_class_height_scales[7].base, 1.0f);
             length = footstamp_class_sizes[7].x * scale;
             width = footstamp_class_sizes[7].y * scale;
             offset = footstamp_class_sizes[7].z * scale;
             break;
         case 10:
             select_texture(0);
-            scale = footstamp_class_height_scales[8].rate * (player->base_stats.proportions - footstamp_class_height_scales[8].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[8].rate, player->base_stats.proportions - footstamp_class_height_scales[8].base, 1.0f);
             length = footstamp_class_sizes[8].x * scale;
             width = footstamp_class_sizes[8].y * scale;
             offset = footstamp_class_sizes[8].z * scale;
             break;
         case 6:
             select_texture(0);
-            scale = footstamp_class_height_scales[9].rate * (player->base_stats.proportions - footstamp_class_height_scales[9].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[9].rate, player->base_stats.proportions - footstamp_class_height_scales[9].base, 1.0f);
             length = footstamp_class_sizes[9].x * scale;
             width = footstamp_class_sizes[9].y * scale;
             offset = footstamp_class_sizes[9].z * scale;
             break;
         case 7:
             select_texture(0);
-            scale = footstamp_class_height_scales[10].rate * (player->base_stats.proportions - footstamp_class_height_scales[10].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[10].rate, player->base_stats.proportions - footstamp_class_height_scales[10].base, 1.0f);
             length = footstamp_class_sizes[10].x * scale;
             width = footstamp_class_sizes[10].y * scale;
             offset = footstamp_class_sizes[10].z * scale;
             break;
         case 8:
             select_texture(0);
-            scale = footstamp_class_height_scales[11].rate * (player->base_stats.proportions - footstamp_class_height_scales[11].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[11].rate, player->base_stats.proportions - footstamp_class_height_scales[11].base, 1.0f);
             length = footstamp_class_sizes[11].x * scale;
             width = footstamp_class_sizes[11].y * scale;
             offset = footstamp_class_sizes[11].z * scale;
@@ -182,7 +182,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
         case 0:
         default:
             select_texture(0);
-            scale = footstamp_class_height_scales[0].rate * (player->base_stats.proportions - footstamp_class_height_scales[0].base) + 1.0f;
+            scale = __fmadds(footstamp_class_height_scales[0].rate, player->base_stats.proportions - footstamp_class_height_scales[0].base, 1.0f);
             length = footstamp_class_sizes[0].x * scale;
             width = footstamp_class_sizes[0].y * scale;
             offset = footstamp_class_sizes[0].z * scale;
@@ -212,7 +212,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
         }
         angle = rotation->y;
         VecCopy(&position, &ground->contact->point);
-        position.y += 0.5f * ((1.0f / 32768.0f) * rand()) + 0.5f;
+        position.y += __fmadds(0.5f, (1.0f / 32768.0f) * rand(), 0.5f);
         if (this->side != 0) {
             if (this->side == 1) {
                 angle += ANGLE_DEGREES(180);
@@ -221,8 +221,8 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
                 return;
             }
         }
-        position.x += offset * cos_table_lookup(angle);
-        position.z -= offset * sin_table_lookup(angle);
+        position.x = __fmadds(offset, cos_table_lookup(angle), position.x);
+        position.z = __fnmsubs(offset, sin_table_lookup(angle), position.z);
 
         dir[0].x = 0.0f;
         dir[0].y = 0.0f;
@@ -250,7 +250,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
         ux = dir[1].x;
         uy = dir[1].y;
         uz = dir[1].z;
-        corners[0].x = fx * length + ux * width;
+        corners[0].x = __fmadds(fx, length, ux * width);
         corners[0].y = uy * width + fy * length;
         corners[0].z = uz * width + fz * length;
         corners[1].x = ux * width - fx * length;
