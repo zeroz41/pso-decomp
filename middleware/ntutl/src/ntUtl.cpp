@@ -28,7 +28,7 @@ extern "C" {
 // still emitted the lmw/mtlr/addi/blr restore after it; the split boundary at
 // 0x8042E9FC drops those 5 words into this unit as an unclaimed code gap.  No
 // C construct can produce an epilogue with no prologue: probed every installed
-// MWCC in build/compilers/GC/ (20 versions, unit profile -O4,p -inline off
+// MWCC in build/compilers/GC/ (20 versions, flags -O4,p -inline off
 // -use_lmw_stmw on -lang=c++): an empty function gives `blr` (0x4), a
 // callee-register-hungry function gives prologue+stmw+epilogue (0x50), and
 // statement-level asm is wrapped in its own frame (0x28..0x30).  0/20 emit the
@@ -46,13 +46,9 @@ static asm void pad_03_8042E9FC_text(void) {
 #pragma pop
 #endif
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 s32 init_modem_check_params() {
     return reset_connect_param("Shared Memory Connect Parameter");
 }
-#pragma pop
 
 }
 
@@ -113,8 +109,6 @@ void launch_iwanaga_dol(DolHeader *dol_image, s32 param) {
 
 #pragma push
 #pragma optimize_for_size off
-#pragma dont_inline off
-#pragma inline_depth(4)
 void init_shared_memory(void) {
     SharedMemory *p;
     shared_memory_version = ntutl_version;
