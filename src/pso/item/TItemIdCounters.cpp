@@ -190,8 +190,6 @@ void process_enemy_drop_request(s32 rt_index, s16 source, int client, s16 room, 
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_6xA2 *request) {
     const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended =
         request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
@@ -211,7 +209,6 @@ void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_
     process_enemy_drop_request(rt_index, drop.entity_index, drop.floor, drop.room, extended.effective_area,
                                drop.pos.x, drop.pos.z);
 }
-#pragma pop
 
 void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6x60 *req) {
     const G_StandardDropItemRequest_DC_6x60 &drop = req->__base_G_StandardDropItemRequest_DC_6x60;

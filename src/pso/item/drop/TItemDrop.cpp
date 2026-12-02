@@ -705,8 +705,6 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
   set_flag(item);
 }
 
-#pragma push
-#pragma fp_contract on
 void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
     s32 tool;
     item->init();
@@ -724,7 +722,6 @@ void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
     }
     handle_type3(item);
 }
-#pragma pop
 
 s32 TItemDrop::try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item) {
     s32 exponent;

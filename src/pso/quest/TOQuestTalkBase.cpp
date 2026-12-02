@@ -157,8 +157,6 @@ void TOQuestTalkBase::run_task() {
     animate();
 }
 
-#pragma push
-#pragma fp_contract on
 void TOQuestTalkBase::render() {
     visible = update_object_view_visibility(view_range, model_radius);
     if (visible == 1) {
@@ -178,7 +176,6 @@ void TOQuestTalkBase::render() {
         pop_matrix();
     }
 }
-#pragma pop
 
 TOQuestTalkBase::~TOQuestTalkBase() {}
 

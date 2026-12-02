@@ -293,8 +293,6 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                              EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
     s32 b06;
@@ -305,7 +303,7 @@ void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *a
     if (parm != 0) {
         b06 = ((s32 (*)(void *))TItemData::get_dfp_bonus)(this);
         s32 b08 = ((s32 (*)(void *))TItemData::get_evp_bonus)(this);
-        s32 v = (s32)(parm->evp * mult + add);
+        s32 v = (s32)__fmadds(parm->evp, mult, add);
         if (params != 0) {
             params->add_evp((s16)(v + b08));
             params->add_dfp(parm->dfp + b06);
@@ -317,10 +315,7 @@ void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *a
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TItemData::add_armor_stat_contribution(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                             EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
     s32 dfpBonus;
@@ -331,7 +326,7 @@ void TItemData::add_armor_stat_contribution(TObjPlayer *player, AttackParams *at
     if (parm != 0) {
         dfpBonus = ((s32 (*)(void *))TItemData::get_dfp_bonus)(this);
         s16 evpBonus = get_evp_bonus(data1.data_u8);
-        s32 dfp = (s32)(parm->dfp * mult + add);
+        s32 dfp = (s32)__fmadds(parm->dfp, mult, add);
         if (params != 0) {
             params->add_evp((s16)(parm->evp + evpBonus));
             params->add_dfp(dfp + dfpBonus);
@@ -343,9 +338,7 @@ void TItemData::add_armor_stat_contribution(TObjPlayer *player, AttackParams *at
         }
     }
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TItemData::add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                         EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
@@ -379,7 +372,7 @@ void TItemData::add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack
     }
   }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TItemData::set_wrapped() {
     switch (data1.data_u8[0]) {
@@ -1270,9 +1263,8 @@ s32 TItemData::is_rare_item() {
     return (u8) get_base_rarity() >= 9 ? 1 : 0;
 }
 
-#pragma push
-#pragma fp_contract on
 // A shop's price for the item, before the shop's own markup.
+#pragma fp_contract on
 s32 TItemData::calc_price() {
   WeaponParams *weapon;
   ArmorPmtEntry *armor;
@@ -1343,7 +1335,7 @@ s32 TItemData::calc_price() {
           s32 dv = (s32) ((atp * atp) / coef);
           f32 sl = 70.0f * ((f32)(data1.data_u8[5] + 1));
           f32 lv = (f32)(armor->required_level + 1);
-          price = (s32) ((sl * lv) + ((f32) dv));
+          price = (s32) __fmadds(sl, lv, (f32) dv);
         }
       }
     }
@@ -1388,7 +1380,7 @@ s32 TItemData::calc_price() {
   }
   return price;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TItemData::init() {
     s32 i;

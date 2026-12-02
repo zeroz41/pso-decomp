@@ -603,15 +603,12 @@ s32 is_challenge_time_limit_invalid(s32 limit) {
     return 0;
 }
 int get_camera_view_count(void) { return TCameraCtrl::get_view_count(); }
-#pragma push
-#pragma fp_contract on
 s32 get_challenge_mode_flag() {
     if (is_challenge_mode_active()) {
         return challenge4p_mode_state.retry_menu_disabled;
     }
     return 0;
 }
-#pragma pop
 
 void start_challenge_countdown() {
     if (is_challenge_mode_active()) {

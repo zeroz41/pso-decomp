@@ -41,8 +41,6 @@ void csn_debug_hook_query_begin(void) {  }
 void csn_debug_hook_origin_vector(const Vec *) {  }
 void csn_debug_hook_segment(const Vec *, const Vec *) {  }
 
-#pragma push
-#pragma fp_contract on
 s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const Vec *d, f32 radius, f32 hsq, f32 inv) {
     f32 x;
     f32 z;
@@ -60,20 +58,20 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
     z = cz - o->z;
     ddz = d->z;
     ddx = d->x;
-    proj = ddx * x + ddz * z;
+    proj = __fmadds(ddx, x, ddz * z);
     if (proj > 0.0f) {
         if (proj >= hsq) {
             dx = e->x - cx;
             dz = e->z - cz;
-            dist = dx * dx + dz * dz;
+            dist = __fmadds(dx, dx, dz * dz);
         } else {
             f32 t = proj * inv;
-            dz = z - t * ddz;
-            dx = x - t * ddx;
-            dist = dx * dx + dz * dz;
+            dz = __fnmsubs(t, ddz, z);
+            dx = __fnmsubs(t, ddx, x);
+            dist = __fmadds(dx, dx, dz * dz);
         }
     } else {
-        dist = x * x + z * z;
+        dist = __fmadds(x, x, z * z);
     }
     return dist <= radius * radius;
 }
@@ -84,6 +82,7 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
 #define GT_TMAX 2.0f       /* no hit yet */
 #define GT_EPS_NY (1e-5f)    /* skip walls (normal y) */
 #define GT_EPS_EDGE (-1e-4f) /* edge test tolerance */
+#pragma fp_contract on
 s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg) {
   Vec *origin = origin_arg;
   u32 mask = mask_arg;
@@ -199,7 +198,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
         hdr->hit_mask |= 0x10;
         hit = &hits[1];
         hit->point.x = ox;
-        hit->point.y = (GT_DOWN * t) + oy;
+        hit->point.y = __fmadds(GT_DOWN, t, oy);
         hit->point.z = oz;
         hit->normal.x = nx;
         hit->normal.y = ny;
@@ -211,7 +210,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
         hdr->hit_mask |= 0x4;
         hit = &hits[2];
         hit->point.x = ox;
-        hit->point.y = (GT_DOWN * t) + oy;
+        hit->point.y = __fmadds(GT_DOWN, t, oy);
         hit->point.z = oz;
         hit->normal.x = nx;
         hit->normal.y = ny;
@@ -223,7 +222,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
         hdr->hit_mask |= 0x2;
         hit = &hits[3];
         hit->point.x = ox;
-        hit->point.y = (GT_DOWN * t) + oy;
+        hit->point.y = __fmadds(GT_DOWN, t, oy);
         hit->point.z = oz;
         hit->normal.x = nx;
         hit->normal.y = ny;
@@ -235,7 +234,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
         hdr->hit_mask |= 0x8;
         hit = &hits[4];
         hit->point.x = ox;
-        hit->point.y = (GT_DOWN * t) + oy;
+        hit->point.y = __fmadds(GT_DOWN, t, oy);
         hit->point.z = oz;
         hit->normal.x = nx;
         hit->normal.y = ny;
@@ -248,7 +247,7 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
         hdr->hit_mask |= 0x1;
         hit = &hits[0];
         hit->point.x = ox;
-        hit->point.y = (GT_DOWN * t) + oy;
+        hit->point.y = __fmadds(GT_DOWN, t, oy);
         hit->point.z = oz;
         hit->normal.x = nx;
         hit->normal.y = ny;
@@ -263,11 +262,11 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
 
   return hdr->hit_mask & 1;
 }
+#pragma fp_contract reset
 #undef GT_DOWN
 #undef GT_TMAX
 #undef GT_EPS_NY
 #undef GT_EPS_EDGE
-#pragma pop
 
 s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit) {
     Vec dir;
@@ -284,9 +283,6 @@ s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit) {
     }
     return r;
 }
-
-#pragma push
-#pragma fp_contract on
 
 s32 select_deepest_wall_ray(WallRayQuery *q, WallRayResult *r) {
     Vec end;
@@ -309,7 +305,7 @@ s32 select_deepest_wall_ray(WallRayQuery *q, WallRayResult *r) {
         if (query_wall_segment(&q->origin, &end, q->mask, hit) != 0) {
             f32 dz = end.z - hit->point.z;
             f32 dx = end.x - hit->point.x;
-            d = fabs_float(dx * hit->normal.x + dz * hit->normal.z);
+            d = fabs_float(__fmadds(dx, hit->normal.x, dz * hit->normal.z));
             if (r->depth < d) {
                 r->header.hit_mask = 1;
                 r->depth = d;
@@ -319,7 +315,6 @@ s32 select_deepest_wall_ray(WallRayQuery *q, WallRayResult *r) {
     }
     return r->header.hit_mask;
 }
-#pragma pop
 
 s32 query_segment_wall_meshes(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
     Vec dir;
@@ -373,9 +368,6 @@ s32 check_line_hits_walls(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
-
 s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *face, Vec *vertices, s32 mode) {
     Vec n;
     Vec *v;
@@ -405,9 +397,9 @@ s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *
     if (t > 1.0f || t < 0.0f) {
         return 0;
     }
-    scratch_vec5.x = dir->x * t + origin->x;
-    scratch_vec5.y = dir->y * t + origin->y;
-    scratch_vec5.z = dir->z * t + origin->z;
+    scratch_vec5.x = __fmadds(dir->x, t, origin->x);
+    scratch_vec5.y = __fmadds(dir->y, t, origin->y);
+    scratch_vec5.z = __fmadds(dir->z, t, origin->z);
     v1 = &vertices[face->vertex[1]];
     vsub(&scratch_vec5, v, &scratch_vec);
     vsub(&scratch_vec5, v1, &scratch_vec2);
@@ -462,12 +454,7 @@ s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *
     }
     return 1;
 }
-#pragma pop
 
-#pragma fp_contract on
-
-#pragma push
-#pragma fp_contract on
 CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mask) {
     f32 rr;
     f32 dz;
@@ -484,7 +471,7 @@ CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mas
             dx = m->center.x - origin->x;
             rr = m->radius;
             rr *= rr;
-            if (dx * dx + dz * dz <= rr) {
+            if (__fmadds(dx, dx, dz * dz) <= rr) {
                 n++;
                 if (n >= 15) {
                     break;
@@ -496,7 +483,6 @@ CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mas
     *out_groups = 0;
     return *first;
 }
-#pragma pop
 
 CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
   const volatile Vec *position = origin;
@@ -524,7 +510,7 @@ CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
       r = r * r;
       dx = group->center.x - position->x;
       zSquared = dz * dz;
-      if (((dx * dx) + zSquared) <= r)
+      if (__fmadds(dx, dx, zSquared) <= r)
       {
         count++;
         capacityReached = count >= 256;
@@ -582,8 +568,6 @@ CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
     return csn_query_groups[0];
 }
 
-#pragma push
-#pragma fp_contract on
 s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
     const volatile Vec *pos = origin;
     s32 i;
@@ -611,7 +595,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
             f32 dx = g->center.x - pos->x;
             b = r + g->radius;
             b *= b;
-            if (dx * dx + dz * dz <= b) {
+            if (__fmadds(dx, dx, dz * dz) <= b) {
                 if (++n >= 256) {
                     break;
                 }
@@ -634,7 +618,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
             f32 dx = face->center.x - pos->x;
             f32 b = r + face->radius;
             b *= b;
-            if (dx * dx + dz * dz <= b) {
+            if (__fmadds(dx, dx, dz * dz) <= b) {
                 if (++cnt >= 512) {
                     break;
                 }
@@ -647,7 +631,6 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
     out->vertices = NULL;
     return cnt;
 }
-#pragma pop
 
 
 #pragma push

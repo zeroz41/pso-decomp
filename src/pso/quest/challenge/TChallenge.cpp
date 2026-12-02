@@ -100,10 +100,6 @@ s32 challenge_set_min_time(s32 slot) {
 }
 
 
-#pragma fp_contract on
-
-
-
 s32 challenge_set_stage_count(s32 slot) {
     slot = resolve_challenge_record_set(slot);
     if (slot < 3) {
@@ -161,7 +157,6 @@ s32 is_challenge_retry_menu_disabled() {
 }
 
 #pragma optimize_for_size reset
-#pragma fp_contract reset
 
 
 s32 challenge_min_clear_time() {

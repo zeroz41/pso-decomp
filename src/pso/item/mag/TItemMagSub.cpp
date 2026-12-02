@@ -75,7 +75,6 @@ void TItemMagSub::clear_growth_flag() { clear_flags(0x40); }
 
 void TObject::disallow_rendering_shadows() { m_flags = (u16)(m_flags | 0x100); }
 
-#pragma push
 #pragma fp_contract on
 TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(mag) {
     s32 i;
@@ -100,7 +99,7 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
     disallow_rendering();
     disallow_rendering_shadows();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TItemMagSub::reset() {
     VecCopy((Vec *)translation_offset, &owner->body_center);
@@ -353,22 +352,18 @@ s32 TItemMagSub::get_world_position(Vec *output) {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s8 *offset) {
     *phase += *velocity;
-    *out += *amplitude * sin_table_lookup(*phase + (s32)(DEGREES_TO_ANGLE * (f32)*offset));
+    *out = __fmadds(*amplitude, sin_table_lookup(*phase + (s32)(DEGREES_TO_ANGLE * (f32)*offset)), *out);
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t) {
     anchor->x += *t * (target->x - anchor->x);
     anchor->y += *t * (target->y - anchor->y);
     anchor->z += *t * (target->z - anchor->z);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void accumulate_mag_axis_oscillation(f32 *out, s32 *phase, MagAxisOscillationParameters *axis) {
     *phase = *phase + axis->phase_velocity;
