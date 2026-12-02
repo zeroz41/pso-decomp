@@ -5,10 +5,10 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
-
-void GXGetProjectionv(f32 *p);
-void GXGetViewportv(f32 *vp);
-void GXProject(f32 x, f32 y, f32 z, f32 mtx[3][4], f32 *pm, f32 *vp, f32 *sx, f32 *sy, f32 *sz);
+#define PSO_SDK_COMPACT_MATH
+#include <dolphin/gx/GXGet.h>
+#include <dolphin/gx/GXTransform.h>
+#undef PSO_SDK_COMPACT_MATH
 
 void scale_matrix_vec3(u8 *matrix, u8 *vec) {
     const Vec *scale = (const Vec *)vec;

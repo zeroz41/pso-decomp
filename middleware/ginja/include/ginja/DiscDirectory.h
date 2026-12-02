@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 change_disc_directory(const char *dir);
+s32 change_disc_directory(char *dir);
 
 #ifdef __cplusplus
 }
