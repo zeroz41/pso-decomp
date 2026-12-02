@@ -70,9 +70,9 @@ void TObjCMHexTile::run_task() {
 TObjCMHexTile::~TObjCMHexTile() {}
 
 #pragma push
-#pragma fp_contract on
 #pragma push
 #pragma opt_lifetimes off
+#pragma fp_contract on
 TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     s32 v;
     this->m_name = cm_hex_tile_name;
@@ -89,6 +89,7 @@ TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     this->frame = 0;
     this->state = 0;
 }
+#pragma fp_contract reset
 #pragma pop
 
 #pragma pop

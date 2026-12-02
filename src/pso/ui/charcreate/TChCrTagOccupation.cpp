@@ -7,7 +7,6 @@
 #include "pso/math/TMath.h"
 
 const char *chcr_tag_occupation_class_name = "TChCrTagOccupation";
-#pragma push
 #pragma fp_contract on
 void TChCrTagOccupation::draw_occupation() {
     f32 t;
@@ -38,7 +37,7 @@ void TChCrTagOccupation::draw_occupation() {
     pos.y = 108.0f * (f32)m_index + pos.y;
     draw_ui_sprite_shaded(id, &pos, &scale, depth, 1.0f, 0.75f * (s * s) + 0.25f);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TChCrTagOccupation::render() { draw_occupation(); }
 
@@ -49,7 +48,6 @@ s32 TChCrTagOccupation::is_selected() {
 
 TChCrTagOccupation::~TChCrTagOccupation() {}
 
-#pragma push
 #pragma fp_contract on
 TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(parent, index) {
     m_name = chcr_tag_occupation_class_name;
@@ -60,8 +58,7 @@ TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(pa
     m_slide_start = 0.053333331f * (f32)m_index + 0.8f;
     m_slide_end = 1.0f;
 }
-#pragma pop
-
+#pragma fp_contract reset
 
 TChCrTagOccupation *TChCrTagOccupation::create(s32 index) {
     return new TChCrTagOccupation(tl_03, index);

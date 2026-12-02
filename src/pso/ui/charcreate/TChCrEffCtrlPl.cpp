@@ -30,7 +30,6 @@ void TChCrEffCtrlPl::render() {
 }
 #pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TChCrEffCtrlPl::run_task() {
     f32 s;
@@ -54,7 +53,7 @@ void TChCrEffCtrlPl::run_task() {
         overlay_alpha = s * fade;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TChCrEffCtrlPl::~TChCrEffCtrlPl() {}
 

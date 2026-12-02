@@ -1467,10 +1467,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/epsilon/TObjEneEpsilon.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly")},
     # -sdata 4: the 8-byte name tables sit in .data while 4-byte objects sit in .sdata.
     "pso/npc/NightsNpcResource.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly", "-sdata 4")},
-    # -fp_contract on: fn_80293D84 fuses each hexagon vertex's scale and offset into fmadds; no other
-    # function of the unit has an unfused multiply-add. Readonly strings: its class name
-    # ("TChCrEffFade", 0x80464EC8) opens its .rodata ahead of its tables, as in TChCrCharSelect.
-    "pso/ui/charcreate/TChCrEffFade.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly", "-fp_contract on")},
+    # Readonly strings: its class name ("TChCrEffFade", 0x80464EC8) opens its .rodata ahead of its tables, as in TChCrCharSelect.
+    "pso/ui/charcreate/TChCrEffFade.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly")},
     # Same as its nights sibling: the chao file names sit in .rodata (0x80479808) and the 8-byte
     # model-name table in .data (0x804F1D00) while the 4-byte resource handle sits in .sbss.
     "pso/npc/ChaoNpcSpawn.cpp": {"cflags": _switch(cflags_pso, "-str reuse,readonly", "-sdata 4")},

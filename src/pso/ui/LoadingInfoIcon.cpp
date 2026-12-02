@@ -112,6 +112,7 @@ void draw_loading_compass(void) {
         restore_saved_depth_alpha_state();
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 void handle_flag2_request() {
@@ -187,8 +188,6 @@ void draw_loading_overlay(void) {
     end_effect_render();
 }
 
-#pragma push
-#pragma fp_contract on
 void update_pulse_colors(s32 request) {
     f32 t;
     u32 c0;
@@ -196,7 +195,7 @@ void update_pulse_colors(s32 request) {
     s32 i;
     ProjectedVertex *b;
     ProjectedStripVertex *a;
-    t = 0.5f + (1.0f + cos_table_lookup(lobby_pulse_color_phase)) / 4.0f;
+    t = __fmadds(1.0f + cos_table_lookup(lobby_pulse_color_phase), 0.25f, 0.5f);
     lobby_pulse_color_phase += ANGLE_DEGREES(18);
     c0 = ((u32)(255.0f * t) << 24) | 0xFFFFFF;
     c1 = (u32)(178.0f * t) << 24;
@@ -217,7 +216,6 @@ void update_pulse_colors(s32 request) {
         break;
     }
 }
-#pragma pop
 
 void free_info_icon_texture(void) { free_if_valid(info_icon_texture); }
 

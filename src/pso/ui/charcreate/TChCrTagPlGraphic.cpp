@@ -9,7 +9,6 @@
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 void TChCrTagPlGraphic::draw_class_illustration() {
     vec2f position;
     vec2f size;
@@ -24,7 +23,7 @@ void TChCrTagPlGraphic::draw_class_illustration() {
         alpha = m_alpha;
         id = m_index * 2 + 0x66;
         draw_ui_sprite_shaded(id, &position, &size, m_depth, alpha, alpha);
-        position.y += 255.5f * m_scale;
+        position.y = __fmadds(255.5f, m_scale, position.y);
         draw_ui_sprite_shaded(id + 1, &position, &size, m_depth, alpha, alpha);
     }
 }
@@ -60,7 +59,6 @@ const TChCrTagPlGraphicLayout tag_player_graphic_layout_table[12] = {
 
 const f32 tag_player_graphic_match_value_table[4] = {-3.296875f, -3.21875f, -3.140625f, -3.0625f};
 
-#pragma push
 #pragma fp_contract on
 void TChCrTagPlGraphic::update_layout() {
     const TChCrTagPlGraphicLayout *e;
@@ -84,7 +82,7 @@ void TChCrTagPlGraphic::update_layout() {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TChCrTagPlGraphic::run_task() {
     TChCrTag::run_task();

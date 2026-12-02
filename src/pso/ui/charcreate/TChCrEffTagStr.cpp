@@ -14,8 +14,6 @@ extern "C" s32 draw_creation_sprite_offset(s32, vec2f *, vec2f *, f32, f32, f32,
 
 void TChCrEffTagStr::start_fade_out() { state = 1; }
 
-#pragma push
-#pragma fp_contract on
 void TChCrEffTagStr::render() {
     vec2f scale;
     f32 fade_value;
@@ -24,11 +22,10 @@ void TChCrEffTagStr::render() {
     fade_value = fade;
     inv_fade = 1.0f - fade_value;
     scale.y = fade_value * fade_value;
-    scale.x = (0.5f * inv_fade) + 1.0f;
+    scale.x = __fmadds(0.5f, inv_fade, 1.0f);
     draw_creation_sprite_offset(sprite_id, &pos, &scale, -2.4375f, fade_value, inv_fade, 1.0f, 0.5f);
     restore_saved_depth_alpha_state();
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off

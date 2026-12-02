@@ -47,8 +47,6 @@ void TChCrEffTag::refresh_label() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TChCrEffTag::run_task()
 {
   f32 current_width;
@@ -74,7 +72,7 @@ void TChCrEffTag::run_task()
   }
   else
   {
-    width += 0.2f * (target - width);
+    width = __fmadds(0.2f, target - width, width);
   }
   current_width = width;
   if (current_width < 100.0f)
@@ -87,7 +85,6 @@ void TChCrEffTag::run_task()
     width = 294.0f;
   }
 }
-#pragma pop
 
 TChCrEffTag::~TChCrEffTag() {}
 

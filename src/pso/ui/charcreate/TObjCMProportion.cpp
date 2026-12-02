@@ -43,8 +43,6 @@ f32 TObjCMProportion::get_right_trigger_ratio() {
     return (f32) get_creation_pad()->trigL / 255.0f;
 }
 
-#pragma push
-#pragma fp_contract on
 void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
     f32 x;
     f32 y;
@@ -53,7 +51,7 @@ void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
     x = (f32)get_creation_pad()->stickX;
     y = (f32)get_creation_pad()->stickY;
     ang = (s32)(RADIANS_TO_ANGLE * atan2_float(x, -y));
-    d = newton_sqrtf(x * x + y * y) / creation_stick_range;
+    d = newton_sqrtf(__fmadds(x, x, y * y)) / creation_stick_range;
     if (d > 1.0f) {
         d = 1.0f;
     }
@@ -68,7 +66,6 @@ void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
         *magnitude = d;
     }
 }
-#pragma pop
 
 s32 creation_buttons_held(s32 mask) {
     return (u8) ((creation_input_state.held_buttons & mask) != 0);

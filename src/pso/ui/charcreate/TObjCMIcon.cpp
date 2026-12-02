@@ -112,7 +112,6 @@ void TObjCMIcon::render() {
     }
     restore_saved_depth_alpha_state();
 }
-#pragma push
 #pragma fp_contract on
 void TObjCMIcon::run_task() {
     CreationIconState *p;
@@ -156,7 +155,7 @@ void TObjCMIcon::run_task() {
     }
     horizontal_scroll_offset += 0.15f * (x - horizontal_scroll_offset);
 }
-#pragma pop
+#pragma fp_contract reset
 
 const char *cm_icon_name_ptr = TObjCMIcon_class_name_string;
 

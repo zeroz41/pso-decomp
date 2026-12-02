@@ -20,7 +20,6 @@ extern const vec2f name_tag_cap_scale;
 extern const vec2f name_tag_label_scale;
 
 
-#pragma push
 #pragma fp_contract on
 void TChCrTagName::draw_tag_sprites() {
     s32 id;
@@ -64,6 +63,7 @@ void TChCrTagName::draw_tag_sprites() {
     pos.y += 3.0f;
     draw_ui_sprite_shaded(this->m_index + 87, &pos, &scale, depth, t2, bright);
 }
+#pragma fp_contract reset
 
 void TChCrTagName::draw_tag_frame() {
     f32 s;
@@ -77,9 +77,9 @@ void TChCrTagName::draw_tag_frame() {
     if (is_selected()) {
         depth = -2.125f;
     } else {
-        depth = 0.3125f * s + (-2.4375f);
+        depth = __fmadds(0.3125f, s, -2.4375f);
     }
-    bright = 0.75f * (s * s) + 0.25f;
+    bright = __fmadds(0.75f, s * s, 0.25f);
     t = t * t;
     {
         vec2f scale = name_tag_edge_scale;
@@ -130,13 +130,12 @@ void TChCrTagName::draw_tag_sprite() {
     if (is_selected()) {
         depth = -2.4375f;
     } else {
-        depth = 0.3125f * s + (-2.75f);
+        depth = __fmadds(0.3125f, s, -2.75f);
     }
     copy_vec2((&pos), &this->pos);
     pos.y += 3.0f;
-    draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, 0.75f * (s * s) + 0.25f);
+    draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, __fmadds(0.75f, s * s, 0.25f));
 }
-#pragma pop
 
 __declspec(section ".rodata") const vec2f name_tag_back_scale = {9.625f, 1.0f};
 __declspec(section ".rodata") const vec2f name_tag_edge_scale = {28.25f, 1.0f};
@@ -151,7 +150,6 @@ void TChCrTagName::render() {
     draw_tag_sprites();
 }
 
-#pragma push
 #pragma fp_contract on
 f32 TChCrTagName::calc_highlight_scale() {
     s32 r;
@@ -190,6 +188,7 @@ void TChCrTagName::update_slide_in() {
     }
     this->pos.x = this->pos.x + (300.0f * slide + (-300.0f));
 }
+#pragma fp_contract reset
 
 void TChCrTagName::run_task() {
     TChCrTag::run_task();
@@ -216,6 +215,7 @@ s32 TChCrTagName::is_selected() {
 }
 TChCrTagName::~TChCrTagName() {}
 
+#pragma fp_contract on
 TChCrTagName::TChCrTagName(TObject *parent, s32 index) : TChCrTag(parent, index) {
     m_name = class_name;
     m_fade_in_step = 0.033333335f;
@@ -227,8 +227,7 @@ TChCrTagName::TChCrTagName(TObject *parent, s32 index) : TChCrTag(parent, index)
     update_slide_in();
     m_frame = 0;
 }
-
-#pragma pop
+#pragma fp_contract reset
 
 TChCrTagName *TChCrTagName::create(s32 index) {
     return new TChCrTagName(tl_03, index);
