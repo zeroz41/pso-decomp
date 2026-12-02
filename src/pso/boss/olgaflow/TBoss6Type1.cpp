@@ -140,6 +140,7 @@ inline const s32 &main_anim_index() { return boss6_type1_main_anim_index; }
 #include "pso/object/TObjControl.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -366,7 +367,7 @@ void TBoss6Type1::send_6xA4_action(s32 t, const Boss6Type1AttackTarget *src) {
 void TBoss6Type1::init_attack_params(Boss6Type1AttackTarget *atk) {
     s8 dir = (u8)((u32)rotation.y >> 8);
     u8 radius;
-    dir += 160.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
+    FUSED_ADD_TO(dir, 160.0f, FUSED_MUL_SUB(1.0f / 32768.0f, (f32)rand(), 0.5f));
     atk->angle = dir;
     radius = 18;
     if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
@@ -1961,7 +1962,7 @@ void TBoss6Type1::update_appear_position(s32 step, s32 total) {
 void TBoss6Type1::ease_toward_target(s32 a, s32 b) {
     s32 h = b / 2;
     if (b <= 0 || a <= h) return;
-    position.y += 0.25f * ((-300.0f + target_position.v.y) - position.y);
+    FUSED_ADD_TO(position.y, 0.25f, (-300.0f + target_position.v.y) - position.y);
 }
 void TBoss6Type1::interpolate_pos_to_target(s32 step, s32 total) {
     Vec v;
@@ -1996,7 +1997,7 @@ void TBoss6Type1::interpolate_pos_to_target(s32 step, s32 total) {
     a = __fmadds(k, (f32)angle_diff_s16(a0, a1), (f32)a0);
     position.x = r * sin_table_lookup(a);
     position.z = r * cos_table_lookup(a);
-    position.y += k * (target_position.v.y - position.y);
+    FUSED_ADD_TO(position.y, k, target_position.v.y - position.y);
 }
 #pragma fp_contract reset
 

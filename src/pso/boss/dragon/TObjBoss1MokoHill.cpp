@@ -56,6 +56,7 @@
 #include "pso/boss/dragon/TObjBoss1Crater.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 ChunkStripGrid *dragon_trail_grid;
@@ -476,7 +477,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
         d = calc_nearest_crater_distance(dragon_trail_position_source);
         height = base_height;
         if (0.0f != d && d < 95.0f) {
-            height = -30.0f - -0.31578946f * d;
+            height = FUSED_SUB_MUL(-30.0f, -0.31578946f, d);
             if (height > base_height) {
                 height = base_height;
             }
@@ -581,7 +582,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     m_name = TObjBoss1MokoHill_Solo::name;
     VecCopy(&position, get_source_position());
     height = -32.0f;
-    peak_height = -(2.0f + 8.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    peak_height = FUSED_NEG_ADD_MUL(2.0f, 8.0f, (1.0f / 32768.0f) * (f32)rand());
     pad_3C = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = 0;

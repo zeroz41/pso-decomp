@@ -64,6 +64,7 @@ struct NJS_OBJECT;
 #include "pso/render/ProjectedStripDraw.h"
 #include "pso/render/GinjaTextureMatrices.h"
 #include "pso/render/GinjaDrawUtil.h"
+#include "fused.h"
 
 
 // The weapon attack code calls this with an s32 uid at one site (clrlwi at the call) and
@@ -834,7 +835,7 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
         if (descriptor->mode == 1) {
             copy_argb(&first, &descriptor->first);
             copy_argb(&second, &descriptor->second);
-            first.a = photon_phase * (second.a - first.a) + first.a;
+            first.a = FUSED_MUL_ADD(photon_phase, second.a - first.a, first.a);
             first.r = __fmadds(photon_phase, second.r - first.r, first.r);
             first.g = __fmadds(photon_phase, second.g - first.g, first.g);
             first.b = __fmadds(photon_phase, second.b - first.b, first.b);

@@ -32,6 +32,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/barbaray/TBoss7BreakUp.h"
+#include "fused.h"
 
 const s32 boss7_tunnel_kind0_model_indices[3] = {0, 1, 2};
 const s32 boss7_tunnel_kind1_model_indices[4] = {3, 4, 5, 6};
@@ -252,7 +253,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
     dust_timer--;
     if (dust_timer <= 0) {
         v.x = 200.0f * rand_signed_unit();
-        v.y = 90.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+        v.y = FUSED_MUL_ADD(90.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
         v.z = 600.0f;
         new TObjBoss7Dust(tl_05, &v);
         dust_timer = 30;

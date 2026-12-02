@@ -142,6 +142,7 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 extern const s32 boss7_derolle_c_body_point_node_ids[21] = {24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, -1};
 
@@ -2156,7 +2157,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                 if (frame >= 20.0f) {
                     state_ints[1] = 2;
                     state_floats[4] = -5.625f * state_floats[0];
-                    state_floats[5] = ((270.0f - position.z) + 72.666664f * -state_floats[3]) / 1034.6666f;
+                    state_floats[5] = FUSED_ADD_MUL(270.0f - position.z, 72.666664f, -state_floats[3]) / 1034.6666f;
                     aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
                 }
                 break;
