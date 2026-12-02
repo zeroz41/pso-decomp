@@ -155,18 +155,6 @@ void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_heigh
 void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading);
 s32 is_entity_locally_controlled(u16 id);
 f64 fabs_double(f64 x);
-#pragma push
-#pragma fp_contract on
-#pragma push
-
-
-#pragma pop
-
-#pragma push
-#pragma fp_contract on
-
-#pragma pop
-
 
 void CsnGroundCandidates::clear() {
     s32 i;
@@ -179,22 +167,19 @@ CsnGroundCandidates::CsnGroundCandidates() {
     clear();
 }
 
-#pragma push
-#pragma fp_contract on
 f32 newton_sqrtf(f32 x) {
     volatile f32 y;
     if (x > 0.0f) {
         f64 guess = __frsqrte(x);
-        guess = newton_sqrt_half * guess * (newton_sqrt_three - (f64) x * (guess * guess));
-        guess = newton_sqrt_half * guess * (newton_sqrt_three - (f64) x * (guess * guess));
-        guess = newton_sqrt_half * guess * (newton_sqrt_three - (f64) x * (guess * guess));
+        guess = newton_sqrt_half * guess * __fnmsub((f64) x, guess * guess, newton_sqrt_three);
+        guess = newton_sqrt_half * guess * __fnmsub((f64) x, guess * guess, newton_sqrt_three);
+        guess = newton_sqrt_half * guess * __fnmsub((f64) x, guess * guess, newton_sqrt_three);
         y = (f32) ((f64) x * guess);
         return y;
     }
     return x;
 }
 
-#pragma pop
 f64 fabs_double(f64 x) { return __fabs(x); }
 
 f32 atan2_float(f32 y, f32 x) {
@@ -573,12 +558,10 @@ CsnHit *TObjChara::update_actor_ground_y_at(Vec *pos) {
     return hit;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjChara::calc_attach_pos() {
     if (this->stat_block != NULL) {
         this->body_center.x = (f32) this->position.x;
-        this->body_center.y = (f32) ((0.5f * this->stat_block->proportions) + this->position.y);
+        this->body_center.y = (f32) __fmadds(0.5f, this->stat_block->proportions, this->position.y);
         this->body_center.z = (f32) this->position.z;
         return;
     }
@@ -588,22 +571,22 @@ void TObjChara::calc_attach_pos() {
 s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats, f32 xscale, f32 yscale) {
     if (base_stats != NULL) {
         this->stat_block = base_stats;
-        this->hpmax = (s16)(xscale * (f32)(this->stat_block->stats.hp + this->stat_block->level) + (f32)this->hp_bonus);
+        this->hpmax = (s16)__fmadds(xscale, (f32)(this->stat_block->stats.hp + this->stat_block->level), (f32)this->hp_bonus);
         this->hp = this->hpmax;
         if (this->has_target_attribute(4)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
-            this->tpmax = (s16)(yscale * (f32)(this->stat_block->stats.mst + this->stat_block->level) + (f32)this->tp_bonus);
+            this->tpmax = (s16)__fmadds(yscale, (f32)(this->stat_block->stats.mst + this->stat_block->level), (f32)this->tp_bonus);
             this->tp = this->tpmax;
         }
     } else if (this->stat_block != NULL) {
-        this->hpmax = (s16)(xscale * (f32)(this->stat_block->stats.hp + this->stat_block->level) + (f32)this->hp_bonus);
+        this->hpmax = (s16)__fmadds(xscale, (f32)(this->stat_block->stats.hp + this->stat_block->level), (f32)this->hp_bonus);
         if (this->has_target_attribute(4)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
-            this->tpmax = (s16)(yscale * (f32)(this->stat_block->stats.mst + this->stat_block->level) + (f32)this->tp_bonus);
+            this->tpmax = (s16)__fmadds(yscale, (f32)(this->stat_block->stats.mst + this->stat_block->level), (f32)this->tp_bonus);
         }
     } else {
         return 0;
@@ -635,7 +618,6 @@ s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attac
     return 1;
 }
 
-#pragma pop
 s32 TObjChara::set_motion_params(player_stats *base_stats) {
     if (base_stats != NULL) {
         this->stat_block = base_stats;
@@ -846,7 +828,6 @@ void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void move_with_wall_slide(TObjChara *actor) {
     Vec next;
@@ -864,8 +845,8 @@ void move_with_wall_slide(TObjChara *actor) {
     vec3_add_to(&next, &actor->velocity);
     VecCopy(&direction, &actor->velocity);
     normalize_vector_xz(&direction);
-    next.x = 5.0f * direction.x + next.x;
-    next.z = 5.0f * direction.z + next.z;
+    next.x = __fmadds(5.0f, direction.x, next.x);
+    next.z = __fmadds(5.0f, direction.z, next.z);
     hit = csnVector(&actor->body_center, &next, 0x8FE0);
     if (hit != NULL) {
         contact = hit->contact;
@@ -875,7 +856,7 @@ void move_with_wall_slide(TObjChara *actor) {
         velocity_x_squared = actor->velocity.x * actor->velocity.x;
         velocity_z_squared = actor->velocity.z * actor->velocity.z;
         speed = newton_sqrtf(velocity_x_squared + velocity_z_squared);
-        if ((actor->velocity.x * (tangent_x = tangent.x) + actor->velocity.z * tangent.z) >= 0.0f) {
+        if (__fmadds(actor->velocity.x, (tangent_x = tangent.x), actor->velocity.z * tangent.z) >= 0.0f) {
             actor->velocity.x = tangent_x * speed;
             actor->velocity.z = tangent.z * speed;
         } else {
@@ -886,8 +867,8 @@ void move_with_wall_slide(TObjChara *actor) {
         vec3_add_to(&next, &actor->velocity);
         VecCopy(&direction, &actor->velocity);
         normalize_vector_xz(&direction);
-        next.x = 5.0f * direction.x + next.x;
-        next.z = 5.0f * direction.z + next.z;
+        next.x = __fmadds(5.0f, direction.x, next.x);
+        next.z = __fmadds(5.0f, direction.z, next.z);
         if (csnVector(&actor->body_center, &next, 0x8FE0) != NULL) {
             return;
         }
@@ -1366,8 +1347,6 @@ s32 TObjChara::try_start_action(TObjChara *attacker, s32 collider, f32 accuracy)
     show_miss_for_collider(collider);
     return 0;
 }
-#pragma push
-#pragma fp_contract on
 s32 TObjChara::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 accuracy) {
     f32 v;
 
@@ -1375,7 +1354,7 @@ s32 TObjChara::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 acc
         return 0;
     }
     if (!this->test_actor_flags(0x04000800)) {
-        v = 0.01f * ((accuracy * (f32) ((TObjPlayer *)attacker)->get_ata()) - (0.2f * (f32) evp));
+        v = 0.01f * __fmsubs(accuracy, (f32) ((TObjPlayer *)attacker)->get_ata(), 0.2f * (f32) evp);
         if (0.0f < v && this->random_ratio() <= v) {
             bodies[collider].flags |= 0x04000000;
             hit_flags |= 1;
@@ -1386,7 +1365,6 @@ s32 TObjChara::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 acc
     return 0;
 }
 
-#pragma pop
 void TObjChara::show_miss_for_collider(s32 collider) {
     show_miss_popup(&bodies[collider].center);
 }
@@ -1439,12 +1417,10 @@ void display_exp_gain(TObjChara *chara, Vec *pos, s32 delay, s16 value) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 int TObjChara::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *body, const Vec *origin, float multiplier) {
     Vec delta;
     if (attacker && body && !(this->actorFlags & 0x04000000)) {
-        float chance = 0.01f * (multiplier * (float)((TObjPlayer *)attacker)->get_ata() - 0.2f * (float)this->evp);
+        float chance = 0.01f * __fmsubs(multiplier, (float)((TObjPlayer *)attacker)->get_ata(), 0.2f * (float)this->evp);
         VecCopy(&delta, &body->center);
         if (!attacker->has_target_attribute(0x20)) {
             if (origin) {
@@ -1471,7 +1447,6 @@ int TObjChara::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody
     return 0;
 }
 
-#pragma pop
 WeaponAttribute *TObjPlayer::get_attribute_entry(s32 i) {
     if (i < ARRAY_COUNT(attack_attributes)) {
         return &attack_attributes[i];
@@ -1681,17 +1656,15 @@ void TObjChara::clear_harmful_statuses() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
     f32 new_amount;
     f32 scale;
     f32 status_effect_amount;
 
     if ((s32) receipt->kind != 11) {
-        new_amount = 0.01f * (1.3f * receipt->power + 10.0f);
+        new_amount = 0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     } else {
-        new_amount = -0.01f * (1.3f * receipt->power + 10.0f);
+        new_amount = -0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     }
     status_effect_amount = this->get_status_effect_amount(2);
     scale = fabs_float(new_amount);
@@ -1712,7 +1685,7 @@ void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
         this->set_status_effect_amount(2, new_amount);
         this->adjust_atp((s32) (new_amount * (f32) this->get_base_atp()));
         this->adjust_atp_range((s32) (new_amount * (f32) this->get_base_atp_range()));
-        this->set_status_effect_timer(2, (s32) (30.0f * (10.0f * receipt->power + 40.0f)));
+        this->set_status_effect_timer(2, (s32) (30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(0x02000000)) {
             new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45, this, tl_07);
         }
@@ -1725,9 +1698,9 @@ void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
     f32 status_effect_amount;
 
     if (receipt->kind != 12) {
-        new_amount = 0.01f * (1.3f * receipt->power + 10.0f);
+        new_amount = 0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     } else {
-        new_amount = -0.01f * (1.3f * receipt->power + 10.0f);
+        new_amount = -0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     }
     status_effect_amount = this->get_status_effect_amount(3);
     scale = fabs_float(new_amount);
@@ -1741,14 +1714,13 @@ void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
         this->set_status_effect_type(3, receipt->kind);
         this->set_status_effect_amount(3, new_amount);
         this->adjust_dfp((s32) (new_amount * (f32) this->get_base_dfp()));
-        this->set_status_effect_timer(3, (s32) (30.0f * (10.0f * receipt->power + 40.0f)));
+        this->set_status_effect_timer(3, (s32) (30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(0x02000000)) {
             new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 45, this, tl_07);
         }
     }
 }
 
-#pragma pop
 void TObjChara::cure_poison_ailment() {
     switch (this->get_status_effect_type(0)) {
     case 15:
@@ -1858,7 +1830,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         immune = 0;
     }
     scl0 = this->random_ratio();
-    dmg = 0.2f * (attacker->atp_range * scl0 + attacker->atp);
+    dmg = 0.2f * __fmadds(attacker->atp_range, scl0, attacker->atp);
     elem = 0.2f * attacker->get_actor_attack_params_atp_min();
     for (j = 0; j < ARRAY_COUNT(attacker->attack_attributes); j++) {
         switch (this->target_attribute_mask) {
@@ -1972,8 +1944,6 @@ void TObjChara::apply_knockback_from_attacker(TObjBase *attacker, f32) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload, CollisionBody *coll, s32 tech, s32 anti_level) {
     StatStatusReceipt info;
     Vec pos;
@@ -2041,7 +2011,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             dmg *= 1.0f + calc_technique_boost(tech, aid);
         }
     } else {
-        dmg = 0.5f * mst + info.power;
+        dmg = __fmadds(0.5f, mst, info.power);
     }
     switch (info.kind) {
     case 0:
@@ -2098,7 +2068,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
                 if (f < 0.0f) {
                     f = 0.0f;
                 }
-                if (calc_freeze_chance(this, att, this, 0.025f * (0.025f * f + 5.0f)) != 0) {
+                if (calc_freeze_chance(this, att, this, 0.025f * __fmadds(0.025f, f, 5.0f)) != 0) {
                     this->apply_movement_ailment(coll);
                 }
             }
@@ -2168,7 +2138,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case 6:
-        heal = 0.5f * mst + info.power;
+        heal = __fmadds(0.5f, mst, info.power);
         if (immune == 0) {
             add_actor_hp(this, heal);
             clamp_hp();
@@ -2314,7 +2284,6 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll) {
     DirectAttackPayload rec;
@@ -2690,8 +2659,8 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     case 9:
         rec.kind = 1;
         rec.power = 5.0f *
-                    (20.0f * (1.0f + (f32)power) +
-                     (f32)att->get_actor_level_index() / (5.0f - (f32)power));
+                    __fmadds(20.0f, 1.0f + (f32)power,
+                             (f32)att->get_actor_level_index() / (5.0f - (f32)power));
         dmg = rec.power * (0.002f * (f32)(100 - element_resist[0]));
         if (immune == 0) {
             subtract_actor_hp(this, dmg);
@@ -2713,8 +2682,8 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     case 10:
         rec.kind = 3;
         rec.power = 5.0f *
-                    (20.0f * (1.0f + (f32)power) +
-                     (f32)att->get_actor_level_index() / (5.0f - (f32)power));
+                    __fmadds(20.0f, 1.0f + (f32)power,
+                             (f32)att->get_actor_level_index() / (5.0f - (f32)power));
         dmg = rec.power * (0.002f * (f32)(100 - element_resist[1]));
         if (immune == 0) {
             subtract_actor_hp(this, dmg);
@@ -2785,7 +2754,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 coll->flags &= ~0x04000000;
             }
         } else if (random_ratio() < 0.5f) {
-            dmg = mul * ((1.0f - 0.01f * (f32)power) *
+            dmg = mul * (__fnmsubs(0.01f, (f32)power, 1.0f) *
                          (f32)this->get_actor_hp());
             if (dmg < 1.0f) {
                 dmg = 1.0f;
@@ -2823,7 +2792,6 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     return dmg;
 }
 
-#pragma pop
 #pragma pop
 void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_height) {
     Vec position;
