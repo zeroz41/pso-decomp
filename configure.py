@@ -294,6 +294,11 @@ cflags_pso_base = [
     if f not in ("-O4,p", "-inline auto")
 ]
 
+# The middleware's folders under middleware/, in link order: each holds one library's
+# source (middleware/<folder>/src) and headers (middleware/<folder>/include/<folder>/).
+# libs/ keeps the Dolphin SDK, the runtime and MetroTRK.
+MIDDLEWARE_FOLDERS = ("musyx", "cri", "ginja", "ask", "keyboard", "mcfs", "ntinf", "avetcp", "modem", "ntutl")
+
 cflags_pso = [
     *cflags_pso_base,
     "-i include",
@@ -301,16 +306,7 @@ cflags_pso = [
     "-i src",
     # The middleware's headers (middleware/<library>/include/<library>/): the game calls
     # into these libraries, and they call each other.
-    "-i middleware/musyx/include",
-    "-i middleware/cri/include",
-    "-i middleware/ginja/include",
-    "-i middleware/ask/include",
-    "-i middleware/keyboard/include",
-    "-i middleware/mcfs/include",
-    "-i middleware/ntinf/include",
-    "-i middleware/avetcp/include",
-    "-i middleware/modem/include",
-    "-i middleware/ntutl/include",
+    *(f"-i middleware/{folder}/include" for folder in MIDDLEWARE_FOLDERS),
     "-i libs/dolphin/include",
     "-i libs/dolphin/include/dolphin",  # for "types.h" includes inside SDK headers
     "-char signed",
@@ -1681,17 +1677,15 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
 MIDDLEWARE_END = 0x8042F13C
 
 
-# The folder under middleware/ that holds each MIDDLEWARE lib's source (middleware/<folder>/src)
-# and headers (middleware/<folder>/include/<folder>/).
-MIDDLEWARE_DIRS: Dict[str, str] = {"musyx": "musyx", "musyx_hw": "musyx", "cri": "cri", "ginja": "ginja",
-                                   "ask": "ask", "keyboard": "keyboard", "mcfs": "mcfs", "ntinf": "ntinf",
-                                   "avetcp": "avetcp", "modem": "modem", "ntutl": "ntutl"}
+# The folder of MIDDLEWARE_FOLDERS that holds each MIDDLEWARE lib (MusyX is two libs).
+MIDDLEWARE_DIRS: Dict[str, str] = {"musyx_hw": "musyx", **{folder: folder for folder in MIDDLEWARE_FOLDERS}}
+assert set(MIDDLEWARE_DIRS) == {name for name, *_ in MIDDLEWARE}, "every MIDDLEWARE lib needs its folder"
 
 
 def _middleware_src_dir(unit: str) -> str:
     """The middleware/<folder>/src that holds `unit`, or "" if none does."""
-    for folder in dict.fromkeys(MIDDLEWARE_DIRS.values()):
-        if (Path("middleware") / folder / "src" / unit).is_file():
+    for folder in MIDDLEWARE_FOLDERS:
+        if (Path(__file__).resolve().parent / "middleware" / folder / "src" / unit).is_file():
             return f"middleware/{folder}/src"
     return ""
 
