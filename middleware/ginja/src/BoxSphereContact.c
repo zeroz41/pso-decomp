@@ -27,8 +27,6 @@ inline const FaceEdgeLoop *box_order(void) {
 #pragma use_lmw_stmw off
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 #pragma opt_loop_invariants off
 s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
     Vec boxMin;

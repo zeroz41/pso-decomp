@@ -124,8 +124,6 @@ void debug_printf_at(s32 position, const char *fmt, ...) {
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void put_debug_text_vertex(s32 x, s32 y, u32 color, s32 s, s32 t) {
     GXPosition3s16(x, y, -1);
     GXColor1u32(color);

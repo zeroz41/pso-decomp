@@ -1559,6 +1559,7 @@ cflags_musyx = _switch(cflags_pso, "-O4,p", "-sdata2 8", "-Cpp_exceptions on", d
 cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 cflags_cri = _switch(cflags_middleware, "-inline auto")
+cflags_ginja = _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")
 cflags_mcfs = _switch(cflags_middleware, "-inline on")
 cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
 cflags_avetcp = _switch(cflags_middleware, "-inline on,level=3")
@@ -1588,18 +1589,16 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "adx/AdxtServer.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
         "adx/AdxManager.cpp": {"cflags": _switch(cflags_cri, "-str reuse,readonly")},
     }),
-    # Sega's Ginja model library.
-    ("ginja", 0x803D6214, "GC/2.6", _switch(cflags_middleware, "-O3,p", "-opt nopeephole"), {
-        # -inline on: fractional_part inlines math.h's modff.
-        "BinomialCoefficient.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")},
-        # -inline off,deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
+    # Sega's Ginja model library, built with -inline on.
+    ("ginja", 0x803D6214, "GC/2.6", cflags_ginja, {
+        # deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
         # sit before the function's int->double conversion constants (0x805E0E40); only deferred compilation emits that order.
-        "GinjaPerspective.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline off,deferred")},
+        "GinjaPerspective.c": {"cflags": _switch(cflags_ginja, "-inline on,deferred")},
         # -sdata 4: its last .bss object (0x8058D520) is 8 bytes.
-        "gjSystem.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-sdata 4")},
+        "gjSystem.c": {"cflags": _switch(cflags_ginja, "-sdata 4")},
         # Saves registers through _savegpr_N everywhere (no stmw in the unit).
-        "ProjectedStripDraw.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
-        "ChunkModelDraw.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
+        "ProjectedStripDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
+        "ChunkModelDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
     }),
     # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
     # -inline on. -str reuse,readonly: its string literals sit in .sdata2 and .rodata.

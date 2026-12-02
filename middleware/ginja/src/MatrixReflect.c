@@ -7,9 +7,6 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 // A copy of MSL math.h's inline sqrtf: three Newton steps from __frsqrte.
 static inline f32 msl_sqrtf(f32 x) {
     if (x > 0.0f) {
@@ -54,7 +51,6 @@ void reflect_matrix_in_plane(MtxP matrix, const ReflectionPlane *plane)
     rotate_matrix_y(matrix, -ry);
     translate_matrix(matrix, -plane->point.x, -plane->point.y, -plane->point.z);
 }
-#pragma pop
 
 void rotate_matrix_y(MtxP matrix, s32 angle) {
     GC_Mtx rotation;

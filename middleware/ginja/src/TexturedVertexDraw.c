@@ -8,8 +8,6 @@
 // ScreenPrimitiveDraw's.
 
 #pragma scheduling off
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_screen_textured_strip(ScreenTexturedVertex *vertices, s32 count, s32 blended) {
     f32 inv_w;
     u32 color;

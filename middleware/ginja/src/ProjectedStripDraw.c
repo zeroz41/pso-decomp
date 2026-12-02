@@ -9,9 +9,6 @@ void end_screen_textured_draw(void) {
     end_primitive_draw();
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_projected_textured_strip(ProjectedStripVertex *vertices, s32 count) {
     f32 inv;
     u32 c;
@@ -25,7 +22,6 @@ void draw_projected_textured_strip(ProjectedStripVertex *vertices, s32 count) {
         vertices++;
     }
 }
-#pragma pop
 
 void begin_screen_textured_draw(s32 blended) {
     load_screen_space_matrix();

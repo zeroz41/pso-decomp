@@ -284,9 +284,6 @@ void transform_chunk_vertices_pos_normal_color(ChunkVertexJob *job, GC_Mtx *matr
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_chunk_textured_strips(s16 *list, ChunkCachedVertex *verts, u32 info, s32 large) {
     s16 s;
     s16 t;
@@ -364,7 +361,6 @@ void draw_strip_list_pos_nrm(s16 *list, ChunkCachedVertex *verts, u32 info) {
     } while (--count != 0);
 }
 s32 dispatch_chunk_vertex_list(u32*, ChunkCachedVertex*);
-#pragma pop
 
 void submit_chunk_material_color(s32 type, s16* data) {
     NJS_ARGB add;
@@ -782,9 +778,6 @@ void draw_chunk_object(NJS_OBJECT *child) {
     end_chunk_draw();
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info) {
     s32 skip;
     s32 n;
@@ -809,11 +802,8 @@ void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info) {
         } while (--n != 0);
     } while (--count != 0);
 }
-#pragma pop
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 #pragma optimization_level 4
 void draw_triangle_strips(s16 *list, ChunkCachedVertex *verts, u32 info) {
     s32 skip;

@@ -292,8 +292,6 @@ void sample_shape_node_vertices(void **src, void **dst) {
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_chunk_color_tex_strips(s16 *list, ChunkCachedVertex *verts, u32 flags, s32 big) {
     s32 draw;
     u32 count;

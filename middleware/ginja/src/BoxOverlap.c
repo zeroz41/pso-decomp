@@ -30,9 +30,6 @@ s32 test_aabb_overlap(Vec *minA, Vec *maxA, Vec *minB, Vec *maxB) {
 #pragma fp_contract off
 #pragma use_lmw_stmw off
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 // The area of the triangle a, b, c: half of |a - b| times the distance of c from the line through a and b.
 f32 triangle_area(ProjectedPoint *a, ProjectedPoint *b, ProjectedPoint *c) {
     f32 nx;
@@ -475,7 +472,6 @@ s32 quads_touch(Vec *a, Vec *b) {
     }
     return result;
 }
-#pragma pop
 #pragma pop
 
 // The planes in which a corner of one quad lies inside the other: 4 = XY, 2 = XZ, 1 = YZ.

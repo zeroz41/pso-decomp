@@ -18,9 +18,6 @@ void reset_player_transform(void) {
     end_primitive_draw();
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_untextured_trail_strip(TrailStripVertex *vertices, int count) {
     s32 n;
     TrailStripVertex *v;
@@ -35,7 +32,6 @@ void draw_untextured_trail_strip(TrailStripVertex *vertices, int count) {
         v++;
     }
 }
-#pragma pop
 
 
 void setup_world_color_draw(s32 blended) {

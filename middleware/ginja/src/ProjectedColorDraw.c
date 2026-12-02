@@ -14,8 +14,6 @@ void end_projected_color_draw(void) {
 
 #pragma push
 #pragma scheduling off
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_projected_quads(ProjectedVertex *vertices, s32 n) {
     s32 i;
     f32 one;

@@ -15,9 +15,6 @@ void end_particle_draw(void) {
     end_primitive_draw();
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 void emit_particle_strip_vertices(ParticleStripVertex *vertices, s32 count) {
     s32 i;
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT4, count);
@@ -40,7 +37,6 @@ void emit_particle_strip_vertices(ParticleStripVertex *vertices, s32 count) {
         vertices++;
     }
 }
-#pragma pop
 
 void setup_particle_draw(s32 blended) {
     load_camera_view_matrix();

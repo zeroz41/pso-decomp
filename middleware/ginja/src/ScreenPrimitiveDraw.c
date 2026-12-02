@@ -142,8 +142,6 @@ void setup_tex_gen(void) {
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
 }
 
-#pragma dont_inline off
-#pragma inline_depth(4)
 void draw_screen_color_strip(ScreenColorVertex *vertices, s32 count, s32 blended) {
     f32 inv_w;
     u32 color;
