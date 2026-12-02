@@ -29,12 +29,9 @@ int TObjEnePanBARA::find_nearest_enemy_with_flag_alt_target(Vec *direction, f32 
     return static_cast<u16>(target_id);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanBARA::set_random_action_timer(int minimum, int range) {
-    action_timer = (s32)((f32)range * random_ratio() + (f32)minimum);
+    action_timer = (s32)__fmadds((f32)range, random_ratio(), (f32)minimum);
 }
-#pragma pop
 
 s32 TObjEnePanBARA::is_below_half_hp() {
     u8 result = 0;
