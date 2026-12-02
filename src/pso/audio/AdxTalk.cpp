@@ -346,8 +346,6 @@ s32 adxt_get_stat(AdxtPlayer *player) {
     return player->stat;
 }
 }
-#pragma push
-#pragma fp_contract on
 void stop_audio_stream(AdxtPlayer *player) {
     if (player->stream_file != NULL) {
         stop_adx_stream(player->stream_file);
@@ -378,7 +376,6 @@ void stop_audio_stream(AdxtPlayer *player) {
     adx_unlock();
     adx_unlock();
 }
-#pragma pop
 
 
 void adxt_stop_decoding(AdxtPlayer *player) {

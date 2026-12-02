@@ -16,7 +16,6 @@ TCameraController *TCameraDebugView::create() {
     return new TCameraDebugView();
 }
 
-#pragma push
 #pragma fp_contract on
 void TCameraDebugView::run_task() {
     Vec focus = {0.0f, 0.0f, 0.0f};
@@ -60,11 +59,11 @@ void TCameraDebugView::run_task() {
         pitch = -0x3800;
     }
     radius = distance * cos_table_lookup(pitch);
-    position.x = radius * sin_table_lookup(yaw) + target.x;
-    position.y = -(distance * sin_table_lookup(pitch) - target.y);
-    position.z = radius * cos_table_lookup(yaw) + target.z;
+    position.x = __fmadds(radius, sin_table_lookup(yaw), target.x);
+    position.y = __fnmsubs(distance, sin_table_lookup(pitch), target.y);
+    position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
-#pragma pop
+#pragma fp_contract reset
 
 TCameraDebugView::~TCameraDebugView() {}
 

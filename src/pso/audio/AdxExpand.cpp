@@ -99,12 +99,9 @@ void adx_decoder_channel_set_delay(AdxDecoderChannel *channel, u8 *header, s16 *
     channel->delay_samples[2] = header_samples[1];
 }
 
-#pragma push
-#pragma fp_contract on
 void AdxDecoderChannel::calc_adx_coeffs_at_offset(s32 rate, s32 cutoff) {
     calc_adx_predictor_coeffs(cutoff, rate, &coef_k0, &coef_k1);
 }
-#pragma pop
 
 AdxDecoderChannel *adx_allocate_decoder_channel(void) {
     s32 i;

@@ -111,8 +111,6 @@ s32 TCameraFollow::is_manual_camera_held() {
     return ((u32)get_pad_slot(0x12)->held >> 17) & 1;
 }
 
-#pragma push
-#pragma fp_contract on
 // The free camera of the keyboard pad: the stick turns and raises the eye, R pulls it in,
 // the 0x10/0x20 buttons zoom.
 void TCameraFollow::update_manual_camera() {
@@ -137,7 +135,7 @@ void TCameraFollow::update_manual_camera() {
     if (-31.0f < fy && fy <= 31.0f) {
         fy = 0.0f;
     }
-    len = newton_sqrtf(fx * fx + fy * fy);
+    len = newton_sqrtf(__fmadds(fx, fx, fy * fy));
     if (0.0f != len) {
         len *= 0.0078125f;
     }
@@ -156,8 +154,8 @@ void TCameraFollow::update_manual_camera() {
         }
         this->yaw = (u16)this->yaw;
     }
-    this->eye_offset.y -= 0.1f * y;
-    this->eye_offset.z -= 0.1f * r;
+    this->eye_offset.y = __fnmsubs(0.1f, y, this->eye_offset.y);
+    this->eye_offset.z = __fnmsubs(0.1f, r, this->eye_offset.z);
     if (pad->held & 0x10) {
         this->fov += ANGLE_DEGREES(1);
     } else if (pad->held & 0x20) {
@@ -170,8 +168,6 @@ void TCameraFollow::update_manual_camera() {
         this->fov = ANGLE_DEGREES(20);
     }
 }
-
-#pragma pop
 
 void TCameraFollow::rotate_heading_by_stick() {
     ControllerInputContext *pad;
@@ -598,8 +594,6 @@ TCameraController *TCameraFollow::create() {
     return new TCameraFollow();
 }
 
-#pragma push
-#pragma fp_contract on
 void TCameraFollow::compute_follow_target() {
     Vec o;
     Vec d;
@@ -619,9 +613,9 @@ void TCameraFollow::compute_follow_target() {
     rotate_matrix_y(0, this->actor->rotation.y + ANGLE_DEGREES(180));
     matrix_mult_vec(0, &this->target_offset, &o);
     pop_matrices(1);
-    x = o.x + this->actor->position.x + 18.0f * d.x;
+    x = __fmadds(18.0f, d.x, o.x + this->actor->position.x);
     y = o.y + this->actor->position.y;
-    z = o.z + this->actor->position.z + 18.0f * d.z;
+    z = __fmadds(18.0f, d.z, o.z + this->actor->position.z);
     if (is_split_screen()) {
         TCameraCtrl::get_camera_mode();
     }
@@ -639,7 +633,6 @@ void TCameraFollow::compute_follow_target() {
     }
     this->target.y += this->target_y_offset;
 }
-#pragma pop
 
 void TCameraFollow::run_task() {
     s32 i;

@@ -56,8 +56,6 @@ FollowCameraInitPose *follow_camera_init_pose_table[4] = {
     follow_camera_init_poses[3],
 };
 
-#pragma push
-#pragma fp_contract on
 // Probes from the eye towards where the actor is heading; on a hit, keeps the point
 // (pulled back 2 units) in obstruction_point.
 s32 TCameraController::predict_obstruction() {
@@ -116,22 +114,21 @@ s32 TCameraController::predict_obstruction() {
     if (0.0f != vector_length(&dir)) {
         normalize_vector(&dir);
     }
-    probe.x = dist * dir.x + this->actor->position.x;
-    probe.z = dist * dir.z + this->actor->position.z;
+    probe.x = __fmadds(dist, dir.x, this->actor->position.x);
+    probe.z = __fmadds(dist, dir.z, this->actor->position.z);
     if (camera_ctrl_instance == NULL) {
         return 0;
     }
     hit = csnVector(eye, &probe, 0x100);
     if (hit != NULL) {
         VecCopy(&this->obstruction_point, &hit->contact->point);
-        this->obstruction_point.x -= 2.0f * dir.x;
-        this->obstruction_point.y -= 2.0f * dir.y;
-        this->obstruction_point.z -= 2.0f * dir.z;
+        this->obstruction_point.x = __fnmsubs(2.0f, dir.x, this->obstruction_point.x);
+        this->obstruction_point.y = __fnmsubs(2.0f, dir.y, this->obstruction_point.y);
+        this->obstruction_point.z = __fnmsubs(2.0f, dir.z, this->obstruction_point.z);
         return 1;
     }
     return 0;
 }
-#pragma pop
 
 void on_camera_reset() {}
 void on_view_state_reset() {}

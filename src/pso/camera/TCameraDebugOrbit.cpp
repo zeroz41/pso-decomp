@@ -7,8 +7,6 @@ TCameraController *TCameraDebugOrbit::create() {
     return new TCameraDebugOrbit();
 }
 
-#pragma push
-#pragma fp_contract on
 void TCameraDebugOrbit::run_task() {
     ControllerInputContext *pad = &controller_input_state.controllers[1];
     u32 buttons = pad->buttons;
@@ -29,11 +27,10 @@ void TCameraDebugOrbit::run_task() {
     yaw += stick_x * 3;
     pitch += stick_y * 3;
     radius = distance * cos_table_lookup(pitch);
-    position.x = radius * sin_table_lookup(yaw) + target.x;
-    position.y = target.y - distance * sin_table_lookup(pitch);
-    position.z = radius * cos_table_lookup(yaw) + target.z;
+    position.x = __fmadds(radius, sin_table_lookup(yaw), target.x);
+    position.y = __fnmsubs(distance, sin_table_lookup(pitch), target.y);
+    position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
-#pragma pop
 
 TCameraDebugOrbit::~TCameraDebugOrbit() {}
 

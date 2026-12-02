@@ -100,8 +100,8 @@ void CreationCamera::advance_manual() {
 
     get_creation_pad_stick(&stick_angle, &stick);
     if (0.0f != stick) {
-        yaw = 1092.0f * stick * sin_table_lookup(stick_angle) + yaw;
-        pitch = 1092.0f * stick * cos_table_lookup(stick_angle) + pitch;
+        yaw = __fmadds(1092.0f * stick, sin_table_lookup(stick_angle), yaw);
+        pitch = __fmadds(1092.0f * stick, cos_table_lookup(stick_angle), pitch);
         // Classes that cannot be looked at from below.
         min_pitch = -0x2BBC;
         if (creation_player_character != NULL &&
@@ -186,7 +186,7 @@ void CreationCamera::begin_review() {
         distance = 0.375f * calc_character_height(creation_player_character);
         review_start_distance = distance;
         f32 minimum = creation_camera_height_bounds_table[creation_player_character->classId].minimum;
-        target.y = 10.0f * ((1.0f - creation_player_character->height) * (creation_camera_height_bounds_table[creation_player_character->classId].maximum - minimum) + minimum);
+        target.y = 10.0f * __fmadds(1.0f - creation_player_character->height, creation_camera_height_bounds_table[creation_player_character->classId].maximum - minimum, minimum);
         yaw = 0;
         pitch = 0;
         creation_camera_mode = CREATION_CAMERA_REVIEW;
@@ -202,7 +202,7 @@ void CreationCamera::advance_review() {
     }
     f32 weight = 0.5f * (1.0f + cos_table_lookup((timer << 15) / 120));
     f32 start = review_start_distance;
-    distance = weight * (25.0f - start) + start;
+    distance = __fmadds(weight, 25.0f - start, start);
 }
 
 void CreationCamera::update_idle() {
@@ -242,7 +242,7 @@ void CreationCamera::update_idle() {
 }
 
 void CreationCamera::calc_spherical_camera_position() {
-    position.y = distance * sin_table_lookup(pitch) + target.y;
+    position.y = __fmadds(distance, sin_table_lookup(pitch), target.y);
     f32 ground = distance * cos_table_lookup(pitch);
     position.x = ground * sin_table_lookup(yaw);
     position.z = ground * cos_table_lookup(yaw);
@@ -315,9 +315,11 @@ f32 creation_view_shift = 1.0f;
 
 // Slides the projection centre from the middle of the screen (shift 0) to
 // 72% across (shift 1), keeping the character beside an open panel.
+#pragma fp_contract on
 void set_creation_projection_center(f32 shift) {
     CameraViewParams params = creation_view_parameters[0];
     params.screen.projection.center_x = 640.0f * (0.5f + (0.72f - 0.5f) * shift);
     params.apply_if_overridden();
     creation_view_shift = shift;
 }
+#pragma fp_contract reset

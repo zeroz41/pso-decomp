@@ -166,8 +166,6 @@ s32 adx_find_end_marker(s16 *samples, s32 count, s16 *out_index) {
 }
 }
 
-#pragma push
-#pragma fp_contract on
 static inline f32 adx_cosf(f32 x) {
     f32 r = cos(x);
     return r;
@@ -177,9 +175,9 @@ static inline f32 adx_sqrtf(f32 x) {
     if (x > 0.0f) {
         volatile f32 r;
         f64 g = __frsqrte(x);
-        g = 0.5 * g * (3.0 - x * (g * g));
-        g = 0.5 * g * (3.0 - x * (g * g));
-        g = 0.5 * g * (3.0 - x * (g * g));
+        g = 0.5 * g * __fnmsub(x, g * g, 3.0);
+        g = 0.5 * g * __fnmsub(x, g * g, 3.0);
+        g = 0.5 * g * __fnmsub(x, g * g, 3.0);
         r = (f32)(x * g);
         return r;
     }
@@ -199,4 +197,3 @@ void calc_adx_predictor_coeffs(s32 cutoff, s32 rate, s16 *k0, s16 *k1) {
     *k0 = 4096.0 * (2.0 * x);
     *k1 = 4096.0 * (-x * x);
 }
-#pragma pop

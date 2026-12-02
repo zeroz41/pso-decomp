@@ -87,7 +87,6 @@ TCameraController *TCameraFixed::create() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
     Vec d;
@@ -107,9 +106,9 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     if (0.0f != vector_length(&d)) {
         normalize_vector(&d);
     }
-    look_goal.x = d.x * dist + camera_ctrl_instance->pos.x;
-    look_goal.y = d.y * dist + camera_ctrl_instance->pos.y;
-    look_goal.z = d.z * dist + camera_ctrl_instance->pos.z;
+    look_goal.x = __fmadds(d.x, dist, camera_ctrl_instance->pos.x);
+    look_goal.y = __fmadds(d.y, dist, camera_ctrl_instance->pos.y);
+    look_goal.z = __fmadds(d.z, dist, camera_ctrl_instance->pos.z);
     step = xyz_distance(&look_goal, &camera_ctrl_instance->tgt) / (f32)pan_frames;
     frame = 0;
     set_fixed_camera_override(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);

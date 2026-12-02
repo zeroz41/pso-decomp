@@ -20,8 +20,6 @@ TCameraController *TCameraVolOpt::create() {
     return new TCameraVolOpt();
 }
 
-#pragma push
-#pragma fp_contract on
 void TCameraVolOpt::run_task() {
     Vec dir;
     Vec *focus;
@@ -35,14 +33,13 @@ void TCameraVolOpt::run_task() {
             dir.y = 0.0f;
             if (0.0f != vector_length(&dir)) {
                 normalize_vector(&dir);
-                this->position.x = 30.0f * dir.x + this->actor->position.x;
+                this->position.x = __fmadds(30.0f, dir.x, this->actor->position.x);
                 this->position.y = 10.0f + this->actor->position.y;
-                this->position.z = 30.0f * dir.z + this->actor->position.z;
+                this->position.z = __fmadds(30.0f, dir.z, this->actor->position.z);
             }
         }
     }
 }
-#pragma pop
 
 TCameraVolOpt::~TCameraVolOpt() {
 
