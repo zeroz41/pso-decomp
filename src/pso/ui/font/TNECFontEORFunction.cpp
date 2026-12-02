@@ -99,15 +99,12 @@ const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
     return p;
 }
 
-#pragma push
-#pragma fp_contract on
 void set_glyph_quad_extents(u8 advance, TexturedQuad *quad) {
     quad->x1 = quad->x0 + advance;
     quad->y1 = 18.0f + quad->y0;
-    quad->u1 = (advance / 256.0f) + quad->u0;
+    quad->u1 = __fmadds(advance, 1.0f / 256.0f, quad->u0);
     quad->v1 = 0.0703125f + quad->v0;
 }
-#pragma pop
 
 u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
     f32 max = 0.0f;

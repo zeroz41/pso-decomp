@@ -456,9 +456,6 @@ void TLockOnCursor::sort_list(s32 index) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind, s16 id) {
     LockOnActionSlot *cur;
     TechniqueCursorParams *tech;
@@ -556,9 +553,9 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
             cur->set_body_exclude_mask(0);
             cur->set_actor_include_mask(0x60000000);
             cur->set_actor_exclude_mask(0x40800);
-            scratch_vec5.x = 50.0f * sin_table_lookup(player->rotation.y) + player->body_center.x;
+            scratch_vec5.x = __fmadds(50.0f, sin_table_lookup(player->rotation.y), player->body_center.x);
             scratch_vec5.y = player->body_center.y;
-            scratch_vec5.z = 50.0f * cos_table_lookup(player->rotation.y) + player->body_center.z;
+            scratch_vec5.z = __fmadds(50.0f, cos_table_lookup(player->rotation.y), player->body_center.z);
             VecCopy(&cur->origin, &scratch_vec5);
             break;
         case 10:
@@ -617,7 +614,6 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
     }
     }
 }
-#pragma pop
 
 void TLockOnCursor::setup_flags(TObjPlayer *player, LockOnActionSlot *main_cursor) {
     main_cursor->set_body_include_mask(0x2000);
@@ -934,10 +930,6 @@ CsnHit *is_target_obstructed(LockOnActionSlot *unused, const Vec *to, const Vec 
 }
 
 
-#pragma push
-#pragma fp_contract on
-
-
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist) {
     Vec a;
     Vec b;
@@ -956,8 +948,8 @@ s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist) {
                 return 0;
             }
         } else {
-            x = dist * sin_table_lookup(yaw + ANGLE_DEGREES(180)) + p->x;
-            z = dist * cos_table_lookup(yaw + ANGLE_DEGREES(180)) + p->z;
+            x = __fmadds(dist, sin_table_lookup(yaw + ANGLE_DEGREES(180)), p->x);
+            z = __fmadds(dist, cos_table_lookup(yaw + ANGLE_DEGREES(180)), p->z);
             b.x = q->x - x;
             b.y = cursor_float_zero;
             b.z = q->z - z;
@@ -997,9 +989,9 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist) {
                 return 0;
             }
         } else {
-            x = dist * sin_table_lookup(yaw + ANGLE_DEGREES(180)) + p->x;
+            x = __fmadds(dist, sin_table_lookup(yaw + ANGLE_DEGREES(180)), p->x);
             y = p->y;
-            z = dist * cos_table_lookup(yaw + ANGLE_DEGREES(180)) + p->z;
+            z = __fmadds(dist, cos_table_lookup(yaw + ANGLE_DEGREES(180)), p->z);
             a.x = q->x - x;
             a.y = cursor_float_zero;
             a.z = q->z - z;
@@ -1015,9 +1007,6 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist) {
     }
     return 1;
 }
-
-#pragma pop
-
 
 s32 is_active_channel_matching(LockOnActionSlot *slot, u8 type, u8 enabled) {
     if (is_channel_active(&slot->palette_tag)) {

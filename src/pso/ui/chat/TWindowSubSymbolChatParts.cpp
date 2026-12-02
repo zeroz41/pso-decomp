@@ -48,7 +48,6 @@ WindowDescriptor symbol_chat_parts_window_layout = {
 
 
 
-#pragma push
 #pragma fp_contract on
 void TWindowSubSymbolChatParts::update_row_count() {
     NJS_POINT2 extent;
@@ -57,7 +56,7 @@ void TWindowSubSymbolChatParts::update_row_count() {
     extent.y = (40.0f * (f32) row_count) + 18.0f;
     scrollbar->set_extent(&extent);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
     s32 j;
@@ -86,8 +85,6 @@ s32 TWindowSubSymbolChatParts::calc_symbol_index() {
     return (s8) this->cursor_col + ((s8) this->cursor_row * 4);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatParts::select_index_and_scroll(s32 symbol_index) {
     NJS_POINT2 v;
 
@@ -96,13 +93,12 @@ void TWindowSubSymbolChatParts::select_index_and_scroll(s32 symbol_index) {
     }
     cursor_row = symbol_index / 4;
     cursor_col = symbol_index % 4;
-    scroll_offset[1] = 16.0f + (40.0f * (f32)(s8)cursor_row + 9.0f);
+    scroll_offset[1] = 16.0f + __fmadds(40.0f, (f32)(s8)cursor_row, 9.0f);
     scroll_offset[1] -= 81.0f;
     v.x = 0.0f;
     v.y = frame_size[1] - 10.0f - 16.0f;
     scrollbar->clamp_offset(scroll_offset, &v);
 }
-#pragma pop
 
 void TWindowSubSymbolChatParts::handle_cancel() {
     if (!this->is_confirmed()) {
@@ -135,18 +131,15 @@ void TWindowSubSymbolChatParts::handle_add() {
     this->heading->set_state(2);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatParts::scroll_to_cursor_row() {
     NJS_POINT2 v;
-    f32 target = 16.0f + (40.0f * (f32)(s8)cursor_row + 9.0f);
+    f32 target = 16.0f + __fmadds(40.0f, (f32)(s8)cursor_row, 9.0f);
     target -= 81.0f;
     scroll_offset[1] += target - scroll_offset[1];
     v.x = 0.0f;
     v.y = frame_size[1] - 10.0f - 16.0f;
     scrollbar->clamp_offset(scroll_offset, &v);
 }
-#pragma pop
 
 void TWindowSubSymbolChatParts::update_cursor_input() {
     u8 col;
@@ -190,18 +183,13 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatParts::draw_selected_cursor(WindowDrawContext *ctx) {
     NJS_POINT2 corner;
-    corner.x = ((40.0f * (f32) (s8) this->cursor_col) + 10.0f) - 3.0f;
-    corner.y = ((40.0f * (f32) (s8) this->cursor_row) + 9.0f) - 3.0f;
+    corner.x = __fmadds(40.0f, (f32) (s8) this->cursor_col, 10.0f) - 3.0f;
+    corner.y = __fmadds(40.0f, (f32) (s8) this->cursor_row, 9.0f) - 3.0f;
     draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     s32 n;
     s32 i;
@@ -234,8 +222,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     n = TWindowSubSymbolChat::calc_remaining_slots();
     e2->hide();
     for (i = 0; i < n; i++, slot++) {
-        e0->x = 40.0f * (f32)col + 10.0f;
-        e0->y = 40.0f * (f32)row + 9.0f;
+        e0->x = __fmadds(40.0f, (f32)col, 10.0f);
+        e0->y = __fmadds(40.0f, (f32)row, 9.0f);
         e1->x = 16.0f + e0->x;
         e1->y = 16.0f + e0->y;
         flip = slot->flags & 1;
@@ -251,8 +239,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     for (; i < ARRAY_COUNT(chat->facial_parts); i++) {
         v = chat->facial_parts[i];
         if ((u8)v != 0xFF) {
-            e1->x = 40.0f * (f32)col + 10.0f;
-            e1->y = 40.0f * (f32)row + 9.0f;
+            e1->x = __fmadds(40.0f, (f32)col, 10.0f);
+            e1->y = __fmadds(40.0f, (f32)row, 9.0f);
             TWindowSubSymbolChatPartsSet::setup_part_sprites(e1, e2, e0, (u8)v, (v >> 8) & 7, (v >> 11) & 1, (v >> 12) & 1, i);
             draw_visible_window_entries(this, &entry_list, ctx);
             if (++col >= 4) {
@@ -262,10 +250,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
         }
     }
 }
-#pragma pop
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_propagation off
 void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
     f32 sc;
@@ -301,7 +287,7 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
                 if (i >= item_count) {
                     break;
                 }
-                a->x = 40.0f * (f32)k + 10.0f;
+                a->x = __fmadds(40.0f, (f32)k, 10.0f);
                 a->y = x;
                 TWindowSubSymbolChatPartsSet::setup_part_sprites(a, b, c, (u16)i, *selection, *flip_u, *flip_v, 0);
                 draw_visible_window_entries(this, &entry_list, ctx);
@@ -312,7 +298,6 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
 #pragma pop
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_propagation off
 
 void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
@@ -339,7 +324,7 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
             x = 9.0f + off;
             for (j = 0; j < 4; j++, i++) {
                 if (i >= item_count) break;
-                e0->x = 40.0f * (f32)j + 10.0f;
+                e0->x = __fmadds(40.0f, (f32)j, 10.0f);
                 e0->y = x;
                 e1->x = 16.0f + e0->x;
                 e1->y = 16.0f + e0->y;

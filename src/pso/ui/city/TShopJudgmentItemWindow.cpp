@@ -167,9 +167,6 @@ void TShopJudgmentItemWindow::handle_input() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TShopJudgmentItemWindow::handle_judge_confirm() {
     s32 selected_menu_value;
     s32 cursor;
@@ -220,8 +217,6 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
         }
     }
 }
-
-#pragma pop
 
 void TShopJudgmentItemWindow::create_result_windows() {
     s32 frames;

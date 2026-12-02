@@ -29,7 +29,6 @@ WindowDescriptor symbol_chat_help_window_layout = {
 };
 
 
-#pragma push
 #pragma fp_contract on
 void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     TexturedQuad q;
@@ -71,10 +70,8 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 row, s32 color) {
     TexturedQuad q;
     const HelpEntryUv *uv;
@@ -88,7 +85,7 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
     scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
     q.x0 = 16.0f + context->inner_x;
-    q.y0 = 16.0f * (f32)row + context->inner_y;
+    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
     q.x1 = 231.0f + q.x0;
     q.y1 = 16.0f + q.y0;
     q.u0 = uv->u / 256.0f;
@@ -98,10 +95,7 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 row, s32 color) {
     TexturedQuad q;
     const HelpIconUv *uv;
@@ -110,7 +104,7 @@ void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 ro
     scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
     q.x0 = context->inner_x;
-    q.y0 = 16.0f * (f32)row + context->inner_y;
+    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
     q.x1 = 16.0f + q.x0;
     q.y1 = 16.0f + q.y0;
     q.u0 = uv->u / 256.0f;
@@ -120,7 +114,6 @@ void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 ro
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
-#pragma pop
 
 void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
     if (context->open_tick >= 0) {
