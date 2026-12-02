@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETWORK_TIMER_H
-#define PSO_NETWORK_NETWORK_TIMER_H
+#ifndef AVETCP_NETWORKTIMER_H
+#define AVETCP_NETWORKTIMER_H
 
 #include "types.h"
 

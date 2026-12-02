@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_SCENEFOG_H
-#define PSO_RENDER_SCENEFOG_H
+#ifndef GINJA_SCENEFOG_H
+#define GINJA_SCENEFOG_H
 
 #include "types.h"
 

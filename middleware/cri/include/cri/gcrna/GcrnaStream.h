@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_GCRNA_STREAM_H
-#define PSO_AUDIO_GCRNA_STREAM_H
+#ifndef CRI_GCRNA_GCRNASTREAM_H
+#define CRI_GCRNA_GCRNASTREAM_H
 
 #include <cri/sj/SjRingBuffer.h>
 #include <cri/gcrna/GcrnaError.h>

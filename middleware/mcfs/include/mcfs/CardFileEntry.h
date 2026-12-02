@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_SAVE_CARDFILEENTRY_H
-#define PSO_SYSTEM_SAVE_CARDFILEENTRY_H
+#ifndef MCFS_CARDFILEENTRY_H
+#define MCFS_CARDFILEENTRY_H
 
 #include "types.h"
 #include "dolphin/os/OSThread.h"

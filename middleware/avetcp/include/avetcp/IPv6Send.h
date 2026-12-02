@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_IPV6SEND_H
-#define PSO_NETWORK_IPV6SEND_H
+#ifndef AVETCP_IPV6SEND_H
+#define AVETCP_IPV6SEND_H
 
 #include "types.h"
 #include <avetcp/BufferRef.h>

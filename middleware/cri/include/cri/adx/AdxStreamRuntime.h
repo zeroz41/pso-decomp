@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXSTREAMRUNTIME_H
-#define PSO_AUDIO_ADXSTREAMRUNTIME_H
+#ifndef CRI_ADX_ADXSTREAMRUNTIME_H
+#define CRI_ADX_ADXSTREAMRUNTIME_H
 
 #include <cri/adx/AdxStream.h>
 #include "types.h"

@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_GCRNASTATUSBRIDGE_H
-#define PSO_AUDIO_GCRNASTATUSBRIDGE_H
+#ifndef CRI_GCRNA_GCRNASTATUSBRIDGE_H
+#define CRI_GCRNA_GCRNASTATUSBRIDGE_H
 
 #include "types.h"
 #include <cri/gcrna/GcrnaStream.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_FLOATROUND_H
-#define PSO_MATH_FLOATROUND_H
+#ifndef GINJA_FLOATROUND_H
+#define GINJA_FLOATROUND_H
 
 #include "types.h"
 

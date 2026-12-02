@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_IPV6_H
-#define PSO_NETWORK_IPV6_H
+#ifndef AVETCP_IPV6_H
+#define AVETCP_IPV6_H
 
 #include "types.h"
 #include <avetcp/NetworkReceiveCallback.h>

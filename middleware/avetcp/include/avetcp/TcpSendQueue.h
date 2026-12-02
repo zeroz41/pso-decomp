@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_TCPSENDQUEUE_H
-#define PSO_NETWORK_TCPSENDQUEUE_H
+#ifndef AVETCP_TCPSENDQUEUE_H
+#define AVETCP_TCPSENDQUEUE_H
 
 #include <avetcp/BufferRef.h>
 

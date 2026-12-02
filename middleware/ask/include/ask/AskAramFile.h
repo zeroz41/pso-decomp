@@ -1,5 +1,5 @@
-#ifndef ASK_ARAM_FILE_H
-#define ASK_ARAM_FILE_H
+#ifndef ASK_ASKARAMFILE_H
+#define ASK_ASKARAMFILE_H
 
 #include "types.h"
 #include <dolphin/ar.h>

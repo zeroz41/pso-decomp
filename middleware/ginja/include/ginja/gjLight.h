@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GJLIGHT_H
-#define PSO_RENDER_GJLIGHT_H
+#ifndef GINJA_GJLIGHT_H
+#define GINJA_GJLIGHT_H
 
 #include "types.h"
 

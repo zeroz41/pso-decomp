@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETSTACK_H
-#define PSO_NETWORK_NETSTACK_H
+#ifndef AVETCP_NETSTACK_H
+#define AVETCP_NETSTACK_H
 
 #include "types.h"
 #include <avetcp/NetworkReceiveCallback.h>

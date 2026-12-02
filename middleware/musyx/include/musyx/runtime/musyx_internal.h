@@ -1,5 +1,5 @@
-#ifndef MUSYX_INTERNAL_H
-#define MUSYX_INTERNAL_H
+#ifndef MUSYX_RUNTIME_MUSYX_INTERNAL_H
+#define MUSYX_RUNTIME_MUSYX_INTERNAL_H
 
 #include "types.h"
 #include "musyx/musyx.h"

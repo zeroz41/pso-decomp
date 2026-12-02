@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_CHUNKMODELDRAW_H
-#define PSO_RENDER_CHUNKMODELDRAW_H
+#ifndef GINJA_CHUNKMODELDRAW_H
+#define GINJA_CHUNKMODELDRAW_H
 
 #include "types.h"
 #include <ginja/ModelDrawCallback.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_SOUND_REVERB_H
-#define PSO_SOUND_REVERB_H
+#ifndef MUSYX_SOUNDREVERB_H
+#define MUSYX_SOUNDREVERB_H
 #include "types.h"
 
 struct SoundReverbDelay {

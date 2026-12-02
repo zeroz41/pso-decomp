@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_MATRIXTRANSLATE_H
-#define PSO_MATH_MATRIXTRANSLATE_H
+#ifndef GINJA_MATRIXTRANSLATE_H
+#define GINJA_MATRIXTRANSLATE_H
 
 #include "types.h"
 #include <dolphin/mtx.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXMANAGER_H
-#define PSO_AUDIO_ADXMANAGER_H
+#ifndef CRI_ADX_ADXMANAGER_H
+#define CRI_ADX_ADXMANAGER_H
 
 #include "types.h"
 #include <cri/adx/AdxCallbacks.h>

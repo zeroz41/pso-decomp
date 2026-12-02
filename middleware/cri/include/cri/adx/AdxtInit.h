@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXT_INIT_H
-#define PSO_AUDIO_ADXT_INIT_H
+#ifndef CRI_ADX_ADXTINIT_H
+#define CRI_ADX_ADXTINIT_H
 
 #include "types.h"
 #include <cri/adx/AdxtInternal.h>

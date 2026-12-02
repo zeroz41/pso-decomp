@@ -1,5 +1,5 @@
-#ifndef ASK_CACHE_TYPES_H
-#define ASK_CACHE_TYPES_H
+#ifndef ASK_ASKCACHETYPES_H
+#define ASK_ASKCACHETYPES_H
 
 #include "types.h"
 #include <stddef.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXTALK_H
-#define PSO_AUDIO_ADXTALK_H
+#ifndef CRI_ADX_ADXTALK_H
+#define CRI_ADX_ADXTALK_H
 
 #include <cri/adx/AdxCallbacks.h>
 #include "types.h"

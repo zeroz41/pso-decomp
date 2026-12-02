@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_TRAILSTRIP_H
-#define PSO_SYSTEM_TRAILSTRIP_H
+#ifndef GINJA_TRAILSTRIP_H
+#define GINJA_TRAILSTRIP_H
 
 #include "types.h"
 #include <stddef.h>

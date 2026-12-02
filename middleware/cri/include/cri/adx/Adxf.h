@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_ADXF_H
-#define PSO_SYSTEM_ADXF_H
+#ifndef CRI_ADX_ADXF_H
+#define CRI_ADX_ADXF_H
 
 #include "types.h"
 #include <stddef.h>

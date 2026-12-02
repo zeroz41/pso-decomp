@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJATEXTUREMATRICES_H
-#define PSO_RENDER_GINJATEXTUREMATRICES_H
+#ifndef GINJA_GINJATEXTUREMATRICES_H
+#define GINJA_GINJATEXTUREMATRICES_H
 #include "types.h"
 #include <ginja/ModelDrawCallback.h>
 #include <ginja/RenderSbssGlobals.h>

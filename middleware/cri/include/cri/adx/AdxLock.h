@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXLOCK_H
-#define PSO_AUDIO_ADXLOCK_H
+#ifndef CRI_ADX_ADXLOCK_H
+#define CRI_ADX_ADXLOCK_H
 
 #include "types.h"
 

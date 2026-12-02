@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_CHUNKVERTEXJOB_H
-#define PSO_RENDER_CHUNKVERTEXJOB_H
+#ifndef GINJA_CHUNKVERTEXJOB_H
+#define GINJA_CHUNKVERTEXJOB_H
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>

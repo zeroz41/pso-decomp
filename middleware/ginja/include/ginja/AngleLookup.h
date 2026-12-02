@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_ANGLE_LOOKUP_H
-#define PSO_MATH_ANGLE_LOOKUP_H
+#ifndef GINJA_ANGLELOOKUP_H
+#define GINJA_ANGLELOOKUP_H
 
 #include "types.h"
 

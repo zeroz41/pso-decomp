@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXUIBRIDGE_H
-#define PSO_AUDIO_ADXUIBRIDGE_H
+#ifndef CRI_ADX_ADXUIBRIDGE_H
+#define CRI_ADX_ADXUIBRIDGE_H
 
 #include "types.h"
 #include <cri/adx/AdxRnaStreamId.h>

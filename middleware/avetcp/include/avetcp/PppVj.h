@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_PPPVJ_H
-#define PSO_NETWORK_PPPVJ_H
+#ifndef AVETCP_PPPVJ_H
+#define AVETCP_PPPVJ_H
 
 #include "types.h"
 #include <avetcp/NetworkRuntime.h>

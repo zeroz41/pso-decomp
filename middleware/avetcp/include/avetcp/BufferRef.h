@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_BUFFERREF_H
-#define PSO_NETWORK_BUFFERREF_H
+#ifndef AVETCP_BUFFERREF_H
+#define AVETCP_BUFFERREF_H
 
 #include "types.h"
 #include <stddef.h>

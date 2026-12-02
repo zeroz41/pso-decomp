@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETWORKRUNTIMESLOTS_H
-#define PSO_NETWORK_NETWORKRUNTIMESLOTS_H
+#ifndef AVETCP_NETWORKRUNTIMESLOTS_H
+#define AVETCP_NETWORKRUNTIMESLOTS_H
 #include "types.h"
 #include <stddef.h>
 #include <avetcp/NetworkRuntime.h>

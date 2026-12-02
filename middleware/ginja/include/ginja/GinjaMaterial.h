@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJAMATERIAL_H
-#define PSO_RENDER_GINJAMATERIAL_H
+#ifndef GINJA_GINJAMATERIAL_H
+#define GINJA_GINJAMATERIAL_H
 
 #include "types.h"
 #include <ginja/NinjaTypes.h>

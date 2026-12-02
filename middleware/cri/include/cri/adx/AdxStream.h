@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXSTREAM_H
-#define PSO_AUDIO_ADXSTREAM_H
+#ifndef CRI_ADX_ADXSTREAM_H
+#define CRI_ADX_ADXSTREAM_H
 
 #include "types.h"
 #include <cri/adx/AdxStreamFile.h>

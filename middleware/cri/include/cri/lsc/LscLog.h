@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_LSC_LOG_H
-#define PSO_AUDIO_LSC_LOG_H
+#ifndef CRI_LSC_LSCLOG_H
+#define CRI_LSC_LSCLOG_H
 
 #include "types.h"
 

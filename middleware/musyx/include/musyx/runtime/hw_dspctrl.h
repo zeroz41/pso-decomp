@@ -1,5 +1,5 @@
-#ifndef MUSYX_HW_DSPCTRL_H
-#define MUSYX_HW_DSPCTRL_H
+#ifndef MUSYX_RUNTIME_HW_DSPCTRL_H
+#define MUSYX_RUNTIME_HW_DSPCTRL_H
 
 #include "types.h"
 #include "musyx/musyx.h"

@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADX_ERROR_H
-#define PSO_AUDIO_ADX_ERROR_H
+#ifndef CRI_ADX_ADXERROR_H
+#define CRI_ADX_ADXERROR_H
 
 #include "types.h"
 #include <cri/adx/AdxCallbacks.h>

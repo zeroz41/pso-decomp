@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_LSCSTREAM_H
-#define PSO_AUDIO_LSCSTREAM_H
+#ifndef CRI_LSC_LSCSTREAM_H
+#define CRI_LSC_LSCSTREAM_H
 #include "types.h"
 #include <stddef.h>
 

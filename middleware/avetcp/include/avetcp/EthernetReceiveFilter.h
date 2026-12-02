@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_ETHERNET_RECEIVE_FILTER_H
-#define PSO_NETWORK_ETHERNET_RECEIVE_FILTER_H
+#ifndef AVETCP_ETHERNETRECEIVEFILTER_H
+#define AVETCP_ETHERNETRECEIVEFILTER_H
 #include "types.h"
 
 typedef struct EthernetProtocolRegistration {

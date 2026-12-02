@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_MODEMRUNTIME_H
-#define PSO_NETWORK_MODEMRUNTIME_H
+#ifndef MODEM_MODEMRUNTIME_H
+#define MODEM_MODEMRUNTIME_H
 
 #include "types.h"
 

@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_CHUNKMATERIALSTATE_H
-#define PSO_RENDER_CHUNKMATERIALSTATE_H
+#ifndef GINJA_CHUNKMATERIALSTATE_H
+#define GINJA_CHUNKMATERIALSTATE_H
 #include "types.h"
 #include <ginja/NinjaTypes.h>
 extern "C" {

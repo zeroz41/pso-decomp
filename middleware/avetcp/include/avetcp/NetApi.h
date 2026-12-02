@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETAPI_H
-#define PSO_NETWORK_NETAPI_H
+#ifndef AVETCP_NETAPI_H
+#define AVETCP_NETAPI_H
 
 #include <avetcp/TcpSendQueue.h>
 #include <avetcp/NetworkReceiveCallback.h>

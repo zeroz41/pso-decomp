@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_GCRNA_BRIDGE_H
-#define PSO_AUDIO_GCRNA_BRIDGE_H
+#ifndef CRI_GCRNA_GCRNABRIDGE_H
+#define CRI_GCRNA_GCRNABRIDGE_H
 
 #include "types.h"
 #include <cri/gcrna/GcrnaError.h>

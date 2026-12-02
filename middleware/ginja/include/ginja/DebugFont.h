@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_DEBUG_FONT_H
-#define PSO_RENDER_DEBUG_FONT_H
+#ifndef GINJA_DEBUGFONT_H
+#define GINJA_DEBUGFONT_H
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 

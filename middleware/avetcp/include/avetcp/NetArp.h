@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETARP_H
-#define PSO_NETWORK_NETARP_H
+#ifndef AVETCP_NETARP_H
+#define AVETCP_NETARP_H
 /* ARP (arp_state, PppFraming.c): the address cache, the interfaces ARP runs on, the packets
  * held until their next hop's address is known and the other protocol addresses an interface answers for.
  * init_net_buffer_config sets the counts and the arrays; age_arp_cache ages the cache once a minute. */

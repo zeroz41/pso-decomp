@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_GCRNA_ERROR_H
-#define PSO_AUDIO_GCRNA_ERROR_H
+#ifndef CRI_GCRNA_GCRNAERROR_H
+#define CRI_GCRNA_GCRNAERROR_H
 
 typedef void (*GcrnaErrorCallback)(void* context, const char* message);
 

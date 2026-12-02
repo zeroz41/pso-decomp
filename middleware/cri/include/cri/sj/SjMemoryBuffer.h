@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_SJMEMORYBUFFER_H
-#define PSO_AUDIO_SJMEMORYBUFFER_H
+#ifndef CRI_SJ_SJMEMORYBUFFER_H
+#define CRI_SJ_SJMEMORYBUFFER_H
 #include <cri/sj/SjRingBuffer.h>
 
 struct SjMemoryBuffer;

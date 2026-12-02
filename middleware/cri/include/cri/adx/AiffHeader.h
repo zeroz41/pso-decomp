@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_AIFF_HEADER_H
-#define PSO_AUDIO_AIFF_HEADER_H
+#ifndef CRI_ADX_AIFFHEADER_H
+#define CRI_ADX_AIFFHEADER_H
 
 #include "types.h"
 

@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_TEXTURELOAD_H
-#define PSO_RENDER_TEXTURELOAD_H
+#ifndef GINJA_TEXTURELOAD_H
+#define GINJA_TEXTURELOAD_H
 
 #include "types.h"
 #include <ginja/ChunkPolygonList.h>

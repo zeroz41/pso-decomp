@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_QUATERNIONBLEND_H
-#define PSO_MATH_QUATERNIONBLEND_H
+#ifndef GINJA_QUATERNIONBLEND_H
+#define GINJA_QUATERNIONBLEND_H
 
 #include "types.h"
 #include <dolphin/mtx.h>

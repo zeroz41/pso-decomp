@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETWORK_INFO_LOADER_H
-#define PSO_NETWORK_NETWORK_INFO_LOADER_H
+#ifndef NTINF_NETWORKINFOLOADER_H
+#define NTINF_NETWORKINFOLOADER_H
 
 #include "types.h"
 #include <stddef.h>

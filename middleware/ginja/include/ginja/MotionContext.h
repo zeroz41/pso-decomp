@@ -1,5 +1,5 @@
-#ifndef PSO_ANIMATION_MOTIONCONTEXT_H
-#define PSO_ANIMATION_MOTIONCONTEXT_H
+#ifndef GINJA_MOTIONCONTEXT_H
+#define GINJA_MOTIONCONTEXT_H
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>

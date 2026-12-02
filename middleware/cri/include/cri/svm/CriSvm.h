@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_CRISVM_H
-#define PSO_AUDIO_CRISVM_H
+#ifndef CRI_SVM_CRISVM_H
+#define CRI_SVM_CRISVM_H
 
 #include <cri/adx/AdxCallbacks.h>
 

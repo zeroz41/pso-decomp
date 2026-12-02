@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADX_AMP_H
-#define PSO_AUDIO_ADX_AMP_H
+#ifndef CRI_ADX_ADXAMP_H
+#define CRI_ADX_ADXAMP_H
 
 #include "types.h"
 

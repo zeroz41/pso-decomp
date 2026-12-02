@@ -1,5 +1,5 @@
-#ifndef PSO_UNK_SHAREDMEMORY_H
-#define PSO_UNK_SHAREDMEMORY_H
+#ifndef NTUTL_SHAREDMEMORY_H
+#define NTUTL_SHAREDMEMORY_H
 
 #include "types.h"
 #include <stddef.h>

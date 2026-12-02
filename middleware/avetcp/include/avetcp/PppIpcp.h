@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_PPPIPCP_H
-#define PSO_NETWORK_PPPIPCP_H
+#ifndef AVETCP_PPPIPCP_H
+#define AVETCP_PPPIPCP_H
 
 #include "types.h"
 #include <avetcp/Ppp.h>

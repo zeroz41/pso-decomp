@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_PPPFSM_H
-#define PSO_NETWORK_PPPFSM_H
+#ifndef AVETCP_PPPFSM_H
+#define AVETCP_PPPFSM_H
 
 #include "types.h"
 

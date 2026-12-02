@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_PPPBUFFER_H
-#define PSO_NETWORK_PPPBUFFER_H
+#ifndef AVETCP_PPPBUFFER_H
+#define AVETCP_PPPBUFFER_H
 
 #include <avetcp/NetworkRuntime.h>
 

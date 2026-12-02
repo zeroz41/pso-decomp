@@ -1,5 +1,5 @@
-#ifndef ASK_DIC_CONVERT_H
-#define ASK_DIC_CONVERT_H
+#ifndef ASK_ASKDICCONVERT_H
+#define ASK_ASKDICCONVERT_H
 
 #include "types.h"
 #include <ask/AskRecords.h>

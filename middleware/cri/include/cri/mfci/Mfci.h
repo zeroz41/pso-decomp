@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_MOVIE_MFCI_H
-#define PSO_SYSTEM_MOVIE_MFCI_H
+#ifndef CRI_MFCI_MFCI_H
+#define CRI_MFCI_MFCI_H
 #include "types.h"
 #include <cri/cvfs/CvFsStreamHandle.h>
 

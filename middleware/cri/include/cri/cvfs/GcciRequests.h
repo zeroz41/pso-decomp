@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_GCCI_REQUESTS_H
-#define PSO_SYSTEM_GCCI_REQUESTS_H
+#ifndef CRI_CVFS_GCCIREQUESTS_H
+#define CRI_CVFS_GCCIREQUESTS_H
 #include "types.h"
 #include <stddef.h>
 #include <dolphin/dvd.h>

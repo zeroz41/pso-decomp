@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETWORK_INFO_CODEC_H
-#define PSO_NETWORK_NETWORK_INFO_CODEC_H
+#ifndef NTINF_NETWORKINFOCODEC_H
+#define NTINF_NETWORKINFOCODEC_H
 
 #include "types.h"
 #include <stddef.h>

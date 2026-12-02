@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_SJRINGBUFFER_H
-#define PSO_AUDIO_SJRINGBUFFER_H
+#ifndef CRI_SJ_SJRINGBUFFER_H
+#define CRI_SJ_SJRINGBUFFER_H
 #include "types.h"
 
 struct SjRingBuffer;

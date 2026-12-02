@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJADRAWUTIL_H
-#define PSO_RENDER_GINJADRAWUTIL_H
+#ifndef GINJA_GINJADRAWUTIL_H
+#define GINJA_GINJADRAWUTIL_H
 
 #include "types.h"
 struct Vec;

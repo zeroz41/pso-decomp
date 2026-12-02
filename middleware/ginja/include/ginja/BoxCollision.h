@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_BOXCOLLISION_H
-#define PSO_MATH_BOXCOLLISION_H
+#ifndef GINJA_BOXCOLLISION_H
+#define GINJA_BOXCOLLISION_H
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_RENDERSBSSGLOBALS_H
-#define PSO_RENDER_RENDERSBSSGLOBALS_H
+#ifndef GINJA_RENDERSBSSGLOBALS_H
+#define GINJA_RENDERSBSSGLOBALS_H
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>

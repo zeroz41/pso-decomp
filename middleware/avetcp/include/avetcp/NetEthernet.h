@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETETHERNET_H
-#define PSO_NETWORK_NETETHERNET_H
+#ifndef AVETCP_NETETHERNET_H
+#define AVETCP_NETETHERNET_H
 /* The Ethernet layer (ethernet_state, PppFraming.c): its drivers, one link per driver (registered
  * with the dispatcher by init_net_sockets), the EtherTypes bound on the links and the received-frame buffers.
  * init_net_func_table sets the counts and the arrays. */

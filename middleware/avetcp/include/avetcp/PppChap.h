@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_PPPCHAP_H
-#define PSO_NETWORK_PPPCHAP_H
+#ifndef AVETCP_PPPCHAP_H
+#define AVETCP_PPPCHAP_H
 
 #include "types.h"
 #include <avetcp/NetStackTypes.h>

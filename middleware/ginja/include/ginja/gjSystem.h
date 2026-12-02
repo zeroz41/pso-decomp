@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GJSYSTEM_H
-#define PSO_RENDER_GJSYSTEM_H
+#ifndef GINJA_GJSYSTEM_H
+#define GINJA_GJSYSTEM_H
 
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>

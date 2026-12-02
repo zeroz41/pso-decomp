@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETIPV6ROUTE_H
-#define PSO_NETWORK_NETIPV6ROUTE_H
+#ifndef AVETCP_NETIPV6ROUTE_H
+#define AVETCP_NETIPV6ROUTE_H
 
 #include "types.h"
 #include <avetcp/IPv6Send.h>

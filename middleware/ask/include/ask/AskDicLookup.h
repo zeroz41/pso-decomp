@@ -1,5 +1,5 @@
-#ifndef ASK_DIC_LOOKUP_H
-#define ASK_DIC_LOOKUP_H
+#ifndef ASK_ASKDICLOOKUP_H
+#define ASK_ASKDICLOOKUP_H
 
 #include "types.h"
 

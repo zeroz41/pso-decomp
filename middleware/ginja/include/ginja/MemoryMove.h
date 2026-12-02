@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_MEMORYMOVE_H
-#define PSO_SYSTEM_MEMORYMOVE_H
+#ifndef GINJA_MEMORYMOVE_H
+#define GINJA_MEMORYMOVE_H
 
 #include "types.h"
 

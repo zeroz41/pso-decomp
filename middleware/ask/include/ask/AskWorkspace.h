@@ -1,5 +1,5 @@
-#ifndef ASK_WORKSPACE_H
-#define ASK_WORKSPACE_H
+#ifndef ASK_ASKWORKSPACE_H
+#define ASK_ASKWORKSPACE_H
 
 #include "types.h"
 #include <ask/AskRecords.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXSTREAMLOCK_H
-#define PSO_AUDIO_ADXSTREAMLOCK_H
+#ifndef CRI_ADX_ADXSTREAMLOCK_H
+#define CRI_ADX_ADXSTREAMLOCK_H
 
 #include "types.h"
 

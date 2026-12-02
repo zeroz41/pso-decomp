@@ -1,5 +1,5 @@
-#ifndef ASK_TEXT_H
-#define ASK_TEXT_H
+#ifndef ASK_ASKTEXT_H
+#define ASK_ASKTEXT_H
 
 #include "types.h"
 #include <stddef.h>

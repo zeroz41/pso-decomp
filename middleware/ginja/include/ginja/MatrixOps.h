@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_MATRIXOPS_H
-#define PSO_SYSTEM_MATRIXOPS_H
+#ifndef GINJA_MATRIXOPS_H
+#define GINJA_MATRIXOPS_H
 
 #include "types.h"
 #include <dolphin/mtx.h>

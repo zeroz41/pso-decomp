@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_PROJECTEDSTRIPDRAW_H
-#define PSO_RENDER_PROJECTEDSTRIPDRAW_H
+#ifndef GINJA_PROJECTEDSTRIPDRAW_H
+#define GINJA_PROJECTEDSTRIPDRAW_H
 
 #include "types.h"
 // The chunk-model renderer that follows this TU (text_803E2F28) is still reached through this header by its callers.

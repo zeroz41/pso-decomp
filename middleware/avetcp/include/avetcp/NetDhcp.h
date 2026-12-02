@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NET_DHCP_H
-#define PSO_NETWORK_NET_DHCP_H
+#ifndef AVETCP_NETDHCP_H
+#define AVETCP_NETDHCP_H
 #include "types.h"
 #include <stddef.h>
 

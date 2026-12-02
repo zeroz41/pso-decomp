@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_MODEMSESSION_H
-#define PSO_NETWORK_MODEMSESSION_H
+#ifndef AVETCP_MODEMSESSION_H
+#define AVETCP_MODEMSESSION_H
 
 #include "types.h"
 #include <stddef.h>

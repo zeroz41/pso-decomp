@@ -1,6 +1,6 @@
 /* Records shared by the network stack's session, buffer and socket files. */
-#ifndef PSO_NETWORK_NETSTACKTYPES_H
-#define PSO_NETWORK_NETSTACKTYPES_H
+#ifndef AVETCP_NETSTACKTYPES_H
+#define AVETCP_NETSTACKTYPES_H
 #include "types.h"
 #include <stddef.h>
 #include <avetcp/NetworkRuntime.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJATEXTUREINPUT_H
-#define PSO_RENDER_GINJATEXTUREINPUT_H
+#ifndef GINJA_GINJATEXTUREINPUT_H
+#define GINJA_GINJATEXTUREINPUT_H
 
 #include <ginja/GinjaMaterialState.h>
 #include <stddef.h>

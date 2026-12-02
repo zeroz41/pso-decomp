@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETPPPOE_H
-#define PSO_NETWORK_NETPPPOE_H
+#ifndef AVETCP_NETPPPOE_H
+#define AVETCP_NETPPPOE_H
 
 #include "types.h"
 

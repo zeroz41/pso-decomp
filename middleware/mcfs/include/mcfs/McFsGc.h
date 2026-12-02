@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_SAVE_MCFSGC_H
-#define PSO_SYSTEM_SAVE_MCFSGC_H
+#ifndef MCFS_MCFSGC_H
+#define MCFS_MCFSGC_H
 
 #include "types.h"
 

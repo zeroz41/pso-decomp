@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJAMODEL_H
-#define PSO_RENDER_GINJAMODEL_H
+#ifndef GINJA_GINJAMODEL_H
+#define GINJA_GINJAMODEL_H
 #ifndef TYPES_H
 #include "types.h"
 #endif

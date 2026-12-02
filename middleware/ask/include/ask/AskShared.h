@@ -1,5 +1,5 @@
-#ifndef ASK_SHARED_H
-#define ASK_SHARED_H
+#ifndef ASK_ASKSHARED_H
+#define ASK_ASKSHARED_H
 
 // Record types and data shared by the ASK dictionary units (AskDicFile, AskNameCache, AskDicLookup).
 

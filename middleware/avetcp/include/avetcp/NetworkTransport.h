@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETWORKTRANSPORT_H
-#define PSO_NETWORK_NETWORKTRANSPORT_H
+#ifndef AVETCP_NETWORKTRANSPORT_H
+#define AVETCP_NETWORKTRANSPORT_H
 #include "types.h"
 
 /* The network stack's transport (NetworkTransport.c, C): the modem/PPPoE send path with its ring buffer and queue

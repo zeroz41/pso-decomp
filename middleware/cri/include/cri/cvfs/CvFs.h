@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_CVFS_H
-#define PSO_SYSTEM_CVFS_H
+#ifndef CRI_CVFS_CVFS_H
+#define CRI_CVFS_CVFS_H
 
 #include "types.h"
 #include <cri/cvfs/CvFsStreamHandle.h>

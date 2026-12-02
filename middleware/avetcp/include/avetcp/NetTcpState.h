@@ -1,6 +1,6 @@
 /* The TCP layer's state and control blocks (NetTcp.c). */
-#ifndef PSO_NETWORK_NETTCPSTATE_H
-#define PSO_NETWORK_NETTCPSTATE_H
+#ifndef AVETCP_NETTCPSTATE_H
+#define AVETCP_NETTCPSTATE_H
 #include "types.h"
 #include <avetcp/TcpSendQueue.h>
 #include <avetcp/IPv6Send.h>

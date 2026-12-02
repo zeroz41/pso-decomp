@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_MODELDRAWCONTEXT_H
-#define PSO_RENDER_MODELDRAWCONTEXT_H
+#ifndef GINJA_MODELDRAWCONTEXT_H
+#define GINJA_MODELDRAWCONTEXT_H
 
 #include "types.h"
 #include <ginja/NinjaTypes.h>

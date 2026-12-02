@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_REFCOUNTEDWORKBUFFER_H
-#define PSO_SYSTEM_REFCOUNTEDWORKBUFFER_H
+#ifndef CRI_REFCOUNTEDWORKBUFFER_H
+#define CRI_REFCOUNTEDWORKBUFFER_H
 
 #include "types.h"
 #include <cri/sj/SjRingBuffer.h>

@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_NETWORK_DISPATCH_H
-#define PSO_NETWORK_NETWORK_DISPATCH_H
+#ifndef AVETCP_NETWORKDISPATCH_H
+#define AVETCP_NETWORKDISPATCH_H
 
 #include "types.h"
 #include <avetcp/NetworkRuntime.h>

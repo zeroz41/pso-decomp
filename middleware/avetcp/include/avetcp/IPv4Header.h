@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_IPV4HEADER_H
-#define PSO_NETWORK_IPV4HEADER_H
+#ifndef AVETCP_IPV4HEADER_H
+#define AVETCP_IPV4HEADER_H
 
 #include "types.h"
 

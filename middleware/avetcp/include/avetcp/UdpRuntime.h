@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_UDP_RUNTIME_H
-#define PSO_NETWORK_UDP_RUNTIME_H
+#ifndef AVETCP_UDPRUNTIME_H
+#define AVETCP_UDPRUNTIME_H
 
 #include "types.h"
 #include <stddef.h>

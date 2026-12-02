@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_MATRIXVECTOR_H
-#define PSO_MATH_MATRIXVECTOR_H
+#ifndef GINJA_MATRIXVECTOR_H
+#define GINJA_MATRIXVECTOR_H
 
 #include "types.h"
 #include <dolphin/mtx.h>

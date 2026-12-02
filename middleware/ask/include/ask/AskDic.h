@@ -1,5 +1,5 @@
-#ifndef ASK_DIC_H
-#define ASK_DIC_H
+#ifndef ASK_ASKDIC_H
+#define ASK_ASKDIC_H
 
 #include "types.h"
 

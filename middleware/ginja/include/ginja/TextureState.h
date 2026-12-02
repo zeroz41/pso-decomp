@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_TEXTURESTATE_H
-#define PSO_RENDER_TEXTURESTATE_H
+#ifndef GINJA_TEXTURESTATE_H
+#define GINJA_TEXTURESTATE_H
 
 #include "types.h"
 

@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXSTREAMFILE_H
-#define PSO_AUDIO_ADXSTREAMFILE_H
+#ifndef CRI_ADX_ADXSTREAMFILE_H
+#define CRI_ADX_ADXSTREAMFILE_H
 
 #include "types.h"
 #include <cri/sj/SjRingBuffer.h>

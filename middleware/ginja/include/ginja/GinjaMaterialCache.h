@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJAMATERIALCACHE_H
-#define PSO_RENDER_GINJAMATERIALCACHE_H
+#ifndef GINJA_GINJAMATERIALCACHE_H
+#define GINJA_GINJAMATERIALCACHE_H
 
 #include "types.h"
 #include <dolphin/gx/GXStruct.h>

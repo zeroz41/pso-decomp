@@ -1,5 +1,5 @@
-#ifndef PSO_SYSTEM_SIPOLLING_H
-#define PSO_SYSTEM_SIPOLLING_H
+#ifndef KEYBOARD_SIPOLLING_H
+#define KEYBOARD_SIPOLLING_H
 
 #include "types.h"
 #include <dolphin/os/OSInterrupt.h>

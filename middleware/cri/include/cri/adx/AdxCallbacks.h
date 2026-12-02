@@ -1,5 +1,5 @@
-#ifndef PSO_AUDIO_ADXCALLBACKS_H
-#define PSO_AUDIO_ADXCALLBACKS_H
+#ifndef CRI_ADX_ADXCALLBACKS_H
+#define CRI_ADX_ADXCALLBACKS_H
 
 #include "types.h"
 

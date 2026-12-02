@@ -1,5 +1,5 @@
-#ifndef PSO_NETWORK_SOCKET_EVENTS_H
-#define PSO_NETWORK_SOCKET_EVENTS_H
+#ifndef AVETCP_SOCKETEVENTS_H
+#define AVETCP_SOCKETEVENTS_H
 
 #include "types.h"
 

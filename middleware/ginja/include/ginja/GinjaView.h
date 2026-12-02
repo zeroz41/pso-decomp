@@ -1,5 +1,5 @@
-#ifndef PSO_RENDER_GINJAVIEW_H
-#define PSO_RENDER_GINJAVIEW_H
+#ifndef GINJA_GINJAVIEW_H
+#define GINJA_GINJAVIEW_H
 
 #include "types.h"
 #include <ginja/gjSystem.h>

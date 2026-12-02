@@ -1,5 +1,5 @@
-#ifndef PSO_MATH_MATRIXREFLECT_H
-#define PSO_MATH_MATRIXREFLECT_H
+#ifndef GINJA_MATRIXREFLECT_H
+#define GINJA_MATRIXREFLECT_H
 
 #include "types.h"
 #include <dolphin/mtx.h>
