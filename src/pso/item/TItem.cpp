@@ -327,10 +327,10 @@ void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
             item->interactor = NO_ENTITY_ID;
             if (item->get_item_type() == 4) {
                 item->handle_pickup(floor, player);
-                item->send_field_state(floor, player);
+                item->play_pickup_effect(floor, player);
             } else if (player->can_pickup_item_by_id(item) == 1) {
                 item->handle_pickup(floor, player);
-                item->send_field_state(floor, player);
+                item->play_pickup_effect(floor, player);
             }
         } else {
             FloorItem *entry = find_item_condition(floor, cmd->item_id);
@@ -362,7 +362,7 @@ void TItem::handle_pickup(s16 floor, TObjPlayer *player) {
     }
 }
 
-void TItem::send_field_state(s16 floor, TObjPlayer *player) {
+void TItem::play_pickup_effect(s16 floor, TObjPlayer *player) {
     if (floor == get_current_floor()) {
         spawn_particle_effect(&position, 155);
         player->play_sound_if_on_floor(0x52802);

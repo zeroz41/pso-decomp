@@ -158,7 +158,7 @@ struct TItem : public TObjCollidable {
     s32 copy_to_item_data(TItemData *data);
     s32 export_inventory_entry(TPlyInventoryItem *dest);
     void snap_to_ground();
-    void send_field_state(s16 floor, TObjPlayer *player);
+    void play_pickup_effect(s16 floor, TObjPlayer *player);
     void handle_pickup(s16 floor, TObjPlayer *player);
     void update_timer();
     void place_on_ground(s16 floor, f32 *pos, s32 quiet);
