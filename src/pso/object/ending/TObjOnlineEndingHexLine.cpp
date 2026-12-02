@@ -201,9 +201,6 @@ void TObjOnlineEndingHexMove::update_line_params() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
-
 s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPoint *ending_hex_point) {
     NJS_POINT2 p;
     f32 s;
@@ -226,8 +223,8 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     c = cos_table_lookup(hex_line_params.angle);
     sc = hex_line_params.scale;
     NJS_POINT2 q = p;
-    p.x = c * q.x - s * q.y;
-    p.y = s * q.x + c * q.y;
+    p.x = __fmsubs(c, q.x, s * q.y);
+    p.y = __fmadds(s, q.x, c * q.y);
     p.x = p.x * sc;
     p.y = p.y * sc;
     p.x = p.x + ctr.x;
@@ -235,7 +232,6 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     copy_vec2(out, &p);
     return 1;
 }
-#pragma pop
 
 void handle_6x92(u8 *packet) {
     G_SetEndingHexLineParam_6x92 *cmd;
@@ -320,7 +316,6 @@ void TObjOnlineEndingHexLine::run_task() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_loop_invariants off
 void TObjOnlineEndingHexLine::render() {
     NJS_POINT2 q1;
@@ -341,13 +336,13 @@ void TObjOnlineEndingHexLine::render() {
         if (i == 0) {
             calc_rotated_hex_point(&q0, &points[0]);
             calc_rotated_hex_point(pq1, &points[1]);
-            pts[0].x = progress * (q0.x - q1.x) + q1.x;
-            pts[0].y = progress * (q0.y - q1.y) + q1.y;
+            pts[0].x = __fmadds(progress, q0.x - q1.x, q1.x);
+            pts[0].y = __fmadds(progress, q0.y - q1.y, q1.y);
         } else if (i == last) {
             calc_rotated_hex_point(&p0, &points[last - 1]);
             calc_rotated_hex_point(pp1, &points[last]);
-            pts[last].x = progress * (p0.x - p1.x) + p1.x;
-            pts[last].y = progress * (p0.y - p1.y) + p1.y;
+            pts[last].x = __fmadds(progress, p0.x - p1.x, p1.x);
+            pts[last].y = __fmadds(progress, p0.y - p1.y, p1.y);
         } else {
             calc_rotated_hex_point(&pts[i], &points[i]);
         }

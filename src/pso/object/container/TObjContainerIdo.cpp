@@ -52,8 +52,6 @@ CollisionBody container_ido_collision_parts[] = { { { 0.0f, 0.0f, 0.0f }, 20.0f,
 const char *obj_container_ido_class_name = "TObjContainerIdo";
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
     Vec p;
     f32 out[2];
@@ -61,24 +59,24 @@ s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
     if (xyz_distance_squared(&position, &camera_ctrl_instance->pos) < radius * radius) {
         return 1;
     }
-    if (p.z + radius / 2.0f > 0.0f) {
+    if (__fmadds(radius, 0.5f, p.z) > 0.0f) {
         return 0;
     }
     if (p.z < -far_depth) {
         return 0;
     }
     if (p.x < 0.0f) {
-        p.x = camera_right.x * radius + position.x;
-        p.y = camera_right.y * radius + position.y;
-        p.z = camera_right.z * radius + position.z;
+        p.x = __fmadds(camera_right.x, radius, position.x);
+        p.y = __fmadds(camera_right.y, radius, position.y);
+        p.z = __fmadds(camera_right.z, radius, position.z);
         project_world_to_screen(0, &p, out);
         if (out[0] < 0.0f) {
             return 0;
         }
     } else {
-        p.x = position.x - camera_right.x * radius;
-        p.y = position.y - camera_right.y * radius;
-        p.z = position.z - camera_right.z * radius;
+        p.x = __fnmsubs(camera_right.x, radius, position.x);
+        p.y = __fnmsubs(camera_right.y, radius, position.y);
+        p.z = __fnmsubs(camera_right.z, radius, position.z);
         project_world_to_screen(0, &p, out);
         if (out[0] > 640.0f) {
             return 0;
@@ -86,7 +84,6 @@ s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
     }
     return 1;
 }
-#pragma pop
 
 BmlResource *container_ido_model_archive;
 NJS_TEXLIST *container_ido_textures;
@@ -126,8 +123,6 @@ void TObjContainerIdo::render() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjContainerIdo::run_task() {
     f32 prev;
     u32 old;
@@ -198,10 +193,10 @@ void TObjContainerIdo::run_task() {
             Vec out;
             a.x = 10.0f;
             a.y = 2.0f;
-            a.z = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) - 15.0f;
+            a.z = __fmsubs(30.0f, (1.0f / 32768.0f) * (f32)rand(), 15.0f);
             b.x = -10.0f;
             b.y = 2.0f;
-            b.z = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) - 15.0f;
+            b.z = __fmsubs(30.0f, (1.0f / 32768.0f) * (f32)rand(), 15.0f);
             push_matrix_from(&identity_matrix);
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
@@ -215,7 +210,6 @@ void TObjContainerIdo::run_task() {
     }
     fade.update();
 }
-#pragma pop
 
 void *TObjContainerIdo::create(ObjectSetData *set) {
     return new TObjContainerIdo(tl_05, set);

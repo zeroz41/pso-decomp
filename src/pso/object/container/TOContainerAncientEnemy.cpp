@@ -191,8 +191,6 @@ void load_ancient_container_resources(void) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void free_ancient_container_resources(void) {
     extern BmlResource *ancient_container_resource_bundle;
     s32 i;
@@ -215,8 +213,6 @@ void free_ancient_container_resources(void) {
         ancient_container_resource_bundle = NULL;
     }
 }
-
-#pragma pop
 
 TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     mode = 0;

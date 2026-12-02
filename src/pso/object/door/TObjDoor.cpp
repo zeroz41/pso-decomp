@@ -65,8 +65,6 @@ NJS_TEXLIST *TObjDoor::resource_param;
 BmlResource *door_resource_handle;
 s32 door_masterkey_on;
 
-#pragma push
-#pragma fp_contract on
 void *TObjDoorJung::create(ObjectSetData *set_data) {
     return new TObjDoorJung(tl_05, set_data);
 }
@@ -240,15 +238,15 @@ void TObjDoor::update_locked_pulse() {
     this->accentFrame += 2.0f;
     if (this->accentFrame > motion_table[1]->nbFrame - 1) this->accentFrame = 0.0f;
     this->phase += 768;
-    this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
+    this->glow = __fmadds(0.2f, sin_table_lookup(this->phase), 0.4f);
 }
 
+#pragma fp_contract on
 void TObjDoor::update_anim() {
     this->phase += 768;
     this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
 }
-
-#pragma pop
+#pragma fp_contract reset
 
 void TObjDoor::draw_closed_glow() {
     this->frame += 1.5f;

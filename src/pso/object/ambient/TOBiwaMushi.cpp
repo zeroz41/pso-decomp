@@ -112,7 +112,6 @@ void *TOMekaFish01::create(ObjectSetData *set_data) {
     return new TOMekaFish01(set_data);
 }
 
-#pragma fp_contract on
 TOBiwaMushi::TOBiwaMushi(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
@@ -124,13 +123,12 @@ TOBiwaMushi::TOBiwaMushi(ObjectSetData *set_data) {
     view_range = 500.0f;
     model_radius = static_cast<SceneModel *>(model->model)->center[0];
     object_state = 0;
-    bob_rate = 0.1f * (f32)set_params[0] + 1.0f;
+    bob_rate = __fmadds(0.1f, (f32)set_params[0], 1.0f);
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
     bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    bob_height = 0.1f * (f32)set_params[1] + 1.0f;
+    bob_height = __fmadds(0.1f, (f32)set_params[1], 1.0f);
     bob_offset = bob_height * sin_table_lookup(bob_angle);
 }
-#pragma fp_contract reset
 
 TOBiwaMushi::~TOBiwaMushi() {}
 

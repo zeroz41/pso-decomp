@@ -145,8 +145,6 @@ f32 TContainerAncient01R::receive_weapon_special_attack(TObjChara *, CollisionBo
     return ancient01_zero[0];
 }
 
-#pragma push
-#pragma fp_contract on
 TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
     m_name = container_ancient01_name;
     this->apply_object_set_data(set_data);
@@ -162,13 +160,12 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
-    center.y = (f32) ((container_ancient01_collision_body_parts.offset.y / 2.0f) + center.y);
+    center.y = (f32) __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
     this->mode = 0;
     this->init_state_vectors();
 }
 
-#pragma pop
 TContainerAncient01::~TContainerAncient01() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -323,8 +320,6 @@ void TContainerAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
         this->opened = 1;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TContainerAncient01::init_state_vectors() {
     this->wait_limit = (f32) (300.0f + (this->scale.x - ancient01_one[0]));
     this->active_limit = (f32) (210.0f + (this->scale.y - ancient01_one[0]));
@@ -333,7 +328,7 @@ void TContainerAncient01::init_state_vectors() {
     VecCopy(&this->lower_effect_position, &this->position);
     this->lower_effect_position.y = (f32) (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
-    this->upper_effect_position.y = (f32) ((1.25f * container_ancient01_collision_body_parts.offset.y) + this->upper_effect_position.y);
+    this->upper_effect_position.y = (f32) __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
     this->open_scale.x = (f32) ancient01_one[0];
     this->open_scale.y = (f32) ancient01_one[0];
@@ -364,7 +359,6 @@ void TContainerAncient01::update_wait_for_player() {
         this->frame_timer = -1.0f;
     }
 }
-#pragma pop
 void TContainerAncient01::update_spawning() {
   advance_animation();
   if (((u32)this->frame_timer % 15) == 0)
@@ -446,8 +440,6 @@ void TContainerAncient01::attack_nearby_players(f32 range) {
 void TContainerAncient01::spawn_effect(const Vec *position, s32 effect_id) {
     spawn_particle_effect(position, effect_id);
 }
-#pragma push
-#pragma fp_contract on
 TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
     m_name = container_ancient01_r_name;
     apply_object_set_data(set_data);
@@ -463,12 +455,11 @@ TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_d
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
-    center.y = container_ancient01_collision_body_parts.offset.y / 2.0f + center.y;
+    center.y = __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
     mode = 0;
     init_positions();
 }
-#pragma pop
 TContainerAncient01R::~TContainerAncient01R() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -604,8 +595,6 @@ void TContainerAncient01R::apply_saved_state(QuestObjectEntry *state, s32 live) 
         this->opened = 1;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TContainerAncient01R::init_positions() {
     this->wait_limit = (f32) (300.0f + (this->scale.x - ancient01_one[0]));
     this->active_limit = (f32) (210.0f + (this->scale.y - ancient01_one[0]));
@@ -614,7 +603,7 @@ void TContainerAncient01R::init_positions() {
     VecCopy(&this->lower_effect_position, &this->position);
     this->lower_effect_position.y = (f32) (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
-    this->upper_effect_position.y = (f32) ((1.25f * container_ancient01_collision_body_parts.offset.y) + this->upper_effect_position.y);
+    this->upper_effect_position.y = (f32) __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
     this->open_scale.x = (f32) ancient01_one[0];
     this->open_scale.y = (f32) ancient01_one[0];
@@ -625,7 +614,6 @@ void TContainerAncient01R::init_positions() {
     }
     this->hit_count = 0;
 }
-#pragma pop
 void TContainerAncient01R::check_open_trigger() {
     s32 hit;
     u16 i;

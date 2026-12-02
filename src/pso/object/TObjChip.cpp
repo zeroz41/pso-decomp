@@ -181,7 +181,6 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
     }
     return 1;
 }
-#pragma fp_contract on
 void TObjChip::tick_chips() {
     s32 active;
     TObjChipPiece *c;
@@ -202,7 +201,7 @@ void TObjChip::tick_chips() {
             active++;
         }
         c->velocity.x = __fmadds(-c->velocity.x, params.drag, c->velocity.x);
-        c->velocity.y = c->velocity.y + (0.1f * -c->velocity.y - params.gravity);
+        c->velocity.y = c->velocity.y + __fmsubs(0.1f, -c->velocity.y, params.gravity);
         c->velocity.z = __fmadds(-c->velocity.z, params.drag, c->velocity.z);
         c->pos.x += c->velocity.x;
         c->pos.y += c->velocity.y;
@@ -224,7 +223,6 @@ void TObjChip::tick_chips() {
         alive = 0;
     }
 }
-#pragma fp_contract reset
 void TObjChip::render_chips() {
     set_texture_list(params.textures);
     if (params.flags & 0x10) {
