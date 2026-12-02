@@ -59,6 +59,9 @@ It must end in `PASS`. It runs these checks, which you can also run one at a tim
 - `python tools/fused_marks.py` checks that every fused multiply-add (`fmadds` and the rest) in the built objects is
   written in its source, as an intrinsic or a `FUSED_` macro, so every compiler rounds it once. See the
   `fp_contract` row below.
+- `python tools/shared_inlines.py` checks that an `inline` defined in a .cpp or helper header, whose weak copy
+  another unit calls, is written `SHARED_INLINE` (`include/types.h`). CodeWarrior still places it after `__sinit`.
+  Other compilers emit an inline only where they need it, so without the macro that unit's call has no definition.
 
 When `link_units.py` reports a problem, run `python tools/link_units.py scan`. It writes every reason for each unit
 to `config/GPOE8P/psov3/linked_units_blocked.json`:

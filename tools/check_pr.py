@@ -16,7 +16,9 @@ It runs, in order:
      `sym_sync.py --write`.
   5. fused_marks.py: every fused multiply-add in the built objects is written in its
      source, as an intrinsic or a FUSED_ macro (include/fused.h).
-  6. link_units.py scan: lists units that now match completely but are not linked
+  6. shared_inlines.py: an inline whose weak copy another unit calls is written
+     SHARED_INLINE (include/types.h), so other compilers emit it too.
+  7. link_units.py scan: lists units that now match completely but are not linked
      yet. That is not a failure; link them with `link_units.py scan --write`.
 
 With --json PATH it also writes the result of each check and the report delta to PATH,
@@ -74,7 +76,8 @@ def main() -> int:
             print(f"FAIL: {reason}")
             write_json(args.json, [check("build", False, "\n".join(lines[-15:]), reason),
                                    check("report_delta", None), check("link_units", None),
-                                   check("sym_sync", None), check("fused_marks", None)], None)
+                                   check("sym_sync", None), check("fused_marks", None),
+                                   check("shared_inlines", None)], None)
             return 1
         checks.append(check("build", True, "\n".join(l for l in lines if l.endswith(": OK"))))
 
@@ -115,6 +118,13 @@ def main() -> int:
     if not ok:
         failed.append(f"fused_marks.py: {reason}")
     checks.append(check("fused_marks", ok, out, "" if ok else reason))
+
+    ok, out = run("shared_inlines.py", [python, "tools/shared_inlines.py"])
+    print(out.rstrip())
+    reason = "another unit calls an inline's weak copy; spell that inline SHARED_INLINE (include/types.h)"
+    if not ok:
+        failed.append(f"shared_inlines.py: {reason}")
+    checks.append(check("shared_inlines", ok, out, "" if ok else reason))
 
     _, out = run("link_units.py scan", [python, "tools/link_units.py", "scan"])
     print(out.rstrip())
