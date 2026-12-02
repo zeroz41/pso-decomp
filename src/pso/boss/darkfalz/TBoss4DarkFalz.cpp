@@ -431,7 +431,6 @@ s32 TBoss4DarkFalz::is_timer_expired() {
     return 0;
 }
 
-#pragma fp_contract on
 void TBoss4DarkFalz::spawn_zako_rings() {
     TBoss4ZakoSetData p;
     f32 r;
@@ -459,8 +458,8 @@ void TBoss4DarkFalz::spawn_zako_rings() {
                 return;
             }
             VecCopy(&p.entry.position, &dark_falz_zako_ring_origin_vec);
-            p.entry.position.x += r * sin_table_lookup(ang);
-            p.entry.position.z += r * cos_table_lookup(ang);
+            p.entry.position.x = __fmadds(r, sin_table_lookup(ang), p.entry.position.x);
+            p.entry.position.z = __fmadds(r, cos_table_lookup(ang), p.entry.position.z);
             TBoss4Zako::create(&p);
             ang += step;
         }
@@ -571,7 +570,6 @@ void TBoss4DarkFalz::refresh_player_equipment() {
     }
 }
 
-#pragma fp_contract on
 void TBoss4DarkFalz::place_players_on_ring() {
     Vec base = dark_falz_player_ring_center;
     s32 rate;
@@ -584,8 +582,8 @@ void TBoss4DarkFalz::place_players_on_ring() {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && p->get_area() == AREA_DARK_FALZ) {
             Vec v = base;
-            v.x += 250.0f * sin_table_lookup(ang);
-            v.z += 250.0f * cos_table_lookup(ang);
+            v.x = __fmadds(250.0f, sin_table_lookup(ang), v.x);
+            v.z = __fmadds(250.0f, cos_table_lookup(ang), v.z);
             p->set_position_from(&v);
             p->save_previous_position();
             p->get_rotation()->y = ang + ANGLE_DEGREES(180);
@@ -598,7 +596,6 @@ void TBoss4DarkFalz::place_players_on_ring() {
     }
 }
 
-#pragma fp_contract on
 void TBoss4DarkFalz::place_players_for_demo() {
     Vec base = dark_falz_player_ring_center_origin;
     s32 rate;
@@ -611,8 +608,8 @@ void TBoss4DarkFalz::place_players_for_demo() {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && p->get_area() == AREA_DARK_FALZ) {
             Vec v = base;
-            v.x += 12.5f * sin_table_lookup(ang);
-            v.z += 12.5f * cos_table_lookup(ang);
+            v.x = __fmadds(12.5f, sin_table_lookup(ang), v.x);
+            v.z = __fmadds(12.5f, cos_table_lookup(ang), v.z);
             p->set_position_from(&v);
             p->save_previous_position();
             p->get_rotation()->y = ANGLE_DEGREES(180);
@@ -650,7 +647,6 @@ void TBoss4DarkFalz::freeze_all_players() {
 }
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 void TBoss4DarkFalz::update_roar_sound_timer() {
     s32 state;
     s32 timer;
@@ -669,22 +665,18 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
             }
             {
                 f32 r = (1.0f / 32768.0f) * (f32) rand();
-                this->roar_timer = (s32) ((300.0f * r) + 300.0f);
+                this->roar_timer = (s32) __fmadds(300.0f, r, 300.0f);
             }
         }
     }
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 
-#pragma pop
 
 // back to the unit's -inline off defaults after TObjDFHorming's inline pragmas
 #pragma dont_inline on
 #pragma auto_inline off
-#pragma fp_contract off
 
 
 void TBoss4DarkFalz::render() {  }

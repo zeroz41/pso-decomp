@@ -376,8 +376,6 @@ s32 TBoss4Type2::pick_random_angle() {
     return (s32)(49152.0f * random_ratio()) + ANGLE_DEGREES(45) + angle;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Type2::update_orbit_position() {
     f32 radius;
     f32 height;
@@ -387,15 +385,14 @@ void TBoss4Type2::update_orbit_position() {
     height = -50.0f;
     if (beam_ratio > 0.0f) {
         f32 w = ::compute_wave_offset(beam_ratio);
-        radius = 30.0f * w + 300.0f;
-        height = -45.0f * w + -50.0f;
+        radius = __fmadds(30.0f, w, 300.0f);
+        height = __fmadds(-45.0f, w, -50.0f);
     }
     position.x = radius * sin_table_lookup(angle);
     position.y = height;
     position.z = -radius * cos_table_lookup(angle);
     rotation.y = -angle;
 }
-#pragma pop
 
 void TBoss4Type2::change_action(s32 next_action) {
     s32 i;
@@ -462,14 +459,11 @@ f32 TBoss4Type2::compute_wave_offset(f32 t) {
     return 0.5f * (1.0f - cos_table_lookup((s32) (32768.0f * t)));
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Type2::calc_grid_target_position() {
-    grid_target.x = 29.375f * (0.5f + (f32)grid_x) - 235.0f;
+    grid_target.x = __fmsubs(29.375f, 0.5f + (f32)grid_x, 235.0f);
     grid_target.y = 0.0f;
-    grid_target.z = 29.375f * (0.5f + (f32)grid_z) - 235.0f;
+    grid_target.z = __fmsubs(29.375f, 0.5f + (f32)grid_z, 235.0f);
 }
-#pragma pop
 
 void TBoss4Type2::set_grid_pos(Vec *pos) {
     grid_x = (s32)((235.0f + pos->x) / 29.375f);
@@ -782,7 +776,6 @@ void TBoss4Type2::beam_enter() {
 
 void TBoss4Type2::beam_idle() {  }
 
-#pragma push
 #pragma fp_contract on
 void TBoss4Type2::beam_update() {
     s32 idx = action - 6;
@@ -862,7 +855,7 @@ void TBoss4Type2::beam_update() {
         change_action(stop_action);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss4Type2::tenchu_enter() {
     beam_ratio = 0.0f;
@@ -1082,11 +1075,9 @@ void TBoss4Zanzo::run_task() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Zanzo::render() {
     f32 from = params.fade_start;
-    f32 value = (((f32)age / (f32)params.lifetime) * (params.fade_end - from)) + from;
+    f32 value = __fmadds((f32)age / (f32)params.lifetime, params.fade_end - from, from);
     if (!(value <= 0.01f)) {
         push_matrix();
         set_motion_packed_rotation();
@@ -1100,7 +1091,6 @@ void TBoss4Zanzo::render() {
         pop_matrix();
     }
 }
-#pragma pop
 
 Vec *TObjBase::get_position_ptr() { return &this->position; }
 

@@ -323,8 +323,6 @@ void TBoss4Type3::run_death_reaction() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Type3::run_task() {
     Vec v[2];
     Type3Handler fn;
@@ -359,7 +357,7 @@ void TBoss4Type3::run_task() {
     }
     update_radar_markers();
     update_scale_sound();
-    collision->defense = fade * (f32)(radius_shown - radius_hidden) + (f32)radius_hidden;
+    collision->defense = __fmadds(fade, (f32)(radius_shown - radius_hidden), (f32)radius_hidden);
     handle_damage_taken();
     if (state != 2) {
         copy_positions_to_parts();
@@ -414,7 +412,6 @@ void TBoss4Type3::run_task() {
     }
     hp_ratio = (f32)hp / (f32)referenceHp;
 }
-#pragma pop
 
 void TBoss4Type3::render() { draw(); }
 
@@ -704,8 +701,6 @@ void TBoss4Type3::apply_packed_state(u32 packed) {
     set_action_from_table(action);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Type3::interp_position_between_nodes() {
     Vec pts[2];
     s32 ids[2];
@@ -731,8 +726,8 @@ void TBoss4Type3::interp_position_between_nodes() {
             p = &pts[i];
             VecCopy(p, &boss4_type3_default_position);
             id <<= 12;
-            p->x += -100.0f * sin_table_lookup(id);
-            p->z += 100.0f * cos_table_lookup(id);
+            p->x = __fmadds(-100.0f, sin_table_lookup(id), p->x);
+            p->z = __fmadds(100.0f, cos_table_lookup(id), p->z);
             break;
         }
     }
@@ -743,7 +738,6 @@ void TBoss4Type3::interp_position_between_nodes() {
     position.z *= move_ratio;
     vec3_add_to(&position, &pts[0]);
 }
-#pragma pop
 
 s32 TBoss4Type3::choose_attack_heading_sector() {
     Vec v;
@@ -1235,8 +1229,8 @@ void TBoss4Type3::advance_dark_magic() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_loop_invariants off
+#pragma fp_contract on
 void TBoss4Type3::update_dark_magic() {
     TObjPlayer *player;
     Vec *target;
@@ -1270,6 +1264,7 @@ void TBoss4Type3::update_dark_magic() {
         set_action_from_table(1);
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 void TBoss4Type3::enter_capture() {

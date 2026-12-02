@@ -67,6 +67,7 @@ void TOBoss4::free_instance() {
     }
 }
 
+#pragma fp_contract on
 TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
     s32 i;
     m_name = class_name;
@@ -105,6 +106,7 @@ TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     flight_timer = 0;
 }
+#pragma fp_contract reset
 
 TOBoss4Bird::~TOBoss4Bird() {
     if (offsets != NULL) {
@@ -238,7 +240,7 @@ TOBoss4Rock::TOBoss4Rock(ObjectSetData *set_data) {
         positions[i].y = 0.0f;
         positions[i].z = spread * ((1.0f / 32768.0f) * (f32)rand());
         base = 0.5f * scale.y;
-        speeds[i] = base * ((1.0f / 32768.0f) * (f32)rand()) + base;
+        speeds[i] = __fmadds(base, (1.0f / 32768.0f) * (f32)rand(), base);
         rotations[i].x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
         rotations[i].y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
         rotations[i].z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -310,7 +312,7 @@ void TOBoss4Rock::run_task() {
             positions[i].y = 0.0f;
             positions[i].z = spread * ((1.0f / 32768.0f) * (f32)rand());
             base = 0.5f * scale.y;
-            speeds[i] = base * ((1.0f / 32768.0f) * (f32)rand()) + base;
+            speeds[i] = __fmadds(base, (1.0f / 32768.0f) * (f32)rand(), base);
             rotations[i].x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             rotations[i].y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             rotations[i].z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));

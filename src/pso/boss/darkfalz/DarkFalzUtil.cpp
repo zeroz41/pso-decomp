@@ -74,14 +74,11 @@ u32 drain_player_hp(u16 client, u32 damage) {
     return drained;
 }
 
-#pragma push
-#pragma fp_contract on
 f32 ease_out_pow6(f32 t) {
     f32 rest;
     rest = 1.0f - t;
-    return -((rest * (rest * (rest * (rest * (rest * rest))))) - 1.0f);
+    return __fnmsubs(rest, rest * (rest * (rest * (rest * rest))), 1.0f);
 }
-#pragma pop
 
 f32 compute_wave_offset(f32 wave) {
     return 0.5f * (1.0f - cos_table_lookup((s32) (boss4_half_turn_scale * wave)));

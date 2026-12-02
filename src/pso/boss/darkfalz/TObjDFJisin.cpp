@@ -89,7 +89,6 @@ Mtx34 df_captured_matrix_pair[2];
 
 
 // Written last to first: the unit is generated deferred (see configure.py).
-#pragma fp_contract on
 
 #pragma push
 #pragma opt_common_subs off
@@ -396,8 +395,6 @@ TObjDFTenchuFuru::~TObjDFTenchuFuru() {
     if (effect != NULL) TParticleCtrl::release(effect);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjDFTenchuFuru::run_task() {
     pos.y += -60.0f;
     if (effect != NULL) {
@@ -407,7 +404,6 @@ void TObjDFTenchuFuru::run_task() {
         queue_destruction();
     }
 }
-#pragma pop
 
 TObjDFRecover *TObjDFRecover::create(TObject *parent, u16 id, const Vec *position) {
     return new TObjDFRecover(parent, id, position);
@@ -426,8 +422,6 @@ TObjDFRecover::~TObjDFRecover() {
     if (effect != 0) TParticleCtrl::release(effect);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjDFRecover::run_task() {
     Vec position;
     s32 current_phase;
@@ -482,7 +476,6 @@ void TObjDFRecover::run_task() {
         break;
     }
 }
-#pragma pop
 
 TObjDFRecBall *TObjDFRecBall::create(TObject *parent, const Vec *position, const Vec *target) {
     return new TObjDFRecBall(parent, position, target);
@@ -508,8 +501,6 @@ TObjDFRecBall::~TObjDFRecBall() {
     if (model != nullptr) TParticleCtrl::release(model);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjDFRecBall::run_task() {
     Vec d;
 
@@ -535,16 +526,15 @@ void TObjDFRecBall::run_task() {
         vel.y = 0.0f;
         vel.z = 0.0f;
     }
-    vel.x = speed * (0.9f * vel.x + 0.100000024f * d.x);
-    vel.y = speed * (0.9f * vel.y + 0.100000024f * d.y);
-    vel.z = speed * (0.9f * vel.z + 0.100000024f * d.z);
+    vel.x = speed * __fmadds(0.9f, vel.x, 0.100000024f * d.x);
+    vel.y = speed * __fmadds(0.9f, vel.y, 0.100000024f * d.y);
+    vel.z = speed * __fmadds(0.9f, vel.z, 0.100000024f * d.z);
     vec3_add_to(&pos, &vel);
     ((TParticleCtrl *)model)->set_position(&pos);
     if (xyz_distance(&pos, &target) <= speed) {
         queue_destruction();
     }
 }
-#pragma pop
 
 TObjDFBeamCursor *TObjDFBeamCursor::create(TObject *parent, const Vec *position) {
     return new TObjDFBeamCursor(parent, position);
@@ -579,8 +569,6 @@ TObjDFJisin::TObjDFJisin(TObject *parent, s32 angle) : TObject(parent) {
 
 TObjDFJisin::~TObjDFJisin() {}
 
-#pragma push
-#pragma fp_contract on
 void TObjDFJisin::run_task() {
     Vec v;
     s32 ang;
@@ -593,8 +581,8 @@ void TObjDFJisin::run_task() {
     v.y = 0.0f;
     max = 255.0f;
     for (ang = 0; ang < ANGLE_DEGREES(360); ang += step) {
-        v.x = radius * sin_table_lookup(ang) + center.x;
-        v.z = radius * cos_table_lookup(ang) + center.z;
+        v.x = __fmadds(radius, sin_table_lookup(ang), center.x);
+        v.z = __fmadds(radius, cos_table_lookup(ang), center.z);
         if (!(vector_length(&v) > max)) {
             spawn_particle_f3(&v);
             damage_players_near_point(&v);
@@ -607,7 +595,6 @@ void TObjDFJisin::run_task() {
     }
     radius += 25.0f;
 }
-#pragma pop
 
 void TObjDFJisin::spawn_particle_f3(const Vec *point) {
     Vec position;
@@ -645,7 +632,6 @@ TObjDFHorming *TBoss4Type3::create_horming(TObject *parent, const Vec *position,
     return new TObjDFHorming(parent, position, target_id);
 }
 
-#pragma push
 #pragma fp_contract on
 TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id) : TObjChara(parent) {
     f32 scale;
@@ -685,7 +671,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     }
     state = 0;
 }
-#pragma pop
+#pragma fp_contract reset
 
 TObjDFHorming::~TObjDFHorming() {
     s32 i;
@@ -777,6 +763,7 @@ void TObjDFHorming::approach_target_height() {
     }
 }
 
+#pragma fp_contract on
 void TObjDFHorming::steer_homing_direction() {
     Vec d;
     f32 k;
@@ -800,6 +787,7 @@ void TObjDFHorming::steer_homing_direction() {
         state = 2;
     }
 }
+#pragma fp_contract reset
 
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
@@ -858,6 +846,7 @@ void TObjDFYutai::run_task() {
 
 #pragma dont_inline off
 #pragma inline_depth(1)
+#pragma fp_contract on
 void TObjDFYutai::render() {
     Vec v;
     TObjPlayer *p;
@@ -878,3 +867,4 @@ void TObjDFYutai::render() {
     TObjPlayer::draw_player_model_by_id(player_id, w);
     pop_matrix();
 }
+#pragma fp_contract reset

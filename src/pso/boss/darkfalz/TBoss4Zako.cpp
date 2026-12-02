@@ -72,7 +72,6 @@ TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
     return new TBoss4Zako(new TObjControl(tl_04), set_data);
 }
 
-#pragma push
 #pragma fp_contract on
 TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy(parent) {
     m_name = TBoss4Zako::name;
@@ -122,7 +121,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     }
     state = 0;
 }
-#pragma pop
+#pragma fp_contract reset
 
 TBoss4Zako::~TBoss4Zako() {
     free_collision_body_parts(this);
@@ -139,8 +138,6 @@ void TBoss4Zako::run_death_reaction() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Zako::run_task() {
     void (TBoss4Zako::*fn)();
 
@@ -166,7 +163,7 @@ void TBoss4Zako::run_task() {
     if (fn) {
         (this->*fn)();
         if (state == 1 || state == 2) {
-            position.y = 0.099999994f * sin_table_lookup(bob_angle) + position.y;
+            position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
         if (emitter != NULL) {
@@ -189,7 +186,7 @@ void TBoss4Zako::run_task() {
             spin_ratio = (f32)(480 - surface_timer) / 30.0f;
         }
         if (is_hunting() && spin_ratio > 0.0f) {
-            rotation.y = 4369.0f * spin_ratio + rotation.y;
+            rotation.y = __fmadds(4369.0f, spin_ratio, rotation.y);
         }
         apply_contact_damage();
         update_prev_position();
@@ -208,7 +205,6 @@ void TBoss4Zako::run_task() {
         frame_count++;
     }
 }
-#pragma pop
 
 void TBoss4Zako::render() {}
 
@@ -271,7 +267,6 @@ void TBoss4Zako::update_move_to_target_state() {
 #pragma pop
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss4Zako::update_surround_player_state() {
     TObjPlayer *pl;
@@ -284,8 +279,8 @@ void TBoss4Zako::update_surround_player_state() {
     }
     Vec t = pl->position;
     ang = entity_id << 13;
-    t.x = 8.0f * sin_table_lookup(ang) + t.x;
-    t.z = 8.0f * cos_table_lookup(ang) + t.z;
+    t.x = __fmadds(8.0f, sin_table_lookup(ang), t.x);
+    t.z = __fmadds(8.0f, cos_table_lookup(ang), t.z);
     if (position.x < t.x) {
         velocity.x += 0.029166667f;
     } else {
@@ -365,7 +360,6 @@ TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
     return new TBoss4Uro(new TObjControl(tl_04), set_data);
 }
 
-#pragma push
 #pragma fp_contract on
 TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
     m_name = TBoss4Uro::name;
@@ -387,7 +381,7 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     state = 4;
     collision->flags |= 1;
 }
-#pragma pop
+#pragma fp_contract reset
 
 TBoss4Uro::~TBoss4Uro() {}
 
@@ -399,8 +393,6 @@ void TBoss4Uro::run_death_reaction() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 // Keeps it at least 100 units from Dark Falz on the xz plane.
 void TBoss4Uro::clamp_min_player_distance() {
     Vec target;
@@ -427,13 +419,10 @@ void TBoss4Uro::clamp_min_player_distance() {
         d.x = 1.0f;
         d.z = 0.0f;
     }
-    position.x = 100.0f * d.x + target.x;
-    position.z = 100.0f * d.z + target.z;
+    position.x = __fmadds(100.0f, d.x, target.x);
+    position.z = __fmadds(100.0f, d.z, target.z);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Uro::run_task() {
     if (state != 3 && owner->get_phase() != 6) {
         owner->count_minion_lost();
@@ -451,7 +440,7 @@ void TBoss4Uro::run_task() {
     if (fn) {
         (this->*fn)();
         if (state == 2) {
-            position.y = 0.099999994f * sin_table_lookup(bob_angle) + position.y;
+            position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
         Vec v = position;
@@ -475,7 +464,6 @@ void TBoss4Uro::run_task() {
         frame_count++;
     }
 }
-#pragma pop
 
 // Where around its target player each TBoss4Bishi aims (entity_id & 3).
 TBoss4BishiSpawnOffset TBoss4Bishi_spawn_offsets[4] = {
@@ -489,8 +477,6 @@ void TBoss4Uro::vt4() {
     vec3_add_to(&position, &velocity);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Uro::update_target_position() {
     s32 angle;
     TBoss4Type1 *instance;
@@ -506,16 +492,14 @@ void TBoss4Uro::update_target_position() {
                 angle = 65536.0f * random_ratio();
                 VecCopy(&orbit_center, instance->get_position_ptr());
                 orbit_center.y = 0.0f;
-                orbit_center.x = 110.0f * sin_table_lookup(angle) + orbit_center.x;
-                orbit_center.z = 110.0f * cos_table_lookup(angle) + orbit_center.z;
+                orbit_center.x = __fmadds(110.0f, sin_table_lookup(angle), orbit_center.x);
+                orbit_center.z = __fmadds(110.0f, cos_table_lookup(angle), orbit_center.z);
             }
         }
     }
 }
-#pragma pop
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss4Uro::update_orbit_velocity() {
     f32 tx;
@@ -529,8 +513,8 @@ void TBoss4Uro::update_orbit_velocity() {
         }
     }
     ang = entity_id << 13;
-    tx = 16.0f * sin_table_lookup(ang) + orbit_center.x;
-    tz = 16.0f * cos_table_lookup(ang) + orbit_center.z;
+    tx = __fmadds(16.0f, sin_table_lookup(ang), orbit_center.x);
+    tz = __fmadds(16.0f, cos_table_lookup(ang), orbit_center.z);
     velocity.y = 0.0f;
     if (position.x < tx) {
         velocity.x += 0.051041663f;
@@ -630,8 +614,6 @@ void TBoss4Bishi::enter_state_3() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4Bishi::run_task() {
     if (state != 3 && owner->get_phase() != 8) {
         enter_state_3();
@@ -648,7 +630,7 @@ void TBoss4Bishi::run_task() {
     if (fn) {
         (this->*fn)();
         if (state == 2) {
-            position.y = 0.099999994f * sin_table_lookup(bob_angle) + position.y;
+            position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
         Vec v = position;
@@ -672,7 +654,6 @@ void TBoss4Bishi::run_task() {
         frame_count++;
     }
 }
-#pragma pop
 
 void TBoss4Bishi::update_rise_state() {
     VecCopy(&prev_position, &position);

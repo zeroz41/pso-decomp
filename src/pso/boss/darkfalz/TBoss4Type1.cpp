@@ -199,8 +199,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     out++;
     for (ang = 0, j = 0; j < 8; j++, ang += ANGLE_DEGREES(45))
     {
-      out->x = players[k]->position.x + ring * sin_table_lookup(ang);
-      out->z = players[k]->position.z + ring * cos_table_lookup(ang);
+      out->x = __fmadds(ring, sin_table_lookup(ang), players[k]->position.x);
+      out->z = __fmadds(ring, cos_table_lookup(ang), players[k]->position.z);
       out++;
       total++;
     }
@@ -210,8 +210,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
   tries = 0;
   while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array)))
   {
-    w.x = 460.0f * (((1.0f / 32768.0f) * ((f32) rand())) - 0.5f);
-    w.z = 460.0f * (((1.0f / 32768.0f) * ((f32) rand())) - 0.5f);
+    w.x = 460.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
+    w.z = 460.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
     w.y = 0.0f;
     if (((w.x * w.x) + (w.z * w.z)) >= 52900.0f)
     {
@@ -666,6 +666,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
     }
 }
 
+#pragma fp_contract on
 void TBoss4Type1::update_collision_bodies() {
     CollisionBody *body;
     s32 i;
@@ -684,6 +685,7 @@ void TBoss4Type1::update_collision_bodies() {
         VecCopy(&body->offset, &v);
     }
 }
+#pragma fp_contract reset
 
 void TBoss4Type1::send_state_to_target(s32 next_state) {
     if (owner != 0) {
@@ -738,9 +740,9 @@ void TBoss4Type1::calc_scale_slot_indices(s32 *next_slot, s32 *next_turn) {
 }
 
 void TBoss4Type1::calc_target_position() {
-    grid_target.x = 29.375f * (0.5f + (f32)grid_x) - 235.0f;
+    grid_target.x = __fmsubs(29.375f, 0.5f + (f32)grid_x, 235.0f);
     grid_target.y = 0.0f;
-    grid_target.z = 29.375f * (0.5f + (f32)grid_z) - 235.0f;
+    grid_target.z = __fmsubs(29.375f, 0.5f + (f32)grid_z, 235.0f);
 }
 
 void TBoss4Type1::set_map_position(Vec *pos) {
@@ -898,6 +900,7 @@ void TBoss4Type1::update_effect_positions() {
     play_persistent_sound(0x4003BC0E, this, &position, 64, 2);
 }
 
+#pragma fp_contract on
 void TBoss4Type1::update_follow_camera_offsets() {
     TBoss4Type1XZ pts[7];
     Vec in;
@@ -956,6 +959,7 @@ void TBoss4Type1::update_follow_camera_offsets() {
         request_follow_camera_offsets(&a, &b, cn);
     }
 }
+#pragma fp_contract reset
 
 void TBoss4Type1::init_appear_state() { state_timer = 75; }
 

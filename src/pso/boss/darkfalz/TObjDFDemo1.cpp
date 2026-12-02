@@ -104,8 +104,6 @@ TObjDFDemo1::~TObjDFDemo1() {
     restore_player_cameras();
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjDFDemo1::run_task() {
     DFDemo1Emitter *e;
     s32 i;
@@ -121,8 +119,8 @@ void TObjDFDemo1::run_task() {
                 f32 s = sin_table_lookup(-angle);
                 f32 c = cos_table_lookup(-angle);
                 Vec p;
-                p.x = c * e->offset.x + s * e->offset.z;
-                p.z = -s * e->offset.x + c * e->offset.z;
+                p.x = __fmadds(c, e->offset.x, s * e->offset.z);
+                p.z = __fmadds(-s, e->offset.x, c * e->offset.z);
                 p.y = e->offset.y;
                 vec3_add_to(&p, &pos);
                 particle_emitters[i] = create_particle_emitter(&p, df_demo1_emitters[i].effect);
@@ -155,7 +153,6 @@ void TObjDFDemo1::run_task() {
         queue_destruction();
     }
 }
-#pragma pop
 
 void TObjDFDemo1::render() {
     draw_fading_model();

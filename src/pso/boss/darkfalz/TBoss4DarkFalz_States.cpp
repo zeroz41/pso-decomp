@@ -165,8 +165,6 @@ void TBoss4DarkFalz::request_action_e() {
 }
 void TBoss4DarkFalz::start_phase() { end_player_camera_pans(); refresh_player_equipment(); }
 
-#pragma push
-#pragma fp_contract on
 void TBoss4DarkFalz::update_demo_warp3() {
     TBoss4FormSetData set_data;
     f32 ratio;
@@ -186,7 +184,6 @@ void TBoss4DarkFalz::update_demo_warp3() {
         change_state(13);
     }
 }
-#pragma pop
 
 void TBoss4DarkFalz::enter_demo_warp3() { state_timer = 126; dark_falz_form_index = 2; place_players_on_ring(); push_players_out_of_zone(2); }
 
@@ -259,7 +256,6 @@ extern Vec dark_falz_demo1_position;
 
 void TBoss4DarkFalz::update_leader_die_type2() {  }
 
-#pragma fp_contract on
 void TBoss4DarkFalz::enter_demo2_phase() {
     u16 arr[4];
     Vec v;
@@ -271,8 +267,8 @@ void TBoss4DarkFalz::enter_demo2_phase() {
         VecCopy(&v, VecCopy(&cinematic_position, &TBoss4DarkFalz::type2_instance->position));
         v.y = 0.0f;
         normalize_vector(&v);
-        cinematic_position.x -= 75.0f * v.x;
-        cinematic_position.z -= 75.0f * v.z;
+        cinematic_position.x = __fnmsubs(75.0f, v.x, cinematic_position.x);
+        cinematic_position.z = __fnmsubs(75.0f, v.z, cinematic_position.z);
         cinematic_position.y = 0.0f;
         cinematic_angle = TBoss4DarkFalz::type2_instance->rotation.y;
     } else {
