@@ -58,7 +58,7 @@ TAdDrawLineTask::TAdDrawLineTask(TObject *parent, const DrawLineRecord *record, 
     line.end.w = draw_line_minus_one / line.end.w;
     f32 dx = line.end.x - line.start.x;
     f32 dy = line.end.y - line.start.y;
-    f32 length = newton_sqrtf(dx * dx + dy * dy);
+    f32 length = newton_sqrtf(__fmadds(dx, dx, dy * dy));
     duration = length / line.speed;
     step_x = dx / duration;
     step_y = dy / duration;

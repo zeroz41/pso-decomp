@@ -23,10 +23,6 @@ void TAdGameStartBackGC::render_background_status() {
 
 void TAdGameStartBackGC::render() { if (TMainTask::get_render_pass() != 1) { set_additive_blend(); render_background_status(); set_default_alpha_blend(); } }
 
-#pragma push
-#pragma fp_contract on
-
-#pragma push
 #pragma fp_contract on
 void TAdGameStartBackGC::run_task() {
     f32 center;
@@ -54,7 +50,7 @@ void TAdGameStartBackGC::run_task() {
     center = m_center_y;
     m_quad.y1 = (m_scale_y * (m_rest.y1 - center)) + center;
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdGameStartBackGC::~TAdGameStartBackGC() {}
 TAdGameStartBackGC::TAdGameStartBackGC(TObject *parent) : TObject(parent) {
@@ -70,11 +66,10 @@ TAdGameStartBackGC::TAdGameStartBackGC(TObject *parent) : TObject(parent) {
     m_rest.y0 = m_origin.y;
     m_rest.x1 = 512.0f + m_origin.x;
     m_rest.y1 = 128.0f + m_origin.y;
-    m_center_x = (0.5f * (m_rest.x1 - m_rest.x0)) + m_rest.x0;
-    m_center_y = (0.5f * (m_rest.y1 - m_rest.y0)) + m_rest.y0;
+    m_center_x = __fmadds(0.5f, m_rest.x1 - m_rest.x0, m_rest.x0);
+    m_center_y = __fmadds(0.5f, m_rest.y1 - m_rest.y0, m_rest.y0);
     m_quad.u0 = 0.0f;
     m_quad.v0 = 0.25f;
     m_quad.u1 = 1.0f;
     m_quad.v1 = 0.5f;
 }
-#pragma pop

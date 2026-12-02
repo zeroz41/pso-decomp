@@ -135,7 +135,6 @@ void TAdChrSelSlotGC::run_task() {
 
 TAdChrSelSlotGC::~TAdChrSelSlotGC() {}
 
-#pragma push
 #pragma fp_contract on
 TAdChrSelSlotGC::TAdChrSelSlotGC(TObject*object) : TObject((object)) {
     u32 i;
@@ -165,8 +164,7 @@ TAdChrSelSlotGC::TAdChrSelSlotGC(TObject*object) : TObject((object)) {
         quads[k + 2].v1 = (24.0f * (k + 1) + 64.0f) / 256.0f;
     }
 }
-
-#pragma pop
+#pragma fp_contract reset
 
 void free_chr_sel_slot_texture() {
     if (chr_sel_slot_texlist_current != NULL) {

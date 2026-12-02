@@ -1,5 +1,3 @@
-#pragma push
-
 #include "types.h"
 #include "pso/render/ColorCopy.h"
 #include "pso/render/Draw2D.h"
@@ -28,7 +26,6 @@ extern "C" {
 void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest, ChrMoveEffectParamsWords *source);
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdChrMoveEffectGC::draw_entries() {
     NJS_POINT2 pos[4];
@@ -64,9 +61,7 @@ void TAdChrMoveEffectGC::draw_entries() {
         }
     }
 }
-#pragma pop
-
-#pragma pop
+#pragma fp_contract reset
 
 #pragma push
 
@@ -125,7 +120,6 @@ void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest,
 }
 #pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TAdChrMoveEffectGC::run_task() {
     s32 i;
@@ -179,7 +173,7 @@ void TAdChrMoveEffectGC::run_task() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdChrMoveEffectGC::~TAdChrMoveEffectGC() {
     if (chr_move_effect_instance != NULL) {

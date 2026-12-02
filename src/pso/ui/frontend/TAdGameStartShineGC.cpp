@@ -38,7 +38,6 @@ void TAdGameStartShineGC::render() {
         set_color_blending_mode(1, 6);
     }
 }
-#pragma push
 #pragma fp_contract on
 void TAdGameStartShineGC::run_task() {
     f32 center;
@@ -66,10 +65,8 @@ void TAdGameStartShineGC::run_task() {
         m_quad.y1 = (f32) ((m_scale_y * (m_rest_y1 - center)) + center);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 TAdGameStartShineGC::~TAdGameStartShineGC() {}
 TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
     m_name = TAdGameStartShineGC_class_name;
@@ -84,11 +81,10 @@ TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
     m_quad.v0 = 0.0f;
     m_quad.u1 = 1.0f;
     m_quad.v1 = 0.25f;
-    m_center_x = 0.5f * (m_rest_x1 - m_rest_x0) + m_rest_x0;
-    m_center_y = 0.5f * (m_rest_y1 - m_rest_y0) + m_rest_y0;
+    m_center_x = __fmadds(0.5f, m_rest_x1 - m_rest_x0, m_rest_x0);
+    m_center_y = __fmadds(0.5f, m_rest_y1 - m_rest_y0, m_rest_y0);
     m_alpha = 0xFF;
     m_frame = -1;
     m_visible = 0;
     multiplay_texlist = get_multiplay_texture_list();
 }
-#pragma pop

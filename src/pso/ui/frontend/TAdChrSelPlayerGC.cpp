@@ -69,9 +69,9 @@ void TAdChrSelPlayerGC::init_selection_model(s32 window_offset_index) {
 TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4] = { NULL };
 
 #pragma push
-#pragma fp_contract on
 #pragma pool_data off
 
+#pragma fp_contract on
 void TAdChrSelPlayerGC::place_model_for_mode(s32) {
     spin_model = 0;
     switch (layout_mode) {
@@ -124,6 +124,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
     }
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 void TAdChrSelPlayerGC::set_index_and_close_status(s32 index) {

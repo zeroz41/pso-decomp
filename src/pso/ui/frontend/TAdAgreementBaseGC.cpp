@@ -32,7 +32,6 @@ void TAdAgreementBaseGC::check_main_task_state() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdAgreementBaseGC::draw_agreement_text(void *window, void *frame_context) {
     NJS_POINT2 pos[2];
@@ -44,7 +43,7 @@ void TAdAgreementBaseGC::draw_agreement_text(void *window, void *frame_context) 
         draw_menu_text_scaled(pos[i].x, pos[i].y, 0.8f, get_localized_text_entry(27, i), -1);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdAgreementBaseGC::on_cancel() { state = 4; }
 

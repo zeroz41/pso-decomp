@@ -14,11 +14,9 @@
 __declspec(section ".rodata") extern const char TAdGameStartSubGC_class_name_string[] = "TAdGameStartSubGC";
 extern const char *game_start_sub_class_name[2];
 
-#pragma push
-#pragma fp_contract on
-
 NJS_TEXLIST *game_start_player_instance;
 
+#pragma fp_contract on
 void TAdGameStartSubGC::draw_background() {
     begin_screen_draw(1);
     set_texture_list(game_start_player_instance);
@@ -26,10 +24,9 @@ void TAdGameStartSubGC::draw_background() {
     draw_textured_quad_at_depth(&m_quad.x0, 0.01f * (f32)m_cell + 0.8f);
     end_screen_draw();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdGameStartSubGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_background(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
-#pragma push
 #pragma fp_contract on
 void TAdGameStartSubGC::run_task() {
     f32 center;
@@ -61,11 +58,10 @@ void TAdGameStartSubGC::run_task() {
     center = m_center_y;
     m_quad.y1 = (f32) ((m_scale_y * (m_rest.y1 - center)) + center);
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 TAdGameStartSubGC::~TAdGameStartSubGC() {}
+#pragma fp_contract on
 TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *layout) : TObject(parent) {
     s32 color;
     m_name = game_start_sub_class_name[0];
@@ -89,6 +85,6 @@ TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *lay
     m_quad.u1 = (64.0f * (m_cell + 1) - 1.0f) / 512.0f;
     m_quad.v1 = 0.25f;
 }
-#pragma pop
+#pragma fp_contract reset
 
 const char *game_start_sub_class_name[2] = {TAdGameStartSubGC_class_name_string, 0};

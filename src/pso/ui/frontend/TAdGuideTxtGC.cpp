@@ -29,7 +29,6 @@ void TAdGuideTxtGC::set_line(s32 index, const char *line) {
 #pragma readonly_strings on
 const char *TAdGuideTxtGC::class_name = "TAdGuideTxtGC";
 
-#pragma push
 #pragma fp_contract on
 void TAdGuideTxtGC::run_task() {
     u32 i;
@@ -44,7 +43,7 @@ void TAdGuideTxtGC::run_task() {
         position[i].y = 20.0f * (f32)i + 370.0f;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdGuideTxtGC::~TAdGuideTxtGC() {
 

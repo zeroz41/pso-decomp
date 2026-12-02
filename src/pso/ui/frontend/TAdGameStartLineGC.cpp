@@ -12,7 +12,6 @@ const char *TAdGameStartLineGC::name = "TAdGameStartLineGC";
 
 NJS_TEXLIST *TAdGameStartLineGC::texture_list;
 
-#pragma push
 #pragma fp_contract on
 void TAdGameStartLineGC::draw_lines() {
     begin_screen_draw(1);
@@ -23,11 +22,10 @@ void TAdGameStartLineGC::draw_lines() {
     }
     end_screen_draw();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdGameStartLineGC::render() { if (TMainTask::get_render_pass() != 1) { set_additive_blend(); draw_lines(); set_default_alpha_blend(); } }
 
-#pragma push
 #pragma fp_contract on
 void TAdGameStartLineGC::run_task() {
     s32 i;
@@ -57,10 +55,8 @@ void TAdGameStartLineGC::run_task() {
         m_quads[i].y1 = m_scale_y * (m_rest[i].y1 - m_centers[i].y) + m_centers[i].y;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 TAdGameStartLineGC::~TAdGameStartLineGC() {}
 TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
     TAdGameStartLineGC *self = this;
@@ -92,8 +88,8 @@ TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
     self->m_rest[3].x1 = self->m_right_x - 640.0f;
     self->m_rest[3].y1 = self->m_right_y - 128.0f;
     for (i = 0; i < ARRAY_COUNT(self->m_centers); i++) {
-        self->m_centers[i].x = 0.5f * (self->m_rest[i].x1 - self->m_rest[i].x0) + self->m_rest[i].x0;
-        self->m_centers[i].y = 0.5f * (self->m_rest[i].y1 - self->m_rest[i].y0) + self->m_rest[i].y0;
+        self->m_centers[i].x = __fmadds(0.5f, self->m_rest[i].x1 - self->m_rest[i].x0, self->m_rest[i].x0);
+        self->m_centers[i].y = __fmadds(0.5f, self->m_rest[i].y1 - self->m_rest[i].y0, self->m_rest[i].y0);
     }
     for (i = 0; i < 2; i++) {
         self->m_quads[i * 2].u0 = 0.0f;
@@ -106,4 +102,3 @@ TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
         self->m_quads[i * 2 + 1].v1 = 0.75f;
     }
 }
-#pragma pop
