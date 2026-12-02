@@ -32,7 +32,6 @@ TOMineIcon02::~TOMineIcon02() {
     free_collision_body_parts(this);
 }
 
-#pragma push
 #pragma fp_contract on
 TOMineIcon02::TOMineIcon02(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon02_name;
@@ -61,7 +60,7 @@ TOMineIcon02::TOMineIcon02(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     }
     attack.kind = set_params[1];
     detect_radius = 0.5f * scale.x + 30.0f;
-    trigger_radius = 0.5f * scale.y + 60.0f;
+    trigger_radius = __fmadds(0.5f, scale.y, 60.0f);
     update_state();
     target_id = NO_ENTITY_ID;
     actorFlags |= 0x60000000;
@@ -69,4 +68,4 @@ TOMineIcon02::TOMineIcon02(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     refresh_collision_body_centers();
     register_object_by_id();
 }
-#pragma pop
+#pragma fp_contract reset

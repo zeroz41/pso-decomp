@@ -143,7 +143,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
     texlist = trap_ancient02_shared_resource->models->texlist;
     mode = 0;
     phase = 0;
-    range = 0.5f * scale.x + 30.0f;
+    range = __fmadds(0.5f, scale.x, 30.0f);
     dist = range;
     reset = 30.0f + (f32)set_params[0];
     if (reset < 0) {
@@ -489,6 +489,7 @@ void TOTrapAncient02::run_demo() {}
 
 void TOTrapAncient02::draw_debug_home_marker() {}
 
+#pragma fp_contract on
 TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : TOTrapAncient02(parent, set_data) {
     m_name = trap_ancient02_r_name;
     apply_object_set_data(set_data);
@@ -520,6 +521,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
         particle_tev = 0;
     }
 }
+#pragma fp_contract reset
 
 TOTrapAncient02R::~TOTrapAncient02R() {}
 
@@ -569,6 +571,7 @@ void TOTrapAncient02R::find_target_player() {
     }
 }
 
+#pragma fp_contract on
 void TOTrapAncient02R::update_springing() {
     f32 d;
     s32 ang;
@@ -679,6 +682,7 @@ void TOTrapAncient02R::update_springing() {
         break;
     }
 }
+#pragma fp_contract reset
 
 void TOTrapAncient02R::update_holding() {
     set_indexed_flags(0, 1);
@@ -716,6 +720,7 @@ void TOTrapAncient02R::update_holding() {
     }
 }
 
+#pragma fp_contract on
 void TOTrapAncient02R::calc_trap_count() {
     tech_level = scale.z + (2.0f * (f32)game_difficulty_selection + 1.0f);
     if (tech_level < 0) {
@@ -728,6 +733,7 @@ void TOTrapAncient02R::calc_trap_count() {
         tech_level = 14;
     }
 }
+#pragma fp_contract reset
 
 void TOTrapAncient02R::run_demo() {}
 

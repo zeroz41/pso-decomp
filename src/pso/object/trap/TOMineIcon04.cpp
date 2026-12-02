@@ -21,7 +21,6 @@
 const char *mine_icon04_name = "TOMineIcon04";
 
 // -inline deferred: functions are written last-to-first.
-#pragma push
 #pragma fp_contract on
 TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon04_name;
@@ -50,7 +49,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     }
     attack.kind = set_params[1];
     detect_radius = 0.5f * scale.x + 60.0f;
-    trigger_radius = 0.5f * scale.y + 120.0f;
+    trigger_radius = __fmadds(0.5f, scale.y, 120.0f);
     update_state();
     target_id = NO_ENTITY_ID;
     actorFlags |= 0x60000000;
@@ -58,7 +57,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     refresh_collision_body_centers();
     register_object_by_id();
 }
-#pragma pop
+#pragma fp_contract reset
 
 TOMineIcon04::~TOMineIcon04() {
     unregister_object_by_id();

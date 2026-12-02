@@ -144,8 +144,6 @@ void TObjPathObj::render() {
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPathObj::sample_clamped_path_position(NJS_OBJECT *node, NJS_MOTION *motion, Vec *pos, f32 frame) {
     s32 ang[3];
     f32 scl[3];
@@ -163,10 +161,6 @@ s32 TObjPathObj::sample_clamped_path_position(NJS_OBJECT *node, NJS_MOTION *moti
     sample_motion_node_transform(node, &pos->x, ang, scl, quat);
     return in_range;
 }
-#pragma pop
-
-#pragma push
-#pragma fp_contract on
 
 void TObjPathObj::draw_line_strip(NJS_OBJECT *node, NJS_MOTION *motion, f32 step) {
     Vec from;
@@ -186,10 +180,7 @@ void TObjPathObj::draw_line_strip(NJS_OBJECT *node, NJS_MOTION *motion, f32 step
         pop_matrix();
     } while (more != 0);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 TObjSeabedDolphin::TObjSeabedDolphin(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
   s32 clamped_profile;
   s32 raw_profile;
@@ -335,10 +326,6 @@ void TObjSeabedDolphin::load_static_resource() {
         get_bml_model(seabed_dolphin_bml_archive, 0),
         seabed_dolphin_texture_handle, &binding, 16.0f, 10.0f);
 }
-#pragma pop
-
-#pragma push
-#pragma fp_contract on
 
 void TObjSeabedDolphin::destroy_instance() {
     if (seabed_dolphin_texture_handle != NULL) {
@@ -355,10 +342,7 @@ void TObjSeabedDolphin::destroy_instance() {
 void *TObjSeabedDolphin::create(ObjectSetData *set_data) {
     return new TObjSeabedDolphin(tl_05, set_data);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 TObjJungleEbi::TObjJungleEbi(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
   s32 clamped_profile;
   s32 raw_profile;
@@ -680,18 +664,11 @@ void TObjJungleBird::destroy_instance() {
         jungle_bird_bml_resource = NULL;
     }
 }
-#pragma pop
-
-#pragma push
-#pragma fp_contract on
 
 void *TObjJungleBird::create(ObjectSetData *set_data) {
     return new TObjJungleBird(tl_05, set_data);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 TObjJungleKamome::TObjJungleKamome(TObject *parent, ObjectSetData *set_data) : TObjPathObj(parent, set_data) {
     s32 raw_profile;
     s32 clamped_profile;
@@ -706,7 +683,7 @@ TObjJungleKamome::TObjJungleKamome(TObject *parent, ObjectSetData *set_data) : T
     motion_frame = 0.0f;
     initialize_path();
     view_distance = 1000.0f;
-    cry_delay = (s32) ((30.0f * (4.0f * ((1.0f / 32768.0f) * (f32) rand()))) + 150.0f);
+    cry_delay = (s32) __fmadds(30.0f, 4.0f * ((1.0f / 32768.0f) * (f32) rand()), 150.0f);
 }
 
 TObjJungleKamome::~TObjJungleKamome() {}
@@ -733,7 +710,7 @@ void TObjJungleKamome::update() {
         translate_matrix_vec3((u8 *)m, (u8 *)&this->path_position);
         matrix_mult_vec(m, &v, &v);
         play_sound_effect(0x4BC04, &this->position, 127, 0);
-        this->cry_delay = (s32) ((30.0f * (4.0f * ((1.0f / 32768.0f) * (f32) rand()))) + 150.0f);
+        this->cry_delay = (s32) __fmadds(30.0f, 4.0f * ((1.0f / 32768.0f) * (f32) rand()), 150.0f);
     }
 }
 
@@ -870,10 +847,8 @@ TObjLobbyPigeon::TObjLobbyPigeon(TObject *parent, ObjectSetData *set_data) : TOb
     initialize_lobby_pigeon_path();
     this->view_distance = 1000.0f;
     this->random_delay =
-        (s32)(30.0f * (4.0f * ((1.0f / 32768.0f) * (f32)rand())) +
-              150.0f);
+        (s32)__fmadds(30.0f, 4.0f * ((1.0f / 32768.0f) * (f32)rand()), 150.0f);
 }
-#pragma pop
 
 TObjLobbyPigeon::~TObjLobbyPigeon() {}
 
@@ -909,7 +884,6 @@ void TObjLobbyPigeon::update_lobby_pigeon_visibility() {
   }
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjLobbyPigeon::update() {
   update_lobby_pigeon_visibility();
@@ -934,6 +908,7 @@ void TObjLobbyPigeon::update() {
               150.0f);
   }
 }
+#pragma fp_contract reset
 
 void TObjLobbyPigeon::draw() {
   if (check_demo_mode() == 1 &&
@@ -953,7 +928,6 @@ void TObjLobbyPigeon::draw() {
   draw_model_motion(this->model, this->motion, this->motion_frame);
   pop_matrix();
 }
-#pragma pop
 
 void TObjLobbyPigeon::select_lobby_pigeon_model() {
     s32 theme_param;

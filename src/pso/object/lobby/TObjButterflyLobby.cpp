@@ -97,14 +97,13 @@ void TObjButterflyLobby::update_fade() {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 
 #define FRND() ((1.0f / 32768.0f) * (f32)rand())
+#pragma fp_contract on
 void TObjButterflyLobby::run_task() {
     f32 base;
     update_fade();
-    base = 3.2f * sin_table_lookup(this->bob_phase) + this->hover_origin.y;
+    base = __fmadds(3.2f, sin_table_lookup(this->bob_phase), this->hover_origin.y);
     if (this->rising == 0) {
         this->lift = 5.0f * (base - this->position.y);
         if (this->lift < -4.0f) {
@@ -113,7 +112,7 @@ void TObjButterflyLobby::run_task() {
             this->lift = 4.0f;
         }
         this->animation_speed = 2.0f * (0.01f * this->lift) + 0.3f;
-        this->velocity.y += 0.1f * (0.027f * this->lift);
+        this->velocity.y = __fmadds(0.1f, 0.027f * this->lift, this->velocity.y);
         this->animation_frame += this->animation_speed;
         if (this->animation_frame > 5.0f) {
             this->animation_frame = 0.0f;
@@ -125,8 +124,8 @@ void TObjButterflyLobby::run_task() {
         } else if (this->lift > 4.0f) {
             this->lift = 4.0f;
         }
-        this->animation_speed = 2.0f * (0.1f * this->lift) + 0.32f;
-        this->velocity.y -= 0.5f * (0.027f * this->lift);
+        this->animation_speed = __fmadds(2.0f, 0.1f * this->lift, 0.32f);
+        this->velocity.y = __fnmsubs(0.5f, 0.027f * this->lift, this->velocity.y);
         this->velocity.y -= 0.027f;
         this->animation_frame += this->animation_speed;
         if (this->animation_frame > 5.0f) {
@@ -143,9 +142,9 @@ void TObjButterflyLobby::run_task() {
         if (this->rising == 0) {
             Vec in;
             Vec out;
-            in.x = 2.0f * (0.0015f * (2.0f * FRND() - 1.0f));
+            in.x = 2.0f * (0.0015f * __fmsubs(2.0f, FRND(), 1.0f));
             in.y = 0.0f;
-            in.z = 2.0f * (0.0015f * FRND()) + 0.05f;
+            in.z = __fmadds(2.0f, 0.0015f * FRND(), 0.05f);
             push_matrix_from(identity_matrix);
             rotate_matrix_y(0, this->rotation.y);
             rotate_vector_by_matrix(0, &in, &out);
@@ -161,16 +160,16 @@ void TObjButterflyLobby::run_task() {
         break;
     case 2:
         if (this->turn_dir == 0) {
-            this->rotation.y += 200.0f * FRND() + 200.0f;
+            this->rotation.y += __fmadds(200.0f, FRND(), 200.0f);
         } else {
-            this->rotation.y -= 200.0f * FRND() + 200.0f;
+            this->rotation.y -= __fmadds(200.0f, FRND(), 200.0f);
         }
         if (this->rising == 0) {
             Vec in;
             Vec out;
-            in.x = 2.0f * (0.025f * (2.0f * FRND() - 1.0f));
+            in.x = 2.0f * (0.025f * __fmsubs(2.0f, FRND(), 1.0f));
             in.y = 0.0f;
-            in.z = 2.0f * (0.025f * FRND()) + 0.05f;
+            in.z = __fmadds(2.0f, 0.025f * FRND(), 0.05f);
             push_matrix_from(identity_matrix);
             rotate_matrix_y(0, this->rotation.y);
             rotate_vector_by_matrix(0, &in, &out);
@@ -219,12 +218,12 @@ void TObjButterflyLobby::run_task() {
         switch (this->flight_state) {
         case 0:
             this->flight_state = 1;
-            this->state_timer = 2.0f * (20.0f * FRND()) + 20.0f;
+            this->state_timer = __fmadds(2.0f, 20.0f * FRND(), 20.0f);
             break;
         case 1:
             if (FRND() < 0.5f) {
                 this->flight_state = 2;
-                this->state_timer = 50.0f * FRND() + 50.0f;
+                this->state_timer = __fmadds(50.0f, FRND(), 50.0f);
                 if (FRND() < 0.5f) {
                     this->turn_dir = 0;
                 } else {
@@ -232,13 +231,13 @@ void TObjButterflyLobby::run_task() {
                 }
             } else {
                 this->flight_state = 0;
-                this->state_timer = 30.0f * FRND() + 30.0f;
+                this->state_timer = __fmadds(30.0f, FRND(), 30.0f);
             }
             break;
         case 2:
             if (FRND() < 0.4f) {
                 this->flight_state = 2;
-                this->state_timer = 50.0f * FRND() + 50.0f;
+                this->state_timer = __fmadds(50.0f, FRND(), 50.0f);
                 if (FRND() < 0.5f) {
                     this->turn_dir = 0;
                 } else {
@@ -246,14 +245,14 @@ void TObjButterflyLobby::run_task() {
                 }
             } else {
                 this->flight_state = 1;
-                this->state_timer = 2.0f * (30.0f * FRND()) + 30.0f;
+                this->state_timer = __fmadds(2.0f, 30.0f * FRND(), 30.0f);
             }
             break;
         }
     }
     this->bob_phase += (s32)(40.0f * FRND() + 160.0f);
 }
-#pragma pop
+#pragma fp_contract reset
 
 TObjButterflyLobby::~TObjButterflyLobby() {
 

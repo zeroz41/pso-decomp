@@ -420,8 +420,6 @@ void TObjGoGoBall::render() {
 
 
 
-#pragma push
-#pragma fp_contract on
 s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     Vec end;
     Vec dir;
@@ -442,9 +440,9 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     if (0.0f != len) {
         normalize_vector(&dir);
         VecCopy(&a, pos);
-        a.x -= 3.0f * (dir.x * len);
-        a.y -= 3.0f * (dir.y * len);
-        a.z -= 3.0f * (dir.z * len);
+        a.x = __fnmsubs(3.0f, dir.x * len, a.x);
+        a.y = __fnmsubs(3.0f, dir.y * len, a.y);
+        a.z = __fnmsubs(3.0f, dir.z * len, a.z);
     } else {
         return 0;
     }
@@ -461,9 +459,9 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     r.y = vel->y;
     r.z = vel->z;
     d = 2.0f * vec3_dot(&r, &tri->normal);
-    r.x -= d * nx;
-    r.y -= d * ny;
-    r.z -= d * nz;
+    r.x = __fnmsubs(d, nx, r.x);
+    r.y = __fnmsubs(d, ny, r.y);
+    r.z = __fnmsubs(d, nz, r.z);
     q.x = px - pos->x;
     q.z = pz - pos->z;
     q.y = 0.0f;
@@ -483,12 +481,13 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     }
     pos->x += vel->x;
     pos->z += vel->z;
-    pos->y = 0.001f * r.y + py;
+    pos->y = __fmadds(0.001f, r.y, py);
     return 1;
     }
     return 0;
 }
 
+#pragma fp_contract on
 void TObjGoGoBall::draw_shadow_on_ground() {
     CsnHit *hit;
     f32 t;
@@ -520,9 +519,8 @@ void TObjGoGoBall::draw_shadow_on_ground() {
         copy_argb(&model_material_color, &saved_model_draw_color);
     }
 }
+#pragma fp_contract reset
 
-
-#pragma pop
 
 
 void TObjGoGoBall::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, f32 alpha) {
@@ -729,8 +727,6 @@ TGoGoBallRocket::~TGoGoBallRocket() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TGoGoBallRocket::run_task() {
     s32 state;
     if (this->counter++ >= limit) {
@@ -775,14 +771,13 @@ void TGoGoBallRocket::run_task() {
             v.y += 18.0f;
             spawn_particle_effect(&v, 475);
         }
-        pos.y = 0.001f * (f32)(timer * timer) + pos.y;
+        pos.y = __fmadds(0.001f, (f32)(timer * timer), pos.y);
         if (effect != NULL) {
             ((TParticleCtrl *)effect)->set_position(&pos);
         }
     }
 }
 
-#pragma pop
 void TGoGoBallRocket::render() {
     if (((gogo_ball_bml_resource != NULL) || (lobby_gvm_texture_handles[4] != NULL)) && (gogo_ball_configuration.ball_type != 6)) {
         if (this->team0 == 1) {

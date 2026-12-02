@@ -88,7 +88,6 @@ TOLightMachine01::~TOLightMachine01() {
 
 }
 
-#pragma push
 #pragma fp_contract on
 TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     m_name = light_machine01_name;
@@ -105,5 +104,5 @@ TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     bob_offset = (f32) (bob_amplitude * sin_table_lookup(bob_angle));
     spin_angle = 0;
 }
-#pragma pop
+#pragma fp_contract reset
 

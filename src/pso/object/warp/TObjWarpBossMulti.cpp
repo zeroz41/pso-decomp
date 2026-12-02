@@ -693,8 +693,6 @@ void TObjWarpBoss::close_windows() {
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
 
-#pragma push
-#pragma fp_contract on
 TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
     s32 current_floor;
     s32 temp_r3b;
@@ -708,7 +706,6 @@ TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
     }
     return 0;
 }
-#pragma pop
 
 s32 TObjWarpBoss::are_all_players_in_range() {
     s32 ok = 1;

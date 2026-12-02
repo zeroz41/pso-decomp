@@ -69,7 +69,6 @@ f32 TObjCollidable::get_body_radius(s32 body) {
     return bodies[body].radius;
 }
 
-#pragma push
 #pragma fp_contract on
 TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOTrap(parent) {
     s32 i;
@@ -117,7 +116,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
         fades[i].activate_and_dispatch();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TOTrapAncient01::~TOTrapAncient01() {
     unregister_object_by_id();
@@ -144,7 +143,6 @@ void *TOTrapAncient01::create(ObjectSetData *set_data) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma fp_contract on
 void TOTrapAncient01::render() {
     RenderFadeState *fade;
     NJS_OBJECT *n;
@@ -168,9 +166,9 @@ void TOTrapAncient01::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         if (check_demo_mode() != 1 && scale.y <= 0.0f) {
-            v.x = 0.1f * ((1.0f / 32768.0f) * (f32)rand()) - 0.05f;
+            v.x = __fmsubs(0.1f, (1.0f / 32768.0f) * (f32)rand(), 0.05f);
             v.y = 0.0f;
-            v.z = 0.1f * ((1.0f / 32768.0f) * (f32)rand()) - 0.05f;
+            v.z = __fmsubs(0.1f, (1.0f / 32768.0f) * (f32)rand(), 0.05f);
             post_translate_matrix(&v.x);
         }
         set_texture_list(texlist);
