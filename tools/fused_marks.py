@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build/GPOE8P"
 OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
 READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
-SOURCE_ROOTS = [ROOT / "src", ROOT / "include", ROOT / "libs"]
+SOURCE_ROOTS = [ROOT / "src", ROOT / "include", ROOT / "libs", ROOT / "middleware"]
 FUSED = re.compile(r"\bf(n?m(?:add|sub))s?\.?\s")
 MARK = re.compile(r"\b__fn?m(?:add|sub)s?\s*\(|\bFUSED_\w+\s*\(")
 BY_NAME = "<by name>"
@@ -174,11 +174,13 @@ def header_inlines(src: Path) -> dict[str, int]:
 
 
 def find_unit(obj: Path) -> Path | None:
-    """The source file an object under build/GPOE8P/src was compiled from: src/X, libs/X or libs/*/src/X."""
+    """The source file an object under build/GPOE8P/src was compiled from: src/X, libs/X, libs/*/src/X or
+    middleware/*/src/X."""
     rel = obj.relative_to(BUILD / "src") if obj.is_relative_to(BUILD / "src") else Path(obj.name)
     for suffix in (".cpp", ".c"):
         name = rel.with_suffix(suffix).as_posix()
-        for path in (ROOT / "src" / name, ROOT / "libs" / name, *ROOT.glob(f"libs/*/src/{name}")):
+        for path in (ROOT / "src" / name, ROOT / "libs" / name, *ROOT.glob(f"libs/*/src/{name}"),
+                     *ROOT.glob(f"middleware/*/src/{name}")):
             if path.exists():
                 return path
     return None
