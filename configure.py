@@ -2092,9 +2092,23 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
     config.reconfig_deps = [*(config.reconfig_deps or []), Path("tools/orig_asm.py")]
 
 
+def refuse_fp_contract(config: ProjectConfig) -> None:
+    # A fused multiply-add rounds once. The source writes each one as __fmadds,
+    # __fmsubs, __fnmadds, __fnmsubs (or the double forms), so every compiler
+    # computes what the original does. -fp_contract on lets CodeWarrior fuse
+    # where the source does not say so, and no other compiler would follow.
+    for lib in config.libs or []:
+        for obj in lib["objects"]:
+            flags = [*(obj.options["cflags"] or lib.get("cflags") or []), *obj.options["extra_cflags"]]
+            if "-fp_contract on" in flags:
+                sys.exit(f"configure.py: {obj.name} is built with -fp_contract on; write its fused "
+                         "multiply-adds as __fmadds/__fmsubs/__fnmadds/__fnmsubs and drop the flag")
+
+
 # ===================================================================
 # Main Dispatch
 # ===================================================================
+refuse_fp_contract(config)
 if args.target == "psov3":
     add_orig_asm_steps(config)
     # A disc image in orig/GPOE8P/, or the disc extracted there by wit.

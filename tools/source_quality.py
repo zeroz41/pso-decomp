@@ -281,6 +281,11 @@ CATALOG: tuple[Pattern, ...] = (
     _p("inline_asm", "Inline assembly", "asm { ... }",
        r"\basm\s*\{|\b__asm__\b|\basm\s+[\w\s\*&:~<>,]+?\w+\s*\([^;{}]*\)\s*\{(?!\s*#\s*include\s*\"\"\s*\})",
        "asm"),
+    # a fused multiply-add rounds once; only the intrinsic says where, so every compiler does the same
+    _p("fp_contract", "Contracted float math", "#pragma fp_contract on",
+       r"^[ \t]*#[ \t]*pragma[ \t]+fp_contract\b", "asm", re.M,
+       fix="write each fused multiply-add as __fmadds/__fmsubs/__fnmadds/__fnmsubs (__fmadd etc. in double) "
+           "and drop the pragma; configure.py refuses -fp_contract on"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
