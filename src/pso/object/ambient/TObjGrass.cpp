@@ -118,7 +118,6 @@ const char *grass_class_name = "TObjGrass";
 const NpcAnimationBinding grass_spawn_descriptor = {NULL, grass_grass_type_param_table, 0, 1, 8};
 const Vec grass_zero_vector = {0.0f, 0.0f, 0.0f};
 const char *grass_web_class_name = "TObjGrassWeb";
-#pragma fp_contract on
 
 Vec grass_camera_vec;
 Vec grass_render_vec;

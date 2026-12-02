@@ -80,6 +80,7 @@ void TOKurage::init() {
     color.b = 1.0f;
 }
 
+#pragma fp_contract on
 void TOKurage::run_task() {
     f32 y;
     VecCopy(&prev_position, &position);
@@ -268,6 +269,7 @@ void TOKurage::run_task() {
     update_tilt();
     bob_phase += (s32)(40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 160.0f);
 }
+#pragma fp_contract reset
 
 void TOKurage::render() {
     if (update_object_view_visibility(view_range, model_radius) != 0) {

@@ -58,7 +58,6 @@ void TButterfly::render() {
 }
 
 
-#pragma push
 #pragma fp_contract on
 void TButterfly::run_task() {
     f32 target;
@@ -193,7 +192,7 @@ void TButterfly::run_task() {
     }
     this->angle = this->angle + (s32)(40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 160.0f);
 }
-#pragma pop
+#pragma fp_contract reset
 
 TButterfly::~TButterfly() {
 
