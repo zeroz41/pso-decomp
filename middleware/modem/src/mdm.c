@@ -12,9 +12,6 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 // Transmit side of the modem EXI transfer (MDMInit clears it as one block).
 typedef struct ModemSendState {
     s32 busy;
@@ -463,8 +460,6 @@ s32 modem_wait_ok_or_error(void) {
     }
 }
 
-#pragma push
-#pragma inline_depth(3)
 static inline s32 ModemRunCommand(char *command) {
     s32 result;
     modem_write_string(command);
@@ -571,7 +566,6 @@ s32 MDMInit(const char *country) {
     EXIUnlock(0);
     return 1;
 }
-#pragma pop
 
 // AT commands a caller may not send through MDMATCommand.
 char *modem_exi_ptr_table[22] = {
