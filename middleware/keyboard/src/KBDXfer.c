@@ -238,9 +238,6 @@ void update_pressed_keys(KeyboardChannelState *state) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 push_key_to_queue(KeyboardChannelState *state, u8 key) {
     if (state->count < ARRAY_COUNT(state->key_queue)) {
         state->key_queue[(state->head + state->count) & 31] = key;
@@ -307,7 +304,6 @@ void update_key_events(s32 chan) {
         }
     }
 }
-#pragma pop
 
 u8 get_keyboard_port_layout(s32 chan) {
     KeyboardChannelState *state = &keyboard_pad_state_table[chan];
@@ -333,9 +329,6 @@ void disable_channel_polling(s32 chan) {
     key_board_control_polling_channel_mask &= ~bit;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline u32 verify_keyboard_checksum(u32 *resp) {
     u32 sum;
     sum = resp[0] >> 24;
@@ -405,4 +398,3 @@ s32 poll_keyboard_port(s32 chan, u8 *out) {
     OSRestoreInterrupts(enabled);
     return ret;
 }
-#pragma pop

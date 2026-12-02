@@ -1609,8 +1609,9 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "AskAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
     }),
     # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc
-    # on either side.
-    ("keyboard", 0x803F0C50, "GC/1.2.5n", cflags_middleware, {}),
+    # on either side, and with -inline on (KBDXfer's helpers are declared inline). The disc's debug browser DOL
+    # (iwanagaD.dol) names KBDXfer.c in an SDK-style assertion ("!(type & SI_ERROR_BUSY)").
+    ("keyboard", 0x803F0C50, "GC/1.2.5n", _switch(cflags_middleware, "-inline on"), {}),
     # mcFsGc ("Ver 1.10.00 Build:Sep 17 2002").
     ("mcfs", 0x803F18B8, "GC/1.2.5", cflags_middleware, {
         # Its loops keep base + index offsets instead of walking pointers
