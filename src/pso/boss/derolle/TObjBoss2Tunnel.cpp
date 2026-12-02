@@ -436,7 +436,7 @@ void TObjBoss2Tunnel::run_task() {
             }
         } else {
             f32 lim;
-            brake_pos = (f32)brake_frame * (brake_speed - 0.01f * (f32)brake_frame) + brake_end;
+            brake_pos = __fmadds((f32)brake_frame, __fnmsubs(0.01f, (f32)brake_frame, brake_speed), brake_end);
             { f32 one = 1.0f; brake_frame = (s32)((f32)brake_frame + one); }
             lim = brake_speed / 0.02f;
             if ((f32)brake_frame >= lim) {
@@ -537,7 +537,7 @@ void TObjBoss2Tunnel::run_task() {
             f32 t;
             t = (d - 200.0f) / 200.0f;
             u = 1.0f - t;
-            set_scene_light_color(a->r * u + b->r * t, a->g * u + b->g * t, a->b * u + b->b * t);
+            set_scene_light_color(__fmadds(a->r, u, b->r * t), __fmadds(a->g, u, b->g * t), __fmadds(a->b, u, b->b * t));
         } else {
             set_scene_light_color(b->r, b->g, b->b);
         }

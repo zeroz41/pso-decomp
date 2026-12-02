@@ -835,9 +835,9 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
             copy_argb(&first, &descriptor->first);
             copy_argb(&second, &descriptor->second);
             first.a = photon_phase * (second.a - first.a) + first.a;
-            first.r = photon_phase * (second.r - first.r) + first.r;
-            first.g = photon_phase * (second.g - first.g) + first.g;
-            first.b = photon_phase * (second.b - first.b) + first.b;
+            first.r = __fmadds(photon_phase, second.r - first.r, first.r);
+            first.g = __fmadds(photon_phase, second.g - first.g, first.g);
+            first.b = __fmadds(photon_phase, second.b - first.b, first.b);
             override_alpha = get_owner_alpha();
             if (1.0f != override_alpha) {
                 first.a = override_alpha;

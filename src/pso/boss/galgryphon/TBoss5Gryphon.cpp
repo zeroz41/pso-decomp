@@ -2650,7 +2650,6 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
     }
 }
 
-#pragma fp_contract on
 void TBoss5Gryphon::update_offscreen_dive(u32 event) {
     Vec w;
     Vec v;
@@ -2703,9 +2702,9 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
                     CsnHit *hit;
                     r *= gryphon_fifty;
                     do {
-                        v.x = r * sin_table_lookup(ang) + pl->position.x;
+                        v.x = __fmadds(r, sin_table_lookup(ang), pl->position.x);
                         v.y = gryphon_fifty + pl->position.y;
-                        v.z = r * cos_table_lookup(ang) + pl->position.z;
+                        v.z = __fmadds(r, cos_table_lookup(ang), pl->position.z);
                         hit = csnVecterUnder(&v, 0x16EF);
                         ang += ANGLE_DEGREES(45);
                     } while (hit == NULL || hit->contact->point.y > 6.0f);
@@ -2725,9 +2724,9 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
             }
             {
                 a2 = RADIANS_TO_ANGLE * atan2_float(v.x - this->position.x, v.z - this->position.z);
-                w.x = gryphon_fifty * sin_table_lookup(a2) + this->position.x;
+                w.x = __fmadds(gryphon_fifty, sin_table_lookup(a2), this->position.x);
                 w.y = gryphon_fifty + this->position.y;
-                w.z = gryphon_fifty * cos_table_lookup(a2) + this->position.z;
+                w.z = __fmadds(gryphon_fifty, cos_table_lookup(a2), this->position.z);
             }
             if (this->dive.frame % 5 == 0) {
                 TBoss5GryphonLightningWing::spawn_corner(this, &w, &v, 0x28, 0x11);
@@ -2743,7 +2742,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
             this->move_along_angle(gryphon_one, this->rotation.y);
             this->position.y -= this->dive.fall_speed;
             s = this->get_motion_frame();
-            this->rotation.x = 65536.0f - gryphon_three_quarter_turn * (gryphon_one - s / gryphon_seven);
+            this->rotation.x = __fnmsubs(gryphon_three_quarter_turn, gryphon_one - s / gryphon_seven, 65536.0f);
             this->rotation.z = gryphon_dive_roll_scale * (gryphon_seven - s) * (gryphon_seven - s);
             if (this->is_passing_frame((f32)gryphon_seven)) {
                 this->rotation.x = 0;
@@ -2794,7 +2793,6 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
         break;
     }
 }
-#pragma fp_contract reset
 
 void TBoss5Gryphon::update_roar_state(s32 event) {
     Vec pos;

@@ -497,17 +497,17 @@ void TObjBoss1MokoHill_SoloM::run_task() {
             c = sin_table_lookup(ang);
             {
                 f32 k = 120.0f;
-                ax = c * k + dragon_trail_position_source->x;
-                az = s * k + dragon_trail_position_source->z;
+                ax = __fmadds(c, k, dragon_trail_position_source->x);
+                az = __fmadds(s, k, dragon_trail_position_source->z);
             }
             ang += (s32)(10000.0f * rand_signed_unit());
             s = cos_table_lookup(ang);
             c = sin_table_lookup(ang);
             {
                 f32 k = 50.0f;
-                pos.x = c * k + dragon_trail_position_source->x;
+                pos.x = __fmadds(c, k, dragon_trail_position_source->x);
                 pos.y = 0.0f;
-                pos.z = s * k + dragon_trail_position_source->z;
+                pos.z = __fmadds(s, k, dragon_trail_position_source->z);
             }
             vel.x = pos.x - ax;
             vel.z = pos.z - az;

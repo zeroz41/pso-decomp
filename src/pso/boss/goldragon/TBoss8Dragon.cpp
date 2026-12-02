@@ -1338,7 +1338,6 @@ void TBoss8Dragon::apply_head_fall_attack() {
     this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
 }
 
-#pragma fp_contract on
 void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     DragonAttackParams fx = boss8_dragon_head_fall_attack_params;
     Vec pos;
@@ -1352,13 +1351,13 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     sn = sin_table_lookup(this->rotation.y);
     cs = cos_table_lookup(this->rotation.y);
     VecCopy(&base, &this->position);
-    base.x += -4.0f * cs;
+    base.x = __fmadds(-4.0f, cs, base.x);
     base.y = 0.0f;
-    base.z -= -4.0f * sn;
+    base.z = __fnmsubs(-4.0f, sn, base.z);
     d = 0.5f * (b + c);
     VecCopy(&pos, &base);
-    pos.x = sn * d + pos.x;
-    pos.z = cs * d + pos.z;
+    pos.x = __fmadds(sn, d, pos.x);
+    pos.z = __fmadds(cs, d, pos.z);
     spawn_particle_effect_with_flags(&pos, this->particle_ids[4], 0x40);
     this->reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
     c = c - a;
@@ -1367,8 +1366,8 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     b = 0.5f * (0.5f * a);
     while (d > c) {
         VecCopy(&pos, &base);
-        pos.x = sn * d + pos.x;
-        pos.z = cs * d + pos.z;
+        pos.x = __fmadds(sn, d, pos.x);
+        pos.z = __fmadds(cs, d, pos.z);
         this->emit_effect(&pos, &fx, this->attack_history);
         d -= a;
         push_matrix();
@@ -1379,7 +1378,6 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     }
     this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
 }
-#pragma fp_contract reset
 
 void TBoss8Dragon::sweep_head_fall_spheres_early() {
     sweep_body_attack_spheres(10.0f, -60.0f, -140.0f);
@@ -2374,7 +2372,6 @@ void TBoss8Dragon::update_air_fire_state(s32 event) {
     }
 }
 
-#pragma fp_contract on
 void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
     s32 found;
     Vec pos;
@@ -2462,8 +2459,8 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
                     player = get_player_by_client_id((u16)((this->action_frames >> 1) % 4));
                     if (player->is_alive()) {
                         VecCopy(&pos, &player->position);
-                        pos.x += 100.0f * (this->randomState.next_ratio() - 0.5f);
-                        pos.z += 100.0f * (this->randomState.next_ratio() - 0.5f);
+                        pos.x = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, pos.x);
+                        pos.z = __fmadds(100.0f, this->randomState.next_ratio() - 0.5f, pos.z);
                         found = 1;
                     }
                 }
@@ -2529,7 +2526,6 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
         break;
     }
 }
-#pragma fp_contract reset
 
 void TBoss8Dragon::update_appear_fall_state(s32 event) {
     Vec v;

@@ -64,8 +64,8 @@ void TBoss6Demo15_TYPE2_WAIT::update_orbit_position() {
     f32 s = sin_table_lookup(orbit_angle);
     f32 c = cos_table_lookup(orbit_angle);
     VecCopy(&position, &wait_demo_orbit_center);
-    position.x = (s * radius) + position.x;
-    position.z = (c * radius) + position.z;
+    position.x = __fmadds(s, radius, position.x);
+    position.z = __fmadds(c, radius, position.z);
     position.y += 20.0f;
 }
 #pragma fp_contract reset

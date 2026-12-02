@@ -1108,9 +1108,9 @@ void TBoss3VoloptP02::spawn_ambient_particles() {
     if (actor_frame_tick & 1) {
         radius = (10.0f * ((1.0f / 32768.0f) * (f32)rand())) + 35.0f;
         angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-        pos.x = (radius * cos_table_lookup(angle)) + position.x;
+        pos.x = __fmadds(radius, cos_table_lookup(angle), position.x);
         pos.y = (30.0f * ((1.0f / 32768.0f) * (f32)rand())) + 20.0f;
-        pos.z = (radius * sin_table_lookup(angle)) + position.z;
+        pos.z = __fmadds(radius, sin_table_lookup(angle), position.z);
         spawn_particle_effect(&pos, 251);
     }
     play_persistent_sound(0x4003AD21, this, &position, 0, 0);

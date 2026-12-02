@@ -666,7 +666,6 @@ void TBoss4Type1::push_players_out_of_colliders() {
     }
 }
 
-#pragma fp_contract on
 void TBoss4Type1::update_collision_bodies() {
     CollisionBody *body;
     s32 i;
@@ -680,12 +679,11 @@ void TBoss4Type1::update_collision_bodies() {
         s = sin_table_lookup(-rotation.y);
         c = cos_table_lookup(-rotation.y);
         Vec t = v;
-        v.x = c * t.x + s * t.z;
-        v.z = -s * t.x + c * t.z;
+        v.x = __fmadds(c, t.x, s * t.z);
+        v.z = __fmadds(-s, t.x, c * t.z);
         VecCopy(&body->offset, &v);
     }
 }
-#pragma fp_contract reset
 
 void TBoss4Type1::send_state_to_target(s32 next_state) {
     if (owner != 0) {

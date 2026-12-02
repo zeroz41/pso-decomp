@@ -67,7 +67,6 @@ void TOBoss4::free_instance() {
     }
 }
 
-#pragma fp_contract on
 TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
     s32 i;
     m_name = class_name;
@@ -99,14 +98,13 @@ TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
         }
     }
     target.x = target.y = target.z = 0.0f;
-    bob_rate = 0.1f * (f32)set_params[1] + 1.0f;
+    bob_rate = __fmadds(0.1f, (f32)set_params[1], 1.0f);
     bob_angle_step = (s32)(DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate)));
     bob_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-    bob_height = 0.1f * (f32)set_params[2] + 1.0f;
+    bob_height = __fmadds(0.1f, (f32)set_params[2], 1.0f);
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     flight_timer = 0;
 }
-#pragma fp_contract reset
 
 TOBoss4Bird::~TOBoss4Bird() {
     if (offsets != NULL) {

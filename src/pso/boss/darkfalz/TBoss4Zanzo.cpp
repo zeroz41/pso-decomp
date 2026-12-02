@@ -776,7 +776,6 @@ void TBoss4Type2::beam_enter() {
 
 void TBoss4Type2::beam_idle() {  }
 
-#pragma fp_contract on
 void TBoss4Type2::beam_update() {
     s32 idx = action - 6;
     Vec v = node_positions[idx];
@@ -814,8 +813,8 @@ void TBoss4Type2::beam_update() {
     }
     if (action_timer <= 38 && action_timer >= 4 && !(action_timer & 1)) {
         VecCopy(&p, &beam_pos);
-        p.x += 20.0f * beam_side.x;
-        p.z += 20.0f * beam_side.z;
+        p.x = __fmadds(20.0f, beam_side.x, p.x);
+        p.z = __fmadds(20.0f, beam_side.z, p.z);
         if (idx == 0) {
             TTecRaBarta::create(this, &p, &p, ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rabarta_level);
         } else {
@@ -835,8 +834,8 @@ void TBoss4Type2::beam_update() {
             beam_dir.x = -sin_table_lookup(b);
             beam_dir.z = -cos_table_lookup(b);
         }
-        beam_pos.x = 50.0f * beam_dir.x + beam_pos.x;
-        beam_pos.z = 50.0f * beam_dir.z + beam_pos.z;
+        beam_pos.x = __fmadds(50.0f, beam_dir.x, beam_pos.x);
+        beam_pos.z = __fmadds(50.0f, beam_dir.z, beam_pos.z);
     }
     if (action_timer > 135) {
         beam_ratio = (f32)(150 - action_timer) / 15.0f;
@@ -855,7 +854,6 @@ void TBoss4Type2::beam_update() {
         change_action(stop_action);
     }
 }
-#pragma fp_contract reset
 
 void TBoss4Type2::tenchu_enter() {
     beam_ratio = 0.0f;

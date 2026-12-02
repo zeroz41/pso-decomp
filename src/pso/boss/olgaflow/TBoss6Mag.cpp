@@ -604,8 +604,8 @@ void TBoss6Mag::turn_toward_target() {
             s32 ang;
             ang = (s32)(12288.0f * apply_direction_sign(1.0f) + (f32)owner->rotation.y);
             VecCopy(&v, &owner->position);
-            v.x += 50.0f * sin_table_lookup(ang);
-            v.z += 50.0f * cos_table_lookup(ang);
+            v.x = __fmadds(50.0f, sin_table_lookup(ang), v.x);
+            v.z = __fmadds(50.0f, cos_table_lookup(ang), v.z);
         }
         v.y = 30.0f;
     } else {
@@ -655,12 +655,12 @@ void TBoss6Mag::send_mine_targets() {
     f32 r;
     for (i = 0; i < ARRAY_COUNT(boss6_mag_mine_spread_angles); i++) {
         ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
-        r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 80.0f;
+        r = __fmadds(40.0f, (1.0f / 32768.0f) * (f32)rand(), 80.0f);
         p = &pts[i];
         VecCopy(p, &node_positions[0]);
-        p->x = r * sin_table_lookup(ang) + p->x;
+        p->x = __fmadds(r, sin_table_lookup(ang), p->x);
         p->y = 0.0f;
-        p->z = r * cos_table_lookup(ang) + p->z;
+        p->z = __fmadds(r, cos_table_lookup(ang), p->z);
         TBoss6Rock::push_out_of_rocks(p, 10.0f);
     }
     send_6xAD_grid_positions(index, pts, 3);
@@ -744,7 +744,6 @@ s32 TBoss6Mag::is_action_ready() {
     return 0;
 }
 
-#pragma fp_contract on
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
     if (chase_target.client_id != NO_ENTITY_ID) {
@@ -764,15 +763,14 @@ s32 TBoss6Mag::is_target_in_front_range() {
     }
     Vec c;
     VecCopy(&c, &b);
-    c.x += 90.0f * sin_table_lookup(rotation.y);
+    c.x = __fmadds(90.0f, sin_table_lookup(rotation.y), c.x);
     c.y = 0.0f;
-    c.z += 90.0f * cos_table_lookup(rotation.y);
+    c.z = __fmadds(90.0f, cos_table_lookup(rotation.y), c.z);
     if (xyz_distance(&c, &a) <= 100.0f) {
         return 1;
     }
     return 0;
 }
-#pragma fp_contract reset
 
 s32 TBoss6Mag::calc_dir_angles(s32 *yaw, s32 *pitch, Vec *dir) {
     Vec v;

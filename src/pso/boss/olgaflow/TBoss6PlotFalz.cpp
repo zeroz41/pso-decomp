@@ -711,8 +711,8 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
         set_chunk_blend(0x2500);
         color.a = 1.0f;
         color.r = 1.0f - TBoss6PlotFalz::fade_amount * (1.0f - r);
-        color.g = 1.0f - TBoss6PlotFalz::fade_amount * (1.0f - g);
-        color.b = 1.0f - TBoss6PlotFalz::fade_amount * (1.0f - b);
+        color.g = __fnmsubs(TBoss6PlotFalz::fade_amount, 1.0f - g, 1.0f);
+        color.b = __fnmsubs(TBoss6PlotFalz::fade_amount, 1.0f - b, 1.0f);
         set_constant_material(&color);
     }
 }

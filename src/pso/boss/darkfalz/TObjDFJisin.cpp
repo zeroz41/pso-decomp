@@ -647,7 +647,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     }
     VecCopy(&body_center, VecCopy(&prev_position, VecCopy(&spawn_position, position)));
     scale = newton_sqrtf(1.08f);
-    ang = (s32)(16384.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
+    ang = (s32)(16384.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
     p = get_player_by_client_id(this->target_id);
     if (p != NULL) {
         ang = 0;
@@ -780,9 +780,9 @@ void TObjDFHorming::steer_homing_direction() {
     k = -0.3f * homing_rate + 0.8f;
     Vec prev = velocity;
     inv = 1.0f - k;
-    velocity.x = k * velocity.x + inv * d.x;
-    velocity.y = k * velocity.y + inv * d.y;
-    velocity.z = k * velocity.z + inv * d.z;
+    velocity.x = __fmadds(k, velocity.x, inv * d.x);
+    velocity.y = __fmadds(k, velocity.y, inv * d.y);
+    velocity.z = __fmadds(k, velocity.z, inv * d.z);
     if (target_distance <= lock_distance && xyz_distance(&velocity, &prev) <= 0.001f) {
         state = 2;
     }
@@ -859,7 +859,7 @@ void TObjDFYutai::render() {
     s = yutai_scale_range.lerp(t);
     w = yutai_weight_range.lerp(t);
     VecCopy(&v, &p->position);
-    v.y += yutai_height_range.min + t * (yutai_height_range.max - yutai_height_range.min);
+    v.y += __fmadds(t, yutai_height_range.max - yutai_height_range.min, yutai_height_range.min);
     push_matrix();
     post_translate_matrix(&v.x);
     rotate_matrix_y(0, p->rotation.y);

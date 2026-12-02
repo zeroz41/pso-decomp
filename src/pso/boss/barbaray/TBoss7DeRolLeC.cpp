@@ -1450,16 +1450,14 @@ void TBoss7DeRolLeC::release_splash_particles(TParticleCtrl *ctrl) {
 void TBoss7DeRolLeC::spawn_splash_particle(Vec *pos) {
     TObjBoss7RaftSplash::create_particle(pos, 513);
 }
-#pragma fp_contract on
 void TBoss7DeRolLeC::spawn_offset_particle(const Vec *pos, f32 lift, f32 back) {
     Vec v;
     VecCopy(&v, pos);
-    v.x -= ninja_camera.vx * back;
-    v.y -= ninja_camera.vy * back - lift;
-    v.z -= ninja_camera.vz * back;
+    v.x = __fnmsubs(ninja_camera.vx, back, v.x);
+    v.y -= __fmsubs(ninja_camera.vy, back, lift);
+    v.z = __fnmsubs(ninja_camera.vz, back, v.z);
     spawn_particle_effect_with_flags(&v, 295, 0x40);
 }
-#pragma fp_contract reset
 void TBoss7DeRolLeC::update_projectile_spawns() {
     Vec *mid;
 
@@ -2184,7 +2182,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
             case 4:
                 if (frame >= 46.0f) {
                     state_ints[1] = 5;
-                    state_floats[4] = state_floats[0] * ((-175.0f - position.x * state_floats[0]) / 36.0f);
+                    state_floats[4] = state_floats[0] * (__fnmsubs(position.x, state_floats[0], -175.0f) / 36.0f);
                 }
                 break;
             case 5:
@@ -2216,18 +2214,18 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                             }
                             VecCopy(&v, &joint_positions[i]);
                         }
-                        v.x = v.x - state_floats[0] * (20.0f * random_ratio() + 40.0f);
+                        v.x = __fnmsubs(state_floats[0], __fmadds(20.0f, random_ratio(), 40.0f), v.x);
                         v.y = -5.0f;
-                        v.z = v.z + (20.0f * calc_elapsed_scaled() + 70.0f);
+                        v.z = v.z + __fmadds(20.0f, calc_elapsed_scaled(), 70.0f);
                         spawn_splash_particle(&v);
                     }
                 } else if (f >= 41.0f && f <= 46.0f && state_ints[2] >= 3) {
                     Vec v;
                     state_ints[2] = 0;
                     VecCopy(&v, &position);
-                    v.x = v.x + state_floats[0] * (20.0f * random_ratio() + 20.0f);
+                    v.x = __fmadds(state_floats[0], __fmadds(20.0f, random_ratio(), 20.0f), v.x);
                     v.y = -5.0f;
-                    v.z = v.z + (60.0f * calc_elapsed_scaled() + 10.0f);
+                    v.z = v.z + __fmadds(60.0f, calc_elapsed_scaled(), 10.0f);
                     spawn_splash_particle(&v);
                 }
             }
@@ -2381,7 +2379,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
                     Vec v;
                     state_ints[2] = 0;
                     VecCopy(&v, &position);
-                    v.x = 50.0f * calc_elapsed_scaled() + v.x;
+                    v.x = __fmadds(50.0f, calc_elapsed_scaled(), v.x);
                     v.y = -5.0f;
                     v.z += 180.0f;
                     spawn_splash_particle(&v);
@@ -2396,7 +2394,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
                         Vec v;
                         state_ints[2] = 0;
                         VecCopy(&v, &position);
-                        v.x = 50.0f * calc_elapsed_scaled() + v.x;
+                        v.x = __fmadds(50.0f, calc_elapsed_scaled(), v.x);
                         v.y = -5.0f;
                         v.z += -20.0f;
                         spawn_splash_particle(&v);

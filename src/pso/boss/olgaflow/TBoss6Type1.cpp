@@ -867,7 +867,7 @@ void TBoss6Type1::update_sway() {
     case 37:
         break;
     case 23:
-        target = sway_offset - 2.5f * fabs_float(sin_table_lookup(sway_phase));
+        target = __fnmsubs(2.5f, fabs_float(sin_table_lookup(sway_phase)), sway_offset);
         break;
     default:
         v = sway_speed;
@@ -1158,7 +1158,6 @@ void TBoss6Type1::check_sweep_hits() {
     }
     VecCopy(&prev_effect_point, tip);
 }
-#pragma fp_contract on
 void TBoss6Type1::check_laser_hits() {
     s32 n;
     Vec *p4;
@@ -1209,12 +1208,12 @@ void TBoss6Type1::check_laser_hits() {
     p3 = &pts[3];
     p2 = &pts[2];
     p1 = &pts[1];
-    A.x = laser_scale * (a->x - mid.x) + mid.x;
-    A.y = laser_scale * (a->y - mid.y) + mid.y;
-    A.z = laser_scale * (a->z - mid.z) + mid.z;
-    B.x = laser_scale * (b->x - mid.x) + mid.x;
-    B.y = laser_scale * (b->y - mid.y) + mid.y;
-    B.z = laser_scale * (b->z - mid.z) + mid.z;
+    A.x = __fmadds(laser_scale, a->x - mid.x, mid.x);
+    A.y = __fmadds(laser_scale, a->y - mid.y, mid.y);
+    A.z = __fmadds(laser_scale, a->z - mid.z, mid.z);
+    B.x = __fmadds(laser_scale, b->x - mid.x, mid.x);
+    B.y = __fmadds(laser_scale, b->y - mid.y, mid.y);
+    B.z = __fmadds(laser_scale, b->z - mid.z, mid.z);
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (!TBoss6PlotFalz::is_active(pl)) {
@@ -1263,7 +1262,7 @@ void TBoss6Type1::check_laser_hits() {
         line.direction.y = 0.0f;
         line.direction.z = -cos_table_lookup(rotation.y);
         t = project_point_onto_line(&d3, &line, NULL);
-        t = 0.5f * vector_length(&d0) - t;
+        t = __fmsubs(0.5f, vector_length(&d0), t);
         if (t <= 0.0f) {
             continue;
         }
@@ -1300,7 +1299,6 @@ void TBoss6Type1::check_laser_hits() {
         TBoss6PlotFalz::move_player_to(pl, &m);
     }
 }
-#pragma fp_contract reset
 
 void TBoss6Type1::damage_players_in_range() {
     s32 n;
@@ -1356,7 +1354,6 @@ void TBoss6Type1::fire_kakusan_shots() {
     }
     play_sound_effect(0x4003A10B, &node_points[7], 0, 0);
 }
-#pragma fp_contract on
 void TBoss6Type1::spawn_grav_ball() {
     Vec v;
     s32 flag;
@@ -1377,14 +1374,13 @@ void TBoss6Type1::spawn_grav_ball() {
     }
     if (flag != 0) {
         ang = (b & 0xF) << 12;
-        r = 80.0f * ((f32)((b >> 3) & 0xF) / 15.0f) + 10.0f;
+        r = __fmadds(80.0f, (f32)((b >> 3) & 0xF) / 15.0f, 10.0f);
         VecCopy(&v, &position);
-        v.x += r * sin_table_lookup(ang);
-        v.z += r * cos_table_lookup(ang);
+        v.x = __fmadds(r, sin_table_lookup(ang), v.x);
+        v.z = __fmadds(r, cos_table_lookup(ang), v.z);
     }
     this->create_grav_ball(&v);
 }
-#pragma fp_contract reset
 
 
 // Spreads the mines over rings around node 0 in a shuffled order (inferred: the mine attack). The
@@ -1767,22 +1763,20 @@ void TBoss6Type1::fire_at_all_players(f32 dy) {
 void TBoss6Type1::request_float_camera() {
     fire_at_all_players(80.0f);
 }
-#pragma fp_contract on
 void TBoss6Type1::request_laser_camera() {
     Vec eye = boss6_type1_camera_eye;
     Vec target = boss6_type1_camera_target;
     f32 t = laser_scale;
     if (t > 0.0f) {
-        eye.x += t * boss6_type1_laser_camera_eye_shift.x;
-        eye.y += t * boss6_type1_laser_camera_eye_shift.y;
-        eye.z += t * boss6_type1_laser_camera_eye_shift.z;
-        target.x += t * boss6_type1_laser_camera_target_shift.x;
-        target.y += t * boss6_type1_laser_camera_target_shift.y;
-        target.z += t * boss6_type1_laser_camera_target_shift.z;
+        eye.x = __fmadds(t, boss6_type1_laser_camera_eye_shift.x, eye.x);
+        eye.y = __fmadds(t, boss6_type1_laser_camera_eye_shift.y, eye.y);
+        eye.z = __fmadds(t, boss6_type1_laser_camera_eye_shift.z, eye.z);
+        target.x = __fmadds(t, boss6_type1_laser_camera_target_shift.x, target.x);
+        target.y = __fmadds(t, boss6_type1_laser_camera_target_shift.y, target.y);
+        target.z = __fmadds(t, boss6_type1_laser_camera_target_shift.z, target.z);
     }
     request_jittered_camera(&eye, &target, CAMERA_ALL_VIEWS);
 }
-#pragma fp_contract reset
 
 void TBoss6Type1::request_tail_attack_camera() {
     fire_at_all_players(0.0f);
@@ -1998,8 +1992,8 @@ void TBoss6Type1::interpolate_pos_to_target(s32 step, s32 total) {
     } else {
         k = 2.0f * sin_table_lookup(32768.0f * t) / (f32)step;
     }
-    r = k * (r1 - r0) + r0;
-    a = k * (f32)angle_diff_s16(a0, a1) + (f32)a0;
+    r = __fmadds(k, r1 - r0, r0);
+    a = __fmadds(k, (f32)angle_diff_s16(a0, a1), (f32)a0);
     position.x = r * sin_table_lookup(a);
     position.z = r * cos_table_lookup(a);
     position.y += k * (target_position.v.y - position.y);

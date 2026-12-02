@@ -1577,21 +1577,19 @@ f32 TBoss1Dragon::calc_burrow_speed() {
     return __fmadds(4.0f, (f32) this->burrow_run_count, 4.0f);
 }
 
-#pragma fp_contract on
 void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
     Vec position;
     s32 count;
     VecCopy(&position, pos);
     count = this->crater_count;
     if (count < 12) {
-        position.y += 0.05f * (f32) count;
+        position.y = __fmadds(0.05f, (f32) count, position.y);
         this->crater_count = (count + 1);
         TObjBoss1Crater::create(tl_02, &position);
     }
     spawn_particle_effect_with_flags(&position, this->effectResource->particle_ids[0], 0x840);
     TCameraCtrl::set_shake_preset(1);
 }
-#pragma fp_contract reset
 
 void TBoss1Dragon::start_rumble() {
     start_pad_rumble_at(&this->position, 0xE0, this);
