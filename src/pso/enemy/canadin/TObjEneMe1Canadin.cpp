@@ -228,8 +228,6 @@ TObjEneMe1Canadin::TObjEneMe1Canadin(TObject *parent, TObjEneMe1Canadin *leader,
     setup_enemy();
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Canadin::setup_enemy() {
     s32 i;
 
@@ -254,7 +252,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     fade.reset_color();
     upper_hover_height = 45.0f;
     hover_height = 15.0f;
-    random_hover_height = 5.0f * ((1.0f / 32768.0f) * (f32)rand()) + 15.0f;
+    random_hover_height = __fmadds(5.0f, (1.0f / 32768.0f) * (f32)rand(), 15.0f);
     hover_offset = hover_height;
     hover_y = position.y + hover_offset;
     move_action = 4;
@@ -297,7 +295,6 @@ void TObjEneMe1Canadin::setup_enemy() {
         leader_id = NO_ENTITY_ID;
     }
 }
-#pragma pop
 
 TObjEneMe1Canadin::~TObjEneMe1Canadin() {
     if (particle_emitter != NULL) {
@@ -372,8 +369,6 @@ void TObjEneMe1Canadin::select_model() {
     texlist = bm_ene_me1_mb_resource->models[1].texlist;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
     s32 angle;
     f32 x;
@@ -381,14 +376,13 @@ void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
 
     angle = TObjEneDD::get_random_scaled();
     f32 ratio = random_ratio();
-    dist = (30.0f * ratio) + 10.0f;
+    dist = __fmadds(30.0f, ratio, 10.0f);
     x = dist * sin_table_lookup(angle);
     out->x = x;
     out->y = 0.0f;
     out->z = (f32) (dist * cos_table_lookup(angle));
     vec3_add_to(out, &position);
 }
-#pragma pop
 
 CsnHit *TObjEneMe1Canadin::move_xz_on_ground(const Vec *arg) {
     CsnHit *result = TObjEneDD::move_xz_on_ground(arg);
@@ -1025,8 +1019,6 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
 }
 
 
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
     Vec *pos;
     pos = &this->work_point;
@@ -1095,9 +1087,9 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
             if (normalize_vector_xz(&v) < 0.6f) {
                 VecCopy(pos, &this->destination);
             } else {
-                pos->x = 0.6f * v.x + pos->x;
-                pos->y = 0.6f * v.y + pos->y;
-                pos->z = 0.6f * v.z + pos->z;
+                pos->x = __fmadds(0.6f, v.x, pos->x);
+                pos->y = __fmadds(0.6f, v.y, pos->y);
+                pos->z = __fmadds(0.6f, v.z, pos->z);
             }
             if (this->particle_emitter == 0) {
                 this->particle_emitter = create_particle_emitter(this->node_points, 247);
@@ -1162,10 +1154,9 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
         break;
     }
 }
-#pragma pop
 #pragma push
-#pragma fp_contract on
 #pragma optimization_level 3
+#pragma fp_contract on
 void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
     switch (msg) {
     case 4:
@@ -1338,9 +1329,8 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
         break;
     }
 }
+#pragma fp_contract reset
 #pragma pop
-#pragma push
-#pragma fp_contract on
 void TObjEneMe1Canadin::state_orbit(s32 msg) {
     Vec *dir = &this->work_point;
     switch (msg) {
@@ -1402,8 +1392,8 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
                     Vec v;
                     f32 c;
                     this->orbit_radius += this->orbit_radius_step;
-                    v.x = dir->x * this->orbit_radius + this->destination.x;
-                    v.z = dir->z * this->orbit_radius + this->destination.z;
+                    v.x = __fmadds(dir->x, this->orbit_radius, this->destination.x);
+                    v.z = __fmadds(dir->z, this->orbit_radius, this->destination.z);
                     subtract_vector(&v, &this->position);
                     c = normalize_vector_xz(&v);
                     this->move_to_wall_clamped_destination(v.x, v.z, c);
@@ -1432,7 +1422,6 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
         break;
     }
 }
-#pragma pop
 
 void TObjEneMe1Canadin::state_regroup(s32 msg) {
     switch (msg) {

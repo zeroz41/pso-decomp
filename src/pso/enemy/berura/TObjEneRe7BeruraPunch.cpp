@@ -69,24 +69,20 @@ void TObjEneRe7BeruraPunch::render() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
     if (this->fade.decay_value_toward_floor() != 0) {
         this->state = 0;
     }
-    this->travel_position.x = (0.2f * (10.0f * this->direction.x)) + this->travel_position.x;
-    this->travel_position.z = (0.2f * (10.0f * this->direction.z)) + this->travel_position.z;
+    this->travel_position.x = __fmadds(0.2f, 10.0f * this->direction.x, this->travel_position.x);
+    this->travel_position.z = __fmadds(0.2f, 10.0f * this->direction.z, this->travel_position.z);
     this->snap_to_ground();
 }
-#pragma pop
 
 const char *re7_berura_punch_name = "TObjEneRe7BeruraPunch";
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma fp_contract on
 void TObjEneRe7BeruraPunch::update_flight() {
     Vec target;
     s32 blocked;
@@ -99,9 +95,9 @@ void TObjEneRe7BeruraPunch::update_flight() {
     }
     blocked = 0;
     this->distance += 10.0f;
-    target.x = (10.0f * this->direction.x) + this->position.x;
+    target.x = __fmadds(10.0f, this->direction.x, this->position.x);
     target.y = this->travel_position.y;
-    target.z = (10.0f * this->direction.z) + this->position.z;
+    target.z = __fmadds(10.0f, this->direction.z, this->position.z);
     hit = csnVector(&this->travel_position, &target, 0x88E0);
     if (hit != NULL) {
         blocked = 1;

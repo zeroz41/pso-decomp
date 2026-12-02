@@ -65,17 +65,14 @@ void TObjEnemyColorFade::set_rate_from_divisor(s32 divisor) {
     this->rate = 2.0f / (f32)divisor;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnemyColorFade::init_death_params() {
     set_rate_from_divisor(10);
-    value = 10.0f * rate + 2.0f;
+    value = __fmadds(10.0f, rate, 2.0f);
     color.a = 1.0f;
     color.r = 0.0f;
     color.g = 0.0f;
     color.b = 0.0f;
 }
-#pragma pop
 
 void TObjEnemyColorFade::start_fade_in() {
     set_rate_from_divisor(10);

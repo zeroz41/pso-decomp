@@ -99,8 +99,6 @@ void DelDepthMotion::update_animation_frame() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void DelDepthMotion::draw_model_part() {
     s32 current_motion;
     current_motion = motion;
@@ -125,7 +123,6 @@ void DelDepthMotion::draw_model_part() {
         clear_motion_packed_rotation();
     }
 }
-#pragma pop
 
 s32 DelDepthMotion::get_type() { return motion; }
 

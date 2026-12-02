@@ -1,7 +1,6 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/object/base/EntityId.h"
-#pragma fp_contract on
 #include "pso/map/CsnGroundQuery.h"
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -452,9 +451,9 @@ void TObjEneDD::calc_shot_position(Vec *shot, f32 dx, f32 dz, f32 dist) {
 
     f32 reach = dist + wall_reach;
     if (enemy_probe_wall_ahead(dx, dz, reach) == NULL) {
-        out->x = dx * dist + position.x;
+        out->x = __fmadds(dx, dist, position.x);
         out->y = position.y;
-        out->z = dz * dist + position.z;
+        out->z = __fmadds(dz, dist, position.z);
         wall_probe_failures = 0;
         return;
     }
@@ -463,16 +462,15 @@ void TObjEneDD::calc_shot_position(Vec *shot, f32 dx, f32 dz, f32 dist) {
 }
 
 
-#pragma push
 #pragma fp_contract on
 void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) {
     CsnHit *n;
     Vec v;
     n = this->enemy_probe_wall_ahead(dx, dz, dist + this->wall_reach);
     if (n == NULL) {
-        out->x = dx * dist + this->position.x;
+        out->x = __fmadds(dx, dist, this->position.x);
         out->y = this->position.y;
-        out->z = dz * dist + this->position.z;
+        out->z = __fmadds(dz, dist, this->position.z);
         this->wall_probe_failures = 0;
         return;
     }
@@ -488,17 +486,15 @@ void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) 
         dz = -v.z;
     }
     if (this->enemy_probe_wall_ahead(dx, dz, dist + this->wall_reach) == NULL) {
-        out->x = dx * dist + this->position.x;
+        out->x = __fmadds(dx, dist, this->position.x);
         out->y = this->position.y;
-        out->z = dz * dist + this->position.z;
+        out->z = __fmadds(dz, dist, this->position.z);
         return;
     }
     VecCopy(out, &this->position);
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
-#pragma fp_contract on
 void TObjEneDD::calc_wall_clamped_destination(Vec *out, f32 dx, f32 dz, f32 dist) {
     CsnHit *n = this->enemy_probe_wall_ahead(dx, dz, dist + this->wall_reach);
     if (n == NULL) {
@@ -511,13 +507,12 @@ void TObjEneDD::calc_wall_clamped_destination(Vec *out, f32 dx, f32 dz, f32 dist
         p = &n->contact->point;
         ddx = p->x - this->position.x;
         ddz = p->z - this->position.z;
-        dist = newton_sqrtf(ddx * ddx + ddz * ddz) - this->wall_reach;
+        dist = newton_sqrtf(__fmadds(ddx, ddx, ddz * ddz)) - this->wall_reach;
     }
-    out->x = dx * dist + this->position.x;
+    out->x = __fmadds(dx, dist, this->position.x);
     out->y = this->position.y;
-    out->z = dz * dist + this->position.z;
+    out->z = __fmadds(dz, dist, this->position.z);
 }
-#pragma pop
 
 // Keep coordinate reads and writes in order if the target aliases position.
 CsnHit *TObjEneDD::try_move_actor_xz_on_ground(const Vec *shot) {
@@ -897,7 +892,7 @@ f32 TObjEneDD::calc_elapsed_scaled() {
 }
 
 f32 TObjEneDD::rand_range(f32 low, f32 high) {
-    return ((high - low) * this->random_ratio()) + low;
+    return __fmadds(high - low, this->random_ratio(), low);
 }
 
 s32 TObjEneDD::get_random_scaled() {
@@ -1241,8 +1236,6 @@ s32 TObjEneDD_ST::enemy_check_target_valid() {
     return current_target->is_valid_target();
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjEneDD_ST::enemy_has_live_target() {
     u32 id = target_id;
     if (id == NO_ENTITY_ID) {
@@ -1254,5 +1247,4 @@ s32 TObjEneDD_ST::enemy_has_live_target() {
     }
     return current_target->is_alive();
 }
-#pragma pop
 

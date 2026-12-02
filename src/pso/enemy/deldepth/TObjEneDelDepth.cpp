@@ -332,20 +332,19 @@ void TObjEneDelDepth::set_depth_offset(s32 minimum, s32 range) {
     timer = minimum + (s32)((f32)range * random_ratio());
 }
 
-#pragma push
 #pragma fp_contract on
 s32 TObjEneDelDepth::adjust_height_to_ground() {
     Vec v = this->position;
-    v.x = 15.0f * cos_table_lookup(this->rotation.y) + v.x;
+    v.x = __fmadds(15.0f, cos_table_lookup(this->rotation.y), v.x);
     v.y += 5.0f;
-    v.x = 15.0f * sin_table_lookup(this->rotation.y) + v.x;
+    v.x = __fmadds(15.0f, sin_table_lookup(this->rotation.y), v.x);
     if (project_actor_to_ground(this, &v, 0) != 0) {
         this->position.y += 0.5f * (v.y - this->position.y);
         return 1;
     }
     return 0;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjEneDelDepth::set_draw_mode(s32 mode) {
     collisionBody->flags &= 0xF5FFF297;
@@ -434,13 +433,11 @@ void TObjEneDelDepth::init_draw_params() {
     this->drawOffsetY = -2.5f;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneDelDepth::update_surface() {
     this->drawOffsetY = -2.5f * (1.0f - this->progress);
-    this->drawScale.x = this->progress * (full_scale.x - flat_scale.x) + flat_scale.x;
-    this->drawScale.y = this->progress * (full_scale.y - flat_scale.y) + flat_scale.y;
-    this->drawScale.z = this->progress * (full_scale.z - flat_scale.z) + flat_scale.z;
+    this->drawScale.x = __fmadds(this->progress, full_scale.x - flat_scale.x, flat_scale.x);
+    this->drawScale.y = __fmadds(this->progress, full_scale.y - flat_scale.y, flat_scale.y);
+    this->drawScale.z = __fmadds(this->progress, full_scale.z - flat_scale.z, flat_scale.z);
     f32 fade = 1.0f;
     if (this->progress > 0.8f) {
         fade = (1.0f - this->progress) / 0.19999999f;
@@ -463,7 +460,6 @@ void TObjEneDelDepth::update_surface() {
         }
     }
 }
-#pragma pop
 
 void TObjEneDelDepth::init_draw_mode_and_motion() {
     this->progress = 1.0f;
@@ -472,13 +468,11 @@ void TObjEneDelDepth::init_draw_mode_and_motion() {
     this->motionController->set_motion(6);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneDelDepth::update_scale_pulse() {
     this->drawOffsetY = -2.5f * (1.0f - this->progress);
-    this->drawScale.x = this->progress * (full_scale.x - flat_scale.x) + flat_scale.x;
-    this->drawScale.y = this->progress * (full_scale.y - flat_scale.y) + flat_scale.y;
-    this->drawScale.z = this->progress * (full_scale.z - flat_scale.z) + flat_scale.z;
+    this->drawScale.x = __fmadds(this->progress, full_scale.x - flat_scale.x, flat_scale.x);
+    this->drawScale.y = __fmadds(this->progress, full_scale.y - flat_scale.y, flat_scale.y);
+    this->drawScale.z = __fmadds(this->progress, full_scale.z - flat_scale.z, flat_scale.z);
     f32 fade = 1.0f;
     if (this->progress > 0.8f) {
         fade = (1.0f - this->progress) / 0.19999999f;
@@ -496,9 +490,7 @@ void TObjEneDelDepth::update_scale_pulse() {
         this->set_action_state(0);
     }
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TObjEneDelDepth::start_move_toward_player() {
     s32 angle;
@@ -508,8 +500,8 @@ void TObjEneDelDepth::start_move_toward_player() {
         return;
     }
     angle = (s32) (1048575.0f * random_ratio());
-    this->direction.x += 15.0f * sin_table_lookup(angle);
-    this->direction.z += 15.0f * cos_table_lookup(angle);
+    this->direction.x = __fmadds(15.0f, sin_table_lookup(angle), this->direction.x);
+    this->direction.z = __fmadds(15.0f, cos_table_lookup(angle), this->direction.z);
     if (vector_length(&this->direction) <= 0.01f) {
         this->set_action_state(2);
         return;
@@ -520,9 +512,8 @@ void TObjEneDelDepth::start_move_toward_player() {
     this->motionController->set_motion(7);
     this->set_draw_mode(3);
 }
-#pragma pop
+#pragma fp_contract reset
 
-#pragma push
 #pragma fp_contract on
 void TObjEneDelDepth::update_movement() {
     Vec p;
@@ -566,14 +557,14 @@ void TObjEneDelDepth::update_movement() {
         f32 s;
         f32 c;
         f32 d;
-        this->position.x += this->movementSpeed * this->direction.x;
-        this->position.z += this->movementSpeed * this->direction.z;
+        this->position.x = __fmadds(this->movementSpeed, this->direction.x, this->position.x);
+        this->position.z = __fmadds(this->movementSpeed, this->direction.z, this->position.z);
         VecCopy(&p, (const Vec *)&this->position);
         VecCopy(&n, (const Vec *)&this->direction);
         normalize_vector(&n);
         d = 1.3f * TObjEneDelDepth_collision_body_parts[0].radius;
-        p.x += d * n.x;
-        p.z += d * n.z;
+        p.x = __fmadds(d, n.x, p.x);
+        p.z = __fmadds(d, n.z, p.z);
         if (this->adjust_height_to_ground() != 0) {
             CsnHit *hit;
             ang = 0;
@@ -592,8 +583,8 @@ void TObjEneDelDepth::update_movement() {
                     n.z = -w.z;
                 }
                 d = 1.2f * TObjEneDelDepth_collision_body_parts[0].radius;
-                p.x += d * n.x;
-                p.z += d * n.z;
+                p.x = __fmadds(d, n.x, p.x);
+                p.z = __fmadds(d, n.z, p.z);
                 this->angle = (s32)(RADIANS_TO_ANGLE * atan2_float(n.x, n.z));
                 if (csnVector(&this->prev_position, &p, 0x88E0) == 0) {
                     ang = 1;
@@ -616,9 +607,9 @@ void TObjEneDelDepth::update_movement() {
         }
         s = sin_table_lookup(rot);
         c = cos_table_lookup(rot);
-        this->direction.x = c * this->direction.x - s * this->direction.z;
+        this->direction.x = __fmsubs(c, this->direction.x, s * this->direction.z);
         this->direction.y = 0.0f;
-        this->direction.z = s * this->direction.x + c * this->direction.z;
+        this->direction.z = __fmadds(s, this->direction.x, c * this->direction.z);
         normalize_vector(&this->direction);
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->direction.x, this->direction.z));
         VecCopy((Vec *)&this->position, (const Vec *)&this->prev_position);
@@ -633,7 +624,7 @@ void TObjEneDelDepth::update_movement() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjEneDelDepth::enter_state8() {
     this->actorFlags = (s32) (this->actorFlags | 0x04000000);
@@ -682,8 +673,6 @@ void TObjEneDelDepth::enter_look_around() {
     set_draw_mode(2);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneDelDepth::update_look_around() {
     Vec v;
     Vec w;
@@ -694,7 +683,7 @@ void TObjEneDelDepth::update_look_around() {
     if (f < 0.0f) {
         f = 0.0f;
     }
-    this->rotation.y = (s32)(f * (f32)this->turnSpeed + (f32)this->rotation.y);
+    this->rotation.y = (s32)__fmadds(f, (f32)this->turnSpeed, (f32)this->rotation.y);
     if (this->targetPlayer == NO_ENTITY_ID) {
         id = find_nearest_visible_player(this, &v, 162.5f);
         if (id != NO_ENTITY_ID && angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(40)) {
@@ -725,7 +714,6 @@ void TObjEneDelDepth::update_look_around() {
         }
     }
 }
-#pragma pop
 
 void TObjEneDelDepth::init_depth() {
     this->set_depth_offset(30, 30);
@@ -969,8 +957,6 @@ void TObjEneDelDepth::enter_fall_to_ground() {
     set_draw_mode(0);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneDelDepth::update_fall_to_ground() {
     s32 done;
     s32 tries;
@@ -1001,8 +987,8 @@ void TObjEneDelDepth::update_fall_to_ground() {
         s = sin_table_lookup(ANGLE_DEGREES(90));
         co = cos_table_lookup(ANGLE_DEGREES(90));
         tries--;
-        this->fallVelocity.x = co * this->fallVelocity.x + s * this->fallVelocity.z;
-        this->fallVelocity.z = -s * this->fallVelocity.x + co * this->fallVelocity.z;
+        this->fallVelocity.x = __fmadds(co, this->fallVelocity.x, s * this->fallVelocity.z);
+        this->fallVelocity.z = __fmadds(-s, this->fallVelocity.x, co * this->fallVelocity.z);
     } while (tries > 0);
     if (tries == 0) {
         this->fallVelocity.x = this->fallVelocity.z = 0.0f;
@@ -1022,7 +1008,6 @@ void TObjEneDelDepth::update_fall_to_ground() {
         this->set_action_state(1);
     }
 }
-#pragma pop
 
 void TObjEneDelDepth::update_ground_check() {
     Vec point;
@@ -1103,7 +1088,6 @@ void TObjEneDelDepthBomb::run_task() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TObjEneDelDepthBomb::render() {
     Vec shadowScale;
@@ -1134,7 +1118,7 @@ void TObjEneDelDepthBomb::render() {
         height = 0.0f;
     }
     f32 fade;
-    shadowScale.x = shadowScale.y = 0.65f * (fade = 1.0f - height / 40.0f) + 0.1f;
+    shadowScale.x = shadowScale.y = __fmadds(0.65f, fade = 1.0f - height / 40.0f, 0.1f);
     shadowScale.z = 1.0f;
     scale_current_matrix(&shadowScale.x);
     draw_blob_shadow(0);

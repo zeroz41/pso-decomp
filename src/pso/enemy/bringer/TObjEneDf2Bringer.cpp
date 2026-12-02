@@ -177,8 +177,6 @@ const char *df2_bringer_name = "TObjEneDf2Bringer";
 
 
 
-#pragma push
-#pragma fp_contract on
 void TObjEneDf2Bringer::load_resources() {
   Vec offs[4];
   s32 ids[4];
@@ -241,15 +239,15 @@ void TObjEneDf2Bringer::load_resources() {
     p1 = &seg[1];
     s1 = 0.4f * len;
     VecCopy(p1, &a);
-    p1->x = (d.x * s1) + p1->x;
-    p1->y = (d.y * s1) + p1->y;
-    p1->z = (d.z * s1) + p1->z;
+    p1->x = __fmadds(d.x, s1, p1->x);
+    p1->y = __fmadds(d.y, s1, p1->y);
+    p1->z = __fmadds(d.z, s1, p1->z);
     p3 = &seg[3];
     s2 = 0.7f * len;
     VecCopy(p3, &a);
-    p3->x = (d.x * s2) + p3->x;
-    p3->y = (d.y * s2) + p3->y;
-    p3->z = (d.z * s2) + p3->z;
+    p3->x = __fmadds(d.x, s2, p3->x);
+    p3->y = __fmadds(d.y, s2, p3->y);
+    p3->z = __fmadds(d.z, s2, p3->z);
   }
   df2_bringer_uv_scroll_buffer = new StripBufferPair(TObjEneDf2Bringer::resource_bundle->models[0].model, 1);
   init_bringer_effect_tables();
@@ -259,7 +257,6 @@ void TObjEneDf2Bringer::load_resources() {
   }
 }
 
-#pragma pop
 void *TObjEneDf2Bringer::create(EnemyPlacement *set_data) {
     void *o = new TObjEneDf2Bringer(tl_04, set_data);
     return o;
@@ -789,10 +786,9 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 // The approach: walks toward the target, charges when it is farther than rush_distance and
 // slashes once it is within attack_distance and facing it.
+#pragma fp_contract on
 void TObjEneDf2Bringer::update_walk_state(s32 reason) {
     f32 t;
     s32 ang;
@@ -841,6 +837,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         break;
     }
 }
+#pragma fp_contract reset
 
 // The charge: runs at rush_speed until it hits a wall, a player or passes its target, then
 // staggers for stagger_frames while the speed decays.
@@ -910,7 +907,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 VecCopy(&d, &current_target->position);
                 subtract_vector(&d, &position);
                 if (normalize_vector_xz(&d) >= 30.0f) {
-                    if (d.x * sin_table_lookup(rotation.y) + d.z * cos_table_lookup(rotation.y) < 0.0f) {
+                    if (__fmadds(d.x, sin_table_lookup(rotation.y), d.z * cos_table_lookup(rotation.y)) < 0.0f) {
                         hit = 1;
                     }
                 }
@@ -953,7 +950,6 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
     }
 }
 
-#pragma pop
 // The slash: sweeps the trail between the sampled blade points and hits through
 // update_attack_child, then waits slash_recover_frames.
 void TObjEneDf2Bringer::update_slash_state(s32 reason) {

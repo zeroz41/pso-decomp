@@ -168,7 +168,7 @@ void TOCtrlDubchik::render() {
     rotate_matrix_x(NULL, rot_x);
     rotate_matrix_y(NULL, rotation.y);
     rotate_matrix_x(NULL, -ANGLE_DEGREES(90));
-    shadow_scale = 1.0f - 0.025f * (hover_height - 20.0f);
+    shadow_scale = __fnmsubs(0.025f, hover_height - 20.0f, 1.0f);
     scale[2] = 1.0f;
     scale[1] = shadow_scale;
     scale[0] = shadow_scale;

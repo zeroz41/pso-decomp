@@ -804,13 +804,11 @@ void TObjEneDolmOlm::advance_position() {
     body_center.y += 20.0f;
 }
 void TObjEneDolmOlm::request_stand_action() { this->requested_action = 1; }
-#pragma push
-#pragma fp_contract on
 s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
     Vec stack;
     stack.y = 0.0f;
     stack.x = 0.0f;
-    stack.z = (2.0f * speed) + bodies->radius;
+    stack.z = __fmadds(2.0f, speed, bodies->radius);
     push_matrix_from(&identity_matrix);
     rotate_matrix_y(0, angle);
     rotate_vector_by_matrix(0, &stack, &stack);
@@ -818,7 +816,6 @@ s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
     vec3_add_to(&stack, &body_center);
     return check_path_obstructed(this, &stack);
 }
-#pragma pop
 void TObjEneDolmOlm::apply_variant() {
     if (variant < 1) {
         subtype = 0;
