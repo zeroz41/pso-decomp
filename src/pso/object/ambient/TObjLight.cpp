@@ -30,6 +30,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 extern "C" {
 
@@ -68,7 +69,7 @@ void TObjLight::run_task() {
     hi = set_params[0] >> 16;
     radius = 5.0f * (f32)hi;
     increment = (u16)set_params[0];
-    strength = 0.1 * (f64)(set_params[1] >> 16) + 1.0;
+    strength = FUSED_MUL_ADD_D(0.1, (f64)(set_params[1] >> 16), 1.0);
     if (flags & 1) {
         set_params[2] += increment;
         oscillation = 0;

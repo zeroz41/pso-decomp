@@ -44,6 +44,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 BmlResource *trap_ancient01_bml_resource;
@@ -79,7 +80,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     model = get_bml_model(trap_ancient01_bml_resource, 3);
     texlist = get_bml_texlist(trap_ancient01_bml_resource, 3);
     mode = 0;
-    range = 0.5f * scale.x + 30.0f;
+    range = FUSED_MUL_ADD(0.5f, scale.x, 30.0f);
     if (scale.y < 0.0f) {
         scale.y = 0.0f;
     }

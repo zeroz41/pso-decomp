@@ -12,6 +12,7 @@
 #include "pso/render/render_util.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 static char active_challenge_title[12];
 
@@ -318,7 +319,7 @@ f32 creation_view_shift = 1.0f;
 #pragma fp_contract on
 void set_creation_projection_center(f32 shift) {
     CameraViewParams params = creation_view_parameters[0];
-    params.screen.projection.center_x = 640.0f * (0.5f + (0.72f - 0.5f) * shift);
+    params.screen.projection.center_x = 640.0f * FUSED_ADD_MUL(0.5f, (0.72f - 0.5f), shift);
     params.apply_if_overridden();
     creation_view_shift = shift;
 }

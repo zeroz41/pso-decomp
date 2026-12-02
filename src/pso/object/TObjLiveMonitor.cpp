@@ -34,6 +34,7 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 #pragma defer_codegen on
 
@@ -342,7 +343,7 @@ void TObjLiveMonitor::choose_next_screen() {
     if (this->screen_timer >= 0) {
         if (--this->screen_timer <= 0) {
             if (is_split_screen()) {
-                this->screen = (u32)(3.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f);
+                this->screen = (u32)FUSED_MUL_ADD(3.0f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f);
             } else {
                 this->screen = (u32)(5.0f * ((1.0f / 32768.0f) * (f32)rand()));
             }

@@ -23,6 +23,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -97,10 +98,10 @@ TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     view_range = 500.0f;
     model_radius = static_cast<SceneModel *>(model->model)->center[0];
     actorFlags = (s32) (actorFlags | 0x40000000);
-    bob_speed = (f32) ((0.1f * (f32) set_params[0]) + 1.0f);
+    bob_speed = (f32) FUSED_MUL_ADD(0.1f, (f32) set_params[0], 1.0f);
     bob_angle_step = (s32) (DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_speed)));
     bob_angle = (s32) (DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32) rand())));
-    bob_amplitude = (f32) ((0.1f * (f32) set_params[1]) + 0.5f);
+    bob_amplitude = (f32) FUSED_MUL_ADD(0.1f, (f32) set_params[1], 0.5f);
     bob_offset = (f32) (bob_amplitude * sin_table_lookup(bob_angle));
     spin_angle = 0;
 }

@@ -24,6 +24,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/render/model_render_state.h"
+#include "fused.h"
 
 
 #pragma push
@@ -75,7 +76,7 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
         return;
     }
     VecCopy(&center, &ground->contact->point);
-    center.y += 0.5f * ((1.0f / 32768.0f) * (f32)rand()) + 0.213456f;
+    center.y += FUSED_MUL_ADD(0.5f, ((1.0f / 32768.0f) * (f32)rand()), 0.213456f);
     basis[0].x = 0.0f;
     basis[0].y = 0.0f;
     basis[0].z = 1.0f;
@@ -198,9 +199,9 @@ TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *tex
     by = center.y;
     bz = center.z;
     for (i = 0; i < 4; i++) {
-        p->x = corners[i].x * s + bx;
-        p->y = corners[i].y * s + by;
-        p->z = corners[i].z * s + bz;
+        p->x = FUSED_MUL_ADD(corners[i].x, s, bx);
+        p->y = FUSED_MUL_ADD(corners[i].y, s, by);
+        p->z = FUSED_MUL_ADD(corners[i].z, s, bz);
         p->color = 0xFFFFFF;
         p++;
     }

@@ -51,6 +51,7 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = {NULL};
@@ -499,7 +500,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
     texlist = trap_ancient02_shared_resource->models->texlist;
     mode = 0;
     phase = 0;
-    range = 0.5f * scale.x + 30.0f;
+    range = FUSED_MUL_ADD(0.5f, scale.x, 30.0f);
     dist = range;
     reset = 30.0f + (f32)set_params[0];
     if (reset < 0) {
@@ -623,7 +624,7 @@ void TOTrapAncient02R::update_springing() {
                     case 1: {
                         DirectAttackPayload payload;
                         payload.kind = 3;
-                        payload.power = scale_by_table_value(20.0f * (f32)tech_level + 240.0f);
+                        payload.power = scale_by_table_value(FUSED_MUL_ADD(20.0f, (f32)tech_level, 240.0f));
                         target->receive_direct_attack(this, payload, NULL, -1, -1);
                         spawn_particle_effect(&scratch_vec, 185);
                         spawn_particle_effect(&scratch_vec, 186);
@@ -722,7 +723,7 @@ void TOTrapAncient02R::update_holding() {
 
 #pragma fp_contract on
 void TOTrapAncient02R::calc_trap_count() {
-    tech_level = scale.z + (2.0f * (f32)game_difficulty_selection + 1.0f);
+    tech_level = scale.z + FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
     if (tech_level < 0) {
         tech_level = 0;
     } else if (game_difficulty_selection == 3) {

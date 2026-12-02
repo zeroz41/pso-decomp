@@ -17,6 +17,7 @@
 #include "pso/math/MatrixVector.h"
 #include "pso/object/base/ObjectSetData.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 __declspec(section ".data") const char *bm_o_abe_butterfly_model_names[2] = { "abecyou_fe_obj001_cyou.gj", NULL };
 __declspec(section ".data") const char *bm_o_abe_butterfly_motion_names[2] = { "abecyou2_fe_obj001_cyou.njm", NULL };
@@ -71,7 +72,7 @@ void TButterfly::run_task() {
         } else if (lift > 4.0f) {
             this->lift = 4.0f;
         }
-        this->phase_speed = 2.0f * (0.01f * this->lift) + 0.3f;
+        this->phase_speed = FUSED_MUL_ADD(2.0f, (0.01f * this->lift), 0.3f);
         this->velocity.y = __fmadds(0.1f, 0.027f * this->lift, this->velocity.y);
         this->velocity.y = this->velocity.y - 0.027f;
         this->motion_frame = this->motion_frame + this->phase_speed;
@@ -190,7 +191,7 @@ void TButterfly::run_task() {
             break;
         }
     }
-    this->angle = this->angle + (s32)(40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 160.0f);
+    this->angle = this->angle + (s32)FUSED_MUL_ADD(40.0f, ((1.0f / 32768.0f) * (f32)rand()), 160.0f);
 }
 #pragma fp_contract reset
 

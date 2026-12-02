@@ -5,6 +5,7 @@
 #include "pso/effect/TDuelEffectString.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/math/CurvePathPoint.h"
+#include "fused.h"
 
 s32 compute_bezier_curve_point(CurvePathPoint *points, f32 scale, s32 count, s32 step, s32 closed, Vec *out, s32) {
     f32 sum;
@@ -113,7 +114,7 @@ s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step,
         total = (s32)sum;
     }
     seg = (s32)pos / total;
-    pos -= seg * sum;
+    FUSED_SUB_FROM(pos, seg, sum);
     if (closed == 0 && seg != 0) {
         VecCopy(out, &points[count - 1].pos);
         return 1;

@@ -62,6 +62,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.
@@ -236,7 +237,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
     }
     calculated_technique_params.copy(&technique_param_table[technique]);
     if (technique != TECHNIQUE_REVERSER && technique != TECHNIQUE_RYUKER) {
-        calculated_technique_params.tp_cost += level * (calculated_technique_params.tp_cost_percent / 100.0f);
+        FUSED_ADD_TO(calculated_technique_params.tp_cost, level, (calculated_technique_params.tp_cost_percent / 100.0f));
     }
     switch (technique) {
     case TECHNIQUE_FOIE:

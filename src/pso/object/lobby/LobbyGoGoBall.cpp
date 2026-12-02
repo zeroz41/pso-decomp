@@ -64,6 +64,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/math/AngleUnits.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 BmlResource *gogo_ball_bml_resource;
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -511,7 +512,7 @@ void TObjGoGoBall::draw_shadow_on_ground() {
         scale.y = s;
         scale.z = s;
         copy_argb(&saved_model_draw_color, &model_material_color);
-        k = 2.0f * t + 0.5f;
+        k = FUSED_MUL_ADD(2.0f, t, 0.5f);
         if (k >= 1.0f) {
             k = 1.0f;
         }

@@ -116,6 +116,7 @@ extern const f64 path_angle_units_per_radian[1] = {RADIANS_TO_ANGLE};
 #include "pso/ui/frontend/TAdStorySelectGC.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/MatrixOps.h"
+#include "fused.h"
 
 
 #pragma push
@@ -904,8 +905,7 @@ void TObjLobbyPigeon::update() {
     translate_matrix_vec3((u8 *)m, (u8 *)&this->path_position);
     matrix_mult_vec(m, &v, &v);
     this->random_delay =
-        (s32)(30.0f * (4.0f * ((1.0f / 32768.0f) * (f32)rand())) +
-              150.0f);
+        (s32)FUSED_MUL_ADD(30.0f, (4.0f * ((1.0f / 32768.0f) * (f32)rand())), 150.0f);
   }
 }
 #pragma fp_contract reset

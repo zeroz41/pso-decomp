@@ -64,6 +64,7 @@ struct game_command_header;
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "fused.h"
 
 
 
@@ -589,7 +590,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             } else {
                 area_scale = mine_trap_area_scale_table[get_current_floor_area()];
                 attack.power = 700.0f * area_scale *
-                               (2.0f * (0.01f * (f32)player->get_actor_level_index() + 0.1f));
+                               (2.0f * FUSED_MUL_ADD(0.01f, (f32)player->get_actor_level_index(), 0.1f));
             }
             if (attack.power < 0.0f) {
                 attack.power = 0.0f;

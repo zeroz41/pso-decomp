@@ -23,6 +23,7 @@
 #include "pso/render/DebugFont.h"
 #include "pso/math/MatrixReflect.h"
 #include "pso/system/MatrixStack.h"
+#include "fused.h"
 
 const char *bm_fs_obj_kurage_model_names[] = {"fs_obj_kurage.nj", NULL};
 const char *bm_fs_obj_kurage_motion_names[] = {"fs_obj_kurage.njm", "fs_obj_kurage.njs", NULL};
@@ -99,7 +100,7 @@ void TOKurage::run_task() {
         } else if (lift > 4.0f) {
             lift = 4.0f;
         }
-        bob_speed = 2.0f * (0.01f * lift) + 0.3f;
+        bob_speed = FUSED_MUL_ADD(2.0f, (0.01f * lift), 0.3f);
         velocity.y = __fmadds(0.1f, 0.027f * lift, velocity.y);
         velocity.y = velocity.y - 0.027f;
     } else {
@@ -267,7 +268,7 @@ void TOKurage::run_task() {
     check_player_distance();
     update_state();
     update_tilt();
-    bob_phase += (s32)(40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 160.0f);
+    bob_phase += (s32)FUSED_MUL_ADD(40.0f, ((1.0f / 32768.0f) * (f32)rand()), 160.0f);
 }
 #pragma fp_contract reset
 

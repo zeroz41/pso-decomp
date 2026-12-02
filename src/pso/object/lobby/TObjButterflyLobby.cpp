@@ -23,6 +23,7 @@
 #include "pso/system/MatrixOps.h"
 #include "pso/system/MatrixStack.h"
 #include "pso/math/AngleUnits.h"
+#include "fused.h"
 
 const char *bm_butterfly_lobby_model_names[3] = {"lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL};
 const char *bm_butterfly_lobby_motion_names[2] = {"lobby_chou00_bule.njm", NULL};
@@ -111,7 +112,7 @@ void TObjButterflyLobby::run_task() {
         } else if (this->lift > 4.0f) {
             this->lift = 4.0f;
         }
-        this->animation_speed = 2.0f * (0.01f * this->lift) + 0.3f;
+        this->animation_speed = FUSED_MUL_ADD(2.0f, (0.01f * this->lift), 0.3f);
         this->velocity.y = __fmadds(0.1f, 0.027f * this->lift, this->velocity.y);
         this->animation_frame += this->animation_speed;
         if (this->animation_frame > 5.0f) {
@@ -250,7 +251,7 @@ void TObjButterflyLobby::run_task() {
             break;
         }
     }
-    this->bob_phase += (s32)(40.0f * FRND() + 160.0f);
+    this->bob_phase += (s32)FUSED_MUL_ADD(40.0f, FRND(), 160.0f);
 }
 #pragma fp_contract reset
 

@@ -129,6 +129,7 @@
 #include "pso/item/Meseta.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/ArrayCount.h"
+#include "fused.h"
 
 
 class TObjPlayer;
@@ -1836,38 +1837,38 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         switch (this->target_attribute_mask) {
         case 1:
             if (attacker->attack_attributes[j].area == 1) {
-                elem *= 0.01f * attacker->attack_attributes[j].percent + 1.0f;
+                elem *= FUSED_MUL_ADD(0.01f, attacker->attack_attributes[j].percent, 1.0f);
             }
             break;
         case 2:
             if (attacker->attack_attributes[j].area == 2) {
-                elem *= 0.01f * attacker->attack_attributes[j].percent + 1.0f;
+                elem *= FUSED_MUL_ADD(0.01f, attacker->attack_attributes[j].percent, 1.0f);
             }
             break;
         case 4:
             if (attacker->attack_attributes[j].area == 3) {
-                elem *= 0.01f * attacker->attack_attributes[j].percent + 1.0f;
+                elem *= FUSED_MUL_ADD(0.01f, attacker->attack_attributes[j].percent, 1.0f);
             }
             break;
         case 8:
             if (attacker->attack_attributes[j].area == 4) {
-                elem *= 0.01f * attacker->attack_attributes[j].percent + 1.0f;
+                elem *= FUSED_MUL_ADD(0.01f, attacker->attack_attributes[j].percent, 1.0f);
             }
             break;
         }
     }
     dmg += elem;
-    dmg += attacker->element_attack[0] * (0.01f * (f32)(100 - element_resist[0]));
-    dmg += attacker->element_attack[1] * (0.01f * (f32)(100 - element_resist[1]));
-    dmg += attacker->element_attack[2] * (0.01f * (f32)(100 - element_resist[2]));
-    dmg += attacker->element_attack[3] * (0.01f * (f32)(100 - element_resist[3]));
-    dmg += attacker->element_attack[4] * (0.01f * (f32)(100 - element_resist[4]));
+    FUSED_ADD_TO(dmg, attacker->element_attack[0], (0.01f * (f32)(100 - element_resist[0])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[1], (0.01f * (f32)(100 - element_resist[1])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[2], (0.01f * (f32)(100 - element_resist[2])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[3], (0.01f * (f32)(100 - element_resist[3])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[4], (0.01f * (f32)(100 - element_resist[4])));
     total = 0.0f;
     for (i = 0; i < this->body_count; i++) {
         if (bodies[i].flags & 0x04000000) {
             bodies[i].flags &= ~0x04000000;
             VecCopy(&hit, &bodies[i].center);
-            d = dmg - 0.2f * this->dfp - bodies[i].defense;
+            d = FUSED_SUB_MUL(dmg, 0.2f, this->dfp) - bodies[i].defense;
             if (d < 0.0f) {
                 d = 0.0f;
                 this->try_apply_damage(&hit, (s32)d);

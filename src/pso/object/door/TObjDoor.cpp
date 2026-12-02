@@ -30,6 +30,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/ui/hud/TRaderMapCore.h"
+#include "fused.h"
 
 struct BmlResource;
 struct NJS_TEXLIST;
@@ -244,7 +245,7 @@ void TObjDoor::update_locked_pulse() {
 #pragma fp_contract on
 void TObjDoor::update_anim() {
     this->phase += 768;
-    this->glow = 0.2f * sin_table_lookup(this->phase) + 0.4f;
+    this->glow = FUSED_MUL_ADD(0.2f, sin_table_lookup(this->phase), 0.4f);
 }
 #pragma fp_contract reset
 
