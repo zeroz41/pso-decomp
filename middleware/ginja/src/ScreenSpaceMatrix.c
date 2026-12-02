@@ -10,7 +10,7 @@
 
 
 // Maps (x, y, 1) / -w of a screen-space vertex onto the view the projection draws with.
-void load_screen_space_matrix() {
+void load_screen_space_matrix(void) {
     Mtx34 m;
     f32 z;
     f32 s;
@@ -28,7 +28,7 @@ void load_screen_space_matrix() {
 
 #pragma push
 #pragma scheduling off
-void load_camera_view_matrix() {
+void load_camera_view_matrix(void) {
     GXLoadPosMtxImm(*current_matrix, GX_PNMTX0);
 }
 #pragma pop

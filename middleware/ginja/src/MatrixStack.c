@@ -20,7 +20,6 @@
 
 
 
-extern "C" {
 void rotate_matrix_x(MtxP matrix, s32 angle) {
     GC_Mtx rotation;
     MtxP selected;
@@ -31,9 +30,8 @@ void rotate_matrix_x(MtxP matrix, s32 angle) {
         PSMTXConcat(selected, rotation, selected);
     }
 }
-}
 
-extern "C" void concat_matrix(MtxP dest, const f32 (*source)[4]) {
+void concat_matrix(MtxP dest, const f32 (*source)[4]) {
     MtxP elements = dest;
     const f32 (*selected_source)[4] = source;
     if (elements == NULL) {
@@ -59,7 +57,6 @@ void premultiply_matrix(MtxP dest, const f32 (*source)[4]) {
     PSMTXConcat(selected_source, elements, elements);
 }
 
-extern "C" {
 asm f32 normalize_vector(Vec *v) {
 #include "orig_asm/MatrixStack/normalize_vector.inc"
 }
@@ -73,7 +70,6 @@ s32 push_matrix_from(void *src) {
     current_matrix = next;
     return 1;
 }
-}
 
 s32 pop_matrices(s32 count) {
     GC_Mtx *new_top;
@@ -84,11 +80,9 @@ s32 pop_matrices(s32 count) {
     current_matrix = new_top;
     return 1;
 }
-extern "C" {
 
 asm void transform_point_by_current_matrix(const f32 *src, Vec *dst) {
 #include "orig_asm/MatrixStack/transform_point_by_current_matrix.inc"
-}
 }
 
 void concat_quaternion_rotation(const f32 *quat) {
@@ -116,7 +110,6 @@ void apply_quat_rotation(f32 w, f32 *xyz) {
 // {0.0f, 0.0f}: rotate_vector_by_current_matrix pairs the first with z so the translation column drops out
 // (name inferred). The original keeps these zeros in .sdata, which only an aggregate gets: a scalar zero goes to .sbss.
 static f32 rotation_zero[2] = {0.0f, 0.0f};
-extern "C" {
 
 asm void rotate_vector_by_current_matrix(const Vec *src, Vec *dst) {
 #include "orig_asm/MatrixStack/rotate_vector_by_current_matrix.inc"
@@ -146,7 +139,6 @@ asm void scale_current_matrix(const f32 *v) {
 
 asm void post_translate_matrix(const f32 *v) {
 #include "orig_asm/MatrixStack/post_translate_matrix.inc"
-}
 }
 
 void swap_gvrt_word(u32 *p) {
@@ -194,7 +186,7 @@ s32 init_texture_from_gvr_desc(GinjaTextureState *texture, GvrTextureDesc *desc)
     return 1;
 }
 
-s32 is_gvm_load_ok() {
+s32 is_gvm_load_ok(void) {
     if (texture_transfer_pending() == 0) {
         return 1;
     }

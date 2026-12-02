@@ -22,7 +22,6 @@ __declspec(section ".rodata") extern const BlendModeFactorTable gx_blend_mode_ta
 extern GC_Mtx node_saved_matrix;
 
 ModelNodeCallback model_node_callback;
-extern "C" {
 
 void set_model_node_callback(ModelNodeCallback callback) {
     model_node_callback = callback;
@@ -38,7 +37,6 @@ void draw_ginja_model_with_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 fra
     if (ginja_draw_end_callback != NULL) {
         ginja_draw_end_callback();
     }
-}
 }
 #pragma push
 #pragma peephole off
@@ -180,8 +178,8 @@ void apply_cached_blend_mode(s32 enable_blend) {
     }
 }
 
-__declspec(section ".rodata") extern const BlendModeFactorTable gx_blend_mode_table = {{255, 255, 6, 2, 7, 3, 5, 3, 4, 2, 1, 0}};
-__declspec(section ".rodata") extern const u32 cached_blend_factor_table[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+__declspec(section ".rodata") const BlendModeFactorTable gx_blend_mode_table = {{255, 255, 6, 2, 7, 3, 5, 3, 4, 2, 1, 0}};
+__declspec(section ".rodata") const u32 cached_blend_factor_table[8] = {0, 1, 2, 3, 4, 5, 6, 7};
 
 
 GC_Mtx node_saved_matrix;

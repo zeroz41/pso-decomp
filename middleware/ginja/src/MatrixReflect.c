@@ -7,8 +7,6 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-extern "C" {
-
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
@@ -16,10 +14,11 @@ extern "C" {
 static inline f32 msl_sqrtf(f32 x) {
     if (x > 0.0f) {
         f64 guess = __frsqrte((f64)x);
+        volatile f32 y;
         guess = (0.5) * guess * ((3.0) - guess * guess * x);
         guess = (0.5) * guess * ((3.0) - guess * guess * x);
         guess = (0.5) * guess * ((3.0) - guess * guess * x);
-        volatile f32 y = (f32)(x * guess);
+        y = (f32)(x * guess);
         return y;
     }
     return x;
@@ -66,6 +65,4 @@ void rotate_matrix_y(MtxP matrix, s32 angle) {
         PSMTXRotRad(rotation, 'y', (f32)(ANGLE_TO_RADIANS * (f64)angle));
         PSMTXConcat(selected, rotation, selected);
     }
-}
-
 }

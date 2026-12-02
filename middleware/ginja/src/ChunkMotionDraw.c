@@ -9,11 +9,11 @@
 
 
 
-void clear_chunk_strip_blend_flags() {
+void clear_chunk_strip_blend_flags(void) {
     chunk_render_flags &= 0xFFFFF9FF;
 }
 
-void set_chunk_draw_end_callback(void (*callback)()) {
+void set_chunk_draw_end_callback(void (*callback)(void)) {
     player_chunk_draw_end_callback = callback;
 }
 
@@ -69,11 +69,11 @@ void draw_chunk_model_with_shape_motion(NJS_OBJECT *child, NJS_MOTION *motion, N
     end_chunk_draw();
 }
 
-void set_motion_packed_rotation() {
+void set_motion_packed_rotation(void) {
     motion_packed_rotation_mode = 1;
 }
 
-void clear_motion_packed_rotation() {
+void clear_motion_packed_rotation(void) {
     motion_packed_rotation_mode = 0;
 }
 void draw_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame, ModelDrawCallback draw_model) {

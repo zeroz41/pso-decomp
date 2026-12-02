@@ -25,23 +25,23 @@ void set_ginja_vertex_arrays(GinjaVertexArray *array);
 void set_color_blend_mode(s32 mode, s32 source, s32 destination, s32 operation);
 void end_ginja_model_draw(void);
 s32 get_ginja_vertex_descriptor_type(u32 value, s32 attribute);
-void ginja_load_texture_slot(u32 texture_word, u32);
+void ginja_load_texture_slot(u32 texture_word, u32 changed);
 void ginja_set_alpha_compare(u8 ref);
-void ginja_set_vertex_format(u32 format, u32);
+void ginja_set_vertex_format(u32 format, u32 changed);
 void load_ginja_model_matrices(int matrix_id);
 void prepare_ginja_model(void);
 // Global colour parameters, packed 0xRRGGBBAA.
-void set_global_color_rgba(u32 v, u32);
-void set_global_color_rgba_alt_b(u32 v, u32);
+void set_global_color_rgba(u32 v, u32 changed);
+void set_global_color_rgba_alt_b(u32 v, u32 changed);
 void set_global_effect_state(s32 global_effect_state);
 s32 queue_model_draw_current_matrix(void *model);
-void set_ginja_blend_param(u32 x, u32);
+void set_ginja_blend_param(u32 x, u32 changed);
 void set_ginja_channel_counts(u32 value, u32 changed);
 void set_ginja_channel_ctrl(s32 channel, s32 flags);
-void set_ginja_indexed_vtx_desc(u32 value, u32);
-void set_ginja_material_color(u32 v, u32);
-void set_ginja_tev_order(u32 parameter, u32);
-void set_ginja_texcoord_gen(u32 ginja_texcoord_gen, u32);
+void set_ginja_indexed_vtx_desc(u32 value, u32 changed);
+void set_ginja_material_color(u32 v, u32 changed);
+void set_ginja_tev_order(u32 parameter, u32 changed);
+void set_ginja_texcoord_gen(u32 ginja_texcoord_gen, u32 changed);
 u32 update_ginja_cached_parameter(s32 i, u32 v);
 
 #ifdef __cplusplus

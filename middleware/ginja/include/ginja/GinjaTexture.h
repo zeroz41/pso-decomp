@@ -27,7 +27,7 @@ extern s32 texture_state_count;
 extern GinjaSurfaceState *texture_surfaces;
 extern s32 texture_surface_count;
 
-// GinjaTextureTable.cpp
+// GinjaTextureTable.c
 void init_texture_tables(GinjaTextureState *states, s32 count, GinjaSurfaceState *surfaces, s32 surface_count);
 void init_texture_states(GinjaTextureState *states, s32 count);
 void init_texture_surfaces(GinjaSurfaceState *surfaces, s32 count);

@@ -29,7 +29,7 @@ LAYOUT_ASSERT(SceneProjectionState_size, sizeof(SceneProjectionState) == 0x58);
 
 extern SceneProjectionState scene_projection_state;
 
-// GinjaPerspective.cpp: constants of set_perspective_projection_from_fov.
+// GinjaPerspective.c: constants of set_perspective_projection_from_fov.
 extern const f32 fov_angle_scale;
 extern const f64 angle_to_degrees;
 extern const f64 radians_to_angle;

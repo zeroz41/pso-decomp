@@ -16,11 +16,11 @@ void set_render_rect(GinjaTextureInput *input, void *pixels, s32 format, s32 wid
 #pragma peephole off
 void set_texture_name(NJS_TEXNAME *entry, GinjaTextureInput *input, u32 index, u32 attributes) {
     if (attributes & NJD_TEXATTR_TYPE_MEMORY) {
-        entry->filename = reinterpret_cast<char *>(input);
+        entry->filename = (char *)input;
         entry->attr = attributes;
         entry->global_index = index;
     } else {
-        entry->filename = reinterpret_cast<char *>(input);
+        entry->filename = (char *)input;
         entry->attr = attributes;
         entry->global_index = index;
     }

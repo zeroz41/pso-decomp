@@ -26,19 +26,19 @@ typedef void (*GinjaPostCallback)(u8 first);
 
 u32 ginja_blend_override = 0x250F;
 
-s32 ginja_global_effect_state;
-GinjaDrawEndCallback ginja_draw_end_callback;
-GinjaPreCallback ginja_pre_channel_callback;
-GinjaPreCallback ginja_pre_texgen_callback;
-GinjaPreCallback ginja_pre_tev_callback;
-GinjaPostCallback ginja_post_channel_callback;
-GinjaPostCallback ginja_post_texgen_callback;
-GinjaPostCallback ginja_post_tev_callback;
-s32 ginja_texcoord_gen_enabled;
-u32 ginja_draw_list_state;
 s32 ginja_draw_list_mask;
-
+u32 ginja_draw_list_state;
+s32 ginja_texcoord_gen_enabled;
+GinjaPostCallback ginja_post_tev_callback;
+GinjaPostCallback ginja_post_texgen_callback;
+GinjaPostCallback ginja_post_channel_callback;
+GinjaPreCallback ginja_pre_tev_callback;
+GinjaPreCallback ginja_pre_texgen_callback;
+GinjaPreCallback ginja_pre_channel_callback;
+GinjaDrawEndCallback ginja_draw_end_callback;
 GinjaMaterialCache ginja_material_cache;
+
+s32 ginja_global_effect_state;
 
 // Lookup tables, defined at the end of the file.
 extern GinjaParameterHandler ginja_parameter_handlers[11];
@@ -87,7 +87,7 @@ u32 update_ginja_cached_parameter(s32 i, u32 v) {
   return r;
 }
 
-void set_ginja_indexed_vtx_desc(u32 value, u32) {
+void set_ginja_indexed_vtx_desc(u32 value, u32 changed) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, (GXAttrType)get_ginja_vertex_descriptor_type(value, 1));
     GXSetVtxDesc(GX_VA_NRM, (GXAttrType)get_ginja_vertex_descriptor_type(value, 2));
@@ -187,7 +187,7 @@ void set_ginja_channel_counts(u32 flags, u32 mask) {
 #pragma push
 #pragma scheduling off
 #pragma peephole off
-void set_ginja_material_color(u32 v, u32) {
+void set_ginja_material_color(u32 v, u32 changed) {
     GXColor fallback = {0, 0, 0, 0x7F};
     GXColor *mat;
     NJS_ARGB add;
@@ -220,7 +220,7 @@ void set_ginja_material_color(u32 v, u32) {
 #pragma scheduling off
 #pragma peephole off
 
-void set_global_color_rgba(u32 v, u32) {
+void set_global_color_rgba(u32 v, u32 changed) {
     ginja_material_cache.global_color.r = (v & 0xFF000000) >> 24;
     ginja_material_cache.global_color.g = (v & 0xFF0000) >> 16;
     ginja_material_cache.global_color.b = (v & 0xFF00) >> 8;
@@ -231,7 +231,7 @@ void set_global_color_rgba(u32 v, u32) {
 #pragma push
 #pragma scheduling off
 #pragma peephole off
-void set_global_color_rgba_alt_b(u32 v, u32) {
+void set_global_color_rgba_alt_b(u32 v, u32 changed) {
     ginja_material_cache.global_color_alt_b.r = (v & 0xFF000000) >> 24;
     ginja_material_cache.global_color_alt_b.g = (v & 0xFF0000) >> 16;
     ginja_material_cache.global_color_alt_b.b = (v & 0xFF00) >> 8;
@@ -242,7 +242,7 @@ void set_global_color_rgba_alt_b(u32 v, u32) {
 #pragma push
 #pragma scheduling off
 #pragma peephole off
-void set_ginja_blend_param(u32 x, u32) {
+void set_ginja_blend_param(u32 x, u32 changed) {
     if ((u32)model_render_flags & 0x8000) {
         x = ginja_blend_override;
     }
@@ -251,24 +251,28 @@ void set_ginja_blend_param(u32 x, u32) {
 }
 #pragma pop
 
-void ginja_set_vertex_format(u32 format, u32) {
+void ginja_set_vertex_format(u32 format, u32 changed) {
     GXSetVtxAttrFmt(GX_VTXFMT0, ginja_vertex_attributes[(format & 0xFF0000) >> 16], ginja_vertex_component_counts[(format & 0xF000) >> 12], ginja_vertex_component_types[(format & 0xF00) >> 8], format);
 }
 
-void ginja_load_texture_slot(u32 texture_word, u32) {
+void ginja_load_texture_slot(u32 texture_word, u32 changed) {
     ginja_material_cache.texture = texture_word;
     ginja_material_cache.blend_valid |= 2;
     load_list_texture(texture_word & 0x1FFF, (texture_word & 0xC0000) >> 18, (texture_word & 0x30000) >> 16, (texture_word & 0x6000) >> 13);
 }
 
-void set_ginja_tev_order(u32 parameter, u32) {
+void set_ginja_tev_order(u32 parameter, u32 changed) {
     u32 selectedStage = (parameter & 0xF000) >> 12;
+    GXTevStageID stage;
+    GXTexCoordID coordinate;
+    GXTexMapID texture;
+    GXChannelID channel;
     if ((u32)model_render_flags & 0x80000)
         selectedStage += ginja_material_cache.tev_stage_offset;
-    GXTevStageID stage = (GXTevStageID)selectedStage;
-    GXTexCoordID coordinate = ginja_texcoord_ids[(parameter & 0xF00) >> 8];
-    GXTexMapID texture = ginja_texmap_ids[(parameter & 0xF0) >> 4];
-    GXChannelID channel = (GXChannelID)(parameter & 0xF);
+    stage = (GXTevStageID)selectedStage;
+    coordinate = ginja_texcoord_ids[(parameter & 0xF00) >> 8];
+    texture = ginja_texmap_ids[(parameter & 0xF0) >> 4];
+    channel = (GXChannelID)(parameter & 0xF);
     if (texture == GX_TEXMAP_NULL)
         GXSetTevOp((GXTevStageID)selectedStage, GX_PASSCLR);
     else
@@ -276,7 +280,7 @@ void set_ginja_tev_order(u32 parameter, u32) {
     GXSetTevOrder(stage, coordinate, texture, channel);
 }
 
-void set_ginja_texcoord_gen(u32 ginja_texcoord_gen, u32) {
+void set_ginja_texcoord_gen(u32 ginja_texcoord_gen, u32 changed) {
     u32 idx;
     GXTexCoordID coord;
     u32 func;
@@ -324,10 +328,11 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
         GXSetZMode(GX_TRUE, GX_ALWAYS, GX_FALSE);
     } else if (ginja_material_cache.textured == 0) {
         u32 blend = ginja_material_cache.blend;
+        GXBlendMode mode;
         if ((u32)(model_render_flags & 0x8000) != 0) {
             blend = ginja_blend_override;
         }
-        GXBlendMode mode = (GXBlendMode)((blend & 0xC000) >> 14);
+        mode = (GXBlendMode)((blend & 0xC000) >> 14);
         GXSetBlendMode(mode, (GXBlendFactor)((blend & 0x3800) >> 11), (GXBlendFactor)((blend & 0x700) >> 8),
                        (GXLogicOp)(blend & 0xFF));
         GXSetZCompLoc(GX_FALSE);
@@ -350,6 +355,7 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
             if ((u32)(model_render_flags & 0x8000) != 0) {
                 u16 texture = ginja_material_cache.texture & 0x1FFF;
                 u8 opaque = 1;
+                const u32 *format;
                 if ((u32)(ginja_draw_list_state & 8) == 0 &&
                     (u32)(ginja_draw_list_state & 2) != 0 &&
                     (ginja_draw_list_mask & 1)) {
@@ -364,12 +370,12 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
                     0.0f != model_material_color.a) {
                     opaque = 0;
                 }
-                const u32 &format = current_render_context->textures->textures[texture].texture->surface->header.format;
+                format = &current_render_context->textures->textures[texture].texture->surface->header.format;
                 GXSetZCompLoc(GX_FALSE);
                 if (opaque) {
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
                     ginja_set_alpha_compare(0);
-                } else if (format == GX_TF_CMPR) {
+                } else if (*format == GX_TF_CMPR) {
                     GXSetZCompLoc(GX_FALSE);
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
                     ginja_set_alpha_compare(0);
@@ -441,7 +447,7 @@ void set_ginja_vertex_arrays(GinjaVertexArray *array) {
     }
 }
 
-GinjaMaterialCache *invalidate_ginja_inherited_state() {
+GinjaMaterialCache *invalidate_ginja_inherited_state(void) {
   GinjaMaterialCache *state = &ginja_material_cache;
   if ((state->inherited_flags ^ model_render_flags) & 0x80000) {
     state->inherited_flags = model_render_flags;
@@ -454,7 +460,7 @@ GinjaMaterialCache *invalidate_ginja_inherited_state() {
 
 
 s32 draw_ginja_model_lists(void *model_data) {
-  const GinjaModel *model = static_cast<const GinjaModel *>(model_data);
+  const GinjaModel *model = (const GinjaModel *)model_data;
   s32 secondaryCount;
   const GinjaDrawRecord *secondary;
   const GinjaDrawRecord *primary;
@@ -501,11 +507,12 @@ s32 draw_ginja_model_lists(void *model_data) {
 }
 
 void prepare_ginja_model(void) {
+    s32 i;
     if (ginja_draw_flags & 2) {
         disable_scene_fog();
         apply_scene_fog();
     }
-    for (s32 i = 0; i < ARRAY_COUNT(ginja_material_cache.dirty); ++i) {
+    for (i = 0; i < ARRAY_COUNT(ginja_material_cache.dirty); ++i) {
         ginja_material_cache.parameters[i] = 0;
         ginja_material_cache.dirty[i] = -1;
     }

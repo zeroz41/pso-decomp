@@ -4,8 +4,20 @@
 #include "types.h"
 
 #ifdef __cplusplus
+// Named by its struct tag in C++: including the SDK header here would change the game units that include this one
+// (renumbered local labels, extra .rodata).
+struct _GXLightObj;
+#else
+// C needs an array's element type complete.
+#include <dolphin/gx/GXStruct.h>
+#endif
+
+#ifdef __cplusplus
 extern "C" {
 #endif
+
+// The five GX light objects (0x40 bytes each), one per light slot: 0 is the scene light, 2..4 the point lights.
+extern struct _GXLightObj gx_light_objects[];
 
 // The GX light mask bit of each light slot.
 extern u32 light_slot_mask_table[5];

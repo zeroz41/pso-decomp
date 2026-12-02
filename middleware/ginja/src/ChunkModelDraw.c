@@ -37,33 +37,29 @@
 
 
 
-extern "C" {
 void transform_chunk_object_tree(NJS_OBJECT *object, s32 (*draw)(void *model));
 void draw_strip_list_pos_nrm(s16 *list, ChunkCachedVertex *verts, u32 info);
 void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info);
 void draw_triangle_strips(s16 *list, ChunkCachedVertex *verts, u32 info);
 void draw_chunk_textured_strips(s16 *list, ChunkCachedVertex *verts, u32 info, s32 large);
-}
 
 char chunk_memory_assert_message[19] = "CHNK MEMORY ASSERT";
-GC_Mtx chunk_object_current_matrix;
-
-s32 chunk_previous_strip_flags;
-u32 chunk_strip_dirty_flags;
-u8 chunk_tev_stage_extra;
-u8 chunk_texgen_extra;
-void (*player_chunk_draw_end_callback)();
-u32 chunk_has_vertex_colors;
-u32 chunk_vertex_cache_flags;
-ChunkCacheRecording* chunk_vertex_cache_state;
-s32 chunk_texture_record_index;
-u32 chunk_blend_header_bits;
-u32 lbl_805D77F4;
-u32 chunk_render_flags;
-s32 chunk_vertex_cache_size;
 ChunkCachedVertex *chunk_vertex_cache_buffer;
 
-extern "C" {
+s32 chunk_vertex_cache_size;
+u32 chunk_render_flags;
+u32 lbl_805D77F4;
+u32 chunk_blend_header_bits;
+s32 chunk_texture_record_index;
+ChunkCacheRecording* chunk_vertex_cache_state;
+u32 chunk_vertex_cache_flags;
+u32 chunk_has_vertex_colors;
+void (*player_chunk_draw_end_callback)(void);
+u8 chunk_texgen_extra;
+u8 chunk_tev_stage_extra;
+u32 chunk_strip_dirty_flags;
+s32 chunk_previous_strip_flags;
+GC_Mtx chunk_object_current_matrix;
 
 #pragma push
 #pragma peephole off
@@ -127,9 +123,7 @@ void transform_chunk_object_tree(NJS_OBJECT *object, s32 (*draw)(void *model)) {
         object = object->sibling;
     } while (object != NULL);
 }
-}
 
-extern "C" {
 // One store loop writes the current 3x4 as these pairs: reorder_current_matrix_ps
 // falls into it, and push_reordered_matrix_ps advances the matrix slot by 0x30 and
 // branches to it.
@@ -154,11 +148,13 @@ static void transform_chunk_vertex(const ChunkVertexPosNormal *src, const ChunkP
 
 void transform_chunk_vertices_weighted(ChunkVertexJob *job, ChunkPairedMatrix *matrix, u32 accumulate) {
     const WeightedChunkVertex *src = (const WeightedChunkVertex *)job->src;
-    for (s32 i = 0; i < job->count; ++i, ++src) {
+    s32 i;
+    for (i = 0; i < job->count; ++i, ++src) {
         ChunkCachedVertex *dst = (ChunkCachedVertex *)(job->dst + src->index * sizeof(ChunkCachedVertex));
         ChunkCachedVertex transformed;
+        f32 weight;
         transform_chunk_vertex(&src->vertex, matrix, &transformed);
-        f32 weight = src->weight * (1.0f / 256.0f);
+        weight = src->weight * (1.0f / 256.0f);
         if (accumulate) {
             dst->pos.x = fmaf(transformed.pos.x, weight, dst->pos.x);
             dst->pos.y = fmaf(transformed.pos.y, weight, dst->pos.y);
@@ -278,9 +274,10 @@ void transform_chunk_vertices_pos_normal_color(ChunkVertexJob *job, GC_Mtx *matr
     ChunkVertexNormalColor *src = (ChunkVertexNormalColor *)job->src;
     ChunkCachedVertex *dst = (ChunkCachedVertex *)job->dst;
     while (n-- > 0) {
+        f32 color;
         transform_point_by_current_matrix(&src->pos.x, &dst->pos);
         rotate_vector_by_current_matrix(&src->normal, &dst->normal);
-        f32 color = src->color;
+        color = src->color;
         src++;
         dst->color = color;
         dst++;
@@ -366,7 +363,6 @@ void draw_strip_list_pos_nrm(s16 *list, ChunkCachedVertex *verts, u32 info) {
         } while (--n != 0);
     } while (--count != 0);
 }
-}
 s32 dispatch_chunk_vertex_list(u32*, ChunkCachedVertex*);
 #pragma pop
 
@@ -422,7 +418,7 @@ void apply_chunk_texture_command(s32 header, s32 texture_word) {
     chunk_texture_record_index = texture_id;
 }
 
-void setup_tev_passclr() {
+void setup_tev_passclr(void) {
     GXSetNumTevStages(1);
     GXSetNumTexGens(0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
@@ -568,7 +564,6 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
 }
 
 #pragma push
-#pragma bool off
 #pragma opt_propagation off
 void dispatch_chunk_polygon_list(s16 *list, ChunkCachedVertex *vertex_buffer) {
     struct CommandState {
@@ -697,7 +692,7 @@ s32 dispatch_chunk_vertex_list(u32 *list, ChunkCachedVertex *buffer) {
     return total;
 }
 
-void setup_model_draw_state(void *) {
+void setup_model_draw_state(void *model) {
     Mtx34 scale;
     Mtx34 trans;
     Mtx34 m;
@@ -723,7 +718,7 @@ void setup_model_draw_state(void *) {
     GXSetZCompLoc(GX_FALSE);
 }
 
-void end_chunk_draw() {
+void end_chunk_draw(void) {
     if ((u32) (ginja_draw_flags & 2) != 0) {
         enable_scene_fog();
         apply_scene_fog();
@@ -877,7 +872,7 @@ void set_chunk_render_flags(u32 flags) {
     chunk_render_flags = flags;
 }
 
-void clear_chunk_render_flags() {
+void clear_chunk_render_flags(void) {
     chunk_render_flags = 0;
 }
 

@@ -77,19 +77,19 @@ void submit_chunk_material_color(s32 type, s16 *data);
 
 void set_chunk_render_flags(u32 flags);
 
-void clear_chunk_render_flags();
+void clear_chunk_render_flags(void);
 
 // Clears the translucent (0x200) and opaque (0x400) strip marks that
 // set_chunk_blend_depth_mode leaves in chunk_render_flags.
-void clear_chunk_strip_blend_flags();
+void clear_chunk_strip_blend_flags(void);
 // Called by end_chunk_draw after every chunk model.
-extern void (*player_chunk_draw_end_callback)();
-void set_chunk_draw_end_callback(void (*callback)());
+extern void (*player_chunk_draw_end_callback)(void);
+void set_chunk_draw_end_callback(void (*callback)(void));
 // A chunk model draw is setup_model_draw_state, draw_chunk_vertices_cached
 // for every model in the tree, then end_chunk_draw.
 void setup_model_draw_state(void *model);
 s32 draw_chunk_vertices_cached(void *model);
-void end_chunk_draw();
+void end_chunk_draw(void);
 
 // Draws model posed by motion and deformed by shape (a Ninja shape motion) at frame.
 void draw_chunk_model_with_shape_motion(NJS_OBJECT *model, NJS_MOTION *motion, NJS_MOTION *shape, f32 frame);
@@ -101,11 +101,11 @@ void draw_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame, ModelDra
 void draw_object_tree_recursive(NJS_OBJECT *node);
 // Motions sample packed (16-bit) rotation keys while set.
 extern s32 motion_packed_rotation_mode;
-void set_motion_packed_rotation();
-void clear_motion_packed_rotation();
+void set_motion_packed_rotation(void);
+void clear_motion_packed_rotation(void);
 void traverse_animated_node_tree(NJS_OBJECT *node);
 
-// ShapeMotionDraw.cpp: shape motions (per-node vertex and normal keys).
+// ShapeMotionDraw.c: shape motions (per-node vertex and normal keys).
 // The state a shape motion is sampled with: the first part of a
 // MotionContext, without the samplers. Each node's row of NJS_MOTION::mdata
 // holds vertex and normal shape keys (NJS_MKEY_P) and their counts.
@@ -134,7 +134,7 @@ void sample_shape_vertices(void **src, void **dst);
 void interpolate_shape_vertices(void *vertex_keys, u32 vertex_key_count, void *normal_keys, u32 normal_key_count,
                                 f32 frame, u32 *src, void **out);
 void set_shape_motion_row_stride(s32 channels);
-void advance_shape_motion_row();
+void advance_shape_motion_row(void);
 void bind_shape_motion(NJS_MOTION *shape, f32 frame);
 void select_shape_motion_context(s32 index);
 // The buffer interpolate_shape_vertices writes vertex lists to.

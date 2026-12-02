@@ -21,7 +21,6 @@ GXTexMapID list_texture_map_table[10] = {
 };
 GXTexObj list_texture_tex_obj;
 
-extern "C" {
 #pragma push
 #pragma scheduling off
 f32 xyz_distance(const Vec *a, const Vec *b) {
@@ -44,7 +43,6 @@ f32 xyz_distance(const Vec *a, const Vec *b) {
     return r;
 }
 #pragma pop
-}
 
 void calc_box_bounds(Vec *corners, Vec *min, Vec *max) {
     s32 i;

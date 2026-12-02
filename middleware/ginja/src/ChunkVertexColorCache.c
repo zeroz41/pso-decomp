@@ -2,10 +2,10 @@
 #include "dolphin/mtx.h"
 #include <ginja/DebugFont.h>
 
-void cache_chunk_vertex_colors(ChunkVertexJob *job, GC_Mtx *) {
+void cache_chunk_vertex_colors(ChunkVertexJob *job, GC_Mtx *matrix) {
     s32 count = job->count;
-    const ColoredChunkVertex *src = reinterpret_cast<const ColoredChunkVertex *>(job->src);
-    CachedChunkVertex *dst = reinterpret_cast<CachedChunkVertex *>(job->dst);
+    const ColoredChunkVertex *src = (const ColoredChunkVertex *)job->src;
+    CachedChunkVertex *dst = (CachedChunkVertex *)job->dst;
     f32 normalY;
     f32 normalXZ;
     normalXZ = 0.0f;

@@ -33,7 +33,7 @@ LAYOUT_ASSERT(CollisionSphereRadiusOffset, offsetof(CollisionSphere, radius) == 
 
 typedef struct Line { Vec origin; Vec direction; } Line;
 
-// BoxOverlap.cpp
+// BoxOverlap.c
 // 1 if the boxes minA..maxA and minB..maxB (axis-aligned) overlap.
 s32 test_aabb_overlap(Vec *minA, Vec *maxA, Vec *minB, Vec *maxB);
 // The area of the triangle a, b, c.
@@ -47,13 +47,13 @@ s32 quad_projection_overlap_mask(Vec *a, Vec *b);
 // 1 if two boxes (eight corners each, as built by build_collision_box_corners) touch.
 s32 test_box_overlap(Vec *cornersA, Vec *cornersB);
 
-// BoxSphereContact.cpp
+// BoxSphereContact.c
 // 1 if the sphere touches a face of the box or lies inside it.
 s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere);
 // 1 if the two spheres touch.
 s32 spheres_overlap(CollisionSphere *a, CollisionSphere *b);
 
-// PointLineDistance.cpp
+// PointLineDistance.c
 // The distance from p to the line l; the closest point on l goes to out when it is not NULL.
 f32 project_point_onto_line(Vec *p, Line *l, Vec *out);
 

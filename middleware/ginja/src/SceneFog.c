@@ -6,11 +6,11 @@
 #include <ginja/GinjaView.h>
 #include <ginja/RenderSbssGlobals.h>
 
-s32 scene_fog_type;
-f32 scene_fog_end_distance;
-f32 scene_fog_start_distance;
-GXColor scene_fog_color;
 s8 scene_fog_enable_flag;
+GXColor scene_fog_color;
+f32 scene_fog_start_distance;
+f32 scene_fog_end_distance;
+s32 scene_fog_type;
 
 // {0.0f, 1.0f} in .sdata; identity_current_matrix_ps loads the 1.0f.
 f32 identity_matrix_ps_constants[2] = {0.0f, 1.0f};
@@ -23,11 +23,11 @@ asm void push_identity_matrix_ps(void) {
 #include "orig_asm/SceneFog/push_identity_matrix_ps.inc"
 }
 
-void enable_scene_fog() {
+void enable_scene_fog(void) {
     scene_fog_enable_flag = 1;
 }
 
-void disable_scene_fog() {
+void disable_scene_fog(void) {
     scene_fog_enable_flag = 0;
 }
 
@@ -50,7 +50,7 @@ void set_scene_fog_type(s32 type) {
     scene_fog_type = type;
 }
 
-void apply_scene_fog() {
+void apply_scene_fog(void) {
     s32 type;
     if (scene_fog_enable_flag != 0) {
         type = scene_fog_type;
@@ -63,7 +63,7 @@ void apply_scene_fog() {
 
 #pragma push
 #pragma scheduling off
-void reset_scene_fog() {
+void reset_scene_fog(void) {
     set_scene_fog_color(0xFFFFFFFF);
     set_scene_fog_distances(0.0f, 1000000.0f);
     set_scene_fog_type(GX_FOG_PERSP_LIN);

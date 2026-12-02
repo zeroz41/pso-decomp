@@ -11,7 +11,7 @@ void draw_particle_strip(ParticleStripVertex *vertices, s32 count, s32 blended) 
     end_particle_draw();
 }
 
-void end_particle_draw() {
+void end_particle_draw(void) {
     end_primitive_draw();
 }
 

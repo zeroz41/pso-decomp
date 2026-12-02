@@ -1,7 +1,6 @@
 #include "types.h"
 #include <ginja/GinjaTextureAlloc.h>
 #include <ginja/GinjaTextureHeader.h>
-extern "C" {
 #pragma push
 #pragma scheduling off
 #pragma peephole off
@@ -15,4 +14,3 @@ s32 init_texture_header_and_alloc(GinjaTextureHeader *header, u32 width, u32 hei
     return result;
 }
 #pragma pop
-}

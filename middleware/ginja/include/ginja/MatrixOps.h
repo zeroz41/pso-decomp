@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-// The matrix stack's transforms (DebugFont.cpp .. MatrixStack) that the
+// The matrix stack's transforms (DebugFont.c .. MatrixStack) that the
 // other module headers do not declare yet. A NULL matrix is the current one.
 void rotate_matrix_x(MtxP matrix, s32 angle);
 void rotate_matrix_z(MtxP matrix, s32 angle);

@@ -13,6 +13,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXLighting.h>
 #undef PSO_SDK_COMPACT_MATH
+#include <ginja/gjLight.h>
 #include "ArrayCount.h"
 
 // Defined at the end of the unit.
@@ -25,7 +26,7 @@ u32 keyboard_pad_button_count = 12;
 #pragma push
 #pragma scheduling off
 
-void init_pad_slots_and_read(s32, s32, s32) {
+void init_pad_slots_and_read(s32 unused_a, s32 unused_b, s32 unused_c) {
     keyboard_control_pad_slots[0].conn = pad_slot_state_buffer;
     keyboard_control_pad_slots[1].conn = &pad_slot_state_buffer[30];
     keyboard_control_pad_slots[2].conn = &pad_slot_state_buffer[60];
@@ -35,7 +36,7 @@ void init_pad_slots_and_read(s32, s32, s32) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void read_pads() {
+void read_pads(void) {
   u32 diff;
   u16 buttons;
   PADStatus *pad;
@@ -152,7 +153,7 @@ void init_matrix_stack(void *buffer, s32 depth) {
     move_data(matrix_stack_base, identity_matrix, sizeof(identity_matrix));
 }
 
-void init_light_globals(s32, s32) {
+void init_light_globals(s32 unused_a, s32 unused_b) {
     model_render_flags = 0;
     chunk_polygon_flags_and_mask = -1;
     chunk_polygon_flags_or_mask = 0;
@@ -191,10 +192,10 @@ void set_constant_material(const NJS_ARGB *color) {
     model_material_color.b = clampMaterialChannel(color->b, -1.0f, 1.0f);
 }
 
-PADStatus pad_status[4];
-PADStatus prev_pad_status[4];
-PadSlot keyboard_control_pad_slots[4];
 s32 pad_slot_state_buffer[0x78];
+PadSlot keyboard_control_pad_slots[4];
+PADStatus prev_pad_status[4];
+PADStatus pad_status[4];
 
 PadButtonMapping pad_button_map_table[12] = {
     {0x1, 0x40},     {0x2, 0x80},      {0x4, 0x20},   {0x8, 0x10},

@@ -6,7 +6,6 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 
-extern "C" {
 void GXGetProjectionv(f32 *p);
 void GXGetViewportv(f32 *vp);
 void GXProject(f32 x, f32 y, f32 z, f32 mtx[3][4], f32 *pm, f32 *vp, f32 *sx, f32 *sy, f32 *sz);
@@ -101,5 +100,3 @@ void rotate_vector_by_matrix(MtxP matrix, const Vec *src, Vec *dst) {
     PSMTXMultVecSR(m, src, dst);
 }
 #pragma pop
-
-}

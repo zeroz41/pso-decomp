@@ -68,7 +68,7 @@ typedef struct CameraMotionTargets {
     s32 *angle;
 } CameraMotionTargets;
 
-// MotionSampling.cpp
+// MotionSampling.c
 void sample_camera_motion(const CameraMotionPose *base, NJS_MOTION *motion, const CameraMotionTargets *out, f32 frame);
 s32 sample_motion_vector_channel(void *out);
 s32 sample_motion_value_channel(void *out);
@@ -82,12 +82,12 @@ void sample_motion_angle_keys(const void *keys, u32 count, f32 frame, void *out)
 void sample_motion_angle_keys_s16(const void *keys, u32 count, f32 frame, void *out);
 void interpolate_spline_cyclic_cubic(const void *keys, u32 count, f32 frame, void *out);
 
-// MotionContext.cpp
+// MotionContext.c
 void bind_motion_blend_channels(NJS_MOTION_LINK *motion, f32 blend_factor);
 s32 blend_motion_poses(NJS_OBJECT *node, f32 *pos, s32 *ang, f32 *scl, f32 *quat);
 void apply_motion_node_transform(NJS_OBJECT *node);
 void set_motion_row_stride(s32 channels);
-void advance_motion_row();
+void advance_motion_row(void);
 void select_motion_sampler(const NJS_MOTION *motion, f32 frame);
 void select_motion_context(s32 index);
 // Index of the last of `count` keys `stride` bytes apart whose frame (a u32 or

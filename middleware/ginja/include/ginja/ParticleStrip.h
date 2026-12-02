@@ -18,7 +18,7 @@ typedef struct ParticleStripVertex {
 // render context's texture for a particle strip.
 void setup_particle_draw(s32 blended);
 // Ends a particle strip draw.
-void end_particle_draw();
+void end_particle_draw(void);
 // Sends count vertices as one triangle strip in the particle vertex format.
 void emit_particle_strip_vertices(ParticleStripVertex *vertices, s32 count);
 // Draws count vertices as one textured triangle strip, alpha blended when blended is set.

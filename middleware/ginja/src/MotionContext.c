@@ -12,7 +12,7 @@
 // How far bind_motion_blend_channels' second motion weighs in.
 f32 motion_blend_factor;
 // The motion select_motion_sampler samples when given none: no frames, no keys.
-const NJS_MOTION empty_motion = { 0 };
+static const NJS_MOTION empty_motion = { 0 };
 MotionContext motion_contexts[2];
 // The context model_draw_context points to.
 ModelDrawContext default_model_draw_context;
@@ -123,7 +123,7 @@ void set_motion_row_stride(s32 channels) {
 }
 
 // Moves to the next node's row.
-void advance_motion_row() {
+void advance_motion_row(void) {
     u8 *row = current_motion_context->row;
     row += current_motion_context->row_size;
     current_motion_context->row = row;

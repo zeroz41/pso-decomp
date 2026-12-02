@@ -18,14 +18,14 @@
 #include <ginja/MatrixReflect.h>
 
 
-char *debug_text_pool_cursor;
-DebugTextRecord *debug_text_record_cursor;
-s32 debug_text_pool_size;
-s32 debug_text_record_count;
-char *debug_text_pool;
-DebugTextRecord *debug_text_records;
-f32 debug_text_scale;
 s32 debug_text_global_count;
+f32 debug_text_scale;
+DebugTextRecord *debug_text_records;
+char *debug_text_pool;
+s32 debug_text_record_count;
+s32 debug_text_pool_size;
+DebugTextRecord *debug_text_record_cursor;
+char *debug_text_pool_cursor;
 
 #pragma push
 #pragma scheduling off
@@ -114,8 +114,6 @@ void print_float_padded(s32 position, s32 prec, f32 val) {
     debug_text_pool_cursor += total + 1;
 }
 
-extern "C" {
-
 void debug_printf_at(s32 position, const char *fmt, ...) {
     va_list ap;
     char buf[128];
@@ -132,7 +130,6 @@ static inline void put_debug_text_vertex(s32 x, s32 y, u32 color, s32 s, s32 t) 
     GXPosition3s16(x, y, -1);
     GXColor1u32(color);
     GXTexCoord2s16(s, t);
-}
 }
 
 void render_debug_text(u32 enabled) {
@@ -195,7 +192,6 @@ void render_debug_text(u32 enabled) {
     debug_text_pool_cursor = debug_text_pool;
 }
 #pragma pop
-extern "C" {
 
 asm void vec3_add_to(Vec *dst, const Vec *src) {
 #include "orig_asm/DebugFont/vec3_add_to.inc"
@@ -218,7 +214,6 @@ void matrix_mult_vec_array(f32 (*m)[4], const Vec *src, Vec *dst, u32 count) {
         m = (f32 (*)[4])current_matrix;
     }
     PSMTXMultVecArray(m, src, dst, count);
-}
 }
 #pragma pop
 

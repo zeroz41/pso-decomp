@@ -252,7 +252,7 @@ void set_shape_motion_row_stride(s32 channels) {
 #pragma push
 #pragma scheduling off
 // Moves to the next node's row.
-void advance_shape_motion_row() {
+void advance_shape_motion_row(void) {
     u8 *row = current_shape_motion_context->row;
     row += current_shape_motion_context->row_size;
     current_shape_motion_context->row = row;

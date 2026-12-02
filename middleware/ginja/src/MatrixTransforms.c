@@ -7,7 +7,6 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixOps.h>
 
-extern "C" {
 void rotate_matrix_z(MtxP matrix, s32 angle) {
     // Game angles have 65536 units per turn. The original uses a single-precision pi.
     const f64 radians_per_angle_unit = 2.0 * 3.141592f / 65536.0;
@@ -23,7 +22,6 @@ void rotate_matrix_z(MtxP matrix, s32 angle) {
 
 void copy_matrix(MtxP dest, const f32 (*source)[4]) {
     PSMTXCopy(source == NULL ? *current_matrix : source, dest == NULL ? *current_matrix : dest);
-}
 }
 
 asm Vec *subtract_vector(Vec *v, const Vec *sub) {

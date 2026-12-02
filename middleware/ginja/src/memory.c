@@ -5,11 +5,11 @@
 #include <ginja/memory.h>
 #include <ginja/MemoryMove.h>
 
-const AllocatorCallbacks *global_allocator;
 OSHeapHandle sys_heap_handle;
+const AllocatorCallbacks *global_allocator;
 
 // The system heap's allocator, installed as global_allocator.
-extern const AllocatorCallbacks sys_allocator_func_table = { sys_alloc, free_to_sys_heap, sys_calloc, sys_heap_realloc };
+const AllocatorCallbacks sys_allocator_func_table = { sys_alloc, free_to_sys_heap, sys_calloc, sys_heap_realloc };
 
 #pragma push
 #pragma scheduling off

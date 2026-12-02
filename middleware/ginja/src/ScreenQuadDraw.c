@@ -21,7 +21,7 @@ void begin_screen_draw(s32 mode) {
     setup_opaque_textured_draw();
 }
 
-void end_screen_draw() {
+void end_screen_draw(void) {
     end_primitive_draw();
 }
 

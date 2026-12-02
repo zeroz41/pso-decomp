@@ -16,7 +16,7 @@ typedef struct ProjectedVertex {
 } ProjectedVertex;
 
 // Ends a projected colour draw.
-void end_projected_color_draw();
+void end_projected_color_draw(void);
 // Draws n vertices as a triangle strip, dividing x and y by -z.
 void draw_projected_quads(ProjectedVertex *vertices, s32 n);
 // Loads the screen-space matrix and the colour vertex state for draw_projected_quads,

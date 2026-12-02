@@ -9,31 +9,31 @@
 
 GXTexObj context_texture_obj;
 
-void setup_opaque_color_draw() {
+void setup_opaque_color_draw(void) {
     apply_opaque_blend_mode();
     setup_color_vertex_format();
 }
 
-void setup_blended_color_draw() {
+void setup_blended_color_draw(void) {
     apply_blended_blend_mode();
     setup_color_vertex_format();
 }
 
-void setup_opaque_textured_draw() {
+void setup_opaque_textured_draw(void) {
     apply_opaque_blend_mode();
     setup_textured_vertex_format();
 }
 
-void setup_blended_textured_draw() {
+void setup_blended_textured_draw(void) {
     apply_blended_blend_mode();
     setup_textured_vertex_format();
 }
 
-void end_primitive_draw() {
+void end_primitive_draw(void) {
 
 }
 
-void load_context_texture_obj() {
+void load_context_texture_obj(void) {
     GinjaSceneState *context = current_render_context;
     GinjaTextureHeader *header = context->texture_header;
     u32 flags = header->flags;
@@ -69,7 +69,7 @@ void load_context_texture_obj() {
     GXLoadTexObj(&context_texture_obj, GX_TEXMAP0);
 }
 
-void setup_color_vertex_format() {
+void setup_color_vertex_format(void) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
@@ -80,7 +80,7 @@ void setup_color_vertex_format() {
     clear_tex_gens();
 }
 
-void setup_textured_vertex_format() {
+void setup_textured_vertex_format(void) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
@@ -104,11 +104,11 @@ void setup_color_channels(int count) {
     }
 }
 
-void apply_opaque_blend_mode() { apply_cached_blend_mode(0); }
+void apply_opaque_blend_mode(void) { apply_cached_blend_mode(0); }
 
-void apply_blended_blend_mode() { apply_cached_blend_mode(1); }
+void apply_blended_blend_mode(void) { apply_cached_blend_mode(1); }
 
-void set_tev_passclr() {
+void set_tev_passclr(void) {
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
@@ -135,9 +135,9 @@ void set_tev_stage_mode(s32 count) {
 }
 #pragma pop
 
-void clear_tex_gens() { GXSetNumTexGens(0); }
+void clear_tex_gens(void) { GXSetNumTexGens(0); }
 
-void setup_tex_gen() {
+void setup_tex_gen(void) {
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
 }

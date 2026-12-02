@@ -15,7 +15,6 @@ void mult_vec_array_sr(MtxP matrix, Vec *src, Vec *dst, u32 count) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-extern "C" {
 void blend_quaternions_nlerp(const f32 *a, const f32 *b, f32 t, f32 *out) {
     f32 x, y, z, w;
     f32 inv;
@@ -59,6 +58,5 @@ void blend_quaternions_nlerp(const f32 *a, const f32 *b, f32 t, f32 *out) {
     out[1] = y * inv;
     out[2] = z * inv;
     out[3] = w * inv;
-}
 }
 #pragma pop

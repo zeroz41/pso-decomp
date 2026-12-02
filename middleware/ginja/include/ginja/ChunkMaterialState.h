@@ -15,7 +15,6 @@ void init_matrix_stack(void *buffer, s32 depth);
 void set_constant_material(const NJS_ARGB *color);
 void init_light_globals(s32, s32);
 void set_model_render_flags(u32 flags);
-f32 clampMaterialChannel(f32 value, f32 lower, f32 upper);
 
 // One controller's state in keyboard_control_pad_slots (0x34 bytes, four of them),
 // filled by read_pads and returned by get_pad_slot.

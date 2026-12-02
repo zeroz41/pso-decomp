@@ -9,17 +9,17 @@
 #pragma push
 #pragma fp_contract off
 
-inline const BoxFaces *box_faces() {
+inline const BoxFaces *box_faces(void) {
     static const BoxFaces box_face_vertex_index_table = {
         {{0, 1, 2, 3}, {4, 7, 6, 5}, {0, 3, 7, 4}, {2, 1, 5, 6}, {0, 4, 5, 1}, {3, 2, 6, 7}}};
     return &box_face_vertex_index_table;
 }
-inline const BoxFaces *box_adjacent() {
+inline const BoxFaces *box_adjacent(void) {
     static const BoxFaces box_edge_adjacent_face_table = {
         {{4, 3, 5, 2}, {2, 5, 3, 4}, {0, 5, 1, 4}, {0, 4, 1, 5}, {2, 1, 3, 0}, {0, 3, 1, 2}}};
     return &box_edge_adjacent_face_table;
 }
-inline const FaceEdgeLoop *box_order() {
+inline const FaceEdgeLoop *box_order(void) {
     static const FaceEdgeLoop box_edge_order_table = {{0, 1, 2, 3, 0}};
     return &box_edge_order_table;
 }
@@ -85,19 +85,23 @@ s32 test_box_sphere_contact(Vec *corners, CollisionSphere *sphere) {
             s32 *face = faces.v[i];
             Vec *center = &sphere->center;
             f32 planeD = -(normal->z * corners[face[0]].z + (normal->x * corners[face[0]].x + normal->y * corners[face[0]].y));
+            f32 planeDist;
             planeT = -(planeD + (center->z * normal->z + (center->x * normal->x + center->y * normal->y))) /
                      (normal->z * normal->z + (normal->x * normal->x + normal->y * normal->y));
             footX = center->x + planeT * normal->x;
             footY = center->y + planeT * normal->y;
             footZ = center->z + planeT * normal->z;
-            f32 planeDist = sqrtf((footZ - center->z) * (footZ - center->z) +
+            planeDist = sqrtf((footZ - center->z) * (footZ - center->z) +
                                   ((footX - center->x) * (footX - center->x) + (footY - center->y) * (footY - center->y)));
             for (j = 0; j < 4; j++) {
+                FaceEdgeLoop loop;
+                s32 cornerOffset;
+                Vec *end;
                 planeDistSq = planeDist * planeDist;
-                FaceEdgeLoop loop = *box_order();
-                s32 cornerOffset = loop.v[j] << 2;
+                loop = *box_order();
+                cornerOffset = loop.v[j] << 2;
                 startX = corners[*(s32 *)((u8 *)face + cornerOffset)].x;
-                Vec *end = &corners[face[loop.v[j + 1]]];
+                end = &corners[face[loop.v[j + 1]]];
                 edgeX = startX - end->x;
                 edgeY = (startY = corners[*(s32 *)((u8 *)face + cornerOffset)].y) - end->y;
                 edgeZ = (startZ = corners[*(s32 *)((u8 *)face + cornerOffset)].z) - end->z;

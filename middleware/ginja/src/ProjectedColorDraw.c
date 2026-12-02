@@ -8,7 +8,7 @@
 #pragma scheduling off
 
 
-void end_projected_color_draw() {
+void end_projected_color_draw(void) {
     end_primitive_draw();
 }
 

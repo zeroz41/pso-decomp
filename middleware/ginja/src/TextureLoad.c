@@ -14,11 +14,12 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/TextureState.h>
 #include <ginja/TextureLoad.h>
+#include <ginja/gjLight.h>
 #include <ginja/memory.h>
 #include <ginja/MemoryMove.h>
 #include "FourCC.h"
 
-u8 *gvm_stream_cursor;
+u8 *gvm_stream_base;
 
 // The texture loaders load_texture_entry picks from an entry's format bits.
 s32 (*texture_loaders[4])(NJS_TEXLIST *, s32) = {
@@ -61,7 +62,7 @@ s32 load_texture_entry(NJS_TEXLIST *list, s32 index) {
     return texture_loaders[loader](list, index);
 }
 
-u8 *gvm_stream_base;
+u8 *gvm_stream_cursor;
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -130,9 +131,9 @@ s32 load_texture_from_memory(NJS_TEXLIST *list, s32 index) {
     chunk = find_gvrt_texture_chunk(&desc, (u32 *)&global_index, (u32 *)list->textures[index].filename);
     if (chunk == 0) {
         chunk = find_gvrt_texture_chunk(&desc, (u32 *)&global_index,
-                                               (u32 *)reinterpret_cast<GinjaTextureInput *>(list->textures[index].filename)->data);
+                                               (u32 *)((GinjaTextureInput *)list->textures[index].filename)->data);
         if (chunk == 0) {
-            input = reinterpret_cast<GinjaTextureInput *>(list->textures[index].filename);
+            input = (GinjaTextureInput *)list->textures[index].filename;
             desc.width = input->width;
             desc.height = input->height;
             desc.format = input->format;
@@ -168,7 +169,7 @@ s32 create_texture_from_input(NJS_TEXLIST *list, s32 index) {
     if (r != 0) {
         return r;
     }
-    input = reinterpret_cast<GinjaTextureInput *>(list->textures[index].filename);
+    input = (GinjaTextureInput *)list->textures[index].filename;
     desc.width = input->width;
     desc.height = input->height;
     desc.format = input->format;
@@ -269,8 +270,9 @@ void gvm_stream_seek(s32 offset, s32 whence) {
 #pragma peephole off
 void copy_u16_bytes(s8 *dst, s8 *src) {
     s32 hi = src[0];
+    s32 lo;
     dst[0] = hi;
-    s32 lo = src[1];
+    lo = src[1];
     dst[1] = lo;
 }
 #pragma pop
@@ -356,7 +358,7 @@ s32 calc_gvm_entry_stride(u16 flags) {
     return r;
 }
 
-void seek_gvrt_chunk() {
+void seek_gvrt_chunk(void) {
     s32 magic;
     s32 size;
     do {
@@ -593,6 +595,6 @@ relocate:
     return buf;
 }
 
-GXLightObj gx_light_objects[5];
-s16 *chunk_polygon_list_cache[126];
 u8 gvrt_header_read_buffer[32];
+s16 *chunk_polygon_list_cache[126];
+GXLightObj gx_light_objects[5];

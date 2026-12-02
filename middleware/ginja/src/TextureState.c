@@ -203,7 +203,7 @@ s32 bind_texlist_texture(NJS_TEXLIST *list, s32 index, u32 id, u32 tlut_name, Gv
 }
 #pragma pop
 
-void notify_texture_state_ready(GinjaTextureState *) {
+void notify_texture_state_ready(GinjaTextureState *state) {
 
 }
 
@@ -242,8 +242,9 @@ s32 reload_texture_state_pixels(GinjaTextureState *texture, const void *src, u32
 }
 
 s32 reload_list_texture_pixels(s32 index, const void *src, u32 use_header) {
+    s32 r;
     reset_texture_error();
-    s32 r = reload_texture_state_pixels(current_render_context->textures->textures[index].texture, src, use_header);
+    r = reload_texture_state_pixels(current_render_context->textures->textures[index].texture, src, use_header);
     if (r < 0) {
         texture_error.entry_index = index;
     }

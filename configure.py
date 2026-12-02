@@ -1591,15 +1591,15 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # Sega's Ginja model library.
     ("ginja", 0x803D6214, "GC/2.6", _switch(cflags_middleware, "-O3,p", "-opt nopeephole"), {
         # -inline on: fractional_part inlines math.h's modff.
-        "BinomialCoefficient.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")},
+        "BinomialCoefficient.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")},
         # -inline off,deferred: its named .sdata2 constants (0x805E0E18-0x805E0E3C), defined after the one function,
         # sit before the function's int->double conversion constants (0x805E0E40); only deferred compilation emits that order.
-        "GinjaPerspective.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline off,deferred")},
+        "GinjaPerspective.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline off,deferred")},
         # -sdata 4: its last .bss object (0x8058D520) is 8 bytes.
         "gjSystem.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-sdata 4")},
         # Saves registers through _savegpr_N everywhere (no stmw in the unit).
-        "ProjectedStripDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
-        "ChunkModelDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
+        "ProjectedStripDraw.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
+        "ChunkModelDraw.c": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
     }),
     # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
     # -inline on. -str reuse,readonly: its string literals sit in .sdata2 and .rodata.
