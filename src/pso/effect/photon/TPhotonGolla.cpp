@@ -32,7 +32,6 @@
 
 // The original emits code in reverse definition order.
 #pragma defer_codegen on
-#pragma fp_contract on
 
 
 StripBufferPair *golla_photon_blast_buffer_pair;
@@ -267,6 +266,7 @@ void TPhotonGolla::collect_hit_targets() {
     hit_target = target;
 }
 
+#pragma fp_contract on
 void TPhotonGolla::spawn_concentrate() {
     Vec target_pos;
     Vec local;
@@ -311,6 +311,7 @@ void TPhotonGolla::spawn_concentrate() {
     params.angle = angle;
     beam = new TPhotonConcentrate(&params, this, owner_id);
 }
+#pragma fp_contract reset
 
 void TPhotonGolla::reset_material_color(u8 count) {
     material_color.a = 0.0f;

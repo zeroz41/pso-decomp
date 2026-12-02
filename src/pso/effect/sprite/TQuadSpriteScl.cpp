@@ -12,8 +12,6 @@
 #include "pso/ui/window/ScreenQuadDraw.h"
 #include "pso/system/MatrixStack.h"
 
-#pragma push
-#pragma fp_contract on
 void TQuadSpriteScl::render() {
     QuadSpriteRect q;
     Vec out;
@@ -74,8 +72,8 @@ void TQuadSpriteScl::render() {
                     d = 1.0f / -out.z;
                     sx = sh * d;
                     sy = sw * d;
-                    x = out.x * sx + cx;
-                    y = out.y * sy + cy;
+                    x = __fmadds(out.x, sx, cx);
+                    y = __fmadds(out.y, sy, cy);
                     w = sx;
                     h = sy;
                 } else {
@@ -102,7 +100,6 @@ void TQuadSpriteScl::render() {
     quad_sprite_reset_entries();
     set_default_alpha_blend();
 }
-#pragma pop
 
 TQuadSpriteScl::~TQuadSpriteScl() {
 }

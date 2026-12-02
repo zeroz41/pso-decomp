@@ -216,7 +216,6 @@ s32 TParticle::is_particle_sprite_additive(s32) {
     return particle_sprites[sprite_index]->definition->flags & 1;
 }
 
-#pragma push
 #pragma fp_contract on
 void TParticleBallistic::draw_sprite_quad(s32 kind) {
     Vec view;
@@ -279,7 +278,7 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
             sx = a;
             sy = b;
             x = view.x * a + x;
-            y = view.y * b + cy;
+            y = __fmadds(view.y, b, cy);
         } else {
             sx = 1.0f;
             z = view.z;
@@ -294,8 +293,8 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
         c = cos_table_lookup(sprite.angle);
         s = -sin_table_lookup(sprite.angle);
         quad.depth = z;
-        quad.x = x - (sx * c + sy * s);
-        quad.y = y - (-sx * s + sy * c);
+        quad.x = x - __fmadds(sx, c, sy * s);
+        quad.y = y - __fmadds(-sx, s, sy * c);
         sy = sy + sy;
         sx = sx + sx;
         quad.edge_a_x = sx * c;
@@ -308,4 +307,4 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
     end_effect_render();
     set_default_alpha_blend();
 }
-#pragma pop
+#pragma fp_contract reset

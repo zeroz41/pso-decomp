@@ -277,8 +277,6 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
   }
 }
 
-#pragma push
-#pragma fp_contract on
 void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, s32 phase_x, s32 phase_y, u8 phase_step) {
     s32 off;
     s32 x;
@@ -289,7 +287,7 @@ void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
     for (y = 0; y < 64; y++) {
         row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_y + y * phase_step))));
         for (x = 0; x < 64; x++) {
-            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
+            off = (s32)__fmadds((f32)(u8)amplitude_x, sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))), (f32)row);
             i = get_indirect_tile_coord(x, y, 64);
             v = pixels[i];
             v += off;
@@ -303,10 +301,7 @@ void update_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, s32 phase_x, s32 phase_y, u8 phase_step) {
     s32 v;
     s32 off;
@@ -316,7 +311,7 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
     for (y = 0; y < 64; y++) {
         row = (s32)((f32)(u8)amplitude_y * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_y + y * phase_step))));
         for (x = 0; x < 64; x++) {
-            off = (s32)((f32)(u8)amplitude_x * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))) + (f32)row);
+            off = (s32)__fmadds((f32)(u8)amplitude_x, sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(u32)(phase_x + x * phase_step))), (f32)row);
             v = *pixels;
             if ((s16)v != 0xFF) {
                 v = v + off;
@@ -331,7 +326,6 @@ void deform_indirect_texture_wave(u8 *pixels, s32 amplitude_x, s32 amplitude_y, 
         }
     }
 }
-#pragma pop
 
 TEffIndirectCtrl::TEffIndirectCtrl(s32 kind, TObject *parent) : TObject(parent) {
     u32 global_index;

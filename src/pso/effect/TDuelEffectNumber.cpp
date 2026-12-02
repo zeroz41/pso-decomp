@@ -28,7 +28,6 @@ void TDuelEffectNumber::draw_digit_quad(QuadSpriteRect *quad, f32 *center, f32 d
     draw_textured_quad_at_depth(&quad->x0, depth);
 }
 
-#pragma push
 #pragma fp_contract on
 void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
     f32 depth;
@@ -42,10 +41,9 @@ void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
         draw_digit_quad(quad, pos, depth, scale, timer < 10 ? half : half - half * ((timer - 10) / 10.0f));
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     f32 depth;
@@ -56,7 +54,7 @@ void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     if (timer < 5) {
         scale = 2.0f - ((f32)timer / 5.0f);
         alpha = 0.5f;
-        alpha = alpha * (f32)(timer / 5) + alpha;
+        alpha = __fmadds(alpha, (f32)(timer / 5), alpha);
     } else if (timer < 25) {
         alpha = scale = 1.0f;
     } else {

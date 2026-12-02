@@ -12,8 +12,6 @@
 #include "pso/ui/window/ScreenQuadDraw.h"
 #include "pso/render/DebugFont.h"
 
-#pragma push
-#pragma fp_contract on
 void TQuadSpriteNormal::render() {
     QuadSpriteRect q;
     Vec out;
@@ -74,8 +72,8 @@ void TQuadSpriteNormal::render() {
                     d = 1.0f / -out.z;
                     sx = sh * d;
                     sy = sw * d;
-                    x = out.x * sx + cx;
-                    y = out.y * sy + cy;
+                    x = __fmadds(out.x, sx, cx);
+                    y = __fmadds(out.y, sy, cy);
                     w = sx;
                     h = sy;
                 } else {
@@ -100,7 +98,6 @@ void TQuadSpriteNormal::render() {
     quad_sprite_reset_entries();
     set_default_alpha_blend();
 }
-#pragma pop
 
 TQuadSpriteNormal::~TQuadSpriteNormal() {
 }

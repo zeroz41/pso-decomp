@@ -35,6 +35,7 @@ void TItemEffFlame::run_task() {
     pos.z += 5.0f * ((1.0f / 32768.0f) * rand());
     emitter->set_position(&pos);
 }
+#pragma fp_contract reset
 
 TItemEffFlame::~TItemEffFlame() {
     TParticleCtrl::release(emitter);

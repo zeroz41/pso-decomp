@@ -88,8 +88,6 @@ TBreakUpMdlData::~TBreakUpMdlData() {
     m_records = NULL;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBreakUpMdlData::build_node_records(NJS_OBJECT *node, s32 index) {
     BreakupNodeRecord *record;
     u32 flags;
@@ -166,7 +164,7 @@ TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRo
         matrix_mult_vec(NULL, &this->model->m_records[i].pos, &piece->pos);
         rotate_vector_by_matrix(0, &this->model->m_records[i].vel, &piece->velocity);
         normalize_vector_xz(&piece->velocity);
-        piece->velocity.y = scale * ((1.0f / 32768.0f) * (f32)rand()) + base;
+        piece->velocity.y = __fmadds(scale, (1.0f / 32768.0f) * (f32)rand(), base);
         piece->angle[0] = 0;
         piece->angle[1] = rotation_y;
         piece->angle[2] = 0;
@@ -177,17 +175,14 @@ TBreakUpMdl::TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRo
     speed = this->params.speed;
 }
 
-#pragma pop
 TBreakUpMdl::~TBreakUpMdl() {
     delete[] pieces;
     pieces = NULL;
 }
 
-#pragma push
-#pragma fp_contract on
 
 void TBreakUpMdl::init_alpha(s32 frames, f32 fade) {
-    alpha = fade * (f32)frames + 1.0f;
+    alpha = __fmadds(fade, (f32)frames, 1.0f);
 }
 
 void TBreakUpMdl::run_task() {
@@ -201,16 +196,15 @@ void TBreakUpMdl::run_task() {
     gravity = params.gravity;
     for (i = 0; i < piece_count; i++) {
         piece = &pieces[i];
-        piece->pos.x = piece->velocity.x * speed + piece->pos.x;
+        piece->pos.x = __fmadds(piece->velocity.x, speed, piece->pos.x);
         piece->pos.y = piece->pos.y + piece->velocity.y;
-        piece->pos.z = piece->velocity.z * speed + piece->pos.z;
+        piece->pos.z = __fmadds(piece->velocity.z, speed, piece->pos.z);
         piece->velocity.y = piece->velocity.y - gravity;
         piece->angle[0] = piece->angle[0] + piece->spin;
         piece->angle[1] = piece->angle[1] + piece->spin / 2;
     }
     speed = speed * params.damping;
 }
-#pragma pop
 void TBreakUpMdl::render() {
     BreakUpPiece *piece;
     s32 i;

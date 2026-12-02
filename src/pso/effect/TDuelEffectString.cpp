@@ -25,10 +25,10 @@ void TDuelEffectString::draw_layout_quad(const DuelEffectQuad *quad, f32 scale) 
     f32 depth;
 
     depth = -1.0f / TWindowCtrlMain::get_scale(TCameraCtrl::get_camera_no());
-    rect.x0 = quad->x * scale + pos[0];
-    rect.y0 = quad->y * scale + pos[1];
-    rect.x1 = scale * (quad->x + quad->w) + pos[0];
-    rect.y1 = scale * (quad->y + quad->h) + pos[1];
+    rect.x0 = __fmadds(quad->x, scale, pos[0]);
+    rect.y0 = __fmadds(quad->y, scale, pos[1]);
+    rect.x1 = __fmadds(scale, quad->x + quad->w, pos[0]);
+    rect.y1 = __fmadds(scale, quad->y + quad->h, pos[1]);
     rect.u0 = quad->u;
     rect.v0 = quad->v;
     rect.u1 = quad->u + quad->w;
@@ -51,6 +51,7 @@ void TDuelEffectString::render_start_banner(f32 scale) {
     draw_layout_quad(&duel_start_banner_layout, scale);
 }
 
+#pragma fp_contract on
 void TDuelEffectString::calc_scale_and_alpha(f32 *scale, f32 *alpha, s32 time) {
     if (time < 10) {
         *scale = 2.5f - 1.5f * ((f32)time / 10.0f);
@@ -63,6 +64,7 @@ void TDuelEffectString::calc_scale_and_alpha(f32 *scale, f32 *alpha, s32 time) {
     }
     *alpha = 1.0f - ((time - 5) / 25.0f);
 }
+#pragma fp_contract reset
 
 #pragma push
 #pragma opt_common_subs off

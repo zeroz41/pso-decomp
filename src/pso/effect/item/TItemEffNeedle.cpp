@@ -153,14 +153,13 @@ void create_needle_pos_effect(s32 item_id, const Vec *pos, Vec *dir) {
     create_timed_particle_emitter(&at, 384, 0, 60);
 }
 
-#pragma fp_contract on
 TItemEffNeedlePos::TItemEffNeedlePos(TObject *parent, TItem *item, const Vec *pos, Vec *dir)
     : TItemEffNeedleBase(parent, item) {
     m_name = class_name;
     VecCopy(&position, pos);
-    position.x += (1.0f / 32768.0f) * rand();
-    position.y += (1.0f / 32768.0f) * rand();
-    position.z += (1.0f / 32768.0f) * rand();
+    position.x = __fmadds(1.0f / 32768.0f, rand(), position.x);
+    position.y = __fmadds(1.0f / 32768.0f, rand(), position.y);
+    position.z = __fmadds(1.0f / 32768.0f, rand(), position.z);
     rotation[1] = RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z);
     if (0.0f != dir->y) {
         rotation[0] = RADIANS_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->x * dir->x + dir->z * dir->z));

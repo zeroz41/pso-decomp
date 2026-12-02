@@ -45,7 +45,6 @@ TLightGlare::~TLightGlare() {
 
 }
 
-#pragma fp_contract on
 void TLightGlare::run_task() {
     Vec forward;
     Vec to_glare;
@@ -73,7 +72,7 @@ void TLightGlare::run_task() {
         } else {
             strength = 0.0f;
         }
-        glare_size = 50.0f * strength + 25.0f;
+        glare_size = __fmadds(50.0f, strength, 25.0f);
         Vec eye = camera_ctrl_instance->pos;
         if (csnVector(&eye, &position, 0x100) != 0) {
             occluded = 1;
@@ -83,7 +82,6 @@ void TLightGlare::run_task() {
     }
 }
 
-#pragma fp_contract reset
 void TLightGlare::render() {
     NJS_COLOR color;
     QuadSpriteRect quad;
