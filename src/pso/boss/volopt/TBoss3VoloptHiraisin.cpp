@@ -183,7 +183,6 @@ void TBoss3VoloptHiraisin::update_hit() {
     refresh_collision_body_centers();
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss3VoloptHiraisin::render() {
     f32 scale;
@@ -221,7 +220,7 @@ void TBoss3VoloptHiraisin::render() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss3VoloptHiraisin::dispatch_state() {
     switch (mode) {

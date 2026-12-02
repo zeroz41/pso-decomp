@@ -11,7 +11,6 @@
 #include "pso/system/task/TMainTask.h"
 
 #pragma readonly_strings on
-#pragma fp_contract on
 
 
 const char *TObjBoss5Ctrl::class_name = "TObjBoss5Ctrl";
@@ -23,12 +22,14 @@ void TObjBoss5Ctrl::play_pillar_sound() {
     }
 }
 
+#pragma fp_contract on
 void TObjBoss5Ctrl::run_task() {
     if (sound_countdown-- <= 0) {
         play_sound_effect(0x40033215, NULL, 0, 0);
         sound_countdown = (s16)(60.0f * ((1.0f / 32768.0f) * (f32)rand()) + 90.0f);
     }
 }
+#pragma fp_contract reset
 
 TObjBoss5Ctrl::~TObjBoss5Ctrl() {
     if (pillar_demo != NULL) {
@@ -56,7 +57,7 @@ TObjBoss5Ctrl::TObjBoss5Ctrl(TObject *parent) : TObject(parent) {
     floor_stone = NULL;
     pillar_controller = NULL;
     pillar_demo = NULL;
-    sound_countdown = (s16)(60.0f * ((1.0f / 32768.0f) * (f32)rand()) + 90.0f);
+    sound_countdown = (s16)__fmadds(60.0f, (1.0f / 32768.0f) * (f32)rand(), 90.0f);
     if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
         if (!is_split_screen()) {
             if (floor_grass == NULL) {

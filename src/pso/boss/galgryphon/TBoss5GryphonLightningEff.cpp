@@ -93,8 +93,6 @@ TBoss5GryphonLightningEff::~TBoss5GryphonLightningEff() {}
 
 extern const f32 gryphon_lightning_points_per_unit;
 
-#pragma push
-#pragma fp_contract on
 TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments,
                                                      int segment_count, f32 from, f32 to, f32 scale)
     : TTecZondeEff(parent, 0x30000000, 4, scale) {
@@ -119,7 +117,7 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
     denom = (this->point_count - 1);
     to -= from;
     for (i = 0; i < this->point_count; i++) {
-        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i], from + to * ((f32)i / denom));
+        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i], __fmadds(to, (f32)i / denom, from));
     }
     this->length = 0.0f;
     for (i = 0; (f32)i < denom; i++) {
@@ -132,7 +130,6 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
         VecCopy(&this->points[i], &this->base_points[i]);
     }
 }
-#pragma pop
 
 __declspec(section ".sdata2") extern const f32 gryphon_lightning_points_per_unit = 0.0625f;  // one bolt point per 16 units of length
 

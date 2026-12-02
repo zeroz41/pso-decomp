@@ -34,7 +34,6 @@ void TBoss5GryphonLightning::update_endpoints() {
     }
 }
 
-#pragma fp_contract on
 void TBoss5GryphonLightning::spawn_gryphon_lightning() {
     TBoss5GryphonLightningEff *eff;
     if (this->age++ % 2 == 0) {

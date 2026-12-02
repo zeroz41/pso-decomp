@@ -1,4 +1,3 @@
-#pragma fp_contract on
 
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/boss/volopt/TBoss3VoloptMissile.h"

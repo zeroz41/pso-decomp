@@ -1,4 +1,3 @@
-#pragma fp_contract on
 
 #include "pso/boss/volopt/TBoss3VoloptParticleSpray.h"
 #include "pso/system/task/TMainTask.h"
@@ -15,8 +14,8 @@ void TBoss3VoloptParticleSpray::run_task() {
         s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         Vec at = pos;
         f32 distance = spread * ((1.0f / 32768.0f) * (f32)rand());
-        at.x += distance * cos_table_lookup(angle);
-        at.z += distance * sin_table_lookup(angle);
+        at.x = __fmadds(distance, cos_table_lookup(angle), at.x);
+        at.z = __fmadds(distance, sin_table_lookup(angle), at.z);
         spawn_directional_particle(&at, &rotation, effect_id);
         pending -= 1.0f;
     }

@@ -315,8 +315,6 @@ void TBoss3VoloptP02::free_resources() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss3VoloptP02::run_task() {
     f32 wave;
     s32 previous;
@@ -364,7 +362,6 @@ void TBoss3VoloptP02::run_task() {
         }
     }
 }
-#pragma pop
 
 void TBoss3VoloptP02::run_state() {
     switch (mode) {
@@ -649,8 +646,6 @@ void TBoss3VoloptP02::update_attack() {
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TBoss3VoloptP02::update_front_attack() {
     s32 duration;
     s32 i;
@@ -743,13 +738,13 @@ void TBoss3VoloptP02::update_front_attack() {
                 chain_nodes_b[i]->evalflags |= 8;
             }
         }
-        blend = 1.5f - (f32)timer * (1.5f / (f32)duration);
+        blend = __fnmsubs((f32)timer, 1.5f / (f32)duration, 1.5f);
         blend = blend < 1.0f ? blend : 1.0f;
         inverse = 1.0f - blend;
         for (i = 0; i < ARRAY_COUNT(pulse_color); i++) {
-            pulse_color[i] = inverse * pulse_color_start[i] + blend * pulse_color_end[i];
+            pulse_color[i] = __fmadds(inverse, pulse_color_start[i], blend * pulse_color_end[i]);
         }
-        pulse_speed = (s32)(inverse * (f32)pulse_speeds[0] + blend * (f32)pulse_speeds[1]);
+        pulse_speed = (s32)__fmadds(inverse, (f32)pulse_speeds[0], blend * (f32)pulse_speeds[1]);
         if (--timer <= 0) {
             Vec v = {0.0f, 30.0f, 35.0f};
             push_matrix_from(identity_matrix);
@@ -811,7 +806,6 @@ void TBoss3VoloptP02::update_front_attack() {
         break;
     }
 }
-#pragma pop
 
 void TBoss3VoloptP02::check_and_notify() {
     TObjVoloptCage *cage = (TObjVoloptCage *)find_entity_by_id(volopt_cage_id);
@@ -1000,8 +994,6 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss3VoloptP02::update_fade_state() {
     f32 frame;
     s8 alpha;
@@ -1020,7 +1012,7 @@ void TBoss3VoloptP02::update_fade_state() {
         node_44_color[7] = alpha;
         node_3f_color[7] = alpha;
         pulse_angle = ANGLE_DEGREES(90);
-        position.y = 25.0f * -((0.025641026f * this->frame) - 1.0f);
+        position.y = 25.0f * __fnmsubs(0.025641026f, this->frame, 1.0f);
         if (this->frame >= 38.0f) {
             position.y = 0.0f;
             behavior_flags &= ~1;
@@ -1034,7 +1026,6 @@ void TBoss3VoloptP02::update_fade_state() {
         break;
     }
 }
-#pragma pop
 
 void TBoss3VoloptP02::update_death_sequence() {
     CameraPlayback cam;
@@ -1109,7 +1100,6 @@ void TBoss3VoloptP02::update_death_sequence() {
     play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss3VoloptP02::spawn_ambient_particles() {
     Vec pos;
@@ -1125,7 +1115,7 @@ void TBoss3VoloptP02::spawn_ambient_particles() {
     }
     play_persistent_sound(0x4003AD21, this, &position, 0, 0);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss3Volopt::create_cage(u16 target_id) {
     targetId = target_id;
@@ -1481,8 +1471,6 @@ f32 TBoss3VoloptP02::receive_direct_attack(TObjBase *source, DirectAttackPayload
     return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss3VoloptP02::send_random_params() {
     VoloptPhase2Message msg;
     s32 i;
@@ -1493,11 +1481,10 @@ void TBoss3VoloptP02::send_random_params() {
     for (i = 0; i < 3; i++) {
         base = TBoss3VoloptP02::get_float_param(4);
         range = TBoss3VoloptP02::get_float_param(5);
-        { f32 r = (1.0f / 32768.0f) * (f32)rand(); msg.delays[i] = (s16)(r * range + base); }
+        { f32 r = (1.0f / 32768.0f) * (f32)rand(); msg.delays[i] = (s16)__fmadds(r, range, base); }
     }
     msg.send();
 }
-#pragma pop
 
 void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message *message) {
     s32 i;
@@ -1515,7 +1502,6 @@ void TBoss3VoloptP02::start_ring_attack(f32 extra_radius) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss3VoloptP02::update_ring_attack() {
     Vec pos;
@@ -1665,7 +1651,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss3VoloptP02::spawn_sub_objects() {
     s32 i;

@@ -29,8 +29,6 @@ s32 *TBoss5GryphonSnarl::effect_table;
 
 void TBoss5GryphonSnarl::render() {  }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5GryphonSnarl::run_task() {
     Vec v;
     f32 inner;
@@ -55,9 +53,9 @@ void TBoss5GryphonSnarl::run_task() {
                 children_20[i] = (TObject *)spawn_continuous_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[0], 0x2040);
             }
             if (children_20[i] != NULL) {
-                v.x = inner * sin_table_lookup(angle) + position.x;
+                v.x = __fmadds(inner, sin_table_lookup(angle), position.x);
                 v.y = 0.0f;
-                v.z = inner * cos_table_lookup(angle) + position.z;
+                v.z = __fmadds(inner, cos_table_lookup(angle), position.z);
                 ((TParticleCtrl *)children_20[i])->set_position(&v);
             }
             if (children_a0[i] == NULL) {
@@ -67,9 +65,9 @@ void TBoss5GryphonSnarl::run_task() {
                 }
             }
             if (children_a0[i] != NULL) {
-                v.x = outer * sin_table_lookup(angle) + position.x;
+                v.x = __fmadds(outer, sin_table_lookup(angle), position.x);
                 v.y = 0.0f;
-                v.z = outer * cos_table_lookup(angle) + position.z;
+                v.z = __fmadds(outer, cos_table_lookup(angle), position.z);
                 ((TParticleCtrl *)children_a0[i])->set_position(&v);
             }
         }
@@ -95,7 +93,6 @@ void TBoss5GryphonSnarl::run_task() {
         break;
     }
 }
-#pragma pop
 
 TBoss5GryphonSnarl::~TBoss5GryphonSnarl() {
     for (s32 index = ARRAY_COUNT(children_a0) - 1; index >= 0; --index) {

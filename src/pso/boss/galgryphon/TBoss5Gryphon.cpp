@@ -1036,24 +1036,21 @@ void TBoss5Gryphon::emit_flight_body_attacks() {
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::emit_run_body_attack() {
     Vec mid;
     DragonAttackParams prm = gryphon_run_body_attack_params;
     f32 bx = bone_positions[11].x;
-    mid.x = 0.5f * (bone_positions[0].x - bx) + bx;
+    mid.x = __fmadds(0.5f, bone_positions[0].x - bx, bx);
     f32 by = bone_positions[11].y;
-    mid.y = 0.5f * (bone_positions[0].y - by) + by;
+    mid.y = __fmadds(0.5f, bone_positions[0].y - by, by);
     f32 bz = bone_positions[11].z;
-    mid.z = 0.5f * (bone_positions[0].z - bz) + bz;
+    mid.z = __fmadds(0.5f, bone_positions[0].z - bz, bz);
     fill_value_array(attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[4], NULL);
     TObjEneDD::emit_enemy_effect(this, &mid, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
 
-#pragma pop
 void TBoss5Gryphon::emit_ground_contact_attack() {
     DragonAttackParams desc = gryphon_ground_contact_attack_params;
     Vec *pos;
@@ -1114,8 +1111,6 @@ void TBoss5Gryphon::spawn_flight_splash() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::spawn_lightning_effect() {
     CurvePathPoint segs[3];
     s32 a;
@@ -1124,27 +1119,26 @@ void TBoss5Gryphon::spawn_lightning_effect() {
 
     a = (s32)(65536.0f * (gryphon_random_unit_scale * (f32)rand()));
     b = (s32)(65536.0f * (gryphon_random_unit_scale * (f32)rand()));
-    segs[0].pos.x = gryphon_seventy * sin_table_lookup(a) + this->position.x;
+    segs[0].pos.x = __fmadds(gryphon_seventy, sin_table_lookup(a), this->position.x);
     segs[0].pos.y = 0.0f;
-    segs[0].pos.z = gryphon_seventy * cos_table_lookup(a) + this->position.z;
+    segs[0].pos.z = __fmadds(gryphon_seventy, cos_table_lookup(a), this->position.z);
     segs[0].length = 0.0f;
-    segs[2].pos.x = gryphon_seventy * sin_table_lookup(b) + this->position.x;
+    segs[2].pos.x = __fmadds(gryphon_seventy, sin_table_lookup(b), this->position.x);
     segs[2].pos.y = 0.0f;
-    segs[2].pos.z = gryphon_seventy * cos_table_lookup(b) + this->position.z;
+    segs[2].pos.z = __fmadds(gryphon_seventy, cos_table_lookup(b), this->position.z);
     segs[2].length = 0.0f;
     a = (s32)(0.5f * (f32)(a + b));
     if (gryphon_random_unit_scale * (f32)rand() > 0.5f) {
         a += ANGLE_DEGREES(180);
     }
-    segs[1].pos.x = gryphon_seventy * sin_table_lookup(a) + this->position.x;
+    segs[1].pos.x = __fmadds(gryphon_seventy, sin_table_lookup(a), this->position.x);
     segs[1].pos.y = gryphon_ten;
-    segs[1].pos.z = gryphon_seventy * cos_table_lookup(a) + this->position.z;
+    segs[1].pos.z = __fmadds(gryphon_seventy, cos_table_lookup(a), this->position.z);
     segs[1].length = 0.0f;
     eff = new TBoss5GryphonLightningEff(this, segs, 3, 0.0f, gryphon_one, 8.0f);
     eff->set_two_sided();
 }
 
-#pragma pop
 void TBoss5Gryphon::spawn_attack_effect(const Vec *pos) {
     TParticleCtrl *particle;
 
@@ -1242,8 +1236,6 @@ void TBoss5Gryphon::update_ground_pursuit(s32 event) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::update_ground_takeoff(u32 event) {
     f32 d;
     switch (event) {
@@ -1271,7 +1263,7 @@ void TBoss5Gryphon::update_ground_takeoff(u32 event) {
         case 1:
             d = this->get_motion_frame() - gryphon_twenty_five;
             d = gryphon_fifty * (d * d);
-            this->position.y = d * gryphon_quarter + gryphon_ground_height;
+            this->position.y = __fmadds(d, gryphon_quarter, gryphon_ground_height);
             move_along_angle(gryphon_one, this->rotation.y);
             if (this->is_passing_frame((f32)gryphon_twenty_seven)) {
                 this->takeoff.step = 2;
@@ -1314,7 +1306,6 @@ void TBoss5Gryphon::update_ground_takeoff(u32 event) {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::update_shockwave_attack(u32 event) {
     Vec pos;
     Vec vel;
@@ -1463,7 +1454,6 @@ void TBoss5Gryphon::update_landing_attack(u32 event) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma pool_data off
 void TBoss5Gryphon::update_death_state(u32 event) {
     CameraPlayback cam;
@@ -1482,9 +1472,9 @@ void TBoss5Gryphon::update_death_state(u32 event) {
         this->work.fall_speed = 0.0f;
         p = get_arena_center();
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(p->x - this->position.x, p->z - this->position.z));
-        this->position.x = p->x - gryphon_six_hundred * sin_table_lookup(this->rotation.y);
+        this->position.x = __fnmsubs(gryphon_six_hundred, sin_table_lookup(this->rotation.y), p->x);
         this->position.y = gryphon_three_hundred_sixty;
-        this->position.z = p->z - gryphon_six_hundred * cos_table_lookup(this->rotation.y);
+        this->position.z = __fnmsubs(gryphon_six_hundred, cos_table_lookup(this->rotation.y), p->z);
         play_cue_stream_file("dradeath.adx");
         TWindowCtrl::suppress_all_slots();
         switch (get_boss_asset_variant()) {
@@ -1747,8 +1737,6 @@ void TBoss5Gryphon::circle_arena(s32 event) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::move_to_motion_destination(s32 event) {
     f32 dx;
     f32 dz;
@@ -1768,7 +1756,7 @@ void TBoss5Gryphon::move_to_motion_destination(s32 event) {
         dz = this->motion->args.move.z - this->position.z;
         turn_toward_angle_limited(this->motion->args.move.turn_rate, this->work.target_angle);
         move_along_angle(this->motion->args.move.speed, (s32)(RADIANS_TO_ANGLE * atan2_float(dx, dz)));
-        if (dx * dx + dz * dz < gryphon_ten) {
+        if (__fmadds(dx, dx, dz * dz) < gryphon_ten) {
             this->advance_motion_entry();
         }
         break;
@@ -1801,7 +1789,7 @@ void TBoss5Gryphon::update_glide_in(s32 event) {
         switch (this->work.step) {
         case 0:
             speed = gryphon_quarter;
-            this->position.y = gryphon_one_hundred_twenty * sin_table_lookup((s32)(gryphon_quarter_turn * this->get_motion_frame() / gryphon_eighteen)) + gryphon_flight_height;
+            this->position.y = __fmadds(gryphon_one_hundred_twenty, sin_table_lookup((s32)(gryphon_quarter_turn * this->get_motion_frame() / gryphon_eighteen)), gryphon_flight_height);
             if (this->is_passing_frame(gryphon_eighteen)) {
                 this->work.step = 1;
                 this->work.timer = 0;
@@ -1813,12 +1801,12 @@ void TBoss5Gryphon::update_glide_in(s32 event) {
             if ((f32)t < *(const f32 *)&gryphon_fifteen) {
                 f = (f32)t;
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_fifteen));
-                d = gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
+                d = __fmadds(gryphon_one_hundred_sixteen_and_half, d, gryphon_one_hundred_sixteen_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             } else {
                 f = (f32)(30 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_fifteen));
-                d = -gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
+                d = __fmadds(-gryphon_one_hundred_sixteen_and_half, d, gryphon_one_hundred_sixteen_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(gryphon_three_32nds_turn * f / gryphon_fifteen);
@@ -1855,7 +1843,6 @@ void TBoss5Gryphon::update_glide_in(s32 event) {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::update_low_flight_straight(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -1890,8 +1877,6 @@ void TBoss5Gryphon::update_low_flight_straight(s32 event) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::update_low_flight_circle(s32 event) {
     s32 ofs;
     s32 a;
@@ -1939,7 +1924,7 @@ void TBoss5Gryphon::update_low_flight_circle(s32 event) {
             v = (s32)(gryphon_negative_four * (f32)this->turn_velocity);
             v = (v < -1536) ? -1536 : ((v < 1536) ? v : 1536);
             d = angle_diff_s16(this->rotation.z, v);
-            this->rotation.z = (s32)(gryphon_point_two * (f32)d + (f32)this->rotation.z);
+            this->rotation.z = (s32)__fmadds(gryphon_point_two, (f32)d, (f32)this->rotation.z);
         } else {
             this->rotation.z -= this->rotation.z / this->motion->timer;
         }
@@ -1962,7 +1947,6 @@ void TBoss5Gryphon::update_low_flight_circle(s32 event) {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::update_bezier_descent(s32 event) {
     Vec out;
     Vec at;
@@ -2015,8 +1999,6 @@ void TBoss5Gryphon::update_bezier_descent(s32 event) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::update_dive_motion(s32 event) {
     f32 speed;
     f32 f;
@@ -2046,12 +2028,12 @@ void TBoss5Gryphon::update_dive_motion(s32 event) {
             if ((f32)t < *(const f32 *)&gryphon_nineteen_and_half) {
                 f = (f32)t;
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_nineteen_and_half));
-                d = -gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
+                d = __fmadds(-gryphon_one_hundred_sixteen_and_half, d, gryphon_one_hundred_sixteen_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             } else {
                 f = (f32)(39 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_nineteen_and_half));
-                d = gryphon_one_hundred_sixteen_and_half * d + gryphon_one_hundred_sixteen_and_half;
+                d = __fmadds(gryphon_one_hundred_sixteen_and_half, d, gryphon_one_hundred_sixteen_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(-(gryphon_five_64ths_turn * f) / gryphon_nineteen_and_half);
@@ -2068,7 +2050,7 @@ void TBoss5Gryphon::update_dive_motion(s32 event) {
             speed = gryphon_quarter;
             f = this->frame_count - gryphon_ten;
             d = this->get_motion_frame() - gryphon_ten;
-            this->position.y = gryphon_three_hundred - gryphon_one_hundred_twenty * sin_table_lookup((s32)(gryphon_quarter_turn * d / f));
+            this->position.y = __fnmsubs(gryphon_one_hundred_twenty, sin_table_lookup((s32)(gryphon_quarter_turn * d / f)), gryphon_three_hundred);
             if (this->is_passing_frame((f32)gryphon_seventeen)) {
                 this->spawn_ground_splash();
             }
@@ -2107,7 +2089,7 @@ void TBoss5Gryphon::update_spiral_in(s32 event) {
         switch (this->work.step) {
         case 0:
             speed = gryphon_quarter;
-            this->position.y = 20.0f * sin_table_lookup((s32)(gryphon_quarter_turn * this->get_motion_frame() / gryphon_nine)) + gryphon_flight_height;
+            this->position.y = __fmadds(20.0f, sin_table_lookup((s32)(gryphon_quarter_turn * this->get_motion_frame() / gryphon_nine)), gryphon_flight_height);
             if (this->is_passing_frame(gryphon_nine)) {
                 this->work.step = 1;
                 this->work.timer = 0;
@@ -2119,12 +2101,12 @@ void TBoss5Gryphon::update_spiral_in(s32 event) {
             if ((f32)t < *(const f32 *)&gryphon_ten) {
                 f = (f32)t;
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_ten));
-                d = gryphon_sixty_six_and_half * d + gryphon_sixty_six_and_half;
+                d = __fmadds(gryphon_sixty_six_and_half, d, gryphon_sixty_six_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             } else {
                 f = (f32)(20 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_ten));
-                d = -gryphon_sixty_six_and_half * d + gryphon_sixty_six_and_half;
+                d = __fmadds(-gryphon_sixty_six_and_half, d, gryphon_sixty_six_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(gryphon_three_32nds_turn * f / gryphon_ten);
@@ -2161,7 +2143,6 @@ void TBoss5Gryphon::update_spiral_in(s32 event) {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::handle_descend_state(s32 event) {
     Vec out;
     Vec at;
@@ -2216,8 +2197,6 @@ void TBoss5Gryphon::handle_descend_state(s32 event) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::handle_takeoff_state(s32 event) {
     f32 speed;
     f32 f;
@@ -2244,12 +2223,12 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
             if ((f32)t < *(const f32 *)&gryphon_nineteen_and_half) {
                 f = (f32)t;
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_nineteen_and_half));
-                d = -gryphon_eighty_one_and_half * d + gryphon_eighty_one_and_half;
+                d = __fmadds(-gryphon_eighty_one_and_half, d, gryphon_eighty_one_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             } else {
                 f = (f32)(39 - t);
                 d = cos_table_lookup((s32)(gryphon_quarter_turn * f / gryphon_nineteen_and_half));
-                d = gryphon_eighty_one_and_half * d + gryphon_eighty_one_and_half;
+                d = __fmadds(gryphon_eighty_one_and_half, d, gryphon_eighty_one_and_half);
                 this->position.y = gryphon_sixty_seven + d;
             }
             this->rotation.x = (s32)(-(gryphon_five_64ths_turn * f) / gryphon_nineteen_and_half);
@@ -2273,8 +2252,7 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
             base = gryphon_eleven;
             phase_speed -= base;
             d = this->frame_count - base;
-            this->position.y = gryphon_two_hundred_thirty - gryphon_fifty *
-                sin_table_lookup((s32)(gryphon_quarter_turn * phase_speed / d));
+            this->position.y = __fnmsubs(gryphon_fifty, sin_table_lookup((s32)(gryphon_quarter_turn * phase_speed / d)), gryphon_two_hundred_thirty);
             if (this->is_motion_finished()) {
                 this->advance_motion_entry();
             }
@@ -2296,7 +2274,6 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::update_run_in(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -2673,7 +2650,6 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss5Gryphon::update_offscreen_dive(u32 event) {
     Vec w;
@@ -2818,6 +2794,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
         break;
     }
 }
+#pragma fp_contract reset
 
 void TBoss5Gryphon::update_roar_state(s32 event) {
     Vec pos;
@@ -2854,7 +2831,6 @@ void TBoss5Gryphon::update_roar_state(s32 event) {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::update_howl_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -2996,14 +2972,11 @@ s32 TBoss5Gryphon::is_motion_finished() {
     return play_speed <= 0.0f;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::move_along_angle(f32 speed, s32 ang) {
-    move_velocity.x = (speed * sin_table_lookup(ang)) + move_velocity.x;
-    move_velocity.z = (speed * cos_table_lookup(ang)) + move_velocity.z;
+    move_velocity.x = __fmadds(speed, sin_table_lookup(ang), move_velocity.x);
+    move_velocity.z = __fmadds(speed, cos_table_lookup(ang), move_velocity.z);
 }
 
-#pragma pop
 void TBoss5Gryphon::update_facing(f32 speed) {
     update_velocity();
     move_along_angle(speed, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)));
@@ -3253,14 +3226,11 @@ void TBoss5Gryphon::copy_angle_state(Boss5GryphonMotionEntry *dst, Boss5GryphonA
     dst->timer = rand_scaled_offset(src->base, src->spread);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::calc_product_and_ratio(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step) {
     motion->args.flight.turn = calc_product(step, 0, 1);
     motion->args.flight.speed = random_float_in_table_range(step, 0);
 }
 
-#pragma pop
 void TBoss5Gryphon::calc_params(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step) {
     motion->args.circle.turn_rate = random_in_table_range(step, 1);
     motion->args.circle.speed = random_float_in_table_range(step, 0);
@@ -3305,13 +3275,10 @@ f32 TBoss5Gryphon::random_float_in_table_range(Boss5GryphonActionStep *step, s32
 }
 
 #pragma pop
-#pragma push
-#pragma fp_contract on
 f32 TBoss5Gryphon::random_in_range(f32 min, f32 range) {
-    return (range * (gryphon_random_unit_scale * (f32) rand())) + min;
+    return __fmadds(range, gryphon_random_unit_scale * (f32) rand(), min);
 }
 
-#pragma pop
 s32 TBoss5Gryphon::random_in_table_range(Boss5GryphonActionStep *step, s32 i) {
     return (s32) random_in_range((f32) step->ints[i].min, (f32) step->ints[i].range);
 }
@@ -3320,13 +3287,10 @@ s32 TBoss5Gryphon::get_table_min(Boss5GryphonActionStep *step, s32 i) {
     return step->ints[i].min;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss5Gryphon::rand_scaled_offset(s32 base, s32 spread) {
-    return (s32) (((f32) spread * (gryphon_random_unit_scale * (f32) rand())) + (f32) base);
+    return (s32) __fmadds((f32) spread, gryphon_random_unit_scale * (f32) rand(), (f32) base);
 }
 
-#pragma pop
 s32 TBoss5Gryphon::calc_product(Boss5GryphonActionStep *step, s32 sign_index, s32 range_index) {
     s32 value;
 
@@ -3350,8 +3314,6 @@ s32 TBoss5Gryphon::get_random_sign(Boss5GryphonActionStep *step, s32 i) {
     return -1;
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::update_ground_effects() {
     Vec pts[16];
     Vec *p;
@@ -3362,12 +3324,12 @@ void TBoss5Gryphon::update_ground_effects() {
     VecCopy(p++, &this->bone_positions[4]);
     VecCopy(p++, &this->bone_positions[5]);
     VecCopy(p, &this->bone_positions[6]);
-    p[1].x = (2.0f * this->bone_positions[3].x + this->bone_positions[4].x) / gryphon_three;
-    p[1].y = (2.0f * this->bone_positions[3].y + this->bone_positions[4].y) / gryphon_three;
-    p[1].z = (2.0f * this->bone_positions[3].z + this->bone_positions[4].z) / gryphon_three;
-    p[2].x = (2.0f * this->bone_positions[4].x + this->bone_positions[3].x) / gryphon_three;
-    p[2].y = (2.0f * this->bone_positions[4].y + this->bone_positions[3].y) / gryphon_three;
-    p[2].z = (2.0f * this->bone_positions[4].z + this->bone_positions[3].z) / gryphon_three;
+    p[1].x = __fmadds(2.0f, this->bone_positions[3].x, this->bone_positions[4].x) / gryphon_three;
+    p[1].y = __fmadds(2.0f, this->bone_positions[3].y, this->bone_positions[4].y) / gryphon_three;
+    p[1].z = __fmadds(2.0f, this->bone_positions[3].z, this->bone_positions[4].z) / gryphon_three;
+    p[2].x = __fmadds(2.0f, this->bone_positions[4].x, this->bone_positions[3].x) / gryphon_three;
+    p[2].y = __fmadds(2.0f, this->bone_positions[4].y, this->bone_positions[3].y) / gryphon_three;
+    p[2].z = __fmadds(2.0f, this->bone_positions[4].z, this->bone_positions[3].z) / gryphon_three;
     p[3].x = 0.5f * (this->bone_positions[4].x + this->bone_positions[5].x);
     p[3].y = 0.5f * (this->bone_positions[4].y + this->bone_positions[5].y);
     p[3].z = 0.5f * (this->bone_positions[4].z + this->bone_positions[5].z);
@@ -3379,12 +3341,12 @@ void TBoss5Gryphon::update_ground_effects() {
     VecCopy(p++, &this->bone_positions[8]);
     VecCopy(p++, &this->bone_positions[9]);
     VecCopy(p, &this->bone_positions[10]);
-    p[1].x = (2.0f * this->bone_positions[7].x + this->bone_positions[8].x) / gryphon_three;
-    p[1].y = (2.0f * this->bone_positions[7].y + this->bone_positions[8].y) / gryphon_three;
-    p[1].z = (2.0f * this->bone_positions[7].z + this->bone_positions[8].z) / gryphon_three;
-    p[2].x = (2.0f * this->bone_positions[8].x + this->bone_positions[7].x) / gryphon_three;
-    p[2].y = (2.0f * this->bone_positions[8].y + this->bone_positions[7].y) / gryphon_three;
-    p[2].z = (2.0f * this->bone_positions[8].z + this->bone_positions[7].z) / gryphon_three;
+    p[1].x = __fmadds(2.0f, this->bone_positions[7].x, this->bone_positions[8].x) / gryphon_three;
+    p[1].y = __fmadds(2.0f, this->bone_positions[7].y, this->bone_positions[8].y) / gryphon_three;
+    p[1].z = __fmadds(2.0f, this->bone_positions[7].z, this->bone_positions[8].z) / gryphon_three;
+    p[2].x = __fmadds(2.0f, this->bone_positions[8].x, this->bone_positions[7].x) / gryphon_three;
+    p[2].y = __fmadds(2.0f, this->bone_positions[8].y, this->bone_positions[7].y) / gryphon_three;
+    p[2].z = __fmadds(2.0f, this->bone_positions[8].z, this->bone_positions[7].z) / gryphon_three;
     p[3].x = 0.5f * (this->bone_positions[8].x + this->bone_positions[9].x);
     p[3].y = 0.5f * (this->bone_positions[8].y + this->bone_positions[9].y);
     p[3].z = 0.5f * (this->bone_positions[8].z + this->bone_positions[9].z);
@@ -3412,7 +3374,6 @@ void TBoss5Gryphon::update_ground_effects() {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::enable_particles() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(this->parts); i++) {
@@ -3433,14 +3394,12 @@ void TBoss5Gryphon::destroy_parts() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss5Gryphon::update_low_flight_particles() {
     Vec pos;
     Angle3 rot;
-    pos.x = gryphon_forty * sin_table_lookup(rotation.y) + bone_positions[11].x;
+    pos.x = __fmadds(gryphon_forty, sin_table_lookup(rotation.y), bone_positions[11].x);
     pos.y = bone_positions[11].y;
-    pos.z = gryphon_forty * cos_table_lookup(rotation.y) + bone_positions[11].z;
+    pos.z = __fmadds(gryphon_forty, cos_table_lookup(rotation.y), bone_positions[11].z);
     rot.x = 0;
     rot.y = rotation.y;
     rot.x = ANGLE_DEGREES(90);
@@ -3465,7 +3424,6 @@ void TBoss5Gryphon::update_low_flight_particles() {
     }
 }
 
-#pragma pop
 void TBoss5Gryphon::update_particle_positions() {
     if (particles[0] != NULL) {
         particles[0]->set_position(&gryphon_particle_position_vec);
@@ -3496,8 +3454,6 @@ void TBoss5Gryphon::free_parts() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     Vec dir;
     f32 dist;
@@ -3507,7 +3463,7 @@ s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     subtract_vector(&dir, &boss5_gryphon_camera_pos_vec);
     dist = normalize_vector_xz(&dir);
     if (dist + radius < boss5_gryphon_camera_player_distance) {
-        cos_limit = dist * (gryphon_one / newton_sqrtf(dist * dist + radius * radius));
+        cos_limit = dist * (gryphon_one / newton_sqrtf(__fmadds(dist, dist, radius * radius)));
         if (vec3_dot(&dir, (Vec *)boss5_gryphon_direction_vec) >= cos_limit) {
             return 1;
         }
@@ -3515,7 +3471,6 @@ s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     return 0;
 }
 
-#pragma pop
 extern "C" {
 void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
     Vec *pos;
@@ -3683,8 +3638,6 @@ void TBoss5Gryphon::render_nodes_with_flag() {
     model_render_flags = saved_model_render_flags;
 }
 
-#pragma push
-#pragma fp_contract on
 extern "C" {
 // Strikes a lightning wing from the left or right horn at a player in its arc, else at the ground beside the boss.
 void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
@@ -3697,8 +3650,8 @@ void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     CsnHit *hit;
 
     r = this->rng.next_ratio();
-    r = 100.0f * r + 100.0f;
-    ang = (s32)(45056.0f * this->rng.next_ratio() + (f32)this->rotation.y);
+    r = __fmadds(100.0f, r, 100.0f);
+    ang = (s32)__fmadds(45056.0f, this->rng.next_ratio(), (f32)this->rotation.y);
     if (left != 0) {
         if (this->lightning.horns[0] == NULL) return;
         this->lightning.horns[0]->get_start_position(&pos);
@@ -3710,15 +3663,15 @@ void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
         if (left != 0) {
             ang += 20480.0f;
         }
-        out.x = r * sin_table_lookup(ang) + this->position.x;
+        out.x = __fmadds(r, sin_table_lookup(ang), this->position.x);
         out.y = this->position.y;
-        out.z = r * cos_table_lookup(ang) + this->position.z;
+        out.z = __fmadds(r, cos_table_lookup(ang), this->position.z);
         VecCopy(&tmp, &out);
         hit = csnVecterUnder(&tmp, 0x16EF);
         if (hit == NULL || hit->contact->point.y > 6.0f) {
-            out.x = 100.0f * sin_table_lookup(ang) + this->position.x;
+            out.x = __fmadds(100.0f, sin_table_lookup(ang), this->position.x);
             out.y = this->position.y;
-            out.z = 100.0f * cos_table_lookup(ang) + this->position.z;
+            out.z = __fmadds(100.0f, cos_table_lookup(ang), this->position.z);
         }
     }
     mid.x = 0.5f * (pos.x + out.x);
@@ -3743,7 +3696,7 @@ s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec 
     px = p->position.x;
     dz = pz - this->position.z;
     dx = px - this->position.x;
-    if (dx * dx + dz * dz < 10000.0f) {
+    if (__fmadds(dx, dx, dz * dz) < 10000.0f) {
         return 0;
     }
     ang = angle_diff_s16((s32)(RADIANS_TO_ANGLE * atan2_float(px - org->x, pz - org->z)), this->rotation.y);
@@ -3799,4 +3752,3 @@ void TBoss5Gryphon::render_demo() {
     }
 }
 
-#pragma pop

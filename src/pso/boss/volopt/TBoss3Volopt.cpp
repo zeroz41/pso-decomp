@@ -694,8 +694,6 @@ void TBoss3Volopt::select_phase1_attack() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss3Volopt::select_phase2_attack() {
     TBoss3VoloptP02 *p02;
     if (!is_p02_idle()) {
@@ -772,7 +770,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.action = 3;
                 packet.target_id = target;
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             attack_step++;
             return;
@@ -787,7 +785,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 }
                 packet.target_id = target;
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             attack_step++;
             return;
@@ -798,7 +796,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.header.entity_id = entity_id;
                 packet.action = 5;
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             attack_step++;
             return;
@@ -810,7 +808,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.action = 6;
                 packet.target_id = target;
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             attack_step = 0;
             return;
@@ -822,7 +820,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.action = 7;
                 packet.param = 40.0f * random_ratio();
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             return;
         }
@@ -836,7 +834,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.action = 3;
                 packet.target_id = p02->find_facing_player();
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             attack_step++;
             return;
@@ -853,7 +851,7 @@ void TBoss3Volopt::select_phase2_attack() {
                     }
                     packet.target_id = target;
                     packet.send();
-                    attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                    attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
                 }
             }
             attack_step++;
@@ -865,7 +863,7 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.header.entity_id = entity_id;
                 packet.action = 5;
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             attack_step++;
             return;
@@ -879,7 +877,7 @@ void TBoss3Volopt::select_phase2_attack() {
                     packet.action = 6;
                     packet.target_id = target;
                     packet.send();
-                    attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                    attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
                 }
             }
             attack_step = 0;
@@ -892,13 +890,12 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.action = 7;
                 packet.param = 40.0f * random_ratio();
                 packet.send();
-                attack_delay = 30.0f * (f32)p02->count_dead_parts() + 30.0f;
+                attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
             return;
         }
     }
 }
-#pragma pop
 
 void TBoss3Volopt::start_phase1() {
     in_phase2 = 0;
@@ -1001,8 +998,6 @@ void TBoss3Volopt::update_intro_cutscene() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss3Volopt::update_phase1() {
     Vec pos;
     s32 i;
@@ -1045,9 +1040,9 @@ void TBoss3Volopt::update_phase1() {
             state = 4;
         }
         angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-        radius = 30.0f * ((1.0f / 32768.0f) * (f32)rand()) + 60.0f;
+        radius = __fmadds(30.0f, (1.0f / 32768.0f) * (f32)rand(), 60.0f);
         pos.x = radius * cos_table_lookup(angle);
-        pos.y = 50.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+        pos.y = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
         pos.z = radius * sin_table_lookup(angle);
         spawn_particle_effect(&pos, 251);
         play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
@@ -1067,7 +1062,6 @@ void TBoss3Volopt::update_phase1() {
         break;
     }
 }
-#pragma pop
 
 void TBoss3Volopt::update_phase2_intro() {
     CameraPlayback playback;
@@ -1187,6 +1181,7 @@ void TBoss3Volopt::spawn_parts() {
         break;
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 // Not called anywhere in the game, so the linker drops it; its 400.0f still

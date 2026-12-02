@@ -1,5 +1,4 @@
 #pragma readonly_strings on
-#pragma fp_contract on
 
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
@@ -81,9 +80,9 @@ void TObjVoloptCage::update_breakup() {
     case 1:
         if (timer & 1) {
             angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-            pos.x = 20.0f * cos_table_lookup(angle) + body_center.x;
-            pos.y = 20.0f * ((1.0f / 32768.0f) * (f32)rand()) + body_center.y;
-            pos.z = 20.0f * sin_table_lookup(angle) + body_center.z;
+            pos.x = __fmadds(20.0f, cos_table_lookup(angle), body_center.x);
+            pos.y = __fmadds(20.0f, (1.0f / 32768.0f) * (f32)rand(), body_center.y);
+            pos.z = __fmadds(20.0f, sin_table_lookup(angle), body_center.z);
             spawn_particle_effect(&pos, 251);
         }
         if ((timer -= 1) <= 0) {
