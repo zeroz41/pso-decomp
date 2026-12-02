@@ -1560,6 +1560,7 @@ cflags_middleware = _switch(cflags_pso, "-O4,p", drop=("-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 cflags_cri = _switch(cflags_middleware, "-inline auto")
 cflags_mcfs = _switch(cflags_middleware, "-inline on")
+cflags_ask = _switch(cflags_middleware, "-inline on", "-str reuse,readonly")
 MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
     # MusyX's synthesizer core, then its service, hardware and effect files.
     ("musyx", 0x803A3858, "GC/1.2.5n", _switch(cflags_musyx, "-opt nocse"), {}),
@@ -1599,15 +1600,12 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         "ProjectedStripDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
         "ChunkModelDraw.cpp": {"cflags": _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-use_lmw_stmw off")},
     }),
-    # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!").
-    ("ask", 0x803E5668, "GC/1.2.5", cflags_middleware, {
+    # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
+    # -inline on. -str reuse,readonly: its string literals sit in .sdata2 and .rodata.
+    ("ask", 0x803E5668, "GC/1.2.5", cflags_ask, {
         # -pool off: find_longest_match_entry (0x803E9DE0) and find_segments_at load the string, entry and index
         # tables of the TU's own .rodata each with its own lis/addi.
-        "AskDicLookup.cpp": {"cflags": _switch(cflags_middleware, "-pool off")},
-        # -str reuse,readonly: its string literal " " sits in .sdata2 0x805E10D0 (padded to the next TU at 0x805E10D8).
-        "AskDicConvert.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
-        # -str reuse,readonly: its literals "Dummy" and "" sit in .sdata2 0x805E10D8 (start_askdic).
-        "AskAramFile.cpp": {"cflags": _switch(cflags_middleware, "-str reuse,readonly")},
+        "AskDicLookup.cpp": {"cflags": _switch(cflags_ask, "-pool off")},
     }),
     # The keyboard driver: built with GC/1.2.5n (mtlr before the restores in its epilogues), unlike ASK and mcFsGc
     # on either side, and with -inline on (KBDXfer's helpers are declared inline). The disc's debug browser DOL

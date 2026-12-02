@@ -635,9 +635,6 @@ void clear_entry_reference_counts(void) {
 }
 
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 inline s32 reopen_dictionary(void) {
     s32 h = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
     if (h == -1) {
@@ -662,9 +659,6 @@ inline s32 write_dictionary(void) {
     return -1;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 inline s32 seek_file(s32 handle, s32 pos, s32 whence) {
     return aram_seek(handle, pos, whence);
 }
@@ -698,7 +692,6 @@ void retry_seek_active_entries() {
         }
     }
 }
-#pragma pop
 
 void set_active() {
     file_page_cache_head->state = 1;
@@ -739,7 +732,6 @@ u8 *get_cached_page(s32 page) {
     }
     return p->bytes;
 }
-#pragma pop
 
 LAYOUT_ASSERT(AskFileNameSize, sizeof(ask_dictionary_file_info) == 0x44);
 LAYOUT_ASSERT(AskNameIndexSize, sizeof(ask_name_index_table) == 0x1000);
@@ -758,9 +750,6 @@ s32 match_prefix_length(const u8 *a, const u8 *b, s32 n) {
 }
 
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline s32 match_prefix4(u8 *p, u8 *q) {
     s32 i;
     u8 c;
@@ -801,7 +790,6 @@ s32 has_name_mismatch(s32 row, u8 *key) {
     }
     return 1;
 }
-#pragma pop
 
 s32 find_name_index(const char *key) {
     s32 mid;
@@ -886,9 +874,6 @@ s32 is_char_allowed(const u8 *text, s16 len) {
   return 1;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 s32 read_name_index_table(void) {
     if (seek_dictionary(1024) == -1) {
         return -1;
@@ -898,15 +883,7 @@ s32 read_name_index_table(void) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 s32 write_ask_header(void) {
     u8 *p = ask_header_buffer + 0x30;
     if (name_cache_page_index == ask_header_size && number_format_mode == ask_header_name_index_hi_count && ask_header_dirty == 0) {
@@ -923,11 +900,7 @@ s32 write_ask_header(void) {
     }
     return write_dictionary();
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 inline s32 open_dictionary_file(const char *filename) {
     s32 mode = ask_dictionary_open_mode;
     s32 h = aram_open(filename, mode);
@@ -969,7 +942,6 @@ s32 read_ask_header() {
     ask_header_dirty = 0;
     return 0;
 }
-#pragma pop
 
 void init_page_cache() {
     AskCachePage *p;
@@ -1002,7 +974,6 @@ s32 seek_or_reopen(int pos) {
     }
     return 0;
 }
-#pragma pop
 
 s32 close_ask_dictionary(void) {
     if (aram_close(ask_file_handle) == -1) {

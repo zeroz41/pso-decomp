@@ -10,8 +10,6 @@
 #include <ask/AskDicFile.h>
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
-
 s32 ask_header_dirty;
 u8 *allowed_char_bitmap;
 s32 lbl_805D7828;
@@ -522,9 +520,6 @@ s32 ask_request_convert(ImeRequestWord *args) {
     ask_state = 3;
     return count_ask_text_entries(ask_slot_chain_table[0].chain);
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
 s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
     u16 buf[4];
     s32 cnt;
@@ -574,14 +569,12 @@ s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
     *dst = 0;
     return 0;
 }
-#pragma pop
 
 u8 name_entry_text_buffer[80];
 u8 name_entry_name_buffer[80];
 u8 learned_name_text_buffer[80];
 u8 ask_request_text_buffer[80];
 AskConvertString ask_convert_string;
-
 
 s32 ime_dispatch_request(ImeRequest *request) {
     s32 i = request->id.value;

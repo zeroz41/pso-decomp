@@ -554,8 +554,6 @@ s32 is_non_initial_kana_code(u8 cmd) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
 #pragma opt_common_subs off
 inline s32 is_non_initial_kana(u8 cmd) {
     if ((ask_convert_mode - 1) <= 1U) {
@@ -779,9 +777,6 @@ AskEntryNode *insert_ask_entry(AskEntryNode *head, AskEntryNode *entry) {
     return head;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 AskEntryNode *expand_item_entries(s32 start, s32 end, const AskItemNode *t) {
     s32 off;
     AskEntryNode *head;
@@ -841,11 +836,7 @@ AskEntryNode *expand_item_entries(s32 start, s32 end, const AskItemNode *t) {
     }
     return head;
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
 inline AskEntryNode *merge_sorted_nodes(AskEntryNode *head, AskEntryNode *list) {
     AskEntryNode *n;
     AskEntryNode *next;
@@ -914,7 +905,6 @@ s32 build_slot_entries(s32 start, s32 end) {
     }
     return 1;
 }
-#pragma pop
 
 AskItemNode *build_item_list(s32 start, AskQueryResult *query) {
     s16 id;
@@ -956,8 +946,6 @@ AskItemNode *build_item_list(s32 start, AskQueryResult *query) {
 
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 #pragma opt_propagation off
 inline void append_candidate_items(AskItemNode *item, AskItemNode **tail) {
     while (*tail != NULL) {
@@ -973,8 +961,6 @@ inline void set_candidate_span(AskSlot *slot, s32 maximum) {
 #define ASK_WORKSPACE_MATCH(address) reinterpret_cast<AskQueryResult *>((address) + offsetof(AskWorkspace, result))
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 s32 build_slot_items(s32 start, s32 end) {
@@ -1177,8 +1163,6 @@ s32 count_leading_entries(s32 i, s32 end) {
 
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(3)
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -1201,8 +1185,6 @@ inline s32 select_ask_length(s32 start, s32 end) {
     reinterpret_cast<AskSlot *>((address) + sizeof(AskWorkspace) + (index) * sizeof(AskSlot))
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(3)
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void convert_input_range(s32 start, s32 inputEnd, s32 mode, s32 selectedLength) {

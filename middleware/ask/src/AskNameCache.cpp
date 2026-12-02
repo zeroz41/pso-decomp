@@ -2,9 +2,6 @@
 #include <ask/AskDicFile.h>
 #include <ask/AskShared.h>
 
-#pragma dont_inline off
-#pragma inline_depth(2)
-
 AskNameCacheImage name_cache_image;
 AskCachedNameIndex name_cache_index;
 u8 name_cache_dirty;
@@ -381,9 +378,6 @@ s32 AskRequest::calc_message_length() const {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
 // The caller supplies the copied, terminated name. The stopping node and its
 // predecessor link are both needed by insertion and page rotation.
 inline AskCachedNameNode *find_cached_name_link(
@@ -422,8 +416,6 @@ inline AskCachedNameNode *find_cached_name_link(
     }
     return node;
 }
-#pragma push
-#pragma inline_depth(2)
 inline s32 read_name_image_bytes(s32 handle, u8 *image, s32 length) {
     return aram_read_thunk(handle, image, length);
 }
@@ -432,15 +424,10 @@ inline s32 read_name_image_bytes(s32 handle, u8 *image, s32 length) {
 inline s32 read_cached_name_image(s32 handle, u8 *image) {
     return read_name_image_bytes(handle, image, NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE);
 }
-#pragma pop
-
-#pragma pop
 
 #pragma pop
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(2)
 #pragma opt_common_subs off
 
 s32 load_name_cache_image(void) {
@@ -500,8 +487,6 @@ u8 *get_buffer_ptr(s32 id) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
 #pragma opt_common_subs off
 
 void rotate_cache_page(void) {
