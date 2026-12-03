@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -19,25 +18,33 @@
 
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
-TWindowMessage *TAdYesNoBaseGC::create_message_window() {
-    TWindowMessage *window = create_message_window_for_size(&this->message_position, &this->message_size);
-    window->append_line(get_message_text(), 1);
-    return window;
+TAdYesNoBaseGC::TAdYesNoBaseGC(TObject *parent) : TObject(parent) {
+    void *o;
+    void *o2;
+    m_name = class_name;
+    state_frames = 0;
+    message_position.x = 46.0f;
+    message_position.y = 131.0f;
+    message_size.x = 548.0f;
+    message_size.y = 220.0f;
+    state = STATE_OPEN;
+    exit_state = STATE_OPEN;
+    default_selection = 1;
+    message_window = 0;
+    menu_window = 0;
+    o = new TAdBackGC(this);
+    o2 = new TAdBackTxtGC(this);
 }
 
-TWindowMenu *TAdYesNoBaseGC::create_menu_window() {
-    TAdYesNoBaseGC *owner = this;
-    NJS_POINT2 pos = { 85.0f, 384.0f };
-    TWindowMenu *menu = init_shop_judgment_window(&pos);
-    menu->update_layout_height(470.0f);
-    menu->align_menu_entry_positions();
-    menu->set_selected_index((s16)owner->default_selection);
-    return menu;
-}
-
-void TAdYesNoBaseGC::init_parts(const NJS_POINT2 *position, const NJS_POINT2 *size) {
-    copy_vec2(&message_position, const_cast<NJS_POINT2 *>(position));
-    copy_vec2(&message_size, const_cast<NJS_POINT2 *>(size));
+TAdYesNoBaseGC::~TAdYesNoBaseGC() {
+    if (message_window != 0) {
+        message_window->queue_destruction();
+        message_window = 0;
+    }
+    if (menu_window != 0) {
+        menu_window->queue_destruction();
+        menu_window = 0;
+    }
 }
 
 void TAdYesNoBaseGC::run_dialog() {
@@ -99,31 +106,23 @@ void TAdYesNoBaseGC::run_dialog() {
     }
 }
 
-TAdYesNoBaseGC::~TAdYesNoBaseGC() {
-    if (message_window != 0) {
-        message_window->queue_destruction();
-        message_window = 0;
-    }
-    if (menu_window != 0) {
-        menu_window->queue_destruction();
-        menu_window = 0;
-    }
+void TAdYesNoBaseGC::init_parts(const NJS_POINT2 *position, const NJS_POINT2 *size) {
+    copy_vec2(&message_position, const_cast<NJS_POINT2 *>(position));
+    copy_vec2(&message_size, const_cast<NJS_POINT2 *>(size));
 }
 
-TAdYesNoBaseGC::TAdYesNoBaseGC(TObject *parent) : TObject(parent) {
-    void *o;
-    void *o2;
-    m_name = class_name;
-    state_frames = 0;
-    message_position.x = 46.0f;
-    message_position.y = 131.0f;
-    message_size.x = 548.0f;
-    message_size.y = 220.0f;
-    state = STATE_OPEN;
-    exit_state = STATE_OPEN;
-    default_selection = 1;
-    message_window = 0;
-    menu_window = 0;
-    o = new TAdBackGC(this);
-    o2 = new TAdBackTxtGC(this);
+TWindowMenu *TAdYesNoBaseGC::create_menu_window() {
+    TAdYesNoBaseGC *owner = this;
+    NJS_POINT2 pos = { 85.0f, 384.0f };
+    TWindowMenu *menu = init_shop_judgment_window(&pos);
+    menu->update_layout_height(470.0f);
+    menu->align_menu_entry_positions();
+    menu->set_selected_index((s16)owner->default_selection);
+    return menu;
+}
+
+TWindowMessage *TAdYesNoBaseGC::create_message_window() {
+    TWindowMessage *window = create_message_window_for_size(&this->message_position, &this->message_size);
+    window->append_line(get_message_text(), 1);
+    return window;
 }
