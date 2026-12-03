@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/weapon/shoot/TItemShootModel.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -24,60 +23,81 @@
 #include "pso/system/SoundEffect.h"
 #include "AngleUnits.h"
 
+void TItemShootModel::set_render_model(NJS_OBJECT *new_model, NJS_TEXLIST *new_texture_list) {
+    model = new_model;
+    texture_list = new_texture_list;
+}
 
-void debug_weapon_attack_hook(void) {  }
+NJS_OBJECT *get_punch_shot_model(TItemWeaponSRankPunch *punch) {
+    if (punch->flags.test_flags_any(4)) {
+        return punch->second_model;
+    }
+    return punch->model_data[1];
+}
 
-void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body) {
-    TObjCollidable *o;
-    TItemWeaponSRankPunch::clear_rico_ring_flag(player);
-    o = find_entity_by_id(target_id);
-    if (o != 0 && o->bodies != 0 && body < o->body_count) {
-        spawn_particle_effect(&o->bodies[body].center, 69);
+void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
+    TItemWeaponSRankPunch *weapon = (TItemWeaponSRankPunch *)object;
+    if (weapon != NULL) {
+        weapon->flags.clear(2);
     }
 }
 
-void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
-    if ((weapon != NULL) && (end != NULL)) {
-        TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
-        spawn_particle_effect(end, 69);
-        play_sound_effect(0x4001C112, 0, 0, 0);
-    }
+TItemShootSRankPunch::~TItemShootSRankPunch() {
+
 }
 
-void TItemShootSRankPunch::render() {
-    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
-        push_matrix();
-        set_texlist(texture_list);
-        post_translate_matrix(&m_pos.x);
-        rotate_matrix_y(NULL, rot.y);
-        rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
-        draw_ginja_object(model);
-        pop_matrix();
+TItem *TItemWeaponSRankPunch::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankPunch(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemShootSRankPunch::hook() {  }
-
-TItemShootSRankPunch::TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
-    : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(get_punch_shot_model((TItemWeaponSRankPunch *)owner), owner->get_texlist());
+TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    this->effect_flags.set(0x20);
+    set_weapon_flags(0x203);
+    impact_callback = notify_hit_target;
+    hit_callback = (WeaponHitCallback)s_rank_punch_hit_effect;
+    shot_callback = spawn_shot_effect;
+    shot_speed = 10.0f;
+    flags.reset();
 }
 
-TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames) {
-    TItemShootSRankPunch *model = NULL;
-    TItemShootParticle *particle;
-    if (owner != NULL) {
-        model = new TItemShootSRankPunch(owner, origin, end, frames);
-        particle = TItemShootParticle::spawn_shoot_particle(owner, origin, end, frames);
-        if ((model != NULL) && (particle != NULL)) {
-            particle->spawn_slot_emitter(443, 0);
-            particle->set_parent(model);
-        }
-    }
-    return model;
+TItemWeaponSRankPunch::~TItemWeaponSRankPunch() {}
+
+void TItemWeaponSRankPunch::draw_held_model() {
+    NJS_OBJECT *saved_model;
+
+    saved_model = item_model;
+    this->flags.set(1);
+    draw_weapon_at_joint(48);
+    get_joint_position(1, &shot_origins[0]);
+    item_model = model_data[0];
+    this->flags.clear(1);
+    draw_weapon_at_joint(35);
+    get_joint_position(1, &shot_origins[1]);
+    item_model = saved_model;
 }
 
 extern "C" {
+
+void TItemWeaponSRankPunch::transform_model_node() {
+    NJS_OBJECT *p;
+    switch (get_model_node_counter()) {
+    case 1:
+        if (!flags.test_flags_any(2)) {
+            if (flags.test_flags_any(1)) {
+                p = second_model;
+            } else {
+                p = model_data[1];
+            }
+            if (p) {
+                draw_ginja_object(p);
+            }
+        }
+        break;
+    }
+}
 
 void TItemWeaponSRankPunch::emit_marker_effects() {
     PlayerAttackController *attack_state;
@@ -106,80 +126,56 @@ void TItemWeaponSRankPunch::emit_marker_effects() {
     }
 }
 
-void TItemWeaponSRankPunch::transform_model_node() {
-    NJS_OBJECT *p;
-    switch (get_model_node_counter()) {
-    case 1:
-        if (!flags.test_flags_any(2)) {
-            if (flags.test_flags_any(1)) {
-                p = second_model;
-            } else {
-                p = model_data[1];
-            }
-            if (p) {
-                draw_ginja_object(p);
-            }
+}
+
+TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames) {
+    TItemShootSRankPunch *model = NULL;
+    TItemShootParticle *particle;
+    if (owner != NULL) {
+        model = new TItemShootSRankPunch(owner, origin, end, frames);
+        particle = TItemShootParticle::spawn_shoot_particle(owner, origin, end, frames);
+        if ((model != NULL) && (particle != NULL)) {
+            particle->spawn_slot_emitter(443, 0);
+            particle->set_parent(model);
         }
-        break;
+    }
+    return model;
+}
+
+TItemShootSRankPunch::TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
+    : TItemShootModel(owner, pos, dir, life) {
+    set_render_model(get_punch_shot_model((TItemWeaponSRankPunch *)owner), owner->get_texlist());
+}
+
+void TItemShootSRankPunch::hook() {  }
+
+void TItemShootSRankPunch::render() {
+    if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
+        push_matrix();
+        set_texlist(texture_list);
+        post_translate_matrix(&m_pos.x);
+        rotate_matrix_y(NULL, rot.y);
+        rotate_matrix_x(NULL, rot.x - ANGLE_DEGREES(90));
+        draw_ginja_object(model);
+        pop_matrix();
     }
 }
 
-}
-
-void TItemWeaponSRankPunch::draw_held_model() {
-    NJS_OBJECT *saved_model;
-
-    saved_model = item_model;
-    this->flags.set(1);
-    draw_weapon_at_joint(48);
-    get_joint_position(1, &shot_origins[0]);
-    item_model = model_data[0];
-    this->flags.clear(1);
-    draw_weapon_at_joint(35);
-    get_joint_position(1, &shot_origins[1]);
-    item_model = saved_model;
-}
-
-TItemWeaponSRankPunch::~TItemWeaponSRankPunch() {}
-
-TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    this->effect_flags.set(0x20);
-    set_weapon_flags(0x203);
-    impact_callback = notify_hit_target;
-    hit_callback = (WeaponHitCallback)s_rank_punch_hit_effect;
-    shot_callback = spawn_shot_effect;
-    shot_speed = 10.0f;
-    flags.reset();
-}
-
-TItem *TItemWeaponSRankPunch::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankPunch(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemShootSRankPunch::~TItemShootSRankPunch() {
-
-}
-
-void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
-    TItemWeaponSRankPunch *weapon = (TItemWeaponSRankPunch *)object;
-    if (weapon != NULL) {
-        weapon->flags.clear(2);
+void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
+    if ((weapon != NULL) && (end != NULL)) {
+        TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
+        spawn_particle_effect(end, 69);
+        play_sound_effect(0x4001C112, 0, 0, 0);
     }
 }
 
-
-NJS_OBJECT *get_punch_shot_model(TItemWeaponSRankPunch *punch) {
-    if (punch->flags.test_flags_any(4)) {
-        return punch->second_model;
+void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body) {
+    TObjCollidable *o;
+    TItemWeaponSRankPunch::clear_rico_ring_flag(player);
+    o = find_entity_by_id(target_id);
+    if (o != 0 && o->bodies != 0 && body < o->body_count) {
+        spawn_particle_effect(&o->bodies[body].center, 69);
     }
-    return punch->model_data[1];
 }
 
-
-void TItemShootModel::set_render_model(NJS_OBJECT *new_model, NJS_TEXLIST *new_texture_list) {
-    model = new_model;
-    texture_list = new_texture_list;
-}
+void debug_weapon_attack_hook(void) {  }

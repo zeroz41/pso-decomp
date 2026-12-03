@@ -13,9 +13,10 @@ class TSlicerHistory : public TObject {
 public:
     TSlicerHistory(TTecSlicer *slicer, NJS_TEXLIST *texlist, NJS_ARGB *color, u32 weapon_handle);
     static const char *class_name;
+    // Declared first: it is the key function, which puts the vtable in .data as in the original.
+    virtual void render();
     virtual ~TSlicerHistory();
     virtual void run_task();
-    virtual void render();
 
     s32 rotation_x;
     s32 rotation_y;

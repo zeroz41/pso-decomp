@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/BmlAccessors.h"
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "pso/render/GinjaTexture.h"
@@ -60,6 +59,199 @@ s32 warp_jung_beam_entry_index; // texture entry "ts064_beam_aka"
 s32 warp_jung_beam_blue_tex_entry;               // texture entry "ts064_beam_ao"
 s32 warp_jung_nakalight_tex_entry;               // texture entry "ts032_warp_nakalight"
 GinjaModel *warp_jung_beam_models[6];
+
+void TObjWarpJungMain::debug_print_area_num() {}
+
+void load_warp_beam_resources(void) {
+    NJS_OBJECT *root;
+    BmlResource *resource = new BmlResource(5, &jungle_warp_beam_resource_descriptor, 0, 0, NULL);
+    warp_jung_beam_bml_resource = resource;
+    warp_jung_beam_motion = get_bml_motion(resource, 0);
+    warp_jung_textures = get_bml_texlist(warp_jung_beam_bml_resource, 0);
+    root = (get_bml_model(warp_jung_beam_bml_resource, 1))->child;
+    warp_jung_beam_models[0] = root->child->ginja_model;
+    warp_jung_beam_models[1] = root->child->sibling->ginja_model;
+    warp_jung_beam_models[2] = root->child->sibling->sibling->ginja_model;
+    warp_jung_beam_models[3] = root->child->sibling->sibling->sibling->ginja_model;
+    warp_jung_beam_models[4] = root->child->sibling->sibling->sibling->sibling->ginja_model;
+    warp_jung_beam_models[5] = root->sibling->ginja_model;
+    warp_jung_beam_uv_model = root->sibling->sibling->sibling->ginja_model;
+    warp_jung_last_scroll_tick = 0;
+    warp_jung_beam_entry_index = find_texture_entry_by_name(warp_jung_textures, "ts064_beam_aka");
+    warp_jung_beam_blue_tex_entry = find_texture_entry_by_name(warp_jung_textures, "ts064_beam_ao");
+    warp_jung_nakalight_tex_entry = find_texture_entry_by_name(warp_jung_textures, "ts032_warp_nakalight");
+}
+
+void free_warp_jung_beam_resources(void) {
+    s32 i;
+    delete warp_jung_beam_bml_resource;
+    warp_jung_beam_bml_resource = NULL;
+    warp_jung_beam_motion = NULL;
+    warp_jung_textures = NULL;
+    for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
+        warp_jung_beam_models[i] = NULL;
+    }
+}
+
+s32 TObjWarpJung::update_warp_display() {
+    if (actor_frame_tick != warp_jung_last_scroll_tick) {
+        warp_jung_last_scroll_tick = actor_frame_tick;
+        if (warp_jung_nakalight_tex_entry >= 0) {
+            scroll_ginja_mesh_uvs(warp_jung_beam_uv_model, 0, 5, warp_jung_nakalight_tex_entry, 1);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 TObjWarpJung::set_beam_texture(s32 color) {
+    s32 i;
+    switch (color) {
+    case 0:
+        if (warp_jung_beam_entry_index >= 0) {
+            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
+                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
+            }
+        }
+        break;
+    case 1:
+        if (warp_jung_beam_blue_tex_entry >= 0) {
+            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
+                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
+            }
+        }
+        break;
+    }
+    return 1;
+}
+
+void TObjWarpJung::render_warp(s32 model_index) {
+    draw_ginja_object(get_bml_model(warp_jung_beam_bml_resource, model_index));
+}
+
+void TObjWarpJung::render_warp_effect(s32 model_index, s32 frame) {
+    draw_ginja_model_with_motion(get_bml_model(warp_jung_beam_bml_resource, model_index), warp_jung_beam_motion, (f32)frame);
+}
+
+void TObjWarpJung::set_global_render_param() { set_texture_list(warp_jung_textures); }
+
+f32 TObjWarpJung::get_static_field4_as_float() {
+    return (f32)warp_jung_beam_motion->nbFrame;
+}
+
+TObjWarpJung::TObjWarpJung(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
+    m_name = warp_jung_name;
+    beam_frame = 0.0f;
+    set_params[2] = fabs_float(set_params[2] % 2);
+    if (get_game_play_mode() == 1 && set_params[2] == 1) {
+        this->queue_destruction();
+        return;
+    }
+    warp_range = 15.0f;
+    if (is_split_screen_active() == 1) {
+        party_check = new WarpPartyCheck(&position, 20.0f);
+    } else {
+        party_check = NULL;
+    }
+}
+
+TObjWarpJung::~TObjWarpJung() {}
+
+void TObjWarpJung::run_task() {
+    beam_frame += 4.0f;
+    if (beam_frame > (warp_jung_beam_motion->nbFrame - 1)) {
+        beam_frame = 0.0f;
+    }
+    handle_area_selection();
+}
+
+void TObjWarpJung::confirm_area_transfer(TObjPlayer *player) { TObjAreaWarp::confirm_area_transfer(player); }
+
+void TObjWarpJung::render() {
+    if (update_object_view_visibility(550.0f, 40.0f) != 0) {
+        if (TObjWarpJung::update_warp_display() != 0) {
+            PPCSync();
+        }
+        switch (set_params[2]) {
+        case 0:
+            set_beam_texture(0);
+            break;
+        case 1:
+            set_beam_texture(1);
+            break;
+        }
+        TObjWarpJung::set_global_render_param();
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, rotation.y);
+        TObjWarpJung::render_warp(0);
+        begin_effect_render();
+        TObjWarpJung::render_warp_effect(1, (s32)beam_frame);
+        end_effect_render();
+        pop_matrix();
+    }
+}
+
+void *TObjWarpJung::create(ObjectSetData *set_data) {
+    return new TObjWarpJung(tl_05, set_data);
+}
+
+TObjWarpJungMain::TObjWarpJungMain(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
+    m_name = warp_jung_main_name;
+    beam_frame = 0.0f;
+    set_params[2] = fabs_float(set_params[2] % 2);
+    if (get_game_play_mode() == 1 && set_params[2] == 0) {
+        this->queue_destruction();
+        return;
+    }
+    warp_range = 15.0f;
+    if (is_split_screen_active() == 1) {
+        party_check = new WarpPartyCheck(&position, 20.0f);
+    } else {
+        party_check = NULL;
+    }
+}
+
+TObjWarpJungMain::~TObjWarpJungMain() {}
+
+void TObjWarpJungMain::run_task() {
+    beam_frame += 4.0f;
+    if (beam_frame > (warp_jung_beam_motion->nbFrame - 1)) {
+        beam_frame = 0.0f;
+    }
+    handle_area_selection();
+}
+
+// Opens the three-entry destination menu for the player with this client id.
+void TObjWarpJungMain::open_confirm_window(s32 client_id) {
+    s32 i;
+    if (menu_window == NULL) {
+        menu_window = create_window_menu(get_window_layout_position(50), 3, client_id);
+        for (i = 0; i < ARRAY_COUNT(jungle_warp_destination_text_ids); i++) {
+            menu_window->add_text_entry(get_localized_text_entry(9, jungle_warp_destination_text_ids[i]), 0xE, i);
+        }
+        menu_window->calc_window_size();
+        menu_window->align_menu_entry_positions();
+        menu_window->set_flag70_bit10();
+        menu_window->set_loss_flag();
+        request_active_window_close();
+        user_client_id = client_id;
+    }
+}
+
+void TObjWarpJungMain::close_menu() { TObjWarpBase::close_menu(); TWindowCtrl::clear_flag(); }
+
+void TObjWarpJungMain::confirm_area_transfer(TObjPlayer *player) { TObjAreaWarp::confirm_area_transfer(player); }
+
+// Returns 1 once the destination menu is decided, with dest_floor set to the chosen area.
+s32 TObjWarpJungMain::is_choice_confirmed_by(s32) {
+    if (menu_window != NULL && menu_window->is_decided()) {
+        dest_floor = jungle_warp_destination_ids[menu_window->get_selected_value()];
+        return 1;
+    }
+    return 0;
+}
+
 // The texture entry names load_warp_beam_resources looks up.
 
 
@@ -101,195 +293,3 @@ void TObjWarpJungMain::render() {
         pop_matrix();
     }
 }
-
-// Returns 1 once the destination menu is decided, with dest_floor set to the chosen area.
-s32 TObjWarpJungMain::is_choice_confirmed_by(s32) {
-    if (menu_window != NULL && menu_window->is_decided()) {
-        dest_floor = jungle_warp_destination_ids[menu_window->get_selected_value()];
-        return 1;
-    }
-    return 0;
-}
-
-void TObjWarpJungMain::confirm_area_transfer(TObjPlayer *player) { TObjAreaWarp::confirm_area_transfer(player); }
-
-void TObjWarpJungMain::close_menu() { TObjWarpBase::close_menu(); TWindowCtrl::clear_flag(); }
-
-// Opens the three-entry destination menu for the player with this client id.
-void TObjWarpJungMain::open_confirm_window(s32 client_id) {
-    s32 i;
-    if (menu_window == NULL) {
-        menu_window = create_window_menu(get_window_layout_position(50), 3, client_id);
-        for (i = 0; i < ARRAY_COUNT(jungle_warp_destination_text_ids); i++) {
-            menu_window->add_text_entry(get_localized_text_entry(9, jungle_warp_destination_text_ids[i]), 0xE, i);
-        }
-        menu_window->calc_window_size();
-        menu_window->align_menu_entry_positions();
-        menu_window->set_flag70_bit10();
-        menu_window->set_loss_flag();
-        request_active_window_close();
-        user_client_id = client_id;
-    }
-}
-
-void TObjWarpJungMain::run_task() {
-    beam_frame += 4.0f;
-    if (beam_frame > (warp_jung_beam_motion->nbFrame - 1)) {
-        beam_frame = 0.0f;
-    }
-    handle_area_selection();
-}
-
-TObjWarpJungMain::~TObjWarpJungMain() {}
-
-TObjWarpJungMain::TObjWarpJungMain(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
-    m_name = warp_jung_main_name;
-    beam_frame = 0.0f;
-    set_params[2] = fabs_float(set_params[2] % 2);
-    if (get_game_play_mode() == 1 && set_params[2] == 0) {
-        this->queue_destruction();
-        return;
-    }
-    warp_range = 15.0f;
-    if (is_split_screen_active() == 1) {
-        party_check = new WarpPartyCheck(&position, 20.0f);
-    } else {
-        party_check = NULL;
-    }
-}
-
-void *TObjWarpJung::create(ObjectSetData *set_data) {
-    return new TObjWarpJung(tl_05, set_data);
-}
-
-void TObjWarpJung::render() {
-    if (update_object_view_visibility(550.0f, 40.0f) != 0) {
-        if (TObjWarpJung::update_warp_display() != 0) {
-            PPCSync();
-        }
-        switch (set_params[2]) {
-        case 0:
-            set_beam_texture(0);
-            break;
-        case 1:
-            set_beam_texture(1);
-            break;
-        }
-        TObjWarpJung::set_global_render_param();
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(0, rotation.y);
-        TObjWarpJung::render_warp(0);
-        begin_effect_render();
-        TObjWarpJung::render_warp_effect(1, (s32)beam_frame);
-        end_effect_render();
-        pop_matrix();
-    }
-}
-
-void TObjWarpJung::confirm_area_transfer(TObjPlayer *player) { TObjAreaWarp::confirm_area_transfer(player); }
-
-void TObjWarpJung::run_task() {
-    beam_frame += 4.0f;
-    if (beam_frame > (warp_jung_beam_motion->nbFrame - 1)) {
-        beam_frame = 0.0f;
-    }
-    handle_area_selection();
-}
-
-TObjWarpJung::~TObjWarpJung() {}
-
-TObjWarpJung::TObjWarpJung(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
-    m_name = warp_jung_name;
-    beam_frame = 0.0f;
-    set_params[2] = fabs_float(set_params[2] % 2);
-    if (get_game_play_mode() == 1 && set_params[2] == 1) {
-        this->queue_destruction();
-        return;
-    }
-    warp_range = 15.0f;
-    if (is_split_screen_active() == 1) {
-        party_check = new WarpPartyCheck(&position, 20.0f);
-    } else {
-        party_check = NULL;
-    }
-}
-
-f32 TObjWarpJung::get_static_field4_as_float() {
-    return (f32)warp_jung_beam_motion->nbFrame;
-}
-
-void TObjWarpJung::set_global_render_param() { set_texture_list(warp_jung_textures); }
-
-void TObjWarpJung::render_warp_effect(s32 model_index, s32 frame) {
-    draw_ginja_model_with_motion(get_bml_model(warp_jung_beam_bml_resource, model_index), warp_jung_beam_motion, (f32)frame);
-}
-
-void TObjWarpJung::render_warp(s32 model_index) {
-    draw_ginja_object(get_bml_model(warp_jung_beam_bml_resource, model_index));
-}
-
-s32 TObjWarpJung::set_beam_texture(s32 color) {
-    s32 i;
-    switch (color) {
-    case 0:
-        if (warp_jung_beam_entry_index >= 0) {
-            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
-            }
-        }
-        break;
-    case 1:
-        if (warp_jung_beam_blue_tex_entry >= 0) {
-            for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
-            }
-        }
-        break;
-    }
-    return 1;
-}
-
-s32 TObjWarpJung::update_warp_display() {
-    if (actor_frame_tick != warp_jung_last_scroll_tick) {
-        warp_jung_last_scroll_tick = actor_frame_tick;
-        if (warp_jung_nakalight_tex_entry >= 0) {
-            scroll_ginja_mesh_uvs(warp_jung_beam_uv_model, 0, 5, warp_jung_nakalight_tex_entry, 1);
-            return 1;
-        }
-    }
-    return 0;
-}
-
-void free_warp_jung_beam_resources(void) {
-    s32 i;
-    delete warp_jung_beam_bml_resource;
-    warp_jung_beam_bml_resource = NULL;
-    warp_jung_beam_motion = NULL;
-    warp_jung_textures = NULL;
-    for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-        warp_jung_beam_models[i] = NULL;
-    }
-}
-
-void load_warp_beam_resources(void) {
-    NJS_OBJECT *root;
-    BmlResource *resource = new BmlResource(5, &jungle_warp_beam_resource_descriptor, 0, 0, NULL);
-    warp_jung_beam_bml_resource = resource;
-    warp_jung_beam_motion = get_bml_motion(resource, 0);
-    warp_jung_textures = get_bml_texlist(warp_jung_beam_bml_resource, 0);
-    root = (get_bml_model(warp_jung_beam_bml_resource, 1))->child;
-    warp_jung_beam_models[0] = root->child->ginja_model;
-    warp_jung_beam_models[1] = root->child->sibling->ginja_model;
-    warp_jung_beam_models[2] = root->child->sibling->sibling->ginja_model;
-    warp_jung_beam_models[3] = root->child->sibling->sibling->sibling->ginja_model;
-    warp_jung_beam_models[4] = root->child->sibling->sibling->sibling->sibling->ginja_model;
-    warp_jung_beam_models[5] = root->sibling->ginja_model;
-    warp_jung_beam_uv_model = root->sibling->sibling->sibling->ginja_model;
-    warp_jung_last_scroll_tick = 0;
-    warp_jung_beam_entry_index = find_texture_entry_by_name(warp_jung_textures, "ts064_beam_aka");
-    warp_jung_beam_blue_tex_entry = find_texture_entry_by_name(warp_jung_textures, "ts064_beam_ao");
-    warp_jung_nakalight_tex_entry = find_texture_entry_by_name(warp_jung_textures, "ts032_warp_nakalight");
-}
-
-void TObjWarpJungMain::debug_print_area_num() {}

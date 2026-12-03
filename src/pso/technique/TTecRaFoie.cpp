@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlAccessors.h"
@@ -43,92 +42,6 @@ const char *TTecRaFoie_class_name = "TTecRaFoie";
 // The colour the burst fades to (all clear).
 extern const NJS_ARGB rafoie_fade_color = {0.0f, 0.0f, 0.0f, 0.0f};
 
-void TFireExplosion::spawn_rafoie_explosion_bursts() {
-    Vec higher;
-    u32 i;
-    VecCopy(&higher, &position);
-    higher.y = 8.0f + position.y;
-    for (i = 0; i < rafoie_burst_table[band].count; i++) {
-        const TechniqueEmitter *row = &rafoie_burst_table[band].emitters[i];
-        u16 mode = 0;
-        TParticleCtrl *p;
-        if (row->flags & 0x1000) {
-            mode = 0x2000;
-        }
-        if (row->flags & 0x10) {
-            p = spawn_particle_effect_with_flags(&position, row->entry, mode);
-        } else {
-            p = spawn_particle_effect_with_flags(&higher, row->entry, mode);
-        }
-        if (p != NULL) {
-            p->set_scale(rafoie_burst_table[band].emitters[i].scale, rafoie_burst_table[band].emitters[i].scale);
-        }
-    }
-}
-
-void TTecRaFoie::play_cast_sound() {
-    s32 handle;
-
-    switch (band) {
-    case 0:
-        handle = play_sound_effect(0x4002A602, &target, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, 0x100, 0);
-        }
-        return;
-    case 1:
-        play_sound_effect(0x4002A602, &target, 0, 0);
-        return;
-    case 2:
-    case 3:
-        handle = play_sound_effect(0x4002A602, &target, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x180, 0);
-        }
-        break;
-    case 4:
-        handle = play_sound_effect(0x4002A602, &target, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x250, 0);
-        }
-        break;
-    case 5:
-        handle = play_sound_effect(0x4002A602, &target, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x100, 0);
-        }
-        break;
-    }
-}
-void TTecRaFoie::spawn_effects(Vec *) {
-    TParticleCtrl *emitter;
-    TObjChara *chara;
-    if (bursts_in_place == 1) {
-        if (is_split_screen()) {
-            spawn_particle_effect(&target, 57);
-        } else {
-            emitter = spawn_particle_effect(&target, 26);
-            if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
-            }
-        }
-        spawn_particle_effect(&target, 58);
-        spawn_particle_effect(&target, 59);
-        return;
-    }
-    if (m_targets.count != 0) {
-        chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-        if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
-            Vec point = chara->body_center;
-            spawn_particle_effect(&point, 57);
-            emitter = spawn_particle_effect(&point, 26);
-            if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
-            }
-        }
-    }
-}
-
 #include "pso/system/scene/TScene.h"
 #include "pso/technique/TTecAnti.h"
 
@@ -140,21 +53,209 @@ void TTecRaFoie::spawn_effects(Vec *) {
 #include "pso/system/task/TMainTask.h"
 #include <ginja/GinjaMaterial.h>
 
+TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level) : TTecCircle(source, origin, origin, level) {
+    m_name = TTecRaFoie_class_name;
+    calc_area_parameters();
+    bursts_in_place = 0;
+    copy_technique_target_list(&m_targets, list);
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
+    if (collidable != NULL) {
+        collidable->bodies->radius = params.range;
+    }
+    spawn_effects(0);
+    play_cast_sound();
+}
 
 #pragma push
 #pragma opt_common_subs off
 
-void TTecRaFoie::calc_area_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAFOIE, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
+TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
+    m_name = TTecRaFoie_class_name;
+    calc_area_parameters();
+    clear_target_cursor_list(&m_targets);
+    bursts_in_place = 1;
+    if (collidable != NULL) {
+        collidable->bodies->radius = params.range;
+    }
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
+    spawn_effects(0);
+    play_cast_sound();
+}
+#pragma pop
+
+TTecRaFoie::~TTecRaFoie() {
+
+}
+
+void TTecRaFoie::create_ex(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
+    new TTecRaFoie(source, origin, targets, level);
+}
+
+void TTecRaFoie::create(TObjBase *source, Vec *origin, Vec *pos, s32 level) {
+    new TTecRaFoie(source, origin, pos, level);
+}
+
+void TTecRaFoie::update_detonation(Vec *pos) {
+    s32 h;
+
+    VecCopy(&position, VecCopy(&target, pos));
+    age++;
+    if (age != 10) {
         return;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
-    if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
+    new TFireExplosion((Vec *)&target, band, 10, tl_particle, (f32)level);
+    switch (band) {
+    case 0:
+        h = play_sound_effect(0x4002A803, &target, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, 0x100, 0);
+        }
+        break;
+    case 1:
+        play_sound_effect(0x4002A803, &target, 0, 0);
+        break;
+    case 2:
+    case 3:
+        h = play_sound_effect(0x4002A803, &target, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x180, 0);
+        }
+        break;
+    case 4:
+        h = play_sound_effect(0x4002A803, &target, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x250, 0);
+        }
+        break;
+    case 5:
+        h = play_sound_effect(0x4002A803, &target, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x100, 0);
+        }
+        break;
     }
+    apply_technique_to_area_targets();
+    queue_destruction();
+}
+
+void TTecRaFoie::run_task() {
+    TObjChara *chara;
+    if (collidable == 0) {
+        queue_destruction();
+        return;
+    }
+    source = find_entity_by_id(sourceId);
+    if (source == NULL) {
+        queue_destruction();
+        return;
+    }
+    if (bursts_in_place == 1) {
+        update_detonation(&target);
+        return;
+    }
+    if (m_targets.count == 0) {
+        queue_destruction();
+        return;
+    }
+    chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
+    if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+        update_detonation(&chara->body_center);
+    }
+}
+
+void TTecRaFoie::render() {  }
+
+void TTecRaFoie::apply_to_target(TObjChara *target) {
+    DirectAttackPayload attack;
+    attack.kind = 1;
+    attack.power = params.power;
+    target->receive_direct_attack(source, attack, contact, TECHNIQUE_RAFOIE, -1);
+}
+
+TFireExplosion::TFireExplosion(f32 radius, const Vec *pos, s16 band, TObject *parent) : TObject(parent) {
+    Vec raised;
+    this->band = band;
+    level = 0;
+    growing = 1;
+    VecCopy(&position, pos);
+    this->radius = radius;
+    age = 0;
+    anim_frame = 0;
+    scale.x = 1.2f;
+    scale.y = 1.2f;
+    scale.z = 1.2f;
+    color.a = 1.0f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    VecCopy(&raised, &position);
+    raised.y += 5.0f;
+    VecCopy(&position, &raised);
+    spawn_rafoie_explosion_bursts();
+    indirect_effect = new TEffIndirect(0x11, this);
+    target_scale = 1.9f;
+}
+
+TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f32 radius) : TObject(parent) {
+    Vec raised;
+    this->band = band;
+    this->level = level;
+    growing = 1;
+    VecCopy(&position, pos);
+    this->radius = radius;
+    age = 0;
+    anim_frame = 0;
+    scale.x = 1.2f;
+    scale.y = 1.2f;
+    scale.z = 1.2f;
+    color.a = 1.0f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    VecCopy(&raised, &position);
+    raised.y += 5.0f;
+    VecCopy(&position, &raised);
+    spawn_rafoie_explosion_bursts();
+    indirect_effect = new TEffIndirect(0x11, this);
+    target_scale = 1.9f;
+}
+
+TFireExplosion::~TFireExplosion() {
+
+}
+
+#pragma push
+#pragma opt_common_subs off
+
+void TFireExplosion::run_task() {
+    Vec target;
+    f32 s;
+    age = age + 1;
+    anim_frame = anim_frame + 1;
+    if (anim_frame >= 16) {
+        anim_frame = 0;
+    }
+    if (age > 110) {
+        queue_destruction();
+    }
+    NJS_ARGB fade_color = rafoie_fade_color;
+    s = target_scale;
+    target.x = s;
+    target.y = s;
+    target.z = s;
+    if (scale.x >= s - 1.0f) {
+        if (growing != 0) {
+            growing = 0;
+        }
+        approach_position_if_far(&scale, &target, 0.05f);
+    } else {
+        approach_position_if_far(&scale, &target, 0.15f);
+    }
+    approach_alpha_clamped(&color.a, &fade_color.a, 0.035f);
 }
 
 void TFireExplosion::render() {
@@ -206,204 +307,103 @@ void TFireExplosion::render() {
     end_effect_render();
 }
 
-void TFireExplosion::run_task() {
-    Vec target;
-    f32 s;
-    age = age + 1;
-    anim_frame = anim_frame + 1;
-    if (anim_frame >= 16) {
-        anim_frame = 0;
+void TTecRaFoie::calc_area_parameters() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAFOIE, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
+        return;
     }
-    if (age > 110) {
-        queue_destruction();
+    params.power = params.power + (f32)(params.power_per_level * level);
+    if (is_technique_ready()) {
+        params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
-    NJS_ARGB fade_color = rafoie_fade_color;
-    s = target_scale;
-    target.x = s;
-    target.y = s;
-    target.z = s;
-    if (scale.x >= s - 1.0f) {
-        if (growing != 0) {
-            growing = 0;
-        }
-        approach_position_if_far(&scale, &target, 0.05f);
-    } else {
-        approach_position_if_far(&scale, &target, 0.15f);
-    }
-    approach_alpha_clamped(&color.a, &fade_color.a, 0.035f);
 }
 #pragma pop
 
-TFireExplosion::~TFireExplosion() {
-
-}
-
-TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f32 radius) : TObject(parent) {
-    Vec raised;
-    this->band = band;
-    this->level = level;
-    growing = 1;
-    VecCopy(&position, pos);
-    this->radius = radius;
-    age = 0;
-    anim_frame = 0;
-    scale.x = 1.2f;
-    scale.y = 1.2f;
-    scale.z = 1.2f;
-    color.a = 1.0f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
-    VecCopy(&raised, &position);
-    raised.y += 5.0f;
-    VecCopy(&position, &raised);
-    spawn_rafoie_explosion_bursts();
-    indirect_effect = new TEffIndirect(0x11, this);
-    target_scale = 1.9f;
-}
-
-TFireExplosion::TFireExplosion(f32 radius, const Vec *pos, s16 band, TObject *parent) : TObject(parent) {
-    Vec raised;
-    this->band = band;
-    level = 0;
-    growing = 1;
-    VecCopy(&position, pos);
-    this->radius = radius;
-    age = 0;
-    anim_frame = 0;
-    scale.x = 1.2f;
-    scale.y = 1.2f;
-    scale.z = 1.2f;
-    color.a = 1.0f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
-    VecCopy(&raised, &position);
-    raised.y += 5.0f;
-    VecCopy(&position, &raised);
-    spawn_rafoie_explosion_bursts();
-    indirect_effect = new TEffIndirect(0x11, this);
-    target_scale = 1.9f;
-}
-
-void TTecRaFoie::apply_to_target(TObjChara *target) {
-    DirectAttackPayload attack;
-    attack.kind = 1;
-    attack.power = params.power;
-    target->receive_direct_attack(source, attack, contact, TECHNIQUE_RAFOIE, -1);
-}
-
-void TTecRaFoie::render() {  }
-
-void TTecRaFoie::run_task() {
+void TTecRaFoie::spawn_effects(Vec *) {
+    TParticleCtrl *emitter;
     TObjChara *chara;
-    if (collidable == 0) {
-        queue_destruction();
-        return;
-    }
-    source = find_entity_by_id(sourceId);
-    if (source == NULL) {
-        queue_destruction();
-        return;
-    }
     if (bursts_in_place == 1) {
-        update_detonation(&target);
+        if (is_split_screen()) {
+            spawn_particle_effect(&target, 57);
+        } else {
+            emitter = spawn_particle_effect(&target, 26);
+            if (emitter != NULL) {
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
+            }
+        }
+        spawn_particle_effect(&target, 58);
+        spawn_particle_effect(&target, 59);
         return;
     }
-    if (m_targets.count == 0) {
-        queue_destruction();
-        return;
-    }
-    chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-    if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
-        update_detonation(&chara->body_center);
+    if (m_targets.count != 0) {
+        chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
+        if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+            Vec point = chara->body_center;
+            spawn_particle_effect(&point, 57);
+            emitter = spawn_particle_effect(&point, 26);
+            if (emitter != NULL) {
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
+            }
+        }
     }
 }
 
-void TTecRaFoie::update_detonation(Vec *pos) {
-    s32 h;
+void TTecRaFoie::play_cast_sound() {
+    s32 handle;
 
-    VecCopy(&position, VecCopy(&target, pos));
-    age++;
-    if (age != 10) {
-        return;
-    }
-    new TFireExplosion((Vec *)&target, band, 10, tl_particle, (f32)level);
     switch (band) {
     case 0:
-        h = play_sound_effect(0x4002A803, &target, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, 0x100, 0);
+        handle = play_sound_effect(0x4002A602, &target, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, 0x100, 0);
         }
-        break;
+        return;
     case 1:
-        play_sound_effect(0x4002A803, &target, 0, 0);
-        break;
+        play_sound_effect(0x4002A602, &target, 0, 0);
+        return;
     case 2:
     case 3:
-        h = play_sound_effect(0x4002A803, &target, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x180, 0);
+        handle = play_sound_effect(0x4002A602, &target, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x180, 0);
         }
         break;
     case 4:
-        h = play_sound_effect(0x4002A803, &target, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x250, 0);
+        handle = play_sound_effect(0x4002A602, &target, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x250, 0);
         }
         break;
     case 5:
-        h = play_sound_effect(0x4002A803, &target, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x100, 0);
+        handle = play_sound_effect(0x4002A602, &target, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x100, 0);
         }
         break;
     }
-    apply_technique_to_area_targets();
-    queue_destruction();
 }
 
-void TTecRaFoie::create(TObjBase *source, Vec *origin, Vec *pos, s32 level) {
-    new TTecRaFoie(source, origin, pos, level);
-}
-
-void TTecRaFoie::create_ex(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
-    new TTecRaFoie(source, origin, targets, level);
-}
-
-TTecRaFoie::~TTecRaFoie() {
-
-}
-
-#pragma push
-#pragma opt_common_subs off
-TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
-    m_name = TTecRaFoie_class_name;
-    calc_area_parameters();
-    clear_target_cursor_list(&m_targets);
-    bursts_in_place = 1;
-    if (collidable != NULL) {
-        collidable->bodies->radius = params.range;
+void TFireExplosion::spawn_rafoie_explosion_bursts() {
+    Vec higher;
+    u32 i;
+    VecCopy(&higher, &position);
+    higher.y = 8.0f + position.y;
+    for (i = 0; i < rafoie_burst_table[band].count; i++) {
+        const TechniqueEmitter *row = &rafoie_burst_table[band].emitters[i];
+        u16 mode = 0;
+        TParticleCtrl *p;
+        if (row->flags & 0x1000) {
+            mode = 0x2000;
+        }
+        if (row->flags & 0x10) {
+            p = spawn_particle_effect_with_flags(&position, row->entry, mode);
+        } else {
+            p = spawn_particle_effect_with_flags(&higher, row->entry, mode);
+        }
+        if (p != NULL) {
+            p->set_scale(rafoie_burst_table[band].emitters[i].scale, rafoie_burst_table[band].emitters[i].scale);
+        }
     }
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
-    spawn_effects(0);
-    play_cast_sound();
-}
-#pragma pop
-
-TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level) : TTecCircle(source, origin, origin, level) {
-    m_name = TTecRaFoie_class_name;
-    calc_area_parameters();
-    bursts_in_place = 0;
-    copy_technique_target_list(&m_targets, list);
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
-    if (collidable != NULL) {
-        collidable->bodies->radius = params.range;
-    }
-    spawn_effects(0);
-    play_cast_sound();
 }

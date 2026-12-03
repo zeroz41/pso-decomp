@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/weapon/TItemWeaponRocketPunch.h"
@@ -26,56 +25,78 @@
 #include "pso/object/base/TObjCollidable.h"
 #include "AngleUnits.h"
 
-void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
-    TObjCollidable *o;
-    rocket_punch_return_timer(weapon);
-    o = find_entity_by_id(target);
-    if (o && o->bodies && extra < o->body_count) {
-        spawn_particle_effect(&o->bodies[extra].center, 69);
+NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {
+    if (punch_flags.test_flags_any(4)) {
+        return second_model;
+    }
+    return model_data[1];
+}
+
+void rocket_punch_return_timer(TObject *weapon) {
+    if (weapon != NULL) {
+        static_cast<TItemWeaponRocketPunch *>(weapon)->punch_flags.clear(2);
     }
 }
 
-void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
-    if (weapon != NULL && end != NULL) {
-        rocket_punch_return_timer(weapon);
-        spawn_particle_effect(end, 69);
-        play_sound_effect(0x4001C112, 0, 0, 0);
+TItemShootRocketPunch::~TItemShootRocketPunch() {
+
+}
+
+TItem *TItemWeaponRocketPunch::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponRocketPunch(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemShootRocketPunch::render() {
-    if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
-        push_matrix();
-        set_texlist(this->texture_list);
-        post_translate_matrix(&this->m_pos.x);
-        rotate_matrix_y(0, this->rot.y);
-        rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
-        draw_ginja_object(this->model);
-        pop_matrix();
-    }
+TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
+
+void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra);
+
+void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
+
+TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    effect_flags.set(0x20);
+    set_weapon_flags(0x203);
+    impact_callback = rocket_punch_wall_impact;
+    hit_callback = (WeaponHitCallback)rocket_punch_target_impact;
+    shot_callback = rocket_punch_create_shot;
+    shot_speed = 8.0f;
+    punch_flags.reset();
 }
 
+TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {
 
-void TItemShootRocketPunch::hook() {  }
-
-TItemShootRocketPunch::TItemShootRocketPunch(TItemWeaponRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life)
-    : TItemShootModel(owner, pos, dir, life) {
-    set_render_model(owner->get_shot_model(), (NJS_TEXLIST *)owner->get_texlist());
 }
 
-TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
-    TItemShootRocketPunch *shot = NULL;
-    TItemShootParticle *particle;
+void TItemWeaponRocketPunch::draw_held_model() {
+    NJS_OBJECT *saved_model = item_model;
+    punch_flags.set(1);
+    draw_weapon_model();
+    get_joint_position(1, &shot_origins[0]);
+    item_model = model_data[0];
+    punch_flags.clear(1);
+    draw_weapon_at_joint(35);
+    get_joint_position(1, &shot_origins[1]);
+    item_model = saved_model;
+}
 
-    if (owner != NULL) {
-        shot = new TItemShootRocketPunch((TItemWeaponRocketPunch *)owner, pos, dir, life);
-        particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
-        if ((shot != NULL) && (particle != NULL)) {
-            particle->spawn_slot_emitter(443, 0);
-            particle->set_parent(shot);
+void TItemWeaponRocketPunch::transform_model_node() {
+    NJS_OBJECT *model;
+    switch (get_model_node_counter()) {
+    case 1:
+        if (!punch_flags.test_flags_any(2)) {
+            if (punch_flags.test_flags_any(1)) {
+                model = second_model;
+            } else {
+                model = model_data[1];
+            }
+            if (model) {
+                draw_ginja_object(model);
+            }
         }
+        break;
     }
-    return shot;
 }
 
 void TItemWeaponRocketPunch::emit_marker_effects() {
@@ -103,70 +124,53 @@ void TItemWeaponRocketPunch::emit_marker_effects() {
     }
 }
 
-void TItemWeaponRocketPunch::transform_model_node() {
-    NJS_OBJECT *model;
-    switch (get_model_node_counter()) {
-    case 1:
-        if (!punch_flags.test_flags_any(2)) {
-            if (punch_flags.test_flags_any(1)) {
-                model = second_model;
-            } else {
-                model = model_data[1];
-            }
-            if (model) {
-                draw_ginja_object(model);
-            }
+TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
+    TItemShootRocketPunch *shot = NULL;
+    TItemShootParticle *particle;
+
+    if (owner != NULL) {
+        shot = new TItemShootRocketPunch((TItemWeaponRocketPunch *)owner, pos, dir, life);
+        particle = TItemShootParticle::spawn_shoot_particle(owner, pos, dir, life);
+        if ((shot != NULL) && (particle != NULL)) {
+            particle->spawn_slot_emitter(443, 0);
+            particle->set_parent(shot);
         }
-        break;
+    }
+    return shot;
+}
+
+TItemShootRocketPunch::TItemShootRocketPunch(TItemWeaponRocketPunch *owner, const Vec *pos, const Vec *dir, f32 life)
+    : TItemShootModel(owner, pos, dir, life) {
+    set_render_model(owner->get_shot_model(), (NJS_TEXLIST *)owner->get_texlist());
+}
+
+void TItemShootRocketPunch::hook() {  }
+
+void TItemShootRocketPunch::render() {
+    if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
+        push_matrix();
+        set_texlist(this->texture_list);
+        post_translate_matrix(&this->m_pos.x);
+        rotate_matrix_y(0, this->rot.y);
+        rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
+        draw_ginja_object(this->model);
+        pop_matrix();
     }
 }
 
-void TItemWeaponRocketPunch::draw_held_model() {
-    NJS_OBJECT *saved_model = item_model;
-    punch_flags.set(1);
-    draw_weapon_model();
-    get_joint_position(1, &shot_origins[0]);
-    item_model = model_data[0];
-    punch_flags.clear(1);
-    draw_weapon_at_joint(35);
-    get_joint_position(1, &shot_origins[1]);
-    item_model = saved_model;
-}
-
-TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {
-
-}
-
-TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
-    set_weapon_flags(0x203);
-    impact_callback = rocket_punch_wall_impact;
-    hit_callback = (WeaponHitCallback)rocket_punch_target_impact;
-    shot_callback = rocket_punch_create_shot;
-    shot_speed = 8.0f;
-    punch_flags.reset();
-}
-
-TItem *TItemWeaponRocketPunch::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponRocketPunch(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemShootRocketPunch::~TItemShootRocketPunch() {
-
-}
-
-void rocket_punch_return_timer(TObject *weapon) {
-    if (weapon != NULL) {
-        static_cast<TItemWeaponRocketPunch *>(weapon)->punch_flags.clear(2);
+void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
+    if (weapon != NULL && end != NULL) {
+        rocket_punch_return_timer(weapon);
+        spawn_particle_effect(end, 69);
+        play_sound_effect(0x4001C112, 0, 0, 0);
     }
 }
 
-NJS_OBJECT *TItemWeaponRocketPunch::get_shot_model() {
-    if (punch_flags.test_flags_any(4)) {
-        return second_model;
+void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
+    TObjCollidable *o;
+    rocket_punch_return_timer(weapon);
+    o = find_entity_by_id(target);
+    if (o && o->bodies && extra < o->body_count) {
+        spawn_particle_effect(&o->bodies[extra].center, 69);
     }
-    return model_data[1];
 }

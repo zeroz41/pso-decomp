@@ -9,9 +9,10 @@ class TItemWeaponSRankPunch;
 class TItemShootSRankPunch : public TItemShootModel {
 public:
     TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
+    // Declared first: it is the key function, which puts the vtable in .data as in the original.
+    virtual void render();
     virtual ~TItemShootSRankPunch();
     virtual void hook();
-    virtual void render();
 };
 
 // Picks the model the owning weapon draws its shots with (0x188 while flag 4 is set, else 0x184).
