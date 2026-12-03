@@ -6,11 +6,10 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/charcreate/TChCrEffTag.h"
 #include "pso/system/vector.h"
+#include "pso/ui/UISprite.h"
 
 #pragma readonly_strings on
 const char *TChCrEffTagStr::name = "TChCrEffTagStr";
-
-extern "C" s32 draw_creation_sprite_offset(s32, vec2f *, vec2f *, f32, f32, f32, f32, f32);
 
 void TChCrEffTagStr::start_fade_out() { state = 1; }
 
