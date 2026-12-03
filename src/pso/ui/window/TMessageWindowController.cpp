@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/ui/window/TMessageWindowController.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/quest/TQuestListChallenge.h"
@@ -19,57 +18,137 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
-__declspec(section ".rodata") extern const char message_tag_error[];
 
-void TMessageWindowController::append_file_number() {
-    char buf[32];
-    memset(buf, 0, sizeof(buf));
-    sprintf(buf, "%d", 2);
-    append_text(buf);
+TMessageWindowController::TMessageWindowController() {
+    window = NULL;
+    memset(buffer, 0, sizeof(buffer));
+    input = NULL;
+    output = NULL;
 }
-void TMessageWindowController::append_title_string() {
-    const char *text = get_challenge_rank_title(local_client_id);
-    if (text != NULL) {
-        append_text(text);
-        return;
+
+TMessageWindowController::~TMessageWindowController() {
+    if (window != NULL) {
+        window->close();
+        window = NULL;
     }
-    append_text(message_tag_error);
 }
-void TMessageWindowController::append_block_space() {
-    char buf[32];
-    s32 value = TQuestVmDownLoadServer::get_total_blocks();
-    memset(buf, 0, sizeof(buf));
-    sprintf(buf, "%d", value);
-    append_text(buf);
+
+TWindowMessagePage *TMessageWindowController::create_window(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
+    f32 scale;
+    if (get_active_view_count() > 2) scale = 0.75f;
+    else scale = 1.0f;
+    if (window == NULL) {
+        window = (TWindowMessagePage *)TWindowMessagePage::set_text(position, extent, 1);
+        window->set_position_xy(scale, scale);
+        return window;
+    }
+    return NULL;
 }
-void TMessageWindowController::append_quest_title() {
-    const char *text = NULL;
-    s32 mode;
-    if (is_split_screen_active() == 1) {
-        mode = get_game_play_mode();
-        switch (mode) {
-        case 1:
-        case 2:
-            text = get_selected_quest_text();
+
+TWindowMessagePage *TMessageWindowController::create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 flags) {
+    f32 scale;
+    if (get_active_view_count() > 2) scale = 0.75f;
+    else scale = 1.0f;
+    if (window == NULL) {
+        window = (TWindowMessagePage *)TWindowMessagePage::create(position, extent, 1, flags);
+        window->set_position_xy(scale, scale);
+        return window;
+    }
+    return NULL;
+}
+
+void TMessageWindowController::close() {
+    if (window != NULL) {
+        window->close();
+        window = NULL;
+    }
+}
+
+void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
+    const char *text;
+    if (window != NULL) {
+        text = get_shop_text(index);
+        memset(buffer, 0, sizeof(buffer));
+        parse_message_text(text, buffer);
+        window->set_message(buffer, (s32)(flags | 0x80));
+    }
+}
+
+void TMessageWindowController::display_message(const char *text, s32 flags) {
+    if (window != NULL) {
+        memset(buffer, 0, sizeof(buffer));
+        parse_message_text(text, buffer);
+        window->set_message(buffer, (s32)(flags | 0x80));
+    }
+}
+
+void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
+    const char *text;
+    if (window != NULL) {
+        text = (const char *)get_guild_text(index);
+        memset(buffer, 0, sizeof(buffer));
+        parse_message_text(text, buffer);
+        window->set_message(buffer, (s32)(flags | 0x80));
+    }
+}
+
+void TMessageWindowController::send_message(s32 index, s32 flags) {
+    if (window != NULL) {
+        window->set_message(get_appraisal_text(index), (s32)(flags | 0x80));
+    }
+}
+
+s32 TMessageWindowController::is_ready() {
+    TWindowMessagePage *current = window;
+    if (current != NULL) return current->is_ready();
+    return 1;
+}
+
+char *TMessageWindowController::parse_message_text(const char *source, char *destination) {
+    u8 byte;
+    begin_parse(source, destination);
+    while (!at_end()) {
+        byte = read_byte();
+        switch ((s8)byte) {
+        case '<':
+            parse_tag_command();
+            break;
+        case '>':
+            for (;;) {}
+        case '=':
+        default:
+            append_byte(byte);
             break;
         }
-    } else {
-        text = TQuestListOnline::get_selected_entry();
     }
-    if (text != NULL) {
-        append_text(text);
-        return;
-    }
-    append_text(message_tag_error);
+    append_byte(0);
+    return destination;
 }
-void TMessageWindowController::append_quest_name() {
-    const char *text = TQuestThread::get_quest_name();
-    if (strcmp(text, message_tag_error) == 0) {
-        append_text(text);
-        return;
-    }
-    append_text(text);
+
+void TMessageWindowController::begin_parse(const char *source, char *destination) {
+    input = source;
+    output = destination;
 }
+
+void TMessageWindowController::append_byte(u8 byte) {
+    char *old = output;
+    output = old + 1;
+    *old = byte;
+}
+
+void TMessageWindowController::append_text(const char *text) {
+    s32 length = strlen(text);
+    strcpy(output, text);
+    output += length;
+}
+
+u8 TMessageWindowController::read_byte() {
+    const char *old = input;
+    input = old + 1;
+    return *old;
+}
+s32 TMessageWindowController::at_end() { return (u8)((s8)*input == 0); }
+
 void TMessageWindowController::parse_tag_command() {
     MessageTagCommand commands[5] = {
         { "quest name", &TMessageWindowController::append_quest_name },
@@ -98,119 +177,57 @@ void TMessageWindowController::parse_tag_command() {
         n++;
     }
 }
-__declspec(section ".rodata") const char message_tag_error[] = "ERROR";
-s32 TMessageWindowController::at_end() { return (u8)((s8)*input == 0); }
-u8 TMessageWindowController::read_byte() {
-    const char *old = input;
-    input = old + 1;
-    return *old;
+
+void TMessageWindowController::append_quest_name() {
+    const char *text = TQuestThread::get_quest_name();
+    if (strcmp(text, "ERROR") == 0) {
+        append_text(text);
+        return;
+    }
+    append_text(text);
 }
-void TMessageWindowController::append_text(const char *text) {
-    s32 length = strlen(text);
-    strcpy(output, text);
-    output += length;
-}
-void TMessageWindowController::append_byte(u8 byte) {
-    char *old = output;
-    output = old + 1;
-    *old = byte;
-}
-void TMessageWindowController::begin_parse(const char *source, char *destination) {
-    input = source;
-    output = destination;
-}
-char *TMessageWindowController::parse_message_text(const char *source, char *destination) {
-    u8 byte;
-    begin_parse(source, destination);
-    while (!at_end()) {
-        byte = read_byte();
-        switch ((s8)byte) {
-        case '<':
-            parse_tag_command();
-            break;
-        case '>':
-            for (;;) {}
-        case '=':
-        default:
-            append_byte(byte);
+
+void TMessageWindowController::append_quest_title() {
+    const char *text = NULL;
+    s32 mode;
+    if (is_split_screen_active() == 1) {
+        mode = get_game_play_mode();
+        switch (mode) {
+        case 1:
+        case 2:
+            text = get_selected_quest_text();
             break;
         }
+    } else {
+        text = TQuestListOnline::get_selected_entry();
     }
-    append_byte(0);
-    return destination;
-}
-s32 TMessageWindowController::is_ready() {
-    TWindowMessagePage *current = window;
-    if (current != NULL) return current->is_ready();
-    return 1;
-}
-void TMessageWindowController::send_message(s32 index, s32 flags) {
-    if (window != NULL) {
-        window->set_message(get_appraisal_text(index), (s32)(flags | 0x80));
+    if (text != NULL) {
+        append_text(text);
+        return;
     }
+    append_text("ERROR");
 }
-void TMessageWindowController::format_guild_message(s32 index, s32 flags) {
-    const char *text;
-    if (window != NULL) {
-        text = (const char *)get_guild_text(index);
-        memset(buffer, 0, sizeof(buffer));
-        parse_message_text(text, buffer);
-        window->set_message(buffer, (s32)(flags | 0x80));
+
+void TMessageWindowController::append_block_space() {
+    char buf[32];
+    s32 value = TQuestVmDownLoadServer::get_total_blocks();
+    memset(buf, 0, sizeof(buf));
+    sprintf(buf, "%d", value);
+    append_text(buf);
+}
+
+void TMessageWindowController::append_title_string() {
+    const char *text = get_challenge_rank_title(local_client_id);
+    if (text != NULL) {
+        append_text(text);
+        return;
     }
+    append_text("ERROR");
 }
-void TMessageWindowController::display_message(const char *text, s32 flags) {
-    if (window != NULL) {
-        memset(buffer, 0, sizeof(buffer));
-        parse_message_text(text, buffer);
-        window->set_message(buffer, (s32)(flags | 0x80));
-    }
-}
-void TMessageWindowController::format_shop_message(s32 index, s32 flags) {
-    const char *text;
-    if (window != NULL) {
-        text = get_shop_text(index);
-        memset(buffer, 0, sizeof(buffer));
-        parse_message_text(text, buffer);
-        window->set_message(buffer, (s32)(flags | 0x80));
-    }
-}
-void TMessageWindowController::close() {
-    if (window != NULL) {
-        window->close();
-        window = NULL;
-    }
-}
-TWindowMessagePage *TMessageWindowController::create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 flags) {
-    f32 scale;
-    if (get_active_view_count() > 2) scale = 0.75f;
-    else scale = 1.0f;
-    if (window == NULL) {
-        window = (TWindowMessagePage *)TWindowMessagePage::create(position, extent, 1, flags);
-        window->set_position_xy(scale, scale);
-        return window;
-    }
-    return NULL;
-}
-TWindowMessagePage *TMessageWindowController::create_window(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
-    f32 scale;
-    if (get_active_view_count() > 2) scale = 0.75f;
-    else scale = 1.0f;
-    if (window == NULL) {
-        window = (TWindowMessagePage *)TWindowMessagePage::set_text(position, extent, 1);
-        window->set_position_xy(scale, scale);
-        return window;
-    }
-    return NULL;
-}
-TMessageWindowController::~TMessageWindowController() {
-    if (window != NULL) {
-        window->close();
-        window = NULL;
-    }
-}
-TMessageWindowController::TMessageWindowController() {
-    window = NULL;
-    memset(buffer, 0, sizeof(buffer));
-    input = NULL;
-    output = NULL;
+
+void TMessageWindowController::append_file_number() {
+    char buf[32];
+    memset(buf, 0, sizeof(buf));
+    sprintf(buf, "%d", 2);
+    append_text(buf);
 }

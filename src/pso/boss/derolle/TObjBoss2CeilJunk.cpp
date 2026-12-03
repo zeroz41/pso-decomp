@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"
@@ -32,7 +31,6 @@
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/RandomAngle.h"
 
-
 const s32 boss2_ceil_junk_model_index_table[6] = { 0, 1, 2, 4, 3, 5 };
 const f32 TObjBoss2CeilJunk::height_offset_table[6] = { 10.0f, 10.0f, 7.0f, 3.0f, 10.0f, 6.0f };
 const f32 TObjBoss2CeilJunk::radius_table[6] = { 15.0f, 15.0f, 10.5f, 15.0f, 0.45000002f, 1.2f };
@@ -42,38 +40,42 @@ const NJS_ARGB boss2_ceil_junk_render_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 // The surface the junk splashes into: the De Rol Le arena's water level.
 const f32 boss2_ceil_junk_water_level = boss2_water_level;
 
-void TObjBoss2CeilJunk::render() {
-  float shadow_scale;
-  if (state == 2)
-  {
-    Vec s;
-    f32 t = TObjBoss2CeilJunk::radius_table[kind];
-    shadow_scale = 0.2f * t;
-    s.y = 1.0f;
-    s.x = (s.z = shadow_scale);
-    TObjEneDD::draw_oriented_shadow(&prev_position, &ground_normal, 0, &s);
-  }
-  saved_model_render_flags = model_render_flags;
-  if (alpha < 1.0f)
-  {
-    model_render_flags = saved_model_render_flags | 0x8820;
-    {
-      NJS_ARGB c = boss2_ceil_junk_render_color;
-      c.a = -1.0f + alpha;
-      set_constant_material(&c);
+TObjBoss2CeilJunk *TObjBoss2CeilJunk::create(const Vec *position) {
+    return new TObjBoss2CeilJunk(tl_05, position);
+}
+
+#pragma push
+#pragma opt_dead_assignments off
+
+TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TObjBase(parent) {
+    static const f32 ceil_junk_kind_count = 6.0f;
+    const volatile f32 *scale;
+    f32 fraction;
+    f32 random;
+    m_name = TObjBoss2CeilJunk::name;
+    VecCopy(&this->position, position);
+    random = (f32) rand();
+    fraction = (1.0f / 32768.0f) * random;
+    scale = &ceil_junk_kind_count;
+    kind = (s32) (*scale * fraction);
+    if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
+        state = 0;
+    } else {
+        state = 2;
+        home_position.y = prev_position.y + TObjBoss2CeilJunk::height_offset_table[kind];
     }
-    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
-    set_chunk_blend(0x2500);
-  }
-  push_matrix();
-  set_texture_list(boss2_common_texture_list);
-  post_translate_matrix(&position.x);
-  rotate_matrix_y(0, this->rotation.y);
-  rotate_matrix_x(0, this->rotation.x);
-  draw_ginja_object(boss2_common_resource->models[boss2_ceil_junk_model_index_table[kind]].model);
-  pop_matrix();
-  model_render_flags = saved_model_render_flags;
-  set_chunk_material_override_pair(NJD_FST_MASK, 0);
+    rotation.y = random_angle();
+    rotation.x = (s32) (4096.0f * rand_signed_unit());
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = 0.0f;
+    fade_timer = 0;
+    alpha = 1.0f;
+}
+#pragma pop
+
+TObjBoss2CeilJunk::~TObjBoss2CeilJunk() {
+
 }
 
 void TObjBoss2CeilJunk::run_task() {
@@ -180,39 +182,36 @@ void TObjBoss2CeilJunk::run_task() {
     }
 }
 
-TObjBoss2CeilJunk::~TObjBoss2CeilJunk() {
-
-}
-
-extern const f32 ceil_junk_kind_count = 6.0f;
-#pragma push
-#pragma opt_dead_assignments off
-TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TObjBase(parent) {
-    const volatile f32 *scale;
-    f32 fraction;
-    f32 random;
-    m_name = TObjBoss2CeilJunk::name;
-    VecCopy(&this->position, position);
-    random = (f32) rand();
-    fraction = (1.0f / 32768.0f) * random;
-    scale = &ceil_junk_kind_count;
-    kind = (s32) (*scale * fraction);
-    if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
-        state = 0;
-    } else {
-        state = 2;
-        home_position.y = prev_position.y + TObjBoss2CeilJunk::height_offset_table[kind];
+void TObjBoss2CeilJunk::render() {
+  float shadow_scale;
+  if (state == 2)
+  {
+    Vec s;
+    f32 t = TObjBoss2CeilJunk::radius_table[kind];
+    shadow_scale = 0.2f * t;
+    s.y = 1.0f;
+    s.x = (s.z = shadow_scale);
+    TObjEneDD::draw_oriented_shadow(&prev_position, &ground_normal, 0, &s);
+  }
+  saved_model_render_flags = model_render_flags;
+  if (alpha < 1.0f)
+  {
+    model_render_flags = saved_model_render_flags | 0x8820;
+    {
+      NJS_ARGB c = boss2_ceil_junk_render_color;
+      c.a = -1.0f + alpha;
+      set_constant_material(&c);
     }
-    rotation.y = random_angle();
-    rotation.x = (s32) (4096.0f * rand_signed_unit());
-    velocity.x = 0.0f;
-    velocity.y = 0.0f;
-    velocity.z = 0.0f;
-    fade_timer = 0;
-    alpha = 1.0f;
-}
-#pragma pop
-
-TObjBoss2CeilJunk *TObjBoss2CeilJunk::create(const Vec *position) {
-    return new TObjBoss2CeilJunk(tl_05, position);
+    set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_UA);
+    set_chunk_blend(0x2500);
+  }
+  push_matrix();
+  set_texture_list(boss2_common_texture_list);
+  post_translate_matrix(&position.x);
+  rotate_matrix_y(0, this->rotation.y);
+  rotate_matrix_x(0, this->rotation.x);
+  draw_ginja_object(boss2_common_resource->models[boss2_ceil_junk_model_index_table[kind]].model);
+  pop_matrix();
+  model_render_flags = saved_model_render_flags;
+  set_chunk_material_override_pair(NJD_FST_MASK, 0);
 }

@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/ColorLineList.h"
 #include "pso/ui/charcreate/TChCrEffFade.h"
@@ -16,113 +15,28 @@
 
 const char *TChCrEffFade::class_name = "TChCrEffFade";
 
-void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 alpha) {
-    // inferred: the unit hexagon the cells are scaled from
-    static const ColorLineVertex hexagon[7] = {
-        { 0.5f, -0.865f }, { 1.0f, 0.0f }, { 0.5f, 0.865f }, { -0.5f, 0.865f },
-        { -1.0f, 0.0f }, { -0.5f, -0.865f }, { 0.0f, 0.0f },
-    };
-    ColorLineList prim;
-    u32 colors[6];
-    ColorLineVertex pts[6];
-    s32 i;
-    u32 c;
-    for (i = 0; i < ARRAY_COUNT(pts); i++) {
-        pts[i].x = __fmadds(scale, hexagon[i].x, center->x);
-        pts[i].y = __fmadds(scale, hexagon[i].y, center->y);
-    }
-    c = (color & 0x00FFFFFF) | ((u32)(255.0f * alpha) << 24);
-    for (i = 0; i < ARRAY_COUNT(colors); i++) {
-        colors[i] = c;
-    }
-    prim.colors = colors;
-    prim.tex = NULL;
-    prim.count = 6;
-    prim.verts = pts;
-    prim.draw_strip_swap_color(6, 6, -1.5f);
-}
-
-void draw_hexagon_grid(void *context, f32 scale) {
-    // The hexagon grid covers the 640x480 screen plus a 12-unit margin.
-    static const NJS_POINT2 grid_start = { -12.0f, -12.0f };
-    static const NJS_POINT2 grid_end = { 652.0f, 492.0f };
-    NJS_POINT2 p;
-    f32 s = 12.0f * scale;
-    s32 odd = 1;
-    copy_vec2(&p, (void *)&grid_start);
-    for (; p.y < grid_end.y; p.y += 10.38f) {
-        p.x = grid_start.x;
-        if (odd == 0) {
-            p.x += -18.0f;
-        }
-        for (; p.x < grid_end.x; p.x += 36.0f) {
-            draw_hexagon(context, &p, 0, s, scale);
-        }
-        odd ^= 1;
-    }
-}
+// inferred: the unit hexagon the cells are scaled from
+static const ColorLineVertex hexagon[7] = {
+    { 0.5f, -0.865f }, { 1.0f, 0.0f }, { 0.5f, 0.865f }, { -0.5f, 0.865f },
+    { -1.0f, 0.0f }, { -0.5f, -0.865f }, { 0.0f, 0.0f },
+};
+// The hexagon grid covers the 640x480 screen plus a 12-unit margin.
+static const NJS_POINT2 grid_start = { -12.0f, -12.0f };
+static const NJS_POINT2 grid_end = { 652.0f, 492.0f };
 
 // The 640x480 screen corners the fade strip is drawn over.
 ColorLineVertex chcr_eff_fade_strip_rect[4] = {
     {0.0f, 0.0f}, {640.0f, 0.0f}, {640.0f, 480.0f}, {0.0f, 480.0f},
 };
 
-void TChCrEffFade::draw_fade_strip(f32 alpha) {
-    FadeStrip strip;
-    u32 color;
-    color = (u32)(255.0f * alpha) << 24;
-    strip.col[3] = color;
-    strip.col[2] = color;
-    strip.col[1] = color;
-    strip.col[0] = color;
-    strip.colors = strip.col;
-    strip.tex = NULL;
-    strip.count = 4;
-    strip.verts = chcr_eff_fade_strip_rect;
-    strip.draw_strip_swap_color(4, 6, -1.5f);
+TChCrEffFade *create_fade_effect(s32 duration, s32 mode) {
+    return new TChCrEffFade(1, duration, mode);
 }
 
-void TChCrEffFade::render() {
-    f32 alpha_now;
-
-    TCameraCtrl::restore_full_screen_view();
-    switch (mode) {
-    case 0:
-        draw_fade_strip(alpha);
-        break;
-    case 1:
-        draw_hexagon_grid(this, alpha);
-        alpha_now = alpha;
-        draw_fade_strip(alpha_now * alpha_now);
-        break;
-    }
-    TCameraCtrl::restore_saved_view();
+TChCrEffFade *TObjCMMainMenu::create_fade(s32 duration, s32 mode) {
+    return new TChCrEffFade(-1, duration, mode);
 }
 
-void TChCrEffFade::update_fade() {
-    s32 current;
-
-    current = frame;
-    if (current <= 3) {
-        alpha = 1.0f;
-        return;
-    }
-    alpha = (f32) (1.0f - ((current - 3) / (f32)(length - 3)));
-}
-
-void TChCrEffFade::run_task() {
-    s32 current;
-
-    frame = (s32) (frame + step);
-    update_fade();
-    current = frame;
-    if ((current <= 0) || (current >= (s32) length)) {
-        queue_destruction();
-    }
-}
-
-
-TChCrEffFade::~TChCrEffFade() {}
 TChCrEffFade::TChCrEffFade(s32 new_step, s32 new_length, s32 unused) : TObject(tl_fade) {
     s32 len;
     s32 direction;
@@ -148,10 +62,96 @@ TChCrEffFade::TChCrEffFade(s32 new_step, s32 new_length, s32 unused) : TObject(t
     mode = unused;
 }
 
-TChCrEffFade *TObjCMMainMenu::create_fade(s32 duration, s32 mode) {
-    return new TChCrEffFade(-1, duration, mode);
+TChCrEffFade::~TChCrEffFade() {}
+
+void TChCrEffFade::run_task() {
+    s32 current;
+
+    frame = (s32) (frame + step);
+    update_fade();
+    current = frame;
+    if ((current <= 0) || (current >= (s32) length)) {
+        queue_destruction();
+    }
 }
 
-TChCrEffFade *create_fade_effect(s32 duration, s32 mode) {
-    return new TChCrEffFade(1, duration, mode);
+void TChCrEffFade::update_fade() {
+    s32 current;
+
+    current = frame;
+    if (current <= 3) {
+        alpha = 1.0f;
+        return;
+    }
+    alpha = (f32) (1.0f - ((current - 3) / (f32)(length - 3)));
+}
+
+void TChCrEffFade::render() {
+    f32 alpha_now;
+
+    TCameraCtrl::restore_full_screen_view();
+    switch (mode) {
+    case 0:
+        draw_fade_strip(alpha);
+        break;
+    case 1:
+        draw_hexagon_grid(this, alpha);
+        alpha_now = alpha;
+        draw_fade_strip(alpha_now * alpha_now);
+        break;
+    }
+    TCameraCtrl::restore_saved_view();
+}
+
+void TChCrEffFade::draw_fade_strip(f32 alpha) {
+    FadeStrip strip;
+    u32 color;
+    color = (u32)(255.0f * alpha) << 24;
+    strip.col[3] = color;
+    strip.col[2] = color;
+    strip.col[1] = color;
+    strip.col[0] = color;
+    strip.colors = strip.col;
+    strip.tex = NULL;
+    strip.count = 4;
+    strip.verts = chcr_eff_fade_strip_rect;
+    strip.draw_strip_swap_color(4, 6, -1.5f);
+}
+
+void draw_hexagon_grid(void *context, f32 scale) {
+    NJS_POINT2 p;
+    f32 s = 12.0f * scale;
+    s32 odd = 1;
+    copy_vec2(&p, (void *)&grid_start);
+    for (; p.y < grid_end.y; p.y += 10.38f) {
+        p.x = grid_start.x;
+        if (odd == 0) {
+            p.x += -18.0f;
+        }
+        for (; p.x < grid_end.x; p.x += 36.0f) {
+            draw_hexagon(context, &p, 0, s, scale);
+        }
+        odd ^= 1;
+    }
+}
+
+void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 alpha) {
+    ColorLineList prim;
+    u32 colors[6];
+    ColorLineVertex pts[6];
+    s32 i;
+    u32 c;
+    for (i = 0; i < ARRAY_COUNT(pts); i++) {
+        pts[i].x = __fmadds(scale, hexagon[i].x, center->x);
+        pts[i].y = __fmadds(scale, hexagon[i].y, center->y);
+    }
+    c = (color & 0x00FFFFFF) | ((u32)(255.0f * alpha) << 24);
+    for (i = 0; i < ARRAY_COUNT(colors); i++) {
+        colors[i] = c;
+    }
+    prim.colors = colors;
+    prim.tex = NULL;
+    prim.count = 6;
+    prim.verts = pts;
+    prim.draw_strip_swap_color(6, 6, -1.5f);
 }
