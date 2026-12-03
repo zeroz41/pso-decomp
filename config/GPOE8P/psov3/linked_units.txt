@@ -405,7 +405,7 @@ pso/enemy/morfos/TObjEneMorfos.cpp
 pso/enemy/morfos/TObjEneMorfosArm.cpp
 pso/enemy/morfos/TObjEneMorfosGroundShot.cpp
 pso/enemy/nanodrago/TObjEneNanoDrago.cpp
-pso/system/ModelNodePositionCapture.cpp
+pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp
 pso/enemy/panarms/TObjEnePanarms.cpp
 pso/enemy/flower/FlowerRe2Data.cpp
 pso/enemy/flower/TObjEneRe2Flower.cpp
