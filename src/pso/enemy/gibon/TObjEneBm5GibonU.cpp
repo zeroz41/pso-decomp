@@ -1656,7 +1656,7 @@ void TObjEneBm5GibonU::alerted_state(s32 msg) {
   switch (msg)
   {
     case 4:
-      *((s16 *) (((s8 *) this) - -0xB8)) = 4;
+      this->requested_action = 4;
       this->set_next_mode(5);
       (this->set_intangible());
       this->substate = (s32) (((s32) (60.0f * this->random_ratio())) + 10);

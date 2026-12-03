@@ -738,14 +738,11 @@ void TBoss6PlotFalz::update_active_flag() {
 }
 
 void Boss6ScrollStrips::scroll_strips_uv(s32 dx, s32 dy) {
-    s32 j;
     s32 i;
-    i = 0;
-    j = 0;
     u += dx;
     v += dy;
-    for (; i < count; i++, j += 4) {
-        StripBufferPair *e = *(StripBufferPair **)((u8 *)items + j);
+    for (i = 0; i < count; i++) {
+        StripBufferPair *e = items[i];
         if (e != NULL) {
             e->scroll_uvs(u, v);
         }

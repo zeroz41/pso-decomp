@@ -1009,17 +1009,12 @@ void TBoss6Mag::ensure_particle_emitter(s32 index) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
 void TBoss6Mag::destroy_part_object(s32 index) {
-    u8 *base = (u8 *)this + index * 4;
-    TParticleCtrl *emitter = *(TParticleCtrl **)(base + offsetof(TBoss6Mag, emitters));
-    if (emitter != NULL) {
-        TParticleCtrl::release(emitter);
-        *(TParticleCtrl **)(base + offsetof(TBoss6Mag, emitters)) = NULL;
+    if (emitters[index] != NULL) {
+        TParticleCtrl::release(emitters[index]);
+        emitters[index] = NULL;
     }
 }
-#pragma pop
 
 s32 TBoss6Mag::is_phase_active() {
     switch (action) {

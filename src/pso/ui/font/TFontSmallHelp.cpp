@@ -110,16 +110,16 @@ void TFontSmallHelp::render() {
 }
 
 void TFontSmallHelp::run_task() {
-    HelpTextPlayerState *player = (HelpTextPlayerState *)get_player_by_client_id(player_id);
+    TObjPlayer *player = get_player_by_client_id(player_id);
     if (player == NULL) {
         queue_destruction();
         return;
     }
-    if (owner_identity != player->identity) {
+    if (owner_identity != player->guild_card_tag.guildcard_number) {
         queue_destruction();
         return;
     }
-    VecCopy(&position, &player->position);
+    VecCopy(&position, &player->marker_position);
     age_ticks += 1;
     s32 lifetime = lifetime_ticks;
     if (lifetime > 0 && age_ticks >= lifetime) {
@@ -133,15 +133,15 @@ TFontSmallHelp::~TFontSmallHelp() {}
 TFontSmallHelp::TFontSmallHelp(u32 player, u32 text_color, s32 lifetime, const char *text)
     : TObject(TWindowCtrlMain::get_instance()) {
     m_name = font_small_help_class_name;
-    HelpTextPlayerState *owner = (HelpTextPlayerState *)get_player_by_client_id(player);
+    TObjPlayer *owner = get_player_by_client_id(player);
     if (owner == NULL) {
         disallow_rendering();
         queue_destruction();
         return;
     }
     player_id = player;
-    VecCopy(&position, &owner->position);
-    owner_identity = owner->identity;
+    VecCopy(&position, &owner->marker_position);
+    owner_identity = owner->guild_card_tag.guildcard_number;
     set_color(text_color);
     age_ticks = 0;
     lifetime_ticks = lifetime;
