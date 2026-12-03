@@ -10,6 +10,10 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "ArrayCount.h"
 
+extern "C" {
+void copy_draw_line_record(DrawLineRecord *, const DrawLineRecord *);
+}
+
 extern const char draw_line_task_resource_path[] = "AdDrawLineTask.prs";
 extern const char draw_line_task_name[] = "TAdDrawLineTask";
 extern const char draw_line_ctrl_name[] = "TAdDrawLineCtrl";

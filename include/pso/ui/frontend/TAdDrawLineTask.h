@@ -53,9 +53,6 @@ public:
     f32 half_width_y;
 };
 
-// Copies one DrawLineRecord field by field (defined in RelocatedFileRoot.cpp).
-extern "C" void copy_draw_line_record(DrawLineRecord *destination, const DrawLineRecord *source);
-
 TAdDrawLineTask *create_draw_line_task(TObject *parent, const DrawLineRecord *record, TAdDrawLineCtrl *controller);
 // Copies one DrawLineVertex (position, w and colour) from source to destination.
 void copy_line_vertex(void *destination, void *source);
